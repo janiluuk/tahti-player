@@ -90,6 +90,7 @@ function formatShowStart(iso: string): string {
     weekday: 'short',
     hour: '2-digit',
     minute: '2-digit',
+    hourCycle: 'h23',
   });
 }
 

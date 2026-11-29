@@ -10,6 +10,7 @@ export function formatClockTime(iso: string): string {
   return date.toLocaleTimeString(dateLocaleTag(), {
     hour: '2-digit',
     minute: '2-digit',
+    hourCycle: 'h23',
   });
 }
 

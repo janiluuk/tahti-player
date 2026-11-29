@@ -51,7 +51,7 @@ describe('StudioSoundsView', () => {
     readyCount: 0,
   };
 
-  it('says the list failed to load instead of "No sounds yet"', async () => {
+  it('says the list failed to load instead of "No tracks yet"', async () => {
     const fetch = vi.spyOn(studio, 'fetchStudioSoundsPage').mockResolvedValue({
       data: { items: [], total: 0 },
       meta: { source: 'api', reason: 'HTTP 502' },
@@ -61,8 +61,8 @@ describe('StudioSoundsView', () => {
       meta: { source: 'api' },
     });
     await renderWithRouter(<StudioSoundsView />);
-    expect(await screen.findByText('Could not load your sounds')).toBeTruthy();
-    expect(screen.queryByText('No sounds yet')).toBeNull();
+    expect(await screen.findByText('Could not load your tracks')).toBeTruthy();
+    expect(screen.queryByText('No tracks yet')).toBeNull();
 
     fetch.mockResolvedValue({
       data: { items: [sound], total: 1 },
@@ -95,12 +95,12 @@ describe('StudioSoundsView', () => {
     });
     expect(
       await screen.findByText(
-        'No sounds match these filters',
+        'No tracks match these filters',
         {},
         { timeout: 3000 },
       ),
     ).toBeTruthy();
-    expect(screen.queryByText('No sounds yet')).toBeNull();
+    expect(screen.queryByText('No tracks yet')).toBeNull();
     // Toolbar + empty-state both offer Clear filters; either clears.
     fireEvent.click(
       screen.getAllByRole('button', { name: 'Clear filters' })[0]!,

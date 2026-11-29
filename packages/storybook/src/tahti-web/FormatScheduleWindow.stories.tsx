@@ -24,7 +24,7 @@ const meta: Meta<typeof ScheduleSample> = {
     docs: {
       description: {
         component:
-          'Exact schedule windows for Studio agenda, events, listening parties and AGM meetings. Uses `formatScheduleWindow` so the clock stays visible and follows the app language.',
+          'Exact schedule windows for Studio agenda, events, listening parties and AGM meetings. Uses `formatScheduleWindow` so the clock stays visible, on a 24-hour clock in every language.',
       },
     },
   },
@@ -42,6 +42,7 @@ export const Window: Story = {
     const time = within(canvasElement).getByRole('time');
     await expect(time).toBeVisible();
     await expect(time.textContent ?? '').toMatch(/–/);
+    await expect(time.textContent ?? '').not.toMatch(/AM|PM/);
   },
 };
 

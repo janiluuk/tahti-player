@@ -97,7 +97,7 @@ export const FilterRow: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const search = await canvas.findByRole('searchbox', {
-      name: 'Search sounds',
+      name: 'Search tracks',
     });
     await waitFor(() =>
       expect(canvas.getByTestId('ambient-track-list')).toBeVisible(),
