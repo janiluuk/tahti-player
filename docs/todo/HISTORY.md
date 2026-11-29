@@ -6916,6 +6916,27 @@ Leftovers from the UX review, with the proposed fixes. Library → Favorites dro
 
 The shared axe settle helper now waits for any visible heading, so Settings routes can settle inside their modal while the page's `main` landmark remains hidden. All 12 Settings axe cases pass at desktop and phone widths.
 
-## 2026-11-29 — Crop and scale every image upload
+## 2026-11-29 — Crop and scale every image upload (0.0.501)
 
 Every user image upload goes through one shared path: `useImageCrop` (`packages/tahti-web/src/components/imageSlot/useImageCrop.tsx`) opens the ui `ImageCropDialog` with the slot preset from `src/lib/imageSlots.ts` (cover 1:1/1400, avatar round 1:1/800, icon 1:1/800, logo source-aspect/1200, banner 3:1/2400, wide 16:9/2400, photo source-aspect/2400 px long edge) and resolves a downscaled WebP (PNG/JPEG fallback where the browser cannot encode WebP). `prepareImages` crops a single pick and only scales multi-file picks (`scaleImageFile`). GIF, SVG and HEIC pass through untouched (animated GIF avatars stay animated; the API rejects the rest with its own type error). `ImageCropDialog` gained `aspect: 'source'`, `maxOutputSize` (long edge, never upscales), a round mask, Reset, +/- keyboard zoom and `onLoadError`. Press-kit uploads keep their originals for the print ZIP. Display surfaces were audited: every image already sits in a fixed box with object-cover/contain. tahti-org stores uploads as-is (presigned PUT to MinIO, no sharp or renditions); server-side renditions are a follow-up. Tests: ui crop math/encoding, `imageSlots`, `useImageCrop`, updated component tests (shared `src/test/imageCropMock.tsx`), Storybook plays, e2e news and radio-cover journeys (`e2e/helpers/imageCrop.ts`).
+
+## 2026-11-29 — Next 20 with tahti-org: playable replays, crawler-safe OG images, radio now-playing id (0.0.501)
+
+tahti-org#1159:
+- **Replay channels:** the mp3 HLS variant is tagged `CODECS="mp4a.40.34"`, so FREE-tier `master-free.m3u8` plays in hls.js. The channel list, fallback reconciler and watchdog use a shared playable-rotation filter (`@tahti/db` `playable-rotation.ts`). Replay cards need a `nowPlaying` and an `hlsUrl`.
+- **Covers:** link page set covers are presigned from `coverKey`. Public `itemCount` counts only listed items (`publicCollectionItemCountSelect`).
+- **OG images:** stable `/api/og/image/collection/:slug` and `/api/og/image/release/:smartLinkSlug` routes 302 to fresh presigned covers. `og:image` never uses SVG, WebP, AVIF or HEIC and falls back to `og-image.png`.
+- **Infra:** `docker-stack.yml` `APP_URL` is the apex. The `api.tahti.live` Caddy block enforces a JSON-safe CSP; checked with `caddy validate`.
+- **Radio:** `Channel.nowPlayingSoundId` is stored by the orchestrator, and "Next:" and the radio queue match by id.
+- **Peaks:** `backfill:row-peaks` worker script for READY sounds with null peaks; not run yet.
+- **hearthis.at:** imports keep the hearthis artwork.
+
+API, worker and orchestrator suites passed locally against Postgres and Redis (732, 294 and 102 tests).
+
+tahti-web:
+- The admin radio rotation marks the on-air row by `nowPlaying.soundId`.
+- Studio → Collections DJ sets uses the artist page's `collectionKind` guess.
+- Orphaned pro-editor waveform helpers are removed.
+- Unit suite passed under `--sequence.shuffle.files` with seeds 1, 42 and 1337, with no leaks.
+
+Radio Nova / NRJ: production presets use the direct CORS-enabled `streaming.radioplay.fi` URLs (both `200 audio/aac`). The real-browser check is still open.
