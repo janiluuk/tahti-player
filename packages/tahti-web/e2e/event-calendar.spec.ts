@@ -53,6 +53,9 @@ test('an artist drafts an event, previews it, tags someone and publishes it', as
 test('the Feed calendar lists events and opens the event page', async ({
   page,
 }) => {
+  // Mock calendar rows start two days after "now", so near a month's end the
+  // current month would be empty.
+  await page.clock.setFixedTime(new Date('2026-09-10T12:00:00Z'));
   await page.goto('/discover?tab=feed&view=calendar');
   await expect(page.getByTestId('event-calendar')).toBeVisible();
   await page.getByRole('radio', { name: 'List' }).click();
