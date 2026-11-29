@@ -128,15 +128,6 @@ function HealthTab({ data }: { data: AdminDashboard }) {
           })}
         </div>
         <div className="mt-2 flex flex-wrap gap-1">
-          <ButtonLink
-            to="/admin"
-            search={{}}
-            hash="status-checks"
-            size="sm"
-            variant="text"
-          >
-            {t('adminDashboard.statusChecks')}
-          </ButtonLink>
           <ButtonLink to="/admin/logs" size="sm" variant="text">
             {t('adminDashboard.viewLogs')}
           </ButtonLink>
@@ -344,7 +335,7 @@ export function AdminDashboardView({ tab }: { tab?: AdminDashboardTab }) {
         <AdminPageLayout current="/admin">
           <div className="flex flex-col gap-6">
             <ViewShell
-              title={t('adminDashboard.dashboard')}
+              title={t('adminNav.sectionOverview')}
               subtitle={t('adminDashboard.subtitle')}
               actions={
                 refreshing ? (

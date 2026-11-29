@@ -185,7 +185,7 @@ tahti-web (`web` namespace) ships English and Finnish, and every English key nee
 
 #### Finding untranslated strings
 
-Three greps cover most hard-coded English in tahti-web. Drop tests, stories and mocks from each, then skip whatever the list below keeps in English on purpose.
+Four greps cover most hard-coded English in tahti-web. Drop tests, stories and mocks from each, then skip whatever the list below keeps in English on purpose.
 
 ```bash
 # JSX text: a capitalised phrase of three or more words alone on a line
@@ -199,6 +199,12 @@ grep -rnE "(placeholder|aria-label|title|label)=\"[A-Z][a-z]+ [a-z]" packages/ta
 # Toast messages (sonner): the literal sits on the line after `toast.x(`
 grep -rnE -A1 "toast(\.[a-z]+)?\($" packages/tahti-web/src --include=*.ts --include=*.tsx \
   | grep -vE "\.test\.|\.stories\." | grep -E "^[^ ]+-[0-9]+-\s+['\"\`][A-Z]"
+
+# Object-literal labels and ternary branches the greps above miss
+# (`label: 'All time'`, `cond ? 'Push again' : ...`); many hits are data or
+# already looked up by key, so check how each one is rendered
+grep -rnE "(label|title|description|header|content|browse|install(ed|ing)?): *'[A-Z][a-z]+ [a-z]|[?:] *'[A-Z][a-z]+( [a-z]+)+'" \
+  packages/tahti-web/src --include=*.ts --include=*.tsx | grep -vE "\.test\.|\.stories\.|mock|content/"
 ```
 
 Stays English on purpose (do not translate):

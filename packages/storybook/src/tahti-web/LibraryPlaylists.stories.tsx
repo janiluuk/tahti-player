@@ -110,6 +110,7 @@ export const FilterNoMatches: Story = {
 
 export const Empty: Story = {
   beforeEach: withSavedPlaylists([]),
+  decorators: [withMockAuth(MOCK_USERS.artist)],
   parameters: { mockData: mockData({ studioCollections: [] }) },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -117,6 +118,18 @@ export const Empty: Story = {
     await expect(
       canvas.getByRole('link', { name: 'Create playlist' }),
     ).toHaveAttribute('href', '/studio/collections');
+  },
+};
+
+export const EmptyListener: Story = {
+  beforeEach: withSavedPlaylists([]),
+  parameters: { mockData: mockData({ studioCollections: [] }) },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByText('No playlists yet')).toBeVisible();
+    await expect(
+      canvas.queryByRole('link', { name: 'Create playlist' }),
+    ).toBeNull();
   },
 };
 

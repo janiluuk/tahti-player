@@ -2,6 +2,7 @@ import { useTranslation } from '@tahti-player/i18n';
 import { MediaArtwork } from '@tahti-player/ui';
 
 import type { ProfileFields } from '../../api/studio-extras';
+import { artistHeroImage } from '../../lib/avatarTheme';
 import { countryName } from '../../lib/countries';
 import { HelpTitle } from '../HelpTitle';
 import { Nameplate } from '../Nameplate';
@@ -19,6 +20,11 @@ export function ArtistProfileLivePreview({
     .filter(Boolean)
     .join(', ');
   const bio = (profile.bio ?? '').trim();
+  const hero = artistHeroImage({
+    username: profile.username,
+    avatarUrl: profile.avatarUrl ?? null,
+    avatarTheme: profile.avatarTheme,
+  });
 
   return (
     <aside
@@ -34,10 +40,11 @@ export function ArtistProfileLivePreview({
       />
       <div className="flex gap-3">
         <MediaArtwork
-          src={profile.avatarUrl ?? undefined}
+          src={hero.imageUrl}
           alt=""
           seed={profile.username}
           size="md"
+          fallbackBackground={hero.imageFallback}
           className="size-16 shrink-0 rounded-full"
         />
         <div className="min-w-0 flex-1">

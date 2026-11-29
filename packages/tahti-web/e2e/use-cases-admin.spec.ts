@@ -83,8 +83,6 @@ test('admin: the dashboard Health tab links to status checks and Community', asy
       .getByRole('heading', { level: 2, name: 'System health' }),
   ).toBeVisible();
   await expect(page.getByText('Chat and mail')).toHaveCount(0);
-  await page.getByRole('link', { name: 'Status checks' }).click();
-  await expect(page).toHaveURL(/\/admin(?:\/)?#status-checks$/);
   await expect(
     page.getByRole('heading', { level: 2, name: 'Status checks' }),
   ).toBeVisible();

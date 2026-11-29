@@ -86,7 +86,7 @@ export const Empty: Story = {
     );
     await expect(body.getByLabelText('Image URL')).toBeVisible();
     await expect(
-      body.getByRole('button', { name: 'Avatar colour 1' }),
+      body.getByRole('button', { name: 'Avatar color 1' }),
     ).toBeVisible();
   },
 };
@@ -126,7 +126,7 @@ export const FilledPicturePicker: Story = {
       body.getByRole('button', { name: 'Remove profile picture' }),
     ).toBeVisible();
     await expect(
-      body.queryByRole('button', { name: 'Avatar colour 1' }),
+      body.queryByRole('button', { name: 'Avatar color 1' }),
     ).toBeNull();
   },
 };

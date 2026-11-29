@@ -160,7 +160,7 @@ export function EventComments({
         ) : null
       ) : user ? (
         <form
-          className="flex w-full min-w-0 flex-col gap-2 sm:flex-row sm:items-end"
+          className="flex w-full min-w-0 flex-col gap-2"
           onSubmit={(event) => void submit(event)}
           data-testid="event-comments-composer"
         >
@@ -172,12 +172,12 @@ export function EventComments({
             value={body}
             maxLength={MAX_COMMENT_LENGTH}
             onChange={(event) => setBody(event.target.value)}
-            className="w-full min-w-0 flex-1"
+            className="w-full min-w-0"
           />
           <Button
             type="submit"
             size="sm"
-            className="w-full shrink-0 sm:w-auto sm:self-auto"
+            className="w-full sm:w-auto sm:self-end"
             disabled={posting || !body.trim()}
           >
             {posting ? t('eventComments.posting') : t('eventComments.post')}

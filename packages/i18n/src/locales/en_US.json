@@ -2223,7 +2223,7 @@
       "defaultTitle": "Tahti · Independent music, live",
       "defaultDescription": "Listen to independent artists, live channels, radio, and lossless releases on Tahti.",
       "channelTitle": "{{name}} live on Tahti",
-      "channelDescription": "Listen to {{name}}'s live channel, archive, and programme on Tahti.",
+      "channelDescription": "Listen to {{name}}'s live channel, archive, and program on Tahti.",
       "collectionTitle": "{{collection}} by {{owner}} on Tahti",
       "collectionDescription": "Listen to {{collection}}, a collection by {{owner}} on Tahti.",
       "onTahti": "{{name}} on Tahti",
@@ -2635,7 +2635,7 @@
       "removeFromListen": "Remove from Listen",
       "playing": "Playing",
       "stationWebsite": "Station website",
-      "programmeGuide": "Programme guide",
+      "programmeGuide": "Program guide",
       "controlsAria": "Station controls",
       "otherStations": "Other stations"
     },
@@ -3928,7 +3928,7 @@
       "couldNotLoadYourLibrary": "Could not load your library",
       "couldNotLoadAnnouncements": "Could not load announcements",
       "couldNotLoadBlockedAccounts": "Could not load blocked accounts",
-      "couldNotLoadThe247": "Could not load the 24/7 programme",
+      "couldNotLoadThe247": "Could not load the 24/7 program",
       "couldNotLoadYourTracks": "Could not load your tracks",
       "couldNotLoadPlaylist": "Could not load playlist",
       "couldNotLoadBookings": "Could not load bookings",
@@ -4529,7 +4529,7 @@
       "speed": "Speed",
       "intensity": "Intensity",
       "scale": "Scale",
-      "channelDesignHint": "Header style, colour scheme and whether the visualizer shows are set in",
+      "channelDesignHint": "Header style, color scheme and whether the visualizer shows are set in",
       "channelDesignLink": "Studio → Channel → Design"
     },
     "transparencyPage": {
@@ -5160,15 +5160,15 @@
       "episodes": "Episodes"
     },
     "radioPlaylist": {
-      "automaticProgramme": "24/7 automatic programme",
+      "automaticProgramme": "24/7 automatic program",
       "onePlaceForEverythingThat": "Choose what your channel plays whenever you are not live.",
-      "programme": "Programme",
+      "programme": "Program",
       "activeRotation": "Active rotation",
       "playlistSource": "Playlist source",
       "chooseAPlaylistThenPublish": "Choose a playlist, then publish its archive tracks to rotation.",
       "usePlaylist": "Use playlist",
       "create": "Create",
-      "offlineProgrammeSettings": "Automatic programme settings",
+      "offlineProgrammeSettings": "Automatic program settings",
       "keepTheRotationPredictableOr": "Choose whether tracks play in order or shuffled, and what Tahti may add automatically.",
       "addTracksToActiveRotation": "Add tracks to active rotation",
       "appendKeepsTheCurrentRotation": "Append keeps the current rotation and adds the selected tracks.",
@@ -5184,7 +5184,7 @@
       "autoAddUploads": "Auto-add uploads",
       "addNewReadyUploadsTo": "Add new ready uploads to the rotation automatically",
       "playClipsBetweenPrograms": "Play clips between programs",
-      "includeActiveClipsFromThe": "Add enabled station IDs, voice links and announcements between programme items.",
+      "includeActiveClipsFromThe": "Add enabled station IDs, voice links and announcements between program items.",
       "manageClips": "Manage clips",
       "saveSettings": "Save settings"
     },
@@ -5370,7 +5370,7 @@
       "showAnimatedBackground": "Show animated background",
       "turnItOffToUse": "Turn it off to use a still background or reduce GPU use.",
       "presets": "Presets",
-      "softColourFieldsThatDrift": "Soft colour fields that drift with playback.",
+      "softColourFieldsThatDrift": "Soft color fields that drift with playback.",
       "howVisibleTheAmbienceIs": "How visible the ambience is over the theme.",
       "howQuicklyTheColorFields": "How quickly the color fields evolve.",
       "howStronglyPlaybackLevelsInfluence": "How strongly playback levels influence the animation.",
@@ -5501,7 +5501,6 @@
       "subtitle": "Chat volume and outbound mail for the platform."
     },
     "adminDashboard": {
-      "dashboard": "Dashboard",
       "subtitle": "Platform health and the work that needs a board eye.",
       "tabHealth": "Health",
       "tabActivity": "Activity",
@@ -5918,7 +5917,7 @@
       "discard": "Discard",
       "save": "Save",
       "importATheme": "Import a theme",
-      "pasteAThemeJsonVersion": "Paste a theme JSON (version, name, and light or dark colour overrides) to load it into this editor.",
+      "pasteAThemeJsonVersion": "Paste a theme JSON (version, name, and light or dark color overrides) to load it into this editor.",
       "importApply": "Import & apply",
       "saturation": "Saturation",
       "lightness": "Lightness",
@@ -5946,7 +5945,7 @@
       "streamUrl": "Stream URL",
       "descriptionOptional": "Description (optional)",
       "whatMakesThisStationWorth": "What makes this station worth keeping",
-      "programmeScheduleLinkOptional": "Programme schedule link (optional)"
+      "programmeScheduleLinkOptional": "Program schedule link (optional)"
     },
     "desktopSelection": {
       "addAllToPlaylist": "Add all to playlist",
@@ -6565,7 +6564,7 @@
     "stationDetails": {
       "visitWebsite": "Visit website",
       "noWebsiteOnFileFor": "No website on file for this station.",
-      "viewCurrentProgramme": "View current programme",
+      "viewCurrentProgramme": "View current program",
       "noProgrammingLinkConfiguredFor": "No programming link configured for this station.",
       "close": "Close"
     },
@@ -6653,7 +6652,7 @@
     },
     "profilePicture": {
       "jpegPngWebpOrGif": "JPEG, PNG, WebP, or GIF. An animated GIF shows its first frame and plays when someone hovers it. The original is kept for full-size use.",
-      "theAvatarColourShowsOnly": "The avatar colour shows only when there is no profile picture.",
+      "theAvatarColourShowsOnly": "The avatar color shows only when there is no profile picture.",
       "profilePicture": "Profile picture"
     },
     "addonPublish": {
@@ -6960,7 +6959,7 @@
       "changeBackdrop": "Change backdrop",
       "changeProfilePicture": "Change profile picture",
       "removeProfilePicture": "Remove profile picture",
-      "removeProfilePictureDescription": "Your avatar colour or the default artwork shows instead.",
+      "removeProfilePictureDescription": "Your avatar color or the default artwork shows instead.",
       "remove": "Remove"
     },
     "profileBackdropSection": {
@@ -6969,7 +6968,7 @@
       "aWideImageBehindYour": "A wide image behind your artist page header. Your channel's slideshow, when set, is shown instead."
     },
     "avatarThemePicker": {
-      "avatarColour": "Avatar colour",
+      "avatarColour": "Avatar color",
       "fillsYourAvatarWhileYou": "Fills your avatar while you have no profile picture.",
       "default": "Default"
     },
@@ -7166,7 +7165,7 @@
       "agmDescription": "Agenda, motions and the annual general meeting.",
       "boardDescription": "Board terms and election results.",
       "discussionsDescription": "Pinned and open co-op topics.",
-      "recordsDescription": "Minutes disputes and governance records."
+      "recordsDescription": "Minutes, disputes and governance records."
     },
     "recordedAtVenuePicker": {
       "recordedAtOptional": "Recorded at (optional)",
@@ -7444,7 +7443,7 @@
       "addSource": "Add source",
       "suggestedFeeds": "Suggested feeds",
       "newsSources": "News sources",
-      "latestNewsMergesTheseFeeds": "From Tahti is always included. Add music-blog presets or your own RSS/Atom feeds; Latest News merges them, newest first.",
+      "latestNewsMergesTheseFeeds": "From Tahti is always included. Add music-blog presets or your own RSS/Atom feeds; Latest news merges them, newest first.",
       "alwaysIncluded": "Always included — same posts as Discover and /news",
       "name": "Name",
       "rssOrAtomUrl": "RSS or Atom URL"
@@ -7959,7 +7958,7 @@
       "streamManager": "Stream manager",
       "settings": "Settings",
       "settingsDescription": "Choose what your channel plays automatically when you are not live.",
-      "programmeInChannelSettings": "Your automatic programme",
+      "programmeInChannelSettings": "Your automatic program",
       "programmeInChannelSettingsDescription": "Rotation, playlists and clips are managed in Channel settings.",
       "openSettings": "Open settings",
       "backToChannelSettings": "Back to Channel settings",
@@ -8357,7 +8356,7 @@
       "cancel": "Cancel",
       "clipsBetweenPrograms": "Clips between programs",
       "managerTitle": "Give your channel a voice",
-      "managerDescription": "Add station IDs, short links and announcements, then choose when each one joins your automatic programme.",
+      "managerDescription": "Add station IDs, short links and announcements, then choose when each one joins your automatic program.",
       "uploadAudio": "Upload audio",
       "recordVoice": "Record voice"
     },
@@ -8376,9 +8375,9 @@
     "studioBrandingView": {
       "signInToDesignYour": "Sign in to design your public channel.",
       "channelDesigner": "Channel Designer",
-      "programmeTitle": "Channel programme",
+      "programmeTitle": "Channel program",
       "programmeHint": "What your channel plays automatically when you are not live is set in Channel settings.",
-      "openProgramme": "Open the channel programme"
+      "openProgramme": "Open the channel program"
     },
     "topListsTab": {
       "contentRankings": "Content rankings",
@@ -9062,7 +9061,7 @@
       "allCountries": "All countries"
     },
     "listenerWidgetsSectionMore": {
-      "latestNews": "Latest News",
+      "latestNews": "Latest news",
       "favorites": "Favorites"
     },
     "channelLayersMenuMore": {
@@ -9139,7 +9138,7 @@
       "branding": "Branding",
       "releaseVisuals": "Release visuals",
       "defaultArtworkStyleForNew": "Default artwork style for new releases.",
-      "howYourChannelPageLooks": "How your channel page looks: layout, blocks and colours.",
+      "howYourChannelPageLooks": "How your channel page looks: layout, blocks and colors.",
       "yourChannelAddressAndA": "Your channel address and a custom domain.",
       "identityDescription": "Your artist name, picture, backdrop, roles, bio and the people behind the project.",
       "linkPageDescription": "One page with all your links, ready to share in your bio.",
@@ -10195,7 +10194,7 @@
       "news": "News",
       "sources": "Sources",
       "moreNews": "more News",
-      "latestNews": "Latest News",
+      "latestNews": "Latest news",
       "allNews": "All news",
       "fromTahti": "From Tahti",
       "loadingNews": "Loading news…",
@@ -12366,7 +12365,7 @@
       "subscribeFanTiers": "Subscribe to {{name}}'s fan tiers",
       "stopWatching": "Stop watching {{name}}",
       "connectedAs": "Connected as {{name}}",
-      "avatarColour": "Avatar colour {{name}}",
+      "avatarColour": "Avatar color {{name}}",
       "titleForImage": "Title for image {{name}}",
       "backTo": "Back to {{name}}",
       "viewImageFull": "View image {{name}} full size",
@@ -12878,7 +12877,7 @@
       "themeWaitingReview": "Waiting for review",
       "couldNotLoadThemes": "Could not load your themes",
       "themeNeedsName": "The theme needs a name.",
-      "themeNoColours": "This theme has no colours to share.",
+      "themeNoColours": "This theme has no colors to share.",
       "couldNotSubmitTheme": "Could not submit the theme",
       "couldNotDeleteTheme": "Could not delete the theme",
       "freshPreview": "Generate a fresh preview before saving.",
@@ -14811,7 +14810,7 @@
     "radioStationViewBatch33": {
       "logoAlt": "{{name}} logo",
       "website": "{{name}} website",
-      "programmeGuide": "{{name}} programme guide",
+      "programmeGuide": "{{name}} program guide",
       "noStationsMatch": "No stations match that filter."
     },
     "radioScheduleViewBatch33": {
@@ -15572,6 +15571,36 @@
       "couldNotPlay": "Could not play {{title}}",
       "couldNotUpdate": "Could not update {{title}}: {{error}}",
       "couldNotDelete": "Could not delete {{title}}: {{error}}"
+    },
+    "uiStringsBatch41": {
+      "pendingApproval": "Pending approval",
+      "moreOptions": "More options",
+      "fewerListeners": "Fewer listeners",
+      "moreListeners": "More listeners",
+      "useVisualizer": "Use",
+      "applyingVisualizer": "Applying…",
+      "visualizerInUse": "In use",
+      "logoBlockDescription": "A logo in the channel page layout, separate from your profile logo.",
+      "pushAgain": "Push again",
+      "legalHoldDocument": "Document",
+      "legalHoldResolution": "Resolution",
+      "keyframeInterval": "Keyframe interval",
+      "presetProfileTune": "Preset / profile / tune",
+      "mentionTracklist": "Tracklist credit",
+      "mentionBio": "Artist description",
+      "mentionAnnouncement": "Channel announcement",
+      "mentionChat": "Channel chat",
+      "mentionRelease": "Release notes",
+      "mentionDiscussion": "Discussion reply",
+      "mention": "Mention",
+      "requestFailed": "Request failed",
+      "statusApproved": "Approved",
+      "statusRejected": "Rejected",
+      "statusPending": "Pending",
+      "filterAll": "All",
+      "filterAny": "Any",
+      "nextBroadcast": "Next",
+      "upcomingBroadcast": "Upcoming {{position}}"
     }
   },
   "studioEditor": {

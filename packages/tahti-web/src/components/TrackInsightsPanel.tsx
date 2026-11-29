@@ -38,7 +38,7 @@ import { StatNumber } from './tahti/StatNumber';
 const PERIOD_OPTIONS: SegmentedControlOption<InsightsPeriod>[] = [
   { id: '7d', label: '7d' },
   { id: '30d', label: '30d' },
-  { id: 'all', label: 'All time' },
+  { id: 'all', label: 'all' },
 ];
 
 const EMPTY_HOURS = Array.from({ length: 24 }, () => 0);
@@ -126,7 +126,11 @@ export function TrackInsightsPanel({
       <div className="flex justify-end">
         <SegmentedControl
           aria-label={t('trackInsightsPanel.period')}
-          options={PERIOD_OPTIONS}
+          options={PERIOD_OPTIONS.map((option) =>
+            option.id === 'all'
+              ? { ...option, label: t('library.allTime') }
+              : option,
+          )}
           value={period}
           onChange={setPeriod}
         />
@@ -179,8 +183,8 @@ export function TrackInsightsPanel({
                   <ListeningClock
                     values={hourlyUsers}
                     labels={{
-                      busiestHour: 'Busiest hour',
-                      busiestHourValue: 'Listeners',
+                      busiestHour: t('library.busiestHour'),
+                      busiestHourValue: t('streamStats.listeners'),
                     }}
                     formatValue={formatListeners}
                     formatHour={formatHour}
@@ -219,8 +223,8 @@ export function TrackInsightsPanel({
                     labels={{
                       months: monthLabelsShort(),
                       weekdays: weekdayLabelsShort(),
-                      legendLess: 'Fewer listeners',
-                      legendMore: 'More listeners',
+                      legendLess: t('uiStringsBatch41.fewerListeners'),
+                      legendMore: t('uiStringsBatch41.moreListeners'),
                     }}
                     colorScheme={isDark ? 'dark' : 'light'}
                     formatValue={formatListeners}

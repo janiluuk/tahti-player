@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 
-import { useTranslation } from '@tahti-player/i18n';
+import { i18n, useTranslation } from '@tahti-player/i18n';
 import {
   Box,
   DataTable,
@@ -32,7 +32,7 @@ import { formatEuroCents, ledgerCategoryLabel } from '../lib/ledgerCategory';
 function rejectedReason(result: PromiseRejectedResult): string {
   return result.reason instanceof Error
     ? result.reason.message
-    : 'Request failed';
+    : i18n.t('web:uiStringsBatch41.requestFailed');
 }
 
 function centsLabel(raw: string) {

@@ -81,7 +81,27 @@ function mockCalendarRows(): CalendarEvent[] {
       channelSlug: 'northern-lights',
       avatarUrl: null,
     },
+    {
+      ...normalizeEvent({
+        id: 'evt-mock-month-opener',
+        title: 'Month opener at Kaiku',
+        description: 'Monthly club night that opens the calendar month.',
+        place: 'Kaiku',
+        location: 'Helsinki, Finland',
+        startAt: monthOpenerStart(base).toISOString(),
+        status: 'PUBLISHED',
+        imageUrl: null,
+      }),
+      ...MOCK_HOST,
+    },
   ];
+}
+
+/** 19:00 on the 1st of the current month, so the mock calendar's current
+ * month is never empty (the other rows sit 2+ days ahead of now). */
+function monthOpenerStart(now: number): Date {
+  const date = new Date(now);
+  return new Date(date.getFullYear(), date.getMonth(), 1, 19, 0, 0);
 }
 
 /** Public events between `from` and `to` (at most 92 days), optionally for

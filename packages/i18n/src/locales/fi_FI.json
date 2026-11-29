@@ -5497,7 +5497,6 @@
       "appearance": "Ulkoasu"
     },
     "adminDashboard": {
-      "dashboard": "Kojelauta",
       "statusChecks": "Tilatarkistukset",
       "viewLogs": "Näytä lokit",
       "viewDetails": "Näytä tiedot",
@@ -15572,6 +15571,36 @@
       "couldNotPlay": "Kappaletta {{title}} ei voitu toistaa",
       "couldNotUpdate": "Kappaletta {{title}} ei voitu päivittää: {{error}}",
       "couldNotDelete": "Kappaletta {{title}} ei voitu poistaa: {{error}}"
+    },
+    "uiStringsBatch41": {
+      "pendingApproval": "Odottaa hyväksyntää",
+      "moreOptions": "Lisää vaihtoehtoja",
+      "fewerListeners": "Vähemmän kuuntelijoita",
+      "moreListeners": "Enemmän kuuntelijoita",
+      "useVisualizer": "Käytä",
+      "applyingVisualizer": "Otetaan käyttöön…",
+      "visualizerInUse": "Käytössä",
+      "logoBlockDescription": "Logo kanavasivun asettelussa, erillään profiilisi logosta.",
+      "pushAgain": "Lähetä uudelleen",
+      "legalHoldDocument": "Asiakirja",
+      "legalHoldResolution": "Päätös",
+      "keyframeInterval": "Avainkuvaväli",
+      "presetProfileTune": "Esiasetus / profiili / viritys",
+      "mentionTracklist": "Kappalelistan maininta",
+      "mentionBio": "Artistin kuvaus",
+      "mentionAnnouncement": "Kanavan tiedote",
+      "mentionChat": "Kanavan chat",
+      "mentionRelease": "Julkaisun tiedot",
+      "mentionDiscussion": "Keskusteluvastaus",
+      "mention": "Maininta",
+      "requestFailed": "Pyyntö epäonnistui",
+      "statusApproved": "Hyväksytty",
+      "statusRejected": "Hylätty",
+      "statusPending": "Odottaa",
+      "filterAll": "Kaikki",
+      "filterAny": "Mikä tahansa",
+      "nextBroadcast": "Seuraava",
+      "upcomingBroadcast": "Tuleva {{position}}"
     }
   },
   "studioEditor": {

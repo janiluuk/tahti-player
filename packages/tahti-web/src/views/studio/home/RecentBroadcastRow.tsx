@@ -1,5 +1,5 @@
 import { useTranslation } from '@tahti-player/i18n';
-import { ButtonLink } from '@tahti-player/ui';
+import { ButtonLink, MediaArtwork } from '@tahti-player/ui';
 
 import { type RecentBroadcast } from '../../../api/broadcast';
 import { ListingDate } from '../../../components/ListingDate';
@@ -22,9 +22,12 @@ export function RecentBroadcastRow({
 
   return (
     <li className="border-border flex flex-wrap items-center gap-3 border-b px-4 py-3 last:border-b-0">
-      <span className="bg-accent-red/15 text-accent-red-strong flex size-9 shrink-0 items-center justify-center rounded-lg text-sm">
-        ●
-      </span>
+      <MediaArtwork
+        alt=""
+        seed={broadcast.soundId ?? broadcast.id}
+        size="sm"
+        className="size-9 shrink-0 rounded-lg"
+      />
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-bold">{title}</p>
         <p className="text-foreground-secondary text-xs break-words">

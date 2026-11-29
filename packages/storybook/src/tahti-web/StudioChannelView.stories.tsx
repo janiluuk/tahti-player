@@ -75,7 +75,7 @@ export const Settings: Story = {
     const canvas = await expectPage(canvasElement, 'Settings');
     await expect(
       await canvas.findByRole('heading', {
-        name: '24/7 automatic programme',
+        name: '24/7 automatic program',
       }),
     ).toBeInTheDocument();
     const clipsToggle = canvas.getByRole('switch', {

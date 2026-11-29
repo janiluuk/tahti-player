@@ -112,7 +112,7 @@ export function StudioCollectionMoreMenu({
     <>
       <Popover
         anchor="bottom end"
-        tooltip={{ content: 'More options', side: 'top' }}
+        tooltip={{ content: t('uiStringsBatch41.moreOptions'), side: 'top' }}
         trigger={
           <Button
             variant="text"

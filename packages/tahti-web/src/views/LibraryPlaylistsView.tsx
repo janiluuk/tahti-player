@@ -18,6 +18,7 @@ import {
   PageErrorBanner,
   PageLoading,
 } from '../components/PageStates';
+import { hasStudioAccess } from '../lib/accountRoles';
 import { placeholderArtworkUrl } from '../lib/placeholderArt';
 import { apiResult, useSnapshotFetch } from '../lib/useSnapshotFetch';
 import { useAuthStore } from '../stores/authStore';
@@ -32,6 +33,7 @@ export function LibraryPlaylistsView() {
   const userId = useAuthStore((s) => s.user?.id ?? null);
   const username = useAuthStore((s) => s.user?.username ?? null);
   const hydrated = useAuthStore((s) => s.hydrated);
+  const canCreate = useAuthStore((s) => hasStudioAccess(s.user));
   const favoritePlaylists = useLibraryStore((s) => s.favoritePlaylists);
   const toggleFavoritePlaylist = useLibraryStore(
     (s) => s.toggleFavoritePlaylist,
@@ -108,7 +110,7 @@ export function LibraryPlaylistsView() {
           title={t('library.playlists.emptyTitle')}
           description={t('library.playlists.emptyDescription')}
           action={
-            userId ? (
+            canCreate ? (
               <ButtonLink to="/studio/collections" size="sm">
                 <PlusIcon size={14} aria-hidden className="mr-1.5" />
                 {t('library.playlists.create')}
@@ -185,10 +187,16 @@ export function LibraryPlaylistsView() {
           title={t('library.playlists.noMatchesTitle')}
           description={t('library.playlists.noMatchesDescription')}
           action={
-            <ButtonLink to="/studio/collections" size="sm" variant="secondary">
-              <ListMusicIcon size={14} aria-hidden className="mr-1.5" />
-              {t('library.playlists.create')}
-            </ButtonLink>
+            canCreate ? (
+              <ButtonLink
+                to="/studio/collections"
+                size="sm"
+                variant="secondary"
+              >
+                <ListMusicIcon size={14} aria-hidden className="mr-1.5" />
+                {t('library.playlists.create')}
+              </ButtonLink>
+            ) : undefined
           }
         />
       ) : null}

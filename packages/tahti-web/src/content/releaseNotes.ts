@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.493',
+    version: '0.0.498',
     sections: [
       {
         id: 'listen',
@@ -71,6 +71,10 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Setting your password from an invite link no longer flashes a false “invalid or expired link” error after it worked. A link that really is used up or expired now says so clearly and offers Log in or a new link.',
           'Upcoming events now live only on Discover, where you go to find things to do, so Home stays about music you can play right away.',
           'Upcoming events on Discover is now one event poster at a time, glowing in the colours of its picture. Flip through with the arrows, a swipe or drag, or the arrow keys, and it loops back to the start. Start times use the 24-hour clock, with small icons for time, host and place.',
+          'Listeners are no longer sent to Studio from Library: Create playlist and Open Branding only show for accounts that can use Studio.',
+          'Dates on Feed stories sit on a dark chip, so they stay readable on bright artwork.',
+          'The comment box on an event page uses the full width of its panel instead of a narrow strip beside the button.',
+          'More of Tahti speaks Finnish: support request status, radio station details, track insights, the visualizer picker, mention labels and filter choices.',
         ],
       },
       {
@@ -88,6 +92,9 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Go live keeps the normal Studio and Broadcast navigation visible, and Studio → Broadcast shows one Stream manager with a play button that matches the player bar.',
           'Sections you hide on your artist page (bio, gallery, feed and the rest) now stay hidden for every visitor and on your other devices, not just in the browser you hid them in.',
           'If the board’s daily check sees unusual download activity on your channel, you get a notification saying so, in Finnish or English, before anything about your units changes.',
+          'Scheduled broadcasts and Recent broadcasts on Studio home show artwork instead of an empty banner or a dot, and the Next / Upcoming labels are in Finnish too.',
+          'The live preview beside Studio → Profile shows the same profile picture as your profile header.',
+          'The set and group pickers on a track show artwork for every entry, and the Sounds search no longer has an empty box at its end.',
         ],
       },
       {
@@ -110,6 +117,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'A user in Admin → Users opens on Overview, Account and Tracks tabs. Tracks lists everything they uploaded, so you can play a track, make it public or private, or delete it without leaving the account.',
           'Admin → Platform → Encoding queue shows upload transcode jobs by state and refreshes itself every few seconds. Retry or remove a job, pause the queue, see how long a job has been running, and re-queue stuck uploads in one place.',
           'Adding tracks to Tahti Radio’s playlist no longer loses the ones you picked when you search again: tick tracks across searches, use Select all shown, and see exactly how many were added if one fails. Board members also get an edit-playlist pencil on the radio player.',
+          'The first Admin page is called Overview, the same as its tab, without a Status checks link that only jumped to the panel below it.',
         ],
       },
     ],

@@ -2,17 +2,23 @@
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import type { AuthUser } from '../api/types';
 import * as userMedia from '../api/user-media';
+import { useAuthStore } from '../stores/authStore';
 import { renderWithRouter } from '../test/renderWithRouter';
 import { LibraryMediaView } from './LibraryMediaView';
 
 describe('LibraryMediaView', () => {
   afterEach(() => {
+    useAuthStore.setState({ user: null });
     cleanup();
     vi.restoreAllMocks();
   });
 
   it('says the media failed to load instead of "No media files yet"', async () => {
+    useAuthStore.setState({
+      user: { username: 'artist', role: 'ARTIST' } as AuthUser,
+    });
     const fetch = vi.spyOn(userMedia, 'fetchUserMedia').mockResolvedValue({
       data: [],
       meta: { source: 'api', reason: 'HTTP 502' },
@@ -31,6 +37,19 @@ describe('LibraryMediaView', () => {
     expect(
       screen.getByRole('link', { name: 'Open Branding' }).getAttribute('href'),
     ).toBe('/studio/profile/branding');
+  });
+
+  it('sends only artists to Branding from the empty state', async () => {
+    useAuthStore.setState({
+      user: { username: 'listener', role: 'LISTENER' } as AuthUser,
+    });
+    vi.spyOn(userMedia, 'fetchUserMedia').mockResolvedValue({
+      data: [],
+      meta: { source: 'api' },
+    });
+    await renderWithRouter(<LibraryMediaView />, { paths: ['/library/files'] });
+    expect(await screen.findByText(/No media files yet/)).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Open Branding' })).toBeNull();
   });
 
   it('filters by kind and clears the filter from the empty state', async () => {

@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { parseDiscoverSearch } from '../lib/discoverTabs';
-import { googleCalendarUrl } from './event-calendar';
-import { normalizeEvent, normalizeEventGallery } from './events';
+import { fetchEventCalendar, googleCalendarUrl } from './event-calendar';
+import { fetchMyEvents, normalizeEvent, normalizeEventGallery } from './events';
 
 describe('event calendar helpers', () => {
   it('fills the fields an older API leaves out', () => {
@@ -60,5 +60,31 @@ describe('event calendar helpers', () => {
     expect(parseDiscoverSearch({ tab: 'artists', view: 'calendar' })).toEqual({
       tab: 'artists',
     });
+  });
+});
+
+describe('mock event dates', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllEnvs();
+  });
+
+  it('lists a current-month event on the last day of a month', async () => {
+    vi.stubEnv('VITE_FORCE_MOCK', '1');
+    vi.useFakeTimers({ now: new Date(2026, 10, 30, 12) });
+    const from = new Date(2026, 10, 1);
+    const to = new Date(2026, 11, 1);
+    const { data } = await fetchEventCalendar({ from, to });
+    expect(data.length).toBeGreaterThan(0);
+  });
+
+  it('leaves the mock artist both upcoming and past events', async () => {
+    vi.stubEnv('VITE_FORCE_MOCK', '1');
+    vi.useFakeTimers({ now: new Date(2030, 2, 10, 12) });
+    const now = Date.now();
+    const { data } = await fetchMyEvents();
+    const starts = data.map((event) => new Date(event.startAt).getTime());
+    expect(starts.some((start) => start >= now)).toBe(true);
+    expect(starts.some((start) => start < now)).toBe(true);
   });
 });
