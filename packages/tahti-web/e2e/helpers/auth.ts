@@ -57,10 +57,13 @@ export async function signInAsBoard(page: Page): Promise<void> {
 export async function acknowledgeGuidelines(page: Page): Promise<void> {
   await page.evaluate(() => {
     try {
-      localStorage.setItem(
-        'tahti-web-mock-notifications-dismissed',
-        JSON.stringify(['notification-mock-sticky-policy']),
-      );
+      // Merge rather than overwrite: a spec that marked notifications read
+      // keeps them read when it navigates through this helper.
+      const key = 'tahti-web-mock-notifications-dismissed';
+      const stored: unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
+      const ids = new Set(Array.isArray(stored) ? stored : []);
+      ids.add('notification-mock-sticky-policy');
+      localStorage.setItem(key, JSON.stringify([...ids]));
     } catch {
       return;
     }
