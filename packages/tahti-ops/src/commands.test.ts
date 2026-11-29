@@ -18,6 +18,7 @@ describe('shortcut commands', () => {
   afterEach(() => {
     logSpy.mockRestore();
     errorSpy.mockRestore();
+    vi.unstubAllEnvs();
   });
 
   const output = () =>
@@ -172,6 +173,48 @@ describe('shortcut commands', () => {
     logSpy.mockClear();
     await main(['stack', 'down', '--dry-run']);
     expect(output()).toContain('dry-run: stack down');
+  });
+
+  it('dry-runs the next ops inventory commands', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'tahti-ops-org-'));
+    mkdirSync(join(root, 'scripts'));
+    for (const name of [
+      'status-monitor.sh',
+      'stack-screenshots.sh',
+      'db-migrate-deploy.sh',
+      'init-secrets.sh',
+      'init-minio-buckets.sh',
+      'backup.sh',
+    ]) {
+      writeFileSync(join(root, 'scripts', name), '#!/bin/bash\n');
+    }
+    vi.stubEnv('TAHTI_ORG_ROOT', root);
+
+    for (const command of [
+      ['stack', 'status', '--dry-run'],
+      ['stack', 'screenshots', '--dry-run'],
+      ['deploy', 'migrate', '--image', '--dry-run'],
+      ['init', 'secrets', '--dry-run'],
+      ['init', 'buckets', '--dry-run'],
+      ['backup', 'run', '--dry-run'],
+      ['backup', 'postgres', '--dry-run'],
+      ['backup', 'minio', '--dry-run'],
+      ['backup', 'restore-test', '--dry-run'],
+    ]) {
+      expect(await main(command)).toBe(0);
+    }
+
+    expect(output().split('\n')).toEqual([
+      'dry-run: stack status',
+      'dry-run: stack screenshots',
+      'dry-run: deploy migrate',
+      'dry-run: init secrets',
+      'dry-run: init buckets',
+      'dry-run: backup run',
+      'dry-run: backup postgres',
+      'dry-run: backup minio',
+      'dry-run: backup restore-test',
+    ]);
   });
 
   it('dry-runs the local CI check chain', async () => {

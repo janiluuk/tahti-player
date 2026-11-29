@@ -19,6 +19,11 @@ const TARGETS = {
     label: 'deploy minio',
     allowArgs: ['--bootstrap-env'],
   },
+  migrate: {
+    script: 'db-migrate-deploy.sh',
+    label: 'deploy migrate',
+    allowArgs: ['--image'],
+  },
 };
 
 /** Targets built and shipped from this repo (not tahti-org scripts). */

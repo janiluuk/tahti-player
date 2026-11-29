@@ -39,7 +39,6 @@ Split out of [next-50.md](next-50.md). One file per slice. The parent file stays
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
-| open    | [master-settings-a11y-ci.md](master-settings-a11y-ci.md) | Settings axe journeys time out because the shared settle helper only recognizes main surfaces |
 | partial | [seo-canonical-host.md](seo-canonical-host.md) | Apex host, OG image, per-route canonical for crawlers (0.0.474); left (tahti-org): stack APP_URL, stable collection OG image URLs, raster channel OG images |
 | blocked | [radio-admin-playlist-ux.md](radio-admin-playlist-ux.md) | Manager UX done (on-air by sound id, order, phone layout, short labels); left (tahti-org): store now-playing sound id so "Next:" stops matching by title |
 | partial | [ui-performance-audit.md](ui-performance-audit.md) | Screen-sized backdrops, still mode without GPU, no per-tick table re-render (0.0.475, 10-13 → 60 fps in software mode); shared matchMedia cache (0.0.485), event banner still path + live frame monitor (0.0.487); event page 60 fps without GPU; left: Firefox on a real software-WebGL machine |
@@ -65,7 +64,7 @@ Split out of [next-50.md](next-50.md). One file per slice. The parent file stays
 | open    | [e2e-coverage-gap.md](e2e-coverage-gap.md) | Every mock spec in the CI glob (2026-11-23); left: collection player placement, 2 product findings |
 | open    | [navigation-flow-audit.md](navigation-flow-audit.md) | Back-link convention + checks; left: cross-section trail on phones (design call) |
 | partial | [auth-refresh-tokens.md](auth-refresh-tokens.md) | JWT access + refresh: org #880 + web + CLI `--device` shipped; desktop keychain plugin + cookie cutover remain |
-| partial | [tahti-ops-cli.md](tahti-ops-cli.md) | Fold scripts/; storybook surfaces + close-external-issue wrapped; desktop shims deprecated toward `tahti-ops desktop` |
+| partial | [tahti-ops-cli.md](tahti-ops-cli.md) | Fold scripts/; status/screenshots, migrate, init and core backup actions now wrapped; remaining inventory is in the todo |
 | partial | [listening-party.md](listening-party.md) | Digital-only v1 merged (tahti-org#1029, tahti-player#1704); real-API check after deploy, then playout, formats/pre-orders/physical |
 | partial | [listening-parties-discover.md](listening-parties-discover.md) | Discover → Parties tab, widget and row reminders shipped; left: non-artist hosting and Studio filter product calls |
 | partial | [full-player-living-backdrop.md](full-player-living-backdrop.md) | Living static backdrop, cover glow, ping-pong names and 4 title transitions built (0.0.488); listeners can pick it in Settings → Appearance (0.0.491); left: pick the default transition (stays `fade` until the user picks) |

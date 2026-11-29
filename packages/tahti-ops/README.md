@@ -51,13 +51,23 @@ pnpm tahti-ops env preset ratelimit-loose --dry-run
 # local compose (needs Docker + ../tahti-org)
 pnpm tahti-ops stack up [--seed] [--no-cache]
 pnpm tahti-ops stack down
+pnpm tahti-ops stack status
+pnpm tahti-ops stack screenshots   # after stack up --seed
 pnpm tahti-ops stack smoke --dry-run
 pnpm tahti-ops stack smoke
 
 # local CI gate
 pnpm tahti-ops check ci --dry-run
 
-# backup ages
+# one-time production initialization
+pnpm tahti-ops init secrets
+pnpm tahti-ops init buckets
+
+# backups
+pnpm tahti-ops backup run
+pnpm tahti-ops backup postgres
+pnpm tahti-ops backup minio
+pnpm tahti-ops backup restore-test
 pnpm tahti-ops backup status --dry-run
 pnpm tahti-ops backup status
 
@@ -79,6 +89,8 @@ pnpm tahti-ops package flatpak flathub 1.48.0 --dry-run   # CI: update-flathub.y
 
 # production deploys (needs SSH to the fleet)
 pnpm tahti-ops deploy stack --dry-run
+DATABASE_URL=postgresql://… pnpm tahti-ops deploy migrate
+DATABASE_URL=postgresql://… TAG=abc1234 pnpm tahti-ops deploy migrate --image
 pnpm tahti-ops deploy all
 ```
 
@@ -92,7 +104,12 @@ Progress lines go to stderr (`→` / `✓` / `✗`); script stdout is unchanged.
 | `../tahti-org/scripts/stack-env.sh …` | `pnpm tahti-ops env …` |
 | `../tahti-org/scripts/stack-up.sh` | `pnpm tahti-ops stack up` / `stack down` |
 | `../tahti-org/scripts/stack-smoke.sh` | `pnpm tahti-ops stack smoke` |
-| `../tahti-org/scripts/backup.sh status` | `pnpm tahti-ops backup status` |
+| `../tahti-org/scripts/status-monitor.sh` | `pnpm tahti-ops stack status` |
+| `../tahti-org/scripts/stack-screenshots.sh` | `pnpm tahti-ops stack screenshots` |
+| `../tahti-org/scripts/init-secrets.sh` | `pnpm tahti-ops init secrets` |
+| `../tahti-org/scripts/init-minio-buckets.sh` | `pnpm tahti-ops init buckets` |
+| `../tahti-org/scripts/backup.sh …` | `pnpm tahti-ops backup run\|postgres\|minio\|restore-test\|status` |
+| `../tahti-org/scripts/db-migrate-deploy.sh` | `pnpm tahti-ops deploy migrate` |
 | `../tahti-org/scripts/deploy_prod.sh` | `pnpm tahti-ops deploy stack` |
 | `../tahti-org/scripts/deploy_worker_remote.sh` | `pnpm tahti-ops deploy worker` |
 | `../tahti-org/scripts/deploy_minio_remote.sh` | `pnpm tahti-ops deploy minio` |
@@ -148,4 +165,3 @@ them to the GitHub Release. The workflow reads the repository secrets
 `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. **Release Player** calls it
 after the desktop release only when the repository variable
 `ANDROID_RELEASES_ENABLED` is `true`.
-
