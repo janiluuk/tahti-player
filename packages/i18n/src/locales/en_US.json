@@ -6740,7 +6740,7 @@
     },
     "selectsGenerateDialog": {
       "fillFromTheTopList": "Fill from the top list",
-      "picksThe10MostPlayed": "Picks the 10 most-played public tracks that aren't in the rotation yet, topped up with the newest uploads if there aren't enough.",
+      "picksTenArtists": "Picks 10 public tracks that aren't in the rotation yet, one per artist, most played first and then the newest. Your own tracks are left out.",
       "cancel": "Cancel",
       "howToFillTheRotation": "How to fill the rotation"
     },
@@ -7286,7 +7286,7 @@
       "contentTypes": "Content types",
       "thisContentTypeIsNot": "This content type is not available from the Selects API",
       "searchContent": "Search content",
-      "searchTracksByTitle": "Search tracks by title…",
+      "searchTitleOrArtist": "Search by title or artist…",
       "availableTracks": "Available tracks",
       "removeTrackTitle": "Remove from rotation?",
       "removeTrackDescription": "Remove “{{title}}” from the Tahti Selects playlist.",
@@ -8917,7 +8917,7 @@
       "contentTypes": "Content types",
       "tracks": "Tracks",
       "searchContent": "Search content",
-      "searchTracksByTitle": "Search by title…",
+      "searchTitleOrArtist": "Search by title or artist…",
       "availableTracks": "Available tracks",
       "noTracksMatch": "No tracks match “{{query}}”.",
       "noEligibleTracks": "No tracks to add.",

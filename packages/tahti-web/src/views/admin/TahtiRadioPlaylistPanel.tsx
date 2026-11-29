@@ -350,7 +350,7 @@ export function TahtiRadioPlaylistPanel() {
               onSearchChange={setQuery}
               searchLabel={t('tahtiRadioPlaylistPanel.searchContent')}
               searchPlaceholder={t(
-                'tahtiRadioPlaylistPanel.searchTracksByTitle',
+                'tahtiRadioPlaylistPanel.searchTitleOrArtist',
               )}
             />
             {selectable.length > 0 ? (

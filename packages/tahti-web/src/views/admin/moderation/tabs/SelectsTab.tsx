@@ -460,7 +460,7 @@ export function SelectsTab() {
               searchValue={query}
               onSearchChange={setQuery}
               searchLabel={t('selectsTab.searchContent')}
-              searchPlaceholder={t('selectsTab.searchTracksByTitle')}
+              searchPlaceholder={t('selectsTab.searchTitleOrArtist')}
             />
             <div className="border-border min-h-0 overflow-auto rounded-md border">
               {browseError ? (

@@ -42,7 +42,7 @@ export function SelectsGenerateDialog({
         {t('selectsGenerateDialog.fillFromTheTopList')}
       </Dialog.Title>
       <Dialog.Description>
-        {t('selectsGenerateDialog.picksThe10MostPlayed')}
+        {t('selectsGenerateDialog.picksTenArtists')}
       </Dialog.Description>
       <SegmentedControl<SelectsGenerateMode>
         aria-label={t('selectsGenerateDialog.howToFillTheRotation')}
