@@ -4,7 +4,7 @@ description: A first look at Tahti, playing your first track, and where to go ne
 
 # Getting started
 
-Tahti is a nonprofit broadcasting platform for independent artists, run by its members. Listening is free, with no ads and no tracking. The same app runs in the browser at [tahti.live](https://tahti.live) and as a [desktop app](desktop/installation.md) for Linux, macOS and Windows; the desktop app adds a library for the music files on your computer.
+Tahti is a nonprofit broadcasting platform for independent artists, run by its members. Listening is free, with no ads and no tracking. The same app runs in the browser at [tahti.live](https://tahti.live) as apps for Android and iOS phones, and as a [desktop app](desktop/installation.md) for Linux, macOS and Windows; the desktop app adds a library for the music files on your computer.
 
 ## Listener or artist?
 

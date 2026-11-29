@@ -2,37 +2,106 @@
 
 **Tahti Player** is the app for [Tahti](https://tahti.live), a Finnish nonprofit broadcasting platform owned by its members. Independent artists run their own channels: they go live, publish music and earn directly from their fans. Listeners tune in without ads or tracking. The community runs the platform together.
 
-It runs in the browser at **[tahti.live](https://tahti.live)** and as a desktop app for Windows, macOS and Linux. iOS and Android supported for mobile. Native chromecast / airplay support.
+## Get the app
 
-<picture><source media="(prefers-color-scheme: light)" srcset="./packages/tahti-web/docs/redesign-shots/listen-home-v1--light.png" /><img src="./packages/tahti-web/docs/redesign-shots/listen-home-v1.png" alt="Listen home with favorites, Tahti Radio and channel discovery" /></picture>
+Tahti works the same on every screen:
+
+| Where | How |
+| --- | --- |
+| **Browser** | [tahti.live](https://tahti.live), no install needed |
+| **Phones** | Apps for Android and iOS |
+| **Windows** | Desktop app |
+| **macOS** | Desktop app |
+| **Linux** | Desktop app (Flatpak, Snap and AUR packages) |
+
+Play to your speakers with Chromecast and AirPlay.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/listen-home--light.png" /><img src="./docs/screenshots/readme/listen-home.png" alt="Listen home with radio stations, Tahti Selects and new releases" /></picture>
 
 ## For listeners
 
 Free to use, no account needed to listen.
 
 - **Live channels and archives.** Watch artists broadcast live, or replay past shows and tracks.
-- **Tahti Radio.** A 24/7 stream with a weekly schedule of live shows, plus a curated set of Finnish internet radio stations.
-- **Discover.** New releases, trending tracks, upcoming shows, venues, artist profiles and **Groups** — public artist collectives that share one playlist (join, listen together as a Jam).
-- **Chat.** Talk with the artist and other listeners during a broadcast, with live emoji reactions.
-- **Your library.** Follow artists, like and repost tracks, build playlists and pick up where you left off.
+- **Tahti Radio.** A 24/7 stream with a weekly schedule of live shows, plus Finnish internet radio stations. Add your own stations by URL.
+- **Discover.** New releases, trending tracks, events, venues, artist profiles, listening parties and **Groups** (artist collectives that share one playlist).
+- **A Listen page you arrange.** Reorder sections, add widgets such as Latest news or a Spotify artist, and hide what you don't use.
+- **Player.** Queue, waveform seek bar, a full-screen player with 3D visualizers and a backdrop that follows the artwork. Your track resumes where you left off after a refresh.
+- **Listen together.** Start a **Jam** to share one queue with friends, or join an artist's **listening party** at a set time.
+- **Chat and comments.** Talk with the artist and other listeners during a broadcast, react with emoji, and comment at a moment in a track.
+- **Your library.** Favorites, playlists (including collaborative ones), listening history and stats, and the channels you follow.
+- **Events.** A calendar of upcoming shows with Google Calendar and iCal links.
 - **Support artists directly.** Subscribe to an artist, buy tracks, and unlock fan-only downloads and chat rooms.
+- **Your look.** Light and dark modes, community themes and add-ons, in English or Finnish.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="./packages/tahti-web/docs/redesign-shots/listen-channel-v1--light.png" /><img src="./packages/tahti-web/docs/redesign-shots/listen-channel-v1.png" alt="Channel page with live stage, archive and chat" /></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/channel--light.png" /><img src="./docs/screenshots/readme/channel.png" alt="Artist channel page with followers, tracks and waveforms" /></picture>
+
+<table>
+  <tr>
+    <td width="50%"><picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/radio--light.png" /><img src="./docs/screenshots/readme/radio.png" alt="Radio with the live channel and the station grid" /></picture></td>
+    <td width="50%"><picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/discover--light.png" /><img src="./docs/screenshots/readme/discover.png" alt="Discover with new releases, events and artists" /></picture></td>
+  </tr>
+  <tr>
+    <td><picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/release--light.png" /><img src="./docs/screenshots/readme/release.png" alt="Release page with its tracks" /></picture></td>
+    <td><picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/library--light.png" /><img src="./docs/screenshots/readme/library.png" alt="Library with favorites, playlists, history and following" /></picture></td>
+  </tr>
+</table>
 
 ## For artists
 
-Your channel, your music, your income.
+Your channel, your music, your income. Everything lives in **Studio**.
 
-- **Go live.** Stream from OBS to your channel and to other platforms at the same time. Invite guests into a green room before the show.
-- **Publish.** Upload tracks, build releases and albums with full credits, and share them with smart links and embeds.
-- **Program your channel.** Schedule shows and keep a 24/7 rotation running when you're offline.
-- **Your own artist page.** Every channel gets `yourname.tahti.live`, a page you design yourself in the Channel Designer: colors, header style (solid, video or image, slideshow, visualization, gradient), the player stage and visualizer, which sections show, a top bar announcement, and saved looks to switch between. Use your own domain from **Settings → Channel & chat → Username & domain**. See [Your channel and profile](packages/docs/user-manual/studio/your-channel.md).
-- **Design it.** Set your logo, gallery and press kit.
-- **Earn.** Offer fan subscription tiers and paid tracks, and get paid out through Stripe. Distribute to streaming services from the studio.
-- **Grow.** See who listens, which links get clicked and how downloads convert. Send updates to your subscribers and auto-post releases to Mastodon and Bluesky.
-- **Groups.** Start or join an artist collective from Studio → Groups. Members submit sounds to a shared playlist; the public finds groups under Discover → Groups.
+<picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/studio-home--light.png" /><img src="./docs/screenshots/readme/studio-home.png" alt="Studio home with recent activity, broadcasts and section tiles" /></picture>
 
-<picture><source media="(prefers-color-scheme: light)" srcset="./packages/tahti-web/docs/redesign-shots/studio-go-live-v1--light.png" /><img src="./packages/tahti-web/docs/redesign-shots/studio-go-live-v1.png" alt="Go Live wizard with OBS connection details" /></picture>
+**Music**
+- **Upload** tracks, or import sets from hearthis.at with their cover art.
+- **Crop images as you upload.** Covers, profile pictures and banners open a simple crop step and are resized to fit, so they always look right.
+- **Track editor.** Trim, cut and fade on a zoomable waveform, split stems, and render a new version.
+- **Mastering** in the browser before you publish.
+- **Releases and albums** with track order and full credits, distribution to streaming services, smart links and embeds for your website.
+
+**Broadcast**
+- **Go live** from OBS or the browser with a step-by-step wizard, stream to other platforms at the same time, and record every show.
+- **Green room.** Invite guests and check their audio before you go on air.
+- **Schedule and shows.** Plan broadcasts, series and episodes, post events and host listening parties.
+- **24/7 radio.** Your channel keeps playing your music when you're offline.
+- **Stream overlays.** Design a "now playing" overlay for OBS.
+
+**Channel**
+- **Your own artist page** at `yourname.tahti.live`, designed in the **Channel Designer**:
+  - colors and header style (solid, gradient, video or image, slideshow, visualization);
+  - the player stage and visualizer;
+  - which sections show, a top bar announcement and saved looks.
+  
+  Or use your own domain. See [Your channel and profile](packages/docs/user-manual/studio/your-channel.md).
+- **Profile.** Logo, gallery, press kit, links and band members.
+
+**Fans and income**
+- **Fan subscriptions** with tiers, paid tracks and a store, paid out through Stripe.
+- **Posts, newsletter and fans chat** for your subscribers. New releases can post themselves to Mastodon and Bluesky.
+- **Stats and insights.** Plays, listeners, which links get clicked and how downloads convert.
+- **Groups.** Start or join an artist collective; members submit sounds to a shared playlist.
+
+<table>
+  <tr>
+    <td width="50%"><picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/studio-go-live--light.png" /><img src="./docs/screenshots/readme/studio-go-live.png" alt="Go live wizard with show info, stream credentials and green room steps" /></picture></td>
+    <td width="50%"><picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/channel-designer--light.png" /><img src="./docs/screenshots/readme/channel-designer.png" alt="Channel Designer with live page preview and header style controls" /></picture></td>
+  </tr>
+  <tr>
+    <td><picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/studio-stats--light.png" /><img src="./docs/screenshots/readme/studio-stats.png" alt="Studio stats with plays, listeners and top tracks" /></picture></td>
+    <td><picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/governance--light.png" /><img src="./docs/screenshots/readme/governance.png" alt="Co-op governance with motions and votes" /></picture></td>
+  </tr>
+</table>
+
+## On your phone
+
+The phone layout puts Listen, Radio, Discover, Studio and More in a bottom bar, and every Studio tool works on a small screen.
+
+<p>
+  <picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/phone-listen--light.png" /><img src="./docs/screenshots/readme/phone-listen.png" alt="Listen on a phone" width="260" /></picture>
+  &nbsp;
+  <picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/phone-channel--light.png" /><img src="./docs/screenshots/readme/phone-channel.png" alt="Artist channel on a phone" width="260" /></picture>
+</p>
 
 ## For the community
 
@@ -48,15 +117,16 @@ Tahti is a nonprofit, and its members decide how it is run.
 
 Everything from the web app, plus:
 
-- A local music library: import folders, iTunes / Music.app libraries and hearthis.at or SoundCloud sets, with smart playlists and volume normalization.
-- Control from other devices: a phone remote, MPD clients and Discord status.
-- A built-in [MCP](https://modelcontextprotocol.io/) server, so AI agents on your computer can control playback and search Tahti. See [`packages/docs/integrations/mcp-server.md`](./packages/docs/integrations/mcp-server.md).
+- **Local music library.** Import folders, iTunes / Music.app libraries and hearthis.at or SoundCloud sets, with smart playlists and volume normalization.
+- **DJ tools.** Camelot and Open Key, BPM with tap tempo, mixable-track suggestions and playlist preparation.
+- **Control from anywhere.** A phone remote, MPD clients and Discord status.
+- **AI agents.** A built-in [MCP](https://modelcontextprotocol.io/) server, so AI agents on your computer can control playback and search Tahti. See [`packages/docs/integrations/mcp-server.md`](./packages/docs/integrations/mcp-server.md).
 
-There's also a command-line client, `tahti`, for managing your library, uploading folders and listening from the terminal. It lives in the sibling repo [`janiluuk/tahti-cli`](https://github.com/janiluuk/tahti-cli) (checkout as `../tahti-cli`).
+There's also a command-line client, `tahti`, for managing your library, uploading folders, importing from hearthis.at and listening from the terminal. It lives in the sibling repo [`janiluuk/tahti-cli`](https://github.com/janiluuk/tahti-cli) (checkout as `../tahti-cli`).
 
 ## More screens
 
-The [view guide](./packages/tahti-web/docs/VIEW-GUIDE.md) has screenshots of every screen, grouped by listeners, channels and community, the artist studio and administration.
+The [view guide](./packages/tahti-web/docs/VIEW-GUIDE.md) has screenshots of every screen, grouped by listeners, channels and community, the artist studio and administration. The README screenshots come from the mock app: `packages/tahti-web/scripts/capture-readme-shots.mjs` regenerates them in dark and light.
 
 ## Development
 
