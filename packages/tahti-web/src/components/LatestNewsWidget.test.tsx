@@ -5,22 +5,13 @@ import { toast } from 'sonner';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as adminApi from '../api/admin';
-import { fetchAnnouncements } from '../api/client';
-import { fetchRssArticles } from '../api/rss-feed';
+import * as client from '../api/client';
+import * as rssFeed from '../api/rss-feed';
 import type { Announcement, AuthUser } from '../api/types';
 import { useAuthStore } from '../stores/authStore';
 import { useListenerWidgetsStore } from '../stores/listenerWidgetsStore';
 import { renderWithRouter } from '../test/renderWithRouter';
 import { LatestNewsWidget } from './LatestNewsWidget';
-
-vi.mock('../api/client', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../api/client')>()),
-  fetchAnnouncements: vi.fn(),
-}));
-vi.mock('../api/rss-feed', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../api/rss-feed')>()),
-  fetchRssArticles: vi.fn(),
-}));
 
 const platformPost: Announcement = {
   id: 'news-1',
@@ -54,11 +45,11 @@ class ResizeObserverStub {
 
 beforeEach(() => {
   vi.stubGlobal('ResizeObserver', ResizeObserverStub);
-  vi.mocked(fetchAnnouncements).mockResolvedValue({
+  vi.spyOn(client, 'fetchAnnouncements').mockResolvedValue({
     data: [platformPost],
     meta: { source: 'api' },
   });
-  vi.mocked(fetchRssArticles).mockResolvedValue({
+  vi.spyOn(rssFeed, 'fetchRssArticles').mockResolvedValue({
     data: [
       {
         id: 'rss-1',

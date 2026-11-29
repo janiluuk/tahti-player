@@ -66,12 +66,16 @@ jobs:
         with:
           filters: |
             web:
+              - '.github/workflows/ci.yml'
+              - '.github/actions/**'
               - 'packages/tahti-web/**'
               - 'packages/ui/**'
               - 'packages/i18n/**'
               - 'packages/themes/**'
               - 'pnpm-lock.yaml'
             storybook:
+              - '.github/workflows/ci.yml'
+              - '.github/actions/**'
               - 'packages/storybook/**'
               - 'packages/tahti-web/**'
               - 'packages/ui/**'
@@ -401,20 +405,21 @@ jobs:
         run: pnpm --filter @tahti-player/storybook test:plays --group "${{ matrix.group }}/3" --chunk 50 --jobs 1
 
   # Role journeys (anonymous, listener, artist, admin) against the mock app.
-  # Not a required check. Runs on master pushes and manual workflow_dispatch
-  # only — skipped on pull requests to keep PR wall-clock on the gate jobs.
-  # The deploy workflows start when this whole workflow completes and these
-  # shards finish last, so their count sets the merge-to-production time:
-  # at four shards the slowest took ~7 min against ~4.5 min for every other
-  # job. Each shard builds the mock bundle (`vite build --mode e2e-mock`,
-  # never a deploy build) and serves it with `vite preview`: a cold dev
-  # server compiled routes on first visit, which landed unevenly on shards.
-  # Building per shard is shorter on the critical path than a separate
-  # build job the shards would wait for.
+  # Part of the required `CI` gate: runs on every pull request that touches
+  # web code, so a journey that breaks cannot reach master (it used to run on
+  # master only, and broken journeys landed there unseen). The deploy
+  # workflows start when this whole workflow completes and these shards
+  # finish last, so their count sets the merge-to-production time. Each shard
+  # builds the mock bundle (`vite build --mode e2e-mock`, never a deploy
+  # build) and serves it with `vite preview`: a cold dev server compiled
+  # routes on first visit, which landed unevenly on shards. Building per
+  # shard is shorter on the critical path than a separate build job the
+  # shards would wait for.
   e2e-mock:
     name: E2E journeys (mock app ${{ matrix.shard }}/6)
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: changes
+    if: needs.changes.outputs.code == 'true' && needs.changes.outputs.web == 'true'
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -510,7 +515,8 @@ jobs:
   web-dist:
     name: Build tahti-web (production bundle)
     runs-on: ubuntu-latest
-    if: github.event_name == 'push'
+    needs: changes
+    if: needs.changes.outputs.code == 'true' && needs.changes.outputs.web == 'true'
 
     steps:
       - name: Checkout code
@@ -656,21 +662,20 @@ jobs:
             gh pr comment "$PR" --body-file body.md
           fi
 
-  # Aggregate gate (keeps the historical required `CI` check name working and
-  # gives a single pass/fail node). A job skipped because the change is
-  # docs-only or outside its path filter counts as passed. Mock e2e runs on
-  # master/dispatch only; beta e2e is manual-only — both are excluded here.
+  # Aggregate gate: the one required `CI` check on master (repository
+  # ruleset). A job skipped because the change is docs-only or outside its
+  # path filter counts as passed; beta e2e is manual-only and excluded.
   ci:
     name: CI
     runs-on: ubuntu-latest
-    needs: [changes, build-player, test-web, test-core, storybook]
+    needs: [changes, build-player, test-web, test-core, storybook, e2e-mock, web-dist]
     if: always()
     steps:
       - name: Check required jobs
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
-          echo "changes=${{ needs.changes.result }} build-player=${{ needs.build-player.result }} test-web=${{ needs.test-web.result }} test-core=${{ needs.test-core.result }} storybook=${{ needs.storybook.result }}"
+          echo "changes=${{ needs.changes.result }} build-player=${{ needs.build-player.result }} test-web=${{ needs.test-web.result }} test-core=${{ needs.test-core.result }} storybook=${{ needs.storybook.result }} e2e-mock=${{ needs.e2e-mock.result }} web-dist=${{ needs.web-dist.result }}"
           for result in $RESULTS; do
             if [ "$result" != success ] && [ "$result" != skipped ]; then
               echo "::error::A required job ended as $result"
