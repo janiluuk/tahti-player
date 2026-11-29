@@ -69,7 +69,7 @@ const legacyRoutes: AdminVisit[] = [
   },
   {
     path: '/admin/monitoring',
-    heading: /^Dashboard$/,
+    heading: /^Overview$/,
     url: /\/admin\?tab=monitoring$/,
     tab: 'Monitoring',
   },
