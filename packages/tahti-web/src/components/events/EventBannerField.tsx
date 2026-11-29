@@ -6,7 +6,6 @@ import { useTranslation } from '@tahti-player/i18n';
 import {
   Button,
   FilePicker,
-  ImageCropDialog,
   InlineError,
   Loader,
   MediaArtwork,
@@ -14,16 +13,7 @@ import {
 
 import { uploadUserMediaFile } from '../../api/user-media';
 import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../../lib/imageUploadContentType';
-
-export const EVENT_BANNER_ASPECT = 3;
-export const EVENT_BANNER_WIDTH = 1800;
-
-function croppedFileName(source: File, type: string): string {
-  const base = source.name.replace(/\.[^.]+$/, '') || 'event-banner';
-  const ext =
-    type === 'image/png' ? 'png' : type === 'image/webp' ? 'webp' : 'jpg';
-  return `${base}-banner.${ext}`;
-}
+import { useImageCrop } from '../imageSlot/useImageCrop';
 
 /** Event banner: pick an image, crop it to a wide 3:1 banner, upload it to
  * the viewer's media and hand back its URL. */
@@ -37,18 +27,18 @@ export function EventBannerField({
   seed: string;
 }) {
   const { t } = useTranslation('web');
-  const [pending, setPending] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { cropImage, cropDialog } = useImageCrop();
 
-  const upload = async (source: File, blob: Blob) => {
-    setPending(null);
+  const upload = async (source: File) => {
     setError(null);
+    const file = await cropImage(source, 'banner');
+    if (!file) {
+      return;
+    }
     setUploading(true);
-    const type = blob.type || 'image/jpeg';
-    const result = await uploadUserMediaFile(
-      new File([blob], croppedFileName(source, type), { type }),
-    );
+    const result = await uploadUserMediaFile(file);
     setUploading(false);
     if (!result.ok) {
       setError(result.error);
@@ -73,8 +63,7 @@ export function EventBannerField({
         onFiles={(files) => {
           const [file] = files;
           if (file) {
-            setError(null);
-            setPending(file);
+            void upload(file);
           }
         }}
       />
@@ -109,23 +98,7 @@ export function EventBannerField({
         </div>
       ) : null}
       {error ? <InlineError textSize="xs">{error}</InlineError> : null}
-      {pending ? (
-        <ImageCropDialog
-          isOpen
-          file={pending}
-          aspect={EVENT_BANNER_ASPECT}
-          outputWidth={EVENT_BANNER_WIDTH}
-          labels={{
-            title: t('eventForm.cropTitle'),
-            description: t('eventForm.cropDescription'),
-            zoom: t('eventForm.cropZoom'),
-            cancel: t('eventForm.cropCancel'),
-            confirm: t('eventForm.cropConfirm'),
-          }}
-          onCancel={() => setPending(null)}
-          onCrop={(blob) => void upload(pending, blob)}
-        />
-      ) : null}
+      {cropDialog}
     </div>
   );
 }

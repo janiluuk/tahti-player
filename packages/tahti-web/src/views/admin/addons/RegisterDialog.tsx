@@ -119,6 +119,7 @@ export function RegisterDialog({
               description={t('addonRegister.jpegPngWebpOrGif')}
               value={draft.iconUrl ?? ''}
               onChange={(iconUrl) => onChange({ ...draft, iconUrl })}
+              slot="icon"
             />
           </div>
           <Input

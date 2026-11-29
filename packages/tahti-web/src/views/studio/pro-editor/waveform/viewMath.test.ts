@@ -5,7 +5,6 @@ import {
   clampView,
   followPlayhead,
   minSpanSec,
-  panBy,
   selectionWithEdge,
   viewForRange,
   zoomAt,
@@ -38,15 +37,7 @@ describe('view math', () => {
     });
   });
 
-  it('keeps pans inside the track', () => {
-    expect(panBy({ start: 50, end: 60 }, 60, 5, MIN)).toEqual({
-      start: 50,
-      end: 60,
-    });
-    expect(panBy({ start: 2, end: 12 }, 60, -5, MIN)).toEqual({
-      start: 0,
-      end: 10,
-    });
+  it('keeps views inside the track', () => {
     expect(clampView({ start: -1, end: 200 }, 60, MIN)).toEqual({
       start: 0,
       end: 60,

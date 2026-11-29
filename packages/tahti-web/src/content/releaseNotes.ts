@@ -40,12 +40,15 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.500',
+    version: '0.0.501',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Channels on 24/7 replay only show up on Listen when they have music to play, and replays on a free channel no longer stop with a playback error.',
+          'Links you share to collections, releases, channels and tracks keep their preview picture in Slack, Facebook, X and LinkedIn instead of going blank after an hour or showing nothing.',
+          'Tahti Radio’s “Next:” line and the radio playlist’s on-air marker point at the right track even when two songs in the rotation share a title.',
           'Recently played now lives under History, above your listening stats, so Listen stays about what is new; on phones Order and Add sit in the Listen tab row instead of taking a row of their own.',
           'Tahti Radio’s expanded player shows bigger artwork with what is playing beside it, and the play, favourite and channel buttons along the bottom with play in the left corner.',
           'Listening parties on Discover are now a tile in the widget grid with the others, instead of a wide panel under it.',
@@ -102,6 +105,9 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Every image you upload, from covers and profile pictures to banners, logos and post photos, first opens a quick crop step: drag to choose what shows, zoom with the slider, and see the circle a profile picture will appear in. Images are resized before they upload, so big photos go up faster and always fit where they are shown.',
+          'Studio → Collections lists a playlist called “Sets” or “2026 sets” under DJ sets, the same way your artist page shows it.',
+          'Tracks and sets you import from hearthis.at keep their hearthis.at cover art instead of getting a stock cover.',
           'Your channel has its own Studio tab: its design, 24/7 radio, who can find it and its address each sit one tap away in a row of sub-tabs, instead of being split between Broadcast and Profile.',
           'Studio → Profile is a row of five tabs instead of a page of cards: your name, story and band members are on one page with one Save, release visuals sit with your branding, and the gallery and press kit share a page.',
           'Studio → Music opens on Tracks. Each track shows a coloured status (processing, failed, public or private), types are tabs above the search, and the compact layout has larger cover art and easier-to-read text.',

@@ -8,6 +8,8 @@ import {
   removeProfileBackdrop,
   uploadProfileBackdrop,
 } from '../../../api/profile-backdrop';
+import { useImageCrop } from '../../../components/imageSlot/useImageCrop';
+import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../../../lib/imageUploadContentType';
 
 /** Upload, replace or remove the wide image behind the artist page header. */
 export function ProfileBackdropDialog({
@@ -23,9 +25,14 @@ export function ProfileBackdropDialog({
 }) {
   const { t } = useTranslation('web');
   const [busy, setBusy] = useState(false);
+  const { cropImage, cropDialog } = useImageCrop();
 
   const upload = async (files: readonly File[]) => {
-    const file = files[0];
+    const picked = files[0];
+    if (!picked) {
+      return;
+    }
+    const file = await cropImage(picked, 'banner');
     if (!file) {
       return;
     }
@@ -91,10 +98,11 @@ export function ProfileBackdropDialog({
               ? t('profileBackdropSectionStates.uploading')
               : t('profileBackdropSectionStates.chooseImage'),
           }}
-          accept="image/jpeg,image/png,image/webp"
+          accept={IMAGE_UPLOAD_ACCEPT_ATTR}
           disabled={busy}
           onFiles={(files) => void upload(files)}
         />
+        {cropDialog}
       </div>
       <Dialog.Actions>
         <Dialog.Close>{t('actions.cancel')}</Dialog.Close>

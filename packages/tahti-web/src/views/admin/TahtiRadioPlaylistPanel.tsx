@@ -39,7 +39,10 @@ export function TahtiRadioPlaylistPanel() {
   const { t } = useTranslation('web');
   const play = usePlayerStore((s) => s.play);
   const [items, setItems] = useState<AdminRadioRotationItem[]>([]);
-  const [nowPlayingTitle, setNowPlayingTitle] = useState<string | null>(null);
+  const [nowPlaying, setNowPlaying] = useState<{
+    title: string;
+    soundId: string | null;
+  } | null>(null);
   const [latestPlay, setLatestPlay] = useState<RadioRecentlyPlayedItem | null>(
     null,
   );
@@ -71,7 +74,15 @@ export function TahtiRadioPlaylistPanel() {
           ? (rotationResult.meta.reason ?? null)
           : null,
       );
-      setNowPlayingTitle(stationResult.data.nowPlaying?.title ?? null);
+      const stationNowPlaying = stationResult.data.nowPlaying;
+      setNowPlaying(
+        stationNowPlaying
+          ? {
+              title: stationNowPlaying.title,
+              soundId: stationNowPlaying.soundId ?? null,
+            }
+          : null,
+      );
       setLatestPlay(recentResult.data[0] ?? null);
       setLoading(false);
     });
@@ -174,11 +185,7 @@ export function TahtiRadioPlaylistPanel() {
       setMsg(t('tahtiRadioPlaylistPanel.addedTracks', { count: added }));
     });
   };
-  const nowPlayingId = findOnAirRotationItemId(
-    items,
-    nowPlayingTitle == null ? null : { title: nowPlayingTitle },
-    latestPlay,
-  );
+  const nowPlayingId = findOnAirRotationItemId(items, nowPlaying, latestPlay);
 
   return (
     <div className="flex flex-col gap-4">
@@ -197,9 +204,9 @@ export function TahtiRadioPlaylistPanel() {
           length: items.length,
         })}
         description={
-          nowPlayingTitle
+          nowPlaying
             ? t('tahtiRadioPlaylistPanel.nowPlayingTrack', {
-                title: nowPlayingTitle,
+                title: nowPlaying.title,
               })
             : t('tahtiRadioPlaylistPanel.dragTracksDescription')
         }

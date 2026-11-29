@@ -25,8 +25,6 @@ export type WaveformData = {
   exact: boolean;
 };
 
-export type ColumnPeak = { min: number; max: number; rms: number | null };
-
 /** Block sizes of the summaries built from decoded audio. Each is 16× the
  * previous; anything finer than the first is read from the raw samples. */
 export const SUMMARY_BLOCK_SIZES = [256, 4096, 65536] as const;
@@ -184,75 +182,6 @@ export function waveformFromFinePeaks(
     length: count,
     channels: channelPeaks,
     exact: false,
-  };
-}
-
-/** Lowest/highest sample (and RMS when known) of `channel` over the sample
- * range [start, end). Uses the coarsest summary whose blocks still fit in
- * the range, raw samples below the first summary, and the finest summary
- * when there are no raw samples. */
-export function peakInRange(
-  channel: ChannelPeaks,
-  start: number,
-  end: number,
-): ColumnPeak | null {
-  const span = end - start;
-  if (span <= 0) {
-    return null;
-  }
-  let level: SummaryLevel | null = null;
-  for (const candidate of channel.levels) {
-    if (candidate.blockSize <= span) {
-      level = candidate;
-    }
-  }
-  if (!level && channel.raw) {
-    const raw = channel.raw;
-    const from = Math.max(0, Math.floor(start));
-    const to = Math.min(raw.length, Math.max(from + 1, Math.ceil(end)));
-    if (from >= raw.length) {
-      return null;
-    }
-    let lo = Infinity;
-    let hi = -Infinity;
-    let sq = 0;
-    for (let i = from; i < to; i++) {
-      const v = raw[i]!;
-      if (v < lo) {
-        lo = v;
-      }
-      if (v > hi) {
-        hi = v;
-      }
-      sq += v * v;
-    }
-    return { min: lo, max: hi, rms: Math.sqrt(sq / (to - from)) };
-  }
-  level ??= channel.levels[0] ?? null;
-  if (!level) {
-    return null;
-  }
-  const count = level.min.length;
-  const from = Math.max(0, Math.floor(start / level.blockSize));
-  const to = Math.min(
-    count,
-    Math.max(from + 1, Math.ceil(end / level.blockSize)),
-  );
-  if (from >= count) {
-    return null;
-  }
-  let lo = Infinity;
-  let hi = -Infinity;
-  let sq = 0;
-  for (let i = from; i < to; i++) {
-    lo = Math.min(lo, level.min[i]!);
-    hi = Math.max(hi, level.max[i]!);
-    sq += level.meanSq ? level.meanSq[i]! : 0;
-  }
-  return {
-    min: lo,
-    max: hi,
-    rms: level.meanSq ? Math.sqrt(sq / (to - from)) : null,
   };
 }
 

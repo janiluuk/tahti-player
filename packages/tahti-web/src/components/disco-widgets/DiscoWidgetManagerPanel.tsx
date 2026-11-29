@@ -28,9 +28,11 @@ import {
   type DiscoWidgetStoreItem,
 } from '../../api/disco-widgets';
 import { uploadUserMediaFile } from '../../api/user-media';
+import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../../lib/imageUploadContentType';
 import { toastWithUndo } from '../../lib/undoToast';
 import { webT } from '../../lib/webT';
 import { ConfirmDialog } from '../ConfirmDialog';
+import { useImageCrop } from '../imageSlot/useImageCrop';
 import { PageEmpty, PageLoading } from '../PageStates';
 import { useChannelAddonBlocks } from './useChannelAddonBlocks';
 
@@ -57,6 +59,7 @@ export function DiscoWidgetManagerPanel({
 }) {
   const { t } = useTranslation('web');
   const [widgets, setWidgets] = useState<DiscoWidgetStoreItem[]>([]);
+  const { cropImage, cropDialog } = useImageCrop();
   const [installs, setInstalls] = useState<DiscoWidgetInstallView[]>([]);
   const [loading, setLoading] = useState(true);
   const [installingId, setInstallingId] = useState<string | null>(null);
@@ -195,11 +198,15 @@ export function DiscoWidgetManagerPanel({
   }
 
   async function handleAddLogo(files: readonly File[]) {
-    const file = files[0];
-    if (!file) {
+    const picked = files[0];
+    if (!picked) {
       return;
     }
     setError(null);
+    const file = await cropImage(picked, 'logo');
+    if (!file) {
+      return;
+    }
     const uploaded = await uploadUserMediaFile(file);
     if (!uploaded.ok) {
       setError(uploaded.error);
@@ -302,7 +309,7 @@ export function DiscoWidgetManagerPanel({
                   );
                 })}
               <FilePicker
-                accept="image/png,image/webp,image/jpeg"
+                accept={IMAGE_UPLOAD_ACCEPT_ATTR}
                 labels={{
                   title: t('discoWidgetManagerPanelFields.addALogoBlock'),
                   description: t('uiStringsBatch41.logoBlockDescription'),
@@ -310,6 +317,7 @@ export function DiscoWidgetManagerPanel({
                 }}
                 onFiles={(files) => void handleAddLogo(files)}
               />
+              {cropDialog}
             </div>
           ) : null}
           {installs.length === 0 ? (

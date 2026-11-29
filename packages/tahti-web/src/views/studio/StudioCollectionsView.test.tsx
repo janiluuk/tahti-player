@@ -310,3 +310,35 @@ describe('StudioCollectionsView rows', () => {
     expect(screen.getByRole('tab', { name: /DJ sets/ })).toBeInTheDocument();
   });
 });
+
+describe('StudioCollectionsView filter tabs', () => {
+  it('counts a playlist named "Sets" under DJ sets, like the artist page', async () => {
+    fetchStudioCollections.mockResolvedValueOnce({
+      data: [
+        { slug: 'sets', name: 'Sets', style: 'PLAYLIST' },
+        { slug: 'sets-2026', name: '2026 sets', style: 'PLAYLIST' },
+        { slug: 'warmup', name: 'Warmup', style: 'PLAYLIST' },
+        { slug: 'series', name: 'Night series', style: 'DJ_SET_SERIES' },
+      ],
+      meta: { source: 'mock' as const },
+    });
+    await renderCollections();
+    await screen.findByText('Warmup');
+
+    await act(async () =>
+      fireEvent.click(screen.getByRole('tab', { name: /DJ sets/ })),
+    );
+
+    expect(screen.getByText('Sets')).toBeInTheDocument();
+    expect(screen.getByText('2026 sets')).toBeInTheDocument();
+    expect(screen.getByText('Night series')).toBeInTheDocument();
+    expect(screen.queryByText('Warmup')).toBeNull();
+
+    await act(async () =>
+      fireEvent.click(screen.getByRole('tab', { name: /Playlists/ })),
+    );
+
+    expect(screen.getByText('Warmup')).toBeInTheDocument();
+    expect(screen.queryByText('Sets')).toBeNull();
+  });
+});

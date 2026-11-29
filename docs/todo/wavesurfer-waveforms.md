@@ -1,10 +1,9 @@
 # Waveforms with wavesurfer.js (audio editor + previews)
 
-**Status:** partial — batch 88 shipped foundation + large previews + editor
-shell; batch 89 fixed silence drawing as full bars, peak-less tracks stripping
-the player `src`, and theme / resize re-creation. Desktop / full ProWaveform
-deletion remain. Batch 91: editor wheel only zooms with Ctrl/⌘, theme
-re-create, labelled overlays, fallback notice.
+**Status:** partial — editor and large previews run on wavesurfer;
+`ProWaveform` / `ProMinimap` and their orphaned helpers (`peakInRange`,
+`panBy`) are gone. Only the desktop peaks-only embed is left, deferred by
+decision 6.
 
 2026-11-18 (0.0.411): the preview `Waveform` no longer decodes audio at all
 (no `audioUrl`, no browser peaks cache, no loading pulse); previews draw the
@@ -17,10 +16,10 @@ migration”).
 
 ## Today
 
-- **Studio pro editor** (`views/studio/pro-editor/`): hand-written canvas
-  waveform `waveform/ProWaveform.tsx` + `ProMinimap.tsx`, peaks in
-  `waveform/peaks.ts`, zoom / pan in `waveform/viewMath.ts`, regions in
-  `RegionList.tsx`, toolbar `WaveformToolbar.tsx`, editor shell
+- **Studio pro editor** (`views/studio/pro-editor/`): wavesurfer canvas
+  `waveform/EditorWaveSurfer.tsx`, decoded peaks pyramid in
+  `waveform/peaks.ts`, zoom / view window in `waveform/viewMath.ts`, regions
+  in `RegionList.tsx`, toolbar `WaveformToolbar.tsx`, editor shell
   `WaveformEditor.tsx` (trim etc.).
 - **Previews**: `components/WaveformCanvas.tsx`,
   `tahti/WaveformSeekbar.tsx` (player bar / seek), `AmbientTrackRow.tsx`

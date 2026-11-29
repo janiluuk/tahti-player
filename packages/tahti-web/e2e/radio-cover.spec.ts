@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 import { E2E_EMAIL, E2E_PASSWORD } from './helpers/auth';
+import { confirmImageCrop } from './helpers/imageCrop';
 
 const PNG_1X1 = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
@@ -120,6 +121,7 @@ test('admin can replace a radio cover and see it persist', async ({ page }) => {
     mimeType: 'image/png',
     buffer: PNG_1X1,
   });
+  await confirmImageCrop(page);
 
   await expect
     .poll(async () =>
@@ -128,7 +130,7 @@ test('admin can replace a radio cover and see it persist', async ({ page }) => {
         .locator('img')
         .getAttribute('src'),
     )
-    .toMatch(/^data:image\/png/);
+    .toMatch(/^data:image\/webp/);
 
   await configure.getByRole('button', { name: 'Done' }).click();
   await settings.getByTestId('dialog-x-close').click();
@@ -143,14 +145,14 @@ test('admin can replace a radio cover and see it persist', async ({ page }) => {
       .filter({ hasText: 'Radio Helsinki' })
       .locator('img')
       .first(),
-  ).toHaveAttribute('src', /^data:image\/png/);
+  ).toHaveAttribute('src', /^data:image\/webp/);
 
   await page.goto('/admin/radio');
   await page.getByRole('tab', { name: 'Stations' }).click();
   const adminRow = page.locator('li').filter({ hasText: 'Radio Helsinki' });
   await expect(
     adminRow.getByTestId('radio-station-cover-image').locator('img'),
-  ).toHaveAttribute('src', /^data:image\/png/);
+  ).toHaveAttribute('src', /^data:image\/webp/);
 });
 
 test('non-admins do not see the radio cover edit control', async ({ page }) => {

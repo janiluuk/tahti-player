@@ -1,3 +1,4 @@
+import type { ImageSlot } from '../lib/imageSlots';
 import { ImageUploadField } from './ImageUploadField';
 
 export function ShowImagePicker({
@@ -5,6 +6,7 @@ export function ShowImagePicker({
   description,
   value,
   onUrlChange,
+  slot = 'cover',
 }: {
   label: string;
   description: string;
@@ -12,6 +14,7 @@ export function ShowImagePicker({
   file?: File | null;
   onFile?: (file: File | null) => void;
   onUrlChange: (value: string) => void;
+  slot?: ImageSlot;
 }) {
   return (
     <div className="flex flex-col gap-2">
@@ -20,6 +23,7 @@ export function ShowImagePicker({
         description={description}
         value={value}
         onChange={onUrlChange}
+        slot={slot}
       />
     </div>
   );

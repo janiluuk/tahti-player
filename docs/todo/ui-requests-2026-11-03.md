@@ -8,7 +8,7 @@ Requests from the 2026-11-03 session not shipped yet. Shipped items moved to HIS
 - [ ] Product call: should board members edit any track? Needs an admin sound-edit route in tahti-org first.
 - [x] Embed tracks can't play from their track page: API ships `embedProvider`/`embedUri` (tahti-org#1052). Left: live verify on Mixcloud/hearthis after deploy.
 - [ ] NRJ radio doesn't play (see `radio-nova-nrj-playback.md`; tahti-org #1044 moved presets to Bauer's host).
-- [~] Real waveforms for every track: list surfaces carry stored peaks (search, Selects, radio, feed, studio collections). Left: production backfill for READY sounds with `peaks IS NULL`.
+- [~] Real waveforms for every track: list surfaces carry stored peaks (search, Selects, radio, feed, studio collections). Left: production backfill for READY sounds with `peaks IS NULL`. tahti-org#1159 adds `pnpm --filter @tahti/worker backfill:row-peaks` (`apps/worker/src/scripts/backfill-row-peaks.ts`: `--dry-run`, `--limit N` default 500, `--batch N`); after merge, ops runs it with `--dry-run` first, then in capped runs.
 - [x] "tahti.live" in the menu: it was the account menu's external link (`UserMenu.tsx`); hidden on phones (2026-11-22).
 
 ## Listen / Discover

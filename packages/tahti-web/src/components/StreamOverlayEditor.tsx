@@ -30,11 +30,13 @@ import {
 import { fetchChannel } from '../api/client';
 import { fetchMeProfile } from '../api/studio-extras';
 import { uploadUserMediaFile } from '../api/user-media';
+import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../lib/imageUploadContentType';
 import { useAuthStore } from '../stores/authStore';
 import { BackdropUploadButton } from './BackdropUploadButton';
 import { HelpLayer } from './HelpLayer';
 import { ImageSlotDeleteBadge } from './imageSlot/ImageSlotDeleteBadge';
 import { ImageSlotPreviewDialog } from './imageSlot/ImageSlotPreviewDialog';
+import { useImageCrop } from './imageSlot/useImageCrop';
 import { useImageSlotChrome } from './imageSlot/useImageSlotChrome';
 import { PageError, PageLoading } from './PageStates';
 
@@ -111,6 +113,7 @@ export function StreamOverlayEditor({ onSaved }: { onSaved?: () => void }) {
   const [attempt, setAttempt] = useState(0);
   const [coverUploadOpen, setCoverUploadOpen] = useState(false);
   const [coverUploading, setCoverUploading] = useState(false);
+  const { cropImage, cropDialog } = useImageCrop();
   const [error, setError] = useState<string | null>(null);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   // Same nowPlaying.artworkUrl field StreamManagerPanel.tsx already reads
@@ -190,7 +193,11 @@ export function StreamOverlayEditor({ onSaved }: { onSaved?: () => void }) {
   };
 
   const uploadCover = async (files: readonly File[]) => {
-    const file = files[0];
+    const picked = files[0];
+    if (!picked) {
+      return;
+    }
+    const file = await cropImage(picked, 'wide');
     if (!file) {
       return;
     }
@@ -350,12 +357,13 @@ export function StreamOverlayEditor({ onSaved }: { onSaved?: () => void }) {
                 ? t('streamOverlayEditorStates.uploading')
                 : t('streamOverlayEditorStates.chooseImage'),
             }}
-            accept="image/jpeg,image/png,image/webp"
+            accept={IMAGE_UPLOAD_ACCEPT_ATTR}
             selectedFiles={[]}
             disabled={coverUploading}
             onFiles={(files) => void uploadCover(files)}
           />
         </div>
+        {cropDialog}
       </Dialog.Root>
 
       <div className="flex flex-col gap-1.5">

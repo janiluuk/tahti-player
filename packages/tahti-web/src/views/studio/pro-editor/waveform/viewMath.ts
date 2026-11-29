@@ -38,19 +38,6 @@ export function zoomAt(
   return clampView({ start, end: start + nextSpan }, duration, minSpan);
 }
 
-export function panBy(
-  view: TimeView,
-  duration: number,
-  deltaSec: number,
-  minSpan: number,
-): TimeView {
-  return clampView(
-    { start: view.start + deltaSec, end: view.end + deltaSec },
-    duration,
-    minSpan,
-  );
-}
-
 /** A view showing `range` with a little room either side. */
 export function viewForRange(
   range: { start: number; end: number },

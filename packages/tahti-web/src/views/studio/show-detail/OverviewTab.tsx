@@ -147,6 +147,7 @@ export function OverviewTab({
                 setBackdropUrl(file ? URL.createObjectURL(file) : '');
               }}
               onUrlChange={setBackdropUrl}
+              slot="wide"
             />
             <Select
               label={t('showOverview.visibility')}

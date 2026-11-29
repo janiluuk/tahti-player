@@ -15,6 +15,7 @@ import {
   uploadProfileLogo,
 } from '../../../api/profile-logo';
 import type { LogoPlacement } from '../../../api/studio-extras/profile';
+import { useImageCrop } from '../../../components/imageSlot/useImageCrop';
 import { StudioPanel } from '../../../components/StudioPanel';
 
 function placements(t: TFunction<'web'>) {
@@ -39,9 +40,14 @@ export function ProfileLogoSection({
 }) {
   const { t } = useTranslation('web');
   const [busy, setBusy] = useState(false);
+  const { cropImage, cropDialog } = useImageCrop();
 
   const upload = async (files: readonly File[]) => {
-    const file = files[0];
+    const picked = files[0];
+    if (!picked) {
+      return;
+    }
+    const file = await cropImage(picked, 'logo');
     if (!file) {
       return;
     }
@@ -126,6 +132,7 @@ export function ProfileLogoSection({
           disabled={busy}
           onFiles={(files) => void upload(files)}
         />
+        {cropDialog}
       </div>
     </StudioPanel>
   );

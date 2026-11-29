@@ -2,6 +2,8 @@
 
 **Status:** partial
 
+- 2026-11-29: production `GET /api/v1/internet-radio/presets/enabled` returns both stations on the direct `streaming.radioplay.fi/<station>/<station>_64.aac` URLs, and both answer `200 audio/aac` with `Access-Control-Allow-Origin: https://tahti.live`. NRJ is still an enabled preset; switch it off in Admin → Radio presets. The real-browser check was not possible this session (Chrome extension did not respond).
+
 Reported by the user on 2026-10-19: on production, the curated stations
 Radio Nova and NRJ do not play. The other curated stations are not reported.
 

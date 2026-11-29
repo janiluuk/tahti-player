@@ -54,6 +54,7 @@ import {
   normalizeCollectionStyle,
 } from '../../content/collectionStyles';
 import { hasStudioAccess } from '../../lib/accountRoles';
+import { collectionKind, type CollectionKind } from '../../lib/collectionKind';
 import { toEmbedPlaybackProvider } from '../../lib/embedSrc';
 import { placeholderArtworkUrl } from '../../lib/placeholderArt';
 import { toastWithUndo } from '../../lib/undoToast';
@@ -93,6 +94,25 @@ const collectionStyle = (collection: StudioCollection): CreateStyle => {
   // This view's tabs and quick-create dialog don't have a dedicated
   // Single bucket — group singles under Album, same as before.
   return normalized === 'SINGLE' ? 'ALBUM' : normalized;
+};
+
+const KIND_FILTER: Record<CollectionKind, CreateStyle> = {
+  album: 'ALBUM',
+  'dj-set': 'DJ_SET_SERIES',
+  other: 'PLAYLIST',
+};
+
+/** The filter tab a collection counts under. A generic playlist goes
+ * through the artist page's guess, so a "Sets" playlist sits under DJ sets
+ * in both places. */
+const collectionFilterStyle = (collection: StudioCollection): CreateStyle => {
+  const style = collectionStyle(collection);
+  if (style !== 'PLAYLIST') {
+    return style;
+  }
+  return KIND_FILTER[
+    collectionKind({ type: collection.type, style, name: collection.name })
+  ];
 };
 
 /** Playlists and DJ sets get the dedicated playlist editor
@@ -263,7 +283,7 @@ export function StudioCollectionsView() {
     return rows
       .filter(
         (collection) =>
-          (filter === 'ALL' || collectionStyle(collection) === filter) &&
+          (filter === 'ALL' || collectionFilterStyle(collection) === filter) &&
           (!normalizedQuery ||
             collection.name.toLowerCase().includes(normalizedQuery) ||
             collection.description?.toLowerCase().includes(normalizedQuery)),
@@ -276,8 +296,9 @@ export function StudioCollectionsView() {
       Object.fromEntries(
         CREATE_STYLES.map((option) => [
           option.id,
-          rows.filter((collection) => collectionStyle(collection) === option.id)
-            .length,
+          rows.filter(
+            (collection) => collectionFilterStyle(collection) === option.id,
+          ).length,
         ]),
       ) as Record<CreateStyle, number>,
     [rows],

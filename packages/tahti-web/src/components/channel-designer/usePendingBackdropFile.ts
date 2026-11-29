@@ -4,9 +4,13 @@ import { toast } from 'sonner';
 import { i18n } from '@tahti-player/i18n';
 
 import { MAX_HEADER_VIDEO_BYTES } from '../../api/channel-design';
+import type { UseImageCrop } from '../imageSlot/useImageCrop';
 import { HEADER_MEDIA_TYPES } from './slideshowOptions';
 
-export function usePendingBackdropFile(markDirty: () => void) {
+export function usePendingBackdropFile(
+  markDirty: () => void,
+  cropImage: UseImageCrop['cropImage'],
+) {
   const [pendingVideoFile, setPendingVideoFile] = useState<File | null>(null);
   const [pendingVideoPreviewUrl, setPendingVideoPreviewUrl] = useState<
     string | null
@@ -23,8 +27,18 @@ export function usePendingBackdropFile(markDirty: () => void) {
     [],
   );
 
-  const selectVideoFile = (files: readonly File[]) => {
-    const file = files[0];
+  const selectVideoFile = async (files: readonly File[]) => {
+    const picked = files[0];
+    if (!picked) {
+      return;
+    }
+    if (!HEADER_MEDIA_TYPES.includes(picked.type)) {
+      toast.error(i18n.t('web:toasts.backdropFileType'));
+      return;
+    }
+    const file = picked.type.startsWith('image/')
+      ? await cropImage(picked, 'wide')
+      : picked;
     if (!file) {
       return;
     }
@@ -32,12 +46,8 @@ export function usePendingBackdropFile(markDirty: () => void) {
       toast.error(i18n.t('web:toasts.backdropFileTooLarge'));
       return;
     }
-    if (!HEADER_MEDIA_TYPES.includes(file.type)) {
-      toast.error(i18n.t('web:toasts.backdropFileType'));
-      return;
-    }
-    if (pendingVideoPreviewUrl) {
-      URL.revokeObjectURL(pendingVideoPreviewUrl);
+    if (pendingPreviewUrlRef.current) {
+      URL.revokeObjectURL(pendingPreviewUrlRef.current);
     }
     setPendingVideoFile(file);
     setPendingVideoPreviewUrl(URL.createObjectURL(file));

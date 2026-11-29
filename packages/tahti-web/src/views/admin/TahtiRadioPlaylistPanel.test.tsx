@@ -184,6 +184,7 @@ describe('TahtiRadioPlaylistPanel on-air row', () => {
 
   const renderWith = async (
     latest: { title: string; soundId: string | null } | null,
+    stationSoundId?: string | null,
   ) => {
     vi.spyOn(admin, 'fetchAdminRadioRotation').mockResolvedValue({
       data: [
@@ -193,7 +194,10 @@ describe('TahtiRadioPlaylistPanel on-air row', () => {
       meta: { source: 'mock' },
     });
     vi.spyOn(client, 'fetchRadioStation').mockResolvedValue({
-      data: { hlsUrl: null, nowPlaying: { title: 'Aurora' } },
+      data: {
+        hlsUrl: null,
+        nowPlaying: { title: 'Aurora', soundId: stationSoundId },
+      },
       playable: null,
       meta: { source: 'mock' },
     } as never);
@@ -224,6 +228,11 @@ describe('TahtiRadioPlaylistPanel on-air row', () => {
 
   it('marks the entry whose sound is playing, not the first with the same title', async () => {
     await renderWith({ title: 'Aurora', soundId: 's2' });
+    await waitFor(() => expect(editor.nowPlayingItemId).toBe('r2'));
+  });
+
+  it('prefers the station now-playing sound id over the play log', async () => {
+    await renderWith({ title: 'Aurora', soundId: 's1' }, 's2');
     await waitFor(() => expect(editor.nowPlayingItemId).toBe('r2'));
   });
 

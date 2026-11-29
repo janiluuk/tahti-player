@@ -14,39 +14,52 @@ import {
   clampCenter,
   clampZoom,
   cropSize,
+  fitOutputSize,
   MAX_ZOOM,
   MIN_ZOOM,
-  outputSize,
   panCenter,
   Point,
   Size,
   sourceRect,
 } from './cropMath';
+import { encodeImageRegion } from './encodeImage';
 
 export type ImageCropDialogLabels = {
   title: string;
   zoom: string;
   cancel: string;
   confirm: string;
+  /** Shows a button that puts the crop back to the whole centred image. */
+  reset?: string;
   description?: string;
 };
+
+export type ImageCropShape = 'rect' | 'round';
 
 export type ImageCropDialogProps = {
   isOpen: boolean;
   file: File | null;
-  /** Width / height of the crop frame, e.g. 3 for a 3:1 banner. */
-  aspect: number;
-  /** Output width in pixels; the height is `outputWidth / aspect`. */
-  outputWidth: number;
+  /** Width / height of the crop frame, e.g. 3 for a 3:1 banner, or
+   * `source` to keep the image's own proportions (zoom-only crop). */
+  aspect: number | 'source';
+  /** Longest output edge in pixels. A crop smaller than this keeps its own
+   * size instead of being scaled up. */
+  maxOutputSize: number;
+  /** `round` dims the corners to preview a circular avatar; the output is
+   * still the full square. */
+  shape?: ImageCropShape;
   labels: ImageCropDialogLabels;
   onCancel: () => void;
-  /** Receives a PNG for PNG sources, otherwise a JPEG. */
+  /** Receives a WebP, or a PNG/JPEG where the browser cannot encode WebP. */
   onCrop: (blob: Blob) => void;
+  /** The file could not be decoded as an image. */
+  onLoadError?: () => void;
 };
 
 const KEY_PAN_STEP = 10;
 const KEY_PAN_STEP_LARGE = 50;
-const JPEG_QUALITY = 0.9;
+const KEY_ZOOM_STEP = 0.1;
+const FRAME_MAX_VIEWPORT_HEIGHT = 55;
 
 const KEY_DIRECTIONS: Record<string, Point> = {
   ArrowLeft: { x: 1, y: 0 },
@@ -88,19 +101,16 @@ const useElementWidth = () => {
   return [setElement, width] as const;
 };
 
-const toBlob = (canvas: HTMLCanvasElement, type: string) =>
-  new Promise<Blob | null>((resolve) =>
-    canvas.toBlob(resolve, type, JPEG_QUALITY),
-  );
-
 export const ImageCropDialog: FC<ImageCropDialogProps> = ({
   isOpen,
   file,
-  aspect,
-  outputWidth,
+  aspect: aspectProp,
+  maxOutputSize,
+  shape = 'rect',
   labels,
   onCancel,
   onCrop,
+  onLoadError,
 }) => {
   const url = useObjectUrl(file);
   const imageRef = useRef<HTMLImageElement | null>(null);
@@ -119,6 +129,12 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
     setBusy(false);
   }, [url, isOpen]);
 
+  const aspect =
+    aspectProp === 'source'
+      ? image
+        ? image.width / image.height
+        : 1
+      : aspectProp;
   const crop = image ? cropSize(image, aspect, zoom) : null;
   const rect = image ? sourceRect(image, aspect, zoom, center) : null;
   const scale = crop && frameWidth > 0 ? frameWidth / crop.width : 0;
@@ -135,6 +151,13 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
     setZoom(z);
     if (image) {
       setCenter((c) => clampCenter(c, image, cropSize(image, aspect, z)));
+    }
+  };
+
+  const reset = () => {
+    setZoom(MIN_ZOOM);
+    if (image) {
+      setCenter({ x: image.width / 2, y: image.height / 2 });
     }
   };
 
@@ -173,6 +196,11 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === '+' || e.key === '=' || e.key === '-') {
+      e.preventDefault();
+      onZoomChange(zoom + (e.key === '-' ? -KEY_ZOOM_STEP : KEY_ZOOM_STEP));
+      return;
+    }
     const direction = KEY_DIRECTIONS[e.key];
     if (!direction) {
       return;
@@ -187,34 +215,14 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
     if (!el || !image || !rect || !file) {
       return;
     }
-    const out = outputSize(outputWidth, aspect);
-    const canvas = document.createElement('canvas');
-    canvas.width = out.width;
-    canvas.height = out.height;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) {
-      return;
-    }
-    const type = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-    if (type === 'image/jpeg') {
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(0, 0, out.width, out.height);
-    }
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(
-      el,
-      rect.x,
-      rect.y,
-      rect.width,
-      rect.height,
-      0,
-      0,
-      out.width,
-      out.height,
-    );
     setBusy(true);
     try {
-      const blob = await toBlob(canvas, type);
+      const blob = await encodeImageRegion(
+        el,
+        rect,
+        fitOutputSize(rect, aspect, maxOutputSize),
+        file.type,
+      );
       if (blob) {
         onCrop(blob);
       }
@@ -235,8 +243,12 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
         aria-label={labels.title}
         tabIndex={0}
         data-testid="image-crop-frame"
-        className="border-border bg-background-secondary focus-visible:ring-primary relative mt-4 w-full cursor-grab touch-none overflow-hidden rounded-md border-(length:--border-width) outline-none select-none focus-visible:ring-2 active:cursor-grabbing"
-        style={{ aspectRatio: aspect }}
+        data-shape={shape}
+        className="border-border bg-background-secondary focus-visible:ring-primary relative mx-auto mt-4 cursor-grab touch-none overflow-hidden rounded-md border-(length:--border-width) outline-none select-none focus-visible:ring-2 active:cursor-grabbing"
+        style={{
+          aspectRatio: aspect,
+          width: `min(100%, ${FRAME_MAX_VIEWPORT_HEIGHT * aspect}vh)`,
+        }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
@@ -251,6 +263,7 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
             alt=""
             draggable={false}
             onLoad={onImageLoad}
+            onError={onLoadError}
             className="pointer-events-none absolute top-0 left-0 max-w-none origin-top-left"
             style={
               image && rect && scale > 0
@@ -261,6 +274,13 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
                   }
                 : { visibility: 'hidden' }
             }
+          />
+        )}
+        {shape === 'round' && image && (
+          <div
+            aria-hidden
+            data-testid="image-crop-round-mask"
+            className="pointer-events-none absolute inset-0 rounded-full shadow-[0_0_0_9999px_rgb(0_0_0/0.55)]"
           />
         )}
       </div>
@@ -277,6 +297,16 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
         disabled={!image}
       />
       <Dialog.Actions>
+        {labels.reset && (
+          <Button
+            variant="text"
+            disabled={!image || busy}
+            onClick={reset}
+            className="mr-auto"
+          >
+            {labels.reset}
+          </Button>
+        )}
         <Dialog.Close>{labels.cancel}</Dialog.Close>
         <Button disabled={!image || busy} onClick={() => void onConfirm()}>
           {labels.confirm}

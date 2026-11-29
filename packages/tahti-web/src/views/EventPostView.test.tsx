@@ -2,8 +2,6 @@
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { ImageCropDialogProps } from '@tahti-player/ui';
-
 import type { ArtistEvent } from '../api/events';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
@@ -15,30 +13,7 @@ const uploadUserMediaFile = vi.fn();
 
 vi.mock('@tahti-player/ui', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@tahti-player/ui')>()),
-  ImageCropDialog: ({
-    file,
-    aspect,
-    outputWidth,
-    onCrop,
-    onCancel,
-  }: ImageCropDialogProps) => (
-    <div
-      data-testid="crop-dialog"
-      data-file={file?.name}
-      data-aspect={aspect}
-      data-width={outputWidth}
-    >
-      <button
-        type="button"
-        onClick={() => onCrop(new Blob(['png'], { type: 'image/jpeg' }))}
-      >
-        Crop it
-      </button>
-      <button type="button" onClick={onCancel}>
-        Drop it
-      </button>
-    </div>
-  ),
+  ImageCropDialog: (await import('../test/imageCropMock')).MockImageCropDialog,
 }));
 
 vi.mock('../api/events', () => ({
@@ -160,7 +135,7 @@ describe('EventPostView', () => {
     const dialog = screen.getByTestId('crop-dialog');
     expect(dialog.dataset.file).toBe('poster.png');
     expect(dialog.dataset.aspect).toBe('3');
-    expect(dialog.dataset.width).toBe('1800');
+    expect(dialog.dataset.size).toBe('2400');
     expect(uploadUserMediaFile).not.toHaveBeenCalled();
 
     await act(async () => {
@@ -169,8 +144,8 @@ describe('EventPostView', () => {
     expect(screen.queryByTestId('crop-dialog')).toBeNull();
     const uploaded = uploadUserMediaFile.mock.calls[0]?.[0] as File;
     expect(uploaded).toBeInstanceOf(File);
-    expect(uploaded.name).toBe('poster-banner.jpg');
-    expect(uploaded.type).toBe('image/jpeg');
+    expect(uploaded.name).toBe('poster.webp');
+    expect(uploaded.type).toBe('image/webp');
     expect(screen.getByAltText('Banner preview')).toHaveAttribute(
       'src',
       BANNER_URL,

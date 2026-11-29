@@ -63,7 +63,31 @@ export const panCenter = (
     crop,
   );
 
-export const outputSize = (outputWidth: number, aspect: number): Size => ({
-  width: Math.round(outputWidth),
-  height: Math.round(outputWidth / aspect),
-});
+/**
+ * Output size for a crop of `crop` image pixels: the crop's own size, scaled
+ * down so its longest edge is at most `maxEdge`, never scaled up.
+ */
+export const fitOutputSize = (
+  crop: Size,
+  aspect: number,
+  maxEdge: number,
+): Size => {
+  const width = Math.max(
+    1,
+    Math.round(Math.min(crop.width, maxEdge, maxEdge * aspect)),
+  );
+  return { width, height: Math.max(1, Math.round(width / aspect)) };
+};
+
+/** Scales `image` down to fit inside `bounds`, keeping its aspect. */
+export const fitWithin = (image: Size, bounds: Size): Size => {
+  const ratio = Math.min(
+    1,
+    bounds.width / image.width,
+    bounds.height / image.height,
+  );
+  return {
+    width: Math.max(1, Math.round(image.width * ratio)),
+    height: Math.max(1, Math.round(image.height * ratio)),
+  };
+};

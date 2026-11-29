@@ -14836,12 +14836,7 @@
       "bannerReplace": "Choose another image",
       "bannerUploading": "Uploading banner…",
       "bannerPreview": "Banner preview",
-      "bannerRemove": "Remove banner",
-      "cropTitle": "Crop banner",
-      "cropDescription": "Drag to choose what shows in the wide banner.",
-      "cropZoom": "Zoom",
-      "cropCancel": "Cancel",
-      "cropConfirm": "Use banner"
+      "bannerRemove": "Remove banner"
     },
     "eventPage": {
       "backToEvents": "Back to events",
@@ -15601,6 +15596,14 @@
       "degraded": "Degraded",
       "unknown": "Unknown",
       "skipped": "Skipped"
+    },
+    "imageCropStringsBatch42": {
+      "title": "Crop image",
+      "description": "Drag to choose what shows. Use the slider or + and - to zoom, arrow keys to move.",
+      "zoom": "Zoom",
+      "reset": "Reset",
+      "cancel": "Cancel",
+      "confirm": "Use image"
     }
   },
   "studioEditor": {

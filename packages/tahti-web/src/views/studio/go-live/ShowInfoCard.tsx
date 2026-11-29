@@ -18,6 +18,7 @@ import {
 import { fetchShowSeries } from '../../../api/shows';
 import type { StudioShowSeries } from '../../../api/shows/types';
 import { uploadUserMediaFile } from '../../../api/user-media';
+import { useImageCrop } from '../../../components/imageSlot/useImageCrop';
 import { cn } from '../../../lib/cn';
 import {
   useShowInfoAutosave,
@@ -79,8 +80,13 @@ function CoverSlot({
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const errorId = useId();
+  const { cropImage, cropDialog } = useImageCrop();
 
-  const upload = async (file: File) => {
+  const upload = async (picked: File) => {
+    const file = await cropImage(picked, 'cover');
+    if (!file) {
+      return;
+    }
     setUploading(true);
     setError(null);
     const result = await uploadUserMediaFile(file);
@@ -137,6 +143,7 @@ function CoverSlot({
           }
         }}
       />
+      {cropDialog}
       {error ? (
         <p id={errorId} role="alert" className="text-accent-red-strong text-xs">
           {error}

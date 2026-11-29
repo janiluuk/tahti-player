@@ -346,6 +346,7 @@ export function ScheduleEditorDialog({ form }: { form: ScheduleForm }) {
               description={t('scheduleEditor.jpegPngWebpOrGif')}
               value={episodeArtworkUrl}
               onChange={setEpisodeArtworkUrl}
+              slot="cover"
             />
           </div>
         </div>

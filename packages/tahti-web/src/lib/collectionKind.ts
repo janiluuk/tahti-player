@@ -1,17 +1,18 @@
-import type { PublicProfileCollection } from '../api/types';
-
 export type CollectionKind = 'album' | 'dj-set' | 'other';
 
-type KindFields = Pick<PublicProfileCollection, 'type' | 'style'> &
-  Partial<Pick<PublicProfileCollection, 'name'>>;
+type KindFields = {
+  type?: string | null;
+  style?: string | null;
+  name?: string | null;
+};
 
 const ALBUM_STYLES = new Set(['ALBUM', 'EP', 'SINGLE']);
 const DJ_SET_NAME = /\bsets?\b/i;
 const ALBUM_NAME = /\b(LP|EP|album)\b/i;
 
-/** Which artist-page tab a collection belongs on. The type or style decides
- * when it says album / EP / single or mix / DJ set series; a generic playlist
- * falls back to its name: one naming an LP, EP or album is an album, one
+/** Which artist-page tab (and Studio collections filter tab) a collection
+ * belongs on. The type or style decides when it says album / EP / single or
+ * mix / DJ set series; a generic playlist falls back to its name: one naming an LP, EP or album is an album, one
  * with the word "set" or "sets" ("Sets", "2026 sets") is a DJ set, anything
  * else stays in the playlists grid. */
 export function collectionKind(collection: KindFields): CollectionKind {
