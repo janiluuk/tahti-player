@@ -423,6 +423,7 @@ export function ListenAddonsPanel({
                     )}
                     value={newsThumbnailUrl}
                     onChange={setNewsThumbnailUrl}
+                    slot="wide"
                   />
                   <div className="flex flex-wrap gap-6">
                     <div className="flex items-center justify-between gap-3 text-sm">

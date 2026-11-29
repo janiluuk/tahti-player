@@ -194,6 +194,7 @@ export function StudioShowsView() {
                     setBackdropUrl(file ? URL.createObjectURL(file) : '');
                   }}
                   onUrlChange={setBackdropUrl}
+                  slot="wide"
                 />
                 <div className="border-border bg-background-secondary/30 flex items-center justify-between gap-3 rounded-md border p-3 text-sm">
                   <span>

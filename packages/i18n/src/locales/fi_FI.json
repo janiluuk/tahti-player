@@ -14832,12 +14832,7 @@
       "bannerReplace": "Valitse toinen kuva",
       "bannerUploading": "Ladataan banneria…",
       "bannerPreview": "Bannerin esikatselu",
-      "bannerRemove": "Poista banneri",
-      "cropTitle": "Rajaa banneri",
-      "cropDescription": "Vedä valitaksesi, mikä näkyy leveässä bannerissa.",
-      "cropZoom": "Zoomaus",
-      "cropCancel": "Peruuta",
-      "cropConfirm": "Käytä banneria"
+      "bannerRemove": "Poista banneri"
     },
     "eventPage": {
       "backToEvents": "Takaisin tapahtumiin",
@@ -15601,6 +15596,14 @@
       "degraded": "Heikentynyt",
       "unknown": "Tuntematon",
       "skipped": "Ohitettu"
+    },
+    "imageCropStringsBatch42": {
+      "title": "Rajaa kuva",
+      "description": "Vedä valitaksesi, mikä kuvasta näkyy. Zoomaa liukusäätimellä tai + ja - -näppäimillä, siirrä nuolinäppäimillä.",
+      "zoom": "Zoomaus",
+      "reset": "Palauta",
+      "cancel": "Peruuta",
+      "confirm": "Käytä kuvaa"
     }
   },
   "studioEditor": {

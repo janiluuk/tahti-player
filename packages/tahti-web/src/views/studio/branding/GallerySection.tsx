@@ -12,12 +12,14 @@ import {
 
 import type { PressKitImageItem } from '../../../api/artist-settings';
 import { ArtistGalleryPanel } from '../../../components/ArtistGalleryPanel';
+import { useImageCrop } from '../../../components/imageSlot/useImageCrop';
 import { StudioPanel } from '../../../components/StudioPanel';
 import { ACCEPTED_IMAGES } from './constants';
 import type { PressKitState } from './usePressKit';
 
 export function GallerySection({ kit }: { kit: PressKitState }) {
   const { t } = useTranslation('web');
+  const { prepareImages, cropDialog } = useImageCrop();
   const {
     images,
     setImages,
@@ -107,10 +109,15 @@ export function GallerySection({ kit }: { kit: PressKitState }) {
               selected: t('gallerySectionBatch32.readyToUpload'),
             }}
             onFiles={(files) => {
-              setSelectedGalleryFiles(Array.from(files));
-              void uploadGallery(files);
+              void prepareImages(files, 'photo').then((prepared) => {
+                if (prepared.length > 0) {
+                  setSelectedGalleryFiles(prepared);
+                  void uploadGallery(prepared);
+                }
+              });
             }}
           />
+          {cropDialog}
           <div className="flex items-center justify-between gap-3 text-sm">
             <span>{t('brandingGallery.includeUploadedImagesInPress')}</span>
             <Toggle

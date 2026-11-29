@@ -66,6 +66,7 @@ export function ProfilePictureDialog({
         value={avatarUrl}
         upload={uploadAvatar}
         accept={AVATAR_UPLOAD_ACCEPT}
+        slot="avatar"
         onSelect={(url, source) =>
           source === 'gallery' ? storeImageUrl(url) : onAvatarChange(url)
         }

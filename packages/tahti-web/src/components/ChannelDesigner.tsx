@@ -155,6 +155,7 @@ export const ChannelDesigner = forwardRef<ChannelDesignerHandle, Props>(
       backgroundScheme,
       busy,
       clearVideo,
+      cropDialog,
       confirmDeletePreset,
       confirmReset,
       confirmSavePreset,
@@ -387,7 +388,7 @@ export const ChannelDesigner = forwardRef<ChannelDesignerHandle, Props>(
         urlOpen={videoUrlOpen}
         onUrlOpenChange={setVideoUrlOpen}
         onUrlChange={editVideoUrl}
-        onFiles={selectVideoFile}
+        onFiles={(files) => void selectVideoFile(files)}
         previewUrl={pendingVideoPreviewUrl}
         isImage={headerBackdropIsImage}
         onRemove={clearVideo}
@@ -541,7 +542,7 @@ export const ChannelDesigner = forwardRef<ChannelDesignerHandle, Props>(
         urlOpen={videoUrlOpen}
         onUrlOpenChange={setVideoUrlOpen}
         onUrlChange={editVideoUrl}
-        onFiles={selectVideoFile}
+        onFiles={(files) => void selectVideoFile(files)}
       />
     );
 
@@ -772,6 +773,7 @@ export const ChannelDesigner = forwardRef<ChannelDesignerHandle, Props>(
           onClose={() => setResetConfirmOpen(false)}
           onConfirm={() => void confirmReset()}
         />
+        {cropDialog}
       </>
     );
   },

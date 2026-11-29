@@ -1,7 +1,13 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { confirmImageCrop } from '../test/imageCropMock';
 import { RoundImageUploadButton } from './RoundImageUploadButton';
+
+vi.mock('@tahti-player/ui', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@tahti-player/ui')>()),
+  ImageCropDialog: (await import('../test/imageCropMock')).MockImageCropDialog,
+}));
 
 const { toast } = vi.hoisted(() => ({
   toast: { error: vi.fn(), success: vi.fn() },
@@ -25,11 +31,15 @@ describe('RoundImageUploadButton upload error handling', () => {
     );
 
     const file = new File(['x'], 'a.jpg', { type: 'image/jpeg' });
-    await fireEvent.change(fileInput(), { target: { files: [file] } });
-    // Flush the microtask queue the rejected promise resolves on.
-    await Promise.resolve();
-    await Promise.resolve();
+    await act(async () => {
+      fireEvent.change(fileInput(), { target: { files: [file] } });
+    });
+    expect(screen.getByTestId('crop-dialog').dataset.shape).toBe('round');
+    await confirmImageCrop();
 
+    expect(upload).toHaveBeenCalledWith(
+      expect.objectContaining({ name: 'a.webp', type: 'image/webp' }),
+    );
     expect(toast.error).toHaveBeenCalledWith('Could not upload the avatar.');
     expect(screen.getByRole('button', { name: 'Change avatar' })).toBeEnabled();
   });

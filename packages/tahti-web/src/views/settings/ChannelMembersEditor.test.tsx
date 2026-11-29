@@ -13,7 +13,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ChannelMember } from '../../api/artist-settings';
 import * as api from '../../api/channel-members';
 import * as images from '../../api/image-from-url';
+import { confirmImageCrop } from '../../test/imageCropMock';
 import { ChannelMembersEditor } from './ChannelMembersEditor';
+
+vi.mock('@tahti-player/ui', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@tahti-player/ui')>()),
+  ImageCropDialog: (await import('../../test/imageCropMock'))
+    .MockImageCropDialog,
+}));
 
 const ADA: ChannelMember = {
   id: 'm1',
@@ -95,7 +102,11 @@ describe('ChannelMembersEditor', () => {
     await act(async () => {
       fireEvent.change(input, { target: { files: [file] } });
     });
-    expect(upload).toHaveBeenCalledWith('m1', file);
+    await confirmImageCrop();
+    expect(upload).toHaveBeenCalledWith(
+      'm1',
+      expect.objectContaining({ name: 'ada.webp', type: 'image/webp' }),
+    );
     expect(container.querySelector('img')?.getAttribute('src')).toBe(
       'https://cdn/ada.jpg',
     );

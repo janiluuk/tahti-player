@@ -28,6 +28,7 @@ import {
 import { toastWithUndo } from '../lib/undoToast';
 import { ConfirmDialog } from './ConfirmDialog';
 import { ImageLightbox } from './ImageLightbox';
+import { useImageCrop } from './imageSlot/useImageCrop';
 
 const ACCEPTED = 'image/jpeg,image/png,image/webp';
 
@@ -54,13 +55,18 @@ export function ArtistGalleryPanel({
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { prepareImages, cropDialog } = useImageCrop();
   const [lightbox, setLightbox] = useState<number | null>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [dragId, setDragId] = useState<string | null>(null);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
-  async function onFiles(files: File[]) {
-    if (files.length === 0 || !isOwner) {
+  async function onFiles(picked: File[]) {
+    if (picked.length === 0 || !isOwner) {
+      return;
+    }
+    const files = await prepareImages(picked, 'photo');
+    if (files.length === 0) {
       return;
     }
     setBusy(true);
@@ -252,6 +258,7 @@ export function ArtistGalleryPanel({
                 multiple
                 onFiles={(files) => void onFiles(files)}
               />
+              {cropDialog}
             </>
           ) : null}
         </div>
@@ -445,8 +452,10 @@ export function ArtistGalleryAddIcon({
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { prepareImages, cropDialog } = useImageCrop();
 
-  async function onFiles(files: File[]) {
+  async function onFiles(picked: File[]) {
+    const files = await prepareImages(picked, 'photo');
     if (files.length === 0) {
       return;
     }
@@ -504,6 +513,7 @@ export function ArtistGalleryAddIcon({
         multiple
         onFiles={(files) => void onFiles(files)}
       />
+      {cropDialog}
       {error ? <InlineError textSize="xs">{error}</InlineError> : null}
     </div>
   );

@@ -7,6 +7,7 @@ import { removeStudioCollectionItem } from '../../../api/studio';
 import { ConfirmDialog } from '../../../components/ConfirmDialog';
 import { CoverArtPickerDialog } from '../../../components/CoverArtPickerDialog';
 import { ImageSlotPreviewDialog } from '../../../components/imageSlot/ImageSlotPreviewDialog';
+import { useImageCrop } from '../../../components/imageSlot/useImageCrop';
 import { webT } from '../../../lib/webT';
 import { AddTracksDialog } from './AddTracksDialog';
 import type { CollectionEditState } from './useCollectionEditState';
@@ -52,6 +53,14 @@ export function CollectionDialogs({
     slideshowImages,
     removeSlideshowFrame,
   } = state;
+  const { prepareImages, cropDialog } = useImageCrop();
+
+  const uploadBackdrop = async (files: readonly File[]) => {
+    const prepared = await prepareImages(files, 'wide');
+    if (prepared.length > 0) {
+      await uploadImage(prepared);
+    }
+  };
 
   return (
     <>
@@ -101,9 +110,10 @@ export function CollectionDialogs({
             accept="image/jpeg,image/png,image/webp,image/gif"
             multiple
             disabled={uploadingImage}
-            onFiles={(files) => void uploadImage(files)}
+            onFiles={(files) => void uploadBackdrop(files)}
           />
         </div>
+        {cropDialog}
         <Dialog.Actions>
           <Dialog.Close>{t('collectionDialogs.cancel')}</Dialog.Close>
         </Dialog.Actions>

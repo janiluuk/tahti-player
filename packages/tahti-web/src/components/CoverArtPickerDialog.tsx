@@ -13,7 +13,9 @@ import {
 
 import { fetchArtworkPresets } from '../api/artwork-presets';
 import { fetchUserMedia, uploadUserMediaFile } from '../api/user-media';
+import type { ImageSlot } from '../lib/imageSlots';
 import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../lib/imageUploadContentType';
+import { useImageCrop } from './imageSlot/useImageCrop';
 
 type UploadResult =
   { ok: true; data: { url: string } } | { ok: false; error: string };
@@ -29,6 +31,9 @@ export type CoverArtPickerDialogProps = {
   ) => Promise<boolean | void> | boolean | void;
   upload?: (file: File) => Promise<UploadResult>;
   accept?: string;
+  /** Crop aspect and stored size for an uploaded image; a square cover
+   * unless set. */
+  slot?: ImageSlot;
   extra?: ReactNode;
 };
 
@@ -53,12 +58,14 @@ export function CoverArtPickerDialog({
   onSelect,
   upload = uploadUserMediaFile,
   accept = IMAGE_UPLOAD_ACCEPT_ATTR,
+  slot = 'cover',
   extra,
 }: CoverArtPickerDialogProps) {
   const { t } = useTranslation('web');
   const [gallery, setGallery] = useState<GalleryState>({ status: 'loading' });
   const [busy, setBusy] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const { cropImage, cropDialog } = useImageCrop();
 
   useEffect(() => {
     if (!isOpen) {
@@ -89,7 +96,11 @@ export function CoverArtPickerDialog({
   };
 
   const handleFiles = async (files: File[]) => {
-    const file = files[0];
+    const picked = files[0];
+    if (!picked) {
+      return;
+    }
+    const file = await cropImage(picked, slot);
     if (!file) {
       return;
     }
@@ -136,6 +147,7 @@ export function CoverArtPickerDialog({
           disabled={busy}
           onFiles={(files) => void handleFiles(files)}
         />
+        {cropDialog}
         {gallery.status === 'loading' ? (
           <InlineLoader label={t('coverArt.loadingArtwork')} className="py-6" />
         ) : gallery.urls.length > 0 ? (

@@ -175,12 +175,14 @@ export function VenueRegisterView() {
           description={t('venueRegister.jpegPngWebpOrGif')}
           value={imageUrl}
           onChange={setImageUrl}
+          slot="icon"
         />
         <ImageUploadField
           label={t('venueRegister.coverArt')}
           description={t('venueRegister.jpegPngWebpOrGif')}
           value={coverUrl}
           onChange={setCoverUrl}
+          slot="cover"
         />
         <Input
           inputMode="url"

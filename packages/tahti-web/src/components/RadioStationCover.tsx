@@ -21,6 +21,7 @@ import {
 import { webT } from '../lib/webT';
 import { useAuthStore } from '../stores/authStore';
 import { ImageSlotPreviewDialog } from './imageSlot/ImageSlotPreviewDialog';
+import { useImageCrop } from './imageSlot/useImageCrop';
 
 type RadioStationCoverProps = {
   src: string;
@@ -104,6 +105,7 @@ export const RadioStationCoverEditButton: FC<
   const canEdit = canEditRadioStationCover(user);
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
+  const { cropImage, cropDialog } = useImageCrop();
 
   useEffect(() => {
     onRegisterOpenPicker?.(() => openCoverPicker(inputRef, busy));
@@ -153,19 +155,28 @@ export const RadioStationCoverEditButton: FC<
         ref={inputRef}
         accept={IMAGE_UPLOAD_ACCEPT_ATTR}
         disabled={busy}
-        onFiles={([file]) => {
-          setBusy(true);
-          void replaceCover({
-            file,
-            label,
-            stationName,
-            catalogStationId,
-            presetId,
-            persist,
-            onCoverChange,
-          }).finally(() => setBusy(false));
+        onFiles={([picked]) => {
+          if (!picked) {
+            return;
+          }
+          void cropImage(picked, 'icon').then((file) => {
+            if (!file) {
+              return;
+            }
+            setBusy(true);
+            void replaceCover({
+              file,
+              label,
+              stationName,
+              catalogStationId,
+              presetId,
+              persist,
+              onCoverChange,
+            }).finally(() => setBusy(false));
+          });
         }}
       />
+      {cropDialog}
     </>
   );
 };

@@ -18,7 +18,14 @@ import * as backdropApi from '../../../api/profile-backdrop';
 import type { ProfileFields } from '../../../api/studio-extras';
 import * as media from '../../../api/user-media';
 import { useAuthStore } from '../../../stores/authStore';
+import { confirmImageCrop } from '../../../test/imageCropMock';
 import { ProfileIdentityHeader } from './ProfileIdentityHeader';
+
+vi.mock('@tahti-player/ui', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@tahti-player/ui')>()),
+  ImageCropDialog: (await import('../../../test/imageCropMock'))
+    .MockImageCropDialog,
+}));
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
@@ -107,7 +114,11 @@ describe('ProfileIdentityHeader', () => {
         target: { files: [file] },
       });
     });
-    expect(upload).toHaveBeenCalledWith(file);
+    expect(screen.getByTestId('crop-dialog').dataset.aspect).toBe('3');
+    await confirmImageCrop();
+    expect(upload).toHaveBeenCalledWith(
+      expect.objectContaining({ name: 'b.webp', type: 'image/webp' }),
+    );
     expect(latest?.backdropUrl).toBe('https://cdn/b.jpg');
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });

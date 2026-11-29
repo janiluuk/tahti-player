@@ -9,7 +9,14 @@ import {
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import * as api from '../../../api/profile-logo';
+import { confirmImageCrop } from '../../../test/imageCropMock';
 import { ProfileLogoSection } from './ProfileLogoSection';
+
+vi.mock('@tahti-player/ui', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@tahti-player/ui')>()),
+  ImageCropDialog: (await import('../../../test/imageCropMock'))
+    .MockImageCropDialog,
+}));
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
@@ -38,7 +45,11 @@ describe('ProfileLogoSection', () => {
         target: { files: [file] },
       });
     });
-    expect(upload).toHaveBeenCalledWith(file);
+    expect(screen.getByTestId('crop-dialog').dataset.aspect).toBe('source');
+    await confirmImageCrop();
+    expect(upload).toHaveBeenCalledWith(
+      expect.objectContaining({ name: 'logo.webp', type: 'image/webp' }),
+    );
     expect(onChange).toHaveBeenCalledWith({
       logoUrl: 'https://cdn/logo.png',
       logoPlacement: 'AVATAR',

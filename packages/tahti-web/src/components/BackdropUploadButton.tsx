@@ -7,8 +7,11 @@ import { Button, Dialog, FilePicker, MediaArtwork } from '@tahti-player/ui';
 
 import { uploadUserMediaFile } from '../api/user-media';
 import { cn } from '../lib/cn';
+import type { ImageSlot } from '../lib/imageSlots';
+import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../lib/imageUploadContentType';
 import { ImageSlotDeleteBadge } from './imageSlot/ImageSlotDeleteBadge';
 import { ImageSlotPreviewDialog } from './imageSlot/ImageSlotPreviewDialog';
+import { useImageCrop } from './imageSlot/useImageCrop';
 import { useImageSlotChrome } from './imageSlot/useImageSlotChrome';
 
 type UploadResult =
@@ -26,6 +29,8 @@ type Props = {
    * default wide aspect-[3/1] banner box — for use as a background behind
    * other content in a `relative` parent. */
   fill?: boolean;
+  /** Crop aspect and stored size; a 16:9 background unless set. */
+  slot?: ImageSlot;
 };
 
 /** A wide, clickable backdrop slot — same click-to-upload-modal idiom as
@@ -38,14 +43,20 @@ export function BackdropUploadButton({
   className,
   upload = uploadUserMediaFile,
   fill = false,
+  slot = 'wide',
 }: Props) {
   const { t } = useTranslation('web');
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const chrome = useImageSlotChrome({ onClear: () => onChange('') });
+  const { cropImage, cropDialog } = useImageCrop();
 
   const handleFiles = async (files: readonly File[]) => {
-    const file = files[0];
+    const picked = files[0];
+    if (!picked) {
+      return;
+    }
+    const file = await cropImage(picked, slot);
     if (!file) {
       return;
     }
@@ -147,12 +158,13 @@ export function BackdropUploadButton({
                 ? t('backdropUploadButtonStates.uploading')
                 : t('backdropUploadButtonStates.chooseImage'),
             }}
-            accept="image/jpeg,image/png,image/webp"
+            accept={IMAGE_UPLOAD_ACCEPT_ATTR}
             selectedFiles={[]}
             disabled={busy}
             onFiles={(files) => void handleFiles(Array.from(files))}
           />
         </div>
+        {cropDialog}
       </Dialog.Root>
     </>
   );

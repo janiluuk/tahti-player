@@ -40,6 +40,7 @@ import {
   withChannelVizPack,
 } from '../../lib/channelVizPacks';
 import { syncArtistLookVisibilityFromChannel } from '../../lib/persistArtistLookVisibility';
+import { useImageCrop } from '../imageSlot/useImageCrop';
 import { buildVisualPatch } from './buildVisualPatch';
 import { buildLoadedLook } from './lookLoad';
 import type { LookSnapshot } from './lookSnapshot';
@@ -85,6 +86,7 @@ export function useChannelLook({
   const [slideshowTransition, setSlideshowTransition] = useState(600);
   const [slideshowAutoplay, setSlideshowAutoplay] = useState(true);
   const [busy, setBusy] = useState(false);
+  const { cropImage, prepareImages, cropDialog } = useImageCrop();
   const [dirty, setDirty] = useState(false);
   // Bumped on every edit so a save only clears `dirty` if nothing changed
   // while it was in flight.
@@ -114,7 +116,7 @@ export function useChannelLook({
     pendingVideoPreviewUrl,
     selectVideoFile,
     discardPendingVideo,
-  } = usePendingBackdropFile(markDirty);
+  } = usePendingBackdropFile(markDirty, cropImage);
 
   /** Replaces the whole draft with a snapshot. Also drops a picked-but-not-
    * yet-uploaded backdrop file, which would otherwise silently override it. */
@@ -321,18 +323,22 @@ export function useChannelLook({
   };
 
   const selectGalleryFiles = async (files: readonly File[]) => {
-    const imageFiles = files.filter((file) =>
+    const pickedImages = files.filter((file) =>
       ['image/jpeg', 'image/png', 'image/webp'].includes(file.type),
     );
-    if (imageFiles.length === 0) {
+    if (pickedImages.length === 0) {
       toast.error(i18n.t('web:toasts.channelLookJpegPngWebp'));
       return;
     }
-    if (galleryImageList.length + imageFiles.length > 10) {
+    if (galleryImageList.length + pickedImages.length > 10) {
       toast.error(i18n.t('web:toasts.channelLookMaxBackgroundImages'));
       return;
     }
-    setGalleryFiles(imageFiles);
+    const imageFiles = await prepareImages(pickedImages, 'wide');
+    if (imageFiles.length === 0) {
+      return;
+    }
+    setGalleryFiles(pickedImages);
     setBusy(true);
     let uploads: Awaited<ReturnType<typeof uploadUserMediaFile>>[];
     try {
@@ -723,6 +729,7 @@ export function useChannelLook({
     scheme,
     selectGalleryFiles,
     selectVideoFile,
+    cropDialog,
     setBackgroundScheme,
     setDeletePresetTarget,
     setGalleryMode,

@@ -177,6 +177,7 @@ export function AdminNewsView() {
                               description={t('adminNews.jpegPngWebpOrGif')}
                               value={editImageUrl}
                               onChange={setEditImageUrl}
+                              slot="wide"
                             />
                             <Input
                               inputMode="url"
@@ -365,6 +366,7 @@ export function AdminNewsView() {
                   description={t('adminNews.jpegPngWebpOrGif')}
                   value={imageUrl}
                   onChange={setImageUrl}
+                  slot="wide"
                 />
                 <Input
                   inputMode="url"

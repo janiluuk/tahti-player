@@ -28,10 +28,12 @@ import {
   type ArtistPost,
   type ArtistPostPatch,
 } from '../../../api/studio-extras';
+import { useImageCrop } from '../../../components/imageSlot/useImageCrop';
 import {
   fromDatetimeLocalValue,
   toDatetimeLocalValue,
 } from '../../../lib/datetimeLocal';
+import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../../../lib/imageUploadContentType';
 import { dateLocaleTag } from '../../../lib/locale';
 import { isHttpUrl } from '../../../lib/parseRss';
 import { POST_CATEGORIES, postCategoryLabel } from '../../../lib/postLabels';
@@ -63,6 +65,7 @@ export function PostDialog({
   const initialCategory: PostCategory = post?.category ?? 'STORY';
   const [category, setCategory] = useState<PostCategory>(initialCategory);
   const [title, setTitle] = useState(post?.title ?? '');
+  const { cropImage, cropDialog } = useImageCrop();
   const [body, setBody] = useState(post?.body ?? '');
   const [linkUrl, setLinkUrl] = useState(post?.linkUrl ?? '');
   const [linkLabel, setLinkLabel] = useState(post?.linkLabel ?? '');
@@ -267,7 +270,7 @@ export function PostDialog({
               />
             )}
             <FilePicker
-              accept="image/jpeg,image/png,image/webp"
+              accept={IMAGE_UPLOAD_ACCEPT_ATTR}
               labels={{
                 title: editing
                   ? t('postDialogStates.addAnImage')
@@ -279,11 +282,19 @@ export function PostDialog({
               }}
               selectedFiles={image ? [image] : []}
               onFiles={(files) => {
-                const file = files[0] ?? null;
-                setImage(file);
-                setImagePreview(file ? URL.createObjectURL(file) : null);
+                const [picked] = files;
+                if (!picked) {
+                  return;
+                }
+                void cropImage(picked, 'photo').then((file) => {
+                  if (file) {
+                    setImage(file);
+                    setImagePreview(URL.createObjectURL(file));
+                  }
+                });
               }}
             />
+            {cropDialog}
           </div>
           <Dialog.Actions>
             <Dialog.Close>{t('postDialog.cancel')}</Dialog.Close>

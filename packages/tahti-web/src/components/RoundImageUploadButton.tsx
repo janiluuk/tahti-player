@@ -7,10 +7,12 @@ import { Button, HiddenFileInput, MediaArtwork } from '@tahti-player/ui';
 
 import { uploadUserMediaFile } from '../api/user-media';
 import { cn } from '../lib/cn';
+import type { ImageSlot } from '../lib/imageSlots';
 import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../lib/imageUploadContentType';
 import { CoverArtPickerDialog } from './CoverArtPickerDialog';
 import { ImageSlotDeleteBadge } from './imageSlot/ImageSlotDeleteBadge';
 import { ImageSlotPreviewDialog } from './imageSlot/ImageSlotPreviewDialog';
+import { useImageCrop } from './imageSlot/useImageCrop';
 import { useImageSlotChrome } from './imageSlot/useImageSlotChrome';
 
 type UploadResult =
@@ -27,6 +29,8 @@ type Props = {
   /** Overrides the default generic media upload — e.g. a track's own
    * banner-upload endpoint instead of the shared user-media bucket. */
   upload?: (file: File) => Promise<UploadResult>;
+  /** Crop aspect and stored size; a round avatar unless set. */
+  slot?: ImageSlot;
   /** File input `accept`; defaults to the user-media image types. */
   accept?: string;
   /** Opens the cover picker (upload, presets and the user's own artwork)
@@ -54,6 +58,7 @@ export function RoundImageUploadButton({
   className,
   upload = uploadUserMediaFile,
   accept = IMAGE_UPLOAD_ACCEPT_ATTR,
+  slot = 'avatar',
   gallery = false,
   onPick,
   pickerExtra,
@@ -62,9 +67,14 @@ export function RoundImageUploadButton({
   const [pickerOpen, setPickerOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const chrome = useImageSlotChrome({ onClear: () => onChange('') });
+  const { cropImage, cropDialog } = useImageCrop();
 
   const handleFiles = async (files: File[]) => {
-    const file = files[0];
+    const picked = files[0];
+    if (!picked) {
+      return;
+    }
+    const file = await cropImage(picked, slot);
     if (!file) {
       return;
     }
@@ -148,12 +158,14 @@ export function RoundImageUploadButton({
           value={value}
           upload={upload}
           accept={accept}
+          slot={slot}
           onSelect={(url, source) =>
             source === 'gallery' && onPick ? onPick(url) : onChange(url)
           }
           extra={pickerExtra?.(() => setPickerOpen(false))}
         />
       ) : null}
+      {cropDialog}
       <ImageSlotPreviewDialog
         isOpen={chrome.previewOpen}
         onClose={chrome.closePreview}

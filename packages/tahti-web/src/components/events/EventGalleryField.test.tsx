@@ -12,7 +12,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ArtistEventGalleryImage } from '../../api/events';
 import { uploadUserMediaFile } from '../../api/user-media';
 import { toastWithUndo } from '../../lib/undoToast';
+import { confirmImageCrop } from '../../test/imageCropMock';
 import { EventGalleryField } from './EventGalleryField';
+
+vi.mock('@tahti-player/ui', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@tahti-player/ui')>()),
+  ImageCropDialog: (await import('../../test/imageCropMock'))
+    .MockImageCropDialog,
+}));
 
 vi.mock('../../api/user-media', () => ({ uploadUserMediaFile: vi.fn() }));
 vi.mock('../../lib/undoToast', () => ({ toastWithUndo: vi.fn() }));
@@ -97,8 +104,9 @@ describe('EventGalleryField', () => {
     upload.mockResolvedValueOnce({ ok: false, error: 'Too large' });
     render(<Harness />);
     pick('big.jpg');
+    await confirmImageCrop();
     expect(
-      await screen.findByText('big.jpg did not upload: Too large'),
+      await screen.findByText('big.webp did not upload: Too large'),
     ).toBeTruthy();
     expect(latest).toEqual([]);
     fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
@@ -144,6 +152,7 @@ describe('EventGalleryField', () => {
     const initial = Array.from({ length: 29 }, (_, i) => image(i));
     render(<Harness initial={initial} />);
     pick('a.jpg', 'b.jpg', 'c.jpg');
+    await confirmImageCrop();
     await waitFor(() => expect(latest).toHaveLength(30));
     expect(upload).toHaveBeenCalledTimes(1);
     expect(

@@ -22,6 +22,7 @@ import type { ArtistEventGalleryImage } from '../../api/events';
 import { uploadUserMediaFile } from '../../api/user-media';
 import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../../lib/imageUploadContentType';
 import { toastWithUndo } from '../../lib/undoToast';
+import { useImageCrop } from '../imageSlot/useImageCrop';
 
 export const EVENT_GALLERY_MAX_IMAGES = 30;
 export const EVENT_GALLERY_CAPTION_MAX = 300;
@@ -50,6 +51,7 @@ export function EventGalleryField({
   const { t } = useTranslation('web');
   const [uploads, setUploads] = useState<Upload[]>([]);
   const [limitHit, setLimitHit] = useState(false);
+  const { prepareImages, cropDialog } = useImageCrop();
   // Uploads finish out of order; each one appends to the latest list, not
   // the one captured when it started.
   const latest = useRef(value);
@@ -81,9 +83,10 @@ export function EventGalleryField({
     commit([...latest.current, { url: result.data.url, caption: '' }]);
   };
 
-  const addFiles = (files: readonly File[]) => {
-    const accepted = files.slice(0, Math.max(0, remaining));
-    setLimitHit(accepted.length < files.length);
+  const addFiles = async (files: readonly File[]) => {
+    const picked = files.slice(0, Math.max(0, remaining));
+    setLimitHit(picked.length < files.length);
+    const accepted = await prepareImages(picked, 'photo');
     const started = accepted.map((file) => ({
       id: ++nextUploadId,
       name: file.name,
@@ -164,8 +167,9 @@ export function EventGalleryField({
           }),
           browse: t('eventGallery.choose'),
         }}
-        onFiles={addFiles}
+        onFiles={(files) => void addFiles(files)}
       />
+      {cropDialog}
       <p className="text-foreground-secondary text-xs">
         {t('eventGallery.count', {
           current: value.length,

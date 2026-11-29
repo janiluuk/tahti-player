@@ -5,6 +5,7 @@ import { useTranslation } from '@tahti-player/i18n';
 import { Button, Dialog, FilePicker, InlineError } from '@tahti-player/ui';
 
 import { uploadUserMediaFile } from '../api/user-media';
+import { useImageCrop } from './imageSlot/useImageCrop';
 
 type Props = {
   isOpen: boolean;
@@ -21,6 +22,7 @@ export function ArtworkPresetUploadDialog({
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { cropImage, cropDialog } = useImageCrop();
 
   const handleClose = () => {
     setFile(null);
@@ -68,8 +70,18 @@ export function ArtworkPresetUploadDialog({
           accept="image/jpeg,image/png,image/webp,image/gif"
           selectedFiles={file ? [file] : []}
           disabled={busy}
-          onFiles={(files) => setFile(files[0] ?? null)}
+          onFiles={(files) => {
+            const [picked] = files;
+            if (picked) {
+              void cropImage(picked, 'cover').then((cropped) => {
+                if (cropped) {
+                  setFile(cropped);
+                }
+              });
+            }
+          }}
         />
+        {cropDialog}
         {error && <InlineError className="mt-2">{error}</InlineError>}
       </div>
       <Dialog.Actions>

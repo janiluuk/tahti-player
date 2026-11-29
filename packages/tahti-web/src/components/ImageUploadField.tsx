@@ -11,9 +11,11 @@ import {
 } from '@tahti-player/ui';
 
 import { uploadUserMediaFile } from '../api/user-media';
+import type { ImageSlot } from '../lib/imageSlots';
 import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../lib/imageUploadContentType';
 import { ImageSlotDeleteBadge } from './imageSlot/ImageSlotDeleteBadge';
 import { ImageSlotPreviewDialog } from './imageSlot/ImageSlotPreviewDialog';
+import { useImageCrop } from './imageSlot/useImageCrop';
 import { useImageSlotChrome } from './imageSlot/useImageSlotChrome';
 
 type Props = {
@@ -21,6 +23,8 @@ type Props = {
   description: string;
   value: string;
   onChange: (value: string) => void;
+  /** Crop aspect and stored size, matching where the image is shown. */
+  slot: ImageSlot;
   className?: string;
 };
 
@@ -29,6 +33,7 @@ export function ImageUploadField({
   description,
   value,
   onChange,
+  slot,
   className,
 }: Props) {
   const { t } = useTranslation('web');
@@ -36,9 +41,14 @@ export function ImageUploadField({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const chrome = useImageSlotChrome({ onClear: () => onChange('') });
+  const { cropImage, cropDialog } = useImageCrop();
 
   const handleFiles = async (files: readonly File[]) => {
-    const selected = files[0];
+    const picked = files[0];
+    if (!picked) {
+      return;
+    }
+    const selected = await cropImage(picked, slot);
     if (!selected) {
       return;
     }
@@ -102,6 +112,7 @@ export function ImageUploadField({
           {error}
         </InlineError>
       ) : null}
+      {cropDialog}
       <ImageSlotPreviewDialog
         isOpen={chrome.previewOpen}
         onClose={chrome.closePreview}

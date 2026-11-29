@@ -10,7 +10,13 @@ import {
 import type { AuthUser } from '../api/types';
 import { useAuthStore } from '../stores/authStore';
 import { useListenerWidgetsStore } from '../stores/listenerWidgetsStore';
+import { confirmImageCrop } from '../test/imageCropMock';
 import { RadioStationCover } from './RadioStationCover';
+
+vi.mock('@tahti-player/ui', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@tahti-player/ui')>()),
+  ImageCropDialog: (await import('../test/imageCropMock')).MockImageCropDialog,
+}));
 
 const mountedRoots: Root[] = [];
 
@@ -107,17 +113,18 @@ describe('RadioStationCover', () => {
       });
       input.dispatchEvent(new Event('change', { bubbles: true }));
     });
+    await confirmImageCrop();
 
     await vi.waitFor(() => {
       expect(
         useListenerWidgetsStore.getState().stationOverrides['radio-helsinki']
           ?.logoUrl,
-      ).toMatch(/^data:image\/png/);
+      ).toMatch(/^data:image\/webp/);
     });
     expect(
       listMockInternetRadioPresets().find((p) => p.name === 'Radio Helsinki')
         ?.iconUrl,
-    ).toMatch(/^data:image\/png/);
+    ).toMatch(/^data:image\/webp/);
   });
 
   it('opens a Change-only preview on click, with no Delete action', async () => {

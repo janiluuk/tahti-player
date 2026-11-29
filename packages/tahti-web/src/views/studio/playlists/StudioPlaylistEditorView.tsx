@@ -44,6 +44,7 @@ import {
   EntitySocialHeader,
   type EntitySocialStat,
 } from '../../../components/EntitySocialHeader';
+import { useImageCrop } from '../../../components/imageSlot/useImageCrop';
 import {
   PageEmpty,
   PageError,
@@ -78,6 +79,7 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
     useState<CollectionTrackSortMode>('MANUAL');
   const [coverUrl, setCoverUrl] = useState<string | null>(null);
   const [uploadOpen, setUploadOpen] = useState(false);
+  const { cropImage, cropDialog } = useImageCrop();
   const [uploadingImage, setUploadingImage] = useState(false);
   const [saving, setSaving] = useState(false);
   const [pendingCoverDelete, setPendingCoverDelete] = useState(false);
@@ -232,11 +234,16 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
   };
 
   const uploadCover = async (files: readonly File[]) => {
-    if (files.length === 0) {
+    const picked = files[0];
+    if (!picked) {
+      return;
+    }
+    const file = await cropImage(picked, 'cover');
+    if (!file) {
       return;
     }
     setUploadingImage(true);
-    const result = await uploadCollectionCover(slug, files[0]!);
+    const result = await uploadCollectionCover(slug, file);
     setUploadingImage(false);
     if (!result.ok) {
       toast.error(result.error);
@@ -668,6 +675,7 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
                 onFiles={(files) => void uploadCover(files)}
               />
             </div>
+            {cropDialog}
             <Dialog.Actions>
               <Dialog.Close>{t('actions.cancel')}</Dialog.Close>
             </Dialog.Actions>
