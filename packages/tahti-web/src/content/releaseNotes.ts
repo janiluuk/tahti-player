@@ -105,6 +105,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Every image you upload, from covers and profile pictures to banners, logos and post photos, first opens a quick crop step: drag to choose what shows, zoom with the slider, and see the circle a profile picture will appear in. Images are resized before they upload, so big photos go up faster and always fit where they are shown.',
           'Studio → Collections lists a playlist called “Sets” or “2026 sets” under DJ sets, the same way your artist page shows it.',
           'Tracks and sets you import from hearthis.at keep their hearthis.at cover art instead of getting a stock cover.',
           'Your channel has its own Studio tab: its design, 24/7 radio, who can find it and its address each sit one tap away in a row of sub-tabs, instead of being split between Broadcast and Profile.',
