@@ -15,7 +15,6 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 | open    | [final-season-hardening.md](final-season-hardening.md) | Batch A/B + CSP embed/sandbox + SR code-audit (next-30 pressed/Connecting/Jam/i18n); API-edge CSP enforced in tahti-org#1159; left: CSRF/CORS (tahti-org), real screen-reader run |
 | partial | [first-100-users-infra.md](first-100-users-infra.md) | Verified on vimage 2026-11-02: rate limits fail closed, disk fine; backup restore test + vimage6 push fixed in tahti-org#1042; left: leaked restore containers, MinIO mirror + DR alias |
 | partial | [radio-nova-nrj-playback.md](radio-nova-nrj-playback.md) | Production presets use the direct CORS-enabled Bauer URLs (checked 2026-11-29); left: disable NRJ preset, real-browser play check of Nova |
-| partial | [replay-channels-playable.md](replay-channels-playable.md) | CODECS fix + playable-rotation filter in tahti-org#1159; left: deploy and check production list |
 | partial | [yaniho-sets-covers.md](yaniho-sets-covers.md) | Link-page cover presign, public itemCount, hearthis artwork on import (tahti-org#1159), Studio DJ sets filter; left: owner set style/loose sets, public-read covers decision, ops artwork re-fetch |
 | blocked | [fan-live-chat-discoverable.md](fan-live-chat-discoverable.md) | Live verify Centrifugo Send on brand-new channel — playbook ready |
 
