@@ -1,11 +1,10 @@
 import { useState } from 'react';
 
+import { useTranslation } from '@tahti-player/i18n';
 import { Toggle } from '@tahti-player/ui';
 
 import type { RtmpTarget, RtmpTargetScope } from '../api/broadcast';
 import { useAuthStore } from '../stores/authStore';
-
-const LABEL = "Keep mirroring the 24/7 rotation when I'm offline";
 
 /** Mirrors the API gate in tahti-org `routes/me/rtmp-targets.ts`
  * (`canAlwaysMirror`): STUDIO artists and the radio channel only. */
@@ -59,11 +58,13 @@ export function RotationMirrorToggle({
   onChange: (checked: boolean) => void;
   disabled?: boolean;
 }) {
+  const { t } = useTranslation('web');
+  const label = t('broadcastControls.keepMirroringRotation');
   return (
     <div className="flex items-center justify-between gap-3 text-sm">
-      <span>{LABEL}</span>
+      <span>{label}</span>
       <Toggle
-        label={LABEL}
+        label={label}
         checked={checked}
         disabled={disabled}
         onChange={onChange}

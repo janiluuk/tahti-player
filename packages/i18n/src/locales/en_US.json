@@ -7092,7 +7092,9 @@
     "broadcastControls": {
       "bookingCalendar": "Booking calendar",
       "broadcastStatus": "Broadcast status",
-      "openUpload": "Open upload"
+      "openUpload": "Open upload",
+      "rotation247": "24/7 rotation",
+      "keepMirroringRotation": "Keep mirroring the 24/7 rotation when I'm offline"
     },
     "aiGeneratedBadge": {
       "aiGenerated": "AI-generated",

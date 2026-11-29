@@ -7088,7 +7088,9 @@
     "broadcastControls": {
       "bookingCalendar": "Varauskalenteri",
       "broadcastStatus": "Lähetyksen tila",
-      "openUpload": "Avaa lataus"
+      "openUpload": "Avaa lataus",
+      "rotation247": "24/7-rotaatio",
+      "keepMirroringRotation": "Jatka 24/7-rotaation peilausta, kun olen offline-tilassa"
     },
     "aiGeneratedBadge": {
       "aiGenerated": "Tekoälyllä tehty",

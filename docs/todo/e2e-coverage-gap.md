@@ -81,7 +81,7 @@ each role exercises.
 
 ## Run and review (next)
 
-First full pass done 2026-11-29 (31 surfaces, listener / artist / admin): fixes in HISTORY (0.0.498), follow-ups shipped in 0.0.499; what is left is in [`ux-review-leftovers.md`](ux-review-leftovers.md).
+First full pass done 2026-11-29 (31 surfaces, listener / artist / admin): fixes in HISTORY (0.0.498), follow-ups shipped in 0.0.499 and the leftovers in 0.0.500 (HISTORY).
 
 Once the use cases above pass, run the whole suite on the mock app at
 1440, 768 and 390 px, with screenshots per step (`test.info().outputPath`),
