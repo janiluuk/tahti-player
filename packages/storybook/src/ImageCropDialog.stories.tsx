@@ -60,12 +60,14 @@ const labels = {
   zoom: 'Zoom',
   cancel: 'Cancel',
   confirm: 'Use image',
-  description: 'Drag to move the image, use the slider to zoom.',
+  reset: 'Reset',
+  description: 'Drag to move the image, use the slider or + and - to zoom.',
 };
 
 type StoryArgs = {
-  aspect: number;
-  outputWidth: number;
+  aspect: number | 'source';
+  maxOutputSize: number;
+  shape?: 'rect' | 'round';
   sourceType: 'image/png' | 'image/jpeg';
   sourceWidth: number;
   sourceHeight: number;
@@ -75,7 +77,8 @@ type StoryArgs = {
 
 const CropDemo = ({
   aspect,
-  outputWidth,
+  maxOutputSize,
+  shape,
   sourceType,
   sourceWidth,
   sourceHeight,
@@ -85,6 +88,7 @@ const CropDemo = ({
   const [file, setFile] = useState<File | null>(null);
   const [isOpen, setIsOpen] = useState(true);
   const [result, setResult] = useState<string | null>(null);
+  const [size, setSize] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -108,11 +112,17 @@ const CropDemo = ({
           {result}
         </p>
       )}
+      {size && (
+        <p className="text-foreground-secondary text-sm" data-testid="size">
+          {size}
+        </p>
+      )}
       <ImageCropDialog
         isOpen={isOpen}
         file={file}
         aspect={aspect}
-        outputWidth={outputWidth}
+        maxOutputSize={maxOutputSize}
+        shape={shape}
         labels={labels}
         onCancel={() => {
           onCancel();
@@ -121,6 +131,10 @@ const CropDemo = ({
         onCrop={(blob) => {
           onCrop(blob);
           setResult(`${blob.type}, ${Math.round(blob.size / 1024)} KB`);
+          void createImageBitmap(blob).then((bitmap) => {
+            setSize(`${bitmap.width}x${bitmap.height}`);
+            bitmap.close();
+          });
           setIsOpen(false);
         }}
       />
@@ -135,7 +149,7 @@ const meta = {
   tags: ['autodocs'],
   args: {
     aspect: 3,
-    outputWidth: 1800,
+    maxOutputSize: 1800,
     sourceType: 'image/png',
     sourceWidth: 1200,
     sourceHeight: 800,
@@ -158,7 +172,12 @@ export const Banner: Story = {
     await waitFor(() => expect(args.onCrop).toHaveBeenCalledTimes(1));
     const blob = (args.onCrop as ReturnType<typeof fn>).mock
       .calls[0][0] as Blob;
-    await expect(blob.type).toBe('image/png');
+    await expect(blob.type).toBe('image/webp');
+    await waitFor(() =>
+      expect(
+        canvasElement.querySelector('[data-testid="size"]'),
+      ).toHaveTextContent('1200x400'),
+    );
   },
 };
 
@@ -176,15 +195,73 @@ export const JpegPortraitSource: Story = {
     await waitFor(() => expect(args.onCrop).toHaveBeenCalledTimes(1));
     const blob = (args.onCrop as ReturnType<typeof fn>).mock
       .calls[0][0] as Blob;
-    await expect(blob.type).toBe('image/jpeg');
+    await expect(blob.type).toBe('image/webp');
   },
 };
 
 export const Square: Story = {
-  args: { aspect: 1, outputWidth: 600 },
+  args: { aspect: 1, maxOutputSize: 600 },
   play: async ({ canvasElement, args }) => {
     const dialog = await findDialog(canvasElement, 'Crop banner');
     await userEvent.click(dialog.getByRole('button', { name: 'Cancel' }));
     await expect(args.onCancel).toHaveBeenCalledTimes(1);
+  },
+};
+
+/** Profile pictures: a round preview mask over a square crop, scaled down
+ * to the slot's 800 px cap. */
+export const RoundAvatar: Story = {
+  args: {
+    aspect: 1,
+    maxOutputSize: 800,
+    shape: 'round',
+    sourceWidth: 2400,
+    sourceHeight: 1600,
+  },
+  play: async ({ canvasElement, args }) => {
+    const dialog = await findDialog(canvasElement, 'Crop banner');
+    const confirm = dialog.getByRole('button', { name: 'Use image' });
+    await waitFor(() => expect(confirm).toBeEnabled(), { timeout: 5_000 });
+    await expect(dialog.getByTestId('image-crop-round-mask')).toBeVisible();
+    const slider = dialog.getByRole('slider', { name: 'Zoom' });
+    dialog.getByRole('group', { name: 'Crop banner' }).focus();
+    await userEvent.keyboard('+++');
+    await waitFor(() =>
+      expect(Number(slider.getAttribute('aria-valuenow'))).toBeCloseTo(1.3),
+    );
+    await userEvent.click(dialog.getByRole('button', { name: 'Reset' }));
+    await expect(slider).toHaveAttribute('aria-valuenow', '1');
+    await userEvent.click(confirm);
+    await waitFor(() => expect(args.onCrop).toHaveBeenCalledTimes(1));
+    await waitFor(() =>
+      expect(
+        canvasElement.querySelector('[data-testid="size"]'),
+      ).toHaveTextContent('800x800'),
+    );
+  },
+};
+
+/** Logos keep their own proportions: only zoom trims the edges. */
+export const SourceAspect: Story = {
+  args: {
+    aspect: 'source',
+    maxOutputSize: 1200,
+    sourceWidth: 1600,
+    sourceHeight: 400,
+  },
+  play: async ({ canvasElement, args }) => {
+    const dialog = await findDialog(canvasElement, 'Crop banner');
+    const confirm = dialog.getByRole('button', { name: 'Use image' });
+    await waitFor(() => expect(confirm).toBeEnabled(), { timeout: 5_000 });
+    await expect(
+      dialog.getByTestId('image-crop-frame').style.aspectRatio,
+    ).toMatch(/^4( \/ 1)?$/);
+    await userEvent.click(confirm);
+    await waitFor(() => expect(args.onCrop).toHaveBeenCalledTimes(1));
+    await waitFor(() =>
+      expect(
+        canvasElement.querySelector('[data-testid="size"]'),
+      ).toHaveTextContent('1200x300'),
+    );
   },
 };

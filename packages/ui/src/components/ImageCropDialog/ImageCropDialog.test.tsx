@@ -7,10 +7,12 @@ import {
   clampZoom,
   coverScale,
   cropSize,
-  outputSize,
+  fitOutputSize,
+  fitWithin,
   panCenter,
   sourceRect,
 } from './cropMath';
+import { encodeImageRegion, fallbackImageType } from './encodeImage';
 import { ImageCropDialog, ImageCropDialogProps } from './ImageCropDialog';
 
 const labels = {
@@ -18,6 +20,7 @@ const labels = {
   zoom: 'Zoom',
   cancel: 'Cancel',
   confirm: 'Use image',
+  reset: 'Reset',
   description: 'Drag to choose the visible area.',
 };
 
@@ -29,7 +32,7 @@ const renderDialog = (props: Partial<ImageCropDialogProps> = {}) =>
       isOpen
       file={file}
       aspect={3}
-      outputWidth={1800}
+      maxOutputSize={1800}
       labels={labels}
       onCancel={vi.fn()}
       onCrop={vi.fn()}
@@ -105,7 +108,7 @@ describe('ImageCropDialog', () => {
         isOpen
         file={next}
         aspect={3}
-        outputWidth={1800}
+        maxOutputSize={1800}
         labels={labels}
         onCancel={vi.fn()}
         onCrop={vi.fn()}
@@ -113,6 +116,135 @@ describe('ImageCropDialog', () => {
     );
     expect(revokeObjectURL).toHaveBeenCalledWith('blob:banner');
     expect(createObjectURL).toHaveBeenLastCalledWith(next);
+  });
+});
+
+describe('ImageCropDialog behaviour', () => {
+  beforeEach(() => {
+    URL.createObjectURL = vi.fn(() => 'blob:banner');
+    URL.revokeObjectURL = vi.fn();
+  });
+
+  it('dims the corners for a round crop once the image loads', () => {
+    renderDialog({ aspect: 1, shape: 'round' });
+    expect(screen.queryByTestId('image-crop-round-mask')).toBeNull();
+    loadImage(800, 800);
+    expect(screen.getByTestId('image-crop-round-mask')).toBeInTheDocument();
+  });
+
+  it('zooms with the keyboard and resets to the whole image', async () => {
+    const user = userEvent.setup();
+    renderDialog();
+    loadImage(1200, 800);
+    const slider = screen.getByRole('slider', { name: 'Zoom' });
+    expect(slider).toHaveAttribute('aria-valuenow', '1');
+    screen.getByRole('group', { name: 'Crop banner' }).focus();
+    await user.keyboard('++');
+    expect(Number(slider.getAttribute('aria-valuenow'))).toBeCloseTo(1.2);
+    await user.keyboard('-');
+    expect(Number(slider.getAttribute('aria-valuenow'))).toBeCloseTo(1.1);
+    await user.click(screen.getByRole('button', { name: 'Reset' }));
+    expect(slider).toHaveAttribute('aria-valuenow', '1');
+  });
+
+  it('keeps the source proportions for a source-aspect crop', () => {
+    renderDialog({ aspect: 'source' });
+    loadImage(1000, 250);
+    expect(screen.getByTestId('image-crop-frame').style.aspectRatio).toBe('4');
+  });
+
+  it('reports an image that cannot be decoded', () => {
+    const onLoadError = vi.fn();
+    renderDialog({ onLoadError });
+    const img = screen
+      .getByTestId('image-crop-frame')
+      .querySelector('img') as HTMLImageElement;
+    fireEvent.error(img);
+    expect(onLoadError).toHaveBeenCalledTimes(1);
+  });
+
+  it('hands the encoded crop to onCrop', async () => {
+    const user = userEvent.setup();
+    const onCrop = vi.fn();
+    const drawImage = vi.fn();
+    const getContext = vi
+      .spyOn(HTMLCanvasElement.prototype, 'getContext')
+      .mockReturnValue({ drawImage } as unknown as CanvasRenderingContext2D);
+    const toBlob = vi
+      .spyOn(HTMLCanvasElement.prototype, 'toBlob')
+      .mockImplementation((callback, type) =>
+        callback(new Blob(['x'], { type })),
+      );
+    renderDialog({ onCrop, aspect: 3, maxOutputSize: 600 });
+    loadImage(1200, 800);
+    await user.click(screen.getByRole('button', { name: 'Use image' }));
+    expect(onCrop).toHaveBeenCalledTimes(1);
+    expect((onCrop.mock.calls[0][0] as Blob).type).toBe('image/webp');
+    expect(drawImage).toHaveBeenCalledWith(
+      expect.anything(),
+      0,
+      200,
+      1200,
+      400,
+      0,
+      0,
+      600,
+      200,
+    );
+    getContext.mockRestore();
+    toBlob.mockRestore();
+  });
+});
+
+describe('encodeImageRegion', () => {
+  it('falls back when the browser cannot encode WebP', async () => {
+    const getContext = vi
+      .spyOn(HTMLCanvasElement.prototype, 'getContext')
+      .mockReturnValue({
+        drawImage: vi.fn(),
+      } as unknown as CanvasRenderingContext2D);
+    const toBlob = vi
+      .spyOn(HTMLCanvasElement.prototype, 'toBlob')
+      .mockImplementation((callback, type) =>
+        callback(
+          new Blob(['x'], {
+            type: type === 'image/webp' ? 'image/png' : type,
+          }),
+        ),
+      );
+    const source = document.createElement('canvas');
+    const rect = { x: 0, y: 0, width: 10, height: 10 };
+    const size = { width: 10, height: 10 };
+    expect(
+      (await encodeImageRegion(source, rect, size, 'image/jpeg'))?.type,
+    ).toBe('image/jpeg');
+    expect(
+      (await encodeImageRegion(source, rect, size, 'image/png'))?.type,
+    ).toBe('image/png');
+    getContext.mockRestore();
+    toBlob.mockRestore();
+  });
+
+  it('returns null without a 2d context', async () => {
+    const getContext = vi
+      .spyOn(HTMLCanvasElement.prototype, 'getContext')
+      .mockReturnValue(null);
+    expect(
+      await encodeImageRegion(
+        document.createElement('canvas'),
+        { x: 0, y: 0, width: 1, height: 1 },
+        { width: 1, height: 1 },
+        'image/png',
+      ),
+    ).toBeNull();
+    getContext.mockRestore();
+  });
+
+  it('keeps transparency-capable sources lossless on fallback', () => {
+    expect(fallbackImageType('image/png')).toBe('image/png');
+    expect(fallbackImageType('image/webp')).toBe('image/png');
+    expect(fallbackImageType('image/jpeg')).toBe('image/jpeg');
+    expect(fallbackImageType('')).toBe('image/jpeg');
   });
 });
 
@@ -227,8 +359,40 @@ describe('cropMath', () => {
     ).toEqual({ x: 300, y: 100 });
   });
 
-  it('derives the output size from width and aspect', () => {
-    expect(outputSize(1800, 3)).toEqual({ width: 1800, height: 600 });
-    expect(outputSize(1000, 16 / 9)).toEqual({ width: 1000, height: 563 });
+  it('caps the output width and keeps the aspect', () => {
+    expect(fitOutputSize({ width: 3000, height: 1000 }, 3, 1800)).toEqual({
+      width: 1800,
+      height: 600,
+    });
+    expect(fitOutputSize({ width: 4000, height: 2250 }, 16 / 9, 1000)).toEqual({
+      width: 1000,
+      height: 563,
+    });
+  });
+
+  it('caps the long edge of a portrait crop', () => {
+    expect(fitOutputSize({ width: 1000, height: 4000 }, 0.25, 2000)).toEqual({
+      width: 500,
+      height: 2000,
+    });
+  });
+
+  it('never scales a small crop up', () => {
+    expect(fitOutputSize({ width: 320.4, height: 320.4 }, 1, 1400)).toEqual({
+      width: 320,
+      height: 320,
+    });
+  });
+
+  it('fits an image inside bounds without upscaling', () => {
+    expect(
+      fitWithin({ width: 4000, height: 3000 }, { width: 2000, height: 2000 }),
+    ).toEqual({ width: 2000, height: 1500 });
+    expect(
+      fitWithin({ width: 1000, height: 5000 }, { width: 2000, height: 2000 }),
+    ).toEqual({ width: 400, height: 2000 });
+    expect(
+      fitWithin({ width: 300, height: 200 }, { width: 2000, height: 2000 }),
+    ).toEqual({ width: 300, height: 200 });
   });
 });
