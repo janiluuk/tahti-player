@@ -6894,4 +6894,6 @@ artwork-colour sample per URL; their labels use a small blur without saturation,
 and Card / AmbientCard hover transitions animate only the shadow. Production
 build, focused settings/UI tests, type checks and lint passed. CI follow-up:
 the release-visual-defaults story now imports its owning panel directly, keeping
-the settings entry lazy while restoring the Storybook module contract.
+the settings entry lazy while restoring the Storybook module contract. The
+General story awaits its lazy panel, and calendar stories use an explicit month
+with fixtures instead of depending on the wall clock.

@@ -76,7 +76,7 @@ export const LanguageInGeneral: Story = {
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
     await body.findByRole('heading', { level: 1, name: 'General' });
-    await expect(body.getByTestId('language-panel')).toBeVisible();
+    await expect(await body.findByTestId('language-panel')).toBeVisible();
   },
 };
 
