@@ -10,6 +10,7 @@
 - Ambient backdrop mode on `ThreeVisualizer` / `ChannelVisualizer`: no antialias, DPR cap 1, 15 fps (channel stages stay at 30 fps + AA).
 - `AmbientBackground` dropped `mix-blend-screen` (opacity only) so WebKit is not forced into per-frame blend compositing under DMABUF-off.
 - Player chrome (`BottomBar` / PlayerBar) `backdrop-blur-xl` → `backdrop-blur-sm`.
+- Ambient card labels use a small backdrop blur without saturation; card hover transitions only animate their shadow (2026-11-29).
 - User manual platform notes match `main.rs` compositing defaults.
 
 ## What is known
@@ -31,5 +32,4 @@
 
 - Default the ambient background off when GPU rendering is unavailable/forced off, or add a frame-time governor that drops to a still background.
 - [x] 2026-11-19 (next-30): `JamView`, `FullScreenPlayer`, `EntitySocialHeader` `backdrop-blur-xl/2xl` → `sm` (tahti-web scroll/takeover surfaces).
-- Audit remaining `backdrop-blur` on scrolling surfaces outside the player chrome (`AmbientCard` in ui still uses `xl` for overlay chips).
 - Fold this file into HISTORY when the scroll check is confirmed.

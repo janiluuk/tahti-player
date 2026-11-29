@@ -15,6 +15,8 @@ Requested 2026-11-24. First pass in tahti-web 0.0.475 (#2165), measured in Chrom
 | Full-screen glow/water ambience without GPU | 10.4 / 30.5 fps | 60 / 60 fps (held still) |
 | Queued rows pulsing forever | 500 ms style work / 5 s | 4 ms |
 | Track table re-rendered every progress tick | 685 ms script / 5 s | 55 ms |
+| Settings / Add-ons loaded every panel and closed group | 137.1 / 39.7 KB initial chunks | 15.3 / 10.0 KB initial chunks |
+| Repeated ambient cards sampled the same cover separately | one image + canvas per card | one shared in-flight sample, cached for the session |
 
 Event page without a GPU (Storybook `evt-mock-guest`, SwiftShader, 4x CPU throttle): 60 fps idle and scrolling at desktop and 390 px, p95 16.8 ms; the banner goes still on SwiftShader (2026-11-25).
 

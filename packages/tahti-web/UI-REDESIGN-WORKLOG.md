@@ -7187,7 +7187,12 @@ Desktop main-pane padding is four pixels tighter at each breakpoint, full-bleed 
 - Web Playback hides desktop-only controls and no longer raises a parent integration error when listener status is unavailable; the Last.fm own-key action uses the standard secondary button.
 - Add-ons uses colorful navigation and item icons, and categories with nothing installed open directly on Available. About drops its duplicate shell explanation.
 - Verified with type-check, lint, 58 focused web tests, 14 focused Storybook browser tests, generated Storybook surfaces and size guards. Not deployed.
-
 ## 2026-11-26 — Hide replay channels that cannot play (0.0.496)
 
 - Listen "Live & replays" lists a replay only while the API reports a stream (`hlsUrl`) and a track on air (`nowPlaying`); a replay whose stream fails to play is hidden for the session. Live channels are unchanged.
+
+## 2026-11-29 — Settings and card performance (0.0.497)
+
+- Settings panels and closed Add-ons groups are split out of their initial chunks.
+- Settings modal JS fell from 137.1 to 15.3 KB; Add-ons from 39.7 to 10.0 KB.
+- Ambient cards share artwork colour samples and use cheaper label/hover paint.

@@ -847,6 +847,7 @@
       "tracks": "Tracks"
     },
     "settings": {
+      "loading": "Loading settings…",
       "logIn": "Log in",
       "github": "GitHub",
       "discord": "Discord",

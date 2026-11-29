@@ -1,32 +1,44 @@
 import { useEffect, useState } from 'react';
 
 const SAMPLE_SIZE = 24;
+const CACHE_LIMIT = 256;
+type Rgb = [number, number, number];
 
-/** Average RGB of an image via a small offscreen canvas. Returns null
- * while loading, on a missing url, or if the canvas is CORS-tainted. */
-export function useDominantColor(
-  url: string | null | undefined,
-): [number, number, number] | null {
-  const [color, setColor] = useState<[number, number, number] | null>(null);
+const colorCache = new Map<string, Rgb | null>();
+const colorRequests = new Map<string, Promise<Rgb | null>>();
 
-  useEffect(() => {
-    if (!url) {
-      setColor(null);
-      return;
+const rememberColor = (url: string, color: Rgb | null) => {
+  colorCache.delete(url);
+  colorCache.set(url, color);
+  if (colorCache.size > CACHE_LIMIT) {
+    const oldest = colorCache.keys().next().value;
+    if (oldest !== undefined) {
+      colorCache.delete(oldest);
     }
-    let cancelled = false;
+  }
+};
+
+const sampleDominantColor = (url: string): Promise<Rgb | null> => {
+  const cached = colorCache.get(url);
+  if (cached !== undefined || colorCache.has(url)) {
+    return Promise.resolve(cached ?? null);
+  }
+  const pending = colorRequests.get(url);
+  if (pending) {
+    return pending;
+  }
+
+  const request = new Promise<Rgb | null>((resolve) => {
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.onload = () => {
-      if (cancelled) {
-        return;
-      }
       try {
         const canvas = document.createElement('canvas');
         canvas.width = SAMPLE_SIZE;
         canvas.height = SAMPLE_SIZE;
         const ctx = canvas.getContext('2d');
         if (!ctx) {
+          resolve(null);
           return;
         }
         ctx.drawImage(img, 0, 0, SAMPLE_SIZE, SAMPLE_SIZE);
@@ -39,23 +51,58 @@ export function useDominantColor(
           r += data[i]!;
           g += data[i + 1]!;
           b += data[i + 2]!;
-          n++;
+          n += 1;
         }
-        if (n > 0 && !cancelled) {
-          setColor([Math.round(r / n), Math.round(g / n), Math.round(b / n)]);
-        }
+        resolve(
+          n > 0
+            ? [Math.round(r / n), Math.round(g / n), Math.round(b / n)]
+            : null,
+        );
       } catch {
-        if (!cancelled) {
-          setColor(null);
-        }
+        resolve(null);
       }
     };
-    img.onerror = () => {
-      if (!cancelled) {
-        setColor(null);
-      }
-    };
+    img.onerror = () => resolve(null);
     img.src = url;
+  }).then((color) => {
+    colorRequests.delete(url);
+    rememberColor(url, color);
+    return color;
+  });
+
+  colorRequests.set(url, request);
+  return request;
+};
+
+export const resetDominantColorCache = () => {
+  colorCache.clear();
+  colorRequests.clear();
+};
+
+/** Average RGB of an image via a small offscreen canvas. Returns null
+ * while loading, on a missing url, or if the canvas is CORS-tainted. */
+export function useDominantColor(url: string | null | undefined): Rgb | null {
+  const [color, setColor] = useState<Rgb | null>(() =>
+    url && colorCache.has(url) ? (colorCache.get(url) ?? null) : null,
+  );
+
+  useEffect(() => {
+    if (!url) {
+      setColor(null);
+      return;
+    }
+    if (colorCache.has(url)) {
+      setColor(colorCache.get(url) ?? null);
+      return;
+    }
+    let cancelled = false;
+    setColor(null);
+    void sampleDominantColor(url).then((sampled) => {
+      if (cancelled) {
+        return;
+      }
+      setColor(sampled);
+    });
     return () => {
       cancelled = true;
     };

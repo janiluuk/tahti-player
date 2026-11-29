@@ -208,7 +208,7 @@ export const Card: FC<CardProps> = ({
       tabIndex={onClick && !hasOverlays ? 0 : undefined}
       className={cn(
         MEDIA_ROW_GROUP,
-        'border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-all',
+        'border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow',
         layout === 'full' ? 'w-full' : 'w-46',
         isNeutral
           ? 'bg-background-secondary text-foreground'

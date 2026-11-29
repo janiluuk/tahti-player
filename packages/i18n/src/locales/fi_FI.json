@@ -847,6 +847,7 @@
       "tracks": "Kappaleet"
     },
     "settings": {
+      "loading": "Ladataan asetuksia…",
       "logIn": "Kirjaudu",
       "github": "GitHub",
       "discord": "Discord",
