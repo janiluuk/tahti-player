@@ -4,7 +4,7 @@ description: Tahti Player - the app for tahti.live, in the browser and on the de
 
 # Tahti Player Documentation
 
-Tahti Player is the app for [tahti.live](https://tahti.live), a nonprofit broadcasting platform for independent artists. It is free, open source, and has no ads or tracking. The same app runs in the browser at [beta.tahti.live](https://beta.tahti.live) and as a desktop app for Linux, macOS and Windows. The desktop app adds a library for the music files on your computer and a few local integrations.
+Tahti Player is the app for [tahti.live](https://tahti.live), a nonprofit broadcasting platform for independent artists. It is free, open source, and has no ads or tracking. The same app runs in the browser at [tahti.live](https://tahti.live), as apps for Android and iOS phones, and as a desktop app for Linux, macOS and Windows. The desktop app adds a library for the music files on your computer and a few local integrations.
 
 This documentation is for both users and developers.
 
