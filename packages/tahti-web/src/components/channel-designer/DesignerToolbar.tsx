@@ -1,6 +1,7 @@
 import {
   BookmarkPlusIcon,
   ChevronDownIcon,
+  MoreHorizontalIcon,
   RotateCcwIcon,
   Undo2Icon,
 } from 'lucide-react';
@@ -33,19 +34,21 @@ export function DesignerToolbar({
   openChannelLink,
 }: Props) {
   const { t } = useTranslation('web');
+  const moreLabel = t('uxFollowupsStudio.designMoreOptions');
   return (
     <div className="flex flex-wrap items-center justify-end gap-3">
       <Popover
         anchor="bottom end"
+        tooltip={{ content: moreLabel, side: 'top' }}
         trigger={
           <Button
             type="button"
             variant="secondary"
-            aria-label={t('designerToolbar.moreChannelDesignOptions')}
+            aria-label={moreLabel}
             className="gap-1.5"
           >
-            …
-            <ChevronDownIcon size={16} className="opacity-70" />
+            <MoreHorizontalIcon size={16} aria-hidden />
+            <ChevronDownIcon size={16} className="opacity-70" aria-hidden />
           </Button>
         }
       >

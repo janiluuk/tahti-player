@@ -1668,8 +1668,6 @@
       "embedsEmptyDescription": "Tracks imported from hearthis.at, Mixcloud, Spotify, or Bandcamp show up here, grouped by provider, once you import some from Settings → Add-ons → Import.",
       "plays_one": "{{n}} play",
       "plays_other": "{{n}} plays",
-      "soundsTitle": "Sounds",
-      "soundsPanelSounds": "Sounds",
       "soundsPanelEmbeds": "Embeds",
       "soundsLoadError": "Could not load your sounds",
       "soundsRefreshError": "Could not refresh your sounds",
@@ -1901,8 +1899,6 @@
       "soundDurationMin": ", {{minutes}} min",
       "soundRetry": "Retry",
       "soundRetryAria": "Retry processing {{title}}",
-      "soundsCount_one": "1 sound",
-      "soundsCount_other": "{{count}} sounds",
       "soundsStripPublic": "{{count}} public",
       "soundsStripPrivate": "{{count}} private",
       "soundsStripProcessing": "{{count}} processing",
@@ -4439,7 +4435,6 @@
       "audioEditor": "Audio editor",
       "matchToReference": "Match to reference",
       "downloadWav": "Download WAV",
-      "sounds": "Sounds",
       "referenceMastering": "Reference mastering",
       "track": "Track",
       "referenceTrack": "Reference track",
@@ -5184,12 +5179,7 @@
       "saveSettings": "Save settings"
     },
     "studioHomeGrid": {
-      "broadcast": "Broadcast",
-      "upload": "Upload",
-      "releases": "Releases",
-      "posts": "Posts",
-      "playsDownloads": "Plays & downloads",
-      "channelLook": "Channel look"
+      "upload": "Upload"
     },
     "waveformToolbar": {
       "editorTools": "Editor tools",
@@ -5560,7 +5550,6 @@
       "yourEditsToThisTrack": "Your edits to this track haven't been saved as a draft. They will be lost if you leave now.",
       "stay": "Stay",
       "leaveWithoutSaving2": "Leave without saving",
-      "sounds": "Sounds",
       "studioEditor": "Studio editor",
       "editorMode": "Editor mode",
       "export": "Export",
@@ -6539,7 +6528,6 @@
       "savePreset": "Save preset",
       "reset": "Reset",
       "revertChanges": "Revert changes",
-      "moreChannelDesignOptions": "More channel design options",
       "restorePreviousSave": "Restore previous save"
     },
     "textOverlayEditor": {
@@ -6698,7 +6686,6 @@
       "more": "More"
     },
     "studioTrackInsightsView": {
-      "sounds": "Sounds",
       "releaseStats": "Release stats",
       "releases": "Releases",
       "trackInsights": "Track insights",
@@ -8097,7 +8084,6 @@
     "studioScheduleView": {
       "cancel": "Cancel",
       "schedule": "Schedule",
-      "addNextBroadcast": "Add next broadcast",
       "scheduledShowEpisodes": "Scheduled show episodes",
       "oneOffAndRecurringEpisodes": "One-off and recurring episodes generated from your shows.",
       "filterBroadcasts": "Broadcasts",
@@ -10568,9 +10554,7 @@
     },
     "ambientTrackList": {
       "trackCount_one": "{{count}} track",
-      "trackCount_other": "{{count}} tracks",
-      "soundCount_one": "{{count}} sound",
-      "soundCount_other": "{{count}} sounds"
+      "trackCount_other": "{{count}} tracks"
     },
     "trackBodyFields": {
       "info": "Info"
@@ -15598,6 +15582,16 @@
       "eventPosition": "Event {{position}} of {{total}}",
       "chooseTrack": "Choose",
       "chooseTrackAria": "Choose {{title}} by {{artistName}}"
+    },
+    "uxFollowupsStudio": {
+      "homeMusicSubtitle": "Tracks, releases and collections",
+      "homeBroadcastSubtitle": "Go live, schedule and shows",
+      "homeChannelSubtitle": "Design, 24/7 radio and address",
+      "homeFansSubtitle": "Posts, chat, memberships and store",
+      "homeStatsSubtitle": "Plays, listeners and downloads",
+      "homeProfileSubtitle": "Name, bio and links",
+      "scheduleBroadcast": "Schedule broadcast",
+      "designMoreOptions": "Save as preset or reset"
     }
   },
   "studioEditor": {

@@ -38,6 +38,10 @@ import {
   patchStudioReleaseVisual,
 } from '../../api/studio';
 import type { StudioRelease } from '../../api/studio-types';
+import {
+  CREATE_ACTION_CLASS,
+  CreateActionLabel,
+} from '../../components/CreateActionLabel';
 import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
 import { SourceServiceIcon } from '../../components/SourceServiceIcon';
 import { StudioGate } from '../../components/StudioGate';
@@ -219,15 +223,13 @@ export function StudioReleasesView() {
               className="flex items-center gap-2"
               data-testid="studio-releases-actions"
             >
-              <Tooltip content={t('studioReleases.newRelease')} side="top">
-                <Button
-                  size="icon-sm"
-                  onClick={() => setCreateOpen(true)}
-                  aria-label={t('studioReleases.newRelease')}
-                >
-                  <PlusIcon size={16} aria-hidden />
-                </Button>
-              </Tooltip>
+              <Button
+                size="sm"
+                className={CREATE_ACTION_CLASS}
+                onClick={() => setCreateOpen(true)}
+              >
+                <CreateActionLabel label={t('studioReleases.newRelease')} />
+              </Button>
               <OverflowMenu
                 label={t('studioReleases.moreActions')}
                 data-testid="studio-releases-more"
@@ -322,16 +324,15 @@ export function StudioReleasesView() {
                 title={t('studioReleases.emptyTitle')}
                 description={t('studioReleases.emptyDescription')}
                 action={
-                  <Tooltip content={t('studioReleases.newRelease')} side="top">
-                    <Button
-                      size="icon-sm"
-                      variant="secondary"
-                      onClick={() => setCreateOpen(true)}
-                      aria-label={t('studioReleases.newRelease')}
-                    >
-                      <PlusIcon size={16} aria-hidden />
-                    </Button>
-                  </Tooltip>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="gap-1.5"
+                    onClick={() => setCreateOpen(true)}
+                  >
+                    <PlusIcon size={16} aria-hidden />
+                    {t('studioReleases.newRelease')}
+                  </Button>
                 }
               />
             ) : (

@@ -54,7 +54,7 @@ export function SoundsStatsStrip({ state }: { state: StudioSoundsState }) {
       className="text-foreground-secondary mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm"
       aria-live="polite"
     >
-      <span>{t('library.soundsCount', { count: row.total })}</span>
+      <span>{t('ambientTrackList.trackCount', { count: row.total })}</span>
       {row.durationSec > 0 ? (
         <>
           <span aria-hidden>·</span>

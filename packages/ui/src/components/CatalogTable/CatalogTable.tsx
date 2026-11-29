@@ -90,6 +90,8 @@ export type CatalogTableProps<T> = {
   rowHeight?: number;
   /** Plural noun for the count line ("tracks"). */
   itemNoun?: string;
+  /** The host already prints the row count, so the table leaves it out. */
+  hideCount?: boolean;
   /** Extra toolbar content, shown next to the settings button. */
   toolbar?: ReactNode;
   /**
@@ -134,6 +136,7 @@ export function CatalogTable<T>({
   isRowMuted,
   rowHeight = 48,
   itemNoun = 'items',
+  hideCount = false,
   toolbar,
   hideSelectionChrome = false,
   settingsLabels,
@@ -427,12 +430,10 @@ export function CatalogTable<T>({
                 {uiLabels.clear}
               </Button>
             </span>
-          ) : (
-            <span>
-              {rows.length < total
-                ? uiLabels.loadedOf(rows.length, total)
-                : `${total.toLocaleString('en-US')} ${itemNoun}`}
-            </span>
+          ) : rows.length < total ? (
+            <span>{uiLabels.loadedOf(rows.length, total)}</span>
+          ) : hideCount ? null : (
+            <span>{`${total.toLocaleString('en-US')} ${itemNoun}`}</span>
           )}
         </div>
         {loading ? (

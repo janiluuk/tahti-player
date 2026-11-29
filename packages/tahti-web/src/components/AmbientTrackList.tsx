@@ -38,8 +38,8 @@ export type AmbientTrackListProps = {
    * uncontrolled). */
   persistDensity?: boolean;
   emptyMessage?: string;
-  /** What the header counts, e.g. `sound` reads "3 sounds". */
-  itemNoun?: 'track' | 'sound';
+  /** The page already prints the count (e.g. in a stats line above). */
+  hideCount?: boolean;
   /** Leads the toolbar row, e.g. a filter box. With it the toolbar stays
    * up when `items` is empty, so the filter can be cleared. */
   toolbarStart?: ReactNode;
@@ -74,7 +74,7 @@ export function AmbientTrackList({
   onDensityChange,
   persistDensity,
   emptyMessage: emptyMessageProp,
-  itemNoun = 'track',
+  hideCount = false,
   toolbarStart,
   toolbarEnd,
   hideViewPicker = false,
@@ -116,6 +116,13 @@ export function AmbientTrackList({
     : showGrid
       ? 'grid'
       : density;
+  const showCount = !heading && !showList && !hideCount;
+  const showToolbar =
+    Boolean(heading) ||
+    Boolean(toolbarStart) ||
+    showCount ||
+    Boolean(toolbarEnd) ||
+    !hideViewPicker;
   const options = trackViewOptions({
     allowGrid,
     allowList: Boolean(renderList),
@@ -162,69 +169,66 @@ export function AmbientTrackList({
       data-density={activeView}
       data-flush={flush && !heading ? '' : undefined}
     >
-      <div
-        className={cn(
-          'flex items-center gap-2',
-          heading ? 'min-h-10' : 'px-1',
-          toolbarStart && !heading ? 'flex-nowrap' : 'flex-wrap',
-        )}
-        data-testid="ambient-track-list-toolbar"
-      >
-        {heading ? (
-          <h2
-            className={cn(
-              'text-foreground text-lg font-bold',
-              toolbarStart ? 'shrink-0' : 'me-auto',
-            )}
-          >
-            {heading}
-          </h2>
-        ) : null}
-        {/* Under a heading the search wraps to its own row on phones and
+      {showToolbar ? (
+        <div
+          className={cn(
+            'flex items-center gap-2',
+            heading ? 'min-h-10' : 'px-1',
+            toolbarStart && !heading ? 'flex-nowrap' : 'flex-wrap',
+          )}
+          data-testid="ambient-track-list-toolbar"
+        >
+          {heading ? (
+            <h2
+              className={cn(
+                'text-foreground text-lg font-bold',
+                toolbarStart ? 'shrink-0' : 'me-auto',
+              )}
+            >
+              {heading}
+            </h2>
+          ) : null}
+          {/* Under a heading the search wraps to its own row on phones and
             sits between the heading and sort/size from `sm` up. */}
-        {toolbarStart ? (
-          <div
-            className={cn(
-              'min-w-0 flex-1',
-              heading && 'order-last basis-full sm:order-none sm:basis-0',
-            )}
-          >
-            {toolbarStart}
-          </div>
-        ) : null}
-        {/* The list view is a table that prints its own count. */}
-        {heading ? null : showList ? null : (
-          <span
-            className={cn(
-              'text-foreground-secondary shrink-0 text-xs font-semibold tabular-nums',
-              toolbarStart ? 'hidden sm:inline' : 'me-auto',
-            )}
-            data-testid="ambient-track-list-count"
-          >
-            {t(
-              itemNoun === 'sound'
-                ? 'ambientTrackList.soundCount'
-                : 'ambientTrackList.trackCount',
-              { count: items.length },
-            )}
-          </span>
-        )}
-        {toolbarEnd || !hideViewPicker ? (
-          <div
-            className="ms-auto flex shrink-0 items-center gap-2"
-            data-testid="ambient-track-list-sort-size"
-          >
-            {toolbarEnd}
-            {hideViewPicker ? null : (
-              <TrackViewPicker
-                options={options}
-                value={activeView}
-                onChange={setView}
-              />
-            )}
-          </div>
-        ) : null}
-      </div>
+          {toolbarStart ? (
+            <div
+              className={cn(
+                'min-w-0 flex-1',
+                heading && 'order-last basis-full sm:order-none sm:basis-0',
+              )}
+            >
+              {toolbarStart}
+            </div>
+          ) : null}
+          {/* The list view is a table that prints its own count. */}
+          {showCount ? (
+            <span
+              className={cn(
+                'text-foreground-secondary shrink-0 text-xs font-semibold tabular-nums',
+                toolbarStart ? 'hidden sm:inline' : 'me-auto',
+              )}
+              data-testid="ambient-track-list-count"
+            >
+              {t('ambientTrackList.trackCount', { count: items.length })}
+            </span>
+          ) : null}
+          {toolbarEnd || !hideViewPicker ? (
+            <div
+              className="ms-auto flex shrink-0 items-center gap-2"
+              data-testid="ambient-track-list-sort-size"
+            >
+              {toolbarEnd}
+              {hideViewPicker ? null : (
+                <TrackViewPicker
+                  options={options}
+                  value={activeView}
+                  onChange={setView}
+                />
+              )}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
       {items.length === 0 ? (
         <p className="text-foreground-secondary px-1 py-6 text-center text-sm">
           {emptyMessage}

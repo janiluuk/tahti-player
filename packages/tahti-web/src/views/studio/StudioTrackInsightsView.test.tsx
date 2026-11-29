@@ -39,7 +39,7 @@ describe('StudioTrackInsightsView back link', () => {
     );
   });
 
-  it('leads a sound back to Sounds', async () => {
+  it('leads a sound back to Tracks', async () => {
     await renderWithRouter(<StudioTrackInsightsView kind="sound" id="s1" />, {
       paths: ['/studio/sounds'],
     });

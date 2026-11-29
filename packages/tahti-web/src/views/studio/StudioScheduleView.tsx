@@ -1,5 +1,4 @@
 import { useNavigate, useSearch } from '@tanstack/react-router';
-import { PlusIcon } from 'lucide-react';
 
 import { useTranslation, type TFunction } from '@tahti-player/i18n';
 import {
@@ -7,11 +6,14 @@ import {
   ButtonLink,
   FilterChips,
   ImageReveal,
-  Tooltip,
   ViewShell,
 } from '@tahti-player/ui';
 
 import { ConfirmDialog } from '../../components/ConfirmDialog';
+import {
+  CREATE_ACTION_CLASS,
+  CreateActionLabel,
+} from '../../components/CreateActionLabel';
 import { RestrictionNotice } from '../../components/RestrictionNotice';
 import { StudioGate } from '../../components/StudioGate';
 import { StudioPanel } from '../../components/StudioPanel';
@@ -64,28 +66,23 @@ export function StudioScheduleView() {
           classes={{ root: 'px-0 pt-0', content: 'gap-5' }}
           actions={
             show === 'broadcasts' ? (
-              <Tooltip
-                content={t('studioScheduleView.addNextBroadcast')}
-                side="top"
+              <Button
+                size="sm"
+                className={CREATE_ACTION_CLASS}
+                onClick={() => form.setEditorOpen(true)}
               >
-                <Button
-                  size="icon-sm"
-                  aria-label={t('studioScheduleView.addNextBroadcast')}
-                  onClick={() => form.setEditorOpen(true)}
-                >
-                  <PlusIcon size={16} aria-hidden />
-                </Button>
-              </Tooltip>
+                <CreateActionLabel
+                  label={t('uxFollowupsStudio.scheduleBroadcast')}
+                />
+              </Button>
             ) : (
-              <Tooltip content={t(CREATE_LINKS[show].labelKey)} side="top">
-                <ButtonLink
-                  to={CREATE_LINKS[show].to}
-                  size="icon-sm"
-                  aria-label={t(CREATE_LINKS[show].labelKey)}
-                >
-                  <PlusIcon size={16} aria-hidden />
-                </ButtonLink>
-              </Tooltip>
+              <ButtonLink
+                to={CREATE_LINKS[show].to}
+                size="sm"
+                className={CREATE_ACTION_CLASS}
+              >
+                <CreateActionLabel label={t(CREATE_LINKS[show].labelKey)} />
+              </ButtonLink>
             )
           }
         >

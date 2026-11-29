@@ -141,13 +141,13 @@ test('mastering and the pro editor lead straight to Studio Tracks', async ({
   await back(
     page,
     '/studio/mastering/arch-mock-1',
-    'Sounds',
+    'Tracks',
     /\/studio\/sounds$/,
   );
   await back(
     page,
     '/studio/sounds/arch-mock-1/editor',
-    'Sounds',
+    'Tracks',
     /\/studio\/sounds$/,
   );
 });

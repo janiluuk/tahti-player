@@ -13,6 +13,7 @@ import {
 import type { StudioSound } from '../../../api/studio-types';
 import { StudioSoundRowMenu } from '../../../components/StudioSoundRowMenu';
 import { usePersistedCatalogTable } from '../../../hooks/usePersistedCatalogTable';
+import { usePhoneViewport } from '../../../hooks/usePhoneViewport';
 import { EMBED_PROVIDER_LABEL, embedSrcFor } from '../../../lib/embedSrc';
 import { formatDuration } from '../../../lib/playableToTrack';
 import { webT } from '../../../lib/webT';
@@ -63,6 +64,22 @@ function statusCell(sound: StudioSound) {
   );
 }
 
+/** Phones show status as a pill under the title instead of its own column. */
+function statusBadge(sound: StudioSound) {
+  if (isProcessingSound(sound)) {
+    return <TrackProcessing />;
+  }
+  return sound.status === 'ERROR' ? (
+    <Badge variant="pill" color="red">
+      {webT()('soundsListTableText.failed')}
+    </Badge>
+  ) : (
+    <Badge variant="pill" color="secondary">
+      {webT()('soundsListTableText.ready')}
+    </Badge>
+  );
+}
+
 const SORT_VALUE: Record<string, (sound: StudioSound) => string | number> = {
   title: (sound) => sound.title.toLowerCase(),
   status: (sound) => sound.status,
@@ -104,6 +121,7 @@ function SoundsListTableView({
   const { t } = useTranslation('web');
   const currentId = usePlayerStore((s) => s.currentId);
   const status = usePlayerStore((s) => s.status);
+  const isPhone = usePhoneViewport();
   const {
     playItem,
     playEmbedItem,
@@ -151,9 +169,20 @@ function SoundsListTableView({
                     : void playItem(sound.id, sound.title)
                 }
               />
-              <span className="min-w-0 truncate">
-                <SoundTitle item={sound} />
-              </span>
+              {isPhone ? (
+                <span className="flex min-w-0 flex-col items-start gap-0.5">
+                  <span className="max-w-full min-w-0 truncate">
+                    <SoundTitle item={sound} />
+                  </span>
+                  <span data-testid="sound-row-status-badge">
+                    {statusBadge(sound)}
+                  </span>
+                </span>
+              ) : (
+                <span className="min-w-0 truncate">
+                  <SoundTitle item={sound} />
+                </span>
+              )}
             </span>
           );
         },
@@ -227,10 +256,15 @@ function SoundsListTableView({
             : t('soundsListTableStates.upload'),
       },
     ],
-    [currentId, status, playItem, playEmbedItem, t],
+    [currentId, status, playItem, playEmbedItem, t, isPhone],
   );
 
   const table = usePersistedCatalogTable('tahti.librarySounds.table', columns);
+  const shownColumns = useMemo(
+    () =>
+      isPhone ? columns.filter((column) => column.id !== 'status') : columns,
+    [columns, isPhone],
+  );
   const rows = useMemo(
     () => sortSounds(items, table.sort),
     [items, table.sort],
@@ -238,12 +272,13 @@ function SoundsListTableView({
 
   return (
     <CatalogTable
-      columns={columns}
+      columns={shownColumns}
       view={table.view}
       onViewChange={table.setView}
       rows={rows}
       total={rows.length}
-      itemNoun="sounds"
+      hideCount
+      rowHeight={isPhone ? 60 : undefined}
       getRowId={soundRowId}
       getRowLabel={soundRowLabel}
       sort={table.sort}

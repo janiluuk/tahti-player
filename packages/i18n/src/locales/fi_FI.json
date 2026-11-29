@@ -1668,8 +1668,6 @@
       "embedsEmptyDescription": "Hearthis.at-, Mixcloud-, Spotify- ja Bandcamp-tuonnit näkyvät täällä palveluntarjoajan mukaan, kun olet tuonut niitä Asetukset → Lisäosat → Tuonti.",
       "plays_one": "{{n}} kuuntelu",
       "plays_other": "{{n}} kuuntelua",
-      "soundsTitle": "Äänet",
-      "soundsPanelSounds": "Äänet",
       "soundsPanelEmbeds": "Upotukset",
       "soundsLoadError": "Ääniä ei voitu ladata",
       "soundsRefreshError": "Ääniä ei voitu päivittää",
@@ -1901,8 +1899,6 @@
       "soundDurationMin": ", {{minutes}} min",
       "soundRetry": "Yritä uudelleen",
       "soundRetryAria": "Yritä käsitellä uudelleen: {{title}}",
-      "soundsCount_one": "1 ääni",
-      "soundsCount_other": "{{count}} ääntä",
       "soundsStripPublic": "{{count}} julkista",
       "soundsStripPrivate": "{{count}} yksityistä",
       "soundsStripProcessing": "{{count}} käsitellään",
@@ -4439,7 +4435,6 @@
       "audioEditor": "Äänieditori",
       "matchToReference": "Sovita referenssiin",
       "downloadWav": "Lataa WAV",
-      "sounds": "Äänet",
       "referenceMastering": "Referenssimasterointi",
       "track": "Kappale",
       "referenceTrack": "Referenssikappale",
@@ -5184,12 +5179,7 @@
       "saveSettings": "Tallenna asetukset"
     },
     "studioHomeGrid": {
-      "broadcast": "Lähetys",
-      "upload": "Lataa",
-      "releases": "Julkaisut",
-      "posts": "Julkaisut",
-      "playsDownloads": "Soitot ja lataukset",
-      "channelLook": "Kanavan ulkoasu"
+      "upload": "Lataa"
     },
     "waveformToolbar": {
       "editorTools": "Editorin työkalut",
@@ -5556,7 +5546,6 @@
       "yourEditsToThisTrack": "Muokkauksiasi tähän kappaleeseen ei ole tallennettu luonnokseksi. Ne menetetään, jos poistut nyt.",
       "stay": "Jää",
       "leaveWithoutSaving2": "Poistu tallentamatta",
-      "sounds": "Äänet",
       "studioEditor": "Studion editori",
       "editorMode": "Editorin tila",
       "export": "Vie",
@@ -6535,7 +6524,6 @@
       "savePreset": "Tallenna esiasetus",
       "reset": "Palauta",
       "revertChanges": "Peru muutokset",
-      "moreChannelDesignOptions": "Lisää kanavan ulkoasun valintoja",
       "restorePreviousSave": "Palauta edellinen tallennus"
     },
     "textOverlayEditor": {
@@ -6694,7 +6682,6 @@
       "more": "Lisää"
     },
     "studioTrackInsightsView": {
-      "sounds": "Äänet",
       "releaseStats": "Julkaisujen tilastot",
       "releases": "Julkaisut",
       "trackInsights": "Kappaleen tilastot",
@@ -8093,7 +8080,6 @@
     "studioScheduleView": {
       "cancel": "Peruuta",
       "schedule": "Aikataulu",
-      "addNextBroadcast": "Lisää seuraava lähetys",
       "scheduledShowEpisodes": "Ajastetut jaksot",
       "oneOffAndRecurringEpisodes": "Ohjelmistasi luodut kertaluontoiset ja toistuvat jaksot.",
       "filterBroadcasts": "Lähetykset",
@@ -10564,9 +10550,7 @@
     },
     "ambientTrackList": {
       "trackCount_one": "{{count}} kappale",
-      "trackCount_other": "{{count}} kappaletta",
-      "soundCount_one": "{{count}} ääni",
-      "soundCount_other": "{{count}} ääntä"
+      "trackCount_other": "{{count}} kappaletta"
     },
     "trackBodyFields": {
       "info": "Tiedot"
@@ -15598,6 +15582,16 @@
       "eventPosition": "Tapahtuma {{position}}/{{total}}",
       "chooseTrack": "Valitse",
       "chooseTrackAria": "Valitse {{title}} ({{artistName}})"
+    },
+    "uxFollowupsStudio": {
+      "homeMusicSubtitle": "Kappaleet, julkaisut ja kokoelmat",
+      "homeBroadcastSubtitle": "Suora lähetys, aikataulu ja ohjelmat",
+      "homeChannelSubtitle": "Ulkoasu, 24/7-radio ja osoite",
+      "homeFansSubtitle": "Julkaisut, chat, jäsenyydet ja kauppa",
+      "homeStatsSubtitle": "Kuuntelut, kuulijat ja lataukset",
+      "homeProfileSubtitle": "Nimi, esittely ja linkit",
+      "scheduleBroadcast": "Ajasta lähetys",
+      "designMoreOptions": "Tallenna esiasetukseksi tai palauta"
     }
   },
   "studioEditor": {

@@ -23,7 +23,7 @@ for (const width of [390, 1440]) {
       'href',
       '/studio/releases?create=true',
     );
-    await expect(page.getByTestId('studio-action-tile')).toHaveCount(5);
+    await expect(page.getByTestId('studio-action-tile')).toHaveCount(6);
     await expect(
       page.getByRole('navigation', { name: 'Studio pages' }),
     ).toBeVisible();

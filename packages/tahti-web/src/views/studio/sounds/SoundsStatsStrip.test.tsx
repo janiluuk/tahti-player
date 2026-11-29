@@ -40,7 +40,7 @@ describe('SoundsStatsStrip', () => {
         })}
       />,
     );
-    expect(screen.getByText(/2 sounds/)).toBeTruthy();
+    expect(screen.getByText(/2 tracks/)).toBeTruthy();
     expect(screen.getByText(/1 h 1 min/)).toBeTruthy();
     expect(screen.getByText(/1 public/)).toBeTruthy();
     expect(screen.getByText(/1 private/)).toBeTruthy();

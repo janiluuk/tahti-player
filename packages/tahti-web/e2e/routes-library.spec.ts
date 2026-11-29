@@ -12,7 +12,7 @@ const libraryRoutes: RouteVisit[] = [
   { path: '/library', heading: /^Favorites$/, url: /\/library\/favorites$/ },
   {
     path: '/library/sounds',
-    heading: /^Sounds$/,
+    heading: /^Tracks$/,
     url: /\/studio\/sounds$/,
   },
   {
@@ -32,7 +32,7 @@ const libraryRoutes: RouteVisit[] = [
   },
   {
     path: '/library/embeds',
-    heading: /^Sounds$/,
+    heading: /^Tracks$/,
     url: /\/studio\/sounds\?tab=embeds/,
   },
   {
