@@ -1,4 +1,5 @@
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useState, type CSSProperties, type ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
@@ -59,6 +60,7 @@ export function RadioPlayerWidget({
     : t('radio.expandPlayer');
   const ToggleIcon = expanded ? ChevronUpIcon : ChevronDownIcon;
   const ambient = radioAmbient(useDominantColor(artworkUrl));
+  const reducedMotion = useReducedMotion();
 
   return (
     <div className="relative pb-4">
@@ -92,22 +94,34 @@ export function RadioPlayerWidget({
           </div>
         )}
         {notice}
-        {expanded ? (
-          <div className="border-border border-t">
-            <Tabs
-              listClassName="border-border border-b px-3 pt-1 sm:px-4"
-              panelClassName={
-                tabs[selectedTabIndex]?.id === 'up-next' ||
-                tabs[selectedTabIndex]?.id === 'just-played'
-                  ? 'pt-0'
-                  : 'p-3 sm:p-4'
-              }
-              selectedIndex={selectedTabIndex}
-              onChange={onTabChange}
-              items={tabs}
-            />
-          </div>
-        ) : null}
+        <AnimatePresence initial={false}>
+          {expanded ? (
+            <motion.div
+              key="radio-player-tabs"
+              className="border-border overflow-hidden border-t"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{
+                duration: reducedMotion ? 0 : 0.35,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              <Tabs
+                listClassName="border-border border-b px-3 pt-1 sm:px-4"
+                panelClassName={
+                  tabs[selectedTabIndex]?.id === 'up-next' ||
+                  tabs[selectedTabIndex]?.id === 'just-played'
+                    ? 'pt-0'
+                    : 'p-3 sm:p-4'
+                }
+                selectedIndex={selectedTabIndex}
+                onChange={onTabChange}
+                items={tabs}
+              />
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
       </Box>
       <Tooltip content={toggleLabel} side="bottom">
         <Button

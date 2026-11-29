@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Tahti Radio’s player shows the cover at full height, keeps the song title readable on a soft panel over the visuals, and fades in the new track and artist when the song changes, and opens and closes smoothly. Its buttons are larger and see-through so the visuals show behind them.',
           'Channels on 24/7 replay only show up on Listen when they have music to play, and replays on a free channel no longer stop with a playback error.',
           'Links you share to collections, releases, channels and tracks keep their preview picture in Slack, Facebook, X and LinkedIn instead of going blank after an hour or showing nothing.',
           'Tahti Radio’s “Next:” line and the radio playlist’s on-air marker point at the right track even when two songs in the rotation share a title.',

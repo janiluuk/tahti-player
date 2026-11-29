@@ -2,6 +2,9 @@ import { HeartIcon, PauseIcon, PlayIcon, RadioTowerIcon } from 'lucide-react';
 
 import { Button, ButtonLink, EditIconLink, Tooltip } from '@tahti-player/ui';
 
+const overlayIconButtonClass =
+  'size-11 rounded-full border-white/30 bg-transparent text-white hover:bg-white/15';
+
 /** The radio hero's play/pause: the same round white button as the track
  * page, so the glyph stays visible on any visualizer while playing. */
 export function RadioPlayButton({
@@ -41,7 +44,8 @@ export function RadioPlayButton({
   );
 }
 
-/** Favourite and open-channel as icon buttons over the visualizer. */
+/** Favourite and open-channel as see-through icon buttons over the
+ * visualizer, so the backdrop shows through them. */
 export function RadioStationActions({
   favorited,
   favoriteLabel,
@@ -60,19 +64,19 @@ export function RadioStationActions({
   editPlaylistLabel?: string;
 }) {
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex items-center gap-2.5">
       <Tooltip content={favorited ? unfavoriteLabel : favoriteLabel} side="top">
         <Button
-          size="icon-sm"
-          variant="secondary"
-          className="size-9"
+          size="icon"
+          variant="ghost"
+          className={overlayIconButtonClass}
           aria-label={favoriteLabel}
           aria-pressed={favorited}
           data-testid="radio-favorite-button"
           onClick={onToggleFavorite}
         >
           <HeartIcon
-            size={15}
+            size={18}
             aria-hidden
             className={
               favorited ? 'fill-accent-red text-accent-red' : undefined
@@ -85,12 +89,12 @@ export function RadioStationActions({
           to="/channel/$slug"
           params={{ slug: channelSlug }}
           search={{ view: 'channel' }}
-          size="icon-sm"
-          variant="secondary"
-          className="size-9"
+          size="icon"
+          variant="ghost"
+          className={overlayIconButtonClass}
           aria-label={openChannelLabel}
         >
-          <RadioTowerIcon size={15} aria-hidden />
+          <RadioTowerIcon size={18} aria-hidden />
         </ButtonLink>
       </Tooltip>
       {editPlaylistLabel ? (
@@ -98,7 +102,8 @@ export function RadioStationActions({
           label={editPlaylistLabel}
           to="/admin/radio"
           search={{ tab: 'playlist' }}
-          className="size-9"
+          variant="ghost"
+          className={overlayIconButtonClass}
           data-testid="radio-edit-playlist"
         />
       ) : null}
