@@ -88,6 +88,7 @@ function formatTimeRange(startAt: string, endAt: string): string {
     new Date(iso).toLocaleTimeString(dateLocaleTag(), {
       hour: '2-digit',
       minute: '2-digit',
+      hourCycle: 'h23',
     });
   return `${fmt(startAt)}–${fmt(endAt)}`;
 }
@@ -285,6 +286,7 @@ export function RadioBookingCalendar({
           day: 'numeric',
           hour: '2-digit',
           minute: '2-digit',
+          hourCycle: 'h23',
         }),
       }),
     );

@@ -1,11 +1,6 @@
-import { Link, useNavigate, useRouterState } from '@tanstack/react-router';
-import {
-  ArrowUpDownIcon,
-  CheckIcon,
-  HistoryIcon,
-  ListMusicIcon,
-} from 'lucide-react';
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate } from '@tanstack/react-router';
+import { ArrowUpDownIcon, CheckIcon, ListMusicIcon } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
@@ -42,7 +37,7 @@ import {
 } from '../components/listen-view/useListenSections';
 import { WelcomeStrip } from '../components/listen-view/WelcomeStrip';
 import { useListenerWidgetBlocks } from '../components/ListenerWidgetsSection';
-import { PageEmpty, TrackListSkeleton } from '../components/PageStates';
+import { PageEmpty } from '../components/PageStates';
 import {
   PlayableAmbientTrackList,
   preloadPlayableTrackTable,
@@ -51,7 +46,6 @@ import { RemoveWidgetDialog } from '../components/RemoveWidgetDialog';
 import { usePhoneViewport } from '../hooks/usePhoneViewport';
 import { scheduleIdleRoutePrefetch } from '../lib/idleRoutePrefetch';
 import { prefetchListenCardIntent } from '../lib/intentRoutePrefetch';
-import { activeListenTab } from '../lib/navigationActive';
 import { placeholderArtworkUrl } from '../lib/placeholderArt';
 import { useAuthStore } from '../stores/authStore';
 import { useLibraryStore } from '../stores/libraryStore';
@@ -64,23 +58,6 @@ import {
 } from '../stores/listenerWidgetsStore';
 import { usePlayerStore } from '../stores/playerStore';
 import { useStationHealthStore } from '../stores/stationHealthStore';
-
-export type ListenTab = 'listen' | 'history';
-
-const LISTEN_SECTION_TABS = [
-  {
-    id: 'listen' as const,
-    labelKey: 'nav.listen' as const,
-    Icon: ListMusicIcon,
-    to: '/',
-  },
-  {
-    id: 'history' as const,
-    labelKey: 'listen.history' as const,
-    Icon: HistoryIcon,
-    to: '/listen/history',
-  },
-];
 
 type OnAirRowItem = { id: string; title: string; channel: OnAirChannel };
 
@@ -112,21 +89,13 @@ function blockFirst(blocks: SortableBlock[], id: string): SortableBlock[] {
   return first ? [first, ...blocks.filter((block) => block !== first)] : blocks;
 }
 
-const HistoryView = lazy(() =>
-  import('./HistoryView').then((m) => ({ default: m.HistoryView })),
-);
-
-export function ListenView({ tab: tabProp = 'listen' }: { tab?: ListenTab }) {
+export function ListenView() {
   const { t } = useTranslation('web');
   const rowLabels = {
     filterPlaceholder: t('listen.filterPlaceholder'),
     nothingFound: t('listen.nothingFound'),
   };
   const navigate = useNavigate();
-  const pathname = useRouterState({
-    select: (state) => state.location.pathname,
-  });
-  const tab = activeListenTab(pathname) ?? tabProp;
   const phone = usePhoneViewport();
   const play = usePlayerStore((s) => s.play);
   const currentId = usePlayerStore((s) => s.currentId);
@@ -357,81 +326,65 @@ export function ListenView({ tab: tabProp = 'listen' }: { tab?: ListenTab }) {
   ).filter((block) => !hiddenListenBlockIds.includes(block.id));
   const orderedBlocks = orderListenBlocks(visibleBlocks, listenOrder);
 
-  const listenActions =
-    tab === 'listen' ? (
-      <>
-        <Tooltip
-          content={
-            reordering ? t('listen.doneOrdering') : t('listen.orderSections')
-          }
-          side="top"
+  const listenActions = (
+    <>
+      <Tooltip
+        content={
+          reordering ? t('listen.doneOrdering') : t('listen.orderSections')
+        }
+        side="top"
+      >
+        <Button
+          size="icon"
+          variant={reordering ? 'default' : 'secondary'}
+          aria-pressed={reordering}
+          aria-label={t('listen.orderSections')}
+          onClick={() => setReordering((on) => !on)}
+          onPointerEnter={() => void preloadSortableBlocks()}
+          onFocus={() => void preloadSortableBlocks()}
+          data-testid="listen-order-toggle"
+          className="md:w-auto md:gap-2 md:px-4"
         >
-          <Button
-            size="icon"
-            variant={reordering ? 'default' : 'secondary'}
-            aria-pressed={reordering}
-            aria-label={t('listen.orderSections')}
-            onClick={() => setReordering((on) => !on)}
-            onPointerEnter={() => void preloadSortableBlocks()}
-            onFocus={() => void preloadSortableBlocks()}
-            data-testid="listen-order-toggle"
-            className="md:w-auto md:gap-2 md:px-4"
-          >
-            {reordering ? (
-              <CheckIcon size={17} aria-hidden />
-            ) : (
-              <ArrowUpDownIcon size={17} aria-hidden />
-            )}
-            <span aria-hidden className="hidden md:inline">
-              {reordering
-                ? t('listen.doneOrdering')
-                : t('listen.orderSections')}
-            </span>
-          </Button>
-        </Tooltip>
-        <AddListenWidgetDialog />
-        {reordering || hiddenListenBlockIds.length > 0 ? (
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={() => setResetOpen(true)}
-            data-testid="listen-reset-widgets"
-          >
-            {t('listenLayout.reset')}
-          </Button>
-        ) : null}
-      </>
-    ) : undefined;
+          {reordering ? (
+            <CheckIcon size={17} aria-hidden />
+          ) : (
+            <ArrowUpDownIcon size={17} aria-hidden />
+          )}
+          <span aria-hidden className="hidden md:inline">
+            {reordering ? t('listen.doneOrdering') : t('listen.orderSections')}
+          </span>
+        </Button>
+      </Tooltip>
+      <AddListenWidgetDialog />
+      {reordering || hiddenListenBlockIds.length > 0 ? (
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={() => setResetOpen(true)}
+          data-testid="listen-reset-widgets"
+        >
+          {t('listenLayout.reset')}
+        </Button>
+      ) : null}
+    </>
+  );
 
   return (
     <div className="relative flex w-full min-w-0 flex-col gap-6">
-      {tab === 'listen' ? <DiscoverGatewayBackground /> : null}
-      <Tabs.Root
-        selectedIndex={Math.max(
-          0,
-          LISTEN_SECTION_TABS.findIndex((item) => item.id === tab),
-        )}
-        onChange={(index) => {
-          const next = LISTEN_SECTION_TABS[index];
-          if (next) {
-            void navigate({ to: next.to });
-          }
-        }}
-      >
+      <DiscoverGatewayBackground />
+      <Tabs.Root selectedIndex={0}>
         <div className="flex min-w-0 items-center gap-2">
           <Tabs.List
             aria-label={t('listen.sections')}
             className="min-w-0 flex-1 overflow-x-auto"
           >
-            {LISTEN_SECTION_TABS.map((item) => (
-              <Tabs.Tab key={item.id}>
-                <TabLabel icon={<item.Icon size={14} />}>
-                  {t(item.labelKey)}
-                </TabLabel>
-              </Tabs.Tab>
-            ))}
+            <Tabs.Tab>
+              <TabLabel icon={<ListMusicIcon size={14} />}>
+                {t('nav.listen')}
+              </TabLabel>
+            </Tabs.Tab>
           </Tabs.List>
-          {phone && listenActions ? (
+          {phone ? (
             <div
               className="flex shrink-0 items-center gap-2"
               data-testid="listen-phone-actions"
@@ -442,78 +395,60 @@ export function ListenView({ tab: tabProp = 'listen' }: { tab?: ListenTab }) {
         </div>
       </Tabs.Root>
       <ViewShell
-        title={tab === 'history' ? t('listen.history') : t('nav.listen')}
-        // The Listen / History tabs above already name the page.
+        title={t('nav.listen')}
+        // The Listen tab above already names the page.
         classes={{ root: 'px-0 pt-0', title: 'sr-only' }}
         actions={phone ? undefined : listenActions}
       >
-        {tab === 'history' ? (
-          <Suspense
-            fallback={
-              <div
-                role="status"
-                aria-label={t('loading.loadingHistory')}
-                className="flex flex-col gap-3"
-              >
-                <TrackListSkeleton rows={5} />
-              </div>
-            }
-          >
-            <HistoryView embedded />
-          </Suspense>
-        ) : null}
-
-        {tab === 'listen' ? (
-          <div className="flex flex-col gap-4" data-testid="listen-dashboard">
-            {signedIn ? <GuidelinesBanner /> : null}
-            {signedIn ? null : <WelcomeStrip />}
-            {orderedBlocks.length === 0 ? (
-              <PageEmpty
-                title={t('listenLayout.emptyTitle')}
-                description={t('listenLayout.emptyDescription')}
-              />
-            ) : (
-              <SortableBlocks
-                blocks={orderedBlocks}
-                reordering={reordering}
-                onReorder={setListenOrder}
-                onRemove={(id) => {
-                  const block = orderedBlocks.find((item) => item.id === id);
-                  setPendingRemove({ id, label: block?.label ?? id });
-                }}
-                removeLabel={(label) => t('listenLayout.remove', { label })}
-              />
-            )}
-            {widgetBlocks.dialog}
-            <RemoveWidgetDialog
-              isOpen={pendingRemove != null}
-              label={pendingRemove?.label ?? ''}
-              detail={t('listenLayout.removeDetail', {
-                label: pendingRemove?.label ?? '',
-              })}
-              onCancel={() => setPendingRemove(null)}
-              onConfirm={() => {
-                if (pendingRemove) {
-                  hideListenBlock(pendingRemove.id);
-                }
-                setPendingRemove(null);
-              }}
+        <div className="flex flex-col gap-4" data-testid="listen-dashboard">
+          {signedIn ? <GuidelinesBanner /> : null}
+          {signedIn ? null : <WelcomeStrip />}
+          {orderedBlocks.length === 0 ? (
+            <PageEmpty
+              title={t('listenLayout.emptyTitle')}
+              description={t('listenLayout.emptyDescription')}
             />
-            <RemoveWidgetDialog
-              isOpen={resetOpen}
-              label={t('listenLayout.reset')}
-              title={t('listenLayout.resetTitle')}
-              detail={t('listenLayout.resetDetail')}
-              confirmLabel={t('listenLayout.reset')}
-              onCancel={() => setResetOpen(false)}
-              onConfirm={() => {
-                resetListenLayout();
-                setResetOpen(false);
-                setReordering(false);
+          ) : (
+            <SortableBlocks
+              blocks={orderedBlocks}
+              reordering={reordering}
+              onReorder={setListenOrder}
+              onRemove={(id) => {
+                const block = orderedBlocks.find((item) => item.id === id);
+                setPendingRemove({ id, label: block?.label ?? id });
               }}
+              removeLabel={(label) => t('listenLayout.remove', { label })}
             />
-          </div>
-        ) : null}
+          )}
+          {widgetBlocks.dialog}
+          <RemoveWidgetDialog
+            isOpen={pendingRemove != null}
+            label={pendingRemove?.label ?? ''}
+            detail={t('listenLayout.removeDetail', {
+              label: pendingRemove?.label ?? '',
+            })}
+            onCancel={() => setPendingRemove(null)}
+            onConfirm={() => {
+              if (pendingRemove) {
+                hideListenBlock(pendingRemove.id);
+              }
+              setPendingRemove(null);
+            }}
+          />
+          <RemoveWidgetDialog
+            isOpen={resetOpen}
+            label={t('listenLayout.reset')}
+            title={t('listenLayout.resetTitle')}
+            detail={t('listenLayout.resetDetail')}
+            confirmLabel={t('listenLayout.reset')}
+            onCancel={() => setResetOpen(false)}
+            onConfirm={() => {
+              resetListenLayout();
+              setResetOpen(false);
+              setReordering(false);
+            }}
+          />
+        </div>
       </ViewShell>
     </div>
   );

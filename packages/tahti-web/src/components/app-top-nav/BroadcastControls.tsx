@@ -113,7 +113,7 @@ export function BroadcastControls({ nav }: { nav: TopNavState }) {
                 className="hover:bg-background-secondary flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-xs active:scale-100"
               >
                 <ListMusicIcon size={14} aria-hidden />
-                24/7 rotation
+                {t('broadcastControls.rotation247')}
               </Button>
             </div>
           ) : null}

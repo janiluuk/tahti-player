@@ -263,7 +263,7 @@ export const historyRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: '/history',
   beforeLoad: () => {
-    throw redirect({ to: '/listen/history' });
+    throw redirect({ to: '/library/history' });
   },
 });
 

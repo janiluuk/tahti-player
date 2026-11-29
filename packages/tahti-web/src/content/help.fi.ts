@@ -25,7 +25,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         heading: 'Pääalueet',
         body: [
           'Kuuntele on aloituspaikka musiikin, kanavien, radion ja julkisten sivujen löytämiseen. Se toimii ilman tiliä.',
-          'Radio ja Löydä ovat sivupalkissa Kuuntelen vieressä. Suosikit on oma kohtansa tallennetuille kanaville ja kappaleille.',
+          'Radio ja Löydä ovat sivupalkissa Kuuntelen vieressä. Kirjasto → Suosikit sisältää tallennetut radiot ja kappaleet; seuraamasi ja suosikkeihin lisäämäsi kanavat ovat kohdassa Kirjasto → Seuratut.',
           'Kirjastossa (kirjautuneena) ovat Suosikit, Soittolistat, Historia, Seuratut ja Tiedostot. Omat latauksesi, julkaisusi ja kokoelmasi ovat kohdassa Studio → Musiikki.',
           'Studio on artisteille. Sen ylärivillä ovat Koti, Musiikki, Lähetys, Kanava, Fanit, Tilastot ja Profiili.',
           'Ohjekeskus ja Asetukset ovat sivupalkin alaosassa. Asetuksissa ovat tili, turvallisuus, ilmoitukset, toisto, ulkoasu ja lisäosat.',
@@ -35,8 +35,8 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
       {
         heading: 'Mihin kukin alue on',
         body: [
-          'Kuuntele on koti: jatka kuuntelua, yhteisöradio ja kuka on nyt lähetyksessä. Historia näyttää viimeksi soitetut.',
-          'Löydä-sivun välilehdet ovat widgetit, Syöte (seuraamiesi artistien julkaisut), Tapahtumat, Kuuntelubileet, Artistit, Ryhmät ja Tapahtumapaikat. Suosikeissa ovat tallennetut kanavat, radiot ja kappaleet.',
+          'Kuuntele on koti: jatka kuuntelua, yhteisöradio ja kuka on nyt lähetyksessä. Kirjasto → Historia näyttää viimeksi soitetut.',
+          'Löydä-sivun välilehdet ovat widgetit, Syöte (seuraamiesi artistien julkaisut), Tapahtumat, Kuuntelubileet, Artistit, Ryhmät ja Tapahtumapaikat. Suosikeissa ovat tallennetut radiot ja kappaleet, ja Seuratuissa seuraamasi kanavat.',
           'Studion ylärivi pysyy näkyvissä kaikilla Studion sivuilla, myös Mene liveen -sivulla. Musiikilla, Lähetyksellä, Kanavalla ja Profiililla on omat alivälilehtensä heti sen alla, sivun otsikon yläpuolella. Kanavasuunnittelija on kohdassa Studio → Kanava → Ulkoasu; logo, galleria ja lehdistöpaketti ovat kohdassa Studio → Profiili.',
           'Paina H, niin saat opastetun kierroksen nykyisen sivun säätimiin. Pidemmät ohjeet ovat tässä ohjekeskuksessa.',
         ],

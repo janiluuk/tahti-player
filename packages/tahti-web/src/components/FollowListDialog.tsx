@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import type { ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, Dialog, MediaArtwork } from '@tahti-player/ui';
@@ -55,6 +56,7 @@ export type FollowListDialogProps = {
   error: boolean;
   hasMore: boolean;
   emptyMessage: string;
+  header?: ReactNode;
   onLoadMore: () => void;
   onClose: () => void;
 };
@@ -67,6 +69,7 @@ export function FollowListDialog({
   error,
   hasMore,
   emptyMessage,
+  header,
   onLoadMore,
   onClose,
 }: FollowListDialogProps) {
@@ -78,6 +81,7 @@ export function FollowListDialog({
       title={title}
       actions={<Dialog.Close>{t('actions.close')}</Dialog.Close>}
     >
+      {header}
       <div className="max-h-[60vh] overflow-y-auto" data-testid="follow-list">
         <FollowListRows users={users} onSelect={onClose} />
         {loading ? <PageLoading /> : null}

@@ -71,30 +71,36 @@ describe('FavoritesView', () => {
     vi.restoreAllMocks();
   });
 
-  it('shows favorite channels as neutral cards like Listen', async () => {
+  it('leaves followed channels to Library → Following', async () => {
     useLibraryStore.setState({
       favoriteChannels: [{ slug: 'aurora', displayName: 'Aurora Drift' }],
     });
     renderFavorites();
-    const link = await screen.findByRole('link', { name: 'Aurora Drift' });
-    expect(link).toHaveAttribute('href', '/channel/aurora');
-    expect(link.closest('[data-testid="card"]')).toHaveAttribute(
-      'data-surface',
-      'neutral',
-    );
+    expect(await screen.findByText('No liked tracks')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Aurora Drift' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Channels' })).toBeNull();
   });
 
-  it('subtitles favorite channels with the @username, not the bare slug', async () => {
+  it('keeps favorite radio stations under Radio', async () => {
     useLibraryStore.setState({
-      favoriteChannels: [
-        { slug: 'aurora', displayName: 'Aurora Drift' },
-        { slug: 'tahti-radio', username: 'tahti', displayName: 'Tahti Radio' },
+      favoriteTracks: [
+        {
+          id: 'radio:helsinki',
+          kind: 'radio',
+          title: 'Radio Helsinki',
+          artist: 'Radio Helsinki',
+          streamUrl: 'https://example.com/helsinki.mp3',
+          protocol: 'https',
+        },
       ],
     });
     renderFavorites();
-    expect(await screen.findByText('@aurora')).toBeInTheDocument();
-    expect(screen.getByText('@tahti')).toBeInTheDocument();
-    expect(screen.queryByText('tahti-radio')).toBeNull();
+    expect(
+      await screen.findByRole('heading', { name: 'Radio' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Radio Helsinki' }),
+    ).toHaveAttribute('href', '/radio');
   });
 
   it('asks a signed-out visitor to sign in for their liked tracks', async () => {

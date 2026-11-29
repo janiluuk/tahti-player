@@ -62,7 +62,7 @@ describe('SoundsDialogs', () => {
         })}
       />,
     );
-    expect(screen.getByText('Delete 2 selected sounds?')).toBeTruthy();
+    expect(screen.getByText('Delete 2 selected tracks?')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Delete' }).className).toContain(
       'bg-accent-red',
     );
@@ -78,7 +78,7 @@ describe('SoundsDialogs', () => {
     );
     expect(screen.getByText('Selection count changed')).toBeTruthy();
     expect(
-      screen.getByText(/The library now has 7 matching sounds/),
+      screen.getByText(/The library now has 7 matching tracks/),
     ).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Continue' })).toBeTruthy();
   });

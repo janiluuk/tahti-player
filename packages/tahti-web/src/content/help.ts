@@ -41,7 +41,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         heading: 'The main areas',
         body: [
           'Listen is the starting point for finding music, channels, radio, and public pages. It is available without an account.',
-          'Radio and Discover sit next to Listen in the sidebar. Favorites is its own sidebar item for saved channels and tracks.',
+          'Radio and Discover sit next to Listen in the sidebar. Library → Favorites holds saved radio and tracks; channels you follow or favorite are in Library → Following.',
           'Library (signed in) has Favorites, Playlists, History, Following, and Files. Your own uploads, releases and collections live in Studio → Music.',
           'Studio is for artists. Its top row is Home, Music, Broadcast, Channel, Fans, Stats, and Profile.',
           'Help center and Settings live at the bottom of the sidebar. Settings covers account, security, notifications, playback, appearance, and add-ons.',
@@ -51,8 +51,8 @@ export const HELP_ARTICLES: HelpArticle[] = [
       {
         heading: 'What each area is for',
         body: [
-          'Listen is home for continue-listening, community radio, and who’s on air. History is what you played recently.',
-          'Discover has tabs for widgets, Feed (posts from artists you follow), Events, Parties, Artists, Groups, and Venues. Favorites holds saved channels, radio, and tracks.',
+          'Listen is home for continue-listening, community radio, and who’s on air. Library → History is what you played recently.',
+          'Discover has tabs for widgets, Feed (posts from artists you follow), Events, Parties, Artists, Groups, and Venues. Favorites holds saved radio and tracks, and Following holds the channels you follow.',
           'Studio’s top row stays on screen on every Studio page, Go live included. Music, Broadcast, Channel, and Profile have their own sub-tabs right under it, above the page title. The Channel designer is Studio → Channel → Design; logo, gallery, and press kit are under Studio → Profile.',
           'Press H for a guided tour of the controls on the current page. Longer how-tos live in this Help center.',
         ],

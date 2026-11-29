@@ -297,7 +297,8 @@ export const PRIMARY = [
     label: 'Diagnostics',
     Icon: StethoscopeIcon,
     icon: <StethoscopeIcon size={16} aria-hidden />,
-    description: 'Logs, orphan pages, and the screen atlas.',
+    description:
+      'Logs, orphan pages, the screen atlas, and a test notification sender.',
   },
   {
     to: '/admin/encoding-queue',

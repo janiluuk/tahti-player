@@ -10,7 +10,6 @@ import {
   ViewShell,
 } from '@tahti-player/ui';
 
-import { fetchChannel } from '../api/client';
 import {
   fetchMyLikes,
   likedTrackMeta,
@@ -35,9 +34,7 @@ export function FavoritesView({ embedded = false }: { embedded?: boolean }) {
   const { t } = useTranslation('web');
   const user = useAuthStore((s) => s.user);
   const hydrated = useAuthStore((s) => s.hydrated);
-  const favoriteChannels = useLibraryStore((s) => s.favoriteChannels);
   const favoriteTracks = useLibraryStore((s) => s.favoriteTracks);
-  const toggleFavoriteChannel = useLibraryStore((s) => s.toggleFavoriteChannel);
   const play = usePlayerStore((s) => s.play);
   const enqueue = usePlayerStore((s) => s.enqueue);
   const currentId = usePlayerStore((s) => s.currentId);
@@ -74,79 +71,9 @@ export function FavoritesView({ embedded = false }: { embedded?: boolean }) {
 
   const body = (
     <div className="flex flex-col gap-6">
-      <SectionShell title={t('favoritesView.channels')}>
-        {favoriteChannels.length === 0 && radioFavorites.length === 0 ? (
-          <PageEmpty
-            title={t('empties.noFavoriteChannels')}
-            description={t('empties.heartOneFromDiscoverArtistsOr')}
-            action={
-              <ButtonLink
-                className="w-fit"
-                to="/discover"
-                search={{ tab: 'artists' }}
-                size="sm"
-                variant="secondary"
-              >
-                {t('favoritesView.browseArtists')}
-              </ButtonLink>
-            }
-          />
-        ) : (
+      {radioFavorites.length > 0 ? (
+        <SectionShell title={t('listen.radio')}>
           <CardGrid className="grid-cols-2 sm:grid-cols-[repeat(auto-fill,11.5rem)]">
-            {favoriteChannels.map((ch) => {
-              const channelPlaying =
-                currentId === `live:${ch.slug}` &&
-                (playerStatus === 'playing' || playerStatus === 'loading');
-              return (
-                <Card
-                  key={ch.slug}
-                  surface="neutral"
-                  src={ch.avatarUrl ?? placeholderArtworkUrl(ch.slug)}
-                  title={
-                    <Link
-                      to="/channel/$slug"
-                      params={{ slug: ch.slug }}
-                      className="hover:underline"
-                    >
-                      {ch.displayName}
-                    </Link>
-                  }
-                  subtitle={`@${ch.username ?? ch.slug}`}
-                  isPlaying={channelPlaying}
-                  playLabel={webT()('a11yNamed.play', { name: ch.displayName })}
-                  pauseLabel={webT()('a11yNamed.pause', {
-                    name: ch.displayName,
-                  })}
-                  onPlay={() => {
-                    if (channelPlaying) {
-                      setPlayerStatus('paused');
-                      return;
-                    }
-                    if (currentId === `live:${ch.slug}`) {
-                      setPlayerStatus('playing');
-                      return;
-                    }
-                    void fetchChannel(ch.slug).then(({ playable }) => {
-                      if (playable) {
-                        play(playable);
-                      }
-                    });
-                  }}
-                  onQueue={() => {
-                    void fetchChannel(ch.slug).then(({ playable }) => {
-                      if (playable) {
-                        enqueue(playable);
-                      }
-                    });
-                  }}
-                  queueLabel={webT()('a11yNamed.queue', {
-                    name: ch.displayName,
-                  })}
-                  onFavorite={() => toggleFavoriteChannel(ch)}
-                  favorited
-                />
-              );
-            })}
             {radioFavorites.map((radio) => {
               const name = radio.artist || radio.title;
               const radioPlaying =
@@ -184,8 +111,8 @@ export function FavoritesView({ embedded = false }: { embedded?: boolean }) {
               );
             })}
           </CardGrid>
-        )}
-      </SectionShell>
+        </SectionShell>
+      ) : null}
 
       <SectionShell title={t('favoritesView.likedTracks')}>
         {!hydrated ? null : !user ? (

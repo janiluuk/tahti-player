@@ -25,7 +25,7 @@ test('listener: follows an artist and finds them under Library → Following', a
   await open(page, '/library/following');
   await expect(page).toHaveURL(/\/library\/following$/);
   await expect(
-    page.getByTestId('library-following').getByRole('link', { name: /demo/ }),
+    page.getByTestId('library-following').getByRole('link', { name: /@demo$/ }),
   ).toBeVisible();
   expect(errors).toEqual([]);
 });

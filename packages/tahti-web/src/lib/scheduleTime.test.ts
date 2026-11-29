@@ -38,8 +38,19 @@ describe('formatScheduleWindow', () => {
       /\b0?8[:.]30/,
     );
     expect(formatScheduleWindow(at, null, ' · ', 'America/New_York')).toMatch(
-      /\b(18|0?6)[:.]30/,
+      /\b18[:.]30/,
     );
+  });
+
+  it('uses a 24-hour clock in English', () => {
+    expect(
+      formatScheduleWindow(
+        '2026-11-03T16:00:00.000Z',
+        '2026-11-03T17:30:00.000Z',
+        ' · ',
+        'UTC',
+      ),
+    ).toMatch(/16:00–17:30$/);
   });
 
   it('ignores an unknown time zone instead of throwing', () => {

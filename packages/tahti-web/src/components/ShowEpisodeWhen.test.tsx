@@ -31,7 +31,7 @@ describe('ShowEpisodeWhen', () => {
     const start = new Date(2026, 10, 6, 18, 0).toISOString();
     const end = new Date(2026, 10, 6, 19, 30).toISOString();
     render(<ShowEpisodeWhen episode={{ startAt: start, endAt: end }} />);
-    expect(screen.getByText('Fri, Nov 6 · 6:00 PM–7:30 PM')).toBeTruthy();
+    expect(screen.getByText('Fri, Nov 6 · 18:00–19:30')).toBeTruthy();
     expect(document.querySelector('time')).toBeNull();
   });
 });

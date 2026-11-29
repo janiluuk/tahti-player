@@ -48,7 +48,7 @@ describe('backfillCovers', () => {
     const { backfillCovers, deps } = actions();
     backfillCovers();
     await vi.waitFor(() => expect(deps.reload).toHaveBeenCalled());
-    expect(toast.success).toHaveBeenCalledWith('Assigned covers to 3 sounds', {
+    expect(toast.success).toHaveBeenCalledWith('Assigned covers to 3 tracks', {
       description: '2 from the provider, 1 from artwork presets',
     });
   });
@@ -62,7 +62,7 @@ describe('backfillCovers', () => {
     backfillCovers();
     await vi.waitFor(() => expect(deps.reload).toHaveBeenCalled());
     expect(toast.success).toHaveBeenCalledWith(
-      'Assigned a cover to 1 sound',
+      'Assigned a cover to 1 track',
       undefined,
     );
   });

@@ -37,7 +37,7 @@ test('artist: select-all matching → bulk edit + Mix order', async ({
   }
 
   await toolbar.getByRole('button', { name: /^Edit$/i }).click();
-  const dialog = page.getByRole('dialog', { name: /^Edit \d+ sounds?$/ });
+  const dialog = page.getByRole('dialog', { name: /^Edit \d+ tracks?$/ });
   await expect(dialog.getByRole('heading')).toBeVisible();
   await dialog.getByRole('button', { name: /Cancel/i }).click();
 

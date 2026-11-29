@@ -164,7 +164,7 @@ test('artist library starts with a searchable archive and track tools', async ({
   ).toBeVisible();
   await music.getByRole('link', { name: 'Tracks' }).click();
 
-  await page.getByLabel('Search sounds').fill('Studio sketch');
+  await page.getByLabel('Search tracks').fill('Studio sketch');
   await expect(page.getByText('Northern Lights — Live Set')).not.toBeVisible();
   const sketchLink = page.getByRole('link', {
     name: 'Studio sketch A',

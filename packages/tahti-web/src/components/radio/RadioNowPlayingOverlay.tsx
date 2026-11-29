@@ -1,3 +1,4 @@
+import { useTranslation } from '@tahti-player/i18n';
 import { Button } from '@tahti-player/ui';
 
 export type RadioOverlayItem = {
@@ -21,6 +22,7 @@ export function RadioNowPlayingOverlay({
   next: RadioOverlayItem | null;
   onCurrentInfo?: () => void;
 }) {
+  const { t } = useTranslation('web');
   return (
     <div
       className="flex max-w-xl min-w-0 flex-col gap-1.5 text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.7)]"
@@ -47,7 +49,7 @@ export function RadioNowPlayingOverlay({
             </Button>
           ) : (
             <div className="font-display truncate text-xl font-semibold tracking-tight text-white sm:text-2xl">
-              {current?.title ?? '24/7 rotation'}
+              {current?.title ?? t('broadcastControls.rotation247')}
             </div>
           )}
           <div className="truncate text-sm text-white/80">

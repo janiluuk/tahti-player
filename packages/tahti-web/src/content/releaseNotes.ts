@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.499',
+    version: '0.0.500',
     sections: [
       {
         id: 'listen',
@@ -85,6 +85,17 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Discover → Events lists each event once, and on phones the period picker stays on one line.',
           'The Radio page shows every station at a glance in a grid and says plainly who is live now, with the filter on its own row on phones.',
           'Group names show in full on two lines, and Groups search works like Artists search.',
+          'On an artist’s page, open their followers and switch to Following to see who they follow.',
+          'On an event page, tap the host’s name to go straight to their channel or profile.',
+          'Event, party, show and radio times use the 24-hour clock in every language, so 18:00 reads the same in English and Finnish.',
+        ],
+      },
+      {
+        id: 'library',
+        label: 'Library',
+        highlights: [
+          'Every channel you follow or favorite is in one place, Library → Following, so you no longer check two lists.',
+          'Your listening history lives only in Library → History, and old History links still take you there.',
         ],
       },
       {
@@ -109,6 +120,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Your Tracks page uses one name throughout and shows the count once; on a phone each track’s status sits under its title instead of being cut off.',
           'Create buttons on Releases, Schedule, News and Languages say what they do, like “New release” or “Schedule broadcast”, instead of a bare +.',
           'On a phone, Go live keeps its title on one line with Start broadcast underneath, and the extra menu in Channel design says it saves a preset or resets.',
+          'Studio → Tracks calls your music tracks everywhere, from search and empty lists to bulk edits and confirmations, and the 24/7 rotation labels are in Finnish too.',
         ],
       },
       {
@@ -135,6 +147,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'The first Admin page is called Overview, the same as its tab, without a Status checks link that only jumped to the panel below it.',
           'The People list’s Role and Membership filters line up, Overview shows failed fan-sub payouts as a count, status badges all read OK or Down, and the dashboard tabs keep their names on a phone.',
           'Sending a test notification lives in Platform → Diagnostics, so News is only about news posts.',
+          'The Diagnostics page says it holds the test notification sender, so admins know where to find it.',
         ],
       },
     ],

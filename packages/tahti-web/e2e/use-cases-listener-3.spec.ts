@@ -35,7 +35,7 @@ test('listener: comments on a channel page', async ({ page }) => {
 test('listener: listening stats and the history list switch tabs', async ({
   page,
 }) => {
-  await open(page, '/listen/history');
+  await open(page, '/library/history');
   const main = page.getByRole('main');
   await expect(main.getByRole('tab', { name: 'Stats' })).toHaveAttribute(
     'aria-selected',
