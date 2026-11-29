@@ -27,10 +27,10 @@ Free to use, no account needed to listen.
 - **Discover.** New releases, trending tracks, events, venues, artist profiles, listening parties and **Groups** (artist collectives that share one playlist).
 - **A Listen page you arrange.** Reorder sections, add widgets such as Latest news or a Spotify artist, and hide what you don't use.
 - **Player.** Queue, waveform seek bar, a full-screen player with 3D visualizers and a backdrop that follows the artwork. Your track resumes where you left off after a refresh.
-- **Listen together.** Start a **Jam** to share one queue with friends, or join an artist's **listening party** at a set time.
+- **Listen together.** Start a **Jam** to share one queue with friends, or join an artist's **listening party** (see [Groups, listening parties and events](#groups-listening-parties-and-events)).
 - **Chat and comments.** Talk with the artist and other listeners during a broadcast, react with emoji, and comment at a moment in a track.
 - **Your library.** Favorites, playlists (including collaborative ones), listening history and stats, and the channels you follow.
-- **Events.** A calendar of upcoming shows with Google Calendar and iCal links.
+- **Events.** Find gigs and broadcasts near you, or post your own.
 - **Support artists directly.** Subscribe to an artist, buy tracks, and unlock fan-only downloads and chat rooms.
 - **Your look.** Light and dark modes, community themes and add-ons, in English or Finnish.
 
@@ -44,6 +44,35 @@ Free to use, no account needed to listen.
   <tr>
     <td><picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/release--light.png" /><img src="./docs/screenshots/readme/release.png" alt="Release page with its tracks" /></picture></td>
     <td><picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/library--light.png" /><img src="./docs/screenshots/readme/library.png" alt="Library with favorites, playlists, history and following" /></picture></td>
+  </tr>
+</table>
+
+## Groups, listening parties and events
+
+**Groups** are artist collectives with a shared playlist.
+- Find them under **Discover → Groups** and search by name or genre.
+- Open groups take new members right away; closed ones take join requests.
+- Members submit their sounds to the group playlist, and listeners can play it or start a Jam from it.
+- Artists start or join a group from **Studio → Groups**.
+
+**Listening parties** are a premiere you join at a set time.
+- An artist schedules a party from Studio and can cancel it.
+- Listeners find upcoming and live parties under **Discover → Parties** and in a Discover widget.
+- Tap **Remind me** before it starts and **Join now** when it goes live to listen along with everyone else.
+
+**Event listings** cover gigs, club nights and broadcasts.
+- **Discover → Events** lists what's coming up this week, this month or in the next three months. You can also show past events.
+- Filter by city, venue or a search, and switch between a list and a calendar.
+- Anyone signed in can **post an event** with a banner, place, time and host.
+- Artists tag the other performers, who accept the invite from **Studio → Events**.
+- Each event page has the details, a photo gallery and comments, plus **Add to Google Calendar** and a calendar subscription.
+- Venues get their own pages with upcoming shows and calendar feeds.
+
+<table>
+  <tr>
+    <td width="33%"><picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/events--light.png" /><img src="./docs/screenshots/readme/events.png" alt="Discover Events with period, city and venue filters and event cards" /></picture></td>
+    <td width="33%"><picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/parties--light.png" /><img src="./docs/screenshots/readme/parties.png" alt="Discover Parties with a live party and a scheduled one with reminders" /></picture></td>
+    <td width="33%"><picture><source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/readme/groups--light.png" /><img src="./docs/screenshots/readme/groups.png" alt="Discover Groups with artist collectives, members and sound counts" /></picture></td>
   </tr>
 </table>
 
@@ -63,7 +92,7 @@ Your channel, your music, your income. Everything lives in **Studio**.
 **Broadcast**
 - **Go live** from OBS or the browser with a step-by-step wizard, stream to other platforms at the same time, and record every show.
 - **Green room.** Invite guests and check their audio before you go on air.
-- **Schedule and shows.** Plan broadcasts, series and episodes, post events and host listening parties.
+- **Schedule and shows.** Plan broadcasts, series and episodes, list your events and host listening parties.
 - **24/7 radio.** Your channel keeps playing your music when you're offline.
 - **Stream overlays.** Design a "now playing" overlay for OBS.
 
@@ -80,7 +109,7 @@ Your channel, your music, your income. Everything lives in **Studio**.
 - **Fan subscriptions** with tiers, paid tracks and a store, paid out through Stripe.
 - **Posts, newsletter and fans chat** for your subscribers. New releases can post themselves to Mastodon and Bluesky.
 - **Stats and insights.** Plays, listeners, which links get clicked and how downloads convert.
-- **Groups.** Start or join an artist collective; members submit sounds to a shared playlist.
+- **Groups.** Start or join an artist collective and add your sounds to its shared playlist.
 
 <table>
   <tr>
