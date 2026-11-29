@@ -6736,7 +6736,7 @@
     },
     "selectsGenerateDialog": {
       "fillFromTheTopList": "Täytä suosituimmista",
-      "picksThe10MostPlayed": "Valitsee 10 soitetuinta julkista kappaletta, jotka eivät vielä ole rotaatiossa, ja täydentää uusimmilla latauksilla, jos niitä ei ole tarpeeksi.",
+      "picksTenArtists": "Valitsee 10 julkista kappaletta, jotka eivät vielä ole rotaatiossa, yhden kultakin artistilta: ensin soitetuimmat, sitten uusimmat. Omia kappaleitasi ei valita.",
       "cancel": "Peruuta",
       "howToFillTheRotation": "Miten rotaatio täytetään"
     },
@@ -7282,7 +7282,7 @@
       "contentTypes": "Sisältötyypit",
       "thisContentTypeIsNot": "Tämä sisältötyyppi ei ole saatavilla Selects-rajapinnasta",
       "searchContent": "Hae sisältöä",
-      "searchTracksByTitle": "Hae kappaleita nimellä…",
+      "searchTitleOrArtist": "Hae nimellä tai artistilla…",
       "availableTracks": "Saatavilla olevat kappaleet",
       "removeTrackTitle": "Poistetaanko rotaatiosta?",
       "removeTrackDescription": "Poista “{{title}}” Tahti Selects -soittolistasta.",
@@ -8913,7 +8913,7 @@
       "contentTypes": "Sisältötyypit",
       "tracks": "Kappaleet",
       "searchContent": "Hae sisältöä",
-      "searchTracksByTitle": "Hae nimellä…",
+      "searchTitleOrArtist": "Hae nimellä tai artistilla…",
       "availableTracks": "Saatavilla olevat kappaleet",
       "noTracksMatch": "Ei osumia haulle “{{query}}”.",
       "noEligibleTracks": "Ei lisättäviä kappaleita.",

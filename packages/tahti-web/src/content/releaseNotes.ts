@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Tahti Selects always has a selection to show: when only a few picks are curated, it adds tracks from other artists, one each, so the row is never a single song.',
           'Tahti Radio’s player shows the cover at full height, keeps the song title readable on a soft panel over the visuals, and fades in the new track and artist when the song changes, and opens and closes smoothly. Its buttons are larger and see-through so the visuals show behind them.',
           'Channels on 24/7 replay only show up on Listen when they have music to play, and replays on a free channel no longer stop with a playback error.',
           'Links you share to collections, releases, channels and tracks keep their preview picture in Slack, Facebook, X and LinkedIn instead of going blank after an hour or showing nothing.',
@@ -146,6 +147,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'Adding tracks to Tahti Radio or Tahti Selects lists every artist’s music, not just the newest uploads: the list mixes artists, and search finds tracks by artist name as well as title. Fill rotation in Selects picks one track per artist and leaves out your own.',
           'The admin dashboard is split into Health, Jobs, Monitoring and Activity tabs, and live channels, queues and cron jobs fit in a few compact rows, so the board sees what needs attention without scrolling through one long page.',
           'Grafana opens inside Admin → Monitoring again, and when it cannot load there you get a clear Open Grafana button instead of a blank frame.',
           'Every admin page opens the same way: its title, one line on what it is for, and a single back link, without a breadcrumb trail on top.',
