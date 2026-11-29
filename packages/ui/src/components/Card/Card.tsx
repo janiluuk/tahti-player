@@ -40,7 +40,9 @@ type CardProps = {
   onFavorite?: () => void;
   favorited?: boolean;
   onTitleClick?: () => void;
-  /** Lines the title may take before it is cut off (tile layouts only). */
+  /** Lines the title may take before it is cut off (tile layouts only).
+   * With two, the second line is always reserved so tiles in a grid line
+   * up. */
   titleLines?: 1 | 2;
 };
 
@@ -127,7 +129,9 @@ export const Card: FC<CardProps> = ({
   );
 
   const titleClip =
-    titleLines === 2 && !isRow ? 'line-clamp-2 break-words' : 'truncate';
+    titleLines === 2 && !isRow
+      ? 'line-clamp-2 min-h-[2lh] break-words'
+      : 'truncate';
 
   const titleBlock = (title || subtitle) && (
     <div className="min-w-0">
