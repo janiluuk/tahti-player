@@ -70,7 +70,7 @@ export const AmbientCard: FC<AmbientCardProps> = ({
       tabIndex={onClick && !hasOverlays ? 0 : undefined}
       className={cn(
         MEDIA_ROW_GROUP,
-        'border-border shadow-shadow relative flex w-46 flex-col items-stretch gap-2 overflow-hidden rounded-md border-(length:--border-width) p-2 text-left transition-all',
+        'border-border shadow-shadow relative flex w-46 flex-col items-stretch gap-2 overflow-hidden rounded-md border-(length:--border-width) p-2 text-left transition-shadow',
         onClick &&
           !hasOverlays &&
           'hover:ring-primary/45 cursor-pointer duration-150 ease-out hover:shadow-none hover:ring-2 hover:ring-inset motion-reduce:transition-none',
@@ -147,7 +147,7 @@ export const AmbientCard: FC<AmbientCardProps> = ({
         <div
           data-testid="ambient-card-label"
           className={cn(
-            'relative z-10 min-w-0 rounded-md border px-2 py-1.5 backdrop-blur-xl backdrop-saturate-150',
+            'relative z-10 min-w-0 rounded-md border px-2 py-1.5 backdrop-blur-sm',
             tone === 'light'
               ? 'border-white/50 bg-white/70 text-neutral-950'
               : 'border-white/20 bg-black/45 text-white',

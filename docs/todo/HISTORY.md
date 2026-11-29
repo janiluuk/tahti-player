@@ -6884,3 +6884,18 @@ lint and focused Storybook browser checks passed.
 ## 2026-11-26 — Hide replay channels that cannot play (0.0.496)
 
 Production listed 7 replay channels on Listen; 2 played. The other 5 (FREE tier, no public sounds) stream silent filler from `master-free.m3u8`, whose `CODECS="mp3"` variant hls.js rejects (`manifestIncompatibleCodecsError`), so tapping them showed an error. `onAirChannels.ts` keeps a replay only when `hlsUrl` and `nowPlaying` are set, and `withoutFailedReplays` drops one whose stream the player marked unavailable in `stationHealthStore` (also when the channel detail has no stream). Mock app gains a playable (Tundra Static) and a silent (Metsänpeitto) replay; vitest + `e2e/use-cases-replay-channels.spec.ts`. API work (codec string, list/reconciler filters) in `docs/todo/replay-channels-playable.md`.
+
+## 2026-11-29 — Next 20 performance: settings splits and cheaper cards (0.0.497)
+
+Settings loads only the selected panel (initial modal chunk 137.1 → 15.3 KB),
+and Add-ons loads only an opened group (39.7 → 10.0 KB). Every lazy boundary
+has an announced loading state. Ambient cards share one bounded, in-flight
+artwork-colour sample per URL; their labels use a small blur without saturation,
+and Card / AmbientCard hover transitions animate only the shadow. Production
+build, focused settings/UI tests, type checks and lint passed. CI follow-up:
+the release-visual-defaults story now imports its owning panel directly, keeping
+the settings entry lazy while restoring the Storybook module contract. The
+General story awaits its lazy panel, and calendar stories use an explicit month
+with fixtures instead of depending on the wall clock. CardGrid, CardsRow, and
+Tabs snapshots now record the intentional `transition-all` to
+`transition-shadow` change.

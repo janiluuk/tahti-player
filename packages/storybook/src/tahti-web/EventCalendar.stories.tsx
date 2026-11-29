@@ -1,8 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { CalendarEvent } from '@tahti-web/api/event-calendar';
+import { mockEvents } from '@tahti-web/api/events';
 import { EventCalendar } from '@tahti-web/components/events/EventCalendar';
 import { expect, userEvent, within } from 'storybook/test';
 
 import { withTahtiRouter } from './_lib/decorators';
+
+const calendarEvents: CalendarEvent[] = mockEvents.slice(0, 2).map((event) => ({
+  ...event,
+  artistDisplayName: 'Demo Artist',
+  artistUsername: 'demo',
+  channelSlug: 'demo',
+  avatarUrl: null,
+}));
 
 const meta: Meta<typeof EventCalendar> = {
   title: 'Tahti/Events/EventCalendar',
@@ -17,6 +27,10 @@ const meta: Meta<typeof EventCalendar> = {
     },
   },
   decorators: [withTahtiRouter('/discover?tab=feed&view=calendar')],
+  args: {
+    initialMonth: new Date(2026, 8, 1),
+    events: calendarEvents,
+  },
 };
 
 export default meta;

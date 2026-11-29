@@ -11,10 +11,17 @@ import {
   WrenchIcon,
   type LucideIcon,
 } from 'lucide-react';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Box, Button, Tabs } from '@tahti-player/ui';
+import { Box, Button, Loader, Tabs } from '@tahti-player/ui';
 
 import {
   pluginAudienceForTarget,
@@ -25,28 +32,73 @@ import {
 } from '../content/pluginStoreCategories';
 import { getAccountRole } from '../lib/accountRoles';
 import { hasNativePlayer } from '../lib/nativeCapabilities';
-import { SoulseekAddonCard } from '../plugins/soulseek/SoulseekAddonCard';
 import { useAuthStore } from '../stores/authStore';
 import { useSettingsModalStore } from '../stores/settingsModalStore';
-import { ListenAddonsPanel } from './ListenAddonsPanel';
 import {
   ColorfulAddonIcon,
   type AddonIconTone,
 } from './plugin-store/ColorfulAddonIcon';
-import { ImportTutorial } from './plugin-store/ImportTutorial';
-import { RadioCategory } from './plugin-store/RadioCategory';
-import {
-  AudioPluginsCategory,
-  ChannelCategory,
-  DiscoveryCategory,
-  MulticastCategory,
-  ToolsCategory,
-} from './plugin-store/RemainingCategories';
-import {
-  DspUrlPasteCard,
-  ServiceCategory,
-} from './plugin-store/ServiceCategory';
-import { VisualizersCategory } from './plugin-store/VisualizersCategory';
+
+const RadioCategory = lazy(() =>
+  import('./plugin-store/RadioCategory').then((module) => ({
+    default: module.RadioCategory,
+  })),
+);
+const ListenAddonsPanel = lazy(() =>
+  import('./ListenAddonsPanel').then((module) => ({
+    default: module.ListenAddonsPanel,
+  })),
+);
+const DiscoveryCategory = lazy(() =>
+  import('./plugin-store/RemainingCategories').then((module) => ({
+    default: module.DiscoveryCategory,
+  })),
+);
+const ImportTutorial = lazy(() =>
+  import('./plugin-store/ImportTutorial').then((module) => ({
+    default: module.ImportTutorial,
+  })),
+);
+const ServiceCategory = lazy(() =>
+  import('./plugin-store/ServiceCategory').then((module) => ({
+    default: module.ServiceCategory,
+  })),
+);
+const DspUrlPasteCard = lazy(() =>
+  import('./plugin-store/ServiceCategory').then((module) => ({
+    default: module.DspUrlPasteCard,
+  })),
+);
+const SoulseekAddonCard = lazy(() =>
+  import('../plugins/soulseek/SoulseekAddonCard').then((module) => ({
+    default: module.SoulseekAddonCard,
+  })),
+);
+const MulticastCategory = lazy(() =>
+  import('./plugin-store/RemainingCategories').then((module) => ({
+    default: module.MulticastCategory,
+  })),
+);
+const VisualizersCategory = lazy(() =>
+  import('./plugin-store/VisualizersCategory').then((module) => ({
+    default: module.VisualizersCategory,
+  })),
+);
+const ChannelCategory = lazy(() =>
+  import('./plugin-store/RemainingCategories').then((module) => ({
+    default: module.ChannelCategory,
+  })),
+);
+const AudioPluginsCategory = lazy(() =>
+  import('./plugin-store/RemainingCategories').then((module) => ({
+    default: module.AudioPluginsCategory,
+  })),
+);
+const ToolsCategory = lazy(() =>
+  import('./plugin-store/RemainingCategories').then((module) => ({
+    default: module.ToolsCategory,
+  })),
+);
 
 const categoryKey = (id: PluginCategoryId) =>
   id === 'listener' ? 'Listener' : id === 'artist' ? 'Artist' : 'Admin';
@@ -184,6 +236,7 @@ function AddonGroup({
   defaultOpen?: boolean;
   children: ReactNode;
 }) {
+  const { t } = useTranslation('web');
   const [open, setOpen] = useState(defaultOpen);
 
   useEffect(() => {
@@ -219,9 +272,17 @@ function AddonGroup({
         />
       </Button>
       {open ? (
-        <div className="border-border flex flex-col gap-3 border-t p-3">
-          {children}
-        </div>
+        <Suspense
+          fallback={
+            <div className="border-border flex min-h-24 items-center justify-center border-t p-3">
+              <Loader label={t('settingsAddOns.loading')} />
+            </div>
+          }
+        >
+          <div className="border-border flex flex-col gap-3 border-t p-3">
+            {children}
+          </div>
+        </Suspense>
       ) : null}
     </section>
   );

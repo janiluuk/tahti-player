@@ -1,27 +1,52 @@
-import { lazy, Suspense, type ReactNode } from 'react';
+import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Loader } from '@tahti-player/ui';
 
 import { useAuthStore } from '../../stores/authStore';
-import { WhatsNewPanel } from '../WhatsNewView';
-import { AccountPanel } from './panels/AccountPanel';
-import { AppearancePanel } from './panels/AppearancePanel';
-import { ArtistPanel, ReleaseVisualDefaultsPanel } from './panels/ArtistPanel';
-import { BroadcastPanel, type BroadcastSection } from './panels/BroadcastPanel';
-import { GeneralPanel } from './panels/GeneralPanel';
-import { PlaybackSettingsPanel } from './panels/PlaybackSettingsPanel';
-import { SecurityPanel } from './panels/SecurityPanel';
-import { SettingsNotificationsPanel } from './panels/SettingsNotificationsPanel';
 import { settingsNavFor, type SettingsSectionId } from './settingsNav';
 
-const PluginStorePanel = lazy(() =>
-  import('../../components/PluginStorePanel').then((module) => ({
-    default: module.PluginStorePanel,
-  })),
-);
+const lazyNamed = <T extends Record<string, unknown>>(
+  load: () => Promise<T>,
+  name: keyof T,
+) => lazy(async () => ({ default: (await load())[name] as ComponentType }));
 
-export { BroadcastPanel, type BroadcastSection, ReleaseVisualDefaultsPanel };
+const AccountPanel = lazyNamed(
+  () => import('./panels/AccountPanel'),
+  'AccountPanel',
+);
+const SecurityPanel = lazyNamed(
+  () => import('./panels/SecurityPanel'),
+  'SecurityPanel',
+);
+const SettingsNotificationsPanel = lazyNamed(
+  () => import('./panels/SettingsNotificationsPanel'),
+  'SettingsNotificationsPanel',
+);
+const ArtistPanel = lazyNamed(
+  () => import('./panels/ArtistPanel'),
+  'ArtistPanel',
+);
+const PlaybackSettingsPanel = lazyNamed(
+  () => import('./panels/PlaybackSettingsPanel'),
+  'PlaybackSettingsPanel',
+);
+const GeneralPanel = lazyNamed(
+  () => import('./panels/GeneralPanel'),
+  'GeneralPanel',
+);
+const AppearancePanel = lazyNamed(
+  () => import('./panels/AppearancePanel'),
+  'AppearancePanel',
+);
+const PluginStorePanel = lazyNamed(
+  () => import('../../components/PluginStorePanel'),
+  'PluginStorePanel',
+);
+const WhatsNewPanel = lazyNamed(
+  () => import('../WhatsNewView'),
+  'WhatsNewPanel',
+);
 
 export function SettingsSectionBody({
   section,
@@ -57,17 +82,7 @@ export function SettingsSectionBody({
       content = <AppearancePanel />;
       break;
     case 'plugin-store':
-      content = (
-        <Suspense
-          fallback={
-            <div className="flex min-h-48 items-center justify-center">
-              <Loader aria-label={t('settingsAddOns.loading')} />
-            </div>
-          }
-        >
-          <PluginStorePanel />
-        </Suspense>
-      );
+      content = <PluginStorePanel />;
       break;
     case 'whats-new':
       content = <WhatsNewPanel />;
@@ -92,7 +107,15 @@ export function SettingsSectionBody({
           </p>
         ) : null}
       </header>
-      {content}
+      <Suspense
+        fallback={
+          <div className="flex min-h-48 items-center justify-center">
+            <Loader label={t('settings.loading')} />
+          </div>
+        }
+      >
+        {content}
+      </Suspense>
     </div>
   );
 }
