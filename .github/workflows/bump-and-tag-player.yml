@@ -4,6 +4,8 @@ name: Bump & Tag Player Release
 # bumps the patch version, commits, pushes a `player@X.Y.Z` tag, then calls
 # release-player.yml to build and publish the desktop binaries. The tag push
 # alone does not start release-player.yml because it is made with GITHUB_TOKEN.
+# The master push uses the RELEASE_DEPLOY_KEY deploy key, the only bypass actor
+# on the master ruleset, so it also starts CI on the release commit.
 on:
   push:
     branches: [master]
@@ -60,10 +62,25 @@ jobs:
           echo "version=$NEXT" >> "$GITHUB_OUTPUT"
 
       - name: Commit and push version bump
+        env:
+          RELEASE_DEPLOY_KEY: ${{ secrets.RELEASE_DEPLOY_KEY }}
         run: |
           git add packages/player/package.json packages/player/src-tauri/tauri.conf.json
           git commit -m "chore(player): release v${{ steps.bump.outputs.version }}"
-          git push origin HEAD:master
+          # The "master: CI must pass" ruleset only lets the deploy key bypass
+          # its required check; GITHUB_TOKEN cannot be a bypass actor on a
+          # personal repo. The tag below still goes out with GITHUB_TOKEN so
+          # release-player.yml is not started a second time by the tag push.
+          if [ -z "$RELEASE_DEPLOY_KEY" ]; then
+            echo "::error::RELEASE_DEPLOY_KEY secret is missing"
+            exit 1
+          fi
+          key_file="$RUNNER_TEMP/release_deploy_key"
+          printf '%s\n' "$RELEASE_DEPLOY_KEY" > "$key_file"
+          chmod 600 "$key_file"
+          GIT_SSH_COMMAND="ssh -i $key_file -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+            git push "git@github.com:${{ github.repository }}.git" HEAD:master
+          rm -f "$key_file"
 
       - name: Tag release
         run: |
