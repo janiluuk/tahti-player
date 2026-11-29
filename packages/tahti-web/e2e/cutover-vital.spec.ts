@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { signIn } from './helpers/auth';
+import { confirmImageCrop } from './helpers/imageCrop';
 
 const PRESS_PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
@@ -385,6 +386,7 @@ test("board news with an image and a link shows the link on What's new", async (
         'base64',
       ),
     });
+  await confirmImageCrop(page, page.getByLabel('Link URL'));
   await page.getByLabel('Link URL').fill('https://tahti.live/about');
   await page.getByLabel('Link label').fill('Read more');
   await page
