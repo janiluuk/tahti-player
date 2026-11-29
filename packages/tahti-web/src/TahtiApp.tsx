@@ -2,13 +2,17 @@ import { RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import { MediaArtworkDefaultProvider } from '@tahti-player/ui';
+import {
+  MediaArtworkDefaultProvider,
+  MediaArtworkRenditionProvider,
+} from '@tahti-player/ui';
 
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { WebUiLabelsProvider } from './components/WebUiLabelsProvider';
 import { startClientLogEvents } from './lib/clientLogEvents';
 import { installClientLogCapture, logClientEvent } from './lib/clientLogs';
 import { dropStaleStorage } from './lib/dropStaleStorage';
+import { mediaArtworkRendition } from './lib/imageRenditions';
 import { defaultArtworkUrl } from './lib/placeholderArt';
 import { startLocalPlayCounting } from './lib/playCounting';
 import { startPlayerPrefsPersistence } from './lib/playerPrefsPersistence';
@@ -25,9 +29,11 @@ export function TahtiApp() {
   return (
     <AppErrorBoundary>
       <MediaArtworkDefaultProvider value={defaultArtworkUrl}>
-        <WebUiLabelsProvider>
-          <RouterProvider router={router} />
-        </WebUiLabelsProvider>
+        <MediaArtworkRenditionProvider value={mediaArtworkRendition}>
+          <WebUiLabelsProvider>
+            <RouterProvider router={router} />
+          </WebUiLabelsProvider>
+        </MediaArtworkRenditionProvider>
       </MediaArtworkDefaultProvider>
     </AppErrorBoundary>
   );

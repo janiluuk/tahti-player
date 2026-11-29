@@ -37,6 +37,22 @@ const MediaArtworkDefaultContext = createContext<MediaArtworkDefaultSrc | null>(
 
 export const MediaArtworkDefaultProvider = MediaArtworkDefaultContext.Provider;
 
+export type MediaArtworkRenditionWidth = 256 | 640 | 1280;
+
+/** Maps an image URL to a server-made smaller copy, or null when the URL has
+ * none (another host, a presigned link). A copy that fails to load falls back
+ * to the original URL. */
+export type MediaArtworkRenditionSrc = (
+  src: string,
+  width: MediaArtworkRenditionWidth,
+) => string | null;
+
+const MediaArtworkRenditionContext =
+  createContext<MediaArtworkRenditionSrc | null>(null);
+
+export const MediaArtworkRenditionProvider =
+  MediaArtworkRenditionContext.Provider;
+
 /** The default artwork URL `MediaArtwork` would show for `seed`, or null
  * without a provider. For effects built from the artwork, e.g. a glow. */
 export function useMediaArtworkDefaultSrc(seed: string): string | null {
@@ -60,6 +76,10 @@ export type MediaArtworkProps = {
   /** Visual size preset — `fill` stretches to parent (card cover). `thumb`
    * is the standard inline track-row thumbnail (a step up from `sm`). */
   size?: 'sm' | 'thumb' | 'md' | 'lg' | 'fill';
+  /** Width of the server copy to load under a `MediaArtworkRenditionProvider`.
+   * Defaults by `size` (640 for `fill`); pass 1280 for hero-sized artwork or
+   * `original` for the uploaded file. */
+  renditionWidth?: MediaArtworkRenditionWidth | 'original';
   /** `contain` letterboxes the image (station logos, previews that must not
    * be cropped); the default `cover` fills and crops. */
   fit?: 'cover' | 'contain';
@@ -113,6 +133,14 @@ const sizeClass = {
   fill: 'absolute inset-0 size-full',
 } as const;
 
+const defaultRenditionWidth = {
+  sm: 256,
+  thumb: 256,
+  md: 256,
+  lg: 640,
+  fill: 640,
+} as const satisfies Record<string, MediaArtworkRenditionWidth>;
+
 const playIconSize = {
   sm: 14,
   thumb: 16,
@@ -153,6 +181,7 @@ export const MediaArtwork: FC<MediaArtworkProps> = ({
   posterSrc,
   animate = false,
   size = 'fill',
+  renditionWidth,
   fit = 'cover',
   className,
   imageReveal = true,
@@ -185,21 +214,33 @@ export const MediaArtwork: FC<MediaArtworkProps> = ({
   const shiftHeld = useShiftHeld();
   const [animating, setAnimating] = useState(false);
   const defaultSrcFor = useContext(MediaArtworkDefaultContext);
-  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const renditionFor = useContext(MediaArtworkRenditionContext);
+  const [failedSrcs, setFailedSrcs] = useState<readonly string[]>([]);
   const still = posterSrc && src && (reducedMotion || !(animate || animating));
   const ownSrc = (still ? posterSrc : src) || undefined;
+  const width = renditionWidth ?? defaultRenditionWidth[size];
+  const renditionSrc =
+    ownSrc && renditionFor && width !== 'original'
+      ? renditionFor(ownSrc, width)
+      : null;
   // An explicit placeholder or background is the caller's chosen empty
   // state; otherwise a missing or broken cover shows the default artwork.
   const defaultSrc =
     defaultSrcFor && !placeholder && !fallbackBackground
       ? defaultSrcFor(seed || alt || '')
       : undefined;
-  const resolvedSrc =
-    ownSrc && ownSrc !== failedSrc ? ownSrc : (defaultSrc ?? undefined);
-  const onImageError =
-    ownSrc && resolvedSrc === ownSrc && defaultSrc
-      ? () => setFailedSrc(ownSrc)
-      : undefined;
+  const candidates = [renditionSrc, ownSrc, defaultSrc].filter(
+    (candidate): candidate is string => Boolean(candidate),
+  );
+  const resolvedSrc = candidates.find(
+    (candidate) => !failedSrcs.includes(candidate),
+  );
+  const hasFallback =
+    resolvedSrc !== undefined &&
+    candidates.indexOf(resolvedSrc) < candidates.length - 1;
+  const onImageError = hasFallback
+    ? () => setFailedSrcs((failed) => [...failed, resolvedSrc])
+    : undefined;
   const motionHandlers = posterSrc
     ? {
         onPointerEnter: () => setAnimating(true),

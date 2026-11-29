@@ -4,6 +4,7 @@ import {
   MEDIA_ROW_GROUP,
   MediaArtwork,
   MediaArtworkDefaultProvider,
+  MediaArtworkRenditionProvider,
 } from './MediaArtwork';
 
 describe('MediaArtwork play / queue', () => {
@@ -293,6 +294,101 @@ describe('MediaArtwork default artwork', () => {
     );
     expect(screen.getByTestId('media-artwork-fallback')).toHaveTextContent(
       'logo',
+    );
+  });
+});
+
+describe('MediaArtwork renditions', () => {
+  const renditionFor = (src: string, width: number) =>
+    src.startsWith('https://media.example/') ? `${src}.w${width}.webp` : null;
+
+  const renderWith = (artwork: React.ReactElement) =>
+    render(
+      <MediaArtworkDefaultProvider value={(seed) => `/default/${seed}.png`}>
+        <MediaArtworkRenditionProvider value={renditionFor}>
+          {artwork}
+        </MediaArtworkRenditionProvider>
+      </MediaArtworkDefaultProvider>,
+    );
+
+  it('loads the copy sized for the preset', () => {
+    renderWith(
+      <MediaArtwork
+        src="https://media.example/a.jpg"
+        alt="A"
+        size="thumb"
+        imageReveal={false}
+      />,
+    );
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      'https://media.example/a.jpg.w256.webp',
+    );
+  });
+
+  it('honours an explicit width and original', () => {
+    const { rerender } = renderWith(
+      <MediaArtwork
+        src="https://media.example/a.jpg"
+        alt="A"
+        renditionWidth={1280}
+        imageReveal={false}
+      />,
+    );
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      'https://media.example/a.jpg.w1280.webp',
+    );
+    rerender(
+      <MediaArtworkDefaultProvider value={(seed) => `/default/${seed}.png`}>
+        <MediaArtworkRenditionProvider value={renditionFor}>
+          <MediaArtwork
+            src="https://media.example/a.jpg"
+            alt="A"
+            renditionWidth="original"
+            imageReveal={false}
+          />
+        </MediaArtworkRenditionProvider>
+      </MediaArtworkDefaultProvider>,
+    );
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      'https://media.example/a.jpg',
+    );
+  });
+
+  it('falls back to the original, then the default artwork', () => {
+    renderWith(
+      <MediaArtwork
+        src="https://media.example/a.jpg"
+        alt="A"
+        seed="track-1"
+        imageReveal={false}
+      />,
+    );
+    fireEvent.error(screen.getByRole('img'));
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      'https://media.example/a.jpg',
+    );
+    fireEvent.error(screen.getByRole('img'));
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      '/default/track-1.png',
+    );
+  });
+
+  it('keeps URLs the provider does not map', () => {
+    renderWith(
+      <MediaArtwork
+        src="https://elsewhere.example/a.jpg"
+        alt="A"
+        imageReveal={false}
+      />,
+    );
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      'https://elsewhere.example/a.jpg',
     );
   });
 });
