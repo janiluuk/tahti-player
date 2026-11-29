@@ -84,6 +84,8 @@ export function RadioStationsRow({
   ownStations = [],
   signedIn,
   actions,
+  title,
+  wrap = false,
   'data-testid': testId = 'listen-radio',
 }: {
   presets: ListenSectionState<EnabledInternetRadioPreset[]>;
@@ -92,6 +94,10 @@ export function RadioStationsRow({
   ownStations?: MyRadioStation[];
   signedIn: boolean;
   actions?: ReactNode;
+  /** Section heading; Listen's "Radio" when omitted. */
+  title?: string;
+  /** Wrapping grid instead of a carousel, for the Radio page. */
+  wrap?: boolean;
   'data-testid'?: string;
 }) {
   const playFromList = usePlayerStore((s) => s.playFromList);
@@ -245,14 +251,13 @@ export function RadioStationsRow({
     filterPlaceholder: t('listen.filterStations'),
     nothingFound: t('listen.nothingFound'),
   };
+  const heading = title ?? t('listen.radio');
 
   return (
     <>
       <ListenSection
         data-testid={testId}
-        title={t('listen.radio')}
-        badge={t('listen.internetRadioBadge')}
-        badgeColor="cyan"
+        title={heading}
         status={items.length > 0 ? 'ready' : presets.status}
         empty={items.length === 0}
         emptyTitle={t('listen.noRadioStations')}
@@ -275,9 +280,8 @@ export function RadioStationsRow({
           actions={actions}
           defaultLayout="cards"
           data-testid={testId}
-          title={t('listen.radio')}
-          badge={t('listen.internetRadioBadge')}
-          badgeColor="cyan"
+          title={heading}
+          wrap={wrap}
           items={items}
           labels={rowLabels}
           renderItem={(item) => {

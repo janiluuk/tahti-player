@@ -1,9 +1,9 @@
-import { Badge, cn } from '@tahti-player/ui';
+import { cn } from '@tahti-player/ui';
 
-/** Red-bordered pill with a pulsing dot for a live/on-air state — kept off
- * the brand amber so "live" reads as its own signal, not another CTA.
- * Pulse is Tailwind's `motion-safe:` variant, so it's automatically
- * inert under prefers-reduced-motion — no extra JS needed. */
+/** Pulsing red dot and label for a live / on-air state. Plain status text
+ * with no border or fill, so it never reads as a button, and kept off the
+ * brand amber so "live" is its own signal. The pulse uses `motion-safe:`,
+ * so it stops under prefers-reduced-motion. */
 export function OnAirBadge({
   label = 'ON AIR',
   className,
@@ -12,11 +12,10 @@ export function OnAirBadge({
   className?: string;
 }) {
   return (
-    <Badge
-      variant="pill"
-      color="red"
+    <span
+      data-testid="on-air-status"
       className={cn(
-        'bg-background-input text-accent-red-strong border-accent-red gap-2 border px-3 py-1 font-mono tracking-wide',
+        'text-accent-red-strong inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wide uppercase',
         className,
       )}
     >
@@ -25,6 +24,6 @@ export function OnAirBadge({
         aria-hidden
       />
       {label}
-    </Badge>
+    </span>
   );
 }

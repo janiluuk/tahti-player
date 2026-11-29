@@ -5,7 +5,6 @@ import {
   HistoryIcon,
   ListOrderedIcon,
   MicIcon,
-  RadioTowerIcon,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
@@ -271,8 +270,8 @@ export function RadioView() {
   const nextBooking = upcoming[0] ?? null;
   const overlayCurrent: RadioOverlayItem | null = memberLive
     ? {
-        title: memberLive.title ?? t('radio.liveSet'),
-        subtitle: memberLive.name,
+        title: memberLive.name,
+        subtitle: memberLive.title ?? t('radio.liveSet'),
         artworkUrl: memberLive.artworkUrl,
       }
     : nowPlaying
@@ -453,18 +452,6 @@ export function RadioView() {
                 <CircleHelpIcon size={16} aria-hidden />
               </Button>
             </Tooltip>
-            <Tooltip content={t('radio.openChannel')} side="top">
-              <ButtonLink
-                to="/channel/$slug"
-                params={{ slug: TAHTI_RADIO_SLUG }}
-                search={{ view: 'channel' }}
-                size="icon-sm"
-                variant="secondary"
-                aria-label={t('radio.openChannel')}
-              >
-                <RadioTowerIcon size={16} aria-hidden />
-              </ButtonLink>
-            </Tooltip>
           </div>
         ) : undefined
       }
@@ -530,9 +517,7 @@ export function RadioView() {
             }
             info={
               <RadioNowPlayingOverlay
-                label={
-                  memberLive ? t('radio.liveOnRelay') : t('radio.nowPlaying')
-                }
+                label={memberLive ? t('radio.liveNow') : t('radio.nowPlaying')}
                 current={overlayCurrent}
                 next={overlayNext}
                 onCurrentInfo={
@@ -606,6 +591,8 @@ export function RadioView() {
           onRetry={radioPresets.retry}
           ownStations={ownStations}
           signedIn={signedIn}
+          title={t('radioBrowserDirectoryCardMore.stations')}
+          wrap
           actions={
             <RadioStationRowActions onOwnStationsChange={setOwnStations} />
           }
