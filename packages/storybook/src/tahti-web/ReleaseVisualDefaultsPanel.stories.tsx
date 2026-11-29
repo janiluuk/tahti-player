@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ReleaseVisualDefaultsPanel } from '@tahti-web/views/settings/SettingsPanels';
+import { ReleaseVisualDefaultsPanel } from '@tahti-web/views/settings/panels/ArtistPanel';
 
 const meta: Meta<typeof ReleaseVisualDefaultsPanel> = {
   title: 'Tahti/Settings/ReleaseVisualDefaultsPanel',

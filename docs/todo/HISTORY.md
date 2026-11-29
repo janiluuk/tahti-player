@@ -6892,4 +6892,6 @@ and Add-ons loads only an opened group (39.7 → 10.0 KB). Every lazy boundary
 has an announced loading state. Ambient cards share one bounded, in-flight
 artwork-colour sample per URL; their labels use a small blur without saturation,
 and Card / AmbientCard hover transitions animate only the shadow. Production
-build, focused settings/UI tests, type checks and lint passed.
+build, focused settings/UI tests, type checks and lint passed. CI follow-up:
+the release-visual-defaults story now imports its owning panel directly, keeping
+the settings entry lazy while restoring the Storybook module contract.
