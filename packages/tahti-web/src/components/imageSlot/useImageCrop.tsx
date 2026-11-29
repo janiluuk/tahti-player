@@ -15,6 +15,7 @@ import {
   isCroppableImage,
   scaleImageFile,
   type ImageSlot,
+  type ImageSlotPreset,
 } from '../../lib/imageSlots';
 
 type CropRequest = {
@@ -39,12 +40,13 @@ export type UseImageCrop = {
 export function useImageCrop(): UseImageCrop {
   const { t } = useTranslation('web');
   const [request, setRequest] = useState<CropRequest | null>(null);
+  const [open, setOpen] = useState(false);
   const requestRef = useRef<CropRequest | null>(null);
 
   const settle = useCallback((file: File | null) => {
     requestRef.current?.resolve(file);
     requestRef.current = null;
-    setRequest(null);
+    setOpen(false);
   }, []);
 
   useEffect(() => () => requestRef.current?.resolve(null), []);
@@ -58,6 +60,7 @@ export function useImageCrop(): UseImageCrop {
       const next = { file, slot, resolve };
       requestRef.current = next;
       setRequest(next);
+      setOpen(true);
     });
   }, []);
 
@@ -73,32 +76,32 @@ export function useImageCrop(): UseImageCrop {
     [cropImage],
   );
 
-  const preset = request ? IMAGE_SLOTS[request.slot] : null;
-  const round = preset && 'shape' in preset && preset.shape === 'round';
+  const preset: ImageSlotPreset = IMAGE_SLOTS[request?.slot ?? 'cover'];
+  const source = request?.file ?? null;
 
-  const cropDialog =
-    request && preset ? (
-      <span className="contents" onClick={(event) => event.stopPropagation()}>
-        <ImageCropDialog
-          isOpen
-          file={request.file}
-          aspect={preset.aspect}
-          maxOutputSize={preset.maxEdge}
-          shape={round ? 'round' : 'rect'}
-          labels={{
-            title: t('imageCropStringsBatch42.title'),
-            description: t('imageCropStringsBatch42.description'),
-            zoom: t('imageCropStringsBatch42.zoom'),
-            reset: t('imageCropStringsBatch42.reset'),
-            cancel: t('imageCropStringsBatch42.cancel'),
-            confirm: t('imageCropStringsBatch42.confirm'),
-          }}
-          onCancel={() => settle(null)}
-          onLoadError={() => settle(request.file)}
-          onCrop={(blob) => settle(imageFileFromBlob(request.file, blob))}
-        />
-      </span>
-    ) : null;
+  // Stays mounted and closes through `isOpen` so its exit animation runs.
+  const cropDialog = (
+    <span className="contents" onClick={(event) => event.stopPropagation()}>
+      <ImageCropDialog
+        isOpen={open && source !== null}
+        file={source}
+        aspect={preset.aspect}
+        maxOutputSize={preset.maxEdge}
+        shape={preset.shape ?? 'rect'}
+        labels={{
+          title: t('imageCropStringsBatch42.title'),
+          description: t('imageCropStringsBatch42.description'),
+          zoom: t('imageCropStringsBatch42.zoom'),
+          reset: t('imageCropStringsBatch42.reset'),
+          cancel: t('imageCropStringsBatch42.cancel'),
+          confirm: t('imageCropStringsBatch42.confirm'),
+        }}
+        onCancel={() => settle(null)}
+        onLoadError={() => settle(source)}
+        onCrop={(blob) => settle(source && imageFileFromBlob(source, blob))}
+      />
+    </span>
+  );
 
   return { cropImage, prepareImages, cropDialog };
 }

@@ -6,6 +6,7 @@ import type { ImageCropDialogProps } from '@tahti-player/ui';
  * images): "Crop it" hands back a small WebP, "Drop it" cancels. Install
  * with `vi.mock('@tahti-player/ui', ...)` spreading the real module. */
 export function MockImageCropDialog({
+  isOpen,
   file,
   aspect,
   maxOutputSize,
@@ -13,6 +14,9 @@ export function MockImageCropDialog({
   onCrop,
   onCancel,
 }: ImageCropDialogProps) {
+  if (!isOpen) {
+    return null;
+  }
   return (
     <div
       data-testid="crop-dialog"
