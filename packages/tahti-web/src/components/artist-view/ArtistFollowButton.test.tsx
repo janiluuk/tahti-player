@@ -61,4 +61,33 @@ describe('ArtistFollowButton', () => {
     expect(onToggle).toHaveBeenCalledOnce();
     expect(useAuthModalStore.getState().isOpen).toBe(false);
   });
+
+  it('labels a followed artist Following and marks the toggle pressed', () => {
+    useAuthStore.setState({
+      user: {
+        id: 'u1',
+        email: 'fan@example.com',
+        username: 'fan',
+        displayName: 'Fan',
+        role: 'LISTENER',
+        isMember: false,
+      },
+      hydrated: true,
+      loading: false,
+    });
+    render(
+      <ArtistFollowButton
+        displayName="Northern Lights"
+        following
+        busy={false}
+        onToggle={vi.fn()}
+      />,
+    );
+
+    const button = screen.getByRole('button', {
+      name: 'Follow Northern Lights',
+    });
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+    expect(button.textContent).toBe('Following');
+  });
 });

@@ -299,7 +299,6 @@ export function ArtistProfilePage({ username }: { username: string }) {
     profile,
     followerCount: follow.followerCount,
     onFollowers: () => setFollowList('followers'),
-    onFollowing: () => setFollowList('following'),
   });
 
   const {

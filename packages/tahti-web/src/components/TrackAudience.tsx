@@ -49,9 +49,15 @@ export function TrackAudience({
   soundId,
   leadingTabs,
   iconOnlyTabs = false,
+  likeCount,
+  repostCount,
 }: {
   channelSlug: string;
   soundId: string;
+  /** Live counts from the page's like / repost buttons, so the tab totals
+   * match the hero and follow the listener's own toggle. */
+  likeCount?: number;
+  repostCount?: number;
   /** Tabs before the audience ones, e.g. the track's Info. */
   leadingTabs?: TabsItem[];
   iconOnlyTabs?: boolean;
@@ -139,8 +145,8 @@ export function TrackAudience({
       listeners={plays.items.map((p) => toPerson(p, playsLabel(t, p.plays)))}
       counts={{
         collections: collections.total,
-        likes: likes.total,
-        reposts: reposts.total,
+        likes: likeCount ?? likes.total,
+        reposts: repostCount ?? reposts.total,
         plays: plays.total,
       }}
       renderMore={(tab) => (

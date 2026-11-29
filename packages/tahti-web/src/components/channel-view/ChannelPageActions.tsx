@@ -1,12 +1,13 @@
 import {
   FlagIcon,
-  HeartIcon,
   ListMusicIcon,
   MoreHorizontalIcon,
   PencilIcon,
   RadioTowerIcon,
   RssIcon,
   Share2Icon,
+  UserCheckIcon,
+  UserPlusIcon,
 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -112,11 +113,11 @@ export function ChannelPageActions({
       onClick={() => void follow.toggle()}
       className="gap-1.5"
     >
-      <HeartIcon
-        size={14}
-        aria-hidden
-        className={follow.following ? 'fill-current' : undefined}
-      />
+      {follow.following ? (
+        <UserCheckIcon size={14} aria-hidden />
+      ) : (
+        <UserPlusIcon size={14} aria-hidden />
+      )}
       {follow.following ? t('actions.following') : t('actions.follow')}
     </Button>
   ) : null;

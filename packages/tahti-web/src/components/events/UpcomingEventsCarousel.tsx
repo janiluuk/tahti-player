@@ -17,11 +17,12 @@ import {
 } from '@tahti-player/ui';
 
 import type { UpcomingEvent } from '../../api/upcoming-events';
+import { formatScheduleWindow } from '../../lib/scheduleTime';
 import {
   toEventBrowseItems,
   useEventBrowseStore,
 } from '../../stores/eventBrowseStore';
-import { formatEventStart, upcomingEventPlace } from './UpcomingEventCard';
+import { upcomingEventPlace } from './UpcomingEventCard';
 
 const SWIPE_THRESHOLD_PX = 40;
 
@@ -191,7 +192,12 @@ export function UpcomingEventsCarousel({
                     data-testid="event-card-start"
                     className="font-semibold"
                   >
-                    {formatEventStart(current.startAt, current.timezone)}
+                    {formatScheduleWindow(
+                      current.startAt,
+                      null,
+                      ' · ',
+                      current.timezone,
+                    )}
                   </time>
                 </span>
                 <span className="inline-flex min-w-0 items-center gap-1">

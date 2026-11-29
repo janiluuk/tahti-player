@@ -20,7 +20,7 @@ test('listener: follows an artist and finds them under Library → Following', a
   await open(page, '/u/demo');
   await page.getByRole('button', { name: 'Follow demo' }).click();
   await expect(
-    page.getByRole('button', { name: /Unfollow demo|Following/ }),
+    page.getByRole('button', { name: 'Follow demo', pressed: true }),
   ).toBeVisible();
   await open(page, '/library/following');
   await expect(page).toHaveURL(/\/library\/following$/);

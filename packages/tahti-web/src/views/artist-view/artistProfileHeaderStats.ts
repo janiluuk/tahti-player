@@ -1,31 +1,21 @@
-import {
-  CirclePlayIcon,
-  DownloadIcon,
-  HeartIcon,
-  ListMusicIcon,
-  MusicIcon,
-  UserPlusIcon,
-  UsersIcon,
-} from 'lucide-react';
+import { CirclePlayIcon, MusicIcon, UsersIcon } from 'lucide-react';
 
 import type { PublicProfile } from '../../api/types';
 import { type EntitySocialStat } from '../../components/EntitySocialHeader';
 import { entityStatLabel, type EntityStatKey } from '../../lib/entityStatLabel';
 
-/** Social stats in the artist page header; zero and missing counts are left
- * out. */
+/** The three key stats in the artist page header (followers, tracks, plays),
+ * so the chip row fits a phone; zero and missing counts are left out. */
 export function artistProfileHeaderStats({
   profile,
   followerCount,
   onFollowers,
-  onFollowing,
 }: {
   profile: PublicProfile;
   followerCount: number | null;
   onFollowers: () => void;
-  onFollowing: () => void;
 }): EntitySocialStat[] {
-  const { artist, collections } = profile;
+  const { artist } = profile;
   const stat = (
     key: EntityStatKey,
     value: number | null | undefined,
@@ -44,11 +34,7 @@ export function artistProfileHeaderStats({
       UsersIcon,
       onFollowers,
     ),
-    ...stat('following', artist.followingCount, UserPlusIcon, onFollowing),
     ...stat('tracks', profile.tracks.length, MusicIcon),
     ...stat('plays', profile.totals?.plays, CirclePlayIcon),
-    ...stat('likes', profile.totals?.likes, HeartIcon),
-    ...stat('downloads', profile.totals?.downloads, DownloadIcon),
-    ...stat('playlists', collections.length, ListMusicIcon),
   ];
 }

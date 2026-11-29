@@ -49,8 +49,12 @@ test('listener adds a track to a collaborative playlist and undoes it', async ({
   await page.goto('/u/northern-lights/c/northern-lights-open-crate');
   const add = page.getByRole('region', { name: 'Add to this playlist' });
   await add.getByRole('textbox', { name: 'Search the catalog' }).fill('night');
-  const result = add.getByRole('button', { name: /^Add / }).first();
-  await result.click();
+  await add
+    .getByRole('button', { name: /^Choose / })
+    .first()
+    .click();
+  await add.getByRole('textbox', { name: 'Note (optional)' }).fill('Late bus');
+  await add.getByRole('button', { name: 'Add to playlist' }).click();
   const toast = page.getByRole('region', { name: /Notifications/ });
   await expect(toast.getByText(/^Added /)).toBeVisible();
   await toast.getByRole('button', { name: 'Undo' }).click();

@@ -908,7 +908,6 @@
       "upload": "Upload",
       "confirm": "Confirm",
       "followArtist": "Follow {{name}}",
-      "unfollowArtist": "Unfollow {{name}}",
       "logInToFollow": "Log in to follow {{name}}",
       "favorited": "Favorited",
       "favoriteItem": "Favorite {{title}}",
@@ -8423,8 +8422,7 @@
     },
     "collectionView": {
       "linkedReleases": "Linked releases",
-      "backToListen": "Back to Listen",
-      "signInToSubscribeTo": "Sign in to subscribe to this playlist"
+      "backToListen": "Back to Listen"
     },
     "workersPanel": {
       "close": "Close",
@@ -10007,9 +10005,6 @@
     },
     "discussionTopicViewLabels": {
       "removeTheReplyByAuthor": "Remove the reply by {{author}}"
-    },
-    "collectionViewLabels": {
-      "rssFeedOfName": "RSS feed of {{name}}"
     },
     "rotationReleaseLibraryLabels": {
       "addTracktitleToTheRotation": "Add {{trackTitle}} to the rotation"
@@ -14876,13 +14871,11 @@
       "backToEvents": "Back to events",
       "bannerAlt": "Banner for {{title}}",
       "edit": "Edit event",
-      "venue": "Venue",
       "browse": "Browse events",
       "previousEvent": "Previous event: {{title}}",
       "nextEvent": "Next event: {{title}}",
       "noPreviousEvent": "No previous event",
       "noNextEvent": "No next event",
-      "position": "{{position}} of {{total}}",
       "sidePanel": "Event actions and comments"
     },
     "eventComments": {
@@ -15599,6 +15592,12 @@
     },
     "uxFollowupsListen": {
       "editLayout": "Edit layout"
+    },
+    "uxFollowupsPages": {
+      "trackCommentPlaceholder": "Say something about this track…",
+      "eventPosition": "Event {{position}} of {{total}}",
+      "chooseTrack": "Choose",
+      "chooseTrackAria": "Choose {{title}} by {{artistName}}"
     }
   },
   "studioEditor": {

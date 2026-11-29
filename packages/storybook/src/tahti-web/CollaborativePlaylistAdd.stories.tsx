@@ -16,7 +16,7 @@ const meta: Meta<typeof CollaborativePlaylistAdd> = {
     docs: {
       description: {
         component:
-          'The "Add to this playlist" panel on a collaborative public playlist: an optional note plus a catalog search. Tracks already in the playlist are filtered out of the results; signed-out visitors get a sign-in link instead.',
+          'The "Add to this playlist" panel on a collaborative public playlist: a catalog search first, then an optional note for the chosen track. Tracks already in the playlist are filtered out of the results; signed-out visitors get a sign-in link instead.',
       },
     },
   },
@@ -43,14 +43,20 @@ export const AddWithNote: Story = {
   decorators: [withMockAuth(MOCK_USERS.listener)],
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-    const note = canvas.getByLabelText('Note (optional)');
-    await userEvent.type(note, 'For the ferry ride');
+    await expect(canvas.queryByLabelText('Note (optional)')).toBeNull();
     await userEvent.type(canvas.getByLabelText('Search the catalog'), 'Mid');
     const results = within(
       await canvas.findByRole('list', { name: 'Catalog results' }),
     );
     await userEvent.click(
-      results.getByRole('button', { name: 'Add Midnight Ferry by Aino' }),
+      results.getByRole('button', { name: 'Choose Midnight Ferry by Aino' }),
+    );
+    await userEvent.type(
+      canvas.getByLabelText('Note (optional)'),
+      'For the ferry ride',
+    );
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Add to playlist' }),
     );
     await waitFor(() => expect(args.onAdded).toHaveBeenCalledOnce());
     const toast = await withinBody(canvasElement).findByText(
@@ -58,7 +64,7 @@ export const AddWithNote: Story = {
     );
     // Sonner fades toasts in, so visibility settles after mount.
     await waitFor(() => expect(toast).toBeVisible());
-    await expect(note).toHaveValue('');
+    await expect(canvas.queryByLabelText('Note (optional)')).toBeNull();
   },
 };
 

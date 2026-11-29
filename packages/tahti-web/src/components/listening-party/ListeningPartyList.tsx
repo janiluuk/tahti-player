@@ -5,8 +5,8 @@ import { useTranslation } from '@tahti-player/i18n';
 import { ButtonLink, MediaArtwork } from '@tahti-player/ui';
 
 import type { ListeningPartySummaryDto } from '../../api/listening-parties';
+import { formatScheduleWindow } from '../../lib/scheduleTime';
 import { Eyebrow } from '../tahti/Eyebrow';
-import { PARTY_START_FORMAT } from './format';
 import { ListeningPartyReminderButton } from './ListeningPartyReminderButton';
 
 export function ListeningPartyList({
@@ -51,10 +51,7 @@ export function ListeningPartyList({
                 </Link>
                 {live ? null : (
                   <time dateTime={party.startAt}>
-                    {new Date(party.startAt).toLocaleString(
-                      undefined,
-                      PARTY_START_FORMAT,
-                    )}
+                    {formatScheduleWindow(party.startAt)}
                   </time>
                 )}
               </p>

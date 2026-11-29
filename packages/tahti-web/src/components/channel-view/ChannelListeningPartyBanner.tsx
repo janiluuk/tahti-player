@@ -8,7 +8,7 @@ import {
   fetchChannelListeningParties,
   type ListeningPartySummaryDto,
 } from '../../api/listening-parties';
-import { PARTY_START_FORMAT } from '../listening-party/format';
+import { formatScheduleWindow } from '../../lib/scheduleTime';
 import { Eyebrow } from '../tahti/Eyebrow';
 
 /** The channel's live listening party, or its next upcoming one, linking to
@@ -61,10 +61,7 @@ export function ChannelListeningPartyBanner({ slug }: { slug: string }) {
             dateTime={party.startAt}
             className="text-foreground-secondary text-xs"
           >
-            {new Date(party.startAt).toLocaleString(
-              undefined,
-              PARTY_START_FORMAT,
-            )}
+            {formatScheduleWindow(party.startAt)}
           </time>
         )}
       </div>

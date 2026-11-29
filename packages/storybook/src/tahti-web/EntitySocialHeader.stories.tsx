@@ -3,6 +3,7 @@ import { EntitySocialHeader } from '@tahti-web/components/EntitySocialHeader';
 import {
   ArrowLeftIcon,
   CalendarIcon,
+  CirclePlayIcon,
   HeartIcon,
   ListMusicIcon,
   MusicIcon,
@@ -54,13 +55,9 @@ export const Artist: Story = {
       'https://picsum.photos/seed/tahti-artist-header/512',
     stats: ARTIST_STATS,
     actions: (
-      <Button
-        size="icon-sm"
-        variant="secondary"
-        className="bg-background border-border rounded-md border-(length:--border-width)"
-        aria-label="Favorite"
-      >
-        <HeartIcon size={16} aria-hidden />
+      <Button size="sm" aria-pressed={false} className="gap-1.5">
+        <UserPlusIcon size={14} aria-hidden />
+        Follow
       </Button>
     ),
     'data-testid': 'artist-social-header',
@@ -101,14 +98,19 @@ export const ArtistOnPhoneWithBack: Story = {
 };
 
 /** The artist page's phone header: the image sits beside the title, the
- * actions take their own row under it and the counts stay in one swipeable
- * row, so the header stays short enough for the first section to show. */
+ * actions take their own row under it and the three key counts (followers,
+ * tracks, plays) wrap inside the header instead of running off its edge. */
 export const ArtistCompactOnPhone: Story = {
   name: 'Artist compact on phone',
   parameters: { viewport: { defaultViewport: 'mobile1' } },
   args: {
     ...ArtistOnPhoneWithBack.args,
     compactOnPhone: true,
+    stats: [
+      ARTIST_STATS[0]!,
+      ARTIST_STATS[2]!,
+      { key: 'plays', label: 'Plays', value: 1_240_000, icon: CirclePlayIcon },
+    ],
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -119,17 +121,18 @@ export const ArtistCompactOnPhone: Story = {
     if (window.innerWidth >= 640) {
       return;
     }
-    await expect(header.getBoundingClientRect().height).toBeLessThan(320);
     await expect(actions.getBoundingClientRect().top).toBeGreaterThanOrEqual(
       title.getBoundingClientRect().bottom,
     );
     await expect(stats.getBoundingClientRect().top).toBeGreaterThanOrEqual(
       actions.getBoundingClientRect().bottom,
     );
-    const chipTops = [...stats.children].map(
-      (chip) => chip.getBoundingClientRect().top,
-    );
-    await expect(new Set(chipTops).size).toBe(1);
+    const headerRight = header.getBoundingClientRect().right;
+    for (const chip of stats.children) {
+      await expect(chip.getBoundingClientRect().right).toBeLessThanOrEqual(
+        headerRight,
+      );
+    }
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
       window.innerWidth,
     );

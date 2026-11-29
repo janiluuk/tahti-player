@@ -95,14 +95,14 @@ describe('sound likes', () => {
     });
     expect(
       await fetchSoundEngagement('like', 'night', 'kept-after-reload'),
-    ).toEqual({ active: true, count: 1 });
+    ).toEqual({ active: true, count: 4 });
     expect(
       await fetchSoundEngagement('repost', 'night', 'kept-after-reload'),
-    ).toEqual({ active: false, count: 0 });
+    ).toEqual({ active: false, count: 1 });
     forgetMockLike('kept-after-reload');
     expect(
       await fetchSoundEngagement('like', 'night', 'kept-after-reload'),
-    ).toEqual({ active: false, count: 0 });
+    ).toEqual({ active: false, count: 3 });
     vi.unstubAllEnvs();
   });
 });

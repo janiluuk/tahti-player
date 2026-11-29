@@ -908,7 +908,6 @@
       "upload": "Lähetä",
       "confirm": "Vahvista",
       "followArtist": "Seuraa: {{name}}",
-      "unfollowArtist": "Lopeta seuraaminen: {{name}}",
       "logInToFollow": "Kirjaudu sisään seurataksesi: {{name}}",
       "favorited": "Suosikeissa",
       "favoriteItem": "Lisää suosikkeihin: {{title}}",
@@ -8419,8 +8418,7 @@
     },
     "collectionView": {
       "linkedReleases": "Linkitetyt julkaisut",
-      "backToListen": "Takaisin Kuuntele-sivulle",
-      "signInToSubscribeTo": "Kirjaudu sisään tilataksesi tämän soittolistan"
+      "backToListen": "Takaisin Kuuntele-sivulle"
     },
     "workersPanel": {
       "close": "Sulje",
@@ -10003,9 +10001,6 @@
     },
     "discussionTopicViewLabels": {
       "removeTheReplyByAuthor": "Poista vastaus käyttäjältä: {{author}}"
-    },
-    "collectionViewLabels": {
-      "rssFeedOfName": "RSS-syöte: {{name}}"
     },
     "rotationReleaseLibraryLabels": {
       "addTracktitleToTheRotation": "Lisää kiertoon: {{trackTitle}}"
@@ -14872,13 +14867,11 @@
       "backToEvents": "Takaisin tapahtumiin",
       "bannerAlt": "Tapahtuman {{title}} banneri",
       "edit": "Muokkaa tapahtumaa",
-      "venue": "Tapahtumapaikka",
       "browse": "Selaa tapahtumia",
       "previousEvent": "Edellinen tapahtuma: {{title}}",
       "nextEvent": "Seuraava tapahtuma: {{title}}",
       "noPreviousEvent": "Ei edellistä tapahtumaa",
       "noNextEvent": "Ei seuraavaa tapahtumaa",
-      "position": "{{position}}/{{total}}",
       "sidePanel": "Tapahtuman toiminnot ja kommentit"
     },
     "eventComments": {
@@ -15599,6 +15592,12 @@
     },
     "uxFollowupsListen": {
       "editLayout": "Muokkaa asettelua"
+    },
+    "uxFollowupsPages": {
+      "trackCommentPlaceholder": "Kerro jotain tästä kappaleesta…",
+      "eventPosition": "Tapahtuma {{position}}/{{total}}",
+      "chooseTrack": "Valitse",
+      "chooseTrackAria": "Valitse {{title}} ({{artistName}})"
     }
   },
   "studioEditor": {

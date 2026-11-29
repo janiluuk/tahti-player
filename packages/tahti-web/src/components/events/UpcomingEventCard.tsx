@@ -1,35 +1,11 @@
 import { useNavigate } from '@tanstack/react-router';
 import { CalendarDaysIcon, MapPinIcon, UserIcon } from 'lucide-react';
 
-import { toBcp47 } from '@tahti-player/i18n';
 import { Card, MediaArtwork } from '@tahti-player/ui';
 
 import type { UpcomingEvent } from '../../api/upcoming-events';
-import { currentLocale } from '../../lib/locale';
+import { formatScheduleWindow } from '../../lib/scheduleTime';
 import { useRememberEventRow } from './EventBrowseRow';
-
-export function formatEventStart(
-  value: string,
-  timeZone?: string | null,
-): string {
-  const options: Intl.DateTimeFormatOptions = {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  };
-  const locale = toBcp47(currentLocale());
-  try {
-    return new Intl.DateTimeFormat(locale, {
-      ...options,
-      timeZone: timeZone ?? undefined,
-    }).format(new Date(value));
-  } catch {
-    return new Intl.DateTimeFormat(locale, options).format(new Date(value));
-  }
-}
 
 export function upcomingEventPlace(event: UpcomingEvent): string {
   const name = event.venue?.name ?? event.place;
@@ -77,7 +53,7 @@ export function UpcomingEventCard({ event }: { event: UpcomingEvent }) {
               className="truncate font-semibold"
               data-testid="event-card-start"
             >
-              {formatEventStart(event.startAt, event.timezone)}
+              {formatScheduleWindow(event.startAt, null, ' · ', event.timezone)}
             </time>
           </span>
           <span className="flex min-w-0 items-center gap-1">

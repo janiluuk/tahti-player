@@ -23,7 +23,7 @@ test('an event opened from a row steps to the next and previous event of that ro
 
   const nav = page.getByRole('navigation', { name: 'Browse events' });
   await expect(nav.getByTestId('event-browse-position')).toHaveText(
-    `1 of ${titles.length}`,
+    `Event 1 of ${titles.length}`,
   );
   await expect(
     nav.getByRole('button', { name: 'No previous event' }),
@@ -36,7 +36,7 @@ test('an event opened from a row steps to the next and previous event of that ro
     eventPage.getByRole('heading', { name: second, exact: true }).first(),
   ).toBeVisible();
   await expect(nav.getByTestId('event-browse-position')).toHaveText(
-    `2 of ${titles.length}`,
+    `Event 2 of ${titles.length}`,
   );
 
   await page.keyboard.press('ArrowLeft');

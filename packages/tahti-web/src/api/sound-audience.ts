@@ -29,6 +29,11 @@ export type SoundAudience = {
   };
 };
 
+/** How many other people the mock audience lists as having liked / reposted
+ * a sound; the mock like and repost counts start from these so the track
+ * page's hero and its audience tabs agree. */
+export const MOCK_AUDIENCE_TOTALS = { like: 3, repost: 1 } as const;
+
 const EMPTY: SoundAudience = {
   collections: { total: 0, items: [] },
   likes: { total: 0, items: [] },
@@ -77,14 +82,17 @@ function mockAudience(): SoundAudience {
       ],
     },
     likes: {
-      total: 3,
+      total: MOCK_AUDIENCE_TOTALS.like,
       items: [
         { ...moonlight, at: at(1) },
         { ...liina, at: at(3) },
         { ...northern, at: at(9) },
       ],
     },
-    reposts: { total: 1, items: [{ ...moonlight, at: at(2) }] },
+    reposts: {
+      total: MOCK_AUDIENCE_TOTALS.repost,
+      items: [{ ...moonlight, at: at(2) }],
+    },
     plays: {
       total: 3,
       items: [

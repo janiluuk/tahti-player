@@ -101,10 +101,12 @@ describe('UpcomingEventsCarousel', () => {
     expect(router.state.location.pathname).not.toBe('/events/e2');
   });
 
-  it('shows the start time on a 24-hour clock in the event time zone', async () => {
+  it('shows the start time in the event time zone on the language’s clock', async () => {
     await renderCarousel([events[1]!]);
 
-    expect(screen.getByTestId('event-card-start').textContent).toMatch(/22:30/);
+    expect(screen.getByTestId('event-card-start').textContent).toMatch(
+      /10:30\sPM/,
+    );
   });
 
   it('hides the browse controls for a single event', async () => {

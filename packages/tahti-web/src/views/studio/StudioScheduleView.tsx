@@ -15,11 +15,8 @@ import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { RestrictionNotice } from '../../components/RestrictionNotice';
 import { StudioGate } from '../../components/StudioGate';
 import { StudioPanel } from '../../components/StudioPanel';
-import {
-  endAtFor,
-  formatDate,
-  formatTimeRange,
-} from './schedule/schedule-helpers';
+import { formatScheduleWindow } from '../../lib/scheduleTime';
+import { endAtFor } from './schedule/schedule-helpers';
 import { ScheduleAnalytics } from './schedule/ScheduleAnalytics';
 import { ScheduledTimes } from './schedule/ScheduledTimes';
 import { ScheduleEditorDialog } from './schedule/ScheduleEditorDialog';
@@ -176,12 +173,13 @@ function ScheduleBroadcasts({
                       <p className="truncate text-sm font-semibold">
                         {show.title}
                         {show.episodeNumber != null
-                          ? ` · Episode ${show.episodeNumber}`
+                          ? t('studioStringsBatch37.episodeNumberSuffix', {
+                              number: show.episodeNumber,
+                            })
                           : ''}
                       </p>
                       <p className="text-foreground-secondary text-xs">
-                        {formatDate(show.startAt)} at{' '}
-                        {formatTimeRange(show.startAt, endAt)}
+                        {formatScheduleWindow(show.startAt, endAt)}
                         {show.venue ? ` · ${show.venue}` : ''}
                         {show.location ? `, ${show.location}` : ''}
                       </p>

@@ -20,10 +20,11 @@ import {
 
 import { PageEmpty } from '../../../components/PageStates';
 import {
-  formatDate,
-  formatTimeRange,
-  type ScheduleCard,
-} from './schedule-helpers';
+  formatScheduleDay,
+  formatScheduleTimeRange,
+  formatScheduleWindow,
+} from '../../../lib/scheduleTime';
+import { type ScheduleCard } from './schedule-helpers';
 
 function viewOptions(t: TFunction<'web'>) {
   return [
@@ -161,11 +162,11 @@ export function ScheduledTimes({
                   <div className="text-foreground-secondary mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
                     <span className="inline-flex items-center gap-1">
                       <CalendarDaysIcon size={13} aria-hidden />
-                      {formatDate(item.startAt)}
+                      {formatScheduleDay(item.startAt)}
                     </span>
                     <span className="text-foreground inline-flex items-center gap-1 font-medium">
                       <Clock3Icon size={13} aria-hidden />
-                      {formatTimeRange(item.startAt, item.endAt)}
+                      {formatScheduleTimeRange(item.startAt, item.endAt)}
                     </span>
                   </div>
                   {item.location ? (
@@ -221,8 +222,10 @@ export function ScheduledTimes({
                   <span className="text-foreground-secondary block text-xs uppercase">
                     {t('scheduledTimes.when')}
                   </span>
-                  {formatDate(selectedShow.startAt)} at{' '}
-                  {formatTimeRange(selectedShow.startAt, selectedShow.endAt)}
+                  {formatScheduleWindow(
+                    selectedShow.startAt,
+                    selectedShow.endAt,
+                  )}
                 </div>
                 {selectedShow.location ? (
                   <div>

@@ -1,9 +1,9 @@
 import { MessageSquarePlus } from 'lucide-react';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button, Textarea } from '@tahti-player/ui';
+import { Button } from '@tahti-player/ui';
 
 import { deleteComment } from '../api/comments';
 import { fetchEventComments, postEventComment } from '../api/event-comments';
@@ -11,11 +11,10 @@ import type { TrackComment } from '../api/types';
 import { toastWithUndo } from '../lib/undoToast';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
+import { CommentComposer } from './CommentComposer';
 import { CommentItem } from './CommentItem';
 import { ConfirmDialog } from './ConfirmDialog';
 import { PageEmpty } from './PageStates';
-
-const MAX_COMMENT_LENGTH = 2000;
 
 export function EventComments({
   eventId,
@@ -55,8 +54,7 @@ export function EventComments({
   const pendingComment =
     comments.find((comment) => comment.id === pendingDeleteId) ?? null;
 
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
+  const submit = async () => {
     const trimmed = body.trim();
     if (!trimmed) {
       return;
@@ -159,30 +157,16 @@ export function EventComments({
           </p>
         ) : null
       ) : user ? (
-        <form
-          className="flex w-full min-w-0 flex-col gap-2"
-          onSubmit={(event) => void submit(event)}
+        <CommentComposer
+          ref={composerRef}
+          value={body}
+          onChange={setBody}
+          onSubmit={() => void submit()}
+          posting={posting}
+          ariaLabel={t('eventComments.writeAria')}
+          placeholder={t('eventComments.placeholder')}
           data-testid="event-comments-composer"
-        >
-          <Textarea
-            ref={composerRef}
-            submitOnModEnter
-            aria-label={t('eventComments.writeAria')}
-            placeholder={t('eventComments.placeholder')}
-            value={body}
-            maxLength={MAX_COMMENT_LENGTH}
-            onChange={(event) => setBody(event.target.value)}
-            className="w-full min-w-0"
-          />
-          <Button
-            type="submit"
-            size="sm"
-            className="w-full sm:w-auto sm:self-end"
-            disabled={posting || !body.trim()}
-          >
-            {posting ? t('eventComments.posting') : t('eventComments.post')}
-          </Button>
-        </form>
+        />
       ) : comments.length > 0 ? (
         <Button
           variant="secondary"

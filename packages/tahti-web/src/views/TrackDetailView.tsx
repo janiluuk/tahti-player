@@ -17,6 +17,7 @@ import { DownloadGateDialog } from './track-detail/DownloadGateDialog';
 import { TrackBody } from './track-detail/TrackBody';
 import { TrackHero } from './track-detail/TrackHero';
 import { useTrackDetail } from './track-detail/useTrackDetail';
+import { useTrackEngagement } from './track-detail/useTrackEngagement';
 
 export function TrackDetailView({
   id,
@@ -28,6 +29,12 @@ export function TrackDetailView({
   const { t: translate } = useTranslation('web');
   const track = useTrackDetail(id, shareKey);
   const { playable, loading, loadError, retryLoad } = track;
+  const engagement = useTrackEngagement({
+    soundId: id,
+    channelSlug: track.detail?.channelSlug,
+    userId: track.user?.id,
+    fallbackLikeCount: track.detail?.likeCount,
+  });
 
   if (!playable) {
     if (loading) {
@@ -98,9 +105,9 @@ export function TrackDetailView({
           />
         </div>
       ) : null}
-      <TrackHero page={page} />
+      <TrackHero page={page} engagement={engagement} />
 
-      <TrackBody page={page} />
+      <TrackBody page={page} engagement={engagement} />
 
       <AddToPlaylistPanel
         isOpen={playlistOpen}

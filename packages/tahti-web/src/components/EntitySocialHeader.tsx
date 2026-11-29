@@ -554,8 +554,6 @@ export function EntitySocialHeader({
           className={cn(
             'flex flex-wrap gap-2 sm:gap-3',
             statsDimmed && 'opacity-40',
-            compactOnPhone &&
-              'max-sm:-mx-4 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-1 max-sm:[&>*]:shrink-0',
           )}
         >
           {activeStats.map((stat) => {

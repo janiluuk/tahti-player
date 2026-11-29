@@ -46,21 +46,6 @@ export function fromLocalParts(date: string, time: string): string | null {
   return Number.isNaN(value.getTime()) ? null : value.toISOString();
 }
 
-export function formatDate(iso: string): string {
-  return new Intl.DateTimeFormat(undefined, {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-  }).format(new Date(iso));
-}
-
-export function formatTime(iso: string): string {
-  return new Intl.DateTimeFormat(undefined, {
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(new Date(iso));
-}
-
 export function endAtFor(
   startAt: string,
   durationHours: number | null | undefined,
@@ -85,13 +70,6 @@ export function isUpcomingOrLiveScheduleCard(
     return false;
   }
   return endMs > nowMs;
-}
-
-export function formatTimeRange(
-  startAt: string,
-  endAt?: string | null,
-): string {
-  return `${formatTime(startAt)}${endAt ? `–${formatTime(endAt)}` : ''}`;
 }
 
 export function nextFriday(): Date {

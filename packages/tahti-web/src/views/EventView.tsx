@@ -1,17 +1,20 @@
 import { Link } from '@tanstack/react-router';
 import {
+  CalendarDaysIcon,
   CalendarPlusIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   MapPinIcon,
   PencilIcon,
   RssIcon,
+  TicketIcon,
 } from 'lucide-react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
   backButtonCornerClassName,
   BackButtonLink,
+  Badge,
   Button,
   ButtonLink,
   CopyButton,
@@ -29,8 +32,10 @@ import {
 } from '../api/event-calendar';
 import { EventComments } from '../components/EventComments';
 import { EventBannerBackdrop } from '../components/events/EventBannerBackdrop';
-import { EventCard } from '../components/events/EventCard';
+import { eventLocalTime } from '../components/events/EventCard';
 import { EventGallery } from '../components/events/EventGallery';
+import { EventParticipantChips } from '../components/events/EventParticipantChips';
+import { EventStatusBadge } from '../components/events/EventStatusBadge';
 import { useEventBrowse } from '../components/events/useEventBrowse';
 import {
   PageEmpty,
@@ -38,6 +43,7 @@ import {
   PageLoading,
 } from '../components/PageStates';
 import { cn } from '../lib/cn';
+import { formatScheduleWindow } from '../lib/scheduleTime';
 import { apiResult, useSnapshotFetch } from '../lib/useSnapshotFetch';
 import { useAuthStore } from '../stores/authStore';
 import {
@@ -80,9 +86,9 @@ function EventBrowseNav({
       </Tooltip>
       <span
         data-testid="event-browse-position"
-        className="text-foreground-secondary min-w-12 text-center text-xs tabular-nums"
+        className="text-foreground-secondary min-w-12 text-center text-xs whitespace-nowrap tabular-nums"
       >
-        {t('eventPage.position', {
+        {t('uxFollowupsPages.eventPosition', {
           position: neighbours.position,
           total: neighbours.total,
         })}
@@ -100,6 +106,85 @@ function EventBrowseNav({
         </Button>
       </Tooltip>
     </nav>
+  );
+}
+
+/** When, where and with whom, right under the title: the header already
+ * names the event and its host, so this repeats neither. */
+function EventFacts({ event }: { event: CalendarEvent }) {
+  const { t } = useTranslation('web');
+  const cancelled = event.status === 'CANCELLED';
+  const localTime = eventLocalTime(event.startAt, event.timezone);
+  const place = event.venue?.name ?? event.place;
+  const city = event.venue?.city || event.location;
+  const participants = event.participants.filter(
+    (participant) => participant.status === 'ACCEPTED',
+  );
+  const ticketUrl = event.ticketUrl ?? event.eventUrl;
+  return (
+    <section
+      data-testid="event-facts"
+      className="text-foreground-secondary flex flex-col gap-1.5 text-sm"
+    >
+      {cancelled || event.visibility === 'FANS' ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <EventStatusBadge status={event.status} />
+          {event.visibility === 'FANS' ? (
+            <Badge variant="pill" color="purple">
+              {t('events.fansOnly')}
+            </Badge>
+          ) : null}
+        </div>
+      ) : null}
+      <p className="flex flex-wrap items-center gap-1.5">
+        <CalendarDaysIcon size={15} aria-hidden className="shrink-0" />
+        <time
+          dateTime={event.startAt}
+          className={cn('text-foreground', cancelled && 'line-through')}
+        >
+          {formatScheduleWindow(event.startAt, event.endAt)}
+        </time>
+        {localTime && event.timezone ? (
+          <span data-testid="event-local-time">
+            ·{' '}
+            {t('events.localTime', {
+              time: localTime,
+              zone: event.timezone.replace(/_/g, ' '),
+            })}
+          </span>
+        ) : null}
+      </p>
+      {place || city ? (
+        <p data-testid="event-place" className="flex items-center gap-1.5">
+          <MapPinIcon size={15} aria-hidden className="shrink-0" />
+          <span className="min-w-0">
+            {event.venue ? (
+              <Link
+                to="/v/$slug"
+                params={{ slug: event.venue.slug }}
+                className="text-foreground font-semibold hover:underline"
+              >
+                {event.venue.name}
+              </Link>
+            ) : (
+              place
+            )}
+            {place && city ? ', ' : null}
+            {city}
+          </span>
+        </p>
+      ) : null}
+      <EventParticipantChips participants={participants} showStatus={false} />
+      {ticketUrl && !cancelled ? (
+        <ExternalLink
+          href={ticketUrl}
+          className="text-primary-strong inline-flex w-fit items-center gap-1.5"
+        >
+          <TicketIcon size={15} aria-hidden />
+          {event.ticketUrl ? t('events.tickets') : t('events.eventLink')}
+        </ExternalLink>
+      ) : null}
+    </section>
   );
 }
 
@@ -186,6 +271,7 @@ export function EventView({ eventId }: { eventId: string }) {
               onRetry={retry}
             />
           ) : null}
+          <EventFacts event={event} />
           <section
             data-testid="event-hero"
             className="relative isolate overflow-hidden rounded-xl p-3 sm:p-5"
@@ -213,43 +299,6 @@ export function EventView({ eventId }: { eventId: string }) {
                 {t('eventPage.edit')}
               </ButtonLink>
             </div>
-          ) : null}
-          <EventCard
-            event={event}
-            host={{
-              displayName: event.artistDisplayName,
-              channelSlug: event.channelSlug,
-            }}
-            showDescription={false}
-          />
-          {event.venue ? (
-            <section
-              data-testid="event-venue"
-              className="border-border bg-background flex items-start gap-3 rounded-lg border p-3 text-sm"
-            >
-              <MapPinIcon
-                size={18}
-                aria-hidden
-                className="text-foreground-secondary mt-0.5 shrink-0"
-              />
-              <div className="flex min-w-0 flex-col gap-0.5">
-                <h2 className="text-foreground-secondary text-xs font-medium">
-                  {t('eventPage.venue')}
-                </h2>
-                <Link
-                  to="/v/$slug"
-                  params={{ slug: event.venue.slug }}
-                  className="font-semibold hover:underline"
-                >
-                  {event.venue.name}
-                </Link>
-                {event.venue.city ? (
-                  <p className="text-foreground-secondary text-xs">
-                    {event.venue.city}
-                  </p>
-                ) : null}
-              </div>
-            </section>
           ) : null}
           {event.description ? (
             <p className="text-sm whitespace-pre-wrap">{event.description}</p>

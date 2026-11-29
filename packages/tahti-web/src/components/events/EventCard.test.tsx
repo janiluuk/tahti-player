@@ -2,6 +2,7 @@ import { cleanup, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { normalizeEvent } from '../../api/events';
+import { formatScheduleClock } from '../../lib/scheduleTime';
 import { renderWithRouter } from '../../test/renderWithRouter';
 import { EventCard } from './EventCard';
 
@@ -36,11 +37,7 @@ describe('EventCard', () => {
     );
     expect(await screen.findByText('Fans only')).toBeTruthy();
     expect(screen.getByText('Kaiku, Helsinki')).toBeTruthy();
-    const local = new Intl.DateTimeFormat(undefined, {
-      hour: '2-digit',
-      minute: '2-digit',
-      timeZone: zone,
-    }).format(new Date(base.startAt));
+    const local = formatScheduleClock(base.startAt, zone);
     expect(screen.getByTestId('event-local-time').textContent).toContain(
       `${local} in ${zone.replace(/_/g, ' ')}`,
     );

@@ -8,6 +8,7 @@ import { useTrackTableContext } from '../TrackTableContext';
 import { narrowOnlyClass } from '../utils/columns';
 
 type TitleCellMeta = {
+  displayArtist?: boolean;
   isCurrentTrack?: (track: Track) => boolean;
   getTrackAnnotation?: (track: Track) => ReactNode;
 };
@@ -23,7 +24,8 @@ export const TitleCell = <T extends Track>({
   const isCurrent = meta?.isCurrentTrack?.(track) ?? false;
   const annotation = meta?.getTrackAnnotation?.(track);
   const title = getValue();
-  const artistName = track.artists[0]?.name;
+  const artistName =
+    meta?.displayArtist === false ? undefined : track.artists[0]?.name;
 
   return (
     <td className="truncate px-2">
@@ -44,15 +46,17 @@ export const TitleCell = <T extends Track>({
       >
         {title}
       </button>
-      <div
-        className={cn(
-          'text-foreground-secondary truncate text-xs',
-          narrowOnlyClass,
-        )}
-        title={artistName}
-      >
-        {artistName}
-      </div>
+      {artistName ? (
+        <div
+          className={cn(
+            'text-foreground-secondary truncate text-xs',
+            narrowOnlyClass,
+          )}
+          title={artistName}
+        >
+          {artistName}
+        </div>
+      ) : null}
       {annotation ? (
         <div
           className="text-foreground-secondary truncate text-xs"

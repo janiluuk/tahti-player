@@ -78,6 +78,7 @@ export function PlayableAmbientTrackList({
   heading,
   surfaceClassName,
   flushOnPhone,
+  hideArtist = false,
   className,
 }: {
   items: TahtiPlayable[];
@@ -117,6 +118,8 @@ export function PlayableAmbientTrackList({
   heading?: ReactNode;
   surfaceClassName?: AmbientTrackListProps['surfaceClassName'];
   flushOnPhone?: AmbientTrackListProps['flushOnPhone'];
+  /** Every row is by the same artist, e.g. on that artist's own page. */
+  hideArtist?: boolean;
   className?: string;
 }) {
   const play = usePlayerStore((s) => s.play);
@@ -216,7 +219,7 @@ export function PlayableAmbientTrackList({
               {annotation}
             </div>
           ) : undefined,
-          artist: item.artist,
+          artist: hideArtist ? '' : item.artist,
           coverUrl: item.coverUrl,
           durationLabel:
             item.durationSec != null
@@ -366,6 +369,7 @@ export function PlayableAmbientTrackList({
       play,
       enqueue,
       setStatus,
+      hideArtist,
       t,
     ],
   );
@@ -404,6 +408,7 @@ export function PlayableAmbientTrackList({
           onRemove={onRemove}
           selectable={selectable}
           onBulkRemove={onBulkRemove}
+          hideArtist={hideArtist}
         />
       </Suspense>
     ),
@@ -419,6 +424,7 @@ export function PlayableAmbientTrackList({
       onRemove,
       selectable,
       onBulkRemove,
+      hideArtist,
     ],
   );
 

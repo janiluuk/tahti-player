@@ -239,7 +239,7 @@ export function AmbientTrackList({
               key={item.id}
               src={item.coverUrl ?? undefined}
               title={item.titleNode ?? item.title}
-              subtitle={item.artist}
+              subtitle={item.artist || undefined}
               surface="neutral"
               onPlay={item.onPlay}
               onQueue={item.onQueue}

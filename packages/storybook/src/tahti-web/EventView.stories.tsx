@@ -14,7 +14,7 @@ const meta: Meta<typeof EventView> = {
     docs: {
       description: {
         component:
-          'Public event page (`/events/:eventId`, `GET /api/v1/events/:id`): the card, full description, Add to Google Calendar, the artist .ics feed and a share link. Drafts are not found.',
+          'Public event page (`/events/:eventId`, `GET /api/v1/events/:id`): date, place and lineup under the title, banner, full description, Add to Google Calendar, the artist .ics feed and a share link. Drafts are not found.',
       },
     },
   },
@@ -76,7 +76,7 @@ export const BrowseRow: Story = {
         name: 'Previous event: Warm-up session',
       }),
     ).toBeEnabled();
-    await expect(within(nav).getByText('2 of 3')).toBeVisible();
+    await expect(within(nav).getByText('Event 2 of 3')).toBeVisible();
     await userEvent.click(
       within(nav).getByRole('button', { name: 'Next event: Closing night' }),
     );
