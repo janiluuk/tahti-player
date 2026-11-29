@@ -18,7 +18,7 @@ const meta: Meta<typeof StudioMasteringView> = {
     docs: {
       description: {
         component:
-          'Reference mastering for one sound (`/studio/mastering/$id`): pick a commercially mastered reference file and match the track to it in a web worker (loudness, tone, levels, limiting), then play or download the WAV. Links back to Sounds, the metadata form and the audio editor.',
+          'Reference mastering for one sound (`/studio/mastering/$id`): pick a commercially mastered reference file and match the track to it in a web worker (loudness, tone, levels, limiting), then play or download the WAV. Links back to Tracks, the metadata form and the audio editor.',
       },
     },
   },
@@ -56,7 +56,7 @@ export const NoReferenceYet: Story = {
     await expect(
       canvas.getByRole('button', { name: 'Match to reference' }),
     ).toBeDisabled();
-    await expect(canvas.getByRole('link', { name: /Sounds/ })).toHaveAttribute(
+    await expect(canvas.getByRole('link', { name: /Tracks/ })).toHaveAttribute(
       'href',
       '/studio/sounds',
     );

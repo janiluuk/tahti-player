@@ -552,7 +552,7 @@ export function EntitySocialHeader({
         <div
           data-testid="entity-social-stats"
           className={cn(
-            'flex flex-wrap gap-2 sm:gap-3',
+            'flex flex-wrap gap-1.5 sm:gap-3',
             statsDimmed && 'opacity-40',
           )}
         >
@@ -563,6 +563,7 @@ export function EntitySocialHeader({
                 icon={<stat.icon size={14} aria-hidden />}
                 label={stat.label}
                 value={formatCompactStat(stat.value)}
+                className="max-sm:gap-1 max-sm:[&>span:first-child]:hidden"
               />
             );
             return stat.onClick ? (

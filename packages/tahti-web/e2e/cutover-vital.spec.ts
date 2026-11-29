@@ -648,7 +648,10 @@ test('admin user profile includes identity details and an expandable avatar', as
     0,
   );
   await page.getByRole('button', { name: 'Edit account details' }).click();
-  await page.getByRole('button', { name: 'Role', exact: true }).click();
+  await page
+    .getByRole('tabpanel')
+    .getByRole('button', { name: 'Role', exact: true })
+    .click();
   await page.getByRole('option', { name: 'Board' }).click();
   await page.getByRole('button', { name: 'Save account' }).click();
   await expect(page.getByText('User details saved.')).toBeVisible();
