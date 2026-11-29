@@ -5,7 +5,6 @@ import {
   buildWaveformData,
   nearestListedCrossing,
   nearestZeroCrossing,
-  peakInRange,
   SUMMARY_BLOCK_SIZES,
   waveformFromServerPyramid,
 } from './peaks';
@@ -30,7 +29,7 @@ function bruteForce(samples: Float32Array, start: number, end: number) {
   return { min, max };
 }
 
-describe('buildWaveformData / peakInRange', () => {
+describe('buildWaveformData', () => {
   const samples = seeded(300_000);
   const data = buildWaveformData([samples], 48000, true);
   const channel = data.channels[0]!;
@@ -46,44 +45,30 @@ describe('buildWaveformData / peakInRange', () => {
     }
   });
 
-  it('matches a brute-force min/max for block-aligned ranges at every level', () => {
-    for (const [start, end] of [
-      [0, 256],
-      [4096, 4096 * 3],
-      [65536, 65536 * 2],
-      [0, samples.length],
-    ] as const) {
-      const peak = peakInRange(channel, start, end)!;
-      expect(peak.min).toBeCloseTo(bruteForce(samples, start, end).min, 6);
-      expect(peak.max).toBeCloseTo(bruteForce(samples, start, end).max, 6);
+  it('matches a brute-force min/max for blocks at every level', () => {
+    for (const level of channel.levels) {
+      for (const block of [0, 1, level.min.length - 1]) {
+        const start = block * level.blockSize;
+        const end = Math.min(samples.length, start + level.blockSize);
+        const expected = bruteForce(samples, start, end);
+        expect(level.min[block]).toBeCloseTo(expected.min, 6);
+        expect(level.max[block]).toBeCloseTo(expected.max, 6);
+      }
     }
   });
 
-  it('reads raw samples for ranges narrower than the first summary', () => {
-    const peak = peakInRange(channel, 1000, 1010)!;
-    expect(peak.min).toBe(bruteForce(samples, 1000, 1010).min);
-    expect(peak.max).toBe(bruteForce(samples, 1000, 1010).max);
-    const single = peakInRange(channel, 1234, 1235)!;
-    expect(single.min).toBe(samples[1234]);
-    expect(single.max).toBe(samples[1234]);
+  it('keeps the raw samples only when asked', () => {
+    expect(channel.raw).toBe(samples);
+    expect(
+      buildWaveformData([samples], 48000, false).channels[0]!.raw,
+    ).toBeNull();
   });
 
-  it('computes RMS', () => {
+  it('computes the mean square for RMS', () => {
     const square = new Float32Array(1024).map((_, i) => (i % 2 ? 0.5 : -0.5));
-    const peak = peakInRange(
-      buildWaveformData([square], 48000, true).channels[0]!,
-      0,
-      1024,
-    )!;
-    expect(peak.rms).toBeCloseTo(0.5, 6);
-  });
-
-  it('falls back to the finest summary when raw samples were dropped', () => {
-    const summaryOnly = buildWaveformData([samples], 48000, false).channels[0]!;
-    const peak = peakInRange(summaryOnly, 1000, 1010)!;
-    const block = bruteForce(samples, 768, 1024);
-    expect(peak.min).toBeCloseTo(block.min, 6);
-    expect(peak.max).toBeCloseTo(block.max, 6);
+    const levels = buildWaveformData([square], 48000, true).channels[0]!.levels;
+    expect(levels[0]!.meanSq![0]).toBeCloseTo(0.25, 6);
+    expect(levels[1]!.meanSq![0]).toBeCloseTo(0.25, 6);
   });
 
   it('keeps each channel separate', () => {
@@ -91,8 +76,8 @@ describe('buildWaveformData / peakInRange', () => {
     const right = new Float32Array(512).fill(-0.75);
     const stereo = buildWaveformData([left, right], 44100, true);
     expect(stereo.channels).toHaveLength(2);
-    expect(peakInRange(stereo.channels[1]!, 0, 512)!.min).toBe(-0.75);
-    expect(peakInRange(stereo.channels[0]!, 0, 512)!.max).toBe(0.25);
+    expect(stereo.channels[1]!.levels[0]!.min[0]).toBe(-0.75);
+    expect(stereo.channels[0]!.levels[0]!.max[0]).toBe(0.25);
   });
 });
 
