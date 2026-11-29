@@ -1,6 +1,7 @@
 // Captures the README screenshots from the e2e-mock build, in dark and light.
 //   pnpm build:e2e-mock && npx vite preview --mode e2e-mock --port 5310 --strictPort
 //   README_SHOTS_BASE_URL=http://localhost:5310 node scripts/capture-readme-shots.mjs
+// README_SHOTS_ONLY=events,groups captures just those shots.
 import { mkdirSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
@@ -30,6 +31,9 @@ const shots = [
     as: 'artist',
   },
   { name: 'governance', path: '/governance', as: 'listener' },
+  { name: 'events', path: '/discover?tab=events', as: 'listener' },
+  { name: 'parties', path: '/discover?tab=parties', as: 'listener' },
+  { name: 'groups', path: '/discover?tab=groups', as: 'listener' },
   { name: 'phone-listen', path: '/', as: 'listener', viewport: PHONE },
   {
     name: 'phone-channel',
@@ -68,8 +72,13 @@ const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined,
 });
 
+const only = process.env.README_SHOTS_ONLY?.split(',');
+
 for (const scheme of ['dark', 'light']) {
   for (const shot of shots) {
+    if (only && !only.includes(shot.name)) {
+      continue;
+    }
     const context = await browser.newContext({
       viewport: shot.viewport ?? DESKTOP,
       deviceScaleFactor: shot.viewport ? 2 : 1,
