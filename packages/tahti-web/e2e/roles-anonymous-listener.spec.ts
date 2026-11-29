@@ -13,6 +13,7 @@ test('anonymous: Library keeps account tabs visible but disabled', async ({
   const errors = collectPageErrors(page);
   await page.goto('/library');
   await expect(page.getByRole('tab', { name: 'Favorites' })).toBeEnabled();
+  await expect(page.getByRole('tab', { name: 'Following' })).toBeEnabled();
   await expect(
     page.getByRole('tab', { name: 'History, needs an account' }),
   ).toBeDisabled();

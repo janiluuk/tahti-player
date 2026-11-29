@@ -1116,8 +1116,6 @@
       "addOnsOnYourListenAnd": "Add-ons on your Listen and Discover pages need an account.",
       "setUpAChannelFirst": "Set up a channel first",
       "goLiveOrFinishChannelSetup": "Go live or finish channel setup to install add-ons on your public page.",
-      "noFavoriteChannels": "No favorite channels",
-      "heartOneFromDiscoverArtistsOr": "Heart one from Discover → Artists or a channel page.",
       "heartATrackOnItsPage": "Heart a track on its page or in any track list.",
       "noConversationsYet": "No conversations yet",
       "searchForSomeoneAboveOrFind": "Search for someone above, or find artists on Discover.",
@@ -1503,7 +1501,6 @@
     },
     "listen": {
       "sections": "Listen sections",
-      "history": "History",
       "recentlyPlayed": "Recently played",
       "newReleases": "New releases",
       "trending": "Trending",
@@ -7820,9 +7817,7 @@
       "searchByNameOrUsername": "Search by name or username"
     },
     "favoritesView": {
-      "browseArtists": "Browse artists",
       "findMusic": "Find music",
-      "channels": "Channels",
       "favorites": "Favorites",
       "likedTracks": "Liked tracks"
     },

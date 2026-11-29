@@ -28,6 +28,10 @@ export const SignedOut: Story = {
     await expect(
       canvas.getByRole('tab', { name: 'History, needs an account' }),
     ).toBeDisabled();
+    await expect(canvas.getByRole('tab', { name: 'Following' })).toBeEnabled();
+    await expect(
+      canvas.queryByRole('heading', { name: 'Channels' }),
+    ).toBeNull();
     await expect(
       canvas.getByText('Sign in to see the tracks you like'),
     ).toBeVisible();

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  activeListenTab,
   activeMobileItem,
   activeSidebarItem,
   isMobileMoreRoute,
@@ -50,8 +49,6 @@ const SIDEBAR_IDS = [
 describe('navigation active states', () => {
   const sidebarCases: [string, ReturnType<typeof activeSidebarItem>][] = [
     ['/', 'listen'],
-    ['/listen/history', 'listen'],
-    ['/history', 'listen'],
     ['/channel/northern-lights', 'listen'],
     ['/t/arch-1', 'listen'],
     ['/r/demo-release', 'listen'],
@@ -118,14 +115,6 @@ describe('navigation active states', () => {
     expect(activeSidebarItem('/library/favorites')).toBe('library');
   });
 
-  it('selects the matching Listen section tab', () => {
-    expect(activeListenTab('/')).toBe('listen');
-    expect(activeListenTab('/favorites')).toBeNull();
-    expect(activeListenTab('/listen/favorites')).toBeNull();
-    expect(activeListenTab('/listen/history')).toBe('history');
-    expect(activeListenTab('/radio')).toBeNull();
-  });
-
   it('lights Library on the phone for Favorites', () => {
     expect(activeMobileItem('/')).toBe('listen');
     expect(activeMobileItem('/u/demo-artist')).toBe('listen');
@@ -145,9 +134,10 @@ describe('navigation active states', () => {
     expect(isMobileMoreRoute('/search', { studioIsPrimary: true })).toBe(false);
   });
 
-  it('lights the redirect targets of the old Listen feed and favorites links', () => {
+  it('lights the redirect targets of the old Listen feed, favorites and history links', () => {
     expect(activeSidebarItem('/discover?tab=feed')).toBe('discover');
     expect(activeSidebarItem('/library/favorites')).toBe('library');
+    expect(activeSidebarItem('/library/history')).toBe('library');
     expect(activeMobileItem('/discover?tab=feed')).toBe('discover');
   });
 

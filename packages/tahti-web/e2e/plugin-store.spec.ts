@@ -323,7 +323,7 @@ test('Listen add-widget picker installs, configures, and uninstalls every Listen
     ).toBeVisible();
   }
   await expect(
-    section.getByRole('heading', { name: 'Channels' }),
+    section.getByRole('heading', { name: 'Liked tracks', exact: true }),
   ).toBeVisible();
 
   await openListenAddonStore(page);

@@ -69,9 +69,11 @@ export const LIBRARY_SECTION_TABS = [
 
 export type LibrarySectionId = (typeof LIBRARY_SECTION_TABS)[number]['id'];
 
-/** A visitor can open Favorites. The rest need an account. */
+/** A visitor can open Favorites, and Following for channels they favorited
+ * on this device. The rest need an account. */
 const PUBLIC_LIBRARY_TABS: ReadonlySet<LibrarySectionId> = new Set([
   'favorites',
+  'following',
 ]);
 
 function useLibraryTabs() {

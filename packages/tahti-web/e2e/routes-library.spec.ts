@@ -70,7 +70,12 @@ const libraryRoutes: RouteVisit[] = [
     heading: /^Favorites$/,
     url: /\/library\/favorites$/,
   },
-  { path: '/listen/history', heading: /^History$/ },
+  {
+    path: '/listen/history',
+    heading: /^History$/,
+    url: /\/library\/history$/,
+  },
+  { path: '/history', heading: /^History$/, url: /\/library\/history$/ },
 ];
 
 test('library tabs and their aliases (including old /listen links) render for a signed-in artist', async ({

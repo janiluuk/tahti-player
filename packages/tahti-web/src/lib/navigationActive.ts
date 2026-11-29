@@ -16,8 +16,6 @@ export type SidebarItemId =
 export type MobileItemId =
   'listen' | 'radio' | 'discover' | 'library' | 'studio';
 
-export type ListenTabId = 'listen' | 'history';
-
 function locationPathname(location: string | undefined): string {
   return location?.split('?')[0] ?? '';
 }
@@ -111,19 +109,6 @@ export function isMobileMoreRoute(
   );
 }
 
-export function activeListenTab(
-  location: string | undefined,
-): ListenTabId | null {
-  const path = locationPathname(location);
-  if (path === '/listen/history' || path === '/history') {
-    return 'history';
-  }
-  if (path === '/' || path === '/listen') {
-    return 'listen';
-  }
-  return null;
-}
-
 function isFavoritesRoute(path: string): boolean {
   return (
     path === '/listen/favorites' ||
@@ -150,8 +135,6 @@ function isListenSidebarRoute(path: string): boolean {
   return (
     path === '/' ||
     path === '/listen' ||
-    path === '/listen/history' ||
-    path === '/history' ||
     path.startsWith('/channel/') ||
     path.startsWith('/t/') ||
     path.startsWith('/r/') ||

@@ -885,7 +885,7 @@ export const MAP_CASE_GROUPS: MapCaseGroup[] = [
             to: '/studio/sounds/$id/editor',
           },
           { label: 'Open Favorites', to: '/library/favorites' },
-          { label: 'Open History', to: '/listen/history' },
+          { label: 'Open History', to: '/library/history' },
         ],
         old: {
           image: '/map/auth/listener-dashboard.png',
@@ -1092,13 +1092,13 @@ export const MAP_CASE_GROUPS: MapCaseGroup[] = [
         title: 'Listening history',
         viewName: 'History',
         caption:
-          'Listening stats plus day-by-day play history. Listen tab, not Library.',
+          'Listening stats plus day-by-day play history. Library tab; old /listen/history links redirect here.',
         actions: [
           'Replay a recently played track',
           'Review listening stats',
           'Clear history',
         ],
-        goesTo: [{ label: 'Open Listen directory', to: '/' }],
+        goesTo: [{ label: 'Open Library', to: '/library/favorites' }],
         old: {
           image: '/map/listen/history.png',
           route: '/history',
@@ -1106,8 +1106,8 @@ export const MAP_CASE_GROUPS: MapCaseGroup[] = [
         },
         new: {
           image: '/map/nuclear/history.png',
-          route: '/listen/history',
-          caption: 'Nuclear History (Listen tab)',
+          route: '/library/history',
+          caption: 'Nuclear History (Library tab)',
         },
       },
     ],

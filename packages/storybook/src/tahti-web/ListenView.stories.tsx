@@ -5,7 +5,7 @@ import { ListenView } from '@tahti-web/views/ListenView';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { MOCK_USERS, withMockAuth, withTahtiRouter } from './_lib/decorators';
-import { keyboardMoveDown, selectTab } from './_lib/play';
+import { keyboardMoveDown } from './_lib/play';
 
 const meta: Meta<typeof ListenView> = {
   title: 'Tahti/Listen/ListenView',
@@ -15,7 +15,7 @@ const meta: Meta<typeof ListenView> = {
     docs: {
       description: {
         component:
-          'The home Listen page (`/`) with its Listen / Feed / History section tabs. Listen shows Tahti Radio, Tahti Selects, playable releases with type pills, internet radio, On air channels, new tracks, listener widgets and the disco widgets; signed-in listeners also get the widget store. The Order toggle in the header shows a drag handle on every section and widget; a widget added from the store goes to the top.',
+          'The home Listen page (`/`) with its Listen section tab (History lives in Library). Listen shows Tahti Radio, Tahti Selects, playable releases with type pills, internet radio, On air channels, new tracks, listener widgets and the disco widgets; signed-in listeners also get the widget store. The Order toggle in the header shows a drag handle on every section and widget; a widget added from the store goes to the top.',
       },
     },
   },
@@ -31,6 +31,11 @@ export const SignedIn: Story = {
     const tabs = within(
       await canvas.findByRole('tablist', { name: 'Listen sections' }),
     );
+
+    await step('Listen is the only section tab', async () => {
+      await expect(tabs.getAllByRole('tab')).toHaveLength(1);
+      await expect(tabs.queryByRole('tab', { name: /History/ })).toBeNull();
+    });
 
     await step('Listen dashboard sections render', async () => {
       const dashboard = within(await canvas.findByTestId('listen-dashboard'));
@@ -53,32 +58,11 @@ export const SignedIn: Story = {
         'Play Night Drive',
       );
     });
-
-    await step('switch to History and back', async () => {
-      await selectTab(tabs, /History/);
-      await waitFor(() =>
-        expect(
-          canvas.getByRole('heading', { level: 1, name: 'History' }),
-        ).toBeVisible(),
-      );
-      await selectTab(tabs, /Listen/);
-      await waitFor(() =>
-        expect(canvas.getByTestId('listen-dashboard')).toBeVisible(),
-      );
-    });
   },
 };
 
 export const SignedOut: Story = {
   decorators: [withMockAuth(null), withTahtiRouter('/')],
-};
-
-export const HistoryTab: Story = {
-  args: { tab: 'history' },
-  decorators: [
-    withMockAuth(MOCK_USERS.listener),
-    withTahtiRouter('/listen/history'),
-  ],
 };
 
 const resetListenOrder = () => {

@@ -1116,8 +1116,6 @@
       "addOnsOnYourListenAnd": "Kuuntele- ja Löydä-sivujen lisäosat vaativat tilin.",
       "setUpAChannelFirst": "Luo ensin kanava",
       "goLiveOrFinishChannelSetup": "Mene liveen tai viimeistele kanavasi asennus asentaaksesi lisäosia julkiselle sivullesi.",
-      "noFavoriteChannels": "Ei suosikkikanavia",
-      "heartOneFromDiscoverArtistsOr": "Lisää sydän kohdassa Löydä → Artistit tai kanavan sivulla.",
       "heartATrackOnItsPage": "Lisää kappaleelle sydän sen sivulla tai missä tahansa kappalelistassa.",
       "noConversationsYet": "Ei vielä keskusteluja",
       "searchForSomeoneAboveOrFind": "Hae jotakuta yltä tai etsi artisteja Löydä-sivulta.",
@@ -1503,7 +1501,6 @@
     },
     "listen": {
       "sections": "Kuuntele-osiot",
-      "history": "Historia",
       "recentlyPlayed": "Viimeksi kuunnellut",
       "newReleases": "Uudet julkaisut",
       "trending": "Nousussa",
@@ -7816,9 +7813,7 @@
       "searchByNameOrUsername": "Hae nimellä tai käyttäjänimellä"
     },
     "favoritesView": {
-      "browseArtists": "Selaa artisteja",
       "findMusic": "Löydä musiikkia",
-      "channels": "Kanavat",
       "favorites": "Suosikit",
       "likedTracks": "Tykätyt kappaleet"
     },

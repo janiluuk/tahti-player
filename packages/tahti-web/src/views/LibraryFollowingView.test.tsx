@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as follows from '../api/follows';
 import { useAuthStore } from '../stores/authStore';
+import { useLibraryStore } from '../stores/libraryStore';
 import { renderWithRouter } from '../test/renderWithRouter';
 import { LibraryFollowingView } from './LibraryFollowingView';
 
@@ -23,6 +24,48 @@ describe('LibraryFollowingView', () => {
     cleanup();
     vi.restoreAllMocks();
     useAuthStore.setState({ user: null });
+    useLibraryStore.setState({ favoriteChannels: [] });
+  });
+
+  it('adds channels favorited on this device once, after the follows', async () => {
+    useLibraryStore.setState({
+      favoriteChannels: [
+        { slug: 'kaamos', username: 'kaamos', displayName: 'Kaamos Crew' },
+        { slug: 'tahti-radio', username: 'tahti', displayName: 'Tahti Radio' },
+      ],
+    });
+    vi.spyOn(follows, 'fetchFollowList').mockResolvedValue({
+      users: [user('kaamos', 'Kaamos Crew')],
+      hasMore: false,
+    });
+
+    await renderWithRouter(<LibraryFollowingView />, {
+      paths: ['/u/$username'],
+    });
+
+    expect(await screen.findByText('Tahti Radio')).toBeInTheDocument();
+    expect(screen.getAllByText('Kaamos Crew')).toHaveLength(1);
+    expect(screen.getByRole('link', { name: /Tahti Radio/ })).toHaveAttribute(
+      'href',
+      '/u/tahti',
+    );
+  });
+
+  it('shows a visitor the channels they favorited on this device', async () => {
+    useAuthStore.setState({ user: null });
+    useLibraryStore.setState({
+      favoriteChannels: [
+        { slug: 'tahti-radio', username: 'tahti', displayName: 'Tahti Radio' },
+      ],
+    });
+    const fetch = vi.spyOn(follows, 'fetchFollowList');
+
+    await renderWithRouter(<LibraryFollowingView />, {
+      paths: ['/u/$username'],
+    });
+
+    expect(await screen.findByText('Tahti Radio')).toBeInTheDocument();
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it('lists who you follow, falling back to the username, and pages on', async () => {

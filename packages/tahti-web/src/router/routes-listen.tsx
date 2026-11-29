@@ -41,7 +41,9 @@ export const listenFavoritesRoute = createRoute({
 export const listenHistoryRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: '/listen/history',
-  component: () => <ListenView tab="history" />,
+  beforeLoad: () => {
+    throw redirect({ to: '/library/history', replace: true });
+  },
 });
 
 export const radioRoute = createRoute({

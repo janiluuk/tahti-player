@@ -690,6 +690,7 @@ export function ArtistProfilePage({ username }: { username: string }) {
         username={username}
         artistName={artist.displayName}
         direction={followList}
+        onDirectionChange={setFollowList}
         onClose={() => setFollowList(null)}
       />
 

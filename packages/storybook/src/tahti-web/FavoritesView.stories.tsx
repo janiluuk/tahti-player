@@ -63,7 +63,7 @@ const meta: Meta<typeof FavoritesView> = {
     docs: {
       description: {
         component:
-          'Favorites: channel and radio-station cards, then one Liked tracks list from the account likes (the heart). Signed out, the list asks the listener to sign in.',
+          'Favorites: favorite radio stations (when there are any), then one Liked tracks list from the account likes (the heart). Followed and favorited channels live in Library → Following. Signed out, the list asks the listener to sign in.',
       },
     },
   },

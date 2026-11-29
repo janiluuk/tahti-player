@@ -15,7 +15,8 @@ type ViewShellClasses = {
 type ViewShellProps = {
   children: ReactNode;
   title?: string;
-  subtitle?: string;
+  /** One line under the title; may hold a link (e.g. an event's host). */
+  subtitle?: ReactNode;
   /**
    * Icon buttons (Add new, Edit, ...) shown top-right, opposite the
    * title. When set, the header switches to a left title / right

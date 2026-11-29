@@ -80,6 +80,37 @@ describe('EventView', () => {
     expect(await screen.findByText('Event not found')).toBeTruthy();
   });
 
+  it('links the host name to their channel, or their profile without one', async () => {
+    const event = {
+      ...(await mockEvent()),
+      artistDisplayName: 'Northern Signals',
+      artistUsername: 'northern',
+      channelSlug: 'northern-signals',
+    };
+    const fetch = vi.spyOn(calendar, 'fetchPublicEvent').mockResolvedValue({
+      data: event,
+      meta: { source: 'api' },
+    });
+    const first = await renderWithRouter(<EventView eventId={event.id} />, {
+      paths: ['/channel/$slug', '/u/$username'],
+    });
+    expect(await screen.findByTestId('event-host-link')).toHaveAttribute(
+      'href',
+      '/channel/northern-signals',
+    );
+    first.unmount();
+    useEventBrowseStore.setState({ items: null, arrival: null });
+
+    const noChannel = { ...event, id: `${event.id}-b`, channelSlug: null };
+    fetch.mockResolvedValue({ data: noChannel, meta: { source: 'api' } });
+    await renderWithRouter(<EventView eventId={noChannel.id} />, {
+      paths: ['/channel/$slug', '/u/$username'],
+    });
+    const link = await screen.findByTestId('event-host-link');
+    expect(link).toHaveAttribute('href', '/u/northern');
+    expect(link.textContent).toBe('Northern Signals');
+  });
+
   it('puts the banner in the hero and its blurred backdrop', async () => {
     const event = {
       ...(await mockEvent()),

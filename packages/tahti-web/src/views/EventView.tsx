@@ -243,7 +243,27 @@ export function EventView({ eventId }: { eventId: string }) {
   return (
     <ViewShell
       title={event.title}
-      subtitle={event.artistDisplayName}
+      subtitle={
+        event.channelSlug ? (
+          <Link
+            to="/channel/$slug"
+            params={{ slug: event.channelSlug }}
+            className="hover:underline"
+            data-testid="event-host-link"
+          >
+            {event.artistDisplayName || event.artistUsername}
+          </Link>
+        ) : (
+          <Link
+            to="/u/$username"
+            params={{ username: event.artistUsername }}
+            className="hover:underline"
+            data-testid="event-host-link"
+          >
+            {event.artistDisplayName || event.artistUsername}
+          </Link>
+        )
+      }
       corner={corner}
       actions={actions}
       data-testid="event-page"

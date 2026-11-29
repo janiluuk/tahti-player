@@ -435,5 +435,39 @@ describe('ArtistView', () => {
         ),
       ).toBe(false);
     });
+
+    it('switches the dialog to who the artist follows', async () => {
+      const list = vi
+        .spyOn(follows, 'fetchFollowList')
+        .mockResolvedValueOnce({
+          users: [
+            { username: 'fan-one', displayName: 'Fan One', avatarUrl: null },
+          ],
+          hasMore: false,
+        })
+        .mockResolvedValueOnce({
+          users: [
+            { username: 'kaamos', displayName: 'Kaamos Crew', avatarUrl: null },
+          ],
+          hasMore: false,
+        });
+      const { container } = await renderArtist('northern-lights');
+      await act(async () => {
+        container
+          .querySelector<HTMLButtonElement>('[data-testid="stat-followers"]')
+          ?.click();
+      });
+      const followingTab = [
+        ...document.querySelectorAll<HTMLElement>('[role="tab"]'),
+      ].find((tab) => tab.textContent === 'Following');
+      expect(followingTab).toBeTruthy();
+      await act(async () => {
+        followingTab?.click();
+      });
+      expect(list).toHaveBeenLastCalledWith('northern-lights', 'following', 0);
+      const dialog = document.querySelector('[data-testid="follow-list"]');
+      expect(dialog?.textContent).toContain('Kaamos Crew');
+      expect(dialog?.textContent).not.toContain('Fan One');
+    });
   });
 });

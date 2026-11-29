@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FollowListDialog } from '@tahti-web/components/FollowListDialog';
-import { fn } from 'storybook/test';
+import { expect, fn, within } from 'storybook/test';
+
+import { Tabs } from '@tahti-player/ui';
 
 import { withTahtiRouter } from './_lib/decorators';
 
@@ -48,3 +50,24 @@ export const Loading: Story = { args: { users: [], loading: true } };
 export const Empty: Story = { args: { users: [] } };
 
 export const Failed: Story = { args: { users: [], error: true } };
+
+/** The artist page opens this with Followers / Following tabs on top. */
+export const WithTabs: Story = {
+  args: {
+    header: (
+      <Tabs.Root variant="underline" selectedIndex={0}>
+        <Tabs.List aria-label="Northern Lights" className="mb-2">
+          <Tabs.Tab>Followers</Tabs.Tab>
+          <Tabs.Tab>Following</Tabs.Tab>
+        </Tabs.List>
+      </Tabs.Root>
+    ),
+  },
+  play: async () => {
+    const dialog = within(await within(document.body).findByRole('dialog'));
+    await expect(
+      dialog.getByRole('tab', { name: 'Following' }),
+    ).toBeInTheDocument();
+    await expect(dialog.getByText('Northern Lights')).toBeInTheDocument();
+  },
+};

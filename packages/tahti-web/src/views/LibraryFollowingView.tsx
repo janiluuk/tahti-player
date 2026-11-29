@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, ButtonLink } from '@tahti-player/ui';
@@ -14,12 +14,44 @@ import {
 } from '../components/PageStates';
 import { useSnapshotFetch } from '../lib/useSnapshotFetch';
 import { useAuthStore } from '../stores/authStore';
+import { useLibraryStore, type FavoriteChannel } from '../stores/libraryStore';
 
 type FollowingPage = { users: FollowListUser[]; hasMore: boolean };
+
+function favoriteAsFollow(channel: FavoriteChannel): FollowListUser {
+  return {
+    username: channel.username ?? channel.slug,
+    displayName: channel.displayName,
+    avatarUrl: channel.avatarUrl ?? null,
+  };
+}
+
+/** The follows API is the source of truth; favorites kept only on this
+ * device (signed out, or a follow that has not synced) are added after it,
+ * once every page is in so a later page can't duplicate them. */
+function withLocalFavorites(
+  users: FollowListUser[],
+  favorites: FavoriteChannel[],
+  complete: boolean,
+): FollowListUser[] {
+  if (!complete) {
+    return users;
+  }
+  const merged = [...users];
+  const seen = new Set(users.map((user) => user.username));
+  for (const user of favorites.map(favoriteAsFollow)) {
+    if (!seen.has(user.username)) {
+      seen.add(user.username);
+      merged.push(user);
+    }
+  }
+  return merged;
+}
 
 export function LibraryFollowingView() {
   const { t } = useTranslation('web');
   const username = useAuthStore((state) => state.user?.username ?? null);
+  const favoriteChannels = useLibraryStore((state) => state.favoriteChannels);
   const { data, loading, error, retry, mutate } =
     useSnapshotFetch<FollowingPage>(
       `library-following:${username ?? ''}`,
@@ -36,7 +68,16 @@ export function LibraryFollowingView() {
     );
   const [moreLoading, setMoreLoading] = useState(false);
   const [moreFailed, setMoreFailed] = useState(false);
-  const users = data?.users ?? [];
+  const serverUsers = data?.users ?? [];
+  const users = useMemo(
+    () =>
+      withLocalFavorites(
+        data?.users ?? [],
+        favoriteChannels,
+        data !== null && !data.hasMore,
+      ),
+    [favoriteChannels, data],
+  );
 
   const loadMore = async () => {
     if (!username) {
@@ -44,7 +85,11 @@ export function LibraryFollowingView() {
     }
     setMoreLoading(true);
     setMoreFailed(false);
-    const page = await fetchFollowList(username, 'following', users.length);
+    const page = await fetchFollowList(
+      username,
+      'following',
+      serverUsers.length,
+    );
     setMoreLoading(false);
     if (!page) {
       setMoreFailed(true);
@@ -57,7 +102,17 @@ export function LibraryFollowingView() {
   };
 
   if (!username) {
-    return <PageEmpty title={t('library.following.signIn')} />;
+    const local = withLocalFavorites([], favoriteChannels, true);
+    return local.length > 0 ? (
+      <div
+        className="flex max-w-2xl flex-col gap-2"
+        data-testid="library-following"
+      >
+        <FollowListRows users={local} />
+      </div>
+    ) : (
+      <PageEmpty title={t('library.following.signIn')} />
+    );
   }
 
   const busy = loading || moreLoading;

@@ -143,7 +143,7 @@ export const FLOW_DIAGRAMS: FlowDiagram[] = [
   Public --> StudioGate["/studio · sign-in prompt (StudioGate)"]
   Login["/login · /join · /verify · password reset"] --> Session["Signed in"]
   Session --> Feed["/discover?tab=feed"]
-  Session --> History["/listen/history"]
+  Session --> History["/library/history"]
   Session --> Library["/library · Tracks · Collections · Upload · Recordings · Media · Stash · Embeds · Smart links"]
   Session --> Messages["/messages · /messages/$id"]
   Session --> Onboarding["/onboarding"]
@@ -531,7 +531,8 @@ export const FLOW_DIAGRAMS: FlowDiagram[] = [
     AC["/c/:slug"] --> Ch["/channel/:slug"]
     AS["/u/:username/subscribe"] --> Sub["/subscribe/:username"]
     AV["/venues"] --> Disc["/discover?tab=venues"]
-    AL["/listen · /history"] --> Home["/ · /listen/history"]
+    AL["/listen"] --> Home["/"]
+    AH["/history · /listen/history"] --> LHist["/library/history"]
     AF["/listen/feed · /feed"] --> DF["/discover?tab=feed"]
     AFav["/favorites · /listen/favorites"] --> LFav["/library/favorites"]
     AStu["/studio/archive* · /studio/upload · /studio/stash · /studio/recordings · /studio/playlists"] --> Lib["/studio/sounds* · /library/* · /studio/collections"]
@@ -540,8 +541,8 @@ export const FLOW_DIAGRAMS: FlowDiagram[] = [
   end
   classDef old fill:#fff7ed,stroke:#f97316,color:#7c2d12;
   classDef dest fill:#ecfdf5,stroke:#10b981,color:#065f46;
-  class D0,DMsg,DSnd,DRel,DIns,DSet,DRadio,DImp,Q1,Q2,Q3,Q4,Q5,Q6,AC,AS,AV,AL,AStu,AAdm,AMod old;
-  class Studio,Feed,Msg,Snd,Cat,Ins,Set,TR,Imp,R1,R2,R3,R4,R5,R6,Ch,Sub,Disc,Home,Lib,Gov,Mod dest;
+  class D0,DMsg,DSnd,DRel,DIns,DSet,DRadio,DImp,Q1,Q2,Q3,Q4,Q5,Q6,AC,AS,AV,AL,AH,AStu,AAdm,AMod old;
+  class Studio,Feed,Msg,Snd,Cat,Ins,Set,TR,Imp,R1,R2,R3,R4,R5,R6,Ch,Sub,Disc,Home,LHist,Lib,Gov,Mod dest;
 `,
   },
   {
@@ -963,7 +964,7 @@ export const FLOW_DIAGRAMS: FlowDiagram[] = [
     C["/channel/:slug"]
     U["/u/:username"]
     LF["/library/favorites"]
-    LH["/listen/history"]
+    LH["/library/history"]
     T["/t/:id"]
     TS["/search?tag="]
   end
@@ -1024,7 +1025,7 @@ export const FLOW_DIAGRAMS: FlowDiagram[] = [
   Listen --> Channel["Channel · /c/:slug → /channel/:slug"]:::pub
   Listen --> Profile["Artist · /u/:username"]:::pub
   Discover --> Feed["Feed · /discover?tab=feed"]:::auth
-  Listen --> Hist["History · /listen/history"]:::auth
+  Listen --> Hist["History · /library/history"]:::auth
   Channel --> Playback["Player · visualizer · queue · up next"]:::pub
   Channel --> Chat["Chat · /chat/:slug"]:::pub
   Channel --> Upcoming["Upcoming shows"]:::pub
@@ -1069,7 +1070,7 @@ export const FLOW_DIAGRAMS: FlowDiagram[] = [
   L --> D["/discover"]
   L --> Fav["/library/favorites"]
   D --> Feed["/discover?tab=feed"]
-  L --> Hist["/listen/history"]
+  L --> Hist["/library/history"]
   L --> St["/studio · StudioGate sign-in prompt"]
   L --> C["/channel/:slug"]
   L --> U["/u/:username"]
@@ -1108,7 +1109,7 @@ export const FLOW_DIAGRAMS: FlowDiagram[] = [
     source: 'Library / Governance / Settings',
     title: 'Logged-in listener / member — navigation',
     blurb:
-      'Library tabs replace dashboard listener chrome; Favorites/History are Listen pages, not Library; themes under Settings. Account → Notifications carries the profile visibility switches, including liked tracks.',
+      'Library tabs replace dashboard listener chrome; Favorites and History are Library tabs; themes under Settings. Account → Notifications carries the profile visibility switches, including liked tracks.',
     mermaid: `flowchart TD
   Auth["/join · /login · TOTP"] --> Onb["/onboarding · first sign-in"]
   Onb --> L["/ Listen"]
@@ -1116,7 +1117,7 @@ export const FLOW_DIAGRAMS: FlowDiagram[] = [
   L --> Lib["/library · tabs + subscribed collections"]
   L --> Feed["/discover?tab=feed"]
   L --> Fav["/library/favorites · liked tracks"]
-  L --> Hist["/listen/history"]
+  L --> Hist["/library/history"]
   L --> Sub["/subscribe/:artist"]
   L --> Acc["Settings → Account"]
   Acc --> Gov["/governance · member"]
@@ -1400,7 +1401,7 @@ export const FLOW_DIAGRAMS: FlowDiagram[] = [
     mermaid: `flowchart TD
   Auth --> Lib["/library"]
   Auth --> Feed["/discover?tab=feed"]
-  Auth --> LF["/library/favorites · /listen/history"]
+  Auth --> LF["/library/favorites · /library/history"]
   Auth --> Sub["/subscribe/:artist → Stripe"]
   Auth --> DM["/messages · Artist / Moderator badges"]
   Auth --> Jam["/jam/:code"]
