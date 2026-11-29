@@ -1,14 +1,16 @@
 type RotationEntry = { id: string; soundId: string; title: string };
 
-type StationNowPlaying = { title: string } | null | undefined;
+type StationNowPlaying =
+  { title: string; soundId?: string | null } | null | undefined;
 
 type LatestPlay = { title: string; soundId?: string | null } | null | undefined;
 
 /**
- * Finds the rotation entry that is on air. The station's now-playing carries
- * only a title, so the newest play-log row (which the API treats as the
- * current track and which names its sound) supplies the id when its title
- * agrees with the station. Without that id the match falls back to the title.
+ * Finds the rotation entry that is on air. The station's own sound id wins.
+ * Older API deploys send only a title, so the newest play-log row (which the
+ * API treats as the current track and which names its sound) supplies the id
+ * when its title agrees with the station. Without either id the match falls
+ * back to the title.
  */
 export function findOnAirRotationItemId(
   items: readonly RotationEntry[],
@@ -17,6 +19,11 @@ export function findOnAirRotationItemId(
 ): string | null {
   if (!nowPlaying) {
     return null;
+  }
+  if (nowPlaying.soundId) {
+    return (
+      items.find((item) => item.soundId === nowPlaying.soundId)?.id ?? null
+    );
   }
   if (latestPlay?.soundId && latestPlay.title === nowPlaying.title) {
     return (

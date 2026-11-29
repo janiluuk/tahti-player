@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Tahti Radio’s “Next:” line and the radio playlist’s on-air marker point at the right track even when two songs in the rotation share a title.',
           'Recently played now lives under History, above your listening stats, so Listen stays about what is new; on phones Order and Add sit in the Listen tab row instead of taking a row of their own.',
           'Tahti Radio’s expanded player shows bigger artwork with what is playing beside it, and the play, favourite and channel buttons along the bottom with play in the left corner.',
           'Listening parties on Discover are now a tile in the widget grid with the others, instead of a wide panel under it.',

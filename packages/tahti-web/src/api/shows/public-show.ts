@@ -77,6 +77,8 @@ export async function fetchPublicRadioShow(
 }
 
 export type RadioShowNowPlayingTrack = {
+  /** Optional because older API deploys omit it. */
+  soundId?: string | null;
   title: string;
   artistName: string;
   artistUsername: string | null;

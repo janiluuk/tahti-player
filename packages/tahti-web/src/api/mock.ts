@@ -599,6 +599,7 @@ function buildMockChannel(slug: string): PublicChannel {
     nowPlaying:
       airing && !SILENT_REPLAY_SLUGS.has(slug)
         ? {
+            soundId: isRadio ? 'mock-rp-1' : null,
             title: isRadio ? 'Aurora Drift' : content.nowPlayingTitle,
             artistName: isRadio ? 'Northern Lights' : content.displayName,
             artistUsername: isRadio ? 'northern-lights' : slug,

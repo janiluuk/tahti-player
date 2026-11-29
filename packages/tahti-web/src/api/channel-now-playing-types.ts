@@ -1,4 +1,7 @@
 export type ChannelNowPlaying = {
+  /** Sound the station resolved this track to. Optional because older API
+   * deploys omit it, and null for a sync recorded before the id was stored. */
+  soundId?: string | null;
   title: string;
   artistName: string;
   artistUsername: string | null;

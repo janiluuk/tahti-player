@@ -17,6 +17,36 @@ describe('findOnAirRotationItemId', () => {
     expect(findOnAirRotationItemId(items, null, null)).toBeNull();
   });
 
+  it('prefers the station sound id over the latest play and the title', () => {
+    expect(
+      findOnAirRotationItemId(
+        items,
+        { title: 'Aurora', soundId: 's3' },
+        { title: 'Aurora', soundId: 's2' },
+      ),
+    ).toBe('r3');
+  });
+
+  it('does not fall back to the title when the station sound is not in the rotation', () => {
+    expect(
+      findOnAirRotationItemId(
+        items,
+        { title: 'Aurora', soundId: 'other' },
+        null,
+      ),
+    ).toBeNull();
+  });
+
+  it('uses the latest play when the station sends a null sound id', () => {
+    expect(
+      findOnAirRotationItemId(
+        items,
+        { title: 'Aurora', soundId: null },
+        { title: 'Aurora', soundId: 's3' },
+      ),
+    ).toBe('r3');
+  });
+
   it('matches by sound id when the latest play agrees with the station', () => {
     expect(
       findOnAirRotationItemId(
