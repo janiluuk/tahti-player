@@ -19,11 +19,11 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       </h2>
     </div>
     <div
-      class="flex flex-1 items-center justify-end gap-2 min-w-0 basis-full sm:min-w-64 sm:basis-auto"
+      class="flex flex-1 flex-wrap items-center justify-end gap-2 min-w-0 basis-full sm:min-w-64 sm:basis-auto"
       data-testid="cards-row-controls"
     >
       <div
-        class="flex w-full flex-col gap-2 min-w-0 flex-1"
+        class="flex w-full flex-col gap-2 min-w-0 flex-1 max-sm:order-last max-sm:basis-full"
       >
         <div
           class="border-border has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-background inline-flex w-full items-stretch overflow-hidden rounded-md border-(length:--border-width) has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-offset-2"
@@ -129,7 +129,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
         </div>
       </div>
       <div
-        class="flex shrink-0 items-center gap-2"
+        class="hidden shrink-0 items-center gap-2 sm:flex"
         data-testid="cards-row-zoom"
       >
         <div>

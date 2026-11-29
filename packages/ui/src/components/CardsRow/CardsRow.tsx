@@ -129,6 +129,10 @@ export type CardsRowProps<T extends CardsRowItem = CardsRowItem> = {
   allowListToggle?: boolean;
   /** Section-level buttons shown first in the toolbar (e.g. Add new). */
   actions?: ReactNode;
+  /** Lays the cards out as a wrapping grid instead of one scrolling row,
+   * without the scroll and size controls. For a page that is mainly this
+   * row, where a carousel would leave the rest of the page empty. */
+  wrap?: boolean;
 };
 
 export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
@@ -148,6 +152,7 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
   onLayoutChange,
   allowListToggle = true,
   actions,
+  wrap = false,
 }: CardsRowProps<T>) => {
   const prefersListOnMobile = usePrefersListOnMobile();
   const uncontrolledDefault =
@@ -199,9 +204,9 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
   const layoutIndex = LAYOUT_ORDER.indexOf(layout);
   const smallerLayout = LAYOUT_ORDER[layoutIndex - 1];
   const largerLayout = LAYOUT_ORDER[layoutIndex + 1];
-  const isList = layout === 'list';
-  const isFull = layout === 'full';
-  const showScroll = overflowing && layout === 'cards';
+  const isList = layout === 'list' && !wrap;
+  const isFull = layout === 'full' || wrap;
+  const showScroll = overflowing && layout === 'cards' && !wrap;
   const showFilter =
     filterable &&
     (items.length >= CARDS_ROW_FILTER_MIN_ITEMS || !isEmpty(filterText.trim()));
@@ -226,7 +231,7 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
   return (
     <div
       data-testid={testId}
-      data-layout={layout}
+      data-layout={wrap ? 'wrap' : layout}
       className={cn('flex flex-col gap-3', className)}
     >
       <div className="flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -247,7 +252,7 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
         <div
           data-testid="cards-row-controls"
           className={cn(
-            'flex flex-1 items-center justify-end gap-2',
+            'flex flex-1 flex-wrap items-center justify-end gap-2',
             showFilter
               ? 'min-w-0 basis-full sm:min-w-64 sm:basis-auto'
               : 'min-w-fit',
@@ -257,7 +262,7 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
           {showFilter ? (
             <Input
               data-testid="cards-row-filter"
-              className="min-w-0 flex-1"
+              className="min-w-0 flex-1 max-sm:order-last max-sm:basis-full"
               size="sm"
               tone="secondary"
               placeholder={labels.filterPlaceholder}
@@ -317,9 +322,9 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
               </Tooltip>
             </div>
           ) : null}
-          {allowListToggle ? (
+          {allowListToggle && !wrap ? (
             <div
-              className="flex shrink-0 items-center gap-2"
+              className="hidden shrink-0 items-center gap-2 sm:flex"
               data-testid="cards-row-zoom"
             >
               <Tooltip
@@ -431,8 +436,12 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
       ) : isFull ? (
         <CardLayoutContext.Provider value="full">
           <div
-            data-testid="cards-row-full"
-            className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            data-testid={wrap ? 'cards-row-wrap' : 'cards-row-full'}
+            className={
+              wrap
+                ? 'grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-2'
+                : 'grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+            }
           >
             <AnimatePresence
               initial={false}
