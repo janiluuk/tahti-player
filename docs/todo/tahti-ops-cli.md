@@ -17,6 +17,10 @@ install the product CLI without deploy SSH tooling.
 | `tahti-ops env …` | `scripts/stack-env.sh` | bundled script; prefers org copy when present |
 | `tahti-ops stack smoke` | `scripts/stack-smoke.sh` | `--dry-run`; progress on stderr |
 | `tahti-ops backup status` | `scripts/backup.sh status` | cron may still call the script on the host |
+| `tahti-ops backup run\|postgres\|minio\|restore-test` | `scripts/backup.sh all\|postgres\|minio\|restore-test` | keeps the sibling script's env and safety checks |
+| `tahti-ops stack status\|screenshots` | `scripts/status-monitor.sh`, `scripts/stack-screenshots.sh` | screenshots require a running seeded local stack |
+| `tahti-ops deploy migrate` | `scripts/db-migrate-deploy.sh` | `--image` supported; sibling script validates `DATABASE_URL` / `TAG` |
+| `tahti-ops init secrets\|buckets` | `scripts/init-secrets.sh`, `scripts/init-minio-buckets.sh` | interactive one-time production setup |
 | `tahti-ops deploy stack` | `scripts/deploy_prod.sh` | flags: `--no-cache` `--down` |
 | `tahti-ops deploy worker` | `scripts/deploy_worker_remote.sh` | flags: `--bootstrap-env` |
 | `tahti-ops deploy minio` | `scripts/deploy_minio_remote.sh` | flags: `--bootstrap-env` |
@@ -50,6 +54,7 @@ Shared: `--help`, `--dry-run`, `TAHTI_ORG_ROOT`, short `→` / `✓` / `✗` lab
 - 2026-10-27: `tahti-ops check size [--update|--prune]` replaces `scripts/check-file-size.mjs` (deleted). `pnpm check:file-size` (CI "File size guard") now calls it; same limit, roots and baseline file.
 - 2026-10-27: `tahti-ops package aur <version> [--no-push] [--dry-run]` replaces `scripts/update-aur.sh` (deleted), ported to Node (sha256 via fetch, template fill, makepkg as `builduser` when root, clone/commit/push). `update-aur.yml` installs `nodejs` in the Arch container and calls the CLI.
 - 2026-10-27: `tahti-ops package flatpak sources [--out <dir>]` and `package flatpak flathub <version> [--dry-run]` replace `scripts/flatpak-generate-sources.sh` and `scripts/flatpak-update-flathub.sh` (deleted), ported to Node. Fixes the pnpm tarball name (the old script kept the `+sha512…` suffix of `packageManager`). `update-flathub.yml` calls the CLI.
+- 2026-11-29: `stack status`, `stack screenshots`, `deploy migrate`, `init secrets`, `init buckets`, and `backup run|postgres|minio|restore-test` expose the next nine sibling ops scripts with the shared dry-run/help/error surface. The sibling scripts remain canonical for credentials, destructive-operation checks, retention, and restore cleanup.
 
 ## Script → command inventory
 
@@ -60,19 +65,19 @@ Shared: `--help`, `--dry-run`, `TAHTI_ORG_ROOT`, short `→` / `✓` / `✗` lab
 | stack-up.sh | `stack up` / `stack down` | done (`stack-up.mjs`) |
 | stack-smoke.sh | `stack smoke` | shipped |
 | unified-smoke.sh | `stack smoke --unified` | planned |
-| status-monitor.sh | `stack status` | planned |
-| stack-screenshots.sh | `stack screenshots` | planned |
+| status-monitor.sh | `stack status` | shipped |
+| stack-screenshots.sh | `stack screenshots` | shipped |
 | stack-env.sh | `env …` | shipped (bundled until org merges) |
 | deploy_prod.sh | `deploy stack` | shipped |
 | deploy_worker_remote.sh | `deploy worker` | shipped |
 | deploy_minio_remote.sh | `deploy minio` | shipped |
-| db-migrate-deploy.sh | `deploy migrate` | planned |
-| init-secrets.sh | `init secrets` | planned |
-| init-minio-buckets.sh | `init buckets` | planned |
-| backup.sh | `backup run` / `backup status` | status shipped |
-| backup-postgres.sh | `backup postgres` | planned |
-| backup-minio.sh | `backup minio` | planned |
-| restore-postgres.sh / restore-test.sh | `backup restore` / `backup restore-test` | planned |
+| db-migrate-deploy.sh | `deploy migrate` | shipped |
+| init-secrets.sh | `init secrets` | shipped |
+| init-minio-buckets.sh | `init buckets` | shipped |
+| backup.sh | `backup run` / `backup status` | shipped |
+| backup-postgres.sh | `backup postgres` | shipped via `backup.sh` |
+| backup-minio.sh | `backup minio` | shipped via `backup.sh` |
+| restore-postgres.sh / restore-test.sh | `backup restore` / `backup restore-test` | restore-test shipped; manual restore planned |
 | backup-drill.sh | `backup drill` | planned |
 | install-crons.sh | `backup crons` | planned |
 | next-release-tag.sh | `release tag` | planned |

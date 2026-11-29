@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
 
-import { runBackupStatus } from './commands/backup-status.mjs';
+import { runBackup } from './commands/backup-status.mjs';
 import { runCheckCi } from './commands/check-ci.mjs';
 import {
   BASELINE_FILE,
@@ -14,6 +14,7 @@ import { desktopModes, runDesktop } from './commands/desktop.mjs';
 import { runE2e } from './commands/e2e.mjs';
 import { runEnv } from './commands/env.mjs';
 import { runGithubCloseExternalIssue } from './commands/github.mjs';
+import { runInit } from './commands/init.mjs';
 import { runPackageAur } from './commands/package-aur.mjs';
 import {
   runFlathubUpdate,
@@ -25,6 +26,7 @@ import {
   snapshotGroups,
   updateSnapshots,
 } from './commands/snapshots.mjs';
+import { runStackOperation } from './commands/stack-ops.mjs';
 import { runStackSmoke } from './commands/stack-smoke.mjs';
 import { runStackDown, runStackUp } from './commands/stack-up.mjs';
 import { runStorybookSurfaces } from './commands/storybook.mjs';
@@ -100,16 +102,33 @@ Examples:
     run: ({ values }) => runStackDown({ dryRun: Boolean(values['dry-run']) }),
   },
   {
-    path: ['backup', 'status'],
-    usage: 'tahti-ops backup status [--dry-run]',
-    summary: 'Show latest Postgres/MinIO backup ages',
-    details: `For monitoring / cron checks.
+    path: ['stack', 'status'],
+    usage: 'tahti-ops stack status [--dry-run]',
+    summary: 'Probe the production API, web app, transparency, and status page',
+    details: `Uses API_URL and APP_URL when set, otherwise the production hosts.
   --dry-run   Print the action without running it`,
     options: {
       'dry-run': { type: 'boolean', default: false },
     },
     run: ({ values }) =>
-      runBackupStatus({ dryRun: Boolean(values['dry-run']) }),
+      runStackOperation('status', {
+        dryRun: Boolean(values['dry-run']),
+      }),
+  },
+  {
+    path: ['stack', 'screenshots'],
+    usage: 'tahti-ops stack screenshots [--dry-run]',
+    summary: 'Capture full-page screenshots from a running seeded local stack',
+    details: `Run \`tahti-ops stack up --seed\` first. Output stays in the sibling
+tahti-org checkout under docs/e2e-screenshots.
+  --dry-run   Print the action without running it`,
+    options: {
+      'dry-run': { type: 'boolean', default: false },
+    },
+    run: ({ values }) =>
+      runStackOperation('screenshots', {
+        dryRun: Boolean(values['dry-run']),
+      }),
   },
   {
     path: ['release', 'prepare'],
@@ -138,13 +157,14 @@ Example:
   {
     path: ['deploy'],
     usage:
-      'tahti-ops deploy <stack|worker|minio|all|web|storybook> [--dry-run] [flags]',
+      'tahti-ops deploy <stack|worker|minio|migrate|all|web|storybook> [--dry-run] [flags]',
     summary:
       'Deploy the production stack, worker, MinIO, the web app (beta.tahti.live) or Storybook',
     details: `Targets:
   stack    compose stack on DEPLOY_HOST (vimage) — flags: --no-cache --down
   worker   remote transcode worker — flags: --bootstrap-env
   minio    remote MinIO node — flags: --bootstrap-env
+  migrate  apply sibling Prisma migrations — flag: --image (needs DATABASE_URL; with --image also TAG)
   all      stack, then worker, then minio
   web      build tahti-web and ship it to beta.tahti.live (deploy-vimage.sh over SSH);
            --ci dispatches the self-hosted GitHub deploy workflow instead
@@ -201,6 +221,56 @@ Needs flatpak-node-generator and python3 (skipped on --dry-run).
       );
     },
   },
+  {
+    path: ['init', 'secrets'],
+    usage: 'tahti-ops init secrets [--dry-run]',
+    summary: 'Create the production Docker Swarm secrets interactively',
+    details: `Run once on a Swarm manager. Existing secrets are skipped and secret
+values stay on stdin; this command does not persist them to disk.
+  --dry-run   Print the action without running it`,
+    options: {
+      'dry-run': { type: 'boolean', default: false },
+    },
+    run: ({ values }) =>
+      runInit('secrets', { dryRun: Boolean(values['dry-run']) }),
+  },
+  {
+    path: ['init', 'buckets'],
+    usage: 'tahti-ops init buckets [--dry-run]',
+    summary: 'Create MinIO buckets, lifecycle rules, and access policies',
+    details: `Run once after the first production deploy. Requires the MinIO client
+and a running stack; reads the root password from the Docker secret when possible.
+  --dry-run   Print the action without running it`,
+    options: {
+      'dry-run': { type: 'boolean', default: false },
+    },
+    run: ({ values }) =>
+      runInit('buckets', { dryRun: Boolean(values['dry-run']) }),
+  },
+  ...[
+    [
+      'run',
+      'Run Postgres and MinIO backups, then push the local copies off-host',
+    ],
+    ['postgres', 'Create and retain a Postgres dump'],
+    ['minio', 'Mirror MinIO data to local disk and the configured DR alias'],
+    [
+      'restore-test',
+      'Restore the latest Postgres dump into a temporary container',
+    ],
+    ['status', 'Show latest Postgres and MinIO backup ages'],
+  ].map(([action, summary]) => ({
+    path: ['backup', action],
+    usage: `tahti-ops backup ${action} [--dry-run]`,
+    summary,
+    details: `Wraps the sibling tahti-org backup runner.
+  --dry-run   Print the action without running it`,
+    options: {
+      'dry-run': { type: 'boolean', default: false },
+    },
+    run: ({ values }) =>
+      runBackup(action, { dryRun: Boolean(values['dry-run']) }),
+  })),
 ];
 
 const splitDryRun = (argv) => ({
