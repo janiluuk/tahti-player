@@ -2,7 +2,13 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Badge, Card, CardGrid, Input, MediaArtwork } from '@tahti-player/ui';
+import {
+  Badge,
+  Card,
+  CardGrid,
+  FilterBar,
+  MediaArtwork,
+} from '@tahti-player/ui';
 
 import { fetchPublicGroups, type ArtistGroupSummary } from '../api/groups';
 import { DIRECTORY_CARD_GRID } from '../lib/directoryCardGrid';
@@ -70,6 +76,7 @@ export function GroupsDirectory() {
           <Card
             key={group.id}
             surface="neutral"
+            titleLines={2}
             image={
               <MediaArtwork
                 src={group.coverUrl ?? undefined}
@@ -110,12 +117,12 @@ export function GroupsDirectory() {
   return (
     <div className="flex flex-col gap-4" data-testid="discover-groups">
       <div className="border-border bg-background-secondary/40 flex flex-col gap-3 rounded-xl border p-3 sm:p-4">
-        <Input
-          enterKeyHint="search"
-          label={t('studioGroups.searchLabel')}
-          placeholder={t('discover.groupsSearchPlaceholder')}
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
+        <FilterBar
+          data-testid="groups-directory-search"
+          searchValue={query}
+          onSearchChange={setQuery}
+          searchFieldLabel={t('studioGroups.searchLabel')}
+          searchPlaceholder={t('discover.groupsSearchPlaceholder')}
         />
       </div>
       {renderList()}

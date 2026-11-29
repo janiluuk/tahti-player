@@ -50,6 +50,7 @@ export function WidgetCard({
   canMoveDown,
   onMove,
   onRemove,
+  editing = false,
   onSelectTrack,
   isAdmin = false,
   settings,
@@ -72,6 +73,8 @@ export function WidgetCard({
   canMoveDown: boolean;
   onMove: (id: DiscoverWidgetId, direction: 'up' | 'down') => void;
   onRemove: (id: DiscoverWidgetId) => void;
+  /** Shows the move and remove buttons (Discover's Edit layout mode). */
+  editing?: boolean;
   onSelectTrack?: (item: DiscoverTrackItem) => void;
   isAdmin?: boolean;
   /** Optional per-widget configuration, toggled open by the gear button
@@ -116,39 +119,46 @@ export function WidgetCard({
               </Button>
             </Tooltip>
           )}
-          <Tooltip content={t('discoverWidgetCard.moveEarlier')} side="top">
-            <Button
-              size="icon-sm"
-              variant="text"
-              disabled={!canMoveUp}
-              onClick={() => onMove(id, 'up')}
-              aria-label={t('discoverWidgetCard.moveEarlier')}
-            >
-              <ChevronUpIcon size={14} />
-            </Button>
-          </Tooltip>
-          <Tooltip content={t('discoverWidgetCard.moveLater')} side="top">
-            <Button
-              size="icon-sm"
-              variant="text"
-              disabled={!canMoveDown}
-              onClick={() => onMove(id, 'down')}
-              aria-label={t('discoverWidgetCard.moveLater')}
-            >
-              <ChevronDownIcon size={14} />
-            </Button>
-          </Tooltip>
-          <Tooltip content={t('discoverWidgetCard.removeWidget')} side="top">
-            <Button
-              size="icon-sm"
-              variant="text"
-              onClick={() => onRemove(id)}
-              aria-label={t('discoverWidgetCard.removeWidget')}
-              className="text-foreground-secondary hover:text-accent-red-strong"
-            >
-              <XIcon size={14} />
-            </Button>
-          </Tooltip>
+          {editing ? (
+            <>
+              <Tooltip content={t('discoverWidgetCard.moveEarlier')} side="top">
+                <Button
+                  size="icon-sm"
+                  variant="text"
+                  disabled={!canMoveUp}
+                  onClick={() => onMove(id, 'up')}
+                  aria-label={t('discoverWidgetCard.moveEarlier')}
+                >
+                  <ChevronUpIcon size={14} />
+                </Button>
+              </Tooltip>
+              <Tooltip content={t('discoverWidgetCard.moveLater')} side="top">
+                <Button
+                  size="icon-sm"
+                  variant="text"
+                  disabled={!canMoveDown}
+                  onClick={() => onMove(id, 'down')}
+                  aria-label={t('discoverWidgetCard.moveLater')}
+                >
+                  <ChevronDownIcon size={14} />
+                </Button>
+              </Tooltip>
+              <Tooltip
+                content={t('discoverWidgetCard.removeWidget')}
+                side="top"
+              >
+                <Button
+                  size="icon-sm"
+                  variant="text"
+                  onClick={() => onRemove(id)}
+                  aria-label={t('discoverWidgetCard.removeWidget')}
+                  className="text-foreground-secondary hover:text-accent-red-strong"
+                >
+                  <XIcon size={14} />
+                </Button>
+              </Tooltip>
+            </>
+          ) : null}
         </div>
       </header>
 

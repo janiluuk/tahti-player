@@ -1530,10 +1530,8 @@
       "noSelectsPicks": "No Selects picks yet",
       "trendingThisWeek": "Trending this week",
       "nothingPlayedWeek": "Nothing has been played this week yet",
-      "releasesBadge": "Releases",
       "noReleasesYet": "No releases yet",
       "filterStations": "Filter stations…",
-      "filterEvents": "Filter events…",
       "internetRadioBadge": "Internet radio",
       "noRadioStations": "No radio stations yet",
       "addStationsFromStore": "Add stations from the widget store.",
@@ -2252,13 +2250,11 @@
       "loadErrorTitle": "Could not load Tahti Radio",
       "unavailableTitle": "Radio unavailable",
       "unavailableDescription": "Could not load the Tahti Radio station. Try again in a moment.",
-      "openChannel": "Open Tahti Radio channel",
       "offline": "Offline",
       "offAirTitle": "Off air",
       "offAirDescription": "Browse live channels or check back soon.",
       "memberRelayError": "Could not check the member relay.",
       "nowPlaying": "Now playing",
-      "liveOnRelay": "Live on the relay",
       "playRadio": "Play Radio",
       "pauseRadio": "Pause Radio",
       "memberSetsError": "Could not load member sets",
@@ -14851,7 +14847,6 @@
       "loadFailed": "Could not load events",
       "emptyTitle": "No upcoming events",
       "emptyDescription": "Nothing is on the calendar yet. Post the first one.",
-      "nextTitle": "Next events",
       "seeAll": "See all events"
     },
     "eventForm": {
@@ -15601,6 +15596,9 @@
       "filterAny": "Any",
       "nextBroadcast": "Next",
       "upcomingBroadcast": "Upcoming {{position}}"
+    },
+    "uxFollowupsListen": {
+      "editLayout": "Edit layout"
     }
   },
   "studioEditor": {

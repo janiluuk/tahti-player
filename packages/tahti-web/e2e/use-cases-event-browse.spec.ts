@@ -4,15 +4,16 @@ test('an event opened from a row steps to the next and previous event of that ro
   page,
 }) => {
   await page.goto('/discover?tab=events');
-  const row = page.getByTestId('discover-next-events');
-  await expect(row.getByTestId('event-card-title').first()).toBeVisible();
-  const titles = (
-    await row.getByTestId('event-card-title').allTextContents()
-  ).map((title) => title.trim());
+  const row = page.getByTestId('discover-events-list');
+  const headings = row.getByRole('heading', { level: 3 });
+  await expect(headings.first()).toBeVisible();
+  const titles = (await headings.allTextContents()).map((title) =>
+    title.trim(),
+  );
   test.skip(titles.length < 2, 'needs at least two upcoming events');
   const [first, second] = titles as [string, string];
 
-  await row.getByTestId('event-card-title').first().click();
+  await headings.first().getByRole('link').click();
   await expect(page).toHaveURL(/\/events\/[^/?]+$/);
   const firstUrl = page.url();
   const eventPage = page.getByTestId('event-page');

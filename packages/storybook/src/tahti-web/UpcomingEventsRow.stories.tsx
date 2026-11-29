@@ -1,9 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { UpcomingEvent } from '@tahti-web/api/upcoming-events';
-import {
-  DiscoverNextEvents,
-  UpcomingEventsStrip,
-} from '@tahti-web/components/discover/UpcomingEventsRow';
+import { UpcomingEventsStrip } from '@tahti-web/components/discover/UpcomingEventsRow';
 import { WidgetCard } from '@tahti-web/components/discover/WidgetCard';
 import { expect, userEvent, within } from 'storybook/test';
 
@@ -142,20 +139,5 @@ export const EmptyWidget: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByText('No upcoming events yet.')).toBeVisible();
     await expect(canvas.queryByTestId('upcoming-events')).toBeNull();
-  },
-};
-
-/** The top of Discover → Events, from the mock upcoming list. */
-export const NextEventsRow: Story = {
-  args: { events: [] },
-  decorators: [withTahtiRouter('/discover?tab=events')],
-  render: () => <DiscoverNextEvents />,
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const row = await canvas.findByTestId('discover-next-events');
-    await expect(within(row).getByText('Next events')).toBeVisible();
-    await expect(
-      within(row).getByText('Aurora Drift b2b Northern Lights'),
-    ).toBeVisible();
   },
 };

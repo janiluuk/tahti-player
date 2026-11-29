@@ -301,8 +301,6 @@ export function NewReleasesRow() {
     <ListenSection
       data-testid="listen-new-releases"
       title={t('listen.newReleases')}
-      badge={t('listen.releasesBadge')}
-      badgeColor="purple"
       status={releases.status}
       empty={items.length === 0}
       emptyTitle={t('listen.noReleasesYet')}
@@ -313,8 +311,6 @@ export function NewReleasesRow() {
         data-testid="listen-new-releases"
         title={t('listen.newReleases')}
         filterable={false}
-        badge={t('listen.releasesBadge')}
-        badgeColor="purple"
         items={items}
         labels={rowLabels}
         renderItem={({ release }: ReleaseRowItem) => (

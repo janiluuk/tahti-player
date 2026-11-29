@@ -20,27 +20,33 @@ async function opensFirstEvent(page: Page, cards: Locator): Promise<void> {
   ).toBeVisible();
 }
 
-test('Discover → Events opens with the next events first, soonest first', async ({
+test('Discover → Events lists the events once, soonest first', async ({
   page,
 }) => {
   await page.goto('/discover?tab=events');
   const panel = page.getByTestId('discover-events');
-  const next = panel.getByTestId('discover-next-events');
-  await expect(next).toBeVisible();
-  await expect(next.getByTestId('event-card-start').first()).toBeVisible();
+  const list = panel.getByTestId('discover-events-list');
+  await expect(list).toBeVisible();
+  await expect(panel.getByTestId('discover-next-events')).toHaveCount(0);
 
-  const times = await startTimes(next);
+  const times = (
+    await list
+      .locator('time')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('datetime') ?? ''),
+      )
+  ).map((value) => new Date(value).getTime());
   expect(times.length).toBeGreaterThan(0);
   expect(times.every((time) => !Number.isNaN(time))).toBe(true);
   expect(times).toEqual([...times].sort((a, b) => a - b));
 
-  const list = panel.getByTestId('discover-events-list');
-  await expect(list).toBeVisible();
-  const nextBox = (await next.boundingBox())!;
-  const listBox = (await list.boundingBox())!;
-  expect(nextBox.y + nextBox.height).toBeLessThanOrEqual(listBox.y);
-
-  await opensFirstEvent(page, next);
+  const first = list.getByRole('heading', { level: 3 }).first();
+  const name = (await first.textContent())!.trim();
+  await first.getByRole('link').click();
+  await expect(page).toHaveURL(/\/events\/[^/?]+/);
+  await expect(
+    page.getByRole('heading', { name, exact: true }).first(),
+  ).toBeVisible();
 });
 
 test('Discover shows the Upcoming events widget and a card opens the event', async ({

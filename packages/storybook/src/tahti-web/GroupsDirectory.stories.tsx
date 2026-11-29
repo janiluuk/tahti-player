@@ -42,7 +42,7 @@ export const SearchFilters: Story = {
     const canvas = within(canvasElement);
     await canvas.findByRole('link', { name: 'Ambient Lab' });
     await userEvent.type(
-      canvas.getByRole('textbox', { name: 'Search groups' }),
+      canvas.getByRole('searchbox', { name: 'Search groups' }),
       'vinyl',
     );
     await expect(

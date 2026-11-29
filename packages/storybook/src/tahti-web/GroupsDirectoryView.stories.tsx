@@ -36,7 +36,7 @@ export const SearchNoMatch: Story = {
     const canvas = within(canvasElement);
     await canvas.findByRole('link', { name: 'Trance Mixes and DJ Sets' });
     await userEvent.type(
-      canvas.getByRole('textbox', { name: 'Search groups' }),
+      canvas.getByRole('searchbox', { name: 'Search groups' }),
       'zzzz-no-such-group',
     );
     await expect(
