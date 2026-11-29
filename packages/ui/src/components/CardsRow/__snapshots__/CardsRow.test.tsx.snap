@@ -236,7 +236,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       transition="[object Object]"
     >
       <div
-        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-all w-46 text-primary-foreground bg-primary"
+        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"
         data-layout="card"
         data-surface="brand"
         data-testid="card"
@@ -328,7 +328,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       transition="[object Object]"
     >
       <div
-        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-all w-46 text-primary-foreground bg-primary"
+        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"
         data-layout="card"
         data-surface="brand"
         data-testid="card"
@@ -420,7 +420,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       transition="[object Object]"
     >
       <div
-        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-all w-46 text-primary-foreground bg-primary"
+        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"
         data-layout="card"
         data-surface="brand"
         data-testid="card"
@@ -512,7 +512,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       transition="[object Object]"
     >
       <div
-        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-all w-46 text-primary-foreground bg-primary"
+        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"
         data-layout="card"
         data-surface="brand"
         data-testid="card"
@@ -604,7 +604,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       transition="[object Object]"
     >
       <div
-        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-all w-46 text-primary-foreground bg-primary"
+        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"
         data-layout="card"
         data-surface="brand"
         data-testid="card"
@@ -696,7 +696,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       transition="[object Object]"
     >
       <div
-        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-all w-46 text-primary-foreground bg-primary"
+        class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"
         data-layout="card"
         data-surface="brand"
         data-testid="card"

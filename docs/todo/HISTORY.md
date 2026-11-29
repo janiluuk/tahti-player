@@ -6896,4 +6896,6 @@ build, focused settings/UI tests, type checks and lint passed. CI follow-up:
 the release-visual-defaults story now imports its owning panel directly, keeping
 the settings entry lazy while restoring the Storybook module contract. The
 General story awaits its lazy panel, and calendar stories use an explicit month
-with fixtures instead of depending on the wall clock.
+with fixtures instead of depending on the wall clock. CardGrid, CardsRow, and
+Tabs snapshots now record the intentional `transition-all` to
+`transition-shadow` change.
