@@ -106,6 +106,7 @@ function CopyCommentsButton({ comments }: { comments: MapComment[] }) {
       multiline
     >
       <Button
+        variant="secondary"
         aria-description="Copy all comments as plain text, each with its page route and screenshot link, ready to paste back into a chat"
         size="sm"
         onClick={copy}

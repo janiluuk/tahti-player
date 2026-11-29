@@ -194,6 +194,7 @@ export function WidgetCard({
             {artist.bio ?? i18n.t('web:batch57.discoverArtistMusic')}
           </p>
           <ButtonLink
+            variant="secondary"
             to="/channel/$slug"
             params={{ slug: artist.channelSlug }}
             size="sm"

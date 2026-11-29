@@ -14,6 +14,7 @@ import {
   isValidHeaderBackdropUrl,
   resolvePublicVisualizerPreset,
 } from '../api/channel-design';
+import { normalizeColorScheme, schemeControlCssVars } from '../lib/colorScheme';
 import { isSafeChannelLinkUrl } from '../lib/safeHref';
 import { ChannelSlideshowBackdrop } from './ChannelSlideshowBackdrop';
 import { ChannelVisualizer, type VisualColorScheme } from './ChannelVisualizer';
@@ -323,7 +324,12 @@ export function ChannelBackdropCard({
               }`
             : ''
         }`}
-        style={{ color: fg }}
+        style={{
+          ...schemeControlCssVars(
+            normalizeColorScheme({ accent, highlight, bg, text: fg }),
+          ),
+          color: fg,
+        }}
       >
         <div className="flex flex-wrap items-center gap-4 sm:gap-6">
           {avatarVisible || showOffFeatures ? (

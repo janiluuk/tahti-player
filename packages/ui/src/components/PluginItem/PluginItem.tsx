@@ -172,6 +172,7 @@ export const PluginItem: FC<PluginItemProps> = ({
         {onViewDetails && (
           <Tooltip content="Configure" side="top">
             <Button
+              variant="secondary"
               data-testid="plugin-action-view-details"
               size="icon-sm"
               onClick={onViewDetails}
@@ -185,6 +186,7 @@ export const PluginItem: FC<PluginItemProps> = ({
         {onReload && !isLoading && (
           <Tooltip content="Reload" side="top">
             <Button
+              variant="secondary"
               data-testid="plugin-action-reload"
               size="icon-sm"
               onClick={onReload}

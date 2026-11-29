@@ -317,7 +317,9 @@ export function ImportWizard({
             </Button>
           ) : null}
           {step === 'progress' && (done === total || error) ? (
-            <Button onClick={onClose}>{t('actions.close')}</Button>
+            <Button variant="secondary" onClick={onClose}>
+              {t('actions.close')}
+            </Button>
           ) : null}
         </div>
       }

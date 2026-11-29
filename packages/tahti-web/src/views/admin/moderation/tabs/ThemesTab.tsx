@@ -294,6 +294,7 @@ export function ThemesTab() {
                   {theme.visibility === 'PENDING_REVIEW' ? (
                     <>
                       <Button
+                        variant="secondary"
                         size="sm"
                         disabled={
                           !canApproveTheme(theme) || busyId === theme.id

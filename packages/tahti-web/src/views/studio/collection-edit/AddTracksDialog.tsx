@@ -156,6 +156,7 @@ export function AddTracksDialog({
                       </p>
                     </div>
                     <Button
+                      variant="secondary"
                       size="sm"
                       disabled={Boolean(notReady) || addBusyId === sound.id}
                       aria-label={

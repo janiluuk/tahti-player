@@ -208,6 +208,7 @@ export function GroupDetailView({ slug }: { slug: string }) {
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <ButtonLink
+                variant="secondary"
                 to="/u/$username/c/$slug"
                 params={{
                   username: group.createdBy.username,

@@ -125,6 +125,7 @@ export const PluginStoreItem: FC<PluginStoreItemProps> = ({
       >
         {isInstalling ? (
           <Button
+            variant="secondary"
             disabled
             size={buttonSize}
             className={cn(compact ? 'w-20' : 'w-28', 'disabled:opacity-100')}
@@ -144,6 +145,7 @@ export const PluginStoreItem: FC<PluginStoreItemProps> = ({
           </Button>
         ) : (
           <Button
+            variant="secondary"
             onClick={onInstall}
             size={buttonSize}
             className={compact ? 'w-20' : 'w-28'}

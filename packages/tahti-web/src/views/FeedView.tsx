@@ -326,7 +326,7 @@ export function FeedView({ embedded = false }: { embedded?: boolean }) {
     if (item.kind === 'track') {
       const playable = trackPlayable(item);
       play_ = playable ? (
-        <Button onClick={() => play(playable)}>
+        <Button variant="secondary" onClick={() => play(playable)}>
           <PlayIcon size={15} aria-hidden className="mr-1.5" />
           {t('actions.play')}
         </Button>
@@ -334,7 +334,10 @@ export function FeedView({ embedded = false }: { embedded?: boolean }) {
     } else if (item.kind === 'release') {
       const [first, ...rest] = releaseFeedPlayables[item.id] ?? [];
       play_ = first ? (
-        <Button onClick={() => play(first, { enqueueRest: rest })}>
+        <Button
+          variant="secondary"
+          onClick={() => play(first, { enqueueRest: rest })}
+        >
           <PlayIcon size={15} aria-hidden className="mr-1.5" />
           {t('actions.play')}
         </Button>

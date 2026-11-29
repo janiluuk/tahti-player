@@ -24,6 +24,7 @@ export const TopBarNavigation: FC<TopBarNavigationProps> = ({
     <div className="flex flex-row items-center gap-2">
       <Tooltip content={labels.back} side="top">
         <Button
+          variant="secondary"
           size="icon-sm"
           disabled={!canGoBack}
           onClick={onBack}
@@ -34,6 +35,7 @@ export const TopBarNavigation: FC<TopBarNavigationProps> = ({
       </Tooltip>
       <Tooltip content={labels.forward} side="top">
         <Button
+          variant="secondary"
           size="icon-sm"
           disabled={!canGoForward}
           onClick={onForward}

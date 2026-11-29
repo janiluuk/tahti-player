@@ -185,6 +185,7 @@ export function LedgerPanel({
             side="top"
           >
             <Button
+              variant="secondary"
               size="icon-sm"
               onClick={() => setShowForm((v) => !v)}
               aria-label={

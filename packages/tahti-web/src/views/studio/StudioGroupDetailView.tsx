@@ -415,6 +415,7 @@ function GroupDetail({ slug }: Props) {
                     </Link>
                     <div className="flex gap-1">
                       <Button
+                        variant="secondary"
                         size="sm"
                         disabled={busyId === request.id}
                         onClick={() => void resolveRequest(request, 'APPROVE')}
@@ -479,6 +480,7 @@ function GroupDetail({ slug }: Props) {
                     </div>
                     <div className="flex gap-1">
                       <Button
+                        variant="secondary"
                         size="sm"
                         disabled={busyId === submission.id}
                         onClick={() =>
