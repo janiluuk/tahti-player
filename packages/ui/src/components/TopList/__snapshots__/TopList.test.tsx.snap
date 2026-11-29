@@ -47,7 +47,7 @@ exports[`TopList > (Snapshot) renders a list of albums with their artists 1`] = 
           </div>
         </div>
         <div
-          class="bg-primary/50 text-foreground min-w-fit px-2 py-1 text-sm whitespace-nowrap tabular-nums"
+          class="bg-primary/30 text-foreground min-w-fit px-2 py-1 text-sm whitespace-nowrap tabular-nums"
           data-testid="top-list-value"
           style="width: 100%;"
         >
@@ -127,7 +127,7 @@ exports[`TopList > (Snapshot) renders a list of albums with their artists 1`] = 
           </div>
         </div>
         <div
-          class="bg-primary/50 text-foreground min-w-fit px-2 py-1 text-sm whitespace-nowrap tabular-nums"
+          class="bg-primary/30 text-foreground min-w-fit px-2 py-1 text-sm whitespace-nowrap tabular-nums"
           data-testid="top-list-value"
           style="width: 50%;"
         >
@@ -180,7 +180,7 @@ exports[`TopList > (Snapshot) renders a list of artists 1`] = `
           </div>
         </div>
         <div
-          class="bg-primary/50 text-foreground min-w-fit px-2 py-1 text-sm whitespace-nowrap tabular-nums"
+          class="bg-primary/30 text-foreground min-w-fit px-2 py-1 text-sm whitespace-nowrap tabular-nums"
           data-testid="top-list-value"
           style="width: 100%;"
         >
@@ -254,7 +254,7 @@ exports[`TopList > (Snapshot) renders a list of artists 1`] = `
           </div>
         </div>
         <div
-          class="bg-primary/50 text-foreground min-w-fit px-2 py-1 text-sm whitespace-nowrap tabular-nums"
+          class="bg-primary/30 text-foreground min-w-fit px-2 py-1 text-sm whitespace-nowrap tabular-nums"
           data-testid="top-list-value"
           style="width: 50%;"
         >
@@ -291,7 +291,7 @@ exports[`TopList > (Snapshot) renders a list of artists 1`] = `
           </div>
         </div>
         <div
-          class="bg-primary/50 text-foreground min-w-fit px-2 py-1 text-sm whitespace-nowrap tabular-nums"
+          class="bg-primary/30 text-foreground min-w-fit px-2 py-1 text-sm whitespace-nowrap tabular-nums"
           data-testid="top-list-value"
           style="width: 25%;"
         >

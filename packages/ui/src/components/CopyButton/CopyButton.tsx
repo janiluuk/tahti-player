@@ -85,6 +85,7 @@ const CopyButtonImpl: FC<CopyButtonProps> = ({
   const button = (
     <Tooltip content={accessibleLabel} side="top">
       <Button
+        variant="secondary"
         size={size ?? (label ? 'sm' : 'icon-sm')}
         onClick={() => void handleCopy()}
         aria-label={accessibleLabel}

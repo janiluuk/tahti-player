@@ -114,7 +114,12 @@ export function DownloadGateDialog({
             label={t('actions.followArtist', { name: artist.displayName })}
           >
             {signedIn ? (
-              <Button size="xs" disabled={busy} onClick={() => void follow()}>
+              <Button
+                variant="secondary"
+                size="xs"
+                disabled={busy}
+                onClick={() => void follow()}
+              >
                 {t('actions.follow')}
               </Button>
             ) : (

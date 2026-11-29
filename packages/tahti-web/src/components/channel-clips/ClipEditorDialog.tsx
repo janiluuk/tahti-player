@@ -336,7 +336,9 @@ export function ClipEditorDialog({
         {loading ? (
           <p role="status">{t('clipEditor.loadingAudio')}</p>
         ) : !source ? (
-          <Button onClick={() => void load()}>{t('clipEditor.retry')}</Button>
+          <Button variant="secondary" onClick={() => void load()}>
+            {t('clipEditor.retry')}
+          </Button>
         ) : (
           <div className="mt-4 flex flex-col gap-5">
             <section
@@ -585,6 +587,7 @@ export function ClipEditorDialog({
                 </InlineError>
               )}
               <Button
+                variant="secondary"
                 disabled={!valid || busy || Boolean(pending)}
                 onClick={() => void renderPreview()}
               >

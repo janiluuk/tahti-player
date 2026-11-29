@@ -45,9 +45,6 @@ import { Eyebrow } from '../tahti/Eyebrow';
 import { ArtistBackgroundMusicButton } from './ArtistBackgroundMusicButton';
 import { useArtistBlock } from './ArtistBlockButton';
 
-const headerButtonClass =
-  'bg-background border-border rounded-md border-(length:--border-width)';
-
 type Artist = PublicProfile['artist'];
 
 function ArtistMoreMenu({
@@ -107,12 +104,11 @@ function ArtistMoreMenu({
         tooltip={{ content: t('artistMore.more'), side: 'top' }}
         trigger={
           <Button
-            variant="text"
+            variant="secondary"
             size="icon-sm"
             aria-label={t('artistMore.moreActions', {
               name: artist.displayName,
             })}
-            className={headerButtonClass}
           >
             <MoreHorizontalIcon size={16} aria-hidden />
           </Button>
@@ -235,7 +231,6 @@ export function ArtistHeaderActions({
       <ArtistBackgroundMusicButton
         url={profile.backgroundMusicUrl}
         artistName={artist.displayName}
-        className={headerButtonClass}
       />
       {!isSelf && subscriptionsOn ? (
         <NewsletterSubscribeToggle
@@ -257,17 +252,11 @@ export function ArtistHeaderActions({
           search={{ edit: true }}
           size="sm"
           variant="secondary"
-          className={headerButtonClass}
         >
           {t('artistProfileSections.editDesign')}
         </ButtonLink>
       ) : isOwner ? (
-        <Button
-          size="sm"
-          variant="secondary"
-          className={headerButtonClass}
-          onClick={onEditLook}
-        >
+        <Button size="sm" variant="secondary" onClick={onEditLook}>
           {t('artistProfileSections.editLook')}
         </Button>
       ) : null}

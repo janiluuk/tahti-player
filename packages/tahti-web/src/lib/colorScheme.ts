@@ -132,3 +132,30 @@ export function readableMuted(scheme: NormalizedColorScheme): string {
   const ratio = contrastRatio(scheme.muted, scheme.bg);
   return ratio === null || ratio >= 4.5 ? scheme.muted : scheme.text;
 }
+
+function moreContrasting(fill: string, a: string, b: string): string {
+  return (contrastRatio(fill, a) ?? 0) >= (contrastRatio(fill, b) ?? 0) ? a : b;
+}
+
+/** Button tokens for controls sitting on a surface painted with `scheme`, so
+ * the theme's own primary/secondary never clash with a designer's colours:
+ * the accent fills primary buttons when it stands out from the background
+ * (WCAG 1.4.11, 3:1), the text colour does otherwise, and secondary buttons
+ * are a tint of the text colour that lets the backdrop show through. */
+export function schemeControlCssVars(
+  scheme: NormalizedColorScheme,
+): Record<string, string> {
+  const fill =
+    (contrastRatio(scheme.accent, scheme.bg) ?? 0) >= 3
+      ? scheme.accent
+      : scheme.text;
+  return {
+    '--primary': fill,
+    '--primary-foreground': moreContrasting(fill, scheme.bg, scheme.text),
+    '--secondary': `color-mix(in srgb, ${scheme.text} 14%, transparent)`,
+    '--secondary-foreground': scheme.text,
+    '--foreground': scheme.text,
+    '--border': `color-mix(in srgb, ${scheme.text} 45%, transparent)`,
+    '--shadow-color': `color-mix(in srgb, ${scheme.bg} 60%, black)`,
+  };
+}

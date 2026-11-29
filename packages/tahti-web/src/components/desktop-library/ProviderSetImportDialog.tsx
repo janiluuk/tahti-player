@@ -409,7 +409,7 @@ export function ProviderSetImportDialog({
           </Button>
         ) : null}
         {state.phase === 'done' && state.failedCount > 0 ? (
-          <Button onClick={state.retryFailed}>
+          <Button variant="secondary" onClick={state.retryFailed}>
             {t('providerSetImportDialogBatch30.retryTracks', {
               count: state.failedCount,
               n: formatCount(state.failedCount),

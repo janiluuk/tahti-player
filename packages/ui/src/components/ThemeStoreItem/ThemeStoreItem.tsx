@@ -177,12 +177,18 @@ export const ThemeStoreItem: FC<ThemeStoreItemProps> = ({
           {showInstallButton ? (
             <div className="shrink-0">
               {isInstalling ? (
-                <Button disabled size="sm" className="min-w-24">
+                <Button
+                  variant="secondary"
+                  disabled
+                  size="sm"
+                  className="min-w-24"
+                >
                   <Loader size="sm" />
                   <span className="ml-2">{installing}</span>
                 </Button>
               ) : (
                 <Button
+                  variant="secondary"
                   size="sm"
                   onClick={onInstall}
                   className="min-w-24"
@@ -198,6 +204,7 @@ export const ThemeStoreItem: FC<ThemeStoreItemProps> = ({
           ) : (
             <Tooltip content={installed}>
               <Button
+                variant="secondary"
                 size="icon-sm"
                 disabled
                 aria-label={installed}

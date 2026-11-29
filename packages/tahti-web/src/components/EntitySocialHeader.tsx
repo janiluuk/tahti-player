@@ -20,6 +20,7 @@ import {
   colorSchemeCssVars,
   normalizeColorScheme,
   readableMuted,
+  schemeControlCssVars,
   type LooseColorScheme,
 } from '../lib/colorScheme';
 import { ChannelVisualizer } from './ChannelVisualizer';
@@ -125,6 +126,17 @@ export type EntitySocialHeaderProps = {
   'data-testid'?: string;
 };
 
+/** Captures the fill and its text colour on the header so the actions row
+ * can swap them without its own `--primary` referring back to itself. */
+const primaryFillSurface =
+  '[--header-fill:var(--primary)] [--header-ink:var(--primary-foreground)]';
+
+/** On a primary-filled header a primary button would vanish into the fill,
+ * so primary buttons invert to ink-on-fill and secondary ones become an ink
+ * tint over it. */
+const primaryFillControls =
+  '[--primary:var(--header-ink)] [--primary-foreground:var(--header-fill)] [--secondary:color-mix(in_oklch,var(--header-ink)_14%,transparent)] [--secondary-foreground:var(--header-ink)] [--foreground:var(--header-ink)] [--border:color-mix(in_oklch,var(--header-ink)_55%,transparent)]';
+
 /**
  * Entity header for artist / channel / collection pages. Uses the channel
  * color scheme when provided; otherwise falls back to theme `bg-primary`.
@@ -212,6 +224,7 @@ export function EntitySocialHeader({
         muted: scheme.muted,
       }
     : undefined;
+  const onPrimaryFill = !scheme && !hasDesignedBackdrop && !themed;
   const gradientBackground =
     gradientOverride ??
     (scheme
@@ -229,6 +242,7 @@ export function EntitySocialHeader({
           (themed
             ? 'bg-background-secondary text-foreground'
             : 'bg-primary text-primary-foreground'),
+        onPrimaryFill && primaryFillSurface,
         className,
       )}
       style={schemeStyle}
@@ -540,7 +554,9 @@ export function EntitySocialHeader({
             className={cn(
               'z-10 flex max-w-full shrink-0 flex-wrap items-center gap-2 self-start sm:justify-end',
               compactOnPhone && 'max-sm:basis-full',
+              onPrimaryFill && primaryFillControls,
             )}
+            style={scheme ? schemeControlCssVars(scheme) : undefined}
             data-testid="entity-social-header-actions"
           >
             {actions}

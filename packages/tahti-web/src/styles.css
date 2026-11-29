@@ -147,6 +147,18 @@ body,
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .tahti-radio-now-playing-change {
+    animation: tahti-full-player-title-slide-up 480ms ease-out both;
+  }
+
+  .tahti-radio-layout-change {
+    animation: tahti-full-player-title-fade 400ms ease-out both;
+  }
+
+  .tahti-radio-cover-change {
+    animation: tahti-full-player-title-fade 600ms ease-out both;
+  }
+
   .tahti-full-player-backdrop-drift {
     animation: tahti-full-player-backdrop-drift 72s ease-in-out infinite
       alternate;

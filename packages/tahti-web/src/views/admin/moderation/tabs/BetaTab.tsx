@@ -184,6 +184,7 @@ export function BetaTab() {
                     {app.status === 'PENDING' && (
                       <>
                         <Button
+                          variant="secondary"
                           className="gap-1.5"
                           size="sm"
                           onClick={() => openApprove(app)}
