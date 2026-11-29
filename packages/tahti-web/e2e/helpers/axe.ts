@@ -71,10 +71,15 @@ export async function expectNoSeriousAxeViolations(
   expect(blocking, JSON.stringify(blocking, null, 2)).toEqual([]);
 }
 
-/** Waits for the page's heading and for lazy content to settle before a scan. */
+/** Waits for the active surface's heading and for lazy content to settle before a scan. */
 export async function settle(page: Page): Promise<void> {
-  await expect(page.getByRole('main').first()).toBeVisible();
-  await expect(page.locator('h1').first()).toBeAttached();
+  const surface = page
+    .getByRole('main')
+    .first()
+    .or(page.getByRole('dialog').first())
+    .first();
+  await expect(surface).toBeVisible();
+  await expect(surface.getByRole('heading').first()).toBeAttached();
   await page.waitForLoadState('networkidle').catch(() => undefined);
   await page.evaluate(
     () =>

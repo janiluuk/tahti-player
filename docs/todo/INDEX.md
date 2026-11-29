@@ -39,6 +39,7 @@ Split out of [next-50.md](next-50.md). One file per slice. The parent file stays
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
+| open    | [master-settings-a11y-ci.md](master-settings-a11y-ci.md) | Settings axe journeys time out because the shared settle helper only recognizes main surfaces |
 | partial | [seo-canonical-host.md](seo-canonical-host.md) | Apex host, OG image, per-route canonical for crawlers (0.0.474); left (tahti-org): stack APP_URL, stable collection OG image URLs, raster channel OG images |
 | blocked | [radio-admin-playlist-ux.md](radio-admin-playlist-ux.md) | Manager UX done (on-air by sound id, order, phone layout, short labels); left (tahti-org): store now-playing sound id so "Next:" stops matching by title |
 | partial | [ui-performance-audit.md](ui-performance-audit.md) | Screen-sized backdrops, still mode without GPU, no per-tick table re-render (0.0.475, 10-13 → 60 fps in software mode); shared matchMedia cache (0.0.485), event banner still path + live frame monitor (0.0.487); event page 60 fps without GPU; left: Firefox on a real software-WebGL machine |
