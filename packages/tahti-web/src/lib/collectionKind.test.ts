@@ -52,3 +52,12 @@ describe('collectionKind', () => {
     ).toBe('album');
   });
 });
+
+describe('collectionKind with Studio rows', () => {
+  it('accepts rows without a type', () => {
+    expect(collectionKind({ style: 'PLAYLIST', name: '2026 sets' })).toBe(
+      'dj-set',
+    );
+    expect(collectionKind({ style: 'PLAYLIST', name: 'Warmup' })).toBe('other');
+  });
+});

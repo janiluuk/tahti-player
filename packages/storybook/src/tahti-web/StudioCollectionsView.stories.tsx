@@ -50,6 +50,17 @@ function withRichCollections(base: StudioCollection[]): StudioCollection[] {
       visibility: 'PRIVATE',
       itemCount: 3,
     },
+    {
+      ...template,
+      id: 'mock-collection-2026-sets',
+      slug: '2026-sets',
+      name: '2026 sets',
+      description: 'Club and festival recordings from this year.',
+      style: 'PLAYLIST',
+      isPublic: true,
+      visibility: 'PUBLIC',
+      itemCount: 5,
+    },
   ];
 }
 
@@ -119,5 +130,17 @@ export const QuickCreateMobile: Story = {
     const dialog = await findDialog(canvasElement, 'New collection');
     await expect(dialog.getByRole('textbox', { name: 'Title' })).toBeVisible();
     await expect(dialog.getByLabelText('Collection style')).toBeVisible();
+  },
+};
+
+export const DjSetsFilter: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await canvas.findByRole('link', { name: 'Midnight Archive' });
+    await userEvent.click(canvas.getByRole('tab', { name: /DJ sets/ }));
+    await expect(canvas.getByRole('link', { name: '2026 sets' })).toBeVisible();
+    await expect(
+      canvas.queryByRole('link', { name: 'Private drafts' }),
+    ).toBeNull();
   },
 };
