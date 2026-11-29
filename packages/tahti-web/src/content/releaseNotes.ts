@@ -104,6 +104,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         label: 'Studio',
         highlights: [
           'Studio → Collections lists a playlist called “Sets” or “2026 sets” under DJ sets, the same way your artist page shows it.',
+          'Tracks and sets you import from hearthis.at keep their hearthis.at cover art instead of getting a stock cover.',
           'Your channel has its own Studio tab: its design, 24/7 radio, who can find it and its address each sit one tap away in a row of sub-tabs, instead of being split between Broadcast and Profile.',
           'Studio → Profile is a row of five tabs instead of a page of cards: your name, story and band members are on one page with one Save, release visuals sit with your branding, and the gallery and press kit share a page.',
           'Studio → Music opens on Tracks. Each track shows a coloured status (processing, failed, public or private), types are tabs above the search, and the compact layout has larger cover art and easier-to-read text.',

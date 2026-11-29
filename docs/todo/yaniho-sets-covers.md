@@ -18,7 +18,7 @@ Report (2026-11-26): Yaniho's imported DJ sets have no cover art and cannot be f
 2. **"2026 sets" was not a DJ set (fixed in tahti-web).** `collectionKind` only matched names starting with "Set", so "2026 sets" sat in the Playlists grid instead of the DJ sets tab.
 3. **Studio "DJ sets" filter showed 0 (fixed in tahti-web).** Studio → Collections bucketed by `style` only; both set collections are `PLAYLIST`. The filter now uses the artist page's `collectionKind` guess for generic playlists, so both surfaces agree.
 4. **Link page set cover 403 (tahti-org).** `apps/api/src/lib/link-page.ts` builds `linkPage.sets[].coverUrl` from the raw `Collection.coverUrl` column and only falls back to `publicMediaUrl(coverKey)` (unsigned). `collections/` objects are private, so `yaniho-249276-9675121` returns 403 on `https://tahti.live/u/yaniho` (tahti-web now shows the default artwork there). For `sets` the link page shows preset `artwork-05.webp` while the profile shows the uploaded `coverKey` PNG.
-5. **Imported sets without their own artwork (data).** Three set sounds have preset banners (`artwork-03`, `-05`, `-15`) although hearthis.at has artwork for them; the hearthis import did not copy it.
+5. **Imported sets without their own artwork (data).** Three set sounds have preset banners (`artwork-03`, `-05`, `-15`) although hearthis.at has artwork for them; the hearthis import did not copy it. Code fix on tahti-org branch `agent/next20-org-c` (unmerged): the full-audio import (`apps/worker/src/jobs/hearthis-import.ts`) now sets `bannerUrl`, and both import paths use `hearthisTrackArtworkUrl` (`artwork_url_retina`, `artwork_url`, `thumb_hires`, `thumb`). Existing rows still need the ops step below.
 
 ## Left to do
 
