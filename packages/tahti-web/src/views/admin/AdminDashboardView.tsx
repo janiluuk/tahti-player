@@ -26,6 +26,10 @@ import { fetchAdminDashboard, type AdminDashboard } from '../../api/admin';
 import { AdminGate } from '../../components/AdminGate';
 import { AdminPageLayout } from '../../components/AdminNav';
 import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
+import {
+  PHONE_SCROLL_TAB_LIST,
+  TabStripInView,
+} from '../../components/SectionTabs';
 import { StudioPanel } from '../../components/StudioPanel';
 import { dateLocaleTag } from '../../lib/locale';
 import { useSnapshotFetch } from '../../lib/useSnapshotFetch';
@@ -43,14 +47,7 @@ import { CronHistoryDialog } from './status/CronHistoryDialog';
 import { QueuesJobsPanel } from './status/QueuesJobsPanel';
 import { WorkersPanel } from './status/WorkersPanel';
 
-function healthChip(
-  ok: boolean,
-  labels: { ok: string; down: string },
-): { label: string; color: 'green' | 'orange' } {
-  return ok
-    ? { label: labels.ok, color: 'green' }
-    : { label: labels.down, color: 'orange' };
-}
+type HealthChip = { label: string; color: 'green' | 'orange' };
 
 function useScrollToHash(hash: string) {
   useEffect(() => {
@@ -67,19 +64,38 @@ function useScrollToHash(hash: string) {
 
 function HealthTab({ data }: { data: AdminDashboard }) {
   const { t } = useTranslation('web');
-  const healthRows = [
-    [t('adminDashboard.healthIcecast'), data.health.icecast === 'up'],
-    [t('adminDashboard.healthMinio'), data.health.minio === 'up'],
+  const serviceChip = (ok: boolean): HealthChip =>
+    ok
+      ? { label: t('adminDashboard.ok'), color: 'green' }
+      : { label: t('adminDashboard.down'), color: 'orange' };
+  const failedPayouts = data.health.failedFanSubPayouts;
+  // Payouts are a job outcome, not a service, so the chip counts failures
+  // instead of reading as a service being down.
+  const healthRows: readonly (readonly [string, HealthChip])[] = [
+    [
+      t('adminDashboard.healthIcecast'),
+      serviceChip(data.health.icecast === 'up'),
+    ],
+    [t('adminDashboard.healthMinio'), serviceChip(data.health.minio === 'up')],
     [
       t('adminDashboard.healthPostgresBackup'),
-      data.health.postgresBackupAgeHours != null &&
-        data.health.postgresBackupAgeHours <= 26,
+      serviceChip(
+        data.health.postgresBackupAgeHours != null &&
+          data.health.postgresBackupAgeHours <= 26,
+      ),
     ],
     [
-      t('adminDashboard.healthFanSubPayouts'),
-      data.health.failedFanSubPayouts === 0,
+      t('uxFollowupsAdmin.failedFanSubPayouts'),
+      failedPayouts === 0
+        ? { label: t('uxFollowupsAdmin.noneFailed'), color: 'green' }
+        : {
+            label: t('uxFollowupsAdmin.failedCount', {
+              count: failedPayouts,
+            }),
+            color: 'orange',
+          },
     ],
-  ] as const;
+  ];
 
   const kpiRows = [
     [
@@ -109,23 +125,17 @@ function HealthTab({ data }: { data: AdminDashboard }) {
         compact
       >
         <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2 xl:grid-cols-4">
-          {healthRows.map(([label, ok]) => {
-            const chip = healthChip(ok, {
-              ok: t('adminDashboard.ok'),
-              down: t('adminDashboard.down'),
-            });
-            return (
-              <div
-                key={label}
-                className="flex items-center justify-between gap-2 text-sm"
-              >
-                <span className="min-w-0 truncate">{label}</span>
-                <Badge variant="pill" color={chip.color}>
-                  {chip.label}
-                </Badge>
-              </div>
-            );
-          })}
+          {healthRows.map(([label, chip]) => (
+            <div
+              key={label}
+              className="flex items-center justify-between gap-2 text-sm"
+            >
+              <span className="min-w-0 truncate">{label}</span>
+              <Badge variant="pill" color={chip.color}>
+                {chip.label}
+              </Badge>
+            </div>
+          ))}
         </div>
         <div className="mt-2 flex flex-wrap gap-1">
           <ButtonLink to="/admin/logs" size="sm" variant="text">
@@ -290,14 +300,6 @@ function ActivityTab({
   );
 }
 
-/** On a phone only the selected tab keeps its visible label, so the four
- * tabs stay on one row; the others keep theirs for screen readers. */
-function tabLabel(text: string, selected: boolean) {
-  return (
-    <span className={selected ? undefined : 'max-sm:sr-only'}>{text}</span>
-  );
-}
-
 function jobsProblemCount(data: AdminDashboard): number {
   return (
     data.queues.filter((queue) => queue.failed > 0).length +
@@ -367,68 +369,59 @@ export function AdminDashboardView({ tab }: { tab?: AdminDashboardTab }) {
                 </StudioPanel>
               ) : (
                 <>
-                  <Tabs
-                    variant="underline"
-                    selectedIndex={selectedIndex}
-                    onChange={(index) => {
-                      const next = ADMIN_DASHBOARD_TABS[index] ?? 'health';
-                      void navigate({
-                        to: '/admin',
-                        search: next === 'health' ? {} : { tab: next },
-                        replace: true,
-                      });
-                    }}
-                    listClassName="flex-nowrap overflow-x-auto"
-                    panelClassName="pt-4"
-                    items={[
-                      {
-                        id: 'health',
-                        label: tabLabel(
-                          t('adminDashboard.tabHealth'),
-                          activeTab === 'health',
-                        ),
-                        icon: <HeartPulseIcon size={14} />,
-                        content: <HealthTab data={data} />,
-                      },
-                      {
-                        id: 'jobs',
-                        label: tabLabel(
-                          t('adminDashboard.tabJobs'),
-                          activeTab === 'jobs',
-                        ),
-                        icon: <ServerCogIcon size={14} />,
-                        count: jobsProblemCount(data) || undefined,
-                        content: (
-                          <JobsTab data={data} onOpenCron={setCronJob} />
-                        ),
-                      },
-                      {
-                        id: 'monitoring',
-                        label: tabLabel(
-                          t('adminDashboard.tabMonitoring'),
-                          activeTab === 'monitoring',
-                        ),
-                        icon: <GaugeIcon size={14} />,
-                        content: <MonitoringEmbedPanel />,
-                      },
-                      {
-                        id: 'activity',
-                        label: tabLabel(
-                          t('adminDashboard.tabActivity'),
-                          activeTab === 'activity',
-                        ),
-                        icon: <ActivityIcon size={14} />,
-                        count: data.actionRows.length || undefined,
-                        content: (
-                          <ActivityTab
-                            data={data}
-                            selectedAction={selectedAction}
-                            onSelectAction={setSelectedAction}
-                          />
-                        ),
-                      },
-                    ]}
-                  />
+                  <TabStripInView selectedKey={activeTab}>
+                    <Tabs
+                      variant="underline"
+                      selectedIndex={selectedIndex}
+                      onChange={(index) => {
+                        const next = ADMIN_DASHBOARD_TABS[index] ?? 'health';
+                        void navigate({
+                          to: '/admin',
+                          search: next === 'health' ? {} : { tab: next },
+                          replace: true,
+                        });
+                      }}
+                      listClassName={`${PHONE_SCROLL_TAB_LIST} pb-0`}
+                      tabClassName="shrink-0"
+                      panelClassName="pt-4"
+                      items={[
+                        {
+                          id: 'health',
+                          label: t('adminDashboard.tabHealth'),
+                          icon: <HeartPulseIcon size={14} />,
+                          content: <HealthTab data={data} />,
+                        },
+                        {
+                          id: 'jobs',
+                          label: t('adminDashboard.tabJobs'),
+                          icon: <ServerCogIcon size={14} />,
+                          count: jobsProblemCount(data) || undefined,
+                          content: (
+                            <JobsTab data={data} onOpenCron={setCronJob} />
+                          ),
+                        },
+                        {
+                          id: 'monitoring',
+                          label: t('adminDashboard.tabMonitoring'),
+                          icon: <GaugeIcon size={14} />,
+                          content: <MonitoringEmbedPanel />,
+                        },
+                        {
+                          id: 'activity',
+                          label: t('adminDashboard.tabActivity'),
+                          icon: <ActivityIcon size={14} />,
+                          count: data.actionRows.length || undefined,
+                          content: (
+                            <ActivityTab
+                              data={data}
+                              selectedAction={selectedAction}
+                              onSelectAction={setSelectedAction}
+                            />
+                          ),
+                        },
+                      ]}
+                    />
+                  </TabStripInView>
                   <CronHistoryDialog
                     jobName={cronJob}
                     onClose={() => setCronJob(null)}

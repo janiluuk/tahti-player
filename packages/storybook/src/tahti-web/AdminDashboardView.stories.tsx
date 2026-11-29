@@ -35,7 +35,8 @@ export const Default: Story = {
     await expect(canvas.getByRole('tab', { name: /^Jobs/ })).toBeVisible();
     await expect(canvas.getByRole('tab', { name: 'Monitoring' })).toBeVisible();
     await expect(canvas.getByText(/active members/i)).toBeVisible();
-    await expect(canvas.getByText('Fan-sub payouts')).toBeVisible();
+    await expect(canvas.getByText('Failed fan-sub payouts')).toBeVisible();
+    await expect(canvas.getByText('1 failed')).toBeVisible();
     const live = canvas.getByRole('list', { name: 'Live now (3)' });
     await expect(within(live).getByText('Northern Lights')).toBeVisible();
     await expect(

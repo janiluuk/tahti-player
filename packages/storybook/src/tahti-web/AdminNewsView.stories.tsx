@@ -34,8 +34,8 @@ export const Default: Story = {
     ).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Publish' })).toBeVisible();
     await expect(
-      canvas.getByRole('heading', { name: 'Send a test notification' }),
-    ).toBeVisible();
+      canvas.queryByRole('heading', { name: 'Send a test notification' }),
+    ).toBeNull();
     const dialog = await openDialog(
       canvasElement,
       'Write post',

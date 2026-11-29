@@ -64,11 +64,11 @@ export const Overview: Story = {
       await rows.findByTestId('account-2fa-status'),
     ).toHaveTextContent(/Two-factor (on|off)/);
     for (const name of [
-      'Manage Email',
-      'Manage Sign-in and security',
-      'Manage Devices',
-      'Manage Language',
-      'Manage Your data',
+      'Change email or password',
+      /^(Turn on two-factor|Review sign-in)$/,
+      'See your devices',
+      'Change language',
+      'Download or delete your data',
     ]) {
       await expectVisible(rows.getByRole('button', { name }));
     }
@@ -94,7 +94,7 @@ export const OverviewOpensPrivacy: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Manage Your data' }),
+      canvas.getByRole('button', { name: 'Download or delete your data' }),
     );
     await waitFor(() =>
       expect(

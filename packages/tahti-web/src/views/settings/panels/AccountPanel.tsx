@@ -29,6 +29,10 @@ import { MembershipInvoices } from '../../../components/MembershipInvoices';
 import { MembershipStatusPanel } from '../../../components/MembershipStatusPanel';
 import { PageError, PageLoading } from '../../../components/PageStates';
 import { RestrictionNotices } from '../../../components/RestrictionNotice';
+import {
+  PHONE_SCROLL_TAB_LIST,
+  TabStripInView,
+} from '../../../components/SectionTabs';
 import { useAuthModalStore } from '../../../stores/authModalStore';
 import { useAuthStore } from '../../../stores/authStore';
 import { useSettingsModalStore } from '../../../stores/settingsModalStore';
@@ -159,14 +163,17 @@ export function AccountPanel() {
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <RestrictionNotices />
-      <Tabs
-        key={accountSection ?? 'session'}
-        className="min-w-0"
-        listClassName="border-border flex-wrap gap-1 border-b pb-2"
-        panelClassName="pt-3"
-        defaultIndex={accountTabIndex(accountSection)}
-        items={orderedTabs}
-      />
+      <TabStripInView selectedKey={accountSection ?? 'session'}>
+        <Tabs
+          key={accountSection ?? 'session'}
+          className="min-w-0"
+          listClassName={`${PHONE_SCROLL_TAB_LIST} border-border w-fit max-w-full gap-1 border-b pb-2`}
+          tabClassName="shrink-0"
+          panelClassName="pt-3"
+          defaultIndex={accountTabIndex(accountSection)}
+          items={orderedTabs}
+        />
+      </TabStripInView>
     </div>
   );
 }

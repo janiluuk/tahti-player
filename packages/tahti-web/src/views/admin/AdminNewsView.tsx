@@ -38,7 +38,6 @@ import { ListingDate } from '../../components/ListingDate';
 import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
 import { StudioPanel } from '../../components/StudioPanel';
 import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
-import { AdminTestNotificationPanel } from './AdminTestNotificationPanel';
 
 export function AdminNewsView() {
   const { t } = useTranslation('web');
@@ -320,7 +319,6 @@ export function AdminNewsView() {
                   </ul>
                 )}
               </StudioPanel>
-              <AdminTestNotificationPanel />
             </ViewShell>
 
             <Dialog.Root isOpen={composeOpen} onClose={closeCompose}>

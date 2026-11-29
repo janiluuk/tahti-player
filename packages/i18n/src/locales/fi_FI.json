@@ -2894,7 +2894,6 @@
         "editArtistProfile": "Muokkaa artistiprofiilia",
         "editProfile": "Muokkaa profiilia",
         "accountSettings": "Tilin asetukset",
-        "manageNamed": "Hallinnoi: {{name}}",
         "signInAndSecurity": "Kirjautuminen ja turvallisuus",
         "signInAndSecurityNote": "Salasana, kaksivaiheinen tunnistautuminen ja linkitetyt kirjautumiset.",
         "devicesRowNote": "Näe, missä olet kirjautuneena, ja kirjaa muut laitteet ulos.",
@@ -5499,7 +5498,6 @@
       "healthIcecast": "Icecast / Liquidsoap",
       "healthMinio": "MinIO-tallennus",
       "healthPostgresBackup": "Postgres-varmuuskopio",
-      "healthFanSubPayouts": "Fanijäsenyyden maksut",
       "kpiActiveMembers": "Aktiiviset jäsenet",
       "kpiLiveNow": "Live nyt",
       "kpiBetaQueue": "Beta-jono",
@@ -7677,8 +7675,6 @@
       "users": "Käyttäjät",
       "searchUsers": "Hae käyttäjiä",
       "nameEmailOrUsername": "Nimi, sähköposti tai käyttäjänimi",
-      "filterByRole": "Suodata roolin mukaan",
-      "filterByMembership": "Suodata jäsenyyden mukaan",
       "usernameSuspended": "@{{username}} · jäädytetty",
       "roleBOARD": "Hallitus",
       "roleARTIST": "Artisti",
@@ -15592,6 +15588,23 @@
       "homeProfileSubtitle": "Nimi, esittely ja linkit",
       "scheduleBroadcast": "Ajasta lähetys",
       "designMoreOptions": "Tallenna esiasetukseksi tai palauta"
+    },
+    "uxFollowupsAdmin": {
+      "accountChangeEmailOrPassword": "Vaihda sähköposti tai salasana",
+      "accountTurnOnTwoFactor": "Ota kaksivaiheinen tunnistus käyttöön",
+      "accountReviewSignIn": "Tarkista kirjautuminen",
+      "accountSeeDevices": "Näytä laitteesi",
+      "accountChangeLanguage": "Vaihda kieli",
+      "accountDownloadOrDeleteData": "Lataa tai poista tietosi",
+      "accountCount_one": "{{count}} tili",
+      "accountCount_other": "{{count}} tiliä",
+      "failedFanSubPayouts": "Epäonnistuneet fanitilausten maksut",
+      "noneFailed": "Ei yhtään",
+      "failedCount_one": "{{count}} epäonnistui",
+      "failedCount_other": "{{count}} epäonnistui",
+      "degraded": "Heikentynyt",
+      "unknown": "Tuntematon",
+      "skipped": "Ohitettu"
     }
   },
   "studioEditor": {

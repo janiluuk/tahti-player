@@ -2894,7 +2894,6 @@
         "editArtistProfile": "Edit artist profile",
         "editProfile": "Edit profile",
         "accountSettings": "Account settings",
-        "manageNamed": "Manage {{name}}",
         "signInAndSecurity": "Sign-in and security",
         "signInAndSecurityNote": "Password, two-factor authentication and linked logins.",
         "devicesRowNote": "See where you're signed in and sign out other devices.",
@@ -5506,7 +5505,6 @@
       "healthIcecast": "Icecast / Liquidsoap",
       "healthMinio": "MinIO storage",
       "healthPostgresBackup": "Postgres backup",
-      "healthFanSubPayouts": "Fan-sub payouts",
       "kpiActiveMembers": "Active members",
       "kpiLiveNow": "Live now",
       "kpiBetaQueue": "Beta queue",
@@ -7681,8 +7679,6 @@
       "users": "Users",
       "searchUsers": "Search users",
       "nameEmailOrUsername": "Name, email, or username",
-      "filterByRole": "Filter by role",
-      "filterByMembership": "Filter by membership",
       "usernameSuspended": "@{{username}} · suspended",
       "roleBOARD": "Board",
       "roleARTIST": "Artist",
@@ -15592,6 +15588,23 @@
       "homeProfileSubtitle": "Name, bio and links",
       "scheduleBroadcast": "Schedule broadcast",
       "designMoreOptions": "Save as preset or reset"
+    },
+    "uxFollowupsAdmin": {
+      "accountChangeEmailOrPassword": "Change email or password",
+      "accountTurnOnTwoFactor": "Turn on two-factor",
+      "accountReviewSignIn": "Review sign-in",
+      "accountSeeDevices": "See your devices",
+      "accountChangeLanguage": "Change language",
+      "accountDownloadOrDeleteData": "Download or delete your data",
+      "accountCount_one": "{{count}} account",
+      "accountCount_other": "{{count}} accounts",
+      "failedFanSubPayouts": "Failed fan-sub payouts",
+      "noneFailed": "None",
+      "failedCount_one": "{{count}} failed",
+      "failedCount_other": "{{count}} failed",
+      "degraded": "Degraded",
+      "unknown": "Unknown",
+      "skipped": "Skipped"
     }
   },
   "studioEditor": {

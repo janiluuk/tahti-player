@@ -638,7 +638,7 @@ test('admin user profile includes identity details and an expandable avatar', as
   });
   await page.goto('/admin/users');
 
-  await page.getByLabel('Filter by role').click();
+  await page.getByRole('button', { name: /^Role\b/ }).click();
   await expect(page.getByRole('option', { name: 'Board' })).toBeVisible();
   await expect(page.getByRole('option', { name: 'Artist' })).toBeVisible();
   await expect(page.getByRole('option', { name: 'Listener' })).toBeVisible();
