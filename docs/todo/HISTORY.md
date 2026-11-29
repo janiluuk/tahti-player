@@ -6940,3 +6940,7 @@ tahti-web:
 - Unit suite passed under `--sequence.shuffle.files` with seeds 1, 42 and 1337, with no leaks.
 
 Radio Nova / NRJ: production presets use the direct CORS-enabled `streaming.radioplay.fi` URLs (both `200 audio/aac`). The real-browser check is still open.
+
+## 2026-11-29 — Replay channels playable (tahti-org#1159 deployed)
+
+Verified on production after the deploy: `GET /api/v1/channels` lists 3 replays (yaniho, tahti-selects, tahti-radio), all with `nowPlaying` and `hlsUrl`. Before, it listed 8, and 5 of them streamed silence on a `CODECS="mp3"` FREE master. `nowPlaying.soundId` is live on `/api/channels/tahti-radio`. `/api/og/image/collection/sets` 302s to a fresh presigned cover. `api.tahti.live` sends no CSP header, so the enforced Caddy CSP is not on the production path (see `final-season-hardening.md` row 21).
