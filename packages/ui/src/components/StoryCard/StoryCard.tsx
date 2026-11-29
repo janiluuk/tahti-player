@@ -145,7 +145,7 @@ export const StoryCard: FC<StoryCardProps> = ({
                 </Badge>
               ) : null}
               {date ? (
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-white/85">
+                <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2 py-0.5 text-xs font-medium text-white">
                   <ClockIcon size={12} aria-hidden />
                   <time dateTime={dateTime}>{date}</time>
                 </span>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import { useTranslation } from '@tahti-player/i18n';
+import { useTranslation, type ParseKeys } from '@tahti-player/i18n';
 import { Badge } from '@tahti-player/ui';
 
 import {
@@ -16,11 +16,11 @@ import {
 } from '../../../../components/PageStates';
 import { StudioPanel } from '../../../../components/StudioPanel';
 
-const KIND_LABELS: Record<LegalHoldKind, string> = {
-  MEETING: 'Meeting',
-  DOCUMENT: 'Document',
-  RESOLUTION: 'Resolution',
-  ANNUAL_REPORT: 'Annual report',
+const KIND_LABEL_KEYS: Record<LegalHoldKind, ParseKeys<'web'>> = {
+  MEETING: 'motionMeetingLinkControl.meeting',
+  DOCUMENT: 'uiStringsBatch41.legalHoldDocument',
+  RESOLUTION: 'uiStringsBatch41.legalHoldResolution',
+  ANNUAL_REPORT: 'agmTabMore.annualReport',
 };
 
 /** Everything under a legal hold, in one place. Held records are not
@@ -66,7 +66,7 @@ export function LegalHoldsPanel() {
             >
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="pill" color="secondary">
-                  {KIND_LABELS[hold.kind]}
+                  {t(KIND_LABEL_KEYS[hold.kind])}
                 </Badge>
                 <span className="font-medium">{hold.title}</span>
               </div>

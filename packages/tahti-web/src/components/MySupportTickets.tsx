@@ -2,7 +2,7 @@ import { LifeBuoyIcon } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 
-import { useTranslation } from '@tahti-player/i18n';
+import { useTranslation, type ParseKeys } from '@tahti-player/i18n';
 import { Badge, Button, InlineLoader, Textarea } from '@tahti-player/ui';
 
 import {
@@ -19,11 +19,11 @@ import { PageEmpty, PageError } from './PageStates';
 
 const STATUS_BADGES: Record<
   SupportTicketStatus,
-  { label: string; color: 'orange' | 'cyan' | 'green' }
+  { labelKey: ParseKeys<'web'>; color: 'orange' | 'cyan' | 'green' }
 > = {
-  OPEN: { label: 'Open', color: 'orange' },
-  IN_PROGRESS: { label: 'In progress', color: 'cyan' },
-  RESOLVED: { label: 'Resolved', color: 'green' },
+  OPEN: { labelKey: 'supportTab.statusOpen', color: 'orange' },
+  IN_PROGRESS: { labelKey: 'supportTab.statusInProgress', color: 'cyan' },
+  RESOLVED: { labelKey: 'supportTab.statusResolved', color: 'green' },
 };
 
 const MAX_REPLY_LENGTH = 5000;
@@ -205,7 +205,7 @@ export function MySupportTickets({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="min-w-0 font-medium">{ticket.subject}</span>
                   <Badge variant="pill" color={status.color}>
-                    {status.label}
+                    {t(status.labelKey)}
                   </Badge>
                 </div>
                 <span className="text-foreground-secondary flex items-center gap-1 text-xs">

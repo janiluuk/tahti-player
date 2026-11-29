@@ -305,9 +305,8 @@ export function DiscoWidgetManagerPanel({
                 accept="image/png,image/webp,image/jpeg"
                 labels={{
                   title: t('discoWidgetManagerPanelFields.addALogoBlock'),
-                  description:
-                    'A logo in the channel page layout, separate from your profile logo.',
-                  browse: 'Choose image',
+                  description: t('uiStringsBatch41.logoBlockDescription'),
+                  browse: t('profileLogoSectionStates.chooseImage'),
                 }}
                 onFiles={(files) => void handleAddLogo(files)}
               />

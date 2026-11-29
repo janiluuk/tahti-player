@@ -2,7 +2,7 @@ import { DownloadIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
-import { useTranslation } from '@tahti-player/i18n';
+import { useTranslation, type TFunction } from '@tahti-player/i18n';
 import { Button, Tooltip } from '@tahti-player/ui';
 
 import {
@@ -25,22 +25,23 @@ function downloadJson(value: unknown, filename: string) {
 
 export function recommendedSettingsRows(
   settings: ObsRecommendedSettings,
+  t: TFunction<'web'>,
 ): { label: string; value: string }[] {
   return [
     {
-      label: 'Audio',
+      label: t('episodeEditor.audio'),
       value: `${settings.audioCodec} · ${settings.audioBitrateKbps} kbps · ${(settings.sampleRateHz / 1000).toLocaleString('en')} kHz · ${settings.channels}`,
     },
     {
-      label: 'Video',
+      label: t('library.mediaKindVideo'),
       value: `${settings.videoCodec} · ${settings.videoBitrateKbps} kbps`,
     },
     {
-      label: 'Keyframe interval',
+      label: t('uiStringsBatch41.keyframeInterval'),
       value: `${settings.keyframeIntervalSec} s`,
     },
     {
-      label: 'Preset / profile / tune',
+      label: t('uiStringsBatch41.presetProfileTune'),
       value: `${settings.preset} / ${settings.profile} / ${settings.tune}`,
     },
   ];
@@ -86,7 +87,7 @@ export function ObsPresetButton() {
           aria-label={t('obsPresetButton.recommendedObsSettings')}
           className="text-foreground-secondary grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs"
         >
-          {recommendedSettingsRows(preset.recommended).map((row) => (
+          {recommendedSettingsRows(preset.recommended, t).map((row) => (
             <div key={row.label} className="contents">
               <dt>{row.label}</dt>
               <dd className="text-foreground tabular-nums">{row.value}</dd>

@@ -118,7 +118,7 @@ describe('FeedView', () => {
     });
     await renderFeed();
     expect(
-      await screen.findByRole('heading', { name: 'Latest News' }),
+      await screen.findByRole('heading', { name: 'Latest news' }),
     ).toBeTruthy();
     fireEvent.click(
       await screen.findByRole('button', { name: 'Winter grants open' }),
@@ -185,7 +185,7 @@ describe('FeedView', () => {
       screen.getByText("You're not following any artists yet"),
     ).toBeTruthy();
     expect(
-      await screen.findByRole('heading', { name: 'Latest News' }),
+      await screen.findByRole('heading', { name: 'Latest news' }),
     ).toBeTruthy();
   });
 

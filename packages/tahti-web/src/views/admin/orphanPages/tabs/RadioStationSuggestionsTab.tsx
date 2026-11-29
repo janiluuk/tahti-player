@@ -1,7 +1,7 @@
 import { CheckCircle2Icon, RadioIcon, XCircleIcon } from 'lucide-react';
 import { useState } from 'react';
 
-import { useTranslation } from '@tahti-player/i18n';
+import { useTranslation, type ParseKeys } from '@tahti-player/i18n';
 import { Badge, Button, ImageReveal, Loader, Textarea } from '@tahti-player/ui';
 
 import {
@@ -16,16 +16,16 @@ import { StudioPanel } from '../../../../components/StudioPanel';
 import { apiResult, useSnapshotFetch } from '../../../../lib/useSnapshotFetch';
 
 function statusBadge(status: AdminRadioStationSuggestionStatus): {
-  label: string;
+  labelKey: ParseKeys<'web'>;
   color: 'green' | 'red' | 'orange';
 } {
   if (status === 'APPROVED') {
-    return { label: 'Approved', color: 'green' };
+    return { labelKey: 'uiStringsBatch41.statusApproved', color: 'green' };
   }
   if (status === 'REJECTED') {
-    return { label: 'Rejected', color: 'red' };
+    return { labelKey: 'uiStringsBatch41.statusRejected', color: 'red' };
   }
-  return { label: 'Pending', color: 'orange' };
+  return { labelKey: 'uiStringsBatch41.statusPending', color: 'orange' };
 }
 
 /** Radio station suggestions tab — ported as-is from the standalone
@@ -107,7 +107,7 @@ export function RadioStationSuggestionsTab() {
                     color={statusBadge(row.status).color}
                     className="shrink-0"
                   >
-                    {statusBadge(row.status).label}
+                    {t(statusBadge(row.status).labelKey)}
                   </Badge>
                 </div>
 

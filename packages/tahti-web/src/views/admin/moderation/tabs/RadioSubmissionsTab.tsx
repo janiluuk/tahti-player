@@ -2,7 +2,7 @@ import { CheckCircle2Icon, PlayIcon, XCircleIcon } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
-import { useTranslation } from '@tahti-player/i18n';
+import { useTranslation, type ParseKeys } from '@tahti-player/i18n';
 import { Badge, Button, MediaArtwork, Textarea } from '@tahti-player/ui';
 
 import {
@@ -24,16 +24,16 @@ import { apiResult, useSnapshotFetch } from '../../../../lib/useSnapshotFetch';
 import { usePlayerStore } from '../../../../stores/playerStore';
 
 function statusBadge(status: AdminRadioSubmissionStatus): {
-  label: string;
+  labelKey: ParseKeys<'web'>;
   color: 'green' | 'red' | 'orange';
 } {
   if (status === 'APPROVED') {
-    return { label: 'Approved', color: 'green' };
+    return { labelKey: 'uiStringsBatch41.statusApproved', color: 'green' };
   }
   if (status === 'REJECTED') {
-    return { label: 'Rejected', color: 'red' };
+    return { labelKey: 'uiStringsBatch41.statusRejected', color: 'red' };
   }
-  return { label: 'Pending', color: 'orange' };
+  return { labelKey: 'uiStringsBatch41.statusPending', color: 'orange' };
 }
 
 function fmtDuration(sec: number | null): string {
@@ -267,7 +267,7 @@ export function RadioSubmissionsTab() {
                     color={statusBadge(row.status).color}
                     className="shrink-0"
                   >
-                    {statusBadge(row.status).label}
+                    {t(statusBadge(row.status).labelKey)}
                   </Badge>
                 </li>
               ))}

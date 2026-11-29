@@ -185,7 +185,7 @@ export function LocalLibraryFilters({
           <FilterChips
             aria-label={t('localLibraryFilters.analysis')}
             items={[
-              { id: 'any', label: 'All' },
+              { id: 'any', label: t('uiStringsBatch41.filterAll') },
               { id: 'analyzed', label: t('localLibraryFiltersMore.analyzed') },
               {
                 id: 'unanalyzed',
@@ -225,7 +225,7 @@ export function LocalLibraryFilters({
           <FilterChips
             aria-label={t('localLibraryFilters.availability')}
             items={[
-              { id: 'any', label: 'All' },
+              { id: 'any', label: t('uiStringsBatch41.filterAll') },
               {
                 id: 'available',
                 label: t('localLibraryFiltersMore.available'),
@@ -247,7 +247,7 @@ export function LocalLibraryFilters({
           <FilterChips
             aria-label={t('localLibraryFilters.rating')}
             items={[
-              { id: '0', label: 'Any' },
+              { id: '0', label: t('uiStringsBatch41.filterAny') },
               { id: '1', label: '★ 1+' },
               { id: '2', label: '★ 2+' },
               { id: '3', label: '★ 3+' },
@@ -267,7 +267,7 @@ export function LocalLibraryFilters({
           <FilterChips
             aria-label={t('localLibraryFilters.colorLabel')}
             items={[
-              { id: 'any', label: 'Any' },
+              { id: 'any', label: t('uiStringsBatch41.filterAny') },
               ...TRACK_COLORS.map((color) => ({ id: color, label: color })),
             ]}
             selected={draft.color ?? 'any'}

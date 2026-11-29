@@ -107,10 +107,11 @@ function LinkPageSoundRow({
     window.open(`${siteUrl}`, '_blank', 'noopener,noreferrer');
   };
   return (
-    <button
-      type="button"
+    <Button
+      variant="plain"
+      size="flexible"
       data-testid="link-page-sound"
-      className="border-border bg-background-secondary hover:border-foreground/30 flex w-full items-center gap-3 rounded-lg border p-2 text-left transition-colors"
+      className="border-border bg-background-secondary hover:border-foreground/30 w-full gap-3 rounded-lg border p-2 text-left whitespace-normal transition-colors active:scale-100"
       onClick={() => {
         if (playMode === 'open') {
           openExternal();
@@ -148,7 +149,7 @@ function LinkPageSoundRow({
           ) : null}
         </div>
       </div>
-    </button>
+    </Button>
   );
 }
 

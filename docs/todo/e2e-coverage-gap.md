@@ -81,6 +81,8 @@ each role exercises.
 
 ## Run and review (next)
 
+First full pass done 2026-11-29 (31 surfaces, listener / artist / admin): fixes in HISTORY (0.0.498), the rest in [`ux-review-2026-11-29-followups.md`](ux-review-2026-11-29-followups.md).
+
 Once the use cases above pass, run the whole suite on the mock app at
 1440, 768 and 390 px, with screenshots per step (`test.info().outputPath`),
 and review each journey for UX, practicality and everyday use. For every

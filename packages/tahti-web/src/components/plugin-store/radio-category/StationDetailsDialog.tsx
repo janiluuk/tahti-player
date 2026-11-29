@@ -24,7 +24,7 @@ export function StationDetailsDialog({
             {flagEmoji(station.countryCode)} {station.name}
           </Dialog.Title>
           <Dialog.Description>
-            {station.country ?? 'Internet radio'}
+            {station.country ?? t('listenAdminStringsBatch37.internetRadio')}
           </Dialog.Description>
           <div className="mt-4 flex flex-col gap-3 text-sm">
             {station.description && (

@@ -85,7 +85,7 @@ describe('AdminDashboardView', () => {
     await renderWithRouter(<AdminDashboardView />);
 
     expect(screen.getByTestId('admin-nav')).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Overview' })).toBeTruthy();
     expect(await screen.findByText("Couldn't load the dashboard")).toBeTruthy();
     expect(screen.getByText('HTTP 503')).toBeTruthy();
     expect(screen.queryByText('Loading dashboard…')).toBeNull();
@@ -120,10 +120,7 @@ describe('AdminDashboardView', () => {
       'Monitoring',
       'Activity',
     ]);
-    expect(screen.getByRole('link', { name: 'Status checks' })).toHaveAttribute(
-      'href',
-      '/admin#status-checks',
-    );
+    expect(screen.queryByRole('link', { name: 'Status checks' })).toBeNull();
     expect(screen.getByRole('link', { name: 'View logs' })).toHaveAttribute(
       'href',
       '/admin/logs',

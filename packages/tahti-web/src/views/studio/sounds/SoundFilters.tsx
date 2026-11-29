@@ -3,7 +3,6 @@ import {
   ArrowUpNarrowWideIcon,
   ChevronDownIcon,
   FilterIcon,
-  SearchIcon,
   XIcon,
 } from 'lucide-react';
 
@@ -136,17 +135,16 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
         searchClassName="max-w-md"
         searchEndAddon={
           queryActive ? (
-            <button
-              type="button"
-              className="inline-flex items-center justify-center"
+            <Button
+              variant="plain"
+              size="flexible"
+              className="justify-center"
               aria-label={t('library.clearSearch')}
               onClick={() => setQuery('')}
             >
               <XIcon size={14} aria-hidden />
-            </button>
-          ) : (
-            <SearchIcon size={14} aria-hidden className="opacity-0" />
-          )
+            </Button>
+          ) : undefined
         }
         searchEndAddonActive={queryActive}
       >

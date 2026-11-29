@@ -175,9 +175,9 @@ export function VisualizersCategory() {
                 void usePreset(id);
               }}
               labels={{
-                install: 'Use',
-                installing: 'Applying…',
-                installed: 'In use',
+                install: t('uiStringsBatch41.useVisualizer'),
+                installing: t('uiStringsBatch41.applyingVisualizer'),
+                installed: t('uiStringsBatch41.visualizerInUse'),
               }}
               className={
                 selected

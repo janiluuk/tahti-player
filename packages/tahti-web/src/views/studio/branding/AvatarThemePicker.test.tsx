@@ -27,7 +27,7 @@ describe('AvatarThemePicker', () => {
     const onChange = vi.fn();
     render(<AvatarThemePicker value={null} onChange={onChange} />);
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Avatar colour 1' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Avatar color 1' }));
     });
     const theme = {
       kind: 'gradient',
@@ -49,7 +49,7 @@ describe('AvatarThemePicker', () => {
     );
     expect(
       screen
-        .getByRole('button', { name: 'Avatar colour 12' })
+        .getByRole('button', { name: 'Avatar color 12' })
         .getAttribute('aria-pressed'),
     ).toBe('true');
     await act(async () => {
@@ -67,7 +67,7 @@ describe('AvatarThemePicker', () => {
     const onChange = vi.fn();
     render(<AvatarThemePicker value={null} onChange={onChange} />);
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Avatar colour 2' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Avatar color 2' }));
     });
     expect(onChange).not.toHaveBeenCalled();
   });

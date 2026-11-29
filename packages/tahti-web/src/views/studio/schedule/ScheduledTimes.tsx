@@ -14,6 +14,7 @@ import {
   Dialog,
   EditIconButton,
   ImageReveal,
+  MediaArtwork,
   SegmentedControl,
 } from '@tahti-player/ui';
 
@@ -112,28 +113,26 @@ export function ScheduledTimes({
                     : 'bg-background border-border overflow-hidden rounded-lg border'
                 }
               >
-                <div
-                  className={
-                    item.artworkUrl || item.backdropUrl
-                      ? 'relative h-24 w-full bg-cover bg-center'
-                      : 'from-primary/40 via-accent-cyan/25 to-background-secondary relative h-24 w-full bg-gradient-to-br'
-                  }
-                  style={
-                    item.artworkUrl || item.backdropUrl
-                      ? {
-                          backgroundImage: `url(${item.backdropUrl ?? item.artworkUrl})`,
-                        }
-                      : undefined
-                  }
-                  aria-hidden
-                >
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                <div className="relative h-24 w-full" aria-hidden>
+                  <MediaArtwork
+                    src={item.backdropUrl ?? item.artworkUrl ?? undefined}
+                    alt=""
+                    seed={item.id}
+                    size="fill"
+                    imageReveal={false}
+                    className="rounded-none"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                 </div>
                 <div className={viewMode === 'list' ? 'p-3' : 'p-4'}>
                   <div className="mb-1 flex items-center justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-2">
                       <span className="text-primary-strong shrink-0 text-xs font-bold tracking-wide uppercase">
-                        {index === 0 ? 'Next' : `Upcoming ${index + 1}`}
+                        {index === 0
+                          ? t('uiStringsBatch41.nextBroadcast')
+                          : t('uiStringsBatch41.upcomingBroadcast', {
+                              position: index + 1,
+                            })}
                       </span>
                       <Button
                         type="button"

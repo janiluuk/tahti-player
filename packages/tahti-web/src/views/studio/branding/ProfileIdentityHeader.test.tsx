@@ -145,9 +145,7 @@ describe('ProfileIdentityHeader', () => {
   it('offers avatar colours only when there is no picture', async () => {
     renderHeader();
     await click('Change profile picture');
-    expect(
-      screen.getByRole('button', { name: 'Avatar colour 1' }),
-    ).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Avatar color 1' })).toBeTruthy();
     expect(screen.queryByTestId('avatar-theme-hint')).toBeNull();
     expect(
       screen.queryByRole('button', { name: 'Remove profile picture' }),
@@ -156,9 +154,7 @@ describe('ProfileIdentityHeader', () => {
 
     renderHeader({ avatarUrl: 'https://cdn/me.jpg' });
     await click('Change profile picture');
-    expect(
-      screen.queryByRole('button', { name: 'Avatar colour 1' }),
-    ).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Avatar color 1' })).toBeNull();
     expect(screen.getByTestId('avatar-theme-hint')).toBeTruthy();
   });
 

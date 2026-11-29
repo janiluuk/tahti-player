@@ -13,7 +13,7 @@ import {
 import { useState, type CSSProperties } from 'react';
 import { toast } from 'sonner';
 
-import { i18n, useTranslation } from '@tahti-player/i18n';
+import { i18n, useTranslation, type ParseKeys } from '@tahti-player/i18n';
 import {
   Button,
   ButtonLink,
@@ -441,14 +441,14 @@ export function ArtistLiveShows({
   );
 }
 
-const MENTION_SURFACE_LABELS: Record<string, string> = {
-  TRACKLIST: 'Tracklist credit',
-  BIO: 'Artist description',
-  ANNOUNCEMENT: 'Channel announcement',
-  CHAT: 'Channel chat',
-  RELEASE: 'Release notes',
-  NEWSLETTER: 'Newsletter',
-  DISCUSSION: 'Discussion reply',
+const MENTION_SURFACE_LABEL_KEYS: Record<string, ParseKeys<'web'>> = {
+  TRACKLIST: 'uiStringsBatch41.mentionTracklist',
+  BIO: 'uiStringsBatch41.mentionBio',
+  ANNOUNCEMENT: 'uiStringsBatch41.mentionAnnouncement',
+  CHAT: 'uiStringsBatch41.mentionChat',
+  RELEASE: 'uiStringsBatch41.mentionRelease',
+  NEWSLETTER: 'studio.newsletter',
+  DISCUSSION: 'uiStringsBatch41.mentionDiscussion',
 };
 
 function mentionerDisplayName(mention: PublicMention): string {
@@ -499,7 +499,10 @@ export function ArtistTaggedIn({
                 {mentionSourceTitle(mention)}
               </Link>
               <p className="text-foreground-secondary text-xs">
-                {MENTION_SURFACE_LABELS[mention.surface] ?? 'Mention'}
+                {t(
+                  MENTION_SURFACE_LABEL_KEYS[mention.surface] ??
+                    'uiStringsBatch41.mention',
+                )}
                 {` · by ${mentionerDisplayName(mention)}`}
               </p>
             </div>

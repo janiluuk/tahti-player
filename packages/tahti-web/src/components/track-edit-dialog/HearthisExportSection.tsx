@@ -113,9 +113,9 @@ export function HearthisExportSection({
           onClick={() => void run()}
         >
           {busy
-            ? 'Starting…'
+            ? t('hearthisEmbedImportStates.starting')
             : status === 'delivered'
-              ? 'Push again'
+              ? t('uiStringsBatch41.pushAgain')
               : status === 'failed'
                 ? t('hearthisExportSectionStates.tryAgain')
                 : t('hearthisExportSectionStates.push')}

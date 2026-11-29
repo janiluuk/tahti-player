@@ -427,17 +427,19 @@ export function FullScreenPlayer({
       >
         {driving ? (
           <>
-            <button
-              type="button"
+            <Button
+              variant="plain"
+              size="flexible"
               data-testid="driving-prev"
-              className="absolute inset-y-16 left-0 z-10 w-[22%] max-w-40 cursor-pointer border-0 bg-transparent"
+              className="absolute inset-y-16 left-0 z-10 w-[22%] max-w-40 rounded-none bg-transparent active:scale-100"
               aria-label={t('player.previous')}
               onClick={previous}
             />
-            <button
-              type="button"
+            <Button
+              variant="plain"
+              size="flexible"
               data-testid="driving-next"
-              className="absolute inset-y-16 right-0 z-10 w-[22%] max-w-40 cursor-pointer border-0 bg-transparent"
+              className="absolute inset-y-16 right-0 z-10 w-[22%] max-w-40 rounded-none bg-transparent active:scale-100"
               aria-label={t('player.next')}
               onClick={next}
             />

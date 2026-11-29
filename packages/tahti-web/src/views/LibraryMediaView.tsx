@@ -27,8 +27,10 @@ import { LibrarySectionToolbar } from '../components/library/LibrarySectionToolb
 import { LibrarySortSelect } from '../components/library/LibrarySortSelect';
 import { PageEmpty, PageError, PageLoading } from '../components/PageStates';
 import { StudioPanel } from '../components/StudioPanel';
+import { hasStudioAccess } from '../lib/accountRoles';
 import { sortLibraryItems, type LibrarySort } from '../lib/librarySort';
 import { apiResult, useSnapshotFetch } from '../lib/useSnapshotFetch';
+import { useAuthStore } from '../stores/authStore';
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024 * 1024) {
@@ -39,6 +41,7 @@ function formatBytes(bytes: number): string {
 
 export function LibraryMediaView() {
   const { t } = useTranslation('web');
+  const canOpenBranding = useAuthStore((s) => hasStudioAccess(s.user));
   const snapshot = useSnapshotFetch<UserMediaFile[]>(
     'library-media',
     async () => apiResult(await fetchUserMedia()),
@@ -169,14 +172,16 @@ export function LibraryMediaView() {
           title={t('library.mediaEmptyTitle')}
           description={t('library.mediaEmptyDescription')}
           action={
-            <ButtonLink
-              to="/studio/profile/$section"
-              params={{ section: 'branding' }}
-              size="sm"
-              variant="secondary"
-            >
-              {t('library.mediaOpenBranding')}
-            </ButtonLink>
+            canOpenBranding ? (
+              <ButtonLink
+                to="/studio/profile/$section"
+                params={{ section: 'branding' }}
+                size="sm"
+                variant="secondary"
+              >
+                {t('library.mediaOpenBranding')}
+              </ButtonLink>
+            ) : undefined
           }
         />
       ) : (

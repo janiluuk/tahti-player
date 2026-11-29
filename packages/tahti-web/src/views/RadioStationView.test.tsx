@@ -92,7 +92,7 @@ describe('RadioStationView', () => {
     ).toBeTruthy();
     expect(
       screen
-        .getByRole('link', { name: 'Radio Helsinki programme guide' })
+        .getByRole('link', { name: 'Radio Helsinki program guide' })
         .getAttribute('href'),
     ).toBe('https://www.radiohelsinki.fi/ohjelmakartta/');
     expect(

@@ -225,13 +225,29 @@ export const mockEvents: ArtistEvent[] = [
   },
 ];
 
+/** The fixed mock dates were written around mid-September 2026; shifting by
+ * the same offset keeps their spacing and leaves some upcoming and some past
+ * whatever the date. */
+const MOCK_EVENTS_WRITTEN_AT = Date.UTC(2026, 8, 15);
+
+function mockEventsAroundNow(): ArtistEvent[] {
+  const offset = Date.now() - MOCK_EVENTS_WRITTEN_AT;
+  const shift = (iso: string | null) =>
+    iso ? new Date(new Date(iso).getTime() + offset).toISOString() : iso;
+  return mockEvents.map((event) => ({
+    ...event,
+    startAt: shift(event.startAt) ?? event.startAt,
+    endAt: shift(event.endAt),
+  }));
+}
+
 export async function fetchMyEvents(): Promise<{
   data: ArtistEvent[];
   meta: FetchMeta;
 }> {
   if (isForceMock()) {
     return {
-      data: mockFixture('myEvents', [...mockEvents]).map(normalizeEvent),
+      data: mockFixture('myEvents', mockEventsAroundNow()).map(normalizeEvent),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }
