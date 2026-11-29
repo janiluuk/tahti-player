@@ -1,6 +1,8 @@
 # Replay channels that cannot play (tahti-org)
 
-**Status:** open
+**Status:** partial
+
+2026-11-29: API changes 0-2 are in tahti-org#1159: the mp3 variant is tagged `CODECS="mp4a.40.34"`, the list and the fallback reconciler use a shared playable-rotation filter (`@tahti/db` `playable-rotation.ts`), and the watchdog stops rotations with nothing public left. Left: merge and deploy #1159, then check `GET /api/v1/channels` on production lists only replays that play, and close this file.
 
 Reported 2026-11-26: "lot of the replay channels show error when playing, do
 not show non-playable replay channels". tahti-web now hides them on its own
