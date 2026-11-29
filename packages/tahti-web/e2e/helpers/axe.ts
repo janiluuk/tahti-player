@@ -73,13 +73,11 @@ export async function expectNoSeriousAxeViolations(
 
 /** Waits for the active surface's heading and for lazy content to settle before a scan. */
 export async function settle(page: Page): Promise<void> {
-  const surface = page
-    .getByRole('main')
-    .first()
-    .or(page.getByRole('dialog').first())
-    .first();
-  await expect(surface).toBeVisible();
-  await expect(surface.getByRole('heading').first()).toBeAttached();
+  // Settings routes open in a modal over the page, where `main` stays in
+  // the DOM but hidden, so wait for any visible heading instead of a landmark.
+  await expect(
+    page.getByRole('heading').filter({ visible: true }).first(),
+  ).toBeVisible();
   await page.waitForLoadState('networkidle').catch(() => undefined);
   await page.evaluate(
     () =>
