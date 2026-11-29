@@ -1,4 +1,4 @@
-import { PlusIcon, UploadIcon } from 'lucide-react';
+import { UploadIcon } from 'lucide-react';
 import { useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
@@ -9,7 +9,6 @@ import {
   FilePicker,
   Input,
   Meter,
-  Tooltip,
   ViewShell,
 } from '@tahti-player/ui';
 
@@ -21,6 +20,10 @@ import {
 } from '../../api/admin';
 import { AdminGate } from '../../components/AdminGate';
 import { AdminPageLayout } from '../../components/AdminNav';
+import {
+  CREATE_ACTION_CLASS,
+  CreateActionLabel,
+} from '../../components/CreateActionLabel';
 import { PageError, PageLoading } from '../../components/PageStates';
 import { StudioPanel } from '../../components/StudioPanel';
 import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
@@ -101,15 +104,13 @@ export function AdminI18nView() {
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
               actions={
                 unavailable ? undefined : (
-                  <Tooltip content={t('adminI18nView.newLanguage')} side="top">
-                    <Button
-                      size="icon-sm"
-                      onClick={() => setNewOpen(true)}
-                      aria-label={t('adminI18nView.newLanguage')}
-                    >
-                      <PlusIcon size={16} aria-hidden />
-                    </Button>
-                  </Tooltip>
+                  <Button
+                    size="sm"
+                    className={CREATE_ACTION_CLASS}
+                    onClick={() => setNewOpen(true)}
+                  >
+                    <CreateActionLabel label={t('adminI18nView.newLanguage')} />
+                  </Button>
                 )
               }
             >

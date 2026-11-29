@@ -526,8 +526,10 @@ describe('RadioView up next', () => {
     ];
     await renderRadio();
     const overlay = screen.getByTestId('radio-now-playing-overlay');
-    expect(within(overlay).getByText('Live on the relay')).toBeTruthy();
+    expect(within(overlay).getByText('Live now')).toBeTruthy();
+    expect(within(overlay).getByText('DJ Moon')).toBeTruthy();
     expect(within(overlay).getByText('Moon set')).toBeTruthy();
+    expect(within(overlay).queryByText('Live on the relay')).toBeNull();
     expect(
       within(overlay).getByTestId('radio-now-playing-next').textContent,
     ).toMatch(/^Next: Late night ambient - Northern Lights, /);
@@ -577,6 +579,12 @@ describe('RadioView internet radio stations', () => {
     await renderRadio();
     expect(screen.queryByTestId('radio-favorites')).toBeNull();
     const row = screen.getByTestId('radio-stations-row');
+    expect(row).toHaveAttribute('data-layout', 'wrap');
+    expect(
+      within(row).getByRole('heading', { level: 2, name: 'Stations' }),
+    ).toBeTruthy();
+    expect(within(row).queryByTestId('cards-row-badge')).toBeNull();
+    expect(within(row).queryByTestId('cards-row-zoom')).toBeNull();
     const helsinki = within(row)
       .getByRole('link', { name: 'Radio Helsinki' })
       .closest('[data-testid="card"]') as HTMLElement;

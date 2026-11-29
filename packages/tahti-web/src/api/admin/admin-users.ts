@@ -65,6 +65,7 @@ function mockUsers(): AdminUserRow[] {
       role: 'ARTIST',
       tier: 'ARTIST',
       isMember: true,
+      avatarUrl: '/mock/dj-moonlight/avatar.svg',
       isBoard: false,
       suspendedAt: null,
       channelState: 'LIVE',

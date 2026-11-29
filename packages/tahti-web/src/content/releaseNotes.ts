@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.498',
+    version: '0.0.499',
     sections: [
       {
         id: 'listen',
@@ -75,6 +75,16 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Dates on Feed stories sit on a dark chip, so they stay readable on bright artwork.',
           'The comment box on an event page uses the full width of its panel instead of a narrow strip beside the button.',
           'More of Tahti speaks Finnish: support request status, radio station details, track insights, the visualizer picker, mention labels and filter choices.',
+          'Artist pages have a clear Follow button that shows when you are following, and hearts now only mean likes.',
+          'You can comment on any track from its Comments section, and the like and comment counts at the top match the lists below.',
+          'Event pages show the date, place and lineup right under the title, and the arrows say which event of the row you are on.',
+          'Playlist pages keep Play, Favorite and Jam up front with the rest under More, and adding to a shared playlist starts with the search.',
+          'Artist headers fit on a phone with followers, tracks and plays, and an artist’s own track list no longer repeats their name on every row.',
+          'Event, party and broadcast times read the same way everywhere, on the clock your language uses.',
+          'Listen and Discover feel calmer: card-size buttons are gone on phones, Discover’s move and remove buttons wait until you choose Edit layout, and each page is named once.',
+          'Discover → Events lists each event once, and on phones the period picker stays on one line.',
+          'The Radio page shows every station at a glance in a grid and says plainly who is live now, with the filter on its own row on phones.',
+          'Group names show in full on two lines, and Groups search works like Artists search.',
         ],
       },
       {
@@ -95,6 +105,10 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Scheduled broadcasts and Recent broadcasts on Studio home show artwork instead of an empty banner or a dot, and the Next / Upcoming labels are in Finnish too.',
           'The live preview beside Studio → Profile shows the same profile picture as your profile header.',
           'The set and group pickers on a track show artwork for every entry, and the Sounds search no longer has an empty box at its end.',
+          'Every Studio section, Channel included, has a shortcut on Studio home that says what is inside, and Upload and Go live no longer show twice.',
+          'Your Tracks page uses one name throughout and shows the count once; on a phone each track’s status sits under its title instead of being cut off.',
+          'Create buttons on Releases, Schedule, News and Languages say what they do, like “New release” or “Schedule broadcast”, instead of a bare +.',
+          'On a phone, Go live keeps its title on one line with Start broadcast underneath, and the extra menu in Channel design says it saves a preset or resets.',
         ],
       },
       {
@@ -105,6 +119,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Settings → Security is one page: change your password or email from a small edit button that opens the form in a window, with clear messages when an address looks wrong or the new password matches the old one. Two-factor authentication sits on the same page, and while it is off a friendly note suggests turning it on.',
           'Settings → Appearance is quieter: explanations sit behind a small question-mark icon. What visitors see on your profile (counts, connections, top lists, comments) moved to Studio → Profile → Visibility, and sub-pages have a round back arrow instead of a text link.',
           'Settings → Account is easier to read at a glance: your subscriptions and purchases share one tab with totals on top, each subscription shows a coloured status, and Storage shows used and free space as a ring chart.',
+          'The Account overview says exactly what each button does, Language opens the right page, and the Account tabs stay on one row you can swipe on a phone.',
         ],
       },
       {
@@ -118,6 +133,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Admin → Platform → Encoding queue shows upload transcode jobs by state and refreshes itself every few seconds. Retry or remove a job, pause the queue, see how long a job has been running, and re-queue stuck uploads in one place.',
           'Adding tracks to Tahti Radio’s playlist no longer loses the ones you picked when you search again: tick tracks across searches, use Select all shown, and see exactly how many were added if one fails. Board members also get an edit-playlist pencil on the radio player.',
           'The first Admin page is called Overview, the same as its tab, without a Status checks link that only jumped to the panel below it.',
+          'The People list’s Role and Membership filters line up, Overview shows failed fan-sub payouts as a count, status badges all read OK or Down, and the dashboard tabs keep their names on a phone.',
+          'Sending a test notification lives in Platform → Diagnostics, so News is only about news posts.',
         ],
       },
     ],

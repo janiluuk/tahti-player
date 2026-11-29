@@ -36,7 +36,21 @@ const meta: Meta<typeof StudioSoundsView> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Sounds: Story = {};
+/** One noun: the Music sub-tab, page heading, count and panel tab all say
+ * Tracks. */
+export const Sounds: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      await canvas.findByRole('heading', { name: 'Tracks', level: 1 }),
+    ).toBeVisible();
+    await expect(canvas.getByRole('tab', { name: 'Tracks' })).toBeVisible();
+    await expect(canvas.getByRole('tab', { name: 'Embeds' })).toBeVisible();
+    await waitFor(() =>
+      expect(canvas.getAllByText(/^\d+ tracks?$/)).toHaveLength(1),
+    );
+  },
+};
 
 /** One header: Upload is the primary action beside Import, and cover
  * backfill and track order wait in the ⋯ menu. */
@@ -114,12 +128,7 @@ export const FilterRow: Story = {
     for (const center of sortControls) {
       await expect(Math.abs(center - sortControls[0])).toBeLessThan(4);
     }
-    await expect(
-      within(canvas.getByTestId('ambient-track-list-toolbar')).queryByRole(
-        'button',
-        { name: /^Track size/ },
-      ),
-    ).toBeNull();
+    await expect(canvas.queryByTestId('ambient-track-list-toolbar')).toBeNull();
 
     await pickTrackView(canvasElement, 'Small');
     await waitFor(() =>

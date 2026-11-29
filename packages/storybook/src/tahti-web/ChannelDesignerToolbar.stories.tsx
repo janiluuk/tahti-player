@@ -68,7 +68,7 @@ export const UnsavedChanges: Story = {
     await expect(args.onRestorePreviousSave).toHaveBeenCalledOnce();
 
     await userEvent.click(
-      canvas.getByRole('button', { name: 'More channel design options' }),
+      canvas.getByRole('button', { name: 'Save as preset or reset' }),
     );
     await userEvent.click(
       await withinBody(canvasElement).findByRole('button', {
@@ -78,7 +78,7 @@ export const UnsavedChanges: Story = {
     await expect(args.onOpenSavePresetModal).toHaveBeenCalledOnce();
 
     await userEvent.click(
-      canvas.getByRole('button', { name: 'More channel design options' }),
+      canvas.getByRole('button', { name: 'Save as preset or reset' }),
     );
     await userEvent.click(
       await withinBody(canvasElement).findByRole('button', { name: 'Reset' }),
@@ -99,7 +99,7 @@ export const Saved: Story = {
       canvas.getByRole('button', { name: 'Save layout' }),
     ).toBeDisabled();
     await userEvent.click(
-      canvas.getByRole('button', { name: 'More channel design options' }),
+      canvas.getByRole('button', { name: 'Save as preset or reset' }),
     );
     const reset = await withinBody(canvasElement).findByRole('button', {
       name: 'Reset',

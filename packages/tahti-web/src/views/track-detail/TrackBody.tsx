@@ -1,10 +1,11 @@
 import { Link } from '@tanstack/react-router';
 import { InfoIcon, MessageSquarePlus } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, MediaArtwork } from '@tahti-player/ui';
 
+import { CommentComposer } from '../../components/CommentComposer';
 import { CommentItem } from '../../components/CommentItem';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { PageEmpty } from '../../components/PageStates';
@@ -17,10 +18,17 @@ import { soundIdFromPlayableId } from '../../lib/soundId';
 import { parseTimedComment } from '../../lib/timedComment';
 import { useAuthModalStore } from '../../stores/authModalStore';
 import { type TrackPage } from './buildTrackPage';
-import { cueLabel, TRACK_COMMENT_INPUT_ID } from './helpers';
+import { cueLabel } from './helpers';
 import { TrackDetailsBlock } from './TrackDetailsBlock';
+import { type TrackEngagement } from './useTrackEngagement';
 
-export function TrackBody({ page }: { page: TrackPage }) {
+export function TrackBody({
+  page,
+  engagement,
+}: {
+  page: TrackPage;
+  engagement: TrackEngagement;
+}) {
   const { t } = useTranslation('web');
   const {
     detail,
@@ -36,15 +44,16 @@ export function TrackBody({ page }: { page: TrackPage }) {
     deletingCommentId,
     user,
     commentsEnabled,
-    setCommentComposerOpen,
+    commentBusy,
+    submitComment,
   } = page;
   const openAuth = useAuthModalStore((s) => s.open);
-
-  const startComment = () => {
-    setCommentComposerOpen(true);
-    requestAnimationFrame(() =>
-      document.getElementById(TRACK_COMMENT_INPUT_ID)?.focus(),
-    );
+  const composerRef = useRef<HTMLTextAreaElement>(null);
+  const [draft, setDraft] = useState('');
+  const postDraft = async () => {
+    if (await submitComment(draft, { timed: false })) {
+      setDraft('');
+    }
   };
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
   const pendingComment =
@@ -141,7 +150,7 @@ export function TrackBody({ page }: { page: TrackPage }) {
                     <Button
                       size="sm"
                       variant="secondary"
-                      onClick={startComment}
+                      onClick={() => composerRef.current?.focus()}
                     >
                       <MessageSquarePlus size={16} aria-hidden />
                       {t('emptyActions.beFirstToComment')}
@@ -190,6 +199,29 @@ export function TrackBody({ page }: { page: TrackPage }) {
                 })}
               </ul>
             )}
+            {commentsEnabled && user ? (
+              <div className="mt-4">
+                <CommentComposer
+                  ref={composerRef}
+                  value={draft}
+                  onChange={setDraft}
+                  onSubmit={() => void postDraft()}
+                  posting={commentBusy}
+                  ariaLabel={t('trackHeroStates.writeAComment')}
+                  placeholder={t('uxFollowupsPages.trackCommentPlaceholder')}
+                  data-testid="track-comments-composer"
+                />
+              </div>
+            ) : commentsEnabled && comments.length > 0 ? (
+              <Button
+                variant="secondary"
+                size="sm"
+                className="mt-4"
+                onClick={() => openAuth('login')}
+              >
+                {t('channelComments.logInToComment')}
+              </Button>
+            ) : null}
           </div>
         </div>
 
@@ -200,6 +232,8 @@ export function TrackBody({ page }: { page: TrackPage }) {
               soundId={soundIdFromPlayableId(playable.id) ?? playable.id}
               leadingTabs={[infoTab]}
               iconOnlyTabs
+              likeCount={engagement.likeCount}
+              repostCount={engagement.repostCount}
             />
           ) : (
             infoContent

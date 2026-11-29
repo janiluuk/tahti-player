@@ -35,10 +35,10 @@ describe('formatScheduleWindow', () => {
   it('shows the day and times of the given time zone', () => {
     const at = '2026-11-03T23:30:00.000Z';
     expect(formatScheduleWindow(at, null, ' · ', 'Asia/Tokyo')).toMatch(
-      /08[:.]30/,
+      /\b0?8[:.]30/,
     );
     expect(formatScheduleWindow(at, null, ' · ', 'America/New_York')).toMatch(
-      /(18|06)[:.]30/,
+      /\b(18|0?6)[:.]30/,
     );
   });
 

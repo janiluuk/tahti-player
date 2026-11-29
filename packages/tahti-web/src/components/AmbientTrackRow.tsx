@@ -359,14 +359,16 @@ function AmbientTrackRowView({
       >
         <div className="flex min-w-0 flex-1 items-start gap-2">
           <div className="min-w-0 flex-1">
-            <p
-              className={cn(
-                'text-foreground-secondary truncate',
-                layout.artist,
-              )}
-            >
-              {artist}
-            </p>
+            {artist ? (
+              <p
+                className={cn(
+                  'text-foreground-secondary truncate',
+                  layout.artist,
+                )}
+              >
+                {artist}
+              </p>
+            ) : null}
             <TitleHeading
               className={cn(
                 'text-foreground line-clamp-2 font-bold sm:truncate',

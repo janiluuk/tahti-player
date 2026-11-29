@@ -28,6 +28,7 @@ export function DiscoverEventsFilterBar({
         {current.past ? null : (
           <SegmentedControl
             aria-label={t('discoverEventsFilters.range')}
+            className="tahti-hide-scrollbar flex-nowrap overflow-x-auto"
             value={current.range}
             onChange={(range) => set({ range })}
             options={(Object.keys(RANGE_LABEL_KEYS) as EventsRange[]).map(

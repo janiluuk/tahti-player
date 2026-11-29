@@ -20,9 +20,11 @@ import {
 import { ImageUploadField } from '../../../components/ImageUploadField';
 import { dateLocaleTag } from '../../../lib/locale';
 import {
+  formatScheduleClock,
+  formatScheduleDay,
+} from '../../../lib/scheduleTime';
+import {
   DEFAULT_BROADCAST_HOUR,
-  formatDate,
-  formatTime,
   FREQUENCY_DAY_ORDER,
   fromLocalParts,
   MILLISECONDS_PER_DAY,
@@ -352,8 +354,8 @@ export function ScheduleEditorDialog({ form }: { form: ScheduleForm }) {
           <p className="text-foreground-secondary text-xs">
             {date && time
               ? t('scheduleEditorDialogBatch31.dateAtTime', {
-                  date: formatDate(fromLocalParts(date, time)!),
-                  time: formatTime(fromLocalParts(date, time)!),
+                  date: formatScheduleDay(fromLocalParts(date, time)!),
+                  time: formatScheduleClock(fromLocalParts(date, time)!),
                 })
               : t('scheduleEditorDialogBatch31.noNextBroadcast')}
           </p>

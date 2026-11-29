@@ -10,8 +10,18 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { useAuthModalStore } from '../../stores/authModalStore';
 import type { TrackPage } from './buildTrackPage';
-import { TRACK_COMMENT_INPUT_ID } from './helpers';
-import { TrackBody } from './TrackBody';
+import { TrackBody as TrackBodyView } from './TrackBody';
+import type { TrackEngagement } from './useTrackEngagement';
+
+const engagement = {
+  repost: { state: null, set: vi.fn() },
+  likeCount: 0,
+  repostCount: 0,
+} as unknown as TrackEngagement;
+
+function TrackBody({ page }: { page: TrackPage }) {
+  return <TrackBodyView page={page} engagement={engagement} />;
+}
 
 function pageWith(overrides: Partial<TrackPage>): TrackPage {
   return {
@@ -28,7 +38,8 @@ function pageWith(overrides: Partial<TrackPage>): TrackPage {
     deletingCommentId: null,
     user: null,
     commentsEnabled: true,
-    setCommentComposerOpen: vi.fn(),
+    commentBusy: false,
+    submitComment: vi.fn().mockResolvedValue(true),
     ...overrides,
   } as unknown as TrackPage;
 }
@@ -39,29 +50,40 @@ describe('TrackBody comments empty state', () => {
     useAuthModalStore.setState({ isOpen: false, mode: 'login' });
   });
 
-  it('Be the first to comment opens the composer and focuses it', async () => {
-    const setCommentComposerOpen = vi.fn();
+  it('Be the first to comment focuses the composer under the list', () => {
     render(
-      <>
-        <input id={TRACK_COMMENT_INPUT_ID} aria-label="Write a comment" />
-        <TrackBody
-          page={pageWith({
-            user: { id: 'u1', username: 'liina' } as TrackPage['user'],
-            setCommentComposerOpen,
-          })}
-        />
-      </>,
+      <TrackBody
+        page={pageWith({
+          user: { id: 'u1', username: 'liina' } as TrackPage['user'],
+        })}
+      />,
     );
 
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Be the first to comment' }),
+    );
+
+    expect(screen.getByLabelText('Write a comment')).toHaveFocus();
+  });
+
+  it('posts a general comment without a timestamp and clears the draft', async () => {
+    const submitComment = vi.fn().mockResolvedValue(true);
+    render(
+      <TrackBody
+        page={pageWith({
+          user: { id: 'u1', username: 'liina' } as TrackPage['user'],
+          submitComment,
+        })}
+      />,
+    );
+    const field = screen.getByLabelText('Write a comment');
+    fireEvent.change(field, { target: { value: 'Lovely mix' } });
     await act(async () => {
-      fireEvent.click(
-        screen.getByRole('button', { name: 'Be the first to comment' }),
-      );
-      await new Promise((resolve) => requestAnimationFrame(resolve));
+      fireEvent.click(screen.getByRole('button', { name: 'Post comment' }));
     });
 
-    expect(setCommentComposerOpen).toHaveBeenCalledWith(true);
-    expect(screen.getByLabelText('Write a comment')).toHaveFocus();
+    expect(submitComment).toHaveBeenCalledWith('Lovely mix', { timed: false });
+    expect(field).toHaveProperty('value', '');
   });
 
   it('asks a signed-out visitor to log in', () => {

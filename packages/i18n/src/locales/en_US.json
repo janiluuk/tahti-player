@@ -778,7 +778,6 @@
       "listen": "Listen",
       "radio": "Radio",
       "discover": "Discover",
-      "favorites": "Favorites",
       "studio": "Studio",
       "library": "Library",
       "admin": "Admin",
@@ -908,7 +907,6 @@
       "upload": "Upload",
       "confirm": "Confirm",
       "followArtist": "Follow {{name}}",
-      "unfollowArtist": "Unfollow {{name}}",
       "logInToFollow": "Log in to follow {{name}}",
       "favorited": "Favorited",
       "favoriteItem": "Favorite {{title}}",
@@ -1530,10 +1528,8 @@
       "noSelectsPicks": "No Selects picks yet",
       "trendingThisWeek": "Trending this week",
       "nothingPlayedWeek": "Nothing has been played this week yet",
-      "releasesBadge": "Releases",
       "noReleasesYet": "No releases yet",
       "filterStations": "Filter stations…",
-      "filterEvents": "Filter events…",
       "internetRadioBadge": "Internet radio",
       "noRadioStations": "No radio stations yet",
       "addStationsFromStore": "Add stations from the widget store.",
@@ -1671,8 +1667,6 @@
       "embedsEmptyDescription": "Tracks imported from hearthis.at, Mixcloud, Spotify, or Bandcamp show up here, grouped by provider, once you import some from Settings → Add-ons → Import.",
       "plays_one": "{{n}} play",
       "plays_other": "{{n}} plays",
-      "soundsTitle": "Sounds",
-      "soundsPanelSounds": "Sounds",
       "soundsPanelEmbeds": "Embeds",
       "soundsLoadError": "Could not load your sounds",
       "soundsRefreshError": "Could not refresh your sounds",
@@ -1904,8 +1898,6 @@
       "soundDurationMin": ", {{minutes}} min",
       "soundRetry": "Retry",
       "soundRetryAria": "Retry processing {{title}}",
-      "soundsCount_one": "1 sound",
-      "soundsCount_other": "{{count}} sounds",
       "soundsStripPublic": "{{count}} public",
       "soundsStripPrivate": "{{count}} private",
       "soundsStripProcessing": "{{count}} processing",
@@ -2252,13 +2244,11 @@
       "loadErrorTitle": "Could not load Tahti Radio",
       "unavailableTitle": "Radio unavailable",
       "unavailableDescription": "Could not load the Tahti Radio station. Try again in a moment.",
-      "openChannel": "Open Tahti Radio channel",
       "offline": "Offline",
       "offAirTitle": "Off air",
       "offAirDescription": "Browse live channels or check back soon.",
       "memberRelayError": "Could not check the member relay.",
       "nowPlaying": "Now playing",
-      "liveOnRelay": "Live on the relay",
       "playRadio": "Play Radio",
       "pauseRadio": "Pause Radio",
       "memberSetsError": "Could not load member sets",
@@ -2903,7 +2893,6 @@
         "editArtistProfile": "Edit artist profile",
         "editProfile": "Edit profile",
         "accountSettings": "Account settings",
-        "manageNamed": "Manage {{name}}",
         "signInAndSecurity": "Sign-in and security",
         "signInAndSecurityNote": "Password, two-factor authentication and linked logins.",
         "devicesRowNote": "See where you're signed in and sign out other devices.",
@@ -4444,7 +4433,6 @@
       "audioEditor": "Audio editor",
       "matchToReference": "Match to reference",
       "downloadWav": "Download WAV",
-      "sounds": "Sounds",
       "referenceMastering": "Reference mastering",
       "track": "Track",
       "referenceTrack": "Reference track",
@@ -5189,12 +5177,7 @@
       "saveSettings": "Save settings"
     },
     "studioHomeGrid": {
-      "broadcast": "Broadcast",
-      "upload": "Upload",
-      "releases": "Releases",
-      "posts": "Posts",
-      "playsDownloads": "Plays & downloads",
-      "channelLook": "Channel look"
+      "upload": "Upload"
     },
     "waveformToolbar": {
       "editorTools": "Editor tools",
@@ -5521,7 +5504,6 @@
       "healthIcecast": "Icecast / Liquidsoap",
       "healthMinio": "MinIO storage",
       "healthPostgresBackup": "Postgres backup",
-      "healthFanSubPayouts": "Fan-sub payouts",
       "kpiActiveMembers": "Active members",
       "kpiLiveNow": "Live now",
       "kpiBetaQueue": "Beta queue",
@@ -5565,7 +5547,6 @@
       "yourEditsToThisTrack": "Your edits to this track haven't been saved as a draft. They will be lost if you leave now.",
       "stay": "Stay",
       "leaveWithoutSaving2": "Leave without saving",
-      "sounds": "Sounds",
       "studioEditor": "Studio editor",
       "editorMode": "Editor mode",
       "export": "Export",
@@ -6544,7 +6525,6 @@
       "savePreset": "Save preset",
       "reset": "Reset",
       "revertChanges": "Revert changes",
-      "moreChannelDesignOptions": "More channel design options",
       "restorePreviousSave": "Restore previous save"
     },
     "textOverlayEditor": {
@@ -6703,7 +6683,6 @@
       "more": "More"
     },
     "studioTrackInsightsView": {
-      "sounds": "Sounds",
       "releaseStats": "Release stats",
       "releases": "Releases",
       "trackInsights": "Track insights",
@@ -7699,8 +7678,6 @@
       "users": "Users",
       "searchUsers": "Search users",
       "nameEmailOrUsername": "Name, email, or username",
-      "filterByRole": "Filter by role",
-      "filterByMembership": "Filter by membership",
       "usernameSuspended": "@{{username}} · suspended",
       "roleBOARD": "Board",
       "roleARTIST": "Artist",
@@ -8102,7 +8079,6 @@
     "studioScheduleView": {
       "cancel": "Cancel",
       "schedule": "Schedule",
-      "addNextBroadcast": "Add next broadcast",
       "scheduledShowEpisodes": "Scheduled show episodes",
       "oneOffAndRecurringEpisodes": "One-off and recurring episodes generated from your shows.",
       "filterBroadcasts": "Broadcasts",
@@ -8427,8 +8403,7 @@
     },
     "collectionView": {
       "linkedReleases": "Linked releases",
-      "backToListen": "Back to Listen",
-      "signInToSubscribeTo": "Sign in to subscribe to this playlist"
+      "backToListen": "Back to Listen"
     },
     "workersPanel": {
       "close": "Close",
@@ -10012,9 +9987,6 @@
     "discussionTopicViewLabels": {
       "removeTheReplyByAuthor": "Remove the reply by {{author}}"
     },
-    "collectionViewLabels": {
-      "rssFeedOfName": "RSS feed of {{name}}"
-    },
     "rotationReleaseLibraryLabels": {
       "addTracktitleToTheRotation": "Add {{trackTitle}} to the rotation"
     },
@@ -10577,9 +10549,7 @@
     },
     "ambientTrackList": {
       "trackCount_one": "{{count}} track",
-      "trackCount_other": "{{count}} tracks",
-      "soundCount_one": "{{count}} sound",
-      "soundCount_other": "{{count}} sounds"
+      "trackCount_other": "{{count}} tracks"
     },
     "trackBodyFields": {
       "info": "Info"
@@ -14851,7 +14821,6 @@
       "loadFailed": "Could not load events",
       "emptyTitle": "No upcoming events",
       "emptyDescription": "Nothing is on the calendar yet. Post the first one.",
-      "nextTitle": "Next events",
       "seeAll": "See all events"
     },
     "eventForm": {
@@ -14881,13 +14850,11 @@
       "backToEvents": "Back to events",
       "bannerAlt": "Banner for {{title}}",
       "edit": "Edit event",
-      "venue": "Venue",
       "browse": "Browse events",
       "previousEvent": "Previous event: {{title}}",
       "nextEvent": "Next event: {{title}}",
       "noPreviousEvent": "No previous event",
       "noNextEvent": "No next event",
-      "position": "{{position}} of {{total}}",
       "sidePanel": "Event actions and comments"
     },
     "eventComments": {
@@ -15601,6 +15568,42 @@
       "filterAny": "Any",
       "nextBroadcast": "Next",
       "upcomingBroadcast": "Upcoming {{position}}"
+    },
+    "uxFollowupsListen": {
+      "editLayout": "Edit layout"
+    },
+    "uxFollowupsPages": {
+      "trackCommentPlaceholder": "Say something about this track…",
+      "eventPosition": "Event {{position}} of {{total}}",
+      "chooseTrack": "Choose",
+      "chooseTrackAria": "Choose {{title}} by {{artistName}}"
+    },
+    "uxFollowupsStudio": {
+      "homeMusicSubtitle": "Tracks, releases and collections",
+      "homeBroadcastSubtitle": "Go live, schedule and shows",
+      "homeChannelSubtitle": "Design, 24/7 radio and address",
+      "homeFansSubtitle": "Posts, chat, memberships and store",
+      "homeStatsSubtitle": "Plays, listeners and downloads",
+      "homeProfileSubtitle": "Name, bio and links",
+      "scheduleBroadcast": "Schedule broadcast",
+      "designMoreOptions": "Save as preset or reset"
+    },
+    "uxFollowupsAdmin": {
+      "accountChangeEmailOrPassword": "Change email or password",
+      "accountTurnOnTwoFactor": "Turn on two-factor",
+      "accountReviewSignIn": "Review sign-in",
+      "accountSeeDevices": "See your devices",
+      "accountChangeLanguage": "Change language",
+      "accountDownloadOrDeleteData": "Download or delete your data",
+      "accountCount_one": "{{count}} account",
+      "accountCount_other": "{{count}} accounts",
+      "failedFanSubPayouts": "Failed fan-sub payouts",
+      "noneFailed": "None",
+      "failedCount_one": "{{count}} failed",
+      "failedCount_other": "{{count}} failed",
+      "degraded": "Degraded",
+      "unknown": "Unknown",
+      "skipped": "Skipped"
     }
   },
   "studioEditor": {

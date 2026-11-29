@@ -617,7 +617,7 @@ function buildMockRadio(): RadioNowPlaying {
       slug: 'northern-lights',
       displayName: 'Northern Lights',
       hlsUrl: DEMO_HLS,
-      title: 'Featured live',
+      title: 'Aurora session',
       artworkUrl: null,
     },
   };

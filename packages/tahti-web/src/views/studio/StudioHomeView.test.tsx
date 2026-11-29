@@ -141,8 +141,9 @@ describe('StudioHomeView empty-discography CTAs', () => {
       (a) => a.getAttribute('href') ?? '',
     );
     for (const tab of [
-      '/studio/releases',
+      '/studio/sounds',
       '/studio/broadcast',
+      '/studio/channel',
       '/studio/fans',
       '/studio/stats',
       '/studio/profile',

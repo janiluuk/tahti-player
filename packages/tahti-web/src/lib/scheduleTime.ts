@@ -11,30 +11,56 @@ function isKnownTimeZone(timeZone: string): boolean {
   }
 }
 
-/** An exact show window for schedules and bookings, in the app language:
- * `Mon, Nov 3 · 18:00–19:00`. Schedules keep their time of day, so they
- * never go through `ListingDate`. With `timeZone` (IANA) the day and times
- * are those of that zone; an unknown zone falls back to the viewer's. */
-export function formatScheduleWindow(
-  startAt: string,
-  endAt?: string | null,
-  separator = ' · ',
+function zoneOption(timeZone?: string | null) {
+  return timeZone && isKnownTimeZone(timeZone) ? { timeZone } : {};
+}
+
+/** The day of a scheduled moment in the app language: `Mon, Nov 3` /
+ * `ma 3.11.`. */
+export function formatScheduleDay(
+  at: string | Date,
   timeZone?: string | null,
 ): string {
-  const localeTag = toBcp47(currentLocale());
-  const start = new Date(startAt);
-  const zone = timeZone && isKnownTimeZone(timeZone) ? { timeZone } : {};
-  const day = start.toLocaleDateString(localeTag, {
+  return new Date(at).toLocaleDateString(toBcp47(currentLocale()), {
     weekday: 'short',
     month: 'short',
     day: 'numeric',
-    ...zone,
+    ...zoneOption(timeZone),
   });
-  const clock = { hour: '2-digit', minute: '2-digit', ...zone } as const;
-  const from = start.toLocaleTimeString(localeTag, clock);
-  if (!endAt) {
-    return `${day}${separator}${from}`;
-  }
-  const to = new Date(endAt).toLocaleTimeString(localeTag, clock);
-  return `${day}${separator}${from}–${to}`;
+}
+
+/** The time of day in the app language, on the clock that language uses:
+ * `6:00 PM` in English, `18.00` in Finnish. */
+export function formatScheduleClock(
+  at: string | Date,
+  timeZone?: string | null,
+): string {
+  return new Date(at).toLocaleTimeString(toBcp47(currentLocale()), {
+    hour: 'numeric',
+    minute: '2-digit',
+    ...zoneOption(timeZone),
+  });
+}
+
+/** `6:00 PM–7:00 PM`, or just the start without an end. */
+export function formatScheduleTimeRange(
+  startAt: string | Date,
+  endAt?: string | Date | null,
+  timeZone?: string | null,
+): string {
+  const from = formatScheduleClock(startAt, timeZone);
+  return endAt ? `${from}–${formatScheduleClock(endAt, timeZone)}` : from;
+}
+
+/** The one date-and-time format for events, parties, shows and schedules:
+ * `Mon, Nov 3 · 6:00 PM–7:00 PM`. Schedules keep their time of day, so they
+ * never go through `ListingDate`. With `timeZone` (IANA) the day and times
+ * are those of that zone; an unknown zone falls back to the viewer's. */
+export function formatScheduleWindow(
+  startAt: string | Date,
+  endAt?: string | Date | null,
+  separator = ' · ',
+  timeZone?: string | null,
+): string {
+  return `${formatScheduleDay(startAt, timeZone)}${separator}${formatScheduleTimeRange(startAt, endAt, timeZone)}`;
 }

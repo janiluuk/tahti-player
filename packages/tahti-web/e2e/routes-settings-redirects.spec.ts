@@ -72,8 +72,8 @@ const settingsSections: RouteVisit[] = [
 // Studio bookmarks for pages that now live in Library, Settings or Venues, plus the Studio catalog pages.
 const oldStudioBookmarks: RouteVisit[] = [
   { path: '/studio/info', heading: 'Go live', url: /\/studio\/go-live$/ },
-  { path: '/studio/sounds', heading: /^Sounds$/, url: /\/studio\/sounds$/ },
-  { path: '/studio/archive', heading: /^Sounds$/, url: /\/studio\/sounds$/ },
+  { path: '/studio/sounds', heading: /^Tracks$/, url: /\/studio\/sounds$/ },
+  { path: '/studio/archive', heading: /^Tracks$/, url: /\/studio\/sounds$/ },
   {
     path: '/studio/recordings',
     heading: /^Recordings$/,

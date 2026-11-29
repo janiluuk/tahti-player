@@ -95,6 +95,23 @@ export function useSelectedTabInView(selectedKey: string | number) {
   return ref;
 }
 
+/** Wraps a `Tabs` whose list uses `PHONE_SCROLL_TAB_LIST`, for tabs that
+ * mount after a loading state (the hook reads the list once on mount). */
+export function TabStripInView({
+  selectedKey,
+  children,
+}: {
+  selectedKey: string | number;
+  children: ReactNode;
+}) {
+  const ref = useSelectedTabInView(selectedKey);
+  return (
+    <div ref={ref} className="min-w-0">
+      {children}
+    </div>
+  );
+}
+
 /** A section's page list as a row of small icon tabs, meant to sit
  * directly below a primary section-tabs row (see AdminNav.tsx's
  * AdminPageLayout) — not a left-docked sidebar column. Always a

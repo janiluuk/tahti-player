@@ -9,7 +9,7 @@ const stats = [
 ];
 
 describe('EntitySocialHeader compactOnPhone', () => {
-  it('shrinks the image, moves the actions to their own row and keeps the counts on one swipeable row on phones', () => {
+  it('shrinks the image, moves the actions to their own row and lets the counts wrap on phones', () => {
     render(
       <EntitySocialHeader
         title="Aurora"
@@ -27,9 +27,9 @@ describe('EntitySocialHeader compactOnPhone', () => {
     expect(screen.getByTestId('entity-social-header-actions')).toHaveClass(
       'max-sm:basis-full',
     );
-    expect(screen.getByTestId('entity-social-stats')).toHaveClass(
+    expect(screen.getByTestId('entity-social-stats')).toHaveClass('flex-wrap');
+    expect(screen.getByTestId('entity-social-stats')).not.toHaveClass(
       'max-sm:flex-nowrap',
-      'max-sm:overflow-x-auto',
     );
     expect(
       screen.getByRole('heading', { level: 1, name: 'Aurora' }),

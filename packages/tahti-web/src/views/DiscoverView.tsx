@@ -1,11 +1,13 @@
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import {
   CalendarDaysIcon,
+  CheckIcon,
   ChevronDownIcon,
   CompassIcon,
   MapPinIcon,
   NewspaperIcon,
   PartyPopperIcon,
+  PencilRulerIcon,
   PlusIcon,
   SlidersHorizontalIcon,
   UsersIcon,
@@ -23,6 +25,7 @@ import {
   Select,
   TabLabel,
   Tabs,
+  Tooltip,
   ViewShell,
 } from '@tahti-player/ui';
 
@@ -209,6 +212,7 @@ export function DiscoverView() {
     null,
   );
   const [reloadKey, setReloadKey] = useState(0);
+  const [editingLayout, setEditingLayout] = useState(false);
   const search = useSearch({ strict: false }) as DiscoverSearch;
   const activeTab = discoverTabFromSearch(search.tab);
   const activeTabIndex = DISCOVER_TABS.findIndex(
@@ -496,13 +500,45 @@ export function DiscoverView() {
             ? t('nav.discover')
             : t(discoverTabLabelKey(activeTab))
         }
-        classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
+        // The selected tab above already names the page.
+        classes={{ root: 'px-0 pt-0', title: 'sr-only', content: 'gap-4' }}
         actions={
           activeTab === 'discover' ? (
-            <DiscoverAddWidgetButton
-              availableToAdd={availableToAdd}
-              onAdd={addWidget}
-            />
+            <>
+              <Tooltip
+                content={
+                  editingLayout
+                    ? t('discoverWidgetCard.done')
+                    : t('uxFollowupsListen.editLayout')
+                }
+                side="top"
+              >
+                <Button
+                  size="icon"
+                  variant={editingLayout ? 'default' : 'secondary'}
+                  aria-pressed={editingLayout}
+                  aria-label={t('uxFollowupsListen.editLayout')}
+                  onClick={() => setEditingLayout((on) => !on)}
+                  data-testid="discover-edit-layout"
+                  className="md:w-auto md:gap-2 md:px-4"
+                >
+                  {editingLayout ? (
+                    <CheckIcon size={17} aria-hidden />
+                  ) : (
+                    <PencilRulerIcon size={17} aria-hidden />
+                  )}
+                  <span aria-hidden className="hidden md:inline">
+                    {editingLayout
+                      ? t('discoverWidgetCard.done')
+                      : t('uxFollowupsListen.editLayout')}
+                  </span>
+                </Button>
+              </Tooltip>
+              <DiscoverAddWidgetButton
+                availableToAdd={availableToAdd}
+                onAdd={addWidget}
+              />
+            </>
           ) : undefined
         }
       >
@@ -692,6 +728,7 @@ export function DiscoverView() {
                     canMoveDown={index < columnWidgets.length - 1}
                     onMove={moveWidget}
                     onRemove={removeWidget}
+                    editing={editingLayout}
                     isAdmin={isAdmin}
                     onSelectTrack={(track) => void selectTrack(track)}
                     toolbar={

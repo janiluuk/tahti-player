@@ -20,10 +20,7 @@ export function StudioTrackInsightsView({
     <StudioGate requireChannel={false}>
       <div className="studio-page-layout mx-auto flex max-w-5xl flex-col gap-6">
         {kind === 'sound' ? (
-          <PageBackLink
-            to="/studio/sounds"
-            label={t('studioTrackInsightsView.sounds')}
-          />
+          <PageBackLink to="/studio/sounds" label={t('studio.tracks')} />
         ) : releaseId ? (
           <PageBackLink
             to="/studio/releases/$id"

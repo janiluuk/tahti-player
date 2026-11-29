@@ -305,7 +305,7 @@ export const FullSavedLooks: Story = {
     );
 
     await userEvent.click(
-      canvas.getByRole('button', { name: 'More channel design options' }),
+      canvas.getByRole('button', { name: 'Save as preset or reset' }),
     );
     await userEvent.click(
       await body.findByRole('button', { name: 'Save preset' }),
@@ -353,7 +353,7 @@ export const FullSavedLooks: Story = {
     );
 
     await userEvent.click(
-      canvas.getByRole('button', { name: 'More channel design options' }),
+      canvas.getByRole('button', { name: 'Save as preset or reset' }),
     );
     await userEvent.click(await body.findByRole('button', { name: 'Reset' }));
     const resetDialog = await findDialog(
@@ -551,7 +551,9 @@ export const EmptyLook: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() =>
-      expect(canvas.getByRole('button', { name: /Save/i })).toBeVisible(),
+      expect(
+        canvas.getByRole('button', { name: /^Save (layout|look)/i }),
+      ).toBeVisible(),
     );
   },
 };

@@ -40,6 +40,10 @@ type CardProps = {
   onFavorite?: () => void;
   favorited?: boolean;
   onTitleClick?: () => void;
+  /** Lines the title may take before it is cut off (tile layouts only).
+   * With two, the second line is always reserved so tiles in a grid line
+   * up. */
+  titleLines?: 1 | 2;
 };
 
 export const Card: FC<CardProps> = ({
@@ -66,6 +70,7 @@ export const Card: FC<CardProps> = ({
   onFavorite,
   favorited,
   onTitleClick,
+  titleLines = 1,
 }) => {
   const layout = useContext(CardLayoutContext);
   const isRow = layout === 'row';
@@ -123,6 +128,11 @@ export const Card: FC<CardProps> = ({
     isPlaying && 'text-primary-strong font-semibold',
   );
 
+  const titleClip =
+    titleLines === 2 && !isRow
+      ? 'line-clamp-2 min-h-[2lh] break-words'
+      : 'truncate';
+
   const titleBlock = (title || subtitle) && (
     <div className="min-w-0">
       {title &&
@@ -135,7 +145,8 @@ export const Card: FC<CardProps> = ({
               onTitleClick();
             }}
             className={cn(
-              'block w-full truncate text-left hover:underline',
+              'block w-full text-left hover:underline',
+              titleClip,
               isRow ? rowTitleClass : ['text-sm font-bold', titleClass],
             )}
           >
@@ -145,7 +156,7 @@ export const Card: FC<CardProps> = ({
           <div
             data-testid="card-title"
             className={cn(
-              'truncate',
+              titleClip,
               isRow ? rowTitleClass : ['text-sm font-bold', titleClass],
             )}
           >

@@ -60,19 +60,16 @@ export const SignedOut: Story = {
   },
 };
 
-/** The tab opens with the next events (soonest first) above the filters;
- * a city, venue or text filter hides that row. */
-export const NextEventsFirst: Story = {
+/** The filters come first and each event is listed once, soonest first;
+ * the next-events carousel is only the Discover widget. */
+export const EventsListedOnce: Story = {
   decorators: [withMockAuth(null)],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const next = await canvas.findByTestId('discover-next-events');
-    const filters = canvas.getByTestId('discover-events-filters');
-    await expect(
-      next.compareDocumentPosition(filters) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    const titles = within(next)
-      .getAllByTestId('event-card-title')
+    const list = await canvas.findByTestId('discover-events-list');
+    await expect(canvas.queryByTestId('discover-next-events')).toBeNull();
+    const titles = within(list)
+      .getAllByRole('heading', { level: 3 })
       .map((node) => node.textContent);
     await expect(titles[0]).toBe('Album release show');
     await expect(titles[1]).toBe('Aurora Drift b2b Northern Lights');
@@ -102,7 +99,6 @@ export const FilteredByCity: Story = {
     await expect(
       canvas.queryByText(/Saimaa Boathouse Studio/),
     ).not.toBeInTheDocument();
-    await expect(canvas.queryByTestId('discover-next-events')).toBeNull();
   },
 };
 

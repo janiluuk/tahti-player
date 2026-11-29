@@ -283,8 +283,6 @@ export function ListenView({ tab: tabProp = 'listen' }: { tab?: ListenTab }) {
             defaultLayout="cards"
             data-testid="listen-on-air"
             title={t('listen.liveAndReplays')}
-            badge={liveItems.length > 0 ? t('listen.liveBadge') : undefined}
-            badgeColor="green"
             items={onAirRowItems}
             labels={{
               ...rowLabels,
@@ -446,7 +444,7 @@ export function ListenView({ tab: tabProp = 'listen' }: { tab?: ListenTab }) {
       <ViewShell
         title={tab === 'history' ? t('listen.history') : t('nav.listen')}
         // The Listen / History tabs above already name the page.
-        classes={{ root: 'px-0 pt-0', title: 'max-sm:sr-only' }}
+        classes={{ root: 'px-0 pt-0', title: 'sr-only' }}
         actions={phone ? undefined : listenActions}
       >
         {tab === 'history' ? (

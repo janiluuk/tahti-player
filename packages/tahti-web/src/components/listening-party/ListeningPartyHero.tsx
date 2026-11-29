@@ -8,13 +8,12 @@ import type { ListeningPartyDto } from '../../api/listening-parties';
 import type { ListeningPartyClock } from '../../hooks/useListeningPartyTimeline';
 import { safeCreditName } from '../../lib/displayName';
 import { listeningPartyDurationSec } from '../../lib/listeningPartyTimeline';
-import { dateLocaleTag } from '../../lib/locale';
-import { Eyebrow } from '../tahti/Eyebrow';
 import {
-  formatCountdown,
-  formatRunningTime,
-  PARTY_START_FORMAT,
-} from './format';
+  formatScheduleClock,
+  formatScheduleWindow,
+} from '../../lib/scheduleTime';
+import { Eyebrow } from '../tahti/Eyebrow';
+import { formatCountdown, formatRunningTime } from './format';
 
 function stateLabel(t: TFunction<'web'>) {
   return {
@@ -63,11 +62,7 @@ function StateLine({
           ) : null}
           <span className="text-foreground-secondary">
             {' '}
-            · ends{' '}
-            {clock.endAt.toLocaleTimeString(dateLocaleTag(), {
-              hour: '2-digit',
-              minute: '2-digit',
-            })}
+            · ends {formatScheduleClock(clock.endAt)}
           </span>
         </p>
       );
@@ -160,10 +155,7 @@ export function ListeningPartyHero({
         </div>
         <p className="text-sm">
           <time dateTime={party.startAt}>
-            {new Date(party.startAt).toLocaleString(
-              undefined,
-              PARTY_START_FORMAT,
-            )}
+            {formatScheduleWindow(party.startAt)}
           </time>
           <span className="text-foreground-secondary">
             {' '}

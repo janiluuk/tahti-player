@@ -34,6 +34,15 @@ export const Default: Story = {
     await expect(
       canvas.getByRole('link', { name: 'Create release', exact: true }),
     ).toHaveAttribute('href', '/studio/releases?create=true');
-    await expect(canvas.getAllByTestId('studio-action-tile')).toHaveLength(5);
+    const tiles = canvas.getAllByTestId('studio-action-tile');
+    await expect(tiles).toHaveLength(6);
+    await expect(
+      canvas.getByRole('link', {
+        name: /^Channel\s*Design, 24\/7 radio and address$/,
+      }),
+    ).toHaveAttribute('href', '/studio/channel');
+    await expect(
+      canvas.getByRole('link', { name: /^Profile\s*Name, bio and links$/ }),
+    ).toHaveAttribute('href', '/studio/profile');
   },
 };

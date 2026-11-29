@@ -22,12 +22,3 @@ export function formatRunningTime(totalSec: number): string {
   const rest = minutes % 60;
   return hours > 0 ? `${hours} h ${pad(rest)} min` : `${rest} min`;
 }
-
-export const PARTY_START_FORMAT: Intl.DateTimeFormatOptions = {
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-  hour: '2-digit',
-  minute: '2-digit',
-  timeZoneName: 'short',
-};

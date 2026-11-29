@@ -100,7 +100,7 @@ describe('EventView', () => {
       'src',
       'https://media.example/banner.jpg',
     );
-    expect(screen.getByTestId('event-venue').textContent).toContain('Kaiku');
+    expect(screen.getByTestId('event-place').textContent).toContain('Kaiku');
     expect(screen.getByRole('link', { name: 'Kaiku' })).toHaveAttribute(
       'href',
       '/v/kaiku',
@@ -123,7 +123,9 @@ describe('EventView', () => {
       'src',
       `/artwork/${event.id}.webp`,
     );
-    expect(screen.queryByTestId('event-venue')).toBeNull();
+    expect(
+      screen.queryByTestId('event-page')?.querySelector('a[href^="/v/"]'),
+    ).toBeNull();
   });
 
   describe('previous / next', () => {
@@ -167,7 +169,7 @@ describe('EventView', () => {
       expect(
         within(nav).getByRole('button', { name: 'Next event: Closing party' }),
       ).toBeEnabled();
-      expect(within(nav).getByText('2 of 3')).toBeTruthy();
+      expect(within(nav).getByText('Event 2 of 3')).toBeTruthy();
       expect(upcomingFetch).not.toHaveBeenCalled();
     });
 

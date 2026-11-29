@@ -87,13 +87,16 @@ describe('ArtistView', () => {
     ).not.toBeNull();
   });
 
-  it('shows the artist’s total plays, likes and downloads in the header', async () => {
+  it('keeps the header to followers, tracks and plays', async () => {
     const { container } = await renderArtist('northern-lights');
-    const header = container.querySelector(
-      '[data-testid="artist-social-header"]',
+    const stats = container.querySelector(
+      '[data-testid="artist-social-header"] [data-testid="entity-social-stats"]',
     );
-    expect(header?.textContent).toContain('Plays');
-    expect(header?.textContent).toContain('Downloads');
+    expect(stats?.textContent).toContain('Followers');
+    expect(stats?.textContent).toContain('Tracks');
+    expect(stats?.textContent).toContain('Plays');
+    expect(stats?.textContent).not.toContain('Downloads');
+    expect(stats?.textContent).not.toContain('Likes');
   });
 
   it('groups album and DJ set collections into their own tabs', async () => {
@@ -223,7 +226,7 @@ describe('ArtistView', () => {
     ].map((el) => el.getAttribute('data-testid'));
     expect(order).toEqual([
       'artist-social-header',
-      'artist-favorite-button',
+      'artist-follow-button',
       'artist-popular',
       'artist-related',
       'artist-releases',
@@ -306,7 +309,7 @@ describe('ArtistView', () => {
 
     const button = (container: HTMLElement) =>
       container.querySelector<HTMLButtonElement>(
-        '[data-testid="artist-favorite-button"]',
+        '[data-testid="artist-follow-button"]',
       );
 
     it('shows a listener no artist owner tools on their own profile', async () => {
@@ -347,9 +350,7 @@ describe('ArtistView', () => {
         followerCount: 42,
       });
       const { container } = await renderArtist('northern-lights');
-      expect(button(container)?.getAttribute('aria-label')).toBe(
-        'Unfollow Northern Lights',
-      );
+      expect(button(container)?.getAttribute('aria-pressed')).toBe('true');
       expect(useLibraryStore.getState().favoriteChannels).toHaveLength(1);
     });
 
@@ -370,9 +371,7 @@ describe('ArtistView', () => {
       expect(toast.error).toHaveBeenCalledWith(
         "Couldn't unfollow Northern Lights: offline",
       );
-      expect(button(container)?.getAttribute('aria-label')).toBe(
-        'Unfollow Northern Lights',
-      );
+      expect(button(container)?.getAttribute('aria-pressed')).toBe('true');
     });
 
     it('follows and shows the new follower count', async () => {
@@ -388,9 +387,7 @@ describe('ArtistView', () => {
       await act(async () => {
         button(container)?.click();
       });
-      expect(button(container)?.getAttribute('aria-label')).toBe(
-        'Unfollow Northern Lights',
-      );
+      expect(button(container)?.getAttribute('aria-pressed')).toBe('true');
       expect(
         container.querySelector('[data-testid="artist-social-header"]')
           ?.textContent,

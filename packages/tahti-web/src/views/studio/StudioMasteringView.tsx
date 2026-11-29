@@ -94,10 +94,7 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
     <StudioGate requireChannel={false}>
       <div className="studio-page-layout mx-auto flex w-full max-w-[1400px] flex-col gap-6 px-1 py-2">
         <div className="flex flex-wrap gap-3 text-xs">
-          <PageBackLink
-            to="/studio/sounds"
-            label={t('studioMastering.sounds')}
-          />
+          <PageBackLink to="/studio/sounds" label={t('studio.tracks')} />
           <Link
             to="/studio/sounds/$id"
             params={{ id: soundId }}

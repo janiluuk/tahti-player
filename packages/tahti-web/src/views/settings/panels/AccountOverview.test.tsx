@@ -59,11 +59,11 @@ describe('AccountOverview', () => {
       'Two-factor off',
     );
     for (const name of [
-      'Manage Email',
-      'Manage Sign-in and security',
-      'Manage Devices',
-      'Manage Language',
-      'Manage Your data',
+      'Change email or password',
+      'Turn on two-factor',
+      'See your devices',
+      'Change language',
+      'Download or delete your data',
     ]) {
       expect(screen.getByRole('button', { name })).toBeTruthy();
     }
@@ -74,13 +74,25 @@ describe('AccountOverview', () => {
     useAuthStore.setState({ user: listener });
     await renderOverview();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Manage Devices' }));
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'See your devices' }),
+    );
     expect(useSettingsModalStore.getState().activeTab).toBe('security');
     expect(useSettingsModalStore.getState().securitySection).toBe('devices');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Manage Your data' }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Download or delete your data' }),
+    );
     expect(useSettingsModalStore.getState().activeTab).toBe('account');
     expect(useSettingsModalStore.getState().accountSection).toBe('privacy');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Change language' }));
+    expect(useSettingsModalStore.getState().activeTab).toBe('general');
+
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Turn on two-factor' }),
+    );
+    expect(useSettingsModalStore.getState().securitySection).toBe('two-factor');
 
     fireEvent.click(screen.getByTestId('account-edit-profile'));
     expect(useSettingsModalStore.getState().activeTab).toBe('artist');

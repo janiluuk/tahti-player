@@ -79,6 +79,9 @@ test('artist: moves a Discover widget later and the order sticks', async ({
 }) => {
   await signIn(page);
   await open(page, '/discover');
+  const editLayout = page.getByTestId('discover-edit-layout');
+  await editLayout.click();
+  await expect(editLayout).toHaveAttribute('aria-pressed', 'true');
   // The widgets sit in a masonry, so DOM order is not list order; the first
   // widget is the one whose Move earlier is disabled.
   const columns = page.getByTestId('discover-widget-columns');
@@ -92,6 +95,8 @@ test('artist: moves a Discover widget later and the order sticks', async ({
   await expect(moveEarlier).toBeEnabled();
 
   await page.reload();
+  await expect(moveEarlier).toHaveCount(0);
+  await editLayout.click();
   await expect(moveEarlier).toBeEnabled();
 });
 

@@ -40,8 +40,6 @@ export function FavoriteStationsRow() {
     <CardsRow
       data-testid="radio-favorites"
       title={t('favoriteStationsRowText.favoriteStations')}
-      badge={t('nav.favorites')}
-      badgeColor="red"
       items={items}
       labels={{
         filterPlaceholder: t('listen.filterStations'),

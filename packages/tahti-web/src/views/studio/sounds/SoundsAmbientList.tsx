@@ -427,7 +427,7 @@ export function SoundsAmbientList({
         <AmbientTrackList
           items={listItems}
           defaultDensity="comfortable"
-          itemNoun="sound"
+          hideCount
           hideViewPicker
           emptyMessage={
             embeds.length > 0

@@ -62,6 +62,36 @@ export const RankedList: Story = {
     canMoveUp: false,
     canMoveDown: true,
   },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.queryByRole('button', { name: 'Move later' }),
+    ).toBeNull();
+    await expect(
+      canvas.queryByRole('button', { name: 'Remove widget' }),
+    ).toBeNull();
+  },
+};
+
+/** Discover's Edit layout mode: the move and remove buttons show in the
+ * header. */
+export const EditingLayout: Story = {
+  args: {
+    ...RankedList.args,
+    editing: true,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByRole('button', { name: 'Move earlier' }),
+    ).toBeDisabled();
+    await expect(
+      canvas.getByRole('button', { name: 'Move later' }),
+    ).toBeEnabled();
+    await expect(
+      canvas.getByRole('button', { name: 'Remove widget' }),
+    ).toBeVisible();
+  },
 };
 
 /** Each track row is its own hover group, so hovering one row reveals only

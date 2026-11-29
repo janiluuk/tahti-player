@@ -82,6 +82,7 @@ export function ArtistPopularTracks({
             allowGrid={false}
             surfaceClassName="bg-background-secondary"
             flushOnPhone
+            hideArtist
             getTrackMeta={getTrackMeta}
             emptyMessage={t('artistReferenceSections.noPlayableTracksOnThis')}
             onEdit={onEdit}

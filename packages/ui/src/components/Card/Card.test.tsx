@@ -120,4 +120,13 @@ describe('Card', () => {
     render(<Card title="No provider" />);
     expect(screen.getByTestId('media-artwork-fallback')).toBeInTheDocument();
   });
+
+  it('cuts the title after one line unless two are allowed', () => {
+    const { rerender } = render(<Card title="Helsinki Ambient Society" />);
+    expect(screen.getByTestId('card-title').className).toContain('truncate');
+    rerender(<Card title="Helsinki Ambient Society" titleLines={2} />);
+    const title = screen.getByTestId('card-title');
+    expect(title.className).toContain('line-clamp-2');
+    expect(title.className).not.toContain('truncate');
+  });
 });

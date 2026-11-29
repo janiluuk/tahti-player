@@ -3,6 +3,7 @@ import { i18n } from '@tahti-player/i18n';
 import { hasMockLike } from './likes';
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
+import { MOCK_AUDIENCE_TOTALS } from './sound-audience';
 
 export type SoundEngagementKind = 'like' | 'repost';
 
@@ -40,7 +41,7 @@ export async function fetchSoundEngagement(
     // Mock likes outlive a reload in localStorage while mockState does not;
     // reporting them as unliked would make the track page drop the like.
     const active = kind === 'like' && hasMockLike(soundId);
-    return { active, count: active ? 1 : 0 };
+    return { active, count: MOCK_AUDIENCE_TOTALS[kind] + (active ? 1 : 0) };
   }
   try {
     const { data } = await requestJson<Record<string, unknown>>(
@@ -61,7 +62,7 @@ export async function setSoundEngagement(
   if (isForceMock()) {
     const prev = mockState.get(`${kind}:${soundId}`) ?? {
       active: false,
-      count: 0,
+      count: MOCK_AUDIENCE_TOTALS[kind],
     };
     const next = {
       active,

@@ -72,7 +72,13 @@ export function StatusChecksPanel() {
                   : 'orange'
               }
             >
-              {overallStatus}
+              {overallStatus === 'operational' || overallStatus === 'ok'
+                ? t('adminDashboard.ok')
+                : overallStatus === 'degraded'
+                  ? t('uxFollowupsAdmin.degraded')
+                  : overallStatus === 'down'
+                    ? t('adminDashboard.down')
+                    : t('uxFollowupsAdmin.unknown')}
             </Badge>
             <span className="text-foreground-secondary text-xs">
               {platform?.version
@@ -127,9 +133,19 @@ export function StatusChecksPanel() {
                   ) : null}
                   <Badge
                     variant="pill"
-                    color={check.state === 'up' ? 'green' : 'orange'}
+                    color={
+                      check.state === 'up'
+                        ? 'green'
+                        : check.state === 'skipped'
+                          ? 'secondary'
+                          : 'orange'
+                    }
                   >
-                    {check.state}
+                    {check.state === 'up'
+                      ? t('adminDashboard.ok')
+                      : check.state === 'skipped'
+                        ? t('uxFollowupsAdmin.skipped')
+                        : t('adminDashboard.down')}
                   </Badge>
                 </div>
               </li>

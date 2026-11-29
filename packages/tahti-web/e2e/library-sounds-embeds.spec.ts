@@ -26,7 +26,7 @@ test('artist: an Embeds row without a cover soft-fills one', async ({
 test('artist: Sounds → Embeds tab plays a hearthis embed', async ({ page }) => {
   await page.goto('/studio/sounds');
   await acknowledgeGuidelines(page);
-  await expect(page.getByRole('heading', { name: /^Sounds$/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Tracks$/ })).toBeVisible();
 
   await page.getByRole('tab', { name: 'Embeds' }).click();
   await expect(page.getByTestId('sounds-panel-embeds')).toBeVisible();

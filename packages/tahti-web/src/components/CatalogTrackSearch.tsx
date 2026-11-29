@@ -1,4 +1,4 @@
-import { PlusIcon } from 'lucide-react';
+import { PlusIcon, SearchIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { i18n, useTranslation } from '@tahti-player/i18n';
@@ -12,10 +12,14 @@ const PAGE_SIZE = 20;
 export function CatalogTrackSearch({
   label = i18n.t('web:batch51.searchTheCatalog'),
   excludeIds = [],
+  pick = false,
   onAdd,
 }: {
   label?: string;
   excludeIds?: readonly string[];
+  /** Rows offer Choose instead of Add: the caller asks for more (e.g. a
+   * note) before adding the chosen track. */
+  pick?: boolean;
   onAdd: (track: CatalogTrack) => Promise<boolean>;
 }) {
   const { t } = useTranslation('web');
@@ -91,6 +95,7 @@ export function CatalogTrackSearch({
         label={label}
         value={query}
         placeholder={t('catalogTrackSearch.trackTitle')}
+        startAddon={<SearchIcon size={16} aria-hidden />}
         onChange={(event) => setQuery(event.target.value)}
       />
       {error ? (
@@ -129,16 +134,29 @@ export function CatalogTrackSearch({
                 size="sm"
                 variant="secondary"
                 disabled={addingId !== null}
-                aria-label={t('catalogTrackSearchLabels.addTitleByArtistname', {
-                  title: track.title,
-                  artistName: track.artistName,
-                })}
+                aria-label={
+                  pick
+                    ? t('uxFollowupsPages.chooseTrackAria', {
+                        title: track.title,
+                        artistName: track.artistName,
+                      })
+                    : t('catalogTrackSearchLabels.addTitleByArtistname', {
+                        title: track.title,
+                        artistName: track.artistName,
+                      })
+                }
                 onClick={() => void add(track)}
               >
-                <PlusIcon size={14} aria-hidden className="mr-1.5" />
-                {addingId === track.id
-                  ? t('catalogTrackSearchStates.adding')
-                  : t('catalogTrackSearchStates.add')}
+                {pick ? (
+                  t('uxFollowupsPages.chooseTrack')
+                ) : (
+                  <>
+                    <PlusIcon size={14} aria-hidden className="mr-1.5" />
+                    {addingId === track.id
+                      ? t('catalogTrackSearchStates.adding')
+                      : t('catalogTrackSearchStates.add')}
+                  </>
+                )}
               </Button>
             </li>
           ))}

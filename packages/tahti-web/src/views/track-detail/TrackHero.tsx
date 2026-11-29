@@ -12,7 +12,6 @@ import {
   Share2Icon,
   ShoppingBagIcon,
 } from 'lucide-react';
-import { useEffect } from 'react';
 import { toast } from 'sonner';
 
 import { useTranslation } from '@tahti-player/i18n';
@@ -35,7 +34,6 @@ import { ListingDate } from '../../components/ListingDate';
 import { PlayerWaveform } from '../../components/PlayerWaveform';
 import { ReportButton } from '../../components/ReportButton';
 import { TimelineReactionBar } from '../../components/TimelineReactionBar';
-import { useSoundEngagement } from '../../hooks/useSoundEngagement';
 import { useTrackLikes } from '../../hooks/useTrackLikes';
 import { resolveArtworkVisualizerPreset } from '../../lib/artworkVisualizer';
 import { EMBED_PROVIDER_HEIGHT } from '../../lib/embedSrc';
@@ -44,14 +42,20 @@ import { placeholderArtworkUrl } from '../../lib/placeholderArt';
 import { formatDuration } from '../../lib/playableToTrack';
 import { webT } from '../../lib/webT';
 import { useAuthModalStore } from '../../stores/authModalStore';
-import { useSoundLikesStore } from '../../stores/soundLikesStore';
 import { AiGeneratedBadge } from './AiGeneratedBadge';
 import { type TrackPage } from './buildTrackPage';
 import { TRACK_COMMENT_INPUT_ID } from './helpers';
 import { TrackAccessGate } from './TrackAccessGate';
 import { mixVersionLabel } from './trackDetails';
+import { type TrackEngagement } from './useTrackEngagement';
 
-export function TrackHero({ page }: { page: TrackPage }) {
+export function TrackHero({
+  page,
+  engagement,
+}: {
+  page: TrackPage;
+  engagement: TrackEngagement;
+}) {
   const { t } = useTranslation('web');
   const {
     id,
@@ -102,7 +106,6 @@ export function TrackHero({ page }: { page: TrackPage }) {
   } = page;
   const mixVersion = mixVersionLabel(playable.title, detail?.mixVersion);
   const canGoBack = useCanGoBack();
-  const like = useSoundEngagement('like', detail?.channelSlug, id);
   const { isLiked, toggleLike } = useTrackLikes();
   const likeSubject = {
     id: `sound:${id}`,
@@ -110,15 +113,7 @@ export function TrackHero({ page }: { page: TrackPage }) {
     channelSlug: detail?.channelSlug,
   };
   const liked = isLiked(likeSubject);
-  const myLikeCount = useSoundLikesStore((s) => s.counts[id]);
-  const userId = user?.id;
-  const likeActive = like.state?.active;
-  useEffect(() => {
-    if (userId && likeActive !== undefined) {
-      useSoundLikesStore.getState().remember(id, likeActive);
-    }
-  }, [id, likeActive, userId]);
-  const repost = useSoundEngagement('repost', detail?.channelSlug, id);
+  const { repost } = engagement;
 
   return (
     <section className="relative overflow-hidden px-6 pt-8 pb-6 md:px-10">
@@ -403,11 +398,11 @@ export function TrackHero({ page }: { page: TrackPage }) {
             ) : null}
             <span className="inline-flex items-center gap-1">
               <MessageCircleIcon size={13} aria-hidden />
-              {detail?.commentCount ?? comments.length}
+              {comments.length}
             </span>
             <span className="inline-flex items-center gap-1">
               <Repeat2Icon size={13} aria-hidden />
-              {repost.state?.count ?? 0}
+              {engagement.repostCount}
             </span>
             {detail?.downloadCount ? (
               <span className="inline-flex items-center gap-1">
@@ -417,7 +412,7 @@ export function TrackHero({ page }: { page: TrackPage }) {
             ) : null}
             <span className="inline-flex items-center gap-1">
               <HeartIcon size={13} aria-hidden />
-              {myLikeCount ?? like.state?.count ?? detail?.likeCount ?? 0}
+              {engagement.likeCount}
             </span>
             <ActivityIcon size={13} aria-hidden className="opacity-70" />
           </div>

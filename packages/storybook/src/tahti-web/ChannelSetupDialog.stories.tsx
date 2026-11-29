@@ -70,7 +70,7 @@ export const CreateThenDesign: Story = {
       ).toBeVisible(),
     );
     await expect(
-      design.getByRole('button', { name: 'More channel design options' }),
+      design.getByRole('button', { name: 'Save as preset or reset' }),
     ).toBeVisible();
     await expect(useAuthStore.getState().user?.channel?.slug).toBe(
       'northern-lights',

@@ -1,7 +1,8 @@
 import {
   BarChart3Icon,
+  Music2Icon,
+  PaletteIcon,
   RadioIcon,
-  RocketIcon,
   UserRoundIcon,
   UsersIcon,
 } from 'lucide-react';
@@ -10,7 +11,7 @@ import { useTranslation } from '@tahti-player/i18n';
 
 import { Group, StudioActionTile } from './HomeTiles';
 
-/** One shortcut tile per Studio top tab (Music · Broadcast · Fans · Stats · Profile). */
+/** One shortcut tile per Studio top tab, each saying what that tab holds. */
 export function MusicAudienceGrids() {
   const { t } = useTranslation('web');
 
@@ -18,38 +19,45 @@ export function MusicAudienceGrids() {
     <Group title={t('studioHomeView.studio')}>
       <div className="grid grid-cols-1 gap-2 @lg:grid-cols-2 @4xl:grid-cols-1">
         <StudioActionTile
-          to="/studio/releases"
-          icon={RocketIcon}
+          to="/studio/sounds"
+          icon={Music2Icon}
           label={t('studio.music')}
-          subtitle={t('studioHomeGrid.releases')}
+          subtitle={t('uxFollowupsStudio.homeMusicSubtitle')}
           color="bg-primary"
         />
         <StudioActionTile
           to="/studio/broadcast"
           icon={RadioIcon}
           label={t('studio.goLive')}
-          subtitle={t('studioHomeGrid.broadcast')}
+          subtitle={t('uxFollowupsStudio.homeBroadcastSubtitle')}
           color="bg-accent-red"
+        />
+        <StudioActionTile
+          to="/studio/channel"
+          icon={PaletteIcon}
+          label={t('studio.channel')}
+          subtitle={t('uxFollowupsStudio.homeChannelSubtitle')}
+          color="bg-accent-orange"
         />
         <StudioActionTile
           to="/studio/fans"
           icon={UsersIcon}
           label={t('studio.fans')}
-          subtitle={t('studioHomeGrid.posts')}
+          subtitle={t('uxFollowupsStudio.homeFansSubtitle')}
           color="bg-accent-blue"
         />
         <StudioActionTile
           to="/studio/stats"
           icon={BarChart3Icon}
           label={t('studio.stats')}
-          subtitle={t('studioHomeGrid.playsDownloads')}
+          subtitle={t('uxFollowupsStudio.homeStatsSubtitle')}
           color="bg-accent-cyan"
         />
         <StudioActionTile
           to="/studio/profile"
           icon={UserRoundIcon}
           label={t('studio.profile')}
-          subtitle={t('studioHomeGrid.channelLook')}
+          subtitle={t('uxFollowupsStudio.homeProfileSubtitle')}
           color="bg-accent-purple"
         />
       </div>

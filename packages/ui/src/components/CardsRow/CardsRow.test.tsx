@@ -219,6 +219,36 @@ describe('CardsRow with custom cards', () => {
     expect(screen.getByTestId('card')).toHaveAttribute('data-layout', 'card');
   });
 
+  it('wraps the cards into a grid with no scroll or size controls', async () => {
+    const { render } = await import('@testing-library/react');
+    const { CardsRow } = await import('./CardsRow');
+    const { Card } = await import('../Card');
+    render(
+      <CardsRow
+        title="Stations"
+        wrap
+        layout="list"
+        items={[
+          { id: 'a', title: 'Aurora' },
+          { id: 'b', title: 'Borealis' },
+        ]}
+        labels={{ filterPlaceholder: 'Filter…', nothingFound: 'None' }}
+        renderItem={(item) => <Card title={item.title} />}
+      />,
+    );
+    expect(screen.getByTestId('cards-row')).toHaveAttribute(
+      'data-layout',
+      'wrap',
+    );
+    expect(screen.getByTestId('cards-row-wrap').className).toContain('grid');
+    expect(screen.getAllByTestId('card')[0]).toHaveAttribute(
+      'data-layout',
+      'full',
+    );
+    expect(screen.queryByTestId('cards-row-zoom')).toBeNull();
+    expect(screen.queryByTestId('cards-row-scroll-left')).toBeNull();
+  });
+
   it('draws list rows with the TrackTable stripes and dividers', async () => {
     Wrapper.mount();
     await userEvent.click(screen.getByTestId('cards-row-zoom-out'));

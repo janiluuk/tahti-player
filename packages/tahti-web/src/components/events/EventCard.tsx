@@ -6,12 +6,16 @@ import { useTranslation } from '@tahti-player/i18n';
 import { Badge, ExternalLink, MediaArtwork } from '@tahti-player/ui';
 
 import type { ArtistEvent } from '../../api/events';
-import { formatScheduleWindow } from '../../lib/scheduleTime';
+import {
+  formatScheduleClock,
+  formatScheduleWindow,
+} from '../../lib/scheduleTime';
 import { useRememberEventRow } from './EventBrowseRow';
 import { EventParticipantChips } from './EventParticipantChips';
 import { EventStatusBadge } from './EventStatusBadge';
 
-function eventLocalTime(startAt: string, timezone: string | null) {
+/** The start on the event's own clock, when that zone is not the viewer's. */
+export function eventLocalTime(startAt: string, timezone: string | null) {
   if (!timezone) {
     return null;
   }
@@ -19,14 +23,11 @@ function eventLocalTime(startAt: string, timezone: string | null) {
     if (timezone === Intl.DateTimeFormat().resolvedOptions().timeZone) {
       return null;
     }
-    return new Intl.DateTimeFormat(undefined, {
-      hour: '2-digit',
-      minute: '2-digit',
-      timeZone: timezone,
-    }).format(new Date(startAt));
+    new Intl.DateTimeFormat(undefined, { timeZone: timezone });
   } catch {
     return null;
   }
+  return formatScheduleClock(startAt, timezone);
 }
 
 export type EventCardHost = {

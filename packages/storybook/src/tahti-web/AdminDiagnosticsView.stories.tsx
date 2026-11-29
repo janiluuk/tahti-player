@@ -33,5 +33,8 @@ export const Default: Story = {
     await expect(tools.getAllByRole('link')).toHaveLength(3);
     await expect(tools.getByRole('link', { name: /Logs/ })).toBeVisible();
     await expect(tools.getByRole('link', { name: /Map/ })).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { name: 'Send a test notification' }),
+    ).toBeVisible();
   },
 };

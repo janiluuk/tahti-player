@@ -65,23 +65,16 @@ export function AccountOverview() {
   }
   const hasChannel = Boolean(user.channel);
 
-  const manage = (label: string, onClick: () => void, testId: string) => (
+  const go = (label: string, onClick: () => void, testId: string) => (
     <Button
       size="sm"
       variant="secondary"
-      aria-label={t('settingsBody.account.manageNamed', { name: label })}
       data-testid={testId}
       onClick={onClick}
     >
-      {t('settingsBody.account.manage')}
+      {label}
     </Button>
   );
-
-  const securityLabel = t('settingsBody.account.signInAndSecurity');
-  const devicesLabel = t('settingsBody.account.tabDevices');
-  const languageLabel = t('language.label');
-  const dataLabel = t('settingsBody.account.yourData');
-  const emailLabel = t('settingsBody.account.email');
 
   return (
     <div className="flex flex-col gap-6">
@@ -134,10 +127,10 @@ export function AccountOverview() {
       >
         <SettingsRow
           icon={<Mail size={16} />}
-          label={emailLabel}
+          label={t('settingsBody.account.email')}
           value={user.email ?? t('settingsBody.account.emailRowMissing')}
-          action={manage(
-            emailLabel,
+          action={go(
+            t('uxFollowupsAdmin.accountChangeEmailOrPassword'),
             () =>
               open(
                 'security',
@@ -152,7 +145,7 @@ export function AccountOverview() {
         />
         <SettingsRow
           icon={<ShieldCheck size={16} />}
-          label={securityLabel}
+          label={t('settingsBody.account.signInAndSecurity')}
           value={
             twoFactorOn === null ? undefined : (
               <Badge
@@ -167,8 +160,10 @@ export function AccountOverview() {
             )
           }
           note={t('settingsBody.account.signInAndSecurityNote')}
-          action={manage(
-            securityLabel,
+          action={go(
+            twoFactorOn === false
+              ? t('uxFollowupsAdmin.accountTurnOnTwoFactor')
+              : t('uxFollowupsAdmin.accountReviewSignIn'),
             () =>
               open(
                 'security',
@@ -183,10 +178,10 @@ export function AccountOverview() {
         />
         <SettingsRow
           icon={<MonitorSmartphone size={16} />}
-          label={devicesLabel}
+          label={t('settingsBody.account.tabDevices')}
           note={t('settingsBody.account.devicesRowNote')}
-          action={manage(
-            devicesLabel,
+          action={go(
+            t('uxFollowupsAdmin.accountSeeDevices'),
             () =>
               open(
                 'security',
@@ -201,20 +196,20 @@ export function AccountOverview() {
         />
         <SettingsRow
           icon={<Languages size={16} />}
-          label={languageLabel}
+          label={t('language.label')}
           value={languageName}
-          action={manage(
-            languageLabel,
-            () => open('themes'),
+          action={go(
+            t('uxFollowupsAdmin.accountChangeLanguage'),
+            () => open('general'),
             'account-manage-language',
           )}
         />
         <SettingsRow
           icon={<Database size={16} />}
-          label={dataLabel}
+          label={t('settingsBody.account.yourData')}
           note={t('settingsBody.account.dataRowNote')}
-          action={manage(
-            dataLabel,
+          action={go(
+            t('uxFollowupsAdmin.accountDownloadOrDeleteData'),
             () => open('account', undefined, undefined, 'privacy'),
             'account-manage-data',
           )}

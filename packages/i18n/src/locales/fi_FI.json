@@ -778,7 +778,6 @@
       "listen": "Kuuntele",
       "radio": "Radio",
       "discover": "Löydä",
-      "favorites": "Suosikit",
       "studio": "Studio",
       "library": "Kirjasto",
       "admin": "Hallinta",
@@ -908,7 +907,6 @@
       "upload": "Lähetä",
       "confirm": "Vahvista",
       "followArtist": "Seuraa: {{name}}",
-      "unfollowArtist": "Lopeta seuraaminen: {{name}}",
       "logInToFollow": "Kirjaudu sisään seurataksesi: {{name}}",
       "favorited": "Suosikeissa",
       "favoriteItem": "Lisää suosikkeihin: {{title}}",
@@ -1530,10 +1528,8 @@
       "noSelectsPicks": "Ei Selects-valintoja vielä",
       "trendingThisWeek": "Nousussa tällä viikolla",
       "nothingPlayedWeek": "Tällä viikolla ei ole vielä soitettu mitään",
-      "releasesBadge": "Julkaisut",
       "noReleasesYet": "Ei julkaisuja vielä",
       "filterStations": "Suodata asemia…",
-      "filterEvents": "Suodata tapahtumia…",
       "internetRadioBadge": "Verkkoradio",
       "noRadioStations": "Ei vielä radioasemia",
       "addStationsFromStore": "Lisää asemia widgetkaupasta.",
@@ -1671,8 +1667,6 @@
       "embedsEmptyDescription": "Hearthis.at-, Mixcloud-, Spotify- ja Bandcamp-tuonnit näkyvät täällä palveluntarjoajan mukaan, kun olet tuonut niitä Asetukset → Lisäosat → Tuonti.",
       "plays_one": "{{n}} kuuntelu",
       "plays_other": "{{n}} kuuntelua",
-      "soundsTitle": "Äänet",
-      "soundsPanelSounds": "Äänet",
       "soundsPanelEmbeds": "Upotukset",
       "soundsLoadError": "Ääniä ei voitu ladata",
       "soundsRefreshError": "Ääniä ei voitu päivittää",
@@ -1904,8 +1898,6 @@
       "soundDurationMin": ", {{minutes}} min",
       "soundRetry": "Yritä uudelleen",
       "soundRetryAria": "Yritä käsitellä uudelleen: {{title}}",
-      "soundsCount_one": "1 ääni",
-      "soundsCount_other": "{{count}} ääntä",
       "soundsStripPublic": "{{count}} julkista",
       "soundsStripPrivate": "{{count}} yksityistä",
       "soundsStripProcessing": "{{count}} käsitellään",
@@ -2252,13 +2244,11 @@
       "loadErrorTitle": "Tahti Radioa ei voitu ladata",
       "unavailableTitle": "Radio ei ole käytettävissä",
       "unavailableDescription": "Tahti Radio -asemaa ei voitu ladata. Yritä hetken kuluttua uudelleen.",
-      "openChannel": "Avaa Tahti Radio -kanava",
       "offline": "Offline",
       "offAirTitle": "Ei lähetyksessä",
       "offAirDescription": "Selaa live-kanavia tai palaa pian.",
       "memberRelayError": "Jäsenvälitystä ei voitu tarkistaa.",
       "nowPlaying": "Nyt soi",
-      "liveOnRelay": "Live jäsenvälityksessä",
       "playRadio": "Toista radio",
       "pauseRadio": "Keskeytä radio",
       "memberSetsError": "Jäsenten setejä ei voitu ladata",
@@ -2903,7 +2893,6 @@
         "editArtistProfile": "Muokkaa artistiprofiilia",
         "editProfile": "Muokkaa profiilia",
         "accountSettings": "Tilin asetukset",
-        "manageNamed": "Hallinnoi: {{name}}",
         "signInAndSecurity": "Kirjautuminen ja turvallisuus",
         "signInAndSecurityNote": "Salasana, kaksivaiheinen tunnistautuminen ja linkitetyt kirjautumiset.",
         "devicesRowNote": "Näe, missä olet kirjautuneena, ja kirjaa muut laitteet ulos.",
@@ -4444,7 +4433,6 @@
       "audioEditor": "Äänieditori",
       "matchToReference": "Sovita referenssiin",
       "downloadWav": "Lataa WAV",
-      "sounds": "Äänet",
       "referenceMastering": "Referenssimasterointi",
       "track": "Kappale",
       "referenceTrack": "Referenssikappale",
@@ -5189,12 +5177,7 @@
       "saveSettings": "Tallenna asetukset"
     },
     "studioHomeGrid": {
-      "broadcast": "Lähetys",
-      "upload": "Lataa",
-      "releases": "Julkaisut",
-      "posts": "Julkaisut",
-      "playsDownloads": "Soitot ja lataukset",
-      "channelLook": "Kanavan ulkoasu"
+      "upload": "Lataa"
     },
     "waveformToolbar": {
       "editorTools": "Editorin työkalut",
@@ -5514,7 +5497,6 @@
       "healthIcecast": "Icecast / Liquidsoap",
       "healthMinio": "MinIO-tallennus",
       "healthPostgresBackup": "Postgres-varmuuskopio",
-      "healthFanSubPayouts": "Fanijäsenyyden maksut",
       "kpiActiveMembers": "Aktiiviset jäsenet",
       "kpiLiveNow": "Live nyt",
       "kpiBetaQueue": "Beta-jono",
@@ -5561,7 +5543,6 @@
       "yourEditsToThisTrack": "Muokkauksiasi tähän kappaleeseen ei ole tallennettu luonnokseksi. Ne menetetään, jos poistut nyt.",
       "stay": "Jää",
       "leaveWithoutSaving2": "Poistu tallentamatta",
-      "sounds": "Äänet",
       "studioEditor": "Studion editori",
       "editorMode": "Editorin tila",
       "export": "Vie",
@@ -6540,7 +6521,6 @@
       "savePreset": "Tallenna esiasetus",
       "reset": "Palauta",
       "revertChanges": "Peru muutokset",
-      "moreChannelDesignOptions": "Lisää kanavan ulkoasun valintoja",
       "restorePreviousSave": "Palauta edellinen tallennus"
     },
     "textOverlayEditor": {
@@ -6699,7 +6679,6 @@
       "more": "Lisää"
     },
     "studioTrackInsightsView": {
-      "sounds": "Äänet",
       "releaseStats": "Julkaisujen tilastot",
       "releases": "Julkaisut",
       "trackInsights": "Kappaleen tilastot",
@@ -7695,8 +7674,6 @@
       "users": "Käyttäjät",
       "searchUsers": "Hae käyttäjiä",
       "nameEmailOrUsername": "Nimi, sähköposti tai käyttäjänimi",
-      "filterByRole": "Suodata roolin mukaan",
-      "filterByMembership": "Suodata jäsenyyden mukaan",
       "usernameSuspended": "@{{username}} · jäädytetty",
       "roleBOARD": "Hallitus",
       "roleARTIST": "Artisti",
@@ -8098,7 +8075,6 @@
     "studioScheduleView": {
       "cancel": "Peruuta",
       "schedule": "Aikataulu",
-      "addNextBroadcast": "Lisää seuraava lähetys",
       "scheduledShowEpisodes": "Ajastetut jaksot",
       "oneOffAndRecurringEpisodes": "Ohjelmistasi luodut kertaluontoiset ja toistuvat jaksot.",
       "filterBroadcasts": "Lähetykset",
@@ -8423,8 +8399,7 @@
     },
     "collectionView": {
       "linkedReleases": "Linkitetyt julkaisut",
-      "backToListen": "Takaisin Kuuntele-sivulle",
-      "signInToSubscribeTo": "Kirjaudu sisään tilataksesi tämän soittolistan"
+      "backToListen": "Takaisin Kuuntele-sivulle"
     },
     "workersPanel": {
       "close": "Sulje",
@@ -10008,9 +9983,6 @@
     "discussionTopicViewLabels": {
       "removeTheReplyByAuthor": "Poista vastaus käyttäjältä: {{author}}"
     },
-    "collectionViewLabels": {
-      "rssFeedOfName": "RSS-syöte: {{name}}"
-    },
     "rotationReleaseLibraryLabels": {
       "addTracktitleToTheRotation": "Lisää kiertoon: {{trackTitle}}"
     },
@@ -10573,9 +10545,7 @@
     },
     "ambientTrackList": {
       "trackCount_one": "{{count}} kappale",
-      "trackCount_other": "{{count}} kappaletta",
-      "soundCount_one": "{{count}} ääni",
-      "soundCount_other": "{{count}} ääntä"
+      "trackCount_other": "{{count}} kappaletta"
     },
     "trackBodyFields": {
       "info": "Tiedot"
@@ -14847,7 +14817,6 @@
       "loadFailed": "Tapahtumia ei voitu ladata",
       "emptyTitle": "Ei tulevia tapahtumia",
       "emptyDescription": "Kalenterissa ei ole vielä mitään. Lisää ensimmäinen.",
-      "nextTitle": "Seuraavat tapahtumat",
       "seeAll": "Näytä kaikki tapahtumat"
     },
     "eventForm": {
@@ -14877,13 +14846,11 @@
       "backToEvents": "Takaisin tapahtumiin",
       "bannerAlt": "Tapahtuman {{title}} banneri",
       "edit": "Muokkaa tapahtumaa",
-      "venue": "Tapahtumapaikka",
       "browse": "Selaa tapahtumia",
       "previousEvent": "Edellinen tapahtuma: {{title}}",
       "nextEvent": "Seuraava tapahtuma: {{title}}",
       "noPreviousEvent": "Ei edellistä tapahtumaa",
       "noNextEvent": "Ei seuraavaa tapahtumaa",
-      "position": "{{position}}/{{total}}",
       "sidePanel": "Tapahtuman toiminnot ja kommentit"
     },
     "eventComments": {
@@ -15601,6 +15568,42 @@
       "filterAny": "Mikä tahansa",
       "nextBroadcast": "Seuraava",
       "upcomingBroadcast": "Tuleva {{position}}"
+    },
+    "uxFollowupsListen": {
+      "editLayout": "Muokkaa asettelua"
+    },
+    "uxFollowupsPages": {
+      "trackCommentPlaceholder": "Kerro jotain tästä kappaleesta…",
+      "eventPosition": "Tapahtuma {{position}}/{{total}}",
+      "chooseTrack": "Valitse",
+      "chooseTrackAria": "Valitse {{title}} ({{artistName}})"
+    },
+    "uxFollowupsStudio": {
+      "homeMusicSubtitle": "Kappaleet, julkaisut ja kokoelmat",
+      "homeBroadcastSubtitle": "Suora lähetys, aikataulu ja ohjelmat",
+      "homeChannelSubtitle": "Ulkoasu, 24/7-radio ja osoite",
+      "homeFansSubtitle": "Julkaisut, chat, jäsenyydet ja kauppa",
+      "homeStatsSubtitle": "Kuuntelut, kuulijat ja lataukset",
+      "homeProfileSubtitle": "Nimi, esittely ja linkit",
+      "scheduleBroadcast": "Ajasta lähetys",
+      "designMoreOptions": "Tallenna esiasetukseksi tai palauta"
+    },
+    "uxFollowupsAdmin": {
+      "accountChangeEmailOrPassword": "Vaihda sähköposti tai salasana",
+      "accountTurnOnTwoFactor": "Ota kaksivaiheinen tunnistus käyttöön",
+      "accountReviewSignIn": "Tarkista kirjautuminen",
+      "accountSeeDevices": "Näytä laitteesi",
+      "accountChangeLanguage": "Vaihda kieli",
+      "accountDownloadOrDeleteData": "Lataa tai poista tietosi",
+      "accountCount_one": "{{count}} tili",
+      "accountCount_other": "{{count}} tiliä",
+      "failedFanSubPayouts": "Epäonnistuneet fanitilausten maksut",
+      "noneFailed": "Ei yhtään",
+      "failedCount_one": "{{count}} epäonnistui",
+      "failedCount_other": "{{count}} epäonnistui",
+      "degraded": "Heikentynyt",
+      "unknown": "Tuntematon",
+      "skipped": "Ohitettu"
     }
   },
   "studioEditor": {

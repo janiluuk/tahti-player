@@ -1,21 +1,29 @@
 import { Link, useNavigate } from '@tanstack/react-router';
 import {
+  BellIcon,
+  BellRingIcon,
   BookmarkIcon,
+  CodeIcon,
+  FlagIcon,
   ListPlusIcon,
+  MoreHorizontalIcon,
   MusicIcon,
   PlayIcon,
   RadioIcon,
+  RssIcon,
   UsersIcon,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
-import { useTranslation } from '@tahti-player/i18n';
+import { i18n, useTranslation } from '@tahti-player/i18n';
 import {
   BackButtonLink,
   Button,
   EditIconLink,
+  OverflowMenu,
   Tooltip,
+  type OverflowMenuItem,
 } from '@tahti-player/ui';
 
 import {
@@ -49,7 +57,6 @@ import {
   PageLoading,
 } from '../components/PageStates';
 import { ReportButton } from '../components/ReportButton';
-import { RssFeedButton } from '../components/RssFeedButton';
 import { Eyebrow } from '../components/tahti/Eyebrow';
 import { FULL_BLEED_TOP_CANCEL } from '../layout/contentPadding';
 import { hasAccountRole } from '../lib/accountRoles';
@@ -103,6 +110,8 @@ export function CollectionView({ slug }: { slug: string }) {
     subscriberCount: number;
   } | null>(null);
   const [subscriptionBusy, setSubscriptionBusy] = useState(false);
+  const [embedOpen, setEmbedOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
 
   useEffect(() => {
     if (!collection) {
@@ -263,6 +272,69 @@ export function CollectionView({ slug }: { slug: string }) {
     }
   };
 
+  const rssUrl = collection.isPublic ? collection.links?.rss : undefined;
+  const copyRss = async (url: string) => {
+    try {
+      await navigator.clipboard.writeText(url);
+      toast.success(i18n.t('web:batch51.feedLinkCopied'));
+    } catch {
+      toast.error(t('uiLabels.copyFeedFailed'));
+    }
+  };
+  const canReport = !isOwner && collection.isPublic;
+  const moreItems: OverflowMenuItem[] = [
+    {
+      id: 'embed',
+      label: t('embedButton.embed'),
+      icon: <CodeIcon size={16} aria-hidden />,
+      onSelect: () => setEmbedOpen(true),
+    },
+    ...(rssUrl
+      ? [
+          {
+            id: 'rss',
+            label: t('channelShare.copyRss'),
+            icon: <RssIcon size={16} aria-hidden />,
+            onSelect: () => void copyRss(rssUrl),
+          },
+        ]
+      : []),
+    ...(!isOwner && collection.isPublic && subscription
+      ? [
+          {
+            id: 'subscribe',
+            label: `${
+              subscription.subscribed
+                ? t('collectionViewStates.subscribed')
+                : t('collectionViewStates.subscribe')
+            }${
+              subscription.subscriberCount > 0
+                ? ` (${subscription.subscriberCount})`
+                : ''
+            }`,
+            icon: subscription.subscribed ? (
+              <BellRingIcon size={16} aria-hidden />
+            ) : (
+              <BellIcon size={16} aria-hidden />
+            ),
+            disabled: subscriptionBusy,
+            onSelect: () => void toggleSubscription(),
+          },
+        ]
+      : []),
+    ...(canReport
+      ? [
+          {
+            id: 'report',
+            label: t('reportButton.report'),
+            icon: <FlagIcon size={16} aria-hidden />,
+            destructive: true,
+            onSelect: () => setReportOpen(true),
+          },
+        ]
+      : []),
+  ];
+
   return (
     // Full-bleed like the track page: cancel AppShell's content padding.
     <div className={`min-h-full ${FULL_BLEED_TOP_CANCEL}`}>
@@ -342,15 +414,6 @@ export function CollectionView({ slug }: { slug: string }) {
                 <ListPlusIcon size={16} aria-hidden />
               </Button>
             </Tooltip>
-            <EmbedButton target={{ kind: 'collection', slug }} />
-            {collection.isPublic && collection.links?.rss ? (
-              <RssFeedButton
-                href={collection.links.rss}
-                label={t('collectionViewLabels.rssFeedOfName', {
-                  name: collection.name,
-                })}
-              />
-            ) : null}
             <Button variant="secondary" onClick={() => void startJam()}>
               <RadioIcon size={15} aria-hidden className="mr-1.5" />
               {t('actions.startJam')}
@@ -376,41 +439,47 @@ export function CollectionView({ slug }: { slug: string }) {
                   })
                 }
               >
-                <BookmarkIcon size={15} aria-hidden className="mr-1.5" />
+                <BookmarkIcon
+                  size={15}
+                  aria-hidden
+                  className={isFavorite ? 'mr-1.5 fill-current' : 'mr-1.5'}
+                />
                 {isFavorite ? t('actions.favorited') : t('actions.favorite')}
               </Button>
             ) : null}
-            {!isOwner && collection.isPublic && subscription ? (
-              <Tooltip
-                content={t('collectionView.signInToSubscribeTo')}
-                side="bottom"
-                disabled={Boolean(me)}
-                wrapperClassName="inline-flex"
-              >
-                <Button
-                  variant={subscription.subscribed ? 'default' : 'secondary'}
-                  onClick={() => void toggleSubscription()}
-                  disabled={subscriptionBusy}
-                  aria-pressed={subscription.subscribed}
-                  aria-description={
-                    me ? undefined : t('collectionView.signInToSubscribeTo')
-                  }
-                >
-                  <BookmarkIcon size={15} aria-hidden className="mr-1.5" />
-                  {subscription.subscribed
-                    ? t('collectionViewStates.subscribed')
-                    : t('collectionViewStates.subscribe')}
-                  {subscription.subscriberCount > 0
-                    ? ` (${subscription.subscriberCount})`
-                    : ''}
-                </Button>
-              </Tooltip>
+            {moreItems.length > 0 ? (
+              <OverflowMenu
+                label={t('actions.more')}
+                items={moreItems}
+                trigger={
+                  <Button
+                    variant="secondary"
+                    data-testid="collection-more-actions"
+                  >
+                    <MoreHorizontalIcon
+                      size={16}
+                      aria-hidden
+                      className="mr-1.5"
+                    />
+                    {t('actions.more')}
+                  </Button>
+                }
+              />
             ) : null}
-            {!isOwner && collection.isPublic ? (
+            <EmbedButton
+              target={{ kind: 'collection', slug }}
+              open={embedOpen}
+              onOpenChange={setEmbedOpen}
+              showTrigger={false}
+            />
+            {canReport ? (
               <ReportButton
                 targetType="COLLECTION"
                 targetId={slug}
                 label={collection.name}
+                open={reportOpen}
+                onOpenChange={setReportOpen}
+                showTrigger={false}
               />
             ) : null}
           </div>

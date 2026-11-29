@@ -16,7 +16,6 @@ import {
   Input,
   SaveButton,
   Textarea,
-  Tooltip,
   ViewShell,
 } from '@tahti-player/ui';
 
@@ -30,12 +29,15 @@ import {
 import { AdminGate } from '../../components/AdminGate';
 import { AdminPageLayout } from '../../components/AdminNav';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
+import {
+  CREATE_ACTION_CLASS,
+  CreateActionLabel,
+} from '../../components/CreateActionLabel';
 import { ImageUploadField } from '../../components/ImageUploadField';
 import { ListingDate } from '../../components/ListingDate';
 import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
 import { StudioPanel } from '../../components/StudioPanel';
 import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
-import { AdminTestNotificationPanel } from './AdminTestNotificationPanel';
 
 export function AdminNewsView() {
   const { t } = useTranslation('web');
@@ -92,15 +94,13 @@ export function AdminNewsView() {
               subtitle={t('adminPages.newsDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
               actions={
-                <Tooltip content={t('adminNews.writePost')} side="top">
-                  <Button
-                    size="icon-sm"
-                    onClick={() => setComposeOpen(true)}
-                    aria-label={t('adminNews.writePost')}
-                  >
-                    <PlusIcon size={16} aria-hidden />
-                  </Button>
-                </Tooltip>
+                <Button
+                  size="sm"
+                  className={CREATE_ACTION_CLASS}
+                  onClick={() => setComposeOpen(true)}
+                >
+                  <CreateActionLabel label={t('adminNews.writePost')} />
+                </Button>
               }
             >
               {msg && (
@@ -122,15 +122,14 @@ export function AdminNewsView() {
                   <PageEmpty
                     title={t('empties.noNewsPostsYet')}
                     action={
-                      <Tooltip content={t('adminNews.writePost')} side="top">
-                        <Button
-                          size="icon-sm"
-                          onClick={() => setComposeOpen(true)}
-                          aria-label={t('adminNews.writePost')}
-                        >
-                          <PlusIcon size={16} aria-hidden />
-                        </Button>
-                      </Tooltip>
+                      <Button
+                        size="sm"
+                        className="gap-1.5"
+                        onClick={() => setComposeOpen(true)}
+                      >
+                        <PlusIcon size={16} aria-hidden />
+                        {t('adminNews.writePost')}
+                      </Button>
                     }
                   />
                 ) : (
@@ -320,7 +319,6 @@ export function AdminNewsView() {
                   </ul>
                 )}
               </StudioPanel>
-              <AdminTestNotificationPanel />
             </ViewShell>
 
             <Dialog.Root isOpen={composeOpen} onClose={closeCompose}>

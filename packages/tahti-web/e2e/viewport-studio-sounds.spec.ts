@@ -26,10 +26,16 @@ test('library + studio sounds stay reachable across desktop, tablet, and phone',
     );
 
     await page.goto('/studio/sounds');
-    await expect(page.getByRole('heading', { name: /^Sounds$/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^Tracks$/ })).toBeVisible();
     await expect(page.locator('[data-studio-shell]').first()).toBeVisible();
     if (name === 'phone') {
       await expect(page.getByTestId('mobile-bottom-nav')).toBeVisible();
+      await expect(
+        page.getByTestId('sound-row-status-badge').first(),
+      ).toBeVisible();
+      await expect(
+        page.getByRole('columnheader', { name: /^Status/ }),
+      ).toHaveCount(0);
     } else {
       await expect(
         page.locator('[data-studio-navigation]').first(),

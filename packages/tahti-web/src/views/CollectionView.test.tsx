@@ -141,8 +141,9 @@ describe('CollectionView reporting', () => {
   it('lets a visitor report a public collection', async () => {
     collection = makeCollection([item(1)]);
     await renderView();
+    fireEvent.click(screen.getByTestId('collection-more-actions'));
     expect(
-      screen.getByRole('button', { name: 'Report Road trip' }),
+      await screen.findByRole('button', { name: 'Report' }),
     ).toBeInTheDocument();
   });
 
@@ -150,8 +151,12 @@ describe('CollectionView reporting', () => {
     useAuthStore.setState({ user: { username: 'owner' } as AuthUser });
     collection = makeCollection([item(1)]);
     await renderView();
+    fireEvent.click(screen.getByTestId('collection-more-actions'));
     expect(
-      screen.queryByRole('button', { name: 'Report Road trip' }),
+      await screen.findByRole('button', { name: 'Embed' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Report' }),
     ).not.toBeInTheDocument();
   });
 });

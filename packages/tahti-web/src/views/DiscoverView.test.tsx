@@ -157,6 +157,34 @@ describe('DiscoverView', () => {
     ).not.toBeNull();
   });
 
+  it('shows the widget move and remove buttons only in Edit layout', async () => {
+    const { container } = await renderDiscover('/discover');
+    const moveButtons = () =>
+      container.querySelectorAll('button[aria-label="Move later"]');
+    const toggle = container.querySelector<HTMLButtonElement>(
+      '[data-testid="discover-edit-layout"]',
+    )!;
+
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(moveButtons()).toHaveLength(0);
+    expect(
+      container.querySelectorAll('button[aria-label="Remove widget"]'),
+    ).toHaveLength(0);
+
+    await act(async () => {
+      toggle.click();
+    });
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    expect(moveButtons().length).toBeGreaterThan(0);
+  });
+
+  it('names the page with the selected tab instead of a repeated heading', async () => {
+    const { container } = await renderDiscover('/discover?tab=events');
+    const title = container.querySelector('h1[data-testid="title"]');
+    expect(title?.textContent).toBe('Events');
+    expect(title?.className).toContain('sr-only');
+  });
+
   it('does not render the hero tile', async () => {
     const { container } = await renderDiscover('/discover');
 

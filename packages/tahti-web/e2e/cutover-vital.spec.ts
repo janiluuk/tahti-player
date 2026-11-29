@@ -96,8 +96,9 @@ test('studio home has one tile per Studio tab and the Stats tile opens Stats', a
     main.getByRole('heading', { name: 'Studio', level: 2, exact: true }),
   ).toBeVisible();
   for (const href of [
-    '/studio/releases',
+    '/studio/sounds',
     '/studio/broadcast',
+    '/studio/channel',
     '/studio/fans',
     '/studio/stats',
     '/studio/profile',
@@ -151,7 +152,7 @@ test('artist library starts with a searchable archive and track tools', async ({
     'page',
   );
   await expect(music.getByRole('link', { name: 'Collections' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Sounds' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Tracks' })).toBeVisible();
   await expect(page.getByText('Northern Lights — Live Set')).toBeVisible();
   await expect(page.getByText('Studio sketch A')).toBeVisible();
   await expect(page.getByText(/Pinned \d+/)).toBeVisible();
@@ -637,7 +638,7 @@ test('admin user profile includes identity details and an expandable avatar', as
   });
   await page.goto('/admin/users');
 
-  await page.getByLabel('Filter by role').click();
+  await page.getByRole('button', { name: /^Role\b/ }).click();
   await expect(page.getByRole('option', { name: 'Board' })).toBeVisible();
   await expect(page.getByRole('option', { name: 'Artist' })).toBeVisible();
   await expect(page.getByRole('option', { name: 'Listener' })).toBeVisible();
@@ -647,7 +648,10 @@ test('admin user profile includes identity details and an expandable avatar', as
     0,
   );
   await page.getByRole('button', { name: 'Edit account details' }).click();
-  await page.getByRole('button', { name: 'Role', exact: true }).click();
+  await page
+    .getByRole('tabpanel')
+    .getByRole('button', { name: 'Role', exact: true })
+    .click();
   await page.getByRole('option', { name: 'Board' }).click();
   await page.getByRole('button', { name: 'Save account' }).click();
   await expect(page.getByText('User details saved.')).toBeVisible();

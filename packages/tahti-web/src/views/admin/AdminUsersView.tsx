@@ -77,7 +77,7 @@ export const AdminUsersView = () => {
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-foreground-secondary text-sm">
-                {total} accounts
+                {t('uxFollowupsAdmin.accountCount', { count: total })}
               </p>
               <ButtonAnchor
                 href={adminUsersExportCsvUrl({ q: query, role, isMember })}
@@ -101,7 +101,7 @@ export const AdminUsersView = () => {
                 />
                 <div className="grid grid-cols-2 gap-2">
                   <Select
-                    label={t('adminUsersView.filterByRole')}
+                    label={t('adminUserEdit.role')}
                     value={role}
                     onValueChange={setRole}
                     options={ROLES.map((value) => ({
@@ -112,7 +112,7 @@ export const AdminUsersView = () => {
                     }))}
                   />
                   <Select
-                    label={t('adminUsersView.filterByMembership')}
+                    label={t('signupPaymentView.membership')}
                     value={isMember}
                     onValueChange={setIsMember}
                     options={[

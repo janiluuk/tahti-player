@@ -128,7 +128,7 @@ test('admin: the dashboard tabs keep Jobs, Monitoring and Activity one click awa
 
 test('admin: People filters by role', async ({ page }) => {
   await open(page, '/admin/users');
-  await page.getByRole('button', { name: 'Filter by role' }).click();
+  await page.getByRole('button', { name: /^Role\b/ }).click();
   await page.getByRole('option', { name: 'Board' }).click();
   const people = page
     .getByRole('main')

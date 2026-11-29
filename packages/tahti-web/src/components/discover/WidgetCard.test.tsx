@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { WidgetCard } from './WidgetCard';
@@ -31,5 +31,34 @@ describe('WidgetCard header', () => {
     expect(heading.className).not.toContain('truncate');
     const subtitle = screen.getByText('Picked for the Tahti Selects rotation');
     expect(subtitle.className).not.toContain('truncate');
+  });
+
+  it('shows move and remove only while the layout is being edited', () => {
+    const onMove = vi.fn();
+    const onRemove = vi.fn();
+    const card = (editing: boolean) => (
+      <WidgetCard
+        id="tahti-selects"
+        title="Tahti Selects"
+        loading={false}
+        items={[]}
+        emptyMessage="Nothing yet"
+        canMoveUp={false}
+        canMoveDown
+        onMove={onMove}
+        onRemove={onRemove}
+        editing={editing}
+      />
+    );
+    const { rerender } = render(card(false));
+    expect(screen.queryByRole('button', { name: 'Move later' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Remove widget' })).toBeNull();
+
+    rerender(card(true));
+    expect(screen.getByRole('button', { name: 'Move earlier' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Move later' }));
+    expect(onMove).toHaveBeenCalledWith('tahti-selects', 'down');
+    fireEvent.click(screen.getByRole('button', { name: 'Remove widget' }));
+    expect(onRemove).toHaveBeenCalledWith('tahti-selects');
   });
 });

@@ -74,24 +74,25 @@ describe('CollaborativePlaylistAdd', () => {
       .spyOn(catalog, 'addTrackToCollaborativePlaylist')
       .mockResolvedValue({ ok: true });
     const onAdded = await renderAdd();
-    fireEvent.change(screen.getByLabelText('Note (optional)'), {
-      target: { value: 'Perfect for the ferry' },
-    });
+    expect(screen.queryByLabelText('Note (optional)')).toBeNull();
     fireEvent.change(screen.getByLabelText('Search the catalog'), {
       target: { value: 'ferry' },
     });
     fireEvent.click(
-      await screen.findByRole('button', { name: 'Add Midnight Ferry by Aino' }),
+      await screen.findByRole('button', {
+        name: 'Choose Midnight Ferry by Aino',
+      }),
     );
+    fireEvent.change(screen.getByLabelText('Note (optional)'), {
+      target: { value: 'Perfect for the ferry' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Add to playlist' }));
     await vi.waitFor(() => expect(onAdded).toHaveBeenCalled());
     expect(add).toHaveBeenCalledWith(
       'road-trip',
       's1',
       'Perfect for the ferry',
     );
-    expect(screen.getByLabelText('Note (optional)')).toHaveProperty(
-      'value',
-      '',
-    );
+    expect(screen.queryByLabelText('Note (optional)')).toBeNull();
   });
 });

@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
 async function openSounds(page: Page) {
   await page.goto('/studio/sounds');
   await acknowledgeGuidelines(page);
-  await expect(page.getByRole('heading', { name: /^Sounds$/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Tracks$/ })).toBeVisible();
 }
 
 test('artist: select-all matching → bulk edit + Mix order', async ({

@@ -11,7 +11,7 @@ import {
   collectionPrivateData,
 } from './_fixtures/collection';
 import { MOCK_USERS, withMockAuth, withTahtiRouter } from './_lib/decorators';
-import { expectNoDialog, findDialog } from './_lib/play';
+import { expectNoDialog, findDialog, withinBody } from './_lib/play';
 
 const meta: Meta<typeof CollectionView> = {
   title: 'Tahti/Collection/CollectionView',
@@ -22,7 +22,7 @@ const meta: Meta<typeof CollectionView> = {
     docs: {
       description: {
         component:
-          'The public playlist page at `/u/$username/c/$slug`: header (play, queue all, embed, RSS, Jam, favorite, subscribe, report), track table with "Added by" + note lines on collaborative playlists (embed-only tracks sit in the same table), linked releases and the add-a-track panel for collaborative public playlists. Fixtures live in `_fixtures/collection.ts`.',
+          'The public playlist page at `/u/$username/c/$slug`: header (play, queue all, Jam, favorite, and a More menu with embed, RSS, subscribe and report), track table with "Added by" + note lines on collaborative playlists (embed-only tracks sit in the same table), linked releases and the add-a-track panel for collaborative public playlists. Fixtures live in `_fixtures/collection.ts`.',
       },
     },
   },
@@ -61,11 +61,15 @@ export const CollaborativeVisitor: Story = {
 
     await step('header actions for a visitor', async () => {
       await expect(canvas.getByText(/\(collaborative\)/)).toBeVisible();
-      await expect(
-        canvas.getByRole('button', {
-          name: `Copy the RSS feed of ${COLLECTION_NAME}`,
-        }),
-      ).toBeVisible();
+      await userEvent.click(canvas.getByRole('button', { name: 'More' }));
+      const menu = withinBody(canvasElement);
+      await waitFor(() =>
+        expect(menu.getByRole('button', { name: 'Embed' })).toBeVisible(),
+      );
+      for (const name of ['Embed', 'Copy RSS feed', 'Report']) {
+        await expect(menu.getByRole('button', { name })).toBeVisible();
+      }
+      await userEvent.keyboard('{Escape}');
       await expect(
         canvas.queryByRole('link', { name: 'Edit in Studio' }),
       ).toBeNull();
@@ -115,8 +119,11 @@ export const CollaborativeVisitor: Story = {
     });
 
     await step('report dialog opens and cancels', async () => {
+      await userEvent.click(canvas.getByRole('button', { name: 'More' }));
       await userEvent.click(
-        canvas.getByRole('button', { name: `Report ${COLLECTION_NAME}` }),
+        await withinBody(canvasElement).findByRole('button', {
+          name: 'Report',
+        }),
       );
       const dialog = await findDialog(
         canvasElement,
@@ -138,9 +145,13 @@ export const Owner: Story = {
       'href',
       `/studio/collections/${COLLECTION_SLUG}?edit=true`,
     );
-    await expect(
-      canvas.queryByRole('button', { name: `Report ${COLLECTION_NAME}` }),
-    ).toBeNull();
+    await userEvent.click(canvas.getByRole('button', { name: 'More' }));
+    const menu = withinBody(canvasElement);
+    await waitFor(() =>
+      expect(menu.getByRole('button', { name: 'Embed' })).toBeVisible(),
+    );
+    await expect(menu.queryByRole('button', { name: 'Report' })).toBeNull();
+    await userEvent.keyboard('{Escape}');
     const header = within(canvas.getByTestId('collection-social-header'));
     await expect(
       header.queryByRole('button', { name: /^Favorite / }),
@@ -167,10 +178,16 @@ export const Private: Story = {
   parameters: { mockData: collectionPrivateData },
   play: async ({ canvasElement }) => {
     const canvas = await findCollection(canvasElement);
-    await expect(canvas.queryByRole('button', { name: /RSS feed/ })).toBeNull();
+    await userEvent.click(canvas.getByRole('button', { name: 'More' }));
+    const menu = withinBody(canvasElement);
+    await waitFor(() =>
+      expect(menu.getByRole('button', { name: 'Embed' })).toBeVisible(),
+    );
     await expect(
-      canvas.queryByRole('button', { name: `Report ${COLLECTION_NAME}` }),
+      menu.queryByRole('button', { name: 'Copy RSS feed' }),
     ).toBeNull();
+    await expect(menu.queryByRole('button', { name: 'Report' })).toBeNull();
+    await userEvent.keyboard('{Escape}');
     await expect(
       canvas.queryByRole('region', { name: 'Add to this playlist' }),
     ).toBeNull();

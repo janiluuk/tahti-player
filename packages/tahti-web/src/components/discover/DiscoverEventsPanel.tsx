@@ -15,7 +15,6 @@ import { upcomingEventPlace } from '../events/UpcomingEventCard';
 import { PageEmpty, PageError, PageLoading } from '../PageStates';
 import { DiscoverEventsFilterBar } from './DiscoverEventsFilterBar';
 import type { EventsFilters } from './eventFilters';
-import { DiscoverNextEvents } from './UpcomingEventsRow';
 import { useDiscoverEvents } from './useDiscoverEvents';
 
 export function DiscoverEventCard({
@@ -134,7 +133,6 @@ export function DiscoverEventsPanel({
           </p>
         )}
       </header>
-      {current.past || filtered ? null : <DiscoverNextEvents />}
       <DiscoverEventsFilterBar state={state} />
       {loaded === null ? (
         <PageLoading label={t('discoverEvents.loading')} />

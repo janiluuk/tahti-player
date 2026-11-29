@@ -6,8 +6,10 @@ import { HubCards, ViewShell } from '@tahti-player/ui';
 import { AdminGate } from '../../components/AdminGate';
 import { AdminPageLayout } from '../../components/AdminNav';
 import { renderHubLink } from '../../components/HubLink';
+import { AdminTestNotificationPanel } from './AdminTestNotificationPanel';
 
-/** Platform → Diagnostics: Logs, Orphan pages and Map as hub cards. */
+/** Platform → Diagnostics: Logs, Orphan pages and Map as hub cards, and
+ * the test notification sender. */
 export function AdminDiagnosticsView() {
   const { t } = useTranslation('web');
   const items = [
@@ -49,6 +51,7 @@ export function AdminDiagnosticsView() {
                 items={items}
                 renderLink={renderHubLink}
               />
+              <AdminTestNotificationPanel />
             </ViewShell>
           </div>
         </AdminPageLayout>

@@ -1,5 +1,4 @@
 import { useNavigate, useSearch } from '@tanstack/react-router';
-import { PlusIcon } from 'lucide-react';
 
 import { useTranslation, type TFunction } from '@tahti-player/i18n';
 import {
@@ -7,19 +6,19 @@ import {
   ButtonLink,
   FilterChips,
   ImageReveal,
-  Tooltip,
   ViewShell,
 } from '@tahti-player/ui';
 
 import { ConfirmDialog } from '../../components/ConfirmDialog';
+import {
+  CREATE_ACTION_CLASS,
+  CreateActionLabel,
+} from '../../components/CreateActionLabel';
 import { RestrictionNotice } from '../../components/RestrictionNotice';
 import { StudioGate } from '../../components/StudioGate';
 import { StudioPanel } from '../../components/StudioPanel';
-import {
-  endAtFor,
-  formatDate,
-  formatTimeRange,
-} from './schedule/schedule-helpers';
+import { formatScheduleWindow } from '../../lib/scheduleTime';
+import { endAtFor } from './schedule/schedule-helpers';
 import { ScheduleAnalytics } from './schedule/ScheduleAnalytics';
 import { ScheduledTimes } from './schedule/ScheduledTimes';
 import { ScheduleEditorDialog } from './schedule/ScheduleEditorDialog';
@@ -67,28 +66,23 @@ export function StudioScheduleView() {
           classes={{ root: 'px-0 pt-0', content: 'gap-5' }}
           actions={
             show === 'broadcasts' ? (
-              <Tooltip
-                content={t('studioScheduleView.addNextBroadcast')}
-                side="top"
+              <Button
+                size="sm"
+                className={CREATE_ACTION_CLASS}
+                onClick={() => form.setEditorOpen(true)}
               >
-                <Button
-                  size="icon-sm"
-                  aria-label={t('studioScheduleView.addNextBroadcast')}
-                  onClick={() => form.setEditorOpen(true)}
-                >
-                  <PlusIcon size={16} aria-hidden />
-                </Button>
-              </Tooltip>
+                <CreateActionLabel
+                  label={t('uxFollowupsStudio.scheduleBroadcast')}
+                />
+              </Button>
             ) : (
-              <Tooltip content={t(CREATE_LINKS[show].labelKey)} side="top">
-                <ButtonLink
-                  to={CREATE_LINKS[show].to}
-                  size="icon-sm"
-                  aria-label={t(CREATE_LINKS[show].labelKey)}
-                >
-                  <PlusIcon size={16} aria-hidden />
-                </ButtonLink>
-              </Tooltip>
+              <ButtonLink
+                to={CREATE_LINKS[show].to}
+                size="sm"
+                className={CREATE_ACTION_CLASS}
+              >
+                <CreateActionLabel label={t(CREATE_LINKS[show].labelKey)} />
+              </ButtonLink>
             )
           }
         >
@@ -176,12 +170,13 @@ function ScheduleBroadcasts({
                       <p className="truncate text-sm font-semibold">
                         {show.title}
                         {show.episodeNumber != null
-                          ? ` · Episode ${show.episodeNumber}`
+                          ? t('studioStringsBatch37.episodeNumberSuffix', {
+                              number: show.episodeNumber,
+                            })
                           : ''}
                       </p>
                       <p className="text-foreground-secondary text-xs">
-                        {formatDate(show.startAt)} at{' '}
-                        {formatTimeRange(show.startAt, endAt)}
+                        {formatScheduleWindow(show.startAt, endAt)}
                         {show.venue ? ` · ${show.venue}` : ''}
                         {show.location ? `, ${show.location}` : ''}
                       </p>

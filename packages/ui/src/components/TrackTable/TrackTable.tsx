@@ -111,6 +111,7 @@ export function TrackTable<T extends Track = Track>({
     meta: {
       displayQueueControls: resolvedDisplay.displayQueueControls,
       displayThumbnail: resolvedDisplay.displayThumbnail,
+      displayArtist: resolvedDisplay.displayArtist,
       onAddToQueue: actions?.onAddToQueue,
       onToggleFavorite: actions?.onToggleFavorite,
       onRemove: actions?.onRemove,

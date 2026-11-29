@@ -147,26 +147,42 @@ export function buildTrackPage(t: TrackDetailState, playable: TahtiPlayable) {
     seekTo(seconds);
   };
 
-  const submitComment = async (bodyOverride?: string) => {
+  /** Posts the hero's timed draft (or `bodyOverride`, e.g. a reaction).
+   * `timed: false` posts a general comment from the list's composer, which
+   * keeps its own draft and reports errors itself. Resolves to whether the
+   * comment was posted. */
+  const submitComment = async (
+    bodyOverride?: string,
+    { timed = true }: { timed?: boolean } = {},
+  ): Promise<boolean> => {
     const body = (bodyOverride ?? commentBody).trim();
     if (!body || !commentsEnabled || !user) {
-      return;
+      return false;
     }
     setCommentBusy(true);
-    setCommentError(null);
+    if (timed) {
+      setCommentError(null);
+    }
     // Embed-only tracks play in the provider's own widget, so Tahti never
     // observes a real playback position for them — stamping "[0:00]" on
     // every comment would be misleading, so those go in untimed.
-    const stamped = embedSrc ? body : formatTimedCommentBody(clock, body);
+    const stamped =
+      embedSrc || !timed ? body : formatTimedCommentBody(clock, body);
     const result = await postTrackComment(id, stamped, shareKey);
     setCommentBusy(false);
     if (!result.ok) {
-      setCommentError(result.error);
-      return;
+      if (timed) {
+        setCommentError(result.error);
+      } else {
+        toast.error(result.error);
+      }
+      return false;
     }
     const created = result.data;
     setComments((current) => [...current, created]);
-    setCommentBody('');
+    if (timed) {
+      setCommentBody('');
+    }
     toastWithUndo(i18n.t('web:channelComments.commentPosted'), {
       undo: () => deleteComment(created.id),
       undoneMessage: i18n.t('web:channelComments.commentRemoved'),
@@ -176,6 +192,7 @@ export function buildTrackPage(t: TrackDetailState, playable: TahtiPlayable) {
         );
       },
     });
+    return true;
   };
 
   const canDeleteComment = (comment: TrackComment) =>
