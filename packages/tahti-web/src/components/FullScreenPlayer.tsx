@@ -553,80 +553,81 @@ export function FullScreenPlayer({
           </>
         )}
 
-        <div
-          className={cn(
-            'flex w-full flex-col items-center gap-2',
-            driving ? 'max-w-lg gap-4' : 'max-w-md',
-          )}
-        >
-          <p
-            role="status"
-            className="text-foreground-secondary h-4 text-xs tracking-wide uppercase"
+        {embed ? null : (
+          <div
+            className={cn(
+              'flex w-full flex-col items-center gap-2',
+              driving ? 'max-w-lg gap-4' : 'max-w-md',
+            )}
           >
-            {isLoading ? t('player.buffering') : ''}
-          </p>
-          <PlayerBar.Controls
-            hidePlayPause={Boolean(embed)}
-            size="large"
-            isPlaying={isPlaying}
-            isLoading={isLoading}
-            isShuffleActive={!isLive && shuffle}
-            repeatMode={
-              isLive ? (repeatMode === 'off' ? 'off' : 'all') : repeatMode
-            }
-            showDiscovery={false}
-            showShuffle={!driving && !embed}
-            showRepeat={!driving && !embed}
-            labels={{
-              shuffleOn: isLive
-                ? t('player.shuffleArchiveOnly')
-                : t('player.shuffleOn'),
-              shuffleOff: isLive
-                ? t('player.shuffleArchiveOnly')
-                : t('player.shuffleOff'),
-              repeatOff: isLive
-                ? t('player.loopStationsOff')
-                : t('player.repeatOff'),
-              repeatAll: isLive
-                ? t('player.loopStations')
-                : t('player.repeatAll'),
-              repeatOne: t('player.repeatOne'),
-              next: t('player.next'),
-              previous: t('player.previous'),
-            }}
-            onPlayPause={() => {
-              if (!playable) {
-                return;
+            <p
+              role="status"
+              className="text-foreground-secondary h-4 text-xs tracking-wide uppercase"
+            >
+              {isLoading ? t('player.buffering') : ''}
+            </p>
+            <PlayerBar.Controls
+              size="large"
+              isPlaying={isPlaying}
+              isLoading={isLoading}
+              isShuffleActive={!isLive && shuffle}
+              repeatMode={
+                isLive ? (repeatMode === 'off' ? 'off' : 'all') : repeatMode
               }
-              setStatus(isPlaying ? 'paused' : 'playing');
-            }}
-            onNext={next}
-            onPrevious={previous}
-            onShuffleToggle={toggleShuffle}
-            onRepeatToggle={cycleRepeat}
-          />
-          {embed ? null : isLive && status === 'error' ? (
-            <div className="text-foreground-secondary text-xs tracking-wide uppercase">
-              {t('fullScreenPlayerText.error')}
-            </div>
-          ) : isRealLive ? (
-            <PlayerLiveIndicator />
-          ) : isLive ? null : driving ? (
-            <div className="text-foreground-secondary w-full text-center text-sm tabular-nums">
-              <ConnectedSeekBar labelClassName={SEEK_LABEL_CHIP} />
-            </div>
-          ) : (
-            <div className="w-full">
-              <ConnectedSeekBar labelClassName={SEEK_LABEL_CHIP} />
-            </div>
-          )}
-          {!isMobile && !driving && !embed && (
-            <PlayerBar.Volume
-              value={muted ? 0 : Math.round(volume * 100)}
-              onValueChange={(v) => setVolume(v / 100)}
+              showDiscovery={false}
+              showShuffle={!driving}
+              showRepeat={!driving}
+              labels={{
+                shuffleOn: isLive
+                  ? t('player.shuffleArchiveOnly')
+                  : t('player.shuffleOn'),
+                shuffleOff: isLive
+                  ? t('player.shuffleArchiveOnly')
+                  : t('player.shuffleOff'),
+                repeatOff: isLive
+                  ? t('player.loopStationsOff')
+                  : t('player.repeatOff'),
+                repeatAll: isLive
+                  ? t('player.loopStations')
+                  : t('player.repeatAll'),
+                repeatOne: t('player.repeatOne'),
+                next: t('player.next'),
+                previous: t('player.previous'),
+              }}
+              onPlayPause={() => {
+                if (!playable) {
+                  return;
+                }
+                setStatus(isPlaying ? 'paused' : 'playing');
+              }}
+              onNext={next}
+              onPrevious={previous}
+              onShuffleToggle={toggleShuffle}
+              onRepeatToggle={cycleRepeat}
             />
-          )}
-        </div>
+            {isLive && status === 'error' ? (
+              <div className="text-foreground-secondary text-xs tracking-wide uppercase">
+                {t('fullScreenPlayerText.error')}
+              </div>
+            ) : isRealLive ? (
+              <PlayerLiveIndicator />
+            ) : isLive ? null : driving ? (
+              <div className="text-foreground-secondary w-full text-center text-sm tabular-nums">
+                <ConnectedSeekBar labelClassName={SEEK_LABEL_CHIP} />
+              </div>
+            ) : (
+              <div className="w-full">
+                <ConnectedSeekBar labelClassName={SEEK_LABEL_CHIP} />
+              </div>
+            )}
+            {!isMobile && !driving && (
+              <PlayerBar.Volume
+                value={muted ? 0 : Math.round(volume * 100)}
+                onValueChange={(v) => setVolume(v / 100)}
+              />
+            )}
+          </div>
+        )}
       </div>
       {playable ? (
         <NowPlayingActionSheet
