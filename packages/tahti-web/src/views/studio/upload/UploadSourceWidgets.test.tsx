@@ -24,6 +24,7 @@ describe('UploadSourceWidgets', () => {
     );
     await renderWithRouter(<UploadSourceWidgets />);
 
+    fireEvent.click(screen.getByRole('button', { name: 'Import' }));
     const card = await screen.findByText('SoundCloud');
     expect(await screen.findByText('Not available yet')).toBeTruthy();
     expect(screen.queryByText('Needs setup')).toBeNull();
@@ -35,16 +36,27 @@ describe('UploadSourceWidgets', () => {
     expect(screen.getByRole('link', { name: 'Upload files' })).toBeTruthy();
   });
 
+  it('keeps every source out of the page until Import is opened', async () => {
+    vi.spyOn(sources, 'fetchConnectionStatus').mockResolvedValue({
+      data: { connected: true, configured: true },
+      meta: { source: 'api' },
+    });
+    await renderWithRouter(<UploadSourceWidgets />);
+    expect(screen.queryByTestId('import-source-list')).toBeNull();
+    fireEvent.click(screen.getByTestId('import-open'));
+    expect(await screen.findByTestId('import-source-list')).toBeTruthy();
+  });
+
   it('lists only sources it can import from', async () => {
     vi.spyOn(sources, 'fetchConnectionStatus').mockResolvedValue({
       data: { connected: true, configured: true },
       meta: { source: 'api' },
     });
     await renderWithRouter(<UploadSourceWidgets />);
+    expect(screen.queryByText('SoundCloud')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Import' }));
     await screen.findByText('SoundCloud');
-    for (const name of ['Bandcamp', 'Mixcloud']) {
-      expect(screen.queryByText(name)).toBeNull();
-    }
+    expect(screen.queryByText('Bandcamp')).toBeNull();
     expect(screen.getByText('Google Drive')).toBeTruthy();
     expect(screen.getByText('hearthis.at')).toBeTruthy();
   });

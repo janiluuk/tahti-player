@@ -117,6 +117,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'The Upload page on a phone is tidy: one Import button opens a clear list of services, each with a sensible-sized icon and its connection status, instead of a wall of huge tiles.',
           'My venues uses the whole page: venues sit side by side as cards with a cover picture (default artwork until you add a photo), verification and show status as coloured pills, and Book a show, Edit and Public page on one row.',
           'Background videos can get a live effect - chroma drift, kaleidoscope, mosaic, edge glow or liquid - that can follow your music or move on its own. Pick it in the Channel Designer, below your background video. Background videos can now be up to 30 MB.',
           'Uploading a file that is not a real image, or one too large to open, now tells you straight away instead of leaving a picture that never shows.',
