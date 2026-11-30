@@ -1,17 +1,23 @@
+import { Link } from '@tanstack/react-router';
 import { ArrowRightIcon, PlusIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { ButtonLink } from '@tahti-player/ui';
+import { Badge, ButtonLink, MediaArtwork } from '@tahti-player/ui';
 
 import type { FetchMeta } from '../../api/client';
 import {
   fetchPublicListeningParties,
   type ListeningPartySummaryDto,
 } from '../../api/listening-parties';
+import { cn } from '../../lib/cn';
+import { formatScheduleWindow } from '../../lib/scheduleTime';
 import { useAuthStore } from '../../stores/authStore';
 import { ListeningPartyList } from '../listening-party/ListeningPartyList';
 import { PageEmpty, PageError, PageLoading } from '../PageStates';
+import { STRIPED_LIST, STRIPED_ROW } from './listStripes';
+
+const MAX_WIDGET_PARTIES = 3;
 
 function apiReason(meta: FetchMeta): string | null {
   return meta.source === 'api' && meta.reason ? meta.reason : null;
@@ -78,9 +84,53 @@ export function DiscoverPartiesPanel() {
   );
 }
 
+function PartyWidgetRow({ party }: { party: ListeningPartySummaryDto }) {
+  const { t } = useTranslation('web');
+  const live = party.state === 'LIVE';
+  return (
+    <Link
+      to="/party/$id"
+      params={{ id: party.id }}
+      aria-label={t('discoverParties.openNamed', {
+        title: party.release.title,
+      })}
+      data-testid="listening-party-row"
+      className={cn('flex items-center gap-3 p-2', STRIPED_ROW)}
+    >
+      <div className="relative size-16 shrink-0 overflow-hidden rounded">
+        <MediaArtwork
+          src={party.release.artworkUrl ?? undefined}
+          alt=""
+          seed={party.release.id}
+          size="fill"
+        />
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-semibold">{party.release.title}</p>
+        <p className="text-foreground-secondary truncate text-xs">
+          {party.channel.name}
+        </p>
+        {live ? (
+          <span className="text-foreground flex items-center gap-1.5 text-xs font-medium">
+            <Badge variant="dot" color="red" animated aria-hidden />
+            {t('listeningPartyHeroMore.liveNow')}
+          </span>
+        ) : (
+          <time
+            dateTime={party.startAt}
+            className="text-foreground-secondary block truncate text-xs"
+          >
+            {formatScheduleWindow(party.startAt)}
+          </time>
+        )}
+      </div>
+    </Link>
+  );
+}
+
 export function DiscoverPartiesRow() {
   const { t } = useTranslation('web');
-  const { parties } = usePublicParties(3);
+  const { parties } = usePublicParties(MAX_WIDGET_PARTIES);
   if (!parties || parties.length === 0) {
     return null;
   }
@@ -105,10 +155,11 @@ export function DiscoverPartiesRow() {
           <ArrowRightIcon size={14} aria-hidden />
         </ButtonLink>
       </header>
-      <ListeningPartyList
-        parties={parties}
-        data-testid="discover-parties-row"
-      />
+      <div className={STRIPED_LIST} data-testid="discover-parties-row">
+        {parties.map((party) => (
+          <PartyWidgetRow key={party.id} party={party} />
+        ))}
+      </div>
     </section>
   );
 }

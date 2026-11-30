@@ -99,7 +99,7 @@ describe('WidgetCard latest releases', () => {
     const cover = screen
       .getByTestId('latest-releases')
       .querySelector('img[src="/artwork/night-drive.webp"]');
-    const box = cover?.closest('.size-12');
+    const box = cover?.closest('.size-16');
     expect(box?.className).toContain('relative');
     const section = screen.getByTestId('latest-releases').closest('section');
     expect(section?.className).not.toMatch(/min-h-/);

@@ -47,7 +47,7 @@ export function WidgetTrackRow({
         </span>
       )}
       <MediaArtwork
-        size="thumb"
+        size="md"
         src={item.coverUrl}
         alt=""
         seed={item.id}

@@ -219,7 +219,7 @@ export function WidgetCard({
                 aria-hidden
                 className="shrink-0"
               >
-                <div className="relative size-12 overflow-hidden rounded">
+                <div className="relative size-16 overflow-hidden rounded">
                   <MediaArtwork
                     src={release.artworkUrl ?? undefined}
                     alt=""
@@ -267,7 +267,7 @@ export function WidgetCard({
               }}
               className={cn('flex items-center gap-3 p-2', STRIPED_ROW)}
             >
-              <div className="relative size-12 shrink-0 overflow-hidden rounded">
+              <div className="relative size-16 shrink-0 overflow-hidden rounded">
                 <MediaArtwork
                   src={collection.coverUrl ?? undefined}
                   alt=""
