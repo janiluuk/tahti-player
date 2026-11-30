@@ -1,7 +1,7 @@
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button, InlineError, Input } from '@tahti-player/ui';
+import { Badge, Button, InlineError, Input } from '@tahti-player/ui';
 
 import {
   cancelVenueBroadcast,
@@ -28,12 +28,41 @@ function toIso(local: string): string | null {
 
 /** Upcoming shows at a venue and a form to book one
  * (POST /api/v1/venues/:slug/broadcasts). */
+const SHOW_STATE_COLOR = {
+  SCHEDULED: 'blue',
+  LIVE: 'red',
+  ENDED: 'secondary',
+  CANCELED: 'secondary',
+} as const;
+
+function ShowStatePill({ state }: { state: VenueBroadcast['state'] }) {
+  const { t } = useTranslation('web');
+  const labels: Record<keyof typeof SHOW_STATE_COLOR, string> = {
+    SCHEDULED: t('venueShowsSection.stateScheduled'),
+    LIVE: t('venueShowsSection.stateLive'),
+    ENDED: t('venueShowsSection.stateEnded'),
+    CANCELED: t('venueShowsSection.stateCanceled'),
+  };
+  if (!(state in SHOW_STATE_COLOR)) {
+    return null;
+  }
+  const known = state as keyof typeof SHOW_STATE_COLOR;
+  return (
+    <Badge variant="pill" color={SHOW_STATE_COLOR[known]}>
+      {labels[known]}
+    </Badge>
+  );
+}
+
 export function VenueShowsSection({
   venue,
   onChanged,
+  actions,
 }: {
   venue: MyVenue;
   onChanged: () => void;
+  /** Extra venue actions shown on the same row as "Book a show". */
+  actions?: ReactNode;
 }) {
   const { t } = useTranslation('web');
   const headingId = useId();
@@ -107,11 +136,9 @@ export function VenueShowsSection({
               className="flex items-start justify-between gap-2 py-1.5 text-sm"
             >
               <div className="flex flex-col">
-                <span className="font-medium">
+                <span className="flex flex-wrap items-center gap-2 font-medium">
                   {formatShow(show)}
-                  {show.state === 'LIVE'
-                    ? ` · ${t('venueDetailView.liveNow')}`
-                    : ''}
+                  <ShowStatePill state={show.state} />
                 </span>
                 {show.description ? (
                   <span className="text-foreground-secondary text-xs">
@@ -204,16 +231,19 @@ export function VenueShowsSection({
             </Button>
           </div>
         </form>
-      ) : (
-        <Button
-          size="sm"
-          variant="secondary"
-          className="w-fit"
-          onClick={() => setBooking(true)}
-        >
-          {t('venueShowsSection.bookAShow')}
-        </Button>
-      )}
+      ) : null}
+      <div className="flex flex-wrap items-center gap-2">
+        {booking ? null : (
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() => setBooking(true)}
+          >
+            {t('venueShowsSection.bookAShow')}
+          </Button>
+        )}
+        {actions}
+      </div>
     </section>
   );
 }

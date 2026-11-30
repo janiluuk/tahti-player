@@ -7698,7 +7698,11 @@
       "cancelThisShow": "Perutaanko tämä keikka?",
       "starts": "Alkaa",
       "endsOptional": "Päättyy (valinnainen)",
-      "whatIsOnOptional": "Mitä ohjelmassa (valinnainen)"
+      "whatIsOnOptional": "Mitä ohjelmassa (valinnainen)",
+      "stateScheduled": "Tulossa",
+      "stateLive": "Livenä",
+      "stateEnded": "Päättynyt",
+      "stateCanceled": "Peruttu"
     },
     "installsPanel": {
       "adminSurfaceInstalls": "Ylläpitopinnan asennukset",

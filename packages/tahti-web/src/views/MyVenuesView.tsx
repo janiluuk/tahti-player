@@ -4,12 +4,13 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
+  Badge,
   Box,
   Button,
   ButtonLink,
   EditIconButton,
   FilterBar,
-  SectionTitle,
+  MediaArtwork,
   ViewShell,
 } from '@tahti-player/ui';
 
@@ -31,51 +32,74 @@ function VenueCard({
   const verified = Boolean(venue.verifiedAt);
   const [editing, setEditing] = useState(false);
   return (
-    <Box variant="tertiary" className="flex flex-col gap-2">
-      <SectionTitle
-        wrap
-        title={venue.name}
-        badge={
-          verified
-            ? t('myVenuesViewStates.verified')
-            : t('myVenuesViewStates.waitingForBoardVerification')
-        }
-        badgeColor={verified ? 'green' : 'yellow'}
-      />
-      <p className="text-foreground-secondary flex items-center gap-1.5 text-sm">
-        <MapPinIcon size={14} aria-hidden />
-        {venue.address}, {venue.city}
-      </p>
-      {verified ? (
-        <Link
-          to="/v/$slug"
-          params={{ slug: venue.slug }}
-          className="w-fit text-sm font-medium underline-offset-2 hover:underline"
-        >
-          {t('myVenuesView.publicPage')}
-        </Link>
-      ) : (
-        <p className="text-foreground-secondary text-xs">
-          {t('myVenuesView.itAppearsInTheVenue')}
+    <Box
+      variant="tertiary"
+      className="flex flex-col gap-3 overflow-hidden p-0"
+      data-testid="my-venue-card"
+    >
+      <div className="relative aspect-[16/7] w-full">
+        <MediaArtwork
+          src={venue.photos[0] ?? null}
+          alt=""
+          seed={venue.slug}
+          size="fill"
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-3 px-4 pb-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="min-w-0 text-lg font-bold break-words">
+            {venue.name}
+          </h2>
+          <Badge variant="pill" color={verified ? 'green' : 'yellow'}>
+            {verified
+              ? t('myVenuesViewStates.verified')
+              : t('myVenuesViewStates.waitingForBoardVerification')}
+          </Badge>
+        </div>
+        <p className="text-foreground-secondary flex items-center gap-1.5 text-sm">
+          <MapPinIcon size={14} aria-hidden />
+          {venue.address}, {venue.city}
         </p>
-      )}
-      {editing ? (
-        <VenueDetailsForm
+        {verified ? null : (
+          <p className="text-foreground-secondary text-xs">
+            {t('myVenuesView.itAppearsInTheVenue')}
+          </p>
+        )}
+        {editing ? (
+          <VenueDetailsForm
+            venue={venue}
+            onCancel={() => setEditing(false)}
+            onSaved={() => {
+              setEditing(false);
+              onChanged();
+            }}
+          />
+        ) : null}
+        <VenueShowsSection
           venue={venue}
-          onCancel={() => setEditing(false)}
-          onSaved={() => {
-            setEditing(false);
-            onChanged();
-          }}
+          onChanged={onChanged}
+          actions={
+            <>
+              {editing ? null : (
+                <EditIconButton
+                  label={t('myVenuesViewLabels.editName', { name: venue.name })}
+                  onClick={() => setEditing(true)}
+                />
+              )}
+              {verified ? (
+                <ButtonLink
+                  to="/v/$slug"
+                  params={{ slug: venue.slug }}
+                  size="sm"
+                  variant="text"
+                >
+                  {t('myVenuesView.publicPage')}
+                </ButtonLink>
+              ) : null}
+            </>
+          }
         />
-      ) : (
-        <EditIconButton
-          label={t('myVenuesViewLabels.editName', { name: venue.name })}
-          className="w-fit"
-          onClick={() => setEditing(true)}
-        />
-      )}
-      <VenueShowsSection venue={venue} onChanged={onChanged} />
+      </div>
     </Box>
   );
 }
@@ -126,7 +150,7 @@ export function MyVenuesView() {
   return (
     <ViewShell
       title={t('myVenuesView.myVenues')}
-      classes={{ root: 'px-0 pt-0 mx-auto max-w-3xl', content: 'gap-4' }}
+      classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
     >
       <PageBackLink
         to="/discover"
@@ -163,13 +187,16 @@ export function MyVenuesView() {
         />
       ) : (
         <>
-          <FilterBar
-            className="max-w-md"
-            searchValue={query}
-            onSearchChange={setQuery}
-            searchPlaceholder={t('myVenuesView.searchVenues')}
-            searchLabel={t('myVenuesView.searchVenues2')}
-          />
+          <div className="flex flex-wrap items-center gap-3">
+            <FilterBar
+              className="max-w-md min-w-0 flex-1"
+              searchValue={query}
+              onSearchChange={setQuery}
+              searchPlaceholder={t('myVenuesView.searchVenues')}
+              searchLabel={t('myVenuesView.searchVenues2')}
+            />
+            {registerLink}
+          </div>
           {filtered.length === 0 ? (
             <PageEmpty
               title={t('myVenuesViewBatch33.noMatch', { query: query.trim() })}
@@ -184,15 +211,19 @@ export function MyVenuesView() {
               }
             />
           ) : (
-            filtered.map((venue) => (
-              <VenueCard
-                key={venue.id}
-                venue={venue}
-                onChanged={() => void load()}
-              />
-            ))
+            <div
+              className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3"
+              data-testid="my-venues-grid"
+            >
+              {filtered.map((venue) => (
+                <VenueCard
+                  key={venue.id}
+                  venue={venue}
+                  onChanged={() => void load()}
+                />
+              ))}
+            </div>
           )}
-          {registerLink}
         </>
       )}
     </ViewShell>

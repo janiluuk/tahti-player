@@ -55,7 +55,8 @@ describe('VenueShowsSection', () => {
   it('lists scheduled and live shows, not cancelled ones', () => {
     render(<VenueShowsSection venue={venue} onChanged={vi.fn()} />);
     expect(screen.getByText('Album release')).toBeInTheDocument();
-    expect(screen.getByText(/Live now/)).toBeInTheDocument();
+    expect(screen.getByText('Live')).toBeInTheDocument();
+    expect(screen.getByText('Scheduled')).toBeInTheDocument();
     expect(screen.queryByText('Called off')).toBeNull();
   });
 

@@ -7702,7 +7702,11 @@
       "cancelThisShow": "Cancel this show?",
       "starts": "Starts",
       "endsOptional": "Ends (optional)",
-      "whatIsOnOptional": "What is on (optional)"
+      "whatIsOnOptional": "What is on (optional)",
+      "stateScheduled": "Scheduled",
+      "stateLive": "Live",
+      "stateEnded": "Ended",
+      "stateCanceled": "Canceled"
     },
     "installsPanel": {
       "adminSurfaceInstalls": "Admin surface installs",
