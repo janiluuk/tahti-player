@@ -294,8 +294,10 @@ export const ExpandedControls: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const cover = canvas.getByTestId('radio-station-logo');
-    await userEvent.hover(cover);
     const play = within(cover).getByRole('button', { name: 'Play Radio' });
+    // Synthetic hover events never match CSS :hover; real focus does match
+    // the cover's focus-within reveal, which shares the hover styles.
+    play.focus();
     await waitFor(() => expect(play).toBeVisible());
     const controls = canvas.getByTestId('radio-hero-controls');
     await expect(
@@ -360,8 +362,10 @@ export const PhoneCompact: Story = {
     const widget = canvas.getByTestId('radio-player-widget');
     await expect(widget.scrollWidth).toBeLessThanOrEqual(widget.clientWidth);
     const cover = canvas.getByTestId('radio-station-logo');
-    await userEvent.hover(cover);
     const play = within(cover).getByRole('button', { name: 'Play Radio' });
+    // Synthetic hover events never match CSS :hover; real focus does match
+    // the cover's focus-within reveal, which shares the hover styles.
+    play.focus();
     await waitFor(() => expect(play).toBeVisible());
     const overlay = canvas.getByTestId('radio-now-playing-overlay');
     await expect(overlay.getBoundingClientRect().left).toBeGreaterThanOrEqual(
