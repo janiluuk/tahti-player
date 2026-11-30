@@ -179,6 +179,8 @@ export type ChannelSoundItem = {
   embedProvider?:
     'HEARTHIS' | 'MIXCLOUD' | 'SPOTIFY' | 'BANDCAMP' | 'MIKSERI' | null;
   embedUri?: string | null;
+  /** Owning channel when the row is a curated pick shown on another channel. */
+  channelSlug?: string | null;
 };
 
 export type TrackComment = {

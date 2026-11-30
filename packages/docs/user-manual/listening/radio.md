@@ -11,6 +11,8 @@ Tahti Radio is the community's 24/7 stream. When nobody has booked the slot, it 
 Open **Radio** in the sidebar. Tahti Radio is one player at the top of the page:
 
 - **Play Radio** tunes in. The player shows what's playing now, with the visualizer. **Open channel** opens the Tahti Radio channel page.
+- The visualizer changes scene every 45 seconds, cycling through all the visualizers.
+- While you listen to something else (a track from **Just played**, or another station), the player shows that instead, and a small radio icon beside the heart takes you **back to Tahti Radio programming**. The icon is only there while something else plays.
 - Tabs under the player list the programme around now:
   - **Up next:** the next tracks in the rotation.
   - **Shows:** booked shows. **Full schedule** opens the programme schedule (`/schedule`), and signed-in artists can **Book a slot** to broadcast on Tahti Radio. Booked shows appear in the schedule and on Listen.

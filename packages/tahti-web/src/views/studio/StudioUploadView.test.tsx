@@ -113,11 +113,40 @@ describe('StudioUploadView', () => {
     expect(upload).toBeEnabled();
     await act(async () => fireEvent.click(upload));
 
-    expect(uploadSoundFile).toHaveBeenCalledWith({ file });
+    expect(uploadSoundFile).toHaveBeenCalledWith({ file, isPublic: true });
     expect(
       await screen.findByText('Sound editor sound-42'),
     ).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/studio/sounds/sound-42');
+  });
+
+  it('uploads privately when the artist switches visibility to Private', async () => {
+    uploadSoundFile.mockResolvedValue({
+      ok: true,
+      itemId: 'sound-43',
+      meta: { source: 'mock' },
+    });
+    await renderUpload();
+    const file = new File(['audio'], 'track.wav', { type: 'audio/wav' });
+    expect(screen.getByRole('radio', { name: 'Public' })).toBeChecked();
+
+    await act(async () =>
+      fireEvent.change(screen.getByLabelText('Choose audio file'), {
+        target: { files: [file] },
+      }),
+    );
+    await act(async () =>
+      fireEvent.click(screen.getByRole('radio', { name: 'Private' })),
+    );
+    expect(screen.getByText(/only you can hear it/)).toBeInTheDocument();
+    await act(async () =>
+      fireEvent.click(screen.getByRole('button', { name: 'Upload file' })),
+    );
+
+    expect(uploadSoundFile).toHaveBeenLastCalledWith({
+      file,
+      isPublic: false,
+    });
   });
 
   it('stays on the upload page and shows the error when the upload fails', async () => {

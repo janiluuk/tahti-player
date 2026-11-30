@@ -28,20 +28,24 @@ const CUSTOM_THEME_ATTR = 'data-custom-theme-id';
  * rules the injected custom-theme CSS can override; other basic themes use
  * `[data-theme-id=...]` selectors that outrank it. */
 const BASE_THEME_ID = 'nuclear:default';
-/** New visitors get Gruvbox in light mode (the default `colorMode`). */
+/** New visitors get Gruvbox, light or dark following the operating system
+ * (the default `colorMode` is `system`). */
 const DEFAULT_THEME_ID = GRUVBOX_THEME_ID;
 
-export type ColorMode = 'light' | 'dark';
+export type ColorMode = 'system' | 'light' | 'dark';
 
 export function systemPrefersDark(): boolean {
   try {
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   } catch {
-    return true;
+    return false;
   }
 }
 
 function resolveDarkForMode(mode: ColorMode): boolean {
+  if (mode === 'system') {
+    return systemPrefersDark();
+  }
   return mode === 'dark';
 }
 
@@ -175,9 +179,12 @@ type ThemeState = {
   customThemes: Record<string, AdvancedTheme>;
   themeId: string;
   dark: boolean;
+  /** User's chosen appearance preference. 'system' follows the operating
+   * system's color scheme and its changes. */
   colorMode: ColorMode;
   hydrated: boolean;
   init: () => void;
+  tickSystemMode: () => void;
   setTheme: (id: string) => void;
   setDark: (dark: boolean) => void;
   setColorMode: (mode: ColorMode) => void;
@@ -200,6 +207,31 @@ type ThemeState = {
   removeCustomTheme: (id: string) => void;
 };
 
+let systemModeQuery: MediaQueryList | undefined;
+let systemModeListener: (() => void) | undefined;
+
+function syncSystemModeListener(colorMode: ColorMode, tick: () => void): void {
+  if (colorMode !== 'system') {
+    if (systemModeQuery && systemModeListener) {
+      systemModeQuery.removeEventListener('change', systemModeListener);
+    }
+    systemModeQuery = undefined;
+    systemModeListener = undefined;
+    return;
+  }
+  if (systemModeQuery || typeof window === 'undefined') {
+    return;
+  }
+  try {
+    systemModeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    systemModeListener = tick;
+    systemModeQuery.addEventListener('change', systemModeListener);
+  } catch {
+    systemModeQuery = undefined;
+    systemModeListener = undefined;
+  }
+}
+
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set, get) => ({
@@ -207,7 +239,7 @@ export const useThemeStore = create<ThemeState>()(
       customThemes: {},
       themeId: DEFAULT_THEME_ID,
       dark: false,
-      colorMode: 'light',
+      colorMode: 'system',
       hydrated: false,
 
       init: () => {
@@ -217,6 +249,15 @@ export const useThemeStore = create<ThemeState>()(
         const dark = resolveDarkForMode(colorMode);
         applyThemeToDocument(id, dark, customThemes);
         set({ customThemes, themeId: id, dark, hydrated: true });
+        syncSystemModeListener(colorMode, get().tickSystemMode);
+      },
+
+      tickSystemMode: () => {
+        const state = get();
+        const nextDark = systemPrefersDark();
+        if (state.colorMode === 'system' && nextDark !== state.dark) {
+          state.setDark(nextDark);
+        }
       },
 
       setTheme: (rawId) => {
@@ -231,6 +272,7 @@ export const useThemeStore = create<ThemeState>()(
         const dark = resolveDarkForMode(mode);
         applyThemeToDocument(themeId, dark, customThemes);
         set({ colorMode: mode, dark });
+        syncSystemModeListener(mode, get().tickSystemMode);
       },
 
       setDark: (dark) => {
@@ -341,8 +383,8 @@ export const useThemeStore = create<ThemeState>()(
         }
         if (colorMode == null) {
           // Preserve an existing explicit dark/light choice as-is. A
-          // first-ever load starts light: the default theme is Gruvbox Light.
-          colorMode = dark == null ? 'light' : dark ? 'dark' : 'light';
+          // first-ever load follows the operating system.
+          colorMode = dark == null ? 'system' : dark ? 'dark' : 'light';
         }
         if (colorMode === 'dynamic') {
           colorMode = dark ? 'dark' : 'light';

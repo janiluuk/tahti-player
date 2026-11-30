@@ -23,6 +23,7 @@ import {
   persistPendingArtistKind,
   type ArtistKind,
 } from '../lib/pendingArtistKind';
+import { useThemeStore, type ColorMode } from '../plugins/themes';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
 import { OAuthSignInButtons } from './OAuthSignInButtons';
@@ -61,6 +62,8 @@ export const AuthDialog: FC = () => {
   const error = useAuthStore((s) => s.error);
   const clearError = useAuthStore((s) => s.clearError);
   const user = useAuthStore((s) => s.user);
+  const colorMode = useThemeStore((s) => s.colorMode);
+  const setColorMode = useThemeStore((s) => s.setColorMode);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -125,6 +128,11 @@ export const AuthDialog: FC = () => {
     { id: 'LISTENER', label: t('auth.listener') },
     { id: 'SINGLE', label: t('auth.artist') },
     { id: 'COLLECTIVE', label: t('auth.collective') },
+  ];
+  const appearanceOptions: { id: ColorMode; label: string }[] = [
+    { id: 'system', label: t('auth.appearanceSystem') },
+    { id: 'light', label: t('auth.appearanceLight') },
+    { id: 'dark', label: t('auth.appearanceDark') },
   ];
   const nameLabel: Record<AccountKind, string> = {
     LISTENER: t('auth.displayName'),
@@ -435,6 +443,21 @@ export const AuthDialog: FC = () => {
                 autoComplete="new-password"
               />
             </div>
+          </section>
+
+          <section className="flex flex-col gap-3">
+            <h3 className="text-foreground text-sm font-semibold">
+              {t('auth.appearance')}
+            </h3>
+            <SegmentedControl
+              aria-label={t('auth.appearance')}
+              options={appearanceOptions}
+              value={colorMode}
+              onChange={setColorMode}
+            />
+            <span className="text-foreground-secondary text-xs">
+              {t('auth.appearanceHint')}
+            </span>
           </section>
 
           {error ? <AuthDialogError message={error} /> : null}

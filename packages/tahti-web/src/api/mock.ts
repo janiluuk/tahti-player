@@ -1442,6 +1442,7 @@ export function soundItemToPlayable(
   item: ChannelSoundItem,
   channelSlug?: string,
 ): TahtiPlayable | null {
+  const slug = item.channelSlug ?? channelSlug;
   if (!item.audioUrl) {
     // EMBED_ONLY items (never hosted here) have no audioUrl — the provider's
     // own widget supplies the audio; every supported provider yields a
@@ -1452,11 +1453,11 @@ export function soundItemToPlayable(
         id: `sound:${item.id}`,
         kind: 'sound',
         title: item.title,
-        artist: item.artistName ?? channelSlug ?? 'Unknown',
+        artist: item.artistName ?? slug ?? 'Unknown',
         coverUrl: item.bannerUrl ?? undefined,
         streamUrl: '',
         protocol: 'https',
-        channelSlug,
+        channelSlug: slug,
         sourceProvider: toEmbedPlaybackProvider(item.embedProvider),
         durationSec: item.durationSec,
         releaseDate: item.createdAt ?? null,
@@ -1473,11 +1474,11 @@ export function soundItemToPlayable(
     id: `sound:${item.id}`,
     kind: 'sound',
     title: item.title,
-    artist: item.artistName ?? channelSlug ?? 'Unknown',
+    artist: item.artistName ?? slug ?? 'Unknown',
     coverUrl: item.bannerUrl ?? undefined,
     streamUrl: item.audioUrl,
     protocol: isHls ? 'hls' : 'https',
-    channelSlug,
+    channelSlug: slug,
     sourceProvider: item.sourceProvider ?? 'tahti',
     durationSec: item.durationSec,
     releaseDate: item.createdAt ?? null,

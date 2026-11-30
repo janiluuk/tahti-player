@@ -26,7 +26,16 @@
         dark = darkRaw === '1';
       }
     }
-    if (colorMode === 'light') {
+    var systemDark = function () {
+      try {
+        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      } catch {
+        return false;
+      }
+    };
+    if (colorMode === 'system') {
+      dark = systemDark();
+    } else if (colorMode === 'light') {
       dark = false;
     } else if (colorMode === 'dark') {
       dark = true;
@@ -34,7 +43,7 @@
       var hour = new Date().getHours();
       dark = hour < 7 || hour >= 19;
     } else if (dark == null) {
-      dark = false;
+      dark = systemDark();
     }
     var root = document.documentElement;
     var style = document.getElementById('advanced-theme-boot');

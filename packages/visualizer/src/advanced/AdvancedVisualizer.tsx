@@ -8,9 +8,10 @@ import {
 } from '@tahti-player/audio-core';
 
 import { fitCanvas } from '../canvasScale';
+import { ADVANCED_MODES, type AdvancedMode } from '../modes';
 import { QuantumLatticeView } from './QuantumLatticeView';
 
-export type AdvancedMode = 'oscilloscope' | 'spectrum' | 'radial' | 'quantum';
+export type { AdvancedMode };
 
 const OVERLAY_RESERVE_HEIGHT = 18;
 
@@ -191,6 +192,117 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
         ctx2d.closePath();
         ctx2d.stroke();
         ctx2d.shadowBlur = 0;
+      } else if (mode === 'mirror') {
+        analyser.getByteFrequencyData(freqBuf);
+        const usableBins = Math.floor(freqBuf.length * 0.6);
+        const barCount = Math.min(64, usableBins);
+        const barWidth = w / (barCount * 2);
+        const cy = (h - OVERLAY_RESERVE_HEIGHT) / 2;
+        const grad = ctx2d.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#22d3ee');
+        grad.addColorStop(0.5, '#a78bfa');
+        grad.addColorStop(1, '#22d3ee');
+        ctx2d.fillStyle = grad;
+        for (let i = 0; i < barCount; i += 1) {
+          const t = i / barCount;
+          const binIdx = Math.floor(Math.pow(t, 1.6) * (usableBins - 1));
+          const mag = freqBuf[binIdx] / 255;
+          const half = Math.max(1, mag * (cy - 4));
+          const bw = Math.max(1, barWidth - 1);
+          const right = w / 2 + i * barWidth;
+          const left = w / 2 - (i + 1) * barWidth;
+          ctx2d.fillRect(right + 0.5, cy - half, bw, half * 2);
+          ctx2d.fillRect(left + 0.5, cy - half, bw, half * 2);
+        }
+      } else if (mode === 'rings') {
+        analyser.getByteFrequencyData(freqBuf);
+        const cx = w / 2;
+        const cy = h / 2;
+        const maxR = Math.min(w, h) * 0.46;
+        const ringCount = 6;
+        const usableBins = Math.floor(freqBuf.length * 0.6);
+        ctx2d.lineWidth = Math.max(1.5, Math.min(w, h) * 0.008);
+        for (let i = 0; i < ringCount; i += 1) {
+          const from = Math.floor((i / ringCount) * usableBins);
+          const to = Math.max(
+            from + 1,
+            Math.floor(((i + 1) / ringCount) * usableBins),
+          );
+          let sum = 0;
+          for (let b = from; b < to; b += 1) {
+            sum += freqBuf[b];
+          }
+          const mag = sum / (to - from) / 255;
+          const r = maxR * ((i + 1) / ringCount) * (0.75 + mag * 0.35);
+          const color = i % 2 ? '#a78bfa' : '#22d3ee';
+          ctx2d.strokeStyle = color;
+          ctx2d.globalAlpha = 0.35 + mag * 0.65;
+          ctx2d.shadowBlur = 4 + mag * 14;
+          ctx2d.shadowColor = color;
+          ctx2d.beginPath();
+          ctx2d.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx2d.stroke();
+        }
+        ctx2d.globalAlpha = 1;
+        ctx2d.shadowBlur = 0;
+      } else if (mode === 'dots') {
+        analyser.getByteFrequencyData(freqBuf);
+        const usableBins = Math.floor(freqBuf.length * 0.6);
+        const cols = 40;
+        const rows = 18;
+        const floor = h - OVERLAY_RESERVE_HEIGHT;
+        const cellW = w / cols;
+        const cellH = (floor - 4) / rows;
+        const radius = Math.max(1, Math.min(cellW, cellH) * 0.32);
+        for (let c = 0; c < cols; c += 1) {
+          const binIdx = Math.floor(Math.pow(c / cols, 1.6) * (usableBins - 1));
+          const lit = Math.round((freqBuf[binIdx] / 255) * rows);
+          for (let r = 0; r < rows; r += 1) {
+            const on = r < lit;
+            ctx2d.fillStyle = on
+              ? r > rows * 0.75
+                ? '#f472b6'
+                : r > rows * 0.4
+                  ? '#a78bfa'
+                  : '#22d3ee'
+              : 'rgba(167,139,250,0.14)';
+            ctx2d.beginPath();
+            ctx2d.arc(
+              c * cellW + cellW / 2,
+              floor - r * cellH - cellH / 2,
+              radius,
+              0,
+              Math.PI * 2,
+            );
+            ctx2d.fill();
+          }
+        }
+      } else if (mode === 'sunburst') {
+        analyser.getByteFrequencyData(freqBuf);
+        const cx = w / 2;
+        const cy = h / 2;
+        const usableBins = Math.floor(freqBuf.length * 0.6);
+        const rays = 96;
+        const baseR = Math.min(w, h) * 0.14;
+        const reach = Math.min(w, h) * 0.34;
+        const spin = (performance.now() / 14000) % (Math.PI * 2);
+        ctx2d.lineWidth = Math.max(1.5, Math.min(w, h) * 0.006);
+        ctx2d.lineCap = 'round';
+        for (let i = 0; i < rays; i += 1) {
+          const t = i / rays;
+          const mirrored = t < 0.5 ? t * 2 : (1 - t) * 2;
+          const binIdx = Math.floor(Math.pow(mirrored, 1.5) * (usableBins - 1));
+          const mag = freqBuf[binIdx] / 255;
+          const ang = t * Math.PI * 2 + spin;
+          const inner = baseR;
+          const outer = baseR + 2 + mag * reach;
+          ctx2d.strokeStyle = `hsl(${190 + mirrored * 120} 85% ${55 + mag * 20}%)`;
+          ctx2d.beginPath();
+          ctx2d.moveTo(cx + Math.cos(ang) * inner, cy + Math.sin(ang) * inner);
+          ctx2d.lineTo(cx + Math.cos(ang) * outer, cy + Math.sin(ang) * outer);
+          ctx2d.stroke();
+        }
+        ctx2d.lineCap = 'butt';
       }
 
       hudCounter += 1;
@@ -210,12 +322,20 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
     spectrum: 'S',
     radial: 'R',
     quantum: 'Q',
+    mirror: 'M',
+    rings: 'G',
+    dots: 'D',
+    sunburst: 'B',
   };
   const modeTitles: Record<AdvancedMode, string> = {
     oscilloscope: 'Oscilloscope',
     spectrum: 'Spectrum',
     radial: 'Radial',
     quantum: 'Quantum Lattice',
+    mirror: 'Mirror',
+    rings: 'Rings',
+    dots: 'Dot Matrix',
+    sunburst: 'Sunburst',
   };
 
   return (
@@ -244,25 +364,23 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
         {/* O / S / R / Q mode buttons — vertical column, top-left */}
         {showModeButtons ? (
           <div className="absolute top-2 left-2 z-10 flex flex-col gap-1">
-            {(['oscilloscope', 'spectrum', 'radial', 'quantum'] as const).map(
-              (m) => (
-                <button
-                  key={m}
-                  type="button"
-                  onClick={() => setMode(m)}
-                  title={modeTitles[m]}
-                  aria-label={modeTitles[m]}
-                  aria-pressed={mode === m}
-                  className={`flex size-5 items-center justify-center rounded text-[8px] font-black transition-colors ${
-                    mode === m
-                      ? 'bg-primary text-primary-foreground'
-                      : 'border-border bg-background/70 text-foreground-secondary hover:border-border hover:text-foreground border'
-                  }`}
-                >
-                  {modeLabels[m]}
-                </button>
-              ),
-            )}
+            {ADVANCED_MODES.map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setMode(m)}
+                title={modeTitles[m]}
+                aria-label={modeTitles[m]}
+                aria-pressed={mode === m}
+                className={`flex size-5 items-center justify-center rounded text-[8px] font-black transition-colors ${
+                  mode === m
+                    ? 'bg-primary text-primary-foreground'
+                    : 'border-border bg-background/70 text-foreground-secondary hover:border-border hover:text-foreground border'
+                }`}
+              >
+                {modeLabels[m]}
+              </button>
+            ))}
           </div>
         ) : null}
 

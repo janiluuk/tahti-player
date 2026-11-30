@@ -39,6 +39,63 @@ export function VisualizerModePreview({ mode }: { mode: VisualizerMode }) {
             style={{ animationDelay: `${-i * 0.17}s` }}
           />
         ))}
+      {mode === 'mirror' && (
+        <g className={styles.pulse}>
+          {Array.from({ length: 18 }, (_, i) => {
+            const half = 8 + ((i * 7) % 5) * 6;
+            return (
+              <rect
+                key={i}
+                x={10 + i * 8}
+                y={45 - half}
+                width="5"
+                height={half * 2}
+                rx="2"
+                fill={i % 3 ? '#22d3ee' : '#a78bfa'}
+              />
+            );
+          })}
+        </g>
+      )}
+      {mode === 'rings' && (
+        <g className={styles.pulse} fill="none" strokeWidth="2">
+          {Array.from({ length: 5 }, (_, i) => (
+            <circle
+              key={i}
+              cx="80"
+              cy="45"
+              r={8 + i * 8}
+              stroke={i % 2 ? '#a78bfa' : '#22d3ee'}
+              opacity={1 - i * 0.12}
+            />
+          ))}
+        </g>
+      )}
+      {mode === 'dots' &&
+        Array.from({ length: 12 }, (_, c) =>
+          Array.from({ length: 6 }, (_unused, r) => (
+            <circle
+              key={`${c}-${r}`}
+              cx={16 + c * 11}
+              cy={72 - r * 11}
+              r="3"
+              fill={r < 2 + ((c * 3) % 5) ? '#22d3ee' : '#a78bfa'}
+              opacity={r < 2 + ((c * 3) % 5) ? 1 : 0.2}
+            />
+          )),
+        )}
+      {mode === 'sunburst' && (
+        <g className={styles.rotate} strokeWidth="2" strokeLinecap="round">
+          {Array.from({ length: 32 }, (_, i) => (
+            <path
+              key={i}
+              d={`M80 26V${12 - (i % 4) * 3}`}
+              stroke={i % 2 ? '#a78bfa' : '#22d3ee'}
+              transform={`rotate(${i * 11.25} 80 45)`}
+            />
+          ))}
+        </g>
+      )}
       {mode === 'oscilloscope' && (
         <g className={styles.wave} fill="none" stroke="#22d3ee" strokeWidth="2">
           <path d="M-40 45 Q-30 5 -20 45 T0 45 T20 45 T40 45 T60 45 T80 45 T100 45 T120 45 T140 45 T160 45 T180 45 T200 45" />

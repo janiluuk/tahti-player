@@ -19,6 +19,7 @@ import {
   Tabs,
   ThemeController,
   ThemeStoreItem,
+  Toggle,
   Tooltip,
 } from '@tahti-player/ui';
 
@@ -48,6 +49,7 @@ export function ThemesPanel() {
     customThemes,
     themeId,
     dark,
+    colorMode,
     setTheme,
     setColorMode,
     renameCustomTheme,
@@ -58,6 +60,7 @@ export function ThemesPanel() {
       customThemes: s.customThemes,
       themeId: s.themeId,
       dark: s.dark,
+      colorMode: s.colorMode,
       setTheme: s.setTheme,
       setColorMode: s.setColorMode,
       renameCustomTheme: s.renameCustomTheme,
@@ -110,6 +113,7 @@ export function ThemesPanel() {
   const activeThemeName =
     themes.find((theme) => theme.id === themeId)?.name ??
     customThemes[themeId]?.name;
+  const systemEnabled = colorMode === 'system';
 
   const exportTheme = (id: string, theme: (typeof customThemes)[string]) => {
     const blob = new Blob([JSON.stringify(theme, null, 2)], {
@@ -148,6 +152,22 @@ export function ThemesPanel() {
             }
             showLabels
           />
+          <div className="flex items-center gap-2">
+            <Toggle
+              checked={systemEnabled}
+              onChange={(enabled) => {
+                setColorMode(enabled ? 'system' : dark ? 'dark' : 'light');
+              }}
+              label={t('settingsThemes.matchSystem')}
+            />
+            <span className="text-sm font-medium">
+              {t('settingsThemes.matchSystem')}
+            </span>
+            <HelpTip
+              label={t('settingsThemes.helpLabel')}
+              content={t('settingsThemes.matchSystemTooltip')}
+            />
+          </div>
         </div>
       </div>
 

@@ -36,6 +36,21 @@ describe('soundItemToPlayable', () => {
     expect(playable?.embed).toBeUndefined();
   });
 
+  it('keeps a curated pick on its own channel', () => {
+    const playable = soundItemToPlayable(
+      baseItem({
+        audioUrl: 'https://cdn.example/track.mp3',
+        channelSlug: 'anna-virtanen-fi',
+        artistName: 'EANP',
+      }),
+      'tahti-selects',
+    );
+    expect(playable).toMatchObject({
+      artist: 'EANP',
+      channelSlug: 'anna-virtanen-fi',
+    });
+  });
+
   it('builds an embed-aware playable for a hearthis.at EMBED_ONLY item with no audioUrl', () => {
     const playable = soundItemToPlayable(
       baseItem({

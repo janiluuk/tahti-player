@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { fetchOAuthProviders, type OAuthProvider } from '../api/oauth';
+import { useThemeStore } from '../plugins/themes';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
 import { AuthDialog } from './AuthDialog';
@@ -216,5 +217,20 @@ describe('AuthDialog', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(
       'An account with this email already exists. Sign in with your password, then link Google/Facebook in Settings → Security.',
     );
+  });
+
+  it('lets a new account pick system, light or dark appearance', () => {
+    useAuthModalStore.setState({ mode: 'join' });
+    useAuthStore.setState({ error: null });
+    useThemeStore.getState().setColorMode('system');
+    render(<AuthDialog />);
+    const group = screen.getByRole('radiogroup', { name: 'Appearance' });
+    expect(group).toBeVisible();
+    expect(screen.getByRole('radio', { name: 'System' })).toBeChecked();
+    fireEvent.click(screen.getByRole('radio', { name: 'Dark' }));
+    expect(useThemeStore.getState().colorMode).toBe('dark');
+    expect(useThemeStore.getState().dark).toBe(true);
+    fireEvent.click(screen.getByRole('radio', { name: 'System' }));
+    expect(useThemeStore.getState().colorMode).toBe('system');
   });
 });

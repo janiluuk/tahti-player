@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
 describe('first-run theme', () => {
-  it('defaults to Gruvbox in light mode when nothing is stored', async () => {
+  it('defaults to Gruvbox following the system when nothing is stored', async () => {
     localStorage.clear();
     const { useThemeStore } = await import('./store');
     await useThemeStore.persist.rehydrate();
     useThemeStore.getState().init();
     const state = useThemeStore.getState();
     expect(state.themeId).toBe('custom:gruvbox');
-    expect(state.colorMode).toBe('light');
+    expect(state.colorMode).toBe('system');
     expect(Object.keys(state.customThemes)).toEqual(['custom:gruvbox']);
     expect(state.themes.map((theme) => theme.name)).toEqual([
       'Default',
@@ -104,5 +104,70 @@ describe('theme document state', () => {
     useThemeStore.getState().setDark(true);
     expect(localStorage.getItem('tahti-nuclear-theme-id')).toBeNull();
     expect(localStorage.getItem('tahti-nuclear-dark')).toBeNull();
+  });
+});
+
+describe('system color mode', () => {
+  const stubSystem = (dark: boolean) => {
+    const listeners = new Set<() => void>();
+    const query = {
+      matches: dark,
+      addEventListener: (_: string, fn: () => void) => listeners.add(fn),
+      removeEventListener: (_: string, fn: () => void) => listeners.delete(fn),
+    };
+    vi.stubGlobal('matchMedia', () => query);
+    return {
+      listeners,
+      set: (next: boolean) => {
+        query.matches = next;
+        listeners.forEach((fn) => fn());
+      },
+    };
+  };
+
+  it('starts dark when the system prefers dark and no choice is stored', async () => {
+    localStorage.clear();
+    stubSystem(true);
+    const { useThemeStore } = await import('./store');
+    await useThemeStore.persist.rehydrate();
+    useThemeStore.getState().init();
+    expect(useThemeStore.getState().colorMode).toBe('system');
+    expect(useThemeStore.getState().dark).toBe(true);
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    useThemeStore.getState().setColorMode('light');
+    vi.unstubAllGlobals();
+  });
+
+  it('follows system changes only while in system mode', async () => {
+    const system = stubSystem(false);
+    const { useThemeStore } = await import('./store');
+    useThemeStore.getState().setColorMode('system');
+    expect(useThemeStore.getState().dark).toBe(false);
+    system.set(true);
+    expect(useThemeStore.getState().dark).toBe(true);
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    useThemeStore.getState().setColorMode('light');
+    expect(system.listeners.size).toBe(0);
+    system.set(false);
+    system.set(true);
+    expect(useThemeStore.getState().dark).toBe(false);
+    vi.unstubAllGlobals();
+  });
+
+  it('keeps an explicit stored choice over the system', async () => {
+    localStorage.clear();
+    stubSystem(true);
+    localStorage.setItem(
+      'tahti-web-theme',
+      JSON.stringify({
+        state: { themeId: 'custom:nord', colorMode: 'light' },
+        version: 0,
+      }),
+    );
+    const { useThemeStore } = await import('./store');
+    await useThemeStore.persist.rehydrate();
+    expect(useThemeStore.getState().colorMode).toBe('light');
+    expect(useThemeStore.getState().dark).toBe(false);
+    vi.unstubAllGlobals();
   });
 });

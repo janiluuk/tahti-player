@@ -38,6 +38,7 @@ import {
   adminDashboardTabForHash,
   type AdminDashboardTab,
 } from './dashboard/adminDashboardTabs';
+import { AdoptionStatsPanel } from './dashboard/AdoptionStatsPanel';
 import { CronJobsTable } from './dashboard/CronJobsTable';
 import { LiveNowStrip } from './dashboard/LiveNowStrip';
 import { MonitoringEmbedPanel } from './dashboard/MonitoringEmbedPanel';
@@ -166,6 +167,8 @@ function HealthTab({ data }: { data: AdminDashboard }) {
           />
         ))}
       </div>
+
+      <AdoptionStatsPanel />
 
       <LiveNowStrip streams={data.liveStreams} />
 

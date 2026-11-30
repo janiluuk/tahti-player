@@ -39,6 +39,38 @@ describe('uploadSoundFile', () => {
     expect(bodyOf(fetchSpy.mock.calls[2]!).title).toBe('Night Drive final');
   });
 
+  it('sends no visibility metadata unless asked, so the API default applies', async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(
+        json({ uploadId: 'raw/me/a.wav', uploadUrl: 'https://s3.example/put' }),
+      )
+      .mockResolvedValueOnce(new Response(null, { status: 200 }))
+      .mockResolvedValueOnce(json({ itemId: 's1' }, 201));
+    await uploadSoundFile({
+      file: new File(['RIFF'], 'a.wav', { type: 'audio/wav' }),
+    });
+    expect(bodyOf(fetchSpy.mock.calls[2]!).metadata).toBeUndefined();
+  });
+
+  it('uploads a private track out of the public pages and the rotation', async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(
+        json({ uploadId: 'raw/me/a.wav', uploadUrl: 'https://s3.example/put' }),
+      )
+      .mockResolvedValueOnce(new Response(null, { status: 200 }))
+      .mockResolvedValueOnce(json({ itemId: 's1' }, 201));
+    await uploadSoundFile({
+      file: new File(['RIFF'], 'a.wav', { type: 'audio/wav' }),
+      isPublic: false,
+    });
+    expect(bodyOf(fetchSpy.mock.calls[2]!).metadata).toEqual({
+      isPublic: false,
+      isFallback: false,
+    });
+  });
+
   it('shows the API validation message instead of "Validation error"', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
       json(

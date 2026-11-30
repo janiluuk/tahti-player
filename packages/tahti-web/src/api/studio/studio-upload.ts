@@ -12,6 +12,7 @@ import { requestJson } from './studio-request';
 export async function uploadSoundFile(input: {
   file: File;
   title?: string;
+  isPublic?: boolean;
 }): Promise<
   { ok: true; itemId: string; meta: FetchMeta } | { ok: false; error: string }
 > {
@@ -20,6 +21,7 @@ export async function uploadSoundFile(input: {
   if ((await sniffAudioFile(input.file)) === 'not-audio') {
     return { ok: false, error: NOT_AUDIO_MESSAGE };
   }
+  const isPublic = input.isPublic ?? true;
   if (isForceMock()) {
     const id = `arch-mock-${Date.now()}`;
     const channelSlug = getMockSessionUser()?.username ?? 'demo';
@@ -41,7 +43,7 @@ export async function uploadSoundFile(input: {
       sourceBitDepth: format === 'mp3' || format === 'ogg' ? null : 16,
       sourceChannels: 2,
       sourceBitrateKbps: format === 'mp3' ? 320 : null,
-      isPublic: false,
+      isPublic,
       downloadsEnabled: true,
       createdAt: new Date().toISOString(),
     });
@@ -52,7 +54,7 @@ export async function uploadSoundFile(input: {
       objectUrl: URL.createObjectURL(input.file),
       channelSlug,
       downloadsEnabled: true,
-      visibility: 'PRIVATE',
+      visibility: isPublic ? 'PUBLIC' : 'PRIVATE',
       mimeType: input.file.type || 'audio/wav',
     });
     return {
@@ -93,6 +95,13 @@ export async function uploadSoundFile(input: {
           uploadId: prep.uploadId,
           etag: etag.replace(/"/g, ''),
           title: prep.title || title,
+          ...(input.isPublic === undefined
+            ? {}
+            : {
+                metadata: input.isPublic
+                  ? { isPublic: true }
+                  : { isPublic: false, isFallback: false },
+              }),
         }),
       },
     );

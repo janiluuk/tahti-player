@@ -1,6 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { profileTrackToPlayable } from '../lib/artistProfile';
+import { withSelectsGalleryTracks } from './channel-selects';
 import { errorOr, getJson, requestJson } from './client-request';
 import { apiBase } from './http';
 import {
@@ -146,7 +147,10 @@ export async function fetchChannelSound(slug: string): Promise<{
     const data = await getJson<ChannelSoundItem[]>(
       `/api/channels/${encodeURIComponent(slug)}/items`,
     );
-    return { data, meta: { source: 'api' } };
+    return {
+      data: await withSelectsGalleryTracks(slug, data),
+      meta: { source: 'api' },
+    };
   } catch (err) {
     return withMockFallback(
       err,

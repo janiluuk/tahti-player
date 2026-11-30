@@ -1,6 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
 import {
   MapPinIcon,
+  MonitorIcon,
   MoonIcon,
   MusicIcon,
   PaletteIcon,
@@ -50,6 +51,12 @@ import { useAuthStore } from '../stores/authStore';
 
 function appearanceOptions(t: TFunction<'web'>): SelectableTile[] {
   return [
+    {
+      id: 'system',
+      label: t('onboardingViewMore.system'),
+      description: t('onboardingViewMore.followsYourDevice'),
+      icon: <MonitorIcon size={18} aria-hidden />,
+    },
     {
       id: 'light',
       label: t('onboardingViewMore.light'),
@@ -437,7 +444,7 @@ export function OnboardingView() {
                       items={appearanceOptions(t)}
                       selected={colorMode}
                       onChange={(id) => setColorMode(id as ColorMode)}
-                      className="sm:grid-cols-3"
+                      className="sm:grid-cols-2 lg:grid-cols-4"
                     />
                   </div>
                 ),
