@@ -40,6 +40,11 @@ import {
   withChannelVizPack,
 } from '../../lib/channelVizPacks';
 import { syncArtistLookVisibilityFromChannel } from '../../lib/persistArtistLookVisibility';
+import {
+  videoEffectFromMap,
+  withVideoEffect,
+  type VideoEffectSettings,
+} from '../../lib/videoEffects';
 import { useImageCrop } from '../imageSlot/useImageCrop';
 import { buildVisualPatch } from './buildVisualPatch';
 import { buildLoadedLook } from './lookLoad';
@@ -420,6 +425,11 @@ export function useChannelLook({
     markDirty();
   };
 
+  const setVideoEffect = (effect: VideoEffectSettings | null) => {
+    setVisualSettings((current) => withVideoEffect(current, effect));
+    markDirty();
+  };
+
   const setOverlaySetting = <
     SettingKey extends keyof NowPlayingOverlaySettings,
   >(
@@ -740,6 +750,7 @@ export function useChannelLook({
     setPresetSetting,
     setPreviewPreset,
     setVizPack,
+    setVideoEffect,
     setResetConfirmOpen,
     setSavePresetOpen,
     setSlideshowAutoplay,
@@ -758,5 +769,6 @@ export function useChannelLook({
     visualSettings,
     visualSettingsJson,
     vizPackId: channelVizPackId(visualSettings),
+    videoEffect: videoEffectFromMap(visualSettings),
   };
 }

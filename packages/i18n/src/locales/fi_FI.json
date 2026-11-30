@@ -15604,6 +15604,16 @@
       "reset": "Palauta",
       "cancel": "Peruuta",
       "confirm": "Käytä kuvaa"
+    },
+    "videoEffects": {
+      "label": "Videotehoste",
+      "description": "Piirretään kanavasivusi taustavideon päälle. Seuraa musiikkia, kun äänireaktio on päällä.",
+      "none": "Ei mitään",
+      "chromaDrift": "Värisiirtymä",
+      "kaleidoscope": "Kaleidoskooppi",
+      "mosaic": "Mosaiikki",
+      "edgeGlow": "Hehkuvat reunat",
+      "liquid": "Neste"
     }
   },
   "studioEditor": {
