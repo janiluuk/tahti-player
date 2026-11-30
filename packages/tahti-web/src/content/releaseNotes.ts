@@ -114,6 +114,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'My venues uses the whole page: venues sit side by side as cards with a cover picture (default artwork until you add a photo), verification and show status as coloured pills, and Book a show, Edit and Public page on one row.',
           'Background videos can get a live effect - chroma drift, kaleidoscope, mosaic, edge glow or liquid - that can follow your music or move on its own. Pick it in the Channel Designer, below your background video. Background videos can now be up to 30 MB.',
           'Uploading a file that is not a real image, or one too large to open, now tells you straight away instead of leaving a picture that never shows.',
           'Every image you upload, from covers and profile pictures to banners, logos and post photos, first opens a quick crop step: drag to choose what shows, zoom with the slider, and see the circle a profile picture will appear in. Images are resized before they upload, so big photos go up faster and always fit where they are shown.',
