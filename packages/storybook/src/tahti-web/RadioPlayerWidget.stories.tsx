@@ -9,10 +9,7 @@ import type { RadioShowUpcomingTrack } from '@tahti-web/api/shows';
 import { PageEmpty } from '@tahti-web/components/PageStates';
 import { RadioBookedShowsPanel } from '@tahti-web/components/radio/RadioBookedShowsPanel';
 import { RadioFeaturedPanel } from '@tahti-web/components/radio/RadioFeaturedPanel';
-import {
-  RadioPlayButton,
-  RadioStationActions,
-} from '@tahti-web/components/radio/RadioHeroControls';
+import { RadioStationActions } from '@tahti-web/components/radio/RadioHeroControls';
 import { RadioJustPlayedPanel } from '@tahti-web/components/radio/RadioJustPlayedPanel';
 import { RadioNowPlayingOverlay } from '@tahti-web/components/radio/RadioNowPlayingOverlay';
 import { RadioPlayerWidget } from '@tahti-web/components/radio/RadioPlayerWidget';
@@ -115,14 +112,10 @@ function DemoWidget({
             }}
           />
         }
-        playControl={
-          <RadioPlayButton
-            playing={isPlaying}
-            playLabel="Play Radio"
-            pauseLabel="Pause Radio"
-            onToggle={() => setIsPlaying((v) => !v)}
-          />
-        }
+        onPlay={() => setIsPlaying((v) => !v)}
+        isPlaying={isPlaying}
+        playLabel="Play Radio"
+        pauseLabel="Pause Radio"
         actions={
           <RadioStationActions
             favorited={favorited}
@@ -296,24 +289,21 @@ export const FavoriteToggle: Story = {
 };
 
 export const ExpandedControls: Story = {
-  name: 'Expanded controls along the bottom',
+  name: 'Expanded: play on the cover, actions along the bottom',
   render: () => <DemoWidget />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const controls = canvas.getByTestId('radio-hero-controls');
-    const play = within(controls).getByRole('button', { name: 'Play Radio' });
+    const cover = canvas.getByTestId('radio-station-logo');
+    await userEvent.hover(cover);
+    const play = within(cover).getByRole('button', { name: 'Play Radio' });
     await expect(play).toBeVisible();
-    const favorite = within(controls).getByRole('button', {
-      name: 'Add to favorites',
-    });
-    await expect(favorite).toBeVisible();
-    await expect(play.getBoundingClientRect().left).toBeLessThan(
-      favorite.getBoundingClientRect().left,
-    );
-    const hero = canvas.getByTestId('radio-visualizer-hero');
-    await expect(play.getBoundingClientRect().bottom).toBeGreaterThan(
-      hero.getBoundingClientRect().bottom - 80,
-    );
+    const controls = canvas.getByTestId('radio-hero-controls');
+    await expect(
+      within(controls).queryByRole('button', { name: 'Play Radio' }),
+    ).toBeNull();
+    await expect(
+      within(controls).getByRole('button', { name: 'Add to favorites' }),
+    ).toBeVisible();
   },
 };
 
@@ -369,10 +359,14 @@ export const PhoneCompact: Story = {
     const canvas = within(canvasElement);
     const widget = canvas.getByTestId('radio-player-widget');
     await expect(widget.scrollWidth).toBeLessThanOrEqual(widget.clientWidth);
-    const play = canvas.getByRole('button', { name: 'Play Radio' });
+    const cover = canvas.getByTestId('radio-station-logo');
+    await userEvent.hover(cover);
+    await expect(
+      within(cover).getByRole('button', { name: 'Play Radio' }),
+    ).toBeVisible();
     const overlay = canvas.getByTestId('radio-now-playing-overlay');
-    await expect(overlay.getBoundingClientRect().right).toBeLessThanOrEqual(
-      play.getBoundingClientRect().left,
+    await expect(overlay.getBoundingClientRect().left).toBeGreaterThanOrEqual(
+      cover.getBoundingClientRect().right,
     );
     await expect(
       canvas.getByRole('link', { name: 'Edit playlist' }),

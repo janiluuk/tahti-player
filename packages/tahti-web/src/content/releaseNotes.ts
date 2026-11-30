@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'On Tahti Radio the play and pause button now sits on the cover and appears when you point at it, instead of in a corner. When the song or the visuals change, the old title, cover and visuals fade out as the new ones fade in, instead of blinking.',
           'On a phone, Tahti Radio’s small player shows the whole cover as a square with the song and artist beside it, and the buttons fit without crowding the text.',
           'The full schedule uses the whole screen and is easier to read at a glance: today stands out, your shows, live sets and talks each have their own colour with a small legend above the week, and the extra help text under the calendar is gone.',
           'Tahti Radio’s player opens and closes without flickering, the full cover shows in the small player too, and the visuals behind it change with each song while sticking to calm, slow styles. If you play a song from the radio lists, a Back to radio button takes you straight back to the broadcast. The Up next list no longer repeats the song that is playing, and in Finnish the tab is now called Tulossa.',

@@ -55,10 +55,7 @@ import {
 import { FavoriteStationsRow } from '../components/radio/FavoriteStationsRow';
 import { RadioBookedShowsPanel } from '../components/radio/RadioBookedShowsPanel';
 import { RadioFeaturedPanel } from '../components/radio/RadioFeaturedPanel';
-import {
-  RadioPlayButton,
-  RadioStationActions,
-} from '../components/radio/RadioHeroControls';
+import { RadioStationActions } from '../components/radio/RadioHeroControls';
 import {
   formatRadioAgo,
   RadioJustPlayedPanel,
@@ -571,16 +568,10 @@ export function RadioView() {
                 }
               />
             }
-            playControl={
-              otherCurrent ? undefined : (
-                <RadioPlayButton
-                  playing={isRadioPlaying}
-                  playLabel={t('radio.playRadio')}
-                  pauseLabel={t('radio.pauseRadio')}
-                  onToggle={playStation}
-                />
-              )
-            }
+            onPlay={otherCurrent ? undefined : playStation}
+            isPlaying={isRadioPlaying}
+            playLabel={t('radio.playRadio')}
+            pauseLabel={t('radio.pauseRadio')}
             actions={
               <RadioStationActions
                 favorited={favorited}
