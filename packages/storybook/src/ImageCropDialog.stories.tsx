@@ -61,6 +61,8 @@ const labels = {
   cancel: 'Cancel',
   confirm: 'Use image',
   reset: 'Reset',
+  remove: 'Remove image',
+  replace: 'Upload a new image',
   description:
     'Drag on the image to draw the area, drag its handles to resize it.',
 };
@@ -69,6 +71,8 @@ type StoryArgs = {
   aspect: number | 'source';
   maxOutputSize: number;
   shape?: 'rect' | 'round';
+  initialCoverage?: number;
+  editing?: boolean;
   sourceType: 'image/png' | 'image/jpeg';
   sourceWidth: number;
   sourceHeight: number;
@@ -80,6 +84,8 @@ const CropDemo = ({
   aspect,
   maxOutputSize,
   shape,
+  initialCoverage,
+  editing = false,
   sourceType,
   sourceWidth,
   sourceHeight,
@@ -124,6 +130,9 @@ const CropDemo = ({
         aspect={aspect}
         maxOutputSize={maxOutputSize}
         shape={shape}
+        initialCoverage={initialCoverage}
+        onRemove={editing ? () => setIsOpen(false) : undefined}
+        onReplace={editing ? () => setIsOpen(false) : undefined}
         labels={labels}
         onCancel={() => {
           onCancel();
@@ -361,5 +370,26 @@ export const SmallAreaWarning: Story = {
       { keys: '[/MouseLeft]' },
     ]);
     await expect(await dialog.findByTestId('image-crop-warning')).toBeVisible();
+  },
+};
+
+/** Editing a stored image: opens on the whole image, with a trash icon to
+ * remove it and an upload icon to pick a new one. */
+export const EditCurrentImage: Story = {
+  args: { editing: true, initialCoverage: 1, aspect: 3, maxOutputSize: 2400 },
+  play: async ({ canvasElement, args }) => {
+    const dialog = await findDialog(canvasElement, 'Crop banner');
+    const confirm = dialog.getByRole('button', { name: 'Use image' });
+    await waitFor(() => expect(confirm).toBeEnabled(), { timeout: 5_000 });
+    await expect(dialog.getByTestId('image-crop-area').style.width).toBe(
+      '100%',
+    );
+    await expect(
+      dialog.getByRole('button', { name: 'Remove image' }),
+    ).toBeVisible();
+    await userEvent.click(
+      dialog.getByRole('button', { name: 'Upload a new image' }),
+    );
+    await expect(args.onCrop).not.toHaveBeenCalled();
   },
 };

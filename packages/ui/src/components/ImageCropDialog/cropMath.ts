@@ -39,10 +39,14 @@ export const minCropSize = (image: Size, aspect: number | null): Size => {
   return { width, height: width / aspect };
 };
 
-export const defaultCrop = (image: Size, aspect: number | null): Rect => {
+export const defaultCrop = (
+  image: Size,
+  aspect: number | null,
+  coverage = DEFAULT_COVERAGE,
+): Rect => {
   const largest = largestCrop(image, aspect);
-  const width = largest.width * DEFAULT_COVERAGE;
-  const height = largest.height * DEFAULT_COVERAGE;
+  const width = largest.width * coverage;
+  const height = largest.height * coverage;
   return {
     x: (image.width - width) / 2,
     y: (image.height - height) / 2,

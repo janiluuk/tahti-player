@@ -54,6 +54,19 @@ function Harness({ initial }: { initial: Partial<ProfileFields> }) {
 const renderHeader = (initial: Partial<ProfileFields> = {}) =>
   render(<Harness initial={initial} />);
 
+function serveImage() {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn().mockImplementation(() =>
+      Promise.resolve(
+        new Response(new Blob(['x'], { type: 'image/jpeg' }), {
+          status: 200,
+        }),
+      ),
+    ),
+  );
+}
+
 async function click(name: string) {
   await act(async () => {
     fireEvent.click(screen.getByRole('button', { name }));
@@ -63,6 +76,7 @@ async function click(name: string) {
 describe('ProfileIdentityHeader', () => {
   beforeEach(() => {
     latest = null;
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
     useAuthStore.setState({ refresh: vi.fn().mockResolvedValue(undefined) });
     vi.spyOn(presets, 'fetchArtworkPresets').mockResolvedValue({
       data: [],
@@ -76,6 +90,7 @@ describe('ProfileIdentityHeader', () => {
 
   afterEach(() => {
     cleanup();
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
@@ -123,16 +138,64 @@ describe('ProfileIdentityHeader', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
 
-  it('removes the current backdrop', async () => {
+  it('opens the current backdrop in the crop editor and saves a new crop', async () => {
+    serveImage();
+    const upload = vi
+      .spyOn(backdropApi, 'uploadProfileBackdrop')
+      .mockResolvedValue({
+        ok: true,
+        data: { backdropUrl: 'https://cdn/b2.jpg' },
+      });
+    renderHeader({ backdropUrl: 'https://cdn/b.jpg' });
+    await click('Change backdrop');
+    const crop = await screen.findByTestId('crop-dialog');
+    expect(crop.dataset.file).toBe('b.jpg');
+    expect(crop.dataset.aspect).toBe('3');
+    await confirmImageCrop();
+    expect(upload).toHaveBeenCalledWith(
+      expect.objectContaining({ name: 'b.webp', type: 'image/webp' }),
+    );
+    expect(latest?.backdropUrl).toBe('https://cdn/b2.jpg');
+  });
+
+  it('removes the backdrop from the trash icon, then shows the upload widget', async () => {
+    serveImage();
     const remove = vi
       .spyOn(backdropApi, 'removeProfileBackdrop')
       .mockResolvedValue({ ok: true });
     renderHeader({ backdropUrl: 'https://cdn/b.jpg' });
     await click('Change backdrop');
-    expect(screen.getByTestId('profile-backdrop')).toBeTruthy();
-    await click('Remove backdrop');
+    await screen.findByTestId('crop-dialog');
+    await click('Remove image');
+    expect(remove).not.toHaveBeenCalled();
+    const confirm = await screen.findByRole('dialog');
+    await act(async () => {
+      fireEvent.click(within(confirm).getByRole('button', { name: 'Remove' }));
+    });
     expect(remove).toHaveBeenCalled();
     expect(latest?.backdropUrl).toBeNull();
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog.querySelector('input[type="file"]')).toBeTruthy();
+  });
+
+  it('opens the upload widget from the upload icon in the backdrop editor', async () => {
+    serveImage();
+    renderHeader({ backdropUrl: 'https://cdn/b.jpg' });
+    await click('Change backdrop');
+    await screen.findByTestId('crop-dialog');
+    await click('Upload a new image');
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByText('Profile backdrop')).toBeTruthy();
+    expect(dialog.querySelector('input[type="file"]')).toBeTruthy();
+    expect(screen.queryByTestId('crop-dialog')).toBeNull();
+  });
+
+  it('falls back to the upload widget when the backdrop cannot be read', async () => {
+    renderHeader({ backdropUrl: 'https://cdn/b.jpg' });
+    await click('Change backdrop');
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog.querySelector('input[type="file"]')).toBeTruthy();
+    expect(screen.queryByTestId('crop-dialog')).toBeNull();
   });
 
   it('opens the picture picker and saves an image link as the avatar', async () => {
@@ -169,12 +232,61 @@ describe('ProfileIdentityHeader', () => {
     expect(screen.getByTestId('avatar-theme-hint')).toBeTruthy();
   });
 
-  it('removes the profile picture after confirming', async () => {
+  it('opens the current picture in the round crop editor and saves it', async () => {
+    serveImage();
+    const upload = vi
+      .spyOn(artistSettings, 'uploadProfileAvatar')
+      .mockResolvedValue({
+        ok: true,
+        avatarUrl: 'https://cdn/me2.jpg',
+      } as never);
+    renderHeader({ avatarUrl: 'https://cdn/me.jpg' });
+    await click('Change profile picture');
+    const crop = await screen.findByTestId('crop-dialog');
+    expect(crop.dataset.file).toBe('me.jpg');
+    expect(crop.dataset.shape).toBe('round');
+    await confirmImageCrop();
+    expect(upload).toHaveBeenCalledWith(
+      expect.objectContaining({ name: 'me.webp', type: 'image/webp' }),
+    );
+    expect(latest?.avatarUrl).toBe('https://cdn/me2.jpg');
+  });
+
+  it('removes the profile picture from the trash icon after confirming', async () => {
+    serveImage();
     const remove = vi
       .spyOn(artistSettings, 'removeProfileAvatar')
       .mockResolvedValue({ ok: true });
     renderHeader({ avatarUrl: 'https://cdn/me.jpg' });
     await click('Change profile picture');
+    await screen.findByTestId('crop-dialog');
+    await click('Remove image');
+    const confirm = await screen.findByRole('dialog');
+    await act(async () => {
+      fireEvent.click(within(confirm).getByRole('button', { name: 'Remove' }));
+    });
+    expect(remove).toHaveBeenCalled();
+    expect(latest?.avatarUrl).toBeNull();
+    expect(await screen.findByTestId('cover-art-picker')).toBeTruthy();
+  });
+
+  it('opens the picker from the upload icon in the picture editor', async () => {
+    serveImage();
+    renderHeader({ avatarUrl: 'https://cdn/me.jpg' });
+    await click('Change profile picture');
+    await screen.findByTestId('crop-dialog');
+    await click('Upload a new image');
+    expect(await screen.findByTestId('cover-art-picker')).toBeTruthy();
+    expect(screen.queryByTestId('crop-dialog')).toBeNull();
+  });
+
+  it('removes the profile picture from the picker when it cannot be edited', async () => {
+    const remove = vi
+      .spyOn(artistSettings, 'removeProfileAvatar')
+      .mockResolvedValue({ ok: true });
+    renderHeader({ avatarUrl: 'https://cdn/me.jpg' });
+    await click('Change profile picture');
+    await screen.findByTestId('cover-art-picker');
     await click('Remove profile picture');
     const confirm = await screen.findByRole('dialog');
     await act(async () => {

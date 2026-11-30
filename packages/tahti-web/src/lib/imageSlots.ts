@@ -55,6 +55,26 @@ export function imageFileFromBlob(source: File, blob: Blob): File {
   });
 }
 
+/** Downloads a stored image so it can be cropped again. Resolves `null` when
+ * the file cannot be read (no CORS, offline) or is a type the crop step skips. */
+export async function imageFileFromUrl(url: string): Promise<File | null> {
+  try {
+    const response = await fetch(url, { credentials: 'omit' });
+    if (!response.ok) {
+      return null;
+    }
+    const blob = await response.blob();
+    const name =
+      decodeURIComponent(
+        new URL(url, window.location.href).pathname.split('/').pop() ?? '',
+      ) || 'image';
+    const file = new File([blob], name, { type: blob.type });
+    return isCroppableImage(file) ? file : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Bytes under which an image already inside the slot's size is kept as is. */
 export const KEEP_ORIGINAL_MAX_BYTES = 1_500_000;
 

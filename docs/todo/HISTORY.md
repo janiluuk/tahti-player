@@ -1,3 +1,15 @@
+## 2026-11-30 — Profile picture and backdrop open in the crop editor (0.0.503)
+
+Studio → Profile → Identity: a profile picture or backdrop that is set now
+opens its current image in the crop editor first (`ImageEditDialog`: whole
+image selected, trash icon to remove after a confirm, upload icon to open the
+existing upload widget / picture picker). With no image, or when the stored
+file cannot be fetched for cropping, the upload widget opens as before; after
+a removal it follows straight away. `ImageCropDialog` gained `onRemove`,
+`onReplace`, `busy` and `initialCoverage`, and its handles stay inside the
+frame. Edits crop the stored (already cropped) file; keeping originals for a
+full re-crop stays in `server-image-renditions.md`.
+
 ## 2026-11-30 — Image crop: draw the area (0.0.502)
 
 The crop dialog no longer has a zoom slider. Drag on the image to draw the
