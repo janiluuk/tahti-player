@@ -50,7 +50,7 @@ Split out of [next-50.md](next-50.md). One file per slice. The parent file stays
 | open    | [pattern-detection-grants-ui.md](pattern-detection-grants-ui.md) | Board grant preview anomaly chips + PATTERN_FRAUD_ALERT activity; left: pitch copy after org merge |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
-| open    | [events-import-daily.md](events-import-daily.md) | tahti-org: Helsinki Linked Events importer becomes a daily worker job that also updates and removes changed or cancelled events, matches on the source id, pages fully and ranks a better selection |
+| partial | [events-import-daily.md](events-import-daily.md) | tahti-org Helsinki events job refreshes daily (reschedule, cancel, retry; PR 1164); left: wider sources, ranking, failure alert, one production run |
 | partial | [waveform-bold-reflection-cover-color.md](waveform-bold-reflection-cover-color.md) | Waveforms: `Waveform` is bold with reflection and cover colours; still to do: `WaveformSeekbar` / `DiscoverWaveformPlayer`, near-white/near-black cover stories, snapshot refresh |
 | partial | [hearthis-to-tahti-release-cli.md](hearthis-to-tahti-release-cli.md) | `tahti hearthis release` shipped (slices 1-8); confirm product defaults + one live run |
 | partial | [hearthis-collections-cli.md](hearthis-collections-cli.md) | `tahti hearthis collection`, `collections create` and the shared upload ledger shipped; left: one live run |
