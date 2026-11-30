@@ -2365,7 +2365,7 @@
       "presetSavedNamed": "Saved \"{{name}}\"",
       "presetDeleteFailed": "Could not delete the preset. Try again.",
       "presetDeletedNamed": "Deleted \"{{name}}\"",
-      "backdropFileTooLarge": "File must be 10 MB or smaller.",
+      "backdropFileTooLarge": "File must be 30 MB or smaller.",
       "backdropFileType": "Use an MP4/WebM video or a JPEG/PNG/WebP/GIF image.",
       "releaseNoPlayableTracks": "No playable tracks are available for this release.",
       "releaseLoadFailed": "Could not load this release. Try again.",
@@ -6368,7 +6368,7 @@
     },
     "videoOrImage": {
       "videoOrImageBackdrop": "Video or image backdrop",
-      "uploadAnMp4WebmVideo": "Upload an MP4/WebM video or image, up to 10 MB.",
+      "uploadAnMp4WebmVideo": "Upload an MP4/WebM video or image, up to 30 MB.",
       "removeBackdrop": "Remove backdrop",
       "showUrlField": "Show URL field",
       "youtubeVideoOrImageUrl": "YouTube, video, or image URL",
@@ -15604,6 +15604,16 @@
       "reset": "Reset",
       "cancel": "Cancel",
       "confirm": "Use image"
+    },
+    "videoEffects": {
+      "label": "Video effect",
+      "description": "Drawn over your background video on your channel page. Follows the music when audio reaction is on.",
+      "none": "None",
+      "chromaDrift": "Chroma drift",
+      "kaleidoscope": "Kaleidoscope",
+      "mosaic": "Mosaic",
+      "edgeGlow": "Edge glow",
+      "liquid": "Liquid"
     }
   },
   "studioEditor": {

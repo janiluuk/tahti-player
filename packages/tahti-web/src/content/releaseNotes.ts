@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Channel background videos start faster and play smoothly on phones: Tahti makes a lighter copy sized for your screen, shows a still frame while it loads, and pauses the video when it is off screen.',
           'Tahti Selects always has a selection to show: when only a few picks are curated, it adds tracks from other artists, one each, so the row is never a single song.',
           'Covers, avatars and pictures load faster and use less mobile data: Tahti keeps smaller copies of every image and shows the size that fits, falling back to the full picture if a copy is missing.',
           'Tahti Radio’s player shows the cover at full height, keeps the song title readable on a soft panel over the visuals, and fades in the new track and artist when the song changes, and opens and closes smoothly. Its buttons are larger and see-through so the visuals show behind them.',
@@ -108,6 +109,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Background videos can get a live effect - chroma drift, kaleidoscope, mosaic, edge glow or liquid - that can follow your music or move on its own. Pick it in the Channel Designer, below your background video. Background videos can now be up to 30 MB.',
           'Uploading a file that is not a real image, or one too large to open, now tells you straight away instead of leaving a picture that never shows.',
           'Every image you upload, from covers and profile pictures to banners, logos and post photos, first opens a quick crop step: drag to choose what shows, zoom with the slider, and see the circle a profile picture will appear in. Images are resized before they upload, so big photos go up faster and always fit where they are shown.',
           'Studio → Collections lists a playlist called “Sets” or “2026 sets” under DJ sets, the same way your artist page shows it.',

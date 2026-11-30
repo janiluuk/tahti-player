@@ -51,6 +51,7 @@ import { useDockedControlsRail } from './channel-designer/useDockedControlsRail'
 import { useLookVisibility } from './channel-designer/useLookVisibility';
 import { usePresetLookApplication } from './channel-designer/usePresetLookApplication';
 import { usePreviewHighlight } from './channel-designer/usePreviewHighlight';
+import { VideoEffectControls } from './channel-designer/VideoEffectControls';
 import { ChannelElementEditor } from './ChannelElementEditor';
 import { ChannelTextOverlayEditor } from './ChannelTextOverlayEditor';
 
@@ -211,6 +212,8 @@ export const ChannelDesigner = forwardRef<ChannelDesignerHandle, Props>(
       visualSettingsJson,
       vizPackId,
       setVizPack,
+      videoEffect,
+      setVideoEffect,
     } = useChannelLook({ layoutSlug, reloadToken, onSaved, onDirtyChange });
     useEffect(() => {
       onBusyChange?.(busy);
@@ -394,6 +397,14 @@ export const ChannelDesigner = forwardRef<ChannelDesignerHandle, Props>(
         onRemove={clearVideo}
       />
     );
+    const videoEffectSlot =
+      videoBackgroundUrl && !headerBackdropIsImage ? (
+        <VideoEffectControls
+          effect={videoEffect}
+          disabled={busy}
+          onChange={setVideoEffect}
+        />
+      ) : null;
 
     const backdropPanel = (
       <>
@@ -449,7 +460,12 @@ export const ChannelDesigner = forwardRef<ChannelDesignerHandle, Props>(
           onBackgroundVisualPreset={(preset) =>
             applyLocal({ backgroundVisualPreset: preset })
           }
-          videoSlot={videoBackdropSlot}
+          videoSlot={
+            <>
+              {videoBackdropSlot}
+              {videoEffectSlot}
+            </>
+          }
           slideshowSlot={slideshowControls}
         />
       </>

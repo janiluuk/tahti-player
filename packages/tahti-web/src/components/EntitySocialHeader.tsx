@@ -23,6 +23,8 @@ import {
   schemeControlCssVars,
   type LooseColorScheme,
 } from '../lib/colorScheme';
+import { videoEffectFromJson } from '../lib/videoEffects';
+import { BackdropVideo } from './BackdropVideo';
 import { ChannelVisualizer } from './ChannelVisualizer';
 import { Nameplate } from './Nameplate';
 import { TahtiMemberBadge } from './TahtiMemberBadge';
@@ -267,14 +269,11 @@ export function EntitySocialHeader({
         />
       ) : null}
       {showVideo && !youtubeSrc && !mediaIsImage ? (
-        <video
-          className="pointer-events-none absolute inset-0 -z-20 size-full scale-110 object-cover opacity-50"
-          src={mediaUrl ?? undefined}
-          autoPlay
-          loop
-          muted
-          playsInline
-          aria-hidden
+        <BackdropVideo
+          src={mediaUrl ?? ''}
+          className="pointer-events-none absolute inset-0 -z-20 size-full scale-110 opacity-50"
+          effect={videoEffectFromJson(visualSettingsJson)}
+          accent={scheme?.accent}
         />
       ) : null}
       {showSolid && scheme ? (

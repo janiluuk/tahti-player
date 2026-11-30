@@ -69,7 +69,7 @@ export function isValidHeaderBackdropUrl(
   return isValidHeaderVideoUrl(url) || isHeaderImageUrl(url);
 }
 
-export const MAX_HEADER_VIDEO_BYTES = 10 * 1024 * 1024;
+export const MAX_HEADER_VIDEO_BYTES = 30 * 1024 * 1024;
 
 export const HEADER_BACKDROP_UPLOAD_TYPES = [
   'video/mp4',

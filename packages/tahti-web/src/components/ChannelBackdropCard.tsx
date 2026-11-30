@@ -16,6 +16,8 @@ import {
 } from '../api/channel-design';
 import { normalizeColorScheme, schemeControlCssVars } from '../lib/colorScheme';
 import { isSafeChannelLinkUrl } from '../lib/safeHref';
+import { videoEffectFromJson } from '../lib/videoEffects';
+import { BackdropVideo } from './BackdropVideo';
 import { ChannelSlideshowBackdrop } from './ChannelSlideshowBackdrop';
 import { ChannelVisualizer, type VisualColorScheme } from './ChannelVisualizer';
 import { TahtiMemberBadge } from './TahtiMemberBadge';
@@ -239,14 +241,12 @@ export function ChannelBackdropCard({
             alt=""
           />
         ) : (
-          <video
-            className="absolute inset-0 h-full w-full object-cover"
-            src={videoBackgroundUrl ?? undefined}
-            autoPlay
-            loop
+          <BackdropVideo
+            src={videoBackgroundUrl ?? ''}
+            className="absolute inset-0 h-full w-full"
             muted={muted}
-            playsInline
-            aria-hidden="true"
+            effect={videoEffectFromJson(visualSettingsJson)}
+            accent={accent}
           />
         )
       ) : showSolid ? (
