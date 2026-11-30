@@ -13,6 +13,7 @@ const instances: Array<{
   setTime: ReturnType<typeof vi.fn>;
   setOptions: ReturnType<typeof vi.fn>;
   destroy: ReturnType<typeof vi.fn>;
+  renderer: { renderProgress: ReturnType<typeof vi.fn> };
 }> = [];
 
 vi.mock('wavesurfer.js', () => ({
@@ -35,6 +36,7 @@ vi.mock('wavesurfer.js', () => ({
         getCurrentTime: vi.fn(() => 0),
         getDuration: vi.fn(() => 12),
         exportPeaks: vi.fn(() => [[0, 0.8, 0.2]]),
+        renderer: { renderProgress: vi.fn() },
       };
       instances.push(instance);
       return instance;
@@ -176,6 +178,18 @@ describe('Waveform', () => {
         }),
       ),
     );
+  });
+
+  it('paints the played part from progress when there is no media', async () => {
+    const { rerender } = render(
+      <Waveform peaks={[1, 2, 3]} durationSec={10} progress={0.25} />,
+    );
+    await vi.waitFor(() => expect(instances).toHaveLength(1));
+    expect(instances[0]!.renderer.renderProgress).toHaveBeenLastCalledWith(
+      0.25,
+    );
+    rerender(<Waveform peaks={[1, 2, 3]} durationSec={10} progress={0.6} />);
+    expect(instances[0]!.renderer.renderProgress).toHaveBeenLastCalledWith(0.6);
   });
 
   it('seeks from the keyboard as a slider', async () => {

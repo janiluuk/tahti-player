@@ -235,6 +235,7 @@ export function SoundHeader({
               trackId={`sound:${id}`}
               label={item.title}
               peaks={peaks}
+              coverUrl={item.bannerUrl}
               durationSec={editList?.sourceDuration ?? item.durationSec ?? 0}
               height={56}
               onSeek={(fraction) =>

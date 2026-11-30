@@ -7215,3 +7215,11 @@ Desktop main-pane padding is four pixels tighter at each breakpoint, full-bleed 
 - Listening party reminder is a bell icon button (idle `text`, active `secondary`, `aria-pressed`) with a tooltip; en/fi strings and help text updated.
 - ui `Waveform`: bold bars, baseline reflection, `tintRgb` cover colours (`waveformDraw.ts`); `AmbientTrackRow` and `TrackHero` use them. Seekbar and discover player are still to do.
 - Verified with 35 ui waveform tests, 54 tahti-web tests, 35 Storybook plays (including a reflection pixel check), lint and type-check.
+
+## 2026-11-30 — Waveforms: progress without media, seekbar reflection, cover colours (0.0.505)
+
+- `Waveform` paints played progress without a media element (wavesurfer cannot resolve a duration there); Storybook play checks the played clip.
+- `WaveformSeekbar`: bolder bars and a mirrored reflection inside the same box; the bar row stays the same DOM for seeking and tests.
+- `DiscoverWaveformPlayer` and the studio sound header / track edit dialog use cover colours.
+- Verified with 36 ui waveform tests, 68 seekbar and discover tests, Storybook plays (waveform, seekbar, discover), tsc on ui and tahti-web, eslint and prettier. No waveform snapshot files exist in the repo.
+

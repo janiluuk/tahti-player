@@ -1,9 +1,17 @@
 import { PauseIcon, PlayIcon, XIcon } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button, Tooltip } from '@tahti-player/ui';
+import {
+  Button,
+  coverWaveformColors,
+  isDarkSurface,
+  observeThemeChange,
+  Tooltip,
+} from '@tahti-player/ui';
 
 import type { DiscoverTrackItem, TahtiPlayable } from '../../api/types';
+import { useDominantColor } from '../../lib/useDominantColor';
 import { usePlayerStore } from '../../stores/playerStore';
 import { WaveformSeekbar } from '../tahti/WaveformSeekbar';
 
@@ -32,9 +40,24 @@ export function DiscoverWaveformPlayer({
   const isPlaying = isCurrent && (status === 'playing' || status === 'loading');
   const progress = isCurrent && duration > 0 ? currentTime / duration : 0;
   const peaks = (isCurrent ? currentPeaks : null) ?? selection.playable.peaks;
+  const sectionRef = useRef<HTMLElement>(null);
+  const [dark, setDark] = useState(false);
+  const coverRgb = useDominantColor(selection.item.coverUrl);
+  const tint = coverWaveformColors(coverRgb, dark);
+
+  useEffect(() => {
+    const measure = () => {
+      if (sectionRef.current) {
+        setDark(isDarkSurface(sectionRef.current));
+      }
+    };
+    measure();
+    return observeThemeChange(measure);
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       className="border-border bg-background-secondary rounded-md border p-4 shadow-sm"
       aria-label={t('discoverWaveformPlayer.waveformPlayer')}
     >
@@ -70,6 +93,8 @@ export function DiscoverWaveformPlayer({
             trackId={selection.playable.id}
             progress={progress}
             peaks={peaks}
+            playedColor={tint?.played}
+            unplayedColor={tint?.unplayed}
             label={selection.playable.title}
             durationSec={isCurrent ? duration : undefined}
             className="mt-3 h-9 w-full"

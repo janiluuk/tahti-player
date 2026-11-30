@@ -112,6 +112,37 @@ export const BoldWithReflection: Story = {
   },
 };
 
+function findPlayedClip(root: Element): HTMLElement | null {
+  const found: HTMLElement[] = [];
+  const visit = (node: Element | ShadowRoot) => {
+    node.querySelectorAll('*').forEach((el) => {
+      if (el instanceof HTMLElement && el.style.clipPath.includes('40%')) {
+        found.push(el);
+      }
+      if (el.shadowRoot) {
+        visit(el.shadowRoot);
+      }
+    });
+  };
+  visit(root);
+  return found[0] ?? null;
+}
+
+/** No media element: the played part must still follow `progress`. */
+export const ProgressWithoutMedia: Story = {
+  args: {
+    peaks: SAMPLE_PEAKS,
+    durationSec: 180,
+    progress: 0.4,
+    height: 96,
+  },
+  play: async ({ canvasElement }) => {
+    const wave = within(canvasElement).getByRole('img', { name: 'Waveform' });
+    await waitFor(() => expect(wave).toHaveAttribute('data-state', 'ready'));
+    await waitFor(() => expect(findPlayedClip(wave)).not.toBeNull());
+  },
+};
+
 /** Played bars take the cover's hue; unplayed bars its opposite, muted. */
 export const CoverTint: Story = {
   args: {
@@ -143,6 +174,38 @@ export const CoverTintOnDarkHero: Story = {
       </div>
     ),
   ],
+};
+
+/** Near-white covers have no hue to carry, so the theme colours stay. */
+export const CoverTintNearWhite: Story = {
+  args: {
+    ...CoverTint.args,
+    tintRgb: [246, 244, 238],
+  },
+};
+
+/** A near-black cover keeps its hue; played stays brighter than unplayed. */
+export const CoverTintNearBlack: Story = {
+  args: {
+    ...CoverTint.args,
+    tintRgb: [14, 12, 16],
+    tintScheme: 'dark',
+  },
+  decorators: [
+    (Story) => (
+      <div className="rounded-lg bg-neutral-950 p-4">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+/** No cover at all: the theme colours, same as before the tint existed. */
+export const CoverTintNoCover: Story = {
+  args: {
+    ...CoverTint.args,
+    tintRgb: null,
+  },
 };
 
 /** The previous flat bars, for dense surfaces that opt out. */

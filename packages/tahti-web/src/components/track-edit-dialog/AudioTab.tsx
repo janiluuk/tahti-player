@@ -232,6 +232,7 @@ export function AudioTab({
               trackId={`sound:${item.id}`}
               label={item.title}
               peaks={peaks}
+              coverUrl={form.bannerUrl || item.bannerUrl}
               durationSec={editList?.sourceDuration ?? item.durationSec ?? 0}
               height={64}
               onSeek={(fraction) =>

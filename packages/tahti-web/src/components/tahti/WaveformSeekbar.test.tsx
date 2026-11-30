@@ -43,7 +43,7 @@ describe('resamplePeaks', () => {
 
 describe('autoBarCount', () => {
   it('fits about one bar per 4 px within 16..160', () => {
-    expect(autoBarCount(400)).toBe(100);
+    expect(autoBarCount(400)).toBe(80);
     expect(autoBarCount(20)).toBe(16);
     expect(autoBarCount(4000)).toBe(160);
     expect(autoBarCount(0)).toBe(64);
@@ -147,7 +147,9 @@ describe('WaveformSeekbar', () => {
         tone="bold"
       />,
     );
-    const bars = container.querySelectorAll('span.flex-1');
+    const bars = container.querySelectorAll(
+      '[data-waveform] > div > span.flex-1',
+    );
     expect(bars.length).toBe(3);
     expect(bars[0]!.className).toContain('bg-foreground/55');
   });

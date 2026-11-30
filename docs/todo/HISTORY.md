@@ -1,3 +1,7 @@
+## 2026-11-30 — Waveforms: progress without media, seekbar reflection, cover colours (0.0.505)
+
+From `waveform-bold-reflection-cover-color.md` and its next-40 slices 1-5. `Waveform` paints the played part from `progress` when there is no media element: wavesurfer's `setTime` cannot resolve a duration without media, so the played clip was never set (found in the 0.0.504 check). `WaveformSeekbar` (discover player, DOM bars) gets bolder bars (5 px per bar, 8 % floor) and a faded mirrored reflection in the same box, hidden for live and for no-peaks. `DiscoverWaveformPlayer` takes played and unplayed colours from the cover (`coverWaveformColors`, dark/light from the page). `PlayerWaveform` callers in the studio sound header and the track edit dialog pass their cover. Storybook: `ProgressWithoutMedia`, `CoverTintNearWhite` (falls back to theme colours), `CoverTintNearBlack`, `CoverTintNoCover`. Left: one real-device check (blocked).
+
 ## 2026-11-30 — Gruvbox contrast, reminder bell, bolder waveforms (0.0.504)
 
 Dark Gruvbox primary is a lighter, less saturated amber (`oklch(0.78 0.15 62)`)

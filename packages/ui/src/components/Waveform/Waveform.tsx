@@ -92,6 +92,19 @@ function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
 
+type ProgressPainter = {
+  renderer?: { renderProgress?: (progress: number) => void };
+};
+
+/** Without a media element wavesurfer's `setTime` cannot resolve a duration
+ * (the media duration is NaN), so it never moves the played part. Paint it
+ * from the fraction directly. */
+function paintProgress(ws: WaveSurfer, fraction: number) {
+  (ws as unknown as ProgressPainter).renderer?.renderProgress?.(
+    clamp01(fraction),
+  );
+}
+
 export const Waveform: FC<WaveformProps> = ({
   peaks,
   durationSec,
@@ -211,6 +224,7 @@ export const Waveform: FC<WaveformProps> = ({
         const startAt = progressRef.current;
         if (!media && startAt != null && Number.isFinite(startAt)) {
           ws.setTime(clamp01(startAt) * durationSec);
+          paintProgress(ws, startAt);
         }
         subscriptions.push(ws.on('error', () => setFailed(true)));
         wsRef.current = ws;
@@ -271,6 +285,7 @@ export const Waveform: FC<WaveformProps> = ({
     if (Math.abs(ws.getCurrentTime() - time) > 0.05) {
       ws.setTime(time);
     }
+    paintProgress(ws, progress);
   }, [progress, durationSec, media]);
 
   const currentFraction = (): number => {
