@@ -73,40 +73,50 @@ export const badgeVariants = cva(
         color: 'inverted',
         className: 'bg-foreground text-background-secondary',
       },
+      // The tint is opaque (mixed into --background) so a pill keeps the same
+      // contrast on any surface, e.g. a selected tab; the text is mixed toward
+      // --foreground, darker on light themes and lighter on dark ones.
       {
         variant: 'pill',
         color: 'green',
-        className: 'bg-accent-green text-accent-foreground',
+        className:
+          'border-accent-green/60 bg-[color-mix(in_oklab,var(--accent-green)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-green-strong)_70%,var(--foreground))]',
       },
       {
         variant: 'pill',
         color: 'cyan',
-        className: 'bg-accent-cyan text-accent-foreground',
+        className:
+          'border-accent-cyan/60 bg-[color-mix(in_oklab,var(--accent-cyan)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-cyan-strong)_70%,var(--foreground))]',
       },
       {
         variant: 'pill',
         color: 'orange',
-        className: 'bg-accent-orange text-accent-foreground',
+        className:
+          'border-accent-orange/60 bg-[color-mix(in_oklab,var(--accent-orange)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-orange-strong)_70%,var(--foreground))]',
       },
       {
         variant: 'pill',
         color: 'red',
-        className: 'bg-accent-red text-accent-foreground',
+        className:
+          'border-accent-red/60 bg-[color-mix(in_oklab,var(--accent-red)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-red-strong)_70%,var(--foreground))]',
       },
       {
         variant: 'pill',
         color: 'yellow',
-        className: 'bg-accent-yellow text-accent-foreground',
+        className:
+          'border-accent-yellow/60 bg-[color-mix(in_oklab,var(--accent-yellow)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-yellow-strong)_70%,var(--foreground))]',
       },
       {
         variant: 'pill',
         color: 'purple',
-        className: 'bg-accent-purple text-accent-foreground',
+        className:
+          'border-accent-purple/60 bg-[color-mix(in_oklab,var(--accent-purple)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-purple-strong)_70%,var(--foreground))]',
       },
       {
         variant: 'pill',
         color: 'blue',
-        className: 'bg-accent-blue text-accent-foreground',
+        className:
+          'border-accent-blue/60 bg-[color-mix(in_oklab,var(--accent-blue)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-blue-strong)_70%,var(--foreground))]',
       },
     ],
     defaultVariants: {
