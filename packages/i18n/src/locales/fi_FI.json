@@ -2365,7 +2365,7 @@
       "presetSavedNamed": "Tallennettu \"{{name}}\"",
       "presetDeleteFailed": "Esiasetusta ei voitu poistaa. Yritä uudelleen.",
       "presetDeletedNamed": "Poistettu \"{{name}}\"",
-      "backdropFileTooLarge": "Tiedoston on oltava enintään 10 Mt.",
+      "backdropFileTooLarge": "Tiedoston on oltava enintään 30 Mt.",
       "backdropFileType": "Käytä MP4/WebM-videota tai JPEG/PNG/WebP/GIF-kuvaa.",
       "releaseNoPlayableTracks": "Tälle julkaisulle ei ole toistettavia kappaleita.",
       "releaseLoadFailed": "Julkaisua ei voitu ladata. Yritä uudelleen.",
@@ -6364,7 +6364,7 @@
     },
     "videoOrImage": {
       "videoOrImageBackdrop": "Video- tai kuvatausta",
-      "uploadAnMp4WebmVideo": "Lataa MP4/WebM-video tai kuva, enintään 10 Mt.",
+      "uploadAnMp4WebmVideo": "Lataa MP4/WebM-video tai kuva, enintään 30 Mt.",
       "removeBackdrop": "Poista tausta",
       "showUrlField": "Näytä osoitekenttä",
       "youtubeVideoOrImageUrl": "YouTube-, video- tai kuvaosoite",

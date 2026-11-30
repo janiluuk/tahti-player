@@ -2,6 +2,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { MAX_HEADER_VIDEO_BYTES } from '../../api/channel-design';
 import { usePendingBackdropFile } from './usePendingBackdropFile';
 
 const { toast } = vi.hoisted(() => ({
@@ -34,7 +35,9 @@ describe('usePendingBackdropFile', () => {
 
     await act(() => result.current.selectVideoFile([fileOf('text/plain')]));
     await act(() =>
-      result.current.selectVideoFile([fileOf('video/mp4', 11 * 1024 * 1024)]),
+      result.current.selectVideoFile([
+        fileOf('video/mp4', MAX_HEADER_VIDEO_BYTES + 1),
+      ]),
     );
 
     expect(toast.error).toHaveBeenCalledTimes(2);
