@@ -123,7 +123,7 @@ function SoundsListTableView({
   const status = usePlayerStore((s) => s.status);
   const isPhone = usePhoneViewport();
   const {
-    playItem,
+    togglePlayItem,
     playEmbedItem,
     busyId,
     togglePin,
@@ -166,7 +166,7 @@ function SoundsListTableView({
                 onPlay={() =>
                   embedSrc
                     ? playEmbedItem(sound)
-                    : void playItem(sound.id, sound.title)
+                    : togglePlayItem(sound.id, sound.title)
                 }
               />
               {isPhone ? (
@@ -256,7 +256,7 @@ function SoundsListTableView({
             : t('soundsListTableStates.upload'),
       },
     ],
-    [currentId, status, playItem, playEmbedItem, t, isPhone],
+    [currentId, status, togglePlayItem, playEmbedItem, t, isPhone],
   );
 
   const table = usePersistedCatalogTable('tahti.librarySounds.table', columns);
