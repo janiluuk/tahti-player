@@ -46,7 +46,9 @@ function NewsEntry({
       return null;
     }
   };
-  const imageUrl = safeUrl(entry.imageUrl, true) || '/news-opening.svg';
+  const [imageFailed, setImageFailed] = useState(false);
+  const imageUrl =
+    (!imageFailed && safeUrl(entry.imageUrl, true)) || '/news-opening.svg';
   const linkUrl = safeUrl(entry.linkUrl, true);
 
   return (
@@ -79,9 +81,11 @@ function NewsEntry({
       <div className="border-border bg-background-secondary shadow-shadow overflow-hidden rounded-md border-(length:--border-width)">
         {imageUrl ? (
           <ImageReveal
+            key={imageUrl}
             src={imageUrl}
             alt={`${entry.headline} thumbnail`}
             className="aspect-[16/7] w-full"
+            onError={imageFailed ? undefined : () => setImageFailed(true)}
           />
         ) : null}
         <div className="p-3 sm:p-4">

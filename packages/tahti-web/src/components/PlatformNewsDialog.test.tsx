@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -129,5 +129,27 @@ describe('platform article editing', () => {
       />,
     );
     expect(screen.queryByRole('button', { name: /^Remove/ })).toBeNull();
+  });
+});
+
+describe('platform article cover', () => {
+  it('shows the opening image when the cover address is not an image', async () => {
+    await renderWithRouter(
+      <PlatformNewsDialog
+        post={{ ...post, imageUrl: 'https://tahti.live' }}
+        onClose={vi.fn()}
+        onUpdated={vi.fn()}
+      />,
+    );
+    const cover = await screen.findByRole('img', {
+      name: 'Opening day artwork',
+    });
+    expect(cover).toHaveAttribute('src', 'https://tahti.live');
+    fireEvent.error(cover);
+    await waitFor(() =>
+      expect(
+        screen.getByRole('img', { name: 'Opening day artwork' }),
+      ).toHaveAttribute('src', '/news-opening.svg'),
+    );
   });
 });

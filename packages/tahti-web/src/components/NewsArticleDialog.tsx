@@ -32,6 +32,7 @@ export function NewsArticleDialog({
               publishedAt: article.publishedAt,
               source: feedLabel,
               imageUrl: article.imageUrl ?? fallbackImageUrl,
+              fallbackImageUrl,
               paragraphs:
                 article.paragraphs ?? (article.teaser ? [article.teaser] : []),
               link: article.link,
