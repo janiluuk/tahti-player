@@ -54,6 +54,7 @@ export function NowPlayingOverlay({
       alt=""
       seed={artworkSeed || title}
       size="fill"
+      renditionWidth={1280}
       imageReveal={false}
     />
   );

@@ -47,6 +47,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         label: 'Listen',
         highlights: [
           'Tahti Selects always has a selection to show: when only a few picks are curated, it adds tracks from other artists, one each, so the row is never a single song.',
+          'Covers, avatars and pictures load faster and use less mobile data: Tahti keeps smaller copies of every image and shows the size that fits, falling back to the full picture if a copy is missing.',
           'Tahti Radio’s player shows the cover at full height, keeps the song title readable on a soft panel over the visuals, and fades in the new track and artist when the song changes, and opens and closes smoothly. Its buttons are larger and see-through so the visuals show behind them.',
           'Channels on 24/7 replay only show up on Listen when they have music to play, and replays on a free channel no longer stop with a playback error.',
           'Links you share to collections, releases, channels and tracks keep their preview picture in Slack, Facebook, X and LinkedIn instead of going blank after an hour or showing nothing.',
@@ -107,6 +108,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Uploading a file that is not a real image, or one too large to open, now tells you straight away instead of leaving a picture that never shows.',
           'Every image you upload, from covers and profile pictures to banners, logos and post photos, first opens a quick crop step: drag to choose what shows, zoom with the slider, and see the circle a profile picture will appear in. Images are resized before they upload, so big photos go up faster and always fit where they are shown.',
           'Studio → Collections lists a playlist called “Sets” or “2026 sets” under DJ sets, the same way your artist page shows it.',
           'Tracks and sets you import from hearthis.at keep their hearthis.at cover art instead of getting a stock cover.',

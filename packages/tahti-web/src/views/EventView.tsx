@@ -300,6 +300,7 @@ export function EventView({ eventId }: { eventId: string }) {
             <div className="relative aspect-[3/1] w-full overflow-hidden rounded-lg shadow-lg">
               <MediaArtwork
                 src={event.imageUrl}
+                renditionWidth={1280}
                 alt={t('eventPage.bannerAlt', { title: event.title })}
                 seed={event.id}
                 imageReveal={false}

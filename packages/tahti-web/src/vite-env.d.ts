@@ -12,6 +12,7 @@ interface ImportMetaEnv {
   readonly VITE_ENABLE_DIAGNOSTICS?: string;
   /** Public Grafana base URL (default https://grafana.tahti.live). */
   readonly VITE_GRAFANA_URL?: string;
+  readonly VITE_MEDIA_ORIGIN?: string;
   readonly VITE_CENTRIFUGO_WS?: string;
   readonly VITE_HCAPTCHA_SITEKEY?: string;
 }
