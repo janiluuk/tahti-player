@@ -228,7 +228,7 @@ export const EmbedOnly: Story = {
       player.queryByRole('heading', { name: 'Imported from hearthis.at' }),
     ).toBeNull();
     await expect(player.queryByTestId('player-pause-button')).toBeNull();
-    await expect(player.getByTestId('player-next-button')).toBeVisible();
+    await expect(player.queryByTestId('player-next-button')).toBeNull();
     await expect(
       player.getByRole('button', { name: 'Minimize player' }),
     ).toBeVisible();
