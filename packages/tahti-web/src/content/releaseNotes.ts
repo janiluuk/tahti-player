@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'News articles always show a cover: when the picture link does not open as an image, the article shows the Tahti opening picture instead of an empty space, both in the list and when you open it.',
           'Discover widgets show bigger artwork, and the Listening parties tile looks like the other widgets: one tidy row per party that opens it, with a Live now marker or the start time. In Finnish, venues are now called tapahtumapaikat.',
           'Tracks that play through hearthis.at show just the hearthis.at player in full screen, so there is one play button instead of two competing controls.',
           'Channel background videos start faster and play smoothly on phones: Tahti makes a lighter copy sized for your screen, shows a still frame while it loads, and pauses the video when it is off screen.',

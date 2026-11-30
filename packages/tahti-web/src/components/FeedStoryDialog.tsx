@@ -5,7 +5,7 @@ import {
   ExternalLinkIcon,
   XIcon,
 } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
@@ -13,6 +13,7 @@ import {
   Button,
   ButtonAnchor,
   Dialog,
+  ImageReveal,
   LinkifiedText,
   MediaArtwork,
 } from '@tahti-player/ui';
@@ -34,6 +35,9 @@ export type FeedStory = {
     username?: string;
   };
   imageUrl?: string | null;
+  /** Shown instead of `imageUrl` when that address does not load as an
+   * image (e.g. a web page pasted into the image field). */
+  fallbackImageUrl?: string;
   paragraphs: string[];
   /** Original page, opened in a new tab. */
   link?: string;
@@ -104,18 +108,34 @@ export function FeedStoryArticle({
     (paragraph) => typeof paragraph === 'string' && paragraph.trim() !== '',
   );
   const [lead, ...rest] = paragraphs;
+  const [imageFailed, setImageFailed] = useState(false);
+  const imageSrc =
+    imageFailed && story.fallbackImageUrl
+      ? story.fallbackImageUrl
+      : story.imageUrl;
 
   return (
     <article className="flex flex-col" data-testid="news-article">
       <div className="relative">
-        {story.imageUrl ? (
+        {imageSrc ? (
           <div className="bg-background-secondary relative aspect-video w-full">
-            <MediaArtwork
-              src={story.imageUrl}
-              alt={`${story.title} artwork`}
-              size="fill"
-              imageReveal={false}
-            />
+            {story.fallbackImageUrl ? (
+              <ImageReveal
+                key={imageSrc}
+                src={imageSrc}
+                alt={`${story.title} artwork`}
+                className="absolute inset-0"
+                imgClassName="h-full w-full object-cover"
+                onError={imageFailed ? undefined : () => setImageFailed(true)}
+              />
+            ) : (
+              <MediaArtwork
+                src={imageSrc}
+                alt={`${story.title} artwork`}
+                size="fill"
+                imageReveal={false}
+              />
+            )}
           </div>
         ) : (
           <div
