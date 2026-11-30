@@ -7,6 +7,7 @@ import {
   SectionShell,
   SegmentedControl,
   Slider,
+  Tabs,
 } from '@tahti-player/ui';
 
 import { getNativeLibrary } from '../../../lib/nativeLibrary';
@@ -21,6 +22,7 @@ import {
 import { usePlayerStore } from '../../../stores/playerStore';
 import { MyRadioStations } from '../MyRadioStations';
 import { SettingsToggle } from '../SettingsFields';
+import { FullPlayerTitleTransitionSetting } from './FullPlayerTitleTransitionSetting';
 
 function NormalizationField() {
   const { t } = useTranslation('web');
@@ -51,6 +53,7 @@ function NormalizationField() {
 }
 
 const SECTION_DIVIDER = 'border-border border-t pt-6';
+const TAB_BODY = 'flex w-full max-w-xl flex-col gap-6';
 
 function SkipDurationField() {
   const { t } = useTranslation('web');
@@ -94,30 +97,15 @@ function SkipDurationField() {
   );
 }
 
-export function PlaybackPanel() {
+function OutputTab() {
   const { t } = useTranslation('web');
-  const repeatOptions = [
-    { id: 'off', label: t('settingsPlayback.off') },
-    { id: 'all', label: t('settingsPlayback.repeatQueue') },
-    { id: 'one', label: t('settingsPlayback.repeatTrack') },
-  ] as const satisfies readonly { id: RepeatMode; label: string }[];
   const volume = usePlayerStore((s) => s.volume);
   const muted = usePlayerStore((s) => s.muted);
-  const channelAutoplay = usePlaybackPrefsStore((s) => s.channelAutoplay);
-  const setChannelAutoplay = usePlaybackPrefsStore((s) => s.setChannelAutoplay);
-  const keepScreenOn = usePlaybackPrefsStore((s) => s.keepScreenOn);
-  const setKeepScreenOn = usePlaybackPrefsStore((s) => s.setKeepScreenOn);
-  const shuffle = usePlayerStore((s) => s.shuffle);
-  const repeatMode = usePlayerStore((s) => s.repeatMode);
   const setVolume = usePlayerStore((s) => s.setVolume);
   const toggleMute = usePlayerStore((s) => s.toggleMute);
-  const toggleShuffle = usePlayerStore((s) => s.toggleShuffle);
-  const setRepeatMode = usePlayerStore((s) => s.setRepeatMode);
   const hasLocalAnalysis = Boolean(getNativeLibrary()?.analysis);
-  const signedIn = useAuthStore((s) => Boolean(s.user));
-
   return (
-    <div className="flex w-full max-w-xl flex-col" data-testid="playback-panel">
+    <div className={TAB_BODY}>
       <SectionShell title={t('settingsPlayback.output')}>
         <div className="flex flex-col gap-6">
           <div className="px-2">
@@ -141,27 +129,27 @@ export function PlaybackPanel() {
             value={muted}
             onChange={() => toggleMute()}
           />
-          <SettingsToggle
-            label={t('settingsPlayback.channelAutoplay')}
-            description={t('settingsPlayback.channelAutoplayDescription')}
-            value={channelAutoplay}
-            onChange={(value) => setChannelAutoplay(value)}
-          />
-          {'wakeLock' in navigator ? (
-            <SettingsToggle
-              label={t('settingsPlayback.keepScreenOn')}
-              description={t('settingsPlayback.keepScreenOnDescription')}
-              value={keepScreenOn}
-              onChange={(value) => setKeepScreenOn(value)}
-            />
-          ) : null}
           {hasLocalAnalysis ? <NormalizationField /> : null}
         </div>
       </SectionShell>
-      <SectionShell
-        title={t('settingsPlayback.queue')}
-        className={SECTION_DIVIDER}
-      >
+    </div>
+  );
+}
+
+function QueueTab() {
+  const { t } = useTranslation('web');
+  const repeatOptions = [
+    { id: 'off', label: t('settingsPlayback.off') },
+    { id: 'all', label: t('settingsPlayback.repeatQueue') },
+    { id: 'one', label: t('settingsPlayback.repeatTrack') },
+  ] as const satisfies readonly { id: RepeatMode; label: string }[];
+  const shuffle = usePlayerStore((s) => s.shuffle);
+  const repeatMode = usePlayerStore((s) => s.repeatMode);
+  const toggleShuffle = usePlayerStore((s) => s.toggleShuffle);
+  const setRepeatMode = usePlayerStore((s) => s.setRepeatMode);
+  return (
+    <div className={TAB_BODY}>
+      <SectionShell title={t('settingsPlayback.queue')}>
         <div className="flex flex-col gap-6">
           <SettingsToggle
             label={t('settingsPlayback.shuffle')}
@@ -192,6 +180,48 @@ export function PlaybackPanel() {
       >
         <SkipDurationField />
       </SectionShell>
+    </div>
+  );
+}
+
+function PlayerTab() {
+  const { t } = useTranslation('web');
+  const keepScreenOn = usePlaybackPrefsStore((s) => s.keepScreenOn);
+  const setKeepScreenOn = usePlaybackPrefsStore((s) => s.setKeepScreenOn);
+  return (
+    <div className={TAB_BODY}>
+      <SectionShell title={t('settingsPlayback.fullScreenPlayer')}>
+        <div className="flex flex-col gap-6">
+          <FullPlayerTitleTransitionSetting />
+          {'wakeLock' in navigator ? (
+            <SettingsToggle
+              label={t('settingsPlayback.keepScreenOn')}
+              description={t('settingsPlayback.keepScreenOnDescription')}
+              value={keepScreenOn}
+              onChange={(value) => setKeepScreenOn(value)}
+            />
+          ) : null}
+        </div>
+      </SectionShell>
+    </div>
+  );
+}
+
+function RadioTab() {
+  const { t } = useTranslation('web');
+  const channelAutoplay = usePlaybackPrefsStore((s) => s.channelAutoplay);
+  const setChannelAutoplay = usePlaybackPrefsStore((s) => s.setChannelAutoplay);
+  const signedIn = useAuthStore((s) => Boolean(s.user));
+  return (
+    <div className={TAB_BODY}>
+      <SectionShell title={t('settingsPlayback.channels')}>
+        <SettingsToggle
+          label={t('settingsPlayback.channelAutoplay')}
+          description={t('settingsPlayback.channelAutoplayDescription')}
+          value={channelAutoplay}
+          onChange={(value) => setChannelAutoplay(value)}
+        />
+      </SectionShell>
       {signedIn ? (
         <SectionShell
           title={t('settingsPlayback.myRadioStations')}
@@ -200,6 +230,44 @@ export function PlaybackPanel() {
           <MyRadioStations />
         </SectionShell>
       ) : null}
+    </div>
+  );
+}
+
+export function PlaybackPanel() {
+  const { t } = useTranslation('web');
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  return (
+    <div className="flex w-full max-w-xl flex-col" data-testid="playback-panel">
+      <Tabs
+        variant="underline"
+        selectedIndex={selectedIndex}
+        onChange={setSelectedIndex}
+        listClassName="flex-wrap"
+        panelClassName="pt-4"
+        items={[
+          {
+            id: 'output',
+            label: t('settingsPlayback.tabOutput'),
+            content: <OutputTab />,
+          },
+          {
+            id: 'queue',
+            label: t('settingsPlayback.tabQueue'),
+            content: <QueueTab />,
+          },
+          {
+            id: 'player',
+            label: t('settingsPlayback.tabPlayer'),
+            content: <PlayerTab />,
+          },
+          {
+            id: 'radio',
+            label: t('settingsPlayback.tabRadio'),
+            content: <RadioTab />,
+          },
+        ]}
+      />
     </div>
   );
 }

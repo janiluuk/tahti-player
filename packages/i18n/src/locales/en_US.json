@@ -2130,6 +2130,12 @@
       "setupSubmit": "Set password"
     },
     "settingsPlayback": {
+      "tabOutput": "Output",
+      "tabQueue": "Queue",
+      "tabPlayer": "Player",
+      "tabRadio": "Radio",
+      "fullScreenPlayer": "Full-screen player",
+      "channels": "Channels",
       "off": "Off",
       "repeatQueue": "Repeat queue",
       "repeatTrack": "Repeat track",

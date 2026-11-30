@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { applyLocale } from '../../../lib/locale';
@@ -40,8 +41,43 @@ describe('PlaybackPanel in Finnish', () => {
     await applyLocale('fi_FI');
     render(<PlaybackPanel />);
 
-    expect(screen.getByText('Ulostulo')).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Ulostulo' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('tab', { name: 'Jono' }));
     expect(screen.getByText('Satunnaistoisto')).toBeTruthy();
     expect(screen.getByRole('radio', { name: 'Toista jono' })).toBeTruthy();
+  });
+});
+
+describe('PlaybackPanel subtabs', () => {
+  afterEach(() => {
+    cleanup();
+    usePlaybackPrefsStore.setState({ fullPlayerTitleTransition: 'fade' });
+  });
+
+  it('keeps each group of settings on its own tab', () => {
+    render(<PlaybackPanel />);
+    expect(screen.getByText('Volume')).toBeTruthy();
+    expect(screen.queryByText('Shuffle')).toBeNull();
+    fireEvent.click(screen.getByRole('tab', { name: 'Queue' }));
+    expect(screen.getByText('Shuffle')).toBeTruthy();
+    expect(screen.queryByText('Volume')).toBeNull();
+    fireEvent.click(screen.getByRole('tab', { name: 'Radio' }));
+    expect(
+      screen.getByText('Let channels start playing on their own'),
+    ).toBeTruthy();
+  });
+
+  it('changes the full-screen player title transition under Player', async () => {
+    render(<PlaybackPanel />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Player' }));
+    await userEvent.click(
+      screen.getByRole('button', { name: /Full-screen title change/ }),
+    );
+    await userEvent.click(
+      await screen.findByRole('option', { name: 'Slide sideways' }),
+    );
+    expect(usePlaybackPrefsStore.getState().fullPlayerTitleTransition).toBe(
+      'slide-side',
+    );
   });
 });

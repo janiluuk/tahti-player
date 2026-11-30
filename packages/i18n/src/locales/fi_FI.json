@@ -2130,6 +2130,12 @@
       "setupSubmit": "Aseta salasana"
     },
     "settingsPlayback": {
+      "tabOutput": "Ulostulo",
+      "tabQueue": "Jono",
+      "tabPlayer": "Soitin",
+      "tabRadio": "Radio",
+      "fullScreenPlayer": "Kokoruudun soitin",
+      "channels": "Kanavat",
       "off": "Pois",
       "repeatQueue": "Toista jono",
       "repeatTrack": "Toista kappale",

@@ -198,7 +198,7 @@ describe('current navigation in help', () => {
     const player = text('player');
     expect(player).toContain('Minimize player');
     expect(player).toContain(
-      'Settings → Appearance → Full-screen title change',
+      'Settings → Playback → Player → Full-screen title change',
     );
   });
 
