@@ -1,23 +1,27 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
-  clampCenter,
-  clampZoom,
-  coverScale,
-  cropSize,
+  applyGesture,
+  clampRect,
+  defaultCrop,
+  drawRect,
   fitOutputSize,
   fitWithin,
-  panCenter,
-  sourceRect,
+  isSoftCrop,
+  largestCrop,
+  minCropSize,
+  moveRect,
+  resizeRect,
+  zoomRect,
 } from './cropMath';
 import { encodeImageRegion, fallbackImageType } from './encodeImage';
 import { ImageCropDialog, ImageCropDialogProps } from './ImageCropDialog';
 
 const labels = {
   title: 'Crop banner',
-  zoom: 'Zoom',
+  smallArea: 'Small area',
   cancel: 'Cancel',
   confirm: 'Use image',
   reset: 'Reset',
@@ -49,6 +53,32 @@ const loadImage = (width: number, height: number) => {
   fireEvent.load(img);
 };
 
+const pointer = (
+  target: Element,
+  type: 'pointerdown' | 'pointermove' | 'pointerup',
+  x: number,
+  y: number,
+) => {
+  const event = new MouseEvent(type, {
+    bubbles: true,
+    clientX: x,
+    clientY: y,
+  });
+  Object.defineProperty(event, 'pointerId', { value: 1 });
+  Object.defineProperty(event, 'pointerType', { value: 'touch' });
+  act(() => {
+    target.dispatchEvent(event);
+  });
+};
+
+const measureFrame = () => {
+  const frame = screen.getByTestId('image-crop-frame');
+  Object.defineProperty(frame, 'clientWidth', { value: 600 });
+  frame.getBoundingClientRect = () =>
+    ({ left: 0, top: 0, width: 600, height: 400 }) as DOMRect;
+  return frame;
+};
+
 describe('ImageCropDialog', () => {
   const createObjectURL = vi.fn(() => 'blob:banner');
   const revokeObjectURL = vi.fn();
@@ -66,7 +96,7 @@ describe('ImageCropDialog', () => {
     expect(
       screen.getByText('Drag to choose the visible area.'),
     ).toBeInTheDocument();
-    expect(screen.getByRole('slider', { name: 'Zoom' })).toBeInTheDocument();
+    expect(screen.queryByRole('slider')).toBeNull();
     expect(screen.getByRole('group', { name: 'Crop banner' })).toHaveAttribute(
       'tabindex',
       '0',
@@ -132,19 +162,78 @@ describe('ImageCropDialog behaviour', () => {
     expect(screen.getByTestId('image-crop-round-mask')).toBeInTheDocument();
   });
 
-  it('zooms with the keyboard and resets to the whole image', async () => {
+  it('shows the default area, then resizes and resets from the keyboard', async () => {
     const user = userEvent.setup();
     renderDialog();
     loadImage(1200, 800);
-    const slider = screen.getByRole('slider', { name: 'Zoom' });
-    expect(slider).toHaveAttribute('aria-valuenow', '1');
+    const area = screen.getByTestId('image-crop-area');
+    expect(area.style.width).toBe('65%');
     screen.getByRole('group', { name: 'Crop banner' }).focus();
     await user.keyboard('++');
-    expect(Number(slider.getAttribute('aria-valuenow'))).toBeCloseTo(1.2);
+    const zoomed = parseFloat(area.style.width);
+    expect(zoomed).toBeLessThan(65);
     await user.keyboard('-');
-    expect(Number(slider.getAttribute('aria-valuenow'))).toBeCloseTo(1.1);
+    expect(parseFloat(area.style.width)).toBeGreaterThan(zoomed);
+    await user.keyboard('{ArrowLeft}');
+    expect(parseFloat(area.style.left)).toBeLessThan(
+      (100 - parseFloat(area.style.width)) / 2,
+    );
     await user.click(screen.getByRole('button', { name: 'Reset' }));
-    expect(slider).toHaveAttribute('aria-valuenow', '1');
+    expect(area.style.width).toBe('65%');
+    expect(parseFloat(area.style.left)).toBeCloseTo(17.5);
+  });
+
+  it('draws a new area with the pointer', () => {
+    renderDialog({ aspect: 'source' });
+    loadImage(1200, 800);
+    const frame = measureFrame();
+    const area = screen.getByTestId('image-crop-area');
+    pointer(frame, 'pointerdown', 20, 20);
+    pointer(frame, 'pointermove', 320, 220);
+    pointer(frame, 'pointerup', 0, 0);
+    expect(parseFloat(area.style.left)).toBeCloseTo(3.3333);
+    expect(area.style.width).toBe('50%');
+    expect(area.style.height).toBe('50%');
+  });
+
+  it('moves the area by dragging inside it', () => {
+    renderDialog({ aspect: 'source' });
+    loadImage(1200, 800);
+    const frame = measureFrame();
+    const area = screen.getByTestId('image-crop-area');
+    const before = parseFloat(area.style.left);
+    pointer(area, 'pointerdown', 300, 200);
+    pointer(frame, 'pointermove', 330, 200);
+    pointer(frame, 'pointerup', 0, 0);
+    expect(parseFloat(area.style.left)).toBeCloseTo(before + 5);
+  });
+
+  it('resizes from a handle and keeps the locked aspect', () => {
+    renderDialog({ aspect: 3 });
+    loadImage(1200, 800);
+    const frame = measureFrame();
+    const area = screen.getByTestId('image-crop-area');
+    const handle = frame.querySelector('[data-crop-handle="se"]') as Element;
+    pointer(handle, 'pointerdown', 500, 300);
+    pointer(frame, 'pointermove', 560, 300);
+    pointer(frame, 'pointerup', 0, 0);
+    const width = (parseFloat(area.style.width) / 100) * 1200;
+    const height = (parseFloat(area.style.height) / 100) * 800;
+    expect(width / height).toBeCloseTo(3);
+    expect(parseFloat(area.style.width)).toBeGreaterThan(65);
+  });
+
+  it('warns when the picked area is small for the slot', () => {
+    renderDialog({ aspect: 'source' });
+    loadImage(1200, 800);
+    expect(screen.queryByTestId('image-crop-warning')).toBeNull();
+    const frame = measureFrame();
+    pointer(frame, 'pointerdown', 10, 10);
+    pointer(frame, 'pointermove', 110, 110);
+    pointer(frame, 'pointerup', 0, 0);
+    expect(screen.getByTestId('image-crop-warning')).toHaveTextContent(
+      'Small area',
+    );
   });
 
   it('keeps the source proportions for a source-aspect crop', () => {
@@ -182,10 +271,10 @@ describe('ImageCropDialog behaviour', () => {
     expect((onCrop.mock.calls[0][0] as Blob).type).toBe('image/webp');
     expect(drawImage).toHaveBeenCalledWith(
       expect.anything(),
-      0,
-      200,
-      1200,
-      400,
+      210,
+      270,
+      780,
+      260,
       0,
       0,
       600,
@@ -252,111 +341,184 @@ describe('cropMath', () => {
   const landscape = { width: 1200, height: 800 };
   const portrait = { width: 600, height: 900 };
 
-  it('clamps zoom to 1..3', () => {
-    expect(clampZoom(0.5)).toBe(1);
-    expect(clampZoom(2)).toBe(2);
-    expect(clampZoom(5)).toBe(3);
-  });
-
-  it('computes the cover scale from the tighter axis', () => {
-    expect(coverScale(landscape, { width: 600, height: 200 })).toBe(0.5);
-    expect(coverScale(portrait, { width: 300, height: 300 })).toBe(0.5);
-    expect(
-      coverScale({ width: 100, height: 100 }, { width: 300, height: 100 }),
-    ).toBe(3);
-  });
-
-  it('uses the full width when the image is taller than the frame aspect', () => {
-    expect(cropSize(landscape, 3, 1)).toEqual({ width: 1200, height: 400 });
-  });
-
-  it('uses the full height when the image is wider than the frame aspect', () => {
-    expect(cropSize({ width: 3000, height: 500 }, 3, 1)).toEqual({
-      width: 1500,
-      height: 500,
-    });
-  });
-
-  it('shrinks the crop by the zoom factor and caps it at 3x', () => {
-    expect(cropSize(landscape, 3, 2)).toEqual({ width: 600, height: 200 });
-    expect(cropSize(landscape, 3, 10)).toEqual({ width: 400, height: 400 / 3 });
-  });
-
-  it('keeps the crop centre inside the image', () => {
-    const crop = { width: 600, height: 200 };
-    expect(clampCenter({ x: 0, y: 0 }, landscape, crop)).toEqual({
-      x: 300,
-      y: 100,
-    });
-    expect(clampCenter({ x: 5000, y: 5000 }, landscape, crop)).toEqual({
-      x: 900,
-      y: 700,
-    });
-    expect(clampCenter({ x: 500, y: 400 }, landscape, crop)).toEqual({
-      x: 500,
-      y: 400,
-    });
-  });
-
-  it('pins the centre on an axis the crop fully covers', () => {
-    expect(
-      clampCenter({ x: 0, y: 0 }, landscape, { width: 1200, height: 400 }),
-    ).toEqual({ x: 600, y: 200 });
-  });
-
-  it('returns the centred source rect at cover zoom', () => {
-    expect(sourceRect(landscape, 3, 1, { x: 600, y: 400 })).toEqual({
-      x: 0,
-      y: 200,
-      width: 1200,
-      height: 400,
-    });
-  });
-
-  it('returns a clamped source rect for an out-of-range pan', () => {
-    expect(sourceRect(landscape, 3, 1, { x: 0, y: 10_000 })).toEqual({
-      x: 0,
-      y: 400,
-      width: 1200,
-      height: 400,
-    });
-    expect(sourceRect(landscape, 3, 2, { x: 10_000, y: -10 })).toEqual({
-      x: 600,
-      y: 0,
+  it('finds the largest crop for an aspect', () => {
+    expect(largestCrop(landscape, 3)).toEqual({ width: 1200, height: 400 });
+    expect(largestCrop(landscape, 1)).toEqual({ width: 800, height: 800 });
+    expect(largestCrop(portrait, 16 / 9)).toEqual({
       width: 600,
+      height: 337.5,
+    });
+    expect(largestCrop(landscape, null)).toEqual(landscape);
+  });
+
+  it('keeps a minimum crop that respects the aspect', () => {
+    expect(minCropSize(landscape, null)).toEqual({ width: 32, height: 32 });
+    const min = minCropSize(landscape, 3);
+    expect(min.width / min.height).toBeCloseTo(3);
+    expect(min.height).toBeGreaterThanOrEqual(32 - 1e-9);
+  });
+
+  it('starts from a centred default area', () => {
+    expect(defaultCrop(landscape, 3)).toEqual({
+      x: 210,
+      y: 270,
+      width: 780,
+      height: 260,
+    });
+    const free = defaultCrop(landscape, null);
+    expect(free.x + free.width / 2).toBeCloseTo(600);
+    expect(free.y + free.height / 2).toBeCloseTo(400);
+  });
+
+  it('clamps a rect inside the image', () => {
+    expect(
+      clampRect({ x: -50, y: 900, width: 300, height: 200 }, landscape),
+    ).toEqual({ x: 0, y: 600, width: 300, height: 200 });
+    expect(
+      clampRect({ x: 0, y: 0, width: 5000, height: 5000 }, landscape),
+    ).toEqual({ x: 0, y: 0, width: 1200, height: 800 });
+  });
+
+  it('moves a rect and stops at the edge', () => {
+    const rect = { x: 100, y: 100, width: 300, height: 200 };
+    expect(moveRect(rect, 50, -500, landscape)).toEqual({
+      x: 150,
+      y: 0,
+      width: 300,
       height: 200,
     });
   });
 
-  it('keeps every source rect inside the image', () => {
-    for (const zoom of [1, 1.5, 2.25, 3]) {
-      for (const center of [
-        { x: -100, y: -100 },
-        { x: 600, y: 400 },
-        { x: 2000, y: 2000 },
-      ]) {
-        const r = sourceRect(portrait, 3, zoom, center);
-        expect(r.x).toBeGreaterThanOrEqual(0);
-        expect(r.y).toBeGreaterThanOrEqual(0);
-        expect(r.x + r.width).toBeLessThanOrEqual(portrait.width + 1e-9);
-        expect(r.y + r.height).toBeLessThanOrEqual(portrait.height + 1e-9);
-        expect(r.width / r.height).toBeCloseTo(3);
-      }
+  it('zooms about the centre within the limits', () => {
+    const rect = { x: 300, y: 200, width: 600, height: 400 };
+    expect(zoomRect(rect, 0.5, landscape, 1.5)).toEqual({
+      x: 450,
+      y: 300,
+      width: 300,
+      height: 200,
+    });
+    const out = zoomRect(rect, 10, landscape, 1.5);
+    expect(out.width).toBeCloseTo(1200);
+    expect(out.height).toBeCloseTo(800);
+    const tiny = zoomRect(rect, 0.0001, landscape, 1.5);
+    expect(tiny.width).toBeGreaterThanOrEqual(32 * 1.5 - 1e-9);
+  });
+
+  it('resizes a corner against the opposite corner', () => {
+    const rect = { x: 100, y: 100, width: 300, height: 200 };
+    expect(resizeRect(rect, 'se', { x: 700, y: 500 }, landscape, null)).toEqual(
+      { x: 100, y: 100, width: 600, height: 400 },
+    );
+    expect(resizeRect(rect, 'nw', { x: 0, y: 0 }, landscape, null)).toEqual({
+      x: 0,
+      y: 0,
+      width: 400,
+      height: 300,
+    });
+  });
+
+  it('does not flip or collapse a resized rect', () => {
+    const rect = { x: 100, y: 100, width: 300, height: 200 };
+    const r = resizeRect(rect, 'se', { x: 0, y: 0 }, landscape, null);
+    expect(r.x).toBe(100);
+    expect(r.width).toBe(32);
+    expect(r.height).toBe(32);
+  });
+
+  it('keeps the aspect when resizing with a lock', () => {
+    const rect = { x: 100, y: 100, width: 300, height: 100 };
+    for (const handle of [
+      'nw',
+      'ne',
+      'se',
+      'sw',
+      'e',
+      'w',
+      'n',
+      's',
+    ] as const) {
+      const r = resizeRect(rect, handle, { x: 700, y: 600 }, landscape, 3);
+      expect(r.width / r.height).toBeCloseTo(3);
+      expect(r.x).toBeGreaterThanOrEqual(-1e-9);
+      expect(r.y).toBeGreaterThanOrEqual(-1e-9);
+      expect(r.x + r.width).toBeLessThanOrEqual(1200 + 1e-9);
+      expect(r.y + r.height).toBeLessThanOrEqual(800 + 1e-9);
     }
   });
 
-  it('pans opposite to the drag, in image pixels', () => {
-    const crop = { width: 600, height: 200 };
-    expect(
-      panCenter({ x: 600, y: 400 }, 50, -20, 0.5, landscape, crop),
-    ).toEqual({ x: 500, y: 440 });
+  it('resizes an edge on one axis for a free rect', () => {
+    const rect = { x: 100, y: 100, width: 300, height: 200 };
+    expect(resizeRect(rect, 'e', { x: 600, y: 999 }, landscape, null)).toEqual({
+      x: 100,
+      y: 100,
+      width: 500,
+      height: 200,
+    });
+    expect(resizeRect(rect, 'n', { x: 0, y: 40 }, landscape, null)).toEqual({
+      x: 100,
+      y: 40,
+      width: 300,
+      height: 260,
+    });
   });
 
-  it('clamps a pan at the image edge', () => {
-    const crop = { width: 600, height: 200 };
+  it('draws a rect in any direction from the anchor', () => {
+    const anchor = { x: 600, y: 400 };
+    expect(drawRect(anchor, { x: 800, y: 500 }, landscape, null)).toEqual({
+      x: 600,
+      y: 400,
+      width: 200,
+      height: 100,
+    });
+    expect(drawRect(anchor, { x: 500, y: 300 }, landscape, null)).toEqual({
+      x: 500,
+      y: 300,
+      width: 100,
+      height: 100,
+    });
+  });
+
+  it('draws within the image and with the locked aspect', () => {
+    const r = drawRect({ x: 1000, y: 700 }, { x: 5000, y: 5000 }, landscape, 3);
+    expect(r.width / r.height).toBeCloseTo(3);
+    expect(r.x + r.width).toBeLessThanOrEqual(1200 + 1e-9);
+    expect(r.y + r.height).toBeLessThanOrEqual(800 + 1e-9);
+    const tiny = drawRect({ x: 100, y: 100 }, { x: 101, y: 101 }, landscape, 1);
+    expect(tiny.width).toBeGreaterThanOrEqual(32);
+    expect(tiny.width).toBe(tiny.height);
+  });
+
+  it('applies each gesture kind', () => {
+    const start = { x: 100, y: 100, width: 300, height: 200 };
     expect(
-      panCenter({ x: 600, y: 400 }, 10_000, 10_000, 1, landscape, crop),
-    ).toEqual({ x: 300, y: 100 });
+      applyGesture(
+        { kind: 'move', grab: { x: 200, y: 200 }, start },
+        { x: 250, y: 230 },
+        landscape,
+        null,
+      ),
+    ).toEqual({ x: 150, y: 130, width: 300, height: 200 });
+    expect(
+      applyGesture(
+        { kind: 'resize', handle: 'se', start },
+        { x: 500, y: 400 },
+        landscape,
+        null,
+      ),
+    ).toEqual({ x: 100, y: 100, width: 400, height: 300 });
+    expect(
+      applyGesture(
+        { kind: 'draw', anchor: { x: 0, y: 0 } },
+        { x: 100, y: 50 },
+        landscape,
+        null,
+      ),
+    ).toEqual({ x: 0, y: 0, width: 100, height: 50 });
+  });
+
+  it('flags a crop with a short long edge as soft', () => {
+    expect(isSoftCrop({ x: 0, y: 0, width: 300, height: 200 })).toBe(true);
+    expect(isSoftCrop({ x: 0, y: 0, width: 500, height: 100 })).toBe(false);
   });
 
   it('caps the output width and keeps the aspect', () => {

@@ -7196,3 +7196,10 @@ Desktop main-pane padding is four pixels tighter at each breakpoint, full-bleed 
 - Settings panels and closed Add-ons groups are split out of their initial chunks.
 - Settings modal JS fell from 137.1 to 15.3 KB; Add-ons from 39.7 to 10.0 KB.
 - Ambient cards share artwork colour samples and use cheaper label/hover paint.
+
+## 2026-11-30 — Image crop draws the area (0.0.502)
+
+- The crop dialog drops the zoom slider: draw a rectangle on the image, move it, resize it from eight handles. Aspect stays locked per slot; avatars keep the round mask; logos and photos are free-form.
+- Default area is 65 % of the largest fit; arrows move, Shift+arrows resize, +/- and the wheel zoom, Reset restores. Areas under 400 px show a soft-picture note.
+- Verified with 35 ui tests, 8 Storybook browser plays (draw, resize, move, warning), lint and type-check.
+

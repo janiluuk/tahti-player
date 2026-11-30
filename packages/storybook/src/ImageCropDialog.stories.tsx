@@ -57,11 +57,12 @@ const createSampleImage = (
 
 const labels = {
   title: 'Crop banner',
-  zoom: 'Zoom',
+  smallArea: 'This area is small and may look soft.',
   cancel: 'Cancel',
   confirm: 'Use image',
   reset: 'Reset',
-  description: 'Drag to move the image, use the slider or + and - to zoom.',
+  description:
+    'Drag on the image to draw the area, drag its handles to resize it.',
 };
 
 type StoryArgs = {
@@ -176,7 +177,7 @@ export const Banner: Story = {
     await waitFor(() =>
       expect(
         canvasElement.querySelector('[data-testid="size"]'),
-      ).toHaveTextContent('1200x400'),
+      ).toHaveTextContent('780x260'),
     );
   },
 };
@@ -223,14 +224,15 @@ export const RoundAvatar: Story = {
     const confirm = dialog.getByRole('button', { name: 'Use image' });
     await waitFor(() => expect(confirm).toBeEnabled(), { timeout: 5_000 });
     await expect(dialog.getByTestId('image-crop-round-mask')).toBeVisible();
-    const slider = dialog.getByRole('slider', { name: 'Zoom' });
+    const area = dialog.getByTestId('image-crop-area');
+    const initial = area.style.width;
     dialog.getByRole('group', { name: 'Crop banner' }).focus();
     await userEvent.keyboard('+++');
     await waitFor(() =>
-      expect(Number(slider.getAttribute('aria-valuenow'))).toBeCloseTo(1.3),
+      expect(parseFloat(area.style.width)).toBeLessThan(parseFloat(initial)),
     );
     await userEvent.click(dialog.getByRole('button', { name: 'Reset' }));
-    await expect(slider).toHaveAttribute('aria-valuenow', '1');
+    await waitFor(() => expect(area.style.width).toBe(initial));
     await userEvent.click(confirm);
     await waitFor(() => expect(args.onCrop).toHaveBeenCalledTimes(1));
     await waitFor(() =>
@@ -241,7 +243,7 @@ export const RoundAvatar: Story = {
   },
 };
 
-/** Logos keep their own proportions: only zoom trims the edges. */
+/** Logos keep their own proportions: the area is a free-form rectangle. */
 export const SourceAspect: Story = {
   args: {
     aspect: 'source',
@@ -261,7 +263,103 @@ export const SourceAspect: Story = {
     await waitFor(() =>
       expect(
         canvasElement.querySelector('[data-testid="size"]'),
-      ).toHaveTextContent('1200x300'),
+      ).toHaveTextContent('1040x260'),
     );
+  },
+};
+
+const frameCoords = (frame: HTMLElement, fx: number, fy: number) => {
+  const box = frame.getBoundingClientRect();
+  return {
+    clientX: box.left + frame.clientLeft + fx * frame.clientWidth,
+    clientY: box.top + frame.clientTop + fy * frame.clientHeight,
+  };
+};
+
+const outputSize = (canvasElement: HTMLElement) => {
+  const text =
+    canvasElement.querySelector('[data-testid="size"]')?.textContent ?? '';
+  const [width, height] = text.split('x').map(Number);
+  return { width, height };
+};
+
+/** Dragging on an empty part of the image draws a new free-form rectangle. */
+export const DrawArea: Story = {
+  args: { aspect: 'source', maxOutputSize: 1800 },
+  play: async ({ canvasElement, args }) => {
+    const dialog = await findDialog(canvasElement, 'Crop banner');
+    const confirm = dialog.getByRole('button', { name: 'Use image' });
+    await waitFor(() => expect(confirm).toBeEnabled(), { timeout: 5_000 });
+    const frame = dialog.getByTestId('image-crop-frame');
+    const area = dialog.getByTestId('image-crop-area');
+    await userEvent.pointer([
+      {
+        keys: '[MouseLeft>]',
+        target: frame,
+        coords: frameCoords(frame, 0.02, 0.02),
+      },
+      { coords: frameCoords(frame, 0.52, 0.52) },
+      { keys: '[/MouseLeft]' },
+    ]);
+    await waitFor(() =>
+      expect(parseFloat(area.style.width)).toBeCloseTo(50, 0),
+    );
+    await userEvent.click(confirm);
+    await waitFor(() => expect(args.onCrop).toHaveBeenCalledTimes(1));
+    await waitFor(() =>
+      expect(outputSize(canvasElement).width).toBeGreaterThan(0),
+    );
+    const { width, height } = outputSize(canvasElement);
+    await expect(Math.abs(width - 600)).toBeLessThanOrEqual(2);
+    await expect(Math.abs(height - 400)).toBeLessThanOrEqual(2);
+  },
+};
+
+/** Handles resize the area; the slot's 3:1 aspect stays locked. */
+export const ResizeHandle: Story = {
+  play: async ({ canvasElement, args }) => {
+    const dialog = await findDialog(canvasElement, 'Crop banner');
+    const confirm = dialog.getByRole('button', { name: 'Use image' });
+    await waitFor(() => expect(confirm).toBeEnabled(), { timeout: 5_000 });
+    const frame = dialog.getByTestId('image-crop-frame');
+    const area = dialog.getByTestId('image-crop-area');
+    const handle = frame.querySelector(
+      '[data-crop-handle="se"]',
+    ) as HTMLElement;
+    await userEvent.pointer([
+      { keys: '[MouseLeft>]', target: handle },
+      { coords: frameCoords(frame, 0.6, 0.6) },
+      { keys: '[/MouseLeft]' },
+    ]);
+    await waitFor(() => expect(parseFloat(area.style.width)).toBeLessThan(65));
+    await userEvent.click(confirm);
+    await waitFor(() => expect(args.onCrop).toHaveBeenCalledTimes(1));
+    await waitFor(() =>
+      expect(outputSize(canvasElement).width).toBeGreaterThan(0),
+    );
+    const { width, height } = outputSize(canvasElement);
+    await expect(Math.abs(width / height - 3)).toBeLessThan(0.05);
+  },
+};
+
+/** A tiny area shows a warning that the picture will look soft. */
+export const SmallAreaWarning: Story = {
+  args: { aspect: 'source' },
+  play: async ({ canvasElement }) => {
+    const dialog = await findDialog(canvasElement, 'Crop banner');
+    const confirm = dialog.getByRole('button', { name: 'Use image' });
+    await waitFor(() => expect(confirm).toBeEnabled(), { timeout: 5_000 });
+    await expect(dialog.queryByTestId('image-crop-warning')).toBeNull();
+    const frame = dialog.getByTestId('image-crop-frame');
+    await userEvent.pointer([
+      {
+        keys: '[MouseLeft>]',
+        target: frame,
+        coords: frameCoords(frame, 0.02, 0.02),
+      },
+      { coords: frameCoords(frame, 0.12, 0.12) },
+      { keys: '[/MouseLeft]' },
+    ]);
+    await expect(await dialog.findByTestId('image-crop-warning')).toBeVisible();
   },
 };

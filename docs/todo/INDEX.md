@@ -62,7 +62,6 @@ Split out of [next-50.md](next-50.md). One file per slice. The parent file stays
 | partial | [navigation-performance.md](navigation-performance.md) | Snapshots/GET cache/shell cuts done; remount assert in `useSnapshotFetch.test`; left: real-browser check vs live API |
 | partial | [server-image-renditions.md](server-image-renditions.md) | Upload check + WebP copies (256/640/1280) + nightly backfill in tahti-org `feat/image-renditions`, web loads sized copies; left: tahti-org PR/deploy, presigned covers, backdrops, keep originals for re-crop |
 | partial | [backdrop-video-renditions.md](backdrop-video-renditions.md) | Background video copies (720/1080 H.264 + poster, tahti-org worker) and 5 WebGL video effects with optional audio reaction; left: PRs, deploy, device check |
-| open    | [image-crop-draw-area.md](image-crop-draw-area.md) | Crop dialog: draw/resize the crop shape on the image instead of a zoom slider, pan inside it, smaller default area, more zoom |
 | open    | [storybook-play-runner-disconnect.md](storybook-play-runner-disconnect.md) | Many-file Chromium drop; shared local/CI runner uses fresh Chromium per ~50 files + drop-only retry; no single-file culprit yet |
 | open    | [e2e-coverage-gap.md](e2e-coverage-gap.md) | Every mock spec in the CI glob (2026-11-23); left: collection player placement, 2 product findings |
 | open    | [navigation-flow-audit.md](navigation-flow-audit.md) | Back-link convention + checks; left: cross-section trail on phones (design call) |

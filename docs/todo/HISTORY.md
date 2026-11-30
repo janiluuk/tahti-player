@@ -1,3 +1,14 @@
+## 2026-11-30 — Image crop: draw the area (0.0.502)
+
+The crop dialog no longer has a zoom slider. Drag on the image to draw the
+area, drag inside to move it, use the eight handles to resize it; the slot
+aspect stays locked and `source` is free-form, with the round avatar mask kept.
+Starts at 65 % of the image; arrows move, Shift+arrows resize, +/- and the
+wheel zoom the area, Reset restores it. A picked edge under 400 px shows a
+"may look soft" note. Output still never upscales past the slot cap. Folded
+`image-crop-draw-area.md`; re-crop on stored originals stays in
+`server-image-renditions.md`.
+
 ## 2026-11-24 — Studio Channel tab and Profile sub-tabs (0.0.482)
 
 Channel is its own Studio tab (Design · Radio · Visibility · Address) and
