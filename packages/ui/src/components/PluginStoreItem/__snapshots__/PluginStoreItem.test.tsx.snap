@@ -21,12 +21,12 @@ exports[`PluginStoreItem > (Snapshot) renders compact 1`] = `
         </span>
       </h3>
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-accent-foreground"
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border"
       >
         Streaming
       </span>
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-accent-foreground"
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border"
       >
         Metadata
       </span>
@@ -108,12 +108,12 @@ exports[`PluginStoreItem > (Snapshot) renders default state 1`] = `
         </span>
       </h3>
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-accent-foreground"
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border"
       >
         Streaming
       </span>
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-accent-foreground"
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border"
       >
         Metadata
       </span>
@@ -201,12 +201,12 @@ exports[`PluginStoreItem > (Snapshot) renders installed state 1`] = `
         </span>
       </h3>
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-accent-foreground"
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border"
       >
         Streaming
       </span>
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-accent-foreground"
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border"
       >
         Metadata
       </span>
@@ -290,12 +290,12 @@ exports[`PluginStoreItem > (Snapshot) renders installing state 1`] = `
         </span>
       </h3>
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-accent-foreground"
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border"
       >
         Streaming
       </span>
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-accent-foreground"
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border"
       >
         Metadata
       </span>
@@ -391,12 +391,12 @@ exports[`PluginStoreItem > (Snapshot) renders with custom labels 1`] = `
         </span>
       </h3>
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-accent-foreground"
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border"
       >
         Streaming
       </span>
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-accent-foreground"
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border"
       >
         Metadata
       </span>
@@ -484,12 +484,12 @@ exports[`PluginStoreItem > (Snapshot) renders with long description 1`] = `
         </span>
       </h3>
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-accent-foreground"
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border"
       >
         Streaming
       </span>
       <span
-        class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-accent-foreground"
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border"
       >
         Metadata
       </span>

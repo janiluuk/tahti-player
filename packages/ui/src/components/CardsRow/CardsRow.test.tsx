@@ -82,7 +82,7 @@ describe('CardsRow', () => {
   it('applies the section badge color class', () => {
     Wrapper.mount({ badge: 'Live', badgeColor: 'green' });
 
-    expect(Wrapper.badge).toHaveClass('bg-accent-green');
+    expect(Wrapper.badge).toHaveClass('bg-accent-green/20');
   });
 
   it('puts section actions in the toolbar', () => {

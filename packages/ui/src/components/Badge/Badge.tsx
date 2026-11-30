@@ -76,37 +76,44 @@ export const badgeVariants = cva(
       {
         variant: 'pill',
         color: 'green',
-        className: 'bg-accent-green text-accent-foreground',
+        className:
+          'bg-accent-green/20 text-accent-green-strong border-accent-green/60 border',
       },
       {
         variant: 'pill',
         color: 'cyan',
-        className: 'bg-accent-cyan text-accent-foreground',
+        className:
+          'bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border',
       },
       {
         variant: 'pill',
         color: 'orange',
-        className: 'bg-accent-orange text-accent-foreground',
+        className:
+          'bg-accent-orange/20 text-accent-orange-strong border-accent-orange/60 border',
       },
       {
         variant: 'pill',
         color: 'red',
-        className: 'bg-accent-red text-accent-foreground',
+        className:
+          'bg-accent-red/20 text-accent-red-strong border-accent-red/60 border',
       },
       {
         variant: 'pill',
         color: 'yellow',
-        className: 'bg-accent-yellow text-accent-foreground',
+        className:
+          'bg-accent-yellow/20 text-accent-yellow-strong border-accent-yellow/60 border',
       },
       {
         variant: 'pill',
         color: 'purple',
-        className: 'bg-accent-purple text-accent-foreground',
+        className:
+          'bg-accent-purple/20 text-accent-purple-strong border-accent-purple/60 border',
       },
       {
         variant: 'pill',
         color: 'blue',
-        className: 'bg-accent-blue text-accent-foreground',
+        className:
+          'bg-accent-blue/20 text-accent-blue-strong border-accent-blue/60 border',
       },
     ],
     defaultVariants: {

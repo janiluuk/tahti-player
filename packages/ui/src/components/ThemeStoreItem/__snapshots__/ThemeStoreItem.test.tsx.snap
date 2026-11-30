@@ -53,12 +53,12 @@ exports[`ThemeStoreItem > (Snapshot) renders installed state 1`] = `
               by nukeop
             </p>
             <span
-              class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-accent-foreground"
+              class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border"
             >
               retro
             </span>
             <span
-              class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-accent-foreground"
+              class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border"
             >
               warm
             </span>
@@ -200,12 +200,12 @@ exports[`ThemeStoreItem > (Snapshot) renders with all props 1`] = `
               by nukeop
             </p>
             <span
-              class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-accent-foreground"
+              class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border"
             >
               retro
             </span>
             <span
-              class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan text-accent-foreground"
+              class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border"
             >
               warm
             </span>
