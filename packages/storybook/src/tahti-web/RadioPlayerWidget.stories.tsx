@@ -296,7 +296,7 @@ export const ExpandedControls: Story = {
     const cover = canvas.getByTestId('radio-station-logo');
     await userEvent.hover(cover);
     const play = within(cover).getByRole('button', { name: 'Play Radio' });
-    await expect(play).toBeVisible();
+    await waitFor(() => expect(play).toBeVisible());
     const controls = canvas.getByTestId('radio-hero-controls');
     await expect(
       within(controls).queryByRole('button', { name: 'Play Radio' }),
@@ -361,9 +361,8 @@ export const PhoneCompact: Story = {
     await expect(widget.scrollWidth).toBeLessThanOrEqual(widget.clientWidth);
     const cover = canvas.getByTestId('radio-station-logo');
     await userEvent.hover(cover);
-    await expect(
-      within(cover).getByRole('button', { name: 'Play Radio' }),
-    ).toBeVisible();
+    const play = within(cover).getByRole('button', { name: 'Play Radio' });
+    await waitFor(() => expect(play).toBeVisible());
     const overlay = canvas.getByTestId('radio-now-playing-overlay');
     await expect(overlay.getBoundingClientRect().left).toBeGreaterThanOrEqual(
       cover.getBoundingClientRect().right,
