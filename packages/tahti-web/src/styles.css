@@ -151,10 +151,6 @@ body,
     animation: tahti-full-player-title-slide-up 480ms ease-out both;
   }
 
-  .tahti-radio-layout-change {
-    animation: tahti-full-player-title-fade 400ms ease-out both;
-  }
-
   .tahti-radio-cover-change {
     animation: tahti-full-player-title-fade 600ms ease-out both;
   }

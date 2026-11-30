@@ -127,7 +127,7 @@ export const BookASlot: Story = {
 };
 
 export const UpNextRotation: Story = {
-  name: 'Up next: rotation tracks, now-playing overlay',
+  name: 'Up next: coming rotation tracks, now-playing overlay',
   decorators: [withMockAuth(MOCK_USERS.listener)],
   parameters: {
     mockData: mockData({
@@ -139,23 +139,21 @@ export const UpNextRotation: Story = {
     await expandPlayer(canvas);
     const rotation = await canvas.findByTestId('radio-up-next-rotation');
     await waitFor(() => expect(rotation).toBeVisible());
-    await expect(
-      within(rotation).getAllByText('Aurora Drift')[0],
-    ).toBeVisible();
+    await expect(within(rotation).queryByText('Aurora Drift')).toBeNull();
     await expect(canvas.getByText('Replay')).toBeVisible();
     await expect(canvas.queryByText('ON AIR')).toBeNull();
-    const current = within(rotation).getAllByTestId('track-row')[0]!;
-    await expect(current).toHaveAttribute('aria-current', 'true');
-    const artwork = within(current)
+    const first = within(rotation).getAllByTestId('track-row')[0]!;
+    await expect(first).not.toHaveAttribute('aria-current', 'true');
+    const artwork = within(first)
       .getByTestId('media-artwork')
       .getBoundingClientRect();
-    const row = current.getBoundingClientRect();
+    const row = first.getBoundingClientRect();
     const widget = canvas
       .getByTestId('radio-player-widget')
       .getBoundingClientRect();
     await expect(Math.abs(artwork.left - widget.left)).toBeLessThanOrEqual(4);
     await expect(Math.abs(artwork.height - row.height)).toBeLessThanOrEqual(4);
-    await expect(within(rotation).getAllByTestId('track-row')).toHaveLength(4);
+    await expect(within(rotation).getAllByTestId('track-row')).toHaveLength(2);
     const overlay = canvas.getByTestId('radio-now-playing-overlay');
     await expect(within(overlay).getByText('Now playing')).toBeVisible();
     await expect(

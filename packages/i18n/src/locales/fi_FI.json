@@ -2230,7 +2230,7 @@
     "radio": {
       "expandPlayer": "Laajenna soitin",
       "minimizePlayer": "Pienennä soitin",
-      "tabUpNext": "Seuraavaksi",
+      "tabUpNext": "Tulossa",
       "tabShows": "Ohjelmat",
       "tabJustPlayed": "Juuri soitettu",
       "tabFeatured": "Esillä",
@@ -2272,7 +2272,9 @@
       "fullSchedule": "Koko aikataulu",
       "openLiveChannel": "Avaa {{name}}",
       "about": "Tietoa: {{name}}",
-      "editPlaylist": "Muokkaa soittolistaa"
+      "editPlaylist": "Muokkaa soittolistaa",
+      "nextLine": "Seuraavaksi:",
+      "backToRadio": "Takaisin radioon"
     },
     "messagesPopover": {
       "title": "Viestit",

@@ -5,6 +5,7 @@ import {
   HistoryIcon,
   ListOrderedIcon,
   MicIcon,
+  RadioIcon,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
@@ -301,6 +302,9 @@ export function RadioView() {
 
   const radioPlayableId = `radio:${TAHTI_RADIO_SLUG}`;
   const isRadioCurrent = currentId === radioPlayableId;
+  // Something else took over the player, typically a track picked from the
+  // Just played list; the player then offers a way back to the live rotation.
+  const offRotation = Boolean(currentId) && !isRadioCurrent;
   const isRadioPlaying =
     isRadioCurrent &&
     (playerStatus === 'playing' || playerStatus === 'loading');
@@ -318,28 +322,30 @@ export function RadioView() {
   };
 
   const queueIds = new Set(queue.map((item) => item.id));
+  // The API already leaves the current track out, but the player advances to
+  // the next track locally before the rotation reloads; drop that head entry
+  // so the list never repeats what is playing.
+  const rotationHead = rotation[0];
+  const upNextRotation =
+    nowPlaying &&
+    rotationHead &&
+    rotationHead.title === nowPlaying.title &&
+    rotationHead.artistName === nowPlaying.artistName
+      ? rotation.slice(1)
+      : rotation;
   const playerTabs: TabsItem[] = [
     {
       id: 'up-next',
       label: t('radio.tabUpNext'),
       icon: <ListOrderedIcon size={14} />,
-      count: !memberLive && rotation.length > 0 ? rotation.length : undefined,
+      count:
+        !memberLive && upNextRotation.length > 0
+          ? upNextRotation.length
+          : undefined,
       content: (
         <RadioUpNextPanel
-          current={
-            online && nowPlaying && !memberLive
-              ? {
-                  id: 'radio-current',
-                  ...nowPlaying,
-                  current: true,
-                  playing: isRadioPlaying,
-                  annotation: t('radio.nowPlaying'),
-                  onPlay: playStation,
-                }
-              : null
-          }
           onRotation={!memberLive}
-          rotation={rotation}
+          rotation={upNextRotation}
           rotationError={sectionErrors.rotation}
           onRetryRotation={reloadRotation}
         />
@@ -536,12 +542,25 @@ export function RadioView() {
               />
             }
             playControl={
-              <RadioPlayButton
-                playing={isRadioPlaying}
-                playLabel={t('radio.playRadio')}
-                pauseLabel={t('radio.pauseRadio')}
-                onToggle={playStation}
-              />
+              <>
+                <RadioPlayButton
+                  playing={isRadioPlaying}
+                  playLabel={t('radio.playRadio')}
+                  pauseLabel={t('radio.pauseRadio')}
+                  onToggle={playStation}
+                />
+                {offRotation ? (
+                  <Button
+                    size="sm"
+                    onClick={playStation}
+                    className="gap-1.5 shadow-md"
+                    data-testid="radio-back-to-rotation"
+                  >
+                    <RadioIcon size={15} aria-hidden />
+                    {t('radio.backToRadio')}
+                  </Button>
+                ) : null}
+              </>
             }
             actions={
               <RadioStationActions

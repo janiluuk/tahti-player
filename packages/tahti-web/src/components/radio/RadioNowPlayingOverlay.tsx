@@ -9,7 +9,7 @@ export type RadioOverlayItem = {
 
 /** What is on Tahti Radio right now, as white type on a soft translucent
  * panel so it stays readable over any visualizer frame. The title and artist
- * animate in whenever the track changes. Adds a "Next" line when the next
+ * animate in whenever the track changes. Adds a "Next:" line when the next
  * track or show is known. */
 export function RadioNowPlayingOverlay({
   label,
@@ -25,7 +25,7 @@ export function RadioNowPlayingOverlay({
   const { t } = useTranslation('web');
   return (
     <div
-      className="flex w-fit max-w-xl min-w-0 flex-col gap-1.5 rounded-lg bg-black/30 px-3 py-2 text-white backdrop-blur-sm [text-shadow:0_1px_3px_rgb(0_0_0/0.7)]"
+      className="flex w-fit max-w-[min(36rem,100%)] min-w-0 flex-col gap-1.5 rounded-lg bg-black/30 px-3 py-2 text-white backdrop-blur-sm [text-shadow:0_1px_3px_rgb(0_0_0/0.7)]"
       data-testid="radio-now-playing-overlay"
     >
       <div className="flex min-w-0 items-center gap-3">
@@ -69,8 +69,10 @@ export function RadioNowPlayingOverlay({
           className="tahti-radio-now-playing-change truncate text-xs text-white/80"
           data-testid="radio-now-playing-next"
         >
-          <span className="font-semibold text-white">Next:</span> {next.title} -{' '}
-          {next.subtitle}
+          <span className="font-semibold text-white">
+            {t('radio.nextLine')}
+          </span>{' '}
+          {next.title} - {next.subtitle}
         </p>
       ) : null}
     </div>

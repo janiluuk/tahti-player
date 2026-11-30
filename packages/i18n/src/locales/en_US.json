@@ -2272,7 +2272,9 @@
       "fullSchedule": "Full schedule",
       "openLiveChannel": "Open {{name}}",
       "about": "About {{name}}",
-      "editPlaylist": "Edit playlist"
+      "editPlaylist": "Edit playlist",
+      "nextLine": "Next:",
+      "backToRadio": "Back to radio"
     },
     "messagesPopover": {
       "title": "Messages",

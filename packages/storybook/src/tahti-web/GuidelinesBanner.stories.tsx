@@ -119,10 +119,14 @@ export const ArrivesAfterFirstPaint: Story = {
         return element!;
       });
       const toast = within(toastElement);
-      await expect(toast.getByText(NOTICE.title)).toBeVisible();
-      await expect(
-        toast.getByRole('button', { name: 'Acknowledge' }),
-      ).toBeVisible();
+      // Sonner mounts a toast at opacity 0 and fades it in, so visibility is
+      // only true once that entry animation has run.
+      await waitFor(() => expect(toast.getByText(NOTICE.title)).toBeVisible());
+      await waitFor(() =>
+        expect(
+          toast.getByRole('button', { name: 'Acknowledge' }),
+        ).toBeVisible(),
+      );
       await expect(
         toast.getByRole('link', { name: 'Read guidelines' }),
       ).toHaveAttribute('href', NOTICE.url);
