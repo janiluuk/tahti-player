@@ -203,7 +203,7 @@ describe('FullScreenPlayer visualizer menu', () => {
 
     const menu = await screen.findByTestId('visualizer-mode-menu');
     expect(within(menu).getAllByTestId('visualizer-mode-preview')).toHaveLength(
-      8,
+      12,
     );
     const items = within(menu).getAllByRole('menuitemradio');
     expect(items.map((item) => item.textContent)).toEqual([
@@ -213,6 +213,10 @@ describe('FullScreenPlayer visualizer menu', () => {
       'Spectrum',
       'Radial',
       'Quantum Lattice',
+      'Mirror',
+      'Rings',
+      'Dot Matrix',
+      'Sunburst',
       'Orb',
       'Cymatics',
       'Landscape Chrome',

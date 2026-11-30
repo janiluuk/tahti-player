@@ -338,7 +338,8 @@ test('Sources leaves broadcast captures to the recordings flow', async ({
 test('hearthis import walks choose, review and finish', async ({ page }) => {
   await signIn(page);
   await page.goto('/studio/upload');
-  await page.getByRole('button', { name: /^hearthis\.at/ }).click();
+  await page.getByTestId('import-open').click();
+  await page.getByTestId('import-source-hearthis').click();
   const wizard = page.getByRole('dialog');
   await expect(
     wizard.getByRole('heading', { name: 'Choose tracks or playlists' }),
