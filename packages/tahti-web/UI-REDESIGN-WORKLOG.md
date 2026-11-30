@@ -7209,3 +7209,9 @@ Desktop main-pane padding is four pixels tighter at each breakpoint, full-bleed 
 - `ImageCropDialog` takes `onRemove`, `onReplace`, `busy` and `initialCoverage`; resize handles now sit inside the crop frame so they stay reachable at the image edge.
 - Verified with 39 ui tests, 21 branding tests, 14 Storybook browser plays, lint and type-check.
 
+## 2026-11-30 — Gruvbox contrast, reminder bell, bolder waveforms (0.0.504)
+
+- Dark Gruvbox primary lightened and desaturated, on-primary text darkened: 9.2:1 on filled buttons, 7.0:1 against the background (`gruvboxContrast.test.ts`).
+- Listening party reminder is a bell icon button (idle `text`, active `secondary`, `aria-pressed`) with a tooltip; en/fi strings and help text updated.
+- ui `Waveform`: bold bars, baseline reflection, `tintRgb` cover colours (`waveformDraw.ts`); `AmbientTrackRow` and `TrackHero` use them. Seekbar and discover player are still to do.
+- Verified with 35 ui waveform tests, 54 tahti-web tests, 35 Storybook plays (including a reflection pixel check), lint and type-check.

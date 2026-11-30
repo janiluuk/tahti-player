@@ -34,7 +34,9 @@ describe('ListeningPartyReminderButton', () => {
       .mockResolvedValueOnce({ ok: true, data: { reminded: false, count: 4 } });
     render(<ListeningPartyReminderButton partyId="p1" state="SCHEDULED" />);
 
-    const button = await screen.findByRole('button', { name: 'Remind me' });
+    const button = await screen.findByRole('button', {
+      name: 'Remind me when it starts',
+    });
     expect(button.getAttribute('aria-pressed')).toBe('false');
     expect(screen.getByText('4 people want a reminder')).toBeTruthy();
 
@@ -42,7 +44,9 @@ describe('ListeningPartyReminderButton', () => {
       fireEvent.click(button);
     });
     expect(setPartyReminder).toHaveBeenCalledWith('p1', true);
-    const on = screen.getByRole('button', { name: 'Reminder set' });
+    const on = screen.getByRole('button', {
+      name: 'Reminder set. Click to remove it',
+    });
     expect(on.getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByText('5 people want a reminder')).toBeTruthy();
 

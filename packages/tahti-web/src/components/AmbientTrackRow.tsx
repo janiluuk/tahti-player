@@ -438,6 +438,7 @@ function AmbientTrackRowView({
                     ? `${formatDuration(progress * durationSec)} of ${formatDuration(durationSec)}`
                     : undefined
                 }
+                tintRgb={rgb}
                 height={
                   density === 'comfortable'
                     ? 96

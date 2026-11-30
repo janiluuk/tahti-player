@@ -110,6 +110,74 @@ describe('Waveform', () => {
     expect(instances[0]!.setOptions).toHaveBeenCalledWith({ height: 80 });
   });
 
+  it('draws bold bars with a reflection through renderFunction', async () => {
+    render(<Waveform peaks={[10, 200, 40]} durationSec={12} />);
+    await vi.waitFor(() => expect(instances).toHaveLength(1));
+    expect(instances[0]!.options.renderFunction).toBeTypeOf('function');
+  });
+
+  it('falls back to wavesurfer bars when bold and reflection are off', async () => {
+    render(
+      <Waveform
+        peaks={[10, 200, 40]}
+        durationSec={12}
+        bold={false}
+        reflection={false}
+      />,
+    );
+    await vi.waitFor(() => expect(instances).toHaveLength(1));
+    expect(instances[0]!.options.renderFunction).toBeUndefined();
+  });
+
+  it('colours played and unplayed bars from the cover tint', async () => {
+    render(
+      <Waveform
+        peaks={[10, 200, 40]}
+        durationSec={12}
+        tintRgb={[200, 60, 40]}
+      />,
+    );
+    await vi.waitFor(() => expect(instances).toHaveLength(1));
+    expect(instances[0]!.options.progressColor).toMatch(/^hsl\(/);
+    expect(instances[0]!.options.waveColor).toMatch(/^hsl\(/);
+    expect(instances[0]!.options.progressColor).not.toBe(
+      instances[0]!.options.waveColor,
+    );
+  });
+
+  it('lets explicit colours win over the cover tint', async () => {
+    render(
+      <Waveform
+        peaks={[10, 200, 40]}
+        durationSec={12}
+        tintRgb={[200, 60, 40]}
+        waveColor="#111111"
+        progressColor="#eeeeee"
+      />,
+    );
+    await vi.waitFor(() => expect(instances).toHaveLength(1));
+    expect(instances[0]!.options.waveColor).toBe('#111111');
+    expect(instances[0]!.options.progressColor).toBe('#eeeeee');
+  });
+
+  it('recolours without re-creating when the cover changes', async () => {
+    const { rerender } = render(
+      <Waveform peaks={[1, 2, 3]} durationSec={10} tintRgb={[200, 60, 40]} />,
+    );
+    await vi.waitFor(() => expect(instances).toHaveLength(1));
+    rerender(
+      <Waveform peaks={[1, 2, 3]} durationSec={10} tintRgb={[40, 90, 200]} />,
+    );
+    expect(instances).toHaveLength(1);
+    await vi.waitFor(() =>
+      expect(instances[0]!.setOptions).toHaveBeenCalledWith(
+        expect.objectContaining({
+          progressColor: expect.stringMatching(/^hsl\(2\d\d /),
+        }),
+      ),
+    );
+  });
+
   it('seeks from the keyboard as a slider', async () => {
     const onSeek = vi.fn();
     render(

@@ -50,9 +50,8 @@ Split out of [next-50.md](next-50.md). One file per slice. The parent file stays
 | open    | [pattern-detection-grants-ui.md](pattern-detection-grants-ui.md) | Board grant preview anomaly chips + PATTERN_FRAUD_ALERT activity; left: pitch copy after org merge |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
-| open    | [listening-party-gruvbox-contrast.md](listening-party-gruvbox-contrast.md) | Dark Gruvbox: black on bright orange buttons unreadable (fix in the theme token); listening party "Remind me" becomes a bell icon button (inactive/active) with a tooltip |
 | open    | [events-import-daily.md](events-import-daily.md) | tahti-org: Helsinki Linked Events importer becomes a daily worker job that also updates and removes changed or cancelled events, matches on the source id, pages fully and ranks a better selection |
-| open    | [waveform-bold-reflection-cover-color.md](waveform-bold-reflection-cover-color.md) | Playback waveforms: bolder yet accurate bars, mirrored faded reflection below, played/unplayed colours taken from the cover art |
+| partial | [waveform-bold-reflection-cover-color.md](waveform-bold-reflection-cover-color.md) | Waveforms: `Waveform` is bold with reflection and cover colours; still to do: `WaveformSeekbar` / `DiscoverWaveformPlayer`, near-white/near-black cover stories, snapshot refresh |
 | partial | [hearthis-to-tahti-release-cli.md](hearthis-to-tahti-release-cli.md) | `tahti hearthis release` shipped (slices 1-8); confirm product defaults + one live run |
 | partial | [hearthis-collections-cli.md](hearthis-collections-cli.md) | `tahti hearthis collection`, `collections create` and the shared upload ledger shipped; left: one live run |
 | partial | [listings-news-polish.md](listings-news-polish.md) | UI implemented; live opening-post update awaits admin authentication |

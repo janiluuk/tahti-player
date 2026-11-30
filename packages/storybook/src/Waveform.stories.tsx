@@ -65,6 +65,98 @@ export const Dynamics: Story = {
   },
 };
 
+function findCanvases(root: Element): HTMLCanvasElement[] {
+  const found: HTMLCanvasElement[] = [];
+  const visit = (node: Element | ShadowRoot) => {
+    node.querySelectorAll('*').forEach((el) => {
+      if (el instanceof HTMLCanvasElement) {
+        found.push(el);
+      }
+      if (el.shadowRoot) {
+        visit(el.shadowRoot);
+      }
+    });
+  };
+  visit(root);
+  return found;
+}
+
+function alphaAt(canvas: HTMLCanvasElement, fractionY: number): number {
+  const ctx = canvas.getContext('2d')!;
+  const y = Math.min(canvas.height - 1, Math.floor(canvas.height * fractionY));
+  const row = ctx.getImageData(0, y, canvas.width, 1).data;
+  let best = 0;
+  for (let i = 3; i < row.length; i += 4) {
+    best = Math.max(best, row[i]!);
+  }
+  return best;
+}
+
+/** Bold bars stand on a baseline; a mirrored copy below fades out. */
+export const BoldWithReflection: Story = {
+  args: {
+    peaks: DYNAMICS_PEAKS.map((p) => Math.max(p, 90)),
+    durationSec: 200,
+    progress: 0.4,
+    height: 120,
+  },
+  play: async ({ canvasElement }) => {
+    const wave = within(canvasElement).getByRole('img', { name: 'Waveform' });
+    await waitFor(() => expect(wave).toHaveAttribute('data-state', 'ready'));
+    await waitFor(() => expect(findCanvases(wave).length).toBeGreaterThan(0));
+    const canvas = findCanvases(wave)[0]!;
+    const nearBaseline = alphaAt(canvas, 0.74);
+    const nearBottom = alphaAt(canvas, 0.99);
+    await expect(nearBaseline).toBeGreaterThan(0);
+    await expect(nearBottom).toBeLessThan(nearBaseline);
+  },
+};
+
+/** Played bars take the cover's hue; unplayed bars its opposite, muted. */
+export const CoverTint: Story = {
+  args: {
+    peaks: SAMPLE_PEAKS,
+    durationSec: 180,
+    progress: 0.45,
+    height: 112,
+    tintRgb: [214, 92, 48],
+  },
+};
+
+export const CoverTintCool: Story = {
+  args: {
+    ...CoverTint.args,
+    tintRgb: [48, 110, 214],
+  },
+};
+
+export const CoverTintOnDarkHero: Story = {
+  args: {
+    ...CoverTint.args,
+    tintRgb: [48, 160, 120],
+    tintScheme: 'dark',
+  },
+  decorators: [
+    (Story) => (
+      <div className="rounded-lg bg-neutral-900 p-4">
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+/** The previous flat bars, for dense surfaces that opt out. */
+export const ClassicBars: Story = {
+  args: {
+    peaks: SAMPLE_PEAKS,
+    durationSec: 180,
+    progress: 0.35,
+    height: 96,
+    bold: false,
+    reflection: false,
+  },
+};
+
 export const Empty: Story = {
   args: {
     peaks: [],

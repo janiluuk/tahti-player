@@ -773,7 +773,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         heading: 'Kuuntelubileet',
         body: [
           'Kuuntelubileissä julkaisu soi kaikille samaan aikaan. Löydä → Kuuntelubileet listaa käynnissä olevat ja tulevat bileet.',
-          'Valitse bilesivulla Muistuta minua ennen alkua ja sitten Liity juhlaan. Seuraa kappalelistaa ja juhlien chattia, lue esittelytekstit ja valitse Poistu, kun olet valmis. Bileiden jälkeen Avaa julkaisu soittaa sen omaan tahtiisi.',
+          'Valitse bilesivulla muistutuskello ennen alkua ja sitten Liity juhlaan. Seuraa kappalelistaa ja juhlien chattia, lue esittelytekstit ja valitse Poistu, kun olet valmis. Bileiden jälkeen Avaa julkaisu soittaa sen omaan tahtiisi.',
           'Artistit järjestävät bileet kohdasta Löydä → Kuuntelubileet (Järjestä bileet) tai Studio → Lähetys → Kuuntelubileet.',
         ],
       },

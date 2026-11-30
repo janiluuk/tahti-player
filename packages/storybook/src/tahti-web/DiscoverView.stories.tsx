@@ -95,9 +95,21 @@ export const PartiesTab: Story = {
         name: /Open the listening party for/,
       }),
     ).toHaveAttribute('href', expect.stringMatching(/^\/party\//));
+    const bell = (
+      await panel.findAllByRole('button', { name: 'Remind me when it starts' })
+    )[0];
+    await expect(bell).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.hover(bell);
     await expect(
-      (await panel.findAllByRole('button', { name: 'Remind me' })).length,
-    ).toBeGreaterThan(0);
+      await within(document.body).findByText('Remind me when it starts'),
+    ).toBeVisible();
+    await userEvent.click(bell);
+    await expect(
+      await panel.findByRole('button', {
+        name: 'Reminder set. Click to remove it',
+        pressed: true,
+      }),
+    ).toBeVisible();
   },
 };
 
