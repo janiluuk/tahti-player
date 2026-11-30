@@ -6,10 +6,14 @@ import { Box, MediaArtwork } from '@tahti-player/ui';
 
 import type { PublicChannel } from '../../api/types';
 import { cn } from '../../lib/cn';
-import { radioVisualizerPreset } from '../../lib/radioVisualizer';
+import { radioVisualizerRotation } from '../../lib/radioVisualizer';
 import { ChannelVisualizer } from '../ChannelVisualizer';
 
 export type RadioHeroLiveChannel = { slug: string; name: string };
+
+/** One image size for both the compact strip and the expanded cover, so
+ * toggling the player never swaps the image for a different file. */
+const COVER_RENDITION_WIDTH = 640;
 
 /** Radio's on-air hero: the station visualizer as a large backdrop with one
  * cover (full strip height when compact) (the playing track's cover, else the station logo), what is
@@ -51,11 +55,19 @@ export function RadioVisualizerHero({
     ? compactThumbClass
     : cn(thumbClass, expandedSizeClass);
   const coverKey = artworkUrl || logoUrl || 'station';
+  const mode = radioVisualizerRotation(station.slug, coverKey);
   const body = (
     <>
-      <div className="absolute inset-0">
+      {/* Fixed at the expanded height and centred, so opening or closing the
+          player only moves and clips the canvas. Resizing it would clear the
+          WebGL/2D bitmap on every frame of the height transition. */}
+      <div
+        key={mode}
+        className="tahti-radio-cover-change absolute inset-x-0 top-1/2 h-[340px] -translate-y-1/2 sm:h-[440px]"
+        data-visualizer-mode={mode}
+      >
         <ChannelVisualizer
-          preset={radioVisualizerPreset(station.slug, station.visualPreset)}
+          preset={mode}
           colorSchemeJson={station.colorSchemeJson}
           visualSettingsJson={station.visualSettingsJson}
           showModeButtons={false}
@@ -67,9 +79,8 @@ export function RadioVisualizerHero({
         className="absolute inset-0 bg-linear-to-t from-[rgb(var(--radio-ambient,12_12_16)/0.7)] via-[rgb(var(--radio-ambient,12_12_16)/0.15)] to-transparent"
       />
       <div
-        key={compact ? 'compact' : 'expanded'}
         className={cn(
-          'tahti-radio-layout-change relative z-10 flex flex-1 p-4',
+          'relative z-10 flex flex-1 p-4',
           compact
             ? 'items-end gap-4 pr-24 sm:gap-6 sm:pr-36'
             : 'flex-col justify-end gap-5 sm:p-6',
@@ -87,7 +98,7 @@ export function RadioVisualizerHero({
             className={cn(
               'tahti-radio-cover-change shrink-0',
               compact
-                ? 'relative -my-4 -ml-4 aspect-square self-stretch overflow-hidden'
+                ? 'relative -my-4 -ml-4 w-24 self-stretch overflow-hidden sm:w-52'
                 : 'self-end',
             )}
           >
@@ -102,6 +113,7 @@ export function RadioVisualizerHero({
               >
                 <MediaArtwork
                   size={artworkSize}
+                  renditionWidth={COVER_RENDITION_WIDTH}
                   src={artworkUrl}
                   alt=""
                   seed={liveChannel.slug}
@@ -112,6 +124,7 @@ export function RadioVisualizerHero({
             ) : (
               <MediaArtwork
                 size={artworkSize}
+                renditionWidth={COVER_RENDITION_WIDTH}
                 src={artworkUrl || logoUrl}
                 alt={artworkUrl ? '' : 'Tahti Radio'}
                 fit={artworkUrl ? 'cover' : 'contain'}
@@ -123,7 +136,7 @@ export function RadioVisualizerHero({
           <div
             className={cn(
               'flex min-w-0 flex-1 flex-col gap-4',
-              compact ? '' : 'self-end',
+              compact ? 'pl-2' : 'self-end',
             )}
           >
             {info}

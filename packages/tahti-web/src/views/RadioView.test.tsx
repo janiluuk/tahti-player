@@ -20,6 +20,7 @@ import type { StudioShowBooking } from '../api/shows';
 import { parseRadioSearch } from '../lib/radioTabs';
 import { useAuthStore } from '../stores/authStore';
 import { useLibraryStore } from '../stores/libraryStore';
+import { usePlayerStore } from '../stores/playerStore';
 import { useSettingsModalStore } from '../stores/settingsModalStore';
 import { RadioView } from './RadioView';
 
@@ -432,12 +433,11 @@ describe('RadioView up next', () => {
       expect.stringContaining('Up next'),
       expect.stringContaining('Just played'),
     ]);
-    expect(items[0]).toHaveAttribute('aria-current', 'true');
     expect(items.map((item) => item.textContent)).toEqual([
-      expect.stringContaining('Aurora Drift'),
       expect.stringContaining('Polar Night'),
       expect.stringContaining('Harbour Lights'),
     ]);
+    expect(within(rotation).queryByText('Aurora Drift')).toBeNull();
     expect(screen.getByRole('tab', { name: /Up next/ }).textContent).toContain(
       '2',
     );
@@ -543,12 +543,29 @@ describe('RadioView up next', () => {
     expect(within(overlay).queryByTestId('radio-now-playing-next')).toBeNull();
   });
 
+  it('offers a way back to the rotation while another track plays', async () => {
+    await renderRadio();
+    expect(screen.queryByTestId('radio-back-to-rotation')).toBeNull();
+
+    act(() => {
+      usePlayerStore.setState({ currentId: 'sound:picked-from-list' });
+    });
+    expect(
+      await screen.findByRole('button', { name: /Back to radio/ }),
+    ).toBeVisible();
+
+    act(() => {
+      usePlayerStore.setState({ currentId: null });
+    });
+    expect(screen.queryByTestId('radio-back-to-rotation')).toBeNull();
+  });
+
   it('says the rotation failed to load instead of showing nothing', async () => {
     rotationFailure = 'HTTP 503';
     await renderRadio();
     const rotation = await screen.findByTestId('radio-up-next-rotation');
     expect(
-      within(rotation).getByText('Could not refresh the rotation'),
+      within(rotation).getByText('Could not load the rotation'),
     ).toBeTruthy();
   });
 });
