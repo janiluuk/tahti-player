@@ -5443,7 +5443,8 @@
       "weeklySchedule": "Viikkoaikataulu",
       "showType": "Ohjelman tyyppi",
       "note": "Huomautus",
-      "saveChanges": "Tallenna muutokset"
+      "saveChanges": "Tallenna muutokset",
+      "legendYours": "Omat lähetykset"
     },
     "venueRegister": {
       "goToMyVenues": "Siirry omiin tapahtumapaikkoihin",

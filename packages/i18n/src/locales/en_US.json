@@ -5443,7 +5443,8 @@
       "weeklySchedule": "Weekly schedule",
       "showType": "Show type",
       "note": "Note",
-      "saveChanges": "Save changes"
+      "saveChanges": "Save changes",
+      "legendYours": "Your shows"
     },
     "venueRegister": {
       "goToMyVenues": "Go to My venues",
