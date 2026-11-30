@@ -15606,8 +15606,8 @@
     },
     "imageCropStringsBatch42": {
       "title": "Crop image",
-      "description": "Drag to choose what shows. Use the slider or + and - to zoom, arrow keys to move.",
-      "zoom": "Zoom",
+      "description": "Drag on the image to draw the area that shows. Drag the handles to resize it, drag inside to move it. Arrow keys move, Shift and arrows resize, + and - zoom.",
+      "smallArea": "This area is small, so the picture may look soft.",
       "reset": "Reset",
       "cancel": "Cancel",
       "confirm": "Use image"

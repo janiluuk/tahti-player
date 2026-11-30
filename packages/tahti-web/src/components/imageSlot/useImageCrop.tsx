@@ -91,7 +91,7 @@ export function useImageCrop(): UseImageCrop {
         labels={{
           title: t('imageCropStringsBatch42.title'),
           description: t('imageCropStringsBatch42.description'),
-          zoom: t('imageCropStringsBatch42.zoom'),
+          smallArea: t('imageCropStringsBatch42.smallArea'),
           reset: t('imageCropStringsBatch42.reset'),
           cancel: t('imageCropStringsBatch42.cancel'),
           confirm: t('imageCropStringsBatch42.confirm'),

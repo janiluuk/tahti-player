@@ -9,29 +9,31 @@ import {
 
 import { Button } from '../Button';
 import { Dialog } from '../Dialog';
-import { Slider } from '../Slider';
 import {
-  clampCenter,
-  clampZoom,
-  cropSize,
+  applyGesture,
+  CropGesture,
+  CropHandle,
+  defaultCrop,
   fitOutputSize,
-  MAX_ZOOM,
-  MIN_ZOOM,
-  panCenter,
+  isSoftCrop,
+  moveRect,
   Point,
+  Rect,
+  resizeRect,
   Size,
-  sourceRect,
+  zoomRect,
 } from './cropMath';
 import { encodeImageRegion } from './encodeImage';
 
 export type ImageCropDialogLabels = {
   title: string;
-  zoom: string;
   cancel: string;
   confirm: string;
-  /** Shows a button that puts the crop back to the whole centred image. */
+  /** Shows a button that puts the crop area back to its default. */
   reset?: string;
   description?: string;
+  /** Shown while the picked area is small for the slot. */
+  smallArea?: string;
 };
 
 export type ImageCropShape = 'rect' | 'round';
@@ -39,8 +41,8 @@ export type ImageCropShape = 'rect' | 'round';
 export type ImageCropDialogProps = {
   isOpen: boolean;
   file: File | null;
-  /** Width / height of the crop frame, e.g. 3 for a 3:1 banner, or
-   * `source` to keep the image's own proportions (zoom-only crop). */
+  /** Width / height of the crop area, e.g. 3 for a 3:1 banner, or `source`
+   * to draw a free-form rectangle. */
   aspect: number | 'source';
   /** Longest output edge in pixels. A crop smaller than this keeps its own
    * size instead of being scaled up. */
@@ -56,17 +58,45 @@ export type ImageCropDialogProps = {
   onLoadError?: () => void;
 };
 
-const KEY_PAN_STEP = 10;
-const KEY_PAN_STEP_LARGE = 50;
-const KEY_ZOOM_STEP = 0.1;
+const KEY_MOVE_FRACTION = 0.01;
+const KEY_RESIZE_FRACTION = 0.02;
+const KEY_ZOOM_STEP = 1.1;
+const WHEEL_ZOOM_RATE = 0.002;
 const FRAME_MAX_VIEWPORT_HEIGHT = 55;
+const FRAME_FALLBACK_RATIO = 3 / 2;
 
 const KEY_DIRECTIONS: Record<string, Point> = {
-  ArrowLeft: { x: 1, y: 0 },
-  ArrowRight: { x: -1, y: 0 },
-  ArrowUp: { x: 0, y: 1 },
-  ArrowDown: { x: 0, y: -1 },
+  ArrowLeft: { x: -1, y: 0 },
+  ArrowRight: { x: 1, y: 0 },
+  ArrowUp: { x: 0, y: -1 },
+  ArrowDown: { x: 0, y: 1 },
 };
+
+const HANDLES: ReadonlyArray<{
+  id: CropHandle;
+  x: 0 | 0.5 | 1;
+  y: 0 | 0.5 | 1;
+  cursor: string;
+}> = [
+  { id: 'nw', x: 0, y: 0, cursor: 'cursor-nwse-resize' },
+  { id: 'n', x: 0.5, y: 0, cursor: 'cursor-ns-resize' },
+  { id: 'ne', x: 1, y: 0, cursor: 'cursor-nesw-resize' },
+  { id: 'e', x: 1, y: 0.5, cursor: 'cursor-ew-resize' },
+  { id: 'se', x: 1, y: 1, cursor: 'cursor-nwse-resize' },
+  { id: 's', x: 0.5, y: 1, cursor: 'cursor-ns-resize' },
+  { id: 'sw', x: 0, y: 1, cursor: 'cursor-nesw-resize' },
+  { id: 'w', x: 0, y: 0.5, cursor: 'cursor-ew-resize' },
+];
+
+const attempt = (action: () => void) => {
+  try {
+    action();
+  } catch {
+    return;
+  }
+};
+
+const DIM = 'shadow-[0_0_0_9999px_rgb(0_0_0/0.55)]';
 
 const useObjectUrl = (file: File | null) => {
   const [url, setUrl] = useState<string | null>(null);
@@ -82,25 +112,6 @@ const useObjectUrl = (file: File | null) => {
   return url;
 };
 
-const useElementWidth = () => {
-  const [element, setElement] = useState<HTMLDivElement | null>(null);
-  const [width, setWidth] = useState(0);
-  useEffect(() => {
-    if (!element) {
-      return;
-    }
-    const measure = () => setWidth(element.clientWidth);
-    measure();
-    if (typeof ResizeObserver === 'undefined') {
-      return;
-    }
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [element]);
-  return [setElement, width] as const;
-};
-
 export const ImageCropDialog: FC<ImageCropDialogProps> = ({
   isOpen,
   file,
@@ -114,50 +125,41 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
 }) => {
   const url = useObjectUrl(file);
   const imageRef = useRef<HTMLImageElement | null>(null);
-  const dragRef = useRef<{ pointerId: number; x: number; y: number } | null>(
-    null,
-  );
-  const [setFrame, frameWidth] = useElementWidth();
+  const gestureRef = useRef<{
+    pointerId: number;
+    gesture: CropGesture;
+  } | null>(null);
+  const [frame, setFrame] = useState<HTMLDivElement | null>(null);
   const [image, setImage] = useState<Size | null>(null);
-  const [zoom, setZoom] = useState(MIN_ZOOM);
-  const [center, setCenter] = useState<Point>({ x: 0, y: 0 });
+  const [rect, setRect] = useState<Rect | null>(null);
   const [busy, setBusy] = useState(false);
+
+  const aspect = aspectProp === 'source' ? null : aspectProp;
+  const imageRatio = image ? image.width / image.height : FRAME_FALLBACK_RATIO;
 
   useEffect(() => {
     setImage(null);
-    setZoom(MIN_ZOOM);
+    setRect(null);
     setBusy(false);
   }, [url, isOpen]);
 
-  const aspect =
-    aspectProp === 'source'
-      ? image
-        ? image.width / image.height
-        : 1
-      : aspectProp;
-  const crop = image ? cropSize(image, aspect, zoom) : null;
-  const rect = image ? sourceRect(image, aspect, zoom, center) : null;
-  const scale = crop && frameWidth > 0 ? frameWidth / crop.width : 0;
-
-  const pan = (dx: number, dy: number) => {
-    if (!image || !crop || scale <= 0) {
+  useEffect(() => {
+    if (!frame || !rect || !image) {
       return;
     }
-    setCenter((c) => panCenter(c, dx, dy, scale, image, crop));
-  };
-
-  const onZoomChange = (next: number) => {
-    const z = clampZoom(next);
-    setZoom(z);
-    if (image) {
-      setCenter((c) => clampCenter(c, image, cropSize(image, aspect, z)));
-    }
-  };
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      setRect(
+        zoomRect(rect, Math.exp(e.deltaY * WHEEL_ZOOM_RATE), image, aspect),
+      );
+    };
+    frame.addEventListener('wheel', onWheel, { passive: false });
+    return () => frame.removeEventListener('wheel', onWheel);
+  }, [frame, rect, image, aspect]);
 
   const reset = () => {
-    setZoom(MIN_ZOOM);
     if (image) {
-      setCenter({ x: image.width / 2, y: image.height / 2 });
+      setRect(defaultCrop(image, aspect));
     }
   };
 
@@ -168,37 +170,75 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
     }
     const size = { width: el.naturalWidth, height: el.naturalHeight };
     setImage(size);
-    setCenter({ x: size.width / 2, y: size.height / 2 });
+    setRect(defaultCrop(size, aspect));
+  };
+
+  const toImagePoint = (e: PointerEvent<HTMLDivElement>): Point | null => {
+    if (!image) {
+      return null;
+    }
+    const element = e.currentTarget;
+    const box = element.getBoundingClientRect();
+    const scale = element.clientWidth / image.width;
+    if (scale <= 0) {
+      return null;
+    }
+    return {
+      x: (e.clientX - box.left - element.clientLeft) / scale,
+      y: (e.clientY - box.top - element.clientTop) / scale,
+    };
   };
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (!image) {
+    if (!image || !rect || (e.pointerType === 'mouse' && e.button !== 0)) {
       return;
     }
-    e.currentTarget.setPointerCapture?.(e.pointerId);
-    dragRef.current = { pointerId: e.pointerId, x: e.clientX, y: e.clientY };
+    const point = toImagePoint(e);
+    if (!point) {
+      return;
+    }
+    const target = e.target as HTMLElement;
+    const handle = target
+      .closest<HTMLElement>('[data-crop-handle]')
+      ?.getAttribute('data-crop-handle') as CropHandle | null | undefined;
+    let gesture: CropGesture;
+    if (handle) {
+      gesture = { kind: 'resize', handle, start: rect };
+    } else if (target.closest('[data-crop-area]')) {
+      gesture = { kind: 'move', grab: point, start: rect };
+    } else {
+      gesture = { kind: 'draw', anchor: point };
+    }
+    attempt(() => e.currentTarget.setPointerCapture?.(e.pointerId));
+    gestureRef.current = { pointerId: e.pointerId, gesture };
   };
 
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    const drag = dragRef.current;
-    if (!drag || drag.pointerId !== e.pointerId) {
+    const active = gestureRef.current;
+    if (!active || active.pointerId !== e.pointerId || !image) {
       return;
     }
-    pan(e.clientX - drag.x, e.clientY - drag.y);
-    dragRef.current = { ...drag, x: e.clientX, y: e.clientY };
+    const point = toImagePoint(e);
+    if (point) {
+      setRect(applyGesture(active.gesture, point, image, aspect));
+    }
   };
 
-  const endDrag = (e: PointerEvent<HTMLDivElement>) => {
-    if (dragRef.current?.pointerId === e.pointerId) {
-      dragRef.current = null;
-      e.currentTarget.releasePointerCapture?.(e.pointerId);
+  const endGesture = (e: PointerEvent<HTMLDivElement>) => {
+    if (gestureRef.current?.pointerId === e.pointerId) {
+      gestureRef.current = null;
+      attempt(() => e.currentTarget.releasePointerCapture?.(e.pointerId));
     }
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!image || !rect) {
+      return;
+    }
     if (e.key === '+' || e.key === '=' || e.key === '-') {
       e.preventDefault();
-      onZoomChange(zoom + (e.key === '-' ? -KEY_ZOOM_STEP : KEY_ZOOM_STEP));
+      const factor = e.key === '-' ? KEY_ZOOM_STEP : 1 / KEY_ZOOM_STEP;
+      setRect(zoomRect(rect, factor, image, aspect));
       return;
     }
     const direction = KEY_DIRECTIONS[e.key];
@@ -206,8 +246,25 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
       return;
     }
     e.preventDefault();
-    const step = e.shiftKey ? KEY_PAN_STEP_LARGE : KEY_PAN_STEP;
-    pan(direction.x * step, direction.y * step);
+    const longEdge = Math.max(image.width, image.height);
+    if (e.shiftKey) {
+      const step = Math.max(1, longEdge * KEY_RESIZE_FRACTION);
+      setRect(
+        resizeRect(
+          rect,
+          'se',
+          {
+            x: rect.x + rect.width + direction.x * step,
+            y: rect.y + rect.height + direction.y * step,
+          },
+          image,
+          aspect,
+        ),
+      );
+      return;
+    }
+    const step = Math.max(1, longEdge * KEY_MOVE_FRACTION);
+    setRect(moveRect(rect, direction.x * step, direction.y * step, image));
   };
 
   const onConfirm = async () => {
@@ -220,7 +277,7 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
       const blob = await encodeImageRegion(
         el,
         rect,
-        fitOutputSize(rect, aspect, maxOutputSize),
+        fitOutputSize(rect, rect.width / rect.height, maxOutputSize),
         file.type,
       );
       if (blob) {
@@ -230,6 +287,8 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
       setBusy(false);
     }
   };
+
+  const percent = (value: number, total: number) => `${(value / total) * 100}%`;
 
   return (
     <Dialog.Root isOpen={isOpen} onClose={onCancel} className="max-w-2xl">
@@ -244,15 +303,15 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
         tabIndex={0}
         data-testid="image-crop-frame"
         data-shape={shape}
-        className="border-border bg-background-secondary focus-visible:ring-primary relative mx-auto mt-4 cursor-grab touch-none overflow-hidden rounded-md border-(length:--border-width) outline-none select-none focus-visible:ring-2 active:cursor-grabbing"
+        className="border-border bg-background-secondary focus-visible:ring-primary relative mx-auto mt-4 cursor-crosshair touch-none overflow-hidden rounded-md border-(length:--border-width) outline-none select-none focus-visible:ring-2"
         style={{
-          aspectRatio: aspect,
-          width: `min(100%, ${FRAME_MAX_VIEWPORT_HEIGHT * aspect}vh)`,
+          aspectRatio: imageRatio,
+          width: `min(100%, ${FRAME_MAX_VIEWPORT_HEIGHT * imageRatio}vh)`,
         }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
+        onPointerUp={endGesture}
+        onPointerCancel={endGesture}
         onKeyDown={onKeyDown}
       >
         {url && (
@@ -264,38 +323,57 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
             draggable={false}
             onLoad={onImageLoad}
             onError={onLoadError}
-            className="pointer-events-none absolute top-0 left-0 max-w-none origin-top-left"
-            style={
-              image && rect && scale > 0
-                ? {
-                    width: image.width * scale,
-                    height: image.height * scale,
-                    transform: `translate(${-rect.x * scale}px, ${-rect.y * scale}px)`,
-                  }
-                : { visibility: 'hidden' }
-            }
+            className="pointer-events-none absolute top-0 left-0 h-full w-full max-w-none"
+            style={image ? undefined : { visibility: 'hidden' }}
           />
         )}
-        {shape === 'round' && image && (
-          <div
-            aria-hidden
-            data-testid="image-crop-round-mask"
-            className="pointer-events-none absolute inset-0 rounded-full shadow-[0_0_0_9999px_rgb(0_0_0/0.55)]"
-          />
+        {image && rect && (
+          <>
+            <div
+              data-crop-area=""
+              data-testid="image-crop-area"
+              className={`absolute cursor-move overflow-hidden border-2 border-white ${DIM}`}
+              style={{
+                left: percent(rect.x, image.width),
+                top: percent(rect.y, image.height),
+                width: percent(rect.width, image.width),
+                height: percent(rect.height, image.height),
+              }}
+            >
+              {shape === 'round' && (
+                <div
+                  aria-hidden
+                  data-testid="image-crop-round-mask"
+                  className={`pointer-events-none absolute inset-0 rounded-full ${DIM}`}
+                />
+              )}
+            </div>
+            {HANDLES.map((handle) => (
+              <span
+                key={handle.id}
+                aria-hidden
+                data-crop-handle={handle.id}
+                className={`absolute flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center ${handle.cursor}`}
+                style={{
+                  left: percent(rect.x + rect.width * handle.x, image.width),
+                  top: percent(rect.y + rect.height * handle.y, image.height),
+                }}
+              >
+                <span className="size-2.5 border border-black/60 bg-white" />
+              </span>
+            ))}
+          </>
         )}
       </div>
-      <Slider
-        className="mt-4"
-        label={labels.zoom}
-        min={MIN_ZOOM}
-        max={MAX_ZOOM}
-        step={0.01}
-        value={zoom}
-        onValueChange={onZoomChange}
-        formatValue={(v) => `${Math.round(v * 100)}%`}
-        showFooter={false}
-        disabled={!image}
-      />
+      {labels.smallArea && rect && isSoftCrop(rect) && (
+        <p
+          role="status"
+          data-testid="image-crop-warning"
+          className="text-foreground-secondary mt-3 text-sm"
+        >
+          {labels.smallArea}
+        </p>
+      )}
       <Dialog.Actions>
         {labels.reset && (
           <Button
