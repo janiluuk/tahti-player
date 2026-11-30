@@ -25,6 +25,8 @@ const labels = {
   cancel: 'Cancel',
   confirm: 'Use image',
   reset: 'Reset',
+  remove: 'Remove image',
+  replace: 'Upload a new image',
   description: 'Drag to choose the visible area.',
 };
 
@@ -234,6 +236,55 @@ describe('ImageCropDialog behaviour', () => {
     expect(screen.getByTestId('image-crop-warning')).toHaveTextContent(
       'Small area',
     );
+  });
+
+  it('shows the trash and upload icons only when asked', async () => {
+    const user = userEvent.setup();
+    const onRemove = vi.fn();
+    const onReplace = vi.fn();
+    const { unmount } = renderDialog();
+    expect(screen.queryByRole('button', { name: 'Remove image' })).toBeNull();
+    expect(
+      screen.queryByRole('button', { name: 'Upload a new image' }),
+    ).toBeNull();
+    unmount();
+    renderDialog({ onRemove, onReplace });
+    await user.click(screen.getByRole('button', { name: 'Remove image' }));
+    await user.click(
+      screen.getByRole('button', { name: 'Upload a new image' }),
+    );
+    expect(onRemove).toHaveBeenCalledTimes(1);
+    expect(onReplace).toHaveBeenCalledTimes(1);
+  });
+
+  it('opens on the whole image with an initial coverage of 1', () => {
+    renderDialog({ aspect: 'source', initialCoverage: 1 });
+    loadImage(1200, 800);
+    const area = screen.getByTestId('image-crop-area');
+    expect(area.style.width).toBe('100%');
+    expect(area.style.height).toBe('100%');
+  });
+
+  it('keeps every handle inside the frame at full coverage', () => {
+    renderDialog({ aspect: 'source', initialCoverage: 1 });
+    loadImage(1200, 800);
+    const corner = screen
+      .getByTestId('image-crop-frame')
+      .querySelector('[data-crop-handle="se"]') as HTMLElement;
+    expect(corner.style.transform).toBe('translate(-100%, -100%)');
+  });
+
+  it('disables every action while busy', () => {
+    renderDialog({ busy: true, onRemove: vi.fn(), onReplace: vi.fn() });
+    loadImage(1200, 800);
+    for (const name of [
+      'Remove image',
+      'Upload a new image',
+      'Reset',
+      'Use image',
+    ]) {
+      expect(screen.getByRole('button', { name })).toBeDisabled();
+    }
   });
 
   it('keeps the source proportions for a source-aspect crop', () => {

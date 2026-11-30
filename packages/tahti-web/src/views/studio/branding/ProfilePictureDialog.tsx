@@ -11,6 +11,7 @@ import {
 import { setProfileAvatarFromUrl } from '../../../api/image-from-url';
 import { ConfirmDialog } from '../../../components/ConfirmDialog';
 import { CoverArtPickerDialog } from '../../../components/CoverArtPickerDialog';
+import { ImageEditDialog } from '../../../components/imageSlot/ImageEditDialog';
 import { ImageUrlForm } from '../../../components/ImageUrlForm';
 import { readAvatarTheme, type AvatarTheme } from '../../../lib/avatarTheme';
 import { AvatarThemePicker } from './AvatarThemePicker';
@@ -44,6 +45,26 @@ export function ProfilePictureDialog({
   const [fetching, setFetching] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [removing, setRemoving] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const close = () => {
+    setPickerOpen(false);
+    onClose();
+  };
+
+  const saveEdited = async (file: File) => {
+    setSaving(true);
+    const result = await uploadAvatar(file);
+    setSaving(false);
+    if (!result.ok) {
+      toast.error(result.error);
+      return;
+    }
+    onAvatarChange(result.data.url);
+    toast.success(i18n.t('web:toasts.profilePictureSaved'));
+    close();
+  };
 
   const storeImageUrl = async (sourceUrl: string) => {
     setFetching(true);
@@ -57,11 +78,27 @@ export function ProfilePictureDialog({
     return true;
   };
 
+  const showPicker = isOpen && (!avatarUrl || pickerOpen);
+
   return (
     <>
+      {avatarUrl ? (
+        <ImageEditDialog
+          isOpen={isOpen && !pickerOpen}
+          suspended={confirmRemove}
+          url={avatarUrl}
+          slot="avatar"
+          busy={saving}
+          onSave={(file) => void saveEdited(file)}
+          onRemove={() => setConfirmRemove(true)}
+          onReplace={() => setPickerOpen(true)}
+          onClose={close}
+          onUnavailable={() => setPickerOpen(true)}
+        />
+      ) : null}
       <CoverArtPickerDialog
-        isOpen={isOpen}
-        onClose={onClose}
+        isOpen={showPicker}
+        onClose={close}
         label={t('profilePicture.profilePicture')}
         value={avatarUrl}
         upload={uploadAvatar}
@@ -81,7 +118,7 @@ export function ProfilePictureDialog({
                 const saved = await storeImageUrl(url);
                 if (saved) {
                   toast.success(i18n.t('web:toasts.profilePictureSaved'));
-                  onClose();
+                  close();
                 }
                 return saved;
               }}
@@ -99,7 +136,7 @@ export function ProfilePictureDialog({
                   size="sm"
                   className="self-start"
                   onClick={() => {
-                    onClose();
+                    close();
                     setConfirmRemove(true);
                   }}
                 >

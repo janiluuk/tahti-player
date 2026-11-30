@@ -2,16 +2,20 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 
 import { i18n, useTranslation } from '@tahti-player/i18n';
-import { Button, Dialog, FilePicker, ImageReveal } from '@tahti-player/ui';
+import { Dialog, FilePicker } from '@tahti-player/ui';
 
 import {
   removeProfileBackdrop,
   uploadProfileBackdrop,
 } from '../../../api/profile-backdrop';
+import { ConfirmDialog } from '../../../components/ConfirmDialog';
+import { ImageEditDialog } from '../../../components/imageSlot/ImageEditDialog';
 import { useImageCrop } from '../../../components/imageSlot/useImageCrop';
 import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../../../lib/imageUploadContentType';
 
-/** Upload, replace or remove the wide image behind the artist page header. */
+/** Edit, replace or remove the wide image behind the artist page header. A
+ * backdrop that is set opens in the crop editor first (trash icon removes
+ * it, upload icon picks a new one); with none, the upload widget opens. */
 export function ProfileBackdropDialog({
   isOpen,
   onClose,
@@ -25,17 +29,17 @@ export function ProfileBackdropDialog({
 }) {
   const { t } = useTranslation('web');
   const [busy, setBusy] = useState(false);
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const [confirmRemove, setConfirmRemove] = useState(false);
   const { cropImage, cropDialog } = useImageCrop();
 
-  const upload = async (files: readonly File[]) => {
-    const picked = files[0];
-    if (!picked) {
-      return;
-    }
-    const file = await cropImage(picked, 'banner');
-    if (!file) {
-      return;
-    }
+  const close = () => {
+    setUploadOpen(false);
+    setConfirmRemove(false);
+    onClose();
+  };
+
+  const save = async (file: File) => {
     setBusy(true);
     const result = await uploadProfileBackdrop(file);
     setBusy(false);
@@ -45,68 +49,96 @@ export function ProfileBackdropDialog({
     }
     onChange(result.data.backdropUrl);
     toast.success(i18n.t('web:toasts.backdropSaved'));
-    onClose();
+    close();
+  };
+
+  const upload = async (files: readonly File[]) => {
+    const picked = files[0];
+    if (!picked) {
+      return;
+    }
+    const file = await cropImage(picked, 'banner');
+    if (file) {
+      await save(file);
+    }
   };
 
   const remove = async () => {
     setBusy(true);
     const result = await removeProfileBackdrop();
     setBusy(false);
+    setConfirmRemove(false);
     if (!result.ok) {
       toast.error(result.error);
       return;
     }
+    setUploadOpen(false);
     onChange(null);
   };
 
+  const showUpload = isOpen && (!backdropUrl || uploadOpen);
+
   return (
-    <Dialog.Root
-      isOpen={isOpen}
-      onClose={() => !busy && onClose()}
-      className="max-w-xl"
-    >
-      <Dialog.Title>{t('profileBackdropSection.profileBackdrop')}</Dialog.Title>
-      <Dialog.Description>
-        {t('profileBackdropSection.aWideImageBehindYour')}
-      </Dialog.Description>
-      <div className="mt-4 flex flex-col gap-3">
-        {backdropUrl ? (
-          <div className="flex flex-col gap-2" data-testid="profile-backdrop">
-            <ImageReveal
-              src={backdropUrl}
-              alt={t('studioStringsBatch37.currentProfileBackdrop')}
-              className="aspect-[4/1] w-full rounded-lg object-cover"
-            />
-            <Button
-              variant="secondary"
-              size="sm"
-              className="self-start"
-              disabled={busy}
-              onClick={() => void remove()}
-            >
-              {t('profileBackdropSection.removeBackdrop')}
-            </Button>
-          </div>
-        ) : null}
-        <FilePicker
-          labels={{
-            title: backdropUrl
-              ? t('profileBackdropSectionStates.replaceBackdrop')
-              : t('profileBackdropSectionStates.addABackdrop'),
-            description: t('profileBackdropSectionFields.jpegPngOrWebpWide'),
-            browse: busy
-              ? t('profileBackdropSectionStates.uploading')
-              : t('profileBackdropSectionStates.chooseImage'),
-          }}
-          accept={IMAGE_UPLOAD_ACCEPT_ATTR}
-          disabled={busy}
-          onFiles={(files) => void upload(files)}
+    <>
+      {backdropUrl ? (
+        <ImageEditDialog
+          isOpen={isOpen && !uploadOpen}
+          suspended={confirmRemove}
+          url={backdropUrl}
+          slot="banner"
+          busy={busy}
+          onSave={(file) => void save(file)}
+          onRemove={() => setConfirmRemove(true)}
+          onReplace={() => setUploadOpen(true)}
+          onClose={close}
+          onUnavailable={() => setUploadOpen(true)}
         />
-        {cropDialog}
-      </div>
-      <Dialog.Actions>
-        <Dialog.Close>{t('actions.cancel')}</Dialog.Close>
-      </Dialog.Actions>
-    </Dialog.Root>
+      ) : null}
+      <ConfirmDialog
+        destructive
+        isOpen={isOpen && confirmRemove}
+        title={t('profileBackdropSection.removeBackdrop')}
+        description={t('imageSlotPreviewDialog.thisCanTBeUndone')}
+        confirmLabel={
+          busy
+            ? t('imageSlotPreviewDialogStates.removing')
+            : t('imageSlotPreviewDialogStates.remove')
+        }
+        onCancel={() => setConfirmRemove(false)}
+        onConfirm={() => void remove()}
+      />
+      <Dialog.Root
+        isOpen={showUpload}
+        onClose={() => !busy && close()}
+        className="max-w-xl"
+      >
+        <Dialog.Title>
+          {t('profileBackdropSection.profileBackdrop')}
+        </Dialog.Title>
+        <Dialog.Description>
+          {t('profileBackdropSection.aWideImageBehindYour')}
+        </Dialog.Description>
+        <div className="mt-4 flex flex-col gap-3">
+          <FilePicker
+            labels={{
+              title: backdropUrl
+                ? t('profileBackdropSectionStates.replaceBackdrop')
+                : t('profileBackdropSectionStates.addABackdrop'),
+              description: t('profileBackdropSectionFields.jpegPngOrWebpWide'),
+              browse: busy
+                ? t('profileBackdropSectionStates.uploading')
+                : t('profileBackdropSectionStates.chooseImage'),
+            }}
+            accept={IMAGE_UPLOAD_ACCEPT_ATTR}
+            disabled={busy}
+            onFiles={(files) => void upload(Array.from(files))}
+          />
+          {cropDialog}
+        </div>
+        <Dialog.Actions>
+          <Dialog.Close>{t('actions.cancel')}</Dialog.Close>
+        </Dialog.Actions>
+      </Dialog.Root>
+    </>
   );
 }

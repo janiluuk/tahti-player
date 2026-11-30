@@ -11,6 +11,9 @@ export function MockImageCropDialog({
   aspect,
   maxOutputSize,
   shape,
+  labels,
+  onRemove,
+  onReplace,
   onCrop,
   onCancel,
 }: ImageCropDialogProps) {
@@ -34,6 +37,12 @@ export function MockImageCropDialog({
       <button type="button" onClick={onCancel}>
         Drop it
       </button>
+      {onRemove ? (
+        <button type="button" aria-label={labels.remove} onClick={onRemove} />
+      ) : null}
+      {onReplace ? (
+        <button type="button" aria-label={labels.replace} onClick={onReplace} />
+      ) : null}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { Trash2Icon, UploadIcon } from 'lucide-react';
 import {
   FC,
   KeyboardEvent,
@@ -9,6 +10,7 @@ import {
 
 import { Button } from '../Button';
 import { Dialog } from '../Dialog';
+import { Tooltip } from '../Tooltip';
 import {
   applyGesture,
   CropGesture,
@@ -34,6 +36,10 @@ export type ImageCropDialogLabels = {
   description?: string;
   /** Shown while the picked area is small for the slot. */
   smallArea?: string;
+  /** Tooltip and name of the trash icon; shown with `onRemove`. */
+  remove?: string;
+  /** Tooltip and name of the upload icon; shown with `onReplace`. */
+  replace?: string;
 };
 
 export type ImageCropShape = 'rect' | 'round';
@@ -51,6 +57,15 @@ export type ImageCropDialogProps = {
    * still the full square. */
   shape?: ImageCropShape;
   labels: ImageCropDialogLabels;
+  /** Share of the largest fit the area starts at. Use 1 to open on the
+   * whole image, e.g. when editing an image that is already cropped. */
+  initialCoverage?: number;
+  /** Disables every action, e.g. while the cropped image uploads. */
+  busy?: boolean;
+  /** Adds a trash icon that asks to remove the image instead of cropping. */
+  onRemove?: () => void;
+  /** Adds an upload icon that asks to pick a different image. */
+  onReplace?: () => void;
   onCancel: () => void;
   /** Receives a WebP, or a PNG/JPEG where the browser cannot encode WebP. */
   onCrop: (blob: Blob) => void;
@@ -119,6 +134,10 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
   maxOutputSize,
   shape = 'rect',
   labels,
+  initialCoverage,
+  busy: externalBusy = false,
+  onRemove,
+  onReplace,
   onCancel,
   onCrop,
   onLoadError,
@@ -132,7 +151,8 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
   const [frame, setFrame] = useState<HTMLDivElement | null>(null);
   const [image, setImage] = useState<Size | null>(null);
   const [rect, setRect] = useState<Rect | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [encoding, setEncoding] = useState(false);
+  const busy = encoding || externalBusy;
 
   const aspect = aspectProp === 'source' ? null : aspectProp;
   const imageRatio = image ? image.width / image.height : FRAME_FALLBACK_RATIO;
@@ -140,7 +160,7 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
   useEffect(() => {
     setImage(null);
     setRect(null);
-    setBusy(false);
+    setEncoding(false);
   }, [url, isOpen]);
 
   useEffect(() => {
@@ -159,7 +179,7 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
 
   const reset = () => {
     if (image) {
-      setRect(defaultCrop(image, aspect));
+      setRect(defaultCrop(image, aspect, initialCoverage));
     }
   };
 
@@ -170,7 +190,7 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
     }
     const size = { width: el.naturalWidth, height: el.naturalHeight };
     setImage(size);
-    setRect(defaultCrop(size, aspect));
+    setRect(defaultCrop(size, aspect, initialCoverage));
   };
 
   const toImagePoint = (e: PointerEvent<HTMLDivElement>): Point | null => {
@@ -272,7 +292,7 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
     if (!el || !image || !rect || !file) {
       return;
     }
-    setBusy(true);
+    setEncoding(true);
     try {
       const blob = await encodeImageRegion(
         el,
@@ -284,7 +304,7 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
         onCrop(blob);
       }
     } finally {
-      setBusy(false);
+      setEncoding(false);
     }
   };
 
@@ -353,8 +373,9 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
                 key={handle.id}
                 aria-hidden
                 data-crop-handle={handle.id}
-                className={`absolute flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center ${handle.cursor}`}
+                className={`absolute flex size-6 items-center justify-center ${handle.cursor}`}
                 style={{
+                  transform: `translate(${-handle.x * 100}%, ${-handle.y * 100}%)`,
                   left: percent(rect.x + rect.width * handle.x, image.width),
                   top: percent(rect.y + rect.height * handle.y, image.height),
                 }}
@@ -375,16 +396,40 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
         </p>
       )}
       <Dialog.Actions>
-        {labels.reset && (
-          <Button
-            variant="text"
-            disabled={!image || busy}
-            onClick={reset}
-            className="mr-auto"
-          >
-            {labels.reset}
-          </Button>
-        )}
+        <div className="mr-auto flex items-center gap-1">
+          {onRemove && labels.remove && (
+            <Tooltip content={labels.remove} side="top">
+              <Button
+                variant="text"
+                size="icon"
+                aria-label={labels.remove}
+                disabled={busy}
+                onClick={onRemove}
+                className="text-accent-red"
+              >
+                <Trash2Icon size={18} aria-hidden />
+              </Button>
+            </Tooltip>
+          )}
+          {onReplace && labels.replace && (
+            <Tooltip content={labels.replace} side="top">
+              <Button
+                variant="text"
+                size="icon"
+                aria-label={labels.replace}
+                disabled={busy}
+                onClick={onReplace}
+              >
+                <UploadIcon size={18} aria-hidden />
+              </Button>
+            </Tooltip>
+          )}
+          {labels.reset && (
+            <Button variant="text" disabled={!image || busy} onClick={reset}>
+              {labels.reset}
+            </Button>
+          )}
+        </div>
         <Dialog.Close>{labels.cancel}</Dialog.Close>
         <Button disabled={!image || busy} onClick={() => void onConfirm()}>
           {labels.confirm}

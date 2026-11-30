@@ -6,6 +6,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { withToaster } from './_fixtures/track-release';
 import { MOCK_USERS, withMockAuth, withTahtiRouter } from './_lib/decorators';
+import { findDialog } from './_lib/play';
 
 const emptyProfile = {
   id: 'artist-1',
@@ -22,6 +23,30 @@ const filledProfile = {
   backdropUrl: 'https://picsum.photos/seed/tahti-slide-1/1200/300',
 } as ProfileFields;
 
+const sampleImage = (width: number, height: number) =>
+  new Promise<Blob>((resolve, reject) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      reject(new Error('2d canvas unavailable'));
+      return;
+    }
+    const gradient = ctx.createLinearGradient(0, 0, width, height);
+    gradient.addColorStop(0, '#4d96ff');
+    gradient.addColorStop(1, '#ffd93d');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+    canvas.toBlob((blob) => {
+      if (blob) {
+        resolve(blob);
+      } else {
+        reject(new Error('Could not encode sample image'));
+      }
+    }, 'image/png');
+  });
+
 function Header({ initial }: { initial: ProfileFields }) {
   const [profile, setProfile] = useState<ProfileFields | null>(initial);
   return profile ? (
@@ -37,9 +62,34 @@ const meta = {
     docs: {
       description: {
         component:
-          'Top of Studio → Profile → Identity: the profile backdrop as a banner with the profile picture overlapping its lower edge. Each shows a pencil on hover or keyboard focus (always on touch) and opens its change dialog: backdrop upload/replace/remove, or the picture picker (upload, presets, own images, image link, remove, avatar colour when there is no picture). Empty states show an "Add a backdrop" surface and the default artwork.',
+          'Top of Studio → Profile → Identity: the profile backdrop as a banner with the profile picture overlapping its lower edge. Each shows a pencil on hover or keyboard focus (always on touch) and opens its change dialog: a backdrop or picture that is set opens in the crop editor first (trash icon removes it, upload icon opens the upload widget); with none, the upload widget opens. The picture picker (upload, presets, own images, image link, remove, avatar colour when there is no picture). Empty states show an "Add a backdrop" surface and the default artwork.',
       },
     },
+  },
+  beforeEach: () => {
+    const original = window.fetch;
+    window.fetch = async (input, init) => {
+      const url =
+        typeof input === 'string'
+          ? input
+          : input instanceof URL
+            ? input.href
+            : input.url;
+      if (!url.startsWith('https://picsum.photos/')) {
+        return original(input, init);
+      }
+      const sizes = url
+        .split('/')
+        .slice(-2)
+        .map(Number)
+        .filter((value) => Number.isFinite(value));
+      const width = sizes.at(-2) ?? sizes[0] ?? 256;
+      const height = sizes.at(-1) ?? width;
+      return new Response(await sampleImage(width, height));
+    };
+    return () => {
+      window.fetch = original;
+    };
   },
   decorators: [
     withToaster(),
@@ -100,22 +150,35 @@ export const Filled: Story = {
     await userEvent.click(
       canvas.getByRole('button', { name: 'Change backdrop' }),
     );
-    const body = within(document.body);
-    const dialog = await body.findByRole('dialog');
-    await expect(within(dialog).getByTestId('profile-backdrop')).toBeVisible();
+    const editor = await findDialog(canvasElement, 'Crop image');
     await expect(
-      within(dialog).getByRole('button', { name: 'Remove backdrop' }),
+      await editor.findByRole('button', { name: 'Remove image' }),
     ).toBeVisible();
+    await expect(
+      editor.getByRole('button', { name: 'Upload a new image' }),
+    ).toBeVisible();
+    await userEvent.click(
+      editor.getByRole('button', { name: 'Upload a new image' }),
+    );
+    const widget = await findDialog(canvasElement, 'Profile backdrop');
+    await expect(widget.getByText('Replace backdrop')).toBeVisible();
   },
 };
 
 export const FilledPicturePicker: Story = {
-  name: 'Filled - picture picker',
+  name: 'Filled - picture editor and picker',
   args: { initial: filledProfile },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
       canvas.getByRole('button', { name: 'Change profile picture' }),
+    );
+    const editor = await findDialog(canvasElement, 'Crop image');
+    await expect(
+      await editor.findByRole('button', { name: 'Remove image' }),
+    ).toBeVisible();
+    await userEvent.click(
+      editor.getByRole('button', { name: 'Upload a new image' }),
     );
     const body = within(document.body);
     await waitFor(() =>

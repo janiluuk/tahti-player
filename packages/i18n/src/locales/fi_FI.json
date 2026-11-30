@@ -15608,6 +15608,8 @@
       "title": "Rajaa kuva",
       "description": "Piirrä kuvaan alue, joka näkyy. Vedä kahvoista muuttaaksesi kokoa ja alueen sisältä siirtääksesi sitä. Nuolinäppäimet siirtävät, Shift ja nuolet muuttavat kokoa, + ja - zoomaavat.",
       "smallArea": "Alue on pieni, joten kuva voi näyttää epäterävältä.",
+      "remove": "Poista kuva",
+      "replace": "Lataa uusi kuva",
       "reset": "Palauta",
       "cancel": "Peruuta",
       "confirm": "Käytä kuvaa"
