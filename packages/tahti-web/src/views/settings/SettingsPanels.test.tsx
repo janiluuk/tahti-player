@@ -6,13 +6,11 @@ describe('SettingsSectionBody', () => {
   afterEach(cleanup);
 
   it('shows an accessible fallback while a section loads', async () => {
-    render(<SettingsSectionBody section="general" />);
+    render(<SettingsSectionBody section="playback" />);
 
     expect(screen.getByLabelText('Loading settings…')).toBeInTheDocument();
     expect(
-      await screen.findByRole('button', {
-        name: /Full-screen title change/,
-      }),
+      await screen.findByRole('tab', { name: 'Queue' }),
     ).toBeInTheDocument();
     expect(
       screen.queryByLabelText('Loading settings…'),

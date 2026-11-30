@@ -1,7 +1,7 @@
 import { ArchiveIcon, FolderInputIcon, Lock } from 'lucide-react';
 import { useState } from 'react';
 
-import { useTranslation } from '@tahti-player/i18n';
+import { useTranslation, type TFunction } from '@tahti-player/i18n';
 import {
   Button,
   ButtonLink,
@@ -14,6 +14,11 @@ import {
 import { fetchStudioSounds } from '../../api/studio';
 import type { StudioSound } from '../../api/studio-types';
 import {
+  LibraryMetaPills,
+  libraryStatusPill,
+  type LibraryMetaPill,
+} from '../../components/library/LibraryMetaPills';
+import {
   PageEmpty,
   PageError,
   PageErrorBanner,
@@ -24,6 +29,7 @@ import { StashFilesPanel } from '../../components/StashFilesPanel';
 import { StudioGate } from '../../components/StudioGate';
 import { StudioPanel } from '../../components/StudioPanel';
 import { TrackEditDialog } from '../../components/TrackEditDialog';
+import { contentTypeLabel } from '../../content/contentTypes';
 import { hasStudioAccess } from '../../lib/accountRoles';
 import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
 import { useAuthModalStore } from '../../stores/authModalStore';
@@ -40,6 +46,21 @@ function stashTracks(sounds: StudioSound[]): StudioSound[] {
       item.visibility === 'UNLISTED' ||
       item.isPublic === false,
   );
+}
+
+function stashTrackPills(
+  item: StudioSound,
+  t: TFunction<'web'>,
+): LibraryMetaPill[] {
+  const status = libraryStatusPill(item.status, t);
+  return [
+    {
+      id: 'type',
+      label: contentTypeLabel(item.contentType ?? 'TRACK'),
+      color: 'blue',
+    },
+    ...(status ? [status] : []),
+  ];
 }
 
 function ListenerStash({ embedded }: { embedded: boolean }) {
@@ -187,9 +208,10 @@ export function StudioStashView({ embedded = false }: { embedded?: boolean }) {
                 >
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{item.title}</p>
-                    <p className="text-foreground-secondary text-xs">
-                      {item.contentType ?? 'Track'} · {item.status}
-                    </p>
+                    <LibraryMetaPills
+                      className="mt-1"
+                      pills={stashTrackPills(item, t)}
+                    />
                   </div>
                   <EditIconButton
                     variant="text"

@@ -39,6 +39,7 @@ import {
   type StatusFilter,
   type VisibilityFilter,
 } from './studioSoundsFilters';
+import { toggleSoundPlayback } from './toggleSoundPlayback';
 
 export type {
   ContentTypeFilter,
@@ -442,6 +443,9 @@ export function useStudioSoundsState() {
     setBusyId(null);
   };
 
+  const togglePlayItem = (id: string, title: string) =>
+    toggleSoundPlayback(id, () => void playItem(id, title));
+
   const playEmbedItem = (item: StudioSound, opts?: { queue?: boolean }) => {
     const hearthis = playableFromStudioHearthis(item);
     if (hearthis) {
@@ -645,6 +649,7 @@ export function useStudioSoundsState() {
     filtered,
     pinnedCount,
     playItem,
+    togglePlayItem,
     playEmbedItem,
     downloadItem,
     togglePin,

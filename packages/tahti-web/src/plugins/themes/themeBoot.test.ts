@@ -47,6 +47,27 @@ describe('theme-boot.js', () => {
     expect(root.getAttribute('data-theme')).toBeNull();
   });
 
+  it('follows the system color scheme on a first visit and in system mode', () => {
+    const original = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      matches: query.includes('dark'),
+    })) as typeof window.matchMedia;
+    try {
+      runBoot();
+      expect(root.getAttribute('data-theme')).toBe('dark');
+      root.removeAttribute('data-theme');
+      storeBag({ themeId: 'nuclear:lagoon', colorMode: 'system' });
+      runBoot();
+      expect(root.getAttribute('data-theme')).toBe('dark');
+      root.removeAttribute('data-theme');
+      storeBag({ themeId: 'nuclear:lagoon', colorMode: 'light' });
+      runBoot();
+      expect(root.getAttribute('data-theme')).toBeNull();
+    } finally {
+      window.matchMedia = original;
+    }
+  });
+
   it('paints the cached CSS of the stored custom theme', () => {
     bakeDefaultStyle();
     storeBag({ themeId: 'custom:dracula', colorMode: 'dark' });

@@ -24,6 +24,7 @@ import { PageEmpty, PageError } from '../../components/PageStates';
 import { RestrictionNotice } from '../../components/RestrictionNotice';
 import { StudioGate } from '../../components/StudioGate';
 import { WaveformSeekbar } from '../../components/tahti/WaveformSeekbar';
+import { UploadVisibilityControl } from '../../components/UploadVisibilityControl';
 import {
   UPLOAD_AUDIO_ACCEPT,
   UPLOAD_AUDIO_FORMATS_LABEL,
@@ -139,6 +140,7 @@ export function StudioUploadView() {
   const duration = usePlayerStore((state) => state.duration);
   const playbackStatus = usePlayerStore((state) => state.status);
   const [file, setFile] = useState<File | null>(null);
+  const [isPublic, setIsPublic] = useState(true);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [recordings, setRecordings] = useState<RecentBroadcast[]>([]);
@@ -200,7 +202,7 @@ export function StudioUploadView() {
     setBusy(true);
     setMessage(null);
     try {
-      const result = await uploadSoundFile({ file });
+      const result = await uploadSoundFile({ file, isPublic });
       if (!result.ok) {
         setMessage(result.error);
         return;
@@ -249,6 +251,12 @@ export function StudioUploadView() {
                 <p className="text-foreground-secondary mt-3 text-xs">
                   {t('studioUploadView.uploadFirstAndWeLl')}
                 </p>
+                <div className="mt-3">
+                  <UploadVisibilityControl
+                    isPublic={isPublic}
+                    onChange={setIsPublic}
+                  />
+                </div>
                 {message && <InlineError>{message}</InlineError>}
                 <div className="mt-3 flex flex-wrap gap-2">
                   <Button

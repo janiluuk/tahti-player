@@ -5,7 +5,6 @@ import {
   HistoryIcon,
   ListOrderedIcon,
   MicIcon,
-  RadioIcon,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
@@ -56,10 +55,7 @@ import {
 import { FavoriteStationsRow } from '../components/radio/FavoriteStationsRow';
 import { RadioBookedShowsPanel } from '../components/radio/RadioBookedShowsPanel';
 import { RadioFeaturedPanel } from '../components/radio/RadioFeaturedPanel';
-import {
-  RadioPlayButton,
-  RadioStationActions,
-} from '../components/radio/RadioHeroControls';
+import { RadioStationActions } from '../components/radio/RadioHeroControls';
 import {
   formatRadioAgo,
   RadioJustPlayedPanel,
@@ -76,12 +72,13 @@ import { StationUnavailableNotice } from '../components/StationUnavailableNotice
 import { OnAirBadge } from '../components/tahti/OnAirBadge';
 import { TrackInfoDialog, type TrackInfo } from '../components/TrackInfoDialog';
 import { usePolling } from '../hooks/usePolling';
+import { usePlayerStationNowPlaying } from '../hooks/useStationNowPlaying';
 import { hasAccountRole } from '../lib/accountRoles';
 import { dateLocaleTag } from '../lib/locale';
 import { RADIO_TABS, radioTabFromSearch } from '../lib/radioTabs';
 import { useAuthStore } from '../stores/authStore';
 import { useLibraryStore } from '../stores/libraryStore';
-import { usePlayerStore } from '../stores/playerStore';
+import { playableFromQueueItem, usePlayerStore } from '../stores/playerStore';
 
 const UPCOMING_WINDOW_DAYS = 14;
 const UPCOMING_LIMIT = 8;
@@ -138,6 +135,7 @@ export function RadioView() {
   const playerStatus = usePlayerStore((s) => s.status);
   const setPlayerStatus = usePlayerStore((s) => s.setStatus);
   const queue = usePlayerStore((s) => s.queue);
+  const restoredPending = usePlayerStore((s) => s.restoredPending);
   const toggleFavoriteChannel = useLibraryStore((s) => s.toggleFavoriteChannel);
   const favorited = useLibraryStore((s) =>
     s.favoriteChannels.some((c) => c.slug === TAHTI_RADIO_SLUG),
@@ -308,6 +306,23 @@ export function RadioView() {
   const isRadioPlaying =
     isRadioCurrent &&
     (playerStatus === 'playing' || playerStatus === 'loading');
+
+  const otherQueueItem =
+    offRotation && currentId !== restoredPending && playerStatus !== 'idle'
+      ? queue.find((item) => item.id === currentId)
+      : undefined;
+  const otherPlayable = otherQueueItem
+    ? playableFromQueueItem(otherQueueItem)
+    : null;
+  const otherStationNow = usePlayerStationNowPlaying(otherPlayable);
+  const otherIsStation = otherPlayable?.kind === 'radio';
+  const otherCurrent: RadioOverlayItem | null = otherPlayable
+    ? {
+        title: otherStationNow?.title ?? otherPlayable.title,
+        subtitle: otherStationNow?.artist ?? otherPlayable.artist,
+        artworkUrl: otherPlayable.coverUrl ?? null,
+      }
+    : null;
 
   const playStation = () => {
     if (isRadioCurrent) {
@@ -502,8 +517,12 @@ export function RadioView() {
           <RadioPlayerWidget
             station={station}
             logoUrl={stationLogo}
-            artworkUrl={overlayCurrent?.artworkUrl ?? null}
-            liveChannel={memberLive}
+            artworkUrl={
+              otherCurrent
+                ? (otherCurrent.artworkUrl ?? null)
+                : (overlayCurrent?.artworkUrl ?? null)
+            }
+            liveChannel={otherCurrent ? null : memberLive}
             online={online}
             offlineContent={
               <PageEmpty
@@ -524,11 +543,19 @@ export function RadioView() {
             }
             info={
               <RadioNowPlayingOverlay
-                label={memberLive ? t('radio.liveNow') : t('radio.nowPlaying')}
-                current={overlayCurrent}
-                next={overlayNext}
+                label={
+                  otherCurrent
+                    ? otherIsStation
+                      ? t('radio.onOtherStation')
+                      : t('radio.nowPlaying')
+                    : memberLive
+                      ? t('radio.liveNow')
+                      : t('radio.nowPlaying')
+                }
+                current={otherCurrent ?? overlayCurrent}
+                next={otherCurrent ? null : overlayNext}
                 onCurrentInfo={
-                  !memberLive && nowPlaying
+                  !otherCurrent && !memberLive && nowPlaying
                     ? () =>
                         setInfoTrack({
                           title: nowPlaying.title,
@@ -541,27 +568,10 @@ export function RadioView() {
                 }
               />
             }
-            playControl={
-              <>
-                <RadioPlayButton
-                  playing={isRadioPlaying}
-                  playLabel={t('radio.playRadio')}
-                  pauseLabel={t('radio.pauseRadio')}
-                  onToggle={playStation}
-                />
-                {offRotation ? (
-                  <Button
-                    size="sm"
-                    onClick={playStation}
-                    className="gap-1.5 shadow-md"
-                    data-testid="radio-back-to-rotation"
-                  >
-                    <RadioIcon size={15} aria-hidden />
-                    {t('radio.backToRadio')}
-                  </Button>
-                ) : null}
-              </>
-            }
+            onPlay={otherCurrent ? undefined : playStation}
+            isPlaying={isRadioPlaying}
+            playLabel={t('radio.playRadio')}
+            pauseLabel={t('radio.pauseRadio')}
             actions={
               <RadioStationActions
                 favorited={favorited}
@@ -580,6 +590,8 @@ export function RadioView() {
                 editPlaylistLabel={
                   canEditPlaylist ? t('radio.editPlaylist') : undefined
                 }
+                onBackToRadio={offRotation ? playStation : undefined}
+                backToRadioLabel={t('radio.backToRadio')}
               />
             }
             notice={

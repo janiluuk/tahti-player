@@ -1,8 +1,9 @@
 import { useNavigate } from '@tanstack/react-router';
+import { DownloadIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { useTranslation, type TFunction } from '@tahti-player/i18n';
-import { Button, Card, CardGrid } from '@tahti-player/ui';
+import { Badge, Button, Dialog } from '@tahti-player/ui';
 
 import type { ConnectionStatus, IntegrationId } from '../../../api/sources';
 import { servicePluginsForCategory } from '../../../components/plugin-store/serviceCatalog';
@@ -39,6 +40,15 @@ const UPLOAD_SOURCES = (importSourcePlugins as ImportSourcePlugin[]).filter(
       Boolean(source.studioDeepLink)),
 );
 
+const DIALOG_SOURCES: ImportSourcePlugin[] = [
+  ...UPLOAD_SOURCES,
+  ...(importSourcePlugins as ImportSourcePlugin[]).filter(
+    (source) =>
+      (WIZARD_SERVICES as readonly string[]).includes(source.id) &&
+      !UPLOAD_SOURCES.some((known) => known.id === source.id),
+  ),
+];
+
 function sourceSubtitle(
   source: ImportSourcePlugin,
   status: ConnectionStatus | undefined,
@@ -70,10 +80,11 @@ export function UploadSourceWidgets() {
   const [selectedId, setSelectedId] = useState<IntegrationId | null>(null);
   const [wizard, setWizard] = useState<WizardService | 'pick' | null>(null);
   const [statusTick, setStatusTick] = useState(0);
+  const [pickerOpen, setPickerOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    for (const source of UPLOAD_SOURCES) {
+    for (const source of DIALOG_SOURCES) {
       if (source.kind !== 'oauth') {
         continue;
       }
@@ -98,6 +109,21 @@ export function UploadSourceWidgets() {
 
   const selectedPlugin = selectedId ? configurePluginFor(selectedId) : null;
 
+  const choose = (source: ImportSourcePlugin) => {
+    const status = statuses[source.id];
+    setPickerOpen(false);
+    const wizardService = WIZARD_SERVICES.find((id) => id === source.id);
+    if (wizardService && status?.configured !== false) {
+      setWizard(wizardService);
+      return;
+    }
+    if (configurePluginFor(source.id)) {
+      setSelectedId(source.id);
+    } else if (source.studioDeepLink) {
+      void navigate({ to: source.studioDeepLink });
+    }
+  };
+
   return (
     <section aria-labelledby="source-widgets-title">
       <h2
@@ -106,41 +132,59 @@ export function UploadSourceWidgets() {
       >
         {t('library.uploadSourcesTitle')}
       </h2>
-      <Button className="mb-3" onClick={() => setWizard('pick')}>
-        {t('library.importWizardOpen')}
+      <Button
+        variant="secondary"
+        className="gap-2"
+        data-testid="import-open"
+        onClick={() => setPickerOpen(true)}
+      >
+        <DownloadIcon size={16} aria-hidden />
+        {t('library.importButton')}
       </Button>
-      <CardGrid className="grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]">
-        {UPLOAD_SOURCES.map((source) => {
-          const status = statuses[source.id];
-          return (
-            <Card
-              key={source.id}
-              title={source.name}
-              subtitle={sourceSubtitle(source, status, t)}
-              image={<SourceServiceIcon id={source.id} />}
-              className={
-                source.kind === 'oauth' && !status?.connected
-                  ? 'opacity-60 grayscale'
-                  : undefined
-              }
-              onClick={() => {
-                const wizardService = WIZARD_SERVICES.find(
-                  (id) => id === source.id,
-                );
-                if (wizardService && status?.configured !== false) {
-                  setWizard(wizardService);
-                  return;
-                }
-                if (configurePluginFor(source.id)) {
-                  setSelectedId(source.id);
-                } else if (source.studioDeepLink) {
-                  void navigate({ to: source.studioDeepLink });
-                }
-              }}
-            />
-          );
-        })}
-      </CardGrid>
+      {pickerOpen ? (
+        <Dialog
+          isOpen
+          onClose={() => setPickerOpen(false)}
+          title={t('library.importPickerTitle')}
+          description={t('library.importPickerHint')}
+        >
+          <ul
+            className="mt-3 flex flex-col gap-2 sm:grid sm:grid-cols-2"
+            data-testid="import-source-list"
+          >
+            {DIALOG_SOURCES.map((source) => {
+              const status = statuses[source.id];
+              const dimmed = source.kind === 'oauth' && !status?.connected;
+              return (
+                <li key={source.id}>
+                  <Button
+                    variant="secondary"
+                    size="flexible"
+                    className="w-full justify-start gap-3 px-3 py-2.5 text-left"
+                    data-testid={`import-source-${source.id}`}
+                    onClick={() => choose(source)}
+                  >
+                    <span className="size-10 shrink-0 overflow-hidden rounded-lg">
+                      <SourceServiceIcon id={source.id} />
+                    </span>
+                    <span className="flex min-w-0 flex-col items-start gap-1">
+                      <span className="truncate font-semibold">
+                        {source.name}
+                      </span>
+                      <Badge
+                        variant="pill"
+                        color={dimmed ? 'secondary' : 'green'}
+                      >
+                        {sourceSubtitle(source, status, t)}
+                      </Badge>
+                    </span>
+                  </Button>
+                </li>
+              );
+            })}
+          </ul>
+        </Dialog>
+      ) : null}
       {selectedPlugin ? (
         <ConfigureDialogHost.Provider
           value={{

@@ -46,6 +46,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'On Tahti Radio the play and pause button now sits on the cover and appears when you point at it, instead of in a corner. When the song or the visuals change, the old title, cover and visuals fade out as the new ones fade in, instead of blinking.',
+          'On a phone, Tahti Radio’s small player shows the whole cover as a square with the song and artist beside it, and the buttons fit without crowding the text.',
           'The full schedule uses the whole screen and is easier to read at a glance: today stands out, your shows, live sets and talks each have their own colour with a small legend above the week, and the extra help text under the calendar is gone.',
           'Tahti Radio’s player opens and closes without flickering, the full cover shows in the small player too, and the visuals behind it change with each song while sticking to calm, slow styles. If you play a song from the radio lists, a Back to radio button takes you straight back to the broadcast. The Up next list no longer repeats the song that is playing, and in Finnish the tab is now called Tulossa.',
           'The browser tab shows the Tahti star logo, the same one as at the top of the page.',
@@ -107,6 +109,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'library',
         label: 'Library',
         highlights: [
+          'Stash files and media in your Library show their type, size, status and shares as small coloured pills that wrap neatly on a phone, instead of a plain line of text.',
           'Every channel you follow or favorite is in one place, Library → Following, so you no longer check two lists.',
           'Your listening history lives only in Library → History, and old History links still take you there.',
         ],
@@ -115,6 +118,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'In Studio → Sounds, pressing pause on a track’s cover now pauses it for good, instead of pausing for a moment and playing on.',
+          'The Upload page on a phone is tidy: one Import button opens a clear list of services, each with a sensible-sized icon and its connection status, instead of a wall of huge tiles.',
           'My venues uses the whole page: venues sit side by side as cards with a cover picture (default artwork until you add a photo), verification and show status as coloured pills, and Book a show, Edit and Public page on one row.',
           'Background videos can get a live effect - chroma drift, kaleidoscope, mosaic, edge glow or liquid - that can follow your music or move on its own. Pick it in the Channel Designer, below your background video. Background videos can now be up to 30 MB.',
           'Uploading a file that is not a real image, or one too large to open, now tells you straight away instead of leaving a picture that never shows.',
@@ -146,6 +151,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'Settings → Playback is split into tabs: Output, Queue, Player and Radio, so volume, shuffle, the full-screen title animation and your radio stations each have their own place instead of one long page.',
           'Status pills (Verified, Scheduled, Live and the rest) are easy to read in every theme, including Gruvbox light: a soft tint of the colour with darker text and a matching outline, instead of dark text on a strong colour.',
           'Buttons are easier to read on the default Gruvbox theme: light-cream text on a deeper orange instead of black on orange. Only the main action on a screen stands out in orange; everyday actions like copy, play in a feed, approve in a list or close use the calmer secondary style. Buttons on artist and channel headers now take their colours from the header itself, so they stay readable on any backdrop.',
           'App preferences are easier to scan: General holds language and the full-screen title animation, Themes offers light or dark with a shorter palette list, and Add-ons opens straight on available choices when nothing is installed. Web Playback no longer lists desktop-only controls.',

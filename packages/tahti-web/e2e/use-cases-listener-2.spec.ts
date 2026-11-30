@@ -95,6 +95,7 @@ test.describe('listener', () => {
   }) => {
     await open(page, '/settings/playback');
     const dialog = page.getByRole('dialog', { name: 'Settings' });
+    await dialog.getByRole('tab', { name: 'Player' }).click();
     const keepOn = dialog.getByRole('switch', {
       name: 'Keep the screen on in full screen',
     });
@@ -103,10 +104,12 @@ test.describe('listener', () => {
     await expect(keepOn).not.toHaveAttribute('aria-checked', before ?? '');
     const after = await keepOn.getAttribute('aria-checked');
     await page.reload();
+    const reloaded = page.getByRole('dialog', { name: 'Settings' });
+    await reloaded.getByRole('tab', { name: 'Player' }).click();
     await expect(
-      page
-        .getByRole('dialog', { name: 'Settings' })
-        .getByRole('switch', { name: 'Keep the screen on in full screen' }),
+      reloaded.getByRole('switch', {
+        name: 'Keep the screen on in full screen',
+      }),
     ).toHaveAttribute('aria-checked', after ?? '');
   });
 });

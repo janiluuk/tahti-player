@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { isExcludedFromTahtiSelects } from '../lib/tahtiSelectsTracks';
 import { fetchDirectory, fetchProfile } from './client';
 import { apiBase } from './http';
 import { mockLatestTracks, mockNewToYou, mockTopTracks } from './mock';
@@ -485,7 +486,12 @@ export async function fetchTahtiSelects(): Promise<{
     const { items } = await getJson<{ items: WireGalleryItem[] }>(
       '/api/v1/tahti-selects/gallery',
     );
-    return { data: items.map(galleryItemToTrack), meta: { source: 'api' } };
+    return {
+      data: items
+        .filter((item) => !isExcludedFromTahtiSelects(item))
+        .map(galleryItemToTrack),
+      meta: { source: 'api' },
+    };
   } catch (err) {
     return { data: [], meta: failMeta(err) };
   }

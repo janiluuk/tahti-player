@@ -7,6 +7,7 @@ import { Box, MediaArtwork } from '@tahti-player/ui';
 import type { PublicChannel } from '../../api/types';
 import { cn } from '../../lib/cn';
 import { radioVisualizerRotation } from '../../lib/radioVisualizer';
+import { useFadeGhost } from '../../lib/useFadeGhost';
 import { ChannelVisualizer } from '../ChannelVisualizer';
 
 export type RadioHeroLiveChannel = { slug: string; name: string };
@@ -27,7 +28,10 @@ export function RadioVisualizerHero({
   liveChannel = null,
   info,
   actions,
-  playControl,
+  onPlay,
+  isPlaying = false,
+  playLabel,
+  pauseLabel,
   embedded = false,
   compact = false,
 }: {
@@ -37,9 +41,12 @@ export function RadioVisualizerHero({
   liveChannel?: RadioHeroLiveChannel | null;
   info: ReactNode;
   actions: ReactNode;
-  /** Rendered in the bottom-left corner of the expanded hero; the compact
-   * strip leaves it to the parent. */
-  playControl?: ReactNode;
+  /** Play / pause lives on the cover as MediaArtwork's hover control. Not
+   * passed while something other than the station plays. */
+  onPlay?: () => void;
+  isPlaying?: boolean;
+  playLabel?: string;
+  pauseLabel?: string;
   embedded?: boolean;
   /** Short strip with a small logo, for the minimized player widget. */
   compact?: boolean;
@@ -47,32 +54,68 @@ export function RadioVisualizerHero({
   const { t } = useTranslation('web');
   const thumbClass =
     'bg-surface-secondary rounded-xl shadow-lg ring-1 ring-white/15';
-  const compactThumbClass = 'bg-surface-secondary rounded-none text-2xl';
-  const expandedSizeClass =
-    'size-28 min-w-28 text-3xl sm:size-44 sm:min-w-44 sm:text-5xl';
-  const artworkSize = compact ? 'fill' : 'md';
-  const artworkClass = compact
-    ? compactThumbClass
-    : cn(thumbClass, expandedSizeClass);
+  const compactThumbClass =
+    'bg-surface-secondary rounded-lg text-2xl sm:rounded-none';
+  const expandedSizeClass = 'size-28 text-3xl sm:size-44 sm:text-5xl';
+  const artworkClass = compact ? compactThumbClass : thumbClass;
   const coverKey = artworkUrl || logoUrl || 'station';
   const mode = radioVisualizerRotation(station.slug, coverKey);
+  const coverSrc = artworkUrl || (liveChannel ? null : logoUrl);
+  const ghostCoverSrc = useFadeGhost(coverSrc, 760);
+  const ghostMode = useFadeGhost(mode, 760);
+  const renderCover = () => (
+    <MediaArtwork
+      size="fill"
+      renditionWidth={COVER_RENDITION_WIDTH}
+      src={coverSrc}
+      alt={liveChannel || artworkUrl ? '' : 'Tahti Radio'}
+      seed={liveChannel?.slug}
+      fit={liveChannel || artworkUrl ? 'cover' : 'contain'}
+      className={cn(artworkClass, !liveChannel && 'font-bold tracking-tight')}
+      placeholder={liveChannel ? undefined : 'TR'}
+      onPlay={onPlay}
+      isPlaying={isPlaying}
+      isCurrent
+      hideActivePlay
+      playLabel={playLabel}
+      pauseLabel={pauseLabel}
+    />
+  );
   const body = (
     <>
       {/* Fixed at the expanded height and centred, so opening or closing the
           player only moves and clips the canvas. Resizing it would clear the
-          WebGL/2D bitmap on every frame of the height transition. */}
-      <div
-        key={mode}
-        className="tahti-radio-cover-change absolute inset-x-0 top-1/2 h-[340px] -translate-y-1/2 sm:h-[440px]"
-        data-visualizer-mode={mode}
-      >
-        <ChannelVisualizer
-          preset={mode}
-          colorSchemeJson={station.colorSchemeJson}
-          visualSettingsJson={station.visualSettingsJson}
-          showModeButtons={false}
-          className="size-full"
-        />
+          WebGL/2D bitmap on every frame of the height transition. A change of
+          visualizer fades the old canvas out over the new one. */}
+      <div className="absolute inset-x-0 top-1/2 h-[340px] -translate-y-1/2 sm:h-[440px]">
+        <div
+          key={mode}
+          className="absolute inset-0"
+          data-visualizer-mode={mode}
+        >
+          <ChannelVisualizer
+            preset={mode}
+            colorSchemeJson={station.colorSchemeJson}
+            visualSettingsJson={station.visualSettingsJson}
+            showModeButtons={false}
+            className="size-full"
+          />
+        </div>
+        {ghostMode ? (
+          <div
+            key={`ghost-${ghostMode}`}
+            aria-hidden
+            className="tahti-radio-ghost absolute inset-0"
+          >
+            <ChannelVisualizer
+              preset={ghostMode}
+              colorSchemeJson={station.colorSchemeJson}
+              visualSettingsJson={station.visualSettingsJson}
+              showModeButtons={false}
+              className="size-full"
+            />
+          </div>
+        ) : null}
       </div>
       <div
         aria-hidden
@@ -82,7 +125,7 @@ export function RadioVisualizerHero({
         className={cn(
           'relative z-10 flex flex-1 p-4',
           compact
-            ? 'items-end gap-4 pr-24 sm:gap-6 sm:pr-36'
+            ? 'items-center gap-3 p-3 sm:items-end sm:gap-6 sm:p-4'
             : 'flex-col justify-end gap-5 sm:p-6',
         )}
       >
@@ -93,13 +136,12 @@ export function RadioVisualizerHero({
           )}
         >
           <div
-            key={coverKey}
             data-testid="radio-station-logo"
             className={cn(
-              'tahti-radio-cover-change shrink-0',
+              'relative shrink-0',
               compact
-                ? 'relative -my-4 -ml-4 w-24 self-stretch overflow-hidden sm:w-52'
-                : 'self-end',
+                ? 'size-24 self-center overflow-hidden rounded-lg shadow-lg ring-1 ring-white/15 sm:-my-4 sm:-ml-4 sm:size-auto sm:w-52 sm:self-stretch sm:rounded-none sm:shadow-none sm:ring-0'
+                : cn('self-end', expandedSizeClass),
             )}
           >
             {liveChannel ? (
@@ -109,39 +151,39 @@ export function RadioVisualizerHero({
                 aria-label={t('radio.openLiveChannel', {
                   name: liveChannel.name,
                 })}
-                className={compact ? 'absolute inset-0 block' : 'block'}
+                className="absolute inset-0 block"
               >
-                <MediaArtwork
-                  size={artworkSize}
-                  renditionWidth={COVER_RENDITION_WIDTH}
-                  src={artworkUrl}
-                  alt=""
-                  seed={liveChannel.slug}
-                  fit="cover"
-                  className={artworkClass}
-                />
+                {renderCover()}
               </Link>
             ) : (
-              <MediaArtwork
-                size={artworkSize}
-                renditionWidth={COVER_RENDITION_WIDTH}
-                src={artworkUrl || logoUrl}
-                alt={artworkUrl ? '' : 'Tahti Radio'}
-                fit={artworkUrl ? 'cover' : 'contain'}
-                className={cn(artworkClass, 'font-bold tracking-tight')}
-                placeholder="TR"
-              />
+              renderCover()
             )}
+            {ghostCoverSrc ? (
+              <div
+                key={`ghost-${ghostCoverSrc}`}
+                aria-hidden
+                className="tahti-radio-ghost absolute inset-0 z-10"
+              >
+                <MediaArtwork
+                  size="fill"
+                  renditionWidth={COVER_RENDITION_WIDTH}
+                  src={ghostCoverSrc}
+                  alt=""
+                  fit={ghostCoverSrc === logoUrl ? 'contain' : 'cover'}
+                  className={artworkClass}
+                />
+              </div>
+            ) : null}
           </div>
           <div
             className={cn(
               'flex min-w-0 flex-1 flex-col gap-4',
-              compact ? 'pl-2' : 'self-end',
+              compact ? 'sm:pl-2' : 'self-end',
             )}
           >
             {info}
             {compact ? (
-              <div className="flex flex-wrap items-center gap-3 py-1">
+              <div className="flex flex-wrap items-center gap-2 py-1 sm:gap-3">
                 {actions}
               </div>
             ) : null}
@@ -152,7 +194,6 @@ export function RadioVisualizerHero({
             className="flex flex-wrap items-center gap-4 pt-1"
             data-testid="radio-hero-controls"
           >
-            {playControl}
             {actions}
           </div>
         )}

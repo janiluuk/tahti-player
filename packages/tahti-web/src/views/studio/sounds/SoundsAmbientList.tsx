@@ -283,7 +283,7 @@ function toHostedListItem(
     retryingId: string | null;
   },
 ): AmbientTrackListItem {
-  const { playItem, playEmbedItem } = state;
+  const { togglePlayItem, playEmbedItem } = state;
   const embedSrc =
     item.embedProvider && item.embedUri
       ? embedSrcFor(item.embedProvider, item.embedUri)
@@ -332,7 +332,7 @@ function toHostedListItem(
             playEmbedItem(item);
             return;
           }
-          void playItem(item.id, item.title);
+          togglePlayItem(item.id, item.title);
         },
     actions: <SoundRowActions item={item} state={state} />,
   };

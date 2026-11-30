@@ -39,7 +39,7 @@ export function LibraryItemRow({
             <p className="text-foreground-secondary text-xs">{subtitle}</p>
           ) : null}
           {meta ? (
-            <p className="text-foreground-secondary mt-1 text-xs">{meta}</p>
+            <div className="text-foreground-secondary mt-1 text-xs">{meta}</div>
           ) : null}
         </div>
       </div>

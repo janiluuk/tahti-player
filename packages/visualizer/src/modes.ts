@@ -1,4 +1,12 @@
-export type AdvancedMode = 'oscilloscope' | 'spectrum' | 'radial' | 'quantum';
+export type AdvancedMode =
+  | 'oscilloscope'
+  | 'spectrum'
+  | 'radial'
+  | 'quantum'
+  | 'mirror'
+  | 'rings'
+  | 'dots'
+  | 'sunburst';
 export type CymaticsMode =
   'orb' | 'cymatics' | 'landscape-chrome' | 'landscape-ferrofluid';
 
@@ -9,6 +17,10 @@ export const ADVANCED_MODES: readonly AdvancedMode[] = [
   'spectrum',
   'radial',
   'quantum',
+  'mirror',
+  'rings',
+  'dots',
+  'sunburst',
 ] as const;
 
 export const CYMATICS_MODES: readonly CymaticsMode[] = [
@@ -28,6 +40,10 @@ export const VISUALIZER_MODE_LABELS: Record<VisualizerMode, string> = {
   spectrum: 'Spectrum',
   radial: 'Radial',
   quantum: 'Quantum Lattice',
+  mirror: 'Mirror',
+  rings: 'Rings',
+  dots: 'Dot Matrix',
+  sunburst: 'Sunburst',
   orb: 'Orb',
   cymatics: 'Cymatics',
   'landscape-chrome': 'Landscape Chrome',

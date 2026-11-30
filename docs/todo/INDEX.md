@@ -12,6 +12,7 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 | Status  | File | One-line |
 | ------- | ---- | -------- |
 | partial | [beta-launch-findings.md](beta-launch-findings.md) | Channel blocks packing regression covered; left: beta content cleanup + live beta checks |
+| open    | [signup-to-first-upload-audit.md](signup-to-first-upload-audit.md) | UX audit Join → verify → onboarding → first upload: P0 (no resend-verification path, first upload public (private toggle shipped), no terms step, hCaptcha vs signup, dev copy on /verify), P1 and P2 findings |
 | open    | [final-season-hardening.md](final-season-hardening.md) | Batch A/B + CSP embed/sandbox + SR code-audit (next-30 pressed/Connecting/Jam/i18n); API-edge CSP enforced in tahti-org#1159; left: CSRF/CORS (tahti-org), real screen-reader run |
 | partial | [first-100-users-infra.md](first-100-users-infra.md) | Verified on vimage 2026-11-02: rate limits fail closed, disk fine; backup restore test + vimage6 push fixed in tahti-org#1042; left: leaked restore containers, MinIO mirror + DR alias |
 | partial | [radio-nova-nrj-playback.md](radio-nova-nrj-playback.md) | Production presets use the direct CORS-enabled Bauer URLs (checked 2026-11-29); left: disable NRJ preset, real-browser play check of Nova |

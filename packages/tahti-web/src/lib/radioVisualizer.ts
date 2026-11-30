@@ -26,6 +26,8 @@ export const CALM_RADIO_MODES: readonly VisualizerMode[] = [
   'cymatics',
   'landscape-chrome',
   'landscape-ferrofluid',
+  'rings',
+  'sunburst',
 ];
 
 /** The radio player's visualizer moves to another calm mode with each new

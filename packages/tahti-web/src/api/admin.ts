@@ -3,6 +3,7 @@ import { apiBase, getJson } from './http';
 import { listMockCommerceAudit } from './mock-commerce-ledger';
 import { failMeta, isForceMock } from './mode';
 
+export * from './admin/admin-adoption-stats';
 export * from './admin/admin-announcements';
 export * from './admin/admin-beta';
 export * from './admin/admin-community-stats';

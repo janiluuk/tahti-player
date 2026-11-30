@@ -14,6 +14,7 @@ import {
 
 import { uploadSoundFile } from '../api/studio';
 import { UPLOAD_AUDIO_ACCEPT } from '../lib/uploadAudioFormats';
+import { UploadVisibilityControl } from './UploadVisibilityControl';
 
 type Props = {
   isOpen: boolean;
@@ -26,12 +27,14 @@ export function UploadTrackDialog({ isOpen, onClose, onUploaded }: Props) {
   const navigate = useNavigate();
   const [title, setTitle] = useState('');
   const [file, setFile] = useState<File | null>(null);
+  const [isPublic, setIsPublic] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const reset = () => {
     setTitle('');
     setFile(null);
+    setIsPublic(true);
     setBusy(false);
     setError(null);
   };
@@ -52,6 +55,7 @@ export function UploadTrackDialog({ isOpen, onClose, onUploaded }: Props) {
     const result = await uploadSoundFile({
       file,
       title: title.trim() || fallbackTitle,
+      isPublic,
     });
     setBusy(false);
     if (!result.ok) {
@@ -100,6 +104,7 @@ export function UploadTrackDialog({ isOpen, onClose, onUploaded }: Props) {
             selectedFiles={file ? [file] : []}
             onFiles={(files) => setFile(files[0] ?? null)}
           />
+          <UploadVisibilityControl isPublic={isPublic} onChange={setIsPublic} />
           {error && <InlineError>{error}</InlineError>}
         </div>
         <Dialog.Actions>

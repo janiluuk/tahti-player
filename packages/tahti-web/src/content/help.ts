@@ -127,7 +127,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         body: [
           'Choose Open full-screen player (or press V) for a large view with artwork and the visualizer. Swipe left or right to change track; Minimize player closes it.',
           'Driving mode gives big, simple controls. Settings → Playback → Keep the screen on in full screen stops a phone from dimming while it plays.',
-          'Settings → Appearance → Full-screen title change picks how the track name changes: Fade, Slide up, Soft scale, or Slide sideways. With reduced motion on, it changes without movement.',
+          'Settings → Playback → Player → Full-screen title change picks how the track name changes: Fade, Slide up, Soft scale, or Slide sideways. With reduced motion on, it changes without movement.',
         ],
       },
       {
@@ -926,8 +926,8 @@ export const HELP_ARTICLES: HelpArticle[] = [
       {
         heading: 'Playback and appearance',
         body: [
-          'Playback: volume, shuffle, repeat, volume normalization, skip duration, keep the screen on in full screen, and your radio stations. Its Integrations tab has scrobbling to ListenBrainz and Last.fm.',
-          'Appearance: language, Full-screen title change, and themes.',
+          'Playback has tabs: Output (volume, mute, normalization), Queue (shuffle, repeat, skip duration), Player (Full-screen title change, keep the screen on) and Radio (channel autoplay and your radio stations). Its Integrations tab has scrobbling to ListenBrainz and Last.fm.',
+          'General: language. Themes has the appearance themes.',
           'Add-ons lists ready add-ons. About shows what changed in each release.',
         ],
       },
