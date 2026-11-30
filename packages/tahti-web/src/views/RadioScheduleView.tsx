@@ -11,6 +11,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
+  Badge,
   Button,
   ButtonLink,
   FilterChips,
@@ -59,6 +60,10 @@ import {
   formatHour,
   RadioScheduleBookingDialog,
 } from './RadioScheduleBookingDialog';
+
+function isToday(day: Date): boolean {
+  return day.toDateString() === new Date().toDateString();
+}
 
 export function RadioScheduleView() {
   const { t } = useTranslation('web');
@@ -291,7 +296,7 @@ export function RadioScheduleView() {
   return (
     <ViewShell
       title={t('radioSchedule.schedule')}
-      classes={{ root: 'px-0 pt-0 max-w-5xl', content: 'gap-4' }}
+      classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
     >
       {greenRoomBookings.length > 0 ? (
         <div className="border-border bg-primary/10 flex flex-col gap-2 rounded-lg border p-3">
@@ -331,8 +336,8 @@ export function RadioScheduleView() {
 
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
         {ownChannelSlug ? (
-          <aside className="border-border bg-background-secondary/30 shrink-0 rounded-xl border p-4 lg:w-64">
-            <div className="text-foreground-secondary mb-3 font-mono text-xs tracking-wider uppercase">
+          <aside className="border-primary/30 bg-primary/10 shrink-0 rounded-xl border p-4 lg:w-64">
+            <div className="text-primary-strong mb-3 font-mono text-xs font-semibold tracking-wider uppercase">
               {t('radioSchedule.yourNextTwoWeeks')}
             </div>
             {upcomingBookings.length === 0 ? (
@@ -448,6 +453,29 @@ export function RadioScheduleView() {
             </div>
           </div>
 
+          <div
+            className="flex flex-wrap items-center gap-2"
+            data-testid="schedule-legend"
+          >
+            {ownChannelSlug ? (
+              <Badge variant="pill" color="orange">
+                {t('radioSchedule.legendYours')}
+              </Badge>
+            ) : null}
+            <Badge variant="pill" color="purple">
+              <MicIcon size={11} aria-hidden className="mr-1 inline" />
+              {t('radioScheduleView.liveSet')}
+            </Badge>
+            <Badge variant="pill" color="blue">
+              <MessageCircleIcon
+                size={11}
+                aria-hidden
+                className="mr-1 inline"
+              />
+              {t('radioScheduleView.talk')}
+            </Badge>
+          </div>
+
           {weekError ? (
             <PageError
               title={t('loadErrors.couldNotLoadThisWeekS')}
@@ -464,14 +492,24 @@ export function RadioScheduleView() {
                 {days.map((day) => (
                   <div
                     key={day.toISOString()}
-                    className="border-border bg-background-secondary/40 flex flex-col items-center border-b px-2 py-2 text-xs"
+                    className={cn(
+                      'border-border flex flex-col items-center border-b px-2 py-2 text-xs',
+                      isToday(day)
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-accent-cyan/10',
+                    )}
+                    aria-current={isToday(day) ? 'date' : undefined}
                   >
                     <span className="font-semibold">
                       {day.toLocaleDateString(dateLocaleTag(), {
                         weekday: 'short',
                       })}
                     </span>
-                    <span className="text-foreground-secondary">
+                    <span
+                      className={
+                        isToday(day) ? '' : 'text-foreground-secondary'
+                      }
+                    >
                       {day.toLocaleDateString(dateLocaleTag(), {
                         month: 'short',
                         day: 'numeric',
@@ -535,11 +573,15 @@ export function RadioScheduleView() {
                             'border-border inline-block h-8 rounded-none border-r border-b px-1.5 text-left text-[11px] whitespace-normal transition-colors active:scale-100 disabled:opacity-100',
                             booking
                               ? booking.isMine
-                                ? 'bg-primary/20 text-primary-strong hover:bg-primary/30'
-                                : 'bg-background-secondary text-foreground-secondary cursor-default'
+                                ? 'bg-primary/25 text-primary-strong hover:bg-primary/35 font-semibold'
+                                : booking.showType === 'TALK'
+                                  ? 'bg-accent-blue/20 text-accent-blue-strong cursor-default'
+                                  : 'bg-accent-purple/20 text-accent-purple-strong cursor-default'
                               : isPast
-                                ? 'bg-background-secondary/20 cursor-not-allowed'
-                                : 'hover:bg-background-secondary',
+                                ? 'bg-foreground/[0.04] cursor-not-allowed'
+                                : isToday(day)
+                                  ? 'bg-primary/[0.06] hover:bg-accent-green/20'
+                                  : 'hover:bg-accent-green/20',
                             isSelected && 'ring-primary ring-2 ring-inset',
                           )}
                         >
@@ -665,11 +707,7 @@ export function RadioScheduleView() {
           </Button>{' '}
           {t('radioScheduleViewBatch33.toBookSlot')}
         </p>
-      ) : (
-        <p className="text-foreground-secondary text-sm">
-          {t('radioSchedule.clickAnOpenHourAbove')}
-        </p>
-      )}
+      ) : null}
 
       {message ? (
         <p className="text-sm" role="status">
@@ -677,17 +715,6 @@ export function RadioScheduleView() {
         </p>
       ) : null}
       {error ? <InlineError>{error}</InlineError> : null}
-
-      <div className="text-foreground-secondary flex flex-wrap gap-x-4 gap-y-1 text-xs">
-        <span className="inline-flex items-center gap-1.5">
-          <i className="bg-primary/20 inline-block size-2.5 rounded-sm" />
-          {t('radioSchedule.yourBookingsClickToView')}
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <i className="bg-background-secondary inline-block size-2.5 rounded-sm" />
-          {t('radioSchedule.bookedByOthers')}
-        </span>
-      </div>
 
       <RadioScheduleBookingDialog
         booking={selectedBooking}

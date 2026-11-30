@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'The full schedule uses the whole screen and is easier to read at a glance: today stands out, your shows, live sets and talks each have their own colour with a small legend above the week, and the extra help text under the calendar is gone.',
           'Tahti Radio’s player opens and closes without flickering, the full cover shows in the small player too, and the visuals behind it change with each song while sticking to calm, slow styles. If you play a song from the radio lists, a Back to radio button takes you straight back to the broadcast. The Up next list no longer repeats the song that is playing, and in Finnish the tab is now called Tulossa.',
           'The browser tab shows the Tahti star logo, the same one as at the top of the page.',
           'News articles always show a cover: when the picture link does not open as an image, the article shows the Tahti opening picture instead of an empty space, both in the list and when you open it.',
