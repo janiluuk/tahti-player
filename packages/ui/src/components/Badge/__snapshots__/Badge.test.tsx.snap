@@ -38,27 +38,27 @@ exports[`Badge > (Snapshot) renders all variants 1`] = `
       class="flex gap-2"
     >
       <span
-        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-green/20 text-accent-green-strong border-accent-green/60 border"
+        class="inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold border-accent-green/60 bg-[color-mix(in_oklab,var(--accent-green)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-green-strong)_70%,var(--foreground))]"
       >
         NEW
       </span>
       <span
-        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border"
+        class="inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold border-accent-cyan/60 bg-[color-mix(in_oklab,var(--accent-cyan)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-cyan-strong)_70%,var(--foreground))]"
       >
         Update
       </span>
       <span
-        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-orange/20 text-accent-orange-strong border-accent-orange/60 border"
+        class="inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold border-accent-orange/60 bg-[color-mix(in_oklab,var(--accent-orange)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-orange-strong)_70%,var(--foreground))]"
       >
         Beta
       </span>
       <span
-        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-red/20 text-accent-red-strong border-accent-red/60 border"
+        class="inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold border-accent-red/60 bg-[color-mix(in_oklab,var(--accent-red)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-red-strong)_70%,var(--foreground))]"
       >
         Error
       </span>
       <span
-        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-yellow/20 text-accent-yellow-strong border-accent-yellow/60 border"
+        class="inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold border-accent-yellow/60 bg-[color-mix(in_oklab,var(--accent-yellow)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-yellow-strong)_70%,var(--foreground))]"
       >
         Warning
       </span>
@@ -67,7 +67,7 @@ exports[`Badge > (Snapshot) renders all variants 1`] = `
       class="flex gap-2"
     >
       <span
-        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold animate-pulse bg-accent-green/20 text-accent-green-strong border-accent-green/60 border"
+        class="inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold animate-pulse border-accent-green/60 bg-[color-mix(in_oklab,var(--accent-green)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-green-strong)_70%,var(--foreground))]"
       >
         Live
       </span>
@@ -79,7 +79,7 @@ exports[`Badge > (Snapshot) renders all variants 1`] = `
         class="border-border inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap size-2.5 rounded-full bg-accent-green"
       />
       <span
-        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold bg-accent-cyan/20 text-accent-cyan-strong border-accent-cyan/60 border custom-class"
+        class="inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold border-accent-cyan/60 bg-[color-mix(in_oklab,var(--accent-cyan)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-cyan-strong)_70%,var(--foreground))] custom-class"
       >
         Custom
       </span>

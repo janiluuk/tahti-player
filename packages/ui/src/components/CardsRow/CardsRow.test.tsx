@@ -82,7 +82,9 @@ describe('CardsRow', () => {
   it('applies the section badge color class', () => {
     Wrapper.mount({ badge: 'Live', badgeColor: 'green' });
 
-    expect(Wrapper.badge).toHaveClass('bg-accent-green/20');
+    expect(Wrapper.badge).toHaveClass(
+      'bg-[color-mix(in_oklab,var(--accent-green)_18%,var(--background))]',
+    );
   });
 
   it('puts section actions in the toolbar', () => {
