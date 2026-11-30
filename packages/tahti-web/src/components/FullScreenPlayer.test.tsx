@@ -533,3 +533,33 @@ describe('FullScreenPlayer on a phone', () => {
     ).toBeInTheDocument();
   });
 });
+
+describe('FullScreenPlayer embed-only track', () => {
+  afterEach(() => {
+    cleanup();
+    useLayoutStore.setState({ fullScreenPlayerOpen: false });
+    usePlayerStore.getState().clearQueue();
+  });
+
+  it('shows only the provider widget, without Tahti transport controls', async () => {
+    usePlayerStore.getState().play({
+      ...TRACK,
+      id: 'sound:embedded',
+      streamUrl: '',
+      sourceProvider: 'hearthis',
+      embed: { provider: 'hearthis', embedUri: 'yaniho/embedded-set' },
+    });
+    usePlayerStore.setState({ status: 'playing' });
+    useLayoutStore.setState({ fullScreenPlayerOpen: true });
+    await act(async () => {
+      render(<FullScreenPlayer />);
+    });
+
+    expect(screen.getByTestId('full-screen-player-embed')).toBeInTheDocument();
+    expect(screen.queryByTestId('player-play-button')).toBeNull();
+    expect(screen.queryByTestId('player-pause-button')).toBeNull();
+    expect(screen.queryByRole('button', { name: /next/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /previous/i })).toBeNull();
+    expect(screen.queryByText('seek bar')).toBeNull();
+  });
+});

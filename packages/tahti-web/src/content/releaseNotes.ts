@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Tracks that play through hearthis.at show just the hearthis.at player in full screen, so there is one play button instead of two competing controls.',
           'Channel background videos start faster and play smoothly on phones: Tahti makes a lighter copy sized for your screen, shows a still frame while it loads, and pauses the video when it is off screen.',
           'Tahti Selects always has a selection to show: when only a few picks are curated, it adds tracks from other artists, one each, so the row is never a single song.',
           'Covers, avatars and pictures load faster and use less mobile data: Tahti keeps smaller copies of every image and shows the size that fits, falling back to the full picture if a copy is missing.',
