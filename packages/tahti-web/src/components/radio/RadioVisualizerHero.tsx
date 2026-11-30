@@ -47,7 +47,8 @@ export function RadioVisualizerHero({
   const { t } = useTranslation('web');
   const thumbClass =
     'bg-surface-secondary rounded-xl shadow-lg ring-1 ring-white/15';
-  const compactThumbClass = 'bg-surface-secondary rounded-none text-2xl';
+  const compactThumbClass =
+    'bg-surface-secondary rounded-lg text-2xl sm:rounded-none';
   const expandedSizeClass =
     'size-28 min-w-28 text-3xl sm:size-44 sm:min-w-44 sm:text-5xl';
   const artworkSize = compact ? 'fill' : 'md';
@@ -82,7 +83,7 @@ export function RadioVisualizerHero({
         className={cn(
           'relative z-10 flex flex-1 p-4',
           compact
-            ? 'items-end gap-4 pr-24 sm:gap-6 sm:pr-36'
+            ? 'items-center gap-3 p-3 pr-16 sm:items-end sm:gap-6 sm:p-4 sm:pr-36'
             : 'flex-col justify-end gap-5 sm:p-6',
         )}
       >
@@ -98,7 +99,7 @@ export function RadioVisualizerHero({
             className={cn(
               'tahti-radio-cover-change shrink-0',
               compact
-                ? 'relative -my-4 -ml-4 w-24 self-stretch overflow-hidden sm:w-52'
+                ? 'relative size-24 self-center overflow-hidden rounded-lg shadow-lg ring-1 ring-white/15 sm:-my-4 sm:-ml-4 sm:size-auto sm:w-52 sm:self-stretch sm:rounded-none sm:shadow-none sm:ring-0'
                 : 'self-end',
             )}
           >
@@ -136,12 +137,12 @@ export function RadioVisualizerHero({
           <div
             className={cn(
               'flex min-w-0 flex-1 flex-col gap-4',
-              compact ? 'pl-2' : 'self-end',
+              compact ? 'sm:pl-2' : 'self-end',
             )}
           >
             {info}
             {compact ? (
-              <div className="flex flex-wrap items-center gap-3 py-1">
+              <div className="flex flex-wrap items-center gap-2 py-1 sm:gap-3">
                 {actions}
               </div>
             ) : null}

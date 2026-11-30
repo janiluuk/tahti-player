@@ -23,6 +23,7 @@ import {
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { LibraryFilteredEmpty } from '../components/library/LibraryFilteredEmpty';
 import { LibraryItemRow } from '../components/library/LibraryItemRow';
+import { LibraryMetaPills } from '../components/library/LibraryMetaPills';
 import { LibrarySectionToolbar } from '../components/library/LibrarySectionToolbar';
 import { LibrarySortSelect } from '../components/library/LibrarySortSelect';
 import { PageEmpty, PageError, PageLoading } from '../components/PageStates';
@@ -241,7 +242,23 @@ export function LibraryMediaView() {
                         )
                       }
                       title={file.filename}
-                      subtitle={`${isVideo ? t('library.mediaKindVideo') : t('library.mediaKindImage')} · ${formatBytes(file.sizeBytes)}`}
+                      meta={
+                        <LibraryMetaPills
+                          pills={[
+                            {
+                              id: 'kind',
+                              label: isVideo
+                                ? t('library.mediaKindVideo')
+                                : t('library.mediaKindImage'),
+                              color: isVideo ? 'purple' : 'blue',
+                            },
+                            {
+                              id: 'size',
+                              label: formatBytes(file.sizeBytes),
+                            },
+                          ]}
+                        />
+                      }
                       actions={
                         <>
                           <Tooltip

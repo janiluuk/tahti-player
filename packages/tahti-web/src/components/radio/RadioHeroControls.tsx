@@ -9,7 +9,7 @@ import {
 import { Button, ButtonLink, EditIconLink, Tooltip } from '@tahti-player/ui';
 
 const overlayIconButtonClass =
-  'size-11 rounded-full border-white/30 bg-transparent text-white hover:bg-white/15';
+  'size-10 rounded-full border-white/30 bg-transparent text-white hover:bg-white/15 sm:size-11';
 
 /** The radio hero's play/pause: the same round white button as the track
  * page, so the glyph stays visible on any visualizer while playing. */
@@ -33,7 +33,7 @@ export function RadioPlayButton({
         aria-label={label}
         aria-pressed={playing}
         data-testid="radio-play-button"
-        className="size-14 shrink-0 justify-center rounded-full bg-white p-0 text-black shadow-xl hover:bg-white active:bg-white"
+        className="size-12 shrink-0 justify-center rounded-full bg-white p-0 text-black shadow-xl hover:bg-white active:bg-white sm:size-14"
       >
         {playing ? (
           <PauseIcon size={22} fill="currentColor" aria-hidden />

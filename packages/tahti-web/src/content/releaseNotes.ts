@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'On a phone, Tahti Radio’s small player shows the whole cover as a square with the song and artist beside it, and the buttons fit without crowding the text.',
           'The full schedule uses the whole screen and is easier to read at a glance: today stands out, your shows, live sets and talks each have their own colour with a small legend above the week, and the extra help text under the calendar is gone.',
           'Tahti Radio’s player opens and closes without flickering, the full cover shows in the small player too, and the visuals behind it change with each song while sticking to calm, slow styles. If you play a song from the radio lists, a Back to radio button takes you straight back to the broadcast. The Up next list no longer repeats the song that is playing, and in Finnish the tab is now called Tulossa.',
           'The browser tab shows the Tahti star logo, the same one as at the top of the page.',
@@ -107,6 +108,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'library',
         label: 'Library',
         highlights: [
+          'Stash files and media in your Library show their type, size, status and shares as small coloured pills that wrap neatly on a phone, instead of a plain line of text.',
           'Every channel you follow or favorite is in one place, Library → Following, so you no longer check two lists.',
           'Your listening history lives only in Library → History, and old History links still take you there.',
         ],

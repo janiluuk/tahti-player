@@ -26,6 +26,7 @@ import { apiResult, useSnapshotFetch } from '../lib/useSnapshotFetch';
 import { useAuthStore } from '../stores/authStore';
 import { usePlayerStore } from '../stores/playerStore';
 import { ConfirmDialog } from './ConfirmDialog';
+import { formatFileSize, LibraryMetaPills } from './library/LibraryMetaPills';
 import {
   PageEmpty,
   PageError,
@@ -338,15 +339,33 @@ export const StashFilesPanel = ({
                 <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                   <div className="min-w-0 flex-1">
                     <div className="font-medium">{file.filename}</div>
-                    <div className="text-foreground-secondary text-xs">
-                      {file.contentType ?? t('stashFilesPanelBatch30.file')}
-                      {file.sizeBytes != null
-                        ? ` · ${Math.round(Number(file.sizeBytes) / 1024)} KB`
-                        : ''}
-                      {` · ${t('stashFilesPanelBatch30.shareCount', {
-                        count: file.shareCount,
-                      })}`}
-                    </div>
+                    <LibraryMetaPills
+                      className="mt-1"
+                      pills={[
+                        {
+                          id: 'type',
+                          label:
+                            file.contentType ??
+                            t('stashFilesPanelBatch30.file'),
+                          color: 'blue',
+                        },
+                        ...(formatFileSize(file.sizeBytes)
+                          ? [
+                              {
+                                id: 'size',
+                                label: formatFileSize(file.sizeBytes)!,
+                              },
+                            ]
+                          : []),
+                        {
+                          id: 'shares',
+                          label: t('stashFilesPanelBatch30.shareCount', {
+                            count: file.shareCount,
+                          }),
+                          color: file.shareCount > 0 ? 'green' : 'secondary',
+                        },
+                      ]}
+                    />
                   </div>
                   <div className="flex gap-1">
                     <Tooltip
