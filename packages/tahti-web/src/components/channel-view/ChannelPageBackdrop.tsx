@@ -12,6 +12,8 @@ import {
   normalizeColorScheme,
   type NormalizedColorScheme,
 } from '../../lib/colorScheme';
+import { videoEffectFromJson } from '../../lib/videoEffects';
+import { BackdropVideo } from '../BackdropVideo';
 import { ChannelVisualizer } from '../ChannelVisualizer';
 
 const CHANNEL_RADIO_VIZ_SETTINGS = { speed: 1.15, intensity: 1.8, scale: 1 };
@@ -102,16 +104,14 @@ export function ChannelPageBackdrop({
                 alt=""
               />
             ) : (
-              <video
-                className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-cover ${
+              <BackdropVideo
+                className={`pointer-events-none absolute inset-0 z-0 h-full w-full ${
                   live ? 'opacity-[0.32]' : 'opacity-[0.55]'
                 }`}
-                src={channel.videoBackgroundUrl ?? undefined}
-                autoPlay
-                loop
+                src={channel.videoBackgroundUrl ?? ''}
                 muted={channelVideoMuted}
-                playsInline
-                aria-hidden="true"
+                effect={videoEffectFromJson(channel.visualSettingsJson)}
+                accent={headerAccent}
               />
             )
           ) : showSolidHeader ? (

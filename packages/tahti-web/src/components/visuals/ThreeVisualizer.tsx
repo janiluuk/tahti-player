@@ -1,6 +1,7 @@
 import { FC, useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
+import { readAudioLevel } from '../../lib/audioLevel';
 import { cn } from '../../lib/cn';
 import { startVisibleRenderLoop } from '../../lib/visibleRenderLoop';
 import { visualizerPreset } from '../../plugins/visualizers';
@@ -35,26 +36,9 @@ const CAMERA_DISTANCE = 8;
 const CAMERA_FOV = 55;
 const MAX_PIXEL_RATIO = 2;
 const BACKDROP_MAX_PIXEL_RATIO = 1;
-const FREQUENCY_SAMPLE_COUNT = 96;
 // Channel stages: 30 fps. Ambient backdrop: 15 fps under WebKit software fill.
 const FRAME_INTERVAL_MS = 1000 / 30;
 const BACKDROP_FRAME_INTERVAL_MS = 1000 / 15;
-
-function readLevel(analyser: AnalyserNode | null, frequencyData: Uint8Array) {
-  if (!analyser) {
-    return 0.22;
-  }
-
-  analyser.getByteFrequencyData(frequencyData as Uint8Array<ArrayBuffer>);
-  const sampleCount = Math.min(FREQUENCY_SAMPLE_COUNT, frequencyData.length);
-  let total = 0;
-
-  for (let index = 0; index < sampleCount; index += 1) {
-    total += frequencyData[index] ?? 0;
-  }
-
-  return Math.min(1, total / (sampleCount * 180));
-}
 
 function disposeScene(scene: THREE.Scene) {
   scene.traverse((object) => {
@@ -154,7 +138,7 @@ export const ThreeVisualizer: FC<ThreeVisualizerProps> = ({
         const elapsed = timer.getElapsed() * settings.speed;
         const level =
           audioReactive && playing
-            ? readLevel(analyser, frequencyData)
+            ? readAudioLevel(analyser, frequencyData)
             : 0.2 + Math.sin(elapsed * 2.2) * 0.14;
         presetScene.update(elapsed, level * settings.intensity);
         renderer.render(scene, camera);
