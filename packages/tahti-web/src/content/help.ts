@@ -840,7 +840,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         heading: 'Listening parties',
         body: [
           'A listening party plays a release for everyone at the same time. Discover → Parties lists live and upcoming ones.',
-          'On a party page choose Remind me before it starts, then Join the party. Follow the Tracklist and Party chat, read the liner notes, and choose Leave when you are done. After it ends, Open the release plays it on your own.',
+          'On a party page choose the Remind me bell before it starts, then Join the party. Follow the Tracklist and Party chat, read the liner notes, and choose Leave when you are done. After it ends, Open the release plays it on your own.',
           'Artists start a party from Discover → Parties (Start a party) or Studio → Broadcast → Listening parties.',
         ],
       },

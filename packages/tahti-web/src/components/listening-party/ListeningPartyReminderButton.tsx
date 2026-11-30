@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button } from '@tahti-player/ui';
+import { Button, Tooltip } from '@tahti-player/ui';
 
 import type { ListeningPartyState } from '../../api/listening-parties';
 import {
@@ -75,26 +75,27 @@ export function ListeningPartyReminderButton({
   if (!signedIn) {
     return count;
   }
+  const actionLabel = t(
+    reminder.reminded ? 'listeningParty.reminderOn' : 'listeningParty.remindMe',
+  );
   return (
     <>
-      <Button
-        size="sm"
-        variant={reminder.reminded ? 'secondary' : 'default'}
-        aria-pressed={reminder.reminded}
-        disabled={busy}
-        onClick={() => void toggle()}
-      >
-        {reminder.reminded ? (
-          <BellRingIcon size={14} aria-hidden className="mr-1.5" />
-        ) : (
-          <BellIcon size={14} aria-hidden className="mr-1.5" />
-        )}
-        {t(
-          reminder.reminded
-            ? 'listeningParty.reminderOn'
-            : 'listeningParty.remindMe',
-        )}
-      </Button>
+      <Tooltip content={actionLabel} side="top">
+        <Button
+          size="icon"
+          variant={reminder.reminded ? 'secondary' : 'text'}
+          aria-label={actionLabel}
+          aria-pressed={reminder.reminded}
+          disabled={busy}
+          onClick={() => void toggle()}
+        >
+          {reminder.reminded ? (
+            <BellRingIcon size={18} aria-hidden />
+          ) : (
+            <BellIcon size={18} aria-hidden />
+          )}
+        </Button>
+      </Tooltip>
       {count}
     </>
   );

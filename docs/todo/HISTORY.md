@@ -1,3 +1,22 @@
+## 2026-11-30 — Gruvbox contrast, reminder bell, bolder waveforms (0.0.504)
+
+Dark Gruvbox primary is a lighter, less saturated amber (`oklch(0.78 0.15 62)`)
+with darker on-primary text: 9.2:1 on filled buttons (was 6.5:1), 7.0:1 against
+the background, guarded by `gruvboxContrast.test.ts`. The listening party
+"Remind me" text button is now an icon button (`BellIcon` idle `text`,
+`BellRingIcon` active `secondary` with `aria-pressed`) whose tooltip and
+accessible name say what it does (en + fi; help text updated). ui `Waveform`
+draws bold 3 px bars (loudest peak per bar, 4 % floor, no smoothing) standing on
+a baseline with a faded mirrored reflection (`waveformDraw.ts`, wavesurfer
+`renderFunction`; the progress recolour keeps the fade), with optional
+`tintRgb` / `tintScheme` / `waveColor` / `progressColor` / `bold` /
+`reflection`. `tintRgb` gives played bars the cover hue and unplayed bars the
+opposite hue, muted and on the other side of the played lightness; grey covers
+keep the theme colours. `AmbientTrackRow` passes its sampled cover colour and
+`TrackHero` the cover through `PlayerWaveform` (`coverUrl`, dark scheme).
+Folded `listening-party-gruvbox-contrast.md`; the rest of the waveform work
+stays in `waveform-bold-reflection-cover-color.md`.
+
 ## 2026-11-30 — Profile picture and backdrop open in the crop editor (0.0.503)
 
 Studio → Profile → Identity: a profile picture or backdrop that is set now

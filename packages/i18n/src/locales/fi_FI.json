@@ -4086,8 +4086,8 @@
       "couldnTLoadSubscriberStats": "Tilaajatilastoja ei voitu ladata"
     },
     "listeningParty": {
-      "remindMe": "Muistuta minua",
-      "reminderOn": "Muistutus asetettu",
+      "remindMe": "Muistuta minua, kun se alkaa",
+      "reminderOn": "Muistutus asetettu. Poista napsauttamalla",
       "reminderSet": "Kerromme, kun se alkaa",
       "reminderOff": "Muistutus poistettu",
       "reminderCount_one": "{{count}} henkilö haluaa muistutuksen",

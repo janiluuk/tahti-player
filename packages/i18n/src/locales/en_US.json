@@ -4086,8 +4086,8 @@
       "couldnTLoadSubscriberStats": "Couldn't load subscriber stats"
     },
     "listeningParty": {
-      "remindMe": "Remind me",
-      "reminderOn": "Reminder set",
+      "remindMe": "Remind me when it starts",
+      "reminderOn": "Reminder set. Click to remove it",
       "reminderSet": "We'll tell you when it starts",
       "reminderOff": "Reminder removed",
       "reminderCount_one": "{{count}} person wants a reminder",

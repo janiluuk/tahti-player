@@ -286,6 +286,8 @@ export function TrackHero({
                     trackId={playable.id}
                     label={playable.title}
                     peaks={detail?.peaks}
+                    coverUrl={cover}
+                    tintScheme="dark"
                     durationSec={totalDuration}
                     markers={commentMarkers}
                     height={112}

@@ -18,6 +18,13 @@ import {
   peaksToWaveSurfer,
   PLACEHOLDER_PEAKS,
 } from './peaks';
+import {
+  BOLD_DRAW_OPTIONS,
+  coverWaveformColors,
+  drawBoldWaveform,
+  isDarkSurface,
+  type Rgb,
+} from './waveformDraw';
 
 export type WaveformProps = {
   peaks?: number[] | null;
@@ -28,6 +35,20 @@ export type WaveformProps = {
   progress?: number;
   onSeek?: (fraction: number) => void;
   height?: number;
+  /** Cover colour: played bars take its hue and unplayed bars its opposite.
+   * Omit, or pass a grey cover, to keep the theme colours. */
+  tintRgb?: Rgb | null;
+  /** Surface the bars sit on; `auto` follows the theme background. Use
+   * `dark` on always-dark heroes. */
+  tintScheme?: 'auto' | 'dark' | 'light';
+  /** Explicit colours; they win over `tintRgb` and the theme. */
+  waveColor?: string;
+  progressColor?: string;
+  /** Wider bars with a taller floor. On by default. */
+  bold?: boolean;
+  /** Bars stand on a baseline with a faded mirror image below. On by
+   * default. */
+  reflection?: boolean;
   className?: string;
   style?: CSSProperties;
   'aria-label'?: string;
@@ -38,10 +59,31 @@ export type WaveformProps = {
 const KEY_STEP_SEC = 5;
 const PAGE_STEP_FRACTION = 0.1;
 
-function themeColors(el: HTMLElement) {
+type ColorChoice = {
+  tintRgb?: Rgb | null;
+  tintScheme?: 'auto' | 'dark' | 'light';
+  waveColor?: string;
+  progressColor?: string;
+};
+
+function themeColors(el: HTMLElement, choice: ColorChoice = {}) {
+  const tint = choice.tintRgb
+    ? coverWaveformColors(
+        choice.tintRgb,
+        choice.tintScheme && choice.tintScheme !== 'auto'
+          ? choice.tintScheme === 'dark'
+          : isDarkSurface(el),
+      )
+    : null;
   return {
-    waveColor: readCssVar(el, '--color-foreground-secondary', '#888'),
-    progressColor: readCssVar(el, '--color-primary', '#6cf'),
+    waveColor:
+      choice.waveColor ??
+      tint?.unplayed ??
+      readCssVar(el, '--color-foreground-secondary', '#888'),
+    progressColor:
+      choice.progressColor ??
+      tint?.played ??
+      readCssVar(el, '--color-primary', '#6cf'),
     cursorColor: readCssVar(el, '--color-foreground', '#fff'),
   };
 }
@@ -57,6 +99,12 @@ export const Waveform: FC<WaveformProps> = ({
   progress,
   onSeek,
   height = 96,
+  tintRgb,
+  tintScheme,
+  waveColor,
+  progressColor,
+  bold = true,
+  reflection = true,
   className,
   style,
   'aria-label': ariaLabel = 'Waveform',
@@ -75,6 +123,11 @@ export const Waveform: FC<WaveformProps> = ({
   heightRef.current = height;
   const progressRef = useRef(progress);
   progressRef.current = progress;
+  const tintKey = tintRgb ? tintRgb.join(',') : '';
+  const colorsRef = useRef<ColorChoice>({});
+  colorsRef.current = { tintRgb, tintScheme, waveColor, progressColor };
+  const drawRef = useRef({ bold, reflection });
+  drawRef.current = { bold, reflection };
 
   const seekable = Boolean(onSeek || media);
   const key = peaksKey(peaks);
@@ -107,11 +160,26 @@ export const Waveform: FC<WaveformProps> = ({
         const options: ConstructorParameters<typeof WaveSurferCtor>[0] = {
           container: root,
           height: heightRef.current,
-          ...themeColors(root),
+          ...themeColors(root, colorsRef.current),
           cursorWidth: 1,
           barWidth: 2,
           barGap: 1,
           barRadius: 2,
+          ...(drawRef.current.bold || drawRef.current.reflection
+            ? {
+                renderFunction: (
+                  channels: Array<ArrayLike<number>>,
+                  ctx: CanvasRenderingContext2D,
+                ) =>
+                  drawBoldWaveform(channels, ctx, {
+                    ...BOLD_DRAW_OPTIONS,
+                    ...(drawRef.current.bold
+                      ? {}
+                      : { barWidth: 2, barGap: 1, floor: 0 }),
+                    reflection: drawRef.current.reflection,
+                  }),
+              }
+            : {}),
           normalize: hasPeaks(current),
           interact: interactive,
           dragToSeek: interactive,
@@ -157,7 +225,9 @@ export const Waveform: FC<WaveformProps> = ({
         subscriptions.push(
           observeThemeChange(() => {
             if (containerRef.current) {
-              ws.setOptions(themeColors(containerRef.current));
+              ws.setOptions(
+                themeColors(containerRef.current, colorsRef.current),
+              );
             }
           }),
         );
@@ -176,7 +246,14 @@ export const Waveform: FC<WaveformProps> = ({
       wsRef.current?.destroy();
       wsRef.current = null;
     };
-  }, [durationSec, media, key, seekable]);
+  }, [durationSec, media, key, seekable, bold, reflection]);
+
+  useEffect(() => {
+    const ws = wsRef.current;
+    if (ws && containerRef.current) {
+      ws.setOptions(themeColors(containerRef.current, colorsRef.current));
+    }
+  }, [tintKey, tintScheme, waveColor, progressColor]);
 
   useEffect(() => {
     const ws = wsRef.current;

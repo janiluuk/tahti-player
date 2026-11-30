@@ -1,13 +1,12 @@
 # Waveforms: bolder, mirrored reflection, progress in the cover colour
 
-**Status:** open
+**Status:** partial
 
-Requested 2026-11-30. Applies to every peaks waveform that shows playback: ui `Waveform` (`packages/ui/src/components/Waveform`), `PlayerWaveform`, `WaveformSeekbar` and `DiscoverWaveformPlayer` (`packages/tahti-web/src/components/`). The Studio editor canvases (`WaveformCanvas`, `WaveformEditor`) are out of scope unless they share the same draw helper. Peaks come from the server; waveforms never decode audio in the browser, and that stays.
+Requested 2026-11-30. Shipped in 0.0.504 for ui `Waveform` (used by `AmbientTrackRow`, `PlayerWaveform` / `TrackHero`, the studio sound header and the track edit dialog): bold bars, baseline reflection, cover colour pair via `tintRgb`. See HISTORY.
 
-## Wanted
+## Left
 
-- [ ] Bolder bars: wider, fuller bars with a small gap and a higher floor so quiet passages still read, but keep it accurate. Same peak per bar, no smoothing that hides transients, no fake amplitude boost; normalise by the track's own max as today. Check bar width on phone, desktop and the small row waveforms.
-- [ ] Reflection: draw a mirrored, faded copy of the waveform below it (about 30-40 % of the height, fading to transparent) so the bars look like they stand on a surface. Reflection follows the played/unplayed split. It must not change the hit area for seeking or the layout height budget of rows (draw inside the same box, or reserve the space in one place). Respect `prefers-reduced-motion` (no animated shimmer) and keep it cheap: one extra gradient pass, no per-frame re-layout.
-- [ ] Progress colour from the cover: the played portion uses a colour taken from the track's cover art instead of the fixed theme accent, and the unplayed portion uses the inverse (the complementary or a muted counterpart) so progress stays obvious. Reuse the shared artwork colour sample the ambient cards already use (worklog 0.0.497); do not sample the image again per waveform. No cover or no sample falls back to the default artwork colour, then the theme accent. Check contrast of played versus unplayed against the background on light and dark themes (including dark Gruvbox), and make sure both stay distinguishable for colour-blind users (also differ in lightness, not hue only).
-- [ ] One shared draw helper in `packages/ui` (bar geometry, reflection gradient, colour pair) so the four waveforms stay identical; keep the `Waveform` props backwards compatible (new optional `progressColor` / `reflection`).
-- [ ] Storybook: states for bold bars, reflection on and off, cover colour (warm, cool, near-white and near-black covers) and the no-cover fallback; update the visual snapshots; extend `use-cases-waveforms` e2e if selectors change.
+- [ ] `WaveformSeekbar` (DOM bars, used by `DiscoverWaveformPlayer`) still draws flat bars: add the same bold floor, a faded reflection and `playedColor` / `unplayedColor` from the cover (`coverWaveformColors` in `@tahti-player/ui`).
+- [ ] `PlayerWaveform` callers other than `TrackHero` (studio sound header, track edit dialog) pass no `coverUrl` yet.
+- [ ] Storybook states for near-white and near-black covers and the no-cover fallback; refresh the visual snapshots; extend `use-cases-waveforms` e2e if selectors change.
+- [ ] Check the played colour on a real playing track (the no-media story preview does not show progress); check bar width on a phone and the contrast on dark Gruvbox.

@@ -5,6 +5,7 @@ import { Button, Tooltip, Waveform } from '@tahti-player/ui';
 
 import { cn } from '../lib/cn';
 import { formatDuration } from '../lib/playableToTrack';
+import { useDominantColor } from '../lib/useDominantColor';
 import { usePlayerStore } from '../stores/playerStore';
 
 export type PlayerWaveformProps = {
@@ -18,6 +19,9 @@ export type PlayerWaveformProps = {
   onSeek?: (fraction: number) => void;
   /** Accessible name, e.g. the track title; defaults to "Waveform". */
   label?: string;
+  /** Cover art; played and unplayed bars take colours from it. */
+  coverUrl?: string | null;
+  tintScheme?: 'auto' | 'dark' | 'light';
 };
 
 export function PlayerWaveform({
@@ -29,7 +33,10 @@ export function PlayerWaveform({
   markers,
   onSeek,
   label,
+  coverUrl,
+  tintScheme,
 }: PlayerWaveformProps) {
+  const tintRgb = useDominantColor(coverUrl);
   const { t } = useTranslation('web');
   const currentId = usePlayerStore((s) => s.currentId);
   const audioElement = usePlayerStore((s) => s.audioElement);
@@ -71,6 +78,8 @@ export function PlayerWaveform({
         progress={progress}
         onSeek={handleSeek}
         height={height}
+        tintRgb={tintRgb}
+        tintScheme={tintScheme}
         className={className}
         aria-label={label ? `Waveform: ${label}` : 'Waveform'}
         aria-valuetext={valueText}
