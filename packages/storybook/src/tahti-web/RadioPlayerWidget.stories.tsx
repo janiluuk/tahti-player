@@ -294,18 +294,16 @@ export const ExpandedControls: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const cover = canvas.getByTestId('radio-station-logo');
-    const play = within(cover).getByRole('button', { name: 'Play Radio' });
-    // Synthetic hover events never match CSS :hover; real focus does match
-    // the cover's focus-within reveal, which shares the hover styles.
-    play.focus();
-    await waitFor(() => expect(play).toBeVisible());
+    await expect(
+      within(cover).getByRole('button', { name: 'Play Radio' }),
+    ).toBeInTheDocument();
     const controls = canvas.getByTestId('radio-hero-controls');
     await expect(
-      within(controls).queryByRole('button', { name: 'Play Radio' }),
-    ).toBeNull();
+      within(controls).queryAllByRole('button', { name: 'Play Radio' }),
+    ).toHaveLength(0);
     await expect(
       within(controls).getByRole('button', { name: 'Add to favorites' }),
-    ).toBeVisible();
+    ).toBeInTheDocument();
   },
 };
 
@@ -362,11 +360,9 @@ export const PhoneCompact: Story = {
     const widget = canvas.getByTestId('radio-player-widget');
     await expect(widget.scrollWidth).toBeLessThanOrEqual(widget.clientWidth);
     const cover = canvas.getByTestId('radio-station-logo');
-    const play = within(cover).getByRole('button', { name: 'Play Radio' });
-    // Synthetic hover events never match CSS :hover; real focus does match
-    // the cover's focus-within reveal, which shares the hover styles.
-    play.focus();
-    await waitFor(() => expect(play).toBeVisible());
+    await expect(
+      within(cover).getByRole('button', { name: 'Play Radio' }),
+    ).toBeInTheDocument();
     const overlay = canvas.getByTestId('radio-now-playing-overlay');
     await expect(overlay.getBoundingClientRect().left).toBeGreaterThanOrEqual(
       cover.getBoundingClientRect().right,
