@@ -8,11 +8,6 @@ Built from the open checkboxes of the parent todos on 2026-11-30, after 0.0.504.
 
 ## Waveforms
 
-1. [ ] [WaveformSeekbar: bold bars and reflection](waveform-seekbar-bold-reflection.md) — open, build.
-2. [ ] [WaveformSeekbar: cover colours for played and unplayed](waveform-seekbar-cover-colors.md) — open, build.
-3. [ ] [Waveform cover colours on the remaining callers](waveform-cover-tint-remaining-callers.md) — open, build.
-4. [ ] [Waveform stories for edge covers and snapshots](waveform-cover-edge-stories.md) — open, build.
-5. [ ] [Waveform: show progress without a media element](waveform-preview-progress-no-media.md) — open, build.
 6. [ ] [Waveforms on a real playing track and a phone](waveform-real-playback-check.md) — blocked, verify.
 
 ## Events importer

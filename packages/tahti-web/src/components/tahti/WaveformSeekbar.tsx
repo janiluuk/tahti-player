@@ -43,11 +43,14 @@ function heightsFromPeaks(peaks: number[]): number[] {
   for (const peak of peaks) {
     max = Math.max(max, peak);
   }
-  return peaks.map((p) => Math.max(6, (p / max) * 100));
+  return peaks.map((p) => Math.max(BAR_FLOOR_PERCENT, (p / max) * 100));
 }
 
 const BAR_COUNT = 64;
-const AUTO_BAR_PX = 4;
+const AUTO_BAR_PX = 5;
+const BAR_FLOOR_PERCENT = 8;
+const REFLECTION_SHARE = 0.3;
+const BAR_SHARE = 1 - REFLECTION_SHARE;
 const AUTO_MIN_BARS = 16;
 const AUTO_MAX_BARS = 160;
 
@@ -140,6 +143,32 @@ export function WaveformSeekbar({
   const clamped = live ? 0 : clamp01(progress);
   const filledCount = live ? 0 : Math.round(clamped * barCount);
   const seekEnabled = Boolean(onSeek) && !live;
+  const reflect = hasPeaks && !live;
+  const barNodes = heights.map((h, i) => (
+    <span
+      key={i}
+      className={cn(
+        'flex-1 origin-bottom rounded-sm transition-colors',
+        i < filledCount
+          ? !playedColor &&
+              (hasPeaks ? 'bg-primary' : 'bg-foreground-secondary/40')
+          : !unplayedColor &&
+              (tone === 'bold' && hasPeaks
+                ? 'bg-foreground/55'
+                : 'bg-foreground-secondary/20'),
+      )}
+      style={{
+        height: `${h}%`,
+        ...(i < filledCount
+          ? playedColor
+            ? { backgroundColor: playedColor }
+            : {}
+          : unplayedColor
+            ? { backgroundColor: unplayedColor }
+            : {}),
+      }}
+    />
+  ));
   const hasDuration = durationSec != null && durationSec > 0;
 
   const seekAt = (clientX: number) => {
@@ -237,6 +266,7 @@ export function WaveformSeekbar({
       data-track-id={trackId}
       className={cn(
         'relative',
+        reflect && 'flex flex-col',
         seekEnabled &&
           'focus-visible:ring-primary cursor-pointer touch-pan-y rounded-sm outline-none focus-visible:ring-2',
         (!hasPeaks || live) && 'opacity-60',
@@ -261,33 +291,36 @@ export function WaveformSeekbar({
           </span>
         </span>
       ) : null}
-      <div className="flex h-full items-end gap-px">
-        {heights.map((h, i) => (
-          <span
-            key={i}
-            className={cn(
-              'flex-1 origin-bottom rounded-sm transition-colors',
-              i < filledCount
-                ? !playedColor &&
-                    (hasPeaks ? 'bg-primary' : 'bg-foreground-secondary/40')
-                : !unplayedColor &&
-                    (tone === 'bold' && hasPeaks
-                      ? 'bg-foreground/55'
-                      : 'bg-foreground-secondary/20'),
-            )}
-            style={{
-              height: `${h}%`,
-              ...(i < filledCount
-                ? playedColor
-                  ? { backgroundColor: playedColor }
-                  : {}
-                : unplayedColor
-                  ? { backgroundColor: unplayedColor }
-                  : {}),
-            }}
-          />
-        ))}
+      <div
+        className={cn('flex items-end gap-px', reflect ? 'min-h-0' : 'h-full')}
+        style={reflect ? { flex: BAR_SHARE } : undefined}
+      >
+        {barNodes}
       </div>
+      {reflect ? (
+        <div
+          aria-hidden
+          data-testid="waveform-seekbar-reflection"
+          className="pointer-events-none relative min-h-0 overflow-hidden"
+          style={{
+            flex: REFLECTION_SHARE,
+            maskImage:
+              'linear-gradient(to bottom, rgba(0,0,0,0.5), transparent)',
+            WebkitMaskImage:
+              'linear-gradient(to bottom, rgba(0,0,0,0.5), transparent)',
+          }}
+        >
+          <div
+            className="absolute inset-x-0 bottom-full flex origin-bottom items-end gap-px"
+            style={{
+              height: `${(BAR_SHARE / REFLECTION_SHARE) * 100}%`,
+              transform: 'scaleY(-1)',
+            }}
+          >
+            {barNodes}
+          </div>
+        </div>
+      ) : null}
       {live ? (
         <div
           className="bg-stripes-diagonal pointer-events-none absolute inset-0 opacity-70"

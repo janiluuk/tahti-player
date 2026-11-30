@@ -40,11 +40,6 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
-| open    | [waveform-seekbar-bold-reflection.md](waveform-seekbar-bold-reflection.md) | DOM-bar seekbar gets the same bold floor and faded reflection as ui `Waveform` |
-| open    | [waveform-seekbar-cover-colors.md](waveform-seekbar-cover-colors.md) | Discover waveform player takes played/unplayed colours from the cover |
-| open    | [waveform-cover-tint-remaining-callers.md](waveform-cover-tint-remaining-callers.md) | Studio sound header, track edit dialog and analysis section pass the cover |
-| open    | [waveform-cover-edge-stories.md](waveform-cover-edge-stories.md) | Near-white, near-black, no-cover and dark Gruvbox stories; refresh snapshots |
-| open    | [waveform-preview-progress-no-media.md](waveform-preview-progress-no-media.md) | `progress` paints nothing in the no-media preview (found in the 0.0.504 screenshot check) |
 | blocked | [waveform-real-playback-check.md](waveform-real-playback-check.md) | Check played colour, bar width and contrast on a real playing track (needs a device) |
 | open    | [events-import-more-sources.md](events-import-more-sources.md) | Beyond the single Helsinki music keyword |
 | open    | [events-import-ranking-dedupe.md](events-import-ranking-dedupe.md) | Prefer events with an image and ticket URL; collapse multi-night runs |
@@ -98,7 +93,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
 | partial | [events-import-daily.md](events-import-daily.md) | tahti-org Helsinki events job refreshes daily (reschedule, cancel, retry; PR 1164); left: wider sources, ranking, failure alert, one production run |
-| partial | [waveform-bold-reflection-cover-color.md](waveform-bold-reflection-cover-color.md) | Waveforms: `Waveform` is bold with reflection and cover colours; still to do: `WaveformSeekbar` / `DiscoverWaveformPlayer`, near-white/near-black cover stories, snapshot refresh |
+| partial | [waveform-bold-reflection-cover-color.md](waveform-bold-reflection-cover-color.md) | Waveforms: bold, reflection and cover colours done on all playback surfaces (0.0.505); left: one real-device check ([next-40 slice 6](waveform-real-playback-check.md)) |
 | partial | [hearthis-to-tahti-release-cli.md](hearthis-to-tahti-release-cli.md) | `tahti hearthis release` shipped (slices 1-8); confirm product defaults + one live run |
 | partial | [hearthis-collections-cli.md](hearthis-collections-cli.md) | `tahti hearthis collection`, `collections create` and the shared upload ledger shipped; left: one live run |
 | partial | [listings-news-polish.md](listings-news-polish.md) | UI implemented; live opening-post update awaits admin authentication |
