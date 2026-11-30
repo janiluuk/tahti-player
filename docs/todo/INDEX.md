@@ -34,6 +34,53 @@ Split out of [next-50.md](next-50.md). One file per slice. The parent file stays
 | open    | [artist-groups-org-e2e.md](artist-groups-org-e2e.md) | Ship the org side of artist groups and cover it with e2e |
 | open    | [fans-chat-live-verify.md](fans-chat-live-verify.md) | Verify Fans Chat on the hub after merge |
 
+## Next 40 slices
+
+Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the parent file stays until that area is folded.
+
+| Status  | File | One-line |
+| ------- | ---- | -------- |
+| open    | [waveform-seekbar-bold-reflection.md](waveform-seekbar-bold-reflection.md) | DOM-bar seekbar gets the same bold floor and faded reflection as ui `Waveform` |
+| open    | [waveform-seekbar-cover-colors.md](waveform-seekbar-cover-colors.md) | Discover waveform player takes played/unplayed colours from the cover |
+| open    | [waveform-cover-tint-remaining-callers.md](waveform-cover-tint-remaining-callers.md) | Studio sound header, track edit dialog and analysis section pass the cover |
+| open    | [waveform-cover-edge-stories.md](waveform-cover-edge-stories.md) | Near-white, near-black, no-cover and dark Gruvbox stories; refresh snapshots |
+| open    | [waveform-preview-progress-no-media.md](waveform-preview-progress-no-media.md) | `progress` paints nothing in the no-media preview (found in the 0.0.504 screenshot check) |
+| blocked | [waveform-real-playback-check.md](waveform-real-playback-check.md) | Check played colour, bar width and contrast on a real playing track (needs a device) |
+| open    | [events-import-more-sources.md](events-import-more-sources.md) | Beyond the single Helsinki music keyword |
+| open    | [events-import-ranking-dedupe.md](events-import-ranking-dedupe.md) | Prefer events with an image and ticket URL; collapse multi-night runs |
+| open    | [events-import-failure-alert.md](events-import-failure-alert.md) | Same alert channel as the other worker jobs |
+| open    | [events-import-prod-run.md](events-import-prod-run.md) | After deploy, run once and read the counts |
+| open    | [events-import-curated-label.md](events-import-curated-label.md) | Should imported events be marked in the UI, and should good ones publish without review? |
+| open    | [image-renditions-presigned-thumb.md](image-renditions-presigned-thumb.md) | Collection covers and other presigned images get a presigned 640 copy |
+| open    | [image-reveal-backdrop-renditions.md](image-reveal-backdrop-renditions.md) | `ImageReveal` and CSS backgrounds that bypass `MediaArtwork` still load originals |
+| open    | [image-original-recrop.md](image-original-recrop.md) | Store the capped original and crop rectangle; Re-crop opens the editor on it |
+| blocked | [image-renditions-deploy-watch.md](image-renditions-deploy-watch.md) | Merge and deploy the tahti-org branch, then watch `light-daily` drain `remaining` to 0 |
+| open    | [visualizer-artwork-ambience.md](visualizer-artwork-ambience.md) | Derive accent and highlight from the cover for every preset |
+| open    | [visualizer-new-presets-pick.md](visualizer-new-presets-pick.md) | Choose 3-4 presets that look clearly different |
+| blocked | [visualizer-first-new-preset.md](visualizer-first-new-preset.md) | One preset end to end: `index.ts` + `meta.ts` entry, reduced motion, test, story |
+| blocked | [visualizer-phone-frame-time.md](visualizer-phone-frame-time.md) | Measure before shipping any new preset |
+| open    | [itunes-xml-import-ui.md](itunes-xml-import-ui.md) | The native parser (#177) has no UI yet |
+| open    | [itunes-xml-playlists-ratings.md](itunes-xml-playlists-ratings.md) | Layer user data over extracted tags, never overwrite them |
+| open    | [library-queue-windowing.md](library-queue-windowing.md) | `content-visibility: auto` is the stopgap; dnd-kit reorder needs real windowing |
+| blocked | [library-platform-validation.md](library-platform-validation.md) | Linux is the only tested platform |
+| blocked | [library-smart-playlists-real-check.md](library-smart-playlists-real-check.md) | None of the six PRs was tried in the running app |
+| open    | [soulseek-addon-configure.md](soulseek-addon-configure.md) | First slice of the native add-on: settings and connection test |
+| blocked | [desktop-release-baseline.md](desktop-release-baseline.md) | Explicitly out of scope until someone runs it on hardware |
+| blocked | [desktop-ui-slowness-measure.md](desktop-ui-slowness-measure.md) | Release vs debug, active theme, other laggy views |
+| blocked | [pulseforge-licence-decision.md](pulseforge-licence-decision.md) | Waiting on the author's LICENSE and the owner's go-ahead |
+| blocked | [track-video-pixi-spike.md](track-video-pixi-spike.md) | One layer stack from a Tahti track, full screen, play/pause |
+| open    | [track-video-webcodecs-export-spike.md](track-video-webcodecs-export-spike.md) | Deterministic 30 s, 1080p export in the browser; measure time and memory |
+| blocked | [release-player-tag-run.md](release-player-tag-run.md) | The root cause is fixed; a real tag push still needs the owner's go-ahead |
+| open    | [snap-build-check.md](snap-build-check.md) | Confirm the PR snap build passes |
+| blocked | [android-apk-keystore-run.md](android-apk-keystore-run.md) | Blocked on the release keystore (owner) |
+| open    | [ci-isolate-false-watch.md](ci-isolate-false-watch.md) | Local shards went from ~85-93 s to ~15 s; watch for leaks in CI |
+| open    | [ci-journeys-own-workflow.md](ci-journeys-own-workflow.md) | So beta and Storybook deploys do not wait for the e2e journeys |
+| open    | [listening-party-stats-decision.md](listening-party-stats-decision.md) | `ListenHeartbeat` ignores `party:` player ids |
+| open    | [listening-party-slow-mode.md](listening-party-slow-mode.md) | Optional party-only slow mode |
+| blocked | [listening-party-real-api-verify.md](listening-party-real-api-verify.md) | Party page in every state and a real late join |
+| blocked | [screen-reader-pass.md](screen-reader-pass.md) | Code audit is done; a real run is not |
+| open    | [beta-content-cleanup.md](beta-content-cleanup.md) | Test releases show on the front page |
+
 ## Engineering backlog (no external blocker)
 
 | Status  | File | One-line |
