@@ -48,6 +48,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         highlights: [
           'Tahti Radio’s player opens and closes without flickering, the full cover shows in the small player too, and the visuals behind it change with each song while sticking to calm, slow styles. If you play a song from the radio lists, a Back to radio button takes you straight back to the broadcast. The Up next list no longer repeats the song that is playing, and in Finnish the tab is now called Tulossa.',
           'The browser tab shows the Tahti star logo, the same one as at the top of the page.',
+          'News articles always show a cover: when the picture link does not open as an image, the article shows the Tahti opening picture instead of an empty space, both in the list and when you open it.',
           'Discover widgets show bigger artwork, and the Listening parties tile looks like the other widgets: one tidy row per party that opens it, with a Live now marker or the start time. In Finnish, venues are now called tapahtumapaikat.',
           'Tracks that play through hearthis.at show just the hearthis.at player in full screen, so there is one play button instead of two competing controls.',
           'Channel background videos start faster and play smoothly on phones: Tahti makes a lighter copy sized for your screen, shows a still frame while it loads, and pauses the video when it is off screen.',

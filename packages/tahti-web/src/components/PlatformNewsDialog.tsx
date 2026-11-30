@@ -12,6 +12,8 @@ import {
   useCanEditPlatformNews,
 } from './PlatformNewsEditDialog';
 
+const NEWS_OPENING_IMAGE = '/news-opening.svg';
+
 export function PlatformNewsDialog({
   post,
   onClose,
@@ -58,11 +60,12 @@ export function PlatformNewsDialog({
         id: post.id,
         title: post.headline,
         paragraphs: post.summary.split(/\n\s*\n/),
-        imageUrl: post.imageUrl || '/news-opening.svg',
+        imageUrl: post.imageUrl || NEWS_OPENING_IMAGE,
         publishedAt: post.publishedAt,
         link: post.linkUrl ?? undefined,
       }}
       feedLabel={post.authorName}
+      fallbackImageUrl={NEWS_OPENING_IMAGE}
       onClose={onClose}
       footer={
         canEdit ? (
