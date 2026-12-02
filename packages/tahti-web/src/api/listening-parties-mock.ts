@@ -52,6 +52,7 @@ type MockPartyRecord = {
   startAt: string;
   hostNote: string | null;
   canceledAt: string | null;
+  chatSlowModeSec?: number;
 };
 
 const credit = (
@@ -203,6 +204,7 @@ function seed(now: number = Date.now()): MockPartyRecord[] {
       startAt: iso(now - 4 * MINUTE),
       hostNote: 'Thanks for coming. Ask me anything about the cabin.',
       canceledAt: null,
+      chatSlowModeSec: 15,
     },
     {
       id: MOCK_LISTENING_PARTY_IDS.ended,
@@ -288,6 +290,7 @@ function toDto(
     endAt: timeline.endAt.toISOString(),
     serverNow: new Date(now).toISOString(),
     hostNote: record.hostNote,
+    chatSlowModeSec: record.chatSlowModeSec ?? 0,
     channel: host.channel,
     host: host.host,
     release,
@@ -579,6 +582,29 @@ export async function cancelMockListeningParty(
     };
   }
   record.canceledAt ??= new Date(now).toISOString();
+  persist();
+  return { ok: true, data: toDto(record, now) };
+}
+
+export async function setMockListeningPartyChatSlowMode(
+  id: string,
+  seconds: number,
+): Promise<ListeningPartyMutationResult> {
+  const found = ownRecord(id);
+  if (!found.ok) {
+    return found;
+  }
+  const { record } = found;
+  const now = Date.now();
+  const { state } = timelineOf(record, now);
+  if (state === 'ENDED' || state === 'CANCELED') {
+    return {
+      ok: false,
+      error: `A ${state.toLowerCase()} listening party can't be changed`,
+      status: 409,
+    };
+  }
+  record.chatSlowModeSec = seconds;
   persist();
   return { ok: true, data: toDto(record, now) };
 }

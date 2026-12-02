@@ -7654,7 +7654,9 @@
       "chatMessages": "Keskusteluviestit",
       "handle": "Nimimerkki",
       "chatMessage": "Keskusteluviesti",
-      "connecting": "Yhdistetään…"
+      "connecting": "Yhdistetään…",
+      "slowModeEvery": "Hidas tila: yksi viesti {{seconds}} sekunnin välein",
+      "slowModeWait": "Hidas tila: voit kirjoittaa taas {{seconds}} s kuluttua"
     },
     "betaTab": {
       "approvingCreatesAnArtistAccount": "Hyväksyminen luo artistitilin ja lähettää sähköpostilla linkin salasanan asettamiseen.",
@@ -9372,7 +9374,8 @@
       "youCanNoLongerPost": "Et voi enää kirjoittaa tähän chattiin.",
       "tooManyTriesWaitA": "Liian monta yritystä. Odota hetki ja yritä uudelleen.",
       "slowDownAFewReactions": "Hidasta: muutama reaktio kerrallaan.",
-      "thisChannelDoesNotExist": "Tätä kanavaa ei ole enää olemassa."
+      "thisChannelDoesNotExist": "Tätä kanavaa ei ole enää olemassa.",
+      "slowModeIsOn": "Hidas tila on päällä. Odota hetki ennen seuraavaa viestiä."
     },
     "helpViewMore": {
       "iWantToListen": "Haluan kuunnella",
@@ -10540,7 +10543,12 @@
       "leave": "Poistu"
     },
     "listeningPartyChatText": {
-      "partyChat": "Juhlien chat"
+      "partyChat": "Juhlien chat",
+      "slowMode": "Hidas tila",
+      "slowModeOff": "Pois",
+      "slowModeSeconds": "{{seconds}} s",
+      "slowModeHint": "Kuinka kauan kuulijat odottavat viestien välillä, kun juhlat ovat käynnissä. Sinua ja moderaattoreitasi se ei koske.",
+      "slowModeNotSaved": "Hitaan tilan muuttaminen ei onnistunut."
     },
     "subscribedCollectionsText": {
       "subscribed": "Tilatut"

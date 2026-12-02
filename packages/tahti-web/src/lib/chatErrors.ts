@@ -48,6 +48,10 @@ function known(t: TFunction<'web'>): Record<string, ChatError> {
       message: t('chatErrors.slowDownAFewReactions'),
       action: null,
     },
+    slow_mode: {
+      message: t('chatErrors.slowModeIsOn'),
+      action: null,
+    },
     'channel not found': {
       message: t('chatErrors.thisChannelDoesNotExist'),
       action: null,

@@ -7658,7 +7658,9 @@
       "chatMessages": "Chat messages",
       "handle": "Handle",
       "chatMessage": "Chat message",
-      "connecting": "Connecting…"
+      "connecting": "Connecting…",
+      "slowModeEvery": "Slow mode: one message every {{seconds}} s",
+      "slowModeWait": "Slow mode: you can post again in {{seconds}} s"
     },
     "betaTab": {
       "approvingCreatesAnArtistAccount": "Approving creates an artist account and emails a password setup link.",
@@ -9376,7 +9378,8 @@
       "youCanNoLongerPost": "You can no longer post in this chat.",
       "tooManyTriesWaitA": "Too many tries. Wait a minute and try again.",
       "slowDownAFewReactions": "Slow down: a few reactions at a time.",
-      "thisChannelDoesNotExist": "This channel does not exist any more."
+      "thisChannelDoesNotExist": "This channel does not exist any more.",
+      "slowModeIsOn": "Slow mode is on. Wait a moment before your next message."
     },
     "helpViewMore": {
       "iWantToListen": "I want to listen",
@@ -10544,7 +10547,12 @@
       "leave": "Leave"
     },
     "listeningPartyChatText": {
-      "partyChat": "Party chat"
+      "partyChat": "Party chat",
+      "slowMode": "Slow mode",
+      "slowModeOff": "Off",
+      "slowModeSeconds": "{{seconds}} s",
+      "slowModeHint": "How long each listener waits between messages while the party is live. You and your moderators are not held to it.",
+      "slowModeNotSaved": "Could not change slow mode."
     },
     "subscribedCollectionsText": {
       "subscribed": "Subscribed"
