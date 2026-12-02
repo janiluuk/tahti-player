@@ -40,7 +40,7 @@ enough for 100 users if artist libraries and polling stay bounded.
 | 1 | **Rate limit fail-closed in Swarm** | tahti-org `infra/docker-stack.yml` + policy doc | S | Set `RATE_LIMIT_REDIS_FAIL_OPEN=false` on `api`. Code default remains fail-open for local/dev. |
 | 2 | **Cap channel fallback sound pool** | tahti-org `routes/internal/channel-fallback.ts` | S | Unbounded `sound.findMany` for READY playback keys can OOM/lock on huge archives. Cap ~500. |
 | 3 | **Soften ConnectedStatusBar poll** | tahti-web `ConnectedStatusBar.tsx` | S | Was 5 s × (sounds list + conversations + storage) per signed-in artist with bar visible → ~12 req/min/user. Target ≥15 s. |
-| 4 | **Confirm backup cron on manager** | ops | L | `sudo ./scripts/install-crons.sh`; from tahti-player `pnpm tahti-ops backup status`; weekly `restore-test` log. Already documented — verify live, do not assume. |
+| 4 | **Confirm backup cron on manager** | ops | L | `sudo -E pnpm tahti-ops backup crons` (wraps `install-crons.sh`); from tahti-player `pnpm tahti-ops backup status`; weekly `restore-test` log. Already documented — verify live, do not assume. |
 | 5 | **Land remaining Batch A/B** | both | — | Collections `expand` take, CSP, feed N+1, virtualize Studio Music, suspend sessions, CDN CORS, log scrub, SNS SSRF. |
 
 ## P1 — same week / first soak
@@ -64,7 +64,7 @@ docker service ps tahti_api tahti_pgbouncer tahti_redis tahti_postgres
 curl -fsS https://api.tahti.live/health
 
 # Backups (from tahti-player monorepo; cron on the host may still call backup.sh)
-sudo ./scripts/install-crons.sh   # on Swarm manager / tahti-org checkout
+sudo -E pnpm tahti-ops backup crons   # on the Swarm manager, TAHTI_ORG_ROOT=/srv/tahti
 pnpm tahti-ops backup status
 sudo tail -n 50 /var/log/tahti-backup.log /var/log/tahti-restore-test.log
 
