@@ -444,7 +444,10 @@ export async function createStudioRelease(input: {
 export async function uploadReleaseArtwork(
   releaseId: string,
   file: File,
-): Promise<{ ok: true; artworkUrl: string } | { ok: false; error: string }> {
+): Promise<
+  | { ok: true; artworkUrl: string; artworkKey?: string }
+  | { ok: false; error: string }
+> {
   if (isForceMock()) {
     return { ok: true, artworkUrl: URL.createObjectURL(file) };
   }
@@ -467,11 +470,18 @@ export async function uploadReleaseArtwork(
     if (!put.ok) {
       throw new Error(`Artwork PUT failed (${put.status})`);
     }
-    const { data: done } = await requestJson<{ artworkUrl: string }>(
-      `/api/me/releases/${encodeURIComponent(releaseId)}/artwork/complete`,
-      { method: 'POST', body: JSON.stringify({ uploadKey: prep.uploadKey }) },
-    );
-    return { ok: true, artworkUrl: done.artworkUrl };
+    const { data: done } = await requestJson<{
+      artworkUrl: string;
+      artworkKey?: string | null;
+    }>(`/api/me/releases/${encodeURIComponent(releaseId)}/artwork/complete`, {
+      method: 'POST',
+      body: JSON.stringify({ uploadKey: prep.uploadKey }),
+    });
+    return {
+      ok: true,
+      artworkUrl: done.artworkUrl,
+      artworkKey: done.artworkKey ?? prep.uploadKey,
+    };
   } catch (err) {
     return {
       ok: false,

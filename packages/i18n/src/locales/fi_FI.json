@@ -3639,7 +3639,9 @@
       "uploadImage": "Lataa kuva",
       "saving": "Tallennetaan…",
       "loadingArtwork": "Ladataan kansikuvia…",
-      "useArtwork": "Käytä kansikuvaa {{n}}"
+      "useArtwork": "Käytä kansikuvaa {{n}}",
+      "recrop": "Rajaa uudelleen",
+      "recropFailed": "Alkuperäistä kuvaa ei voitu avata"
     },
     "dm": {
       "block": "Estä",

@@ -207,7 +207,10 @@ export function useReleaseDetail(id: string) {
     if (!result.ok) {
       return result;
     }
-    return { ok: true as const, data: { url: result.artworkUrl } };
+    return {
+      ok: true as const,
+      data: { url: result.artworkUrl, key: result.artworkKey },
+    };
   };
 
   const selectReleaseArtwork = async (
