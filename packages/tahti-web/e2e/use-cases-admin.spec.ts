@@ -152,3 +152,38 @@ test('admin: Announcements opens from the Content hub and links back', async ({
   await page.getByTestId('admin-hub-back').click();
   await expect(page).toHaveURL(/\/admin\/hubs\/content$/);
 });
+
+test('admin: approves one theme and rejects another in the Themes queue', async ({
+  page,
+}) => {
+  await open(page, '/admin/moderation/themes');
+  const main = page.getByRole('main');
+  const revontulet = main
+    .getByRole('listitem')
+    .filter({ hasText: 'Revontulet' });
+  const kaamos = main.getByRole('listitem').filter({ hasText: 'Kaamos' });
+  await expect(revontulet).toContainText('Waiting for review');
+  await expect(kaamos).toBeVisible();
+
+  const approve = revontulet.getByRole('button', { name: 'Approve' });
+  await approve.click();
+  await expect(revontulet).toContainText('Opening registry PR');
+  await expect(approve).toBeDisabled();
+
+  await kaamos.getByRole('button', { name: 'Reject' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Reject Kaamos' });
+  const confirm = dialog.getByRole('button', { name: 'Reject theme' });
+  await expect(confirm).toBeDisabled();
+  await dialog.getByLabel('Note to the author').fill('Contrast is too low.');
+  await confirm.click();
+  await expect(dialog).toBeHidden();
+  await expect(kaamos).toHaveCount(0);
+  await expect(revontulet).toBeVisible();
+
+  await main.getByRole('button', { name: /^Show\b/ }).click();
+  await page.getByRole('option', { name: 'Rejected' }).click();
+  await expect(kaamos).toContainText('Rejected');
+  await expect(kaamos).toContainText('Note: Contrast is too low.');
+  await expect(kaamos.getByRole('button', { name: 'Reject' })).toHaveCount(0);
+  await expect(revontulet).toHaveCount(0);
+});

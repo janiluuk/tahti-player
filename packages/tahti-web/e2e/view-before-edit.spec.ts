@@ -76,6 +76,13 @@ test('an event opens read-only and its pencil opens the form', async ({
   page,
 }) => {
   await page.goto('/studio/schedule?show=events');
+  await expect(
+    page.getByRole('link', {
+      name: 'Late-night broadcast + open studio',
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(page.getByText('No events listed yet')).toHaveCount(0);
   await page.getByRole('tab', { name: 'Past' }).click();
   await page
     .getByRole('link', { name: 'Album release show', exact: true })
