@@ -1682,7 +1682,6 @@
       "browseDiscover": "Browse Discover",
       "uploadTitle": "Upload",
       "recordingsLoadError": "Could not load recent recordings",
-      "recordingsEmptyTitle": "No recordings yet",
       "historyStatsEmptyTitle": "Nothing to show yet",
       "historyStatsEmptyDescription": "Stats build up after about 30 seconds of play (or half the track). Come back once you've listened to something.",
       "acrossDevicesTitle": "Across your devices",
@@ -1749,7 +1748,6 @@
       "chooseAudio": "Choose audio",
       "uploadFile": "Upload file",
       "uploading": "Uploading…",
-      "loadingRecordings": "Loading recordings…",
       "stillProcessing": "still processing",
       "processing": "Processing",
       "processingFailed": "Processing failed",
@@ -8363,9 +8361,8 @@
       "recordVoice": "Record voice"
     },
     "studioUploadView": {
-      "uploadFirstAndWeLl": "Upload first and we’ll read the embedded title and artist metadata. If the file has none, its filename is used and you can name it in the editor afterwards. You can leave this page while it processes; if it can't be processed, we notify you.",
+      "uploadFirstAndWeLl": "Upload first and we’ll read the embedded title and artist metadata. If the file has none, its filename is used and you can name it in the editor afterwards.",
       "lastRecordedBroadcasts": "Last recorded broadcasts",
-      "goLiveToRecordOne": "Go live to record one.",
       "organiseIntoCollections": "Organise into collections →"
     },
     "studioHomeView": {
@@ -15692,6 +15689,41 @@
       "mosaic": "Mosaic",
       "edgeGlow": "Edge glow",
       "liquid": "Liquid"
+    },
+    "uploadErrors": {
+      "cancelled": "Upload cancelled.",
+      "network": "The upload was interrupted. Check your connection and try again.",
+      "linkExpired": "The upload link expired before the file was sent. Try again.",
+      "tooLarge": "This file is too large to upload.",
+      "storage": "The file could not be stored. Try again in a moment.",
+      "server": "Tahti could not take the upload right now. Try again in a moment.",
+      "signedOut": "Your session has ended. Sign in again and retry the upload.",
+      "generic": "Upload failed. Try again."
+    },
+    "uploadProgress": {
+      "sending": "Uploading… {{percent}}%",
+      "finishing": "Finishing the upload…",
+      "label": "Upload progress",
+      "cancel": "Cancel upload",
+      "keepOpen": "Keep this page open until the upload finishes. After that you can leave while it processes.",
+      "leaveTitle": "Leave and cancel the upload?",
+      "leaveDescription": "The file has not finished uploading. Leaving this page stops the upload.",
+      "stay": "Stay",
+      "leave": "Leave and cancel"
+    },
+    "uploadedNextSteps": {
+      "publicTitle": "Your track is public",
+      "publicBody": "Anyone can hear it on your channel.",
+      "publicRotationBody": "Anyone can hear it on your channel, and it plays in your 24/7 rotation.",
+      "processingNote": "It goes live as soon as processing finishes. You can leave this page; if processing fails, we notify you.",
+      "processingNotePrivate": "It is still processing. You can leave this page; if processing fails, we notify you.",
+      "privateTitle": "Your track is private",
+      "privateBody": "Only you can hear it. Make it public under Details when you are ready.",
+      "copyLink": "Copy track link",
+      "linkCopied": "Track link copied",
+      "addToRelease": "Add to a release or playlist",
+      "goLive": "Go live",
+      "dismiss": "Dismiss"
     }
   },
   "studioEditor": {

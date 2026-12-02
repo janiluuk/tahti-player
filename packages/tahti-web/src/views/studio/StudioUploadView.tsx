@@ -8,7 +8,6 @@ import {
   EditIconLink,
   FilePicker,
   InlineError,
-  InlineLoader,
   Tooltip,
   ViewShell,
 } from '@tahti-player/ui';
@@ -17,14 +16,17 @@ import {
   fetchRecentBroadcasts,
   type RecentBroadcast,
 } from '../../api/broadcast';
-import { fetchEditorSource, uploadSoundFile } from '../../api/studio';
+import { fetchEditorSource } from '../../api/studio';
 import { ImportJobsPanel } from '../../components/ImportJobsPanel';
 import { ListingDate } from '../../components/ListingDate';
-import { PageEmpty, PageError } from '../../components/PageStates';
+import { PageError } from '../../components/PageStates';
 import { RestrictionNotice } from '../../components/RestrictionNotice';
+import { SoundUploadLeaveGuard } from '../../components/SoundUploadLeaveGuard';
+import { SoundUploadProgress } from '../../components/SoundUploadProgress';
 import { StudioGate } from '../../components/StudioGate';
 import { WaveformSeekbar } from '../../components/tahti/WaveformSeekbar';
 import { UploadVisibilityControl } from '../../components/UploadVisibilityControl';
+import { useSoundUpload } from '../../hooks/useSoundUpload';
 import {
   UPLOAD_AUDIO_ACCEPT,
   UPLOAD_AUDIO_FORMATS_LABEL,
@@ -141,7 +143,7 @@ export function StudioUploadView() {
   const playbackStatus = usePlayerStore((state) => state.status);
   const [file, setFile] = useState<File | null>(null);
   const [isPublic, setIsPublic] = useState(true);
-  const [busy, setBusy] = useState(false);
+  const upload = useSoundUpload();
   const [message, setMessage] = useState<string | null>(null);
   const [recordings, setRecordings] = useState<RecentBroadcast[]>([]);
   const [recordingsLoading, setRecordingsLoading] = useState(true);
@@ -199,12 +201,11 @@ export function StudioUploadView() {
       setMessage(t('library.chooseAudioFile'));
       return;
     }
-    setBusy(true);
     setMessage(null);
     try {
-      const result = await uploadSoundFile({ file, isPublic });
+      const result = await upload.start({ file, isPublic });
       if (!result.ok) {
-        setMessage(result.error);
+        setMessage(result.cancelled ? null : result.error);
         return;
       }
       // Land on the durable /studio/sounds/$id route rather than staying here —
@@ -213,14 +214,15 @@ export function StudioUploadView() {
       void navigate({
         to: '/studio/sounds/$id',
         params: { id: result.itemId },
-        search: { edit: true },
+        search: { edit: true, uploaded: true },
       });
     } catch {
       setMessage(t('library.couldNotUpload'));
-    } finally {
-      setBusy(false);
     }
   };
+
+  const showRecordings =
+    recordings.length > 0 || (!recordingsLoading && recordingsError !== null);
 
   return (
     <StudioGate>
@@ -234,9 +236,16 @@ export function StudioUploadView() {
             data-testid="studio-upload-sections"
           >
             <RestrictionNotice type="UPLOAD" />
-            <div className="grid grid-cols-1 gap-4 min-[391px]:grid-cols-2">
+            <div
+              className={
+                showRecordings
+                  ? 'grid grid-cols-1 gap-4 min-[391px]:grid-cols-2'
+                  : 'grid grid-cols-1 gap-4'
+              }
+            >
               <div className="border-accent-cyan flex min-h-48 flex-col justify-center rounded-xl border border-dashed p-5 sm:p-6">
                 <FilePicker
+                  disabled={upload.busy}
                   labels={{
                     title: t('library.chooseAudioFileTitle'),
                     description: UPLOAD_AUDIO_FORMATS_LABEL,
@@ -258,72 +267,67 @@ export function StudioUploadView() {
                   />
                 </div>
                 {message && <InlineError>{message}</InlineError>}
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <Button
-                    disabled={busy || !file}
-                    aria-label={t('library.uploadFile')}
-                    onClick={() => void submit()}
-                  >
-                    <UploadIcon size={16} aria-hidden className="mr-1.5" />
-                    {busy ? t('library.uploading') : t('actions.upload')}
-                  </Button>
-                </div>
+                {upload.busy ? (
+                  <div className="mt-3">
+                    <SoundUploadProgress
+                      progress={upload.progress}
+                      sending={upload.sending}
+                      onCancel={upload.cancel}
+                    />
+                  </div>
+                ) : file ? (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <Button
+                      size="lg"
+                      aria-label={t('library.uploadFile')}
+                      onClick={() => void submit()}
+                    >
+                      <UploadIcon size={16} aria-hidden className="mr-1.5" />
+                      {t('actions.upload')}
+                    </Button>
+                  </div>
+                ) : null}
               </div>
 
-              <div className="border-border bg-background-secondary/40 rounded-xl border p-5 sm:p-6">
-                <div className="flex items-center gap-2 text-xs font-semibold tracking-wide uppercase">
-                  <RadioIcon size={15} aria-hidden />
-                  {t('studioUploadView.lastRecordedBroadcasts')}
+              {showRecordings ? (
+                <div className="border-border bg-background-secondary/40 rounded-xl border p-5 sm:p-6">
+                  <div className="flex items-center gap-2 text-xs font-semibold tracking-wide uppercase">
+                    <RadioIcon size={15} aria-hidden />
+                    {t('studioUploadView.lastRecordedBroadcasts')}
+                  </div>
+                  {recordings.length === 0 ? (
+                    <PageError
+                      title={t('library.recordingsLoadError')}
+                      description={recordingsError ?? undefined}
+                      onRetry={() => {
+                        setRecordingsLoading(true);
+                        setRecordingsAttempt((n) => n + 1);
+                      }}
+                    />
+                  ) : (
+                    <ul className="mt-4 flex flex-col gap-2">
+                      {recordings.map((recording) => (
+                        <RecordedBroadcastCard
+                          key={recording.id}
+                          broadcast={recording}
+                          currentId={currentId}
+                          currentTime={currentTime}
+                          duration={duration}
+                          status={playbackStatus}
+                          loading={recordingLoadingId === recording.id}
+                          onPlay={() => void playRecording(recording)}
+                          onSeek={(fraction) =>
+                            seekTo(
+                              fraction *
+                                (duration || recording.durationSec || 0),
+                            )
+                          }
+                        />
+                      ))}
+                    </ul>
+                  )}
                 </div>
-                {recordingsLoading ? (
-                  <InlineLoader
-                    label={t('library.loadingRecordings')}
-                    className="mt-4"
-                  />
-                ) : recordingsError && recordings.length === 0 ? (
-                  <PageError
-                    title={t('library.recordingsLoadError')}
-                    description={recordingsError}
-                    onRetry={() => {
-                      setRecordingsLoading(true);
-                      setRecordingsAttempt((n) => n + 1);
-                    }}
-                  />
-                ) : recordings.length === 0 ? (
-                  <PageEmpty
-                    className="mt-4"
-                    title={t('library.recordingsEmptyTitle')}
-                    action={
-                      <Link
-                        to="/studio/go-live"
-                        className="text-accent-cyan-strong text-sm underline-offset-2 hover:underline"
-                      >
-                        {t('studioUploadView.goLiveToRecordOne')}
-                      </Link>
-                    }
-                  />
-                ) : (
-                  <ul className="mt-4 flex flex-col gap-2">
-                    {recordings.map((recording) => (
-                      <RecordedBroadcastCard
-                        key={recording.id}
-                        broadcast={recording}
-                        currentId={currentId}
-                        currentTime={currentTime}
-                        duration={duration}
-                        status={playbackStatus}
-                        loading={recordingLoadingId === recording.id}
-                        onPlay={() => void playRecording(recording)}
-                        onSeek={(fraction) =>
-                          seekTo(
-                            fraction * (duration || recording.durationSec || 0),
-                          )
-                        }
-                      />
-                    ))}
-                  </ul>
-                )}
-              </div>
+              ) : null}
             </div>
 
             <ImportJobsPanel />
@@ -338,6 +342,7 @@ export function StudioUploadView() {
             </Link>
           </div>
         </ViewShell>
+        <SoundUploadLeaveGuard isSending={upload.isSending} />
       </div>
     </StudioGate>
   );

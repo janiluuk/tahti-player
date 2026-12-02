@@ -36,7 +36,7 @@ function tinyWav(): Buffer {
 test('artist: uploads a track and lands on its page', async ({ page }) => {
   await open(page, '/studio/upload');
   const upload = main(page).getByRole('button', { name: 'Upload file' });
-  await expect(upload).toBeDisabled();
+  await expect(upload).toHaveCount(0);
   await page.locator('input[type=file]').first().setInputFiles({
     name: 'e2e-take.wav',
     mimeType: 'audio/wav',
@@ -46,7 +46,7 @@ test('artist: uploads a track and lands on its page', async ({ page }) => {
   await upload.click();
   await expect(page).toHaveURL(/\/studio\/sounds\//);
   await expect(
-    page.getByRole('heading', { level: 1, name: 'e2e-take' }),
+    page.getByRole('heading', { level: 1, name: 'E2e take' }),
   ).toBeVisible();
 });
 

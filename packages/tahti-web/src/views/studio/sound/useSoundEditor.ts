@@ -68,8 +68,9 @@ export function useSoundEditor(id: string) {
     void navigate({
       to: '/studio/sounds/$id',
       params: { id },
-      search: (prev: { edit?: boolean }) => ({
+      search: (prev: { edit?: boolean; uploaded?: boolean }) => ({
         ...(prev.edit ? { edit: true as const } : {}),
+        ...(prev.uploaded ? { uploaded: true as const } : {}),
         ...(next === 'details' ? {} : { tab: next }),
       }),
     });

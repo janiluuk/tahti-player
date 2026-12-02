@@ -53,7 +53,6 @@ export function SoundHeader({
     onNormalize,
     onAutoTrim,
     masteringEnabled,
-    visibility,
     saving,
     title,
     save,
@@ -172,9 +171,12 @@ export function SoundHeader({
           </Tooltip>
           <Badge
             variant="pill"
-            color={visibility === 'PUBLIC' ? 'green' : 'secondary'}
+            color={item.isPublic === false ? 'secondary' : 'green'}
+            data-testid="sound-visibility-chip"
           >
-            {visibility.charAt(0) + visibility.slice(1).toLowerCase()}
+            {item.isPublic === false
+              ? t('library.uploadVisibilityPrivate')
+              : t('library.uploadVisibilityPublic')}
           </Badge>
           {editing ? (
             <SaveButton
