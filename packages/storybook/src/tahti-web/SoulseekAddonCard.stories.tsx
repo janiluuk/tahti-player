@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type {
   NativeSoulseek,
+  NativeSoulseekDownloadProgress,
+  NativeSoulseekSearchResult,
   NativeSoulseekSettings,
 } from '@tahti-web/lib/native-library/soulseek';
 import { SoulseekAddonCard } from '@tahti-web/plugins/soulseek/SoulseekAddonCard';
@@ -107,6 +109,82 @@ export const Enabled: Story = {
       },
       { ok: true },
     ),
+  },
+};
+
+const FOUND: NativeSoulseekSearchResult[] = [
+  {
+    username: 'alice',
+    filename: '@@music\\Artist\\Album\\01 Opening.flac',
+    size: 31_457_280,
+    bitrate: 1411,
+    duration: 245,
+    freeSlot: true,
+    speed: 5_000_000,
+    queue: 0,
+  },
+  {
+    username: 'bob',
+    filename: '@@share\\mp3\\Artist - Opening.mp3',
+    size: 9_437_184,
+    bitrate: 320,
+    duration: 245,
+    freeSlot: false,
+    speed: 800_000,
+    queue: 4,
+  },
+];
+
+function searchingSoulseek(): NativeSoulseek {
+  let progress: ((value: NativeSoulseekDownloadProgress) => void) | null = null;
+  return {
+    ...fakeSoulseek(
+      {
+        username: 'listener',
+        listenPort: 2234,
+        enabled: true,
+        passwordSaved: true,
+      },
+      { ok: true },
+    ),
+    search: async () => FOUND,
+    download: (input) =>
+      new Promise(() => {
+        setTimeout(
+          () =>
+            progress?.({
+              id: input.id,
+              received: 12_000_000,
+              total: 31_457_280,
+            }),
+          50,
+        );
+      }),
+    cancelDownload: async () => {},
+    onDownloadProgress: (listener) => {
+      progress = listener;
+      return () => {
+        progress = null;
+      };
+    },
+  };
+}
+
+/** Search, then a download in progress (the bridge never finishes it). */
+export const SearchAndDownload: Story = {
+  args: { soulseek: searchingSoulseek() },
+  play: async ({ canvas, canvasElement }) => {
+    await userEvent.click(
+      await canvas.findByRole('button', { name: 'Search Soulseek' }),
+    );
+    const dialog = await findDialog(canvasElement, 'Search Soulseek');
+    await userEvent.type(dialog.getByTestId('soulseek-query'), 'opening');
+    await userEvent.click(dialog.getByRole('button', { name: 'Search' }));
+    await expect(await dialog.findByText('01 Opening.flac')).toBeVisible();
+    await userEvent.click(
+      dialog.getByRole('button', { name: 'Download 01 Opening.flac' }),
+    );
+    await expect(await dialog.findByText('38%')).toBeVisible();
   },
 };
 

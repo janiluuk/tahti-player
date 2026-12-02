@@ -258,7 +258,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
   'desktop-library': {
     title: 'Paikalliset tiedostot ja Soulseek',
     description:
-      'Tuo omia äänitiedostoja kohdasta Kirjasto → Tiedostot → Paikalliset tiedostot, ja miten Soulseek liitetään myöhemmin.',
+      'Tuo omia äänitiedostoja kohdasta Kirjasto → Tiedostot → Paikalliset tiedostot, ja miten Soulseek-lisäosa toimii.',
     sections: [
       {
         heading: 'Paikalliset tiedostot',
@@ -270,7 +270,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
       {
         heading: 'Soulseek',
         body: [
-          'Soulseek on vertaisverkko. Tahti ei hae tai siirrä tiedostoja palvelimiensa kautta. Myöhempi työpöytälisäosa liittää oman Soulseek-tilisi Tahti Player -sovellukseen.',
+          'Soulseek on vertaisverkko. Tahti ei hae tai siirrä tiedostoja palvelimiensa kautta. Määritä Tahti Player -työpöytäsovelluksessa Asetukset → Lisäosat → Soulseek omalla tililläsi ja käytä sitten Hae Soulseekistä -toimintoa: lataukset tallennetaan Musiikki-kansion Soulseek-kansioon ja lisätään kirjastoosi.',
           'Kunnes se on valmis, Asetukset → Lisäosat → Tuonti näyttää Määritä-ikkunan, joka kertoo rajoituksesta.',
           'Vastaat itse siitä, mitä jaat ja lataat. Käytä vain materiaalia, johon sinulla on oikeudet.',
         ],

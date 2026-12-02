@@ -15,6 +15,12 @@ import { runE2e } from './commands/e2e.mjs';
 import { runEnv } from './commands/env.mjs';
 import { runGithubCloseExternalIssue } from './commands/github.mjs';
 import { runInit } from './commands/init.mjs';
+import {
+  captureSteps,
+  ORG_COMMANDS,
+  runOrgSteps,
+  unifiedSmokeSteps,
+} from './commands/org-scripts.mjs';
 import { runPackageAur } from './commands/package-aur.mjs';
 import {
   runFlathubUpdate,
@@ -59,15 +65,34 @@ Examples:
   },
   {
     path: ['stack', 'smoke'],
-    usage: 'tahti-ops stack smoke [--dry-run]',
+    usage:
+      'tahti-ops stack smoke [--unified [--prod|--e2e|--seed|--all]] [--dry-run]',
     summary:
       'Bring up the Docker stack and probe API, web, and browser surfaces',
-    details: `Long-running local compose smoke (needs Docker).
+    details: `Long-running local compose smoke (needs Docker), stack-smoke.sh.
+  --unified   Run the phased unified-smoke.sh instead (local phases by default):
+    --prod    + production HTTP checks (read-only)
+    --e2e     + vital flows and user journeys (stack up)
+    --seed    seed e2e demo fixtures before --e2e
+    --all     --prod and --e2e
   --dry-run   Print the action without running it`,
-    options: {
-      'dry-run': { type: 'boolean', default: false },
+    passthrough: true,
+    allowEmpty: true,
+    run: (_parsed, argv) => {
+      const { dryRun, args } = splitDryRun(argv);
+      if (args.includes('--unified')) {
+        return runOrgSteps(
+          unifiedSmokeSteps(args.filter((arg) => arg !== '--unified')),
+          { dryRun },
+        );
+      }
+      if (args.length > 0) {
+        throw new OpsError(
+          `Unknown option: ${args[0]} (unified-smoke flags need --unified)`,
+        );
+      }
+      return runStackSmoke({ dryRun });
     },
-    run: ({ values }) => runStackSmoke({ dryRun: Boolean(values['dry-run']) }),
   },
   {
     path: ['stack', 'up'],
@@ -341,10 +366,15 @@ Arguments after -- go to the test runner, e.g.
   {
     path: ['e2e'],
     usage:
-      'tahti-ops e2e <journeys|tasks|playwright> [names…] [--env-file <path>] [--dry-run]',
+      'tahti-ops e2e <journeys|tasks|playwright|capture> [names…] [--env-file <path>] [--dry-run]',
     summary:
-      'Run e2e: screenshot journeys, real-backend task journeys, Playwright specs',
+      'Run e2e: screenshot journeys, real-backend task journeys, Playwright specs, stack captures',
     details: `Kinds:
+  capture [desktop|mobile|live] [--running]   Screenshots of the tahti-org Docker stack:
+                                              desktop = e2e-screenshots.sh (stack up + seed + capture;
+                                              --running when it is already up and seeded),
+                                              mobile = capture-mobile-screenshots.mjs,
+                                              live = demo-live-screenshots.mjs
   journeys [anonymous|listener|artist|admin]  Screenshot journeys on the mock app (starts a dev server)
   tasks <listener|artist>                     Task journeys against a real backend (default beta.tahti.live);
                                               needs TAHTI_E2E_* credentials, e.g. --env-file ~/.tahti-e2e.env
@@ -354,6 +384,9 @@ Arguments after -- go to the test runner, e.g.
     passthrough: true,
     run: (_parsed, argv) => {
       const { dryRun, args } = splitDryRun(argv);
+      if (args[0] === 'capture') {
+        return runOrgSteps(captureSteps(args.slice(1)), { dryRun });
+      }
       const { value: envFile, rest } = takeOption(args, '--env-file');
       return runE2e(rest[0], rest.slice(1), { dryRun, envFile });
     },
@@ -510,7 +543,23 @@ limit are pinned in ${BASELINE_FILE} and may only shrink.
   },
 );
 
-const HELP = `tahti-ops — maintainer CLI (desktop, tests, e2e, snapshots, deploy, stack, env, backup)
+COMMANDS.push(
+  ...ORG_COMMANDS.map((command) => ({
+    path: command.path,
+    usage: command.usage,
+    summary: command.summary,
+    details: `${command.details}
+  --dry-run   Print each step without running it`,
+    passthrough: true,
+    allowEmpty: command.allowEmpty,
+    run: (_parsed, argv) => {
+      const { dryRun, args } = splitDryRun(argv);
+      return runOrgSteps(command.steps(args), { dryRun });
+    },
+  })),
+);
+
+const HELP = `tahti-ops — maintainer CLI (desktop, tests, e2e, snapshots, deploy, stack, env, backup, release, check, recover)
 
 Usage:
   tahti-ops <command> [options]
