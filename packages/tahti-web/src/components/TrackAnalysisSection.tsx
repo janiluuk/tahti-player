@@ -24,12 +24,14 @@ import type {
   NativeAnalysisDetail,
   NativeHotCue,
   NativeLibraryTrack,
+  NativeMemoryCue,
   TahtiNativeLibrary,
 } from '../lib/nativeLibrary';
 import { useDjPrefsStore } from '../stores/djPrefsStore';
 import { FirstBeatEditor } from './FirstBeatEditor';
 import { HotCuePads } from './HotCuePads';
 import { runAnalysis } from './LocalLibraryAnalysis';
+import { MemoryCueList } from './MemoryCueList';
 
 type WaveformProps = {
   peaks: number[];
@@ -246,7 +248,7 @@ type Props = {
   onPlay?: (track: NativeLibraryTrack) => void;
 };
 
-/** Waveform, analysis results, BPM/key correction, beatgrid and hot cues for one track. */
+/** Waveform, analysis results, BPM/key correction, beatgrid, hot cues, memory cues and loops for one track. */
 export function TrackAnalysisSection({
   library,
   track,
@@ -256,6 +258,7 @@ export function TrackAnalysisSection({
   const { t } = useTranslation('web');
   const [detail, setDetail] = useState<NativeAnalysisDetail | null>(null);
   const [cues, setCues] = useState<NativeHotCue[]>([]);
+  const [memoryCues, setMemoryCues] = useState<NativeMemoryCue[]>([]);
   const [bpmText, setBpmText] = useState('');
   const [keyText, setKeyText] = useState('');
   const [busy, setBusy] = useState<'analyze' | 'save' | null>(null);
@@ -300,6 +303,14 @@ export function TrackAnalysisSection({
     }
   }, [library, track.id]);
 
+  const loadMemoryCues = useCallback(async () => {
+    try {
+      setMemoryCues(await library.analysis.memoryCues.list(track.id));
+    } catch {
+      setMemoryCues([]);
+    }
+  }, [library, track.id]);
+
   const reloadDetail = useCallback(async () => {
     try {
       setDetail(await library.analysis.detail(track.id));
@@ -311,9 +322,11 @@ export function TrackAnalysisSection({
   useEffect(() => {
     setDetail(null);
     setCues([]);
+    setMemoryCues([]);
     void load();
     void loadCues();
-  }, [load, loadCues]);
+    void loadMemoryCues();
+  }, [load, loadCues, loadMemoryCues]);
 
   const analyze = async () => {
     setBusy('analyze');
@@ -402,6 +415,13 @@ export function TrackAnalysisSection({
         track={track}
         cues={cues}
         onChanged={loadCues}
+        onPlay={onPlay}
+      />
+      <MemoryCueList
+        library={library}
+        track={track}
+        cues={memoryCues}
+        onChanged={loadMemoryCues}
         onPlay={onPlay}
       />
       {detail ? (

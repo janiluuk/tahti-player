@@ -15,6 +15,7 @@ import {
   type NativeItunesImport,
   type NativeItunesImportProgress,
   type NativeLibraryImportProgress,
+  type NativeMemoryCue,
   type NativeProviderImportProgress,
   type NativeRootScanResult,
   type TahtiNativeLibrary,
@@ -29,7 +30,11 @@ import {
   installDesktopMcp,
 } from './desktopMcp';
 import { initDesktopUpdates, installDesktopUpdater } from './desktopUpdater';
-import { commands, type HotCue } from './services/tauri/bindings';
+import {
+  commands,
+  type HotCue,
+  type MemoryCue,
+} from './services/tauri/bindings';
 import { unwrapResult } from './services/tauri/results';
 
 import '../../tahti-web/src/styles.css';
@@ -39,6 +44,14 @@ globalThis.__TAHTI_NATIVE_CAPABILITIES__ = nativeCapabilities;
 const fromHotCue = (cue: HotCue): NativeHotCue => ({
   slot: cue.slot,
   position: cue.position ?? 0,
+  label: cue.label ?? '',
+  color: cue.color ?? '',
+  source: cue.source ?? 'user',
+});
+const fromMemoryCue = (cue: MemoryCue): NativeMemoryCue => ({
+  id: cue.id ?? 0,
+  position: cue.position ?? 0,
+  loopEnd: cue.loopEnd ?? null,
   label: cue.label ?? '',
   color: cue.color ?? '',
   source: cue.source ?? 'user',
@@ -406,6 +419,26 @@ const baseNativeLibrary: TahtiNativeLibrary = {
       },
       async restore(id, cues) {
         unwrapResult(await commands.libraryRestoreHotCues(id, cues));
+      },
+    },
+    memoryCues: {
+      async list(id) {
+        return unwrapResult(await commands.libraryMemoryCues(id)).map(
+          fromMemoryCue,
+        );
+      },
+      async add(id, cue) {
+        return unwrapResult(await commands.libraryAddMemoryCue(id, cue)).map(
+          fromMemoryCue,
+        );
+      },
+      async remove(id, cueId) {
+        return unwrapResult(
+          await commands.libraryDeleteMemoryCue(id, cueId),
+        ).map(fromMemoryCue);
+      },
+      async restore(id, cues) {
+        unwrapResult(await commands.libraryRestoreMemoryCues(id, cues));
       },
     },
     smart: {

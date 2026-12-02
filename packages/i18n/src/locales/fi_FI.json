@@ -13552,7 +13552,8 @@
       "chooseAnother": "Valitse toinen",
       "cuePointsFound": "Löydetyt cue-pisteet ja luupit",
       "hotCuesStored": "Tallennetut pikamerkit",
-      "cuesSkipped": "Muistimerkit ja luupit, joita ei tallennettu"
+      "memoryCuesStored": "Tallennetut muistimerkit ja luupit",
+      "cuesSkipped": "Merkit, joita ei tallennettu"
     },
     "playbackErrorToast": {
       "namedStationUnavailable": "{{title}} ei ole saatavilla.",
@@ -13828,6 +13829,26 @@
     "artistFollow": {
       "followFailed": "Kohdetta {{name}} ei voitu seurata: {{error}}",
       "unfollowFailed": "Kohteen {{name}} seuraamista ei voitu lopettaa: {{error}}"
+    },
+    "memoryCues": {
+      "title": "Muistimerkit ja luupit",
+      "empty": "Ei vielä muistimerkkejä tai luuppeja. Lisää merkki toistokohtaan tai tuo ne Rekordboxista, Traktorista tai Seratosta.",
+      "addAtPlayhead": "Lisää muistimerkki toistokohtaan",
+      "add": "Lisää muistimerkki",
+      "playToAdd": "Toista kappaletta lisätäksesi merkin toistokohtaan",
+      "added": "Muistimerkki lisätty.",
+      "removed": "{{name}} poistettu.",
+      "undo": "Kumoa",
+      "couldNotUndo": "Kumoaminen ei onnistunut.",
+      "couldNotSave": "Merkin tallentaminen ei onnistunut.",
+      "cue": "Muistimerkki",
+      "loop": "Luuppi",
+      "loopRange": "{{start}}–{{end}}",
+      "jumpTo": "Siirry kohtaan {{name}} ({{position}})",
+      "playLoop": "Toista luuppi {{name}} ({{range}})",
+      "exitLoop": "Lopeta luuppi {{name}}",
+      "remove": "Poista {{name}}",
+      "looping": "Luupataan {{range}}"
     }
   },
   "studioEditor": {

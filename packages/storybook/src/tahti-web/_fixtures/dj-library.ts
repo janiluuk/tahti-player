@@ -2,6 +2,7 @@ import { keyName, parseKey } from '@tahti-web/lib/musicalKey';
 import type {
   NativeAnalysisDetail,
   NativeLibraryTrack,
+  NativeMemoryCue,
   NativePlayLogEntry,
   NativeSmartDefinition,
   TahtiNativeLibrary,
@@ -110,6 +111,26 @@ export const DJ_PLAY_HISTORY: NativePlayLogEntry[] = [
     title: 'Tundra Pulse',
     artist: 'Revontuli',
     playedAt: '2026-10-27 18:02:00',
+  },
+];
+
+/** One memory cue and one saved loop, as a Rekordbox import leaves them. */
+export const DJ_MEMORY_CUES: NativeMemoryCue[] = [
+  {
+    id: 1,
+    position: 64.5,
+    loopEnd: null,
+    label: '',
+    color: '',
+    source: 'rekordbox',
+  },
+  {
+    id: 2,
+    position: 96,
+    loopEnd: 104,
+    label: 'Build loop',
+    color: '#ff8c00',
+    source: 'rekordbox',
   },
 ];
 
@@ -226,6 +247,12 @@ export function djLibrary(
       detail: async () => analysisDetail(),
       setCorrections: async () => [],
       restoreCorrections: async () => 0,
+      memoryCues: {
+        list: async () => DJ_MEMORY_CUES,
+        add: async () => DJ_MEMORY_CUES,
+        remove: async () => DJ_MEMORY_CUES,
+        restore: async () => undefined,
+      },
       analyze: async () => ({
         analyzed: 1,
         reused: 0,

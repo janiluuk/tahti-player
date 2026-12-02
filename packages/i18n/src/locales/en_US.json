@@ -13552,7 +13552,8 @@
       "chooseAnother": "Choose another",
       "cuePointsFound": "Cue points and loops found",
       "hotCuesStored": "Hot cues stored",
-      "cuesSkipped": "Memory cues and loops not stored"
+      "memoryCuesStored": "Memory cues and loops stored",
+      "cuesSkipped": "Cues not stored"
     },
     "playbackErrorToast": {
       "namedStationUnavailable": "{{title}} is unavailable.",
@@ -13828,6 +13829,26 @@
     "artistFollow": {
       "followFailed": "Couldn't follow {{name}}: {{error}}",
       "unfollowFailed": "Couldn't unfollow {{name}}: {{error}}"
+    },
+    "memoryCues": {
+      "title": "Memory cues and loops",
+      "empty": "No memory cues or loops yet. Add one at the playhead, or import them from Rekordbox, Traktor or Serato.",
+      "addAtPlayhead": "Add memory cue at the playhead",
+      "add": "Add memory cue",
+      "playToAdd": "Play this track to add a cue at the playhead",
+      "added": "Memory cue added.",
+      "removed": "Removed {{name}}.",
+      "undo": "Undo",
+      "couldNotUndo": "Could not undo.",
+      "couldNotSave": "Could not save the cue.",
+      "cue": "Memory cue",
+      "loop": "Loop",
+      "loopRange": "{{start}} to {{end}}",
+      "jumpTo": "Jump to {{name}} at {{position}}",
+      "playLoop": "Play loop {{name}} ({{range}})",
+      "exitLoop": "Exit loop {{name}}",
+      "remove": "Remove {{name}}",
+      "looping": "Looping {{range}}"
     }
   },
   "studioEditor": {
