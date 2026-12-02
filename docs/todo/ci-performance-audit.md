@@ -114,7 +114,6 @@ Pruning (2026-12-02): `setup` only restores turbo caches now and sets `TURBO_RUN
 - [ ] Watch a few CI runs with `isolate: false` (0.0.485): local shards went from ~85-93 s to ~15 s. Leaks come from hand-patched globals and `node_modules` state, not `vi.mock` (per-file registry in Vitest 4.1); hunt with `--sequence.shuffle.files --sequence.seed=<n>` (see `docs/agent/TESTING.md`).
 - [ ] Product call: run the e2e journeys in their own workflow so beta/Storybook deploys don't wait for them.
 - [ ] Turbo remote cache for tahti-player needs a `TURBO_TOKEN` secret (ops).
-- [ ] Optional: a 5th tahti-org test shard (renames the `(n/4)` checks).
 
 ## Journey shards by duration (2026-12-02)
 

@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.507',
+    version: '0.0.508',
     sections: [
       {
         id: 'listen',
@@ -122,6 +122,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Every picture you upload in Studio keeps the full image, so Re-crop lets you change the framing later without uploading again: covers, profile picture, backdrop, logo and member pictures.',
+          'When an upload of a cover, picture, press kit or track version fails, Tahti now says why in plain words.',
           'Uploading a track shows how far it has got, can be cancelled, and explains a failure in plain words. Leaving the page while the file is still being sent asks first.',
           'An untitled upload gets a readable name from its file name, so final_mix_v3.wav becomes Final mix v3.',
           'After an upload the track page says whether the track is public or private and offers the next step: copy its link, add it to a release or playlist, or go live.',

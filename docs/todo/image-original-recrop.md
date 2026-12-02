@@ -18,5 +18,5 @@ Store the capped original and crop rectangle; Re-crop opens the editor on it.
 ## Left
 
 - [ ] Post images: `uploadArtistPostImage` does not keep originals. A post image is uploaded once when the post is saved and has no edit surface, so there is nothing to re-crop from yet.
-- [ ] Clean up: delete the original and its row when no `ImageOriginal` row references it any more (image replaced or removed), e.g. in the `light-daily` worker.
+- [ ] Clean up originals of images that were replaced while the old cropped file stays in storage (the nightly `image-originals-cleanup` only removes originals whose cropped image is gone or that no row points at).
 - [ ] Check on staging that the presigned original loads in the browser (bucket CORS for `originals/`), then that Re-crop restores the full image with the previous crop.

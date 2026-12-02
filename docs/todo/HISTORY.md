@@ -1,3 +1,21 @@
+## 2026-12-02 — Next 47: re-crop everywhere, CSRF behind a flag, DJ cues and imports, admin strings split, journeys by duration (0.0.508)
+
+tahti-org#1169 (cleanup jobs, peaks fixes and CSRF flags; CSRF, credentialed CORS and the host-only cookie are off until their env vars are set):
+- `light-daily` deletes unused image originals; `media-daily-sweeps` deletes copies of replaced or removed background videos (originals are kept). Collection and sound background videos get 720p/1080p copies and a poster like channel backdrops.
+- Transcodes write null peaks when extraction fails on new audio; `Sound.editorPeaksFailures` stops the editor-peaks sweep after three failures.
+- `CSRF_PROTECTION=off|report|enforce` (session-bound double-submit token), `CORS_CREDENTIALED_ORIGINS`, `SESSION_COOKIE_DOMAIN=host`. Rollout steps in `final-season-hardening.md`.
+- 45 wrapped scripts print a `tahti-ops` hint; tahti-org CI runs 5 test shards.
+
+tahti-web:
+- **Signup and uploads:** onboarding Finish stops on a failed rename or save; every presigned upload uses `putToStorage` with plain-language errors; Google/Facebook sign-ins land new artists in Studio; the pending Listener flag belongs to the account that registered; the web sends `X-CSRF-Token` whenever the API hands one out.
+- **Images:** every Studio image field keeps the original and offers Re-crop (shared `useImageRecrop`, `RecropButton`), except post images; more collection rows use the presigned 640 px copy.
+- **Admin:** 1,867 admin-only strings moved to a lazy `admin` namespace (initial JS for `/` 577.5 → 550.1 KB gzip); the 560 KB budget now fails the web-dist job. Governance documents get "New version" (`supersedesId`).
+- **E2E and CI:** journeys for artist groups, the admin Co-op pages, listener stats and artist playlist/History/Following; the journey spec list lives in `scripts/e2e-journeys/specs.mjs` with a guard test; shards split by recorded duration (about 278 s each); snapshot digest via `tahti-ops ci digest --gate-only`; turbo cache saves only used entries (250 MB cap); docs and tests no longer change build hashes, and the player build hash covers the tahti-web code it compiles.
+- **tahti-ops:** wrappers for every remaining tahti-org operator script, each with a dry-run test.
+- **Desktop:** eight hot cues per track, an energy rating (analysis v2, whole library re-analyses), a correctable beatgrid first beat, undo of the last Organize move and per-track layouts; Rekordbox XML, Traktor NML and Serato import through the iTunes pipeline, with imported hot cues filling empty pads; Soulseek search, download and cancel into the importer (fake-server tested only).
+
+Full tahti-web unit suite passed on the combined branch.
+
 ## 2026-12-02 — 30 slices: signup path, image renditions, events importer, party slow mode, desktop library (0.0.507)
 
 tahti-org `feat/s30-slices` (not merged; API, worker and touched route suites passed against a throwaway Postgres):
