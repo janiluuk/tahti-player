@@ -1,4 +1,7 @@
+import { i18n } from '@tahti-player/i18n';
+
 import { sniffAudioFile } from '../../lib/audioMagic';
+import { titleFromFilename } from '../../lib/uploadTitle';
 import type { FetchMeta } from '../client';
 import { getMockSessionUser } from '../mock-session';
 import { registerMockUploadedSound } from '../mock-uploads';
@@ -7,15 +10,20 @@ import { RequestJsonError } from '../request-json';
 import { mockSoundStore } from './studio-mock';
 import { requestJson } from './studio-request';
 
-// ── Upload ──────────────────────────────────────────────────────────────────
+export type UploadSoundResult =
+  | { ok: true; itemId: string; meta: FetchMeta }
+  | { ok: false; error: string; cancelled?: true };
 
 export async function uploadSoundFile(input: {
   file: File;
   title?: string;
   isPublic?: boolean;
-}): Promise<
-  { ok: true; itemId: string; meta: FetchMeta } | { ok: false; error: string }
-> {
+  /** Bytes sent so far during the storage PUT. */
+  onProgress?: (loaded: number, total: number) => void;
+  /** Called once the bytes are stored; from then on leaving the page is safe. */
+  onStored?: () => void;
+  signal?: AbortSignal;
+}): Promise<UploadSoundResult> {
   const filename = input.file.name || 'upload.wav';
   const title = input.title?.trim() || titleFromFilename(filename);
   if ((await sniffAudioFile(input.file)) === 'not-audio') {
@@ -33,6 +41,11 @@ export async function uploadSoundFile(input: {
         : mime.includes('ogg')
           ? 'ogg'
           : 'wav';
+    if (input.signal?.aborted) {
+      return cancelledResult();
+    }
+    input.onProgress?.(input.file.size, input.file.size);
+    input.onStored?.();
     mockSoundStore.unshift({
       id,
       title,
@@ -77,16 +90,22 @@ export async function uploadSoundFile(input: {
         title,
       }),
     });
-    const put = await fetch(prep.uploadUrl, {
-      method: 'PUT',
-      body: input.file,
-      headers: { 'Content-Type': input.file.type || 'audio/mpeg' },
-    });
-    if (!put.ok) {
-      throw new Error(`Upload PUT failed (${put.status})`);
+    if (input.signal?.aborted) {
+      return cancelledResult();
     }
-    const etag =
-      put.headers.get('etag') ?? put.headers.get('ETag') ?? '"mock-etag"';
+    const put = await putFile(prep.uploadUrl, input.file, {
+      contentType: input.file.type || 'audio/mpeg',
+      onProgress: input.onProgress,
+      signal: input.signal,
+    });
+    if (put.status === 'aborted') {
+      return cancelledResult();
+    }
+    if (put.status < 200 || put.status >= 300) {
+      return { ok: false, error: storageErrorMessage(put.status) };
+    }
+    input.onStored?.();
+    const etag = put.etag ?? '"mock-etag"';
     const { data: done } = await requestJson<{ itemId: string }>(
       '/api/uploads/complete',
       {
@@ -114,16 +133,90 @@ export async function uploadSoundFile(input: {
 export const NOT_AUDIO_MESSAGE =
   'This file is not an audio file. Upload MP3, WAV, FLAC, AAC/M4A, OGG or AIFF.';
 
-/** The API answers 415 `not_audio` when the uploaded bytes are not audio;
- * show its sentence, not the code. */
-function uploadErrorMessage(err: unknown): string {
-  if (err instanceof RequestJsonError && err.status === 415) {
-    const body = err.body as { message?: unknown } | undefined;
-    return typeof body?.message === 'string' ? body.message : NOT_AUDIO_MESSAGE;
-  }
-  return err instanceof Error ? err.message : 'Upload failed';
+function cancelledResult(): UploadSoundResult {
+  return {
+    ok: false,
+    error: i18n.t('web:uploadErrors.cancelled'),
+    cancelled: true,
+  };
 }
 
-function titleFromFilename(filename: string): string {
-  return filename.replace(/\.[^.]+$/, '').trim() || filename;
+/** PUT through XHR rather than `fetch`: browsers report request-body upload
+ * progress only for XHR. Network failures resolve as status 0. */
+function putFile(
+  url: string,
+  file: File,
+  options: {
+    contentType: string;
+    onProgress?: (loaded: number, total: number) => void;
+    signal?: AbortSignal;
+  },
+): Promise<{ status: number; etag: string | null } | { status: 'aborted' }> {
+  return new Promise((resolve) => {
+    const xhr = new XMLHttpRequest();
+    const onAbort = () => xhr.abort();
+    const settle = (
+      value: { status: number; etag: string | null } | { status: 'aborted' },
+    ) => {
+      options.signal?.removeEventListener('abort', onAbort);
+      resolve(value);
+    };
+    xhr.open('PUT', url);
+    xhr.setRequestHeader('Content-Type', options.contentType);
+    xhr.upload.addEventListener('progress', (event) => {
+      options.onProgress?.(
+        event.loaded,
+        event.lengthComputable ? event.total : file.size,
+      );
+    });
+    xhr.addEventListener('load', () =>
+      settle({ status: xhr.status, etag: xhr.getResponseHeader('ETag') }),
+    );
+    xhr.addEventListener('error', () => settle({ status: 0, etag: null }));
+    xhr.addEventListener('timeout', () => settle({ status: 0, etag: null }));
+    xhr.addEventListener('abort', () => settle({ status: 'aborted' }));
+    options.signal?.addEventListener('abort', onAbort);
+    xhr.send(file);
+  });
+}
+
+function storageErrorMessage(status: number): string {
+  if (status === 0) {
+    return i18n.t('web:uploadErrors.network');
+  }
+  if (status === 403) {
+    return i18n.t('web:uploadErrors.linkExpired');
+  }
+  if (status === 413) {
+    return i18n.t('web:uploadErrors.tooLarge');
+  }
+  return i18n.t('web:uploadErrors.storage');
+}
+
+/** The API answers 415 `not_audio` when the uploaded bytes are not audio;
+ * show its sentence, not the code. Responses without an explanation get a
+ * plain sentence instead of the status line. */
+function uploadErrorMessage(err: unknown): string {
+  if (err instanceof RequestJsonError) {
+    if (err.status === 415) {
+      const body = err.body as { message?: unknown } | undefined;
+      return typeof body?.message === 'string'
+        ? body.message
+        : NOT_AUDIO_MESSAGE;
+    }
+    if (err.status === 401) {
+      return i18n.t('web:uploadErrors.signedOut');
+    }
+    if (err.status === 413) {
+      return i18n.t('web:uploadErrors.tooLarge');
+    }
+    if (err.status >= 500 || err.body === undefined) {
+      return i18n.t('web:uploadErrors.server');
+    }
+    return err.message;
+  }
+  if (err instanceof TypeError) {
+    return i18n.t('web:uploadErrors.network');
+  }
+  return i18n.t('web:uploadErrors.generic');
 }

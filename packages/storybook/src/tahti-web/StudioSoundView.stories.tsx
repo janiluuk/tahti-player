@@ -13,6 +13,14 @@ import {
 import { MOCK_USERS, withMockAuth, withTahtiRouter } from './_lib/decorators';
 import { findToast } from './_lib/play';
 
+const PRIVATE_UPLOAD = {
+  ...EDIT_SOUND,
+  id: 'story-private-upload',
+  title: 'Final mix v3',
+  isPublic: false,
+  isFallback: false,
+};
+
 const meta: Meta<typeof StudioSoundView> = {
   title: 'Tahti/Studio/StudioSoundView',
   component: StudioSoundView,
@@ -30,6 +38,7 @@ const meta: Meta<typeof StudioSoundView> = {
     FAILED_SOUND,
     FAILED_LEGACY_SOUND,
     PROCESSING_SOUND,
+    PRIVATE_UPLOAD,
   ]),
   decorators: [withToaster(), withMockAuth(MOCK_USERS.artist)],
 };
@@ -117,5 +126,56 @@ export const ProcessingFailedNoRetry: Story = {
     await expect(
       canvas.queryByRole('button', { name: 'Retry processing' }),
     ).toBeNull();
+  },
+};
+
+// Landing right after an upload: the page says the new track is public and
+// will play once processed, with Copy track link as the first next step.
+export const JustUploadedPublic: Story = {
+  args: { id: PROCESSING_SOUND.id },
+  decorators: [
+    withTahtiRouter(
+      `/studio/sounds/${PROCESSING_SOUND.id}?edit=true&uploaded=true`,
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const card = await canvas.findByTestId('uploaded-next-steps');
+    await expect(card).toHaveTextContent('Your track is public');
+    await expect(card).toHaveTextContent(
+      /goes live as soon as processing finishes/,
+    );
+    await expect(
+      within(card).getByRole('button', { name: 'Copy track link' }),
+    ).toBeVisible();
+    await expect(canvas.getByTestId('sound-visibility-chip')).toHaveTextContent(
+      'Public',
+    );
+    await userEvent.click(
+      within(card).getByRole('button', { name: 'Dismiss' }),
+    );
+    await waitFor(() =>
+      expect(canvas.queryByTestId('uploaded-next-steps')).toBeNull(),
+    );
+  },
+};
+
+export const JustUploadedPrivate: Story = {
+  args: { id: PRIVATE_UPLOAD.id },
+  decorators: [
+    withTahtiRouter(
+      `/studio/sounds/${PRIVATE_UPLOAD.id}?edit=true&uploaded=true`,
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const card = await canvas.findByTestId('uploaded-next-steps');
+    await expect(card).toHaveTextContent('Your track is private');
+    await expect(
+      within(card).queryByRole('button', { name: 'Copy track link' }),
+    ).toBeNull();
+    await expect(canvas.getByTestId('sound-visibility-chip')).toHaveTextContent(
+      'Private',
+    );
   },
 };

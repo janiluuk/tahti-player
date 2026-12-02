@@ -1,3 +1,4 @@
+import { useNavigate, useSearch } from '@tanstack/react-router';
 import { BarChart3Icon, ListMusicIcon, TagsIcon } from 'lucide-react';
 
 import { useTranslation } from '@tahti-player/i18n';
@@ -17,6 +18,7 @@ import { DetailsTabContent } from './sound/DetailsTabContent';
 import { PlaylistsTabContent } from './sound/PlaylistsTabContent';
 import { ProcessingFailedAlert } from './sound/ProcessingFailedAlert';
 import { SoundHeader } from './sound/SoundHeader';
+import { UploadedNextSteps } from './sound/UploadedNextSteps';
 import { useSoundEditor } from './sound/useSoundEditor';
 
 export function StudioSoundView({ id }: { id: string }) {
@@ -24,6 +26,8 @@ export function StudioSoundView({ id }: { id: string }) {
   const state = useSoundEditor(id);
   const { item, tab, setTab, notReady, hasError, isAudioClip, setItem } = state;
   const [editing, setEditing] = useEditMode();
+  const navigate = useNavigate();
+  const { uploaded } = useSearch({ strict: false }) as { uploaded?: true };
   const tabIds: ('details' | 'playlists' | 'insights')[] = [
     ...(editing ? (['details'] as const) : []),
     ...(!isAudioClip ? (['playlists'] as const) : []),
@@ -56,6 +60,27 @@ export function StudioSoundView({ id }: { id: string }) {
                   setEditing(next);
                 }}
               />
+
+              {uploaded && !hasError ? (
+                <UploadedNextSteps
+                  soundId={id}
+                  isPublic={item.isPublic !== false}
+                  inRotation={item.isFallback === true}
+                  processing={notReady}
+                  canAddToRelease={!isAudioClip}
+                  onAddToRelease={() => setTab('playlists')}
+                  onDismiss={() =>
+                    void navigate({
+                      to: '.',
+                      search: (prev: Record<string, unknown>) => ({
+                        ...prev,
+                        uploaded: undefined,
+                      }),
+                      replace: true,
+                    })
+                  }
+                />
+              ) : null}
 
               {notReady && (
                 <Alert tone="neutral" aria-live="polite">

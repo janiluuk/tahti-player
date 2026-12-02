@@ -1682,7 +1682,6 @@
       "browseDiscover": "Selaa Discoveria",
       "uploadTitle": "Lataa",
       "recordingsLoadError": "Tuoreita tallenteita ei voitu ladata",
-      "recordingsEmptyTitle": "Ei vielä tallenteita",
       "historyStatsEmptyTitle": "Ei vielä näytettävää",
       "historyStatsEmptyDescription": "Tilastot kertyvät noin 30 sekunnin kuuntelun jälkeen (tai puolen kappaleen). Palaa kun olet kuunnellut jotain.",
       "acrossDevicesTitle": "Kaikilla laitteillasi",
@@ -1749,7 +1748,6 @@
       "chooseAudio": "Valitse ääni",
       "uploadFile": "Lataa tiedosto",
       "uploading": "Ladataan…",
-      "loadingRecordings": "Ladataan tallenteita…",
       "stillProcessing": "käsitellään vielä",
       "processing": "Käsitellään",
       "processingFailed": "Käsittely epäonnistui",
@@ -8366,9 +8364,8 @@
       "recordVoice": "Nauhoita spiikki"
     },
     "studioUploadView": {
-      "uploadFirstAndWeLl": "Lataa ensin, niin luemme tiedostoon upotetun nimen ja artistin. Jos niitä ei ole, käytetään tiedostonimeä, ja voit nimetä sen editorissa myöhemmin. Voit poistua sivulta käsittelyn aikana; jos käsittely ei onnistu, ilmoitamme sinulle.",
+      "uploadFirstAndWeLl": "Lataa ensin, niin luemme tiedostoon upotetun nimen ja artistin. Jos niitä ei ole, käytetään tiedostonimeä, ja voit nimetä sen editorissa myöhemmin.",
       "lastRecordedBroadcasts": "Viimeksi tallennetut lähetykset",
-      "goLiveToRecordOne": "Mene livenä tallentaaksesi lähetyksen.",
       "organiseIntoCollections": "Järjestä kokoelmiin →"
     },
     "studioHomeView": {
@@ -15738,6 +15735,41 @@
       "goLiveTitle": "Lähetä livenä",
       "goLiveDescription": "Lähetä setti tai ohjelma suoraan selaimesta.",
       "goLiveAction": "Aloita lähetys"
+    },
+    "uploadErrors": {
+      "cancelled": "Lataus peruttu.",
+      "network": "Lataus katkesi. Tarkista yhteys ja yritä uudelleen.",
+      "linkExpired": "Latauslinkki vanheni ennen kuin tiedosto ehti perille. Yritä uudelleen.",
+      "tooLarge": "Tiedosto on liian suuri ladattavaksi.",
+      "storage": "Tiedostoa ei voitu tallentaa. Yritä hetken päästä uudelleen.",
+      "server": "Tahti ei juuri nyt voinut ottaa latausta vastaan. Yritä hetken päästä uudelleen.",
+      "signedOut": "Istuntosi on päättynyt. Kirjaudu uudelleen sisään ja yritä latausta uudelleen.",
+      "generic": "Lataus epäonnistui. Yritä uudelleen."
+    },
+    "uploadProgress": {
+      "sending": "Ladataan… {{percent}} %",
+      "finishing": "Viimeistellään latausta…",
+      "label": "Latauksen eteneminen",
+      "cancel": "Peru lataus",
+      "keepOpen": "Pidä sivu auki, kunnes lataus on valmis. Sen jälkeen voit poistua käsittelyn ajaksi.",
+      "leaveTitle": "Poistutaanko ja perutaan lataus?",
+      "leaveDescription": "Tiedoston lataus on kesken. Sivulta poistuminen keskeyttää latauksen.",
+      "stay": "Pysy sivulla",
+      "leave": "Poistu ja peru"
+    },
+    "uploadedNextSteps": {
+      "publicTitle": "Kappaleesi on julkinen",
+      "publicBody": "Kuka tahansa voi kuunnella sitä kanavallasi.",
+      "publicRotationBody": "Kuka tahansa voi kuunnella sitä kanavallasi, ja se soi 24/7-rotaatiossasi.",
+      "processingNote": "Se tulee kuunneltavaksi heti, kun käsittely valmistuu. Voit poistua sivulta; jos käsittely epäonnistuu, ilmoitamme sinulle.",
+      "processingNotePrivate": "Sitä käsitellään vielä. Voit poistua sivulta; jos käsittely epäonnistuu, ilmoitamme sinulle.",
+      "privateTitle": "Kappaleesi on yksityinen",
+      "privateBody": "Vain sinä kuulet sen. Tee siitä julkinen Tiedot-kohdassa, kun olet valmis.",
+      "copyLink": "Kopioi kappaleen linkki",
+      "linkCopied": "Kappaleen linkki kopioitu",
+      "addToRelease": "Lisää julkaisuun tai soittolistaan",
+      "goLive": "Mene liveen",
+      "dismiss": "Sulje"
     }
   },
   "studioEditor": {

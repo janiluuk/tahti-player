@@ -132,7 +132,11 @@ export const studioSoundItemRoute = createRoute({
   path: '/studio/sounds/$id',
   validateSearch: (
     search: Record<string, unknown>,
-  ): { tab?: 'details' | 'playlists' | 'insights'; edit?: true } => ({
+  ): {
+    tab?: 'details' | 'playlists' | 'insights';
+    edit?: true;
+    uploaded?: true;
+  } => ({
     tab:
       search.tab === 'details' ||
       search.tab === 'playlists' ||
@@ -140,6 +144,9 @@ export const studioSoundItemRoute = createRoute({
         ? search.tab
         : undefined,
     ...editSearch(search),
+    ...(search.uploaded === true || search.uploaded === 'true'
+      ? { uploaded: true as const }
+      : {}),
   }),
   component: function StudioSoundItemRoute() {
     const { id } = studioSoundItemRoute.useParams();

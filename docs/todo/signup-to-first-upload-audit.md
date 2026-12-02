@@ -47,12 +47,14 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   has Resend. The endpoint works signed out with only the email, sits in the
   auth rate-limit bucket and answers the same message for any address (no
   API change needed).
-- [~] **First upload is public and auto-aired.** Decided 2026-11-30: the
+- [x] **First upload is public and auto-aired.** Decided 2026-11-30: the
   first upload stays public (and joins the rotation); the artist can switch it
   to private during upload (`UploadVisibilityControl` on the upload page and
   dialog; private also opts out of the rotation). The mock now matches the API.
-  Still open: say on the sound page that the track is live, and a title-from-
-  filename cleanup (`final_mix_v3`).
+  Done 2026-12-02: after an upload the sound page says "Your track is public"
+  (and whether it plays in the rotation) or "Your track is private", and the
+  header chip shows the saved visibility; untitled uploads are named by
+  `titleFromFilename` (`final_mix_v3.wav` → "Final mix v3").
 - [ ] **No consent / terms step on Join.** The dialog has no terms, privacy
   or community-guidelines acceptance; guidelines show up later as a banner on
   Listen. Association/legal call for a public launch (GDPR basis for the
@@ -147,25 +149,34 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   (`Bio`, `Show followers`, `Checking…`, `Available`, `Already taken`,
   `Creating…`). Reduce to one required step (name + photo + domain) and move
   the rest to Settings.
-- [ ] **Upload page: primary action is not the page's focus.** Reached from
+- [x] **Upload page: primary action is not the page's focus.** Reached from
   Studio but rendered inside Library (tabs Overview / Favorites / History /
   Sounds / …), so the sidebar highlight jumps from Studio to Library
   (`beta-launch-findings.md`). The first-track upload shares the fold with
   "Last recorded broadcasts" (irrelevant before a first broadcast) and a row
   of large import-source tiles. The Upload button stays a washed-out disabled
-  button until a file is chosen.
-- [ ] **No upload progress, cancel or useful error.** `uploadSoundFile` is a
+  button until a file is chosen. Done 2026-12-02: the page is `/studio/upload`
+  (Studio stays highlighted; `/library/upload` redirects), the upload card
+  takes the whole row until there are recorded broadcasts, and a large
+  primary Upload button appears once a file is chosen.
+- [x] **No upload progress, cancel or useful error.** `uploadSoundFile` is a
   single `fetch` PUT (files up to 4 GB): the only feedback is the button label
   "Uploading…". A failed PUT surfaces as `Upload PUT failed (403)`. The page
   copy says "You can leave this page while it processes", which is only true
   after the PUT; leaving during it silently aborts. Add a progress bar
   (XHR/`fetch` upload progress), Cancel, a plain-language error, and a warning
-  on leave while uploading.
-- [ ] **Landing after upload does not say what happened.** The user arrives on
+  on leave while uploading. Done 2026-12-02 (`useSoundUpload`, XHR PUT): page
+  and dialog show percent + Cancel, storage/API failures read as sentences,
+  leaving while the file is sent asks first, and the "you can leave" line
+  shows only after the file is stored. Other PUT uploads (stash, versions,
+  avatar, press kit) still say `Upload PUT failed (…)`.
+- [x] **Landing after upload does not say what happened.** The user arrives on
   `/studio/sounds/$id?edit=true` with "Still processing — this can take a
   minute…" and an editable Details tab. There is no statement of visibility
   (see the P0 above), no "Publish", no next step (add to a release, share
-  link, go live). Show a visibility chip and a primary next action.
+  link, go live). Show a visibility chip and a primary next action. Done
+  2026-12-02: `?uploaded=true` shows `UploadedNextSteps` (Copy track link
+  first when public, Add to a release or playlist, Go live, Dismiss).
 
 ## P2 — consistency and polish
 
@@ -174,9 +185,12 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   in as board); now covered by `AppSidebarNav.test.tsx`. (seen in the mock on
   `/`). **verify** on production; Admin should not be offered to anonymous
   visitors. Clicking Studio signed out shows the login gate (fine).
-- [ ] **Narrow desktop (1024 px) clips content.** Studio home tiles
+- [x] **Narrow desktop (1024 px) clips content.** Studio home tiles
   (Collections, Stripe) and Listen widget rows run past the right edge with no
-  scroll hint.
+  scroll hint. Rechecked 2026-12-02 on the mock at 1024×768 (sidebars both
+  ways): no overflow on Listen, Discover or any Studio tab. Studio home was
+  rebuilt in #2200 (no Collections/Stripe tiles), Listen rows are carousels
+  with previous/next buttons. `e2e/narrow-desktop-overflow.spec.ts` guards it.
 - [x] **Verify success is a dead end for the next step.** Done 2026-12-02:
   Log in opens the dialog on `/verify`; after sign-in artists go to Studio. Only "Continue to
   login"; after login the user is on `/` again (same fix as the first-run path).
