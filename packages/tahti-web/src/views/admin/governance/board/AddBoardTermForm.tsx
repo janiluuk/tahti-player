@@ -10,7 +10,7 @@ import {
 } from '../../../../api/governance-board';
 import { MemberPicker, type PickedMember } from './MemberPicker';
 
-export function boardRoleOptions(t: TFunction<'web'>) {
+export function boardRoleOptions(t: TFunction<['web', 'admin']>) {
   return (Object.keys(BOARD_ROLE_LABEL_KEYS) as GovernanceBoardRole[]).map(
     (id) => ({ id, label: t(BOARD_ROLE_LABEL_KEYS[id]) }),
   );
@@ -24,7 +24,7 @@ export function AddBoardTermForm({
   onClose: () => void;
   onAdded: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [member, setMember] = useState<PickedMember | null>(null);
   const [role, setRole] = useState<GovernanceBoardRole>('MEMBER');
   const [termStart, setTermStart] = useState('');
@@ -64,25 +64,25 @@ export function AddBoardTermForm({
       }}
     >
       <MemberPicker
-        label={t('addBoardTerm.member')}
+        label={t('admin:addBoardTerm.member')}
         value={member}
         onChange={setMember}
       />
       <Select
-        label={t('addBoardTerm.role')}
+        label={t('admin:addBoardTerm.role')}
         value={role}
         onValueChange={(value) => setRole(value as GovernanceBoardRole)}
         options={boardRoleOptions(t)}
       />
       <div className="flex flex-wrap gap-2">
         <Input
-          label={t('addBoardTerm.termStarts')}
+          label={t('admin:addBoardTerm.termStarts')}
           type="date"
           value={termStart}
           onChange={(e) => setTermStart(e.target.value)}
         />
         <Input
-          label={t('addBoardTerm.termEndsOptional')}
+          label={t('admin:addBoardTerm.termEndsOptional')}
           type="date"
           value={termEnd}
           onChange={(e) => setTermEnd(e.target.value)}
@@ -91,7 +91,7 @@ export function AddBoardTermForm({
       {error ? <InlineError>{error}</InlineError> : null}
       <div className="flex gap-2">
         <Button type="submit" size="sm" disabled={busy}>
-          {t('addBoardTerm.saveTerm')}
+          {t('admin:addBoardTerm.saveTerm')}
         </Button>
         <Button
           type="button"
@@ -100,7 +100,7 @@ export function AddBoardTermForm({
           disabled={busy}
           onClick={() => onClose()}
         >
-          {t('addBoardTerm.cancel')}
+          {t('admin:addBoardTerm.cancel')}
         </Button>
       </div>
     </form>

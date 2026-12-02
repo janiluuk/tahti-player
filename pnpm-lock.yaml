@@ -693,6 +693,9 @@ importers:
       '@tahti-player/audio-rack':
         specifier: workspace:*
         version: link:../audio-rack
+      '@tahti-player/i18n':
+        specifier: workspace:*
+        version: link:../i18n
       '@tahti-player/model':
         specifier: workspace:*
         version: link:../model

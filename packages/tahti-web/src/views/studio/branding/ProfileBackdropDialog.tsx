@@ -11,6 +11,10 @@ import {
 import { ConfirmDialog } from '../../../components/ConfirmDialog';
 import { ImageEditDialog } from '../../../components/imageSlot/ImageEditDialog';
 import { useImageCrop } from '../../../components/imageSlot/useImageCrop';
+import {
+  keepPickedOriginal,
+  type RecropFile,
+} from '../../../components/imageSlot/useImageRecrop';
 import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../../../lib/imageUploadContentType';
 
 /** Edit, replace or remove the wide image behind the artist page header. A
@@ -31,7 +35,7 @@ export function ProfileBackdropDialog({
   const [busy, setBusy] = useState(false);
   const [uploadOpen, setUploadOpen] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
-  const { cropImage, cropDialog } = useImageCrop();
+  const { cropImageArea, cropDialog } = useImageCrop();
 
   const close = () => {
     setUploadOpen(false);
@@ -39,9 +43,12 @@ export function ProfileBackdropDialog({
     onClose();
   };
 
-  const save = async (file: File) => {
+  const save = async ({ file, keep }: RecropFile) => {
     setBusy(true);
     const result = await uploadProfileBackdrop(file);
+    if (result.ok) {
+      await keep(result.data.backdropKey);
+    }
     setBusy(false);
     if (!result.ok) {
       toast.error(result.error);
@@ -57,9 +64,12 @@ export function ProfileBackdropDialog({
     if (!picked) {
       return;
     }
-    const file = await cropImage(picked, 'banner');
-    if (file) {
-      await save(file);
+    const cropped = await cropImageArea(picked, 'banner');
+    if (cropped) {
+      await save({
+        file: cropped.file,
+        keep: keepPickedOriginal(picked, cropped.crop),
+      });
     }
   };
 
@@ -87,7 +97,7 @@ export function ProfileBackdropDialog({
           url={backdropUrl}
           slot="banner"
           busy={busy}
-          onSave={(file) => void save(file)}
+          onSave={(file, keep) => void save({ file, keep })}
           onRemove={() => setConfirmRemove(true)}
           onReplace={() => setUploadOpen(true)}
           onClose={close}

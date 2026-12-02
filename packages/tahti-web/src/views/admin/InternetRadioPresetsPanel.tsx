@@ -92,7 +92,7 @@ function draftFromPreset(
 }
 
 export function InternetRadioPresetsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
 
   const [presets, setPresets] = useState<AdminInternetRadioPreset[]>([]);
   const [loading, setLoading] = useState(true);
@@ -191,10 +191,10 @@ export function InternetRadioPresetsPanel() {
       <TahtiRadioStationPanel />
       <StudioPanel
         title={t(
-          'internetRadioPresetsPanelLabels.internetRadioListenPageDefaults',
+          'admin:internetRadioPresetsPanelLabels.internetRadioListenPageDefaults',
           { length: presets.length },
         )}
-        description={t('radioPresetsAdmin.stationsToggledOnHereAppear')}
+        description={t('admin:radioPresetsAdmin.stationsToggledOnHereAppear')}
         action={
           <div className="flex flex-wrap gap-2">
             <Button
@@ -205,11 +205,11 @@ export function InternetRadioPresetsPanel() {
               onClick={testAll}
             >
               <ActivityIcon size={15} aria-hidden />
-              {t('radioPresetsAdmin.testAll')}
+              {t('admin:radioPresetsAdmin.testAll')}
             </Button>
             <Button size="sm" onClick={() => openNew()}>
               <PlusIcon size={15} aria-hidden className="mr-1.5" />
-              {t('adminPresets.addStation')}
+              {t('admin:adminPresets.addStation')}
             </Button>
           </div>
         }
@@ -218,15 +218,15 @@ export function InternetRadioPresetsPanel() {
           <InlineError className="mb-3">{listError}</InlineError>
         ) : null}
         {loading ? (
-          <PageLoading label={t('loading.loadingStations')} />
+          <PageLoading label={t('admin:loading.loadingStations')} />
         ) : presets.length === 0 ? (
           <PageEmpty
-            title={t('empties.noInternetRadioStationsYet')}
-            description={t('empties.addOneToOfferItAs')}
+            title={t('admin:empties.noInternetRadioStationsYet')}
+            description={t('admin:empties.addOneToOfferItAs')}
             action={
               <Button size="sm" variant="secondary" onClick={() => openNew()}>
                 <PlusIcon size={16} aria-hidden />
-                {t('adminPresets.addStation')}
+                {t('admin:adminPresets.addStation')}
               </Button>
             }
           />
@@ -262,13 +262,13 @@ export function InternetRadioPresetsPanel() {
                     >
                       {preset.enabled
                         ? t(
-                            'internetRadioPresetsPanelStates.enabledForEveryone',
+                            'admin:internetRadioPresetsPanelStates.enabledForEveryone',
                           )
-                        : t('internetRadioPresetsPanelStates.off')}
+                        : t('admin:internetRadioPresetsPanelStates.off')}
                     </Badge>
                   </div>
                   <div className="text-foreground-secondary truncate text-xs">
-                    {preset.genre ?? i18n.t('web:batch57.noGenre')}
+                    {preset.genre ?? i18n.t('admin:batch57.noGenre')}
                   </div>
                   <StreamUrlText url={preset.streamUrl} />
                   <StationHealthCell
@@ -289,11 +289,13 @@ export function InternetRadioPresetsPanel() {
                       <CheckCircle2Icon size={14} aria-hidden />
                     )}
                     {preset.enabled
-                      ? t('internetRadioPresetsPanelStates.disable')
-                      : t('internetRadioPresetsPanelStates.enableForEveryone')}
+                      ? t('admin:internetRadioPresetsPanelStates.disable')
+                      : t(
+                          'admin:internetRadioPresetsPanelStates.enableForEveryone',
+                        )}
                   </Button>
                   <EditIconButton
-                    label={t('internetRadioPresetsPanelLabels.editName', {
+                    label={t('admin:internetRadioPresetsPanelLabels.editName', {
                       name: preset.name,
                     })}
                     variant="text"
@@ -310,7 +312,7 @@ export function InternetRadioPresetsPanel() {
                       size={14}
                       aria-hidden
                     />
-                    {t('radioPresetsAdmin.remove')}
+                    {t('admin:radioPresetsAdmin.remove')}
                   </Button>
                 </div>
               </li>
@@ -329,11 +331,13 @@ export function InternetRadioPresetsPanel() {
         >
           <Dialog.Title>
             {editingId
-              ? t('internetRadioPresetsPanelStates.editStation')
-              : t('internetRadioPresetsPanelStates.addInternetRadioStation')}
+              ? t('admin:internetRadioPresetsPanelStates.editStation')
+              : t(
+                  'admin:internetRadioPresetsPanelStates.addInternetRadioStation',
+                )}
           </Dialog.Title>
           <Dialog.Description>
-            {t('radioPresetsAdmin.shownAsADefaultIn')}
+            {t('admin:radioPresetsAdmin.shownAsADefaultIn')}
           </Dialog.Description>
           <form
             onSubmit={(event) => {
@@ -363,7 +367,7 @@ export function InternetRadioPresetsPanel() {
                   }}
                 />
                 <span className="text-foreground-secondary text-xs">
-                  {t('radioPresetsAdmin.stationLogoJpegPngOr')}
+                  {t('admin:radioPresetsAdmin.stationLogoJpegPngOr')}
                 </span>
                 {catalogLogoForName(draft.name) ? (
                   <Button
@@ -405,14 +409,14 @@ export function InternetRadioPresetsPanel() {
                     }}
                   >
                     <ImageIcon size={14} aria-hidden />
-                    {t('radioPresetsAdmin.useCatalogLogo')}
+                    {t('admin:radioPresetsAdmin.useCatalogLogo')}
                   </Button>
                 ) : null}
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Input
                   autoComplete="off"
-                  label={t('radioPresetsAdmin.name')}
+                  label={t('admin:radioPresetsAdmin.name')}
                   value={draft.name}
                   placeholder="Radio Helsinki"
                   onChange={(event) =>
@@ -420,9 +424,9 @@ export function InternetRadioPresetsPanel() {
                   }
                 />
                 <Input
-                  label={t('radioPresetsAdmin.genre')}
+                  label={t('admin:radioPresetsAdmin.genre')}
                   value={draft.genre ?? ''}
-                  placeholder={t('radioPresetsAdmin.world')}
+                  placeholder={t('admin:radioPresetsAdmin.world')}
                   onChange={(event) =>
                     setDraft({ ...draft, genre: event.target.value })
                   }
@@ -430,11 +434,11 @@ export function InternetRadioPresetsPanel() {
               </div>
               <Textarea
                 submitOnModEnter
-                label={t('radioPresetsAdmin.description')}
+                label={t('admin:radioPresetsAdmin.description')}
                 value={draft.description ?? ''}
                 rows={2}
                 placeholder={t(
-                  'radioPresetsAdmin.whatListenersShouldExpectFrom',
+                  'admin:radioPresetsAdmin.whatListenersShouldExpectFrom',
                 )}
                 onChange={(event) =>
                   setDraft({ ...draft, description: event.target.value })
@@ -445,11 +449,11 @@ export function InternetRadioPresetsPanel() {
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
-                label={t('radioPresetsAdmin.streamUrl')}
+                label={t('admin:radioPresetsAdmin.streamUrl')}
                 value={draft.streamUrl ?? ''}
                 placeholder="https://stream.example.com/live.mp3"
                 description={t(
-                  'radioPresetsAdmin.directPlayableHttpsStreamUrl',
+                  'admin:radioPresetsAdmin.directPlayableHttpsStreamUrl',
                 )}
                 onChange={(event) =>
                   setDraft({ ...draft, streamUrl: event.target.value })
@@ -464,7 +468,7 @@ export function InternetRadioPresetsPanel() {
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
-                label={t('radioPresetsAdmin.programmingUrlOptional')}
+                label={t('admin:radioPresetsAdmin.programmingUrlOptional')}
                 value={draft.programmingUrl ?? ''}
                 placeholder="https://example.com/now-playing"
                 description="“What's on now” endpoint, if the station exposes one — display-only."
@@ -475,12 +479,12 @@ export function InternetRadioPresetsPanel() {
               {error ? <InlineError>{error}</InlineError> : null}
             </div>
             <Dialog.Actions>
-              <Dialog.Close>{t('radioPresetsAdmin.cancel')}</Dialog.Close>
+              <Dialog.Close>{t('admin:radioPresetsAdmin.cancel')}</Dialog.Close>
               {editingId ? (
                 <SaveButton
                   disabled={pending || !draft.name.trim()}
                   saving={pending}
-                  label={t('radioPresetsAdmin.saveChanges')}
+                  label={t('admin:radioPresetsAdmin.saveChanges')}
                   type="submit"
                 />
               ) : (
@@ -490,7 +494,7 @@ export function InternetRadioPresetsPanel() {
                   type="submit"
                 >
                   <PlusIcon size={14} aria-hidden />
-                  {t('radioPresetsAdmin.addStation')}
+                  {t('admin:radioPresetsAdmin.addStation')}
                 </Button>
               )}
             </Dialog.Actions>
@@ -500,12 +504,12 @@ export function InternetRadioPresetsPanel() {
           isOpen={pendingRemove !== null}
           title={
             pendingRemove
-              ? t('adminRadioPresets.removeTitleNamed', {
+              ? t('admin:adminRadioPresets.removeTitleNamed', {
                   name: pendingRemove.name,
                 })
-              : t('adminRadioPresets.removeTitle')
+              : t('admin:adminRadioPresets.removeTitle')
           }
-          description={t('adminRadioPresets.removeDescription')}
+          description={t('admin:adminRadioPresets.removeDescription')}
           confirmLabel={t('actions.remove')}
           destructive
           onCancel={() => setPendingRemove(null)}

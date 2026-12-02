@@ -11,11 +11,14 @@ import type { ImageSlot } from '../lib/imageSlots';
 import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../lib/imageUploadContentType';
 import { ImageSlotDeleteBadge } from './imageSlot/ImageSlotDeleteBadge';
 import { ImageSlotPreviewDialog } from './imageSlot/ImageSlotPreviewDialog';
-import { useImageCrop } from './imageSlot/useImageCrop';
+import { useImageRecrop, type RecropFile } from './imageSlot/useImageRecrop';
 import { useImageSlotChrome } from './imageSlot/useImageSlotChrome';
 
+/** With `key` (the stored file's bucket key) the full picked image is kept
+ * so it can be re-cropped later. */
 type UploadResult =
-  { ok: true; data: { url: string } } | { ok: false; error: string };
+  | { ok: true; data: { url: string; key?: string } }
+  | { ok: false; error: string };
 
 type Props = {
   value?: string | null;
@@ -49,19 +52,21 @@ export function BackdropUploadButton({
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const chrome = useImageSlotChrome({ onClear: () => onChange('') });
-  const { cropImage, cropDialog } = useImageCrop();
+  const { original, loading, crop, recrop, cropDialog } = useImageRecrop({
+    imageUrl: value,
+    enabled: chrome.previewOpen,
+    slot,
+  });
 
-  const handleFiles = async (files: readonly File[]) => {
-    const picked = files[0];
-    if (!picked) {
-      return;
-    }
-    const file = await cropImage(picked, slot);
-    if (!file) {
+  const uploadCropped = async (cropped: RecropFile | null) => {
+    if (!cropped) {
       return;
     }
     setBusy(true);
-    const result = await upload(file);
+    const result = await upload(cropped.file);
+    if (result.ok) {
+      await cropped.keep(result.data.key);
+    }
     setBusy(false);
     if (!result.ok) {
       toast.error(result.error);
@@ -70,6 +75,18 @@ export function BackdropUploadButton({
     onChange(result.data.url);
     toast.success(`${label} updated.`);
     setOpen(false);
+  };
+
+  const handleFiles = async (files: readonly File[]) => {
+    const picked = files[0];
+    if (picked) {
+      await uploadCropped(await crop(picked));
+    }
+  };
+
+  const startRecrop = async () => {
+    chrome.closePreview();
+    await uploadCropped(await recrop());
   };
 
   return (
@@ -120,6 +137,8 @@ export function BackdropUploadButton({
         ) : null}
       </div>
 
+      {/* A re-crop starts from the preview, with the upload dialog closed. */}
+      {open ? null : cropDialog}
       <ImageSlotPreviewDialog
         isOpen={chrome.previewOpen}
         onClose={chrome.closePreview}
@@ -129,6 +148,8 @@ export function BackdropUploadButton({
           chrome.closePreview();
           setOpen(true);
         }}
+        onRecrop={original ? () => void startRecrop() : undefined}
+        recropDisabled={busy || loading}
         confirmOpen={chrome.confirmOpen}
         clearing={chrome.clearing}
         onRequestDelete={chrome.requestDelete}
@@ -164,7 +185,7 @@ export function BackdropUploadButton({
             onFiles={(files) => void handleFiles(Array.from(files))}
           />
         </div>
-        {cropDialog}
+        {open ? cropDialog : null}
       </Dialog.Root>
     </>
   );

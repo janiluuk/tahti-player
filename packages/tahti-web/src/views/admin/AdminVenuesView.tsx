@@ -18,7 +18,7 @@ import { StudioPanel } from '../../components/StudioPanel';
 import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
 
 export function AdminVenuesView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [query, setQuery] = useState('');
   const [busySlug, setBusySlug] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -81,7 +81,7 @@ export function AdminVenuesView() {
         <AdminPageLayout current="/admin/venues">
           <div className="flex max-w-4xl flex-col gap-6">
             <ViewShell
-              title={t('adminVenuesView.venues')}
+              title={t('admin:adminVenuesView.venues')}
               subtitle={t('adminPages.venuesDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
@@ -90,13 +90,13 @@ export function AdminVenuesView() {
                   <FilterBar
                     searchValue={query}
                     onSearchChange={setQuery}
-                    searchFieldLabel={t('adminVenuesView.searchVenues')}
+                    searchFieldLabel={t('admin:adminVenuesView.searchVenues')}
                     searchPlaceholder={t(
-                      'adminVenuesView.nameCitySlugOrSubmitter',
+                      'admin:adminVenuesView.nameCitySlugOrSubmitter',
                     )}
                   />
                   <p className="text-foreground-secondary text-xs">
-                    {t('adminVenuesView.verifyingAVenueOrTaking')}
+                    {t('admin:adminVenuesView.verifyingAVenueOrTaking')}
                   </p>
                   {error ? <InlineError>{error}</InlineError> : null}
                   {loading ? (
@@ -109,7 +109,7 @@ export function AdminVenuesView() {
                     />
                   ) : filteredVenues.length === 0 ? (
                     <PageEmpty
-                      title={t('empties.noVenuesFound')}
+                      title={t('admin:empties.noVenuesFound')}
                       action={
                         query ? (
                           <Button
@@ -117,7 +117,7 @@ export function AdminVenuesView() {
                             variant="secondary"
                             onClick={() => setQuery('')}
                           >
-                            {t('adminVenuesView.clearSearch')}
+                            {t('admin:adminVenuesView.clearSearch')}
                           </Button>
                         ) : undefined
                       }
@@ -170,8 +170,8 @@ export function AdminVenuesView() {
                               <CheckIcon size={14} aria-hidden />
                             )}
                             {venue.verifiedAt
-                              ? t('adminVenuesViewStates.unverify')
-                              : t('adminVenuesViewStates.verify')}
+                              ? t('admin:adminVenuesViewStates.unverify')
+                              : t('admin:adminVenuesViewStates.verify')}
                           </Button>
                         </li>
                       ))}

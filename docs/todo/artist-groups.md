@@ -15,9 +15,10 @@ Artists run or join groups that share one collective playlist. Members submit so
 - Discover → **Groups** tab (`?tab=groups`) embeds `GroupsDirectory`; `/groups` keeps the same grid under ViewShell.
 - Mock seeds five ready public groups (Trance Mixes, Finland DJs, Ambient Lab, Vinyl Crate Diggers, Live Electronics).
 - README + VIEW-GUIDE document Groups for listeners and artists.
+- Mock e2e journey `e2e/use-cases-artist-groups.spec.ts`: join, request to join, submit for approval, owner approves a join request and a submission, Listen together → Jam.
 - Stories: `GroupsDirectory`, `GroupsDirectoryView`, Studio/public detail; DiscoverView GroupsTab play.
 
-## Shipped (tahti-org, local — not committed/pushed)
+## Shipped (tahti-org, on main)
 
 - Set-membership + ArtistGroup schema/migration/routes/DTOs.
 - `collectionSlug` on group-membership; submissions include `sound.title`.
@@ -25,5 +26,4 @@ Artists run or join groups that share one collective playlist. Members submit so
 
 ## Open (ops / product)
 
-- Commit, push, migrate, and deploy `tahti-org` when asked.
-- Optional: Library sidebar entry; e2e journey for join → submit → approve → Jam.
+- Optional: Library sidebar entry.

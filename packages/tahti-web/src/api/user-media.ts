@@ -11,6 +11,7 @@ import {
   withMockFallback,
   type FetchMeta,
 } from './mode';
+import { putToStorage } from './storage-upload';
 
 async function readErrorMessage(
   response: Response,
@@ -80,9 +81,13 @@ export async function fetchUserMedia(): Promise<{
   }
 }
 
+/** `key` is the stored file's bucket key. */
 export async function uploadUserMediaFile(
   file: File,
-): Promise<{ ok: true; data: UserMediaFile } | { ok: false; error: string }> {
+): Promise<
+  | { ok: true; data: UserMediaFile & { key?: string } }
+  | { ok: false; error: string }
+> {
   if (isForceMock()) {
     const contentType = resolveImageUploadContentType(file);
     if (!contentType) {
@@ -111,16 +116,7 @@ export async function uploadUserMediaFile(
       method: 'POST',
       body: JSON.stringify({ filename: file.name, contentType }),
     });
-    const upload = await fetch(prepared.uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': contentType },
-    });
-    if (!upload.ok) {
-      throw new Error(
-        await readErrorMessage(upload, `Upload failed (${upload.status})`),
-      );
-    }
+    await putToStorage(prepared.uploadUrl, file, contentType);
     const data = await requestJson<UserMediaFile>('/api/me/media/complete', {
       method: 'POST',
       body: JSON.stringify({
@@ -130,7 +126,7 @@ export async function uploadUserMediaFile(
         sizeBytes: file.size,
       }),
     });
-    return { ok: true, data };
+    return { ok: true, data: { ...data, key: prepared.uploadKey } };
   } catch (error) {
     return {
       ok: false,

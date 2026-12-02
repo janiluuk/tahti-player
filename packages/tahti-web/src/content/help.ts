@@ -285,7 +285,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     slug: 'desktop-library',
     title: 'Local files and Soulseek',
     description:
-      'Import local audio from Library → Files → Local files, and how Soulseek will connect later.',
+      'Import local audio from Library → Files → Local files, and how the Soulseek add-on works.',
     sections: [
       {
         heading: 'Local files',
@@ -297,7 +297,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
       {
         heading: 'Soulseek',
         body: [
-          'Soulseek is peer-to-peer. Tahti does not search or transfer files through its servers. A later desktop add-on will connect with your own Soulseek account from the Tahti Player app.',
+          'Soulseek is peer-to-peer. Tahti does not search or transfer files through its servers. In the Tahti Player desktop app, set up Settings → Add-ons → Soulseek with your own account, then use Search Soulseek: downloads go to the Soulseek folder in your Music folder and into your library.',
           'Until that native bridge ships, Settings → Add-ons → Import shows a Configure dialog that explains the limit.',
           'You are responsible for what you share and download. Only use material you have the rights to.',
         ],

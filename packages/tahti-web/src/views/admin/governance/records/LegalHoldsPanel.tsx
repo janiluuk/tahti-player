@@ -16,17 +16,17 @@ import {
 } from '../../../../components/PageStates';
 import { StudioPanel } from '../../../../components/StudioPanel';
 
-const KIND_LABEL_KEYS: Record<LegalHoldKind, ParseKeys<'web'>> = {
+const KIND_LABEL_KEYS: Record<LegalHoldKind, ParseKeys<['web', 'admin']>> = {
   MEETING: 'motionMeetingLinkControl.meeting',
-  DOCUMENT: 'uiStringsBatch41.legalHoldDocument',
-  RESOLUTION: 'uiStringsBatch41.legalHoldResolution',
-  ANNUAL_REPORT: 'agmTabMore.annualReport',
+  DOCUMENT: 'admin:uiStringsBatch41.legalHoldDocument',
+  RESOLUTION: 'admin:uiStringsBatch41.legalHoldResolution',
+  ANNUAL_REPORT: 'admin:agmTabMore.annualReport',
 };
 
 /** Everything under a legal hold, in one place. Held records are not
  * regenerated, corrected, archived or deleted until released where they live. */
 export function LegalHoldsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [holds, setHolds] = useState<GovernanceLegalHold[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -43,12 +43,12 @@ export function LegalHoldsPanel() {
   }, [load]);
 
   return (
-    <StudioPanel title={t('legalHoldsPanel.legalHolds')}>
+    <StudioPanel title={t('admin:legalHoldsPanel.legalHolds')}>
       {holds === null ? (
-        <PageLoading label={t('loading.loadingLegalHolds')} />
+        <PageLoading label={t('admin:loading.loadingLegalHolds')} />
       ) : loadError && holds.length === 0 ? (
         <PageError
-          title={t('loadErrors.couldNotLoadLegalHolds')}
+          title={t('admin:loadErrors.couldNotLoadLegalHolds')}
           description={loadError}
           onRetry={() => {
             setHolds(null);
@@ -56,7 +56,7 @@ export function LegalHoldsPanel() {
           }}
         />
       ) : holds.length === 0 ? (
-        <PageEmpty title={t('empties.nothingIsOnLegalHold')} />
+        <PageEmpty title={t('admin:empties.nothingIsOnLegalHold')} />
       ) : (
         <ul className="divide-border divide-y">
           {holds.map((hold) => (
@@ -71,7 +71,7 @@ export function LegalHoldsPanel() {
                 <span className="font-medium">{hold.title}</span>
               </div>
               <p className="text-foreground-secondary text-xs">
-                {t('legalHoldsPanel.heldSince')}{' '}
+                {t('admin:legalHoldsPanel.heldSince')}{' '}
                 <ListingDate value={hold.legalHoldAt} />
                 {hold.legalHoldReason ? ` · ${hold.legalHoldReason}` : ''}
               </p>

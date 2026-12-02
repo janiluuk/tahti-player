@@ -75,6 +75,7 @@ export async function fetchPublicCollections(
         name: collection.name,
         description: collection.description,
         coverUrl: collection.coverUrl,
+        coverThumbUrl: collection.coverThumbUrl,
         itemCount: collection.itemCount,
         ownerUsername: profile.data.artist.username,
         ownerDisplayName: profile.data.artist.displayName,

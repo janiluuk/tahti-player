@@ -32,6 +32,7 @@ export const RULE_FIELDS: Array<{
   { id: 'bpm', label: 'BPM', kind: 'number' },
   { id: 'key', label: 'Key', kind: 'key' },
   { id: 'loudness', label: 'Loudness (LUFS)', kind: 'number' },
+  { id: 'energy', label: 'Energy (1-10)', kind: 'number' },
   { id: 'analyzed', label: 'Analysis', kind: 'flag' },
 ];
 
@@ -172,6 +173,7 @@ export function smartSorts(
     { id: 'year', label: t('smartPlaylistRules.year') },
     { id: 'duration', label: t('smartPlaylistRules.length') },
     { id: 'loudness', label: t('smartPlaylistRules.loudness') },
+    { id: 'energy', label: t('smartPlaylistRules.energy') },
   ];
 }
 

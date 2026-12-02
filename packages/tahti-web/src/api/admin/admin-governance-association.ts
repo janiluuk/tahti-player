@@ -24,7 +24,7 @@ export async function patchAssociationProfile(
   fields: Partial<AssociationFields>,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   if (fields.businessId && !BUSINESS_ID_PATTERN.test(fields.businessId)) {
-    return { ok: false, error: i18n.t('web:batch58.businessIdFormat') };
+    return { ok: false, error: i18n.t('admin:batch58.businessIdFormat') };
   }
   if (isForceMock()) {
     Object.assign(mockAssociationProfile(), fields);
@@ -39,7 +39,7 @@ export async function patchAssociationProfile(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:adminStringsBatch40.couldNotSaveDetails'),
+          : i18n.t('admin:adminStringsBatch40.couldNotSaveDetails'),
     };
   }
 }

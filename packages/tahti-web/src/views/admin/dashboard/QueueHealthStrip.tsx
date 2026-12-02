@@ -7,8 +7,8 @@ import type { AdminQueueRow } from '../../../api/admin';
 import { StudioPanel } from '../../../components/StudioPanel';
 
 export function QueueHealthStrip({ queues }: { queues: AdminQueueRow[] }) {
-  const { t } = useTranslation('web');
-  const title = t('adminDashboard.queueHealth');
+  const { t } = useTranslation(['web', 'admin']);
+  const title = t('admin:adminDashboard.queueHealth');
   return (
     <StudioPanel
       id="queue-health"
@@ -19,7 +19,7 @@ export function QueueHealthStrip({ queues }: { queues: AdminQueueRow[] }) {
     >
       {queues.length === 0 ? (
         <p className="text-foreground-secondary text-sm">
-          {t('adminDashboard.queuesEmpty')}
+          {t('admin:adminDashboard.queuesEmpty')}
         </p>
       ) : (
         <ul className="flex flex-wrap gap-2" aria-label={title}>
@@ -33,11 +33,13 @@ export function QueueHealthStrip({ queues }: { queues: AdminQueueRow[] }) {
             >
               <span className="min-w-0 truncate font-medium">{queue.name}</span>
               <span className="text-foreground-secondary shrink-0 tabular-nums">
-                {t('adminDashboard.queueWaiting', { waiting: queue.waiting })}
+                {t('admin:adminDashboard.queueWaiting', {
+                  waiting: queue.waiting,
+                })}
               </span>
               {queue.failed > 0 ? (
                 <Badge variant="pill" color="red" className="shrink-0">
-                  {t('adminDashboard.queueFailedCount', {
+                  {t('admin:adminDashboard.queueFailedCount', {
                     failed: queue.failed,
                   })}
                 </Badge>

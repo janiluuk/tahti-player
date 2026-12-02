@@ -8,6 +8,8 @@ export type MaterialMembershipRow = {
   id: string;
   name: string;
   coverUrl?: string | null;
+  /** Smaller copy of `coverUrl`, loaded first. */
+  coverThumbUrl?: string | null;
   meta: string;
   selected: boolean;
   pending?: boolean;
@@ -80,6 +82,7 @@ export function MaterialMembershipList({
                 >
                   <MediaArtwork
                     src={row.coverUrl ?? undefined}
+                    thumbSrc={row.coverThumbUrl}
                     seed={row.id}
                     size="sm"
                     className="size-10 shrink-0 rounded-md"

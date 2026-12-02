@@ -42,26 +42,29 @@ function suggestUsername(name: string): string {
 }
 
 function statusBadge(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'admin']>,
   status: AdminBetaStatus,
 ): {
   label: string;
   color: 'green' | 'orange' | 'secondary';
 } {
   if (status === 'APPROVED') {
-    return { label: t('betaTabBatch33.statusApproved'), color: 'green' };
+    return { label: t('admin:betaTabBatch33.statusApproved'), color: 'green' };
   }
   if (status === 'REJECTED') {
-    return { label: t('betaTabBatch33.statusRejected'), color: 'secondary' };
+    return {
+      label: t('admin:betaTabBatch33.statusRejected'),
+      color: 'secondary',
+    };
   }
-  return { label: t('betaTabBatch33.statusPending'), color: 'orange' };
+  return { label: t('admin:betaTabBatch33.statusPending'), color: 'orange' };
 }
 
 const FILTERS = [
-  { id: 'all', labelKey: 'betaTabBatch33.filterAll' },
-  { id: 'PENDING', labelKey: 'betaTabBatch33.statusPending' },
-  { id: 'APPROVED', labelKey: 'betaTabBatch33.statusApproved' },
-  { id: 'REJECTED', labelKey: 'betaTabBatch33.statusRejected' },
+  { id: 'all', labelKey: 'admin:betaTabBatch33.filterAll' },
+  { id: 'PENDING', labelKey: 'admin:betaTabBatch33.statusPending' },
+  { id: 'APPROVED', labelKey: 'admin:betaTabBatch33.statusApproved' },
+  { id: 'REJECTED', labelKey: 'admin:betaTabBatch33.statusRejected' },
 ] as const satisfies readonly {
   id: AdminBetaStatus | 'all';
   labelKey: string;
@@ -78,7 +81,7 @@ const FILTER_TAB_ICONS = {
  * (see AdminModerationView). Approving creates an artist account and emails
  * a password setup link. */
 export function BetaTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [filter, setFilter] = useState<AdminBetaStatus | 'all'>('PENDING');
   const [approveTarget, setApproveTarget] =
     useState<AdminBetaApplication | null>(null);
@@ -114,7 +117,7 @@ export function BetaTab() {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-foreground-secondary text-sm">
-        {t('betaTab.approvingCreatesAnArtistAccount')}
+        {t('admin:betaTab.approvingCreatesAnArtistAccount')}
       </p>
 
       <ModerationTabs
@@ -124,7 +127,7 @@ export function BetaTab() {
           label: t(item.labelKey),
           icon: FILTER_TAB_ICONS[item.id],
         }))}
-        ariaLabel={t('betaTabBatch33.statusFilterLabel')}
+        ariaLabel={t('admin:betaTabBatch33.statusFilterLabel')}
         onChange={(id) => setFilter(id as AdminBetaStatus | 'all')}
       />
 
@@ -136,15 +139,15 @@ export function BetaTab() {
 
       <StudioPanel>
         {loading ? (
-          <PageLoading label={t('loading.loadingApplications')} />
+          <PageLoading label={t('admin:loading.loadingApplications')} />
         ) : loadError && apps.length === 0 ? (
           <PageError
-            title={t('loadErrors.couldNotLoadBetaApplications')}
+            title={t('admin:loadErrors.couldNotLoadBetaApplications')}
             description={loadError}
             onRetry={reload}
           />
         ) : apps.length === 0 ? (
-          <PageEmpty title={t('empties.noApplicationsInThisView')} />
+          <PageEmpty title={t('admin:empties.noApplicationsInThisView')} />
         ) : (
           <ul className="divide-border divide-y">
             {apps.map((app) => {
@@ -175,8 +178,8 @@ export function BetaTab() {
                         @{app.username}
                         {' · '}
                         {app.hasPassword
-                          ? t('betaTabBatch33.passwordSet')
-                          : t('betaTabBatch33.awaitingPassword')}
+                          ? t('admin:betaTabBatch33.passwordSet')
+                          : t('admin:betaTabBatch33.awaitingPassword')}
                       </p>
                     )}
                   </div>
@@ -190,7 +193,7 @@ export function BetaTab() {
                           onClick={() => openApprove(app)}
                         >
                           <CheckCircle2Icon size={14} aria-hidden />
-                          {t('betaTab.approve')}
+                          {t('admin:betaTab.approve')}
                         </Button>
                         <Button
                           className="gap-1.5"
@@ -207,7 +210,7 @@ export function BetaTab() {
                           }}
                         >
                           <XCircleIcon size={14} aria-hidden />
-                          {t('betaTab.reject')}
+                          {t('admin:betaTab.reject')}
                         </Button>
                       </>
                     )}
@@ -222,7 +225,7 @@ export function BetaTab() {
                             void resendBetaSetupLink(app.id).then((r) => {
                               setMsg(
                                 r.ok
-                                  ? t('betaTabBatch33.setupLinkResent', {
+                                  ? t('admin:betaTabBatch33.setupLinkResent', {
                                       url: r.setupUrl,
                                     })
                                   : r.error,
@@ -231,7 +234,7 @@ export function BetaTab() {
                           }}
                         >
                           <SendIcon size={14} aria-hidden />
-                          {t('betaTab.resendSetupLink')}
+                          {t('admin:betaTab.resendSetupLink')}
                         </Button>
                       )}
                   </div>
@@ -244,14 +247,14 @@ export function BetaTab() {
 
       <Dialog.Root isOpen={Boolean(approveTarget)} onClose={closeApprove}>
         <Dialog.Title>
-          {t('betaTabBatch33.approveTitle', {
+          {t('admin:betaTabBatch33.approveTitle', {
             name: approveTarget?.name ?? '',
           })}
         </Dialog.Title>
         {setupUrl ? (
           <div className="mt-4 flex flex-col gap-3">
             <p className="text-foreground-secondary text-sm">
-              {t('betaTabBatch33.approvedSetupLink')}
+              {t('admin:betaTabBatch33.approvedSetupLink')}
             </p>
             <a
               href={setupUrl}
@@ -260,7 +263,7 @@ export function BetaTab() {
               {setupUrl}
             </a>
             <Dialog.Actions>
-              <Dialog.Close>{t('betaTab.close')}</Dialog.Close>
+              <Dialog.Close>{t('admin:betaTab.close')}</Dialog.Close>
             </Dialog.Actions>
           </div>
         ) : (
@@ -290,20 +293,20 @@ export function BetaTab() {
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
-                label={t('betaTab.username')}
+                label={t('admin:betaTab.username')}
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 autoFocus
               />
               <Input
                 autoComplete="off"
-                label={t('betaTab.artistName')}
+                label={t('admin:betaTab.artistName')}
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
               />
             </div>
             <Dialog.Actions>
-              <Dialog.Close>{t('betaTab.cancel')}</Dialog.Close>
+              <Dialog.Close>{t('admin:betaTab.cancel')}</Dialog.Close>
               <Button
                 className="gap-1.5"
                 type="submit"
@@ -311,8 +314,8 @@ export function BetaTab() {
               >
                 <CheckCircle2Icon size={14} aria-hidden />
                 {busy
-                  ? t('betaTabStates.approving')
-                  : t('betaTabStates.approve')}
+                  ? t('admin:betaTabStates.approving')
+                  : t('admin:betaTabStates.approve')}
               </Button>
             </Dialog.Actions>
           </form>

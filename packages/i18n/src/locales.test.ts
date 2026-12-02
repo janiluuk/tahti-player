@@ -7,6 +7,8 @@ import {
   SUPPORTED_LOCALES,
   toBcp47,
 } from './locales';
+import admin_en_US from './locales/admin/en_US.json';
+import admin_fi_FI from './locales/admin/fi_FI.json';
 import de_DE from './locales/de_DE.json';
 import en_US from './locales/en_US.json';
 import fi_FI from './locales/fi_FI.json';
@@ -46,6 +48,18 @@ describe('locale registry', () => {
   });
 });
 
+describe('admin namespace', () => {
+  it('shares no key with the web namespace', () => {
+    const web = new Set(collectKeys(en_US.web));
+    expect(collectKeys(admin_en_US).filter((key) => web.has(key))).toEqual([]);
+  });
+
+  it('is not part of any bundled locale catalog', () => {
+    expect(Object.keys(en_US)).not.toContain('admin');
+    expect(Object.keys(fi_FI)).not.toContain('admin');
+  });
+});
+
 describe('Finnish catalog', () => {
   it('covers every English key', () => {
     const englishKeys = collectKeys(en_US);
@@ -65,6 +79,17 @@ describe('Finnish catalog', () => {
     expect(
       collectKeys(en_US.web).filter((key) => !finnishWeb.has(key)),
     ).toEqual([]);
+  });
+
+  it('has the same admin keys as English', () => {
+    const englishAdmin = collectKeys(admin_en_US);
+    const finnishAdmin = collectKeys(admin_fi_FI);
+    expect(englishAdmin.filter((key) => !finnishAdmin.includes(key))).toEqual(
+      [],
+    );
+    expect(finnishAdmin.filter((key) => !englishAdmin.includes(key))).toEqual(
+      [],
+    );
   });
 
   it('does not leave Finnish strings identical to German Crowdin leftovers', () => {

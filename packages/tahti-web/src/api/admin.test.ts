@@ -305,7 +305,10 @@ describe('publishAdminAddonVersion', () => {
       file: new File(['x'], 'a.js'),
     });
 
-    expect(result).toEqual({ ok: false, error: 'Upload failed (403)' });
+    expect(result).toEqual({
+      ok: false,
+      error: 'The upload link expired before the file was sent. Try again.',
+    });
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 

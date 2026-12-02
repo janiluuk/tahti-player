@@ -37,8 +37,18 @@ install the product CLI without deploy SSH tooling.
 | `tahti-ops check size` | `scripts/check-file-size.mjs` (deleted) | `--update` / `--prune`; baseline stays in `scripts/file-size-baseline.json`; CI via `pnpm check:file-size` |
 | `tahti-ops package aur <version>` | `scripts/update-aur.sh` (deleted) | `--no-push` = old script `--dry-run`; `--dry-run` prints steps only; `update-aur.yml` installs `nodejs` and calls it |
 | `tahti-ops package flatpak sources\|flathub` | `scripts/flatpak-generate-sources.sh`, `scripts/flatpak-update-flathub.sh` (deleted) | `--out <dir>`; `flathub <version>` needs `GH_TOKEN`; `update-flathub.yml` calls it |
+| `tahti-ops backup drill\|crons\|restore [key]\|snapshot` | `backup-drill.sh`, `install-crons.sh`, `restore-postgres.sh`, `pre-destructive-db-snapshot.sh` | restore keeps the script's list + confirm prompt |
+| `tahti-ops release tag\|changelog\|meta` | `next-release-tag.sh`, `release-changelog.sh`, `release-meta.sh` | server dated build tags; CI still calls the scripts |
+| `tahti-ops check prod\|mixcloud\|revelator\|distribution\|tor\|design` | `check-*-prod.sh`, `check-prod-readiness.sh`, tor-list `.mjs`, design guards | `check tor --sync`; `check design [tokens\|reference\|font-weight\|routes]` |
+| `tahti-ops load channel\|editor`, `docker cleanup [--ci]`, `dev setup` | `channel-load-test.sh`, `editor-load-test.sh`, `docker-disk-cleanup.sh` / `ci-docker-cleanup.sh`, `dev-setup.sh` | |
+| `tahti-ops stack smoke --unified`, `e2e capture desktop\|mobile\|live` | `unified-smoke.sh`, `e2e-screenshots.sh`, `capture-mobile-screenshots.mjs`, `demo-live-screenshots.mjs` | `--running` = `e2e-screenshots.sh --capture` |
+| `tahti-ops recover radio\|transcodes\|bullmq\|media` | `recover-tahti-radio.sh`, `recover-stuck-sound-transcodes.sh`, `trim-bullmq-backlog.sh`, `redeploy-media-workers.sh` | flags pass through (`--selects`, `--list-only`, `--yes`, `--skip-transcode`) |
 
 Shared: `--help`, `--dry-run`, `TAHTI_ORG_ROOT`, short `→` / `✓` / `✗` labels.
+The tahti-org wrappers live in one table (`src/commands/org-scripts.mjs`); a
+missing script is an error naming it, never a fallback procedure. Every
+wrapped tahti-org script prints one `hint:` line naming its command when run by
+hand in a terminal (stderr TTY, no `TAHTI_OPS_QUIET`).
 
 ## Cross-check of existing scripts (2026-10-20)
 
@@ -54,6 +64,7 @@ Shared: `--help`, `--dry-run`, `TAHTI_ORG_ROOT`, short `→` / `✓` / `✗` lab
 - 2026-10-27: `tahti-ops check size [--update|--prune]` replaces `scripts/check-file-size.mjs` (deleted). `pnpm check:file-size` (CI "File size guard") now calls it; same limit, roots and baseline file.
 - 2026-10-27: `tahti-ops package aur <version> [--no-push] [--dry-run]` replaces `scripts/update-aur.sh` (deleted), ported to Node (sha256 via fetch, template fill, makepkg as `builduser` when root, clone/commit/push). `update-aur.yml` installs `nodejs` in the Arch container and calls the CLI.
 - 2026-10-27: `tahti-ops package flatpak sources [--out <dir>]` and `package flatpak flathub <version> [--dry-run]` replace `scripts/flatpak-generate-sources.sh` and `scripts/flatpak-update-flathub.sh` (deleted), ported to Node. Fixes the pnpm tarball name (the old script kept the `+sha512…` suffix of `packageManager`). `update-flathub.yml` calls the CLI.
+- 2026-12-02: every remaining tahti-org `scripts/` operator entry is wrapped (backup drill/crons/restore/snapshot, release tag/changelog/meta, check prod/mixcloud/revelator/distribution/tor/design, load, docker cleanup, dev setup, `stack smoke --unified`, `e2e capture`, `recover radio|transcodes|bullmq|media`), with one dry-run test per wrapper (`org-scripts.test.ts`). tahti-org scripts print a `hint:` line; ops/ docs, testing.md and rate-limit-policy.md show `tahti-ops` commands. Left: tahti-org `docs/todo/admin-cli-consolidation.md` proposes a separate `tahti-admin` for the same scripts - reconcile; CI workflows still call the scripts directly (by design).
 - 2026-11-29: `stack status`, `stack screenshots`, `deploy migrate`, `init secrets`, `init buckets`, and `backup run|postgres|minio|restore-test` expose the next nine sibling ops scripts with the shared dry-run/help/error surface. The sibling scripts remain canonical for credentials, destructive-operation checks, retention, and restore cleanup.
 
 ## Script → command inventory
@@ -64,7 +75,7 @@ Shared: `--help`, `--dry-run`, `TAHTI_ORG_ROOT`, short `→` / `✓` / `✗` lab
 | --- | --- | --- |
 | stack-up.sh | `stack up` / `stack down` | done (`stack-up.mjs`) |
 | stack-smoke.sh | `stack smoke` | shipped |
-| unified-smoke.sh | `stack smoke --unified` | planned |
+| unified-smoke.sh | `stack smoke --unified` | shipped |
 | status-monitor.sh | `stack status` | shipped |
 | stack-screenshots.sh | `stack screenshots` | shipped |
 | stack-env.sh | `env …` | shipped (bundled until org merges) |
@@ -77,24 +88,29 @@ Shared: `--help`, `--dry-run`, `TAHTI_ORG_ROOT`, short `→` / `✓` / `✗` lab
 | backup.sh | `backup run` / `backup status` | shipped |
 | backup-postgres.sh | `backup postgres` | shipped via `backup.sh` |
 | backup-minio.sh | `backup minio` | shipped via `backup.sh` |
-| restore-postgres.sh / restore-test.sh | `backup restore` / `backup restore-test` | restore-test shipped; manual restore planned |
-| backup-drill.sh | `backup drill` | planned |
-| install-crons.sh | `backup crons` | planned |
-| next-release-tag.sh | `release tag` | planned |
-| release-changelog.sh | `release changelog` | planned |
-| release-meta.sh | `release meta` | planned |
-| check-prod-readiness.sh | `check prod` | planned |
-| check-mixcloud-prod.sh | `check mixcloud` | planned |
-| check-revelator-prod.sh | `check revelator` | planned |
-| check-distribution-prod.sh | `check distribution` | planned |
-| sync-tor-exit-list.mjs / check-tor-exit-list-fresh.mjs | `check tor` | planned |
-| channel-load-test.sh / editor-load-test.sh | `load channel` / `load editor` | planned |
-| check-design-tokens.sh / check-reference-token-values.sh / check-font-weight-cap.sh / design-conformance-routes.sh | `check design …` | planned |
-| dev-setup.sh | `dev setup` | planned |
+| restore-postgres.sh / restore-test.sh | `backup restore` / `backup restore-test` | shipped |
+| backup-drill.sh | `backup drill` | shipped |
+| install-crons.sh | `backup crons` | shipped |
+| next-release-tag.sh | `release tag` | shipped |
+| release-changelog.sh | `release changelog` | shipped |
+| release-meta.sh | `release meta` | shipped |
+| check-prod-readiness.sh | `check prod` | shipped |
+| check-mixcloud-prod.sh | `check mixcloud` | shipped |
+| check-revelator-prod.sh | `check revelator` | shipped |
+| check-distribution-prod.sh | `check distribution` | shipped |
+| sync-tor-exit-list.mjs / check-tor-exit-list-fresh.mjs | `check tor` | shipped |
+| channel-load-test.sh / editor-load-test.sh | `load channel` / `load editor` | shipped |
+| check-design-tokens.sh / check-reference-token-values.sh / check-font-weight-cap.sh / design-conformance-routes.sh | `check design …` | shipped |
+| dev-setup.sh | `dev setup` | shipped |
 | (lint + prettier + type-check) | `check ci` | done (`check-ci.mjs`) |
-| ci-docker-cleanup.sh / docker-disk-cleanup.sh | `docker cleanup` | planned |
-| run-e2e-journeys.sh | `e2e journeys` | planned |
-| capture-e2e-screenshots.mjs / capture-mobile-screenshots.mjs / e2e-screenshots.sh / demo-live-screenshots.mjs | `e2e capture …` | planned |
+| recover-tahti-radio.sh | `recover radio` | shipped |
+| recover-stuck-sound-transcodes.sh | `recover transcodes` | shipped |
+| trim-bullmq-backlog.sh (+ .cjs) | `recover bullmq` | shipped |
+| redeploy-media-workers.sh | `recover media` | shipped |
+| pre-destructive-db-snapshot.sh | `backup snapshot` | shipped |
+| ci-docker-cleanup.sh / docker-disk-cleanup.sh | `docker cleanup` | shipped |
+| run-e2e-journeys.sh | `e2e journeys` | shipped (tahti-web copy; no org script) |
+| capture-e2e-screenshots.mjs / capture-mobile-screenshots.mjs / e2e-screenshots.sh / demo-live-screenshots.mjs | `e2e capture …` | shipped (`e2e capture desktop\|mobile\|live`; desktop runs capture-e2e via the .sh) |
 
 ### tahti-player `scripts/` (secondary)
 
@@ -103,7 +119,7 @@ Shared: `--help`, `--dry-run`, `TAHTI_ORG_ROOT`, short `→` / `✓` / `✗` lab
 | build-and-run-*.sh / run-linux.sh | `desktop run` / `launch` / `android` | shipped (android script deleted) |
 | flatpak-*.sh / update-aur.sh | `package flatpak` / `package aur` | shipped (scripts deleted) |
 | deploy-production.sh | `release prepare` | shipped (script deleted) |
-| scripts/ci/* | `ci digest [--baseline] [--gate] [--public-base-url] [--dry-run]` | shipped (CI still calls the scripts directly) |
+| scripts/ci/* | `ci digest [--baseline] [--gate \| --gate-only] [--public-base-url] [--dry-run]` | shipped; CI's snapshot-digest build and gate steps call it (the PR comment steps still import `comment-snapshot-digest.mjs` from `actions/github-script`) |
 | check-file-size.mjs | `check size` | shipped (script deleted) |
 | generate-storybook-surfaces.mjs | `storybook surfaces` | shipped |
 | close-external-issue.cjs | `github close-external-issue` | shipped (validate locally; API in CI) |
@@ -113,9 +129,12 @@ Shared: `--help`, `--dry-run`, `TAHTI_ORG_ROOT`, short `→` / `✓` / `✗` lab
 `packages/tahti-web/scripts/` journeys / captures / route checks — fold only
 frequent operator entrypoints later (`web audit` / `web journeys`).
 
+## Left
+
+- Decide whether tahti-org's `docs/todo/admin-cli-consolidation.md` (`tahti-admin`, same scripts) is superseded by `tahti-ops` or replaces it; until then both exist only as plans/wrappers over the same `scripts/`.
+- Fold this file into HISTORY once that is settled (every inventory row above is shipped).
+
 ## Done criteria
 
 1. `tahti-ops --help` lists shipped groups
-2. Day-1 + deploy documented; no active docs tell operators to run the raw scripts above
-3. Wrapped scripts print a deprecation hint pointing at `tahti-ops …`
-4. Product `tahti` unchanged / no deploy SSH in that package
+2. Product `tahti` unchanged / no deploy SSH in that package

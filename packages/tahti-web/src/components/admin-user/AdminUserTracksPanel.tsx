@@ -26,7 +26,7 @@ import { PageEmpty, PageError, PageLoading } from '../PageStates';
 import { StudioPanel } from '../StudioPanel';
 
 export function AdminUserTracksPanel({ userId }: { userId: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const play = usePlayerStore((state) => state.play);
   const [tracks, setTracks] = useState<AdminFileRow[]>([]);
   const [total, setTotal] = useState(0);
@@ -70,7 +70,9 @@ export function AdminUserTracksPanel({ userId }: { userId: string }) {
       : (await fetchAdminFileAudio(track.id)).data;
     setPendingId(null);
     if (!resolved?.audioUrl) {
-      setNotice(t('adminUserTracks.couldNotPlay', { title: track.title }));
+      setNotice(
+        t('admin:adminUserTracks.couldNotPlay', { title: track.title }),
+      );
       return;
     }
     play({
@@ -92,7 +94,7 @@ export function AdminUserTracksPanel({ userId }: { userId: string }) {
     setPendingId(null);
     if (!result.ok) {
       setNotice(
-        t('adminUserTracks.couldNotUpdate', {
+        t('admin:adminUserTracks.couldNotUpdate', {
           title: track.title,
           error: result.error,
         }),
@@ -114,7 +116,7 @@ export function AdminUserTracksPanel({ userId }: { userId: string }) {
     const result = await deleteAdminFile(track.id);
     if (!result.ok) {
       setNotice(
-        t('adminUserTracks.couldNotDelete', {
+        t('admin:adminUserTracks.couldNotDelete', {
           title: track.title,
           error: result.error,
         }),
@@ -127,16 +129,16 @@ export function AdminUserTracksPanel({ userId }: { userId: string }) {
 
   return (
     <StudioPanel
-      title={t('adminUserTracks.title')}
-      description={t('adminUserTracks.description', { count: total })}
+      title={t('admin:adminUserTracks.title')}
+      description={t('admin:adminUserTracks.description', { count: total })}
       action={
-        <Tooltip content={t('adminUserTracks.openInStorage')} side="top">
+        <Tooltip content={t('admin:adminUserTracks.openInStorage')} side="top">
           <ButtonLink
             to="/admin/storage/$userId"
             params={{ userId }}
             size="icon-sm"
             variant="secondary"
-            aria-label={t('adminUserTracks.openInStorage')}
+            aria-label={t('admin:adminUserTracks.openInStorage')}
           >
             <HardDriveIcon size={15} aria-hidden />
           </ButtonLink>
@@ -144,19 +146,19 @@ export function AdminUserTracksPanel({ userId }: { userId: string }) {
       }
     >
       {loading ? (
-        <PageLoading label={t('adminUserTracks.loading')} />
+        <PageLoading label={t('admin:adminUserTracks.loading')} />
       ) : loadError && tracks.length === 0 ? (
         <PageError
-          title={t('adminUserTracks.couldNotLoad')}
+          title={t('admin:adminUserTracks.couldNotLoad')}
           description={loadError}
           onRetry={() => setAttempt((n) => n + 1)}
         />
       ) : tracks.length === 0 ? (
-        <PageEmpty title={t('adminUserTracks.empty')} />
+        <PageEmpty title={t('admin:adminUserTracks.empty')} />
       ) : (
         <ul
           className="divide-border divide-y"
-          aria-label={t('adminUserTracks.title')}
+          aria-label={t('admin:adminUserTracks.title')}
           data-testid="admin-user-tracks"
         >
           {tracks.map((track) => (
@@ -185,22 +187,22 @@ export function AdminUserTracksPanel({ userId }: { userId: string }) {
                   color={track.isPublic ? 'green' : 'secondary'}
                 >
                   {track.isPublic
-                    ? t('adminUserTracks.public')
-                    : t('adminUserTracks.private')}
+                    ? t('admin:adminUserTracks.public')
+                    : t('admin:adminUserTracks.private')}
                 </Badge>
                 <Toggle
-                  label={t('adminUserTracks.publicToggle', {
+                  label={t('admin:adminUserTracks.publicToggle', {
                     title: track.title,
                   })}
                   checked={track.isPublic}
                   disabled={pendingId === track.id}
                   onChange={(next) => void setPublic(track, next)}
                 />
-                <Tooltip content={t('adminUserTracks.play')} side="top">
+                <Tooltip content={t('admin:adminUserTracks.play')} side="top">
                   <Button
                     size="icon-sm"
                     variant="text"
-                    aria-label={t('adminUserTracks.playTitle', {
+                    aria-label={t('admin:adminUserTracks.playTitle', {
                       title: track.title,
                     })}
                     disabled={pendingId === track.id}
@@ -209,12 +211,12 @@ export function AdminUserTracksPanel({ userId }: { userId: string }) {
                     <PlayIcon size={16} aria-hidden />
                   </Button>
                 </Tooltip>
-                <Tooltip content={t('adminUserTracks.delete')} side="top">
+                <Tooltip content={t('admin:adminUserTracks.delete')} side="top">
                   <Button
                     size="icon-sm"
                     variant="text"
                     className="text-accent-red-strong hover:text-accent-red-strong"
-                    aria-label={t('adminUserTracks.deleteTitle', {
+                    aria-label={t('admin:adminUserTracks.deleteTitle', {
                       title: track.title,
                     })}
                     disabled={pendingId === track.id}
@@ -238,12 +240,12 @@ export function AdminUserTracksPanel({ userId }: { userId: string }) {
         isOpen={pendingDelete !== null}
         title={
           pendingDelete
-            ? t('adminStorage.deleteFileTitleNamed', {
+            ? t('admin:adminStorage.deleteFileTitleNamed', {
                 title: pendingDelete.title,
               })
-            : t('adminStorage.deleteFileTitle')
+            : t('admin:adminStorage.deleteFileTitle')
         }
-        description={t('adminStorage.deleteFileDescription')}
+        description={t('admin:adminStorage.deleteFileDescription')}
         confirmLabel={t('actions.delete')}
         onCancel={() => setPendingDelete(null)}
         onConfirm={() => void confirmDelete()}

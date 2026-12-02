@@ -14,6 +14,8 @@ pub mod net;
 pub mod pagination;
 mod setup;
 pub mod soulseek;
+pub mod soulseek_protocol;
+pub mod soulseek_session;
 pub mod stream_server;
 pub mod ytdlp;
 pub mod ytdlp_setup;
@@ -108,6 +110,11 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         local_library::analysis::library_set_corrections,
         local_library::analysis::library_restore_corrections,
         local_library::analysis::library_clear_analysis,
+        local_library::analysis::library_set_first_beat,
+        local_library::hot_cues::library_hot_cues,
+        local_library::hot_cues::library_set_hot_cue,
+        local_library::hot_cues::library_delete_hot_cue,
+        local_library::hot_cues::library_restore_hot_cues,
         local_library::catalog::edits::library_edit_preview,
         local_library::catalog::edits::library_edit_tracks,
         local_library::catalog::edits::library_restore_edits,
@@ -133,6 +140,7 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         local_library::organize::library_organize_pick_destination,
         local_library::organize::library_organize_preview,
         local_library::organize::library_organize_apply,
+        local_library::organize::library_organize_undo,
         local_library::backup::library_backup_export,
         local_library::backup::library_backup_pick,
         local_library::backup::library_backup_preview,
@@ -140,12 +148,18 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         local_library::itunes_import::library_itunes_pick,
         local_library::itunes_import::library_itunes_preview,
         local_library::itunes_import::library_itunes_commit,
+        local_library::dj_import::library_dj_pick,
+        local_library::dj_import::library_dj_preview,
+        local_library::dj_import::library_dj_commit,
         auth_keychain::auth_refresh_token_get,
         auth_keychain::auth_refresh_token_set,
         soulseek::soulseek_settings_get,
         soulseek::soulseek_settings_save,
         soulseek::soulseek_set_enabled,
         soulseek::soulseek_test_connection,
+        soulseek::soulseek_search,
+        soulseek::soulseek_download,
+        soulseek::soulseek_cancel_download,
         commands::is_flatpak,
         commands::copy_dir_recursive,
         commands::extract_zip,
@@ -204,6 +218,7 @@ pub fn run() {
 
     let mut builder = tauri::Builder::default()
         .manage(local_library::LibraryState::default())
+        .manage(soulseek::SoulseekState::default())
         .plugin(tauri_plugin_os::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())

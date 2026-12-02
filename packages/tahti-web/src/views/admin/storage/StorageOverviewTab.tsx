@@ -27,7 +27,7 @@ import { useSnapshotFetch } from '../../../lib/useSnapshotFetch';
 import { DiskSpaceCard, QuotaEditor, STORAGE_TYPE_COLORS } from './shared';
 
 function TopUsersChart({ users }: { users: AdminStorageUserRow[] }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const top = useMemo(
     () => [...users].sort((a, b) => b.usedBytes - a.usedBytes).slice(0, 8),
     [users],
@@ -35,7 +35,7 @@ function TopUsersChart({ users }: { users: AdminStorageUserRow[] }) {
   const max = Math.max(...top.map((u) => u.usedBytes), 1);
 
   if (top.length === 0) {
-    return <PageEmpty title={t('empties.noUsageRecorded')} />;
+    return <PageEmpty title={t('admin:empties.noUsageRecorded')} />;
   }
 
   return (
@@ -58,16 +58,19 @@ function TopUsersChart({ users }: { users: AdminStorageUserRow[] }) {
             <span className="text-foreground-secondary shrink-0 text-xs">
               {formatBytes(u.usedBytes)}
               {u.unlimited
-                ? ` · ${t('storageOverviewTabBatch32.unlimitedQuota')}`
+                ? ` · ${t('admin:storageOverviewTabBatch32.unlimitedQuota')}`
                 : ''}
             </span>
           </div>
           <Meter
             value={u.usedBytes}
             max={max}
-            aria-label={t('storageOverviewTabLabels.storageUsedByDisplayname', {
-              displayName: u.displayName,
-            })}
+            aria-label={t(
+              'admin:storageOverviewTabLabels.storageUsedByDisplayname',
+              {
+                displayName: u.displayName,
+              },
+            )}
             aria-valuetext={formatBytes(u.usedBytes)}
             className="mt-1"
           />
@@ -78,7 +81,7 @@ function TopUsersChart({ users }: { users: AdminStorageUserRow[] }) {
 }
 
 function StorageTypeBreakdown({ files }: { files: AdminFileRow[] }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const breakdown = useMemo(() => {
     const totals = new Map<string, number>();
     files.forEach((file) => {
@@ -94,11 +97,11 @@ function StorageTypeBreakdown({ files }: { files: AdminFileRow[] }) {
 
   return (
     <StudioPanel
-      title={t('storageOverview.storageByFileType')}
-      description={t('storageOverview.howTotalStoredFileUsage')}
+      title={t('admin:storageOverview.storageByFileType')}
+      description={t('admin:storageOverview.howTotalStoredFileUsage')}
     >
       {breakdown.length === 0 || totalBytes === 0 ? (
-        <PageEmpty title={t('empties.noFileUsageRecorded')} />
+        <PageEmpty title={t('admin:empties.noFileUsageRecorded')} />
       ) : (
         <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
           <DonutChart
@@ -107,9 +110,9 @@ function StorageTypeBreakdown({ files }: { files: AdminFileRow[] }) {
               value: item.bytes,
               color: STORAGE_TYPE_COLORS[index % STORAGE_TYPE_COLORS.length],
             }))}
-            centerLabel={t('storageOverviewTabBatch32.totalUsage')}
+            centerLabel={t('admin:storageOverviewTabBatch32.totalUsage')}
             centerValue={formatBytes(totalBytes)}
-            aria-label={t('storageOverviewTabBatch32.breakdownLabel', {
+            aria-label={t('admin:storageOverviewTabBatch32.breakdownLabel', {
               total: formatBytes(totalBytes),
             })}
           />
@@ -141,7 +144,7 @@ function StorageTypeBreakdown({ files }: { files: AdminFileRow[] }) {
 }
 
 export function StorageOverviewTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const snapshot = useSnapshotFetch<{
     overview: AdminStorageOverview | null;
     files: AdminFileRow[];
@@ -159,7 +162,7 @@ export function StorageOverviewTab() {
   if (loading) {
     return (
       <StudioPanel>
-        <PageLoading label={t('loading.loadingStorage')} />
+        <PageLoading label={t('admin:loading.loadingStorage')} />
       </StudioPanel>
     );
   }
@@ -167,7 +170,9 @@ export function StorageOverviewTab() {
   if (!overview) {
     return (
       <StudioPanel>
-        <PageError description={t('loadErrors.couldNotLoadStorageUsage')} />
+        <PageError
+          description={t('admin:loadErrors.couldNotLoadStorageUsage')}
+        />
       </StudioPanel>
     );
   }
@@ -177,12 +182,12 @@ export function StorageOverviewTab() {
       <div className="grid gap-4 md:grid-cols-2">
         <DiskSpaceCard
           icon={HardDriveIcon}
-          title={t('storageOverview.localServerDisk')}
+          title={t('admin:storageOverview.localServerDisk')}
           space={overview.localDisk}
         />
         <DiskSpaceCard
           icon={CloudIcon}
-          title={t('storageOverview.objectStorage')}
+          title={t('admin:storageOverview.objectStorage')}
           space={overview.objectStorage}
         />
       </div>
@@ -190,20 +195,22 @@ export function StorageOverviewTab() {
       <StorageTypeBreakdown files={files} />
 
       <StudioPanel
-        title={t('storageOverview.topUsersByStorageUsage')}
-        description={t('storageOverview.theHeaviestStorageAccountsAcross')}
+        title={t('admin:storageOverview.topUsersByStorageUsage')}
+        description={t(
+          'admin:storageOverview.theHeaviestStorageAccountsAcross',
+        )}
       >
         <TopUsersChart users={overview.users} />
       </StudioPanel>
 
       <StudioPanel
-        title={t('storageOverview.allUsers')}
-        description={t('storageOverview.quotaVsUsageForEvery')}
+        title={t('admin:storageOverview.allUsers')}
+        description={t('admin:storageOverview.quotaVsUsageForEvery')}
       >
         <div className="mb-4 flex flex-wrap gap-6">
           <div>
             <div className="text-foreground-secondary text-xs">
-              {t('storageOverview.totalUsed')}
+              {t('admin:storageOverview.totalUsed')}
             </div>
             <div className="text-lg font-semibold">
               {formatBytes(overview.totalUsedBytes)}
@@ -211,7 +218,7 @@ export function StorageOverviewTab() {
           </div>
           <div>
             <div className="text-foreground-secondary text-xs">
-              {t('storageOverview.totalQuota')}
+              {t('admin:storageOverview.totalQuota')}
             </div>
             <div className="text-lg font-semibold">
               {formatBytes(overview.totalQuotaBytes)}
@@ -219,14 +226,14 @@ export function StorageOverviewTab() {
           </div>
           <div>
             <div className="text-foreground-secondary text-xs">
-              {t('storageOverview.usersWithUsage')}
+              {t('admin:storageOverview.usersWithUsage')}
             </div>
             <div className="text-lg font-semibold">{overview.userCount}</div>
           </div>
         </div>
 
         {overview.users.length === 0 ? (
-          <PageEmpty title={t('empties.noUsageRecorded')} />
+          <PageEmpty title={t('admin:empties.noUsageRecorded')} />
         ) : (
           <ul className="divide-border divide-y">
             {overview.users.map((row) => {
@@ -248,7 +255,7 @@ export function StorageOverviewTab() {
                       </span>
                     </div>
                     <div className="text-foreground-secondary text-xs">
-                      {t('storageOverviewTabBatch32.usedOfQuota', {
+                      {t('admin:storageOverviewTabBatch32.usedOfQuota', {
                         used: formatBytes(row.usedBytes),
                         quota: formatQuota(row.quotaBytes, row.unlimited),
                       })}
@@ -274,7 +281,7 @@ export function StorageOverviewTab() {
                       onSaved={reload}
                     />
                     <Tooltip
-                      content={t('storageOverview.viewFiles')}
+                      content={t('admin:storageOverview.viewFiles')}
                       side="top"
                     >
                       <ButtonLink
@@ -284,7 +291,7 @@ export function StorageOverviewTab() {
                         size="icon-sm"
                         variant="secondary"
                         aria-label={t(
-                          'storageOverviewTabLabels.viewDisplaynameSFiles',
+                          'admin:storageOverviewTabLabels.viewDisplaynameSFiles',
                           { displayName: row.displayName },
                         )}
                       >

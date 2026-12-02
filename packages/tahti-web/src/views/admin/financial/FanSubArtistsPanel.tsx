@@ -23,7 +23,7 @@ import { useSnapshotFetch } from '../../../lib/useSnapshotFetch';
 import { formatEur } from './LedgerPanel';
 
 export function FanSubArtistsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const {
     data: rows,
     loading,
@@ -33,7 +33,7 @@ export function FanSubArtistsPanel() {
     async () => {
       const result = await fetchFanSubArtists();
       if (!result.data) {
-        throw new Error(i18n.t('web:batch57.fanSubArtistsUnavailable'));
+        throw new Error(i18n.t('admin:batch57.fanSubArtistsUnavailable'));
       }
       return result.data;
     },
@@ -41,33 +41,38 @@ export function FanSubArtistsPanel() {
 
   return (
     <StudioPanel
-      title={t('fanSubArtistsPanel.fanSubscriptionsByArtist')}
-      description={t('fanSubArtistsPanel.activeSubscribersMonthlyRevenueAnd')}
+      title={t('admin:fanSubArtistsPanel.fanSubscriptionsByArtist')}
+      description={t(
+        'admin:fanSubArtistsPanel.activeSubscribersMonthlyRevenueAnd',
+      )}
     >
       {loading && !rows ? (
         <PageLoading label={t('loading.loadingArtists')} />
       ) : !rows ? (
-        <PageError title={t('loadErrors.couldnTLoadArtists')} onRetry={load} />
+        <PageError
+          title={t('admin:loadErrors.couldnTLoadArtists')}
+          onRetry={load}
+        />
       ) : rows.length === 0 ? (
-        <PageEmpty title={t('empties.noActiveFanSubscriptions')} />
+        <PageEmpty title={t('admin:empties.noActiveFanSubscriptions')} />
       ) : (
         <HorizontalScroll
-          label={t('fanSubArtistsPanel.fanSubscriptionsByArtist')}
+          label={t('admin:fanSubArtistsPanel.fanSubscriptionsByArtist')}
         >
           <DataTable data-testid="fansub-artists">
             <DataTableHead>
               <DataTableRow>
                 <DataTableHeaderCell>
-                  {t('fanSubArtistsPanel.artist')}
+                  {t('admin:fanSubArtistsPanel.artist')}
                 </DataTableHeaderCell>
                 <DataTableHeaderCell className="text-right">
-                  {t('fanSubArtistsPanel.subscribers')}
+                  {t('admin:fanSubArtistsPanel.subscribers')}
                 </DataTableHeaderCell>
                 <DataTableHeaderCell className="text-right">
                   MRR
                 </DataTableHeaderCell>
                 <DataTableHeaderCell className="text-right">
-                  {t('fanSubArtistsPanel.paidOut')}
+                  {t('admin:fanSubArtistsPanel.paidOut')}
                 </DataTableHeaderCell>
                 <DataTableHeaderCell>Stripe</DataTableHeaderCell>
               </DataTableRow>
@@ -96,13 +101,13 @@ export function FanSubArtistsPanel() {
                   <DataTableCell>
                     {row.stripeConnectChargesEnabled ? (
                       <Badge variant="pill" color="green">
-                        {t('fanSubArtistsPanel.ready')}
+                        {t('admin:fanSubArtistsPanel.ready')}
                       </Badge>
                     ) : (
                       <Badge variant="pill" color="red">
                         {row.stripeConnectAccountId
-                          ? t('fanSubArtistsPanelStates.onboarding')
-                          : t('fanSubArtistsPanelStates.notConnected')}
+                          ? t('admin:fanSubArtistsPanelStates.onboarding')
+                          : t('admin:fanSubArtistsPanelStates.notConnected')}
                       </Badge>
                     )}
                   </DataTableCell>

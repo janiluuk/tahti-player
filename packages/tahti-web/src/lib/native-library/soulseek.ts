@@ -14,8 +14,37 @@ export type NativeSoulseekSettingsInput = {
   listenPort: number;
 };
 
+export type NativeSoulseekSearchResult = {
+  username: string;
+  /** The peer's own path, usually Windows-style (`@@share\\Artist\\x.flac`). */
+  filename: string;
+  size: number;
+  bitrate: number | null;
+  /** Seconds. */
+  duration: number | null;
+  freeSlot: boolean;
+  speed: number;
+  queue: number;
+};
+
+export type NativeSoulseekDownloadProgress = {
+  id: string;
+  received: number;
+  total: number;
+};
+
+export type NativeSoulseekDownloadResult = {
+  path: string;
+  import: {
+    imported: number;
+    skipped: number;
+    errors: { path: string; error: string }[];
+    cancelled: boolean;
+  };
+};
+
 /**
- * Soulseek add-on settings and connection test. The desktop app connects to
+ * Soulseek add-on settings, connection test, search and download. The desktop app connects to
  * the Soulseek server itself; Tahti servers never relay searches or files.
  */
 export type NativeSoulseek = {
@@ -30,4 +59,16 @@ export type NativeSoulseek = {
     username: string;
     password: string | null;
   }) => Promise<ConnectionTestResult>;
+  /** Missing in desktop builds before search shipped. Rejects with a code. */
+  search?: (query: string) => Promise<NativeSoulseekSearchResult[]>;
+  /** Downloads into the Music folder's Soulseek folder, then imports it. */
+  download?: (input: {
+    id: string;
+    username: string;
+    filename: string;
+  }) => Promise<NativeSoulseekDownloadResult>;
+  cancelDownload?: (id: string) => Promise<void>;
+  onDownloadProgress?: (
+    listener: (progress: NativeSoulseekDownloadProgress) => void,
+  ) => () => void;
 };

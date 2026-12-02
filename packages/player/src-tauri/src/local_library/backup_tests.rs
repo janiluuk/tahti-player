@@ -188,8 +188,9 @@ fn path_mapping_respects_folder_boundaries_and_unicode() {
 }
 
 #[tokio::test]
-async fn backup_carries_bpm_key_corrections_and_smart_playlist_rules() {
-    use super::analysis::{detail, set_corrections};
+async fn backup_carries_bpm_key_corrections_cues_and_smart_playlist_rules() {
+    use super::analysis::{detail, set_corrections, set_first_beat};
+    use super::hot_cues::{hot_cues, write_hot_cues, CueWrite, HotCue};
     use super::smart_playlists::{list_smart, save_smart, RuleField, RuleOp, SmartDefinition, SmartRule};
     use super::SortColumn;
 
@@ -199,6 +200,9 @@ async fn backup_carries_bpm_key_corrections_and_smart_playlist_rules() {
     import_paths(&source, (0..3).map(|i| dir.path().join(format!("{i}.wav"))).collect()).await;
     let ids: Vec<String> = tracks(&source).await.into_iter().map(|t| t.id).collect();
     set_corrections(&source, &ids[..1], Some(126.5), Some("Bbm")).await.unwrap();
+    set_first_beat(&source, &ids[0], Some(0.01)).await.unwrap();
+    let cue = HotCue { slot: 2, position: 0.5, label: "Drop".into(), color: "#00ff00".into(), source: "user".into() };
+    write_hot_cues(&mut source.acquire().await.unwrap(), &ids[0], std::slice::from_ref(&cue), CueWrite::SetSlots).await.unwrap();
     let definition = SmartDefinition {
         name: "Fast".into(),
         match_all: true,
@@ -221,6 +225,8 @@ async fn backup_carries_bpm_key_corrections_and_smart_playlist_rules() {
     let restored = tracks(&target).await.into_iter().find(|t| t.path.ends_with("0.wav")).unwrap();
     let d = detail(&target, &restored.id).await.unwrap();
     assert_eq!((d.user_bpm, d.user_key.as_deref(), d.bpm), (Some(126.5), Some("A#m"), Some(126.5)));
+    assert_eq!((d.user_first_beat, d.first_beat), (Some(0.01), Some(0.01)));
+    assert_eq!(hot_cues(&mut target.acquire().await.unwrap(), &restored.id).await.unwrap(), [cue]);
     let names: Vec<String> = list_smart(&target).await.unwrap().into_iter().map(|s| s.definition.name).collect();
     assert_eq!(names, vec!["Fast", "Fast (restored)"]);
     let rules = &list_smart(&target).await.unwrap()[0].definition;

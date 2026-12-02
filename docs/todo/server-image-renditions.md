@@ -18,4 +18,4 @@ Since 0.0.501, tahti-web crops and scales every new image upload in the browser 
 ## Left
 
 - [ ] Push and PR the tahti-org branch; merge and deploy. Watch the first `light-daily` runs and check that `remaining` drains to 0.
-- [ ] Keep the original upload so the user can re-crop later: API and the Studio release cover done; other fields and cleanup in [image-original-recrop.md](image-original-recrop.md).
+- [ ] Keep the original upload so the user can re-crop later: API and every Studio image field except post images done; post images, cleanup and the staging check in [image-original-recrop.md](image-original-recrop.md).

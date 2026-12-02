@@ -31,11 +31,11 @@ const FILTER_IDS = [
 ] as const satisfies ReadonlyArray<AdminMissedShowStatus | 'ALL'>;
 
 const FILTER_LABEL_KEYS: Record<(typeof FILTER_IDS)[number], string> = {
-  ALL: 'adminMissedShows.filterAll',
-  OPEN: 'adminMissedShows.filterOpen',
-  REVIEWING: 'adminMissedShows.filterReviewing',
-  ACTIONED: 'adminMissedShows.filterActioned',
-  DISMISSED: 'adminMissedShows.filterDismissed',
+  ALL: 'admin:adminMissedShows.filterAll',
+  OPEN: 'admin:adminMissedShows.filterOpen',
+  REVIEWING: 'admin:adminMissedShows.filterReviewing',
+  ACTIONED: 'admin:adminMissedShows.filterActioned',
+  DISMISSED: 'admin:adminMissedShows.filterDismissed',
 };
 
 const FILTER_TAB_ICONS = {
@@ -47,7 +47,7 @@ const FILTER_TAB_ICONS = {
 };
 
 export function AdminMissedShowsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [filter, setFilter] = useState<(typeof FILTER_IDS)[number]>('ALL');
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -87,10 +87,12 @@ export function AdminMissedShowsPanel() {
           activeId={filter}
           items={FILTER_IDS.map((id) => ({
             id,
-            label: t(FILTER_LABEL_KEYS[id] as 'adminMissedShows.filterAll'),
+            label: t(
+              FILTER_LABEL_KEYS[id] as 'admin:adminMissedShows.filterAll',
+            ),
             icon: FILTER_TAB_ICONS[id],
           }))}
-          ariaLabel={t('adminMissedShows.statusAria')}
+          ariaLabel={t('admin:adminMissedShows.statusAria')}
           onChange={(id) => {
             setFilter(id as (typeof FILTER_IDS)[number]);
           }}
@@ -98,10 +100,10 @@ export function AdminMissedShowsPanel() {
       </StudioPanel>
 
       <StudioPanel
-        title={t('adminMissedShows.queueTitle', { count: flags.length })}
+        title={t('admin:adminMissedShows.queueTitle', { count: flags.length })}
       >
         {loading ? (
-          <PageLoading label={t('adminMissedShows.loading')} />
+          <PageLoading label={t('admin:adminMissedShows.loading')} />
         ) : error ? (
           <PageError description={error} />
         ) : flags.length === 0 ? (
@@ -134,14 +136,14 @@ export function AdminMissedShowsPanel() {
                 <div className="flex shrink-0 flex-wrap gap-1.5">
                   {flag.status !== 'REVIEWING' && (
                     <Tooltip
-                      content={t('adminMissedShows.markReviewing')}
+                      content={t('admin:adminMissedShows.markReviewing')}
                       side="top"
                     >
                       <Button
                         size="icon-sm"
                         variant="secondary"
                         aria-label={t(
-                          'adminMissedShowsViewLabels.markTitleAsReviewing',
+                          'admin:adminMissedShowsViewLabels.markTitleAsReviewing',
                           { title: flag.scheduledLiveShow.title },
                         )}
                         disabled={busyId === flag.id}
@@ -153,14 +155,14 @@ export function AdminMissedShowsPanel() {
                   )}
                   {flag.status !== 'ACTIONED' && (
                     <Tooltip
-                      content={t('adminMissedShows.markActioned')}
+                      content={t('admin:adminMissedShows.markActioned')}
                       side="top"
                     >
                       <Button
                         size="icon-sm"
                         variant="secondary"
                         aria-label={t(
-                          'adminMissedShowsViewLabels.markTitleAsActioned',
+                          'admin:adminMissedShowsViewLabels.markTitleAsActioned',
                           { title: flag.scheduledLiveShow.title },
                         )}
                         disabled={busyId === flag.id}
@@ -171,12 +173,15 @@ export function AdminMissedShowsPanel() {
                     </Tooltip>
                   )}
                   {flag.status !== 'DISMISSED' && (
-                    <Tooltip content={t('adminMissedShows.dismiss')} side="top">
+                    <Tooltip
+                      content={t('admin:adminMissedShows.dismiss')}
+                      side="top"
+                    >
                       <Button
                         size="icon-sm"
                         variant="secondary"
                         aria-label={t(
-                          'adminMissedShowsViewLabels.dismissTitle',
+                          'admin:adminMissedShowsViewLabels.dismissTitle',
                           { title: flag.scheduledLiveShow.title },
                         )}
                         disabled={busyId === flag.id}

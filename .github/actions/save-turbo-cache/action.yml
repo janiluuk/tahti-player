@@ -1,0 +1,26 @@
+name: Save turbo cache
+description: >-
+  Prunes .turbo to the entries this job's turbo runs used (capped at max-mb)
+  and saves it under the key ./.github/actions/setup restores. Saves on push
+  events only; pull requests and manual runs restore master's latest.
+
+inputs:
+  max-mb:
+    description: Upper bound for the saved .turbo/cache, in MB
+    required: false
+    default: '250'
+
+runs:
+  using: composite
+  steps:
+    - name: Prune turbo cache
+      if: github.event_name == 'push'
+      shell: bash
+      run: node scripts/ci/prune-turbo-cache.mjs --max-mb=${{ inputs.max-mb }}
+
+    - name: Save turbo cache
+      if: github.event_name == 'push'
+      uses: actions/cache/save@v6
+      with:
+        path: .turbo
+        key: ${{ runner.os }}-turbo-${{ github.job }}-${{ github.sha }}

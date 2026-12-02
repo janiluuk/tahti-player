@@ -33,7 +33,7 @@ import {
 import { StudioPanel } from '../../../../components/StudioPanel';
 import { TahtiRotationPlaylistEditor } from '../../../../components/TahtiRotationPlaylistEditor';
 import { usePolling } from '../../../../hooks/usePolling';
-import { webT } from '../../../../lib/webT';
+import { adminT } from '../../../../lib/webT';
 import { usePlayerStore } from '../../../../stores/playerStore';
 import { SelectsGenerateDialog } from './SelectsGenerateDialog';
 
@@ -49,7 +49,7 @@ function fmtDuration(sec: number | null): string {
 /** Tahti Selects tab — ported as-is from the standalone admin route (see
  * AdminModerationView). Always-on curated rotation, editorial review. */
 export function SelectsTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const play = usePlayerStore((s) => s.play);
   const currentId = usePlayerStore((state) => state.currentId);
   const playbackStatus = usePlayerStore((state) => state.status);
@@ -165,7 +165,7 @@ export function SelectsTab() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <p className="text-foreground-secondary text-sm">
-          {t('selectsTab.alwaysOnCuratedRotationLoops')}
+          {t('admin:selectsTab.alwaysOnCuratedRotationLoops')}
         </p>
         <Button
           size="sm"
@@ -199,10 +199,10 @@ export function SelectsTab() {
         >
           <PowerIcon size={16} aria-hidden className="mr-1.5" />
           {streamBusy
-            ? t('selectsTabBatch31.starting')
+            ? t('admin:selectsTabBatch31.starting')
             : stream.state === 'LIVE'
-              ? t('selectsTabStates.stopStream')
-              : t('selectsTabStates.bringStreamOnline')}
+              ? t('admin:selectsTabStates.stopStream')
+              : t('admin:selectsTabStates.bringStreamOnline')}
         </Button>
       </div>
 
@@ -215,17 +215,17 @@ export function SelectsTab() {
       <StudioPanel
         title={
           stream.state === 'LIVE'
-            ? t('selectsTabBatch31.streamLive')
+            ? t('admin:selectsTabBatch31.streamLive')
             : stream.state === 'STARTING'
-              ? t('selectsTabStates.streamStarting')
-              : t('selectsTabStates.streamOffline')
+              ? t('admin:selectsTabStates.streamStarting')
+              : t('admin:selectsTabStates.streamOffline')
         }
         description={
           stream.state === 'LIVE'
-            ? t('selectsTabBatch31.broadcasting')
+            ? t('admin:selectsTabBatch31.broadcasting')
             : stream.state === 'STARTING'
-              ? t('selectsTabStates.theRotationServiceIsBeing')
-              : t('selectsTabStates.theStreamIsUnavailableRecovery')
+              ? t('admin:selectsTabStates.theRotationServiceIsBeing')
+              : t('admin:selectsTabStates.theStreamIsUnavailableRecovery')
         }
         action={
           stream.state === 'LIVE' && stream.hlsUrl ? (
@@ -233,8 +233,8 @@ export function SelectsTab() {
               size="sm"
               aria-label={
                 isStreamPlaying
-                  ? t('selectsTabStates.pauseTahtiSelectsStream')
-                  : t('selectsTabStates.playTahtiSelectsStream')
+                  ? t('admin:selectsTabStates.pauseTahtiSelectsStream')
+                  : t('admin:selectsTabStates.playTahtiSelectsStream')
               }
               onClick={toggleStreamPlayback}
             >
@@ -244,8 +244,8 @@ export function SelectsTab() {
                 <PlayIcon size={16} aria-hidden className="mr-1.5" />
               )}
               {isStreamPlaying
-                ? t('selectsTabStates.pause')
-                : t('selectsTabStates.listen')}
+                ? t('admin:selectsTabStates.pause')
+                : t('admin:selectsTabStates.listen')}
             </Button>
           ) : undefined
         }
@@ -265,14 +265,14 @@ export function SelectsTab() {
           <div className="min-w-0 flex-1">
             <p className="text-foreground-secondary text-xs font-semibold tracking-wide uppercase">
               {stream.state === 'LIVE'
-                ? t('selectsTabStates.nowPlaying')
-                : t('selectsTabStates.playbackState')}
+                ? t('admin:selectsTabStates.nowPlaying')
+                : t('admin:selectsTabStates.playbackState')}
             </p>
             <p className="truncate font-semibold">
               {stream.nowPlaying?.title ??
                 (stream.state === 'STARTING'
-                  ? t('selectsTabStates.connectingRotation')
-                  : t('selectsTabStates.noActiveTrack'))}
+                  ? t('admin:selectsTabStates.connectingRotation')
+                  : t('admin:selectsTabStates.noActiveTrack'))}
             </p>
             {stream.nowPlaying ? (
               <p className="text-foreground-secondary truncate text-sm">
@@ -284,7 +284,7 @@ export function SelectsTab() {
       </StudioPanel>
 
       <StudioPanel
-        title={t('selectsTabLabels.currentRotationLength', {
+        title={t('admin:selectsTabLabels.currentRotationLength', {
           length: items.length,
         })}
         action={
@@ -295,12 +295,15 @@ export function SelectsTab() {
               onClick={() => setGenerateOpen(true)}
             >
               <SparklesIcon size={14} aria-hidden className="mr-1.5" />
-              {t('selectsTab.fillFromTopList')}
+              {t('admin:selectsTab.fillFromTopList')}
             </Button>
-            <Tooltip content={t('selectsTab.addContentToRotation')} side="top">
+            <Tooltip
+              content={t('admin:selectsTab.addContentToRotation')}
+              side="top"
+            >
               <Button
                 size="icon-sm"
-                aria-label={t('selectsTab.addContentToRotation')}
+                aria-label={t('admin:selectsTab.addContentToRotation')}
                 onClick={() => setPickerOpen(true)}
               >
                 <PlusIcon size={16} aria-hidden />
@@ -310,10 +313,10 @@ export function SelectsTab() {
         }
       >
         {loading ? (
-          <PageLoading label={t('loading.loadingSelectsRotation')} />
+          <PageLoading label={t('admin:loading.loadingSelectsRotation')} />
         ) : items.length === 0 ? (
           <PageEmpty
-            title={t('empties.nothingInRotationYetUseThe')}
+            title={t('admin:empties.nothingInRotationYetUseThe')}
             action={
               <Button
                 size="sm"
@@ -321,7 +324,7 @@ export function SelectsTab() {
                 onClick={() => setPickerOpen(true)}
               >
                 <PlusIcon size={16} aria-hidden />
-                {t('emptyActions.addContent')}
+                {t('admin:emptyActions.addContent')}
               </Button>
             }
           />
@@ -365,15 +368,15 @@ export function SelectsTab() {
       <ConfirmDialog
         isOpen={pendingRemove !== null}
         onCancel={() => setPendingRemove(null)}
-        title={t('selectsTab.removeTrackTitle')}
+        title={t('admin:selectsTab.removeTrackTitle')}
         description={
           pendingRemove
-            ? t('selectsTab.removeTrackDescription', {
+            ? t('admin:selectsTab.removeTrackDescription', {
                 title: pendingRemove.title,
               })
             : ''
         }
-        confirmLabel={t('selectsTab.removeTrackConfirm')}
+        confirmLabel={t('admin:selectsTab.removeTrackConfirm')}
         destructive
         onConfirm={() => {
           const item = pendingRemove;
@@ -413,13 +416,15 @@ export function SelectsTab() {
         }}
         className="max-w-4xl"
       >
-        <Dialog.Title>{t('selectsTab.addContentToTahtiSelects')}</Dialog.Title>
+        <Dialog.Title>
+          {t('admin:selectsTab.addContentToTahtiSelects')}
+        </Dialog.Title>
         <Dialog.Description>
-          {t('selectsTab.browsePublicReadyArchiveContent')}
+          {t('admin:selectsTab.browsePublicReadyArchiveContent')}
         </Dialog.Description>
         <div className="grid min-h-96 gap-4 md:grid-cols-[12rem_minmax(0,1fr)]">
           <nav
-            aria-label={t('selectsTab.contentTypes')}
+            aria-label={t('admin:selectsTab.contentTypes')}
             className="border-border flex gap-1 overflow-x-auto border-b pb-2 md:flex-col md:overflow-visible md:border-r md:border-b-0 md:pr-3"
           >
             <Button
@@ -428,24 +433,24 @@ export function SelectsTab() {
               aria-current="page"
             >
               <RadioTowerIcon size={15} aria-hidden className="mr-2" />
-              {t('selectsTab.tracks')}
+              {t('admin:selectsTab.tracks')}
             </Button>
             {(
               [
-                'selectsTabBatch31.typeReleases',
-                'selectsTabBatch31.typeCollections',
-                'selectsTabBatch31.typePlaylists',
+                'admin:selectsTabBatch31.typeReleases',
+                'admin:selectsTabBatch31.typeCollections',
+                'admin:selectsTabBatch31.typePlaylists',
               ] as const
             ).map((type) => (
               <Tooltip
                 key={type}
-                content={t('selectsTab.thisContentTypeIsNot')}
+                content={t('admin:selectsTab.thisContentTypeIsNot')}
                 side="right"
                 wrapperClassName="flex"
                 multiline
               >
                 <Button
-                  aria-description={t('selectsTab.thisContentTypeIsNot')}
+                  aria-description={t('admin:selectsTab.thisContentTypeIsNot')}
                   variant="text"
                   className="justify-start opacity-50"
                   disabled
@@ -459,13 +464,13 @@ export function SelectsTab() {
             <FilterBar
               searchValue={query}
               onSearchChange={setQuery}
-              searchLabel={t('selectsTab.searchContent')}
-              searchPlaceholder={t('selectsTab.searchTitleOrArtist')}
+              searchLabel={t('admin:selectsTab.searchContent')}
+              searchPlaceholder={t('admin:selectsTab.searchTitleOrArtist')}
             />
             <div className="border-border min-h-0 overflow-auto rounded-md border">
               {browseError ? (
                 <PageError
-                  title={t('loadErrors.couldnTLoadArchiveTracks')}
+                  title={t('admin:loadErrors.couldnTLoadArchiveTracks')}
                   description={browseError}
                   onRetry={() => setBrowseAttempt((n) => n + 1)}
                 />
@@ -473,13 +478,13 @@ export function SelectsTab() {
                 <PageEmpty
                   title={
                     query.trim()
-                      ? t('selectsTabBatch31.noMatch', { query })
-                      : t('selectsTabBatch31.noEligible')
+                      ? t('admin:selectsTabBatch31.noMatch', { query })
+                      : t('admin:selectsTabBatch31.noEligible')
                   }
                 />
               ) : (
                 <ul
-                  aria-label={t('selectsTab.availableTracks')}
+                  aria-label={t('admin:selectsTab.availableTracks')}
                   className="divide-border divide-y"
                 >
                   {browse.map((item, index) => {
@@ -497,10 +502,10 @@ export function SelectsTab() {
                           disabled={already}
                           aria-label={
                             selected
-                              ? t('selectsTabStates.deselectItem', {
+                              ? t('admin:selectsTabStates.deselectItem', {
                                   title: item.title,
                                 })
-                              : t('selectsTabStates.selectItem', {
+                              : t('admin:selectsTabStates.selectItem', {
                                   title: item.title,
                                 })
                           }
@@ -531,7 +536,7 @@ export function SelectsTab() {
                         </div>
                         {item.audioUrl ? (
                           <Tooltip
-                            content={t('selectsTabLabels.previewTitle', {
+                            content={t('admin:selectsTabLabels.previewTitle', {
                               title: item.title,
                             })}
                             side="top"
@@ -539,9 +544,12 @@ export function SelectsTab() {
                             <Button
                               size="icon-sm"
                               variant="text"
-                              aria-label={t('selectsTabLabels.previewTitle', {
-                                title: item.title,
-                              })}
+                              aria-label={t(
+                                'admin:selectsTabLabels.previewTitle',
+                                {
+                                  title: item.title,
+                                },
+                              )}
                               onClick={() =>
                                 play({
                                   id: `sound:${item.id}`,
@@ -560,9 +568,9 @@ export function SelectsTab() {
                         ) : null}
                         <span className="text-foreground-secondary w-20 text-right text-xs">
                           {already
-                            ? t('selectsTabLeftovers.inRotation')
+                            ? t('admin:selectsTabLeftovers.inRotation')
                             : selected
-                              ? t('selectsTabLeftovers.selected')
+                              ? t('admin:selectsTabLeftovers.selected')
                               : ''}
                         </span>
                       </li>
@@ -579,7 +587,7 @@ export function SelectsTab() {
             disabled={adding}
             onClick={() => setPickerOpen(false)}
           >
-            {t('selectsTab.cancel')}
+            {t('admin:selectsTab.cancel')}
           </Button>
           <Button
             disabled={selectedIds.size === 0 || adding}
@@ -604,8 +612,8 @@ export function SelectsTab() {
             }}
           >
             {adding
-              ? t('selectsTabBatch31.adding')
-              : webT()('a11yNamed.addNToRotation', {
+              ? t('admin:selectsTabBatch31.adding')
+              : adminT()('admin:a11yNamed.addNToRotation', {
                   n: selectedIds.size || '',
                 })}
           </Button>

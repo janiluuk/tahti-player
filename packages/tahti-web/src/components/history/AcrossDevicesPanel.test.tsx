@@ -57,7 +57,7 @@ describe('AcrossDevicesPanel', () => {
     ).toBeTruthy();
     expect(
       within(screen.getByTestId('across-devices-tracks')).getByText(
-        'Polar Night',
+        'Aurora Drift',
       ),
     ).toBeTruthy();
   });

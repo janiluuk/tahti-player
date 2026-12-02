@@ -13,7 +13,7 @@ import zlib from 'node:zlib';
 
 const scriptDirectory = path.dirname(new URL(import.meta.url).pathname);
 
-export const DEFAULT_BUDGET_KB = 600;
+export const DEFAULT_BUDGET_KB = 560;
 
 /**
  * Chunks loaded before the first paint of `/`: the HTML entry, the modules
@@ -113,7 +113,7 @@ function main() {
   if (over) {
     const message = `Initial JS for / is ${kb(gzip)} KB gzip, over the ${budgetKb} KB budget. Move what Listen does not need on first paint behind a dynamic import, or raise DEFAULT_BUDGET_KB in packages/tahti-web/scripts/check-bundle-budget.mjs with a reason.`;
     if (process.env.GITHUB_ACTIONS) {
-      console.log(`::warning title=Bundle budget::${message}`);
+      console.log(`::error title=Bundle budget::${message}`);
     }
     console.error(message);
     process.exit(1);

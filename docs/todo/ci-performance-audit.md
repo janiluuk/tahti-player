@@ -41,7 +41,7 @@ diagnostics atlas from `dist/` while preserving other public assets. CI and both
 deploy workflows fail if `dist/map` returns, and the CI summary records artifact
 bytes/files. `build:diagnostics` and the beta deploy profile retain the atlas.
 
-Watch after merge: the first master deploy (artifact download from vimage, its duration, the site serving the CI-built bundle); the slowest journey shard (shards are balanced by test count, not time: 3.7 vs 7.1 min at 4 shards).
+Watch after merge: the first master deploy (artifact download from vimage, its duration, the site serving the CI-built bundle).
 
 Further options, not done: running journeys against a `vite build` + `vite preview` bundle instead of the cold dev server; the per-commit 1 GB turbo caches can push the pnpm store and Playwright caches out of the 10 GB Actions cache.
 
@@ -88,11 +88,13 @@ Cuts (each verified with related vitest, Storybook plays and e2e journeys agains
 
 Initial JS for `/`: 605.2 -> 578.0 KB gzip (1931.5 -> 1833.1 KB raw). 23.1 KB of that is the shell; the rest is the language chunk shrinking from concurrent i18n work in the same tree. Other agents' edits moved the shell by under 1 KB.
 
-Biggest remaining lever: the English `web` namespace (181 KB gzip, 30% of initial JS) ships whole. Splitting it (admin/studio strings into lazy namespaces) needs a catalog restructure; not done here because the catalog was being edited in parallel.
+Admin namespace split (2026-12-02): 1,867 `web` keys that only admin-route modules read moved to an `admin` namespace in `packages/i18n/src/locales/admin/{en_US,fi_FI}.json` (other locales fall back to English). "Admin-only" is by module reachability: imported from the admin view chunks in `router-lazy-views.ts` and not from `main.tsx` otherwise; keys a non-admin file, a template prefix outside admin, or another package also reads stay in `web`. Admin code refers to them as `admin:<key>` through `useTranslation(['web', 'admin'])`, `TFunction<['web', 'admin']>` or `adminT()` (`lib/webT.ts`); a `t` bound to `web` alone rejects `admin:` keys at type-check. The lazy backend loads the catalog on `loadNamespaces('admin')`; `withAdminStrings` in `router-lazy-views.ts` loads it alongside each admin view chunk, and the vitest setup and Storybook preview load it up front. The unused-key report covers both namespaces (same 4 unused keys before and after). Initial JS for `/` (same `web-dist` build): **577.5 -> 550.1 KB gzip** (1817.5 -> 1732.1 KB raw); `languageStore` 207.7 -> 180.3 KB gzip. The admin chunks are 30.7 KB (en) and 34.1 KB (fi) gzip, fetched on the first admin route.
+
+Biggest remaining lever: Studio strings, the same way (a `studio` namespace loaded with the studio view chunks).
 
 ### Budget check
 
-`packages/tahti-web/scripts/check-bundle-budget.mjs` reads `dist/.vite/manifest.json`, prints every initial chunk (raw/gzip), writes a step-summary table and exits 1 with a `::warning` annotation past `DEFAULT_BUDGET_KB` (600 KB gzip: 578 today + ~4% headroom). The `web-dist` job builds with `--manifest`, runs it with `continue-on-error: true`, then deletes `dist/.vite` so the artifact deploys never ship the manifest. It only runs on master pushes (where `web-dist` runs). Tighten by lowering the constant, then drop `continue-on-error`.
+`packages/tahti-web/scripts/check-bundle-budget.mjs` reads `dist/.vite/manifest.json`, prints every initial chunk (raw/gzip), writes a step-summary table and exits 1 with an `::error` annotation past `DEFAULT_BUDGET_KB`. The `web-dist` job builds with `--manifest`, runs it, then deletes `dist/.vite` so the artifact deploys never ship the manifest. It only runs on master pushes (where `web-dist` runs). Since 2026-12-02 the budget is **560 KB gzip** (550.1 after the admin split + ~2% headroom) and the step fails the job (`::error` annotation, no `continue-on-error`), so an over-budget master push does not deploy.
 
 ### Actions cache
 
@@ -102,7 +104,9 @@ Turbo hit rates on the last three master runs: build+lint lint 15-17/18, `build:
 
 Change (`.github/actions/setup/action.yml`): only `push` events save turbo caches; pull requests and manual runs restore master's latest with `actions/cache/restore`. The generic `Linux-turbo-` fallback is gone, so a job no longer restores another job's 1 GB cache on a miss. Expected: no PR turbo entries; ~2.35 GB per master commit, so about 3 commits of turbo history beside pnpm and Playwright (both read on every run, so LRU eviction reaches them last).
 
-Not done: pruning `.turbo/cache` entries before the save (needs a save step in each job; the composite action cannot run a post step of its own), and finding why `build:frontend` misses on CI-only commits.
+Pruning (2026-12-02): `setup` only restores turbo caches now and sets `TURBO_RUN_SUMMARY=true`; each turbo-cache job (build-player, test-core, coverage) ends with `./.github/actions/save-turbo-cache`, which runs `scripts/ci/prune-turbo-cache.mjs` and then `actions/cache/save` (push events only). The prune keeps only the `.turbo/cache` entries this job's runs used or wrote (from `.turbo/runs/*.json`), drops the run summaries, and caps what is left at **250 MB per save** (`max-mb`; oldest entries go first). The ~1.1 GB `build-player` entries were mostly history: every run restored the previous cache and added its own outputs. Expected: three saves of at most 250 MB per master commit (was ~2.35 GB); the step summary prints entries/MB before and after, so check the first master runs.
+
+`build:frontend` misses (2026-12-02): task hashes covered every git file in the package, so a README edit in `themes` (a `^build` dependency) or a Rust/test/snapshot change re-ran the player frontend build. `turbo.json` now gives `build` and `build:frontend` inputs without `*.md`, `*.test.ts(x)`, `__snapshots__` and `*.stories.tsx`, and the player's `build:frontend` leaves out `src-tauri/**`. It also adds what that build really compiles and was missing from its hash: `../tahti-web/src` (and the four `public/` folders it copies), plus `audio-core`, `audio-editor`, `audio-rack`, `auth-session` and `visualizer` sources, which tahti-web imports but the player does not declare; before, a tahti-web-only change still hit a stale player cache. Proof with `turbo run build:frontend --filter=@tahti-player/player --dry=json`: editing `docs/todo/*.md`, `packages/themes/README.md`, `packages/tahti-web/WORKPLAN.md` and a ui `*.test.tsx`, or adding `packages/ui/README.md`, left every task hash unchanged (before the change, the same edits changed `themes#build` and `player#build:frontend`); editing `tahti-web/src/lib/channelSubdomain.ts` or `visualizer/src/index.ts` changes the player hash (before: unchanged). Release commits still miss the player build legitimately: they bump `packages/player/package.json` (baked in as `__APP_VERSION__`) and `changelog.json`.
 
 ## Left
 
@@ -110,4 +114,11 @@ Not done: pruning `.turbo/cache` entries before the save (needs a save step in e
 - [ ] Watch a few CI runs with `isolate: false` (0.0.485): local shards went from ~85-93 s to ~15 s. Leaks come from hand-patched globals and `node_modules` state, not `vi.mock` (per-file registry in Vitest 4.1); hunt with `--sequence.shuffle.files --sequence.seed=<n>` (see `docs/agent/TESTING.md`).
 - [ ] Product call: run the e2e journeys in their own workflow so beta/Storybook deploys don't wait for them.
 - [ ] Turbo remote cache for tahti-player needs a `TURBO_TOKEN` secret (ops).
-- [ ] Optional: a 5th tahti-org test shard (renames the `(n/4)` checks).
+
+## Journey shards by duration (2026-12-02)
+
+`--fully-parallel --shard` split by test count, so the six shards ran 105-169 s of Playwright on the same commit (sums 201-327 s at 2 workers). The journeys step now asks `scripts/e2e-journeys/split.mjs --shard <n>/6` for its tests: it lists the journey tests (`playwright test --list`), weighs each by the checked-in `scripts/e2e-journeys/timings.json` (first-attempt durations from a green master run; unknown tests count as the median), packs them longest-first, and prints `e2e/<file>:<line>` filters. Tests on one line stay together, and a spec whose tests are declared in a helper (the `phone-overflow-*` specs) stays whole. With the run-46802421520 timings every shard sums to 278 s.
+
+Refresh the timings when the split drifts (a shard's Playwright step more than a minute off the others) or after adding many journeys: `node scripts/e2e-journeys/refresh-timings.mjs` in `packages/tahti-web` (needs `gh`; takes the latest green master `ci.yml` run, or `--run <id>`) and commit `timings.json`. Shards read only the checked-in file, so all six plan the same split.
+
+- [ ] Watch the per-shard Playwright time on the first master runs after this lands.

@@ -13,7 +13,7 @@ import { ChannelTracksPanel } from './streams/ChannelTracksPanel';
 export type AdminStreamsTab = 'live' | 'ingest';
 
 export function AdminStreamsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as { tab?: string };
   const tab: AdminStreamsTab = search.tab === 'ingest' ? 'ingest' : 'live';
@@ -24,7 +24,7 @@ export function AdminStreamsView() {
         <AdminPageLayout current="/admin/streams">
           <div className="flex flex-col gap-6">
             <ViewShell
-              title={t('adminStreamsView.streams')}
+              title={t('admin:adminStreamsView.streams')}
               subtitle={t('adminPages.streamsDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
@@ -42,13 +42,13 @@ export function AdminStreamsView() {
                 items={[
                   {
                     id: 'live',
-                    label: t('adminStreamsView.liveNow'),
+                    label: t('admin:adminStreamsView.liveNow'),
                     icon: <RadioTowerIcon size={14} />,
                     content: <AdminStreamManagerPanel />,
                   },
                   {
                     id: 'ingest',
-                    label: t('adminStreamsView.ingestSettings'),
+                    label: t('admin:adminStreamsView.ingestSettings'),
                     icon: <Settings2Icon size={14} />,
                     content: (
                       <div className="flex flex-col gap-6">

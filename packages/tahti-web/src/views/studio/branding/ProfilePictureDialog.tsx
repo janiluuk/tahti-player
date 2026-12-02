@@ -12,13 +12,16 @@ import { setProfileAvatarFromUrl } from '../../../api/image-from-url';
 import { ConfirmDialog } from '../../../components/ConfirmDialog';
 import { CoverArtPickerDialog } from '../../../components/CoverArtPickerDialog';
 import { ImageEditDialog } from '../../../components/imageSlot/ImageEditDialog';
+import type { RecropFile } from '../../../components/imageSlot/useImageRecrop';
 import { ImageUrlForm } from '../../../components/ImageUrlForm';
 import { readAvatarTheme, type AvatarTheme } from '../../../lib/avatarTheme';
 import { AvatarThemePicker } from './AvatarThemePicker';
 
 const uploadAvatar = (file: File) =>
   uploadProfileAvatar(file).then((r) =>
-    r.ok ? { ok: true as const, data: { url: r.avatarUrl } } : r,
+    r.ok
+      ? { ok: true as const, data: { url: r.avatarUrl, key: r.avatarKey } }
+      : r,
   );
 
 /** Profile picture picker: upload, pick from presets or the artist's own
@@ -53,9 +56,12 @@ export function ProfilePictureDialog({
     onClose();
   };
 
-  const saveEdited = async (file: File) => {
+  const saveEdited = async (file: File, keep: RecropFile['keep']) => {
     setSaving(true);
     const result = await uploadAvatar(file);
+    if (result.ok) {
+      await keep(result.data.key);
+    }
     setSaving(false);
     if (!result.ok) {
       toast.error(result.error);
@@ -89,7 +95,7 @@ export function ProfilePictureDialog({
           url={avatarUrl}
           slot="avatar"
           busy={saving}
-          onSave={(file) => void saveEdited(file)}
+          onSave={(file, keep) => void saveEdited(file, keep)}
           onRemove={() => setConfirmRemove(true)}
           onReplace={() => setPickerOpen(true)}
           onClose={close}

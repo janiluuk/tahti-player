@@ -3,6 +3,7 @@ import { i18n } from '@tahti-player/i18n';
 import type { FetchMeta } from '../client';
 import { getJson, mutate, sendJson } from '../http';
 import { failMeta, isForceMock } from '../mode';
+import { putToStorage } from '../storage-upload';
 
 // ── Admin add-ons ────────────────────────────────────────────────────────
 
@@ -407,14 +408,7 @@ export async function publishAdminAddonVersion(
       'POST',
       { version, fileSizeBytes: input.file.size },
     );
-    const put = await fetch(prep.uploadUrl, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/javascript' },
-      body: input.file,
-    });
-    if (!put.ok) {
-      return { ok: false, error: `Upload failed (${put.status})` };
-    }
+    await putToStorage(prep.uploadUrl, input.file, 'application/javascript');
     const data = await sendJson<AdminAddon>(`${path}/publish-version`, 'POST', {
       version,
       ...(changelog ? { changelog } : {}),

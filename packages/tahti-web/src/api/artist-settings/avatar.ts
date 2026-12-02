@@ -3,6 +3,7 @@ import { i18n } from '@tahti-player/i18n';
 import { firstFramePng } from '../../lib/gifPoster';
 import { isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
+import { putToStorage } from '../storage-upload';
 import { ACCEPTED_PRESS_KIT_TYPES } from './press-kit-images';
 
 /** Image types `/api/me/profile/avatar/prepare` accepts. */
@@ -31,23 +32,19 @@ async function putAvatarObject(
     method: 'POST',
     body: JSON.stringify({ filename, contentType }),
   });
-  const upload = await fetch(prepare.uploadUrl, {
-    method: 'PUT',
-    body,
-    headers: { 'Content-Type': contentType },
-  });
-  if (!upload.ok) {
-    throw new Error(`Upload PUT failed (${upload.status})`);
-  }
+  await putToStorage(prepare.uploadUrl, body, contentType);
   return prepare.uploadKey;
 }
 
 /** Uploads a profile picture. An animated GIF also gets a still PNG of its
  * first frame, sent as `posterUploadKey`, so pages can show it at rest. */
-export async function uploadProfileAvatar(
-  file: File,
-): Promise<
-  | { ok: true; avatarUrl: string; avatarPosterUrl: string | null }
+export async function uploadProfileAvatar(file: File): Promise<
+  | {
+      ok: true;
+      avatarUrl: string;
+      avatarPosterUrl: string | null;
+      avatarKey?: string;
+    }
   | { ok: false; error: string }
 > {
   const contentType = avatarContentType(file);
@@ -88,6 +85,7 @@ export async function uploadProfileAvatar(
       ok: true,
       avatarUrl: data.avatarUrl,
       avatarPosterUrl: data.avatarPosterUrl ?? null,
+      avatarKey: uploadKey,
     };
   } catch (err) {
     return {

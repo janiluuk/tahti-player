@@ -13,7 +13,7 @@ import { PageLoading } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
 
 export function StuckPendingPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [sounds, setSounds] = useState<AdminStuckPendingSound[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -31,7 +31,7 @@ export function StuckPendingPanel() {
       setLoading(false);
       if (!result.data) {
         setSounds(null);
-        setError(result.meta.reason ?? t('adminQueues.stuckLoadError'));
+        setError(result.meta.reason ?? t('admin:adminQueues.stuckLoadError'));
         return;
       }
       setError(null);
@@ -59,7 +59,7 @@ export function StuckPendingPanel() {
   return (
     <div data-testid="admin-queues-stuck">
       <StudioPanel
-        title={t('adminQueues.stuckTitle')}
+        title={t('admin:adminQueues.stuckTitle')}
         icon={HourglassIcon}
         compact
       >
@@ -76,11 +76,11 @@ export function StuckPendingPanel() {
         {!loading && !error && sounds ? (
           <>
             <p className="text-foreground-secondary text-xs">
-              {t('adminQueues.stuckHint')}
+              {t('admin:adminQueues.stuckHint')}
             </p>
             {sounds.length === 0 ? (
               <p className="text-foreground-secondary mt-2 text-sm">
-                {t('adminQueues.stuckEmpty')}
+                {t('admin:adminQueues.stuckEmpty')}
               </p>
             ) : (
               <>
@@ -91,7 +91,9 @@ export function StuckPendingPanel() {
                     disabled={busy}
                     onClick={() => void requeue({ all: true })}
                   >
-                    {t('adminQueues.requeueAll', { count: sounds.length })}
+                    {t('admin:adminQueues.requeueAll', {
+                      count: sounds.length,
+                    })}
                   </Button>
                 </div>
                 <ul className="divide-border mt-2 divide-y">
@@ -115,7 +117,7 @@ export function StuckPendingPanel() {
                         disabled={busy}
                         onClick={() => void requeue({ soundId: sound.id })}
                       >
-                        {t('adminQueues.requeue')}
+                        {t('admin:adminQueues.requeue')}
                       </Button>
                     </li>
                   ))}

@@ -26,4 +26,3 @@ For an uploaded video `K` under `channel-backdrops/`, the tahti-org worker write
 
 - [ ] Review, push and open PRs in both repos; deploy tahti-org.
 - [ ] Check on a real phone (iOS Safari, Android Chrome) that the 720 copy plays inline and the effects hold 30 fps.
-- [ ] Sound and collection gallery backgrounds that use `videoBackgroundUrl` outside `channel-backdrops/` are not transcoded yet.

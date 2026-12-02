@@ -35,7 +35,7 @@ function NewTopicForm({
   onClose: () => void;
   onCreated: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [pinned, setPinned] = useState(false);
@@ -57,7 +57,7 @@ function NewTopicForm({
       setError(result.error);
       return;
     }
-    toast.success(i18n.t('web:toasts.topicOpened'));
+    toast.success(i18n.t('admin:toasts.topicOpened'));
     setTitle('');
     setBody('');
     setPinned(false);
@@ -74,14 +74,14 @@ function NewTopicForm({
       }}
     >
       <Input
-        label={t('adminDiscussions.title')}
+        label={t('admin:adminDiscussions.title')}
         value={title}
         maxLength={160}
         onChange={(event) => setTitle(event.target.value)}
         required
       />
       <Textarea
-        label={t('adminDiscussions.whatShouldMembersTalkAbout')}
+        label={t('admin:adminDiscussions.whatShouldMembersTalkAbout')}
         submitOnModEnter
         value={body}
         maxLength={10000}
@@ -89,19 +89,19 @@ function NewTopicForm({
         onChange={(event) => setBody(event.target.value)}
       />
       <Toggle
-        label={t('adminDiscussions.pinToTheTop')}
+        label={t('admin:adminDiscussions.pinToTheTop')}
         checked={pinned}
         onChange={setPinned}
       />
       {error ? <InlineError>{error}</InlineError> : null}
       <p className="text-foreground-secondary text-xs">
-        {t('adminDiscussions.everyMemberGetsANotification')}
+        {t('admin:adminDiscussions.everyMemberGetsANotification')}
       </p>
       <div className="flex gap-2">
         <Button type="submit" size="sm" disabled={busy || !canSubmit}>
           {busy
-            ? t('discussionsAdminPanelStates.opening')
-            : t('discussionsAdminPanelStates.openTopic')}
+            ? t('admin:discussionsAdminPanelStates.opening')
+            : t('admin:discussionsAdminPanelStates.openTopic')}
         </Button>
         <Button
           type="button"
@@ -109,7 +109,7 @@ function NewTopicForm({
           variant="text"
           onClick={() => onClose()}
         >
-          {t('adminDiscussions.cancel')}
+          {t('admin:adminDiscussions.cancel')}
         </Button>
       </div>
     </form>
@@ -123,7 +123,7 @@ function EditTopicForm({
   topic: DiscussionTopic;
   onDone: (saved: boolean) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [title, setTitle] = useState(topic.title);
   const [body, setBody] = useState(topic.body);
   const [busy, setBusy] = useState(false);
@@ -143,7 +143,7 @@ function EditTopicForm({
       setError(result.error);
       return;
     }
-    toast.success(i18n.t('web:toasts.topicUpdated'));
+    toast.success(i18n.t('admin:toasts.topicUpdated'));
     onDone(true);
   };
 
@@ -156,14 +156,14 @@ function EditTopicForm({
       }}
     >
       <Input
-        label={t('adminDiscussions.title')}
+        label={t('admin:adminDiscussions.title')}
         value={title}
         maxLength={160}
         onChange={(event) => setTitle(event.target.value)}
         required
       />
       <Textarea
-        label={t('adminDiscussions.topicText')}
+        label={t('admin:adminDiscussions.topicText')}
         submitOnModEnter
         value={body}
         maxLength={10000}
@@ -174,8 +174,8 @@ function EditTopicForm({
       <div className="flex gap-2">
         <Button type="submit" size="sm" disabled={busy || !changed || !valid}>
           {busy
-            ? t('discussionsAdminPanelStates.saving')
-            : t('discussionsAdminPanelStates.save')}
+            ? t('admin:discussionsAdminPanelStates.saving')
+            : t('admin:discussionsAdminPanelStates.save')}
         </Button>
         <Button
           type="button"
@@ -183,7 +183,7 @@ function EditTopicForm({
           variant="text"
           onClick={() => onDone(false)}
         >
-          {t('adminDiscussions.cancel')}
+          {t('admin:adminDiscussions.cancel')}
         </Button>
       </div>
     </form>
@@ -197,7 +197,7 @@ function TopicRow({
   topic: DiscussionTopic;
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(false);
 
@@ -243,7 +243,7 @@ function TopicRow({
           {topic.postCount === 1 ? '1 reply' : `${topic.postCount} replies`}
           {topic.pinned ? (
             <Badge variant="pill" color="yellow">
-              {t('adminDiscussions.pinned')}
+              {t('admin:adminDiscussions.pinned')}
             </Badge>
           ) : null}
           <Badge
@@ -251,14 +251,14 @@ function TopicRow({
             color={topic.status === 'OPEN' ? 'green' : 'secondary'}
           >
             {topic.status === 'OPEN'
-              ? t('discussionsAdminPanelStates.open')
-              : t('discussionsAdminPanelStates.closed')}
+              ? t('admin:discussionsAdminPanelStates.open')
+              : t('admin:discussionsAdminPanelStates.closed')}
           </Badge>
         </span>
       </div>
       <div className="flex gap-2">
         <EditIconButton
-          label={t('discussionsAdminPanelLabels.editTitle', {
+          label={t('admin:discussionsAdminPanelLabels.editTitle', {
             title: topic.title,
           })}
           variant="text"
@@ -273,14 +273,14 @@ function TopicRow({
             void update(
               { pinned: !topic.pinned },
               topic.pinned
-                ? t('discussionsAdminPanelStates.topicUnpinned')
-                : t('discussionsAdminPanelStates.topicPinned'),
+                ? t('admin:discussionsAdminPanelStates.topicUnpinned')
+                : t('admin:discussionsAdminPanelStates.topicPinned'),
             )
           }
         >
           {topic.pinned
-            ? t('discussionsAdminPanelStates.unpin')
-            : t('discussionsAdminPanelStates.pin')}
+            ? t('admin:discussionsAdminPanelStates.unpin')
+            : t('admin:discussionsAdminPanelStates.pin')}
         </Button>
         <Button
           size="sm"
@@ -290,14 +290,14 @@ function TopicRow({
             void update(
               { status: topic.status === 'OPEN' ? 'CLOSED' : 'OPEN' },
               topic.status === 'OPEN'
-                ? t('discussionsAdminPanelStates.topicClosedToRepliesIts')
-                : t('discussionsAdminPanelStates.topicReopened'),
+                ? t('admin:discussionsAdminPanelStates.topicClosedToRepliesIts')
+                : t('admin:discussionsAdminPanelStates.topicReopened'),
             )
           }
         >
           {topic.status === 'OPEN'
-            ? t('discussionsAdminPanelStates.close')
-            : t('discussionsAdminPanelStates.reopen')}
+            ? t('admin:discussionsAdminPanelStates.close')
+            : t('admin:discussionsAdminPanelStates.reopen')}
         </Button>
       </div>
     </li>
@@ -307,7 +307,7 @@ function TopicRow({
 /** Admin → Governance → Discussions: open topics for members and keep them
  * tidy (pin, close, reopen). */
 export function DiscussionsAdminPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [topics, setTopics] = useState<DiscussionTopic[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -330,8 +330,8 @@ export function DiscussionsAdminPanel() {
 
   return (
     <StudioPanel
-      title={t('adminDiscussions.discussions')}
-      description={t('adminDiscussions.topicsMembersCanReplyTo')}
+      title={t('admin:adminDiscussions.discussions')}
+      description={t('admin:adminDiscussions.topicsMembersCanReplyTo')}
     >
       <div className="flex flex-col gap-4">
         {composing ? (
@@ -340,21 +340,21 @@ export function DiscussionsAdminPanel() {
           <div>
             <Button size="sm" onClick={() => setComposing(true)}>
               <PlusIcon size={16} aria-hidden />
-              {t('adminGovernance.openTopic')}
+              {t('admin:adminGovernance.openTopic')}
             </Button>
           </div>
         )}
         {loading ? (
-          <PageLoading label={t('loading.loadingTopics')} />
+          <PageLoading label={t('admin:loading.loadingTopics')} />
         ) : loadError && topics.length === 0 ? (
           <PageError
-            title={t('loadErrors.couldNotLoadTheTopics')}
+            title={t('admin:loadErrors.couldNotLoadTheTopics')}
             description={loadError}
             onRetry={load}
           />
         ) : topics.length === 0 ? (
           <PageEmpty
-            title={t('empties.noTopicsYet')}
+            title={t('admin:empties.noTopicsYet')}
             action={
               composing ? undefined : (
                 <Button
@@ -363,7 +363,7 @@ export function DiscussionsAdminPanel() {
                   onClick={() => setComposing(true)}
                 >
                   <PlusIcon size={16} aria-hidden />
-                  {t('adminGovernance.openTopic')}
+                  {t('admin:adminGovernance.openTopic')}
                 </Button>
               )
             }
@@ -371,7 +371,7 @@ export function DiscussionsAdminPanel() {
         ) : (
           <ul
             className="divide-border divide-y"
-            aria-label={t('adminDiscussions.topics')}
+            aria-label={t('admin:adminDiscussions.topics')}
           >
             {topics.map((topic) => (
               <TopicRow key={topic.id} topic={topic} onChanged={load} />

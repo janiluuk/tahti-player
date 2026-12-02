@@ -339,7 +339,7 @@ export function AppShell() {
   // e2e drivers should call markOnboardingSeen after sign-in (see
   // e2e/real-user-journeys.spec.ts signIn helper) so the toast never covers UI.
   useEffect(() => {
-    if (userId && takeListenerSignup()) {
+    if (userId && takeListenerSignup(useAuthStore.getState().user ?? {})) {
       markOnboardingSeen(userId);
       return;
     }

@@ -21,7 +21,35 @@ export const localeLoaders: Record<
   zh_CN: () => import('./locales/zh_CN.json'),
 };
 
+/**
+ * Admin strings live outside the locale catalogs so only admin routes
+ * download them; i18next asks the backend for them on
+ * `loadNamespaces('admin')`. Locales without an admin catalog fall back to
+ * English.
+ */
+export const ADMIN_NAMESPACE = 'admin';
+
+const adminLoaders: Record<string, () => Promise<{ default: ResourceKey }>> = {
+  en_US: () => import('./locales/admin/en_US.json'),
+  fi_FI: () => import('./locales/admin/fi_FI.json'),
+};
+
 const pending = new Map<string, Promise<Catalog>>();
+const pendingAdmin = new Map<string, Promise<ResourceKey>>();
+
+function loadAdminCatalog(language: string): Promise<ResourceKey> {
+  const loader = adminLoaders[language];
+  if (!loader) {
+    return Promise.resolve({});
+  }
+  let catalog = pendingAdmin.get(language);
+  if (!catalog) {
+    catalog = loader().then((module) => module.default);
+    catalog.catch(() => pendingAdmin.delete(language));
+    pendingAdmin.set(language, catalog);
+  }
+  return catalog;
+}
 
 function isLazyLocale(
   language: string,
@@ -51,8 +79,12 @@ export const lazyLocaleBackend: BackendModule = {
   type: 'backend',
   init() {},
   read(language: string, namespace: string, callback: ReadCallback) {
-    loadLocaleCatalog(language).then(
-      (catalog) => callback(null, catalog[namespace] ?? {}),
+    const catalog =
+      namespace === ADMIN_NAMESPACE
+        ? loadAdminCatalog(language)
+        : loadLocaleCatalog(language).then((all) => all[namespace] ?? {});
+    catalog.then(
+      (resources) => callback(null, resources),
       (error: unknown) =>
         callback(
           error instanceof Error ? error : new Error(String(error)),

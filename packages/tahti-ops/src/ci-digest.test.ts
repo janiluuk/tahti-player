@@ -45,6 +45,15 @@ describe('tahti-ops ci digest', () => {
     ]);
   });
 
+  it('dry-runs only the gate with --gate-only', async () => {
+    expect(
+      await main(['ci', 'digest', '--baseline', '--gate-only', '--dry-run']),
+    ).toBe(0);
+    expect(lines()).toEqual([
+      'dry-run: ci digest gate — node scripts/ci/should-fail-core-tests.mjs',
+    ]);
+  });
+
   it('rejects unknown flags', async () => {
     await expect(main(['ci', 'digest', '--nope'])).rejects.toThrow(
       /tahti-ops ci digest --help/,

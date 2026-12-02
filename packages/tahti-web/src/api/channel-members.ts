@@ -4,6 +4,7 @@ import { mockMembers } from './artist-settings/mock';
 import type { ChannelMember } from './artist-settings/moderation';
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
+import { putToStorage } from './storage-upload';
 
 type MemberResult =
   { ok: true; data: ChannelMember } | { ok: false; error: string };
@@ -100,7 +101,10 @@ const MEMBER_PICTURE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 export async function uploadChannelMemberPicture(
   id: string,
   file: File,
-): Promise<{ ok: true; data: { url: string } } | { ok: false; error: string }> {
+): Promise<
+  | { ok: true; data: { url: string; key?: string } }
+  | { ok: false; error: string }
+> {
   const contentType = file.type || 'image/jpeg';
   if (!MEMBER_PICTURE_TYPES.includes(contentType)) {
     return { ok: false, error: 'Use JPEG, PNG, or WebP' };
@@ -122,19 +126,12 @@ export async function uploadChannelMemberPicture(
       method: 'POST',
       body: JSON.stringify({ filename: file.name, contentType }),
     });
-    const put = await fetch(prep.uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': contentType },
-    });
-    if (!put.ok) {
-      throw new Error(`Upload failed (${put.status})`);
-    }
+    await putToStorage(prep.uploadUrl, file, contentType);
     const { data } = await requestJson<{ url: string }>(`${base}/complete`, {
       method: 'POST',
       body: JSON.stringify({ uploadKey: prep.uploadKey }),
     });
-    return { ok: true, data: { url: data.url } };
+    return { ok: true, data: { url: data.url, key: prep.uploadKey } };
   } catch (err) {
     return {
       ok: false,

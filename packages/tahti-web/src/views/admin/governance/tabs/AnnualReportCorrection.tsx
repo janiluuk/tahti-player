@@ -20,7 +20,7 @@ export function AnnualReportCorrection({
   report: AdminAnnualReport;
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [writing, setWriting] = useState(false);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
@@ -48,12 +48,12 @@ export function AnnualReportCorrection({
             variant="secondary"
             onClick={() => setWriting(true)}
           >
-            {t('annualReportCorrection.correctReport')}
+            {t('admin:annualReportCorrection.correctReport')}
           </Button>
         ) : null}
         {report.correctedAt && revisions === null ? (
           <Button size="sm" variant="secondary" onClick={showRevisions}>
-            {t('annualReportCorrection.earlierVersions')}
+            {t('admin:annualReportCorrection.earlierVersions')}
           </Button>
         ) : null}
       </div>
@@ -83,8 +83,12 @@ export function AnnualReportCorrection({
         >
           <Textarea
             submitOnModEnter
-            label={t('annualReportCorrection.whatDoesTheCorrectionChange')}
-            description={t('annualReportCorrection.theReportIsRegeneratedFrom')}
+            label={t(
+              'admin:annualReportCorrection.whatDoesTheCorrectionChange',
+            )}
+            description={t(
+              'admin:annualReportCorrection.theReportIsRegeneratedFrom',
+            )}
             rows={2}
             value={note}
             maxLength={2000}
@@ -92,7 +96,7 @@ export function AnnualReportCorrection({
           />
           <div className="flex gap-2">
             <Button type="submit" size="sm" disabled={busy}>
-              {t('annualReportCorrection.regenerateCorrectedReport')}
+              {t('admin:annualReportCorrection.regenerateCorrectedReport')}
             </Button>
             <Button
               type="button"
@@ -101,7 +105,7 @@ export function AnnualReportCorrection({
               disabled={busy}
               onClick={() => setWriting(false)}
             >
-              {t('annualReportCorrection.cancel')}
+              {t('admin:annualReportCorrection.cancel')}
             </Button>
           </div>
         </form>
@@ -109,10 +113,10 @@ export function AnnualReportCorrection({
       {error ? <InlineError textSize="xs">{error}</InlineError> : null}
       {revisions !== null ? (
         revisions.length === 0 ? (
-          <PageEmpty title={t('empties.noEarlierVersionsAreKept')} />
+          <PageEmpty title={t('admin:empties.noEarlierVersionsAreKept')} />
         ) : (
           <ul
-            aria-label={t('annualReportCorrection.earlierVersions')}
+            aria-label={t('admin:annualReportCorrection.earlierVersions')}
             className="flex flex-col gap-1"
           >
             {revisions.map((revision) => (
@@ -125,7 +129,7 @@ export function AnnualReportCorrection({
                     href={revision.downloadUrl}
                     className="ml-2 no-underline underline-offset-2 hover:underline"
                   >
-                    {t('annualReportCorrection.download')}
+                    {t('admin:annualReportCorrection.download')}
                   </ExternalLink>
                 ) : null}
                 <p className="text-foreground-secondary">{revision.note}</p>

@@ -14,7 +14,7 @@ import { StudioPanel } from '../../../../components/StudioPanel';
 
 type Field = keyof AssociationFields;
 
-function associationFields(t: TFunction<'web'>): Array<{
+function associationFields(t: TFunction<['web', 'admin']>): Array<{
   key: Field;
   label: string;
   maxLength: number;
@@ -22,37 +22,37 @@ function associationFields(t: TFunction<'web'>): Array<{
   return [
     {
       key: 'name',
-      label: t('associationEditPanelLeftovers.name'),
+      label: t('admin:associationEditPanelLeftovers.name'),
       maxLength: 200,
     },
     {
       key: 'businessId',
-      label: t('associationEditPanelLeftovers.businessId'),
+      label: t('admin:associationEditPanelLeftovers.businessId'),
       maxLength: 9,
     },
     {
       key: 'registerNumber',
-      label: t('associationEditPanelLeftovers.registerNumber'),
+      label: t('admin:associationEditPanelLeftovers.registerNumber'),
       maxLength: 40,
     },
     {
       key: 'domicile',
-      label: t('associationEditPanelLeftovers.domicile'),
+      label: t('admin:associationEditPanelLeftovers.domicile'),
       maxLength: 100,
     },
     {
       key: 'contactEmail',
-      label: t('associationEditPanelLeftovers.contactEmail'),
+      label: t('admin:associationEditPanelLeftovers.contactEmail'),
       maxLength: 200,
     },
     {
       key: 'postalAddress',
-      label: t('associationEditPanelLeftovers.postalAddress'),
+      label: t('admin:associationEditPanelLeftovers.postalAddress'),
       maxLength: 500,
     },
     {
       key: 'website',
-      label: t('associationEditPanelLeftovers.website'),
+      label: t('admin:associationEditPanelLeftovers.website'),
       maxLength: 500,
     },
   ];
@@ -71,7 +71,7 @@ const EMPTY: Record<Field, string> = {
 /** The association's registered identity and contacts, which members see on
  * Governance. An empty field is cleared. */
 export function AssociationEditPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [values, setValues] = useState<Record<Field, string> | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -92,21 +92,21 @@ export function AssociationEditPanel() {
 
   if (!values) {
     return (
-      <StudioPanel title={t('associationEditPanel.theAssociation')}>
-        <PageLoading label={t('loading.loadingTheAssociationSDetails')} />
+      <StudioPanel title={t('admin:associationEditPanel.theAssociation')}>
+        <PageLoading label={t('admin:loading.loadingTheAssociationSDetails')} />
       </StudioPanel>
     );
   }
 
   return (
-    <StudioPanel title={t('associationEditPanel.theAssociation')}>
+    <StudioPanel title={t('admin:associationEditPanel.theAssociation')}>
       <form
         className="grid gap-3 sm:grid-cols-2"
         onSubmit={(e) => {
           e.preventDefault();
           const businessId = values.businessId.trim();
           if (businessId && !BUSINESS_ID_PATTERN.test(businessId)) {
-            setError(t('associationEditPanelLeftovers.businessIdFormat'));
+            setError(t('admin:associationEditPanelLeftovers.businessIdFormat'));
             return;
           }
           const fields = Object.fromEntries(
@@ -143,11 +143,11 @@ export function AssociationEditPanel() {
           {error ? <InlineError>{error}</InlineError> : null}
           {saved ? (
             <p role="status" className="text-sm">
-              {t('associationEditPanel.savedMembersSeeTheseDetails')}
+              {t('admin:associationEditPanel.savedMembersSeeTheseDetails')}
             </p>
           ) : null}
           <Button type="submit" size="sm" className="w-fit" disabled={busy}>
-            {t('associationEditPanel.saveDetails')}
+            {t('admin:associationEditPanel.saveDetails')}
           </Button>
         </div>
       </form>

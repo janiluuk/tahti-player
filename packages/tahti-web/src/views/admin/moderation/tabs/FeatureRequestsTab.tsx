@@ -24,7 +24,7 @@ import {
 import type { GovernanceQuarterlyReport } from '../../../../api/types';
 import { PageEmpty, PageLoading } from '../../../../components/PageStates';
 import { StudioPanel } from '../../../../components/StudioPanel';
-import { webT } from '../../../../lib/webT';
+import { adminT } from '../../../../lib/webT';
 import { ModerationTabs } from '../ModerationTabs';
 
 function currentQuarterLabel(): string {
@@ -34,7 +34,7 @@ function currentQuarterLabel(): string {
 }
 
 function QuarterlyReportsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [reports, setReports] = useState<GovernanceQuarterlyReport[]>([]);
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
@@ -54,7 +54,7 @@ function QuarterlyReportsPanel() {
     <StudioPanel>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-display text-sm font-bold">
-          {t('featureRequestsTab.quarterlyReviewReports')}
+          {t('admin:featureRequestsTab.quarterlyReviewReports')}
         </h2>
         <Button
           className="gap-1.5"
@@ -84,9 +84,9 @@ function QuarterlyReportsPanel() {
         </InlineError>
       )}
       {loading ? (
-        <PageLoading label={t('loading.loadingReports')} />
+        <PageLoading label={t('admin:loading.loadingReports')} />
       ) : reports.length === 0 ? (
-        <PageEmpty title={t('empties.noQuarterlyReportsGeneratedYet')} />
+        <PageEmpty title={t('admin:empties.noQuarterlyReportsGeneratedYet')} />
       ) : (
         <ul className="divide-border mt-2 divide-y">
           {reports.map((report) => (
@@ -120,7 +120,7 @@ function QuarterlyReportsPanel() {
 }
 
 function filters(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'admin']>,
 ): { id: AdminFeatureRequestStatus | 'all'; label: string }[] {
   return [
     { id: 'all', label: 'All' },
@@ -148,22 +148,25 @@ function statusBadge(status: AdminFeatureRequestStatus): {
 } {
   switch (status) {
     case 'OPEN':
-      return { label: webT()('featureRequestsTabMore.open'), color: 'orange' };
+      return {
+        label: adminT()('featureRequestsTabMore.open'),
+        color: 'orange',
+      };
     case 'PLANNED':
       return {
-        label: webT()('featureRequestsTabMore.planned'),
+        label: adminT()('featureRequestsTabMore.planned'),
         color: 'cyan',
       };
     case 'IN_PROGRESS':
       return {
-        label: webT()('featureRequestsTabMore.inProgress'),
+        label: adminT()('featureRequestsTabMore.inProgress'),
         color: 'cyan',
       };
     case 'DONE':
-      return { label: webT()('featureRequestsTabMore.done'), color: 'green' };
+      return { label: adminT()('featureRequestsTabMore.done'), color: 'green' };
     default:
       return {
-        label: webT()('featureRequestsTabMore.declined'),
+        label: adminT()('featureRequestsTabMore.declined'),
         color: 'secondary',
       };
   }
@@ -176,7 +179,7 @@ function RowActions({
   row: AdminFeatureRequestRow;
   onDone: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [pending, setPending] = useState(false);
   const terminal = row.status === 'DONE' || row.status === 'DECLINED';
 
@@ -202,7 +205,7 @@ function RowActions({
         onClick={() => apply('OPEN')}
       >
         <Clock3Icon size={14} aria-hidden />
-        {t('featureRequestsTab.reopen')}
+        {t('admin:featureRequestsTab.reopen')}
       </Button>
     );
   }
@@ -217,7 +220,7 @@ function RowActions({
         onClick={() => apply('PLANNED')}
       >
         <Clock3Icon size={14} aria-hidden />
-        {t('featureRequestsTab.plan')}
+        {t('admin:featureRequestsTab.plan')}
       </Button>
       <Button
         className="gap-1.5"
@@ -227,7 +230,7 @@ function RowActions({
         onClick={() => apply('IN_PROGRESS')}
       >
         <LoaderCircleIcon size={14} aria-hidden />
-        {t('featureRequestsTab.inProgress')}
+        {t('admin:featureRequestsTab.inProgress')}
       </Button>
       <Button
         className="gap-1.5"
@@ -236,7 +239,7 @@ function RowActions({
         onClick={() => apply('DONE')}
       >
         <CheckCircle2Icon size={14} aria-hidden />
-        {t('featureRequestsTab.done')}
+        {t('admin:featureRequestsTab.done')}
       </Button>
       <Button
         className="gap-1.5"
@@ -246,7 +249,7 @@ function RowActions({
         onClick={() => apply('DECLINED')}
       >
         <BanIcon size={14} aria-hidden />
-        {t('featureRequestsTab.decline')}
+        {t('admin:featureRequestsTab.decline')}
       </Button>
     </div>
   );
@@ -255,7 +258,7 @@ function RowActions({
 /** Feature requests tab — ported as-is from the standalone admin route (see
  * AdminModerationView). Member-suggested features, ranked by votes. */
 export function FeatureRequestsTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [filter, setFilter] = useState<AdminFeatureRequestStatus | 'all'>(
     'OPEN',
   );
@@ -277,7 +280,7 @@ export function FeatureRequestsTab() {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-foreground-secondary text-sm">
-        {t('featureRequestsTab.memberSuggestedFeaturesRankedBy')}
+        {t('admin:featureRequestsTab.memberSuggestedFeaturesRankedBy')}
       </p>
 
       <QuarterlyReportsPanel />
@@ -288,15 +291,15 @@ export function FeatureRequestsTab() {
           ...item,
           icon: FILTER_TAB_ICONS[item.id],
         }))}
-        ariaLabel={t('listenAdminStringsBatch37.featureRequestStatus')}
+        ariaLabel={t('admin:listenAdminStringsBatch37.featureRequestStatus')}
         onChange={(id) => setFilter(id as AdminFeatureRequestStatus | 'all')}
       />
 
       <StudioPanel>
         {loading ? (
-          <PageLoading label={t('loading.loadingFeatureRequests')} />
+          <PageLoading label={t('admin:loading.loadingFeatureRequests')} />
         ) : rows.length === 0 ? (
-          <PageEmpty title={t('empties.noFeatureRequestsInThisView')} />
+          <PageEmpty title={t('admin:empties.noFeatureRequestsInThisView')} />
         ) : (
           <ul className="divide-border divide-y">
             {rows.map((r) => {

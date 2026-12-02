@@ -10,7 +10,7 @@ import { RADIO_STATIONS, type RadioStation } from '../../content/radioStations';
 import { StationHealthCell } from './StationHealthCell';
 
 export function StreamUrlText({ url }: { url: string | null }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   return url ? (
     <code
       className="text-foreground-secondary block truncate text-xs"
@@ -20,7 +20,7 @@ export function StreamUrlText({ url }: { url: string | null }) {
     </code>
   ) : (
     <span className="text-foreground-secondary text-xs">
-      {t('adminStationSections.noStreamUrlWonT')}
+      {t('admin:adminStationSections.noStreamUrlWonT')}
     </span>
   );
 }
@@ -28,7 +28,7 @@ export function StreamUrlText({ url }: { url: string | null }) {
 /** Tahti Radio's own stream: read-only here, since the rotation encoder on
  * the stream host writes it. */
 export function TahtiRadioStationPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [hlsUrl, setHlsUrl] = useState<string | null | undefined>(undefined);
 
   useEffect(() => {
@@ -45,8 +45,8 @@ export function TahtiRadioStationPanel() {
 
   return (
     <StudioPanel
-      title={t('adminStationSections.tahtiRadio')}
-      description={t('adminStationSections.theAlwaysOnStationIts')}
+      title={t('admin:adminStationSections.tahtiRadio')}
+      description={t('admin:adminStationSections.theAlwaysOnStationIts')}
     >
       <div
         className="flex flex-wrap items-center gap-3"
@@ -57,11 +57,11 @@ export function TahtiRadioStationPanel() {
         </div>
         <div className="min-w-0 flex-1 basis-56">
           <div className="font-medium">
-            {t('adminStationSections.tahtiRadio')}
+            {t('admin:adminStationSections.tahtiRadio')}
           </div>
           {hlsUrl === undefined ? (
             <span className="text-foreground-secondary text-xs">
-              {t('adminStationSections.loading')}
+              {t('admin:adminStationSections.loading')}
             </span>
           ) : (
             <StreamUrlText url={hlsUrl} />
@@ -81,7 +81,7 @@ export function CatalogStationsPanel({
   presetNames: ReadonlySet<string>;
   onAdd: (station: RadioStation) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const stations = RADIO_STATIONS.filter(
     (station) => !presetNames.has(station.name),
   );
@@ -90,10 +90,10 @@ export function CatalogStationsPanel({
   }
   return (
     <StudioPanel
-      title={t('adminStationSectionsLabels.builtInCatalogLength', {
+      title={t('admin:adminStationSectionsLabels.builtInCatalogLength', {
         length: stations.length,
       })}
-      description={t('adminStationSections.stationsListenersCanAddFrom')}
+      description={t('admin:adminStationSections.stationsListenersCanAddFrom')}
     >
       <ul className="divide-border divide-y">
         {stations.map((station) => (
@@ -123,7 +123,7 @@ export function CatalogStationsPanel({
               onClick={() => onAdd(station)}
             >
               <PlusIcon size={14} aria-hidden />
-              {t('adminStationSections.addAsPreset')}
+              {t('admin:adminStationSections.addAsPreset')}
             </Button>
           </li>
         ))}

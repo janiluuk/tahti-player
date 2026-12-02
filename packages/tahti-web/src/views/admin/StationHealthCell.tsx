@@ -19,17 +19,17 @@ function checkedTime(checkedAt: number): string {
 }
 
 function HealthBadge({ health }: { health: StationHealth | undefined }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   if (!health) {
-    return <Badge variant="pill">{t('stationHealth.notChecked')}</Badge>;
+    return <Badge variant="pill">{t('admin:stationHealth.notChecked')}</Badge>;
   }
   switch (health.state) {
     case 'checking':
-      return <Badge variant="pill">{t('stationHealth.checking')}</Badge>;
+      return <Badge variant="pill">{t('admin:stationHealth.checking')}</Badge>;
     case 'ok':
       return (
         <Badge variant="pill" color="green">
-          {t('stationHealth.working')}
+          {t('admin:stationHealth.working')}
         </Badge>
       );
     case 'unavailable':
@@ -41,7 +41,7 @@ function HealthBadge({ health }: { health: StationHealth | undefined }) {
     case 'unknown':
       return (
         <Badge variant="pill" color="yellow">
-          {t('stationHealth.couldnTVerify')}
+          {t('admin:stationHealth.couldnTVerify')}
         </Badge>
       );
   }
@@ -57,7 +57,7 @@ export function StationHealthCell({
   streamUrl: string | null;
   name: string;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const health = useStationHealth(streamUrl, { precheck: false });
   const check = useStationHealthStore((s) => s.check);
   const checking = health?.state === 'checking';
@@ -69,7 +69,7 @@ export function StationHealthCell({
       {streamUrl ? (
         <HealthBadge health={health} />
       ) : (
-        <Badge variant="pill">{t('stationHealth.noStreamUrl')}</Badge>
+        <Badge variant="pill">{t('admin:stationHealth.noStreamUrl')}</Badge>
       )}
       {health && health.state !== 'checking' ? (
         <span className="text-foreground-secondary text-xs">
@@ -82,7 +82,7 @@ export function StationHealthCell({
         className="gap-1.5"
         size="xs"
         variant="text"
-        aria-label={t('stationHealthCellLabels.testNameStream', { name })}
+        aria-label={t('admin:stationHealthCellLabels.testNameStream', { name })}
         disabled={!streamUrl || checking}
         onClick={() => {
           if (streamUrl) {
@@ -92,8 +92,8 @@ export function StationHealthCell({
       >
         <ActivityIcon size={14} aria-hidden />
         {checking
-          ? t('stationHealthCellStates.testing')
-          : t('stationHealthCellStates.test')}
+          ? t('admin:stationHealthCellStates.testing')
+          : t('admin:stationHealthCellStates.test')}
       </Button>
     </div>
   );

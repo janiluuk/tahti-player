@@ -33,7 +33,7 @@ import { ModerationTabs } from '../ModerationTabs';
 
 function statusBadge(
   status: AdminSupportStatus,
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'admin']>,
 ): {
   label: string;
   color: 'orange' | 'cyan' | 'green';
@@ -49,13 +49,15 @@ function statusBadge(
 
 type SupportFilter = AdminSupportStatus | 'all' | 'awaiting';
 
-function filters(t: TFunction<'web'>): { id: SupportFilter; label: string }[] {
+function filters(
+  t: TFunction<['web', 'admin']>,
+): { id: SupportFilter; label: string }[] {
   return [
-    { id: 'all', label: t('supportTab.filterAll') },
-    { id: 'awaiting', label: t('supportTabMore.needsReply') },
-    { id: 'OPEN', label: t('supportTabMore.open') },
-    { id: 'IN_PROGRESS', label: t('supportTabMore.inProgress') },
-    { id: 'RESOLVED', label: t('supportTabMore.resolved') },
+    { id: 'all', label: t('admin:supportTab.filterAll') },
+    { id: 'awaiting', label: t('admin:supportTabMore.needsReply') },
+    { id: 'OPEN', label: t('admin:supportTabMore.open') },
+    { id: 'IN_PROGRESS', label: t('admin:supportTabMore.inProgress') },
+    { id: 'RESOLVED', label: t('admin:supportTabMore.resolved') },
   ];
 }
 
@@ -80,7 +82,7 @@ function requesterLabel(t: {
  * (tahti-org 02beac67); a board reply is `kind: 'MESSAGE'`, an automatic
  * transition record is `kind: 'STATUS_CHANGE'`. */
 export function SupportTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [filter, setFilter] = useState<SupportFilter>('OPEN');
   const [query, setQuery] = useState('');
   const [tickets, setTickets] = useState<AdminSupportTicket[]>([]);
@@ -209,7 +211,7 @@ export function SupportTab() {
             ...item,
             icon: FILTER_TAB_ICONS[item.id],
           }))}
-          ariaLabel={t('supportTab.statusAria')}
+          ariaLabel={t('admin:supportTab.statusAria')}
           onChange={(id) => setFilter(id as SupportFilter)}
           className="min-w-0 flex-1"
         />
@@ -219,9 +221,9 @@ export function SupportTab() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={t('supportTab.searchSubjectMessageRequester')}
+            placeholder={t('admin:supportTab.searchSubjectMessageRequester')}
             size="sm"
-            aria-label={t('supportTab.searchSupportTickets')}
+            aria-label={t('admin:supportTab.searchSupportTickets')}
             endAddon={<SearchIcon size={16} aria-hidden />}
           />
         </div>
@@ -230,16 +232,16 @@ export function SupportTab() {
       <div className="grid gap-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
         <StudioPanel className="max-h-[32rem] overflow-y-auto p-0 sm:p-0">
           {loading ? (
-            <PageLoading label={t('loading.loadingSupportTickets')} />
+            <PageLoading label={t('admin:loading.loadingSupportTickets')} />
           ) : loadError && tickets.length === 0 ? (
             <PageError
-              title={t('loadErrors.couldNotLoadSupportTickets')}
+              title={t('admin:loadErrors.couldNotLoadSupportTickets')}
               description={loadError}
               onRetry={() => setAttempt((n) => n + 1)}
             />
           ) : tickets.length === 0 ? (
             <PageEmpty
-              title={t('empties.noTicketsInThisView')}
+              title={t('admin:empties.noTicketsInThisView')}
               action={
                 query.trim() ? (
                   <Button
@@ -247,7 +249,7 @@ export function SupportTab() {
                     variant="secondary"
                     onClick={() => setQuery('')}
                   >
-                    {t('supportTab.clearSearch')}
+                    {t('admin:supportTab.clearSearch')}
                   </Button>
                 ) : undefined
               }
@@ -278,7 +280,7 @@ export function SupportTab() {
                         <span className="flex shrink-0 items-center gap-1.5">
                           {ticket.awaitingReply ? (
                             <Badge variant="pill" color="red">
-                              {t('supportTab.needsReply')}
+                              {t('admin:supportTab.needsReply')}
                             </Badge>
                           ) : null}
                           <Badge variant="pill" color={badge.color}>
@@ -301,10 +303,10 @@ export function SupportTab() {
         <StudioPanel className="flex min-h-[24rem] min-w-0 flex-col p-0 sm:p-0">
           {!selectedId ? (
             <p className="text-foreground-secondary p-4 text-sm">
-              {t('supportTab.selectATicket')}
+              {t('admin:supportTab.selectATicket')}
             </p>
           ) : detailLoading || !detail ? (
-            <PageLoading label={t('loading.loadingTicket')} />
+            <PageLoading label={t('admin:loading.loadingTicket')} />
           ) : (
             <>
               <div className="border-border flex flex-wrap items-start justify-between gap-3 border-b px-4 py-3">
@@ -333,7 +335,7 @@ export function SupportTab() {
                       onClick={() => setStatus('IN_PROGRESS')}
                     >
                       <CircleDotIcon size={14} aria-hidden />
-                      {t('supportTab.startProgress')}
+                      {t('admin:supportTab.startProgress')}
                     </Button>
                   )}
                   {detail.status !== 'RESOLVED' ? (
@@ -344,7 +346,7 @@ export function SupportTab() {
                       onClick={() => setStatus('RESOLVED')}
                     >
                       <CheckIcon size={14} aria-hidden />
-                      {t('supportTab.resolve')}
+                      {t('admin:supportTab.resolve')}
                     </Button>
                   ) : (
                     <Button
@@ -355,7 +357,7 @@ export function SupportTab() {
                       onClick={() => setStatus('OPEN')}
                     >
                       <Clock3Icon size={14} aria-hidden />
-                      {t('supportTab.reopen')}
+                      {t('admin:supportTab.reopen')}
                     </Button>
                   )}
                 </div>
@@ -364,7 +366,7 @@ export function SupportTab() {
               <div className="flex-1 space-y-3 overflow-y-auto p-4 text-sm">
                 <div className="bg-background-secondary rounded-lg px-3 py-2">
                   <div className="text-foreground-secondary text-[10px] tracking-wide uppercase">
-                    {t('supportTab.originalRequest')}
+                    {t('admin:supportTab.originalRequest')}
                   </div>
                   {detail.message}
                 </div>
@@ -405,10 +407,10 @@ export function SupportTab() {
                     enterKeyHint="send"
                     value={reply}
                     onChange={(e) => setReply(e.target.value)}
-                    placeholder={t('supportTab.writeAReply')}
+                    placeholder={t('admin:supportTab.writeAReply')}
                     size="sm"
                     className="flex-1"
-                    aria-label={t('supportTab.replyToTicket')}
+                    aria-label={t('admin:supportTab.replyToTicket')}
                   />
                   <Button
                     className="gap-1.5"
@@ -417,7 +419,7 @@ export function SupportTab() {
                     type="submit"
                   >
                     <SendIcon size={14} aria-hidden />
-                    {t('supportTab.reply')}
+                    {t('admin:supportTab.reply')}
                   </Button>
                 </form>
               </div>

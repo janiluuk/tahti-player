@@ -28,14 +28,14 @@ describe('batch 49 i18n leftovers', () => {
         t('studioCollectionEdit.removeBackdropDescription').length,
       ).toBeGreaterThan(0);
       expect(t('masteringPanel.removeDescription').length).toBeGreaterThan(0);
-      expect(t('adminNews.deleteDescription').length).toBeGreaterThan(0);
+      expect(t('admin:adminNews.deleteDescription').length).toBeGreaterThan(0);
       expect(
-        t('adminStorage.deleteBulkTitle', { count: 2 }).length,
+        t('admin:adminStorage.deleteBulkTitle', { count: 2 }).length,
       ).toBeGreaterThan(0);
-      expect(t('adminAddons.disableConfirm').length).toBeGreaterThan(0);
-      expect(t('governanceConfirm.publishReportTitle', { year: 2026 })).toMatch(
-        /2026/,
-      );
+      expect(t('admin:adminAddons.disableConfirm').length).toBeGreaterThan(0);
+      expect(
+        t('admin:governanceConfirm.publishReportTitle', { year: 2026 }),
+      ).toMatch(/2026/);
       expect(t('actions.remove').length).toBeGreaterThan(0);
     }
     await i18n.changeLanguage('en_US');

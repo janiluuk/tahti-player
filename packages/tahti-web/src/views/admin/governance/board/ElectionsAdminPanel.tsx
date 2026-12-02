@@ -20,7 +20,7 @@ import {
 } from '../../../../components/PageStates';
 import { StudioPanel } from '../../../../components/StudioPanel';
 import { numericDay } from '../../../../lib/relativeDate';
-import { webT } from '../../../../lib/webT';
+import { adminT } from '../../../../lib/webT';
 import { boardRoleOptions } from './AddBoardTermForm';
 import { ElectionActions } from './ElectionActions';
 import { ElectionCandidates } from './ElectionCandidates';
@@ -29,7 +29,7 @@ export function electionStage(election: AdminElection): {
   label: string;
   color: 'green' | 'secondary' | 'yellow' | 'red';
 } {
-  const t = webT();
+  const t = adminT();
   if (election.cancelledAt) {
     return { label: t('governanceLabels.stateCancelled'), color: 'red' };
   }
@@ -40,9 +40,12 @@ export function electionStage(election: AdminElection): {
     election.nominationsCloseAt &&
     new Date(election.nominationsCloseAt) <= new Date()
   ) {
-    return { label: t('adminCoopText.nominationsClosed'), color: 'yellow' };
+    return {
+      label: t('admin:adminCoopText.nominationsClosed'),
+      color: 'yellow',
+    };
   }
-  return { label: t('adminCoopText.nominationsOpen'), color: 'green' };
+  return { label: t('admin:adminCoopText.nominationsOpen'), color: 'green' };
 }
 
 function NewElectionForm({
@@ -52,7 +55,7 @@ function NewElectionForm({
   onClose: () => void;
   onCreated: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [title, setTitle] = useState('');
   const [role, setRole] = useState<GovernanceBoardRole>('MEMBER');
   const [seats, setSeats] = useState('1');
@@ -95,13 +98,13 @@ function NewElectionForm({
       }}
     >
       <Input
-        label={t('electionsAdminPanel.title')}
+        label={t('admin:electionsAdminPanel.title')}
         value={title}
         maxLength={200}
         onChange={(e) => setTitle(e.target.value)}
       />
       <Select
-        label={t('electionsAdminPanel.role')}
+        label={t('admin:electionsAdminPanel.role')}
         value={role}
         onValueChange={(value) => {
           setRole(value as GovernanceBoardRole);
@@ -113,14 +116,14 @@ function NewElectionForm({
       />
       <div className="flex flex-wrap gap-2">
         <Input
-          label={t('electionsAdminPanel.seats')}
+          label={t('admin:electionsAdminPanel.seats')}
           inputMode="numeric"
           value={seats}
           disabled={role === 'CHAIR'}
           onChange={(e) => setSeats(e.target.value)}
         />
         <Input
-          label={t('electionsAdminPanel.nominationsCloseOptional')}
+          label={t('admin:electionsAdminPanel.nominationsCloseOptional')}
           type="date"
           value={closeAt}
           onChange={(e) => setCloseAt(e.target.value)}
@@ -129,7 +132,7 @@ function NewElectionForm({
       {error ? <InlineError>{error}</InlineError> : null}
       <div className="flex gap-2">
         <Button type="submit" size="sm" disabled={busy}>
-          {t('electionsAdminPanel.callElection')}
+          {t('admin:electionsAdminPanel.callElection')}
         </Button>
         <Button
           type="button"
@@ -138,7 +141,7 @@ function NewElectionForm({
           disabled={busy}
           onClick={() => onClose()}
         >
-          {t('electionsAdminPanel.cancel')}
+          {t('admin:electionsAdminPanel.cancel')}
         </Button>
       </div>
     </form>
@@ -147,7 +150,7 @@ function NewElectionForm({
 
 /** Board elections: call one, follow it to the result. */
 export function ElectionsAdminPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [elections, setElections] = useState<AdminElection[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [composing, setComposing] = useState(false);
@@ -166,7 +169,7 @@ export function ElectionsAdminPanel() {
   }, [load]);
 
   return (
-    <StudioPanel title={t('electionsAdminPanel.elections')}>
+    <StudioPanel title={t('admin:electionsAdminPanel.elections')}>
       {composing ? (
         <NewElectionForm
           onClose={() => setComposing(false)}
@@ -175,14 +178,14 @@ export function ElectionsAdminPanel() {
       ) : elections === null || showEmpty ? null : (
         <Button size="sm" className="w-fit" onClick={() => setComposing(true)}>
           <PlusIcon size={16} aria-hidden />
-          {t('adminGovernance.callElection')}
+          {t('admin:adminGovernance.callElection')}
         </Button>
       )}
       {elections === null ? (
-        <PageLoading label={t('loading.loadingElections')} />
+        <PageLoading label={t('admin:loading.loadingElections')} />
       ) : loadError && elections.length === 0 ? (
         <PageError
-          title={t('loadErrors.couldNotLoadElections')}
+          title={t('admin:loadErrors.couldNotLoadElections')}
           description={loadError}
           onRetry={() => {
             setElections(null);
@@ -191,7 +194,7 @@ export function ElectionsAdminPanel() {
         />
       ) : elections.length === 0 ? (
         <PageEmpty
-          title={t('empties.noElectionsCalledYet')}
+          title={t('admin:empties.noElectionsCalledYet')}
           action={
             composing ? undefined : (
               <Button
@@ -200,7 +203,7 @@ export function ElectionsAdminPanel() {
                 onClick={() => setComposing(true)}
               >
                 <PlusIcon size={16} aria-hidden />
-                {t('adminGovernance.callElection')}
+                {t('admin:adminGovernance.callElection')}
               </Button>
             )
           }

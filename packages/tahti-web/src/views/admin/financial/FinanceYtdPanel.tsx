@@ -11,7 +11,7 @@ function euros(cents: number): string {
 }
 
 export function FinanceYtdPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const { data, error, loading, retry } = useSnapshotFetch(
     'admin-finance-ytd',
     async () => {
@@ -26,17 +26,17 @@ export function FinanceYtdPanel() {
 
   if (loading) {
     return (
-      <StudioPanel title={t('adminDashboard.financeYtd')}>
-        <PageLoading label={t('loading.loadingDashboard')} />
+      <StudioPanel title={t('admin:adminDashboard.financeYtd')}>
+        <PageLoading label={t('admin:loading.loadingDashboard')} />
       </StudioPanel>
     );
   }
 
   if (!data) {
     return (
-      <StudioPanel title={t('adminDashboard.financeYtd')}>
+      <StudioPanel title={t('admin:adminDashboard.financeYtd')}>
         <PageError
-          title={t('loadErrors.couldnTLoadTheDashboard')}
+          title={t('admin:loadErrors.couldnTLoadTheDashboard')}
           description={error ?? undefined}
           onRetry={retry}
         />
@@ -45,10 +45,10 @@ export function FinanceYtdPanel() {
   }
 
   return (
-    <StudioPanel title={t('adminDashboard.financeYtd')}>
+    <StudioPanel title={t('admin:adminDashboard.financeYtd')}>
       <StatNumber className="block text-3xl">{euros(data.surplus)}</StatNumber>
       <p className="text-foreground-secondary mt-1 text-sm">
-        {t('adminDashboard.financeBreakdown', {
+        {t('admin:adminDashboard.financeBreakdown', {
           revenue: euros(data.revenue),
           costs: euros(data.costs),
         })}

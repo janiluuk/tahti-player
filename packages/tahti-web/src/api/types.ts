@@ -698,6 +698,9 @@ export type GovernanceDocument = {
   meetingId: string | null;
   downloadUrl: string | null;
   externalUrl: string | null;
+  /** The version this one replaces, and the one that replaces it. */
+  supersedesId?: string | null;
+  supersededById?: string | null;
   archivedAt?: string | null;
   legalHoldAt?: string | null;
   legalHoldReason?: string | null;

@@ -4,12 +4,33 @@ import { useTranslation } from '@tahti-player/i18n';
 import { ImageCropDialog } from '@tahti-player/ui';
 
 import {
+  fetchImageOriginal,
+  type ImageOriginal,
+} from '../../api/image-originals';
+import {
   IMAGE_SLOTS,
   imageFileFromBlob,
   imageFileFromUrl,
   type ImageSlot,
   type ImageSlotPreset,
 } from '../../lib/imageSlots';
+import {
+  keepPickedOriginal,
+  keepStoredOriginal,
+  type RecropFile,
+} from './useImageRecrop';
+
+async function loadSource(
+  url: string,
+): Promise<{ file: File; original: ImageOriginal | null } | null> {
+  const original = await fetchImageOriginal(url);
+  const full = original ? await imageFileFromUrl(original.originalUrl) : null;
+  if (original && full) {
+    return { file: full, original };
+  }
+  const stored = await imageFileFromUrl(url);
+  return stored ? { file: stored, original: null } : null;
+}
 
 type Props = {
   isOpen: boolean;
@@ -20,7 +41,8 @@ type Props = {
   url: string;
   slot: ImageSlot;
   busy?: boolean;
-  onSave: (file: File) => void;
+  /** `keep` links the stored upload to the full image it was cut from. */
+  onSave: (file: File, keep: RecropFile['keep']) => void;
   onRemove: () => void;
   onReplace: () => void;
   onClose: () => void;
@@ -29,7 +51,8 @@ type Props = {
 };
 
 /** Opens a slot's current image in the crop editor first, with a trash icon
- * to remove it and an upload icon to pick a new one. */
+ * to remove it and an upload icon to pick a new one. When the full original
+ * behind the image was kept, the editor opens on it at the saved crop. */
 export function ImageEditDialog({
   isOpen,
   suspended = false,
@@ -43,7 +66,10 @@ export function ImageEditDialog({
   onUnavailable,
 }: Props) {
   const { t } = useTranslation('web');
-  const [file, setFile] = useState<File | null>(null);
+  const [source, setSource] = useState<{
+    file: File;
+    original: ImageOriginal | null;
+  } | null>(null);
   const unavailable = useRef(onUnavailable);
 
   useEffect(() => {
@@ -52,16 +78,16 @@ export function ImageEditDialog({
 
   useEffect(() => {
     if (!isOpen) {
-      setFile(null);
+      setSource(null);
       return;
     }
     let live = true;
-    void imageFileFromUrl(url).then((next) => {
+    void loadSource(url).then((next) => {
       if (!live) {
         return;
       }
       if (next) {
-        setFile(next);
+        setSource(next);
       } else {
         unavailable.current();
       }
@@ -72,6 +98,8 @@ export function ImageEditDialog({
   }, [isOpen, url]);
 
   const preset: ImageSlotPreset = IMAGE_SLOTS[slot];
+  const file = source?.file ?? null;
+  const original = source?.original ?? null;
 
   return (
     <span className="contents" onClick={(event) => event.stopPropagation()}>
@@ -82,6 +110,7 @@ export function ImageEditDialog({
         maxOutputSize={preset.maxEdge}
         shape={preset.shape ?? 'rect'}
         initialCoverage={1}
+        initialCrop={original?.crop}
         busy={busy}
         labels={{
           title: t('imageCropStringsBatch42.title'),
@@ -97,7 +126,15 @@ export function ImageEditDialog({
         onLoadError={onUnavailable}
         onRemove={onRemove}
         onReplace={onReplace}
-        onCrop={(blob) => file && onSave(imageFileFromBlob(file, blob))}
+        onCrop={(blob, crop) =>
+          file &&
+          onSave(
+            imageFileFromBlob(file, blob),
+            original
+              ? keepStoredOriginal(original, crop)
+              : keepPickedOriginal(file, crop),
+          )
+        }
       />
     </span>
   );

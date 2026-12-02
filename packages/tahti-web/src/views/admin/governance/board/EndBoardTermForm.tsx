@@ -16,7 +16,7 @@ export function EndBoardTermForm({
   term: AdminBoardTerm;
   onEnded: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [open, setOpen] = useState(false);
   const [termEnd, setTermEnd] = useState(new Date().toISOString().slice(0, 10));
   const [reason, setReason] = useState('');
@@ -29,12 +29,12 @@ export function EndBoardTermForm({
         size="sm"
         variant="secondary"
         className="w-fit"
-        aria-label={t('endBoardTermFormLabels.endTermEarlyDisplayname', {
+        aria-label={t('admin:endBoardTermFormLabels.endTermEarlyDisplayname', {
           displayName: term.displayName,
         })}
         onClick={() => setOpen(true)}
       >
-        {t('endBoardTerm.endTermEarly')}
+        {t('admin:endBoardTerm.endTermEarly')}
       </Button>
     );
   }
@@ -62,19 +62,19 @@ export function EndBoardTermForm({
       }}
     >
       <Input
-        label={t('endBoardTerm.termEndsOn')}
+        label={t('admin:endBoardTerm.termEndsOn')}
         type="date"
         value={termEnd}
         onChange={(e) => setTermEnd(e.target.value)}
       />
       <Input
-        label={t('endBoardTerm.whyOptional')}
+        label={t('admin:endBoardTerm.whyOptional')}
         value={reason}
         maxLength={500}
         onChange={(e) => setReason(e.target.value)}
       />
       <Button type="submit" size="sm" intent="danger" disabled={busy}>
-        {t('endBoardTerm.endTerm')}
+        {t('admin:endBoardTerm.endTerm')}
       </Button>
       <Button
         type="button"
@@ -83,7 +83,7 @@ export function EndBoardTermForm({
         disabled={busy}
         onClick={() => setOpen(false)}
       >
-        {t('endBoardTerm.cancel')}
+        {t('admin:endBoardTerm.cancel')}
       </Button>
       {error ? (
         <InlineError textSize="xs" className="w-full">

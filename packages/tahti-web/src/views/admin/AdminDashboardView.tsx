@@ -64,33 +64,36 @@ function useScrollToHash(hash: string) {
 }
 
 function HealthTab({ data }: { data: AdminDashboard }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const serviceChip = (ok: boolean): HealthChip =>
     ok
-      ? { label: t('adminDashboard.ok'), color: 'green' }
-      : { label: t('adminDashboard.down'), color: 'orange' };
+      ? { label: t('admin:adminDashboard.ok'), color: 'green' }
+      : { label: t('admin:adminDashboard.down'), color: 'orange' };
   const failedPayouts = data.health.failedFanSubPayouts;
   // Payouts are a job outcome, not a service, so the chip counts failures
   // instead of reading as a service being down.
   const healthRows: readonly (readonly [string, HealthChip])[] = [
     [
-      t('adminDashboard.healthIcecast'),
+      t('admin:adminDashboard.healthIcecast'),
       serviceChip(data.health.icecast === 'up'),
     ],
-    [t('adminDashboard.healthMinio'), serviceChip(data.health.minio === 'up')],
     [
-      t('adminDashboard.healthPostgresBackup'),
+      t('admin:adminDashboard.healthMinio'),
+      serviceChip(data.health.minio === 'up'),
+    ],
+    [
+      t('admin:adminDashboard.healthPostgresBackup'),
       serviceChip(
         data.health.postgresBackupAgeHours != null &&
           data.health.postgresBackupAgeHours <= 26,
       ),
     ],
     [
-      t('uxFollowupsAdmin.failedFanSubPayouts'),
+      t('admin:uxFollowupsAdmin.failedFanSubPayouts'),
       failedPayouts === 0
-        ? { label: t('uxFollowupsAdmin.noneFailed'), color: 'green' }
+        ? { label: t('admin:uxFollowupsAdmin.noneFailed'), color: 'green' }
         : {
-            label: t('uxFollowupsAdmin.failedCount', {
+            label: t('admin:uxFollowupsAdmin.failedCount', {
               count: failedPayouts,
             }),
             color: 'orange',
@@ -100,17 +103,17 @@ function HealthTab({ data }: { data: AdminDashboard }) {
 
   const kpiRows = [
     [
-      t('adminDashboard.kpiActiveMembers'),
+      t('admin:adminDashboard.kpiActiveMembers'),
       data.kpis.activeMembers,
       null as string | null,
     ],
-    [t('adminDashboard.kpiLiveNow'), data.kpis.liveNow, null],
-    [t('adminDashboard.kpiBetaQueue'), data.kpis.betaQueue, null],
+    [t('admin:adminDashboard.kpiLiveNow'), data.kpis.liveNow, null],
+    [t('admin:adminDashboard.kpiBetaQueue'), data.kpis.betaQueue, null],
     [
-      t('adminDashboard.kpiOpenTickets'),
+      t('admin:adminDashboard.kpiOpenTickets'),
       data.kpis.openTickets,
       data.kpis.ticketsAwaitingReply
-        ? t('adminDashboard.ticketsNeedReply', {
+        ? t('admin:adminDashboard.ticketsNeedReply', {
             count:
               data.kpis.ticketsAwaitingReply.toLocaleString(dateLocaleTag()),
           })
@@ -121,7 +124,7 @@ function HealthTab({ data }: { data: AdminDashboard }) {
   return (
     <div className="flex flex-col gap-4">
       <StudioPanel
-        title={t('adminDashboard.systemHealth')}
+        title={t('admin:adminDashboard.systemHealth')}
         icon={HeartPulseIcon}
         compact
       >
@@ -140,13 +143,13 @@ function HealthTab({ data }: { data: AdminDashboard }) {
         </div>
         <div className="mt-2 flex flex-wrap gap-1">
           <ButtonLink to="/admin/logs" size="sm" variant="text">
-            {t('adminDashboard.viewLogs')}
+            {t('admin:adminDashboard.viewLogs')}
           </ButtonLink>
           <ButtonLink to="/admin/community" size="sm" variant="text">
-            {t('adminCommunityView.community')}
+            {t('admin:adminCommunityView.community')}
           </ButtonLink>
           <ButtonLink to="/admin/financial" size="sm" variant="text">
-            {t('adminDashboard.financeYtd')}
+            {t('admin:adminDashboard.financeYtd')}
           </ButtonLink>
         </div>
       </StudioPanel>
@@ -207,18 +210,18 @@ function ActivityTab({
   selectedAction: AdminDashboard['actionRows'][number] | null;
   onSelectAction: (row: AdminDashboard['actionRows'][number] | null) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   return (
     <div className="flex flex-col gap-4">
       <StudioPanel
         id="needs-action"
-        title={t('adminDashboard.needsAction')}
+        title={t('admin:adminDashboard.needsAction')}
         icon={ListChecksIcon}
         compact
         className="scroll-mt-20"
       >
         {data.actionRows.length === 0 ? (
-          <PageEmpty title={t('empties.nothingNeedsAction')} />
+          <PageEmpty title={t('admin:empties.nothingNeedsAction')} />
         ) : (
           <ul className="divide-border divide-y">
             {data.actionRows.map((row) => (
@@ -247,7 +250,7 @@ function ActivityTab({
                     variant="text"
                     onClick={() => onSelectAction(row)}
                   >
-                    {t('adminDashboard.viewDetails')}
+                    {t('admin:adminDashboard.viewDetails')}
                   </Button>
                 </div>
               </li>
@@ -266,12 +269,12 @@ function ActivityTab({
             <Dialog.Title>{selectedAction.title}</Dialog.Title>
             <Dialog.Description>{selectedAction.meta}</Dialog.Description>
             <Alert tone="neutral" className="mt-4">
-              {t('adminDashboard.actionWaitingDetail', {
+              {t('admin:adminDashboard.actionWaitingDetail', {
                 action: selectedAction.actionLabel,
               })}
             </Alert>
             <Dialog.Actions>
-              <Dialog.Close>{t('adminDashboard.close')}</Dialog.Close>
+              <Dialog.Close>{t('admin:adminDashboard.close')}</Dialog.Close>
               <ButtonLink to={selectedAction.href}>
                 {selectedAction.actionLabel}
               </ButtonLink>
@@ -281,7 +284,7 @@ function ActivityTab({
       </Dialog.Root>
 
       <StudioPanel
-        title={t('adminDashboard.recentAuditEvents')}
+        title={t('admin:adminDashboard.recentAuditEvents')}
         icon={HistoryIcon}
         compact
       >
@@ -314,7 +317,7 @@ function jobsProblemCount(data: AdminDashboard): number {
 }
 
 export function AdminDashboardView({ tab }: { tab?: AdminDashboardTab }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const navigate = useNavigate();
   const hash = useLocation({ select: (location) => location.hash });
   useScrollToHash(hash);
@@ -340,19 +343,19 @@ export function AdminDashboardView({ tab }: { tab?: AdminDashboardTab }) {
         <AdminPageLayout current="/admin">
           <div className="flex flex-col gap-6">
             <ViewShell
-              title={t('adminNav.sectionOverview')}
-              subtitle={t('adminDashboard.subtitle')}
+              title={t('admin:adminNav.sectionOverview')}
+              subtitle={t('admin:adminDashboard.subtitle')}
               actions={
                 refreshing ? (
                   <span data-testid="admin-dashboard-refreshing">
                     <InlineLoader
                       textSize="xs"
-                      label={t('adminDashboard.updating')}
+                      label={t('admin:adminDashboard.updating')}
                     />
                   </span>
                 ) : error && data ? (
                   <span className="text-accent-red-strong text-xs">
-                    {t('adminDashboard.showingSaved')}
+                    {t('admin:adminDashboard.showingSaved')}
                   </span>
                 ) : null
               }
@@ -360,12 +363,12 @@ export function AdminDashboardView({ tab }: { tab?: AdminDashboardTab }) {
             >
               {loading ? (
                 <StudioPanel>
-                  <PageLoading label={t('loading.loadingDashboard')} />
+                  <PageLoading label={t('admin:loading.loadingDashboard')} />
                 </StudioPanel>
               ) : !data ? (
                 <StudioPanel>
                   <PageError
-                    title={t('loadErrors.couldnTLoadTheDashboard')}
+                    title={t('admin:loadErrors.couldnTLoadTheDashboard')}
                     description={error ?? undefined}
                     onRetry={retry}
                   />
@@ -390,13 +393,13 @@ export function AdminDashboardView({ tab }: { tab?: AdminDashboardTab }) {
                       items={[
                         {
                           id: 'health',
-                          label: t('adminDashboard.tabHealth'),
+                          label: t('admin:adminDashboard.tabHealth'),
                           icon: <HeartPulseIcon size={14} />,
                           content: <HealthTab data={data} />,
                         },
                         {
                           id: 'jobs',
-                          label: t('adminDashboard.tabJobs'),
+                          label: t('admin:adminDashboard.tabJobs'),
                           icon: <ServerCogIcon size={14} />,
                           count: jobsProblemCount(data) || undefined,
                           content: (
@@ -405,13 +408,13 @@ export function AdminDashboardView({ tab }: { tab?: AdminDashboardTab }) {
                         },
                         {
                           id: 'monitoring',
-                          label: t('adminDashboard.tabMonitoring'),
+                          label: t('admin:adminDashboard.tabMonitoring'),
                           icon: <GaugeIcon size={14} />,
                           content: <MonitoringEmbedPanel />,
                         },
                         {
                           id: 'activity',
-                          label: t('adminDashboard.tabActivity'),
+                          label: t('admin:adminDashboard.tabActivity'),
                           icon: <ActivityIcon size={14} />,
                           count: data.actionRows.length || undefined,
                           content: (

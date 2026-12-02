@@ -24,7 +24,7 @@ describe('batch 45 i18n leftovers', () => {
       expect(t('toasts.boughtNamed', { name: 'Fan' })).toMatch(/Fan/);
       expect(t('toasts.soundcloudExpired').length).toBeGreaterThan(0);
       expect(t('toasts.spotifyLinked').length).toBeGreaterThan(0);
-      expect(t('toasts.topicOpened').length).toBeGreaterThan(0);
+      expect(t('admin:toasts.topicOpened').length).toBeGreaterThan(0);
       expect(t('toasts.profileSetUp').length).toBeGreaterThan(0);
       expect(t('toasts.allTracksAlreadyQueued').length).toBeGreaterThan(0);
     }

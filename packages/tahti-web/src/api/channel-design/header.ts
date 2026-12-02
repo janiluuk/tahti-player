@@ -1,5 +1,6 @@
 import { isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
+import { putToStorage } from '../storage-upload';
 
 export const HEADER_STYLES = ['GRADIENT', 'SOLID', 'VIDEO_LOOP'] as const;
 export type HeaderStyle = (typeof HEADER_STYLES)[number];
@@ -109,14 +110,7 @@ export async function uploadChannelHeaderVideo(
         fileSizeBytes: file.size,
       }),
     });
-    const upload = await fetch(prepared.uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': file.type },
-    });
-    if (!upload.ok) {
-      throw new Error(`Video upload failed (${upload.status})`);
-    }
+    await putToStorage(prepared.uploadUrl, file, file.type);
     const { data } = await requestJson<{ videoBackgroundUrl: string }>(
       '/api/me/channel/video-background/complete',
       {

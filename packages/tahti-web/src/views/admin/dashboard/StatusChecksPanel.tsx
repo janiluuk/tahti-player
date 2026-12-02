@@ -13,7 +13,7 @@ import { dateLocaleTag } from '../../../lib/locale';
 import { useSnapshotFetch } from '../../../lib/useSnapshotFetch';
 
 export function StatusChecksPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const snapshot = useSnapshotFetch<{
     data: AdminStatusData | null;
     platform: PlatformStatus | null;
@@ -52,15 +52,15 @@ export function StatusChecksPanel() {
   return (
     <StudioPanel
       id="status-checks"
-      title={t('adminDashboard.statusChecks')}
+      title={t('admin:adminDashboard.statusChecks')}
       icon={SquareActivityIcon}
       compact
       className="scroll-mt-20"
     >
       {loading ? (
-        <PageLoading label={t('loading.loadingServiceStatus')} />
+        <PageLoading label={t('admin:loading.loadingServiceStatus')} />
       ) : !data ? (
-        <PageError description={t('loadErrors.couldNotLoadStatus')} />
+        <PageError description={t('admin:loadErrors.couldNotLoadStatus')} />
       ) : (
         <>
           <div className="mb-4 flex flex-wrap items-center gap-3 text-sm">
@@ -73,26 +73,26 @@ export function StatusChecksPanel() {
               }
             >
               {overallStatus === 'operational' || overallStatus === 'ok'
-                ? t('adminDashboard.ok')
+                ? t('admin:adminDashboard.ok')
                 : overallStatus === 'degraded'
-                  ? t('uxFollowupsAdmin.degraded')
+                  ? t('admin:uxFollowupsAdmin.degraded')
                   : overallStatus === 'down'
-                    ? t('adminDashboard.down')
-                    : t('uxFollowupsAdmin.unknown')}
+                    ? t('admin:adminDashboard.down')
+                    : t('admin:uxFollowupsAdmin.unknown')}
             </Badge>
             <span className="text-foreground-secondary text-xs">
               {platform?.version
-                ? t('adminDashboard.versionLine', {
+                ? t('admin:adminDashboard.versionLine', {
                     version: platform.version,
                   })
                 : ''}
-              {t('adminDashboard.uptimeHours', {
+              {t('admin:adminDashboard.uptimeHours', {
                 hours: Math.floor(
                   (platform?.uptimeSec ?? data.uptimeSec) / 3600,
                 ),
               })}
               {' · '}
-              {t('adminDashboard.checked')}{' '}
+              {t('admin:adminDashboard.checked')}{' '}
               <Tooltip
                 content={new Date(platform?.ts ?? data.ts).toLocaleString(
                   dateLocaleTag(),
@@ -128,7 +128,9 @@ export function StatusChecksPanel() {
                 <div className="flex shrink-0 items-center gap-2">
                   {check.latencyMs != null ? (
                     <span className="text-foreground-secondary text-xs">
-                      {t('adminDashboard.latencyMs', { ms: check.latencyMs })}
+                      {t('admin:adminDashboard.latencyMs', {
+                        ms: check.latencyMs,
+                      })}
                     </span>
                   ) : null}
                   <Badge
@@ -142,10 +144,10 @@ export function StatusChecksPanel() {
                     }
                   >
                     {check.state === 'up'
-                      ? t('adminDashboard.ok')
+                      ? t('admin:adminDashboard.ok')
                       : check.state === 'skipped'
-                        ? t('uxFollowupsAdmin.skipped')
-                        : t('adminDashboard.down')}
+                        ? t('admin:uxFollowupsAdmin.skipped')
+                        : t('admin:adminDashboard.down')}
                   </Badge>
                 </div>
               </li>

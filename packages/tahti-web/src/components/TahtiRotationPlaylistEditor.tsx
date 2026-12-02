@@ -52,32 +52,32 @@ const RotationRowMenu: FC<{ track: Track; children: ReactNode }> = ({
   track,
   children,
 }) => {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const { ids, move } = useContext(RowMenuContext);
   const index = ids.indexOf(track.source.id);
   const last = ids.length - 1;
   const moves = [
     {
       key: 'top',
-      label: t('tahtiRotationPlaylistEditorText.moveToTop'),
+      label: t('admin:tahtiRotationPlaylistEditorText.moveToTop'),
       icon: <ArrowUpToLineIcon size={16} aria-hidden />,
       to: 0,
     },
     {
       key: 'up',
-      label: t('tahtiRotationPlaylistEditorText.moveUp'),
+      label: t('admin:tahtiRotationPlaylistEditorText.moveUp'),
       icon: <ArrowUpIcon size={16} aria-hidden />,
       to: index - 1,
     },
     {
       key: 'down',
-      label: t('tahtiRotationPlaylistEditorText.moveDown'),
+      label: t('admin:tahtiRotationPlaylistEditorText.moveDown'),
       icon: <ArrowDownIcon size={16} aria-hidden />,
       to: index + 1,
     },
     {
       key: 'bottom',
-      label: t('tahtiRotationPlaylistEditorText.moveToBottom'),
+      label: t('admin:tahtiRotationPlaylistEditorText.moveToBottom'),
       icon: <ArrowDownToLineIcon size={16} aria-hidden />,
       to: last,
     },
@@ -131,7 +131,7 @@ export const TahtiRotationPlaylistEditor: FC<
   busy = false,
   nowPlayingItemId = null,
 }) => {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const currentId = usePlayerStore((state) => state.currentId);
   const playbackStatus = usePlayerStore((state) => state.status);
   const tracks = useMemo(() => items.map(toTrack), [items]);
@@ -164,12 +164,12 @@ export const TahtiRotationPlaylistEditor: FC<
     <div className="flex flex-col gap-3" aria-busy={busy || undefined}>
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <span className="font-semibold">
-          {t('tahtiRotationPlaylistEditorText.trackCount', {
+          {t('admin:tahtiRotationPlaylistEditorText.trackCount', {
             count: items.length,
           })}
         </span>
         <span className="text-foreground-secondary font-mono">
-          {t('tahtiRotationPlaylistEditorText.totalDuration', {
+          {t('admin:tahtiRotationPlaylistEditorText.totalDuration', {
             duration: formatTotalDuration(totalSeconds),
           })}
         </span>
@@ -177,7 +177,7 @@ export const TahtiRotationPlaylistEditor: FC<
       <RowMenuContext.Provider value={rowMenu}>
         <TrackTable
           aria-label={t(
-            'tahtiRotationPlaylistEditorText.tahtiRadioRotationPlaylist',
+            'admin:tahtiRotationPlaylistEditorText.tahtiRadioRotationPlaylist',
           )}
           tracks={tracks}
           labels={trackTableLabels}
@@ -223,10 +223,10 @@ export const TahtiRotationPlaylistEditor: FC<
             },
             getTrackAnnotation: (track) => {
               if (track.source.id === nowPlayingItemId) {
-                return t('tahtiRotationPlaylistEditorText.onAir');
+                return t('admin:tahtiRotationPlaylistEditorText.onAir');
               }
               if (track.source.id === upNextItemId) {
-                return t('tahtiRotationPlaylistEditorText.upNext');
+                return t('admin:tahtiRotationPlaylistEditorText.upNext');
               }
               return null;
             },

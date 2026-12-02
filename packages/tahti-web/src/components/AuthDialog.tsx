@@ -451,7 +451,7 @@ export const AuthDialog: FC = () => {
             })
               .then(() => {
                 if (artistKind === 'LISTENER') {
-                  persistListenerSignup();
+                  persistListenerSignup({ email: trimmedEmail, username });
                 } else {
                   persistPendingArtistKind(artistKind);
                 }

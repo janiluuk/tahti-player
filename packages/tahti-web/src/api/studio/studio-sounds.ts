@@ -12,6 +12,7 @@ import {
   isForceMock,
   mockFallbackMeta,
 } from '../mode';
+import { putToStorage } from '../storage-upload';
 import type {
   EditorSource,
   StudioSound,
@@ -504,7 +505,9 @@ export async function patchMetaStreamPreference(optOut: boolean): Promise<
 export async function uploadSoundBanner(
   soundId: string,
   file: File,
-): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
+): Promise<
+  { ok: true; url: string; key?: string } | { ok: false; error: string }
+> {
   if (isForceMock()) {
     return { ok: true, url: URL.createObjectURL(file) };
   }
@@ -519,14 +522,7 @@ export async function uploadSoundBanner(
         contentType: file.type || 'image/jpeg',
       }),
     });
-    const upload = await fetch(prepared.uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': file.type || 'image/jpeg' },
-    });
-    if (!upload.ok) {
-      throw new Error(`Artwork upload failed (${upload.status})`);
-    }
+    await putToStorage(prepared.uploadUrl, file, file.type || 'image/jpeg');
     const { data: completed } = await requestJson<{ url: string }>(
       `/api/me/sound/${encodeURIComponent(soundId)}/banner/complete`,
       {
@@ -534,7 +530,7 @@ export async function uploadSoundBanner(
         body: JSON.stringify({ uploadKey: prepared.uploadKey }),
       },
     );
-    return { ok: true, url: completed.url };
+    return { ok: true, url: completed.url, key: prepared.uploadKey };
   } catch (err) {
     return {
       ok: false,

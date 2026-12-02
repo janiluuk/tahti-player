@@ -270,6 +270,7 @@ export function WidgetCard({
               <div className="relative size-16 shrink-0 overflow-hidden rounded">
                 <MediaArtwork
                   src={collection.coverUrl ?? undefined}
+                  thumbSrc={collection.coverThumbUrl}
                   alt=""
                   seed={`${collection.ownerUsername}/${collection.slug}`}
                   size="fill"

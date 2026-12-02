@@ -96,8 +96,9 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   Artist is preselected while the front-page CTA says "Join free" (listener
   wording); the pending kind is kept in `sessionStorage`, so opening the
   verification mail on another tab or device loses it (Band silently becomes
-  Solo); the Listener flag is in `localStorage` and is consumed by whichever
-  account signs in next in that browser.
+  Solo); the Listener flag in `localStorage` is tied to the registering
+  email/username since 2026-12-02, so another account signing in first no
+  longer consumes it.
 - [x] **Join form can be submitted twice.** After a successful register the
   dialog only appends the "check your email" message; fields stay filled and
   Create account stays enabled. A second click answers "email is already
@@ -128,8 +129,9 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   2026-12-02: an artist with no tracks who signs in on Listen (or anyone
   signing in from `/verify`, `/join`, `/login`) lands on Studio
   (`useFirstRunLanding`); Studio home leads with `FirstRunCard` (Upload →
-  Profile → Go live) until the first track exists. OAuth sign-ins are not
-  covered (full-page redirect). The toast title was already translated. After
+  Profile → Go live) until the first track exists. Google/Facebook
+  sign-ins are covered too: `OAuthReturnHandler` marks the sign-in when this
+  tab's pending provider (sessionStorage) comes back. The toast title was already translated. After
   verify and login the user lands on Listen (known: "sign-in lands on `/`",
   `beta-launch-findings.md`) behind the guidelines banner. Onboarding is a toast
   that disappears after 8 s; "Not now" suppresses it forever (localStorage). The
@@ -142,8 +144,9 @@ artist gets stuck or misled), **P2** polish / inconsistency.
 - [ ] **Onboarding is five tabs behind one Finish button.** Profile /
   Location & domain / Genres / Appearance / Defaults. Nothing signals that the
   other tabs have content or that Finish saves all of them; Skip returns to
-  `/` while Finish goes to `/studio`. A failed domain rename shows an error
-  toast and the flow then still reports "Profile set up". The page promises
+  `/` while Finish goes to `/studio`. (Fixed 2026-12-02: a failed domain
+  rename or profile save now keeps the page open with the error instead of
+  reporting "Profile set up".) The page promises
   "Your email will be: slug@tahti.live" — verify that mailbox exists, otherwise
   remove the claim. Most field labels and hints are hard-coded English
   (`Bio`, `Show followers`, `Checking…`, `Available`, `Already taken`,
@@ -168,8 +171,10 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   on leave while uploading. Done 2026-12-02 (`useSoundUpload`, XHR PUT): page
   and dialog show percent + Cancel, storage/API failures read as sentences,
   leaving while the file is sent asks first, and the "you can leave" line
-  shows only after the file is stored. Other PUT uploads (stash, versions,
-  avatar, press kit) still say `Upload PUT failed (…)`.
+  shows only after the file is stored. Done 2026-12-02: every other
+  presigned PUT (stash, versions, stems, artwork, cover, avatar, press kit,
+  logo, backdrop, posts, admin) goes through `putToStorage`
+  (`api/storage-upload.ts`) and reads as the same sentences.
 - [x] **Landing after upload does not say what happened.** The user arrives on
   `/studio/sounds/$id?edit=true` with "Still processing — this can take a
   minute…" and an editable Details tab. There is no statement of visibility

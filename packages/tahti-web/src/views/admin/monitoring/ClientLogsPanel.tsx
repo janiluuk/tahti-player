@@ -22,13 +22,13 @@ function exportLogs(text: string) {
 }
 
 export function ClientLogsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const logs = useClientLogs();
   const scopes = useMemo(() => clientLogScopes(logs), [logs]);
 
   return (
     <div className="flex h-[70vh] min-h-96 flex-col gap-4">
-      <Alert tone="neutral">{t('settingsLogs.alert')}</Alert>
+      <Alert tone="neutral">{t('admin:settingsLogs.alert')}</Alert>
       <div className="min-h-0 flex-1">
         <LogViewer.Root
           logs={logs}
@@ -36,14 +36,14 @@ export function ClientLogsPanel() {
           onClear={clearClientLogs}
           onExport={() => exportLogs(serializeClientLogs(logs))}
           onOpenLogFolder={() => {}}
-          labels={{ noLogsMessage: t('settingsLogs.noLogs') }}
+          labels={{ noLogsMessage: t('admin:settingsLogs.noLogs') }}
         >
           <div className="flex flex-wrap items-center gap-2">
             <LogViewer.SearchInput />
             <div className="flex gap-2">
               <Button size="sm" variant="secondary" onClick={clearClientLogs}>
                 <Trash2 className="mr-1 size-4" aria-hidden />
-                {t('settingsLogs.clear')}
+                {t('admin:settingsLogs.clear')}
               </Button>
               <Button
                 size="sm"
@@ -52,7 +52,7 @@ export function ClientLogsPanel() {
                 onClick={() => exportLogs(serializeClientLogs(logs))}
               >
                 <Upload className="mr-1 size-4" aria-hidden />
-                {t('settingsLogs.export')}
+                {t('admin:settingsLogs.export')}
               </Button>
             </div>
           </div>

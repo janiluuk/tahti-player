@@ -15,7 +15,7 @@ import type { ImageSlot } from '../lib/imageSlots';
 import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../lib/imageUploadContentType';
 import { ImageSlotDeleteBadge } from './imageSlot/ImageSlotDeleteBadge';
 import { ImageSlotPreviewDialog } from './imageSlot/ImageSlotPreviewDialog';
-import { useImageCrop } from './imageSlot/useImageCrop';
+import { useImageRecrop, type RecropFile } from './imageSlot/useImageRecrop';
 import { useImageSlotChrome } from './imageSlot/useImageSlotChrome';
 
 type Props = {
@@ -41,21 +41,23 @@ export function ImageUploadField({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const chrome = useImageSlotChrome({ onClear: () => onChange('') });
-  const { cropImage, cropDialog } = useImageCrop();
+  const { original, loading, crop, recrop, cropDialog } = useImageRecrop({
+    imageUrl: value,
+    enabled: chrome.previewOpen,
+    slot,
+  });
 
-  const handleFiles = async (files: readonly File[]) => {
-    const picked = files[0];
-    if (!picked) {
+  const uploadCropped = async (cropped: RecropFile | null) => {
+    if (!cropped) {
       return;
     }
-    const selected = await cropImage(picked, slot);
-    if (!selected) {
-      return;
-    }
-    setFile(selected);
+    setFile(cropped.file);
     setError(null);
     setBusy(true);
-    const result = await uploadUserMediaFile(selected);
+    const result = await uploadUserMediaFile(cropped.file);
+    if (result.ok) {
+      await cropped.keep(result.data.key);
+    }
     setBusy(false);
     if (!result.ok) {
       setError(result.error);
@@ -64,6 +66,18 @@ export function ImageUploadField({
     }
     onChange(result.data.url);
     toast.success(t('toasts.imageUpdated', { label }));
+  };
+
+  const handleFiles = async (files: readonly File[]) => {
+    const picked = files[0];
+    if (picked) {
+      await uploadCropped(await crop(picked));
+    }
+  };
+
+  const startRecrop = async () => {
+    chrome.closePreview();
+    await uploadCropped(await recrop());
   };
 
   return (
@@ -119,6 +133,8 @@ export function ImageUploadField({
         label={label}
         src={value}
         onChangeClick={chrome.closePreview}
+        onRecrop={original ? () => void startRecrop() : undefined}
+        recropDisabled={busy || loading}
         confirmOpen={chrome.confirmOpen}
         clearing={chrome.clearing}
         onRequestDelete={chrome.requestDelete}

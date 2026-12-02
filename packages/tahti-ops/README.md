@@ -92,6 +92,38 @@ pnpm tahti-ops deploy stack --dry-run
 DATABASE_URL=postgresql://… pnpm tahti-ops deploy migrate
 DATABASE_URL=postgresql://… TAG=abc1234 pnpm tahti-ops deploy migrate --image
 pnpm tahti-ops deploy all
+
+# backups and restore (Swarm manager)
+pnpm tahti-ops backup drill                  # timed restore-test + status
+pnpm tahti-ops backup crons                  # install the cron jobs
+pnpm tahti-ops backup snapshot               # pg_dump before a destructive change
+pnpm tahti-ops backup restore [<backup-key>] # incident only: drops live data, asks first
+
+# server release metadata (dated build tags)
+pnpm tahti-ops release tag
+pnpm tahti-ops release changelog <tag> <sha> [<previous-tag>]
+pnpm tahti-ops release meta [github]
+
+# production checks (read-only, Swarm manager) and repo guards
+pnpm tahti-ops check prod|mixcloud|revelator|distribution
+pnpm tahti-ops check tor [--sync]
+pnpm tahti-ops check design [tokens|reference|font-weight|routes]
+
+# load tests, Docker disk, first-time setup
+pnpm tahti-ops load channel <manifest-url> 25 4
+pnpm tahti-ops load editor 90
+pnpm tahti-ops docker cleanup [--ci]
+pnpm tahti-ops dev setup
+
+# smoke and stack screenshots
+pnpm tahti-ops stack smoke --unified [--prod|--e2e|--seed|--all]
+pnpm tahti-ops e2e capture [desktop|mobile|live] [--running]
+
+# recovery (production; see the recovery runbooks)
+pnpm tahti-ops recover radio [--selects]
+pnpm tahti-ops recover transcodes [--list-only]
+pnpm tahti-ops recover bullmq [--yes]
+pnpm tahti-ops recover media [--skip-transcode]
 ```
 
 Progress lines go to stderr (`→` / `✓` / `✗`); script stdout is unchanged.
@@ -113,6 +145,22 @@ Progress lines go to stderr (`→` / `✓` / `✗`); script stdout is unchanged.
 | `../tahti-org/scripts/deploy_prod.sh` | `pnpm tahti-ops deploy stack` |
 | `../tahti-org/scripts/deploy_worker_remote.sh` | `pnpm tahti-ops deploy worker` |
 | `../tahti-org/scripts/deploy_minio_remote.sh` | `pnpm tahti-ops deploy minio` |
+| `backup-drill.sh` / `install-crons.sh` | `pnpm tahti-ops backup drill` / `backup crons` |
+| `restore-postgres.sh [key]` | `pnpm tahti-ops backup restore [key]` |
+| `pre-destructive-db-snapshot.sh` | `pnpm tahti-ops backup snapshot` |
+| `next-release-tag.sh` / `release-changelog.sh` / `release-meta.sh` | `pnpm tahti-ops release tag` / `changelog` / `meta` |
+| `check-prod-readiness.sh`, `check-{mixcloud,revelator,distribution}-prod.sh` | `pnpm tahti-ops check prod\|mixcloud\|revelator\|distribution` |
+| `node scripts/check-tor-exit-list-fresh.mjs` / `sync-tor-exit-list.mjs` | `pnpm tahti-ops check tor [--sync]` |
+| `check-design-tokens.sh`, `check-reference-token-values.sh`, `check-font-weight-cap.sh`, `design-conformance-routes.sh` | `pnpm tahti-ops check design [tokens\|reference\|font-weight\|routes]` |
+| `channel-load-test.sh` / `editor-load-test.sh` | `pnpm tahti-ops load channel` / `load editor` |
+| `docker-disk-cleanup.sh` / `ci-docker-cleanup.sh` | `pnpm tahti-ops docker cleanup [--ci]` |
+| `dev-setup.sh` | `pnpm tahti-ops dev setup` |
+| `unified-smoke.sh` | `pnpm tahti-ops stack smoke --unified` |
+| `e2e-screenshots.sh`, `capture-mobile-screenshots.mjs`, `demo-live-screenshots.mjs` | `pnpm tahti-ops e2e capture desktop\|mobile\|live` |
+| `recover-tahti-radio.sh` | `pnpm tahti-ops recover radio` |
+| `recover-stuck-sound-transcodes.sh` | `pnpm tahti-ops recover transcodes` |
+| `trim-bullmq-backlog.sh` | `pnpm tahti-ops recover bullmq` |
+| `redeploy-media-workers.sh` | `pnpm tahti-ops recover media` |
 | (all three deploys) | `pnpm tahti-ops deploy all` (= `pnpm deploy:prod`) |
 | `scripts/build-and-run-player.sh`, `pnpm player:build:run`, `pnpm build:linux:run` | `pnpm tahti-ops desktop run` (= `pnpm desktop`) |
 | `scripts/run-linux.sh`, `pnpm player:run` | `pnpm tahti-ops desktop launch` |
@@ -125,8 +173,10 @@ Progress lines go to stderr (`→` / `✓` / `✗`); script stdout is unchanged.
 | `scripts/update-aur.sh --version X [--dry-run]` (removed) | `pnpm tahti-ops package aur X [--no-push]` |
 | `scripts/flatpak-generate-sources.sh`, `scripts/flatpak-update-flathub.sh` (removed) | `pnpm tahti-ops package flatpak sources` / `flathub <version>` |
 
-Cron entries may still call `backup.sh` directly on the host; operators use
-`tahti-ops` from this monorepo.
+Cron entries and CI may still call the tahti-org scripts directly. Run by hand
+in a terminal, each wrapped script prints one `hint:` line naming its
+`tahti-ops` command (skipped when stderr is not a terminal, and when
+`tahti-ops` runs it, via `TAHTI_OPS_QUIET=1`).
 
 ## Environment
 

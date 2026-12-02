@@ -7,6 +7,7 @@ import {
 } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import * as governance from '../../../../api/admin/admin-governance';
 import * as documents from '../../../../api/admin/admin-governance-documents';
 import type { GovernanceDocument } from '../../../../api/types';
 import { applyLocale } from '../../../../lib/locale';
@@ -97,6 +98,82 @@ describe('GovernanceDocumentRow', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'under a legal hold',
     );
+  });
+
+  it('adds a new version that replaces this one', async () => {
+    const created = {
+      ...document,
+      id: 'd2',
+      version: 3,
+      title: 'Rules 2027',
+      externalUrl: 'https://files.example/rules-2027.pdf',
+      supersedesId: 'd1',
+    };
+    const create = vi
+      .spyOn(governance, 'createAdminGovernanceDocument')
+      .mockResolvedValue({ data: created, meta: { source: 'api' } });
+    const onNewVersion = vi.fn();
+    render(
+      <ul>
+        <GovernanceDocumentRow
+          document={document}
+          onNewVersion={onNewVersion}
+        />
+      </ul>,
+    );
+    fireEvent.click(
+      screen.getByRole('button', { name: 'New version: Rules v2' }),
+    );
+    fireEvent.change(screen.getByLabelText('Title'), {
+      target: { value: 'Rules 2027' },
+    });
+    fireEvent.change(screen.getByLabelText('Document link (optional)'), {
+      target: { value: 'https://files.example/rules-2027.pdf' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Add version 3' }));
+    expect(create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: 'Rules 2027',
+        type: 'BYLAWS',
+        externalUrl: 'https://files.example/rules-2027.pdf',
+        supersedesId: 'd1',
+        publishedAt: expect.any(String),
+      }),
+    );
+    await waitFor(() => expect(onNewVersion).toHaveBeenCalledWith(created));
+  });
+
+  it('shows the API refusal of a new version', async () => {
+    vi.spyOn(governance, 'createAdminGovernanceDocument').mockResolvedValue({
+      data: null,
+      meta: { source: 'api', reason: 'Document already has a newer version' },
+    });
+    render(
+      <ul>
+        <GovernanceDocumentRow document={document} />
+      </ul>,
+    );
+    fireEvent.click(
+      screen.getByRole('button', { name: 'New version: Rules v2' }),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Add version 3' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'already has a newer version',
+    );
+  });
+
+  it('marks a replaced version and offers no further version from it', () => {
+    render(
+      <ul>
+        <GovernanceDocumentRow
+          document={{ ...document, supersededById: 'd2' }}
+        />
+      </ul>,
+    );
+    expect(screen.getByText('Replaced by a newer version')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'New version: Rules v2' }),
+    ).not.toBeInTheDocument();
   });
 
   it('marks and restores an archived document', () => {

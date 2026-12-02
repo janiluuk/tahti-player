@@ -55,7 +55,7 @@ function TrackEditDialog({
   onClose: () => void;
   onSaved: (sound: AdminChannelSound) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [title, setTitle] = useState(sound.title);
   const [artistName, setArtistName] = useState(sound.artistName ?? '');
   const [genre, setGenre] = useState(sound.genre ?? '');
@@ -95,9 +95,9 @@ function TrackEditDialog({
 
   return (
     <Dialog.Root isOpen onClose={onClose} className="max-w-lg">
-      <Dialog.Title>{t('adminChannelTracks.editTrack')}</Dialog.Title>
+      <Dialog.Title>{t('admin:adminChannelTracks.editTrack')}</Dialog.Title>
       <Dialog.Description>
-        {t('adminChannelTracks.changesAreLoggedInThe')}
+        {t('admin:adminChannelTracks.changesAreLoggedInThe')}
       </Dialog.Description>
       <form
         className="mt-4 flex flex-col gap-3"
@@ -107,33 +107,33 @@ function TrackEditDialog({
         }}
       >
         <Input
-          label={t('adminChannelTracks.title')}
+          label={t('admin:adminChannelTracks.title')}
           value={title}
           maxLength={200}
           onChange={(event) => setTitle(event.target.value)}
         />
         <Input
-          label={t('adminChannelTracks.artistCredit')}
+          label={t('admin:adminChannelTracks.artistCredit')}
           value={artistName}
           maxLength={120}
-          placeholder={t('adminChannelTracks.channelName')}
+          placeholder={t('admin:adminChannelTracks.channelName')}
           onChange={(event) => setArtistName(event.target.value)}
         />
         <Input
-          label={t('adminChannelTracks.genre')}
+          label={t('admin:adminChannelTracks.genre')}
           value={genre}
           maxLength={80}
           onChange={(event) => setGenre(event.target.value)}
         />
         <Input
-          label={t('adminChannelTracks.tags')}
+          label={t('admin:adminChannelTracks.tags')}
           value={tags}
           maxLength={400}
-          placeholder={t('adminChannelTracks.tagsPlaceholder')}
+          placeholder={t('admin:adminChannelTracks.tagsPlaceholder')}
           onChange={(event) => setTags(event.target.value)}
         />
         <Select
-          label={t('adminChannelTracks.contentType')}
+          label={t('admin:adminChannelTracks.contentType')}
           value={contentType || 'UNCHANGED'}
           onValueChange={(value) =>
             setContentType(
@@ -143,7 +143,7 @@ function TrackEditDialog({
           options={[
             {
               id: 'UNCHANGED',
-              label: t('adminChannelTracks.leaveContentType'),
+              label: t('admin:adminChannelTracks.leaveContentType'),
             },
             ...selectableContentTypes(t).map((type) => ({
               id: type.id,
@@ -152,7 +152,7 @@ function TrackEditDialog({
           ]}
         />
         <Textarea
-          label={t('adminChannelTracks.description')}
+          label={t('admin:adminChannelTracks.description')}
           value={description}
           maxLength={2000}
           rows={4}
@@ -160,18 +160,18 @@ function TrackEditDialog({
           onChange={(event) => setDescription(event.target.value)}
         />
         <Toggle
-          label={t('adminChannelTracks.public')}
+          label={t('admin:adminChannelTracks.public')}
           checked={isPublic}
           onChange={setIsPublic}
         />
         {error ? <InlineError>{error}</InlineError> : null}
         <Dialog.Actions>
-          <Dialog.Close>{t('adminChannelTracks.cancel')}</Dialog.Close>
+          <Dialog.Close>{t('admin:adminChannelTracks.cancel')}</Dialog.Close>
           <SaveButton
             type="submit"
             disabled={saving || !title.trim()}
             saving={saving}
-            label={t('adminChannelTracks.saveTrack')}
+            label={t('admin:adminChannelTracks.saveTrack')}
           />
         </Dialog.Actions>
       </form>
@@ -180,7 +180,7 @@ function TrackEditDialog({
 }
 
 export function ChannelTracksPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [slugInput, setSlugInput] = useState('');
   const [query, setQuery] = useState('');
   const [slug, setSlug] = useState<string | null>(null);
@@ -237,8 +237,8 @@ export function ChannelTracksPanel() {
 
   return (
     <StudioPanel
-      title={t('adminChannelTracks.channelTracks')}
-      description={t('adminChannelTracks.fixATrackSTitle')}
+      title={t('admin:adminChannelTracks.channelTracks')}
+      description={t('admin:adminChannelTracks.fixATrackSTitle')}
     >
       <form
         className="flex flex-wrap items-end gap-2"
@@ -251,14 +251,14 @@ export function ChannelTracksPanel() {
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
-          label={t('adminChannelTracks.channelSlug')}
+          label={t('admin:adminChannelTracks.channelSlug')}
           value={slugInput}
           onChange={(event) => setSlugInput(event.target.value)}
           className="max-w-xs"
         />
         <Input
           type="search"
-          label={t('adminChannelTracks.searchTracks')}
+          label={t('admin:adminChannelTracks.searchTracks')}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           className="max-w-xs"
@@ -271,8 +271,8 @@ export function ChannelTracksPanel() {
         >
           <SearchIcon size={14} aria-hidden className="mr-1.5" />
           {loading
-            ? t('channelTracksPanelStates.loading')
-            : t('channelTracksPanelStates.openTracks')}
+            ? t('admin:channelTracksPanelStates.loading')
+            : t('admin:channelTracksPanelStates.openTracks')}
         </Button>
       </form>
 
@@ -280,11 +280,11 @@ export function ChannelTracksPanel() {
 
       {slug ? (
         sounds.length === 0 ? (
-          <PageEmpty title={t('empties.channelNoTracks')} />
+          <PageEmpty title={t('admin:empties.channelNoTracks')} />
         ) : (
           <>
             <p className="text-foreground-secondary mt-3 text-sm">
-              {t('adminChannelTracks.pageSummary', {
+              {t('admin:adminChannelTracks.pageSummary', {
                 shown: sounds.length,
                 total,
               })}
@@ -315,14 +315,14 @@ export function ChannelTracksPanel() {
                     ) : null}
                     {!sound.isPublic ? (
                       <Badge variant="pill" color="secondary">
-                        {t('adminChannelTracks.private')}
+                        {t('admin:adminChannelTracks.private')}
                       </Badge>
                     ) : null}
                   </span>
                   <span className="flex shrink-0 items-center gap-1">
                     <EditIconButton
                       variant="text"
-                      label={t('channelTracksPanelLabels.editTitle', {
+                      label={t('admin:channelTracksPanelLabels.editTitle', {
                         title: sound.title,
                       })}
                       onClick={() => setEditing(sound)}
@@ -332,7 +332,7 @@ export function ChannelTracksPanel() {
                       size="icon-sm"
                       variant="text"
                       className="text-destructive"
-                      aria-label={t('adminChannelTracks.removeTrack', {
+                      aria-label={t('admin:adminChannelTracks.removeTrack', {
                         title: sound.title,
                       })}
                       onClick={() => setPendingDelete(sound)}
@@ -351,7 +351,7 @@ export function ChannelTracksPanel() {
                 disabled={loading || offset <= 0}
                 onClick={() => load(Math.max(0, offset - PAGE_SIZE), slug)}
               >
-                {t('adminChannelTracks.previousPage')}
+                {t('admin:adminChannelTracks.previousPage')}
               </Button>
               <Button
                 type="button"
@@ -360,7 +360,7 @@ export function ChannelTracksPanel() {
                 disabled={loading || offset + sounds.length >= total}
                 onClick={() => load(offset + PAGE_SIZE, slug)}
               >
-                {t('adminChannelTracks.nextPage')}
+                {t('admin:adminChannelTracks.nextPage')}
               </Button>
             </div>
           </>
@@ -388,12 +388,12 @@ export function ChannelTracksPanel() {
         isOpen={pendingDelete !== null}
         title={
           pendingDelete
-            ? t('adminChannelTracks.deleteNamed', {
+            ? t('admin:adminChannelTracks.deleteNamed', {
                 title: pendingDelete.title,
               })
-            : t('adminChannelTracks.deleteTrack')
+            : t('admin:adminChannelTracks.deleteTrack')
         }
-        description={t('adminChannelTracks.deleteCannotUndo')}
+        description={t('admin:adminChannelTracks.deleteCannotUndo')}
         confirmLabel={t('actions.delete')}
         onCancel={() => setPendingDelete(null)}
         onConfirm={confirmDelete}

@@ -126,7 +126,7 @@ export const SignedInAcrossDevices: Story = {
     await expect(canvas.getByText('Listens')).toBeVisible();
     await expect(canvas.getByText('96')).toBeVisible();
     await expect(canvas.getByText('Kaiku Collective')).toBeVisible();
-    await expect(canvas.getByText('Polar Night')).toBeVisible();
+    await expect(canvas.getByText('Aurora Drift')).toBeVisible();
     // Account listening replaces the empty local-stats placeholder.
     await expect(canvas.queryByText('Nothing to show yet')).toBeNull();
   },

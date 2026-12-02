@@ -25,13 +25,16 @@ type Fields = {
 };
 
 function trimFields(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'admin']>,
 ): { key: keyof Fields; label: string }[] {
   return [
-    { key: 'startSec', label: t('announcementTrimDialogMore.startS') },
-    { key: 'endSec', label: t('announcementTrimDialogMore.endS') },
-    { key: 'fadeInSec', label: t('announcementTrimDialogMore.fadeInS') },
-    { key: 'fadeOutSec', label: t('announcementTrimDialogMore.fadeOutS') },
+    { key: 'startSec', label: t('admin:announcementTrimDialogMore.startS') },
+    { key: 'endSec', label: t('admin:announcementTrimDialogMore.endS') },
+    { key: 'fadeInSec', label: t('admin:announcementTrimDialogMore.fadeInS') },
+    {
+      key: 'fadeOutSec',
+      label: t('admin:announcementTrimDialogMore.fadeOutS'),
+    },
   ];
 }
 
@@ -44,7 +47,7 @@ export function AnnouncementTrimDialog({
   onClose: () => void;
   onRendered: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [source, setSource] = useState<AdminAnnouncementSource | null>(null);
   const [fields, setFields] = useState<Fields>({
     startSec: '0',
@@ -103,7 +106,7 @@ export function AnnouncementTrimDialog({
     };
     const invalid =
       fields.endSec.trim() === ''
-        ? t('announcementTrimDialogBatch31.setClipEnd')
+        ? t('admin:announcementTrimDialogBatch31.setClipEnd')
         : validateAnnouncementTrim(trim, durationSec);
     if (invalid) {
       setError(invalid);
@@ -124,10 +127,12 @@ export function AnnouncementTrimDialog({
   return (
     <Dialog.Root isOpen={clip !== null} onClose={onClose} className="max-w-lg">
       <Dialog.Title>
-        {t('announcementTrimDialogBatch31.title', { title: clip?.title ?? '' })}
+        {t('admin:announcementTrimDialogBatch31.title', {
+          title: clip?.title ?? '',
+        })}
       </Dialog.Title>
       <Dialog.Description>
-        {t('announcementTrimDialog.theTrimIsAlwaysCut')}
+        {t('admin:announcementTrimDialog.theTrimIsAlwaysCut')}
       </Dialog.Description>
       <div className="flex flex-col gap-4">
         {source ? (
@@ -136,14 +141,14 @@ export function AnnouncementTrimDialog({
             controls
             preload="metadata"
             aria-label={t(
-              'announcementTrimDialogLabels.originalUploadOfTitle',
+              'admin:announcementTrimDialogLabels.originalUploadOfTitle',
               { title: source.title },
             )}
             className="w-full"
           />
         ) : !error ? (
           <InlineLoader
-            label={t('announcementTrimDialog.loadingTheOriginalUpload')}
+            label={t('admin:announcementTrimDialog.loadingTheOriginalUpload')}
           />
         ) : null}
         <form
@@ -177,7 +182,7 @@ export function AnnouncementTrimDialog({
           </div>
           {durationSec != null ? (
             <p className="text-foreground-secondary text-xs">
-              {t('announcementTrimDialogBatch31.originalLength', {
+              {t('admin:announcementTrimDialogBatch31.originalLength', {
                 seconds: durationSec,
               })}
             </p>
@@ -185,12 +190,12 @@ export function AnnouncementTrimDialog({
           {error ? <InlineError>{error}</InlineError> : null}
           <div className="border-border flex justify-end gap-2 border-t pt-4">
             <Button type="button" variant="secondary" onClick={onClose}>
-              {t('announcementTrimDialog.cancel')}
+              {t('admin:announcementTrimDialog.cancel')}
             </Button>
             <Button disabled={pending} type="submit">
               {pending
-                ? t('announcementTrimDialogStates.rendering')
-                : t('announcementTrimDialogStates.renderTrim')}
+                ? t('admin:announcementTrimDialogStates.rendering')
+                : t('admin:announcementTrimDialogStates.renderTrim')}
             </Button>
           </div>
         </form>

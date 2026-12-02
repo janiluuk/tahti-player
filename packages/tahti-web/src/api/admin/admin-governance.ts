@@ -9,6 +9,7 @@ import {
   isForceMock,
   mockFallbackMeta,
 } from '../mode';
+import { putToStorage } from '../storage-upload';
 import type {
   BoardResolution,
   GovernanceAttendanceItem,
@@ -142,7 +143,7 @@ export async function fetchAdminGovernanceMeetings(): Promise<{
 }> {
   if (isForceMock()) {
     return {
-      data: MOCK_GOVERNANCE_MEETINGS,
+      data: [...MOCK_GOVERNANCE_MEETINGS],
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }
@@ -241,14 +242,7 @@ export async function uploadAdminGovernanceMinutes(
         fileSizeBytes: file.size,
       },
     );
-    const put = await fetch(prep.uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': file.type || 'application/pdf' },
-    });
-    if (!put.ok) {
-      return { ok: false, error: `Upload failed (${put.status})` };
-    }
+    await putToStorage(prep.uploadUrl, file, file.type || 'application/pdf');
     const patched = await patchAdminGovernanceMeeting(meetingId, {
       minutesKey: prep.minutesKey,
     });
@@ -308,7 +302,7 @@ export async function fetchAdminGovernanceDocuments(): Promise<{
 }> {
   if (isForceMock()) {
     return {
-      data: MOCK_GOVERNANCE_DOCUMENTS,
+      data: [...MOCK_GOVERNANCE_DOCUMENTS],
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }
@@ -332,6 +326,8 @@ export async function createAdminGovernanceDocument(input: {
   effectiveAt?: string;
   publishedAt?: string | null;
   meetingId?: string | null;
+  /** The earlier version this one replaces; the API numbers it one higher. */
+  supersedesId?: string;
 }): Promise<{ data: GovernanceDocument | null; meta: FetchMeta }> {
   if (isForceMock()) {
     return mockCreateGovernanceDocument(input);

@@ -39,6 +39,8 @@ pub enum RuleField {
     Bpm,
     Key,
     Loudness,
+    /// 1-10 from analysis.
+    Energy,
     /// Days since last played; a track never played counts as "not played".
     LastPlayed,
     /// Days since the track was added.
@@ -118,6 +120,7 @@ fn numeric(field: RuleField) -> Option<&'static str> {
         RuleField::Duration => "duration",
         RuleField::Bpm => "bpm",
         RuleField::Loudness => "loudness_lufs",
+        RuleField::Energy => "energy",
         _ => return None,
     })
 }

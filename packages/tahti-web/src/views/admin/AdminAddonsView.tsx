@@ -29,7 +29,7 @@ import { addonScopes } from './addons/shared';
 import { useAdminAddons } from './addons/useAdminAddons';
 
 export function AdminAddonsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
 
   const {
     scope,
@@ -107,19 +107,19 @@ export function AdminAddonsView() {
     ) : null;
 
   const addonList = loading ? (
-    <PageLoading label={t('loading.loadingAddOnCatalog')} />
+    <PageLoading label={t('admin:loading.loadingAddOnCatalog')} />
   ) : visibleAddons.length === 0 ? (
     <PageEmpty
       title={
         needsReviewOnly
-          ? t('adminAddonsViewStates.noAddOnsNeedReview')
-          : t('adminAddonsViewStates.noAddOnsRegisteredFor')
+          ? t('admin:adminAddonsViewStates.noAddOnsNeedReview')
+          : t('admin:adminAddonsViewStates.noAddOnsRegisteredFor')
       }
       action={
         needsReviewOnly ? undefined : (
           <Button size="sm" variant="secondary" onClick={openRegister}>
             <PlusIcon size={16} aria-hidden />
-            {t('emptyActions.registerAddon')}
+            {t('admin:emptyActions.registerAddon')}
           </Button>
         )
       }
@@ -148,18 +148,18 @@ export function AdminAddonsView() {
         <AdminPageLayout current="/admin/addons">
           <div className="flex max-w-5xl flex-col gap-6">
             <ViewShell
-              title={t('adminAddonsView.addOns')}
+              title={t('admin:adminAddonsView.addOns')}
               subtitle={t('adminPages.addonsDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
               actions={
                 <Tooltip
-                  content={t('adminAddonsView.registerANewAddOn')}
+                  content={t('admin:adminAddonsView.registerANewAddOn')}
                   side="top"
                 >
                   <Button
                     type="button"
                     size="icon-sm"
-                    aria-label={t('adminAddonsView.registerANewAddOn')}
+                    aria-label={t('admin:adminAddonsView.registerANewAddOn')}
                     onClick={openRegister}
                   >
                     <PlusIcon size={18} aria-hidden />
@@ -168,7 +168,7 @@ export function AdminAddonsView() {
               }
             >
               <p className="text-foreground-secondary text-sm">
-                {t('adminAddonsView.intro')}
+                {t('admin:adminAddonsView.intro')}
               </p>
 
               <Tabs
@@ -187,10 +187,10 @@ export function AdminAddonsView() {
                     id: 'review',
                     label:
                       pendingCount > 0
-                        ? t('adminAddonsView.needsReviewCount', {
+                        ? t('admin:adminAddonsView.needsReviewCount', {
                             count: pendingCount,
                           })
-                        : t('adminAddonsView.review'),
+                        : t('admin:adminAddonsView.review'),
                     icon: <ClipboardCheckIcon size={14} />,
                     content: (
                       <div className="flex flex-col gap-4">
@@ -201,17 +201,17 @@ export function AdminAddonsView() {
                   },
                   {
                     id: 'catalogue',
-                    label: t('adminAddonsView.catalogue'),
+                    label: t('admin:adminAddonsView.catalogue'),
                     icon: <LayoutGridIcon size={14} />,
                     content: (
                       <div className="flex flex-col gap-4">
                         <FilterBar className="border-border border-b pb-3">
                           <FilterChips
-                            aria-label={t('adminAddonsView.addOnTypes')}
+                            aria-label={t('admin:adminAddonsView.addOnTypes')}
                             items={[
                               {
                                 id: 'ALL',
-                                label: t('adminAddonsViewMore.allAddOns'),
+                                label: t('admin:adminAddonsViewMore.allAddOns'),
                               },
                               ...addonScopes(t).map((item) => ({
                                 id: item.id,
@@ -287,12 +287,12 @@ export function AdminAddonsView() {
                 isOpen={deleteTarget !== null}
                 title={
                   deleteTarget
-                    ? t('adminAddons.deleteTitleNamed', {
+                    ? t('admin:adminAddons.deleteTitleNamed', {
                         name: deleteTarget.name,
                       })
-                    : t('adminAddons.deleteTitle')
+                    : t('admin:adminAddons.deleteTitle')
                 }
-                description={t('adminAddons.deleteDescription')}
+                description={t('admin:adminAddons.deleteDescription')}
                 confirmLabel={t('actions.delete')}
                 onCancel={() => setDeleteTarget(null)}
                 onConfirm={() => deleteTarget && removeAddon(deleteTarget)}
@@ -320,13 +320,13 @@ export function AdminAddonsView() {
                 isOpen={removeInstallTarget !== null}
                 title={
                   removeInstallTarget
-                    ? t('adminAddons.removeInstallTitleNamed', {
+                    ? t('admin:adminAddons.removeInstallTitleNamed', {
                         name: removeInstallTarget.widget.name,
                         surface,
                       })
-                    : t('adminAddons.removeInstallTitle')
+                    : t('admin:adminAddons.removeInstallTitle')
                 }
-                description={t('adminAddons.removeInstallDescription')}
+                description={t('admin:adminAddons.removeInstallDescription')}
                 confirmLabel={t('actions.remove')}
                 onCancel={() => setRemoveInstallTarget(null)}
                 onConfirm={() =>

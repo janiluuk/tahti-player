@@ -13,6 +13,8 @@ export type SetMembershipEntry = {
   slug: string;
   name: string;
   coverUrl: string | null;
+  /** Presigned 640 px copy of `coverUrl` for rows. */
+  coverThumbUrl?: string | null;
   style: string;
   isPublic: boolean;
   visibility: 'PUBLIC' | 'UNLISTED' | 'DRAFT';

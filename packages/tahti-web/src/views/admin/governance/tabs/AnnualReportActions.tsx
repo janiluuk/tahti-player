@@ -27,7 +27,7 @@ export function AnnualReportActions({
   meetings: GovernanceMeeting[];
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
 
   const [approving, setApproving] = useState(false);
   const [confirmPublish, setConfirmPublish] = useState(false);
@@ -55,13 +55,13 @@ export function AnnualReportActions({
         approving ? (
           <div className="flex flex-wrap items-end gap-2">
             <Select
-              label={t('annualReportActions.approvedAt')}
+              label={t('admin:annualReportActions.approvedAt')}
               value={meetingId}
               onValueChange={setMeetingId}
               options={[
                 {
                   id: NO_MEETING,
-                  label: t('annualReportActionsFields.noMeetingNamed'),
+                  label: t('admin:annualReportActionsFields.noMeetingNamed'),
                 },
                 ...meetings.map((meeting) => ({
                   id: meeting.id,
@@ -78,7 +78,7 @@ export function AnnualReportActions({
                 )
               }
             >
-              {t('annualReportActions.recordApproval')}
+              {t('admin:annualReportActions.recordApproval')}
             </Button>
             <Button
               size="sm"
@@ -86,7 +86,7 @@ export function AnnualReportActions({
               disabled={busy}
               onClick={() => setApproving(false)}
             >
-              {t('annualReportActions.cancel')}
+              {t('admin:annualReportActions.cancel')}
             </Button>
           </div>
         ) : (
@@ -96,7 +96,7 @@ export function AnnualReportActions({
             className="w-fit"
             onClick={() => setApproving(true)}
           >
-            {t('annualReportActionsBatch33.approveReport', {
+            {t('admin:annualReportActionsBatch33.approveReport', {
               year: report.year,
             })}
           </Button>
@@ -109,7 +109,7 @@ export function AnnualReportActions({
           disabled={busy}
           onClick={() => setConfirmPublish(true)}
         >
-          {t('annualReportActions.publishToMembers')}
+          {t('admin:annualReportActions.publishToMembers')}
         </Button>
       ) : null}
       <AnnualReportFilingForm report={report} onChanged={onChanged} />
@@ -117,11 +117,11 @@ export function AnnualReportActions({
       <AnnualReportLegalHold report={report} onChanged={onChanged} />
       <ConfirmDialog
         isOpen={confirmPublish}
-        title={t('governanceConfirm.publishReportTitle', {
+        title={t('admin:governanceConfirm.publishReportTitle', {
           year: report.year,
         })}
-        description={t('governanceConfirm.publishReportDescription')}
-        confirmLabel={t('governanceConfirm.publishConfirm')}
+        description={t('admin:governanceConfirm.publishReportDescription')}
+        confirmLabel={t('admin:governanceConfirm.publishConfirm')}
         onCancel={() => setConfirmPublish(false)}
         onConfirm={() => {
           setConfirmPublish(false);

@@ -52,7 +52,7 @@ function toAuditLogEntry(entry: AdminAuditRow): LogEntryData {
 }
 
 function RecentAuditEntries() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [entries, setEntries] = useState<AdminAuditRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -84,12 +84,12 @@ function RecentAuditEntries() {
   const scopes = [...new Set(logs.map((l) => l.source.scope))].sort();
 
   return (
-    <StudioPanel title={t('adminLogsView.recentAuditEntries')}>
+    <StudioPanel title={t('admin:adminLogsView.recentAuditEntries')}>
       {loading ? (
-        <PageLoading label={t('loading.loadingRecentAuditEntries')} />
+        <PageLoading label={t('admin:loading.loadingRecentAuditEntries')} />
       ) : loadError && entries.length === 0 ? (
         <PageError
-          title={t('loadErrors.couldNotLoadRecentAuditEntries')}
+          title={t('admin:loadErrors.couldNotLoadRecentAuditEntries')}
           description={loadError}
           onRetry={() => {
             setLoading(true);
@@ -97,7 +97,7 @@ function RecentAuditEntries() {
           }}
         />
       ) : entries.length === 0 ? (
-        <PageEmpty title={t('empties.noAuditEntries')} />
+        <PageEmpty title={t('admin:empties.noAuditEntries')} />
       ) : (
         <div className="h-[50vh]">
           <LogViewer.Root
@@ -143,7 +143,7 @@ function parseLogsTab(
 }
 
 export function AdminLogsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const search = useSearch({ strict: false }) as {
     tab?: string;
     service?: string;
@@ -168,7 +168,7 @@ export function AdminLogsView() {
             size="sm"
             variant="secondary"
           >
-            {t('adminLogsView.openInGrafanaExplore')}
+            {t('admin:adminLogsView.openInGrafanaExplore')}
             <ExternalLinkIcon size={12} aria-hidden className="ml-1" />
           </ButtonAnchor>
           <ButtonAnchor
@@ -178,7 +178,7 @@ export function AdminLogsView() {
             size="sm"
             variant="text"
           >
-            {t('adminLogsView.dockerMetrics')}
+            {t('admin:adminLogsView.dockerMetrics')}
             <ExternalLinkIcon size={12} aria-hidden className="ml-1" />
           </ButtonAnchor>
         </div>
@@ -202,7 +202,7 @@ export function AdminLogsView() {
         <AdminPageLayout current="/admin/logs" parent="diagnostics">
           <div className="flex max-w-6xl flex-col gap-6">
             <ViewShell
-              title={t('adminLogsView.logs')}
+              title={t('admin:adminLogsView.logs')}
               subtitle={t('adminPages.logsDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
@@ -212,25 +212,25 @@ export function AdminLogsView() {
                 items={[
                   {
                     id: 'activity',
-                    label: t('adminLogsViewMore.auditEvents'),
+                    label: t('admin:adminLogsViewMore.auditEvents'),
                     icon: <ActivityIcon size={14} />,
                     content: <AdminActivityView />,
                   },
                   {
                     id: 'containers',
-                    label: t('adminLogsViewMore.containerLogs'),
+                    label: t('admin:adminLogsViewMore.containerLogs'),
                     icon: <ContainerIcon size={14} />,
                     content: containerLogs,
                   },
                   {
                     id: 'client',
-                    label: t('adminLogsViewMore.clientLogs'),
+                    label: t('admin:adminLogsViewMore.clientLogs'),
                     icon: <MonitorIcon size={14} />,
                     content: <ClientLogsPanel />,
                   },
                   {
                     id: 'recent-audit',
-                    label: t('adminLogsViewMore.recentAudit'),
+                    label: t('admin:adminLogsViewMore.recentAudit'),
                     icon: <HistoryIcon size={14} />,
                     content: <RecentAuditEntries />,
                   },

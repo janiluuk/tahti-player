@@ -23,6 +23,12 @@ export type NativeAnalysisDetail = {
   bpm: number | null;
   key: string | null;
   analyzedAt: string | null;
+  /** 1-10 from analysis. Missing in older desktop builds. */
+  energy?: number | null;
+  /** Beatgrid start in seconds: the estimate, your correction, and the one the grid uses (yours first). */
+  firstBeatEstimate?: number | null;
+  userFirstBeat?: number | null;
+  firstBeat?: number | null;
   /** ReplayGain from the file's tags (dB, linear peak); stored only. Missing in older desktop builds. */
   replaygainTrackGain?: number | null;
   replaygainTrackPeak?: number | null;
@@ -72,6 +78,7 @@ export type NativeRuleField =
   | 'bpm'
   | 'key'
   | 'loudness'
+  | 'energy'
   | 'lastPlayed'
   | 'added'
   | 'analyzed';
@@ -93,6 +100,17 @@ export type NativeRuleOp =
   | 'after'
   | 'isSet'
   | 'isNotSet';
+
+/** A hot cue: slot 0-7 (shown A-H), position in seconds. */
+export type NativeHotCue = {
+  slot: number;
+  position: number;
+  label: string;
+  /** `#rrggbb`, or empty for the slot's default color. */
+  color: string;
+  /** `user`, or the app it was imported from. */
+  source: string;
+};
 
 export type NativeSmartRule = {
   field: NativeRuleField;
@@ -136,6 +154,16 @@ export type NativeAnalysis = {
     snapshots: NativeCorrectionSnapshot[],
   ) => Promise<number>;
   clear: (ids: string[]) => Promise<void>;
+  /** Sets (null clears) your beatgrid start in seconds; returns the previous value for undo. */
+  setFirstBeat: (id: string, seconds: number | null) => Promise<number | null>;
+  hotCues: {
+    list: (id: string) => Promise<NativeHotCue[]>;
+    /** Sets one slot; returns the cues as they were, for undo. */
+    set: (id: string, cue: NativeHotCue) => Promise<NativeHotCue[]>;
+    remove: (id: string, slot: number) => Promise<NativeHotCue[]>;
+    /** Puts back a set returned by `set`/`remove`. */
+    restore: (id: string, cues: NativeHotCue[]) => Promise<void>;
+  };
   smart: {
     list: () => Promise<NativeSmartPlaylist[]>;
     save: (

@@ -115,6 +115,7 @@ pub fn read(path: &Path) -> Result<LibraryTrack, String> {
         bpm: None,
         musical_key: None,
         loudness_lufs: None,
+        energy: None,
         analyzed: false,
         artwork_key: None,
         file_tags: FileTags::default(),

@@ -10,7 +10,7 @@ import { useAuthStore } from '../stores/authStore';
 import { PageGate, PageLoading } from './PageStates';
 
 export function AdminGate({ children }: { children: ReactNode }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const user = useAuthStore((s) => s.user);
   const hydrated = useAuthStore((s) => s.hydrated);
   const openAuth = useAuthModalStore((s) => s.open);
@@ -24,11 +24,11 @@ export function AdminGate({ children }: { children: ReactNode }) {
       <PageGate
         page="Board admin"
         icon={<ShieldAlertIcon size={40} className="opacity-40" />}
-        title={t('adminGate.boardAdmin')}
-        description={t('adminGate.signInWithABoard')}
+        title={t('admin:adminGate.boardAdmin')}
+        description={t('admin:adminGate.signInWithABoard')}
         action={
           <Button onClick={() => openAuth('login')}>
-            {t('adminGate.logIn')}
+            {t('admin:adminGate.logIn')}
           </Button>
         }
       />
@@ -40,13 +40,13 @@ export function AdminGate({ children }: { children: ReactNode }) {
       <PageGate
         page="Board admin"
         icon={<ShieldAlertIcon size={40} className="opacity-40" />}
-        title={t('adminGate.boardAccessRequired')}
-        description={t('adminGateLabels.signedInAsUsernameBut', {
+        title={t('admin:adminGate.boardAccessRequired')}
+        description={t('admin:adminGateLabels.signedInAsUsernameBut', {
           username: user.username,
         })}
         action={
           <ButtonLink to="/" size="sm" variant="secondary">
-            {t('adminGate.backToListen')}
+            {t('admin:adminGate.backToListen')}
           </ButtonLink>
         }
       />

@@ -16,12 +16,19 @@
 //! material, and it can land on half/double tempo or fail on free-tempo music);
 //! key is a chroma/Krumhansl-Kessler estimate that is right roughly two times
 //! in three on real music and can confuse relative major/minor.
+//!
+//! The beatgrid's first beat is the phase of that tempo that best lines up
+//! with the onsets over 32 beats from where the music starts, to the 10 ms
+//! onset resolution; a wrong tempo gives a wrong grid. Energy (1-10) is a
+//! heuristic blend of loudness, onset density and high-band share, calibrated
+//! only on synthetic signals: compare it between tracks, not with other
+//! software's energy scales.
 
 use std::f64::consts::PI;
 
 /// Bumped whenever a change here would produce different numbers, so cached
 /// results made by older code are recomputed (never silently trusted).
-pub const ALGORITHM_VERSION: i64 = 1;
+pub const ALGORITHM_VERSION: i64 = 2;
 pub const PEAK_BUCKETS: usize = 400;
 
 const PEAK_BLOCK_FRAMES: usize = 1024;
@@ -50,6 +57,10 @@ pub struct Analysis {
     pub bpm: Option<Estimate<f64>>,
     /// e.g. `"Am"`, `"F#"` (see `key_name`).
     pub key: Option<Estimate<String>>,
+    /// 1 (calm) to 10 (intense); `None` for silence.
+    pub energy: Option<i64>,
+    /// Seconds from the start to the first beat of the grid; needs a tempo.
+    pub first_beat: Option<f64>,
 }
 
 // ---------------------------------------------------------------- biquad
@@ -214,6 +225,8 @@ pub struct Analyzer {
     hop_high: f64,
     prev_rms: [f64; 2],
     onset: Vec<f32>,
+    band_low: f64,
+    band_high: f64,
     // key excerpt (decimated mono)
     frame_index: u64,
     key_start: u64,
@@ -261,6 +274,8 @@ impl Analyzer {
             hop_high: 0.0,
             prev_rms: [0.0; 2],
             onset: Vec::new(),
+            band_low: 0.0,
+            band_high: 0.0,
             frame_index: 0,
             key_start,
             key_end: key_start + excerpt_frames,
@@ -343,6 +358,8 @@ impl Analyzer {
                 }
                 self.onset.push(flux as f32);
                 self.prev_rms = rms;
+                self.band_low += self.hop_low;
+                self.band_high += self.hop_high;
                 self.hop_low = 0.0;
                 self.hop_high = 0.0;
                 self.hop_frames = 0;
@@ -376,7 +393,10 @@ impl Analyzer {
         } else {
             Some(20.0 * f64::from(self.true_peak).log10())
         };
-        let bpm = estimate_bpm(&self.onset);
+        let flat = detrended_onsets(&self.onset);
+        let bpm = estimate_bpm(&flat);
+        let first_beat = bpm.as_ref().and_then(|b| first_beat(&flat, 60.0 * ONSET_RATE / b.value));
+        let energy = estimate_energy(loudness_lufs, &flat, self.band_low, self.band_high);
         let key = estimate_key(&self.excerpt, self.rate / self.decimate as f64);
         Analysis {
             peaks: bucket_peaks(&self.block_peaks),
@@ -384,6 +404,8 @@ impl Analyzer {
             true_peak_dbtp,
             bpm,
             key,
+            energy,
+            first_beat,
         }
     }
 }
@@ -426,25 +448,29 @@ fn integrated_loudness(sub: &[f64]) -> Option<f64> {
 
 // ---------------------------------------------------------------- tempo
 
-fn estimate_bpm(onset: &[f32]) -> Option<Estimate<f64>> {
-    // Need a few bars of material to say anything.
-    if (onset.len() as f64) < 8.0 * ONSET_RATE {
-        return None;
-    }
-    // Remove the slow trend (1 s moving mean) and keep positive excursions.
+/// The onset envelope minus its slow trend (1 s moving mean), positive
+/// excursions only.
+fn detrended_onsets(onset: &[f32]) -> Vec<f64> {
     let window = ONSET_RATE as usize;
     let mut prefix = Vec::with_capacity(onset.len() + 1);
     prefix.push(0f64);
     for &v in onset {
         prefix.push(prefix.last().unwrap() + f64::from(v));
     }
-    let flat: Vec<f64> = (0..onset.len())
+    (0..onset.len())
         .map(|i| {
             let (a, b) = (i.saturating_sub(window / 2), (i + window / 2).min(onset.len()));
             let mean = (prefix[b] - prefix[a]) / (b - a) as f64;
             (f64::from(onset[i]) - mean).max(0.0)
         })
-        .collect();
+        .collect()
+}
+
+fn estimate_bpm(flat: &[f64]) -> Option<Estimate<f64>> {
+    // Need a few bars of material to say anything.
+    if (flat.len() as f64) < 8.0 * ONSET_RATE {
+        return None;
+    }
     let energy: f64 = flat.iter().map(|v| v * v).sum();
     if energy <= 1e-9 {
         return None;
@@ -483,6 +509,75 @@ fn estimate_bpm(onset: &[f32]) -> Option<Estimate<f64>> {
     let mean = range.iter().sum::<f64>() / range.len() as f64;
     let confidence = if at(best) > 0.0 { (1.0 - mean / at(best)).clamp(0.0, 1.0) } else { 0.0 };
     Some(Estimate { value: (bpm * 10.0).round() / 10.0, confidence })
+}
+
+const GRID_BEATS: usize = 32;
+
+/// Seconds to the first beat for a beat period of `period` onset hops: the
+/// grid phase near where the music starts that collects the most onset
+/// strength over the next `GRID_BEATS` beats. Each beat may sit one hop
+/// early or late, which absorbs the rounding of the period.
+fn first_beat(flat: &[f64], period: f64) -> Option<f64> {
+    if !(period.is_finite() && period >= 2.0) {
+        return None;
+    }
+    let peak = flat.iter().copied().fold(0.0, f64::max);
+    if peak <= 0.0 {
+        return None;
+    }
+    let start = flat.iter().position(|&v| v >= 0.3 * peak)?;
+    let at = |i: isize| if i < 0 { 0.0 } else { flat.get(i as usize).copied().unwrap_or(0.0) };
+    let score = |phase: f64| -> f64 {
+        (0..GRID_BEATS)
+            .map(|k| {
+                let i = (phase + k as f64 * period).round() as isize;
+                at(i - 1).max(at(i)).max(at(i + 1))
+            })
+            .sum()
+    };
+    let half = (period / 2.0).floor() as isize;
+    let candidates = (start as isize - half)..(start as isize + half);
+    let best = candidates
+        .filter(|&p| p >= 0)
+        .map(|p| (p, score(p as f64)))
+        // Highest score; ties go to the earliest phase.
+        .fold(None::<(isize, f64)>, |best, (p, s)| match best {
+            Some((_, b)) if b >= s => best,
+            _ => Some((p, s)),
+        })?;
+    // The one-hop tolerance lets the neighbours tie; settle on the onset itself.
+    let p = best.0;
+    let exact = [p - 1, p, p + 1].into_iter().filter(|&i| i >= 0).max_by(|&a, &b| at(a).total_cmp(&at(b)))?;
+    Some(exact as f64 / ONSET_RATE)
+}
+
+/// Energy 1-10 from loudness (half the weight), onsets per second and the
+/// share of energy above ~200 Hz. `None` when there is no measurable level.
+fn estimate_energy(loudness: Option<f64>, flat: &[f64], low: f64, high: f64) -> Option<i64> {
+    let loudness = loudness?;
+    let loud = ((loudness + 24.0) / 18.0).clamp(0.0, 1.0);
+    let density = if flat.is_empty() {
+        0.0
+    } else {
+        let mean = flat.iter().sum::<f64>() / flat.len() as f64;
+        let var = flat.iter().map(|v| (v - mean).powi(2)).sum::<f64>() / flat.len() as f64;
+        let threshold = (mean + var.sqrt()).max(1e-3);
+        let mut events = 0usize;
+        let mut last: Option<usize> = None;
+        for i in 1..flat.len().saturating_sub(1) {
+            let is_peak = flat[i] > threshold && flat[i] >= flat[i - 1] && flat[i] > flat[i + 1];
+            // Count at most one event per 50 ms.
+            if is_peak && last.map_or(true, |l| i - l >= 5) {
+                events += 1;
+                last = Some(i);
+            }
+        }
+        let per_second = events as f64 / (flat.len() as f64 / ONSET_RATE);
+        (per_second / 4.0).clamp(0.0, 1.0)
+    };
+    let bright = if low + high > 0.0 { (high / (low + high) / 0.6).clamp(0.0, 1.0) } else { 0.0 };
+    let score = 0.5 * loud + 0.35 * density + 0.15 * bright;
+    Some((1.0 + 9.0 * score).round().clamp(1.0, 10.0) as i64)
 }
 
 // ---------------------------------------------------------------- key
@@ -614,166 +709,5 @@ pub fn normalize_key(raw: &str) -> Option<String> {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    const RATE: u32 = 44_100;
-
-    fn run(analyzer: &mut Analyzer, samples: &[f32]) {
-        for chunk in samples.chunks(4096 * analyzer.channels) {
-            analyzer.push(chunk);
-        }
-    }
-
-    fn stereo(mono: &[f32]) -> Vec<f32> {
-        mono.iter().flat_map(|&s| [s, s]).collect()
-    }
-
-    fn sine(freq: f64, amp: f32, seconds: f64) -> Vec<f32> {
-        (0..(seconds * f64::from(RATE)) as usize)
-            .map(|i| amp * (2.0 * PI * freq * i as f64 / f64::from(RATE)).sin() as f32)
-            .collect()
-    }
-
-    #[test]
-    fn loudness_matches_the_bs1770_sine_calibration() {
-        // BS.1770 calibration: a 997 Hz sine at 0 dBFS in ONE channel reads -3.01
-        // LUFS, so the same sine in both channels reads 0 LUFS; at 0.1 (-20 dB): -20.
-        let mut a = Analyzer::new(RATE, 2, 0);
-        run(&mut a, &stereo(&sine(997.0, 0.1, 10.0)));
-        let result = a.finish();
-        let lufs = result.loudness_lufs.unwrap();
-        assert!((lufs - -20.0).abs() < 0.1, "got {lufs}");
-        let peak = result.true_peak_dbtp.unwrap();
-        assert!((peak - -20.0).abs() < 0.5, "got {peak}");
-    }
-
-    #[test]
-    fn silence_has_no_loudness_and_flat_peaks() {
-        let mut a = Analyzer::new(RATE, 2, 0);
-        run(&mut a, &vec![0.0; 44_100 * 2 * 3]);
-        let result = a.finish();
-        assert_eq!(result.loudness_lufs, None);
-        assert_eq!(result.true_peak_dbtp, None);
-        assert_eq!(result.peaks.len(), PEAK_BUCKETS);
-        assert!(result.peaks.iter().all(|&p| p == 0));
-        assert!(result.bpm.is_none() && result.key.is_none());
-    }
-
-    #[test]
-    fn quiet_material_below_the_absolute_gate_is_not_reported() {
-        let mut a = Analyzer::new(RATE, 1, 0);
-        run(&mut a, &sine(997.0, 0.00001, 5.0));
-        assert_eq!(a.finish().loudness_lufs, None);
-    }
-
-    #[test]
-    fn waveform_peaks_follow_the_amplitude_over_time() {
-        let mut samples = sine(440.0, 0.25, 5.0);
-        samples.extend(sine(440.0, 1.0, 5.0));
-        let mut a = Analyzer::new(RATE, 1, 0);
-        run(&mut a, &samples);
-        let peaks = a.finish().peaks;
-        assert!(peaks[10] > 55 && peaks[10] < 72, "{}", peaks[10]);
-        assert!(peaks[390] > 245, "{}", peaks[390]);
-    }
-
-    #[test]
-    fn true_peak_sees_inter_sample_overshoot() {
-        // A sine at a quarter of the sample rate, phase-shifted so no sample
-        // lands on the crest: sample peak ~0.707, true peak 1.0 (~0 dBTP).
-        let samples: Vec<f32> = (0..RATE as usize * 2)
-            .map(|i| (2.0 * PI * f64::from(RATE) / 4.0 * i as f64 / f64::from(RATE) + PI / 4.0).sin() as f32)
-            .collect();
-        let mut a = Analyzer::new(RATE, 1, 0);
-        run(&mut a, &samples);
-        let peak = a.finish().true_peak_dbtp.unwrap();
-        assert!(peak > -1.2, "true peak {peak} dBTP should exceed the -3 dB sample peak");
-    }
-
-    fn click_track(bpm: f64, seconds: f64) -> Vec<f32> {
-        let total = (seconds * f64::from(RATE)) as usize;
-        let mut out = vec![0f32; total];
-        let beat = 60.0 / bpm * f64::from(RATE);
-        let mut n = 0.0;
-        while (n as usize) < total {
-            let start = n as usize;
-            for i in 0..4000.min(total - start) {
-                let t = i as f64 / f64::from(RATE);
-                let kick = (2.0 * PI * 55.0 * t).sin() * (-t * 35.0).exp();
-                out[start + i] += (0.8 * kick) as f32;
-            }
-            n += beat;
-        }
-        out
-    }
-
-    #[test]
-    fn tempo_of_a_steady_kick_is_found_within_a_bpm_or_two() {
-        for bpm in [100.0, 120.0, 128.0, 140.0] {
-            let mut a = Analyzer::new(RATE, 1, 0);
-            run(&mut a, &click_track(bpm, 40.0));
-            let estimate = a.finish().bpm.unwrap_or_else(|| panic!("no estimate for {bpm}"));
-            assert!((estimate.value - bpm).abs() < 2.0, "{bpm}: got {}", estimate.value);
-            assert!(estimate.confidence > 0.3, "{bpm}: confidence {}", estimate.confidence);
-        }
-    }
-
-    #[test]
-    fn too_short_or_beatless_audio_gets_no_tempo() {
-        let mut a = Analyzer::new(RATE, 1, 0);
-        run(&mut a, &click_track(120.0, 3.0));
-        assert!(a.finish().bpm.is_none());
-    }
-
-    fn chord(notes: &[(f64, f32)], seconds: f64) -> Vec<f32> {
-        (0..(seconds * f64::from(RATE)) as usize)
-            .map(|i| {
-                let t = i as f64 / f64::from(RATE);
-                notes
-                    .iter()
-                    .map(|&(f, a)| {
-                        let harmonics: f64 = (1..=3).map(|h| (2.0 * PI * f * f64::from(h) * t).sin() / f64::from(h)).sum();
-                        a * harmonics as f32
-                    })
-                    .sum::<f32>()
-                    * 0.2
-            })
-            .collect()
-    }
-
-    #[test]
-    fn key_of_simple_chords_is_found() {
-        let a_minor = [(110.0, 1.5), (220.0, 1.0), (261.63, 0.8), (329.63, 0.8)];
-        let g_major = [(98.0, 1.5), (196.0, 1.0), (246.94, 0.8), (293.66, 0.8)];
-        for (notes, expected) in [(&a_minor[..], "Am"), (&g_major[..], "G")] {
-            let mut a = Analyzer::new(RATE, 1, 0);
-            run(&mut a, &chord(notes, 30.0));
-            let key = a.finish().key.expect("key");
-            assert_eq!(key.value, expected);
-        }
-    }
-
-    #[test]
-    fn normalizes_the_key_spellings_taggers_use() {
-        for (raw, want) in [
-            ("Am", "Am"),
-            ("A minor", "Am"),
-            ("a min", "Am"),
-            ("C", "C"),
-            ("C major", "C"),
-            ("Bbm", "A#m"),
-            ("Db", "C#"),
-            ("F#", "F#"),
-            ("8A", "Am"),
-            ("8B", "C"),
-            ("1A", "G#m"),
-            ("12B", "E"),
-        ] {
-            assert_eq!(normalize_key(raw).as_deref(), Some(want), "{raw}");
-        }
-        for raw in ["", "H", "nonsense", "13A", "0B"] {
-            assert_eq!(normalize_key(raw), None, "{raw}");
-        }
-    }
-}
+#[path = "analysis_dsp_tests.rs"]
+mod tests;

@@ -225,6 +225,7 @@ export function MaterialSetsField({ soundId }: Props) {
             id: row.id,
             name: row.name,
             coverUrl: row.coverUrl,
+            coverThumbUrl: row.coverThumbUrl,
             meta: `${soundsLabel(row.itemCount)} · ${visibilityLabel(row)}`,
             selected: row.member,
           }))}

@@ -10,7 +10,7 @@ import { FilesBrowserTab } from './storage/FilesBrowserTab';
 import { StorageOverviewTab } from './storage/StorageOverviewTab';
 
 export function AdminStorageView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as { tab?: string };
   const tab = search.tab === 'files' ? 'files' : 'storage';
@@ -21,7 +21,7 @@ export function AdminStorageView() {
         <AdminPageLayout current="/admin/storage">
           <div className="flex max-w-6xl flex-col gap-6">
             <ViewShell
-              title={t('adminStorageView.storage')}
+              title={t('admin:adminStorageView.storage')}
               subtitle={t('adminPages.storageDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
@@ -39,13 +39,13 @@ export function AdminStorageView() {
                 items={[
                   {
                     id: 'storage',
-                    label: t('adminStorageViewMore.storage'),
+                    label: t('admin:adminStorageViewMore.storage'),
                     icon: <HardDriveIcon size={14} />,
                     content: <StorageOverviewTab />,
                   },
                   {
                     id: 'files',
-                    label: t('adminStorageViewMore.files'),
+                    label: t('admin:adminStorageViewMore.files'),
                     icon: <CloudIcon size={14} />,
                     content: <FilesBrowserTab />,
                   },

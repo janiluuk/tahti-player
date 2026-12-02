@@ -5,6 +5,7 @@ import { getJson } from './http';
 import { DEMO_MP3 } from './mock';
 import { failMeta, isForceMock } from './mode';
 import { requestJson } from './request-json';
+import { putToStorage } from './storage-upload';
 
 export const RELEASE_TRACK_STEM_ROLES = [
   'vocals',
@@ -142,14 +143,7 @@ export async function uploadReleaseTrackStem(
         contentType,
       }),
     });
-    const put = await fetch(prep.uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': contentType },
-    });
-    if (!put.ok) {
-      throw new Error(`Upload failed (${put.status})`);
-    }
+    await putToStorage(prep.uploadUrl, file, contentType);
     const { data } = await requestJson<ReleaseTrackStem>(
       `${base(releaseId, trackId)}/complete`,
       {

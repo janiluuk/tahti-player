@@ -8,7 +8,7 @@
 //! track row is re-pointed at its new path. A *copy* re-points the catalog at
 //! the copy and leaves the original file alone.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
@@ -84,11 +84,34 @@ pub struct OrganizeResult {
     #[specta(type = Number<usize>)]
     pub skipped: usize,
     pub errors: Vec<String>,
+    /// What `undo` needs to put the files and catalog back. Empty when nothing
+    /// was placed (and after an undo).
+    #[serde(default)]
+    pub undo: Option<OrganizeUndo>,
+}
+
+/// One placed file: where it came from and the folder it belonged to then.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub struct OrganizeStep {
+    pub id: String,
+    pub from: String,
+    pub to: String,
+    pub root_id: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub struct OrganizeUndo {
+    pub mode: OrganizeMode,
+    pub destination: String,
+    pub steps: Vec<OrganizeStep>,
 }
 
 struct Source {
     id: String,
     path: String,
+    root_id: Option<String>,
     title: String,
     artist: String,
     album_artist: String,
@@ -174,7 +197,7 @@ async fn load(pool: &SqlitePool, ids: &[String]) -> Result<Vec<Source>, String> 
     for chunk in ids.chunks(500) {
         let marks = vec!["?"; chunk.len()].join(",");
         let sql = format!(
-            "SELECT id, path, title, artist, album_artist, album, track_no, disc_no, year, genre FROM library_tracks WHERE id IN ({marks})"
+            "SELECT id, path, title, artist, album_artist, album, track_no, disc_no, year, genre, root_id FROM library_tracks WHERE id IN ({marks})"
         );
         let mut query = sqlx::query(&sql);
         for id in chunk {
@@ -195,6 +218,7 @@ async fn load(pool: &SqlitePool, ids: &[String]) -> Result<Vec<Source>, String> 
             disc_no: r.get(7),
             year: r.get(8),
             genre: r.get(9),
+            root_id: r.get(10),
         })
         .collect();
     // Plan in the caller's order so suffixes are assigned predictably.
@@ -204,10 +228,19 @@ async fn load(pool: &SqlitePool, ids: &[String]) -> Result<Vec<Source>, String> 
     Ok(sources)
 }
 
+/// Per-track layout templates (track id -> template) that replace the shared
+/// one for those tracks.
+pub type TrackTemplates = HashMap<String, String>;
+
+fn template_for<'a>(template: &'a str, overrides: &'a TrackTemplates, id: &str) -> &'a str {
+    overrides.get(id).map(String::as_str).filter(|t| !t.trim().is_empty()).unwrap_or(template)
+}
+
 fn plan_sources(
     sources: &[Source],
     destination: &Path,
     template: &str,
+    overrides: &TrackTemplates,
     collision: Collision,
     watched: &[PathBuf],
     mode: OrganizeMode,
@@ -218,7 +251,7 @@ fn plan_sources(
     // Files already sitting at a planned target are "unchanged", so reserve
     // those first: nobody else may be suffixed onto them.
     for source in sources {
-        if let Some(relative) = render(template, source) {
+        if let Some(relative) = render(template_for(template, overrides, &source.id), source) {
             let target = destination.join(relative);
             if Path::new(&source.path) == target {
                 taken.insert(key(&target));
@@ -233,7 +266,7 @@ fn plan_sources(
             to: String::new(),
             status: OrganizeStatus::Ready,
         };
-        let Some(relative) = render(template, source) else {
+        let Some(relative) = render(template_for(template, overrides, &source.id), source) else {
             item.status = OrganizeStatus::Collision;
             plan.items.push(item);
             plan.collisions += 1;
@@ -292,23 +325,33 @@ fn plan_sources(
     plan
 }
 
-pub async fn preview(
-    pool: &SqlitePool,
-    ids: &[String],
-    destination: &Path,
-    template: &str,
-    collision: Collision,
-    mode: OrganizeMode,
-) -> Result<OrganizePlan, String> {
-    check_destination(destination)?;
+/// Everything a preview or apply needs besides the track ids.
+#[derive(Debug, Clone)]
+pub struct OrganizeOptions<'a> {
+    pub destination: &'a Path,
+    pub template: &'a str,
+    pub overrides: &'a TrackTemplates,
+    pub collision: Collision,
+    pub mode: OrganizeMode,
+}
+
+pub async fn preview(pool: &SqlitePool, ids: &[String], options: &OrganizeOptions<'_>) -> Result<OrganizePlan, String> {
+    Ok(plan(pool, ids, options).await?.0)
+}
+
+async fn plan(pool: &SqlitePool, ids: &[String], options: &OrganizeOptions<'_>) -> Result<(OrganizePlan, HashMap<String, Option<String>>), String> {
+    check_destination(options.destination)?;
     let sources = load(pool, ids).await?;
+    let roots_before: HashMap<String, Option<String>> = sources.iter().map(|s| (s.id.clone(), s.root_id.clone())).collect();
     let watched: Vec<PathBuf> = list_roots(pool).await?.into_iter().map(|r| PathBuf::from(r.path)).collect();
-    let (destination, template) = (destination.to_path_buf(), template.to_string());
-    tauri::async_runtime::spawn_blocking(move || {
-        plan_sources(&sources, &destination, &template, collision, &watched, mode)
+    let (destination, template, overrides) = (options.destination.to_path_buf(), options.template.to_string(), options.overrides.clone());
+    let (collision, mode) = (options.collision, options.mode);
+    let plan = tauri::async_runtime::spawn_blocking(move || {
+        plan_sources(&sources, &destination, &template, &overrides, collision, &watched, mode)
     })
     .await
-    .map_err(|e| e.to_string())
+    .map_err(|e| e.to_string())?;
+    Ok((plan, roots_before))
 }
 
 fn check_destination(destination: &Path) -> Result<(), String> {
@@ -368,21 +411,15 @@ fn place(from: &Path, to: &Path, mode: OrganizeMode) -> Result<(), String> {
 
 /// Runs the plan for `ids`. A move must be confirmed explicitly. The plan is
 /// rebuilt at apply time so it reflects the disk as it is now.
-pub async fn apply(
-    pool: &SqlitePool,
-    ids: &[String],
-    destination: &Path,
-    template: &str,
-    collision: Collision,
-    mode: OrganizeMode,
-    confirmed: bool,
-) -> Result<OrganizeResult, String> {
+pub async fn apply(pool: &SqlitePool, ids: &[String], options: &OrganizeOptions<'_>, confirmed: bool) -> Result<OrganizeResult, String> {
+    let mode = options.mode;
     if mode == OrganizeMode::Move && !confirmed {
         return Err("Moving files changes your originals and needs confirmation".into());
     }
-    let plan = preview(pool, ids, destination, template, collision, mode).await?;
+    let (plan, roots_before) = plan(pool, ids, options).await?;
     let roots = list_roots(pool).await?;
     let mut result = OrganizeResult::default();
+    let mut steps = Vec::new();
     for item in plan.items {
         if item.status != OrganizeStatus::Ready {
             result.skipped += 1;
@@ -411,7 +448,15 @@ pub async fn apply(
         .execute(pool)
         .await;
         match updated {
-            Ok(_) => result.done += 1,
+            Ok(_) => {
+                result.done += 1;
+                steps.push(OrganizeStep {
+                    root_id: roots_before.get(&item.id).cloned().flatten(),
+                    id: item.id,
+                    from: item.from,
+                    to: text,
+                });
+            }
             Err(error) => {
                 // Keep the catalog and disk consistent: undo a copy; a move is
                 // put back where it was.
@@ -422,6 +467,84 @@ pub async fn apply(
                 result.errors.push(format!("{}: {error}", item.from));
             }
         }
+    }
+    if !steps.is_empty() {
+        result.undo = Some(OrganizeUndo { mode, destination: options.destination.to_string_lossy().into_owned(), steps });
+    }
+    Ok(result)
+}
+
+/// Removes `folder` and its parents while they are empty, never going above
+/// `stop` (the organize destination) and never removing `stop` itself.
+fn remove_empty_folders(folder: Option<&Path>, stop: &Path) {
+    let mut current = folder;
+    while let Some(dir) = current {
+        if dir == stop || !dir.starts_with(stop) || std::fs::remove_dir(dir).is_err() {
+            break;
+        }
+        current = dir.parent();
+    }
+}
+
+/// Puts back what an `apply` did, newest first: a moved file goes back to
+/// where it was, a copy is deleted once the catalog points at the original
+/// again. A track whose file or catalog entry changed since is left alone and
+/// reported, never overwritten: the original location must be free (move) or
+/// still hold the original (copy), and the catalog must still point at the
+/// organized file.
+pub async fn undo(pool: &SqlitePool, undo: &OrganizeUndo) -> Result<OrganizeResult, String> {
+    let destination = PathBuf::from(&undo.destination);
+    let mut result = OrganizeResult::default();
+    for step in undo.steps.iter().rev() {
+        let (from, to) = (PathBuf::from(&step.from), PathBuf::from(&step.to));
+        let current: Option<String> = sqlx::query_scalar("SELECT path FROM library_tracks WHERE id = ?")
+            .bind(&step.id)
+            .fetch_optional(pool)
+            .await
+            .map_err(|e| e.to_string())?;
+        if current.as_deref() != Some(step.to.as_str()) || !to.is_file() {
+            result.skipped += 1;
+            result.errors.push(format!("{}: changed since it was organized", step.to));
+            continue;
+        }
+        let restored = {
+            let (from, to, mode) = (from.clone(), to.clone(), undo.mode);
+            tauri::async_runtime::spawn_blocking(move || match mode {
+                OrganizeMode::Move if from.exists() => Err("the original location is taken".to_string()),
+                OrganizeMode::Move => place(&to, &from, OrganizeMode::Move),
+                OrganizeMode::Copy if !from.is_file() => Err("the original is gone".to_string()),
+                OrganizeMode::Copy => Ok(()),
+            })
+            .await
+            .map_err(|e| e.to_string())?
+        };
+        if let Err(error) = restored {
+            result.errors.push(format!("{}: {error}", step.to));
+            continue;
+        }
+        let updated = sqlx::query(
+            "UPDATE library_tracks SET path=?, folder=?, root_id=?, available=1, unavailable_since=NULL, mtime=NULL WHERE id=?",
+        )
+        .bind(&step.from)
+        .bind(folder_of(&step.from))
+        .bind(&step.root_id)
+        .bind(&step.id)
+        .execute(pool)
+        .await;
+        if let Err(error) = updated {
+            if undo.mode == OrganizeMode::Move {
+                let _ = std::fs::rename(&from, &to);
+            }
+            result.errors.push(format!("{}: {error}", step.to));
+            continue;
+        }
+        if undo.mode == OrganizeMode::Copy {
+            if let Err(error) = std::fs::remove_file(&to) {
+                result.errors.push(format!("{}: catalog restored, but the copy could not be removed: {error}", step.to));
+            }
+        }
+        remove_empty_folders(to.parent(), &destination);
+        result.done += 1;
     }
     Ok(result)
 }
@@ -446,8 +569,11 @@ pub async fn library_organize_preview(
     template: String,
     collision: Collision,
     mode: OrganizeMode,
+    track_templates: Option<TrackTemplates>,
 ) -> Result<OrganizePlan, String> {
-    preview(&pool(&app).await?, &ids, Path::new(&destination), &template, collision, mode).await
+    let overrides = track_templates.unwrap_or_default();
+    let options = OrganizeOptions { destination: Path::new(&destination), template: &template, overrides: &overrides, collision, mode };
+    preview(&pool(&app).await?, &ids, &options).await
 }
 
 #[tauri::command]
@@ -460,150 +586,20 @@ pub async fn library_organize_apply(
     collision: Collision,
     mode: OrganizeMode,
     confirmed: bool,
+    track_templates: Option<TrackTemplates>,
 ) -> Result<OrganizeResult, String> {
-    apply(&pool(&app).await?, &ids, Path::new(&destination), &template, collision, mode, confirmed).await
+    let overrides = track_templates.unwrap_or_default();
+    let options = OrganizeOptions { destination: Path::new(&destination), template: &template, overrides: &overrides, collision, mode };
+    apply(&pool(&app).await?, &ids, &options, confirmed).await
+}
+
+/// Undoes an organize with the `undo` its result returned.
+#[tauri::command]
+#[specta::specta]
+pub async fn library_organize_undo(app: tauri::AppHandle, undo: OrganizeUndo) -> Result<OrganizeResult, String> {
+    self::undo(&pool(&app).await?, &undo).await
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::local_library::test_support::{pool, write_wav};
-    use crate::local_library::{add_root, discover_new_paths, import_paths, list};
-
-    fn source(title: &str, artist: &str, album: &str, track: Option<i64>) -> Source {
-        Source {
-            id: "x".into(),
-            path: "/music/in/a.flac".into(),
-            title: title.into(),
-            artist: artist.into(),
-            album_artist: String::new(),
-            album: album.into(),
-            track_no: track,
-            disc_no: None,
-            year: None,
-            genre: String::new(),
-        }
-    }
-
-    #[test]
-    fn renders_the_layout_and_keeps_the_extension() {
-        let path = render(DEFAULT_TEMPLATE, &source("Song", "Band", "Record", Some(3))).unwrap();
-        assert_eq!(path, PathBuf::from("Band/Record/03 - Song.flac"));
-    }
-
-    #[test]
-    fn tag_values_cannot_escape_their_folder_and_blanks_get_fallbacks() {
-        let path = render(DEFAULT_TEMPLATE, &source("Why?", "AC/DC", "", None)).unwrap();
-        assert_eq!(path, PathBuf::from("AC_DC/Unknown Album/Why_.flac"));
-        let dots = render(DEFAULT_TEMPLATE, &source("..", "..", "..", None)).unwrap();
-        assert_eq!(dots, PathBuf::from("Unknown Artist/Unknown Album/Untitled.flac"));
-    }
-
-    #[test]
-    fn an_empty_template_renders_nothing() {
-        assert!(render(" / ", &source("a", "b", "c", None)).is_none());
-    }
-
-    async fn library(dir: &Path, names: &[(&str, &str, &str)]) -> (sqlx::SqlitePool, Vec<String>) {
-        let pool = pool().await;
-        let mut paths = Vec::new();
-        for (file, title, artist) in names {
-            let path = dir.join("in").join(file);
-            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
-            write_wav(&path, title, artist);
-            paths.push(path);
-        }
-        assert_eq!(import_paths(&pool, paths).await.imported, names.len());
-        let ids = list(&pool, "", 0).await.unwrap().tracks.into_iter().map(|t| t.id).collect();
-        (pool, ids)
-    }
-
-    #[tokio::test]
-    async fn copy_keeps_originals_and_repoints_the_catalog_with_ids_kept() {
-        let dir = tempfile::tempdir().unwrap();
-        let (pool, ids) = library(dir.path(), &[("a.wav", "Song", "Band")]).await;
-        let out = dir.path().join("managed");
-        let plan = preview(&pool, &ids, &out, DEFAULT_TEMPLATE, Collision::Skip, OrganizeMode::Copy).await.unwrap();
-        assert_eq!((plan.ready, plan.collisions), (1, 0));
-        assert!(!out.exists(), "a preview touches nothing");
-
-        let result = apply(&pool, &ids, &out, DEFAULT_TEMPLATE, Collision::Skip, OrganizeMode::Copy, false).await.unwrap();
-        assert_eq!((result.done, result.errors.len()), (1, 0));
-        assert!(dir.path().join("in/a.wav").is_file(), "original untouched");
-        let track = list(&pool, "", 0).await.unwrap().tracks.remove(0);
-        assert_eq!(track.id, ids[0]);
-        assert!(track.path.ends_with("managed/Band/Unknown Album/Song.wav"), "{}", track.path);
-        assert!(Path::new(&track.path).is_file());
-    }
-
-    #[tokio::test]
-    async fn move_needs_confirmation_then_moves_the_file() {
-        let dir = tempfile::tempdir().unwrap();
-        let (pool, ids) = library(dir.path(), &[("a.wav", "Song", "Band")]).await;
-        let out = dir.path().join("managed");
-        let refused = apply(&pool, &ids, &out, DEFAULT_TEMPLATE, Collision::Skip, OrganizeMode::Move, false).await;
-        assert!(refused.is_err());
-        assert!(dir.path().join("in/a.wav").is_file() && !out.exists());
-
-        let result = apply(&pool, &ids, &out, DEFAULT_TEMPLATE, Collision::Skip, OrganizeMode::Move, true).await.unwrap();
-        assert_eq!(result.done, 1);
-        assert!(!dir.path().join("in/a.wav").exists());
-        assert!(Path::new(&list(&pool, "", 0).await.unwrap().tracks[0].path).is_file());
-    }
-
-    #[tokio::test]
-    async fn collisions_skip_or_suffix_and_never_overwrite() {
-        let dir = tempfile::tempdir().unwrap();
-        // Two different files that render to the same target.
-        let (pool, ids) = library(dir.path(), &[("a.wav", "Song", "Band"), ("b.wav", "Song", "Band")]).await;
-        let out = dir.path().join("managed");
-        let skip = preview(&pool, &ids, &out, DEFAULT_TEMPLATE, Collision::Skip, OrganizeMode::Copy).await.unwrap();
-        assert_eq!((skip.ready, skip.collisions), (1, 1));
-        let suffix = preview(&pool, &ids, &out, DEFAULT_TEMPLATE, Collision::Suffix, OrganizeMode::Copy).await.unwrap();
-        assert_eq!((suffix.ready, suffix.collisions), (2, 0));
-        assert!(suffix.items.iter().any(|i| i.to.ends_with("Song (2).wav")));
-
-        apply(&pool, &ids, &out, DEFAULT_TEMPLATE, Collision::Suffix, OrganizeMode::Copy, false).await.unwrap();
-        // Run again: everything is already in place, nothing is created or replaced.
-        let again = preview(&pool, &ids, &out, DEFAULT_TEMPLATE, Collision::Suffix, OrganizeMode::Copy).await.unwrap();
-        assert_eq!((again.ready, again.unchanged), (0, 2));
-    }
-
-    #[tokio::test]
-    async fn an_existing_file_at_the_target_is_kept() {
-        let dir = tempfile::tempdir().unwrap();
-        let (pool, ids) = library(dir.path(), &[("a.wav", "Song", "Band")]).await;
-        let out = dir.path().join("managed");
-        let taken = out.join("Band/Unknown Album/Song.wav");
-        std::fs::create_dir_all(taken.parent().unwrap()).unwrap();
-        std::fs::write(&taken, b"someone else's file").unwrap();
-        let result = apply(&pool, &ids, &out, DEFAULT_TEMPLATE, Collision::Skip, OrganizeMode::Copy, false).await.unwrap();
-        assert_eq!((result.done, result.skipped), (0, 1));
-        assert_eq!(std::fs::read(&taken).unwrap(), b"someone else's file");
-    }
-
-    #[tokio::test]
-    async fn a_copy_out_of_a_watched_folder_warns_and_a_move_into_one_joins_it() {
-        let dir = tempfile::tempdir().unwrap();
-        let pool = pool().await;
-        let watched = dir.path().join("watched");
-        std::fs::create_dir_all(&watched).unwrap();
-        write_wav(&watched.join("a.wav"), "Song", "Band");
-        let root = add_root(&pool, &watched).await.unwrap();
-        let (fresh, _) = discover_new_paths(&pool, &root).await.unwrap();
-        let mut result = crate::local_library::ImportResult::default();
-        crate::local_library::import_batch(&pool, fresh, Some(&root.id), &mut result).await;
-        let ids: Vec<String> = list(&pool, "", 0).await.unwrap().tracks.into_iter().map(|t| t.id).collect();
-
-        let plan = preview(&pool, &ids, &dir.path().join("out"), DEFAULT_TEMPLATE, Collision::Skip, OrganizeMode::Copy).await.unwrap();
-        assert_eq!(plan.originals_in_watched_folders, 1);
-
-        apply(&pool, &ids, &dir.path().join("out"), DEFAULT_TEMPLATE, Collision::Skip, OrganizeMode::Move, true).await.unwrap();
-        let root_of: Option<String> = sqlx::query_scalar("SELECT root_id FROM library_tracks WHERE id = ?")
-            .bind(&ids[0])
-            .fetch_one(&pool)
-            .await
-            .unwrap();
-        assert!(root_of.is_none(), "moved outside every watched folder");
-    }
-}
+#[path = "organize_tests.rs"]
+mod tests;

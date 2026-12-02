@@ -50,7 +50,7 @@ pnpm dev:remote          # Bind Vite 0.0.0.0 for remote control
 pnpm storybook
 pnpm dev:tahti           # tahti-web
 pnpm tahti --help        # product API/TUI CLI
-pnpm tahti-ops --help    # maintainer CLI: desktop, test, e2e, snapshots, deploy, stack, env, backup
+pnpm tahti-ops --help    # maintainer CLI: desktop, test, e2e, snapshots, deploy, stack, env, backup, release, check, recover
 pnpm desktop             # build + launch the desktop app (tahti-ops desktop run)
 pnpm desktop:latest      # build origin/master in .desktop-build + launch (scripts/tahti-desktop)
 pnpm test:all            # every package's tests + chunked Storybook plays

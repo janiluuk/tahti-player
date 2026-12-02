@@ -2,6 +2,7 @@ import type { FetchMeta } from '.././client';
 import { failMeta, isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
 import type { PostCategory } from '../community-stories';
+import { putToStorage } from '../storage-upload';
 
 export type ArtistPost = {
   id: string;
@@ -236,14 +237,7 @@ export async function uploadArtistPostImage(
       method: 'POST',
       body: JSON.stringify({ filename: file.name, contentType: file.type }),
     });
-    const upload = await fetch(prepared.data.uploadUrl, {
-      method: 'PUT',
-      headers: { 'Content-Type': file.type },
-      body: file,
-    });
-    if (!upload.ok) {
-      throw new Error(`Image upload failed (${upload.status})`);
-    }
+    await putToStorage(prepared.data.uploadUrl, file, file.type);
     const { data } = await requestJson<ArtistPost>(
       `/api/me/posts/${encodeURIComponent(postId)}/images/complete`,
       {

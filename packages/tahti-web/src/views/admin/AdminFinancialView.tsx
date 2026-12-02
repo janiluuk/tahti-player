@@ -19,7 +19,7 @@ import { formatEur, LedgerPanel } from './financial/LedgerPanel';
 import { LegacyMembersPanel } from './financial/LegacyMembersPanel';
 
 export function AdminFinancialView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [year, setYear] = useState(() => new Date().getUTCFullYear());
   const {
     data: overview,
@@ -32,7 +32,7 @@ export function AdminFinancialView() {
       const res = await fetchAdminFinancial(year);
       if (!res.data) {
         throw new Error(
-          res.meta.reason ?? i18n.t('web:batch57.noFinancialData'),
+          res.meta.reason ?? i18n.t('admin:batch57.noFinancialData'),
         );
       }
       return res.data;
@@ -45,26 +45,28 @@ export function AdminFinancialView() {
         <AdminPageLayout current="/admin/financial">
           <div className="flex max-w-4xl flex-col gap-6">
             <ViewShell
-              title={t('adminFinancialView.financial')}
+              title={t('admin:adminFinancialView.financial')}
               subtitle={t('adminPages.financialDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
               {loading ? (
-                <PageLoading label={t('loading.loadingFinancialData')} />
+                <PageLoading label={t('admin:loading.loadingFinancialData')} />
               ) : !overview ? (
                 <PageError
-                  title={t('loadErrors.couldNotLoadFinancialData')}
+                  title={t('admin:loadErrors.couldNotLoadFinancialData')}
                   description={loadError ?? undefined}
                   onRetry={reload}
                 />
               ) : (
                 <>
                   <FinanceYtdPanel />
-                  <StudioPanel title={t('adminFinancialView.fanSubscriptions')}>
+                  <StudioPanel
+                    title={t('admin:adminFinancialView.fanSubscriptions')}
+                  >
                     <div className="flex flex-wrap gap-6">
                       <div>
                         <div className="text-foreground-secondary text-xs">
-                          {t('adminFinancialView.activeSubscriptions')}
+                          {t('admin:adminFinancialView.activeSubscriptions')}
                         </div>
                         <div className="text-lg font-semibold">
                           {overview.activeFanSubCount}
@@ -80,7 +82,7 @@ export function AdminFinancialView() {
                       </div>
                       <div>
                         <div className="text-foreground-secondary text-xs">
-                          {t('adminFinancialView.pendingPayouts')}
+                          {t('admin:adminFinancialView.pendingPayouts')}
                         </div>
                         <div className="text-lg font-semibold">
                           {overview.pendingPayouts.count} (
@@ -90,7 +92,7 @@ export function AdminFinancialView() {
                       {overview.failedPayouts.count > 0 && (
                         <div>
                           <div className="text-foreground-secondary text-xs">
-                            {t('adminFinancialView.failedPayouts')}
+                            {t('admin:adminFinancialView.failedPayouts')}
                           </div>
                           <div className="text-accent-red-strong text-lg font-semibold">
                             {overview.failedPayouts.count} (

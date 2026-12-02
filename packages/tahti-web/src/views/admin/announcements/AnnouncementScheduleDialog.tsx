@@ -20,17 +20,17 @@ export type AnnouncementSchedule = {
 /** The clip's schedule as one line of text, e.g. "Once every 4 clips". */
 export function announcementScheduleLabel(
   clip: AnnouncementSchedule,
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'admin']>,
 ): string {
   switch (clip.scheduleMode) {
     case 'EVERY_NTH':
-      return t('adminAnnouncements.everyNthSummary', {
+      return t('admin:adminAnnouncements.everyNthSummary', {
         count: clip.everyNth ?? EVERY_NTH_DEFAULT,
       });
     case 'RANDOM':
-      return t('adminAnnouncementsView.randomly');
+      return t('admin:adminAnnouncementsView.randomly');
     default:
-      return t('adminAnnouncementsView.afterEveryClip');
+      return t('admin:adminAnnouncementsView.afterEveryClip');
   }
 }
 
@@ -43,7 +43,7 @@ export function AnnouncementScheduleDialog({
   onClose: () => void;
   onSave: (clip: AdminAnnouncementClip, schedule: AnnouncementSchedule) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [mode, setMode] =
     useState<AdminAnnouncementScheduleMode>('AFTER_EVERY');
   const [everyNth, setEveryNth] = useState(String(EVERY_NTH_DEFAULT));
@@ -66,7 +66,9 @@ export function AnnouncementScheduleDialog({
   return (
     <Dialog.Root isOpen={clip !== null} onClose={onClose} className="max-w-md">
       <Dialog.Title>
-        {t('adminAnnouncements.scheduleTitle', { title: clip?.title ?? '' })}
+        {t('admin:adminAnnouncements.scheduleTitle', {
+          title: clip?.title ?? '',
+        })}
       </Dialog.Title>
       <form
         className="mt-4 flex flex-col gap-4"
@@ -82,7 +84,7 @@ export function AnnouncementScheduleDialog({
         }}
       >
         <Select
-          label={t('adminAnnouncements.schedule')}
+          label={t('admin:adminAnnouncements.schedule')}
           value={mode}
           onValueChange={(value) =>
             setMode(value as AdminAnnouncementScheduleMode)
@@ -90,13 +92,13 @@ export function AnnouncementScheduleDialog({
           options={[
             {
               id: 'AFTER_EVERY',
-              label: t('adminAnnouncementsView.afterEveryClip'),
+              label: t('admin:adminAnnouncementsView.afterEveryClip'),
             },
             {
               id: 'EVERY_NTH',
-              label: t('adminAnnouncementsView.everyNthClip'),
+              label: t('admin:adminAnnouncementsView.everyNthClip'),
             },
-            { id: 'RANDOM', label: t('adminAnnouncementsView.randomly') },
+            { id: 'RANDOM', label: t('admin:adminAnnouncementsView.randomly') },
           ]}
         />
         {mode === 'EVERY_NTH' ? (
@@ -115,7 +117,7 @@ export function AnnouncementScheduleDialog({
         ) : null}
         {mode === 'EVERY_NTH' && !everyNthValid ? (
           <InlineError>
-            {t('adminAnnouncements.everyNthRange', {
+            {t('admin:adminAnnouncements.everyNthRange', {
               min: EVERY_NTH_MIN,
               max: EVERY_NTH_MAX,
             })}

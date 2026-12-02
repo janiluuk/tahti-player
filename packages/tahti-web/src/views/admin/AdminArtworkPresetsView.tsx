@@ -25,7 +25,7 @@ import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
 import { cn } from '../../lib/cn';
 import { toastWithUndo } from '../../lib/undoToast';
-import { webT } from '../../lib/webT';
+import { adminT } from '../../lib/webT';
 
 type LoadState =
   | { status: 'loading' }
@@ -33,7 +33,7 @@ type LoadState =
   | { status: 'ready'; presets: ArtworkPreset[] };
 
 export function AdminArtworkPresetsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
 
   const [state, setState] = useState<LoadState>({ status: 'loading' });
   const [uploadOpen, setUploadOpen] = useState(false);
@@ -88,7 +88,7 @@ export function AdminArtworkPresetsView() {
         ? { ...current, presets: [...current.presets, created] }
         : current,
     );
-    toastWithUndo(i18n.t('web:batch56.artworkAdded'), {
+    toastWithUndo(i18n.t('admin:batch56.artworkAdded'), {
       undo: () => deleteAdminArtworkPreset(created.id),
       undoneMessage: i18n.t('web:toasts.artworkRemoved'),
       onUndone: () =>
@@ -127,17 +127,17 @@ export function AdminArtworkPresetsView() {
       <AdminPageLayout current="/admin/artwork-presets">
         <div className="flex flex-col gap-6">
           <ViewShell
-            title={t('adminArtworkPresetsView.artworkPresets')}
+            title={t('admin:adminArtworkPresetsView.artworkPresets')}
             subtitle={t(
-              'adminArtworkPresetsView.enabledArtworkBecomesTheCover',
+              'admin:adminArtworkPresetsView.enabledArtworkBecomesTheCover',
             )}
             classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             actions={
-              <Tooltip content={t('adminPresets.addArtwork')} side="top">
+              <Tooltip content={t('admin:adminPresets.addArtwork')} side="top">
                 <Button
                   type="button"
                   size="icon-sm"
-                  aria-label={t('adminPresets.addArtwork')}
+                  aria-label={t('admin:adminPresets.addArtwork')}
                   onClick={() => setUploadOpen(true)}
                 >
                   <PlusIcon size={18} aria-hidden />
@@ -146,17 +146,17 @@ export function AdminArtworkPresetsView() {
             }
           >
             {state.status === 'loading' ? (
-              <PageLoading label={t('loading.loadingArtwork')} />
+              <PageLoading label={t('admin:loading.loadingArtwork')} />
             ) : state.status === 'error' ? (
               <PageError
-                title={t('loadErrors.couldNotLoadArtworkPresets')}
+                title={t('admin:loadErrors.couldNotLoadArtworkPresets')}
                 description={state.message}
                 onRetry={() => void load()}
               />
             ) : state.presets.length === 0 ? (
               <PageEmpty
-                title={t('empties.noArtworkPresetsYet')}
-                description={t('empties.addArtworkToUseItAs')}
+                title={t('admin:empties.noArtworkPresetsYet')}
+                description={t('admin:empties.addArtworkToUseItAs')}
                 action={
                   <Button
                     size="sm"
@@ -164,7 +164,7 @@ export function AdminArtworkPresetsView() {
                     onClick={() => setUploadOpen(true)}
                   >
                     <PlusIcon size={16} aria-hidden />
-                    {t('adminPresets.addArtwork')}
+                    {t('admin:adminPresets.addArtwork')}
                   </Button>
                 }
               />
@@ -200,7 +200,7 @@ export function AdminArtworkPresetsView() {
                         type="button"
                         variant="text"
                         size="icon-sm"
-                        aria-label={webT()('a11yNamed.removeArtworkN', {
+                        aria-label={adminT()('admin:a11yNamed.removeArtworkN', {
                           n: index + 1,
                         })}
                         onClick={() => setPendingDelete(preset)}
@@ -223,8 +223,8 @@ export function AdminArtworkPresetsView() {
       <ConfirmDialog
         isOpen={pendingDelete !== null}
         destructive
-        title={t('adminArtworkPresets.removeTitle')}
-        description={t('adminArtworkPresets.removeDescription')}
+        title={t('admin:adminArtworkPresets.removeTitle')}
+        description={t('admin:adminArtworkPresets.removeDescription')}
         confirmLabel={t('actions.remove')}
         onCancel={() => setPendingDelete(null)}
         onConfirm={() => {

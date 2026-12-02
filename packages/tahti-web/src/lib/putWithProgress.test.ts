@@ -70,7 +70,7 @@ describe('putWithProgress', () => {
     });
     FakeXhr.last!.status = 403;
     FakeXhr.last!.onload?.();
-    await expect(done).rejects.toThrow('Upload failed (403)');
+    await expect(done).rejects.toThrow('The upload link expired');
   });
 
   it('aborts when the signal fires', async () => {

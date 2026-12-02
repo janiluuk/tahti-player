@@ -57,7 +57,7 @@ const EMPTY_OVERVIEW: GovernanceOverviewSnapshot = {
 };
 
 export function OverviewTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const snapshot = useSnapshotFetch<GovernanceOverviewSnapshot>(
     'admin-governance-overview',
     async () => {
@@ -113,23 +113,23 @@ export function OverviewTab() {
     textMeta(entry, 'subjectTitle') ??
     textMeta(entry, 'title') ??
     entry.targetId ??
-    t('overviewTabMore.governanceItem');
+    t('admin:overviewTabMore.governanceItem');
   const activityAction = (entry: AdminActivityEntry) => {
     if (entry.action === 'VOTE_CAST') {
       const choice = textMeta(entry, 'choice');
       return choice
-        ? t('overviewTabMore.votedChoice', {
+        ? t('admin:overviewTabMore.votedChoice', {
             choice: voteChoiceLabel(choice, t),
           })
-        : t('overviewTabMore.voted');
+        : t('admin:overviewTabMore.voted');
     }
     if (entry.action === 'FEATURE_REQUEST_VOTE') {
-      return t('overviewTabMore.votedForTopic');
+      return t('admin:overviewTabMore.votedForTopic');
     }
     if (entry.action === 'FEATURE_REQUEST_UNVOTE') {
-      return t('overviewTabMore.removedVote');
+      return t('admin:overviewTabMore.removedVote');
     }
-    return t('overviewTabMore.commented');
+    return t('admin:overviewTabMore.commented');
   };
 
   const cards: {
@@ -142,19 +142,19 @@ export function OverviewTab() {
   }[] = [
     {
       icon: VoteIcon,
-      title: t('overviewTabMore.memberMotionsVoting'),
-      desc: t('overviewTabMore.memberMotionsDesc'),
+      title: t('admin:overviewTabMore.memberMotionsVoting'),
+      desc: t('admin:overviewTabMore.memberMotionsDesc'),
       badge: overview
-        ? t('overviewTabMore.openCount', { count: overview.openMotions })
+        ? t('admin:overviewTabMore.openCount', { count: overview.openMotions })
         : undefined,
       to: '/governance',
     },
     {
       icon: BuildingIcon,
-      title: t('overviewTabMore.venueVerificationQueue'),
-      desc: t('overviewTabMore.venueQueueDesc'),
+      title: t('admin:overviewTabMore.venueVerificationQueue'),
+      desc: t('admin:overviewTabMore.venueQueueDesc'),
       badge: overview
-        ? t('overviewTabMore.pendingCount', {
+        ? t('admin:overviewTabMore.pendingCount', {
             count: overview.pendingVenueVerifications,
           })
         : undefined,
@@ -162,10 +162,10 @@ export function OverviewTab() {
     },
     {
       icon: ScrollTextIcon,
-      title: t('overviewTabMore.annualReportGenerator'),
-      desc: t('overviewTabMore.annualReportDesc'),
+      title: t('admin:overviewTabMore.annualReportGenerator'),
+      desc: t('admin:overviewTabMore.annualReportDesc'),
       badge: overview?.lastAnnualReportYear
-        ? t('overviewTabMore.lastYear', {
+        ? t('admin:overviewTabMore.lastYear', {
             year: overview.lastAnnualReportYear,
           })
         : undefined,
@@ -173,36 +173,36 @@ export function OverviewTab() {
     },
     {
       icon: GavelIcon,
-      title: t('overviewTabMore.boardResolutions'),
-      desc: t('overviewTabMore.boardResolutionsDesc'),
+      title: t('admin:overviewTabMore.boardResolutions'),
+      desc: t('admin:overviewTabMore.boardResolutionsDesc'),
       badge: overview
-        ? t('overviewTabMore.thisYearCount', {
+        ? t('admin:overviewTabMore.thisYearCount', {
             count: overview.boardResolutionsThisYear,
           })
         : undefined,
     },
     {
       icon: VoteIcon,
-      title: t('overviewTabMore.annualGeneralMeeting'),
-      desc: t('overviewTabMore.agmDesc'),
+      title: t('admin:overviewTabMore.annualGeneralMeeting'),
+      desc: t('admin:overviewTabMore.agmDesc'),
       tab: 'agm',
     },
     {
       icon: BanknoteIcon,
-      title: t('overviewTabMore.grants'),
-      desc: t('overviewTabMore.grantsDesc'),
+      title: t('admin:overviewTabMore.grants'),
+      desc: t('admin:overviewTabMore.grantsDesc'),
       tab: 'grants',
     },
     {
       icon: ShieldCheckIcon,
-      title: t('overviewTabMore.auditLog'),
-      desc: t('overviewTabMore.auditLogDesc'),
+      title: t('admin:overviewTabMore.auditLog'),
+      desc: t('admin:overviewTabMore.auditLogDesc'),
       to: '/admin/logs',
     },
     {
       icon: FileTextIcon,
-      title: t('overviewTabMore.memberRegister'),
-      desc: t('overviewTabMore.memberRegisterDesc'),
+      title: t('admin:overviewTabMore.memberRegister'),
+      desc: t('admin:overviewTabMore.memberRegisterDesc'),
       to: '/admin/users',
     },
   ];
@@ -213,33 +213,35 @@ export function OverviewTab() {
         <PageErrorBanner
           title={
             snapshot.data
-              ? t('adminGovernanceOverview.refreshError')
-              : t('adminGovernanceOverview.loadError')
+              ? t('admin:adminGovernanceOverview.refreshError')
+              : t('admin:adminGovernanceOverview.loadError')
           }
           description={snapshot.error}
           onRetry={snapshot.retry}
         />
       ) : null}
       <StudioPanel
-        title={t('adminGovernanceOverview.memberActivity')}
+        title={t('admin:adminGovernanceOverview.memberActivity')}
         description={t(
-          'adminGovernanceOverview.votingAndDiscussionActivityAcross',
+          'admin:adminGovernanceOverview.votingAndDiscussionActivityAcross',
         )}
       >
         <div className="grid gap-3 sm:grid-cols-3">
           <StatTile
             value={totalVotes}
-            label={t('adminGovernanceOverview.votesRecorded')}
+            label={t('admin:adminGovernanceOverview.votesRecorded')}
           />
           <StatTile
             value={discussionCount}
-            label={t('adminGovernanceOverview.discussions')}
-            sublabel={t('adminGovernanceOverview.subjectsWithComments')}
+            label={t('admin:adminGovernanceOverview.discussions')}
+            sublabel={t('admin:adminGovernanceOverview.subjectsWithComments')}
           />
           <StatTile
             value={totalComments}
-            label={t('adminGovernanceOverview.comments')}
-            sublabel={t('adminGovernanceOverview.recordedGovernanceComments')}
+            label={t('admin:adminGovernanceOverview.comments')}
+            sublabel={t(
+              'admin:adminGovernanceOverview.recordedGovernanceComments',
+            )}
           />
         </div>
 
@@ -254,11 +256,11 @@ export function OverviewTab() {
               id="governance-voting-activity"
               className="text-xs font-semibold tracking-wide uppercase"
             >
-              {t('adminGovernanceOverview.recentVotingActivity')}
+              {t('admin:adminGovernanceOverview.recentVotingActivity')}
             </h3>
           </div>
           {votingActivity.length === 0 ? (
-            <PageEmpty title={t('empties.noVotingActivityRecorded')} />
+            <PageEmpty title={t('admin:empties.noVotingActivityRecorded')} />
           ) : (
             <ul className="divide-border divide-y">
               {votingActivity.slice(0, 12).map((entry) => (
@@ -292,16 +294,16 @@ export function OverviewTab() {
           )}
         </div>
         <p className="text-foreground-secondary mt-3 text-xs">
-          {t('adminCoopText.auditAttribution')}{' '}
+          {t('admin:adminCoopText.auditAttribution')}{' '}
           <Link to="/admin/logs" className="underline-offset-2 hover:underline">
-            {t('adminCoopText.openAuditLog')}
+            {t('admin:adminCoopText.openAuditLog')}
           </Link>
         </p>
       </StudioPanel>
 
-      <StudioPanel title={t('adminGovernanceOverview.boardResolutions')}>
+      <StudioPanel title={t('admin:adminGovernanceOverview.boardResolutions')}>
         <p className="text-foreground-secondary text-sm">
-          {t('adminGovernanceOverview.recordFormalBoardDecisionsHere')}
+          {t('admin:adminGovernanceOverview.recordFormalBoardDecisionsHere')}
         </p>
         <form
           onSubmit={(event) => {
@@ -329,27 +331,27 @@ export function OverviewTab() {
             <Input
               value={resolutionTitle}
               onChange={(event) => setResolutionTitle(event.target.value)}
-              aria-label={t('adminGovernanceOverview.resolutionTitle')}
-              placeholder={t('adminGovernanceOverview.resolutionTitle')}
+              aria-label={t('admin:adminGovernanceOverview.resolutionTitle')}
+              placeholder={t('admin:adminGovernanceOverview.resolutionTitle')}
             />
             <Select
-              aria-label={t('adminGovernanceOverview.outcome')}
+              aria-label={t('admin:adminGovernanceOverview.outcome')}
               value={resolutionOutcome}
               onValueChange={(value) =>
                 setResolutionOutcome(value as ResolutionOutcome)
               }
               options={[
-                { id: 'PASSED', label: t('overviewTabMore.passed') },
-                { id: 'FAILED', label: t('overviewTabMore.failed') },
-                { id: 'DEFERRED', label: t('overviewTabMore.deferred') },
+                { id: 'PASSED', label: t('admin:overviewTabMore.passed') },
+                { id: 'FAILED', label: t('admin:overviewTabMore.failed') },
+                { id: 'DEFERRED', label: t('admin:overviewTabMore.deferred') },
               ]}
             />
             <Textarea
               submitOnModEnter
               value={resolutionBody}
               onChange={(event) => setResolutionBody(event.target.value)}
-              aria-label={t('adminGovernanceOverview.resolutionBody')}
-              placeholder={t('adminGovernanceOverview.resolutionBody')}
+              aria-label={t('admin:adminGovernanceOverview.resolutionBody')}
+              placeholder={t('admin:adminGovernanceOverview.resolutionBody')}
               rows={4}
               className="sm:col-span-2"
             />
@@ -357,22 +359,22 @@ export function OverviewTab() {
               value={resolutionFor}
               onChange={(event) => setResolutionFor(event.target.value)}
               inputMode="numeric"
-              aria-label={t('adminGovernanceOverview.votesFor')}
-              placeholder={t('adminGovernanceOverview.votesFor')}
+              aria-label={t('admin:adminGovernanceOverview.votesFor')}
+              placeholder={t('admin:adminGovernanceOverview.votesFor')}
             />
             <Input
               value={resolutionAgainst}
               onChange={(event) => setResolutionAgainst(event.target.value)}
               inputMode="numeric"
-              aria-label={t('adminGovernanceOverview.votesAgainst')}
-              placeholder={t('adminGovernanceOverview.votesAgainst')}
+              aria-label={t('admin:adminGovernanceOverview.votesAgainst')}
+              placeholder={t('admin:adminGovernanceOverview.votesAgainst')}
             />
             <Input
               value={resolutionAbstain}
               onChange={(event) => setResolutionAbstain(event.target.value)}
               inputMode="numeric"
-              aria-label={t('adminGovernanceOverview.abstentions')}
-              placeholder={t('adminGovernanceOverview.abstentions')}
+              aria-label={t('admin:adminGovernanceOverview.abstentions')}
+              placeholder={t('admin:adminGovernanceOverview.abstentions')}
             />
           </div>
           <SaveButton
@@ -384,7 +386,7 @@ export function OverviewTab() {
               !resolutionBody.trim()
             }
             saving={resolutionBusy}
-            label={t('adminGovernanceOverview.recordResolution')}
+            label={t('admin:adminGovernanceOverview.recordResolution')}
             type="submit"
           />
         </form>
@@ -419,7 +421,7 @@ export function OverviewTab() {
                   }}
                 >
                   <EyeIcon size={14} aria-hidden className="mr-1.5" />
-                  {t('adminGovernanceOverview.publish')}
+                  {t('admin:adminGovernanceOverview.publish')}
                 </Button>
               )}
               <div className="w-full">

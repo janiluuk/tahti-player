@@ -39,13 +39,13 @@ export function cronIntervalLabel(pattern: string): string | null {
 }
 
 function ScheduleCell({ pattern }: { pattern?: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   if (!pattern) {
     return <>-</>;
   }
   const interval = cronIntervalLabel(pattern);
   return interval ? (
-    <>{t('adminDashboard.cronEvery', { interval })}</>
+    <>{t('admin:adminDashboard.cronEvery', { interval })}</>
   ) : (
     <code className="font-mono text-[11px]">{pattern}</code>
   );
@@ -58,18 +58,18 @@ export function CronJobsTable({
   jobs: AdminCronRow[];
   onOpen: (jobName: string) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   return (
     <StudioPanel
       id="cron-jobs"
-      title={t('adminDashboard.cronJobs')}
+      title={t('admin:adminDashboard.cronJobs')}
       icon={TimerIcon}
       compact
       className="scroll-mt-20"
     >
       {jobs.length === 0 ? (
         <p className="text-foreground-secondary text-sm">
-          {t('adminDashboard.cronJobsEmpty')}
+          {t('admin:adminDashboard.cronJobsEmpty')}
         </p>
       ) : (
         <div className="max-w-full overflow-x-auto">
@@ -77,21 +77,21 @@ export function CronJobsTable({
             <DataTableHead>
               <DataTableRow>
                 <DataTableHeaderCell className={CELL}>
-                  {t('adminDashboard.cronColJob')}
+                  {t('admin:adminDashboard.cronColJob')}
                 </DataTableHeaderCell>
                 <DataTableHeaderCell className={CELL}>
-                  {t('adminDashboard.cronColStatus')}
+                  {t('admin:adminDashboard.cronColStatus')}
                 </DataTableHeaderCell>
                 <DataTableHeaderCell className={CELL}>
-                  {t('adminDashboard.cronColLastRun')}
+                  {t('admin:adminDashboard.cronColLastRun')}
                 </DataTableHeaderCell>
                 <DataTableHeaderCell
                   className={`${CELL} hidden text-right sm:table-cell`}
                 >
-                  {t('adminDashboard.cronColDuration')}
+                  {t('admin:adminDashboard.cronColDuration')}
                 </DataTableHeaderCell>
                 <DataTableHeaderCell className={`${CELL} hidden md:table-cell`}>
-                  {t('adminDashboard.cronColSchedule')}
+                  {t('admin:adminDashboard.cronColSchedule')}
                 </DataTableHeaderCell>
               </DataTableRow>
             </DataTableHead>
@@ -120,7 +120,7 @@ export function CronJobsTable({
                           size="flexible"
                           variant="text"
                           className="block max-w-full truncate p-0 text-left text-inherit underline-offset-2 hover:underline"
-                          aria-label={t('cronOutcome.runHistory', {
+                          aria-label={t('admin:cronOutcome.runHistory', {
                             job: job.jobName,
                           })}
                           onClick={(event) => {
@@ -150,7 +150,7 @@ export function CronJobsTable({
                         </Tooltip>
                       ) : (
                         <span className="text-foreground-secondary">
-                          {t('adminDashboard.cronNeverRun')}
+                          {t('admin:adminDashboard.cronNeverRun')}
                         </span>
                       )}
                     </DataTableCell>

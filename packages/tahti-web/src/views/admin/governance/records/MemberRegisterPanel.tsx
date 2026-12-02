@@ -20,9 +20,12 @@ const STATUS_COLORS: Record<string, 'green' | 'yellow' | 'red' | 'secondary'> =
     EXPIRED: 'red',
   };
 
-function statusLabel(status: string | null, t: TFunction<'web'>): string {
+function statusLabel(
+  status: string | null,
+  t: TFunction<['web', 'admin']>,
+): string {
   if (!status) {
-    return t('listenAdminStringsBatch37.noMembership');
+    return t('admin:listenAdminStringsBatch37.noMembership');
   }
   const text = status.toLowerCase().replace(/_/g, ' ');
   return text.charAt(0).toUpperCase() + text.slice(1);
@@ -31,7 +34,7 @@ function statusLabel(status: string | null, t: TFunction<'web'>): string {
 /** The member register, searchable by name, username or member number.
  * Emails stay in the CSV export; the list shows names only. */
 export function MemberRegisterPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState<MemberRegisterRow[] | null>(null);
   const [query, setQuery] = useState('');
@@ -68,10 +71,13 @@ export function MemberRegisterPanel() {
       onToggle={() => setOpen((value) => !value)}
     >
       {rows === null ? (
-        <InlineLoader label={t('memberRegisterPanel.loading')} textSize="xs" />
+        <InlineLoader
+          label={t('admin:memberRegisterPanel.loading')}
+          textSize="xs"
+        />
       ) : loadError && rows.length === 0 ? (
         <PageError
-          title={t('loadErrors.couldNotLoadTheMemberRegister')}
+          title={t('admin:loadErrors.couldNotLoadTheMemberRegister')}
           description={loadError}
           onRetry={() => setRows(null)}
         />
@@ -80,14 +86,14 @@ export function MemberRegisterPanel() {
           <FilterBar
             searchValue={query}
             onSearchChange={setQuery}
-            searchFieldLabel={t('memberRegisterPanel.findAMember')}
+            searchFieldLabel={t('admin:memberRegisterPanel.findAMember')}
             searchPlaceholder={t(
-              'memberRegisterPanel.nameUsernameOrMemberNumber',
+              'admin:memberRegisterPanel.nameUsernameOrMemberNumber',
             )}
           />
           {shown.length === 0 ? (
             <PageEmpty
-              title={t('empties.noMemberMatches')}
+              title={t('admin:empties.noMemberMatches')}
               action={
                 q ? (
                   <Button
@@ -95,7 +101,7 @@ export function MemberRegisterPanel() {
                     variant="secondary"
                     onClick={() => setQuery('')}
                   >
-                    {t('memberRegisterPanel.clearFilters')}
+                    {t('admin:memberRegisterPanel.clearFilters')}
                   </Button>
                 ) : undefined
               }

@@ -34,6 +34,7 @@ import {
   soulseekTestError,
   validateSoulseekUsername,
 } from './index';
+import { SoulseekSearchDialog } from './SoulseekSearchDialog';
 
 const errorText = (error: unknown) =>
   error instanceof Error ? error.message : String(error);
@@ -48,6 +49,7 @@ export function SoulseekAddonCard({
 }: Props) {
   const { t } = useTranslation('web');
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [settings, setSettings] = useState<NativeSoulseekSettings | null>(null);
 
   useEffect(() => {
@@ -103,6 +105,15 @@ export function SoulseekAddonCard({
         accessory={
           configured ? (
             <>
+              {enabled && soulseek?.search ? (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => setSearchOpen(true)}
+                >
+                  {t('soulseekCard.search.open')}
+                </Button>
+              ) : null}
               <Badge variant="pill" color={enabled ? 'green' : 'secondary'}>
                 {enabled
                   ? t('soulseekCard.statusOn')
@@ -128,6 +139,12 @@ export function SoulseekAddonCard({
           settings={settings}
           onSettings={setSettings}
           onClose={() => setOpen(false)}
+        />
+      ) : null}
+      {searchOpen && soulseek ? (
+        <SoulseekSearchDialog
+          soulseek={soulseek}
+          onClose={() => setSearchOpen(false)}
         />
       ) : null}
     </div>

@@ -3,6 +3,7 @@ import { i18n } from '@tahti-player/i18n';
 import type { FetchMeta } from '../client';
 import { mockFixture, onMockOverridesReset } from '../mock-overrides';
 import { apiErrorMeta, isForceMock } from '../mode';
+import { putToStorage } from '../storage-upload';
 import type {
   CollectionTrackSortMode,
   StudioCollection,
@@ -57,9 +58,11 @@ const MOCK_COLLECTION_SEED: StudioCollection[] = [
 
 /** Mutable mock list so create/Design matches the collection just made. */
 let mockCollectionStore: StudioCollection[] | null = null;
+const mockRemovedItems = new Map<string, Set<string>>();
 
 onMockOverridesReset(() => {
   mockCollectionStore = null;
+  mockRemovedItems.clear();
 });
 
 function getMockCollectionStore(): StudioCollection[] {
@@ -174,12 +177,14 @@ export async function fetchStudioCollection(slug: string): Promise<{
               : 'PLAYLIST',
         isPublic: true,
         ...listed,
-        items: mockSoundStore.map((a, i) => ({
-          id: `ci-${a.id}`,
-          position: i,
-          soundId: a.id,
-          sound: { id: a.id, title: a.title, durationSec: a.durationSec },
-        })),
+        items: mockSoundStore
+          .filter((a) => !mockRemovedItems.get(slug)?.has(`ci-${a.id}`))
+          .map((a, i) => ({
+            id: `ci-${a.id}`,
+            position: i,
+            soundId: a.id,
+            sound: { id: a.id, title: a.title, durationSec: a.durationSec },
+          })),
       },
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
@@ -259,6 +264,9 @@ export async function removeStudioCollectionItem(
   itemId: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   if (isForceMock()) {
+    const removed = mockRemovedItems.get(slug) ?? new Set<string>();
+    removed.add(itemId);
+    mockRemovedItems.set(slug, removed);
     return { ok: true };
   }
   try {
@@ -383,6 +391,17 @@ export async function patchStudioCollection(
   { ok: true; data: StudioCollection } | { ok: false; error: string }
 > {
   if (isForceMock()) {
+    const listed = getMockCollectionStore().find((row) => row.slug === slug);
+    if (listed) {
+      Object.assign(
+        listed,
+        Object.fromEntries(
+          Object.entries(patch).filter(
+            ([key, value]) => key !== 'gallery' && value !== undefined,
+          ),
+        ),
+      );
+    }
     return {
       ok: true,
       data: {
@@ -426,7 +445,10 @@ export async function patchStudioCollection(
 export async function uploadCollectionCover(
   slug: string,
   file: File,
-): Promise<{ ok: true; coverUrl: string } | { ok: false; error: string }> {
+): Promise<
+  | { ok: true; coverUrl: string; coverKey?: string }
+  | { ok: false; error: string }
+> {
   if (isForceMock()) {
     const url = URL.createObjectURL(file);
     return { ok: true, coverUrl: url };
@@ -442,14 +464,7 @@ export async function uploadCollectionCover(
         contentType: file.type || 'image/jpeg',
       }),
     });
-    const put = await fetch(prep.uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': file.type || 'image/jpeg' },
-    });
-    if (!put.ok) {
-      throw new Error(`Cover PUT failed (${put.status})`);
-    }
+    await putToStorage(prep.uploadUrl, file, file.type || 'image/jpeg');
     const { data: done } = await requestJson<{ url?: string | null }>(
       `/api/me/collections/${encodeURIComponent(slug)}/cover/complete`,
       {
@@ -457,7 +472,7 @@ export async function uploadCollectionCover(
         body: JSON.stringify({ uploadKey: prep.uploadKey }),
       },
     );
-    return { ok: true, coverUrl: done.url ?? '' };
+    return { ok: true, coverUrl: done.url ?? '', coverKey: prep.uploadKey };
   } catch (err) {
     return {
       ok: false,

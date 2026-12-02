@@ -175,6 +175,7 @@ export function TrackInspectorDialog({
             library={library}
             track={track}
             onChanged={onChanged}
+            onPlay={onPlay}
           />
         ) : null}
         {track && library && track.available ? (

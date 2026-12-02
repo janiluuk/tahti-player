@@ -6,7 +6,10 @@
 
 import type { NativeAnalysis } from './native-library/analysis';
 import type { NativeCatalog } from './native-library/catalog';
-import type { NativeItunesImport } from './native-library/itunesImport';
+import type {
+  NativeDjImport,
+  NativeItunesImport,
+} from './native-library/itunesImport';
 import type { NativePlaylists } from './native-library/playlists';
 import type { NativeProviderImport } from './native-library/providerImport';
 import type { NativeSoulseek } from './native-library/soulseek';
@@ -126,6 +129,8 @@ export type TahtiNativeLibrary = {
   providerImport?: NativeProviderImport;
   /** Imports an iTunes / Music.app library XML. Missing in older desktop builds. */
   itunesImport?: NativeItunesImport;
+  /** Imports a Rekordbox, Traktor or Serato collection. Missing in older desktop builds. */
+  djImport?: NativeDjImport;
   /** Soulseek add-on settings and connection test. Missing in older desktop builds. */
   soulseek?: NativeSoulseek;
   /** Finds embedded artwork for tracks that have none. Missing in older desktop builds. */
