@@ -505,7 +505,9 @@ export async function patchMetaStreamPreference(optOut: boolean): Promise<
 export async function uploadSoundBanner(
   soundId: string,
   file: File,
-): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
+): Promise<
+  { ok: true; url: string; key?: string } | { ok: false; error: string }
+> {
   if (isForceMock()) {
     return { ok: true, url: URL.createObjectURL(file) };
   }
@@ -528,7 +530,7 @@ export async function uploadSoundBanner(
         body: JSON.stringify({ uploadKey: prepared.uploadKey }),
       },
     );
-    return { ok: true, url: completed.url };
+    return { ok: true, url: completed.url, key: prepared.uploadKey };
   } catch (err) {
     return {
       ok: false,

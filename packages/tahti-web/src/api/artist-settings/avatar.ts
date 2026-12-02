@@ -38,10 +38,13 @@ async function putAvatarObject(
 
 /** Uploads a profile picture. An animated GIF also gets a still PNG of its
  * first frame, sent as `posterUploadKey`, so pages can show it at rest. */
-export async function uploadProfileAvatar(
-  file: File,
-): Promise<
-  | { ok: true; avatarUrl: string; avatarPosterUrl: string | null }
+export async function uploadProfileAvatar(file: File): Promise<
+  | {
+      ok: true;
+      avatarUrl: string;
+      avatarPosterUrl: string | null;
+      avatarKey?: string;
+    }
   | { ok: false; error: string }
 > {
   const contentType = avatarContentType(file);
@@ -82,6 +85,7 @@ export async function uploadProfileAvatar(
       ok: true,
       avatarUrl: data.avatarUrl,
       avatarPosterUrl: data.avatarPosterUrl ?? null,
+      avatarKey: uploadKey,
     };
   } catch (err) {
     return {

@@ -558,6 +558,7 @@ export function StudioCollectionsView() {
                   >
                     <MediaArtwork
                       src={c.coverUrl}
+                      thumbSrc={c.coverThumbUrl}
                       alt=""
                       seed={c.slug}
                       size="thumb"

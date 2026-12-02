@@ -293,7 +293,7 @@ export function OnboardingView() {
                             r.ok
                               ? {
                                   ok: true as const,
-                                  data: { url: r.avatarUrl },
+                                  data: { url: r.avatarUrl, key: r.avatarKey },
                                 }
                               : r,
                           )

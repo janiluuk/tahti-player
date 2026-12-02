@@ -81,9 +81,13 @@ export async function fetchUserMedia(): Promise<{
   }
 }
 
+/** `key` is the stored file's bucket key. */
 export async function uploadUserMediaFile(
   file: File,
-): Promise<{ ok: true; data: UserMediaFile } | { ok: false; error: string }> {
+): Promise<
+  | { ok: true; data: UserMediaFile & { key?: string } }
+  | { ok: false; error: string }
+> {
   if (isForceMock()) {
     const contentType = resolveImageUploadContentType(file);
     if (!contentType) {
@@ -122,7 +126,7 @@ export async function uploadUserMediaFile(
         sizeBytes: file.size,
       }),
     });
-    return { ok: true, data };
+    return { ok: true, data: { ...data, key: prepared.uploadKey } };
   } catch (error) {
     return {
       ok: false,

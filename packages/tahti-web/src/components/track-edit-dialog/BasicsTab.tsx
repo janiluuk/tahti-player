@@ -46,7 +46,9 @@ export function BasicsTab({
             className="ring-background ring-4"
             upload={(file) =>
               uploadSoundBanner(soundId, file).then((r) =>
-                r.ok ? { ok: true as const, data: { url: r.url } } : r,
+                r.ok
+                  ? { ok: true as const, data: { url: r.url, key: r.key } }
+                  : r,
               )
             }
             onChange={updateArtwork}

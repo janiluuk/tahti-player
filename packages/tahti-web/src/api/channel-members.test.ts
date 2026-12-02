@@ -89,7 +89,7 @@ describe('channel member pictures', () => {
     const file = new File(['x'], 'ada.png', { type: 'image/png' });
     await expect(uploadChannelMemberPicture('m1', file)).resolves.toEqual({
       ok: true,
-      data: { url: 'https://cdn/ada.jpg' },
+      data: { url: 'https://cdn/ada.jpg', key: 'k' },
     });
     expect(fetchSpy.mock.calls[0]![0]).toBe(
       '/tahti-api/api/me/channel/members/m1/picture/prepare',

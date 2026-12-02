@@ -11,6 +11,7 @@ import {
 
 import { webT } from '../../lib/webT';
 import { ConfirmDialog } from '../ConfirmDialog';
+import { RecropButton } from './RecropButton';
 
 export type ImageSlotFrame = {
   url: string;
@@ -26,6 +27,9 @@ type Props = {
    * large preview. Omit for a single-image slot. */
   frames?: ImageSlotFrame[];
   onChangeClick: () => void;
+  /** Shows Re-crop, for an image whose full original was kept. */
+  onRecrop?: () => void;
+  recropDisabled?: boolean;
   /** Omit the Delete action and its confirm dialog entirely — for a slot
    * where an image is always required (e.g. RadioStationCover has no
    * "empty" state, so clearing isn't a valid action). Defaults to false;
@@ -47,6 +51,8 @@ export function ImageSlotPreviewDialog({
   src,
   frames,
   onChangeClick,
+  onRecrop,
+  recropDisabled = false,
   hideDelete = false,
   confirmOpen = false,
   clearing = false,
@@ -111,6 +117,9 @@ export function ImageSlotPreviewDialog({
             <Button variant="secondary" onClick={onRequestDelete}>
               {t('imageSlotPreviewDialog.delete')}
             </Button>
+          ) : null}
+          {onRecrop ? (
+            <RecropButton disabled={recropDisabled} onClick={onRecrop} />
           ) : null}
           <Button onClick={onChangeClick} variant="secondary">
             {t('imageSlotPreviewDialog.change')}

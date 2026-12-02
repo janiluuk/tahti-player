@@ -12,11 +12,14 @@ import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../lib/imageUploadContentType';
 import { CoverArtPickerDialog } from './CoverArtPickerDialog';
 import { ImageSlotDeleteBadge } from './imageSlot/ImageSlotDeleteBadge';
 import { ImageSlotPreviewDialog } from './imageSlot/ImageSlotPreviewDialog';
-import { useImageCrop } from './imageSlot/useImageCrop';
+import { useImageRecrop, type RecropFile } from './imageSlot/useImageRecrop';
 import { useImageSlotChrome } from './imageSlot/useImageSlotChrome';
 
+/** With `key` (the stored file's bucket key) the full picked image is kept
+ * so it can be re-cropped later. */
 type UploadResult =
-  { ok: true; data: { url: string } } | { ok: false; error: string };
+  | { ok: true; data: { url: string; key?: string } }
+  | { ok: false; error: string };
 
 type Props = {
   value?: string | null;
@@ -67,24 +70,24 @@ export function RoundImageUploadButton({
   const [pickerOpen, setPickerOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const chrome = useImageSlotChrome({ onClear: () => onChange('') });
-  const { cropImage, cropDialog } = useImageCrop();
+  const { original, loading, crop, recrop, cropDialog } = useImageRecrop({
+    imageUrl: value,
+    enabled: chrome.previewOpen,
+    slot,
+  });
 
-  const handleFiles = async (files: File[]) => {
-    const picked = files[0];
-    if (!picked) {
-      return;
-    }
-    const file = await cropImage(picked, slot);
-    if (!file) {
+  const uploadCropped = async (cropped: RecropFile | null) => {
+    if (!cropped) {
       return;
     }
     setBusy(true);
     try {
-      const result = await upload(file);
+      const result = await upload(cropped.file);
       if (!result.ok) {
         toast.error(result.error);
         return;
       }
+      await cropped.keep(result.data.key);
       onChange(result.data.url);
       toast.success(`${label} updated.`);
     } catch {
@@ -96,6 +99,18 @@ export function RoundImageUploadButton({
     } finally {
       setBusy(false);
     }
+  };
+
+  const handleFiles = async (files: File[]) => {
+    const picked = files[0];
+    if (picked) {
+      await uploadCropped(await crop(picked));
+    }
+  };
+
+  const startRecrop = async () => {
+    chrome.closePreview();
+    await uploadCropped(await recrop());
   };
 
   return (
@@ -175,6 +190,8 @@ export function RoundImageUploadButton({
           chrome.closePreview();
           inputRef.current?.click();
         }}
+        onRecrop={original ? () => void startRecrop() : undefined}
+        recropDisabled={busy || loading}
         confirmOpen={chrome.confirmOpen}
         clearing={chrome.clearing}
         onRequestDelete={chrome.requestDelete}

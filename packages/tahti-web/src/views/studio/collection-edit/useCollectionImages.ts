@@ -99,10 +99,13 @@ export function useCollectionImages(
   const uploadCoverFile = async (
     file: File,
   ): Promise<
-    { ok: true; data: { url: string } } | { ok: false; error: string }
+    | { ok: true; data: { url: string; key?: string } }
+    | { ok: false; error: string }
   > => {
     const result = await uploadCollectionCover(slug, file);
-    return result.ok ? { ok: true, data: { url: result.coverUrl } } : result;
+    return result.ok
+      ? { ok: true, data: { url: result.coverUrl, key: result.coverKey } }
+      : result;
   };
 
   /** An uploaded cover is already stored; a gallery pick is saved here. */
