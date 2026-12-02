@@ -46,7 +46,7 @@ type Story = StoryObj<typeof meta>;
 export const WithStationsAndEmbeds: Story = {
   decorators: [
     withListenerWidgets({
-      enabledStationIds: ['nrj-fi', 'radio-nova'],
+      enabledStationIds: ['radio-helsinki', 'finnradio'],
       instances: [
         {
           id: 'widget-1',

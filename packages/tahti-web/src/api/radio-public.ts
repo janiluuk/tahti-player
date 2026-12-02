@@ -93,6 +93,16 @@ function mockEnabledInternetRadioPresets(): EnabledInternetRadioPreset[] {
   return listEnabledMockInternetRadioPresets();
 }
 
+const RETIRED_PUBLIC_PRESET_NAMES = new Set(['nrj', 'radio nova']);
+
+function currentPublicPresets(
+  presets: EnabledInternetRadioPreset[],
+): EnabledInternetRadioPreset[] {
+  return presets.filter(
+    (preset) => !RETIRED_PUBLIC_PRESET_NAMES.has(preset.name.toLowerCase()),
+  );
+}
+
 export async function fetchEnabledInternetRadioPresets(): Promise<{
   data: EnabledInternetRadioPreset[];
   meta: FetchMeta;
@@ -107,7 +117,10 @@ export async function fetchEnabledInternetRadioPresets(): Promise<{
     const data = await getJson<{ presets: EnabledInternetRadioPreset[] }>(
       '/api/v1/internet-radio/presets/enabled',
     );
-    return { data: data.presets, meta: { source: 'api' } };
+    return {
+      data: currentPublicPresets(data.presets),
+      meta: { source: 'api' },
+    };
   } catch (err) {
     return withMockFallback(
       err,

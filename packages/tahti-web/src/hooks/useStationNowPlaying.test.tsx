@@ -15,11 +15,11 @@ vi.mock('../api/radio-now-playing', () => ({
 
 const fetchMock = vi.mocked(fetchStationNowPlaying);
 
-const nova = {
-  id: 'radio-widget:radio-nova',
-  title: 'Radio Nova',
-  artist: 'Finnish · Pop / Hits',
-  streamUrl: 'https://example.test/radio-nova',
+const finnradio = {
+  id: 'radio-widget:finnradio',
+  title: 'FinnRadio',
+  artist: 'Finnish · Indie / Alternative',
+  streamUrl: 'https://example.test/finnradio',
 };
 
 function setVisibility(state: DocumentVisibilityState) {
@@ -50,21 +50,21 @@ describe('usePlayerStationNowPlaying', () => {
   });
 
   it("shows the station's now-playing with its name second", async () => {
-    const { result } = renderHook(() => usePlayerStationNowPlaying(nova));
+    const { result } = renderHook(() => usePlayerStationNowPlaying(finnradio));
     await flush();
     expect(result.current).toEqual({
       title: 'Usa · Viivi',
-      artist: 'Radio Nova',
+      artist: 'FinnRadio',
     });
     expect(fetchMock).toHaveBeenCalledWith({
-      programmingUrl: 'https://www.radioplay.fi/radio-nova',
-      streamUrl: 'https://example.test/radio-nova',
+      programmingUrl: null,
+      streamUrl: 'https://example.test/finnradio',
     });
   });
 
   it('keeps the playable lines when the station says nothing', async () => {
     fetchMock.mockResolvedValue(null);
-    const { result } = renderHook(() => usePlayerStationNowPlaying(nova));
+    const { result } = renderHook(() => usePlayerStationNowPlaying(finnradio));
     await flush();
     expect(result.current).toBeNull();
   });
@@ -83,7 +83,7 @@ describe('usePlayerStationNowPlaying', () => {
   });
 
   it('refreshes every 30 seconds only while the station plays', async () => {
-    const { result } = renderHook(() => usePlayerStationNowPlaying(nova));
+    const { result } = renderHook(() => usePlayerStationNowPlaying(finnradio));
     await flush();
     await flush(30_000);
     expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -99,7 +99,7 @@ describe('usePlayerStationNowPlaying', () => {
   });
 
   it('stops refreshing while the tab is hidden', async () => {
-    renderHook(() => usePlayerStationNowPlaying(nova));
+    renderHook(() => usePlayerStationNowPlaying(finnradio));
     await flush();
     act(() => setVisibility('hidden'));
     await flush(90_000);

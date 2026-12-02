@@ -200,11 +200,11 @@ describe('AudioEngine MediaSession integration', () => {
     renderEngine();
     act(() =>
       usePlayerStore.getState().play({
-        id: 'radio-widget:radio-nova',
+        id: 'radio-widget:finnradio',
         kind: 'radio',
-        title: 'Radio Nova',
-        artist: 'Finnish · Pop / Hits',
-        streamUrl: 'https://example.test/radio-nova',
+        title: 'FinnRadio',
+        artist: 'Finnish · Indie / Alternative',
+        streamUrl: 'https://example.test/finnradio',
         protocol: 'https',
       }),
     );
@@ -215,7 +215,7 @@ describe('AudioEngine MediaSession integration', () => {
 
     expect(metadataWrites.at(-1)).toMatchObject({
       title: 'Usa · Viivi',
-      artist: 'Radio Nova',
+      artist: 'FinnRadio',
     });
   });
 

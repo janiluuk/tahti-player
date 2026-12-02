@@ -55,14 +55,13 @@ const INITIAL_PRESETS: MockInternetRadioPreset[] = [
     enabled: true,
   },
   {
-    id: 'preset-radio-nova',
-    name: 'Radio Nova',
-    genre: 'Pop',
-    description: 'Mainstream Finnish pop radio.',
-    iconUrl: '/radio-logos/radio-nova.jpg',
-    programmingUrl: 'https://www.radioplay.fi/radio-nova',
-    streamUrl:
-      'https://streaming.radioplay.fi/radionova/radionova_64.aac?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein',
+    id: 'preset-finnradio',
+    name: 'FinnRadio',
+    genre: 'Indie / Alternative',
+    description: 'Finnish independent and alternative music around the clock.',
+    iconUrl: '/radio-logos/finnradio.png',
+    programmingUrl: 'https://www.finnradio.live/ohjelmaopas',
+    streamUrl: 'https://servidor39-5.brlogic.com:7076/live',
     enabled: true,
   },
 ];
