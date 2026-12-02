@@ -1,27 +1,39 @@
+import { i18n } from '@tahti-player/i18n';
+
 export const COLOR_PALETTES: Palette[] = [
   {
     id: 'aurora',
-    label: 'Aurora',
+    get label() {
+      return i18n.t('web:coverArtPalettes.aurora');
+    },
     colors: ['#6C5CE7', '#00CEC9', '#FD79A8', '#FDCB6E', '#00B894'],
   },
   {
     id: 'coral',
-    label: 'Coral Reef',
+    get label() {
+      return i18n.t('web:coverArtPalettes.coral');
+    },
     colors: ['#FF6B6B', '#FFE66D', '#4ECDC4', '#A29BFE', '#2D3436'],
   },
   {
     id: 'deep',
-    label: 'Deep Space',
+    get label() {
+      return i18n.t('web:coverArtPalettes.deep');
+    },
     colors: ['#0F0C29', '#302B63', '#24243E', '#E8B4F3', '#FF6B6B'],
   },
   {
     id: 'amber',
-    label: 'Amber Glow',
+    get label() {
+      return i18n.t('web:coverArtPalettes.amber');
+    },
     colors: ['#FF6348', '#FF9F43', '#FECA57', '#FF6B6B', '#C8D6E5'],
   },
   {
     id: 'violet',
-    label: 'Violet Dreams',
+    get label() {
+      return i18n.t('web:coverArtPalettes.violet');
+    },
     colors: ['#6F1E51', '#AB83A1', '#E1B1C7', '#F19066', '#FDCAE3'],
   },
 ];

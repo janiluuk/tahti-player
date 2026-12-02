@@ -1,11 +1,18 @@
 import type { MorphCurve, MorphSweep } from '@tahti-player/audio-rack';
+import { i18n } from '@tahti-player/i18n';
 
 import type { SoundVersion } from '../api/sound-versions';
 
 export const MORPH_CURVE_LABELS: Record<MorphCurve, string> = {
-  linear: 'Linear',
-  'equal-power': 'Equal power',
-  's-curve': 'S-curve',
+  get linear() {
+    return i18n.t('web:takeMetamorphCurves.linear');
+  },
+  get 'equal-power'() {
+    return i18n.t('web:takeMetamorphCurves.equalPower');
+  },
+  get 's-curve'() {
+    return i18n.t('web:takeMetamorphCurves.sCurve');
+  },
 };
 
 const LABEL_MAX = 24;

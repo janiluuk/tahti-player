@@ -1,11 +1,14 @@
 import { loadStemFilesOntoMultitrack } from '@tahti-player/audio-editor';
+import { i18n } from '@tahti-player/i18n';
 
 export type StemFileRef = { label: string; url: string };
 
 async function fetchStemBlob(url: string): Promise<Blob> {
   const res = await fetch(url, { credentials: 'include' });
   if (!res.ok) {
-    throw new Error(`Could not download stem (${res.status})`);
+    throw new Error(
+      i18n.t('web:stemsToMultitrack.downloadFailed', { status: res.status }),
+    );
   }
   return res.blob();
 }
@@ -15,7 +18,7 @@ export async function sendStemFilesToMultitrack(
   files: StemFileRef[],
 ): Promise<{ ok: true; trackIds: string[] } | { ok: false; error: string }> {
   if (files.length === 0) {
-    return { ok: false, error: 'No stem files to load.' };
+    return { ok: false, error: i18n.t('web:stemsToMultitrack.noFiles') };
   }
   try {
     const loaded: Array<{ label: string; blob: Blob }> = [];
@@ -28,7 +31,10 @@ export async function sendStemFilesToMultitrack(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not load stems.',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:stemsToMultitrack.loadFailed'),
     };
   }
 }

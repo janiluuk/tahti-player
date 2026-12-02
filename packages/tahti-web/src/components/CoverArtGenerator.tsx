@@ -23,11 +23,13 @@ import {
 } from '../lib/canvas-designer';
 import { cn } from '../lib/cn';
 
-const STYLE_OPTIONS: SelectableTile[] = DESIGN_PRESETS.map((preset) => ({
-  id: preset.id,
-  label: preset.label,
-  description: preset.description,
-}));
+function styleOptions(): SelectableTile[] {
+  return DESIGN_PRESETS.map((preset) => ({
+    id: preset.id,
+    label: preset.label,
+    description: preset.description,
+  }));
+}
 
 type Props = {
   onGenerate: (file: File) => void;
@@ -97,7 +99,7 @@ export function CoverArtGenerator({ onGenerate, generating }: Props) {
         </span>
         <SelectableTiles
           aria-label={t('coverArtGenerator.style')}
-          items={STYLE_OPTIONS}
+          items={styleOptions()}
           selected={presetId}
           onChange={setPresetId}
           className="grid-cols-2 sm:grid-cols-3"

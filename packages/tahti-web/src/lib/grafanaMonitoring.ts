@@ -3,6 +3,8 @@
  * tahti-org/ops/monitoring/vimage6/README.md.
  */
 
+import { adminT } from './webT';
+
 /** The Admin → Monitoring embed needs this origin in tahti-web's CSP
  * `frame-src` (deploy/nginx.conf); a custom `VITE_GRAFANA_URL` must be added
  * there too. */
@@ -22,27 +24,29 @@ export type GrafanaDashboard = {
   description: string;
 };
 
+type DashboardKey = 'vital' | 'overview' | 'infrastructure' | 'docker';
+
+function dashboard(
+  key: DashboardKey,
+  uid: string,
+): GrafanaDashboard & { uid: string } {
+  return {
+    uid,
+    get title() {
+      return adminT()(`admin:grafanaMonitoring.dashboards.${key}.title`);
+    },
+    get description() {
+      return adminT()(`admin:grafanaMonitoring.dashboards.${key}.description`);
+    },
+  };
+}
+
+/** Titles and descriptions are getters, so they follow a language switch. */
 export const GRAFANA_DASHBOARDS = {
-  vital: {
-    uid: 'tahti-vital-services',
-    title: 'Vital services',
-    description: 'API health, dependencies, and blackbox probes.',
-  },
-  overview: {
-    uid: 'tahti-overview',
-    title: 'Lab overview',
-    description: 'App metrics, users, Stripe, storage, tracks, registrations.',
-  },
-  infrastructure: {
-    uid: 'tahti-infrastructure',
-    title: 'Infrastructure',
-    description: 'Hosts, CPU, memory, disk, containers, and public probes.',
-  },
-  docker: {
-    uid: 'vimage-docker-os-metrics',
-    title: 'Docker & OS',
-    description: 'Per-container CPU/memory/network on the lab host.',
-  },
+  vital: dashboard('vital', 'tahti-vital-services'),
+  overview: dashboard('overview', 'tahti-overview'),
+  infrastructure: dashboard('infrastructure', 'tahti-infrastructure'),
+  docker: dashboard('docker', 'vimage-docker-os-metrics'),
 } as const satisfies Record<string, GrafanaDashboard>;
 
 export type MonitoringService = {
@@ -57,66 +61,47 @@ export type MonitoringService = {
   description: string;
 };
 
-export const MONITORING_SERVICES: MonitoringService[] = [
-  {
-    id: 'api',
-    label: 'API',
-    logService: 'api',
-    grafana: { dashboard: 'vital', note: 'API healthy + dependency gauges' },
-    description: 'Fastify API health and dependency checks.',
-  },
-  {
-    id: 'web',
-    label: 'Web / beta',
-    logService: 'web',
-    grafana: { dashboard: 'vital', note: 'Blackbox probe for the app' },
-    description: 'Listener SPA and beta.tahti.live reachability.',
-  },
-  {
-    id: 'worker',
-    label: 'Workers',
-    logService: 'worker',
-    grafana: { dashboard: 'docker', note: 'Container CPU / memory' },
-    description: 'Background jobs (transcode, payouts, mail).',
-  },
-  {
-    id: 'chat',
-    label: 'Chat (Centrifugo)',
-    logService: 'chat',
-    grafana: { dashboard: 'vital', note: 'Centrifugo probe' },
-    description: 'Realtime chat gateway.',
-  },
-  {
-    id: 'icecast',
-    label: 'Icecast / Liquidsoap',
-    logService: 'icecast',
-    grafana: { dashboard: 'vital', note: 'Icecast probe + dependency' },
-    description: 'Radio ingest and station mounts.',
-  },
-  {
-    id: 'minio',
-    label: 'MinIO',
-    logService: 'minio',
-    grafana: { dashboard: 'vital', note: 'Storage live probe' },
-    description: 'Object storage for media and artwork.',
-  },
-  {
-    id: 'postgres',
-    label: 'Postgres',
-    logService: 'postgres',
-    grafana: { dashboard: 'infrastructure', note: 'Host + backup alerts' },
-    description: 'Primary database and backup age alerts.',
-  },
-  {
-    id: 'redis',
-    label: 'Redis',
-    logService: 'redis',
+type ServiceId =
+  | 'api'
+  | 'web'
+  | 'worker'
+  | 'chat'
+  | 'icecast'
+  | 'minio'
+  | 'postgres'
+  | 'redis';
+
+function service(
+  id: ServiceId,
+  label: string,
+  dashboard: keyof typeof GRAFANA_DASHBOARDS,
+): MonitoringService {
+  return {
+    id,
+    label,
+    logService: id,
     grafana: {
-      dashboard: 'infrastructure',
-      note: 'Queue / cache host metrics',
+      dashboard,
+      get note() {
+        return adminT()(`admin:grafanaMonitoring.services.${id}.note`);
+      },
     },
-    description: 'Queues and cache.',
-  },
+    get description() {
+      return adminT()(`admin:grafanaMonitoring.services.${id}.description`);
+    },
+  };
+}
+
+/** Labels are product names; notes and descriptions are translated getters. */
+export const MONITORING_SERVICES: MonitoringService[] = [
+  service('api', 'API', 'vital'),
+  service('web', 'Web / beta', 'vital'),
+  service('worker', 'Workers', 'docker'),
+  service('chat', 'Chat (Centrifugo)', 'vital'),
+  service('icecast', 'Icecast / Liquidsoap', 'vital'),
+  service('minio', 'MinIO', 'vital'),
+  service('postgres', 'Postgres', 'infrastructure'),
+  service('redis', 'Redis', 'infrastructure'),
 ];
 
 function withQuery(

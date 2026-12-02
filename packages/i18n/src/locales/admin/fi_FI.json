@@ -2418,5 +2418,59 @@
     "degraded": "Heikentynyt",
     "unknown": "Tuntematon",
     "skipped": "Ohitettu"
+  },
+  "grafanaMonitoring": {
+    "dashboards": {
+      "vital": {
+        "title": "Elintärkeät palvelut",
+        "description": "API:n kunto, riippuvuudet ja blackbox-mittaukset."
+      },
+      "overview": {
+        "title": "Labran yleiskuva",
+        "description": "Sovelluksen mittarit, käyttäjät, Stripe, tallennustila, kappaleet, rekisteröitymiset."
+      },
+      "infrastructure": {
+        "title": "Infrastruktuuri",
+        "description": "Palvelimet, suoritin, muisti, levy, kontit ja julkiset mittaukset."
+      },
+      "docker": {
+        "title": "Docker ja käyttöjärjestelmä",
+        "description": "Konttikohtainen suoritin, muisti ja verkko labran palvelimella."
+      }
+    },
+    "services": {
+      "api": {
+        "note": "API:n kunto + riippuvuusmittarit",
+        "description": "Fastify-API:n kunto ja riippuvuustarkistukset."
+      },
+      "web": {
+        "note": "Sovelluksen blackbox-mittaus",
+        "description": "Kuuntelijasovelluksen ja beta.tahti.liven tavoitettavuus."
+      },
+      "worker": {
+        "note": "Kontin suoritin / muisti",
+        "description": "Taustatyöt (transkoodaus, maksut, sähköposti)."
+      },
+      "chat": {
+        "note": "Centrifugo-mittaus",
+        "description": "Reaaliaikaisen chatin yhdyskäytävä."
+      },
+      "icecast": {
+        "note": "Icecast-mittaus + riippuvuus",
+        "description": "Radion vastaanotto ja asemien mountit."
+      },
+      "minio": {
+        "note": "Tallennustilan elävyysmittaus",
+        "description": "Objektitallennus medialle ja kansikuville."
+      },
+      "postgres": {
+        "note": "Palvelin- ja varmuuskopiohälytykset",
+        "description": "Päätietokanta ja varmuuskopioiden ikähälytykset."
+      },
+      "redis": {
+        "note": "Jono- ja välimuistipalvelimen mittarit",
+        "description": "Jonot ja välimuisti."
+      }
+    }
   }
 }

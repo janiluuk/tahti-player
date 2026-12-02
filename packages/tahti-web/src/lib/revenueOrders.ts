@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FanSubPayout } from '../api/revenue';
 import type { RevelatorRoyaltyReportRow } from '../api/studio-types';
 
@@ -23,7 +25,7 @@ export function mergeRevenueOrders(
       date: new Date(payout.paidAt ?? payout.createdAt),
       description: payout.tierName.startsWith('Track purchase')
         ? payout.tierName
-        : `Fan-sub — ${payout.tierName}`,
+        : i18n.t('web:revenueOrders.fanSub', { tier: payout.tierName }),
       grossCents: payout.grossCents,
       netCents: payout.netToArtistCents,
       state: payout.state,
@@ -31,7 +33,9 @@ export function mergeRevenueOrders(
     ...royalties.map((royalty) => ({
       id: royalty.id,
       date: new Date(royalty.periodEnd),
-      description: `Distribution royalties — ${royalty.releaseTitle}`,
+      description: i18n.t('web:revenueOrders.royalties', {
+        release: royalty.releaseTitle,
+      }),
       grossCents: null,
       netCents: royalty.amountCents,
       state: 'PAID',

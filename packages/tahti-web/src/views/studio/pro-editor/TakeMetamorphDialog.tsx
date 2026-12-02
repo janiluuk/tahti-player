@@ -51,9 +51,12 @@ const loadTakeFromApi: TakeLoader = async (soundId, versionId, ctx) => {
   return ctx.decodeAudioData(await res.arrayBuffer());
 };
 
-const CURVE_OPTIONS = (Object.keys(MORPH_CURVE_LABELS) as MorphCurve[]).map(
-  (id) => ({ id, label: MORPH_CURVE_LABELS[id] }),
-);
+function curveOptions() {
+  return (Object.keys(MORPH_CURVE_LABELS) as MorphCurve[]).map((id) => ({
+    id,
+    label: MORPH_CURVE_LABELS[id],
+  }));
+}
 
 type Rendered = { key: string; buffer: AudioBuffer };
 
@@ -284,13 +287,13 @@ export function TakeMetamorphDialog({
               value={amountPct}
               onValueChange={setAmountPct}
               showValue
-              startLabel="First take"
-              endLabel="Second take"
+              startLabel={t('takeMetamorphCurves.firstTake')}
+              endLabel={t('takeMetamorphCurves.secondTake')}
             />
             <div className="grid items-end gap-3 sm:grid-cols-2">
               <Select
                 label={t('takeMetamorph.crossfadeCurve')}
-                options={CURVE_OPTIONS}
+                options={curveOptions()}
                 value={curve}
                 onValueChange={(id) => setCurve(id as MorphCurve)}
               />

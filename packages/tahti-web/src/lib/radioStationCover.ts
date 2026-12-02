@@ -98,7 +98,7 @@ export async function persistRadioStationCover(input: {
   if (!presetId) {
     return wroteLocal
       ? { ok: true }
-      : { ok: false, error: 'Station not found' };
+      : { ok: false, error: i18n.t('web:radioStation.notFoundTitle') };
   }
 
   const result = await patchAdminInternetRadioPreset(presetId, {

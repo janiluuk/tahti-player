@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { NewsletterDelivery } from '../api/studio-extras/posts';
 import { dateLocaleTag } from './locale';
 
@@ -14,18 +16,23 @@ export function newsletterDeliverySummary(
   if (total === 0) {
     return null;
   }
+  const n = (value: number) => value.toLocaleString(dateLocaleTag());
   const parts = [
-    `Delivered to ${delivery.sent.toLocaleString(dateLocaleTag())}`,
+    i18n.t('web:newsletterDelivery.delivered', { count: n(delivery.sent) }),
   ];
   if (delivery.failed > 0) {
-    parts.push(`${delivery.failed.toLocaleString(dateLocaleTag())} failed`);
+    parts.push(
+      i18n.t('web:newsletterDelivery.failed', { count: n(delivery.failed) }),
+    );
   }
   if (delivery.bounced > 0) {
-    parts.push(`${delivery.bounced.toLocaleString(dateLocaleTag())} bounced`);
+    parts.push(
+      i18n.t('web:newsletterDelivery.bounced', { count: n(delivery.bounced) }),
+    );
   }
   if (delivery.queued > 0) {
     parts.push(
-      `${delivery.queued.toLocaleString(dateLocaleTag())} still sending`,
+      i18n.t('web:newsletterDelivery.sending', { count: n(delivery.queued) }),
     );
   }
   return parts.join(' · ');

@@ -1,4 +1,4 @@
-import type { TFunction } from '@tahti-player/i18n';
+import { i18n, type TFunction } from '@tahti-player/i18n';
 
 import { webT } from './webT';
 
@@ -10,16 +10,15 @@ export type ChatErrorAction = 'subscribe' | 'captcha' | 'chat_off' | null;
 
 export type ChatError = { message: string; action: ChatErrorAction };
 
-export const CHAT_OFF_MESSAGE = 'The artist has turned chat off.';
-
-const GENERIC_MESSAGE =
-  'Something went wrong with chat. Try again in a moment.';
+export function chatOffMessage(): string {
+  return i18n.t('web:chatErrors.chatOff');
+}
 
 // Keys are the `error` strings the chat token and publish routes send
 // (../tahti-org apps/api/src/routes/chat/token.ts, message.ts and react.ts).
 function known(t: TFunction<'web'>): Record<string, ChatError> {
   return {
-    chat_disabled: { message: CHAT_OFF_MESSAGE, action: 'chat_off' },
+    chat_disabled: { message: chatOffMessage(), action: 'chat_off' },
     subscribers_only: {
       message: t('chatErrors.onlyFanSubscribersCanPost'),
       action: 'subscribe',
@@ -75,7 +74,7 @@ export function isKnownChatError(err: unknown): boolean {
 /** Turns a chat API error code into a sentence; never echoes the raw code. */
 export function chatErrorFor(
   err: unknown,
-  fallback: string = GENERIC_MESSAGE,
+  fallback: string = i18n.t('web:chatErrors.generic'),
 ): ChatError {
   return knownError(err) ?? { message: fallback, action: null };
 }

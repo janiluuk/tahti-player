@@ -34,17 +34,14 @@ import {
 const PERK_OPTIONS = [
   {
     key: 'FAN_CHAT',
-    label: FAN_TIER_PERK_LABELS.FAN_CHAT,
     icon: <MessageCircleIcon size={14} aria-hidden />,
   },
   {
     key: 'FAN_NEWSLETTER',
-    label: FAN_TIER_PERK_LABELS.FAN_NEWSLETTER,
     icon: <NewspaperIcon size={14} aria-hidden />,
   },
   {
     key: 'EARLY_ACCESS',
-    label: FAN_TIER_PERK_LABELS.EARLY_ACCESS,
     icon: <SparklesIcon size={14} aria-hidden />,
   },
 ] as const;
@@ -260,7 +257,7 @@ export function FanTiersEditor() {
               multiple
               items={PERK_OPTIONS.map((p) => ({
                 id: p.key,
-                label: p.label,
+                label: FAN_TIER_PERK_LABELS[p.key],
                 icon: p.icon,
               }))}
               selected={perks}

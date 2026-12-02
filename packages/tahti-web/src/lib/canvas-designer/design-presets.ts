@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 export type CanvasDesignPreset = {
   id: string;
   label: string;
@@ -11,12 +13,28 @@ export type CanvasDesignPreset = {
   maxStrokeWidth: number;
 };
 
+/** Name and description are getters, so they follow a language switch. */
+type PresetId =
+  'weave-silk' | 'kaleidoscope' | 'mandala' | 'spirograph' | 'nebula';
+
+function preset(
+  id: PresetId,
+  config: Omit<CanvasDesignPreset, 'id' | 'label' | 'description'>,
+): CanvasDesignPreset {
+  return {
+    id,
+    ...config,
+    get label() {
+      return i18n.t(`web:coverArtStyles.${id}.label`);
+    },
+    get description() {
+      return i18n.t(`web:coverArtStyles.${id}.description`);
+    },
+  };
+}
+
 export const DESIGN_PRESETS: CanvasDesignPreset[] = [
-  {
-    id: 'weave-silk',
-    label: 'Weave Silk',
-    description:
-      'Symmetrical flower-of-life fractal tracers with glowing trails',
+  preset('weave-silk', {
     symmetryAxes: 8,
     trailLength: 0.975,
     baseAngle: 0.35,
@@ -24,11 +42,8 @@ export const DESIGN_PRESETS: CanvasDesignPreset[] = [
     noiseFactor: 1.6,
     colorShiftSpeed: 0.008,
     maxStrokeWidth: 4,
-  },
-  {
-    id: 'kaleidoscope',
-    label: 'Kaleidoscope',
-    description: 'Sharp mirrored geometry with crisp lines and vivid colors',
+  }),
+  preset('kaleidoscope', {
     symmetryAxes: 6,
     trailLength: 0.985,
     baseAngle: 0.25,
@@ -36,11 +51,8 @@ export const DESIGN_PRESETS: CanvasDesignPreset[] = [
     noiseFactor: 1.0,
     colorShiftSpeed: 0.015,
     maxStrokeWidth: 3,
-  },
-  {
-    id: 'mandala',
-    label: 'Mandala',
-    description: 'Soft concentric circles blooming from center point',
+  }),
+  preset('mandala', {
     symmetryAxes: 12,
     trailLength: 0.98,
     baseAngle: 0.5,
@@ -48,11 +60,8 @@ export const DESIGN_PRESETS: CanvasDesignPreset[] = [
     noiseFactor: 0.8,
     colorShiftSpeed: 0.005,
     maxStrokeWidth: 2.5,
-  },
-  {
-    id: 'spirograph',
-    label: 'Spirograph',
-    description: 'Geometric gear-based curves with mathematical precision',
+  }),
+  preset('spirograph', {
     symmetryAxes: 4,
     trailLength: 0.96,
     baseAngle: 0.15,
@@ -60,12 +69,8 @@ export const DESIGN_PRESETS: CanvasDesignPreset[] = [
     noiseFactor: 2.0,
     colorShiftSpeed: 0.012,
     maxStrokeWidth: 2,
-  },
-  {
-    id: 'nebula',
-    label: 'Nebula',
-    description:
-      'Ethereal cloud-like swirls with heavy bloom and soft diffusion',
+  }),
+  preset('nebula', {
     symmetryAxes: 5,
     trailLength: 0.99,
     baseAngle: 0.42,
@@ -73,7 +78,7 @@ export const DESIGN_PRESETS: CanvasDesignPreset[] = [
     noiseFactor: 2.5,
     colorShiftSpeed: 0.003,
     maxStrokeWidth: 6,
-  },
+  }),
 ];
 
 export function getDesignPreset(id: string): CanvasDesignPreset {

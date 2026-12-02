@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 const DIRECT = 'Direct';
 const OTHER = 'Other';
 const URL_MAX = 48;
@@ -24,14 +26,19 @@ export function referrerSourceLabel(
   mode: 'host' | 'url',
   locale: string,
 ): string {
-  const listens = `${count.toLocaleString(locale)} ${count === 1 ? 'listen' : 'listens'}`;
+  const listens = i18n.t('web:referrerSource.listens', {
+    count,
+    formatted: count.toLocaleString(locale),
+  });
   if (name === DIRECT) {
-    return `Direct or unknown · ${listens}`;
+    return `${i18n.t('web:referrerSource.direct')} · ${listens}`;
   }
   if (name === OTHER) {
-    return mode === 'url'
-      ? `Other pages · ${listens}`
-      : `Other sites · ${listens}`;
+    return `${
+      mode === 'url'
+        ? i18n.t('web:referrerSource.otherPages')
+        : i18n.t('web:referrerSource.otherSites')
+    } · ${listens}`;
   }
   const shown = mode === 'url' ? truncateReferrerLabel(name) : name;
   return `${shown} · ${listens}`;

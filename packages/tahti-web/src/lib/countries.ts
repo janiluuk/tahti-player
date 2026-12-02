@@ -1,63 +1,86 @@
+import { dateLocaleTag } from './locale';
+
 /** ISO 3166-1 alpha-2 codes for the countries listeners/artists most
  * commonly sign up from. Not exhaustive — good enough for a profile field
  * that's optional and editable later, without shipping all ~249 entries. */
-export const COUNTRIES: { code: string; name: string }[] = [
-  { code: 'FI', name: 'Finland' },
-  { code: 'SE', name: 'Sweden' },
-  { code: 'NO', name: 'Norway' },
-  { code: 'DK', name: 'Denmark' },
-  { code: 'IS', name: 'Iceland' },
-  { code: 'EE', name: 'Estonia' },
-  { code: 'LV', name: 'Latvia' },
-  { code: 'LT', name: 'Lithuania' },
-  { code: 'DE', name: 'Germany' },
-  { code: 'NL', name: 'Netherlands' },
-  { code: 'BE', name: 'Belgium' },
-  { code: 'FR', name: 'France' },
-  { code: 'GB', name: 'United Kingdom' },
-  { code: 'IE', name: 'Ireland' },
-  { code: 'ES', name: 'Spain' },
-  { code: 'PT', name: 'Portugal' },
-  { code: 'IT', name: 'Italy' },
-  { code: 'CH', name: 'Switzerland' },
-  { code: 'AT', name: 'Austria' },
-  { code: 'PL', name: 'Poland' },
-  { code: 'CZ', name: 'Czechia' },
-  { code: 'SK', name: 'Slovakia' },
-  { code: 'HU', name: 'Hungary' },
-  { code: 'RO', name: 'Romania' },
-  { code: 'BG', name: 'Bulgaria' },
-  { code: 'GR', name: 'Greece' },
-  { code: 'HR', name: 'Croatia' },
-  { code: 'SI', name: 'Slovenia' },
-  { code: 'UA', name: 'Ukraine' },
-  { code: 'RU', name: 'Russia' },
-  { code: 'US', name: 'United States' },
-  { code: 'CA', name: 'Canada' },
-  { code: 'MX', name: 'Mexico' },
-  { code: 'BR', name: 'Brazil' },
-  { code: 'AR', name: 'Argentina' },
-  { code: 'CL', name: 'Chile' },
-  { code: 'CO', name: 'Colombia' },
-  { code: 'AU', name: 'Australia' },
-  { code: 'NZ', name: 'New Zealand' },
-  { code: 'JP', name: 'Japan' },
-  { code: 'KR', name: 'South Korea' },
-  { code: 'CN', name: 'China' },
-  { code: 'IN', name: 'India' },
-  { code: 'SG', name: 'Singapore' },
-  { code: 'ID', name: 'Indonesia' },
-  { code: 'PH', name: 'Philippines' },
-  { code: 'TH', name: 'Thailand' },
-  { code: 'VN', name: 'Vietnam' },
-  { code: 'ZA', name: 'South Africa' },
-  { code: 'NG', name: 'Nigeria' },
-  { code: 'KE', name: 'Kenya' },
-  { code: 'EG', name: 'Egypt' },
-  { code: 'IL', name: 'Israel' },
-  { code: 'TR', name: 'Turkey' },
-  { code: 'AE', name: 'United Arab Emirates' },
+const COUNTRY_CODES = [
+  'FI',
+  'SE',
+  'NO',
+  'DK',
+  'IS',
+  'EE',
+  'LV',
+  'LT',
+  'DE',
+  'NL',
+  'BE',
+  'FR',
+  'GB',
+  'IE',
+  'ES',
+  'PT',
+  'IT',
+  'CH',
+  'AT',
+  'PL',
+  'CZ',
+  'SK',
+  'HU',
+  'RO',
+  'BG',
+  'GR',
+  'HR',
+  'SI',
+  'UA',
+  'RU',
+  'US',
+  'CA',
+  'MX',
+  'BR',
+  'AR',
+  'CL',
+  'CO',
+  'AU',
+  'NZ',
+  'JP',
+  'KR',
+  'CN',
+  'IN',
+  'SG',
+  'ID',
+  'PH',
+  'TH',
+  'VN',
+  'ZA',
+  'NG',
+  'KE',
+  'EG',
+  'IL',
+  'TR',
+  'AE',
 ] as const;
+
+/** Names come from `Intl.DisplayNames` in the current UI language. */
+export const COUNTRIES: { code: string; name: string }[] = COUNTRY_CODES.map(
+  (code) => ({
+    code,
+    get name() {
+      return localCountryName(code);
+    },
+  }),
+);
+
+function localCountryName(code: string): string {
+  try {
+    return (
+      new Intl.DisplayNames([dateLocaleTag()], { type: 'region' }).of(code) ??
+      code
+    );
+  } catch {
+    return code;
+  }
+}
 
 /** ISO 3166-1 alpha-2 code → regional indicator flag emoji (e.g. "FI" → "🇫🇮"). */
 export function flagEmoji(code: string | null | undefined): string {
@@ -75,10 +98,7 @@ export function countryName(code: string | null | undefined): string {
   if (!code) {
     return '';
   }
-  return (
-    COUNTRIES.find((c) => c.code === code.toUpperCase())?.name ??
-    code.toUpperCase()
-  );
+  return localCountryName(code.toUpperCase());
 }
 
 /** "🇫🇮 Finland" — flag + name, for display labels and select options. */

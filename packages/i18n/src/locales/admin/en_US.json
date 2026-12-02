@@ -2418,5 +2418,59 @@
     "degraded": "Degraded",
     "unknown": "Unknown",
     "skipped": "Skipped"
+  },
+  "grafanaMonitoring": {
+    "dashboards": {
+      "vital": {
+        "title": "Vital services",
+        "description": "API health, dependencies, and blackbox probes."
+      },
+      "overview": {
+        "title": "Lab overview",
+        "description": "App metrics, users, Stripe, storage, tracks, registrations."
+      },
+      "infrastructure": {
+        "title": "Infrastructure",
+        "description": "Hosts, CPU, memory, disk, containers, and public probes."
+      },
+      "docker": {
+        "title": "Docker & OS",
+        "description": "Per-container CPU/memory/network on the lab host."
+      }
+    },
+    "services": {
+      "api": {
+        "note": "API healthy + dependency gauges",
+        "description": "Fastify API health and dependency checks."
+      },
+      "web": {
+        "note": "Blackbox probe for the app",
+        "description": "Listener SPA and beta.tahti.live reachability."
+      },
+      "worker": {
+        "note": "Container CPU / memory",
+        "description": "Background jobs (transcode, payouts, mail)."
+      },
+      "chat": {
+        "note": "Centrifugo probe",
+        "description": "Realtime chat gateway."
+      },
+      "icecast": {
+        "note": "Icecast probe + dependency",
+        "description": "Radio ingest and station mounts."
+      },
+      "minio": {
+        "note": "Storage live probe",
+        "description": "Object storage for media and artwork."
+      },
+      "postgres": {
+        "note": "Host + backup alerts",
+        "description": "Primary database and backup age alerts."
+      },
+      "redis": {
+        "note": "Queue / cache host metrics",
+        "description": "Queues and cache."
+      }
+    }
   }
 }

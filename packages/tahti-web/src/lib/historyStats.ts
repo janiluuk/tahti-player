@@ -1,4 +1,4 @@
-import type { TFunction } from '@tahti-player/i18n';
+import { i18n, type TFunction } from '@tahti-player/i18n';
 
 import type { HistoryEntry } from '../stores/libraryStore';
 import { dateLocaleTag } from './locale';
@@ -177,7 +177,7 @@ export function topArtists(
   const byArtist = new Map<string, HistoryTopListEntry>();
   for (const e of entries) {
     const p = e.playable;
-    const key = p.artist || 'Unknown artist';
+    const key = p.artist || i18n.t('web:studioEditorList.unknownArtist');
     const existing = byArtist.get(key);
     if (existing) {
       existing.value += entryMs(e);

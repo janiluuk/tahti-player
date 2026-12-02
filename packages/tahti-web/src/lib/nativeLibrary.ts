@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { TahtiPlayable } from '../api/types';
 import type {
   NativeFacetGroup,
@@ -27,7 +29,7 @@ export function playableFromNativeTrack(
     id: `local:${track.id}`,
     kind: 'sound',
     title: track.title,
-    artist: track.artist || 'Unknown artist',
+    artist: track.artist || i18n.t('web:studioEditorList.unknownArtist'),
     streamUrl,
     protocol: 'https',
     sourceProvider: 'local',

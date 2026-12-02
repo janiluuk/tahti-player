@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 export type StreamFailureReason =
   'http' | 'unsupported' | 'unreachable' | 'timeout';
 
@@ -18,14 +20,16 @@ export function streamFailureLabel(failure: StreamFailure): string {
   switch (failure.reason) {
     case 'http':
       return failure.status
-        ? `Server error (HTTP ${failure.status})`
-        : 'Server error';
+        ? i18n.t('web:streamFailure.httpLabelStatus', {
+            status: failure.status,
+          })
+        : i18n.t('web:streamFailure.httpLabel');
     case 'unsupported':
-      return 'Unsupported format';
+      return i18n.t('web:streamFailure.unsupportedLabel');
     case 'timeout':
-      return 'Timed out';
+      return i18n.t('web:streamFailure.timeoutLabel');
     case 'unreachable':
-      return 'Can’t connect';
+      return i18n.t('web:streamFailure.unreachableLabel');
   }
 }
 
@@ -34,14 +38,18 @@ export function streamFailureDescription(failure: StreamFailure): string {
   switch (failure.reason) {
     case 'http':
       return failure.status
-        ? `The station’s server answered with HTTP ${failure.status}.`
-        : 'The station’s server answered with an error.';
+        ? i18n.t('web:streamFailure.httpDescriptionStatus', {
+            status: failure.status,
+          })
+        : i18n.t('web:streamFailure.httpDescription');
     case 'unsupported':
-      return 'This browser can’t play the station’s stream format.';
+      return i18n.t('web:streamFailure.unsupportedDescription');
     case 'timeout':
-      return `The stream didn’t start within ${STREAM_START_TIMEOUT_MS / 1000} seconds.`;
+      return i18n.t('web:streamFailure.timeoutDescription', {
+        seconds: STREAM_START_TIMEOUT_MS / 1000,
+      });
     case 'unreachable':
-      return 'Couldn’t reach the stream. It may be offline, or its server may not allow web players.';
+      return i18n.t('web:streamFailure.unreachableDescription');
   }
 }
 
