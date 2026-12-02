@@ -17,6 +17,11 @@
 //!   since the previous import of the same iTunes track is added
 //!   (`library_itunes_tracks`). Running the same import twice adds nothing.
 //! - A playlist already imported (`library_itunes_playlists`) is left alone.
+//!
+//! Rekordbox, Traktor and Serato collections go through the same pipeline:
+//! their readers produce the same `XmlLibrary`, with track and playlist ids
+//! prefixed by the source (`rekordbox:...`) so the bookkeeping tables keep
+//! each source apart. Their cue points go to `dj_cues::store_imported_cues`.
 
 use std::collections::{HashMap, HashSet};
 use std::ffi::OsString;
@@ -29,8 +34,10 @@ use unicode_normalization::UnicodeNormalization;
 
 use super::backup::{free_playlist_name, map_path, under, RootMapping};
 use super::catalog::{apply_edits_on, tag_id_for, EditField, FieldEdit};
+use super::dj_cues::store_imported_cues;
+use super::dj_import::{common_folder, read_file_cues, read_library, LibraryFormat};
 use super::import::IMPORT_BATCH;
-use super::itunes_xml::{location_to_path, parse_library, XmlLibrary, XmlTrack};
+use super::itunes_xml::{location_to_path, XmlLibrary, XmlTrack};
 use super::playlists::{insert_entry, RawEntry};
 use super::{import_batch, is_supported_audio_file, pool, ImportResult};
 pub use super::itunes_report::{
@@ -41,12 +48,12 @@ pub const LOVED_TAG: &str = "Loved";
 const FOLDER_SEPARATOR: &str = " / ";
 /// Unresolved tracks listed by name; a larger remainder is only counted.
 const UNRESOLVED_KEPT: usize = 10_000;
-const PROGRESS_EVENT: &str = "library://itunes-import-progress";
+pub(super) const PROGRESS_EVENT: &str = "library://itunes-import-progress";
 const ERRORS_KEPT: usize = 50;
 const OVERLAY_CHUNK: usize = 500;
 
 #[derive(Debug, Clone, PartialEq)]
-enum Status {
+pub(super) enum Status {
     /// No `file://` location: a stream or a cloud-only item.
     NotLocal,
     Unsupported,
@@ -56,11 +63,11 @@ enum Status {
 }
 
 #[derive(Debug, Clone)]
-struct Planned {
-    status: Status,
-    path: Option<String>,
+pub(super) struct Planned {
+    pub(super) status: Status,
+    pub(super) path: Option<String>,
     /// Another XML track already resolved to the same file.
-    duplicate: bool,
+    pub(super) duplicate: bool,
 }
 
 fn nfc(text: &str) -> String {
@@ -161,13 +168,9 @@ fn plan_tracks(library: &XmlLibrary, mappings: &[RootMapping], catalog: &HashMap
         .collect()
 }
 
-fn read_library(source: &Path) -> Result<XmlLibrary, String> {
-    let file = std::fs::File::open(source).map_err(|e| format!("Could not read the file: {e}"))?;
-    parse_library(std::io::BufReader::with_capacity(1 << 16, file))
-}
-
 async fn load_and_plan(
     pool: &SqlitePool,
+    format: LibraryFormat,
     source: &Path,
     mappings: &[RootMapping],
 ) -> Result<(XmlLibrary, Vec<Planned>), String> {
@@ -175,8 +178,9 @@ async fn load_and_plan(
     let source = source.to_path_buf();
     let mappings = mappings.to_vec();
     tauri::async_runtime::spawn_blocking(move || {
-        let library = read_library(&source)?;
+        let mut library = read_library(format, &source)?;
         let plans = plan_tracks(&library, &mappings, &catalog);
+        read_file_cues(format, &mut library, &plans);
         Ok::<_, String>((library, plans))
     })
     .await
@@ -203,7 +207,16 @@ async fn imported_playlist_ids(pool: &SqlitePool) -> Result<HashSet<String>, Str
 }
 
 pub async fn preview(pool: &SqlitePool, source: &Path, mappings: &[RootMapping]) -> Result<ItunesPreview, String> {
-    let (library, plans) = load_and_plan(pool, source, mappings).await?;
+    preview_format(pool, LibraryFormat::Itunes, source, mappings).await
+}
+
+pub async fn preview_format(
+    pool: &SqlitePool,
+    format: LibraryFormat,
+    source: &Path,
+    mappings: &[RootMapping],
+) -> Result<ItunesPreview, String> {
+    let (library, plans) = load_and_plan(pool, format, source, mappings).await?;
     let known: HashSet<String> = sqlx::query_scalar("SELECT persistent_id FROM library_itunes_tracks WHERE track_id IS NOT NULL")
         .fetch_all(pool)
         .await
@@ -211,7 +224,10 @@ pub async fn preview(pool: &SqlitePool, source: &Path, mappings: &[RootMapping])
         .into_iter()
         .collect();
     let imported_playlists = imported_playlist_ids(pool).await?;
-    let music_folder = library.music_folder.as_deref().and_then(location_to_path);
+    let music_folder = library.music_folder.as_deref().and_then(location_to_path).or_else(|| {
+        let decoded: Vec<String> = library.tracks.iter().filter_map(|t| t.location.as_deref().and_then(location_to_path)).collect();
+        common_folder(decoded.iter().map(String::as_str))
+    });
     let music_folder_missing = music_folder
         .as_deref()
         .is_some_and(|folder| !Path::new(&map_path(folder, mappings)).is_dir());
@@ -244,10 +260,12 @@ pub async fn preview(pool: &SqlitePool, source: &Path, mappings: &[RootMapping])
             }
             Status::InCatalog(_) => {
                 out.tracks_in_catalog += 1;
+                out.cues += track.cues.len();
                 continue;
             }
             Status::ToImport => {
                 out.tracks_to_import += 1;
+                out.cues += track.cues.len();
                 continue;
             }
         };
@@ -463,13 +481,16 @@ async fn apply_overlay(
     if !edits.is_empty() {
         result.fields_filled += apply_edits_on(conn, &[id.to_owned()], &edits).await?.len();
     }
+    if fill_tags && !track.cues.is_empty() {
+        store_imported_cues(conn, id, &track.cues).await?;
+    }
 
     let bpm: Option<f64> = row.get(13);
-    if let Some(value) = track.bpm.filter(|v| (30..=300).contains(v)) {
+    if let Some(value) = track.bpm.filter(|v| (30.0..=300.0).contains(v)) {
         if bpm.is_none() {
             let inserted = sqlx::query("INSERT OR IGNORE INTO library_analysis_user (track_id, bpm) VALUES (?,?)")
                 .bind(id)
-                .bind(value as f64)
+                .bind(value)
                 .execute(&mut *conn)
                 .await
                 .map_err(err)?
@@ -520,6 +541,7 @@ fn folder_chain(library: &XmlLibrary, parent: Option<&str>) -> Vec<String> {
 
 async fn import_playlists(
     pool: &SqlitePool,
+    format: LibraryFormat,
     library: &XmlLibrary,
     plans: &[Planned],
     ids: &[Option<String>],
@@ -539,7 +561,7 @@ async fn import_playlists(
         let folders = folder_chain(library, playlist.parent_persistent_id.as_deref());
         let own = if playlist.name.is_empty() { "Untitled playlist".to_owned() } else { playlist.name.clone() };
         let wanted: String = folders.iter().cloned().chain([own]).collect::<Vec<_>>().join(FOLDER_SEPARATOR);
-        let name = free_playlist_name(pool, &wanted, "iTunes").await?;
+        let name = free_playlist_name(pool, &wanted, format.label()).await?;
         if name != wanted {
             result.playlists_renamed += 1;
         }
@@ -607,7 +629,17 @@ pub async fn commit_with_progress(
     mappings: &[RootMapping],
     progress: &Progress<'_>,
 ) -> Result<ItunesImportResult, String> {
-    let (library, plans) = load_and_plan(pool, source, mappings).await?;
+    commit_format(pool, LibraryFormat::Itunes, source, mappings, progress).await
+}
+
+pub async fn commit_format(
+    pool: &SqlitePool,
+    format: LibraryFormat,
+    source: &Path,
+    mappings: &[RootMapping],
+    progress: &Progress<'_>,
+) -> Result<ItunesImportResult, String> {
+    let (library, plans) = load_and_plan(pool, format, source, mappings).await?;
     let mut result = ItunesImportResult::default();
     for plan in &plans {
         if plan.duplicate {
@@ -654,7 +686,7 @@ pub async fn commit_with_progress(
     }
     super::analysis::refresh_effective(pool, &bpm_ids).await?;
 
-    import_playlists(pool, &library, &plans, &ids, &mut result, progress).await?;
+    import_playlists(pool, format, &library, &plans, &ids, &mut result, progress).await?;
     Ok(result)
 }
 

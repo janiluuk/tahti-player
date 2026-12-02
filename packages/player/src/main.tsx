@@ -9,6 +9,8 @@ import { getCurrentWebview } from '@tauri-apps/api/webview';
 import type { TahtiNativeCapabilities } from '../../tahti-web/src/lib/nativeCapabilities';
 import {
   withReadCache,
+  type NativeDjFormat,
+  type NativeItunesImport,
   type NativeItunesImportProgress,
   type NativeLibraryImportProgress,
   type NativeProviderImportProgress,
@@ -32,6 +34,47 @@ import '../../tahti-web/src/styles.css';
 
 const nativeCapabilities: TahtiNativeCapabilities = { localLibrary: true };
 globalThis.__TAHTI_NATIVE_CAPABILITIES__ = nativeCapabilities;
+/** iTunes and DJ imports report progress on the same event; one runs at a time. */
+function onItunesImportProgress(
+  listener: (progress: NativeItunesImportProgress) => void,
+): () => void {
+  let unlisten: (() => void) | undefined;
+  let disposed = false;
+  void listen<NativeItunesImportProgress>(
+    'library://itunes-import-progress',
+    (event) => listener(event.payload),
+  ).then((dispose) => {
+    if (disposed) {
+      dispose();
+    } else {
+      unlisten = dispose;
+    }
+  });
+  return () => {
+    disposed = true;
+    unlisten?.();
+  };
+}
+
+function djImporter(format: NativeDjFormat): NativeItunesImport {
+  return {
+    async pick() {
+      return unwrapResult(await commands.libraryDjPick(format));
+    },
+    async preview(sourcePath, mappings) {
+      return unwrapResult(
+        await commands.libraryDjPreview(format, sourcePath, mappings),
+      );
+    },
+    async commit(sourcePath, mappings) {
+      return unwrapResult(
+        await commands.libraryDjCommit(format, sourcePath, mappings),
+      );
+    },
+    onProgress: onItunesImportProgress,
+  };
+}
+
 const baseNativeLibrary: TahtiNativeLibrary = {
   async list(search, offset, filter, sort, filters) {
     return unwrapResult(
@@ -433,6 +476,11 @@ const baseNativeLibrary: TahtiNativeLibrary = {
       unlisten?.();
     };
   },
+  djImport: {
+    rekordbox: djImporter('rekordbox'),
+    traktor: djImporter('traktor'),
+    serato: djImporter('serato'),
+  },
   itunesImport: {
     async pick() {
       return unwrapResult(await commands.libraryItunesPick());
@@ -447,24 +495,7 @@ const baseNativeLibrary: TahtiNativeLibrary = {
         await commands.libraryItunesCommit(sourcePath, mappings),
       );
     },
-    onProgress(listener) {
-      let unlisten: (() => void) | undefined;
-      let disposed = false;
-      void listen<NativeItunesImportProgress>(
-        'library://itunes-import-progress',
-        (event) => listener(event.payload),
-      ).then((dispose) => {
-        if (disposed) {
-          dispose();
-        } else {
-          unlisten = dispose;
-        }
-      });
-      return () => {
-        disposed = true;
-        unlisten?.();
-      };
-    },
+    onProgress: onItunesImportProgress,
   },
   soulseek: {
     async getSettings() {

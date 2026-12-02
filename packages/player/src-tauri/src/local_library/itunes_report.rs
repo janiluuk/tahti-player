@@ -50,6 +50,10 @@ pub struct ItunesPreview {
     /// Library, Music, Podcasts and the other lists Music.app makes itself.
     #[specta(type = Number<usize>)]
     pub builtin_playlists_skipped: usize,
+    /// Hot cues, memory cues and loops on the tracks that will be linked or
+    /// imported (DJ software imports only).
+    #[specta(type = Number<usize>)]
+    pub cues: usize,
     /// Every XML track that will not be linked or imported (duplicates
     /// excluded), in XML order, up to `itunes_import::UNRESOLVED_KEPT`.
     pub unresolved: Vec<ItunesUnresolved>,

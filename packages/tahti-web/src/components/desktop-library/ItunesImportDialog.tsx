@@ -32,6 +32,15 @@ type Props = {
   pickFolder: () => Promise<string | null>;
   /** Called after the catalog changed, so the library list refreshes. */
   onImported: () => void;
+  /** Wording for another source (Rekordbox, Traktor, Serato); iTunes when omitted. */
+  copy?: ImportDialogCopy;
+};
+
+export type ImportDialogCopy = {
+  title: string;
+  description: string;
+  choose: string;
+  chooseAnother: string;
 };
 
 const n = (value: number) => value.toLocaleString('en-US');
@@ -265,6 +274,7 @@ function PreviewSummary({ preview }: { preview: NativeItunesPreview }) {
             t('itunesImportDialogBatch30.playlistsImportedBefore'),
             preview.playlistsAlreadyImported,
           ],
+          [t('djImport.cuePointsFound'), preview.cues ?? 0],
         ]}
       />
       <UnresolvedList tracks={preview.unresolved} total={unresolved} />
@@ -416,8 +426,15 @@ export function ItunesImportDialog({
   itunesImport,
   pickFolder,
   onImported,
+  copy,
 }: Props) {
   const { t } = useTranslation('web');
+  const text = copy ?? {
+    title: t('itunesImport.importItunesLibrary'),
+    description: t('itunesImportText.description'),
+    choose: t('itunesImport.chooseLibraryFile'),
+    chooseAnother: t('itunesImport.chooseAnotherFile'),
+  };
   const state = useItunesImport({
     isOpen,
     itunesImport,
@@ -438,10 +455,8 @@ export function ItunesImportDialog({
       onClose={() => (state.phase === 'committing' ? undefined : onClose())}
       className="max-w-xl"
     >
-      <Dialog.Title>{t('itunesImport.importItunesLibrary')}</Dialog.Title>
-      <Dialog.Description>
-        {t('itunesImportText.description')}
-      </Dialog.Description>
+      <Dialog.Title>{text.title}</Dialog.Title>
+      <Dialog.Description>{text.description}</Dialog.Description>
 
       {state.error ? <InlineError>{state.error}</InlineError> : null}
 
@@ -449,7 +464,7 @@ export function ItunesImportDialog({
         <div className="py-2">
           <Button className="gap-1.5" onClick={() => void state.pickFile()}>
             <FolderOpenIcon size={14} aria-hidden />
-            {t('itunesImport.chooseLibraryFile')}
+            {text.choose}
           </Button>
         </div>
       ) : null}
@@ -607,7 +622,7 @@ export function ItunesImportDialog({
             disabled={working}
             onClick={() => void state.pickFile()}
           >
-            {t('itunesImport.chooseAnotherFile')}
+            {text.chooseAnother}
           </Button>
         ) : null}
         {reviewing || state.phase === 'committing' ? (

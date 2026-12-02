@@ -15814,6 +15814,21 @@
       "addToRelease": "Add to a release or playlist",
       "goLive": "Go live",
       "dismiss": "Dismiss"
+    },
+    "djImport": {
+      "sectionTitle": "Import from DJ software",
+      "sectionHint": "Brings in tracks, playlists (folders become “Folder / Playlist” names), ratings, play counts and BPM from Rekordbox, Traktor or Serato. You see what will happen before anything is written, and running it again on the same export changes nothing.",
+      "rekordboxTitle": "Import Rekordbox collection",
+      "rekordboxDescription": "Reads a Rekordbox collection export (File → Export Collection in xml format). Your audio files are not changed, and tags already in a file are kept.",
+      "rekordboxChoose": "Choose Rekordbox XML…",
+      "traktorTitle": "Import Traktor collection",
+      "traktorDescription": "Reads Traktor's collection.nml (in the Traktor folder under Documents/Native Instruments). Your audio files are not changed, and tags already in a file are kept.",
+      "traktorChoose": "Choose collection.nml…",
+      "seratoTitle": "Import Serato library",
+      "seratoDescription": "Reads the _Serato_ folder (in Music, or at the top of an external drive): its crates and track details, and the cue points stored in the files. Your audio files are not changed, and tags already in a file are kept.",
+      "seratoChoose": "Choose _Serato_ folder…",
+      "chooseAnother": "Choose another",
+      "cuePointsFound": "Cue points and loops found"
     }
   },
   "studioEditor": {
