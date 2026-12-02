@@ -3,7 +3,9 @@ import { i18n } from '@tahti-player/i18n';
 import type {
   ArtistGroupRole,
   ArtistGroupSummary,
+  GroupJoinRequest,
   GroupMembershipEntry,
+  GroupSoundSubmission,
   MyArtistGroup,
   PublicGroupDetail,
 } from './groups';
@@ -15,6 +17,8 @@ type MockGroup = ArtistGroupSummary & {
   role: ArtistGroupRole | null;
   pendingJoinRequestCount: number;
   pendingSubmissionCount: number;
+  joinRequests?: GroupJoinRequest[];
+  submissions?: GroupSoundSubmission[];
 };
 
 const SEED: MockGroup[] = [
@@ -32,11 +36,27 @@ const SEED: MockGroup[] = [
     itemCount: 48,
     role: 'OWNER',
     pendingJoinRequestCount: 1,
-    pendingSubmissionCount: 0,
+    pendingSubmissionCount: 1,
     founderUsername: 'demo',
     members: [
       { username: 'demo', displayName: 'Demo Artist', role: 'OWNER' },
       { username: 'luna', displayName: 'Luna', role: 'MEMBER' },
+    ],
+    joinRequests: [
+      {
+        id: 'mock-join-request-nova',
+        user: { username: 'nova', displayName: 'Nova' },
+        createdAt: '2026-11-20T10:00:00.000Z',
+      },
+    ],
+    submissions: [
+      {
+        id: 'mock-submission-luna',
+        note: 'Sunrise edit for the Friday mix',
+        createdAt: '2026-11-21T18:30:00.000Z',
+        sound: { id: 'mock-sound-luna-sunrise', title: 'Sunrise Arp' },
+        submittedBy: { username: 'luna', displayName: 'Luna' },
+      },
     ],
   },
   {
@@ -124,11 +144,13 @@ const SEED: MockGroup[] = [
 
 let store: MockGroup[] | null = null;
 const membershipBySound = new Map<string, Set<string>>();
+const pendingBySound = new Map<string, Set<string>>();
 const pendingJoin = new Set<string>();
 
 onMockOverridesReset(() => {
   store = null;
   membershipBySound.clear();
+  pendingBySound.clear();
   pendingJoin.clear();
 });
 
@@ -137,9 +159,15 @@ function getStore(): MockGroup[] {
     store = SEED.map((row) => ({
       ...row,
       members: row.members.map((m) => ({ ...m })),
+      joinRequests: (row.joinRequests ?? []).map((r) => ({ ...r })),
+      submissions: (row.submissions ?? []).map((r) => ({ ...r })),
     }));
   }
   return store;
+}
+
+function findGroup(slug: string): MockGroup | undefined {
+  return getStore().find((row) => row.slug === slug);
 }
 
 function asMyGroup(group: MockGroup): MyArtistGroup {
@@ -232,6 +260,11 @@ export function mockJoinGroup(
   }
   group.role = 'MEMBER';
   group.memberCount += 1;
+  group.members.push({
+    username: 'demo',
+    displayName: 'Demo Artist',
+    role: 'MEMBER',
+  });
   return { ok: true, joined: true, pending: false };
 }
 
@@ -248,6 +281,7 @@ export function mockLeaveGroup(
 
 export function mockGroupMembership(_soundId: string): GroupMembershipEntry[] {
   const selected = membershipBySound.get(_soundId) ?? new Set();
+  const pending = pendingBySound.get(_soundId) ?? new Set();
   return getStore()
     .filter(
       (group): group is MockGroup & { role: ArtistGroupRole } =>
@@ -265,7 +299,7 @@ export function mockGroupMembership(_soundId: string): GroupMembershipEntry[] {
       itemCount: group.itemCount,
       member: selected.has(group.slug),
       itemId: selected.has(group.slug) ? `mock-gitem-${group.slug}` : null,
-      submissionPending: false,
+      submissionPending: pending.has(group.slug),
     }));
 }
 
@@ -280,6 +314,10 @@ export function mockSubmitGroupSound(
     return { ok: false, error: i18n.t('web:batch53.groupNotFound') };
   }
   if (group.submitPolicy === 'APPROVE' && group.role === 'MEMBER') {
+    const pending = pendingBySound.get(soundId) ?? new Set();
+    pending.add(slug);
+    pendingBySound.set(soundId, pending);
+    group.pendingSubmissionCount += 1;
     return { ok: true, added: false, pending: true, itemId: null };
   }
   const set = membershipBySound.get(soundId) ?? new Set();
@@ -354,16 +392,71 @@ export function mockFetchPublicGroup(slug: string): PublicGroupDetail | null {
   };
 }
 
-export function mockResolveJoinRequest(): { ok: true } {
+export function mockFetchGroupJoinRequests(slug: string): GroupJoinRequest[] {
+  return [...(findGroup(slug)?.joinRequests ?? [])];
+}
+
+export function mockFetchGroupSubmissions(
+  slug: string,
+): GroupSoundSubmission[] {
+  return [...(findGroup(slug)?.submissions ?? [])];
+}
+
+export function mockResolveJoinRequest(
+  slug: string,
+  requestId: string,
+  action: 'APPROVE' | 'REJECT',
+): { ok: true } {
+  const group = findGroup(slug);
+  const request = group?.joinRequests?.find((row) => row.id === requestId);
+  if (!group || !request) {
+    return { ok: true };
+  }
+  group.joinRequests = group.joinRequests?.filter(
+    (row) => row.id !== requestId,
+  );
+  group.pendingJoinRequestCount = Math.max(
+    0,
+    group.pendingJoinRequestCount - 1,
+  );
+  if (action === 'APPROVE') {
+    group.members.push({ ...request.user, role: 'MEMBER' });
+    group.memberCount += 1;
+  }
   return { ok: true };
 }
 
-export function mockApproveSubmission(): { ok: true } {
+function resolveSubmission(
+  slug: string,
+  submissionId: string,
+  approved: boolean,
+): { ok: true } {
+  const group = findGroup(slug);
+  if (!group?.submissions?.some((row) => row.id === submissionId)) {
+    return { ok: true };
+  }
+  group.submissions = group.submissions.filter(
+    (row) => row.id !== submissionId,
+  );
+  group.pendingSubmissionCount = Math.max(0, group.pendingSubmissionCount - 1);
+  if (approved) {
+    group.itemCount += 1;
+  }
   return { ok: true };
 }
 
-export function mockRejectSubmission(): { ok: true } {
-  return { ok: true };
+export function mockApproveSubmission(
+  slug: string,
+  submissionId: string,
+): { ok: true } {
+  return resolveSubmission(slug, submissionId, true);
+}
+
+export function mockRejectSubmission(
+  slug: string,
+  submissionId: string,
+): { ok: true } {
+  return resolveSubmission(slug, submissionId, false);
 }
 
 export type MockGroupMember = PublicGroupDetail['members'][number] & {

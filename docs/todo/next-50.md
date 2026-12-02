@@ -13,5 +13,4 @@ Each slice has its own file. This list is only the map. Fold a slice file when t
 39. [ ] [Finnish API notification bodies](finnish-api-notifications.md).
 42. [ ] [Board track-edit product call](board-track-edit-product-call.md) (`ui-requests-2026-11-03.md`).
 45. [ ] [Embed downloads product call](embed-downloads-product-call.md) (`listen-artist-channel-cleanup.md`).
-48. [ ] [Artist groups org deploy and e2e](artist-groups-org-e2e.md) (`artist-groups.md`).
 49. [ ] [Fans Chat live verify](fans-chat-live-verify.md) (`studio-fans-chat.md`).
