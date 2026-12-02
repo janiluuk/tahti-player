@@ -12,12 +12,16 @@ pub mod artwork_backfill;
 pub mod backup;
 pub mod catalog;
 pub mod changes;
+pub mod dj_cues;
+pub mod dj_import;
+mod dj_xml;
 pub mod import;
 pub mod import_jobs;
 pub mod itunes_import;
 pub mod itunes_report;
 pub mod itunes_xml;
 pub mod m3u;
+pub mod hot_cues;
 mod metadata;
 pub mod organize;
 pub mod playlists;
@@ -25,10 +29,13 @@ pub mod provider_import;
 pub mod provider_space;
 pub mod query;
 pub mod reconcile;
+pub mod rekordbox_xml;
 pub mod roots;
+pub mod serato_crates;
 pub mod smart_playlists;
 pub mod tag_writer;
 pub mod tracks;
+pub mod traktor_nml;
 pub mod watcher;
 
 pub use import::*;
@@ -57,6 +64,8 @@ mod import_tests;
 mod import_jobs_tests;
 #[cfg(test)]
 mod itunes_tests;
+#[cfg(test)]
+mod dj_import_tests;
 #[cfg(test)]
 mod provider_import_tests;
 #[cfg(test)]
@@ -150,6 +159,10 @@ pub struct LibraryTrack {
     pub musical_key: Option<String>,
     #[sqlx(default)]
     pub loudness_lufs: Option<f64>,
+    /// 1-10 from analysis; empty until analyzed.
+    #[sqlx(default)]
+    #[specta(type = Option<Number<i64>>)]
+    pub energy: Option<i64>,
     #[sqlx(default)]
     pub analyzed: bool,
     /// File name of the embedded cover in the artwork cache (see

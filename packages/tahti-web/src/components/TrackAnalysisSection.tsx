@@ -12,6 +12,7 @@ import {
   halveBpm,
   tempoFromTaps,
 } from '../lib/bpm';
+import { barLines, hotCueColor } from '../lib/hotCues';
 import {
   formatKey,
   keyInputError,
@@ -21,19 +22,38 @@ import {
 } from '../lib/musicalKey';
 import type {
   NativeAnalysisDetail,
+  NativeHotCue,
   NativeLibraryTrack,
   TahtiNativeLibrary,
 } from '../lib/nativeLibrary';
 import { useDjPrefsStore } from '../stores/djPrefsStore';
+import { FirstBeatEditor } from './FirstBeatEditor';
+import { HotCuePads } from './HotCuePads';
 import { runAnalysis } from './LocalLibraryAnalysis';
 
-/** Waveform of the stored peaks; decorative, the numbers below carry the meaning. */
-export function Waveform({ peaks }: { peaks: number[] }) {
+type WaveformProps = {
+  peaks: number[];
+  /** Track length in seconds; needed to place cues and bar lines. */
+  duration?: number;
+  cues?: NativeHotCue[];
+  /** Bar line positions in seconds; the first one is the grid's first beat. */
+  bars?: number[];
+};
+
+/** Waveform of the stored peaks, with bar lines and hot cue markers; decorative, the controls carry the meaning. */
+export function Waveform({
+  peaks,
+  duration = 0,
+  cues = [],
+  bars = [],
+}: WaveformProps) {
   const { t } = useTranslation('web');
   if (peaks.length === 0) {
     return null;
   }
   const height = 40;
+  const x = (seconds: number) => (seconds / duration) * peaks.length;
+  const placed = duration > 0;
   return (
     <svg
       viewBox={`0 0 ${peaks.length} ${height}`}
@@ -56,6 +76,36 @@ export function Waveform({ peaks }: { peaks: number[] }) {
           />
         );
       })}
+      {placed
+        ? bars.map((at, index) => (
+            <rect
+              key={`bar-${index}`}
+              data-testid={index === 0 ? 'first-beat-marker' : 'bar-line'}
+              x={x(at)}
+              y={0}
+              width={index === 0 ? 0.8 : 0.4}
+              height={height}
+              className={
+                index === 0 ? 'text-primary' : 'text-foreground-secondary'
+              }
+              fill="currentColor"
+              opacity={index === 0 ? 0.9 : 0.35}
+            />
+          ))
+        : null}
+      {placed
+        ? cues.map((cue) => (
+            <rect
+              key={`cue-${cue.slot}`}
+              data-testid="hot-cue-marker"
+              x={x(cue.position)}
+              y={0}
+              width={1.5}
+              height={height}
+              fill={hotCueColor(cue)}
+            />
+          ))
+        : null}
     </svg>
   );
 }
@@ -114,6 +164,29 @@ export function analysisRows(
     { label: t('trackAnalysisSectionMore.bpm'), value: bpm },
     { label: t('trackAnalysisSectionMore.key'), value: key },
   );
+  if (detail.energy != null) {
+    rows.push({
+      label: t('beatgrid.energy'),
+      value: t('beatgrid.energyValue', { value: detail.energy }),
+    });
+  }
+  if (detail.firstBeat != null) {
+    rows.push({
+      label: t('beatgrid.firstBeat'),
+      value:
+        detail.userFirstBeat != null
+          ? t('trackAnalysisSectionMore.yourCorrection', {
+              value: t('beatgrid.seconds', {
+                value: detail.userFirstBeat.toFixed(3),
+              }),
+            })
+          : t('beatgrid.estimated', {
+              value: t('beatgrid.seconds', {
+                value: detail.firstBeat.toFixed(3),
+              }),
+            }),
+    });
+  }
   const replayGain = (gain?: number | null, peak?: number | null) =>
     gain == null
       ? null
@@ -169,12 +242,20 @@ type Props = {
   library: TahtiNativeLibrary;
   track: NativeLibraryTrack;
   onChanged?: () => void;
+  /** Starts the track, for a hot cue jump when it is not playing yet. */
+  onPlay?: (track: NativeLibraryTrack) => void;
 };
 
-/** Waveform, analysis results and BPM/key correction for one track. */
-export function TrackAnalysisSection({ library, track, onChanged }: Props) {
+/** Waveform, analysis results, BPM/key correction, beatgrid and hot cues for one track. */
+export function TrackAnalysisSection({
+  library,
+  track,
+  onChanged,
+  onPlay,
+}: Props) {
   const { t } = useTranslation('web');
   const [detail, setDetail] = useState<NativeAnalysisDetail | null>(null);
+  const [cues, setCues] = useState<NativeHotCue[]>([]);
   const [bpmText, setBpmText] = useState('');
   const [keyText, setKeyText] = useState('');
   const [busy, setBusy] = useState<'analyze' | 'save' | null>(null);
@@ -211,10 +292,28 @@ export function TrackAnalysisSection({ library, track, onChanged }: Props) {
     }
   }, [library, track.id]);
 
+  const loadCues = useCallback(async () => {
+    try {
+      setCues(await library.analysis.hotCues.list(track.id));
+    } catch {
+      setCues([]);
+    }
+  }, [library, track.id]);
+
+  const reloadDetail = useCallback(async () => {
+    try {
+      setDetail(await library.analysis.detail(track.id));
+    } catch {
+      setDetail(null);
+    }
+  }, [library, track.id]);
+
   useEffect(() => {
     setDetail(null);
+    setCues([]);
     void load();
-  }, [load]);
+    void loadCues();
+  }, [load, loadCues]);
 
   const analyze = async () => {
     setBusy('analyze');
@@ -286,7 +385,25 @@ export function TrackAnalysisSection({ library, track, onChanged }: Props) {
       <h3 className="mb-1 text-sm font-semibold">
         {t('trackAnalysis.analysis')}
       </h3>
-      {detail?.analyzed ? <Waveform peaks={detail.peaks} /> : null}
+      {detail?.analyzed ? (
+        <Waveform
+          peaks={detail.peaks}
+          duration={track.duration ?? 0}
+          cues={cues}
+          bars={
+            detail.firstBeat != null && detail.bpm
+              ? barLines(detail.firstBeat, detail.bpm, track.duration ?? 0)
+              : []
+          }
+        />
+      ) : null}
+      <HotCuePads
+        library={library}
+        track={track}
+        cues={cues}
+        onChanged={loadCues}
+        onPlay={onPlay}
+      />
       {detail ? (
         <dl className="mt-1 grid grid-cols-[8rem_1fr] gap-x-3 gap-y-1 text-sm">
           {analysisRows(detail, notation, t).map((row) => (
@@ -430,6 +547,14 @@ export function TrackAnalysisSection({ library, track, onChanged }: Props) {
           </Button>
         </div>
       </form>
+      {detail ? (
+        <FirstBeatEditor
+          library={library}
+          track={track}
+          detail={detail}
+          onChanged={reloadDetail}
+        />
+      ) : null}
     </section>
   );
 }

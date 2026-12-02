@@ -27,6 +27,8 @@ export type NativeItunesPreview = {
   playlistsAlreadyImported: number;
   /** Library, Music, Podcasts and the other lists Music.app makes itself. */
   builtinPlaylistsSkipped: number;
+  /** Hot cues, memory cues and loops on the tracks that will be linked or imported (DJ software only). Missing in older desktop builds. */
+  cues?: number;
   /** Every track that won't be linked or imported, in library order (capped at 10,000). */
   unresolved: NativeItunesUnresolved[];
 };
@@ -70,6 +72,10 @@ export type NativeItunesImportResult = {
   /** Fields where the file's own tag differs from the XML and was kept. */
   fieldsKeptFromFile: number;
   bpmApplied: number;
+  /** DJ imports: hot cues written into empty pads A-H. Missing in older desktop builds. */
+  cuesStored?: number;
+  /** DJ imports: memory cues, loops and pads past H, not stored. */
+  cuesSkipped?: number;
   playlistsCreated: number;
   /** Created under a new name because the name was taken. */
   playlistsRenamed: number;
@@ -101,3 +107,9 @@ export type NativeItunesImport = {
     listener: (progress: NativeItunesImportProgress) => void,
   ) => () => void;
 };
+
+/** DJ software whose collection imports through the same preview / commit flow. */
+export type NativeDjFormat = 'rekordbox' | 'traktor' | 'serato';
+
+/** One importer per DJ format, with the iTunes importer's shape. */
+export type NativeDjImport = Record<NativeDjFormat, NativeItunesImport>;

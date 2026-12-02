@@ -195,6 +195,20 @@ export function withReadCache(library: TahtiNativeLibrary): TahtiNativeLibrary {
       ...library.itunesImport,
       commit: mutating(library.itunesImport.commit),
     },
+    djImport: library.djImport && {
+      rekordbox: {
+        ...library.djImport.rekordbox,
+        commit: mutating(library.djImport.rekordbox.commit),
+      },
+      traktor: {
+        ...library.djImport.traktor,
+        commit: mutating(library.djImport.traktor.commit),
+      },
+      serato: {
+        ...library.djImport.serato,
+        commit: mutating(library.djImport.serato.commit),
+      },
+    },
     artworkBackfill: library.artworkBackfill && {
       ...library.artworkBackfill,
       start: mutating(library.artworkBackfill.start),
@@ -205,6 +219,7 @@ export function withReadCache(library: TahtiNativeLibrary): TahtiNativeLibrary {
       setCorrections: mutating(library.analysis.setCorrections),
       restoreCorrections: mutating(library.analysis.restoreCorrections),
       clear: mutating(library.analysis.clear),
+      setFirstBeat: mutating(library.analysis.setFirstBeat),
     },
     catalog: {
       ...library.catalog,
@@ -221,6 +236,7 @@ export function withReadCache(library: TahtiNativeLibrary): TahtiNativeLibrary {
       clearPlayHistory: mutating(library.catalog.clearPlayHistory),
       writeTags: mutating(library.catalog.writeTags),
       organizeApply: mutating(library.catalog.organizeApply),
+      organizeUndo: mutating(library.catalog.organizeUndo),
       restoreBackup: mutating(library.catalog.restoreBackup),
     },
   };

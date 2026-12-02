@@ -4,7 +4,7 @@ use std::sync::Arc;
 
 use sqlx::SqlitePool;
 
-use super::analysis::{analyze_tracks, clear_analysis, detail, restore_corrections, set_corrections, AnalysisControl};
+use super::analysis::{analyze_tracks, clear_analysis, detail, restore_corrections, set_corrections, set_first_beat, AnalysisControl};
 use super::catalog::{add_tag, record_play, set_rating};
 use super::smart_playlists::{evaluate_ids, snapshot, save_smart, RuleField, RuleOp, SmartCache, SmartDefinition, SmartRule};
 use super::test_support::pool;
@@ -216,6 +216,63 @@ async fn filters_and_sorts_use_the_effective_values() {
     let query = ListQuery { search: "", filter: None, filters: None, sort: Some(&sort) };
     let ordered = list_query(&pool, &query, 0).await.unwrap().tracks;
     assert!(ordered[0].path.ends_with("slow.wav") && ordered[1].path.ends_with("house.wav"));
+}
+
+#[tokio::test]
+async fn energy_is_a_sortable_column_and_a_smart_playlist_field() {
+    let (pool, dir) = library().await;
+    let quiet = dir.path().join("quiet.wav");
+    super::test_support::write_wav(&quiet, "Quiet", "Band");
+    import_paths(&pool, vec![quiet]).await;
+    analyze_tracks(&pool, &[], false, &control(), &|_| {}).await.unwrap();
+    let all = tracks(&pool).await;
+    let energy_of = |file: &str| all.iter().find(|t| t.path.ends_with(file)).unwrap().energy;
+    let (house, slow) = (energy_of("house.wav").expect("house has energy"), energy_of("slow.wav").expect("slow has energy"));
+    assert!((1..=10).contains(&house) && (1..=10).contains(&slow));
+    assert!(house >= slow, "denser kicks are not calmer: {house} vs {slow}");
+    assert_eq!(detail(&pool, &id_of(&pool, "house.wav").await).await.unwrap().energy, Some(house));
+
+    let sort = TrackSort { column: SortColumn::Energy, descending: true };
+    let query = ListQuery { search: "", filter: None, filters: None, sort: Some(&sort) };
+    let ordered = list_query(&pool, &query, 0).await.unwrap().tracks;
+    let energies: Vec<Option<i64>> = ordered.iter().map(|t| t.energy).collect();
+    let mut expected = energies.clone();
+    expected.sort_by_key(|e| (e.is_none(), std::cmp::Reverse(*e)));
+    assert_eq!(energies, expected, "highest first, unknown last");
+
+    let def = definition(vec![rule(RuleField::Energy, RuleOp::AtLeast, &house.to_string(), "")], true);
+    let ids = evaluate_ids(&pool, &def).await.unwrap();
+    assert!(ids.contains(&id_of(&pool, "house.wav").await));
+    let none = definition(vec![rule(RuleField::Energy, RuleOp::Above, "10", "")], true);
+    assert!(evaluate_ids(&pool, &none).await.unwrap().is_empty());
+}
+
+#[tokio::test]
+async fn the_first_beat_is_estimated_and_your_correction_wins_and_survives() {
+    let (pool, _dir) = library().await;
+    analyze_tracks(&pool, &[], false, &control(), &|_| {}).await.unwrap();
+    let house = id_of(&pool, "house.wav").await;
+    let d = detail(&pool, &house).await.unwrap();
+    let estimate = d.first_beat_estimate.expect("a kick track has a grid");
+    assert!(estimate < 0.03, "the first kick is at the start: {estimate}");
+    assert_eq!(d.first_beat, Some(estimate));
+
+    assert_eq!(set_first_beat(&pool, &house, Some(0.4686)).await.unwrap(), None);
+    let d = detail(&pool, &house).await.unwrap();
+    assert_eq!((d.user_first_beat, d.first_beat), (Some(0.469), Some(0.469)));
+
+    // Clearing BPM/key corrections keeps the first beat, and re-analysis never overwrites it.
+    set_corrections(&pool, std::slice::from_ref(&house), Some(126.0), None).await.unwrap();
+    set_corrections(&pool, std::slice::from_ref(&house), Some(0.0), None).await.unwrap();
+    analyze_tracks(&pool, std::slice::from_ref(&house), true, &control(), &|_| {}).await.unwrap();
+    assert_eq!(detail(&pool, &house).await.unwrap().first_beat, Some(0.469));
+
+    assert!(set_first_beat(&pool, &house, Some(-1.0)).await.is_err());
+    assert!(set_first_beat(&pool, &house, Some(25.0)).await.is_err(), "past the end of a 20 s track");
+    assert_eq!(set_first_beat(&pool, &house, None).await.unwrap(), Some(0.469));
+    assert_eq!(detail(&pool, &house).await.unwrap().first_beat, Some(estimate));
+    let rows: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM library_analysis_user").fetch_one(&pool).await.unwrap();
+    assert_eq!(rows, 0, "an empty correction row is not kept");
 }
 
 fn rule(field: RuleField, op: RuleOp, value: &str, value2: &str) -> SmartRule {

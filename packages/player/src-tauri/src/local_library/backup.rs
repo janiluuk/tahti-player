@@ -64,6 +64,11 @@ struct BackupTrack {
     bpm: Option<f64>,
     #[serde(default)]
     key: Option<String>,
+    /// The user's beatgrid start (seconds).
+    #[serde(default)]
+    first_beat: Option<f64>,
+    #[serde(default)]
+    hot_cues: Vec<super::hot_cues::HotCue>,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -170,13 +175,27 @@ pub async fn export_backup(pool: &SqlitePool, dest: &Path) -> Result<BackupSumma
     {
         tags.entry(row.get(0)).or_default().push(row.get(1));
     }
-    let mut corrections: HashMap<String, (Option<f64>, Option<String>)> = HashMap::new();
-    for row in sqlx::query("SELECT track_id, bpm, key FROM library_analysis_user")
+    let mut corrections: HashMap<String, (Option<f64>, Option<String>, Option<f64>)> = HashMap::new();
+    for row in sqlx::query("SELECT track_id, bpm, key, first_beat FROM library_analysis_user")
         .fetch_all(pool)
         .await
         .map_err(|e| e.to_string())?
     {
-        corrections.insert(row.get(0), (row.get(1), row.get(2)));
+        corrections.insert(row.get(0), (row.get(1), row.get(2), row.get(3)));
+    }
+    let mut cues: HashMap<String, Vec<super::hot_cues::HotCue>> = HashMap::new();
+    for row in sqlx::query("SELECT track_id, slot, position, label, color, source FROM library_hot_cues ORDER BY track_id, slot")
+        .fetch_all(pool)
+        .await
+        .map_err(|e| e.to_string())?
+    {
+        cues.entry(row.get(0)).or_default().push(super::hot_cues::HotCue {
+            slot: row.get(1),
+            position: row.get(2),
+            label: row.get(3),
+            color: row.get(4),
+            source: row.get(5),
+        });
     }
     let smart_playlists: Vec<_> = super::smart_playlists::list_smart(pool).await?.into_iter().map(|s| s.definition).collect();
     let mut edit_count = 0usize;
@@ -186,10 +205,12 @@ pub async fn export_backup(pool: &SqlitePool, dest: &Path) -> Result<BackupSumma
             let id: String = row.get(0);
             let track_edits = edits.remove(&id).unwrap_or_default();
             edit_count += track_edits.len();
-            let (bpm, key) = corrections.remove(&id).unwrap_or((None, None));
+            let (bpm, key, first_beat) = corrections.remove(&id).unwrap_or((None, None, None));
             BackupTrack {
                 bpm,
                 key,
+                first_beat,
+                hot_cues: cues.remove(&id).unwrap_or_default(),
                 path: row.get(1),
                 rating: row.get(2),
                 color: row.get(3),
@@ -465,14 +486,25 @@ pub async fn restore_backup(pool: &SqlitePool, path: &Path, mappings: &[RootMapp
             .execute(&mut *tx)
             .await
             .map_err(|e| e.to_string())?;
-        if track.bpm.is_some() || track.key.is_some() {
-            sqlx::query("INSERT OR REPLACE INTO library_analysis_user (track_id, bpm, key) VALUES (?,?,?)")
+        if track.bpm.is_some() || track.key.is_some() || track.first_beat.is_some() {
+            sqlx::query("INSERT OR REPLACE INTO library_analysis_user (track_id, bpm, key, first_beat) VALUES (?,?,?,?)")
                 .bind(&id)
                 .bind(track.bpm.filter(|v| (30.0..=300.0).contains(v)))
                 .bind(track.key.as_deref().and_then(super::analysis_dsp::normalize_key))
+                .bind(track.first_beat.filter(|v| v.is_finite() && *v >= 0.0))
                 .execute(&mut *tx)
                 .await
                 .map_err(|e| e.to_string())?;
+        }
+        if !track.hot_cues.is_empty() {
+            // A damaged cue in the file is dropped rather than failing the restore.
+            let mut valid: Vec<super::hot_cues::HotCue> = Vec::new();
+            for cue in track.hot_cues.iter().filter_map(|c| super::hot_cues::normalize(c).ok()) {
+                if !valid.iter().any(|c| c.slot == cue.slot) {
+                    valid.push(cue);
+                }
+            }
+            super::hot_cues::write_hot_cues(&mut tx, &id, &valid, super::hot_cues::CueWrite::ReplaceAll).await?;
         }
         for name in &track.tags {
             let name = name.split_whitespace().collect::<Vec<_>>().join(" ");
