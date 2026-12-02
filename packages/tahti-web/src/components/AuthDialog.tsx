@@ -16,6 +16,8 @@ import {
   SegmentedControl,
 } from '@tahti-player/ui';
 
+import type { RegisterField } from '../api/client';
+import { handleFromName, sanitizeHandleInput } from '../lib/handleFromName';
 import { OAUTH_ERROR_KEYS } from '../lib/oauthReturn';
 import { passwordProblem, passwordRulesHint } from '../lib/passwordRules';
 import {
@@ -23,10 +25,12 @@ import {
   persistPendingArtistKind,
   type ArtistKind,
 } from '../lib/pendingArtistKind';
+import { useHcaptcha } from '../lib/useHcaptcha';
 import { useThemeStore, type ColorMode } from '../plugins/themes';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
 import { OAuthSignInButtons } from './OAuthSignInButtons';
+import { ResendVerification } from './ResendVerification';
 import { UsernameAvailabilityHint } from './UsernameAvailabilityHint';
 
 type AccountKind = ArtistKind | 'LISTENER';
@@ -34,12 +38,15 @@ type AccountKind = ArtistKind | 'LISTENER';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const VALID_USERNAME = /^[a-z0-9_-]{2,32}$/;
 
-const slugifyUsername = (value: string) =>
-  value
-    .toLowerCase()
-    .replace(/[^a-z0-9_-]+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-+|-+$/g, '');
+const JOIN_BLOCKER_ID = 'auth-dialog-join-blocker';
+
+function dropFieldError(field: RegisterField) {
+  useAuthStore.setState((s) =>
+    s.fieldErrors?.[field]
+      ? { fieldErrors: { ...s.fieldErrors, [field]: undefined } }
+      : {},
+  );
+}
 
 function AuthDialogError({ message }: { message: string }) {
   return <InlineError aria-live="polite">{message}</InlineError>;
@@ -60,6 +67,8 @@ export const AuthDialog: FC = () => {
   const totpChallengeId = useAuthStore((s) => s.totpChallengeId);
   const loading = useAuthStore((s) => s.loading);
   const error = useAuthStore((s) => s.error);
+  const errorCode = useAuthStore((s) => s.errorCode);
+  const fieldErrors = useAuthStore((s) => s.fieldErrors);
   const clearError = useAuthStore((s) => s.clearError);
   const user = useAuthStore((s) => s.user);
   const colorMode = useThemeStore((s) => s.colorMode);
@@ -69,6 +78,8 @@ export const AuthDialog: FC = () => {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [username, setUsername] = useState('');
+  const [handleEdited, setHandleEdited] = useState(false);
+  const [captchaMissing, setCaptchaMissing] = useState(false);
   const [artistName, setArtistName] = useState('');
   const [artistKind, setArtistKind] = useState<AccountKind>('SINGLE');
   const [totpCode, setTotpCode] = useState('');
@@ -82,6 +93,9 @@ export const AuthDialog: FC = () => {
   const mockRegistration =
     import.meta.env.VITE_FORCE_MOCK === '1' &&
     registrationSuccessEmail !== null;
+  const joinCaptcha = useHcaptcha(
+    isOpen && mode === 'join' && !totpChallengeId && !registrationSuccessEmail,
+  );
 
   useEffect(() => {
     if (!isOpen) {
@@ -92,13 +106,26 @@ export const AuthDialog: FC = () => {
     setTotpCode('');
     setConfirmPassword('');
     setAttempted(false);
+    setCaptchaMissing(false);
     setUsernameAvailable(null);
   }, [isOpen, mode, clearError]);
 
-  useEffect(() => {
-    setUsername(slugifyUsername(artistName));
+  const changeArtistName = (value: string) => {
+    setArtistName(value);
+    if (!handleEdited) {
+      setUsername(handleFromName(value));
+      setUsernameAvailable(null);
+      dropFieldError('username');
+    }
+    dropFieldError('displayName');
+  };
+
+  const changeHandle = (value: string) => {
+    setHandleEdited(true);
+    setUsername(sanitizeHandleInput(value));
     setUsernameAvailable(null);
-  }, [artistName]);
+    dropFieldError('username');
+  };
 
   useEffect(() => {
     if (user && isOpen && !totpChallengeId && !registrationSuccessEmail) {
@@ -147,19 +174,41 @@ export const AuthDialog: FC = () => {
         ? t('auth.join')
         : t('auth.logIn');
 
+  const apiFieldMessage = (field: RegisterField): string | null => {
+    const message = fieldErrors?.[field];
+    if (!message) {
+      return null;
+    }
+    if (message === 'email is already taken') {
+      return t('auth.emailTaken');
+    }
+    if (message === 'username is already taken') {
+      return t('auth.usernameTaken');
+    }
+    if (message === 'username is reserved') {
+      return t('auth.usernameReserved');
+    }
+    return message;
+  };
+
   const trimmedEmail = email.trim();
   const emailIssue = !trimmedEmail
     ? t('auth.emailRequired')
     : EMAIL_PATTERN.test(trimmedEmail)
       ? null
       : t('auth.emailInvalid');
-  const nameIssue = !artistName.trim()
-    ? t('auth.nameRequired')
-    : usernameAvailable === false
-      ? t('auth.usernameTaken')
-      : username && !VALID_USERNAME.test(username)
-        ? t('auth.usernameInvalid')
+  const nameIssue = !artistName.trim() ? t('auth.nameRequired') : null;
+  const handleIssue = !username
+    ? t('auth.handleRequired')
+    : !VALID_USERNAME.test(username)
+      ? t('auth.usernameInvalid')
+      : usernameAvailable === false
+        ? t('auth.usernameTaken')
         : null;
+  const emailApiIssue = apiFieldMessage('email');
+  const nameApiIssue = apiFieldMessage('displayName');
+  const handleApiIssue = apiFieldMessage('username');
+  const passwordApiIssue = apiFieldMessage('password');
   const passwordIssue =
     password.length > 0
       ? passwordProblem(password)
@@ -169,13 +218,29 @@ export const AuthDialog: FC = () => {
     : password !== confirmPassword
       ? t('auth.passwordsDoNotMatch')
       : null;
-  const joinReady =
-    !emailIssue &&
-    !nameIssue &&
-    !passwordProblem(password) &&
-    Boolean(confirmPassword) &&
-    password === confirmPassword &&
-    usernameAvailable !== false;
+  const firstJoinIssue =
+    emailIssue ??
+    emailApiIssue ??
+    nameIssue ??
+    nameApiIssue ??
+    handleIssue ??
+    handleApiIssue ??
+    passwordProblem(password) ??
+    passwordApiIssue ??
+    confirmIssue;
+  const joinReady = !firstJoinIssue;
+  const joinTouched = Boolean(
+    email || artistName || password || confirmPassword,
+  );
+  // A taken handle is reported by UsernameAvailabilityHint with suggestions.
+  const handleError =
+    handleApiIssue ??
+    ((attempted || artistName.trim() || handleEdited) &&
+    usernameAvailable !== false
+      ? handleIssue
+      : null);
+  const joinBlocker =
+    joinTouched && !loading && firstJoinIssue ? firstJoinIssue : null;
 
   if (registrationSuccessEmail) {
     return (
@@ -189,16 +254,27 @@ export const AuthDialog: FC = () => {
         <div className="mt-4 flex flex-col items-center gap-4 text-center">
           <MailCheckIcon size={48} className="text-foreground" aria-hidden />
           <Dialog.Description>
-            {mockRegistration
-              ? t('auth.registrationSuccessMockDescription')
-              : t('auth.registrationSuccessDescription', {
-                  email: registrationSuccessEmail,
-                })}
+            {t('auth.registrationSuccessDescription', {
+              email: registrationSuccessEmail,
+            })}
           </Dialog.Description>
+          {mockRegistration ? (
+            <p className="text-foreground-secondary text-xs">
+              {t('auth.registrationSuccessMockDescription')}
+            </p>
+          ) : null}
+        </div>
+        <div className="mt-4 flex flex-col gap-2">
+          <p className="text-foreground-secondary text-sm">
+            {t('auth.registrationSuccessNoEmail')}
+          </p>
+          <ResendVerification email={registrationSuccessEmail} />
         </div>
         <Dialog.Actions>
           {mockRegistration ? (
             <Button
+              variant="text"
+              size="sm"
               onClick={() => {
                 setRegistrationSuccessEmail(null);
                 setMode('login');
@@ -206,11 +282,8 @@ export const AuthDialog: FC = () => {
             >
               {t('auth.registrationSuccessSignIn')}
             </Button>
-          ) : (
-            <Button onClick={handleClose}>
-              {t('auth.registrationSuccessGotIt')}
-            </Button>
-          )}
+          ) : null}
+          <Button onClick={handleClose}>{t('auth.close')}</Button>
         </Dialog.Actions>
       </Dialog.Root>
     );
@@ -317,7 +390,16 @@ export const AuthDialog: FC = () => {
               attempted && !password ? t('auth.passwordRequired') : undefined
             }
           />
-          {error ? <AuthDialogError message={error} /> : null}
+          {errorCode === 'email_not_verified' ? (
+            <div className="flex flex-col gap-2">
+              <AuthDialogError
+                message={t('auth.emailNotVerified', { email: trimmedEmail })}
+              />
+              <ResendVerification email={trimmedEmail} />
+            </div>
+          ) : error ? (
+            <AuthDialogError message={error} />
+          ) : null}
           <Link
             to="/forgot-password"
             onClick={handleClose}
@@ -346,12 +428,19 @@ export const AuthDialog: FC = () => {
             if (loading || !joinReady) {
               return;
             }
+            const hcaptchaToken = joinCaptcha.getToken();
+            if (joinCaptcha.configured && !hcaptchaToken) {
+              setCaptchaMissing(true);
+              return;
+            }
+            setCaptchaMissing(false);
             clearError();
             void register({
               email: trimmedEmail,
               password,
               username,
               displayName: artistName.trim(),
+              ...(hcaptchaToken ? { hcaptchaToken } : {}),
             })
               .then(() => {
                 if (artistKind === 'LISTENER') {
@@ -361,7 +450,11 @@ export const AuthDialog: FC = () => {
                 }
                 setRegistrationSuccessEmail(trimmedEmail);
               })
-              .catch(() => undefined);
+              .catch(() => {
+                if (joinCaptcha.configured) {
+                  joinCaptcha.reset();
+                }
+              });
           }}
         >
           <section className="flex flex-col gap-3">
@@ -386,23 +479,52 @@ export const AuthDialog: FC = () => {
               spellCheck={false}
               label={t('auth.email')}
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                dropFieldError('email');
+              }}
               autoComplete="email"
-              error={attempted && emailIssue ? emailIssue : undefined}
+              error={
+                (attempted && emailIssue ? emailIssue : emailApiIssue) ??
+                undefined
+              }
+            />
+            <Input
+              label={nameLabel[artistKind]}
+              value={artistName}
+              onChange={(e) => changeArtistName(e.target.value)}
+              autoComplete="name"
+              error={
+                (attempted && nameIssue ? nameIssue : nameApiIssue) ?? undefined
+              }
             />
             <div className="flex flex-col gap-1">
               <Input
-                label={nameLabel[artistKind]}
-                value={artistName}
-                onChange={(e) => setArtistName(e.target.value)}
-                autoComplete="name"
-                error={attempted && nameIssue ? nameIssue : undefined}
+                label={t('auth.handle')}
+                value={username}
+                onChange={(e) => changeHandle(e.target.value)}
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                autoComplete="username"
+                endAddon=".tahti.live"
+                endAddonActive={false}
+                description={t('auth.handleHint', {
+                  handle: username || t('auth.handlePlaceholder'),
+                })}
+                error={handleError ?? undefined}
               />
-              <UsernameAvailabilityHint
-                username={username}
-                onPick={setUsername}
-                onAvailability={setUsernameAvailable}
-              />
+              {VALID_USERNAME.test(username) ? (
+                <UsernameAvailabilityHint
+                  username={username}
+                  onPick={(picked) => {
+                    setHandleEdited(true);
+                    setUsername(picked);
+                    dropFieldError('username');
+                  }}
+                  onAvailability={setUsernameAvailable}
+                />
+              ) : null}
             </div>
           </section>
 
@@ -416,7 +538,10 @@ export const AuthDialog: FC = () => {
                 variant="password"
                 size="sm"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  dropFieldError('password');
+                }}
                 description={
                   attempted && passwordIssue ? undefined : passwordRulesHint()
                 }
@@ -425,7 +550,7 @@ export const AuthDialog: FC = () => {
                     ? passwordIssue
                     : password.length > 0 && passwordProblem(password)
                       ? passwordProblem(password)!
-                      : undefined
+                      : (passwordApiIssue ?? undefined)
                 }
                 autoComplete="new-password"
               />
@@ -460,15 +585,37 @@ export const AuthDialog: FC = () => {
             </span>
           </section>
 
+          {joinCaptcha.configured ? (
+            <div className="flex flex-col gap-1">
+              <div ref={joinCaptcha.captchaRef} />
+              {captchaMissing ? (
+                <AuthDialogError message={t('auth.captchaRequired')} />
+              ) : null}
+            </div>
+          ) : null}
           {error ? <AuthDialogError message={error} /> : null}
-          <Dialog.Actions>
-            <Button variant="text" size="sm" onClick={() => setMode('login')}>
-              {t('auth.logIn')}
-            </Button>
-            <Button type="submit" disabled={loading || !joinReady}>
-              {loading ? t('auth.creating') : t('auth.createAccount')}
-            </Button>
-          </Dialog.Actions>
+          <div className="flex flex-col gap-1">
+            {joinBlocker ? (
+              <p
+                id={JOIN_BLOCKER_ID}
+                className="text-foreground-secondary self-end text-right text-xs"
+              >
+                {t('auth.createAccountNeeds', { reason: joinBlocker })}
+              </p>
+            ) : null}
+            <Dialog.Actions>
+              <Button variant="text" size="sm" onClick={() => setMode('login')}>
+                {t('auth.logIn')}
+              </Button>
+              <Button
+                type="submit"
+                disabled={loading || !joinReady}
+                aria-describedby={joinBlocker ? JOIN_BLOCKER_ID : undefined}
+              >
+                {loading ? t('auth.creating') : t('auth.createAccount')}
+              </Button>
+            </Dialog.Actions>
+          </div>
         </form>
       )}
     </Dialog.Root>

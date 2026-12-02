@@ -34,7 +34,7 @@ artist gets stuck or misled), **P2** polish / inconsistency.
 
 ## P0 — release blockers
 
-- [ ] **Unverified accounts have no way to resend the verification mail.**
+- [~] **Unverified accounts have no way to resend the verification mail.**
   Login answers 403 "Please verify your email before logging in" with no
   link or button. The only resend UI is `MembershipStatusPanel` in Settings →
   Account, which needs a signed-in session, so it is unreachable for exactly
@@ -42,6 +42,13 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   stranded account. Fix: resend on the login error, on `/verify` (token
   expired / invalid) and on the post-register message, using
   `POST /api/auth/resend-verification` (exists, `resendVerificationEmail`).
+  Done 2026-12-02 in the Join/Log in dialog: the login 403 shows "not
+  verified yet" with Resend (and Forgot password), the post-register state
+  has Resend. The endpoint works signed out with only the email, sits in the
+  auth rate-limit bucket and answers the same message for any address (no
+  API change needed). Still open: `/verify` (expired / invalid token); reuse
+  `components/ResendVerification.tsx` (or `lib/useResendVerification.ts`),
+  which also renders hCaptcha when a site key is set.
 - [~] **First upload is public and auto-aired.** Decided 2026-11-30: the
   first upload stays public (and joins the rotation); the artist can switch it
   to private during upload (`UploadVisibilityControl` on the upload page and
@@ -53,13 +60,18 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   Listen. Association/legal call for a public launch (GDPR basis for the
   account, rules for uploaded content). If a checkbox or linked sentence is
   needed it belongs in `AuthDialog` and `RegisterSchema`.
-- [ ] **hCaptcha vs signup (verify).** `registerRequest` never sends
+- [~] **hCaptcha vs signup (verify).** `registerRequest` never sends
   `hcaptchaToken`. If the API runs with a real `HCAPTCHA_SECRET`,
   `/api/auth/register` answers 400 "hCaptcha verification failed" for every
   signup. `final-season-hardening.md` already notes the CI build has no
   `VITE_HCAPTCHA_SITEKEY` (chat join). Confirm production's secret state;
   either wire `useHcaptcha` into the Join dialog or record that register is
   deliberately unprotected.
+  Done 2026-12-02: the Join dialog (and Resend) render `useHcaptcha` and send
+  `hcaptchaToken` when `VITE_HCAPTCHA_SITEKEY` is set; unset, nothing
+  changes. Still open: confirm production's `HCAPTCHA_SECRET` state and that
+  the web build gets a matching `VITE_HCAPTCHA_SITEKEY` (a real secret
+  without a sitekey still rejects every signup).
 - [ ] **`/verify` shows developer copy.** The first screen after the email
   link reads "Open the link from your signup email, or paste the token below.
   Calls `GET /api/auth/verify`." plus a bare token field, and "Need an
@@ -83,13 +95,15 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   verification mail on another tab or device loses it (Band silently becomes
   Solo); the Listener flag is in `localStorage` and is consumed by whichever
   account signs in next in that browser.
-- [ ] **Join form can be submitted twice.** After a successful register the
+- [x] **Join form can be submitted twice.** After a successful register the
   dialog only appends the "check your email" message; fields stay filled and
   Create account stays enabled. A second click answers "email is already
   taken". After success replace the form with a confirmation state (address
   mailed, Resend, Close). In mock mode the dialog switches to Log in and the
   message disappears, so the mock never shows this state.
-- [ ] **Finnish and non-ASCII names break the handle.** `slugifyUsername` in
+  Done 2026-12-02: confirmation state (address, Resend, Close); the mock shows
+  the same state plus a "Sign in" shortcut.
+- [x] **Finnish and non-ASCII names break the handle.** `slugifyUsername` in
   `AuthDialog` strips everything outside `a-z0-9`, so "Äänitys" becomes
   `nitys` and "Ääniwalli" `niwalli`; a name of only symbols or emoji yields an
   empty handle and a disabled Create account button with no explanation. The
@@ -97,6 +111,9 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   logic, and show why the button is disabled. The handle is shown only as a
   small hint under the name field ("Your handle: audit-artist") yet becomes the
   public domain `handle.tahti.live` — make it an editable, explained field.
+  Done 2026-12-02: `lib/handleFromName.ts` folds accents like the API; Join has
+  an editable Handle field (`.tahti.live` suffix, explained) that follows the
+  name until edited; a disabled Create account names the first missing thing.
 - [ ] **The membership story contradicts itself.** Verify tells the user to
   "complete your €40 annual membership payment to join Tahti ry"; nothing in
   the API gates uploading on membership; Studio then shows a "Community
@@ -157,17 +174,23 @@ artist gets stuck or misled), **P2** polish / inconsistency.
 - [ ] **`/join` URL is not stable.** It redirects to `/` and opens a modal,
   so a refresh loses the dialog and links like "Tahti for artists" cannot
   preselect Artist.
-- [ ] **Join and Log in dialogs use different button order** (Join: text
+- [x] **Join and Log in dialogs use different button order** (Join: text
   "Log in" left, "Create account" right; Log in: text "Join" left, "Sign in"
   right) while the forgot-password link sits above them. Acceptable, but pick
   one pattern (secondary left / primary right is already it) and add the same
   "Forgot password?" access from the verify-failed state.
+  Done 2026-12-02: every AuthDialog state uses secondary text left / primary
+  right (Join, Log in, two-factor, Check your email); the login "not verified"
+  state keeps Forgot password next to Resend.
 - [ ] **Unlocalised strings across the path** (Finnish users see English):
   `VerifyView`, `OnboardingView`, `ChannelSetupDialog` ("Create … to unlock
   broadcasting, uploads…"), `SignupPaymentView`, the onboarding toast.
   Tracked more broadly in `finnish-localization.md`.
-- [ ] **API validation errors**: upload errors already map field messages;
+- [x] **API validation errors**: upload errors already map field messages;
   verify the Join dialog does the same for username/email `issues[]`.
+  Done 2026-12-02: `issues[]` and the 409 "email/username is already taken",
+  "username is reserved" answers land on the email, name, handle and password
+  fields; the rest stays the form error.
 
 ## Verification plan (before closing)
 

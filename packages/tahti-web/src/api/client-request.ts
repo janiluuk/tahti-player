@@ -2,6 +2,7 @@ import { apiErrorDetail, type ApiErrorBody } from './api-error-detail';
 import { getAuthSession } from './auth-session-client';
 import { cachedGet, clearGetCache } from './getCache';
 import { apiBase } from './http';
+import { RequestJsonError } from './request-json';
 
 type JsonResponse<T> = { data: T; status: number; headers: Headers };
 
@@ -58,12 +59,19 @@ async function requestJsonUncached<T>(
       });
   if (!res.ok) {
     let detail = `${path} → ${res.status}`;
+    let code: string | undefined;
+    let body: unknown;
     try {
-      detail = apiErrorDetail((await res.json()) as ApiErrorBody, detail);
+      body = await res.json();
+      const parsed = body as ApiErrorBody & { code?: unknown };
+      detail = apiErrorDetail(parsed, detail);
+      if (typeof parsed.code === 'string') {
+        code = parsed.code;
+      }
     } catch {
       // ignore
     }
-    throw new Error(detail);
+    throw new RequestJsonError(detail, res.status, code, body);
   }
   if (res.status === 204) {
     return {

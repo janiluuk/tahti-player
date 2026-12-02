@@ -20,6 +20,8 @@ function withAuthModal(
       hydrated: true,
       loading: false,
       error: null,
+      errorCode: null,
+      fieldErrors: null,
       totpChallengeId,
     });
     useAuthModalStore.setState({ isOpen: true, mode, oauthError: null });
@@ -193,12 +195,71 @@ export const RegistrationSuccess: Story = {
     );
     const success = await findDialog(canvasElement, /Check your email/);
     await expect(
-      success.getByText(
-        /Mock registration is ready|We sent a verification link/,
+      success.getByText(/We sent a verification link to join@example.com/),
+    ).toBeVisible();
+    await expect(success.getByText(/Mock registration is ready/)).toBeVisible();
+    await userEvent.click(
+      success.getByRole('button', { name: 'Resend verification email' }),
+    );
+    await expect(
+      await success.findByText(
+        'If join@example.com still needs verifying, a new link is on its way.',
       ),
     ).toBeVisible();
     await expect(
-      success.getByRole('button', { name: /Got it|Sign in/ }),
+      success.getByText('Close', { selector: 'button' }),
     ).toBeVisible();
+  },
+};
+
+/** Login with an unverified email explains it and offers a new link; Forgot
+ * password stays one click away. Mock: any address with "+unverified". */
+export const LoginEmailNotVerified: Story = {
+  decorators: [withAuthModal('login')],
+  play: async ({ canvasElement }) => {
+    const dialog = await findDialog(canvasElement, /Log in/);
+    await userEvent.type(
+      dialog.getByLabelText('Email'),
+      'liina+unverified@example.com',
+    );
+    await userEvent.type(dialog.getByLabelText('Password'), 'secret-pass');
+    await userEvent.click(dialog.getByRole('button', { name: 'Sign in' }));
+    await expect(
+      await dialog.findByText(/Your email is not verified yet/),
+    ).toBeVisible();
+    await expect(
+      dialog.getByRole('link', { name: 'Forgot password?' }),
+    ).toBeVisible();
+    await userEvent.click(
+      dialog.getByRole('button', { name: 'Resend verification email' }),
+    );
+    await expect(
+      await dialog.findByRole('button', { name: 'Send again' }),
+    ).toBeVisible();
+  },
+};
+
+/** Finnish names keep their letters in the handle; an emoji-only name says
+ * why Create account is disabled; the handle can be edited directly. */
+export const JoinHandleFromName: Story = {
+  decorators: [withAuthModal('join')],
+  play: async ({ canvasElement }) => {
+    const dialog = await findDialog(canvasElement, /Join/);
+    await userEvent.type(dialog.getByLabelText('Email'), 'aani@example.com');
+    await userEvent.type(dialog.getByLabelText('Artist name'), 'Äänitys');
+    await expect(dialog.getByLabelText('Handle')).toHaveValue('aanitys');
+
+    await userEvent.clear(dialog.getByLabelText('Artist name'));
+    await userEvent.type(dialog.getByLabelText('Artist name'), '🎵');
+    await expect(dialog.getByLabelText('Handle')).toHaveValue('');
+    await expect(
+      dialog.getByText(/Before you can create the account/),
+    ).toBeVisible();
+    await expect(
+      dialog.getByRole('button', { name: 'Create account' }),
+    ).toBeDisabled();
+
+    await userEvent.type(dialog.getByLabelText('Handle'), 'Ääni Walli');
+    await expect(dialog.getByLabelText('Handle')).toHaveValue('aani-walli');
   },
 };
