@@ -122,6 +122,7 @@ pub(super) const EFFECTIVE_SET: &str = "
                    library_tracks.tag_key,
                    (SELECT a.key_estimate FROM library_analysis a WHERE a.track_id = library_tracks.id)),
     loudness_lufs = (SELECT a.loudness_lufs FROM library_analysis a WHERE a.track_id = library_tracks.id),
+    energy = (SELECT a.energy FROM library_analysis a WHERE a.track_id = library_tracks.id),
     analyzed = EXISTS (SELECT 1 FROM library_analysis a WHERE a.track_id = library_tracks.id)";
 
 /// Copies the winning BPM/key and the loudness onto the track rows, so
@@ -143,13 +144,15 @@ async fn store(pool: &SqlitePool, id: &str, size: i64, mtime: i64, tags: &FileTa
     write_file_tags(pool, id, tags).await.map_err(|e| e.to_string())?;
     sqlx::query(
         "INSERT INTO library_analysis (track_id, algo_version, file_size, file_mtime, peaks, loudness_lufs, true_peak_dbtp,
-                                       tag_bpm, tag_key, bpm_estimate, bpm_confidence, key_estimate, key_confidence)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                       tag_bpm, tag_key, bpm_estimate, bpm_confidence, key_estimate, key_confidence,
+                                       energy, first_beat_estimate)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(track_id) DO UPDATE SET algo_version=excluded.algo_version, file_size=excluded.file_size,
            file_mtime=excluded.file_mtime, analyzed_at=CURRENT_TIMESTAMP, peaks=excluded.peaks,
            loudness_lufs=excluded.loudness_lufs, true_peak_dbtp=excluded.true_peak_dbtp, tag_bpm=excluded.tag_bpm,
            tag_key=excluded.tag_key, bpm_estimate=excluded.bpm_estimate, bpm_confidence=excluded.bpm_confidence,
-           key_estimate=excluded.key_estimate, key_confidence=excluded.key_confidence",
+           key_estimate=excluded.key_estimate, key_confidence=excluded.key_confidence,
+           energy=excluded.energy, first_beat_estimate=excluded.first_beat_estimate",
     )
     .bind(id)
     .bind(ALGORITHM_VERSION)
@@ -164,6 +167,8 @@ async fn store(pool: &SqlitePool, id: &str, size: i64, mtime: i64, tags: &FileTa
     .bind(a.bpm.as_ref().map(|b| b.confidence))
     .bind(a.key.as_ref().map(|k| k.value.clone()))
     .bind(a.key.as_ref().map(|k| k.confidence))
+    .bind(a.energy)
+    .bind(a.first_beat)
     .execute(pool)
     .await
     .map_err(|e| e.to_string())?;
@@ -333,6 +338,14 @@ pub struct AnalysisDetail {
     pub bpm: Option<f64>,
     pub key: Option<String>,
     pub analyzed_at: Option<String>,
+    /// 1-10 from analysis (see `analysis_dsp`).
+    #[specta(type = Option<Number<i64>>)]
+    pub energy: Option<i64>,
+    /// Beatgrid start in seconds: analysis estimate, the user's correction,
+    /// and the one the grid uses (user > estimate). The grid's tempo is `bpm`.
+    pub first_beat_estimate: Option<f64>,
+    pub user_first_beat: Option<f64>,
+    pub first_beat: Option<f64>,
     /// ReplayGain as the file's tags state it (dB and linear peak); stored
     /// only, playback does not apply it.
     pub replaygain_track_gain: Option<f64>,
@@ -352,12 +365,14 @@ pub async fn detail(pool: &SqlitePool, id: &str) -> Result<AnalysisDetail, Strin
         .map_err(|e| e.to_string())?
         .ok_or("Track not found")?;
     let path: String = track.get(0);
-    let user = sqlx::query("SELECT bpm, key FROM library_analysis_user WHERE track_id = ?")
+    let user = sqlx::query("SELECT bpm, key, first_beat FROM library_analysis_user WHERE track_id = ?")
         .bind(id)
         .fetch_optional(pool)
         .await
         .map_err(|e| e.to_string())?;
-    let (user_bpm, user_key) = user.map(|r| (r.get::<Option<f64>, _>(0), r.get::<Option<String>, _>(1))).unwrap_or((None, None));
+    let (user_bpm, user_key, user_first_beat) = user
+        .map(|r| (r.get::<Option<f64>, _>(0), r.get::<Option<String>, _>(1), r.get::<Option<f64>, _>(2)))
+        .unwrap_or((None, None, None));
     let base = AnalysisDetail {
         analyzed: false,
         stale: false,
@@ -375,6 +390,10 @@ pub async fn detail(pool: &SqlitePool, id: &str) -> Result<AnalysisDetail, Strin
         bpm: track.get(1),
         key: track.get(2),
         analyzed_at: None,
+        energy: None,
+        first_beat_estimate: None,
+        user_first_beat,
+        first_beat: user_first_beat,
         replaygain_track_gain: track.get(5),
         replaygain_track_peak: track.get(6),
         replaygain_album_gain: track.get(7),
@@ -382,7 +401,7 @@ pub async fn detail(pool: &SqlitePool, id: &str) -> Result<AnalysisDetail, Strin
     };
     let Some(row) = sqlx::query(
         "SELECT algo_version, file_size, file_mtime, peaks, loudness_lufs, true_peak_dbtp,
-                bpm_estimate, bpm_confidence, key_estimate, key_confidence, analyzed_at
+                bpm_estimate, bpm_confidence, key_estimate, key_confidence, analyzed_at, energy, first_beat_estimate
          FROM library_analysis WHERE track_id = ?",
     )
     .bind(id)
@@ -404,6 +423,9 @@ pub async fn detail(pool: &SqlitePool, id: &str) -> Result<AnalysisDetail, Strin
         key_estimate: row.get(8),
         key_confidence: row.get(9),
         analyzed_at: row.get(10),
+        energy: row.get(11),
+        first_beat_estimate: row.get(12),
+        first_beat: base.user_first_beat.or(row.get(12)),
         ..base
     })
 }
@@ -468,21 +490,62 @@ pub async fn restore_corrections(pool: &SqlitePool, snapshots: &[CorrectionSnaps
 }
 
 async fn write_correction(tx: &mut sqlx::SqliteConnection, s: &CorrectionSnapshot) -> Result<(), String> {
-    if s.bpm.is_none() && s.key.is_none() {
-        sqlx::query("DELETE FROM library_analysis_user WHERE track_id = ?").bind(&s.id).execute(&mut *tx).await
-    } else {
-        sqlx::query(
-            "INSERT INTO library_analysis_user (track_id, bpm, key) VALUES (?, ?, ?)
-             ON CONFLICT(track_id) DO UPDATE SET bpm = excluded.bpm, key = excluded.key, updated_at = CURRENT_TIMESTAMP",
-        )
-        .bind(&s.id)
-        .bind(s.bpm)
-        .bind(&s.key)
-        .execute(&mut *tx)
-        .await
-    }
+    sqlx::query(
+        "INSERT INTO library_analysis_user (track_id, bpm, key) VALUES (?, ?, ?)
+         ON CONFLICT(track_id) DO UPDATE SET bpm = excluded.bpm, key = excluded.key, updated_at = CURRENT_TIMESTAMP",
+    )
+    .bind(&s.id)
+    .bind(s.bpm)
+    .bind(&s.key)
+    .execute(&mut *tx)
+    .await
     .map_err(|e| e.to_string())?;
+    drop_empty_correction(tx, &s.id).await
+}
+
+async fn drop_empty_correction(conn: &mut sqlx::SqliteConnection, id: &str) -> Result<(), String> {
+    sqlx::query("DELETE FROM library_analysis_user WHERE track_id = ? AND bpm IS NULL AND key IS NULL AND first_beat IS NULL")
+        .bind(id)
+        .execute(&mut *conn)
+        .await
+        .map_err(|e| e.to_string())?;
     Ok(())
+}
+
+/// Sets (or with `None` clears) the user's first beat in seconds. It must lie
+/// inside the track when its length is known. Returns the previous value, for undo.
+pub async fn set_first_beat(pool: &SqlitePool, id: &str, seconds: Option<f64>) -> Result<Option<f64>, String> {
+    let duration: f64 = sqlx::query_scalar("SELECT duration FROM library_tracks WHERE id = ?")
+        .bind(id)
+        .fetch_optional(pool)
+        .await
+        .map_err(|e| e.to_string())?
+        .ok_or("Track not found")?;
+    if let Some(value) = seconds {
+        if !value.is_finite() || value < 0.0 || (duration > 0.0 && value >= duration) {
+            return Err("The first beat must be inside the track".into());
+        }
+    }
+    let seconds = seconds.map(|v| (v * 1000.0).round() / 1000.0);
+    let mut tx = pool.begin().await.map_err(|e| e.to_string())?;
+    let previous: Option<f64> = sqlx::query_scalar("SELECT first_beat FROM library_analysis_user WHERE track_id = ?")
+        .bind(id)
+        .fetch_optional(&mut *tx)
+        .await
+        .map_err(|e| e.to_string())?
+        .flatten();
+    sqlx::query(
+        "INSERT INTO library_analysis_user (track_id, first_beat) VALUES (?, ?)
+         ON CONFLICT(track_id) DO UPDATE SET first_beat = excluded.first_beat, updated_at = CURRENT_TIMESTAMP",
+    )
+    .bind(id)
+    .bind(seconds)
+    .execute(&mut *tx)
+    .await
+    .map_err(|e| e.to_string())?;
+    drop_empty_correction(&mut tx, id).await?;
+    tx.commit().await.map_err(|e| e.to_string())?;
+    Ok(previous)
 }
 
 pub async fn corrections(pool: &SqlitePool, ids: &[String]) -> Result<Vec<CorrectionSnapshot>, String> {
@@ -598,6 +661,13 @@ pub async fn library_set_corrections(
     key: Option<String>,
 ) -> Result<Vec<CorrectionSnapshot>, String> {
     set_corrections(&pool(&app).await?, &ids, bpm, key.as_deref()).await
+}
+
+/// Sets or clears (`None`) the user's beatgrid start; returns the previous value.
+#[tauri::command]
+#[specta::specta]
+pub async fn library_set_first_beat(app: tauri::AppHandle, id: String, seconds: Option<f64>) -> Result<Option<f64>, String> {
+    set_first_beat(&pool(&app).await?, &id, seconds).await
 }
 
 #[tauri::command]

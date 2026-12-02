@@ -9,6 +9,7 @@ import { getCurrentWebview } from '@tauri-apps/api/webview';
 import type { TahtiNativeCapabilities } from '../../tahti-web/src/lib/nativeCapabilities';
 import {
   withReadCache,
+  type NativeHotCue,
   type NativeItunesImportProgress,
   type NativeLibraryImportProgress,
   type NativeProviderImportProgress,
@@ -25,13 +26,21 @@ import {
   installDesktopMcp,
 } from './desktopMcp';
 import { initDesktopUpdates, installDesktopUpdater } from './desktopUpdater';
-import { commands } from './services/tauri/bindings';
+import { commands, type HotCue } from './services/tauri/bindings';
 import { unwrapResult } from './services/tauri/results';
 
 import '../../tahti-web/src/styles.css';
 
 const nativeCapabilities: TahtiNativeCapabilities = { localLibrary: true };
 globalThis.__TAHTI_NATIVE_CAPABILITIES__ = nativeCapabilities;
+const fromHotCue = (cue: HotCue): NativeHotCue => ({
+  slot: cue.slot,
+  position: cue.position ?? 0,
+  label: cue.label ?? '',
+  color: cue.color ?? '',
+  source: cue.source ?? 'user',
+});
+
 const baseNativeLibrary: TahtiNativeLibrary = {
   async list(search, offset, filter, sort, filters) {
     return unwrapResult(
@@ -234,7 +243,14 @@ const baseNativeLibrary: TahtiNativeLibrary = {
     async organizePickDestination() {
       return unwrapResult(await commands.libraryOrganizePickDestination());
     },
-    async organizePreview({ ids, destination, template, collision, mode }) {
+    async organizePreview({
+      ids,
+      destination,
+      template,
+      collision,
+      mode,
+      trackTemplates,
+    }) {
       return unwrapResult(
         await commands.libraryOrganizePreview(
           ids,
@@ -242,11 +258,12 @@ const baseNativeLibrary: TahtiNativeLibrary = {
           template,
           collision,
           mode,
+          trackTemplates ?? null,
         ),
       );
     },
     async organizeApply(
-      { ids, destination, template, collision, mode },
+      { ids, destination, template, collision, mode, trackTemplates },
       confirmed,
     ) {
       return unwrapResult(
@@ -257,8 +274,12 @@ const baseNativeLibrary: TahtiNativeLibrary = {
           collision,
           mode,
           confirmed,
+          trackTemplates ?? null,
         ),
       );
+    },
+    async organizeUndo(undo) {
+      return unwrapResult(await commands.libraryOrganizeUndo(undo));
     },
     async exportBackup() {
       return unwrapResult(await commands.libraryBackupExport());
@@ -322,6 +343,27 @@ const baseNativeLibrary: TahtiNativeLibrary = {
     },
     async clear(ids) {
       unwrapResult(await commands.libraryClearAnalysis(ids));
+    },
+    async setFirstBeat(id, seconds) {
+      return unwrapResult(await commands.librarySetFirstBeat(id, seconds));
+    },
+    hotCues: {
+      async list(id) {
+        return unwrapResult(await commands.libraryHotCues(id)).map(fromHotCue);
+      },
+      async set(id, cue) {
+        return unwrapResult(await commands.librarySetHotCue(id, cue)).map(
+          fromHotCue,
+        );
+      },
+      async remove(id, slot) {
+        return unwrapResult(await commands.libraryDeleteHotCue(id, slot)).map(
+          fromHotCue,
+        );
+      },
+      async restore(id, cues) {
+        unwrapResult(await commands.libraryRestoreHotCues(id, cues));
+      },
     },
     smart: {
       async list() {

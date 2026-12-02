@@ -18,6 +18,7 @@ pub mod itunes_import;
 pub mod itunes_report;
 pub mod itunes_xml;
 pub mod m3u;
+pub mod hot_cues;
 mod metadata;
 pub mod organize;
 pub mod playlists;
@@ -150,6 +151,10 @@ pub struct LibraryTrack {
     pub musical_key: Option<String>,
     #[sqlx(default)]
     pub loudness_lufs: Option<f64>,
+    /// 1-10 from analysis; empty until analyzed.
+    #[sqlx(default)]
+    #[specta(type = Option<Number<i64>>)]
+    pub energy: Option<i64>,
     #[sqlx(default)]
     pub analyzed: bool,
     /// File name of the embedded cover in the artwork cache (see

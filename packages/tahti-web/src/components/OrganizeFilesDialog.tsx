@@ -1,11 +1,12 @@
-import { FolderOpenIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { FolderOpenIcon, Undo2Icon } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
 import { i18n, useTranslation } from '@tahti-player/i18n';
 import {
   Button,
   Dialog,
+  EditIconButton,
   Input,
   Loader,
   Toggle,
@@ -15,6 +16,8 @@ import {
 import type {
   NativeOrganizeOptions,
   NativeOrganizePlan,
+  NativeOrganizeResult,
+  NativeOrganizeUndo,
   TahtiNativeLibrary,
 } from '../lib/nativeLibrary';
 import { ConfirmDialog } from './ConfirmDialog';
@@ -25,6 +28,53 @@ const TEMPLATE_TOKENS =
   '{artist}, {albumArtist}, {album}, {title}, {track}, {disc}, {year}, {genre}';
 
 const DEFAULT_TEMPLATE = '{albumArtist}/{album}/{disc}{track} - {title}';
+
+/** Rows of the preview that can get their own layout. */
+const EDITABLE_ROWS = 50;
+
+/** The last organize of this session, until it is undone or replaced. */
+let lastOrganize: NativeOrganizeUndo | null = null;
+
+/** Test hook: forget the remembered organize. */
+export function forgetLastOrganize() {
+  lastOrganize = null;
+}
+
+/** Puts an organize back and reports how it went. */
+async function undoOrganize(
+  library: TahtiNativeLibrary,
+  undo: NativeOrganizeUndo,
+  onChanged: () => void,
+) {
+  const t = i18n.getFixedT(null, 'web');
+  try {
+    const result: NativeOrganizeResult =
+      await library.catalog.organizeUndo(undo);
+    if (lastOrganize === undo) {
+      lastOrganize = null;
+    }
+    onChanged();
+    const note = result.errors.length
+      ? t('organizeUndo.leftAlone', {
+          count: result.errors.length,
+          error: result.errors[0],
+        })
+      : undefined;
+    if (result.done === 0) {
+      toast.error(t('organizeUndo.nothingPutBack'), { description: note });
+    } else {
+      toast.success(t('organizeUndo.putBack', { count: result.done }), {
+        description: note,
+      });
+    }
+  } catch (failure) {
+    toast.error(
+      failure instanceof Error
+        ? failure.message
+        : t('organizeUndo.couldNotUndo'),
+    );
+  }
+}
 
 type Props = {
   isOpen: boolean;
@@ -56,14 +106,29 @@ export function OrganizeFilesDialog({
   const [checking, setChecking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [confirmingMove, setConfirmingMove] = useState(false);
+  const [trackTemplates, setTrackTemplates] = useState<Record<string, string>>(
+    {},
+  );
+  const [editing, setEditing] = useState<{ id: string; text: string } | null>(
+    null,
+  );
+  const [previous, setPrevious] = useState<NativeOrganizeUndo | null>(null);
 
   useEffect(() => {
     if (isOpen) {
       setPlan(null);
       setError(null);
       setConfirmingMove(false);
+      setTrackTemplates({});
+      setEditing(null);
+      setPrevious(lastOrganize);
     }
   }, [isOpen]);
+
+  const overrides = useMemo(
+    () => (Object.keys(trackTemplates).length > 0 ? trackTemplates : undefined),
+    [trackTemplates],
+  );
 
   const options = (): NativeOrganizeOptions => ({
     ids,
@@ -71,13 +136,14 @@ export function OrganizeFilesDialog({
     template,
     collision: keepBoth ? 'suffix' : 'skip',
     mode: move ? 'move' : 'copy',
+    ...(overrides ? { trackTemplates: overrides } : {}),
   });
 
   // Any change to the inputs makes the shown preview stale.
   useEffect(() => {
     setPlan(null);
     setError(null);
-  }, [destination, template, move, keepBoth]);
+  }, [destination, template, move, keepBoth, overrides]);
 
   useEffect(() => {
     if (!isOpen || !destination || !template.trim()) {
@@ -92,6 +158,7 @@ export function OrganizeFilesDialog({
         template,
         collision: keepBoth ? 'suffix' : 'skip',
         mode: move ? 'move' : 'copy',
+        ...(overrides ? { trackTemplates: overrides } : {}),
       })
       .then((value) => !cancelled && setPlan(value))
       .catch(
@@ -105,7 +172,24 @@ export function OrganizeFilesDialog({
     return () => {
       cancelled = true;
     };
-  }, [isOpen, ids, library, destination, template, move, keepBoth]);
+  }, [isOpen, ids, library, destination, template, move, keepBoth, overrides]);
+
+  const saveTrackTemplate = () => {
+    if (!editing) {
+      return;
+    }
+    const text = editing.text.trim();
+    setTrackTemplates((current) => {
+      const next = { ...current };
+      if (text === '' || text === template.trim()) {
+        delete next[editing.id];
+      } else {
+        next[editing.id] = text;
+      }
+      return next;
+    });
+    setEditing(null);
+  };
 
   const pick = async () => {
     try {
@@ -127,8 +211,18 @@ export function OrganizeFilesDialog({
     setBusy(true);
     try {
       const result = await library.catalog.organizeApply(options(), move);
+      const undo = result.undo ?? null;
+      if (undo) {
+        lastOrganize = undo;
+      }
       onChanged();
       onClose();
+      const undoAction = undo
+        ? {
+            label: t('organizeUndo.undo'),
+            onClick: () => void undoOrganize(library, undo, onChanged),
+          }
+        : undefined;
       const notes = [
         result.skipped
           ? t('organizeFilesDialogBatch35.leftAlone', {
@@ -155,6 +249,7 @@ export function OrganizeFilesDialog({
               }),
           {
             description: notes.join('; ') || undefined,
+            action: undoAction,
           },
         );
       }
@@ -193,6 +288,36 @@ export function OrganizeFilesDialog({
           }}
         >
           <div className="flex max-h-[55vh] flex-col gap-3 overflow-y-auto py-2 text-sm">
+            {previous ? (
+              <div
+                className="flex flex-wrap items-center gap-2"
+                data-testid="organize-undo-last"
+              >
+                <p className="text-foreground-secondary min-w-0 flex-1 text-xs">
+                  {previous.mode === 'move'
+                    ? t('organizeUndo.lastMove', {
+                        count: previous.steps.length,
+                      })
+                    : t('organizeUndo.lastCopy', {
+                        count: previous.steps.length,
+                      })}
+                </p>
+                <Button
+                  size="sm"
+                  variant="text"
+                  className="gap-1.5"
+                  disabled={busy}
+                  onClick={() => {
+                    const undo = previous;
+                    setPrevious(null);
+                    void undoOrganize(library, undo, onChanged);
+                  }}
+                >
+                  <Undo2Icon size={14} aria-hidden />
+                  {t('organizeUndo.undoLast')}
+                </Button>
+              </div>
+            ) : null}
             <div className="flex items-end gap-2">
               <div className="min-w-0 flex-1">
                 <Input
@@ -278,20 +403,104 @@ export function OrganizeFilesDialog({
                     })}
                   </p>
                 ) : null}
-                {plan.items
-                  .filter((item) => item.status === 'ready')
-                  .slice(0, 5)
-                  .map((item) => (
-                    <Tooltip
-                      key={item.id}
-                      content={`${item.from} → ${item.to}`}
-                      side="top"
-                    >
-                      <p className="text-foreground-secondary truncate text-xs">
-                        → {item.to}
-                      </p>
-                    </Tooltip>
-                  ))}
+                <ul className="flex flex-col gap-0.5">
+                  {plan.items.slice(0, EDITABLE_ROWS).map((item) => {
+                    const name = item.from.split(/[\\/]/).pop() ?? item.from;
+                    const custom = trackTemplates[item.id] !== undefined;
+                    if (editing?.id === item.id) {
+                      return (
+                        <li
+                          key={item.id}
+                          className="flex flex-wrap items-end gap-1"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <Input
+                              autoFocus
+                              label={t('organizeTrackLayout.layoutFor', {
+                                name,
+                              })}
+                              value={editing.text}
+                              placeholder={template}
+                              onChange={(event) =>
+                                setEditing({
+                                  id: item.id,
+                                  text: event.target.value,
+                                })
+                              }
+                              onKeyDown={(event) => {
+                                if (event.key === 'Enter') {
+                                  event.preventDefault();
+                                  saveTrackTemplate();
+                                } else if (event.key === 'Escape') {
+                                  event.preventDefault();
+                                  event.stopPropagation();
+                                  setEditing(null);
+                                }
+                              }}
+                            />
+                          </div>
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            onClick={saveTrackTemplate}
+                          >
+                            {t('organizeTrackLayout.apply')}
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="text"
+                            onClick={() => setEditing(null)}
+                          >
+                            {t('organizeTrackLayout.cancel')}
+                          </Button>
+                        </li>
+                      );
+                    }
+                    return (
+                      <li
+                        key={item.id}
+                        className="flex items-center gap-1"
+                        data-testid="organize-row"
+                      >
+                        <Tooltip
+                          content={`${item.from} → ${item.to || '—'}`}
+                          side="top"
+                        >
+                          <p
+                            className={`min-w-0 flex-1 truncate text-xs ${
+                              item.status === 'ready'
+                                ? 'text-foreground-secondary'
+                                : 'text-accent-red-strong'
+                            }`}
+                          >
+                            → {item.to || name}
+                            {custom
+                              ? ` · ${t('organizeTrackLayout.ownLayout')}`
+                              : ''}
+                          </p>
+                        </Tooltip>
+                        <EditIconButton
+                          label={t('organizeTrackLayout.editLayoutFor', {
+                            name,
+                          })}
+                          onClick={() =>
+                            setEditing({
+                              id: item.id,
+                              text: trackTemplates[item.id] ?? template,
+                            })
+                          }
+                        />
+                      </li>
+                    );
+                  })}
+                </ul>
+                {plan.items.length > EDITABLE_ROWS ? (
+                  <p className="text-foreground-secondary text-xs">
+                    {t('organizeTrackLayout.more', {
+                      count: plan.items.length - EDITABLE_ROWS,
+                    })}
+                  </p>
+                ) : null}
               </div>
             ) : null}
           </div>

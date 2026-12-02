@@ -42,6 +42,7 @@ const SORTABLE = new Set<string>([
   'bpm',
   'key',
   'loudness',
+  'energy',
 ]);
 
 const BPM_SOURCE_HINT =
@@ -249,6 +250,15 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
       track.loudnessLufs === null
         ? '—'
         : `${track.loudnessLufs.toFixed(1)} LUFS`,
+  },
+  {
+    id: 'energy',
+    header: 'Energy',
+    width: 70,
+    sortable: true,
+    align: 'right',
+    hiddenByDefault: true,
+    render: (track) => dash(track.energy),
   },
   {
     id: 'plays',

@@ -231,6 +231,8 @@ export const commands = {
 	bpm: number | null,
 	musicalKey: string | null,
 	loudnessLufs: number | null,
+	/**  1-10 from analysis; empty until analyzed. */
+	energy: number | null,
 	analyzed: boolean,
 	/**
 	 *  File name of the embedded cover in the artwork cache (see
@@ -310,6 +312,14 @@ export const commands = {
 	librarySetCorrections: (ids: string[], bpm: number | null, key: string | null) => typedError<CorrectionSnapshot[], string>(__TAURI_INVOKE("library_set_corrections", { ids, bpm, key })),
 	libraryRestoreCorrections: (snapshots: CorrectionSnapshot[]) => typedError<number, string>(__TAURI_INVOKE("library_restore_corrections", { snapshots })),
 	libraryClearAnalysis: (ids: string[]) => typedError<null, string>(__TAURI_INVOKE("library_clear_analysis", { ids })),
+	/**  Sets or clears (`None`) the user's beatgrid start; returns the previous value. */
+	librarySetFirstBeat: (id: string, seconds: number | null) => typedError<number | null, string>(__TAURI_INVOKE("library_set_first_beat", { id, seconds })),
+	libraryHotCues: (id: string) => typedError<HotCue[], string>(__TAURI_INVOKE("library_hot_cues", { id })),
+	/**  Sets one slot; returns the track's cues as they were, for undo. */
+	librarySetHotCue: (id: string, cue: HotCue) => typedError<HotCue[], string>(__TAURI_INVOKE("library_set_hot_cue", { id, cue })),
+	libraryDeleteHotCue: (id: string, slot: number) => typedError<HotCue[], string>(__TAURI_INVOKE("library_delete_hot_cue", { id, slot })),
+	/**  Puts back a set returned by a set/delete (undo). */
+	libraryRestoreHotCues: (id: string, cues: HotCue[]) => typedError<null, string>(__TAURI_INVOKE("library_restore_hot_cues", { id, cues })),
 	libraryEditPreview: (ids: string[], edits: FieldEdit[]) => typedError<EditPreview, string>(__TAURI_INVOKE("library_edit_preview", { ids, edits })),
 	libraryEditTracks: (ids: string[], edits: FieldEdit[]) => typedError<EditOutcome, string>(__TAURI_INVOKE("library_edit_tracks", { ids, edits })),
 	libraryRestoreEdits: (snapshots: FieldSnapshot[]) => typedError<number, string>(__TAURI_INVOKE("library_restore_edits", { snapshots })),
@@ -334,8 +344,10 @@ export const commands = {
 	libraryWriteTags: (ids: string[], keepBackup: boolean) => typedError<WriteTagsResult, string>(__TAURI_INVOKE("library_write_tags", { ids, keepBackup })),
 	/**  Asks for the destination folder; `None` if cancelled. */
 	libraryOrganizePickDestination: () => typedError<string | null, string>(__TAURI_INVOKE("library_organize_pick_destination")),
-	libraryOrganizePreview: (ids: string[], destination: string, template: string, collision: Collision, mode: OrganizeMode) => typedError<OrganizePlan, string>(__TAURI_INVOKE("library_organize_preview", { ids, destination, template, collision, mode })),
-	libraryOrganizeApply: (ids: string[], destination: string, template: string, collision: Collision, mode: OrganizeMode, confirmed: boolean) => typedError<OrganizeResult, string>(__TAURI_INVOKE("library_organize_apply", { ids, destination, template, collision, mode, confirmed })),
+	libraryOrganizePreview: (ids: string[], destination: string, template: string, collision: Collision, mode: OrganizeMode, trackTemplates: { [key in string]: string } | null) => typedError<OrganizePlan, string>(__TAURI_INVOKE("library_organize_preview", { ids, destination, template, collision, mode, trackTemplates })),
+	libraryOrganizeApply: (ids: string[], destination: string, template: string, collision: Collision, mode: OrganizeMode, confirmed: boolean, trackTemplates: { [key in string]: string } | null) => typedError<OrganizeResult, string>(__TAURI_INVOKE("library_organize_apply", { ids, destination, template, collision, mode, confirmed, trackTemplates })),
+	/**  Undoes an organize with the `undo` its result returned. */
+	libraryOrganizeUndo: (undo: OrganizeUndo) => typedError<OrganizeResult, string>(__TAURI_INVOKE("library_organize_undo", { undo })),
 	libraryBackupExport: () => typedError<{
 	path: string,
 	tracks: number,
@@ -418,6 +430,15 @@ export type AnalysisDetail = {
 	bpm: number | null,
 	key: string | null,
 	analyzedAt: string | null,
+	/**  1-10 from analysis (see `analysis_dsp`). */
+	energy: number | null,
+	/**
+	 *  Beatgrid start in seconds: analysis estimate, the user's correction,
+	 *  and the one the grid uses (user > estimate). The grid's tempo is `bpm`.
+	 */
+	firstBeatEstimate: number | null,
+	userFirstBeat: number | null,
+	firstBeat: number | null,
 	/**
 	 *  ReplayGain as the file's tags state it (dB and linear peak); stored
 	 *  only, playback does not apply it.
@@ -663,6 +684,18 @@ export type HistoryEntry = {
 	endPositionMs: number | null,
 };
 
+export type HotCue = {
+	/**  0-7 (A-H). */
+	slot: number,
+	/**  Seconds from the start of the file. */
+	position: number | null,
+	label?: string,
+	/**  `#rrggbb`, or empty for the slot's default color. */
+	color?: string,
+	/**  Who set it: `user`, or the importing app (`rekordbox`, `traktor`, `serato`). */
+	source?: string,
+};
+
 export type HourlyListeningTime = {
 	values: number[],
 };
@@ -891,6 +924,8 @@ export type LibraryTrack = {
 	bpm: number | null,
 	musicalKey: string | null,
 	loudnessLufs: number | null,
+	/**  1-10 from analysis; empty until analyzed. */
+	energy: number | null,
 	analyzed: boolean,
 	/**
 	 *  File name of the embedded cover in the artwork cache (see
@@ -934,6 +969,11 @@ export type OrganizeResult = {
 	done: number,
 	skipped: number,
 	errors: string[],
+	/**
+	 *  What `undo` needs to put the files and catalog back. Empty when nothing
+	 *  was placed (and after an undo).
+	 */
+	undo?: OrganizeUndo | null,
 };
 
 export type OrganizeStatus = "ready" | 
@@ -943,6 +983,20 @@ export type OrganizeStatus = "ready" |
 "collision" | 
 /**  The source file is not there. */
 "missing";
+
+/**  One placed file: where it came from and the folder it belonged to then. */
+export type OrganizeStep = {
+	id: string,
+	from: string,
+	to: string,
+	rootId: string | null,
+};
+
+export type OrganizeUndo = {
+	mode: OrganizeMode,
+	destination: string,
+	steps: OrganizeStep[],
+};
 
 export type Page<T> = {
 	items: T[],
@@ -1175,6 +1229,8 @@ export type RootScanResult = {
 };
 
 export type RuleField = "title" | "artist" | "album" | "genre" | "composer" | "format" | "tag" | "year" | "rating" | "playCount" | "duration" | "bpm" | "key" | "loudness" | 
+/**  1-10 from analysis. */
+"energy" | 
 /**  Days since last played; a track never played counts as "not played". */
 "lastPlayed" | 
 /**  Days since the track was added. */
@@ -1226,7 +1282,7 @@ export type SmartRule = {
  *  Sortable track-table columns. A closed enum, never user text, so the
  *  ORDER BY below is assembled from fixed SQL only.
  */
-export type SortColumn = "title" | "artist" | "album" | "genre" | "composer" | "year" | "trackNo" | "duration" | "format" | "size" | "bitrate" | "added" | "rating" | "plays" | "skips" | "lastPlayed" | "bpm" | "key" | "loudness";
+export type SortColumn = "title" | "artist" | "album" | "genre" | "composer" | "year" | "trackNo" | "duration" | "format" | "size" | "bitrate" | "added" | "rating" | "plays" | "skips" | "lastPlayed" | "bpm" | "key" | "loudness" | "energy";
 
 export type SoulseekSettings = {
 	username: string,

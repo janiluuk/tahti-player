@@ -153,10 +153,23 @@ export type NativeOrganizePlan = {
   missing: number;
   originalsInWatchedFolders: number;
 };
+/** What `organizeUndo` needs to put an organize back. */
+export type NativeOrganizeUndo = {
+  mode: NativeOrganizeMode;
+  destination: string;
+  steps: Array<{
+    id: string;
+    from: string;
+    to: string;
+    rootId: string | null;
+  }>;
+};
 export type NativeOrganizeResult = {
   done: number;
   skipped: number;
   errors: string[];
+  /** Present when something was placed. */
+  undo?: NativeOrganizeUndo | null;
 };
 export type NativeOrganizeOptions = {
   ids: string[];
@@ -164,6 +177,8 @@ export type NativeOrganizeOptions = {
   template: string;
   collision: NativeOrganizeCollision;
   mode: NativeOrganizeMode;
+  /** Track id -> its own layout, replacing `template` for that track. */
+  trackTemplates?: Record<string, string>;
 };
 
 export type NativeWriteTagsResult = {
@@ -239,6 +254,8 @@ export type NativeCatalog = {
     options: NativeOrganizeOptions,
     confirmed: boolean,
   ) => Promise<NativeOrganizeResult>;
+  /** Moves files back (or removes copies) and re-points the catalog; changed tracks are left alone. */
+  organizeUndo: (undo: NativeOrganizeUndo) => Promise<NativeOrganizeResult>;
   /** Asks where to save, writes the backup. `null` if cancelled. */
   exportBackup: () => Promise<NativeBackupSummary | null>;
   /** Asks for a backup file; `null` if cancelled. */

@@ -74,6 +74,18 @@ A smart-playlist key rule uses a menu that follows **Key notation**. With Camelo
 
 **Save correction** keeps your BPM and key. Analysing the file again does not overwrite them. A saved BPM is marked **your correction**. **Undo** on the confirmation puts the previous correction back.
 
+## Energy
+
+Analysis also rates each track's **Energy** from 1 (calm) to 10 (intense), from how loud it is, how often new sounds start, and how much of it sits above the bass. It is an estimate made by this app: compare it between your own tracks, not with the energy number another program shows. **Energy** is a column you can turn on in the table settings and sort by, and a smart-playlist rule (**Energy (1-10)** is at least 7, for example). Tracks analysed before this version show no energy until you analyse them again.
+
+## Beatgrid
+
+Analysis places a beatgrid: the tempo from **BPM** and the **First beat**, in seconds from the start. The waveform in the details panel draws a line on every bar, with the first beat stronger. If the lines sit off the kicks, type **Your first beat (s)**, or play the track, pause on the first beat and press **Use playhead**, then **Save beatgrid**. Leave it blank and save to go back to the estimate. **Undo** on the confirmation puts the previous value back, and analysing again never overwrites yours. A wrong BPM gives a wrong grid, so correct the BPM first.
+
+## Hot cues
+
+Each track has eight hot cues, **A** to **H**, in the details panel under the waveform. Play the track, and **Set** on an empty slot marks the current position. A set cue shows its letter and time and a coloured line on the waveform; click it to jump there. If the track is not playing, it starts and then jumps. The cross clears a cue, and **Undo** on the confirmation brings it back. Hot cues are stored in your library on this computer and travel with a library backup.
+
 ## The Prepare playlist
 
 **P**, once the track list has focus, adds the focused track to a local playlist named **Prepare**. If the focused track is part of a larger selection, **P** adds the whole selection. The details panel has **Add to Prepare**, and so does each row under **Mixes well with**.

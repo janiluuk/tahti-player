@@ -9337,7 +9337,8 @@
       "dateAdded": "Lisäyspäivä",
       "year": "Vuosi",
       "length": "Kesto",
-      "loudness": "Äänekkyys"
+      "loudness": "Äänekkyys",
+      "energy": "Energia"
     },
     "channelVizPacks": {
       "clubNight": "Klubi-ilta",
@@ -15814,6 +15815,58 @@
       "addToRelease": "Lisää julkaisuun tai soittolistaan",
       "goLive": "Mene liveen",
       "dismiss": "Sulje"
+    },
+    "hotCues": {
+      "title": "Pikamerkit (hot cue)",
+      "undo": "Kumoa",
+      "couldNotUndo": "Kumoaminen epäonnistui.",
+      "couldNotSave": "Pikamerkin tallennus epäonnistui.",
+      "set": "Pikamerkki {{letter}} asetettu.",
+      "cleared": "Pikamerkki {{letter}} poistettu.",
+      "setAtPlayhead": "Aseta pikamerkki {{letter}} toistokohtaan",
+      "setShort": "Aseta",
+      "playToSet": "Toista tämä kappale asettaaksesi merkin toistokohtaan",
+      "jumpTo": "Siirry pikamerkkiin {{letter}} kohdassa {{position}}",
+      "clear": "Poista pikamerkki {{letter}}"
+    },
+    "beatgrid": {
+      "energy": "Energia",
+      "energyValue": "{{value}}/10 (arvio)",
+      "firstBeat": "Ensimmäinen isku",
+      "seconds": "{{value}} s",
+      "estimated": "{{value}} (arvio)",
+      "notASecond": "Anna sekunnit, 0 tai enemmän",
+      "pastTheEnd": "Kohta on kappaleen lopun jälkeen",
+      "saved": "Iskuruudukko tallennettu.",
+      "undo": "Kumoa",
+      "couldNotUndo": "Kumoaminen epäonnistui.",
+      "couldNotSave": "Iskuruudukon tallennus epäonnistui.",
+      "yourFirstBeat": "Oma ensimmäinen isku (s)",
+      "usePlayhead": "Käytä toistokohtaa",
+      "save": "Tallenna iskuruudukko"
+    },
+    "organizeUndo": {
+      "undo": "Kumoa",
+      "undoLast": "Kumoa viimeisin järjestely",
+      "lastMove_one": "Viimeisin järjestely siirsi {{count}} tiedoston.",
+      "lastMove_other": "Viimeisin järjestely siirsi {{count}} tiedostoa.",
+      "lastCopy_one": "Viimeisin järjestely kopioi {{count}} tiedoston.",
+      "lastCopy_other": "Viimeisin järjestely kopioi {{count}} tiedostoa.",
+      "putBack_one": "{{count}} tiedosto palautettu.",
+      "putBack_other": "{{count}} tiedostoa palautettu.",
+      "nothingPutBack": "Mitään ei palautettu.",
+      "leftAlone_one": "{{count}} jätettiin ennalleen, koska se on muuttunut ({{error}})",
+      "leftAlone_other": "{{count}} jätettiin ennalleen, koska ne ovat muuttuneet ({{error}})",
+      "couldNotUndo": "Järjestelyä ei voitu kumota."
+    },
+    "organizeTrackLayout": {
+      "layoutFor": "Rakenne: {{name}}",
+      "apply": "Käytä",
+      "cancel": "Peruuta",
+      "ownLayout": "oma rakenne",
+      "editLayoutFor": "Muokkaa rakennetta: {{name}}",
+      "more_one": "{{count}} muu kappale käyttää yhteistä rakennetta.",
+      "more_other": "{{count}} muuta kappaletta käyttää yhteistä rakennetta."
     }
   },
   "studioEditor": {

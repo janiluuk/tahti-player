@@ -27,6 +27,7 @@ pub enum SortColumn {
     Bpm,
     Key,
     Loudness,
+    Energy,
 }
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, specta::Type)]
@@ -58,6 +59,7 @@ pub(super) fn order_clause(sort: Option<&TrackSort>) -> String {
         SortColumn::Bpm => nullable("bpm"),
         SortColumn::Key => nullable("musical_key"),
         SortColumn::Loudness => nullable("loudness_lufs"),
+        SortColumn::Energy => nullable("energy"),
         SortColumn::Year => nullable("year"),
         SortColumn::TrackNo => nullable("track_no"),
         SortColumn::Bitrate => nullable("bitrate_kbps"),

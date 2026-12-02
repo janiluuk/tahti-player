@@ -205,6 +205,7 @@ export function withReadCache(library: TahtiNativeLibrary): TahtiNativeLibrary {
       setCorrections: mutating(library.analysis.setCorrections),
       restoreCorrections: mutating(library.analysis.restoreCorrections),
       clear: mutating(library.analysis.clear),
+      setFirstBeat: mutating(library.analysis.setFirstBeat),
     },
     catalog: {
       ...library.catalog,
@@ -221,6 +222,7 @@ export function withReadCache(library: TahtiNativeLibrary): TahtiNativeLibrary {
       clearPlayHistory: mutating(library.catalog.clearPlayHistory),
       writeTags: mutating(library.catalog.writeTags),
       organizeApply: mutating(library.catalog.organizeApply),
+      organizeUndo: mutating(library.catalog.organizeUndo),
       restoreBackup: mutating(library.catalog.restoreBackup),
     },
   };

@@ -38,6 +38,8 @@ export type NativeLibraryTrack = {
   musicalKey: string | null;
   /** Integrated loudness in LUFS. */
   loudnessLufs: number | null;
+  /** 1 (calm) to 10 (intense) from analysis. Missing in older desktop builds. */
+  energy?: number | null;
   analyzed: boolean;
   /** File name of the embedded cover in the native artwork cache. */
   artworkKey: string | null;
@@ -72,7 +74,8 @@ export type NativeSortColumn =
   | 'lastPlayed'
   | 'bpm'
   | 'key'
-  | 'loudness';
+  | 'loudness'
+  | 'energy';
 
 /** Sorted in the database with a stable tie-break; blanks always last. */
 export type NativeTrackSort = {
