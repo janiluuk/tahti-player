@@ -112,7 +112,10 @@ export async function generateAdminAnnualReport(
   } catch (err) {
     return {
       ok: false,
-      error: errorText(err, 'Could not generate the report'),
+      error: errorText(
+        err,
+        i18n.t('admin:adminApiErrors.couldNotGenerateTheReport'),
+      ),
     };
   }
 }
@@ -156,7 +159,7 @@ export async function approveAnnualReport(
     '/approve',
     'POST',
     meetingId ? { meetingId } : {},
-    'Could not approve the report',
+    i18n.t('admin:adminApiErrors.couldNotApproveTheReport'),
   );
 }
 
@@ -180,7 +183,7 @@ export async function publishAnnualReport(
     '/publish',
     'POST',
     undefined,
-    'Could not publish the report',
+    i18n.t('admin:adminApiErrors.couldNotPublishTheReport'),
   );
 }
 
@@ -212,7 +215,7 @@ export async function setAnnualReportFiling(
     '/filing',
     'PUT',
     filing,
-    'Could not save the filing',
+    i18n.t('admin:adminApiErrors.couldNotSaveTheFiling'),
   );
 }
 
@@ -238,8 +241,7 @@ export async function correctAnnualReport(
     if (!report?.approvedAt) {
       return {
         ok: false,
-        error:
-          'A report that is not approved yet is regenerated, not corrected',
+        error: i18n.t('admin:adminApiErrors.aReportThatIsNotApproved'),
       };
     }
     if (report.legalHoldAt) {
@@ -264,7 +266,7 @@ export async function correctAnnualReport(
     '/correct',
     'POST',
     { note: trimmed },
-    'Could not correct the report',
+    i18n.t('admin:adminApiErrors.couldNotCorrectTheReport'),
   );
 }
 
@@ -312,13 +314,13 @@ export async function setAnnualReportLegalHold(
         '/legal-hold',
         'PUT',
         { reason: reason.trim() },
-        'Could not hold the report',
+        i18n.t('admin:adminApiErrors.couldNotHoldTheReport'),
       )
     : reportAction(
         year,
         '/legal-hold',
         'DELETE',
         undefined,
-        'Could not release the hold',
+        i18n.t('admin:adminApiErrors.couldNotReleaseTheHold'),
       );
 }

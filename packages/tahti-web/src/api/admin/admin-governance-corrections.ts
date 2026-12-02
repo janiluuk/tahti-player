@@ -110,7 +110,10 @@ export async function answerAdminCorrection(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not save the answer',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.couldNotSaveTheAnswer'),
     };
   }
 }

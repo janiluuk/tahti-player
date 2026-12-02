@@ -115,7 +115,13 @@ export async function createAdminElection(
     });
     return { ok: true };
   } catch (err) {
-    return { ok: false, error: errorText(err, 'Could not call the election') };
+    return {
+      ok: false,
+      error: errorText(
+        err,
+        i18n.t('admin:adminApiErrors.couldNotCallTheElection'),
+      ),
+    };
   }
 }
 
@@ -162,7 +168,13 @@ export async function updateAdminElection(
     );
     return { ok: true };
   } catch (err) {
-    return { ok: false, error: errorText(err, 'Could not save the election') };
+    return {
+      ok: false,
+      error: errorText(
+        err,
+        i18n.t('admin:adminApiErrors.couldNotSaveTheElection'),
+      ),
+    };
   }
 }
 
@@ -189,7 +201,10 @@ export async function cancelAdminElection(
   } catch (err) {
     return {
       ok: false,
-      error: errorText(err, 'Could not cancel the election'),
+      error: errorText(
+        err,
+        i18n.t('admin:adminApiErrors.couldNotCancelTheElection'),
+      ),
     };
   }
 }
@@ -274,7 +289,10 @@ export async function nominateElectionCandidate(
   } catch (err) {
     return {
       ok: false,
-      error: errorText(err, 'Could not nominate the member'),
+      error: errorText(
+        err,
+        i18n.t('admin:adminApiErrors.couldNotNominateTheMember'),
+      ),
     };
   }
 }
@@ -317,6 +335,12 @@ export async function recordElectionResult(
     );
     return { ok: true };
   } catch (err) {
-    return { ok: false, error: errorText(err, 'Could not record the result') };
+    return {
+      ok: false,
+      error: errorText(
+        err,
+        i18n.t('admin:adminApiErrors.couldNotRecordTheResult'),
+      ),
+    };
   }
 }

@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FetchMeta } from '.././client';
 import { mockFixture } from '.././mock-overrides';
 import { failMeta, isForceMock } from '.././mode';
@@ -116,7 +118,10 @@ export async function setPressKitGalleryPublic(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Gallery setting failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.gallerySettingFailed'),
     };
   }
 }
@@ -128,13 +133,15 @@ export async function uploadPressKitImage(
 > {
   const type = file.type || 'image/jpeg';
   if (!ACCEPTED_PRESS_KIT_TYPES.includes(type)) {
-    return { ok: false, error: 'Use JPEG, PNG, or WebP' };
+    return { ok: false, error: i18n.t('web:apiErrors.useJpegPngOrWebp') };
   }
   if (isForceMock()) {
     if (mockGalleryImages.length >= MAX_PRESS_KIT_IMAGES) {
       return {
         ok: false,
-        error: `Press kit is limited to ${MAX_PRESS_KIT_IMAGES} images`,
+        error: i18n.t('web:apiErrors.pressKitImageLimit', {
+          count: MAX_PRESS_KIT_IMAGES,
+        }),
       };
     }
     const image: PressKitImageItem = {
@@ -170,7 +177,10 @@ export async function uploadPressKitImage(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Upload failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.uploadFailed'),
     };
   }
 }
@@ -206,7 +216,7 @@ export async function updatePressKitImage(
   if (isForceMock()) {
     const current = mockGalleryImages.find((image) => image.id === id);
     if (!current) {
-      return { ok: false, error: 'Image not found' };
+      return { ok: false, error: i18n.t('web:apiErrors.imageNotFound') };
     }
     Object.assign(current, patch);
     syncMockPressKitMeta();
@@ -221,7 +231,10 @@ export async function updatePressKitImage(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Image update failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.imageUpdateFailed'),
     };
   }
 }
@@ -243,7 +256,10 @@ export async function deletePressKitImage(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Delete failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.deleteFailed'),
     };
   }
 }

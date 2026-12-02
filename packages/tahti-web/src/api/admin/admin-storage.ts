@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FetchMeta } from '../client';
 import { getJson, mutate, sendJson } from '../http';
 import { failMeta, isForceMock } from '../mode';
@@ -509,10 +511,16 @@ export async function bulkPatchAdminFiles(
   patch: AdminFilesBulkPatch,
 ): Promise<{ ok: true; updated: number } | { ok: false; error: string }> {
   if (ids.length === 0 || Object.keys(patch).length === 0) {
-    return { ok: false, error: 'Choose files and at least one change.' };
+    return {
+      ok: false,
+      error: i18n.t('admin:adminApiErrors.chooseFilesAndAtLeastOne'),
+    };
   }
   if (ids.length > 200) {
-    return { ok: false, error: 'Edit at most 200 files at a time.' };
+    return {
+      ok: false,
+      error: i18n.t('admin:adminApiErrors.editAtMost200FilesAt'),
+    };
   }
   if (isForceMock()) {
     const files = mockAdminFilesState ?? mockAdminFiles();
@@ -544,7 +552,10 @@ export async function bulkPatchAdminFiles(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not update the files',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.couldNotUpdateTheFiles'),
     };
   }
 }
@@ -561,10 +572,16 @@ export async function bulkDeleteAdminFiles(
   ({ ok: true } & AdminFilesBulkDeleteResult) | { ok: false; error: string }
 > {
   if (ids.length === 0) {
-    return { ok: false, error: 'Choose the files to delete.' };
+    return {
+      ok: false,
+      error: i18n.t('admin:adminApiErrors.chooseTheFilesToDelete'),
+    };
   }
   if (ids.length > 200) {
-    return { ok: false, error: 'Delete at most 200 files at a time.' };
+    return {
+      ok: false,
+      error: i18n.t('admin:adminApiErrors.deleteAtMost200FilesAt'),
+    };
   }
   if (isForceMock()) {
     const files = mockAdminFilesState ?? mockAdminFiles();
@@ -589,7 +606,10 @@ export async function bulkDeleteAdminFiles(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not delete the files',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.couldNotDeleteTheFiles'),
     };
   }
 }

@@ -94,7 +94,13 @@ export async function createAdminAuditor(
     });
     return { ok: true };
   } catch (err) {
-    return { ok: false, error: errorText(err, 'Could not add the auditor') };
+    return {
+      ok: false,
+      error: errorText(
+        err,
+        i18n.t('admin:adminApiErrors.couldNotAddTheAuditor'),
+      ),
+    };
   }
 }
 
@@ -125,6 +131,9 @@ export async function endAdminAuditorTerm(
     );
     return { ok: true };
   } catch (err) {
-    return { ok: false, error: errorText(err, 'Could not end the term') };
+    return {
+      ok: false,
+      error: errorText(err, i18n.t('admin:adminApiErrors.couldNotEndTheTerm')),
+    };
   }
 }

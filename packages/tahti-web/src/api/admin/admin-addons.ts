@@ -193,7 +193,10 @@ export async function registerAdminAddon(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Registration failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.registrationFailed'),
     };
   }
 }
@@ -240,7 +243,10 @@ export async function updateAdminAddon(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Update failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.updateFailed'),
     };
   }
 }
@@ -302,7 +308,10 @@ export async function approveAdminAddon(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Approve failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.approveFailed'),
     };
   }
 }
@@ -324,7 +333,10 @@ export async function rejectAdminAddon(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Reject failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.rejectFailed'),
     };
   }
 }
@@ -346,7 +358,10 @@ export async function disableAdminAddon(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Disable failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.disableFailed'),
     };
   }
 }
@@ -417,7 +432,10 @@ export async function publishAdminAddonVersion(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Publish failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.publishFailed'),
     };
   }
 }
@@ -445,7 +463,10 @@ export async function setAdminAddonEnabledByDefault(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Update failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.updateFailed'),
     };
   }
 }
@@ -473,7 +494,10 @@ export async function setAdminAddonDefaultConfig(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Update failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.updateFailed'),
     };
   }
 }
@@ -594,7 +618,10 @@ export async function createAdminAddonInstall(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Install failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.installFailed'),
     };
   }
 }
@@ -633,7 +660,10 @@ export async function patchAdminAddonInstall(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Update failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.updateFailed'),
     };
   }
 }

@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FetchMeta } from '../client';
 import { getJson, mutate, sendJson } from '../http';
 import { failMeta, isForceMock } from '../mode';
@@ -243,7 +245,10 @@ export async function generateSelectsRotation(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not fill the rotation',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.couldNotFillTheRotation'),
     };
   }
 }

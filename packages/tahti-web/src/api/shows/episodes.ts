@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FetchMeta } from '.././client';
 import {
   allowMockFallback,
@@ -90,7 +92,7 @@ export async function createEpisode(input: {
     const seriesList = seedSeries();
     const show = seriesList.find((s) => s.id === input.showId);
     if (!show) {
-      return { ok: false, error: 'Show not found' };
+      return { ok: false, error: i18n.t('web:apiErrors.showNotFound') };
     }
 
     const episodeNumber = show.nextEpisodeNumber;
@@ -134,7 +136,10 @@ export async function createEpisode(input: {
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Failed to create episode',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.failedToCreateEpisode'),
     };
   }
 }
@@ -159,7 +164,7 @@ export async function patchEpisode(
     const list = seedEpisodes();
     const idx = list.findIndex((e) => e.id === id);
     if (idx < 0) {
-      return { ok: false, error: 'Episode not found' };
+      return { ok: false, error: i18n.t('web:apiErrors.episodeNotFound') };
     }
     list[idx] = { ...list[idx]!, ...patch };
     writeJson(EPISODES_KEY, list);
@@ -193,7 +198,10 @@ export async function patchEpisode(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Failed to update episode',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.failedToUpdateEpisode'),
     };
   }
 }
@@ -204,14 +212,17 @@ export async function approveEpisode(
 ): Promise<{ ok: true; data: StudioEpisode } | { ok: false; error: string }> {
   const ep = (await fetchEpisode(id)).data;
   if (!ep) {
-    return { ok: false, error: 'Episode not found' };
+    return { ok: false, error: i18n.t('web:apiErrors.episodeNotFound') };
   }
   if (
     ep.source === 'broadcast' &&
     ep.status === 'PENDING_APPROVAL' &&
     !ep.soundId
   ) {
-    return { ok: false, error: 'Attach audio before approving' };
+    return {
+      ok: false,
+      error: i18n.t('web:apiErrors.attachAudioBeforeApproving'),
+    };
   }
   return patchEpisode(id, { status: 'APPROVED' });
 }

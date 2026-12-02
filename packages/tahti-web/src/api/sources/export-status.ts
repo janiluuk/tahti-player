@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import { isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
 import { oauthStartUrl } from './catalog';
@@ -60,7 +62,8 @@ export async function exportTrack(
     if (existing) {
       return { ok: true, status: existing };
     }
-    const error = err instanceof Error ? err.message : 'Export failed';
+    const error =
+      err instanceof Error ? err.message : i18n.t('web:apiErrors.exportFailed');
     const connection = await requestJson<{
       connected: boolean;
       configured: boolean;

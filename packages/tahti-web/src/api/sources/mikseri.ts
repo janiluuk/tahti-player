@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import { isForceMock } from '../mode';
 import { requestJson } from '../request-json';
 
@@ -39,7 +41,7 @@ export async function addMikseriTrack(
       error:
         error instanceof Error
           ? error.message
-          : 'Could not add the Mikseri track',
+          : i18n.t('web:apiErrors.couldNotAddTheMikseriTrack'),
     };
   }
 }

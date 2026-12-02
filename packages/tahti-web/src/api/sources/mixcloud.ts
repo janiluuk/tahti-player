@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import { apiBase } from '../http';
 import { installMeIntegration } from '../integrations';
 import { isForceMock } from '../mode';
@@ -36,7 +38,10 @@ async function list(path: string): Promise<Result<MixcloudCloudcast[]>> {
     const { data } = await requestJson<{ tracks: MixcloudCloudcast[] }>(path);
     return { ok: true, data: data.tracks };
   } catch (err) {
-    return { ok: false, error: message(err, 'Mixcloud lookup failed') };
+    return {
+      ok: false,
+      error: message(err, i18n.t('web:apiErrors.mixcloudLookupFailed')),
+    };
   }
 }
 
@@ -79,6 +84,9 @@ export async function addMixcloudCloudcast(
     );
     return { ok: true, data: { soundId: data.soundId } };
   } catch (err) {
-    return { ok: false, error: message(err, 'Could not add the cloudcast') };
+    return {
+      ok: false,
+      error: message(err, i18n.t('web:apiErrors.couldNotAddTheCloudcast')),
+    };
   }
 }

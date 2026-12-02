@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FetchMeta } from '.././client';
 import { mockFixture } from '.././mock-overrides';
 import {
@@ -108,7 +110,7 @@ export async function createShowSeries(input: {
 > {
   const title = input.title.trim();
   if (!title) {
-    return { ok: false, error: 'Title is required' };
+    return { ok: false, error: i18n.t('web:apiErrors.titleIsRequired') };
   }
   if (isForceMock()) {
     const list = seedSeries();
@@ -170,7 +172,10 @@ export async function createShowSeries(input: {
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Failed to create show',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.failedToCreateShow'),
     };
   }
 }
@@ -204,7 +209,7 @@ export async function scheduleShowEpisode(
   if (isForceMock()) {
     const show = seedSeries().find((item) => item.id === seriesId);
     if (!show) {
-      return { ok: false, error: 'Show not found' };
+      return { ok: false, error: i18n.t('web:apiErrors.showNotFound') };
     }
     return {
       ok: true,
@@ -235,7 +240,10 @@ export async function scheduleShowEpisode(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not schedule show',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.couldNotScheduleShow'),
     };
   }
 }
@@ -257,7 +265,10 @@ export async function cancelScheduledShow(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not cancel show',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.couldNotCancelShow'),
     };
   }
 }
@@ -295,7 +306,7 @@ export async function patchShowSeries(
     const list = seedSeries();
     const idx = list.findIndex((s) => s.id === id);
     if (idx < 0) {
-      return { ok: false, error: 'Show not found' };
+      return { ok: false, error: i18n.t('web:apiErrors.showNotFound') };
     }
     list[idx] = { ...list[idx]!, ...patch };
     writeJson(SERIES_KEY, list);
@@ -368,7 +379,10 @@ export async function patchShowSeries(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Failed to update show',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.failedToUpdateShow'),
     };
   }
 }

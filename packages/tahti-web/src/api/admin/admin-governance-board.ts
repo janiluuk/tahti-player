@@ -110,7 +110,10 @@ export async function createAdminBoardTerm(
     });
     return { ok: true };
   } catch (err) {
-    return { ok: false, error: errorText(err, 'Could not add the term') };
+    return {
+      ok: false,
+      error: errorText(err, i18n.t('admin:adminApiErrors.couldNotAddTheTerm')),
+    };
   }
 }
 
@@ -150,6 +153,9 @@ export async function endAdminBoardTerm(
     );
     return { ok: true };
   } catch (err) {
-    return { ok: false, error: errorText(err, 'Could not end the term') };
+    return {
+      ok: false,
+      error: errorText(err, i18n.t('admin:adminApiErrors.couldNotEndTheTerm')),
+    };
   }
 }

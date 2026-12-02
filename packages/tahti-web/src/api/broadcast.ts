@@ -205,7 +205,10 @@ export async function patchBroadcastPreflight(
     return { data };
   } catch (err) {
     return {
-      error: err instanceof Error ? err.message : 'Pre-flight update failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.preFlightUpdateFailed'),
       status: err instanceof RequestJsonError ? err.status : undefined,
     };
   }
@@ -486,7 +489,10 @@ export async function patchAutoRecordEnabled(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Recording preference failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.recordingPreferenceFailed'),
     };
   }
 }
@@ -507,7 +513,10 @@ export async function postGoLive(): Promise<
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Go live failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.goLiveFailed'),
     };
   }
 }
@@ -528,7 +537,10 @@ export async function postEndBroadcast(): Promise<
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'End broadcast failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.endBroadcastFailed'),
     };
   }
 }

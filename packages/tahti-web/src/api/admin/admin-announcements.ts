@@ -210,7 +210,10 @@ export async function fetchAdminAnnouncementSource(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not load the clip',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.couldNotLoadTheClip'),
     };
   }
 }
@@ -262,7 +265,10 @@ export async function renderAdminAnnouncement(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not render the clip',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.couldNotRenderTheClip'),
     };
   }
 }

@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FetchMeta } from '.././client';
 import { DEMO_MP3 } from '.././mock';
 import { isForceMock } from '.././mode';
@@ -113,7 +115,10 @@ export async function uploadStashFile(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Upload failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.uploadFailed'),
     };
   }
 }
@@ -132,7 +137,10 @@ export async function deleteStashFile(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Delete failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.deleteFailed'),
     };
   }
 }
@@ -185,7 +193,10 @@ export async function createStashShare(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Share creation failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.shareCreationFailed'),
     };
   }
 }
@@ -206,7 +217,10 @@ export async function revokeStashShare(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Revoke failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.revokeFailed'),
     };
   }
 }

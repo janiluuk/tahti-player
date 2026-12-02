@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FetchMeta } from '.././client';
 import { failMeta, isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
@@ -59,7 +61,7 @@ export async function fetchGreenRoomAccess(
     return {
       ok: false,
       needsLogin: /401|unauthor/i.test(message),
-      error: message || 'Could not load green room access',
+      error: message || i18n.t('web:apiErrors.couldNotLoadGreenRoomAccess'),
     };
   }
 }
@@ -137,7 +139,8 @@ export async function patchGreenRoomPrefs(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Save failed',
+      error:
+        err instanceof Error ? err.message : i18n.t('web:apiErrors.saveFailed'),
     };
   }
 }

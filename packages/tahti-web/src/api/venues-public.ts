@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import { getJson, requestJson } from './client-request';
 import { apiBase } from './http';
 import { mockVenueProfile, mockVenues } from './mock';
@@ -82,13 +84,16 @@ export async function registerVenue(
 ): Promise<{ ok: true; slug: string } | { ok: false; error: string }> {
   if (isForceMock()) {
     if (!getMockSessionUser()) {
-      return { ok: false, error: 'Log in first to register a venue.' };
+      return {
+        ok: false,
+        error: i18n.t('web:apiErrors.logInFirstToRegisterA'),
+      };
     }
     if (input.slug.length < 2) {
-      return { ok: false, error: 'Slug too short' };
+      return { ok: false, error: i18n.t('web:apiErrors.slugTooShort') };
     }
     if (input.slug === 'taken') {
-      return { ok: false, error: 'Slug already taken' };
+      return { ok: false, error: i18n.t('web:apiErrors.slugAlreadyTaken') };
     }
     return { ok: true, slug: input.slug };
   }
@@ -115,7 +120,10 @@ export async function registerVenue(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Registration failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.registrationFailed'),
     };
   }
 }

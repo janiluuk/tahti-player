@@ -253,7 +253,10 @@ export async function uploadAdminGovernanceMinutes(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Upload failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.uploadFailed'),
     };
   }
 }

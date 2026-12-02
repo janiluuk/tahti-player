@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FetchMeta } from '../client';
 import { getJson, mutate, sendJson } from '../http';
 import { failMeta, isForceMock } from '../mode';
@@ -218,7 +220,10 @@ export async function updateAdminSupportTicketStatus(
   if (isForceMock()) {
     const ticket = getMockSupportTickets().find((t) => t.id === id);
     if (!ticket) {
-      return { ok: false, error: 'Ticket not found' };
+      return {
+        ok: false,
+        error: i18n.t('admin:adminApiErrors.ticketNotFound'),
+      };
     }
     if (ticket.status !== status) {
       ticket.notes.push({
@@ -254,7 +259,10 @@ export async function postAdminSupportTicketMessage(
   if (isForceMock()) {
     const ticket = getMockSupportTickets().find((t) => t.id === id);
     if (!ticket) {
-      return { ok: false, error: 'Ticket not found' };
+      return {
+        ok: false,
+        error: i18n.t('admin:adminApiErrors.ticketNotFound'),
+      };
     }
     ticket.notes.push({
       id: `note-${Date.now()}`,
@@ -364,7 +372,10 @@ export async function updateAdminMissedShow(
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   if (isForceMock()) {
     if (!mockMissedShows.some((show) => show.id === id)) {
-      return { ok: false, error: 'Missed show not found' };
+      return {
+        ok: false,
+        error: i18n.t('admin:adminApiErrors.missedShowNotFound'),
+      };
     }
     mockMissedShows = mockMissedShows.map((show) =>
       show.id === id ? { ...show, status } : show,

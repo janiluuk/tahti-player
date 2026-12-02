@@ -36,7 +36,10 @@ async function list(path: string): Promise<Result<SpotifyTrack[]>> {
     const { data } = await requestJson<{ tracks: SpotifyTrack[] }>(path);
     return { ok: true, data: data.tracks };
   } catch (err) {
-    return { ok: false, error: message(err, 'Spotify lookup failed') };
+    return {
+      ok: false,
+      error: message(err, i18n.t('web:apiErrors.spotifyLookupFailed')),
+    };
   }
 }
 

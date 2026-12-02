@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import { getJson } from '../http';
 import { isForceMock } from '../mode';
 
@@ -47,7 +49,10 @@ export async function fetchMemberRegister(): Promise<
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not load the register',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.couldNotLoadTheRegister'),
     };
   }
 }

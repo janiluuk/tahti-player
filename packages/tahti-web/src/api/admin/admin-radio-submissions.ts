@@ -124,7 +124,10 @@ export async function fetchAdminRadioSubmissionAudio(id: string): Promise<
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Audio could not be loaded',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.audioCouldNotBeLoaded'),
     };
   }
 }

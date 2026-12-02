@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FetchMeta } from '.././client';
 import {
   allowMockFallback,
@@ -69,7 +71,8 @@ export async function patchNotificationPrefs(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Save failed',
+      error:
+        err instanceof Error ? err.message : i18n.t('web:apiErrors.saveFailed'),
     };
   }
 }

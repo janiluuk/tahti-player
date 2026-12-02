@@ -34,16 +34,16 @@ export function isLedgerOutflow(category: string): boolean {
 
 export function validateLedgerEntry(entry: NewLedgerEntry): string | null {
   if (!Number.isInteger(entry.amountCents) || entry.amountCents <= 0) {
-    return 'Enter the amount as a positive number of euros; the category says whether it is income or a cost.';
+    return i18n.t('admin:adminApiErrors.enterTheAmountAsAPositive');
   }
   if (!entry.description.trim()) {
-    return 'Add a description.';
+    return i18n.t('admin:adminApiErrors.addADescription');
   }
   if (!entry.periodStart || !entry.periodEnd) {
-    return 'Set the period the entry covers.';
+    return i18n.t('admin:adminApiErrors.setThePeriodTheEntryCovers');
   }
   if (entry.periodEnd < entry.periodStart) {
-    return 'The period must end on or after its start.';
+    return i18n.t('admin:adminApiErrors.thePeriodMustEndOnOr');
   }
   return null;
 }
@@ -335,7 +335,10 @@ export async function fetchLegacyMembers(): Promise<
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not load members',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.couldNotLoadMembers'),
     };
   }
 }
