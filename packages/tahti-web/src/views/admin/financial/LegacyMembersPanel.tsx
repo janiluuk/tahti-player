@@ -19,7 +19,7 @@ function memberName(member: AdminLegacyMember): string {
 }
 
 export function LegacyMembersPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [members, setMembers] = useState<AdminLegacyMember[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -39,29 +39,29 @@ export function LegacyMembersPanel() {
 
   return (
     <StudioPanel
-      title={t('legacyMembersPanel.legacyMembershipMigration')}
+      title={t('admin:legacyMembersPanel.legacyMembershipMigration')}
       action={
         members && members.length > 0 ? (
           <CopyButton
             text={members.map((member) => member.email).join(', ')}
-            label={t('legacyMembersPanel.copyEmails')}
+            label={t('admin:legacyMembersPanel.copyEmails')}
           />
         ) : undefined
       }
     >
       <p className="text-foreground-secondary mb-3 text-sm">
-        {t('legacyMembersPanel.membersWithNoStripeSubscription')}
+        {t('admin:legacyMembersPanel.membersWithNoStripeSubscription')}
       </p>
       {error ? (
         <PageError
-          title={t('loadErrors.couldnTLoadTheMigrationQueue')}
+          title={t('admin:loadErrors.couldnTLoadTheMigrationQueue')}
           description={error}
           onRetry={() => void load()}
         />
       ) : members === null ? (
         <PageLoading label={t('loading.loadingMembers')} />
       ) : members.length === 0 ? (
-        <PageEmpty title={t('empties.noLegacyMembers')} />
+        <PageEmpty title={t('admin:empties.noLegacyMembers')} />
       ) : (
         <ul className="divide-border divide-y">
           {members.map((member) => (

@@ -16,7 +16,7 @@ export function AnnualReportFilingForm({
   report: AdminAnnualReport;
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [open, setOpen] = useState(false);
   const [filedAt, setFiledAt] = useState(report.filedAt?.slice(0, 10) ?? '');
   const [reference, setReference] = useState(report.filingReference ?? '');
@@ -59,8 +59,8 @@ export function AnnualReportFilingForm({
         onClick={() => setOpen(true)}
       >
         {report.filedAt
-          ? t('annualReportFilingFormStates.changeFiling')
-          : t('annualReportFilingFormStates.recordFiling')}
+          ? t('admin:annualReportFilingFormStates.changeFiling')
+          : t('admin:annualReportFilingFormStates.recordFiling')}
       </Button>
     );
   }
@@ -74,19 +74,19 @@ export function AnnualReportFilingForm({
       }}
     >
       <Input
-        label={t('annualReportFiling.filedWithTheRegisterOn')}
+        label={t('admin:annualReportFiling.filedWithTheRegisterOn')}
         type="date"
         value={filedAt}
         onChange={(e) => setFiledAt(e.target.value)}
       />
       <Input
-        label={t('annualReportFiling.registerReferenceOptional')}
+        label={t('admin:annualReportFiling.registerReferenceOptional')}
         value={reference}
         maxLength={100}
         onChange={(e) => setReference(e.target.value)}
       />
       <Button type="submit" size="sm" disabled={busy}>
-        {t('annualReportFiling.saveFiling')}
+        {t('admin:annualReportFiling.saveFiling')}
       </Button>
       {report.filedAt ? (
         <Button
@@ -96,7 +96,7 @@ export function AnnualReportFilingForm({
           disabled={busy}
           onClick={() => save(true)}
         >
-          {t('annualReportFiling.clearFiling')}
+          {t('admin:annualReportFiling.clearFiling')}
         </Button>
       ) : null}
       <Button
@@ -106,7 +106,7 @@ export function AnnualReportFilingForm({
         disabled={busy}
         onClick={() => setOpen(false)}
       >
-        {t('annualReportFiling.cancel')}
+        {t('admin:annualReportFiling.cancel')}
       </Button>
       {error ? (
         <InlineError textSize="xs" className="w-full">

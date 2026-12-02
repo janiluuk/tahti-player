@@ -22,7 +22,7 @@ function tabContent(id: AdminOrphanPageTabId) {
 }
 
 export function AdminOrphanPagesView({ tab }: { tab?: AdminOrphanPageTabId }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const navigate = useNavigate();
   const active = isAdminOrphanPageTabId(tab)
     ? tab
@@ -50,7 +50,9 @@ export function AdminOrphanPagesView({ tab }: { tab?: AdminOrphanPageTabId }) {
             listClassName="flex flex-wrap gap-3"
             tabClassName="h-8 rounded-md border border-border px-2.5 text-xs font-semibold tracking-wide uppercase"
           >
-            <Tabs.List aria-label={t('adminOrphanPagesViewText.orphanPages')}>
+            <Tabs.List
+              aria-label={t('admin:adminOrphanPagesViewText.orphanPages')}
+            >
               {ADMIN_ORPHAN_PAGE_TABS.map((item) => (
                 <Tabs.Tab key={item.id}>
                   <TabLabel icon={<RadioIcon size={14} />}>
@@ -61,8 +63,8 @@ export function AdminOrphanPagesView({ tab }: { tab?: AdminOrphanPageTabId }) {
             </Tabs.List>
           </Tabs.Root>
           <ViewShell
-            title={t('adminOrphanPagesViewText.orphanPages')}
-            subtitle={t('adminOrphanPagesViewText.pagesWithNoMenuEntry')}
+            title={t('admin:adminOrphanPagesViewText.orphanPages')}
+            subtitle={t('admin:adminOrphanPagesViewText.pagesWithNoMenuEntry')}
             classes={{ root: 'px-0 pt-0 max-w-5xl', content: 'gap-4' }}
           >
             {tabContent(active)}

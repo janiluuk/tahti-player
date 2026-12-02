@@ -19,7 +19,7 @@ export function ElectionResultForm({
   candidates: AdminElectionCandidate[];
   onRecorded: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [open, setOpen] = useState(false);
   const [elected, setElected] = useState<string[]>([]);
   const [termStart, setTermStart] = useState('');
@@ -38,7 +38,7 @@ export function ElectionResultForm({
   if (!open) {
     return (
       <Button size="sm" className="w-fit" onClick={() => setOpen(true)}>
-        {t('electionResult.recordTheResult')}
+        {t('admin:electionResult.recordTheResult')}
       </Button>
     );
   }
@@ -75,12 +75,14 @@ export function ElectionResultForm({
         });
       }}
     >
-      <p className="text-xs font-semibold">{t('electionResult.elected')}</p>
+      <p className="text-xs font-semibold">
+        {t('admin:electionResult.elected')}
+      </p>
       <ul className="flex flex-col gap-1.5">
         {standing.map((candidate) => (
           <li key={candidate.id} className="flex items-center gap-2 text-sm">
             <Toggle
-              label={t('electionResultFormLabels.electedDisplayname', {
+              label={t('admin:electionResultFormLabels.electedDisplayname', {
                 displayName: candidate.displayName,
               })}
               checked={elected.includes(candidate.userId)}
@@ -98,25 +100,25 @@ export function ElectionResultForm({
       </ul>
       <div className="flex flex-wrap gap-2">
         <Input
-          label={t('electionResult.termsStart')}
+          label={t('admin:electionResult.termsStart')}
           type="date"
           value={termStart}
           onChange={(e) => setTermStart(e.target.value)}
         />
         <Input
-          label={t('electionResult.termsEndOptional')}
+          label={t('admin:electionResult.termsEndOptional')}
           type="date"
           value={termEnd}
           onChange={(e) => setTermEnd(e.target.value)}
         />
       </div>
       <p className="text-foreground-secondary text-xs">
-        {t('electionResult.eachElectedMemberGetsA')}
+        {t('admin:electionResult.eachElectedMemberGetsA')}
       </p>
       {error ? <InlineError textSize="xs">{error}</InlineError> : null}
       <div className="flex gap-2">
         <Button type="submit" size="sm" disabled={busy}>
-          {t('electionResult.recordResult')}
+          {t('admin:electionResult.recordResult')}
         </Button>
         <Button
           type="button"
@@ -125,7 +127,7 @@ export function ElectionResultForm({
           disabled={busy}
           onClick={() => setOpen(false)}
         >
-          {t('electionResult.cancel')}
+          {t('admin:electionResult.cancel')}
         </Button>
       </div>
     </form>

@@ -25,7 +25,7 @@ function AdjustmentForm({
   userId: string;
   onSaved: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [units, setUnits] = useState('');
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
@@ -58,7 +58,7 @@ function AdjustmentForm({
   return (
     <form
       className="border-border flex flex-col gap-3 border-t pt-4"
-      aria-label={t('adminUserEngagementPanel.addAnAdjustment')}
+      aria-label={t('admin:adminUserEngagementPanel.addAnAdjustment')}
       onSubmit={(event) => {
         event.preventDefault();
         if (valid && !busy) {
@@ -67,7 +67,7 @@ function AdjustmentForm({
       }}
     >
       <Input
-        label={t('adminUserEngagementPanel.units')}
+        label={t('admin:adminUserEngagementPanel.units')}
         inputMode="numeric"
         value={units}
         onChange={(event) => setUnits(event.target.value)}
@@ -75,20 +75,20 @@ function AdjustmentForm({
       />
       <Textarea
         submitOnModEnter
-        label={t('adminUserEngagementPanel.reason')}
+        label={t('admin:adminUserEngagementPanel.reason')}
         tone="secondary"
         value={reason}
         onChange={(event) => setReason(event.target.value)}
         rows={2}
         maxLength={500}
-        placeholder={t('adminUserEngagementPanel.shownInTheAuditLog')}
+        placeholder={t('admin:adminUserEngagementPanel.shownInTheAuditLog')}
       />
       {error ? <InlineError>{error}</InlineError> : null}
       <div className="flex justify-end">
         <Button type="submit" size="sm" disabled={!valid || busy}>
           {busy
-            ? t('adminUserEngagementPanelStates.adding')
-            : t('adminUserEngagementPanelStates.addAdjustment')}
+            ? t('admin:adminUserEngagementPanelStates.adding')
+            : t('admin:adminUserEngagementPanelStates.addAdjustment')}
         </Button>
       </div>
     </form>
@@ -102,7 +102,7 @@ export function AdminUserEngagementPanel({
   userId: string;
   refreshKey?: number;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const currentYear = new Date().getUTCFullYear();
   const [year, setYear] = useState(currentYear);
   const [data, setData] = useState<AdminUserEngagement | null>(null);
@@ -135,11 +135,13 @@ export function AdminUserEngagementPanel({
 
   return (
     <StudioPanel
-      title={t('adminUserEngagementPanel.engagement')}
-      description={t('adminUserEngagementPanel.unitsCountTowardTheYearly')}
+      title={t('admin:adminUserEngagementPanel.engagement')}
+      description={t(
+        'admin:adminUserEngagementPanel.unitsCountTowardTheYearly',
+      )}
       action={
         <Select
-          label={t('adminUserEngagementPanel.year')}
+          label={t('admin:adminUserEngagementPanel.year')}
           value={String(year)}
           onValueChange={(value) => setYear(Number(value))}
           options={years.map((value) => ({
@@ -150,10 +152,10 @@ export function AdminUserEngagementPanel({
       }
     >
       {loading ? (
-        <PageLoading label={t('loading.loadingEngagement')} />
+        <PageLoading label={t('admin:loading.loadingEngagement')} />
       ) : failed || !data ? (
         <PageError
-          title={t('loadErrors.couldnTLoadEngagement')}
+          title={t('admin:loadErrors.couldnTLoadEngagement')}
           onRetry={() => void load()}
         />
       ) : (
@@ -166,9 +168,12 @@ export function AdminUserEngagementPanel({
           </div>
           {data.adjustments.length === 0 ? (
             <PageEmpty
-              title={t('adminUserEngagementPanelLabels.noAdjustmentsInYear', {
-                year: data.year,
-              })}
+              title={t(
+                'admin:adminUserEngagementPanelLabels.noAdjustmentsInYear',
+                {
+                  year: data.year,
+                },
+              )}
             />
           ) : (
             <ul className="divide-border divide-y text-sm">

@@ -4,6 +4,14 @@
       "dependsOn": [
         "^build"
       ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.md",
+        "!**/*.test.ts",
+        "!**/*.test.tsx",
+        "!**/__snapshots__/**",
+        "!**/*.stories.tsx"
+      ],
       "outputs": [
         "dist/**",
         "build/**"
@@ -22,6 +30,50 @@
     "build:frontend": {
       "dependsOn": [
         "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.md",
+        "!**/*.test.ts",
+        "!**/*.test.tsx",
+        "!**/__snapshots__/**",
+        "!**/*.stories.tsx"
+      ],
+      "outputs": [
+        "dist/**"
+      ]
+    },
+    "@tahti-player/player#build:frontend": {
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!src-tauri/**",
+        "!**/*.md",
+        "!**/*.test.ts",
+        "!**/*.test.tsx",
+        "$TURBO_ROOT$/packages/tahti-web/src/**",
+        "$TURBO_ROOT$/packages/tahti-web/public/radio-logos/**",
+        "$TURBO_ROOT$/packages/tahti-web/public/artwork-presets/**",
+        "$TURBO_ROOT$/packages/tahti-web/public/mock/**",
+        "$TURBO_ROOT$/packages/tahti-web/public/assets/**",
+        "$TURBO_ROOT$/packages/tahti-web/package.json",
+        "$TURBO_ROOT$/packages/audio-core/src/**",
+        "$TURBO_ROOT$/packages/audio-core/package.json",
+        "$TURBO_ROOT$/packages/audio-editor/src/**",
+        "$TURBO_ROOT$/packages/audio-editor/package.json",
+        "$TURBO_ROOT$/packages/audio-rack/src/**",
+        "$TURBO_ROOT$/packages/audio-rack/package.json",
+        "$TURBO_ROOT$/packages/auth-session/src/**",
+        "$TURBO_ROOT$/packages/auth-session/package.json",
+        "$TURBO_ROOT$/packages/visualizer/src/**",
+        "$TURBO_ROOT$/packages/visualizer/package.json",
+        "!$TURBO_ROOT$/packages/**/*.md",
+        "!$TURBO_ROOT$/packages/**/*.test.ts",
+        "!$TURBO_ROOT$/packages/**/*.test.tsx",
+        "!$TURBO_ROOT$/packages/**/__snapshots__/**",
+        "!$TURBO_ROOT$/packages/**/*.stories.tsx"
       ],
       "outputs": [
         "dist/**"

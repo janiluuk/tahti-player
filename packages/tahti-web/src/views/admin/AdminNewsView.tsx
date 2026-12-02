@@ -40,7 +40,7 @@ import { StudioPanel } from '../../components/StudioPanel';
 import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
 
 export function AdminNewsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
 
   const [composeOpen, setComposeOpen] = useState(false);
   const [headline, setHeadline] = useState('');
@@ -90,7 +90,7 @@ export function AdminNewsView() {
         <AdminPageLayout current="/admin/news">
           <div className="flex flex-col gap-6">
             <ViewShell
-              title={t('adminNews.news')}
+              title={t('admin:adminNews.news')}
               subtitle={t('adminPages.newsDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
               actions={
@@ -99,7 +99,7 @@ export function AdminNewsView() {
                   className={CREATE_ACTION_CLASS}
                   onClick={() => setComposeOpen(true)}
                 >
-                  <CreateActionLabel label={t('adminNews.writePost')} />
+                  <CreateActionLabel label={t('admin:adminNews.writePost')} />
                 </Button>
               }
             >
@@ -111,16 +111,16 @@ export function AdminNewsView() {
 
               <StudioPanel>
                 {loading ? (
-                  <PageLoading label={t('loading.loadingNews')} />
+                  <PageLoading label={t('admin:loading.loadingNews')} />
                 ) : loadError && posts.length === 0 ? (
                   <PageError
-                    title={t('loadErrors.couldNotLoadNewsPosts')}
+                    title={t('admin:loadErrors.couldNotLoadNewsPosts')}
                     description={loadError}
                     onRetry={reload}
                   />
                 ) : posts.length === 0 ? (
                   <PageEmpty
-                    title={t('empties.noNewsPostsYet')}
+                    title={t('admin:empties.noNewsPostsYet')}
                     action={
                       <Button
                         size="sm"
@@ -128,7 +128,7 @@ export function AdminNewsView() {
                         onClick={() => setComposeOpen(true)}
                       >
                         <PlusIcon size={16} aria-hidden />
-                        {t('adminNews.writePost')}
+                        {t('admin:adminNews.writePost')}
                       </Button>
                     }
                   />
@@ -160,21 +160,23 @@ export function AdminNewsView() {
                             }}
                           >
                             <Input
-                              label={t('adminNews.headline')}
+                              label={t('admin:adminNews.headline')}
                               value={editHeadline}
                               onChange={(e) => setEditHeadline(e.target.value)}
                             />
                             <Textarea
                               submitOnModEnter
-                              label={t('adminNews.summary')}
+                              label={t('admin:adminNews.summary')}
                               tone="secondary"
                               value={editSummary}
                               onChange={(e) => setEditSummary(e.target.value)}
                               rows={3}
                             />
                             <ImageUploadField
-                              label={t('adminNews.newsImage')}
-                              description={t('adminNews.jpegPngWebpOrGif')}
+                              label={t('admin:adminNews.newsImage')}
+                              description={t(
+                                'admin:adminNews.jpegPngWebpOrGif',
+                              )}
                               value={editImageUrl}
                               onChange={setEditImageUrl}
                               slot="wide"
@@ -184,7 +186,7 @@ export function AdminNewsView() {
                               autoCapitalize="none"
                               autoCorrect="off"
                               spellCheck={false}
-                              label={t('adminNews.linkUrl')}
+                              label={t('admin:adminNews.linkUrl')}
                               value={editLinkUrl}
                               onChange={(event) =>
                                 setEditLinkUrl(event.target.value)
@@ -192,12 +194,12 @@ export function AdminNewsView() {
                               placeholder="https://…"
                             />
                             <Input
-                              label={t('adminNews.linkLabel')}
+                              label={t('admin:adminNews.linkLabel')}
                               value={editLinkLabel}
                               onChange={(event) =>
                                 setEditLinkLabel(event.target.value)
                               }
-                              placeholder={t('adminNews.readMore')}
+                              placeholder={t('admin:adminNews.readMore')}
                             />
                             <div className="flex justify-end gap-2">
                               <Button
@@ -205,7 +207,7 @@ export function AdminNewsView() {
                                 variant="text"
                                 onClick={() => setEditingId(null)}
                               >
-                                {t('adminNews.cancel')}
+                                {t('admin:adminNews.cancel')}
                               </Button>
                               <SaveButton saving={busy} type="submit" />
                             </div>
@@ -226,7 +228,7 @@ export function AdminNewsView() {
                                     className="text-primary-strong"
                                   />
                                   <span className="sr-only">
-                                    {t('adminNews.includesImage')}
+                                    {t('admin:adminNews.includesImage')}
                                   </span>
                                 </>
                               ) : null}
@@ -238,7 +240,7 @@ export function AdminNewsView() {
                                     className="text-primary-strong"
                                   />
                                   <span className="sr-only">
-                                    {t('adminNews.includesLink')}
+                                    {t('admin:adminNews.includesLink')}
                                   </span>
                                 </>
                               ) : null}
@@ -259,9 +261,12 @@ export function AdminNewsView() {
                           </div>
                           <div className="flex flex-wrap gap-2">
                             <EditIconButton
-                              label={t('adminNewsViewLabels.editHeadline', {
-                                headline: post.headline,
-                              })}
+                              label={t(
+                                'admin:adminNewsViewLabels.editHeadline',
+                                {
+                                  headline: post.headline,
+                                },
+                              )}
                               variant="text"
                               onClick={() => startEdit(post)}
                             />
@@ -294,14 +299,14 @@ export function AdminNewsView() {
                                 />
                               )}
                               {post.publishedAt
-                                ? t('adminNewsViewStates.unpublish')
-                                : t('adminNewsViewStates.publish')}
+                                ? t('admin:adminNewsViewStates.unpublish')
+                                : t('admin:adminNewsViewStates.publish')}
                             </Button>
                             <Button
                               size="sm"
                               variant="text"
                               aria-label={t(
-                                'adminNewsViewLabels.deleteHeadline',
+                                'admin:adminNewsViewLabels.deleteHeadline',
                                 { headline: post.headline },
                               )}
                               onClick={() => setPendingDeletePost(post)}
@@ -311,7 +316,7 @@ export function AdminNewsView() {
                                 aria-hidden
                                 className="text-accent-red-strong mr-1.5"
                               />
-                              {t('adminNews.delete')}
+                              {t('admin:adminNews.delete')}
                             </Button>
                           </div>
                         </li>
@@ -323,7 +328,7 @@ export function AdminNewsView() {
             </ViewShell>
 
             <Dialog.Root isOpen={composeOpen} onClose={closeCompose}>
-              <Dialog.Title>{t('adminNews.writeANewsPost')}</Dialog.Title>
+              <Dialog.Title>{t('admin:adminNews.writeANewsPost')}</Dialog.Title>
               <form
                 className="mt-4 flex flex-col gap-3"
                 onSubmit={(event) => {
@@ -348,13 +353,13 @@ export function AdminNewsView() {
                 }}
               >
                 <Input
-                  label={t('adminNews.headline')}
+                  label={t('admin:adminNews.headline')}
                   value={headline}
                   onChange={(e) => setHeadline(e.target.value)}
                   autoFocus
                 />
                 <Textarea
-                  label={t('adminNews.shortSummary')}
+                  label={t('admin:adminNews.shortSummary')}
                   tone="secondary"
                   value={summary}
                   onChange={(e) => setSummary(e.target.value)}
@@ -362,8 +367,8 @@ export function AdminNewsView() {
                   submitOnModEnter
                 />
                 <ImageUploadField
-                  label={t('adminNews.newsImage')}
-                  description={t('adminNews.jpegPngWebpOrGif')}
+                  label={t('admin:adminNews.newsImage')}
+                  description={t('admin:adminNews.jpegPngWebpOrGif')}
                   value={imageUrl}
                   onChange={setImageUrl}
                   slot="wide"
@@ -373,19 +378,19 @@ export function AdminNewsView() {
                   autoCapitalize="none"
                   autoCorrect="off"
                   spellCheck={false}
-                  label={t('adminNews.linkUrl')}
+                  label={t('admin:adminNews.linkUrl')}
                   value={linkUrl}
                   onChange={(event) => setLinkUrl(event.target.value)}
                   placeholder="https://…"
                 />
                 <Input
-                  label={t('adminNews.linkLabel')}
+                  label={t('admin:adminNews.linkLabel')}
                   value={linkLabel}
                   onChange={(event) => setLinkLabel(event.target.value)}
-                  placeholder={t('adminNews.readMore')}
+                  placeholder={t('admin:adminNews.readMore')}
                 />
                 <Dialog.Actions>
-                  <Dialog.Close>{t('adminNews.cancel')}</Dialog.Close>
+                  <Dialog.Close>{t('admin:adminNews.cancel')}</Dialog.Close>
                   <Button
                     type="button"
                     variant="secondary"
@@ -410,15 +415,15 @@ export function AdminNewsView() {
                       });
                     }}
                   >
-                    {t('adminNews.saveAsDraft')}
+                    {t('admin:adminNews.saveAsDraft')}
                   </Button>
                   <Button
                     type="submit"
                     disabled={busy || !headline.trim() || !summary.trim()}
                   >
                     {busy
-                      ? t('adminNewsViewStates.publishing')
-                      : t('adminNewsViewStates.publish')}
+                      ? t('admin:adminNewsViewStates.publishing')
+                      : t('admin:adminNewsViewStates.publish')}
                   </Button>
                 </Dialog.Actions>
               </form>
@@ -428,12 +433,12 @@ export function AdminNewsView() {
               isOpen={pendingDeletePost !== null}
               title={
                 pendingDeletePost
-                  ? t('adminNews.deleteTitleNamed', {
+                  ? t('admin:adminNews.deleteTitleNamed', {
                       headline: pendingDeletePost.headline,
                     })
-                  : t('adminNews.deleteTitle')
+                  : t('admin:adminNews.deleteTitle')
               }
-              description={t('adminNews.deleteDescription')}
+              description={t('admin:adminNews.deleteDescription')}
               confirmLabel={t('actions.delete')}
               onCancel={() => setPendingDeletePost(null)}
               onConfirm={() => {

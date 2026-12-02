@@ -20,7 +20,7 @@ export function ElectionActions({
   election: AdminElection;
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [mode, setMode] = useState<Mode>('idle');
   const [title, setTitle] = useState(election.title);
   const [seats, setSeats] = useState(String(election.seats));
@@ -54,7 +54,7 @@ export function ElectionActions({
       {mode === 'idle' ? (
         <div className="flex flex-wrap gap-2">
           <EditIconButton
-            label={t('electionActionsLabels.editElectionTitle', {
+            label={t('admin:electionActionsLabels.editElectionTitle', {
               title: election.title,
             })}
             onClick={() => setMode('edit')}
@@ -62,12 +62,12 @@ export function ElectionActions({
           <Button
             size="sm"
             variant="secondary"
-            aria-label={t('electionActionsLabels.cancelElectionTitle', {
+            aria-label={t('admin:electionActionsLabels.cancelElectionTitle', {
               title: election.title,
             })}
             onClick={() => setMode('cancel')}
           >
-            {t('electionActions.cancelElection')}
+            {t('admin:electionActions.cancelElection')}
           </Button>
         </div>
       ) : null}
@@ -99,26 +99,26 @@ export function ElectionActions({
           }}
         >
           <Input
-            label={t('electionActions.title')}
+            label={t('admin:electionActions.title')}
             value={title}
             maxLength={200}
             onChange={(e) => setTitle(e.target.value)}
           />
           <Input
-            label={t('electionActions.seats')}
+            label={t('admin:electionActions.seats')}
             inputMode="numeric"
             value={seats}
             disabled={election.role === 'CHAIR'}
             onChange={(e) => setSeats(e.target.value)}
           />
           <Input
-            label={t('electionActions.nominationsClose')}
+            label={t('admin:electionActions.nominationsClose')}
             type="date"
             value={closeAt}
             onChange={(e) => setCloseAt(e.target.value)}
           />
           <Button type="submit" size="sm" disabled={busy}>
-            {t('electionActions.saveElection')}
+            {t('admin:electionActions.saveElection')}
           </Button>
           <Button
             type="button"
@@ -127,7 +127,7 @@ export function ElectionActions({
             disabled={busy}
             onClick={() => setMode('idle')}
           >
-            {t('electionActions.back')}
+            {t('admin:electionActions.back')}
           </Button>
         </form>
       ) : null}
@@ -144,13 +144,13 @@ export function ElectionActions({
           }}
         >
           <Input
-            label={t('electionActions.whyIsItCancelled')}
+            label={t('admin:electionActions.whyIsItCancelled')}
             value={reason}
             maxLength={1000}
             onChange={(e) => setReason(e.target.value)}
           />
           <Button type="submit" size="sm" intent="danger" disabled={busy}>
-            {t('electionActions.cancelTheElection')}
+            {t('admin:electionActions.cancelTheElection')}
           </Button>
           <Button
             type="button"
@@ -159,7 +159,7 @@ export function ElectionActions({
             disabled={busy}
             onClick={() => setMode('idle')}
           >
-            {t('electionActions.back')}
+            {t('admin:electionActions.back')}
           </Button>
         </form>
       ) : null}

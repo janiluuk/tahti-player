@@ -98,25 +98,25 @@ const ADMIN_PAGE_KEYS = {
   '/admin/orphan-pages': 'adminPages.orphanPages',
   '/admin/map': 'adminPages.map',
   '/admin/diagnostics': 'adminPages.diagnostics',
-  '/admin/hubs/content': 'adminNav.sectionContent',
-  '/admin/hubs/coop': 'adminNav.sectionCoop',
-  '/admin/hubs/platform': 'adminNav.sectionPlatform',
-} as const satisfies Record<string, ParseKeys<'web'>>;
+  '/admin/hubs/content': 'admin:adminNav.sectionContent',
+  '/admin/hubs/coop': 'admin:adminNav.sectionCoop',
+  '/admin/hubs/platform': 'admin:adminNav.sectionPlatform',
+} as const satisfies Record<string, ParseKeys<['web', 'admin']>>;
 
 const ADMIN_SECTION_KEYS = {
-  overview: 'adminNav.sectionOverview',
-  inbox: 'adminNav.sectionInbox',
-  people: 'adminNav.sectionPeople',
-  content: 'adminNav.sectionContent',
-  coop: 'adminNav.sectionCoop',
-  platform: 'adminNav.sectionPlatform',
-} as const satisfies Record<string, ParseKeys<'web'>>;
+  overview: 'admin:adminNav.sectionOverview',
+  inbox: 'admin:adminNav.sectionInbox',
+  people: 'admin:adminNav.sectionPeople',
+  content: 'admin:adminNav.sectionContent',
+  coop: 'admin:adminNav.sectionCoop',
+  platform: 'admin:adminNav.sectionPlatform',
+} as const satisfies Record<string, ParseKeys<['web', 'admin']>>;
 
 export const ADMIN_HUB_DESCRIPTION_KEYS = {
-  '/admin/hubs/content': 'adminNav.hubContentDescription',
-  '/admin/hubs/coop': 'adminNav.hubCoopDescription',
-  '/admin/hubs/platform': 'adminNav.hubPlatformDescription',
-} as const satisfies Record<string, ParseKeys<'web'>>;
+  '/admin/hubs/content': 'admin:adminNav.hubContentDescription',
+  '/admin/hubs/coop': 'admin:adminNav.hubCoopDescription',
+  '/admin/hubs/platform': 'admin:adminNav.hubPlatformDescription',
+} as const satisfies Record<string, ParseKeys<['web', 'admin']>>;
 
 export const ADMIN_PAGE_DESCRIPTION_KEYS = {
   '/admin': 'adminPages.dashboardDescription',
@@ -146,13 +146,17 @@ export const ADMIN_PAGE_DESCRIPTION_KEYS = {
   '/admin/hubs/content': 'adminPages.hubContentCardDescription',
   '/admin/hubs/coop': 'adminPages.hubCoopCardDescription',
   '/admin/hubs/platform': 'adminPages.hubPlatformCardDescription',
-} as const satisfies Record<string, ParseKeys<'web'>>;
+} as const satisfies Record<string, ParseKeys<['web', 'admin']>>;
 
-export function adminPageLabelKey(to: string): ParseKeys<'web'> | null {
+export function adminPageLabelKey(
+  to: string,
+): ParseKeys<['web', 'admin']> | null {
   return ADMIN_PAGE_KEYS[to as keyof typeof ADMIN_PAGE_KEYS] ?? null;
 }
 
-export function adminPageDescriptionKey(to: string): ParseKeys<'web'> | null {
+export function adminPageDescriptionKey(
+  to: string,
+): ParseKeys<['web', 'admin']> | null {
   return (
     ADMIN_PAGE_DESCRIPTION_KEYS[
       to as keyof typeof ADMIN_PAGE_DESCRIPTION_KEYS
@@ -160,7 +164,9 @@ export function adminPageDescriptionKey(to: string): ParseKeys<'web'> | null {
   );
 }
 
-export function adminSectionLabelKey(id: string): ParseKeys<'web'> | null {
+export function adminSectionLabelKey(
+  id: string,
+): ParseKeys<['web', 'admin']> | null {
   return ADMIN_SECTION_KEYS[id as keyof typeof ADMIN_SECTION_KEYS] ?? null;
 }
 
@@ -495,14 +501,14 @@ export const ADMIN_PARENT_PAGES = {
   governanceGrants: {
     to: '/admin/governance/grants',
     search: undefined,
-    labelKey: 'grantCycle.grants',
+    labelKey: 'admin:grantCycle.grants',
   },
 } as const satisfies Record<
   string,
   {
     to: string;
     search: Record<string, string> | undefined;
-    labelKey: ParseKeys<'web'>;
+    labelKey: ParseKeys<['web', 'admin']>;
   }
 >;
 
@@ -530,7 +536,7 @@ function useAdminNavParts(
   moderationPendingCount: number | undefined,
   parent?: AdminParentPageId,
 ) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const navigate = useNavigate();
   const section = adminSectionForPath(current);
   const pageLabel = (item: { to: string; label: string }) => {
@@ -570,7 +576,7 @@ function useAdminNavParts(
         }
       >
         <Tabs.List
-          aria-label={t('adminNav.sections')}
+          aria-label={t('admin:adminNav.sections')}
           className={`tahti-hide-scrollbar flex-nowrap overflow-x-auto [&>*]:shrink-0 ${TAB_STRIP_FADE}`}
         >
           {ADMIN_SECTIONS.map((item) => (
@@ -613,14 +619,14 @@ function useAdminNavParts(
           variant="text"
           className="gap-1.5"
           data-testid="admin-hub-back"
-          aria-label={t('adminNav.backTo', { section: back.label })}
+          aria-label={t('admin:adminNav.backTo', { section: back.label })}
         >
           <ArrowLeftIcon size={16} aria-hidden />
           {back.label}
         </ButtonLink>
       ) : section && !section.hub && section.items.length > 1 ? (
         <SectionTabs
-          aria-label={t('adminNav.sectionPages', {
+          aria-label={t('admin:adminNav.sectionPages', {
             section: sectionLabel(section),
           })}
           items={section.items.map((link) => ({

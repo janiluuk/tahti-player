@@ -20,42 +20,53 @@ import { PageEmpty, PageError, PageLoading } from '../PageStates';
 import { StudioPanel } from '../StudioPanel';
 
 const TYPE_LABEL_KEYS = {
-  LOGIN: 'adminUserRestrictionsPanelBatch31.typeLogin',
-  UPLOAD: 'adminUserRestrictionsPanelBatch31.typeUpload',
-  LIVE_SHOW_BOOKING: 'adminUserRestrictionsPanelBatch31.typeLiveShowBooking',
-} as const satisfies Record<AccountRestrictionType, ParseKeys<'web'>>;
+  LOGIN: 'admin:adminUserRestrictionsPanelBatch31.typeLogin',
+  UPLOAD: 'admin:adminUserRestrictionsPanelBatch31.typeUpload',
+  LIVE_SHOW_BOOKING:
+    'admin:adminUserRestrictionsPanelBatch31.typeLiveShowBooking',
+} as const satisfies Record<
+  AccountRestrictionType,
+  ParseKeys<['web', 'admin']>
+>;
 
 const TYPE_HELP_KEYS = {
-  LOGIN: 'adminUserRestrictionsPanelBatch31.helpLogin',
-  UPLOAD: 'adminUserRestrictionsPanelBatch31.helpUpload',
-  LIVE_SHOW_BOOKING: 'adminUserRestrictionsPanelBatch31.helpLiveShowBooking',
-} as const satisfies Record<AccountRestrictionType, ParseKeys<'web'>>;
+  LOGIN: 'admin:adminUserRestrictionsPanelBatch31.helpLogin',
+  UPLOAD: 'admin:adminUserRestrictionsPanelBatch31.helpUpload',
+  LIVE_SHOW_BOOKING:
+    'admin:adminUserRestrictionsPanelBatch31.helpLiveShowBooking',
+} as const satisfies Record<
+  AccountRestrictionType,
+  ParseKeys<['web', 'admin']>
+>;
 
-function durationOptions(t: TFunction<'web'>) {
+function durationOptions(t: TFunction<['web', 'admin']>) {
   return [
-    { id: '', label: t('adminUserRestrictionsPanelBatch31.untilLiftedOption') },
+    {
+      id: '',
+      label: t('admin:adminUserRestrictionsPanelBatch31.untilLiftedOption'),
+    },
     ...[1, 7, 30, 90].map((count) => ({
       id: String(count),
-      label: t('adminUserRestrictionsPanelBatch31.days', { count }),
+      label: t('admin:adminUserRestrictionsPanelBatch31.days', { count }),
     })),
-    { id: '365', label: t('adminUserRestrictionsPanelBatch31.oneYear') },
+    { id: '365', label: t('admin:adminUserRestrictionsPanelBatch31.oneYear') },
   ];
 }
 
 function describeRestriction(
   restriction: AccountRestriction,
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'admin']>,
 ): string {
   const format = (value: string) =>
     new Date(value).toLocaleDateString(dateLocaleTag());
   const parts = [
-    t('adminUserRestrictionsPanelBatch31.since', {
+    t('admin:adminUserRestrictionsPanelBatch31.since', {
       date: format(restriction.bannedAt),
     }),
   ];
   if (restriction.liftedAt) {
     parts.push(
-      t('adminUserRestrictionsPanelBatch31.liftedOn', {
+      t('admin:adminUserRestrictionsPanelBatch31.liftedOn', {
         date: format(restriction.liftedAt),
       }),
     );
@@ -63,15 +74,15 @@ function describeRestriction(
     const date = format(restriction.expiresAt);
     parts.push(
       isRestrictionActive(restriction)
-        ? t('adminUserRestrictionsPanelBatch31.until', { date })
-        : t('adminUserRestrictionsPanelBatch31.expired', { date }),
+        ? t('admin:adminUserRestrictionsPanelBatch31.until', { date })
+        : t('admin:adminUserRestrictionsPanelBatch31.expired', { date }),
     );
   } else {
-    parts.push(t('adminUserRestrictionsPanelBatch31.untilLifted'));
+    parts.push(t('admin:adminUserRestrictionsPanelBatch31.untilLifted'));
   }
   if (restriction.bannedByUsername) {
     parts.push(
-      t('adminUserRestrictionsPanelBatch31.byUser', {
+      t('admin:adminUserRestrictionsPanelBatch31.byUser', {
         username: restriction.bannedByUsername,
       }),
     );
@@ -80,7 +91,7 @@ function describeRestriction(
 }
 
 export function AdminUserRestrictionsPanel({ userId }: { userId: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [items, setItems] = useState<AccountRestriction[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [type, setType] = useState<AccountRestrictionType>('UPLOAD');
@@ -139,22 +150,22 @@ export function AdminUserRestrictionsPanel({ userId }: { userId: string }) {
 
   return (
     <StudioPanel
-      title={t('adminUserRestrictionsPanel.restrictions')}
+      title={t('admin:adminUserRestrictionsPanel.restrictions')}
       description={t(
-        'adminUserRestrictionsPanel.blockOneThingWithoutSuspending',
+        'admin:adminUserRestrictionsPanel.blockOneThingWithoutSuspending',
       )}
     >
       {loading && !items ? (
-        <PageLoading label={t('loading.loadingRestrictions')} />
+        <PageLoading label={t('admin:loading.loadingRestrictions')} />
       ) : !items ? (
         <PageError
-          title={t('loadErrors.couldnTLoadRestrictions')}
+          title={t('admin:loadErrors.couldnTLoadRestrictions')}
           onRetry={() => void load()}
         />
       ) : (
         <div className="flex flex-col gap-4" data-testid="admin-restrictions">
           {active.length === 0 ? (
-            <PageEmpty title={t('empties.noRestrictions')} />
+            <PageEmpty title={t('admin:empties.noRestrictions')} />
           ) : (
             <ul className="divide-border divide-y text-sm">
               {active.map((item) => (
@@ -178,14 +189,14 @@ export function AdminUserRestrictionsPanel({ userId }: { userId: string }) {
                     variant="secondary"
                     disabled={busy}
                     aria-label={t(
-                      'adminUserRestrictionsPanelBatch31.liftType',
+                      'admin:adminUserRestrictionsPanelBatch31.liftType',
                       {
                         type: t(TYPE_LABEL_KEYS[item.type]).toLowerCase(),
                       },
                     )}
                     onClick={() => void lift(item)}
                   >
-                    {t('adminUserRestrictionsPanel.lift')}
+                    {t('admin:adminUserRestrictionsPanel.lift')}
                   </Button>
                 </li>
               ))}
@@ -194,7 +205,7 @@ export function AdminUserRestrictionsPanel({ userId }: { userId: string }) {
 
           <form
             className="border-border flex flex-col gap-3 border-t pt-4"
-            aria-label={t('adminUserRestrictionsPanel.addARestriction')}
+            aria-label={t('admin:adminUserRestrictionsPanel.addARestriction')}
             onSubmit={(event) => {
               event.preventDefault();
               if (reason.trim() && !busy) {
@@ -204,7 +215,7 @@ export function AdminUserRestrictionsPanel({ userId }: { userId: string }) {
           >
             <div className="grid gap-3 sm:grid-cols-2">
               <Select
-                label={t('adminUserRestrictionsPanel.restrict')}
+                label={t('admin:adminUserRestrictionsPanel.restrict')}
                 value={type}
                 onValueChange={(value) =>
                   setType(value as AccountRestrictionType)
@@ -214,7 +225,7 @@ export function AdminUserRestrictionsPanel({ userId }: { userId: string }) {
                 ).map((id) => ({ id, label: t(TYPE_LABEL_KEYS[id]) }))}
               />
               <Select
-                label={t('adminUserRestrictionsFields.duration')}
+                label={t('admin:adminUserRestrictionsFields.duration')}
                 value={duration}
                 onValueChange={setDuration}
                 options={durationOptions(t)}
@@ -225,18 +236,18 @@ export function AdminUserRestrictionsPanel({ userId }: { userId: string }) {
             </p>
             <Textarea
               submitOnModEnter
-              label={t('adminUserRestrictionsPanel.reason')}
+              label={t('admin:adminUserRestrictionsPanel.reason')}
               tone="secondary"
               value={reason}
               onChange={(event) => setReason(event.target.value)}
               rows={2}
               maxLength={500}
-              placeholder={t('adminUserRestrictionsPanel.shownToTheUser')}
+              placeholder={t('admin:adminUserRestrictionsPanel.shownToTheUser')}
             />
             {error ? <InlineError>{error}</InlineError> : null}
             <div className="flex justify-end">
               <Button type="submit" size="sm" disabled={busy || !reason.trim()}>
-                {t('adminUserRestrictionsPanel.addRestriction')}
+                {t('admin:adminUserRestrictionsPanel.addRestriction')}
               </Button>
             </div>
           </form>
@@ -244,7 +255,7 @@ export function AdminUserRestrictionsPanel({ userId }: { userId: string }) {
           {past.length > 0 ? (
             <details className="text-sm">
               <summary className="text-foreground-secondary cursor-pointer text-xs uppercase">
-                {t('adminUserRestrictionsPanelBatch31.pastRestrictions', {
+                {t('admin:adminUserRestrictionsPanelBatch31.pastRestrictions', {
                   count: past.length,
                 })}
               </summary>

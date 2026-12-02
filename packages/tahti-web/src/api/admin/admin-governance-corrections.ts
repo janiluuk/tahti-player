@@ -75,15 +75,18 @@ export async function answerAdminCorrection(
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const resolutionNote = answer.resolutionNote.trim();
   if (!resolutionNote) {
-    return { ok: false, error: i18n.t('web:batch58.tellMemberDecision') };
+    return { ok: false, error: i18n.t('admin:batch58.tellMemberDecision') };
   }
   if (isForceMock()) {
     const row = mockQueue.find((r) => r.id === id);
     if (!row) {
-      return { ok: false, error: i18n.t('web:batch58.correctionNotFound') };
+      return { ok: false, error: i18n.t('admin:batch58.correctionNotFound') };
     }
     if (row.state !== 'OPEN') {
-      return { ok: false, error: i18n.t('web:batch58.requestAlreadyAnswered') };
+      return {
+        ok: false,
+        error: i18n.t('admin:batch58.requestAlreadyAnswered'),
+      };
     }
     mockQueue = mockQueue.map((r) =>
       r.id === id

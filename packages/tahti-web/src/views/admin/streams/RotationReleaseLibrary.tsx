@@ -15,7 +15,7 @@ export function RotationReleaseLibrary({
   busyId: string | null;
   onAdd: (releaseTrackId: string) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const available = tracks.filter((track) => !track.soundId);
   if (available.length === 0) {
     return null;
@@ -23,10 +23,10 @@ export function RotationReleaseLibrary({
   return (
     <section
       className="flex flex-col gap-2"
-      aria-label={t('rotationReleaseLibraryText.fromTheirReleases')}
+      aria-label={t('admin:rotationReleaseLibraryText.fromTheirReleases')}
     >
       <h3 className="text-sm font-bold">
-        {t('rotationReleaseLibraryText.fromTheirReleases')}
+        {t('admin:rotationReleaseLibraryText.fromTheirReleases')}
       </h3>
       <ul className="border-border divide-border divide-y rounded-lg border">
         {available.map((track) => (
@@ -49,15 +49,15 @@ export function RotationReleaseLibrary({
               variant="secondary"
               disabled={busyId !== null}
               aria-label={t(
-                'rotationReleaseLibraryLabels.addTracktitleToTheRotation',
+                'admin:rotationReleaseLibraryLabels.addTracktitleToTheRotation',
                 { trackTitle: track.trackTitle },
               )}
               onClick={() => onAdd(track.releaseTrackId)}
             >
               <PlusIcon size={14} aria-hidden className="mr-1" />
               {busyId === track.releaseTrackId
-                ? t('rotationReleaseLibraryStates.adding')
-                : t('rotationReleaseLibraryStates.add')}
+                ? t('admin:rotationReleaseLibraryStates.adding')
+                : t('admin:rotationReleaseLibraryStates.add')}
             </Button>
           </li>
         ))}

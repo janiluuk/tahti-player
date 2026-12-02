@@ -60,7 +60,7 @@ export function CollapsibleRecord({
 }
 
 export function ConflictsPanel({ meetingId }: { meetingId: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
 
   const [open, setOpen] = useState(false);
   const [records, setRecords] = useState<
@@ -93,18 +93,23 @@ export function ConflictsPanel({ meetingId }: { meetingId: string }) {
     <CollapsibleRecord
       label={
         records
-          ? t('meetingRecordPanelsBatch33.conflictsCount', {
+          ? t('admin:meetingRecordPanelsBatch33.conflictsCount', {
               count: records.length,
             })
-          : t('meetingRecordPanelsBatch33.conflicts')
+          : t('admin:meetingRecordPanelsBatch33.conflicts')
       }
       open={open}
       onToggle={() => setOpen((value) => !value)}
     >
       {records === null ? (
-        <InlineLoader label={t('meetingRecordPanels.loading')} textSize="xs" />
+        <InlineLoader
+          label={t('admin:meetingRecordPanels.loading')}
+          textSize="xs"
+        />
       ) : records.length === 0 ? (
-        <PageEmpty title={t('empties.noConflictsDeclaredForThisMeeting')} />
+        <PageEmpty
+          title={t('admin:empties.noConflictsDeclaredForThisMeeting')}
+        />
       ) : (
         <ul className="divide-border mb-3 divide-y text-sm">
           {records.map((record) => (
@@ -117,19 +122,19 @@ export function ConflictsPanel({ meetingId }: { meetingId: string }) {
                     color={record.recused ? 'yellow' : 'secondary'}
                   >
                     {record.recused
-                      ? t('meetingRecordPanelsStates.recused')
-                      : t('meetingRecordPanelsStates.tookPart')}
+                      ? t('admin:meetingRecordPanelsStates.recused')
+                      : t('admin:meetingRecordPanelsStates.tookPart')}
                   </Badge>
                   <Button
                     size="xs"
                     variant="secondary"
                     aria-label={t(
-                      'meetingRecordPanelsLabels.removeDeclarationDisplayname',
+                      'admin:meetingRecordPanelsLabels.removeDeclarationDisplayname',
                       { displayName: record.displayName },
                     )}
                     onClick={() => setPendingRemove(record)}
                   >
-                    {t('meetingRecordPanels.remove')}
+                    {t('admin:meetingRecordPanels.remove')}
                   </Button>
                 </div>
               </div>
@@ -165,20 +170,20 @@ export function ConflictsPanel({ meetingId }: { meetingId: string }) {
       >
         <Input
           autoComplete="off"
-          label={t('meetingRecordPanels.memberName')}
+          label={t('admin:meetingRecordPanels.memberName')}
           value={name}
           onChange={(event) => setName(event.target.value)}
         />
         <Textarea
           submitOnModEnter
-          label={t('meetingRecordPanels.matter')}
+          label={t('admin:meetingRecordPanels.matter')}
           value={matter}
           rows={2}
           maxLength={2000}
           onChange={(event) => setMatter(event.target.value)}
         />
         <Toggle
-          label={t('meetingRecordPanels.steppedOutOfTheDecision')}
+          label={t('admin:meetingRecordPanels.steppedOutOfTheDecision')}
           checked={recused}
           onChange={setRecused}
         />
@@ -190,8 +195,8 @@ export function ConflictsPanel({ meetingId }: { meetingId: string }) {
             type="submit"
           >
             {saving
-              ? t('meetingRecordPanelsStates.recording')
-              : t('meetingRecordPanelsStates.recordDeclaration')}
+              ? t('admin:meetingRecordPanelsStates.recording')
+              : t('admin:meetingRecordPanelsStates.recordDeclaration')}
           </Button>
         </div>
       </form>
@@ -200,12 +205,12 @@ export function ConflictsPanel({ meetingId }: { meetingId: string }) {
         isOpen={pendingRemove !== null}
         title={
           pendingRemove
-            ? t('governanceConfirm.removeDeclarationTitleNamed', {
+            ? t('admin:governanceConfirm.removeDeclarationTitleNamed', {
                 name: pendingRemove.displayName,
               })
-            : t('governanceConfirm.removeDeclarationTitle')
+            : t('admin:governanceConfirm.removeDeclarationTitle')
         }
-        description={t('governanceConfirm.removeDeclarationDescription')}
+        description={t('admin:governanceConfirm.removeDeclarationDescription')}
         confirmLabel={t('actions.remove')}
         onCancel={() => setPendingRemove(null)}
         onConfirm={() => {
@@ -231,7 +236,7 @@ export function ConflictsPanel({ meetingId }: { meetingId: string }) {
 }
 
 export function NoticeDeliveriesPanel({ meetingId }: { meetingId: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [open, setOpen] = useState(false);
   const [records, setRecords] = useState<GovernanceNoticeDelivery[] | null>(
     null,
@@ -260,13 +265,13 @@ export function NoticeDeliveriesPanel({ meetingId }: { meetingId: string }) {
     <CollapsibleRecord
       label={
         !records
-          ? t('meetingRecordPanelsBatch33.notices')
+          ? t('admin:meetingRecordPanelsBatch33.notices')
           : bounced
-            ? t('meetingRecordPanelsBatch33.noticesSentBounced', {
+            ? t('admin:meetingRecordPanelsBatch33.noticesSentBounced', {
                 sent: records.length,
                 bounced,
               })
-            : t('meetingRecordPanelsBatch33.noticesSent', {
+            : t('admin:meetingRecordPanelsBatch33.noticesSent', {
                 sent: records.length,
               })
       }
@@ -276,9 +281,12 @@ export function NoticeDeliveriesPanel({ meetingId }: { meetingId: string }) {
       {error ? (
         <InlineError textSize="xs">{error}</InlineError>
       ) : records === null ? (
-        <InlineLoader label={t('meetingRecordPanels.loading')} textSize="xs" />
+        <InlineLoader
+          label={t('admin:meetingRecordPanels.loading')}
+          textSize="xs"
+        />
       ) : records.length === 0 ? (
-        <PageEmpty title={t('empties.noMeetingNoticeHasBeenSent')} />
+        <PageEmpty title={t('admin:empties.noMeetingNoticeHasBeenSent')} />
       ) : (
         <ul className="divide-border divide-y text-sm">
           {records.map((record) => (
@@ -290,20 +298,21 @@ export function NoticeDeliveriesPanel({ meetingId }: { meetingId: string }) {
                 <div className="font-medium">
                   {record.displayName && !record.displayName.includes('@')
                     ? record.displayName
-                    : t('meetingRecordPanelsBatch33.unnamedMember')}
+                    : t('admin:meetingRecordPanelsBatch33.unnamedMember')}
                 </div>
                 <div className="text-foreground-secondary text-xs">
-                  {record.email} · {t('meetingRecordPanelsBatch33.sentOn')}{' '}
+                  {record.email} ·{' '}
+                  {t('admin:meetingRecordPanelsBatch33.sentOn')}{' '}
                   <ListingDate value={record.sentAt} />
                 </div>
               </div>
               {record.bouncedAt ? (
                 <Badge variant="pill" color="red">
-                  {t('meetingRecordPanels.bounced')}
+                  {t('admin:meetingRecordPanels.bounced')}
                 </Badge>
               ) : (
                 <Badge variant="pill" color="green">
-                  {t('meetingRecordPanels.sent')}
+                  {t('admin:meetingRecordPanels.sent')}
                 </Badge>
               )}
             </li>

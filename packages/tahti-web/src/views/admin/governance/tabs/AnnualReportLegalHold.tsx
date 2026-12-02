@@ -16,7 +16,7 @@ export function AnnualReportLegalHold({
   report: AdminAnnualReport;
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [writing, setWriting] = useState(false);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
@@ -50,7 +50,7 @@ export function AnnualReportLegalHold({
             disabled={busy}
             onClick={() => apply(null)}
           >
-            {t('annualReportLegalHold.releaseHold')}
+            {t('admin:annualReportLegalHold.releaseHold')}
           </Button>
         </div>
       ) : writing ? (
@@ -66,13 +66,13 @@ export function AnnualReportLegalHold({
           }}
         >
           <Input
-            label={t('annualReportLegalHold.reasonForTheHold')}
+            label={t('admin:annualReportLegalHold.reasonForTheHold')}
             value={reason}
             maxLength={500}
             onChange={(e) => setReason(e.target.value)}
           />
           <Button type="submit" size="sm" disabled={busy}>
-            {t('annualReportLegalHold.holdReport')}
+            {t('admin:annualReportLegalHold.holdReport')}
           </Button>
           <Button
             type="button"
@@ -81,7 +81,7 @@ export function AnnualReportLegalHold({
             disabled={busy}
             onClick={() => setWriting(false)}
           >
-            {t('annualReportLegalHold.cancel')}
+            {t('admin:annualReportLegalHold.cancel')}
           </Button>
         </form>
       ) : (
@@ -91,7 +91,7 @@ export function AnnualReportLegalHold({
           className="w-fit"
           onClick={() => setWriting(true)}
         >
-          {t('annualReportLegalHold.legalHold')}
+          {t('admin:annualReportLegalHold.legalHold')}
         </Button>
       )}
       {error ? <InlineError textSize="xs">{error}</InlineError> : null}

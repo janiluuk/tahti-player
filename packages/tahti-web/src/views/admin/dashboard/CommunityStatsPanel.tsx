@@ -28,8 +28,8 @@ function formatCount(value: number | null | undefined): string {
 
 function mailboxSublabel(box: AdminMailbox | undefined): string {
   return box
-    ? i18n.t('web:batch51.inTheInbox', { count: formatCount(box.total) })
-    : i18n.t('web:batch51.mailStatsUnavailable');
+    ? i18n.t('admin:batch51.inTheInbox', { count: formatCount(box.total) })
+    : i18n.t('admin:batch51.mailStatsUnavailable');
 }
 
 const NO_STATS: AdminCommunityStats = {
@@ -39,7 +39,7 @@ const NO_STATS: AdminCommunityStats = {
 };
 
 export function CommunityStatsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const { data, error } = useSnapshotFetch<AdminCommunityStats>(
     'admin-community-stats',
     async () => {
@@ -58,8 +58,8 @@ export function CommunityStatsPanel() {
 
   if (!stats) {
     return (
-      <StudioPanel title={t('communityStatsPanel.chatAndMail')}>
-        <PageLoading label={t('loading.loadingChatAndMailStats')} />
+      <StudioPanel title={t('admin:communityStatsPanel.chatAndMail')}>
+        <PageLoading label={t('admin:loading.loadingChatAndMailStats')} />
       </StudioPanel>
     );
   }
@@ -67,22 +67,24 @@ export function CommunityStatsPanel() {
   const { total, busiest } = summarizeChatSeries(stats.chatSeries);
 
   return (
-    <StudioPanel title={t('communityStatsPanel.chatAndMail')}>
+    <StudioPanel title={t('admin:communityStatsPanel.chatAndMail')}>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatTile
-          label={t('communityStatsPanel.chatMessages24H')}
+          label={t('admin:communityStatsPanel.chatMessages24H')}
           tone={COMMUNITY_TONES.chat}
           icon={<MessagesSquareIcon size={16} />}
           value={formatCount(stats.chatLast24h)}
         />
         <StatTile
-          label={t('communityStatsPanelLabels.chatMessagesDaysDays', { DAYS })}
+          label={t('admin:communityStatsPanelLabels.chatMessagesDaysDays', {
+            DAYS,
+          })}
           tone={COMMUNITY_TONES.chat}
           icon={<MessagesSquareIcon size={16} />}
           value={stats.chatSeries.length > 0 ? formatCount(total) : '—'}
           sublabel={
             busiest
-              ? i18n.t('web:batch51.busiest', {
+              ? i18n.t('admin:batch51.busiest', {
                   date: numericDate(new Date(`${busiest.date}T00:00:00`)),
                   count: formatCount(busiest.count),
                 })

@@ -16,22 +16,25 @@ import { StudioPanel } from '../../../../components/StudioPanel';
 import { apiResult, useSnapshotFetch } from '../../../../lib/useSnapshotFetch';
 
 function statusBadge(status: AdminRadioStationSuggestionStatus): {
-  labelKey: ParseKeys<'web'>;
+  labelKey: ParseKeys<['web', 'admin']>;
   color: 'green' | 'red' | 'orange';
 } {
   if (status === 'APPROVED') {
-    return { labelKey: 'uiStringsBatch41.statusApproved', color: 'green' };
+    return {
+      labelKey: 'admin:uiStringsBatch41.statusApproved',
+      color: 'green',
+    };
   }
   if (status === 'REJECTED') {
-    return { labelKey: 'uiStringsBatch41.statusRejected', color: 'red' };
+    return { labelKey: 'admin:uiStringsBatch41.statusRejected', color: 'red' };
   }
-  return { labelKey: 'uiStringsBatch41.statusPending', color: 'orange' };
+  return { labelKey: 'admin:uiStringsBatch41.statusPending', color: 'orange' };
 }
 
 /** Radio station suggestions tab — ported as-is from the standalone
  * `/admin/radio-station-suggestions` route (see AdminOrphanPagesView). */
 export function RadioStationSuggestionsTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const snapshot = useSnapshotFetch<AdminRadioStationSuggestion[]>(
     'admin-radio-station-suggestions',
     async () => apiResult(await fetchAdminRadioStationSuggestions()),
@@ -46,7 +49,7 @@ export function RadioStationSuggestionsTab() {
     <div className="flex max-w-3xl flex-col gap-4">
       <p className="text-foreground-secondary text-sm">
         {t(
-          'radioStationSuggestionsTabText.listenerSuggestedInternetRadioStations',
+          'admin:radioStationSuggestionsTabText.listenerSuggestedInternetRadioStations',
         )}
       </p>
 
@@ -58,11 +61,11 @@ export function RadioStationSuggestionsTab() {
 
       {loading ? (
         <StudioPanel>
-          <PageLoading label={t('loading.loadingStationSuggestions')} />
+          <PageLoading label={t('admin:loading.loadingStationSuggestions')} />
         </StudioPanel>
       ) : items.length === 0 ? (
         <StudioPanel>
-          <PageEmpty title={t('empties.noStationSuggestions')} />
+          <PageEmpty title={t('admin:empties.noStationSuggestions')} />
         </StudioPanel>
       ) : (
         <StudioPanel>
@@ -96,7 +99,7 @@ export function RadioStationSuggestionsTab() {
                         : ''}
                       {' · '}
                       {row.submitter?.displayName ??
-                        t('listenAdminStringsBatch37.unknownSubmitter')}
+                        t('admin:listenAdminStringsBatch37.unknownSubmitter')}
                     </p>
                     <p className="text-foreground-secondary mt-1 font-mono text-xs break-all">
                       {row.streamUrl}
@@ -132,7 +135,7 @@ export function RadioStationSuggestionsTab() {
                   >
                     <Textarea
                       label={t(
-                        'radioStationSuggestionsTabText.noteToTheListenerOptional',
+                        'admin:radioStationSuggestionsTabText.noteToTheListenerOptional',
                       )}
                       tone="secondary"
                       value={notes[row.id] ?? ''}

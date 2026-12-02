@@ -6,7 +6,7 @@ import { cleanup } from '@testing-library/react';
 import { MotionGlobalConfig } from 'motion/react';
 import { afterAll, afterEach, vi } from 'vitest';
 
-import { DEFAULT_LOCALE, i18n } from '@tahti-player/i18n';
+import { DEFAULT_LOCALE, i18n, loadAdminNamespace } from '@tahti-player/i18n';
 import { setupDomMocks } from '@tahti-player/ui/test';
 
 import { clearSnapshots } from '../lib/useSnapshotFetch';
@@ -53,6 +53,10 @@ if (typeof globalThis.sessionStorage === 'undefined') {
 }
 
 setupDomMocks();
+
+// The app loads admin strings with the admin route chunks; tests render admin
+// views directly.
+await loadAdminNamespace();
 
 // Captured once per worker: with `isolate: false` a later file would
 // otherwise read whatever URL an earlier file left behind.

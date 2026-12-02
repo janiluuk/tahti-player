@@ -90,7 +90,7 @@ export function useAdminAddons() {
   }) => {
     setPending(false);
     if (!result.ok || !result.data) {
-      setError(result.error ?? i18n.t('web:batch57.updateFailed'));
+      setError(result.error ?? i18n.t('admin:batch57.updateFailed'));
       return;
     }
     const updated = result.data;
@@ -273,7 +273,7 @@ export function useAdminAddons() {
         setInstallsError(
           (!a.ok ? a.error : null) ??
             (!b.ok ? b.error : null) ??
-            i18n.t('web:listenAdminStringsBatch37.reorderFailed'),
+            i18n.t('admin:listenAdminStringsBatch37.reorderFailed'),
         );
         return;
       }

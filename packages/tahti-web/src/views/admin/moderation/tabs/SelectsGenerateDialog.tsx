@@ -24,7 +24,7 @@ export function SelectsGenerateDialog({
   onClose: () => void;
   onGenerated: (message: string) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [mode, setMode] = useState<SelectsGenerateMode>('add');
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -39,26 +39,29 @@ export function SelectsGenerateDialog({
   return (
     <Dialog.Root isOpen={isOpen} onClose={onClose} className="max-w-md">
       <Dialog.Title>
-        {t('selectsGenerateDialog.fillFromTheTopList')}
+        {t('admin:selectsGenerateDialog.fillFromTheTopList')}
       </Dialog.Title>
       <Dialog.Description>
-        {t('selectsGenerateDialog.picksTenArtists')}
+        {t('admin:selectsGenerateDialog.picksTenArtists')}
       </Dialog.Description>
       <SegmentedControl<SelectsGenerateMode>
-        aria-label={t('selectsGenerateDialog.howToFillTheRotation')}
+        aria-label={t('admin:selectsGenerateDialog.howToFillTheRotation')}
         value={mode}
         onChange={setMode}
         options={[
-          { id: 'add', label: t('selectsGenerateDialogMore.addToTheEnd') },
+          {
+            id: 'add',
+            label: t('admin:selectsGenerateDialogMore.addToTheEnd'),
+          },
           {
             id: 'replace',
-            label: t('selectsGenerateDialogMore.replaceTheRotation'),
+            label: t('admin:selectsGenerateDialogMore.replaceTheRotation'),
           },
         ]}
       />
       {mode === 'replace' && rotationSize > 0 ? (
         <InlineError className="mt-3" announce={false}>
-          {t('selectsGenerateDialogBatch33.removesAll', {
+          {t('admin:selectsGenerateDialogBatch33.removesAll', {
             count: rotationSize,
           })}
         </InlineError>
@@ -66,7 +69,7 @@ export function SelectsGenerateDialog({
       {error ? <InlineError className="mt-3">{error}</InlineError> : null}
       <Dialog.Actions>
         <Button type="button" variant="secondary" onClick={onClose}>
-          {t('selectsGenerateDialog.cancel')}
+          {t('admin:selectsGenerateDialog.cancel')}
         </Button>
         <Button
           type="button"
@@ -83,12 +86,12 @@ export function SelectsGenerateDialog({
               }
               onGenerated(
                 result.added === 0
-                  ? t('selectsGenerateDialogStates.noNewTracks')
+                  ? t('admin:selectsGenerateDialogStates.noNewTracks')
                   : mode === 'replace'
-                    ? t('selectsGenerateDialogStates.replacedRotation', {
+                    ? t('admin:selectsGenerateDialogStates.replacedRotation', {
                         count: result.added,
                       })
-                    : t('selectsGenerateDialogStates.addedTracks', {
+                    : t('admin:selectsGenerateDialogStates.addedTracks', {
                         count: result.added,
                       }),
               );
@@ -96,10 +99,10 @@ export function SelectsGenerateDialog({
           }}
         >
           {pending
-            ? t('selectsGenerateDialogBatch33.filling')
+            ? t('admin:selectsGenerateDialogBatch33.filling')
             : mode === 'replace'
-              ? t('selectsGenerateDialogStates.replaceRotation')
-              : t('selectsGenerateDialogStates.addTracks')}
+              ? t('admin:selectsGenerateDialogStates.replaceRotation')
+              : t('admin:selectsGenerateDialogStates.addTracks')}
         </Button>
       </Dialog.Actions>
     </Dialog.Root>

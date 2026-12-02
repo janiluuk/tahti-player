@@ -1,5 +1,15 @@
 import { lazyRouteComponent } from '@tanstack/react-router';
 
+import { loadAdminNamespace } from '@tahti-player/i18n';
+
+/**
+ * Admin views read the `admin` namespace, which the shell does not ship:
+ * the view chunk and its strings load together.
+ */
+function withAdminStrings<T>(view: Promise<T>): Promise<T> {
+  return Promise.all([view, loadAdminNamespace()]).then(([module]) => module);
+}
+
 export const StudioSoundView = lazyRouteComponent(
   () => import('../views/studio/StudioSoundView'),
   'StudioSoundView',
@@ -118,111 +128,113 @@ export const SettingsView = lazyRouteComponent(
   'SettingsView',
 );
 export const AdminLogsView = lazyRouteComponent(
-  () => import('../views/admin/AdminLogsView'),
+  () => withAdminStrings(import('../views/admin/AdminLogsView')),
   'AdminLogsView',
 );
 export const AdminAnnouncementsView = lazyRouteComponent(
-  () => import('../views/admin/AdminAnnouncementsView'),
+  () => withAdminStrings(import('../views/admin/AdminAnnouncementsView')),
   'AdminAnnouncementsView',
 );
 export const AdminCommunityView = lazyRouteComponent(
-  () => import('../views/admin/AdminCommunityView'),
+  () => withAdminStrings(import('../views/admin/AdminCommunityView')),
   'AdminCommunityView',
 );
 export const AdminDashboardView = lazyRouteComponent(
-  () => import('../views/admin/AdminDashboardView'),
+  () => withAdminStrings(import('../views/admin/AdminDashboardView')),
   'AdminDashboardView',
 );
 export const AdminFinancialView = lazyRouteComponent(
-  () => import('../views/admin/AdminFinancialView'),
+  () => withAdminStrings(import('../views/admin/AdminFinancialView')),
   'AdminFinancialView',
 );
 export const AdminGovernanceView = lazyRouteComponent(
-  () => import('../views/admin/AdminGovernanceView'),
+  () => withAdminStrings(import('../views/admin/AdminGovernanceView')),
   'AdminGovernanceView',
 );
 export const AdminGrantCycleView = lazyRouteComponent(
-  () => import('../views/admin/AdminGrantCycleView'),
+  () => withAdminStrings(import('../views/admin/AdminGrantCycleView')),
   'AdminGrantCycleView',
 );
 export const AdminI18nView = lazyRouteComponent(
-  () => import('../views/admin/AdminI18nView'),
+  () => withAdminStrings(import('../views/admin/AdminI18nView')),
   'AdminI18nView',
 );
 export const AdminNewsView = lazyRouteComponent(
-  () => import('../views/admin/AdminNewsView'),
+  () => withAdminStrings(import('../views/admin/AdminNewsView')),
   'AdminNewsView',
 );
 export const AdminModerationView = lazyRouteComponent(
-  () => import('../views/admin/moderation/AdminModerationView'),
+  () =>
+    withAdminStrings(import('../views/admin/moderation/AdminModerationView')),
   'AdminModerationView',
 );
 export const AdminOrphanPagesView = lazyRouteComponent(
-  () => import('../views/admin/orphanPages/AdminOrphanPagesView'),
+  () =>
+    withAdminStrings(import('../views/admin/orphanPages/AdminOrphanPagesView')),
   'AdminOrphanPagesView',
 );
 export const AdminRadioView = lazyRouteComponent(
-  () => import('../views/admin/AdminRadioView'),
+  () => withAdminStrings(import('../views/admin/AdminRadioView')),
   'AdminRadioView',
 );
 export const AdminEncodingQueueView = lazyRouteComponent(
-  () => import('../views/admin/AdminEncodingQueueView'),
+  () => withAdminStrings(import('../views/admin/AdminEncodingQueueView')),
   'AdminEncodingQueueView',
 );
 export const AdminVendorsView = lazyRouteComponent(
-  () => import('../views/admin/AdminVendorsView'),
+  () => withAdminStrings(import('../views/admin/AdminVendorsView')),
   'AdminVendorsView',
 );
 export const AdminMapView = lazyRouteComponent(
-  () => import('../views/admin/AdminMapView'),
+  () => withAdminStrings(import('../views/admin/AdminMapView')),
   'AdminMapView',
 );
 export const AdminDiagnosticsView = lazyRouteComponent(
-  () => import('../views/admin/AdminDiagnosticsView'),
+  () => withAdminStrings(import('../views/admin/AdminDiagnosticsView')),
   'AdminDiagnosticsView',
 );
 export const AdminStorageView = lazyRouteComponent(
-  () => import('../views/admin/AdminStorageView'),
+  () => withAdminStrings(import('../views/admin/AdminStorageView')),
   'AdminStorageView',
 );
 export const AdminStorageUserView = lazyRouteComponent(
-  () => import('../views/admin/AdminStorageUserView'),
+  () => withAdminStrings(import('../views/admin/AdminStorageUserView')),
   'AdminStorageUserView',
 );
 export const AdminArtworkPresetsView = lazyRouteComponent(
-  () => import('../views/admin/AdminArtworkPresetsView'),
+  () => withAdminStrings(import('../views/admin/AdminArtworkPresetsView')),
   'AdminArtworkPresetsView',
 );
 export const AdminStreamsView = lazyRouteComponent(
-  () => import('../views/admin/AdminStreamsView'),
+  () => withAdminStrings(import('../views/admin/AdminStreamsView')),
   'AdminStreamsView',
 );
 export const AdminSelectsView = lazyRouteComponent(
-  () => import('../views/admin/AdminSelectsView'),
+  () => withAdminStrings(import('../views/admin/AdminSelectsView')),
   'AdminSelectsView',
 );
 export const AdminTopListsView = lazyRouteComponent(
-  () => import('../views/admin/AdminTopListsView'),
+  () => withAdminStrings(import('../views/admin/AdminTopListsView')),
   'AdminTopListsView',
 );
 export const AdminHubView = lazyRouteComponent(
-  () => import('../views/admin/AdminHubView'),
+  () => withAdminStrings(import('../views/admin/AdminHubView')),
   'AdminHubView',
 );
 export const AdminContentView = lazyRouteComponent(
-  () => import('../views/admin/AdminContentView'),
+  () => withAdminStrings(import('../views/admin/AdminContentView')),
   'AdminContentView',
 );
 export const AdminUsersView = lazyRouteComponent(
-  () => import('../views/admin/AdminUsersView'),
+  () => withAdminStrings(import('../views/admin/AdminUsersView')),
   'AdminUsersView',
 );
 export const AdminVenuesView = lazyRouteComponent(
-  () => import('../views/admin/AdminVenuesView'),
+  () => withAdminStrings(import('../views/admin/AdminVenuesView')),
   'AdminVenuesView',
 );
 export const AdminAddonsView = lazyRouteComponent(
-  () => import('../views/admin/AdminAddonsView'),
+  () => withAdminStrings(import('../views/admin/AdminAddonsView')),
   'AdminAddonsView',
 );
 export const StudioEventCreateView = lazyRouteComponent(

@@ -69,18 +69,20 @@ function FileRow({
   onEditUploader: (userId: string) => void;
   onDelete: (f: AdminFileRow) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 px-2 py-3 text-sm">
       <Tooltip
-        content={t('filesBrowserTabLabels.selectTitle', { title: f.title })}
+        content={t('admin:filesBrowserTabLabels.selectTitle', {
+          title: f.title,
+        })}
         side="top"
       >
         <Button
           size="icon-sm"
           variant="text"
           aria-pressed={selected}
-          aria-label={t('filesBrowserTabLabels.selectTitle', {
+          aria-label={t('admin:filesBrowserTabLabels.selectTitle', {
             title: f.title,
           })}
           onClick={() => onToggleSelect(f.id)}
@@ -118,14 +120,14 @@ function FileRow({
         </Badge>
         <Badge variant="pill" color={f.isPublic ? 'green' : 'secondary'}>
           {f.isPublic
-            ? t('filesBrowserTabStates.public')
-            : t('filesBrowserTabStates.private')}
+            ? t('admin:filesBrowserTabStates.public')
+            : t('admin:filesBrowserTabStates.private')}
         </Badge>
-        <Tooltip content={t('filesBrowser.preview')} side="top">
+        <Tooltip content={t('admin:filesBrowser.preview')} side="top">
           <Button
             size="icon-sm"
             variant="text"
-            aria-label={t('filesBrowserTabLabels.previewTitle', {
+            aria-label={t('admin:filesBrowserTabLabels.previewTitle', {
               title: f.title,
             })}
             disabled={pendingPlayId === f.id}
@@ -134,11 +136,11 @@ function FileRow({
             <PlayIcon size={16} aria-hidden />
           </Button>
         </Tooltip>
-        <Tooltip content={t('filesBrowser.viewDetails')} side="top">
+        <Tooltip content={t('admin:filesBrowser.viewDetails')} side="top">
           <Button
             size="icon-sm"
             variant="text"
-            aria-label={t('filesBrowserTabLabels.viewDetailsForTitle', {
+            aria-label={t('admin:filesBrowserTabLabels.viewDetailsForTitle', {
               title: f.title,
             })}
             onClick={() => onViewDetail(f)}
@@ -146,25 +148,31 @@ function FileRow({
             <SearchIcon size={15} aria-hidden />
           </Button>
         </Tooltip>
-        <Tooltip content={t('filesBrowser.viewUploaderSStorage')} side="top">
+        <Tooltip
+          content={t('admin:filesBrowser.viewUploaderSStorage')}
+          side="top"
+        >
           <ButtonLink
             to="/admin/storage/$userId"
             params={{ userId: f.userId }}
             size="icon-sm"
             variant="text"
-            aria-label={t('filesBrowserTabLabels.viewDisplaynameSStorage', {
-              displayName: f.displayName,
-            })}
+            aria-label={t(
+              'admin:filesBrowserTabLabels.viewDisplaynameSStorage',
+              {
+                displayName: f.displayName,
+              },
+            )}
           >
             <ExternalLinkIcon size={15} aria-hidden />
           </ButtonLink>
         </Tooltip>
-        <Tooltip content={t('filesBrowser.delete')} side="top">
+        <Tooltip content={t('admin:filesBrowser.delete')} side="top">
           <Button
             size="icon-sm"
             variant="text"
             className="text-accent-red-strong hover:text-accent-red-strong"
-            aria-label={t('filesBrowserTabLabels.deleteTitle', {
+            aria-label={t('admin:filesBrowserTabLabels.deleteTitle', {
               title: f.title,
             })}
             onClick={() => onDelete(f)}
@@ -182,7 +190,7 @@ function FileRow({
 }
 
 export function FilesBrowserTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
 
   const play = usePlayerStore((s) => s.play);
   const [query, setQuery] = useState('');
@@ -299,16 +307,16 @@ export function FilesBrowserTab() {
       <FilterBar
         searchValue={query}
         onSearchChange={setQuery}
-        searchLabel={t('filesBrowser.searchFiles')}
-        searchPlaceholder={t('filesBrowser.searchByTitleArtistOr')}
+        searchLabel={t('admin:filesBrowser.searchFiles')}
+        searchPlaceholder={t('admin:filesBrowser.searchByTitleArtistOr')}
         searchClassName="max-w-sm"
       >
         <Select
-          label={t('filesBrowser.uploader')}
+          label={t('admin:filesBrowser.uploader')}
           value={userId}
           onValueChange={setUserId}
           options={[
-            { id: '', label: t('filesBrowserTab.everyone') },
+            { id: '', label: t('admin:filesBrowserTab.everyone') },
             ...(facets?.users ?? []).map((user) => ({
               id: user.id,
               label: `${user.displayName && !user.displayName.includes('@') ? user.displayName : user.username} (@${user.username})`,
@@ -317,11 +325,11 @@ export function FilesBrowserTab() {
           className="min-w-44"
         />
         <Select
-          label={t('filesBrowser.genre')}
+          label={t('admin:filesBrowser.genre')}
           value={genre}
           onValueChange={setGenre}
           options={[
-            { id: '', label: t('filesBrowserTab.anyGenre') },
+            { id: '', label: t('admin:filesBrowserTab.anyGenre') },
             ...(facets?.genres ?? []).map((name) => ({
               id: name,
               label: name,
@@ -330,11 +338,11 @@ export function FilesBrowserTab() {
           className="min-w-36"
         />
         <Select
-          label={t('filesBrowser.type')}
+          label={t('admin:filesBrowser.type')}
           value={contentType}
           onValueChange={setContentType}
           options={[
-            { id: '', label: t('filesBrowserTab.anyType') },
+            { id: '', label: t('admin:filesBrowserTab.anyType') },
             ...(facets?.contentTypes ?? []).map((type) => ({
               id: type,
               label: contentTypeLabel(type),
@@ -344,7 +352,7 @@ export function FilesBrowserTab() {
         />
         {filtered ? (
           <Button size="sm" variant="text" onClick={clearFilters}>
-            {t('filesBrowser.clearFilters')}
+            {t('admin:filesBrowser.clearFilters')}
           </Button>
         ) : null}
         <Button
@@ -360,8 +368,8 @@ export function FilesBrowserTab() {
           }
         >
           {selectedIds.size === files.length && files.length > 0
-            ? t('filesBrowserTabStates.selectNone')
-            : t('filesBrowserTabStates.selectAllShown')}
+            ? t('admin:filesBrowserTabStates.selectNone')
+            : t('admin:filesBrowserTabStates.selectAllShown')}
         </Button>
         <Button
           size="sm"
@@ -370,11 +378,11 @@ export function FilesBrowserTab() {
           onClick={() => setGroupByUser((v) => !v)}
         >
           <UsersIcon size={14} aria-hidden className="mr-1.5" />
-          {t('filesBrowser.groupByUser')}
+          {t('admin:filesBrowser.groupByUser')}
         </Button>
         <div className="flex items-center gap-1.5 sm:ml-auto">
           <SortMenuButton
-            label={t('filesBrowser.sortFilesBy')}
+            label={t('admin:filesBrowser.sortFilesBy')}
             value={sortBy}
             onChange={(value) => setSortBy(value as FileSortKey)}
             options={sortOptions(t).map((option) => ({
@@ -394,16 +402,20 @@ export function FilesBrowserTab() {
           onApplied={(updated) => {
             setSelectedIds(new Set());
             setNotice(
-              t('filesBrowserTabBatch32.updatedFiles', { count: updated }),
+              t('admin:filesBrowserTabBatch32.updatedFiles', {
+                count: updated,
+              }),
             );
             reload();
           }}
           onDeleted={(deleted, kept) => {
             setSelectedIds(new Set());
             setNotice(
-              t('filesBrowserTabBatch32.deletedFiles', { count: deleted }) +
+              t('admin:filesBrowserTabBatch32.deletedFiles', {
+                count: deleted,
+              }) +
                 (kept > 0
-                  ? ` ${t('filesBrowserTabBatch32.keptFiles', { count: kept })}`
+                  ? ` ${t('admin:filesBrowserTabBatch32.keptFiles', { count: kept })}`
                   : ''),
             );
             reload();
@@ -419,15 +431,15 @@ export function FilesBrowserTab() {
 
       {!loading && sortedFiles.length > 0 ? (
         <div className="text-foreground-secondary text-xs">
-          {t('filesBrowserTabBatch32.totalSize')}{' '}
+          {t('admin:filesBrowserTabBatch32.totalSize')}{' '}
           <span className="text-foreground font-semibold">
             {formatBytes(totalSizeBytes)}
           </span>{' '}
-          {t('filesBrowserTabBatch32.acrossFiles', {
+          {t('admin:filesBrowserTabBatch32.acrossFiles', {
             count: sortedFiles.length,
           })}
           {total > sortedFiles.length
-            ? ` ${t('filesBrowserTabBatch32.newestOf', {
+            ? ` ${t('admin:filesBrowserTabBatch32.newestOf', {
                 shown: sortedFiles.length,
                 total,
               })}`
@@ -437,22 +449,22 @@ export function FilesBrowserTab() {
 
       {groupByUser ? (
         <StudioPanel
-          title={t('filesBrowser.filesByUser')}
-          description={t('filesBrowser.everyMatchingFileGroupedBy')}
+          title={t('admin:filesBrowser.filesByUser')}
+          description={t('admin:filesBrowser.everyMatchingFileGroupedBy')}
         >
           {loading ? (
-            <PageLoading label={t('loading.loadingStorageUsers')} />
+            <PageLoading label={t('admin:loading.loadingStorageUsers')} />
           ) : groupedRows.length === 0 ? (
             <PageEmpty
               title={
                 filtered
-                  ? t('filesBrowserTabStates.noFilesMatchTheseFilters')
-                  : t('filesBrowserTabStates.noFilesYet')
+                  ? t('admin:filesBrowserTabStates.noFilesMatchTheseFilters')
+                  : t('admin:filesBrowserTabStates.noFilesYet')
               }
               action={
                 filtered ? (
                   <Button size="sm" variant="secondary" onClick={clearFilters}>
-                    {t('filesBrowser.clearFilters')}
+                    {t('admin:filesBrowser.clearFilters')}
                   </Button>
                 ) : undefined
               }
@@ -473,7 +485,7 @@ export function FilesBrowserTab() {
                       </span>
                     </Link>
                     <span className="text-foreground-secondary shrink-0 text-xs">
-                      {t('filesBrowserTabBatch32.fileCount', {
+                      {t('admin:filesBrowserTabBatch32.fileCount', {
                         count: g.fileCount,
                       })}{' '}
                       · {formatBytes(g.totalBytes)}
@@ -502,18 +514,18 @@ export function FilesBrowserTab() {
       ) : (
         <StudioPanel>
           {loading ? (
-            <PageLoading label={t('loading.loadingFiles')} />
+            <PageLoading label={t('admin:loading.loadingFiles')} />
           ) : files.length === 0 ? (
             <PageEmpty
               title={
                 filtered
-                  ? t('filesBrowserTabStates.noFilesMatchTheseFilters')
-                  : t('filesBrowserTabStates.noFilesYet')
+                  ? t('admin:filesBrowserTabStates.noFilesMatchTheseFilters')
+                  : t('admin:filesBrowserTabStates.noFilesYet')
               }
               action={
                 filtered ? (
                   <Button size="sm" variant="secondary" onClick={clearFilters}>
-                    {t('filesBrowser.clearFilters')}
+                    {t('admin:filesBrowser.clearFilters')}
                   </Button>
                 ) : undefined
               }
@@ -551,10 +563,10 @@ export function FilesBrowserTab() {
           onClose={() => setUserEditId(null)}
           className="max-w-3xl"
         >
-          <Dialog.Title>{t('filesBrowser.editUploader')}</Dialog.Title>
+          <Dialog.Title>{t('admin:filesBrowser.editUploader')}</Dialog.Title>
           <AdminUserEditPanel userId={userEditId} />
           <Dialog.Actions>
-            <Dialog.Close>{t('filesBrowser.close')}</Dialog.Close>
+            <Dialog.Close>{t('admin:filesBrowser.close')}</Dialog.Close>
           </Dialog.Actions>
         </Dialog.Root>
       ) : null}
@@ -563,12 +575,12 @@ export function FilesBrowserTab() {
         isOpen={pendingDeleteFile !== null}
         title={
           pendingDeleteFile
-            ? t('adminStorage.deleteFileTitleNamed', {
+            ? t('admin:adminStorage.deleteFileTitleNamed', {
                 title: pendingDeleteFile.title,
               })
-            : t('adminStorage.deleteFileTitle')
+            : t('admin:adminStorage.deleteFileTitle')
         }
-        description={t('adminStorage.deleteFileDescription')}
+        description={t('admin:adminStorage.deleteFileDescription')}
         confirmLabel={t('actions.delete')}
         onCancel={() => setPendingDeleteFile(null)}
         onConfirm={() => {
@@ -580,7 +592,7 @@ export function FilesBrowserTab() {
           void deleteAdminFile(file.id).then((result) => {
             if (!result.ok) {
               setNotice(
-                t('filesBrowserTabBatch32.couldNotDelete', {
+                t('admin:filesBrowserTabBatch32.couldNotDelete', {
                   title: file.title,
                   error: result.error,
                 }),

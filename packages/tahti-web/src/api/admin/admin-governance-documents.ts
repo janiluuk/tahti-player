@@ -19,7 +19,7 @@ export async function patchAdminGovernanceDocument(
   { ok: true; data: GovernanceDocument } | { ok: false; error: string }
 > {
   if (change.title !== undefined && !change.title.trim()) {
-    return { ok: false, error: i18n.t('web:batch58.giveDocumentTitle') };
+    return { ok: false, error: i18n.t('admin:batch58.giveDocumentTitle') };
   }
   const body = {
     ...change,
@@ -29,7 +29,7 @@ export async function patchAdminGovernanceDocument(
     if (document.legalHoldAt) {
       return {
         ok: false,
-        error: i18n.t('web:batch58.documentLegalHold'),
+        error: i18n.t('admin:batch58.documentLegalHold'),
       };
     }
     const { archived, ...rest } = body;
@@ -57,7 +57,7 @@ export async function patchAdminGovernanceDocument(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:adminStringsBatch40.couldNotSaveDocument'),
+          : i18n.t('admin:adminStringsBatch40.couldNotSaveDocument'),
     };
   }
 }

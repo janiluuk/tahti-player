@@ -35,7 +35,7 @@ export function PublishDialog({
   onCancel: () => void;
   onPublish: (addon: AdminAddon, input: AdminAddonPublishInput) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [version, setVersion] = useState('');
   const [changelog, setChangelog] = useState('');
   const [file, setFile] = useState<File | null>(null);
@@ -58,10 +58,10 @@ export function PublishDialog({
       className="max-w-lg"
     >
       <Dialog.Title>
-        {t('publishDialogBatch31.title', { name: addon?.name ?? '' })}
+        {t('admin:publishDialogBatch31.title', { name: addon?.name ?? '' })}
       </Dialog.Title>
       <Dialog.Description>
-        {t('addonPublish.uploadTheWidgetAposS')}
+        {t('admin:addonPublish.uploadTheWidgetAposS')}
       </Dialog.Description>
       <form
         className="flex flex-col gap-4"
@@ -73,12 +73,12 @@ export function PublishDialog({
         }}
       >
         <Input
-          label={t('addonPublish.version')}
+          label={t('admin:addonPublish.version')}
           value={version}
           placeholder="1.0.0"
           error={
             version && !versionValid
-              ? t('publishDialogBatch31.versionFormat')
+              ? t('admin:publishDialogBatch31.versionFormat')
               : undefined
           }
           onChange={(event) => setVersion(event.target.value)}
@@ -87,40 +87,42 @@ export function PublishDialog({
           accept=".js,.mjs,application/javascript,text/javascript"
           disabled={pending}
           labels={{
-            title: t('publishDialogFields.widgetBundle'),
+            title: t('admin:publishDialogFields.widgetBundle'),
             description: file
               ? `${file.name} · ${formatSize(file.size)}`
-              : t('publishDialogBatch31.bundleHint'),
+              : t('admin:publishDialogBatch31.bundleHint'),
             browse: file
-              ? t('publishDialogStates.chooseAnotherFile')
-              : t('publishDialogStates.chooseBundle'),
+              ? t('admin:publishDialogStates.chooseAnotherFile')
+              : t('admin:publishDialogStates.chooseBundle'),
           }}
           onFiles={(files) => setFile(files[0] ?? null)}
         />
         {tooBig ? (
           <InlineError>
-            {t('publishDialogBatch31.tooBig', { size: formatSize(file.size) })}
+            {t('admin:publishDialogBatch31.tooBig', {
+              size: formatSize(file.size),
+            })}
           </InlineError>
         ) : null}
         <Textarea
           submitOnModEnter
-          label={t('addonPublish.changelogOptional')}
+          label={t('admin:addonPublish.changelogOptional')}
           value={changelog}
           rows={3}
           maxLength={2000}
-          placeholder={t('addonPublish.whatChangedInThisVersion')}
+          placeholder={t('admin:addonPublish.whatChangedInThisVersion')}
           onChange={(event) => setChangelog(event.target.value)}
         />
         {error ? <InlineError>{error}</InlineError> : null}
         <Dialog.Actions>
-          <Dialog.Close>{t('addonPublish.cancel')}</Dialog.Close>
+          <Dialog.Close>{t('admin:addonPublish.cancel')}</Dialog.Close>
           <Button
             type="submit"
             disabled={pending || !file || !versionValid || tooBig}
           >
             {pending
-              ? t('publishDialogStates.publishing')
-              : t('publishDialogStates.publishForReview')}
+              ? t('admin:publishDialogStates.publishing')
+              : t('admin:publishDialogStates.publishForReview')}
           </Button>
         </Dialog.Actions>
       </form>

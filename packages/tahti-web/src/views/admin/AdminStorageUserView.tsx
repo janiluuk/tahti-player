@@ -23,14 +23,14 @@ import { useSnapshotFetch } from '../../lib/useSnapshotFetch';
 import { usePlayerStore } from '../../stores/playerStore';
 
 export function AdminStorageUserView({ userId }: { userId: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const play = usePlayerStore((s) => s.play);
   const { data: detail, loading } = useSnapshotFetch<AdminStorageUserDetail>(
     `admin-storage-user:${userId}`,
     async () => {
       const res = await fetchAdminStorageUserFiles(userId);
       if (!res.data) {
-        throw new Error(i18n.t('web:batch57.storageDetailsUnavailable'));
+        throw new Error(i18n.t('admin:batch57.storageDetailsUnavailable'));
       }
       return res.data;
     },
@@ -47,26 +47,26 @@ export function AdminStorageUserView({ userId }: { userId: string }) {
           <div className="mx-auto flex max-w-4xl flex-col gap-6">
             {loading ? (
               <StudioPanel>
-                <PageLoading label={t('loading.loadingStorageDetails')} />
+                <PageLoading label={t('admin:loading.loadingStorageDetails')} />
               </StudioPanel>
             ) : !detail ? (
               <StudioPanel>
                 <PageError
-                  description={t('loadErrors.couldNotLoadThisUserS')}
+                  description={t('admin:loadErrors.couldNotLoadThisUserS')}
                 />
               </StudioPanel>
             ) : (
               <>
                 <ViewShell
                   title={detail.displayName}
-                  subtitle={t('adminStorageUserView.subtitle')}
+                  subtitle={t('admin:adminStorageUserView.subtitle')}
                   classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
                 >
                   <StudioPanel>
                     <div className="flex flex-wrap gap-6">
                       <div>
                         <div className="text-foreground-secondary text-xs uppercase">
-                          {t('adminStorageUserView.used')}
+                          {t('admin:adminStorageUserView.used')}
                         </div>
                         <div className="text-lg font-semibold">
                           {formatBytes(detail.usedBytes)}
@@ -74,7 +74,7 @@ export function AdminStorageUserView({ userId }: { userId: string }) {
                       </div>
                       <div>
                         <div className="text-foreground-secondary text-xs uppercase">
-                          {t('adminStorageUserView.quota')}
+                          {t('admin:adminStorageUserView.quota')}
                         </div>
                         <div className="text-lg font-semibold">
                           {formatQuota(detail.quotaBytes, detail.unlimited)}
@@ -83,7 +83,7 @@ export function AdminStorageUserView({ userId }: { userId: string }) {
                       {pct != null ? (
                         <div>
                           <div className="text-foreground-secondary text-xs uppercase">
-                            {t('adminStorageUserView.usedOfQuota')}
+                            {t('admin:adminStorageUserView.usedOfQuota')}
                           </div>
                           <div
                             className={`text-lg font-semibold ${pct > 100 ? 'text-accent-red-strong' : ''}`}
@@ -96,13 +96,13 @@ export function AdminStorageUserView({ userId }: { userId: string }) {
                   </StudioPanel>
 
                   <StudioPanel
-                    title={t('adminStorageUserView.files')}
+                    title={t('admin:adminStorageUserView.files')}
                     description={t(
-                      'adminStorageUserView.oldestFirstWithARunning',
+                      'admin:adminStorageUserView.oldestFirstWithARunning',
                     )}
                   >
                     {detail.files.length === 0 ? (
-                      <PageEmpty title={t('empties.noFilesUploaded')} />
+                      <PageEmpty title={t('admin:empties.noFilesUploaded')} />
                     ) : (
                       <ul className="divide-border divide-y">
                         {detail.files.map((f) => (
@@ -114,8 +114,10 @@ export function AdminStorageUserView({ userId }: { userId: string }) {
                               <div className="font-medium">{f.title}</div>
                               <div className="text-foreground-secondary text-xs">
                                 {f.kind === 'stash'
-                                  ? t('adminStorageUserViewStates.stash')
-                                  : t('adminStorageUserViewStates.tracks')}{' '}
+                                  ? t('admin:adminStorageUserViewStates.stash')
+                                  : t(
+                                      'admin:adminStorageUserViewStates.tracks',
+                                    )}{' '}
                                 · {formatBytes(f.sizeBytes)} ·{' '}
                                 {formatFileDate(f.createdAt)} · running total{' '}
                                 {formatBytes(f.runningTotalBytes)}
@@ -128,20 +130,26 @@ export function AdminStorageUserView({ userId }: { userId: string }) {
                                   color={f.isPublic ? 'green' : 'secondary'}
                                 >
                                   {f.isPublic
-                                    ? t('adminStorageUserViewStates.public')
-                                    : t('adminStorageUserViewStates.private')}
+                                    ? t(
+                                        'admin:adminStorageUserViewStates.public',
+                                      )
+                                    : t(
+                                        'admin:adminStorageUserViewStates.private',
+                                      )}
                                 </Badge>
                               ) : null}
                               {f.isAudio && f.previewUrl ? (
                                 <Tooltip
-                                  content={t('adminStorageUserView.preview')}
+                                  content={t(
+                                    'admin:adminStorageUserView.preview',
+                                  )}
                                   side="top"
                                 >
                                   <Button
                                     size="icon-sm"
                                     variant="text"
                                     aria-label={t(
-                                      'adminStorageUserViewLabels.previewTitle',
+                                      'admin:adminStorageUserViewLabels.previewTitle',
                                       { title: f.title },
                                     )}
                                     onClick={() =>

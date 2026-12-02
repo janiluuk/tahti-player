@@ -193,6 +193,9 @@ jobs:
         if: ${{ !cancelled() && steps.setup.outcome == 'success' && needs.changes.outputs.player == 'true' }}
         run: pnpm turbo build --filter=@tahti-player/plugin-sdk --filter=@tahti-player/hifi
 
+      - name: Save turbo cache
+        uses: ./.github/actions/save-turbo-cache
+
   # tahti-web's Vitest suite is the slowest step in CI, so it runs in four
   # shards: most of each shard is per-file import and jsdom setup, which
   # scales with the file count rather than the tests. Workspace packages
@@ -246,6 +249,9 @@ jobs:
         run: pnpm turbo test --filter='!@tahti-player/tahti-web' --filter='!@tahti-player/storybook' --continue ${{ github.event_name == 'pull_request' && '--affected' || '' }}
         env:
           TURBO_SCM_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+
+      - name: Save turbo cache
+        uses: ./.github/actions/save-turbo-cache
 
       # The digest renders mismatches with the built app CSS.
       - name: Build app bundles for snapshot digest CSS
@@ -550,11 +556,9 @@ jobs:
           echo "### tahti-web production bundle" >> "$GITHUB_STEP_SUMMARY"
           echo "${bundle_bytes} bytes across ${bundle_files} files; diagnostics atlas excluded." >> "$GITHUB_STEP_SUMMARY"
 
-      # Reports the JS a first visit to / downloads (gzip). Over the budget in
-      # scripts/check-bundle-budget.mjs it adds a warning annotation; it does
-      # not fail the build.
+      # Reports the JS a first visit to / downloads (gzip) and fails the job
+      # over the budget in scripts/check-bundle-budget.mjs.
       - name: Initial JS budget for /
-        continue-on-error: true
         run: node packages/tahti-web/scripts/check-bundle-budget.mjs packages/tahti-web/dist
 
       # The manifest only feeds the budget check; deploys never serve it.

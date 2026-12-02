@@ -18,7 +18,7 @@ export function ArtworkPresetUploadDialog({
   onClose,
   onUploaded,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -52,20 +52,22 @@ export function ArtworkPresetUploadDialog({
       <Dialog.Title>
         <span className="inline-flex items-center gap-2">
           <UploadIcon size={18} aria-hidden />
-          {t('artworkPresetUploadDialog.addArtwork')}
+          {t('admin:artworkPresetUploadDialog.addArtwork')}
         </span>
       </Dialog.Title>
       <Dialog.Description>
-        {t('artworkPresetUploadDialog.uploadASquareJpgPng')}
+        {t('admin:artworkPresetUploadDialog.uploadASquareJpgPng')}
       </Dialog.Description>
       <div className="mt-4">
         <FilePicker
           labels={{
-            title: t('artworkPresetUploadDialogFields.image'),
-            description: t('artworkPresetUploadDialogFields.jpgPngWebpOrGif'),
+            title: t('admin:artworkPresetUploadDialogFields.image'),
+            description: t(
+              'admin:artworkPresetUploadDialogFields.jpgPngWebpOrGif',
+            ),
             browse: file
-              ? t('artworkPresetUploadDialogStates.chooseAnotherImage')
-              : t('artworkPresetUploadDialogStates.chooseImage'),
+              ? t('admin:artworkPresetUploadDialogStates.chooseAnotherImage')
+              : t('admin:artworkPresetUploadDialogStates.chooseImage'),
           }}
           accept="image/jpeg,image/png,image/webp,image/gif"
           selectedFiles={file ? [file] : []}
@@ -89,8 +91,8 @@ export function ArtworkPresetUploadDialog({
         <Button onClick={() => void submit()} disabled={busy || !file}>
           <UploadIcon size={16} aria-hidden className="mr-1.5" />
           {busy
-            ? t('artworkPresetUploadDialogStates.uploading')
-            : t('artworkPresetUploadDialogStates.upload')}
+            ? t('admin:artworkPresetUploadDialogStates.uploading')
+            : t('admin:artworkPresetUploadDialogStates.upload')}
         </Button>
       </Dialog.Actions>
     </Dialog.Root>

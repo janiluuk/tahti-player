@@ -16,7 +16,7 @@ import {
 } from '../../../../components/PageStates';
 import { StudioPanel } from '../../../../components/StudioPanel';
 import { numericDay } from '../../../../lib/relativeDate';
-import { webT } from '../../../../lib/webT';
+import { adminT } from '../../../../lib/webT';
 import { AddBoardTermForm } from './AddBoardTermForm';
 import { EndBoardTermForm } from './EndBoardTermForm';
 
@@ -31,19 +31,19 @@ function termStatus(term: AdminBoardTerm): {
   label: string;
   color: 'green' | 'secondary' | 'blue';
 } {
-  const t = webT();
+  const t = adminT();
   if (isTermCurrent(term)) {
-    return { label: t('auditorsPanelStates.serving'), color: 'green' };
+    return { label: t('admin:auditorsPanelStates.serving'), color: 'green' };
   }
   if (new Date(term.termStart) > new Date()) {
-    return { label: t('adminCoopText.startsLater'), color: 'blue' };
+    return { label: t('admin:adminCoopText.startsLater'), color: 'blue' };
   }
-  return { label: t('adminCoopText.ended'), color: 'secondary' };
+  return { label: t('admin:adminCoopText.ended'), color: 'secondary' };
 }
 
 /** Every board term the association has recorded, current ones first. */
 export function BoardTermsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [terms, setTerms] = useState<AdminBoardTerm[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [composing, setComposing] = useState(false);
@@ -70,7 +70,7 @@ export function BoardTermsPanel() {
   const showEmpty = sorted?.length === 0 && !loadError;
 
   return (
-    <StudioPanel title={t('boardTermsPanelText.boardTerms')}>
+    <StudioPanel title={t('admin:boardTermsPanelText.boardTerms')}>
       {composing ? (
         <AddBoardTermForm
           onClose={() => setComposing(false)}
@@ -79,14 +79,14 @@ export function BoardTermsPanel() {
       ) : sorted === null || showEmpty ? null : (
         <Button size="sm" className="w-fit" onClick={() => setComposing(true)}>
           <UserPlusIcon size={16} aria-hidden />
-          {t('adminGovernance.addBoardTerm')}
+          {t('admin:adminGovernance.addBoardTerm')}
         </Button>
       )}
       {sorted === null ? (
-        <PageLoading label={t('loading.loadingBoardTerms')} />
+        <PageLoading label={t('admin:loading.loadingBoardTerms')} />
       ) : loadError && sorted.length === 0 ? (
         <PageError
-          title={t('loadErrors.couldNotLoadBoardTerms')}
+          title={t('admin:loadErrors.couldNotLoadBoardTerms')}
           description={loadError}
           onRetry={() => {
             setTerms(null);
@@ -95,7 +95,7 @@ export function BoardTermsPanel() {
         />
       ) : sorted.length === 0 ? (
         <PageEmpty
-          title={t('empties.noBoardTermsRecordedYet')}
+          title={t('admin:empties.noBoardTermsRecordedYet')}
           action={
             composing ? undefined : (
               <Button
@@ -104,7 +104,7 @@ export function BoardTermsPanel() {
                 onClick={() => setComposing(true)}
               >
                 <UserPlusIcon size={16} aria-hidden />
-                {t('adminGovernance.addBoardTerm')}
+                {t('admin:adminGovernance.addBoardTerm')}
               </Button>
             )
           }

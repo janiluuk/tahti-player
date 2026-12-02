@@ -18,6 +18,7 @@ import {
   type MockOverrides,
 } from '@tahti-web/api/mock-overrides';
 
+import { loadAdminNamespace } from '@tahti-player/i18n';
 import { listBasicThemes } from '@tahti-player/themes';
 
 import {
@@ -90,6 +91,14 @@ const withTahtiTheme: Decorator = (Story, context) => {
 
 const preview: Preview = {
   decorators: [withReducedMotion, withTahtiTheme],
+  // The app loads admin strings with the admin route chunk; stories render
+  // admin views without that route, so load them up front.
+  loaders: [
+    async () => {
+      await loadAdminNamespace();
+      return {};
+    },
+  ],
   // Seeds tahti-web's mock fixture overrides from `parameters.mockData`
   // before each story renders, and clears them afterwards so one story's
   // data never leaks into the next. See src/tahti-web/_lib/README.md.

@@ -16,7 +16,7 @@ export function RejectDialog({
   onCancel: () => void;
   onConfirm: (moderationNote: string) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [note, setNote] = useState('');
 
   useEffect(() => {
@@ -33,7 +33,7 @@ export function RejectDialog({
     >
       <Dialog.Title>Reject {addon?.name}?</Dialog.Title>
       <Dialog.Description>
-        {t('addonReject.aReasonIsRequiredThe')}
+        {t('admin:addonReject.aReasonIsRequiredThe')}
       </Dialog.Description>
       <form
         className="contents"
@@ -44,20 +44,20 @@ export function RejectDialog({
       >
         <Textarea
           submitOnModEnter
-          aria-label={t('addonReject.rejectionReason')}
+          aria-label={t('admin:addonReject.rejectionReason')}
           value={note}
           rows={3}
-          placeholder={t('addonReject.whyIsThisAddOn')}
+          placeholder={t('admin:addonReject.whyIsThisAddOn')}
           onChange={(event) => setNote(event.target.value)}
         />
         <Dialog.Actions>
-          <Dialog.Close>{t('addonReject.cancel')}</Dialog.Close>
+          <Dialog.Close>{t('admin:addonReject.cancel')}</Dialog.Close>
           <Button
             disabled={pending || !note.trim()}
             intent="danger"
             type="submit"
           >
-            {t('addonReject.reject')}
+            {t('admin:addonReject.reject')}
           </Button>
         </Dialog.Actions>
       </form>

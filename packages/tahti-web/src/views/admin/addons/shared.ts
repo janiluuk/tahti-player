@@ -15,12 +15,12 @@ import {
 // surface installs" panel below, rather than the enabled-by-default /
 // scoped-install pattern the other two use.
 export function addonScopes(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'admin']>,
 ): Array<{ id: AdminAddonScope; label: string }> {
   return [
-    { id: 'LISTENER', label: t('adminCoopText.scopeListener') },
-    { id: 'ARTIST', label: t('adminCoopText.scopeArtist') },
-    { id: 'ADMIN', label: t('adminCoopText.scopeAdmin') },
+    { id: 'LISTENER', label: t('admin:adminCoopText.scopeListener') },
+    { id: 'ARTIST', label: t('admin:adminCoopText.scopeArtist') },
+    { id: 'ADMIN', label: t('admin:adminCoopText.scopeAdmin') },
   ];
 }
 

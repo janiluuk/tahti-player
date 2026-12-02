@@ -640,9 +640,7 @@
       "tallyExceedsEligible": "The corrected tally has more votes than eligible members",
       "couldNotSaveCorrection": "Could not save the correction",
       "nominationsClosed": "Nominations for this election are closed",
-      "couldNotChangeMeeting": "Could not change the meeting",
-      "couldNotSaveDocument": "Could not save the document",
-      "couldNotSaveDetails": "Could not save the details"
+      "couldNotChangeMeeting": "Could not change the meeting"
     },
     "accountStringsBatch39": {
       "passwordSetNoSession": "Password set, but the session did not start. Sign in with your new password.",
@@ -747,27 +745,7 @@
       "streamPending": "Stream pending",
       "offAir": "Off air",
       "internetRadio": "Internet radio",
-      "allGenres": "All genres",
-      "unknownSubmitter": "Unknown submitter",
-      "unknownArtist": "Unknown artist",
-      "featureRequestStatus": "Feature request status",
-      "noMembership": "No membership",
-      "reorderFailed": "Reorder failed",
-      "allRoles": "All roles",
-      "listens": "Listens",
-      "minutesListened": "Minutes listened",
-      "signedInListeners": "Signed-in listeners",
-      "chooseTranslatedCsv": "Choose a CSV translated from the English base.",
-      "agendaCallToOrder": "Call to order",
-      "agendaQuorumCheck": "Quorum check",
-      "agendaAdoption": "Adoption of agenda",
-      "agendaPreviousMinutes": "Review of previous minutes",
-      "agendaBoardReport": "Board report",
-      "agendaFinancialReport": "Financial report",
-      "agendaMotions": "Motions",
-      "agendaBoardElection": "Election of board (if applicable)",
-      "agendaOtherBusiness": "Any other business",
-      "agendaClose": "Close"
+      "allGenres": "All genres"
     },
     "visualizerModeMenu": {
       "ambience": "Ambience",
@@ -971,7 +949,6 @@
       "noModerators": "No moderators yet",
       "nobodyBanned": "Nobody is banned",
       "noMessages": "No messages yet",
-      "noMessagesStart": "No messages yet. Start the conversation below.",
       "noPlaylistsCreate": "No playlists yet — create one below.",
       "noTracksAdded": "No tracks added yet.",
       "noExtraCredits": "No extra credits yet.",
@@ -980,9 +957,6 @@
       "noTracklist": "No tracklist for this release",
       "noRevisions": "No revisions yet.",
       "fingerprintNoMatch": "No match found. Nothing was changed.",
-      "noAuditEntries": "No recent audit entries.",
-      "noRestrictions": "No active restrictions",
-      "noLaunchBlockers": "No explicit launch blockers are recorded.",
       "noCandidates": "No candidates yet.",
       "noElections": "No board elections have been called yet.",
       "noAnnualReport": "No annual report has been published yet.",
@@ -1001,16 +975,11 @@
       "noNewsSources": "No sources yet. Add one below.",
       "nothingInstalled": "Nothing installed yet — check Available.",
       "noTestsMatch": "No tests match this filter.",
-      "adminRadioNoRotation": "Nothing is in rotation yet",
-      "adminRadioNoLiveMembers": "No member channels are live right now",
-      "adminRadioNoOptOuts": "No channels have opted out",
-      "adminRadioNoHistory": "No history yet",
       "noUpcomingShows": "No upcoming shows booked.",
       "noRadioSubmissions": "No submissions yet",
       "noSlotsBooked": "No slots booked yet.",
       "noSoundCloudTracks": "No SoundCloud tracks yet.",
       "noLibraryPlaylists": "No playlists in your library yet. Create one under Studio → Collections.",
-      "noLiveChannels": "No channels are live right now.",
       "noDownloadableSoundCloud": "No downloadable tracks on this SoundCloud account.",
       "noReleases": "No releases yet.",
       "noPlaylists": "No playlists yet.",
@@ -1041,24 +1010,6 @@
       "noShowRecordings": "No recordings from this show yet.",
       "noShowEpisodes": "No episodes have been created for this show yet.",
       "noMultistreamDestinations": "No destinations configured.",
-      "nothingNeedsAction": "Nothing needs action right now.",
-      "noListeningPeriod": "No listening in this period.",
-      "noUsers": "No users yet",
-      "noFilesUploaded": "No files uploaded yet",
-      "noUsageRecorded": "No usage recorded yet",
-      "noFileUsageRecorded": "No file usage recorded yet",
-      "noContentAdded": "No content has been added yet.",
-      "noRecordedBroadcasts": "No recorded broadcasts yet.",
-      "noAnnouncementClips": "No system announcement clips yet.",
-      "noActiveFanSubscriptions": "No active fan subscriptions",
-      "nothingToPayOut": "Nothing waiting to be paid out",
-      "noLegacyMembers": "Every member is on a Stripe subscription (or Stripe is off)",
-      "channelNoTracks": "This channel has no tracks",
-      "channelNoReadyTracks": "This channel has no ready tracks",
-      "noJobsRecorded": "No jobs recorded yet",
-      "noWorkersReported": "No workers have reported in",
-      "jobNeverRan": "This job hasn't run yet",
-      "noStationSuggestions": "No pending station suggestions",
       "nothingToMove": "Nothing to move",
       "everythingInYourLibraryIsAlready": "Everything in your library is already private or there is nothing to move.",
       "sayHelloYourFirstMessageStarts": "Say hello — your first message starts the thread.",
@@ -1140,10 +1091,6 @@
       "noTagChosen": "No tag chosen",
       "openATagOnATrack": "Open a tag on a track page to see other tracks with it.",
       "tryATagFromATrack": "Try a tag from a track page, or browse Discover and Radio.",
-      "noAttendanceRecordedYet": "No attendance recorded yet.",
-      "noPersistedMeetingRecordsYetCreate": "No persisted meeting records yet. Create the meeting record before publishing notice or minutes.",
-      "noOpenOrDraftMotions": "No open or draft motions.",
-      "noGovernanceDocumentsYet": "No governance documents yet.",
       "noPostsYet": "No posts yet",
       "noDraftsYet": "No drafts yet",
       "noReportsYet": "No reports yet",
@@ -1164,9 +1111,6 @@
       "thisTahtiRadioShowIsNot": "This Tahti Radio show is not available.",
       "artistNotFound": "Artist not found",
       "thisArtistMayHaveBeenRemoved": "This artist may have been removed or is not available.",
-      "noArtworkPresetsYet": "No artwork presets yet",
-      "addArtworkToUseItAs": "Add artwork to use it as a default cover.",
-      "noGrantCyclesHaveBeenRun": "No grant cycles have been run yet.",
       "thisArtistProfileMayHaveBeen": "This artist profile may have been removed or is not available.",
       "nothingPostedYet": "Nothing posted yet.",
       "usePostNowAboveToQueue": "Use Post now above to queue your first message.",
@@ -1194,27 +1138,6 @@
       "articleNotFound": "Article not found",
       "tryAnotherSpellingOrBrowseDiscover": "Try another spelling, or browse Discover and Radio.",
       "venueNotFound": "Venue not found",
-      "downloadsAndFanSubscriptionsCountToward": "Downloads and fan subscriptions count toward a grant; none were recorded this year.",
-      "noNewsPostsYet": "No news posts yet",
-      "noUsersMatchTheseFilters": "No users match these filters",
-      "noVenuesFound": "No venues found",
-      "noInternetRadioStationsYet": "No internet radio stations yet",
-      "addOneToOfferItAs": "Add one to offer it as a default.",
-      "noBoardTermsRecordedYet": "No board terms recorded yet",
-      "noElectionsCalledYet": "No elections called yet",
-      "noTopicsYet": "No topics yet",
-      "noAuditorsRecordedYet": "No auditors recorded yet",
-      "nothingIsOnLegalHold": "Nothing is on legal hold",
-      "noMemberMatches": "No member matches.",
-      "noAgendaItemsYet": "No agenda items yet.",
-      "noConflictsDeclaredForThisMeeting": "No conflicts declared for this meeting.",
-      "noMeetingNoticeHasBeenSent": "No meeting notice has been sent yet.",
-      "noApplicationsInThisView": "No applications in this view",
-      "noQuarterlyReportsGeneratedYet": "No quarterly reports generated yet.",
-      "noFeatureRequestsInThisView": "No feature requests in this view",
-      "noUnauditedRadioSubmissions": "No unaudited radio submissions",
-      "nothingInRotationYetUseThe": "Nothing in rotation yet — use the plus button to add tracks.",
-      "noTicketsInThisView": "No tickets in this view",
       "nothingComingUp": "Nothing coming up",
       "scheduleAShowAddAnEvent": "Schedule a show, add an event or plan a listening party.",
       "noArchiveSeed": "No archive seed",
@@ -1229,10 +1152,6 @@
       "noUpcomingSlots": "No upcoming slots",
       "bookAnIntervalForThisShow": "Book an interval for this show.",
       "noArtistsMatch": "No artists match",
-      "noEarlierVersionsAreKept": "No earlier versions are kept.",
-      "noVotingActivityRecorded": "No voting activity recorded.",
-      "noAnnualReportsGeneratedYet": "No annual reports generated yet",
-      "noLogLinesInTheLast": "No log lines in the last hour.",
       "noShowsMatchThisSearch": "No shows match this search.",
       "noTracksFound": "No tracks found.",
       "noLikedTracks": "No liked tracks",
@@ -1311,23 +1230,6 @@
       "aroundVersion": "Around web v{{version}}",
       "fullUpdate": "Full update for this cycle"
     },
-    "adminNav": {
-      "title": "Admin",
-      "sections": "Admin sections",
-      "sectionPages": "Admin {{section}}",
-      "backTo": "Back to {{section}}",
-      "hubTools": "{{section}} tools",
-      "hubEmpty": "Nothing here yet",
-      "sectionOverview": "Overview",
-      "sectionInbox": "Inbox",
-      "sectionPeople": "People",
-      "sectionContent": "Content",
-      "sectionCoop": "Co-op",
-      "sectionPlatform": "Platform",
-      "hubContentDescription": "News, announcements, Selects, top lists, radio, venues, artwork presets and the catalog.",
-      "hubCoopDescription": "Board, AGM, grants, annual reports, records and finances.",
-      "hubPlatformDescription": "Add-ons, languages, vendors, storage, streams, the encoding queue and diagnostics."
-    },
     "adminPages": {
       "dashboard": "Dashboard",
       "logs": "Logs",
@@ -1386,9 +1288,6 @@
       "hubContentCardDescription": "News, announcements, Selects, top lists, radio, venues, artwork presets and the catalog.",
       "hubCoopCardDescription": "Board, AGM, grants, annual reports, records and finances.",
       "hubPlatformCardDescription": "Add-ons, languages, vendors, storage, streams, the encoding queue and diagnostics."
-    },
-    "adminDiagnosticsView": {
-      "toolsAria": "Diagnostics tools"
     },
     "channelShare": {
       "title": "Share channel",
@@ -2471,9 +2370,6 @@
       "disconnectedNamed": "Disconnected {{name}}.",
       "couldNotDisconnectNamed": "Could not disconnect {{name}}.",
       "moderatorRemoved": "Moderator removed.",
-      "topicOpened": "Topic opened. Every member is notified.",
-      "topicUpdated": "Topic updated.",
-      "testNotificationSent": "Test notification sent to @{{username}}.",
       "spotifyLinked": "Spotify profile linked.",
       "spotifyLinkFailed": "Could not link the Spotify profile.",
       "spotifyUnlinked": "Spotify profile unlinked.",
@@ -2611,12 +2507,6 @@
       "movedSavedTracksToLikes_one": "Moved {{count}} saved track to your likes",
       "movedSavedTracksToLikes_other": "Moved {{count}} saved tracks to your likes"
     },
-    "settingsLogs": {
-      "noLogs": "No log entries yet. Warnings, errors and player events from this tab show up here.",
-      "alert": "These are browser-tab client logs only. For production container logs and Grafana vitals, open Admin.",
-      "clear": "Clear",
-      "export": "Export"
-    },
     "studioHub": {
       "governanceLoadError": "Could not load governance",
       "recentActivity": "Recent activity",
@@ -2632,8 +2522,6 @@
       "discussionComments_other": "{{count}} discussion comments"
     },
     "adminModeration": {
-      "inbox": "Inbox",
-      "queuesAria": "Inbox queues",
       "support": "Support",
       "beta": "Beta applications",
       "radioSubmissions": "Radio submissions",
@@ -3208,19 +3096,6 @@
       "statePublished": "Published",
       "typeRemix": "Remix"
     },
-    "adminMissedShows": {
-      "filterAll": "All",
-      "filterOpen": "Open",
-      "filterReviewing": "Reviewing",
-      "filterActioned": "Actioned",
-      "filterDismissed": "Dismissed",
-      "statusAria": "Missed show status",
-      "queueTitle": "Queue · {{count}}",
-      "loading": "Loading missed shows…",
-      "markReviewing": "Mark reviewing",
-      "markActioned": "Mark actioned",
-      "dismiss": "Dismiss missed show"
-    },
     "studioReleaseDetail": {
       "backToReleases": "Back to Releases",
       "loadError": "Could not load this release",
@@ -3284,36 +3159,6 @@
     "releaseStems": {
       "heading": "Stems",
       "playAria": "Play {{role}} stem for {{title}}"
-    },
-    "adminContentReports": {
-      "filterAll": "All",
-      "filterOpen": "Open",
-      "filterReviewing": "Reviewing",
-      "filterActioned": "Actioned",
-      "filterDismissed": "Dismissed",
-      "statusActioned": "Actioned",
-      "statusDismissed": "Dismissed",
-      "resolvedBy": "by {{name}}",
-      "itemRemoved": "The reported item has been removed.",
-      "defaultNote": "Comment deleted",
-      "resolutionNoteAria": "Resolution note",
-      "resolutionNotePlaceholder": "Resolution note (optional)",
-      "confirmDelete": "Confirm delete",
-      "deleteComment": "Delete comment",
-      "typeEverything": "Everything",
-      "typeTracks": "Tracks",
-      "typeReleases": "Releases",
-      "typeChannels": "Channels",
-      "typeCollections": "Collections",
-      "typeComments": "Comments",
-      "typeMotionComments": "Motion comments",
-      "typeDiscussionReplies": "Discussion replies",
-      "statusAria": "Content report status",
-      "reported": "Reported",
-      "loading": "Loading content reports…",
-      "empty": "No reports in this view.",
-      "noDetails": "No details provided",
-      "commentDeletedStillOpen": "The comment is deleted, but the report is still open: {{error}}"
     },
     "smartLink": {
       "loading": "Loading release…",
@@ -3485,45 +3330,6 @@
       "reminders_one": "{{count}} reminder",
       "reminders_other": "{{count}} reminders",
       "scheduleParty": "Schedule party"
-    },
-    "adminThemes": {
-      "title": "Community themes",
-      "description": "Approving opens a pull request that adds the theme to the tahti-registry catalog; it goes live when that PR is merged.",
-      "show": "Show",
-      "filterPending": "Waiting for review",
-      "filterRejected": "Rejected",
-      "filterAll": "All themes",
-      "badgePending": "Waiting for review",
-      "badgeRejected": "Rejected",
-      "badgePrivate": "Private",
-      "prPending": "Opening registry PR…",
-      "prOpened": "Registry PR open",
-      "prError": "Registry PR failed",
-      "loadError": "Couldn't load themes",
-      "loading": "Loading themes…",
-      "emptyPending": "No themes waiting for review",
-      "empty": "No themes here",
-      "note": "Note: {{note}}",
-      "pullRequest": "Pull request",
-      "approve": "Approve",
-      "retryApproval": "Retry approval",
-      "reject": "Reject",
-      "rejectTitle": "Reject {{name}}",
-      "rejectDescription": "The author gets this note with the rejection.",
-      "rejectNote": "Note to the author",
-      "rejecting": "Rejecting…",
-      "rejectConfirm": "Reject theme"
-    },
-    "adminRadio": {
-      "memberRelay": "Member relay:",
-      "memberRelayLive": "{{name}} · /c/{{slug}}",
-      "memberRelayIdle": "no live member channel · rotation should continue",
-      "liveGuestOnAir": "Live guest on air",
-      "rotationOnAir": "Rotation on air",
-      "playbackState": "Playback state",
-      "noActiveTrack": "No active track",
-      "pause": "Pause",
-      "listen": "Listen"
     },
     "soundShare": {
       "empty": "No share links yet.",
@@ -3865,83 +3671,6 @@
       "removeTitle": "Remove add-on?",
       "removeDescription": "Takes it out of the mastering chain; its settings are kept if you add it again. You can undo this."
     },
-    "adminNews": {
-      "deleteTitleNamed": "Delete \"{{headline}}\"?",
-      "deleteTitle": "Delete news post?",
-      "deleteDescription": "This can't be undone.",
-      "news": "News",
-      "cancel": "Cancel",
-      "includesImage": "Includes image",
-      "includesLink": "Includes link",
-      "delete": "Delete",
-      "writeANewsPost": "Write a news post",
-      "saveAsDraft": "Save as draft",
-      "writePost": "Write post",
-      "headline": "Headline",
-      "summary": "Summary",
-      "newsImage": "News image",
-      "jpegPngWebpOrGif": "JPEG, PNG, WebP, or GIF",
-      "linkUrl": "Link URL",
-      "linkLabel": "Link label",
-      "readMore": "Read more",
-      "shortSummary": "Short summary"
-    },
-    "adminAnnouncements": {
-      "deleteTitleNamed": "Delete \"{{title}}\"?",
-      "deleteDescription": "This announcement clip will be removed from the schedule for everyone.",
-      "announcements": "Announcements",
-      "turningThisOffStopsAll": "Turning this off stops all system announcements everywhere, instantly — each clip below still keeps its own on/off and schedule.",
-      "rendering": "Rendering",
-      "renderFailed": "Render failed",
-      "trim": "Trim",
-      "delete": "Delete",
-      "systemAnnouncements": "System announcements",
-      "clips": "Clips",
-      "schedule": "Schedule",
-      "editScheduleOf": "Edit the schedule of {{title}}",
-      "scheduleTitle": "Schedule for {{title}}",
-      "everyNthSummary": "Once every {{count}} clips",
-      "everyNthRange": "Enter a whole number from {{min}} to {{max}}."
-    },
-    "adminRadioPresets": {
-      "removeTitleNamed": "Remove {{name}}?",
-      "removeTitle": "Remove station?",
-      "removeDescription": "Listeners lose this preset from the radio directory."
-    },
-    "adminStorage": {
-      "deleteFileTitleNamed": "Delete \"{{title}}\" permanently?",
-      "deleteFileTitle": "Delete file?",
-      "deleteFileDescription": "This removes the file from platform storage. The artist is notified that the board removed it.",
-      "deleteBulkTitle_one": "Delete {{count}} file permanently?",
-      "deleteBulkTitle_other": "Delete {{count}} files permanently?",
-      "deleteBulkDescription": "This removes the selected files from platform storage. It cannot be undone. Each artist is notified that the board removed their track."
-    },
-    "adminAddons": {
-      "deleteTitleNamed": "Delete \"{{name}}\" permanently?",
-      "deleteTitle": "Delete add-on?",
-      "deleteDescription": "Removes the add-on, every published version and every install, everywhere. This can't be undone; Disable is the reversible option.",
-      "removeInstallTitleNamed": "Remove \"{{name}}\" from {{surface}}?",
-      "removeInstallTitle": "Remove install?",
-      "removeInstallDescription": "Stops it rendering on this surface immediately. It stays available to reinstall.",
-      "disableTitleNamed": "Disable \"{{name}}\"?",
-      "disableTitle": "Disable add-on?",
-      "disableDescription": "Stops it rendering everywhere it's installed immediately, and notifies the author. Only a fresh bundle publish brings it back.",
-      "disableConfirm": "Disable"
-    },
-    "adminArtworkPresets": {
-      "removeTitle": "Remove this artwork?",
-      "removeDescription": "Covers already saved from it stay as they are."
-    },
-    "governanceConfirm": {
-      "removeDeclarationTitleNamed": "Remove the declaration for {{name}}?",
-      "removeDeclarationTitle": "Remove declaration?",
-      "removeDeclarationDescription": "The conflict note leaves this meeting's record.",
-      "removeAgendaTitleNamed": "Remove \"{{title}}\" from the agenda?",
-      "removeAgendaDescription": "The items after it move up a place.",
-      "publishReportTitle": "Publish annual report {{year}}?",
-      "publishReportDescription": "Members will be able to read and download it from Governance.",
-      "publishConfirm": "Publish"
-    },
     "loadErrors": {
       "couldNotLoadYourSubmissions": "Could not load your submissions",
       "couldNotLoadYourLibrary": "Could not load your library",
@@ -3959,7 +3688,6 @@
       "couldNotLoadYourStoreSettings": "Could not load your store settings",
       "couldNotLoadYourPurchaseTiers": "Could not load your purchase tiers",
       "couldnTLoadYourSoundcloudTracks": "Couldn't load your SoundCloud tracks",
-      "couldNotLoadThisAccount": "Could not load this account",
       "couldNotLoadPlaylists": "Could not load playlists",
       "couldNotLoadYourPlaylists": "Could not load your playlists",
       "couldNotLoadVenues": "Could not load venues",
@@ -4006,12 +3734,6 @@
       "couldNotLoadTransparencyData": "Could not load transparency data",
       "couldNotLoadYearToDate": "Could not load year-to-date figures",
       "couldNotLoadTheGrantsReport": "Could not load the grants report",
-      "couldnTLoadActivity": "Couldn't load activity",
-      "couldnTRefreshActivity": "Couldn't refresh activity",
-      "showingTheLastLoadedEntries": "Showing the last loaded entries.",
-      "couldNotLoadArtworkPresets": "Could not load artwork presets",
-      "couldNotLoadGrantCycles": "Could not load grant cycles",
-      "someYearsCouldNotBeLoaded": "Some years could not be loaded",
       "couldNotLoadThisArtist": "Could not load this artist",
       "couldNotLoadRecentPosts": "Could not load recent posts",
       "couldNotLoadTheCatalog": "Could not load the catalog",
@@ -4025,20 +3747,6 @@
       "couldnTLoadThisChannel": "Couldn't load this channel",
       "couldNotLoadSearchResults": "Could not load search results",
       "couldNotLoadThisVenue": "Could not load this venue",
-      "couldNotLoadTheGrantPreview": "Could not load the grant preview",
-      "couldNotLoadNewsPosts": "Could not load news posts",
-      "couldNotLoadUsers": "Could not load users",
-      "couldNotLoadBoardTerms": "Could not load board terms",
-      "couldNotLoadElections": "Could not load elections",
-      "couldNotLoadTheTopics": "Could not load the topics",
-      "couldNotLoadAuditors": "Could not load auditors",
-      "couldNotLoadLegalHolds": "Could not load legal holds",
-      "couldNotLoadTheMemberRegister": "Could not load the member register",
-      "couldNotLoadAgendaItems": "Could not load agenda items",
-      "couldNotLoadBetaApplications": "Could not load beta applications",
-      "couldNotLoadRadioSubmissions": "Could not load radio submissions",
-      "couldnTLoadArchiveTracks": "Couldn't load archive tracks",
-      "couldNotLoadSupportTickets": "Could not load support tickets",
       "couldNotLoadTheEditor": "Could not load the editor",
       "checkYourConnection": "Check your connection.",
       "couldNotLoadYourShowDetails": "Could not load your show details",
@@ -4047,8 +3755,6 @@
       "couldNotLoadShareLinks": "Could not load share links",
       "couldNotLoadYourStreamOverlay": "Could not load your stream overlay",
       "couldNotLoadWhoListened": "Could not load who listened",
-      "couldnTLoadEngagement": "Couldn't load engagement",
-      "couldnTLoadRestrictions": "Couldn't load restrictions",
       "couldNotLoadLikedTracks": "Could not load liked tracks",
       "couldNotLoadNews": "Could not load news",
       "couldNotLoadReposts": "Could not load reposts",
@@ -4076,24 +3782,6 @@
       "couldNotLoadTheNews": "Could not load the news",
       "couldNotLoadThisWeekS": "Could not load this week's bookings",
       "couldNotLoadTheResolutions": "Could not load the resolutions",
-      "couldNotLoadTheContentOverview": "Could not load the content overview",
-      "couldnTLoadTheDashboard": "Couldn't load the dashboard",
-      "couldNotLoadFinancialData": "Could not load financial data",
-      "couldNotLoadLanguages": "Could not load languages",
-      "couldNotLoadListening": "Could not load listening",
-      "couldNotLoadRecentAuditEntries": "Could not load recent audit entries",
-      "couldNotLoadTahtiRadio": "Could not load Tahti Radio",
-      "couldNotLoadRadioPlaylist": "Could not load the radio playlist",
-      "couldNotLoadStatus": "Could not load status.",
-      "couldNotLoadThisUserS": "Could not load this user's storage.",
-      "couldNotLoadTopLists": "Could not load top lists",
-      "couldNotCheckLiveIntegrationStatus": "Could not check live integration status",
-      "couldnTLoadArtists": "Couldn't load artists",
-      "couldnTLoadPayouts": "Couldn't load payouts",
-      "couldnTLoadTheMigrationQueue": "Couldn't load the migration queue",
-      "couldNotLoadCorrectionRequests": "Could not load correction requests",
-      "couldnTLoadWorkers": "Couldn't load workers",
-      "couldNotLoadStorageUsage": "Could not load storage usage.",
       "couldnTLoadYourStations": "Couldn't load your stations",
       "couldNotLoadAutoPostingSettings": "Could not load auto-posting settings",
       "couldNotLoadThisCollection": "Could not load this collection",
@@ -4132,18 +3820,8 @@
       "loadingChannels": "Loading channels…",
       "checkingChatRooms": "Checking chat rooms…",
       "loading": "Loading…",
-      "loadingReports": "Loading reports…",
-      "loadingFeatureRequests": "Loading feature requests…",
-      "loadingSupportTickets": "Loading support tickets…",
-      "loadingTicket": "Loading ticket…",
-      "loadingHistory": "Loading history…",
-      "loadingWorkers": "Loading workers…",
-      "loadingStorageUsers": "Loading storage users…",
-      "loadingFiles": "Loading files…",
       "loadingPlaylists": "Loading playlists…",
       "loadingReleases": "Loading releases…",
-      "loadingStreams": "Loading streams…",
-      "loadingUserDetails": "Loading user details…",
       "loadingStories": "Loading stories…",
       "loadingBlockedAccounts": "Loading blocked accounts…",
       "loadingAnnouncements": "Loading announcements…",
@@ -4160,8 +3838,6 @@
       "loadingListeners": "Loading listeners…",
       "loadingTrack": "Loading track…",
       "loadingVenues": "Loading venues…",
-      "loadingEngagement": "Loading engagement…",
-      "loadingRestrictions": "Loading restrictions…",
       "loadingDesigner": "Loading designer…",
       "loadingChannel": "Loading channel…",
       "loadingWidgets": "Loading widgets…",
@@ -4188,41 +3864,6 @@
       "loadingResolutions": "Loading resolutions…",
       "loadingTransparency": "Loading transparency…",
       "loadingVenue": "Loading venue…",
-      "loadingActivity": "Loading activity…",
-      "loadingAddOnCatalog": "Loading add-on catalog…",
-      "loadingArtwork": "Loading artwork…",
-      "loadingContentOverview": "Loading content overview…",
-      "loadingDashboard": "Loading dashboard…",
-      "loadingFinancialData": "Loading financial data…",
-      "loadingGrantPreview": "Loading grant preview…",
-      "loadingLanguages": "Loading languages…",
-      "loadingListening": "Loading listening…",
-      "loadingRecentAuditEntries": "Loading recent audit entries…",
-      "loadingNews": "Loading news…",
-      "loadingRadio": "Loading radio…",
-      "loadingRadioPlaylist": "Loading radio playlist…",
-      "loadingServiceStatus": "Loading service status…",
-      "loadingStorageDetails": "Loading storage details…",
-      "loadingTopLists": "Loading top lists…",
-      "loadingUsers": "Loading users…",
-      "loadingStations": "Loading stations…",
-      "loadingInstalls": "Loading installs…",
-      "loadingChatAndMailStats": "Loading chat and mail stats…",
-      "loadingPayouts": "Loading payouts…",
-      "loadingBoardTerms": "Loading board terms…",
-      "loadingElections": "Loading elections…",
-      "loadingTopics": "Loading topics…",
-      "loadingTheAssociationSDetails": "Loading the association's details…",
-      "loadingAuditors": "Loading auditors…",
-      "loadingLegalHolds": "Loading legal holds…",
-      "loadingGrantCycles": "Loading grant cycles…",
-      "loadingApplications": "Loading applications…",
-      "loadingRadioSubmissions": "Loading radio submissions…",
-      "loadingSelectsRotation": "Loading Selects rotation…",
-      "loadingLogs": "Loading logs…",
-      "loadingStationSuggestions": "Loading station suggestions…",
-      "loadingRuns": "Loading runs…",
-      "loadingStorage": "Loading storage…",
       "loadingArtist": "Loading artist…",
       "loadingProject": "Loading project…",
       "loadingEditor": "Loading editor…",
@@ -4269,14 +3910,6 @@
       "added": "Added {{name}} to Listen"
     },
     "tooltips": {
-      "listen": "Listen",
-      "details": "Details",
-      "restartStream": "Restart stream",
-      "skipCurrentItem": "Skip current item",
-      "pauseStream": "Pause stream",
-      "resumeStream": "Resume stream",
-      "forceOffline": "Force offline",
-      "refreshLiveStreams": "Refresh live streams",
       "undoCtrlZ": "Undo (Ctrl+Z)",
       "exportAsM3u8": "Export as M3U8",
       "deletePlaylist": "Delete playlist",
@@ -4312,15 +3945,6 @@
       "newPurchaseTier": "New purchase tier",
       "fanIntro": "Fan subscription tiers, perks, and pricing.",
       "purchaseIntro": "A price is what a fan pays. Add one, then put tracks on it below."
-    },
-    "adminPresets": {
-      "addArtwork": "Add artwork",
-      "addStation": "Add station"
-    },
-    "adminGovernance": {
-      "openTopic": "Open a topic",
-      "callElection": "Call an election",
-      "addBoardTerm": "Add a board term"
     },
     "keyboardHelp": {
       "pageTour": "Page tour",
@@ -4374,10 +3998,7 @@
       "importFiles": "Import files",
       "importEmbeds": "Import tracks",
       "createRelease": "Create release",
-      "addAgendaItem": "Add agenda item",
       "addStation": "Add station",
-      "registerAddon": "Register add-on",
-      "addContent": "Add content",
       "proposeIdea": "Propose an idea",
       "addFeed": "Add feed",
       "newSupportRequest": "New request",
@@ -4392,8 +4013,7 @@
       "bookShow": "Book a show",
       "browseAddons": "Browse add-ons",
       "beFirstToReply": "Be the first to reply",
-      "beFirstToComment": "Be the first to comment",
-      "submitTheme": "Submit a theme"
+      "beFirstToComment": "Be the first to comment"
     },
     "eventCreate": {
       "couldNotLoadTheVenue": "Could not load the venue directory. Type the place above, or",
@@ -4482,58 +4102,6 @@
       "visibility": "Visibility",
       "chooseWhoCanFindThis": "Choose who can find this collection."
     },
-    "adminUserEdit": {
-      "suspended": "Suspended",
-      "memberSince": "Member since",
-      "followers": "Followers",
-      "artistType": "Artist type",
-      "publishedMaterial": "Published material",
-      "engagement": "Engagement",
-      "fanSubscriptions": "Fan subscriptions",
-      "channel": "Channel",
-      "payments": "Payments",
-      "associationMember": "Association member",
-      "role": "Role",
-      "memberNumber": "Member number",
-      "messageUser": "Message user",
-      "viewProfile": "View profile",
-      "accountDetails": "Account details",
-      "accessMembershipAndGovernanceRoles": "Access, membership, and governance roles. Changing the plan, membership or board seat notifies the account.",
-      "editAccountDetails": "Edit account details",
-      "notAssigned": "Not assigned",
-      "saveAccount": "Save account",
-      "accountAccess": "Account access",
-      "suspensionReason": "Suspension reason",
-      "requiredBeforeSuspending": "Required before suspending",
-      "thisUsesTheSameDirect": "This uses the same direct-message thread the user sees in Messages.",
-      "writeAMessage": "Write a message…",
-      "sendMessage": "Send message",
-      "tabOverview": "Overview",
-      "tabAccount": "Account",
-      "tabTracks": "Tracks"
-    },
-    "adminGovernanceOverview": {
-      "recentVotingActivity": "Recent voting activity",
-      "recordFormalBoardDecisionsHere": "Record formal board decisions here. These are separate from advisory member motions and can be published after approval.",
-      "publish": "Publish",
-      "memberActivity": "Member activity",
-      "votingAndDiscussionActivityAcross": "Voting and discussion activity across motions and feature topics.",
-      "votesRecorded": "Votes recorded",
-      "discussions": "Discussions",
-      "subjectsWithComments": "Subjects with comments",
-      "comments": "Comments",
-      "recordedGovernanceComments": "Recorded governance comments",
-      "boardResolutions": "Board resolutions",
-      "resolutionTitle": "Resolution title",
-      "outcome": "Outcome",
-      "resolutionBody": "Resolution body",
-      "votesFor": "Votes for",
-      "votesAgainst": "Votes against",
-      "abstentions": "Abstentions",
-      "recordResolution": "Record resolution",
-      "loadError": "Could not load governance activity.",
-      "refreshError": "Could not refresh governance activity; showing the last loaded data."
-    },
     "themesCategory": {
       "noAnimatedBackground": "No animated background",
       "audioReactive": "Audio reactive",
@@ -4570,42 +4138,6 @@
       "methodologyLink": "How this data is recorded and published →",
       "historyLink": "Closed governance decisions →",
       "resolutionsLink": "Board resolutions →"
-    },
-    "radioPresetsAdmin": {
-      "testAll": "Test all",
-      "remove": "Remove",
-      "shownAsADefaultIn": "Shown as a default in the Listen page radio feed once enabled.",
-      "stationLogoJpegPngOr": "Station logo — JPEG, PNG, or WebP. Hover the image to replace.",
-      "useCatalogLogo": "Use catalog logo",
-      "cancel": "Cancel",
-      "addStation": "Add station",
-      "stationsToggledOnHereAppear": "Stations toggled on here appear in the radio feed on the Listen page for every visitor, signed in or not — not just listeners who add it to their own library.",
-      "name": "Name",
-      "genre": "Genre",
-      "world": "World",
-      "description": "Description",
-      "whatListenersShouldExpectFrom": "What listeners should expect from this station.",
-      "streamUrl": "Stream URL",
-      "directPlayableHttpsStreamUrl": "Direct, playable HTTPS stream URL.",
-      "programmingUrlOptional": "Programming URL (optional)",
-      "saveChanges": "Save changes"
-    },
-    "grantCycle": {
-      "grants": "Grants",
-      "boardCsv": "Board CSV",
-      "allCycles": "All cycles",
-      "artist": "Artist",
-      "downloads": "Downloads",
-      "fanSubs": "Fan subs",
-      "units": "Units",
-      "flags": "Flags",
-      "grant": "Grant",
-      "approveDistribution": "Approve distribution",
-      "pool": "Pool",
-      "engagementUnits": "Engagement units",
-      "belowThreshold": "Below threshold",
-      "perArtistAllocationPreview": "Per-artist allocation preview",
-      "approveDisbursement": "Approve disbursement"
     },
     "takeMetamorph": {
       "metamorphBetweenTakes": "Metamorph between takes",
@@ -4705,34 +4237,6 @@
       "editShow": "Edit show",
       "start": "Start"
     },
-    "adminChannelTracks": {
-      "editTrack": "Edit track",
-      "changesAreLoggedInThe": "Changes are logged in the audit log and show on the artist's channel right away. The artist is notified of which details you changed.",
-      "cancel": "Cancel",
-      "private": "Private",
-      "title": "Title",
-      "artistCredit": "Artist credit",
-      "channelName": "Channel name",
-      "genre": "Genre",
-      "tags": "Tags",
-      "tagsPlaceholder": "Comma-separated",
-      "contentType": "Content type",
-      "leaveContentType": "Keep current type",
-      "description": "Description",
-      "public": "Public",
-      "saveTrack": "Save track",
-      "channelTracks": "Channel tracks",
-      "fixATrackSTitle": "Fix a track's title, credit, genre, tags, type, description or visibility on any channel. Results are paged.",
-      "channelSlug": "Channel slug",
-      "searchTracks": "Search tracks",
-      "pageSummary": "Showing {{shown}} of {{total}}",
-      "previousPage": "Previous",
-      "nextPage": "Next",
-      "removeTrack": "Remove {{title}}",
-      "deleteTrack": "Delete track",
-      "deleteNamed": "Delete “{{title}}”?",
-      "deleteCannotUndo": "This permanently deletes the sound. It cannot be undone."
-    },
     "trackSharing": {
       "chooseWhereThisTrackCan": "Choose where this track can appear and whether it can be selected for shared programming.",
       "allowComments": "Allow comments",
@@ -4786,67 +4290,6 @@
       "replies": "Replies",
       "removeThisReply": "Remove this reply?"
     },
-    "adminVendors": {
-      "dpaRequired": "DPA required",
-      "vendors": "Vendors",
-      "aVendorIsNotConsidered": "A vendor is not considered live until its credentials, contract, callback/webhook, DPA, and operational test are confirmed.",
-      "distributionStatus": "Distribution status",
-      "criticalVendors": "Critical vendors",
-      "integrations": "Integrations",
-      "dspCatalogPartners": "DSP & catalog partners",
-      "distributionPartnersArtistsReachThrough": "Distribution partners artists reach through Studio → Distribution — no vendor account for us to configure beyond Revelator.",
-      "cooperativeGovernanceLocalCultureOrganisation": "Cooperative governance & local culture-organisation actions",
-      "openQuestionsForTheBoard": "Open questions for the board/legal counsel — not legal advice, and not something this tool has verified or completed."
-    },
-    "adminMonitoring": {
-      "grafanaEmbedsNeedYouSigned": "Grafana embeds need you signed in at grafana.tahti.live in this browser. If the panel is blank, open Grafana in a new tab and sign in, then reload this page.",
-      "grafanaEmbedDidNotLoad": "The Grafana panel did not load in this frame. Sign in at grafana.tahti.live in another tab, allow cookies for that host, then reload this page or use Open full vital services dashboard below.",
-      "grafanaExploreLoki": "Grafana Explore (Loki)",
-      "fullLogsPage": "Full logs page",
-      "grafanaLogs": "Grafana logs",
-      "appLogs": "App logs",
-      "openFullVitalServicesDashboard": "Open full vital services dashboard",
-      "grafanaDashboards": "Grafana dashboards",
-      "services": "Services",
-      "vitalServicesGrafana": "Vital services (Grafana)",
-      "tahtiVitalServicesGrafana": "Tahti vital services — Grafana",
-      "openGrafana": "Open Grafana",
-      "grafanaEmbedBlocked": "This browser blocked the Grafana panel on this page. Open Grafana in a new tab to see the dashboards at {{host}}.",
-      "grafanaUnreachable": "Grafana at {{host}} did not answer from this browser. It may be down, or your network blocks it. Open Grafana in a new tab to check."
-    },
-    "auditors": {
-      "addAnAuditor": "Add an auditor",
-      "saveAuditor": "Save auditor",
-      "cancel": "Cancel",
-      "endTerm": "End term",
-      "saveEnd": "Save end",
-      "role": "Role",
-      "deputy": "Deputy",
-      "name": "Name",
-      "firmOptional": "Firm (optional)",
-      "termStarts": "Term starts",
-      "termEndsOptional": "Term ends (optional)",
-      "termEndsOn": "Term ends on",
-      "auditors": "Auditors"
-    },
-    "filesBrowser": {
-      "clearFilters": "Clear filters",
-      "groupByUser": "Group by user",
-      "editUploader": "Edit uploader",
-      "close": "Close",
-      "preview": "Preview",
-      "viewDetails": "View details",
-      "viewUploaderSStorage": "View uploader's storage",
-      "delete": "Delete",
-      "searchFiles": "Search files",
-      "searchByTitleArtistOr": "Search by title, artist, or username…",
-      "uploader": "Uploader",
-      "genre": "Genre",
-      "type": "Type",
-      "sortFilesBy": "Sort files by",
-      "filesByUser": "Files by user",
-      "everyMatchingFileGroupedBy": "Every matching file, grouped by uploader with a running total per user."
-    },
     "itunesImport": {
       "importItunesLibrary": "Import iTunes library",
       "chooseLibraryFile": "Choose library file…",
@@ -4890,19 +4333,6 @@
       "subItem": "Sub-item",
       "dragToReorder": "Drag to reorder"
     },
-    "adminStreamManager": {
-      "streamListCollapsedExpandTo": "Stream list collapsed. Expand to inspect and control active streams.",
-      "username": "Username",
-      "duration": "Duration",
-      "listeners": "Listeners",
-      "listenerPeak": "Listener peak",
-      "mode": "Mode",
-      "started": "Started",
-      "stream": "Stream",
-      "close": "Close",
-      "monitorActiveChannelsAndControl": "Monitor active channels and control their live audio.",
-      "refreshLiveStreams": "Refresh live streams"
-    },
     "statusPage": {
       "version": "Version",
       "uptime": "Uptime",
@@ -4929,35 +4359,9 @@
       "writeAMessage": "Write a message…"
     },
     "supportTab": {
-      "clearSearch": "Clear search",
-      "needsReply": "Needs reply",
-      "selectATicket": "Select a ticket.",
-      "startProgress": "Start progress",
-      "resolve": "Resolve",
-      "reopen": "Reopen",
-      "originalRequest": "Original request",
-      "reply": "Reply",
-      "searchSubjectMessageRequester": "Search subject, message, requester…",
-      "searchSupportTickets": "Search support tickets",
-      "writeAReply": "Write a reply…",
-      "replyToTicket": "Reply to ticket",
       "statusOpen": "Open",
       "statusInProgress": "In progress",
-      "statusResolved": "Resolved",
-      "filterAll": "All",
-      "statusAria": "Support ticket status"
-    },
-    "adminDiscussions": {
-      "everyMemberGetsANotification": "Every member gets a notification when the topic opens.",
-      "cancel": "Cancel",
-      "pinned": "Pinned",
-      "title": "Title",
-      "whatShouldMembersTalkAbout": "What should members talk about?",
-      "pinToTheTop": "Pin to the top",
-      "topicText": "Topic text",
-      "discussions": "Discussions",
-      "topicsMembersCanReplyTo": "Topics members can reply to. Nothing here is a vote; use motions for decisions.",
-      "topics": "Topics"
+      "statusResolved": "Resolved"
     },
     "broadcastDetails": {
       "existingShowDetailsFillIn": "Existing show details fill in below and prepare the next episode automatically.",
@@ -4995,33 +4399,6 @@
       "genre": "Genre",
       "optionalUsedByCollectionFilters": "Optional; used by collection filters.",
       "rightsConfirmed": "Rights confirmed"
-    },
-    "ledger": {
-      "exportCsv": "Export CSV",
-      "category": "Category",
-      "amount": "Amount (€)",
-      "periodStart": "Period start",
-      "periodEnd": "Period end",
-      "description": "Description",
-      "referenceOptional": "Reference (optional)",
-      "invoiceOrBankReference": "Invoice or bank reference.",
-      "saveEntry": "Save entry",
-      "ledgerEntries": "Ledger entries",
-      "year": "Year"
-    },
-    "storageOverview": {
-      "totalUsed": "Total used",
-      "totalQuota": "Total quota",
-      "usersWithUsage": "Users with usage",
-      "storageByFileType": "Storage by file type",
-      "howTotalStoredFileUsage": "How total stored file usage is distributed across content types.",
-      "localServerDisk": "Local server disk",
-      "objectStorage": "Object storage",
-      "topUsersByStorageUsage": "Top users by storage usage",
-      "theHeaviestStorageAccountsAcross": "The heaviest storage accounts across the platform.",
-      "allUsers": "All users",
-      "quotaVsUsageForEvery": "Quota vs. usage for every account with recorded storage.",
-      "viewFiles": "View files"
     },
     "discussionsPage": {
       "closed": "Closed",
@@ -5512,59 +4889,6 @@
       "yourTahtiDomain": "Your Tahti domain",
       "appearance": "Appearance"
     },
-    "adminCommunityView": {
-      "community": "Community",
-      "subtitle": "Chat volume and outbound mail for the platform."
-    },
-    "adminDashboard": {
-      "subtitle": "Platform health and the work that needs a board eye.",
-      "tabHealth": "Health",
-      "tabActivity": "Activity",
-      "statusChecks": "Status checks",
-      "viewLogs": "View logs",
-      "viewDetails": "View details",
-      "close": "Close",
-      "systemHealth": "System health",
-      "needsAction": "Needs action",
-      "financeYtd": "Finance YTD",
-      "queueHealth": "Queue health",
-      "cronJobs": "Cron jobs",
-      "recentAuditEvents": "Recent audit events",
-      "updating": "Updating…",
-      "showingSaved": "Showing the last loaded data; refresh failed.",
-      "ok": "OK",
-      "down": "Down",
-      "healthIcecast": "Icecast / Liquidsoap",
-      "healthMinio": "MinIO storage",
-      "healthPostgresBackup": "Postgres backup",
-      "kpiActiveMembers": "Active members",
-      "kpiLiveNow": "Live now",
-      "kpiBetaQueue": "Beta queue",
-      "kpiOpenTickets": "Open tickets",
-      "ticketsNeedReply": "{{count}} need a reply",
-      "actionWaitingDetail": "This item is waiting for an admin action. Open its queue to inspect the full record before completing “{{action}}”.",
-      "queueWaiting": "{{waiting}} waiting",
-      "financeBreakdown": "Revenue {{revenue}} · Costs {{costs}}",
-      "versionLine": "Version {{version}} · ",
-      "uptimeHours": "Uptime {{hours}}h",
-      "checked": "checked",
-      "latencyMs": "{{ms}} ms",
-      "tabJobs": "Jobs",
-      "tabMonitoring": "Monitoring",
-      "manageStreams": "Manage streams",
-      "showAllCount": "Show all ({{count}})",
-      "showFewer": "Show fewer",
-      "queueFailedCount": "{{failed}} failed",
-      "queuesEmpty": "No queues reported.",
-      "cronJobsEmpty": "No cron jobs reported.",
-      "cronColJob": "Job",
-      "cronColStatus": "Status",
-      "cronColLastRun": "Last run",
-      "cronColDuration": "Duration",
-      "cronColSchedule": "Schedule",
-      "cronNeverRun": "Not run yet",
-      "cronEvery": "Every {{interval}}"
-    },
     "proEditor": {
       "metadata": "Metadata",
       "projects": "Projects",
@@ -5847,43 +5171,6 @@
       },
       "boardOpen": "Sort tracks (board)"
     },
-    "adminStorageShared": {
-      "fullFileRecordEverythingCurrently": "Full file record — everything currently tracked for this upload.",
-      "filename": "Filename",
-      "type": "Type",
-      "uploader": "Uploader",
-      "uploaded": "Uploaded",
-      "totalSize": "Total size",
-      "length": "Length",
-      "revisions": "Revisions",
-      "storageLocation": "Storage location",
-      "visibility": "Visibility",
-      "genre": "Genre",
-      "close": "Close",
-      "used": "Used",
-      "free": "Free",
-      "total": "Total",
-      "saveQuota": "Save quota",
-      "cancel": "Cancel",
-      "cancelEditingQuota": "Cancel editing quota"
-    },
-    "addonRegister": {
-      "cancel": "Cancel",
-      "saveChanges": "Save changes",
-      "registerAddOn": "Register add-on",
-      "slug": "Slug",
-      "lowercaseLettersNumbersAndHyphens": "Lowercase letters, numbers, and hyphens.",
-      "addOnType": "Add-on type",
-      "name": "Name",
-      "liveStatus": "Live status",
-      "description": "Description",
-      "whatDoesThisAddOn": "What does this add-on show or do?",
-      "author": "Author",
-      "addOnCover": "Add-on cover",
-      "jpegPngWebpOrGif": "JPEG, PNG, WebP, or GIF",
-      "parametersCategories": "Parameters / categories",
-      "commaSeparatedCategoriesUsedTo": "Comma-separated categories used to filter and describe the add-on."
-    },
     "discordBotCard": {
       "statusUnavailable": "Status unavailable",
       "retry": "Retry",
@@ -5971,16 +5258,6 @@
       "rateAndLabel": "Rate and label",
       "addToPlaylist": "Add to playlist",
       "remove": "Remove"
-    },
-    "electionActions": {
-      "cancelElection": "Cancel election",
-      "saveElection": "Save election",
-      "back": "Back",
-      "cancelTheElection": "Cancel the election",
-      "title": "Title",
-      "seats": "Seats",
-      "nominationsClose": "Nominations close",
-      "whyIsItCancelled": "Why is it cancelled?"
     },
     "listenBrainzRow": {
       "updateToken": "Update token",
@@ -6103,16 +5380,6 @@
       "useThisArtwork": "Use this artwork",
       "brushSize": "Brush size",
       "glow": "Glow"
-    },
-    "electionCandidates": {
-      "elected": "Elected",
-      "candidates": "Candidates",
-      "nobodyIsStandingYet": "Nobody is standing yet.",
-      "nominateAMember": "Nominate a member",
-      "nominate": "Nominate",
-      "cancel": "Cancel",
-      "nominee": "Nominee",
-      "statementOptional": "Statement (optional)"
     },
     "backdropPanel": {
       "headerStyle": "Header style",
@@ -6245,15 +5512,6 @@
       "letInvitedGuestsHearYour": "Let invited guests hear your stream before it goes public. Default invite rules live in Studio → Channel → Settings.",
       "copyLink": "Copy link"
     },
-    "electionResult": {
-      "recordTheResult": "Record the result",
-      "elected": "Elected",
-      "eachElectedMemberGetsA": "Each elected member gets a board term in this role and the election closes. Board access is still granted separately.",
-      "recordResult": "Record result",
-      "cancel": "Cancel",
-      "termsStart": "Terms start",
-      "termsEndOptional": "Terms end (optional)"
-    },
     "newEpisode": {
       "newEpisode": "New episode",
       "prefillsFromTheShowYou": "Prefills from the show — you only need audio.",
@@ -6278,14 +5536,6 @@
       "subject": "Subject",
       "bodyMarkdown": "Body (markdown)",
       "saveDraft": "Save draft"
-    },
-    "answerCorrection": {
-      "answer": "Answer",
-      "accept": "Accept",
-      "reject": "Reject",
-      "cancel": "Cancel",
-      "whatWasDecidedTheMember": "What was decided (the member reads this)",
-      "answeringChangesNoRecordBy": "Answering changes no record by itself. Make the correction where it belongs and say here what you did."
     },
     "randomGenres": {
       "randomTrackGenres": "Random track genres",
@@ -6316,14 +5566,6 @@
       "yourStations": "Your stations",
       "addAStationByIts": "Add a station by its stream URL. It plays straight from the station.",
       "addNew": "Add new"
-    },
-    "addonInstallPicker": {
-      "installAWidgetOntoThis": "Install a widget onto this surface",
-      "onlyApprovedAdminSurfaceAdd": "Only approved Admin-surface add-ons not already installed here are listed.",
-      "everyApprovedAdminSurfaceAdd": "Every approved Admin-surface add-on is already installed here. Approve or register another one first.",
-      "cancel": "Cancel",
-      "install": "Install",
-      "widgetToInstall": "Widget to install"
     },
     "goLiveRecording": {
       "prefs": "Prefs",
@@ -6509,14 +5751,6 @@
       "capacity": "Capacity",
       "description": "Description"
     },
-    "adminStationSections": {
-      "noStreamUrlWonT": "No stream URL — won’t be playable",
-      "loading": "Loading…",
-      "addAsPreset": "Add as preset",
-      "tahtiRadio": "Tahti Radio",
-      "theAlwaysOnStationIts": "The always-on station. Its stream comes from the rotation encoder on the stream host; an outage there is fixed on the host, not here.",
-      "stationsListenersCanAddFrom": "Stations listeners can add from the widget store. Add one as a preset to manage it here and offer it on the Listen page."
-    },
     "trackEditAnalysis": {
       "version": "Version",
       "useDetectedBpmAndKey": "Use detected BPM and key",
@@ -6530,14 +5764,6 @@
       "retry": "Retry",
       "managePurchaseTiers": "Manage purchase tiers",
       "access": "Access"
-    },
-    "legalHold": {
-      "onLegalHold": "On legal hold",
-      "releaseHold": "Release hold",
-      "hold": "Hold",
-      "cancel": "Cancel",
-      "legalHold": "Legal hold",
-      "reasonForTheHold": "Reason for the hold"
     },
     "showHeader": {
       "overview": "Overview",
@@ -6557,35 +5783,12 @@
       "failed": "Failed",
       "failedWithError": "Failed: {{error}}"
     },
-    "addBoardTerm": {
-      "saveTerm": "Save term",
-      "cancel": "Cancel",
-      "member": "Member",
-      "role": "Role",
-      "termStarts": "Term starts",
-      "termEndsOptional": "Term ends (optional)"
-    },
-    "adminTestNotificationPanel": {
-      "sendATestNotification": "Send a test notification",
-      "deliversOneNotificationToA": "Delivers one notification to a single member, e.g. to check how a message looks before an announcement.",
-      "username": "Username",
-      "title": "Title",
-      "messageOptional": "Message (optional)",
-      "linkOptional": "Link (optional)"
-    },
     "musicBrainzRegister": {
       "musicbrainzIsTheOpenMusic": "MusicBrainz is the open music database that players and stores use to identify releases.",
       "alwaysOfferThis": "Always offer this",
       "donTAskAgain": "Don’t ask again",
       "stopOffering": "Stop offering",
       "registerThisReleaseOnMusicbrainz": "Register this release on MusicBrainz"
-    },
-    "annualReportLegalHold": {
-      "releaseHold": "Release hold",
-      "holdReport": "Hold report",
-      "cancel": "Cancel",
-      "legalHold": "Legal hold",
-      "reasonForTheHold": "Reason for the hold"
     },
     "backdropExtras": {
       "thePageCurrentlyMatchesThe": "The page currently matches the header colors. Turn on a separate palette to style the background on its own.",
@@ -6594,13 +5797,6 @@
       "fullSeparateBackgroundPalette": "Full separate background palette",
       "optionalEditEveryBackgroundColor": "Optional — edit every background color independently of header accents. The Background swatch above always works."
     },
-    "stationHealth": {
-      "notChecked": "Not checked",
-      "checking": "Checking…",
-      "working": "Working",
-      "couldnTVerify": "Couldn’t verify",
-      "noStreamUrl": "No stream URL"
-    },
     "statsRange": {
       "applyPeriod": "Apply period",
       "pickDatesAndApplyTo": "Pick dates and apply to load plays for that window.",
@@ -6608,13 +5804,6 @@
       "customPeriod": "Custom period",
       "from": "From",
       "to": "To"
-    },
-    "endBoardTerm": {
-      "endTermEarly": "End term early",
-      "endTerm": "End term",
-      "cancel": "Cancel",
-      "termEndsOn": "Term ends on",
-      "whyOptional": "Why (optional)"
     },
     "designerToolbar": {
       "savePreset": "Save preset",
@@ -6628,13 +5817,6 @@
       "shortHeadlineOrTaglineMax": "Short headline or tagline (max 120 characters).",
       "newAlbumOutNowListen": "New album out now — listen live",
       "alignment": "Alignment"
-    },
-    "addonReject": {
-      "aReasonIsRequiredThe": "A reason is required — the author is notified with it.",
-      "cancel": "Cancel",
-      "reject": "Reject",
-      "rejectionReason": "Rejection reason",
-      "whyIsThisAddOn": "Why is this add-on being rejected?"
     },
     "stationDetails": {
       "visitWebsite": "Visit website",
@@ -6730,27 +5912,6 @@
       "theAvatarColourShowsOnly": "The avatar color shows only when there is no profile picture.",
       "profilePicture": "Profile picture"
     },
-    "addonPublish": {
-      "uploadTheWidgetAposS": "Upload the widget's JavaScript bundle (an ES module, up to 2 MB). Publishing sends the add-on back to review, even if it was approved.",
-      "cancel": "Cancel",
-      "version": "Version",
-      "changelogOptional": "Changelog (optional)",
-      "whatChangedInThisVersion": "What changed in this version?"
-    },
-    "adminUserDelete": {
-      "deleteAccount": "Delete account…",
-      "cancel": "Cancel",
-      "deleteAccount2": "Delete account",
-      "gdprDeletionPersonalDataIs": "GDPR deletion: personal data is anonymized, the membership and fan subscriptions are cancelled and newsletter sign-ups removed. This can’t be undone.",
-      "usernameToConfirm": "Username to confirm"
-    },
-    "annualReportFiling": {
-      "saveFiling": "Save filing",
-      "clearFiling": "Clear filing",
-      "cancel": "Cancel",
-      "filedWithTheRegisterOn": "Filed with the register on",
-      "registerReferenceOptional": "Register reference (optional)"
-    },
     "channelSetup": {
       "designYourChannel": "Design your channel",
       "chooseTheLookForYour": "Choose the look for your new channel. You can fine-tune it later from the public channel page.",
@@ -6836,18 +5997,6 @@
       "enterTheEmailOnYour": "Enter the email on your account and we'll send a link to choose a new password.",
       "logIn": "Log in",
       "email": "Email"
-    },
-    "selectsGenerateDialog": {
-      "fillFromTheTopList": "Fill from the top list",
-      "picksTenArtists": "Picks 10 public tracks that aren't in the rotation yet, one per artist, most played first and then the newest. Your own tracks are left out.",
-      "cancel": "Cancel",
-      "howToFillTheRotation": "How to fill the rotation"
-    },
-    "governanceDocumentRow": {
-      "archived": "Archived",
-      "saveTitle": "Save title",
-      "cancel": "Cancel",
-      "title": "Title"
     },
     "trackExportPanel": {
       "perTrackExport": "Per-track export",
@@ -7047,16 +6196,6 @@
       "fillsYourAvatarWhileYou": "Fills your avatar while you have no profile picture.",
       "default": "Default"
     },
-    "memberPicker": {
-      "change": "Change",
-      "searchMembersByNameOr": "Search members by name or username",
-      "matchingMembers": "Matching members"
-    },
-    "announcementTrimDialog": {
-      "theTrimIsAlwaysCut": "The trim is always cut from the original upload, so you can change it again later without losing quality.",
-      "cancel": "Cancel",
-      "loadingTheOriginalUpload": "Loading the original upload…"
-    },
     "trackEditorDialog": {
       "changesAreKeptInYour": "Changes are kept in your library and survive rescans; the audio files are not modified. Leave a field alone to keep each track’s own value.",
       "cancel": "Cancel",
@@ -7215,35 +6354,6 @@
       "groups": "Groups",
       "artistCollectivesWithAShared": "Artist collectives with a shared playlist."
     },
-    "annualReportRow": {
-      "onLegalHold": "On legal hold",
-      "download": "Download"
-    },
-    "adminStreamsView": {
-      "streams": "Streams",
-      "liveNow": "Live now",
-      "ingestSettings": "Ingest settings"
-    },
-    "adminStorageView": {
-      "storage": "Storage"
-    },
-    "adminSelectsView": {
-      "tahtiSelects": "Tahti Selects"
-    },
-    "adminGovernanceView": {
-      "governance": "Governance"
-    },
-    "adminGovernanceHub": {
-      "subtitle": "Co-op governance tools — pick an area.",
-      "toolsAria": "Governance areas",
-      "overviewDescription": "Member activity and board resolutions.",
-      "reportsDescription": "Generate, approve and publish annual reports.",
-      "grantsDescription": "Grant cycles and disbursement history.",
-      "agmDescription": "Agenda, motions and the annual general meeting.",
-      "boardDescription": "Board terms and election results.",
-      "discussionsDescription": "Pinned and open co-op topics.",
-      "recordsDescription": "Minutes, disputes and governance records."
-    },
     "recordedAtVenuePicker": {
       "recordedAtOptional": "Recorded at (optional)",
       "shownOnTheTrackPage": "Shown on the track page, linking to the venue."
@@ -7357,39 +6467,6 @@
       "rename": "Rename",
       "deleteThisPlaylist": "Delete this playlist?",
       "delete": "Delete"
-    },
-    "adminRadioView": {
-      "radio": "Radio",
-      "moveToFront": "Move to front",
-      "optOut": "Opt out",
-      "live": "Live",
-      "reEnable": "Re-enable",
-      "dragTracksIntoTheExact": "Drag tracks into the exact order listeners will hear between live shows.",
-      "optingAChannelOutOr": "Opting a channel out, or back in, notifies its owner.",
-      "multicast": "Multicast",
-      "mirrorTahtiRadioToYoutube": "Mirror Tahti Radio to YouTube, Twitch and other RTMP destinations.",
-      "destinationsThatReceiveTheTahti": "Destinations that receive the Tahti Radio stream.",
-      "optedOut": "Opted out",
-      "featureHistory": "Feature history",
-      "lastFeatured": "last featured",
-      "neverFeatured": "never featured"
-    },
-    "selectsTab": {
-      "alwaysOnCuratedRotationLoops": "Always-on curated rotation — loops endlessly. Only public archive items can be added.",
-      "fillFromTopList": "Fill from top list",
-      "addContentToTahtiSelects": "Add content to Tahti Selects",
-      "browsePublicReadyArchiveContent": "Browse public, ready archive content. Select one or more tracks, then add them to the end of the rotation. Each artist is notified that their track was picked; filling the rotation from the most-played list sends nothing.",
-      "tracks": "Tracks",
-      "cancel": "Cancel",
-      "addContentToRotation": "Add content to rotation",
-      "contentTypes": "Content types",
-      "thisContentTypeIsNot": "This content type is not available from the Selects API",
-      "searchContent": "Search content",
-      "searchTitleOrArtist": "Search by title or artist…",
-      "availableTracks": "Available tracks",
-      "removeTrackTitle": "Remove from rotation?",
-      "removeTrackDescription": "Remove “{{title}}” from the Tahti Selects playlist.",
-      "removeTrackConfirm": "Remove"
     },
     "tracklistEditor": {
       "addPin": "Add pin",
@@ -7582,16 +6659,6 @@
       "nothingHasAiredYet": "Nothing has aired yet.",
       "refreshError": "Could not refresh this show; showing the last loaded schedule."
     },
-    "adminI18nView": {
-      "languages": "Languages",
-      "notAvailableYetThisServer": "Not available yet. This server has no translation management, so languages cannot be added or imported here. The app's translations ship with each release.",
-      "base": "Base",
-      "importCsv": "Import CSV",
-      "newLanguage": "New language",
-      "cancel": "Cancel",
-      "codeEGSv": "Code (e.g. sv)",
-      "nameEGSwedish": "Name (e.g. Swedish)"
-    },
     "purchaseTiersEditor": {
       "showTheStore": "Show the Store",
       "turnThisOnAndThe": "Turn this on and the Store section appears on your channel page. Leave it off and fans never see it.",
@@ -7669,15 +6736,6 @@
       "searchVenues": "Search venues…",
       "searchVenues2": "Search venues"
     },
-    "adminStorageUserView": {
-      "files": "Files",
-      "subtitle": "Storage used by this account and every file it uploaded.",
-      "used": "Used",
-      "quota": "Quota",
-      "usedOfQuota": "Used of quota",
-      "oldestFirstWithARunning": "Oldest first, with a running total of storage used over time.",
-      "preview": "Preview"
-    },
     "playsTab": {
       "anonymizedCountriesFromChannelListening": "Anonymized countries from channel listening and downloads.",
       "downloadCsv": "Download CSV",
@@ -7731,16 +6789,6 @@
       "slowModeEvery": "Slow mode: one message every {{seconds}} s",
       "slowModeWait": "Slow mode: you can post again in {{seconds}} s"
     },
-    "betaTab": {
-      "approvingCreatesAnArtistAccount": "Approving creates an artist account and emails a password setup link.",
-      "approve": "Approve",
-      "reject": "Reject",
-      "resendSetupLink": "Resend setup link",
-      "close": "Close",
-      "cancel": "Cancel",
-      "username": "Username",
-      "artistName": "Artist name"
-    },
     "subscribeView": {
       "supportThisArtistOnTahti": "Support this artist on Tahti with a fan subscription.",
       "youHavenTBeenCharged": "You haven't been charged. Pick a tier whenever you're ready.",
@@ -7760,28 +6808,6 @@
       "liveNow": "Live now",
       "allVenues": "All venues",
       "copyCalendarFeedLink": "Copy calendar feed link"
-    },
-    "adminUserRestrictionsPanel": {
-      "lift": "Lift",
-      "addRestriction": "Add restriction",
-      "restrictions": "Restrictions",
-      "blockOneThingWithoutSuspending": "Block one thing without suspending the whole account. The reason is shown to the user.",
-      "addARestriction": "Add a restriction",
-      "restrict": "Restrict",
-      "reason": "Reason",
-      "shownToTheUser": "Shown to the user"
-    },
-    "adminUsersView": {
-      "exportCsv": "Export CSV",
-      "clearFilters": "Clear filters",
-      "selectAUserToView": "Select a user to view and edit their account.",
-      "users": "Users",
-      "searchUsers": "Search users",
-      "nameEmailOrUsername": "Name, email, or username",
-      "usernameSuspended": "@{{username}} · suspended",
-      "roleBOARD": "Board",
-      "roleARTIST": "Artist",
-      "roleLISTENER": "Listener"
     },
     "releaseTrackVersionsPanel": {
       "active": "Active",
@@ -7805,15 +6831,6 @@
       "stateLive": "Live",
       "stateEnded": "Ended",
       "stateCanceled": "Canceled"
-    },
-    "installsPanel": {
-      "adminSurfaceInstalls": "Admin surface installs",
-      "installWidget": "Install widget",
-      "surface": "Surface",
-      "freeformSurfaceIdEG": "Freeform surface id, e.g. homepage.",
-      "moveUp": "Move up",
-      "moveDown": "Move down",
-      "remove": "Remove"
     },
     "channelChatSettings": {
       "turnChatOnForYour": "Turn chat on for your channel, then moderate who can post, recent messages, bans and moderators.",
@@ -7855,24 +6872,6 @@
       "masterGain": "Master gain",
       "moveEarlier": "Move earlier",
       "moveLater": "Move later"
-    },
-    "featureRequestsTab": {
-      "quarterlyReviewReports": "Quarterly review reports",
-      "reopen": "Reopen",
-      "plan": "Plan",
-      "inProgress": "In progress",
-      "done": "Done",
-      "decline": "Decline",
-      "memberSuggestedFeaturesRankedBy": "Member-suggested features, ranked by votes. Review quarterly."
-    },
-    "channelRotationPanel": {
-      "channel247Rotation": "Channel 24/7 rotation",
-      "whatAChannelPlaysWhile": "What a channel plays while its artist is offline. Changes here act for the artist; they see the same rotation in Studio.",
-      "channelSlug": "Channel slug",
-      "rotationOn": "Rotation on",
-      "newUploadsJoin": "New uploads join",
-      "channelAnnouncements": "Channel announcements",
-      "order": "Order"
     },
     "studioBroadcastView": {
       "broadcast": "Broadcast",
@@ -7928,58 +6927,6 @@
       "favorites": "Favorites",
       "likedTracks": "Liked tracks"
     },
-    "meetingRecordPanels": {
-      "remove": "Remove",
-      "bounced": "Bounced",
-      "sent": "Sent",
-      "loading": "Loading…",
-      "memberName": "Member name",
-      "matter": "Matter",
-      "steppedOutOfTheDecision": "Stepped out of the decision"
-    },
-    "annualReportCorrection": {
-      "correctReport": "Correct report",
-      "earlierVersions": "Earlier versions",
-      "regenerateCorrectedReport": "Regenerate corrected report",
-      "cancel": "Cancel",
-      "download": "Download",
-      "whatDoesTheCorrectionChange": "What does the correction change?",
-      "theReportIsRegeneratedFrom": "The report is regenerated from today's records. The replaced version is kept with this note."
-    },
-    "electionsAdminPanel": {
-      "callElection": "Call election",
-      "cancel": "Cancel",
-      "title": "Title",
-      "role": "Role",
-      "seats": "Seats",
-      "nominationsCloseOptional": "Nominations close (optional)",
-      "elections": "Elections"
-    },
-    "fanSubArtistsPanel": {
-      "artist": "Artist",
-      "subscribers": "Subscribers",
-      "paidOut": "Paid out",
-      "ready": "Ready",
-      "fanSubscriptionsByArtist": "Fan subscriptions by artist",
-      "activeSubscribersMonthlyRevenueAnd": "Active subscribers, monthly revenue and paid-out total per artist, highest monthly revenue first."
-    },
-    "adminTopListsView": {
-      "clearSearch": "Clear search",
-      "topLists": "Top lists",
-      "searchTitleArtistOrChannel": "Search title, artist, or channel…",
-      "searchTopLists": "Search top lists",
-      "topListPeriod": "Top list period",
-      "topListGrouping": "Top list grouping",
-      "topListOrder": "Top list order"
-    },
-    "adminContentView": {
-      "catalog": "Catalog",
-      "topLists": "Top lists",
-      "latestContent": "Latest content",
-      "theNewestTracksShowsReleases": "The newest tracks, shows, releases, and other catalog items.",
-      "latestRecordedBroadcasts": "Latest recorded broadcasts",
-      "recentBroadcastsCapturedByThe": "Recent broadcasts captured by the platform recorder."
-    },
     "motionDiscussion": {
       "remove": "Remove",
       "commentRemoved": "Comment removed.",
@@ -8006,15 +6953,6 @@
       "relatedArtists": "Related artists",
       "releases": "Releases",
       "playlists": "Playlists"
-    },
-    "adminUserEngagementPanel": {
-      "addAnAdjustment": "Add an adjustment",
-      "units": "Units",
-      "reason": "Reason",
-      "shownInTheAuditLog": "Shown in the audit log",
-      "engagement": "Engagement",
-      "unitsCountTowardTheYearly": "Units count toward the yearly grant split. Board adjustments are included in the total and audited.",
-      "year": "Year"
     },
     "studioShowsView": {
       "clearSearch": "Clear search",
@@ -8088,44 +7026,6 @@
       "pickAChannelToJoin": "Pick a channel to join its chat room.",
       "channel": "Channel",
       "chatPicker": "Chat picker"
-    },
-    "bulkEditBar": {
-      "clearSelection": "Clear selection",
-      "editSelectedFiles": "Edit selected files",
-      "genre": "Genre",
-      "type": "Type",
-      "visibility": "Visibility",
-      "license": "License"
-    },
-    "radioSubmissionsTab": {
-      "auditTracksSubmittedForTahti": "Audit tracks submitted for Tahti Radio rotation.",
-      "approveToRadio": "Approve to radio",
-      "reject": "Reject",
-      "theArtistIsNotifiedWhen": "The artist is notified when you approve (a private track is made public), and when you reject with a note.",
-      "auditing": "Auditing",
-      "noteToTheArtistOptional": "Note to the artist (optional)"
-    },
-    "agendaItemRow": {
-      "saveItem": "Save item",
-      "cancel": "Cancel",
-      "remove": "Remove",
-      "title": "Title",
-      "description": "Description",
-      "whatTheMeetingDecided": "What the meeting decided"
-    },
-    "adminVenuesView": {
-      "venues": "Venues",
-      "verifyingAVenueOrTaking": "Verifying a venue, or taking the verification back, notifies the person who registered it.",
-      "clearSearch": "Clear search",
-      "searchVenues": "Search venues",
-      "nameCitySlugOrSubmitter": "Name, city, slug, or submitter"
-    },
-    "adminFinancialView": {
-      "financial": "Financial",
-      "activeSubscriptions": "Active subscriptions",
-      "pendingPayouts": "Pending payouts",
-      "failedPayouts": "Failed payouts",
-      "fanSubscriptions": "Fan subscriptions"
     },
     "chatMessagesPanel": {
       "fanRoom": "Fan room",
@@ -8206,42 +7106,6 @@
       "queue": "Queue",
       "openCollection": "Open collection"
     },
-    "contentReportsTab": {
-      "startReview": "Start review",
-      "markActioned": "Mark actioned",
-      "dismiss": "Dismiss",
-      "theCommenterIsNotifiedThat": "The commenter is notified that the board removed their comment.",
-      "anonymousReportsOfChannelsReleases": "Anonymous reports of channels, releases, tracks, collections and comments — reporting needs no account."
-    },
-    "adminLogsView": {
-      "openInGrafanaExplore": "Open in Grafana Explore",
-      "dockerMetrics": "Docker metrics",
-      "logs": "Logs",
-      "recentAuditEntries": "Recent audit entries"
-    },
-    "adminListeningPanel": {
-      "topChannels": "Top channels",
-      "listening": "Listening",
-      "howMuchPeopleListenOn": "How much people listen on Tahti, where, and which channels they spend the time with. Bots are left out.",
-      "listeningPeriod": "Listening period",
-      "listenedOn": "Listened on"
-    },
-    "adminAddonsView": {
-      "addOns": "Add-ons",
-      "registerANewAddOn": "Register a new add-on",
-      "addOnTypes": "Add-on types",
-      "intro": "Covers the sandboxed widget-bundle store behind two of the 13 Settings → Add-ons categories: Discovery (Listen page) and Channel (artist page). The other 11 are fixed code registries or private per-user connections with nothing to moderate here.",
-      "needsReviewCount": "Needs review ({{count}})",
-      "review": "Review",
-      "catalogue": "Catalogue"
-    },
-    "manageDialog": {
-      "enabledByDefault": "Enabled by default",
-      "disableAddOn": "Disable add-on",
-      "saveSettings": "Save settings",
-      "defaultSettingsJson": "Default settings (JSON)",
-      "startingSettingsEveryNewInstall": "Starting settings every new install gets. Leave empty to clear. Existing installs are not changed."
-    },
     "trackEditDialog": {
       "editTrack": "Edit track",
       "audio": "Audio",
@@ -8311,13 +7175,6 @@
       "putTracksInTheStore": "Put tracks in the Store. Each track you price shows up in the section. Take a track out and it leaves the Store.",
       "searchTracks": "Search tracks"
     },
-    "adminGate": {
-      "logIn": "Log in",
-      "backToListen": "Back to Listen",
-      "boardAdmin": "Board admin",
-      "signInWithABoard": "Sign in with a board member account to continue.",
-      "boardAccessRequired": "Board access required"
-    },
     "addToPlaylistDialog": {
       "addToPlaylist": "Add to playlist",
       "cancel": "Cancel",
@@ -8366,49 +7223,6 @@
       "discoverArtists": "Discover artists",
       "feed": "Feed",
       "yourFeed": "Your feed"
-    },
-    "annualReportActions": {
-      "recordApproval": "Record approval",
-      "cancel": "Cancel",
-      "publishToMembers": "Publish to members",
-      "approvedAt": "Approved at"
-    },
-    "memberRegisterPanel": {
-      "clearFilters": "Clear filters",
-      "loading": "Loading…",
-      "findAMember": "Find a member",
-      "nameUsernameOrMemberNumber": "Name, username or member number"
-    },
-    "adminQueues": {
-      "title": "Media queue jobs",
-      "stateFilter": "Job state",
-      "loadError": "Could not load queue jobs.",
-      "empty": "No jobs in this state.",
-      "showing": "Showing {{shown}} of {{total}}",
-      "attempts": "{{count}} attempts",
-      "retry": "Retry",
-      "remove": "Remove",
-      "removeTitle": "Remove this job?",
-      "removeDescription": "The queue job is removed. The sound or release stays.",
-      "pauseQueue": "Pause queue",
-      "resumeQueue": "Resume queue",
-      "pausedHint": "Paused — running jobs finish; no new work starts.",
-      "stuckTitle": "Stuck PENDING uploads",
-      "stuckHint": "Sounds with a stored file that have sat PENDING or PROCESSING for over an hour with no live transcode job.",
-      "stuckEmpty": "Nothing stuck right now.",
-      "stuckLoadError": "Could not load stuck uploads.",
-      "requeue": "Re-queue",
-      "requeueAll": "Re-queue all {{count}}",
-      "liveUpdates": "Live updates",
-      "updatedAt": "Updated {{time}}",
-      "runningFor": "running {{age}}",
-      "states": {
-        "waiting": "Waiting",
-        "active": "Active",
-        "delayed": "Delayed",
-        "failed": "Failed",
-        "completed": "Completed"
-      }
     },
     "stemMixer": {
       "muteSoloOrTurnDown": "Mute, solo or turn down a stem while it plays. Shift-click solo to hear only that stem.",
@@ -8506,47 +7320,6 @@
       "linkedReleases": "Linked releases",
       "backToListen": "Back to Listen"
     },
-    "workersPanel": {
-      "close": "Close",
-      "history": "History",
-      "workers": "Workers",
-      "emptyLanesTitle": "No worker covering these lanes",
-      "emptyLanesBody": "Jobs on {{lanes}} will wait or fail until a worker with that --queues lane is online."
-    },
-    "reportsTab": {
-      "generateReport": "Generate report",
-      "year": "Year",
-      "generatedReports": "Generated reports"
-    },
-    "grantsTab": {
-      "reviewADryRunAllocation": "Review a dry-run allocation by year. Approval is only enabled when the allocation balances to the cent.",
-      "disbursementHistory": "Disbursement history",
-      "previewAGrantCycle": "Preview a grant cycle"
-    },
-    "agendaItemsPanel": {
-      "loading": "Loading…",
-      "newItem": "New item",
-      "descriptionOptional": "Description (optional)"
-    },
-    "associationEditPanel": {
-      "savedMembersSeeTheseDetails": "Saved. Members see these details on Governance.",
-      "saveDetails": "Save details",
-      "theAssociation": "The association"
-    },
-    "legacyMembersPanel": {
-      "membersWithNoStripeSubscription": "Members with no Stripe subscription yet. They move over by paying their membership through checkout; until then their fee isn't collected automatically.",
-      "legacyMembershipMigration": "Legacy membership migration",
-      "copyEmails": "Copy emails"
-    },
-    "fanSubPayoutQueue": {
-      "payoutQueue": "Payout queue",
-      "fanSubscriptionPayoutsWaitingFor": "Fan subscription payouts waiting for the payout worker. Retrying a failed payout puts it back in the queue.",
-      "show": "Show"
-    },
-    "adminArtworkPresetsView": {
-      "artworkPresets": "Artwork presets",
-      "enabledArtworkBecomesTheCover": "Enabled artwork becomes the cover of tracks, playlists and channels that have none, and is offered in every cover picker."
-    },
     "playHistoryDialog": {
       "listeningHistory": "Listening history",
       "localFilesYouHaveListened": "Local files you have listened to, newest first. Kept on this device only.",
@@ -8588,40 +7361,6 @@
     "studioSoundView": {
       "stillProcessingThisCanTake": "Still processing — this can take a minute for longer files. Playback, the waveform, and quick fixes will unlock once it's ready; metadata below is safe to edit and save now.",
       "backToTracks": "Back to Tracks"
-    },
-    "agmTab": {
-      "saving": "Saving…",
-      "download": "Download",
-      "approveMinutes": "Approve minutes",
-      "allAgmDecisionsAreAdvisory": "All AGM decisions are advisory until bylaws authorise asynchronous binding votes. Formal binding resolutions are recorded as board resolutions.",
-      "memberNotificationRequirements": "Member notification requirements",
-      "dateTimeAndVenuePhysical": "Date, time, and venue (physical or remote link)",
-      "agendaUseTheBuilderAbove": "Agenda (use the builder above)",
-      "anyProposedBylawChangesIn": "Any proposed bylaw changes in full",
-      "deadlineForMemberMotions": "Deadline for member motions",
-      "instructionsForRemoteParticipation": "Instructions for remote participation",
-      "keepTheMeetingRecordConnected": "Keep the meeting record connected to the board's formal records and member register.",
-      "exportMemberRegister": "Export member register",
-      "openAuditLog": "Open audit log",
-      "publishedDocuments": "Published documents",
-      "publishImmediatelyToMembers": "Publish immediately to members",
-      "agendaBuilder": "Agenda builder",
-      "copyAgenda": "Copy agenda",
-      "addAgendaItem": "Add agenda item",
-      "loading": "Loading…",
-      "memberName": "Member name",
-      "status": "Status",
-      "meetingRecords": "Meeting records",
-      "meetingTitle": "Meeting title",
-      "meetingType": "Meeting type",
-      "state": "State",
-      "motionsProposals": "Motions & proposals",
-      "loadingMotions": "Loading motions…",
-      "minutesRecords": "Minutes & records",
-      "documentTitle": "Document title",
-      "documentType": "Document type",
-      "publicDocumentUrlOptional": "Public document URL (optional)",
-      "publicDocumentUrl": "Public document URL"
     },
     "trackHero": {
       "privateViewingViaShareLink": "Private — viewing via share link",
@@ -8669,62 +7408,6 @@
     "deliveryTab": {
       "submitsCatalogMetadataToRevelator": "Submits catalog metadata to Revelator (Spotify, Apple, etc.). Requires UPC or ISRC on every track.",
       "royaltyReports": "Royalty reports"
-    },
-    "legalHoldsPanel": {
-      "heldSince": "Held since",
-      "legalHolds": "Legal holds"
-    },
-    "correctionsQueuePanel": {
-      "correctionRequests": "Correction requests",
-      "whichRequests": "Which requests"
-    },
-    "adoptionStatsPanel": {
-      "title": "Adoption",
-      "loading": "Loading adoption stats…",
-      "unavailable": "Adoption stats are unavailable right now.",
-      "registrations7d": "New registrations, 7 days",
-      "registrationsPeriod": "Registrations, {{days}} days",
-      "uploads7d": "Tracks uploaded, 7 days",
-      "uploadsPeriod": "Tracks uploaded, {{days}} days",
-      "accountsTotal": "{{total}} accounts in total",
-      "tracksTotal": "{{total}} uploaded tracks in total",
-      "trendUp": "+{{percent}}% vs previous 7 days",
-      "trendDown": "{{percent}}% vs previous 7 days",
-      "trendFlat": "Same as previous 7 days",
-      "trendNew": "Up from none in the previous 7 days",
-      "periodUp": "+{{percent}}% vs previous {{days}} days",
-      "periodDown": "{{percent}}% vs previous {{days}} days",
-      "periodFlat": "Same as previous {{days}} days",
-      "periodNew": "Up from none in the previous {{days}} days",
-      "healthTitle": "How new people are settling in",
-      "verified": "Email verified",
-      "verifiedHint": "of {{total}} new accounts",
-      "activation": "Uploaded within 7 days",
-      "activationHint": "{{uploaded}} of {{cohort}} accounts that are a week old",
-      "timeToFirst": "Median time to first upload",
-      "timeToFirstHint": "From sign-up, accounts of the last {{days}} days",
-      "activeUploaders": "Active uploaders",
-      "activeUploadersHint": "{{fresh}} new, {{repeat}} with 2 or more uploads",
-      "failures": "Processing failures",
-      "failuresHint": "{{failed}} of {{uploads}} uploads",
-      "privateShare": "Uploaded as private",
-      "privateShareHint": "{{private}} of {{uploads}} uploads",
-      "listens": "Listens, 7 days",
-      "funnelTitle": "From sign-up to first track, last {{days}} days",
-      "funnelRegistered": "Registered",
-      "funnelVerified": "Verified email",
-      "funnelUploaded": "Uploaded a track",
-      "funnelPublished": "Has a public track",
-      "registrationsPerDay": "Registrations per day",
-      "uploadsPerDay": "Uploads per day",
-      "dailyBars": "{{label}}: {{total}} in {{days}} days"
-    },
-    "communityStatsPanel": {
-      "chatAndMail": "Chat and mail",
-      "chatMessages24H": "Chat messages, 24 h"
-    },
-    "adminActivityView": {
-      "auditTopics": "Audit topics"
     },
     "soundCloudEmbedsPanel": {
       "soundcloudTracks": "SoundCloud tracks",
@@ -8831,10 +7514,6 @@
       "thisChannelIsPlayingMuted": "This channel is playing muted.",
       "unmute": "Unmute"
     },
-    "artworkPresetUploadDialog": {
-      "addArtwork": "Add artwork",
-      "uploadASquareJpgPng": "Upload a square JPG, PNG, WebP, or GIF."
-    },
     "artistSupportNote": {
       "tipJar": "Tip jar",
       "fanTiers": "Fan tiers"
@@ -8881,32 +7560,6 @@
     "recordingRow": {
       "stillBeingSavedToYour": "Still being saved to your library. It shows up in Sounds, ready to edit and publish, when it's done."
     },
-    "agmTabMore": {
-      "present": "Present",
-      "absent": "Absent",
-      "excused": "Excused",
-      "generalMeeting": "General meeting",
-      "extraordinaryGeneral": "Extraordinary general",
-      "boardMeeting": "Board meeting",
-      "draft": "Draft",
-      "scheduled": "Scheduled",
-      "held": "Held",
-      "minutesDraft": "Minutes draft",
-      "approved": "Approved",
-      "cancelled": "Cancelled",
-      "minutes": "Minutes",
-      "meetingNotice": "Meeting notice",
-      "annualReport": "Annual report",
-      "bylaws": "Bylaws",
-      "policy": "Policy",
-      "financialStatement": "Financial statement",
-      "auditReport": "Audit report",
-      "other": "Other",
-      "dateNotScheduled": "Date not scheduled",
-      "votesCount_one": "{{count}} vote",
-      "votesCount_other": "{{count}} votes",
-      "opensCloses": "Opens {{opens}} · Closes {{closes}}"
-    },
     "waveformEditorMore": {
       "clearAllCuts": "Clear all cuts?",
       "clearCuts": "Clear cuts",
@@ -8933,46 +7586,6 @@
       "legalAdviceTranslationAdHoc": "Legal advice, translation, ad-hoc consulting.",
       "annualArtistGrantsPaidTo": "Annual artist grants paid to member channels. Calculated March 1 for the prior calendar year. Formula: (channel engagement units / total eligible units) × grant pool. A 10% operating reserve is retained before the pool is calculated.",
       "movementsToOrFromThe": "Movements to or from the operating reserve fund. The reserve is capped at 6 months of average operating costs; surplus above the cap goes back to the annual grant pool instead of being retained."
-    },
-    "overviewTabMore": {
-      "memberMotionsVoting": "Member motions & voting",
-      "venueVerificationQueue": "Venue verification queue",
-      "annualReportGenerator": "Annual report generator",
-      "boardResolutions": "Board resolutions",
-      "annualGeneralMeeting": "Annual General Meeting",
-      "grants": "Grants",
-      "auditLog": "Audit log",
-      "memberRegister": "Member register",
-      "passed": "Passed",
-      "failed": "Failed",
-      "deferred": "Deferred",
-      "governanceItem": "Governance item",
-      "voted": "Voted",
-      "votedChoice": "Voted {{choice}}",
-      "votedForTopic": "Voted for topic",
-      "removedVote": "Removed vote",
-      "commented": "Commented",
-      "memberMotionsDesc": "Open member motions and the public governance portal.",
-      "openCount_one": "1 open",
-      "openCount_other": "{{count}} open",
-      "venueQueueDesc": "Review and verify venue submissions for the events calendar.",
-      "pendingCount_one": "1 pending",
-      "pendingCount_other": "{{count}} pending",
-      "annualReportDesc": "Generate and store the yearly nonprofit activity report.",
-      "lastYear": "Last: {{year}}",
-      "boardResolutionsDesc": "Record and publish formal board decisions and vote outcomes — form below.",
-      "thisYearCount_one": "1 this year",
-      "thisYearCount_other": "{{count}} this year",
-      "agmDesc": "Agenda builder, open motions, member notice checklist, and minutes links.",
-      "grantsDesc": "Yearly grant cycles, applications, and payout tracking.",
-      "auditLogDesc": "Searchable log of privileged actions across the platform.",
-      "memberRegisterDesc": "Full member list, exportable for the AGM notice mailing."
-    },
-    "bulkEditBarMore": {
-      "leaveAsIs": "Leave as is",
-      "removeGenre": "Remove genre",
-      "public": "Public",
-      "private": "Private"
     },
     "onboardingView": {
       "profile": "Profile",
@@ -9043,49 +7656,6 @@
       "liveSet": "Live set",
       "talk": "Talk"
     },
-    "adminRadioViewMore": {
-      "feature": "Feature",
-      "playlist": "Playlist",
-      "stations": "Stations",
-      "optOuts": "Opt-outs",
-      "history": "History",
-      "openPlaylist": "Open playlist",
-      "playlistSummaryTracks": "{{count}} tracks in the curated rotation — edit them on the Playlist tab."
-    },
-    "tahtiRadioPlaylistPanel": {
-      "curatedRotationDescription": "Plays between live shows. Only public, ready tracks can be added.",
-      "dragTracksDescription": "Drag a row, or use its menu, to change the order.",
-      "nowPlayingTrack": "On air: {{title}}",
-      "addTracks": "Add tracks",
-      "addTracksTitle": "Add to Tahti Radio",
-      "addTracksDescription": "Public, ready tracks only. Added tracks go to the end.",
-      "contentTypes": "Content types",
-      "tracks": "Tracks",
-      "searchContent": "Search content",
-      "searchTitleOrArtist": "Search by title or artist…",
-      "availableTracks": "Available tracks",
-      "noTracksMatch": "No tracks match “{{query}}”.",
-      "noEligibleTracks": "No tracks to add.",
-      "adding": "Adding…",
-      "removeTrackTitle": "Remove from rotation?",
-      "removeTrackDescription": "Take “{{title}}” off the Tahti Radio playlist.",
-      "removeTrackConfirm": "Remove",
-      "selectAllShown": "Select all shown",
-      "selectedCount_one": "{{count}} selected",
-      "selectedCount_other": "{{count}} selected",
-      "addedTracks_one": "Added {{count}} track.",
-      "addedTracks_other": "Added {{count}} tracks.",
-      "addedSome": "Added {{added}} of {{total}}. {{error}}"
-    },
-    "tahtiRadioPlaylistPanelLabels": {
-      "currentRotationLength": "Playlist ({{length}})"
-    },
-    "adminAnnouncementsView": {
-      "chooseAShortMp3Wav": "Choose a short MP3, WAV, FLAC, or AIFF clip.",
-      "afterEveryClip": "After every clip",
-      "everyNthClip": "Every Nth clip",
-      "randomly": "Randomly"
-    },
     "trackEditDialogMore": {
       "basics": "Basics",
       "tracklist": "Tracklist",
@@ -9146,22 +7716,6 @@
       "gallery": "Gallery",
       "design": "Design"
     },
-    "filesBrowserTab": {
-      "everyone": "Everyone",
-      "anyGenre": "Any genre",
-      "anyType": "Any type"
-    },
-    "adminUsersViewMore": {
-      "allAccounts": "All accounts",
-      "members": "Members",
-      "nonMembers": "Non-members"
-    },
-    "adminLogsViewMore": {
-      "auditEvents": "Audit events",
-      "containerLogs": "Container logs",
-      "recentAudit": "Recent audit",
-      "clientLogs": "Client logs"
-    },
     "tracklistEditorMore": {
       "pins": "Pins",
       "import": "Import",
@@ -9214,21 +7768,6 @@
     "jamView": {
       "joiningTheJam": "Joining the Jam…",
       "syncingWithTheHost": "Syncing with the host"
-    },
-    "channelRotationPanelMore": {
-      "shuffle": "Shuffle",
-      "inThisOrder": "In this order"
-    },
-    "selectsGenerateDialogMore": {
-      "addToTheEnd": "Add to the end",
-      "replaceTheRotation": "Replace the rotation"
-    },
-    "adminStorageViewMore": {
-      "storage": "Storage",
-      "files": "Files"
-    },
-    "adminAddonsViewMore": {
-      "allAddOns": "All add-ons"
     },
     "useQueueBarActions": {
       "saveQueueAsLocalPlaylist": "Save queue as local playlist",
@@ -9460,15 +7999,6 @@
       "iNeedSupport": "I need support",
       "sendTheTeamAQuestion": "Send the team a question about your account or a problem."
     },
-    "adminTopListsViewMore": {
-      "month": "Month",
-      "halfYear": "Half year",
-      "allTime": "All time",
-      "byType": "By type",
-      "byGenre": "By genre",
-      "mostListened": "Most listened",
-      "leastListened": "Least listened"
-    },
     "channelPageLayout": {
       "releases": "Releases",
       "shows": "Shows",
@@ -9594,35 +8124,10 @@
       "topLists": "Top lists",
       "insights": "Insights"
     },
-    "storageShared": {
-      "name": "Name",
-      "type": "Type",
-      "size": "Size",
-      "length": "Length"
-    },
-    "supportTabMore": {
-      "needsReply": "Needs reply",
-      "open": "Open",
-      "inProgress": "In progress",
-      "resolved": "Resolved"
-    },
     "correctionsQueuePanelMore": {
-      "waiting": "Waiting",
       "accepted": "Accepted",
       "rejected": "Rejected",
       "withdrawn": "Withdrawn"
-    },
-    "announcementTrimDialogMore": {
-      "startS": "Start (s)",
-      "endS": "End (s)",
-      "fadeInS": "Fade in (s)",
-      "fadeOutS": "Fade out (s)"
-    },
-    "adminVendorsView": {
-      "confirmNonprofitCooperativeRegistrationStatus": "Confirm nonprofit/cooperative registration status",
-      "reviewCollectingSocietyAgreements": "Review collecting-society agreements",
-      "confirmAnnualNonprofitActivityReport": "Confirm annual nonprofit activity report obligations",
-      "decideCooperationTermsWithLocal": "Decide cooperation terms with local culture organisations"
     },
     "nowPlayingOverlayPresets": {
       "coverThumbnailWithStackedTitle": "Cover thumbnail with stacked title and artist, bottom-left.",
@@ -9677,48 +8182,11 @@
       "linksPress": "Social links, press kit",
       "artistBranding": "Artist branding"
     },
-    "addonCardLabels": {
-      "editName": "Edit {{name}}",
-      "publishAVersionOfName": "Publish a version of {{name}}",
-      "approveNameTheAuthorIs": "Approve {{name}} (the author is notified)",
-      "approveName": "Approve {{name}}",
-      "rejectName": "Reject {{name}}",
-      "manageName": "Manage {{name}}",
-      "deleteName": "Delete {{name}}"
-    },
-    "adminStreamManagerPanelLabels": {
-      "listenToArtistname": "Listen to {{artistName}}",
-      "showDetailsForArtistname": "Show details for {{artistName}}",
-      "restartArtistname": "Restart {{artistName}}",
-      "restartAudioForSlug": "Restart audio for {{slug}}?",
-      "skipArtistname": "Skip {{artistName}}",
-      "pauseArtistname": "Pause {{artistName}}",
-      "resumeArtistname": "Resume {{artistName}}",
-      "takeArtistnameOffline": "Take {{artistName}} offline",
-      "forceSlugOffline": "Force {{slug}} offline?",
-      "liveStreamsLength": "Live streams ({{length}})"
-    },
     "studioUpdatesViewLabels": {
       "previewPosttitle": "Preview {{postTitle}}",
       "editPosttitle": "Edit {{postTitle}}",
       "deletePosttitle": "Delete {{postTitle}}",
       "removeSubject": "Remove {{subject}}"
-    },
-    "filesBrowserTabLabels": {
-      "selectTitle": "Select {{title}}",
-      "previewTitle": "Preview {{title}}",
-      "viewDetailsForTitle": "View details for {{title}}",
-      "viewDisplaynameSStorage": "View {{displayName}}'s storage",
-      "deleteTitle": "Delete {{title}}"
-    },
-    "agmTabLabels": {
-      "moveUpItemlabel": "Move up: {{itemLabel}}",
-      "moveDownItemlabel": "Move down: {{itemLabel}}",
-      "attendanceAttendancecountRecorded": "Attendance ({{attendanceCount}} recorded)",
-      "editStateOfTitle": "Edit state of {{title}}",
-      "agendaItemField": "Agenda item {{position}}",
-      "editAgendaItem": "Edit item {{position}}: {{itemLabel}}",
-      "removeAgendaItem": "Remove item {{position}}: {{itemLabel}}"
     },
     "playlistsBrowserLabels": {
       "playName": "Play {{name}}",
@@ -9749,18 +8217,6 @@
       "editName": "Edit {{name}}",
       "removeName": "Remove {{name}}"
     },
-    "channelRotationPanelLabels": {
-      "moveTitleUp": "Move {{title}} up",
-      "moveTitleDown": "Move {{title}} down",
-      "saveSlugSRotation": "Save {{slug}}'s rotation"
-    },
-    "installsPanelLabels": {
-      "nothingInstalledOnSurfaceYet": "Nothing installed on \"{{surface}}\" yet.",
-      "enableNameOnSurface": "Enable {{name}} on {{surface}}",
-      "moveNameUp": "Move {{name}} up",
-      "moveNameDown": "Move {{name}} down",
-      "removeNameFromSurface": "Remove {{name}} from {{surface}}"
-    },
     "smartPlaylistsLabels": {
       "playName": "Play {{name}}",
       "shuffleName": "Shuffle {{name}}",
@@ -9786,11 +8242,6 @@
       "editTitle": "Edit {{title}}",
       "deleteTitle": "Delete {{title}}"
     },
-    "adminUserEditPanelLabels": {
-      "viewDisplaynameProfilePicture": "View {{displayName}} profile picture",
-      "messageDisplayname": "Message {{displayName}}",
-      "viewDisplaynameSProfile": "View {{displayName}}'s profile"
-    },
     "transparencyViewLabels": {
       "ytdYear": "YTD {{year}}",
       "spendingYearByCategory": "Spending {{year}} by category",
@@ -9800,12 +8251,6 @@
       "moveLabelEarlierInThe": "Move {{label}} earlier in the chain",
       "moveLabelLaterInThe": "Move {{label}} later in the chain",
       "removeLabel": "Remove {{label}}"
-    },
-    "agendaItemRowLabels": {
-      "moveUpTitle": "Move up: {{title}}",
-      "moveDownTitle": "Move down: {{title}}",
-      "editItemPositionTitle": "Edit item {{position}}: {{title}}",
-      "removeItemPositionTitle": "Remove item {{position}}: {{title}}"
     },
     "timelineReactionBarLabels": {
       "reactAtClock": "React at {{clock}}",
@@ -9844,29 +8289,6 @@
     "pressKitSectionLabels": {
       "jpegPngOrWebpUp": "JPEG, PNG, or WebP · up to {{MAX_PRESS_KIT_IMAGES}} photos",
       "removeImagelabel": "Remove {{imageLabel}}"
-    },
-    "selectsTabLabels": {
-      "currentRotationLength": "Current rotation ({{length}})",
-      "previewTitle": "Preview {{title}}"
-    },
-    "adminRadioViewLabels": {
-      "currentRotationLength": "Current rotation ({{length}})",
-      "eligibleChannelsLength": "Eligible channels ({{length}})",
-      "optedOutLength": "Opted out ({{length}})"
-    },
-    "adminMissedShowsViewLabels": {
-      "markTitleAsReviewing": "Mark {{title}} as reviewing",
-      "markTitleAsActioned": "Mark {{title}} as actioned",
-      "dismissTitle": "Dismiss {{title}}"
-    },
-    "adminGrantCycleViewLabels": {
-      "eligibleMinUnits": "Eligible ≥{{MIN_UNITS}}",
-      "noArtistActivityInYear": "No artist activity in {{year}}",
-      "disbursedGrantcountRecipients": "Disbursed · {{grantCount}} recipients"
-    },
-    "adminAnnouncementsViewLabels": {
-      "enableTitle": "Enable {{title}}",
-      "previewTitle": "Preview {{title}}"
     },
     "tracklistEditorLabels": {
       "removeTitle": "Remove {{title}}",
@@ -9931,37 +8353,6 @@
     "greenRoomViewLabels": {
       "youAreNotOnThe": "You are not on the guest list for {{artistDisplayName}}'s green room.",
       "theGreenRoomOpensWhen": "The green room opens when {{artistDisplayName}} starts their preview stream."
-    },
-    "storageOverviewTabLabels": {
-      "storageUsedByDisplayname": "Storage used by {{displayName}}",
-      "viewDisplaynameSFiles": "View {{displayName}}'s files"
-    },
-    "adminStorageSharedLabels": {
-      "editQuotaForDisplayname": "Edit quota for {{displayName}}",
-      "quotaInMbForDisplayname": "Quota in MB for {{displayName}}"
-    },
-    "internetRadioPresetsPanelLabels": {
-      "internetRadioListenPageDefaults": "Internet radio — Listen page defaults ({{length}})",
-      "editName": "Edit {{name}}"
-    },
-    "grantsTabLabels": {
-      "viewYearGrants": "View {{year}} grants"
-    },
-    "legalHoldControlLabels": {
-      "releaseHoldTitle": "Release hold: {{title}}",
-      "legalHoldTitle": "Legal hold: {{title}}"
-    },
-    "electionCandidatesLabels": {
-      "candidatesTitle": "Candidates: {{title}}",
-      "candidatesInTitle": "Candidates in {{title}}"
-    },
-    "electionActionsLabels": {
-      "editElectionTitle": "Edit election: {{title}}",
-      "cancelElectionTitle": "Cancel election: {{title}}"
-    },
-    "adminNewsViewLabels": {
-      "editHeadline": "Edit {{headline}}",
-      "deleteHeadline": "Delete {{headline}}"
     },
     "trackOrganizeDialogLabels": {
       "labelColor": "Label {{color}}",
@@ -10132,57 +8523,6 @@
     },
     "discussionTopicViewLabels": {
       "removeTheReplyByAuthor": "Remove the reply by {{author}}"
-    },
-    "rotationReleaseLibraryLabels": {
-      "addTracktitleToTheRotation": "Add {{trackTitle}} to the rotation"
-    },
-    "channelTracksPanelLabels": {
-      "editTitle": "Edit {{title}}"
-    },
-    "stationHealthCellLabels": {
-      "testNameStream": "Test {{name}} stream"
-    },
-    "meetingRecordPanelsLabels": {
-      "removeDeclarationDisplayname": "Remove declaration: {{displayName}}"
-    },
-    "governanceDocumentRowLabels": {
-      "renameLabel": "Rename: {{label}}"
-    },
-    "auditorsPanelLabels": {
-      "endTermName": "End term: {{name}}"
-    },
-    "discussionsAdminPanelLabels": {
-      "editTitle": "Edit {{title}}"
-    },
-    "endBoardTermFormLabels": {
-      "endTermEarlyDisplayname": "End term early: {{displayName}}"
-    },
-    "electionResultFormLabels": {
-      "electedDisplayname": "Elected: {{displayName}}"
-    },
-    "ledgerPanelLabels": {
-      "noLedgerEntriesForYear": "No ledger entries for {{year}}"
-    },
-    "fanSubPayoutQueueLabels": {
-      "retryPayoutToArtistdisplayname": "Retry payout to {{artistDisplayName}}"
-    },
-    "communityStatsPanelLabels": {
-      "chatMessagesDaysDays": "Chat messages, {{DAYS}} days"
-    },
-    "announcementTrimDialogLabels": {
-      "originalUploadOfTitle": "Original upload of {{title}}"
-    },
-    "adminVendorsViewLabels": {
-      "theBlockerListAboveUses": "The blocker list above uses the recorded status only. {{statusError}}"
-    },
-    "adminStorageUserViewLabels": {
-      "previewTitle": "Preview {{title}}"
-    },
-    "adminStationSectionsLabels": {
-      "builtInCatalogLength": "Built-in catalog ({{length}})"
-    },
-    "adminDashboardViewLabels": {
-      "liveNowLength": "Live now ({{length}})"
     },
     "versionRenderProgressLabels": {
       "renderingPct": "Rendering, {{pct}}%"
@@ -10360,10 +8700,6 @@
       "meetings": "Meetings",
       "documents": "Documents"
     },
-    "adminOrphanPagesViewText": {
-      "orphanPages": "Orphan pages",
-      "pagesWithNoMenuEntry": "Pages with no menu entry."
-    },
     "backdropUploadButtonText": {
       "wideJpegPngOrWebp": "Wide JPEG, PNG, or WebP. Uploads immediately once selected."
     },
@@ -10390,10 +8726,6 @@
       "public": "Public",
       "privateOnlyYouAndShare": "Private - only you and share links"
     },
-    "adminStreamManagerPanelFields": {
-      "restart": "Restart",
-      "takeOffline": "Take offline"
-    },
     "channelStoreEditorFields": {
       "notInTheStore": "Not in the store",
       "fansOnly": "Fans only"
@@ -10404,10 +8736,6 @@
     "soundsListTableText": {
       "failed": "Failed",
       "ready": "Ready"
-    },
-    "radioStationSuggestionsTabText": {
-      "listenerSuggestedInternetRadioStations": "Listener-suggested internet radio stations for the Widgets store — approve to add them to the shared catalog.",
-      "noteToTheListenerOptional": "Note to the listener (optional)"
     },
     "nativeTrackColumnsText": {
       "missing": "Missing",
@@ -10476,10 +8804,6 @@
       "saveANewAudioRevision": "Save a new audio revision",
       "wavFlacAiffMp3M4a": "WAV · FLAC · AIFF · MP3 · M4A · OGG"
     },
-    "artworkPresetUploadDialogFields": {
-      "image": "Image",
-      "jpgPngWebpOrGif": "JPG, PNG, WebP, or GIF"
-    },
     "hearthisEmbedImportText": {
       "hostTheAudioOnTahti": "Host the audio on Tahti"
     },
@@ -10510,9 +8834,6 @@
     },
     "everyNthInputText": {
       "everyNth": "Every Nth"
-    },
-    "rotationReleaseLibraryText": {
-      "fromTheirReleases": "From their releases"
     },
     "publicGovernanceHistoryViewText": {
       "governanceHistory": "Governance history"
@@ -10556,23 +8877,8 @@
     "releasePoweredByFooterToggleText": {
       "addsASmallFooterLinking": "Adds a small footer linking to Tahti at the bottom of the public smart-link page."
     },
-    "tahtiRotationPlaylistEditorText": {
-      "tahtiRadioRotationPlaylist": "Tahti Radio rotation playlist",
-      "trackCount_one": "{{count}} track",
-      "trackCount_other": "{{count}} tracks",
-      "totalDuration": "{{duration}} total",
-      "onAir": "On air",
-      "upNext": "Up next",
-      "moveToTop": "Move to top",
-      "moveUp": "Move up",
-      "moveDown": "Move down",
-      "moveToBottom": "Move to bottom"
-    },
     "stemsPanelText": {
       "stems": "Stems"
-    },
-    "cronHistoryDialogText": {
-      "close": "Close"
     },
     "emailChangeViewText": {
       "confirmingYourNewAddress": "Confirming your new address…"
@@ -10711,9 +9017,6 @@
     "trackEditorDialogFields": {
       "undo": "Undo"
     },
-    "adminActivityViewFields": {
-      "allActivity": "All activity"
-    },
     "rightRailHeaderActionsFields": {
       "pageComments": "Page comments"
     },
@@ -10722,9 +9025,6 @@
     },
     "motionCardFields": {
       "expired": "Expired"
-    },
-    "publishDialogFields": {
-      "widgetBundle": "Widget bundle"
     },
     "venueDetailViewFields": {
       "capacity": "Capacity"
@@ -10770,9 +9070,6 @@
     },
     "profileBackdropSectionFields": {
       "jpegPngOrWebpWide": "JPEG, PNG or WebP, wide (about 4:1) works best"
-    },
-    "correctionsQueuePanelFields": {
-      "waiting": "Waiting"
     },
     "publishToReleaseSectionFields": {
       "currentAudio": "Current audio"
@@ -10877,15 +9174,6 @@
     "broadcastControlsLabels": {
       "openLivePanelLabel": "Open live panel — {{label}}"
     },
-    "adminUserEngagementPanelLabels": {
-      "noAdjustmentsInYear": "No adjustments in {{year}}"
-    },
-    "adminChannelKindControlLabels": {
-      "channelTypeForSlug": "Channel type for {{slug}}"
-    },
-    "adminGateLabels": {
-      "signedInAsUsernameBut": "Signed in as @{{username}}, but this account doesn't have the Board role."
-    },
     "events": {
       "statusDraft": "Draft",
       "statusCancelled": "Cancelled",
@@ -10989,20 +9277,11 @@
       "logInToReact": "Log in to react",
       "atClock": "At {{clock}}"
     },
-    "containerLogsPanelText": {
-      "couldNotReachTheLogging": "Could not reach the logging backend. It may be down, or this environment can&apos;t reach it on the LAN."
-    },
-    "annualReportActionsFields": {
-      "noMeetingNamed": "No meeting named"
-    },
     "nowPlayingOverlayText": {
       "nowPlaying": "Now playing"
     },
     "chatNoticeText": {
       "subscribe": "Subscribe"
-    },
-    "addonCardText": {
-      "defaultOn": "Default on"
     },
     "radioProgrammingGridLabels": {
       "noLiveShowsBookedIn": "No live shows booked in the next {{PROGRAMMING_DAYS}} days."
@@ -11033,9 +9312,6 @@
     },
     "legalViewText": {
       "whatIsTahti": "What is Tahti"
-    },
-    "boardTermsPanelText": {
-      "boardTerms": "Board terms"
     },
     "pressKitPreviewText": {
       "addAtLeastOneIncluded": "Add at least one included image to complete the preview."
@@ -11068,14 +9344,6 @@
       "embedsBody": "Enable downloads for your tracks on hearthis.at, then use “Host the audio on Tahti” in a track's edit dialog, or replace every hearthis.at embed in your library at once with the Tahti CLI:",
       "copied": "Command copied",
       "files": "Have the files on your computer? Use Upload instead, or tahti import <folder> on the command line for a whole folder."
-    },
-    "adminStreamManagerPanelStates": {
-      "collapseStreams": "Collapse streams",
-      "expandStreams": "Expand streams",
-      "collapseLiveStreams": "Collapse live streams",
-      "expandLiveStreams": "Expand live streams",
-      "rotation": "Rotation",
-      "liveBroadcast": "Live broadcast"
     },
     "channelAnnouncementsPanelStates": {
       "uploadingClip": "Uploading clip…",
@@ -11160,63 +9428,6 @@
       "noEncoder": "No encoder",
       "on": "On",
       "off": "Off"
-    },
-    "adminAnnouncementsViewStates": {
-      "uploadingAnnouncement": "Uploading announcement…",
-      "announcementClip": "Announcement clip",
-      "uploading": "Uploading…",
-      "chooseAudio": "Choose audio"
-    },
-    "adminRadioViewStates": {
-      "streamLive": "Stream live",
-      "streamOffline": "Stream offline",
-      "tahtiRadioIsBroadcastingThe": "Tahti Radio is broadcasting the member rotation or a live guest channel.",
-      "theTahtiRadioStreamIs": "The Tahti Radio stream is currently unavailable.",
-      "pauseTahtiRadioStream": "Pause Tahti Radio stream",
-      "playTahtiRadioStream": "Play Tahti Radio stream"
-    },
-    "announcementTrimDialogStates": {
-      "rendering": "Rendering…",
-      "renderTrim": "Render trim"
-    },
-    "selectsGenerateDialogStates": {
-      "replaceRotation": "Replace rotation",
-      "addTracks": "Add tracks",
-      "noNewTracks": "No new tracks to add: every playable top track is already in the rotation.",
-      "replacedRotation_one": "Replaced the rotation with {{count}} track from the top list.",
-      "replacedRotation_other": "Replaced the rotation with {{count}} tracks from the top list.",
-      "addedTracks_one": "Added {{count}} track from the top list.",
-      "addedTracks_other": "Added {{count}} tracks from the top list."
-    },
-    "selectsTabStates": {
-      "stopStream": "Stop stream",
-      "bringStreamOnline": "Bring stream online",
-      "streamStarting": "Stream starting",
-      "streamOffline": "Stream offline",
-      "theRotationServiceIsBeing": "The rotation service is being brought online.",
-      "theStreamIsUnavailableRecovery": "The stream is unavailable. Recovery will be attempted automatically.",
-      "pauseTahtiSelectsStream": "Pause Tahti Selects stream",
-      "playTahtiSelectsStream": "Play Tahti Selects stream",
-      "pause": "Pause",
-      "listen": "Listen",
-      "nowPlaying": "Now playing",
-      "playbackState": "Playback state",
-      "connectingRotation": "Connecting rotation…",
-      "noActiveTrack": "No active track",
-      "deselectItem": "Deselect {{title}}",
-      "selectItem": "Select {{title}}"
-    },
-    "channelRotationPanelStates": {
-      "loading": "Loading…",
-      "openRotation": "Open rotation"
-    },
-    "channelTracksPanelStates": {
-      "loading": "Loading…",
-      "openTracks": "Open tracks"
-    },
-    "rotationReleaseLibraryStates": {
-      "adding": "Adding…",
-      "add": "Add"
     },
     "studioBroadcastViewStates": {
       "onAir": "On air",
@@ -11589,132 +9800,6 @@
       "resolved": "Resolved",
       "open": "Open"
     },
-    "adminUserEditPanelStates": {
-      "accountSuspendedTheyWereEmailed": "Account suspended. They were emailed your reason.",
-      "accountRestoredTheyWereEmailed": "Account restored. They were emailed a sign-in link.",
-      "artist": "Artist",
-      "listener": "Listener",
-      "chargesEnabled": "Charges enabled",
-      "notReady": "Not ready",
-      "yes": "Yes",
-      "no": "No",
-      "restoreAccount": "Restore account",
-      "suspendAccount": "Suspend account"
-    },
-    "adminUserDeletePanelStates": {
-      "deleting": "Deleting…",
-      "deleteAccount": "Delete account"
-    },
-    "adminUserEngagementPanelStates": {
-      "adding": "Adding…",
-      "addAdjustment": "Add adjustment"
-    },
-    "adminAddonsViewStates": {
-      "noAddOnsNeedReview": "No add-ons need review right now.",
-      "noAddOnsRegisteredFor": "No add-ons registered for this type yet."
-    },
-    "adminI18nViewStates": {
-      "adding": "Adding…",
-      "addLanguage": "Add language",
-      "importing": "Importing…",
-      "translationCsv": "Translation CSV",
-      "chooseCsv": "Choose CSV"
-    },
-    "adminNewsViewStates": {
-      "unpublish": "Unpublish",
-      "publish": "Publish",
-      "publishing": "Publishing…"
-    },
-    "adminStorageUserViewStates": {
-      "stash": "Stash",
-      "tracks": "Tracks",
-      "public": "Public",
-      "private": "Private"
-    },
-    "adminTestNotificationPanelStates": {
-      "sending": "Sending…",
-      "sendTest": "Send test"
-    },
-    "adminTopListsViewStates": {
-      "noMatchingTopListEntries": "No matching top-list entries",
-      "noListensYet": "No listens yet",
-      "tryAnotherSearchPeriodOr": "Try another search, period, or grouping.",
-      "noListensRecordedForThis": "No listens recorded for this period yet."
-    },
-    "adminVendorsViewStates": {
-      "live": "Live",
-      "blockingLaunch": "Blocking launch"
-    },
-    "adminVenuesViewStates": {
-      "unverify": "Unverify",
-      "verify": "Verify"
-    },
-    "internetRadioPresetsPanelStates": {
-      "enabledForEveryone": "Enabled for everyone",
-      "off": "Off",
-      "disable": "Disable",
-      "enableForEveryone": "Enable for everyone",
-      "editStation": "Edit station",
-      "addInternetRadioStation": "Add internet radio station"
-    },
-    "stationHealthCellStates": {
-      "testing": "Testing…",
-      "test": "Test"
-    },
-    "installsPanelStates": {
-      "enabled": "Enabled",
-      "disabled": "Disabled"
-    },
-    "publishDialogStates": {
-      "chooseAnotherFile": "Choose another file",
-      "chooseBundle": "Choose bundle",
-      "publishing": "Publishing…",
-      "publishForReview": "Publish for review"
-    },
-    "registerDialogStates": {
-      "changesTheNameDescriptionAuthor": "Changes the name, description, author, cover and categories. The slug and type stay as registered.",
-      "createsADraftAddOn": "Creates a draft add-on. It stays invisible everywhere until a bundle version is published (the upload button on its card) and approved."
-    },
-    "fanSubArtistsPanelStates": {
-      "onboarding": "Onboarding",
-      "notConnected": "Not connected"
-    },
-    "fanSubPayoutQueueStates": {
-      "failed": "Failed",
-      "pending": "Pending",
-      "retrying": "Retrying…",
-      "retry": "Retry"
-    },
-    "ledgerPanelStates": {
-      "recordedAsACost": "Recorded as a cost.",
-      "recordedAsIncome": "Recorded as income.",
-      "cancelEntry": "Cancel entry",
-      "addEntry": "Add entry"
-    },
-    "betaTabStates": {
-      "approving": "Approving…",
-      "approve": "Approve"
-    },
-    "radioSubmissionsTabStates": {
-      "loading": "Loading…",
-      "play": "Play"
-    },
-    "workersPanelStates": {
-      "online": "Online",
-      "offline": "Offline"
-    },
-    "filesBrowserTabStates": {
-      "public": "Public",
-      "private": "Private",
-      "selectNone": "Select none",
-      "selectAllShown": "Select all shown",
-      "noFilesMatchTheseFilters": "No files match these filters",
-      "noFilesYet": "No files yet"
-    },
-    "storageSharedStates": {
-      "public": "Public",
-      "private": "Private"
-    },
     "membershipInvoicesStates": {
       "pay": "Pay",
       "view": "View"
@@ -11806,72 +9891,6 @@
       "submitDraft": "Submit draft",
       "loading": "Loading…",
       "loadMoreMotions": "Load more motions"
-    },
-    "discussionsAdminPanelStates": {
-      "opening": "Opening…",
-      "openTopic": "Open topic",
-      "saving": "Saving…",
-      "save": "Save",
-      "open": "Open",
-      "closed": "Closed",
-      "topicUnpinned": "Topic unpinned.",
-      "topicPinned": "Topic pinned.",
-      "unpin": "Unpin",
-      "pin": "Pin",
-      "topicClosedToRepliesIts": "Topic closed to replies. Its followers are told.",
-      "topicReopened": "Topic reopened.",
-      "close": "Close",
-      "reopen": "Reopen"
-    },
-    "auditorsPanelStates": {
-      "auditor": "Auditor",
-      "operationsInspector": "Operations inspector",
-      "serving": "Serving",
-      "notServing": "Not serving"
-    },
-    "correctionsQueuePanelStates": {
-      "noRequestsAreWaiting": "No requests are waiting",
-      "noCorrectionRequestsYet": "No correction requests yet"
-    },
-    "governanceDocumentRowStates": {
-      "published": "Published",
-      "draft": "Draft",
-      "restore": "Restore",
-      "archive": "Archive",
-      "restoreItem": "Restore: {{label}}",
-      "archiveItem": "Archive: {{label}}"
-    },
-    "agendaItemsPanelStates": {
-      "adding": "Adding…",
-      "addToTheAgenda": "Add to the agenda"
-    },
-    "agmTabStates": {
-      "recording": "Recording…",
-      "record": "Record",
-      "creating": "Creating…",
-      "createMeeting": "Create meeting",
-      "uploadedPendingApproval": "Uploaded, pending approval",
-      "notUploaded": "Not uploaded",
-      "replaceFile": "Replace file",
-      "uploadFile": "Upload file",
-      "advisory": "Advisory",
-      "binding": "Binding",
-      "publishing": "Publishing…",
-      "addDocument": "Add document"
-    },
-    "annualReportFilingFormStates": {
-      "changeFiling": "Change filing",
-      "recordFiling": "Record filing"
-    },
-    "meetingRecordPanelsStates": {
-      "recused": "Recused",
-      "tookPart": "Took part",
-      "recording": "Recording…",
-      "recordDeclaration": "Record declaration"
-    },
-    "reportsTabStates": {
-      "generating": "Generating…",
-      "generateReport": "Generate report"
     },
     "localLibraryAnalysisStates": {
       "analyzeLibrary": "Analyze library",
@@ -11992,12 +10011,6 @@
       "selectPhoto": "Select photo",
       "uploading": "Uploading…",
       "addGalleryImages": "Add gallery images"
-    },
-    "artworkPresetUploadDialogStates": {
-      "chooseAnotherImage": "Choose another image",
-      "chooseImage": "Choose image",
-      "uploading": "Uploading…",
-      "upload": "Upload"
     },
     "backdropUploadButtonStates": {
       "uploading": "Uploading…",
@@ -12429,12 +10442,6 @@
       "GRANT_DISBURSEMENT": "Grants paid to artists",
       "RESERVE_TRANSFER": "Reserve transfers"
     },
-    "cronOutcome": {
-      "running": "Running",
-      "success": "Success",
-      "failed": "Failed",
-      "runHistory": "{{job}} run history"
-    },
     "a11yNamed": {
       "play": "Play {{name}}",
       "pause": "Pause {{name}}",
@@ -12443,7 +10450,6 @@
       "hide": "Hide {{name}}",
       "remove": "Remove {{name}}",
       "removeQuestion": "Remove {{name}}?",
-      "edit": "Edit {{name}}",
       "add": "Add {{name}}",
       "addToQueue": "Add {{name}} to queue",
       "hideConfiguration": "Hide {{name}} configuration",
@@ -12453,8 +10459,6 @@
       "thisGuest": "this guest",
       "aMember": "a member",
       "removeFromJam": "Remove {{name}} from the Jam?",
-      "removeArtworkN": "Remove artwork {{n}}",
-      "addNToRotation": "Add {{n}} to rotation",
       "addWhenProcessed": "Add {{name}} (available once processing finishes)",
       "removeCut": "Remove cut {{range}}",
       "removeMarkerAt": "Remove marker at {{at}}",
@@ -12799,13 +10803,6 @@
     "libraryRootsBlockText": {
       "addFolder": "Add folder"
     },
-    "adminUserRestrictionsFields": {
-      "duration": "For"
-    },
-    "adminUserDeletePanelText": {
-      "title": "Delete {{name}}’s account?",
-      "body": "This anonymizes the account and cancels its billing for good. Type their username, {{username}}, to confirm."
-    },
     "clipEditorDialogText": {
       "programsHint": "Programs are complete rotation items. Clips do not interrupt live shows. Enable “Play clips between programs” in 24/7 settings to hear active clips. Changes are picked up when the station refreshes its rotation."
     },
@@ -12970,19 +10967,13 @@
       "couldNotJoinChat": "Could not join chat. Try again in a moment.",
       "notConnectedMessage": "Not connected - message not sent. Try again in a moment.",
       "reactionNotSent": "Your reaction was not sent. Try again in a moment.",
-      "memberNumberWhole": "Member number must be a positive whole number.",
-      "reasonBeforeSuspend": "Add a reason before suspending this account.",
-      "notAMember": "Not a member",
       "feedLinkCopied": "Feed link copied. Paste it into your podcast app.",
       "mpdCouldNotStart": "The MPD server could not start",
       "priceAtLeastOne": "Enter a price of at least €1.",
       "copyMcpUrl": "Copy MCP server URL",
       "copyJamLink": "Copy Tahti Jam link",
       "copyMpdAddress": "Copy MPD server address",
-      "quickUploadHint": "Quick upload in a dialog. For the full journey, use Library → Upload.",
-      "mailStatsUnavailable": "Mail stats unavailable",
-      "inTheInbox": "{{count}} in the inbox",
-      "busiest": "Busiest {{date}}: {{count}}"
+      "quickUploadHint": "Quick upload in a dialog. For the full journey, use Library → Upload."
     },
     "batch52": {
       "streamOffAir": "The stream may be off air — try again in a moment.",
@@ -13019,7 +11010,6 @@
       "billingNotStripe": "Billing portal URL was not from Stripe",
       "couldNotSaveArticle": "Could not save the article. Please try again.",
       "searchYourGroups": "Search your groups",
-      "endsBroadcast": "This ends the broadcast immediately. The artist is notified that the board took it off the air.",
       "chooseDestination": "Choose a destination to configure.",
       "pasteRtmp": "Paste the RTMP address and stream key for this destination.",
       "destinationReachable": "Reachable — the destination is accepting connections.",
@@ -13175,10 +11165,6 @@
       "uploading": "Uploading…",
       "chooseImage": "Choose image"
     },
-    "selectsTabLeftovers": {
-      "inRotation": "In rotation",
-      "selected": "Selected"
-    },
     "trackEditorDialogLeftovers": {
       "couldNotLoadTags": "Could not load tags.",
       "couldNotSaveEdit": "Could not save the edit."
@@ -13278,16 +11264,6 @@
       "invoicesFailed": "Could not load invoices",
       "resendFailed": "Could not resend verification email",
       "subscriptionNotFound": "Subscription not found"
-    },
-    "associationEditPanelLeftovers": {
-      "name": "Name",
-      "businessId": "Business ID",
-      "registerNumber": "Register number",
-      "domicile": "Domicile",
-      "contactEmail": "Contact email",
-      "postalAddress": "Postal address",
-      "website": "Website",
-      "businessIdFormat": "Business ID must look like 1234567-8."
     },
     "fanSubOrderBreakdownLeftovers": {
       "fanPays": "Fan pays",
@@ -13461,7 +11437,6 @@
       "logoRemoved": "Logo removed.",
       "replyPosted": "Reply posted. You follow this topic now.",
       "replyRemoved": "Reply removed.",
-      "artworkAdded": "Artwork added.",
       "published": "Published.",
       "backToDraft": "Back to draft.",
       "audioUploadFailed": "Audio upload failed",
@@ -13484,8 +11459,6 @@
       "versionPlaceholder": "Remaster 2026"
     },
     "batch57": {
-      "hiddenOrUnavailable": "Hidden or unavailable",
-      "noChannel": "No channel",
       "viewPhoto": "View photo",
       "gallerySlideshow": "Gallery slideshow",
       "unavailableSource": "Unavailable source",
@@ -13511,13 +11484,7 @@
       "notListed": "Not listed",
       "motionNotFound": "Motion not found.",
       "couldNotLoadGreenRoom": "Could not load green room access.",
-      "nothingPlayingYet": "Nothing playing yet",
-      "noFinancialData": "No financial data",
-      "anonymous": "Anonymous",
-      "storageDetailsUnavailable": "Storage details unavailable",
-      "noGenre": "No genre",
-      "updateFailed": "Update failed",
-      "fanSubArtistsUnavailable": "Fan subscription artists unavailable"
+      "nothingPlayingYet": "Nothing playing yet"
     },
     "batch58": {
       "passwordChanged": "Password changed. Other devices were signed out.",
@@ -13539,22 +11506,7 @@
       "cannotFileBeforeApproved": "A report cannot be filed before it was approved",
       "reportOnLegalHold": "This report is on legal hold",
       "onlyFailedPayouts": "Only FAILED payouts can be retried",
-      "giveItemTitle": "Give the item a title",
-      "businessIdFormat": "Business ID must look like 1234567-8",
-      "termEndAfterStart": "The term must end after it starts",
-      "auditorNotFound": "Auditor not found",
-      "boardTermNotFound": "Board term not found",
-      "termShortenedNotExtended": "A term can be shortened, not extended",
-      "tellMemberDecision": "Tell the member what was decided",
-      "correctionNotFound": "Correction request not found",
-      "requestAlreadyAnswered": "This request was already answered",
-      "giveDocumentTitle": "Give the document a title",
-      "documentLegalHold": "The document is under a legal hold and cannot be changed",
-      "oneChair": "There is one chair",
       "electionNotFound": "Election not found",
-      "electionNoChanges": "This election no longer takes changes",
-      "chooseWhoElected": "Choose who was elected",
-      "giveHoldReason": "Give the reason for the hold",
       "giveNameAndMatter": "Give the name and the matter.",
       "meetingNotFound": "Meeting not found",
       "couldNotSaveMinutes": "Could not save the uploaded minutes",
@@ -13702,23 +11654,6 @@
       "episodeAfterBroadcast": "After the broadcast ends, open Studio → Recordings to edit and attach the saved capture, then return here to approve."
     },
     "adminCoopText": {
-      "importCsvFor": "Import CSV — {{language}}",
-      "sumCheckOk": "Sum check: allocations = pool to the cent using largest remainder.",
-      "sumCheckOff": "Sum check: allocations ≠ pool to the cent using largest remainder.",
-      "agmNoticeLaw": "Finnish association law (yhdistyslaki 24 §) requires written notice to all members at least seven days before the AGM. The notice must state the date, venue, and agenda.",
-      "auditAttribution": "Every governance vote and comment is attributed to the account that performed it and retains the subject context in the audit log.",
-      "openAuditLog": "Open full audit log →",
-      "nominationsClosed": "Nominations closed",
-      "nominationsOpen": "Nominations open",
-      "startsLater": "Starts later",
-      "ended": "Ended",
-      "deputyRole": "Deputy {{role}}",
-      "pendingAndFailed": "Pending and failed",
-      "failed": "Failed",
-      "pending": "Pending",
-      "scopeListener": "Listener (Discovery)",
-      "scopeArtist": "Artist (Channel)",
-      "scopeAdmin": "Admin surface",
       "radioStationSuggestions": "Radio station suggestions",
       "featureRequestsGated": "Feature requests are open to active Tahti ry members. Signed in as @{{username}}.",
       "couldNotRefreshList": "Could not refresh this list: {{message}}"
@@ -14159,55 +12094,6 @@
       "save": "Save",
       "connectName": "Connect {{name}}"
     },
-    "adminVendorsViewBatch30": {
-      "fiberIspName": "Fiber ISP",
-      "fiberIspService": "Business fiber (symmetric gigabit, static IP)",
-      "fiberIspBlocker": "Confirm production circuit, static IP, support contact, and failover test.",
-      "upcloudService": "VPS / object storage disaster recovery",
-      "upcloudBlocker": "Confirm production account, R2/backup ownership, restore test, and DPA.",
-      "stripeService": "Payments — platform and Connect payouts",
-      "stripeBlocker": "Confirm live keys, webhook signing secret, Connect payouts, and DPA.",
-      "domainRegistrarName": "Domain registrar",
-      "domainRegistrarService": "tahti.live DNS",
-      "domainRegistrarBlocker": "Confirm domain ownership, renewal access, DNS records, and incident contact.",
-      "mixcloudService": "OAuth / archive uploads",
-      "mixcloudBlocker": "Confirm production OAuth callback, scopes, and DPA.",
-      "revelatorService": "DSP distribution — ISRC registration, royalty pull-back",
-      "revelatorBlocker": "Sign the production distribution contract and issue a live API key from the Revelator partner dashboard, then set it in the distribution service config — Studio → Distribution reads it via fetchRevelatorBilling/payAndSubmitToRevelator and stays \"not submitted\" for every release until it is set.",
-      "emailProviderName": "Email provider",
-      "emailProviderService": "SMTP, newsletter dispatch, bounce webhook",
-      "emailProviderBlocker": "Production SMTP credentials, sender domain, bounce webhook, and DPA are missing.",
-      "hcaptchaService": "Bot protection on signup and login",
-      "hcaptchaBlocker": "Confirm production site/secret keys and verify fail-closed behavior.",
-      "bandcampService": "Import own releases into the archive",
-      "bandcampBlocker": "Import write endpoint and provider approval are still missing in the sibling API.",
-      "soundcloudService": "Import own downloadable tracks into the archive",
-      "soundcloudBlocker": "Confirm production OAuth app, download scopes, callback, and DPA.",
-      "googleDriveService": "Cloud-storage import into the archive",
-      "googleDriveBlocker": "Confirm production OAuth app, storage scopes, callback, and DPA.",
-      "autoPostService": "Auto-post broadcast and release announcements",
-      "autoPostBlocker": "Provider app review, publishing credentials, and server-side posting contract are missing.",
-      "acoustidService": "Track fingerprint / metadata lookup",
-      "acoustidBlocker": "Confirm production API key, rate limits, attribution, and privacy terms.",
-      "revelatorAction": "Association-owned account (see Integrations below) — this is the one distribution vendor we configure centrally, not per-artist.",
-      "discogsAction": "No account needed from us — an artist submits their own release via Discogs’ \"Submit a new release\" form after export. Studio → Distribution → Guides has the exact steps and a prefilled-metadata copy button.",
-      "musicbrainzAction": "Same as Discogs — self-service, no vendor account. The release editor in Studio → Distribution walks an artist through it and copies a prefill.",
-      "spotifyAction": "No vendor account — once Revelator delivery marks a release \"delivered\", the artist claims their own profile at artists.spotify.com. Nothing for us to configure beyond keeping Revelator delivery working.",
-      "appleMusicAction": "Same pattern as Spotify — artist self-claims at artists.apple.com after DSP delivery.",
-      "youtubeAction": "Same pattern — artist requests their Official Artist Channel from YouTube directly; no vendor setup on our side.",
-      "needsLegalReview": "Needs legal review",
-      "needsBoardDecision": "Needs board decision",
-      "registrationDetail": "Verify current registration (e.g. yhdistysrekisteri/osuuskuntarekisteri with the Finnish Patent and Registration Office, PRH) is active, bylaws are up to date, and officers on file match the current board.",
-      "collectingSocietyDetail": "Confirm membership/reporting status with Teosto and Gramex (see Studio → Distribution → Guides for the pointers already in-app) covers the association’s current activity, not just individual artists.",
-      "annualReportDetail": "Check with the board’s accountant/auditor (tilintarkastaja or toiminnantarkastaja) what the annual report generator (Governance → Annual report generator) needs to satisfy statutory filing requirements.",
-      "cooperationTermsDetail": "For co-produced events or shared venues with other local culture organisations, agree who holds insurance/liability, and record the agreement — this tool cannot draft or verify that agreement.",
-      "verifyBeforeLive": "Verify before live",
-      "launchCheck": "Launch check:",
-      "launchBlockers_one": "{{count}} launch blocker",
-      "launchBlockers_other": "{{count}} launch blockers",
-      "checksPending_one": "{{count}} check pending",
-      "checksPending_other": "{{count}} checks pending"
-    },
     "advancedTabBatch31": {
       "licenseNone": "No license (default)",
       "licenseAllRightsReserved": "All rights reserved",
@@ -14236,11 +12122,6 @@
       "couldNotReadAudio": "Could not read that audio.",
       "sourceUnavailable": "Source audio is unavailable.",
       "durationPrefix": "{{seconds}}s — "
-    },
-    "announcementTrimDialogBatch31": {
-      "title": "Trim {{title}}",
-      "setClipEnd": "Set where the clip ends.",
-      "originalLength": "The original is {{seconds}} s long."
     },
     "lastFmIntegrationRowBatch31": {
       "noServerKey": "This server has no Last.fm API key. Use your own below.",
@@ -14302,17 +12183,6 @@
       "couldNotLoadDetails": "Could not load the distribution details.",
       "queuedForDistribution": "Queued for distribution. We notify you once it is sent, or if it fails.",
       "pLine": "P-line"
-    },
-    "selectsTabBatch31": {
-      "starting": "Starting…",
-      "streamLive": "Stream live",
-      "broadcasting": "Tahti Selects is broadcasting the curated rotation.",
-      "typeReleases": "Releases",
-      "typeCollections": "Collections",
-      "typePlaylists": "Playlists",
-      "noMatch": "No public archive tracks match “{{query}}”.",
-      "noEligible": "No eligible archive tracks found.",
-      "adding": "Adding…"
     },
     "distributionContentBatch31": {
       "musicbrainzStepExport": "Export JSON (or copy UPC, ISRC, credits, P/C-lines).",
@@ -14408,12 +12278,6 @@
       "instagramImageHint": "Instagram posts need an image: the release cover, a channel image or your profile picture.",
       "connectName": "Connect {{name}}"
     },
-    "publishDialogBatch31": {
-      "title": "Publish a version of {{name}}",
-      "versionFormat": "Use the form 1.0.0",
-      "bundleHint": "A single .js or .mjs file.",
-      "tooBig": "This file is {{size}}; bundles can be at most 2 MB."
-    },
     "browserLocalFilesBatch31": {
       "addAudioFiles": "Add audio files",
       "addAudioFilesHint": "File names are remembered on this device. Audio blobs clear on reload — choose the same files again to play. Uploading to your Tahti archive is Studio → Upload.",
@@ -14438,27 +12302,6 @@
       "finishing": "Finishing…",
       "recordingSeconds": "{{seconds}} s · recording WAV",
       "limitsHint": "Lossless WAV · up to 10 minutes / 50 MB. Your microphone stops when you finish or leave this page."
-    },
-    "adminUserRestrictionsPanelBatch31": {
-      "typeLogin": "Sign-in",
-      "typeUpload": "Uploads",
-      "typeLiveShowBooking": "Live show booking",
-      "helpLogin": "Blocks signing in and signs the account out on every device. No notification is sent.",
-      "helpUpload": "Blocks uploads and imports (SoundCloud, Google Drive, hearthis.at, Mixcloud, Spotify) and editor tracks. The user is notified with the reason, and again when you lift it.",
-      "helpLiveShowBooking": "Blocks scheduling live shows and booking venue shows. The user is notified with the reason, and again when you lift it.",
-      "untilLiftedOption": "Until lifted",
-      "days_one": "{{count}} day",
-      "days_other": "{{count}} days",
-      "oneYear": "1 year",
-      "since": "Since {{date}}",
-      "liftedOn": "lifted {{date}}",
-      "until": "until {{date}}",
-      "expired": "expired {{date}}",
-      "untilLifted": "until lifted",
-      "byUser": "by @{{username}}",
-      "liftType": "Lift {{type}} restriction",
-      "pastRestrictions_one": "Past restrictions ({{count}})",
-      "pastRestrictions_other": "Past restrictions ({{count}})"
     },
     "playHistoryDialogBatch31": {
       "couldNotLoadHistory": "Could not load history.",
@@ -14537,44 +12380,6 @@
       "queuing": "Queuing…",
       "postTo": "Post to {{platform}}",
       "fetchFailed": "fetch failed"
-    },
-    "storageSharedBatch32": {
-      "localDisk": "Local disk",
-      "objectStorageR2": "Object storage (R2)",
-      "notTrackedYet": "Not tracked yet",
-      "titleUsed": "{{title}} used"
-    },
-    "storageOverviewTabBatch32": {
-      "unlimitedQuota": "unlimited quota",
-      "totalUsage": "Total usage",
-      "breakdownLabel": "File type storage breakdown totaling {{total}}",
-      "usedOfQuota": "{{used}} of {{quota}}"
-    },
-    "filesBrowserTabBatch32": {
-      "updatedFiles_one": "Updated {{count}} file.",
-      "updatedFiles_other": "Updated {{count}} files.",
-      "deletedFiles_one": "Deleted {{count}} file.",
-      "deletedFiles_other": "Deleted {{count}} files.",
-      "keptFiles_one": "{{count}} could not be deleted, for example because of a linked Mixcloud upload.",
-      "keptFiles_other": "{{count}} could not be deleted, for example because of a linked Mixcloud upload.",
-      "totalSize": "Total size:",
-      "acrossFiles_one": "across {{count}} file",
-      "acrossFiles_other": "across {{count}} files",
-      "newestOf": "(the newest {{shown}} of {{total}} matching; narrow the filters to see the rest)",
-      "fileCount_one": "{{count}} file",
-      "fileCount_other": "{{count}} files",
-      "couldNotDelete": "Could not delete \"{{title}}\": {{error}}"
-    },
-    "adminStreamManagerPanelBatch32": {
-      "unableToLoadStreams": "Unable to load live streams: {{reason}}",
-      "rotationTag": "· rotation",
-      "slugTotalDuration": "/c/{{slug}} · total duration {{duration}}",
-      "listeners_one": "{{formatted}} listener",
-      "listeners_other": "{{formatted}} listeners",
-      "peak": "{{formatted}} peak",
-      "rotationEmpty": "24/7 rotation empty",
-      "restartDescription": "The channel stays live; listeners may briefly reconnect.",
-      "detailsDescription": "Live channel details for /c/{{slug}}."
     },
     "playsTabBatch32": {
       "peakDay_one": "Peak day: {{formatted}} listener",
@@ -14718,27 +12523,6 @@
       "notFoundExamples": "Not found, for example:",
       "restore": "Restore"
     },
-    "adminUserEditPanelBatch32": {
-      "roleBoard": "Board",
-      "roleArtist": "Artist",
-      "roleListener": "Listener",
-      "userDetailsSaved": "User details saved.",
-      "trackCount_one": "{{count}} track",
-      "trackCount_other": "{{count}} tracks",
-      "releaseCount_one": "{{count}} release",
-      "releaseCount_other": "{{count}} releases",
-      "collectionCount_one": "{{count}} collection",
-      "collectionCount_other": "{{count}} collections",
-      "loading": "Loading…",
-      "unitsYtd": "units YTD",
-      "active": "active",
-      "liveHours": "{{hours}} live hours",
-      "listenerAccount": "Listener account",
-      "suspendedSince": "Suspended",
-      "restoreNote": ". Restoring it emails them a sign-in link.",
-      "suspensionNote": "Suspension blocks sign-in immediately and is audited. They are emailed your reason, and see it when they try to sign in.",
-      "profilePicture": "{{name}} profile picture"
-    },
     "moderateChannelViewBatch33": {
       "documentTitle": "{{name}}: chat moderation · Tahti",
       "notAModerator": "@{{username}} is not a moderator of this channel's chat. Its owner adds moderators under Studio → Fans.",
@@ -14792,125 +12576,8 @@
       "categoryLibrary": "Library",
       "configure": "Configure"
     },
-    "workersPanelBatch33": {
-      "jobHistory": "{{name}} job history",
-      "statusCompleted": "completed",
-      "statusFailed": "failed",
-      "statusActive": "active",
-      "offlineCount": "{{offline}} of {{total}} offline (no heartbeat recently).",
-      "description": "Background job workers and what they ran last.",
-      "seen": "seen {{when}}",
-      "lastJob": "Last job: {{name}}"
-    },
-    "selectsGenerateDialogBatch33": {
-      "removesAll_one": "This removes the {{count}} track in the current rotation.",
-      "removesAll_other": "This removes all {{count}} tracks in the current rotation.",
-      "filling": "Filling…"
-    },
-    "betaTabBatch33": {
-      "statusApproved": "Approved",
-      "statusRejected": "Rejected",
-      "statusPending": "Pending",
-      "filterAll": "All",
-      "statusFilterLabel": "Beta application status",
-      "passwordSet": "password set",
-      "awaitingPassword": "awaiting password",
-      "setupLinkResent": "Setup link resent: {{url}}",
-      "approveTitle": "Approve {{name}}",
-      "approvedSetupLink": "Approved. Password setup link:"
-    },
-    "meetingRecordPanelsBatch33": {
-      "conflicts": "Conflicts of interest",
-      "conflictsCount": "Conflicts of interest ({{count}})",
-      "notices": "Notice deliveries",
-      "noticesSent": "Notice deliveries ({{sent}} sent)",
-      "noticesSentBounced": "Notice deliveries ({{sent}} sent, {{bounced}} bounced)",
-      "unnamedMember": "Unnamed member",
-      "sentOn": "sent"
-    },
-    "annualReportRowBatch33": {
-      "stagePublished": "Published",
-      "stageApproved": "Approved, not published",
-      "stageDraft": "Draft",
-      "generated": "Generated {{when}}",
-      "approved": "approved {{when}}",
-      "published": "published {{when}}",
-      "filed": "filed {{when}}",
-      "filedWithReference": "filed {{when}} ({{reference}})",
-      "corrected": "corrected {{when}}",
-      "title": "Annual report {{year}}"
-    },
-    "annualReportActionsBatch33": {
-      "approveReport": "Approve report {{year}}"
-    },
-    "correctionsQueuePanelBatch33": {
-      "subjectMemberRegister": "Member register details",
-      "subjectGovernanceRecord": "A governance record",
-      "filterAll": "All",
-      "memberNumber": "member #{{number}}",
-      "sent": "sent {{when}}",
-      "answer": "Answer: {{note}}"
-    },
-    "fanSubPayoutQueueBatch33": {
-      "from": "From {{name}}",
-      "showingNewest": "Showing the newest {{shown}} of {{total}}."
-    },
-    "registerDialogBatch33": {
-      "title": "Register a new add-on"
-    },
     "manageDialogBatch33": {
-      "title": "Manage {{name}}",
-      "invalidJson": "Not valid JSON.",
-      "rendersByDefaultListener": "Renders for every listener surface with no explicit install.",
-      "rendersByDefaultArtist": "Renders for every artist surface with no explicit install.",
-      "rendersByDefaultAdmin": "Renders for every admin surface with no explicit install."
-    },
-    "adminGrantCycleViewBatch33": {
-      "title": "{{year}} grant cycle",
-      "subtitle": "Each artist's share of this year's grant pool, ready for the board to approve.",
-      "approveNote_one": "This creates a grant ledger entry for {{count}} eligible artist and notifies them of their grant, by email too where they asked for money notices.",
-      "approveNote_other": "This creates grant ledger entries for {{count}} eligible artists and notifies each of them of their grant, by email too where they asked for money notices."
-    },
-    "adminAnnouncementsViewBatch33": {
-      "systemAnnouncement": "System announcement",
-      "renderingTrimmed": "Rendering the trimmed clip…"
-    },
-    "adminActivityViewBatch33": {
-      "eventCount_one": "{{count}} event.",
-      "eventCount_other": "{{count}} events.",
-      "eventCountInTopic_one": "{{count}} event in {{topic}}.",
-      "eventCountInTopic_other": "{{count}} events in {{topic}}.",
-      "listensNote": "Listen counts are anonymous by design (no per-user attribution exists for plays) so individual listens aren't shown here — see Stats for aggregate play counts.",
-      "exportTopicCsv": "Export this topic as CSV",
-      "exportAllCsv": "Export full audit log as CSV",
-      "activityPages": "Activity pages",
-      "aGovernanceItem": "a governance item",
-      "aTrack": "a track",
-      "aRelease": "a release",
-      "anArtist": "an artist",
-      "aTier": "a tier",
-      "aChannel": "a channel",
-      "unknown": "unknown",
-      "loggedIn": "{{actor}} logged in",
-      "registered": "{{actor}} created an account",
-      "uploaded": "{{actor}} uploaded {{title}}",
-      "published": "{{actor}} published {{title}}",
-      "liked": "{{actor}} liked {{title}}",
-      "followed": "{{actor}} followed {{artist}}",
-      "votedChoice": "{{actor}} voted {{choice}} on {{subject}}",
-      "votedOn": "{{actor}} voted on {{subject}}",
-      "votedFor": "{{actor}} voted for {{subject}}",
-      "unvoted": "{{actor}} removed their vote from {{subject}}",
-      "commented": "{{actor}} commented on {{subject}}",
-      "removedOwnReply": "{{actor}} removed their reply in a discussion",
-      "removedReply": "{{actor}} removed a reply in a discussion",
-      "subscribed": "{{actor}} subscribed — {{tier}}",
-      "subscribedAmount": "{{actor}} subscribed — {{tier}} (€{{amount}}/mo)",
-      "ledgerEntry": "{{actor}} logged a ledger entry",
-      "ledgerEntryTitled": "{{actor}} logged a ledger entry — {{title}}",
-      "downloadAlert": "Download velocity alert on {{channel}}",
-      "patternAlert": "Pattern {{code}} on {{channel}}",
-      "tierChange": "{{actor}} changed account tier from {{from}} to {{to}}"
+      "invalidJson": "Not valid JSON."
     },
     "venueDetailViewBatch33": {
       "loadError": "Could not load this venue.",
@@ -15179,11 +12846,6 @@
     "channelVizPackPickerBatch34": {
       "noPack": "No pack",
       "noPackDescription": "Use the visualizer preset above."
-    },
-    "adminUserDeletePanelBatch34": {
-      "cannotDeleteSelf": "You can’t delete your own account here.",
-      "removeBoardRoleFirst": "Remove the board role before deleting a board member.",
-      "accountDeleted": "Account deleted. {{subscriptions}} fan subscriptions cancelled, {{signups}} newsletter sign-ups removed."
     },
     "writeTagsDialogBatch34": {
       "failedNote": "{{n}} failed ({{reason}})",
@@ -15670,25 +13332,6 @@
       "tab": "Link page",
       "copyLink": "Copy link"
     },
-    "adminUserTracks": {
-      "title": "Tracks",
-      "description_one": "{{count}} upload. Make one public or private, play it, or delete it.",
-      "description_other": "{{count}} uploads. Make each public or private, play it, or delete it.",
-      "loading": "Loading tracks…",
-      "couldNotLoad": "Could not load this account's tracks",
-      "empty": "No uploads yet",
-      "public": "Public",
-      "private": "Private",
-      "publicToggle": "Public: {{title}}",
-      "play": "Play",
-      "playTitle": "Play {{title}}",
-      "delete": "Delete",
-      "deleteTitle": "Delete {{title}}",
-      "openInStorage": "Open in Storage",
-      "couldNotPlay": "Could not play {{title}}",
-      "couldNotUpdate": "Could not update {{title}}: {{error}}",
-      "couldNotDelete": "Could not delete {{title}}: {{error}}"
-    },
     "uiStringsBatch41": {
       "pendingApproval": "Pending approval",
       "moreOptions": "More options",
@@ -15699,8 +13342,6 @@
       "visualizerInUse": "In use",
       "logoBlockDescription": "A logo in the channel page layout, separate from your profile logo.",
       "pushAgain": "Push again",
-      "legalHoldDocument": "Document",
-      "legalHoldResolution": "Resolution",
       "keyframeInterval": "Keyframe interval",
       "presetProfileTune": "Preset / profile / tune",
       "mentionTracklist": "Tracklist credit",
@@ -15711,9 +13352,6 @@
       "mentionDiscussion": "Discussion reply",
       "mention": "Mention",
       "requestFailed": "Request failed",
-      "statusApproved": "Approved",
-      "statusRejected": "Rejected",
-      "statusPending": "Pending",
       "filterAll": "All",
       "filterAny": "Any",
       "nextBroadcast": "Next",
@@ -15744,16 +13382,7 @@
       "accountReviewSignIn": "Review sign-in",
       "accountSeeDevices": "See your devices",
       "accountChangeLanguage": "Change language",
-      "accountDownloadOrDeleteData": "Download or delete your data",
-      "accountCount_one": "{{count}} account",
-      "accountCount_other": "{{count}} accounts",
-      "failedFanSubPayouts": "Failed fan-sub payouts",
-      "noneFailed": "None",
-      "failedCount_one": "{{count}} failed",
-      "failedCount_other": "{{count}} failed",
-      "degraded": "Degraded",
-      "unknown": "Unknown",
-      "skipped": "Skipped"
+      "accountDownloadOrDeleteData": "Download or delete your data"
     },
     "imageCropStringsBatch42": {
       "title": "Crop image",

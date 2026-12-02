@@ -19,7 +19,7 @@ function formatEur(cents: number): string {
 }
 
 export function GrantsTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const snapshot = useSnapshotFetch<{
     history: AdminGrantYearSummary[];
     reason: string | null;
@@ -37,22 +37,22 @@ export function GrantsTab() {
 
   return (
     <>
-      <StudioPanel title={t('grantsTab.disbursementHistory')}>
+      <StudioPanel title={t('admin:grantsTab.disbursementHistory')}>
         {loading ? (
-          <PageLoading label={t('loading.loadingGrantCycles')} />
+          <PageLoading label={t('admin:loading.loadingGrantCycles')} />
         ) : loadError && history.length === 0 ? (
           <PageError
-            title={t('loadErrors.couldNotLoadGrantCycles')}
+            title={t('admin:loadErrors.couldNotLoadGrantCycles')}
             description={loadError}
             onRetry={reload}
           />
         ) : history.length === 0 ? (
-          <PageEmpty title={t('empties.noGrantCyclesHaveBeenRun')} />
+          <PageEmpty title={t('admin:empties.noGrantCyclesHaveBeenRun')} />
         ) : (
           <>
             {loadError ? (
               <PageErrorBanner
-                title={t('loadErrors.someYearsCouldNotBeLoaded')}
+                title={t('admin:loadErrors.someYearsCouldNotBeLoaded')}
                 description={loadError}
                 onRetry={reload}
               />
@@ -71,7 +71,7 @@ export function GrantsTab() {
                     {formatEur(row.totalCents)}
                   </div>
                   <Tooltip
-                    content={t('grantsTabLabels.viewYearGrants', {
+                    content={t('admin:grantsTabLabels.viewYearGrants', {
                       year: row.year,
                     })}
                     side="top"
@@ -82,7 +82,7 @@ export function GrantsTab() {
 
                       size="icon-sm"
                       variant="text"
-                      aria-label={t('grantsTabLabels.viewYearGrants', {
+                      aria-label={t('admin:grantsTabLabels.viewYearGrants', {
                         year: row.year,
                       })}
                     >
@@ -95,9 +95,9 @@ export function GrantsTab() {
           </>
         )}
       </StudioPanel>
-      <StudioPanel title={t('grantsTab.previewAGrantCycle')}>
+      <StudioPanel title={t('admin:grantsTab.previewAGrantCycle')}>
         <p className="text-foreground-secondary text-sm">
-          {t('grantsTab.reviewADryRunAllocation')}
+          {t('admin:grantsTab.reviewADryRunAllocation')}
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {[

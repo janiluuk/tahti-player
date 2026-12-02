@@ -71,7 +71,7 @@ export function AdminStreamManagerPanel({
 }: {
   showHeading?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [streams, setStreams] = useState<AdminLiveStreamRow[]>([]);
   const [streamStats, setStreamStats] = useState<
     Record<string, ChannelManageStats>
@@ -106,7 +106,7 @@ export function AdminStreamManagerPanel({
       );
       setMessage(
         result.meta.reason && result.data.length === 0
-          ? i18n.t('web:adminStreamManagerPanelBatch32.unableToLoadStreams', {
+          ? i18n.t('admin:adminStreamManagerPanelBatch32.unableToLoadStreams', {
               reason: result.meta.reason,
             })
           : null,
@@ -146,9 +146,9 @@ export function AdminStreamManagerPanel({
   };
 
   const streamList = loading ? (
-    <PageLoading label={t('loading.loadingStreams')} />
+    <PageLoading label={t('admin:loading.loadingStreams')} />
   ) : streams.length === 0 ? (
-    <PageEmpty title={t('empties.noLiveChannels')} />
+    <PageEmpty title={t('admin:empties.noLiveChannels')} />
   ) : (
     <ul className="divide-border divide-y">
       {streams.map((stream) => (
@@ -179,29 +179,34 @@ export function AdminStreamManagerPanel({
                       {stream.isRotation && (
                         <span className="text-foreground-secondary font-normal">
                           {' '}
-                          {t('adminStreamManagerPanelBatch32.rotationTag')}
+                          {t(
+                            'admin:adminStreamManagerPanelBatch32.rotationTag',
+                          )}
                         </span>
                       )}
                     </div>
                     <div className="text-foreground-secondary truncate text-xs">
-                      {t('adminStreamManagerPanelBatch32.slugTotalDuration', {
-                        slug: stream.slug,
-                        duration: formatDuration(
-                          stats?.liveDurationSec ?? stream.elapsedSec,
-                        ),
-                      })}
+                      {t(
+                        'admin:adminStreamManagerPanelBatch32.slugTotalDuration',
+                        {
+                          slug: stream.slug,
+                          duration: formatDuration(
+                            stats?.liveDurationSec ?? stream.elapsedSec,
+                          ),
+                        },
+                      )}
                     </div>
                     {stats ? (
                       <div className="text-foreground-secondary mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs">
                         <span>
-                          {t('adminStreamManagerPanelBatch32.listeners', {
+                          {t('admin:adminStreamManagerPanelBatch32.listeners', {
                             count: stats.listeners,
                             formatted:
                               stats.listeners.toLocaleString(dateLocaleTag()),
                           })}
                         </span>
                         <span>
-                          {t('adminStreamManagerPanelBatch32.peak', {
+                          {t('admin:adminStreamManagerPanelBatch32.peak', {
                             formatted:
                               stats.listenerPeak.toLocaleString(
                                 dateLocaleTag(),
@@ -210,7 +215,9 @@ export function AdminStreamManagerPanel({
                         </span>
                         {stats.rotationTrackCount === 0 ? (
                           <span className="text-accent-yellow-strong">
-                            {t('adminStreamManagerPanelBatch32.rotationEmpty')}
+                            {t(
+                              'admin:adminStreamManagerPanelBatch32.rotationEmpty',
+                            )}
                           </span>
                         ) : null}
                       </div>
@@ -218,7 +225,7 @@ export function AdminStreamManagerPanel({
                   </div>
                   <div className="ml-auto flex shrink-0 items-center gap-1">
                     {stream.hlsUrl ? (
-                      <Tooltip content={t('tooltips.listen')} side="top">
+                      <Tooltip content={t('admin:tooltips.listen')} side="top">
                         <ButtonAnchor
                           href={stream.hlsUrl}
                           target="_blank"
@@ -226,7 +233,7 @@ export function AdminStreamManagerPanel({
                           size="icon-sm"
                           variant="text"
                           aria-label={t(
-                            'adminStreamManagerPanelLabels.listenToArtistname',
+                            'admin:adminStreamManagerPanelLabels.listenToArtistname',
                             { artistName: stream.artistName },
                           )}
                         >
@@ -234,12 +241,12 @@ export function AdminStreamManagerPanel({
                         </ButtonAnchor>
                       </Tooltip>
                     ) : null}
-                    <Tooltip content={t('tooltips.details')} side="top">
+                    <Tooltip content={t('admin:tooltips.details')} side="top">
                       <Button
                         size="icon-sm"
                         variant="text"
                         aria-label={t(
-                          'adminStreamManagerPanelLabels.showDetailsForArtistname',
+                          'admin:adminStreamManagerPanelLabels.showDetailsForArtistname',
                           { artistName: stream.artistName },
                         )}
                         onClick={() => setDetailsStream(stream)}
@@ -247,26 +254,29 @@ export function AdminStreamManagerPanel({
                         <EyeIcon size={14} aria-hidden />
                       </Button>
                     </Tooltip>
-                    <Tooltip content={t('tooltips.restartStream')} side="top">
+                    <Tooltip
+                      content={t('admin:tooltips.restartStream')}
+                      side="top"
+                    >
                       <Button
                         size="icon-sm"
                         variant="secondary"
                         aria-label={t(
-                          'adminStreamManagerPanelLabels.restartArtistname',
+                          'admin:adminStreamManagerPanelLabels.restartArtistname',
                           { artistName: stream.artistName },
                         )}
                         disabled={busySlug === stream.slug}
                         onClick={() =>
                           run(stream.slug, restartStream, {
                             title: t(
-                              'adminStreamManagerPanelLabels.restartAudioForSlug',
+                              'admin:adminStreamManagerPanelLabels.restartAudioForSlug',
                               { slug: stream.slug },
                             ),
                             description: t(
-                              'adminStreamManagerPanelBatch32.restartDescription',
+                              'admin:adminStreamManagerPanelBatch32.restartDescription',
                             ),
                             confirmLabel: t(
-                              'adminStreamManagerPanelFields.restart',
+                              'admin:adminStreamManagerPanelFields.restart',
                             ),
                           })
                         }
@@ -274,12 +284,15 @@ export function AdminStreamManagerPanel({
                         <RotateCwIcon size={14} aria-hidden />
                       </Button>
                     </Tooltip>
-                    <Tooltip content={t('tooltips.skipCurrentItem')} side="top">
+                    <Tooltip
+                      content={t('admin:tooltips.skipCurrentItem')}
+                      side="top"
+                    >
                       <Button
                         size="icon-sm"
                         variant="secondary"
                         aria-label={t(
-                          'adminStreamManagerPanelLabels.skipArtistname',
+                          'admin:adminStreamManagerPanelLabels.skipArtistname',
                           { artistName: stream.artistName },
                         )}
                         disabled={busySlug === stream.slug}
@@ -288,12 +301,15 @@ export function AdminStreamManagerPanel({
                         <SkipForwardIcon size={14} aria-hidden />
                       </Button>
                     </Tooltip>
-                    <Tooltip content={t('tooltips.pauseStream')} side="top">
+                    <Tooltip
+                      content={t('admin:tooltips.pauseStream')}
+                      side="top"
+                    >
                       <Button
                         size="icon-sm"
                         variant="secondary"
                         aria-label={t(
-                          'adminStreamManagerPanelLabels.pauseArtistname',
+                          'admin:adminStreamManagerPanelLabels.pauseArtistname',
                           { artistName: stream.artistName },
                         )}
                         disabled={busySlug === stream.slug}
@@ -302,12 +318,15 @@ export function AdminStreamManagerPanel({
                         <PauseIcon size={14} aria-hidden />
                       </Button>
                     </Tooltip>
-                    <Tooltip content={t('tooltips.resumeStream')} side="top">
+                    <Tooltip
+                      content={t('admin:tooltips.resumeStream')}
+                      side="top"
+                    >
                       <Button
                         size="icon-sm"
                         variant="secondary"
                         aria-label={t(
-                          'adminStreamManagerPanelLabels.resumeArtistname',
+                          'admin:adminStreamManagerPanelLabels.resumeArtistname',
                           { artistName: stream.artistName },
                         )}
                         disabled={busySlug === stream.slug}
@@ -316,24 +335,27 @@ export function AdminStreamManagerPanel({
                         <PlayIcon size={14} aria-hidden />
                       </Button>
                     </Tooltip>
-                    <Tooltip content={t('tooltips.forceOffline')} side="top">
+                    <Tooltip
+                      content={t('admin:tooltips.forceOffline')}
+                      side="top"
+                    >
                       <Button
                         size="icon-sm"
                         variant="text"
                         aria-label={t(
-                          'adminStreamManagerPanelLabels.takeArtistnameOffline',
+                          'admin:adminStreamManagerPanelLabels.takeArtistnameOffline',
                           { artistName: stream.artistName },
                         )}
                         disabled={busySlug === stream.slug}
                         onClick={() =>
                           run(stream.slug, forceStreamOffline, {
                             title: t(
-                              'adminStreamManagerPanelLabels.forceSlugOffline',
+                              'admin:adminStreamManagerPanelLabels.forceSlugOffline',
                               { slug: stream.slug },
                             ),
-                            description: i18n.t('web:batch52.endsBroadcast'),
+                            description: i18n.t('admin:batch52.endsBroadcast'),
                             confirmLabel: t(
-                              'adminStreamManagerPanelFields.takeOffline',
+                              'admin:adminStreamManagerPanelFields.takeOffline',
                             ),
                             destructive: true,
                           })
@@ -356,17 +378,19 @@ export function AdminStreamManagerPanel({
     <>
       {showHeading ? (
         <StudioPanel
-          title={t('adminStreamManagerPanelLabels.liveStreamsLength', {
+          title={t('admin:adminStreamManagerPanelLabels.liveStreamsLength', {
             length: streams.length,
           })}
-          description={t('adminStreamManager.monitorActiveChannelsAndControl')}
+          description={t(
+            'admin:adminStreamManager.monitorActiveChannelsAndControl',
+          )}
           action={
             <div className="flex items-center gap-1">
               <Tooltip
                 content={
                   streamsOpen
-                    ? t('adminStreamManagerPanelStates.collapseStreams')
-                    : t('adminStreamManagerPanelStates.expandStreams')
+                    ? t('admin:adminStreamManagerPanelStates.collapseStreams')
+                    : t('admin:adminStreamManagerPanelStates.expandStreams')
                 }
                 side="top"
               >
@@ -376,8 +400,12 @@ export function AdminStreamManagerPanel({
                   variant="text"
                   aria-label={
                     streamsOpen
-                      ? t('adminStreamManagerPanelStates.collapseLiveStreams')
-                      : t('adminStreamManagerPanelStates.expandLiveStreams')
+                      ? t(
+                          'admin:adminStreamManagerPanelStates.collapseLiveStreams',
+                        )
+                      : t(
+                          'admin:adminStreamManagerPanelStates.expandLiveStreams',
+                        )
                   }
                   aria-expanded={streamsOpen}
                   onClick={() => setStreamsOpen((open) => !open)}
@@ -389,12 +417,15 @@ export function AdminStreamManagerPanel({
                   )}
                 </Button>
               </Tooltip>
-              <Tooltip content={t('tooltips.refreshLiveStreams')} side="top">
+              <Tooltip
+                content={t('admin:tooltips.refreshLiveStreams')}
+                side="top"
+              >
                 <Button
                   type="button"
                   size="icon-sm"
                   variant="text"
-                  aria-label={t('adminStreamManager.refreshLiveStreams')}
+                  aria-label={t('admin:adminStreamManager.refreshLiveStreams')}
                   disabled={refreshing}
                   onClick={reload}
                 >
@@ -417,7 +448,7 @@ export function AdminStreamManagerPanel({
             streamList
           ) : (
             <p className="text-foreground-secondary text-sm">
-              {t('adminStreamManager.streamListCollapsedExpandTo')}
+              {t('admin:adminStreamManager.streamListCollapsedExpandTo')}
             </p>
           )}
         </StudioPanel>
@@ -432,7 +463,7 @@ export function AdminStreamManagerPanel({
             streamList
           ) : (
             <p className="text-foreground-secondary text-sm">
-              {t('adminStreamManager.streamListCollapsedExpandTo')}
+              {t('admin:adminStreamManager.streamListCollapsedExpandTo')}
             </p>
           )}
         </>
@@ -446,23 +477,23 @@ export function AdminStreamManagerPanel({
           <>
             <Dialog.Title>{detailsStream.artistName}</Dialog.Title>
             <Dialog.Description>
-              {t('adminStreamManagerPanelBatch32.detailsDescription', {
+              {t('admin:adminStreamManagerPanelBatch32.detailsDescription', {
                 slug: detailsStream.slug,
               })}
             </Dialog.Description>
             <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
               <dt className="text-foreground-secondary">
-                {t('adminStreamManager.username')}
+                {t('admin:adminStreamManager.username')}
               </dt>
               <dd>{detailsStream.username}</dd>
               <dt className="text-foreground-secondary">
-                {t('adminStreamManager.duration')}
+                {t('admin:adminStreamManager.duration')}
               </dt>
               <dd>{formatDuration(detailsStream.elapsedSec)}</dd>
               {streamStats[detailsStream.slug] ? (
                 <>
                   <dt className="text-foreground-secondary">
-                    {t('adminStreamManager.listeners')}
+                    {t('admin:adminStreamManager.listeners')}
                   </dt>
                   <dd>
                     {streamStats[detailsStream.slug]!.listeners.toLocaleString(
@@ -470,7 +501,7 @@ export function AdminStreamManagerPanel({
                     )}
                   </dd>
                   <dt className="text-foreground-secondary">
-                    {t('adminStreamManager.listenerPeak')}
+                    {t('admin:adminStreamManager.listenerPeak')}
                   </dt>
                   <dd>
                     {streamStats[
@@ -480,17 +511,17 @@ export function AdminStreamManagerPanel({
                 </>
               ) : null}
               <dt className="text-foreground-secondary">
-                {t('adminStreamManager.mode')}
+                {t('admin:adminStreamManager.mode')}
               </dt>
               <dd>
                 {detailsStream.isRotation
-                  ? t('adminStreamManagerPanelStates.rotation')
-                  : t('adminStreamManagerPanelStates.liveBroadcast')}
+                  ? t('admin:adminStreamManagerPanelStates.rotation')
+                  : t('admin:adminStreamManagerPanelStates.liveBroadcast')}
               </dd>
               {detailsStream.goneLiveAt ? (
                 <>
                   <dt className="text-foreground-secondary">
-                    {t('adminStreamManager.started')}
+                    {t('admin:adminStreamManager.started')}
                   </dt>
                   <dd>
                     {new Date(detailsStream.goneLiveAt).toLocaleString(
@@ -502,14 +533,14 @@ export function AdminStreamManagerPanel({
               {detailsStream.hlsUrl ? (
                 <>
                   <dt className="text-foreground-secondary">
-                    {t('adminStreamManager.stream')}
+                    {t('admin:adminStreamManager.stream')}
                   </dt>
                   <dd className="min-w-0 break-all">{detailsStream.hlsUrl}</dd>
                 </>
               ) : null}
             </dl>
             <Dialog.Actions>
-              <Dialog.Close>{t('adminStreamManager.close')}</Dialog.Close>
+              <Dialog.Close>{t('admin:adminStreamManager.close')}</Dialog.Close>
               <ButtonAnchor
                 href={`/c/${detailsStream.slug}`}
                 target="_blank"

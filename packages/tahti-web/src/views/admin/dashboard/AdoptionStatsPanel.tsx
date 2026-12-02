@@ -38,7 +38,7 @@ function formatCount(value: number): string {
 }
 
 function trendText(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'admin']>,
   trend: Trend,
   scope: { kind: 'week' } | { kind: 'period'; days: number },
 ): string {
@@ -46,19 +46,19 @@ function trendText(
   const days = scope.kind === 'period' ? scope.days : 7;
   const prefix = scope.kind === 'week' ? 'trend' : 'period';
   if (trend.direction === 'flat' || trend.direction === 'none') {
-    return t(`adoptionStatsPanel.${prefix}Flat`, { days });
+    return t(`admin:adoptionStatsPanel.${prefix}Flat`, { days });
   }
   if (trend.percent === null) {
-    return t(`adoptionStatsPanel.${prefix}New`, { days });
+    return t(`admin:adoptionStatsPanel.${prefix}New`, { days });
   }
   return t(
-    `adoptionStatsPanel.${prefix}${trend.direction === 'up' ? 'Up' : 'Down'}`,
+    `admin:adoptionStatsPanel.${prefix}${trend.direction === 'up' ? 'Up' : 'Down'}`,
     { percent, days },
   );
 }
 
 export function AdoptionStatsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [stats, setStats] = useState<AdminAdoptionStats | null | undefined>();
 
   useEffect(() => {
@@ -75,16 +75,16 @@ export function AdoptionStatsPanel() {
 
   if (stats === undefined) {
     return (
-      <StudioPanel title={t('adoptionStatsPanel.title')}>
-        <PageLoading label={t('adoptionStatsPanel.loading')} />
+      <StudioPanel title={t('admin:adoptionStatsPanel.title')}>
+        <PageLoading label={t('admin:adoptionStatsPanel.loading')} />
       </StudioPanel>
     );
   }
 
   if (stats === null) {
     return (
-      <StudioPanel title={t('adoptionStatsPanel.title')}>
-        <PageEmpty title={t('adoptionStatsPanel.unavailable')} />
+      <StudioPanel title={t('admin:adoptionStatsPanel.title')}>
+        <PageEmpty title={t('admin:adoptionStatsPanel.unavailable')} />
       </StudioPanel>
     );
   }
@@ -102,11 +102,11 @@ export function AdoptionStatsPanel() {
   ] as const;
 
   return (
-    <StudioPanel title={t('adoptionStatsPanel.title')}>
+    <StudioPanel title={t('admin:adoptionStatsPanel.title')}>
       <div className="flex flex-col gap-6" data-testid="admin-adoption-stats">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatTile
-            label={t('adoptionStatsPanel.registrations7d')}
+            label={t('admin:adoptionStatsPanel.registrations7d')}
             tone={ADOPTION_TONES.registrations}
             icon={<UserPlusIcon size={16} />}
             value={formatCount(registrations.last7d)}
@@ -114,12 +114,12 @@ export function AdoptionStatsPanel() {
               t,
               trendOf(registrations.last7d, registrations.previous7d),
               { kind: 'week' },
-            )} · ${t('adoptionStatsPanel.accountsTotal', {
+            )} · ${t('admin:adoptionStatsPanel.accountsTotal', {
               total: formatCount(registrations.total),
             })}`}
           />
           <StatTile
-            label={t('adoptionStatsPanel.registrationsPeriod', { days })}
+            label={t('admin:adoptionStatsPanel.registrationsPeriod', { days })}
             tone={ADOPTION_TONES.registrations}
             icon={<UserPlusIcon size={16} />}
             value={formatCount(registrations.period)}
@@ -130,7 +130,7 @@ export function AdoptionStatsPanel() {
             )}
           />
           <StatTile
-            label={t('adoptionStatsPanel.uploads7d')}
+            label={t('admin:adoptionStatsPanel.uploads7d')}
             tone={ADOPTION_TONES.uploads}
             icon={<UploadIcon size={16} />}
             value={formatCount(uploads.last7d)}
@@ -138,12 +138,12 @@ export function AdoptionStatsPanel() {
               t,
               trendOf(uploads.last7d, uploads.previous7d),
               { kind: 'week' },
-            )} · ${t('adoptionStatsPanel.tracksTotal', {
+            )} · ${t('admin:adoptionStatsPanel.tracksTotal', {
               total: formatCount(uploads.total),
             })}`}
           />
           <StatTile
-            label={t('adoptionStatsPanel.uploadsPeriod', { days })}
+            label={t('admin:adoptionStatsPanel.uploadsPeriod', { days })}
             tone={ADOPTION_TONES.uploads}
             icon={<UploadIcon size={16} />}
             value={formatCount(uploads.period)}
@@ -158,13 +158,13 @@ export function AdoptionStatsPanel() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1">
             <span className="text-foreground-secondary text-xs uppercase">
-              {t('adoptionStatsPanel.registrationsPerDay')}
+              {t('admin:adoptionStatsPanel.registrationsPerDay')}
             </span>
             <DailyBars
               series={registrations.series}
               tone={ADOPTION_TONES.registrations}
-              label={t('adoptionStatsPanel.dailyBars', {
-                label: t('adoptionStatsPanel.registrationsPerDay'),
+              label={t('admin:adoptionStatsPanel.dailyBars', {
+                label: t('admin:adoptionStatsPanel.registrationsPerDay'),
                 total: registrations.period,
                 days,
               })}
@@ -172,13 +172,13 @@ export function AdoptionStatsPanel() {
           </div>
           <div className="flex flex-col gap-1">
             <span className="text-foreground-secondary text-xs uppercase">
-              {t('adoptionStatsPanel.uploadsPerDay')}
+              {t('admin:adoptionStatsPanel.uploadsPerDay')}
             </span>
             <DailyBars
               series={uploads.series}
               tone={ADOPTION_TONES.uploads}
-              label={t('adoptionStatsPanel.dailyBars', {
-                label: t('adoptionStatsPanel.uploadsPerDay'),
+              label={t('admin:adoptionStatsPanel.dailyBars', {
+                label: t('admin:adoptionStatsPanel.uploadsPerDay'),
                 total: uploads.period,
                 days,
               })}
@@ -188,57 +188,57 @@ export function AdoptionStatsPanel() {
 
         <div className="flex flex-col gap-3">
           <h3 className="text-sm font-semibold">
-            {t('adoptionStatsPanel.healthTitle')}
+            {t('admin:adoptionStatsPanel.healthTitle')}
           </h3>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <StatTile
-              label={t('adoptionStatsPanel.verified')}
+              label={t('admin:adoptionStatsPanel.verified')}
               tone={ADOPTION_TONES.health}
               icon={<CheckCircle2Icon size={16} />}
               value={formatRate(stats.verificationRate)}
-              sublabel={t('adoptionStatsPanel.verifiedHint', {
+              sublabel={t('admin:adoptionStatsPanel.verifiedHint', {
                 total: formatCount(funnel.registered),
               })}
             />
             <StatTile
-              label={t('adoptionStatsPanel.activation')}
+              label={t('admin:adoptionStatsPanel.activation')}
               tone={ADOPTION_TONES.health}
               icon={<ActivityIcon size={16} />}
               value={formatRate(activation.rate)}
-              sublabel={t('adoptionStatsPanel.activationHint', {
+              sublabel={t('admin:adoptionStatsPanel.activationHint', {
                 uploaded: formatCount(activation.uploadedWithin7d),
                 cohort: formatCount(activation.cohortSize),
               })}
             />
             <StatTile
-              label={t('adoptionStatsPanel.timeToFirst')}
+              label={t('admin:adoptionStatsPanel.timeToFirst')}
               tone={ADOPTION_TONES.health}
               icon={<TimerIcon size={16} />}
               value={formatHours(activation.medianHoursToFirstUpload)}
-              sublabel={t('adoptionStatsPanel.timeToFirstHint', { days })}
+              sublabel={t('admin:adoptionStatsPanel.timeToFirstHint', { days })}
             />
             <StatTile
-              label={t('adoptionStatsPanel.activeUploaders')}
+              label={t('admin:adoptionStatsPanel.activeUploaders')}
               tone={ADOPTION_TONES.uploads}
               icon={<MusicIcon size={16} />}
               value={formatCount(uploaders.activeInPeriod)}
-              sublabel={t('adoptionStatsPanel.activeUploadersHint', {
+              sublabel={t('admin:adoptionStatsPanel.activeUploadersHint', {
                 fresh: formatCount(uploaders.newInPeriod),
                 repeat: formatCount(uploaders.repeatInPeriod),
               })}
             />
             <StatTile
-              label={t('adoptionStatsPanel.failures')}
+              label={t('admin:adoptionStatsPanel.failures')}
               tone={ADOPTION_TONES.uploads}
               icon={<UploadIcon size={16} />}
               value={formatRate(failureRate)}
-              sublabel={t('adoptionStatsPanel.failuresHint', {
+              sublabel={t('admin:adoptionStatsPanel.failuresHint', {
                 failed: formatCount(uploads.failedInPeriod),
                 uploads: formatCount(uploads.period),
               })}
             />
             <StatTile
-              label={t('adoptionStatsPanel.privateShare')}
+              label={t('admin:adoptionStatsPanel.privateShare')}
               tone={ADOPTION_TONES.uploads}
               icon={<UploadIcon size={16} />}
               value={formatRate(
@@ -246,13 +246,13 @@ export function AdoptionStatsPanel() {
                   ? uploads.privateInPeriod / uploads.period
                   : null,
               )}
-              sublabel={t('adoptionStatsPanel.privateShareHint', {
+              sublabel={t('admin:adoptionStatsPanel.privateShareHint', {
                 private: formatCount(uploads.privateInPeriod),
                 uploads: formatCount(uploads.period),
               })}
             />
             <StatTile
-              label={t('adoptionStatsPanel.listens')}
+              label={t('admin:adoptionStatsPanel.listens')}
               tone={ADOPTION_TONES.listens}
               icon={<HeadphonesIcon size={16} />}
               value={formatCount(listens.last7d)}
@@ -267,7 +267,7 @@ export function AdoptionStatsPanel() {
 
         <div className="flex flex-col gap-2">
           <h3 className="text-sm font-semibold">
-            {t('adoptionStatsPanel.funnelTitle', { days })}
+            {t('admin:adoptionStatsPanel.funnelTitle', { days })}
           </h3>
           <ol className="grid gap-2 sm:grid-cols-4">
             {funnelSteps.map(([key, value]) => (
@@ -276,7 +276,7 @@ export function AdoptionStatsPanel() {
                 className="border-border bg-background-secondary/35 rounded-lg border p-3"
               >
                 <div className="text-foreground-secondary text-xs">
-                  {t(`adoptionStatsPanel.${key}`)}
+                  {t(`admin:adoptionStatsPanel.${key}`)}
                 </div>
                 <div className="text-xl font-bold">{formatCount(value)}</div>
                 <div className="text-foreground-secondary text-xs">

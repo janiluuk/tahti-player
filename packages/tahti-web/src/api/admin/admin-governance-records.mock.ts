@@ -151,10 +151,13 @@ export function mockCreateGovernanceDocument(
     Partial<Omit<GovernanceDocument, 'id'>>,
 ) {
   const now = new Date().toISOString();
+  const previous = input.supersedesId
+    ? MOCK_GOVERNANCE_DOCUMENTS.find((item) => item.id === input.supersedesId)
+    : undefined;
   const document: GovernanceDocument = {
     id: `document-mock-${MOCK_GOVERNANCE_DOCUMENTS.length + 1}`,
     description: null,
-    version: 1,
+    version: previous ? previous.version + 1 : 1,
     effectiveAt: null,
     publishedAt: null,
     meetingId: null,
@@ -164,6 +167,9 @@ export function mockCreateGovernanceDocument(
     updatedAt: now,
     ...input,
   };
+  if (previous) {
+    previous.supersededById = document.id;
+  }
   MOCK_GOVERNANCE_DOCUMENTS.unshift(document);
   return { data: document, meta: MOCK_META };
 }

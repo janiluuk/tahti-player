@@ -20,117 +20,117 @@ type VendorStatus = 'live' | 'pending' | 'blocked';
 
 type VendorSpec = {
   name: string;
-  labelKey?: ParseKeys<'web'>;
-  serviceKey: ParseKeys<'web'>;
+  labelKey?: ParseKeys<['web', 'admin']>;
+  serviceKey: ParseKeys<['web', 'admin']>;
   dpaRequired: boolean;
   status: VendorStatus;
-  blockerKey: ParseKeys<'web'>;
+  blockerKey: ParseKeys<['web', 'admin']>;
 };
 
 const CRITICAL_VENDORS: readonly VendorSpec[] = [
   {
     name: 'Fiber ISP',
-    labelKey: 'adminVendorsViewBatch30.fiberIspName',
-    serviceKey: 'adminVendorsViewBatch30.fiberIspService',
+    labelKey: 'admin:adminVendorsViewBatch30.fiberIspName',
+    serviceKey: 'admin:adminVendorsViewBatch30.fiberIspService',
     dpaRequired: false,
     status: 'pending',
-    blockerKey: 'adminVendorsViewBatch30.fiberIspBlocker',
+    blockerKey: 'admin:adminVendorsViewBatch30.fiberIspBlocker',
   },
   {
     name: 'UpCloud',
-    serviceKey: 'adminVendorsViewBatch30.upcloudService',
+    serviceKey: 'admin:adminVendorsViewBatch30.upcloudService',
     dpaRequired: true,
     status: 'pending',
-    blockerKey: 'adminVendorsViewBatch30.upcloudBlocker',
+    blockerKey: 'admin:adminVendorsViewBatch30.upcloudBlocker',
   },
   {
     name: 'Stripe',
-    serviceKey: 'adminVendorsViewBatch30.stripeService',
+    serviceKey: 'admin:adminVendorsViewBatch30.stripeService',
     dpaRequired: true,
     status: 'pending',
-    blockerKey: 'adminVendorsViewBatch30.stripeBlocker',
+    blockerKey: 'admin:adminVendorsViewBatch30.stripeBlocker',
   },
   {
     name: 'Domain registrar',
-    labelKey: 'adminVendorsViewBatch30.domainRegistrarName',
-    serviceKey: 'adminVendorsViewBatch30.domainRegistrarService',
+    labelKey: 'admin:adminVendorsViewBatch30.domainRegistrarName',
+    serviceKey: 'admin:adminVendorsViewBatch30.domainRegistrarService',
     dpaRequired: false,
     status: 'pending',
-    blockerKey: 'adminVendorsViewBatch30.domainRegistrarBlocker',
+    blockerKey: 'admin:adminVendorsViewBatch30.domainRegistrarBlocker',
   },
 ];
 
 const INTEGRATION_VENDORS: readonly VendorSpec[] = [
   {
     name: 'Mixcloud',
-    serviceKey: 'adminVendorsViewBatch30.mixcloudService',
+    serviceKey: 'admin:adminVendorsViewBatch30.mixcloudService',
     dpaRequired: true,
     status: 'pending',
-    blockerKey: 'adminVendorsViewBatch30.mixcloudBlocker',
+    blockerKey: 'admin:adminVendorsViewBatch30.mixcloudBlocker',
   },
   {
     name: 'Revelator',
-    serviceKey: 'adminVendorsViewBatch30.revelatorService',
+    serviceKey: 'admin:adminVendorsViewBatch30.revelatorService',
     dpaRequired: true,
     status: 'blocked',
-    blockerKey: 'adminVendorsViewBatch30.revelatorBlocker',
+    blockerKey: 'admin:adminVendorsViewBatch30.revelatorBlocker',
   },
   {
     name: 'Email provider',
-    labelKey: 'adminVendorsViewBatch30.emailProviderName',
-    serviceKey: 'adminVendorsViewBatch30.emailProviderService',
+    labelKey: 'admin:adminVendorsViewBatch30.emailProviderName',
+    serviceKey: 'admin:adminVendorsViewBatch30.emailProviderService',
     dpaRequired: true,
     status: 'blocked',
-    blockerKey: 'adminVendorsViewBatch30.emailProviderBlocker',
+    blockerKey: 'admin:adminVendorsViewBatch30.emailProviderBlocker',
   },
   {
     name: 'hCaptcha',
-    serviceKey: 'adminVendorsViewBatch30.hcaptchaService',
+    serviceKey: 'admin:adminVendorsViewBatch30.hcaptchaService',
     dpaRequired: false,
     status: 'pending',
-    blockerKey: 'adminVendorsViewBatch30.hcaptchaBlocker',
+    blockerKey: 'admin:adminVendorsViewBatch30.hcaptchaBlocker',
   },
   {
     name: 'Bandcamp',
-    serviceKey: 'adminVendorsViewBatch30.bandcampService',
+    serviceKey: 'admin:adminVendorsViewBatch30.bandcampService',
     dpaRequired: true,
     status: 'blocked',
-    blockerKey: 'adminVendorsViewBatch30.bandcampBlocker',
+    blockerKey: 'admin:adminVendorsViewBatch30.bandcampBlocker',
   },
   {
     name: 'SoundCloud',
-    serviceKey: 'adminVendorsViewBatch30.soundcloudService',
+    serviceKey: 'admin:adminVendorsViewBatch30.soundcloudService',
     dpaRequired: true,
     status: 'pending',
-    blockerKey: 'adminVendorsViewBatch30.soundcloudBlocker',
+    blockerKey: 'admin:adminVendorsViewBatch30.soundcloudBlocker',
   },
   {
     name: 'Google Drive',
-    serviceKey: 'adminVendorsViewBatch30.googleDriveService',
+    serviceKey: 'admin:adminVendorsViewBatch30.googleDriveService',
     dpaRequired: true,
     status: 'pending',
-    blockerKey: 'adminVendorsViewBatch30.googleDriveBlocker',
+    blockerKey: 'admin:adminVendorsViewBatch30.googleDriveBlocker',
   },
   {
     name: 'Twitter / X',
-    serviceKey: 'adminVendorsViewBatch30.autoPostService',
+    serviceKey: 'admin:adminVendorsViewBatch30.autoPostService',
     dpaRequired: false,
     status: 'blocked',
-    blockerKey: 'adminVendorsViewBatch30.autoPostBlocker',
+    blockerKey: 'admin:adminVendorsViewBatch30.autoPostBlocker',
   },
   {
     name: 'Instagram',
-    serviceKey: 'adminVendorsViewBatch30.autoPostService',
+    serviceKey: 'admin:adminVendorsViewBatch30.autoPostService',
     dpaRequired: false,
     status: 'blocked',
-    blockerKey: 'adminVendorsViewBatch30.autoPostBlocker',
+    blockerKey: 'admin:adminVendorsViewBatch30.autoPostBlocker',
   },
   {
     name: 'AcoustID',
-    serviceKey: 'adminVendorsViewBatch30.acoustidService',
+    serviceKey: 'admin:adminVendorsViewBatch30.acoustidService',
     dpaRequired: false,
     status: 'pending',
-    blockerKey: 'adminVendorsViewBatch30.acoustidBlocker',
+    blockerKey: 'admin:adminVendorsViewBatch30.acoustidBlocker',
   },
 ];
 
@@ -139,65 +139,68 @@ const INTEGRATION_VENDORS: readonly VendorSpec[] = [
  * "what's left to do" list doesn't stop at Revelator; each references the
  * matching flow in Studio → Distribution. */
 const DISTRIBUTION_ACTIONS = [
-  { name: 'Revelator', actionKey: 'adminVendorsViewBatch30.revelatorAction' },
-  { name: 'Discogs', actionKey: 'adminVendorsViewBatch30.discogsAction' },
+  {
+    name: 'Revelator',
+    actionKey: 'admin:adminVendorsViewBatch30.revelatorAction',
+  },
+  { name: 'Discogs', actionKey: 'admin:adminVendorsViewBatch30.discogsAction' },
   {
     name: 'MusicBrainz',
-    actionKey: 'adminVendorsViewBatch30.musicbrainzAction',
+    actionKey: 'admin:adminVendorsViewBatch30.musicbrainzAction',
   },
   {
     name: 'Spotify for Artists',
-    actionKey: 'adminVendorsViewBatch30.spotifyAction',
+    actionKey: 'admin:adminVendorsViewBatch30.spotifyAction',
   },
   {
     name: 'Apple Music for Artists',
-    actionKey: 'adminVendorsViewBatch30.appleMusicAction',
+    actionKey: 'admin:adminVendorsViewBatch30.appleMusicAction',
   },
   {
     name: 'YouTube Official Artist Channel',
-    actionKey: 'adminVendorsViewBatch30.youtubeAction',
+    actionKey: 'admin:adminVendorsViewBatch30.youtubeAction',
   },
 ] as const satisfies ReadonlyArray<{
   name: string;
-  actionKey: ParseKeys<'web'>;
+  actionKey: ParseKeys<['web', 'admin']>;
 }>;
 
 type CooperativeActionStatus = 'needs-legal-review' | 'needs-board-decision';
 
 const COOPERATIVE_ACTION_STATUS_LABEL: Record<
   CooperativeActionStatus,
-  ParseKeys<'web'>
+  ParseKeys<['web', 'admin']>
 > = {
-  'needs-legal-review': 'adminVendorsViewBatch30.needsLegalReview',
-  'needs-board-decision': 'adminVendorsViewBatch30.needsBoardDecision',
+  'needs-legal-review': 'admin:adminVendorsViewBatch30.needsLegalReview',
+  'needs-board-decision': 'admin:adminVendorsViewBatch30.needsBoardDecision',
 };
 
 /** Cooperative-governance and local-culture-organisation actions requested
  * for this page. None of this is legal advice or a confirmed procedure —
  * every row is a question for the board/legal counsel to resolve, not an
  * instruction this tool can verify or complete on its own. */
-function cooperativeActions(t: TFunction<'web'>) {
+function cooperativeActions(t: TFunction<['web', 'admin']>) {
   return [
     {
       title: t(
-        'adminVendorsView.confirmNonprofitCooperativeRegistrationStatus',
+        'admin:adminVendorsView.confirmNonprofitCooperativeRegistrationStatus',
       ),
-      detail: t('adminVendorsViewBatch30.registrationDetail'),
+      detail: t('admin:adminVendorsViewBatch30.registrationDetail'),
       status: 'needs-legal-review',
     },
     {
-      title: t('adminVendorsView.reviewCollectingSocietyAgreements'),
-      detail: t('adminVendorsViewBatch30.collectingSocietyDetail'),
+      title: t('admin:adminVendorsView.reviewCollectingSocietyAgreements'),
+      detail: t('admin:adminVendorsViewBatch30.collectingSocietyDetail'),
       status: 'needs-legal-review',
     },
     {
-      title: t('adminVendorsView.confirmAnnualNonprofitActivityReport'),
-      detail: t('adminVendorsViewBatch30.annualReportDetail'),
+      title: t('admin:adminVendorsView.confirmAnnualNonprofitActivityReport'),
+      detail: t('admin:adminVendorsViewBatch30.annualReportDetail'),
       status: 'needs-legal-review',
     },
     {
-      title: t('adminVendorsView.decideCooperationTermsWithLocal'),
-      detail: t('adminVendorsViewBatch30.cooperationTermsDetail'),
+      title: t('admin:adminVendorsView.decideCooperationTermsWithLocal'),
+      detail: t('admin:adminVendorsViewBatch30.cooperationTermsDetail'),
       status: 'needs-board-decision',
     },
   ] as const;
@@ -212,7 +215,10 @@ type Vendor = {
   blocker: string;
 };
 
-const localizeVendor = (spec: VendorSpec, t: TFunction<'web'>): Vendor => ({
+const localizeVendor = (
+  spec: VendorSpec,
+  t: TFunction<['web', 'admin']>,
+): Vendor => ({
   name: spec.name,
   label: spec.labelKey ? t(spec.labelKey) : spec.name,
   service: t(spec.serviceKey),
@@ -221,10 +227,10 @@ const localizeVendor = (spec: VendorSpec, t: TFunction<'web'>): Vendor => ({
   blocker: t(spec.blockerKey),
 });
 
-const STATUS_LABEL: Record<VendorStatus, ParseKeys<'web'>> = {
-  live: 'adminVendorsViewStates.live',
-  pending: 'adminVendorsViewBatch30.verifyBeforeLive',
-  blocked: 'adminVendorsViewStates.blockingLaunch',
+const STATUS_LABEL: Record<VendorStatus, ParseKeys<['web', 'admin']>> = {
+  live: 'admin:adminVendorsViewStates.live',
+  pending: 'admin:adminVendorsViewBatch30.verifyBeforeLive',
+  blocked: 'admin:adminVendorsViewStates.blockingLaunch',
 };
 
 const STATUS_COLOR: Record<VendorStatus, 'green' | 'yellow' | 'red'> = {
@@ -234,7 +240,7 @@ const STATUS_COLOR: Record<VendorStatus, 'green' | 'yellow' | 'red'> = {
 };
 
 function VendorTable({ vendors }: { vendors: readonly Vendor[] }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   return (
     <ul className="divide-border divide-y break-words">
       {vendors.map((v) => (
@@ -252,14 +258,14 @@ function VendorTable({ vendors }: { vendors: readonly Vendor[] }) {
             <div className="text-foreground-secondary text-xs">{v.service}</div>
             <div className="text-foreground-secondary mt-1 text-xs">
               <span className="font-semibold">
-                {t('adminVendorsViewBatch30.launchCheck')}
+                {t('admin:adminVendorsViewBatch30.launchCheck')}
               </span>{' '}
               {v.blocker}
             </div>
           </div>
           {v.dpaRequired ? (
             <Badge variant="pill" color="orange">
-              {t('adminVendors.dpaRequired')}
+              {t('admin:adminVendors.dpaRequired')}
             </Badge>
           ) : null}
         </li>
@@ -269,7 +275,7 @@ function VendorTable({ vendors }: { vendors: readonly Vendor[] }) {
 }
 
 export function AdminVendorsContent() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [integrations, setIntegrations] = useState<AdminIntegrationStatus[]>(
     [],
   );
@@ -305,17 +311,17 @@ export function AdminVendorsContent() {
   return (
     <div className="flex flex-col gap-6">
       <ViewShell
-        title={t('adminVendors.vendors')}
+        title={t('admin:adminVendors.vendors')}
         subtitle={t('adminPages.vendorsDescription')}
         classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
       >
         <StudioPanel
-          title={`${t('adminVendorsViewBatch30.launchBlockers', {
+          title={`${t('admin:adminVendorsViewBatch30.launchBlockers', {
             count: blockers.length,
-          })} · ${t('adminVendorsViewBatch30.checksPending', {
+          })} · ${t('admin:adminVendorsViewBatch30.checksPending', {
             count: pending.length,
           })}`}
-          description={t('adminVendors.aVendorIsNotConsidered')}
+          description={t('admin:adminVendors.aVendorIsNotConsidered')}
         >
           {blockers.length > 0 ? (
             <ul className="text-foreground-secondary flex flex-col gap-2 text-sm break-words">
@@ -329,31 +335,34 @@ export function AdminVendorsContent() {
               ))}
             </ul>
           ) : (
-            <PageEmpty title={t('empties.noLaunchBlockers')} />
+            <PageEmpty title={t('admin:empties.noLaunchBlockers')} />
           )}
         </StudioPanel>
 
         {statusError && integrations.length === 0 ? (
-          <StudioPanel title={t('adminVendors.distributionStatus')}>
+          <StudioPanel title={t('admin:adminVendors.distributionStatus')}>
             <PageError
-              title={t('loadErrors.couldNotCheckLiveIntegrationStatus')}
-              description={t('adminVendorsViewLabels.theBlockerListAboveUses', {
-                statusError,
-              })}
+              title={t('admin:loadErrors.couldNotCheckLiveIntegrationStatus')}
+              description={t(
+                'admin:adminVendorsViewLabels.theBlockerListAboveUses',
+                {
+                  statusError,
+                },
+              )}
               onRetry={() => setAttempt((n) => n + 1)}
             />
           </StudioPanel>
         ) : null}
 
         {integrations.length > 0 && (
-          <StudioPanel title={t('adminVendors.distributionStatus')}>
+          <StudioPanel title={t('admin:adminVendors.distributionStatus')}>
             <ul className="flex flex-col gap-2 break-words">
               {integrations.map((row) => (
                 <li key={row.name} className="flex items-center gap-3 text-sm">
                   <Badge variant="pill" color={row.live ? 'green' : 'red'}>
                     {row.live
-                      ? t('adminVendorsViewStates.live')
-                      : t('adminVendorsViewStates.blockingLaunch')}
+                      ? t('admin:adminVendorsViewStates.live')
+                      : t('admin:adminVendorsViewStates.blockingLaunch')}
                   </Badge>
                   <div className="min-w-0">
                     <div className="font-medium">{row.name}</div>
@@ -367,18 +376,18 @@ export function AdminVendorsContent() {
           </StudioPanel>
         )}
 
-        <StudioPanel title={t('adminVendors.criticalVendors')}>
+        <StudioPanel title={t('admin:adminVendors.criticalVendors')}>
           <VendorTable vendors={criticalVendors} />
         </StudioPanel>
 
-        <StudioPanel title={t('adminVendors.integrations')}>
+        <StudioPanel title={t('admin:adminVendors.integrations')}>
           <VendorTable vendors={integrationVendors} />
         </StudioPanel>
 
         <StudioPanel
-          title={t('adminVendors.dspCatalogPartners')}
+          title={t('admin:adminVendors.dspCatalogPartners')}
           description={t(
-            'adminVendors.distributionPartnersArtistsReachThrough',
+            'admin:adminVendors.distributionPartnersArtistsReachThrough',
           )}
         >
           <ul className="divide-border divide-y break-words">
@@ -398,9 +407,9 @@ export function AdminVendorsContent() {
 
         <StudioPanel
           title={t(
-            'adminVendors.cooperativeGovernanceLocalCultureOrganisation',
+            'admin:adminVendors.cooperativeGovernanceLocalCultureOrganisation',
           )}
-          description={t('adminVendors.openQuestionsForTheBoard')}
+          description={t('admin:adminVendors.openQuestionsForTheBoard')}
         >
           <ul className="divide-border divide-y break-words">
             {cooperativeActions(t).map((row) => (

@@ -23,7 +23,7 @@ export async function setRecordLegalHold(
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const trimmed = reason?.trim() || null;
   if (reason !== null && !trimmed) {
-    return { ok: false, error: i18n.t('web:batch58.giveHoldReason') };
+    return { ok: false, error: i18n.t('admin:batch58.giveHoldReason') };
   }
   if (isForceMock()) {
     return { ok: true };

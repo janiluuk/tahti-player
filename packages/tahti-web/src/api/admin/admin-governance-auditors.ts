@@ -63,7 +63,7 @@ export async function createAdminAuditor(
   const name = auditor.name.trim();
   const firm = auditor.firm?.trim() || undefined;
   if (auditor.termEnd && auditor.termEnd <= auditor.termStart) {
-    return { ok: false, error: i18n.t('web:batch58.termEndAfterStart') };
+    return { ok: false, error: i18n.t('admin:batch58.termEndAfterStart') };
   }
   if (isForceMock()) {
     mockAuditors = [
@@ -106,11 +106,11 @@ export async function endAdminAuditorTerm(
   if (isForceMock()) {
     const auditor = mockAuditors.find((a) => a.id === id);
     if (!auditor) {
-      return { ok: false, error: i18n.t('web:batch58.auditorNotFound') };
+      return { ok: false, error: i18n.t('admin:batch58.auditorNotFound') };
     }
     const end = new Date(termEnd).toISOString();
     if (end <= auditor.termStart) {
-      return { ok: false, error: i18n.t('web:batch58.termEndAfterStart') };
+      return { ok: false, error: i18n.t('admin:batch58.termEndAfterStart') };
     }
     mockAuditors = mockAuditors.map((a) =>
       a.id === id ? { ...a, termEnd: end } : a,

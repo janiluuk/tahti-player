@@ -16,13 +16,13 @@ import { PageEmpty } from '../../components/PageStates';
 import type { AdminHubId } from './adminHubs';
 
 export function AdminHubView({ hub }: { hub: AdminHubId }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const path = `/admin/hubs/${hub}` as const;
   const section = ADMIN_SECTIONS.find((item) => item.hub === path);
   const sectionKey = section ? adminSectionLabelKey(section.id) : null;
   const sectionTitle = sectionKey
     ? t(sectionKey)
-    : (section?.label ?? t('adminNav.title'));
+    : (section?.label ?? t('admin:adminNav.title'));
   const items = adminHubItems(path).map((item) => {
     const key = adminPageLabelKey(item.to);
     const descriptionKey = adminPageDescriptionKey(item.to);
@@ -47,12 +47,14 @@ export function AdminHubView({ hub }: { hub: AdminHubId }) {
             >
               {items.length > 0 ? (
                 <HubCards
-                  aria-label={t('adminNav.hubTools', { section: sectionTitle })}
+                  aria-label={t('admin:adminNav.hubTools', {
+                    section: sectionTitle,
+                  })}
                   items={items}
                   renderLink={renderHubLink}
                 />
               ) : (
-                <PageEmpty title={t('adminNav.hubEmpty')} />
+                <PageEmpty title={t('admin:adminNav.hubEmpty')} />
               )}
             </ViewShell>
           </div>

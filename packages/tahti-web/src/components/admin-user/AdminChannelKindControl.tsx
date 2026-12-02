@@ -18,7 +18,7 @@ export function AdminChannelKindControl({
   slug: string;
   initialKind: ChannelKind;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [kind, setKind] = useState<ChannelKind>(initialKind);
   const [saving, setSaving] = useState(false);
 
@@ -46,7 +46,7 @@ export function AdminChannelKindControl({
 
   return (
     <SegmentedControl
-      aria-label={t('adminChannelKindControlLabels.channelTypeForSlug', {
+      aria-label={t('admin:adminChannelKindControlLabels.channelTypeForSlug', {
         slug,
       })}
       options={OPTIONS}

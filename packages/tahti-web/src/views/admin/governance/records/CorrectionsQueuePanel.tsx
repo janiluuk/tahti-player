@@ -17,13 +17,17 @@ import { relativeDate } from '../../../../lib/relativeDate';
 import { AnswerCorrectionForm } from './AnswerCorrectionForm';
 
 const SUBJECT_FOR_BOARD = {
-  MEMBER_REGISTER: 'correctionsQueuePanelBatch33.subjectMemberRegister',
-  GOVERNANCE_RECORD: 'correctionsQueuePanelBatch33.subjectGovernanceRecord',
+  MEMBER_REGISTER: 'admin:correctionsQueuePanelBatch33.subjectMemberRegister',
+  GOVERNANCE_RECORD:
+    'admin:correctionsQueuePanelBatch33.subjectGovernanceRecord',
 } as const;
 
-function stateLabels(t: TFunction<'web'>) {
+function stateLabels(t: TFunction<['web', 'admin']>) {
   return {
-    OPEN: { label: t('correctionsQueuePanelMore.waiting'), color: 'yellow' },
+    OPEN: {
+      label: t('admin:correctionsQueuePanelMore.waiting'),
+      color: 'yellow',
+    },
     ACCEPTED: {
       label: t('correctionsQueuePanelMore.accepted'),
       color: 'green',
@@ -40,7 +44,7 @@ type Filter = 'waiting' | 'all';
 
 /** Members' correction requests, the longest-waiting first. */
 export function CorrectionsQueuePanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [filter, setFilter] = useState<Filter>('waiting');
   const [rows, setRows] = useState<AdminGovernanceCorrection[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -61,21 +65,27 @@ export function CorrectionsQueuePanel() {
   }, [load]);
 
   return (
-    <StudioPanel title={t('correctionsQueuePanel.correctionRequests')}>
+    <StudioPanel title={t('admin:correctionsQueuePanel.correctionRequests')}>
       <SegmentedControl
-        aria-label={t('correctionsQueuePanel.whichRequests')}
+        aria-label={t('admin:correctionsQueuePanel.whichRequests')}
         value={filter}
         onChange={setFilter}
         options={[
-          { id: 'waiting', label: t('correctionsQueuePanelFields.waiting') },
-          { id: 'all', label: t('correctionsQueuePanelBatch33.filterAll') },
+          {
+            id: 'waiting',
+            label: t('admin:correctionsQueuePanelFields.waiting'),
+          },
+          {
+            id: 'all',
+            label: t('admin:correctionsQueuePanelBatch33.filterAll'),
+          },
         ]}
       />
       {rows === null ? (
         <PageLoading label={t('loading.loadingRequests')} />
       ) : loadError && rows.length === 0 ? (
         <PageError
-          title={t('loadErrors.couldNotLoadCorrectionRequests')}
+          title={t('admin:loadErrors.couldNotLoadCorrectionRequests')}
           description={loadError}
           onRetry={() => {
             setRows(null);
@@ -86,8 +96,8 @@ export function CorrectionsQueuePanel() {
         <PageEmpty
           title={
             filter === 'waiting'
-              ? t('correctionsQueuePanelStates.noRequestsAreWaiting')
-              : t('correctionsQueuePanelStates.noCorrectionRequestsYet')
+              ? t('admin:correctionsQueuePanelStates.noRequestsAreWaiting')
+              : t('admin:correctionsQueuePanelStates.noCorrectionRequestsYet')
           }
         />
       ) : (
@@ -110,9 +120,9 @@ export function CorrectionsQueuePanel() {
                 <p className="text-foreground-secondary text-xs">
                   {row.requester.displayName} @{row.requester.username}
                   {row.requester.memberNumber !== null
-                    ? ` · ${t('correctionsQueuePanelBatch33.memberNumber', { number: row.requester.memberNumber })}`
+                    ? ` · ${t('admin:correctionsQueuePanelBatch33.memberNumber', { number: row.requester.memberNumber })}`
                     : ''}
-                  {` · ${t('correctionsQueuePanelBatch33.sent', { when: relativeDate(row.createdAt) })}`}
+                  {` · ${t('admin:correctionsQueuePanelBatch33.sent', { when: relativeDate(row.createdAt) })}`}
                   {row.recordKind
                     ? ` · ${row.recordKind.toLowerCase().replace('_', ' ')} ${row.recordId}`
                     : ''}
@@ -120,7 +130,7 @@ export function CorrectionsQueuePanel() {
                 <p className="whitespace-pre-line">{row.details}</p>
                 {row.resolutionNote ? (
                   <p className="text-foreground-secondary text-xs">
-                    {t('correctionsQueuePanelBatch33.answer', {
+                    {t('admin:correctionsQueuePanelBatch33.answer', {
                       note: row.resolutionNote,
                     })}
                   </p>

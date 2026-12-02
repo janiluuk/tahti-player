@@ -54,7 +54,7 @@ function ageLabel(iso: string | null): string {
 }
 
 export function QueuesJobsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [state, setState] = useState<AdminQueueJobState>('waiting');
   const [jobs, setJobs] = useState<AdminQueueJob[] | null>(null);
   const [total, setTotal] = useState(0);
@@ -91,7 +91,7 @@ export function QueuesJobsPanel() {
         if (!silent) {
           setJobs(null);
         }
-        setError(jobsResult.meta.reason ?? t('adminQueues.loadError'));
+        setError(jobsResult.meta.reason ?? t('admin:adminQueues.loadError'));
         return;
       }
       setError(null);
@@ -156,7 +156,11 @@ export function QueuesJobsPanel() {
 
   return (
     <div className="flex flex-col gap-4" data-testid="admin-queues-jobs">
-      <StudioPanel title={t('adminQueues.title')} icon={ListVideoIcon} compact>
+      <StudioPanel
+        title={t('admin:adminQueues.title')}
+        icon={ListVideoIcon}
+        compact
+      >
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <Button
             size="sm"
@@ -164,12 +168,12 @@ export function QueuesJobsPanel() {
             onClick={() => void onPauseToggle()}
           >
             {paused
-              ? t('adminQueues.resumeQueue')
-              : t('adminQueues.pauseQueue')}
+              ? t('admin:adminQueues.resumeQueue')
+              : t('admin:adminQueues.pauseQueue')}
           </Button>
           {paused ? (
             <span className="text-foreground-secondary text-xs">
-              {t('adminQueues.pausedHint')}
+              {t('admin:adminQueues.pausedHint')}
             </span>
           ) : null}
           <div className="ms-auto flex items-center gap-2">
@@ -178,13 +182,13 @@ export function QueuesJobsPanel() {
                 className="text-foreground-secondary text-xs tabular-nums"
                 data-testid="admin-queues-updated"
               >
-                {t('adminQueues.updatedAt', {
+                {t('admin:adminQueues.updatedAt', {
                   time: new Date(updatedAt).toLocaleTimeString(dateLocaleTag()),
                 })}
               </span>
             ) : null}
             <Toggle
-              label={t('adminQueues.liveUpdates')}
+              label={t('admin:adminQueues.liveUpdates')}
               showLabel
               checked={live}
               onChange={setLive}
@@ -192,10 +196,10 @@ export function QueuesJobsPanel() {
           </div>
         </div>
         <FilterChips
-          aria-label={t('adminQueues.stateFilter')}
+          aria-label={t('admin:adminQueues.stateFilter')}
           items={STATES.map((id) => ({
             id,
-            label: t(`adminQueues.states.${id}`),
+            label: t(`admin:adminQueues.states.${id}`),
           }))}
           selected={state}
           onChange={(next) => setState(next as AdminQueueJobState)}
@@ -215,11 +219,11 @@ export function QueuesJobsPanel() {
         {!loading && !error && jobs ? (
           <>
             <p className="text-foreground-secondary mt-3 text-xs">
-              {t('adminQueues.showing', { shown: jobs.length, total })}
+              {t('admin:adminQueues.showing', { shown: jobs.length, total })}
             </p>
             {jobs.length === 0 ? (
               <p className="text-foreground-secondary mt-2 text-sm">
-                {t('adminQueues.empty')}
+                {t('admin:adminQueues.empty')}
               </p>
             ) : (
               <ul
@@ -245,10 +249,10 @@ export function QueuesJobsPanel() {
                         ? ` · ${job.subject.ownerUsername}`
                         : ''}
                       {job.state === 'active' && job.processedOn
-                        ? ` · ${t('adminQueues.runningFor', { age: ageLabel(job.processedOn) })}`
+                        ? ` · ${t('admin:adminQueues.runningFor', { age: ageLabel(job.processedOn) })}`
                         : ''}
                       {job.attemptsMade > 0
-                        ? ` · ${t('adminQueues.attempts', { count: job.attemptsMade })}`
+                        ? ` · ${t('admin:adminQueues.attempts', { count: job.attemptsMade })}`
                         : ''}
                     </p>
                     {job.failedReason ? (
@@ -264,7 +268,7 @@ export function QueuesJobsPanel() {
                           disabled={busyId === job.id}
                           onClick={() => void onRetry(job)}
                         >
-                          {t('adminQueues.retry')}
+                          {t('admin:adminQueues.retry')}
                         </Button>
                       ) : null}
                       <Button
@@ -274,7 +278,7 @@ export function QueuesJobsPanel() {
                         disabled={busyId === job.id}
                         onClick={() => setRemoveJob(job)}
                       >
-                        {t('adminQueues.remove')}
+                        {t('admin:adminQueues.remove')}
                       </Button>
                     </div>
                   </li>
@@ -290,9 +294,9 @@ export function QueuesJobsPanel() {
       <ConfirmDialog
         destructive
         isOpen={removeJob !== null}
-        title={t('adminQueues.removeTitle')}
-        description={t('adminQueues.removeDescription')}
-        confirmLabel={t('adminQueues.remove')}
+        title={t('admin:adminQueues.removeTitle')}
+        description={t('admin:adminQueues.removeDescription')}
+        confirmLabel={t('admin:adminQueues.remove')}
         onCancel={() => setRemoveJob(null)}
         onConfirm={() => void onConfirmRemove()}
       />

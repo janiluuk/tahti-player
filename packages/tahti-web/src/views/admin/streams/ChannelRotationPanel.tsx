@@ -62,7 +62,7 @@ function sortedForEditing(items: ProgrammeItem[]): ProgrammeItem[] {
 }
 
 export function ChannelRotationPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [slugInput, setSlugInput] = useState('');
   const [slug, setSlug] = useState<string | null>(null);
   const [settings, setSettings] = useState<AdminProgrammeSettings | null>(null);
@@ -124,8 +124,8 @@ export function ChannelRotationPanel() {
 
   return (
     <StudioPanel
-      title={t('channelRotationPanel.channel247Rotation')}
-      description={t('channelRotationPanel.whatAChannelPlaysWhile')}
+      title={t('admin:channelRotationPanel.channel247Rotation')}
+      description={t('admin:channelRotationPanel.whatAChannelPlaysWhile')}
     >
       <form
         className="flex flex-wrap items-end gap-2"
@@ -138,7 +138,7 @@ export function ChannelRotationPanel() {
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
-          label={t('channelRotationPanel.channelSlug')}
+          label={t('admin:channelRotationPanel.channelSlug')}
           value={slugInput}
           onChange={(event) => setSlugInput(event.target.value)}
           className="max-w-xs"
@@ -151,8 +151,8 @@ export function ChannelRotationPanel() {
         >
           <SearchIcon size={14} aria-hidden className="mr-1.5" />
           {loading
-            ? t('channelRotationPanelStates.loading')
-            : t('channelRotationPanelStates.openRotation')}
+            ? t('admin:channelRotationPanelStates.loading')
+            : t('admin:channelRotationPanelStates.openRotation')}
         </Button>
       </form>
 
@@ -167,28 +167,28 @@ export function ChannelRotationPanel() {
         <div className="mt-4 flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-4">
             <Toggle
-              label={t('channelRotationPanel.rotationOn')}
+              label={t('admin:channelRotationPanel.rotationOn')}
               checked={settings.fallbackEnabled}
               onChange={(checked) =>
                 setSettings({ ...settings, fallbackEnabled: checked })
               }
             />
             <Toggle
-              label={t('channelRotationPanel.newUploadsJoin')}
+              label={t('admin:channelRotationPanel.newUploadsJoin')}
               checked={settings.fallbackAutoEnroll}
               onChange={(checked) =>
                 setSettings({ ...settings, fallbackAutoEnroll: checked })
               }
             />
             <Toggle
-              label={t('channelRotationPanel.channelAnnouncements')}
+              label={t('admin:channelRotationPanel.channelAnnouncements')}
               checked={settings.announcementsEnabled}
               onChange={(checked) =>
                 setSettings({ ...settings, announcementsEnabled: checked })
               }
             />
             <Select
-              label={t('channelRotationPanel.order')}
+              label={t('admin:channelRotationPanel.order')}
               value={settings.fallbackMode}
               onValueChange={(value) =>
                 setSettings({
@@ -197,10 +197,13 @@ export function ChannelRotationPanel() {
                 })
               }
               options={[
-                { id: 'shuffle', label: t('channelRotationPanelMore.shuffle') },
+                {
+                  id: 'shuffle',
+                  label: t('admin:channelRotationPanelMore.shuffle'),
+                },
                 {
                   id: 'ordered',
-                  label: t('channelRotationPanelMore.inThisOrder'),
+                  label: t('admin:channelRotationPanelMore.inThisOrder'),
                 },
               ]}
               className="min-w-36"
@@ -212,7 +215,7 @@ export function ChannelRotationPanel() {
           </p>
 
           {items.length === 0 ? (
-            <PageEmpty title={t('empties.channelNoReadyTracks')} />
+            <PageEmpty title={t('admin:empties.channelNoReadyTracks')} />
           ) : (
             <ol className="divide-border divide-y">
               {items.map((item, index) => (
@@ -242,16 +245,19 @@ export function ChannelRotationPanel() {
                   </div>
                   <div className="flex items-center gap-1">
                     <Tooltip
-                      content={t('channelRotationPanelLabels.moveTitleUp', {
-                        title: item.title,
-                      })}
+                      content={t(
+                        'admin:channelRotationPanelLabels.moveTitleUp',
+                        {
+                          title: item.title,
+                        },
+                      )}
                       side="top"
                     >
                       <Button
                         size="icon-sm"
                         variant="text"
                         aria-label={t(
-                          'channelRotationPanelLabels.moveTitleUp',
+                          'admin:channelRotationPanelLabels.moveTitleUp',
                           { title: item.title },
                         )}
                         disabled={index === 0}
@@ -263,16 +269,19 @@ export function ChannelRotationPanel() {
                       </Button>
                     </Tooltip>
                     <Tooltip
-                      content={t('channelRotationPanelLabels.moveTitleDown', {
-                        title: item.title,
-                      })}
+                      content={t(
+                        'admin:channelRotationPanelLabels.moveTitleDown',
+                        {
+                          title: item.title,
+                        },
+                      )}
                       side="top"
                     >
                       <Button
                         size="icon-sm"
                         variant="text"
                         aria-label={t(
-                          'channelRotationPanelLabels.moveTitleDown',
+                          'admin:channelRotationPanelLabels.moveTitleDown',
                           { title: item.title },
                         )}
                         disabled={index === items.length - 1}
@@ -299,7 +308,7 @@ export function ChannelRotationPanel() {
             <SaveButton
               size="sm"
               saving={saving}
-              label={t('channelRotationPanelLabels.saveSlugSRotation', {
+              label={t('admin:channelRotationPanelLabels.saveSlugSRotation', {
                 slug,
               })}
               onClick={() => {

@@ -36,13 +36,13 @@ export function InstallsPanel({
   onMove: (install: AdminAddonInstall, direction: 'up' | 'down') => void;
   onRemove: (install: AdminAddonInstall) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   return (
     <div className="border-border mt-2 flex flex-col gap-4 border-t pt-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h3 className="font-semibold">
-            {t('installsPanel.adminSurfaceInstalls')}
+            {t('admin:installsPanel.adminSurfaceInstalls')}
           </h3>
           <p className="text-foreground-secondary text-sm">
             Explicit, ordered installs of Admin-scope add-ons onto a shared
@@ -54,22 +54,22 @@ export function InstallsPanel({
         </div>
         <Button type="button" size="sm" onClick={onOpenPicker}>
           <PlusIcon size={15} aria-hidden className="mr-1.5" />
-          {t('installsPanel.installWidget')}
+          {t('admin:installsPanel.installWidget')}
         </Button>
       </div>
       <Input
-        label={t('installsPanel.surface')}
+        label={t('admin:installsPanel.surface')}
         value={surface}
         onChange={(event) => onSurfaceChange(event.target.value)}
         className="max-w-xs"
-        description={t('installsPanel.freeformSurfaceIdEG')}
+        description={t('admin:installsPanel.freeformSurfaceIdEG')}
       />
       {error ? <InlineError>{error}</InlineError> : null}
       {loading ? (
-        <PageLoading label={t('loading.loadingInstalls')} />
+        <PageLoading label={t('admin:loading.loadingInstalls')} />
       ) : installs.length === 0 ? (
         <PageEmpty
-          title={t('installsPanelLabels.nothingInstalledOnSurfaceYet', {
+          title={t('admin:installsPanelLabels.nothingInstalledOnSurfaceYet', {
             surface,
           })}
         />
@@ -88,8 +88,8 @@ export function InstallsPanel({
                     color={install.enabled ? 'green' : 'orange'}
                   >
                     {install.enabled
-                      ? t('installsPanelStates.enabled')
-                      : t('installsPanelStates.disabled')}
+                      ? t('admin:installsPanelStates.enabled')
+                      : t('admin:installsPanelStates.disabled')}
                   </Badge>
                 </div>
                 <p className="text-foreground-secondary text-xs">
@@ -99,18 +99,18 @@ export function InstallsPanel({
               <Toggle
                 checked={install.enabled}
                 disabled={pending}
-                label={t('installsPanelLabels.enableNameOnSurface', {
+                label={t('admin:installsPanelLabels.enableNameOnSurface', {
                   name: install.widget.name,
                   surface,
                 })}
                 onChange={(checked) => onToggleEnabled(install, checked)}
               />
-              <Tooltip content={t('installsPanel.moveUp')} side="top">
+              <Tooltip content={t('admin:installsPanel.moveUp')} side="top">
                 <Button
                   type="button"
                   size="icon-sm"
                   variant="text"
-                  aria-label={t('installsPanelLabels.moveNameUp', {
+                  aria-label={t('admin:installsPanelLabels.moveNameUp', {
                     name: install.widget.name,
                   })}
                   disabled={pending || index === 0}
@@ -119,12 +119,12 @@ export function InstallsPanel({
                   <ArrowUpIcon size={16} aria-hidden />
                 </Button>
               </Tooltip>
-              <Tooltip content={t('installsPanel.moveDown')} side="top">
+              <Tooltip content={t('admin:installsPanel.moveDown')} side="top">
                 <Button
                   type="button"
                   size="icon-sm"
                   variant="text"
-                  aria-label={t('installsPanelLabels.moveNameDown', {
+                  aria-label={t('admin:installsPanelLabels.moveNameDown', {
                     name: install.widget.name,
                   })}
                   disabled={pending || index === installs.length - 1}
@@ -133,15 +133,18 @@ export function InstallsPanel({
                   <ArrowDownIcon size={16} aria-hidden />
                 </Button>
               </Tooltip>
-              <Tooltip content={t('installsPanel.remove')} side="top">
+              <Tooltip content={t('admin:installsPanel.remove')} side="top">
                 <Button
                   type="button"
                   size="icon-sm"
                   variant="text"
-                  aria-label={t('installsPanelLabels.removeNameFromSurface', {
-                    name: install.widget.name,
-                    surface,
-                  })}
+                  aria-label={t(
+                    'admin:installsPanelLabels.removeNameFromSurface',
+                    {
+                      name: install.widget.name,
+                      surface,
+                    },
+                  )}
                   disabled={pending}
                   onClick={() => onRemove(install)}
                 >

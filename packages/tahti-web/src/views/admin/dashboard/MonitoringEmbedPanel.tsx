@@ -176,7 +176,7 @@ function useKeepScrollWhenFrameGrabsFocus(
 }
 
 function OpenGrafanaButton({ href }: { href: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   return (
     <ButtonAnchor
       href={href}
@@ -185,14 +185,14 @@ function OpenGrafanaButton({ href }: { href: string }) {
       size="sm"
       variant="default"
     >
-      {t('adminMonitoring.openGrafana')}
+      {t('admin:adminMonitoring.openGrafana')}
       <ExternalLinkIcon size={12} aria-hidden className="ml-1" />
     </ButtonAnchor>
   );
 }
 
 export function MonitoringEmbedPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const vitalUid = GRAFANA_DASHBOARDS.vital.uid;
   const embedSrc = grafanaDashboardEmbedUrl(vitalUid);
   const vitalHref = grafanaDashboardUrl(vitalUid);
@@ -205,7 +205,7 @@ export function MonitoringEmbedPanel() {
   return (
     <div id="monitoring" className="flex scroll-mt-20 flex-col gap-4">
       <StudioPanel
-        title={t('adminMonitoring.grafanaDashboards')}
+        title={t('admin:adminMonitoring.grafanaDashboards')}
         icon={GaugeIcon}
         compact
         action={<OpenGrafanaButton href={vitalHref} />}
@@ -232,7 +232,7 @@ export function MonitoringEmbedPanel() {
             size="sm"
             variant="secondary"
           >
-            {t('adminMonitoring.grafanaExploreLoki')}
+            {t('admin:adminMonitoring.grafanaExploreLoki')}
             <ExternalLinkIcon size={12} aria-hidden className="ml-1" />
           </ButtonAnchor>
           <ButtonLink
@@ -241,15 +241,17 @@ export function MonitoringEmbedPanel() {
             size="sm"
             variant="text"
           >
-            {t('adminMonitoring.fullLogsPage')}
+            {t('admin:adminMonitoring.fullLogsPage')}
           </ButtonLink>
         </div>
       </StudioPanel>
 
       <StudioPanel
-        title={t('adminMonitoring.vitalServicesGrafana')}
+        title={t('admin:adminMonitoring.vitalServicesGrafana')}
         description={
-          showFrame ? t('adminMonitoring.grafanaEmbedsNeedYouSigned') : null
+          showFrame
+            ? t('admin:adminMonitoring.grafanaEmbedsNeedYouSigned')
+            : null
         }
         compact
       >
@@ -257,13 +259,13 @@ export function MonitoringEmbedPanel() {
           <>
             {state === 'timeout' ? (
               <Alert tone="warning" className="mb-3">
-                {t('adminMonitoring.grafanaEmbedDidNotLoad')}
+                {t('admin:adminMonitoring.grafanaEmbedDidNotLoad')}
               </Alert>
             ) : null}
             <div className="border-border bg-background-secondary aspect-[4/3] w-full overflow-hidden rounded-md border sm:aspect-[16/10]">
               <iframe
                 ref={frameRef}
-                title={t('adminMonitoring.tahtiVitalServicesGrafana')}
+                title={t('admin:adminMonitoring.tahtiVitalServicesGrafana')}
                 src={embedSrc}
                 className="h-full w-full border-0"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -280,7 +282,7 @@ export function MonitoringEmbedPanel() {
               variant="text"
               className="mt-2 !px-0"
             >
-              {t('adminMonitoring.openFullVitalServicesDashboard')}
+              {t('admin:adminMonitoring.openFullVitalServicesDashboard')}
               <ExternalLinkIcon size={12} aria-hidden className="ml-1" />
             </ButtonAnchor>
           </>
@@ -291,8 +293,8 @@ export function MonitoringEmbedPanel() {
           >
             <Alert tone="warning">
               {state === 'blocked'
-                ? t('adminMonitoring.grafanaEmbedBlocked', { host })
-                : t('adminMonitoring.grafanaUnreachable', { host })}
+                ? t('admin:adminMonitoring.grafanaEmbedBlocked', { host })
+                : t('admin:adminMonitoring.grafanaUnreachable', { host })}
             </Alert>
             <OpenGrafanaButton href={vitalHref} />
           </div>
@@ -300,7 +302,7 @@ export function MonitoringEmbedPanel() {
       </StudioPanel>
 
       <StudioPanel
-        title={t('adminMonitoring.services')}
+        title={t('admin:adminMonitoring.services')}
         icon={ServerIcon}
         compact
       >
@@ -338,7 +340,7 @@ export function MonitoringEmbedPanel() {
                     variant="text"
                     className="!px-2"
                   >
-                    {t('adminMonitoring.grafanaLogs')}
+                    {t('admin:adminMonitoring.grafanaLogs')}
                   </ButtonAnchor>
                   <ButtonLink
                     to="/admin/logs"
@@ -350,7 +352,7 @@ export function MonitoringEmbedPanel() {
                     variant="text"
                     className="!px-2"
                   >
-                    {t('adminMonitoring.appLogs')}
+                    {t('admin:adminMonitoring.appLogs')}
                   </ButtonLink>
                 </div>
               </li>

@@ -33,17 +33,17 @@ import { ModerationTabs } from '../ModerationTabs';
 const FILTER_DEFS: {
   id: AdminContentReportStatus | 'all';
   labelKey:
-    | 'adminContentReports.filterAll'
-    | 'adminContentReports.filterOpen'
-    | 'adminContentReports.filterReviewing'
-    | 'adminContentReports.filterActioned'
-    | 'adminContentReports.filterDismissed';
+    | 'admin:adminContentReports.filterAll'
+    | 'admin:adminContentReports.filterOpen'
+    | 'admin:adminContentReports.filterReviewing'
+    | 'admin:adminContentReports.filterActioned'
+    | 'admin:adminContentReports.filterDismissed';
 }[] = [
-  { id: 'all', labelKey: 'adminContentReports.filterAll' },
-  { id: 'OPEN', labelKey: 'adminContentReports.filterOpen' },
-  { id: 'REVIEWING', labelKey: 'adminContentReports.filterReviewing' },
-  { id: 'ACTIONED', labelKey: 'adminContentReports.filterActioned' },
-  { id: 'DISMISSED', labelKey: 'adminContentReports.filterDismissed' },
+  { id: 'all', labelKey: 'admin:adminContentReports.filterAll' },
+  { id: 'OPEN', labelKey: 'admin:adminContentReports.filterOpen' },
+  { id: 'REVIEWING', labelKey: 'admin:adminContentReports.filterReviewing' },
+  { id: 'ACTIONED', labelKey: 'admin:adminContentReports.filterActioned' },
+  { id: 'DISMISSED', labelKey: 'admin:adminContentReports.filterDismissed' },
 ];
 
 const FILTER_TAB_ICONS = {
@@ -57,14 +57,14 @@ const FILTER_TAB_ICONS = {
 /** What the report points at: a link to its page and, for a comment, the
  * text. Older API versions send none of these fields. */
 function ReportTarget({ report }: { report: AdminContentReportRow }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   if (report.targetLabel === undefined) {
     return null;
   }
   if (!report.targetLabel || !report.targetUrl) {
     return (
       <p className="text-foreground-secondary text-xs">
-        {t('adminContentReports.itemRemoved')}
+        {t('admin:adminContentReports.itemRemoved')}
       </p>
     );
   }
@@ -97,7 +97,7 @@ function ReportActions({
   report: AdminContentReportRow;
   onDone: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [note, setNote] = useState('');
   const [pending, setPending] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -107,10 +107,10 @@ function ReportActions({
     return (
       <div className="text-foreground-secondary text-xs">
         {report.status === 'ACTIONED'
-          ? t('adminContentReports.statusActioned')
-          : t('adminContentReports.statusDismissed')}
+          ? t('admin:adminContentReports.statusActioned')
+          : t('admin:adminContentReports.statusDismissed')}
         {report.resolvedByDisplayName
-          ? ` ${t('adminContentReports.resolvedBy', {
+          ? ` ${t('admin:adminContentReports.resolvedBy', {
               name: report.resolvedByDisplayName,
             })}`
           : ''}
@@ -158,13 +158,13 @@ function ReportActions({
       void resolveContentReport(
         report.id,
         'ACTIONED',
-        note.trim() || t('adminContentReports.defaultNote'),
+        note.trim() || t('admin:adminContentReports.defaultNote'),
       ).then((resolved) => {
         setPending(false);
         setConfirmingDelete(false);
         if (!resolved.ok) {
           setError(
-            t('adminContentReports.commentDeletedStillOpen', {
+            t('admin:adminContentReports.commentDeletedStillOpen', {
               error: resolved.error,
             }),
           );
@@ -178,8 +178,8 @@ function ReportActions({
   return (
     <div className="flex flex-col gap-1.5">
       <Input
-        aria-label={t('adminContentReports.resolutionNoteAria')}
-        placeholder={t('adminContentReports.resolutionNotePlaceholder')}
+        aria-label={t('admin:adminContentReports.resolutionNoteAria')}
+        placeholder={t('admin:adminContentReports.resolutionNotePlaceholder')}
         value={note}
         onChange={(e) => setNote(e.target.value)}
         className="h-7 max-w-xs text-xs"
@@ -194,7 +194,7 @@ function ReportActions({
             onClick={() => resolve('REVIEWING')}
           >
             <Clock3Icon size={14} aria-hidden />
-            {t('contentReportsTab.startReview')}
+            {t('admin:contentReportsTab.startReview')}
           </Button>
         )}
         <Button
@@ -204,7 +204,7 @@ function ReportActions({
           onClick={() => resolve('ACTIONED')}
         >
           <CheckCircle2Icon size={14} aria-hidden />
-          {t('contentReportsTab.markActioned')}
+          {t('admin:contentReportsTab.markActioned')}
         </Button>
         <Button
           className="gap-1.5"
@@ -214,7 +214,7 @@ function ReportActions({
           onClick={() => resolve('DISMISSED')}
         >
           <XCircleIcon size={14} aria-hidden />
-          {t('contentReportsTab.dismiss')}
+          {t('admin:contentReportsTab.dismiss')}
         </Button>
         {canDeleteComment ? (
           <Button
@@ -227,14 +227,14 @@ function ReportActions({
           >
             <Trash2Icon size={14} aria-hidden />
             {confirmingDelete
-              ? t('adminContentReports.confirmDelete')
-              : t('adminContentReports.deleteComment')}
+              ? t('admin:adminContentReports.confirmDelete')
+              : t('admin:adminContentReports.deleteComment')}
           </Button>
         ) : null}
       </div>
       {confirmingDelete ? (
         <p className="text-foreground-secondary text-xs">
-          {t('contentReportsTab.theCommenterIsNotifiedThat')}
+          {t('admin:contentReportsTab.theCommenterIsNotifiedThat')}
         </p>
       ) : null}
       {error ? <InlineError textSize="xs">{error}</InlineError> : null}
@@ -247,25 +247,28 @@ type TargetFilter = AdminContentReportRow['targetType'] | 'all';
 const TARGET_DEFS: {
   id: TargetFilter;
   labelKey:
-    | 'adminContentReports.typeEverything'
-    | 'adminContentReports.typeTracks'
-    | 'adminContentReports.typeReleases'
-    | 'adminContentReports.typeChannels'
-    | 'adminContentReports.typeCollections'
-    | 'adminContentReports.typeComments'
-    | 'adminContentReports.typeMotionComments'
-    | 'adminContentReports.typeDiscussionReplies';
+    | 'admin:adminContentReports.typeEverything'
+    | 'admin:adminContentReports.typeTracks'
+    | 'admin:adminContentReports.typeReleases'
+    | 'admin:adminContentReports.typeChannels'
+    | 'admin:adminContentReports.typeCollections'
+    | 'admin:adminContentReports.typeComments'
+    | 'admin:adminContentReports.typeMotionComments'
+    | 'admin:adminContentReports.typeDiscussionReplies';
 }[] = [
-  { id: 'all', labelKey: 'adminContentReports.typeEverything' },
-  { id: 'SOUND_ITEM', labelKey: 'adminContentReports.typeTracks' },
-  { id: 'RELEASE', labelKey: 'adminContentReports.typeReleases' },
-  { id: 'CHANNEL', labelKey: 'adminContentReports.typeChannels' },
-  { id: 'COLLECTION', labelKey: 'adminContentReports.typeCollections' },
-  { id: 'COMMENT', labelKey: 'adminContentReports.typeComments' },
-  { id: 'MOTION_COMMENT', labelKey: 'adminContentReports.typeMotionComments' },
+  { id: 'all', labelKey: 'admin:adminContentReports.typeEverything' },
+  { id: 'SOUND_ITEM', labelKey: 'admin:adminContentReports.typeTracks' },
+  { id: 'RELEASE', labelKey: 'admin:adminContentReports.typeReleases' },
+  { id: 'CHANNEL', labelKey: 'admin:adminContentReports.typeChannels' },
+  { id: 'COLLECTION', labelKey: 'admin:adminContentReports.typeCollections' },
+  { id: 'COMMENT', labelKey: 'admin:adminContentReports.typeComments' },
+  {
+    id: 'MOTION_COMMENT',
+    labelKey: 'admin:adminContentReports.typeMotionComments',
+  },
   {
     id: 'DISCUSSION_POST',
-    labelKey: 'adminContentReports.typeDiscussionReplies',
+    labelKey: 'admin:adminContentReports.typeDiscussionReplies',
   },
 ];
 
@@ -273,7 +276,7 @@ const TARGET_DEFS: {
  * AdminModerationView). Anonymous reports of channels, releases, archive
  * items, and collections — reporting needs no account. */
 export function ContentReportsTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [filter, setFilter] = useState<AdminContentReportStatus | 'all'>(
     'OPEN',
   );
@@ -294,7 +297,7 @@ export function ContentReportsTab() {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-foreground-secondary text-sm">
-        {t('contentReportsTab.anonymousReportsOfChannelsReleases')}
+        {t('admin:contentReportsTab.anonymousReportsOfChannelsReleases')}
       </p>
 
       <ModerationTabs
@@ -304,12 +307,12 @@ export function ContentReportsTab() {
           label: t(item.labelKey),
           icon: FILTER_TAB_ICONS[item.id],
         }))}
-        ariaLabel={t('adminContentReports.statusAria')}
+        ariaLabel={t('admin:adminContentReports.statusAria')}
         onChange={(id) => setFilter(id as AdminContentReportStatus | 'all')}
       />
 
       <Select
-        label={t('adminContentReports.reported')}
+        label={t('admin:adminContentReports.reported')}
         value={target}
         onValueChange={(value) => setTarget(value as TargetFilter)}
         options={TARGET_DEFS.map((item) => ({
@@ -321,9 +324,9 @@ export function ContentReportsTab() {
 
       <StudioPanel>
         {loading ? (
-          <PageLoading label={t('adminContentReports.loading')} />
+          <PageLoading label={t('admin:adminContentReports.loading')} />
         ) : reports.length === 0 ? (
-          <PageEmpty title={t('adminContentReports.empty')} />
+          <PageEmpty title={t('admin:adminContentReports.empty')} />
         ) : (
           <ul className="divide-border divide-y">
             {reports.map((r) => (
@@ -340,7 +343,7 @@ export function ContentReportsTab() {
                   </div>
                   <ReportTarget report={r} />
                   <div className="text-foreground-secondary text-xs">
-                    {r.details ?? t('adminContentReports.noDetails')} ·{' '}
+                    {r.details ?? t('admin:adminContentReports.noDetails')} ·{' '}
                     <ListingDate value={r.createdAt} />
                   </div>
                 </div>

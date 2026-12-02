@@ -31,7 +31,7 @@ function formatDuration(durationSec: number | null | undefined): string {
 }
 
 export function AdminContentView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [data, setData] = useState<AdminContentOverview | null>(null);
 
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -52,7 +52,7 @@ export function AdminContentView() {
         <AdminPageLayout current="/admin/content">
           <div className="flex flex-col gap-6">
             <ViewShell
-              title={t('adminContentView.catalog')}
+              title={t('admin:adminContentView.catalog')}
               subtitle={t('adminPages.contentDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
@@ -64,17 +64,19 @@ export function AdminContentView() {
                   variant="secondary"
                 >
                   <ListMusicIcon size={15} aria-hidden />{' '}
-                  {t('adminContentView.topLists')}
+                  {t('admin:adminContentView.topLists')}
                 </ButtonLink>
               </div>
               {!data ? (
                 <StudioPanel>
-                  <PageLoading label={t('loading.loadingContentOverview')} />
+                  <PageLoading
+                    label={t('admin:loading.loadingContentOverview')}
+                  />
                 </StudioPanel>
               ) : loadError ? (
                 <StudioPanel>
                   <PageError
-                    title={t('loadErrors.couldNotLoadTheContentOverview')}
+                    title={t('admin:loadErrors.couldNotLoadTheContentOverview')}
                     description={loadError}
                     onRetry={() => {
                       setData(null);
@@ -106,13 +108,13 @@ export function AdminContentView() {
                   </div>
                   <div className="grid gap-6 lg:grid-cols-2">
                     <StudioPanel
-                      title={t('adminContentView.latestContent')}
+                      title={t('admin:adminContentView.latestContent')}
                       description={t(
-                        'adminContentView.theNewestTracksShowsReleases',
+                        'admin:adminContentView.theNewestTracksShowsReleases',
                       )}
                     >
                       {data.latestContent.length === 0 ? (
-                        <PageEmpty title={t('empties.noContentAdded')} />
+                        <PageEmpty title={t('admin:empties.noContentAdded')} />
                       ) : (
                         <ul className="divide-border divide-y">
                           {data.latestContent.map((item) => (
@@ -148,13 +150,17 @@ export function AdminContentView() {
                       )}
                     </StudioPanel>
                     <StudioPanel
-                      title={t('adminContentView.latestRecordedBroadcasts')}
+                      title={t(
+                        'admin:adminContentView.latestRecordedBroadcasts',
+                      )}
                       description={t(
-                        'adminContentView.recentBroadcastsCapturedByThe',
+                        'admin:adminContentView.recentBroadcastsCapturedByThe',
                       )}
                     >
                       {data.latestBroadcasts.length === 0 ? (
-                        <PageEmpty title={t('empties.noRecordedBroadcasts')} />
+                        <PageEmpty
+                          title={t('admin:empties.noRecordedBroadcasts')}
+                        />
                       ) : (
                         <ul className="divide-border divide-y">
                           {data.latestBroadcasts.map((broadcast) => (

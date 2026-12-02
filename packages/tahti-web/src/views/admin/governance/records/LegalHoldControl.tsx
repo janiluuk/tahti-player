@@ -23,7 +23,7 @@ export function LegalHoldControl({
   legalHoldAt?: string | null;
   legalHoldReason?: string | null;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [held, setHeld] = useState(Boolean(legalHoldAt));
   const [heldReason, setHeldReason] = useState(legalHoldReason ?? null);
   const [writing, setWriting] = useState(false);
@@ -52,7 +52,7 @@ export function LegalHoldControl({
       {held ? (
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <Badge variant="pill" color="red">
-            {t('legalHold.onLegalHold')}
+            {t('admin:legalHold.onLegalHold')}
           </Badge>
           {heldReason ? (
             <span className="text-foreground-secondary">{heldReason}</span>
@@ -61,10 +61,12 @@ export function LegalHoldControl({
             size="xs"
             variant="secondary"
             disabled={busy}
-            aria-label={t('legalHoldControlLabels.releaseHoldTitle', { title })}
+            aria-label={t('admin:legalHoldControlLabels.releaseHoldTitle', {
+              title,
+            })}
             onClick={() => apply(null)}
           >
-            {t('legalHold.releaseHold')}
+            {t('admin:legalHold.releaseHold')}
           </Button>
         </div>
       ) : writing ? (
@@ -76,13 +78,13 @@ export function LegalHoldControl({
           }}
         >
           <Input
-            label={t('legalHold.reasonForTheHold')}
+            label={t('admin:legalHold.reasonForTheHold')}
             value={reason}
             maxLength={500}
             onChange={(e) => setReason(e.target.value)}
           />
           <Button type="submit" size="sm" disabled={busy || !reason.trim()}>
-            {t('legalHold.hold')}
+            {t('admin:legalHold.hold')}
           </Button>
           <Button
             type="button"
@@ -91,7 +93,7 @@ export function LegalHoldControl({
             disabled={busy}
             onClick={() => setWriting(false)}
           >
-            {t('legalHold.cancel')}
+            {t('admin:legalHold.cancel')}
           </Button>
         </form>
       ) : (
@@ -99,10 +101,12 @@ export function LegalHoldControl({
           size="xs"
           variant="secondary"
           className="w-fit"
-          aria-label={t('legalHoldControlLabels.legalHoldTitle', { title })}
+          aria-label={t('admin:legalHoldControlLabels.legalHoldTitle', {
+            title,
+          })}
           onClick={() => setWriting(true)}
         >
-          {t('legalHold.legalHold')}
+          {t('admin:legalHold.legalHold')}
         </Button>
       )}
       {error ? <InlineError textSize="xs">{error}</InlineError> : null}

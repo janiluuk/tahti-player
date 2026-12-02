@@ -40,7 +40,7 @@ export function ContainerLogsPanel({
   title,
   heightClassName = 'h-[50vh]',
 }: ContainerLogsPanelProps) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [entries, setEntries] = useState<AdminLogEntry[]>([]);
   const [lokiReachable, setLokiReachable] = useState(true);
   const [loading, setLoading] = useState(true);
@@ -70,13 +70,13 @@ export function ContainerLogsPanel({
     <StudioPanel title={title}>
       {!lokiReachable && (
         <Alert tone="error" className="mb-3">
-          {t('containerLogsPanelText.couldNotReachTheLogging')}
+          {t('admin:containerLogsPanelText.couldNotReachTheLogging')}
         </Alert>
       )}
       {loading ? (
-        <PageLoading label={t('loading.loadingLogs')} />
+        <PageLoading label={t('admin:loading.loadingLogs')} />
       ) : logs.length === 0 ? (
-        <PageEmpty title={t('empties.noLogLinesInTheLast')} />
+        <PageEmpty title={t('admin:empties.noLogLinesInTheLast')} />
       ) : (
         <div className={heightClassName}>
           <LogViewer.Root

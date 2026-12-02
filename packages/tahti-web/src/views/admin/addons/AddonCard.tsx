@@ -38,7 +38,7 @@ export function AddonCard({
   onEdit: (addon: AdminAddon) => void;
   onDelete: (addon: AdminAddon) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   return (
     <article className="border-border bg-background-secondary/40 flex min-w-0 flex-wrap gap-4 rounded-xl border p-4">
       <div className="border-border bg-background flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border">
@@ -61,7 +61,7 @@ export function AddonCard({
           </Badge>
           {addon.status === 'APPROVED' && addon.enabledByDefault && (
             <Badge variant="pill" color="cyan">
-              {t('addonCardText.defaultOn')}
+              {t('admin:addonCardText.defaultOn')}
             </Badge>
           )}
         </div>
@@ -92,12 +92,12 @@ export function AddonCard({
         <EditIconButton
           type="button"
           variant="text"
-          label={t('addonCardLabels.editName', { name: addon.name })}
+          label={t('admin:addonCardLabels.editName', { name: addon.name })}
           disabled={pending}
           onClick={() => onEdit(addon)}
         />
         <Tooltip
-          content={t('addonCardLabels.publishAVersionOfName', {
+          content={t('admin:addonCardLabels.publishAVersionOfName', {
             name: addon.name,
           })}
           side="top"
@@ -106,7 +106,7 @@ export function AddonCard({
             type="button"
             size="icon-sm"
             variant="text"
-            aria-label={t('addonCardLabels.publishAVersionOfName', {
+            aria-label={t('admin:addonCardLabels.publishAVersionOfName', {
               name: addon.name,
             })}
             disabled={pending}
@@ -118,7 +118,7 @@ export function AddonCard({
         {addon.status === 'PENDING' && (
           <>
             <Tooltip
-              content={t('addonCardLabels.approveNameTheAuthorIs', {
+              content={t('admin:addonCardLabels.approveNameTheAuthorIs', {
                 name: addon.name,
               })}
               side="top"
@@ -127,7 +127,7 @@ export function AddonCard({
                 type="button"
                 size="icon-sm"
                 variant="text"
-                aria-label={t('addonCardLabels.approveName', {
+                aria-label={t('admin:addonCardLabels.approveName', {
                   name: addon.name,
                 })}
                 disabled={pending}
@@ -137,14 +137,16 @@ export function AddonCard({
               </Button>
             </Tooltip>
             <Tooltip
-              content={t('addonCardLabels.rejectName', { name: addon.name })}
+              content={t('admin:addonCardLabels.rejectName', {
+                name: addon.name,
+              })}
               side="top"
             >
               <Button
                 type="button"
                 size="icon-sm"
                 variant="text"
-                aria-label={t('addonCardLabels.rejectName', {
+                aria-label={t('admin:addonCardLabels.rejectName', {
                   name: addon.name,
                 })}
                 disabled={pending}
@@ -157,14 +159,18 @@ export function AddonCard({
         )}
         {addon.status === 'APPROVED' && (
           <Tooltip
-            content={t('addonCardLabels.manageName', { name: addon.name })}
+            content={t('admin:addonCardLabels.manageName', {
+              name: addon.name,
+            })}
             side="top"
           >
             <Button
               type="button"
               size="icon-sm"
               variant="text"
-              aria-label={t('addonCardLabels.manageName', { name: addon.name })}
+              aria-label={t('admin:addonCardLabels.manageName', {
+                name: addon.name,
+              })}
               onClick={() => onManage(addon)}
             >
               <SettingsIcon size={16} aria-hidden />
@@ -172,14 +178,16 @@ export function AddonCard({
           </Tooltip>
         )}
         <Tooltip
-          content={t('addonCardLabels.deleteName', { name: addon.name })}
+          content={t('admin:addonCardLabels.deleteName', { name: addon.name })}
           side="top"
         >
           <Button
             type="button"
             size="icon-sm"
             variant="text"
-            aria-label={t('addonCardLabels.deleteName', { name: addon.name })}
+            aria-label={t('admin:addonCardLabels.deleteName', {
+              name: addon.name,
+            })}
             disabled={pending}
             onClick={() => onDelete(addon)}
           >

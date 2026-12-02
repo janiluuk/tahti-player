@@ -43,7 +43,7 @@ function currentMonth(now = new Date()): { start: string; end: string } {
 }
 
 function LedgerEntryForm({ onSaved }: { onSaved: () => void }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const month = currentMonth();
   const [category, setCategory] = useState<string>(LEDGER_CATEGORIES[0]);
   const [amount, setAmount] = useState('');
@@ -81,7 +81,7 @@ function LedgerEntryForm({ onSaved }: { onSaved: () => void }) {
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <Select
-          label={t('ledger.category')}
+          label={t('admin:ledger.category')}
           value={category}
           onValueChange={setCategory}
           options={LEDGER_CATEGORIES.map((ledgerCategory) => ({
@@ -90,37 +90,37 @@ function LedgerEntryForm({ onSaved }: { onSaved: () => void }) {
           }))}
         />
         <Input
-          label={t('ledger.amount')}
+          label={t('admin:ledger.amount')}
           inputMode="decimal"
           value={amount}
           onChange={(event) => setAmount(event.target.value)}
           description={
             isLedgerOutflow(category)
-              ? t('ledgerPanelStates.recordedAsACost')
-              : t('ledgerPanelStates.recordedAsIncome')
+              ? t('admin:ledgerPanelStates.recordedAsACost')
+              : t('admin:ledgerPanelStates.recordedAsIncome')
           }
         />
         <Input
           type="date"
-          label={t('ledger.periodStart')}
+          label={t('admin:ledger.periodStart')}
           value={periodStart}
           onChange={(event) => setPeriodStart(event.target.value)}
         />
         <Input
           type="date"
-          label={t('ledger.periodEnd')}
+          label={t('admin:ledger.periodEnd')}
           value={periodEnd}
           onChange={(event) => setPeriodEnd(event.target.value)}
         />
       </div>
       <Input
-        label={t('ledger.description')}
+        label={t('admin:ledger.description')}
         value={description}
         onChange={(event) => setDescription(event.target.value)}
       />
       <Input
-        label={t('ledger.referenceOptional')}
-        description={t('ledger.invoiceOrBankReference')}
+        label={t('admin:ledger.referenceOptional')}
+        description={t('admin:ledger.invoiceOrBankReference')}
         value={externalRef}
         onChange={(event) => setExternalRef(event.target.value)}
       />
@@ -130,7 +130,7 @@ function LedgerEntryForm({ onSaved }: { onSaved: () => void }) {
           size="sm"
           disabled={!amount.trim() || !description.trim()}
           saving={saving}
-          label={t('ledger.saveEntry')}
+          label={t('admin:ledger.saveEntry')}
           type="submit"
         />
       </div>
@@ -149,16 +149,16 @@ export function LedgerPanel({
   onYearChange: (year: number) => void;
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [showForm, setShowForm] = useState(false);
 
   return (
     <StudioPanel
-      title={t('ledger.ledgerEntries')}
+      title={t('admin:ledger.ledgerEntries')}
       action={
         <div className="flex flex-wrap items-center gap-2">
           <Select
-            label={t('ledger.year')}
+            label={t('admin:ledger.year')}
             value={String(year)}
             onValueChange={(value) => onYearChange(Number(value))}
             options={ledgerYears().map((option) => ({
@@ -174,13 +174,13 @@ export function LedgerPanel({
             variant="secondary"
           >
             <DownloadIcon size={14} aria-hidden className="mr-1.5" />
-            {t('ledger.exportCsv')}
+            {t('admin:ledger.exportCsv')}
           </ButtonAnchor>
           <Tooltip
             content={
               showForm
-                ? t('ledgerPanelStates.cancelEntry')
-                : t('ledgerPanelStates.addEntry')
+                ? t('admin:ledgerPanelStates.cancelEntry')
+                : t('admin:ledgerPanelStates.addEntry')
             }
             side="top"
           >
@@ -190,8 +190,8 @@ export function LedgerPanel({
               onClick={() => setShowForm((v) => !v)}
               aria-label={
                 showForm
-                  ? t('ledgerPanelStates.cancelEntry')
-                  : t('ledgerPanelStates.addEntry')
+                  ? t('admin:ledgerPanelStates.cancelEntry')
+                  : t('admin:ledgerPanelStates.addEntry')
               }
             >
               {showForm ? (
@@ -215,7 +215,7 @@ export function LedgerPanel({
 
       {entries.length === 0 ? (
         <PageEmpty
-          title={t('ledgerPanelLabels.noLedgerEntriesForYear', { year })}
+          title={t('admin:ledgerPanelLabels.noLedgerEntriesForYear', { year })}
         />
       ) : (
         <ul className="divide-border divide-y">
