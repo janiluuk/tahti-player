@@ -43,10 +43,10 @@ export const READY_PLUGIN_HELP: PluginHelpEntry[] = [
     name: 'Soulseek',
     category: 'Import',
     state: 'partial',
-    stateLabel: 'Desktop planned',
+    stateLabel: 'Setup only',
     description:
-      'Search and download from Soulseek into your local library from the desktop player. The browser cannot speak the Soulseek protocol, and Tahti does not relay peer-to-peer traffic.',
-    help: 'Settings → Add-ons → Import → Soulseek → Configure. Test connection stays disabled until the native desktop bridge ships. Local audio from disk is Library → Local files in the Tahti Player desktop app.',
+      'Connects the desktop player to Soulseek with your own account. Search and download into your local library come next. The browser cannot speak the Soulseek protocol, and Tahti does not relay peer-to-peer traffic.',
+    help: 'In the Tahti Player desktop app: Settings → Add-ons → Import → Soulseek → Configure. Enter your Soulseek username, password and listen port, run Test connection, Save, then switch on Enable Soulseek. The password stays in your system keychain.',
   },
   {
     name: 'Stash',

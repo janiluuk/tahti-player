@@ -9,6 +9,7 @@ import type { NativeCatalog } from './native-library/catalog';
 import type { NativeItunesImport } from './native-library/itunesImport';
 import type { NativePlaylists } from './native-library/playlists';
 import type { NativeProviderImport } from './native-library/providerImport';
+import type { NativeSoulseek } from './native-library/soulseek';
 import type {
   NativeFacetFilter,
   NativeFacetGroup,
@@ -125,6 +126,8 @@ export type TahtiNativeLibrary = {
   providerImport?: NativeProviderImport;
   /** Imports an iTunes / Music.app library XML. Missing in older desktop builds. */
   itunesImport?: NativeItunesImport;
+  /** Soulseek add-on settings and connection test. Missing in older desktop builds. */
+  soulseek?: NativeSoulseek;
   /** Finds embedded artwork for tracks that have none. Missing in older desktop builds. */
   artworkBackfill?: NativeArtworkBackfill;
 };
