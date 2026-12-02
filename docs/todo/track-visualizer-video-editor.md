@@ -41,11 +41,26 @@ Checked with the GitHub API; no code was copied.
 
 Still the user's call: whether to go ahead once the licence is confirmed, and whether PixiJS alongside three.js is acceptable in tahti-web's bundle (lazy-loaded with the editor route, so it doesn't touch initial JS).
 
+## WebCodecs export spike (2026-12-02)
+
+Done outside the app (a throwaway page plus a Playwright runner; no code in the repo). Setup: a fixed 30 s, 48 kHz stereo clip synthesised from a seeded generator (kick, bass, hats, pad); offline analysis per frame (2048-point FFT, 64 log bands, RMS, decay smoothing); each frame drawn on a 1920×1080 `OffscreenCanvas` (2D: gradient, 64 bars, pulsing circle, 120 particles, timecode); `VideoFrame` with timestamp `f × 1e6 / 30`; `VideoEncoder` H.264 High `avc1.640028`, 8 Mbit/s, 30 fps, keyframe every 2 s, back-pressure at `encodeQueueSize > 4`; `AudioEncoder` AAC-LC `mp4a.40.2` 192 kbit/s (Opus when AAC is not offered), 1024-frame `AudioData` blocks; muxed with `mp4-muxer` 5.2.1 (`fastStart: 'in-memory'`, `ArrayBufferTarget`). Machine: Apple M1 Pro, 32 GB, macOS 26.6.1.
+
+| Run | Encoder | Export time (in page) | Video stage | Audio stage | File | Browser process tree RSS (idle → peak) | Largest single process | JS heap peak |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Headless Chrome 158, `prefer-hardware` (3 runs) | H.264 + AAC | 5.5 s | 4.6 s | 0.3 s | 24.7 MB | 635 → 1252-1280 MB | 537-547 MB | 101 MB |
+| Headless Chrome 158, `prefer-software` (2 runs) | H.264 + AAC | 5.8 / 7.3 s | 5.0 / 6.4 s | 0.3 s | 24.3 MB | 632 → 1221-1408 MB | 578-706 MB | 100-104 MB |
+| Playwright Firefox 155 (headless, 1 run) | H.264 + Opus (no AAC encoder) | 5.7 s | 4.8 s (3.6 s of it drawing) | 0.3 s | 18.1 MB | 1019 → 1217 MB | 513 MB | n/a |
+
+- About 5.5× faster than real time for 30 s at 1080p30; analysis of the clip is 0.5 s, Canvas 2D drawing about 0.2 s in Chrome. Memory added by the export is about 0.6-0.8 GB across Chrome's processes, most of it outside the JS heap (encoder and frame buffers); the finished file is held in memory until saved, so a 4K or long export should stream to a file (`FileSystemWritableFileStream` target) instead of `ArrayBufferTarget`.
+- **Deterministic:** the rendered pixels (SHA-256 of frames 0, 450, 899) matched on every Chrome run, and the decoded video of two hardware runs had the same MD5 (`ffmpeg -f md5`). Files differed only in about 10 header bytes, the MP4 creation/modification times the muxer stamps; zero or fix those for byte-identical output. Hardware and software encodes differ from each other, so determinism holds per encoder, not across machines.
+- `ffprobe`: H.264 High 1920×1080, 900 frames, 30.000 s; AAC-LC 48 kHz stereo, 30.08 s (encoder priming/padding; trim with an edit list if it matters). Plays and decodes cleanly with ffmpeg.
+- **Browser support, tested here:** Chrome 158 (H.264 + AAC, hardware and software) and Playwright's Firefox 155 build (H.264 + Opus; AAC encoding is not offered). **Not tested:** Safari/WebKit (no WebKit build on this machine), Edge, mobile browsers, Linux/Windows. Plan for an Opus fallback in MP4 and a feature check (`VideoEncoder.isConfigSupported`, `AudioEncoder.isConfigSupported`) before offering export.
+- Not measured: a WebGL/PixiJS layer stack (the 2D scene is cheap, so a heavy shader stack will dominate the frame time), 60 fps or 4K, and a mid-range phone.
+
 ## Plan (draft)
 
 - [ ] Resolve the licence and the port/vendor decision. **2026-09-27:** findings and a port recommendation above; waiting on a `LICENSE` file from the author and the user's go-ahead.
 - [ ] Spike: render one PulseForge-style layer stack with PixiJS from a Tahti track (stream URL through Web Audio), full screen, with play/pause.
-- [ ] Spike: deterministic export of a 30s clip at 1080p in the browser (WebCodecs), and measure time and memory.
 - [ ] Editor UI: full-screen shell, layer list, per-layer properties and presets, all from `@tahti-player/ui` with stories.
 - [ ] Save and load projects (PulseForge-compatible JSON), stored locally at first.
 - [ ] Lyrics layer and Whisper alignment (optional phase).
