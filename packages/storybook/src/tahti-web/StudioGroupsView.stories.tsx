@@ -36,7 +36,7 @@ export const Default: Story = {
         name: 'Open Trance Mixes and DJ Sets',
       }),
     ).toHaveAttribute('href', '/studio/groups/trance-mixes');
-    await expect(canvas.getByText('2 to review')).toBeVisible();
+    await expect(canvas.getAllByText('2 to review')[0]).toBeVisible();
   },
 };
 
