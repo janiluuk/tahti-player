@@ -2617,10 +2617,6 @@
       "export": "Export"
     },
     "studioHub": {
-      "emptyDiscographyTitle": "Nothing in your discography yet",
-      "emptyDiscographyDescription": "Add an album or a track to start building it out.",
-      "addAlbum": "Add an album",
-      "addTrack": "Add a track",
       "governanceLoadError": "Could not load governance",
       "recentActivity": "Recent activity",
       "recentActivityLoadError": "Could not load recent activity",
@@ -6693,13 +6689,14 @@
       "chooseTheLookForYour": "Choose the look for your new channel. You can fine-tune it later from the public channel page.",
       "finishSetup": "Finish setup",
       "createYourChannel": "Create your channel",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "createDomainDescription": "Create {{domain}} to unlock broadcasting, uploads and your public channel designer.",
+      "createDomain": "Create {{domain}}",
+      "creating": "Creating…",
+      "yourName": "your-name"
     },
     "verifyView": {
-      "continueToLogin": "Continue to login",
-      "join": "Join",
-      "verificationToken": "Verification token",
-      "fromTokenInTheEmail": "From ?token= in the email link"
+      "join": "Join"
     },
     "showEpisodeList": {
       "showDetails": "Show details",
@@ -15709,6 +15706,38 @@
       "sendAgain": "Send again",
       "sent": "If {{email}} still needs verifying, a new link is on its way.",
       "captchaRequired": "Complete the captcha check first."
+    },
+    "verifyFlow": {
+      "checkEmailTitle": "Check your email",
+      "checkEmailBody": "Open the link in the email we sent you to verify your address. No email? Send a new link below.",
+      "verifiedBody": "Your email address is verified. Log in to continue.",
+      "alreadyVerifiedTitle": "Email already verified",
+      "alreadyVerifiedBody": "This link has already been used and your email address is verified. Log in to continue.",
+      "invalidTitle": "This link has expired",
+      "invalidBody": "The verification link is expired or not valid. Enter your email address and we will send you a new one.",
+      "failedTitle": "Could not verify your email",
+      "tryAgain": "Try again",
+      "logIn": "Log in",
+      "emailLabel": "Email address",
+      "resend": "Send a new link",
+      "resendSending": "Sending…",
+      "resendSent": "If that address has an account waiting for verification, a new link is on its way. Check your inbox and spam folder.",
+      "enterCodeManually": "Enter code manually",
+      "manualCodeLabel": "Verification code",
+      "needAccount": "Need an account?"
+    },
+    "studioFirstRun": {
+      "title": "Get started",
+      "description": "Three steps to your first listeners.",
+      "uploadTitle": "Upload your first track",
+      "uploadDescription": "Add a song, mix or recording. You can keep it private while it uploads.",
+      "uploadAction": "Upload",
+      "profileTitle": "Set up your profile",
+      "profileDescription": "Name, photo and a few words about you.",
+      "profileAction": "Edit profile",
+      "goLiveTitle": "Go live",
+      "goLiveDescription": "Broadcast a set or a show from your browser.",
+      "goLiveAction": "Go live"
     }
   },
   "studioEditor": {

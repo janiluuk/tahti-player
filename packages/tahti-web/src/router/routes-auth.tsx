@@ -14,9 +14,16 @@ import {
   VerifyView,
 } from './router-lazy-views';
 
+const JOIN_PARAMS = ['artist', 'band', 'listener'] as const;
+type JoinParam = (typeof JOIN_PARAMS)[number];
+
 export const joinRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: '/join',
+  validateSearch: (search: Record<string, unknown>): { as?: JoinParam } =>
+    JOIN_PARAMS.includes(search.as as JoinParam)
+      ? { as: search.as as JoinParam }
+      : {},
   component: JoinView,
 });
 

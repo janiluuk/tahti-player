@@ -172,6 +172,7 @@ export function useStudioHome() {
   const channel = user?.channel;
   const hasEmptyDiscography =
     discographyLoaded && counts.sounds === 0 && counts.releases === 0;
+  const hasNoTracks = discographyLoaded && counts.sounds === 0;
   const governanceVotes = governanceMotions.filter(
     (motion) => motion.state === 'OPEN' && !motion.youVoted,
   );
@@ -212,6 +213,7 @@ export function useStudioHome() {
     recentBroadcasts,
     channel,
     hasEmptyDiscography,
+    hasNoTracks,
     governanceVotes,
     unresolvedRequests,
     discussionUpdates,
