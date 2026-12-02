@@ -117,6 +117,7 @@ describe('ItunesImportDialog', () => {
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
+    localStorage.clear();
   });
 
   it('previews the chosen file with resolved, missing and unsupported counts', async () => {
@@ -336,5 +337,150 @@ describe('ItunesImportDialog', () => {
     await act(async () => finish(result()));
     expect(unsubscribe).toHaveBeenCalledTimes(1);
     expect(screen.queryByText(/Creating playlists/)).toBeNull();
+  });
+});
+
+/** Mirrors `src-tauri/src/local_library/fixtures/itunes/library.xml`: an
+ * export from another machine whose paths have Unicode folder and file names,
+ * here in decomposed (NFD) form. */
+const UNICODE_XML = '/Users/me/Musiikki/Vienti – Björk/Library.xml';
+const OLD_FOLDER = '/Volumes/Vanha levy/iTunes Media/';
+const NEW_FOLDER = '/Users/me/Musiikki/Äänitteet';
+const unicodePreview = (
+  overrides: Partial<NativeItunesPreview> = {},
+): NativeItunesPreview =>
+  preview({
+    musicFolder: OLD_FOLDER,
+    musicFolderMissing: true,
+    tracks: 9,
+    tracksInCatalog: 0,
+    tracksToImport: 0,
+    tracksMissing: 6,
+    tracksUnsupported: 1,
+    tracksNotLocal: 1,
+    duplicateTracks: 1,
+    playlists: 3,
+    playlistEntries: 6,
+    playlistFolders: 2,
+    unresolved: [
+      {
+        name: 'Jóga',
+        artist: 'Björk',
+        path: `${OLD_FOLDER}Bjo\u0308rk/Jo\u0301ga.wav`,
+        reason: 'missing',
+      },
+      {
+        name: 'Protected',
+        artist: 'Band',
+        path: `${OLD_FOLDER}Band/Protected.m4p`,
+        reason: 'unsupported',
+      },
+      { name: 'Radio Stream', artist: '', path: null, reason: 'notLocal' },
+    ],
+    ...overrides,
+  });
+
+describe('ItunesImportDialog with the Unicode-path fixture', () => {
+  afterEach(() => {
+    cleanup();
+    vi.clearAllMocks();
+    localStorage.clear();
+  });
+
+  it('asks for a remap of a missing music folder and writes nothing until confirmed', async () => {
+    const remapped = unicodePreview({
+      musicFolderMissing: false,
+      tracksToImport: 6,
+      tracksMissing: 0,
+      unresolved: unicodePreview().unresolved.slice(1),
+    });
+    const api = fakeImport([unicodePreview(), remapped]);
+    api.pick = vi.fn(async () => UNICODE_XML);
+    const pickFolder = vi.fn(async () => NEW_FOLDER);
+    const { onImported } = renderDialog(api, pickFolder);
+    fireEvent.click(
+      screen.getByRole('button', { name: /Choose library file/ }),
+    );
+
+    expect(
+      await screen.findByText(/music folder \(\/Volumes\/Vanha levy/),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(`${OLD_FOLDER}Bjo\u0308rk/Jo\u0301ga.wav`),
+    ).toBeTruthy();
+    fireEvent.click(
+      screen.getByRole('button', { name: /Choose where the music is now/ }),
+    );
+
+    await screen.findByText(/6 of 9 tracks found/);
+    expect(api.preview).toHaveBeenLastCalledWith(UNICODE_XML, [
+      { from: OLD_FOLDER, to: NEW_FOLDER },
+    ]);
+    expect(screen.queryByText(/is not on this computer/)).toBeNull();
+    expect(api.commit).not.toHaveBeenCalled();
+    expect(onImported).not.toHaveBeenCalled();
+    expect(localStorage.length).toBe(0);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Import' }));
+    await screen.findByText(/tracks linked or imported/);
+    expect(api.commit).toHaveBeenCalledWith(UNICODE_XML, [
+      { from: OLD_FOLDER, to: NEW_FOLDER },
+    ]);
+  });
+
+  it('offers the confirmed remap again next time, so a re-import resolves the same way', async () => {
+    const first = fakeImport([
+      unicodePreview(),
+      unicodePreview({ musicFolderMissing: false }),
+    ]);
+    first.pick = vi.fn(async () => UNICODE_XML);
+    renderDialog(
+      first,
+      vi.fn(async () => NEW_FOLDER),
+    );
+    fireEvent.click(
+      screen.getByRole('button', { name: /Choose library file/ }),
+    );
+    fireEvent.click(
+      await screen.findByRole('button', {
+        name: /Choose where the music is now/,
+      }),
+    );
+    await waitFor(() => expect(first.preview).toHaveBeenCalledTimes(2));
+    fireEvent.click(await screen.findByRole('button', { name: 'Import' }));
+    await screen.findByText(/tracks linked or imported/);
+    cleanup();
+
+    const again = fakeImport([unicodePreview({ musicFolderMissing: false })]);
+    again.pick = vi.fn(async () => UNICODE_XML);
+    renderDialog(again);
+    fireEvent.click(
+      screen.getByRole('button', { name: /Choose library file/ }),
+    );
+    await waitFor(() =>
+      expect(again.preview).toHaveBeenCalledWith(UNICODE_XML, [
+        { from: OLD_FOLDER, to: NEW_FOLDER },
+      ]),
+    );
+    expect(
+      ((await screen.findByLabelText('New folder')) as HTMLInputElement).value,
+    ).toBe(NEW_FOLDER);
+  });
+
+  it('does not remember remaps from an import that was cancelled', async () => {
+    const api = fakeImport([unicodePreview()]);
+    api.pick = vi.fn(async () => UNICODE_XML);
+    renderDialog(api);
+    fireEvent.click(
+      screen.getByRole('button', { name: /Choose library file/ }),
+    );
+    await screen.findByText(/is not on this computer/);
+    fireEvent.click(screen.getByRole('button', { name: 'Add folder remap' }));
+    fireEvent.change(screen.getByLabelText('New folder'), {
+      target: { value: NEW_FOLDER },
+    });
+    cleanup();
+    expect(localStorage.length).toBe(0);
+    expect(api.commit).not.toHaveBeenCalled();
   });
 });

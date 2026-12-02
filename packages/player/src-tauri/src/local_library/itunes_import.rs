@@ -211,8 +211,13 @@ pub async fn preview(pool: &SqlitePool, source: &Path, mappings: &[RootMapping])
         .into_iter()
         .collect();
     let imported_playlists = imported_playlist_ids(pool).await?;
+    let music_folder = library.music_folder.as_deref().and_then(location_to_path);
+    let music_folder_missing = music_folder
+        .as_deref()
+        .is_some_and(|folder| !Path::new(&map_path(folder, mappings)).is_dir());
     let mut out = ItunesPreview {
-        music_folder: library.music_folder.as_deref().and_then(location_to_path),
+        music_folder,
+        music_folder_missing,
         tracks: library.tracks.len(),
         ..Default::default()
     };

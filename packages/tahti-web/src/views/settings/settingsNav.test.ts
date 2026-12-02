@@ -4,9 +4,10 @@ import {
   fallbackSettingsSection,
   isSettingsSectionAvailable,
   settingsNavFor,
+  type SettingsNavAudience,
 } from './settingsNav';
 
-const ids = (audience: { signedIn: boolean; hasChannel: boolean }) =>
+const ids = (audience: SettingsNavAudience) =>
   settingsNavFor(audience).map((item) => item.id);
 
 describe('settingsNavFor', () => {
@@ -31,6 +32,18 @@ describe('settingsNavFor', () => {
       'plugin-store',
       'whats-new',
     ]);
+  });
+
+  it('adds Library after General only in the desktop app, signed in or not', () => {
+    for (const signedIn of [false, true]) {
+      const desktop = ids({ signedIn, hasChannel: true, desktopLibrary: true });
+      expect(desktop.slice(desktop.indexOf('general'), -2)).toEqual([
+        'general',
+        'library',
+        'themes',
+      ]);
+      expect(ids({ signedIn, hasChannel: true })).not.toContain('library');
+    }
   });
 
   it('has no Logs section; client logs live in Admin → Logs', () => {

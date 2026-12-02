@@ -857,6 +857,9 @@
       "themesDescription": "Väritila ja teeman väripaletti.",
       "general": "Yleiset",
       "generalDescription": "Kieli ja koko näytön soittimen asetukset.",
+      "library": "Kirjasto",
+      "libraryDescription": "Tämän tietokoneen paikallinen musiikki: tuo iTunes- tai Music.app-kirjasto.",
+      "libraryImportItunesHint": "Yhdistää iTunes- tai Music.app-kirjaston viennin paikallisiin tiedostoihisi arvioineen, soittokertoineen ja soittolistoineen. Näet, mitä tapahtuu, ennen kuin mitään kirjoitetaan, eikä saman viennin tuominen uudelleen muuta mitään.",
       "pluginStore": "Lisäosat",
       "groupSettings": "Asetukset",
       "groupApp": "Sovellus",
@@ -4850,7 +4853,9 @@
       "copyList": "Kopioi lista",
       "folderRemaps": "Kansioiden uudelleenohjaukset",
       "oldFolder": "Vanha kansio",
-      "newFolder": "Uusi kansio"
+      "newFolder": "Uusi kansio",
+      "musicFolderMissing": "Kirjaston musiikkikansiota ({{folder}}) ei löydy tältä tietokoneelta. Valitse, missä musiikki on nyt, jotta kappaleet löytyvät.",
+      "chooseWhereMusicIsNow": "Valitse musiikin nykyinen sijainti…"
     },
     "channelPagePreview": {
       "livePagePreview": "Sivun esikatselu",

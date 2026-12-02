@@ -12,6 +12,9 @@ pub struct ItunesPreview {
     /// The library's `Music Folder`, as a local path: the prefix to remap
     /// when the music has moved since the export.
     pub music_folder: Option<String>,
+    /// The music folder, after the remaps, is not on this computer: the
+    /// library was exported elsewhere and needs a remap before it resolves.
+    pub music_folder_missing: bool,
     #[specta(type = Number<usize>)]
     pub tracks: usize,
     /// Per file: an XML track pointing at a file an earlier one already
