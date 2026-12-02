@@ -857,6 +857,9 @@
       "themesDescription": "Color mode and theme palette.",
       "general": "General",
       "generalDescription": "Language and full-screen player preferences.",
+      "library": "Library",
+      "libraryDescription": "Local music on this computer: bring in an iTunes or Music.app library.",
+      "libraryImportItunesHint": "Links an iTunes or Music.app library export to your local files, with its ratings, play counts and playlists. You see what will happen before anything is written, and running it again on the same export changes nothing.",
       "pluginStore": "Add-ons",
       "groupSettings": "Settings",
       "groupApp": "App",
@@ -4856,7 +4859,9 @@
       "copyList": "Copy list",
       "folderRemaps": "Folder remaps",
       "oldFolder": "Old folder",
-      "newFolder": "New folder"
+      "newFolder": "New folder",
+      "musicFolderMissing": "The library's music folder ({{folder}}) is not on this computer. Choose where that music is now so its tracks can be found.",
+      "chooseWhereMusicIsNow": "Choose where the music is now…"
     },
     "channelPagePreview": {
       "livePagePreview": "Live page preview",

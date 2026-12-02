@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, ExternalLink, SettingsPanel, Tooltip } from '@tahti-player/ui';
 
+import { getNativeLibrary } from '../lib/nativeLibrary';
 import { buildSettingsPath } from '../lib/settingsUrl';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
@@ -74,7 +75,11 @@ export function ConnectedSettingsModal() {
 
   const hasChannel = Boolean(user?.channel);
 
-  const audience = { signedIn, hasChannel };
+  const audience = {
+    signedIn,
+    hasChannel,
+    desktopLibrary: Boolean(getNativeLibrary()?.itunesImport),
+  };
   const nav = settingsNavFor(audience);
   const available = isSettingsSectionAvailable(activeTab, audience);
   const fallbackTab = fallbackSettingsSection(audience);

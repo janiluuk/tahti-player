@@ -7,6 +7,7 @@ import type {
   NativeItunesPreview,
   NativeRootMapping,
 } from '../../lib/nativeLibrary';
+import { loadSavedRemaps, saveRemaps } from './itunesRemaps';
 
 export type ItunesImportPhase =
   'pick' | 'previewing' | 'review' | 'committing' | 'done';
@@ -63,7 +64,7 @@ export function useItunesImport({
       request.current += 1;
       setPhase('pick');
       setSourcePath(null);
-      setDrafts([]);
+      setDrafts(loadSavedRemaps());
       setApplied([]);
       setPreview(null);
       setResult(null);
@@ -148,6 +149,27 @@ export function useItunesImport({
     [pickFolder, updateMapping],
   );
 
+  const remapMusicFolder = useCallback(async () => {
+    const from = preview?.musicFolder;
+    if (!sourcePath || !from) {
+      return;
+    }
+    try {
+      const to = await pickFolder();
+      if (!to) {
+        return;
+      }
+      const next = [
+        ...drafts.filter((draft) => draft.from.trim() !== from),
+        { from, to },
+      ];
+      setDrafts(next);
+      await runPreview(sourcePath, completeMappings(next));
+    } catch (failure) {
+      setError(message(failure, 'Could not choose a folder.'));
+    }
+  }, [preview, sourcePath, pickFolder, drafts, runPreview]);
+
   const complete = completeMappings(drafts);
   const dirty = !sameMappings(complete, applied);
 
@@ -168,6 +190,7 @@ export function useItunesImport({
     try {
       const value = await itunesImport.commit(sourcePath, applied);
       setResult(value);
+      saveRemaps(applied);
       setPhase('done');
       onImported();
     } catch (failure) {
@@ -193,6 +216,7 @@ export function useItunesImport({
     updateMapping,
     removeMapping,
     chooseTarget,
+    remapMusicFolder,
     refresh,
     commit,
   };

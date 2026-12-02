@@ -772,6 +772,11 @@ export type ItunesPreview = {
 	 *  when the music has moved since the export.
 	 */
 	musicFolder: string | null,
+	/**
+	 *  The music folder, after the remaps, is not on this computer: the
+	 *  library was exported elsewhere and needs a remap before it resolves.
+	 */
+	musicFolderMissing: boolean,
 	tracks: number,
 	/**
 	 *  Per file: an XML track pointing at a file an earlier one already

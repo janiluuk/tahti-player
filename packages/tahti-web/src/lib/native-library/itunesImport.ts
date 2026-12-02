@@ -5,6 +5,8 @@ import type { NativeRootMapping } from './catalog';
 export type NativeItunesPreview = {
   /** The library's `Music Folder` as a local path: the prefix to remap when the music has moved. */
   musicFolder: string | null;
+  /** The music folder, after the remaps, is not on this computer. Missing in older desktop builds. */
+  musicFolderMissing?: boolean;
   tracks: number;
   /** Found in the catalog by path; will be linked, nothing imported. */
   tracksInCatalog: number;

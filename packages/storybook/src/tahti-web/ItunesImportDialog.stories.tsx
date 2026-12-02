@@ -7,7 +7,7 @@ import type {
   NativeRootMapping,
 } from '@tahti-web/lib/nativeLibrary';
 import { useMemo, useState } from 'react';
-import { fn } from 'storybook/test';
+import { expect, fn, screen, userEvent } from 'storybook/test';
 
 import { Button } from '@tahti-player/ui';
 
@@ -20,6 +20,7 @@ function previewFor(mappings: NativeRootMapping[]): NativeItunesPreview {
   const remapped = mappings.some((mapping) => mapping.from === OLD_FOLDER);
   return {
     musicFolder: OLD_FOLDER,
+    musicFolderMissing: !remapped,
     tracks: 4812,
     tracksInCatalog: remapped ? 1210 : 12,
     tracksToImport: remapped ? 3480 : 40,
@@ -141,7 +142,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Desktop Local files → "Import iTunes library". Choose an iTunes / Music.app `Library.xml` export, see how many tracks resolve to files (in the library already, to import, missing, unsupported, not local) and how many playlists come along, add old → new folder remaps when the music has moved and preview again, then import and read the summary with the tracks that could not be resolved. In Storybook the library was exported from another drive: add the suggested folder remap, choose a new folder and preview again to find the files.',
+          'Desktop Settings → Library and Local files → "Import iTunes library". Choose an iTunes / Music.app `Library.xml` export, see how many tracks resolve to files (in the library already, to import, missing, unsupported, not local) and how many playlists come along, add old → new folder remaps when the music has moved and preview again, then import and read the summary with the tracks that could not be resolved. Nothing is written until Import. When the music folder of the export is not on this computer the dialog asks where the music is now and previews again with that remap; a confirmed remap is offered again on the next import. In Storybook the library was exported from another drive.',
       },
     },
   },
@@ -173,5 +174,26 @@ export const Default: Story = {
         />
       </>
     );
+  },
+};
+
+/** The export's music folder is on a drive this computer does not have. */
+export const MusicFolderMissing: Story = {
+  play: async () => {
+    await userEvent.click(
+      await screen.findByRole('button', { name: /Choose library file/ }),
+    );
+    await screen.findByText(/is not on this computer/, undefined, {
+      timeout: 3000,
+    });
+    await userEvent.click(
+      screen.getByRole('button', { name: /Choose where the music is now/ }),
+    );
+    await expect(
+      await screen.findByText(/4,690 of 4,812 tracks found/, undefined, {
+        timeout: 3000,
+      }),
+    ).toBeInTheDocument();
+    await expect(screen.queryByText(/is not on this computer/)).toBeNull();
   },
 };

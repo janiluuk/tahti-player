@@ -2,6 +2,7 @@ import type { LucideIcon } from 'lucide-react';
 import {
   Bell,
   BlocksIcon,
+  LibraryBig,
   Lock,
   Palette,
   PlayCircle,
@@ -27,6 +28,7 @@ export type SettingsSectionId =
   | 'artist'
   | 'playback'
   | 'general'
+  | 'library'
   | 'themes'
   | 'plugin-store'
   | 'whats-new';
@@ -111,6 +113,16 @@ export function settingsNav(t: TFunction<'web'>): SettingsNavItem[] {
       group: 'App',
     },
     {
+      id: 'library',
+      label: t('settings.library'),
+      labelKey: 'settings.library',
+      description: t('settings.libraryDescription'),
+      descriptionKey: 'settings.libraryDescription',
+      Icon: LibraryBig,
+      iconClassName: 'text-accent-green-strong',
+      group: 'App',
+    },
+    {
       id: 'themes',
       label: t('settings.themes'),
       labelKey: 'settings.themes',
@@ -147,6 +159,7 @@ export function settingsNav(t: TFunction<'web'>): SettingsNavItem[] {
 export const PUBLIC_SETTINGS_SECTION_IDS: readonly SettingsSectionId[] = [
   'playback',
   'general',
+  'library',
   'themes',
   'plugin-store',
   'whats-new',
@@ -163,12 +176,17 @@ export type SettingsNavAudience = {
   /** True once the account is known to have a channel. Its profile forms are
    * then in Studio → Profile, not here. */
   hasChannel: boolean;
+  /** The desktop app's local library, which has the import tools. */
+  desktopLibrary?: boolean;
 };
 
 export function isSettingsSectionAvailable(
   id: SettingsSectionId,
   audience: SettingsNavAudience,
 ): boolean {
+  if (id === 'library' && !audience.desktopLibrary) {
+    return false;
+  }
   if (!audience.signedIn) {
     return isPublicSettingsSection(id);
   }
