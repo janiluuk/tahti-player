@@ -5,6 +5,7 @@ import {
   mockClipPreview,
   mockClipSource,
 } from './clip-editor-mock';
+import { mockFixture } from './mock-overrides';
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
 
@@ -51,7 +52,7 @@ const path = (id: string) =>
 
 export async function fetchClipEditorSource(id: string) {
   if (isForceMock()) {
-    return mockClipSource(id);
+    return mockFixture('clipEditorSource', mockClipSource(id), id);
   }
   return (await requestJson<ClipEditorSource>(`${path(id)}/source`)).data;
 }

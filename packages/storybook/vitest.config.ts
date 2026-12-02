@@ -26,7 +26,19 @@ export default defineConfig({
             enabled: true,
             headless: true,
             provider: playwright({
-              launchOptions: { args: ['--disable-dev-shm-usage'] },
+              // Plays click through synthetic events, which never count as a
+              // user gesture, so without the autoplay flag an AudioContext
+              // stays suspended. The fake capture device (a beeping
+              // microphone, permission granted) lets the clip recorder story
+              // record for real.
+              launchOptions: {
+                args: [
+                  '--disable-dev-shm-usage',
+                  '--autoplay-policy=no-user-gesture-required',
+                  '--use-fake-device-for-media-stream',
+                  '--use-fake-ui-for-media-stream',
+                ],
+              },
               contextOptions: { reducedMotion: 'reduce' },
             }),
             instances: [{ browser: 'chromium' }],

@@ -9362,7 +9362,10 @@
       "removePageMusic": "Remove page music",
       "useAsPageMusic": "Use as page music",
       "deleting": "Deleting…",
-      "delete": "Delete"
+      "delete": "Delete",
+      "processing": "Processing",
+      "renderFailed": "Render failed. Open the editor to try again.",
+      "pausedClipsOff": "Paused - channel clips are off"
     },
     "channelRadioPlaylistPanelStates": {
       "on": "On",
@@ -12308,7 +12311,8 @@
       "openingMicrophone": "Opening microphone…",
       "finishing": "Finishing…",
       "recordingSeconds": "{{seconds}} s · recording WAV",
-      "limitsHint": "Lossless WAV · up to 10 minutes / 50 MB. Your microphone stops when you finish or leave this page."
+      "limitsHint": "Lossless WAV · up to 10 minutes / 50 MB. Your microphone stops when you finish or leave this page.",
+      "timeLeft": "{{time}} left"
     },
     "playHistoryDialogBatch31": {
       "couldNotLoadHistory": "Could not load history.",

@@ -1,8 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { encodeWav } from '@tahti-player/audio-editor';
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, InlineError, Select } from '@tahti-player/ui';
+
+import {
+  ClipRecorderError,
+  remainingRecordingSeconds,
+  startClipRecording,
+  type ClipRecording,
+} from './clipRecorder';
+
+const clock = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 
 export function VoiceRecorder({
   onUse,
@@ -20,17 +29,20 @@ export function VoiceRecorder({
   const [take, setTake] = useState<File | null>(null);
   const [url, setUrl] = useState('');
   const [seconds, setSeconds] = useState(0);
+  const [remaining, setRemaining] = useState(0);
   const [level, setLevel] = useState(0);
   const [error, setError] = useState('');
   const mounted = useRef(true);
-  const release = useRef<(() => void) | null>(null);
-  const stop = useRef<(() => void) | null>(null);
+  const opening = useRef<AbortController | null>(null);
+  const recording = useRef<ClipRecording | null>(null);
 
   useEffect(() => {
     mounted.current = true;
     return () => {
       mounted.current = false;
-      release.current?.();
+      opening.current?.abort();
+      recording.current?.cancel();
+      recording.current = null;
     };
   }, []);
   useEffect(() => {
@@ -43,136 +55,74 @@ export function VoiceRecorder({
     return () => URL.revokeObjectURL(next);
   }, [take]);
 
+  const message = (err: unknown) => {
+    if (err instanceof ClipRecorderError) {
+      return err.code === 'unsupported'
+        ? t('voiceRecorderBatch31.unsupportedBrowser')
+        : t('voiceRecorderBatch31.stoppedUnexpectedly');
+    }
+    return err instanceof Error || err instanceof DOMException
+      ? err.message
+      : t('voiceRecorderBatch31.couldNotStart');
+  };
+
+  const finish = async () => {
+    const session = recording.current;
+    if (!session) {
+      return;
+    }
+    setState('stopping');
+    try {
+      const file = await session.stop();
+      if (!mounted.current) {
+        return;
+      }
+      if (file) {
+        setTake(file);
+      } else {
+        setError(t('voiceRecorderBatch31.noVoiceCaptured'));
+      }
+    } catch (err) {
+      if (mounted.current) {
+        setError(message(err));
+      }
+    } finally {
+      recording.current = null;
+      if (mounted.current) {
+        setState('idle');
+        setLevel(0);
+      }
+    }
+  };
+
   const record = async () => {
     setState('starting');
     setError('');
     setSeconds(0);
     setLevel(0);
-    let stream: MediaStream | undefined;
-    let context: AudioContext | undefined;
+    const controller = new AbortController();
+    opening.current = controller;
     try {
-      if (
-        !navigator.mediaDevices?.getUserMedia ||
-        !globalThis.AudioWorkletNode
-      ) {
-        throw new Error(t('voiceRecorderBatch31.unsupportedBrowser'));
-      }
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          deviceId: deviceId === 'default' ? undefined : { exact: deviceId },
-          echoCancellation: false,
-          noiseSuppression: false,
-          autoGainControl: false,
-        },
-      });
-      const tracks = stream.getTracks();
-      if (!mounted.current) {
-        tracks.forEach((t) => t.stop());
-        return;
-      }
-      context = new AudioContext();
-      const ctx = context;
-      const chunks: Float32Array[] = [];
-      let frames = 0;
-      let peak = 0;
-      let finishing = false;
-      let timer: ReturnType<typeof setTimeout> | undefined;
-      let released = false;
-      const cleanup = () => {
-        if (released) {
-          return;
-        }
-        released = true;
-        clearTimeout(timer);
-        tracks.forEach((t) => t.stop());
-        void ctx.close();
-        release.current = null;
-        stop.current = null;
-      };
-      release.current = cleanup;
-      await ctx.audioWorklet.addModule('/audio/clip-recorder.js');
-      if (!mounted.current) {
-        cleanup();
-        return;
-      }
-      const node = new AudioWorkletNode(ctx, 'clip-recorder');
-      const input = ctx.createMediaStreamSource(stream);
-      input.connect(node);
-      node.connect(ctx.destination);
-      const limit = Math.min(
-        600 * ctx.sampleRate,
-        Math.floor((50 * 1024 * 1024 - 58) / 4),
-      );
-      const finish = () => {
-        if (finishing) {
-          return;
-        }
-        finishing = true;
-        setState('stopping');
-        node.port.postMessage('stop');
-        timer = setTimeout(() => {
-          cleanup();
+      const session = await startClipRecording({
+        deviceId: deviceId === 'default' ? undefined : deviceId,
+        signal: controller.signal,
+        onProgress: (progress) => {
           if (mounted.current) {
-            setState('idle');
-            setError(t('voiceRecorderBatch31.stoppedUnexpectedly'));
+            setSeconds(progress.seconds);
+            setRemaining(progress.remainingSeconds);
+            setLevel(progress.level);
           }
-        }, 3000);
-      };
-      stop.current = finish;
-      node.port.onmessage = (event: MessageEvent<Float32Array | string>) => {
-        if (!mounted.current) {
-          return;
-        }
-        if (event.data === 'stopped') {
-          if (frames && peak > 0.0001) {
-            const buffer = ctx.createBuffer(1, frames, ctx.sampleRate);
-            let offset = 0;
-            for (const chunk of chunks) {
-              buffer.copyToChannel(new Float32Array(chunk), 0, offset);
-              offset += chunk.length;
-            }
-            setTake(
-              new File(
-                [encodeWav(buffer, { float32: true })],
-                'Voice clip.wav',
-                { type: 'audio/wav' },
-              ),
-            );
-          } else {
-            setError(t('voiceRecorderBatch31.noVoiceCaptured'));
-          }
-          cleanup();
-          setState('idle');
-          setLevel(0);
-          return;
-        }
-        if (typeof event.data === 'string') {
-          return;
-        }
-        const chunk = event.data.slice(0, Math.max(0, limit - frames));
-        if (chunk.length) {
-          chunks.push(chunk);
-          frames += chunk.length;
-          let currentPeak = 0;
-          for (const sample of chunk) {
-            currentPeak = Math.max(currentPeak, Math.abs(sample));
-          }
-          peak = Math.max(peak, currentPeak);
-          setLevel(currentPeak);
-          setSeconds(frames / ctx.sampleRate);
-        }
-        if (frames >= limit) {
-          finish();
-        }
-      };
-      tracks.forEach((track) => {
-        track.onended = finish;
+        },
+        onLimit: () => void finish(),
+        onEnded: () => void finish(),
       });
-      await ctx.resume();
+      opening.current = null;
       if (!mounted.current) {
-        cleanup();
+        session.cancel();
         return;
       }
+      recording.current = session;
+      setRemaining(remainingRecordingSeconds(0, session.sampleRate));
       setState('recording');
       void navigator.mediaDevices
         .enumerateDevices()
@@ -183,18 +133,10 @@ export function VoiceRecorder({
         })
         .catch(() => undefined);
     } catch (err) {
-      stream?.getTracks().forEach((t) => t.stop());
-      if (context && context.state !== 'closed') {
-        void context.close();
-      }
-      release.current = null;
+      opening.current = null;
       if (mounted.current) {
         setState('idle');
-        setError(
-          err instanceof Error || err instanceof DOMException
-            ? err.message
-            : t('voiceRecorderBatch31.couldNotStart'),
-        );
+        setError(message(err));
       }
     }
   };
@@ -227,7 +169,7 @@ export function VoiceRecorder({
         <Button
           disabled={disabled || state === 'starting' || state === 'stopping'}
           onClick={() =>
-            state === 'recording' ? stop.current?.() : void record()
+            state === 'recording' ? void finish() : void record()
           }
         >
           {state === 'recording'
@@ -247,6 +189,9 @@ export function VoiceRecorder({
             {t('voiceRecorderBatch31.recordingSeconds', {
               seconds: Math.floor(seconds),
             })}
+          </span>
+          <span>
+            {t('voiceRecorderBatch31.timeLeft', { time: clock(remaining) })}
           </span>
           <meter
             aria-label={t('voiceRecorder.microphoneLevel')}

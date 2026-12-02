@@ -9362,7 +9362,10 @@
       "removePageMusic": "Poista sivun musiikki",
       "useAsPageMusic": "Käytä sivun musiikkina",
       "deleting": "Poistetaan…",
-      "delete": "Poista"
+      "delete": "Poista",
+      "processing": "Käsitellään",
+      "renderFailed": "Käsittely epäonnistui. Avaa editori ja yritä uudelleen.",
+      "pausedClipsOff": "Tauolla - kanavan klipit ovat pois päältä"
     },
     "channelRadioPlaylistPanelStates": {
       "on": "Päällä",
@@ -12308,7 +12311,8 @@
       "openingMicrophone": "Avataan mikrofonia…",
       "finishing": "Viimeistellään…",
       "recordingSeconds": "{{seconds}} s · äänitetään WAV",
-      "limitsHint": "Häviötön WAV · enintään 10 minuuttia / 50 Mt. Mikrofoni sammuu, kun lopetat tai poistut sivulta."
+      "limitsHint": "Häviötön WAV · enintään 10 minuuttia / 50 Mt. Mikrofoni sammuu, kun lopetat tai poistut sivulta.",
+      "timeLeft": "{{time}} jäljellä"
     },
     "playHistoryDialogBatch31": {
       "couldNotLoadHistory": "Historiaa ei voitu ladata.",

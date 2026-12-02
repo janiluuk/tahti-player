@@ -1,4 +1,5 @@
 import type { FetchMeta } from '.././client';
+import { mockFixture } from '.././mock-overrides';
 import { failMeta, isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
 
@@ -206,7 +207,10 @@ export async function fetchProgramme(): Promise<{
 }> {
   if (isForceMock()) {
     return {
-      data: { ...mockProgramme, items: [...mockProgramme.items] },
+      data: mockFixture('programme', {
+        ...mockProgramme,
+        items: [...mockProgramme.items],
+      }),
       meta: { source: 'mock' },
     };
   }

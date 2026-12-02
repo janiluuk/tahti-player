@@ -11,6 +11,7 @@ import {
   removeMockClipSource,
 } from './clip-editor-mock';
 import { apiBase } from './http';
+import { mockFixture, onMockOverridesReset } from './mock-overrides';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -39,7 +40,7 @@ export type PinnedAnnouncement = {
   createdAt: string;
 };
 
-const mockClips: AnnouncementClip[] = [
+const defaultMockClips = (): AnnouncementClip[] => [
   {
     id: 'announcement-demo',
     title: 'Station ident',
@@ -50,6 +51,17 @@ const mockClips: AnnouncementClip[] = [
     contentType: 'CLIP',
   },
 ];
+
+const seedMockClips = () =>
+  mockFixture('announcementClips', defaultMockClips()).map((clip) => ({
+    ...clip,
+  }));
+
+const mockClips: AnnouncementClip[] = seedMockClips();
+
+onMockOverridesReset(() => {
+  mockClips.splice(0, mockClips.length, ...seedMockClips());
+});
 
 const mockPinnedAnnouncements: PinnedAnnouncement[] = [];
 
@@ -297,6 +309,17 @@ export async function deleteAnnouncementClip(
   id: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   if (isForceMock()) {
+    try {
+      mockFixture('announcementClipDelete', null, id);
+    } catch (error) {
+      return {
+        ok: false,
+        error:
+          error instanceof Error
+            ? error.message
+            : i18n.t('web:batch55.couldNotDeleteAnnouncement'),
+      };
+    }
     const index = mockClips.findIndex((item) => item.id === id);
     if (index >= 0) {
       removeMockClipSource(id);
