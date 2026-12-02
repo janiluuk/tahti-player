@@ -142,7 +142,7 @@ export async function fetchAdminGovernanceMeetings(): Promise<{
 }> {
   if (isForceMock()) {
     return {
-      data: MOCK_GOVERNANCE_MEETINGS,
+      data: [...MOCK_GOVERNANCE_MEETINGS],
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }
@@ -308,7 +308,7 @@ export async function fetchAdminGovernanceDocuments(): Promise<{
 }> {
   if (isForceMock()) {
     return {
-      data: MOCK_GOVERNANCE_DOCUMENTS,
+      data: [...MOCK_GOVERNANCE_DOCUMENTS],
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }
