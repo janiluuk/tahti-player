@@ -14,6 +14,7 @@ import {
   listMockPublicListeningParties,
   mockListeningParty,
   mockListeningPartyStreamUrl,
+  setMockListeningPartyChatSlowMode,
   updateMockListeningParty,
 } from './listening-parties-mock';
 import { mockFixture } from './mock-overrides';
@@ -60,6 +61,9 @@ export type ListeningPartyDto = {
    * timeline from it so every listener agrees on "now". */
   serverNow: string;
   hostNote: string | null;
+  /** Seconds between a chatter's messages while LIVE; 0 is off. The host
+   * and channel moderators are not held to it. */
+  chatSlowModeSec: number;
   channel: { slug: string; name: string; avatarUrl: string | null };
   host: { username: string; displayName: string; avatarUrl: string | null };
   release: {
@@ -108,6 +112,10 @@ export type UpdateListeningPartyBody = {
 };
 
 export const LISTENING_PARTY_HOST_NOTE_MAX = 2000;
+
+export const LISTENING_PARTY_SLOW_MODE_OPTIONS = [0, 5, 15, 30] as const;
+export type ListeningPartySlowModeSec =
+  (typeof LISTENING_PARTY_SLOW_MODE_OPTIONS)[number];
 
 export type ListeningPartyMutationResult =
   | { ok: true; data: ListeningPartyDto }
@@ -294,5 +302,24 @@ export async function cancelListeningParty(
     return { ok: true, data };
   } catch (err) {
     return mutationError(err, 'Could not cancel the listening party');
+  }
+}
+
+/** Works while the party is scheduled or live; 409 once ended or canceled. */
+export async function setListeningPartyChatSlowMode(
+  id: string,
+  seconds: ListeningPartySlowModeSec,
+): Promise<ListeningPartyMutationResult> {
+  if (isForceMock()) {
+    return setMockListeningPartyChatSlowMode(id, seconds);
+  }
+  try {
+    const { data } = await requestJson<ListeningPartyDto>(
+      `/api/me/listening-parties/${encodeURIComponent(id)}/chat-slow-mode`,
+      { method: 'PUT', body: JSON.stringify({ seconds }) },
+    );
+    return { ok: true, data };
+  } catch (err) {
+    return mutationError(err, 'Could not change slow mode');
   }
 }

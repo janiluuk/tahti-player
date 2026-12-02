@@ -3,6 +3,7 @@ import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
 import { useTranslation } from '@tahti-player/i18n';
 import { Loader } from '@tahti-player/ui';
 
+import { getNativeLibrary } from '../../lib/nativeLibrary';
 import { useAuthStore } from '../../stores/authStore';
 import { settingsNavFor, type SettingsSectionId } from './settingsNav';
 
@@ -34,6 +35,10 @@ const PlaybackSettingsPanel = lazyNamed(
 const GeneralPanel = lazyNamed(
   () => import('./panels/GeneralPanel'),
   'GeneralPanel',
+);
+const LibrarySettingsPanel = lazyNamed(
+  () => import('./panels/LibrarySettingsPanel'),
+  'LibrarySettingsPanel',
 );
 const AppearancePanel = lazyNamed(
   () => import('./panels/AppearancePanel'),
@@ -78,6 +83,9 @@ export function SettingsSectionBody({
     case 'general':
       content = <GeneralPanel />;
       break;
+    case 'library':
+      content = <LibrarySettingsPanel />;
+      break;
     case 'themes':
       content = <AppearancePanel />;
       break;
@@ -91,9 +99,11 @@ export function SettingsSectionBody({
       return null;
   }
 
-  const navItem = settingsNavFor({ signedIn, hasChannel }).find(
-    (item) => item.id === section,
-  );
+  const navItem = settingsNavFor({
+    signedIn,
+    hasChannel,
+    desktopLibrary: Boolean(getNativeLibrary()?.itunesImport),
+  }).find((item) => item.id === section);
 
   return (
     <div className="flex flex-col gap-6">

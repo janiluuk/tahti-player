@@ -1,3 +1,21 @@
+## 2026-12-02 — 30 slices: signup path, image renditions, events importer, party slow mode, desktop library (0.0.507)
+
+tahti-org `feat/s30-slices` (not merged; API, worker and touched route suites passed against a throwaway Postgres):
+- **Events importer:** Helsinki, Espoo and Vantaa through Linked Events (`LINKED_EVENTS_DIVISIONS`, `LINKED_EVENTS_KEYWORDS`), rows tagged `linkedevents-<division>`, one shared `HELSINKI_EVENTS_PER_RUN` cap. Candidates ranked by image, ticket/info link, venue spread, start time; consecutive-night runs of the same show fold into one listing; rescheduled events are imported and moved; ticket URLs come from offers. `/metrics` exports `tahti_cron_consecutive_failures`, and the Prometheus rule `TahtiEventsImportFailing` fires after three failed runs (needs the vimage6 monitoring deploy).
+- **Images:** presigned covers come with a presigned 640 px copy (`coverThumbUrl`, `artworkThumbUrl`); `media.ImageOriginal` keeps the upright, EXIF-free original (max 4096 px) and crop rectangle (`/api/me/image-originals`).
+- **Listening party:** host-set chat slow mode (off, 5, 15, 30 s), enforced in the chat API while the party is live; host and moderators are exempt.
+
+tahti-web:
+- **Join / Log in:** an unverified login explains why and offers Resend next to Forgot password; a successful Join becomes a "Check your email" confirmation; hCaptcha on Join when `VITE_HCAPTCHA_SITEKEY` is set; handles fold accents like the API (Äänitys → aanitys) and are an editable field; API field errors land on their fields.
+- **Verify and first run:** `/verify` verifies from the link, handles used and expired links, keeps manual code entry as a fallback, and shares the resend form. Signing in from verify/join/login sends artists to Studio, where a first-run card (upload, profile, go live) stays until the first track exists. `/join` survives a refresh and `?as=artist|band|listener` preselects the type.
+- **Upload:** progress, Cancel and plain-language errors with a leave warning while the file is sent; titles from file names (`final_mix_v3.wav` → "Final mix v3"); the sound page says public/private and offers Copy link, Add to a release or playlist, Go live. A 1024 px Playwright guard covers Listen and Studio home.
+- **Images:** `MediaArtwork`/`Card` `thumbSrc`; channel backdrops and profile banners load through the new ui `BackdropImage` (640/1280 copies, original for the widest screens); Re-crop on the Studio release cover.
+- **Party:** slow-mode control for the host and a composer countdown.
+- **Desktop:** iTunes import in Settings → Library with a missing-folder remap prompt and remembered remaps; the queue windows from 100 items (a scroll bug past a few hundred rows fixed, 5,000-item play test); Soulseek add-on Configure → test → save → enable with the password in the system keychain (not tried against the real server).
+- **Storybook:** the visualizer story shows it following each cover's colour. WebCodecs spike: 30 s 1080p H.264 + AAC export in about 5.5 s in headless Chrome (notes in `track-visualizer-video-editor.md`).
+
+Selects rotation variety needed no port: it is tahti-org#1160. Full tahti-web unit suite passed (1,044 files).
+
 ## 2026-12-02 — Tahti Selects artwork and Finnish indie radio (0.0.506)
 
 - Gave the six visible mock Tahti Selects picks distinct cover art, including six new generated WebP covers, and locked the row with a focused test.

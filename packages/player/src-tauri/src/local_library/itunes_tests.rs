@@ -161,6 +161,7 @@ async fn preview_then_commit_links_imports_overlays_and_recreates_playlists() {
     assert!(p.unresolved.iter().all(|u| !u.name.is_empty()), "unresolved tracks are listed by name");
     assert_eq!(p.unresolved.len(), 4, "duplicates and resolved tracks are not listed");
     assert_eq!(p.music_folder.as_deref().map(|f| f.trim_end_matches('/').to_owned()), Some(music.path().to_string_lossy().into_owned()));
+    assert!(!p.music_folder_missing, "the fixture's music folder exists");
     assert_eq!(tracks(&pool).await.len(), 1, "preview writes nothing");
 
     let r = commit(&pool, &xml, &[]).await.unwrap();
@@ -252,10 +253,12 @@ async fn windows_library_resolves_through_a_prefix_remap() {
     assert_eq!((unmapped.tracks_missing, unmapped.tracks_to_import), (1, 0));
     let folder = unmapped.music_folder.unwrap().replace('\\', "/");
     assert_eq!(folder, "C:/Users/Old/Music/iTunes/iTunes Media/");
+    assert!(unmapped.music_folder_missing, "an old Windows drive is not on this computer");
 
     let mappings = vec![RootMapping { from: folder, to: music.path().to_string_lossy().into_owned() }];
     let mapped = preview(&pool, &xml, &mappings).await.unwrap();
     assert_eq!((mapped.tracks_missing, mapped.tracks_to_import), (0, 1));
+    assert!(!mapped.music_folder_missing, "the remap points at a folder that exists");
     let result = commit(&pool, &xml, &mappings).await.unwrap();
     assert_eq!((result.tracks_imported, result.plays_added), (1, 4));
     let all = tracks(&pool).await;

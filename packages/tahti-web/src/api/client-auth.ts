@@ -15,6 +15,7 @@ import {
   setMockSessionUser,
 } from './mock-session';
 import { apiErrorMeta, isForceMock, type FetchMeta } from './mode';
+import { RequestJsonError } from './request-json';
 import type { AuthUser } from './types';
 
 type LoginTokenFields = {
@@ -85,15 +86,32 @@ export async function fetchAuthMe(): Promise<{
   }
 }
 
+export type LoginErrorCode = 'email_not_verified';
+
+/** The API answers 403 both for an unverified email and for a blocked
+ * account; only the message tells them apart. */
+const EMAIL_NOT_VERIFIED_MESSAGE = /verify your email/i;
+
+export const MOCK_UNVERIFIED_LOGIN_ERROR =
+  'Please verify your email before logging in';
+
 export async function loginRequest(
   email: string,
   password: string,
 ): Promise<
   | { ok: true; user: AuthUser; requiresTotp?: false }
   | { ok: true; requiresTotp: true; challengeId: string }
-  | { ok: false; error: string; mock?: boolean }
+  | { ok: false; error: string; code?: LoginErrorCode; mock?: boolean }
 > {
   if (isForceMock()) {
+    if (email.includes('+unverified')) {
+      return {
+        ok: false,
+        error: MOCK_UNVERIFIED_LOGIN_ERROR,
+        code: 'email_not_verified',
+        mock: true,
+      };
+    }
     // Demo 2FA: email contains "+totp" or password is "totp-demo"
     if (email.includes('+totp') || password === 'totp-demo') {
       return {
@@ -134,9 +152,14 @@ export async function loginRequest(
     await captureLoginTokens(data, data.user.id);
     return { ok: true, user: data.user };
   } catch (err) {
+    const unverified =
+      err instanceof RequestJsonError &&
+      err.status === 403 &&
+      EMAIL_NOT_VERIFIED_MESSAGE.test(err.message);
     return {
       ok: false,
       error: err instanceof Error ? err.message : 'Login failed',
+      ...(unverified ? { code: 'email_not_verified' as const } : {}),
     };
   }
 }
@@ -196,12 +219,82 @@ export async function loginTotpRequest(
   }
 }
 
+export type RegisterField = 'email' | 'username' | 'displayName' | 'password';
+
+export type RegisterFieldErrors = Partial<Record<RegisterField, string>>;
+
+const REGISTER_FIELDS: readonly RegisterField[] = [
+  'email',
+  'username',
+  'displayName',
+  'password',
+];
+
+const CONFLICT_MESSAGE = /^(email|username) is (already taken|reserved)$/;
+
+/** Splits a register error into per-field messages (validation `issues[]`
+ * and the 409 "… is already taken" / "username is reserved" answers) and
+ * whatever is left for the form-level error. */
+export function registerErrorFields(err: RequestJsonError): {
+  fieldErrors: RegisterFieldErrors;
+  rest: string | null;
+} {
+  const fieldErrors: RegisterFieldErrors = {};
+  const body = (err.body ?? {}) as {
+    error?: string;
+    issues?: Array<{ path?: Array<string | number>; message?: string }>;
+  };
+  if (err.status === 409 && typeof body.error === 'string') {
+    const match = CONFLICT_MESSAGE.exec(body.error);
+    if (match) {
+      fieldErrors[match[1] as RegisterField] = body.error;
+      return { fieldErrors, rest: null };
+    }
+    return { fieldErrors, rest: err.message };
+  }
+  if (!Array.isArray(body.issues) || body.issues.length === 0) {
+    return { fieldErrors, rest: err.message };
+  }
+  const unmapped: string[] = [];
+  for (const issue of body.issues) {
+    const message = issue.message?.trim();
+    if (!message) {
+      continue;
+    }
+    const field = issue.path?.find(
+      (part): part is RegisterField =>
+        typeof part === 'string' &&
+        (REGISTER_FIELDS as readonly string[]).includes(part),
+    );
+    if (field && !fieldErrors[field]) {
+      fieldErrors[field] = message;
+    } else if (!field) {
+      unmapped.push(message);
+    }
+  }
+  return {
+    fieldErrors,
+    rest: unmapped.length ? unmapped.join(' · ') : null,
+  };
+}
+
 export async function registerRequest(input: {
   email: string;
   password: string;
   username: string;
   displayName: string;
-}): Promise<{ ok: true; message: string } | { ok: false; error: string }> {
+  hcaptchaToken?: string;
+}): Promise<
+  | { ok: true; message: string }
+  | {
+      ok: false;
+      error: string;
+      /** Present when at least one message belongs to a field; `formError`
+       * then holds only what no field took. */
+      fieldErrors?: RegisterFieldErrors;
+      formError?: string | null;
+    }
+> {
   if (isForceMock()) {
     return {
       ok: true,
@@ -219,6 +312,12 @@ export async function registerRequest(input: {
     );
     return { ok: true, message: data.message };
   } catch (err) {
+    if (err instanceof RequestJsonError) {
+      const { fieldErrors, rest } = registerErrorFields(err);
+      if (Object.keys(fieldErrors).length) {
+        return { ok: false, error: err.message, fieldErrors, formError: rest };
+      }
+    }
     return {
       ok: false,
       error: err instanceof Error ? err.message : 'Registration failed',
@@ -226,11 +325,46 @@ export async function registerRequest(input: {
   }
 }
 
+export type VerifyEmailFailure = 'alreadyVerified' | 'invalid' | 'failed';
+
+const ALREADY_VERIFIED_ERRORS = new Set([
+  'Token already used',
+  'Email already verified',
+]);
+const INVALID_TOKEN_ERRORS = new Set([
+  'Token expired',
+  'Invalid verification token',
+  'Missing or invalid token',
+]);
+
+/** Maps the API's `/api/auth/verify` error text to what the user can do
+ * next: log in, ask for a new link, or retry. */
+export function classifyVerifyError(error: string): VerifyEmailFailure {
+  if (ALREADY_VERIFIED_ERRORS.has(error)) {
+    return 'alreadyVerified';
+  }
+  if (INVALID_TOKEN_ERRORS.has(error)) {
+    return 'invalid';
+  }
+  return 'failed';
+}
+
+const MOCK_VERIFY_ERRORS: Record<string, string> = {
+  'mock-used': 'Token already used',
+  'mock-expired': 'Token expired',
+};
+
 export async function verifyEmailRequest(
   token: string,
-): Promise<{ ok: true; message: string } | { ok: false; error: string }> {
+): Promise<
+  | { ok: true; message: string }
+  | { ok: false; error: string; reason: VerifyEmailFailure }
+> {
   if (isForceMock()) {
-    return { ok: true, message: 'Mock verify OK' };
+    const mockError = MOCK_VERIFY_ERRORS[token];
+    return mockError
+      ? { ok: false, error: mockError, reason: classifyVerifyError(mockError) }
+      : { ok: true, message: 'Mock verify OK' };
   }
   try {
     const { data } = await requestJson<{ message: string }>(
@@ -238,10 +372,8 @@ export async function verifyEmailRequest(
     );
     return { ok: true, message: data.message };
   } catch (err) {
-    return {
-      ok: false,
-      error: err instanceof Error ? err.message : 'Verification failed',
-    };
+    const error = err instanceof Error ? err.message : 'Verification failed';
+    return { ok: false, error, reason: classifyVerifyError(error) };
   }
 }
 

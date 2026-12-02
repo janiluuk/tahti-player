@@ -12,11 +12,13 @@ import {
   submitForgotPassword,
   submitResetPassword,
   submitSetupPassword,
-  verifyEmailRequest,
+  type LoginErrorCode,
+  type RegisterFieldErrors,
 } from '../api/client';
 import { setMockSessionUser } from '../api/mock-session';
 import { fetchMeProfile } from '../api/studio-extras/profile';
 import type { AuthUser } from '../api/types';
+import { markInteractiveSignIn } from '../lib/firstRunLanding';
 import { moveTrackFavoritesToLikesWithToast } from '../lib/moveTrackFavoritesToLikes';
 import { clearSnapshots } from '../lib/useSnapshotFetch';
 import { useLanguageStore } from './languageStore';
@@ -34,6 +36,10 @@ type AuthState = {
   hydrated: boolean;
   loading: boolean;
   error: string | null;
+  /** Machine-readable reason for the last login `error`, when known. */
+  errorCode: LoginErrorCode | null;
+  /** Register errors that belong to one form field. */
+  fieldErrors: RegisterFieldErrors | null;
   totpChallengeId: string | null;
   refresh: () => Promise<void>;
   login: (
@@ -47,8 +53,8 @@ type AuthState = {
     password: string;
     username: string;
     displayName: string;
+    hcaptchaToken?: string;
   }) => Promise<string>;
-  verify: (token: string) => Promise<string>;
   setupPassword: (
     token: string,
     password: string,
@@ -155,6 +161,7 @@ export const useAuthStore = create<AuthState>()(
     (set, get) => {
       /** Signed in: load the full profile; fall back to the summary only as a placeholder. */
       const applySignedIn = async (summary: AuthUser) => {
+        markInteractiveSignIn();
         const profile = await fetchProfile();
         const user = profile ?? withKnownProfile(summary, get().user);
         set({
@@ -190,11 +197,15 @@ export const useAuthStore = create<AuthState>()(
         hydrated: false,
         loading: false,
         error: null,
+        errorCode: null,
+        fieldErrors: null,
         totpChallengeId: null,
 
-        clearError: () => set({ error: null }),
+        clearError: () =>
+          set({ error: null, errorCode: null, fieldErrors: null }),
 
-        cancelTotp: () => set({ totpChallengeId: null, error: null }),
+        cancelTotp: () =>
+          set({ totpChallengeId: null, error: null, errorCode: null }),
 
         refresh: async () => {
           const refreshVersion = sessionMutationVersion;
@@ -243,10 +254,19 @@ export const useAuthStore = create<AuthState>()(
 
         login: async (email, password) => {
           sessionMutationVersion += 1;
-          set({ loading: true, error: null, totpChallengeId: null });
+          set({
+            loading: true,
+            error: null,
+            errorCode: null,
+            totpChallengeId: null,
+          });
           const result = await loginRequest(email, password);
           if (!result.ok) {
-            set({ loading: false, error: result.error });
+            set({
+              loading: false,
+              error: result.error,
+              errorCode: result.code ?? null,
+            });
             throw new Error(result.error);
           }
           if ('requiresTotp' in result && result.requiresTotp) {
@@ -278,22 +298,18 @@ export const useAuthStore = create<AuthState>()(
         },
 
         register: async (input) => {
-          set({ loading: true, error: null });
+          set({ loading: true, error: null, fieldErrors: null });
           const result = await registerRequest(input);
           set({ loading: false });
           if (!result.ok) {
-            set({ error: result.error });
-            throw new Error(result.error);
-          }
-          return result.message;
-        },
-
-        verify: async (token) => {
-          set({ loading: true, error: null });
-          const result = await verifyEmailRequest(token);
-          set({ loading: false });
-          if (!result.ok) {
-            set({ error: result.error });
+            set(
+              result.fieldErrors
+                ? {
+                    error: result.formError ?? null,
+                    fieldErrors: result.fieldErrors,
+                  }
+                : { error: result.error },
+            );
             throw new Error(result.error);
           }
           return result.message;

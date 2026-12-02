@@ -13,6 +13,8 @@ import { CardLayoutContext } from './CardLayoutContext';
 
 type CardProps = {
   src?: string;
+  /** Server-made 640 px copy of `src` (see `MediaArtwork` `thumbSrc`). */
+  thumbSrc?: string | null;
   /** Stable id (slug, track or release id) that picks the default cover
    * when `src` is missing or fails to load; falls back to the title. */
   seed?: string;
@@ -48,6 +50,7 @@ type CardProps = {
 
 export const Card: FC<CardProps> = ({
   src,
+  thumbSrc,
   seed,
   image,
   artworkOverlay,
@@ -93,6 +96,7 @@ export const Card: FC<CardProps> = ({
     <MediaArtwork
       size={isRow ? 'md' : 'fill'}
       src={src}
+      thumbSrc={thumbSrc}
       seed={seed}
       alt={artworkAlt}
       imageReveal={imageReveal}

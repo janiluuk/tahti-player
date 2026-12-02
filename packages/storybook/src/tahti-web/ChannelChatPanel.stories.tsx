@@ -123,6 +123,36 @@ export const SignedIn: Story = {
   },
 };
 
+export const SlowMode: Story = {
+  name: 'Slow mode countdown',
+  decorators: [withMockAuth(null)],
+  args: { slowModeSec: 15 },
+  play: async ({ canvasElement, step }) => {
+    const { canvas, log } = await findLog(canvasElement);
+    await userEvent.type(canvas.getByLabelText('Handle'), 'aurora');
+    await userEvent.click(canvas.getByRole('button', { name: 'Join chat' }));
+    const compose = await canvas.findByPlaceholderText('Message as aurora');
+
+    await step('the composer says slow mode is on', async () => {
+      await expect(canvas.getByRole('timer')).toHaveTextContent(
+        'Slow mode: one message every 15 s',
+      );
+    });
+
+    await step('after a message it counts down and holds Send', async () => {
+      await userEvent.type(compose, 'First!{Enter}');
+      await waitFor(() =>
+        expect(within(log).getByText('First!')).toBeVisible(),
+      );
+      await expect(canvas.getByRole('timer')).toHaveTextContent(
+        /Slow mode: you can post again in 1[45] s/,
+      );
+      await userEvent.type(compose, 'Second');
+      await expect(canvas.getByRole('button', { name: 'Send' })).toBeDisabled();
+    });
+  },
+};
+
 export const SubscribersOnly: Story = {
   decorators: [withMockAuth(MOCK_USERS.listener)],
   parameters: {

@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { resendVerificationEmail } from '../api/membership';
 import { fetchOAuthProviders, type OAuthProvider } from '../api/oauth';
 import { useThemeStore } from '../plugins/themes';
 import { useAuthModalStore } from '../stores/authModalStore';
@@ -12,6 +13,34 @@ vi.mock('../api/oauth', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../api/oauth')>()),
   fetchOAuthProviders: vi.fn(),
 }));
+
+vi.mock('../api/membership', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../api/membership')>()),
+  resendVerificationEmail: vi.fn(),
+}));
+
+vi.mock('../api/username-available', () => ({
+  fetchUsernameAvailability: vi.fn(async () => null),
+}));
+
+function fillJoin({
+  email = 'new@example.com',
+  name = 'Nova',
+  password = 'Password-A1',
+}: { email?: string; name?: string; password?: string } = {}) {
+  fireEvent.change(screen.getByLabelText('Email'), {
+    target: { value: email },
+  });
+  fireEvent.change(screen.getByLabelText('Artist name'), {
+    target: { value: name },
+  });
+  fireEvent.change(screen.getByLabelText('Password'), {
+    target: { value: password },
+  });
+  fireEvent.change(screen.getByLabelText('Confirm password'), {
+    target: { value: password },
+  });
+}
 
 function providersAre(providers: OAuthProvider[]) {
   vi.mocked(fetchOAuthProviders).mockResolvedValue({
@@ -39,6 +68,8 @@ vi.mock('@tanstack/react-router', async (importOriginal) => ({
 describe('AuthDialog', () => {
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+    delete window.hcaptcha;
   });
 
   beforeEach(() => {
@@ -52,6 +83,8 @@ describe('AuthDialog', () => {
     useAuthStore.setState({
       loading: false,
       error: 'Invalid credentials',
+      errorCode: null,
+      fieldErrors: null,
       totpChallengeId: null,
       user: null,
       clearError: vi.fn(),
@@ -122,29 +155,185 @@ describe('AuthDialog', () => {
     useAuthStore.setState({ error: null, register });
     render(<AuthDialog />);
 
-    fireEvent.change(screen.getByLabelText('Email'), {
-      target: { value: 'new@example.com' },
-    });
-    fireEvent.change(screen.getByLabelText('Artist name'), {
-      target: { value: 'Nova' },
-    });
-    fireEvent.change(screen.getByLabelText('Password'), {
-      target: { value: 'Password-A1' },
-    });
-    fireEvent.change(screen.getByLabelText('Confirm password'), {
-      target: { value: 'Password-A1' },
-    });
+    fillJoin();
     fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
 
-    expect(register).toHaveBeenCalled();
+    expect(register).toHaveBeenCalledWith({
+      email: 'new@example.com',
+      password: 'Password-A1',
+      username: 'nova',
+      displayName: 'Nova',
+    });
     expect(
       await screen.findByRole('heading', { name: /Check your email/i }),
     ).toBeVisible();
     expect(
       screen.getByText(/We sent a verification link to new@example.com/),
     ).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Got it' })).toBeVisible();
+    expect(screen.getByText('Close', { selector: 'button' })).toBeVisible();
+    expect(
+      screen.getByRole('button', { name: 'Resend verification email' }),
+    ).toBeVisible();
     expect(screen.queryByRole('button', { name: 'Create account' })).toBeNull();
+  });
+
+  it('resends the verification mail from the confirmation', async () => {
+    vi.mocked(resendVerificationEmail).mockResolvedValue({
+      ok: true,
+      message: 'sent',
+    });
+    useAuthModalStore.setState({ mode: 'join' });
+    useAuthStore.setState({ error: null, register: vi.fn(async () => 'ok') });
+    render(<AuthDialog />);
+    fillJoin();
+    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Resend verification email' }),
+    );
+    expect(resendVerificationEmail).toHaveBeenCalledWith(
+      'new@example.com',
+      undefined,
+    );
+    expect(
+      await screen.findByText(
+        'If new@example.com still needs verifying, a new link is on its way.',
+      ),
+    ).toBeVisible();
+  });
+
+  it('offers resend and password reset when login needs a verified email', async () => {
+    vi.mocked(resendVerificationEmail).mockResolvedValue({
+      ok: true,
+      message: 'sent',
+    });
+    useAuthStore.setState({
+      error: 'Please verify your email before logging in',
+      errorCode: 'email_not_verified',
+    });
+    render(<AuthDialog />);
+    fireEvent.change(screen.getByLabelText('Email'), {
+      target: { value: 'late@example.com' },
+    });
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Your email is not verified yet. Open the link we sent to late@example.com, or send a new one.',
+    );
+    expect(
+      screen.getByRole('link', { name: 'Forgot password?' }),
+    ).toBeVisible();
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Resend verification email' }),
+    );
+    expect(resendVerificationEmail).toHaveBeenCalledWith(
+      'late@example.com',
+      undefined,
+    );
+    expect(
+      await screen.findByRole('button', { name: 'Send again' }),
+    ).toBeVisible();
+  });
+
+  it('folds Finnish letters into the suggested handle', () => {
+    useAuthModalStore.setState({ mode: 'join' });
+    useAuthStore.setState({ error: null });
+    render(<AuthDialog />);
+    fireEvent.change(screen.getByLabelText('Artist name'), {
+      target: { value: 'Äänitys' },
+    });
+    expect(screen.getByLabelText('Handle')).toHaveValue('aanitys');
+    expect(
+      screen.getByText(/Your public address becomes aanitys\.tahti\.live/),
+    ).toBeVisible();
+  });
+
+  it('keeps an edited handle when the name changes', () => {
+    useAuthModalStore.setState({ mode: 'join' });
+    useAuthStore.setState({ error: null });
+    render(<AuthDialog />);
+    fireEvent.change(screen.getByLabelText('Artist name'), {
+      target: { value: 'Nova' },
+    });
+    fireEvent.change(screen.getByLabelText('Handle'), {
+      target: { value: 'Nova Sound' },
+    });
+    fireEvent.change(screen.getByLabelText('Artist name'), {
+      target: { value: 'Nova Band' },
+    });
+    expect(screen.getByLabelText('Handle')).toHaveValue('nova-sound');
+  });
+
+  it('explains why Create account is disabled for an emoji-only name', () => {
+    useAuthModalStore.setState({ mode: 'join' });
+    useAuthStore.setState({ error: null });
+    render(<AuthDialog />);
+    fillJoin({ name: '🎵🎶' });
+    const create = screen.getByRole('button', { name: 'Create account' });
+    expect(create).toBeDisabled();
+    expect(screen.getByLabelText('Handle')).toHaveValue('');
+    expect(create).toHaveAccessibleDescription(
+      'Before you can create the account: Choose a handle: 2–32 lowercase letters, numbers, - or _.',
+    );
+  });
+
+  it('shows API field errors on the matching join fields', () => {
+    useAuthModalStore.setState({ mode: 'join' });
+    useAuthStore.setState({ error: null });
+    render(<AuthDialog />);
+    act(() => {
+      useAuthStore.setState({
+        fieldErrors: {
+          email: 'email is already taken',
+          displayName: 'Display name too long',
+        },
+      });
+    });
+    expect(screen.getByLabelText('Email')).toHaveAccessibleErrorMessage(
+      'An account with this email already exists. Log in instead, or use Forgot password.',
+    );
+    expect(screen.getByLabelText('Artist name')).toHaveAccessibleErrorMessage(
+      'Display name too long',
+    );
+    fireEvent.change(screen.getByLabelText('Email'), {
+      target: { value: 'other@example.com' },
+    });
+    expect(screen.getByLabelText('Email')).not.toHaveAccessibleErrorMessage();
+  });
+
+  it('sends the hCaptcha token when a site key is configured', () => {
+    vi.stubEnv('VITE_HCAPTCHA_SITEKEY', 'site-key');
+    window.hcaptcha = {
+      render: vi.fn(() => 'widget-1'),
+      getResponse: vi.fn(() => 'captcha-token'),
+      reset: vi.fn(),
+    };
+    const register = vi.fn(async () => 'ok');
+    useAuthModalStore.setState({ mode: 'join' });
+    useAuthStore.setState({ error: null, register });
+    render(<AuthDialog />);
+    expect(window.hcaptcha.render).toHaveBeenCalled();
+    fillJoin();
+    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    expect(register).toHaveBeenCalledWith(
+      expect.objectContaining({ hcaptchaToken: 'captcha-token' }),
+    );
+  });
+
+  it('asks for the captcha before registering without a token', () => {
+    vi.stubEnv('VITE_HCAPTCHA_SITEKEY', 'site-key');
+    window.hcaptcha = {
+      render: vi.fn(() => 'widget-1'),
+      getResponse: vi.fn(() => ''),
+      reset: vi.fn(),
+    };
+    const register = vi.fn(async () => 'ok');
+    useAuthModalStore.setState({ mode: 'join' });
+    useAuthStore.setState({ error: null, register });
+    render(<AuthDialog />);
+    fillJoin();
+    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    expect(register).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Complete the captcha check first.',
+    );
   });
 
   it('groups join fields under account and password sections', () => {

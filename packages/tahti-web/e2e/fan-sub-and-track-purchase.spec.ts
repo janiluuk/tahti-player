@@ -167,7 +167,8 @@ test('subscriber and track purchase both get the original WAV; artist sees both 
 
   const riffPath = resolveRiffWav();
   const original = wavIdentity(fs.readFileSync(riffPath));
-  const trackTitle = path.basename(riffPath, path.extname(riffPath));
+  // Studio names an untitled upload from its file name (`titleFromFilename`).
+  const trackTitle = 'Mastering target quiet';
   expect(original.looksLikeWav).toBe(true);
 
   const artistEmail = process.env.TAHTI_E2E_EMAIL ?? 'artist@tahti.live';

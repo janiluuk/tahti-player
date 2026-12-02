@@ -4,15 +4,10 @@
 
 ## Done
 
-- tahti-org branch `feat/selects-rotation-variety` (worktree `../tahti-org-selects`, not pushed):
-  - `lib/varied-picks.ts`: `pickAcrossArtists`, `interleaveArtists`, `selectVariedSoundIds` (top list, then newest; one per artist; listed artists only).
-  - `POST /api/admin/tahti-selects/generate` (and the stream-start auto-fill) picks one track per artist and skips the curating admin's own tracks; `add` mode also skips artists already in the rotation.
-  - `GET /api/v1/tahti-selects/gallery` tops a rotation under 5 picks up to 10 for display only (not saved), excluding artists already in it.
-  - Admin browse (`/api/admin/tahti-radio/browse`, `/api/admin/tahti-selects/browse`) matches title, artist name, username and display name; without a query it lists 60 tracks interleaved across artists.
-  - Tests: `varied-picks.test.ts`, `tahti-selects-variety.test.ts`; `tahti-selects-private.test.ts` no longer expects the gallery to equal the rotation exactly.
+- tahti-org#1160 (`feat(selects): varied rotation picks and a gallery that always has a selection`, merged to `main` 2026-11-30) carries the whole `feat/selects-rotation-variety` branch: `lib/varied-picks.ts` (`pickAcrossArtists`, `interleaveArtists`, `selectVariedSoundIds`), one-track-per-artist Fill rotation that skips the admin's own tracks, the gallery top-up to 10 when under 5 picks, admin browse matching title / artist / username / display name and interleaving artists, plus `varied-picks.test.ts` and `tahti-selects-variety.test.ts`. tahti-org#1166 then kept excluded artists out of Selects. Nothing from the branch is left off `origin/main`; the local branch and its worktree are gone.
 - tahti-web: admin search placeholders and the Fill rotation description (EN + FI), What's new entries.
 
 ## Left
 
-- [ ] Push the tahti-org branch, open the PR, merge and deploy.
+- [ ] Confirm #1160 and #1166 are live on production (merging tahti-org `main` deploys).
 - [ ] On production, Admin → Selects → Fill rotation → Replace for a curated set (the gallery top-up covers the widget until then).

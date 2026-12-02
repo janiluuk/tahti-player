@@ -12,7 +12,7 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 | Status  | File | One-line |
 | ------- | ---- | -------- |
 | partial | [beta-launch-findings.md](beta-launch-findings.md) | Channel blocks packing regression covered; left: beta content cleanup + live beta checks |
-| open    | [signup-to-first-upload-audit.md](signup-to-first-upload-audit.md) | UX audit Join → verify → onboarding → first upload: P0 (no resend-verification path, first upload public (private toggle shipped), no terms step, hCaptcha vs signup, dev copy on /verify), P1 and P2 findings |
+| partial | [signup-to-first-upload-audit.md](signup-to-first-upload-audit.md) | Resend verification, clean /verify, Join confirmation + editable handle, first-run Studio card, upload progress/cancel, after-upload next steps shipped (2026-12-02); left: terms step, Listener/Artist choice, membership story, onboarding steps (product calls), production hCaptcha check |
 | open    | [final-season-hardening.md](final-season-hardening.md) | Batch A/B + CSP embed/sandbox + SR code-audit (next-30 pressed/Connecting/Jam/i18n); API-edge CSP enforced in tahti-org#1159; left: CSRF/CORS (tahti-org), real screen-reader run |
 | partial | [first-100-users-infra.md](first-100-users-infra.md) | Verified on vimage 2026-11-02: rate limits fail closed, disk fine; backup restore test + vimage6 push fixed in tahti-org#1042; left: leaked restore containers, MinIO mirror + DR alias |
 | partial | [yaniho-sets-covers.md](yaniho-sets-covers.md) | Link-page cover presign, public itemCount, hearthis artwork on import (tahti-org#1159), Studio DJ sets filter; left: owner set style/loose sets, public-read covers decision, ops artwork re-fetch |
@@ -41,37 +41,26 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | Status  | File | One-line |
 | ------- | ---- | -------- |
 | blocked | [waveform-real-playback-check.md](waveform-real-playback-check.md) | Check played colour, bar width and contrast on a real playing track (needs a device) |
-| open    | [events-import-more-sources.md](events-import-more-sources.md) | Beyond the single Helsinki music keyword |
-| open    | [events-import-ranking-dedupe.md](events-import-ranking-dedupe.md) | Prefer events with an image and ticket URL; collapse multi-night runs |
-| open    | [events-import-failure-alert.md](events-import-failure-alert.md) | Same alert channel as the other worker jobs |
 | open    | [events-import-prod-run.md](events-import-prod-run.md) | After deploy, run once and read the counts |
 | open    | [events-import-curated-label.md](events-import-curated-label.md) | Should imported events be marked in the UI, and should good ones publish without review? |
-| open    | [image-renditions-presigned-thumb.md](image-renditions-presigned-thumb.md) | Collection covers and other presigned images get a presigned 640 copy |
-| open    | [image-reveal-backdrop-renditions.md](image-reveal-backdrop-renditions.md) | `ImageReveal` and CSS backgrounds that bypass `MediaArtwork` still load originals |
-| open    | [image-original-recrop.md](image-original-recrop.md) | Store the capped original and crop rectangle; Re-crop opens the editor on it |
+| partial | [image-original-recrop.md](image-original-recrop.md) | Originals + crop stored (tahti-org `media.ImageOriginal`), Re-crop on the Studio release cover; left: other image fields, orphan cleanup, bucket CORS check |
 | blocked | [image-renditions-deploy-watch.md](image-renditions-deploy-watch.md) | Merge and deploy the tahti-org branch, then watch `light-daily` drain `remaining` to 0 |
-| open    | [visualizer-artwork-ambience.md](visualizer-artwork-ambience.md) | Derive accent and highlight from the cover for every preset |
 | open    | [visualizer-new-presets-pick.md](visualizer-new-presets-pick.md) | Choose 3-4 presets that look clearly different |
 | blocked | [visualizer-first-new-preset.md](visualizer-first-new-preset.md) | One preset end to end: `index.ts` + `meta.ts` entry, reduced motion, test, story |
 | blocked | [visualizer-phone-frame-time.md](visualizer-phone-frame-time.md) | Measure before shipping any new preset |
-| open    | [itunes-xml-import-ui.md](itunes-xml-import-ui.md) | The native parser (#177) has no UI yet |
-| open    | [itunes-xml-playlists-ratings.md](itunes-xml-playlists-ratings.md) | Layer user data over extracted tags, never overwrite them |
-| open    | [library-queue-windowing.md](library-queue-windowing.md) | `content-visibility: auto` is the stopgap; dnd-kit reorder needs real windowing |
+| partial | [library-queue-windowing.md](library-queue-windowing.md) | Queue windows from 100 items, 5k scroll + drag play test; left: a DevTools trace in the desktop app |
 | blocked | [library-platform-validation.md](library-platform-validation.md) | Linux is the only tested platform |
 | blocked | [library-smart-playlists-real-check.md](library-smart-playlists-real-check.md) | None of the six PRs was tried in the running app |
-| open    | [soulseek-addon-configure.md](soulseek-addon-configure.md) | First slice of the native add-on: settings and connection test |
 | blocked | [desktop-release-baseline.md](desktop-release-baseline.md) | Explicitly out of scope until someone runs it on hardware |
 | blocked | [desktop-ui-slowness-measure.md](desktop-ui-slowness-measure.md) | Release vs debug, active theme, other laggy views |
 | blocked | [pulseforge-licence-decision.md](pulseforge-licence-decision.md) | Waiting on the author's LICENSE and the owner's go-ahead |
 | blocked | [track-video-pixi-spike.md](track-video-pixi-spike.md) | One layer stack from a Tahti track, full screen, play/pause |
-| open    | [track-video-webcodecs-export-spike.md](track-video-webcodecs-export-spike.md) | Deterministic 30 s, 1080p export in the browser; measure time and memory |
 | blocked | [release-player-tag-run.md](release-player-tag-run.md) | The root cause is fixed; a real tag push still needs the owner's go-ahead |
 | open    | [snap-build-check.md](snap-build-check.md) | Confirm the PR snap build passes |
 | blocked | [android-apk-keystore-run.md](android-apk-keystore-run.md) | Blocked on the release keystore (owner) |
 | open    | [ci-isolate-false-watch.md](ci-isolate-false-watch.md) | Local shards went from ~85-93 s to ~15 s; watch for leaks in CI |
 | open    | [ci-journeys-own-workflow.md](ci-journeys-own-workflow.md) | So beta and Storybook deploys do not wait for the e2e journeys |
 | open    | [listening-party-stats-decision.md](listening-party-stats-decision.md) | `ListenHeartbeat` ignores `party:` player ids |
-| open    | [listening-party-slow-mode.md](listening-party-slow-mode.md) | Optional party-only slow mode |
 | blocked | [listening-party-real-api-verify.md](listening-party-real-api-verify.md) | Party page in every state and a real late join |
 | blocked | [screen-reader-pass.md](screen-reader-pass.md) | Code audit is done; a real run is not |
 | open    | [beta-content-cleanup.md](beta-content-cleanup.md) | Test releases show on the front page |
@@ -82,7 +71,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | ------- | ---- | -------- |
 | partial | [seo-canonical-host.md](seo-canonical-host.md) | Apex host, OG image, per-route canonical for crawlers (0.0.474); OG image fixes + stack APP_URL in tahti-org#1159; left: check `stack.env` APP_URL on vimage |
 | partial | [radio-admin-playlist-ux.md](radio-admin-playlist-ux.md) | Now-playing sound id done on both sides (tahti-org#1159); left: merge + deploy, then drop the recently-played lookup |
-| partial | [selects-rotation-variety.md](selects-rotation-variety.md) | tahti-org branch `feat/selects-rotation-variety` ready locally; left: PR, deploy, run Fill rotation on prod |
+| partial | [selects-rotation-variety.md](selects-rotation-variety.md) | Variety branch merged as tahti-org#1160; left: confirm #1160/#1166 on production, run Fill rotation → Replace |
 | partial | [ui-performance-audit.md](ui-performance-audit.md) | Screen-sized backdrops, still mode without GPU, no per-tick table re-render (0.0.475, 10-13 → 60 fps in software mode); shared matchMedia cache (0.0.485), event banner still path + live frame monitor (0.0.487); event page 60 fps without GPU; left: Firefox on a real software-WebGL machine |
 | partial | [ci-performance-audit.md](ci-performance-audit.md) | Journeys sharded (master CI ~9 min), migration baseline parallel in tahti-org; tahti-web vitest isolate:false (0.0.485); faster local runs (0.0.487), SettingsView leak fixed (0.0.489); merge→prod: deploy ships CI-built bundle, journeys 6 shards (~12.5 → ~7.5 min est.); production artifact drops the 166 MB diagnostics atlas; journeys run against a built e2e-mock bundle (shard 3 locally 201 → 129 s); initial JS for / 605 → 578 KB gzip (Listen add-ons, auth dialog, tour lazy) with a non-blocking 600 KB budget in `web-dist`; turbo caches save on master only; left: watch CI with no isolation, journeys workflow call, turbo token, split the en `web` namespace |
 | partial | [yaniho-hearthis-albums.md](yaniho-hearthis-albums.md) | Album track numbers, dense order, owner + board reorder shipped (tahti-org#1128, web); left: clean existing "artist - album - NN - title" names on production, 1:1 check against hearthis.at |
@@ -92,7 +81,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open    | [pattern-detection-grants-ui.md](pattern-detection-grants-ui.md) | Board grant preview anomaly chips + PATTERN_FRAUD_ALERT activity; left: pitch copy after org merge |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
-| partial | [events-import-daily.md](events-import-daily.md) | tahti-org Helsinki events job refreshes daily (reschedule, cancel, retry; PR 1164); left: wider sources, ranking, failure alert, one production run |
+| partial | [events-import-daily.md](events-import-daily.md) | Helsinki, Espoo and Vantaa sources, ranking, multi-night fold and a three-failure alert built (tahti-org `feat/s30-slices`); left: one production run, curated-label decision |
 | partial | [waveform-bold-reflection-cover-color.md](waveform-bold-reflection-cover-color.md) | Waveforms: bold, reflection and cover colours done on all playback surfaces (0.0.505); left: one real-device check ([next-40 slice 6](waveform-real-playback-check.md)) |
 | partial | [hearthis-to-tahti-release-cli.md](hearthis-to-tahti-release-cli.md) | `tahti hearthis release` shipped (slices 1-8); confirm product defaults + one live run |
 | partial | [hearthis-collections-cli.md](hearthis-collections-cli.md) | `tahti hearthis collection`, `collections create` and the shared upload ledger shipped; left: one live run |
@@ -111,7 +100,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open    | [navigation-flow-audit.md](navigation-flow-audit.md) | Back-link convention + checks; left: cross-section trail on phones (design call) |
 | partial | [auth-refresh-tokens.md](auth-refresh-tokens.md) | JWT access + refresh: org #880 + web + CLI `--device` shipped; desktop keychain plugin + cookie cutover remain |
 | partial | [tahti-ops-cli.md](tahti-ops-cli.md) | Fold scripts/; status/screenshots, migrate, init and core backup actions now wrapped; remaining inventory is in the todo |
-| partial | [listening-party.md](listening-party.md) | Digital-only v1 merged (tahti-org#1029, tahti-player#1704); real-API check after deploy, then playout, formats/pre-orders/physical |
+| partial | [listening-party.md](listening-party.md) | Digital-only v1 merged (tahti-org#1029, tahti-player#1704); chat slow mode built (tahti-org `feat/s30-slices`); left: real-API check after deploy, then playout, formats/pre-orders/physical |
 | partial | [listening-parties-discover.md](listening-parties-discover.md) | Discover → Parties tab, widget and row reminders shipped; left: non-artist hosting and Studio filter product calls |
 | partial | [full-player-living-backdrop.md](full-player-living-backdrop.md) | Living static backdrop, cover glow, ping-pong names and 4 title transitions built (0.0.488); listeners can pick it in Settings → Appearance (0.0.491); left: pick the default transition (stays `fade` until the user picks) |
 

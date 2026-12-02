@@ -301,6 +301,7 @@ export function FeedView({ embedded = false }: { embedded?: boolean }) {
       <MediaArtwork
         size="fill"
         src={item.artworkUrl}
+        thumbSrc={item.artworkThumbUrl}
         alt=""
         seed={item.smartLinkSlug ?? item.id}
         onArtworkClick={() => setOpenItem(item)}

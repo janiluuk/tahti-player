@@ -11,6 +11,7 @@ import {
 } from '@tahti-player/ui';
 
 import { startAuthSession } from '../api/auth-session-client';
+import { useFirstRunLanding } from '../hooks/useFirstRunLanding';
 import { useIsCompactDesktop, useIsMobile } from '../hooks/useIsMobile';
 import { useOpenedOnce } from '../hooks/useOpenedOnce';
 import { usePlayerStationNowPlaying } from '../hooks/useStationNowPlaying';
@@ -289,6 +290,7 @@ export function AppShell() {
   }, [pathname]);
 
   useStudioShellScrollRestore(pathname);
+  useFirstRunLanding();
 
   useEffect(() => {
     if (isAudioEditorRoute) {

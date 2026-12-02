@@ -13,6 +13,7 @@ pub mod mpd;
 pub mod net;
 pub mod pagination;
 mod setup;
+pub mod soulseek;
 pub mod stream_server;
 pub mod ytdlp;
 pub mod ytdlp_setup;
@@ -141,6 +142,10 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         local_library::itunes_import::library_itunes_commit,
         auth_keychain::auth_refresh_token_get,
         auth_keychain::auth_refresh_token_set,
+        soulseek::soulseek_settings_get,
+        soulseek::soulseek_settings_save,
+        soulseek::soulseek_set_enabled,
+        soulseek::soulseek_test_connection,
         commands::is_flatpak,
         commands::copy_dir_recursive,
         commands::extract_zip,

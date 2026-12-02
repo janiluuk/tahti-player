@@ -42,6 +42,33 @@ describe('SubscribedCollections', () => {
     );
   });
 
+  it('loads the presigned 640 px cover copy', async () => {
+    const thumb = 'https://s3.example/cover.png.w640.webp?X-Amz-Signature=t';
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          items: [
+            {
+              slug: 'night-drive',
+              name: 'Night Drive',
+              type: 'CUSTOM',
+              coverUrl: 'https://s3.example/cover.png?X-Amz-Signature=o',
+              coverThumbUrl: thumb,
+              itemCount: 1,
+              ownerUsername: 'aino',
+              ownerDisplayName: 'Aino',
+              subscribedAt: '2026-10-01T12:00:00.000Z',
+            },
+          ],
+        }),
+        { status: 200 },
+      ),
+    );
+    const { container } = render(<SubscribedCollections />);
+    await screen.findByText('Night Drive');
+    expect(container.querySelector('img')?.getAttribute('src')).toBe(thumb);
+  });
+
   it('renders nothing without subscriptions', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       new Response(JSON.stringify({ items: [] }), { status: 200 }),

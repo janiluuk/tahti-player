@@ -88,12 +88,13 @@ export function ChannelSetupDialog() {
     );
   }
 
+  const domain = `${user?.username ?? t('channelSetup.yourName')}.tahti.live`;
+
   return (
     <Dialog.Root isOpen={isOpen} onClose={close} className="max-w-lg">
       <Dialog.Title>{t('channelSetup.createYourChannel')}</Dialog.Title>
       <Dialog.Description>
-        Create {user?.username ?? 'your-name'}.tahti.live to unlock
-        broadcasting, uploads, and your public channel designer.
+        {t('channelSetup.createDomainDescription', { domain })}
       </Dialog.Description>
       {error ? <InlineError className="mt-4">{error}</InlineError> : null}
       <Dialog.Actions>
@@ -103,8 +104,8 @@ export function ChannelSetupDialog() {
         <Button onClick={() => void createChannel()} disabled={busy || !user}>
           {!busy ? <PlusIcon size={14} aria-hidden className="mr-1.5" /> : null}
           {busy
-            ? 'Creating…'
-            : `Create ${user?.username ?? 'your-name'}.tahti.live`}
+            ? t('channelSetup.creating')
+            : t('channelSetup.createDomain', { domain })}
         </Button>
       </Dialog.Actions>
     </Dialog.Root>

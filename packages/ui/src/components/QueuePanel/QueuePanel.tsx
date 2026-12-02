@@ -27,19 +27,11 @@ import { ReorderableQueueItem } from './ReorderableQueueItem';
 import { useQueueDnd, type QueueDndModule } from './useQueueDnd';
 
 /**
- * Above this many items, rows outside the viewport skip layout and paint
- * (`content-visibility: auto`). Unlike list virtualization this keeps every
- * row mounted, so drag-reorder and auto-scroll keep working across the whole
- * queue; it only removes the layout cost of very long queues.
- */
-const LONG_QUEUE_THRESHOLD = 100;
-
-/**
  * Above this many items only the rows in and near the viewport are mounted.
  * The row being dragged always stays mounted, and dnd-kit's auto-scroll
  * mounts rows as it scrolls, so drag-reorder still works across the queue.
  */
-export const VIRTUALIZE_THRESHOLD = 200;
+export const VIRTUALIZE_THRESHOLD = 100;
 
 const ROW_GAP_PX = 4;
 const ROW_ESTIMATE_PX = 56;
@@ -221,15 +213,33 @@ const QueuePanelView: FC<QueuePanelProps> = ({
     },
     [draggingIndex],
   );
+  // Rows not mounted yet are sized like the first measured row, so the total
+  // height is right up front and scrolling does not shift as rows mount.
+  const measuredRowPx = useRef<number | null>(null);
   const virtualizer = useVirtualizer({
     count: virtualize ? items.length : 0,
     getScrollElement: () => viewportRef.current,
     estimateSize: () =>
-      isCollapsed ? COLLAPSED_ROW_ESTIMATE_PX : ROW_ESTIMATE_PX,
+      measuredRowPx.current ??
+      (isCollapsed ? COLLAPSED_ROW_ESTIMATE_PX : ROW_ESTIMATE_PX),
     getItemKey: (index) => itemIds[index] ?? index,
     gap: ROW_GAP_PX,
     overscan: OVERSCAN_ROWS,
     rangeExtractor,
+  });
+
+  useLayoutEffect(() => {
+    measuredRowPx.current = null;
+  }, [isCollapsed]);
+  useLayoutEffect(() => {
+    if (!virtualize || measuredRowPx.current !== null) {
+      return;
+    }
+    const row = viewportRef.current?.querySelector<HTMLElement>('[data-index]');
+    if (row && row.offsetHeight > 0) {
+      measuredRowPx.current = row.offsetHeight;
+      virtualizer.measure();
+    }
   });
 
   const currentIndex = currentItemId
@@ -331,8 +341,6 @@ const QueuePanelView: FC<QueuePanelProps> = ({
     );
   }
 
-  const skipOffscreenWork = !virtualize && items.length > LONG_QUEUE_THRESHOLD;
-
   const renderRow = (item: QueueItemType, index: number) => {
     const pastOffset =
       fadePastItems && currentIndex >= 0 && index < currentIndex
@@ -384,7 +392,11 @@ const QueuePanelView: FC<QueuePanelProps> = ({
             <div
               onKeyDown={handleKeyDown}
               data-testid="queue-virtual-list"
-              className={cn('relative', isCollapsed && 'px-1', classes?.list)}
+              className={cn(
+                'relative shrink-0',
+                isCollapsed && 'px-1',
+                classes?.list,
+              )}
               style={{ height: virtualizer.getTotalSize() }}
             >
               {virtualizer.getVirtualItems().map((virtualRow) => {
@@ -422,14 +434,7 @@ const QueuePanelView: FC<QueuePanelProps> = ({
               {items.map((item, index) => {
                 const { className, row } = renderRow(item, index);
                 return (
-                  <div
-                    key={item.id}
-                    className={cn(
-                      className,
-                      skipOffscreenWork &&
-                        '[contain-intrinsic-size:auto_3.5rem] [content-visibility:auto]',
-                    )}
-                  >
+                  <div key={item.id} className={className}>
                     {row}
                   </div>
                 );

@@ -159,11 +159,12 @@ export async function startFanSubscriptionsPortal(): Promise<
 }
 
 /** POST /api/auth/resend-verification — re-sends the email confirmation link.
- * Requires an hCaptcha token when the API has hCaptcha enforced (production);
- * tahti-web has no hCaptcha widget yet, so this surfaces that as a normal
- * error rather than pretending to succeed. */
+ * Works signed out with only the address; the API answers the same message
+ * whether or not the address has an unverified account. Needs
+ * `hcaptchaToken` when the API enforces hCaptcha. */
 export async function resendVerificationEmail(
   email: string,
+  hcaptchaToken?: string,
 ): Promise<{ ok: true; message: string } | { ok: false; error: string }> {
   if (isForceMock()) {
     return {
@@ -174,7 +175,7 @@ export async function resendVerificationEmail(
   try {
     const { data } = await requestJson<{ message?: string; error?: string }>(
       '/api/auth/resend-verification',
-      { method: 'POST', body: JSON.stringify({ email }) },
+      { method: 'POST', body: JSON.stringify({ email, hcaptchaToken }) },
     );
     return {
       ok: true,

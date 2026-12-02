@@ -28,6 +28,8 @@ export type SearchCollectionResult = {
   slug: string;
   name: string;
   coverUrl: string | null;
+  /** Presigned 640 px copy of `coverUrl` for grids and rows. */
+  coverThumbUrl?: string | null;
   ownerUsername: string;
   ownerDisplayName: string;
 };

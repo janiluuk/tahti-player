@@ -11,6 +11,7 @@ export function MockImageCropDialog({
   aspect,
   maxOutputSize,
   shape,
+  initialCrop,
   labels,
   onRemove,
   onReplace,
@@ -27,10 +28,18 @@ export function MockImageCropDialog({
       data-aspect={aspect}
       data-size={maxOutputSize}
       data-shape={shape}
+      data-initial-crop={initialCrop ? JSON.stringify(initialCrop) : undefined}
     >
       <button
         type="button"
-        onClick={() => onCrop(new Blob(['webp'], { type: 'image/webp' }))}
+        onClick={() =>
+          onCrop(new Blob(['webp'], { type: 'image/webp' }), {
+            x: 10,
+            y: 20,
+            width: 300,
+            height: 300,
+          })
+        }
       >
         Crop it
       </button>

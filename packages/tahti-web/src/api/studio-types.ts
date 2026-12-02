@@ -282,6 +282,8 @@ export type StudioCollection = {
   /** How the public page orders tracks; the owner GET always returns drag order. */
   trackSortMode?: CollectionTrackSortMode;
   coverUrl?: string | null;
+  /** Presigned 640 px copy of `coverUrl` for grids and rows. */
+  coverThumbUrl?: string | null;
   backdropUrl?: string | null;
   items?: StudioCollectionItem[];
   itemCount?: number;

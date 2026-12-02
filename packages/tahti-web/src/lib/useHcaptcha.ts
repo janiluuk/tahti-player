@@ -9,6 +9,7 @@ declare global {
       ): string;
       getResponse(widgetId?: string): string;
       reset(widgetId?: string): void;
+      remove?(widgetId: string): void;
     };
     onHcaptchaLoad?: () => void;
   }
@@ -42,24 +43,32 @@ export function useHcaptcha(enabled: boolean) {
       });
     };
 
+    // The widget lives in this hook's container; when the container goes
+    // away (dialog switches form) the next enable must render a fresh one.
+    const forgetWidget = () => {
+      const id = widgetIdRef.current;
+      widgetIdRef.current = undefined;
+      if (id != null) {
+        window.hcaptcha?.remove?.(id);
+      }
+    };
+
     if (window.hcaptcha) {
       render();
-      return;
+      return forgetWidget;
     }
 
     window.onHcaptchaLoad = render;
-    const existing = document.querySelector('script[data-tahti-hcaptcha]');
-    if (existing) {
-      return;
+    if (!document.querySelector('script[data-tahti-hcaptcha]')) {
+      const script = document.createElement('script');
+      script.src =
+        'https://js.hcaptcha.com/1/api.js?onload=onHcaptchaLoad&render=explicit';
+      script.async = true;
+      script.defer = true;
+      script.dataset.tahtiHcaptcha = '1';
+      document.head.appendChild(script);
     }
-
-    const script = document.createElement('script');
-    script.src =
-      'https://js.hcaptcha.com/1/api.js?onload=onHcaptchaLoad&render=explicit';
-    script.async = true;
-    script.defer = true;
-    script.dataset.tahtiHcaptcha = '1';
-    document.head.appendChild(script);
+    return forgetWidget;
   }, [enabled, configured, siteKey]);
 
   function getToken(): string | undefined {

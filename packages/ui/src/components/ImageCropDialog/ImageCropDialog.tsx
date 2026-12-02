@@ -13,6 +13,7 @@ import { Dialog } from '../Dialog';
 import { Tooltip } from '../Tooltip';
 import {
   applyGesture,
+  clampRect,
   CropGesture,
   CropHandle,
   defaultCrop,
@@ -60,6 +61,9 @@ export type ImageCropDialogProps = {
   /** Share of the largest fit the area starts at. Use 1 to open on the
    * whole image, e.g. when editing an image that is already cropped. */
   initialCoverage?: number;
+  /** Crop area to open on, in pixels of `file`, e.g. the saved crop when
+   * re-cropping a kept original. Wins over `initialCoverage`. */
+  initialCrop?: Rect | null;
   /** Disables every action, e.g. while the cropped image uploads. */
   busy?: boolean;
   /** Adds a trash icon that asks to remove the image instead of cropping. */
@@ -68,7 +72,7 @@ export type ImageCropDialogProps = {
   onReplace?: () => void;
   onCancel: () => void;
   /** Receives a WebP, or a PNG/JPEG where the browser cannot encode WebP. */
-  onCrop: (blob: Blob) => void;
+  onCrop: (blob: Blob, crop: Rect) => void;
   /** The file could not be decoded as an image. */
   onLoadError?: () => void;
 };
@@ -135,6 +139,7 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
   shape = 'rect',
   labels,
   initialCoverage,
+  initialCrop,
   busy: externalBusy = false,
   onRemove,
   onReplace,
@@ -190,7 +195,11 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
     }
     const size = { width: el.naturalWidth, height: el.naturalHeight };
     setImage(size);
-    setRect(defaultCrop(size, aspect, initialCoverage));
+    setRect(
+      initialCrop
+        ? clampRect(initialCrop, size)
+        : defaultCrop(size, aspect, initialCoverage),
+    );
   };
 
   const toImagePoint = (e: PointerEvent<HTMLDivElement>): Point | null => {
@@ -301,7 +310,12 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
         file.type,
       );
       if (blob) {
-        onCrop(blob);
+        onCrop(blob, {
+          x: Math.round(rect.x),
+          y: Math.round(rect.y),
+          width: Math.round(rect.width),
+          height: Math.round(rect.height),
+        });
       }
     } finally {
       setEncoding(false);

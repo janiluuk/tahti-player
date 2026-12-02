@@ -8,6 +8,8 @@ export type LatestRelease = {
   type: string;
   releaseDate: string;
   artworkUrl: string | null;
+  /** Presigned 640 px copy of `artworkUrl` for grids and cards. */
+  artworkThumbUrl?: string | null;
   smartLinkSlug: string;
   artistDisplayName: string;
   /** Sent by tahti-org since #576; older APIs leave it out. */

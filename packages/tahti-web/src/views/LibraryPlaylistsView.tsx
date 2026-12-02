@@ -127,6 +127,7 @@ export function LibraryPlaylistsView() {
                 key={row.id}
                 surface="neutral"
                 src={row.coverUrl ?? placeholderArtworkUrl(row.slug)}
+                thumbSrc={row.coverThumbUrl}
                 title={
                   username ? (
                     <Link

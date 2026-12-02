@@ -857,6 +857,9 @@
       "themesDescription": "Color mode and theme palette.",
       "general": "General",
       "generalDescription": "Language and full-screen player preferences.",
+      "library": "Library",
+      "libraryDescription": "Local music on this computer: bring in an iTunes or Music.app library.",
+      "libraryImportItunesHint": "Links an iTunes or Music.app library export to your local files, with its ratings, play counts and playlists. You see what will happen before anything is written, and running it again on the same export changes nothing.",
       "pluginStore": "Add-ons",
       "groupSettings": "Settings",
       "groupApp": "App",
@@ -1682,7 +1685,6 @@
       "browseDiscover": "Browse Discover",
       "uploadTitle": "Upload",
       "recordingsLoadError": "Could not load recent recordings",
-      "recordingsEmptyTitle": "No recordings yet",
       "historyStatsEmptyTitle": "Nothing to show yet",
       "historyStatsEmptyDescription": "Stats build up after about 30 seconds of play (or half the track). Come back once you've listened to something.",
       "acrossDevicesTitle": "Across your devices",
@@ -1749,7 +1751,6 @@
       "chooseAudio": "Choose audio",
       "uploadFile": "Upload file",
       "uploading": "Uploading…",
-      "loadingRecordings": "Loading recordings…",
       "stillProcessing": "still processing",
       "processing": "Processing",
       "processingFailed": "Processing failed",
@@ -2104,7 +2105,6 @@
       "registrationSuccessTitle": "Check your email",
       "registrationSuccessDescription": "We sent a verification link to {{email}}. Open that email and confirm your address before you sign in.",
       "registrationSuccessMockDescription": "Mock registration is ready — verification is skipped offline. You can sign in with any password.",
-      "registrationSuccessGotIt": "Got it",
       "registrationSuccessSignIn": "Sign in",
       "resetMissingToken": "Missing reset link token.",
       "resetTitle": "Choose a new password",
@@ -2127,7 +2127,18 @@
       "setupHint": "Open the invite link from your email, or one is already loaded below.",
       "setupSignedIn": "Signed in — taking you to your dashboard…",
       "setupSetting": "Setting password…",
-      "setupSubmit": "Set password"
+      "setupSubmit": "Set password",
+      "emailTaken": "An account with this email already exists. Log in instead, or use Forgot password.",
+      "usernameReserved": "That handle is reserved. Choose another.",
+      "handle": "Handle",
+      "handleHint": "Your public address becomes {{handle}}.tahti.live. Use 2–32 lowercase letters, numbers, - or _.",
+      "handlePlaceholder": "handle",
+      "handleRequired": "Choose a handle: 2–32 lowercase letters, numbers, - or _.",
+      "createAccountNeeds": "Before you can create the account: {{reason}}",
+      "captchaRequired": "Complete the captcha check first.",
+      "emailNotVerified": "Your email is not verified yet. Open the link we sent to {{email}}, or send a new one.",
+      "registrationSuccessNoEmail": "No email after a few minutes? Check your spam folder, or send the link again.",
+      "close": "Close"
     },
     "settingsPlayback": {
       "tabOutput": "Output",
@@ -2607,10 +2618,6 @@
       "export": "Export"
     },
     "studioHub": {
-      "emptyDiscographyTitle": "Nothing in your discography yet",
-      "emptyDiscographyDescription": "Add an album or a track to start building it out.",
-      "addAlbum": "Add an album",
-      "addTrack": "Add a track",
       "governanceLoadError": "Could not load governance",
       "recentActivity": "Recent activity",
       "recentActivityLoadError": "Could not load recent activity",
@@ -3639,7 +3646,9 @@
       "uploadImage": "Upload image",
       "saving": "Saving…",
       "loadingArtwork": "Loading artwork…",
-      "useArtwork": "Use artwork {{n}}"
+      "useArtwork": "Use artwork {{n}}",
+      "recrop": "Re-crop",
+      "recropFailed": "Could not open the original image"
     },
     "dm": {
       "block": "Block",
@@ -4850,7 +4859,9 @@
       "copyList": "Copy list",
       "folderRemaps": "Folder remaps",
       "oldFolder": "Old folder",
-      "newFolder": "New folder"
+      "newFolder": "New folder",
+      "musicFolderMissing": "The library's music folder ({{folder}}) is not on this computer. Choose where that music is now so its tracks can be found.",
+      "chooseWhereMusicIsNow": "Choose where the music is now…"
     },
     "channelPagePreview": {
       "livePagePreview": "Live page preview",
@@ -5984,13 +5995,42 @@
     },
     "soulseekCard": {
       "configureSoulseek": "Configure Soulseek",
-      "soulseekIsPeerToPeer": "Soulseek is peer-to-peer. Tahti does not relay searches or files through its servers. You will connect with your own account from the desktop app. Sharing and downloading copyrighted material you do not have rights to is your responsibility.",
-      "connectionListenPortSharedFolders": "Connection, listen port, shared folders, and search are not available in this browser session. Open the Library tab on the right rail to import local files in the meantime.",
-      "close": "Close",
-      "desktopOnly": "Desktop only",
+      "soulseekIsPeerToPeer": "Soulseek is peer-to-peer. The desktop app connects to the Soulseek server with your own account; Tahti does not relay searches or files through its servers. Sharing and downloading copyrighted material you do not have rights to is your responsibility.",
       "soulseekUsername": "Soulseek username",
-      "savedLocallyWhenTheNative": "Saved locally when the native bridge ships. Not sent to Tahti.",
-      "soulseekConnectsFromTheDesktop": "Soulseek connects from the desktop player only."
+      "usernameHelp": "Your Soulseek account. A name that does not exist yet is registered with this password the first time it signs in.",
+      "usernameTooLong": "Soulseek usernames are at most 30 characters.",
+      "password": "Password",
+      "passwordHelp": "Kept in your system keychain on this computer. Never sent to Tahti.",
+      "passwordSavedHelp": "A password is saved in your system keychain. Leave this empty to keep it.",
+      "listenPort": "Listen port",
+      "listenPortHelp": "Other Soulseek users connect to this port for transfers. The usual port is 2234.",
+      "listenPortInvalid": "Use a port number from 1024 to 65535.",
+      "testConnection": "Test connection",
+      "testing": "Testing…",
+      "testPassed": "Signed in to the Soulseek server.",
+      "testNote": "Testing signs in once and disconnects. Another Soulseek app signed in with the same name is signed out.",
+      "testErrors": {
+        "missingCredentials": "Enter a username and password first.",
+        "invalidUsername": "The Soulseek server does not accept this username.",
+        "invalidPassword": "Wrong password for this Soulseek username.",
+        "rejected": "The Soulseek server refused the sign-in ({{detail}}).",
+        "unreachable": "Could not reach the Soulseek server. Check your internet connection.",
+        "timeout": "The Soulseek server did not answer in time. Try again.",
+        "protocol": "The Soulseek server sent an unexpected reply. Try again later.",
+        "keychain": "Could not read the saved password: {{detail}}",
+        "unknown": "The connection test failed: {{detail}}"
+      },
+      "enable": "Enable Soulseek",
+      "enableHelp": "Search and downloads arrive in a later update of the desktop app.",
+      "enableNeedsTest": "Save settings that passed the connection test to enable Soulseek.",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Soulseek settings saved",
+      "close": "Close",
+      "configured": "Configured",
+      "statusOn": "On",
+      "statusOff": "Off",
+      "updateDesktopApp": "This version of the desktop app cannot connect to Soulseek yet. Update Tahti Player to set it up."
     },
     "trackAnalysis": {
       "analysis": "Analysis",
@@ -6683,13 +6723,14 @@
       "chooseTheLookForYour": "Choose the look for your new channel. You can fine-tune it later from the public channel page.",
       "finishSetup": "Finish setup",
       "createYourChannel": "Create your channel",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "createDomainDescription": "Create {{domain}} to unlock broadcasting, uploads and your public channel designer.",
+      "createDomain": "Create {{domain}}",
+      "creating": "Creating…",
+      "yourName": "your-name"
     },
     "verifyView": {
-      "continueToLogin": "Continue to login",
-      "join": "Join",
-      "verificationToken": "Verification token",
-      "fromTokenInTheEmail": "From ?token= in the email link"
+      "join": "Join"
     },
     "showEpisodeList": {
       "showDetails": "Show details",
@@ -7653,7 +7694,9 @@
       "chatMessages": "Chat messages",
       "handle": "Handle",
       "chatMessage": "Chat message",
-      "connecting": "Connecting…"
+      "connecting": "Connecting…",
+      "slowModeEvery": "Slow mode: one message every {{seconds}} s",
+      "slowModeWait": "Slow mode: you can post again in {{seconds}} s"
     },
     "betaTab": {
       "approvingCreatesAnArtistAccount": "Approving creates an artist account and emails a password setup link.",
@@ -8363,9 +8406,8 @@
       "recordVoice": "Record voice"
     },
     "studioUploadView": {
-      "uploadFirstAndWeLl": "Upload first and we’ll read the embedded title and artist metadata. If the file has none, its filename is used and you can name it in the editor afterwards. You can leave this page while it processes; if it can't be processed, we notify you.",
+      "uploadFirstAndWeLl": "Upload first and we’ll read the embedded title and artist metadata. If the file has none, its filename is used and you can name it in the editor afterwards.",
       "lastRecordedBroadcasts": "Last recorded broadcasts",
-      "goLiveToRecordOne": "Go live to record one.",
       "organiseIntoCollections": "Organise into collections →"
     },
     "studioHomeView": {
@@ -9372,7 +9414,8 @@
       "youCanNoLongerPost": "You can no longer post in this chat.",
       "tooManyTriesWaitA": "Too many tries. Wait a minute and try again.",
       "slowDownAFewReactions": "Slow down: a few reactions at a time.",
-      "thisChannelDoesNotExist": "This channel does not exist any more."
+      "thisChannelDoesNotExist": "This channel does not exist any more.",
+      "slowModeIsOn": "Slow mode is on. Wait a moment before your next message."
     },
     "helpViewMore": {
       "iWantToListen": "I want to listen",
@@ -10540,7 +10583,12 @@
       "leave": "Leave"
     },
     "listeningPartyChatText": {
-      "partyChat": "Party chat"
+      "partyChat": "Party chat",
+      "slowMode": "Slow mode",
+      "slowModeOff": "Off",
+      "slowModeSeconds": "{{seconds}} s",
+      "slowModeHint": "How long each listener waits between messages while the party is live. You and your moderators are not held to it.",
+      "slowModeNotSaved": "Could not change slow mode."
     },
     "subscribedCollectionsText": {
       "subscribed": "Subscribed"
@@ -15692,6 +15740,80 @@
       "mosaic": "Mosaic",
       "edgeGlow": "Edge glow",
       "liquid": "Liquid"
+    },
+    "resendVerification": {
+      "resend": "Resend verification email",
+      "sending": "Sending…",
+      "sendAgain": "Send again",
+      "sent": "If {{email}} still needs verifying, a new link is on its way.",
+      "captchaRequired": "Complete the captcha check first."
+    },
+    "verifyFlow": {
+      "checkEmailTitle": "Check your email",
+      "checkEmailBody": "Open the link in the email we sent you to verify your address. No email? Send a new link below.",
+      "verifiedBody": "Your email address is verified. Log in to continue.",
+      "alreadyVerifiedTitle": "Email already verified",
+      "alreadyVerifiedBody": "This link has already been used and your email address is verified. Log in to continue.",
+      "invalidTitle": "This link has expired",
+      "invalidBody": "The verification link is expired or not valid. Enter your email address and we will send you a new one.",
+      "failedTitle": "Could not verify your email",
+      "tryAgain": "Try again",
+      "logIn": "Log in",
+      "emailLabel": "Email address",
+      "resend": "Send a new link",
+      "resendSending": "Sending…",
+      "resendSent": "If that address has an account waiting for verification, a new link is on its way. Check your inbox and spam folder.",
+      "enterCodeManually": "Enter code manually",
+      "manualCodeLabel": "Verification code",
+      "needAccount": "Need an account?"
+    },
+    "studioFirstRun": {
+      "title": "Get started",
+      "description": "Three steps to your first listeners.",
+      "uploadTitle": "Upload your first track",
+      "uploadDescription": "Add a song, mix or recording. You can keep it private while it uploads.",
+      "uploadAction": "Upload",
+      "profileTitle": "Set up your profile",
+      "profileDescription": "Name, photo and a few words about you.",
+      "profileAction": "Edit profile",
+      "goLiveTitle": "Go live",
+      "goLiveDescription": "Broadcast a set or a show from your browser.",
+      "goLiveAction": "Go live"
+    },
+    "uploadErrors": {
+      "cancelled": "Upload cancelled.",
+      "network": "The upload was interrupted. Check your connection and try again.",
+      "linkExpired": "The upload link expired before the file was sent. Try again.",
+      "tooLarge": "This file is too large to upload.",
+      "storage": "The file could not be stored. Try again in a moment.",
+      "server": "Tahti could not take the upload right now. Try again in a moment.",
+      "signedOut": "Your session has ended. Sign in again and retry the upload.",
+      "generic": "Upload failed. Try again."
+    },
+    "uploadProgress": {
+      "sending": "Uploading… {{percent}}%",
+      "finishing": "Finishing the upload…",
+      "label": "Upload progress",
+      "cancel": "Cancel upload",
+      "keepOpen": "Keep this page open until the upload finishes. After that you can leave while it processes.",
+      "leaveTitle": "Leave and cancel the upload?",
+      "leaveDescription": "The file has not finished uploading. Leaving this page stops the upload.",
+      "stay": "Stay",
+      "leave": "Leave and cancel"
+    },
+    "uploadedNextSteps": {
+      "publicTitle": "Your track is public",
+      "publicBody": "Anyone can hear it on your channel.",
+      "publicRotationBody": "Anyone can hear it on your channel, and it plays in your 24/7 rotation.",
+      "processingNote": "It goes live as soon as processing finishes. You can leave this page; if processing fails, we notify you.",
+      "processingNotePrivate": "It is still processing. You can leave this page; if processing fails, we notify you.",
+      "privateTitle": "Your track is private",
+      "privateBody": "Only you can hear it. Make it public under Details when you are ready.",
+      "copyLink": "Copy track link",
+      "linkCopied": "Track link copied",
+      "addToRelease": "Add to a release or playlist",
+      "goLive": "Go live",
+      "dismiss": "Dismiss"
     }
   },
   "studioEditor": {

@@ -144,3 +144,28 @@ export const NotFound: Story = {
     );
   },
 };
+
+export const HostSlowMode: Story = {
+  name: 'Host sets chat slow mode',
+  args: { id: MOCK_LISTENING_PARTY_IDS.live },
+  decorators: [
+    withTahtiRouter(`/party/${MOCK_LISTENING_PARTY_IDS.live}`),
+    withMockAuth(MOCK_USERS.artist),
+  ],
+  play: async ({ canvasElement }) => {
+    const canvas = await findParty(canvasElement);
+    const chat = canvas.getByRole('region', { name: 'Party chat' });
+    const control = await within(chat).findByRole('radiogroup', {
+      name: 'Slow mode',
+    });
+    await expect(
+      within(control).getByRole('radio', { name: '15 s' }),
+    ).toHaveAttribute('aria-checked', 'true');
+    await userEvent.click(within(control).getByRole('radio', { name: '30 s' }));
+    await waitFor(() =>
+      expect(
+        within(control).getByRole('radio', { name: '30 s' }),
+      ).toHaveAttribute('aria-checked', 'true'),
+    );
+  },
+};

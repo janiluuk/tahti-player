@@ -857,6 +857,9 @@
       "themesDescription": "Väritila ja teeman väripaletti.",
       "general": "Yleiset",
       "generalDescription": "Kieli ja koko näytön soittimen asetukset.",
+      "library": "Kirjasto",
+      "libraryDescription": "Tämän tietokoneen paikallinen musiikki: tuo iTunes- tai Music.app-kirjasto.",
+      "libraryImportItunesHint": "Yhdistää iTunes- tai Music.app-kirjaston viennin paikallisiin tiedostoihisi arvioineen, soittokertoineen ja soittolistoineen. Näet, mitä tapahtuu, ennen kuin mitään kirjoitetaan, eikä saman viennin tuominen uudelleen muuta mitään.",
       "pluginStore": "Lisäosat",
       "groupSettings": "Asetukset",
       "groupApp": "Sovellus",
@@ -1682,7 +1685,6 @@
       "browseDiscover": "Selaa Discoveria",
       "uploadTitle": "Lataa",
       "recordingsLoadError": "Tuoreita tallenteita ei voitu ladata",
-      "recordingsEmptyTitle": "Ei vielä tallenteita",
       "historyStatsEmptyTitle": "Ei vielä näytettävää",
       "historyStatsEmptyDescription": "Tilastot kertyvät noin 30 sekunnin kuuntelun jälkeen (tai puolen kappaleen). Palaa kun olet kuunnellut jotain.",
       "acrossDevicesTitle": "Kaikilla laitteillasi",
@@ -1749,7 +1751,6 @@
       "chooseAudio": "Valitse ääni",
       "uploadFile": "Lataa tiedosto",
       "uploading": "Ladataan…",
-      "loadingRecordings": "Ladataan tallenteita…",
       "stillProcessing": "käsitellään vielä",
       "processing": "Käsitellään",
       "processingFailed": "Käsittely epäonnistui",
@@ -2104,7 +2105,6 @@
       "registrationSuccessTitle": "Tarkista sähköpostisi",
       "registrationSuccessDescription": "Lähetimme vahvistuslinkin osoitteeseen {{email}}. Avaa se ja vahvista osoitteesi ennen sisäänkirjautumista.",
       "registrationSuccessMockDescription": "Mock-rekisteröinti on valmis — vahvistus ohitetaan offline-tilassa. Voit kirjautua millä tahansa salasanalla.",
-      "registrationSuccessGotIt": "Selvä",
       "registrationSuccessSignIn": "Kirjaudu",
       "resetMissingToken": "Salasanan nollauslinkin tunnus puuttuu.",
       "resetTitle": "Valitse uusi salasana",
@@ -2127,7 +2127,18 @@
       "setupHint": "Avaa sähköpostin kutsulinkki, tai se on jo ladattu alle.",
       "setupSignedIn": "Kirjautunut sisään — siirrytään hallintaan…",
       "setupSetting": "Asetetaan salasanaa…",
-      "setupSubmit": "Aseta salasana"
+      "setupSubmit": "Aseta salasana",
+      "emailTaken": "Tällä sähköpostilla on jo tili. Kirjaudu sisään tai käytä Unohtuiko salasana -toimintoa.",
+      "usernameReserved": "Tämä tunnus on varattu. Valitse toinen.",
+      "handle": "Tunnus",
+      "handleHint": "Julkinen osoitteesi on {{handle}}.tahti.live. Käytä 2–32 pientä kirjainta, numeroa, - tai _.",
+      "handlePlaceholder": "tunnus",
+      "handleRequired": "Valitse tunnus: 2–32 pientä kirjainta, numeroa, - tai _.",
+      "createAccountNeeds": "Ennen kuin voit luoda tilin: {{reason}}",
+      "captchaRequired": "Tee ensin captcha-tarkistus.",
+      "emailNotVerified": "Sähköpostiosoitettasi ei ole vielä vahvistettu. Avaa linkki, jonka lähetimme osoitteeseen {{email}}, tai pyydä uusi.",
+      "registrationSuccessNoEmail": "Eikö viestiä ole tullut muutamassa minuutissa? Katso roskapostikansio tai lähetä linkki uudelleen.",
+      "close": "Sulje"
     },
     "settingsPlayback": {
       "tabOutput": "Ulostulo",
@@ -2607,10 +2618,6 @@
       "export": "Vie"
     },
     "studioHub": {
-      "emptyDiscographyTitle": "Diskografiassasi ei ole vielä mitään",
-      "emptyDiscographyDescription": "Lisää albumi tai kappale aloittaaksesi.",
-      "addAlbum": "Lisää albumi",
-      "addTrack": "Lisää kappale",
       "governanceLoadError": "Hallintoa ei voitu ladata",
       "recentActivity": "Viimeisin toiminta",
       "recentActivityLoadError": "Viimeisintä toimintaa ei voitu ladata",
@@ -3639,7 +3646,9 @@
       "uploadImage": "Lataa kuva",
       "saving": "Tallennetaan…",
       "loadingArtwork": "Ladataan kansikuvia…",
-      "useArtwork": "Käytä kansikuvaa {{n}}"
+      "useArtwork": "Käytä kansikuvaa {{n}}",
+      "recrop": "Rajaa uudelleen",
+      "recropFailed": "Alkuperäistä kuvaa ei voitu avata"
     },
     "dm": {
       "block": "Estä",
@@ -4850,7 +4859,9 @@
       "copyList": "Kopioi lista",
       "folderRemaps": "Kansioiden uudelleenohjaukset",
       "oldFolder": "Vanha kansio",
-      "newFolder": "Uusi kansio"
+      "newFolder": "Uusi kansio",
+      "musicFolderMissing": "Kirjaston musiikkikansiota ({{folder}}) ei löydy tältä tietokoneelta. Valitse, missä musiikki on nyt, jotta kappaleet löytyvät.",
+      "chooseWhereMusicIsNow": "Valitse musiikin nykyinen sijainti…"
     },
     "channelPagePreview": {
       "livePagePreview": "Sivun esikatselu",
@@ -5980,13 +5991,42 @@
     },
     "soulseekCard": {
       "configureSoulseek": "Määritä Soulseek",
-      "soulseekIsPeerToPeer": "Soulseek on vertaisverkko. Tahti ei välitä hakuja tai tiedostoja palvelimiensa kautta. Yhdistät omalla tililläsi työpöytäsovelluksesta. Vastaat itse tekijänoikeudella suojatun aineiston jakamisesta ja lataamisesta, jos sinulla ei ole siihen oikeutta.",
-      "connectionListenPortSharedFolders": "Yhteys, kuunteluportti, jaetut kansiot ja haku eivät ole käytettävissä tässä selainistunnossa. Avaa oikean reunan Kirjasto-välilehti tuodaksesi paikallisia tiedostoja sillä välin.",
-      "close": "Sulje",
-      "desktopOnly": "Vain työpöydällä",
+      "soulseekIsPeerToPeer": "Soulseek on vertaisverkko. Työpöytäsovellus yhdistää Soulseek-palvelimeen omalla tililläsi; Tahti ei välitä hakuja tai tiedostoja palvelimiensa kautta. Vastaat itse tekijänoikeudella suojatun aineiston jakamisesta ja lataamisesta, jos sinulla ei ole siihen oikeutta.",
       "soulseekUsername": "Soulseek-käyttäjänimi",
-      "savedLocallyWhenTheNative": "Tallennetaan paikallisesti, kun natiivisilta julkaistaan. Ei lähetetä Tahdille.",
-      "soulseekConnectsFromTheDesktop": "Soulseek yhdistää vain työpöytäsoittimesta."
+      "usernameHelp": "Soulseek-tilisi. Nimi, jota ei vielä ole, rekisteröidään tällä salasanalla, kun sillä kirjaudutaan ensimmäisen kerran.",
+      "usernameTooLong": "Soulseek-käyttäjänimessä voi olla enintään 30 merkkiä.",
+      "password": "Salasana",
+      "passwordHelp": "Säilytetään tämän tietokoneen järjestelmän avainnipussa. Ei koskaan lähetetä Tahdille.",
+      "passwordSavedHelp": "Salasana on tallennettu järjestelmän avainnippuun. Jätä kenttä tyhjäksi, niin se säilyy.",
+      "listenPort": "Kuunteluportti",
+      "listenPortHelp": "Muut Soulseek-käyttäjät yhdistävät tähän porttiin siirtoja varten. Tavallinen portti on 2234.",
+      "listenPortInvalid": "Anna porttinumero väliltä 1024–65535.",
+      "testConnection": "Testaa yhteys",
+      "testing": "Testataan…",
+      "testPassed": "Kirjautuminen Soulseek-palvelimelle onnistui.",
+      "testNote": "Testi kirjautuu kerran sisään ja katkaisee yhteyden. Jos toinen Soulseek-sovellus on kirjautunut samalla nimellä, se kirjataan ulos.",
+      "testErrors": {
+        "missingCredentials": "Anna ensin käyttäjänimi ja salasana.",
+        "invalidUsername": "Soulseek-palvelin ei hyväksy tätä käyttäjänimeä.",
+        "invalidPassword": "Väärä salasana tälle Soulseek-käyttäjänimelle.",
+        "rejected": "Soulseek-palvelin hylkäsi kirjautumisen ({{detail}}).",
+        "unreachable": "Soulseek-palvelimeen ei saatu yhteyttä. Tarkista internetyhteys.",
+        "timeout": "Soulseek-palvelin ei vastannut ajoissa. Yritä uudelleen.",
+        "protocol": "Soulseek-palvelin lähetti odottamattoman vastauksen. Yritä myöhemmin uudelleen.",
+        "keychain": "Tallennettua salasanaa ei voitu lukea: {{detail}}",
+        "unknown": "Yhteystesti epäonnistui: {{detail}}"
+      },
+      "enable": "Ota Soulseek käyttöön",
+      "enableHelp": "Haku ja lataukset tulevat työpöytäsovelluksen myöhemmässä päivityksessä.",
+      "enableNeedsTest": "Tallenna asetukset, jotka läpäisivät yhteystestin, niin voit ottaa Soulseekin käyttöön.",
+      "save": "Tallenna",
+      "saving": "Tallennetaan…",
+      "saved": "Soulseek-asetukset tallennettu",
+      "close": "Sulje",
+      "configured": "Määritetty",
+      "statusOn": "Päällä",
+      "statusOff": "Pois",
+      "updateDesktopApp": "Tämä työpöytäsovelluksen versio ei vielä osaa yhdistää Soulseekiin. Päivitä Tahti Player ottaaksesi sen käyttöön."
     },
     "trackAnalysis": {
       "analysis": "Analyysi",
@@ -6679,13 +6719,14 @@
       "chooseTheLookForYour": "Valitse uuden kanavasi ulkoasu. Voit hioa sitä myöhemmin julkiselta kanavasivulta.",
       "finishSetup": "Viimeistele käyttöönotto",
       "createYourChannel": "Luo kanavasi",
-      "cancel": "Peruuta"
+      "cancel": "Peruuta",
+      "createDomainDescription": "Luo {{domain}}, niin saat käyttöön lähetykset, lataukset ja julkisen kanavasi muokkaimen.",
+      "createDomain": "Luo {{domain}}",
+      "creating": "Luodaan…",
+      "yourName": "sinun-nimesi"
     },
     "verifyView": {
-      "continueToLogin": "Jatka kirjautumiseen",
-      "join": "Liity",
-      "verificationToken": "Vahvistustunniste",
-      "fromTokenInTheEmail": "Sähköpostilinkin ?token=-kohdasta"
+      "join": "Liity"
     },
     "showEpisodeList": {
       "showDetails": "Ohjelman tiedot",
@@ -7649,7 +7690,9 @@
       "chatMessages": "Keskusteluviestit",
       "handle": "Nimimerkki",
       "chatMessage": "Keskusteluviesti",
-      "connecting": "Yhdistetään…"
+      "connecting": "Yhdistetään…",
+      "slowModeEvery": "Hidas tila: yksi viesti {{seconds}} sekunnin välein",
+      "slowModeWait": "Hidas tila: voit kirjoittaa taas {{seconds}} s kuluttua"
     },
     "betaTab": {
       "approvingCreatesAnArtistAccount": "Hyväksyminen luo artistitilin ja lähettää sähköpostilla linkin salasanan asettamiseen.",
@@ -8359,9 +8402,8 @@
       "recordVoice": "Nauhoita spiikki"
     },
     "studioUploadView": {
-      "uploadFirstAndWeLl": "Lataa ensin, niin luemme tiedostoon upotetun nimen ja artistin. Jos niitä ei ole, käytetään tiedostonimeä, ja voit nimetä sen editorissa myöhemmin. Voit poistua sivulta käsittelyn aikana; jos käsittely ei onnistu, ilmoitamme sinulle.",
+      "uploadFirstAndWeLl": "Lataa ensin, niin luemme tiedostoon upotetun nimen ja artistin. Jos niitä ei ole, käytetään tiedostonimeä, ja voit nimetä sen editorissa myöhemmin.",
       "lastRecordedBroadcasts": "Viimeksi tallennetut lähetykset",
-      "goLiveToRecordOne": "Mene livenä tallentaaksesi lähetyksen.",
       "organiseIntoCollections": "Järjestä kokoelmiin →"
     },
     "studioHomeView": {
@@ -9368,7 +9410,8 @@
       "youCanNoLongerPost": "Et voi enää kirjoittaa tähän chattiin.",
       "tooManyTriesWaitA": "Liian monta yritystä. Odota hetki ja yritä uudelleen.",
       "slowDownAFewReactions": "Hidasta: muutama reaktio kerrallaan.",
-      "thisChannelDoesNotExist": "Tätä kanavaa ei ole enää olemassa."
+      "thisChannelDoesNotExist": "Tätä kanavaa ei ole enää olemassa.",
+      "slowModeIsOn": "Hidas tila on päällä. Odota hetki ennen seuraavaa viestiä."
     },
     "helpViewMore": {
       "iWantToListen": "Haluan kuunnella",
@@ -10536,7 +10579,12 @@
       "leave": "Poistu"
     },
     "listeningPartyChatText": {
-      "partyChat": "Juhlien chat"
+      "partyChat": "Juhlien chat",
+      "slowMode": "Hidas tila",
+      "slowModeOff": "Pois",
+      "slowModeSeconds": "{{seconds}} s",
+      "slowModeHint": "Kuinka kauan kuulijat odottavat viestien välillä, kun juhlat ovat käynnissä. Sinua ja moderaattoreitasi se ei koske.",
+      "slowModeNotSaved": "Hitaan tilan muuttaminen ei onnistunut."
     },
     "subscribedCollectionsText": {
       "subscribed": "Tilatut"
@@ -15692,6 +15740,80 @@
       "mosaic": "Mosaiikki",
       "edgeGlow": "Hehkuvat reunat",
       "liquid": "Neste"
+    },
+    "resendVerification": {
+      "resend": "Lähetä vahvistusviesti uudelleen",
+      "sending": "Lähetetään…",
+      "sendAgain": "Lähetä uudelleen",
+      "sent": "Jos osoite {{email}} odottaa vielä vahvistusta, uusi linkki on matkalla.",
+      "captchaRequired": "Tee ensin captcha-tarkistus."
+    },
+    "verifyFlow": {
+      "checkEmailTitle": "Tarkista sähköpostisi",
+      "checkEmailBody": "Vahvista osoitteesi avaamalla linkki, jonka lähetimme sähköpostiisi. Eikö viestiä näy? Pyydä uusi linkki alta.",
+      "verifiedBody": "Sähköpostiosoitteesi on vahvistettu. Kirjaudu sisään jatkaaksesi.",
+      "alreadyVerifiedTitle": "Sähköposti on jo vahvistettu",
+      "alreadyVerifiedBody": "Tämä linkki on jo käytetty ja sähköpostiosoitteesi on vahvistettu. Kirjaudu sisään jatkaaksesi.",
+      "invalidTitle": "Linkki on vanhentunut",
+      "invalidBody": "Vahvistuslinkki on vanhentunut tai virheellinen. Anna sähköpostiosoitteesi, niin lähetämme uuden.",
+      "failedTitle": "Sähköpostin vahvistus epäonnistui",
+      "tryAgain": "Yritä uudelleen",
+      "logIn": "Kirjaudu sisään",
+      "emailLabel": "Sähköpostiosoite",
+      "resend": "Lähetä uusi linkki",
+      "resendSending": "Lähetetään…",
+      "resendSent": "Jos osoitteella on vahvistusta odottava tili, uusi linkki on matkalla. Tarkista saapuneet ja roskaposti.",
+      "enterCodeManually": "Syötä koodi käsin",
+      "manualCodeLabel": "Vahvistuskoodi",
+      "needAccount": "Eikö sinulla ole tiliä?"
+    },
+    "studioFirstRun": {
+      "title": "Aloita tästä",
+      "description": "Kolme askelta ensimmäisiin kuulijoihin.",
+      "uploadTitle": "Lataa ensimmäinen kappaleesi",
+      "uploadDescription": "Lisää kappale, miksaus tai äänite. Voit pitää sen yksityisenä latauksen aikana.",
+      "uploadAction": "Lataa",
+      "profileTitle": "Viimeistele profiilisi",
+      "profileDescription": "Nimi, kuva ja pari sanaa itsestäsi.",
+      "profileAction": "Muokkaa profiilia",
+      "goLiveTitle": "Lähetä livenä",
+      "goLiveDescription": "Lähetä setti tai ohjelma suoraan selaimesta.",
+      "goLiveAction": "Aloita lähetys"
+    },
+    "uploadErrors": {
+      "cancelled": "Lataus peruttu.",
+      "network": "Lataus katkesi. Tarkista yhteys ja yritä uudelleen.",
+      "linkExpired": "Latauslinkki vanheni ennen kuin tiedosto ehti perille. Yritä uudelleen.",
+      "tooLarge": "Tiedosto on liian suuri ladattavaksi.",
+      "storage": "Tiedostoa ei voitu tallentaa. Yritä hetken päästä uudelleen.",
+      "server": "Tahti ei juuri nyt voinut ottaa latausta vastaan. Yritä hetken päästä uudelleen.",
+      "signedOut": "Istuntosi on päättynyt. Kirjaudu uudelleen sisään ja yritä latausta uudelleen.",
+      "generic": "Lataus epäonnistui. Yritä uudelleen."
+    },
+    "uploadProgress": {
+      "sending": "Ladataan… {{percent}} %",
+      "finishing": "Viimeistellään latausta…",
+      "label": "Latauksen eteneminen",
+      "cancel": "Peru lataus",
+      "keepOpen": "Pidä sivu auki, kunnes lataus on valmis. Sen jälkeen voit poistua käsittelyn ajaksi.",
+      "leaveTitle": "Poistutaanko ja perutaan lataus?",
+      "leaveDescription": "Tiedoston lataus on kesken. Sivulta poistuminen keskeyttää latauksen.",
+      "stay": "Pysy sivulla",
+      "leave": "Poistu ja peru"
+    },
+    "uploadedNextSteps": {
+      "publicTitle": "Kappaleesi on julkinen",
+      "publicBody": "Kuka tahansa voi kuunnella sitä kanavallasi.",
+      "publicRotationBody": "Kuka tahansa voi kuunnella sitä kanavallasi, ja se soi 24/7-rotaatiossasi.",
+      "processingNote": "Se tulee kuunneltavaksi heti, kun käsittely valmistuu. Voit poistua sivulta; jos käsittely epäonnistuu, ilmoitamme sinulle.",
+      "processingNotePrivate": "Sitä käsitellään vielä. Voit poistua sivulta; jos käsittely epäonnistuu, ilmoitamme sinulle.",
+      "privateTitle": "Kappaleesi on yksityinen",
+      "privateBody": "Vain sinä kuulet sen. Tee siitä julkinen Tiedot-kohdassa, kun olet valmis.",
+      "copyLink": "Kopioi kappaleen linkki",
+      "linkCopied": "Kappaleen linkki kopioitu",
+      "addToRelease": "Lisää julkaisuun tai soittolistaan",
+      "goLive": "Mene liveen",
+      "dismiss": "Sulje"
     }
   },
   "studioEditor": {

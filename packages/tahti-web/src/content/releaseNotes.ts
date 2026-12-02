@@ -40,12 +40,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.506',
+    version: '0.0.507',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Joining is clearer: after Create account the form turns into a Check your email note with a Resend button, the web address made from your name keeps Finnish letters readable (Äänitys becomes aanitys) and can be edited, and a sign-in blocked by an unverified email offers to send the link again.',
+          'The email verification link now just verifies, says so when it was already used, and offers a new link when it has expired.',
           'Tahti Selects has a richer set of distinct covers in the demo, so the row feels like a real selection instead of repeated placeholder art.',
           'FinnRadio, a station devoted to Finnish independent and alternative music, replaces Radio Nova in the radio row with its own logo, programme guide and live track information.',
           'On Tahti Radio the play and pause button now sits on the cover and appears when you point at it, instead of in a corner. When the song or the visuals change, the old title, cover and visuals fade out as the new ones fade in, instead of blinking.',
@@ -120,6 +122,10 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Uploading a track shows how far it has got, can be cancelled, and explains a failure in plain words. Leaving the page while the file is still being sent asks first.',
+          'An untitled upload gets a readable name from its file name, so final_mix_v3.wav becomes Final mix v3.',
+          'After an upload the track page says whether the track is public or private and offers the next step: copy its link, add it to a release or playlist, or go live.',
+          'A new artist lands in Studio after their first sign-in, with a short Get started card (upload, profile, go live) until the first track is up.',
           'In Studio → Sounds, pressing pause on a track’s cover now pauses it for good, instead of pausing for a moment and playing on.',
           'The Upload page on a phone is tidy: one Import button opens a clear list of services, each with a sensible-sized icon and its connection status, instead of a wall of huge tiles.',
           'My venues uses the whole page: venues sit side by side as cards with a cover picture (default artwork until you add a photo), verification and show status as coloured pills, and Book a show, Edit and Public page on one row.',

@@ -22,6 +22,11 @@ describe('chatErrorFor', () => {
       'captcha',
     ],
     ['banned', 'You can no longer post in this chat.', null],
+    [
+      'slow_mode',
+      'Slow mode is on. Wait a moment before your next message.',
+      null,
+    ],
   ])('turns %s into a sentence', (code, message, action) => {
     expect(chatErrorFor(new Error(code))).toEqual({ message, action });
   });

@@ -55,10 +55,10 @@ const PLUGIN_HELP_FI: Record<string, PluginHelpTranslation> = {
     help: 'Studio → Lähetä (tai Kirjasto → Lataa) vie äänitiedostot arkistoosi.',
   },
   Soulseek: {
-    stateLabel: 'Työpöytäversio suunnitteilla',
+    stateLabel: 'Vain määritys',
     description:
-      'Hae ja lataa Soulseekistä paikalliseen kirjastoosi työpöytäsoittimella. Selain ei osaa Soulseek-protokollaa, eikä Tahti välitä vertaisverkon liikennettä.',
-    help: 'Asetukset → Lisäosat → Tuonti → Soulseek → Määritä. Yhteystesti pysyy pois käytöstä, kunnes työpöytäsovelluksen silta julkaistaan. Levyltä soitettavat tiedostot ovat Tahti Player -työpöytäsovelluksessa kohdassa Kirjasto → Paikalliset tiedostot.',
+      'Yhdistää työpöytäsoittimen Soulseekiin omalla tililläsi. Haku ja lataus paikalliseen kirjastoon tulevat seuraavaksi. Selain ei osaa Soulseek-protokollaa, eikä Tahti välitä vertaisverkon liikennettä.',
+    help: 'Tahti Player -työpöytäsovelluksessa: Asetukset → Lisäosat → Tuonti → Soulseek → Määritä. Anna Soulseek-käyttäjänimi, salasana ja kuunteluportti, valitse Testaa yhteys, Tallenna ja ota sitten Soulseek käyttöön. Salasana pysyy järjestelmän avainnipussa.',
   },
   Stash: {
     stateLabel: READY,

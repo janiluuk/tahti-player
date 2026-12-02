@@ -89,7 +89,7 @@ export async function fetchStudioSoundCount(): Promise<{
 }> {
   if (isForceMock()) {
     return {
-      data: mockSoundStore.length,
+      data: mockFixture('studioSoundCount', mockSoundStore.length),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }

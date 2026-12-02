@@ -204,6 +204,7 @@ export function ArtistReleasesGrid({
                 title={release.title}
                 subtitle={subtitle}
                 src={release.artworkUrl ?? placeholderArtworkUrl(release.id)}
+                thumbSrc={release.artworkThumbUrl}
                 seed={release.id}
                 onClick={
                   release.smartLinkSlug
@@ -273,6 +274,7 @@ export function ArtistPlaylistsGrid({
               src={
                 collection.coverUrl ?? placeholderArtworkUrl(collection.slug)
               }
+              thumbSrc={collection.coverThumbUrl}
               seed={collection.slug}
               onClick={() =>
                 void navigate({

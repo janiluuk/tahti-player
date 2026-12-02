@@ -247,6 +247,7 @@ function ReleaseCard({ release }: { release: LatestRelease }) {
     <Card
       surface="neutral"
       src={release.artworkUrl ?? placeholderArtworkUrl(release.id)}
+      thumbSrc={release.artworkThumbUrl}
       artworkOverlay={
         <Badge variant="pill" color="secondary">
           {type}

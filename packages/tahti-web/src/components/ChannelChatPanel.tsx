@@ -45,9 +45,18 @@ type Props = {
   compact?: boolean;
   /** Fill the right sidebar height (no max-height cap). */
   rail?: boolean;
+  /** Seconds a chatter waits between messages (a live listening party's
+   * slow mode); the composer counts down after each send. The owner and
+   * moderators are exempt, as on the server. */
+  slowModeSec?: number;
 };
 
-export function ChannelChatPanel({ slug, compact, rail }: Props) {
+export function ChannelChatPanel({
+  slug,
+  compact,
+  rail,
+  slowModeSec = 0,
+}: Props) {
   const { t } = useTranslation('web');
   const user = useAuthStore((s) => s.user);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -72,6 +81,26 @@ export function ChannelChatPanel({ slug, compact, rail }: Props) {
     null,
   );
   const [countryCode, setCountryCode] = useState<string | null>(null);
+  const [cooldownUntil, setCooldownUntil] = useState(0);
+  const [now, setNow] = useState(() => Date.now());
+  const slowMode = slowModeSec > 0 && !channelRole;
+  const waitSec = slowMode
+    ? Math.max(0, Math.ceil((cooldownUntil - now) / 1000))
+    : 0;
+
+  useEffect(() => {
+    if (cooldownUntil <= Date.now()) {
+      return;
+    }
+    const timer = setInterval(() => {
+      const tick = Date.now();
+      setNow(tick);
+      if (tick >= cooldownUntil) {
+        clearInterval(timer);
+      }
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [cooldownUntil]);
 
   // Anonymous join needs hCaptcha when site key is set (signed-in skips captcha server-side).
   const captchaNeeded = !user && !forceMock();
@@ -446,9 +475,17 @@ export function ChannelChatPanel({ slug, compact, rail }: Props) {
     }
   }
 
+  function startCooldown() {
+    if (slowMode) {
+      const sentAt = Date.now();
+      setNow(sentAt);
+      setCooldownUntil(sentAt + slowModeSec * 1000);
+    }
+  }
+
   function send() {
     const text = input.trim().slice(0, 500);
-    if (!handle || !text) {
+    if (!handle || !text || waitSec > 0) {
       return;
     }
 
@@ -478,6 +515,7 @@ export function ChannelChatPanel({ slug, compact, rail }: Props) {
         }),
       );
       setInput('');
+      startCooldown();
       return;
     }
 
@@ -497,6 +535,7 @@ export function ChannelChatPanel({ slug, compact, rail }: Props) {
     });
     setMessages((prev) => [...prev, saved].slice(-100));
     setInput('');
+    startCooldown();
   }
 
   if (inFanRoom) {
@@ -657,43 +696,59 @@ export function ChannelChatPanel({ slug, compact, rail }: Props) {
         </form>
       ) : (
         <form
-          className="border-border flex gap-2 border-t p-3"
+          className="border-border flex flex-col gap-1.5 border-t p-3"
           onSubmit={(event) => {
             event.preventDefault();
             send();
           }}
         >
-          {mode === 'live' && wsStatus !== 'connected' ? (
-            <p
-              role="status"
-              aria-live="polite"
-              className="text-foreground-secondary flex-1 self-center text-sm"
-            >
-              {t('channelChatPanel.connecting')}
-            </p>
-          ) : (
-            <Input
-              enterKeyHint="send"
-              aria-label={t('channelChatPanel.chatMessage')}
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder={t('channelChatPanelBatch35.messageAs', { handle })}
+          <div className="flex gap-2">
+            {mode === 'live' && wsStatus !== 'connected' ? (
+              <p
+                role="status"
+                aria-live="polite"
+                className="text-foreground-secondary flex-1 self-center text-sm"
+              >
+                {t('channelChatPanel.connecting')}
+              </p>
+            ) : (
+              <Input
+                enterKeyHint="send"
+                aria-label={t('channelChatPanel.chatMessage')}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder={t('channelChatPanelBatch35.messageAs', { handle })}
+                size="sm"
+              />
+            )}
+            <Button
               size="sm"
-            />
+              type="submit"
+              disabled={
+                !input.trim() ||
+                waitSec > 0 ||
+                !(
+                  mode === 'mock' ||
+                  (mode === 'live' && wsStatus === 'connected')
+                )
+              }
+            >
+              {t('channelChatPanel.send')}
+            </Button>
+          </div>
+          {slowMode && (
+            <p
+              role="timer"
+              aria-live={waitSec > 0 ? 'off' : 'polite'}
+              className="text-foreground-secondary text-xs tabular-nums"
+            >
+              {waitSec > 0
+                ? t('channelChatPanel.slowModeWait', { seconds: waitSec })
+                : t('channelChatPanel.slowModeEvery', {
+                    seconds: slowModeSec,
+                  })}
+            </p>
           )}
-          <Button
-            size="sm"
-            type="submit"
-            disabled={
-              !input.trim() ||
-              !(
-                mode === 'mock' ||
-                (mode === 'live' && wsStatus === 'connected')
-              )
-            }
-          >
-            {t('channelChatPanel.send')}
-          </Button>
         </form>
       )}
     </div>

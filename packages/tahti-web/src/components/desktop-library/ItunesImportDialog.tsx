@@ -471,6 +471,27 @@ export function ItunesImportDialog({
 
       {reviewing && state.preview ? (
         <div className="flex max-h-[55vh] flex-col gap-4 overflow-y-auto py-2">
+          {state.preview.musicFolderMissing && state.preview.musicFolder ? (
+            <Alert tone="warning" className="flex flex-col gap-2 px-3 py-2">
+              <p className="text-sm">
+                {t('itunesImport.musicFolderMissing', {
+                  folder: state.preview.musicFolder,
+                })}
+              </p>
+              <div>
+                <Button
+                  className="gap-1.5"
+                  size="sm"
+                  variant="secondary"
+                  disabled={working}
+                  onClick={() => void state.remapMusicFolder()}
+                >
+                  <FolderOpenIcon size={14} aria-hidden />
+                  {t('itunesImport.chooseWhereMusicIsNow')}
+                </Button>
+              </div>
+            </Alert>
+          ) : null}
           <PreviewSummary preview={state.preview} />
           <section
             className="flex flex-col gap-2"

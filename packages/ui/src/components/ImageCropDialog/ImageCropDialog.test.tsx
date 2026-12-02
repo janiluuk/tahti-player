@@ -265,6 +265,19 @@ describe('ImageCropDialog behaviour', () => {
     expect(area.style.height).toBe('100%');
   });
 
+  it('opens on a saved crop, kept inside the image', () => {
+    renderDialog({
+      aspect: 1,
+      initialCrop: { x: 900, y: 100, width: 600, height: 600 },
+    });
+    loadImage(1200, 800);
+    const area = screen.getByTestId('image-crop-area');
+    expect(area.style.left).toBe('50%');
+    expect(area.style.top).toBe('12.5%');
+    expect(area.style.width).toBe('50%');
+    expect(area.style.height).toBe('75%');
+  });
+
   it('keeps every handle inside the frame at full coverage', () => {
     renderDialog({ aspect: 'source', initialCoverage: 1 });
     loadImage(1200, 800);
@@ -320,6 +333,12 @@ describe('ImageCropDialog behaviour', () => {
     await user.click(screen.getByRole('button', { name: 'Use image' }));
     expect(onCrop).toHaveBeenCalledTimes(1);
     expect((onCrop.mock.calls[0][0] as Blob).type).toBe('image/webp');
+    expect(onCrop.mock.calls[0][1]).toEqual({
+      x: 210,
+      y: 270,
+      width: 780,
+      height: 260,
+    });
     expect(drawImage).toHaveBeenCalledWith(
       expect.anything(),
       210,

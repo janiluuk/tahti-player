@@ -7,7 +7,7 @@ import { Badge, Button, ButtonLink, ViewShell } from '@tahti-player/ui';
 import { PageEmpty, PageError } from '../../components/PageStates';
 import { StudioGate } from '../../components/StudioGate';
 import { accountRoleLabel, getAccountRole } from '../../lib/accountRoles';
-import { EmptyDiscographyPrompt } from './home/EmptyDiscographyPrompt';
+import { FirstRunCard } from './home/FirstRunCard';
 import { Group, HomeTileStagger } from './home/HomeTiles';
 import { MusicAudienceGrids } from './home/MusicAudienceGrids';
 import { RecentActivitySection } from './home/RecentActivitySection';
@@ -94,7 +94,7 @@ export function StudioHomeView() {
 
           {!channel ? null : (
             <HomeTileStagger>
-              <EmptyDiscographyPrompt state={state} />
+              <FirstRunCard state={state} />
               <UpcomingShowsSection state={state} />
               <div className="grid min-w-0 items-start gap-6 @4xl:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)]">
                 <div className="flex min-w-0 flex-col gap-6">
