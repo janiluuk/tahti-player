@@ -466,6 +466,23 @@ const baseNativeLibrary: TahtiNativeLibrary = {
       };
     },
   },
+  soulseek: {
+    async getSettings() {
+      return unwrapResult(await commands.soulseekSettingsGet());
+    },
+    async saveSettings(input) {
+      return unwrapResult(await commands.soulseekSettingsSave(input));
+    },
+    async setEnabled(enabled) {
+      return unwrapResult(await commands.soulseekSetEnabled(enabled));
+    },
+    async testConnection(input) {
+      const result = await commands.soulseekTestConnection(input);
+      return result.status === 'ok'
+        ? { ok: true }
+        : { ok: false, error: result.error };
+    },
+  },
   providerImport: {
     async destination(provider, setTitle) {
       return unwrapResult(

@@ -3945,6 +3945,7 @@ dependencies = [
  "libc",
  "lofty",
  "log",
+ "md-5",
  "mime_guess",
  "notify",
  "percent-encoding",

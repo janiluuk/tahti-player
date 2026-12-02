@@ -356,6 +356,11 @@ export const commands = {
 	libraryItunesCommit: (sourcePath: string, mappings: RootMapping[]) => typedError<ItunesImportResult, string>(__TAURI_INVOKE("library_itunes_commit", { sourcePath, mappings })),
 	authRefreshTokenGet: () => typedError<string | null, string>(__TAURI_INVOKE("auth_refresh_token_get")),
 	authRefreshTokenSet: (token: string | null) => typedError<null, string>(__TAURI_INVOKE("auth_refresh_token_set", { token })),
+	soulseekSettingsGet: () => typedError<SoulseekSettings, string>(__TAURI_INVOKE("soulseek_settings_get")),
+	soulseekSettingsSave: (input: SoulseekSettingsInput) => typedError<SoulseekSettings, string>(__TAURI_INVOKE("soulseek_settings_save", { input })),
+	soulseekSetEnabled: (enabled: boolean) => typedError<SoulseekSettings, string>(__TAURI_INVOKE("soulseek_set_enabled", { enabled })),
+	/**  Error strings are the `TestFailure` codes. */
+	soulseekTestConnection: (input: SoulseekTestInput) => typedError<null, string>(__TAURI_INVOKE("soulseek_test_connection", { input })),
 	isFlatpak: () => __TAURI_INVOKE<boolean>("is_flatpak"),
 	copyDirRecursive: (from: string, to: string) => typedError<null, string>(__TAURI_INVOKE("copy_dir_recursive", { from, to })),
 	extractZip: (zipPath: string, destPath: string) => typedError<null, string>(__TAURI_INVOKE("extract_zip", { zipPath, destPath })),
@@ -1217,6 +1222,26 @@ export type SmartRule = {
  *  ORDER BY below is assembled from fixed SQL only.
  */
 export type SortColumn = "title" | "artist" | "album" | "genre" | "composer" | "year" | "trackNo" | "duration" | "format" | "size" | "bitrate" | "added" | "rating" | "plays" | "skips" | "lastPlayed" | "bpm" | "key" | "loudness";
+
+export type SoulseekSettings = {
+	username: string,
+	listenPort: number,
+	enabled: boolean,
+	passwordSaved: boolean,
+};
+
+export type SoulseekSettingsInput = {
+	username: string,
+	/**  `None` or empty keeps the saved password. */
+	password: string | null,
+	listenPort: number,
+};
+
+export type SoulseekTestInput = {
+	username: string,
+	/**  `None` or empty tests with the saved password. */
+	password: string | null,
+};
 
 export type SpaceVerdict = 
 /**  Known sizes plus the margin fit. */

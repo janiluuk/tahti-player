@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChannelVisualizer } from '@tahti-web/components/ChannelVisualizer';
+import { useState } from 'react';
+
+import { Button } from '@tahti-player/ui';
 
 /**
  * Renders the real, animating Three.js visualizer (lazy-loaded
@@ -71,6 +74,43 @@ export const WithArtwork: Story = {
   args: {
     preset: 'LENS_FLARES',
     artworkUrl: 'https://picsum.photos/seed/tahti-channel/512',
+  },
+};
+
+const ARTWORK_TRACKS = [
+  '/artwork-presets/artwork-05.webp',
+  '/artwork-presets/artwork-02.webp',
+  '/artwork-presets/artwork-09.webp',
+];
+
+/** The full-screen player, Jam and track page pass `followArtworkColor`:
+ * accent and highlight come from the cover, the rest of the scheme stays
+ * the channel's. "Next track" swaps the cover the way a track change does. */
+export const FollowsArtworkColour: Story = {
+  args: {
+    preset: 'PARTICLE_FIELD',
+    followArtworkColor: true,
+  },
+  render: function FollowsArtworkColourStory(args) {
+    const [index, setIndex] = useState(0);
+    return (
+      <div className="flex flex-col gap-3">
+        <div className="h-64 w-full overflow-hidden rounded-xl">
+          <ChannelVisualizer
+            {...args}
+            artworkUrl={ARTWORK_TRACKS[index]}
+            className="h-full w-full"
+          />
+        </div>
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={() => setIndex((index + 1) % ARTWORK_TRACKS.length)}
+        >
+          Next track
+        </Button>
+      </div>
+    );
   },
 };
 

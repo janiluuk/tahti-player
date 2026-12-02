@@ -12,7 +12,7 @@ pub enum SecretStoreError {
 impl SecretStoreError {
     // Messages must never carry the secret or the platform error text, which
     // can echo attribute values back.
-    fn message(&self) -> &'static str {
+    pub(crate) fn message(&self) -> &'static str {
         match self {
             SecretStoreError::Unavailable => "No OS keychain is available",
             SecretStoreError::AccessDenied => "The OS keychain is locked or denied access",
