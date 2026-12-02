@@ -8,9 +8,13 @@ navigation. Roles: **Anonymous** (signed out), **Listener** (account, no
 channel), **Artist** (channel owner), **Admin** (board).
 
 How the suite runs: the `e2e-mock` job in `ci.yml` runs every spec in
-`packages/tahti-web/e2e/` (new journeys go in a `use-cases-*` file, which the
-glob picks up) against the mock app on **master pushes and manual `workflow_dispatch`**
-(not on pull requests; not a required check). Locally:
+`packages/tahti-web/e2e/` matched by `JOURNEY_SPEC_GLOBS` in
+`scripts/e2e-journeys/specs.mjs` (new journeys go in a `use-cases-*` file) against
+the built mock bundle (`vite build --mode e2e-mock`) on every pull request that
+touches web code and on master, as part of the required `CI` gate. A unit test
+(`scripts/e2e-journeys/split.test.mjs`) fails when a spec is in neither the globs
+nor `MANUAL_SPECS`. Specs must not `import('/src/...')` in `page.evaluate` (the
+bundle cannot serve it); use `window.__tahtiE2e` (`src/e2e/testHooks.ts`). Locally:
 `VITE_FORCE_MOCK=1 pnpm exec vite --port 5196 --strictPort` in
 `packages/tahti-web`, then `PLAYWRIGHT_BASE_URL=http://localhost:5196 pnpm
 exec playwright test <specs>` (on a Mac set `PLAYWRIGHT_CHROMIUM_PATH` to
@@ -35,11 +39,12 @@ Re-checked 2026-11-09 against the specs (several cells had gone stale).
 | Player: play, pause, seek, fullscreen | ✅ (play, pause) | ✅ (seek, full screen skip / pause / minimize) | ✅ (minimize, queue) | — |
 | Queue | ❌ | ✅ | ✅ | — |
 | Favorites | — | ✅ | ✅ (like a listed track) | — |
-| Playlists (own, collaborative add / undo) | — | ✅ (create from a track, collaborative add / undo; Library → Playlists tab at 1440/390) | ◐ (editor opens) | — |
-| Library History / Following | — | ✅ | ◐ | — |
-| Listening stats | — | ◐ (Stats / History tabs) | ❌ | — |
+| Playlists (own, collaborative add / undo) | — | ✅ (create from a track, collaborative add / undo; Library → Playlists tab at 1440/390) | ✅ (rename, remove a track, save) | — |
+| Library History / Following | — | ✅ | ✅ (played track in Listening history, filter, Clear all; follow, Following list, unfollow) | — |
+| Listening stats | — | ✅ (switch period, top track and top artist open their pages) | ✅ (switch period) | — |
 | Comments, chat, messages | ✅ (comment asks to log in) | ✅ | ✅ (moderation) | — |
-| Jam (listen together) | ✅ (invite asks to log in) | ✅ | ✅ (own playlist, host, end) | — |
+| Jam (listen together) | ✅ (invite asks to log in) | ✅ | ✅ (own playlist, host, end; group Listen together) | — |
+| Artist groups | — | — | ✅ (join, request to join, submit a sound for approval, owner approves a join request and a submission) | — |
 | Listening parties (attend / schedule) | ✅ (link asks to log in, stays on the party) | ✅ (join live, scheduled) | ✅ (schedule, cancel) | — |
 | Support an artist: fan sub, track purchase | ✅ (guest email sub) | ✅ (buy, subscribe, cancel) | ✅ (sees orders) | ✅ (audit log) |
 | Public reader: release, track, embeds, legal | ✅ | — | — | — |
@@ -60,9 +65,18 @@ Re-checked 2026-11-09 against the specs (several cells had gone stale).
 | Admin Inbox queues (support, beta, radio, reports, themes) | — | — | — | ✅ (support, beta, radio, reports) |
 | Admin People (users, roles, suspension) | — | — | — | ✅ (suspend, role filter) |
 | Admin Content (news, announcements, Selects, top lists, radio, venues, presets) | — | — | — | ✅ (news, announcements, presets, top lists, venues, radio cover) |
-| Admin Co-op (board, AGM, grants, finances) | — | — | — | ◐ |
+| Admin Co-op (board, AGM, grants, finances) | — | — | — | ✅ (AGM agenda item and meeting record, board term and election, payout retry and ledger entry, grant cycle) |
 | Admin Platform (add-ons, languages, vendors, storage, logs, map) | — | — | — | ✅ (add-on review, translation CSV, storage, logs) |
 | Layout: desktop / phone chrome | ✅ (phone More → Library) | ✅ (no Studio on phone) | ✅ | ✅ |
+
+### Findings from the 2026-12-02 specs
+
+| Screen | Issue | Kind | Suggestion |
+| --- | --- | --- | --- |
+| Admin AGM meeting records (mock) | A new meeting showed twice: the mock fetch returned its store array, which create then mutated | mock bug, fixed | `fetchAdminGovernanceMeetings` / `fetchAdminGovernanceDocuments` return copies |
+| History Stats (mock) | Top tracks / artists linked to sounds and users the mock does not have ("Track unavailable") | mock bug, fixed | `MOCK_MY_LISTENING` points at mock catalog tracks and channels |
+| Studio playlist editor (mock) | Removing a track and renaming did not stick (list unchanged, Collections kept the old name) | mock bug, fixed | mock `removeStudioCollectionItem` / `patchStudioCollection` update the mock store |
+| Studio groups (mock) | Join requests and submissions were always empty, so owners had nothing to approve | mock gap, fixed | `groups-mock.ts` seeds a request and a submission on Trance Mixes and resolves them |
 
 ## Missing use cases (todo)
 
@@ -164,7 +178,7 @@ All 176 tests passed on the first full run except `use-cases-coverage-gap-3` "mo
 
 ### Specs outside CI
 
-Checked 2026-11-26 against the `Role journeys` command in `.github/workflows/ci.yml`: every spec in `packages/tahti-web/e2e/` is in a CI glob except `studio-dashboard-contrast.spec.ts` (mock app, signed in; Studio action contrast at 390 and 1440 px across themes). Add it to the command. `routes-listen.spec.ts` was deleted (its routes live in `routes-library`).
+None (2026-12-02): `narrow-desktop-overflow.spec.ts` joined the globs, and the list now lives in `scripts/e2e-journeys/specs.mjs`, where `split.test.mjs` fails on any spec that is in neither `JOURNEY_SPEC_GLOBS` nor `MANUAL_SPECS`.
 
 ### Findings
 

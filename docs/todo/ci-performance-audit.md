@@ -41,7 +41,7 @@ diagnostics atlas from `dist/` while preserving other public assets. CI and both
 deploy workflows fail if `dist/map` returns, and the CI summary records artifact
 bytes/files. `build:diagnostics` and the beta deploy profile retain the atlas.
 
-Watch after merge: the first master deploy (artifact download from vimage, its duration, the site serving the CI-built bundle); the slowest journey shard (shards are balanced by test count, not time: 3.7 vs 7.1 min at 4 shards).
+Watch after merge: the first master deploy (artifact download from vimage, its duration, the site serving the CI-built bundle).
 
 Further options, not done: running journeys against a `vite build` + `vite preview` bundle instead of the cold dev server; the per-commit 1 GB turbo caches can push the pnpm store and Playwright caches out of the 10 GB Actions cache.
 
@@ -111,3 +111,11 @@ Not done: pruning `.turbo/cache` entries before the save (needs a save step in e
 - [ ] Product call: run the e2e journeys in their own workflow so beta/Storybook deploys don't wait for them.
 - [ ] Turbo remote cache for tahti-player needs a `TURBO_TOKEN` secret (ops).
 - [ ] Optional: a 5th tahti-org test shard (renames the `(n/4)` checks).
+
+## Journey shards by duration (2026-12-02)
+
+`--fully-parallel --shard` split by test count, so the six shards ran 105-169 s of Playwright on the same commit (sums 201-327 s at 2 workers). The journeys step now asks `scripts/e2e-journeys/split.mjs --shard <n>/6` for its tests: it lists the journey tests (`playwright test --list`), weighs each by the checked-in `scripts/e2e-journeys/timings.json` (first-attempt durations from a green master run; unknown tests count as the median), packs them longest-first, and prints `e2e/<file>:<line>` filters. Tests on one line stay together, and a spec whose tests are declared in a helper (the `phone-overflow-*` specs) stays whole. With the run-46802421520 timings every shard sums to 278 s.
+
+Refresh the timings when the split drifts (a shard's Playwright step more than a minute off the others) or after adding many journeys: `node scripts/e2e-journeys/refresh-timings.mjs` in `packages/tahti-web` (needs `gh`; takes the latest green master `ci.yml` run, or `--run <id>`) and commit `timings.json`. Shards read only the checked-in file, so all six plan the same split.
+
+- [ ] Watch the per-shard Playwright time on the first master runs after this lands.

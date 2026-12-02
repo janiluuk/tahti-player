@@ -4,6 +4,8 @@ import type { FetchMeta } from './client';
 import {
   mockApproveSubmission,
   mockCreateGroup,
+  mockFetchGroupJoinRequests,
+  mockFetchGroupSubmissions,
   mockFetchMyGroups,
   mockFetchPublicGroup,
   mockFetchPublicGroups,
@@ -368,7 +370,10 @@ export async function fetchGroupJoinRequests(
   slug: string,
 ): Promise<{ data: GroupJoinRequest[]; meta: FetchMeta }> {
   if (isForceMock()) {
-    return { data: [], meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' } };
+    return {
+      data: mockFetchGroupJoinRequests(slug),
+      meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
+    };
   }
   try {
     const { data } = await requestJson<GroupJoinRequest[]>(
@@ -386,7 +391,7 @@ export async function resolveGroupJoinRequest(
   action: 'APPROVE' | 'REJECT',
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   if (isForceMock()) {
-    return mockResolveJoinRequest();
+    return mockResolveJoinRequest(slug, requestId, action);
   }
   try {
     await requestJson(
@@ -409,7 +414,10 @@ export async function fetchGroupSubmissions(
   slug: string,
 ): Promise<{ data: GroupSoundSubmission[]; meta: FetchMeta }> {
   if (isForceMock()) {
-    return { data: [], meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' } };
+    return {
+      data: mockFetchGroupSubmissions(slug),
+      meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
+    };
   }
   try {
     const { data } = await requestJson<GroupSoundSubmission[]>(
@@ -426,7 +434,7 @@ export async function approveGroupSubmission(
   submissionId: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   if (isForceMock()) {
-    return mockApproveSubmission();
+    return mockApproveSubmission(slug, submissionId);
   }
   try {
     await requestJson(
@@ -450,7 +458,7 @@ export async function rejectGroupSubmission(
   submissionId: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   if (isForceMock()) {
-    return mockRejectSubmission();
+    return mockRejectSubmission(slug, submissionId);
   }
   try {
     await requestJson(

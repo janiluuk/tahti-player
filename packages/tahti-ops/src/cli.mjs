@@ -457,7 +457,7 @@ This command checks the files exist; it does not call the GitHub API.`,
   {
     path: ['ci', 'digest'],
     usage:
-      'tahti-ops ci digest [--baseline] [--gate] [--public-base-url <url>] [--dry-run]',
+      'tahti-ops ci digest [--baseline] [--gate | --gate-only] [--public-base-url <url>] [--dry-run]',
     summary:
       'Build the Vitest snapshot digest from the last test run (scripts/ci)',
     details: `Runs the CI snapshot-digest scripts locally, from the repo root:
@@ -467,11 +467,14 @@ This command checks the files exist; it does not call the GitHub API.`,
   (always)                node scripts/ci/build-snapshot-digest.mjs -> snapshot-digest/
   --gate                  Then node scripts/ci/should-fail-core-tests.mjs
                           (exit 0 only when every failure is a standing snapshot)
+  --gate-only             Only the gate, on a digest an earlier call built
+                          (CI builds the digest, posts it, then gates)
   --public-base-url <url> Link PNGs under this URL (SNAPSHOT_DIFF_PUBLIC_BASE_URL)
   --dry-run               Print each step without running it`,
     options: {
       baseline: { type: 'boolean', default: false },
       gate: { type: 'boolean', default: false },
+      'gate-only': { type: 'boolean', default: false },
       'public-base-url': { type: 'string', default: '' },
       'dry-run': { type: 'boolean', default: false },
     },
@@ -479,6 +482,7 @@ This command checks the files exist; it does not call the GitHub API.`,
       runCiDigest({
         baseline: Boolean(values.baseline),
         gate: Boolean(values.gate),
+        gateOnly: Boolean(values['gate-only']),
         publicBaseUrl: values['public-base-url'],
         dryRun: Boolean(values['dry-run']),
       }),

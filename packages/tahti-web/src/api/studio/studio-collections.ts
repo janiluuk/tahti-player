@@ -58,9 +58,11 @@ const MOCK_COLLECTION_SEED: StudioCollection[] = [
 
 /** Mutable mock list so create/Design matches the collection just made. */
 let mockCollectionStore: StudioCollection[] | null = null;
+const mockRemovedItems = new Map<string, Set<string>>();
 
 onMockOverridesReset(() => {
   mockCollectionStore = null;
+  mockRemovedItems.clear();
 });
 
 function getMockCollectionStore(): StudioCollection[] {
@@ -175,12 +177,14 @@ export async function fetchStudioCollection(slug: string): Promise<{
               : 'PLAYLIST',
         isPublic: true,
         ...listed,
-        items: mockSoundStore.map((a, i) => ({
-          id: `ci-${a.id}`,
-          position: i,
-          soundId: a.id,
-          sound: { id: a.id, title: a.title, durationSec: a.durationSec },
-        })),
+        items: mockSoundStore
+          .filter((a) => !mockRemovedItems.get(slug)?.has(`ci-${a.id}`))
+          .map((a, i) => ({
+            id: `ci-${a.id}`,
+            position: i,
+            soundId: a.id,
+            sound: { id: a.id, title: a.title, durationSec: a.durationSec },
+          })),
       },
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
@@ -260,6 +264,9 @@ export async function removeStudioCollectionItem(
   itemId: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   if (isForceMock()) {
+    const removed = mockRemovedItems.get(slug) ?? new Set<string>();
+    removed.add(itemId);
+    mockRemovedItems.set(slug, removed);
     return { ok: true };
   }
   try {
@@ -384,6 +391,17 @@ export async function patchStudioCollection(
   { ok: true; data: StudioCollection } | { ok: false; error: string }
 > {
   if (isForceMock()) {
+    const listed = getMockCollectionStore().find((row) => row.slug === slug);
+    if (listed) {
+      Object.assign(
+        listed,
+        Object.fromEntries(
+          Object.entries(patch).filter(
+            ([key, value]) => key !== 'gallery' && value !== undefined,
+          ),
+        ),
+      );
+    }
     return {
       ok: true,
       data: {
