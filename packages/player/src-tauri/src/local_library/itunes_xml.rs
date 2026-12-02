@@ -11,6 +11,8 @@ use std::io::BufRead;
 use quick_xml::events::Event;
 use quick_xml::Reader;
 
+use super::dj_cues::ImportedCue;
+
 const NOT_A_LIBRARY: &str = "This is not an iTunes or Music library XML file.";
 
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -27,7 +29,7 @@ pub struct XmlTrack {
     pub year: Option<i64>,
     pub track_number: Option<i64>,
     pub disc_number: Option<i64>,
-    pub bpm: Option<i64>,
+    pub bpm: Option<f64>,
     /// UTC, `YYYY-MM-DD HH:MM:SS` (the catalog's own date format).
     pub date_added: Option<String>,
     /// iTunes scale 0-100 (20 per star).
@@ -42,6 +44,8 @@ pub struct XmlTrack {
     pub total_time: Option<i64>,
     /// `file://` URL; absent for streams and cloud-only items.
     pub location: Option<String>,
+    /// Hot cues, memory cues and loops (DJ software exports only).
+    pub cues: Vec<ImportedCue>,
 }
 
 impl XmlTrack {
@@ -267,7 +271,7 @@ fn track_from(entries: Vec<(String, Value)>) -> XmlTrack {
             "Year" => track.year = value.int(),
             "Track Number" => track.track_number = value.int(),
             "Disc Number" => track.disc_number = value.int(),
-            "BPM" => track.bpm = value.int(),
+            "BPM" => track.bpm = value.int().map(|n| n as f64),
             "Date Added" => track.date_added = value.text().and_then(to_catalog_date),
             "Rating" => track.rating = value.int(),
             "Rating Computed" => track.rating_computed = value.truthy(),
@@ -401,4 +405,19 @@ pub fn location_to_path(location: &str) -> Option<String> {
         out = out.replace('/', "\\");
     }
     (!out.is_empty()).then_some(out)
+}
+
+const LOCATION_ESCAPED: &percent_encoding::AsciiSet = &percent_encoding::NON_ALPHANUMERIC
+    .remove(b'/')
+    .remove(b':')
+    .remove(b'-')
+    .remove(b'_')
+    .remove(b'.')
+    .remove(b'~');
+
+/// A local path as the `file://` URL `location_to_path` reads back.
+pub fn path_to_location(path: &str) -> String {
+    let path = path.replace('\\', "/");
+    let path = if path.starts_with('/') { path } else { format!("/{path}") };
+    format!("file://localhost{}", percent_encoding::utf8_percent_encode(&path, LOCATION_ESCAPED))
 }

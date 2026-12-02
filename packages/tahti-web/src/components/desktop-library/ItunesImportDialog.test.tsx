@@ -140,6 +140,34 @@ describe('ItunesImportDialog', () => {
     ).toBeTruthy();
   });
 
+  it('uses the wording of another source and shows the cue points it found', async () => {
+    const api = fakeImport([preview({ cues: 14 })]);
+    render(
+      <ItunesImportDialog
+        isOpen
+        onClose={vi.fn()}
+        itunesImport={api}
+        pickFolder={vi.fn()}
+        onImported={vi.fn()}
+        copy={{
+          title: 'Import Traktor collection',
+          description: 'Reads collection.nml.',
+          choose: 'Choose collection.nml…',
+          chooseAnother: 'Choose another',
+        }}
+      />,
+    );
+    expect(screen.getByText('Import Traktor collection')).toBeTruthy();
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Choose collection.nml…' }),
+    );
+    await screen.findByText(/5 of 10 tracks found/);
+    expect(
+      screen.getByText('Cue points and loops found').nextSibling?.textContent,
+    ).toBe('14');
+    expect(screen.getByRole('button', { name: 'Choose another' })).toBeTruthy();
+  });
+
   it('stays on the file step when the pick is cancelled', async () => {
     const api = fakeImport([]);
     vi.mocked(api.pick).mockResolvedValueOnce(null);

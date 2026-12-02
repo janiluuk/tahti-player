@@ -15867,6 +15867,23 @@
       "editLayoutFor": "Muokkaa rakennetta: {{name}}",
       "more_one": "{{count}} muu kappale käyttää yhteistä rakennetta.",
       "more_other": "{{count}} muuta kappaletta käyttää yhteistä rakennetta."
+    },
+    "djImport": {
+      "sectionTitle": "Tuo DJ-ohjelmistosta",
+      "sectionHint": "Tuo kappaleet, soittolistat (kansioista tulee ”Kansio / Soittolista” -nimiä), arviot, soittokerrat, BPM:t ja pikamerkit (tyhjiin paikkoihin A-H) Rekordboxista, Traktorista tai Seratosta. Näet, mitä tapahtuu, ennen kuin mitään kirjoitetaan, eikä saman viennin tuominen uudelleen muuta mitään.",
+      "rekordboxTitle": "Tuo Rekordbox-kokoelma",
+      "rekordboxDescription": "Lukee Rekordbox-kokoelman viennin (File → Export Collection in xml format). Äänitiedostojasi ei muuteta, ja tiedostossa jo olevat tagit säilyvät.",
+      "rekordboxChoose": "Valitse Rekordbox-XML…",
+      "traktorTitle": "Tuo Traktor-kokoelma",
+      "traktorDescription": "Lukee Traktorin collection.nml-tiedoston (Documents/Native Instruments -kansion Traktor-kansiosta). Äänitiedostojasi ei muuteta, ja tiedostossa jo olevat tagit säilyvät.",
+      "traktorChoose": "Valitse collection.nml…",
+      "seratoTitle": "Tuo Serato-kirjasto",
+      "seratoDescription": "Lukee _Serato_-kansion (Musiikki-kansiosta tai ulkoisen aseman juuresta): sen cratet, kappaleiden tiedot ja tiedostoihin tallennetut cue-pisteet. Äänitiedostojasi ei muuteta, ja tiedostossa jo olevat tagit säilyvät.",
+      "seratoChoose": "Valitse _Serato_-kansio…",
+      "chooseAnother": "Valitse toinen",
+      "cuePointsFound": "Löydetyt cue-pisteet ja luupit",
+      "hotCuesStored": "Tallennetut pikamerkit",
+      "cuesSkipped": "Muistimerkit ja luupit, joita ei tallennettu"
     }
   },
   "studioEditor": {

@@ -84,7 +84,7 @@ Analysis places a beatgrid: the tempo from **BPM** and the **First beat**, in se
 
 ## Hot cues
 
-Each track has eight hot cues, **A** to **H**, in the details panel under the waveform. Play the track, and **Set** on an empty slot marks the current position. A set cue shows its letter and time and a coloured line on the waveform; click it to jump there. If the track is not playing, it starts and then jumps. The cross clears a cue, and **Undo** on the confirmation brings it back. Hot cues are stored in your library on this computer and travel with a library backup.
+Each track has eight hot cues, **A** to **H**, in the details panel under the waveform. Play the track, and **Set** on an empty slot marks the current position. A set cue shows its letter and time and a coloured line on the waveform; click it to jump there. If the track is not playing, it starts and then jumps. The cross clears a cue, and **Undo** on the confirmation brings it back. Hot cues are stored in your library on this computer and travel with a library backup. Importing a Rekordbox, Traktor or Serato collection (Settings → Library) brings in its hot cues on pads A-H, but only into empty pads: a cue you set here is never replaced. Memory cues and loops are not imported yet.
 
 ## The Prepare playlist
 

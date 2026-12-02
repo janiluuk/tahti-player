@@ -366,6 +366,10 @@ export const commands = {
 	libraryItunesPick: () => typedError<string | null, string>(__TAURI_INVOKE("library_itunes_pick")),
 	libraryItunesPreview: (sourcePath: string, mappings: RootMapping[]) => typedError<ItunesPreview, string>(__TAURI_INVOKE("library_itunes_preview", { sourcePath, mappings })),
 	libraryItunesCommit: (sourcePath: string, mappings: RootMapping[]) => typedError<ItunesImportResult, string>(__TAURI_INVOKE("library_itunes_commit", { sourcePath, mappings })),
+	libraryDjPick: (format: DjFormat) => typedError<string | null, string>(__TAURI_INVOKE("library_dj_pick", { format })),
+	libraryDjPreview: (format: DjFormat, sourcePath: string, mappings: RootMapping[]) => typedError<ItunesPreview, string>(__TAURI_INVOKE("library_dj_preview", { format, sourcePath, mappings })),
+	/**  Reports progress on the iTunes import's event; only one import runs at a time. */
+	libraryDjCommit: (format: DjFormat, sourcePath: string, mappings: RootMapping[]) => typedError<ItunesImportResult, string>(__TAURI_INVOKE("library_dj_commit", { format, sourcePath, mappings })),
 	authRefreshTokenGet: () => typedError<string | null, string>(__TAURI_INVOKE("auth_refresh_token_get")),
 	authRefreshTokenSet: (token: string | null) => typedError<null, string>(__TAURI_INVOKE("auth_refresh_token_set", { token })),
 	soulseekSettingsGet: () => typedError<SoulseekSettings, string>(__TAURI_INVOKE("soulseek_settings_get")),
@@ -513,6 +517,15 @@ export type DailyListeningTime = {
 	date: string,
 	value: number,
 };
+
+/**  DJ software whose collection can be imported like an iTunes library. */
+export type DjFormat = 
+/**  Collection exported as XML (`rekordbox.xml`). */
+"rekordbox" | 
+/**  `collection.nml`. */
+"traktor" | 
+/**  The `_Serato_` folder (database V2 and Subcrates). */
+"serato";
 
 export type DuplicateGroup = {
 	kind: DuplicateKind,
@@ -783,6 +796,10 @@ export type ItunesImportResult = {
 	/**  Fields where the file's own tag differs from the XML and was kept. */
 	fieldsKeptFromFile: number,
 	bpmApplied: number,
+	/**  DJ imports: hot cues written into empty slots (pads A-H). */
+	cuesStored: number,
+	/**  DJ imports: memory cues, loops and pads past H, which have no place yet. */
+	cuesSkipped: number,
 	playlistsCreated: number,
 	/**  Created under a new name because the name was taken. */
 	playlistsRenamed: number,
@@ -834,6 +851,11 @@ export type ItunesPreview = {
 	playlistsAlreadyImported: number,
 	/**  Library, Music, Podcasts and the other lists Music.app makes itself. */
 	builtinPlaylistsSkipped: number,
+	/**
+	 *  Hot cues, memory cues and loops on the tracks that will be linked or
+	 *  imported (DJ software imports only).
+	 */
+	cues: number,
 	/**
 	 *  Every XML track that will not be linked or imported (duplicates
 	 *  excluded), in XML order, up to `itunes_import::UNRESOLVED_KEPT`.

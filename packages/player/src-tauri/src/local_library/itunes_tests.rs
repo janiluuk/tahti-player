@@ -76,7 +76,7 @@ fn parses_tracks_playlists_and_folders_from_the_fixture() {
     let alpha = &library.tracks[0];
     assert_eq!((alpha.track_id, alpha.name.as_str(), alpha.album.as_str(), alpha.genre.as_str()), (101, "Alpha", "Another Album", "Ambient"));
     assert_eq!(alpha.composer, "Harold Budd");
-    assert_eq!((alpha.year, alpha.bpm, alpha.play_count, alpha.skip_count), (Some(1999), Some(122), 5, 2));
+    assert_eq!((alpha.year, alpha.bpm, alpha.play_count, alpha.skip_count), (Some(1999), Some(122.0), 5, 2));
     assert_eq!(alpha.stars(), Some(4));
     assert!(alpha.loved);
     assert_eq!(alpha.date_added.as_deref(), Some("2010-05-01 10:00:00"));
