@@ -8,7 +8,7 @@ import { AnnualReportActions } from './AnnualReportActions';
 
 /** Where the report stands, newest step first. */
 export function annualReportStage(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'admin']>,
   report: AdminAnnualReport,
 ): {
   label: string;
@@ -16,35 +16,41 @@ export function annualReportStage(
 } {
   if (report.publishedAt) {
     return {
-      label: t('annualReportRowBatch33.stagePublished'),
+      label: t('admin:annualReportRowBatch33.stagePublished'),
       color: 'green',
     };
   }
   if (report.approvedAt) {
-    return { label: t('annualReportRowBatch33.stageApproved'), color: 'blue' };
+    return {
+      label: t('admin:annualReportRowBatch33.stageApproved'),
+      color: 'blue',
+    };
   }
-  return { label: t('annualReportRowBatch33.stageDraft'), color: 'yellow' };
+  return {
+    label: t('admin:annualReportRowBatch33.stageDraft'),
+    color: 'yellow',
+  };
 }
 
 function reportTimeline(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'admin']>,
   report: AdminAnnualReport,
 ): string {
   const parts = [
-    t('annualReportRowBatch33.generated', {
+    t('admin:annualReportRowBatch33.generated', {
       when: relativeDate(report.generatedAt),
     }),
   ];
   if (report.approvedAt) {
     parts.push(
-      t('annualReportRowBatch33.approved', {
+      t('admin:annualReportRowBatch33.approved', {
         when: relativeDate(report.approvedAt),
       }),
     );
   }
   if (report.publishedAt) {
     parts.push(
-      t('annualReportRowBatch33.published', {
+      t('admin:annualReportRowBatch33.published', {
         when: relativeDate(report.publishedAt),
       }),
     );
@@ -53,16 +59,16 @@ function reportTimeline(
     const when = relativeDate(report.filedAt);
     parts.push(
       report.filingReference
-        ? t('annualReportRowBatch33.filedWithReference', {
+        ? t('admin:annualReportRowBatch33.filedWithReference', {
             when,
             reference: report.filingReference,
           })
-        : t('annualReportRowBatch33.filed', { when }),
+        : t('admin:annualReportRowBatch33.filed', { when }),
     );
   }
   if (report.correctedAt) {
     parts.push(
-      t('annualReportRowBatch33.corrected', {
+      t('admin:annualReportRowBatch33.corrected', {
         when: relativeDate(report.correctedAt),
       }),
     );
@@ -79,20 +85,20 @@ export function AnnualReportRow({
   meetings: GovernanceMeeting[];
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const stage = annualReportStage(t, report);
   return (
     <li className="flex flex-col gap-1.5 py-3 text-sm first:pt-0 last:pb-0">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium">
-          {t('annualReportRowBatch33.title', { year: report.year })}
+          {t('admin:annualReportRowBatch33.title', { year: report.year })}
         </span>
         <Badge variant="pill" color={stage.color}>
           {stage.label}
         </Badge>
         {report.legalHoldAt ? (
           <Badge variant="pill" color="red">
-            {t('annualReportRow.onLegalHold')}
+            {t('admin:annualReportRow.onLegalHold')}
           </Badge>
         ) : null}
         {report.downloadUrl ? (
@@ -100,7 +106,7 @@ export function AnnualReportRow({
             href={report.downloadUrl}
             className="ml-auto text-xs no-underline underline-offset-2 hover:underline"
           >
-            {t('annualReportRow.download')}
+            {t('admin:annualReportRow.download')}
           </ExternalLink>
         ) : null}
       </div>

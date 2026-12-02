@@ -30,33 +30,35 @@ import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
 import { usePlayerStore } from '../../stores/playerStore';
 
 function periods(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'admin']>,
 ): { id: AdminTopListPeriod; label: string }[] {
   return [
-    { id: 'month', label: t('adminTopListsViewMore.month') },
-    { id: 'half_year', label: t('adminTopListsViewMore.halfYear') },
-    { id: 'all_time', label: t('adminTopListsViewMore.allTime') },
+    { id: 'month', label: t('admin:adminTopListsViewMore.month') },
+    { id: 'half_year', label: t('admin:adminTopListsViewMore.halfYear') },
+    { id: 'all_time', label: t('admin:adminTopListsViewMore.allTime') },
   ];
 }
 
 function dimensions(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'admin']>,
 ): { id: AdminTopListDimension; label: string }[] {
   return [
-    { id: 'type', label: t('adminTopListsViewMore.byType') },
-    { id: 'genre', label: t('adminTopListsViewMore.byGenre') },
+    { id: 'type', label: t('admin:adminTopListsViewMore.byType') },
+    { id: 'genre', label: t('admin:adminTopListsViewMore.byGenre') },
   ];
 }
 
-function sorts(t: TFunction<'web'>): { id: AdminTopListSort; label: string }[] {
+function sorts(
+  t: TFunction<['web', 'admin']>,
+): { id: AdminTopListSort; label: string }[] {
   return [
-    { id: 'desc', label: t('adminTopListsViewMore.mostListened') },
-    { id: 'asc', label: t('adminTopListsViewMore.leastListened') },
+    { id: 'desc', label: t('admin:adminTopListsViewMore.mostListened') },
+    { id: 'asc', label: t('admin:adminTopListsViewMore.leastListened') },
   ];
 }
 
 export function AdminTopListsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const navigate = useNavigate();
   const play = usePlayerStore((state) => state.play);
   const [period, setPeriod] = useState<AdminTopListPeriod>('month');
@@ -90,7 +92,7 @@ export function AdminTopListsView() {
       <div className="admin-page-layout px-1 py-2">
         <AdminPageLayout current="/admin/top-lists">
           <ViewShell
-            title={t('adminTopListsView.topLists')}
+            title={t('admin:adminTopListsView.topLists')}
             subtitle={t('adminPages.topListsDescription')}
             classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
           >
@@ -100,9 +102,9 @@ export function AdminTopListsView() {
                 searchValue={query}
                 onSearchChange={setQuery}
                 searchPlaceholder={t(
-                  'adminTopListsView.searchTitleArtistOrChannel',
+                  'admin:adminTopListsView.searchTitleArtistOrChannel',
                 )}
-                searchLabel={t('adminTopListsView.searchTopLists')}
+                searchLabel={t('admin:adminTopListsView.searchTopLists')}
               />
               <div className="flex flex-wrap items-center gap-2">
                 <ListFilterIcon
@@ -114,31 +116,31 @@ export function AdminTopListsView() {
                   items={periods(t)}
                   selected={period}
                   onChange={(id) => setPeriod(id as AdminTopListPeriod)}
-                  aria-label={t('adminTopListsView.topListPeriod')}
+                  aria-label={t('admin:adminTopListsView.topListPeriod')}
                 />
                 <FilterChips
                   items={dimensions(t)}
                   selected={dimension}
                   onChange={(id) => setDimension(id as AdminTopListDimension)}
-                  aria-label={t('adminTopListsView.topListGrouping')}
+                  aria-label={t('admin:adminTopListsView.topListGrouping')}
                 />
                 <FilterChips
                   items={sorts(t)}
                   selected={sort}
                   onChange={(id) => setSort(id as AdminTopListSort)}
-                  aria-label={t('adminTopListsView.topListOrder')}
+                  aria-label={t('admin:adminTopListsView.topListOrder')}
                 />
               </div>
             </div>
 
             {loading ? (
               <StudioPanel>
-                <PageLoading label={t('loading.loadingTopLists')} />
+                <PageLoading label={t('admin:loading.loadingTopLists')} />
               </StudioPanel>
             ) : loadError && buckets.length === 0 ? (
               <StudioPanel>
                 <PageError
-                  title={t('loadErrors.couldNotLoadTopLists')}
+                  title={t('admin:loadErrors.couldNotLoadTopLists')}
                   description={loadError}
                   onRetry={retry}
                 />
@@ -148,13 +150,19 @@ export function AdminTopListsView() {
                 <PageEmpty
                   title={
                     normalizedQuery
-                      ? t('adminTopListsViewStates.noMatchingTopListEntries')
-                      : t('adminTopListsViewStates.noListensYet')
+                      ? t(
+                          'admin:adminTopListsViewStates.noMatchingTopListEntries',
+                        )
+                      : t('admin:adminTopListsViewStates.noListensYet')
                   }
                   description={
                     normalizedQuery
-                      ? t('adminTopListsViewStates.tryAnotherSearchPeriodOr')
-                      : t('adminTopListsViewStates.noListensRecordedForThis')
+                      ? t(
+                          'admin:adminTopListsViewStates.tryAnotherSearchPeriodOr',
+                        )
+                      : t(
+                          'admin:adminTopListsViewStates.noListensRecordedForThis',
+                        )
                   }
                   action={
                     normalizedQuery ? (
@@ -163,7 +171,7 @@ export function AdminTopListsView() {
                         variant="secondary"
                         onClick={() => setQuery('')}
                       >
-                        {t('adminTopListsView.clearSearch')}
+                        {t('admin:adminTopListsView.clearSearch')}
                       </Button>
                     ) : undefined
                   }

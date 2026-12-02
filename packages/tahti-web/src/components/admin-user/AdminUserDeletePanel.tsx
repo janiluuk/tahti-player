@@ -20,7 +20,7 @@ export function AdminUserDeletePanel({
   isSelf: boolean;
   onDeleted?: (result: AdminAccountDeletionResult) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState('');
   const [busy, setBusy] = useState(false);
@@ -28,9 +28,9 @@ export function AdminUserDeletePanel({
   const [done, setDone] = useState<AdminAccountDeletionResult | null>(null);
 
   const blocked = isSelf
-    ? t('adminUserDeletePanelBatch34.cannotDeleteSelf')
+    ? t('admin:adminUserDeletePanelBatch34.cannotDeleteSelf')
     : user.isBoard
-      ? t('adminUserDeletePanelBatch34.removeBoardRoleFirst')
+      ? t('admin:adminUserDeletePanelBatch34.removeBoardRoleFirst')
       : null;
 
   const close = () => {
@@ -58,12 +58,12 @@ export function AdminUserDeletePanel({
 
   return (
     <StudioPanel
-      title={t('adminUserDelete.deleteAccount2')}
-      description={t('adminUserDelete.gdprDeletionPersonalDataIs')}
+      title={t('admin:adminUserDelete.deleteAccount2')}
+      description={t('admin:adminUserDelete.gdprDeletionPersonalDataIs')}
     >
       {done ? (
         <p className="text-sm" role="status">
-          {t('adminUserDeletePanelBatch34.accountDeleted', {
+          {t('admin:adminUserDeletePanelBatch34.accountDeleted', {
             subscriptions: done.fanSubscriptionsCanceled,
             signups: done.newsletterSubscribersRemoved,
           })}
@@ -80,23 +80,27 @@ export function AdminUserDeletePanel({
             onClick={() => setOpen(true)}
           >
             <Trash2Icon size={14} aria-hidden className="mr-1.5" />
-            {t('adminUserDelete.deleteAccount')}
+            {t('admin:adminUserDelete.deleteAccount')}
           </Button>
         </>
       )}
 
       <Dialog.Root isOpen={open} onClose={close}>
         <Dialog.Title>
-          {t('adminUserDeletePanelText.title', { name: user.displayName })}
+          {t('admin:adminUserDeletePanelText.title', {
+            name: user.displayName,
+          })}
         </Dialog.Title>
         <Dialog.Description>
-          {t('adminUserDeletePanelText.body', { username: user.username })}
+          {t('admin:adminUserDeletePanelText.body', {
+            username: user.username,
+          })}
         </Dialog.Description>
         <Input
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
-          aria-label={t('adminUserDelete.usernameToConfirm')}
+          aria-label={t('admin:adminUserDelete.usernameToConfirm')}
           value={typed}
           onChange={(event) => setTyped(event.target.value)}
           autoComplete="off"
@@ -104,15 +108,15 @@ export function AdminUserDeletePanel({
         />
         {error ? <InlineError className="mt-2">{error}</InlineError> : null}
         <Dialog.Actions>
-          <Dialog.Close>{t('adminUserDelete.cancel')}</Dialog.Close>
+          <Dialog.Close>{t('admin:adminUserDelete.cancel')}</Dialog.Close>
           <Button
             intent="danger"
             disabled={busy || typed.trim() !== user.username}
             onClick={() => void confirm()}
           >
             {busy
-              ? t('adminUserDeletePanelStates.deleting')
-              : t('adminUserDeletePanelStates.deleteAccount')}
+              ? t('admin:adminUserDeletePanelStates.deleting')
+              : t('admin:adminUserDeletePanelStates.deleteAccount')}
           </Button>
         </Dialog.Actions>
       </Dialog.Root>

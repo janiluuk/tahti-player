@@ -15,7 +15,7 @@ import {
   type AdminAddonScope,
 } from '../../../api/admin';
 import { ImageUploadField } from '../../../components/ImageUploadField';
-import { webT } from '../../../lib/webT';
+import { adminT } from '../../../lib/webT';
 import { addonScopes } from './shared';
 
 /** Registers a new add-on, or with `editing` edits one's metadata (slug and
@@ -39,18 +39,18 @@ export function RegisterDialog({
   onClose: () => void;
   onSave: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   return (
     <Dialog.Root isOpen={isOpen} onClose={onClose} className="max-w-2xl">
       <Dialog.Title>
         {editing
-          ? webT()('a11yNamed.edit', { name: editing })
-          : t('registerDialogBatch33.title')}
+          ? adminT()('admin:a11yNamed.edit', { name: editing })
+          : t('admin:registerDialogBatch33.title')}
       </Dialog.Title>
       <Dialog.Description>
         {editing
-          ? t('registerDialogStates.changesTheNameDescriptionAuthor')
-          : t('registerDialogStates.createsADraftAddOn')}
+          ? t('admin:registerDialogStates.changesTheNameDescriptionAuthor')
+          : t('admin:registerDialogStates.createsADraftAddOn')}
       </Dialog.Description>
       <form
         onSubmit={(event) => {
@@ -64,17 +64,19 @@ export function RegisterDialog({
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
-              label={t('addonRegister.slug')}
+              label={t('admin:addonRegister.slug')}
               value={draft.slug}
               placeholder="live-status"
               disabled={editing !== null}
               onChange={(event) =>
                 onChange({ ...draft, slug: event.target.value })
               }
-              description={t('addonRegister.lowercaseLettersNumbersAndHyphens')}
+              description={t(
+                'admin:addonRegister.lowercaseLettersNumbersAndHyphens',
+              )}
             />
             <Select
-              label={t('addonRegister.addOnType')}
+              label={t('admin:addonRegister.addOnType')}
               value={draft.scope}
               disabled={editing !== null}
               onValueChange={(value) =>
@@ -88,26 +90,26 @@ export function RegisterDialog({
           </div>
           <Input
             autoComplete="off"
-            label={t('addonRegister.name')}
+            label={t('admin:addonRegister.name')}
             value={draft.name}
-            placeholder={t('addonRegister.liveStatus')}
+            placeholder={t('admin:addonRegister.liveStatus')}
             onChange={(event) =>
               onChange({ ...draft, name: event.target.value })
             }
           />
           <Textarea
             submitOnModEnter
-            label={t('addonRegister.description')}
+            label={t('admin:addonRegister.description')}
             value={draft.description}
             rows={3}
-            placeholder={t('addonRegister.whatDoesThisAddOn')}
+            placeholder={t('admin:addonRegister.whatDoesThisAddOn')}
             onChange={(event) =>
               onChange({ ...draft, description: event.target.value })
             }
           />
           <div className="grid gap-4 sm:grid-cols-2">
             <Input
-              label={t('addonRegister.author')}
+              label={t('admin:addonRegister.author')}
               value={draft.authorName}
               placeholder="Tahti"
               onChange={(event) =>
@@ -115,18 +117,20 @@ export function RegisterDialog({
               }
             />
             <ImageUploadField
-              label={t('addonRegister.addOnCover')}
-              description={t('addonRegister.jpegPngWebpOrGif')}
+              label={t('admin:addonRegister.addOnCover')}
+              description={t('admin:addonRegister.jpegPngWebpOrGif')}
               value={draft.iconUrl ?? ''}
               onChange={(iconUrl) => onChange({ ...draft, iconUrl })}
               slot="icon"
             />
           </div>
           <Input
-            label={t('addonRegister.parametersCategories')}
+            label={t('admin:addonRegister.parametersCategories')}
             value={draft.categories.join(', ')}
             placeholder="stats, social, events"
-            description={t('addonRegister.commaSeparatedCategoriesUsedTo')}
+            description={t(
+              'admin:addonRegister.commaSeparatedCategoriesUsedTo',
+            )}
             onChange={(event) =>
               onChange({
                 ...draft,
@@ -140,7 +144,7 @@ export function RegisterDialog({
           {error ? <InlineError>{error}</InlineError> : null}
         </div>
         <Dialog.Actions>
-          <Dialog.Close>{t('addonRegister.cancel')}</Dialog.Close>
+          <Dialog.Close>{t('admin:addonRegister.cancel')}</Dialog.Close>
           <Button
             disabled={
               pending ||
@@ -155,12 +159,12 @@ export function RegisterDialog({
             {editing ? (
               <>
                 <SaveIcon size={15} aria-hidden className="mr-1.5" />
-                {t('addonRegister.saveChanges')}
+                {t('admin:addonRegister.saveChanges')}
               </>
             ) : (
               <>
                 <PlusIcon size={15} aria-hidden className="mr-1.5" />
-                {t('addonRegister.registerAddOn')}
+                {t('admin:addonRegister.registerAddOn')}
               </>
             )}
           </Button>

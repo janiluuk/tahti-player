@@ -24,16 +24,19 @@ import { apiResult, useSnapshotFetch } from '../../../../lib/useSnapshotFetch';
 import { usePlayerStore } from '../../../../stores/playerStore';
 
 function statusBadge(status: AdminRadioSubmissionStatus): {
-  labelKey: ParseKeys<'web'>;
+  labelKey: ParseKeys<['web', 'admin']>;
   color: 'green' | 'red' | 'orange';
 } {
   if (status === 'APPROVED') {
-    return { labelKey: 'uiStringsBatch41.statusApproved', color: 'green' };
+    return {
+      labelKey: 'admin:uiStringsBatch41.statusApproved',
+      color: 'green',
+    };
   }
   if (status === 'REJECTED') {
-    return { labelKey: 'uiStringsBatch41.statusRejected', color: 'red' };
+    return { labelKey: 'admin:uiStringsBatch41.statusRejected', color: 'red' };
   }
-  return { labelKey: 'uiStringsBatch41.statusPending', color: 'orange' };
+  return { labelKey: 'admin:uiStringsBatch41.statusPending', color: 'orange' };
 }
 
 function fmtDuration(sec: number | null): string {
@@ -48,7 +51,7 @@ function fmtDuration(sec: number | null): string {
 /** Radio submissions tab — ported as-is from the standalone admin route
  * (see AdminModerationView). Audits tracks submitted for Tahti Radio. */
 export function RadioSubmissionsTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const play = usePlayerStore((s) => s.play);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, string>>({});
@@ -104,7 +107,7 @@ export function RadioSubmissionsTab() {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-foreground-secondary text-sm">
-        {t('radioSubmissionsTab.auditTracksSubmittedForTahti')}
+        {t('admin:radioSubmissionsTab.auditTracksSubmittedForTahti')}
       </p>
 
       {msg && (
@@ -115,24 +118,24 @@ export function RadioSubmissionsTab() {
 
       {loading ? (
         <StudioPanel>
-          <PageLoading label={t('loading.loadingRadioSubmissions')} />
+          <PageLoading label={t('admin:loading.loadingRadioSubmissions')} />
         </StudioPanel>
       ) : loadError && items.length === 0 ? (
         <StudioPanel>
           <PageError
-            title={t('loadErrors.couldNotLoadRadioSubmissions')}
+            title={t('admin:loadErrors.couldNotLoadRadioSubmissions')}
             description={loadError}
             onRetry={reload}
           />
         </StudioPanel>
       ) : items.length === 0 ? (
         <StudioPanel>
-          <PageEmpty title={t('empties.noUnauditedRadioSubmissions')} />
+          <PageEmpty title={t('admin:empties.noUnauditedRadioSubmissions')} />
         </StudioPanel>
       ) : (
         <>
           {active && (
-            <StudioPanel title={t('radioSubmissionsTab.auditing')}>
+            <StudioPanel title={t('admin:radioSubmissionsTab.auditing')}>
               <div className="flex items-start gap-4">
                 <MediaArtwork
                   size="md"
@@ -146,7 +149,7 @@ export function RadioSubmissionsTab() {
                   <p className="text-foreground-secondary text-sm">
                     {active.sound.artistName ??
                       active.submitter?.displayName ??
-                      t('listenAdminStringsBatch37.unknownArtist')}{' '}
+                      t('admin:listenAdminStringsBatch37.unknownArtist')}{' '}
                     · {fmtDuration(active.sound.durationSec)}
                   </p>
                   <Button
@@ -158,8 +161,8 @@ export function RadioSubmissionsTab() {
                   >
                     <PlayIcon size={16} aria-hidden className="mr-1.5" />
                     {busyId === active.id
-                      ? t('radioSubmissionsTabStates.loading')
-                      : t('radioSubmissionsTabStates.play')}
+                      ? t('admin:radioSubmissionsTabStates.loading')
+                      : t('admin:radioSubmissionsTabStates.play')}
                   </Button>
                 </div>
               </div>
@@ -181,7 +184,7 @@ export function RadioSubmissionsTab() {
                 }}
               >
                 <Textarea
-                  label={t('radioSubmissionsTab.noteToTheArtistOptional')}
+                  label={t('admin:radioSubmissionsTab.noteToTheArtistOptional')}
                   tone="secondary"
                   value={notes[active.id] ?? ''}
                   onChange={(e) =>
@@ -203,7 +206,7 @@ export function RadioSubmissionsTab() {
                     }
                   >
                     <CheckCircle2Icon size={14} aria-hidden />
-                    {t('radioSubmissionsTab.approveToRadio')}
+                    {t('admin:radioSubmissionsTab.approveToRadio')}
                   </Button>
                   <Button
                     type="button"
@@ -229,11 +232,11 @@ export function RadioSubmissionsTab() {
                     }}
                   >
                     <XCircleIcon size={14} aria-hidden />
-                    {t('radioSubmissionsTab.reject')}
+                    {t('admin:radioSubmissionsTab.reject')}
                   </Button>
                 </div>
                 <p className="text-foreground-secondary text-xs">
-                  {t('radioSubmissionsTab.theArtistIsNotifiedWhen')}
+                  {t('admin:radioSubmissionsTab.theArtistIsNotifiedWhen')}
                 </p>
               </form>
             </StudioPanel>

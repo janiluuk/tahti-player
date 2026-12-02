@@ -12,18 +12,18 @@ import {
 
 import { StudioPanel } from '../../../../components/StudioPanel';
 
-export function defaultAgenda(t: TFunction<'web'>): string[] {
+export function defaultAgenda(t: TFunction<['web', 'admin']>): string[] {
   return [
-    t('listenAdminStringsBatch37.agendaCallToOrder'),
-    t('listenAdminStringsBatch37.agendaQuorumCheck'),
-    t('listenAdminStringsBatch37.agendaAdoption'),
-    t('listenAdminStringsBatch37.agendaPreviousMinutes'),
-    t('listenAdminStringsBatch37.agendaBoardReport'),
-    t('listenAdminStringsBatch37.agendaFinancialReport'),
-    t('listenAdminStringsBatch37.agendaMotions'),
-    t('listenAdminStringsBatch37.agendaBoardElection'),
-    t('listenAdminStringsBatch37.agendaOtherBusiness'),
-    t('listenAdminStringsBatch37.agendaClose'),
+    t('admin:listenAdminStringsBatch37.agendaCallToOrder'),
+    t('admin:listenAdminStringsBatch37.agendaQuorumCheck'),
+    t('admin:listenAdminStringsBatch37.agendaAdoption'),
+    t('admin:listenAdminStringsBatch37.agendaPreviousMinutes'),
+    t('admin:listenAdminStringsBatch37.agendaBoardReport'),
+    t('admin:listenAdminStringsBatch37.agendaFinancialReport'),
+    t('admin:listenAdminStringsBatch37.agendaMotions'),
+    t('admin:listenAdminStringsBatch37.agendaBoardElection'),
+    t('admin:listenAdminStringsBatch37.agendaOtherBusiness'),
+    t('admin:listenAdminStringsBatch37.agendaClose'),
   ];
 }
 
@@ -32,7 +32,7 @@ type Item = { id: number; text: string };
 /** A scratch agenda the board copies into the meeting notice. Lines read as
  * text; one line at a time opens for editing. Nothing is saved. */
 export function AgendaBuilder({ initial }: { initial?: string[] }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [items, setItems] = useState<Item[]>(() =>
     (initial ?? defaultAgenda(t)).map((text, id) => ({ id, text })),
   );
@@ -86,13 +86,13 @@ export function AgendaBuilder({ initial }: { initial?: string[] }) {
 
   return (
     <StudioPanel
-      title={t('agmTab.agendaBuilder')}
+      title={t('admin:agmTab.agendaBuilder')}
       action={
         <CopyButton
           text={agendaText}
           size="sm"
           variant="secondary"
-          aria-label={t('agmTab.copyAgenda')}
+          aria-label={t('admin:agmTab.copyAgenda')}
         />
       }
     >
@@ -113,7 +113,9 @@ export function AgendaBuilder({ initial }: { initial?: string[] }) {
                     <Input
                       autoFocus
                       size="sm"
-                      label={t('agmTabLabels.agendaItemField', { position })}
+                      label={t('admin:agmTabLabels.agendaItemField', {
+                        position,
+                      })}
                       value={draft}
                       onChange={(event) => setDraft(event.target.value)}
                       onKeyDown={(event) => {
@@ -151,13 +153,15 @@ export function AgendaBuilder({ initial }: { initial?: string[] }) {
               <span className="min-w-0 flex-1">{item.text}</span>
               <div className="flex shrink-0 gap-0.5">
                 <Tooltip
-                  content={t('agmTabLabels.moveUpItemlabel', { itemLabel })}
+                  content={t('admin:agmTabLabels.moveUpItemlabel', {
+                    itemLabel,
+                  })}
                   side="top"
                 >
                   <Button
                     size="icon-sm"
                     variant="text"
-                    aria-label={t('agmTabLabels.moveUpItemlabel', {
+                    aria-label={t('admin:agmTabLabels.moveUpItemlabel', {
                       itemLabel,
                     })}
                     disabled={i === 0 || editingId !== null}
@@ -167,13 +171,15 @@ export function AgendaBuilder({ initial }: { initial?: string[] }) {
                   </Button>
                 </Tooltip>
                 <Tooltip
-                  content={t('agmTabLabels.moveDownItemlabel', { itemLabel })}
+                  content={t('admin:agmTabLabels.moveDownItemlabel', {
+                    itemLabel,
+                  })}
                   side="top"
                 >
                   <Button
                     size="icon-sm"
                     variant="text"
-                    aria-label={t('agmTabLabels.moveDownItemlabel', {
+                    aria-label={t('admin:agmTabLabels.moveDownItemlabel', {
                       itemLabel,
                     })}
                     disabled={i === items.length - 1 || editingId !== null}
@@ -184,7 +190,7 @@ export function AgendaBuilder({ initial }: { initial?: string[] }) {
                 </Tooltip>
                 <EditIconButton
                   variant="text"
-                  label={t('agmTabLabels.editAgendaItem', {
+                  label={t('admin:agmTabLabels.editAgendaItem', {
                     position,
                     itemLabel,
                   })}
@@ -192,7 +198,7 @@ export function AgendaBuilder({ initial }: { initial?: string[] }) {
                   onClick={() => startEdit(item)}
                 />
                 <Tooltip
-                  content={t('agmTabLabels.removeAgendaItem', {
+                  content={t('admin:agmTabLabels.removeAgendaItem', {
                     position,
                     itemLabel,
                   })}
@@ -201,7 +207,7 @@ export function AgendaBuilder({ initial }: { initial?: string[] }) {
                   <Button
                     size="icon-sm"
                     variant="text"
-                    aria-label={t('agmTabLabels.removeAgendaItem', {
+                    aria-label={t('admin:agmTabLabels.removeAgendaItem', {
                       position,
                       itemLabel,
                     })}
@@ -228,7 +234,7 @@ export function AgendaBuilder({ initial }: { initial?: string[] }) {
         onClick={add}
       >
         <PlusIcon size={16} aria-hidden className="mr-1.5" />
-        {t('agmTab.addAgendaItem')}
+        {t('admin:agmTab.addAgendaItem')}
       </Button>
     </StudioPanel>
   );

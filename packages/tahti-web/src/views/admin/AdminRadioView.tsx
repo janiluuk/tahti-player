@@ -43,7 +43,7 @@ import { InternetRadioPresetsPanel } from './InternetRadioPresetsPanel';
 import { TahtiRadioPlaylistPanel } from './TahtiRadioPlaylistPanel';
 
 export function AdminRadioView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const play = usePlayerStore((state) => state.play);
   const currentId = usePlayerStore((state) => state.currentId);
   const playbackStatus = usePlayerStore((state) => state.status);
@@ -126,7 +126,7 @@ export function AdminRadioView() {
         <AdminPageLayout current="/admin/radio">
           <div className="flex max-w-4xl flex-col gap-6">
             <ViewShell
-              title={t('adminRadioView.radio')}
+              title={t('admin:adminRadioView.radio')}
               subtitle={t('adminPages.radioDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
@@ -138,12 +138,12 @@ export function AdminRadioView() {
 
               {loading ? (
                 <StudioPanel>
-                  <PageLoading label={t('loading.loadingRadio')} />
+                  <PageLoading label={t('admin:loading.loadingRadio')} />
                 </StudioPanel>
               ) : loadError && !data ? (
                 <StudioPanel>
                   <PageError
-                    title={t('loadErrors.couldNotLoadTahtiRadio')}
+                    title={t('admin:loadErrors.couldNotLoadTahtiRadio')}
                     description={loadError}
                     onRetry={() => {
                       retry();
@@ -152,7 +152,7 @@ export function AdminRadioView() {
                 </StudioPanel>
               ) : !data ? (
                 <StudioPanel>
-                  <PageLoading label={t('loading.loadingRadio')} />
+                  <PageLoading label={t('admin:loading.loadingRadio')} />
                 </StudioPanel>
               ) : (
                 <Tabs
@@ -167,23 +167,23 @@ export function AdminRadioView() {
                   items={[
                     {
                       id: 'feature',
-                      label: t('adminRadioViewMore.feature'),
+                      label: t('admin:adminRadioViewMore.feature'),
                       icon: <RadioTowerIcon size={14} aria-hidden />,
                       content: (
                         <div className="flex flex-col gap-6">
                           <StudioPanel
                             title={
                               station?.data.hlsUrl && station.data.nowPlaying
-                                ? t('adminRadioViewStates.streamLive')
-                                : t('adminRadioViewStates.streamOffline')
+                                ? t('admin:adminRadioViewStates.streamLive')
+                                : t('admin:adminRadioViewStates.streamOffline')
                             }
                             description={
                               station?.data.hlsUrl && station.data.nowPlaying
                                 ? t(
-                                    'adminRadioViewStates.tahtiRadioIsBroadcastingThe',
+                                    'admin:adminRadioViewStates.tahtiRadioIsBroadcastingThe',
                                   )
                                 : t(
-                                    'adminRadioViewStates.theTahtiRadioStreamIs',
+                                    'admin:adminRadioViewStates.theTahtiRadioStreamIs',
                                   )
                             }
                             action={
@@ -193,10 +193,10 @@ export function AdminRadioView() {
                                   aria-label={
                                     stationPlaying
                                       ? t(
-                                          'adminRadioViewStates.pauseTahtiRadioStream',
+                                          'admin:adminRadioViewStates.pauseTahtiRadioStream',
                                         )
                                       : t(
-                                          'adminRadioViewStates.playTahtiRadioStream',
+                                          'admin:adminRadioViewStates.playTahtiRadioStream',
                                         )
                                   }
                                   onClick={togglePlayback}
@@ -215,8 +215,8 @@ export function AdminRadioView() {
                                     />
                                   )}
                                   {stationPlaying
-                                    ? t('adminRadio.pause')
-                                    : t('adminRadio.listen')}
+                                    ? t('admin:adminRadio.pause')
+                                    : t('admin:adminRadio.listen')}
                                 </Button>
                               ) : undefined
                             }
@@ -237,13 +237,13 @@ export function AdminRadioView() {
                                   {station?.data.hlsUrl &&
                                   station.data.nowPlaying
                                     ? data.nowPlaying.live
-                                      ? t('adminRadio.liveGuestOnAir')
-                                      : t('adminRadio.rotationOnAir')
-                                    : t('adminRadio.playbackState')}
+                                      ? t('admin:adminRadio.liveGuestOnAir')
+                                      : t('admin:adminRadio.rotationOnAir')
+                                    : t('admin:adminRadio.playbackState')}
                                 </p>
                                 <p className="truncate font-semibold">
                                   {station?.data.nowPlaying?.title ??
-                                    t('adminRadio.noActiveTrack')}
+                                    t('admin:adminRadio.noActiveTrack')}
                                 </p>
                                 {station?.data.nowPlaying ? (
                                   <p className="text-foreground-secondary truncate text-sm">
@@ -253,24 +253,24 @@ export function AdminRadioView() {
                               </div>
                             </div>
                             <p className="text-foreground-secondary mt-3 text-xs">
-                              {t('adminRadio.memberRelay')}{' '}
+                              {t('admin:adminRadio.memberRelay')}{' '}
                               {data.nowPlaying.live &&
                               data.nowPlaying.artistName
-                                ? t('adminRadio.memberRelayLive', {
+                                ? t('admin:adminRadio.memberRelayLive', {
                                     name: data.nowPlaying.artistName,
                                     slug: data.nowPlaying.slug,
                                   })
-                                : t('adminRadio.memberRelayIdle')}
+                                : t('admin:adminRadio.memberRelayIdle')}
                             </p>
                           </StudioPanel>
 
                           <StudioPanel
                             title={t(
-                              'adminRadioViewLabels.currentRotationLength',
+                              'admin:adminRadioViewLabels.currentRotationLength',
                               { length: rotation.length },
                             )}
                             description={t(
-                              'adminRadioView.dragTracksIntoTheExact',
+                              'admin:adminRadioView.dragTracksIntoTheExact',
                             )}
                             action={
                               <Button
@@ -283,15 +283,15 @@ export function AdminRadioView() {
                                   aria-hidden
                                   className="mr-1.5"
                                 />
-                                {t('adminRadioViewMore.openPlaylist')}
+                                {t('admin:adminRadioViewMore.openPlaylist')}
                               </Button>
                             }
                           >
                             <p className="text-foreground-secondary text-sm">
                               {rotation.length === 0
-                                ? t('empties.adminRadioNoRotation')
+                                ? t('admin:empties.adminRadioNoRotation')
                                 : t(
-                                    'adminRadioViewMore.playlistSummaryTracks',
+                                    'admin:adminRadioViewMore.playlistSummaryTracks',
                                     { count: rotation.length },
                                   )}
                             </p>
@@ -299,16 +299,18 @@ export function AdminRadioView() {
 
                           <StudioPanel
                             title={t(
-                              'adminRadioViewLabels.eligibleChannelsLength',
+                              'admin:adminRadioViewLabels.eligibleChannelsLength',
                               { length: data.eligible.length },
                             )}
                             description={t(
-                              'adminRadioView.optingAChannelOutOr',
+                              'admin:adminRadioView.optingAChannelOutOr',
                             )}
                           >
                             {data.eligible.length === 0 ? (
                               <PageEmpty
-                                title={t('empties.adminRadioNoLiveMembers')}
+                                title={t(
+                                  'admin:empties.adminRadioNoLiveMembers',
+                                )}
                               />
                             ) : (
                               <ul className="divide-border divide-y">
@@ -326,7 +328,9 @@ export function AdminRadioView() {
                                         {ch.lastFeaturedAt ? (
                                           <>
                                             <span>
-                                              {t('adminRadioView.lastFeatured')}
+                                              {t(
+                                                'admin:adminRadioView.lastFeatured',
+                                              )}
                                             </span>
                                             <ListingDate
                                               value={ch.lastFeaturedAt}
@@ -334,7 +338,9 @@ export function AdminRadioView() {
                                           </>
                                         ) : (
                                           <span>
-                                            {t('adminRadioView.neverFeatured')}
+                                            {t(
+                                              'admin:adminRadioView.neverFeatured',
+                                            )}
                                           </span>
                                         )}
                                       </div>
@@ -360,7 +366,7 @@ export function AdminRadioView() {
                                           size={14}
                                           aria-hidden
                                         />
-                                        {t('adminRadioView.moveToFront')}
+                                        {t('admin:adminRadioView.moveToFront')}
                                       </Button>
                                       <Button
                                         className="gap-1.5"
@@ -379,7 +385,7 @@ export function AdminRadioView() {
                                         }}
                                       >
                                         <XCircleIcon size={14} aria-hidden />
-                                        {t('adminRadioView.optOut')}
+                                        {t('admin:adminRadioView.optOut')}
                                       </Button>
                                     </div>
                                   </li>
@@ -389,15 +395,15 @@ export function AdminRadioView() {
                           </StudioPanel>
 
                           <StudioPanel
-                            title={t('adminRadioView.multicast')}
+                            title={t('admin:adminRadioView.multicast')}
                             description={t(
-                              'adminRadioView.mirrorTahtiRadioToYoutube',
+                              'admin:adminRadioView.mirrorTahtiRadioToYoutube',
                             )}
                           >
                             <MulticastSection
                               scope="radio"
                               description={t(
-                                'adminRadioView.destinationsThatReceiveTheTahti',
+                                'admin:adminRadioView.destinationsThatReceiveTheTahti',
                               )}
                             />
                           </StudioPanel>
@@ -406,32 +412,37 @@ export function AdminRadioView() {
                     },
                     {
                       id: 'playlist',
-                      label: t('adminRadioViewMore.playlist'),
+                      label: t('admin:adminRadioViewMore.playlist'),
                       icon: <ListMusicIcon size={14} aria-hidden />,
                       content: <TahtiRadioPlaylistPanel />,
                     },
                     {
                       id: 'presets',
-                      label: t('adminRadioViewMore.stations'),
+                      label: t('admin:adminRadioViewMore.stations'),
                       icon: <Settings2Icon size={14} aria-hidden />,
                       content: <InternetRadioPresetsPanel />,
                     },
                     {
                       id: 'opt-outs',
-                      label: t('adminRadioViewMore.optOuts'),
+                      label: t('admin:adminRadioViewMore.optOuts'),
                       icon: <BanIcon size={14} aria-hidden />,
                       content:
                         data.optedOut.length === 0 ? (
-                          <StudioPanel title={t('adminRadioView.optedOut')}>
+                          <StudioPanel
+                            title={t('admin:adminRadioView.optedOut')}
+                          >
                             <PageEmpty
-                              title={t('empties.adminRadioNoOptOuts')}
+                              title={t('admin:empties.adminRadioNoOptOuts')}
                             />
                           </StudioPanel>
                         ) : (
                           <StudioPanel
-                            title={t('adminRadioViewLabels.optedOutLength', {
-                              length: data.optedOut.length,
-                            })}
+                            title={t(
+                              'admin:adminRadioViewLabels.optedOutLength',
+                              {
+                                length: data.optedOut.length,
+                              },
+                            )}
                           >
                             <ul className="divide-border divide-y">
                               {data.optedOut.map((ch) => (
@@ -446,7 +457,7 @@ export function AdminRadioView() {
                                     </span>
                                     {ch.isLive && (
                                       <Badge variant="pill" color="green">
-                                        {t('adminRadioView.live')}
+                                        {t('admin:adminRadioView.live')}
                                       </Badge>
                                     )}
                                   </div>
@@ -467,7 +478,7 @@ export function AdminRadioView() {
                                     }}
                                   >
                                     <CheckCircle2Icon size={14} aria-hidden />
-                                    {t('adminRadioView.reEnable')}
+                                    {t('admin:adminRadioView.reEnable')}
                                   </Button>
                                 </li>
                               ))}
@@ -477,13 +488,15 @@ export function AdminRadioView() {
                     },
                     {
                       id: 'history',
-                      label: t('adminRadioViewMore.history'),
+                      label: t('admin:adminRadioViewMore.history'),
                       icon: <HistoryIcon size={14} aria-hidden />,
                       content: (
-                        <StudioPanel title={t('adminRadioView.featureHistory')}>
+                        <StudioPanel
+                          title={t('admin:adminRadioView.featureHistory')}
+                        >
                           {data.history.length === 0 ? (
                             <PageEmpty
-                              title={t('empties.adminRadioNoHistory')}
+                              title={t('admin:empties.adminRadioNoHistory')}
                             />
                           ) : (
                             <ul className="divide-border divide-y">

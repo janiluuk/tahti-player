@@ -28,7 +28,7 @@ import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
 const ROLES = ['', 'BOARD', 'ARTIST', 'LISTENER'] as const;
 
 export const AdminUsersView = () => {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [query, setQuery] = useState('');
   const [role, setRole] = useState('');
   const [isMember, setIsMember] = useState('');
@@ -71,13 +71,13 @@ export const AdminUsersView = () => {
       <div className="admin-page-layout px-1 py-2">
         <AdminPageLayout current="/admin/users">
           <ViewShell
-            title={t('adminUsersView.users')}
+            title={t('admin:adminUsersView.users')}
             subtitle={t('adminPages.usersDescription')}
             classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-foreground-secondary text-sm">
-                {t('uxFollowupsAdmin.accountCount', { count: total })}
+                {t('admin:uxFollowupsAdmin.accountCount', { count: total })}
               </p>
               <ButtonAnchor
                 href={adminUsersExportCsvUrl({ q: query, role, isMember })}
@@ -87,7 +87,7 @@ export const AdminUsersView = () => {
                 data-testid="admin-users-export"
               >
                 <DownloadIcon size={14} aria-hidden className="mr-1.5" />
-                {t('adminUsersView.exportCsv')}
+                {t('admin:adminUsersView.exportCsv')}
               </ButtonAnchor>
             </div>
 
@@ -96,19 +96,21 @@ export const AdminUsersView = () => {
                 <FilterBar
                   searchValue={query}
                   onSearchChange={setQuery}
-                  searchLabel={t('adminUsersView.searchUsers')}
-                  searchPlaceholder={t('adminUsersView.nameEmailOrUsername')}
+                  searchLabel={t('admin:adminUsersView.searchUsers')}
+                  searchPlaceholder={t(
+                    'admin:adminUsersView.nameEmailOrUsername',
+                  )}
                 />
                 <div className="grid grid-cols-2 gap-2">
                   <Select
-                    label={t('adminUserEdit.role')}
+                    label={t('admin:adminUserEdit.role')}
                     value={role}
                     onValueChange={setRole}
                     options={ROLES.map((value) => ({
                       id: value,
                       label: value
                         ? value.charAt(0) + value.slice(1).toLowerCase()
-                        : t('listenAdminStringsBatch37.allRoles'),
+                        : t('admin:listenAdminStringsBatch37.allRoles'),
                     }))}
                   />
                   <Select
@@ -116,11 +118,17 @@ export const AdminUsersView = () => {
                     value={isMember}
                     onValueChange={setIsMember}
                     options={[
-                      { id: '', label: t('adminUsersViewMore.allAccounts') },
-                      { id: 'true', label: t('adminUsersViewMore.members') },
+                      {
+                        id: '',
+                        label: t('admin:adminUsersViewMore.allAccounts'),
+                      },
+                      {
+                        id: 'true',
+                        label: t('admin:adminUsersViewMore.members'),
+                      },
                       {
                         id: 'false',
-                        label: t('adminUsersViewMore.nonMembers'),
+                        label: t('admin:adminUsersViewMore.nonMembers'),
                       },
                     ]}
                   />
@@ -128,17 +136,17 @@ export const AdminUsersView = () => {
 
                 <div className="min-h-0 flex-1 overflow-y-auto">
                   {loading ? (
-                    <PageLoading label={t('loading.loadingUsers')} />
+                    <PageLoading label={t('admin:loading.loadingUsers')} />
                   ) : loadError && users.length === 0 ? (
                     <PageError
-                      title={t('loadErrors.couldNotLoadUsers')}
+                      title={t('admin:loadErrors.couldNotLoadUsers')}
                       description={loadError}
                       onRetry={retry}
                     />
                   ) : users.length === 0 ? (
                     query.trim() || role || isMember ? (
                       <PageEmpty
-                        title={t('empties.noUsersMatchTheseFilters')}
+                        title={t('admin:empties.noUsersMatchTheseFilters')}
                         action={
                           <Button
                             size="sm"
@@ -149,12 +157,12 @@ export const AdminUsersView = () => {
                               setIsMember('');
                             }}
                           >
-                            {t('adminUsersView.clearFilters')}
+                            {t('admin:adminUsersView.clearFilters')}
                           </Button>
                         }
                       />
                     ) : (
-                      <PageEmpty title={t('empties.noUsers')} />
+                      <PageEmpty title={t('admin:empties.noUsers')} />
                     )
                   ) : (
                     <SelectableList
@@ -162,11 +170,11 @@ export const AdminUsersView = () => {
                         id: user.id,
                         title: user.displayName,
                         subtitle: user.suspendedAt
-                          ? t('adminUsersView.usernameSuspended', {
+                          ? t('admin:adminUsersView.usernameSuspended', {
                               username: user.username,
                             })
                           : `@${user.username}`,
-                        meta: t(`adminUsersView.role${user.role}`),
+                        meta: t(`admin:adminUsersView.role${user.role}`),
                         media: (
                           <MediaArtwork
                             src={user.avatarUrl}
@@ -194,7 +202,7 @@ export const AdminUsersView = () => {
                         className="text-foreground-secondary mx-auto mb-2"
                       />
                       <p className="text-foreground-secondary text-sm">
-                        {t('adminUsersView.selectAUserToView')}
+                        {t('admin:adminUsersView.selectAUserToView')}
                       </p>
                     </div>
                   </StudioPanel>

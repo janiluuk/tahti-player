@@ -44,7 +44,7 @@ const formatEurString = (cents: string) =>
   formatEur(Number.parseInt(cents, 10));
 
 export function AdminGrantCycleView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const { year: rawYear } = useParams({ strict: false }) as { year: string };
   const year = Number.parseInt(rawYear, 10);
   const [running, setRunning] = useState(false);
@@ -96,8 +96,8 @@ export function AdminGrantCycleView() {
         <AdminPageLayout current="/admin/governance" parent="governanceGrants">
           <div className="flex max-w-5xl flex-col gap-6">
             <ViewShell
-              title={t('adminGrantCycleViewBatch33.title', { year })}
-              subtitle={t('adminGrantCycleViewBatch33.subtitle')}
+              title={t('admin:adminGrantCycleViewBatch33.title', { year })}
+              subtitle={t('admin:adminGrantCycleViewBatch33.subtitle')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
               <div className="flex flex-wrap gap-2">
@@ -106,7 +106,7 @@ export function AdminGrantCycleView() {
                   size="sm"
                   variant="secondary"
                 >
-                  {t('grantCycle.boardCsv')}
+                  {t('admin:grantCycle.boardCsv')}
                 </ButtonAnchor>
                 <ButtonLink
                   to="/admin/governance/$tab"
@@ -114,41 +114,46 @@ export function AdminGrantCycleView() {
                   size="sm"
                   variant="secondary"
                 >
-                  {t('grantCycle.allCycles')}
+                  {t('admin:grantCycle.allCycles')}
                 </ButtonLink>
               </div>
 
               {loading ? (
-                <PageLoading label={t('loading.loadingGrantPreview')} />
+                <PageLoading label={t('admin:loading.loadingGrantPreview')} />
               ) : !preview ? (
                 <PageError
-                  title={t('loadErrors.couldNotLoadTheGrantPreview')}
+                  title={t('admin:loadErrors.couldNotLoadTheGrantPreview')}
                   onRetry={load}
                 />
               ) : (
                 <>
                   <div className="@container">
                     <div className="grid grid-cols-1 gap-3 @md:grid-cols-2 @4xl:grid-cols-4">
-                      <StudioPanel title={t('grantCycle.pool')}>
+                      <StudioPanel title={t('admin:grantCycle.pool')}>
                         <div className="text-xl font-bold">
                           {formatEur(preview.poolCents)}
                         </div>
                       </StudioPanel>
-                      <StudioPanel title={t('grantCycle.engagementUnits')}>
+                      <StudioPanel
+                        title={t('admin:grantCycle.engagementUnits')}
+                      >
                         <div className="text-xl font-bold">
                           {preview.totalUnits.toLocaleString(dateLocaleTag())}
                         </div>
                       </StudioPanel>
                       <StudioPanel
-                        title={t('adminGrantCycleViewLabels.eligibleMinUnits', {
-                          MIN_UNITS,
-                        })}
+                        title={t(
+                          'admin:adminGrantCycleViewLabels.eligibleMinUnits',
+                          {
+                            MIN_UNITS,
+                          },
+                        )}
                       >
                         <div className="text-xl font-bold">
                           {eligible.length}
                         </div>
                       </StudioPanel>
-                      <StudioPanel title={t('grantCycle.belowThreshold')}>
+                      <StudioPanel title={t('admin:grantCycle.belowThreshold')}>
                         <div className="text-xl font-bold">
                           {belowThreshold}
                         </div>
@@ -157,42 +162,42 @@ export function AdminGrantCycleView() {
                   </div>
 
                   <SectionShell
-                    title={t('grantCycle.perArtistAllocationPreview')}
+                    title={t('admin:grantCycle.perArtistAllocationPreview')}
                   >
                     {preview.artists.length === 0 ? (
                       <PageEmpty
                         title={t(
-                          'adminGrantCycleViewLabels.noArtistActivityInYear',
+                          'admin:adminGrantCycleViewLabels.noArtistActivityInYear',
                           { year },
                         )}
                         description={t(
-                          'empties.downloadsAndFanSubscriptionsCountToward',
+                          'admin:empties.downloadsAndFanSubscriptionsCountToward',
                         )}
                       />
                     ) : (
                       <HorizontalScroll
-                        label={t('grantCycle.perArtistAllocationPreview')}
+                        label={t('admin:grantCycle.perArtistAllocationPreview')}
                       >
                         <DataTable>
                           <DataTableHead>
                             <DataTableRow>
                               <DataTableHeaderCell>
-                                {t('grantCycle.artist')}
+                                {t('admin:grantCycle.artist')}
                               </DataTableHeaderCell>
                               <DataTableHeaderCell>
-                                {t('grantCycle.downloads')}
+                                {t('admin:grantCycle.downloads')}
                               </DataTableHeaderCell>
                               <DataTableHeaderCell>
-                                {t('grantCycle.fanSubs')}
+                                {t('admin:grantCycle.fanSubs')}
                               </DataTableHeaderCell>
                               <DataTableHeaderCell>
-                                {t('grantCycle.units')}
+                                {t('admin:grantCycle.units')}
                               </DataTableHeaderCell>
                               <DataTableHeaderCell>
-                                {t('grantCycle.flags')}
+                                {t('admin:grantCycle.flags')}
                               </DataTableHeaderCell>
                               <DataTableHeaderCell className="text-right">
-                                {t('grantCycle.grant')}
+                                {t('admin:grantCycle.grant')}
                               </DataTableHeaderCell>
                             </DataTableRow>
                           </DataTableHead>
@@ -266,15 +271,17 @@ export function AdminGrantCycleView() {
                     )}
                     <p className="text-foreground-secondary mt-3 text-xs">
                       {sumCheckOk
-                        ? t('adminCoopText.sumCheckOk')
-                        : t('adminCoopText.sumCheckOff')}
+                        ? t('admin:adminCoopText.sumCheckOk')
+                        : t('admin:adminCoopText.sumCheckOff')}
                     </p>
                   </SectionShell>
 
                   {!alreadyRun && (
-                    <StudioPanel title={t('grantCycle.approveDisbursement')}>
+                    <StudioPanel
+                      title={t('admin:grantCycle.approveDisbursement')}
+                    >
                       <p className="text-foreground-secondary text-sm">
-                        {t('adminGrantCycleViewBatch33.approveNote', {
+                        {t('admin:adminGrantCycleViewBatch33.approveNote', {
                           count: eligible.length,
                         })}
                       </p>
@@ -287,7 +294,7 @@ export function AdminGrantCycleView() {
                         onClick={() => void run()}
                       >
                         {running ? (
-                          t('betaTabStates.approving')
+                          t('admin:betaTabStates.approving')
                         ) : (
                           <>
                             <CheckIcon
@@ -295,7 +302,7 @@ export function AdminGrantCycleView() {
                               aria-hidden
                               className="mr-1.5"
                             />
-                            {t('grantCycle.approveDistribution')}
+                            {t('admin:grantCycle.approveDistribution')}
                           </>
                         )}
                       </Button>
@@ -305,7 +312,7 @@ export function AdminGrantCycleView() {
                   {alreadyRun && history?.grants.length ? (
                     <StudioPanel
                       title={t(
-                        'adminGrantCycleViewLabels.disbursedGrantcountRecipients',
+                        'admin:adminGrantCycleViewLabels.disbursedGrantcountRecipients',
                         { grantCount: history.grantCount },
                       )}
                     >
@@ -317,7 +324,7 @@ export function AdminGrantCycleView() {
                           >
                             <span>
                               {grant.publishedAs ??
-                                i18n.t('web:batch57.anonymous')}
+                                i18n.t('admin:batch57.anonymous')}
                             </span>
                             <span>
                               {formatEurString(grant.amountCents)} ·{' '}

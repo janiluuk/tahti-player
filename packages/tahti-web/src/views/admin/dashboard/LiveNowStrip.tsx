@@ -16,13 +16,13 @@ export function formatLiveDuration(sec: number): string {
 }
 
 export function LiveNowStrip({ streams }: { streams: AdminLiveStream[] }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [showAll, setShowAll] = useState(false);
   if (streams.length === 0) {
     return null;
   }
   const visible = showAll ? streams : streams.slice(0, PREVIEW_COUNT);
-  const title = t('adminDashboardViewLabels.liveNowLength', {
+  const title = t('admin:adminDashboardViewLabels.liveNowLength', {
     length: streams.length,
   });
 
@@ -35,7 +35,7 @@ export function LiveNowStrip({ streams }: { streams: AdminLiveStream[] }) {
       className="scroll-mt-20"
       action={
         <ButtonLink to="/admin/streams" size="sm" variant="text">
-          {t('adminDashboard.manageStreams')}
+          {t('admin:adminDashboard.manageStreams')}
         </ButtonLink>
       }
     >
@@ -70,8 +70,8 @@ export function LiveNowStrip({ streams }: { streams: AdminLiveStream[] }) {
           onClick={() => setShowAll((open) => !open)}
         >
           {showAll
-            ? t('adminDashboard.showFewer')
-            : t('adminDashboard.showAllCount', { count: streams.length })}
+            ? t('admin:adminDashboard.showFewer')
+            : t('admin:adminDashboard.showAllCount', { count: streams.length })}
         </Button>
       ) : null}
     </StudioPanel>

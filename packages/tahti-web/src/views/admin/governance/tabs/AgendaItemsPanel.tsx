@@ -18,7 +18,7 @@ import { CollapsibleRecord } from './MeetingRecordPanels';
 /** A meeting's agenda as numbered items the minutes can record an outcome
  * for (GET /api/admin/governance/meetings/:id/agenda-items). */
 export function AgendaItemsPanel({ meetingId }: { meetingId: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [open, setOpen] = useState(false);
   const titleInputRef = useRef<HTMLInputElement>(null);
   const [items, setItems] = useState<GovernanceAgendaItem[] | null>(null);
@@ -72,10 +72,13 @@ export function AgendaItemsPanel({ meetingId }: { meetingId: string }) {
       onToggle={() => setOpen((value) => !value)}
     >
       {items === null ? (
-        <InlineLoader label={t('agendaItemsPanel.loading')} textSize="xs" />
+        <InlineLoader
+          label={t('admin:agendaItemsPanel.loading')}
+          textSize="xs"
+        />
       ) : loadError && items.length === 0 ? (
         <PageError
-          title={t('loadErrors.couldNotLoadAgendaItems')}
+          title={t('admin:loadErrors.couldNotLoadAgendaItems')}
           description={loadError}
           onRetry={() => {
             setItems(null);
@@ -84,7 +87,7 @@ export function AgendaItemsPanel({ meetingId }: { meetingId: string }) {
         />
       ) : items.length === 0 ? (
         <PageEmpty
-          title={t('empties.noAgendaItemsYet')}
+          title={t('admin:empties.noAgendaItemsYet')}
           action={
             <Button
               size="sm"
@@ -92,7 +95,7 @@ export function AgendaItemsPanel({ meetingId }: { meetingId: string }) {
               onClick={() => titleInputRef.current?.focus()}
             >
               <PlusIcon size={16} aria-hidden />
-              {t('emptyActions.addAgendaItem')}
+              {t('admin:emptyActions.addAgendaItem')}
             </Button>
           }
         />
@@ -133,13 +136,13 @@ export function AgendaItemsPanel({ meetingId }: { meetingId: string }) {
       >
         <Input
           ref={titleInputRef}
-          label={t('agendaItemsPanel.newItem')}
+          label={t('admin:agendaItemsPanel.newItem')}
           value={title}
           maxLength={300}
           onChange={(e) => setTitle(e.target.value)}
         />
         <Input
-          label={t('agendaItemsPanel.descriptionOptional')}
+          label={t('admin:agendaItemsPanel.descriptionOptional')}
           value={description}
           maxLength={5000}
           onChange={(e) => setDescription(e.target.value)}
@@ -147,8 +150,8 @@ export function AgendaItemsPanel({ meetingId }: { meetingId: string }) {
         <div>
           <Button type="submit" size="sm" disabled={saving || !title.trim()}>
             {saving
-              ? t('agendaItemsPanelStates.adding')
-              : t('agendaItemsPanelStates.addToTheAgenda')}
+              ? t('admin:agendaItemsPanelStates.adding')
+              : t('admin:agendaItemsPanelStates.addToTheAgenda')}
           </Button>
         </div>
       </form>

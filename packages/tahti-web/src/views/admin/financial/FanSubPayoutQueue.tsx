@@ -19,11 +19,11 @@ import {
 } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
 
-function payoutFilters(t: TFunction<'web'>) {
+function payoutFilters(t: TFunction<['web', 'admin']>) {
   return [
-    { id: '', label: t('adminCoopText.pendingAndFailed') },
-    { id: 'FAILED', label: t('adminCoopText.failed') },
-    { id: 'PENDING', label: t('adminCoopText.pending') },
+    { id: '', label: t('admin:adminCoopText.pendingAndFailed') },
+    { id: 'FAILED', label: t('admin:adminCoopText.failed') },
+    { id: 'PENDING', label: t('admin:adminCoopText.pending') },
   ];
 }
 
@@ -42,7 +42,7 @@ function PayoutPeriod({ payout }: { payout: AdminFanSubPayout }) {
 }
 
 export function FanSubPayoutQueue({ onChanged }: { onChanged?: () => void }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [state, setState] = useState<'' | AdminFanSubPayoutState>('');
   const [rows, setRows] = useState<AdminFanSubPayout[] | null>(null);
   const [total, setTotal] = useState(0);
@@ -83,11 +83,13 @@ export function FanSubPayoutQueue({ onChanged }: { onChanged?: () => void }) {
 
   return (
     <StudioPanel
-      title={t('fanSubPayoutQueue.payoutQueue')}
-      description={t('fanSubPayoutQueue.fanSubscriptionPayoutsWaitingFor')}
+      title={t('admin:fanSubPayoutQueue.payoutQueue')}
+      description={t(
+        'admin:fanSubPayoutQueue.fanSubscriptionPayoutsWaitingFor',
+      )}
       action={
         <Select
-          label={t('fanSubPayoutQueue.show')}
+          label={t('admin:fanSubPayoutQueue.show')}
           value={state}
           onValueChange={(value) =>
             setState(value as '' | AdminFanSubPayoutState)
@@ -98,14 +100,14 @@ export function FanSubPayoutQueue({ onChanged }: { onChanged?: () => void }) {
     >
       {error ? <InlineError className="mb-3">{error}</InlineError> : null}
       {loading && !rows ? (
-        <PageLoading label={t('loading.loadingPayouts')} />
+        <PageLoading label={t('admin:loading.loadingPayouts')} />
       ) : !rows ? (
         <PageError
-          title={t('loadErrors.couldnTLoadPayouts')}
+          title={t('admin:loadErrors.couldnTLoadPayouts')}
           onRetry={() => void load()}
         />
       ) : rows.length === 0 ? (
-        <PageEmpty title={t('empties.nothingToPayOut')} />
+        <PageEmpty title={t('admin:empties.nothingToPayOut')} />
       ) : (
         <>
           <ul
@@ -131,12 +133,12 @@ export function FanSubPayoutQueue({ onChanged }: { onChanged?: () => void }) {
                       color={payout.state === 'FAILED' ? 'red' : 'orange'}
                     >
                       {payout.state === 'FAILED'
-                        ? t('fanSubPayoutQueueStates.failed')
-                        : t('fanSubPayoutQueueStates.pending')}
+                        ? t('admin:fanSubPayoutQueueStates.failed')
+                        : t('admin:fanSubPayoutQueueStates.pending')}
                     </Badge>
                   </span>
                   <span className="text-foreground-secondary block text-xs">
-                    {t('fanSubPayoutQueueBatch33.from', {
+                    {t('admin:fanSubPayoutQueueBatch33.from', {
                       name: payout.subscriberDisplayName,
                     })}{' '}
                     · <PayoutPeriod payout={payout} />
@@ -152,15 +154,15 @@ export function FanSubPayoutQueue({ onChanged }: { onChanged?: () => void }) {
                       variant="secondary"
                       disabled={retrying !== null}
                       aria-label={t(
-                        'fanSubPayoutQueueLabels.retryPayoutToArtistdisplayname',
+                        'admin:fanSubPayoutQueueLabels.retryPayoutToArtistdisplayname',
                         { artistDisplayName: payout.artistDisplayName },
                       )}
                       onClick={() => void retry(payout)}
                     >
                       <RotateCcwIcon size={14} aria-hidden className="mr-1.5" />
                       {retrying === payout.id
-                        ? t('fanSubPayoutQueueStates.retrying')
-                        : t('fanSubPayoutQueueStates.retry')}
+                        ? t('admin:fanSubPayoutQueueStates.retrying')
+                        : t('admin:fanSubPayoutQueueStates.retry')}
                     </Button>
                   ) : null}
                 </span>
@@ -169,7 +171,7 @@ export function FanSubPayoutQueue({ onChanged }: { onChanged?: () => void }) {
           </ul>
           {total > rows.length ? (
             <p className="text-foreground-secondary mt-2 text-xs">
-              {t('fanSubPayoutQueueBatch33.showingNewest', {
+              {t('admin:fanSubPayoutQueueBatch33.showingNewest', {
                 shown: rows.length,
                 total,
               })}

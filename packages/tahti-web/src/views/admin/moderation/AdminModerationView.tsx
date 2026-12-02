@@ -78,7 +78,7 @@ const MODERATION_TAB_ICONS: Record<AdminModerationTabId, typeof UsersIcon> = {
  * Headless UI's Tabs unmount inactive panels by default, so switching tabs
  * here re-fetches that queue rather than loading all six up front. */
 export function AdminModerationView({ tab }: { tab?: AdminModerationTabId }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const navigate = useNavigate();
   const [pendingCount, setPendingCount] = useState<number>();
   const [queueCounts, setQueueCounts] = useState<
@@ -172,7 +172,7 @@ export function AdminModerationView({ tab }: { tab?: AdminModerationTabId }) {
         >
           <div className="flex max-w-5xl flex-col gap-6">
             <FilterChips
-              aria-label={t('adminModeration.queuesAria')}
+              aria-label={t('admin:adminModeration.queuesAria')}
               selected={inboxChipSelected(active)}
               onChange={(id) => {
                 if (!isAdminModerationTabId(id)) {
@@ -195,7 +195,7 @@ export function AdminModerationView({ tab }: { tab?: AdminModerationTabId }) {
               })}
             />
             <ViewShell
-              title={t('adminModeration.inbox')}
+              title={t('admin:adminModeration.inbox')}
               subtitle={t('adminPages.moderationDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >

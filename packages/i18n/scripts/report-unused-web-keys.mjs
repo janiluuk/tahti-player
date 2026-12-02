@@ -8,16 +8,18 @@ const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../../..');
 const unused = reportUnusedWebKeys(repoRoot);
 
 if (unused.length === 0) {
-  console.log('i18n: every web.* key is referenced in packages/*/src.');
+  console.log(
+    'i18n: every web.* and admin.* key is referenced in packages/*/src.',
+  );
 } else {
   console.log(
-    `i18n: ${unused.length} web.* key(s) have no reference in packages/*/src:`,
+    `i18n: ${unused.length} web.*/admin.* key(s) have no reference in packages/*/src:`,
   );
   for (const key of unused) {
-    console.log(`  web.${key}`);
+    console.log(`  ${key}`);
   }
   console.log(
-    '\nRemove them from en_US.json and fi_FI.json, or add a dynamic prefix to DYNAMIC_KEY_ALLOWLIST in packages/i18n/scripts/unusedWebKeys.mjs.',
+    '\nRemove them from en_US.json and fi_FI.json (admin.*: admin/en_US.json and admin/fi_FI.json), or add a dynamic prefix to DYNAMIC_KEY_ALLOWLIST in packages/i18n/scripts/unusedWebKeys.mjs.',
   );
 }
 

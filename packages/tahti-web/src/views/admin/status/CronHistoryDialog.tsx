@@ -19,7 +19,7 @@ export function CronHistoryDialog({
   jobName: string | null;
   onClose: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [runs, setRuns] = useState<AdminCronRun[] | null>(null);
   const [total, setTotal] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -69,9 +69,9 @@ export function CronHistoryDialog({
       {error ? (
         <InlineError>{error}</InlineError>
       ) : runs === null ? (
-        <PageLoading label={t('loading.loadingRuns')} />
+        <PageLoading label={t('admin:loading.loadingRuns')} />
       ) : runs.length === 0 ? (
-        <PageEmpty title={t('empties.jobNeverRan')} />
+        <PageEmpty title={t('admin:empties.jobNeverRan')} />
       ) : (
         <ul className="divide-border max-h-96 divide-y overflow-y-auto">
           {runs.map((run) => (
@@ -99,7 +99,7 @@ export function CronHistoryDialog({
         </ul>
       )}
       <Dialog.Actions>
-        <Dialog.Close>{t('cronHistoryDialogText.close')}</Dialog.Close>
+        <Dialog.Close>{t('admin:cronHistoryDialogText.close')}</Dialog.Close>
       </Dialog.Actions>
     </Dialog.Root>
   );

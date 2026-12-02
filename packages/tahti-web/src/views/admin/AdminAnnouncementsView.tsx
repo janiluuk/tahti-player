@@ -47,7 +47,7 @@ function fmtDuration(sec: number | null): string {
 }
 
 export function AdminAnnouncementsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
 
   const play = usePlayerStore((s) => s.play);
   const [uploading, setUploading] = useState(false);
@@ -95,7 +95,7 @@ export function AdminAnnouncementsView() {
         <AdminPageLayout current="/admin/announcements">
           <div className="flex flex-col gap-6">
             <ViewShell
-              title={t('adminAnnouncements.announcements')}
+              title={t('admin:adminAnnouncements.announcements')}
               subtitle={t('adminPages.announcementsDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
@@ -106,10 +106,10 @@ export function AdminAnnouncementsView() {
               )}
 
               <StudioPanel
-                title={t('adminAnnouncements.systemAnnouncements')}
+                title={t('admin:adminAnnouncements.systemAnnouncements')}
                 action={
                   <Toggle
-                    label={t('adminAnnouncements.systemAnnouncements')}
+                    label={t('admin:adminAnnouncements.systemAnnouncements')}
                     checked={systemEnabled}
                     onChange={(checked) => {
                       void setAnnouncementsSystemEnabled(checked).then((r) => {
@@ -124,22 +124,28 @@ export function AdminAnnouncementsView() {
                 }
               >
                 <p className="text-foreground-secondary text-sm">
-                  {t('adminAnnouncements.turningThisOffStopsAll')}
+                  {t('admin:adminAnnouncements.turningThisOffStopsAll')}
                 </p>
               </StudioPanel>
 
-              <StudioPanel title={t('adminAnnouncements.clips')}>
+              <StudioPanel title={t('admin:adminAnnouncements.clips')}>
                 <FilePicker
                   accept="audio/*"
                   disabled={uploading}
                   labels={{
                     title: uploading
-                      ? t('adminAnnouncementsViewStates.uploadingAnnouncement')
-                      : t('adminAnnouncementsViewStates.announcementClip'),
-                    description: t('adminAnnouncementsView.chooseAShortMp3Wav'),
+                      ? t(
+                          'admin:adminAnnouncementsViewStates.uploadingAnnouncement',
+                        )
+                      : t(
+                          'admin:adminAnnouncementsViewStates.announcementClip',
+                        ),
+                    description: t(
+                      'admin:adminAnnouncementsView.chooseAShortMp3Wav',
+                    ),
                     browse: uploading
-                      ? t('adminAnnouncementsViewStates.uploading')
-                      : t('adminAnnouncementsViewStates.chooseAudio'),
+                      ? t('admin:adminAnnouncementsViewStates.uploading')
+                      : t('admin:adminAnnouncementsViewStates.chooseAudio'),
                   }}
                   onFiles={(files) => {
                     const file = files[0];
@@ -160,7 +166,7 @@ export function AdminAnnouncementsView() {
                 {loading ? (
                   <PageLoading label={t('loading.loadingAnnouncements')} />
                 ) : clips.length === 0 ? (
-                  <PageEmpty title={t('empties.noAnnouncementClips')} />
+                  <PageEmpty title={t('admin:empties.noAnnouncementClips')} />
                 ) : (
                   <ul className="divide-border divide-y">
                     {clips.map((clip) => (
@@ -171,7 +177,7 @@ export function AdminAnnouncementsView() {
                         <div className="flex items-center gap-3">
                           <Toggle
                             label={t(
-                              'adminAnnouncementsViewLabels.enableTitle',
+                              'admin:adminAnnouncementsViewLabels.enableTitle',
                               { title: clip.title },
                             )}
                             checked={clip.isEnabled}
@@ -187,11 +193,11 @@ export function AdminAnnouncementsView() {
                               <span>{announcementScheduleLabel(clip, t)}</span>
                               {clip.renderStatus === 'PROCESSING' ? (
                                 <Badge variant="pill" color="cyan">
-                                  {t('adminAnnouncements.rendering')}
+                                  {t('admin:adminAnnouncements.rendering')}
                                 </Badge>
                               ) : clip.renderStatus === 'ERROR' ? (
                                 <Badge variant="pill" color="red">
-                                  {t('adminAnnouncements.renderFailed')}
+                                  {t('admin:adminAnnouncements.renderFailed')}
                                 </Badge>
                               ) : null}
                             </div>
@@ -199,16 +205,19 @@ export function AdminAnnouncementsView() {
                         </div>
                         <div className="flex flex-wrap items-center gap-1">
                           <Tooltip
-                            content={t('adminAnnouncements.editScheduleOf', {
-                              title: clip.title,
-                            })}
+                            content={t(
+                              'admin:adminAnnouncements.editScheduleOf',
+                              {
+                                title: clip.title,
+                              },
+                            )}
                             side="top"
                           >
                             <Button
                               size="icon-sm"
                               variant="text"
                               aria-label={t(
-                                'adminAnnouncements.editScheduleOf',
+                                'admin:adminAnnouncements.editScheduleOf',
                                 { title: clip.title },
                               )}
                               onClick={() => setScheduling(clip)}
@@ -219,7 +228,7 @@ export function AdminAnnouncementsView() {
                           {clip.audioUrl && (
                             <Tooltip
                               content={t(
-                                'adminAnnouncementsViewLabels.previewTitle',
+                                'admin:adminAnnouncementsViewLabels.previewTitle',
                                 { title: clip.title },
                               )}
                               side="top"
@@ -228,7 +237,7 @@ export function AdminAnnouncementsView() {
                                 size="icon-sm"
                                 variant="text"
                                 aria-label={t(
-                                  'adminAnnouncementsViewLabels.previewTitle',
+                                  'admin:adminAnnouncementsViewLabels.previewTitle',
                                   { title: clip.title },
                                 )}
                                 onClick={() => {
@@ -237,7 +246,7 @@ export function AdminAnnouncementsView() {
                                     kind: 'sound',
                                     title: clip.title,
                                     artist: t(
-                                      'adminAnnouncementsViewBatch33.systemAnnouncement',
+                                      'admin:adminAnnouncementsViewBatch33.systemAnnouncement',
                                     ),
                                     streamUrl: clip.audioUrl!,
                                     protocol: 'https',
@@ -259,7 +268,7 @@ export function AdminAnnouncementsView() {
                               aria-hidden
                               className="mr-1.5"
                             />
-                            {t('adminAnnouncements.trim')}
+                            {t('admin:adminAnnouncements.trim')}
                           </Button>
                           <Button
                             size="sm"
@@ -271,7 +280,7 @@ export function AdminAnnouncementsView() {
                               aria-hidden
                               className="text-accent-red-strong mr-1.5"
                             />
-                            {t('adminAnnouncements.delete')}
+                            {t('admin:adminAnnouncements.delete')}
                           </Button>
                         </div>
                       </li>
@@ -293,17 +302,19 @@ export function AdminAnnouncementsView() {
               onClose={() => setTrimming(null)}
               onRendered={() => {
                 setTrimming(null);
-                setMsg(t('adminAnnouncementsViewBatch33.renderingTrimmed'));
+                setMsg(
+                  t('admin:adminAnnouncementsViewBatch33.renderingTrimmed'),
+                );
                 reload();
               }}
             />
             <ConfirmDialog
               destructive
               isOpen={pendingDelete !== null}
-              title={t('adminAnnouncements.deleteTitleNamed', {
+              title={t('admin:adminAnnouncements.deleteTitleNamed', {
                 title: pendingDelete?.title ?? '',
               })}
-              description={t('adminAnnouncements.deleteDescription')}
+              description={t('admin:adminAnnouncements.deleteDescription')}
               confirmLabel={t('actions.delete')}
               onCancel={() => setPendingDelete(null)}
               onConfirm={() => {

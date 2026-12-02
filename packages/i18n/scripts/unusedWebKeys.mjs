@@ -46,7 +46,7 @@ export function collectKeys(value, prefix = '') {
 export function findDynamicPrefixes(source) {
   const prefixes = new Set();
   for (const match of source.matchAll(
-    /`(?:web:)?([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]*)+)\$\{/g,
+    /`(?:web:|admin:)?([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]*)+)\$\{/g,
   )) {
     prefixes.add(match[1]);
   }
@@ -59,7 +59,7 @@ function escapeRegExp(text) {
 
 /**
  * @param {{ keys: string[]; source: string; allowlist?: string[] }} input
- * @returns {string[]} `web` keys (without the `web.` prefix) that no source references.
+ * @returns {string[]} keys (without a namespace prefix) that no source references.
  */
 export function findUnusedWebKeys({
   keys,
@@ -69,7 +69,7 @@ export function findUnusedWebKeys({
   const dynamic = [...findDynamicPrefixes(source), ...allowlist];
   const quotedTokens = new Set();
   for (const match of source.matchAll(
-    /['"`](?:web:)?([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)+)['"`]/g,
+    /['"`](?:web:|admin:)?([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)+)['"`]/g,
   )) {
     quotedTokens.add(match[1]);
   }
@@ -107,7 +107,7 @@ export function listSourceFiles(dir) {
 
 /**
  * @param {string} repoRoot
- * @returns {string[]}
+ * @returns {string[]} unused keys qualified by namespace (`web.x`, `admin.y`)
  */
 export function reportUnusedWebKeys(repoRoot) {
   const packagesDir = join(repoRoot, 'packages');
@@ -124,8 +124,14 @@ export function reportUnusedWebKeys(repoRoot) {
     .flatMap(listSourceFiles)
     .map((file) => readFileSync(file, 'utf8'))
     .join('\n');
-  const english = JSON.parse(
-    readFileSync(join(packagesDir, 'i18n/src/locales/en_US.json'), 'utf8'),
+  const locales = join(packagesDir, 'i18n/src/locales');
+  const catalogs = {
+    web: JSON.parse(readFileSync(join(locales, 'en_US.json'), 'utf8')).web,
+    admin: JSON.parse(readFileSync(join(locales, 'admin/en_US.json'), 'utf8')),
+  };
+  return Object.entries(catalogs).flatMap(([namespace, catalog]) =>
+    findUnusedWebKeys({ keys: collectKeys(catalog), source }).map(
+      (key) => `${namespace}.${key}`,
+    ),
   );
-  return findUnusedWebKeys({ keys: collectKeys(english.web), source });
 }

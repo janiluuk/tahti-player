@@ -23,7 +23,7 @@ import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
 import { StudioPanel } from '../../components/StudioPanel';
 import { TahtiRotationPlaylistEditor } from '../../components/TahtiRotationPlaylistEditor';
 import { findOnAirRotationItemId } from '../../lib/radioRotationOnAir';
-import { webT } from '../../lib/webT';
+import { adminT } from '../../lib/webT';
 import { usePlayerStore } from '../../stores/playerStore';
 
 function fmtDuration(sec: number | null): string {
@@ -36,7 +36,7 @@ function fmtDuration(sec: number | null): string {
 }
 
 export function TahtiRadioPlaylistPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const play = usePlayerStore((s) => s.play);
   const [items, setItems] = useState<AdminRadioRotationItem[]>([]);
   const [nowPlaying, setNowPlaying] = useState<{
@@ -171,7 +171,7 @@ export function TahtiRadioPlaylistPanel() {
         const first = failed[0]?.result;
         setSelected(new Map(failed.map(({ item }) => [item.id, item])));
         setMsg(
-          t('tahtiRadioPlaylistPanel.addedSome', {
+          t('admin:tahtiRadioPlaylistPanel.addedSome', {
             added,
             total: outcomes.length,
             error: first && !first.ok ? first.error : '',
@@ -182,7 +182,7 @@ export function TahtiRadioPlaylistPanel() {
       setPickerOpen(false);
       setSelected(new Map());
       setQuery('');
-      setMsg(t('tahtiRadioPlaylistPanel.addedTracks', { count: added }));
+      setMsg(t('admin:tahtiRadioPlaylistPanel.addedTracks', { count: added }));
     });
   };
   const nowPlayingId = findOnAirRotationItemId(items, nowPlaying, latestPlay);
@@ -190,7 +190,7 @@ export function TahtiRadioPlaylistPanel() {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-foreground-secondary text-sm">
-        {t('tahtiRadioPlaylistPanel.curatedRotationDescription')}
+        {t('admin:tahtiRadioPlaylistPanel.curatedRotationDescription')}
       </p>
 
       {msg ? (
@@ -200,15 +200,15 @@ export function TahtiRadioPlaylistPanel() {
       ) : null}
 
       <StudioPanel
-        title={t('tahtiRadioPlaylistPanelLabels.currentRotationLength', {
+        title={t('admin:tahtiRadioPlaylistPanelLabels.currentRotationLength', {
           length: items.length,
         })}
         description={
           nowPlaying
-            ? t('tahtiRadioPlaylistPanel.nowPlayingTrack', {
+            ? t('admin:tahtiRadioPlaylistPanel.nowPlayingTrack', {
                 title: nowPlaying.title,
               })
-            : t('tahtiRadioPlaylistPanel.dragTracksDescription')
+            : t('admin:tahtiRadioPlaylistPanel.dragTracksDescription')
         }
         action={
           <Button
@@ -220,15 +220,15 @@ export function TahtiRadioPlaylistPanel() {
             disabled={busy || adding}
           >
             <PlusIcon size={16} aria-hidden className="mr-1.5" />
-            {t('tahtiRadioPlaylistPanel.addTracks')}
+            {t('admin:tahtiRadioPlaylistPanel.addTracks')}
           </Button>
         }
       >
         {loading ? (
-          <PageLoading label={t('loading.loadingRadioPlaylist')} />
+          <PageLoading label={t('admin:loading.loadingRadioPlaylist')} />
         ) : loadError ? (
           <PageError
-            title={t('loadErrors.couldNotLoadRadioPlaylist')}
+            title={t('admin:loadErrors.couldNotLoadRadioPlaylist')}
             description={loadError}
             onRetry={() => {
               setLoading(true);
@@ -237,7 +237,7 @@ export function TahtiRadioPlaylistPanel() {
           />
         ) : items.length === 0 ? (
           <PageEmpty
-            title={t('empties.adminRadioNoRotation')}
+            title={t('admin:empties.adminRadioNoRotation')}
             action={
               <Button
                 size="sm"
@@ -245,7 +245,7 @@ export function TahtiRadioPlaylistPanel() {
                 onClick={() => setPickerOpen(true)}
               >
                 <PlusIcon size={16} aria-hidden className="mr-1.5" />
-                {t('tahtiRadioPlaylistPanel.addTracks')}
+                {t('admin:tahtiRadioPlaylistPanel.addTracks')}
               </Button>
             }
           />
@@ -291,15 +291,15 @@ export function TahtiRadioPlaylistPanel() {
       <ConfirmDialog
         isOpen={pendingRemove !== null}
         onCancel={() => setPendingRemove(null)}
-        title={t('tahtiRadioPlaylistPanel.removeTrackTitle')}
+        title={t('admin:tahtiRadioPlaylistPanel.removeTrackTitle')}
         description={
           pendingRemove
-            ? t('tahtiRadioPlaylistPanel.removeTrackDescription', {
+            ? t('admin:tahtiRadioPlaylistPanel.removeTrackDescription', {
                 title: pendingRemove.title,
               })
             : ''
         }
-        confirmLabel={t('tahtiRadioPlaylistPanel.removeTrackConfirm')}
+        confirmLabel={t('admin:tahtiRadioPlaylistPanel.removeTrackConfirm')}
         destructive
         onConfirm={() => {
           const item = pendingRemove;
@@ -325,14 +325,14 @@ export function TahtiRadioPlaylistPanel() {
         className="flex max-w-4xl flex-col overflow-hidden p-4 sm:p-6"
       >
         <Dialog.Title>
-          {t('tahtiRadioPlaylistPanel.addTracksTitle')}
+          {t('admin:tahtiRadioPlaylistPanel.addTracksTitle')}
         </Dialog.Title>
         <Dialog.Description>
-          {t('tahtiRadioPlaylistPanel.addTracksDescription')}
+          {t('admin:tahtiRadioPlaylistPanel.addTracksDescription')}
         </Dialog.Description>
         <div className="mt-4 flex min-h-0 flex-1 flex-col gap-4 md:grid md:min-h-96 md:grid-cols-[12rem_minmax(0,1fr)]">
           <nav
-            aria-label={t('tahtiRadioPlaylistPanel.contentTypes')}
+            aria-label={t('admin:tahtiRadioPlaylistPanel.contentTypes')}
             className="border-border hidden md:flex md:flex-col md:border-r md:pr-3"
           >
             <Button
@@ -341,27 +341,27 @@ export function TahtiRadioPlaylistPanel() {
               aria-current="page"
             >
               <RadioTowerIcon size={15} aria-hidden className="mr-2" />
-              {t('tahtiRadioPlaylistPanel.tracks')}
+              {t('admin:tahtiRadioPlaylistPanel.tracks')}
             </Button>
           </nav>
           <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
             <FilterBar
               searchValue={query}
               onSearchChange={setQuery}
-              searchLabel={t('tahtiRadioPlaylistPanel.searchContent')}
+              searchLabel={t('admin:tahtiRadioPlaylistPanel.searchContent')}
               searchPlaceholder={t(
-                'tahtiRadioPlaylistPanel.searchTitleOrArtist',
+                'admin:tahtiRadioPlaylistPanel.searchTitleOrArtist',
               )}
             />
             {selectable.length > 0 ? (
               <div className="flex items-center justify-between gap-3 text-sm">
                 <Checkbox
-                  label={t('tahtiRadioPlaylistPanel.selectAllShown')}
+                  label={t('admin:tahtiRadioPlaylistPanel.selectAllShown')}
                   checked={allShownSelected}
                   onChange={toggleAllShown}
                 />
                 <span className="text-foreground-secondary" role="status">
-                  {t('tahtiRadioPlaylistPanel.selectedCount', {
+                  {t('admin:tahtiRadioPlaylistPanel.selectedCount', {
                     count: selected.size,
                   })}
                 </span>
@@ -370,7 +370,7 @@ export function TahtiRadioPlaylistPanel() {
             <div className="border-border min-h-0 flex-1 overflow-auto rounded-md border">
               {browseError ? (
                 <PageError
-                  title={t('loadErrors.couldnTLoadArchiveTracks')}
+                  title={t('admin:loadErrors.couldnTLoadArchiveTracks')}
                   description={browseError}
                   onRetry={() => setBrowseAttempt((n) => n + 1)}
                 />
@@ -378,15 +378,17 @@ export function TahtiRadioPlaylistPanel() {
                 <PageEmpty
                   title={
                     query.trim()
-                      ? t('tahtiRadioPlaylistPanel.noTracksMatch', {
+                      ? t('admin:tahtiRadioPlaylistPanel.noTracksMatch', {
                           query,
                         })
-                      : t('tahtiRadioPlaylistPanel.noEligibleTracks')
+                      : t('admin:tahtiRadioPlaylistPanel.noEligibleTracks')
                   }
                 />
               ) : (
                 <ul
-                  aria-label={t('tahtiRadioPlaylistPanel.availableTracks')}
+                  aria-label={t(
+                    'admin:tahtiRadioPlaylistPanel.availableTracks',
+                  )}
                   className="divide-border divide-y"
                 >
                   {browse.map((item, index) => {
@@ -401,10 +403,10 @@ export function TahtiRadioPlaylistPanel() {
                           disabled={already}
                           aria-label={
                             selected.has(item.id)
-                              ? t('selectsTabStates.deselectItem', {
+                              ? t('admin:selectsTabStates.deselectItem', {
                                   title: item.title,
                                 })
-                              : t('selectsTabStates.selectItem', {
+                              : t('admin:selectsTabStates.selectItem', {
                                   title: item.title,
                                 })
                           }
@@ -421,7 +423,7 @@ export function TahtiRadioPlaylistPanel() {
                         </div>
                         {item.audioUrl ? (
                           <Tooltip
-                            content={t('selectsTabLabels.previewTitle', {
+                            content={t('admin:selectsTabLabels.previewTitle', {
                               title: item.title,
                             })}
                             side="top"
@@ -429,9 +431,12 @@ export function TahtiRadioPlaylistPanel() {
                             <Button
                               size="icon-sm"
                               variant="text"
-                              aria-label={t('selectsTabLabels.previewTitle', {
-                                title: item.title,
-                              })}
+                              aria-label={t(
+                                'admin:selectsTabLabels.previewTitle',
+                                {
+                                  title: item.title,
+                                },
+                              )}
                               onClick={() =>
                                 play({
                                   id: `sound:${item.id}`,
@@ -450,12 +455,12 @@ export function TahtiRadioPlaylistPanel() {
                         ) : null}
                         {already ? (
                           <span className="text-foreground-secondary shrink-0 text-right text-xs sm:w-20">
-                            {t('selectsTabLeftovers.inRotation')}
+                            {t('admin:selectsTabLeftovers.inRotation')}
                           </span>
                         ) : (
                           <span className="text-foreground-secondary hidden w-20 shrink-0 text-right text-xs sm:inline">
                             {selected.has(item.id)
-                              ? t('selectsTabLeftovers.selected')
+                              ? t('admin:selectsTabLeftovers.selected')
                               : ''}
                           </span>
                         )}
@@ -469,15 +474,15 @@ export function TahtiRadioPlaylistPanel() {
         </div>
         <Dialog.Actions>
           <Button variant="secondary" disabled={adding} onClick={closePicker}>
-            {t('selectsTab.cancel')}
+            {t('admin:selectsTab.cancel')}
           </Button>
           <Button
             disabled={selected.size === 0 || adding}
             onClick={addSelected}
           >
             {adding
-              ? t('tahtiRadioPlaylistPanel.adding')
-              : webT()('a11yNamed.addNToRotation', {
+              ? t('admin:tahtiRadioPlaylistPanel.adding')
+              : adminT()('admin:a11yNamed.addNToRotation', {
                   n: selected.size || '',
                 })}
           </Button>

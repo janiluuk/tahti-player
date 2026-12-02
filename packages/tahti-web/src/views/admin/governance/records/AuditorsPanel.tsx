@@ -23,17 +23,17 @@ import {
 } from '../../../../components/PageStates';
 import { StudioPanel } from '../../../../components/StudioPanel';
 import { numericDay } from '../../../../lib/relativeDate';
-import { webT } from '../../../../lib/webT';
+import { adminT } from '../../../../lib/webT';
 
 function kindOptions(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'admin']>,
 ): Array<{ id: GovernanceAuditor['kind']; label: string }> {
   return [
     {
       id: 'OPERATIONS_INSPECTOR',
-      label: t('auditorsPanelStates.operationsInspector'),
+      label: t('admin:auditorsPanelStates.operationsInspector'),
     },
-    { id: 'AUDITOR', label: t('auditorsPanelStates.auditor') },
+    { id: 'AUDITOR', label: t('admin:auditorsPanelStates.auditor') },
   ];
 }
 
@@ -50,15 +50,15 @@ export function auditorServing(
 function roleLabel(auditor: GovernanceAuditor): string {
   const role =
     auditor.kind === 'AUDITOR'
-      ? webT()('auditorsPanelStates.auditor')
-      : webT()('auditorsPanelStates.operationsInspector');
+      ? adminT()('admin:auditorsPanelStates.auditor')
+      : adminT()('admin:auditorsPanelStates.operationsInspector');
   return auditor.deputy
-    ? webT()('adminCoopText.deputyRole', { role: role.toLowerCase() })
+    ? adminT()('admin:adminCoopText.deputyRole', { role: role.toLowerCase() })
     : role;
 }
 
 function AddAuditorForm({ onAdded }: { onAdded: () => void }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<GovernanceAuditor['kind']>(
     'OPERATIONS_INSPECTOR',
@@ -74,7 +74,7 @@ function AddAuditorForm({ onAdded }: { onAdded: () => void }) {
   if (!open) {
     return (
       <Button size="sm" className="w-fit" onClick={() => setOpen(true)}>
-        {t('auditors.addAnAuditor')}
+        {t('admin:auditors.addAnAuditor')}
       </Button>
     );
   }
@@ -114,13 +114,13 @@ function AddAuditorForm({ onAdded }: { onAdded: () => void }) {
       }}
     >
       <Select
-        label={t('auditors.role')}
+        label={t('admin:auditors.role')}
         value={kind}
         onValueChange={(value) => setKind(value as GovernanceAuditor['kind'])}
         options={kindOptions(t)}
       />
       <Toggle
-        label={t('auditors.deputy')}
+        label={t('admin:auditors.deputy')}
         showLabel
         checked={deputy}
         onChange={setDeputy}
@@ -128,13 +128,13 @@ function AddAuditorForm({ onAdded }: { onAdded: () => void }) {
       <div className="flex flex-wrap gap-2">
         <Input
           autoComplete="off"
-          label={t('auditors.name')}
+          label={t('admin:auditors.name')}
           value={name}
           maxLength={200}
           onChange={(e) => setName(e.target.value)}
         />
         <Input
-          label={t('auditors.firmOptional')}
+          label={t('admin:auditors.firmOptional')}
           value={firm}
           maxLength={200}
           onChange={(e) => setFirm(e.target.value)}
@@ -142,13 +142,13 @@ function AddAuditorForm({ onAdded }: { onAdded: () => void }) {
       </div>
       <div className="flex flex-wrap gap-2">
         <Input
-          label={t('auditors.termStarts')}
+          label={t('admin:auditors.termStarts')}
           type="date"
           value={termStart}
           onChange={(e) => setTermStart(e.target.value)}
         />
         <Input
-          label={t('auditors.termEndsOptional')}
+          label={t('admin:auditors.termEndsOptional')}
           type="date"
           value={termEnd}
           onChange={(e) => setTermEnd(e.target.value)}
@@ -157,7 +157,7 @@ function AddAuditorForm({ onAdded }: { onAdded: () => void }) {
       {error ? <InlineError>{error}</InlineError> : null}
       <div className="flex gap-2">
         <Button type="submit" size="sm" disabled={busy}>
-          {t('auditors.saveAuditor')}
+          {t('admin:auditors.saveAuditor')}
         </Button>
         <Button
           type="button"
@@ -166,7 +166,7 @@ function AddAuditorForm({ onAdded }: { onAdded: () => void }) {
           disabled={busy}
           onClick={() => setOpen(false)}
         >
-          {t('auditors.cancel')}
+          {t('admin:auditors.cancel')}
         </Button>
       </div>
     </form>
@@ -180,7 +180,7 @@ function EndAuditorTerm({
   auditor: GovernanceAuditor;
   onEnded: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [open, setOpen] = useState(false);
   const [termEnd, setTermEnd] = useState(new Date().toISOString().slice(0, 10));
   const [busy, setBusy] = useState(false);
@@ -192,12 +192,12 @@ function EndAuditorTerm({
         size="sm"
         variant="secondary"
         className="w-fit"
-        aria-label={t('auditorsPanelLabels.endTermName', {
+        aria-label={t('admin:auditorsPanelLabels.endTermName', {
           name: auditor.name,
         })}
         onClick={() => setOpen(true)}
       >
-        {t('auditors.endTerm')}
+        {t('admin:auditors.endTerm')}
       </Button>
     );
   }
@@ -221,13 +221,13 @@ function EndAuditorTerm({
       }}
     >
       <Input
-        label={t('auditors.termEndsOn')}
+        label={t('admin:auditors.termEndsOn')}
         type="date"
         value={termEnd}
         onChange={(e) => setTermEnd(e.target.value)}
       />
       <Button type="submit" size="sm" disabled={busy || !termEnd}>
-        {t('auditors.saveEnd')}
+        {t('admin:auditors.saveEnd')}
       </Button>
       <Button
         type="button"
@@ -236,7 +236,7 @@ function EndAuditorTerm({
         disabled={busy}
         onClick={() => setOpen(false)}
       >
-        {t('auditors.cancel')}
+        {t('admin:auditors.cancel')}
       </Button>
       {error ? (
         <InlineError textSize="xs" className="w-full">
@@ -249,7 +249,7 @@ function EndAuditorTerm({
 
 /** Auditors and operations inspectors elected by the general meeting. */
 export function AuditorsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [auditors, setAuditors] = useState<GovernanceAuditor[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -266,13 +266,13 @@ export function AuditorsPanel() {
   }, [load]);
 
   return (
-    <StudioPanel title={t('auditors.auditors')}>
+    <StudioPanel title={t('admin:auditors.auditors')}>
       <AddAuditorForm onAdded={() => void load()} />
       {auditors === null ? (
-        <PageLoading label={t('loading.loadingAuditors')} />
+        <PageLoading label={t('admin:loading.loadingAuditors')} />
       ) : loadError && auditors.length === 0 ? (
         <PageError
-          title={t('loadErrors.couldNotLoadAuditors')}
+          title={t('admin:loadErrors.couldNotLoadAuditors')}
           description={loadError}
           onRetry={() => {
             setAuditors(null);
@@ -280,7 +280,7 @@ export function AuditorsPanel() {
           }}
         />
       ) : auditors.length === 0 ? (
-        <PageEmpty title={t('empties.noAuditorsRecordedYet')} />
+        <PageEmpty title={t('admin:empties.noAuditorsRecordedYet')} />
       ) : (
         <ul className="divide-border divide-y">
           {auditors.map((auditor) => (
@@ -301,8 +301,8 @@ export function AuditorsPanel() {
                   color={auditorServing(auditor) ? 'green' : 'secondary'}
                 >
                   {auditorServing(auditor)
-                    ? t('auditorsPanelStates.serving')
-                    : t('auditorsPanelStates.notServing')}
+                    ? t('admin:auditorsPanelStates.serving')
+                    : t('admin:auditorsPanelStates.notServing')}
                 </Badge>
               </div>
               <p className="text-foreground-secondary text-xs">

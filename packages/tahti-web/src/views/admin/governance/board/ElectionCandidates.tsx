@@ -13,7 +13,7 @@ import { ElectionResultForm } from './ElectionResultForm';
 import { MemberPicker, type PickedMember } from './MemberPicker';
 
 function CandidateLine({ candidate }: { candidate: AdminElectionCandidate }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   return (
     <li className="text-xs">
       <span
@@ -31,7 +31,7 @@ function CandidateLine({ candidate }: { candidate: AdminElectionCandidate }) {
       </span>
       {candidate.elected ? (
         <Badge variant="pill" color="green" className="ml-1.5">
-          {t('electionCandidates.elected')}
+          {t('admin:electionCandidates.elected')}
         </Badge>
       ) : null}
       {candidate.statement ? (
@@ -51,7 +51,7 @@ export function ElectionCandidates({
   onCandidates?: (candidates: AdminElectionCandidate[]) => void;
   onDecided?: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [candidates, setCandidates] = useState<AdminElectionCandidate[] | null>(
     null,
   );
@@ -74,12 +74,12 @@ export function ElectionCandidates({
         size="sm"
         variant="secondary"
         className="w-fit"
-        aria-label={t('electionCandidatesLabels.candidatesTitle', {
+        aria-label={t('admin:electionCandidatesLabels.candidatesTitle', {
           title: election.title,
         })}
         onClick={() => void load()}
       >
-        {t('electionCandidates.candidates')}
+        {t('admin:electionCandidates.candidates')}
       </Button>
     );
   }
@@ -88,11 +88,11 @@ export function ElectionCandidates({
     <div className="flex flex-col gap-2">
       {candidates.length === 0 ? (
         <p className="text-foreground-secondary text-xs">
-          {t('electionCandidates.nobodyIsStandingYet')}
+          {t('admin:electionCandidates.nobodyIsStandingYet')}
         </p>
       ) : (
         <ul
-          aria-label={t('electionCandidatesLabels.candidatesInTitle', {
+          aria-label={t('admin:electionCandidatesLabels.candidatesInTitle', {
             title: election.title,
           })}
           className="flex flex-col gap-1"
@@ -109,7 +109,7 @@ export function ElectionCandidates({
           className="w-fit"
           onClick={() => setNominating(true)}
         >
-          {t('electionCandidates.nominateAMember')}
+          {t('admin:electionCandidates.nominateAMember')}
         </Button>
       ) : null}
       {open && nominating ? (
@@ -141,19 +141,19 @@ export function ElectionCandidates({
           }}
         >
           <MemberPicker
-            label={t('electionCandidates.nominee')}
+            label={t('admin:electionCandidates.nominee')}
             value={member}
             onChange={setMember}
           />
           <Input
-            label={t('electionCandidates.statementOptional')}
+            label={t('admin:electionCandidates.statementOptional')}
             value={statement}
             maxLength={2000}
             onChange={(e) => setStatement(e.target.value)}
           />
           <div className="flex gap-2">
             <Button type="submit" size="sm" disabled={busy}>
-              {t('electionCandidates.nominate')}
+              {t('admin:electionCandidates.nominate')}
             </Button>
             <Button
               type="button"
@@ -162,7 +162,7 @@ export function ElectionCandidates({
               disabled={busy}
               onClick={() => setNominating(false)}
             >
-              {t('electionCandidates.cancel')}
+              {t('admin:electionCandidates.cancel')}
             </Button>
           </div>
         </form>

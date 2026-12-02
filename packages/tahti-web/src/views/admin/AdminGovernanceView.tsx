@@ -57,16 +57,16 @@ const GOVERNANCE_TAB_ICONS: Record<AdminGovernanceTabId, typeof FlagIcon> = {
 };
 
 const GOVERNANCE_DESCRIPTION_KEYS = {
-  overview: 'adminGovernanceHub.overviewDescription',
-  reports: 'adminGovernanceHub.reportsDescription',
-  grants: 'adminGovernanceHub.grantsDescription',
-  agm: 'adminGovernanceHub.agmDescription',
-  board: 'adminGovernanceHub.boardDescription',
-  discussions: 'adminGovernanceHub.discussionsDescription',
-  records: 'adminGovernanceHub.recordsDescription',
+  overview: 'admin:adminGovernanceHub.overviewDescription',
+  reports: 'admin:adminGovernanceHub.reportsDescription',
+  grants: 'admin:adminGovernanceHub.grantsDescription',
+  agm: 'admin:adminGovernanceHub.agmDescription',
+  board: 'admin:adminGovernanceHub.boardDescription',
+  discussions: 'admin:adminGovernanceHub.discussionsDescription',
+  records: 'admin:adminGovernanceHub.recordsDescription',
 } as const;
 
-function governanceHubItems(t: TFunction<'web'>) {
+function governanceHubItems(t: TFunction<['web', 'admin']>) {
   return adminGovernanceTabs(t).map((item) => ({
     id: item.id,
     href: `/admin/governance/${item.id}`,
@@ -79,12 +79,12 @@ function governanceHubItems(t: TFunction<'web'>) {
 /** Co-op → Governance: hub of area cards at `/admin/governance`, focused
  * page with a back link at `/admin/governance/$tab` (no second tab row). */
 export function AdminGovernanceView({ tab }: { tab?: AdminGovernanceTabId }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const active = isAdminGovernanceTabId(tab) ? tab : null;
   const activeLabel = active
     ? (adminGovernanceTabs(t).find((item) => item.id === active)?.label ??
-      t('adminGovernanceView.governance'))
-    : t('adminGovernanceView.governance');
+      t('admin:adminGovernanceView.governance'))
+    : t('admin:adminGovernanceView.governance');
 
   if (!active) {
     return (
@@ -93,12 +93,12 @@ export function AdminGovernanceView({ tab }: { tab?: AdminGovernanceTabId }) {
           <AdminPageLayout current="/admin/governance">
             <div className="flex max-w-5xl flex-col gap-4">
               <ViewShell
-                title={t('adminGovernanceView.governance')}
-                subtitle={t('adminGovernanceHub.subtitle')}
+                title={t('admin:adminGovernanceView.governance')}
+                subtitle={t('admin:adminGovernanceHub.subtitle')}
                 classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
               >
                 <HubCards
-                  aria-label={t('adminGovernanceHub.toolsAria')}
+                  aria-label={t('admin:adminGovernanceHub.toolsAria')}
                   items={governanceHubItems(t)}
                   renderLink={renderHubLink}
                 />

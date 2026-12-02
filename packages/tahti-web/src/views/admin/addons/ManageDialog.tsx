@@ -13,9 +13,9 @@ import { type AdminAddon } from '../../../api/admin';
 import { ConfirmDialog } from '../../../components/ConfirmDialog';
 
 const RENDERS_BY_DEFAULT_KEYS = {
-  LISTENER: 'manageDialogBatch33.rendersByDefaultListener',
-  ARTIST: 'manageDialogBatch33.rendersByDefaultArtist',
-  ADMIN: 'manageDialogBatch33.rendersByDefaultAdmin',
+  LISTENER: 'admin:manageDialogBatch33.rendersByDefaultListener',
+  ARTIST: 'admin:manageDialogBatch33.rendersByDefaultArtist',
+  ADMIN: 'admin:manageDialogBatch33.rendersByDefaultAdmin',
 } as const satisfies Record<AdminAddon['scope'], string>;
 
 export function ManageDialog({
@@ -35,7 +35,7 @@ export function ManageDialog({
   onSetDefaultConfig: (addon: AdminAddon, json: string) => void;
   onDisable: (addon: AdminAddon) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
 
   const [configText, setConfigText] = useState('');
   const [configError, setConfigError] = useState<string | null>(null);
@@ -55,7 +55,7 @@ export function ManageDialog({
   return (
     <Dialog.Root isOpen={addon !== null} onClose={onClose} className="max-w-lg">
       <Dialog.Title>
-        {t('manageDialogBatch33.title', { name: addon?.name ?? '' })}
+        {t('admin:manageDialogBatch33.title', { name: addon?.name ?? '' })}
       </Dialog.Title>
       {addon && (
         <form
@@ -79,7 +79,7 @@ export function ManageDialog({
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="text-sm font-medium">
-                {t('manageDialog.enabledByDefault')}
+                {t('admin:manageDialog.enabledByDefault')}
               </p>
               <p className="text-foreground-secondary text-xs">
                 {t(RENDERS_BY_DEFAULT_KEYS[addon.scope])}
@@ -88,7 +88,7 @@ export function ManageDialog({
             <Toggle
               checked={addon.enabledByDefault}
               disabled={pending}
-              label={t('manageDialog.enabledByDefault')}
+              label={t('admin:manageDialog.enabledByDefault')}
               onChange={(checked) => onSetEnabledByDefault(addon, checked)}
             />
           </div>
@@ -97,8 +97,10 @@ export function ManageDialog({
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
-            label={t('manageDialog.defaultSettingsJson')}
-            description={t('manageDialog.startingSettingsEveryNewInstall')}
+            label={t('admin:manageDialog.defaultSettingsJson')}
+            description={t(
+              'admin:manageDialog.startingSettingsEveryNewInstall',
+            )}
             aria-invalid={configError ? true : undefined}
             value={configText}
             rows={5}
@@ -117,10 +119,10 @@ export function ManageDialog({
               disabled={pending}
               onClick={() => setConfirmDisable(true)}
             >
-              {t('manageDialog.disableAddOn')}
+              {t('admin:manageDialog.disableAddOn')}
             </Button>
             <Button disabled={pending} type="submit">
-              {t('manageDialog.saveSettings')}
+              {t('admin:manageDialog.saveSettings')}
             </Button>
           </div>
         </form>
@@ -130,11 +132,11 @@ export function ManageDialog({
         isOpen={confirmDisable}
         title={
           addon
-            ? t('adminAddons.disableTitleNamed', { name: addon.name })
-            : t('adminAddons.disableTitle')
+            ? t('admin:adminAddons.disableTitleNamed', { name: addon.name })
+            : t('admin:adminAddons.disableTitle')
         }
-        description={t('adminAddons.disableDescription')}
-        confirmLabel={t('adminAddons.disableConfirm')}
+        description={t('admin:adminAddons.disableDescription')}
+        confirmLabel={t('admin:adminAddons.disableConfirm')}
         onCancel={() => setConfirmDisable(false)}
         onConfirm={() => {
           setConfirmDisable(false);

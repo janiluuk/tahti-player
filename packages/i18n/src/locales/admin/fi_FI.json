@@ -1,0 +1,2422 @@
+{
+  "adminStringsBatch40": {
+    "couldNotSaveDocument": "Asiakirjaa ei voitu tallentaa",
+    "couldNotSaveDetails": "Tietoja ei voitu tallentaa"
+  },
+  "listenAdminStringsBatch37": {
+    "unknownSubmitter": "Tuntematon lähettäjä",
+    "unknownArtist": "Tuntematon artisti",
+    "featureRequestStatus": "Ominaisuustoiveen tila",
+    "noMembership": "Ei jäsenyyttä",
+    "reorderFailed": "Järjestyksen muuttaminen epäonnistui",
+    "allRoles": "Kaikki roolit",
+    "listens": "Kuuntelut",
+    "minutesListened": "Kuunnellut minuutit",
+    "signedInListeners": "Kirjautuneet kuuntelijat",
+    "chooseTranslatedCsv": "Valitse CSV, joka on käännetty englanninkielisestä pohjasta.",
+    "agendaCallToOrder": "Kokouksen avaus",
+    "agendaQuorumCheck": "Päätösvaltaisuuden toteaminen",
+    "agendaAdoption": "Esityslistan hyväksyminen",
+    "agendaPreviousMinutes": "Edellisen kokouksen pöytäkirjan tarkastus",
+    "agendaBoardReport": "Hallituksen katsaus",
+    "agendaFinancialReport": "Talouskatsaus",
+    "agendaMotions": "Aloitteet",
+    "agendaBoardElection": "Hallituksen valinta (tarvittaessa)",
+    "agendaOtherBusiness": "Muut asiat",
+    "agendaClose": "Kokouksen päättäminen"
+  },
+  "empties": {
+    "noMessagesStart": "Ei vielä viestejä. Aloita keskustelu alla.",
+    "noAuditEntries": "Ei tuoreita auditointimerkintöjä.",
+    "noRestrictions": "Ei aktiivisia rajoituksia",
+    "noLaunchBlockers": "Ei kirjattuja julkaisun estoja.",
+    "adminRadioNoRotation": "Ei vielä mitään rotaatiossa",
+    "adminRadioNoLiveMembers": "Yhtään jäsenkanavaa ei ole livenä juuri nyt",
+    "adminRadioNoOptOuts": "Yhtään kanavaa ei ole jättäytynyt pois",
+    "adminRadioNoHistory": "Ei vielä historiaa",
+    "noLiveChannels": "Yksikään kanava ei ole juuri nyt livenä.",
+    "nothingNeedsAction": "Mikään ei vaadi toimia juuri nyt.",
+    "noListeningPeriod": "Ei kuuntelua tällä jaksolla.",
+    "noUsers": "Ei vielä käyttäjiä",
+    "noFilesUploaded": "Ei vielä ladattuja tiedostoja",
+    "noUsageRecorded": "Käyttöä ei ole vielä kirjattu",
+    "noFileUsageRecorded": "Tiedostojen käyttöä ei ole vielä kirjattu",
+    "noContentAdded": "Sisältöä ei ole vielä lisätty.",
+    "noRecordedBroadcasts": "Ei vielä tallennettuja lähetyksiä.",
+    "noAnnouncementClips": "Ei vielä järjestelmän kuulutusklippejä.",
+    "noActiveFanSubscriptions": "Ei aktiivisia fanitilauksia",
+    "nothingToPayOut": "Mikään ei odota maksua",
+    "noLegacyMembers": "Jokaisella jäsenellä on Stripe-tilaus (tai Stripe ei ole käytössä)",
+    "channelNoTracks": "Tällä kanavalla ei ole kappaleita",
+    "channelNoReadyTracks": "Tällä kanavalla ei ole valmiita kappaleita",
+    "noJobsRecorded": "Töitä ei ole vielä kirjattu",
+    "noWorkersReported": "Yksikään työprosessi ei ole vielä raportoinut",
+    "jobNeverRan": "Tätä työtä ei ole vielä ajettu",
+    "noStationSuggestions": "Ei odottavia asemaehdotuksia",
+    "noAttendanceRecordedYet": "Läsnäoloa ei ole vielä kirjattu.",
+    "noPersistedMeetingRecordsYetCreate": "Kokoustietoja ei ole vielä tallennettu. Luo kokoustieto ennen kokouskutsun tai pöytäkirjan julkaisemista.",
+    "noOpenOrDraftMotions": "Ei avoimia tai luonnosvaiheen esityksiä.",
+    "noGovernanceDocumentsYet": "Ei vielä hallintoasiakirjoja.",
+    "noArtworkPresetsYet": "Ei vielä kansikuvapohjia",
+    "addArtworkToUseItAs": "Lisää kuva käyttääksesi sitä oletuskantena.",
+    "noGrantCyclesHaveBeenRun": "Apurahakierroksia ei ole vielä järjestetty.",
+    "downloadsAndFanSubscriptionsCountToward": "Lataukset ja fanitilaukset kerryttävät apurahaa; tänä vuonna niitä ei kirjattu.",
+    "noNewsPostsYet": "Ei vielä uutisia",
+    "noUsersMatchTheseFilters": "Mikään käyttäjä ei vastaa näitä suodattimia",
+    "noVenuesFound": "Tapahtumapaikkoja ei löytynyt",
+    "noInternetRadioStationsYet": "Ei vielä nettiradioasemia",
+    "addOneToOfferItAs": "Lisää asema tarjotaksesi sitä oletuksena.",
+    "noBoardTermsRecordedYet": "Hallituskausia ei ole vielä kirjattu",
+    "noElectionsCalledYet": "Vaaleja ei ole vielä julistettu",
+    "noTopicsYet": "Ei vielä aiheita",
+    "noAuditorsRecordedYet": "Tilintarkastajia ei ole vielä kirjattu",
+    "nothingIsOnLegalHold": "Mitään ei ole oikeudellisessa säilytyksessä",
+    "noMemberMatches": "Yksikään jäsen ei vastaa hakua.",
+    "noAgendaItemsYet": "Ei vielä esityslistan kohtia.",
+    "noConflictsDeclaredForThisMeeting": "Tähän kokoukseen ei ole ilmoitettu esteellisyyksiä.",
+    "noMeetingNoticeHasBeenSent": "Kokouskutsua ei ole vielä lähetetty.",
+    "noApplicationsInThisView": "Tässä näkymässä ei ole hakemuksia",
+    "noQuarterlyReportsGeneratedYet": "Neljännesvuosiraportteja ei ole vielä luotu.",
+    "noFeatureRequestsInThisView": "Tässä näkymässä ei ole ominaisuustoiveita",
+    "noUnauditedRadioSubmissions": "Ei tarkastamattomia radioehdotuksia",
+    "nothingInRotationYetUseThe": "Rotaatiossa ei ole vielä mitään - lisää kappaleita plus-painikkeella.",
+    "noTicketsInThisView": "Tässä näkymässä ei ole tukipyyntöjä",
+    "noEarlierVersionsAreKept": "Aiempia versioita ei säilytetä.",
+    "noVotingActivityRecorded": "Äänestystoimintaa ei ole kirjattu.",
+    "noAnnualReportsGeneratedYet": "Vuosikertomuksia ei ole vielä luotu",
+    "noLogLinesInTheLast": "Ei lokirivejä viimeisen tunnin ajalta."
+  },
+  "adminNav": {
+    "title": "Hallinta",
+    "sections": "Hallinnan osiot",
+    "sectionPages": "Hallinta: {{section}}",
+    "backTo": "Takaisin: {{section}}",
+    "hubTools": "{{section}}: työkalut",
+    "hubEmpty": "Täällä ei ole vielä mitään",
+    "sectionOverview": "Yleiskatsaus",
+    "sectionInbox": "Saapuneet",
+    "sectionPeople": "Ihmiset",
+    "sectionContent": "Sisältö",
+    "sectionCoop": "Osuuskunta",
+    "sectionPlatform": "Alusta",
+    "hubContentDescription": "Uutiset, tiedotteet, Selects, huippulistat, radio, tapahtumapaikat, kansikuvien esiasetukset ja katalogi.",
+    "hubCoopDescription": "Hallitus, yhtiökokous, apurahat, vuosikertomukset, asiakirjat ja talous.",
+    "hubPlatformDescription": "Lisäosat, kielet, toimittajat, tallennustila, streamit, koodausjono ja diagnostiikka."
+  },
+  "adminDiagnosticsView": {
+    "toolsAria": "Diagnostiikan työkalut"
+  },
+  "toasts": {
+    "topicOpened": "Aihe avattu. Kaikille jäsenille ilmoitetaan.",
+    "topicUpdated": "Aihe päivitetty.",
+    "testNotificationSent": "Testi-ilmoitus lähetetty käyttäjälle @{{username}}."
+  },
+  "settingsLogs": {
+    "noLogs": "Ei lokimerkintöjä vielä. Tämän välilehden varoitukset, virheet ja soittimen tapahtumat näkyvät täällä.",
+    "alert": "Nämä ovat vain tämän selainvälilehden asiakaslokit. Tuotannon konttilokit ja Grafana-mittarit löytyvät Administa.",
+    "clear": "Tyhjennä",
+    "export": "Vie"
+  },
+  "adminModeration": {
+    "inbox": "Postilaatikko",
+    "queuesAria": "Postilaatikon jonot"
+  },
+  "adminMissedShows": {
+    "filterAll": "Kaikki",
+    "filterOpen": "Avoin",
+    "filterReviewing": "Tarkastelussa",
+    "filterActioned": "Käsitelty",
+    "filterDismissed": "Hylätty",
+    "statusAria": "Ohitettujen esitysten tila",
+    "queueTitle": "Jono · {{count}}",
+    "loading": "Ladataan ohitettuja esityksiä…",
+    "markReviewing": "Merkitse tarkasteluun",
+    "markActioned": "Merkitse käsitellyksi",
+    "dismiss": "Hylkää ohitettu esitys"
+  },
+  "adminContentReports": {
+    "filterAll": "Kaikki",
+    "filterOpen": "Avoin",
+    "filterReviewing": "Käsitellään",
+    "filterActioned": "Toimenpiteet tehty",
+    "filterDismissed": "Hylätty",
+    "statusActioned": "Toimenpiteet tehty",
+    "statusDismissed": "Hylätty",
+    "resolvedBy": "{{name}}",
+    "itemRemoved": "Ilmoitettu kohde on poistettu.",
+    "defaultNote": "Kommentti poistettu",
+    "resolutionNoteAria": "Ratkaisumuistiinpano",
+    "resolutionNotePlaceholder": "Ratkaisumuistiinpano (valinnainen)",
+    "confirmDelete": "Vahvista poisto",
+    "deleteComment": "Poista kommentti",
+    "typeEverything": "Kaikki",
+    "typeTracks": "Kappaleet",
+    "typeReleases": "Julkaisut",
+    "typeChannels": "Kanavat",
+    "typeCollections": "Kokoelmat",
+    "typeComments": "Kommentit",
+    "typeMotionComments": "Esitysten kommentit",
+    "typeDiscussionReplies": "Keskusteluvastaukset",
+    "statusAria": "Sisältöilmoituksen tila",
+    "reported": "Ilmoitettu",
+    "loading": "Ladataan sisältöilmoituksia…",
+    "empty": "Ei ilmoituksia tässä näkymässä.",
+    "noDetails": "Ei lisätietoja",
+    "commentDeletedStillOpen": "Kommentti on poistettu, mutta raportti on yhä auki: {{error}}"
+  },
+  "adminThemes": {
+    "title": "Yhteisöteemat",
+    "description": "Hyväksyntä avaa pull requestin, joka lisää teeman tahti-registryyn; se menee liveen kun PR yhdistetään.",
+    "show": "Näytä",
+    "filterPending": "Odottaa tarkistusta",
+    "filterRejected": "Hylätty",
+    "filterAll": "Kaikki teemat",
+    "badgePending": "Odottaa tarkistusta",
+    "badgeRejected": "Hylätty",
+    "badgePrivate": "Yksityinen",
+    "prPending": "Avataan registry-PR…",
+    "prOpened": "Registry-PR auki",
+    "prError": "Registry-PR epäonnistui",
+    "loadError": "Teemoja ei voitu ladata",
+    "loading": "Ladataan teemoja…",
+    "emptyPending": "Ei teemoja odottamassa tarkistusta",
+    "empty": "Ei teemoja täällä",
+    "note": "Huomautus: {{note}}",
+    "pullRequest": "Pull request",
+    "approve": "Hyväksy",
+    "retryApproval": "Yritä hyväksyntää uudelleen",
+    "reject": "Hylkää",
+    "rejectTitle": "Hylkää {{name}}",
+    "rejectDescription": "Tekijä saa tämän huomautuksen hylkäyksen yhteydessä.",
+    "rejectNote": "Huomautus tekijälle",
+    "rejecting": "Hylätään…",
+    "rejectConfirm": "Hylkää teema"
+  },
+  "adminRadio": {
+    "memberRelay": "Jäsenvälitys:",
+    "memberRelayLive": "{{name}} · /c/{{slug}}",
+    "memberRelayIdle": "ei live-jäsenkanavaa · rotaation pitäisi jatkua",
+    "liveGuestOnAir": "Livevieras lähetyksessä",
+    "rotationOnAir": "Rotaatio soi",
+    "playbackState": "Toiston tila",
+    "noActiveTrack": "Ei soivaa kappaletta",
+    "pause": "Tauko",
+    "listen": "Kuuntele"
+  },
+  "adminNews": {
+    "deleteTitleNamed": "Poistetaanko \"{{headline}}\"?",
+    "deleteTitle": "Poistetaanko uutinen?",
+    "deleteDescription": "Tätä ei voi perua.",
+    "news": "Uutiset",
+    "cancel": "Peruuta",
+    "includesImage": "Sisältää kuvan",
+    "includesLink": "Sisältää linkin",
+    "delete": "Poista",
+    "writeANewsPost": "Kirjoita uutinen",
+    "saveAsDraft": "Tallenna luonnoksena",
+    "writePost": "Kirjoita julkaisu",
+    "headline": "Otsikko",
+    "summary": "Tiivistelmä",
+    "newsImage": "Uutiskuva",
+    "jpegPngWebpOrGif": "JPEG, PNG, WebP tai GIF",
+    "linkUrl": "Linkin osoite",
+    "linkLabel": "Linkin teksti",
+    "readMore": "Lue lisää",
+    "shortSummary": "Lyhyt tiivistelmä"
+  },
+  "adminAnnouncements": {
+    "deleteTitleNamed": "Poistetaanko \"{{title}}\"?",
+    "deleteDescription": "Tämä ilmoitusclippi poistetaan aikataulusta kaikilta.",
+    "announcements": "Kuulutukset",
+    "turningThisOffStopsAll": "Tämän poistaminen käytöstä pysäyttää kaikki järjestelmäkuulutukset kaikkialla heti — jokainen alla oleva klippi säilyttää silti oman päälle/pois-tilansa ja aikataulunsa.",
+    "rendering": "Renderöidään",
+    "renderFailed": "Renderöinti epäonnistui",
+    "trim": "Rajaa",
+    "delete": "Poista",
+    "systemAnnouncements": "Järjestelmäkuulutukset",
+    "clips": "Klipit",
+    "schedule": "Aikataulu",
+    "editScheduleOf": "Muokkaa klipin {{title}} aikataulua",
+    "scheduleTitle": "Klipin {{title}} aikataulu",
+    "everyNthSummary": "Kerran {{count}} klipin välein",
+    "everyNthRange": "Anna kokonaisluku väliltä {{min}}-{{max}}."
+  },
+  "adminRadioPresets": {
+    "removeTitleNamed": "Poistetaanko {{name}}?",
+    "removeTitle": "Poistetaanko asema?",
+    "removeDescription": "Kuuntelijat menettävät tämän aseman radiohakemistosta."
+  },
+  "adminStorage": {
+    "deleteFileTitleNamed": "Poistetaanko \"{{title}}\" pysyvästi?",
+    "deleteFileTitle": "Poistetaanko tiedosto?",
+    "deleteFileDescription": "Tämä poistaa tiedoston alustan tallennustilasta. Artistille ilmoitetaan, että hallitus poisti sen.",
+    "deleteBulkTitle_one": "Poistetaanko {{count}} tiedosto pysyvästi?",
+    "deleteBulkTitle_other": "Poistetaanko {{count}} tiedostoa pysyvästi?",
+    "deleteBulkDescription": "Tämä poistaa valitut tiedostot alustan tallennustilasta. Sitä ei voi perua. Jokaiselle artistille ilmoitetaan, että hallitus poisti heidän kappaleensa."
+  },
+  "adminAddons": {
+    "deleteTitleNamed": "Poistetaanko \"{{name}}\" pysyvästi?",
+    "deleteTitle": "Poistetaanko lisäosa?",
+    "deleteDescription": "Poistaa lisäosan, kaikki julkaistut versiot ja kaikki asennukset kaikkialta. Tätä ei voi perua; Poista käytöstä on peruutettava vaihtoehto.",
+    "removeInstallTitleNamed": "Poistetaanko \"{{name}}\" pinnalta {{surface}}?",
+    "removeInstallTitle": "Poistetaanko asennus?",
+    "removeInstallDescription": "Lopettaa sen renderöinnin tällä pinnalla heti. Se jää uudelleen asennettavaksi.",
+    "disableTitleNamed": "Poistetaanko \"{{name}}\" käytöstä?",
+    "disableTitle": "Poistetaanko lisäosa käytöstä?",
+    "disableDescription": "Lopettaa sen renderöinnin kaikkialla missä se on asennettu heti, ja ilmoittaa tekijälle. Vain uusi bundle-julkaisu tuo sen takaisin.",
+    "disableConfirm": "Poista käytöstä"
+  },
+  "adminArtworkPresets": {
+    "removeTitle": "Poistetaanko tämä kansikuva?",
+    "removeDescription": "Siitä jo tallennetut kannet säilyvät ennallaan."
+  },
+  "governanceConfirm": {
+    "removeDeclarationTitleNamed": "Poistetaanko ilmoitus henkilölle {{name}}?",
+    "removeDeclarationTitle": "Poistetaanko ilmoitus?",
+    "removeDeclarationDescription": "Eturistiriitahuomautus poistuu tämän kokouksen kirjauksesta.",
+    "removeAgendaTitleNamed": "Poistetaanko \"{{title}}\" esityslistalta?",
+    "removeAgendaDescription": "Sen jälkeiset kohdat siirtyvät ylöspäin.",
+    "publishReportTitle": "Julkaistaanko vuosikertomus {{year}}?",
+    "publishReportDescription": "Jäsenet voivat lukea ja ladata sen Governance-osiosta.",
+    "publishConfirm": "Julkaise"
+  },
+  "loadErrors": {
+    "couldNotLoadThisAccount": "Tiliä ei voitu ladata",
+    "couldnTLoadActivity": "Toimintaa ei voitu ladata",
+    "couldnTRefreshActivity": "Toimintaa ei voitu päivittää",
+    "showingTheLastLoadedEntries": "Näytetään viimeksi ladatut merkinnät.",
+    "couldNotLoadArtworkPresets": "Kansikuvapohjia ei voitu ladata",
+    "couldNotLoadGrantCycles": "Apurahakierroksia ei voitu ladata",
+    "someYearsCouldNotBeLoaded": "Joidenkin vuosien tietoja ei voitu ladata",
+    "couldNotLoadTheGrantPreview": "Apurahojen esikatselua ei voitu ladata",
+    "couldNotLoadNewsPosts": "Uutisia ei voitu ladata",
+    "couldNotLoadUsers": "Käyttäjiä ei voitu ladata",
+    "couldNotLoadBoardTerms": "Hallituskausia ei voitu ladata",
+    "couldNotLoadElections": "Vaaleja ei voitu ladata",
+    "couldNotLoadTheTopics": "Aiheita ei voitu ladata",
+    "couldNotLoadAuditors": "Tilintarkastajia ei voitu ladata",
+    "couldNotLoadLegalHolds": "Oikeudellisia säilytyksiä ei voitu ladata",
+    "couldNotLoadTheMemberRegister": "Jäsenrekisteriä ei voitu ladata",
+    "couldNotLoadAgendaItems": "Esityslistan kohtia ei voitu ladata",
+    "couldNotLoadBetaApplications": "Beta-hakemuksia ei voitu ladata",
+    "couldNotLoadRadioSubmissions": "Radioehdotuksia ei voitu ladata",
+    "couldnTLoadArchiveTracks": "Arkistokappaleita ei voitu ladata",
+    "couldNotLoadSupportTickets": "Tukipyyntöjä ei voitu ladata",
+    "couldnTLoadEngagement": "Aktiivisuutta ei voitu ladata",
+    "couldnTLoadRestrictions": "Rajoituksia ei voitu ladata",
+    "couldNotLoadTheContentOverview": "Sisällön yleiskatsausta ei voitu ladata",
+    "couldnTLoadTheDashboard": "Hallintapaneelia ei voitu ladata",
+    "couldNotLoadFinancialData": "Taloustietoja ei voitu ladata",
+    "couldNotLoadLanguages": "Kieliä ei voitu ladata",
+    "couldNotLoadListening": "Kuuntelutietoja ei voitu ladata",
+    "couldNotLoadRecentAuditEntries": "Viimeisimpiä lokimerkintöjä ei voitu ladata",
+    "couldNotLoadTahtiRadio": "Tahti Radiota ei voitu ladata",
+    "couldNotLoadRadioPlaylist": "Radion soittolistaa ei voitu ladata",
+    "couldNotLoadStatus": "Tilaa ei voitu ladata.",
+    "couldNotLoadThisUserS": "Käyttäjän tallennustilaa ei voitu ladata.",
+    "couldNotLoadTopLists": "Top-listoja ei voitu ladata",
+    "couldNotCheckLiveIntegrationStatus": "Integraatioiden tilaa ei voitu tarkistaa",
+    "couldnTLoadArtists": "Artisteja ei voitu ladata",
+    "couldnTLoadPayouts": "Maksuja ei voitu ladata",
+    "couldnTLoadTheMigrationQueue": "Siirtojonoa ei voitu ladata",
+    "couldNotLoadCorrectionRequests": "Korjauspyyntöjä ei voitu ladata",
+    "couldnTLoadWorkers": "Työprosesseja ei voitu ladata",
+    "couldNotLoadStorageUsage": "Tallennustilan käyttöä ei voitu ladata."
+  },
+  "loading": {
+    "loadingReports": "Ladataan raportteja…",
+    "loadingFeatureRequests": "Ladataan ominaisuustoiveita…",
+    "loadingSupportTickets": "Ladataan tukipyyntöjä…",
+    "loadingTicket": "Ladataan tukipyyntöä…",
+    "loadingHistory": "Ladataan historiaa…",
+    "loadingWorkers": "Ladataan työprosesseja…",
+    "loadingStorageUsers": "Ladataan tallennustilan käyttäjiä…",
+    "loadingFiles": "Ladataan tiedostoja…",
+    "loadingStreams": "Ladataan lähetyksiä…",
+    "loadingUserDetails": "Ladataan käyttäjän tietoja…",
+    "loadingEngagement": "Ladataan aktiivisuutta…",
+    "loadingRestrictions": "Ladataan rajoituksia…",
+    "loadingActivity": "Ladataan toimintaa…",
+    "loadingAddOnCatalog": "Ladataan lisäosaluetteloa…",
+    "loadingArtwork": "Ladataan kansikuvia…",
+    "loadingContentOverview": "Ladataan sisällön yleiskatsausta…",
+    "loadingDashboard": "Ladataan hallintapaneelia…",
+    "loadingFinancialData": "Ladataan taloustietoja…",
+    "loadingGrantPreview": "Ladataan apurahojen esikatselua…",
+    "loadingLanguages": "Ladataan kieliä…",
+    "loadingListening": "Ladataan kuuntelutietoja…",
+    "loadingRecentAuditEntries": "Ladataan viimeisimpiä lokimerkintöjä…",
+    "loadingNews": "Ladataan uutisia…",
+    "loadingRadio": "Ladataan radiota…",
+    "loadingRadioPlaylist": "Ladataan radion soittolistaa…",
+    "loadingServiceStatus": "Ladataan palvelujen tilaa…",
+    "loadingStorageDetails": "Ladataan tallennustilan tietoja…",
+    "loadingTopLists": "Ladataan top-listoja…",
+    "loadingUsers": "Ladataan käyttäjiä…",
+    "loadingStations": "Ladataan asemia…",
+    "loadingInstalls": "Ladataan asennuksia…",
+    "loadingChatAndMailStats": "Ladataan chat- ja sähköpostitilastoja…",
+    "loadingPayouts": "Ladataan maksuja…",
+    "loadingBoardTerms": "Ladataan hallituskausia…",
+    "loadingElections": "Ladataan vaaleja…",
+    "loadingTopics": "Ladataan aiheita…",
+    "loadingTheAssociationSDetails": "Ladataan yhdistyksen tietoja…",
+    "loadingAuditors": "Ladataan tilintarkastajia…",
+    "loadingLegalHolds": "Ladataan oikeudellisia säilytyksiä…",
+    "loadingGrantCycles": "Ladataan apurahakierroksia…",
+    "loadingApplications": "Ladataan hakemuksia…",
+    "loadingRadioSubmissions": "Ladataan radioehdotuksia…",
+    "loadingSelectsRotation": "Ladataan Selects-rotaatiota…",
+    "loadingLogs": "Ladataan lokeja…",
+    "loadingStationSuggestions": "Ladataan asemaehdotuksia…",
+    "loadingRuns": "Ladataan ajoja…",
+    "loadingStorage": "Ladataan tallennustilaa…"
+  },
+  "tooltips": {
+    "listen": "Kuuntele",
+    "details": "Tiedot",
+    "restartStream": "Käynnistä lähetys uudelleen",
+    "skipCurrentItem": "Ohita nykyinen kohde",
+    "pauseStream": "Keskeytä lähetys",
+    "resumeStream": "Jatka lähetystä",
+    "forceOffline": "Pakota pois linjalta",
+    "refreshLiveStreams": "Päivitä livelähetykset"
+  },
+  "adminPresets": {
+    "addArtwork": "Lisää kuva",
+    "addStation": "Lisää asema"
+  },
+  "adminGovernance": {
+    "openTopic": "Avaa keskustelu",
+    "callElection": "Järjestä vaali",
+    "addBoardTerm": "Lisää hallituskausi"
+  },
+  "emptyActions": {
+    "addAgendaItem": "Lisää asialistalle",
+    "registerAddon": "Rekisteröi lisäosa",
+    "addContent": "Lisää sisältöä",
+    "submitTheme": "Lähetä teema"
+  },
+  "adminUserEdit": {
+    "suspended": "Jäädytetty",
+    "memberSince": "Jäsen alkaen",
+    "followers": "Seuraajat",
+    "artistType": "Artistityyppi",
+    "publishedMaterial": "Julkaistu materiaali",
+    "engagement": "Aktiivisuus",
+    "fanSubscriptions": "Fanitilaukset",
+    "channel": "Kanava",
+    "payments": "Maksut",
+    "associationMember": "Yhdistyksen jäsen",
+    "role": "Rooli",
+    "memberNumber": "Jäsennumero",
+    "messageUser": "Lähetä viesti",
+    "viewProfile": "Näytä profiili",
+    "accountDetails": "Tilin tiedot",
+    "accessMembershipAndGovernanceRoles": "Käyttöoikeudet, jäsenyys ja hallintoroolit. Tilauksen, jäsenyyden tai hallituspaikan muutoksesta ilmoitetaan tilille.",
+    "editAccountDetails": "Muokkaa tilin tietoja",
+    "notAssigned": "Ei määritetty",
+    "saveAccount": "Tallenna tili",
+    "accountAccess": "Tilin käyttö",
+    "suspensionReason": "Jäädytyksen syy",
+    "requiredBeforeSuspending": "Pakollinen ennen jäädytystä",
+    "thisUsesTheSameDirect": "Tämä käyttää samaa yksityisviestiketjua, jonka käyttäjä näkee Viesteissä.",
+    "writeAMessage": "Kirjoita viesti…",
+    "sendMessage": "Lähetä viesti",
+    "tabOverview": "Yleiskatsaus",
+    "tabAccount": "Tili",
+    "tabTracks": "Kappaleet"
+  },
+  "adminGovernanceOverview": {
+    "recentVotingActivity": "Viimeaikainen äänestystoiminta",
+    "recordFormalBoardDecisionsHere": "Kirjaa hallituksen viralliset päätökset tähän. Ne ovat erillään jäsenten neuvoa-antavista aloitteista ja voidaan julkaista hyväksynnän jälkeen.",
+    "publish": "Julkaise",
+    "memberActivity": "Jäsenten aktiivisuus",
+    "votingAndDiscussionActivityAcross": "Äänestys- ja keskusteluaktiivisuus aloitteissa ja ominaisuusaiheissa.",
+    "votesRecorded": "Kirjatut äänet",
+    "discussions": "Keskustelut",
+    "subjectsWithComments": "Kommentoidut aiheet",
+    "comments": "Kommentit",
+    "recordedGovernanceComments": "Kirjatut hallintokommentit",
+    "boardResolutions": "Hallituksen päätökset",
+    "resolutionTitle": "Päätöksen otsikko",
+    "outcome": "Lopputulos",
+    "resolutionBody": "Päätöksen teksti",
+    "votesFor": "Äänet puolesta",
+    "votesAgainst": "Äänet vastaan",
+    "abstentions": "Tyhjät",
+    "recordResolution": "Kirjaa päätös",
+    "loadError": "Hallinnon tapahtumia ei voitu ladata.",
+    "refreshError": "Hallinnon tapahtumia ei voitu päivittää. Näytetään viimeksi ladatut tiedot."
+  },
+  "radioPresetsAdmin": {
+    "testAll": "Testaa kaikki",
+    "remove": "Poista",
+    "shownAsADefaultIn": "Näytetään oletuksena Kuuntele-sivun radiosyötteessä, kun se on käytössä.",
+    "stationLogoJpegPngOr": "Aseman logo — JPEG, PNG tai WebP. Vie hiiri kuvan päälle vaihtaaksesi.",
+    "useCatalogLogo": "Käytä luettelon logoa",
+    "cancel": "Peruuta",
+    "addStation": "Lisää asema",
+    "stationsToggledOnHereAppear": "Tässä käyttöön otetut asemat näkyvät Kuuntele-sivun radiosyötteessä jokaiselle kävijälle kirjautuneena tai ei — eivät vain kuuntelijoille, jotka lisäävät ne omaan kirjastoonsa.",
+    "name": "Nimi",
+    "genre": "Tyylilaji",
+    "world": "Maailma",
+    "description": "Kuvaus",
+    "whatListenersShouldExpectFrom": "Mitä kuuntelijat voivat odottaa tältä asemalta.",
+    "streamUrl": "Striimin osoite",
+    "directPlayableHttpsStreamUrl": "Suora, soitettava HTTPS-striimiosoite.",
+    "programmingUrlOptional": "Ohjelmatietojen osoite (valinnainen)",
+    "saveChanges": "Tallenna muutokset"
+  },
+  "grantCycle": {
+    "grants": "Apurahat",
+    "boardCsv": "Hallituksen CSV",
+    "allCycles": "Kaikki kierrokset",
+    "artist": "Artisti",
+    "downloads": "Lataukset",
+    "fanSubs": "Fanitilaukset",
+    "units": "Yksiköt",
+    "flags": "Liput",
+    "grant": "Apuraha",
+    "approveDistribution": "Hyväksy jako",
+    "pool": "Potti",
+    "engagementUnits": "Aktiivisuusyksiköt",
+    "belowThreshold": "Alle kynnyksen",
+    "perArtistAllocationPreview": "Artistikohtaisen jaon esikatselu",
+    "approveDisbursement": "Hyväksy maksatus"
+  },
+  "adminChannelTracks": {
+    "editTrack": "Muokkaa kappaletta",
+    "changesAreLoggedInThe": "Muutokset kirjataan tarkastuslokiin ja näkyvät artistin kanavalla heti. Artistille ilmoitetaan, mitä tietoja muutit.",
+    "cancel": "Peruuta",
+    "private": "Yksityinen",
+    "title": "Otsikko",
+    "artistCredit": "Artistimerkintä",
+    "channelName": "Kanavan nimi",
+    "genre": "Tyylilaji",
+    "tags": "Tagit",
+    "tagsPlaceholder": "Pilkuilla eroteltuna",
+    "contentType": "Sisältötyyppi",
+    "leaveContentType": "Säilytä nykyinen tyyppi",
+    "description": "Kuvaus",
+    "public": "Julkinen",
+    "saveTrack": "Tallenna kappale",
+    "channelTracks": "Kanavan kappaleet",
+    "fixATrackSTitle": "Korjaa kappaleen otsikko, tekijä, tyylilaji, tagit, tyyppi, kuvaus tai näkyvyys millä tahansa kanavalla. Tulokset sivutetaan.",
+    "channelSlug": "Kanavan tunniste",
+    "searchTracks": "Hae kappaleita",
+    "pageSummary": "Näytetään {{shown}} / {{total}}",
+    "previousPage": "Edellinen",
+    "nextPage": "Seuraava",
+    "removeTrack": "Poista {{title}}",
+    "deleteTrack": "Poista kappale",
+    "deleteNamed": "Poistetaanko “{{title}}”?",
+    "deleteCannotUndo": "Tämä poistaa äänen pysyvästi. Toimintoa ei voi perua."
+  },
+  "adminVendors": {
+    "dpaRequired": "Tietojenkäsittelysopimus vaaditaan",
+    "vendors": "Toimittajat",
+    "aVendorIsNotConsidered": "Toimittajaa ei pidetä käytössä olevana, ennen kuin sen tunnukset, sopimus, takaisinkutsu/webhook, tietojenkäsittelysopimus ja toimintatesti on vahvistettu.",
+    "distributionStatus": "Jakelun tila",
+    "criticalVendors": "Kriittiset toimittajat",
+    "integrations": "Integraatiot",
+    "dspCatalogPartners": "DSP- ja luettelokumppanit",
+    "distributionPartnersArtistsReachThrough": "Jakelukumppanit, joihin artistit pääsevät Studio → Jakelu -kautta — meidän ei tarvitse määrittää toimittajatiliä Revelatorin lisäksi.",
+    "cooperativeGovernanceLocalCultureOrganisation": "Osuuskunnan hallinto ja paikallisten kulttuurijärjestöjen toimet",
+    "openQuestionsForTheBoard": "Avoimet kysymykset hallitukselle/lakimiehelle — ei oikeudellista neuvontaa, eikä tämä työkalu ole tarkistanut tai hoitanut niitä."
+  },
+  "adminMonitoring": {
+    "grafanaEmbedsNeedYouSigned": "Grafana-upotukset vaativat kirjautumisen osoitteeseen grafana.tahti.live tässä selaimessa. Jos paneeli on tyhjä, avaa Grafana uuteen välilehteen, kirjaudu ja lataa tämä sivu uudelleen.",
+    "grafanaEmbedDidNotLoad": "Grafana-paneelia ei saatu ladattua tähän kehykseen. Kirjaudu grafana.tahti.live -sivulle toisessa välilehdessä, salli evästeet kyseiselle isännälle ja lataa tämä sivu uudelleen tai käytä alla olevaa linkkiä koko kojelautaan.",
+    "grafanaExploreLoki": "Grafana Explore (Loki)",
+    "fullLogsPage": "Koko lokisivu",
+    "grafanaLogs": "Grafana-lokit",
+    "appLogs": "Sovelluslokit",
+    "openFullVitalServicesDashboard": "Avaa koko keskeisten palveluiden kojelauta",
+    "grafanaDashboards": "Grafana-kojelaudat",
+    "services": "Palvelut",
+    "vitalServicesGrafana": "Keskeiset palvelut (Grafana)",
+    "tahtiVitalServicesGrafana": "Tahdin keskeiset palvelut — Grafana",
+    "openGrafana": "Avaa Grafana",
+    "grafanaEmbedBlocked": "Selain esti Grafana-paneelin tällä sivulla. Avaa Grafana uuteen välilehteen nähdäksesi kojelaudat osoitteessa {{host}}.",
+    "grafanaUnreachable": "Grafana osoitteessa {{host}} ei vastannut tähän selaimeen. Se voi olla alhaalla, tai verkkosi estää sen. Avaa Grafana uuteen välilehteen tarkistaaksesi."
+  },
+  "auditors": {
+    "addAnAuditor": "Lisää tilintarkastaja",
+    "saveAuditor": "Tallenna tilintarkastaja",
+    "cancel": "Peruuta",
+    "endTerm": "Päätä toimikausi",
+    "saveEnd": "Tallenna päättyminen",
+    "role": "Rooli",
+    "deputy": "Varatilintarkastaja",
+    "name": "Nimi",
+    "firmOptional": "Yritys (valinnainen)",
+    "termStarts": "Toimikausi alkaa",
+    "termEndsOptional": "Toimikausi päättyy (valinnainen)",
+    "termEndsOn": "Toimikausi päättyy",
+    "auditors": "Tilintarkastajat"
+  },
+  "filesBrowser": {
+    "clearFilters": "Tyhjennä suodattimet",
+    "groupByUser": "Ryhmittele käyttäjittäin",
+    "editUploader": "Muokkaa lataajaa",
+    "close": "Sulje",
+    "preview": "Esikatselu",
+    "viewDetails": "Näytä tiedot",
+    "viewUploaderSStorage": "Näytä lataajan tallennustila",
+    "delete": "Poista",
+    "searchFiles": "Hae tiedostoja",
+    "searchByTitleArtistOr": "Hae otsikolla, artistilla tai käyttäjänimellä…",
+    "uploader": "Lataaja",
+    "genre": "Tyylilaji",
+    "type": "Tyyppi",
+    "sortFilesBy": "Järjestä tiedostot",
+    "filesByUser": "Tiedostot käyttäjittäin",
+    "everyMatchingFileGroupedBy": "Kaikki vastaavat tiedostot lataajittain ryhmiteltyinä, käyttäjäkohtaisella yhteissummalla."
+  },
+  "adminStreamManager": {
+    "streamListCollapsedExpandTo": "Striimilista on suljettu. Avaa se tarkastellaksesi ja hallitaksesi aktiivisia striimejä.",
+    "username": "Käyttäjänimi",
+    "duration": "Kesto",
+    "listeners": "Kuuntelijat",
+    "listenerPeak": "Kuuntelijahuippu",
+    "mode": "Tila",
+    "started": "Alkoi",
+    "stream": "Striimi",
+    "close": "Sulje",
+    "monitorActiveChannelsAndControl": "Seuraa aktiivisia kanavia ja hallitse niiden liveääntä.",
+    "refreshLiveStreams": "Päivitä livestriimit"
+  },
+  "supportTab": {
+    "clearSearch": "Tyhjennä haku",
+    "needsReply": "Odottaa vastausta",
+    "selectATicket": "Valitse tukipyyntö.",
+    "startProgress": "Aloita käsittely",
+    "resolve": "Ratkaise",
+    "reopen": "Avaa uudelleen",
+    "originalRequest": "Alkuperäinen pyyntö",
+    "reply": "Vastaa",
+    "searchSubjectMessageRequester": "Hae aiheella, viestillä, lähettäjällä…",
+    "searchSupportTickets": "Hae tukipyyntöjä",
+    "writeAReply": "Kirjoita vastaus…",
+    "replyToTicket": "Vastaa tukipyyntöön",
+    "filterAll": "Kaikki",
+    "statusAria": "Tukitiketin tila"
+  },
+  "adminDiscussions": {
+    "everyMemberGetsANotification": "Jokainen jäsen saa ilmoituksen, kun aihe avataan.",
+    "cancel": "Peruuta",
+    "pinned": "Kiinnitetty",
+    "title": "Otsikko",
+    "whatShouldMembersTalkAbout": "Mistä jäsenten pitäisi keskustella?",
+    "pinToTheTop": "Kiinnitä ylimmäksi",
+    "topicText": "Aiheen teksti",
+    "discussions": "Keskustelut",
+    "topicsMembersCanReplyTo": "Aiheita, joihin jäsenet voivat vastata. Mikään tässä ei ole äänestys; käytä päätöksiin aloitteita.",
+    "topics": "Aiheet"
+  },
+  "ledger": {
+    "exportCsv": "Vie CSV",
+    "category": "Luokka",
+    "amount": "Summa (€)",
+    "periodStart": "Kauden alku",
+    "periodEnd": "Kauden loppu",
+    "description": "Kuvaus",
+    "referenceOptional": "Viite (valinnainen)",
+    "invoiceOrBankReference": "Lasku- tai pankkiviite.",
+    "saveEntry": "Tallenna kirjaus",
+    "ledgerEntries": "Kirjanpitomerkinnät",
+    "year": "Vuosi"
+  },
+  "storageOverview": {
+    "totalUsed": "Käytetty yhteensä",
+    "totalQuota": "Kiintiö yhteensä",
+    "usersWithUsage": "Käyttäjiä, joilla tallennuksia",
+    "storageByFileType": "Tallennustila tiedostotyypeittäin",
+    "howTotalStoredFileUsage": "Miten tallennettujen tiedostojen kokonaiskäyttö jakautuu sisältötyypeille.",
+    "localServerDisk": "Palvelimen paikallinen levy",
+    "objectStorage": "Objektitallennus",
+    "topUsersByStorageUsage": "Eniten tallennustilaa käyttävät",
+    "theHeaviestStorageAccountsAcross": "Alustan eniten tilaa käyttävät tilit.",
+    "allUsers": "Kaikki käyttäjät",
+    "quotaVsUsageForEvery": "Kiintiö ja käyttö jokaiselle tilille, jolla on tallennuksia.",
+    "viewFiles": "Näytä tiedostot"
+  },
+  "adminCommunityView": {
+    "community": "Yhteisö",
+    "subtitle": "Alustan chatin määrä ja lähtevä posti."
+  },
+  "adminDashboard": {
+    "subtitle": "Alustan kunto ja asiat, jotka vaativat hallituksen huomiota.",
+    "tabHealth": "Kunto",
+    "tabActivity": "Toiminta",
+    "statusChecks": "Tilatarkistukset",
+    "viewLogs": "Näytä lokit",
+    "viewDetails": "Näytä tiedot",
+    "close": "Sulje",
+    "systemHealth": "Järjestelmän tila",
+    "needsAction": "Vaatii toimia",
+    "financeYtd": "Talous vuoden alusta",
+    "queueHealth": "Jonojen tila",
+    "cronJobs": "Ajastetut työt",
+    "recentAuditEvents": "Viimeisimmät tarkastustapahtumat",
+    "updating": "Päivitetään…",
+    "showingSaved": "Näytetään viimeksi ladatut tiedot; päivitys epäonnistui.",
+    "ok": "OK",
+    "down": "Alhaalla",
+    "healthIcecast": "Icecast / Liquidsoap",
+    "healthMinio": "MinIO-tallennus",
+    "healthPostgresBackup": "Postgres-varmuuskopio",
+    "kpiActiveMembers": "Aktiiviset jäsenet",
+    "kpiLiveNow": "Live nyt",
+    "kpiBetaQueue": "Beta-jono",
+    "kpiOpenTickets": "Avoimet tiketit",
+    "ticketsNeedReply": "{{count}} odottaa vastausta",
+    "actionWaitingDetail": "Tämä odottaa ylläpidon toimenpidettä. Avaa jono ja tarkista tietue ennen kuin teet “{{action}}”.",
+    "queueWaiting": "{{waiting}} odottaa",
+    "financeBreakdown": "Tulot {{revenue}} · Kulut {{costs}}",
+    "versionLine": "Versio {{version}} · ",
+    "uptimeHours": "Käynnissä {{hours}} h",
+    "checked": "tarkistettu",
+    "latencyMs": "{{ms}} ms",
+    "tabJobs": "Ajot",
+    "tabMonitoring": "Valvonta",
+    "manageStreams": "Hallitse lähetyksiä",
+    "showAllCount": "Näytä kaikki ({{count}})",
+    "showFewer": "Näytä vähemmän",
+    "queueFailedCount": "{{failed}} epäonnistui",
+    "queuesEmpty": "Jonoja ei raportoitu.",
+    "cronJobsEmpty": "Ajastettuja töitä ei raportoitu.",
+    "cronColJob": "Työ",
+    "cronColStatus": "Tila",
+    "cronColLastRun": "Viimeksi ajettu",
+    "cronColDuration": "Kesto",
+    "cronColSchedule": "Aikataulu",
+    "cronNeverRun": "Ei vielä ajettu",
+    "cronEvery": "{{interval}} välein"
+  },
+  "adminStorageShared": {
+    "fullFileRecordEverythingCurrently": "Koko tiedostotietue: kaikki, mitä tästä latauksesta nyt seurataan.",
+    "filename": "Tiedostonimi",
+    "type": "Tyyppi",
+    "uploader": "Lataaja",
+    "uploaded": "Ladattu",
+    "totalSize": "Koko yhteensä",
+    "length": "Kesto",
+    "revisions": "Versiot",
+    "storageLocation": "Tallennuspaikka",
+    "visibility": "Näkyvyys",
+    "genre": "Tyylilaji",
+    "close": "Sulje",
+    "used": "Käytetty",
+    "free": "Vapaana",
+    "total": "Yhteensä",
+    "saveQuota": "Tallenna kiintiö",
+    "cancel": "Peruuta",
+    "cancelEditingQuota": "Peruuta kiintiön muokkaus"
+  },
+  "addonRegister": {
+    "cancel": "Peruuta",
+    "saveChanges": "Tallenna muutokset",
+    "registerAddOn": "Rekisteröi lisäosa",
+    "slug": "Tunniste",
+    "lowercaseLettersNumbersAndHyphens": "Pieniä kirjaimia, numeroita ja yhdysmerkkejä.",
+    "addOnType": "Lisäosan tyyppi",
+    "name": "Nimi",
+    "liveStatus": "Julkaisutila",
+    "description": "Kuvaus",
+    "whatDoesThisAddOn": "Mitä tämä lisäosa näyttää tai tekee?",
+    "author": "Tekijä",
+    "addOnCover": "Lisäosan kansikuva",
+    "jpegPngWebpOrGif": "JPEG, PNG, WebP tai GIF",
+    "parametersCategories": "Parametrit / kategoriat",
+    "commaSeparatedCategoriesUsedTo": "Pilkuilla erotetut kategoriat, joilla lisäosaa suodatetaan ja kuvataan."
+  },
+  "electionActions": {
+    "cancelElection": "Peru vaali",
+    "saveElection": "Tallenna vaali",
+    "back": "Takaisin",
+    "cancelTheElection": "Peru vaali",
+    "title": "Otsikko",
+    "seats": "Paikat",
+    "nominationsClose": "Ehdokasasettelu päättyy",
+    "whyIsItCancelled": "Miksi vaali perutaan?"
+  },
+  "electionCandidates": {
+    "elected": "Valittu",
+    "candidates": "Ehdokkaat",
+    "nobodyIsStandingYet": "Kukaan ei ole vielä ehdolla.",
+    "nominateAMember": "Aseta jäsen ehdolle",
+    "nominate": "Aseta ehdolle",
+    "cancel": "Peruuta",
+    "nominee": "Ehdokas",
+    "statementOptional": "Esittely (valinnainen)"
+  },
+  "electionResult": {
+    "recordTheResult": "Kirjaa tulos",
+    "elected": "Valitut",
+    "eachElectedMemberGetsA": "Jokainen valittu jäsen saa tähän rooliin hallituskauden ja vaali päättyy. Hallituksen käyttöoikeudet myönnetään erikseen.",
+    "recordResult": "Kirjaa tulos",
+    "cancel": "Peruuta",
+    "termsStart": "Kaudet alkavat",
+    "termsEndOptional": "Kaudet päättyvät (valinnainen)"
+  },
+  "answerCorrection": {
+    "answer": "Vastaa",
+    "accept": "Hyväksy",
+    "reject": "Hylkää",
+    "cancel": "Peruuta",
+    "whatWasDecidedTheMember": "Mitä päätettiin (jäsen lukee tämän)",
+    "answeringChangesNoRecordBy": "Vastaaminen ei itsessään muuta mitään tietuetta. Tee korjaus sille kuuluvaan paikkaan ja kerro tässä, mitä teit."
+  },
+  "addonInstallPicker": {
+    "installAWidgetOntoThis": "Asenna pienoisohjelma tälle pinnalle",
+    "onlyApprovedAdminSurfaceAdd": "Listassa ovat vain hyväksytyt Ylläpito-pinnan lisäosat, joita ei ole vielä asennettu tänne.",
+    "everyApprovedAdminSurfaceAdd": "Jokainen hyväksytty Ylläpito-pinnan lisäosa on jo asennettu tänne. Hyväksy tai rekisteröi ensin uusi.",
+    "cancel": "Peruuta",
+    "install": "Asenna",
+    "widgetToInstall": "Asennettava pienoisohjelma"
+  },
+  "adminStationSections": {
+    "noStreamUrlWonT": "Ei striimin osoitetta, ei voi soittaa",
+    "loading": "Ladataan…",
+    "addAsPreset": "Lisää esiasetukseksi",
+    "tahtiRadio": "Tahti Radio",
+    "theAlwaysOnStationIts": "Aina päällä oleva asema. Sen striimi tulee rotaatioenkooderista striimipalvelimella; katkos korjataan palvelimella, ei täällä.",
+    "stationsListenersCanAddFrom": "Asemat, joita kuuntelijat voivat lisätä pienoisohjelmakaupasta. Lisää asema esiasetukseksi hallitaksesi sitä täällä ja tarjotaksesi sitä Kuuntele-sivulla."
+  },
+  "legalHold": {
+    "onLegalHold": "Oikeudellisessa pidossa",
+    "releaseHold": "Vapauta pito",
+    "hold": "Aseta pitoon",
+    "cancel": "Peruuta",
+    "legalHold": "Oikeudellinen pito",
+    "reasonForTheHold": "Pidon syy"
+  },
+  "addBoardTerm": {
+    "saveTerm": "Tallenna kausi",
+    "cancel": "Peruuta",
+    "member": "Jäsen",
+    "role": "Rooli",
+    "termStarts": "Kausi alkaa",
+    "termEndsOptional": "Kausi päättyy (valinnainen)"
+  },
+  "adminTestNotificationPanel": {
+    "sendATestNotification": "Lähetä testi-ilmoitus",
+    "deliversOneNotificationToA": "Lähettää yhden ilmoituksen yhdelle jäsenelle, esim. viestin ulkoasun tarkistamiseksi ennen tiedotetta.",
+    "username": "Käyttäjänimi",
+    "title": "Otsikko",
+    "messageOptional": "Viesti (valinnainen)",
+    "linkOptional": "Linkki (valinnainen)"
+  },
+  "annualReportLegalHold": {
+    "releaseHold": "Vapauta pito",
+    "holdReport": "Aseta raportti pitoon",
+    "cancel": "Peruuta",
+    "legalHold": "Oikeudellinen pito",
+    "reasonForTheHold": "Pidon syy"
+  },
+  "stationHealth": {
+    "notChecked": "Ei tarkistettu",
+    "checking": "Tarkistetaan…",
+    "working": "Toimii",
+    "couldnTVerify": "Ei voitu varmistaa",
+    "noStreamUrl": "Ei striimin osoitetta"
+  },
+  "endBoardTerm": {
+    "endTermEarly": "Päätä kausi ennenaikaisesti",
+    "endTerm": "Päätä kausi",
+    "cancel": "Peruuta",
+    "termEndsOn": "Kausi päättyy",
+    "whyOptional": "Miksi (valinnainen)"
+  },
+  "addonReject": {
+    "aReasonIsRequiredThe": "Syy vaaditaan, tekijä saa sen ilmoituksessa.",
+    "cancel": "Peruuta",
+    "reject": "Hylkää",
+    "rejectionReason": "Hylkäyksen syy",
+    "whyIsThisAddOn": "Miksi tämä lisäosa hylätään?"
+  },
+  "addonPublish": {
+    "uploadTheWidgetAposS": "Lataa pienoisohjelman JavaScript-paketti (ES-moduuli, enintään 2 Mt). Julkaisu lähettää lisäosan takaisin tarkastukseen, vaikka se olisi hyväksytty.",
+    "cancel": "Peruuta",
+    "version": "Versio",
+    "changelogOptional": "Muutosloki (valinnainen)",
+    "whatChangedInThisVersion": "Mitä tässä versiossa muuttui?"
+  },
+  "adminUserDelete": {
+    "deleteAccount": "Poista tili…",
+    "cancel": "Peruuta",
+    "deleteAccount2": "Poista tili",
+    "gdprDeletionPersonalDataIs": "GDPR-poisto: henkilötiedot anonymisoidaan, jäsenyys ja fanitilaukset perutaan ja uutiskirjetilaukset poistetaan. Tätä ei voi perua.",
+    "usernameToConfirm": "Vahvista käyttäjänimellä"
+  },
+  "annualReportFiling": {
+    "saveFiling": "Tallenna ilmoitus",
+    "clearFiling": "Tyhjennä ilmoitus",
+    "cancel": "Peruuta",
+    "filedWithTheRegisterOn": "Ilmoitettu rekisteriin",
+    "registerReferenceOptional": "Rekisterin viite (valinnainen)"
+  },
+  "selectsGenerateDialog": {
+    "fillFromTheTopList": "Täytä suosituimmista",
+    "picksTenArtists": "Valitsee 10 julkista kappaletta, jotka eivät vielä ole rotaatiossa, yhden kultakin artistilta: ensin soitetuimmat, sitten uusimmat. Omia kappaleitasi ei valita.",
+    "cancel": "Peruuta",
+    "howToFillTheRotation": "Miten rotaatio täytetään"
+  },
+  "governanceDocumentRow": {
+    "archived": "Arkistoitu",
+    "saveTitle": "Tallenna otsikko",
+    "cancel": "Peruuta",
+    "title": "Otsikko",
+    "newVersion": "Uusi versio",
+    "newVersionOf": "Uusi versio: {{label}}",
+    "versionLink": "Asiakirjan linkki (valinnainen)",
+    "publishToMembers": "Julkaise jäsenille",
+    "addVersion": "Lisää versio {{version}}",
+    "superseded": "Korvattu uudemmalla versiolla",
+    "couldNotAddVersion": "Uutta versiota ei voitu lisätä"
+  },
+  "memberPicker": {
+    "change": "Vaihda",
+    "searchMembersByNameOr": "Hae jäseniä nimellä tai käyttäjänimellä",
+    "matchingMembers": "Löydetyt jäsenet"
+  },
+  "announcementTrimDialog": {
+    "theTrimIsAlwaysCut": "Rajaus leikataan aina alkuperäisestä latauksesta, joten voit muuttaa sitä myöhemmin laadun kärsimättä.",
+    "cancel": "Peruuta",
+    "loadingTheOriginalUpload": "Ladataan alkuperäistä tiedostoa…"
+  },
+  "annualReportRow": {
+    "onLegalHold": "Oikeudellisessa pidossa",
+    "download": "Lataa"
+  },
+  "adminStreamsView": {
+    "streams": "Lähetykset",
+    "liveNow": "Livenä nyt",
+    "ingestSettings": "Vastaanottoasetukset"
+  },
+  "adminStorageView": {
+    "storage": "Tallennustila"
+  },
+  "adminSelectsView": {
+    "tahtiSelects": "Tahti Selects"
+  },
+  "adminGovernanceView": {
+    "governance": "Hallinto"
+  },
+  "adminGovernanceHub": {
+    "subtitle": "Osuuskunnan hallinnon työkalut — valitse alue.",
+    "toolsAria": "Hallinnon alueet",
+    "overviewDescription": "Jäsenten toiminta ja hallituksen päätökset.",
+    "reportsDescription": "Vuosikertomusten luonti, hyväksyntä ja julkaisu.",
+    "grantsDescription": "Avustuskierrokset ja maksuhistoria.",
+    "agmDescription": "Esityslista, esitykset ja vuosikokous.",
+    "boardDescription": "Hallituskaudet ja vaalien tulokset.",
+    "discussionsDescription": "Kiinnitetyt ja avoimet osuuskunnan aiheet.",
+    "recordsDescription": "Pöytäkirjariidat ja hallinnon asiakirjat."
+  },
+  "adminRadioView": {
+    "radio": "Radio",
+    "moveToFront": "Siirrä alkuun",
+    "optOut": "Jätä pois",
+    "live": "Livenä",
+    "reEnable": "Ota uudelleen käyttöön",
+    "dragTracksIntoTheExact": "Raahaa kappaleet täsmälleen siihen järjestykseen, jossa kuuntelijat kuulevat ne liveshow’iden välissä.",
+    "optingAChannelOutOr": "Kanavan jättäminen pois tai takaisin ottaminen ilmoitetaan sen omistajalle.",
+    "multicast": "Monilähetys",
+    "mirrorTahtiRadioToYoutube": "Peilaa Tahti Radio YouTubeen, Twitchiin ja muihin RTMP-kohteisiin.",
+    "destinationsThatReceiveTheTahti": "Kohteet, jotka vastaanottavat Tahti Radion lähetyksen.",
+    "optedOut": "Jätetty pois",
+    "featureHistory": "Nostohistoria",
+    "lastFeatured": "viimeksi nostettu",
+    "neverFeatured": "ei koskaan nostettu"
+  },
+  "selectsTab": {
+    "alwaysOnCuratedRotationLoops": "Aina päällä oleva kuratoitu rotaatio, joka toistuu loputtomasti. Vain julkisia arkiston kohteita voi lisätä.",
+    "fillFromTopList": "Täytä suosituimmista",
+    "addContentToTahtiSelects": "Lisää sisältöä Tahti Selectsiin",
+    "browsePublicReadyArchiveContent": "Selaa julkista, valmista arkiston sisältöä. Valitse yksi tai useampi kappale ja lisää ne rotaation loppuun. Jokaiselle artistille ilmoitetaan, että hänen kappaleensa valittiin; suosituimmista täyttäminen ei lähetä ilmoituksia.",
+    "tracks": "Kappaleet",
+    "cancel": "Peruuta",
+    "addContentToRotation": "Lisää sisältöä rotaatioon",
+    "contentTypes": "Sisältötyypit",
+    "thisContentTypeIsNot": "Tämä sisältötyyppi ei ole saatavilla Selects-rajapinnasta",
+    "searchContent": "Hae sisältöä",
+    "searchTitleOrArtist": "Hae nimellä tai artistilla…",
+    "availableTracks": "Saatavilla olevat kappaleet",
+    "removeTrackTitle": "Poistetaanko rotaatiosta?",
+    "removeTrackDescription": "Poista “{{title}}” Tahti Selects -soittolistasta.",
+    "removeTrackConfirm": "Poista"
+  },
+  "adminI18nView": {
+    "languages": "Kielet",
+    "notAvailableYetThisServer": "Ei vielä käytettävissä. Tällä palvelimella ei ole käännösten hallintaa, joten kieliä ei voi lisätä tai tuoda täällä. Sovelluksen käännökset tulevat jokaisen julkaisun mukana.",
+    "base": "Pohja",
+    "importCsv": "Tuo CSV",
+    "newLanguage": "Uusi kieli",
+    "cancel": "Peruuta",
+    "codeEGSv": "Koodi (esim. sv)",
+    "nameEGSwedish": "Nimi (esim. ruotsi)"
+  },
+  "adminStorageUserView": {
+    "files": "Tiedostot",
+    "subtitle": "Tämän tilin käyttämä tallennustila ja kaikki sen lataamat tiedostot.",
+    "used": "Käytetty",
+    "quota": "Kiintiö",
+    "usedOfQuota": "Käytetty kiintiöstä",
+    "oldestFirstWithARunning": "Vanhimmat ensin, ja juokseva summa käytetystä tallennustilasta ajan mittaan.",
+    "preview": "Esikatselu"
+  },
+  "betaTab": {
+    "approvingCreatesAnArtistAccount": "Hyväksyminen luo artistitilin ja lähettää sähköpostilla linkin salasanan asettamiseen.",
+    "approve": "Hyväksy",
+    "reject": "Hylkää",
+    "resendSetupLink": "Lähetä asetuslinkki uudelleen",
+    "close": "Sulje",
+    "cancel": "Peruuta",
+    "username": "Käyttäjänimi",
+    "artistName": "Artistinimi"
+  },
+  "adminUserRestrictionsPanel": {
+    "lift": "Poista rajoitus",
+    "addRestriction": "Lisää rajoitus",
+    "restrictions": "Rajoitukset",
+    "blockOneThingWithoutSuspending": "Estä yksi asia jäädyttämättä koko tiliä. Syy näytetään käyttäjälle.",
+    "addARestriction": "Lisää rajoitus",
+    "restrict": "Rajoita",
+    "reason": "Syy",
+    "shownToTheUser": "Näytetään käyttäjälle"
+  },
+  "adminUsersView": {
+    "exportCsv": "Vie CSV",
+    "clearFilters": "Tyhjennä suodattimet",
+    "selectAUserToView": "Valitse käyttäjä nähdäksesi ja muokataksesi hänen tiliään.",
+    "users": "Käyttäjät",
+    "searchUsers": "Hae käyttäjiä",
+    "nameEmailOrUsername": "Nimi, sähköposti tai käyttäjänimi",
+    "usernameSuspended": "@{{username}} · jäädytetty",
+    "roleBOARD": "Hallitus",
+    "roleARTIST": "Artisti",
+    "roleLISTENER": "Kuuntelija"
+  },
+  "installsPanel": {
+    "adminSurfaceInstalls": "Ylläpitopinnan asennukset",
+    "installWidget": "Asenna pienoisohjelma",
+    "surface": "Pinta",
+    "freeformSurfaceIdEG": "Vapaa pinnan tunnus, esim. homepage.",
+    "moveUp": "Siirrä ylös",
+    "moveDown": "Siirrä alas",
+    "remove": "Poista"
+  },
+  "featureRequestsTab": {
+    "quarterlyReviewReports": "Neljännesvuosikatsaukset",
+    "reopen": "Avaa uudelleen",
+    "plan": "Suunnittele",
+    "inProgress": "Työn alla",
+    "done": "Valmis",
+    "decline": "Hylkää",
+    "memberSuggestedFeaturesRankedBy": "Jäsenten ehdottamat ominaisuudet äänten mukaan järjestettynä. Käydään läpi neljännesvuosittain."
+  },
+  "channelRotationPanel": {
+    "channel247Rotation": "Kanavan 24/7-rotaatio",
+    "whatAChannelPlaysWhile": "Mitä kanava soittaa, kun artisti ei ole livenä. Täällä tehdyt muutokset tehdään artistin puolesta; hän näkee saman rotaation Studiossa.",
+    "channelSlug": "Kanavan tunniste",
+    "rotationOn": "Rotaatio päällä",
+    "newUploadsJoin": "Uudet lataukset liittyvät",
+    "channelAnnouncements": "Kanavan tiedotteet",
+    "order": "Järjestys"
+  },
+  "meetingRecordPanels": {
+    "remove": "Poista",
+    "bounced": "Palautui",
+    "sent": "Lähetetty",
+    "loading": "Ladataan…",
+    "memberName": "Jäsenen nimi",
+    "matter": "Asia",
+    "steppedOutOfTheDecision": "Jääväsi itsensä päätöksestä"
+  },
+  "annualReportCorrection": {
+    "correctReport": "Korjaa raportti",
+    "earlierVersions": "Aiemmat versiot",
+    "regenerateCorrectedReport": "Luo korjattu raportti",
+    "cancel": "Peruuta",
+    "download": "Lataa",
+    "whatDoesTheCorrectionChange": "Mitä korjaus muuttaa?",
+    "theReportIsRegeneratedFrom": "Raportti luodaan uudelleen tämän päivän tiedoista. Korvattu versio säilytetään tämän merkinnän kanssa."
+  },
+  "electionsAdminPanel": {
+    "callElection": "Järjestä vaali",
+    "cancel": "Peruuta",
+    "title": "Otsikko",
+    "role": "Rooli",
+    "seats": "Paikat",
+    "nominationsCloseOptional": "Ehdokasasettelu päättyy (valinnainen)",
+    "elections": "Vaalit"
+  },
+  "fanSubArtistsPanel": {
+    "artist": "Artisti",
+    "subscribers": "Tilaajat",
+    "paidOut": "Maksettu",
+    "ready": "Valmis",
+    "fanSubscriptionsByArtist": "Fanitilaukset artisteittain",
+    "activeSubscribersMonthlyRevenueAnd": "Aktiiviset tilaajat, kuukausitulot ja maksettu summa artisteittain, suurimmat kuukausitulot ensin."
+  },
+  "adminTopListsView": {
+    "clearSearch": "Tyhjennä haku",
+    "topLists": "Suosituimmat",
+    "searchTitleArtistOrChannel": "Hae nimellä, artistilla tai kanavalla…",
+    "searchTopLists": "Hae suosituimmista",
+    "topListPeriod": "Listan ajanjakso",
+    "topListGrouping": "Listan ryhmittely",
+    "topListOrder": "Listan järjestys"
+  },
+  "adminContentView": {
+    "catalog": "Luettelo",
+    "topLists": "Suosituimmat",
+    "latestContent": "Uusin sisältö",
+    "theNewestTracksShowsReleases": "Uusimmat kappaleet, ohjelmat, julkaisut ja muut luettelon kohteet.",
+    "latestRecordedBroadcasts": "Uusimmat tallennetut lähetykset",
+    "recentBroadcastsCapturedByThe": "Alustan tallentimen viimeksi tallentamat lähetykset."
+  },
+  "adminUserEngagementPanel": {
+    "addAnAdjustment": "Lisää oikaisu",
+    "units": "Yksiköt",
+    "reason": "Syy",
+    "shownInTheAuditLog": "Näkyy auditointilokissa",
+    "engagement": "Sitoutuminen",
+    "unitsCountTowardTheYearly": "Yksiköt lasketaan vuotuiseen apurahajakoon. Hallituksen oikaisut sisältyvät summaan ja ne auditoidaan.",
+    "year": "Vuosi"
+  },
+  "bulkEditBar": {
+    "clearSelection": "Tyhjennä valinta",
+    "editSelectedFiles": "Muokkaa valittuja tiedostoja",
+    "genre": "Tyylilaji",
+    "type": "Tyyppi",
+    "visibility": "Näkyvyys",
+    "license": "Lisenssi"
+  },
+  "radioSubmissionsTab": {
+    "auditTracksSubmittedForTahti": "Tarkasta Tahti Radion rotaatioon lähetetyt kappaleet.",
+    "approveToRadio": "Hyväksy radioon",
+    "reject": "Hylkää",
+    "theArtistIsNotifiedWhen": "Artistille ilmoitetaan, kun hyväksyt (yksityinen kappale muuttuu julkiseksi) ja kun hylkäät viestin kanssa.",
+    "auditing": "Tarkastetaan",
+    "noteToTheArtistOptional": "Viesti artistille (valinnainen)"
+  },
+  "agendaItemRow": {
+    "saveItem": "Tallenna kohta",
+    "cancel": "Peruuta",
+    "remove": "Poista",
+    "title": "Otsikko",
+    "description": "Kuvaus",
+    "whatTheMeetingDecided": "Mitä kokous päätti"
+  },
+  "adminVenuesView": {
+    "venues": "Tapahtumapaikat",
+    "verifyingAVenueOrTaking": "Tapahtumapaikan vahvistamisesta tai vahvistuksen perumisesta ilmoitetaan sen rekisteröijälle.",
+    "clearSearch": "Tyhjennä haku",
+    "searchVenues": "Hae tapahtumapaikkoja",
+    "nameCitySlugOrSubmitter": "Nimi, kaupunki, tunniste tai lähettäjä"
+  },
+  "adminFinancialView": {
+    "financial": "Talous",
+    "activeSubscriptions": "Aktiiviset tilaukset",
+    "pendingPayouts": "Odottavat maksut",
+    "failedPayouts": "Epäonnistuneet maksut",
+    "fanSubscriptions": "Fanitilaukset"
+  },
+  "contentReportsTab": {
+    "startReview": "Aloita käsittely",
+    "markActioned": "Merkitse käsitellyksi",
+    "dismiss": "Hylkää",
+    "theCommenterIsNotifiedThat": "Kommentoijalle ilmoitetaan, että hallitus poisti hänen kommenttinsa.",
+    "anonymousReportsOfChannelsReleases": "Nimettömät ilmoitukset kanavista, julkaisuista, kappaleista, kokoelmista ja kommenteista; ilmoittaminen ei vaadi tiliä."
+  },
+  "adminLogsView": {
+    "openInGrafanaExplore": "Avaa Grafana Explore -näkymässä",
+    "dockerMetrics": "Docker-mittarit",
+    "logs": "Lokit",
+    "recentAuditEntries": "Viimeisimmät auditointimerkinnät"
+  },
+  "adminListeningPanel": {
+    "topChannels": "Suosituimmat kanavat",
+    "listening": "Kuuntelu",
+    "howMuchPeopleListenOn": "Kuinka paljon Tahdissa kuunnellaan, missä ja minkä kanavien parissa aikaa vietetään. Botit on jätetty pois.",
+    "listeningPeriod": "Kuuntelujakso",
+    "listenedOn": "Kuunneltu"
+  },
+  "adminAddonsView": {
+    "addOns": "Lisäosat",
+    "registerANewAddOn": "Rekisteröi uusi lisäosa",
+    "addOnTypes": "Lisäosien tyypit",
+    "intro": "Kattaa hiekkalaatikoidun widget-kaupan kahdesta 13:sta Asetukset → Lisäosat -kategoriasta: Löytäminen (Listen) ja Kanava (artistisivu). Muut 11 ovat kiinteitä rekistereitä tai yksityisiä käyttäjäyhteyksiä, joita ei moderoida täällä.",
+    "needsReviewCount": "Tarkastettava ({{count}})",
+    "review": "Tarkastus",
+    "catalogue": "Luettelo"
+  },
+  "manageDialog": {
+    "enabledByDefault": "Oletuksena käytössä",
+    "disableAddOn": "Poista lisäosa käytöstä",
+    "saveSettings": "Tallenna asetukset",
+    "defaultSettingsJson": "Oletusasetukset (JSON)",
+    "startingSettingsEveryNewInstall": "Aloitusasetukset, jotka jokainen uusi asennus saa. Jätä tyhjäksi tyhjentääksesi. Olemassa oleviin asennuksiin ei kosketa."
+  },
+  "adminGate": {
+    "logIn": "Kirjaudu sisään",
+    "backToListen": "Takaisin Kuuntele-sivulle",
+    "boardAdmin": "Hallituksen ylläpito",
+    "signInWithABoard": "Kirjaudu hallituksen jäsenen tilillä jatkaaksesi.",
+    "boardAccessRequired": "Hallituksen oikeudet vaaditaan"
+  },
+  "annualReportActions": {
+    "recordApproval": "Kirjaa hyväksyntä",
+    "cancel": "Peruuta",
+    "publishToMembers": "Julkaise jäsenille",
+    "approvedAt": "Hyväksytty"
+  },
+  "memberRegisterPanel": {
+    "clearFilters": "Tyhjennä suodattimet",
+    "loading": "Ladataan…",
+    "findAMember": "Etsi jäsen",
+    "nameUsernameOrMemberNumber": "Nimi, käyttäjänimi tai jäsennumero"
+  },
+  "adminQueues": {
+    "title": "Mediajonon työt",
+    "stateFilter": "Työn tila",
+    "loadError": "Jonotöitä ei voitu ladata.",
+    "empty": "Ei töitä tässä tilassa.",
+    "showing": "Näytetään {{shown}} / {{total}}",
+    "attempts": "{{count}} yritystä",
+    "retry": "Yritä uudelleen",
+    "remove": "Poista",
+    "removeTitle": "Poistetaanko tämä työ?",
+    "removeDescription": "Jonotyö poistetaan. Ääni tai julkaisu jää.",
+    "pauseQueue": "Keskeytä jono",
+    "resumeQueue": "Jatka jonoa",
+    "pausedHint": "Keskeytetty — käynnissä olevat työt valmistuvat; uusia ei aloiteta.",
+    "stuckTitle": "Jumissa olevat PENDING-lataukset",
+    "stuckHint": "Äänet, joilla on tallennettu tiedosto ja jotka ovat olleet PENDING tai PROCESSING yli tunnin ilman käynnissä olevaa transcode-työtä.",
+    "stuckEmpty": "Ei jumissa olevia juuri nyt.",
+    "stuckLoadError": "Jumissa olevia latauksia ei voitu ladata.",
+    "requeue": "Laita jonoon",
+    "requeueAll": "Laita kaikki {{count}} jonoon",
+    "liveUpdates": "Päivitä jatkuvasti",
+    "updatedAt": "Päivitetty {{time}}",
+    "runningFor": "käynnissä {{age}}",
+    "states": {
+      "waiting": "Odottavat",
+      "active": "Käynnissä",
+      "delayed": "Viivästetyt",
+      "failed": "Epäonnistuneet",
+      "completed": "Valmiit"
+    }
+  },
+  "workersPanel": {
+    "close": "Sulje",
+    "history": "Historia",
+    "workers": "Työprosessit",
+    "emptyLanesTitle": "Näillä kaistoilla ei ole työprosessia",
+    "emptyLanesBody": "Työt kaistoilla {{lanes}} odottavat tai epäonnistuvat, kunnes --queues-kaistan työprosessi on verkossa."
+  },
+  "reportsTab": {
+    "generateReport": "Luo raportti",
+    "year": "Vuosi",
+    "generatedReports": "Luodut raportit"
+  },
+  "grantsTab": {
+    "reviewADryRunAllocation": "Tarkista koejako vuosittain. Hyväksyntä on mahdollista vain, kun jako täsmää sentilleen.",
+    "disbursementHistory": "Maksatushistoria",
+    "previewAGrantCycle": "Esikatsele apurahakierrosta"
+  },
+  "agendaItemsPanel": {
+    "loading": "Ladataan…",
+    "newItem": "Uusi kohta",
+    "descriptionOptional": "Kuvaus (valinnainen)"
+  },
+  "associationEditPanel": {
+    "savedMembersSeeTheseDetails": "Tallennettu. Jäsenet näkevät nämä tiedot Hallinto-sivulla.",
+    "saveDetails": "Tallenna tiedot",
+    "theAssociation": "Yhdistys"
+  },
+  "legacyMembersPanel": {
+    "membersWithNoStripeSubscription": "Jäsenet, joilla ei vielä ole Stripe-tilausta. He siirtyvät maksamalla jäsenmaksunsa kassan kautta; siihen asti maksua ei peritä automaattisesti.",
+    "legacyMembershipMigration": "Vanhojen jäsenyyksien siirto",
+    "copyEmails": "Kopioi sähköpostiosoitteet"
+  },
+  "fanSubPayoutQueue": {
+    "payoutQueue": "Maksujono",
+    "fanSubscriptionPayoutsWaitingFor": "Fanitilausten maksut, jotka odottavat maksuprosessia. Epäonnistuneen maksun uudelleenyritys palauttaa sen jonoon.",
+    "show": "Näytä"
+  },
+  "adminArtworkPresetsView": {
+    "artworkPresets": "Kansikuvapohjat",
+    "enabledArtworkBecomesTheCover": "Käytössä oleva kuva tulee kanneksi kappaleille, soittolistoille ja kanaville, joilla ei ole omaa, ja sitä tarjotaan jokaisessa kansikuvan valitsimessa."
+  },
+  "agmTab": {
+    "saving": "Tallennetaan…",
+    "download": "Lataa",
+    "approveMinutes": "Hyväksy pöytäkirja",
+    "allAgmDecisionsAreAdvisory": "Kaikki vuosikokouksen päätökset ovat neuvoa-antavia, kunnes säännöt sallivat sitovat etä-äänestykset. Viralliset sitovat päätökset kirjataan hallituksen päätöksinä.",
+    "memberNotificationRequirements": "Jäsenille ilmoitettavat asiat",
+    "dateTimeAndVenuePhysical": "Päivä, aika ja paikka (fyysinen tai etälinkki)",
+    "agendaUseTheBuilderAbove": "Esityslista (käytä yllä olevaa työkalua)",
+    "anyProposedBylawChangesIn": "Mahdolliset sääntömuutosehdotukset kokonaisuudessaan",
+    "deadlineForMemberMotions": "Jäsenaloitteiden määräaika",
+    "instructionsForRemoteParticipation": "Ohjeet etäosallistumiseen",
+    "keepTheMeetingRecordConnected": "Pidä kokouksen tiedot yhteydessä hallituksen virallisiin asiakirjoihin ja jäsenrekisteriin.",
+    "exportMemberRegister": "Vie jäsenrekisteri",
+    "openAuditLog": "Avaa auditointiloki",
+    "publishedDocuments": "Julkaistut asiakirjat",
+    "publishImmediatelyToMembers": "Julkaise heti jäsenille",
+    "agendaBuilder": "Esityslistan laatija",
+    "copyAgenda": "Kopioi esityslista",
+    "addAgendaItem": "Lisää asiakohta",
+    "loading": "Ladataan…",
+    "memberName": "Jäsenen nimi",
+    "status": "Tila",
+    "meetingRecords": "Kokousten tiedot",
+    "meetingTitle": "Kokouksen otsikko",
+    "meetingType": "Kokouksen tyyppi",
+    "state": "Tila",
+    "motionsProposals": "Aloitteet ja ehdotukset",
+    "loadingMotions": "Ladataan aloitteita…",
+    "minutesRecords": "Pöytäkirjat ja asiakirjat",
+    "documentTitle": "Asiakirjan otsikko",
+    "documentType": "Asiakirjan tyyppi",
+    "publicDocumentUrlOptional": "Julkisen asiakirjan osoite (valinnainen)",
+    "publicDocumentUrl": "Julkisen asiakirjan osoite"
+  },
+  "legalHoldsPanel": {
+    "heldSince": "Pidossa alkaen",
+    "legalHolds": "Oikeudelliset pidot"
+  },
+  "correctionsQueuePanel": {
+    "correctionRequests": "Korjauspyynnöt",
+    "whichRequests": "Mitkä pyynnöt"
+  },
+  "adoptionStatsPanel": {
+    "title": "Käyttöönotto",
+    "loading": "Ladataan käyttöönoton lukuja…",
+    "unavailable": "Käyttöönoton lukuja ei saatu juuri nyt.",
+    "registrations7d": "Uudet rekisteröitymiset, 7 päivää",
+    "registrationsPeriod": "Rekisteröitymiset, {{days}} päivää",
+    "uploads7d": "Ladatut kappaleet, 7 päivää",
+    "uploadsPeriod": "Ladatut kappaleet, {{days}} päivää",
+    "accountsTotal": "{{total}} tiliä yhteensä",
+    "tracksTotal": "{{total}} ladattua kappaletta yhteensä",
+    "trendUp": "+{{percent}} % edelliseen 7 päivään verrattuna",
+    "trendDown": "{{percent}} % edelliseen 7 päivään verrattuna",
+    "trendFlat": "Sama kuin edelliset 7 päivää",
+    "trendNew": "Edellisellä 7 päivällä ei yhtään",
+    "periodUp": "+{{percent}} % edelliseen {{days}} päivään verrattuna",
+    "periodDown": "{{percent}} % edelliseen {{days}} päivään verrattuna",
+    "periodFlat": "Sama kuin edelliset {{days}} päivää",
+    "periodNew": "Edellisellä {{days}} päivällä ei yhtään",
+    "healthTitle": "Miten uudet käyttäjät pääsevät alkuun",
+    "verified": "Sähköposti vahvistettu",
+    "verifiedHint": "{{total}} uudesta tilistä",
+    "activation": "Lataus 7 päivän sisällä",
+    "activationHint": "{{uploaded}} / {{cohort}} viikon ikäisestä tilistä",
+    "timeToFirst": "Aika ensimmäiseen lataukseen (mediaani)",
+    "timeToFirstHint": "Rekisteröitymisestä, viimeiset {{days}} päivää",
+    "activeUploaders": "Aktiiviset lataajat",
+    "activeUploadersHint": "{{fresh}} uutta, {{repeat}} kahdella tai useammalla latauksella",
+    "failures": "Käsittelyvirheet",
+    "failuresHint": "{{failed}} / {{uploads}} latauksesta",
+    "privateShare": "Ladattu yksityisenä",
+    "privateShareHint": "{{private}} / {{uploads}} latauksesta",
+    "listens": "Kuuntelut, 7 päivää",
+    "funnelTitle": "Rekisteröitymisestä ensimmäiseen kappaleeseen, viimeiset {{days}} päivää",
+    "funnelRegistered": "Rekisteröitynyt",
+    "funnelVerified": "Vahvistanut sähköpostin",
+    "funnelUploaded": "Ladannut kappaleen",
+    "funnelPublished": "Julkinen kappale",
+    "registrationsPerDay": "Rekisteröitymiset päivittäin",
+    "uploadsPerDay": "Lataukset päivittäin",
+    "dailyBars": "{{label}}: {{total}} / {{days}} päivää"
+  },
+  "communityStatsPanel": {
+    "chatAndMail": "Keskustelu ja posti",
+    "chatMessages24H": "Keskusteluviestit, 24 h"
+  },
+  "adminActivityView": {
+    "auditTopics": "Auditoinnin aiheet"
+  },
+  "artworkPresetUploadDialog": {
+    "addArtwork": "Lisää kansikuva",
+    "uploadASquareJpgPng": "Lataa neliönmuotoinen JPG, PNG, WebP tai GIF."
+  },
+  "agmTabMore": {
+    "present": "Läsnä",
+    "absent": "Poissa",
+    "excused": "Estynyt",
+    "generalMeeting": "Yhdistyksen kokous",
+    "extraordinaryGeneral": "Ylimääräinen yhdistyksen kokous",
+    "boardMeeting": "Hallituksen kokous",
+    "draft": "Luonnos",
+    "scheduled": "Ajastettu",
+    "held": "Pidetty",
+    "minutesDraft": "Pöytäkirjaluonnos",
+    "approved": "Hyväksytty",
+    "cancelled": "Peruttu",
+    "minutes": "Pöytäkirja",
+    "meetingNotice": "Kokouskutsu",
+    "annualReport": "Vuosikertomus",
+    "bylaws": "Säännöt",
+    "policy": "Toimintaperiaate",
+    "financialStatement": "Tilinpäätös",
+    "auditReport": "Tilintarkastuskertomus",
+    "other": "Muu",
+    "dateNotScheduled": "Päivää ei ole sovittu",
+    "votesCount_one": "{{count}} ääni",
+    "votesCount_other": "{{count}} ääntä",
+    "opensCloses": "Avautuu {{opens}} · Sulkeutuu {{closes}}"
+  },
+  "overviewTabMore": {
+    "memberMotionsVoting": "Jäsenaloitteet ja äänestykset",
+    "venueVerificationQueue": "Tapahtumapaikkojen vahvistusjono",
+    "annualReportGenerator": "Vuosikertomuksen laatija",
+    "boardResolutions": "Hallituksen päätökset",
+    "annualGeneralMeeting": "Vuosikokous",
+    "grants": "Avustukset",
+    "auditLog": "Tarkastusloki",
+    "memberRegister": "Jäsenluettelo",
+    "passed": "Hyväksytty",
+    "failed": "Hylätty",
+    "deferred": "Siirretty",
+    "governanceItem": "Hallintoasia",
+    "voted": "Äänesti",
+    "votedChoice": "Äänesti: {{choice}}",
+    "votedForTopic": "Äänesti aihetta",
+    "removedVote": "Poisti äänen",
+    "commented": "Kommentoi",
+    "memberMotionsDesc": "Jäsenten avoimet aloitteet ja julkinen hallintoportaali.",
+    "openCount_one": "1 avoin",
+    "openCount_other": "{{count}} avointa",
+    "venueQueueDesc": "Tarkista ja vahvista tapahtumakalenterin ehdotetut tapahtumapaikat.",
+    "pendingCount_one": "1 odottaa",
+    "pendingCount_other": "{{count}} odottaa",
+    "annualReportDesc": "Luo ja tallenna yhdistyksen vuotuinen toimintakertomus.",
+    "lastYear": "Viimeisin: {{year}}",
+    "boardResolutionsDesc": "Kirjaa ja julkaise hallituksen päätökset ja äänestystulokset – lomake alla.",
+    "thisYearCount_one": "1 tänä vuonna",
+    "thisYearCount_other": "{{count}} tänä vuonna",
+    "agmDesc": "Esityslistan laatija, avoimet aloitteet, kokouskutsun tarkistuslista ja pöytäkirjalinkit.",
+    "grantsDesc": "Vuotuiset avustuskierrokset, hakemukset ja maksujen seuranta.",
+    "auditLogDesc": "Haettava loki alustan kaikista etuoikeutetuista toimista.",
+    "memberRegisterDesc": "Koko jäsenluettelo, vietävissä yhdistyksen kokouskutsun postitukseen."
+  },
+  "bulkEditBarMore": {
+    "leaveAsIs": "Jätä ennalleen",
+    "removeGenre": "Poista tyylilaji",
+    "public": "Julkinen",
+    "private": "Yksityinen"
+  },
+  "adminRadioViewMore": {
+    "feature": "Nosto",
+    "playlist": "Soittolista",
+    "stations": "Asemat",
+    "optOuts": "Kieltäytymiset",
+    "history": "Historia",
+    "openPlaylist": "Avaa soittolista",
+    "playlistSummaryTracks": "{{count}} kappaletta curated-rotaatiossa — muokkaa Soittolista-välilehdellä."
+  },
+  "tahtiRadioPlaylistPanel": {
+    "curatedRotationDescription": "Soi live-lähetysten välissä. Vain julkisia, valmiita kappaleita voi lisätä.",
+    "dragTracksDescription": "Muuta järjestystä vetämällä riviä tai rivin valikosta.",
+    "nowPlayingTrack": "Soi nyt: {{title}}",
+    "addTracks": "Lisää kappaleita",
+    "addTracksTitle": "Lisää Tahti Radioon",
+    "addTracksDescription": "Vain julkiset, valmiit kappaleet. Lisätyt menevät loppuun.",
+    "contentTypes": "Sisältötyypit",
+    "tracks": "Kappaleet",
+    "searchContent": "Hae sisältöä",
+    "searchTitleOrArtist": "Hae nimellä tai artistilla…",
+    "availableTracks": "Saatavilla olevat kappaleet",
+    "noTracksMatch": "Ei osumia haulle “{{query}}”.",
+    "noEligibleTracks": "Ei lisättäviä kappaleita.",
+    "adding": "Lisätään…",
+    "removeTrackTitle": "Poistetaanko rotaatiosta?",
+    "removeTrackDescription": "Poista “{{title}}” Tahti Radion soittolistasta.",
+    "removeTrackConfirm": "Poista",
+    "selectAllShown": "Valitse kaikki näkyvät",
+    "selectedCount_one": "{{count}} valittu",
+    "selectedCount_other": "{{count}} valittua",
+    "addedTracks_one": "{{count}} kappale lisätty.",
+    "addedTracks_other": "{{count}} kappaletta lisätty.",
+    "addedSome": "Lisättiin {{added}}/{{total}}. {{error}}"
+  },
+  "tahtiRadioPlaylistPanelLabels": {
+    "currentRotationLength": "Soittolista ({{length}})"
+  },
+  "adminAnnouncementsView": {
+    "chooseAShortMp3Wav": "Valitse lyhyt MP3-, WAV-, FLAC- tai AIFF-klippi.",
+    "afterEveryClip": "Jokaisen klipin jälkeen",
+    "everyNthClip": "Joka N:nnen klipin jälkeen",
+    "randomly": "Satunnaisesti"
+  },
+  "filesBrowserTab": {
+    "everyone": "Kaikki",
+    "anyGenre": "Mikä tahansa tyylilaji",
+    "anyType": "Mikä tahansa tyyppi"
+  },
+  "adminUsersViewMore": {
+    "allAccounts": "Kaikki tilit",
+    "members": "Jäsenet",
+    "nonMembers": "Ei-jäsenet"
+  },
+  "adminLogsViewMore": {
+    "auditEvents": "Tarkastustapahtumat",
+    "containerLogs": "Konttilokit",
+    "recentAudit": "Viimeisimmät tarkastukset",
+    "clientLogs": "Asiakaslokit"
+  },
+  "channelRotationPanelMore": {
+    "shuffle": "Satunnainen",
+    "inThisOrder": "Tässä järjestyksessä"
+  },
+  "selectsGenerateDialogMore": {
+    "addToTheEnd": "Lisää loppuun",
+    "replaceTheRotation": "Korvaa kierto"
+  },
+  "adminStorageViewMore": {
+    "storage": "Tallennustila",
+    "files": "Tiedostot"
+  },
+  "adminAddonsViewMore": {
+    "allAddOns": "Kaikki lisäosat"
+  },
+  "adminTopListsViewMore": {
+    "month": "Kuukausi",
+    "halfYear": "Puoli vuotta",
+    "allTime": "Kaikki ajat",
+    "byType": "Tyypin mukaan",
+    "byGenre": "Tyylilajin mukaan",
+    "mostListened": "Kuunnelluimmat",
+    "leastListened": "Vähiten kuunnellut"
+  },
+  "storageShared": {
+    "name": "Nimi",
+    "type": "Tyyppi",
+    "size": "Koko",
+    "length": "Kesto"
+  },
+  "supportTabMore": {
+    "needsReply": "Odottaa vastausta",
+    "open": "Avoin",
+    "inProgress": "Työn alla",
+    "resolved": "Ratkaistu"
+  },
+  "correctionsQueuePanelMore": {
+    "waiting": "Odottaa"
+  },
+  "announcementTrimDialogMore": {
+    "startS": "Alku (s)",
+    "endS": "Loppu (s)",
+    "fadeInS": "Häivytys sisään (s)",
+    "fadeOutS": "Häivytys ulos (s)"
+  },
+  "adminVendorsView": {
+    "confirmNonprofitCooperativeRegistrationStatus": "Vahvista yleishyödyllisen yhdistyksen tai osuuskunnan rekisteröinnin tila",
+    "reviewCollectingSocietyAgreements": "Käy läpi tekijänoikeusjärjestöjen sopimukset",
+    "confirmAnnualNonprofitActivityReport": "Vahvista vuotuisen toimintakertomuksen velvoitteet",
+    "decideCooperationTermsWithLocal": "Päätä yhteistyöehdoista paikallisten kulttuurijärjestöjen kanssa"
+  },
+  "addonCardLabels": {
+    "editName": "Muokkaa: {{name}}",
+    "publishAVersionOfName": "Julkaise versio: {{name}}",
+    "approveNameTheAuthorIs": "Hyväksy: {{name}} (tekijälle ilmoitetaan)",
+    "approveName": "Hyväksy: {{name}}",
+    "rejectName": "Hylkää: {{name}}",
+    "manageName": "Hallinnoi: {{name}}",
+    "deleteName": "Poista: {{name}}"
+  },
+  "adminStreamManagerPanelLabels": {
+    "listenToArtistname": "Kuuntele: {{artistName}}",
+    "showDetailsForArtistname": "Näytä tiedot: {{artistName}}",
+    "restartArtistname": "Käynnistä uudelleen: {{artistName}}",
+    "restartAudioForSlug": "Käynnistetäänkö äänet uudelleen: {{slug}}?",
+    "skipArtistname": "Ohita: {{artistName}}",
+    "pauseArtistname": "Keskeytä: {{artistName}}",
+    "resumeArtistname": "Jatka: {{artistName}}",
+    "takeArtistnameOffline": "Ota pois lähetyksestä: {{artistName}}",
+    "forceSlugOffline": "Pakotetaanko pois lähetyksestä: {{slug}}?",
+    "liveStreamsLength": "Livestriimit ({{length}})"
+  },
+  "filesBrowserTabLabels": {
+    "selectTitle": "Valitse: {{title}}",
+    "previewTitle": "Esikatsele: {{title}}",
+    "viewDetailsForTitle": "Näytä tiedot: {{title}}",
+    "viewDisplaynameSStorage": "Näytä tallennustila: {{displayName}}",
+    "deleteTitle": "Poista: {{title}}"
+  },
+  "agmTabLabels": {
+    "moveUpItemlabel": "Siirrä ylös: {{itemLabel}}",
+    "moveDownItemlabel": "Siirrä alas: {{itemLabel}}",
+    "attendanceAttendancecountRecorded": "Läsnäolo ({{attendanceCount}} kirjattu)",
+    "editStateOfTitle": "Muokkaa tilaa: {{title}}",
+    "agendaItemField": "Esityslistan kohta {{position}}",
+    "editAgendaItem": "Muokkaa kohtaa {{position}}: {{itemLabel}}",
+    "removeAgendaItem": "Poista kohta {{position}}: {{itemLabel}}"
+  },
+  "channelRotationPanelLabels": {
+    "moveTitleUp": "Siirrä ylös: {{title}}",
+    "moveTitleDown": "Siirrä alas: {{title}}",
+    "saveSlugSRotation": "Tallenna kierto: {{slug}}"
+  },
+  "installsPanelLabels": {
+    "nothingInstalledOnSurfaceYet": "Pinnalle ”{{surface}}” ei ole vielä asennettu mitään.",
+    "enableNameOnSurface": "Ota käyttöön: {{name}} ({{surface}})",
+    "moveNameUp": "Siirrä ylös: {{name}}",
+    "moveNameDown": "Siirrä alas: {{name}}",
+    "removeNameFromSurface": "Poista: {{name}} ({{surface}})"
+  },
+  "adminUserEditPanelLabels": {
+    "viewDisplaynameProfilePicture": "Näytä profiilikuva: {{displayName}}",
+    "messageDisplayname": "Lähetä viesti: {{displayName}}",
+    "viewDisplaynameSProfile": "Näytä profiili: {{displayName}}"
+  },
+  "agendaItemRowLabels": {
+    "moveUpTitle": "Siirrä ylös: {{title}}",
+    "moveDownTitle": "Siirrä alas: {{title}}",
+    "editItemPositionTitle": "Muokkaa kohtaa {{position}}: {{title}}",
+    "removeItemPositionTitle": "Poista kohta {{position}}: {{title}}"
+  },
+  "selectsTabLabels": {
+    "currentRotationLength": "Nykyinen kierto ({{length}})",
+    "previewTitle": "Esikatsele: {{title}}"
+  },
+  "adminRadioViewLabels": {
+    "currentRotationLength": "Nykyinen kierto ({{length}})",
+    "eligibleChannelsLength": "Kelpoiset kanavat ({{length}})",
+    "optedOutLength": "Kieltäytyneet ({{length}})"
+  },
+  "adminMissedShowsViewLabels": {
+    "markTitleAsReviewing": "Merkitse tarkistettavaksi: {{title}}",
+    "markTitleAsActioned": "Merkitse käsitellyksi: {{title}}",
+    "dismissTitle": "Ohita: {{title}}"
+  },
+  "adminGrantCycleViewLabels": {
+    "eligibleMinUnits": "Kelpoiset ≥{{MIN_UNITS}}",
+    "noArtistActivityInYear": "Ei artistitoimintaa vuonna {{year}}",
+    "disbursedGrantcountRecipients": "Maksettu · {{grantCount}} saajaa"
+  },
+  "adminAnnouncementsViewLabels": {
+    "enableTitle": "Ota käyttöön: {{title}}",
+    "previewTitle": "Esikatsele: {{title}}"
+  },
+  "storageOverviewTabLabels": {
+    "storageUsedByDisplayname": "Tallennustilan käyttö: {{displayName}}",
+    "viewDisplaynameSFiles": "Näytä tiedostot: {{displayName}}"
+  },
+  "adminStorageSharedLabels": {
+    "editQuotaForDisplayname": "Muokkaa kiintiötä: {{displayName}}",
+    "quotaInMbForDisplayname": "Kiintiö megatavuina: {{displayName}}"
+  },
+  "internetRadioPresetsPanelLabels": {
+    "internetRadioListenPageDefaults": "Nettiradio — Kuuntele-sivun oletukset ({{length}})",
+    "editName": "Muokkaa: {{name}}"
+  },
+  "grantsTabLabels": {
+    "viewYearGrants": "Näytä vuoden {{year}} avustukset"
+  },
+  "legalHoldControlLabels": {
+    "releaseHoldTitle": "Vapauta pito: {{title}}",
+    "legalHoldTitle": "Oikeudellinen pito: {{title}}"
+  },
+  "electionCandidatesLabels": {
+    "candidatesTitle": "Ehdokkaat: {{title}}",
+    "candidatesInTitle": "Ehdokkaat: {{title}}"
+  },
+  "electionActionsLabels": {
+    "editElectionTitle": "Muokkaa vaalia: {{title}}",
+    "cancelElectionTitle": "Peru vaali: {{title}}"
+  },
+  "adminNewsViewLabels": {
+    "editHeadline": "Muokkaa: {{headline}}",
+    "deleteHeadline": "Poista: {{headline}}"
+  },
+  "rotationReleaseLibraryLabels": {
+    "addTracktitleToTheRotation": "Lisää kiertoon: {{trackTitle}}"
+  },
+  "channelTracksPanelLabels": {
+    "editTitle": "Muokkaa: {{title}}"
+  },
+  "stationHealthCellLabels": {
+    "testNameStream": "Testaa striimi: {{name}}"
+  },
+  "meetingRecordPanelsLabels": {
+    "removeDeclarationDisplayname": "Poista ilmoitus: {{displayName}}"
+  },
+  "governanceDocumentRowLabels": {
+    "renameLabel": "Nimeä uudelleen: {{label}}"
+  },
+  "auditorsPanelLabels": {
+    "endTermName": "Päätä kausi: {{name}}"
+  },
+  "discussionsAdminPanelLabels": {
+    "editTitle": "Muokkaa: {{title}}"
+  },
+  "endBoardTermFormLabels": {
+    "endTermEarlyDisplayname": "Päätä kausi ennenaikaisesti: {{displayName}}"
+  },
+  "electionResultFormLabels": {
+    "electedDisplayname": "Valittu: {{displayName}}"
+  },
+  "ledgerPanelLabels": {
+    "noLedgerEntriesForYear": "Ei kirjanpitomerkintöjä vuodelle {{year}}"
+  },
+  "fanSubPayoutQueueLabels": {
+    "retryPayoutToArtistdisplayname": "Yritä maksua uudelleen: {{artistDisplayName}}"
+  },
+  "communityStatsPanelLabels": {
+    "chatMessagesDaysDays": "Chat-viestit, {{DAYS}} päivää"
+  },
+  "announcementTrimDialogLabels": {
+    "originalUploadOfTitle": "Alkuperäinen lataus: {{title}}"
+  },
+  "adminVendorsViewLabels": {
+    "theBlockerListAboveUses": "Yllä oleva estelista käyttää vain kirjattua tilaa. {{statusError}}"
+  },
+  "adminStorageUserViewLabels": {
+    "previewTitle": "Esikatsele: {{title}}"
+  },
+  "adminStationSectionsLabels": {
+    "builtInCatalogLength": "Sisäänrakennettu luettelo ({{length}})"
+  },
+  "adminDashboardViewLabels": {
+    "liveNowLength": "Livenä nyt ({{length}})"
+  },
+  "adminOrphanPagesViewText": {
+    "orphanPages": "Orpot sivut",
+    "pagesWithNoMenuEntry": "Sivut, joilla ei ole valikkokohtaa."
+  },
+  "adminStreamManagerPanelFields": {
+    "restart": "Käynnistä uudelleen",
+    "takeOffline": "Ota pois lähetyksestä"
+  },
+  "radioStationSuggestionsTabText": {
+    "listenerSuggestedInternetRadioStations": "Kuuntelijoiden ehdottamat nettiradioasemat Widgetit-kauppaan — hyväksy lisätäksesi ne yhteiseen luetteloon.",
+    "noteToTheListenerOptional": "Viesti kuuntelijalle (valinnainen)"
+  },
+  "artworkPresetUploadDialogFields": {
+    "image": "Kuva",
+    "jpgPngWebpOrGif": "JPG, PNG, WebP tai GIF"
+  },
+  "rotationReleaseLibraryText": {
+    "fromTheirReleases": "Heidän julkaisuistaan"
+  },
+  "tahtiRotationPlaylistEditorText": {
+    "tahtiRadioRotationPlaylist": "Tahti Radion kiertosoittolista",
+    "trackCount_one": "{{count}} kappale",
+    "trackCount_other": "{{count}} kappaletta",
+    "totalDuration": "{{duration}} yhteensä",
+    "onAir": "Soi nyt",
+    "upNext": "Seuraavana",
+    "moveToTop": "Siirrä alkuun",
+    "moveUp": "Siirrä ylös",
+    "moveDown": "Siirrä alas",
+    "moveToBottom": "Siirrä loppuun"
+  },
+  "cronHistoryDialogText": {
+    "close": "Sulje"
+  },
+  "adminActivityViewFields": {
+    "allActivity": "Kaikki toiminta"
+  },
+  "publishDialogFields": {
+    "widgetBundle": "Widget-paketti"
+  },
+  "correctionsQueuePanelFields": {
+    "waiting": "Odottaa"
+  },
+  "adminUserEngagementPanelLabels": {
+    "noAdjustmentsInYear": "Ei oikaisuja vuonna {{year}}"
+  },
+  "adminChannelKindControlLabels": {
+    "channelTypeForSlug": "Kanavan tyyppi: {{slug}}"
+  },
+  "adminGateLabels": {
+    "signedInAsUsernameBut": "Kirjautuneena käyttäjänä @{{username}}, mutta tällä tilillä ei ole hallituksen roolia."
+  },
+  "containerLogsPanelText": {
+    "couldNotReachTheLogging": "Lokipalvelimeen ei saatu yhteyttä. Se voi olla alhaalla, tai tämä ympäristö ei tavoita sitä lähiverkossa."
+  },
+  "annualReportActionsFields": {
+    "noMeetingNamed": "Ei kokousta nimellä"
+  },
+  "addonCardText": {
+    "defaultOn": "Oletuksena päällä"
+  },
+  "boardTermsPanelText": {
+    "boardTerms": "Hallituksen toimikaudet"
+  },
+  "adminStreamManagerPanelStates": {
+    "collapseStreams": "Pienennä virrat",
+    "expandStreams": "Laajenna virrat",
+    "collapseLiveStreams": "Pienennä livevirrat",
+    "expandLiveStreams": "Laajenna livevirrat",
+    "rotation": "Rotaatio",
+    "liveBroadcast": "Livelähetys"
+  },
+  "adminAnnouncementsViewStates": {
+    "uploadingAnnouncement": "Ladataan kuulutusta…",
+    "announcementClip": "Kuulutusklippi",
+    "uploading": "Ladataan…",
+    "chooseAudio": "Valitse ääni"
+  },
+  "adminRadioViewStates": {
+    "streamLive": "Virta livenä",
+    "streamOffline": "Virta pois päältä",
+    "tahtiRadioIsBroadcastingThe": "Tahti Radio lähettää jäsenrotaatiota tai vierailevaa livekanavaa.",
+    "theTahtiRadioStreamIs": "Tahti Radion virta ei ole juuri nyt käytettävissä.",
+    "pauseTahtiRadioStream": "Keskeytä Tahti Radion virta",
+    "playTahtiRadioStream": "Toista Tahti Radion virta"
+  },
+  "announcementTrimDialogStates": {
+    "rendering": "Renderöidään…",
+    "renderTrim": "Renderöi leikkaus"
+  },
+  "selectsGenerateDialogStates": {
+    "replaceRotation": "Korvaa rotaatio",
+    "addTracks": "Lisää kappaleita",
+    "noNewTracks": "Ei uusia lisättäviä kappaleita: jokainen soitettava kärkikappale on jo rotaatiossa.",
+    "replacedRotation_one": "Rotaatio korvattiin {{count}} kappaleella kärkilistalta.",
+    "replacedRotation_other": "Rotaatio korvattiin {{count}} kappaleella kärkilistalta.",
+    "addedTracks_one": "Lisättiin {{count}} kappale kärkilistalta.",
+    "addedTracks_other": "Lisättiin {{count}} kappaletta kärkilistalta."
+  },
+  "selectsTabStates": {
+    "stopStream": "Pysäytä virta",
+    "bringStreamOnline": "Käynnistä virta",
+    "streamStarting": "Virta käynnistyy",
+    "streamOffline": "Virta pois päältä",
+    "theRotationServiceIsBeing": "Rotaatiopalvelua käynnistetään.",
+    "theStreamIsUnavailableRecovery": "Virta ei ole käytettävissä. Palautusta yritetään automaattisesti.",
+    "pauseTahtiSelectsStream": "Keskeytä Tahti Selects -virta",
+    "playTahtiSelectsStream": "Toista Tahti Selects -virta",
+    "pause": "Tauko",
+    "listen": "Kuuntele",
+    "nowPlaying": "Nyt soi",
+    "playbackState": "Toiston tila",
+    "connectingRotation": "Yhdistetään rotaatiota…",
+    "noActiveTrack": "Ei aktiivista kappaletta",
+    "deselectItem": "Poista valinta: {{title}}",
+    "selectItem": "Valitse: {{title}}"
+  },
+  "channelRotationPanelStates": {
+    "loading": "Ladataan…",
+    "openRotation": "Avaa rotaatio"
+  },
+  "channelTracksPanelStates": {
+    "loading": "Ladataan…",
+    "openTracks": "Avaa kappaleet"
+  },
+  "rotationReleaseLibraryStates": {
+    "adding": "Lisätään…",
+    "add": "Lisää"
+  },
+  "adminUserEditPanelStates": {
+    "accountSuspendedTheyWereEmailed": "Tili jäädytetty. Käyttäjälle lähetettiin perustelusi sähköpostilla.",
+    "accountRestoredTheyWereEmailed": "Tili palautettu. Käyttäjälle lähetettiin kirjautumislinkki sähköpostilla.",
+    "artist": "Artisti",
+    "listener": "Kuuntelija",
+    "chargesEnabled": "Veloitukset käytössä",
+    "notReady": "Ei valmis",
+    "yes": "Kyllä",
+    "no": "Ei",
+    "restoreAccount": "Palauta tili",
+    "suspendAccount": "Jäädytä tili"
+  },
+  "adminUserDeletePanelStates": {
+    "deleting": "Poistetaan…",
+    "deleteAccount": "Poista tili"
+  },
+  "adminUserEngagementPanelStates": {
+    "adding": "Lisätään…",
+    "addAdjustment": "Lisää korjaus"
+  },
+  "adminAddonsViewStates": {
+    "noAddOnsNeedReview": "Yksikään lisäosa ei odota tarkistusta juuri nyt.",
+    "noAddOnsRegisteredFor": "Tälle tyypille ei ole vielä rekisteröity lisäosia."
+  },
+  "adminI18nViewStates": {
+    "adding": "Lisätään…",
+    "addLanguage": "Lisää kieli",
+    "importing": "Tuodaan…",
+    "translationCsv": "Käännös-CSV",
+    "chooseCsv": "Valitse CSV"
+  },
+  "adminNewsViewStates": {
+    "unpublish": "Peru julkaisu",
+    "publish": "Julkaise",
+    "publishing": "Julkaistaan…"
+  },
+  "adminStorageUserViewStates": {
+    "stash": "Varasto",
+    "tracks": "Kappaleet",
+    "public": "Julkinen",
+    "private": "Yksityinen"
+  },
+  "adminTestNotificationPanelStates": {
+    "sending": "Lähetetään…",
+    "sendTest": "Lähetä testi"
+  },
+  "adminTopListsViewStates": {
+    "noMatchingTopListEntries": "Ei vastaavia kärkilistan merkintöjä",
+    "noListensYet": "Ei vielä kuunteluja",
+    "tryAnotherSearchPeriodOr": "Kokeile toista hakua, jaksoa tai ryhmittelyä.",
+    "noListensRecordedForThis": "Tältä jaksolta ei ole vielä kuunteluja."
+  },
+  "adminVendorsViewStates": {
+    "live": "Live",
+    "blockingLaunch": "Estää julkaisun"
+  },
+  "adminVenuesViewStates": {
+    "unverify": "Peru vahvistus",
+    "verify": "Vahvista"
+  },
+  "internetRadioPresetsPanelStates": {
+    "enabledForEveryone": "Käytössä kaikille",
+    "off": "Pois",
+    "disable": "Poista käytöstä",
+    "enableForEveryone": "Ota käyttöön kaikille",
+    "editStation": "Muokkaa asemaa",
+    "addInternetRadioStation": "Lisää nettiradioasema"
+  },
+  "stationHealthCellStates": {
+    "testing": "Testataan…",
+    "test": "Testaa"
+  },
+  "installsPanelStates": {
+    "enabled": "Käytössä",
+    "disabled": "Ei käytössä"
+  },
+  "publishDialogStates": {
+    "chooseAnotherFile": "Valitse toinen tiedosto",
+    "chooseBundle": "Valitse paketti",
+    "publishing": "Julkaistaan…",
+    "publishForReview": "Lähetä tarkistettavaksi"
+  },
+  "registerDialogStates": {
+    "changesTheNameDescriptionAuthor": "Muuttaa nimen, kuvauksen, tekijän, kannen ja kategoriat. Tunniste ja tyyppi pysyvät rekisteröidyn mukaisina.",
+    "createsADraftAddOn": "Luo lisäosan luonnoksen. Se pysyy piilossa kaikkialla, kunnes pakettiversio on julkaistu (kortin latauspainike) ja hyväksytty."
+  },
+  "fanSubArtistsPanelStates": {
+    "onboarding": "Käyttöönotossa",
+    "notConnected": "Ei yhdistetty"
+  },
+  "fanSubPayoutQueueStates": {
+    "failed": "Epäonnistui",
+    "pending": "Odottaa",
+    "retrying": "Yritetään uudelleen…",
+    "retry": "Yritä uudelleen"
+  },
+  "ledgerPanelStates": {
+    "recordedAsACost": "Kirjattu kuluksi.",
+    "recordedAsIncome": "Kirjattu tuloksi.",
+    "cancelEntry": "Peru merkintä",
+    "addEntry": "Lisää merkintä"
+  },
+  "betaTabStates": {
+    "approving": "Hyväksytään…",
+    "approve": "Hyväksy"
+  },
+  "radioSubmissionsTabStates": {
+    "loading": "Ladataan…",
+    "play": "Toista"
+  },
+  "workersPanelStates": {
+    "online": "Verkossa",
+    "offline": "Offline"
+  },
+  "filesBrowserTabStates": {
+    "public": "Julkinen",
+    "private": "Yksityinen",
+    "selectNone": "Poista valinnat",
+    "selectAllShown": "Valitse kaikki näkyvät",
+    "noFilesMatchTheseFilters": "Yksikään tiedosto ei vastaa näitä suodattimia",
+    "noFilesYet": "Ei vielä tiedostoja"
+  },
+  "storageSharedStates": {
+    "public": "Julkinen",
+    "private": "Yksityinen"
+  },
+  "discussionsAdminPanelStates": {
+    "opening": "Avataan…",
+    "openTopic": "Avaa aihe",
+    "saving": "Tallennetaan…",
+    "save": "Tallenna",
+    "open": "Avoin",
+    "closed": "Suljettu",
+    "topicUnpinned": "Aiheen kiinnitys poistettu.",
+    "topicPinned": "Aihe kiinnitetty.",
+    "unpin": "Irrota",
+    "pin": "Kiinnitä",
+    "topicClosedToRepliesIts": "Aihe suljettu vastauksilta. Sen seuraajille kerrotaan.",
+    "topicReopened": "Aihe avattu uudelleen.",
+    "close": "Sulje",
+    "reopen": "Avaa uudelleen"
+  },
+  "auditorsPanelStates": {
+    "auditor": "Tilintarkastaja",
+    "operationsInspector": "Toiminnantarkastaja",
+    "serving": "Tehtävässä",
+    "notServing": "Ei tehtävässä"
+  },
+  "correctionsQueuePanelStates": {
+    "noRequestsAreWaiting": "Pyyntöjä ei odota",
+    "noCorrectionRequestsYet": "Ei vielä korjauspyyntöjä"
+  },
+  "governanceDocumentRowStates": {
+    "published": "Julkaistu",
+    "draft": "Luonnos",
+    "restore": "Palauta",
+    "archive": "Arkistoi",
+    "restoreItem": "Palauta: {{label}}",
+    "archiveItem": "Arkistoi: {{label}}"
+  },
+  "agendaItemsPanelStates": {
+    "adding": "Lisätään…",
+    "addToTheAgenda": "Lisää asialistalle"
+  },
+  "agmTabStates": {
+    "recording": "Kirjataan…",
+    "record": "Kirjaa",
+    "creating": "Luodaan…",
+    "createMeeting": "Luo kokous",
+    "uploadedPendingApproval": "Ladattu, odottaa hyväksyntää",
+    "notUploaded": "Ei ladattu",
+    "replaceFile": "Vaihda tiedosto",
+    "uploadFile": "Lataa tiedosto",
+    "advisory": "Neuvoa-antava",
+    "binding": "Sitova",
+    "publishing": "Julkaistaan…",
+    "addDocument": "Lisää asiakirja"
+  },
+  "annualReportFilingFormStates": {
+    "changeFiling": "Muuta ilmoitusta",
+    "recordFiling": "Kirjaa ilmoitus"
+  },
+  "meetingRecordPanelsStates": {
+    "recused": "Jäävätty",
+    "tookPart": "Osallistui",
+    "recording": "Kirjataan…",
+    "recordDeclaration": "Kirjaa ilmoitus"
+  },
+  "reportsTabStates": {
+    "generating": "Luodaan…",
+    "generateReport": "Luo raportti"
+  },
+  "artworkPresetUploadDialogStates": {
+    "chooseAnotherImage": "Valitse toinen kuva",
+    "chooseImage": "Valitse kuva",
+    "uploading": "Ladataan…",
+    "upload": "Lataa"
+  },
+  "cronOutcome": {
+    "running": "Käynnissä",
+    "success": "Onnistui",
+    "failed": "Epäonnistui",
+    "runHistory": "Ajohistoria: {{job}}"
+  },
+  "a11yNamed": {
+    "edit": "Muokkaa: {{name}}",
+    "removeArtworkN": "Poista kuva {{n}}",
+    "addNToRotation": "Lisää {{n}} rotaatioon"
+  },
+  "adminUserRestrictionsFields": {
+    "duration": "Kesto"
+  },
+  "adminUserDeletePanelText": {
+    "title": "Poistetaanko tili: {{name}}?",
+    "body": "Tämä anonymisoi tilin ja lopettaa sen laskutuksen pysyvästi. Vahvista kirjoittamalla käyttäjänimi {{username}}."
+  },
+  "batch51": {
+    "memberNumberWhole": "Jäsennumeron on oltava positiivinen kokonaisluku.",
+    "reasonBeforeSuspend": "Lisää syy ennen tilin jäädyttämistä.",
+    "notAMember": "Ei jäsen",
+    "mailStatsUnavailable": "Sähköpostitilastoja ei ole saatavilla",
+    "inTheInbox": "{{count}} saapuneissa",
+    "busiest": "Vilkkain {{date}}: {{count}}"
+  },
+  "batch52": {
+    "endsBroadcast": "Tämä päättää lähetyksen heti. Artistille ilmoitetaan, että hallitus otti sen pois lähetyksestä."
+  },
+  "selectsTabLeftovers": {
+    "inRotation": "Rotaatiossa",
+    "selected": "Valittu"
+  },
+  "associationEditPanelLeftovers": {
+    "name": "Nimi",
+    "businessId": "Y-tunnus",
+    "registerNumber": "Rekisterinumero",
+    "domicile": "Kotipaikka",
+    "contactEmail": "Yhteyssähköposti",
+    "postalAddress": "Postiosoite",
+    "website": "Verkkosivusto",
+    "businessIdFormat": "Y-tunnuksen on oltava muotoa 1234567-8."
+  },
+  "batch56": {
+    "artworkAdded": "Kansikuva lisätty."
+  },
+  "batch57": {
+    "hiddenOrUnavailable": "Piilotettu tai ei saatavilla",
+    "noChannel": "Ei kanavaa",
+    "noFinancialData": "Ei taloustietoja",
+    "anonymous": "Nimetön",
+    "storageDetailsUnavailable": "Tallennustietoja ei ole saatavilla",
+    "noGenre": "Ei genreä",
+    "updateFailed": "Päivitys epäonnistui",
+    "fanSubArtistsUnavailable": "Fanitilausten artistit eivät ole saatavilla"
+  },
+  "batch58": {
+    "giveItemTitle": "Anna kohteelle otsikko",
+    "businessIdFormat": "Y-tunnuksen on oltava muotoa 1234567-8",
+    "termEndAfterStart": "Kauden on päätyttävä alkamisensa jälkeen",
+    "auditorNotFound": "Tilintarkastajaa ei löytynyt",
+    "boardTermNotFound": "Hallituskautta ei löytynyt",
+    "termShortenedNotExtended": "Kautta voi lyhentää, ei pidentää",
+    "tellMemberDecision": "Kerro jäsenelle, mitä päätettiin",
+    "correctionNotFound": "Korjauspyyntöä ei löytynyt",
+    "requestAlreadyAnswered": "Tähän pyyntöön on jo vastattu",
+    "giveDocumentTitle": "Anna asiakirjalle otsikko",
+    "documentLegalHold": "Asiakirja on säilytyskiellossa, eikä sitä voi muuttaa",
+    "oneChair": "Puheenjohtajia on yksi",
+    "electionNoChanges": "Tähän vaaliin ei voi enää tehdä muutoksia",
+    "chooseWhoElected": "Valitse, ketkä tulivat valituiksi",
+    "giveHoldReason": "Anna säilytyskiellon syy"
+  },
+  "adminCoopText": {
+    "importCsvFor": "Tuo CSV — {{language}}",
+    "sumCheckOk": "Summatarkistus: jaot = potti sentilleen suurimman jäännöksen menetelmällä.",
+    "sumCheckOff": "Summatarkistus: jaot ≠ potti sentilleen suurimman jäännöksen menetelmällä.",
+    "agmNoticeLaw": "Yhdistyslaki (24 §) edellyttää kirjallista kutsua kaikille jäsenille vähintään seitsemän päivää ennen vuosikokousta. Kutsussa on mainittava päivämäärä, paikka ja asialista.",
+    "auditAttribution": "Jokainen hallinnon äänestys ja kommentti kirjataan sen tehneelle tilille, ja tarkastuslokiin jää asiayhteys.",
+    "openAuditLog": "Avaa koko tarkastusloki →",
+    "nominationsClosed": "Ehdollepano suljettu",
+    "nominationsOpen": "Ehdollepano auki",
+    "startsLater": "Alkaa myöhemmin",
+    "ended": "Päättynyt",
+    "deputyRole": "Vara-{{role}}",
+    "pendingAndFailed": "Odottavat ja epäonnistuneet",
+    "failed": "Epäonnistuneet",
+    "pending": "Odottavat",
+    "scopeListener": "Kuuntelija (Discover)",
+    "scopeArtist": "Artisti (kanava)",
+    "scopeAdmin": "Admin-pinta"
+  },
+  "adminVendorsViewBatch30": {
+    "fiberIspName": "Kuituoperaattori",
+    "fiberIspService": "Yrityskuitu (symmetrinen gigabitti, kiinteä IP)",
+    "fiberIspBlocker": "Vahvista tuotantoyhteys, kiinteä IP, tukiyhteyshenkilö ja varayhteystesti.",
+    "upcloudService": "VPS / objektitallennus, katastrofipalautus",
+    "upcloudBlocker": "Vahvista tuotantotili, R2-/varmuuskopioiden omistajuus, palautustesti ja tietojenkäsittelysopimus.",
+    "stripeService": "Maksut — alusta ja Connect-tilitykset",
+    "stripeBlocker": "Vahvista tuotantoavaimet, webhookin allekirjoitussalaisuus, Connect-tilitykset ja tietojenkäsittelysopimus.",
+    "domainRegistrarName": "Verkkotunnusvälittäjä",
+    "domainRegistrarService": "tahti.live-DNS",
+    "domainRegistrarBlocker": "Vahvista verkkotunnuksen omistajuus, uusimisoikeudet, DNS-tietueet ja häiriöyhteyshenkilö.",
+    "mixcloudService": "OAuth / arkiston lataukset",
+    "mixcloudBlocker": "Vahvista tuotannon OAuth-takaisinkutsu, oikeudet ja tietojenkäsittelysopimus.",
+    "revelatorService": "DSP-jakelu — ISRC-rekisteröinti, rojaltien haku",
+    "revelatorBlocker": "Allekirjoita tuotannon jakelusopimus ja luo tuotannon API-avain Revelatorin kumppanihallinnassa, ja aseta se sitten jakelupalvelun asetuksiin — Studio → Jakelu lukee sen fetchRevelatorBilling/payAndSubmitToRevelator-kutsuilla ja näyttää jokaisen julkaisun tilana \"not submitted\", kunnes avain on asetettu.",
+    "emailProviderName": "Sähköpostipalvelu",
+    "emailProviderService": "SMTP, uutiskirjeiden lähetys, palautusviestien webhook",
+    "emailProviderBlocker": "Tuotannon SMTP-tunnukset, lähettäjän verkkotunnus, palautusviestien webhook ja tietojenkäsittelysopimus puuttuvat.",
+    "hcaptchaService": "Bottisuojaus rekisteröitymisessä ja kirjautumisessa",
+    "hcaptchaBlocker": "Vahvista tuotannon site- ja secret-avaimet ja varmista, että virhetilanteessa pääsy estetään.",
+    "bandcampService": "Omien julkaisujen tuonti arkistoon",
+    "bandcampBlocker": "Tuonnin kirjoitusrajapinta ja palveluntarjoajan hyväksyntä puuttuvat vielä sisar-API:sta.",
+    "soundcloudService": "Omien ladattavien kappaleiden tuonti arkistoon",
+    "soundcloudBlocker": "Vahvista tuotannon OAuth-sovellus, latausoikeudet, takaisinkutsu ja tietojenkäsittelysopimus.",
+    "googleDriveService": "Tuonti pilvitallennuksesta arkistoon",
+    "googleDriveBlocker": "Vahvista tuotannon OAuth-sovellus, tallennusoikeudet, takaisinkutsu ja tietojenkäsittelysopimus.",
+    "autoPostService": "Lähetysten ja julkaisujen automaattiset tiedotteet",
+    "autoPostBlocker": "Sovelluksen tarkistus palveluntarjoajalla, julkaisutunnukset ja palvelinpuolen julkaisusopimus puuttuvat.",
+    "acoustidService": "Kappaleiden sormenjälki- ja metatietohaku",
+    "acoustidBlocker": "Vahvista tuotannon API-avain, käyttörajat, lähdemaininta ja tietosuojaehdot.",
+    "revelatorAction": "Yhdistyksen oma tili (katso Integraatiot alla) — tämä on ainoa jakelutoimittaja, jonka määritämme keskitetysti, ei artistikohtaisesti.",
+    "discogsAction": "Meiltä ei tarvita tiliä — artisti lähettää oman julkaisunsa Discogsin \"Submit a new release\" -lomakkeella viennin jälkeen. Studio → Jakelu → Oppaat sisältää tarkat ohjeet ja valmiiksi täytettyjen tietojen kopiointipainikkeen.",
+    "musicbrainzAction": "Kuten Discogs — omatoiminen, ei toimittajatiliä. Studio → Jakelu -näkymän julkaisueditori opastaa artistin läpi ja kopioi esitäytetyt tiedot.",
+    "spotifyAction": "Ei toimittajatiliä — kun Revelator-toimitus merkitsee julkaisun toimitetuksi (\"delivered\"), artisti ottaa oman profiilinsa haltuun osoitteessa artists.spotify.com. Meidän tarvitsee vain pitää Revelator-toimitus toiminnassa.",
+    "appleMusicAction": "Sama malli kuin Spotifyssa — artisti ottaa profiilinsa haltuun osoitteessa artists.apple.com DSP-toimituksen jälkeen.",
+    "youtubeAction": "Sama malli — artisti pyytää Official Artist Channel -kanavaa suoraan YouTubelta; meidän puolellamme ei tarvita toimittaja-asetuksia.",
+    "needsLegalReview": "Vaatii juridisen tarkistuksen",
+    "needsBoardDecision": "Vaatii hallituksen päätöksen",
+    "registrationDetail": "Varmista, että nykyinen rekisteröinti (esim. yhdistysrekisteri/osuuskuntarekisteri Patentti- ja rekisterihallituksessa, PRH) on voimassa, säännöt ovat ajan tasalla ja rekisteröidyt vastuuhenkilöt vastaavat nykyistä hallitusta.",
+    "collectingSocietyDetail": "Varmista, että jäsenyys ja raportointi Teoston ja Gramexin kanssa (katso sovelluksen ohjeet kohdasta Studio → Jakelu → Oppaat) kattaa yhdistyksen nykyisen toiminnan, ei vain yksittäisiä artisteja.",
+    "annualReportDetail": "Tarkista hallituksen tilintarkastajalta tai toiminnantarkastajalta, mitä vuosikertomuksen generaattori (Hallinto → Vuosikertomuksen generaattori) tarvitsee lakisääteisten ilmoitusvelvoitteiden täyttämiseen.",
+    "cooperationTermsDetail": "Yhteistuotetuissa tapahtumissa tai yhteisissä tiloissa muiden paikallisten kulttuurijärjestöjen kanssa sovi, kuka vastaa vakuutuksista ja vastuista, ja kirjaa sopimus — tämä työkalu ei voi laatia tai tarkistaa sitä.",
+    "verifyBeforeLive": "Tarkista ennen käyttöönottoa",
+    "launchCheck": "Julkaisutarkistus:",
+    "launchBlockers_one": "{{count}} julkaisun este",
+    "launchBlockers_other": "{{count}} julkaisun estettä",
+    "checksPending_one": "{{count}} tarkistus kesken",
+    "checksPending_other": "{{count}} tarkistusta kesken"
+  },
+  "announcementTrimDialogBatch31": {
+    "title": "Rajaa {{title}}",
+    "setClipEnd": "Aseta, mihin leike päättyy.",
+    "originalLength": "Alkuperäinen on {{seconds}} s pitkä."
+  },
+  "selectsTabBatch31": {
+    "starting": "Käynnistetään…",
+    "streamLive": "Lähetys käynnissä",
+    "broadcasting": "Tahti Selects lähettää kuratoitua rotaatiota.",
+    "typeReleases": "Julkaisut",
+    "typeCollections": "Kokoelmat",
+    "typePlaylists": "Soittolistat",
+    "noMatch": "Haulla “{{query}}” ei löytynyt julkisia arkistokappaleita.",
+    "noEligible": "Kelvollisia arkistokappaleita ei löytynyt.",
+    "adding": "Lisätään…"
+  },
+  "publishDialogBatch31": {
+    "title": "Julkaise lisäosan {{name}} versio",
+    "versionFormat": "Käytä muotoa 1.0.0",
+    "bundleHint": "Yksi .js- tai .mjs-tiedosto.",
+    "tooBig": "Tiedoston koko on {{size}}; paketti voi olla enintään 2 Mt."
+  },
+  "adminUserRestrictionsPanelBatch31": {
+    "typeLogin": "Kirjautuminen",
+    "typeUpload": "Lataukset",
+    "typeLiveShowBooking": "Livelähetysten varaus",
+    "helpLogin": "Estää kirjautumisen ja kirjaa tilin ulos kaikilla laitteilla. Ilmoitusta ei lähetetä.",
+    "helpUpload": "Estää lataukset ja tuonnit (SoundCloud, Google Drive, hearthis.at, Mixcloud, Spotify) sekä editorin kappaleet. Käyttäjälle ilmoitetaan syy, ja uudelleen kun poistat rajoituksen.",
+    "helpLiveShowBooking": "Estää livelähetysten ajastamisen ja keikkapaikkojen esitysten varaamisen. Käyttäjälle ilmoitetaan syy, ja uudelleen kun poistat rajoituksen.",
+    "untilLiftedOption": "Kunnes poistetaan",
+    "days_one": "{{count}} päivä",
+    "days_other": "{{count}} päivää",
+    "oneYear": "1 vuosi",
+    "since": "Alkaen {{date}}",
+    "liftedOn": "poistettu {{date}}",
+    "until": "{{date}} asti",
+    "expired": "päättyi {{date}}",
+    "untilLifted": "kunnes poistetaan",
+    "byUser": "asettanut @{{username}}",
+    "liftType": "Poista rajoitus: {{type}}",
+    "pastRestrictions_one": "Aiemmat rajoitukset ({{count}})",
+    "pastRestrictions_other": "Aiemmat rajoitukset ({{count}})"
+  },
+  "storageSharedBatch32": {
+    "localDisk": "Paikallinen levy",
+    "objectStorageR2": "Objektitallennus (R2)",
+    "notTrackedYet": "Ei vielä seurannassa",
+    "titleUsed": "{{title}}: käytetty"
+  },
+  "storageOverviewTabBatch32": {
+    "unlimitedQuota": "rajaton kiintiö",
+    "totalUsage": "Käyttö yhteensä",
+    "breakdownLabel": "Tallennustila tiedostotyypeittäin, yhteensä {{total}}",
+    "usedOfQuota": "{{used}} / {{quota}}"
+  },
+  "filesBrowserTabBatch32": {
+    "updatedFiles_one": "Päivitettiin {{count}} tiedosto.",
+    "updatedFiles_other": "Päivitettiin {{count}} tiedostoa.",
+    "deletedFiles_one": "Poistettiin {{count}} tiedosto.",
+    "deletedFiles_other": "Poistettiin {{count}} tiedostoa.",
+    "keptFiles_one": "{{count}} tiedosto jäi poistamatta, esimerkiksi linkitetyn Mixcloud-latauksen takia.",
+    "keptFiles_other": "{{count}} tiedostoa jäi poistamatta, esimerkiksi linkitetyn Mixcloud-latauksen takia.",
+    "totalSize": "Koko yhteensä:",
+    "acrossFiles_one": "{{count}} tiedostossa",
+    "acrossFiles_other": "{{count}} tiedostossa",
+    "newestOf": "(uusimmat {{shown}}/{{total}} osumasta; rajaa suodattimilla nähdäksesi loput)",
+    "fileCount_one": "{{count}} tiedosto",
+    "fileCount_other": "{{count}} tiedostoa",
+    "couldNotDelete": "Tiedostoa ”{{title}}” ei voitu poistaa: {{error}}"
+  },
+  "adminStreamManagerPanelBatch32": {
+    "unableToLoadStreams": "Livestriimejä ei voitu ladata: {{reason}}",
+    "rotationTag": "· rotaatio",
+    "slugTotalDuration": "/c/{{slug}} · kesto yhteensä {{duration}}",
+    "listeners_one": "{{formatted}} kuuntelija",
+    "listeners_other": "{{formatted}} kuuntelijaa",
+    "peak": "huippu {{formatted}}",
+    "rotationEmpty": "24/7-rotaatio tyhjä",
+    "restartDescription": "Kanava pysyy livenä; kuuntelijat voivat yhdistää hetkeksi uudelleen.",
+    "detailsDescription": "Livekanavan /c/{{slug}} tiedot."
+  },
+  "adminUserEditPanelBatch32": {
+    "roleBoard": "Hallitus",
+    "roleArtist": "Artisti",
+    "roleListener": "Kuuntelija",
+    "userDetailsSaved": "Käyttäjän tiedot tallennettu.",
+    "trackCount_one": "{{count}} kappale",
+    "trackCount_other": "{{count}} kappaletta",
+    "releaseCount_one": "{{count}} julkaisu",
+    "releaseCount_other": "{{count}} julkaisua",
+    "collectionCount_one": "{{count}} kokoelma",
+    "collectionCount_other": "{{count}} kokoelmaa",
+    "loading": "Ladataan…",
+    "unitsYtd": "yksikköä tänä vuonna",
+    "active": "aktiivista",
+    "liveHours": "{{hours}} livetuntia",
+    "listenerAccount": "Kuuntelijatili",
+    "suspendedSince": "Jäädytetty",
+    "restoreNote": ". Palauttaminen lähettää käyttäjälle kirjautumislinkin sähköpostilla.",
+    "suspensionNote": "Jäädytys estää kirjautumisen heti ja kirjataan lokiin. Käyttäjä saa perustelusi sähköpostilla ja näkee sen yrittäessään kirjautua.",
+    "profilePicture": "Käyttäjän {{name}} profiilikuva"
+  },
+  "workersPanelBatch33": {
+    "jobHistory": "{{name}}: työhistoria",
+    "statusCompleted": "valmis",
+    "statusFailed": "epäonnistui",
+    "statusActive": "käynnissä",
+    "offlineCount": "{{offline}}/{{total}} ei verkossa (ei elonmerkkiä hetkeen).",
+    "description": "Taustatöiden ajajat ja mitä ne ajoivat viimeksi.",
+    "seen": "nähty {{when}}",
+    "lastJob": "Viimeisin työ: {{name}}"
+  },
+  "selectsGenerateDialogBatch33": {
+    "removesAll_one": "Tämä poistaa nykyisen rotaation {{count}} kappaleen.",
+    "removesAll_other": "Tämä poistaa kaikki {{count}} kappaletta nykyisestä rotaatiosta.",
+    "filling": "Täytetään…"
+  },
+  "betaTabBatch33": {
+    "statusApproved": "Hyväksytty",
+    "statusRejected": "Hylätty",
+    "statusPending": "Odottaa",
+    "filterAll": "Kaikki",
+    "statusFilterLabel": "Beta-hakemuksen tila",
+    "passwordSet": "salasana asetettu",
+    "awaitingPassword": "odottaa salasanaa",
+    "setupLinkResent": "Asetuslinkki lähetetty uudelleen: {{url}}",
+    "approveTitle": "Hyväksy {{name}}",
+    "approvedSetupLink": "Hyväksytty. Salasanan asetuslinkki:"
+  },
+  "meetingRecordPanelsBatch33": {
+    "conflicts": "Esteellisyydet",
+    "conflictsCount": "Esteellisyydet ({{count}})",
+    "notices": "Kokouskutsujen toimitus",
+    "noticesSent": "Kokouskutsujen toimitus ({{sent}} lähetetty)",
+    "noticesSentBounced": "Kokouskutsujen toimitus ({{sent}} lähetetty, {{bounced}} palautui)",
+    "unnamedMember": "Nimetön jäsen",
+    "sentOn": "lähetetty"
+  },
+  "annualReportRowBatch33": {
+    "stagePublished": "Julkaistu",
+    "stageApproved": "Hyväksytty, ei julkaistu",
+    "stageDraft": "Luonnos",
+    "generated": "Luotu {{when}}",
+    "approved": "hyväksytty {{when}}",
+    "published": "julkaistu {{when}}",
+    "filed": "toimitettu {{when}}",
+    "filedWithReference": "toimitettu {{when}} ({{reference}})",
+    "corrected": "korjattu {{when}}",
+    "title": "Vuosikertomus {{year}}"
+  },
+  "annualReportActionsBatch33": {
+    "approveReport": "Hyväksy vuosikertomus {{year}}"
+  },
+  "correctionsQueuePanelBatch33": {
+    "subjectMemberRegister": "Jäsenrekisteritiedot",
+    "subjectGovernanceRecord": "Hallinnon asiakirja",
+    "filterAll": "Kaikki",
+    "memberNumber": "jäsen #{{number}}",
+    "sent": "lähetetty {{when}}",
+    "answer": "Vastaus: {{note}}"
+  },
+  "fanSubPayoutQueueBatch33": {
+    "from": "Tilaaja: {{name}}",
+    "showingNewest": "Näytetään uusimmat {{shown}}/{{total}}."
+  },
+  "registerDialogBatch33": {
+    "title": "Rekisteröi uusi lisäosa"
+  },
+  "manageDialogBatch33": {
+    "title": "Hallitse: {{name}}",
+    "rendersByDefaultListener": "Näkyy jokaisella kuuntelijan pinnalla ilman erillistä asennusta.",
+    "rendersByDefaultArtist": "Näkyy jokaisella artistin pinnalla ilman erillistä asennusta.",
+    "rendersByDefaultAdmin": "Näkyy jokaisella ylläpidon pinnalla ilman erillistä asennusta."
+  },
+  "adminGrantCycleViewBatch33": {
+    "title": "Apurahakierros {{year}}",
+    "subtitle": "Kunkin artistin osuus tämän vuoden apurahapotista hallituksen hyväksyttäväksi.",
+    "approveNote_one": "Tämä luo apurahakirjauksen {{count}} oikeutetulle artistille ja ilmoittaa hänelle apurahasta, myös sähköpostilla, jos hän on pyytänyt rahailmoitukset.",
+    "approveNote_other": "Tämä luo apurahakirjaukset {{count}} oikeutetulle artistille ja ilmoittaa jokaiselle apurahasta, myös sähköpostilla, jos he ovat pyytäneet rahailmoitukset."
+  },
+  "adminAnnouncementsViewBatch33": {
+    "systemAnnouncement": "Järjestelmäkuulutus",
+    "renderingTrimmed": "Renderöidään lyhennettyä klippiä…"
+  },
+  "adminActivityViewBatch33": {
+    "eventCount_one": "{{count}} tapahtuma.",
+    "eventCount_other": "{{count}} tapahtumaa.",
+    "eventCountInTopic_one": "{{count}} tapahtuma aiheessa {{topic}}.",
+    "eventCountInTopic_other": "{{count}} tapahtumaa aiheessa {{topic}}.",
+    "listensNote": "Kuuntelumäärät ovat tarkoituksella anonyymejä (toistoja ei kohdisteta käyttäjiin), joten yksittäisiä kuunteluja ei näytetä tässä. Kokonaistoistomäärät näet Tilastoista.",
+    "exportTopicCsv": "Vie tämä aihe CSV:nä",
+    "exportAllCsv": "Vie koko tarkastusloki CSV:nä",
+    "activityPages": "Toimintalokin sivut",
+    "aGovernanceItem": "hallintokohde",
+    "aTrack": "kappale",
+    "aRelease": "julkaisu",
+    "anArtist": "artisti",
+    "aTier": "taso",
+    "aChannel": "kanava",
+    "unknown": "tuntematon",
+    "loggedIn": "{{actor}} kirjautui sisään",
+    "registered": "{{actor}} loi tilin",
+    "uploaded": "{{actor}} latasi: {{title}}",
+    "published": "{{actor}} julkaisi: {{title}}",
+    "liked": "{{actor}} tykkäsi: {{title}}",
+    "followed": "{{actor}} alkoi seurata: {{artist}}",
+    "votedChoice": "{{actor}} äänesti {{choice}}: {{subject}}",
+    "votedOn": "{{actor}} äänesti: {{subject}}",
+    "votedFor": "{{actor}} antoi äänen: {{subject}}",
+    "unvoted": "{{actor}} perui äänensä: {{subject}}",
+    "commented": "{{actor}} kommentoi: {{subject}}",
+    "removedOwnReply": "{{actor}} poisti vastauksensa keskustelusta",
+    "removedReply": "{{actor}} poisti vastauksen keskustelusta",
+    "subscribed": "{{actor}} tilasi – {{tier}}",
+    "subscribedAmount": "{{actor}} tilasi – {{tier}} ({{amount}} €/kk)",
+    "ledgerEntry": "{{actor}} lisäsi kirjanpitomerkinnän",
+    "ledgerEntryTitled": "{{actor}} lisäsi kirjanpitomerkinnän – {{title}}",
+    "downloadAlert": "Latausnopeushälytys: {{channel}}",
+    "patternAlert": "Kuviohälytys {{code}}: {{channel}}",
+    "tierChange": "{{actor}} vaihtoi tilin tason: {{from}} → {{to}}"
+  },
+  "adminUserDeletePanelBatch34": {
+    "cannotDeleteSelf": "Et voi poistaa omaa tiliäsi täällä.",
+    "removeBoardRoleFirst": "Poista hallitusrooli ennen kuin poistat hallituksen jäsenen.",
+    "accountDeleted": "Tili poistettu. Fanitilauksia peruttu: {{subscriptions}}, uutiskirjetilauksia poistettu: {{signups}}."
+  },
+  "adminUserTracks": {
+    "title": "Kappaleet",
+    "description_one": "{{count}} lataus. Tee siitä julkinen tai yksityinen, toista tai poista se.",
+    "description_other": "{{count}} latausta. Tee kustakin julkinen tai yksityinen, toista tai poista se.",
+    "loading": "Ladataan kappaleita…",
+    "couldNotLoad": "Tämän tilin kappaleita ei voitu ladata",
+    "empty": "Ei vielä latauksia",
+    "public": "Julkinen",
+    "private": "Yksityinen",
+    "publicToggle": "Julkinen: {{title}}",
+    "play": "Toista",
+    "playTitle": "Toista {{title}}",
+    "delete": "Poista",
+    "deleteTitle": "Poista {{title}}",
+    "openInStorage": "Avaa tallennustilassa",
+    "couldNotPlay": "Kappaletta {{title}} ei voitu toistaa",
+    "couldNotUpdate": "Kappaletta {{title}} ei voitu päivittää: {{error}}",
+    "couldNotDelete": "Kappaletta {{title}} ei voitu poistaa: {{error}}"
+  },
+  "uiStringsBatch41": {
+    "legalHoldDocument": "Asiakirja",
+    "legalHoldResolution": "Päätös",
+    "statusApproved": "Hyväksytty",
+    "statusRejected": "Hylätty",
+    "statusPending": "Odottaa"
+  },
+  "uxFollowupsAdmin": {
+    "accountCount_one": "{{count}} tili",
+    "accountCount_other": "{{count}} tiliä",
+    "failedFanSubPayouts": "Epäonnistuneet fanitilausten maksut",
+    "noneFailed": "Ei yhtään",
+    "failedCount_one": "{{count}} epäonnistui",
+    "failedCount_other": "{{count}} epäonnistui",
+    "degraded": "Heikentynyt",
+    "unknown": "Tuntematon",
+    "skipped": "Ohitettu"
+  }
+}

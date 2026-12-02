@@ -11,7 +11,7 @@ import { AdminTestNotificationPanel } from './AdminTestNotificationPanel';
 /** Platform → Diagnostics: Logs, Orphan pages and Map as hub cards, and
  * the test notification sender. */
 export function AdminDiagnosticsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const items = [
     {
       id: 'logs',
@@ -47,7 +47,7 @@ export function AdminDiagnosticsView() {
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
               <HubCards
-                aria-label={t('adminDiagnosticsView.toolsAria')}
+                aria-label={t('admin:adminDiagnosticsView.toolsAria')}
                 items={items}
                 renderLink={renderHubLink}
               />

@@ -29,7 +29,7 @@ import { StudioPanel } from '../../components/StudioPanel';
 import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
 
 export function AdminI18nView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [newOpen, setNewOpen] = useState(false);
   const [code, setCode] = useState('');
   const [name, setName] = useState('');
@@ -99,7 +99,7 @@ export function AdminI18nView() {
         <AdminPageLayout current="/admin/i18n">
           <div className="flex max-w-4xl flex-col gap-6">
             <ViewShell
-              title={t('adminI18nView.languages')}
+              title={t('admin:adminI18nView.languages')}
               subtitle={t('adminPages.i18nDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
               actions={
@@ -109,7 +109,9 @@ export function AdminI18nView() {
                     className={CREATE_ACTION_CLASS}
                     onClick={() => setNewOpen(true)}
                   >
-                    <CreateActionLabel label={t('adminI18nView.newLanguage')} />
+                    <CreateActionLabel
+                      label={t('admin:adminI18nView.newLanguage')}
+                    />
                   </Button>
                 )
               }
@@ -122,14 +124,14 @@ export function AdminI18nView() {
 
               <StudioPanel>
                 {loading ? (
-                  <PageLoading label={t('loading.loadingLanguages')} />
+                  <PageLoading label={t('admin:loading.loadingLanguages')} />
                 ) : unavailable ? (
                   <p className="text-foreground-secondary text-sm">
-                    {t('adminI18nView.notAvailableYetThisServer')}
+                    {t('admin:adminI18nView.notAvailableYetThisServer')}
                   </p>
                 ) : loadError && languages.length === 0 ? (
                   <PageError
-                    title={t('loadErrors.couldNotLoadLanguages')}
+                    title={t('admin:loadErrors.couldNotLoadLanguages')}
                     description={loadError}
                     onRetry={reload}
                   />
@@ -154,7 +156,7 @@ export function AdminI18nView() {
                               </span>
                               {lang.isDefault && (
                                 <Badge variant="pill" color="secondary">
-                                  {t('adminI18nView.base')}
+                                  {t('admin:adminI18nView.base')}
                                 </Badge>
                               )}
                             </div>
@@ -181,7 +183,7 @@ export function AdminI18nView() {
                                 aria-hidden
                                 className="mr-1.5"
                               />
-                              {t('adminI18nView.importCsv')}
+                              {t('admin:adminI18nView.importCsv')}
                             </Button>
                           )}
                         </li>
@@ -192,7 +194,9 @@ export function AdminI18nView() {
               </StudioPanel>
 
               <Dialog.Root isOpen={newOpen} onClose={closeNew}>
-                <Dialog.Title>{t('adminI18nView.newLanguage')}</Dialog.Title>
+                <Dialog.Title>
+                  {t('admin:adminI18nView.newLanguage')}
+                </Dialog.Title>
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -219,27 +223,29 @@ export function AdminI18nView() {
                       autoCapitalize="none"
                       autoCorrect="off"
                       spellCheck={false}
-                      label={t('adminI18nView.codeEGSv')}
+                      label={t('admin:adminI18nView.codeEGSv')}
                       value={code}
                       onChange={(e) => setCode(e.target.value)}
                       autoFocus
                     />
                     <Input
                       autoComplete="off"
-                      label={t('adminI18nView.nameEGSwedish')}
+                      label={t('admin:adminI18nView.nameEGSwedish')}
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                     />
                   </div>
                   <Dialog.Actions>
-                    <Dialog.Close>{t('adminI18nView.cancel')}</Dialog.Close>
+                    <Dialog.Close>
+                      {t('admin:adminI18nView.cancel')}
+                    </Dialog.Close>
                     <Button
                       type="submit"
                       disabled={busy || !code.trim() || !name.trim()}
                     >
                       {busy
-                        ? t('adminI18nViewStates.adding')
-                        : t('adminI18nViewStates.addLanguage')}
+                        ? t('admin:adminI18nViewStates.adding')
+                        : t('admin:adminI18nViewStates.addLanguage')}
                     </Button>
                   </Dialog.Actions>
                 </form>
@@ -248,10 +254,10 @@ export function AdminI18nView() {
               <Dialog.Root isOpen={importOpen} onClose={closeImport}>
                 <Dialog.Title>
                   {importLanguage
-                    ? t('adminCoopText.importCsvFor', {
+                    ? t('admin:adminCoopText.importCsvFor', {
                         language: importLanguage.name,
                       })
-                    : t('adminI18nView.importCsv')}
+                    : t('admin:adminI18nView.importCsv')}
                 </Dialog.Title>
                 <div className="mt-4">
                   <FilePicker
@@ -259,14 +265,14 @@ export function AdminI18nView() {
                     disabled={busy}
                     labels={{
                       title: busy
-                        ? t('adminI18nViewStates.importing')
-                        : t('adminI18nViewStates.translationCsv'),
+                        ? t('admin:adminI18nViewStates.importing')
+                        : t('admin:adminI18nViewStates.translationCsv'),
                       description: t(
-                        'listenAdminStringsBatch37.chooseTranslatedCsv',
+                        'admin:listenAdminStringsBatch37.chooseTranslatedCsv',
                       ),
                       browse: busy
-                        ? t('adminI18nViewStates.importing')
-                        : t('adminI18nViewStates.chooseCsv'),
+                        ? t('admin:adminI18nViewStates.importing')
+                        : t('admin:adminI18nViewStates.chooseCsv'),
                     }}
                     onFiles={(files) => {
                       const file = files[0];
@@ -277,7 +283,7 @@ export function AdminI18nView() {
                   />
                 </div>
                 <Dialog.Actions>
-                  <Dialog.Close>{t('adminI18nView.cancel')}</Dialog.Close>
+                  <Dialog.Close>{t('admin:adminI18nView.cancel')}</Dialog.Close>
                 </Dialog.Actions>
               </Dialog.Root>
             </ViewShell>

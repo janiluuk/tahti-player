@@ -332,6 +332,8 @@ export async function createAdminGovernanceDocument(input: {
   effectiveAt?: string;
   publishedAt?: string | null;
   meetingId?: string | null;
+  /** The earlier version this one replaces; the API numbers it one higher. */
+  supersedesId?: string;
 }): Promise<{ data: GovernanceDocument | null; meta: FetchMeta }> {
   if (isForceMock()) {
     return mockCreateGovernanceDocument(input);

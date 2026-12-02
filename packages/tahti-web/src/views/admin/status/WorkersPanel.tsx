@@ -30,9 +30,9 @@ const EVENT_COLORS: Record<
 };
 
 const EVENT_STATUS_KEYS = {
-  completed: 'workersPanelBatch33.statusCompleted',
-  failed: 'workersPanelBatch33.statusFailed',
-  active: 'workersPanelBatch33.statusActive',
+  completed: 'admin:workersPanelBatch33.statusCompleted',
+  failed: 'admin:workersPanelBatch33.statusFailed',
+  active: 'admin:workersPanelBatch33.statusActive',
 } as const satisfies Record<AdminWorkerJobEvent['status'], string>;
 
 function emptyLanes(coverage: AdminWorkerLaneCoverage[]): string[] {
@@ -49,7 +49,7 @@ function WorkerHistoryDialog({
   worker: AdminWorker | null;
   onClose: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [history, setHistory] = useState<AdminWorkerJobEvent[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -82,14 +82,16 @@ function WorkerHistoryDialog({
       className="max-w-lg"
     >
       <Dialog.Title>
-        {t('workersPanelBatch33.jobHistory', { name: worker?.name ?? '' })}
+        {t('admin:workersPanelBatch33.jobHistory', {
+          name: worker?.name ?? '',
+        })}
       </Dialog.Title>
       {error ? (
         <InlineError>{error}</InlineError>
       ) : history === null ? (
-        <PageLoading label={t('loading.loadingHistory')} />
+        <PageLoading label={t('admin:loading.loadingHistory')} />
       ) : history.length === 0 ? (
-        <PageEmpty title={t('empties.noJobsRecorded')} />
+        <PageEmpty title={t('admin:empties.noJobsRecorded')} />
       ) : (
         <ul className="divide-border max-h-96 divide-y overflow-y-auto">
           {history.map((event) => (
@@ -124,14 +126,14 @@ function WorkerHistoryDialog({
         </ul>
       )}
       <Dialog.Actions>
-        <Dialog.Close>{t('workersPanel.close')}</Dialog.Close>
+        <Dialog.Close>{t('admin:workersPanel.close')}</Dialog.Close>
       </Dialog.Actions>
     </Dialog.Root>
   );
 }
 
 export function WorkersPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [workers, setWorkers] = useState<AdminWorker[] | null>(null);
   const [laneCoverage, setLaneCoverage] = useState<AdminWorkerLaneCoverage[]>(
     [],
@@ -161,35 +163,35 @@ export function WorkersPanel() {
     <StudioPanel
       compact
       icon={CpuIcon}
-      title={t('workersPanel.workers')}
+      title={t('admin:workersPanel.workers')}
       description={
         offline && offline.length > 0
-          ? t('workersPanelBatch33.offlineCount', {
+          ? t('admin:workersPanelBatch33.offlineCount', {
               offline: offline.length,
               total: workers?.length ?? 0,
             })
-          : t('workersPanelBatch33.description')
+          : t('admin:workersPanelBatch33.description')
       }
     >
       {error ? (
         <PageError
-          title={t('loadErrors.couldnTLoadWorkers')}
+          title={t('admin:loadErrors.couldnTLoadWorkers')}
           description={error}
           onRetry={() => void load()}
         />
       ) : workers === null ? (
-        <PageLoading label={t('loading.loadingWorkers')} />
+        <PageLoading label={t('admin:loading.loadingWorkers')} />
       ) : workers.length === 0 ? (
-        <PageEmpty title={t('empties.noWorkersReported')} />
+        <PageEmpty title={t('admin:empties.noWorkersReported')} />
       ) : (
         <div className="flex flex-col gap-3">
           {uncovered.length > 0 ? (
             <Alert
               tone="warning"
-              title={t('workersPanel.emptyLanesTitle')}
+              title={t('admin:workersPanel.emptyLanesTitle')}
               data-testid="workers-empty-lanes"
             >
-              {t('workersPanel.emptyLanesBody', {
+              {t('admin:workersPanel.emptyLanesBody', {
                 lanes: new Intl.ListFormat(dateLocaleTag(), {
                   type: 'conjunction',
                 }).format(uncovered),
@@ -210,8 +212,8 @@ export function WorkersPanel() {
                       color={worker.status === 'online' ? 'green' : 'red'}
                     >
                       {worker.status === 'online'
-                        ? t('workersPanelStates.online')
-                        : t('workersPanelStates.offline')}
+                        ? t('admin:workersPanelStates.online')
+                        : t('admin:workersPanelStates.offline')}
                     </Badge>
                     {worker.lanes.map((lane) => (
                       <Badge key={lane} variant="pill" color="secondary">
@@ -224,7 +226,7 @@ export function WorkersPanel() {
                       worker.hostname,
                       worker.pid != null ? `pid ${worker.pid}` : null,
                       worker.updatedAt
-                        ? t('workersPanelBatch33.seen', {
+                        ? t('admin:workersPanelBatch33.seen', {
                             when: humanizePastDate(worker.updatedAt),
                           })
                         : null,
@@ -234,7 +236,7 @@ export function WorkersPanel() {
                   </div>
                   {worker.lastJobName ? (
                     <div className="text-foreground-secondary text-xs">
-                      {t('workersPanelBatch33.lastJob', {
+                      {t('admin:workersPanelBatch33.lastJob', {
                         name: worker.lastJobName,
                       })}
                       {worker.lastJobStatus ? ` (${worker.lastJobStatus})` : ''}
@@ -250,7 +252,7 @@ export function WorkersPanel() {
                   onClick={() => setHistoryFor(worker)}
                 >
                   <HistoryIcon size={14} aria-hidden className="mr-1.5" />
-                  {t('workersPanel.history')}
+                  {t('admin:workersPanel.history')}
                 </Button>
               </li>
             ))}

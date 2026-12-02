@@ -65,7 +65,7 @@ function RejectDialog({
   onClose: () => void;
   onRejected: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [note, setNote] = useState('');
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -78,10 +78,10 @@ function RejectDialog({
   return (
     <Dialog.Root isOpen={theme !== null} onClose={onClose} className="max-w-lg">
       <Dialog.Title>
-        {t('adminThemes.rejectTitle', { name: theme?.name ?? '' })}
+        {t('admin:adminThemes.rejectTitle', { name: theme?.name ?? '' })}
       </Dialog.Title>
       <Dialog.Description>
-        {t('adminThemes.rejectDescription')}
+        {t('admin:adminThemes.rejectDescription')}
       </Dialog.Description>
       <form
         className="contents"
@@ -104,7 +104,7 @@ function RejectDialog({
       >
         <Textarea
           submitOnModEnter
-          label={t('adminThemes.rejectNote')}
+          label={t('admin:adminThemes.rejectNote')}
           value={note}
           rows={4}
           maxLength={2000}
@@ -117,8 +117,8 @@ function RejectDialog({
           </Button>
           <Button disabled={pending || !note.trim()} type="submit">
             {pending
-              ? t('adminThemes.rejecting')
-              : t('adminThemes.rejectConfirm')}
+              ? t('admin:adminThemes.rejecting')
+              : t('admin:adminThemes.rejectConfirm')}
           </Button>
         </Dialog.Actions>
       </form>
@@ -127,7 +127,7 @@ function RejectDialog({
 }
 
 export function ThemesTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const openSettings = useSettingsModalStore((state) => state.open);
   const [filter, setFilter] = useState<AdminThemeVisibility | ''>(
     'PENDING_REVIEW',
@@ -139,16 +139,16 @@ export function ThemesTab() {
   const [rejecting, setRejecting] = useState<AdminTheme | null>(null);
 
   const filters: { id: AdminThemeVisibility | ''; label: string }[] = [
-    { id: 'PENDING_REVIEW', label: t('adminThemes.filterPending') },
-    { id: 'REJECTED', label: t('adminThemes.filterRejected') },
-    { id: '', label: t('adminThemes.filterAll') },
+    { id: 'PENDING_REVIEW', label: t('admin:adminThemes.filterPending') },
+    { id: 'REJECTED', label: t('admin:adminThemes.filterRejected') },
+    { id: '', label: t('admin:adminThemes.filterAll') },
   ];
 
   const prLabels: Record<AdminTheme['prStatus'], string | null> = {
     NONE: null,
-    PENDING: t('adminThemes.prPending'),
-    OPENED: t('adminThemes.prOpened'),
-    ERROR: t('adminThemes.prError'),
+    PENDING: t('admin:adminThemes.prPending'),
+    OPENED: t('admin:adminThemes.prOpened'),
+    ERROR: t('admin:adminThemes.prError'),
   };
 
   const load = useCallback(async () => {
@@ -181,11 +181,11 @@ export function ThemesTab() {
 
   return (
     <StudioPanel
-      title={t('adminThemes.title')}
-      description={t('adminThemes.description')}
+      title={t('admin:adminThemes.title')}
+      description={t('admin:adminThemes.description')}
       action={
         <Select
-          label={t('adminThemes.show')}
+          label={t('admin:adminThemes.show')}
           value={filter}
           onValueChange={(value) =>
             setFilter(value as AdminThemeVisibility | '')
@@ -200,18 +200,18 @@ export function ThemesTab() {
       ) : null}
       {loadError ? (
         <PageError
-          title={t('adminThemes.loadError')}
+          title={t('admin:adminThemes.loadError')}
           description={loadError}
           onRetry={() => void load()}
         />
       ) : themes === null ? (
-        <PageLoading label={t('adminThemes.loading')} />
+        <PageLoading label={t('admin:adminThemes.loading')} />
       ) : themes.length === 0 ? (
         <PageEmpty
           title={
             filter === 'PENDING_REVIEW'
-              ? t('adminThemes.emptyPending')
-              : t('adminThemes.empty')
+              ? t('admin:adminThemes.emptyPending')
+              : t('admin:adminThemes.empty')
           }
           action={
             filter === '' ? (
@@ -221,7 +221,7 @@ export function ThemesTab() {
                 onClick={() => openSettings('themes')}
               >
                 <PaletteIcon size={16} aria-hidden />
-                {t('emptyActions.submitTheme')}
+                {t('admin:emptyActions.submitTheme')}
               </Button>
             ) : undefined
           }
@@ -252,9 +252,9 @@ export function ThemesTab() {
                     <div className="flex flex-wrap items-center gap-2 font-medium">
                       {theme.name}
                       {visibilityBadge(theme, {
-                        pending: t('adminThemes.badgePending'),
-                        rejected: t('adminThemes.badgeRejected'),
-                        privateLabel: t('adminThemes.badgePrivate'),
+                        pending: t('admin:adminThemes.badgePending'),
+                        rejected: t('admin:adminThemes.badgeRejected'),
+                        privateLabel: t('admin:adminThemes.badgePrivate'),
                       })}
                       {prLabel ? (
                         <Badge
@@ -269,7 +269,7 @@ export function ThemesTab() {
                       @{theme.authorUsername} ·{' '}
                       <ListingDate value={theme.createdAt} />
                       {theme.moderationNote
-                        ? ` · ${t('adminThemes.note', { note: theme.moderationNote })}`
+                        ? ` · ${t('admin:adminThemes.note', { note: theme.moderationNote })}`
                         : ''}
                     </div>
                   </div>
@@ -288,7 +288,7 @@ export function ThemesTab() {
                         aria-hidden
                         className="mr-1.5"
                       />
-                      {t('adminThemes.pullRequest')}
+                      {t('admin:adminThemes.pullRequest')}
                     </ButtonAnchor>
                   ) : null}
                   {theme.visibility === 'PENDING_REVIEW' ? (
@@ -303,8 +303,8 @@ export function ThemesTab() {
                       >
                         <CheckIcon size={14} aria-hidden className="mr-1.5" />
                         {theme.prStatus === 'ERROR'
-                          ? t('adminThemes.retryApproval')
-                          : t('adminThemes.approve')}
+                          ? t('admin:adminThemes.retryApproval')
+                          : t('admin:adminThemes.approve')}
                       </Button>
                       <Button
                         size="sm"
@@ -313,7 +313,7 @@ export function ThemesTab() {
                         onClick={() => setRejecting(theme)}
                       >
                         <XIcon size={14} aria-hidden className="mr-1.5" />
-                        {t('adminThemes.reject')}
+                        {t('admin:adminThemes.reject')}
                       </Button>
                     </>
                   ) : null}

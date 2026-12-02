@@ -83,7 +83,7 @@ export async function createAdminBoardTerm(
   term: NewBoardTerm,
 ): Promise<BoardActionResult> {
   if (term.termEnd && term.termEnd <= term.termStart) {
-    return { ok: false, error: i18n.t('web:batch58.termEndAfterStart') };
+    return { ok: false, error: i18n.t('admin:batch58.termEndAfterStart') };
   }
   if (isForceMock()) {
     mockTerms = [
@@ -125,16 +125,16 @@ export async function endAdminBoardTerm(
   if (isForceMock()) {
     const term = mockTerms.find((t) => t.id === id);
     if (!term) {
-      return { ok: false, error: i18n.t('web:batch58.boardTermNotFound') };
+      return { ok: false, error: i18n.t('admin:batch58.boardTermNotFound') };
     }
     const end = new Date(termEnd).toISOString();
     if (end <= term.termStart) {
-      return { ok: false, error: i18n.t('web:batch58.termEndAfterStart') };
+      return { ok: false, error: i18n.t('admin:batch58.termEndAfterStart') };
     }
     if (term.termEnd && end > term.termEnd) {
       return {
         ok: false,
-        error: i18n.t('web:batch58.termShortenedNotExtended'),
+        error: i18n.t('admin:batch58.termShortenedNotExtended'),
       };
     }
     mockTerms = mockTerms.map((t) =>

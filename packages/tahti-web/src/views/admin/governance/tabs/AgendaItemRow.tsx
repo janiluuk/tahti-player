@@ -24,7 +24,7 @@ export function AgendaItemRow({
   onMoveUp?: () => void;
   onMoveDown?: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
 
   const [editing, setEditing] = useState(false);
   const [title, setTitle] = useState(item.title);
@@ -59,19 +59,19 @@ export function AgendaItemRow({
           }}
         >
           <Input
-            label={t('agendaItemRow.title')}
+            label={t('admin:agendaItemRow.title')}
             value={title}
             maxLength={300}
             onChange={(e) => setTitle(e.target.value)}
           />
           <Input
-            label={t('agendaItemRow.description')}
+            label={t('admin:agendaItemRow.description')}
             value={description}
             maxLength={5000}
             onChange={(e) => setDescription(e.target.value)}
           />
           <Input
-            label={t('agendaItemRow.whatTheMeetingDecided')}
+            label={t('admin:agendaItemRow.whatTheMeetingDecided')}
             value={outcome}
             maxLength={5000}
             onChange={(e) => setOutcome(e.target.value)}
@@ -79,7 +79,7 @@ export function AgendaItemRow({
           {error ? <InlineError textSize="xs">{error}</InlineError> : null}
           <div className="flex gap-2">
             <Button type="submit" size="sm" disabled={busy}>
-              {t('agendaItemRow.saveItem')}
+              {t('admin:agendaItemRow.saveItem')}
             </Button>
             <Button
               type="button"
@@ -88,7 +88,7 @@ export function AgendaItemRow({
               disabled={busy}
               onClick={() => setEditing(false)}
             >
-              {t('agendaItemRow.cancel')}
+              {t('admin:agendaItemRow.cancel')}
             </Button>
           </div>
         </form>
@@ -116,7 +116,7 @@ export function AgendaItemRow({
           <Button
             size="sm"
             variant="secondary"
-            aria-label={t('agendaItemRowLabels.moveUpTitle', {
+            aria-label={t('admin:agendaItemRowLabels.moveUpTitle', {
               title: item.title,
             })}
             onClick={onMoveUp}
@@ -128,7 +128,7 @@ export function AgendaItemRow({
           <Button
             size="sm"
             variant="secondary"
-            aria-label={t('agendaItemRowLabels.moveDownTitle', {
+            aria-label={t('admin:agendaItemRowLabels.moveDownTitle', {
               title: item.title,
             })}
             onClick={onMoveDown}
@@ -137,7 +137,7 @@ export function AgendaItemRow({
           </Button>
         ) : null}
         <EditIconButton
-          label={t('agendaItemRowLabels.editItemPositionTitle', {
+          label={t('admin:agendaItemRowLabels.editItemPositionTitle', {
             position: item.position,
             title: item.title,
           })}
@@ -147,23 +147,23 @@ export function AgendaItemRow({
           size="sm"
           variant="secondary"
           disabled={busy}
-          aria-label={t('agendaItemRowLabels.removeItemPositionTitle', {
+          aria-label={t('admin:agendaItemRowLabels.removeItemPositionTitle', {
             position: item.position,
             title: item.title,
           })}
           onClick={() => setConfirmDelete(true)}
         >
-          {t('agendaItemRow.remove')}
+          {t('admin:agendaItemRow.remove')}
         </Button>
       </div>
       {error ? <InlineError textSize="xs">{error}</InlineError> : null}
       <ConfirmDialog
         destructive
         isOpen={confirmDelete}
-        title={t('governanceConfirm.removeAgendaTitleNamed', {
+        title={t('admin:governanceConfirm.removeAgendaTitleNamed', {
           title: item.title,
         })}
-        description={t('governanceConfirm.removeAgendaDescription')}
+        description={t('admin:governanceConfirm.removeAgendaDescription')}
         confirmLabel={t('actions.remove')}
         onCancel={() => setConfirmDelete(false)}
         onConfirm={() => {

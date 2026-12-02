@@ -17,7 +17,7 @@ import { apiResult, useSnapshotFetch } from '../../../../lib/useSnapshotFetch';
 import { AnnualReportRow } from './AnnualReportRow';
 
 export function ReportsTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [year, setYear] = useState(String(new Date().getUTCFullYear() - 1));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -38,7 +38,7 @@ export function ReportsTab() {
 
   return (
     <>
-      <StudioPanel title={t('reportsTab.generateReport')}>
+      <StudioPanel title={t('admin:reportsTab.generateReport')}>
         <form
           className="flex flex-wrap items-end gap-2"
           onSubmit={(event) => {
@@ -57,7 +57,7 @@ export function ReportsTab() {
         >
           <div className="w-28">
             <Input
-              label={t('reportsTab.year')}
+              label={t('admin:reportsTab.year')}
               value={year}
               onChange={(event) => setYear(event.target.value)}
               inputMode="numeric"
@@ -74,17 +74,17 @@ export function ReportsTab() {
               <FileTextIcon size={14} aria-hidden className="mr-1.5" />
             )}
             {busy
-              ? t('reportsTabStates.generating')
-              : t('reportsTabStates.generateReport')}
+              ? t('admin:reportsTabStates.generating')
+              : t('admin:reportsTabStates.generateReport')}
           </Button>
         </form>
         {error ? <InlineError className="mt-2">{error}</InlineError> : null}
       </StudioPanel>
-      <StudioPanel title={t('reportsTab.generatedReports')}>
+      <StudioPanel title={t('admin:reportsTab.generatedReports')}>
         {loading ? (
-          <PageLoading label={t('loading.loadingReports')} />
+          <PageLoading label={t('admin:loading.loadingReports')} />
         ) : reports.length === 0 ? (
-          <PageEmpty title={t('empties.noAnnualReportsGeneratedYet')} />
+          <PageEmpty title={t('admin:empties.noAnnualReportsGeneratedYet')} />
         ) : (
           <ul className="divide-border divide-y">
             {reports.map((report) => (

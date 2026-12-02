@@ -16,7 +16,7 @@ export function AnswerCorrectionForm({
   id: string;
   onAnswered: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
@@ -30,7 +30,7 @@ export function AnswerCorrectionForm({
         className="w-fit"
         onClick={() => setOpen(true)}
       >
-        {t('answerCorrection.answer')}
+        {t('admin:answerCorrection.answer')}
       </Button>
     );
   }
@@ -60,8 +60,8 @@ export function AnswerCorrectionForm({
       }}
     >
       <Textarea
-        label={t('answerCorrection.whatWasDecidedTheMember')}
-        description={t('answerCorrection.answeringChangesNoRecordBy')}
+        label={t('admin:answerCorrection.whatWasDecidedTheMember')}
+        description={t('admin:answerCorrection.answeringChangesNoRecordBy')}
         rows={2}
         value={note}
         maxLength={2000}
@@ -70,7 +70,7 @@ export function AnswerCorrectionForm({
       />
       <div className="flex flex-wrap gap-2">
         <Button size="sm" type="submit" disabled={busy}>
-          {t('answerCorrection.accept')}
+          {t('admin:answerCorrection.accept')}
         </Button>
         <Button
           type="button"
@@ -79,7 +79,7 @@ export function AnswerCorrectionForm({
           disabled={busy}
           onClick={() => answer('REJECTED')}
         >
-          {t('answerCorrection.reject')}
+          {t('admin:answerCorrection.reject')}
         </Button>
         <Button
           type="button"
@@ -88,7 +88,7 @@ export function AnswerCorrectionForm({
           disabled={busy}
           onClick={() => setOpen(false)}
         >
-          {t('answerCorrection.cancel')}
+          {t('admin:answerCorrection.cancel')}
         </Button>
       </div>
       {error ? <InlineError textSize="xs">{error}</InlineError> : null}

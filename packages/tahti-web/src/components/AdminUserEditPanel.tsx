@@ -56,9 +56,9 @@ const TABS = ['overview', 'account', 'tracks'] as const;
 type AdminUserTab = (typeof TABS)[number];
 
 const ROLE_LABEL_KEYS = {
-  BOARD: 'adminUserEditPanelBatch32.roleBoard',
-  ARTIST: 'adminUserEditPanelBatch32.roleArtist',
-  LISTENER: 'adminUserEditPanelBatch32.roleListener',
+  BOARD: 'admin:adminUserEditPanelBatch32.roleBoard',
+  ARTIST: 'admin:adminUserEditPanelBatch32.roleArtist',
+  LISTENER: 'admin:adminUserEditPanelBatch32.roleListener',
 } as const;
 
 /** The user identity/role/membership/suspension editor Admin → Users uses
@@ -74,7 +74,7 @@ export function AdminUserEditPanel({
   onUserUpdated?: (user: AdminUserDetail) => void;
   onUserDeleted?: (userId: string) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const me = useAuthStore((s) => s.user);
   const [detail, setDetail] = useState<AdminUserDetail | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
@@ -142,7 +142,7 @@ export function AdminUserEditPanel({
       (!Number.isInteger(parsedMemberNumber) || parsedMemberNumber <= 0)
     ) {
       setBusy(false);
-      setStatus(i18n.t('web:batch51.memberNumberWhole'));
+      setStatus(i18n.t('admin:batch51.memberNumberWhole'));
       return;
     }
     const result = await patchAdminUser(detail.id, {
@@ -156,7 +156,7 @@ export function AdminUserEditPanel({
       return;
     }
     syncDetail(result.data);
-    setStatus(t('adminUserEditPanelBatch32.userDetailsSaved'));
+    setStatus(t('admin:adminUserEditPanelBatch32.userDetailsSaved'));
     setAccountEditing(false);
   };
 
@@ -165,7 +165,7 @@ export function AdminUserEditPanel({
       return;
     }
     if (!detail.suspendedAt && !suspendReason.trim()) {
-      setStatus(i18n.t('web:batch51.reasonBeforeSuspend'));
+      setStatus(i18n.t('admin:batch51.reasonBeforeSuspend'));
       return;
     }
     setBusy(true);
@@ -182,8 +182,8 @@ export function AdminUserEditPanel({
     setSuspendReason('');
     setStatus(
       result.data.suspendedAt
-        ? t('adminUserEditPanelStates.accountSuspendedTheyWereEmailed')
-        : t('adminUserEditPanelStates.accountRestoredTheyWereEmailed'),
+        ? t('admin:adminUserEditPanelStates.accountSuspendedTheyWereEmailed')
+        : t('admin:adminUserEditPanelStates.accountRestoredTheyWereEmailed'),
     );
   };
 
@@ -225,7 +225,7 @@ export function AdminUserEditPanel({
   if (detailLoading) {
     return (
       <StudioPanel>
-        <PageLoading label={t('loading.loadingUserDetails')} />
+        <PageLoading label={t('admin:loading.loadingUserDetails')} />
       </StudioPanel>
     );
   }
@@ -234,7 +234,7 @@ export function AdminUserEditPanel({
     return (
       <StudioPanel className="flex min-h-72 items-center justify-center">
         <PageError
-          title={t('loadErrors.couldNotLoadThisAccount')}
+          title={t('admin:loadErrors.couldNotLoadThisAccount')}
           description={detailError ?? undefined}
           onRetry={() => setDetailAttempt((n) => n + 1)}
         />
@@ -253,7 +253,7 @@ export function AdminUserEditPanel({
                 size="flexible"
                 className="border-border relative size-20 shrink-0 overflow-hidden rounded-xl border p-0 shadow-md"
                 aria-label={t(
-                  'adminUserEditPanelLabels.viewDisplaynameProfilePicture',
+                  'admin:adminUserEditPanelLabels.viewDisplaynameProfilePicture',
                   { displayName: detail.displayName },
                 )}
                 onClick={() => setAvatarOpen(true)}
@@ -275,7 +275,7 @@ export function AdminUserEditPanel({
                 </Badge>
                 {detail.suspendedAt ? (
                   <Badge variant="pill" color="red">
-                    {t('adminUserEdit.suspended')}
+                    {t('admin:adminUserEdit.suspended')}
                   </Badge>
                 ) : null}
               </div>
@@ -290,27 +290,30 @@ export function AdminUserEditPanel({
             </div>
           </div>
           <div className="flex gap-2">
-            <Tooltip content={t('adminUserEdit.messageUser')} side="top">
+            <Tooltip content={t('admin:adminUserEdit.messageUser')} side="top">
               <Button
                 size="icon-sm"
                 variant="secondary"
-                aria-label={t('adminUserEditPanelLabels.messageDisplayname', {
-                  displayName: detail.displayName,
-                })}
+                aria-label={t(
+                  'admin:adminUserEditPanelLabels.messageDisplayname',
+                  {
+                    displayName: detail.displayName,
+                  },
+                )}
                 disabled={busy}
                 onClick={() => void openConversation()}
               >
                 <MessageSquareIcon size={15} aria-hidden />
               </Button>
             </Tooltip>
-            <Tooltip content={t('adminUserEdit.viewProfile')} side="top">
+            <Tooltip content={t('admin:adminUserEdit.viewProfile')} side="top">
               <ButtonLink
                 to="/u/$username"
                 params={{ username: detail.username }}
                 size="icon-sm"
                 variant="secondary"
                 aria-label={t(
-                  'adminUserEditPanelLabels.viewDisplaynameSProfile',
+                  'admin:adminUserEditPanelLabels.viewDisplaynameSProfile',
                   { displayName: detail.displayName },
                 )}
               >
@@ -335,7 +338,7 @@ export function AdminUserEditPanel({
         items={[
           {
             id: 'overview',
-            label: t('adminUserEdit.tabOverview'),
+            label: t('admin:adminUserEdit.tabOverview'),
             icon: <UserRoundIcon size={14} aria-hidden />,
             content: (
               <div className="flex flex-col gap-4">
@@ -343,54 +346,60 @@ export function AdminUserEditPanel({
                   <dl className="border-border grid gap-3 text-sm @sm:grid-cols-2 @2xl:grid-cols-4">
                     <div>
                       <dt className="text-foreground-secondary text-xs uppercase">
-                        {t('adminUserEdit.memberSince')}
+                        {t('admin:adminUserEdit.memberSince')}
                       </dt>
                       <dd>
                         {detail.memberSince ? (
                           <ListingDate value={detail.memberSince} />
                         ) : (
-                          i18n.t('web:batch51.notAMember')
+                          i18n.t('admin:batch51.notAMember')
                         )}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-foreground-secondary text-xs uppercase">
-                        {t('adminUserEdit.followers')}
+                        {t('admin:adminUserEdit.followers')}
                       </dt>
                       <dd>
                         {publicProfile?.artist.followerCount ??
-                          i18n.t('web:batch57.hiddenOrUnavailable')}
+                          i18n.t('admin:batch57.hiddenOrUnavailable')}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-foreground-secondary text-xs uppercase">
-                        {t('adminUserEdit.artistType')}
+                        {t('admin:adminUserEdit.artistType')}
                       </dt>
                       <dd>
                         {publicProfile?.channel?.artistKind ??
                           (detail.channel
-                            ? t('adminUserEditPanelStates.artist')
-                            : t('adminUserEditPanelStates.listener'))}
+                            ? t('admin:adminUserEditPanelStates.artist')
+                            : t('admin:adminUserEditPanelStates.listener'))}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-foreground-secondary text-xs uppercase">
-                        {t('adminUserEdit.publishedMaterial')}
+                        {t('admin:adminUserEdit.publishedMaterial')}
                       </dt>
                       <dd>
                         {publicProfile
                           ? [
-                              t('adminUserEditPanelBatch32.trackCount', {
+                              t('admin:adminUserEditPanelBatch32.trackCount', {
                                 count: publicProfile.tracks.length,
                               }),
-                              t('adminUserEditPanelBatch32.releaseCount', {
-                                count: publicProfile.releases.length,
-                              }),
-                              t('adminUserEditPanelBatch32.collectionCount', {
-                                count: publicProfile.collections.length,
-                              }),
+                              t(
+                                'admin:adminUserEditPanelBatch32.releaseCount',
+                                {
+                                  count: publicProfile.releases.length,
+                                },
+                              ),
+                              t(
+                                'admin:adminUserEditPanelBatch32.collectionCount',
+                                {
+                                  count: publicProfile.collections.length,
+                                },
+                              ),
                             ].join(' · ')
-                          : t('adminUserEditPanelBatch32.loading')}
+                          : t('admin:adminUserEditPanelBatch32.loading')}
                       </dd>
                     </div>
                   </dl>
@@ -398,40 +407,42 @@ export function AdminUserEditPanel({
                   <dl className="mt-5 grid gap-3 @sm:grid-cols-2 @2xl:grid-cols-4">
                     <div className="bg-background-secondary rounded-lg p-3">
                       <dt className="text-foreground-secondary text-xs uppercase">
-                        {t('adminUserEdit.engagement')}
+                        {t('admin:adminUserEdit.engagement')}
                       </dt>
                       <dd className="font-display mt-1 text-xl font-bold">
                         {detail.engagementUnitsYtd}
                       </dd>
                       <dd className="text-foreground-secondary text-xs">
-                        {t('adminUserEditPanelBatch32.unitsYtd')}
+                        {t('admin:adminUserEditPanelBatch32.unitsYtd')}
                       </dd>
                     </div>
                     <div className="bg-background-secondary rounded-lg p-3">
                       <dt className="text-foreground-secondary text-xs uppercase">
-                        {t('adminUserEdit.fanSubscriptions')}
+                        {t('admin:adminUserEdit.fanSubscriptions')}
                       </dt>
                       <dd className="font-display mt-1 text-xl font-bold">
                         {detail.fanSubscriptionsAsArtist}
                       </dd>
                       <dd className="text-foreground-secondary text-xs">
-                        {t('adminUserEditPanelBatch32.active')}
+                        {t('admin:adminUserEditPanelBatch32.active')}
                       </dd>
                     </div>
                     <div className="bg-background-secondary rounded-lg p-3">
                       <dt className="text-foreground-secondary text-xs uppercase">
-                        {t('adminUserEdit.channel')}
+                        {t('admin:adminUserEdit.channel')}
                       </dt>
                       <dd className="mt-1 text-sm font-medium">
                         {detail.channel?.state ??
-                          i18n.t('web:batch57.noChannel')}
+                          i18n.t('admin:batch57.noChannel')}
                       </dd>
                       <dd className="text-foreground-secondary text-xs">
                         {detail.channel
-                          ? t('adminUserEditPanelBatch32.liveHours', {
+                          ? t('admin:adminUserEditPanelBatch32.liveHours', {
                               hours: detail.channel.totalLiveHours.toFixed(1),
                             })
-                          : t('adminUserEditPanelBatch32.listenerAccount')}
+                          : t(
+                              'admin:adminUserEditPanelBatch32.listenerAccount',
+                            )}
                       </dd>
                       {detail.channel ? (
                         <dd className="mt-2">
@@ -445,12 +456,12 @@ export function AdminUserEditPanel({
                     </div>
                     <div className="bg-background-secondary rounded-lg p-3">
                       <dt className="text-foreground-secondary text-xs uppercase">
-                        {t('adminUserEdit.payments')}
+                        {t('admin:adminUserEdit.payments')}
                       </dt>
                       <dd className="mt-1 text-sm font-medium">
                         {detail.stripeConnectChargesEnabled
-                          ? t('adminUserEditPanelStates.chargesEnabled')
-                          : t('adminUserEditPanelStates.notReady')}
+                          ? t('admin:adminUserEditPanelStates.chargesEnabled')
+                          : t('admin:adminUserEditPanelStates.notReady')}
                       </dd>
                     </div>
                   </dl>
@@ -461,19 +472,19 @@ export function AdminUserEditPanel({
           },
           {
             id: 'account',
-            label: t('adminUserEdit.tabAccount'),
+            label: t('admin:adminUserEdit.tabAccount'),
             icon: <ShieldAlertIcon size={14} aria-hidden />,
             content: (
               <div className="flex flex-col gap-4">
                 <div className="grid gap-4 @3xl:grid-cols-2">
                   <StudioPanel
-                    title={t('adminUserEdit.accountDetails')}
+                    title={t('admin:adminUserEdit.accountDetails')}
                     description={t(
-                      'adminUserEdit.accessMembershipAndGovernanceRoles',
+                      'admin:adminUserEdit.accessMembershipAndGovernanceRoles',
                     )}
                     action={
                       <EditIconButton
-                        label={t('adminUserEdit.editAccountDetails')}
+                        label={t('admin:adminUserEdit.editAccountDetails')}
                         editing={accountEditing}
                         onClick={() => {
                           if (accountEditing) {
@@ -493,7 +504,7 @@ export function AdminUserEditPanel({
                         }}
                       >
                         <Select
-                          label={t('adminUserEdit.role')}
+                          label={t('admin:adminUserEdit.role')}
                           value={editRole}
                           onValueChange={(value) =>
                             setEditRole(value as AccountRole)
@@ -504,18 +515,20 @@ export function AdminUserEditPanel({
                           }))}
                         />
                         <Input
-                          label={t('adminUserEdit.memberNumber')}
+                          label={t('admin:adminUserEdit.memberNumber')}
                           inputMode="numeric"
                           value={editMemberNumber}
                           onChange={(event) =>
                             setEditMemberNumber(event.target.value)
                           }
-                          placeholder={t('adminUserEdit.notAssigned')}
+                          placeholder={t('admin:adminUserEdit.notAssigned')}
                         />
                         <div className="flex items-center justify-between gap-3 text-sm">
-                          <span>{t('adminUserEdit.associationMember')}</span>
+                          <span>
+                            {t('admin:adminUserEdit.associationMember')}
+                          </span>
                           <Toggle
-                            label={t('adminUserEdit.associationMember')}
+                            label={t('admin:adminUserEdit.associationMember')}
                             checked={editMember}
                             onChange={setEditMember}
                           />
@@ -523,7 +536,7 @@ export function AdminUserEditPanel({
                         <div className="flex justify-end">
                           <SaveButton
                             saving={busy}
-                            label={t('adminUserEdit.saveAccount')}
+                            label={t('admin:adminUserEdit.saveAccount')}
                             type="submit"
                           />
                         </div>
@@ -531,42 +544,42 @@ export function AdminUserEditPanel({
                     ) : (
                       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
                         <dt className="text-foreground-secondary">
-                          {t('adminUserEdit.role')}
+                          {t('admin:adminUserEdit.role')}
                         </dt>
                         <dd>{t(ROLE_LABEL_KEYS[detail.role])}</dd>
                         <dt className="text-foreground-secondary">
-                          {t('adminUserEdit.memberNumber')}
+                          {t('admin:adminUserEdit.memberNumber')}
                         </dt>
                         <dd>
                           {detail.memberNumber ??
-                            i18n.t('web:adminUserEdit.notAssigned')}
+                            i18n.t('admin:adminUserEdit.notAssigned')}
                         </dd>
                         <dt className="text-foreground-secondary">
-                          {t('adminUserEdit.associationMember')}
+                          {t('admin:adminUserEdit.associationMember')}
                         </dt>
                         <dd>
                           {detail.isMember
-                            ? t('adminUserEditPanelStates.yes')
-                            : t('adminUserEditPanelStates.no')}
+                            ? t('admin:adminUserEditPanelStates.yes')
+                            : t('admin:adminUserEditPanelStates.no')}
                         </dd>
                       </dl>
                     )}
                   </StudioPanel>
 
                   <StudioPanel
-                    title={t('adminUserEdit.accountAccess')}
+                    title={t('admin:adminUserEdit.accountAccess')}
                     description={
                       detail.suspendedAt ? (
                         <>
-                          {t('adminUserEditPanelBatch32.suspendedSince')}{' '}
+                          {t('admin:adminUserEditPanelBatch32.suspendedSince')}{' '}
                           <ListingDate value={detail.suspendedAt} />
                           {detail.suspendReason
                             ? ` · ${detail.suspendReason}`
                             : ''}
-                          {t('adminUserEditPanelBatch32.restoreNote')}
+                          {t('admin:adminUserEditPanelBatch32.restoreNote')}
                         </>
                       ) : (
-                        t('adminUserEditPanelBatch32.suspensionNote')
+                        t('admin:adminUserEditPanelBatch32.suspensionNote')
                       )
                     }
                   >
@@ -579,7 +592,7 @@ export function AdminUserEditPanel({
                     >
                       {!detail.suspendedAt ? (
                         <Textarea
-                          label={t('adminUserEdit.suspensionReason')}
+                          label={t('admin:adminUserEdit.suspensionReason')}
                           tone="secondary"
                           value={suspendReason}
                           onChange={(event) =>
@@ -588,7 +601,7 @@ export function AdminUserEditPanel({
                           rows={4}
                           maxLength={500}
                           placeholder={t(
-                            'adminUserEdit.requiredBeforeSuspending',
+                            'admin:adminUserEdit.requiredBeforeSuspending',
                           )}
                           submitOnModEnter
                         />
@@ -610,8 +623,8 @@ export function AdminUserEditPanel({
                           className="mr-1.5"
                         />
                         {detail.suspendedAt
-                          ? t('adminUserEditPanelStates.restoreAccount')
-                          : t('adminUserEditPanelStates.suspendAccount')}
+                          ? t('admin:adminUserEditPanelStates.restoreAccount')
+                          : t('admin:adminUserEditPanelStates.suspendAccount')}
                       </Button>
                     </form>
                   </StudioPanel>
@@ -629,7 +642,7 @@ export function AdminUserEditPanel({
           },
           {
             id: 'tracks',
-            label: t('adminUserEdit.tabTracks'),
+            label: t('admin:adminUserEdit.tabTracks'),
             icon: <MusicIcon size={14} aria-hidden />,
             content: <AdminUserTracksPanel userId={detail.id} />,
           },
@@ -638,14 +651,14 @@ export function AdminUserEditPanel({
 
       {messageOpen ? (
         <StudioPanel
-          title={t('adminUserEditPanelLabels.messageDisplayname', {
+          title={t('admin:adminUserEditPanelLabels.messageDisplayname', {
             displayName: detail.displayName,
           })}
-          description={t('adminUserEdit.thisUsesTheSameDirect')}
+          description={t('admin:adminUserEdit.thisUsesTheSameDirect')}
         >
           <div className="border-border bg-background flex max-h-64 min-h-36 flex-col gap-2 overflow-y-auto rounded-lg border p-3">
             {messages.length === 0 ? (
-              <PageEmpty title={t('empties.noMessagesStart')} />
+              <PageEmpty title={t('admin:empties.noMessagesStart')} />
             ) : (
               messages.map((message) => (
                 <div
@@ -673,18 +686,21 @@ export function AdminUserEditPanel({
           >
             <Input
               enterKeyHint="send"
-              aria-label={t('adminUserEditPanelLabels.messageDisplayname', {
-                displayName: detail.displayName,
-              })}
+              aria-label={t(
+                'admin:adminUserEditPanelLabels.messageDisplayname',
+                {
+                  displayName: detail.displayName,
+                },
+              )}
               value={messageBody}
               onChange={(event) => setMessageBody(event.target.value)}
-              placeholder={t('adminUserEdit.writeAMessage')}
+              placeholder={t('admin:adminUserEdit.writeAMessage')}
             />
-            <Tooltip content={t('adminUserEdit.sendMessage')} side="top">
+            <Tooltip content={t('admin:adminUserEdit.sendMessage')} side="top">
               <Button
                 size="icon"
                 disabled={busy || !messageBody.trim()}
-                aria-label={t('adminUserEdit.sendMessage')}
+                aria-label={t('admin:adminUserEdit.sendMessage')}
                 type="submit"
               >
                 <SendIcon size={16} aria-hidden />
@@ -704,7 +720,7 @@ export function AdminUserEditPanel({
         <ImageLightbox
           images={[{ imageUrl: publicProfile.artist.avatarUrl }]}
           index={0}
-          label={t('adminUserEditPanelBatch32.profilePicture', {
+          label={t('admin:adminUserEditPanelBatch32.profilePicture', {
             name: detail.displayName,
           })}
           onClose={() => setAvatarOpen(false)}

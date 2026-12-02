@@ -82,7 +82,7 @@ export async function createAdminElection(
 ): Promise<BoardActionResult> {
   const title = election.title.trim();
   if (election.role === 'CHAIR' && election.seats !== 1) {
-    return { ok: false, error: i18n.t('web:batch58.oneChair') };
+    return { ok: false, error: i18n.t('admin:batch58.oneChair') };
   }
   if (isForceMock()) {
     mockElections = [
@@ -136,10 +136,10 @@ export async function updateAdminElection(
       return { ok: false, error: i18n.t('web:batch58.electionNotFound') };
     }
     if (current.decidedAt || current.cancelledAt) {
-      return { ok: false, error: i18n.t('web:batch58.electionNoChanges') };
+      return { ok: false, error: i18n.t('admin:batch58.electionNoChanges') };
     }
     if (current.role === 'CHAIR' && change.seats && change.seats !== 1) {
-      return { ok: false, error: i18n.t('web:batch58.oneChair') };
+      return { ok: false, error: i18n.t('admin:batch58.oneChair') };
     }
     updateMockAdminElection(id, {
       ...(change.title !== undefined ? { title: change.title.trim() } : {}),
@@ -292,10 +292,10 @@ export async function recordElectionResult(
   result: ElectionResult,
 ): Promise<BoardActionResult> {
   if (result.electedUserIds.length === 0) {
-    return { ok: false, error: i18n.t('web:batch58.chooseWhoElected') };
+    return { ok: false, error: i18n.t('admin:batch58.chooseWhoElected') };
   }
   if (result.termEnd && result.termEnd <= result.termStart) {
-    return { ok: false, error: i18n.t('web:batch58.termEndAfterStart') };
+    return { ok: false, error: i18n.t('admin:batch58.termEndAfterStart') };
   }
   if (isForceMock()) {
     const list = mockCandidates.get(id) ?? [];

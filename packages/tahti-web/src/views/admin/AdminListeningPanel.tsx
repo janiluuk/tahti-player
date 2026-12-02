@@ -23,7 +23,7 @@ const RANGES = [
 
 /** Platform listening for the board, from listen sessions (Admin → Content). */
 export function AdminListeningPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [range, setRange] = useState<AdminListeningRange>('30');
   const [data, setData] = useState<AdminListening | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -48,8 +48,8 @@ export function AdminListeningPanel() {
 
   return (
     <StudioPanel
-      title={t('adminListeningPanel.listening')}
-      description={t('adminListeningPanel.howMuchPeopleListenOn')}
+      title={t('admin:adminListeningPanel.listening')}
+      description={t('admin:adminListeningPanel.howMuchPeopleListenOn')}
     >
       <div className="flex flex-col gap-4">
         <FilterChips
@@ -59,30 +59,30 @@ export function AdminListeningPanel() {
           }))}
           selected={range}
           onChange={(id) => setRange(id as AdminListeningRange)}
-          aria-label={t('adminListeningPanel.listeningPeriod')}
+          aria-label={t('admin:adminListeningPanel.listeningPeriod')}
         />
         {!data ? (
-          <PageLoading label={t('loading.loadingListening')} />
+          <PageLoading label={t('admin:loading.loadingListening')} />
         ) : error ? (
           <PageError
-            title={t('loadErrors.couldNotLoadListening')}
+            title={t('admin:loadErrors.couldNotLoadListening')}
             description={error}
             onRetry={() => setAttempt((n) => n + 1)}
           />
         ) : data.listens === 0 ? (
-          <PageEmpty title={t('empties.noListeningPeriod')} />
+          <PageEmpty title={t('admin:empties.noListeningPeriod')} />
         ) : (
           <>
             <dl className="grid gap-3 sm:grid-cols-3">
               {(
                 [
-                  [t('listenAdminStringsBatch37.listens'), data.listens],
+                  [t('admin:listenAdminStringsBatch37.listens'), data.listens],
                   [
-                    t('listenAdminStringsBatch37.minutesListened'),
+                    t('admin:listenAdminStringsBatch37.minutesListened'),
                     data.minutes,
                   ],
                   [
-                    t('listenAdminStringsBatch37.signedInListeners'),
+                    t('admin:listenAdminStringsBatch37.signedInListeners'),
                     data.signedInListeners,
                   ],
                 ] as const
@@ -101,7 +101,7 @@ export function AdminListeningPanel() {
             </dl>
             <div className="grid gap-6 lg:grid-cols-2">
               <ShareList
-                title={t('adminListeningPanel.listenedOn')}
+                title={t('admin:adminListeningPanel.listenedOn')}
                 headingLevel={3}
                 items={data.surfaces.map((item) => ({
                   id: item.name,
@@ -111,7 +111,7 @@ export function AdminListeningPanel() {
               />
               <div>
                 <h3 className="mb-2 text-sm font-semibold">
-                  {t('adminListeningPanel.topChannels')}
+                  {t('admin:adminListeningPanel.topChannels')}
                 </h3>
                 <ol className="divide-border divide-y text-sm">
                   {data.topChannels.map((channel) => (

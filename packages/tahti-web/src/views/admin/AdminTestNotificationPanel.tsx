@@ -9,7 +9,7 @@ import { sendAdminTestNotification } from '../../api/admin';
 import { StudioPanel } from '../../components/StudioPanel';
 
 export function AdminTestNotificationPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [username, setUsername] = useState('');
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
@@ -33,7 +33,7 @@ export function AdminTestNotificationPanel() {
       return;
     }
     toast.success(
-      i18n.t('web:toasts.testNotificationSent', { username: targetUsername }),
+      i18n.t('admin:toasts.testNotificationSent', { username: targetUsername }),
     );
     setTitle('');
     setBody('');
@@ -42,8 +42,10 @@ export function AdminTestNotificationPanel() {
 
   return (
     <StudioPanel
-      title={t('adminTestNotificationPanel.sendATestNotification')}
-      description={t('adminTestNotificationPanel.deliversOneNotificationToA')}
+      title={t('admin:adminTestNotificationPanel.sendATestNotification')}
+      description={t(
+        'admin:adminTestNotificationPanel.deliversOneNotificationToA',
+      )}
     >
       <form
         className="flex flex-col gap-3"
@@ -58,21 +60,21 @@ export function AdminTestNotificationPanel() {
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
-          label={t('adminTestNotificationPanel.username')}
+          label={t('admin:adminTestNotificationPanel.username')}
           value={username}
           maxLength={33}
           placeholder="@username"
           onChange={(event) => setUsername(event.target.value)}
         />
         <Input
-          label={t('adminTestNotificationPanel.title')}
+          label={t('admin:adminTestNotificationPanel.title')}
           value={title}
           maxLength={120}
           onChange={(event) => setTitle(event.target.value)}
         />
         <Textarea
           submitOnModEnter
-          label={t('adminTestNotificationPanel.messageOptional')}
+          label={t('admin:adminTestNotificationPanel.messageOptional')}
           value={body}
           maxLength={500}
           rows={3}
@@ -83,7 +85,7 @@ export function AdminTestNotificationPanel() {
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
-          label={t('adminTestNotificationPanel.linkOptional')}
+          label={t('admin:adminTestNotificationPanel.linkOptional')}
           value={url}
           maxLength={300}
           placeholder="/news"
@@ -93,8 +95,8 @@ export function AdminTestNotificationPanel() {
           <Button type="submit" size="sm" disabled={!canSend || sending}>
             <SendIcon size={14} aria-hidden className="mr-1.5" />
             {sending
-              ? t('adminTestNotificationPanelStates.sending')
-              : t('adminTestNotificationPanelStates.sendTest')}
+              ? t('admin:adminTestNotificationPanelStates.sending')
+              : t('admin:adminTestNotificationPanelStates.sendTest')}
           </Button>
         </div>
       </form>

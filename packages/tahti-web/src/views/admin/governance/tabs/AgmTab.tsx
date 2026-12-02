@@ -71,7 +71,7 @@ const ATTENDANCE_BADGE_COLOR: Record<
  * and are add-only (re-submitting a name adds another row rather than
  * editing the existing one). */
 function AttendancePanel({ meeting }: { meeting: GovernanceMeeting }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [open, setOpen] = useState(false);
   const [records, setRecords] = useState<GovernanceAttendanceItem[]>([]);
   const [loading, setLoading] = useState(false);
@@ -92,16 +92,16 @@ function AttendancePanel({ meeting }: { meeting: GovernanceMeeting }) {
 
   return (
     <CollapsibleRecord
-      label={t('agmTabLabels.attendanceAttendancecountRecorded', {
+      label={t('admin:agmTabLabels.attendanceAttendancecountRecorded', {
         attendanceCount: meeting.attendanceCount,
       })}
       open={open}
       onToggle={() => setOpen((prev) => !prev)}
     >
       {loading ? (
-        <InlineLoader label={t('agmTab.loading')} textSize="xs" />
+        <InlineLoader label={t('admin:agmTab.loading')} textSize="xs" />
       ) : records.length === 0 ? (
-        <PageEmpty title={t('empties.noAttendanceRecordedYet')} />
+        <PageEmpty title={t('admin:empties.noAttendanceRecordedYet')} />
       ) : (
         <ul className="divide-border mb-3 divide-y text-sm">
           {records.map((record) => (
@@ -141,24 +141,26 @@ function AttendancePanel({ meeting }: { meeting: GovernanceMeeting }) {
           autoComplete="off"
           value={name}
           onChange={(event) => setName(event.target.value)}
-          placeholder={t('agmTab.memberName')}
-          aria-label={t('agmTab.memberName')}
+          placeholder={t('admin:agmTab.memberName')}
+          aria-label={t('admin:agmTab.memberName')}
           className="min-w-[160px] flex-1"
         />
         <Select
-          label={t('agmTab.status')}
+          label={t('admin:agmTab.status')}
           value={status}
           onValueChange={(value) =>
             setStatus(value as GovernanceAttendanceStatus)
           }
           options={[
-            { id: 'PRESENT', label: t('agmTabMore.present') },
-            { id: 'ABSENT', label: t('agmTabMore.absent') },
-            { id: 'EXCUSED', label: t('agmTabMore.excused') },
+            { id: 'PRESENT', label: t('admin:agmTabMore.present') },
+            { id: 'ABSENT', label: t('admin:agmTabMore.absent') },
+            { id: 'EXCUSED', label: t('admin:agmTabMore.excused') },
           ]}
         />
         <Button size="sm" disabled={saving || !name.trim()} type="submit">
-          {saving ? t('agmTabStates.recording') : t('agmTabStates.record')}
+          {saving
+            ? t('admin:agmTabStates.recording')
+            : t('admin:agmTabStates.record')}
         </Button>
       </form>
     </CollapsibleRecord>
@@ -201,7 +203,7 @@ function MinutesUploadButton({
 }
 
 export function AgmTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [motions, setMotions] = useState<AdminMotion[]>([]);
   const [meetings, setMeetings] = useState<GovernanceMeeting[]>([]);
   const [documents, setDocuments] = useState<GovernanceDocument[]>([]);
@@ -243,7 +245,7 @@ export function AgmTab() {
     <>
       <AgendaBuilder />
 
-      <StudioPanel title={t('agmTab.meetingRecords')}>
+      <StudioPanel title={t('admin:agmTab.meetingRecords')}>
         <form
           className="border-border mb-4 grid gap-2 border-b pb-4 sm:grid-cols-[1fr_minmax(12rem,auto)_auto]"
           onSubmit={(event) => {
@@ -264,22 +266,22 @@ export function AgmTab() {
           <Input
             value={meetingTitle}
             onChange={(event) => setMeetingTitle(event.target.value)}
-            placeholder={t('agmTab.meetingTitle')}
-            aria-label={t('agmTab.meetingTitle')}
+            placeholder={t('admin:agmTab.meetingTitle')}
+            aria-label={t('admin:agmTab.meetingTitle')}
           />
           <Select
-            label={t('agmTab.meetingType')}
+            label={t('admin:agmTab.meetingType')}
             value={meetingType}
             onValueChange={(value) =>
               setMeetingType(value as GovernanceMeeting['type'])
             }
             options={[
-              { id: 'GENERAL', label: t('agmTabMore.generalMeeting') },
+              { id: 'GENERAL', label: t('admin:agmTabMore.generalMeeting') },
               {
                 id: 'EXTRAORDINARY_GENERAL',
-                label: t('agmTabMore.extraordinaryGeneral'),
+                label: t('admin:agmTabMore.extraordinaryGeneral'),
               },
-              { id: 'BOARD', label: t('agmTabMore.boardMeeting') },
+              { id: 'BOARD', label: t('admin:agmTabMore.boardMeeting') },
             ]}
           />
           <Button
@@ -293,12 +295,14 @@ export function AgmTab() {
               <PlusIcon size={14} aria-hidden className="mr-1.5" />
             )}
             {meetingSaving
-              ? t('agmTabStates.creating')
-              : t('agmTabStates.createMeeting')}
+              ? t('admin:agmTabStates.creating')
+              : t('admin:agmTabStates.createMeeting')}
           </Button>
         </form>
         {meetings.length === 0 ? (
-          <PageEmpty title={t('empties.noPersistedMeetingRecordsYetCreate')} />
+          <PageEmpty
+            title={t('admin:empties.noPersistedMeetingRecordsYetCreate')}
+          />
         ) : (
           <ul className="divide-border divide-y">
             {meetings.map((meeting) => (
@@ -311,7 +315,7 @@ export function AgmTab() {
                   <span className="text-foreground-secondary flex items-center gap-1 text-xs">
                     {meetingStateLabel(meeting.state, t)}
                     <EditIconButton
-                      label={t('agmTabLabels.editStateOfTitle', {
+                      label={t('admin:agmTabLabels.editStateOfTitle', {
                         title: meeting.title,
                       })}
                       editing={editingMeetingId === meeting.id}
@@ -329,7 +333,7 @@ export function AgmTab() {
                 <p className="text-foreground-secondary mt-1 text-xs">
                   {meeting.scheduledAt
                     ? formatScheduleWindow(meeting.scheduledAt)
-                    : t('agmTabMore.dateNotScheduled')}{' '}
+                    : t('admin:agmTabMore.dateNotScheduled')}{' '}
                   ·{' '}
                   {t('governanceLabels.presentOf', {
                     present: meeting.presentCount,
@@ -339,7 +343,7 @@ export function AgmTab() {
                 {editingMeetingId === meeting.id ? (
                   <div className="mt-2 flex max-w-xs items-center gap-2">
                     <Select
-                      label={t('agmTab.state')}
+                      label={t('admin:agmTab.state')}
                       value={meeting.state}
                       disabled={meetingStateSaving === meeting.id}
                       onValueChange={(value) => {
@@ -360,20 +364,29 @@ export function AgmTab() {
                         });
                       }}
                       options={[
-                        { id: 'DRAFT', label: t('agmTabMore.draft') },
-                        { id: 'SCHEDULED', label: t('agmTabMore.scheduled') },
-                        { id: 'HELD', label: t('agmTabMore.held') },
+                        { id: 'DRAFT', label: t('admin:agmTabMore.draft') },
+                        {
+                          id: 'SCHEDULED',
+                          label: t('admin:agmTabMore.scheduled'),
+                        },
+                        { id: 'HELD', label: t('admin:agmTabMore.held') },
                         {
                           id: 'MINUTES_DRAFT',
-                          label: t('agmTabMore.minutesDraft'),
+                          label: t('admin:agmTabMore.minutesDraft'),
                         },
-                        { id: 'APPROVED', label: t('agmTabMore.approved') },
-                        { id: 'CANCELLED', label: t('agmTabMore.cancelled') },
+                        {
+                          id: 'APPROVED',
+                          label: t('admin:agmTabMore.approved'),
+                        },
+                        {
+                          id: 'CANCELLED',
+                          label: t('admin:agmTabMore.cancelled'),
+                        },
                       ]}
                     />
                     {meetingStateSaving === meeting.id && (
                       <span className="text-foreground-secondary text-xs">
-                        {t('agmTab.saving')}
+                        {t('admin:agmTab.saving')}
                       </span>
                     )}
                   </div>
@@ -384,15 +397,15 @@ export function AgmTab() {
                     {meeting.minutesApprovedAt
                       ? 'Approved'
                       : meeting.minutesKey
-                        ? t('agmTabStates.uploadedPendingApproval')
-                        : t('agmTabStates.notUploaded')}
+                        ? t('admin:agmTabStates.uploadedPendingApproval')
+                        : t('admin:agmTabStates.notUploaded')}
                   </span>
                   {meeting.minutesUrl && isSafeHref(meeting.minutesUrl) && (
                     <ExternalLink
                       href={meeting.minutesUrl}
                       className="no-underline underline-offset-2 hover:underline"
                     >
-                      {t('agmTab.download')}
+                      {t('admin:agmTab.download')}
                     </ExternalLink>
                   )}
                   <MinutesUploadButton
@@ -400,8 +413,8 @@ export function AgmTab() {
                       minutesUploading === meeting.id
                         ? 'Uploading…'
                         : meeting.minutesKey
-                          ? t('agmTabStates.replaceFile')
-                          : t('agmTabStates.uploadFile')
+                          ? t('admin:agmTabStates.replaceFile')
+                          : t('admin:agmTabStates.uploadFile')
                     }
                     disabled={minutesUploading === meeting.id}
                     onFile={(file) => {
@@ -447,7 +460,7 @@ export function AgmTab() {
                         });
                       }}
                     >
-                      {t('agmTab.approveMinutes')}
+                      {t('admin:agmTab.approveMinutes')}
                     </Button>
                   )}
                 </div>
@@ -473,14 +486,14 @@ export function AgmTab() {
         )}
       </StudioPanel>
 
-      <StudioPanel title={t('agmTab.motionsProposals')}>
+      <StudioPanel title={t('admin:agmTab.motionsProposals')}>
         {loading ? (
           <InlineLoader
-            label={t('agmTab.loadingMotions')}
+            label={t('admin:agmTab.loadingMotions')}
             className="justify-center py-4"
           />
         ) : motions.length === 0 ? (
-          <PageEmpty title={t('empties.noOpenOrDraftMotions')} />
+          <PageEmpty title={t('admin:empties.noOpenOrDraftMotions')} />
         ) : (
           <ul className="divide-border divide-y">
             {motions.map((m) => (
@@ -492,14 +505,14 @@ export function AgmTab() {
                   <div className="font-medium">{m.title}</div>
                   <div className="text-foreground-secondary text-xs">
                     {m.advisory
-                      ? t('agmTabStates.advisory')
-                      : t('agmTabStates.binding')}{' '}
+                      ? t('admin:agmTabStates.advisory')
+                      : t('admin:agmTabStates.binding')}{' '}
                     · {motionStateLabel(m.state, t)} ·{' '}
-                    {t('agmTabMore.votesCount', { count: m.totalVotes })}
+                    {t('admin:agmTabMore.votesCount', { count: m.totalVotes })}
                   </div>
                 </div>
                 <div className="text-foreground-secondary text-xs">
-                  {t('agmTabMore.opensCloses', {
+                  {t('admin:agmTabMore.opensCloses', {
                     opens: numericDay(m.openAt),
                     closes: numericDay(m.closeAt),
                   })}
@@ -509,31 +522,31 @@ export function AgmTab() {
           </ul>
         )}
         <p className="text-foreground-secondary mt-3 text-xs">
-          {t('agmTab.allAgmDecisionsAreAdvisory')}
+          {t('admin:agmTab.allAgmDecisionsAreAdvisory')}
         </p>
       </StudioPanel>
 
       <details className="border-border bg-background-secondary/40 rounded-xl border p-5 shadow-sm sm:p-6">
         <summary className="cursor-pointer text-sm font-medium">
-          {t('agmTab.memberNotificationRequirements')}
+          {t('admin:agmTab.memberNotificationRequirements')}
         </summary>
         <div className="mt-3 flex flex-col gap-3 text-sm">
           <p className="text-foreground-secondary text-xs">
-            {t('adminCoopText.agmNoticeLaw')}
+            {t('admin:adminCoopText.agmNoticeLaw')}
           </p>
           <ul className="text-foreground-secondary list-disc space-y-1 pl-5 text-xs">
-            <li>{t('agmTab.dateTimeAndVenuePhysical')}</li>
-            <li>{t('agmTab.agendaUseTheBuilderAbove')}</li>
-            <li>{t('agmTab.anyProposedBylawChangesIn')}</li>
-            <li>{t('agmTab.deadlineForMemberMotions')}</li>
-            <li>{t('agmTab.instructionsForRemoteParticipation')}</li>
+            <li>{t('admin:agmTab.dateTimeAndVenuePhysical')}</li>
+            <li>{t('admin:agmTab.agendaUseTheBuilderAbove')}</li>
+            <li>{t('admin:agmTab.anyProposedBylawChangesIn')}</li>
+            <li>{t('admin:agmTab.deadlineForMemberMotions')}</li>
+            <li>{t('admin:agmTab.instructionsForRemoteParticipation')}</li>
           </ul>
         </div>
       </details>
 
-      <StudioPanel title={t('agmTab.minutesRecords')}>
+      <StudioPanel title={t('admin:agmTab.minutesRecords')}>
         <p className="text-foreground-secondary text-sm">
-          {t('agmTab.keepTheMeetingRecordConnected')}
+          {t('admin:agmTab.keepTheMeetingRecordConnected')}
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <ButtonAnchor
@@ -541,16 +554,16 @@ export function AgmTab() {
             size="sm"
             variant="secondary"
           >
-            {t('agmTab.exportMemberRegister')}
+            {t('admin:agmTab.exportMemberRegister')}
           </ButtonAnchor>
           <ButtonAnchor href="/admin/logs" size="sm" variant="secondary">
-            {t('agmTab.openAuditLog')}
+            {t('admin:agmTab.openAuditLog')}
           </ButtonAnchor>
         </div>
         <MemberRegisterPanel />
         <div className="border-border mt-4 border-t pt-3">
           <h3 className="text-sm font-semibold">
-            {t('agmTab.publishedDocuments')}
+            {t('admin:agmTab.publishedDocuments')}
           </h3>
           <form
             className="mt-3 grid gap-2 sm:grid-cols-[1fr_minmax(12rem,auto)]"
@@ -575,27 +588,36 @@ export function AgmTab() {
             <Input
               value={documentTitle}
               onChange={(event) => setDocumentTitle(event.target.value)}
-              placeholder={t('agmTab.documentTitle')}
-              aria-label={t('agmTab.documentTitle')}
+              placeholder={t('admin:agmTab.documentTitle')}
+              aria-label={t('admin:agmTab.documentTitle')}
             />
             <Select
-              label={t('agmTab.documentType')}
+              label={t('admin:agmTab.documentType')}
               value={documentType}
               onValueChange={(value) =>
                 setDocumentType(value as GovernanceDocument['type'])
               }
               options={[
-                { id: 'MINUTES', label: t('agmTabMore.minutes') },
-                { id: 'MEETING_NOTICE', label: t('agmTabMore.meetingNotice') },
-                { id: 'ANNUAL_REPORT', label: t('agmTabMore.annualReport') },
-                { id: 'BYLAWS', label: t('agmTabMore.bylaws') },
-                { id: 'POLICY', label: t('agmTabMore.policy') },
+                { id: 'MINUTES', label: t('admin:agmTabMore.minutes') },
+                {
+                  id: 'MEETING_NOTICE',
+                  label: t('admin:agmTabMore.meetingNotice'),
+                },
+                {
+                  id: 'ANNUAL_REPORT',
+                  label: t('admin:agmTabMore.annualReport'),
+                },
+                { id: 'BYLAWS', label: t('admin:agmTabMore.bylaws') },
+                { id: 'POLICY', label: t('admin:agmTabMore.policy') },
                 {
                   id: 'FINANCIAL_STATEMENT',
-                  label: t('agmTabMore.financialStatement'),
+                  label: t('admin:agmTabMore.financialStatement'),
                 },
-                { id: 'AUDIT_REPORT', label: t('agmTabMore.auditReport') },
-                { id: 'OTHER', label: t('agmTabMore.other') },
+                {
+                  id: 'AUDIT_REPORT',
+                  label: t('admin:agmTabMore.auditReport'),
+                },
+                { id: 'OTHER', label: t('admin:agmTabMore.other') },
               ]}
             />
             <Input
@@ -605,8 +627,8 @@ export function AgmTab() {
               spellCheck={false}
               value={documentUrl}
               onChange={(event) => setDocumentUrl(event.target.value)}
-              placeholder={t('agmTab.publicDocumentUrlOptional')}
-              aria-label={t('agmTab.publicDocumentUrl')}
+              placeholder={t('admin:agmTab.publicDocumentUrlOptional')}
+              aria-label={t('admin:agmTab.publicDocumentUrl')}
             />
             <Button
               size="sm"
@@ -619,22 +641,22 @@ export function AgmTab() {
                 <PlusIcon size={14} aria-hidden className="mr-1.5" />
               )}
               {documentSaving
-                ? t('agmTabStates.publishing')
-                : t('agmTabStates.addDocument')}
+                ? t('admin:agmTabStates.publishing')
+                : t('admin:agmTabStates.addDocument')}
             </Button>
           </form>
           <div className="mt-2 flex items-center justify-between gap-3 text-sm">
             <span className="text-foreground-secondary text-xs">
-              {t('agmTab.publishImmediatelyToMembers')}
+              {t('admin:agmTab.publishImmediatelyToMembers')}
             </span>
             <Toggle
-              label={t('agmTab.publishImmediatelyToMembers')}
+              label={t('admin:agmTab.publishImmediatelyToMembers')}
               checked={documentPublish}
               onChange={setDocumentPublish}
             />
           </div>
           {documents.length === 0 ? (
-            <PageEmpty title={t('empties.noGovernanceDocumentsYet')} />
+            <PageEmpty title={t('admin:empties.noGovernanceDocumentsYet')} />
           ) : (
             <ul className="mt-2 space-y-1 text-xs">
               {documents.map((document) => (
@@ -647,6 +669,16 @@ export function AgmTab() {
                         item.id === next.id ? next : item,
                       ),
                     )
+                  }
+                  onNewVersion={(created) =>
+                    setDocuments((current) => [
+                      created,
+                      ...current.map((item) =>
+                        item.id === created.supersedesId
+                          ? { ...item, supersededById: created.id }
+                          : item,
+                      ),
+                    ])
                   }
                 />
               ))}

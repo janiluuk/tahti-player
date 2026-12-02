@@ -20,7 +20,7 @@ export function InstallPickerDialog({
   onCancel: () => void;
   onInstall: (widgetId: string) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [selected, setSelected] = useState<string | null>(null);
 
   useEffect(() => {
@@ -32,18 +32,18 @@ export function InstallPickerDialog({
   return (
     <Dialog.Root isOpen={isOpen} onClose={onCancel} className="max-w-md">
       <Dialog.Title>
-        {t('addonInstallPicker.installAWidgetOntoThis')}
+        {t('admin:addonInstallPicker.installAWidgetOntoThis')}
       </Dialog.Title>
       <Dialog.Description>
-        {t('addonInstallPicker.onlyApprovedAdminSurfaceAdd')}
+        {t('admin:addonInstallPicker.onlyApprovedAdminSurfaceAdd')}
       </Dialog.Description>
       {candidates.length === 0 ? (
         <p className="text-foreground-secondary text-sm">
-          {t('addonInstallPicker.everyApprovedAdminSurfaceAdd')}
+          {t('admin:addonInstallPicker.everyApprovedAdminSurfaceAdd')}
         </p>
       ) : (
         <FilterChips
-          aria-label={t('addonInstallPicker.widgetToInstall')}
+          aria-label={t('admin:addonInstallPicker.widgetToInstall')}
           items={candidates.map((addon) => ({
             id: addon.id,
             label: addon.name,
@@ -54,13 +54,13 @@ export function InstallPickerDialog({
       )}
       {error ? <InlineError>{error}</InlineError> : null}
       <Dialog.Actions>
-        <Dialog.Close>{t('addonInstallPicker.cancel')}</Dialog.Close>
+        <Dialog.Close>{t('admin:addonInstallPicker.cancel')}</Dialog.Close>
         <Button
           type="button"
           disabled={pending || !selected || candidates.length === 0}
           onClick={() => selected && onInstall(selected)}
         >
-          {t('addonInstallPicker.install')}
+          {t('admin:addonInstallPicker.install')}
         </Button>
       </Dialog.Actions>
     </Dialog.Root>

@@ -28,20 +28,20 @@ import {
 } from '../../../lib/storageFormat';
 
 const STORAGE_LOCATION_LABEL_KEYS = {
-  local: 'storageSharedBatch32.localDisk',
-  r2: 'storageSharedBatch32.objectStorageR2',
+  local: 'admin:storageSharedBatch32.localDisk',
+  r2: 'admin:storageSharedBatch32.objectStorageR2',
 } as const satisfies Record<'local' | 'r2', string>;
 
 export type FileSortKey = 'name' | 'type' | 'size' | 'length';
 
 export function sortOptions(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'admin']>,
 ): Array<{ id: FileSortKey; label: string }> {
   return [
-    { id: 'name', label: t('storageShared.name') },
-    { id: 'type', label: t('storageShared.type') },
-    { id: 'size', label: t('storageShared.size') },
-    { id: 'length', label: t('storageShared.length') },
+    { id: 'name', label: t('admin:storageShared.name') },
+    { id: 'type', label: t('admin:storageShared.type') },
+    { id: 'size', label: t('admin:storageShared.size') },
+    { id: 'length', label: t('admin:storageShared.length') },
   ];
 }
 
@@ -88,29 +88,29 @@ export function FileDetailDialog({
   file: AdminFileRow;
   onClose: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   return (
     <Dialog.Root isOpen onClose={onClose} className="max-w-lg">
       <Dialog.Title>{file.title}</Dialog.Title>
       <Dialog.Description>
-        {t('adminStorageShared.fullFileRecordEverythingCurrently')}
+        {t('admin:adminStorageShared.fullFileRecordEverythingCurrently')}
       </Dialog.Description>
       <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
         <div>
           <dt className="text-foreground-secondary text-xs uppercase">
-            {t('adminStorageShared.filename')}
+            {t('admin:adminStorageShared.filename')}
           </dt>
           <dd className="font-medium break-all">{file.title}</dd>
         </div>
         <div>
           <dt className="text-foreground-secondary text-xs uppercase">
-            {t('adminStorageShared.type')}
+            {t('admin:adminStorageShared.type')}
           </dt>
           <dd>{contentTypeLabel(file.contentType)}</dd>
         </div>
         <div>
           <dt className="text-foreground-secondary text-xs uppercase">
-            {t('adminStorageShared.uploader')}
+            {t('admin:adminStorageShared.uploader')}
           </dt>
           <dd>
             {file.displayName} · @{file.username}
@@ -118,19 +118,19 @@ export function FileDetailDialog({
         </div>
         <div>
           <dt className="text-foreground-secondary text-xs uppercase">
-            {t('adminStorageShared.uploaded')}
+            {t('admin:adminStorageShared.uploaded')}
           </dt>
           <dd>{formatFileDate(file.createdAt)}</dd>
         </div>
         <div>
           <dt className="text-foreground-secondary text-xs uppercase">
-            {t('adminStorageShared.totalSize')}
+            {t('admin:adminStorageShared.totalSize')}
           </dt>
           <dd>{formatBytes(file.sizeBytes)}</dd>
         </div>
         <div>
           <dt className="text-foreground-secondary text-xs uppercase">
-            {t('adminStorageShared.length')}
+            {t('admin:adminStorageShared.length')}
           </dt>
           <dd>
             {file.durationSec != null ? formatDuration(file.durationSec) : '—'}
@@ -138,39 +138,39 @@ export function FileDetailDialog({
         </div>
         <div>
           <dt className="text-foreground-secondary text-xs uppercase">
-            {t('adminStorageShared.revisions')}
+            {t('admin:adminStorageShared.revisions')}
           </dt>
           <dd>{file.revisionCount}</dd>
         </div>
         <div>
           <dt className="text-foreground-secondary text-xs uppercase">
-            {t('adminStorageShared.storageLocation')}
+            {t('admin:adminStorageShared.storageLocation')}
           </dt>
           <dd>
             {file.storageLocation
               ? t(STORAGE_LOCATION_LABEL_KEYS[file.storageLocation])
-              : t('storageSharedBatch32.notTrackedYet')}
+              : t('admin:storageSharedBatch32.notTrackedYet')}
           </dd>
         </div>
         <div>
           <dt className="text-foreground-secondary text-xs uppercase">
-            {t('adminStorageShared.visibility')}
+            {t('admin:adminStorageShared.visibility')}
           </dt>
           <dd>
             {file.isPublic
-              ? t('storageSharedStates.public')
-              : t('storageSharedStates.private')}
+              ? t('admin:storageSharedStates.public')
+              : t('admin:storageSharedStates.private')}
           </dd>
         </div>
         <div>
           <dt className="text-foreground-secondary text-xs uppercase">
-            {t('adminStorageShared.genre')}
+            {t('admin:adminStorageShared.genre')}
           </dt>
           <dd>{file.genre ?? '—'}</dd>
         </div>
       </dl>
       <Dialog.Actions>
-        <Dialog.Close>{t('adminStorageShared.close')}</Dialog.Close>
+        <Dialog.Close>{t('admin:adminStorageShared.close')}</Dialog.Close>
       </Dialog.Actions>
     </Dialog.Root>
   );
@@ -187,7 +187,7 @@ export function QuotaEditor({
   displayName: string;
   onSaved: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [editing, setEditing] = useState(false);
   const [value, setValue] = useState(String(bytesToMb(quotaBytes)));
   const [saving, setSaving] = useState(false);
@@ -196,7 +196,7 @@ export function QuotaEditor({
     return (
       <EditIconButton
         variant="text"
-        label={t('adminStorageSharedLabels.editQuotaForDisplayname', {
+        label={t('admin:adminStorageSharedLabels.editQuotaForDisplayname', {
           displayName,
         })}
         onClick={() => {
@@ -240,22 +240,25 @@ export function QuotaEditor({
         onChange={(e) => setValue(e.target.value)}
         className="w-20"
         disabled={saving}
-        aria-label={t('adminStorageSharedLabels.quotaInMbForDisplayname', {
-          displayName,
-        })}
+        aria-label={t(
+          'admin:adminStorageSharedLabels.quotaInMbForDisplayname',
+          {
+            displayName,
+          },
+        )}
       />
       <span className="text-foreground-secondary text-xs">MB</span>
       <SaveButton
         size="sm"
         saving={saving}
-        title={t('adminStorageShared.saveQuota')}
+        title={t('admin:adminStorageShared.saveQuota')}
         type="submit"
       />
-      <Tooltip content={t('adminStorageShared.cancel')} side="top">
+      <Tooltip content={t('admin:adminStorageShared.cancel')} side="top">
         <Button
           size="icon-sm"
           variant="text"
-          aria-label={t('adminStorageShared.cancelEditingQuota')}
+          aria-label={t('admin:adminStorageShared.cancelEditingQuota')}
           onClick={() => setEditing(false)}
         >
           <XIcon size={14} aria-hidden />
@@ -274,7 +277,7 @@ export function DiskSpaceCard({
   title: string;
   space: AdminStorageDiskSpace;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const pctUsed =
     space.totalBytes != null && space.totalBytes > 0 && space.usedBytes != null
       ? (space.usedBytes / space.totalBytes) * 100
@@ -289,19 +292,19 @@ export function DiskSpaceCard({
       <dl className="grid grid-cols-3 gap-3 text-sm">
         <div>
           <dt className="text-foreground-secondary text-xs uppercase">
-            {t('adminStorageShared.used')}
+            {t('admin:adminStorageShared.used')}
           </dt>
           <dd className="font-semibold">{formatBytes(space.usedBytes)}</dd>
         </div>
         <div>
           <dt className="text-foreground-secondary text-xs uppercase">
-            {t('adminStorageShared.free')}
+            {t('admin:adminStorageShared.free')}
           </dt>
           <dd className="font-semibold">{formatBytes(space.freeBytes)}</dd>
         </div>
         <div>
           <dt className="text-foreground-secondary text-xs uppercase">
-            {t('adminStorageShared.total')}
+            {t('admin:adminStorageShared.total')}
           </dt>
           <dd className="font-semibold">{formatBytes(space.totalBytes)}</dd>
         </div>
@@ -309,7 +312,7 @@ export function DiskSpaceCard({
       {pctUsed != null ? (
         <Meter
           value={pctUsed}
-          aria-label={t('storageSharedBatch32.titleUsed', { title })}
+          aria-label={t('admin:storageSharedBatch32.titleUsed', { title })}
           aria-valuetext={`${Math.round(pctUsed)}%`}
           className="mt-3"
         />

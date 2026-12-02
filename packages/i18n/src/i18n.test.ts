@@ -1,8 +1,10 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import i18n from './i18n';
+import i18n, { loadAdminNamespace } from './i18n';
 import { localeLoaders } from './lazyLocales';
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from './locales';
+import admin_en_US from './locales/admin/en_US.json';
+import admin_fi_FI from './locales/admin/fi_FI.json';
 import fi_FI from './locales/fi_FI.json';
 
 describe('lazy locale loading', () => {
@@ -39,5 +41,21 @@ describe('lazy locale loading', () => {
   it('keeps English for unknown language codes', async () => {
     await i18n.changeLanguage('xx_XX');
     expect(i18n.t('web:nav.listen')).toBe('Listen');
+  });
+
+  it('loads the admin namespace only on request, then for every switch', async () => {
+    expect(i18n.hasResourceBundle(DEFAULT_LOCALE, 'admin')).toBe(false);
+    await loadAdminNamespace();
+    expect(i18n.t('admin:adminNav.sections')).toBe(
+      admin_en_US.adminNav.sections,
+    );
+    await i18n.changeLanguage('fi_FI');
+    expect(i18n.t('admin:adminNav.sections')).toBe(
+      admin_fi_FI.adminNav.sections,
+    );
+    await i18n.changeLanguage('de_DE');
+    expect(i18n.t('admin:adminNav.sections')).toBe(
+      admin_en_US.adminNav.sections,
+    );
   });
 });

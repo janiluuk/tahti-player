@@ -23,7 +23,7 @@ import {
 } from '../../components/PageStates';
 import { StudioPanel } from '../../components/StudioPanel';
 import { usePolling } from '../../hooks/usePolling';
-import { webT } from '../../lib/webT';
+import { adminT } from '../../lib/webT';
 
 const REFRESH_INTERVAL_MS = 15_000;
 const PAGE_LIMIT = 50;
@@ -100,7 +100,7 @@ function actorLabel(entry: AdminActivityEntry): string {
 }
 
 function messageFor(entry: AdminActivityEntry): string {
-  const t = webT();
+  const t = adminT();
   const actor = actorLabel(entry);
   const meta = entry.meta;
   const str = (key: string) =>
@@ -109,85 +109,92 @@ function messageFor(entry: AdminActivityEntry): string {
     str('subjectTitle') ??
     str('title') ??
     entry.targetId ??
-    t('adminActivityViewBatch33.aGovernanceItem');
+    t('admin:adminActivityViewBatch33.aGovernanceItem');
   const channel =
     str('channelSlug') ??
     entry.targetId ??
-    t('adminActivityViewBatch33.aChannel');
+    t('admin:adminActivityViewBatch33.aChannel');
 
   switch (entry.action) {
     case 'USER_LOGIN':
-      return t('adminActivityViewBatch33.loggedIn', { actor });
+      return t('admin:adminActivityViewBatch33.loggedIn', { actor });
     case 'USER_REGISTER':
-      return t('adminActivityViewBatch33.registered', { actor });
+      return t('admin:adminActivityViewBatch33.registered', { actor });
     case 'CONTENT_UPLOAD':
-      return t('adminActivityViewBatch33.uploaded', {
+      return t('admin:adminActivityViewBatch33.uploaded', {
         actor,
-        title: str('title') ?? t('adminActivityViewBatch33.aTrack'),
+        title: str('title') ?? t('admin:adminActivityViewBatch33.aTrack'),
       });
     case 'RELEASE_PUBLISH':
-      return t('adminActivityViewBatch33.published', {
+      return t('admin:adminActivityViewBatch33.published', {
         actor,
-        title: str('title') ?? t('adminActivityViewBatch33.aRelease'),
+        title: str('title') ?? t('admin:adminActivityViewBatch33.aRelease'),
       });
     case 'SOUND_ITEM_LIKE':
-      return t('adminActivityViewBatch33.liked', {
+      return t('admin:adminActivityViewBatch33.liked', {
         actor,
-        title: str('title') ?? t('adminActivityViewBatch33.aTrack'),
+        title: str('title') ?? t('admin:adminActivityViewBatch33.aTrack'),
       });
     case 'ARTIST_FOLLOW':
-      return t('adminActivityViewBatch33.followed', {
+      return t('admin:adminActivityViewBatch33.followed', {
         actor,
         artist:
           str('artistDisplayName') ??
           str('artistUsername') ??
-          t('adminActivityViewBatch33.anArtist'),
+          t('admin:adminActivityViewBatch33.anArtist'),
       });
     case 'VOTE_CAST': {
       const choice = str('choice');
       return choice
-        ? t('adminActivityViewBatch33.votedChoice', { actor, choice, subject })
-        : t('adminActivityViewBatch33.votedOn', { actor, subject });
+        ? t('admin:adminActivityViewBatch33.votedChoice', {
+            actor,
+            choice,
+            subject,
+          })
+        : t('admin:adminActivityViewBatch33.votedOn', { actor, subject });
     }
     case 'FEATURE_REQUEST_VOTE':
-      return t('adminActivityViewBatch33.votedFor', { actor, subject });
+      return t('admin:adminActivityViewBatch33.votedFor', { actor, subject });
     case 'FEATURE_REQUEST_UNVOTE':
-      return t('adminActivityViewBatch33.unvoted', { actor, subject });
+      return t('admin:adminActivityViewBatch33.unvoted', { actor, subject });
     case 'MOTION_COMMENT_CREATE':
     case 'FEATURE_REQUEST_COMMENT_CREATE':
-      return t('adminActivityViewBatch33.commented', { actor, subject });
+      return t('admin:adminActivityViewBatch33.commented', { actor, subject });
     case 'DISCUSSION_POST_REMOVE':
       return meta.byAuthor === true
-        ? t('adminActivityViewBatch33.removedOwnReply', { actor })
-        : t('adminActivityViewBatch33.removedReply', { actor });
+        ? t('admin:adminActivityViewBatch33.removedOwnReply', { actor })
+        : t('admin:adminActivityViewBatch33.removedReply', { actor });
     case 'FAN_SUBSCRIPTION_CREATE': {
-      const tier = str('tierName') ?? t('adminActivityViewBatch33.aTier');
+      const tier = str('tierName') ?? t('admin:adminActivityViewBatch33.aTier');
       return typeof meta.amountCents === 'number'
-        ? t('adminActivityViewBatch33.subscribedAmount', {
+        ? t('admin:adminActivityViewBatch33.subscribedAmount', {
             actor,
             tier,
             amount: (meta.amountCents / 100).toFixed(2),
           })
-        : t('adminActivityViewBatch33.subscribed', { actor, tier });
+        : t('admin:adminActivityViewBatch33.subscribed', { actor, tier });
     }
     case 'LEDGER_ENTRY_CREATE': {
       const title = str('title');
       return title
-        ? t('adminActivityViewBatch33.ledgerEntryTitled', { actor, title })
-        : t('adminActivityViewBatch33.ledgerEntry', { actor });
+        ? t('admin:adminActivityViewBatch33.ledgerEntryTitled', {
+            actor,
+            title,
+          })
+        : t('admin:adminActivityViewBatch33.ledgerEntry', { actor });
     }
     case 'DOWNLOAD_FRAUD_ALERT':
-      return t('adminActivityViewBatch33.downloadAlert', { channel });
+      return t('admin:adminActivityViewBatch33.downloadAlert', { channel });
     case 'PATTERN_FRAUD_ALERT': {
       const code = str('code') ?? 'pattern';
-      return t('adminActivityViewBatch33.patternAlert', {
+      return t('admin:adminActivityViewBatch33.patternAlert', {
         code: code.replaceAll('_', ' ').toLowerCase(),
         channel,
       });
     }
     case 'USER_TIER_CHANGE': {
-      const unknown = t('adminActivityViewBatch33.unknown');
-      return t('adminActivityViewBatch33.tierChange', {
+      const unknown = t('admin:adminActivityViewBatch33.unknown');
+      return t('admin:adminActivityViewBatch33.tierChange', {
         actor,
         from: str('from') ?? unknown,
         to: str('to') ?? unknown,
@@ -210,7 +217,7 @@ function toLogEntry(entry: AdminActivityEntry): LogEntryData {
 }
 
 export function AdminActivityView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const [entries, setEntries] = useState<AdminActivityEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [total, setTotal] = useState(0);
@@ -258,27 +265,29 @@ export function AdminActivityView() {
     <StudioPanel>
       <p className="text-foreground-secondary mb-3 text-xs">
         {topic !== 'ALL'
-          ? t('adminActivityViewBatch33.eventCountInTopic', {
+          ? t('admin:adminActivityViewBatch33.eventCountInTopic', {
               count: total,
               topic: topicLabelKey ? t(topicLabelKey) : topic,
             })
-          : t('adminActivityViewBatch33.eventCount', { count: total })}{' '}
-        {t('adminActivityViewBatch33.listensNote')}{' '}
+          : t('admin:adminActivityViewBatch33.eventCount', {
+              count: total,
+            })}{' '}
+        {t('admin:adminActivityViewBatch33.listensNote')}{' '}
         <a
           href={adminActivityExportCsvUrl({ topic: exportTopic })}
           className="text-primary-strong underline underline-offset-2"
         >
           {topic !== 'ALL'
-            ? t('adminActivityViewBatch33.exportTopicCsv')
-            : t('adminActivityViewBatch33.exportAllCsv')}
+            ? t('admin:adminActivityViewBatch33.exportTopicCsv')
+            : t('admin:adminActivityViewBatch33.exportAllCsv')}
         </a>
       </p>
 
       <FilterChips
-        aria-label={t('adminActivityView.auditTopics')}
+        aria-label={t('admin:adminActivityView.auditTopics')}
         className="border-border mb-3 border-b pb-3"
         items={[
-          { id: 'ALL', label: t('adminActivityViewFields.allActivity') },
+          { id: 'ALL', label: t('admin:adminActivityViewFields.allActivity') },
           ...ADMIN_AUDIT_TOPICS.map((item) => ({
             id: item.id,
             label: t(item.labelKey),
@@ -292,10 +301,10 @@ export function AdminActivityView() {
       />
 
       {loading ? (
-        <PageLoading label={t('loading.loadingActivity')} />
+        <PageLoading label={t('admin:loading.loadingActivity')} />
       ) : error && !loaded ? (
         <PageError
-          title={t('loadErrors.couldnTLoadActivity')}
+          title={t('admin:loadErrors.couldnTLoadActivity')}
           description={error}
           onRetry={() => {
             setLoading(true);
@@ -306,8 +315,8 @@ export function AdminActivityView() {
         <div className="flex flex-col gap-3">
           {error ? (
             <PageErrorBanner
-              title={t('loadErrors.couldnTRefreshActivity')}
-              description={t('loadErrors.showingTheLastLoadedEntries')}
+              title={t('admin:loadErrors.couldnTRefreshActivity')}
+              description={t('admin:loadErrors.showingTheLastLoadedEntries')}
               onRetry={() => void load()}
             />
           ) : null}
@@ -339,7 +348,7 @@ export function AdminActivityView() {
                 totalPages={totalPages}
                 onPageChange={setPage}
                 labels={{
-                  navigation: t('adminActivityViewBatch33.activityPages'),
+                  navigation: t('admin:adminActivityViewBatch33.activityPages'),
                   previous: t('library.history.previousPage'),
                   next: t('library.history.nextPage'),
                   page: (n) => t('library.history.page', { n }),

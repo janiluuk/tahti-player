@@ -53,7 +53,7 @@ export function BulkEditBar({
   onApplied: (updated: number) => void;
   onDeleted: (deleted: number, kept: number) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
 
   const [genre, setGenre] = useState(UNCHANGED);
   const [contentType, setContentType] = useState(UNCHANGED);
@@ -75,7 +75,7 @@ export function BulkEditBar({
   return (
     <div
       role="region"
-      aria-label={t('bulkEditBar.editSelectedFiles')}
+      aria-label={t('admin:bulkEditBar.editSelectedFiles')}
       className="border-border bg-background-secondary flex flex-col gap-3 rounded-md border p-3"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -83,17 +83,17 @@ export function BulkEditBar({
           {count} {count === 1 ? 'file' : 'files'} selected
         </span>
         <Button size="sm" variant="text" onClick={onClear}>
-          {t('bulkEditBar.clearSelection')}
+          {t('admin:bulkEditBar.clearSelection')}
         </Button>
       </div>
       <div className="flex flex-wrap items-end gap-2">
         <Select
-          label={t('bulkEditBar.genre')}
+          label={t('admin:bulkEditBar.genre')}
           value={genre}
           onValueChange={setGenre}
           options={[
-            { id: UNCHANGED, label: t('bulkEditBarMore.leaveAsIs') },
-            { id: CLEAR_GENRE, label: t('bulkEditBarMore.removeGenre') },
+            { id: UNCHANGED, label: t('admin:bulkEditBarMore.leaveAsIs') },
+            { id: CLEAR_GENRE, label: t('admin:bulkEditBarMore.removeGenre') },
             ...(facets?.genres ?? []).map((name) => ({
               id: name,
               label: name,
@@ -102,11 +102,11 @@ export function BulkEditBar({
           className="min-w-36"
         />
         <Select
-          label={t('bulkEditBar.type')}
+          label={t('admin:bulkEditBar.type')}
           value={contentType}
           onValueChange={setContentType}
           options={[
-            { id: UNCHANGED, label: t('bulkEditBarMore.leaveAsIs') },
+            { id: UNCHANGED, label: t('admin:bulkEditBarMore.leaveAsIs') },
             ...(facets?.contentTypes ?? []).map((type) => ({
               id: type,
               label: contentTypeLabel(type),
@@ -115,22 +115,22 @@ export function BulkEditBar({
           className="min-w-36"
         />
         <Select
-          label={t('bulkEditBar.visibility')}
+          label={t('admin:bulkEditBar.visibility')}
           value={visibility}
           onValueChange={setVisibility}
           options={[
-            { id: UNCHANGED, label: t('bulkEditBarMore.leaveAsIs') },
-            { id: 'public', label: t('bulkEditBarMore.public') },
-            { id: 'private', label: t('bulkEditBarMore.private') },
+            { id: UNCHANGED, label: t('admin:bulkEditBarMore.leaveAsIs') },
+            { id: 'public', label: t('admin:bulkEditBarMore.public') },
+            { id: 'private', label: t('admin:bulkEditBarMore.private') },
           ]}
           className="min-w-32"
         />
         <Select
-          label={t('bulkEditBar.license')}
+          label={t('admin:bulkEditBar.license')}
           value={license}
           onValueChange={setLicense}
           options={[
-            { id: UNCHANGED, label: t('bulkEditBarMore.leaveAsIs') },
+            { id: UNCHANGED, label: t('admin:bulkEditBarMore.leaveAsIs') },
             ...FILE_LICENSES.map((option) => ({
               id: option.id,
               label: option.label,
@@ -173,8 +173,8 @@ export function BulkEditBar({
       <ConfirmDialog
         destructive
         isOpen={confirmingDelete}
-        title={t('adminStorage.deleteBulkTitle', { count })}
-        description={t('adminStorage.deleteBulkDescription')}
+        title={t('admin:adminStorage.deleteBulkTitle', { count })}
+        description={t('admin:adminStorage.deleteBulkDescription')}
         confirmLabel={t('actions.delete')}
         onCancel={() => setConfirmingDelete(false)}
         onConfirm={() => {
