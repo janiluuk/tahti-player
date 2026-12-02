@@ -96,8 +96,9 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   Artist is preselected while the front-page CTA says "Join free" (listener
   wording); the pending kind is kept in `sessionStorage`, so opening the
   verification mail on another tab or device loses it (Band silently becomes
-  Solo); the Listener flag is in `localStorage` and is consumed by whichever
-  account signs in next in that browser.
+  Solo); the Listener flag in `localStorage` is tied to the registering
+  email/username since 2026-12-02, so another account signing in first no
+  longer consumes it.
 - [x] **Join form can be submitted twice.** After a successful register the
   dialog only appends the "check your email" message; fields stay filled and
   Create account stays enabled. A second click answers "email is already
