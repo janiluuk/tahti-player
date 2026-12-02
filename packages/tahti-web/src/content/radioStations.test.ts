@@ -11,6 +11,21 @@ import {
 } from './radioStations';
 
 describe('stationNowPlayingSource', () => {
+  it('uses FinnRadio live metadata for the active programme or track', () => {
+    const station = radioStation('finnradio')!;
+    expect(station).toMatchObject({
+      name: 'FinnRadio',
+      codec: 'MP3',
+      bitrateKbps: 192,
+      logoUrl: '/radio-logos/finnradio.png',
+      programmingUrl: 'https://www.finnradio.live/ohjelmaopas',
+    });
+    expect(stationNowPlayingSource(station)).toEqual({
+      programmingUrl: null,
+      streamUrl: 'https://servidor39-5.brlogic.com:7076/live',
+    });
+  });
+
   it('reads the programme page and the stream by default', () => {
     expect(
       stationNowPlayingSource({

@@ -118,6 +118,12 @@ const STATION_CONTENT: Record<string, StationContent> = {
       'Archive Session 02',
       'Kaamos Bloom',
     ],
+    trackArtwork: [
+      '/mock/tahti-selects/aurora-drift.webp',
+      '/mock/tahti-selects/midnight-broadcast.webp',
+      '/mock/tahti-selects/archive-session-02.webp',
+      '/mock/tahti-selects/kaamos-bloom.webp',
+    ],
     releases: [
       {
         title: 'First Light EP',
@@ -341,8 +347,8 @@ const STATION_CONTENT: Record<string, StationContent> = {
     ],
     trackArtwork: [
       '/mock/dj-moonlight/cover-moonlight-drive.svg',
-      '/mock/dj-moonlight/cover-moonlight-drive.svg',
-      '/mock/dj-moonlight/cover-after-hours.svg',
+      '/mock/tahti-selects/after-hours-radio.webp',
+      '/mock/tahti-selects/blue-hour.webp',
       '/mock/dj-moonlight/cover-after-hours.svg',
     ],
     releases: [
@@ -994,7 +1000,7 @@ function buildMockTopTracks(sort: 'asc' | 'desc'): DiscoverTrackItem[] {
 }
 
 function buildMockLatestTracks(): DiscoverTrackItem[] {
-  const slugs = ['northern-lights', 'demo'];
+  const slugs = ['northern-lights', 'dj-moonlight'];
   return slugs
     .flatMap((slug) =>
       mockSoundItems(slug).map((item) => ({

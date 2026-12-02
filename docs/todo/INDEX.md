@@ -15,7 +15,6 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 | open    | [signup-to-first-upload-audit.md](signup-to-first-upload-audit.md) | UX audit Join → verify → onboarding → first upload: P0 (no resend-verification path, first upload public (private toggle shipped), no terms step, hCaptcha vs signup, dev copy on /verify), P1 and P2 findings |
 | open    | [final-season-hardening.md](final-season-hardening.md) | Batch A/B + CSP embed/sandbox + SR code-audit (next-30 pressed/Connecting/Jam/i18n); API-edge CSP enforced in tahti-org#1159; left: CSRF/CORS (tahti-org), real screen-reader run |
 | partial | [first-100-users-infra.md](first-100-users-infra.md) | Verified on vimage 2026-11-02: rate limits fail closed, disk fine; backup restore test + vimage6 push fixed in tahti-org#1042; left: leaked restore containers, MinIO mirror + DR alias |
-| partial | [radio-nova-nrj-playback.md](radio-nova-nrj-playback.md) | Production presets use the direct CORS-enabled Bauer URLs (checked 2026-11-29); left: disable NRJ preset, real-browser play check of Nova |
 | partial | [yaniho-sets-covers.md](yaniho-sets-covers.md) | Link-page cover presign, public itemCount, hearthis artwork on import (tahti-org#1159), Studio DJ sets filter; left: owner set style/loose sets, public-read covers decision, ops artwork re-fetch |
 | blocked | [fan-live-chat-discoverable.md](fan-live-chat-discoverable.md) | Live verify Centrifugo Send on brand-new channel — playbook ready |
 
@@ -98,7 +97,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [hearthis-to-tahti-release-cli.md](hearthis-to-tahti-release-cli.md) | `tahti hearthis release` shipped (slices 1-8); confirm product defaults + one live run |
 | partial | [hearthis-collections-cli.md](hearthis-collections-cli.md) | `tahti hearthis collection`, `collections create` and the shared upload ledger shipped; left: one live run |
 | partial | [listings-news-polish.md](listings-news-polish.md) | UI implemented; live opening-post update awaits admin authentication |
-| open    | [ui-requests-2026-11-03.md](ui-requests-2026-11-03.md) | Open queue from the 2026-11-03 session: board track-edit product call, embed track API fix (tahti-org), NRJ, server-side peaks. Track page like and recently played search shipped. |
+| open    | [ui-requests-2026-11-03.md](ui-requests-2026-11-03.md) | Open queue from the 2026-11-03 session: board track-edit product call, embed track API fix (tahti-org), server-side peaks. Track page like and recently played search shipped. |
 | partial | [listen-artist-channel-cleanup.md](listen-artist-channel-cleanup.md) | Shipped 0.0.296; stage embed stays one widget (0.0.376); left: embed downloads (product call) |
 | partial | [artist-groups.md](artist-groups.md) | Groups Phases 0–4 + Discover Groups tab + five mock collectives; left: commit/deploy org, e2e |
 | partial | [studio-fans-chat.md](studio-fans-chat.md) | Fans Chat on hub + Settings/Profile pointers; left: live verify after merge |

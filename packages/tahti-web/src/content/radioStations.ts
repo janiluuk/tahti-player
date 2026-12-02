@@ -71,17 +71,17 @@ export const RADIO_STATIONS: RadioStation[] = [
     nowPlayingIcyOnly: true,
   },
   {
-    id: 'radio-nova',
-    name: 'Radio Nova',
-    logoUrl: '/radio-logos/radio-nova.jpg',
+    id: 'finnradio',
+    name: 'FinnRadio',
+    logoUrl: '/radio-logos/finnradio.png',
     language: 'Finnish',
-    bitrateKbps: 64,
-    codec: 'AAC',
-    genre: 'Pop',
-    streamUrl:
-      'https://streaming.radioplay.fi/radionova/radionova_64.aac?aw_0_1st.bauer_loggedin=false&aw_0_1st.playerid=BMUK_tunein',
-    detailUrl: 'https://www.radioplay.fi/radio-nova',
-    programmingUrl: 'https://www.radioplay.fi/radio-nova',
+    bitrateKbps: 192,
+    codec: 'MP3',
+    genre: 'Indie / Alternative',
+    streamUrl: 'https://servidor39-5.brlogic.com:7076/live',
+    detailUrl: 'https://www.finnradio.live/',
+    programmingUrl: 'https://www.finnradio.live/ohjelmaopas',
+    nowPlayingIcyOnly: true,
   },
 ];
 

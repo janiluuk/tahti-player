@@ -83,7 +83,7 @@ const stations = [
   'YleX',
   'Radio Helsinki',
   'Yle Radio Suomi',
-  'Radio Nova',
+  'FinnRadio',
   'Bassoradio',
   'Yle Puhe',
 ].map((title) => ({ id: title, title, subtitle: 'Internet radio' }));

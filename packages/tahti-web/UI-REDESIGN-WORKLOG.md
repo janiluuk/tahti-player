@@ -7223,3 +7223,7 @@ Desktop main-pane padding is four pixels tighter at each breakpoint, full-bleed 
 - `DiscoverWaveformPlayer` and the studio sound header / track edit dialog use cover colours.
 - Verified with 36 ui waveform tests, 68 seekbar and discover tests, Storybook plays (waveform, seekbar, discover), tsc on ui and tahti-web, eslint and prettier. No waveform snapshot files exist in the repo.
 
+## 2026-12-02 — Tahti Selects covers and FinnRadio (0.0.506)
+
+- Mock Tahti Selects uses four new independent-label covers alongside DJ Moonlight artwork instead of repeating one fallback image.
+- FinnRadio replaces Radio Nova in the bundled catalog and mock presets with its official logo, Finnish indie focus, programme guide and live ICY track metadata.

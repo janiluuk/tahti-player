@@ -92,5 +92,3 @@ Next `apps/web` removed 2026-10-28). Remaining host/build decisions are in
   tab may still show the status until the API returns a soft 200).
 - [x] Auth rate limit: two production logins two seconds apart both answer
   200 (2026-11-02), so auth has its own bucket (tahti-org #875) live.
-- Radio station CORS preflights: tracked in
-  [radio-nova-nrj-playback.md](radio-nova-nrj-playback.md).

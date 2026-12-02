@@ -40,12 +40,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.501',
+    version: '0.0.506',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Tahti Selects has a richer set of distinct covers in the demo, so the row feels like a real selection instead of repeated placeholder art.',
+          'FinnRadio, a station devoted to Finnish independent and alternative music, replaces Radio Nova in the radio row with its own logo, programme guide and live track information.',
           'On Tahti Radio the play and pause button now sits on the cover and appears when you point at it, instead of in a corner. When the song or the visuals change, the old title, cover and visuals fade out as the new ones fade in, instead of blinking.',
           'On a phone, Tahti Radio’s small player shows the whole cover as a square with the song and artist beside it, and the buttons fit without crowding the text.',
           'The full schedule uses the whole screen and is easier to read at a glance: today stands out, your shows, live sets and talks each have their own colour with a small legend above the week, and the extra help text under the calendar is gone.',
