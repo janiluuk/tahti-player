@@ -10,6 +10,7 @@ use base64::Engine;
 use sqlx::SqliteConnection;
 
 use super::hot_cues::{normalize, write_hot_cues, CueWrite, HotCue, SLOTS};
+use super::memory_cues::{add_memory_cues, MemoryCue};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ImportedCueKind {
@@ -37,17 +38,24 @@ pub struct ImportedCue {
 pub struct StoredCues {
     /// Written into an empty hot-cue slot.
     pub stored: usize,
-    /// Memory cues, loops, pads past H, unusable positions and repeats of a
+    /// Memory cues and saved loops written (positions the track did not have yet).
+    pub memory_stored: usize,
+    /// Pads past H, unusable positions, loops without an end and repeats of a
     /// slot; never stored.
     pub skipped: usize,
 }
 
-/// Hands the cues of one catalog track to the hot-cue store.
+fn color_hex(color: Option<[u8; 3]>) -> String {
+    color.map(|[r, g, b]| format!("#{r:02x}{g:02x}{b:02x}")).unwrap_or_default()
+}
+
+/// Hands the cues of one catalog track to the cue stores.
 ///
-/// Every import format routes its cues through here and nowhere else. Only
-/// hot cues on pads 0-7 are kept; they fill empty slots only
-/// (`CueWrite::FillEmptySlots`), so cues set in Tahti win and running the
-/// same import again writes nothing. `source` names the app (`rekordbox`).
+/// Every import format routes its cues through here and nowhere else. Hot
+/// cues on pads 0-7 fill empty slots only (`CueWrite::FillEmptySlots`), so
+/// cues set in Tahti win. Memory cues and loops (with or without a pad) go to
+/// `memory_cues`, which keeps one cue per position. Running the same import
+/// again writes nothing. `source` names the app (`rekordbox`).
 pub(super) async fn store_imported_cues(
     conn: &mut SqliteConnection,
     track_id: &str,
@@ -56,19 +64,37 @@ pub(super) async fn store_imported_cues(
 ) -> Result<StoredCues, String> {
     let mut counts = StoredCues::default();
     let mut hot: Vec<HotCue> = Vec::new();
+    let mut memory: Vec<MemoryCue> = Vec::new();
     for cue in cues {
-        let slot = match (cue.kind, cue.slot) {
-            (ImportedCueKind::HotCue, Some(slot)) if i64::from(slot) < SLOTS => i64::from(slot),
-            _ => {
-                counts.skipped += 1;
-                continue;
+        if cue.kind != ImportedCueKind::HotCue {
+            let loop_end = match (cue.kind, cue.end_secs) {
+                (ImportedCueKind::Loop, None) => None,
+                (ImportedCueKind::Loop, end) => Some(end),
+                _ => Some(None),
+            };
+            let candidate = loop_end.map(|loop_end| MemoryCue {
+                id: 0,
+                position: cue.start_secs,
+                loop_end,
+                label: cue.name.clone(),
+                color: color_hex(cue.color),
+                source: source.to_owned(),
+            });
+            match candidate.as_ref().map(super::memory_cues::normalize) {
+                Some(Ok(valid)) => memory.push(valid),
+                _ => counts.skipped += 1,
             }
+            continue;
+        }
+        let Some(slot) = cue.slot.map(i64::from).filter(|&slot| slot < SLOTS) else {
+            counts.skipped += 1;
+            continue;
         };
         let candidate = HotCue {
             slot,
             position: cue.start_secs,
             label: cue.name.clone(),
-            color: cue.color.map(|[r, g, b]| format!("#{r:02x}{g:02x}{b:02x}")).unwrap_or_default(),
+            color: color_hex(cue.color),
             source: source.to_owned(),
         };
         if hot.iter().any(|c| c.slot == slot) || normalize(&candidate).is_err() {
@@ -79,6 +105,9 @@ pub(super) async fn store_imported_cues(
     }
     if !hot.is_empty() {
         counts.stored = write_hot_cues(conn, track_id, &hot, CueWrite::FillEmptySlots).await?;
+    }
+    if !memory.is_empty() {
+        counts.memory_stored = add_memory_cues(conn, track_id, &memory).await?;
     }
     Ok(counts)
 }

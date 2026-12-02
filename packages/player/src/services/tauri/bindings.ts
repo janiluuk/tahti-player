@@ -318,6 +318,12 @@ export const commands = {
 	libraryDeleteHotCue: (id: string, slot: number) => typedError<HotCue[], string>(__TAURI_INVOKE("library_delete_hot_cue", { id, slot })),
 	/**  Puts back a set returned by a set/delete (undo). */
 	libraryRestoreHotCues: (id: string, cues: HotCue[]) => typedError<null, string>(__TAURI_INVOKE("library_restore_hot_cues", { id, cues })),
+	libraryMemoryCues: (id: string) => typedError<MemoryCue[], string>(__TAURI_INVOKE("library_memory_cues", { id })),
+	/**  Adds a memory cue or saved loop; returns the track's cues as they were, for undo. */
+	libraryAddMemoryCue: (id: string, cue: MemoryCue) => typedError<MemoryCue[], string>(__TAURI_INVOKE("library_add_memory_cue", { id, cue })),
+	libraryDeleteMemoryCue: (id: string, cueId: number) => typedError<MemoryCue[], string>(__TAURI_INVOKE("library_delete_memory_cue", { id, cueId })),
+	/**  Puts back a set returned by an add/delete (undo). */
+	libraryRestoreMemoryCues: (id: string, cues: MemoryCue[]) => typedError<null, string>(__TAURI_INVOKE("library_restore_memory_cues", { id, cues })),
 	libraryEditPreview: (ids: string[], edits: FieldEdit[]) => typedError<EditPreview, string>(__TAURI_INVOKE("library_edit_preview", { ids, edits })),
 	libraryEditTracks: (ids: string[], edits: FieldEdit[]) => typedError<EditOutcome, string>(__TAURI_INVOKE("library_edit_tracks", { ids, edits })),
 	libraryRestoreEdits: (snapshots: FieldSnapshot[]) => typedError<number, string>(__TAURI_INVOKE("library_restore_edits", { snapshots })),
@@ -808,7 +814,9 @@ export type ItunesImportResult = {
 	bpmApplied: number,
 	/**  DJ imports: hot cues written into empty slots (pads A-H). */
 	cuesStored: number,
-	/**  DJ imports: memory cues, loops and pads past H, which have no place yet. */
+	/**  DJ imports: memory cues and saved loops written (new positions only). */
+	memoryCuesStored: number,
+	/**  DJ imports: pads past H, unusable positions and loops without an end. */
 	cuesSkipped: number,
 	playlistsCreated: number,
 	/**  Created under a new name because the name was taken. */
@@ -966,6 +974,20 @@ export type LibraryTrack = {
 	 *  `artwork.rs`); `None` when the file has no usable picture.
 	 */
 	artworkKey: string | null,
+};
+
+export type MemoryCue = {
+	/**  Row id; ignored on writes. */
+	id?: number,
+	/**  Seconds from the start of the file (a loop's start). */
+	position: number | null,
+	/**  A saved loop's end in seconds; none for a memory cue. */
+	loopEnd?: number | null,
+	label?: string,
+	/**  `#rrggbb`, or empty for the default color. */
+	color?: string,
+	/**  Who set it: `user`, or the importing app (`rekordbox`, `traktor`, `serato`). */
+	source?: string,
 };
 
 export type MergeResult = {

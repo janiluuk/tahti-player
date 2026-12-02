@@ -136,7 +136,10 @@ pub struct ItunesImportResult {
     /// DJ imports: hot cues written into empty slots (pads A-H).
     #[specta(type = Number<usize>)]
     pub cues_stored: usize,
-    /// DJ imports: memory cues, loops and pads past H, which have no place yet.
+    /// DJ imports: memory cues and saved loops written (new positions only).
+    #[specta(type = Number<usize>)]
+    pub memory_cues_stored: usize,
+    /// DJ imports: pads past H, unusable positions and loops without an end.
     #[specta(type = Number<usize>)]
     pub cues_skipped: usize,
     #[specta(type = Number<usize>)]

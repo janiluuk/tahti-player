@@ -22,6 +22,7 @@ pub mod itunes_report;
 pub mod itunes_xml;
 pub mod m3u;
 pub mod hot_cues;
+pub mod memory_cues;
 mod metadata;
 pub mod organize;
 pub mod playlists;

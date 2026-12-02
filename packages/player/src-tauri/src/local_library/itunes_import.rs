@@ -485,6 +485,7 @@ async fn apply_overlay(
     if fill_tags && !track.cues.is_empty() {
         let counts = store_imported_cues(conn, id, &track.cues, cue_source).await?;
         result.cues_stored += counts.stored;
+        result.memory_cues_stored += counts.memory_stored;
         result.cues_skipped += counts.skipped;
     }
 
