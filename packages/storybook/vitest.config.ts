@@ -3,6 +3,13 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 
+// Hooks for scripts/census-plays.mjs and Chromium experiments
+// (docs/todo/storybook-play-runner-disconnect.md).
+const extraChromiumArgs = (process.env.STORYBOOK_CHROMIUM_ARGS ?? '')
+  .split(/\s+/)
+  .filter(Boolean);
+const chromiumPath = process.env.STORYBOOK_CHROMIUM_PATH || undefined;
+
 // Every story runs as a render smoke test plus its `play` function, in
 // headless Chromium.
 export default defineConfig({
@@ -37,7 +44,9 @@ export default defineConfig({
                   '--autoplay-policy=no-user-gesture-required',
                   '--use-fake-device-for-media-stream',
                   '--use-fake-ui-for-media-stream',
+                  ...extraChromiumArgs,
                 ],
+                executablePath: chromiumPath,
               },
               contextOptions: { reducedMotion: 'reduce' },
             }),

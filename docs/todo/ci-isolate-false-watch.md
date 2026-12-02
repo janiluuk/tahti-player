@@ -1,6 +1,6 @@
 # CI: watch runs with vitest isolate:false
 
-**Status:** open
+**Status:** partial
 
 Slice 34 of [next-40.md](next-40.md). Kind: verify. Parent: [ci-performance-audit.md](ci-performance-audit.md).
 
