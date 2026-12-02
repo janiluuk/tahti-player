@@ -212,10 +212,15 @@ export async function updateArtistPost(
   }
 }
 
+/** Appends `file` to the post. `key` is the stored image's bucket key, for
+ * keeping the original it was cropped from (null in mock mode). */
 export async function uploadArtistPostImage(
   postId: string,
   file: File,
-): Promise<{ ok: true; data: ArtistPost } | { ok: false; error: string }> {
+): Promise<
+  | { ok: true; data: ArtistPost; key: string | null }
+  | { ok: false; error: string }
+> {
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
     return { ok: false, error: 'Choose a JPEG, PNG, or WebP image.' };
   }
@@ -227,7 +232,7 @@ export async function uploadArtistPostImage(
     }
     const data = { ...current, images: [...current.images, imageUrl] };
     mockPosts = mockPosts.map((post) => (post.id === postId ? data : post));
-    return { ok: true, data };
+    return { ok: true, data, key: null };
   }
   try {
     const prepared = await requestJson<{
@@ -245,7 +250,11 @@ export async function uploadArtistPostImage(
         body: JSON.stringify({ uploadKey: prepared.data.uploadKey }),
       },
     );
-    return { ok: true, data: { ...data, images: data.images ?? [] } };
+    return {
+      ok: true,
+      data: { ...data, images: data.images ?? [] },
+      key: prepared.data.uploadKey,
+    };
   } catch (err) {
     return {
       ok: false,

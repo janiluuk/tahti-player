@@ -255,10 +255,9 @@ export function TrackBody({
                       className="hover:bg-background-secondary flex items-center gap-3 rounded-lg p-1"
                     >
                       <MediaArtwork
-                        src={
-                          collection.coverUrl ??
-                          placeholderArtworkUrl(collection.slug)
-                        }
+                        src={collection.coverUrl ?? undefined}
+                        thumbSrc={collection.coverThumbUrl}
+                        seed={collection.slug}
                         alt=""
                         size="md"
                         className="size-14 min-w-14 shrink-0 rounded"

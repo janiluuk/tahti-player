@@ -46,6 +46,29 @@ describe('SoundAudience', () => {
     expect(row.closest('a')?.getAttribute('href')).toBe('/c/night');
   });
 
+  it('loads the 640 px cover copy for a collection row', () => {
+    render(
+      <SoundAudience
+        collections={[
+          {
+            id: 'c1',
+            name: 'Night drives',
+            coverUrl: 'https://s3.example/c.png?X-Amz-Signature=1',
+            coverThumbUrl:
+              'https://s3.example/c.png.w640.webp?X-Amz-Signature=2',
+          },
+        ]}
+        likers={[]}
+        reposters={[]}
+        listeners={[]}
+      />,
+    );
+    const row = screen.getByTestId('sound-audience-collection');
+    expect(row.querySelector('img')?.getAttribute('src')).toBe(
+      'https://s3.example/c.png.w640.webp?X-Amz-Signature=2',
+    );
+  });
+
   it('shows people with avatars or their initial', () => {
     render(
       <SoundAudience

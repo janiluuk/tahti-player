@@ -138,3 +138,29 @@ export const Empty: Story = {
     );
   },
 };
+
+/** A private collection cover comes presigned with its 640 px copy
+ * (`coverThumbUrl`); the row loads the copy. */
+export const PresignedCoverThumb: Story = {
+  args: {
+    collections: [
+      {
+        id: 'c1',
+        name: 'Night drives',
+        coverUrl: cover('tahti-night'),
+        coverThumbUrl: cover('tahti-night-thumb'),
+        href: '/collection/night-drives',
+        meta: 'by Liina · 24 tracks',
+      },
+    ],
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const row = canvas.getByTestId('sound-audience-collection');
+    await waitFor(() =>
+      expect(row.querySelector('img')?.getAttribute('src')).toBe(
+        cover('tahti-night-thumb'),
+      ),
+    );
+  },
+};

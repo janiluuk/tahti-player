@@ -44,6 +44,35 @@ describe('TrackAudience', () => {
     fetchSoundAudience.mockReset();
   });
 
+  it('loads the presigned 640 px copy of a collection cover', async () => {
+    const thumb = 'https://s3.example/c.png.w640.webp?X-Amz-Signature=2';
+    fetchSoundAudience.mockResolvedValue({
+      data: {
+        collections: {
+          total: 1,
+          items: [
+            {
+              slug: 'night',
+              name: 'Night drives',
+              coverUrl: 'https://s3.example/c.png?X-Amz-Signature=1',
+              coverThumbUrl: thumb,
+              ownerUsername: 'liina',
+              ownerName: 'Liina',
+              itemCount: 2,
+            },
+          ],
+        },
+        likes: { total: 0, items: [] },
+        reposts: { total: 0, items: [] },
+        plays: { total: 0, items: [] },
+      },
+      meta: { source: 'api' },
+    });
+    await renderAudience();
+    const row = await screen.findByTestId('sound-audience-collection');
+    expect(row.querySelector('img')?.getAttribute('src')).toBe(thumb);
+  });
+
   it('shows the four tabs with totals and links collections to their page', async () => {
     fetchSoundAudience.mockResolvedValue({
       data: {
