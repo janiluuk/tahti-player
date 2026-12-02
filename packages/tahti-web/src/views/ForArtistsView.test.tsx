@@ -50,7 +50,7 @@ describe('ForArtistsView', () => {
     });
     expect(startLinks.length).toBeGreaterThan(0);
     for (const link of startLinks) {
-      expect(link).toHaveAttribute('href', '/join');
+      expect(link).toHaveAttribute('href', '/join?as=artist');
     }
     expect(
       screen.getByRole('link', { name: /read the artist guide/i }),

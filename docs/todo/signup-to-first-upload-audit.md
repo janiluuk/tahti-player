@@ -40,7 +40,7 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   Account, which needs a signed-in session, so it is unreachable for exactly
   the people who need it. A lost or expired mail (24 h) is a permanently
   stranded account. Fix: resend on the login error, on `/verify` (token
-  expired / invalid) and on the post-register message, using
+  expired / invalid, done 2026-12-02) and on the post-register message, using
   `POST /api/auth/resend-verification` (exists, `resendVerificationEmail`).
 - [~] **First upload is public and auto-aired.** Decided 2026-11-30: the
   first upload stays public (and joins the rotation); the artist can switch it
@@ -60,7 +60,10 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   `VITE_HCAPTCHA_SITEKEY` (chat join). Confirm production's secret state;
   either wire `useHcaptcha` into the Join dialog or record that register is
   deliberately unprotected.
-- [ ] **`/verify` shows developer copy.** The first screen after the email
+- [x] **`/verify` shows developer copy.** Done 2026-12-02: a link token only
+  verifies and shows the result; the code field sits behind "Enter code
+  manually"; a used link says already verified + Log in; expired/invalid
+  offers Resend (`ResendVerificationForm`). The first screen after the email
   link reads "Open the link from your signup email, or paste the token below.
   Calls `GET /api/auth/verify`." plus a bare token field, and "Need an
   account?" is hard-coded English (`VerifyView.tsx`). With a valid token in
@@ -104,7 +107,12 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   Tahti ry membership". A new artist cannot tell whether payment is required
   to upload. Settle the rule and align the verify message, the badge wording
   and one post-signup place that explains membership as optional (or required).
-- [ ] **No first-run path from sign-in to "upload your first track".** After
+- [x] **No first-run path from sign-in to "upload your first track".** Done
+  2026-12-02: an artist with no tracks who signs in on Listen (or anyone
+  signing in from `/verify`, `/join`, `/login`) lands on Studio
+  (`useFirstRunLanding`); Studio home leads with `FirstRunCard` (Upload →
+  Profile → Go live) until the first track exists. OAuth sign-ins are not
+  covered (full-page redirect). The toast title was already translated. After
   verify and login the user lands on Listen (known: "sign-in lands on `/`",
   `beta-launch-findings.md`) behind the guidelines banner. Onboarding is a toast
   that disappears after 8 s; "Not now" suppresses it forever (localStorage). The
@@ -146,15 +154,20 @@ artist gets stuck or misled), **P2** polish / inconsistency.
 
 ## P2 — consistency and polish
 
-- [ ] **Signed-out sidebar lists Studio and Admin** (seen in the mock on
+- [x] **Signed-out sidebar lists Studio and Admin** Checked 2026-12-02:
+  `AppSidebarNav` shows Admin only to BOARD accounts (the mock walk was signed
+  in as board); now covered by `AppSidebarNav.test.tsx`. (seen in the mock on
   `/`). **verify** on production; Admin should not be offered to anonymous
   visitors. Clicking Studio signed out shows the login gate (fine).
 - [ ] **Narrow desktop (1024 px) clips content.** Studio home tiles
   (Collections, Stripe) and Listen widget rows run past the right edge with no
   scroll hint.
-- [ ] **Verify success is a dead end for the next step.** Only "Continue to
+- [x] **Verify success is a dead end for the next step.** Done 2026-12-02:
+  Log in opens the dialog on `/verify`; after sign-in artists go to Studio. Only "Continue to
   login"; after login the user is on `/` again (same fix as the first-run path).
-- [ ] **`/join` URL is not stable.** It redirects to `/` and opens a modal,
+- [x] **`/join` URL is not stable.** Done 2026-12-02: `/join` stays in the
+  URL with the dialog over Listen until dismissed; `?as=artist|band|listener`
+  preselects the type (For artists links use `?as=artist`). It redirects to `/` and opens a modal,
   so a refresh loses the dialog and links like "Tahti for artists" cannot
   preselect Artist.
 - [ ] **Join and Log in dialogs use different button order** (Join: text
@@ -162,7 +175,9 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   right) while the forgot-password link sits above them. Acceptable, but pick
   one pattern (secondary left / primary right is already it) and add the same
   "Forgot password?" access from the verify-failed state.
-- [ ] **Unlocalised strings across the path** (Finnish users see English):
+- [x] **Unlocalised strings across the path** Done 2026-12-02 for
+  `VerifyView` and `ChannelSetupDialog`; `OnboardingView`,
+  `SignupPaymentView` and the toast were already localised. (Finnish users see English):
   `VerifyView`, `OnboardingView`, `ChannelSetupDialog` ("Create … to unlock
   broadcasting, uploads…"), `SignupPaymentView`, the onboarding toast.
   Tracked more broadly in `finnish-localization.md`.

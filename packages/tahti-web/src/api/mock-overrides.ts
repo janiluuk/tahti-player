@@ -143,6 +143,7 @@ export interface MockFixtures {
   studioCollections: { data: StudioCollection[]; args: [] };
   studioReleases: { data: StudioReleaseList; args: [] };
   studioSounds: { data: StudioSound[]; args: [] };
+  studioSoundCount: { data: number; args: [] };
   tagTracks: { data: SearchTrackResult[]; args: [tag: string] };
   topTracks: { data: DiscoverTrackItem[]; args: [sort: 'asc' | 'desc'] };
   trackComments: { data: TrackComment[]; args: [id: string] };

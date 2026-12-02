@@ -102,32 +102,39 @@ async function renderAsArtist() {
   });
 }
 
-describe('StudioHomeView empty-discography CTAs', () => {
-  it('shows "Add an album" and "Add a track" CTAs once an empty discography has loaded', async () => {
+describe('StudioHomeView first-run card', () => {
+  it('shows upload, profile and go-live steps before the first track', async () => {
     mockSoundsCount = 0;
     mockReleasesCount = 0;
     await renderAsArtist();
-    expect(container.textContent).toContain('Nothing in your discography yet');
-    expect(container.textContent).toContain('Add an album');
-    expect(container.textContent).toContain('Add a track');
-  });
-
-  it('does not show the CTAs once tracks exist', async () => {
-    mockSoundsCount = 2;
-    mockReleasesCount = 0;
-    await renderAsArtist();
-    expect(container.textContent).not.toContain(
-      'Nothing in your discography yet',
+    const card = container.querySelector('[data-testid="studio-first-run"]');
+    expect(card?.textContent).toContain('Upload your first track');
+    const hrefs = Array.from(card?.querySelectorAll('a') ?? []).map((a) =>
+      a.getAttribute('href'),
     );
+    expect(hrefs).toEqual([
+      '/studio/upload',
+      '/studio/profile',
+      '/studio/go-live',
+    ]);
   });
 
-  it('does not show the CTAs once releases exist', async () => {
+  it('stays while only releases exist', async () => {
     mockSoundsCount = 0;
     mockReleasesCount = 1;
     await renderAsArtist();
-    expect(container.textContent).not.toContain(
-      'Nothing in your discography yet',
-    );
+    expect(
+      container.querySelector('[data-testid="studio-first-run"]'),
+    ).not.toBeNull();
+  });
+
+  it('goes away once a track exists', async () => {
+    mockSoundsCount = 2;
+    mockReleasesCount = 0;
+    await renderAsArtist();
+    expect(
+      container.querySelector('[data-testid="studio-first-run"]'),
+    ).toBeNull();
   });
 
   it('links one tile per Studio tab, with no Distribution tile even when releases exist', async () => {

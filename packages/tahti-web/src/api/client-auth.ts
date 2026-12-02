@@ -226,11 +226,46 @@ export async function registerRequest(input: {
   }
 }
 
+export type VerifyEmailFailure = 'alreadyVerified' | 'invalid' | 'failed';
+
+const ALREADY_VERIFIED_ERRORS = new Set([
+  'Token already used',
+  'Email already verified',
+]);
+const INVALID_TOKEN_ERRORS = new Set([
+  'Token expired',
+  'Invalid verification token',
+  'Missing or invalid token',
+]);
+
+/** Maps the API's `/api/auth/verify` error text to what the user can do
+ * next: log in, ask for a new link, or retry. */
+export function classifyVerifyError(error: string): VerifyEmailFailure {
+  if (ALREADY_VERIFIED_ERRORS.has(error)) {
+    return 'alreadyVerified';
+  }
+  if (INVALID_TOKEN_ERRORS.has(error)) {
+    return 'invalid';
+  }
+  return 'failed';
+}
+
+const MOCK_VERIFY_ERRORS: Record<string, string> = {
+  'mock-used': 'Token already used',
+  'mock-expired': 'Token expired',
+};
+
 export async function verifyEmailRequest(
   token: string,
-): Promise<{ ok: true; message: string } | { ok: false; error: string }> {
+): Promise<
+  | { ok: true; message: string }
+  | { ok: false; error: string; reason: VerifyEmailFailure }
+> {
   if (isForceMock()) {
-    return { ok: true, message: 'Mock verify OK' };
+    const mockError = MOCK_VERIFY_ERRORS[token];
+    return mockError
+      ? { ok: false, error: mockError, reason: classifyVerifyError(mockError) }
+      : { ok: true, message: 'Mock verify OK' };
   }
   try {
     const { data } = await requestJson<{ message: string }>(
@@ -238,10 +273,8 @@ export async function verifyEmailRequest(
     );
     return { ok: true, message: data.message };
   } catch (err) {
-    return {
-      ok: false,
-      error: err instanceof Error ? err.message : 'Verification failed',
-    };
+    const error = err instanceof Error ? err.message : 'Verification failed';
+    return { ok: false, error, reason: classifyVerifyError(error) };
   }
 }
 

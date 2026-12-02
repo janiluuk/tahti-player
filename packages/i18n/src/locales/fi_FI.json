@@ -2607,10 +2607,6 @@
       "export": "Vie"
     },
     "studioHub": {
-      "emptyDiscographyTitle": "Diskografiassasi ei ole vielä mitään",
-      "emptyDiscographyDescription": "Lisää albumi tai kappale aloittaaksesi.",
-      "addAlbum": "Lisää albumi",
-      "addTrack": "Lisää kappale",
       "governanceLoadError": "Hallintoa ei voitu ladata",
       "recentActivity": "Viimeisin toiminta",
       "recentActivityLoadError": "Viimeisintä toimintaa ei voitu ladata",
@@ -6679,13 +6675,14 @@
       "chooseTheLookForYour": "Valitse uuden kanavasi ulkoasu. Voit hioa sitä myöhemmin julkiselta kanavasivulta.",
       "finishSetup": "Viimeistele käyttöönotto",
       "createYourChannel": "Luo kanavasi",
-      "cancel": "Peruuta"
+      "cancel": "Peruuta",
+      "createDomainDescription": "Luo {{domain}}, niin saat käyttöön lähetykset, lataukset ja julkisen kanavasi muokkaimen.",
+      "createDomain": "Luo {{domain}}",
+      "creating": "Luodaan…",
+      "yourName": "sinun-nimesi"
     },
     "verifyView": {
-      "continueToLogin": "Jatka kirjautumiseen",
-      "join": "Liity",
-      "verificationToken": "Vahvistustunniste",
-      "fromTokenInTheEmail": "Sähköpostilinkin ?token=-kohdasta"
+      "join": "Liity"
     },
     "showEpisodeList": {
       "showDetails": "Ohjelman tiedot",
@@ -15692,6 +15689,38 @@
       "mosaic": "Mosaiikki",
       "edgeGlow": "Hehkuvat reunat",
       "liquid": "Neste"
+    },
+    "verifyFlow": {
+      "checkEmailTitle": "Tarkista sähköpostisi",
+      "checkEmailBody": "Vahvista osoitteesi avaamalla linkki, jonka lähetimme sähköpostiisi. Eikö viestiä näy? Pyydä uusi linkki alta.",
+      "verifiedBody": "Sähköpostiosoitteesi on vahvistettu. Kirjaudu sisään jatkaaksesi.",
+      "alreadyVerifiedTitle": "Sähköposti on jo vahvistettu",
+      "alreadyVerifiedBody": "Tämä linkki on jo käytetty ja sähköpostiosoitteesi on vahvistettu. Kirjaudu sisään jatkaaksesi.",
+      "invalidTitle": "Linkki on vanhentunut",
+      "invalidBody": "Vahvistuslinkki on vanhentunut tai virheellinen. Anna sähköpostiosoitteesi, niin lähetämme uuden.",
+      "failedTitle": "Sähköpostin vahvistus epäonnistui",
+      "tryAgain": "Yritä uudelleen",
+      "logIn": "Kirjaudu sisään",
+      "emailLabel": "Sähköpostiosoite",
+      "resend": "Lähetä uusi linkki",
+      "resendSending": "Lähetetään…",
+      "resendSent": "Jos osoitteella on vahvistusta odottava tili, uusi linkki on matkalla. Tarkista saapuneet ja roskaposti.",
+      "enterCodeManually": "Syötä koodi käsin",
+      "manualCodeLabel": "Vahvistuskoodi",
+      "needAccount": "Eikö sinulla ole tiliä?"
+    },
+    "studioFirstRun": {
+      "title": "Aloita tästä",
+      "description": "Kolme askelta ensimmäisiin kuulijoihin.",
+      "uploadTitle": "Lataa ensimmäinen kappaleesi",
+      "uploadDescription": "Lisää kappale, miksaus tai äänite. Voit pitää sen yksityisenä latauksen aikana.",
+      "uploadAction": "Lataa",
+      "profileTitle": "Viimeistele profiilisi",
+      "profileDescription": "Nimi, kuva ja pari sanaa itsestäsi.",
+      "profileAction": "Muokkaa profiilia",
+      "goLiveTitle": "Lähetä livenä",
+      "goLiveDescription": "Lähetä setti tai ohjelma suoraan selaimesta.",
+      "goLiveAction": "Aloita lähetys"
     }
   },
   "studioEditor": {

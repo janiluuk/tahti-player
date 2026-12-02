@@ -17,7 +17,7 @@ const meta: Meta<typeof VerifyView> = {
     docs: {
       description: {
         component:
-          '`/verify?token=`: verifies the signup email straight from the link, or from a pasted token.',
+          '`/verify?token=`: verifies the signup email straight from the link; expired links offer a new one, used links say the address is already verified.',
       },
     },
   },
@@ -32,7 +32,7 @@ const meta: Meta<typeof VerifyView> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Opened from the email link: verifies on load. */
+/** Opened from the email link: verifies on load, then offers Log in. */
 export const FromEmailLink: Story = {
   beforeEach: withLocationSearch('?token=mock-verify-token'),
   play: async ({ canvasElement }) => {
@@ -42,36 +42,68 @@ export const FromEmailLink: Story = {
         canvas.getByRole('heading', { name: 'Email verified' }),
       ).toBeVisible(),
     );
-    await expect(canvas.getByText('Mock verify OK')).toBeVisible();
-    await expect(
-      canvas.getByRole('link', { name: 'Continue to login' }),
-    ).toBeVisible();
+    await expect(canvas.getByRole('button', { name: 'Log in' })).toBeVisible();
+    await expect(canvas.queryByRole('textbox')).toBeNull();
   },
 };
 
-/** No token in the URL: paste one and verify. */
-export const PasteToken: Story = {
+/** Second visit to a used link: already verified, Log in. */
+export const AlreadyVerified: Story = {
+  beforeEach: withLocationSearch('?token=mock-used'),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() =>
+      expect(
+        canvas.getByRole('heading', { name: 'Email already verified' }),
+      ).toBeVisible(),
+    );
+    await expect(canvas.getByRole('button', { name: 'Log in' })).toBeVisible();
+  },
+};
+
+/** Expired link: ask for a new one. */
+export const ExpiredLink: Story = {
+  beforeEach: withLocationSearch('?token=mock-expired'),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() =>
+      expect(
+        canvas.getByRole('heading', { name: 'This link has expired' }),
+      ).toBeVisible(),
+    );
+    await userEvent.type(
+      canvas.getByLabelText('Email address'),
+      'artist@example.com',
+    );
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Send a new link' }),
+    );
+    await waitFor(() =>
+      expect(canvas.getByText(/a new link is on its way/)).toBeVisible(),
+    );
+  },
+};
+
+/** No token in the URL: resend form, with the code field behind a fallback. */
+export const EnterCodeManually: Story = {
   beforeEach: withLocationSearch(''),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      canvas.getByRole('heading', { name: 'Verify email' }),
+      canvas.getByRole('heading', { name: 'Check your email' }),
     ).toBeVisible();
-    const verify = canvas.getByRole('button', { name: 'Verify email' });
-    await expect(verify).toBeDisabled();
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Enter code manually' }),
+    );
     await userEvent.type(
-      canvas.getByLabelText('Verification token'),
+      canvas.getByLabelText('Verification code'),
       'pasted-token',
     );
-    await userEvent.click(verify);
+    await userEvent.click(canvas.getByRole('button', { name: 'Verify email' }));
     await waitFor(() =>
       expect(
         canvas.getByRole('heading', { name: 'Email verified' }),
       ).toBeVisible(),
-    );
-    await expect(canvas.getByRole('link', { name: 'Join' })).toHaveAttribute(
-      'href',
-      '/join',
     );
   },
 };

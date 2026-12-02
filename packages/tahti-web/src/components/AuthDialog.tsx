@@ -52,6 +52,7 @@ export const AuthDialog: FC = () => {
   const close = useAuthModalStore((s) => s.close);
   const setMode = useAuthModalStore((s) => s.setMode);
   const oauthError = useAuthModalStore((s) => s.oauthError);
+  const joinKind = useAuthModalStore((s) => s.joinKind);
 
   const login = useAuthStore((s) => s.login);
   const register = useAuthStore((s) => s.register);
@@ -94,6 +95,12 @@ export const AuthDialog: FC = () => {
     setAttempted(false);
     setUsernameAvailable(null);
   }, [isOpen, mode, clearError]);
+
+  useEffect(() => {
+    if (isOpen && joinKind) {
+      setArtistKind(joinKind);
+    }
+  }, [isOpen, joinKind]);
 
   useEffect(() => {
     setUsername(slugifyUsername(artistName));

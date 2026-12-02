@@ -105,7 +105,7 @@ export function ForArtistsView() {
           {copy.heroBody}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <ButtonLink to="/join">
+          <ButtonLink to="/join" search={{ as: 'artist' }}>
             {copy.startCta}
             <ArrowRightIcon size={15} aria-hidden />
           </ButtonLink>
@@ -245,7 +245,7 @@ export function ForArtistsView() {
           </h2>
           <p className="mt-1 text-sm opacity-85">{copy.closingBody}</p>
         </div>
-        <ButtonLink to="/join" variant="secondary">
+        <ButtonLink to="/join" search={{ as: 'artist' }} variant="secondary">
           {copy.startCta}
           <ArrowRightIcon size={15} aria-hidden />
         </ButtonLink>

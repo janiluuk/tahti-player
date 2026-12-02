@@ -12,11 +12,11 @@ import {
   submitForgotPassword,
   submitResetPassword,
   submitSetupPassword,
-  verifyEmailRequest,
 } from '../api/client';
 import { setMockSessionUser } from '../api/mock-session';
 import { fetchMeProfile } from '../api/studio-extras/profile';
 import type { AuthUser } from '../api/types';
+import { markInteractiveSignIn } from '../lib/firstRunLanding';
 import { moveTrackFavoritesToLikesWithToast } from '../lib/moveTrackFavoritesToLikes';
 import { clearSnapshots } from '../lib/useSnapshotFetch';
 import { useLanguageStore } from './languageStore';
@@ -48,7 +48,6 @@ type AuthState = {
     username: string;
     displayName: string;
   }) => Promise<string>;
-  verify: (token: string) => Promise<string>;
   setupPassword: (
     token: string,
     password: string,
@@ -155,6 +154,7 @@ export const useAuthStore = create<AuthState>()(
     (set, get) => {
       /** Signed in: load the full profile; fall back to the summary only as a placeholder. */
       const applySignedIn = async (summary: AuthUser) => {
+        markInteractiveSignIn();
         const profile = await fetchProfile();
         const user = profile ?? withKnownProfile(summary, get().user);
         set({
@@ -280,17 +280,6 @@ export const useAuthStore = create<AuthState>()(
         register: async (input) => {
           set({ loading: true, error: null });
           const result = await registerRequest(input);
-          set({ loading: false });
-          if (!result.ok) {
-            set({ error: result.error });
-            throw new Error(result.error);
-          }
-          return result.message;
-        },
-
-        verify: async (token) => {
-          set({ loading: true, error: null });
-          const result = await verifyEmailRequest(token);
           set({ loading: false });
           if (!result.ok) {
             set({ error: result.error });
