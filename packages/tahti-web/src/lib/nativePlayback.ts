@@ -1,6 +1,9 @@
 import { toast } from 'sonner';
 
+import { i18n } from '@tahti-player/i18n';
+
 import type { TahtiPlayable } from '../api/types';
+import { dateLocaleTag } from './locale';
 import {
   playableFromNativeTrack,
   type TahtiNativeLibrary,
@@ -13,13 +16,11 @@ const BATCH = 500;
 /**
  * Turns library track ids into playables, keeping the order given. Missing
  * files are skipped and reported; more than `PLAYBACK_LIMIT` ids are cut
- * (and reported) so a whole-library action can't flood the queue. `noun`
- * words the messages ("selected", "playlist", "matching").
+ * (and reported) so a whole-library action can't flood the queue.
  */
 export async function preparePlayables(
   library: TahtiNativeLibrary,
   ids: string[],
-  noun: string,
 ): Promise<TahtiPlayable[]> {
   const used = ids.slice(0, PLAYBACK_LIMIT);
   const playables: TahtiPlayable[] = [];
@@ -33,14 +34,15 @@ export async function preparePlayables(
   }
   if (unavailable) {
     toast.info(
-      unavailable === 1
-        ? `1 ${noun} file is missing and was skipped.`
-        : `${unavailable} ${noun} files are missing and were skipped.`,
+      i18n.t('web:nativePlayback.missingSkipped', { count: unavailable }),
     );
   }
   if (ids.length > used.length) {
     toast.info(
-      `Only the first ${PLAYBACK_LIMIT.toLocaleString('en-US')} of ${ids.length.toLocaleString('en-US')} ${noun} tracks were used.`,
+      i18n.t('web:nativePlayback.limited', {
+        used: PLAYBACK_LIMIT.toLocaleString(dateLocaleTag()),
+        total: ids.length.toLocaleString(dateLocaleTag()),
+      }),
     );
   }
   return playables;

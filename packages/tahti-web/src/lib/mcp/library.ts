@@ -27,8 +27,8 @@ function summarizeTrack(track: NativeLibraryTrack) {
   };
 }
 
-async function playIds(ids: string[], mode: unknown, noun: string) {
-  const playables = await preparePlayables(library(), ids, noun);
+async function playIds(ids: string[], mode: unknown) {
+  const playables = await preparePlayables(library(), ids);
   return playPlayables(playables, mode as PlayMode | undefined);
 }
 
@@ -82,7 +82,7 @@ export const libraryDomain: DomainDef = {
         playModeParam,
       ],
       returns: 'PlayResult',
-      run: ({ ids, mode }) => playIds(ids as string[], mode, 'selected'),
+      run: ({ ids, mode }) => playIds(ids as string[], mode),
     },
     playlists: {
       description: 'The local playlists, with their track counts.',
@@ -115,11 +115,7 @@ export const libraryDomain: DomainDef = {
             `No local playlist has the id "${String(id)}". Library.playlists lists them.`,
           );
         }
-        return playIds(
-          await native.playlists.trackIds(id as string),
-          mode,
-          'playlist',
-        );
+        return playIds(await native.playlists.trackIds(id as string), mode);
       },
     },
   },

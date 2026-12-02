@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 export const BPM_MIN = 40;
 export const BPM_MAX = 300;
 const TAP_RESET_MS = 2000;
@@ -15,10 +17,10 @@ export function bpmInputError(raw: string): string | null {
   }
   const value = Number(raw);
   if (!Number.isFinite(value)) {
-    return 'BPM must be a number.';
+    return i18n.t('web:bpm.notANumber');
   }
   if (value !== 0 && (value < BPM_MIN || value > BPM_MAX)) {
-    return `BPM must be between ${BPM_MIN} and ${BPM_MAX}.`;
+    return i18n.t('web:bpm.outOfRange', { min: BPM_MIN, max: BPM_MAX });
   }
   return null;
 }

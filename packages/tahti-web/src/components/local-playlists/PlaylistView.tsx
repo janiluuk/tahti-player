@@ -283,7 +283,7 @@ export function PlaylistView({
       toast.error(i18n.t('web:toasts.noneSelectedEntriesPlayable'));
       return;
     }
-    const playables = await preparePlayables(library, wanted, 'selected');
+    const playables = await preparePlayables(library, wanted);
     usePlayerStore.getState().enqueueMany(playables);
   };
 

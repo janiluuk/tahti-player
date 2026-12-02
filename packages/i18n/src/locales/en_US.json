@@ -13810,6 +13810,24 @@
       "couldNotInviteThatPerson": "Could not invite that person",
       "pressKitImageLimit": "Press kit is limited to {{count}} images",
       "queuedThenFailed": "Queued {{count}}, then: {{reason}}"
+    },
+    "nativePlayback": {
+      "missingSkipped_one": "1 file is missing and was skipped.",
+      "missingSkipped_other": "{{count}} files are missing and were skipped.",
+      "limited": "Only the first {{used}} of {{total}} tracks were used."
+    },
+    "bpm": {
+      "notANumber": "BPM must be a number.",
+      "outOfRange": "BPM must be between {{min}} and {{max}}."
+    },
+    "processingItems": {
+      "encodingOne": "Encoding “{{title}}”…",
+      "encodingMany_one": "Encoding {{count}} track…",
+      "encodingMany_other": "Encoding {{count}} tracks…"
+    },
+    "artistFollow": {
+      "followFailed": "Couldn't follow {{name}}: {{error}}",
+      "unfollowFailed": "Couldn't unfollow {{name}}: {{error}}"
     }
   },
   "studioEditor": {

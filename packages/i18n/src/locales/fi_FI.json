@@ -13810,6 +13810,24 @@
       "couldNotInviteThatPerson": "Henkilöä ei voitu kutsua",
       "pressKitImageLimit": "Lehdistöpakettiin mahtuu enintään {{count}} kuvaa",
       "queuedThenFailed": "{{count}} jonossa, sitten: {{reason}}"
+    },
+    "nativePlayback": {
+      "missingSkipped_one": "1 tiedosto puuttuu, ja se ohitettiin.",
+      "missingSkipped_other": "{{count}} tiedostoa puuttuu, ja ne ohitettiin.",
+      "limited": "Vain ensimmäiset {{used}} kappaletta {{total}}:stä otettiin mukaan."
+    },
+    "bpm": {
+      "notANumber": "BPM:n täytyy olla luku.",
+      "outOfRange": "BPM:n täytyy olla välillä {{min}}–{{max}}."
+    },
+    "processingItems": {
+      "encodingOne": "Koodataan ”{{title}}”…",
+      "encodingMany_one": "Koodataan {{count}} kappale…",
+      "encodingMany_other": "Koodataan {{count}} kappaletta…"
+    },
+    "artistFollow": {
+      "followFailed": "Kohdetta {{name}} ei voitu seurata: {{error}}",
+      "unfollowFailed": "Kohteen {{name}} seuraamista ei voitu lopettaa: {{error}}"
     }
   },
   "studioEditor": {
