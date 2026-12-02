@@ -548,11 +548,9 @@ jobs:
           echo "### tahti-web production bundle" >> "$GITHUB_STEP_SUMMARY"
           echo "${bundle_bytes} bytes across ${bundle_files} files; diagnostics atlas excluded." >> "$GITHUB_STEP_SUMMARY"
 
-      # Reports the JS a first visit to / downloads (gzip). Over the budget in
-      # scripts/check-bundle-budget.mjs it adds a warning annotation; it does
-      # not fail the build.
+      # Reports the JS a first visit to / downloads (gzip) and fails the job
+      # over the budget in scripts/check-bundle-budget.mjs.
       - name: Initial JS budget for /
-        continue-on-error: true
         run: node packages/tahti-web/scripts/check-bundle-budget.mjs packages/tahti-web/dist
 
       # The manifest only feeds the budget check; deploys never serve it.
