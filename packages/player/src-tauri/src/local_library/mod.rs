@@ -270,7 +270,7 @@ pub async fn open_recovering(path: &Path) -> Result<(SqlitePool, Option<PathBuf>
     Ok((open(path).await?, moved))
 }
 
-async fn pool(app: &tauri::AppHandle) -> Result<SqlitePool, String> {
+pub(crate) async fn pool(app: &tauri::AppHandle) -> Result<SqlitePool, String> {
     let state = app.state::<LibraryState>();
     let pool = state
         .pool

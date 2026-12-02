@@ -14,6 +14,8 @@ pub mod net;
 pub mod pagination;
 mod setup;
 pub mod soulseek;
+pub mod soulseek_protocol;
+pub mod soulseek_session;
 pub mod stream_server;
 pub mod ytdlp;
 pub mod ytdlp_setup;
@@ -146,6 +148,9 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         soulseek::soulseek_settings_save,
         soulseek::soulseek_set_enabled,
         soulseek::soulseek_test_connection,
+        soulseek::soulseek_search,
+        soulseek::soulseek_download,
+        soulseek::soulseek_cancel_download,
         commands::is_flatpak,
         commands::copy_dir_recursive,
         commands::extract_zip,
@@ -204,6 +209,7 @@ pub fn run() {
 
     let mut builder = tauri::Builder::default()
         .manage(local_library::LibraryState::default())
+        .manage(soulseek::SoulseekState::default())
         .plugin(tauri_plugin_os::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())

@@ -6021,7 +6021,7 @@
         "unknown": "The connection test failed: {{detail}}"
       },
       "enable": "Enable Soulseek",
-      "enableHelp": "Search and downloads arrive in a later update of the desktop app.",
+      "enableHelp": "Search other Soulseek users and download files into your library.",
       "enableNeedsTest": "Save settings that passed the connection test to enable Soulseek.",
       "save": "Save",
       "saving": "Saving…",
@@ -6030,7 +6030,40 @@
       "configured": "Configured",
       "statusOn": "On",
       "statusOff": "Off",
-      "updateDesktopApp": "This version of the desktop app cannot connect to Soulseek yet. Update Tahti Player to set it up."
+      "updateDesktopApp": "This version of the desktop app cannot connect to Soulseek yet. Update Tahti Player to set it up.",
+      "search": {
+        "open": "Search Soulseek",
+        "title": "Search Soulseek",
+        "description": "Results come straight from other Soulseek users. Downloads are saved to the Soulseek folder in your Music folder and added to your library.",
+        "query": "Search",
+        "queryPlaceholder": "Artist, album or track",
+        "submit": "Search",
+        "searching": "Searching…",
+        "noResults": "No audio files found. Try other words.",
+        "resultCount": "Results: {{count}}",
+        "unknownUser": "Soulseek user",
+        "details": "{{user}} · {{size}}",
+        "download": "Download",
+        "downloadFile": "Download {{name}}",
+        "waiting": "Waiting for the other user…",
+        "progress": "{{percent}}%",
+        "cancel": "Cancel",
+        "cancelDownload": "Cancel the download of {{name}}",
+        "cancelled": "Download cancelled",
+        "added": "{{name}} added to your library",
+        "notImported": "{{name}} was downloaded but could not be added to your library: {{detail}}",
+        "errors": {
+          "disabled": "Turn Soulseek on in its settings first.",
+          "busy": "Soulseek is busy with another search or download. Try again when it finishes.",
+          "queryTooShort": "Type at least 3 characters.",
+          "serverClosed": "The Soulseek server closed the connection. Try again.",
+          "peerUnreachable": "Could not connect to this user. Try another result.",
+          "denied": "The other user declined the download ({{detail}}).",
+          "incomplete": "The transfer stopped before the file was complete. Try again.",
+          "listenPort": "The listen port cannot be used ({{detail}}). Choose another one in the settings.",
+          "io": "Could not save the file: {{detail}}"
+        }
+      }
     },
     "trackAnalysis": {
       "analysis": "Analysis",

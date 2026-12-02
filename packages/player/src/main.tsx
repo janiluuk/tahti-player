@@ -6,6 +6,7 @@ import { convertFileSrc } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { getCurrentWebview } from '@tauri-apps/api/webview';
 
+import type { NativeSoulseekDownloadProgress } from '../../tahti-web/src/lib/native-library/soulseek';
 import type { TahtiNativeCapabilities } from '../../tahti-web/src/lib/nativeCapabilities';
 import {
   withReadCache,
@@ -481,6 +482,33 @@ const baseNativeLibrary: TahtiNativeLibrary = {
       return result.status === 'ok'
         ? { ok: true }
         : { ok: false, error: result.error };
+    },
+    async search(query) {
+      return unwrapResult(await commands.soulseekSearch(query));
+    },
+    async download(input) {
+      return unwrapResult(await commands.soulseekDownload(input));
+    },
+    async cancelDownload(id) {
+      unwrapResult(await commands.soulseekCancelDownload(id));
+    },
+    onDownloadProgress(listener) {
+      let unlisten: (() => void) | undefined;
+      let disposed = false;
+      void listen<NativeSoulseekDownloadProgress>(
+        'soulseek://download-progress',
+        (event) => listener(event.payload),
+      ).then((dispose) => {
+        if (disposed) {
+          dispose();
+        } else {
+          unlisten = dispose;
+        }
+      });
+      return () => {
+        disposed = true;
+        unlisten?.();
+      };
     },
   },
   providerImport: {

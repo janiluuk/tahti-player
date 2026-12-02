@@ -1,17 +1,23 @@
-//! Soulseek add-on settings and connection test. The desktop app talks to the
-//! Soulseek server directly; nothing goes through Tahti servers. The password
-//! lives in the OS keychain, the rest in `soulseek.json` in the app config dir.
+//! Soulseek add-on: settings, connection test, search and download into the
+//! local library. The desktop app talks to the Soulseek server and peers
+//! directly; nothing goes through Tahti servers. The password lives in the OS
+//! keychain, the rest in `soulseek.json` in the app config dir.
 
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
+use std::sync::Mutex;
 use std::time::Duration;
 
 use md5::{Digest, Md5};
 use serde::{Deserialize, Serialize};
-use tauri::Manager;
+use tauri::{Emitter, Manager};
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 use tokio::net::TcpStream;
 
 use crate::auth_keychain::{OsKeychain, SecretStore};
+use crate::local_library::ImportResult;
+use crate::soulseek_session::{self, DownloadRequest, SoulseekSearchResult, SessionConfig};
+use tokio_util::sync::CancellationToken;
 
 const SETTINGS_FILE: &str = "soulseek.json";
 const PASSWORD_ACCOUNT: &str = "soulseek-password";
@@ -241,7 +247,7 @@ pub fn parse_login_reply(body: &[u8]) -> Result<(), TestFailure> {
     }
 }
 
-async fn login<S: AsyncRead + AsyncWrite + Unpin>(
+pub(crate) async fn login<S: AsyncRead + AsyncWrite + Unpin>(
     stream: &mut S,
     username: &str,
     password: &str,
@@ -332,6 +338,165 @@ pub async fn soulseek_test_connection(input: SoulseekTestInput) -> Result<(), St
     test_connection(SERVER_ADDRESS, &username, password.as_deref().unwrap_or_default())
         .await
         .map_err(|failure| failure.code())
+}
+
+const SEARCH_WINDOW: Duration = Duration::from_secs(8);
+const MAX_SEARCH_RESULTS: usize = 300;
+const MAX_QUERY_CHARS: usize = 200;
+/// Peers queue uploads; a download waits this long for its turn.
+const TRANSFER_WAIT: Duration = Duration::from_secs(10 * 60);
+const DOWNLOAD_FOLDER: &str = "Soulseek";
+pub const DOWNLOAD_PROGRESS_EVENT: &str = "soulseek://download-progress";
+
+/// One Soulseek session at a time: a second sign-in of the same user makes
+/// the server drop the first one.
+#[derive(Default)]
+pub struct SoulseekState {
+    busy: tokio::sync::Mutex<()>,
+    downloads: Mutex<HashMap<String, CancellationToken>>,
+}
+
+#[derive(Clone, Debug, Deserialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub struct SoulseekDownloadInput {
+    /// Chosen by the caller so it can cancel and match progress events.
+    pub id: String,
+    pub username: String,
+    pub filename: String,
+}
+
+#[derive(Clone, Debug, Serialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub struct SoulseekDownloadProgress {
+    pub id: String,
+    #[specta(type = specta_typescript::Number<u64>)]
+    pub received: u64,
+    #[specta(type = specta_typescript::Number<u64>)]
+    pub total: u64,
+}
+
+#[derive(Serialize, specta::Type)]
+#[serde(rename_all = "camelCase")]
+pub struct SoulseekDownloadResult {
+    pub path: String,
+    pub import: ImportResult,
+}
+
+async fn session_config(app: &tauri::AppHandle) -> Result<SessionConfig, String> {
+    let path = settings_path(app)?;
+    let (settings, password) = blocking(move || {
+        let settings = load_settings(&path, &OsKeychain)?;
+        Ok((settings, saved_password(&OsKeychain)?))
+    })
+    .await
+    .map_err(|message| TestFailure::Keychain(message).code())?;
+    if !settings.enabled {
+        return Err("disabled".into());
+    }
+    let password = password.ok_or_else(|| TestFailure::MissingCredentials.code())?;
+    Ok(SessionConfig {
+        server: SERVER_ADDRESS.into(),
+        username: settings.username,
+        password,
+        listen_port: settings.listen_port,
+        transfer_wait: TRANSFER_WAIT,
+    })
+}
+
+fn download_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    match app.path().audio_dir() {
+        Ok(dir) => Ok(dir.join(DOWNLOAD_FOLDER)),
+        Err(_) => Ok(app
+            .path()
+            .app_data_dir()
+            .map_err(|err| err.to_string())?
+            .join("soulseek-downloads")),
+    }
+}
+
+pub fn validate_query(query: &str) -> Result<String, String> {
+    let trimmed = query.trim();
+    if trimmed.chars().count() < 3 {
+        return Err("query-too-short".into());
+    }
+    Ok(trimmed.chars().take(MAX_QUERY_CHARS).collect())
+}
+
+/// Error strings are codes: `disabled`, `busy`, `query-too-short`, or a
+/// `SessionError` code.
+#[tauri::command]
+#[specta::specta]
+pub async fn soulseek_search(
+    app: tauri::AppHandle,
+    state: tauri::State<'_, SoulseekState>,
+    query: String,
+) -> Result<Vec<SoulseekSearchResult>, String> {
+    let query = validate_query(&query)?;
+    let config = session_config(&app).await?;
+    let _session = state.busy.try_lock().map_err(|_| "busy".to_string())?;
+    soulseek_session::search(&config, &query, SEARCH_WINDOW, MAX_SEARCH_RESULTS, &CancellationToken::new())
+        .await
+        .map_err(|error| error.code())
+}
+
+/// Downloads into `<Music>/Soulseek`, then imports the file into the local
+/// library. Emits `DOWNLOAD_PROGRESS_EVENT`; `soulseek_cancel_download`
+/// stops it and removes the partial file.
+#[tauri::command]
+#[specta::specta]
+pub async fn soulseek_download(
+    app: tauri::AppHandle,
+    state: tauri::State<'_, SoulseekState>,
+    input: SoulseekDownloadInput,
+) -> Result<SoulseekDownloadResult, String> {
+    let config = session_config(&app).await?;
+    let dest = download_dir(&app)?;
+    let _session = state.busy.try_lock().map_err(|_| "busy".to_string())?;
+    let cancel = CancellationToken::new();
+    state
+        .downloads
+        .lock()
+        .map_err(|err| err.to_string())?
+        .insert(input.id.clone(), cancel.clone());
+    let emitter = app.clone();
+    let id = input.id.clone();
+    let downloaded = soulseek_session::download(
+        &config,
+        DownloadRequest {
+            username: &input.username,
+            filename: &input.filename,
+        },
+        &dest,
+        &cancel,
+        move |received, total| {
+            let progress = SoulseekDownloadProgress {
+                id: id.clone(),
+                received,
+                total,
+            };
+            let _ = emitter.emit(DOWNLOAD_PROGRESS_EVENT, progress);
+        },
+    )
+    .await;
+    if let Ok(mut downloads) = state.downloads.lock() {
+        downloads.remove(&input.id);
+    }
+    let path = downloaded.map_err(|error| error.code())?;
+    let pool = crate::local_library::pool(&app).await?;
+    let import = crate::local_library::import_paths(&pool, vec![path.clone()]).await;
+    Ok(SoulseekDownloadResult {
+        path: path.to_string_lossy().into_owned(),
+        import,
+    })
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn soulseek_cancel_download(state: tauri::State<'_, SoulseekState>, id: String) -> Result<(), String> {
+    if let Some(cancel) = state.downloads.lock().map_err(|err| err.to_string())?.get(&id) {
+        cancel.cancel();
+    }
+    Ok(())
 }
 
 #[cfg(test)]

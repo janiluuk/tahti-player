@@ -6017,7 +6017,7 @@
         "unknown": "Yhteystesti epäonnistui: {{detail}}"
       },
       "enable": "Ota Soulseek käyttöön",
-      "enableHelp": "Haku ja lataukset tulevat työpöytäsovelluksen myöhemmässä päivityksessä.",
+      "enableHelp": "Hae muilta Soulseek-käyttäjiltä ja lataa tiedostoja kirjastoosi.",
       "enableNeedsTest": "Tallenna asetukset, jotka läpäisivät yhteystestin, niin voit ottaa Soulseekin käyttöön.",
       "save": "Tallenna",
       "saving": "Tallennetaan…",
@@ -6026,7 +6026,40 @@
       "configured": "Määritetty",
       "statusOn": "Päällä",
       "statusOff": "Pois",
-      "updateDesktopApp": "Tämä työpöytäsovelluksen versio ei vielä osaa yhdistää Soulseekiin. Päivitä Tahti Player ottaaksesi sen käyttöön."
+      "updateDesktopApp": "Tämä työpöytäsovelluksen versio ei vielä osaa yhdistää Soulseekiin. Päivitä Tahti Player ottaaksesi sen käyttöön.",
+      "search": {
+        "open": "Hae Soulseekistä",
+        "title": "Hae Soulseekistä",
+        "description": "Tulokset tulevat suoraan muilta Soulseek-käyttäjiltä. Lataukset tallennetaan Musiikki-kansiosi Soulseek-kansioon ja lisätään kirjastoosi.",
+        "query": "Haku",
+        "queryPlaceholder": "Artisti, albumi tai kappale",
+        "submit": "Hae",
+        "searching": "Haetaan…",
+        "noResults": "Äänitiedostoja ei löytynyt. Kokeile muita hakusanoja.",
+        "resultCount": "Tuloksia: {{count}}",
+        "unknownUser": "Soulseek-käyttäjä",
+        "details": "{{user}} · {{size}}",
+        "download": "Lataa",
+        "downloadFile": "Lataa {{name}}",
+        "waiting": "Odotetaan toista käyttäjää…",
+        "progress": "{{percent}} %",
+        "cancel": "Peruuta",
+        "cancelDownload": "Peruuta tiedoston {{name}} lataus",
+        "cancelled": "Lataus peruutettu",
+        "added": "{{name}} lisättiin kirjastoosi",
+        "notImported": "{{name}} ladattiin, mutta sitä ei voitu lisätä kirjastoosi: {{detail}}",
+        "errors": {
+          "disabled": "Ota Soulseek ensin käyttöön sen asetuksista.",
+          "busy": "Soulseek on kesken toisen haun tai latauksen. Yritä uudelleen, kun se on valmis.",
+          "queryTooShort": "Kirjoita vähintään 3 merkkiä.",
+          "serverClosed": "Soulseek-palvelin katkaisi yhteyden. Yritä uudelleen.",
+          "peerUnreachable": "Tähän käyttäjään ei saatu yhteyttä. Kokeile toista tulosta.",
+          "denied": "Toinen käyttäjä kieltäytyi latauksesta ({{detail}}).",
+          "incomplete": "Siirto katkesi ennen kuin tiedosto oli valmis. Yritä uudelleen.",
+          "listenPort": "Kuunteluporttia ei voi käyttää ({{detail}}). Valitse asetuksista toinen portti.",
+          "io": "Tiedostoa ei voitu tallentaa: {{detail}}"
+        }
+      }
     },
     "trackAnalysis": {
       "analysis": "Analyysi",

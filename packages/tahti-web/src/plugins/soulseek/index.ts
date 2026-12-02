@@ -69,3 +69,53 @@ export function soulseekTestError(code: string): {
       return { key: 'unknown', detail: code };
   }
 }
+
+type SoulseekTransferErrorKey =
+  | 'disabled'
+  | 'busy'
+  | 'queryTooShort'
+  | 'serverClosed'
+  | 'peerUnreachable'
+  | 'denied'
+  | 'incomplete'
+  | 'listenPort'
+  | 'io';
+
+const TRANSFER_ERRORS: Record<string, SoulseekTransferErrorKey> = {
+  disabled: 'disabled',
+  busy: 'busy',
+  'query-too-short': 'queryTooShort',
+  'server-closed': 'serverClosed',
+  'peer-unreachable': 'peerUnreachable',
+  denied: 'denied',
+  incomplete: 'incomplete',
+  'listen-port': 'listenPort',
+  io: 'io',
+};
+
+/** Maps a native search/download error code to a `soulseekCard` copy key
+ * (sign-in failures reuse the connection-test copy). */
+export function soulseekTransferError(code: string): {
+  key:
+    | `search.errors.${SoulseekTransferErrorKey}`
+    | `testErrors.${SoulseekTestErrorKey}`;
+  detail: string;
+} {
+  const [kind, ...rest] = code.split(':');
+  const transfer = TRANSFER_ERRORS[kind];
+  if (transfer) {
+    return { key: `search.errors.${transfer}`, detail: rest.join(':') };
+  }
+  const test = soulseekTestError(code);
+  return { key: `testErrors.${test.key}`, detail: test.detail ?? '' };
+}
+
+/** The file name from a peer's path, which is usually Windows-style. */
+export function soulseekFileName(path: string): string {
+  return path.split(/[\\/]/).filter(Boolean).pop() ?? path;
+}
+
+/** Soulseek usernames are free text; never show one that is an email. */
+export function soulseekDisplayUser(username: string): string | null {
+  return username.includes('@') ? null : username;
+}

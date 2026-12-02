@@ -57,8 +57,8 @@ const PLUGIN_HELP_FI: Record<string, PluginHelpTranslation> = {
   Soulseek: {
     stateLabel: 'Vain määritys',
     description:
-      'Yhdistää työpöytäsoittimen Soulseekiin omalla tililläsi. Haku ja lataus paikalliseen kirjastoon tulevat seuraavaksi. Selain ei osaa Soulseek-protokollaa, eikä Tahti välitä vertaisverkon liikennettä.',
-    help: 'Tahti Player -työpöytäsovelluksessa: Asetukset → Lisäosat → Tuonti → Soulseek → Määritä. Anna Soulseek-käyttäjänimi, salasana ja kuunteluportti, valitse Testaa yhteys, Tallenna ja ota sitten Soulseek käyttöön. Salasana pysyy järjestelmän avainnipussa.',
+      'Yhdistää työpöytäsoittimen Soulseekiin omalla tililläsi, joten voit hakea muilta käyttäjiltä ja ladata tiedostoja paikalliseen kirjastoosi. Selain ei osaa Soulseek-protokollaa, eikä Tahti välitä vertaisverkon liikennettä.',
+    help: 'Tahti Player -työpöytäsovelluksessa: Asetukset → Lisäosat → Tuonti → Soulseek → Määritä. Anna Soulseek-käyttäjänimi, salasana ja kuunteluportti, valitse Testaa yhteys, Tallenna ja ota sitten Soulseek käyttöön. Salasana pysyy järjestelmän avainnipussa. Sen jälkeen kortissa näkyy Hae Soulseekistä; lataukset tallennetaan Musiikki-kansion Soulseek-kansioon ja lisätään kirjastoosi.',
   },
   Stash: {
     stateLabel: READY,

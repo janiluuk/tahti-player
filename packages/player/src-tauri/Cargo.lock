@@ -3939,6 +3939,7 @@ dependencies = [
  "chrono",
  "discord-rich-presence",
  "fix-path-env",
+ "flate2",
  "futures",
  "http",
  "keyring",

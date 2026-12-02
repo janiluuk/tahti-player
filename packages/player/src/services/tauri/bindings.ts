@@ -276,9 +276,7 @@ export const commands = {
 	 *  is where the damaged file was kept. Returned once, then cleared.
 	 */
 	libraryTakeRecoveryNotice: () => typedError<string | null, string>(__TAURI_INVOKE("library_take_recovery_notice")),
-	/**
-	 *  The current counter, so a view can tell whether what it shows is stale.
-	 */
+	/**  The current counter, so a view can tell whether what it shows is stale. */
 	libraryChangeVersion: () => typedError<LibraryChangeVersion, string>(__TAURI_INVOKE("library_change_version")),
 	libraryWatching: () => typedError<boolean, string>(__TAURI_INVOKE("library_watching")),
 	/**  Turns folder watching on or off (persisted); manual rescan always works. */
@@ -361,6 +359,18 @@ export const commands = {
 	soulseekSetEnabled: (enabled: boolean) => typedError<SoulseekSettings, string>(__TAURI_INVOKE("soulseek_set_enabled", { enabled })),
 	/**  Error strings are the `TestFailure` codes. */
 	soulseekTestConnection: (input: SoulseekTestInput) => typedError<null, string>(__TAURI_INVOKE("soulseek_test_connection", { input })),
+	/**
+	 *  Error strings are codes: `disabled`, `busy`, `query-too-short`, or a
+	 *  `SessionError` code.
+	 */
+	soulseekSearch: (query: string) => typedError<SoulseekSearchResult[], string>(__TAURI_INVOKE("soulseek_search", { query })),
+	/**
+	 *  Downloads into `<Music>/Soulseek`, then imports the file into the local
+	 *  library. Emits `DOWNLOAD_PROGRESS_EVENT`; `soulseek_cancel_download`
+	 *  stops it and removes the partial file.
+	 */
+	soulseekDownload: (input: SoulseekDownloadInput) => typedError<SoulseekDownloadResult, string>(__TAURI_INVOKE("soulseek_download", { input })),
+	soulseekCancelDownload: (id: string) => typedError<null, string>(__TAURI_INVOKE("soulseek_cancel_download", { id })),
 	isFlatpak: () => __TAURI_INVOKE<boolean>("is_flatpak"),
 	copyDirRecursive: (from: string, to: string) => typedError<null, string>(__TAURI_INVOKE("copy_dir_recursive", { from, to })),
 	extractZip: (zipPath: string, destPath: string) => typedError<null, string>(__TAURI_INVOKE("extract_zip", { zipPath, destPath })),
@@ -816,7 +826,9 @@ export type ItunesUnresolved = {
 	reason: UnresolvedReason,
 };
 
-export type LibraryChangeVersion = { version: number };
+export type LibraryChangeVersion = {
+	version: number,
+};
 
 export type LibraryPage = {
 	tracks: LibraryTrack[],
@@ -1227,6 +1239,29 @@ export type SmartRule = {
  *  ORDER BY below is assembled from fixed SQL only.
  */
 export type SortColumn = "title" | "artist" | "album" | "genre" | "composer" | "year" | "trackNo" | "duration" | "format" | "size" | "bitrate" | "added" | "rating" | "plays" | "skips" | "lastPlayed" | "bpm" | "key" | "loudness";
+
+export type SoulseekDownloadInput = {
+	/**  Chosen by the caller so it can cancel and match progress events. */
+	id: string,
+	username: string,
+	filename: string,
+};
+
+export type SoulseekDownloadResult = {
+	path: string,
+	import: ImportResult,
+};
+
+export type SoulseekSearchResult = {
+	username: string,
+	filename: string,
+	size: number,
+	bitrate: number | null,
+	duration: number | null,
+	freeSlot: boolean,
+	speed: number,
+	queue: number,
+};
 
 export type SoulseekSettings = {
 	username: string,
