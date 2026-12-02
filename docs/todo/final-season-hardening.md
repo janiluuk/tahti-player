@@ -80,13 +80,58 @@ Shipped: deploy builds fail if the client bundle inlines an absolute
 
 | # | Item | Repo | Notes | Size |
 | --- | --- | --- | --- | --- |
-| 20 | Host-only cookies + shrink credentialed `*.tahti.live` CORS / CSRF plan | tahti-org | Phase-7 double-submit never shipped; XSS on any subdomain = session | M |
+| 20 | Host-only cookies + shrink credentialed `*.tahti.live` CORS / CSRF | tahti-org + tahti-web | **Code shipped, rollout open (see below).** Phase-7 double-submit never shipped; XSS on any subdomain = session | M |
 | 21 | Enforce CSP (today report-only on API edge) | tahti-org | tahti-org#1159 enforces `default-src 'none'; frame-ancestors 'none'; base-uri 'none'` on `api.tahti.live` except `/`, `/api`, `/docs*` (report-only); `caddy validate` passes. Note: the normal deploy does not copy `infra/Caddyfile` to the server (only the dormant Swarm `deploy.yml` does), so check which proxy actually fronts the API before calling this live. `infra/Caddyfile` `(security_headers)`. The SPA's own nginx CSP is enforced; since 0.0.411 it lives in one `map` (`$tahti_csp`), `/embed/*` pages may be framed by any site (`frame-ancestors *`; the Share → Embed snippet was blocked by `'self'`) and the widget sandbox may be framed by Tahti hosts (it was `'none'`, which blocked `DiscoWidgetFrame`). `src/test/deployNginxConf.test.ts` guards both | M |
 | 22 | Upload magic / stricter `audio/*` verification | tahti-org | PR'd 2026-11-05: tahti-org#1071 (415 `not_audio` on complete) + web message #1853; close once merged. Web side done (0.0.411): `lib/audioMagic.ts` refuses a file whose first bytes are plainly not audio (PDF, images, archives, programs, markup) before it uploads; unknown heads still go to the API | M |
 | 23 | Screen-reader pass on listen + studio critical paths | tahti-web | Code audit batch done (0.0.411). Next-30 (2026-11-19): stable names + `aria-pressed` on `RadioHeroControls` / `TrackHero` like / `CollectionView` favourite; Fans chat Connecting is a status region; Jam search + clear labeled; `ProcessingIndicator` / `RadioStationDial` / `ChatReactionBar` en/fi. Left: a real screen-reader run | L |
 | 24 | Ambient WebGL cost (opt-in already; desktop CPU) | tahti-web / player | Known; reduced-motion/pause exist | M |
 | 25 | Auth user PII in `localStorage` (`tahti-web-auth`) | tahti-web | Done in #1764: the snapshot drops the email and channel extras | S |
 | 26 | Product-flagged nav leftovers | tahti-web | Distribution StudioNav sibling, `/chat` chrome, mobile More - see feature-swipe flags if still open | product |
+
+### #20 CSRF rollout
+
+Shipped 2026-12-02 (tahti-org `feat/n50-account`, tahti-player
+`feat/n50-account`), every switch off by default so merging changes nothing:
+
+- **API** (`apps/api/src/plugins/csrf.ts`, `lib/csrf.ts`): `CSRF_PROTECTION`
+  = `off` (default) | `report` | `enforce`. On, every cookie-session response
+  carries the token (HMAC of the session id with `SESSION_SECRET`) as the
+  readable `tahti_csrf` cookie and the `X-CSRF-Token` header (CORS-exposed).
+  Unsafe methods (POST/PUT/PATCH/DELETE) authenticated by the session cookie
+  must send it back in `X-CSRF-Token`; bearer/API-token and signed-out
+  requests are not checked. `report` logs `CSRF token check failed` (route,
+  origin, missing/mismatch) and lets the request through; `enforce` answers
+  403 `{ code: 'csrf_failed' }`.
+- **CORS** (`plugins/cors.ts`): `CORS_CREDENTIALED_ORIGINS` (comma list).
+  Unset = today (every `https://*.tahti.live`). Set, only those origins plus
+  `APP_URL`, the desktop app and non-prod localhost get
+  `Access-Control-Allow-Credentials`; other allowed origins still get plain
+  CORS. `X-CSRF-Token` is allowed and exposed.
+- **Host-only cookie:** `SESSION_COOKIE_DOMAIN=host`. Unset = `.tahti.live`
+  as today. Host-only signs a user out on any `<slug>.tahti.live` host other
+  than the one they signed in on; decide that product cost before flipping.
+  Old `.tahti.live` cookies keep working until sign-out (sessions are looked
+  up across all cookie candidates).
+- All three pass through `infra/docker-compose.stack.yml` (defaults = today)
+  and are described in `infra/stack.env.vimage.example`.
+- **Web** (`lib/csrfHeader.ts`, installed in `mountTahtiApp`, so desktop too):
+  every fetch write to the Tahti API sends `X-CSRF-Token` when a token exists
+  (cookie first, else the last `X-CSRF-Token` response header). Storage
+  presigned URLs and other origins never get it. Old web + new API works in
+  `off`/`report`; new web + old API sends nothing.
+
+Rollout steps (production, tahti-org merges deploy):
+
+1. Merge both PRs (no behaviour change, flags off). Wait until the web build
+   with `csrfHeader` is live on every host, and desktop builds with it are out.
+2. Set `CSRF_PROTECTION=report` in `infra/stack.env` on vimage, redeploy the
+   API. Watch Loki for `CSRF token check failed` for a week; each hit names
+   the route and origin. Fix any client that writes without the header.
+3. Set `CSRF_PROTECTION=enforce`. Rollback: back to `report`.
+4. Separately: `CORS_CREDENTIALED_ORIGINS=https://tahti.live` (plus any host
+   that calls `api.tahti.live` directly with cookies; the SPA hosts go
+   through the same-origin `/tahti-api` proxy and need no CORS), then decide
+   on `SESSION_COOKIE_DOMAIN=host`.
 
 ## Out of season
 

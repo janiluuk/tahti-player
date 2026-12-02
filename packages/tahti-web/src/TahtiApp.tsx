@@ -11,6 +11,7 @@ import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { WebUiLabelsProvider } from './components/WebUiLabelsProvider';
 import { startClientLogEvents } from './lib/clientLogEvents';
 import { installClientLogCapture, logClientEvent } from './lib/clientLogs';
+import { installCsrfHeader } from './lib/csrfHeader';
 import { dropStaleStorage } from './lib/dropStaleStorage';
 import { mediaArtworkRendition } from './lib/imageRenditions';
 import { defaultArtworkUrl } from './lib/placeholderArt';
@@ -40,6 +41,7 @@ export function TahtiApp() {
 }
 
 export async function mountTahtiApp(rootElement: HTMLElement) {
+  installCsrfHeader();
   installClientLogCapture();
   logClientEvent('info', 'app', `Tahti web ${__APP_VERSION__} starting`);
   await useThemeStore.persist.rehydrate();
