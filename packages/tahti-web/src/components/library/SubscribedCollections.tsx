@@ -69,6 +69,7 @@ export function SubscribedCollections() {
               src={
                 collection.coverUrl ?? placeholderArtworkUrl(collection.slug)
               }
+              thumbSrc={collection.coverThumbUrl}
             />
           </Link>
         ))}

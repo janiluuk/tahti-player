@@ -148,6 +148,7 @@ export function SearchResultsView({ q }: { q: string }) {
                           collection.coverUrl ??
                           placeholderArtworkUrl(collection.slug)
                         }
+                        thumbSrc={collection.coverThumbUrl}
                         className="shrink-0"
                       />
                       <span className="flex min-w-0 flex-col">

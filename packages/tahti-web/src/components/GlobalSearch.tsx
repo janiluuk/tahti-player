@@ -13,9 +13,9 @@ import {
   Button,
   ButtonLink,
   cn,
-  ImageReveal,
   Input,
   Loader,
+  MediaArtwork,
   Tooltip,
 } from '@tahti-player/ui';
 
@@ -34,12 +34,22 @@ const EMPTY: SearchResponse = { tracks: [], artists: [], collections: [] };
 const DEBOUNCE_MS = 250;
 const MIN_QUERY_LENGTH = 2;
 
-function Thumbnail({ src, seed }: { src: string | null; seed: string }) {
+function Thumbnail({
+  src,
+  thumbSrc,
+  seed,
+}: {
+  src: string | null;
+  thumbSrc?: string | null;
+  seed: string;
+}) {
   return (
-    <ImageReveal
+    <MediaArtwork
+      size="sm"
       src={src ?? placeholderArtworkUrl(seed)}
-      alt=""
-      className="border-border size-10 shrink-0 rounded-md border"
+      thumbSrc={thumbSrc}
+      seed={seed}
+      className="border-border shrink-0 rounded-md border"
     />
   );
 }
@@ -414,6 +424,7 @@ export function GlobalSearch({
                       thumbnail={
                         <Thumbnail
                           src={collection.coverUrl}
+                          thumbSrc={collection.coverThumbUrl}
                           seed={collection.slug}
                         />
                       }

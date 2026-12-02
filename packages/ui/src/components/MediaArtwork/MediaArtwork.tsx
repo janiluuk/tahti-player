@@ -76,6 +76,9 @@ export type MediaArtworkProps = {
   /** Visual size preset — `fill` stretches to parent (card cover). `thumb`
    * is the standard inline track-row thumbnail (a step up from `sm`). */
   size?: 'sm' | 'thumb' | 'md' | 'lg' | 'fill';
+  /** Server-made 640 px copy of `src` for links the rendition provider cannot
+   * map (a presigned URL). Used for sizes up to 640; falls back to `src`. */
+  thumbSrc?: string | null;
   /** Width of the server copy to load under a `MediaArtworkRenditionProvider`.
    * Defaults by `size` (640 for `fill`); pass 1280 for hero-sized artwork or
    * `original` for the uploaded file. */
@@ -179,6 +182,7 @@ export const MediaArtwork: FC<MediaArtworkProps> = ({
   alt,
   seed,
   posterSrc,
+  thumbSrc,
   animate = false,
   size = 'fill',
   renditionWidth,
@@ -219,10 +223,15 @@ export const MediaArtwork: FC<MediaArtworkProps> = ({
   const still = posterSrc && src && (reducedMotion || !(animate || animating));
   const ownSrc = (still ? posterSrc : src) || undefined;
   const width = renditionWidth ?? defaultRenditionWidth[size];
-  const renditionSrc =
+  const providedRendition =
     ownSrc && renditionFor && width !== 'original'
       ? renditionFor(ownSrc, width)
       : null;
+  const renditionSrc =
+    providedRendition ??
+    (ownSrc && thumbSrc && !posterSrc && width !== 'original' && width <= 640
+      ? thumbSrc
+      : null);
   // An explicit placeholder or background is the caller's chosen empty
   // state; otherwise a missing or broken cover shows the default artwork.
   const defaultSrc =

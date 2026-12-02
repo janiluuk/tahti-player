@@ -41,6 +41,8 @@ export type FeedItem =
       title: string;
       releaseType: string;
       artworkUrl: string | null;
+      /** Presigned 640 px copy of `artworkUrl` for cards. */
+      artworkThumbUrl?: string | null;
       smartLinkSlug: string | null;
     };
 

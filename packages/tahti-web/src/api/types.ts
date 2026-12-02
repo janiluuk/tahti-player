@@ -232,6 +232,8 @@ export type PublicProfileRelease = {
   title: string;
   type?: string;
   artworkUrl?: string | null;
+  /** Presigned 640 px copy of `artworkUrl` for grids and cards. */
+  artworkThumbUrl?: string | null;
   smartLinkSlug?: string | null;
   releaseDate?: string | null;
   genre?: string | null;
@@ -262,6 +264,8 @@ export type PublicProfileCollection = {
   style: string;
   description: string | null;
   coverUrl: string | null;
+  /** Presigned 640 px copy of `coverUrl` for grids and rows. */
+  coverThumbUrl?: string | null;
   isFeatured: boolean;
   itemCount: number;
   url: string;

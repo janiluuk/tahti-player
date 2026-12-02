@@ -20,7 +20,6 @@ Built from the open checkboxes of the parent todos on 2026-11-30, after 0.0.504.
 
 ## Image renditions
 
-12. [ ] [Presigned images: thumbUrl](image-renditions-presigned-thumb.md) — open, build.
 13. [ ] [Backdrops and banners use renditions](image-reveal-backdrop-renditions.md) — open, build.
 14. [ ] [Keep originals for re-cropping](image-original-recrop.md) — open, build.
 15. [ ] [Image renditions: deploy and drain watch](image-renditions-deploy-watch.md) — blocked, ops.
