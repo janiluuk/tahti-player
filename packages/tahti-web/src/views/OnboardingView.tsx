@@ -10,7 +10,7 @@ import {
   UserIcon,
   UsersIcon,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
 import { i18n, useTranslation, type TFunction } from '@tahti-player/i18n';
@@ -99,6 +99,10 @@ export function OnboardingView() {
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  // A failed Finish keeps the form (refreshing the user would reload it), so
+  // on the retry the store still has the old channel and slug.
+  const channelProvisioned = useRef(false);
+  const renamedSlug = useRef<string | null>(null);
 
   const [displayName, setDisplayName] = useState('');
   const [bio, setBio] = useState('');
@@ -192,7 +196,7 @@ export function OnboardingView() {
         toast.error(i18n.t('web:toasts.couldNotLoadAccount'));
         return;
       }
-      if (!known.user?.channel) {
+      if (!known.user?.channel && !channelProvisioned.current) {
         const provisioned = await provisionChannel();
         if (!provisioned.ok) {
           toast.error(
@@ -201,14 +205,21 @@ export function OnboardingView() {
           );
           return;
         }
+        channelProvisioned.current = true;
       }
-      if (slugChanged && slugStatus === 'available') {
+      if (
+        slugChanged &&
+        slugStatus === 'available' &&
+        renamedSlug.current !== slug.trim()
+      ) {
         const renamed = await updateChannelSlug(slug.trim());
         if (!renamed.ok) {
           toast.error(
             renamed.error || t('onboardingViewBatch30.couldNotUpdateDomain'),
           );
+          return;
         }
+        renamedSlug.current = slug.trim();
       }
       const profileResult = await patchMeProfile({
         displayName: displayName.trim() || undefined,
@@ -226,6 +237,7 @@ export function OnboardingView() {
         toast.error(
           profileResult.error || t('onboardingViewBatch30.couldNotSaveProfile'),
         );
+        return;
       }
       await refresh();
       markOnboardingSeen(user.id);
