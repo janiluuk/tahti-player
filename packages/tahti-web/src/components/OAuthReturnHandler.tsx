@@ -4,6 +4,10 @@ import { toast } from 'sonner';
 
 import { isForceMock } from '../api/mode';
 import {
+  markInteractiveSignIn,
+  takeInteractiveSignIn,
+} from '../lib/firstRunLanding';
+import {
   OAUTH_ERROR_KEYS,
   readOAuthReturn,
   takePendingOAuth,
@@ -56,6 +60,12 @@ export function OAuthReturnHandler() {
       return;
     }
 
+    // The pending provider in sessionStorage is the proof this tab started
+    // the sign-in; marking it before the refresh lets useFirstRunLanding take
+    // a new artist to Studio as it does after a password sign-in.
+    if (pending && !pending.link) {
+      markInteractiveSignIn();
+    }
     void useAuthStore
       .getState()
       .refresh()
@@ -67,6 +77,7 @@ export function OAuthReturnHandler() {
             .catch(() => undefined);
         }
         if (!useAuthStore.getState().user) {
+          takeInteractiveSignIn();
           useAuthModalStore.getState().openWithOAuthError('failed');
           return;
         }

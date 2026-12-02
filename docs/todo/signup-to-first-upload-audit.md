@@ -128,8 +128,9 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   2026-12-02: an artist with no tracks who signs in on Listen (or anyone
   signing in from `/verify`, `/join`, `/login`) lands on Studio
   (`useFirstRunLanding`); Studio home leads with `FirstRunCard` (Upload →
-  Profile → Go live) until the first track exists. OAuth sign-ins are not
-  covered (full-page redirect). The toast title was already translated. After
+  Profile → Go live) until the first track exists. Google/Facebook
+  sign-ins are covered too: `OAuthReturnHandler` marks the sign-in when this
+  tab's pending provider (sessionStorage) comes back. The toast title was already translated. After
   verify and login the user lands on Listen (known: "sign-in lands on `/`",
   `beta-launch-findings.md`) behind the guidelines banner. Onboarding is a toast
   that disappears after 8 s; "Not now" suppresses it forever (localStorage). The

@@ -3,6 +3,7 @@ import { toast } from 'sonner';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { AuthUser } from '../api/types';
+import { takeInteractiveSignIn } from '../lib/firstRunLanding';
 import { readOAuthReturn } from '../lib/oauthReturn';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
@@ -66,6 +67,7 @@ describe('OAuthReturnHandler', () => {
   beforeEach(() => {
     navigate.mockReset();
     sessionStorage.clear();
+    takeInteractiveSignIn();
     useAuthModalStore.setState({
       isOpen: false,
       mode: 'login',
@@ -110,6 +112,50 @@ describe('OAuthReturnHandler', () => {
     expect(sessionStorage.getItem('tahti-oauth-pending')).toBeNull();
   });
 
+  it('marks a Google sign-in started in this tab as interactive before the refresh', async () => {
+    sessionStorage.setItem(
+      'tahti-oauth-pending',
+      JSON.stringify({ provider: 'google', link: false }),
+    );
+    let markedBeforeRefresh: boolean | null = null;
+    const refresh = vi.fn(async () => {
+      markedBeforeRefresh = takeInteractiveSignIn();
+      useAuthStore.setState({ user: signedInUser });
+    });
+    useAuthStore.setState({ refresh });
+    window.history.replaceState(null, '', '/?oauth=ok');
+
+    render(<OAuthReturnHandler />);
+
+    await waitFor(() => expect(toast.success).toHaveBeenCalled());
+    expect(markedBeforeRefresh).toBe(true);
+  });
+
+  it('does not treat a return without a pending sign-in, or a link, as a sign-in', async () => {
+    window.history.replaceState(null, '', '/?oauth=ok');
+    useAuthStore.setState({
+      refresh: vi.fn(async () => {
+        useAuthStore.setState({ user: signedInUser });
+      }),
+    });
+    render(<OAuthReturnHandler />);
+    await waitFor(() => expect(toast.success).toHaveBeenCalled());
+    expect(takeInteractiveSignIn()).toBe(false);
+  });
+
+  it('drops the mark when no session came back', async () => {
+    sessionStorage.setItem(
+      'tahti-oauth-pending',
+      JSON.stringify({ provider: 'google', link: false }),
+    );
+    window.history.replaceState(null, '', '/?oauth=ok');
+    render(<OAuthReturnHandler />);
+    await waitFor(() =>
+      expect(useAuthModalStore.getState().oauthError).toBe('failed'),
+    );
+    expect(takeInteractiveSignIn()).toBe(false);
+  });
+
   it('confirms a link started from Settings', async () => {
     sessionStorage.setItem(
       'tahti-oauth-pending',
@@ -126,6 +172,7 @@ describe('OAuthReturnHandler', () => {
         'Facebook is now linked to your account.',
       ),
     );
+    expect(takeInteractiveSignIn()).toBe(false);
   });
 
   it('opens the two-factor step for an account with 2FA', () => {
