@@ -2104,7 +2104,6 @@
       "registrationSuccessTitle": "Check your email",
       "registrationSuccessDescription": "We sent a verification link to {{email}}. Open that email and confirm your address before you sign in.",
       "registrationSuccessMockDescription": "Mock registration is ready — verification is skipped offline. You can sign in with any password.",
-      "registrationSuccessGotIt": "Got it",
       "registrationSuccessSignIn": "Sign in",
       "resetMissingToken": "Missing reset link token.",
       "resetTitle": "Choose a new password",
@@ -2127,7 +2126,18 @@
       "setupHint": "Open the invite link from your email, or one is already loaded below.",
       "setupSignedIn": "Signed in — taking you to your dashboard…",
       "setupSetting": "Setting password…",
-      "setupSubmit": "Set password"
+      "setupSubmit": "Set password",
+      "emailTaken": "An account with this email already exists. Log in instead, or use Forgot password.",
+      "usernameReserved": "That handle is reserved. Choose another.",
+      "handle": "Handle",
+      "handleHint": "Your public address becomes {{handle}}.tahti.live. Use 2–32 lowercase letters, numbers, - or _.",
+      "handlePlaceholder": "handle",
+      "handleRequired": "Choose a handle: 2–32 lowercase letters, numbers, - or _.",
+      "createAccountNeeds": "Before you can create the account: {{reason}}",
+      "captchaRequired": "Complete the captcha check first.",
+      "emailNotVerified": "Your email is not verified yet. Open the link we sent to {{email}}, or send a new one.",
+      "registrationSuccessNoEmail": "No email after a few minutes? Check your spam folder, or send the link again.",
+      "close": "Close"
     },
     "settingsPlayback": {
       "tabOutput": "Output",
@@ -15692,6 +15702,13 @@
       "mosaic": "Mosaic",
       "edgeGlow": "Edge glow",
       "liquid": "Liquid"
+    },
+    "resendVerification": {
+      "resend": "Resend verification email",
+      "sending": "Sending…",
+      "sendAgain": "Send again",
+      "sent": "If {{email}} still needs verifying, a new link is on its way.",
+      "captchaRequired": "Complete the captcha check first."
     }
   },
   "studioEditor": {

@@ -2104,7 +2104,6 @@
       "registrationSuccessTitle": "Tarkista sähköpostisi",
       "registrationSuccessDescription": "Lähetimme vahvistuslinkin osoitteeseen {{email}}. Avaa se ja vahvista osoitteesi ennen sisäänkirjautumista.",
       "registrationSuccessMockDescription": "Mock-rekisteröinti on valmis — vahvistus ohitetaan offline-tilassa. Voit kirjautua millä tahansa salasanalla.",
-      "registrationSuccessGotIt": "Selvä",
       "registrationSuccessSignIn": "Kirjaudu",
       "resetMissingToken": "Salasanan nollauslinkin tunnus puuttuu.",
       "resetTitle": "Valitse uusi salasana",
@@ -2127,7 +2126,18 @@
       "setupHint": "Avaa sähköpostin kutsulinkki, tai se on jo ladattu alle.",
       "setupSignedIn": "Kirjautunut sisään — siirrytään hallintaan…",
       "setupSetting": "Asetetaan salasanaa…",
-      "setupSubmit": "Aseta salasana"
+      "setupSubmit": "Aseta salasana",
+      "emailTaken": "Tällä sähköpostilla on jo tili. Kirjaudu sisään tai käytä Unohtuiko salasana -toimintoa.",
+      "usernameReserved": "Tämä tunnus on varattu. Valitse toinen.",
+      "handle": "Tunnus",
+      "handleHint": "Julkinen osoitteesi on {{handle}}.tahti.live. Käytä 2–32 pientä kirjainta, numeroa, - tai _.",
+      "handlePlaceholder": "tunnus",
+      "handleRequired": "Valitse tunnus: 2–32 pientä kirjainta, numeroa, - tai _.",
+      "createAccountNeeds": "Ennen kuin voit luoda tilin: {{reason}}",
+      "captchaRequired": "Tee ensin captcha-tarkistus.",
+      "emailNotVerified": "Sähköpostiosoitettasi ei ole vielä vahvistettu. Avaa linkki, jonka lähetimme osoitteeseen {{email}}, tai pyydä uusi.",
+      "registrationSuccessNoEmail": "Eikö viestiä ole tullut muutamassa minuutissa? Katso roskapostikansio tai lähetä linkki uudelleen.",
+      "close": "Sulje"
     },
     "settingsPlayback": {
       "tabOutput": "Ulostulo",
@@ -15692,6 +15702,13 @@
       "mosaic": "Mosaiikki",
       "edgeGlow": "Hehkuvat reunat",
       "liquid": "Neste"
+    },
+    "resendVerification": {
+      "resend": "Lähetä vahvistusviesti uudelleen",
+      "sending": "Lähetetään…",
+      "sendAgain": "Lähetä uudelleen",
+      "sent": "Jos osoite {{email}} odottaa vielä vahvistusta, uusi linkki on matkalla.",
+      "captchaRequired": "Tee ensin captcha-tarkistus."
     }
   },
   "studioEditor": {
