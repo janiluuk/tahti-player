@@ -15,6 +15,7 @@ export function testParty(
     endAt: '2026-11-06T20:06:00.000Z',
     serverNow: '2026-11-06T19:00:00.000Z',
     hostNote: 'Headphones on.',
+    chatSlowModeSec: 0,
     channel: { slug: 'night-drive', name: 'Night Drive', avatarUrl: null },
     host: { username: 'aino', displayName: 'Aino Virta', avatarUrl: null },
     release: {

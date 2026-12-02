@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { useTranslation } from '@tahti-player/i18n';
 
 import { ChannelChatPanel } from '../ChannelChatPanel';
@@ -9,9 +11,14 @@ import { Eyebrow } from '../tahti/Eyebrow';
 export function ListeningPartyChat({
   channelSlug,
   channelName,
+  slowModeSec = 0,
+  hostControls,
 }: {
   channelSlug: string;
   channelName: string;
+  /** The party's slow mode while it is live; 0 otherwise. */
+  slowModeSec?: number;
+  hostControls?: ReactNode;
 }) {
   const { t } = useTranslation('web');
   return (
@@ -20,7 +27,13 @@ export function ListeningPartyChat({
       className="flex flex-col gap-3"
     >
       <Eyebrow tone="green">Chat · {channelName}</Eyebrow>
-      <ChannelChatPanel key={channelSlug} slug={channelSlug} compact />
+      {hostControls}
+      <ChannelChatPanel
+        key={channelSlug}
+        slug={channelSlug}
+        compact
+        slowModeSec={slowModeSec}
+      />
     </section>
   );
 }

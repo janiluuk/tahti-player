@@ -10,6 +10,7 @@ import { ListeningPartyHero } from '../components/listening-party/ListeningParty
 import { ListeningPartyJoinButton } from '../components/listening-party/ListeningPartyJoinButton';
 import { ListeningPartyLinerNotes } from '../components/listening-party/ListeningPartyLinerNotes';
 import { ListeningPartyReminderButton } from '../components/listening-party/ListeningPartyReminderButton';
+import { ListeningPartySlowModeControl } from '../components/listening-party/ListeningPartySlowModeControl';
 import { ListeningPartyTracklist } from '../components/listening-party/ListeningPartyTracklist';
 import { PageEmpty, PageError, PageLoading } from '../components/PageStates';
 import { useListeningParty } from '../hooks/useListeningParty';
@@ -17,6 +18,7 @@ import { useListeningPartyPlayback } from '../hooks/useListeningPartyPlayback';
 import { useListeningPartyTimeline } from '../hooks/useListeningPartyTimeline';
 import { safeCreditName } from '../lib/displayName';
 import { partyPlayableId } from '../lib/listeningPartyPlayback';
+import { useAuthStore } from '../stores/authStore';
 import { usePlayerStore } from '../stores/playerStore';
 
 const SHELL_CLASSES = { root: 'px-0 pt-0 mx-auto w-full max-w-6xl' };
@@ -31,6 +33,8 @@ function ListeningPartyPage({
   const { t } = useTranslation('web');
   const clock = useListeningPartyTimeline(party, receivedAt);
   const [joined, setJoined] = useState(false);
+  const [slowModeSec, setSlowModeSec] = useState(party.chatSlowModeSec ?? 0);
+  const isHost = useAuthStore((s) => s.user?.username === party.host.username);
   useListeningPartyPlayback(party, clock, joined, () => setJoined(false));
   if (!clock) {
     return null;
@@ -85,6 +89,17 @@ function ListeningPartyPage({
               <ListeningPartyChat
                 channelSlug={party.channel.slug}
                 channelName={party.channel.name}
+                slowModeSec={clock.state === 'LIVE' ? slowModeSec : 0}
+                hostControls={
+                  isHost &&
+                  (clock.state === 'SCHEDULED' || clock.state === 'LIVE') ? (
+                    <ListeningPartySlowModeControl
+                      partyId={party.id}
+                      value={slowModeSec}
+                      onChange={setSlowModeSec}
+                    />
+                  ) : null
+                }
               />
             ) : null}
           </aside>

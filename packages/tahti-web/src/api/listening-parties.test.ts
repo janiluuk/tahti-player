@@ -8,6 +8,7 @@ import {
   fetchMyListeningParties,
   fetchPublicListeningParties,
   listeningPartyTrackStreamUrl,
+  setListeningPartyChatSlowMode,
   updateListeningParty,
 } from './listening-parties';
 import { MOCK_LISTENING_PARTY_IDS } from './listening-parties-mock';
@@ -243,6 +244,15 @@ describe('listening parties in the offline mock app', () => {
     ).resolves.toMatchObject({ ok: false, status: 409 });
     await expect(
       cancelListeningParty(MOCK_LISTENING_PARTY_IDS.ended),
+    ).resolves.toMatchObject({ ok: false, status: 409 });
+  });
+
+  it('sets chat slow mode on a live party, not on an ended one', async () => {
+    await expect(
+      setListeningPartyChatSlowMode(MOCK_LISTENING_PARTY_IDS.live, 30),
+    ).resolves.toMatchObject({ ok: true, data: { chatSlowModeSec: 30 } });
+    await expect(
+      setListeningPartyChatSlowMode(MOCK_LISTENING_PARTY_IDS.ended, 5),
     ).resolves.toMatchObject({ ok: false, status: 409 });
   });
 
