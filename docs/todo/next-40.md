@@ -12,9 +12,9 @@ Built from the open checkboxes of the parent todos on 2026-11-30, after 0.0.504.
 
 ## Events importer
 
-7. [ ] [Events importer: more sources](events-import-more-sources.md) — open, build.
-8. [ ] [Events importer: ranking and multi-night dedupe](events-import-ranking-dedupe.md) — open, build.
-9. [ ] [Events importer: alert on repeated failure](events-import-failure-alert.md) — open, build.
+7. [x] Events importer: more sources — done on tahti-org `feat/s30-events`.
+8. [x] Events importer: ranking and multi-night dedupe — done on tahti-org `feat/s30-events`.
+9. [x] Events importer: alert on repeated failure — done on tahti-org `feat/s30-events`.
 10. [ ] [Events importer: one production run](events-import-prod-run.md) — open, verify.
 11. [ ] [Imported events: decide the curated-listing label](events-import-curated-label.md) — open, decision.
 
