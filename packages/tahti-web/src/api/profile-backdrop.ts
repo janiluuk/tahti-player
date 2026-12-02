@@ -13,7 +13,7 @@ const message = (err: unknown, fallback: string) =>
 /** The wide banner behind the artist page header (`User.backdropUrl`). */
 export async function uploadProfileBackdrop(
   file: File,
-): Promise<Result<{ backdropUrl: string }>> {
+): Promise<Result<{ backdropUrl: string; backdropKey?: string }>> {
   const contentType = file.type || 'image/jpeg';
   if (!BACKDROP_TYPES.includes(contentType)) {
     return { ok: false, error: 'Use JPEG, PNG, or WebP' };
@@ -44,7 +44,10 @@ export async function uploadProfileBackdrop(
     if (!data.backdropUrl) {
       throw new Error(i18n.t('web:batch56.backdropNoUrl'));
     }
-    return { ok: true, data: { backdropUrl: data.backdropUrl } };
+    return {
+      ok: true,
+      data: { backdropUrl: data.backdropUrl, backdropKey: prep.uploadKey },
+    };
   } catch (err) {
     return {
       ok: false,

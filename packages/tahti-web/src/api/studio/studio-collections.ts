@@ -426,7 +426,10 @@ export async function patchStudioCollection(
 export async function uploadCollectionCover(
   slug: string,
   file: File,
-): Promise<{ ok: true; coverUrl: string } | { ok: false; error: string }> {
+): Promise<
+  | { ok: true; coverUrl: string; coverKey?: string }
+  | { ok: false; error: string }
+> {
   if (isForceMock()) {
     const url = URL.createObjectURL(file);
     return { ok: true, coverUrl: url };
@@ -457,7 +460,7 @@ export async function uploadCollectionCover(
         body: JSON.stringify({ uploadKey: prep.uploadKey }),
       },
     );
-    return { ok: true, coverUrl: done.url ?? '' };
+    return { ok: true, coverUrl: done.url ?? '', coverKey: prep.uploadKey };
   } catch (err) {
     return {
       ok: false,

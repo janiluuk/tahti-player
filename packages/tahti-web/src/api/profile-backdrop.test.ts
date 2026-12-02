@@ -31,7 +31,7 @@ describe('profile backdrop', () => {
     const file = new File(['x'], 'b.webp', { type: 'image/webp' });
     await expect(uploadProfileBackdrop(file)).resolves.toEqual({
       ok: true,
-      data: { backdropUrl: 'https://cdn/b.jpg' },
+      data: { backdropUrl: 'https://cdn/b.jpg', backdropKey: 'k' },
     });
     expect(fetchSpy.mock.calls[0]![0]).toBe(
       '/tahti-api/api/me/profile/backdrop/prepare',

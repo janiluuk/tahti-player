@@ -12,13 +12,27 @@ export type ImageOriginal = {
   crop: ImageCropRect;
 };
 
+const mockOriginals = new Map<string, ImageOriginal>();
+
+/** Mock mode only (Storybook): makes `imageUrl` report a kept original. */
+export function setMockImageOriginal(
+  imageUrl: string,
+  original: ImageOriginal | null,
+): void {
+  if (original) {
+    mockOriginals.set(imageUrl, original);
+  } else {
+    mockOriginals.delete(imageUrl);
+  }
+}
+
 /** The kept original behind one of your images, or null when none was kept
  * (uploaded before originals were kept, pasted URL, someone else's). */
 export async function fetchImageOriginal(
   imageUrl: string,
 ): Promise<ImageOriginal | null> {
   if (isForceMock()) {
-    return null;
+    return mockOriginals.get(imageUrl) ?? null;
   }
   try {
     const { data } = await requestJson<ImageOriginal>(

@@ -1,4 +1,4 @@
-import { CropIcon, UploadIcon } from 'lucide-react';
+import { UploadIcon } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 
@@ -12,16 +12,11 @@ import {
 } from '@tahti-player/ui';
 
 import { fetchArtworkPresets } from '../api/artwork-presets';
-import {
-  fetchImageOriginal,
-  linkImageOriginal,
-  saveImageOriginal,
-  type ImageOriginal,
-} from '../api/image-originals';
 import { fetchUserMedia, uploadUserMediaFile } from '../api/user-media';
-import { imageFileFromUrl, type ImageSlot } from '../lib/imageSlots';
+import type { ImageSlot } from '../lib/imageSlots';
 import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../lib/imageUploadContentType';
-import { useImageCrop } from './imageSlot/useImageCrop';
+import { RecropButton } from './imageSlot/RecropButton';
+import { useImageRecrop, type RecropFile } from './imageSlot/useImageRecrop';
 
 /** `key` is the stored file's bucket key. With it, the full picked image is
  * kept so the cover can be re-cropped later. */
@@ -74,8 +69,11 @@ export function CoverArtPickerDialog({
   const [gallery, setGallery] = useState<GalleryState>({ status: 'loading' });
   const [busy, setBusy] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const { cropImageArea, cropDialog } = useImageCrop();
-  const [original, setOriginal] = useState<ImageOriginal | null>(null);
+  const { original, loading, crop, recrop, cropDialog } = useImageRecrop({
+    imageUrl: value,
+    enabled: isOpen,
+    slot,
+  });
 
   useEffect(() => {
     if (!isOpen) {
@@ -93,22 +91,6 @@ export function CoverArtPickerDialog({
     };
   }, [isOpen]);
 
-  useEffect(() => {
-    setOriginal(null);
-    if (!isOpen || !value) {
-      return;
-    }
-    let cancelled = false;
-    void fetchImageOriginal(value).then((found) => {
-      if (!cancelled) {
-        setOriginal(found);
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [isOpen, value]);
-
   const choose = async (url: string) => {
     setBusy(true);
     try {
@@ -121,22 +103,18 @@ export function CoverArtPickerDialog({
     }
   };
 
-  const uploadCropped = async (
-    file: File,
-    keepOriginal: (key: string) => Promise<unknown>,
-  ) => {
+  const uploadCropped = async (cropped: RecropFile | null) => {
+    if (!cropped) {
+      return;
+    }
     setBusy(true);
     try {
-      const result = await upload(file);
+      const result = await upload(cropped.file);
       if (!result.ok) {
         toast.error(result.error);
         return;
       }
-      const { key } = result.data;
-      if (key) {
-        // Re-cropping is a convenience; the new cover is saved either way.
-        await keepOriginal(key).catch(() => undefined);
-      }
+      await cropped.keep(result.data.key);
       if ((await onSelect(result.data.url, 'upload')) !== false) {
         toast.success(t('toasts.imageUpdated', { label }));
         onClose();
@@ -152,40 +130,9 @@ export function CoverArtPickerDialog({
 
   const handleFiles = async (files: File[]) => {
     const picked = files[0];
-    if (!picked) {
-      return;
+    if (picked) {
+      await uploadCropped(await crop(picked));
     }
-    const cropped = await cropImageArea(picked, slot);
-    if (!cropped) {
-      return;
-    }
-    const { crop } = cropped;
-    await uploadCropped(cropped.file, (key) =>
-      crop ? saveImageOriginal(key, picked, crop) : Promise.resolve(),
-    );
-  };
-
-  const recrop = async () => {
-    if (!original) {
-      return;
-    }
-    setBusy(true);
-    const file = await imageFileFromUrl(original.originalUrl);
-    setBusy(false);
-    if (!file) {
-      toast.error(t('coverArt.recropFailed'));
-      return;
-    }
-    const cropped = await cropImageArea(file, slot, original.crop);
-    if (!cropped) {
-      return;
-    }
-    const { crop } = cropped;
-    await uploadCropped(cropped.file, (key) =>
-      crop
-        ? linkImageOriginal(key, original.originalKey, crop)
-        : Promise.resolve(),
-    );
   };
 
   return (
@@ -206,15 +153,11 @@ export function CoverArtPickerDialog({
             {busy ? t('coverArt.saving') : t('coverArt.uploadImage')}
           </Button>
           {original ? (
-            <Button
-              variant="secondary"
-              disabled={busy}
-              onClick={() => void recrop()}
+            <RecropButton
+              disabled={busy || loading}
+              onClick={() => void recrop().then(uploadCropped)}
               data-testid="cover-art-recrop"
-            >
-              <CropIcon size={16} aria-hidden />
-              {t('coverArt.recrop')}
-            </Button>
+            />
           ) : null}
         </div>
         <HiddenFileInput

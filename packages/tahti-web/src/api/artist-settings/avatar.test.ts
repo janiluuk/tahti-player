@@ -49,6 +49,7 @@ describe('uploadProfileAvatar', () => {
       ok: true,
       avatarUrl: 'https://cdn/a.gif',
       avatarPosterUrl: 'https://cdn/a.png',
+      avatarKey: 'avatars/sel/avatar-1',
     });
 
     const calls = fetchSpy.mock.calls;
@@ -82,6 +83,7 @@ describe('uploadProfileAvatar', () => {
       ok: true,
       avatarUrl: 'https://cdn/a.jpg',
       avatarPosterUrl: null,
+      avatarKey: 'avatars/sel/avatar-1',
     });
     expect(firstFramePng).not.toHaveBeenCalled();
     expect(fetchSpy).toHaveBeenCalledTimes(3);

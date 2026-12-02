@@ -30,7 +30,10 @@ describe('profile logo', () => {
 
     await expect(uploadProfileLogo(file)).resolves.toEqual({
       ok: true,
-      data: { logoUrl: 'https://cdn/logo-1.png' },
+      data: {
+        logoUrl: 'https://cdn/logo-1.png',
+        logoKey: 'avatars/demo/logo-1.png',
+      },
     });
     expect(String(spy.mock.calls[0]?.[0])).toBe(
       '/tahti-api/api/me/profile/logo/prepare',

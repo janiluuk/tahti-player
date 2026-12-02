@@ -32,6 +32,8 @@ export type DiscoverCollection = {
   name: string;
   description: string | null;
   coverUrl: string | null;
+  /** Presigned 640 px copy of `coverUrl` for grids and rows. */
+  coverThumbUrl?: string | null;
   itemCount: number;
   ownerUsername: string;
   ownerDisplayName: string;

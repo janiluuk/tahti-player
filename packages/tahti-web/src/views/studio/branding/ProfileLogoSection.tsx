@@ -15,7 +15,11 @@ import {
   uploadProfileLogo,
 } from '../../../api/profile-logo';
 import type { LogoPlacement } from '../../../api/studio-extras/profile';
-import { useImageCrop } from '../../../components/imageSlot/useImageCrop';
+import { RecropButton } from '../../../components/imageSlot/RecropButton';
+import {
+  useImageRecrop,
+  type RecropFile,
+} from '../../../components/imageSlot/useImageRecrop';
 import { StudioPanel } from '../../../components/StudioPanel';
 
 function placements(t: TFunction<'web'>) {
@@ -40,19 +44,21 @@ export function ProfileLogoSection({
 }) {
   const { t } = useTranslation('web');
   const [busy, setBusy] = useState(false);
-  const { cropImage, cropDialog } = useImageCrop();
+  const { original, loading, crop, recrop, cropDialog } = useImageRecrop({
+    imageUrl: logoUrl,
+    enabled: true,
+    slot: 'logo',
+  });
 
-  const upload = async (files: readonly File[]) => {
-    const picked = files[0];
-    if (!picked) {
-      return;
-    }
-    const file = await cropImage(picked, 'logo');
-    if (!file) {
+  const uploadCropped = async (cropped: RecropFile | null) => {
+    if (!cropped) {
       return;
     }
     setBusy(true);
-    const result = await uploadProfileLogo(file);
+    const result = await uploadProfileLogo(cropped.file);
+    if (result.ok) {
+      await cropped.keep(result.data.logoKey);
+    }
     setBusy(false);
     if (!result.ok) {
       toast.error(result.error);
@@ -63,6 +69,13 @@ export function ProfileLogoSection({
       logoPlacement: logoPlacement ?? 'AVATAR',
     });
     toast.success(i18n.t('web:toasts.logoSaved'));
+  };
+
+  const upload = async (files: readonly File[]) => {
+    const picked = files[0];
+    if (picked) {
+      await uploadCropped(await crop(picked));
+    }
   };
 
   const place = async (next: LogoPlacement) => {
@@ -107,15 +120,23 @@ export function ProfileLogoSection({
               onChange={(next) => void place(next)}
               className="w-fit"
             />
-            <Button
-              variant="secondary"
-              size="sm"
-              className="self-start"
-              disabled={busy}
-              onClick={() => void remove()}
-            >
-              {t('profileLogoSection.removeLogo')}
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              {original ? (
+                <RecropButton
+                  size="sm"
+                  disabled={busy || loading}
+                  onClick={() => void recrop().then(uploadCropped)}
+                />
+              ) : null}
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled={busy}
+                onClick={() => void remove()}
+              >
+                {t('profileLogoSection.removeLogo')}
+              </Button>
+            </div>
           </div>
         ) : null}
         <FilePicker

@@ -44,7 +44,11 @@ import {
   EntitySocialHeader,
   type EntitySocialStat,
 } from '../../../components/EntitySocialHeader';
-import { useImageCrop } from '../../../components/imageSlot/useImageCrop';
+import { RecropButton } from '../../../components/imageSlot/RecropButton';
+import {
+  useImageRecrop,
+  type RecropFile,
+} from '../../../components/imageSlot/useImageRecrop';
 import {
   PageEmpty,
   PageError,
@@ -79,7 +83,11 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
     useState<CollectionTrackSortMode>('MANUAL');
   const [coverUrl, setCoverUrl] = useState<string | null>(null);
   const [uploadOpen, setUploadOpen] = useState(false);
-  const { cropImage, cropDialog } = useImageCrop();
+  const coverCrop = useImageRecrop({
+    imageUrl: coverUrl,
+    enabled: uploadOpen,
+    slot: 'cover',
+  });
   const [uploadingImage, setUploadingImage] = useState(false);
   const [saving, setSaving] = useState(false);
   const [pendingCoverDelete, setPendingCoverDelete] = useState(false);
@@ -233,17 +241,15 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
     }
   };
 
-  const uploadCover = async (files: readonly File[]) => {
-    const picked = files[0];
-    if (!picked) {
-      return;
-    }
-    const file = await cropImage(picked, 'cover');
-    if (!file) {
+  const uploadCover = async (cropped: RecropFile | null) => {
+    if (!cropped) {
       return;
     }
     setUploadingImage(true);
-    const result = await uploadCollectionCover(slug, file);
+    const result = await uploadCollectionCover(slug, cropped.file);
+    if (result.ok) {
+      await cropped.keep(result.coverKey);
+    }
     setUploadingImage(false);
     if (!result.ok) {
       toast.error(result.error);
@@ -255,6 +261,13 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
     );
     setUploadOpen(false);
     toast.success(t('toasts.coverUploaded'));
+  };
+
+  const pickCover = async (files: readonly File[]) => {
+    const picked = files[0];
+    if (picked) {
+      await uploadCover(await coverCrop.crop(picked));
+    }
   };
 
   const removeCover = async () => {
@@ -672,10 +685,17 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
                 }}
                 accept="image/jpeg,image/png,image/webp,image/gif"
                 disabled={uploadingImage}
-                onFiles={(files) => void uploadCover(files)}
+                onFiles={(files) => void pickCover(files)}
               />
+              {coverCrop.original ? (
+                <RecropButton
+                  className="mt-3"
+                  disabled={uploadingImage || coverCrop.loading}
+                  onClick={() => void coverCrop.recrop().then(uploadCover)}
+                />
+              ) : null}
             </div>
-            {cropDialog}
+            {coverCrop.cropDialog}
             <Dialog.Actions>
               <Dialog.Close>{t('actions.cancel')}</Dialog.Close>
             </Dialog.Actions>

@@ -100,7 +100,10 @@ const MEMBER_PICTURE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 export async function uploadChannelMemberPicture(
   id: string,
   file: File,
-): Promise<{ ok: true; data: { url: string } } | { ok: false; error: string }> {
+): Promise<
+  | { ok: true; data: { url: string; key?: string } }
+  | { ok: false; error: string }
+> {
   const contentType = file.type || 'image/jpeg';
   if (!MEMBER_PICTURE_TYPES.includes(contentType)) {
     return { ok: false, error: 'Use JPEG, PNG, or WebP' };
@@ -134,7 +137,7 @@ export async function uploadChannelMemberPicture(
       method: 'POST',
       body: JSON.stringify({ uploadKey: prep.uploadKey }),
     });
-    return { ok: true, data: { url: data.url } };
+    return { ok: true, data: { url: data.url, key: prep.uploadKey } };
   } catch (err) {
     return {
       ok: false,

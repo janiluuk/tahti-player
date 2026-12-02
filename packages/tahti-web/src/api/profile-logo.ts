@@ -26,7 +26,7 @@ const patchProfile = (body: Record<string, unknown>) =>
 /** Transparent logo drawn over the avatar and/or cover (`User.logoUrl`). */
 export async function uploadProfileLogo(
   file: File,
-): Promise<Result<{ logoUrl: string }>> {
+): Promise<Result<{ logoUrl: string; logoKey?: string }>> {
   const contentType = file.type;
   if (!LOGO_TYPES.includes(contentType)) {
     return {
@@ -60,7 +60,10 @@ export async function uploadProfileLogo(
     if (!data.logoUrl) {
       throw new Error(i18n.t('web:batch56.logoNoUrl'));
     }
-    return { ok: true, data: { logoUrl: data.logoUrl } };
+    return {
+      ok: true,
+      data: { logoUrl: data.logoUrl, logoKey: prep.uploadKey },
+    };
   } catch (err) {
     return {
       ok: false,
