@@ -276,20 +276,15 @@ jobs:
         if: steps.test.outcome == 'failure' && steps.playwright-cache.outputs.cache-hit == 'true'
         run: pnpm --filter @tahti-player/tahti-web exec playwright install-deps chromium
 
-      # The digest should list only what this PR changed: take the latest
-      # finished master run's digest as the baseline (see the script header).
-      - name: Fetch master snapshot baseline
-        if: steps.test.outcome == 'failure' && github.event_name == 'pull_request'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: scripts/ci/fetch-snapshot-baseline.sh ci.yml snapshot-digest
-
+      # On a pull request the digest lists only what the PR changed: it first
+      # fetches the latest finished master run's digest as the baseline
+      # (`--baseline`, see scripts/ci/fetch-snapshot-baseline.sh).
       - name: Build snapshot digest
         if: steps.test.outcome == 'failure'
         continue-on-error: true
-        run: node scripts/ci/build-snapshot-digest.mjs
+        run: pnpm tahti-ops ci digest ${{ github.event_name == 'pull_request' && '--baseline' || '' }}
         env:
+          GH_TOKEN: ${{ github.token }}
           SNAPSHOT_DIFF_PUBLIC_BASE_URL: >-
             ${{ github.event_name == 'pull_request' &&
             format('https://raw.githubusercontent.com/{0}/visual-snapshot-diffs/pr-{1}', github.repository, github.event.pull_request.number) || '' }}
@@ -351,7 +346,7 @@ jobs:
       - name: Fail job if tests failed
         if: steps.test.outcome == 'failure'
         run: |
-          if node scripts/ci/should-fail-core-tests.mjs; then
+          if pnpm --silent tahti-ops ci digest --gate-only; then
             echo "::warning::Core tests soft-passed: only standing snapshot mismatches (already on master)."
             exit 0
           fi
