@@ -1,4 +1,5 @@
 import { useTranslation } from '@tahti-player/i18n';
+import { BackdropImage } from '@tahti-player/ui';
 
 import {
   isHeaderImageUrl,
@@ -96,12 +97,11 @@ export function ChannelPageBackdrop({
                 aria-hidden="true"
               />
             ) : headerBackdropIsImage ? (
-              <img
+              <BackdropImage
                 className={`pointer-events-none absolute inset-0 z-0 h-full w-full object-cover ${
                   live ? 'opacity-[0.32]' : 'opacity-[0.55]'
                 }`}
-                src={channel.videoBackgroundUrl ?? undefined}
-                alt=""
+                src={channel.videoBackgroundUrl ?? ''}
               />
             ) : (
               <BackdropVideo

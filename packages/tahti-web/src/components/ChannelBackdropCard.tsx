@@ -2,10 +2,10 @@ import type { ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
+  BackdropImage,
   Button,
   ButtonLink,
   ClampedText,
-  ImageReveal,
   MediaArtwork,
 } from '@tahti-player/ui';
 
@@ -234,11 +234,11 @@ export function ChannelBackdropCard({
     >
       {showVideo ? (
         backdropIsImage ? (
-          <ImageReveal
+          <BackdropImage
+            reveal
             className="absolute inset-0 h-full w-full"
             imgClassName="object-cover"
-            src={videoBackgroundUrl ?? undefined}
-            alt=""
+            src={videoBackgroundUrl ?? ''}
           />
         ) : (
           <BackdropVideo
@@ -277,10 +277,9 @@ export function ChannelBackdropCard({
       ) : (
         <>
           {artworkUrl ? (
-            <div
-              className="absolute inset-0 bg-cover bg-center opacity-60"
-              style={{ backgroundImage: `url(${artworkUrl})` }}
-              aria-hidden
+            <BackdropImage
+              className="absolute inset-0 size-full object-cover opacity-60"
+              src={artworkUrl}
             />
           ) : null}
           {mountVisualizer && (

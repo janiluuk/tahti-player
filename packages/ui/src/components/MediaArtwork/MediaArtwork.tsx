@@ -53,6 +53,29 @@ const MediaArtworkRenditionContext =
 export const MediaArtworkRenditionProvider =
   MediaArtworkRenditionContext.Provider;
 
+/** Treated as the original's width in a `srcSet`: wider than every copy, so
+ * a viewport that needs more than 1280 px gets the original. */
+const ORIGINAL_SRCSET_WIDTH = 4096;
+
+/** `srcSet` offering the 640 and 1280 px copies and the original, or null
+ * when `renditionFor` has no copies for `src`. */
+export function renditionSrcSet(
+  src: string,
+  renditionFor: MediaArtworkRenditionSrc,
+): string | null {
+  const w640 = renditionFor(src, 640);
+  const w1280 = renditionFor(src, 1280);
+  if (!w640 || !w1280) {
+    return null;
+  }
+  return `${w640} 640w, ${w1280} 1280w, ${src} ${ORIGINAL_SRCSET_WIDTH}w`;
+}
+
+/** The rendition mapper from the nearest `MediaArtworkRenditionProvider`. */
+export function useMediaArtworkRendition(): MediaArtworkRenditionSrc | null {
+  return useContext(MediaArtworkRenditionContext);
+}
+
 /** The default artwork URL `MediaArtwork` would show for `seed`, or null
  * without a provider. For effects built from the artwork, e.g. a glow. */
 export function useMediaArtworkDefaultSrc(seed: string): string | null {

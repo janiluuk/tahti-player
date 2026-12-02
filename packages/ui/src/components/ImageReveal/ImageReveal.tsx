@@ -6,6 +6,8 @@ import { cn } from '../../utils';
 
 type ImageRevealProps = {
   src?: string;
+  srcSet?: string;
+  sizes?: string;
   alt?: string;
   enabled?: boolean;
   className?: string;
@@ -28,6 +30,8 @@ export const ImageReveal: FC<ImageRevealProps> = (props) => (
 
 const ImageRevealContent: FC<ImageRevealProps> = ({
   src,
+  srcSet,
+  sizes,
   alt,
   enabled = true,
   className,
@@ -81,6 +85,8 @@ const ImageRevealContent: FC<ImageRevealProps> = ({
         (animationsDisabled ? (
           <img
             src={src}
+            srcSet={srcSet}
+            sizes={srcSet ? sizes : undefined}
             alt={alt ?? ''}
             className={cn('h-full w-full object-cover', imgClassName)}
             onLoad={handleLoad}
@@ -92,6 +98,8 @@ const ImageRevealContent: FC<ImageRevealProps> = ({
           <motion.img
             key={src}
             src={src}
+            srcSet={srcSet}
+            sizes={srcSet ? sizes : undefined}
             alt={alt ?? ''}
             className={cn('h-full w-full object-cover', imgClassName)}
             initial={{ opacity: 0 }}
