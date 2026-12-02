@@ -86,9 +86,22 @@ describe('EventGalleryField', () => {
   });
 
   it('uploads every picked file and adds each with an empty caption', async () => {
+    // Uploads wait for the test: with instantly resolving mocks the pending
+    // and finished states can land in one render, so `true` was never seen.
+    let release = () => {};
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const finish = upload.getMockImplementation()!;
+    upload.mockImplementation(async (file: File) => {
+      await gate;
+      return finish(file);
+    });
     const uploading = vi.fn();
     render(<Harness onUploadingChange={uploading} />);
     pick('a.jpg', 'b.jpg');
+    await waitFor(() => expect(uploading).toHaveBeenCalledWith(true));
+    release();
     await waitFor(() => expect(latest).toHaveLength(2));
     expect(latest).toEqual([
       { url: 'https://cdn.example/a.jpg', caption: '' },
@@ -96,7 +109,6 @@ describe('EventGalleryField', () => {
     ]);
     expect(captionInputs().map((input) => input.value)).toEqual(['', '']);
     expect(captionInputs()[0]!.maxLength).toBe(300);
-    expect(uploading).toHaveBeenCalledWith(true);
     expect(uploading).toHaveBeenLastCalledWith(false);
   });
 

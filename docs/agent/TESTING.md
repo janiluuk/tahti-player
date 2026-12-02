@@ -150,9 +150,14 @@ module registry: globals and prototypes patched by hand (use
 `node_modules` packages, which `vi.resetModules()` does not reload (motion
 keeps the `requestAnimationFrame` it saw first, so `src/test/animationFrames.ts`
 installs a real-timer one before motion loads). To hunt a
-leak, shuffle the file order:
-`pnpm exec vitest run --exclude 'e2e/**' --sequence.shuffle.files --sequence.seed=<n>`,
-then rerun the failing file with candidates and `--maxWorkers=1`.
+leak, shuffle the file order: `pnpm test:shuffle` (in `packages/tahti-web`)
+runs the suite with `--sequence.shuffle.files` for three random seeds (or the
+seeds you pass, e.g. `pnpm test:shuffle 101 303`) and reruns each failing file
+alone, so a file that fails shuffled but passes alone stands out. Then rerun
+that seed and bisect with candidates and `--maxWorkers=1`. A `findBy*` that
+waits on a `lazy()` chunk needs a longer `timeout` than the default second:
+after the per-file `vi.resetModules()` the chunk is evaluated again, which can
+take longer on a loaded machine.
 
 ### Storybook play tests (headless Chromium)
 

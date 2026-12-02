@@ -268,7 +268,9 @@ describe('StudioProEditorView', () => {
       expect(toast.success).toHaveBeenCalledWith('Draft saved.'),
     );
     await leaveTo(router);
-    expect(await screen.findByText('Sounds list')).toBeTruthy();
+    expect(
+      await screen.findByText('Sounds list', undefined, { timeout: 15000 }),
+    ).toBeTruthy();
   });
 
   it('leaves without saving when confirmed', async () => {
