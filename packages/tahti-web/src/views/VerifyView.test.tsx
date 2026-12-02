@@ -98,7 +98,9 @@ describe('VerifyView', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Send a new link' }));
 
     await waitFor(() =>
-      expect(resendVerificationEmail).toHaveBeenCalledWith('new@example.com'),
+      expect(vi.mocked(resendVerificationEmail).mock.calls[0]?.[0]).toBe(
+        'new@example.com',
+      ),
     );
     expect(await screen.findByText(/a new link is on its way/)).toBeVisible();
   });

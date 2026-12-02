@@ -3,13 +3,15 @@ import { useState } from 'react';
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, InlineError, Input } from '@tahti-player/ui';
 
-import { resendVerificationEmail } from '../api/membership';
+import { useHcaptcha } from '../lib/useHcaptcha';
+import { useResendVerification } from '../lib/useResendVerification';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Signed-out "send me a new verification link" form. The API answers the
- * same for every address, so the confirmation never says whether the
- * address has an account. */
+/** Signed-out "send me a new verification link" form for when the address
+ * is not known yet (the /verify page). The API answers the same for every
+ * address, so the confirmation never says whether the address has an
+ * account. */
 export function ResendVerificationForm({
   initialEmail = '',
 }: {
@@ -17,12 +19,13 @@ export function ResendVerificationForm({
 }) {
   const { t } = useTranslation('web');
   const [email, setEmail] = useState(initialEmail);
-  const [busy, setBusy] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { status, message, resend } = useResendVerification();
+  const { captchaRef, configured, getToken, reset } = useHcaptcha(true);
+  const [captchaMissing, setCaptchaMissing] = useState(false);
   const valid = EMAIL_PATTERN.test(email.trim());
+  const busy = status === 'sending';
 
-  if (sent) {
+  if (status === 'sent') {
     return (
       <p role="status" className="text-sm">
         {t('verifyFlow.resendSent')}
@@ -38,14 +41,15 @@ export function ResendVerificationForm({
         if (!valid || busy) {
           return;
         }
-        setBusy(true);
-        setError(null);
-        void resendVerificationEmail(email.trim()).then((res) => {
-          setBusy(false);
-          if (res.ok) {
-            setSent(true);
-          } else {
-            setError(res.error);
+        const token = getToken();
+        if (configured && !token) {
+          setCaptchaMissing(true);
+          return;
+        }
+        setCaptchaMissing(false);
+        void resend(email, token).finally(() => {
+          if (configured) {
+            reset();
           }
         });
       }}
@@ -59,7 +63,12 @@ export function ResendVerificationForm({
         value={email}
         onChange={(e) => setEmail(e.target.value)}
       />
-      {error ? <InlineError>{error}</InlineError> : null}
+      {configured ? <div ref={captchaRef} /> : null}
+      {captchaMissing ? (
+        <InlineError>{t('resendVerification.captchaRequired')}</InlineError>
+      ) : status === 'error' && message ? (
+        <InlineError>{message}</InlineError>
+      ) : null}
       <Button type="submit" disabled={busy || !valid}>
         {busy ? t('verifyFlow.resendSending') : t('verifyFlow.resend')}
       </Button>
