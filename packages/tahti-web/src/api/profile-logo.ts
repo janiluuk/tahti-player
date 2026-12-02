@@ -2,6 +2,7 @@ import { i18n } from '@tahti-player/i18n';
 
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
+import { putToStorage } from './storage-upload';
 import type { LogoPlacement } from './studio-extras/profile';
 
 const LOGO_TYPES = ['image/png', 'image/webp'];
@@ -45,14 +46,7 @@ export async function uploadProfileLogo(
       method: 'POST',
       body: JSON.stringify({ filename: file.name, contentType }),
     });
-    const put = await fetch(prep.uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': contentType },
-    });
-    if (!put.ok) {
-      throw new Error(`Upload failed (${put.status})`);
-    }
+    await putToStorage(prep.uploadUrl, file, contentType);
     const { data } = await requestJson<{ logoUrl: string | null }>(
       '/api/me/profile/logo/complete',
       { method: 'POST', body: JSON.stringify({ uploadKey: prep.uploadKey }) },

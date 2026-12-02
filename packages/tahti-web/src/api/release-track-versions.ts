@@ -4,6 +4,7 @@ import type { FetchMeta } from './client';
 import { getJson } from './http';
 import { failMeta, isForceMock } from './mode';
 import { requestJson } from './request-json';
+import { putToStorage } from './storage-upload';
 
 export type ReleaseTrackVersion = {
   id: string;
@@ -138,14 +139,7 @@ export async function uploadReleaseTrackVersion(
       method: 'POST',
       body: JSON.stringify({ filename: file.name, contentType }),
     });
-    const put = await fetch(prep.uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': contentType },
-    });
-    if (!put.ok) {
-      throw new Error(`Upload failed (${put.status})`);
-    }
+    await putToStorage(prep.uploadUrl, file, contentType);
     const { data: done } = await requestJson<{
       versionId: string;
       versionNumber: number;

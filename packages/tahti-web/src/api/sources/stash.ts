@@ -2,6 +2,7 @@ import type { FetchMeta } from '.././client';
 import { DEMO_MP3 } from '.././mock';
 import { isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
+import { putToStorage } from '../storage-upload';
 import { failMeta } from './shared';
 
 export type StashShare = {
@@ -94,14 +95,11 @@ export async function uploadStashFile(
         sizeBytes: file.size,
       }),
     });
-    const put = await fetch(prep.uploadUrl, {
-      method: 'PUT',
-      headers: { 'Content-Type': file.type || 'application/octet-stream' },
-      body: file,
-    });
-    if (!put.ok) {
-      return { ok: false, error: `Upload PUT failed (${put.status})` };
-    }
+    await putToStorage(
+      prep.uploadUrl,
+      file,
+      file.type || 'application/octet-stream',
+    );
     const { data } = await requestJson<{ id: string }>('/api/me/stash', {
       method: 'POST',
       body: JSON.stringify({

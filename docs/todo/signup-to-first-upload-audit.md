@@ -142,8 +142,9 @@ artist gets stuck or misled), **P2** polish / inconsistency.
 - [ ] **Onboarding is five tabs behind one Finish button.** Profile /
   Location & domain / Genres / Appearance / Defaults. Nothing signals that the
   other tabs have content or that Finish saves all of them; Skip returns to
-  `/` while Finish goes to `/studio`. A failed domain rename shows an error
-  toast and the flow then still reports "Profile set up". The page promises
+  `/` while Finish goes to `/studio`. (Fixed 2026-12-02: a failed domain
+  rename or profile save now keeps the page open with the error instead of
+  reporting "Profile set up".) The page promises
   "Your email will be: slug@tahti.live" — verify that mailbox exists, otherwise
   remove the claim. Most field labels and hints are hard-coded English
   (`Bio`, `Show followers`, `Checking…`, `Available`, `Already taken`,
@@ -168,8 +169,10 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   on leave while uploading. Done 2026-12-02 (`useSoundUpload`, XHR PUT): page
   and dialog show percent + Cancel, storage/API failures read as sentences,
   leaving while the file is sent asks first, and the "you can leave" line
-  shows only after the file is stored. Other PUT uploads (stash, versions,
-  avatar, press kit) still say `Upload PUT failed (…)`.
+  shows only after the file is stored. Done 2026-12-02: every other
+  presigned PUT (stash, versions, stems, artwork, cover, avatar, press kit,
+  logo, backdrop, posts, admin) goes through `putToStorage`
+  (`api/storage-upload.ts`) and reads as the same sentences.
 - [x] **Landing after upload does not say what happened.** The user arrives on
   `/studio/sounds/$id?edit=true` with "Still processing — this can take a
   minute…" and an editable Details tab. There is no statement of visibility

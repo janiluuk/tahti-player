@@ -6,6 +6,7 @@ import { mockFixture } from '../mock-overrides';
 import { getMockSessionUser } from '../mock-session';
 import { apiErrorMeta, isForceMock } from '../mode';
 import { mockReleaseTrackStems } from '../release-track-stems';
+import { putToStorage } from '../storage-upload';
 import type {
   FingerprintMatch,
   StudioRelease,
@@ -462,14 +463,7 @@ export async function uploadReleaseArtwork(
         contentType: file.type || 'image/jpeg',
       }),
     });
-    const put = await fetch(prep.uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': file.type || 'image/jpeg' },
-    });
-    if (!put.ok) {
-      throw new Error(`Artwork PUT failed (${put.status})`);
-    }
+    await putToStorage(prep.uploadUrl, file, file.type || 'image/jpeg');
     const { data: done } = await requestJson<{
       artworkUrl: string;
       artworkKey?: string | null;

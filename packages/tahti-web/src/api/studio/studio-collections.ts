@@ -3,6 +3,7 @@ import { i18n } from '@tahti-player/i18n';
 import type { FetchMeta } from '../client';
 import { mockFixture, onMockOverridesReset } from '../mock-overrides';
 import { apiErrorMeta, isForceMock } from '../mode';
+import { putToStorage } from '../storage-upload';
 import type {
   CollectionTrackSortMode,
   StudioCollection,
@@ -442,14 +443,7 @@ export async function uploadCollectionCover(
         contentType: file.type || 'image/jpeg',
       }),
     });
-    const put = await fetch(prep.uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': file.type || 'image/jpeg' },
-    });
-    if (!put.ok) {
-      throw new Error(`Cover PUT failed (${put.status})`);
-    }
+    await putToStorage(prep.uploadUrl, file, file.type || 'image/jpeg');
     const { data: done } = await requestJson<{ url?: string | null }>(
       `/api/me/collections/${encodeURIComponent(slug)}/cover/complete`,
       {

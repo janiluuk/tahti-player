@@ -4,6 +4,7 @@ import { mockMembers } from './artist-settings/mock';
 import type { ChannelMember } from './artist-settings/moderation';
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
+import { putToStorage } from './storage-upload';
 
 type MemberResult =
   { ok: true; data: ChannelMember } | { ok: false; error: string };
@@ -122,14 +123,7 @@ export async function uploadChannelMemberPicture(
       method: 'POST',
       body: JSON.stringify({ filename: file.name, contentType }),
     });
-    const put = await fetch(prep.uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': contentType },
-    });
-    if (!put.ok) {
-      throw new Error(`Upload failed (${put.status})`);
-    }
+    await putToStorage(prep.uploadUrl, file, contentType);
     const { data } = await requestJson<{ url: string }>(`${base}/complete`, {
       method: 'POST',
       body: JSON.stringify({ uploadKey: prep.uploadKey }),

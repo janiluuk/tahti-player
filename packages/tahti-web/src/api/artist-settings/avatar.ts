@@ -3,6 +3,7 @@ import { i18n } from '@tahti-player/i18n';
 import { firstFramePng } from '../../lib/gifPoster';
 import { isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
+import { putToStorage } from '../storage-upload';
 import { ACCEPTED_PRESS_KIT_TYPES } from './press-kit-images';
 
 /** Image types `/api/me/profile/avatar/prepare` accepts. */
@@ -31,14 +32,7 @@ async function putAvatarObject(
     method: 'POST',
     body: JSON.stringify({ filename, contentType }),
   });
-  const upload = await fetch(prepare.uploadUrl, {
-    method: 'PUT',
-    body,
-    headers: { 'Content-Type': contentType },
-  });
-  if (!upload.ok) {
-    throw new Error(`Upload PUT failed (${upload.status})`);
-  }
+  await putToStorage(prepare.uploadUrl, body, contentType);
   return prepare.uploadKey;
 }
 

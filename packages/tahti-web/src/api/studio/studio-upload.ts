@@ -7,6 +7,7 @@ import { getMockSessionUser } from '../mock-session';
 import { registerMockUploadedSound } from '../mock-uploads';
 import { isForceMock } from '../mode';
 import { RequestJsonError } from '../request-json';
+import { storageErrorMessage } from '../storage-upload';
 import { mockSoundStore } from './studio-mock';
 import { requestJson } from './studio-request';
 
@@ -178,19 +179,6 @@ function putFile(
     options.signal?.addEventListener('abort', onAbort);
     xhr.send(file);
   });
-}
-
-function storageErrorMessage(status: number): string {
-  if (status === 0) {
-    return i18n.t('web:uploadErrors.network');
-  }
-  if (status === 403) {
-    return i18n.t('web:uploadErrors.linkExpired');
-  }
-  if (status === 413) {
-    return i18n.t('web:uploadErrors.tooLarge');
-  }
-  return i18n.t('web:uploadErrors.storage');
 }
 
 /** The API answers 415 `not_audio` when the uploaded bytes are not audio;

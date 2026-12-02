@@ -5,6 +5,7 @@ import { apiBase } from './http';
 import { DEMO_MP3 } from './mock';
 import { getMockUploadedSound } from './mock-uploads';
 import { failMeta, isForceMock } from './mode';
+import { putToStorage } from './storage-upload';
 
 async function requestJson<T>(
   path: string,
@@ -260,14 +261,7 @@ export async function uploadSoundVersion(
         contentType: file.type || 'audio/mpeg',
       }),
     });
-    const put = await fetch(prep.uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': file.type || 'audio/mpeg' },
-    });
-    if (!put.ok) {
-      throw new Error(`Upload PUT failed (${put.status})`);
-    }
+    await putToStorage(prep.uploadUrl, file, file.type || 'audio/mpeg');
     const { data: done } = await requestJson<{
       versionId: string;
       versionNumber: number;

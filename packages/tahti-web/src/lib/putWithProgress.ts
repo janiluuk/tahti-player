@@ -1,5 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { StorageUploadError } from '../api/storage-upload';
+
 export class UploadAbortedError extends Error {
   constructor() {
     super('Upload cancelled');
@@ -41,7 +43,7 @@ export function putWithProgress(
         onProgress?.(1);
         resolve();
       } else {
-        reject(new Error(`Upload failed (${xhr.status})`));
+        reject(new StorageUploadError(xhr.status));
       }
     };
     xhr.onerror = () => {

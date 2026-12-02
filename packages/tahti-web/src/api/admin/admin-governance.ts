@@ -9,6 +9,7 @@ import {
   isForceMock,
   mockFallbackMeta,
 } from '../mode';
+import { putToStorage } from '../storage-upload';
 import type {
   BoardResolution,
   GovernanceAttendanceItem,
@@ -241,14 +242,7 @@ export async function uploadAdminGovernanceMinutes(
         fileSizeBytes: file.size,
       },
     );
-    const put = await fetch(prep.uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': file.type || 'application/pdf' },
-    });
-    if (!put.ok) {
-      return { ok: false, error: `Upload failed (${put.status})` };
-    }
+    await putToStorage(prep.uploadUrl, file, file.type || 'application/pdf');
     const patched = await patchAdminGovernanceMeeting(meetingId, {
       minutesKey: prep.minutesKey,
     });

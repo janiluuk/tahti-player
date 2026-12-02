@@ -11,6 +11,7 @@ import {
   withMockFallback,
   type FetchMeta,
 } from './mode';
+import { putToStorage } from './storage-upload';
 
 async function readErrorMessage(
   response: Response,
@@ -111,16 +112,7 @@ export async function uploadUserMediaFile(
       method: 'POST',
       body: JSON.stringify({ filename: file.name, contentType }),
     });
-    const upload = await fetch(prepared.uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': contentType },
-    });
-    if (!upload.ok) {
-      throw new Error(
-        await readErrorMessage(upload, `Upload failed (${upload.status})`),
-      );
-    }
+    await putToStorage(prepared.uploadUrl, file, contentType);
     const data = await requestJson<UserMediaFile>('/api/me/media/complete', {
       method: 'POST',
       body: JSON.stringify({

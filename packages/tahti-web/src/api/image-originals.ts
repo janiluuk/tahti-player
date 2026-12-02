@@ -3,6 +3,7 @@ import type { ImageCropRect } from '@tahti-player/ui';
 import { resolveImageUploadContentType } from '../lib/imageUploadContentType';
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
+import { putToStorage } from './storage-upload';
 
 /** The full picked image behind a cropped upload (tahti-org
  * `/api/me/image-originals`). `crop` is in pixels of `originalUrl`. */
@@ -48,14 +49,7 @@ export async function saveImageOriginal(
     method: 'POST',
     body: JSON.stringify({ contentType, size: original.size }),
   });
-  const put = await fetch(prep.uploadUrl, {
-    method: 'PUT',
-    body: original,
-    headers: { 'Content-Type': contentType },
-  });
-  if (!put.ok) {
-    throw new Error(`Original upload failed (${put.status})`);
-  }
+  await putToStorage(prep.uploadUrl, original, contentType);
   return linkImageOriginal(imageKey, prep.originalKey, crop);
 }
 

@@ -7,6 +7,7 @@ import {
 import type { FetchMeta } from '../client';
 import { getJson, mutate, sendJson } from '../http';
 import { failMeta, isForceMock } from '../mode';
+import { putToStorage } from '../storage-upload';
 
 // ── Announcements ───────────────────────────────────────────────────────────
 
@@ -168,14 +169,7 @@ export async function uploadAnnouncementClip(
       'POST',
       { filename: file.name, contentType, fileSizeBytes: file.size, title },
     );
-    const put = await fetch(prep.uploadUrl, {
-      method: 'PUT',
-      headers: { 'Content-Type': contentType },
-      body: file,
-    });
-    if (!put.ok) {
-      return { ok: false, error: `Upload failed (${put.status})` };
-    }
+    await putToStorage(prep.uploadUrl, file, contentType);
     const clip = await sendJson<AdminAnnouncementClip>(
       '/api/admin/announcements/complete',
       'POST',

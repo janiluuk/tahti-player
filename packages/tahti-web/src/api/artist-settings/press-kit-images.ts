@@ -4,6 +4,7 @@ import { failMeta, isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
 import { apiBase } from '../http';
 import { getMockSessionUser } from '../mock-session';
+import { putToStorage } from '../storage-upload';
 import { mockPress, setMockPress } from './mock';
 import { notifyPressKitGalleryReload } from './press-kit-gallery-sync';
 
@@ -156,14 +157,7 @@ export async function uploadPressKitImage(
       method: 'POST',
       body: JSON.stringify({ filename: file.name, contentType: type }),
     });
-    const put = await fetch(prep.uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': type },
-    });
-    if (!put.ok) {
-      throw new Error(`Upload PUT failed (${put.status})`);
-    }
+    await putToStorage(prep.uploadUrl, file, type);
     const { data: image } = await requestJson<PressKitImageItem>(
       '/api/me/press-kit/images/complete',
       {

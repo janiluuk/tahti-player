@@ -12,6 +12,7 @@ import {
   isForceMock,
   mockFallbackMeta,
 } from '../mode';
+import { putToStorage } from '../storage-upload';
 import type {
   EditorSource,
   StudioSound,
@@ -519,14 +520,7 @@ export async function uploadSoundBanner(
         contentType: file.type || 'image/jpeg',
       }),
     });
-    const upload = await fetch(prepared.uploadUrl, {
-      method: 'PUT',
-      body: file,
-      headers: { 'Content-Type': file.type || 'image/jpeg' },
-    });
-    if (!upload.ok) {
-      throw new Error(`Artwork upload failed (${upload.status})`);
-    }
+    await putToStorage(prepared.uploadUrl, file, file.type || 'image/jpeg');
     const { data: completed } = await requestJson<{ url: string }>(
       `/api/me/sound/${encodeURIComponent(soundId)}/banner/complete`,
       {
