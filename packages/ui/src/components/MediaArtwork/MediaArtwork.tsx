@@ -53,6 +53,29 @@ const MediaArtworkRenditionContext =
 export const MediaArtworkRenditionProvider =
   MediaArtworkRenditionContext.Provider;
 
+/** Treated as the original's width in a `srcSet`: wider than every copy, so
+ * a viewport that needs more than 1280 px gets the original. */
+const ORIGINAL_SRCSET_WIDTH = 4096;
+
+/** `srcSet` offering the 640 and 1280 px copies and the original, or null
+ * when `renditionFor` has no copies for `src`. */
+export function renditionSrcSet(
+  src: string,
+  renditionFor: MediaArtworkRenditionSrc,
+): string | null {
+  const w640 = renditionFor(src, 640);
+  const w1280 = renditionFor(src, 1280);
+  if (!w640 || !w1280) {
+    return null;
+  }
+  return `${w640} 640w, ${w1280} 1280w, ${src} ${ORIGINAL_SRCSET_WIDTH}w`;
+}
+
+/** The rendition mapper from the nearest `MediaArtworkRenditionProvider`. */
+export function useMediaArtworkRendition(): MediaArtworkRenditionSrc | null {
+  return useContext(MediaArtworkRenditionContext);
+}
+
 /** The default artwork URL `MediaArtwork` would show for `seed`, or null
  * without a provider. For effects built from the artwork, e.g. a glow. */
 export function useMediaArtworkDefaultSrc(seed: string): string | null {
@@ -76,6 +99,9 @@ export type MediaArtworkProps = {
   /** Visual size preset — `fill` stretches to parent (card cover). `thumb`
    * is the standard inline track-row thumbnail (a step up from `sm`). */
   size?: 'sm' | 'thumb' | 'md' | 'lg' | 'fill';
+  /** Server-made 640 px copy of `src` for links the rendition provider cannot
+   * map (a presigned URL). Used for sizes up to 640; falls back to `src`. */
+  thumbSrc?: string | null;
   /** Width of the server copy to load under a `MediaArtworkRenditionProvider`.
    * Defaults by `size` (640 for `fill`); pass 1280 for hero-sized artwork or
    * `original` for the uploaded file. */
@@ -179,6 +205,7 @@ export const MediaArtwork: FC<MediaArtworkProps> = ({
   alt,
   seed,
   posterSrc,
+  thumbSrc,
   animate = false,
   size = 'fill',
   renditionWidth,
@@ -219,10 +246,15 @@ export const MediaArtwork: FC<MediaArtworkProps> = ({
   const still = posterSrc && src && (reducedMotion || !(animate || animating));
   const ownSrc = (still ? posterSrc : src) || undefined;
   const width = renditionWidth ?? defaultRenditionWidth[size];
-  const renditionSrc =
+  const providedRendition =
     ownSrc && renditionFor && width !== 'original'
       ? renditionFor(ownSrc, width)
       : null;
+  const renditionSrc =
+    providedRendition ??
+    (ownSrc && thumbSrc && !posterSrc && width !== 'original' && width <= 640
+      ? thumbSrc
+      : null);
   // An explicit placeholder or background is the caller's chosen empty
   // state; otherwise a missing or broken cover shows the default artwork.
   const defaultSrc =

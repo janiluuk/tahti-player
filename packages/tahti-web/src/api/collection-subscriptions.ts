@@ -7,6 +7,8 @@ export type SubscribedCollection = {
   name: string;
   type: string;
   coverUrl: string | null;
+  /** Presigned 640 px copy of `coverUrl` for grids and rows. */
+  coverThumbUrl?: string | null;
   itemCount: number;
   ownerUsername: string;
   ownerDisplayName: string;

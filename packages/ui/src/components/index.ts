@@ -3,6 +3,7 @@ export * from './Alert';
 export * from './BackButton';
 export * from './Breadcrumbs';
 export * from './Badge';
+export * from './BackdropImage';
 export * from './BottomBar';
 export * from './Box';
 export * from './Button';

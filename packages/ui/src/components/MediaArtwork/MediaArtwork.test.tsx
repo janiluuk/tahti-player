@@ -391,4 +391,36 @@ describe('MediaArtwork renditions', () => {
       'https://elsewhere.example/a.jpg',
     );
   });
+
+  it('loads a presigned thumb copy, falling back to the original', () => {
+    const signed = 'https://s3.example/b.png?X-Amz-Signature=1';
+    const thumb = 'https://s3.example/b.png.w640.webp?X-Amz-Signature=2';
+    renderWith(
+      <MediaArtwork
+        src={signed}
+        thumbSrc={thumb}
+        alt="B"
+        imageReveal={false}
+      />,
+    );
+    expect(screen.getByRole('img')).toHaveAttribute('src', thumb);
+    fireEvent.error(screen.getByRole('img'));
+    expect(screen.getByRole('img')).toHaveAttribute('src', signed);
+  });
+
+  it('skips the thumb copy for hero widths', () => {
+    renderWith(
+      <MediaArtwork
+        src="https://s3.example/b.png?sig"
+        thumbSrc="https://s3.example/b.png.w640.webp?sig"
+        renditionWidth={1280}
+        alt="B"
+        imageReveal={false}
+      />,
+    );
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      'https://s3.example/b.png?sig',
+    );
+  });
 });

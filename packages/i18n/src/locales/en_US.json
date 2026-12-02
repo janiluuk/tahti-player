@@ -3643,7 +3643,9 @@
       "uploadImage": "Upload image",
       "saving": "Saving…",
       "loadingArtwork": "Loading artwork…",
-      "useArtwork": "Use artwork {{n}}"
+      "useArtwork": "Use artwork {{n}}",
+      "recrop": "Re-crop",
+      "recropFailed": "Could not open the original image"
     },
     "dm": {
       "block": "Block",

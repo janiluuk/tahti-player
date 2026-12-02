@@ -7,7 +7,12 @@ import {
 import { useState, type CSSProperties, type ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button, MediaArtwork, StatChip } from '@tahti-player/ui';
+import {
+  BackdropImage,
+  Button,
+  MediaArtwork,
+  StatChip,
+} from '@tahti-player/ui';
 
 import {
   isHeaderImageUrl,
@@ -261,11 +266,9 @@ export function EntitySocialHeader({
         />
       ) : null}
       {showVideo && !youtubeSrc && mediaIsImage ? (
-        <img
-          src={mediaUrl ?? undefined}
-          alt=""
+        <BackdropImage
+          src={mediaUrl ?? ''}
           className="pointer-events-none absolute inset-0 -z-20 size-full scale-110 object-cover opacity-50"
-          aria-hidden
         />
       ) : null}
       {showVideo && !youtubeSrc && !mediaIsImage ? (
@@ -291,11 +294,10 @@ export function EntitySocialHeader({
         />
       ) : null}
       {imageBackdrop ? (
-        <img
+        <BackdropImage
           src={imageBackdrop}
-          alt=""
+          sizes="640px"
           className="pointer-events-none absolute inset-0 -z-10 size-full scale-110 object-cover opacity-35 blur-3xl"
-          aria-hidden
         />
       ) : null}
       {showVisualizer && visualizerPreset ? (
