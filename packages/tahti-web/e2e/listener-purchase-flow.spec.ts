@@ -188,7 +188,7 @@ test('listener buys a track, sees it in Purchases, artist sees the order', async
   await expect(
     page
       .getByTestId('settings-panel-content-scroll')
-      .getByText(/^mastering-target-quiet/),
+      .getByText(/^Mastering target quiet/),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Close' }).click();
 

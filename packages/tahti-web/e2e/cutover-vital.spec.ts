@@ -36,13 +36,17 @@ test('registration asks for an artist name and matching passwords', async ({
   await expect(page.getByTestId('username-hint')).toContainText('new-artist');
   await page.getByLabel('Password', { exact: true }).fill('Secure-Passw0rd');
   await page.getByLabel('Confirm password').fill('Different-Passw0rd');
-  await expect(page.getByText('Passwords do not match.')).toBeVisible();
+  await expect(
+    page.getByText('Passwords do not match.', { exact: true }),
+  ).toBeVisible();
   await expect(
     page.getByRole('button', { name: 'Create account' }),
   ).toBeDisabled();
 
   await page.getByLabel('Confirm password').fill('Secure-Passw0rd');
-  await expect(page.getByText('Passwords do not match.')).toHaveCount(0);
+  await expect(
+    page.getByText('Passwords do not match.', { exact: true }),
+  ).toHaveCount(0);
   await expect(
     page.getByRole('button', { name: 'Create account' }),
   ).toBeEnabled();
