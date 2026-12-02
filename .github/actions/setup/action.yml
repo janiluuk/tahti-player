@@ -30,26 +30,23 @@ runs:
         restore-keys: |
           ${{ runner.os }}-pnpm-store-
 
-    # Each save is ~0.3-1.1 GB, so only master pushes save; pull requests and
-    # manual runs restore master's latest. Without the cross-job fallback a
-    # job never pulls another job's cache.
-    - name: Cache turbo build outputs
-      if: inputs.turbo-cache == 'true' && github.event_name == 'push'
-      uses: actions/cache@v6
-      with:
-        path: .turbo
-        key: ${{ runner.os }}-turbo-${{ github.job }}-${{ github.sha }}
-        restore-keys: |
-          ${{ runner.os }}-turbo-${{ github.job }}-
-
+    # Restore only: jobs save through ./.github/actions/save-turbo-cache after
+    # their turbo runs, which prunes .turbo first (only master pushes save).
+    # Without the cross-job fallback a job never pulls another job's cache.
     - name: Restore turbo build outputs
-      if: inputs.turbo-cache == 'true' && github.event_name != 'push'
+      if: inputs.turbo-cache == 'true'
       uses: actions/cache/restore@v6
       with:
         path: .turbo
         key: ${{ runner.os }}-turbo-${{ github.job }}-${{ github.sha }}
         restore-keys: |
           ${{ runner.os }}-turbo-${{ github.job }}-
+
+    # The run summaries tell the save step which cache entries this job used.
+    - name: Record turbo run summaries
+      if: inputs.turbo-cache == 'true'
+      shell: bash
+      run: echo "TURBO_RUN_SUMMARY=true" >> "$GITHUB_ENV"
 
     - name: Install dependencies
       shell: bash
