@@ -47,6 +47,7 @@ export const Fans: Story = {
       '/studio/audience?tab=tiers',
       '/studio/audience?tab=store',
       '/studio/audience',
+      '/help/earnings',
     ]);
     await expect(
       canvas.queryByRole('heading', {
