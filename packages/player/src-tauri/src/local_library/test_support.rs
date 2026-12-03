@@ -95,7 +95,11 @@ pub(super) async fn seed_generated_rows(pool: &SqlitePool, count: usize) {
     tx.commit().await.unwrap();
 }
 
-pub(super) async fn import_into_root(pool: &SqlitePool, root_id: &str, paths: Vec<std::path::PathBuf>) -> ImportResult {
+pub(super) async fn import_into_root(
+    pool: &SqlitePool,
+    root_id: &str,
+    paths: Vec<std::path::PathBuf>,
+) -> ImportResult {
     let mut result = ImportResult::default();
     import_batch(pool, paths, Some(root_id), &mut result).await;
     result

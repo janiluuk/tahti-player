@@ -19,7 +19,7 @@ import {
 import type { StatsData } from './useStatsData';
 
 export function TopListsTab({ state }: { state: StatsData }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const {
     topLists,
@@ -35,31 +35,31 @@ export function TopListsTab({ state }: { state: StatsData }) {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <StudioPanel
-        title={t('topListsTab.contentRankings')}
+        title={t('studio:topListsTab.contentRankings')}
         className="lg:col-span-2"
       >
         <div className="mb-4 flex flex-wrap gap-2">
           <FilterChips
             items={[
-              { id: 'type', label: t('topListsTabMore.byType') },
-              { id: 'genre', label: t('topListsTabMore.byGenre') },
+              { id: 'type', label: t('studio:topListsTabMore.byType') },
+              { id: 'genre', label: t('studio:topListsTabMore.byGenre') },
             ]}
             selected={topListDimension}
             onChange={(id) => setTopListDimension(id as StatsTopListDimension)}
-            aria-label={t('topListsTab.topListGrouping')}
+            aria-label={t('studio:topListsTab.topListGrouping')}
           />
           <FilterChips
             items={[
-              { id: 'desc', label: t('topListsTabMore.mostListened') },
-              { id: 'asc', label: t('topListsTabMore.leastListened') },
+              { id: 'desc', label: t('studio:topListsTabMore.mostListened') },
+              { id: 'asc', label: t('studio:topListsTabMore.leastListened') },
             ]}
             selected={topListSort}
             onChange={(id) => setTopListSort(id as StatsTopListSort)}
-            aria-label={t('topListsTab.topListOrder')}
+            aria-label={t('studio:topListsTab.topListOrder')}
           />
         </div>
         {topLists.length === 0 ? (
-          <PageEmpty title={t('studioStatsTop.noListens')} />
+          <PageEmpty title={t('studio:studioStatsTop.noListens')} />
         ) : (
           <div className="grid gap-5 md:grid-cols-2">
             {topLists.map((bucket) => (
@@ -87,10 +87,10 @@ export function TopListsTab({ state }: { state: StatsData }) {
       </StudioPanel>
       <StudioPanel>
         {tracks.length === 0 ? (
-          <PageEmpty title={t('studioStatsTop.noTrackStats')} />
+          <PageEmpty title={t('studio:studioStatsTop.noTrackStats')} />
         ) : (
           <TopList
-            title={t('topListsTabLabels.topTracksToprangelabel', {
+            title={t('studio:topListsTabLabels.topTracksToprangelabel', {
               topRangeLabel,
             })}
             formatValue={formatPlayCount}
@@ -112,10 +112,10 @@ export function TopListsTab({ state }: { state: StatsData }) {
 
       <StudioPanel>
         {countries.length === 0 ? (
-          <PageEmpty title={t('studioStatsTop.noCountryData')} />
+          <PageEmpty title={t('studio:studioStatsTop.noCountryData')} />
         ) : (
           <TopList
-            title={t('topListsTabLabels.topCountriesToprangelabel', {
+            title={t('studio:topListsTabLabels.topCountriesToprangelabel', {
               topRangeLabel,
             })}
             formatValue={(value) => value.toLocaleString(dateLocaleTag())}

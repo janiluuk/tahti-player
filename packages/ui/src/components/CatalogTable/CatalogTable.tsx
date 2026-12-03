@@ -660,6 +660,8 @@ export function CatalogTable<T>({
                       height: rowHeight,
                       transform: `translateY(${item.start}px)`,
                       gridTemplateColumns: gridTemplate,
+                      contain: 'layout paint style',
+                      willChange: 'transform',
                     }}
                   >
                     {showSelectColumn ? (

@@ -24,11 +24,11 @@ import { toastWithUndo } from '../../../lib/undoToast';
 
 type Mode = 'search' | 'mine' | 'artist';
 
-function modes(t: TFunction<'web'>) {
+function modes(t: TFunction<['web', 'studio']>) {
   return [
-    { id: 'search', label: t('spotifyImportPanelMore.searchSpotify') },
-    { id: 'mine', label: t('spotifyImportPanelMore.yourTracks') },
-    { id: 'artist', label: t('spotifyImportPanelMore.byArtistLink') },
+    { id: 'search', label: t('studio:spotifyImportPanelMore.searchSpotify') },
+    { id: 'mine', label: t('studio:spotifyImportPanelMore.yourTracks') },
+    { id: 'artist', label: t('studio:spotifyImportPanelMore.byArtistLink') },
   ] as const;
 }
 
@@ -48,7 +48,7 @@ export function SpotifyImportPanel({
     soundId: string,
   ) => Promise<{ ok: true } | { ok: false; error: string }>;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [mode, setMode] = useState<Mode>('search');
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SpotifyTrack[] | null>(null);
@@ -109,12 +109,12 @@ export function SpotifyImportPanel({
 
   return (
     <StudioPanel
-      title={t('spotifyImportPanel.addFromSpotify')}
-      description={t('spotifyImportPanel.tracksAreEmbeddedFromSpotify')}
+      title={t('studio:spotifyImportPanel.addFromSpotify')}
+      description={t('studio:spotifyImportPanel.tracksAreEmbeddedFromSpotify')}
     >
       <div className="flex flex-col gap-3">
         <SegmentedControl
-          aria-label={t('spotifyImportPanel.spotifySource')}
+          aria-label={t('studio:spotifyImportPanel.spotifySource')}
           options={modes(t)}
           value={mode}
           onChange={switchMode}
@@ -139,8 +139,8 @@ export function SpotifyImportPanel({
               onChange={(event) => setQuery(event.target.value)}
               aria-label={
                 mode === 'artist'
-                  ? t('spotifyImportPanelStates.spotifyArtistLink')
-                  : t('spotifyImportPanelStates.searchSpotify')
+                  ? t('studio:spotifyImportPanelStates.spotifyArtistLink')
+                  : t('studio:spotifyImportPanelStates.searchSpotify')
               }
               placeholder={
                 mode === 'artist'
@@ -150,8 +150,8 @@ export function SpotifyImportPanel({
             />
             <Button type="submit" disabled={busy || !query.trim()}>
               {busy
-                ? t('spotifyImportPanelStates.looking')
-                : t('spotifyImportPanelStates.find')}
+                ? t('studio:spotifyImportPanelStates.looking')
+                : t('studio:spotifyImportPanelStates.find')}
             </Button>
           </form>
         ) : null}
@@ -166,7 +166,7 @@ export function SpotifyImportPanel({
           />
         ) : (
           <ul
-            aria-label={t('spotifyImportPanel.spotifyTracks')}
+            aria-label={t('studio:spotifyImportPanel.spotifyTracks')}
             className="flex flex-col gap-2"
           >
             {results.map((track) => (
@@ -193,8 +193,8 @@ export function SpotifyImportPanel({
                   {added.has(track.uri)
                     ? 'Added'
                     : addingUri === track.uri
-                      ? t('spotifyImportPanelStates.adding')
-                      : t('spotifyImportPanelStates.add')}
+                      ? t('studio:spotifyImportPanelStates.adding')
+                      : t('studio:spotifyImportPanelStates.add')}
                 </Button>
               </li>
             ))}

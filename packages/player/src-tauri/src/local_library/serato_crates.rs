@@ -25,7 +25,9 @@ pub(super) fn records(mut data: &[u8]) -> Vec<([u8; 4], &[u8])> {
     while data.len() >= 8 {
         let tag = [data[0], data[1], data[2], data[3]];
         let len = u32::from_be_bytes([data[4], data[5], data[6], data[7]]) as usize;
-        let Some(body) = data.get(8..8 + len) else { break };
+        let Some(body) = data.get(8..8 + len) else {
+            break;
+        };
         out.push((tag, body));
         data = &data[8 + len..];
     }
@@ -33,8 +35,14 @@ pub(super) fn records(mut data: &[u8]) -> Vec<([u8; 4], &[u8])> {
 }
 
 fn utf16be(data: &[u8]) -> String {
-    let units: Vec<u16> = data.chunks_exact(2).map(|c| u16::from_be_bytes([c[0], c[1]])).collect();
-    String::from_utf16_lossy(&units).trim_end_matches('\0').trim().to_owned()
+    let units: Vec<u16> = data
+        .chunks_exact(2)
+        .map(|c| u16::from_be_bytes([c[0], c[1]]))
+        .collect();
+    String::from_utf16_lossy(&units)
+        .trim_end_matches('\0')
+        .trim()
+        .to_owned()
 }
 
 fn normalize_relative(path: &str) -> String {
@@ -64,7 +72,12 @@ fn track_from(fields: &[([u8; 4], &[u8])]) -> Option<(String, XmlTrack)> {
             b"tcom" => track.comments = text(),
             b"tcmp" => track.composer = text(),
             b"tbpm" => track.bpm = text().parse::<f64>().ok().filter(|&b| b > 0.0),
-            b"ttyr" => track.year = text().get(..4).and_then(|y| y.parse().ok()).filter(|&y: &i64| y > 0),
+            b"ttyr" => {
+                track.year = text()
+                    .get(..4)
+                    .and_then(|y| y.parse().ok())
+                    .filter(|&y: &i64| y > 0)
+            }
             b"tlen" => track.total_time = length_ms(&text()),
             b"uadd" if body.len() == 4 => {
                 let secs = u32::from_be_bytes([body[0], body[1], body[2], body[3]]) as i64;
@@ -118,7 +131,10 @@ pub fn volume_base(serato_dir: &Path) -> String {
 /// Accepts the `_Serato_` folder itself or its `database V2` file.
 pub fn serato_dir(picked: &Path) -> PathBuf {
     if picked.is_file() {
-        picked.parent().map(Path::to_path_buf).unwrap_or_else(|| picked.to_path_buf())
+        picked
+            .parent()
+            .map(Path::to_path_buf)
+            .unwrap_or_else(|| picked.to_path_buf())
     } else {
         picked.to_path_buf()
     }
@@ -139,7 +155,12 @@ fn crate_playlists(crates: Vec<(String, Vec<i64>)>) -> Vec<XmlPlaylist> {
                 out.push(XmlPlaylist {
                     name: parts[depth - 1].to_owned(),
                     persistent_id: format!("{CRATE_ID_PREFIX}{folder}"),
-                    parent_persistent_id: (depth > 1).then(|| format!("{CRATE_ID_PREFIX}{}", parts[..depth - 1].join(CRATE_SEPARATOR))),
+                    parent_persistent_id: (depth > 1).then(|| {
+                        format!(
+                            "{CRATE_ID_PREFIX}{}",
+                            parts[..depth - 1].join(CRATE_SEPARATOR)
+                        )
+                    }),
                     folder: true,
                     builtin: false,
                     track_ids: Vec::new(),
@@ -149,7 +170,12 @@ fn crate_playlists(crates: Vec<(String, Vec<i64>)>) -> Vec<XmlPlaylist> {
         out.push(XmlPlaylist {
             name: parts.last().copied().unwrap_or_default().to_owned(),
             persistent_id: format!("{CRATE_ID_PREFIX}{stem}"),
-            parent_persistent_id: (parts.len() > 1).then(|| format!("{CRATE_ID_PREFIX}{}", parts[..parts.len() - 1].join(CRATE_SEPARATOR))),
+            parent_persistent_id: (parts.len() > 1).then(|| {
+                format!(
+                    "{CRATE_ID_PREFIX}{}",
+                    parts[..parts.len() - 1].join(CRATE_SEPARATOR)
+                )
+            }),
             folder: false,
             builtin: false,
             track_ids,
@@ -160,7 +186,11 @@ fn crate_playlists(crates: Vec<(String, Vec<i64>)>) -> Vec<XmlPlaylist> {
 
 /// Builds the library from the database and crate file contents; `base` is
 /// the drive root the relative paths start from.
-pub fn library_from(database: Option<&[u8]>, crates: Vec<(String, Vec<u8>)>, base: &str) -> XmlLibrary {
+pub fn library_from(
+    database: Option<&[u8]>,
+    crates: Vec<(String, Vec<u8>)>,
+    base: &str,
+) -> XmlLibrary {
     let mut library = XmlLibrary::default();
     let mut by_path: HashMap<String, i64> = HashMap::new();
     let mut add = |library: &mut XmlLibrary, relative: String, mut track: XmlTrack| -> i64 {
@@ -181,7 +211,10 @@ pub fn library_from(database: Option<&[u8]>, crates: Vec<(String, Vec<u8>)>, bas
     let mut crates: Vec<(String, Vec<i64>)> = crates
         .into_iter()
         .map(|(stem, data)| {
-            let ids = parse_crate(&data).into_iter().map(|p| add(&mut library, p, XmlTrack::default())).collect();
+            let ids = parse_crate(&data)
+                .into_iter()
+                .map(|p| add(&mut library, p, XmlTrack::default()))
+                .collect();
             (stem, ids)
         })
         .collect();
@@ -197,8 +230,14 @@ pub fn read_library(picked: &Path) -> Result<XmlLibrary, String> {
     if let Ok(entries) = std::fs::read_dir(dir.join("Subcrates")) {
         for entry in entries.flatten() {
             let path = entry.path();
-            if path.extension().is_some_and(|e| e.eq_ignore_ascii_case("crate")) {
-                let stem = path.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+            if path
+                .extension()
+                .is_some_and(|e| e.eq_ignore_ascii_case("crate"))
+            {
+                let stem = path
+                    .file_stem()
+                    .map(|s| s.to_string_lossy().into_owned())
+                    .unwrap_or_default();
                 if let Ok(data) = std::fs::read(&path) {
                     crates.push((stem, data));
                 }

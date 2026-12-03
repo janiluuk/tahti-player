@@ -34,21 +34,58 @@ const adminLoaders: Record<string, () => Promise<{ default: ResourceKey }>> = {
   fi_FI: () => import('./locales/admin/fi_FI.json'),
 };
 
+/**
+ * Studio strings follow the admin pattern: a separate catalog per language
+ * that only Studio route chunks download.
+ */
+export const STUDIO_NAMESPACE = 'studio';
+
+const studioLoaders: Record<string, () => Promise<{ default: ResourceKey }>> = {
+  en_US: () => import('./locales/studio/en_US.json'),
+  fi_FI: () => import('./locales/studio/fi_FI.json'),
+};
+
 const pending = new Map<string, Promise<Catalog>>();
 const pendingAdmin = new Map<string, Promise<ResourceKey>>();
+const pendingStudio = new Map<string, Promise<ResourceKey>>();
 
-function loadAdminCatalog(language: string): Promise<ResourceKey> {
-  const loader = adminLoaders[language];
+function loadSeparateCatalog(
+  loaders: Record<string, () => Promise<{ default: ResourceKey }>>,
+  cache: Map<string, Promise<ResourceKey>>,
+  language: string,
+): Promise<ResourceKey> {
+  const loader = loaders[language];
   if (!loader) {
     return Promise.resolve({});
   }
-  let catalog = pendingAdmin.get(language);
+  let catalog = cache.get(language);
   if (!catalog) {
     catalog = loader().then((module) => module.default);
-    catalog.catch(() => pendingAdmin.delete(language));
-    pendingAdmin.set(language, catalog);
+    catalog.catch(() => cache.delete(language));
+    cache.set(language, catalog);
   }
   return catalog;
+}
+
+function loadAdminCatalog(language: string): Promise<ResourceKey> {
+  return loadSeparateCatalog(adminLoaders, pendingAdmin, language);
+}
+
+function loadStudioCatalog(language: string): Promise<ResourceKey> {
+  return loadSeparateCatalog(studioLoaders, pendingStudio, language);
+}
+
+function loadNamespaceCatalog(
+  language: string,
+  namespace: string,
+): Promise<ResourceKey> {
+  if (namespace === ADMIN_NAMESPACE) {
+    return loadAdminCatalog(language);
+  }
+  if (namespace === STUDIO_NAMESPACE) {
+    return loadStudioCatalog(language);
+  }
+  return loadLocaleCatalog(language).then((all) => all[namespace] ?? {});
 }
 
 function isLazyLocale(
@@ -79,11 +116,7 @@ export const lazyLocaleBackend: BackendModule = {
   type: 'backend',
   init() {},
   read(language: string, namespace: string, callback: ReadCallback) {
-    const catalog =
-      namespace === ADMIN_NAMESPACE
-        ? loadAdminCatalog(language)
-        : loadLocaleCatalog(language).then((all) => all[namespace] ?? {});
-    catalog.then(
+    loadNamespaceCatalog(language, namespace).then(
       (resources) => callback(null, resources),
       (error: unknown) =>
         callback(

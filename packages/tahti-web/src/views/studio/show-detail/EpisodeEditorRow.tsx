@@ -23,7 +23,7 @@ export function EpisodeEditorRow({
   episode: StudioEpisode;
   onSaved: (episode: StudioEpisode) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [title, setTitle] = useState(episode.title);
   const [description, setDescription] = useState(episode.description);
   const [saving, setSaving] = useState(false);
@@ -59,8 +59,8 @@ export function EpisodeEditorRow({
           <p className="text-foreground-secondary mt-1 text-xs">
             {episodeStatusLabel(episode)} ·{' '}
             {episode.source === 'broadcast'
-              ? t('episodeEditorRowStates.recorded')
-              : t('episodeEditorRowStates.uploaded')}
+              ? t('studio:episodeEditorRowStates.recorded')
+              : t('studio:episodeEditorRowStates.uploaded')}
           </p>
         </div>
         <Button
@@ -74,7 +74,7 @@ export function EpisodeEditorRow({
           {t('episodeEditor.statistics')}
         </Button>
         <EditIconButton
-          label={t('episodeEditorRowLabels.editTitle', {
+          label={t('studio:episodeEditorRowLabels.editTitle', {
             title: episode.title,
           })}
           editing={editing}
@@ -155,8 +155,8 @@ export function EpisodeEditorRow({
             </p>
             <p className="mt-1 text-sm font-medium">
               {episode.source === 'broadcast'
-                ? t('episodeEditorRowStates.broadcastRecording')
-                : t('episodeEditorRowStates.uploadedAudio')}
+                ? t('studio:episodeEditorRowStates.broadcastRecording')
+                : t('studio:episodeEditorRowStates.uploadedAudio')}
             </p>
           </div>
           <div>
@@ -165,8 +165,8 @@ export function EpisodeEditorRow({
             </p>
             <p className="mt-1 text-sm font-medium">
               {episode.soundId
-                ? t('episodeEditorRowStates.attached')
-                : t('episodeEditorRowStates.notAttached')}
+                ? t('studio:episodeEditorRowStates.attached')
+                : t('studio:episodeEditorRowStates.notAttached')}
             </p>
           </div>
           <div>

@@ -11,10 +11,11 @@ use tauri_plugin_dialog::DialogExt;
 use super::backup::RootMapping;
 use super::dj_cues::read_serato_file_cues;
 use super::itunes_import::{
-    commit_format, preview_format, ItunesImportProgress, ItunesImportResult, ItunesPreview, Planned, Status, PROGRESS_EVENT,
+    commit_format, preview_format, ItunesImportProgress, ItunesImportResult, ItunesPreview,
+    Planned, Status, PROGRESS_EVENT,
 };
 use super::itunes_xml::{parse_library, XmlLibrary};
-use super::{pool, rekordbox_xml, serato_crates, traktor_nml};
+use super::{playlist_files, pool, rekordbox_xml, serato_crates, traktor_nml};
 
 /// DJ software whose collection can be imported like an iTunes library.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize, specta::Type)]
@@ -26,6 +27,8 @@ pub enum DjFormat {
     Traktor,
     /// The `_Serato_` folder (database V2 and Subcrates).
     Serato,
+    /// M3U, M3U8, PLS, Traktor `.nml`, Rekordbox XML, VirtualDJ, or a folder of them.
+    Playlists,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -42,6 +45,7 @@ impl LibraryFormat {
             LibraryFormat::Dj(DjFormat::Rekordbox) => "Rekordbox",
             LibraryFormat::Dj(DjFormat::Traktor) => "Traktor",
             LibraryFormat::Dj(DjFormat::Serato) => "Serato",
+            LibraryFormat::Dj(DjFormat::Playlists) => "Playlists",
         }
     }
 }
@@ -49,6 +53,9 @@ impl LibraryFormat {
 pub(super) fn read_library(format: LibraryFormat, source: &Path) -> Result<XmlLibrary, String> {
     if format == LibraryFormat::Dj(DjFormat::Serato) {
         return serato_crates::read_library(source);
+    }
+    if format == LibraryFormat::Dj(DjFormat::Playlists) {
+        return playlist_files::read_library(source);
     }
     let file = std::fs::File::open(source).map_err(|e| format!("Could not read the file: {e}"))?;
     let reader = std::io::BufReader::with_capacity(1 << 16, file);
@@ -58,10 +65,15 @@ pub(super) fn read_library(format: LibraryFormat, source: &Path) -> Result<XmlLi
         LibraryFormat::Dj(DjFormat::Traktor) => {
             let mut mounts: HashMap<String, Option<String>> = HashMap::new();
             traktor_nml::parse_collection(reader, |volume| {
-                mounts.entry(volume.to_owned()).or_insert_with(|| traktor_nml::mounted_volume(volume)).clone()
+                mounts
+                    .entry(volume.to_owned())
+                    .or_insert_with(|| traktor_nml::mounted_volume(volume))
+                    .clone()
             })
         }
-        LibraryFormat::Dj(DjFormat::Serato) => unreachable!("read from its folder above"),
+        LibraryFormat::Dj(DjFormat::Serato) | LibraryFormat::Dj(DjFormat::Playlists) => {
+            unreachable!("read above")
+        }
     }
 }
 
@@ -88,7 +100,12 @@ pub(super) fn common_folder<'a>(paths: impl Iterator<Item = &'a str>) -> Option<
         let dir = &parts[..parts.len().saturating_sub(1)];
         common = Some(match common {
             None => dir.to_vec(),
-            Some(prefix) => prefix.iter().zip(dir).take_while(|(a, b)| a == b).map(|(a, _)| *a).collect(),
+            Some(prefix) => prefix
+                .iter()
+                .zip(dir)
+                .take_while(|(a, b)| a == b)
+                .map(|(a, _)| *a)
+                .collect(),
         });
     }
     let joined = common?.join("/");
@@ -97,14 +114,27 @@ pub(super) fn common_folder<'a>(paths: impl Iterator<Item = &'a str>) -> Option<
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_dj_pick(app: tauri::AppHandle, format: DjFormat) -> Result<Option<String>, String> {
+pub async fn library_dj_pick(
+    app: tauri::AppHandle,
+    format: DjFormat,
+) -> Result<Option<String>, String> {
     let dialog_app = app.clone();
     let picked = tauri::async_runtime::spawn_blocking(move || {
         let dialog = dialog_app.dialog().file();
         let picked = match format {
-            DjFormat::Rekordbox => dialog.add_filter("Rekordbox collection", &["xml"]).blocking_pick_file(),
-            DjFormat::Traktor => dialog.add_filter("Traktor collection", &["nml"]).blocking_pick_file(),
+            DjFormat::Rekordbox => dialog
+                .add_filter("Rekordbox collection", &["xml"])
+                .blocking_pick_file(),
+            DjFormat::Traktor => dialog
+                .add_filter("Traktor collection", &["nml"])
+                .blocking_pick_file(),
             DjFormat::Serato => dialog.blocking_pick_folder(),
+            DjFormat::Playlists => dialog
+                .add_filter(
+                    "Playlist",
+                    &["m3u", "m3u8", "pls", "nml", "xml", "vdjfolder"],
+                )
+                .blocking_pick_file(),
         };
         picked.and_then(|file| file.into_path().ok())
     })
@@ -121,7 +151,13 @@ pub async fn library_dj_preview(
     source_path: String,
     mappings: Vec<RootMapping>,
 ) -> Result<ItunesPreview, String> {
-    preview_format(&pool(&app).await?, LibraryFormat::Dj(format), Path::new(&source_path), &mappings).await
+    preview_format(
+        &pool(&app).await?,
+        LibraryFormat::Dj(format),
+        Path::new(&source_path),
+        &mappings,
+    )
+    .await
 }
 
 /// Reports progress on the iTunes import's event; only one import runs at a time.
@@ -134,8 +170,14 @@ pub async fn library_dj_commit(
     mappings: Vec<RootMapping>,
 ) -> Result<ItunesImportResult, String> {
     let emitter = app.clone();
-    commit_format(&pool(&app).await?, LibraryFormat::Dj(format), Path::new(&source_path), &mappings, &move |stage, done, total| {
-        let _ = emitter.emit(PROGRESS_EVENT, ItunesImportProgress { stage, done, total });
-    })
+    commit_format(
+        &pool(&app).await?,
+        LibraryFormat::Dj(format),
+        Path::new(&source_path),
+        &mappings,
+        &move |stage, done, total| {
+            let _ = emitter.emit(PROGRESS_EVENT, ItunesImportProgress { stage, done, total });
+        },
+    )
     .await
 }

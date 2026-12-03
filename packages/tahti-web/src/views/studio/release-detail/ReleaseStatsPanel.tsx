@@ -44,7 +44,7 @@ export function ReleaseStatsPanel({
   releaseId: string;
   tracks: StudioReleaseTrack[];
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const [period, setPeriod] = useState<InsightsPeriod>('30d');
   const [stats, setStats] = useState<TrackStats[] | null>(null);
@@ -113,7 +113,7 @@ export function ReleaseStatsPanel({
     <div className="flex flex-col gap-4">
       <div className="flex justify-end">
         <SegmentedControl
-          aria-label={t('releaseStatsPanel.period')}
+          aria-label={t('studio:releaseStatsPanel.period')}
           options={periodOptions(t)}
           value={period}
           onChange={setPeriod}
@@ -126,13 +126,13 @@ export function ReleaseStatsPanel({
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <StatTile
-              label={t('releaseStatsPanel.plays')}
+              label={t('studio:releaseStatsPanel.plays')}
               value={totals.plays.toLocaleString(dateLocaleTag())}
               tone={STUDIO_METRIC_TONES.plays}
               icon={<AudioLinesIcon size={16} />}
             />
             <StatTile
-              label={t('releaseStatsPanel.downloads')}
+              label={t('studio:releaseStatsPanel.downloads')}
               value={totals.downloads.toLocaleString(dateLocaleTag())}
               tone={STUDIO_METRIC_TONES.downloads}
               icon={<DownloadIcon size={16} />}
@@ -141,18 +141,18 @@ export function ReleaseStatsPanel({
 
           <StudioPanel>
             <TopList
-              title={t('releaseStatsPanel.tracksByPlays')}
+              title={t('studio:releaseStatsPanel.tracksByPlays')}
               formatValue={formatPlayCount}
               entries={ranked.map(({ track, insights }) => ({
                 id: track.id,
                 label: track.title,
                 sublabel: insights
-                  ? t('releaseStatsPanelBatch32.downloads', {
+                  ? t('studio:releaseStatsPanelBatch32.downloads', {
                       count: insights.totalDownloads,
                       formatted:
                         insights.totalDownloads.toLocaleString(dateLocaleTag()),
                     })
-                  : t('releaseStatsPanelBatch32.noStatsYet'),
+                  : t('studio:releaseStatsPanelBatch32.noStatsYet'),
                 value: insights?.totalPlays ?? 0,
                 onClick: () => {
                   void navigate({
@@ -165,13 +165,13 @@ export function ReleaseStatsPanel({
             />
           </StudioPanel>
 
-          <StudioPanel title={t('releaseStatsPanel.listenerMap')}>
+          <StudioPanel title={t('studio:releaseStatsPanel.listenerMap')}>
             <p className="text-foreground-secondary mb-4 text-sm">
-              {t('releaseStatsPanel.anonymizedCountriesForThisRelease')}
+              {t('studio:releaseStatsPanel.anonymizedCountriesForThisRelease')}
             </p>
             <ListenerWorldMap
               data={totals.countries}
-              countLabel={t('releaseStatsPanelBatch32.playsCountLabel')}
+              countLabel={t('studio:releaseStatsPanelBatch32.playsCountLabel')}
             />
           </StudioPanel>
         </>

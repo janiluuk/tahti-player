@@ -21,7 +21,7 @@ export function CollectionDialogs({
   state: CollectionEditState;
   isAlbumLike: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     addPickerOpen,
     setAddPickerOpen,
@@ -81,7 +81,7 @@ export function CollectionDialogs({
       <CoverArtPickerDialog
         isOpen={uploadTarget === 'cover'}
         onClose={() => setUploadTarget(null)}
-        label={t('collectionDialogs.coverArt')}
+        label={t('studio:collectionDialogs.coverArt')}
         value={coverUrl}
         upload={uploadCoverFile}
         onSelect={applyCover}
@@ -94,18 +94,20 @@ export function CollectionDialogs({
           }
         }}
       >
-        <Dialog.Title>{t('collectionDialogs.uploadBackdrop')}</Dialog.Title>
+        <Dialog.Title>
+          {t('studio:collectionDialogs.uploadBackdrop')}
+        </Dialog.Title>
         <Dialog.Description>
-          {t('collectionDialogs.chooseOneImageForA')}
+          {t('studio:collectionDialogs.chooseOneImageForA')}
         </Dialog.Description>
         <div className="mt-4">
           <FilePicker
             labels={{
-              title: t('collectionDialogsMore.backdropImages'),
-              description: t('collectionDialogsMore.jpegPngWebpOrGif'),
+              title: t('studio:collectionDialogsMore.backdropImages'),
+              description: t('studio:collectionDialogsMore.jpegPngWebpOrGif'),
               browse: uploadingImage
-                ? t('collectionDialogsStates.uploading')
-                : t('collectionDialogsStates.chooseImageS'),
+                ? t('studio:collectionDialogsStates.uploading')
+                : t('studio:collectionDialogsStates.chooseImageS'),
             }}
             accept="image/jpeg,image/png,image/webp,image/gif"
             multiple
@@ -115,20 +117,20 @@ export function CollectionDialogs({
         </div>
         {cropDialog}
         <Dialog.Actions>
-          <Dialog.Close>{t('collectionDialogs.cancel')}</Dialog.Close>
+          <Dialog.Close>{t('studio:collectionDialogs.cancel')}</Dialog.Close>
         </Dialog.Actions>
       </Dialog.Root>
 
       <ConfirmDialog
         isOpen={pendingRemove !== null}
-        title={t('studioCollectionEdit.removeTrackTitle', {
+        title={t('studio:studioCollectionEdit.removeTrackTitle', {
           title: pendingRemove?.title ?? '',
         })}
-        description={t('studioCollectionEdit.removeTrackDescription', {
+        description={t('studio:studioCollectionEdit.removeTrackDescription', {
           kind: t(
             isAlbumLike
-              ? 'studioCollectionEdit.kindAlbum'
-              : 'studioCollectionEdit.kindCollection',
+              ? 'studio:studioCollectionEdit.kindAlbum'
+              : 'studio:studioCollectionEdit.kindCollection',
           ),
         })}
         confirmLabel={t('actions.remove')}
@@ -153,9 +155,9 @@ export function CollectionDialogs({
 
       <ConfirmDialog
         isOpen={pendingCoverDelete}
-        title={t('studioCollectionEdit.removeCoverTitle')}
-        description={t('studioCollectionEdit.removeCoverDescription')}
-        confirmLabel={t('studioCollectionEdit.removeCoverConfirm')}
+        title={t('studio:studioCollectionEdit.removeCoverTitle')}
+        description={t('studio:studioCollectionEdit.removeCoverDescription')}
+        confirmLabel={t('studio:studioCollectionEdit.removeCoverConfirm')}
         destructive
         onCancel={() => setPendingCoverDelete(false)}
         onConfirm={() => {
@@ -167,7 +169,7 @@ export function CollectionDialogs({
       <ImageSlotPreviewDialog
         isOpen={backdropChrome.previewOpen && pendingFrameDelete === null}
         onClose={backdropChrome.closePreview}
-        label={t('collectionDialogs.backdrop')}
+        label={t('studio:collectionDialogs.backdrop')}
         src={backdropUrl}
         frames={
           slideshowImages.length > 1
@@ -190,8 +192,8 @@ export function CollectionDialogs({
 
       <ConfirmDialog
         isOpen={pendingFrameDelete !== null}
-        title={t('studioCollectionEdit.removeBackdropTitle')}
-        description={t('studioCollectionEdit.removeBackdropDescription')}
+        title={t('studio:studioCollectionEdit.removeBackdropTitle')}
+        description={t('studio:studioCollectionEdit.removeBackdropDescription')}
         confirmLabel={t('actions.remove')}
         destructive
         onCancel={() => setPendingFrameDelete(null)}

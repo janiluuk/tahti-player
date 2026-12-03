@@ -14,7 +14,9 @@ use sqlx::{Row, SqlitePool};
 
 use super::analysis_dsp::normalize_key;
 use super::playlists::{add_tracks, create_playlist, PlaylistSummary};
-use super::{order_clause, pool, Bind, LibraryPage, LibraryState, LibraryTrack, SortColumn, TrackSort};
+use super::{
+    order_clause, pool, Bind, LibraryPage, LibraryState, LibraryTrack, SortColumn, TrackSort,
+};
 use tauri::Manager;
 
 const MAX_RESULT: i64 = 20_000;
@@ -139,7 +141,12 @@ fn text(field: RuleField) -> Option<&'static str> {
 }
 
 fn number(value: &str) -> Result<f64, String> {
-    value.trim().parse::<f64>().ok().filter(|v| v.is_finite()).ok_or_else(|| format!("Not a number: {value}"))
+    value
+        .trim()
+        .parse::<f64>()
+        .ok()
+        .filter(|v| v.is_finite())
+        .ok_or_else(|| format!("Not a number: {value}"))
 }
 
 /// SQL condition (with bound values) for one rule, or why it is invalid.
@@ -147,15 +154,36 @@ fn rule_sql(rule: &SmartRule) -> Result<(String, Vec<Bind>), String> {
     let bad = || format!("{:?} does not support {:?}", rule.field, rule.op);
     if let Some(column) = numeric(rule.field) {
         return Ok(match rule.op {
-            RuleOp::Is => (format!("{column} = ?"), vec![Bind::Real(number(&rule.value)?)]),
-            RuleOp::IsNot => (format!("({column} IS NULL OR {column} <> ?)"), vec![Bind::Real(number(&rule.value)?)]),
-            RuleOp::AtLeast => (format!("{column} >= ?"), vec![Bind::Real(number(&rule.value)?)]),
-            RuleOp::AtMost => (format!("{column} <= ?"), vec![Bind::Real(number(&rule.value)?)]),
-            RuleOp::Above => (format!("{column} > ?"), vec![Bind::Real(number(&rule.value)?)]),
-            RuleOp::Below => (format!("{column} < ?"), vec![Bind::Real(number(&rule.value)?)]),
+            RuleOp::Is => (
+                format!("{column} = ?"),
+                vec![Bind::Real(number(&rule.value)?)],
+            ),
+            RuleOp::IsNot => (
+                format!("({column} IS NULL OR {column} <> ?)"),
+                vec![Bind::Real(number(&rule.value)?)],
+            ),
+            RuleOp::AtLeast => (
+                format!("{column} >= ?"),
+                vec![Bind::Real(number(&rule.value)?)],
+            ),
+            RuleOp::AtMost => (
+                format!("{column} <= ?"),
+                vec![Bind::Real(number(&rule.value)?)],
+            ),
+            RuleOp::Above => (
+                format!("{column} > ?"),
+                vec![Bind::Real(number(&rule.value)?)],
+            ),
+            RuleOp::Below => (
+                format!("{column} < ?"),
+                vec![Bind::Real(number(&rule.value)?)],
+            ),
             RuleOp::Between => {
                 let (a, b) = (number(&rule.value)?, number(&rule.value2)?);
-                (format!("{column} BETWEEN ? AND ?"), vec![Bind::Real(a.min(b)), Bind::Real(a.max(b))])
+                (
+                    format!("{column} BETWEEN ? AND ?"),
+                    vec![Bind::Real(a.min(b)), Bind::Real(a.max(b))],
+                )
             }
             RuleOp::IsSet => (format!("{column} IS NOT NULL"), vec![]),
             RuleOp::IsNotSet => (format!("{column} IS NULL"), vec![]),
@@ -165,18 +193,37 @@ fn rule_sql(rule: &SmartRule) -> Result<(String, Vec<Bind>), String> {
     if let Some(column) = text(rule.field) {
         let is_key = rule.field == RuleField::Key;
         let value = if is_key && matches!(rule.op, RuleOp::Is | RuleOp::IsNot) {
-            normalize_key(&rule.value).ok_or_else(|| format!("Not a musical key: {}", rule.value))?
+            normalize_key(&rule.value)
+                .ok_or_else(|| format!("Not a musical key: {}", rule.value))?
         } else {
             rule.value.trim().to_owned()
         };
-        let escaped = value.replace('\\', "\\\\").replace('%', "\\%").replace('_', "\\_");
+        let escaped = value
+            .replace('\\', "\\\\")
+            .replace('%', "\\%")
+            .replace('_', "\\_");
         let like = format!("%{escaped}%");
         return Ok(match rule.op {
-            RuleOp::Is => (format!("{column} = ? COLLATE NOCASE"), vec![Bind::Text(value)]),
-            RuleOp::IsNot => (format!("COALESCE({column}, '') <> ? COLLATE NOCASE"), vec![Bind::Text(value)]),
-            RuleOp::Contains => (format!("{column} LIKE ? ESCAPE '\\'"), vec![Bind::Text(like)]),
-            RuleOp::NotContains => (format!("COALESCE({column}, '') NOT LIKE ? ESCAPE '\\'"), vec![Bind::Text(like)]),
-            RuleOp::StartsWith => (format!("{column} LIKE ? ESCAPE '\\'"), vec![Bind::Text(format!("{escaped}%"))]),
+            RuleOp::Is => (
+                format!("{column} = ? COLLATE NOCASE"),
+                vec![Bind::Text(value)],
+            ),
+            RuleOp::IsNot => (
+                format!("COALESCE({column}, '') <> ? COLLATE NOCASE"),
+                vec![Bind::Text(value)],
+            ),
+            RuleOp::Contains => (
+                format!("{column} LIKE ? ESCAPE '\\'"),
+                vec![Bind::Text(like)],
+            ),
+            RuleOp::NotContains => (
+                format!("COALESCE({column}, '') NOT LIKE ? ESCAPE '\\'"),
+                vec![Bind::Text(like)],
+            ),
+            RuleOp::StartsWith => (
+                format!("{column} LIKE ? ESCAPE '\\'"),
+                vec![Bind::Text(format!("{escaped}%"))],
+            ),
             RuleOp::IsSet => (format!("COALESCE({column}, '') <> ''"), vec![]),
             RuleOp::IsNotSet => (format!("COALESCE({column}, '') = ''"), vec![]),
             _ => return Err(bad()),
@@ -184,28 +231,59 @@ fn rule_sql(rule: &SmartRule) -> Result<(String, Vec<Bind>), String> {
     }
     let tag_exists = "EXISTS (SELECT 1 FROM library_track_tags tt JOIN library_tags t ON t.id = tt.tag_id WHERE tt.track_id = library_tracks.id";
     Ok(match (rule.field, rule.op) {
-        (RuleField::Tag, RuleOp::Is) => (format!("{tag_exists} AND t.name = ?)"), vec![Bind::Text(rule.value.trim().to_owned())]),
-        (RuleField::Tag, RuleOp::IsNot) => (format!("NOT {tag_exists} AND t.name = ?)"), vec![Bind::Text(rule.value.trim().to_owned())]),
+        (RuleField::Tag, RuleOp::Is) => (
+            format!("{tag_exists} AND t.name = ?)"),
+            vec![Bind::Text(rule.value.trim().to_owned())],
+        ),
+        (RuleField::Tag, RuleOp::IsNot) => (
+            format!("NOT {tag_exists} AND t.name = ?)"),
+            vec![Bind::Text(rule.value.trim().to_owned())],
+        ),
         (RuleField::Tag, RuleOp::IsSet) => (format!("{tag_exists})"), vec![]),
         (RuleField::Tag, RuleOp::IsNotSet) => (format!("NOT {tag_exists})"), vec![]),
-        (RuleField::LastPlayed, RuleOp::InLastDays) => ("last_played_at >= datetime('now', ?)".into(), vec![Bind::Text(days_ago(&rule.value)?)]),
+        (RuleField::LastPlayed, RuleOp::InLastDays) => (
+            "last_played_at >= datetime('now', ?)".into(),
+            vec![Bind::Text(days_ago(&rule.value)?)],
+        ),
         (RuleField::LastPlayed, RuleOp::NotInLastDays) => (
             "(last_played_at IS NULL OR last_played_at < datetime('now', ?))".into(),
             vec![Bind::Text(days_ago(&rule.value)?)],
         ),
         (RuleField::LastPlayed, RuleOp::IsSet) => ("last_played_at IS NOT NULL".into(), vec![]),
         (RuleField::LastPlayed, RuleOp::IsNotSet) => ("last_played_at IS NULL".into(), vec![]),
-        (RuleField::Added, RuleOp::InLastDays) => ("added_at >= datetime('now', ?)".into(), vec![Bind::Text(days_ago(&rule.value)?)]),
-        (RuleField::Added, RuleOp::NotInLastDays) => ("added_at < datetime('now', ?)".into(), vec![Bind::Text(days_ago(&rule.value)?)]),
-        (RuleField::LastPlayed | RuleField::Added, RuleOp::Before | RuleOp::After | RuleOp::Between) => {
-            let column = if rule.field == RuleField::Added { "added_at" } else { "last_played_at" };
+        (RuleField::Added, RuleOp::InLastDays) => (
+            "added_at >= datetime('now', ?)".into(),
+            vec![Bind::Text(days_ago(&rule.value)?)],
+        ),
+        (RuleField::Added, RuleOp::NotInLastDays) => (
+            "added_at < datetime('now', ?)".into(),
+            vec![Bind::Text(days_ago(&rule.value)?)],
+        ),
+        (
+            RuleField::LastPlayed | RuleField::Added,
+            RuleOp::Before | RuleOp::After | RuleOp::Between,
+        ) => {
+            let column = if rule.field == RuleField::Added {
+                "added_at"
+            } else {
+                "last_played_at"
+            };
             match rule.op {
-                RuleOp::Before => (format!("{column} < date(?)"), vec![Bind::Text(day(&rule.value)?)]),
-                RuleOp::After => (format!("{column} >= date(?, '+1 day')"), vec![Bind::Text(day(&rule.value)?)]),
+                RuleOp::Before => (
+                    format!("{column} < date(?)"),
+                    vec![Bind::Text(day(&rule.value)?)],
+                ),
+                RuleOp::After => (
+                    format!("{column} >= date(?, '+1 day')"),
+                    vec![Bind::Text(day(&rule.value)?)],
+                ),
                 _ => {
                     let (a, b) = (day(&rule.value)?, day(&rule.value2)?);
                     let (from, to) = if a <= b { (a, b) } else { (b, a) };
-                    (format!("{column} >= date(?) AND {column} < date(?, '+1 day')"), vec![Bind::Text(from), Bind::Text(to)])
+                    (
+                        format!("{column} >= date(?) AND {column} < date(?, '+1 day')"),
+                        vec![Bind::Text(from), Bind::Text(to)],
+                    )
                 }
             }
         }
@@ -283,7 +361,9 @@ fn clean(def: &SmartDefinition) -> Result<SmartDefinition, String> {
 
 fn name_error(err: sqlx::Error) -> String {
     match &err {
-        sqlx::Error::Database(db) if db.is_unique_violation() => "A smart playlist with that name already exists".into(),
+        sqlx::Error::Database(db) if db.is_unique_violation() => {
+            "A smart playlist with that name already exists".into()
+        }
         _ => err.to_string(),
     }
 }
@@ -297,7 +377,8 @@ fn from_row(row: &sqlx::sqlite::SqliteRow) -> Result<SmartPlaylist, String> {
             name: row.get("name"),
             match_all: row.get::<i64, _>("match_all") != 0,
             rules: serde_json::from_str(&rules).map_err(|e| e.to_string())?,
-            sort: serde_json::from_value(serde_json::Value::String(sort)).unwrap_or(SortColumn::Title),
+            sort: serde_json::from_value(serde_json::Value::String(sort))
+                .unwrap_or(SortColumn::Title),
             descending: row.get::<i64, _>("sort_descending") != 0,
             limit: row.get("max_tracks"),
         },
@@ -306,7 +387,10 @@ fn from_row(row: &sqlx::sqlite::SqliteRow) -> Result<SmartPlaylist, String> {
 }
 
 fn sort_name(sort: SortColumn) -> String {
-    serde_json::to_value(sort).ok().and_then(|v| v.as_str().map(str::to_owned)).unwrap_or_else(|| "title".into())
+    serde_json::to_value(sort)
+        .ok()
+        .and_then(|v| v.as_str().map(str::to_owned))
+        .unwrap_or_else(|| "title".into())
 }
 
 pub async fn list_smart(pool: &SqlitePool) -> Result<Vec<SmartPlaylist>, String> {
@@ -329,7 +413,11 @@ pub async fn get_smart(pool: &SqlitePool, id: &str) -> Result<SmartPlaylist, Str
     from_row(&row)
 }
 
-pub async fn save_smart(pool: &SqlitePool, id: Option<&str>, def: &SmartDefinition) -> Result<SmartPlaylist, String> {
+pub async fn save_smart(
+    pool: &SqlitePool,
+    id: Option<&str>,
+    def: &SmartDefinition,
+) -> Result<SmartPlaylist, String> {
     let def = clean(def)?;
     let rules = serde_json::to_string(&def.rules).map_err(|e| e.to_string())?;
     let id = match id {
@@ -374,29 +462,47 @@ pub async fn save_smart(pool: &SqlitePool, id: Option<&str>, def: &SmartDefiniti
 }
 
 pub async fn delete_smart(pool: &SqlitePool, id: &str) -> Result<(), String> {
-    sqlx::query("DELETE FROM library_smart_playlists WHERE id = ?").bind(id).execute(pool).await.map_err(|e| e.to_string())?;
+    sqlx::query("DELETE FROM library_smart_playlists WHERE id = ?")
+        .bind(id)
+        .execute(pool)
+        .await
+        .map_err(|e| e.to_string())?;
     Ok(())
 }
 
 fn ordering(def: &SmartDefinition) -> String {
-    order_clause(Some(&TrackSort { column: def.sort, descending: def.descending }))
+    order_clause(Some(&TrackSort {
+        column: def.sort,
+        descending: def.descending,
+    }))
 }
 
 /// Number of tracks a definition matches right now (limit applied).
 pub async fn count_matches(pool: &SqlitePool, def: &SmartDefinition) -> Result<i64, String> {
     let (where_sql, binds) = where_sql(def)?;
     let sql = format!("SELECT COUNT(*) FROM library_tracks {where_sql}");
-    let total: i64 = bind_values!(sqlx::query(&sql), binds).fetch_one(pool).await.map_err(|e| e.to_string())?.get(0);
+    let total: i64 = bind_values!(sqlx::query(&sql), binds)
+        .fetch_one(pool)
+        .await
+        .map_err(|e| e.to_string())?
+        .get(0);
     Ok(def.limit.map_or(total, |limit| total.min(limit)))
 }
 
 /// One page (100) of the live result, in the definition's sort.
-pub async fn evaluate_page(pool: &SqlitePool, def: &SmartDefinition, offset: i64) -> Result<LibraryPage, String> {
+pub async fn evaluate_page(
+    pool: &SqlitePool,
+    def: &SmartDefinition,
+    offset: i64,
+) -> Result<LibraryPage, String> {
     let total = count_matches(pool, def).await?;
     let (where_sql, binds) = where_sql(def)?;
     let offset = offset.max(0);
     let remaining = (total - offset).clamp(0, 100);
-    let sql = format!("SELECT * FROM library_tracks {where_sql} {} LIMIT ? OFFSET ?", ordering(def));
+    let sql = format!(
+        "SELECT * FROM library_tracks {where_sql} {} LIMIT ? OFFSET ?",
+        ordering(def)
+    );
     let tracks = bind_values!(sqlx::query_as::<_, LibraryTrack>(&sql), binds)
         .bind(remaining)
         .bind(offset)
@@ -410,7 +516,10 @@ pub async fn evaluate_page(pool: &SqlitePool, def: &SmartDefinition, offset: i64
 pub async fn evaluate_ids(pool: &SqlitePool, def: &SmartDefinition) -> Result<Vec<String>, String> {
     let (where_sql, binds) = where_sql(def)?;
     let limit = def.limit.unwrap_or(MAX_RESULT).min(MAX_RESULT);
-    let sql = format!("SELECT id FROM library_tracks {where_sql} {} LIMIT ?", ordering(def));
+    let sql = format!(
+        "SELECT id FROM library_tracks {where_sql} {} LIMIT ?",
+        ordering(def)
+    );
     let rows = bind_values!(sqlx::query_scalar::<_, String>(&sql), binds)
         .bind(limit)
         .fetch_all(pool)
@@ -436,17 +545,30 @@ struct Cached<T> {
     valid_until: Option<i64>,
 }
 
-async fn cache_key(pool: &SqlitePool, def: &SmartDefinition, extra: &str) -> Result<String, String> {
+async fn cache_key(
+    pool: &SqlitePool,
+    def: &SmartDefinition,
+    extra: &str,
+) -> Result<String, String> {
     let version = super::changes::change_version(pool).await?;
     let rules = serde_json::to_string(&def.rules).map_err(|e| e.to_string())?;
-    Ok(format!("{version}|{}|{}|{}|{:?}|{rules}|{extra}", def.match_all, sort_name(def.sort), def.descending, def.limit))
+    Ok(format!(
+        "{version}|{}|{}|{}|{:?}|{rules}|{extra}",
+        def.match_all,
+        sort_name(def.sort),
+        def.descending,
+        def.limit
+    ))
 }
 
 /// The last second at which every "within the last N days" rule still
 /// matches what it matches now: the oldest track inside a window drops out
 /// right after it. `None` when the definition has no such rule, or no track
 /// is inside the window (only a write can bring one in).
-async fn rolling_valid_until(pool: &SqlitePool, def: &SmartDefinition) -> Result<Option<i64>, String> {
+async fn rolling_valid_until(
+    pool: &SqlitePool,
+    def: &SmartDefinition,
+) -> Result<Option<i64>, String> {
     let mut until: Option<i64> = None;
     for rule in &def.rules {
         if !matches!(rule.op, RuleOp::InLastDays | RuleOp::NotInLastDays) {
@@ -473,7 +595,10 @@ async fn rolling_valid_until(pool: &SqlitePool, def: &SmartDefinition) -> Result
     Ok(until)
 }
 
-fn cached<T: Clone>(map: &std::sync::Mutex<std::collections::HashMap<String, Cached<T>>>, key: &str) -> Option<T> {
+fn cached<T: Clone>(
+    map: &std::sync::Mutex<std::collections::HashMap<String, Cached<T>>>,
+    key: &str,
+) -> Option<T> {
     let map = map.lock().unwrap();
     let entry = map.get(key)?;
     match entry.valid_until {
@@ -482,17 +607,33 @@ fn cached<T: Clone>(map: &std::sync::Mutex<std::collections::HashMap<String, Cac
     }
 }
 
-fn remember<T: Clone>(map: &std::sync::Mutex<std::collections::HashMap<String, Cached<T>>>, key: String, value: &T, valid_until: Option<i64>) {
+fn remember<T: Clone>(
+    map: &std::sync::Mutex<std::collections::HashMap<String, Cached<T>>>,
+    key: String,
+    value: &T,
+    valid_until: Option<i64>,
+) {
     let mut map = map.lock().unwrap();
     if map.len() >= MAX_CACHED {
         map.clear();
     }
-    map.insert(key, Cached { value: value.clone(), valid_until });
+    map.insert(
+        key,
+        Cached {
+            value: value.clone(),
+            valid_until,
+        },
+    );
 }
 
 impl SmartCache {
     /// `evaluate_page`, served from the cache while nothing changed.
-    pub async fn page(&self, pool: &SqlitePool, def: &SmartDefinition, offset: i64) -> Result<LibraryPage, String> {
+    pub async fn page(
+        &self,
+        pool: &SqlitePool,
+        def: &SmartDefinition,
+        offset: i64,
+    ) -> Result<LibraryPage, String> {
         let key = cache_key(pool, def, &offset.to_string()).await?;
         if let Some(page) = cached(&self.pages, &key) {
             return Ok(page);
@@ -504,7 +645,11 @@ impl SmartCache {
     }
 
     /// `evaluate_ids`, served from the cache while nothing changed.
-    pub async fn ids(&self, pool: &SqlitePool, def: &SmartDefinition) -> Result<Vec<String>, String> {
+    pub async fn ids(
+        &self,
+        pool: &SqlitePool,
+        def: &SmartDefinition,
+    ) -> Result<Vec<String>, String> {
         let key = cache_key(pool, def, "ids").await?;
         if let Some(ids) = cached(&self.ids, &key) {
             return Ok(ids);
@@ -535,7 +680,11 @@ pub async fn smart_list(app: tauri::AppHandle) -> Result<Vec<SmartPlaylist>, Str
 
 #[tauri::command]
 #[specta::specta]
-pub async fn smart_save(app: tauri::AppHandle, id: Option<String>, definition: SmartDefinition) -> Result<SmartPlaylist, String> {
+pub async fn smart_save(
+    app: tauri::AppHandle,
+    id: Option<String>,
+    definition: SmartDefinition,
+) -> Result<SmartPlaylist, String> {
     save_smart(&pool(&app).await?, id.as_deref(), &definition).await
 }
 
@@ -558,9 +707,16 @@ pub async fn smart_evaluate(
     let pool = pool(&app).await?;
     let def = match definition {
         Some(def) => def,
-        None => get_smart(&pool, &id.ok_or("Missing smart playlist id")?).await?.definition,
+        None => {
+            get_smart(&pool, &id.ok_or("Missing smart playlist id")?)
+                .await?
+                .definition
+        }
     };
-    app.state::<LibraryState>().smart_cache.page(&pool, &def, i64::from(offset)).await
+    app.state::<LibraryState>()
+        .smart_cache
+        .page(&pool, &def, i64::from(offset))
+        .await
 }
 
 #[tauri::command]
@@ -568,12 +724,18 @@ pub async fn smart_evaluate(
 pub async fn smart_track_ids(app: tauri::AppHandle, id: String) -> Result<Vec<String>, String> {
     let pool = pool(&app).await?;
     let def = get_smart(&pool, &id).await?.definition;
-    app.state::<LibraryState>().smart_cache.ids(&pool, &def).await
+    app.state::<LibraryState>()
+        .smart_cache
+        .ids(&pool, &def)
+        .await
 }
 
 #[tauri::command]
 #[specta::specta]
-pub async fn smart_snapshot(app: tauri::AppHandle, id: String, name: String) -> Result<PlaylistSummary, String> {
+pub async fn smart_snapshot(
+    app: tauri::AppHandle,
+    id: String,
+    name: String,
+) -> Result<PlaylistSummary, String> {
     snapshot(&pool(&app).await?, &id, &name).await
 }
-

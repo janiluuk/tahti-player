@@ -28,7 +28,7 @@ type TagsChoice = '' | 'set' | 'clear';
 type PinnedChoice = '' | 'on' | 'off';
 
 export function SoundsBulkEditDialog({ state }: { state: StudioSoundsState }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const { bulkEditOpen, setBulkEditOpen, selectedIds, applyBulkEdit, facets } =
     state;
   const [genre, setGenre] = useState('');
@@ -163,7 +163,7 @@ export function SoundsBulkEditDialog({ state }: { state: StudioSoundsState }) {
                 id: value,
                 label:
                   value === 'Other'
-                    ? t('soundsBulkEditDialogBatch31.otherGenre')
+                    ? t('studio:soundsBulkEditDialogBatch31.otherGenre')
                     : value,
               })),
             ]}

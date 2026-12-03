@@ -9,14 +9,14 @@ import { EpisodeEditorRow } from './EpisodeEditorRow';
 import type { ShowDetailState } from './useShowDetail';
 
 export function EpisodesTab({ state }: { state: ShowDetailState }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const { episodes, setEpisodes, episodesLoadError, reload, setCreateOpen } =
     state;
 
   return (
     <StudioPanel
-      title={t('episodesTab.allEpisodes')}
-      description={t('episodesTab.editEveryEpisodeAndReview')}
+      title={t('studio:episodesTab.allEpisodes')}
+      description={t('studio:episodesTab.editEveryEpisodeAndReview')}
     >
       {episodesLoadError ? (
         <PageError

@@ -27,17 +27,19 @@ export function ReleaseFingerprintPanel({
   onUploadAudio,
   onTrackFingerprintUpdated,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const fingerprintable = tracks.filter((track) => track.sourceKey);
   return (
     <StudioPanel
-      title={t('studioReleaseDetail.fingerprintTitle')}
-      description={t('studioReleaseDetail.fingerprintDescription')}
+      title={t('studio:studioReleaseDetail.fingerprintTitle')}
+      description={t('studio:studioReleaseDetail.fingerprintDescription')}
     >
       {fingerprintable.length === 0 ? (
         <PageEmpty
-          title={t('studioReleaseDetail.fingerprintNoAudioTitle')}
-          description={t('studioReleaseDetail.fingerprintNoAudioDescription')}
+          title={t('studio:studioReleaseDetail.fingerprintNoAudioTitle')}
+          description={t(
+            'studio:studioReleaseDetail.fingerprintNoAudioDescription',
+          )}
           action={
             <Button size="sm" variant="secondary" onClick={onUploadAudio}>
               <UploadIcon size={16} aria-hidden />

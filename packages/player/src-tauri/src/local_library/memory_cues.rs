@@ -59,7 +59,10 @@ pub fn normalize(cue: &MemoryCue) -> Result<MemoryCue, String> {
     })
 }
 
-pub async fn memory_cues(conn: &mut SqliteConnection, track_id: &str) -> Result<Vec<MemoryCue>, String> {
+pub async fn memory_cues(
+    conn: &mut SqliteConnection,
+    track_id: &str,
+) -> Result<Vec<MemoryCue>, String> {
     let rows = sqlx::query(
         "SELECT id, position, loop_end, label, color, source FROM library_memory_cues WHERE track_id = ?
          ORDER BY position, IFNULL(loop_end, -1)",
@@ -85,7 +88,11 @@ pub async fn memory_cues(conn: &mut SqliteConnection, track_id: &str) -> Result<
 /// so a bad cue changes nothing. A cue or loop at a position the track already
 /// has (same start and end) is left as it is, which makes imports idempotent.
 /// Returns how many were written.
-pub async fn add_memory_cues(conn: &mut SqliteConnection, track_id: &str, cues: &[MemoryCue]) -> Result<usize, String> {
+pub async fn add_memory_cues(
+    conn: &mut SqliteConnection,
+    track_id: &str,
+    cues: &[MemoryCue],
+) -> Result<usize, String> {
     let normalized = cues.iter().map(normalize).collect::<Result<Vec<_>, _>>()?;
     let exists: Option<i64> = sqlx::query_scalar("SELECT 1 FROM library_tracks WHERE id = ?")
         .bind(track_id)
@@ -116,18 +123,28 @@ pub async fn add_memory_cues(conn: &mut SqliteConnection, track_id: &str, cues: 
 }
 
 /// Makes `cues` the track's whole set (undo, backup restore).
-pub async fn replace_memory_cues(conn: &mut SqliteConnection, track_id: &str, cues: &[MemoryCue]) -> Result<(), String> {
+pub async fn replace_memory_cues(
+    conn: &mut SqliteConnection,
+    track_id: &str,
+    cues: &[MemoryCue],
+) -> Result<(), String> {
     let normalized = cues.iter().map(normalize).collect::<Result<Vec<_>, _>>()?;
     sqlx::query("DELETE FROM library_memory_cues WHERE track_id = ?")
         .bind(track_id)
         .execute(&mut *conn)
         .await
         .map_err(|e| e.to_string())?;
-    add_memory_cues(conn, track_id, &normalized).await.map(|_| ())
+    add_memory_cues(conn, track_id, &normalized)
+        .await
+        .map(|_| ())
 }
 
 /// Removes one cue. Returns the track's cues as they were, for undo.
-pub async fn delete_memory_cue(conn: &mut SqliteConnection, track_id: &str, cue_id: i64) -> Result<Vec<MemoryCue>, String> {
+pub async fn delete_memory_cue(
+    conn: &mut SqliteConnection,
+    track_id: &str,
+    cue_id: i64,
+) -> Result<Vec<MemoryCue>, String> {
     let previous = memory_cues(&mut *conn, track_id).await?;
     sqlx::query("DELETE FROM library_memory_cues WHERE track_id = ? AND id = ?")
         .bind(track_id)
@@ -140,15 +157,26 @@ pub async fn delete_memory_cue(conn: &mut SqliteConnection, track_id: &str, cue_
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_memory_cues(app: tauri::AppHandle, id: String) -> Result<Vec<MemoryCue>, String> {
-    let mut conn = pool(&app).await?.acquire().await.map_err(|e| e.to_string())?;
+pub async fn library_memory_cues(
+    app: tauri::AppHandle,
+    id: String,
+) -> Result<Vec<MemoryCue>, String> {
+    let mut conn = pool(&app)
+        .await?
+        .acquire()
+        .await
+        .map_err(|e| e.to_string())?;
     memory_cues(&mut conn, &id).await
 }
 
 /// Adds a memory cue or saved loop; returns the track's cues as they were, for undo.
 #[tauri::command]
 #[specta::specta]
-pub async fn library_add_memory_cue(app: tauri::AppHandle, id: String, cue: MemoryCue) -> Result<Vec<MemoryCue>, String> {
+pub async fn library_add_memory_cue(
+    app: tauri::AppHandle,
+    id: String,
+    cue: MemoryCue,
+) -> Result<Vec<MemoryCue>, String> {
     let mut tx = pool(&app).await?.begin().await.map_err(|e| e.to_string())?;
     let previous = memory_cues(&mut tx, &id).await?;
     add_memory_cues(&mut tx, &id, &[cue]).await?;
@@ -158,15 +186,27 @@ pub async fn library_add_memory_cue(app: tauri::AppHandle, id: String, cue: Memo
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_delete_memory_cue(app: tauri::AppHandle, id: String, cue_id: u32) -> Result<Vec<MemoryCue>, String> {
-    let mut conn = pool(&app).await?.acquire().await.map_err(|e| e.to_string())?;
+pub async fn library_delete_memory_cue(
+    app: tauri::AppHandle,
+    id: String,
+    cue_id: u32,
+) -> Result<Vec<MemoryCue>, String> {
+    let mut conn = pool(&app)
+        .await?
+        .acquire()
+        .await
+        .map_err(|e| e.to_string())?;
     delete_memory_cue(&mut conn, &id, i64::from(cue_id)).await
 }
 
 /// Puts back a set returned by an add/delete (undo).
 #[tauri::command]
 #[specta::specta]
-pub async fn library_restore_memory_cues(app: tauri::AppHandle, id: String, cues: Vec<MemoryCue>) -> Result<(), String> {
+pub async fn library_restore_memory_cues(
+    app: tauri::AppHandle,
+    id: String,
+    cues: Vec<MemoryCue>,
+) -> Result<(), String> {
     let mut tx = pool(&app).await?.begin().await.map_err(|e| e.to_string())?;
     replace_memory_cues(&mut tx, &id, &cues).await?;
     tx.commit().await.map_err(|e| e.to_string())
@@ -179,11 +219,20 @@ mod tests {
     use crate::local_library::{import_paths, list};
 
     fn cue(position: f64, loop_end: Option<f64>) -> MemoryCue {
-        MemoryCue { id: 0, position, loop_end, label: String::new(), color: String::new(), source: "user".into() }
+        MemoryCue {
+            id: 0,
+            position,
+            loop_end,
+            label: String::new(),
+            color: String::new(),
+            source: "user".into(),
+        }
     }
 
     fn shape(cues: &[MemoryCue]) -> Vec<(f64, Option<f64>, &str)> {
-        cues.iter().map(|c| (c.position, c.loop_end, c.source.as_str())).collect()
+        cues.iter()
+            .map(|c| (c.position, c.loop_end, c.source.as_str()))
+            .collect()
     }
 
     async fn one_track() -> (sqlx::SqlitePool, String, tempfile::TempDir) {
@@ -200,11 +249,34 @@ mod tests {
     async fn adds_cues_and_loops_once_per_position() {
         let (pool, id, _dir) = one_track().await;
         let mut conn = pool.acquire().await.unwrap();
-        let named = MemoryCue { label: " Break ".into(), color: "#00FF00".into(), ..cue(64.50049, None) };
-        assert_eq!(add_memory_cues(&mut conn, &id, &[named, cue(90.0, Some(94.0)), cue(1.0, None)]).await.unwrap(), 3);
+        let named = MemoryCue {
+            label: " Break ".into(),
+            color: "#00FF00".into(),
+            ..cue(64.50049, None)
+        };
+        assert_eq!(
+            add_memory_cues(
+                &mut conn,
+                &id,
+                &[named, cue(90.0, Some(94.0)), cue(1.0, None)]
+            )
+            .await
+            .unwrap(),
+            3
+        );
         let stored = memory_cues(&mut conn, &id).await.unwrap();
-        assert_eq!(shape(&stored), [(1.0, None, "user"), (64.5, None, "user"), (90.0, Some(94.0), "user")]);
-        assert_eq!((stored[1].label.as_str(), stored[1].color.as_str()), ("Break", "#00ff00"));
+        assert_eq!(
+            shape(&stored),
+            [
+                (1.0, None, "user"),
+                (64.5, None, "user"),
+                (90.0, Some(94.0), "user")
+            ]
+        );
+        assert_eq!(
+            (stored[1].label.as_str(), stored[1].color.as_str()),
+            ("Break", "#00ff00")
+        );
         assert!(stored.iter().all(|c| c.id > 0));
 
         // The same positions again (memory cue and loop) write nothing; a loop
@@ -224,27 +296,53 @@ mod tests {
             vec![cue(1.0, None), cue(5.0, Some(5.0))],
             vec![cue(1.0, None), cue(5.0, Some(4.0))],
             vec![cue(1.0, None), cue(5.0, Some(f64::INFINITY))],
-            vec![cue(1.0, None), MemoryCue { color: "red".into(), ..cue(2.0, None) }],
+            vec![
+                cue(1.0, None),
+                MemoryCue {
+                    color: "red".into(),
+                    ..cue(2.0, None)
+                },
+            ],
         ] {
-            assert!(add_memory_cues(&mut conn, &id, &bad).await.is_err(), "{bad:?}");
+            assert!(
+                add_memory_cues(&mut conn, &id, &bad).await.is_err(),
+                "{bad:?}"
+            );
         }
         assert!(memory_cues(&mut conn, &id).await.unwrap().is_empty());
-        assert!(add_memory_cues(&mut conn, "nope", &[cue(1.0, None)]).await.is_err());
+        assert!(add_memory_cues(&mut conn, "nope", &[cue(1.0, None)])
+            .await
+            .is_err());
     }
 
     #[tokio::test]
     async fn delete_returns_the_set_for_undo_and_cues_go_with_the_track() {
         let (pool, id, _dir) = one_track().await;
         let mut conn = pool.acquire().await.unwrap();
-        add_memory_cues(&mut conn, &id, &[cue(1.0, None), cue(8.0, Some(16.0))]).await.unwrap();
+        add_memory_cues(&mut conn, &id, &[cue(1.0, None), cue(8.0, Some(16.0))])
+            .await
+            .unwrap();
         let loop_id = memory_cues(&mut conn, &id).await.unwrap()[1].id;
         let before = delete_memory_cue(&mut conn, &id, loop_id).await.unwrap();
-        assert_eq!(shape(&memory_cues(&mut conn, &id).await.unwrap()), [(1.0, None, "user")]);
+        assert_eq!(
+            shape(&memory_cues(&mut conn, &id).await.unwrap()),
+            [(1.0, None, "user")]
+        );
         replace_memory_cues(&mut conn, &id, &before).await.unwrap();
-        assert_eq!(shape(&memory_cues(&mut conn, &id).await.unwrap()), shape(&before));
+        assert_eq!(
+            shape(&memory_cues(&mut conn, &id).await.unwrap()),
+            shape(&before)
+        );
 
-        sqlx::query("DELETE FROM library_tracks WHERE id = ?").bind(&id).execute(&mut *conn).await.unwrap();
-        let left: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM library_memory_cues").fetch_one(&mut *conn).await.unwrap();
+        sqlx::query("DELETE FROM library_tracks WHERE id = ?")
+            .bind(&id)
+            .execute(&mut *conn)
+            .await
+            .unwrap();
+        let left: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM library_memory_cues")
+            .fetch_one(&mut *conn)
+            .await
+            .unwrap();
         assert_eq!(left, 0);
     }
 }

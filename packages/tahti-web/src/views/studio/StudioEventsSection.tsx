@@ -31,7 +31,7 @@ import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
 
 /** The events filter of Studio → Broadcast → Schedule (`?show=events`). */
 export function StudioEventsSection() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [pendingRemove, setPendingRemove] = useState<ArtistEvent | null>(null);
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as { tab?: string };
@@ -65,12 +65,12 @@ export function StudioEventsSection() {
   const renderEvents = (items: ArtistEvent[], withCreate = false) =>
     items.length === 0 ? (
       <PageEmpty
-        title={t('studioEvents.empty')}
+        title={t('studio:studioEvents.empty')}
         action={
           withCreate ? (
             <ButtonLink to="/studio/events/new" size="sm" variant="secondary">
               <CalendarPlusIcon size={16} aria-hidden />
-              {t('studioEvents.addEvent')}
+              {t('studio:studioEvents.addEvent')}
             </ButtonLink>
           ) : undefined
         }
@@ -141,7 +141,7 @@ export function StudioEventsSection() {
                   aria-hidden
                   className="text-accent-red-strong mr-1.5"
                 />
-                {t('studioEvents.remove')}
+                {t('studio:studioEvents.remove')}
               </Button>
             </div>
           </li>
@@ -168,15 +168,15 @@ export function StudioEventsSection() {
         items={[
           {
             id: 'upcoming',
-            label: t('studioEvents.upcoming'),
+            label: t('studio:studioEvents.upcoming'),
             icon: <CalendarClockIcon size={14} />,
             content: (
               <StudioPanel
-                title={t('studioEvents.upcomingTitle')}
-                description={t('studioEvents.upcomingDescription')}
+                title={t('studio:studioEvents.upcomingTitle')}
+                description={t('studio:studioEvents.upcomingDescription')}
               >
                 {loading ? (
-                  <PageLoading label={t('studioEvents.loading')} />
+                  <PageLoading label={t('studio:studioEvents.loading')} />
                 ) : (
                   renderEvents(upcomingEvents, true)
                 )}
@@ -185,15 +185,15 @@ export function StudioEventsSection() {
           },
           {
             id: 'past',
-            label: t('studioEvents.past'),
+            label: t('studio:studioEvents.past'),
             icon: <HistoryIcon size={14} />,
             content: (
               <StudioPanel
-                title={t('studioEvents.pastTitle')}
-                description={t('studioEvents.pastDescription')}
+                title={t('studio:studioEvents.pastTitle')}
+                description={t('studio:studioEvents.pastDescription')}
               >
                 {loading ? (
-                  <PageLoading label={t('studioEvents.loading')} />
+                  <PageLoading label={t('studio:studioEvents.loading')} />
                 ) : (
                   renderEvents(pastEvents)
                 )}
@@ -219,13 +219,13 @@ export function StudioEventsSection() {
         isOpen={pendingRemove !== null}
         title={
           pendingRemove
-            ? t('studioEvents.removeConfirmTitleNamed', {
+            ? t('studio:studioEvents.removeConfirmTitleNamed', {
                 title: pendingRemove.title,
               })
-            : t('studioEvents.removeConfirmTitle')
+            : t('studio:studioEvents.removeConfirmTitle')
         }
-        description={t('studioEvents.removeConfirmDescription')}
-        confirmLabel={t('studioEvents.remove')}
+        description={t('studio:studioEvents.removeConfirmDescription')}
+        confirmLabel={t('studio:studioEvents.remove')}
         destructive
         onCancel={() => setPendingRemove(null)}
         onConfirm={() => {

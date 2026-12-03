@@ -243,7 +243,9 @@ pub(super) async fn run_jobs(
 /// How many unfinished imports are waiting (files and jobs), or `None`.
 #[tauri::command]
 #[specta::specta]
-pub async fn library_import_pending(app: tauri::AppHandle) -> Result<Option<PendingImport>, String> {
+pub async fn library_import_pending(
+    app: tauri::AppHandle,
+) -> Result<Option<PendingImport>, String> {
     pending_imports(&pool(&app).await?).await
 }
 

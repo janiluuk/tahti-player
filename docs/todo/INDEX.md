@@ -78,6 +78,8 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open    | [pattern-detection-grants-ui.md](pattern-detection-grants-ui.md) | Board grant preview anomaly chips + PATTERN_FRAUD_ALERT activity; left: org notify + formal appeal API |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
 | open    | [next-50-batch-2026-12.md](next-50-batch-2026-12.md) | New Next 50 engineering batch (2026-12): decisions, appeal, CI/e2e, media, ops scripts, retention |
+| partial | [next-30-batch-2026-12.md](next-30-batch-2026-12.md) | Next 30 after 0.0.511: SPA e2e/Studio i18n/CSRF shipped in 0.0.512; left: org OpenAPI/TestContext + private HLS spike |
+| partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Playlist-file import + snappier desktop library lists (0.0.512); left: scroll check on release build |
 | partial | [next-40-batch-2026-12.md](next-40-batch-2026-12.md) | Next 40 engineering batch (2026-12): 16 of 40 slices shipped (docs, scripts, ops wraps, org defaults); left: SPA e2e ports, Studio i18n split, OpenAPI/TestContext, retention worker |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
 | partial | [events-import-daily.md](events-import-daily.md) | Helsinki, Espoo and Vantaa sources, ranking, multi-night fold and a three-failure alert built (tahti-org `feat/s30-slices`); left: one production run, curated-label decision |
@@ -126,6 +128,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | blocked | [desktop-smart-playlists.md](desktop-smart-playlists.md) | Manual check on real 10k+ desktop library |
 | blocked | [import-provider-set-to-native-library.md](import-provider-set-to-native-library.md) | Manual desktop run vs real hearthis.at / SoundCloud |
 | partial | [desktop-ui-slowness.md](desktop-ui-slowness.md) | Ambient backdrop cheap path + softer PlayerBar blur (2026-11-19); waiting on the user's scroll check |
+| partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Playlist files from Traktor through Rekordbox and VirtualDJ; list count runs with the page. Left: release-app scroll check, Rekordbox database, Engine DJ |
 
 ## Fold rule (copy into CLAUDE / chat)
 

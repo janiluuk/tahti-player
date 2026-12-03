@@ -32,7 +32,7 @@ import { StudioGate } from '../../components/StudioGate';
 import { StudioPanel } from '../../components/StudioPanel';
 
 export function StudioEventView({ eventId }: { eventId: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [event, setEvent] = useState<ArtistEvent | null | undefined>(undefined);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [tagging, setTagging] = useState(false);
@@ -55,14 +55,14 @@ export function StudioEventView({ eventId }: { eventId: string }) {
     <StudioGate>
       <div className="studio-page-layout relative mx-auto flex max-w-3xl flex-col gap-6">
         <Tooltip
-          content={t('studioEventView.backToEvents')}
+          content={t('studio:studioEventView.backToEvents')}
           side="right"
           wrapperClassName={backButtonCornerClassName}
         >
           <BackButtonLink
             to="/studio/schedule"
             search={{ show: 'events' }}
-            aria-label={t('studioEventView.backToEvents')}
+            aria-label={t('studio:studioEventView.backToEvents')}
           />
         </Tooltip>
         {event === undefined ? (
@@ -77,13 +77,13 @@ export function StudioEventView({ eventId }: { eventId: string }) {
               <EditIconLink
                 to="/studio/events/$eventId/edit"
                 params={{ eventId: event.id }}
-                label={t('studioEventViewLabels.editTitle', {
+                label={t('studio:studioEventViewLabels.editTitle', {
                   title: event.title,
                 })}
               />
             }
           >
-            <StudioPanel title={t('studioEventView.eventDetails')}>
+            <StudioPanel title={t('studio:studioEventView.eventDetails')}>
               <EventCard
                 event={event}
                 showPendingTags

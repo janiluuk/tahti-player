@@ -97,7 +97,7 @@ export function useShowDetail(id: string) {
         setShowLoadError(
           err instanceof Error
             ? err.message
-            : i18n.t('web:useShowDetailLeftovers.couldNotLoadShow'),
+            : i18n.t('studio:useShowDetailLeftovers.couldNotLoadShow'),
         );
         toast.error(i18n.t('web:toasts.couldNotLoadShow'));
       })
@@ -112,7 +112,7 @@ export function useShowDetail(id: string) {
         setEpisodesLoadError(
           err instanceof Error
             ? err.message
-            : i18n.t('web:useShowDetailLeftovers.couldNotLoadEpisodes'),
+            : i18n.t('studio:useShowDetailLeftovers.couldNotLoadEpisodes'),
         );
         toast.error(i18n.t('web:toasts.couldNotLoadEpisodes'));
       });
@@ -128,7 +128,7 @@ export function useShowDetail(id: string) {
         setBookingsLoadError(
           err instanceof Error
             ? err.message
-            : i18n.t('web:useShowDetailLeftovers.couldNotLoadBookings'),
+            : i18n.t('studio:useShowDetailLeftovers.couldNotLoadBookings'),
         );
       });
   };
@@ -212,7 +212,7 @@ export function useShowDetail(id: string) {
       toast.error(
         error instanceof Error
           ? error.message
-          : i18n.t('web:useShowDetailLeftovers.couldNotSaveShow'),
+          : i18n.t('studio:useShowDetailLeftovers.couldNotSaveShow'),
       );
     } finally {
       setSavingMeta(false);

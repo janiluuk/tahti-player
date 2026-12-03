@@ -75,7 +75,10 @@ struct Candidate {
 }
 
 fn skip(path: &str, reason: &str) -> WriteSkip {
-    WriteSkip { path: path.to_owned(), reason: reason.to_owned() }
+    WriteSkip {
+        path: path.to_owned(),
+        reason: reason.to_owned(),
+    }
 }
 
 async fn classify(
@@ -99,29 +102,43 @@ async fn classify(
         // Older rows may carry the extension's format; writing FLAC tags into
         // a WAV named `.flac` would corrupt it, so the file itself decides.
         let format = metadata::detect_format(Path::new(&path), &recorded);
-        let edits: Vec<(EditField, String)> = sqlx::query("SELECT field, value FROM library_track_overrides WHERE track_id=?")
-            .bind(id)
-            .fetch_all(pool)
-            .await
-            .map_err(|e| e.to_string())?
-            .into_iter()
-            .filter_map(|r| {
-                let column: String = r.get(0);
-                EditField::ALL.into_iter().find(|f| f.column() == column).map(|f| (f, r.get::<String, _>(1)))
-            })
-            .collect();
+        let edits: Vec<(EditField, String)> =
+            sqlx::query("SELECT field, value FROM library_track_overrides WHERE track_id=?")
+                .bind(id)
+                .fetch_all(pool)
+                .await
+                .map_err(|e| e.to_string())?
+                .into_iter()
+                .filter_map(|r| {
+                    let column: String = r.get(0);
+                    EditField::ALL
+                        .into_iter()
+                        .find(|f| f.column() == column)
+                        .map(|f| (f, r.get::<String, _>(1)))
+                })
+                .collect();
         if edits.is_empty() {
             no_edits += 1;
             continue;
         }
         if !WRITABLE_FORMATS.contains(&format.to_ascii_lowercase().as_str()) {
-            skipped.push(skip(&path, &format!("{} files can't be written yet", format.to_uppercase())));
+            skipped.push(skip(
+                &path,
+                &format!("{} files can't be written yet", format.to_uppercase()),
+            ));
             continue;
         }
         match std::fs::metadata(&path) {
             Err(_) => skipped.push(skip(&path, "The file is missing")),
-            Ok(meta) if meta.permissions().readonly() => skipped.push(skip(&path, "The file is read-only")),
-            Ok(_) => ok.push(Candidate { id: id.clone(), path: PathBuf::from(path), format: format.to_ascii_lowercase(), edits }),
+            Ok(meta) if meta.permissions().readonly() => {
+                skipped.push(skip(&path, "The file is read-only"))
+            }
+            Ok(_) => ok.push(Candidate {
+                id: id.clone(),
+                path: PathBuf::from(path),
+                format: format.to_ascii_lowercase(),
+                edits,
+            }),
         }
     }
     Ok((ok, no_edits, skipped))
@@ -181,18 +198,29 @@ fn read_tagged(path: &Path) -> lofty::error::Result<TaggedFile> {
 }
 
 /// Copies `path` to a temp file, tags the copy, verifies it, and swaps it in.
-fn write_one(path: &Path, format: &str, edits: &[(EditField, String)], keep_backup: bool) -> Result<Vec<EditField>, String> {
+fn write_one(
+    path: &Path,
+    format: &str,
+    edits: &[(EditField, String)],
+    keep_backup: bool,
+) -> Result<Vec<EditField>, String> {
     let dir = path.parent().ok_or("No folder")?;
-    let stem = path.file_stem().and_then(|s| s.to_str()).ok_or("Bad file name")?;
+    let stem = path
+        .file_stem()
+        .and_then(|s| s.to_str())
+        .ok_or("Bad file name")?;
     let extension = path.extension().and_then(|s| s.to_str()).unwrap_or(format);
     let temp = dir.join(format!("{stem}.tahti-tmp.{extension}"));
     let result = (|| -> Result<Vec<EditField>, String> {
         std::fs::copy(path, &temp).map_err(|e| format!("Could not copy the file: {e}"))?;
-        let mut tagged = read_tagged(&temp)
-            .map_err(|e| format!("Could not read the tags: {e}"))?;
+        let mut tagged = read_tagged(&temp).map_err(|e| format!("Could not read the tags: {e}"))?;
         // FLAC: its own tag. WAV: RIFF INFO (the tag the importer reads),
         // plus any ID3v2 chunk already in the file so the two never disagree.
-        let main = if format == "wav" { TagType::RiffInfo } else { tagged.primary_tag_type() };
+        let main = if format == "wav" {
+            TagType::RiffInfo
+        } else {
+            tagged.primary_tag_type()
+        };
         if tagged.tag(main).is_none() {
             tagged.insert_tag(Tag::new(main));
         }
@@ -208,7 +236,8 @@ fn write_one(path: &Path, format: &str, edits: &[(EditField, String)], keep_back
         // Verify: the tagged copy must parse, keep the same audio properties
         // and hold what we wrote.
         let before = read_tagged(path).map_err(|e| e.to_string())?;
-        let after = read_tagged(&temp).map_err(|e| format!("The tagged copy did not verify: {e}"))?;
+        let after =
+            read_tagged(&temp).map_err(|e| format!("The tagged copy did not verify: {e}"))?;
         if before.properties().duration() != after.properties().duration()
             || before.properties().sample_rate() != after.properties().sample_rate()
         {
@@ -224,7 +253,9 @@ fn write_one(path: &Path, format: &str, edits: &[(EditField, String)], keep_back
                 EditField::Title => written.title().map(|v| v.to_string()),
                 EditField::Artist => written.artist().map(|v| v.to_string()),
                 EditField::Album => written.album().map(|v| v.to_string()),
-                EditField::AlbumArtist => written.get_string(&ItemKey::AlbumArtist).map(str::to_owned),
+                EditField::AlbumArtist => {
+                    written.get_string(&ItemKey::AlbumArtist).map(str::to_owned)
+                }
                 EditField::Genre => written.genre().map(|v| v.to_string()),
                 EditField::Composer => written.get_string(&ItemKey::Composer).map(str::to_owned),
                 EditField::Comment => written.comment().map(|v| v.to_string()),
@@ -236,7 +267,10 @@ fn write_one(path: &Path, format: &str, edits: &[(EditField, String)], keep_back
             if got.is_empty() && !value.is_empty() {
                 unsupported.push(*field);
             } else if got != *value {
-                return Err(format!("The saved {} did not read back as written.", field.column()));
+                return Err(format!(
+                    "The saved {} did not read back as written.",
+                    field.column()
+                ));
             }
         }
         if keep_backup {
@@ -246,7 +280,8 @@ fn write_one(path: &Path, format: &str, edits: &[(EditField, String)], keep_back
                 backup = dir.join(format!("{stem}.{extension}.tahti-backup{n}"));
                 n += 1;
             }
-            std::fs::copy(path, &backup).map_err(|e| format!("Could not keep a backup copy: {e}"))?;
+            std::fs::copy(path, &backup)
+                .map_err(|e| format!("Could not keep a backup copy: {e}"))?;
         }
         std::fs::rename(&temp, path).map_err(|e| format!("Could not replace the file: {e}"))?;
         Ok(unsupported)
@@ -257,26 +292,40 @@ fn write_one(path: &Path, format: &str, edits: &[(EditField, String)], keep_back
     result
 }
 
-pub async fn write_tags(pool: &SqlitePool, ids: &[String], keep_backup: bool) -> Result<WriteTagsResult, String> {
+pub async fn write_tags(
+    pool: &SqlitePool,
+    ids: &[String],
+    keep_backup: bool,
+) -> Result<WriteTagsResult, String> {
     let (candidates, _, skipped) = classify(pool, ids).await?;
-    let mut result = WriteTagsResult { skipped, ..Default::default() };
+    let mut result = WriteTagsResult {
+        skipped,
+        ..Default::default()
+    };
     for c in candidates {
         let (path, format, edits) = (c.path.clone(), c.format.clone(), c.edits.clone());
-        let outcome = tauri::async_runtime::spawn_blocking(move || write_one(&path, &format, &edits, keep_backup))
-            .await
-            .map_err(|e| e.to_string())?;
+        let outcome = tauri::async_runtime::spawn_blocking(move || {
+            write_one(&path, &format, &edits, keep_backup)
+        })
+        .await
+        .map_err(|e| e.to_string())?;
         let display = c.path.to_string_lossy().into_owned();
         let unsupported = match outcome {
             Ok(fields) => fields,
             Err(error) => {
-                result.failed.push(WriteSkip { path: display, reason: error });
+                result.failed.push(WriteSkip {
+                    path: display,
+                    reason: error,
+                });
                 continue;
             }
         };
         result.fields_unsupported += unsupported.len();
         result.written += 1;
         // The file changed: refresh size and forget the old content hash.
-        let size = std::fs::metadata(&c.path).map(|m| m.len() as i64).unwrap_or(0);
+        let size = std::fs::metadata(&c.path)
+            .map(|m| m.len() as i64)
+            .unwrap_or(0);
         sqlx::query("UPDATE library_tracks SET size_bytes=?, content_hash=NULL, hash_size=NULL, hash_mtime=NULL WHERE id=?")
             .bind(size).bind(&c.id)
             .execute(pool).await.map_err(|e| e.to_string())?;
@@ -284,14 +333,22 @@ pub async fn write_tags(pool: &SqlitePool, ids: &[String], keep_backup: bool) ->
         // sees it in the file.
         let reread = {
             let p = c.path.clone();
-            tauri::async_runtime::spawn_blocking(move || metadata::read(&p)).await.map_err(|e| e.to_string())?
+            tauri::async_runtime::spawn_blocking(move || metadata::read(&p))
+                .await
+                .map_err(|e| e.to_string())?
         };
         for (field, value) in &c.edits {
-            let seen = reread.as_ref().map(|t| field.value_of(t) == *value).unwrap_or(false);
+            let seen = reread
+                .as_ref()
+                .map(|t| field.value_of(t) == *value)
+                .unwrap_or(false);
             if seen {
                 sqlx::query("DELETE FROM library_track_overrides WHERE track_id=? AND field=?")
-                    .bind(&c.id).bind(field.column())
-                    .execute(pool).await.map_err(|e| e.to_string())?;
+                    .bind(&c.id)
+                    .bind(field.column())
+                    .execute(pool)
+                    .await
+                    .map_err(|e| e.to_string())?;
                 result.edits_settled += 1;
             } else {
                 result.edits_kept += 1;
@@ -303,12 +360,19 @@ pub async fn write_tags(pool: &SqlitePool, ids: &[String], keep_backup: bool) ->
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_write_tags_preview(app: tauri::AppHandle, ids: Vec<String>) -> Result<WriteTagsPreview, String> {
+pub async fn library_write_tags_preview(
+    app: tauri::AppHandle,
+    ids: Vec<String>,
+) -> Result<WriteTagsPreview, String> {
     preview(&pool(&app).await?, &ids).await
 }
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_write_tags(app: tauri::AppHandle, ids: Vec<String>, keep_backup: bool) -> Result<WriteTagsResult, String> {
+pub async fn library_write_tags(
+    app: tauri::AppHandle,
+    ids: Vec<String>,
+    keep_backup: bool,
+) -> Result<WriteTagsResult, String> {
     write_tags(&pool(&app).await?, &ids, keep_backup).await
 }

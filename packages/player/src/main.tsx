@@ -555,6 +555,7 @@ const baseNativeLibrary: TahtiNativeLibrary = {
     rekordbox: djImporter('rekordbox'),
     traktor: djImporter('traktor'),
     serato: djImporter('serato'),
+    playlists: djImporter('playlists'),
   },
   itunesImport: {
     async pick() {

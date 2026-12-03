@@ -36,7 +36,7 @@ export function OverviewTab({
   state: ShowDetailState;
   editing: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     title,
     setTitle,
@@ -87,8 +87,8 @@ export function OverviewTab({
     <>
       {editing ? (
         <StudioPanel
-          title={t('showOverview.showDefaults')}
-          description={t('showOverview.manageTheShowIdentityAnd')}
+          title={t('studio:showOverview.showDefaults')}
+          description={t('studio:showOverview.manageTheShowIdentityAnd')}
         >
           <form
             className="flex flex-col gap-3"
@@ -98,35 +98,35 @@ export function OverviewTab({
             }}
           >
             <Input
-              label={t('showOverview.title')}
+              label={t('studio:showOverview.title')}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
             />
             <Input
-              label={t('showOverview.tagline')}
-              description={t('showOverview.shortLineUnderTheShow')}
+              label={t('studio:showOverview.tagline')}
+              description={t('studio:showOverview.shortLineUnderTheShow')}
               value={tagline}
               onChange={(e) => setTagline(e.target.value)}
               maxLength={200}
             />
             <Textarea
               submitOnModEnter
-              label={t('showOverview.description')}
+              label={t('studio:showOverview.description')}
               tone="secondary"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={3}
             />
             <Input
-              label={t('showOverview.whenItAirs')}
-              description={t('showOverview.shownWithYourUpcomingShows')}
+              label={t('studio:showOverview.whenItAirs')}
+              description={t('studio:showOverview.shownWithYourUpcomingShows')}
               value={scheduleNote}
               onChange={(e) => setScheduleNote(e.target.value)}
               maxLength={200}
             />
             <ShowImagePicker
-              label={t('showOverview.showThumbnail')}
-              description={t('showOverview.jpegPngWebpOrGif')}
+              label={t('studio:showOverview.showThumbnail')}
+              description={t('studio:showOverview.jpegPngWebpOrGif')}
               value={thumbnailUrl}
               file={thumbnailFile}
               onFile={(file) => {
@@ -137,8 +137,8 @@ export function OverviewTab({
               onUrlChange={setThumbnailUrl}
             />
             <ShowImagePicker
-              label={t('showOverview.showBackdrop')}
-              description={t('showOverview.wideJpegPngWebpOr')}
+              label={t('studio:showOverview.showBackdrop')}
+              description={t('studio:showOverview.wideJpegPngWebpOr')}
               value={backdropUrl}
               file={backdropFile}
               onFile={(file) => {
@@ -150,28 +150,28 @@ export function OverviewTab({
               slot="wide"
             />
             <Select
-              label={t('showOverview.visibility')}
-              description={t('showOverview.whoCanSeeThisShow')}
+              label={t('studio:showOverview.visibility')}
+              description={t('studio:showOverview.whoCanSeeThisShow')}
               value={visibility}
               onValueChange={(value) =>
                 setVisibility(value as 'PUBLIC' | 'FAN_ONLY')
               }
               options={[
-                { id: 'PUBLIC', label: t('showOverviewTab.public') },
-                { id: 'FAN_ONLY', label: t('showOverviewTab.fansOnly') },
+                { id: 'PUBLIC', label: t('studio:showOverviewTab.public') },
+                { id: 'FAN_ONLY', label: t('studio:showOverviewTab.fansOnly') },
               ]}
             />
             <div className="border-border bg-background-secondary/30 flex items-center justify-between gap-3 rounded-md border p-3 text-sm">
               <span>
                 <span className="block font-medium">
-                  {t('showOverview.publishRecordingsAutomatically')}
+                  {t('studio:showOverview.publishRecordingsAutomatically')}
                 </span>
                 <span className="text-foreground-secondary block text-xs">
-                  {t('showOverview.recordedBroadcastsOfThisShow')}
+                  {t('studio:showOverview.recordedBroadcastsOfThisShow')}
                 </span>
               </span>
               <Toggle
-                label={t('showOverview.publishRecordingsAutomatically')}
+                label={t('studio:showOverview.publishRecordingsAutomatically')}
                 checked={autoPublish}
                 onChange={setAutoPublish}
               />
@@ -181,14 +181,14 @@ export function OverviewTab({
                 <div className="flex items-center justify-between gap-3">
                   <span>
                     <span className="block font-medium">
-                      {t('showOverview.numberEpisodesAutomatically')}
+                      {t('studio:showOverview.numberEpisodesAutomatically')}
                     </span>
                     <span className="text-foreground-secondary block text-xs">
-                      {t('showOverview.newEpisodesGetTheNext')}
+                      {t('studio:showOverview.newEpisodesGetTheNext')}
                     </span>
                   </span>
                   <Toggle
-                    label={t('showOverview.numberEpisodesAutomatically')}
+                    label={t('studio:showOverview.numberEpisodesAutomatically')}
                     checked={episodeNumberEnabled}
                     onChange={setEpisodeNumberEnabled}
                   />
@@ -198,7 +198,7 @@ export function OverviewTab({
                     type="number"
                     inputMode="numeric"
                     variant="number"
-                    label={t('showOverview.nextEpisodeNumber')}
+                    label={t('studio:showOverview.nextEpisodeNumber')}
                     min={1}
                     value={nextEpisodeNumberDraft}
                     onChange={(e) =>
@@ -214,7 +214,7 @@ export function OverviewTab({
             <div className="flex justify-end">
               <SaveButton
                 saving={savingMeta}
-                label={t('showOverview.saveDefaults')}
+                label={t('studio:showOverview.saveDefaults')}
                 type="submit"
               />
             </div>
@@ -223,7 +223,7 @@ export function OverviewTab({
       ) : null}
 
       <StudioPanel
-        title={t('showOverview.schedule')}
+        title={t('studio:showOverview.schedule')}
         action={nextSlotHint ? bookSlotButton : undefined}
       >
         {nextSlotHint ? (
@@ -243,18 +243,21 @@ export function OverviewTab({
         <div className="mt-3 flex flex-wrap gap-2">
           <ButtonLink to="/studio/go-live" size="sm" variant="text">
             <MicIcon size={14} aria-hidden className="mr-1" />
-            {t('showOverview.streamLive')}
+            {t('studio:showOverview.streamLive')}
           </ButtonLink>
         </div>
       </StudioPanel>
 
       {show.mode !== 'SINGLE' ? (
-        <StudioPanel title={t('showOverview.episodes')}>
+        <StudioPanel title={t('studio:showOverview.episodes')}>
           {episodes.length === 0 ? (
             <PageEmpty
-              title={t('show-detailOverviewTabLabels.noEpisodesYetCreateOne', {
-                nextEpisodeNumber,
-              })}
+              title={t(
+                'studio:show-detailOverviewTabLabels.noEpisodesYetCreateOne',
+                {
+                  nextEpisodeNumber,
+                },
+              )}
               action={
                 <Button
                   size="sm"
@@ -297,13 +300,17 @@ export function OverviewTab({
                     variant="secondary"
                     aria-label={
                       ep.status === 'PENDING_APPROVAL'
-                        ? t('overviewTabStates.reviewItem', { title: ep.title })
-                        : t('overviewTabStates.openItem', { title: ep.title })
+                        ? t('studio:overviewTabStates.reviewItem', {
+                            title: ep.title,
+                          })
+                        : t('studio:overviewTabStates.openItem', {
+                            title: ep.title,
+                          })
                     }
                   >
                     {ep.status === 'PENDING_APPROVAL'
-                      ? t('overviewTabStates.review')
-                      : t('overviewTabStates.open')}
+                      ? t('studio:overviewTabStates.review')
+                      : t('studio:overviewTabStates.open')}
                   </ButtonLink>
                 </li>
               ))}

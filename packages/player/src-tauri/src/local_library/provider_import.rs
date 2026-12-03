@@ -105,15 +105,27 @@ enum Outcome {
 }
 
 fn provider_label(provider: &str) -> Option<&'static str> {
-    PROVIDERS.iter().find(|(id, _)| *id == provider).map(|(_, label)| *label)
+    PROVIDERS
+        .iter()
+        .find(|(id, _)| *id == provider)
+        .map(|(_, label)| *label)
 }
 
 /// `<audio dir>/Tahti/<provider>/<set title>`, falling back to the home
 /// folder's `Music` when the OS reports no audio folder.
-pub(crate) fn default_destination(audio_dir: &Path, provider: &str, set_title: &str) -> Result<PathBuf, String> {
-    let label = provider_label(provider).ok_or_else(|| format!("Unknown import provider: {provider}"))?;
+pub(crate) fn default_destination(
+    audio_dir: &Path,
+    provider: &str,
+    set_title: &str,
+) -> Result<PathBuf, String> {
+    let label =
+        provider_label(provider).ok_or_else(|| format!("Unknown import provider: {provider}"))?;
     let set = organize::clean(set_title);
-    let set = if set.is_empty() { "Untitled set".to_string() } else { set };
+    let set = if set.is_empty() {
+        "Untitled set".to_string()
+    } else {
+        set
+    };
     Ok(audio_dir.join("Tahti").join(label).join(set))
 }
 
@@ -123,7 +135,12 @@ fn extension_from_name(name: &str) -> Option<String> {
 }
 
 fn extension_from_content_type(content_type: &str) -> Option<&'static str> {
-    let essence = content_type.split(';').next().unwrap_or_default().trim().to_ascii_lowercase();
+    let essence = content_type
+        .split(';')
+        .next()
+        .unwrap_or_default()
+        .trim()
+        .to_ascii_lowercase();
     match essence.as_str() {
         "audio/mpeg" | "audio/mp3" => Some("mp3"),
         "audio/mp4" | "audio/x-m4a" | "audio/m4a" => Some("m4a"),
@@ -137,18 +154,28 @@ fn extension_from_content_type(content_type: &str) -> Option<&'static str> {
 
 /// Picks the file type from the provider's file name, then the final
 /// (post-redirect) URL, then the response's content type.
-fn pick_extension(entry: &ProviderImportEntry, final_url: &reqwest::Url, content_type: Option<&str>) -> Result<String, String> {
+fn pick_extension(
+    entry: &ProviderImportEntry,
+    final_url: &reqwest::Url,
+    content_type: Option<&str>,
+) -> Result<String, String> {
     if let Some(ext) = entry.file_name.as_deref().and_then(extension_from_name) {
         return Ok(ext);
     }
-    if let Some(ext) = final_url.path_segments().and_then(|mut s| s.next_back()).and_then(extension_from_name) {
+    if let Some(ext) = final_url
+        .path_segments()
+        .and_then(|mut s| s.next_back())
+        .and_then(extension_from_name)
+    {
         return Ok(ext);
     }
     if let Some(ext) = content_type.and_then(extension_from_content_type) {
         return Ok(ext.to_string());
     }
     Err(match content_type {
-        Some(kind) if kind.starts_with("text/") => "The provider returned a web page instead of the audio file".into(),
+        Some(kind) if kind.starts_with("text/") => {
+            "The provider returned a web page instead of the audio file".into()
+        }
         Some(kind) => format!("Not a supported audio file ({kind})"),
         None => "Not a supported audio file".into(),
     })
@@ -156,7 +183,12 @@ fn pick_extension(entry: &ProviderImportEntry, final_url: &reqwest::Url, content
 
 /// `NN - Artist - Title.ext` in `folder`, with ` (2)`, ` (3)`, ... when a
 /// different file already has that name.
-fn free_file_name(folder: &Path, position: usize, entry: &ProviderImportEntry, ext: &str) -> PathBuf {
+fn free_file_name(
+    folder: &Path,
+    position: usize,
+    entry: &ProviderImportEntry,
+    ext: &str,
+) -> PathBuf {
     let title = organize::clean(&entry.title);
     let artist = organize::clean(&entry.artist);
     let mut stem = format!("{:02}", position + 1);
@@ -175,7 +207,11 @@ fn free_file_name(folder: &Path, position: usize, entry: &ProviderImportEntry, e
     candidate
 }
 
-pub(super) async fn already_imported(pool: &SqlitePool, provider: &str, remote_id: &str) -> Result<Option<String>, String> {
+pub(super) async fn already_imported(
+    pool: &SqlitePool,
+    provider: &str,
+    remote_id: &str,
+) -> Result<Option<String>, String> {
     let row: Option<(String, String)> = sqlx::query_as(
         "SELECT t.id, t.path FROM library_track_sources s \
          JOIN library_tracks t ON t.id = s.track_id \
@@ -186,10 +222,17 @@ pub(super) async fn already_imported(pool: &SqlitePool, provider: &str, remote_i
     .fetch_optional(pool)
     .await
     .map_err(|err| err.to_string())?;
-    Ok(row.filter(|(_, path)| Path::new(path).is_file()).map(|(id, _)| id))
+    Ok(row
+        .filter(|(_, path)| Path::new(path).is_file())
+        .map(|(id, _)| id))
 }
 
-async fn record_source(pool: &SqlitePool, track_id: &str, request: &ProviderImportRequest, entry: &ProviderImportEntry) -> Result<(), String> {
+async fn record_source(
+    pool: &SqlitePool,
+    track_id: &str,
+    request: &ProviderImportRequest,
+    entry: &ProviderImportEntry,
+) -> Result<(), String> {
     sqlx::query(
         "INSERT OR REPLACE INTO library_track_sources (track_id, provider, remote_id, set_id, source_url) \
          VALUES (?, ?, ?, ?, ?)",
@@ -207,7 +250,10 @@ async fn record_source(pool: &SqlitePool, track_id: &str, request: &ProviderImpo
 
 pub(super) fn write_error(folder: &Path, what: &str, err: &std::io::Error) -> String {
     if provider_space::is_disk_full(err) {
-        format!("The disk is full. Free up space on the drive holding {} and retry", folder.display())
+        format!(
+            "The disk is full. Free up space on the drive holding {} and retry",
+            folder.display()
+        )
     } else {
         format!("{what}: {err}")
     }
@@ -230,10 +276,14 @@ async fn download(
     progress: &(dyn Fn(ProviderImportProgress) + Sync),
 ) -> Result<PathBuf, DownloadError> {
     let failed = |err: String| DownloadError::Failed(err);
-    let write_failed = |what: &str, err: std::io::Error| DownloadError::Failed(write_error(folder, what, &err));
-    let url = reqwest::Url::parse(&entry.download_url).map_err(|err| failed(format!("Bad download link: {err}")))?;
+    let write_failed =
+        |what: &str, err: std::io::Error| DownloadError::Failed(write_error(folder, what, &err));
+    let url = reqwest::Url::parse(&entry.download_url)
+        .map_err(|err| failed(format!("Bad download link: {err}")))?;
     if !matches!(url.scheme(), "http" | "https") {
-        return Err(failed("Only http and https download links are supported".into()));
+        return Err(failed(
+            "Only http and https download links are supported".into(),
+        ));
     }
     let response = client
         .get(url)
@@ -255,7 +305,9 @@ async fn download(
     ));
 
     let result = async {
-        let mut file = tokio::fs::File::create(&part).await.map_err(|err| write_failed(&format!("Cannot write {}", part.display()), err))?;
+        let mut file = tokio::fs::File::create(&part)
+            .await
+            .map_err(|err| write_failed(&format!("Cannot write {}", part.display()), err))?;
         let mut received = 0u64;
         let mut reported = 0u64;
         let mut stream = response.bytes_stream();
@@ -264,7 +316,9 @@ async fn download(
                 return Err(DownloadError::Cancelled);
             }
             let chunk = chunk.map_err(|err| failed(format!("Download interrupted: {err}")))?;
-            file.write_all(&chunk).await.map_err(|err| write_failed("Cannot write the file", err))?;
+            file.write_all(&chunk)
+                .await
+                .map_err(|err| write_failed("Cannot write the file", err))?;
             received += chunk.len() as u64;
             if received - reported >= PROGRESS_STEP_BYTES {
                 reported = received;
@@ -283,9 +337,13 @@ async fn download(
         if total.is_some_and(|total| received < total) {
             return Err(failed("Download ended early".into()));
         }
-        file.flush().await.map_err(|err| write_failed("Cannot write the file", err))?;
+        file.flush()
+            .await
+            .map_err(|err| write_failed("Cannot write the file", err))?;
         drop(file);
-        tokio::fs::rename(&part, &target).await.map_err(|err| write_failed("Cannot finish the file", err))?;
+        tokio::fs::rename(&part, &target)
+            .await
+            .map_err(|err| write_failed("Cannot finish the file", err))?;
         Ok(target.clone())
     }
     .await;
@@ -307,7 +365,10 @@ async fn import_and_report(
     write_lock: &tokio::sync::Mutex<()>,
     progress: &(dyn Fn(ProviderImportProgress) + Sync),
 ) -> Outcome {
-    let outcome = import_one(pool, client, request, folder, position, entry, cancel, write_lock, progress).await;
+    let outcome = import_one(
+        pool, client, request, folder, position, entry, cancel, write_lock, progress,
+    )
+    .await;
     let (state, error) = match &outcome {
         Outcome::Imported(_) => (ProviderEntryState::Imported, None),
         Outcome::Skipped(_) => (ProviderEntryState::Skipped, None),
@@ -365,14 +426,15 @@ async fn import_one(
         return Outcome::Failed(failure.error.clone());
     }
     let canonical = path.canonicalize().unwrap_or(path);
-    let track_id: Option<String> = match sqlx::query_scalar("SELECT id FROM library_tracks WHERE path = ?")
-        .bind(canonical.to_string_lossy().as_ref())
-        .fetch_optional(pool)
-        .await
-    {
-        Ok(id) => id,
-        Err(err) => return Outcome::Failed(err.to_string()),
-    };
+    let track_id: Option<String> =
+        match sqlx::query_scalar("SELECT id FROM library_tracks WHERE path = ?")
+            .bind(canonical.to_string_lossy().as_ref())
+            .fetch_optional(pool)
+            .await
+        {
+            Ok(id) => id,
+            Err(err) => return Outcome::Failed(err.to_string()),
+        };
     let Some(track_id) = track_id else {
         return Outcome::Failed("The file was saved but did not appear in the library".into());
     };
@@ -383,7 +445,11 @@ async fn import_one(
 }
 
 /// Makes the named playlist hold exactly `track_ids`, in order.
-async fn sync_playlist(pool: &SqlitePool, name: &str, track_ids: &[String]) -> Result<String, String> {
+async fn sync_playlist(
+    pool: &SqlitePool,
+    name: &str,
+    track_ids: &[String],
+) -> Result<String, String> {
     let existing = playlists::list_playlists(pool)
         .await?
         .into_iter()
@@ -424,7 +490,17 @@ pub(crate) async fn run(
     let outcomes: Vec<Outcome> = futures::stream::iter(0..request.entries.len())
         .map(|position| {
             let entry = &request.entries[position];
-            import_and_report(pool, client, request, &folder, position, entry, cancel, &write_lock, progress)
+            import_and_report(
+                pool,
+                client,
+                request,
+                &folder,
+                position,
+                entry,
+                cancel,
+                &write_lock,
+                progress,
+            )
         })
         .buffered(DOWNLOAD_CONCURRENCY)
         .collect()
@@ -449,7 +525,11 @@ pub(crate) async fn run(
             Outcome::Cancelled => result.cancelled = true,
         }
     }
-    if let Some(name) = request.playlist_name.as_deref().filter(|name| !name.trim().is_empty()) {
+    if let Some(name) = request
+        .playlist_name
+        .as_deref()
+        .filter(|name| !name.trim().is_empty())
+    {
         if !result.track_ids.is_empty() {
             result.playlist_id = Some(sync_playlist(pool, name, &result.track_ids).await?);
         }
@@ -479,7 +559,9 @@ pub async fn library_provider_import_destination(
         .audio_dir()
         .or_else(|_| paths.home_dir().map(|home| home.join("Music")))
         .map_err(|err| err.to_string())?;
-    Ok(default_destination(&audio, &provider, &set_title)?.to_string_lossy().into_owned())
+    Ok(default_destination(&audio, &provider, &set_title)?
+        .to_string_lossy()
+        .into_owned())
 }
 
 /// Downloads a provider set into the library, emitting
@@ -495,15 +577,23 @@ pub async fn library_provider_import(
     state.cancel_provider_import.store(false, Ordering::SeqCst);
     let client = http_client()?;
     let emitter = app.clone();
-    run(&pool, &client, &request, &state.cancel_provider_import, &move |event| {
-        let _ = emitter.emit(PROVIDER_IMPORT_PROGRESS_EVENT, event);
-    })
+    run(
+        &pool,
+        &client,
+        &request,
+        &state.cancel_provider_import,
+        &move |event| {
+            let _ = emitter.emit(PROVIDER_IMPORT_PROGRESS_EVENT, event);
+        },
+    )
     .await
 }
 
 #[tauri::command]
 #[specta::specta]
 pub async fn library_provider_import_cancel(app: tauri::AppHandle) -> Result<(), String> {
-    app.state::<LibraryState>().cancel_provider_import.store(true, Ordering::SeqCst);
+    app.state::<LibraryState>()
+        .cancel_provider_import
+        .store(true, Ordering::SeqCst);
     Ok(())
 }

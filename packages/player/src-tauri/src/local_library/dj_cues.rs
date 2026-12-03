@@ -46,7 +46,9 @@ pub struct StoredCues {
 }
 
 fn color_hex(color: Option<[u8; 3]>) -> String {
-    color.map(|[r, g, b]| format!("#{r:02x}{g:02x}{b:02x}")).unwrap_or_default()
+    color
+        .map(|[r, g, b]| format!("#{r:02x}{g:02x}{b:02x}"))
+        .unwrap_or_default()
 }
 
 /// Hands the cues of one catalog track to the cue stores.
@@ -113,14 +115,21 @@ pub(super) async fn store_imported_cues(
 }
 
 fn lenient_base64() -> GeneralPurpose {
-    GeneralPurpose::new(&STANDARD, GeneralPurposeConfig::new().with_decode_padding_mode(DecodePaddingMode::Indifferent))
+    GeneralPurpose::new(
+        &STANDARD,
+        GeneralPurposeConfig::new().with_decode_padding_mode(DecodePaddingMode::Indifferent),
+    )
 }
 
 /// Decodes Serato's base64, which wraps lines and may end on a lone sextet
 /// (a length of 1 mod 4) that a strict decoder rejects.
 fn serato_base64(text: &[u8]) -> Option<Vec<u8>> {
     let end = text.iter().position(|&b| b == 0).unwrap_or(text.len());
-    let mut clean: Vec<u8> = text[..end].iter().copied().filter(|b| !b.is_ascii_whitespace()).collect();
+    let mut clean: Vec<u8> = text[..end]
+        .iter()
+        .copied()
+        .filter(|b| !b.is_ascii_whitespace())
+        .collect();
     if clean.len() % 4 == 1 {
         clean.push(b'A');
     }
@@ -134,7 +143,8 @@ fn cstr(data: &[u8]) -> (String, &[u8]) {
 }
 
 fn be_u32(data: &[u8], at: usize) -> Option<u32> {
-    data.get(at..at + 4).map(|b| u32::from_be_bytes([b[0], b[1], b[2], b[3]]))
+    data.get(at..at + 4)
+        .map(|b| u32::from_be_bytes([b[0], b[1], b[2], b[3]]))
 }
 
 fn serato_entry(kind: &str, data: &[u8]) -> Option<ImportedCue> {
@@ -174,14 +184,24 @@ fn serato_entry(kind: &str, data: &[u8]) -> Option<ImportedCue> {
 /// (a `0x01 0x01` header, then base64 of a `0x01 0x01` header and
 /// `NAME\0 | u32 length | data` entries).
 pub fn parse_serato_markers2(geob: &[u8]) -> Vec<ImportedCue> {
-    let Some(text) = geob.strip_prefix(&[1, 1]) else { return Vec::new() };
-    let Some(decoded) = serato_base64(text) else { return Vec::new() };
-    let Some(mut rest) = decoded.strip_prefix(&[1, 1]) else { return Vec::new() };
+    let Some(text) = geob.strip_prefix(&[1, 1]) else {
+        return Vec::new();
+    };
+    let Some(decoded) = serato_base64(text) else {
+        return Vec::new();
+    };
+    let Some(mut rest) = decoded.strip_prefix(&[1, 1]) else {
+        return Vec::new();
+    };
     let mut cues = Vec::new();
     while !rest.is_empty() && rest[0] != 0 {
         let (kind, after) = cstr(rest);
-        let Some(len) = be_u32(after, 0).map(|n| n as usize) else { break };
-        let Some(data) = after.get(4..4 + len) else { break };
+        let Some(len) = be_u32(after, 0).map(|n| n as usize) else {
+            break;
+        };
+        let Some(data) = after.get(4..4 + len) else {
+            break;
+        };
         cues.extend(serato_entry(&kind, data));
         rest = &after[4 + len..];
     }
@@ -192,8 +212,13 @@ pub fn parse_serato_markers2(geob: &[u8]) -> Vec<ImportedCue> {
 /// whole GEOB frame body (mime type, file name, description, payload).
 pub fn parse_serato_markers2_comment(value: &str) -> Vec<ImportedCue> {
     const DESCRIPTION: &[u8] = b"Serato Markers2\0";
-    let Some(body) = serato_base64(value.as_bytes()) else { return Vec::new() };
-    match body.windows(DESCRIPTION.len()).position(|w| w == DESCRIPTION) {
+    let Some(body) = serato_base64(value.as_bytes()) else {
+        return Vec::new();
+    };
+    match body
+        .windows(DESCRIPTION.len())
+        .position(|w| w == DESCRIPTION)
+    {
         Some(at) => parse_serato_markers2(&body[at + DESCRIPTION.len()..]),
         None => Vec::new(),
     }
@@ -206,17 +231,26 @@ pub fn read_serato_file_cues(path: &Path) -> Vec<ImportedCue> {
     use lofty::file::AudioFile;
     use lofty::id3::v2::{Frame, GeneralEncapsulatedObject, Id3v2Tag};
 
-    let ext = path.extension().map(|e| e.to_string_lossy().to_ascii_lowercase()).unwrap_or_default();
-    let Ok(mut file) = std::fs::File::open(path) else { return Vec::new() };
+    let ext = path
+        .extension()
+        .map(|e| e.to_string_lossy().to_ascii_lowercase())
+        .unwrap_or_default();
+    let Ok(mut file) = std::fs::File::open(path) else {
+        return Vec::new();
+    };
     let options = ParseOptions::new().read_properties(false);
     let from_id3 = |tag: Option<&Id3v2Tag>| -> Vec<ImportedCue> {
         let Some(tag) = tag else { return Vec::new() };
         for frame in tag.clone() {
-            let Frame::Binary(binary) = frame else { continue };
+            let Frame::Binary(binary) = frame else {
+                continue;
+            };
             if binary.id().as_str() != "GEOB" {
                 continue;
             }
-            let Ok(object) = GeneralEncapsulatedObject::parse(&binary.data, binary.flags()) else { continue };
+            let Ok(object) = GeneralEncapsulatedObject::parse(&binary.data, binary.flags()) else {
+                continue;
+            };
             if object.descriptor.as_deref() == Some("Serato Markers2") {
                 return parse_serato_markers2(&object.data);
             }
@@ -224,12 +258,22 @@ pub fn read_serato_file_cues(path: &Path) -> Vec<ImportedCue> {
         Vec::new()
     };
     match ext.as_str() {
-        "mp3" => lofty::mpeg::MpegFile::read_from(&mut file, options).map(|f| from_id3(f.id3v2())).unwrap_or_default(),
-        "aif" | "aiff" => lofty::iff::aiff::AiffFile::read_from(&mut file, options).map(|f| from_id3(f.id3v2())).unwrap_or_default(),
-        "wav" => lofty::iff::wav::WavFile::read_from(&mut file, options).map(|f| from_id3(f.id3v2())).unwrap_or_default(),
+        "mp3" => lofty::mpeg::MpegFile::read_from(&mut file, options)
+            .map(|f| from_id3(f.id3v2()))
+            .unwrap_or_default(),
+        "aif" | "aiff" => lofty::iff::aiff::AiffFile::read_from(&mut file, options)
+            .map(|f| from_id3(f.id3v2()))
+            .unwrap_or_default(),
+        "wav" => lofty::iff::wav::WavFile::read_from(&mut file, options)
+            .map(|f| from_id3(f.id3v2()))
+            .unwrap_or_default(),
         "flac" => lofty::flac::FlacFile::read_from(&mut file, options)
             .ok()
-            .and_then(|f| f.vorbis_comments().and_then(|c| c.get("SERATO_MARKERS_V2")).map(parse_serato_markers2_comment))
+            .and_then(|f| {
+                f.vorbis_comments()
+                    .and_then(|c| c.get("SERATO_MARKERS_V2"))
+                    .map(parse_serato_markers2_comment)
+            })
             .unwrap_or_default(),
         _ => Vec::new(),
     }

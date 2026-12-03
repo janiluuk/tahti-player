@@ -16,7 +16,7 @@ export function ProcessingFailedAlert({
   item: StudioSound;
   onRetried: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const { retry, retryingId } = useRetrySoundProcessing(onRetried);
   const retryable = canRetrySoundProcessing(item);
 
@@ -24,15 +24,15 @@ export function ProcessingFailedAlert({
     <Alert tone="error">
       <p>
         {item.processingError
-          ? t('processingFailedAlertBatch32.failedWithReason', {
+          ? t('studio:processingFailedAlertBatch32.failedWithReason', {
               reason: item.processingError,
             })
-          : t('processingFailedAlertBatch32.failedForFile')}
+          : t('studio:processingFailedAlertBatch32.failedForFile')}
       </p>
       <p>
         {retryable
-          ? t('processingFailedAlertStates.tryProcessingItAgainIf')
-          : t('processingFailedAlertStates.tryUploadingItAgainOr')}
+          ? t('studio:processingFailedAlertStates.tryProcessingItAgainIf')
+          : t('studio:processingFailedAlertStates.tryUploadingItAgainOr')}
       </p>
       {retryable ? (
         <Button
@@ -43,7 +43,7 @@ export function ProcessingFailedAlert({
           onClick={() => void retry(item)}
         >
           <RotateCcwIcon size={14} aria-hidden className="mr-1" />
-          {t('processingFailedAlert.retryProcessing')}
+          {t('studio:processingFailedAlert.retryProcessing')}
         </Button>
       ) : null}
     </Alert>

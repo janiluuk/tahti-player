@@ -2,8 +2,8 @@ use std::{convert::Infallible, sync::Arc};
 
 use axum::{
     extract::State,
-    middleware,
     http::StatusCode,
+    middleware,
     response::{
         sse::{Event, KeepAlive, Sse},
         IntoResponse, Response,
@@ -57,15 +57,21 @@ pub(super) async fn call(
 }
 
 async fn get_queue(State(state): State<AppState>) -> Result<Json<Value>, BridgeErrorResponse> {
-    call(&state.bridge, "Queue.getQueue", json!({})).await.map(Json)
+    call(&state.bridge, "Queue.getQueue", json!({}))
+        .await
+        .map(Json)
 }
 
 async fn get_playback(State(state): State<AppState>) -> Result<Json<Value>, BridgeErrorResponse> {
-    call(&state.bridge, "Playback.getState", json!({})).await.map(Json)
+    call(&state.bridge, "Playback.getState", json!({}))
+        .await
+        .map(Json)
 }
 
 async fn get_settings(State(state): State<AppState>) -> Result<Json<Value>, BridgeErrorResponse> {
-    call(&state.bridge, "Settings.get", json!({})).await.map(Json)
+    call(&state.bridge, "Settings.get", json!({}))
+        .await
+        .map(Json)
 }
 
 fn events_stream(

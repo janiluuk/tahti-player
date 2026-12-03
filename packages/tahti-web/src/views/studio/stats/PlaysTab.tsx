@@ -21,7 +21,7 @@ import { downloadPlaysCsv, formatDate } from './helpers';
 import type { StatsData } from './useStatsData';
 
 export function PlaysTab({ state }: { state: StatsData }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const isDark = useThemeStore((s) => s.dark);
   const {
     plays,
@@ -39,7 +39,7 @@ export function PlaysTab({ state }: { state: StatsData }) {
     );
 
   return (
-    <StudioPanel title={t('playsTab.playsOverTime')}>
+    <StudioPanel title={t('studio:playsTab.playsOverTime')}>
       <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
         <div>
           <StatNumber className="block text-3xl">
@@ -47,12 +47,12 @@ export function PlaysTab({ state }: { state: StatsData }) {
           </StatNumber>
           <p className="text-foreground-secondary text-xs">
             {busiestDay
-              ? t('playsTabBatch32.busiestDay', {
+              ? t('studio:playsTabBatch32.busiestDay', {
                   count: busiestDay.plays,
                   date: formatDate(busiestDay.date),
                   formatted: busiestDay.plays.toLocaleString(dateLocaleTag()),
                 })
-              : t('playsTabBatch32.dailyActivityEmpty')}
+              : t('studio:playsTabBatch32.dailyActivityEmpty')}
           </p>
         </div>
         <Button
@@ -62,13 +62,13 @@ export function PlaysTab({ state }: { state: StatsData }) {
           onClick={() => downloadPlaysCsv(plays.daily)}
         >
           <DownloadIcon size={14} aria-hidden />
-          <span className="ml-1.5">{t('playsTab.downloadCsv')}</span>
+          <span className="ml-1.5">{t('studio:playsTab.downloadCsv')}</span>
         </Button>
       </div>
       {plays.daily.length === 0 ? (
         <PageEmpty title={t('empties.noPlaysPeriod')} />
       ) : useHeatmap ? (
-        <HorizontalScroll label={t('playsTab.dailyPlays')}>
+        <HorizontalScroll label={t('studio:playsTab.dailyPlays')}>
           <CalendarHeatmap
             days={heatmapDays}
             colorScheme={isDark ? 'dark' : 'light'}
@@ -79,7 +79,7 @@ export function PlaysTab({ state }: { state: StatsData }) {
               legendMore: t('library.legendMore'),
             }}
             formatValue={(value) =>
-              t('playsTabBatch32.playsValue', {
+              t('studio:playsTabBatch32.playsValue', {
                 count: value,
                 formatted: value.toLocaleString(dateLocaleTag()),
               })
@@ -103,7 +103,7 @@ export function PlaysTab({ state }: { state: StatsData }) {
             }
             labels={{ weekdays: chartLabels }}
             formatValue={(value) =>
-              t('playsTabBatch32.playsValue', {
+              t('studio:playsTabBatch32.playsValue', {
                 count: value,
                 formatted: value.toLocaleString(dateLocaleTag()),
               })
@@ -120,23 +120,23 @@ export function PlaysTab({ state }: { state: StatsData }) {
       {splitDaily && !useHeatmap && plays.daily.length > 0 ? (
         <ul
           className="text-foreground-secondary mt-2 flex flex-wrap gap-4 text-xs"
-          aria-label={t('playsTab.chartLegend')}
+          aria-label={t('studio:playsTab.chartLegend')}
         >
           <li className="flex items-center gap-1.5">
             <span aria-hidden className="bg-primary size-2.5 rounded-sm" />
-            {t('playsTab.downloads')}
+            {t('studio:playsTab.downloads')}
           </li>
           <li className="flex items-center gap-1.5">
             <span
               aria-hidden
               className="bg-accent-yellow size-2.5 rounded-sm"
             />
-            {t('playsTab.smartLinkClicks')}
+            {t('studio:playsTab.smartLinkClicks')}
           </li>
         </ul>
       ) : null}
       <p className="text-foreground-secondary mt-2 text-xs">
-        {t('playsTab.clickADayForHourly')}
+        {t('studio:playsTab.clickADayForHourly')}
       </p>
     </StudioPanel>
   );

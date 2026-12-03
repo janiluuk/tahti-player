@@ -130,7 +130,9 @@ describe('shortcut commands', () => {
     await main(['e2e', 'journeys', 'artist', '--dry-run']);
     await main(['e2e', 'tasks', 'listener', '--dry-run']);
     await main(['e2e', 'playwright', '--dry-run']);
+    await main(['e2e', 'capture', 'artist', 'admin', '--dry-run']);
     expect(output()).toContain('e2e journeys artist (mock app)');
+    expect(output()).toContain('capture-spa.mjs --only artist,admin');
     expect(output()).toContain('listener-tasks-journey.mjs');
     expect(output()).toContain('pnpm test:e2e');
   });
@@ -220,6 +222,13 @@ describe('shortcut commands', () => {
     expect(text).toContain('dry-run: ci lint');
     expect(text).toContain('prettier --check');
     expect(text).toContain('dry-run: ci type-check');
+  });
+
+  it('dry-runs the rollback rehearsal check without --apply', async () => {
+    await main(['check', 'rollback', 'HEAD', '--dry-run']);
+    expect(output()).toContain('check rollback');
+    expect(output()).toContain('rollback-rehearsal.sh HEAD');
+    expect(output()).not.toContain('--apply');
   });
 
   it('reads credentials from an env file', () => {

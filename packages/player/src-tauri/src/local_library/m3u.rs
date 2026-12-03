@@ -37,7 +37,7 @@ pub struct ParsedM3u {
 }
 
 /// UTF-8 (BOM allowed) or, failing that, Latin-1 -- what old `.m3u` files use.
-fn decode(bytes: &[u8]) -> String {
+pub(super) fn decode(bytes: &[u8]) -> String {
     let bytes = bytes.strip_prefix(&[0xEF, 0xBB, 0xBF]).unwrap_or(bytes);
     match std::str::from_utf8(bytes) {
         Ok(text) => text.to_owned(),
@@ -83,6 +83,10 @@ fn normalize(path: &Path) -> PathBuf {
     out
 }
 
+pub(super) fn resolve_playlist_path(raw: &str, base_dir: &Path) -> (PathBuf, bool) {
+    resolve_line(raw, base_dir)
+}
+
 fn resolve_line(raw: &str, base_dir: &Path) -> (PathBuf, bool) {
     let lower = raw.to_ascii_lowercase();
     if lower.starts_with("http://") || lower.starts_with("https://") || lower.starts_with("rtmp") {
@@ -93,7 +97,8 @@ fn resolve_line(raw: &str, base_dir: &Path) -> (PathBuf, bool) {
         text = percent_decode(&raw["file://".len()..]);
         // file:///C:/x -> C:/x
         let bytes = text.as_bytes();
-        if bytes.len() > 2 && bytes[0] == b'/' && bytes[2] == b':' && bytes[1].is_ascii_alphabetic() {
+        if bytes.len() > 2 && bytes[0] == b'/' && bytes[2] == b':' && bytes[1].is_ascii_alphabetic()
+        {
             text.remove(0);
         }
     }
@@ -102,11 +107,12 @@ fn resolve_line(raw: &str, base_dir: &Path) -> (PathBuf, bool) {
         text = text.replace('\\', "/");
     }
     let path = PathBuf::from(&text);
-    let absolute = if path.is_absolute() || (cfg!(not(windows)) && text.as_bytes().get(1) == Some(&b':')) {
-        path
-    } else {
-        base_dir.join(path)
-    };
+    let absolute =
+        if path.is_absolute() || (cfg!(not(windows)) && text.as_bytes().get(1) == Some(&b':')) {
+            path
+        } else {
+            base_dir.join(path)
+        };
     (normalize(&absolute), false)
 }
 
@@ -136,7 +142,10 @@ pub fn parse_m3u(bytes: &[u8], base_dir: &Path) -> ParsedM3u {
                 .filter(|value| *value >= 0.0);
             let display = display.trim();
             let (artist, title) = match display.split_once(" - ") {
-                Some((artist, title)) => (Some(artist.trim().to_owned()), Some(title.trim().to_owned())),
+                Some((artist, title)) => (
+                    Some(artist.trim().to_owned()),
+                    Some(title.trim().to_owned()),
+                ),
                 None if display.is_empty() => (None, None),
                 None => (None, Some(display.to_owned())),
             };
@@ -260,7 +269,19 @@ pub async fn export_playlist(
     style: ExportStyle,
 ) -> Result<ExportResult, String> {
     let playlist = get_playlist(pool, id).await?;
-    let rows = sqlx::query_as::<_, (String, String, String, f64, Option<String>, Option<String>, Option<String>, Option<f64>)>(
+    let rows = sqlx::query_as::<
+        _,
+        (
+            String,
+            String,
+            String,
+            f64,
+            Option<String>,
+            Option<String>,
+            Option<String>,
+            Option<f64>,
+        ),
+    >(
         "SELECT e.path, e.title, e.artist, e.duration, t.path, t.title, t.artist, t.duration \
          FROM library_playlist_entries e LEFT JOIN library_tracks t ON t.id = e.track_id \
          WHERE e.playlist_id = ? ORDER BY e.position, e.id",
@@ -271,12 +292,14 @@ pub async fn export_playlist(
     .map_err(|err| err.to_string())?;
     let entries: Vec<ExportEntry> = rows
         .into_iter()
-        .map(|(path, title, artist, duration, t_path, t_title, t_artist, t_duration)| ExportEntry {
-            path: t_path.unwrap_or(path),
-            title: t_title.unwrap_or(title),
-            artist: t_artist.unwrap_or(artist),
-            duration: t_duration.unwrap_or(duration),
-        })
+        .map(
+            |(path, title, artist, duration, t_path, t_title, t_artist, t_duration)| ExportEntry {
+                path: t_path.unwrap_or(path),
+                title: t_title.unwrap_or(title),
+                artist: t_artist.unwrap_or(artist),
+                duration: t_duration.unwrap_or(duration),
+            },
+        )
         .collect();
     let export_dir = dest
         .parent()
@@ -352,7 +375,11 @@ fn file_stem_title(path: &Path) -> String {
 /// Finds `path` under `root` by dropping leading folders (`/old/drive/Music/a/b.flac`
 /// -> `<root>/Music/a/b.flac` -> `<root>/a/b.flac` -> ...), then by a unique
 /// file name anywhere below `root`.
-fn find_under_root(path: &Path, root: &Path, by_name: &mut Option<HashMap<String, Vec<PathBuf>>>) -> Option<PathBuf> {
+fn find_under_root(
+    path: &Path,
+    root: &Path,
+    by_name: &mut Option<HashMap<String, Vec<PathBuf>>>,
+) -> Option<PathBuf> {
     let parts: Vec<&std::ffi::OsStr> = path
         .components()
         .filter_map(|component| match component {
@@ -372,7 +399,9 @@ fn find_under_root(path: &Path, root: &Path, by_name: &mut Option<HashMap<String
         let mut map: HashMap<String, Vec<PathBuf>> = HashMap::new();
         let mut pending = vec![root.to_path_buf()];
         while let Some(dir) = pending.pop() {
-            let Ok(read) = std::fs::read_dir(&dir) else { continue };
+            let Ok(read) = std::fs::read_dir(&dir) else {
+                continue;
+            };
             for item in read.flatten() {
                 let Ok(kind) = item.file_type() else { continue };
                 if kind.is_dir() {
@@ -468,7 +497,12 @@ async fn resolve_entries(
             } else {
                 EntryStatus::Unsupported
             };
-            Resolved { entry, path, status, track_id }
+            Resolved {
+                entry,
+                path,
+                status,
+                track_id,
+            }
         })
         .collect())
 }
@@ -691,7 +725,13 @@ pub async fn playlist_export(
         playlist
             .name
             .chars()
-            .map(|c| if c.is_alphanumeric() || c == ' ' || c == '-' || c == '_' { c } else { '_' })
+            .map(
+                |c| if c.is_alphanumeric() || c == ' ' || c == '-' || c == '_' {
+                    c
+                } else {
+                    '_'
+                }
+            )
             .collect::<String>()
     );
     let dialog_app = app.clone();

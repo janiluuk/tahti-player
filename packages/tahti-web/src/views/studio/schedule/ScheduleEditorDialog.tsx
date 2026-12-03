@@ -45,7 +45,7 @@ const tomorrow = new Date(Date.now() + MILLISECONDS_PER_DAY);
 tomorrow.setHours(DEFAULT_BROADCAST_HOUR, 0, 0, 0);
 
 export function ScheduleEditorDialog({ form }: { form: ScheduleForm }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     editorOpen,
     setEditorOpen,
@@ -105,9 +105,11 @@ export function ScheduleEditorDialog({ form }: { form: ScheduleForm }) {
       onClose={() => setEditorOpen(false)}
       className="max-w-2xl"
     >
-      <Dialog.Title>{t('scheduleEditor.nextPlannedBroadcast')}</Dialog.Title>
+      <Dialog.Title>
+        {t('studio:scheduleEditor.nextPlannedBroadcast')}
+      </Dialog.Title>
       <Dialog.Description>
-        {t('scheduleEditor.thisIsShownOnYour')}
+        {t('studio:scheduleEditor.thisIsShownOnYour')}
       </Dialog.Description>
       <form
         className="mt-4 flex flex-col gap-5"
@@ -119,14 +121,14 @@ export function ScheduleEditorDialog({ form }: { form: ScheduleForm }) {
         <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_11rem]">
           <Input
             type="date"
-            label={t('scheduleEditor.date')}
+            label={t('studio:scheduleEditor.date')}
             min={minimumDate}
             value={date}
             onChange={(event) => setDate(event.target.value)}
           />
           <Input
             type="time"
-            label={t('scheduleEditor.localTime')}
+            label={t('studio:scheduleEditor.localTime')}
             value={time}
             onChange={(event) => setTime(event.target.value)}
           />
@@ -134,14 +136,14 @@ export function ScheduleEditorDialog({ form }: { form: ScheduleForm }) {
 
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-foreground-secondary text-xs uppercase">
-            {t('scheduleEditor.quickPick')}
+            {t('studio:scheduleEditor.quickPick')}
           </span>
           <Button
             size="sm"
             variant="secondary"
             onClick={() => setQuickDate(tomorrow)}
           >
-            {t('scheduleEditorDialogBatch31.tomorrowAt', {
+            {t('studio:scheduleEditorDialogBatch31.tomorrowAt', {
               time: `${pad(DEFAULT_BROADCAST_HOUR)}:00`,
             })}
           </Button>
@@ -150,14 +152,17 @@ export function ScheduleEditorDialog({ form }: { form: ScheduleForm }) {
             variant="secondary"
             onClick={() => setQuickDate(nextFriday())}
           >
-            {t('scheduleEditor.nextFriday')}
+            {t('studio:scheduleEditor.nextFriday')}
           </Button>
           {(date || time) && (
-            <Tooltip content={t('scheduleEditor.clearPlannedTime')} side="top">
+            <Tooltip
+              content={t('studio:scheduleEditor.clearPlannedTime')}
+              side="top"
+            >
               <Button
                 size="icon-sm"
                 variant="text"
-                aria-label={t('scheduleEditor.clearPlannedTime')}
+                aria-label={t('studio:scheduleEditor.clearPlannedTime')}
                 onClick={() => {
                   setDate('');
                   setTime('');
@@ -193,41 +198,46 @@ export function ScheduleEditorDialog({ form }: { form: ScheduleForm }) {
         <div className="grid gap-3 sm:grid-cols-2">
           {selectedShowId ? (
             <p className="text-foreground-secondary text-xs sm:col-span-2">
-              {t('scheduleEditor.taglineAirTimeVisibilityRecording')}
+              {t('studio:scheduleEditor.taglineAirTimeVisibilityRecording')}
             </p>
           ) : null}
           <Input
-            label={t('scheduleEditor.showTagline')}
+            label={t('studio:scheduleEditor.showTagline')}
             disabled={Boolean(selectedShowId)}
             value={showTagline}
             onChange={(event) => setShowTagline(event.target.value)}
-            placeholder={t('scheduleEditor.optionalSubtitle')}
+            placeholder={t('studio:scheduleEditor.optionalSubtitle')}
           />
           <Input
-            label={t('scheduleEditor.whenItAirs')}
+            label={t('studio:scheduleEditor.whenItAirs')}
             disabled={Boolean(selectedShowId)}
             value={showScheduleNote}
             onChange={(event) => setShowScheduleNote(event.target.value)}
-            placeholder={t('scheduleEditorDialogBatch31.whenItAirsPlaceholder')}
+            placeholder={t(
+              'studio:scheduleEditorDialogBatch31.whenItAirsPlaceholder',
+            )}
           />
           <Select
-            label={t('scheduleEditor.visibility')}
+            label={t('studio:scheduleEditor.visibility')}
             disabled={Boolean(selectedShowId)}
             value={showVisibility}
             onValueChange={(value) =>
               setShowVisibility(value as 'PUBLIC' | 'FAN_ONLY')
             }
             options={[
-              { id: 'PUBLIC', label: t('scheduleEditorDialog.public') },
-              { id: 'FAN_ONLY', label: t('scheduleEditorDialog.fansOnly') },
+              { id: 'PUBLIC', label: t('studio:scheduleEditorDialog.public') },
+              {
+                id: 'FAN_ONLY',
+                label: t('studio:scheduleEditorDialog.fansOnly'),
+              },
             ]}
           />
           <div className="flex items-center justify-between gap-3 text-sm">
             <span className="text-foreground-secondary">
-              {t('scheduleEditor.publishRecordingsAutomatically')}
+              {t('studio:scheduleEditor.publishRecordingsAutomatically')}
             </span>
             <Toggle
-              label={t('scheduleEditor.publishRecordingsAutomatically')}
+              label={t('studio:scheduleEditor.publishRecordingsAutomatically')}
               disabled={Boolean(selectedShowId)}
               checked={autoPublish}
               onChange={setAutoPublish}
@@ -236,10 +246,10 @@ export function ScheduleEditorDialog({ form }: { form: ScheduleForm }) {
           {showMode === 'SERIES' ? (
             <div className="flex items-center justify-between gap-3 text-sm">
               <span className="text-foreground-secondary">
-                {t('scheduleEditor.numberEpisodesAutomatically')}
+                {t('studio:scheduleEditor.numberEpisodesAutomatically')}
               </span>
               <Toggle
-                label={t('scheduleEditor.numberEpisodesAutomatically')}
+                label={t('studio:scheduleEditor.numberEpisodesAutomatically')}
                 disabled={Boolean(selectedShowId)}
                 checked={episodeNumberEnabled}
                 onChange={setEpisodeNumberEnabled}
@@ -251,7 +261,7 @@ export function ScheduleEditorDialog({ form }: { form: ScheduleForm }) {
               type="number"
               inputMode="numeric"
               variant="number"
-              label={t('scheduleEditor.startEpisode')}
+              label={t('studio:scheduleEditor.startEpisode')}
               disabled={Boolean(selectedShowId)}
               min={1}
               value={episodeDraft ?? String(nextEpisodeNumber)}
@@ -277,22 +287,22 @@ export function ScheduleEditorDialog({ form }: { form: ScheduleForm }) {
 
         <div className="border-border flex flex-col gap-2 border-t pt-3">
           <span className="text-foreground-secondary text-xs font-semibold tracking-wide uppercase">
-            {t('scheduleEditor.weeklyRecurrence')}
+            {t('studio:scheduleEditor.weeklyRecurrence')}
           </span>
           <FilterChips
             multiple
             items={FREQUENCY_DAY_ORDER.map((day) => ({
               id: String(day),
-              label: t('scheduleEditorDialogBatch31.everyWeekday', {
+              label: t('studio:scheduleEditorDialogBatch31.everyWeekday', {
                 day: weekdayName(day),
               }),
             }))}
             selected={frequencyDays.map(String)}
             onChange={(ids) => setFrequencyDays(ids.map(Number))}
-            aria-label={t('scheduleEditor.weeklyRecurrence')}
+            aria-label={t('studio:scheduleEditor.weeklyRecurrence')}
           />
           <p className="text-foreground-secondary text-xs">
-            {t('scheduleEditor.selectDaysToGenerateEpisodes')}
+            {t('studio:scheduleEditor.selectDaysToGenerateEpisodes')}
           </p>
           {shows.find((show) => show.id === selectedShowId)
             ?.recurrenceEnabled ? (
@@ -303,12 +313,12 @@ export function ScheduleEditorDialog({ form }: { form: ScheduleForm }) {
               onClick={() => void stopRecurringSchedule()}
             >
               <XIcon size={14} aria-hidden className="mr-1.5" />
-              {t('scheduleEditor.stopRecurringSchedule')}
+              {t('studio:scheduleEditor.stopRecurringSchedule')}
             </Button>
           ) : null}
           <Select
             id="episode-duration"
-            label={t('scheduleEditor.durationExtraMinutes')}
+            label={t('studio:scheduleEditor.durationExtraMinutes')}
             value={String(durationMinutes)}
             options={[0, 15, 30, 45].map((minutes) => ({
               id: String(minutes),
@@ -321,29 +331,29 @@ export function ScheduleEditorDialog({ form }: { form: ScheduleForm }) {
               !selectedShowId || !date || !time || frequencyDays.length === 0
             }
             saving={busy}
-            label={t('scheduleEditor.saveWeeklySchedule')}
+            label={t('studio:scheduleEditor.saveWeeklySchedule')}
             onClick={() => void saveRecurringSchedule()}
           />
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
           <Input
-            label={t('scheduleEditor.venue')}
+            label={t('studio:scheduleEditor.venue')}
             value={venue}
             onChange={(event) => setVenue(event.target.value)}
-            placeholder={t('scheduleEditor.optionalVenue')}
+            placeholder={t('studio:scheduleEditor.optionalVenue')}
           />
           <Input
             autoComplete="off"
-            label={t('scheduleEditor.location')}
+            label={t('studio:scheduleEditor.location')}
             value={location}
             onChange={(event) => setLocation(event.target.value)}
-            placeholder={t('scheduleEditor.cityCountryOrOnline')}
+            placeholder={t('studio:scheduleEditor.cityCountryOrOnline')}
           />
           <div className="sm:col-span-2">
             <ImageUploadField
-              label={t('scheduleEditor.episodeArtwork')}
-              description={t('scheduleEditor.jpegPngWebpOrGif')}
+              label={t('studio:scheduleEditor.episodeArtwork')}
+              description={t('studio:scheduleEditor.jpegPngWebpOrGif')}
               value={episodeArtworkUrl}
               onChange={setEpisodeArtworkUrl}
               slot="cover"
@@ -354,11 +364,11 @@ export function ScheduleEditorDialog({ form }: { form: ScheduleForm }) {
         <div className="border-border flex flex-wrap items-center justify-between gap-3 border-t pt-4">
           <p className="text-foreground-secondary text-xs">
             {date && time
-              ? t('scheduleEditorDialogBatch31.dateAtTime', {
+              ? t('studio:scheduleEditorDialogBatch31.dateAtTime', {
                   date: formatScheduleDay(fromLocalParts(date, time)!),
                   time: formatScheduleClock(fromLocalParts(date, time)!),
                 })
-              : t('scheduleEditorDialogBatch31.noNextBroadcast')}
+              : t('studio:scheduleEditorDialogBatch31.noNextBroadcast')}
           </p>
           <div className="flex flex-wrap gap-2">
             <Button
@@ -367,19 +377,19 @@ export function ScheduleEditorDialog({ form }: { form: ScheduleForm }) {
               disabled={busy || !selectedShowId || !date || !time}
               onClick={() => void scheduleEpisode()}
             >
-              {t('scheduleEditor.scheduleEpisode')}
+              {t('studio:scheduleEditor.scheduleEpisode')}
             </Button>
             <SaveButton
               type="submit"
               disabled={loading || !date || !time}
               saving={busy}
-              label={t('scheduleEditor.saveNextBroadcast')}
+              label={t('studio:scheduleEditor.saveNextBroadcast')}
             />
           </div>
         </div>
       </form>
       <Dialog.Actions>
-        <Dialog.Close>{t('scheduleEditor.cancel')}</Dialog.Close>
+        <Dialog.Close>{t('studio:scheduleEditor.cancel')}</Dialog.Close>
       </Dialog.Actions>
     </Dialog.Root>
   );

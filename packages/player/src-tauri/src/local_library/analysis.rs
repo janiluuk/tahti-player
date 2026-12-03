@@ -44,7 +44,11 @@ pub enum Stop {
 
 /// Decodes `path` once, feeding the analyzer. `hold` is polled between
 /// packets: it may block (pause) and returns `true` to cancel.
-pub fn analyze_file(path: &Path, expected_frames: u64, hold: &dyn Fn() -> bool) -> Result<Analysis, Stop> {
+pub fn analyze_file(
+    path: &Path,
+    expected_frames: u64,
+    hold: &dyn Fn() -> bool,
+) -> Result<Analysis, Stop> {
     let fail = |message: String| Stop::Failed(message);
     let file = std::fs::File::open(path).map_err(|e| fail(e.to_string()))?;
     let mut hint = Hint::new();
@@ -53,14 +57,24 @@ pub fn analyze_file(path: &Path, expected_frames: u64, hold: &dyn Fn() -> bool) 
     }
     let stream = MediaSourceStream::new(Box::new(file), Default::default());
     let mut probed = symphonia::default::get_probe()
-        .format(&hint, stream, &FormatOptions::default(), &MetadataOptions::default())
+        .format(
+            &hint,
+            stream,
+            &FormatOptions::default(),
+            &MetadataOptions::default(),
+        )
         .map_err(|e| fail(format!("Unsupported audio: {e}")))?;
-    let track = probed.format.default_track().ok_or_else(|| fail("No audio track".into()))?;
+    let track = probed
+        .format
+        .default_track()
+        .ok_or_else(|| fail("No audio track".into()))?;
     let (track_id, params) = (track.id, track.codec_params.clone());
     let mut decoder = symphonia::default::get_codecs()
         .make(&params, &DecoderOptions::default())
         .map_err(|e| fail(format!("Unsupported encoding: {e}")))?;
-    let rate = params.sample_rate.ok_or_else(|| fail("Unknown sample rate".into()))?;
+    let rate = params
+        .sample_rate
+        .ok_or_else(|| fail("Unknown sample rate".into()))?;
     let channels = params.channels.map(|c| c.count()).unwrap_or(2).max(1);
     let mut analyzer = Analyzer::new(rate, channels, params.n_frames.unwrap_or(expected_frames));
     let mut buffer: Option<SampleBuffer<f32>> = None;
@@ -71,7 +85,9 @@ pub fn analyze_file(path: &Path, expected_frames: u64, hold: &dyn Fn() -> bool) 
         }
         let packet = match probed.format.next_packet() {
             Ok(packet) => packet,
-            Err(SymphoniaError::IoError(e)) if e.kind() == std::io::ErrorKind::UnexpectedEof => break,
+            Err(SymphoniaError::IoError(e)) if e.kind() == std::io::ErrorKind::UnexpectedEof => {
+                break
+            }
             Err(SymphoniaError::ResetRequired) => break,
             Err(e) => return Err(fail(e.to_string())),
         };
@@ -107,7 +123,12 @@ pub fn analyze_file(path: &Path, expected_frames: u64, hold: &dyn Fn() -> bool) 
 
 fn stamp(path: &str) -> Option<(i64, i64)> {
     let meta = std::fs::metadata(path).ok()?;
-    let mtime = meta.modified().ok()?.duration_since(std::time::UNIX_EPOCH).ok()?.as_secs() as i64;
+    let mtime = meta
+        .modified()
+        .ok()?
+        .duration_since(std::time::UNIX_EPOCH)
+        .ok()?
+        .as_secs() as i64;
     Some((meta.len() as i64, mtime))
 }
 
@@ -140,8 +161,17 @@ pub async fn refresh_effective(pool: &SqlitePool, ids: &[String]) -> Result<(), 
     Ok(())
 }
 
-async fn store(pool: &SqlitePool, id: &str, size: i64, mtime: i64, tags: &FileTags, a: &Analysis) -> Result<(), String> {
-    write_file_tags(pool, id, tags).await.map_err(|e| e.to_string())?;
+async fn store(
+    pool: &SqlitePool,
+    id: &str,
+    size: i64,
+    mtime: i64,
+    tags: &FileTags,
+    a: &Analysis,
+) -> Result<(), String> {
+    write_file_tags(pool, id, tags)
+        .await
+        .map_err(|e| e.to_string())?;
     sqlx::query(
         "INSERT INTO library_analysis (track_id, algo_version, file_size, file_mtime, peaks, loudness_lufs, true_peak_dbtp,
                                        tag_bpm, tag_key, bpm_estimate, bpm_confidence, key_estimate, key_confidence,
@@ -177,7 +207,11 @@ async fn store(pool: &SqlitePool, id: &str, size: i64, mtime: i64, tags: &FileTa
 
 /// Saves what the file's tags said onto its track row. The caller refreshes
 /// the effective values afterwards.
-pub(super) async fn write_file_tags<'e>(executor: impl sqlx::SqliteExecutor<'e>, id: &str, tags: &FileTags) -> Result<(), sqlx::Error> {
+pub(super) async fn write_file_tags<'e>(
+    executor: impl sqlx::SqliteExecutor<'e>,
+    id: &str,
+    tags: &FileTags,
+) -> Result<(), sqlx::Error> {
     sqlx::query(
         "UPDATE library_tracks SET tag_bpm = ?, tag_key = ?, replaygain_track_gain = ?, replaygain_track_peak = ?,
            replaygain_album_gain = ?, replaygain_album_peak = ? WHERE id = ?",
@@ -250,7 +284,10 @@ pub async fn analyze_tracks(
     let base = "SELECT t.id, t.path, t.title, t.duration, t.sample_rate, a.algo_version, a.file_size, a.file_mtime
                 FROM library_tracks t LEFT JOIN library_analysis a ON a.track_id = t.id WHERE t.available = 1";
     if ids.is_empty() {
-        rows = sqlx::query(&format!("{base} ORDER BY t.path")).fetch_all(pool).await.map_err(|e| e.to_string())?;
+        rows = sqlx::query(&format!("{base} ORDER BY t.path"))
+            .fetch_all(pool)
+            .await
+            .map_err(|e| e.to_string())?;
     } else {
         for chunk in ids.chunks(CHUNK) {
             let marks = vec!["?"; chunk.len()].join(",");
@@ -262,8 +299,17 @@ pub async fn analyze_tracks(
             rows.extend(query.fetch_all(pool).await.map_err(|e| e.to_string())?);
         }
         // Keep the caller's order (album order, queue order).
-        let position: std::collections::HashMap<&str, usize> = ids.iter().enumerate().map(|(i, id)| (id.as_str(), i)).collect();
-        rows.sort_by_key(|r| position.get(r.get::<String, _>(0).as_str()).copied().unwrap_or(usize::MAX));
+        let position: std::collections::HashMap<&str, usize> = ids
+            .iter()
+            .enumerate()
+            .map(|(i, id)| (id.as_str(), i))
+            .collect();
+        rows.sort_by_key(|r| {
+            position
+                .get(r.get::<String, _>(0).as_str())
+                .copied()
+                .unwrap_or(usize::MAX)
+        });
     }
     let total = rows.len();
     let mut result = AnalysisResult::default();
@@ -277,14 +323,27 @@ pub async fn analyze_tracks(
         let title: String = row.get(2);
         let duration: f64 = row.get(3);
         let rate: i64 = row.get(4);
-        let (version, size, mtime): (Option<i64>, Option<i64>, Option<i64>) = (row.get(5), row.get(6), row.get(7));
+        let (version, size, mtime): (Option<i64>, Option<i64>, Option<i64>) =
+            (row.get(5), row.get(6), row.get(7));
         let current = stamp(&path);
-        if !force && version == Some(ALGORITHM_VERSION) && current.is_some() && current == size.zip(mtime) {
+        if !force
+            && version == Some(ALGORITHM_VERSION)
+            && current.is_some()
+            && current == size.zip(mtime)
+        {
             result.reused += 1;
-            on_progress(AnalysisProgress { done: index + 1, total, current_title: None });
+            on_progress(AnalysisProgress {
+                done: index + 1,
+                total,
+                current_title: None,
+            });
             continue;
         }
-        on_progress(AnalysisProgress { done: index, total, current_title: Some(title) });
+        on_progress(AnalysisProgress {
+            done: index,
+            total,
+            current_title: Some(title),
+        });
         let Some((size, mtime)) = current else {
             result.failed += 1;
             continue;
@@ -309,7 +368,11 @@ pub async fn analyze_tracks(
             }
             Err(Stop::Failed(_)) => result.failed += 1,
         }
-        on_progress(AnalysisProgress { done: index + 1, total, current_title: None });
+        on_progress(AnalysisProgress {
+            done: index + 1,
+            total,
+            current_title: None,
+        });
     }
     Ok(result)
 }
@@ -365,13 +428,20 @@ pub async fn detail(pool: &SqlitePool, id: &str) -> Result<AnalysisDetail, Strin
         .map_err(|e| e.to_string())?
         .ok_or("Track not found")?;
     let path: String = track.get(0);
-    let user = sqlx::query("SELECT bpm, key, first_beat FROM library_analysis_user WHERE track_id = ?")
-        .bind(id)
-        .fetch_optional(pool)
-        .await
-        .map_err(|e| e.to_string())?;
+    let user =
+        sqlx::query("SELECT bpm, key, first_beat FROM library_analysis_user WHERE track_id = ?")
+            .bind(id)
+            .fetch_optional(pool)
+            .await
+            .map_err(|e| e.to_string())?;
     let (user_bpm, user_key, user_first_beat) = user
-        .map(|r| (r.get::<Option<f64>, _>(0), r.get::<Option<String>, _>(1), r.get::<Option<f64>, _>(2)))
+        .map(|r| {
+            (
+                r.get::<Option<f64>, _>(0),
+                r.get::<Option<String>, _>(1),
+                r.get::<Option<f64>, _>(2),
+            )
+        })
         .unwrap_or((None, None, None));
     let base = AnalysisDetail {
         analyzed: false,
@@ -460,7 +530,9 @@ pub async fn set_corrections(
     };
     let key = match key {
         Some(text) if text.trim().is_empty() => Some(None),
-        Some(text) => Some(Some(normalize_key(text).ok_or_else(|| format!("Not a musical key: {text}"))?)),
+        Some(text) => Some(Some(
+            normalize_key(text).ok_or_else(|| format!("Not a musical key: {text}"))?,
+        )),
         None => None,
     };
     let previous = corrections(pool, ids).await?;
@@ -478,7 +550,10 @@ pub async fn set_corrections(
     Ok(previous)
 }
 
-pub async fn restore_corrections(pool: &SqlitePool, snapshots: &[CorrectionSnapshot]) -> Result<usize, String> {
+pub async fn restore_corrections(
+    pool: &SqlitePool,
+    snapshots: &[CorrectionSnapshot],
+) -> Result<usize, String> {
     let mut tx = pool.begin().await.map_err(|e| e.to_string())?;
     for snapshot in snapshots {
         write_correction(&mut tx, snapshot).await?;
@@ -489,7 +564,10 @@ pub async fn restore_corrections(pool: &SqlitePool, snapshots: &[CorrectionSnaps
     Ok(snapshots.len())
 }
 
-async fn write_correction(tx: &mut sqlx::SqliteConnection, s: &CorrectionSnapshot) -> Result<(), String> {
+async fn write_correction(
+    tx: &mut sqlx::SqliteConnection,
+    s: &CorrectionSnapshot,
+) -> Result<(), String> {
     sqlx::query(
         "INSERT INTO library_analysis_user (track_id, bpm, key) VALUES (?, ?, ?)
          ON CONFLICT(track_id) DO UPDATE SET bpm = excluded.bpm, key = excluded.key, updated_at = CURRENT_TIMESTAMP",
@@ -514,7 +592,11 @@ async fn drop_empty_correction(conn: &mut sqlx::SqliteConnection, id: &str) -> R
 
 /// Sets (or with `None` clears) the user's first beat in seconds. It must lie
 /// inside the track when its length is known. Returns the previous value, for undo.
-pub async fn set_first_beat(pool: &SqlitePool, id: &str, seconds: Option<f64>) -> Result<Option<f64>, String> {
+pub async fn set_first_beat(
+    pool: &SqlitePool,
+    id: &str,
+    seconds: Option<f64>,
+) -> Result<Option<f64>, String> {
     let duration: f64 = sqlx::query_scalar("SELECT duration FROM library_tracks WHERE id = ?")
         .bind(id)
         .fetch_optional(pool)
@@ -528,12 +610,13 @@ pub async fn set_first_beat(pool: &SqlitePool, id: &str, seconds: Option<f64>) -
     }
     let seconds = seconds.map(|v| (v * 1000.0).round() / 1000.0);
     let mut tx = pool.begin().await.map_err(|e| e.to_string())?;
-    let previous: Option<f64> = sqlx::query_scalar("SELECT first_beat FROM library_analysis_user WHERE track_id = ?")
-        .bind(id)
-        .fetch_optional(&mut *tx)
-        .await
-        .map_err(|e| e.to_string())?
-        .flatten();
+    let previous: Option<f64> =
+        sqlx::query_scalar("SELECT first_beat FROM library_analysis_user WHERE track_id = ?")
+            .bind(id)
+            .fetch_optional(&mut *tx)
+            .await
+            .map_err(|e| e.to_string())?
+            .flatten();
     sqlx::query(
         "INSERT INTO library_analysis_user (track_id, first_beat) VALUES (?, ?)
          ON CONFLICT(track_id) DO UPDATE SET first_beat = excluded.first_beat, updated_at = CURRENT_TIMESTAMP",
@@ -548,7 +631,10 @@ pub async fn set_first_beat(pool: &SqlitePool, id: &str, seconds: Option<f64>) -
     Ok(previous)
 }
 
-pub async fn corrections(pool: &SqlitePool, ids: &[String]) -> Result<Vec<CorrectionSnapshot>, String> {
+pub async fn corrections(
+    pool: &SqlitePool,
+    ids: &[String],
+) -> Result<Vec<CorrectionSnapshot>, String> {
     let mut out = Vec::new();
     for chunk in ids.chunks(CHUNK) {
         let marks = vec!["?"; chunk.len()].join(",");
@@ -560,7 +646,11 @@ pub async fn corrections(pool: &SqlitePool, ids: &[String]) -> Result<Vec<Correc
             query = query.bind(id);
         }
         for row in query.fetch_all(pool).await.map_err(|e| e.to_string())? {
-            out.push(CorrectionSnapshot { id: row.get(0), bpm: row.get(1), key: row.get(2) });
+            out.push(CorrectionSnapshot {
+                id: row.get(0),
+                bpm: row.get(1),
+                key: row.get(2),
+            });
         }
     }
     Ok(out)
@@ -596,7 +686,11 @@ pub struct AnalysisSummary {
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_analyze_tracks(app: tauri::AppHandle, ids: Vec<String>, force: bool) -> Result<AnalysisResult, String> {
+pub async fn library_analyze_tracks(
+    app: tauri::AppHandle,
+    ids: Vec<String>,
+    force: bool,
+) -> Result<AnalysisResult, String> {
     let pool = pool(&app).await?;
     let control = Arc::clone(&app.state::<LibraryState>().analysis);
     if control.running.swap(true, Ordering::SeqCst) {
@@ -617,14 +711,20 @@ pub async fn library_analyze_tracks(app: tauri::AppHandle, ids: Vec<String>, for
 #[tauri::command]
 #[specta::specta]
 pub async fn library_analysis_cancel(app: tauri::AppHandle) -> Result<(), String> {
-    app.state::<LibraryState>().analysis.cancel.store(true, Ordering::SeqCst);
+    app.state::<LibraryState>()
+        .analysis
+        .cancel
+        .store(true, Ordering::SeqCst);
     Ok(())
 }
 
 #[tauri::command]
 #[specta::specta]
 pub async fn library_analysis_pause(app: tauri::AppHandle, paused: bool) -> Result<(), String> {
-    app.state::<LibraryState>().analysis.pause.store(paused, Ordering::SeqCst);
+    app.state::<LibraryState>()
+        .analysis
+        .pause
+        .store(paused, Ordering::SeqCst);
     Ok(())
 }
 
@@ -633,11 +733,12 @@ pub async fn library_analysis_pause(app: tauri::AppHandle, paused: bool) -> Resu
 pub async fn library_analysis_summary(app: tauri::AppHandle) -> Result<AnalysisSummary, String> {
     let pool = pool(&app).await?;
     let control = &app.state::<LibraryState>().analysis;
-    let (analyzed, total): (i64, i64) =
-        sqlx::query_as("SELECT COALESCE(SUM(analyzed), 0), COUNT(*) FROM library_tracks WHERE available = 1")
-            .fetch_one(&pool)
-            .await
-            .map_err(|e| e.to_string())?;
+    let (analyzed, total): (i64, i64) = sqlx::query_as(
+        "SELECT COALESCE(SUM(analyzed), 0), COUNT(*) FROM library_tracks WHERE available = 1",
+    )
+    .fetch_one(&pool)
+    .await
+    .map_err(|e| e.to_string())?;
     Ok(AnalysisSummary {
         analyzed,
         total,
@@ -648,7 +749,10 @@ pub async fn library_analysis_summary(app: tauri::AppHandle) -> Result<AnalysisS
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_analysis_detail(app: tauri::AppHandle, id: String) -> Result<AnalysisDetail, String> {
+pub async fn library_analysis_detail(
+    app: tauri::AppHandle,
+    id: String,
+) -> Result<AnalysisDetail, String> {
     detail(&pool(&app).await?, &id).await
 }
 
@@ -666,13 +770,20 @@ pub async fn library_set_corrections(
 /// Sets or clears (`None`) the user's beatgrid start; returns the previous value.
 #[tauri::command]
 #[specta::specta]
-pub async fn library_set_first_beat(app: tauri::AppHandle, id: String, seconds: Option<f64>) -> Result<Option<f64>, String> {
+pub async fn library_set_first_beat(
+    app: tauri::AppHandle,
+    id: String,
+    seconds: Option<f64>,
+) -> Result<Option<f64>, String> {
     set_first_beat(&pool(&app).await?, &id, seconds).await
 }
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_restore_corrections(app: tauri::AppHandle, snapshots: Vec<CorrectionSnapshot>) -> Result<u32, String> {
+pub async fn library_restore_corrections(
+    app: tauri::AppHandle,
+    snapshots: Vec<CorrectionSnapshot>,
+) -> Result<u32, String> {
     Ok(restore_corrections(&pool(&app).await?, &snapshots).await? as u32)
 }
 

@@ -53,7 +53,8 @@ impl Writer {
     }
 
     pub fn string(mut self, value: &str) -> Self {
-        self.0.extend_from_slice(&(value.len() as u32).to_le_bytes());
+        self.0
+            .extend_from_slice(&(value.len() as u32).to_le_bytes());
         self.0.extend_from_slice(value.as_bytes());
         self
     }
@@ -149,11 +150,19 @@ pub fn file_search(token: u32, query: &str) -> Vec<u8> {
 }
 
 pub fn connect_to_peer(token: u32, username: &str, kind: &str) -> Vec<u8> {
-    message(CONNECT_TO_PEER).u32(token).string(username).string(kind).frame()
+    message(CONNECT_TO_PEER)
+        .u32(token)
+        .string(username)
+        .string(kind)
+        .frame()
 }
 
 pub fn peer_init(username: &str, kind: &str, token: u32) -> Vec<u8> {
-    init_message(PEER_INIT).string(username).string(kind).u32(token).frame()
+    init_message(PEER_INIT)
+        .string(username)
+        .string(kind)
+        .u32(token)
+        .frame()
 }
 
 pub fn pierce_firewall(token: u32) -> Vec<u8> {
@@ -210,14 +219,22 @@ pub fn parse_server(body: &[u8]) -> Result<ServerMessage, ProtocolError> {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum InitMessage {
-    Pierce { token: u32 },
-    Init { username: String, kind: String, token: u32 },
+    Pierce {
+        token: u32,
+    },
+    Init {
+        username: String,
+        kind: String,
+        token: u32,
+    },
 }
 
 pub fn parse_init(body: &[u8]) -> Result<InitMessage, ProtocolError> {
     let mut reader = Reader::new(body);
     match reader.u8()? {
-        PIERCE_FIREWALL => Ok(InitMessage::Pierce { token: reader.u32()? }),
+        PIERCE_FIREWALL => Ok(InitMessage::Pierce {
+            token: reader.u32()?,
+        }),
         PEER_INIT => Ok(InitMessage::Init {
             username: reader.string()?,
             kind: reader.string()?,
@@ -254,8 +271,13 @@ pub enum PeerMessage {
         filename: String,
         size: Option<u64>,
     },
-    UploadFailed { filename: String },
-    UploadDenied { filename: String, reason: String },
+    UploadFailed {
+        filename: String,
+    },
+    UploadDenied {
+        filename: String,
+        reason: String,
+    },
     Other(u32),
 }
 
@@ -313,7 +335,9 @@ fn parse_search_response(compressed: &[u8]) -> Result<SearchResponse, ProtocolEr
 pub fn parse_peer(body: &[u8]) -> Result<PeerMessage, ProtocolError> {
     let mut reader = Reader::new(body);
     match reader.u32()? {
-        SEARCH_RESPONSE => Ok(PeerMessage::SearchResponse(parse_search_response(reader.rest())?)),
+        SEARCH_RESPONSE => Ok(PeerMessage::SearchResponse(parse_search_response(
+            reader.rest(),
+        )?)),
         TRANSFER_REQUEST => {
             let direction = reader.u32()?;
             let token = reader.u32()?;
@@ -349,7 +373,12 @@ pub fn search_response(response: &SearchResponse) -> Vec<u8> {
         .u32(response.token)
         .u32(response.files.len() as u32);
     for file in &response.files {
-        let extension = file.filename.rsplit('.').next().unwrap_or_default().to_string();
+        let extension = file
+            .filename
+            .rsplit('.')
+            .next()
+            .unwrap_or_default()
+            .to_string();
         let attributes: Vec<(u32, u32)> = [
             file.bitrate.map(|value| (ATTRIBUTE_BITRATE, value)),
             file.duration.map(|value| (ATTRIBUTE_DURATION, value)),

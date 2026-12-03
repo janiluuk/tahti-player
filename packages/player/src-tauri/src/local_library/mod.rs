@@ -15,16 +15,17 @@ pub mod changes;
 pub mod dj_cues;
 pub mod dj_import;
 mod dj_xml;
+pub mod hot_cues;
 pub mod import;
 pub mod import_jobs;
 pub mod itunes_import;
 pub mod itunes_report;
 pub mod itunes_xml;
 pub mod m3u;
-pub mod hot_cues;
 pub mod memory_cues;
 mod metadata;
 pub mod organize;
+pub mod playlist_files;
 pub mod playlists;
 pub mod provider_import;
 pub mod provider_space;
@@ -50,25 +51,21 @@ mod analysis_tests;
 #[cfg(test)]
 mod artwork_tests;
 #[cfg(test)]
+mod backup_tests;
+#[cfg(test)]
 mod catalog_tests;
 #[cfg(test)]
 mod changes_tests;
 #[cfg(test)]
-mod backup_tests;
-#[cfg(test)]
-mod tag_writer_tests;
+mod dj_import_tests;
 #[cfg(test)]
 mod file_tags_tests;
 #[cfg(test)]
-mod import_tests;
-#[cfg(test)]
 mod import_jobs_tests;
 #[cfg(test)]
+mod import_tests;
+#[cfg(test)]
 mod itunes_tests;
-#[cfg(test)]
-mod dj_import_tests;
-#[cfg(test)]
-mod provider_import_tests;
 #[cfg(test)]
 mod m3u_tests;
 #[cfg(test)]
@@ -76,23 +73,27 @@ mod open_tests;
 #[cfg(test)]
 mod playlists_tests;
 #[cfg(test)]
+mod profile_tests;
+#[cfg(test)]
+mod provider_import_tests;
+#[cfg(test)]
 mod query_tests;
 #[cfg(test)]
 mod reconcile_tests;
 #[cfg(test)]
 mod roots_tests;
 #[cfg(test)]
+mod tag_writer_tests;
+#[cfg(test)]
 mod test_support;
 #[cfg(test)]
 mod tracks_tests;
-#[cfg(test)]
-mod profile_tests;
 
-use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
 use serde::{Deserialize, Serialize};
 use specta_typescript::Number;
 use sqlx::{FromRow, SqlitePool};
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 use tauri::{Emitter, Manager};
 use tauri_plugin_dialog::DialogExt;
 use tauri_plugin_opener::OpenerExt;
@@ -261,13 +262,23 @@ fn quarantine(path: &Path) -> Result<PathBuf, String> {
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_secs())
         .unwrap_or(0);
-    let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    let name = path
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
     let target = path.with_file_name(format!("{name}.corrupt-{stamp}"));
-    std::fs::rename(path, &target).map_err(|err| format!("Could not set the damaged library aside: {err}"))?;
+    std::fs::rename(path, &target)
+        .map_err(|err| format!("Could not set the damaged library aside: {err}"))?;
     for suffix in ["-wal", "-shm"] {
         let side = path.with_file_name(format!("{name}{suffix}"));
         if side.exists() {
-            let _ = std::fs::rename(&side, target.with_file_name(format!("{}{suffix}", target.file_name().unwrap().to_string_lossy())));
+            let _ = std::fs::rename(
+                &side,
+                target.with_file_name(format!(
+                    "{}{suffix}",
+                    target.file_name().unwrap().to_string_lossy()
+                )),
+            );
         }
     }
     Ok(target)
@@ -309,5 +320,10 @@ pub(crate) async fn pool(app: &tauri::AppHandle) -> Result<SqlitePool, String> {
 #[specta::specta]
 pub async fn library_take_recovery_notice(app: tauri::AppHandle) -> Result<Option<String>, String> {
     pool(&app).await?;
-    Ok(app.state::<LibraryState>().recovered_from.lock().unwrap().take())
+    Ok(app
+        .state::<LibraryState>()
+        .recovered_from
+        .lock()
+        .unwrap()
+        .take())
 }

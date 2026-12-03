@@ -125,14 +125,14 @@ export type ToolbarProps = {
 /** Transport, history, edit, fade, marker and zoom tools above the
  * waveform. Each button names its keyboard shortcut in its tooltip. */
 export function WaveformToolbar(props: ToolbarProps) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   return (
     <div
       role="toolbar"
-      aria-label={t('waveformToolbar.editorTools')}
+      aria-label={t('studio:waveformToolbar.editorTools')}
       className="border-border bg-background-secondary flex flex-wrap items-center gap-1 rounded-t-xl border-b px-3 py-2"
     >
-      <Group label={t('waveformToolbar.transport')}>
+      <Group label={t('studio:waveformToolbar.transport')}>
         <Button
           size="sm"
           onClick={props.onTogglePlay}
@@ -144,11 +144,11 @@ export function WaveformToolbar(props: ToolbarProps) {
             <PlayIcon size={16} aria-hidden className="mr-1.5" />
           )}
           {props.playing
-            ? t('waveformToolbarStates.pause')
-            : t('waveformToolbarStates.play')}
+            ? t('studio:waveformToolbarStates.pause')
+            : t('studio:waveformToolbarStates.play')}
         </Button>
         <ToolButton
-          label={t('waveformToolbar.previewSelection')}
+          label={t('studio:waveformToolbar.previewSelection')}
           shortcut="P"
           icon={Volume2Icon}
           disabled={!props.hasSelection}
@@ -158,16 +158,16 @@ export function WaveformToolbar(props: ToolbarProps) {
 
       <Divider />
 
-      <Group label={t('waveformToolbar.history')}>
+      <Group label={t('studio:waveformToolbar.history')}>
         <ToolButton
-          label={t('waveformToolbar.undo')}
+          label={t('studio:waveformToolbar.undo')}
           shortcut="Control+Z"
           icon={Undo2Icon}
           disabled={!props.canUndo}
           onClick={props.onUndo}
         />
         <ToolButton
-          label={t('waveformToolbar.redo')}
+          label={t('studio:waveformToolbar.redo')}
           shortcut="Control+Shift+Z"
           icon={Redo2Icon}
           disabled={!props.canRedo}
@@ -177,15 +177,15 @@ export function WaveformToolbar(props: ToolbarProps) {
 
       <Divider />
 
-      <Group label={t('waveformToolbar.selection')}>
+      <Group label={t('studio:waveformToolbar.selection')}>
         <ToolButton
-          label={t('waveformToolbar.startSelectionAtPlayhead')}
+          label={t('studio:waveformToolbar.startSelectionAtPlayhead')}
           shortcut="["
           icon={ArrowLeftToLineIcon}
           onClick={props.onSelectionStart}
         />
         <ToolButton
-          label={t('waveformToolbar.endSelectionAtPlayhead')}
+          label={t('studio:waveformToolbar.endSelectionAtPlayhead')}
           shortcut="]"
           icon={ArrowRightToLineIcon}
           onClick={props.onSelectionEnd}
@@ -194,35 +194,35 @@ export function WaveformToolbar(props: ToolbarProps) {
 
       <Divider />
 
-      <Group label={t('waveformToolbar.cutAndTrim')}>
+      <Group label={t('studio:waveformToolbar.cutAndTrim')}>
         <ToolButton
-          label={t('waveformToolbar.cutSelection')}
+          label={t('studio:waveformToolbar.cutSelection')}
           shortcut="Delete"
           icon={ScissorsIcon}
           disabled={!props.hasSelection}
           onClick={props.onCut}
         />
         <ToolButton
-          label={t('waveformToolbar.trimToSelection')}
+          label={t('studio:waveformToolbar.trimToSelection')}
           shortcut="T"
           icon={CropIcon}
           disabled={!props.hasSelection}
           onClick={props.onTrim}
         />
         <ToolButton
-          label={t('waveformToolbar.trimLeadingTrailingSilence')}
+          label={t('studio:waveformToolbar.trimLeadingTrailingSilence')}
           icon={VolumeXIcon}
           onClick={props.onTrimSilence}
         />
         <ToolButton
-          label={t('waveformToolbar.clearAllCuts')}
+          label={t('studio:waveformToolbar.clearAllCuts')}
           icon={Trash2Icon}
           danger
           disabled={!props.hasCuts}
           onClick={props.onClearCuts}
         />
         <ToolButton
-          label={t('waveformToolbar.clearSelection')}
+          label={t('studio:waveformToolbar.clearSelection')}
           shortcut="Escape"
           icon={XIcon}
           disabled={!props.hasSelection}
@@ -232,16 +232,16 @@ export function WaveformToolbar(props: ToolbarProps) {
 
       <Divider />
 
-      <Group label={t('waveformToolbar.fades')}>
+      <Group label={t('studio:waveformToolbar.fades')}>
         <ToolButton
-          label={t('waveformToolbar.fadeInOverSelection')}
+          label={t('studio:waveformToolbar.fadeInOverSelection')}
           shortcut="I"
           icon={TrendingUpIcon}
           disabled={!props.hasSelection}
           onClick={props.onFadeIn}
         />
         <ToolButton
-          label={t('waveformToolbar.fadeOutOverSelection')}
+          label={t('studio:waveformToolbar.fadeOutOverSelection')}
           shortcut="O"
           icon={TrendingDownIcon}
           disabled={!props.hasSelection}
@@ -252,7 +252,7 @@ export function WaveformToolbar(props: ToolbarProps) {
       <Divider />
 
       <ToolButton
-        label={t('waveformToolbar.addMarkerAtPlayhead')}
+        label={t('studio:waveformToolbar.addMarkerAtPlayhead')}
         shortcut="M"
         icon={MapPinIcon}
         onClick={props.onAddMarker}
@@ -260,28 +260,28 @@ export function WaveformToolbar(props: ToolbarProps) {
 
       <Divider />
 
-      <Group label={t('waveformToolbar.zoom')}>
+      <Group label={t('studio:waveformToolbar.zoom')}>
         <ToolButton
-          label={t('waveformToolbar.zoomOut')}
+          label={t('studio:waveformToolbar.zoomOut')}
           shortcut="-"
           icon={ZoomOutIcon}
           onClick={props.onZoomOut}
         />
         <ToolButton
-          label={t('waveformToolbar.zoomIn')}
+          label={t('studio:waveformToolbar.zoomIn')}
           shortcut="+"
           icon={ZoomInIcon}
           onClick={props.onZoomIn}
         />
         <ToolButton
-          label={t('waveformToolbar.zoomToSelection')}
+          label={t('studio:waveformToolbar.zoomToSelection')}
           shortcut="Z"
           icon={ScanSearchIcon}
           disabled={!props.hasSelection}
           onClick={props.onZoomToSelection}
         />
         <ToolButton
-          label={t('waveformToolbar.showWholeTrack')}
+          label={t('studio:waveformToolbar.showWholeTrack')}
           shortcut="0"
           icon={Maximize2Icon}
           disabled={!props.isZoomed}
@@ -293,14 +293,14 @@ export function WaveformToolbar(props: ToolbarProps) {
 
       <div className="flex flex-wrap items-center gap-4 text-xs">
         <LabeledToggle
-          label={t('waveformToolbar.snapToZero')}
-          hint={t('waveformToolbar.moveSelectionEdgesToThe')}
+          label={t('studio:waveformToolbar.snapToZero')}
+          hint={t('studio:waveformToolbar.moveSelectionEdgesToThe')}
           checked={props.snapToZero}
           onChange={props.onSnapChange}
         />
         <LabeledToggle
-          label={t('waveformToolbar.skipCuts')}
-          hint={t('waveformToolbar.jumpOverCutRegionsDuring')}
+          label={t('studio:waveformToolbar.skipCuts')}
+          hint={t('studio:waveformToolbar.jumpOverCutRegionsDuring')}
           checked={props.skipCuts}
           onChange={props.onSkipCutsChange}
         />

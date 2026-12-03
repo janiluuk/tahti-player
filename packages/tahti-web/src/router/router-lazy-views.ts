@@ -1,6 +1,6 @@
 import { lazyRouteComponent } from '@tanstack/react-router';
 
-import { loadAdminNamespace } from '@tahti-player/i18n';
+import { loadAdminNamespace, loadStudioNamespace } from '@tahti-player/i18n';
 
 /**
  * Admin views read the `admin` namespace, which the shell does not ship:
@@ -10,32 +10,43 @@ function withAdminStrings<T>(view: Promise<T>): Promise<T> {
   return Promise.all([view, loadAdminNamespace()]).then(([module]) => module);
 }
 
+/**
+ * Studio views read the `studio` namespace, which the shell does not ship:
+ * the view chunk and its strings load together.
+ */
+function withStudioStrings<T>(view: Promise<T>): Promise<T> {
+  return Promise.all([view, loadStudioNamespace()]).then(([module]) => module);
+}
+
 export const StudioSoundView = lazyRouteComponent(
-  () => import('../views/studio/StudioSoundView'),
+  () => withStudioStrings(import('../views/studio/StudioSoundView')),
   'StudioSoundView',
 );
 export const StudioCollectionEditView = lazyRouteComponent(
-  () => import('../views/studio/StudioCollectionEditView'),
+  () => withStudioStrings(import('../views/studio/StudioCollectionEditView')),
   'StudioCollectionEditView',
 );
 export const StudioDistributionView = lazyRouteComponent(
-  () => import('../views/studio/StudioDistributionView'),
+  () => withStudioStrings(import('../views/studio/StudioDistributionView')),
   'StudioDistributionView',
 );
 export const StudioProEditorView = lazyRouteComponent(
-  () => import('../views/studio/StudioProEditorView'),
+  () => withStudioStrings(import('../views/studio/StudioProEditorView')),
   'StudioProEditorView',
 );
 export const StudioMasteringView = lazyRouteComponent(
-  () => import('../views/studio/StudioMasteringView'),
+  () => withStudioStrings(import('../views/studio/StudioMasteringView')),
   'StudioMasteringView',
 );
 export const StudioShowDetailView = lazyRouteComponent(
-  () => import('../views/studio/StudioShowDetailView'),
+  () => withStudioStrings(import('../views/studio/StudioShowDetailView')),
   'StudioShowDetailView',
 );
 export const StudioEpisodeReviewView = lazyRouteComponent(
-  () => import('../views/studio/show-detail/StudioEpisodeReviewView'),
+  () =>
+    withStudioStrings(
+      import('../views/studio/show-detail/StudioEpisodeReviewView'),
+    ),
   'StudioEpisodeReviewView',
 );
 export const MoreView = lazyRouteComponent(
@@ -238,43 +249,43 @@ export const AdminAddonsView = lazyRouteComponent(
   'AdminAddonsView',
 );
 export const StudioEventCreateView = lazyRouteComponent(
-  () => import('../views/studio/StudioEventCreateView'),
+  () => withStudioStrings(import('../views/studio/StudioEventCreateView')),
   'StudioEventCreateView',
 );
 export const StudioEventView = lazyRouteComponent(
-  () => import('../views/studio/StudioEventView'),
+  () => withStudioStrings(import('../views/studio/StudioEventView')),
   'StudioEventView',
 );
 export const StudioBroadcastView = lazyRouteComponent(
-  () => import('../views/studio/StudioBroadcastView'),
+  () => withStudioStrings(import('../views/studio/StudioBroadcastView')),
   'StudioBroadcastView',
 );
 export const StudioFansView = lazyRouteComponent(
-  () => import('../views/studio/StudioFansView'),
+  () => withStudioStrings(import('../views/studio/StudioFansView')),
   'StudioFansView',
 );
 export const StudioChatView = lazyRouteComponent(
-  () => import('../views/studio/StudioChatView'),
+  () => withStudioStrings(import('../views/studio/StudioChatView')),
   'StudioChatView',
 );
 export const StudioProfileSectionView = lazyRouteComponent(
-  () => import('../views/studio/StudioProfileSectionView'),
+  () => withStudioStrings(import('../views/studio/StudioProfileSectionView')),
   'StudioProfileSectionView',
 );
 export const StudioRevenueView = lazyRouteComponent(
-  () => import('../views/studio/StudioRevenueView'),
+  () => withStudioStrings(import('../views/studio/StudioRevenueView')),
   'StudioRevenueView',
 );
 export const StudioStripeView = lazyRouteComponent(
-  () => import('../views/studio/StudioStripeView'),
+  () => withStudioStrings(import('../views/studio/StudioStripeView')),
   'StudioStripeView',
 );
 export const StudioTrackInsightsView = lazyRouteComponent(
-  () => import('../views/studio/StudioTrackInsightsView'),
+  () => withStudioStrings(import('../views/studio/StudioTrackInsightsView')),
   'StudioTrackInsightsView',
 );
 export const StudioUpdatesView = lazyRouteComponent(
-  () => import('../views/studio/StudioUpdatesView'),
+  () => withStudioStrings(import('../views/studio/StudioUpdatesView')),
   'StudioUpdatesView',
 );
 export const ForgotPasswordView = lazyRouteComponent(
@@ -443,87 +454,91 @@ export const OnboardingView = lazyRouteComponent(
   'OnboardingView',
 );
 export const StudioPlaylistEditorView = lazyRouteComponent(
-  () => import('../views/studio/playlists/StudioPlaylistEditorView'),
+  () =>
+    withStudioStrings(
+      import('../views/studio/playlists/StudioPlaylistEditorView'),
+    ),
   'StudioPlaylistEditorView',
 );
 export const StudioChannelView = lazyRouteComponent(
-  () => import('../views/studio/StudioChannelView'),
+  () => withStudioStrings(import('../views/studio/StudioChannelView')),
   'StudioChannelView',
 );
 export const StudioChannelClipsView = lazyRouteComponent(
-  () => import('../views/studio/StudioChannelClipsView'),
+  () => withStudioStrings(import('../views/studio/StudioChannelClipsView')),
   'StudioChannelClipsView',
 );
 export const StudioCollectionsView = lazyRouteComponent(
-  () => import('../views/studio/StudioCollectionsView'),
+  () => withStudioStrings(import('../views/studio/StudioCollectionsView')),
   'StudioCollectionsView',
 );
 export const StudioEditorListView = lazyRouteComponent(
-  () => import('../views/studio/StudioEditorListView'),
+  () => withStudioStrings(import('../views/studio/StudioEditorListView')),
   'StudioEditorListView',
 );
 export const StudioEditorProjectView = lazyRouteComponent(
-  () => import('../views/studio/StudioEditorProjectView'),
+  () => withStudioStrings(import('../views/studio/StudioEditorProjectView')),
   'StudioEditorProjectView',
 );
 export const StudioListeningPartyFormView = lazyRouteComponent(
-  () => import('../views/studio/StudioListeningPartyFormView'),
+  () =>
+    withStudioStrings(import('../views/studio/StudioListeningPartyFormView')),
   'StudioListeningPartyFormView',
 );
 export const StudioGroupsView = lazyRouteComponent(
-  () => import('../views/studio/StudioGroupsView'),
+  () => withStudioStrings(import('../views/studio/StudioGroupsView')),
   'StudioGroupsView',
 );
 export const StudioGroupDetailView = lazyRouteComponent(
-  () => import('../views/studio/StudioGroupDetailView'),
+  () => withStudioStrings(import('../views/studio/StudioGroupDetailView')),
   'StudioGroupDetailView',
 );
 export const StudioGoLiveView = lazyRouteComponent(
-  () => import('../views/studio/StudioGoLiveView'),
+  () => withStudioStrings(import('../views/studio/StudioGoLiveView')),
   'StudioGoLiveView',
 );
 export const StudioHomeView = lazyRouteComponent(
-  () => import('../views/studio/StudioHomeView'),
+  () => withStudioStrings(import('../views/studio/StudioHomeView')),
   'StudioHomeView',
 );
 export const StudioReleaseDetailView = lazyRouteComponent(
-  () => import('../views/studio/StudioReleaseDetailView'),
+  () => withStudioStrings(import('../views/studio/StudioReleaseDetailView')),
   'StudioReleaseDetailView',
 );
 export const StudioReleasesView = lazyRouteComponent(
-  () => import('../views/studio/StudioReleasesView'),
+  () => withStudioStrings(import('../views/studio/StudioReleasesView')),
   'StudioReleasesView',
 );
 export const StudioScheduleView = lazyRouteComponent(
-  () => import('../views/studio/StudioScheduleView'),
+  () => withStudioStrings(import('../views/studio/StudioScheduleView')),
   'StudioScheduleView',
 );
 export const StudioShowsView = lazyRouteComponent(
-  () => import('../views/studio/StudioShowsView'),
+  () => withStudioStrings(import('../views/studio/StudioShowsView')),
   'StudioShowsView',
 );
 export const StudioRecordingsView = lazyRouteComponent(
-  () => import('../views/studio/StudioRecordingsView'),
+  () => withStudioStrings(import('../views/studio/StudioRecordingsView')),
   'StudioRecordingsView',
 );
 export const StudioSmartLinksView = lazyRouteComponent(
-  () => import('../views/studio/StudioSmartLinksView'),
+  () => withStudioStrings(import('../views/studio/StudioSmartLinksView')),
   'StudioSmartLinksView',
 );
 export const StudioSoundsView = lazyRouteComponent(
-  () => import('../views/studio/StudioSoundsView'),
+  () => withStudioStrings(import('../views/studio/StudioSoundsView')),
   'StudioSoundsView',
 );
 export const StudioStatsDetailView = lazyRouteComponent(
-  () => import('../views/studio/StudioStatsDetailView'),
+  () => withStudioStrings(import('../views/studio/StudioStatsDetailView')),
   'StudioStatsDetailView',
 );
 export const StudioStatsView = lazyRouteComponent(
-  () => import('../views/studio/StudioStatsView'),
+  () => withStudioStrings(import('../views/studio/StudioStatsView')),
   'StudioStatsView',
 );
 export const StudioUploadView = lazyRouteComponent(
-  () => import('../views/studio/StudioUploadView'),
+  () => withStudioStrings(import('../views/studio/StudioUploadView')),
   'StudioUploadView',
 );
 export const EmbedChannelView = lazyRouteComponent(

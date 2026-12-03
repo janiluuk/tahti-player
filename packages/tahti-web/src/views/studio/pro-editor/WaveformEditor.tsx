@@ -65,10 +65,10 @@ const FALLBACK_RATE = 48000;
 const MIN_REGION_SEC = 0.0001;
 
 const STATUS_NOTE_KEY = {
-  decoding: 'waveformEditorBatch30.statusDecoding',
-  fine: 'waveformEditorBatch30.statusFine',
-  'overview-only': 'waveformEditorBatch30.statusOverviewOnly',
-  failed: 'waveformEditorBatch30.statusFailed',
+  decoding: 'studio:waveformEditorBatch30.statusDecoding',
+  fine: 'studio:waveformEditorBatch30.statusFine',
+  'overview-only': 'studio:waveformEditorBatch30.statusOverviewOnly',
+  failed: 'studio:waveformEditorBatch30.statusFailed',
 } as const;
 
 /** The waveform, its toolbar, the overview strip and the audio element.
@@ -85,7 +85,7 @@ export function WaveformEditor({
   onUndo,
   onRedo,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const clockRef = useRef<HTMLSpanElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -102,7 +102,7 @@ export function WaveformEditor({
     setAudioEl(element);
   }, []);
   const onWaveSurferFallback = useCallback(() => {
-    toast.error(t('waveformEditor.wavesurferFailed'));
+    toast.error(t('studio:waveformEditor.wavesurferFailed'));
   }, [t]);
 
   const { effectsBlocked } = useAudioPreviewGraph(audioRef, editList);
@@ -474,11 +474,14 @@ export function WaveformEditor({
           onFadeOut={() => addFade('out')}
           onClearCuts={() =>
             ask({
-              title: t('waveformEditorMore.clearAllCuts'),
-              description: t('waveformEditorLabels.removesAllLengthCutS', {
-                length: editList.cuts.length,
-              }),
-              confirmLabel: t('waveformEditorMore.clearCuts'),
+              title: t('studio:waveformEditorMore.clearAllCuts'),
+              description: t(
+                'studio:waveformEditorLabels.removesAllLengthCutS',
+                {
+                  length: editList.cuts.length,
+                },
+              ),
+              confirmLabel: t('studio:waveformEditorMore.clearCuts'),
               run: () => {
                 onChange({ ...editList, cuts: [] });
                 toast.success(i18n.t('web:toasts.cutsCleared'));
@@ -524,17 +527,17 @@ export function WaveformEditor({
               {formatClock(duration, MS)}
             </span>
             <span>
-              {t('waveformEditorBatch30.kept', {
+              {t('studio:waveformEditorBatch30.kept', {
                 time: formatClock(kept, MS),
               })}
             </span>
             <span>
-              {t('waveformEditorBatch30.cuts', {
+              {t('studio:waveformEditorBatch30.cuts', {
                 count: editList.cuts.length,
               })}
             </span>
             <span>
-              {t('waveformEditorBatch30.view', {
+              {t('studio:waveformEditorBatch30.view', {
                 time: formatClock(view.end - view.start, MS),
               })}
               {data ? ` · ${data.sampleRate / 1000} kHz` : ''}
@@ -542,7 +545,7 @@ export function WaveformEditor({
             </span>
             {selection && (
               <span>
-                {t('waveformEditorBatch30.selectionRange', {
+                {t('studio:waveformEditorBatch30.selectionRange', {
                   start: formatClock(selection.start, MS),
                   end: formatClock(selection.end, MS),
                   length: formatClock(selection.end - selection.start, MS),
@@ -556,11 +559,11 @@ export function WaveformEditor({
             data-testid="selection-announcement"
           >
             {selection
-              ? t('waveformEditorBatch30.selectionAnnouncement', {
+              ? t('studio:waveformEditorBatch30.selectionAnnouncement', {
                   start: formatClock(selection.start, MS),
                   end: formatClock(selection.end, MS),
                 })
-              : t('waveformEditorBatch30.noSelection')}
+              : t('studio:waveformEditorBatch30.noSelection')}
           </p>
           {effectsBlocked ? (
             <Alert
@@ -568,12 +571,12 @@ export function WaveformEditor({
               className="mt-2"
               data-testid="effects-preview-blocked"
             >
-              {t('waveformEditor.effectsArenTHeardIn')}
+              {t('studio:waveformEditor.effectsArenTHeardIn')}
             </Alert>
           ) : null}
           <p className="text-foreground-secondary mt-1 text-xs">
             {note ? `${note} ` : ''}
-            {t('waveformEditorBatch30.zoomHelp')}
+            {t('studio:waveformEditorBatch30.zoomHelp')}
           </p>
 
           <RegionList
@@ -584,9 +587,11 @@ export function WaveformEditor({
             onSeek={seek}
             onRemoveCut={(index) =>
               ask({
-                title: t('waveformEditorMore.removeThisCut'),
-                description: t('waveformEditorBatch30.removeCutDescription'),
-                confirmLabel: t('waveformEditorMore.removeCut'),
+                title: t('studio:waveformEditorMore.removeThisCut'),
+                description: t(
+                  'studio:waveformEditorBatch30.removeCutDescription',
+                ),
+                confirmLabel: t('studio:waveformEditorMore.removeCut'),
                 run: () =>
                   onChange({
                     ...editList,
@@ -596,9 +601,9 @@ export function WaveformEditor({
             }
             onRemoveFade={(index) =>
               ask({
-                title: t('waveformEditorMore.removeThisFade'),
-                description: t('waveformEditorMore.youCanUndoThis'),
-                confirmLabel: t('waveformEditorMore.removeFade'),
+                title: t('studio:waveformEditorMore.removeThisFade'),
+                description: t('studio:waveformEditorMore.youCanUndoThis'),
+                confirmLabel: t('studio:waveformEditorMore.removeFade'),
                 run: () =>
                   onChange({
                     ...editList,
@@ -608,9 +613,9 @@ export function WaveformEditor({
             }
             onRemoveMarker={(index) =>
               ask({
-                title: t('waveformEditorMore.removeThisMarker'),
-                description: t('waveformEditorMore.youCanUndoThis'),
-                confirmLabel: t('waveformEditorMore.removeMarker'),
+                title: t('studio:waveformEditorMore.removeThisMarker'),
+                description: t('studio:waveformEditorMore.youCanUndoThis'),
+                confirmLabel: t('studio:waveformEditorMore.removeMarker'),
                 run: () =>
                   onChange({
                     ...editList,
@@ -622,9 +627,9 @@ export function WaveformEditor({
             }
             onClearMarkers={() =>
               ask({
-                title: t('waveformEditorMore.clearAllMarkers'),
-                description: t('waveformEditorMore.youCanUndoThis'),
-                confirmLabel: t('waveformEditorMore.clearMarkers'),
+                title: t('studio:waveformEditorMore.clearAllMarkers'),
+                description: t('studio:waveformEditorMore.youCanUndoThis'),
+                confirmLabel: t('studio:waveformEditorMore.clearMarkers'),
                 run: () => onChange({ ...editList, markers: [] }),
               })
             }

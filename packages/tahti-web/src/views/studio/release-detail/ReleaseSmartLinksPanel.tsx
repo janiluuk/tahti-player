@@ -68,7 +68,7 @@ export function ReleaseSmartLinksPanel({
   onTargetsSaved: (targets: Record<string, string>) => void;
   onReleaseChange: (release: StudioRelease) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [targets, setTargets] = useState<Record<string, string>>(
     release.smartLinkTargets ?? {},
   );
@@ -245,12 +245,17 @@ export function ReleaseSmartLinksPanel({
     setTracks(next);
     onReleaseChange({ ...release, tracks: next });
     toastWithUndo(
-      t('releaseSmartLinksPanelBatch32.addedToRelease', { title: item.title }),
+      t('studio:releaseSmartLinksPanelBatch32.addedToRelease', {
+        title: item.title,
+      }),
       {
         undo: () => removeStudioReleaseTrack(release.id, created.id),
-        undoneMessage: t('releaseSmartLinksPanelBatch32.removedFromRelease', {
-          title: item.title,
-        }),
+        undoneMessage: t(
+          'studio:releaseSmartLinksPanelBatch32.removedFromRelease',
+          {
+            title: item.title,
+          },
+        ),
         onUndone: () => {
           const without = next.filter((track) => track.id !== created.id);
           setTracks(without);
@@ -286,14 +291,15 @@ export function ReleaseSmartLinksPanel({
         onClick={() => setLibraryOpen(true)}
       >
         <PlusIcon size={16} aria-hidden />{' '}
-        {t('smartLinks.addTracksFromLibrary')}
+        {t('studio:smartLinks.addTracksFromLibrary')}
       </Button>
       <Button
         className="gap-1.5"
         variant="secondary"
         onClick={() => setNewUploadOpen(true)}
       >
-        <UploadIcon size={16} aria-hidden /> {t('smartLinks.uploadANewTrack')}
+        <UploadIcon size={16} aria-hidden />{' '}
+        {t('studio:smartLinks.uploadANewTrack')}
       </Button>
     </div>
   );
@@ -301,8 +307,8 @@ export function ReleaseSmartLinksPanel({
   return (
     <div className="flex flex-col gap-6">
       <StudioPanel
-        title={t('smartLinks.smartLinkDestinations')}
-        description={t('smartLinks.spotifyAndSoundcloudUseThe')}
+        title={t('studio:smartLinks.smartLinkDestinations')}
+        description={t('studio:smartLinks.spotifyAndSoundcloudUseThe')}
       >
         <form
           className="flex flex-col gap-3 sm:flex-row sm:items-end"
@@ -312,11 +318,11 @@ export function ReleaseSmartLinksPanel({
           }}
         >
           <Input
-            label={t('smartLinks.pathForEveryService')}
+            label={t('studio:smartLinks.pathForEveryService')}
             placeholder="polar-nights"
             value={fillSlug}
             onChange={(event) => setFillSlug(event.target.value)}
-            description={t('smartLinks.spotifyAndSoundcloudCopyYour')}
+            description={t('studio:smartLinks.spotifyAndSoundcloudCopyYour')}
           />
           <Button
             variant="secondary"
@@ -324,15 +330,15 @@ export function ReleaseSmartLinksPanel({
             disabled={Object.keys(dspPrefixes).length === 0}
           >
             <Wand2Icon size={14} aria-hidden className="mr-1.5" />
-            {t('smartLinks.fillAll')}
+            {t('studio:smartLinks.fillAll')}
           </Button>
         </form>
         {missingPluginDsps.length > 0 ? (
           <p className="text-foreground-secondary mt-2 text-xs">
-            {t('releaseSmartLinksPanelBatch32.missingPluginBefore', {
+            {t('studio:releaseSmartLinksPanelBatch32.missingPluginBefore', {
               services: missingPluginDsps
                 .map((service) => service.label)
-                .join(t('releaseSmartLinksPanelBatch32.listJoinAnd')),
+                .join(t('studio:releaseSmartLinksPanelBatch32.listJoinAnd')),
             })}{' '}
             <Link
               to="/settings/$section"
@@ -340,14 +346,14 @@ export function ReleaseSmartLinksPanel({
               search={{ category: 'import' }}
               className="underline underline-offset-2"
             >
-              {t('smartLinks.addOns')}
+              {t('studio:smartLinks.addOns')}
             </Link>{' '}
-            {t('releaseSmartLinksPanelBatch32.missingPluginAfter')}
+            {t('studio:releaseSmartLinksPanelBatch32.missingPluginAfter')}
           </p>
         ) : null}
         {emptyEnabledDsps.length >= 2 ? (
           <InlineError announce={false} textSize="xs" className="mt-2">
-            {t('releaseSmartLinksPanelBatch32.missingUrls', {
+            {t('studio:releaseSmartLinksPanelBatch32.missingUrls', {
               services: emptyEnabledDsps
                 .map((service) => service.label)
                 .join(', '),
@@ -370,7 +376,9 @@ export function ReleaseSmartLinksPanel({
                   pluginStream
                     ? prefix || 'https://…'
                     : prefix
-                      ? t('releaseSmartLinksPanelBatch32.slugPlaceholder')
+                      ? t(
+                          'studio:releaseSmartLinksPanelBatch32.slugPlaceholder',
+                        )
                       : 'https://…'
                 }
                 value={value}
@@ -397,10 +405,10 @@ export function ReleaseSmartLinksPanel({
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <SaveButton
             onClick={() => void saveTargets()}
-            label={t('smartLinks.saveDestinations')}
+            label={t('studio:smartLinks.saveDestinations')}
           />
           <Tooltip
-            content={t('releaseSmartLinksPanelLabels.openTitle', {
+            content={t('studio:releaseSmartLinksPanelLabels.openTitle', {
               title: release.title,
             })}
             side="top"
@@ -410,7 +418,7 @@ export function ReleaseSmartLinksPanel({
               params={{ slug: release.smartLinkSlug }}
               size="icon-sm"
               variant="text"
-              aria-label={t('releaseSmartLinksPanelLabels.openTitle', {
+              aria-label={t('studio:releaseSmartLinksPanelLabels.openTitle', {
                 title: release.title,
               })}
             >
@@ -418,7 +426,7 @@ export function ReleaseSmartLinksPanel({
             </ButtonLink>
           </Tooltip>
           <span className="text-foreground-secondary text-xs">
-            {t('releaseSmartLinksPanelBatch32.views', {
+            {t('studio:releaseSmartLinksPanelBatch32.views', {
               count: release.smartLinkViewCount ?? 0,
               slug: release.smartLinkSlug,
             })}
@@ -427,8 +435,8 @@ export function ReleaseSmartLinksPanel({
       </StudioPanel>
 
       <StudioPanel
-        title={t('smartLinks.smartLinkPlaylist')}
-        description={t('smartLinks.arrangeTheReleaseOrderPlay')}
+        title={t('studio:smartLinks.smartLinkPlaylist')}
+        description={t('studio:smartLinks.arrangeTheReleaseOrderPlay')}
       >
         {tracks.length === 0 ? (
           <PageEmpty
@@ -456,7 +464,7 @@ export function ReleaseSmartLinksPanel({
                 <GripVerticalIcon
                   size={16}
                   className="text-foreground-secondary shrink-0"
-                  aria-label={t('smartLinks.dragToReorder')}
+                  aria-label={t('studio:smartLinks.dragToReorder')}
                 />
                 <span className="text-foreground-secondary w-5 text-xs">
                   {index + 1}
@@ -476,13 +484,16 @@ export function ReleaseSmartLinksPanel({
                     />
                   </li>
                 </ul>
-                <Tooltip content={t('smartLinks.moveUp')} side="top">
+                <Tooltip content={t('studio:smartLinks.moveUp')} side="top">
                   <Button
                     size="icon-sm"
                     variant="text"
-                    aria-label={t('releaseSmartLinksPanelLabels.moveTitleUp', {
-                      title: track.title,
-                    })}
+                    aria-label={t(
+                      'studio:releaseSmartLinksPanelLabels.moveTitleUp',
+                      {
+                        title: track.title,
+                      },
+                    )}
                     disabled={index === 0 || reordering}
                     onClick={() => {
                       const above = tracks[index - 1];
@@ -494,12 +505,12 @@ export function ReleaseSmartLinksPanel({
                     <ArrowUpIcon size={15} aria-hidden />
                   </Button>
                 </Tooltip>
-                <Tooltip content={t('smartLinks.moveDown')} side="top">
+                <Tooltip content={t('studio:smartLinks.moveDown')} side="top">
                   <Button
                     size="icon-sm"
                     variant="text"
                     aria-label={t(
-                      'releaseSmartLinksPanelLabels.moveTitleDown',
+                      'studio:releaseSmartLinksPanelLabels.moveTitleDown',
                       { title: track.title },
                     )}
                     disabled={index === tracks.length - 1 || reordering}
@@ -513,13 +524,19 @@ export function ReleaseSmartLinksPanel({
                     <ArrowDownIcon size={15} aria-hidden />
                   </Button>
                 </Tooltip>
-                <Tooltip content={t('smartLinks.removeFromRelease')} side="top">
+                <Tooltip
+                  content={t('studio:smartLinks.removeFromRelease')}
+                  side="top"
+                >
                   <Button
                     size="icon-sm"
                     variant="text"
-                    aria-label={t('releaseSmartLinksPanelLabels.removeTitle', {
-                      title: track.title,
-                    })}
+                    aria-label={t(
+                      'studio:releaseSmartLinksPanelLabels.removeTitle',
+                      {
+                        title: track.title,
+                      },
+                    )}
                     onClick={() =>
                       setPendingRemoveTrack({
                         id: track.id,
@@ -554,26 +571,28 @@ export function ReleaseSmartLinksPanel({
       />
 
       <Dialog.Root isOpen={libraryOpen} onClose={() => setLibraryOpen(false)}>
-        <Dialog.Title>{t('smartLinks.addTracksFromLibrary')}</Dialog.Title>
+        <Dialog.Title>
+          {t('studio:smartLinks.addTracksFromLibrary')}
+        </Dialog.Title>
         <Dialog.Description>
-          {t('smartLinks.searchYourSoundsAndAdd')}
+          {t('studio:smartLinks.searchYourSoundsAndAdd')}
         </Dialog.Description>
         <div className="flex flex-wrap gap-2 py-3">
           <Input
             enterKeyHint="search"
             type="search"
-            label={t('smartLinks.search')}
+            label={t('studio:smartLinks.search')}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
           <Select
-            label={t('smartLinks.type')}
+            label={t('studio:smartLinks.type')}
             value={contentType}
             onValueChange={setContentType}
             options={[
               {
                 id: 'ALL',
-                label: t('releaseSmartLinksPanelFields.allContent'),
+                label: t('studio:releaseSmartLinksPanelFields.allContent'),
               },
               ...[
                 ...new Set(
@@ -612,7 +631,9 @@ export function ReleaseSmartLinksPanel({
                   {item.contentType ?? t('contentTypes.track')}
                 </span>
                 {alreadyAdded ? (
-                  <span className="text-xs">{t('smartLinks.added')}</span>
+                  <span className="text-xs">
+                    {t('studio:smartLinks.added')}
+                  </span>
                 ) : (
                   <PlusIcon size={15} aria-hidden />
                 )}
@@ -623,10 +644,10 @@ export function ReleaseSmartLinksPanel({
             <PageEmpty
               title={
                 query.trim()
-                  ? t('releaseSmartLinksPanelBatch32.noMatchQuery', {
+                  ? t('studio:releaseSmartLinksPanelBatch32.noMatchQuery', {
                       query: query.trim(),
                     })
-                  : t('releaseSmartLinksPanelBatch32.noMatch')
+                  : t('studio:releaseSmartLinksPanelBatch32.noMatch')
               }
               action={
                 query.trim() || contentType !== 'ALL' ? (
@@ -638,7 +659,7 @@ export function ReleaseSmartLinksPanel({
                       setContentType('ALL');
                     }}
                   >
-                    {t('smartLinks.clearSearch')}
+                    {t('studio:smartLinks.clearSearch')}
                   </Button>
                 ) : undefined
               }
@@ -646,19 +667,19 @@ export function ReleaseSmartLinksPanel({
           )}
         </div>
         <Dialog.Actions>
-          <Dialog.Close>{t('smartLinks.done')}</Dialog.Close>
+          <Dialog.Close>{t('studio:smartLinks.done')}</Dialog.Close>
         </Dialog.Actions>
       </Dialog.Root>
       <ConfirmDialog
         isOpen={pendingRemoveTrack !== null}
         title={
           pendingRemoveTrack
-            ? t('releaseSmartLinks.removeTitleNamed', {
+            ? t('studio:releaseSmartLinks.removeTitleNamed', {
                 title: pendingRemoveTrack.title,
               })
-            : t('releaseSmartLinks.removeTitle')
+            : t('studio:releaseSmartLinks.removeTitle')
         }
-        description={t('releaseSmartLinks.removeDescription')}
+        description={t('studio:releaseSmartLinks.removeDescription')}
         confirmLabel={t('actions.remove')}
         destructive
         onCancel={() => setPendingRemoveTrack(null)}

@@ -10,7 +10,7 @@ import { StudioPanel } from '../../../components/StudioPanel';
 import type { ShowDetailState } from './useShowDetail';
 
 export function RecordingsTab({ state }: { state: ShowDetailState }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const { episodes, episodesLoadError, bookingsLoadError, reload } = state;
   const recordings = episodes.filter(
     (episode) => episode.source === 'broadcast',
@@ -18,8 +18,8 @@ export function RecordingsTab({ state }: { state: ShowDetailState }) {
 
   return (
     <StudioPanel
-      title={t('recordingsTab.recordingsFromThisShow')}
-      description={t('recordingsTab.broadcastRecordingsLinkedToThis')}
+      title={t('studio:recordingsTab.recordingsFromThisShow')}
+      description={t('studio:recordingsTab.broadcastRecordingsLinkedToThis')}
     >
       {episodesLoadError ? (
         <PageError
@@ -71,7 +71,7 @@ export function RecordingsTab({ state }: { state: ShowDetailState }) {
                   variant="secondary"
                 >
                   <PlayIcon size={14} aria-hidden className="mr-1.5" />
-                  {t('recordingsTab.playRecording')}
+                  {t('studio:recordingsTab.playRecording')}
                 </ButtonLink>
               ) : null}
             </li>

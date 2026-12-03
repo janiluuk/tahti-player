@@ -54,7 +54,9 @@ impl XmlTrack {
         if self.rating_computed {
             return None;
         }
-        self.rating.map(|r| ((r.clamp(0, 100) + 10) / 20).clamp(0, 5)).filter(|&s| s > 0)
+        self.rating
+            .map(|r| ((r.clamp(0, 100) + 10) / 20).clamp(0, 5))
+            .filter(|&s| s > 0)
     }
 }
 
@@ -144,7 +146,10 @@ fn named_entity(name: &str) -> Option<char> {
 
 impl<R: BufRead> Tokens<R> {
     fn new(source: R) -> Self {
-        Self { reader: Reader::from_reader(source), buf: Vec::with_capacity(4096) }
+        Self {
+            reader: Reader::from_reader(source),
+            buf: Vec::with_capacity(4096),
+        }
     }
 
     /// Text content up to the end tag of the element just opened.
@@ -152,7 +157,11 @@ impl<R: BufRead> Tokens<R> {
         let mut out = String::new();
         loop {
             self.buf.clear();
-            match self.reader.read_event_into(&mut self.buf).map_err(xml_error)? {
+            match self
+                .reader
+                .read_event_into(&mut self.buf)
+                .map_err(xml_error)?
+            {
                 Event::Text(text) => out.push_str(&text.decode().map_err(xml_error)?),
                 Event::CData(data) => out.push_str(&data.decode().map_err(xml_error)?),
                 Event::GeneralRef(reference) => {
@@ -173,9 +182,19 @@ impl<R: BufRead> Tokens<R> {
     fn next(&mut self) -> Result<Option<Token>, String> {
         loop {
             self.buf.clear();
-            let (name, empty) = match self.reader.read_event_into(&mut self.buf).map_err(xml_error)? {
-                Event::Start(tag) => (String::from_utf8_lossy(tag.name().as_ref()).into_owned(), false),
-                Event::Empty(tag) => (String::from_utf8_lossy(tag.name().as_ref()).into_owned(), true),
+            let (name, empty) = match self
+                .reader
+                .read_event_into(&mut self.buf)
+                .map_err(xml_error)?
+            {
+                Event::Start(tag) => (
+                    String::from_utf8_lossy(tag.name().as_ref()).into_owned(),
+                    false,
+                ),
+                Event::Empty(tag) => (
+                    String::from_utf8_lossy(tag.name().as_ref()).into_owned(),
+                    true,
+                ),
                 Event::End(tag) => match tag.name().as_ref() {
                     b"dict" => return Ok(Some(Token::DictEnd)),
                     b"array" => return Ok(Some(Token::ArrayEnd)),
@@ -193,12 +212,20 @@ impl<R: BufRead> Tokens<R> {
                 "true" => Token::Scalar(Value::Bool(true)),
                 "false" => Token::Scalar(Value::Bool(false)),
                 _ => {
-                    let text = if empty { String::new() } else { self.read_text()? };
+                    let text = if empty {
+                        String::new()
+                    } else {
+                        self.read_text()?
+                    };
                     match name.as_str() {
                         "key" => Token::Key(text),
                         "string" => Token::Scalar(Value::String(text)),
-                        "integer" => Token::Scalar(Value::Integer(text.trim().parse().unwrap_or_default())),
-                        "real" => Token::Scalar(Value::Real(text.trim().parse().unwrap_or_default())),
+                        "integer" => {
+                            Token::Scalar(Value::Integer(text.trim().parse().unwrap_or_default()))
+                        }
+                        "real" => {
+                            Token::Scalar(Value::Real(text.trim().parse().unwrap_or_default()))
+                        }
                         "date" => Token::Scalar(Value::Date(text)),
                         "data" => Token::Scalar(Value::Data),
                         _ => continue,
@@ -251,13 +278,22 @@ impl<R: BufRead> Tokens<R> {
 fn to_catalog_date(value: &str) -> Option<String> {
     chrono::DateTime::parse_from_rfc3339(value.trim())
         .ok()
-        .map(|d| d.with_timezone(&chrono::Utc).format("%Y-%m-%d %H:%M:%S").to_string())
+        .map(|d| {
+            d.with_timezone(&chrono::Utc)
+                .format("%Y-%m-%d %H:%M:%S")
+                .to_string()
+        })
 }
 
 fn track_from(entries: Vec<(String, Value)>) -> XmlTrack {
     let mut track = XmlTrack::default();
     for (key, value) in entries {
-        let text = || value.text().map(|s| s.trim().to_owned()).unwrap_or_default();
+        let text = || {
+            value
+                .text()
+                .map(|s| s.trim().to_owned())
+                .unwrap_or_default()
+        };
         match key.as_str() {
             "Track ID" => track.track_id = value.int().unwrap_or_default(),
             "Persistent ID" => track.persistent_id = text(),
@@ -288,13 +324,19 @@ fn track_from(entries: Vec<(String, Value)>) -> XmlTrack {
 }
 
 fn playlist_from(value: Value) -> Option<XmlPlaylist> {
-    let Value::Dict(entries) = value else { return None };
+    let Value::Dict(entries) = value else {
+        return None;
+    };
     let mut playlist = XmlPlaylist::default();
     for (key, value) in entries {
         match key.as_str() {
             "Name" => playlist.name = value.text().unwrap_or_default().trim().to_owned(),
-            "Playlist Persistent ID" => playlist.persistent_id = value.text().unwrap_or_default().to_owned(),
-            "Parent Persistent ID" => playlist.parent_persistent_id = value.text().map(str::to_owned),
+            "Playlist Persistent ID" => {
+                playlist.persistent_id = value.text().unwrap_or_default().to_owned()
+            }
+            "Parent Persistent ID" => {
+                playlist.parent_persistent_id = value.text().map(str::to_owned)
+            }
             "Folder" => playlist.folder = value.truthy(),
             "Master" if value.truthy() => playlist.builtin = true,
             "Distinguished Kind" => playlist.builtin = true,
@@ -304,7 +346,10 @@ fn playlist_from(value: Value) -> Option<XmlPlaylist> {
                     playlist.track_ids = items
                         .into_iter()
                         .filter_map(|item| match item {
-                            Value::Dict(fields) => fields.into_iter().find(|(k, _)| k == "Track ID").and_then(|(_, v)| v.int()),
+                            Value::Dict(fields) => fields
+                                .into_iter()
+                                .find(|(k, _)| k == "Track ID")
+                                .and_then(|(_, v)| v.int()),
                             _ => None,
                         })
                         .collect();
@@ -391,9 +436,15 @@ pub fn location_to_path(location: &str) -> Option<String> {
     let rest = &location[7..];
     let index = rest.find('/')?;
     let (host, path) = (&rest[..index], &rest[index..]);
-    let decoded = percent_encoding::percent_decode_str(path).decode_utf8_lossy().into_owned();
+    let decoded = percent_encoding::percent_decode_str(path)
+        .decode_utf8_lossy()
+        .into_owned();
     let bytes = decoded.as_bytes();
-    let mut out = if bytes.len() >= 3 && bytes[0] == b'/' && bytes[1].is_ascii_alphabetic() && bytes[2] == b':' {
+    let mut out = if bytes.len() >= 3
+        && bytes[0] == b'/'
+        && bytes[1].is_ascii_alphabetic()
+        && bytes[2] == b':'
+    {
         decoded[1..].to_owned()
     } else if host.is_empty() || host.eq_ignore_ascii_case("localhost") {
         decoded
@@ -418,6 +469,13 @@ const LOCATION_ESCAPED: &percent_encoding::AsciiSet = &percent_encoding::NON_ALP
 /// A local path as the `file://` URL `location_to_path` reads back.
 pub fn path_to_location(path: &str) -> String {
     let path = path.replace('\\', "/");
-    let path = if path.starts_with('/') { path } else { format!("/{path}") };
-    format!("file://localhost{}", percent_encoding::utf8_percent_encode(&path, LOCATION_ESCAPED))
+    let path = if path.starts_with('/') {
+        path
+    } else {
+        format!("/{path}")
+    };
+    format!(
+        "file://localhost{}",
+        percent_encoding::utf8_percent_encode(&path, LOCATION_ESCAPED)
+    )
 }

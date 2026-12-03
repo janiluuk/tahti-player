@@ -26,7 +26,7 @@ import type { GoLiveState } from './useGoLiveState';
 type Credential = 'rtmp' | 'icecast';
 
 export function BroadcastCredentialsPanel({ state }: { state: GoLiveState }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     settings,
     setSettings,
@@ -46,16 +46,16 @@ export function BroadcastCredentialsPanel({ state }: { state: GoLiveState }) {
   const credentialCopy = (credential: Credential) =>
     credential === 'rtmp'
       ? {
-          name: t('studioGoLiveCredentials.streamKeyName'),
-          action: t('studioGoLiveCredentials.streamKeyAction'),
-          saved: t('studioGoLiveCredentials.streamKeySaved'),
-          rotateTitle: t('studioGoLiveCredentials.rotateStreamKeyTitle'),
+          name: t('studio:studioGoLiveCredentials.streamKeyName'),
+          action: t('studio:studioGoLiveCredentials.streamKeyAction'),
+          saved: t('studio:studioGoLiveCredentials.streamKeySaved'),
+          rotateTitle: t('studio:studioGoLiveCredentials.rotateStreamKeyTitle'),
         }
       : {
-          name: t('studioGoLiveCredentials.passwordName'),
-          action: t('studioGoLiveCredentials.icecastAction'),
-          saved: t('studioGoLiveCredentials.icecastSaved'),
-          rotateTitle: t('studioGoLiveCredentials.rotateIcecastTitle'),
+          name: t('studio:studioGoLiveCredentials.passwordName'),
+          action: t('studio:studioGoLiveCredentials.icecastAction'),
+          saved: t('studio:studioGoLiveCredentials.icecastSaved'),
+          rotateTitle: t('studio:studioGoLiveCredentials.rotateIcecastTitle'),
         };
 
   const rotate = async (credential: Credential) => {
@@ -117,11 +117,11 @@ export function BroadcastCredentialsPanel({ state }: { state: GoLiveState }) {
       return (
         <div className="flex flex-col gap-2">
           <CopyField
-            label={t('broadcastCredentials.server')}
+            label={t('studio:broadcastCredentials.server')}
             value={settings.rtmp.server}
           />
           <CopyField
-            label={t('broadcastCredentials.streamKey')}
+            label={t('studio:broadcastCredentials.streamKey')}
             value={settings.rtmp.streamKey}
           />
         </div>
@@ -130,15 +130,15 @@ export function BroadcastCredentialsPanel({ state }: { state: GoLiveState }) {
     return (
       <div className="flex flex-col gap-2">
         <CopyField
-          label={t('broadcastCredentials.server')}
+          label={t('studio:broadcastCredentials.server')}
           value={settings.icecast.server}
         />
         <CopyField
-          label={t('broadcastCredentials.mount')}
+          label={t('studio:broadcastCredentials.mount')}
           value={settings.icecast.mount}
         />
         <CopyField
-          label={t('broadcastCredentials.password')}
+          label={t('studio:broadcastCredentials.password')}
           value={settings.icecast.password}
           action={rotateButton('icecast')}
         />
@@ -148,13 +148,17 @@ export function BroadcastCredentialsPanel({ state }: { state: GoLiveState }) {
 
   return (
     <StudioPanel
-      title={t('broadcastCredentials.connectBroadcastingSoftware')}
+      title={t('studio:broadcastCredentials.connectBroadcastingSoftware')}
       action={
         <Tooltip
           content={
             credentialsExpanded
-              ? t('broadcastCredentialsPanelStates.hideBroadcastingOptions')
-              : t('broadcastCredentialsPanelStates.showBroadcastingOptions')
+              ? t(
+                  'studio:broadcastCredentialsPanelStates.hideBroadcastingOptions',
+                )
+              : t(
+                  'studio:broadcastCredentialsPanelStates.showBroadcastingOptions',
+                )
           }
         >
           <Button
@@ -163,8 +167,12 @@ export function BroadcastCredentialsPanel({ state }: { state: GoLiveState }) {
             onClick={() => setCredentialsExpanded((current) => !current)}
             aria-label={
               credentialsExpanded
-                ? t('broadcastCredentialsPanelStates.hideBroadcastingOptions')
-                : t('broadcastCredentialsPanelStates.showBroadcastingOptions')
+                ? t(
+                    'studio:broadcastCredentialsPanelStates.hideBroadcastingOptions',
+                  )
+                : t(
+                    'studio:broadcastCredentialsPanelStates.showBroadcastingOptions',
+                  )
             }
             aria-expanded={credentialsExpanded}
           >
@@ -180,11 +188,11 @@ export function BroadcastCredentialsPanel({ state }: { state: GoLiveState }) {
       {settings && (
         <div className="flex flex-col gap-2">
           <CopyField
-            label={t('broadcastCredentials.server')}
+            label={t('studio:broadcastCredentials.server')}
             value={settings.rtmp.server}
           />
           <CopyField
-            label={t('broadcastCredentials.streamKey')}
+            label={t('studio:broadcastCredentials.streamKey')}
             value={settings.rtmp.streamKey}
             maskable
             action={rotateButton('rtmp')}
@@ -223,7 +231,7 @@ export function BroadcastCredentialsPanel({ state }: { state: GoLiveState }) {
           {ingest === 'obs' && settings && slug ? (
             <div className="border-border bg-background-secondary/40 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3">
               <p className="text-sm font-semibold">
-                {t('broadcastCredentials.readyMadeObsSetup')}
+                {t('studio:broadcastCredentials.readyMadeObsSetup')}
               </p>
               <ObsPresetButton />
             </div>
@@ -236,22 +244,22 @@ export function BroadcastCredentialsPanel({ state }: { state: GoLiveState }) {
         title={
           pendingRotate
             ? credentialCopy(pendingRotate).rotateTitle
-            : t('studioGoLiveCredentials.rotateKeyTitle')
+            : t('studio:studioGoLiveCredentials.rotateKeyTitle')
         }
         description={
           channelState === 'LIVE'
-            ? t('studioGoLiveCredentials.rotateLiveDescription', {
+            ? t('studio:studioGoLiveCredentials.rotateLiveDescription', {
                 name: pendingRotate
                   ? credentialCopy(pendingRotate).name
-                  : t('studioGoLiveCredentials.streamKeyName'),
+                  : t('studio:studioGoLiveCredentials.streamKeyName'),
               })
-            : t('studioGoLiveCredentials.rotateOfflineDescription', {
+            : t('studio:studioGoLiveCredentials.rotateOfflineDescription', {
                 name: pendingRotate
                   ? credentialCopy(pendingRotate).name
-                  : t('studioGoLiveCredentials.streamKeyName'),
+                  : t('studio:studioGoLiveCredentials.streamKeyName'),
               })
         }
-        confirmLabel={t('studioGoLiveCredentials.rotateConfirm')}
+        confirmLabel={t('studio:studioGoLiveCredentials.rotateConfirm')}
         onCancel={() => setPendingRotate(null)}
         onConfirm={() => {
           if (pendingRotate) {

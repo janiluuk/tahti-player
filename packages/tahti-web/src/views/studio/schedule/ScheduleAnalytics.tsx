@@ -7,7 +7,7 @@ import { StudioPanel } from '../../../components/StudioPanel';
 import { dateLocaleTag } from '../../../lib/locale';
 
 export function ScheduleAnalytics() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [stats, setStats] = useState<
     Partial<Record<'1' | '7' | '30', StatsPlays>>
   >({});
@@ -28,8 +28,10 @@ export function ScheduleAnalytics() {
 
   return (
     <StudioPanel
-      title={t('scheduleAnalytics.broadcastAnalytics')}
-      description={t('scheduleAnalytics.recentListeningActivityAroundYour')}
+      title={t('studio:scheduleAnalytics.broadcastAnalytics')}
+      description={t(
+        'studio:scheduleAnalytics.recentListeningActivityAroundYour',
+      )}
     >
       <div className="grid gap-3 sm:grid-cols-3">
         {(['1', '7', '30'] as const).map((range) => (

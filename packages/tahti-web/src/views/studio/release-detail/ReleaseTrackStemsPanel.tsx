@@ -31,7 +31,7 @@ function TrackStems({
   track: ReleaseTrack;
   onChanged: (stems: ReleaseTrackStem[]) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const play = usePlayerStore((s) => s.play);
   const currentId = usePlayerStore((s) => s.currentId);
   const [stems, setStems] = useState<ReleaseTrackStem[] | null>(
@@ -128,7 +128,7 @@ function TrackStems({
       </h3>
       {(stems ?? []).length === 0 && !adding ? (
         <PageEmpty
-          title={t('studioReleaseDetail.stemsEmpty')}
+          title={t('studio:studioReleaseDetail.stemsEmpty')}
           action={
             <Button
               size="sm"
@@ -136,7 +136,7 @@ function TrackStems({
               onClick={() => setAdding(true)}
             >
               <PlusIcon size={16} aria-hidden />
-              {t('studioReleaseDetail.stemsAdd')}
+              {t('studio:studioReleaseDetail.stemsAdd')}
             </Button>
           }
         />
@@ -188,7 +188,7 @@ function TrackStems({
                   </Tooltip>
                 ) : null}
                 <Tooltip
-                  content={t('studioReleaseDetail.stemsReplace')}
+                  content={t('studio:studioReleaseDetail.stemsReplace')}
                   side="top"
                 >
                   <Button
@@ -201,19 +201,22 @@ function TrackStems({
                     }}
                   >
                     <UploadIcon size={14} aria-hidden className="mr-1.5" />
-                    {t('studioReleaseDetail.stemsReplace')}
+                    {t('studio:studioReleaseDetail.stemsReplace')}
                   </Button>
                 </Tooltip>
                 <Tooltip
-                  content={t('studioReleaseDetail.stemsRemove')}
+                  content={t('studio:studioReleaseDetail.stemsRemove')}
                   side="top"
                 >
                   <Button
                     size="icon-sm"
                     variant="text"
-                    aria-label={t('studioReleaseDetail.stemsRemoveRole', {
-                      role: label,
-                    })}
+                    aria-label={t(
+                      'studio:studioReleaseDetail.stemsRemoveRole',
+                      {
+                        role: label,
+                      },
+                    )}
                     disabled={removingId === stem.id}
                     onClick={() => void remove(stem)}
                   >
@@ -232,16 +235,18 @@ function TrackStems({
             options={roleOptions}
             value={role}
             disabled={uploading}
-            label={t('studioReleaseDetail.stemsRoleLabel')}
+            label={t('studio:studioReleaseDetail.stemsRoleLabel')}
             onValueChange={(value) => setRole(value as ReleaseTrackStemRole)}
           />
           <FilePicker
             labels={{
-              title: t('studioReleaseDetail.stemsPickerTitle', {
+              title: t('studio:studioReleaseDetail.stemsPickerTitle', {
                 role: RELEASE_TRACK_STEM_ROLE_LABELS[role],
               }),
-              description: t('releaseTrackAudioUploadFields.wavFlacMp3AacOr'),
-              browse: t('studioReleaseDetail.stemsBrowse'),
+              description: t(
+                'studio:releaseTrackAudioUploadFields.wavFlacMp3AacOr',
+              ),
+              browse: t('studio:studioReleaseDetail.stemsBrowse'),
             }}
             accept={RELEASE_TRACK_AUDIO_TYPES.join(',')}
             disabled={uploading}
@@ -254,7 +259,7 @@ function TrackStems({
             disabled={uploading}
             onClick={() => setAdding(false)}
           >
-            {t('releaseTrackAudioUpload.close')}
+            {t('studio:releaseTrackAudioUpload.close')}
           </Button>
         </div>
       ) : (stems ?? []).length > 0 &&
@@ -273,7 +278,7 @@ function TrackStems({
           }}
         >
           <PlusIcon size={16} aria-hidden />
-          {t('studioReleaseDetail.stemsAdd')}
+          {t('studio:studioReleaseDetail.stemsAdd')}
         </Button>
       ) : null}
     </li>
@@ -289,17 +294,17 @@ export function ReleaseTrackStemsPanel({
   tracks: ReleaseTrack[];
   onTrackStemsSaved: (trackId: string, stems: ReleaseTrackStem[]) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
 
   if (tracks.length === 0) {
     return (
       <StudioPanel
-        title={t('studioReleaseDetail.stemsTitle')}
-        description={t('studioReleaseDetail.stemsDescription')}
+        title={t('studio:studioReleaseDetail.stemsTitle')}
+        description={t('studio:studioReleaseDetail.stemsDescription')}
       >
         <PageEmpty
-          title={t('studioReleaseDetail.stemsNoTracksTitle')}
-          description={t('studioReleaseDetail.stemsNoTracksDescription')}
+          title={t('studio:studioReleaseDetail.stemsNoTracksTitle')}
+          description={t('studio:studioReleaseDetail.stemsNoTracksDescription')}
         />
       </StudioPanel>
     );
@@ -307,8 +312,8 @@ export function ReleaseTrackStemsPanel({
 
   return (
     <StudioPanel
-      title={t('studioReleaseDetail.stemsTitle')}
-      description={t('studioReleaseDetail.stemsDescription')}
+      title={t('studio:studioReleaseDetail.stemsTitle')}
+      description={t('studio:studioReleaseDetail.stemsDescription')}
     >
       <ul className="divide-border flex flex-col divide-y">
         {tracks.map((track) => (

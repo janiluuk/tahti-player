@@ -1,7 +1,11 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-import { ADMIN_NAMESPACE, lazyLocaleBackend } from './lazyLocales';
+import {
+  ADMIN_NAMESPACE,
+  lazyLocaleBackend,
+  STUDIO_NAMESPACE,
+} from './lazyLocales';
 import { DEFAULT_LOCALE } from './locales';
 import en_US from './locales/en_US.json';
 
@@ -39,6 +43,11 @@ if (!i18n.isInitialized) {
 /** Resolves once the admin strings for the current language (and English) are loaded. */
 export function loadAdminNamespace(): Promise<void> {
   return i18n.loadNamespaces(ADMIN_NAMESPACE);
+}
+
+/** Resolves once the studio strings for the current language (and English) are loaded. */
+export function loadStudioNamespace(): Promise<void> {
+  return i18n.loadNamespaces(STUDIO_NAMESPACE);
 }
 
 export default i18n;

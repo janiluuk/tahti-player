@@ -180,7 +180,9 @@ pub async fn refresh_root_availability(
     let changed = tauri::async_runtime::spawn_blocking(move || {
         rows.into_iter()
             .filter_map(|(id, path, was_available)| {
-                let exists = std::fs::metadata(&path).map(|m| m.is_file()).unwrap_or(false);
+                let exists = std::fs::metadata(&path)
+                    .map(|m| m.is_file())
+                    .unwrap_or(false);
                 (exists != was_available).then_some((id, exists))
             })
             .collect::<Vec<_>>()
@@ -230,7 +232,9 @@ pub(super) async fn scan_root(
                 }
                 Err(_) => fresh,
             };
-            let imported = import_paths_with_progress(app, pool, fresh, skipped, Some(&root.id), &root.path).await;
+            let imported =
+                import_paths_with_progress(app, pool, fresh, skipped, Some(&root.id), &root.path)
+                    .await;
             result.imported = imported.imported;
             result.skipped = imported.skipped;
             result.errors = imported.errors;

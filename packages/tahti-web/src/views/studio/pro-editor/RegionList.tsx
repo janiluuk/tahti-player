@@ -79,7 +79,7 @@ export function RegionList({
   onRemoveMarker,
   onClearMarkers,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   if (cuts.length === 0 && fades.length === 0 && markers.length === 0) {
     return null;
   }
@@ -88,7 +88,7 @@ export function RegionList({
   return (
     <div className="mt-3 flex flex-col gap-2">
       {cuts.length > 0 && (
-        <Row title={t('regionList.cuts')}>
+        <Row title={t('studio:regionList.cuts')}>
           {cuts.map((cut, index) => (
             <Chip
               key={`${cut.start}-${cut.end}`}
@@ -103,16 +103,16 @@ export function RegionList({
         </Row>
       )}
       {fades.length > 0 && (
-        <Row title={t('regionList.fades')}>
+        <Row title={t('studio:regionList.fades')}>
           {fades.map((fade, index) => (
             <Chip
               key={`${fade.type}-${fade.at}-${fade.duration}`}
               label={
                 fade.type === 'in'
-                  ? t('regionListStates.fadeIn', {
+                  ? t('studio:regionListStates.fadeIn', {
                       range: range(fade.at, fade.at + fade.duration),
                     })
-                  : t('regionListStates.fadeOut', {
+                  : t('studio:regionListStates.fadeOut', {
                       range: range(fade.at, fade.at + fade.duration),
                     })
               }
@@ -126,7 +126,7 @@ export function RegionList({
         </Row>
       )}
       {markers.length > 0 && (
-        <Row title={t('regionList.markers')}>
+        <Row title={t('studio:regionList.markers')}>
           {markers.map((marker, index) => (
             <Chip
               key={marker}
@@ -139,7 +139,7 @@ export function RegionList({
             />
           ))}
           <Button size="xs" variant="text" onClick={onClearMarkers}>
-            {t('regionList.clearMarkers')}
+            {t('studio:regionList.clearMarkers')}
           </Button>
         </Row>
       )}

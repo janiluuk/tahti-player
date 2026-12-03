@@ -1,9 +1,13 @@
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
   collectKeys,
   findDynamicPrefixes,
+  findStudioKeyUsesOutsideStudio,
   findUnusedWebKeys,
+  listStudioKeyUsesOutsideStudio,
+  reportUnusedWebKeys,
 } from '../scripts/unusedWebKeys.mjs';
 
 describe('findUnusedWebKeys', () => {
@@ -65,5 +69,46 @@ describe('findUnusedWebKeys', () => {
       'a.b',
       'a.c.d',
     ]);
+  });
+});
+
+describe('studio namespace guards', () => {
+  const studioView = 'packages/tahti-web/src/views/studio/StudioHomeView.tsx';
+
+  it('reads studio: prefixed keys as references', () => {
+    expect(
+      findUnusedWebKeys({
+        keys: ['studioHub.recentActivity', 'studioHub.gone'],
+        source: `t('studio:studioHub.recentActivity')`,
+        allowlist: [],
+      }),
+    ).toEqual(['studioHub.gone']);
+    expect(findDynamicPrefixes('t(`studio:goLive.step${n}`)')).toEqual([
+      'goLive.step',
+    ]);
+  });
+
+  it('flags studio: keys used outside the Studio source dirs', () => {
+    expect(
+      findStudioKeyUsesOutsideStudio({
+        [studioView]: `t('studio:studioHub.recentActivity')`,
+        'packages/tahti-web/src/api/studio/studio-sounds.ts': `i18n.t('studio:apiErrors.x')`,
+        'packages/tahti-web/src/components/Nav.tsx': `t('studio:studioHub.recentActivity')`,
+        'packages/tahti-web/src/components/Nav.test.tsx': `t('studio:studioHub.recentActivity')`,
+        'packages/tahti-web/src/components/Other.tsx': `t('web:nav.listen')`,
+      }),
+    ).toEqual(['packages/tahti-web/src/components/Nav.tsx']);
+  });
+
+  it('keeps studio: keys inside the Studio source dirs, whose routes load the namespace', () => {
+    const repoRoot = join(__dirname, '../../..');
+    expect(listStudioKeyUsesOutsideStudio(repoRoot)).toEqual([]);
+  });
+
+  it('leaves no studio.* key without a reference', () => {
+    const repoRoot = join(__dirname, '../../..');
+    expect(
+      reportUnusedWebKeys(repoRoot).filter((key) => key.startsWith('studio.')),
+    ).toEqual([]);
   });
 });

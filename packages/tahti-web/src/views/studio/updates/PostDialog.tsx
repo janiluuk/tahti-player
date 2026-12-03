@@ -60,7 +60,7 @@ export function PostDialog({
   onSaved: () => void;
   onImageClick: (imageUrl: string) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const editing = post !== undefined;
   const canSchedule = !post || isScheduledPost(post);
   const initialPublishAt =
@@ -91,12 +91,12 @@ export function PostDialog({
   const trimmedUrl = linkUrl.trim();
   const linkError =
     trimmedUrl && !isHttpUrl(trimmedUrl)
-      ? t('postDialogBatch30.linkError')
+      ? t('studio:postDialogBatch30.linkError')
       : undefined;
   const publishIso = fromDatetimeLocalValue(publishAt);
   const scheduleError =
     publishAt && (!publishIso || Date.parse(publishIso) <= Date.now())
-      ? t('postDialogBatch30.scheduleError')
+      ? t('studio:postDialogBatch30.scheduleError')
       : undefined;
   const scheduling = Boolean(publishIso) && !scheduleError;
   const canSubmit = Boolean(body.trim()) && !linkError && !scheduleError;
@@ -147,7 +147,7 @@ export function PostDialog({
           await picked?.keep(imageResult.key);
         } else {
           toast.error(
-            t('postDialogBatch30.imageUploadFailed', {
+            t('studio:postDialogBatch30.imageUploadFailed', {
               error: imageResult.error,
             }),
           );
@@ -157,21 +157,21 @@ export function PostDialog({
         }
       }
       const savedMessage = isScheduledPost(result.data)
-        ? t('postDialogBatch30.scheduledFor', {
+        ? t('studio:postDialogBatch30.scheduledFor', {
             date: new Date(result.data.publishAt).toLocaleString(
               dateLocaleTag(),
             ),
           })
         : editing
-          ? t('postDialogStates.postSaved')
-          : t('postDialogStates.postPublished');
+          ? t('studio:postDialogStates.postSaved')
+          : t('studio:postDialogStates.postPublished');
       if (editing) {
         toast.success(savedMessage);
       } else {
         const created = result.data;
         toastWithUndo(savedMessage, {
           undo: () => deleteArtistPost(created.id),
-          undoneMessage: t('postDialogBatch30.postRemoved'),
+          undoneMessage: t('studio:postDialogBatch30.postRemoved'),
           onUndone: () => onSaved(),
         });
       }
@@ -185,12 +185,12 @@ export function PostDialog({
   };
 
   const submitLabel = busy
-    ? t('postDialogBatch30.saving')
+    ? t('studio:postDialogBatch30.saving')
     : editing
-      ? t('postDialogBatch30.save')
+      ? t('studio:postDialogBatch30.save')
       : scheduling
-        ? t('postDialogStates.schedule')
-        : t('postDialogStates.publish');
+        ? t('studio:postDialogStates.schedule')
+        : t('studio:postDialogStates.publish');
   const SubmitIcon = editing
     ? SaveIcon
     : scheduling
@@ -210,14 +210,14 @@ export function PostDialog({
             <span className="inline-flex items-center gap-2">
               <NewspaperIcon size={18} aria-hidden />
               {editing
-                ? t('postDialogStates.editPost')
-                : t('postDialogStates.newPost')}
+                ? t('studio:postDialogStates.editPost')
+                : t('studio:postDialogStates.newPost')}
             </span>
           </Dialog.Title>
           <div className="mt-4 flex flex-col gap-3">
             <Select
-              label={t('postDialog.type')}
-              description={t('postDialog.shownOnThePostCard')}
+              label={t('studio:postDialog.type')}
+              description={t('studio:postDialog.shownOnThePostCard')}
               value={category}
               onValueChange={(value) => setCategory(value as PostCategory)}
               options={POST_CATEGORIES.map((id) => ({
@@ -226,7 +226,7 @@ export function PostDialog({
               }))}
             />
             <Input
-              label={t('postDialog.titleOptional')}
+              label={t('studio:postDialog.titleOptional')}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               maxLength={160}
@@ -234,7 +234,7 @@ export function PostDialog({
             />
             <Textarea
               submitOnModEnter
-              label={t('postDialog.body')}
+              label={t('studio:postDialog.body')}
               tone="secondary"
               value={body}
               onChange={(e) => setBody(e.target.value)}
@@ -243,7 +243,7 @@ export function PostDialog({
               required
             />
             <Input
-              label={t('postDialog.linkOptional')}
+              label={t('studio:postDialog.linkOptional')}
               inputMode="url"
               autoCapitalize="none"
               autoCorrect="off"
@@ -255,8 +255,8 @@ export function PostDialog({
               error={linkError}
             />
             <Input
-              label={t('postDialog.linkLabelOptional')}
-              description={t('postDialog.shownInsteadOfTheAddress')}
+              label={t('studio:postDialog.linkLabelOptional')}
+              description={t('studio:postDialog.shownInsteadOfTheAddress')}
               value={linkLabel}
               onChange={(e) => setLinkLabel(e.target.value)}
               maxLength={100}
@@ -264,12 +264,12 @@ export function PostDialog({
             />
             {canSchedule && (
               <Input
-                label={t('postDialog.publishAtOptional')}
+                label={t('studio:postDialog.publishAtOptional')}
                 type="datetime-local"
                 description={
                   editing
-                    ? t('postDialogStates.yourLocalTimeClearIt')
-                    : t('postDialogStates.yourLocalTimeLeaveEmpty')
+                    ? t('studio:postDialogStates.yourLocalTimeClearIt')
+                    : t('studio:postDialogStates.yourLocalTimeLeaveEmpty')
                 }
                 value={publishAt}
                 onChange={(e) => setPublishAt(e.target.value)}
@@ -280,12 +280,12 @@ export function PostDialog({
               accept={IMAGE_UPLOAD_ACCEPT_ATTR}
               labels={{
                 title: editing
-                  ? t('postDialogStates.addAnImage')
-                  : t('postDialogStates.postImage'),
-                description: t('postDialogFields.jpegPngOrWebpOne'),
+                  ? t('studio:postDialogStates.addAnImage')
+                  : t('studio:postDialogStates.postImage'),
+                description: t('studio:postDialogFields.jpegPngOrWebpOne'),
                 browse: image
-                  ? t('postDialogStates.chooseAnotherImage')
-                  : t('postDialogStates.chooseImage'),
+                  ? t('studio:postDialogStates.chooseAnotherImage')
+                  : t('studio:postDialogStates.chooseImage'),
               }}
               selectedFiles={image ? [image] : []}
               onFiles={(files) => {
@@ -307,7 +307,7 @@ export function PostDialog({
             {cropDialog}
           </div>
           <Dialog.Actions>
-            <Dialog.Close>{t('postDialog.cancel')}</Dialog.Close>
+            <Dialog.Close>{t('studio:postDialog.cancel')}</Dialog.Close>
             <Button
               type="button"
               variant="secondary"
@@ -315,7 +315,7 @@ export function PostDialog({
               onClick={() => setPreviewOpen(true)}
             >
               <EyeIcon size={16} aria-hidden className="mr-1.5" />
-              {t('postDialog.preview')}
+              {t('studio:postDialog.preview')}
             </Button>
             <Button type="submit" disabled={!canSubmit || busy}>
               <SubmitIcon size={16} aria-hidden className="mr-1.5" />
@@ -326,7 +326,7 @@ export function PostDialog({
       </Dialog.Root>
 
       <Dialog.Root isOpen={previewOpen} onClose={() => setPreviewOpen(false)}>
-        <Dialog.Title>{t('postDialog.postPreview')}</Dialog.Title>
+        <Dialog.Title>{t('studio:postDialog.postPreview')}</Dialog.Title>
         <div className="mt-4">
           <PostPreview
             title={title.trim() || null}
@@ -343,7 +343,7 @@ export function PostDialog({
           />
         </div>
         <Dialog.Actions>
-          <Dialog.Close>{t('postDialog.close')}</Dialog.Close>
+          <Dialog.Close>{t('studio:postDialog.close')}</Dialog.Close>
         </Dialog.Actions>
       </Dialog.Root>
     </>

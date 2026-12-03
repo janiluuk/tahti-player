@@ -102,7 +102,12 @@ mod tests {
             Some("token=s3cret-token"),
             TOKEN
         ));
-        assert!(!pairing_ok("/api/events", None, Some("token=s3cret"), TOKEN));
+        assert!(!pairing_ok(
+            "/api/events",
+            None,
+            Some("token=s3cret"),
+            TOKEN
+        ));
     }
 
     #[test]

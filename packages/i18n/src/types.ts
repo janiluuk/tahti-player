@@ -1,10 +1,12 @@
 import type { resources } from './i18n';
 import type adminEnglish from './locales/admin/en_US.json';
+import type studioEnglish from './locales/studio/en_US.json';
 
 type BundledResources = (typeof resources)['en_US'];
 
 interface Resources extends BundledResources {
   admin: typeof adminEnglish;
+  studio: typeof studioEnglish;
 }
 
 declare module 'i18next' {

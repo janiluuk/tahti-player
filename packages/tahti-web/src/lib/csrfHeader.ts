@@ -14,7 +14,14 @@ function readCsrfCookie(): string | null {
     const separator = part.indexOf('=');
     if (separator > 0 && part.slice(0, separator).trim() === CSRF_COOKIE) {
       const value = part.slice(separator + 1).trim();
-      return value ? decodeURIComponent(value) : null;
+      if (!value) {
+        return null;
+      }
+      try {
+        return decodeURIComponent(value);
+      } catch {
+        return null;
+      }
     }
   }
   return null;
@@ -57,9 +64,44 @@ export function resetCsrfTokenForTests(): void {
   lastSeenToken = null;
 }
 
+function isReplayable(init?: RequestInit): boolean {
+  const body = init?.body;
+  if (body === undefined || body === null) {
+    return true;
+  }
+  return !(
+    typeof ReadableStream !== 'undefined' && body instanceof ReadableStream
+  );
+}
+
+function withCsrfHeader(
+  input: RequestInfo | URL,
+  init: RequestInit | undefined,
+  token: string,
+  overwrite: boolean,
+): RequestInit {
+  const headers = new Headers(
+    init?.headers ?? (input instanceof Request ? input.headers : undefined),
+  );
+  if (overwrite || !headers.has(CSRF_HEADER)) {
+    headers.set(CSRF_HEADER, token);
+  }
+  return { ...init, headers };
+}
+
+async function isCsrfFailure(response: Response): Promise<boolean> {
+  try {
+    const body = (await response.clone().json()) as { code?: unknown };
+    return body?.code === 'csrf_failed';
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Wraps `fetch` so every write to the Tahti API carries `X-CSRF-Token`
- * whenever the API has handed one out. Patching `fetch` once covers the
+ * whenever the API has handed one out, and replays a write once with the
+ * fresh token when the API answers `csrf_failed`. Patching `fetch` once covers the
  * dozens of call sites that build their own requests.
  */
 export function installCsrfHeader(
@@ -83,24 +125,37 @@ export function installCsrfHeader(
       init?.method ?? (input instanceof Request ? input.method : 'GET')
     ).toUpperCase();
     const toApi = isTahtiApiUrl(url);
-    let nextInit = init;
-    const token =
-      toApi && UNSAFE_METHODS.has(method) ? currentCsrfToken() : null;
-    if (token) {
-      const headers = new Headers(
-        init?.headers ?? (input instanceof Request ? input.headers : undefined),
-      );
-      if (!headers.has(CSRF_HEADER)) {
-        headers.set(CSRF_HEADER, token);
-      }
-      nextInit = { ...init, headers };
+    const unsafe = toApi && UNSAFE_METHODS.has(method);
+    const replayable = unsafe && isReplayable(init);
+    const retryInput =
+      replayable && input instanceof Request ? input.clone() : input;
+    const token = unsafe ? currentCsrfToken() : null;
+    const response = await original.call(
+      target,
+      input,
+      token ? withCsrfHeader(input, init, token, false) : init,
+    );
+    if (!toApi) {
+      return response;
     }
-    const response = await original.call(target, input, nextInit);
-    if (toApi) {
-      const issued = response.headers?.get(CSRF_HEADER);
-      if (issued) {
-        lastSeenToken = issued;
-      }
+    const issued = response.headers?.get(CSRF_HEADER);
+    if (issued) {
+      lastSeenToken = issued;
+    } else if (response.status === 401) {
+      lastSeenToken = null;
+    }
+    if (
+      replayable &&
+      issued &&
+      issued !== token &&
+      response.status === 403 &&
+      (await isCsrfFailure(response))
+    ) {
+      return original.call(
+        target,
+        retryInput,
+        withCsrfHeader(retryInput, init, issued, true),
+      );
     }
     return response;
   };

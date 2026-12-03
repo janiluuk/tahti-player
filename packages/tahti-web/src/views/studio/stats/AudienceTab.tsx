@@ -10,18 +10,18 @@ import { ReferrerSources } from './ReferrerSources';
 import type { StatsData } from './useStatsData';
 
 export function AudienceTab({ state }: { state: StatsData }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const { listenerGeo, loading, live, range, appliedCustom } = state;
 
   return (
     <div className="grid gap-6">
-      <StudioPanel title={t('playsTab.listenerMap')}>
+      <StudioPanel title={t('studio:playsTab.listenerMap')}>
         <div className="mb-3 flex flex-wrap justify-between gap-2">
           <p className="text-foreground-secondary text-sm">
-            {t('playsTab.anonymizedCountriesFromChannelListening')}
+            {t('studio:playsTab.anonymizedCountriesFromChannelListening')}
           </p>
           <span className="text-foreground-secondary text-xs tabular-nums">
-            {t('playsTabBatch32.peakDay', {
+            {t('studio:playsTabBatch32.peakDay', {
               count: live.peakDailyListeners,
               formatted:
                 live.peakDailyListeners.toLocaleString(dateLocaleTag()),

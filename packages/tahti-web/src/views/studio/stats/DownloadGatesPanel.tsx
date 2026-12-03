@@ -28,7 +28,7 @@ import { apiResult, useSnapshotFetch } from '../../../lib/useSnapshotFetch';
 import { STUDIO_METRIC_TONES } from './metricTones';
 
 export function DownloadGatesPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     data: stats,
     loading,
@@ -44,7 +44,7 @@ export function DownloadGatesPanel() {
 
   if (loading) {
     return (
-      <StudioPanel title={t('downloadGates.downloadGates')}>
+      <StudioPanel title={t('studio:downloadGates.downloadGates')}>
         <PageLoading label={t('loading.loadingDownloadGates')} />
       </StudioPanel>
     );
@@ -52,7 +52,7 @@ export function DownloadGatesPanel() {
 
   if (!stats) {
     return error ? (
-      <StudioPanel title={t('downloadGates.downloadGates')}>
+      <StudioPanel title={t('studio:downloadGates.downloadGates')}>
         <PageError
           title={t('loadErrors.couldNotLoadDownloadGates')}
           description={error}
@@ -64,37 +64,37 @@ export function DownloadGatesPanel() {
 
   return (
     <StudioPanel
-      title={t('downloadGates.downloadGates')}
-      description={t('downloadGates.followAndRepostGatesOn')}
+      title={t('studio:downloadGates.downloadGates')}
+      description={t('studio:downloadGates.followAndRepostGatesOn')}
     >
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatTile
-          label={t('downloadGates.downloads')}
+          label={t('studio:downloadGates.downloads')}
           tone={STUDIO_METRIC_TONES.downloads}
           icon={<DownloadIcon size={16} />}
           value={stats.totals.countedDownloads.toLocaleString(dateLocaleTag())}
-          sublabel={t('downloadGates.passedTheGate')}
+          sublabel={t('studio:downloadGates.passedTheGate')}
         />
         <StatTile
-          label={t('downloadGates.blocked')}
+          label={t('studio:downloadGates.blocked')}
           tone={STUDIO_METRIC_TONES.gateBlocked}
           icon={<BanIcon size={16} />}
           value={stats.totals.blockedAttempts.toLocaleString(dateLocaleTag())}
-          sublabel={t('downloadGates.stoppedAtAGate')}
+          sublabel={t('studio:downloadGates.stoppedAtAGate')}
         />
         <StatTile
-          label={t('downloadGates.reposts')}
+          label={t('studio:downloadGates.reposts')}
           tone={STUDIO_METRIC_TONES.reposts}
           icon={<Repeat2Icon size={16} />}
           value={stats.totals.repostAcks.toLocaleString(dateLocaleTag())}
-          sublabel={t('downloadGates.toUnlockADownload')}
+          sublabel={t('studio:downloadGates.toUnlockADownload')}
         />
         <StatTile
-          label={t('downloadGates.followers')}
+          label={t('studio:downloadGates.followers')}
           tone={STUDIO_METRIC_TONES.followers}
           icon={<UsersIcon size={16} />}
           value={stats.artistFollowerCount.toLocaleString(dateLocaleTag())}
-          sublabel={t('downloadGates.currentAudience')}
+          sublabel={t('studio:downloadGates.currentAudience')}
         />
       </div>
       {stats.items.length === 0 ? (
@@ -104,26 +104,26 @@ export function DownloadGatesPanel() {
         />
       ) : (
         <HorizontalScroll
-          label={t('downloadGates.gatedDownloads')}
+          label={t('studio:downloadGates.gatedDownloads')}
           className="mt-4"
         >
           <DataTable className="min-w-[32rem]" data-testid="download-gates">
             <DataTableHead>
               <DataTableRow>
                 <DataTableHeaderCell>
-                  {t('downloadGates.track')}
+                  {t('studio:downloadGates.track')}
                 </DataTableHeaderCell>
                 <DataTableHeaderCell>
-                  {t('downloadGates.gate')}
+                  {t('studio:downloadGates.gate')}
                 </DataTableHeaderCell>
                 <DataTableHeaderCell className="text-right">
-                  {t('downloadGates.downloads')}
+                  {t('studio:downloadGates.downloads')}
                 </DataTableHeaderCell>
                 <DataTableHeaderCell className="text-right">
-                  {t('downloadGates.blocked')}
+                  {t('studio:downloadGates.blocked')}
                 </DataTableHeaderCell>
                 <DataTableHeaderCell className="text-right">
-                  {t('downloadGates.reposts')}
+                  {t('studio:downloadGates.reposts')}
                 </DataTableHeaderCell>
               </DataTableRow>
             </DataTableHead>
@@ -137,12 +137,12 @@ export function DownloadGatesPanel() {
                     <div className="flex flex-wrap gap-1">
                       {item.followToDownload && (
                         <Badge variant="pill" color="blue">
-                          {t('downloadGates.follow')}
+                          {t('studio:downloadGates.follow')}
                         </Badge>
                       )}
                       {item.repostToDownload && (
                         <Badge variant="pill" color="purple">
-                          {t('downloadGates.repost')}
+                          {t('studio:downloadGates.repost')}
                         </Badge>
                       )}
                     </div>

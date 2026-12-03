@@ -38,7 +38,7 @@ export function SoundHeader({
   editing: boolean;
   onEditingChange: (next: boolean) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const {
     item,
@@ -83,8 +83,8 @@ export function SoundHeader({
           <Tooltip
             content={
               pinned
-                ? t('soundHeaderStates.unpinFromPage')
-                : t('soundHeaderStates.pinToPage')
+                ? t('studio:soundHeaderStates.unpinFromPage')
+                : t('studio:soundHeaderStates.pinToPage')
             }
             side="top"
           >
@@ -96,8 +96,8 @@ export function SoundHeader({
               onClick={() => void togglePin()}
               aria-label={
                 pinned
-                  ? t('soundHeaderStates.unpinFromPage')
-                  : t('soundHeaderStates.pinToPage')
+                  ? t('studio:soundHeaderStates.unpinFromPage')
+                  : t('studio:soundHeaderStates.pinToPage')
               }
             >
               {pinned ? (
@@ -108,29 +108,31 @@ export function SoundHeader({
             </Button>
           </Tooltip>
           <TrackContextMenu>
-            <Tooltip content={t('soundHeader.quickEdits')} side="top">
+            <Tooltip content={t('studio:soundHeader.quickEdits')} side="top">
               <TrackContextMenu.Trigger>
                 <Button
                   variant="text"
                   size="icon-sm"
                   className="bg-background text-foreground border-border rounded-md border-(length:--border-width)"
                   disabled={notReady || hasError}
-                  aria-label={t('soundHeader.quickEdits')}
+                  aria-label={t('studio:soundHeader.quickEdits')}
                 >
                   <MoreHorizontalIcon size={16} aria-hidden />
                 </Button>
               </TrackContextMenu.Trigger>
             </Tooltip>
             <TrackContextMenu.Content>
-              <TrackContextMenu.Header title={t('soundHeader.quickEdits')} />
+              <TrackContextMenu.Header
+                title={t('studio:soundHeader.quickEdits')}
+              />
               <TrackContextMenu.Action
                 disabled={quickBusy !== null}
                 onClick={onNormalize}
                 icon={<GaugeIcon size={16} aria-hidden />}
               >
                 {quickBusy === 'normalize'
-                  ? t('soundHeaderStates.normalizing')
-                  : t('soundHeaderStates.normalizeAudio')}
+                  ? t('studio:soundHeaderStates.normalizing')
+                  : t('studio:soundHeaderStates.normalizeAudio')}
               </TrackContextMenu.Action>
               <TrackContextMenu.Action
                 disabled={quickBusy !== null}
@@ -138,8 +140,8 @@ export function SoundHeader({
                 icon={<ScissorsIcon size={16} aria-hidden />}
               >
                 {quickBusy === 'trim'
-                  ? t('soundHeaderStates.trimmingSilence')
-                  : t('soundHeaderStates.trimSilence')}
+                  ? t('studio:soundHeaderStates.trimmingSilence')
+                  : t('studio:soundHeaderStates.trimSilence')}
               </TrackContextMenu.Action>
               {masteringEnabled && (
                 <TrackContextMenu.Action
@@ -151,19 +153,19 @@ export function SoundHeader({
                   }
                   icon={<SparklesIcon size={16} aria-hidden />}
                 >
-                  {t('soundHeaderText.master')}
+                  {t('studio:soundHeaderText.master')}
                 </TrackContextMenu.Action>
               )}
             </TrackContextMenu.Content>
           </TrackContextMenu>
-          <Tooltip content={t('soundHeader.openAudioEditor')} side="top">
+          <Tooltip content={t('studio:soundHeader.openAudioEditor')} side="top">
             <ButtonLink
               to="/studio/sounds/$id/editor"
               params={{ id }}
               variant="secondary"
               size="icon-sm"
               disabled={notReady || hasError}
-              aria-label={t('soundHeader.openAudioEditor')}
+              aria-label={t('studio:soundHeader.openAudioEditor')}
               className="bg-background text-foreground border-border rounded-md border-(length:--border-width)"
             >
               <AudioLinesIcon size={16} aria-hidden />
@@ -186,7 +188,7 @@ export function SoundHeader({
             />
           ) : null}
           <EditIconButton
-            label={t('soundHeader.editDetails')}
+            label={t('studio:soundHeader.editDetails')}
             editing={editing}
             onClick={() => onEditingChange(!editing)}
           />
@@ -198,8 +200,8 @@ export function SoundHeader({
         <Tooltip
           content={
             isPlaying
-              ? t('soundHeaderStates.pauseTrack')
-              : t('soundHeaderStates.playTrack')
+              ? t('studio:soundHeaderStates.pauseTrack')
+              : t('studio:soundHeaderStates.playTrack')
           }
           side="top"
         >
@@ -209,8 +211,8 @@ export function SoundHeader({
             disabled={playBusy || notReady || hasError}
             aria-label={
               isPlaying
-                ? t('soundHeaderStates.pauseTrack')
-                : t('soundHeaderStates.playTrack')
+                ? t('studio:soundHeaderStates.pauseTrack')
+                : t('studio:soundHeaderStates.playTrack')
             }
             onClick={() => {
               if (isPlaying) {

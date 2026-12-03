@@ -91,7 +91,10 @@ pub async fn library_record_skip(app: tauri::AppHandle, id: String) -> Result<()
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_play_history(app: tauri::AppHandle, offset: u32) -> Result<PlayLogPage, String> {
+pub async fn library_play_history(
+    app: tauri::AppHandle,
+    offset: u32,
+) -> Result<PlayLogPage, String> {
     play_history(&pool(&app).await?, i64::from(offset)).await
 }
 

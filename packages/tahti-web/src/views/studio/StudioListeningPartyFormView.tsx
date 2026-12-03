@@ -43,7 +43,7 @@ export function StudioListeningPartyFormView({
   partyId?: string;
   releaseId?: string;
 } = {}) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const editing = partyId !== undefined;
   const [releases, setReleases] = useState<StudioRelease[]>([]);
@@ -76,7 +76,7 @@ export function StudioListeningPartyFormView({
           }
           setLoadError(
             meta.reason ??
-              i18n.t('web:studioListeningPartyFormViewBatch30.couldNotLoad'),
+              i18n.t('studio:studioListeningPartyFormViewBatch30.couldNotLoad'),
           );
           setLoading(false);
           return;
@@ -138,19 +138,21 @@ export function StudioListeningPartyFormView({
     }
     if (editing) {
       toast.success(
-        t('studioListeningPartyFormViewBatch30.rescheduled', {
+        t('studio:studioListeningPartyFormViewBatch30.rescheduled', {
           title: result.data.release.title,
         }),
       );
     } else {
       const created = result.data;
       toastWithUndo(
-        t('studioListeningPartyFormViewBatch30.scheduled', {
+        t('studio:studioListeningPartyFormViewBatch30.scheduled', {
           title: created.release.title,
         }),
         {
           undo: () => cancelListeningParty(created.id),
-          undoneMessage: t('studioListeningPartyFormViewBatch30.canceled'),
+          undoneMessage: t(
+            'studio:studioListeningPartyFormViewBatch30.canceled',
+          ),
         },
       );
     }
@@ -163,15 +165,21 @@ export function StudioListeningPartyFormView({
         <ViewShell
           title={
             editing
-              ? t('studioListeningPartyFormViewStates.rescheduleListeningParty')
-              : t('studioListeningPartyFormViewStates.scheduleListeningParty')
+              ? t(
+                  'studio:studioListeningPartyFormViewStates.rescheduleListeningParty',
+                )
+              : t(
+                  'studio:studioListeningPartyFormViewStates.scheduleListeningParty',
+                )
           }
           subtitle={t(
-            'studioListeningPartyFormView.everyoneHearsTheReleaseOnce',
+            'studio:studioListeningPartyFormView.everyoneHearsTheReleaseOnce',
           )}
           classes={{ root: 'px-0 pt-0' }}
         >
-          <StudioPanel title={t('studioListeningPartyFormView.partyDetails')}>
+          <StudioPanel
+            title={t('studio:studioListeningPartyFormView.partyDetails')}
+          >
             {loading ? (
               <PageLoading label={t('loading.loading')} />
             ) : loadError ? (
@@ -193,20 +201,22 @@ export function StudioListeningPartyFormView({
                 {editing ? (
                   <p className="text-sm">
                     <span className="text-foreground-secondary">
-                      {t('studioListeningPartyFormView.release')}{' '}
+                      {t('studio:studioListeningPartyFormView.release')}{' '}
                     </span>
                     <span className="font-medium">{releaseTitle}</span>
                   </p>
                 ) : (
                   <Select
                     id="listening-party-release"
-                    label={t('studioListeningPartyFormView.release')}
+                    label={t('studio:studioListeningPartyFormView.release')}
                     placeholder={
                       releases.length === 0
                         ? t(
-                            'studioListeningPartyFormViewStates.addTracksToARelease',
+                            'studio:studioListeningPartyFormViewStates.addTracksToARelease',
                           )
-                        : t('studioListeningPartyFormViewStates.chooseARelease')
+                        : t(
+                            'studio:studioListeningPartyFormViewStates.chooseARelease',
+                          )
                     }
                     value={releaseId || undefined}
                     options={releases.map((release) => ({
@@ -218,26 +228,26 @@ export function StudioListeningPartyFormView({
                 )}
                 <Input
                   type="datetime-local"
-                  label={t('studioListeningPartyFormView.starts')}
+                  label={t('studio:studioListeningPartyFormView.starts')}
                   value={startAt}
                   onChange={(event) => setStartAt(event.target.value)}
                   error={
                     tooSoon
-                      ? t('studioListeningPartyFormViewBatch30.tooSoon')
+                      ? t('studio:studioListeningPartyFormViewBatch30.tooSoon')
                       : undefined
                   }
                 />
                 <Textarea
                   submitOnModEnter
                   label={t(
-                    'studioListeningPartyFormView.noteToListenersOptional',
+                    'studio:studioListeningPartyFormView.noteToListenersOptional',
                   )}
                   value={hostNote}
                   maxLength={LISTENING_PARTY_HOST_NOTE_MAX}
                   onChange={(event) => setHostNote(event.target.value)}
                   rows={4}
                   placeholder={t(
-                    'studioListeningPartyFormView.whatToExpectWhatTo',
+                    'studio:studioListeningPartyFormView.whatToExpectWhatTo',
                   )}
                 />
                 <div className="flex flex-wrap gap-2">
@@ -248,7 +258,7 @@ export function StudioListeningPartyFormView({
                     variant="secondary"
                   >
                     <ArrowLeftIcon size={14} aria-hidden className="mr-1.5" />
-                    {t('studioListeningPartyFormView.cancel')}
+                    {t('studio:studioListeningPartyFormView.cancel')}
                   </ButtonLink>
                   <Button size="sm" type="submit" disabled={!canSubmit}>
                     {busy ? (
@@ -263,8 +273,12 @@ export function StudioListeningPartyFormView({
                       />
                     )}
                     {editing
-                      ? t('studioListeningPartyFormViewStates.saveChanges')
-                      : t('studioListeningPartyFormViewStates.scheduleParty')}
+                      ? t(
+                          'studio:studioListeningPartyFormViewStates.saveChanges',
+                        )
+                      : t(
+                          'studio:studioListeningPartyFormViewStates.scheduleParty',
+                        )}
                   </Button>
                 </div>
               </form>

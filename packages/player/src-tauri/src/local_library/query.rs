@@ -225,7 +225,16 @@ pub(super) const ARTIST_KEY: &str = "COALESCE(NULLIF(album_artist, ''), NULLIF(a
 
 /// Columns of `library_tracks_fts` (migration 0022); the short-term LIKE
 /// fallback searches the same ones.
-const SEARCH_COLUMNS: [&str; 8] = ["title", "artist", "album_artist", "album", "genre", "composer", "comment", "path"];
+const SEARCH_COLUMNS: [&str; 8] = [
+    "title",
+    "artist",
+    "album_artist",
+    "album",
+    "genre",
+    "composer",
+    "comment",
+    "path",
+];
 
 /// Builds the FTS5 trigram MATCH expression for a search box value: every
 /// whitespace-separated term becomes a quoted substring that must appear in
@@ -366,7 +375,9 @@ pub(super) fn where_clause(query: &ListQuery) -> (String, Vec<Bind>) {
         if let Some(v) = f.key.as_ref().filter(|v| !v.trim().is_empty()) {
             conditions.push("musical_key = ?".into());
             // Accept any spelling ("A minor", "8A", "Bbm"); an unknown one matches nothing.
-            binds.push(Bind::Text(analysis_dsp::normalize_key(v).unwrap_or_else(|| v.trim().to_owned())));
+            binds.push(Bind::Text(
+                analysis_dsp::normalize_key(v).unwrap_or_else(|| v.trim().to_owned()),
+            ));
         }
         if let Some(v) = f.loudness_min {
             conditions.push("loudness_lufs >= ?".into());
@@ -398,19 +409,17 @@ pub async fn list_query(
 ) -> Result<LibraryPage, String> {
     let (where_sql, binds) = where_clause(query);
     let count_sql = format!("SELECT COUNT(*) FROM library_tracks {where_sql}");
-    let total = bind_all!(sqlx::query_scalar::<_, i64>(&count_sql), &binds)
-        .fetch_one(pool)
-        .await
-        .map_err(|err| err.to_string())?;
     let page_sql = format!(
         "SELECT * FROM library_tracks {where_sql} {} LIMIT 100 OFFSET ?",
         order_clause(query.sort)
     );
-    let tracks = bind_all!(sqlx::query_as::<_, LibraryTrack>(&page_sql), &binds)
-        .bind(offset.max(0))
-        .fetch_all(pool)
-        .await
-        .map_err(|err| err.to_string())?;
+    let (total, tracks) = tokio::try_join!(
+        bind_all!(sqlx::query_scalar::<_, i64>(&count_sql), &binds).fetch_one(pool),
+        bind_all!(sqlx::query_as::<_, LibraryTrack>(&page_sql), &binds)
+            .bind(offset.max(0))
+            .fetch_all(pool),
+    )
+    .map_err(|err| err.to_string())?;
     Ok(LibraryPage { tracks, total })
 }
 
@@ -662,7 +671,9 @@ pub async fn library_prepare_playback(
     let batch = prepare_playback(&pool(&app).await?, &ids).await?;
     let scope = app.asset_protocol_scope();
     for item in &batch.items {
-        scope.allow_file(&item.path).map_err(|err| err.to_string())?;
+        scope
+            .allow_file(&item.path)
+            .map_err(|err| err.to_string())?;
     }
     Ok(batch)
 }

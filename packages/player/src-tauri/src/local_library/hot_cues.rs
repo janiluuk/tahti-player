@@ -80,7 +80,9 @@ pub(super) fn normalize_label(label: &str) -> String {
 pub(super) fn normalize_color(color: &str) -> Result<String, String> {
     let normalized = color.trim().to_ascii_lowercase();
     let valid = normalized.is_empty()
-        || (normalized.len() == 7 && normalized.starts_with('#') && normalized[1..].chars().all(|c| c.is_ascii_hexdigit()));
+        || (normalized.len() == 7
+            && normalized.starts_with('#')
+            && normalized[1..].chars().all(|c| c.is_ascii_hexdigit()));
     if valid {
         Ok(normalized)
     } else {
@@ -105,7 +107,13 @@ pub async fn hot_cues(conn: &mut SqliteConnection, track_id: &str) -> Result<Vec
         .map_err(|e| e.to_string())?;
     Ok(rows
         .iter()
-        .map(|r| HotCue { slot: r.get(0), position: r.get(1), label: r.get(2), color: r.get(3), source: r.get(4) })
+        .map(|r| HotCue {
+            slot: r.get(0),
+            position: r.get(1),
+            label: r.get(2),
+            color: r.get(3),
+            source: r.get(4),
+        })
         .collect())
 }
 
@@ -113,7 +121,12 @@ pub async fn hot_cues(conn: &mut SqliteConnection, track_id: &str) -> Result<Vec
 /// written, so a bad cue changes nothing; a slot given twice is an error.
 /// Pass a transaction (`&mut tx`) to make it part of a larger import.
 /// Returns how many cues were written (skipped `FillEmptySlots` ones excluded).
-pub async fn write_hot_cues(conn: &mut SqliteConnection, track_id: &str, cues: &[HotCue], mode: CueWrite) -> Result<usize, String> {
+pub async fn write_hot_cues(
+    conn: &mut SqliteConnection,
+    track_id: &str,
+    cues: &[HotCue],
+    mode: CueWrite,
+) -> Result<usize, String> {
     let mut normalized = Vec::with_capacity(cues.len());
     for cue in cues {
         let cue = normalize(cue)?;
@@ -165,7 +178,11 @@ pub async fn write_hot_cues(conn: &mut SqliteConnection, track_id: &str, cues: &
 }
 
 /// Clears one slot. Returns the track's cues as they were, for undo.
-pub async fn delete_hot_cue(conn: &mut SqliteConnection, track_id: &str, slot: i64) -> Result<Vec<HotCue>, String> {
+pub async fn delete_hot_cue(
+    conn: &mut SqliteConnection,
+    track_id: &str,
+    slot: i64,
+) -> Result<Vec<HotCue>, String> {
     let previous = hot_cues(&mut *conn, track_id).await?;
     sqlx::query("DELETE FROM library_hot_cues WHERE track_id = ? AND slot = ?")
         .bind(track_id)
@@ -179,14 +196,22 @@ pub async fn delete_hot_cue(conn: &mut SqliteConnection, track_id: &str, slot: i
 #[tauri::command]
 #[specta::specta]
 pub async fn library_hot_cues(app: tauri::AppHandle, id: String) -> Result<Vec<HotCue>, String> {
-    let mut conn = pool(&app).await?.acquire().await.map_err(|e| e.to_string())?;
+    let mut conn = pool(&app)
+        .await?
+        .acquire()
+        .await
+        .map_err(|e| e.to_string())?;
     hot_cues(&mut conn, &id).await
 }
 
 /// Sets one slot; returns the track's cues as they were, for undo.
 #[tauri::command]
 #[specta::specta]
-pub async fn library_set_hot_cue(app: tauri::AppHandle, id: String, cue: HotCue) -> Result<Vec<HotCue>, String> {
+pub async fn library_set_hot_cue(
+    app: tauri::AppHandle,
+    id: String,
+    cue: HotCue,
+) -> Result<Vec<HotCue>, String> {
     let mut tx = pool(&app).await?.begin().await.map_err(|e| e.to_string())?;
     let previous = hot_cues(&mut tx, &id).await?;
     write_hot_cues(&mut tx, &id, &[cue], CueWrite::SetSlots).await?;
@@ -196,15 +221,27 @@ pub async fn library_set_hot_cue(app: tauri::AppHandle, id: String, cue: HotCue)
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_delete_hot_cue(app: tauri::AppHandle, id: String, slot: u32) -> Result<Vec<HotCue>, String> {
-    let mut conn = pool(&app).await?.acquire().await.map_err(|e| e.to_string())?;
+pub async fn library_delete_hot_cue(
+    app: tauri::AppHandle,
+    id: String,
+    slot: u32,
+) -> Result<Vec<HotCue>, String> {
+    let mut conn = pool(&app)
+        .await?
+        .acquire()
+        .await
+        .map_err(|e| e.to_string())?;
     delete_hot_cue(&mut conn, &id, i64::from(slot)).await
 }
 
 /// Puts back a set returned by a set/delete (undo).
 #[tauri::command]
 #[specta::specta]
-pub async fn library_restore_hot_cues(app: tauri::AppHandle, id: String, cues: Vec<HotCue>) -> Result<(), String> {
+pub async fn library_restore_hot_cues(
+    app: tauri::AppHandle,
+    id: String,
+    cues: Vec<HotCue>,
+) -> Result<(), String> {
     let mut tx = pool(&app).await?.begin().await.map_err(|e| e.to_string())?;
     write_hot_cues(&mut tx, &id, &cues, CueWrite::ReplaceAll).await?;
     tx.commit().await.map_err(|e| e.to_string())
@@ -217,7 +254,13 @@ mod tests {
     use crate::local_library::{import_paths, list};
 
     fn cue(slot: i64, position: f64) -> HotCue {
-        HotCue { slot, position, label: String::new(), color: String::new(), source: "user".into() }
+        HotCue {
+            slot,
+            position,
+            label: String::new(),
+            color: String::new(),
+            source: "user".into(),
+        }
     }
 
     async fn one_track() -> (sqlx::SqlitePool, String, tempfile::TempDir) {
@@ -234,22 +277,62 @@ mod tests {
     async fn set_replace_and_fill_empty_slots() {
         let (pool, id, _dir) = one_track().await;
         let mut conn = pool.acquire().await.unwrap();
-        let first = HotCue { label: " Drop ".into(), color: "#FF0000".into(), ..cue(0, 12.34567) };
-        assert_eq!(write_hot_cues(&mut conn, &id, &[first, cue(2, 30.0)], CueWrite::SetSlots).await.unwrap(), 2);
+        let first = HotCue {
+            label: " Drop ".into(),
+            color: "#FF0000".into(),
+            ..cue(0, 12.34567)
+        };
+        assert_eq!(
+            write_hot_cues(&mut conn, &id, &[first, cue(2, 30.0)], CueWrite::SetSlots)
+                .await
+                .unwrap(),
+            2
+        );
         let stored = hot_cues(&mut conn, &id).await.unwrap();
-        assert_eq!(stored[0], HotCue { slot: 0, position: 12.346, label: "Drop".into(), color: "#ff0000".into(), source: "user".into() });
+        assert_eq!(
+            stored[0],
+            HotCue {
+                slot: 0,
+                position: 12.346,
+                label: "Drop".into(),
+                color: "#ff0000".into(),
+                source: "user".into()
+            }
+        );
 
         // An import fills only the empty slot and leaves the user's cues alone.
-        let imported = [HotCue { source: "Rekordbox".into(), ..cue(0, 1.0) }, HotCue { source: "rekordbox".into(), ..cue(1, 5.0) }];
-        assert_eq!(write_hot_cues(&mut conn, &id, &imported, CueWrite::FillEmptySlots).await.unwrap(), 1);
+        let imported = [
+            HotCue {
+                source: "Rekordbox".into(),
+                ..cue(0, 1.0)
+            },
+            HotCue {
+                source: "rekordbox".into(),
+                ..cue(1, 5.0)
+            },
+        ];
+        assert_eq!(
+            write_hot_cues(&mut conn, &id, &imported, CueWrite::FillEmptySlots)
+                .await
+                .unwrap(),
+            1
+        );
         let stored = hot_cues(&mut conn, &id).await.unwrap();
-        assert_eq!(stored.iter().map(|c| (c.slot, c.position, c.source.as_str())).collect::<Vec<_>>(), [
-            (0, 12.346, "user"),
-            (1, 5.0, "rekordbox"),
-            (2, 30.0, "user")
-        ]);
+        assert_eq!(
+            stored
+                .iter()
+                .map(|c| (c.slot, c.position, c.source.as_str()))
+                .collect::<Vec<_>>(),
+            [
+                (0, 12.346, "user"),
+                (1, 5.0, "rekordbox"),
+                (2, 30.0, "user")
+            ]
+        );
 
-        write_hot_cues(&mut conn, &id, &[cue(7, 60.0)], CueWrite::ReplaceAll).await.unwrap();
+        write_hot_cues(&mut conn, &id, &[cue(7, 60.0)], CueWrite::ReplaceAll)
+            .await
+            .unwrap();
         assert_eq!(hot_cues(&mut conn, &id).await.unwrap(), [cue(7, 60.0)]);
     }
 
@@ -257,32 +340,65 @@ mod tests {
     async fn an_invalid_cue_writes_nothing() {
         let (pool, id, _dir) = one_track().await;
         let mut conn = pool.acquire().await.unwrap();
-        write_hot_cues(&mut conn, &id, &[cue(0, 1.0)], CueWrite::SetSlots).await.unwrap();
+        write_hot_cues(&mut conn, &id, &[cue(0, 1.0)], CueWrite::SetSlots)
+            .await
+            .unwrap();
         for bad in [
             vec![cue(1, 2.0), cue(8, 1.0)],
             vec![cue(1, 2.0), cue(2, -1.0)],
             vec![cue(1, 2.0), cue(2, f64::NAN)],
-            vec![cue(1, 2.0), HotCue { color: "red".into(), ..cue(2, 1.0) }],
+            vec![
+                cue(1, 2.0),
+                HotCue {
+                    color: "red".into(),
+                    ..cue(2, 1.0)
+                },
+            ],
             vec![cue(1, 2.0), cue(1, 3.0)],
         ] {
-            assert!(write_hot_cues(&mut conn, &id, &bad, CueWrite::ReplaceAll).await.is_err(), "{bad:?}");
+            assert!(
+                write_hot_cues(&mut conn, &id, &bad, CueWrite::ReplaceAll)
+                    .await
+                    .is_err(),
+                "{bad:?}"
+            );
         }
         assert_eq!(hot_cues(&mut conn, &id).await.unwrap(), [cue(0, 1.0)]);
-        assert!(write_hot_cues(&mut conn, "nope", &[cue(0, 1.0)], CueWrite::SetSlots).await.is_err());
+        assert!(
+            write_hot_cues(&mut conn, "nope", &[cue(0, 1.0)], CueWrite::SetSlots)
+                .await
+                .is_err()
+        );
     }
 
     #[tokio::test]
     async fn delete_returns_the_set_for_undo_and_cues_go_with_the_track() {
         let (pool, id, _dir) = one_track().await;
         let mut conn = pool.acquire().await.unwrap();
-        write_hot_cues(&mut conn, &id, &[cue(0, 1.0), cue(3, 9.5)], CueWrite::SetSlots).await.unwrap();
+        write_hot_cues(
+            &mut conn,
+            &id,
+            &[cue(0, 1.0), cue(3, 9.5)],
+            CueWrite::SetSlots,
+        )
+        .await
+        .unwrap();
         let before = delete_hot_cue(&mut conn, &id, 3).await.unwrap();
         assert_eq!(hot_cues(&mut conn, &id).await.unwrap(), [cue(0, 1.0)]);
-        write_hot_cues(&mut conn, &id, &before, CueWrite::ReplaceAll).await.unwrap();
+        write_hot_cues(&mut conn, &id, &before, CueWrite::ReplaceAll)
+            .await
+            .unwrap();
         assert_eq!(hot_cues(&mut conn, &id).await.unwrap(), before);
 
-        sqlx::query("DELETE FROM library_tracks WHERE id = ?").bind(&id).execute(&mut *conn).await.unwrap();
-        let left: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM library_hot_cues").fetch_one(&mut *conn).await.unwrap();
+        sqlx::query("DELETE FROM library_tracks WHERE id = ?")
+            .bind(&id)
+            .execute(&mut *conn)
+            .await
+            .unwrap();
+        let left: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM library_hot_cues")
+            .fetch_one(&mut *conn)
+            .await
+            .unwrap();
         assert_eq!(left, 0);
     }
 }

@@ -11,7 +11,7 @@ import { PageError } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
 
 export function NewsletterSubscriberStats() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [stats, setStats] = useState<Stats | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -33,7 +33,7 @@ export function NewsletterSubscriberStats() {
 
   if (error) {
     return (
-      <StudioPanel title={t('newsletterSubscriberStats.subscribers')}>
+      <StudioPanel title={t('studio:newsletterSubscriberStats.subscribers')}>
         <PageError
           title={t('loadErrors.couldnTLoadSubscriberStats')}
           description={error}
@@ -48,14 +48,14 @@ export function NewsletterSubscriberStats() {
   }
 
   return (
-    <StudioPanel title={t('newsletterSubscriberStats.subscribers')}>
+    <StudioPanel title={t('studio:newsletterSubscriberStats.subscribers')}>
       <div
         className="grid gap-3 sm:grid-cols-3"
         data-testid="newsletter-subscriber-stats"
       >
         <StatTile
           value={stats.confirmed}
-          label={t('newsletterSubscriberStats.confirmed')}
+          label={t('studio:newsletterSubscriberStats.confirmed')}
           sublabel={
             stats.total > stats.confirmed
               ? `${stats.total - stats.confirmed} unconfirmed or unsubscribed`
@@ -64,12 +64,12 @@ export function NewsletterSubscriberStats() {
         />
         <StatTile
           value={stats.newLast30Days}
-          label={t('newsletterSubscriberStats.newIn30Days')}
+          label={t('studio:newsletterSubscriberStats.newIn30Days')}
         />
         <StatTile
           value={stats.fanSubscriberCount}
-          label={t('newsletterSubscriberStats.fansOnly')}
-          sublabel={t('newsletterSubscriberStats.getFanOnlySends')}
+          label={t('studio:newsletterSubscriberStats.fansOnly')}
+          sublabel={t('studio:newsletterSubscriberStats.getFanOnlySends')}
         />
       </div>
     </StudioPanel>

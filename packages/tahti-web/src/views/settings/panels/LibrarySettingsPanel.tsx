@@ -12,7 +12,12 @@ import {
   type NativeDjFormat,
 } from '../../../lib/nativeLibrary';
 
-const DJ_FORMATS: NativeDjFormat[] = ['rekordbox', 'traktor', 'serato'];
+const DJ_FORMATS: NativeDjFormat[] = [
+  'rekordbox',
+  'traktor',
+  'serato',
+  'playlists',
+];
 
 /** Desktop-only: tools for the local library on this computer. */
 export function LibrarySettingsPanel() {
@@ -43,6 +48,13 @@ export function LibrarySettingsPanel() {
       description: t('djImport.seratoDescription'),
       choose: t('djImport.seratoChoose'),
       chooseAnother: t('djImport.chooseAnother'),
+    },
+    playlists: {
+      title: t('djImport.playlistsTitle'),
+      description: t('djImport.playlistsDescription'),
+      choose: t('djImport.playlistsChoose'),
+      chooseAnother: t('djImport.chooseAnother'),
+      chooseFolder: t('djImport.playlistsChooseFolder'),
     },
   };
   return (

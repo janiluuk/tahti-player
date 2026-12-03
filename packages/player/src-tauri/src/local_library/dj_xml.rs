@@ -14,22 +14,33 @@ pub(super) fn attrs(tag: &BytesStart) -> Result<Attrs, String> {
     for attr in tag.attributes() {
         let attr = attr.map_err(|e| e.to_string())?;
         let key = String::from_utf8_lossy(attr.key.as_ref()).into_owned();
-        let value = attr.unescape_value().map_err(|e| e.to_string())?.into_owned();
+        let value = attr
+            .unescape_value()
+            .map_err(|e| e.to_string())?
+            .into_owned();
         out.insert(key, value);
     }
     Ok(out)
 }
 
 pub(super) fn text(attrs: &Attrs, key: &str) -> String {
-    attrs.get(key).map(|v| v.trim().to_owned()).unwrap_or_default()
+    attrs
+        .get(key)
+        .map(|v| v.trim().to_owned())
+        .unwrap_or_default()
 }
 
 pub(super) fn number(attrs: &Attrs, key: &str) -> Option<f64> {
-    attrs.get(key).and_then(|v| v.trim().parse::<f64>().ok()).filter(|v| v.is_finite())
+    attrs
+        .get(key)
+        .and_then(|v| v.trim().parse::<f64>().ok())
+        .filter(|v| v.is_finite())
 }
 
 pub(super) fn positive_int(attrs: &Attrs, key: &str) -> Option<i64> {
-    number(attrs, key).map(|v| v.round() as i64).filter(|&v| v > 0)
+    number(attrs, key)
+        .map(|v| v.round() as i64)
+        .filter(|&v| v > 0)
 }
 
 /// A 0-255 DJ rating (51 per star) on the iTunes 0-100 scale.
@@ -40,9 +51,16 @@ pub(super) fn rating_from_255(value: Option<f64>) -> Option<i64> {
 
 /// `2021-03-04` or `2021/3/4` as the catalog's `YYYY-MM-DD HH:MM:SS`.
 pub(super) fn catalog_date(value: &str) -> Option<String> {
-    let parts: Vec<u32> = value.trim().split(['-', '/']).map(|p| p.parse().ok()).collect::<Option<_>>()?;
-    let [year, month, day] = parts[..] else { return None };
-    chrono::NaiveDate::from_ymd_opt(year as i32, month, day).map(|d| d.format("%Y-%m-%d 00:00:00").to_string())
+    let parts: Vec<u32> = value
+        .trim()
+        .split(['-', '/'])
+        .map(|p| p.parse().ok())
+        .collect::<Option<_>>()?;
+    let [year, month, day] = parts[..] else {
+        return None;
+    };
+    chrono::NaiveDate::from_ymd_opt(year as i32, month, day)
+        .map(|d| d.format("%Y-%m-%d 00:00:00").to_string())
 }
 
 /// Builds the playlist tree as `XmlPlaylist`s whose ids carry the source
@@ -58,7 +76,11 @@ pub(super) struct PlaylistTree {
 
 impl PlaylistTree {
     pub fn new(prefix: &'static str) -> Self {
-        Self { prefix, playlists: Vec::new(), stack: Vec::new() }
+        Self {
+            prefix,
+            playlists: Vec::new(),
+            stack: Vec::new(),
+        }
     }
 
     fn parent(&self) -> Option<usize> {
@@ -66,7 +88,12 @@ impl PlaylistTree {
     }
 
     fn chain_id(&self, name: &str) -> String {
-        let mut parts: Vec<&str> = self.stack.iter().flatten().map(|&i| self.playlists[i].name.as_str()).collect();
+        let mut parts: Vec<&str> = self
+            .stack
+            .iter()
+            .flatten()
+            .map(|&i| self.playlists[i].name.as_str())
+            .collect();
         parts.push(name);
         format!("{}:{}", self.prefix, parts.join("\u{1f}"))
     }
@@ -78,7 +105,9 @@ impl PlaylistTree {
             Some(id) => format!("{}:{id}", self.prefix),
             None => self.chain_id(name),
         };
-        let parent_persistent_id = self.parent().map(|i| self.playlists[i].persistent_id.clone());
+        let parent_persistent_id = self
+            .parent()
+            .map(|i| self.playlists[i].persistent_id.clone());
         self.playlists.push(XmlPlaylist {
             name: name.trim().to_owned(),
             persistent_id,

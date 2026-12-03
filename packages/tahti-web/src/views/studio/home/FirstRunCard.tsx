@@ -42,7 +42,7 @@ function Step({
 /** Top of Studio home until the artist has a first track: upload, then
  * profile, then go live. */
 export function FirstRunCard({ state }: { state: StudioHomeState }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   if (!state.hasNoTracks) {
     return null;
   }
@@ -54,43 +54,43 @@ export function FirstRunCard({ state }: { state: StudioHomeState }) {
     >
       <div>
         <h2 id="studio-first-run-title" className="text-lg font-bold">
-          {t('studioFirstRun.title')}
+          {t('studio:studioFirstRun.title')}
         </h2>
         <p className="text-foreground-secondary text-sm">
-          {t('studioFirstRun.description')}
+          {t('studio:studioFirstRun.description')}
         </p>
       </div>
       <ol className="flex flex-col gap-3">
         <Step
           index={1}
           icon={<UploadCloudIcon size={18} />}
-          title={t('studioFirstRun.uploadTitle')}
-          description={t('studioFirstRun.uploadDescription')}
+          title={t('studio:studioFirstRun.uploadTitle')}
+          description={t('studio:studioFirstRun.uploadDescription')}
           action={
             <ButtonLink to="/studio/upload" size="sm">
-              {t('studioFirstRun.uploadAction')}
+              {t('studio:studioFirstRun.uploadAction')}
             </ButtonLink>
           }
         />
         <Step
           index={2}
           icon={<UserIcon size={18} />}
-          title={t('studioFirstRun.profileTitle')}
-          description={t('studioFirstRun.profileDescription')}
+          title={t('studio:studioFirstRun.profileTitle')}
+          description={t('studio:studioFirstRun.profileDescription')}
           action={
             <ButtonLink to="/studio/profile" size="sm" variant="tertiary">
-              {t('studioFirstRun.profileAction')}
+              {t('studio:studioFirstRun.profileAction')}
             </ButtonLink>
           }
         />
         <Step
           index={3}
           icon={<RadioIcon size={18} />}
-          title={t('studioFirstRun.goLiveTitle')}
-          description={t('studioFirstRun.goLiveDescription')}
+          title={t('studio:studioFirstRun.goLiveTitle')}
+          description={t('studio:studioFirstRun.goLiveDescription')}
           action={
             <ButtonLink to="/studio/go-live" size="sm" variant="tertiary">
-              {t('studioFirstRun.goLiveAction')}
+              {t('studio:studioFirstRun.goLiveAction')}
             </ButtonLink>
           }
         />

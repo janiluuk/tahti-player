@@ -41,7 +41,7 @@ import { trimToCuts } from '../episodeTrim';
 import { episodeStatusLabel } from '../StudioShowsView';
 
 export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [episode, setEpisode] = useState<StudioEpisode | null>(null);
   const [show, setShow] = useState<StudioShowSeries | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
@@ -89,7 +89,9 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
           setLoadError(
             err instanceof Error
               ? err.message
-              : t('studioEpisodeReviewViewLeftovers.couldNotLoadEpisode'),
+              : t(
+                  'studio:studioEpisodeReviewViewLeftovers.couldNotLoadEpisode',
+                ),
           );
         }
       }
@@ -132,7 +134,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
         return;
       }
       setEpisode(r.data);
-      const text = t('studioEpisodeReviewViewLeftovers.episodeApproved');
+      const text = t('studio:studioEpisodeReviewViewLeftovers.episodeApproved');
       setMsg(text);
       toast.success(text);
     } catch {
@@ -164,7 +166,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
         `Episode ${episode.episodeNumber} review`,
       );
       const text = r.ok
-        ? t('studioEpisodeReviewViewBatch32.renderQueued')
+        ? t('studio:studioEpisodeReviewViewBatch32.renderQueued')
         : r.error;
       setMsg(text);
       (r.ok ? toast.success : toast.error)(text);
@@ -190,7 +192,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
     setEpisode(result.data);
     setPublicTitle(result.data.title);
     setPublicDescription(result.data.description);
-    setMsg(t('studioEpisodeReviewViewBatch32.publicDetailsSaved'));
+    setMsg(t('studio:studioEpisodeReviewViewBatch32.publicDetailsSaved'));
     setEditing(false);
   };
 
@@ -203,12 +205,12 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
           actions={
             <>
               <Eyebrow>
-                {t('studioEpisodeReviewViewBatch32.episodeNumber', {
+                {t('studio:studioEpisodeReviewViewBatch32.episodeNumber', {
                   number: episode.episodeNumber,
                 })}
               </Eyebrow>
               <EditIconButton
-                label={t('episodeReview.editDetails')}
+                label={t('studio:episodeReview.editDetails')}
                 editing={editing}
                 onClick={() => {
                   if (!editing) {
@@ -225,7 +227,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
               content={webT()('templateText.backTo', {
                 name:
                   show?.title ??
-                  t('studioEpisodeReviewViewBatch32.showFallback'),
+                  t('studio:studioEpisodeReviewViewBatch32.showFallback'),
               })}
               side="right"
               wrapperClassName={backButtonCornerClassName}
@@ -236,7 +238,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
                 aria-label={webT()('templateText.backTo', {
                   name:
                     show?.title ??
-                    t('studioEpisodeReviewViewBatch32.showFallback'),
+                    t('studio:studioEpisodeReviewViewBatch32.showFallback'),
                 })}
               />
             </Tooltip>
@@ -248,8 +250,8 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
 
           {editing ? (
             <StudioPanel
-              title={t('episodeReview.publicShowDetails')}
-              description={t('episodeReview.whatListenersSeeWhenThey')}
+              title={t('studio:episodeReview.publicShowDetails')}
+              description={t('studio:episodeReview.whatListenersSeeWhenThey')}
             >
               <form
                 className="flex flex-col gap-3"
@@ -259,13 +261,13 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
                 }}
               >
                 <Input
-                  label={t('episodeReview.episodeTitle')}
+                  label={t('studio:episodeReview.episodeTitle')}
                   value={publicTitle}
                   onChange={(event) => setPublicTitle(event.target.value)}
                 />
                 <Textarea
                   submitOnModEnter
-                  label={t('episodeReview.description')}
+                  label={t('studio:episodeReview.description')}
                   tone="secondary"
                   value={publicDescription}
                   onChange={(event) => setPublicDescription(event.target.value)}
@@ -274,7 +276,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
                 <div className="flex justify-end">
                   <SaveButton
                     saving={savingDetails}
-                    label={t('episodeReview.savePublicDetails')}
+                    label={t('studio:episodeReview.savePublicDetails')}
                     type="submit"
                   />
                 </div>
@@ -284,8 +286,10 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
 
           {needsApproval && (
             <StudioPanel
-              title={t('episodeReview.reviewBeforeApprove')}
-              description={t('episodeReview.recordedEpisodesMustBeApproved')}
+              title={t('studio:episodeReview.reviewBeforeApprove')}
+              description={t(
+                'studio:episodeReview.recordedEpisodesMustBeApproved',
+              )}
               className="flex flex-col gap-3"
             >
               <div className="grid gap-3 sm:grid-cols-2">
@@ -293,7 +297,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
                   type="number"
                   inputMode="decimal"
                   variant="number"
-                  label={t('episodeReview.trimStartSec')}
+                  label={t('studio:episodeReview.trimStartSec')}
                   min={0}
                   step={0.1}
                   value={trimStart}
@@ -303,7 +307,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
                   type="number"
                   inputMode="decimal"
                   variant="number"
-                  label={t('episodeReview.trimEndSec0Full')}
+                  label={t('studio:episodeReview.trimEndSec0Full')}
                   min={0}
                   step={0.1}
                   value={trimEnd}
@@ -312,10 +316,12 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
               </div>
               <div className="flex items-center justify-between gap-3 text-sm">
                 <span>
-                  {t('episodeReview.peakNormalizeLoudnessStreamTarget')}
+                  {t('studio:episodeReview.peakNormalizeLoudnessStreamTarget')}
                 </span>
                 <Toggle
-                  label={t('episodeReview.peakNormalizeLoudnessStreamTarget')}
+                  label={t(
+                    'studio:episodeReview.peakNormalizeLoudnessStreamTarget',
+                  )}
                   checked={normalize}
                   onChange={setNormalize}
                 />
@@ -328,7 +334,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
                     size="sm"
                     variant="secondary"
                   >
-                    {t('episodeReview.openFullEditor')}
+                    {t('studio:episodeReview.openFullEditor')}
                   </ButtonLink>
                   <Button
                     size="sm"
@@ -337,8 +343,10 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
                     onClick={() => void applyTrim()}
                   >
                     {busy
-                      ? t('studioEpisodeReviewViewStates.rendering')
-                      : t('studioEpisodeReviewViewStates.applyTrimNormalize')}
+                      ? t('studio:studioEpisodeReviewViewStates.rendering')
+                      : t(
+                          'studio:studioEpisodeReviewViewStates.applyTrimNormalize',
+                        )}
                   </Button>
                 </div>
               ) : (
@@ -349,7 +357,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
                     variant="secondary"
                   >
                     <RadioIcon size={14} aria-hidden className="mr-1" />
-                    {t('episodeReview.goLiveToRecord')}
+                    {t('studio:episodeReview.goLiveToRecord')}
                   </ButtonLink>
                   <p className="text-foreground-secondary w-full text-xs">
                     {t('studioMoneyText.episodeAfterBroadcast')}
@@ -362,8 +370,8 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
               >
                 <CheckIcon size={16} aria-hidden className="mr-1.5" />
                 {episode.status === 'APPROVED'
-                  ? t('studioEpisodeReviewViewStates.approved')
-                  : t('studioEpisodeReviewViewStates.approveEpisode')}
+                  ? t('studio:studioEpisodeReviewViewStates.approved')
+                  : t('studio:studioEpisodeReviewViewStates.approveEpisode')}
               </Button>
             </StudioPanel>
           )}
@@ -371,7 +379,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
           {!needsApproval && (
             <section className="border-border flex flex-col gap-2 rounded-xl border p-4">
               <p className="text-sm">
-                {t('studioEpisodeReviewViewBatch32.episodeStatus', {
+                {t('studio:studioEpisodeReviewViewBatch32.episodeStatus', {
                   number: episode.episodeNumber,
                   status: episodeStatusLabel(episode),
                 })}
@@ -384,7 +392,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
                   size="sm"
                   variant="secondary"
                 >
-                  {t('episodeReview.openInLibrary')}
+                  {t('studio:episodeReview.openInLibrary')}
                 </ButtonLink>
               )}
             </section>
@@ -398,7 +406,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
             size="sm"
             variant="text"
           >
-            {t('episodeReview.backToShow')}
+            {t('studio:episodeReview.backToShow')}
           </ButtonLink>
         </ViewShell>
       </div>

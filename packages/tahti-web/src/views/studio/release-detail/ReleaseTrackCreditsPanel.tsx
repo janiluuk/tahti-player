@@ -23,7 +23,7 @@ function TrackCreditsRow({
   track: StudioReleaseTrack;
   onSaved: (credits: TrackCredit[] | null) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [credits, setCredits] = useState<TrackCredit[]>(track.credits ?? []);
   const [saving, setSaving] = useState(false);
   const addCredit = () =>
@@ -61,7 +61,7 @@ function TrackCreditsRow({
       </p>
       {credits.length === 0 && (
         <PageEmpty
-          title={t('studioReleaseDetail.creditsEmpty')}
+          title={t('studio:studioReleaseDetail.creditsEmpty')}
           action={
             <Button
               size="sm"
@@ -86,7 +86,7 @@ function TrackCreditsRow({
               options={roleOptions}
               value={credit.role}
               disabled={saving}
-              label={t('releaseTrackCreditsPanelBatch30.roleFor', {
+              label={t('studio:releaseTrackCreditsPanelBatch30.roleFor', {
                 n: index + 1,
                 title: track.title,
               })}
@@ -95,9 +95,9 @@ function TrackCreditsRow({
             <Input
               autoComplete="off"
               value={credit.name}
-              placeholder={t('releaseTrackCreditsPanel.name')}
+              placeholder={t('studio:releaseTrackCreditsPanel.name')}
               disabled={saving}
-              aria-label={t('releaseTrackCreditsPanelBatch30.nameFor', {
+              aria-label={t('studio:releaseTrackCreditsPanelBatch30.nameFor', {
                 n: index + 1,
                 title: track.title,
               })}
@@ -111,10 +111,13 @@ function TrackCreditsRow({
               placeholder="@username"
               disabled={saving}
               maxLength={33}
-              aria-label={t('releaseTrackCreditsPanelBatch30.usernameFor', {
-                n: index + 1,
-                title: track.title,
-              })}
+              aria-label={t(
+                'studio:releaseTrackCreditsPanelBatch30.usernameFor',
+                {
+                  n: index + 1,
+                  title: track.title,
+                },
+              )}
               onChange={(event) => {
                 const raw = event.target.value
                   .trim()
@@ -165,10 +168,13 @@ function TrackCreditsRow({
         )}
         <SaveButton
           saving={saving}
-          label={t('releaseTrackCreditsPanel.saveCredits')}
-          aria-label={t('releaseTrackCreditsPanelLabels.saveCreditsForTitle', {
-            title: track.title,
-          })}
+          label={t('studio:releaseTrackCreditsPanel.saveCredits')}
+          aria-label={t(
+            'studio:releaseTrackCreditsPanelLabels.saveCreditsForTitle',
+            {
+              title: track.title,
+            },
+          )}
           onClick={() => void save()}
         />
       </div>

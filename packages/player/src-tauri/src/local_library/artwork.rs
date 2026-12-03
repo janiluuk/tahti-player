@@ -44,7 +44,11 @@ pub struct Budget {
 
 impl Budget {
     pub fn new(cap: u64, used: u64) -> Self {
-        Self { cap, used: AtomicU64::new(used), full_logged: AtomicBool::new(false) }
+        Self {
+            cap,
+            used: AtomicU64::new(used),
+            full_logged: AtomicBool::new(false),
+        }
     }
 
     /// Starts from what the folder already holds.
@@ -76,7 +80,9 @@ impl Budget {
     pub fn release(&self, bytes: u64) {
         let _ = self
             .used
-            .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |used| Some(used.saturating_sub(bytes)));
+            .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |used| {
+                Some(used.saturating_sub(bytes))
+            });
         if bytes > 0 {
             self.full_logged.store(false, Ordering::SeqCst);
         }
@@ -96,7 +102,11 @@ pub(super) fn init_cache_dir(app: &tauri::AppHandle) -> Result<&'static Path, St
     if let Some(dir) = cache_dir() {
         return Ok(dir);
     }
-    let dir = app.path().app_data_dir().map_err(|err| err.to_string())?.join("artwork");
+    let dir = app
+        .path()
+        .app_data_dir()
+        .map_err(|err| err.to_string())?
+        .join("artwork");
     app.asset_protocol_scope()
         .allow_directory(&dir, false)
         .map_err(|err| err.to_string())?;
@@ -155,7 +165,11 @@ pub fn read_embedded(path: &Path) -> Option<Vec<u8>> {
     use lofty::file::TaggedFileExt;
     use lofty::picture::PictureType;
     let tagged = lofty::probe::Probe::open(path).ok()?.read().ok()?;
-    let pictures: Vec<_> = tagged.tags().iter().flat_map(|tag| tag.pictures()).collect();
+    let pictures: Vec<_> = tagged
+        .tags()
+        .iter()
+        .flat_map(|tag| tag.pictures())
+        .collect();
     let picture = pictures
         .iter()
         .find(|p| p.pic_type() == PictureType::CoverFront)
@@ -253,14 +267,19 @@ pub async fn prune(pool: &SqlitePool, dir: &Path, budget: &Budget) -> Result<Pru
     .into_iter()
     .collect();
     let dir = dir.to_path_buf();
-    let pruned = tauri::async_runtime::spawn_blocking(move || prune_unused(&dir, &used, PRUNE_GRACE))
-        .await
-        .map_err(|err| err.to_string())??;
+    let pruned =
+        tauri::async_runtime::spawn_blocking(move || prune_unused(&dir, &used, PRUNE_GRACE))
+            .await
+            .map_err(|err| err.to_string())??;
     budget.release(pruned.bytes);
     Ok(pruned)
 }
 
-pub(super) fn prune_unused(dir: &Path, used: &HashSet<String>, grace: Duration) -> Result<Pruned, String> {
+pub(super) fn prune_unused(
+    dir: &Path,
+    used: &HashSet<String>,
+    grace: Duration,
+) -> Result<Pruned, String> {
     let entries = match std::fs::read_dir(dir) {
         Ok(entries) => entries,
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(Pruned::default()),

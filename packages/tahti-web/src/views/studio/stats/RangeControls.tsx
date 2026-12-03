@@ -7,19 +7,19 @@ import { formatDate, todayUtc } from './helpers';
 import type { StatsData } from './useStatsData';
 
 function rangeChips(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'studio']>,
 ): Array<{ id: StatsPlaysRange; label: string }> {
   return [
-    { id: '1', label: t('rangeControls.today') },
+    { id: '1', label: t('studio:rangeControls.today') },
     { id: '7', label: t('library.days7') },
     { id: '30', label: t('library.days30') },
-    { id: 'all', label: t('rangeControls.allTime') },
-    { id: 'custom', label: t('rangeControls.custom') },
+    { id: 'all', label: t('studio:rangeControls.allTime') },
+    { id: 'custom', label: t('studio:rangeControls.custom') },
   ];
 }
 
 export function RangeControls({ state }: { state: StatsData }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     range,
     setRange,
@@ -48,10 +48,13 @@ export function RangeControls({ state }: { state: StatsData }) {
             setCustomTo(end);
           }
         }}
-        aria-label={t('statsRange.statsTimeRange')}
+        aria-label={t('studio:statsRange.statsTimeRange')}
       />
       {range === 'custom' ? (
-        <StudioPanel className="!p-4" title={t('statsRange.customPeriod')}>
+        <StudioPanel
+          className="!p-4"
+          title={t('studio:statsRange.customPeriod')}
+        >
           <form
             className="flex flex-wrap items-end gap-3"
             onSubmit={(event) => {
@@ -61,14 +64,14 @@ export function RangeControls({ state }: { state: StatsData }) {
           >
             <Input
               type="date"
-              label={t('statsRange.from')}
+              label={t('studio:statsRange.from')}
               value={customFrom}
               max={customTo || todayUtc()}
               onChange={(event) => setCustomFrom(event.target.value)}
             />
             <Input
               type="date"
-              label={t('statsRange.to')}
+              label={t('studio:statsRange.to')}
               value={customTo}
               min={customFrom || undefined}
               max={todayUtc()}
@@ -79,7 +82,7 @@ export function RangeControls({ state }: { state: StatsData }) {
               disabled={!customFrom || !customTo || customTo < customFrom}
               type="submit"
             >
-              {t('statsRange.applyPeriod')}
+              {t('studio:statsRange.applyPeriod')}
             </Button>
           </form>
           {appliedCustom ? (
@@ -89,7 +92,7 @@ export function RangeControls({ state }: { state: StatsData }) {
             </p>
           ) : (
             <p className="text-foreground-secondary mt-2 text-xs">
-              {t('statsRange.pickDatesAndApplyTo')}
+              {t('studio:statsRange.pickDatesAndApplyTo')}
             </p>
           )}
         </StudioPanel>

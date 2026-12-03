@@ -6,7 +6,7 @@ import allowlist from './hardcodedStrings.allowlist.json';
 
 const SRC = join(__dirname, '..');
 const ALLOWLIST_PATH = join(__dirname, 'hardcodedStrings.allowlist.json');
-const SCANNED_DIRS = ['api', 'lib', 'hooks'];
+const SCANNED_DIRS = ['api', 'lib', 'hooks', 'views/studio'];
 
 const SKIPPED_FILE = /\.test\.|\.stories\.|mock|fixture|\.d\.ts$/i;
 const SKIPPED_LINE =

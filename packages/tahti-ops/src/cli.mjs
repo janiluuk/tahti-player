@@ -11,7 +11,7 @@ import {
 import { runCiDigest } from './commands/ci-digest.mjs';
 import { deployTargets, runDeploy } from './commands/deploy.mjs';
 import { desktopModes, runDesktop } from './commands/desktop.mjs';
-import { runE2e } from './commands/e2e.mjs';
+import { runCheckRollback, runE2e } from './commands/e2e.mjs';
 import { runEnv } from './commands/env.mjs';
 import { runGithubCloseExternalIssue } from './commands/github.mjs';
 import { runInit } from './commands/init.mjs';
@@ -350,11 +350,15 @@ Arguments after -- go to the test runner, e.g.
   {
     path: ['e2e'],
     usage:
-      'tahti-ops e2e <journeys|tasks|playwright> [names…] [--env-file <path>] [--dry-run]',
+      'tahti-ops e2e <journeys|capture|tasks|playwright> [names…] [--env-file <path>] [--dry-run]',
     summary:
       'Run e2e: screenshot journeys, real-backend task journeys, Playwright specs',
     details: `Kinds:
   journeys [anonymous|listener|artist|admin]  Screenshot journeys on the mock app (starts a dev server)
+  capture [anonymous|listener|artist|admin]   Step screenshots + HTML atlas of key routes on the built
+                                              e2e-mock SPA (pnpm build:e2e-mock && pnpm preview:e2e-mock first;
+                                              PLAYWRIGHT_BASE_URL, default http://localhost:5196) ->
+                                              packages/tahti-web/test-results/spa-atlas/atlas.html
   tasks <listener|artist>                     Task journeys against a real backend (default beta.tahti.live);
                                               needs TAHTI_E2E_* credentials, e.g. --env-file ~/.tahti-e2e.env
   playwright [spec…]                          Playwright specs in packages/tahti-web/e2e (PLAYWRIGHT_BASE_URL)
@@ -462,6 +466,24 @@ This command checks the files exist; it does not call the GitHub API.`,
       'dry-run': { type: 'boolean', default: false },
     },
     run: ({ values }) => runCheckCi({ dryRun: Boolean(values['dry-run']) }),
+  },
+  {
+    path: ['check', 'rollback'],
+    usage: 'tahti-ops check rollback [<ref>] [--dry-run]',
+    summary:
+      'Rehearse an SPA rollback as a dry run (prints the plan; never --apply)',
+    details: `Runs packages/tahti-web/deploy/rollback-rehearsal.sh without --apply:
+resolves the target ref, prints the real rollback commands and exits 0.
+CI runs it with HEAD so the script cannot rot. Build the ref for real with
+the script's --apply flag.
+
+  <ref>       Ref to roll back to (default: the previous tahti-web commit)
+  --dry-run   Print the step without running it`,
+    passthrough: true,
+    run: (_parsed, argv) => {
+      const { dryRun, args } = splitDryRun(argv);
+      return runCheckRollback({ dryRun, ref: args[0] ?? null });
+    },
   },
   {
     path: ['ci', 'digest'],

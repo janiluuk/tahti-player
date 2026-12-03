@@ -71,7 +71,7 @@ export function GoLiveHeader({
   onEnd: () => void;
   onHelp: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const reasonId = useId();
   const blockedReason = startBlockedReason(t, missing, usageBlocked);
   const startDisabled = Boolean(blockedReason) || busy;
@@ -109,7 +109,7 @@ export function GoLiveHeader({
     <header className="flex w-full flex-wrap items-center gap-x-4 gap-y-3">
       <div className="flex min-w-0 flex-1 basis-full flex-wrap items-center gap-3 sm:basis-0">
         <h1 className="font-display text-3xl font-bold whitespace-nowrap">
-          {t('goLive.goLive')}
+          {t('studio:goLive.goLive')}
         </h1>
         <GoLiveStatusChip
           status={status}

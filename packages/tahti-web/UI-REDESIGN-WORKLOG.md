@@ -7227,3 +7227,7 @@ Desktop main-pane padding is four pixels tighter at each breakpoint, full-bleed 
 
 - Mock Tahti Selects uses four new independent-label covers alongside DJ Moonlight artwork instead of repeating one fallback image.
 - FinnRadio replaces Radio Nova in the bundled catalog and mock presets with its official logo, Finnish indie focus, programme guide and live ICY track metadata.
+
+## 2026-12-04 - Next 30 (0.0.512)
+
+Studio strings load with Studio pages; desktop Library imports playlist files and pages a large catalogue more smoothly; e2e journey atlas and rollback dry-run stay in CI.

@@ -24,19 +24,19 @@ export type StatsTab = 'overview' | 'plays' | 'audience' | 'top-lists';
 
 const TAB_IDS: StatsTab[] = ['overview', 'plays', 'audience', 'top-lists'];
 
-function statsTabLabels(t: TFunction<'web'>) {
+function statsTabLabels(t: TFunction<['web', 'studio']>) {
   return {
-    overview: t('studioStatsViewMore.overview'),
-    plays: t('studioStatsViewMore.plays'),
-    audience: t('studioStatsViewMore.audience'),
-    'top-lists': t('studioStatsViewMore.topLists'),
+    overview: t('studio:studioStatsViewMore.overview'),
+    plays: t('studio:studioStatsViewMore.plays'),
+    audience: t('studio:studioStatsViewMore.audience'),
+    'top-lists': t('studio:studioStatsViewMore.topLists'),
   } as const;
 }
 
 export const StudioStatsView: FC<{ tab?: StatsTab }> = ({
   tab: activeTab = 'overview',
 }) => {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const state = useStatsData();
   const labels = statsTabLabels(t);
@@ -46,14 +46,14 @@ export const StudioStatsView: FC<{ tab?: StatsTab }> = ({
     <StudioGate requireChannel={false}>
       <div className="studio-page-layout mx-auto flex max-w-6xl flex-col gap-6 px-1 py-2">
         <ViewShell
-          title={t('studioStatsView.stats')}
-          subtitle={t('studioStatsView.subtitle')}
+          title={t('studio:studioStatsView.stats')}
+          subtitle={t('studio:studioStatsView.subtitle')}
           classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
           actions={
             <ButtonLink to="/studio/insights" size="sm" variant="secondary">
               <BarChart3Icon size={14} aria-hidden />
               <span className="ml-1.5">
-                {t('studioStatsViewMore.insights')}
+                {t('studio:studioStatsViewMore.insights')}
               </span>
             </ButtonLink>
           }

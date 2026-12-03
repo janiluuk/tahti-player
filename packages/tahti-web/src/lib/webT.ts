@@ -8,3 +8,8 @@ export function webT(): TFunction<'web'> {
 export function adminT(): TFunction<['web', 'admin']> {
   return i18n.getFixedT(null, ['web', 'admin']);
 }
+
+/** `webT()` that also reads `studio:` keys; Studio modules only. */
+export function studioT(): TFunction<['web', 'studio']> {
+  return i18n.getFixedT(null, ['web', 'studio']);
+}

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { setPreferTokenAuth } from '../lib/authTokenPreference';
 import type { NativeAuthStorage } from '../lib/nativeAuthStorage';
 import {
   getAuthSession,
@@ -146,6 +147,70 @@ describe('auth session client', () => {
       stubFetch(() => json(user));
       expect(await startAuthSession()).toBe(false);
       expect(calls).toHaveLength(0);
+    });
+  });
+
+  describe('with the token-preferred flag on', () => {
+    beforeEach(() => {
+      setPreferTokenAuth(true);
+    });
+
+    afterEach(() => {
+      setPreferTokenAuth(null);
+    });
+
+    it('trades the refresh cookie for an access token on start and sends /me with the bearer only', async () => {
+      stubFetch((url) =>
+        url.endsWith('/api/auth/token/refresh')
+          ? json({ accessToken: 'access-1', expiresIn: 900 })
+          : json(user),
+      );
+
+      expect(await startAuthSession()).toBe(true);
+      const me = await fetchAuthMe();
+
+      expect(me.data?.username).toBe('artist');
+      const meCall = calls.find((c) => c.url.endsWith('/api/auth/me'));
+      expect(header(meCall, 'Authorization')).toBe('Bearer access-1');
+      expect(meCall?.init?.credentials).toBe('omit');
+    });
+
+    it('falls back to the cookie session when there is no refresh cookie', async () => {
+      stubFetch((url) =>
+        url.endsWith('/api/auth/token/refresh')
+          ? json({ error: 'No refresh token' }, 401)
+          : json(user),
+      );
+
+      expect(await startAuthSession()).toBe(false);
+      const me = await fetchAuthMe();
+
+      expect(me.data?.username).toBe('artist');
+      const meCall = calls.find((c) => c.url.endsWith('/api/auth/me'));
+      expect(header(meCall, 'Authorization')).toBeNull();
+      expect(meCall?.init?.credentials).toBe('include');
+    });
+
+    it('retries /me with the cookie when the bearer token is rejected', async () => {
+      stubFetch((url, init) => {
+        if (url.endsWith('/api/auth/token/refresh')) {
+          return json({ accessToken: 'access-1', expiresIn: 900 });
+        }
+        return init?.credentials === 'omit'
+          ? json({ error: 'Unauthorized' }, 401)
+          : json(user);
+      });
+
+      await startAuthSession();
+      const me = await fetchAuthMe();
+
+      expect(me.data?.username).toBe('artist');
+      const meCalls = calls.filter((c) => c.url.endsWith('/api/auth/me'));
+      expect(meCalls.map((c) => c.init?.credentials)).toEqual([
+        'omit',
+        'include',
+      ]);
+      expect(header(meCalls[1], 'Authorization')).toBeNull();
     });
   });
 });

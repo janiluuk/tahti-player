@@ -12,35 +12,35 @@ import { type SelectableTile } from '@tahti-player/ui';
 export const MUSICBRAINZ_SUBMIT_URL = 'https://musicbrainz.org/release/add';
 export const DISCOGS_SUBMIT_URL = 'https://www.discogs.com/search/';
 
-export function musicbrainzGuideSteps(t: TFunction<'web'>) {
+export function musicbrainzGuideSteps(t: TFunction<['web', 'studio']>) {
   return [
-    t('distributionContentBatch31.musicbrainzStepExport'),
-    t('distributionContentBatch31.musicbrainzStepOpen'),
-    t('distributionContentBatch31.musicbrainzStepDetails'),
-    t('distributionContentBatch31.musicbrainzStepTracklist'),
-    t('distributionContentBatch31.musicbrainzStepLabel'),
-    t('distributionContentBatch31.musicbrainzStepSave'),
+    t('studio:distributionContentBatch31.musicbrainzStepExport'),
+    t('studio:distributionContentBatch31.musicbrainzStepOpen'),
+    t('studio:distributionContentBatch31.musicbrainzStepDetails'),
+    t('studio:distributionContentBatch31.musicbrainzStepTracklist'),
+    t('studio:distributionContentBatch31.musicbrainzStepLabel'),
+    t('studio:distributionContentBatch31.musicbrainzStepSave'),
   ];
 }
 
-export function discogsGuideSteps(t: TFunction<'web'>) {
+export function discogsGuideSteps(t: TFunction<['web', 'studio']>) {
   return [
-    t('distributionContentBatch31.discogsStepExport'),
-    t('distributionContentBatch31.discogsStepSearch'),
-    t('distributionContentBatch31.discogsStepSubmit'),
-    t('distributionContentBatch31.discogsStepTracklist'),
-    t('distributionContentBatch31.discogsStepBarcode'),
-    t('distributionContentBatch31.discogsStepCopy'),
+    t('studio:distributionContentBatch31.discogsStepExport'),
+    t('studio:distributionContentBatch31.discogsStepSearch'),
+    t('studio:distributionContentBatch31.discogsStepSubmit'),
+    t('studio:distributionContentBatch31.discogsStepTracklist'),
+    t('studio:distributionContentBatch31.discogsStepBarcode'),
+    t('studio:distributionContentBatch31.discogsStepCopy'),
   ];
 }
 
-export function catalogMethods(t: TFunction<'web'>) {
+export function catalogMethods(t: TFunction<['web', 'studio']>) {
   return [
     {
       id: 'upc',
       label: 'UPC / EAN',
       description: t(
-        'distributionDistributionContent.identifyTheReleaseWithIts',
+        'studio:distributionDistributionContent.identifyTheReleaseWithIts',
       ),
       icon: BarcodeIcon,
     },
@@ -48,7 +48,7 @@ export function catalogMethods(t: TFunction<'web'>) {
       id: 'musicbrainz',
       label: 'MusicBrainz',
       description: t(
-        'distributionDistributionContent.linkTheOpenCatalogRelease',
+        'studio:distributionDistributionContent.linkTheOpenCatalogRelease',
       ),
       icon: Music2Icon,
     },
@@ -56,20 +56,22 @@ export function catalogMethods(t: TFunction<'web'>) {
       id: 'discogs',
       label: 'Discogs',
       description: t(
-        'distributionDistributionContent.linkTheCommunityCatalogRelease',
+        'studio:distributionDistributionContent.linkTheCommunityCatalogRelease',
       ),
       icon: Disc3Icon,
     },
     {
       id: 'rights',
-      label: t('distributionDistributionContent.rightsLabel'),
-      description: t('distributionDistributionContent.storePLineCLine'),
+      label: t('studio:distributionDistributionContent.rightsLabel'),
+      description: t('studio:distributionDistributionContent.storePLineCLine'),
       icon: BookOpenIcon,
     },
   ] as const;
 }
 
-export function catalogMethodTiles(t: TFunction<'web'>): SelectableTile[] {
+export function catalogMethodTiles(
+  t: TFunction<['web', 'studio']>,
+): SelectableTile[] {
   return catalogMethods(t).map((method) => ({
     id: method.id,
     label: method.label,
@@ -78,7 +80,7 @@ export function catalogMethodTiles(t: TFunction<'web'>): SelectableTile[] {
   }));
 }
 
-export function guideTiles(t: TFunction<'web'>): SelectableTile[] {
+export function guideTiles(t: TFunction<['web', 'studio']>): SelectableTile[] {
   return [
     {
       id: 'musicbrainz',
@@ -97,7 +99,7 @@ export function guideTiles(t: TFunction<'web'>): SelectableTile[] {
     },
     {
       id: 'automation',
-      label: t('distributionDistributionContent.automation'),
+      label: t('studio:distributionDistributionContent.automation'),
       icon: <LinkIcon size={28} aria-hidden />,
     },
   ];
@@ -121,14 +123,16 @@ export const POST_RELEASE_CLAIM_LINKS = [
   },
 ] as const;
 
-export function collectingSocietyPointers(t: TFunction<'web'>) {
+export function collectingSocietyPointers(t: TFunction<['web', 'studio']>) {
   return [
     {
       id: 'teosto',
       region: 'Finland',
       label: 'Teosto',
       url: 'https://www.teosto.fi/en/',
-      hint: t('distributionDistributionContent.worksAndPerformersForPublic'),
+      hint: t(
+        'studio:distributionDistributionContent.worksAndPerformersForPublic',
+      ),
     },
     {
       id: 'gramex',
@@ -136,7 +140,7 @@ export function collectingSocietyPointers(t: TFunction<'web'>) {
       label: 'Gramex',
       url: 'https://www.gramex.fi/en/',
       hint: t(
-        'distributionDistributionContent.neighbouringRightsForRecordings',
+        'studio:distributionDistributionContent.neighbouringRightsForRecordings',
       ),
     },
     {
@@ -144,14 +148,16 @@ export function collectingSocietyPointers(t: TFunction<'web'>) {
       region: 'UK',
       label: 'PRS for Music',
       url: 'https://www.prsformusic.com/',
-      hint: t('distributionDistributionContent.ukCompositionPerformanceRights'),
+      hint: t(
+        'studio:distributionDistributionContent.ukCompositionPerformanceRights',
+      ),
     },
     {
       id: 'ascap',
       region: 'USA',
       label: 'ASCAP',
       url: 'https://www.ascap.com/',
-      hint: t('distributionDistributionContent.usProForSongwritersAnd'),
+      hint: t('studio:distributionDistributionContent.usProForSongwritersAnd'),
     },
   ] as const;
 }

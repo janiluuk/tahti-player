@@ -15,7 +15,7 @@ export function ReleasePoweredByFooterToggle({
   release: StudioRelease;
   onChange: (showPoweredByFooter: boolean) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [saving, setSaving] = useState(false);
 
   // An API that does not return the field would also drop it on PATCH, so a
@@ -37,8 +37,8 @@ export function ReleasePoweredByFooterToggle({
       onChange(next);
       toast.success(
         next
-          ? t('releasePoweredByFooterToggleStates.footerShownOnTheSmart')
-          : t('releasePoweredByFooterToggleStates.footerHidden'),
+          ? t('studio:releasePoweredByFooterToggleStates.footerShownOnTheSmart')
+          : t('studio:releasePoweredByFooterToggleStates.footerHidden'),
       );
     } finally {
       setSaving(false);
@@ -51,7 +51,9 @@ export function ReleasePoweredByFooterToggle({
         <div className="min-w-0">
           <p className="text-sm font-semibold">Show "Powered by Tahti"</p>
           <p className="text-foreground-secondary mt-1 text-sm">
-            {t('releasePoweredByFooterToggleText.addsASmallFooterLinking')}
+            {t(
+              'studio:releasePoweredByFooterToggleText.addsASmallFooterLinking',
+            )}
           </p>
         </div>
         <Toggle

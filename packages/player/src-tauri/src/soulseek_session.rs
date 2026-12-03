@@ -91,8 +91,15 @@ pub struct SoulseekSearchResult {
 enum Event {
     Server(ServerMessage),
     ServerClosed,
-    Connected { init: InitMessage, stream: TcpStream },
-    Peer { conn: u64, username: String, message: PeerMessage },
+    Connected {
+        init: InitMessage,
+        stream: TcpStream,
+    },
+    Peer {
+        conn: u64,
+        username: String,
+        message: PeerMessage,
+    },
 }
 
 async fn read_frame<R: AsyncRead + Unpin>(stream: &mut R, max: u32) -> std::io::Result<Vec<u8>> {
@@ -100,7 +107,10 @@ async fn read_frame<R: AsyncRead + Unpin>(stream: &mut R, max: u32) -> std::io::
     stream.read_exact(&mut len).await?;
     let len = u32::from_le_bytes(len);
     if len == 0 || len > max {
-        return Err(std::io::Error::new(std::io::ErrorKind::InvalidData, "frame size"));
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            "frame size",
+        ));
     }
     let mut body = vec![0u8; len as usize];
     stream.read_exact(&mut body).await?;
@@ -146,12 +156,18 @@ impl Session {
             .await
             .map_err(|_| SessionError::Login(TestFailure::Timeout))?
             .map_err(|_| SessionError::Login(TestFailure::Unreachable))?;
-        timeout(CONNECT_TIMEOUT, login(&mut stream, &config.username, &config.password))
-            .await
-            .map_err(|_| SessionError::Login(TestFailure::Timeout))?
-            .map_err(SessionError::Login)?;
+        timeout(
+            CONNECT_TIMEOUT,
+            login(&mut stream, &config.username, &config.password),
+        )
+        .await
+        .map_err(|_| SessionError::Login(TestFailure::Timeout))?
+        .map_err(SessionError::Login)?;
         let (mut reader, mut writer) = stream.into_split();
-        writer.write_all(&protocol::set_wait_port(port)).await.map_err(io_error)?;
+        writer
+            .write_all(&protocol::set_wait_port(port))
+            .await
+            .map_err(io_error)?;
 
         let (sender, events) = mpsc::unbounded_channel();
         let server_events = sender.clone();
@@ -170,7 +186,9 @@ impl Session {
             while let Ok((mut stream, _)) = listener.accept().await {
                 let events = inbound_events.clone();
                 tokio::spawn(async move {
-                    let Ok(Ok(body)) = timeout(INIT_TIMEOUT, read_frame(&mut stream, MAX_SERVER_FRAME)).await else {
+                    let Ok(Ok(body)) =
+                        timeout(INIT_TIMEOUT, read_frame(&mut stream, MAX_SERVER_FRAME)).await
+                    else {
                         return;
                     };
                     if let Ok(init) = protocol::parse_init(&body) {
@@ -191,7 +209,10 @@ impl Session {
     }
 
     async fn send_server(&mut self, frame: &[u8]) -> Result<(), SessionError> {
-        self.server.write_all(frame).await.map_err(|_| SessionError::ServerClosed)
+        self.server
+            .write_all(frame)
+            .await
+            .map_err(|_| SessionError::ServerClosed)
     }
 
     fn attach_peer(&mut self, stream: TcpStream, username: String) -> u64 {
@@ -219,8 +240,14 @@ impl Session {
     }
 
     async fn send_peer(&mut self, conn: u64, frame: &[u8]) -> Result<(), SessionError> {
-        let writer = self.peers.get_mut(&conn).ok_or(SessionError::PeerUnreachable)?;
-        writer.write_all(frame).await.map_err(|_| SessionError::PeerUnreachable)
+        let writer = self
+            .peers
+            .get_mut(&conn)
+            .ok_or(SessionError::PeerUnreachable)?;
+        writer
+            .write_all(frame)
+            .await
+            .map_err(|_| SessionError::PeerUnreachable)
     }
 
     /// Answers a ConnectToPeer: connect to the peer and send PierceFirewall.
@@ -231,14 +258,26 @@ impl Session {
             let Ok(mut stream) = connect(SocketAddr::from((ip, port))).await else {
                 return;
             };
-            if stream.write_all(&protocol::pierce_firewall(token)).await.is_ok() {
-                let init = InitMessage::Init { username, kind, token };
+            if stream
+                .write_all(&protocol::pierce_firewall(token))
+                .await
+                .is_ok()
+            {
+                let init = InitMessage::Init {
+                    username,
+                    kind,
+                    token,
+                };
                 let _ = events.send(Event::Connected { init, stream });
             }
         }));
     }
 
-    async fn next(&mut self, deadline: Instant, cancel: &CancellationToken) -> Result<Event, SessionError> {
+    async fn next(
+        &mut self,
+        deadline: Instant,
+        cancel: &CancellationToken,
+    ) -> Result<Event, SessionError> {
         tokio::select! {
             _ = cancel.cancelled() => Err(SessionError::Cancelled),
             event = timeout_at(deadline, self.events.recv()) => match event {
@@ -291,7 +330,9 @@ pub async fn search(
 ) -> Result<Vec<SoulseekSearchResult>, SessionError> {
     let mut session = Session::open(config).await?;
     let token = random_token();
-    session.send_server(&protocol::file_search(token, query)).await?;
+    session
+        .send_server(&protocol::file_search(token, query))
+        .await?;
     let deadline = Instant::now() + window;
     let mut results = Vec::new();
     loop {
@@ -340,7 +381,13 @@ pub fn local_file_name(remote: &str) -> Option<String> {
     let name = remote.rsplit(['\\', '/']).next()?.trim();
     let cleaned: String = name
         .chars()
-        .map(|c| if c.is_control() || ":*?\"<>|".contains(c) { '_' } else { c })
+        .map(|c| {
+            if c.is_control() || ":*?\"<>|".contains(c) {
+                '_'
+            } else {
+                c
+            }
+        })
         .collect();
     let cleaned = cleaned.trim_start_matches('.').to_string();
     (!cleaned.is_empty()).then_some(cleaned)
@@ -368,12 +415,20 @@ pub struct DownloadRequest<'a> {
     pub filename: &'a str,
 }
 
-async fn open_peer(session: &mut Session, peer: &str, cancel: &CancellationToken) -> Result<u64, SessionError> {
-    session.send_server(&protocol::get_peer_address(peer)).await?;
+async fn open_peer(
+    session: &mut Session,
+    peer: &str,
+    cancel: &CancellationToken,
+) -> Result<u64, SessionError> {
+    session
+        .send_server(&protocol::get_peer_address(peer))
+        .await?;
     let deadline = Instant::now() + CONNECT_TIMEOUT;
     let (ip, port) = loop {
         let event = session.next(deadline, cancel).await?;
-        if let Some(Event::Server(ServerMessage::PeerAddress { username, ip, port })) = session.route(event) {
+        if let Some(Event::Server(ServerMessage::PeerAddress { username, ip, port })) =
+            session.route(event)
+        {
             if username == peer {
                 break (ip, port);
             }
@@ -388,13 +443,18 @@ async fn open_peer(session: &mut Session, peer: &str, cancel: &CancellationToken
         }
     }
     let token = random_token();
-    session.send_server(&protocol::connect_to_peer(token, peer, "P")).await?;
+    session
+        .send_server(&protocol::connect_to_peer(token, peer, "P"))
+        .await?;
     let deadline = Instant::now() + CONNECT_TIMEOUT * 2;
     loop {
-        let event = session.next(deadline, cancel).await.map_err(|error| match error {
-            SessionError::Timeout => SessionError::PeerUnreachable,
-            other => other,
-        })?;
+        let event = session
+            .next(deadline, cancel)
+            .await
+            .map_err(|error| match error {
+                SessionError::Timeout => SessionError::PeerUnreachable,
+                other => other,
+            })?;
         if let Some(Event::Connected {
             init: InitMessage::Pierce { token: got },
             stream,
@@ -419,7 +479,9 @@ pub async fn download(
     let name = local_file_name(request.filename).ok_or(SessionError::Denied("file name".into()))?;
     let mut session = Session::open(config).await?;
     let conn = open_peer(&mut session, request.username, cancel).await?;
-    session.send_peer(conn, &protocol::queue_upload(request.filename)).await?;
+    session
+        .send_peer(conn, &protocol::queue_upload(request.filename))
+        .await?;
 
     let deadline = Instant::now() + config.transfer_wait;
     let mut file_streams = Vec::new();
@@ -440,7 +502,9 @@ pub async fn download(
                 if size > MAX_FILE_BYTES {
                     return Err(SessionError::Denied("too large".into()));
                 }
-                session.send_peer(conn, &protocol::transfer_allowed(token)).await?;
+                session
+                    .send_peer(conn, &protocol::transfer_allowed(token))
+                    .await?;
                 break (token, size);
             }
             Some(Event::Peer {
@@ -450,7 +514,9 @@ pub async fn download(
             Some(Event::Peer {
                 message: PeerMessage::UploadFailed { filename },
                 ..
-            }) if filename == request.filename => return Err(SessionError::Denied("failed".into())),
+            }) if filename == request.filename => {
+                return Err(SessionError::Denied("failed".into()))
+            }
             Some(Event::Connected {
                 init: InitMessage::Init { username, kind, .. },
                 stream,
@@ -475,9 +541,14 @@ pub async fn download(
             _ => {}
         }
     };
-    stream.write_all(&0u64.to_le_bytes()).await.map_err(io_error)?;
+    stream
+        .write_all(&0u64.to_le_bytes())
+        .await
+        .map_err(io_error)?;
 
-    tokio::fs::create_dir_all(dest_dir).await.map_err(io_error)?;
+    tokio::fs::create_dir_all(dest_dir)
+        .await
+        .map_err(io_error)?;
     let partial = dest_dir.join(format!(".{name}.part"));
     let received = receive(&mut stream, &partial, size, cancel, &mut progress).await;
     if let Err(error) = received {
@@ -485,7 +556,9 @@ pub async fn download(
         return Err(error);
     }
     let target = unique_path(dest_dir, &name);
-    tokio::fs::rename(&partial, &target).await.map_err(io_error)?;
+    tokio::fs::rename(&partial, &target)
+        .await
+        .map_err(io_error)?;
     Ok(target)
 }
 

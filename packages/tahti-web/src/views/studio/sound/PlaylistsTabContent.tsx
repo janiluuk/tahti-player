@@ -14,7 +14,7 @@ export function PlaylistsTabContent({
   state: SoundEditorState;
   isAudioClip: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     item,
     rotationBusy,
@@ -44,8 +44,8 @@ export function PlaylistsTabContent({
           >
             <RadioTowerIcon size={16} aria-hidden className="mr-1.5" />
             {item.isFallback
-              ? t('playlistsTabContentStates.removeFromRotation')
-              : t('playlistsTabContentStates.addToRotation')}
+              ? t('studio:playlistsTabContentStates.removeFromRotation')
+              : t('studio:playlistsTabContentStates.addToRotation')}
           </Button>
         ) : null}
         <Button
@@ -54,7 +54,7 @@ export function PlaylistsTabContent({
           onClick={() => void moveToStash()}
         >
           <ArchiveIcon size={16} aria-hidden className="mr-1.5" />
-          {t('playlistsTabContent.moveToPrivateStash')}
+          {t('studio:playlistsTabContent.moveToPrivateStash')}
         </Button>
       </div>
     </div>

@@ -25,7 +25,7 @@ export function GreenRoomInviteForm({
   onInvited: (invite: GreenRoomInvite) => void;
   onSynced: (session: GreenRoomSession) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [handle, setHandle] = useState('');
   const [busy, setBusy] = useState<string | null>(null);
 
@@ -76,9 +76,11 @@ export function GreenRoomInviteForm({
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
-            label={t('greenRoomInviteForm.inviteByHandle')}
+            label={t('studio:greenRoomInviteForm.inviteByHandle')}
             placeholder="@username"
-            description={t('greenRoomInviteForm.theyGetANotificationWith')}
+            description={t(
+              'studio:greenRoomInviteForm.theyGetANotificationWith',
+            )}
             value={handle}
             onChange={(event) => setHandle(event.target.value)}
           />
@@ -88,13 +90,13 @@ export function GreenRoomInviteForm({
           size="sm"
           disabled={busy !== null || !handle.trim()}
         >
-          {t('greenRoomInviteForm.invite')}
+          {t('studio:greenRoomInviteForm.invite')}
         </Button>
       </form>
       {suggestions.length > 0 ? (
         <ul
           className="flex flex-wrap gap-2"
-          aria-label={t('greenRoomInviteForm.suggestedGuests')}
+          aria-label={t('studio:greenRoomInviteForm.suggestedGuests')}
         >
           {suggestions.map((candidate) => (
             <li key={candidate.userId}>
@@ -121,8 +123,8 @@ export function GreenRoomInviteForm({
           onClick={() => void sync()}
         >
           {busy === 'sync'
-            ? t('greenRoomInviteFormStates.updating')
-            : t('greenRoomInviteFormStates.inviteAnyoneNewFromMy')}
+            ? t('studio:greenRoomInviteFormStates.updating')
+            : t('studio:greenRoomInviteFormStates.inviteAnyoneNewFromMy')}
         </Button>
       ) : null}
     </div>

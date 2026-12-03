@@ -41,7 +41,15 @@ pub(super) async fn snapshot_user_data(
         let mut by_id: HashMap<String, UserDataSnapshot> = HashMap::new();
         for row in query.fetch_all(&mut *conn).await? {
             let id: String = row.get(0);
-            by_id.insert(id.clone(), UserDataSnapshot { track_id: id, rating: row.get(1), color: row.get(2), tags: Vec::new() });
+            by_id.insert(
+                id.clone(),
+                UserDataSnapshot {
+                    track_id: id,
+                    rating: row.get(1),
+                    color: row.get(2),
+                    tags: Vec::new(),
+                },
+            );
         }
         let sql = format!("SELECT tt.track_id, t.name FROM library_track_tags tt JOIN library_tags t ON t.id = tt.tag_id WHERE tt.track_id IN ({marks}) ORDER BY t.name COLLATE NOCASE");
         let mut query = sqlx::query(&sql);
@@ -65,7 +73,9 @@ pub(super) async fn snapshot_user_data(
 
 pub async fn user_data(pool: &SqlitePool, ids: &[String]) -> Result<Vec<UserDataSnapshot>, String> {
     let mut conn = pool.acquire().await.map_err(|e| e.to_string())?;
-    snapshot_user_data(&mut conn, ids).await.map_err(|e| e.to_string())
+    snapshot_user_data(&mut conn, ids)
+        .await
+        .map_err(|e| e.to_string())
 }
 
 pub(super) fn clean_tag(name: &str) -> Result<String, String> {
@@ -79,14 +89,22 @@ pub(super) fn clean_tag(name: &str) -> Result<String, String> {
     Ok(name)
 }
 
-pub async fn set_rating(pool: &SqlitePool, ids: &[String], rating: i64) -> Result<Vec<UserDataSnapshot>, String> {
+pub async fn set_rating(
+    pool: &SqlitePool,
+    ids: &[String],
+    rating: i64,
+) -> Result<Vec<UserDataSnapshot>, String> {
     if !(0..=5).contains(&rating) {
         return Err("Rating must be 0 to 5 stars.".into());
     }
     update_user_column(pool, ids, "rating", rating.into()).await
 }
 
-pub async fn set_color(pool: &SqlitePool, ids: &[String], color: &str) -> Result<Vec<UserDataSnapshot>, String> {
+pub async fn set_color(
+    pool: &SqlitePool,
+    ids: &[String],
+    color: &str,
+) -> Result<Vec<UserDataSnapshot>, String> {
     if !color.is_empty() && !COLORS.contains(&color) {
         return Err(format!("Unknown color \"{color}\"."));
     }
@@ -117,7 +135,9 @@ pub(super) async fn update_user_column(
     value: UserValue,
 ) -> Result<Vec<UserDataSnapshot>, String> {
     let mut tx = pool.begin().await.map_err(|e| e.to_string())?;
-    let before = snapshot_user_data(&mut tx, ids).await.map_err(|e| e.to_string())?;
+    let before = snapshot_user_data(&mut tx, ids)
+        .await
+        .map_err(|e| e.to_string())?;
     for chunk in ids.chunks(CHUNK) {
         let marks = vec!["?"; chunk.len()].join(",");
         let sql = format!("UPDATE library_tracks SET {column}=? WHERE id IN ({marks})");
@@ -135,7 +155,10 @@ pub(super) async fn update_user_column(
     Ok(before)
 }
 
-pub(crate) async fn tag_id_for(conn: &mut SqliteConnection, name: &str) -> Result<String, sqlx::Error> {
+pub(crate) async fn tag_id_for(
+    conn: &mut SqliteConnection,
+    name: &str,
+) -> Result<String, sqlx::Error> {
     if let Some(id) = sqlx::query_scalar::<_, String>("SELECT id FROM library_tags WHERE name=?")
         .bind(name)
         .fetch_optional(&mut *conn)
@@ -152,11 +175,19 @@ pub(crate) async fn tag_id_for(conn: &mut SqliteConnection, name: &str) -> Resul
     Ok(id)
 }
 
-pub async fn add_tag(pool: &SqlitePool, ids: &[String], name: &str) -> Result<Vec<UserDataSnapshot>, String> {
+pub async fn add_tag(
+    pool: &SqlitePool,
+    ids: &[String],
+    name: &str,
+) -> Result<Vec<UserDataSnapshot>, String> {
     let name = clean_tag(name)?;
     let mut tx = pool.begin().await.map_err(|e| e.to_string())?;
-    let before = snapshot_user_data(&mut tx, ids).await.map_err(|e| e.to_string())?;
-    let tag_id = tag_id_for(&mut tx, &name).await.map_err(|e| e.to_string())?;
+    let before = snapshot_user_data(&mut tx, ids)
+        .await
+        .map_err(|e| e.to_string())?;
+    let tag_id = tag_id_for(&mut tx, &name)
+        .await
+        .map_err(|e| e.to_string())?;
     for id in ids {
         sqlx::query("INSERT OR IGNORE INTO library_track_tags (track_id, tag_id) SELECT id, ? FROM library_tracks WHERE id=?")
             .bind(&tag_id)
@@ -169,10 +200,16 @@ pub async fn add_tag(pool: &SqlitePool, ids: &[String], name: &str) -> Result<Ve
     Ok(before)
 }
 
-pub async fn remove_tag(pool: &SqlitePool, ids: &[String], name: &str) -> Result<Vec<UserDataSnapshot>, String> {
+pub async fn remove_tag(
+    pool: &SqlitePool,
+    ids: &[String],
+    name: &str,
+) -> Result<Vec<UserDataSnapshot>, String> {
     let name = clean_tag(name)?;
     let mut tx = pool.begin().await.map_err(|e| e.to_string())?;
-    let before = snapshot_user_data(&mut tx, ids).await.map_err(|e| e.to_string())?;
+    let before = snapshot_user_data(&mut tx, ids)
+        .await
+        .map_err(|e| e.to_string())?;
     for chunk in ids.chunks(CHUNK) {
         let marks = vec!["?"; chunk.len()].join(",");
         let sql = format!("DELETE FROM library_track_tags WHERE track_id IN ({marks}) AND tag_id IN (SELECT id FROM library_tags WHERE name=?)");
@@ -180,7 +217,11 @@ pub async fn remove_tag(pool: &SqlitePool, ids: &[String], name: &str) -> Result
         for id in chunk {
             query = query.bind(id);
         }
-        query.bind(&name).execute(&mut *tx).await.map_err(|e| e.to_string())?;
+        query
+            .bind(&name)
+            .execute(&mut *tx)
+            .await
+            .map_err(|e| e.to_string())?;
     }
     // A tag nobody carries any more disappears from the list.
     sqlx::query("DELETE FROM library_tags WHERE id NOT IN (SELECT tag_id FROM library_track_tags)")
@@ -192,7 +233,10 @@ pub async fn remove_tag(pool: &SqlitePool, ids: &[String], name: &str) -> Result
 }
 
 /// Puts rating, color and tags back exactly as `snapshots` recorded them.
-pub async fn restore_user_data(pool: &SqlitePool, snapshots: &[UserDataSnapshot]) -> Result<usize, String> {
+pub async fn restore_user_data(
+    pool: &SqlitePool,
+    snapshots: &[UserDataSnapshot],
+) -> Result<usize, String> {
     let mut tx = pool.begin().await.map_err(|e| e.to_string())?;
     let mut restored = 0usize;
     for snapshot in snapshots {
@@ -236,43 +280,73 @@ pub async fn list_tags(pool: &SqlitePool) -> Result<Vec<TagCount>, String> {
         .fetch_all(pool)
         .await
         .map_err(|e| e.to_string())?;
-    Ok(rows.into_iter().map(|row| TagCount { name: row.get(0), tracks: row.get(1) }).collect())
+    Ok(rows
+        .into_iter()
+        .map(|row| TagCount {
+            name: row.get(0),
+            tracks: row.get(1),
+        })
+        .collect())
 }
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_user_data(app: tauri::AppHandle, ids: Vec<String>) -> Result<Vec<UserDataSnapshot>, String> {
+pub async fn library_user_data(
+    app: tauri::AppHandle,
+    ids: Vec<String>,
+) -> Result<Vec<UserDataSnapshot>, String> {
     user_data(&pool(&app).await?, &ids).await
 }
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_set_rating(app: tauri::AppHandle, ids: Vec<String>, rating: u32) -> Result<Vec<UserDataSnapshot>, String> {
+pub async fn library_set_rating(
+    app: tauri::AppHandle,
+    ids: Vec<String>,
+    rating: u32,
+) -> Result<Vec<UserDataSnapshot>, String> {
     set_rating(&pool(&app).await?, &ids, i64::from(rating)).await
 }
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_set_color(app: tauri::AppHandle, ids: Vec<String>, color: String) -> Result<Vec<UserDataSnapshot>, String> {
+pub async fn library_set_color(
+    app: tauri::AppHandle,
+    ids: Vec<String>,
+    color: String,
+) -> Result<Vec<UserDataSnapshot>, String> {
     set_color(&pool(&app).await?, &ids, &color).await
 }
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_add_tag(app: tauri::AppHandle, ids: Vec<String>, name: String) -> Result<Vec<UserDataSnapshot>, String> {
+pub async fn library_add_tag(
+    app: tauri::AppHandle,
+    ids: Vec<String>,
+    name: String,
+) -> Result<Vec<UserDataSnapshot>, String> {
     add_tag(&pool(&app).await?, &ids, &name).await
 }
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_remove_tag(app: tauri::AppHandle, ids: Vec<String>, name: String) -> Result<Vec<UserDataSnapshot>, String> {
+pub async fn library_remove_tag(
+    app: tauri::AppHandle,
+    ids: Vec<String>,
+    name: String,
+) -> Result<Vec<UserDataSnapshot>, String> {
     remove_tag(&pool(&app).await?, &ids, &name).await
 }
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_restore_user_data(app: tauri::AppHandle, snapshots: Vec<UserDataSnapshot>) -> Result<u32, String> {
-    restore_user_data(&pool(&app).await?, &snapshots).await.map(|n| n as u32)
+pub async fn library_restore_user_data(
+    app: tauri::AppHandle,
+    snapshots: Vec<UserDataSnapshot>,
+) -> Result<u32, String> {
+    restore_user_data(&pool(&app).await?, &snapshots)
+        .await
+        .map(|n| n as u32)
 }
 
 #[tauri::command]

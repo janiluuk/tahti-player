@@ -16,7 +16,7 @@ use std::time::{Duration, Instant};
 use super::analysis::{analyze_tracks, AnalysisControl};
 use super::analysis_tests::write_kick_wav;
 use super::test_support::{pool, write_wav_tagged};
-use super::{add_root, discover_new_paths, list_query, ListQuery, LibraryRoot};
+use super::{add_root, discover_new_paths, list_query, LibraryRoot, ListQuery};
 
 fn smaps_kb(field: &str) -> u64 {
     std::fs::read_to_string("/proc/self/smaps_rollup")
@@ -30,7 +30,11 @@ fn smaps_kb(field: &str) -> u64 {
 }
 
 fn mem() -> String {
-    format!("RSS {} MB, PSS {} MB", smaps_kb("Rss:") / 1024, smaps_kb("Pss:") / 1024)
+    format!(
+        "RSS {} MB, PSS {} MB",
+        smaps_kb("Rss:") / 1024,
+        smaps_kb("Pss:") / 1024
+    )
 }
 
 fn cpu_secs() -> f64 {
@@ -46,12 +50,17 @@ fn cpu_secs() -> f64 {
 }
 
 fn env_num(name: &str, default: u64) -> u64 {
-    std::env::var(name).ok().and_then(|v| v.parse().ok()).unwrap_or(default)
+    std::env::var(name)
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(default)
 }
 
 fn fixture(dir: &Path, tracks: usize, analysed: usize) {
     for i in 0..tracks {
-        let folder = dir.join(format!("artist-{:03}", i % 200)).join(format!("album-{:02}", i % 7));
+        let folder = dir
+            .join(format!("artist-{:03}", i % 200))
+            .join(format!("album-{:02}", i % 7));
         std::fs::create_dir_all(&folder).unwrap();
         let file = folder.join(format!("track-{i:05}.wav"));
         if i < analysed {
@@ -59,7 +68,10 @@ fn fixture(dir: &Path, tracks: usize, analysed: usize) {
         } else {
             let title = format!("Track {i:05}");
             let artist = format!("Artist {}", i % 200);
-            write_wav_tagged(&file, &[("INAM", title.as_str()), ("IART", artist.as_str())]);
+            write_wav_tagged(
+                &file,
+                &[("INAM", title.as_str()), ("IART", artist.as_str())],
+            );
         }
     }
 }
@@ -72,14 +84,25 @@ async fn scan(pool: &sqlx::SqlitePool, root: &LibraryRoot) -> usize {
         super::import_batch(pool, batch.to_vec(), Some(&root.id), &mut result).await;
     }
     super::reconcile::refresh_changed(pool, root).await.unwrap();
-    super::refresh_root_availability(pool, &root.id).await.unwrap();
+    super::refresh_root_availability(pool, &root.id)
+        .await
+        .unwrap();
     count
 }
 
 async fn searches(pool: &sqlx::SqlitePool) -> Duration {
     let started = Instant::now();
     for term in ["Track 0012", "Artist 17", "zzz-nothing", "track", "0042"] {
-        list_query(pool, &ListQuery { search: term, ..Default::default() }, 0).await.unwrap();
+        list_query(
+            pool,
+            &ListQuery {
+                search: term,
+                ..Default::default()
+            },
+            0,
+        )
+        .await
+        .unwrap();
     }
     started.elapsed() / 5
 }
@@ -92,31 +115,58 @@ async fn profile_native() {
     let dir = tempfile::tempdir().unwrap();
     let t = Instant::now();
     fixture(dir.path(), tracks, analysed);
-    println!("fixture: {tracks} files ({analysed} 20 s kick tracks) in {:.1?}; baseline {}", t.elapsed(), mem());
+    println!(
+        "fixture: {tracks} files ({analysed} 20 s kick tracks) in {:.1?}; baseline {}",
+        t.elapsed(),
+        mem()
+    );
 
     let pool = pool().await;
     let root = add_root(&pool, dir.path()).await.unwrap();
     let (cpu, t) = (cpu_secs(), Instant::now());
     let imported = scan(&pool, &root).await;
-    println!("import {imported}: {:.2?} wall, {:.2} s cpu; {}", t.elapsed(), cpu_secs() - cpu, mem());
+    println!(
+        "import {imported}: {:.2?} wall, {:.2} s cpu; {}",
+        t.elapsed(),
+        cpu_secs() - cpu,
+        mem()
+    );
 
     let (cpu, t) = (cpu_secs(), Instant::now());
     let again = scan(&pool, &root).await;
-    println!("idempotent rescan ({again} new): {:.2?} wall, {:.2} s cpu; {}", t.elapsed(), cpu_secs() - cpu, mem());
+    println!(
+        "idempotent rescan ({again} new): {:.2?} wall, {:.2} s cpu; {}",
+        t.elapsed(),
+        cpu_secs() - cpu,
+        mem()
+    );
 
-    println!("search: {:.1?} average over 5 terms; {}", searches(&pool).await, mem());
+    println!(
+        "search: {:.1?} average over 5 terms; {}",
+        searches(&pool).await,
+        mem()
+    );
 
     let control = Arc::new(AnalysisControl::default());
-    let ids: Vec<String> = sqlx::query_scalar("SELECT id FROM library_tracks WHERE path LIKE '%track-000%' ORDER BY path LIMIT ?")
-        .bind(analysed as i64)
-        .fetch_all(&pool)
+    let ids: Vec<String> = sqlx::query_scalar(
+        "SELECT id FROM library_tracks WHERE path LIKE '%track-000%' ORDER BY path LIMIT ?",
+    )
+    .bind(analysed as i64)
+    .fetch_all(&pool)
+    .await
+    .unwrap();
+    let (cpu, t) = (cpu_secs(), Instant::now());
+    let result = analyze_tracks(&pool, &ids, false, &control, &|_| {})
         .await
         .unwrap();
-    let (cpu, t) = (cpu_secs(), Instant::now());
-    let result = analyze_tracks(&pool, &ids, false, &control, &|_| {}).await.unwrap();
     println!(
         "analysis of {} tracks (20 s each): {:.2?} wall, {:.2} s cpu, analyzed {} failed {}; {}",
-        ids.len(), t.elapsed(), cpu_secs() - cpu, result.analyzed, result.failed, mem()
+        ids.len(),
+        t.elapsed(),
+        cpu_secs() - cpu,
+        result.analyzed,
+        result.failed,
+        mem()
     );
 
     // Cancellation must stop promptly and leave nothing running or held.
@@ -124,14 +174,21 @@ async fn profile_native() {
     let flag = Arc::clone(&control);
     let canceller = tokio::spawn(async move {
         tokio::time::sleep(Duration::from_millis(150)).await;
-        flag.cancel.store(true, std::sync::atomic::Ordering::Relaxed);
+        flag.cancel
+            .store(true, std::sync::atomic::Ordering::Relaxed);
     });
     let (before, t) = (smaps_kb("Rss:"), Instant::now());
-    let result = analyze_tracks(&pool, &ids, true, &control, &|_| {}).await.unwrap();
+    let result = analyze_tracks(&pool, &ids, true, &control, &|_| {})
+        .await
+        .unwrap();
     canceller.await.unwrap();
     println!(
         "cancelled forced re-analysis after {:.2?}: cancelled={} analyzed {}; RSS {} MB -> {} MB",
-        t.elapsed(), result.cancelled, result.analyzed, before / 1024, smaps_kb("Rss:") / 1024
+        t.elapsed(),
+        result.cancelled,
+        result.analyzed,
+        before / 1024,
+        smaps_kb("Rss:") / 1024
     );
 }
 
@@ -145,10 +202,11 @@ async fn profile_soak() {
     let pool = pool().await;
     let root = add_root(&pool, dir.path()).await.unwrap();
     scan(&pool, &root).await;
-    let ids: Vec<String> = sqlx::query_scalar("SELECT id FROM library_tracks ORDER BY path LIMIT 20")
-        .fetch_all(&pool)
-        .await
-        .unwrap();
+    let ids: Vec<String> =
+        sqlx::query_scalar("SELECT id FROM library_tracks ORDER BY path LIMIT 20")
+            .fetch_all(&pool)
+            .await
+            .unwrap();
     println!("soak {seconds} s over {tracks} tracks; start {}", mem());
     let (start, mut next_report, mut cycles) = (Instant::now(), 60u64, 0u64);
     while start.elapsed().as_secs() < seconds {
@@ -159,14 +217,24 @@ async fn profile_soak() {
         let bytes = std::fs::read(&touched).unwrap();
         std::fs::write(&touched, bytes).unwrap();
         let control = Arc::new(AnalysisControl::default());
-        analyze_tracks(&pool, &ids[..3], true, &control, &|_| {}).await.unwrap();
+        analyze_tracks(&pool, &ids[..3], true, &control, &|_| {})
+            .await
+            .unwrap();
         cycles += 1;
         if start.elapsed().as_secs() >= next_report.min(seconds) {
-            println!("t={:>5}s cycles {cycles:>5}: {}", start.elapsed().as_secs(), mem());
+            println!(
+                "t={:>5}s cycles {cycles:>5}: {}",
+                start.elapsed().as_secs(),
+                mem()
+            );
             next_report += 60;
         }
     }
-    println!("done: {cycles} cycles in {:.0?}; end {}", start.elapsed(), mem());
+    println!(
+        "done: {cycles} cycles in {:.0?}; end {}",
+        start.elapsed(),
+        mem()
+    );
 }
 
 fn peak_rss_mb() -> u64 {
@@ -251,15 +319,28 @@ fn write_itunes_library(path: &Path, tracks: usize) -> u64 {
         .unwrap();
     }
     write!(out, "\t</dict>\n\t<key>Playlists</key>\n\t<array>\n").unwrap();
-    let mut playlist = |out: &mut std::io::BufWriter<std::fs::File>, name: &str, pid: String, parent: Option<String>, folder: bool, items: &mut dyn Iterator<Item = usize>| {
+    let mut playlist = |out: &mut std::io::BufWriter<std::fs::File>,
+                        name: &str,
+                        pid: String,
+                        parent: Option<String>,
+                        folder: bool,
+                        items: &mut dyn Iterator<Item = usize>| {
         write!(out, "\t\t<dict>\n\t\t\t<key>Name</key><string>{name}</string>\n\t\t\t<key>Playlist Persistent ID</key><string>{pid}</string>\n").unwrap();
         if let Some(parent) = parent {
-            write!(out, "\t\t\t<key>Parent Persistent ID</key><string>{parent}</string>\n").unwrap();
+            write!(
+                out,
+                "\t\t\t<key>Parent Persistent ID</key><string>{parent}</string>\n"
+            )
+            .unwrap();
         }
         if folder {
             write!(out, "\t\t\t<key>Folder</key><true/>\n").unwrap();
         }
-        write!(out, "\t\t\t<key>All Items</key><true/>\n\t\t\t<key>Playlist Items</key>\n\t\t\t<array>\n").unwrap();
+        write!(
+            out,
+            "\t\t\t<key>All Items</key><true/>\n\t\t\t<key>Playlist Items</key>\n\t\t\t<array>\n"
+        )
+        .unwrap();
         for id in items {
             write!(out, "\t\t\t\t<dict>\n\t\t\t\t\t<key>Track ID</key><integer>{id}</integer>\n\t\t\t\t</dict>\n").unwrap();
         }
@@ -272,11 +353,25 @@ fn write_itunes_library(path: &Path, tracks: usize) -> u64 {
     write!(out, "\t\t\t</array>\n\t\t</dict>\n").unwrap();
     for folder in 0..10 {
         let folder_id = format!("F{folder:015}");
-        playlist(&mut out, &format!("Kansio {folder}"), folder_id.clone(), None, true, &mut std::iter::empty());
+        playlist(
+            &mut out,
+            &format!("Kansio {folder}"),
+            folder_id.clone(),
+            None,
+            true,
+            &mut std::iter::empty(),
+        );
         for list in 0..20 {
             let start = (folder * 20 + list) * 97 % tracks.max(1);
             let len = 50 + (list * 37) % 1500;
-            playlist(&mut out, &format!("Lista {folder}/{list} ♪"), format!("L{folder:03}{list:012}"), Some(folder_id.clone()), false, &mut (0..len).map(|k| (start + k * 7) % tracks.max(1)));
+            playlist(
+                &mut out,
+                &format!("Lista {folder}/{list} ♪"),
+                format!("L{folder:03}{list:012}"),
+                Some(folder_id.clone()),
+                false,
+                &mut (0..len).map(|k| (start + k * 7) % tracks.max(1)),
+            );
         }
     }
     write!(out, "\t</array>\n</dict>\n</plist>\n").unwrap();
@@ -294,14 +389,25 @@ async fn profile_itunes_xml() {
     let xml = dir.path().join("iTunes Music Library.xml");
     let t = Instant::now();
     let bytes = write_itunes_library(&xml, tracks);
-    println!("wrote {tracks} tracks, {:.1} MB in {:.2?}; {}", bytes as f64 / 1e6, t.elapsed(), mem());
+    println!(
+        "wrote {tracks} tracks, {:.1} MB in {:.2?}; {}",
+        bytes as f64 / 1e6,
+        t.elapsed(),
+        mem()
+    );
 
     let (rss0, cpu0, t) = (smaps_kb("Rss:"), cpu_secs(), Instant::now());
-    let library = parse_library(std::io::BufReader::new(std::fs::File::open(&xml).unwrap())).unwrap();
+    let library =
+        parse_library(std::io::BufReader::new(std::fs::File::open(&xml).unwrap())).unwrap();
     println!(
         "parse: {:.2?} wall, {:.2} s cpu; {} tracks, {} playlists; RSS {} -> {} MB, peak {} MB",
-        t.elapsed(), cpu_secs() - cpu0, library.tracks.len(), library.playlists.len(),
-        rss0 / 1024, smaps_kb("Rss:") / 1024, peak_rss_mb()
+        t.elapsed(),
+        cpu_secs() - cpu0,
+        library.tracks.len(),
+        library.playlists.len(),
+        rss0 / 1024,
+        smaps_kb("Rss:") / 1024,
+        peak_rss_mb()
     );
     assert_eq!(library.tracks.len(), tracks);
     drop(library);

@@ -130,7 +130,7 @@ export function EditorWaveSurfer({
   markers,
   onKeyDown,
   onFallback,
-  label = i18n.t('web:editorWaveSurfer.waveform'),
+  label = i18n.t('studio:editorWaveSurfer.waveform'),
 }: EditorWaveSurferProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const outerRef = useRef<HTMLDivElement>(null);
@@ -448,7 +448,7 @@ export function EditorWaveSurfer({
       place(`cut-${index}`, {
         ...cut,
         color: cutColor,
-        content: i18n.t('web:editorWaveSurfer.cut'),
+        content: i18n.t('studio:editorWaveSurfer.cut'),
       }),
     );
     (fades ?? []).forEach((fade, index) =>
@@ -458,8 +458,8 @@ export function EditorWaveSurfer({
         color: fade.type === 'in' ? fadeInColor : fadeOutColor,
         content:
           fade.type === 'in'
-            ? i18n.t('web:editorWaveSurfer.fadeIn')
-            : i18n.t('web:editorWaveSurfer.fadeOut'),
+            ? i18n.t('studio:editorWaveSurfer.fadeIn')
+            : i18n.t('studio:editorWaveSurfer.fadeOut'),
       }),
     );
     (markers ?? []).forEach((at, index) =>
@@ -517,7 +517,7 @@ export function EditorWaveSurfer({
       ref={outerRef}
       tabIndex={0}
       role="application"
-      aria-label={i18n.t('web:editorWaveSurfer.keyboardHelp', { label })}
+      aria-label={i18n.t('studio:editorWaveSurfer.keyboardHelp', { label })}
       data-testid="editor-wavesurfer"
       onKeyDown={onKeyDown}
       className="border-border bg-background focus-visible:ring-primary relative w-full overflow-hidden rounded-md border-2 outline-none focus-visible:ring-2"

@@ -1,1 +1,8 @@
-{}
+{
+  "packages/player/src-tauri/src/local_library/analysis_tests.rs": 957,
+  "packages/player/src-tauri/src/local_library/dj_import_tests.rs": 869,
+  "packages/player/src-tauri/src/local_library/itunes_import.rs": 881,
+  "packages/player/src-tauri/src/local_library/m3u.rs": 835,
+  "packages/player/src-tauri/src/local_library/playlist_files.rs": 906,
+  "packages/player/src-tauri/src/local_library/query_tests.rs": 1006
+}

@@ -30,7 +30,7 @@ export function StemsPanel({
   /** When set, READY jobs offer “Send to Multitrack” (one lane per stem). */
   onSendToMultitrack?: (job: StemJob) => void | Promise<void>;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [stems, setStems] = useState<StemJob[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [loadAttempt, setLoadAttempt] = useState(0);
@@ -118,7 +118,7 @@ export function StemsPanel({
   };
 
   return (
-    <StudioPanel title={t('stemsPanelText.stems')}>
+    <StudioPanel title={t('studio:stemsPanelText.stems')}>
       <div className="mb-4 flex flex-col gap-2">
         <Tabs.Root
           selectedIndex={activeStemSet === 'FOUR_STEM' ? 1 : 0}
@@ -157,14 +157,14 @@ export function StemsPanel({
               <SplitIcon size={14} aria-hidden className="mr-1.5" />
             )}
             {busyStem
-              ? t('stemsPanelStates.splitting')
-              : t('stemsPanelStates.splitIntoStems')}
+              ? t('studio:stemsPanelStates.splitting')
+              : t('studio:stemsPanelStates.splitIntoStems')}
           </Button>
           {busyStem && (
             <div
               className="bg-background-secondary relative h-1.5 w-48 overflow-hidden rounded-full"
               role="progressbar"
-              aria-label={t('stemsPanelLabels.splittingIntoSetlabel', {
+              aria-label={t('studio:stemsPanelLabels.splittingIntoSetlabel', {
                 setLabel,
               })}
             >
@@ -226,8 +226,8 @@ export function StemsPanel({
                         <LayersIcon size={14} aria-hidden className="mr-1.5" />
                       )}
                       {sendingSet === job.stemSet
-                        ? t('stemsPanelStates.loadingLanes')
-                        : t('stemsPanelStates.sendToMultitrack')}
+                        ? t('studio:stemsPanelStates.loadingLanes')
+                        : t('studio:stemsPanelStates.sendToMultitrack')}
                     </Button>
                   ) : null}
                 </div>

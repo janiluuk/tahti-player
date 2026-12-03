@@ -1,6 +1,10 @@
 import './types';
 
-export { default as i18n, loadAdminNamespace } from './i18n';
+export {
+  default as i18n,
+  loadAdminNamespace,
+  loadStudioNamespace,
+} from './i18n';
 export { useTranslation } from 'react-i18next';
 export type { ParseKeys, TFunction } from 'i18next';
 export {

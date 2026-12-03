@@ -23,7 +23,7 @@ export function RecordingRow({
   index: number;
   onEdit: (soundId: string) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const title =
     show.title ||
     show.soundTitle ||
@@ -73,21 +73,21 @@ export function RecordingRow({
           {published && <CheckIcon size={11} aria-hidden />}
           {processing && <Loader size="xs" shape="circle" />}
           {published
-            ? t('recordingRowStates.published')
+            ? t('studio:recordingRowStates.published')
             : processing
-              ? t('recordingRowStates.processing')
-              : t('recordingRowStates.draft')}
+              ? t('studio:recordingRowStates.processing')
+              : t('studio:recordingRowStates.draft')}
         </span>
         {processing ? (
           <p className="text-foreground-secondary mt-0.5 text-xs">
-            {t('recordingRow.stillBeingSavedToYour')}
+            {t('studio:recordingRow.stillBeingSavedToYour')}
           </p>
         ) : null}
       </div>
       {show.soundId ? (
         <EditIconButton
           variant="text"
-          label={t('recordingRowLabels.editTitle', { title })}
+          label={t('studio:recordingRowLabels.editTitle', { title })}
           onClick={() => onEdit(show.soundId!)}
         />
       ) : null}

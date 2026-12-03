@@ -28,7 +28,7 @@ export function RecordingsPanel({
   state: RecordingsState;
   action?: ReactNode;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     recordings,
     loading,
@@ -48,7 +48,7 @@ export function RecordingsPanel({
   return (
     <>
       <StudioPanel
-        description={t('studioRecordings.panelSummary', {
+        description={t('studio:studioRecordings.panelSummary', {
           count: recordings.length,
         })}
         action={action}
@@ -57,26 +57,26 @@ export function RecordingsPanel({
           className="mb-4"
           searchValue={query}
           onSearchChange={setQuery}
-          searchPlaceholder={t('studioRecordings.searchPlaceholder')}
-          searchLabel={t('studioRecordings.searchAria')}
+          searchPlaceholder={t('studio:studioRecordings.searchPlaceholder')}
+          searchLabel={t('studio:studioRecordings.searchAria')}
         >
           <SortMenuButton
-            label={t('studioRecordings.sortLabel')}
+            label={t('studio:studioRecordings.sortLabel')}
             value={sort}
             onChange={(value) => setSort(value as SortKey)}
             options={[
-              { id: 'newest', label: t('studioRecordings.sortNewest') },
-              { id: 'oldest', label: t('studioRecordings.sortOldest') },
-              { id: 'title', label: t('studioRecordings.sortTitle') },
+              { id: 'newest', label: t('studio:studioRecordings.sortNewest') },
+              { id: 'oldest', label: t('studio:studioRecordings.sortOldest') },
+              { id: 'title', label: t('studio:studioRecordings.sortTitle') },
             ]}
             defaultValue="newest"
           />
         </FilterBar>
         {loading ? (
-          <PageLoading label={t('studioRecordings.loading')} />
+          <PageLoading label={t('studio:studioRecordings.loading')} />
         ) : loadError && recordings.length === 0 ? (
           <PageError
-            title={t('studioRecordings.loadError')}
+            title={t('studio:studioRecordings.loadError')}
             description={loadError}
             onRetry={reload}
           />
@@ -84,19 +84,19 @@ export function RecordingsPanel({
           <PageEmpty
             title={
               recordings.length === 0
-                ? t('studioRecordings.emptyTitle')
-                : t('studioRecordings.emptySearch')
+                ? t('studio:studioRecordings.emptyTitle')
+                : t('studio:studioRecordings.emptySearch')
             }
             description={
               recordings.length === 0
-                ? t('studioRecordings.emptyDescription')
+                ? t('studio:studioRecordings.emptyDescription')
                 : undefined
             }
             action={
               recordings.length === 0 ? (
                 <ButtonLink to="/studio/go-live" variant="secondary">
                   <RadioIcon size={14} aria-hidden className="mr-1" />
-                  {t('studioRecordings.openBroadcast')}
+                  {t('studio:studioRecordings.openBroadcast')}
                 </ButtonLink>
               ) : (
                 <Button
@@ -114,7 +114,7 @@ export function RecordingsPanel({
             {drafts.length > 0 ? (
               <div className="flex flex-col gap-2">
                 <h3 className="text-primary-strong text-xs font-semibold tracking-wide uppercase">
-                  {t('studioRecordings.draftsHeading', {
+                  {t('studio:studioRecordings.draftsHeading', {
                     count: drafts.length,
                   })}
                 </h3>

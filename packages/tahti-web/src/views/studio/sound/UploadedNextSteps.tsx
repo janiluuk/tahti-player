@@ -34,19 +34,19 @@ export function UploadedNextSteps({
   onAddToRelease: () => void;
   onDismiss: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const trackUrl = `${window.location.origin}/t/${soundId}`;
 
   const body = isPublic
     ? [
         inRotation
-          ? t('uploadedNextSteps.publicRotationBody')
-          : t('uploadedNextSteps.publicBody'),
-        processing ? t('uploadedNextSteps.processingNote') : null,
+          ? t('studio:uploadedNextSteps.publicRotationBody')
+          : t('studio:uploadedNextSteps.publicBody'),
+        processing ? t('studio:uploadedNextSteps.processingNote') : null,
       ]
     : [
-        t('uploadedNextSteps.privateBody'),
-        processing ? t('uploadedNextSteps.processingNotePrivate') : null,
+        t('studio:uploadedNextSteps.privateBody'),
+        processing ? t('studio:uploadedNextSteps.processingNotePrivate') : null,
       ];
 
   return (
@@ -61,8 +61,8 @@ export function UploadedNextSteps({
       }
       title={
         isPublic
-          ? t('uploadedNextSteps.publicTitle')
-          : t('uploadedNextSteps.privateTitle')
+          ? t('studio:uploadedNextSteps.publicTitle')
+          : t('studio:uploadedNextSteps.privateTitle')
       }
       data-testid="uploaded-next-steps"
       className="relative pr-12"
@@ -72,8 +72,8 @@ export function UploadedNextSteps({
         {isPublic ? (
           <CopyButton
             text={trackUrl}
-            label={t('uploadedNextSteps.copyLink')}
-            toastMessage={t('uploadedNextSteps.linkCopied')}
+            label={t('studio:uploadedNextSteps.copyLink')}
+            toastMessage={t('studio:uploadedNextSteps.linkCopied')}
             size="sm"
           />
         ) : null}
@@ -84,23 +84,23 @@ export function UploadedNextSteps({
             onClick={onAddToRelease}
           >
             <ListPlusIcon size={16} aria-hidden className="mr-1.5" />
-            {t('uploadedNextSteps.addToRelease')}
+            {t('studio:uploadedNextSteps.addToRelease')}
           </Button>
         ) : null}
         <ButtonLink to="/studio/go-live" size="sm" variant="tertiary">
           <RadioIcon size={16} aria-hidden className="mr-1.5" />
-          {t('uploadedNextSteps.goLive')}
+          {t('studio:uploadedNextSteps.goLive')}
         </ButtonLink>
       </div>
       <Tooltip
-        content={t('uploadedNextSteps.dismiss')}
+        content={t('studio:uploadedNextSteps.dismiss')}
         side="left"
         wrapperClassName="absolute top-2 right-2"
       >
         <Button
           variant="text"
           size="icon-sm"
-          aria-label={t('uploadedNextSteps.dismiss')}
+          aria-label={t('studio:uploadedNextSteps.dismiss')}
           onClick={onDismiss}
         >
           <XIcon size={16} aria-hidden />

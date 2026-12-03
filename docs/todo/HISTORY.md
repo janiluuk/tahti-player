@@ -1,3 +1,14 @@
+## 2026-12-04 — Next 30 batch (0.0.512): Studio i18n, SPA e2e atlas, CSRF/auth, desktop playlists
+
+Map `next-30-batch-2026-12.md`. Player PR ships most slices; org half on `feat/next-30-slices`.
+
+- **i18n:** lazy `studio` namespace (en/fi) loaded with Studio route chunks; unused-key guard understands `studio:`.
+- **E2E:** role smoke specs on e2e-mock SPA; `journeys:atlas` HTML index; `tahti-ops e2e capture`; journey timings refreshed.
+- **Auth/security:** `VITE_AUTH_PREFER_TOKENS` / local preference for JWT over cookie; CSRF header hardening + tests; rollback rehearsal dry-run in CI/`tahti-ops check rollback`.
+- **Storybook:** channel block packing stories; play chunk hardening; optional census workflow.
+- **Desktop:** playlist-file import (M3U/PLS/Traktor/Rekordbox/VirtualDJ) + snappier library paging (`desktop-snappy-playlists.md`).
+- **Org (feat/next-30-slices):** Yaniho title clean script; post-image / backdrop original sweeps (dry-run); Redis singleton; member-number allocator. Left: OpenAPI Zod spike, TestContext, private HLS.
+
 ## 2026-12-03 — Next 50 batch (0.0.510): decisions, CI, appeal UX, radio on-air
 
 Map `next-50-batch-2026-12.md`. Settled: party heartbeats ignored for stats; full-player title transition default `fade`; operator surface is `tahti-ops` only. Folded `listening-party-stats-decision.md`.

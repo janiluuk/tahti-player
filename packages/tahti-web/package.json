@@ -1,6 +1,6 @@
 {
   "name": "@tahti-player/tahti-web",
-  "version": "0.0.511",
+  "version": "0.0.512",
   "private": true,
   "type": "module",
   "description": "Tahti listening, artist, and governance web client",
@@ -19,6 +19,8 @@
     "journeys:listener": "./scripts/run-e2e-journeys.sh listener",
     "journeys:artist": "./scripts/run-e2e-journeys.sh artist",
     "journeys:admin": "./scripts/run-e2e-journeys.sh admin",
+    "journeys:atlas": "node scripts/e2e-journeys/build-atlas.mjs",
+    "rollback:rehearse": "./deploy/rollback-rehearsal.sh",
     "type-check": "tsc -p tsconfig.json --noEmit",
     "check:api-docs": "node scripts/check-api-docs.mjs",
     "check:api-routes": "node scripts/check-api-routes.mjs",

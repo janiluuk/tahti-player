@@ -114,6 +114,18 @@ repo. Needs the user's go-ahead before tahti-org work starts.
   `tahti login --device` (and the desktop app, separate PR) send the opt-in.
   Ship the player side before the tahti-org change reaches production.
 
+- 2026-12-03 (next-30 #20): cookie-session deprecation flag in tahti-web.
+  `VITE_AUTH_PREFER_TOKENS=1` (build) or `localStorage['tahti.auth.preferTokens']`
+  `'1'`/`'0'` (local override wins) via `lib/authTokenPreference.ts`; off by
+  default. On: browser start trades the refresh cookie for an access token
+  (`auth.refresh()`, desktop keeps its keychain restore); `/api/auth/me` and
+  `requestJson` send the bearer with `credentials: 'omit'` once a token is
+  held, and on a 401 retry once with the cookie session (`credentials:
+  'include'`, no bearer). No refresh cookie (legacy session) falls through to
+  the cookie path unchanged. Not covered: the ~200 call sites that use raw
+  `fetch` still send cookies. Left: roll the flag on in beta, watch 401 rates,
+  then default it on and remove the cookie path.
+
 ### Phase 4 (this slice)
 
 - `createNodeConfigFileStorage` + `createInjectedStorage` in

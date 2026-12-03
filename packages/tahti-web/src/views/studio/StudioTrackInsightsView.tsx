@@ -15,7 +15,7 @@ export function StudioTrackInsightsView({
   id: string;
   releaseId?: string;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   return (
     <StudioGate requireChannel={false}>
       <div className="studio-page-layout mx-auto flex max-w-5xl flex-col gap-6">
@@ -26,18 +26,18 @@ export function StudioTrackInsightsView({
             to="/studio/releases/$id"
             params={{ id: releaseId }}
             search={{ tab: 'stats' }}
-            label={t('studioTrackInsightsView.releaseStats')}
+            label={t('studio:studioTrackInsightsView.releaseStats')}
           />
         ) : (
           <PageBackLink
             to="/studio/releases"
-            label={t('studioTrackInsightsView.releases')}
+            label={t('studio:studioTrackInsightsView.releases')}
           />
         )}
 
         <ViewShell
-          title={t('studioTrackInsightsView.trackInsights')}
-          subtitle={t('studioTrackInsightsView.subtitle')}
+          title={t('studio:studioTrackInsightsView.trackInsights')}
+          subtitle={t('studio:studioTrackInsightsView.subtitle')}
           classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
         >
           <TrackInsightsPanel kind={kind} id={id} />

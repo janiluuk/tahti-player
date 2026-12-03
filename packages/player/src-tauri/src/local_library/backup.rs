@@ -167,7 +167,10 @@ pub async fn export_backup(pool: &SqlitePool, dest: &Path) -> Result<BackupSumma
         .await
         .map_err(|e| e.to_string())?
     {
-        edits.entry(row.get(0)).or_default().push((row.get(1), row.get(2)));
+        edits
+            .entry(row.get(0))
+            .or_default()
+            .push((row.get(1), row.get(2)));
     }
     let mut tags: HashMap<String, Vec<String>> = HashMap::new();
     for row in sqlx::query("SELECT tt.track_id, t.name FROM library_track_tags tt JOIN library_tags t ON t.id = tt.tag_id ORDER BY t.name COLLATE NOCASE")
@@ -177,7 +180,8 @@ pub async fn export_backup(pool: &SqlitePool, dest: &Path) -> Result<BackupSumma
     {
         tags.entry(row.get(0)).or_default().push(row.get(1));
     }
-    let mut corrections: HashMap<String, (Option<f64>, Option<String>, Option<f64>)> = HashMap::new();
+    let mut corrections: HashMap<String, (Option<f64>, Option<String>, Option<f64>)> =
+        HashMap::new();
     for row in sqlx::query("SELECT track_id, bpm, key, first_beat FROM library_analysis_user")
         .fetch_all(pool)
         .await
@@ -208,16 +212,23 @@ pub async fn export_backup(pool: &SqlitePool, dest: &Path) -> Result<BackupSumma
     .await
     .map_err(|e| e.to_string())?
     {
-        memory.entry(row.get(0)).or_default().push(super::memory_cues::MemoryCue {
-            id: 0,
-            position: row.get(1),
-            loop_end: row.get(2),
-            label: row.get(3),
-            color: row.get(4),
-            source: row.get(5),
-        });
+        memory
+            .entry(row.get(0))
+            .or_default()
+            .push(super::memory_cues::MemoryCue {
+                id: 0,
+                position: row.get(1),
+                loop_end: row.get(2),
+                label: row.get(3),
+                color: row.get(4),
+                source: row.get(5),
+            });
     }
-    let smart_playlists: Vec<_> = super::smart_playlists::list_smart(pool).await?.into_iter().map(|s| s.definition).collect();
+    let smart_playlists: Vec<_> = super::smart_playlists::list_smart(pool)
+        .await?
+        .into_iter()
+        .map(|s| s.definition)
+        .collect();
     let mut edit_count = 0usize;
     let tracks: Vec<BackupTrack> = rows
         .into_iter()
@@ -243,10 +254,11 @@ pub async fn export_backup(pool: &SqlitePool, dest: &Path) -> Result<BackupSumma
             }
         })
         .collect();
-    let playlist_rows = sqlx::query("SELECT id, name FROM library_playlists ORDER BY name COLLATE NOCASE")
-        .fetch_all(pool)
-        .await
-        .map_err(|e| e.to_string())?;
+    let playlist_rows =
+        sqlx::query("SELECT id, name FROM library_playlists ORDER BY name COLLATE NOCASE")
+            .fetch_all(pool)
+            .await
+            .map_err(|e| e.to_string())?;
     let mut playlists = Vec::new();
     for row in playlist_rows {
         let id: String = row.get(0);
@@ -262,7 +274,10 @@ pub async fn export_backup(pool: &SqlitePool, dest: &Path) -> Result<BackupSumma
         .into_iter()
         .map(|r| BackupEntry { path: r.get(0), title: r.get(1), artist: r.get(2), duration: r.get(3) })
         .collect();
-        playlists.push(BackupPlaylist { name: row.get(1), entries });
+        playlists.push(BackupPlaylist {
+            name: row.get(1),
+            entries,
+        });
     }
     let summary = BackupSummary {
         path: dest.to_string_lossy().into_owned(),
@@ -284,7 +299,9 @@ pub async fn export_backup(pool: &SqlitePool, dest: &Path) -> Result<BackupSumma
     // Write beside the target and rename, so a failure never leaves a
     // half-written backup where a good one used to be.
     let temp = dest.with_extension("tmp-backup");
-    tokio::fs::write(&temp, json).await.map_err(|e| format!("Could not write the backup: {e}"))?;
+    tokio::fs::write(&temp, json)
+        .await
+        .map_err(|e| format!("Could not write the backup: {e}"))?;
     tokio::fs::rename(&temp, dest).await.map_err(|e| {
         let _ = std::fs::remove_file(&temp);
         format!("Could not write the backup: {e}")
@@ -294,8 +311,8 @@ pub async fn export_backup(pool: &SqlitePool, dest: &Path) -> Result<BackupSumma
 
 fn read_backup(path: &Path) -> Result<BackupFile, String> {
     let bytes = std::fs::read(path).map_err(|e| format!("Could not read the file: {e}"))?;
-    let file: BackupFile =
-        serde_json::from_slice(&bytes).map_err(|_| "This is not a Tahti library backup.".to_owned())?;
+    let file: BackupFile = serde_json::from_slice(&bytes)
+        .map_err(|_| "This is not a Tahti library backup.".to_owned())?;
     if file.format != FORMAT {
         return Err("This is not a Tahti library backup.".into());
     }
@@ -376,7 +393,12 @@ pub fn restore_preview(path: &Path, mappings: &[RootMapping]) -> Result<RestoreP
         edits: file.tracks.iter().map(|t| t.edits.len()).sum(),
         playlists: file.playlists.len(),
         playlist_entries: file.playlists.iter().map(|p| p.entries.len()).sum(),
-        missing_examples: mapped.iter().filter(|(_, e)| !*e).take(8).map(|(p, _)| p.clone()).collect(),
+        missing_examples: mapped
+            .iter()
+            .filter(|(_, e)| !*e)
+            .take(8)
+            .map(|(p, _)| p.clone())
+            .collect(),
     })
 }
 
@@ -403,7 +425,11 @@ pub struct RestoreResult {
 }
 
 /// `name`, or `<name> (<suffix>)`, `<name> (<suffix> 2)`, ... when it is taken.
-pub(super) async fn free_playlist_name(pool: &SqlitePool, name: &str, suffix: &str) -> Result<String, String> {
+pub(super) async fn free_playlist_name(
+    pool: &SqlitePool,
+    name: &str,
+    suffix: &str,
+) -> Result<String, String> {
     let taken = |candidate: String| async move {
         sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM library_playlists WHERE name = ?")
             .bind(candidate)
@@ -416,7 +442,11 @@ pub(super) async fn free_playlist_name(pool: &SqlitePool, name: &str, suffix: &s
     }
     let mut n = 1;
     loop {
-        let candidate = if n == 1 { format!("{name} ({suffix})") } else { format!("{name} ({suffix} {n})") };
+        let candidate = if n == 1 {
+            format!("{name} ({suffix})")
+        } else {
+            format!("{name} ({suffix} {n})")
+        };
         if taken(candidate.clone()).await? == 0 {
             return Ok(candidate);
         }
@@ -424,7 +454,11 @@ pub(super) async fn free_playlist_name(pool: &SqlitePool, name: &str, suffix: &s
     }
 }
 
-pub async fn restore_backup(pool: &SqlitePool, path: &Path, mappings: &[RootMapping]) -> Result<RestoreResult, String> {
+pub async fn restore_backup(
+    pool: &SqlitePool,
+    path: &Path,
+    mappings: &[RootMapping],
+) -> Result<RestoreResult, String> {
     let file = read_backup(path)?;
     let mut result = RestoreResult::default();
 
@@ -468,7 +502,10 @@ pub async fn restore_backup(pool: &SqlitePool, path: &Path, mappings: &[RootMapp
     }
     let mut by_root: HashMap<Option<String>, Vec<PathBuf>> = HashMap::new();
     for (path, root_id, _) in &wanted {
-        by_root.entry(root_id.clone()).or_default().push(path.clone());
+        by_root
+            .entry(root_id.clone())
+            .or_default()
+            .push(path.clone());
     }
     let mut imported = ImportResult::default();
     for (root_id, paths) in by_root {
@@ -476,7 +513,8 @@ pub async fn restore_backup(pool: &SqlitePool, path: &Path, mappings: &[RootMapp
             import_batch(pool, chunk.to_vec(), root_id.as_deref(), &mut imported).await;
         }
     }
-    let failed: std::collections::HashSet<String> = imported.errors.iter().map(|f| f.path.clone()).collect();
+    let failed: std::collections::HashSet<String> =
+        imported.errors.iter().map(|f| f.path.clone()).collect();
 
     // User data and hand edits on top of the freshly extracted tags.
     let mut tx = pool.begin().await.map_err(|e| e.to_string())?;
@@ -486,17 +524,22 @@ pub async fn restore_backup(pool: &SqlitePool, path: &Path, mappings: &[RootMapp
             result.tracks_failed += 1;
             continue;
         }
-        let Some(id) = sqlx::query_scalar::<_, String>("SELECT id FROM library_tracks WHERE path = ?")
-            .bind(&key)
-            .fetch_optional(&mut *tx)
-            .await
-            .map_err(|e| e.to_string())?
+        let Some(id) =
+            sqlx::query_scalar::<_, String>("SELECT id FROM library_tracks WHERE path = ?")
+                .bind(&key)
+                .fetch_optional(&mut *tx)
+                .await
+                .map_err(|e| e.to_string())?
         else {
             result.tracks_failed += 1;
             continue;
         };
         result.tracks_restored += 1;
-        let color = if super::catalog::COLORS.contains(&track.color.as_str()) { track.color.as_str() } else { "" };
+        let color = if super::catalog::COLORS.contains(&track.color.as_str()) {
+            track.color.as_str()
+        } else {
+            ""
+        };
         sqlx::query("UPDATE library_tracks SET rating=?, color=?, play_count=?, skip_count=?, last_played_at=? WHERE id=?")
             .bind(track.rating.clamp(0, 5))
             .bind(color)
@@ -520,15 +563,29 @@ pub async fn restore_backup(pool: &SqlitePool, path: &Path, mappings: &[RootMapp
         if !track.hot_cues.is_empty() {
             // A damaged cue in the file is dropped rather than failing the restore.
             let mut valid: Vec<super::hot_cues::HotCue> = Vec::new();
-            for cue in track.hot_cues.iter().filter_map(|c| super::hot_cues::normalize(c).ok()) {
+            for cue in track
+                .hot_cues
+                .iter()
+                .filter_map(|c| super::hot_cues::normalize(c).ok())
+            {
                 if !valid.iter().any(|c| c.slot == cue.slot) {
                     valid.push(cue);
                 }
             }
-            super::hot_cues::write_hot_cues(&mut tx, &id, &valid, super::hot_cues::CueWrite::ReplaceAll).await?;
+            super::hot_cues::write_hot_cues(
+                &mut tx,
+                &id,
+                &valid,
+                super::hot_cues::CueWrite::ReplaceAll,
+            )
+            .await?;
         }
         if !track.memory_cues.is_empty() {
-            let valid: Vec<_> = track.memory_cues.iter().filter_map(|c| super::memory_cues::normalize(c).ok()).collect();
+            let valid: Vec<_> = track
+                .memory_cues
+                .iter()
+                .filter_map(|c| super::memory_cues::normalize(c).ok())
+                .collect();
             super::memory_cues::replace_memory_cues(&mut tx, &id, &valid).await?;
         }
         for name in &track.tags {
@@ -536,24 +593,25 @@ pub async fn restore_backup(pool: &SqlitePool, path: &Path, mappings: &[RootMapp
             if name.is_empty() {
                 continue;
             }
-            let tag_id = match sqlx::query_scalar::<_, String>("SELECT id FROM library_tags WHERE name=?")
-                .bind(&name)
-                .fetch_optional(&mut *tx)
-                .await
-                .map_err(|e| e.to_string())?
-            {
-                Some(id) => id,
-                None => {
-                    let id = uuid::Uuid::new_v4().to_string();
-                    sqlx::query("INSERT INTO library_tags (id, name) VALUES (?,?)")
-                        .bind(&id)
-                        .bind(&name)
-                        .execute(&mut *tx)
-                        .await
-                        .map_err(|e| e.to_string())?;
-                    id
-                }
-            };
+            let tag_id =
+                match sqlx::query_scalar::<_, String>("SELECT id FROM library_tags WHERE name=?")
+                    .bind(&name)
+                    .fetch_optional(&mut *tx)
+                    .await
+                    .map_err(|e| e.to_string())?
+                {
+                    Some(id) => id,
+                    None => {
+                        let id = uuid::Uuid::new_v4().to_string();
+                        sqlx::query("INSERT INTO library_tags (id, name) VALUES (?,?)")
+                            .bind(&id)
+                            .bind(&name)
+                            .execute(&mut *tx)
+                            .await
+                            .map_err(|e| e.to_string())?;
+                        id
+                    }
+                };
             sqlx::query("INSERT OR IGNORE INTO library_track_tags (track_id, tag_id) VALUES (?,?)")
                 .bind(&id)
                 .bind(&tag_id)
@@ -568,7 +626,10 @@ pub async fn restore_backup(pool: &SqlitePool, path: &Path, mappings: &[RootMapp
                 EditField::ALL
                     .into_iter()
                     .find(|f| f.column() == column)
-                    .map(|field| FieldEdit { field, value: Some(value.clone()) })
+                    .map(|field| FieldEdit {
+                        field,
+                        value: Some(value.clone()),
+                    })
             })
             .collect();
         if !edits.is_empty() {
@@ -579,10 +640,11 @@ pub async fn restore_backup(pool: &SqlitePool, path: &Path, mappings: &[RootMapp
         }
     }
     tx.commit().await.map_err(|e| e.to_string())?;
-    let restored_ids: Vec<String> = sqlx::query_scalar("SELECT track_id FROM library_analysis_user")
-        .fetch_all(pool)
-        .await
-        .map_err(|e| e.to_string())?;
+    let restored_ids: Vec<String> =
+        sqlx::query_scalar("SELECT track_id FROM library_analysis_user")
+            .fetch_all(pool)
+            .await
+            .map_err(|e| e.to_string())?;
     super::analysis::refresh_effective(pool, &restored_ids).await?;
 
     // Smart playlists: rules only; a taken name becomes "<name> (restored)".
@@ -621,11 +683,12 @@ pub async fn restore_backup(pool: &SqlitePool, path: &Path, mappings: &[RootMapp
             let mapped = super::import::catalog_path(Path::new(&map_path(&entry.path, mappings)))
                 .to_string_lossy()
                 .into_owned();
-            let track_id: Option<String> = sqlx::query_scalar("SELECT id FROM library_tracks WHERE path = ?")
-                .bind(&mapped)
-                .fetch_optional(&mut *tx)
-                .await
-                .map_err(|e| e.to_string())?;
+            let track_id: Option<String> =
+                sqlx::query_scalar("SELECT id FROM library_tracks WHERE path = ?")
+                    .bind(&mapped)
+                    .fetch_optional(&mut *tx)
+                    .await
+                    .map_err(|e| e.to_string())?;
             let raw = RawEntry {
                 entry_id: String::new(),
                 track_id,
@@ -634,7 +697,14 @@ pub async fn restore_backup(pool: &SqlitePool, path: &Path, mappings: &[RootMapp
                 artist: entry.artist.clone(),
                 duration: entry.duration,
             };
-            insert_entry(&mut tx, &playlist_id, position as i64, &uuid::Uuid::new_v4().to_string(), &raw).await?;
+            insert_entry(
+                &mut tx,
+                &playlist_id,
+                position as i64,
+                &uuid::Uuid::new_v4().to_string(),
+                &raw,
+            )
+            .await?;
         }
         tx.commit().await.map_err(|e| e.to_string())?;
         result.playlists_created += 1;
@@ -686,11 +756,14 @@ pub async fn library_backup_pick(app: tauri::AppHandle) -> Result<Option<String>
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_backup_preview(source_path: String, mappings: Vec<RootMapping>) -> Result<RestorePreview, String> {
+pub async fn library_backup_preview(
+    source_path: String,
+    mappings: Vec<RootMapping>,
+) -> Result<RestorePreview, String> {
     let path = PathBuf::from(source_path);
     tauri::async_runtime::spawn_blocking(move || restore_preview(&path, &mappings))
         .await
-    .map_err(|e| e.to_string())?
+        .map_err(|e| e.to_string())?
 }
 
 #[tauri::command]

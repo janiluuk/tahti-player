@@ -37,7 +37,7 @@ function euros(cents: number | string): string {
 }
 
 export function StudioRevenueView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const openTour = useTourStore((state) => state.start);
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as {
@@ -48,8 +48,8 @@ export function StudioRevenueView() {
   const pageTitle = showTiers
     ? 'Memberships'
     : showStore
-      ? t('studioRevenueViewStates.store')
-      : t('studioRevenueViewStates.earnings');
+      ? t('studio:studioRevenueViewStates.store')
+      : t('studio:studioRevenueViewStates.earnings');
   const [connect, setConnect] = useState<FanConnectStatus | null>(null);
   const [fanPayouts, setFanPayouts] = useState<FanPayoutStats | null>(null);
   const [grants, setGrants] = useState<GrantRow[]>([]);
@@ -91,12 +91,12 @@ export function StudioRevenueView() {
           actions={
             !showTiers && !showStore ? (
               <OverflowMenu
-                label={t('studioRevenue2.moreActions')}
+                label={t('studio:studioRevenue2.moreActions')}
                 data-testid="studio-revenue-more"
                 items={[
                   {
                     id: 'guide',
-                    label: t('studioRevenue2.earningsGuide'),
+                    label: t('studio:studioRevenue2.earningsGuide'),
                     icon: <BookOpenIcon size={14} aria-hidden />,
                     onSelect: () => {
                       void navigate({
@@ -107,7 +107,7 @@ export function StudioRevenueView() {
                   },
                   {
                     id: 'tour',
-                    label: t('studioRevenue2.helpTakeAGuidedTour'),
+                    label: t('studio:studioRevenue2.helpTakeAGuidedTour'),
                     icon: <CircleHelpIcon size={14} aria-hidden />,
                     onSelect: () => openTour(),
                   },
@@ -119,8 +119,10 @@ export function StudioRevenueView() {
           {showTiers ? (
             <div className="flex flex-col gap-4">
               <StudioPanel
-                title={t('studioRevenue2.fanSubscriptionTiers')}
-                description={t('studioRevenue2.setTheMonthlySupportTiers')}
+                title={t('studio:studioRevenue2.fanSubscriptionTiers')}
+                description={t(
+                  'studio:studioRevenue2.setTheMonthlySupportTiers',
+                )}
               >
                 <FanTiersEditor />
               </StudioPanel>
@@ -128,21 +130,23 @@ export function StudioRevenueView() {
           ) : showStore ? (
             <div className="flex flex-col gap-4">
               <StudioPanel
-                title={t('studioRevenue2.channelStore')}
-                description={t('studioRevenue2.followTheStepsNothingIs')}
+                title={t('studio:studioRevenue2.channelStore')}
+                description={t('studio:studioRevenue2.followTheStepsNothingIs')}
               >
                 <ChannelStoreEditor />
               </StudioPanel>
               <StudioPanel
-                title={t('studioRevenue2.trackSales')}
-                description={t('studioRevenue2.paidOneTimePurchasesNewest')}
+                title={t('studio:studioRevenue2.trackSales')}
+                description={t(
+                  'studio:studioRevenue2.paidOneTimePurchasesNewest',
+                )}
               >
                 <PurchaseOrdersList />
               </StudioPanel>
             </div>
           ) : (
             <>
-              <StudioPanel title={t('studioRevenueViewStates.earnings')}>
+              <StudioPanel title={t('studio:studioRevenueViewStates.earnings')}>
                 <div className="flex flex-wrap gap-2">
                   <ButtonLink
                     to="/studio/audience"
@@ -150,7 +154,7 @@ export function StudioRevenueView() {
                     size="sm"
                     variant="secondary"
                   >
-                    {t('studioRevenue.openTiers')}
+                    {t('studio:studioRevenue.openTiers')}
                   </ButtonLink>
                   <ButtonLink
                     to="/studio/audience"
@@ -158,13 +162,13 @@ export function StudioRevenueView() {
                     size="sm"
                     variant="secondary"
                   >
-                    {t('studioRevenueViewStates.store')}
+                    {t('studio:studioRevenueViewStates.store')}
                   </ButtonLink>
                 </div>
               </StudioPanel>
 
               {connect && !connect.stripeConfigured ? (
-                <StudioPanel title={t('studioRevenue2.payments')}>
+                <StudioPanel title={t('studio:studioRevenue2.payments')}>
                   <PageEmpty
                     data-testid="revenue-stripe-disconnected"
                     title={t('empties.stripeIsNotConnected')}
@@ -173,7 +177,7 @@ export function StudioRevenueView() {
                     )}
                     action={
                       <ButtonLink to="/studio/stripe">
-                        {t('studioRevenue2.openStripeSetup')}
+                        {t('studio:studioRevenue2.openStripeSetup')}
                       </ButtonLink>
                     }
                   />
@@ -182,9 +186,9 @@ export function StudioRevenueView() {
 
               {fanPayouts ? (
                 <StudioPanel
-                  title={t('studioRevenue2.orderManagement')}
+                  title={t('studio:studioRevenue2.orderManagement')}
                   description={t(
-                    'studioRevenue2.subscribersNetRevenuePayoutHealth',
+                    'studio:studioRevenue2.subscribersNetRevenuePayoutHealth',
                   )}
                 >
                   <FanSubscriptionStats
@@ -197,9 +201,9 @@ export function StudioRevenueView() {
 
               {connect?.stripeConfigured ? (
                 <StudioPanel
-                  title={t('studioRevenue2.stripe')}
+                  title={t('studio:studioRevenue2.stripe')}
                   description={t(
-                    'studioRevenue2.payoutAccountAndExpressDashboard',
+                    'studio:studioRevenue2.payoutAccountAndExpressDashboard',
                   )}
                 >
                   <div data-tour-id="revenue-connect">
@@ -208,7 +212,7 @@ export function StudioRevenueView() {
                       size="sm"
                       variant="secondary"
                     >
-                      {t('studioRevenue2.openStripeDashboard')}
+                      {t('studio:studioRevenue2.openStripeDashboard')}
                     </ButtonLink>
                   </div>
                 </StudioPanel>
@@ -216,7 +220,7 @@ export function StudioRevenueView() {
 
               {estimate ? (
                 <StudioPanel
-                  title={t('studioRevenueViewLabels.grantEstimateYear', {
+                  title={t('studio:studioRevenueViewLabels.grantEstimateYear', {
                     year: estimate.year,
                   })}
                 >
@@ -232,9 +236,11 @@ export function StudioRevenueView() {
                 </StudioPanel>
               ) : null}
 
-              <StudioPanel title={t('studioRevenue2.pastGrants')}>
+              <StudioPanel title={t('studio:studioRevenue2.pastGrants')}>
                 {grants.length === 0 ? (
-                  <PageEmpty title={t('studioRevenue.emptyDisbursements')} />
+                  <PageEmpty
+                    title={t('studio:studioRevenue.emptyDisbursements')}
+                  />
                 ) : (
                   <ul className="divide-border divide-y">
                     {grants.map((g) => (

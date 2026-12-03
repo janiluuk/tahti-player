@@ -50,7 +50,7 @@ export function ScheduledTimes({
   onEdit: () => void;
   onAdd?: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const [selectedShow, setSelectedShow] = useState<ScheduleCard | null>(null);
   const [viewMode, setViewMode] = useState<'cards' | 'list'>('cards');
@@ -65,12 +65,12 @@ export function ScheduledTimes({
             aria-hidden
           />
           <h2 className="font-display font-bold">
-            {t('scheduledTimes.yourNextBroadcasts')}
+            {t('studio:scheduledTimes.yourNextBroadcasts')}
           </h2>
         </div>
         <div className="flex items-center gap-2">
           <SegmentedControl
-            aria-label={t('scheduledTimes.scheduleView')}
+            aria-label={t('studio:scheduledTimes.scheduleView')}
             iconOnly
             options={viewOptions(t)}
             value={viewMode}
@@ -147,13 +147,13 @@ export function ScheduledTimes({
                     <div className="flex shrink-0 items-center gap-2">
                       {item.visibility === 'FAN_ONLY' ? (
                         <span className="text-foreground-secondary text-[10px] uppercase">
-                          {t('scheduledTimes.fansOnly')}
+                          {t('studio:scheduledTimes.fansOnly')}
                         </span>
                       ) : null}
                       {index === 0 ? (
                         <EditIconButton
                           variant="text"
-                          label={t('scheduledTimes.editNextBroadcast')}
+                          label={t('studio:scheduledTimes.editNextBroadcast')}
                           onClick={onEdit}
                         />
                       ) : null}
@@ -220,7 +220,7 @@ export function ScheduledTimes({
               <div className="grid gap-2 text-sm sm:grid-cols-2">
                 <div>
                   <span className="text-foreground-secondary block text-xs uppercase">
-                    {t('scheduledTimes.when')}
+                    {t('studio:scheduledTimes.when')}
                   </span>
                   {formatScheduleWindow(
                     selectedShow.startAt,
@@ -230,7 +230,7 @@ export function ScheduledTimes({
                 {selectedShow.location ? (
                   <div>
                     <span className="text-foreground-secondary block text-xs uppercase">
-                      {t('scheduledTimes.location')}
+                      {t('studio:scheduledTimes.location')}
                     </span>
                     {selectedShow.location}
                   </div>
@@ -242,7 +242,7 @@ export function ScheduledTimes({
                 </p>
               ) : (
                 <p className="text-foreground-secondary text-sm">
-                  {t('scheduledTimes.showDetailsWillAppearHere')}
+                  {t('studio:scheduledTimes.showDetailsWillAppearHere')}
                 </p>
               )}
             </div>
@@ -254,10 +254,10 @@ export function ScheduledTimes({
                   onClick={() => setSelectedShow(null)}
                   variant="secondary"
                 >
-                  {t('scheduledTimes.openShow')}
+                  {t('studio:scheduledTimes.openShow')}
                 </ButtonLink>
               ) : null}
-              <Dialog.Close>{t('scheduledTimes.close')}</Dialog.Close>
+              <Dialog.Close>{t('studio:scheduledTimes.close')}</Dialog.Close>
             </Dialog.Actions>
           </>
         ) : null}

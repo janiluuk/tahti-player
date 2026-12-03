@@ -4,6 +4,7 @@ import {
   createInjectedStorage,
 } from '@tahti-player/auth-session';
 
+import { preferTokenAuth } from '../lib/authTokenPreference';
 import { getNativeAuthStorage } from '../lib/nativeAuthStorage';
 import { apiBase } from './http';
 
@@ -42,7 +43,10 @@ export function startAuthSession(): Promise<boolean> {
   const auth = getAuthSession();
   auth.start();
   if (!restored) {
-    restored = auth.restore().catch(() => false);
+    restored =
+      !usesNativeAuthStorage() && preferTokenAuth()
+        ? auth.refresh().then(Boolean, () => false)
+        : auth.restore().catch(() => false);
   }
   return restored;
 }

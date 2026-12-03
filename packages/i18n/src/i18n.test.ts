@@ -1,11 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import i18n, { loadAdminNamespace } from './i18n';
+import i18n, { loadAdminNamespace, loadStudioNamespace } from './i18n';
 import { localeLoaders } from './lazyLocales';
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from './locales';
 import admin_en_US from './locales/admin/en_US.json';
 import admin_fi_FI from './locales/admin/fi_FI.json';
 import fi_FI from './locales/fi_FI.json';
+import studio_en_US from './locales/studio/en_US.json';
+import studio_fi_FI from './locales/studio/fi_FI.json';
 
 describe('lazy locale loading', () => {
   afterEach(async () => {
@@ -56,6 +58,22 @@ describe('lazy locale loading', () => {
     await i18n.changeLanguage('de_DE');
     expect(i18n.t('admin:adminNav.sections')).toBe(
       admin_en_US.adminNav.sections,
+    );
+  });
+
+  it('loads the studio namespace only on request, then for every switch', async () => {
+    expect(i18n.hasResourceBundle(DEFAULT_LOCALE, 'studio')).toBe(false);
+    await loadStudioNamespace();
+    expect(i18n.t('studio:studioHub.recentActivity')).toBe(
+      studio_en_US.studioHub.recentActivity,
+    );
+    await i18n.changeLanguage('fi_FI');
+    expect(i18n.t('studio:studioHub.recentActivity')).toBe(
+      studio_fi_FI.studioHub.recentActivity,
+    );
+    await i18n.changeLanguage('de_DE');
+    expect(i18n.t('studio:studioHub.recentActivity')).toBe(
+      studio_en_US.studioHub.recentActivity,
     );
   });
 });

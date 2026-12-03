@@ -12,6 +12,8 @@ import admin_fi_FI from './locales/admin/fi_FI.json';
 import de_DE from './locales/de_DE.json';
 import en_US from './locales/en_US.json';
 import fi_FI from './locales/fi_FI.json';
+import studio_en_US from './locales/studio/en_US.json';
+import studio_fi_FI from './locales/studio/fi_FI.json';
 
 function collectKeys(value: unknown, prefix = ''): string[] {
   if (value && typeof value === 'object' && !Array.isArray(value)) {
@@ -60,6 +62,23 @@ describe('admin namespace', () => {
   });
 });
 
+describe('studio namespace', () => {
+  it('shares no key with the web or admin namespaces', () => {
+    const taken = new Set([
+      ...collectKeys(en_US.web),
+      ...collectKeys(admin_en_US),
+    ]);
+    expect(collectKeys(studio_en_US).filter((key) => taken.has(key))).toEqual(
+      [],
+    );
+  });
+
+  it('is not part of any bundled locale catalog', () => {
+    expect(Object.keys(en_US)).not.toContain('studio');
+    expect(Object.keys(fi_FI)).not.toContain('studio');
+  });
+});
+
 describe('Finnish catalog', () => {
   it('covers every English key', () => {
     const englishKeys = collectKeys(en_US);
@@ -88,6 +107,17 @@ describe('Finnish catalog', () => {
       [],
     );
     expect(finnishAdmin.filter((key) => !englishAdmin.includes(key))).toEqual(
+      [],
+    );
+  });
+
+  it('has the same studio keys as English', () => {
+    const englishStudio = collectKeys(studio_en_US);
+    const finnishStudio = collectKeys(studio_fi_FI);
+    expect(englishStudio.filter((key) => !finnishStudio.includes(key))).toEqual(
+      [],
+    );
+    expect(finnishStudio.filter((key) => !englishStudio.includes(key))).toEqual(
       [],
     );
   });

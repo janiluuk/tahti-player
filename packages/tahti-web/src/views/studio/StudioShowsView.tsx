@@ -34,7 +34,7 @@ import { StudioPanel } from '../../components/StudioPanel';
 import { webT } from '../../lib/webT';
 
 export function StudioShowsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const [shows, setShows] = useState<StudioShowSeries[]>([]);
   const [episodeCounts, setEpisodeCounts] = useState<Record<string, number>>(
@@ -174,8 +174,8 @@ export function StudioShowsView() {
                   placeholder={t('studioShows.descriptionPlaceholder')}
                 />
                 <ShowImagePicker
-                  label={t('studioShowsView.showThumbnail')}
-                  description={t('studioShowsView.jpegPngWebpOrGif')}
+                  label={t('studio:studioShowsView.showThumbnail')}
+                  description={t('studio:studioShowsView.jpegPngWebpOrGif')}
                   value={thumbnailUrl}
                   file={thumbnailFile}
                   onFile={(file) => {
@@ -185,8 +185,8 @@ export function StudioShowsView() {
                   onUrlChange={setThumbnailUrl}
                 />
                 <ShowImagePicker
-                  label={t('studioShowsView.showBackdrop')}
-                  description={t('studioShowsView.wideJpegPngWebpOr')}
+                  label={t('studio:studioShowsView.showBackdrop')}
+                  description={t('studio:studioShowsView.wideJpegPngWebpOr')}
                   value={backdropUrl}
                   file={backdropFile}
                   onFile={(file) => {
@@ -288,7 +288,7 @@ export function StudioShowsView() {
                         variant="secondary"
                         onClick={() => setQuery('')}
                       >
-                        {t('studioShowsView.clearSearch')}
+                        {t('studio:studioShowsView.clearSearch')}
                       </Button>
                     }
                   />
@@ -319,7 +319,7 @@ function ShowRow({
   show: StudioShowSeries;
   episodeCount: number;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   return (
     <li className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm">
       <MediaArtwork
@@ -352,11 +352,11 @@ function ShowRow({
         params={{ id: show.id }}
         size="sm"
         variant="secondary"
-        aria-label={t('studioShowsViewLabels.manageTitle', {
+        aria-label={t('studio:studioShowsViewLabels.manageTitle', {
           title: show.title,
         })}
       >
-        {t('studioShowsView.manage')}
+        {t('studio:studioShowsView.manage')}
       </ButtonLink>
     </li>
   );

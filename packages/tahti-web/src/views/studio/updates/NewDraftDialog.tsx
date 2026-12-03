@@ -15,7 +15,7 @@ export function NewDraftDialog({
   onClose: () => void;
   onSaved: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [subject, setSubject] = useState('');
   const [body, setBody] = useState('');
   const [fansOnly, setFansOnly] = useState(false);
@@ -57,19 +57,19 @@ export function NewDraftDialog({
         <Dialog.Title>
           <span className="inline-flex items-center gap-2">
             <SendIcon size={18} aria-hidden />
-            {t('newDraft.newDraft')}
+            {t('studio:newDraft.newDraft')}
           </span>
         </Dialog.Title>
         <div className="mt-4 flex flex-col gap-3">
           <Input
-            label={t('newDraft.subject')}
+            label={t('studio:newDraft.subject')}
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             autoFocus
           />
           <Textarea
             submitOnModEnter
-            label={t('newDraft.bodyMarkdown')}
+            label={t('studio:newDraft.bodyMarkdown')}
             tone="secondary"
             value={body}
             onChange={(e) => setBody(e.target.value)}
@@ -77,21 +77,21 @@ export function NewDraftDialog({
             required
           />
           <div className="flex items-center justify-between gap-3 text-sm">
-            <span>{t('newDraft.fansSubscribersOnly')}</span>
+            <span>{t('studio:newDraft.fansSubscribersOnly')}</span>
             <Toggle
-              label={t('newDraft.fansSubscribersOnly')}
+              label={t('studio:newDraft.fansSubscribersOnly')}
               checked={fansOnly}
               onChange={setFansOnly}
             />
           </div>
         </div>
         <Dialog.Actions>
-          <Dialog.Close>{t('newDraft.cancel')}</Dialog.Close>
+          <Dialog.Close>{t('studio:newDraft.cancel')}</Dialog.Close>
           <SaveButton
             type="submit"
             disabled={!subject.trim() || !body.trim()}
             saving={busy}
-            label={t('newDraft.saveDraft')}
+            label={t('studio:newDraft.saveDraft')}
           />
         </Dialog.Actions>
       </form>

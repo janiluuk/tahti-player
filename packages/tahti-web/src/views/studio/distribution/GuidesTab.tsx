@@ -15,12 +15,12 @@ import {
 import { GuideDetail } from './GuideDetail';
 
 export function GuidesTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [selectedGuide, setSelectedGuide] = useState('musicbrainz');
   return (
     <div className="flex flex-col gap-4 text-xs">
       <SelectableTiles
-        aria-label={t('distributionGuides.distributionGuides')}
+        aria-label={t('studio:distributionGuides.distributionGuides')}
         items={guideTiles(t)}
         selected={selectedGuide}
         onChange={setSelectedGuide}
@@ -32,7 +32,7 @@ export function GuidesTab() {
           title="MusicBrainz"
           steps={musicbrainzGuideSteps(t)}
           href={MUSICBRAINZ_SUBMIT_URL}
-          linkLabel={t('guidesTabBatch30.openMusicBrainzEditor')}
+          linkLabel={t('studio:guidesTabBatch30.openMusicBrainzEditor')}
         />
       )}
       {selectedGuide === 'discogs' && (
@@ -40,32 +40,32 @@ export function GuidesTab() {
           title="Discogs"
           steps={discogsGuideSteps(t)}
           href={DISCOGS_SUBMIT_URL}
-          linkLabel={t('guidesTabBatch30.searchDiscogs')}
+          linkLabel={t('studio:guidesTabBatch30.searchDiscogs')}
         />
       )}
       {selectedGuide === 'upc' && (
         <GuideDetail
           title="UPC / EAN"
           steps={[
-            t('guidesTabBatch30.upcStepBarcode'),
-            t('guidesTabBatch30.upcStepSave'),
-            t('guidesTabBatch30.upcStepIsrc'),
+            t('studio:guidesTabBatch30.upcStepBarcode'),
+            t('studio:guidesTabBatch30.upcStepSave'),
+            t('studio:guidesTabBatch30.upcStepIsrc'),
           ]}
         />
       )}
       {selectedGuide === 'automation' && (
         <GuideDetail
-          title={t('distributionGuides.automation')}
+          title={t('studio:distributionGuides.automation')}
           steps={[
-            t('guidesTabBatch30.automationStepExport'),
-            t('guidesTabBatch30.automationStepPrefill'),
-            t('guidesTabBatch30.automationStepDelivery'),
+            t('studio:guidesTabBatch30.automationStepExport'),
+            t('studio:guidesTabBatch30.automationStepPrefill'),
+            t('studio:guidesTabBatch30.automationStepDelivery'),
           ]}
         />
       )}
       <div>
         <p className="mb-1 font-medium">
-          {t('distributionGuides.postReleaseClaimLinks')}
+          {t('studio:distributionGuides.postReleaseClaimLinks')}
         </p>
         <ul className="list-inside list-disc">
           {POST_RELEASE_CLAIM_LINKS.map((link) => (
@@ -77,7 +77,7 @@ export function GuidesTab() {
       </div>
       <div>
         <p className="mb-1 font-medium">
-          {t('distributionGuides.collectingSocieties')}
+          {t('studio:distributionGuides.collectingSocieties')}
         </p>
         <ul className="list-inside list-disc">
           {collectingSocietyPointers(t).map((society) => (

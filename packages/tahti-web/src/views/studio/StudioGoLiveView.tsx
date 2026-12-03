@@ -59,7 +59,7 @@ function NextStepFooter({
   step: GoLiveStepId;
   onNext: (step: GoLiveStepId) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const next = nextGoLiveStep(step);
   if (!next) {
     return (
@@ -96,7 +96,7 @@ function StepPanel({
   state: GoLiveState;
   onNext: (step: GoLiveStepId) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const footer = <NextStepFooter step={step} onNext={onNext} />;
 
   if (step === 'show-info') {
@@ -148,7 +148,7 @@ function StepPanel({
 }
 
 function GoLiveSkeleton() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   return (
     <div
       aria-busy="true"
@@ -179,7 +179,7 @@ function GoLiveSkeleton() {
 }
 
 export function StudioGoLiveView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const state = useGoLiveState();
   const navigate = useNavigate();
   const search = useRouterState({
@@ -378,7 +378,9 @@ export function StudioGoLiveView() {
             onClose={() => setHelpOpen(false)}
             className="max-w-lg"
           >
-            <Dialog.Title>{t('goLive.howBroadcastingWorksHere')}</Dialog.Title>
+            <Dialog.Title>
+              {t('studio:goLive.howBroadcastingWorksHere')}
+            </Dialog.Title>
             <div className="text-foreground-secondary mt-3 flex flex-col gap-3 text-sm leading-relaxed">
               <p>{t('goLivePage.help.connect')}</p>
               <p>{t('goLivePage.help.obs')}</p>

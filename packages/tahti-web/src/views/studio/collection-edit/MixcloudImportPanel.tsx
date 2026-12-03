@@ -24,11 +24,11 @@ import { toastWithUndo } from '../../../lib/undoToast';
 
 type Mode = 'search' | 'mine' | 'profile';
 
-function modes(t: TFunction<'web'>) {
+function modes(t: TFunction<['web', 'studio']>) {
   return [
-    { id: 'search', label: t('mixcloudImportPanel.searchMixcloud') },
-    { id: 'mine', label: t('mixcloudImportPanel.yourMixes') },
-    { id: 'profile', label: t('mixcloudImportPanel.byProfileUrl') },
+    { id: 'search', label: t('studio:mixcloudImportPanel.searchMixcloud') },
+    { id: 'mine', label: t('studio:mixcloudImportPanel.yourMixes') },
+    { id: 'profile', label: t('studio:mixcloudImportPanel.byProfileUrl') },
   ] as const;
 }
 
@@ -50,7 +50,7 @@ export function MixcloudImportPanel({
     soundId: string,
   ) => Promise<{ ok: true } | { ok: false; error: string }>;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [mode, setMode] = useState<Mode>('search');
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<MixcloudCloudcast[] | null>(null);
@@ -111,12 +111,12 @@ export function MixcloudImportPanel({
 
   return (
     <StudioPanel
-      title={t('mixcloudImport.addFromMixcloud')}
-      description={t('mixcloudImport.cloudcastsAreEmbeddedFromMixcloud')}
+      title={t('studio:mixcloudImport.addFromMixcloud')}
+      description={t('studio:mixcloudImport.cloudcastsAreEmbeddedFromMixcloud')}
     >
       <div className="flex flex-col gap-3">
         <SegmentedControl
-          aria-label={t('mixcloudImport.mixcloudSource')}
+          aria-label={t('studio:mixcloudImport.mixcloudSource')}
           options={modes(t)}
           value={mode}
           onChange={switchMode}
@@ -139,8 +139,8 @@ export function MixcloudImportPanel({
               onChange={(event) => setQuery(event.target.value)}
               aria-label={
                 mode === 'profile'
-                  ? t('mixcloudImportPanelStates.mixcloudProfileUrl')
-                  : t('mixcloudImportPanelStates.searchMixcloud')
+                  ? t('studio:mixcloudImportPanelStates.mixcloudProfileUrl')
+                  : t('studio:mixcloudImportPanelStates.searchMixcloud')
               }
               placeholder={
                 mode === 'profile'
@@ -150,8 +150,8 @@ export function MixcloudImportPanel({
             />
             <Button type="submit" disabled={busy || !query.trim()}>
               {busy
-                ? t('mixcloudImportPanelStates.looking')
-                : t('mixcloudImportPanelStates.find')}
+                ? t('studio:mixcloudImportPanelStates.looking')
+                : t('studio:mixcloudImportPanelStates.find')}
             </Button>
           </form>
         ) : null}
@@ -159,13 +159,13 @@ export function MixcloudImportPanel({
           <PageEmpty
             title={
               mode === 'mine'
-                ? t('mixcloudImportPanelStates.noMixesFoundAddYour')
-                : t('mixcloudImportPanelStates.noCloudcastsFound')
+                ? t('studio:mixcloudImportPanelStates.noMixesFoundAddYour')
+                : t('studio:mixcloudImportPanelStates.noCloudcastsFound')
             }
           />
         ) : (
           <ul
-            aria-label={t('mixcloudImport.mixcloudCloudcasts')}
+            aria-label={t('studio:mixcloudImport.mixcloudCloudcasts')}
             className="flex flex-col gap-2"
           >
             {results.map((cloudcast) => (
@@ -201,8 +201,8 @@ export function MixcloudImportPanel({
                   {added.has(cloudcast.url)
                     ? 'Added'
                     : addingUrl === cloudcast.url
-                      ? t('mixcloudImportPanelStates.adding')
-                      : t('mixcloudImportPanelStates.add')}
+                      ? t('studio:mixcloudImportPanelStates.adding')
+                      : t('studio:mixcloudImportPanelStates.add')}
                 </Button>
               </li>
             ))}

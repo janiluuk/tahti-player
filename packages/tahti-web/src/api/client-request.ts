@@ -1,3 +1,4 @@
+import { preferTokenAuth } from '../lib/authTokenPreference';
 import { apiErrorDetail, type ApiErrorBody } from './api-error-detail';
 import { getAuthSession } from './auth-session-client';
 import { cachedGet, clearGetCache } from './getCache';
@@ -46,17 +47,20 @@ async function requestJsonUncached<T>(
     path.startsWith('/api/auth/token/refresh') ||
     path.startsWith('/api/auth/logout') ||
     path.startsWith('/api/auth/register');
-  const res = skipAuthRefresh
-    ? await fetch(url, {
-        credentials: 'include',
-        ...rest,
-        headers,
-      })
-    : await getAuthSession().fetchWithAuth(url, {
-        credentials: 'include',
-        ...rest,
-        headers,
-      });
+  const session = getAuthSession();
+  const send = (credentials: RequestCredentials) =>
+    skipAuthRefresh
+      ? fetch(url, { credentials, ...rest, headers })
+      : session.fetchWithAuth(url, { credentials, ...rest, headers });
+  const bearerOnly =
+    !skipAuthRefresh &&
+    !rest.credentials &&
+    preferTokenAuth() &&
+    session.getAccessToken() !== null;
+  let res = await send(bearerOnly ? 'omit' : 'include');
+  if (bearerOnly && res.status === 401) {
+    res = await send('include');
+  }
   if (!res.ok) {
     let detail = `${path} → ${res.status}`;
     let code: string | undefined;

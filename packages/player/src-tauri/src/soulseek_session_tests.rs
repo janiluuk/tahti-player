@@ -57,7 +57,13 @@ async fn read_frame_raw(stream: &mut TcpStream) -> Option<Vec<u8>> {
 }
 
 fn login_ok() -> Vec<u8> {
-    message(1).u8(1).string("Welcome").ip(Ipv4Addr::LOCALHOST).string("").u8(0).frame()
+    message(1)
+        .u8(1)
+        .string("Welcome")
+        .ip(Ipv4Addr::LOCALHOST)
+        .string("")
+        .u8(0)
+        .frame()
 }
 
 fn results(token: u32) -> Vec<u8> {
@@ -93,7 +99,10 @@ async fn serve_peer(mut stream: TcpStream, fake: Fake, client_port: u16) {
                 let filename = reader.string().unwrap();
                 fake.queued.lock().unwrap().push(filename.clone());
                 if fake.deny {
-                    let denied = message(UPLOAD_DENIED).string(&filename).string("Banned").frame();
+                    let denied = message(UPLOAD_DENIED)
+                        .string(&filename)
+                        .string("Banned")
+                        .frame();
                     stream.write_all(&denied).await.unwrap();
                     continue;
                 }
@@ -117,8 +126,13 @@ async fn serve_peer(mut stream: TcpStream, fake: Fake, client_port: u16) {
 }
 
 async fn send_file(fake: Fake, client_port: u16) {
-    let mut stream = TcpStream::connect(("127.0.0.1", client_port)).await.unwrap();
-    stream.write_all(&protocol::peer_init(PEER, "F", 0)).await.unwrap();
+    let mut stream = TcpStream::connect(("127.0.0.1", client_port))
+        .await
+        .unwrap();
+    stream
+        .write_all(&protocol::peer_init(PEER, "F", 0))
+        .await
+        .unwrap();
     stream.write_all(&77u32.to_le_bytes()).await.unwrap();
     let mut offset = [0u8; 8];
     stream.read_exact(&mut offset).await.unwrap();
@@ -179,8 +193,11 @@ async fn start(fake: Fake) -> String {
                             let port = *client_port.lock().unwrap();
                             match fake.mode {
                                 PeerMode::Direct => {
-                                    let mut peer = TcpStream::connect(("127.0.0.1", port)).await.unwrap();
-                                    peer.write_all(&protocol::peer_init(PEER, "P", 0)).await.unwrap();
+                                    let mut peer =
+                                        TcpStream::connect(("127.0.0.1", port)).await.unwrap();
+                                    peer.write_all(&protocol::peer_init(PEER, "P", 0))
+                                        .await
+                                        .unwrap();
                                     peer.write_all(&results(token)).await.unwrap();
                                     tokio::time::sleep(Duration::from_millis(200)).await;
                                 }
@@ -198,7 +215,10 @@ async fn start(fake: Fake) -> String {
                                     socket.write_all(&connect).await.unwrap();
                                     let (mut peer, _) = relay.accept().await.unwrap();
                                     let body = read_frame_raw(&mut peer).await.unwrap();
-                                    assert_eq!(parse_init(&body).unwrap(), InitMessage::Pierce { token: 4242 });
+                                    assert_eq!(
+                                        parse_init(&body).unwrap(),
+                                        InitMessage::Pierce { token: 4242 }
+                                    );
                                     peer.write_all(&results(token)).await.unwrap();
                                     tokio::time::sleep(Duration::from_millis(200)).await;
                                 }
@@ -234,9 +254,15 @@ fn config(server: String) -> SessionConfig {
 #[tokio::test]
 async fn search_collects_audio_results_from_a_peer_that_connects_to_us() {
     let server = start(Fake::new(PeerMode::Direct)).await;
-    let found = search(&config(server), "artist song", Duration::from_secs(2), 50, &CancellationToken::new())
-        .await
-        .unwrap();
+    let found = search(
+        &config(server),
+        "artist song",
+        Duration::from_secs(2),
+        50,
+        &CancellationToken::new(),
+    )
+    .await
+    .unwrap();
     assert_eq!(
         found,
         vec![SoulseekSearchResult {
@@ -255,9 +281,15 @@ async fn search_collects_audio_results_from_a_peer_that_connects_to_us() {
 #[tokio::test]
 async fn search_reaches_a_firewalled_peer_through_connect_to_peer() {
     let server = start(Fake::new(PeerMode::Firewalled)).await;
-    let found = search(&config(server), "artist song", Duration::from_secs(2), 1, &CancellationToken::new())
-        .await
-        .unwrap();
+    let found = search(
+        &config(server),
+        "artist song",
+        Duration::from_secs(2),
+        1,
+        &CancellationToken::new(),
+    )
+    .await
+    .unwrap();
     assert_eq!(found.len(), 1);
     assert_eq!(found[0].filename, REMOTE_FILE);
 }
@@ -272,9 +304,15 @@ async fn search_reports_a_rejected_login() {
         let reply = message(1).u8(0).string("INVALIDPASS").frame();
         socket.write_all(&reply).await.unwrap();
     });
-    let error = search(&config(address), "query", Duration::from_secs(1), 10, &CancellationToken::new())
-        .await
-        .unwrap_err();
+    let error = search(
+        &config(address),
+        "query",
+        Duration::from_secs(1),
+        10,
+        &CancellationToken::new(),
+    )
+    .await
+    .unwrap_err();
     assert_eq!(error.code(), "invalid-password");
 }
 
@@ -321,7 +359,10 @@ async fn download_keeps_existing_files() {
     .await
     .unwrap();
     assert_eq!(path, dir.path().join("01 Song (2).flac"));
-    assert_eq!(std::fs::read(dir.path().join("01 Song.flac")).unwrap(), b"mine");
+    assert_eq!(
+        std::fs::read(dir.path().join("01 Song.flac")).unwrap(),
+        b"mine"
+    );
 }
 
 #[tokio::test]
@@ -356,7 +397,11 @@ async fn cancelling_a_download_removes_the_partial_file() {
     let watched = dir.path().to_path_buf();
     tokio::spawn(async move {
         let partial = watched.join(".01 Song.flac.part");
-        while std::fs::metadata(&partial).map(|meta| meta.len()).unwrap_or(0) < 70_000 {
+        while std::fs::metadata(&partial)
+            .map(|meta| meta.len())
+            .unwrap_or(0)
+            < 70_000
+        {
             tokio::time::sleep(Duration::from_millis(20)).await;
         }
         trigger.cancel();
@@ -379,8 +424,14 @@ async fn cancelling_a_download_removes_the_partial_file() {
 
 #[test]
 fn local_file_names_cannot_leave_the_download_folder() {
-    assert_eq!(local_file_name("@@a\\b\\..\\..\\x.mp3").as_deref(), Some("x.mp3"));
-    assert_eq!(local_file_name("dir/../.hidden.mp3").as_deref(), Some("hidden.mp3"));
+    assert_eq!(
+        local_file_name("@@a\\b\\..\\..\\x.mp3").as_deref(),
+        Some("x.mp3")
+    );
+    assert_eq!(
+        local_file_name("dir/../.hidden.mp3").as_deref(),
+        Some("hidden.mp3")
+    );
     assert_eq!(local_file_name("a\\b:c?.mp3").as_deref(), Some("b_c_.mp3"));
     assert_eq!(local_file_name("a\\.."), None);
     assert_eq!(local_file_name("a\\"), None);

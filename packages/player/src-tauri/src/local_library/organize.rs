@@ -127,15 +127,30 @@ struct Source {
 pub(crate) fn clean(part: &str) -> String {
     let replaced: String = part
         .chars()
-        .map(|c| if c.is_control() || "/\\:*?\"<>|".contains(c) { '_' } else { c })
+        .map(|c| {
+            if c.is_control() || "/\\:*?\"<>|".contains(c) {
+                '_'
+            } else {
+                c
+            }
+        })
         .collect();
     let trimmed = replaced.trim_matches(|c: char| c == '.' || c.is_whitespace());
-    trimmed.chars().take(120).collect::<String>().trim_end().to_string()
+    trimmed
+        .chars()
+        .take(120)
+        .collect::<String>()
+        .trim_end()
+        .to_string()
 }
 
 fn or_unknown(value: &str, fallback: &str) -> String {
     let cleaned = clean(value);
-    if cleaned.is_empty() { fallback.to_string() } else { cleaned }
+    if cleaned.is_empty() {
+        fallback.to_string()
+    } else {
+        cleaned
+    }
 }
 
 /// Renders `template` for one track. `/` in the template separates folders;
@@ -148,10 +163,21 @@ fn render(template: &str, source: &Source) -> Option<PathBuf> {
     } else {
         or_unknown(&source.album_artist, "Unknown Artist")
     };
-    let number = |n: Option<i64>| n.filter(|n| *n > 0).map(|n| format!("{n:02}")).unwrap_or_default();
-    let disc = source.disc_no.filter(|d| *d > 1).map(|d| format!("{d}-")).unwrap_or_default();
+    let number = |n: Option<i64>| {
+        n.filter(|n| *n > 0)
+            .map(|n| format!("{n:02}"))
+            .unwrap_or_default()
+    };
+    let disc = source
+        .disc_no
+        .filter(|d| *d > 1)
+        .map(|d| format!("{d}-"))
+        .unwrap_or_default();
     let mut path = PathBuf::new();
-    let segments: Vec<&str> = template.split('/').filter(|s| !s.trim().is_empty()).collect();
+    let segments: Vec<&str> = template
+        .split('/')
+        .filter(|s| !s.trim().is_empty())
+        .collect();
     if segments.is_empty() {
         return None;
     }
@@ -163,7 +189,14 @@ fn render(template: &str, source: &Source) -> Option<PathBuf> {
             .replace("{title}", &or_unknown(&source.title, "Untitled"))
             .replace("{track}", &number(source.track_no))
             .replace("{disc}", &disc)
-            .replace("{year}", &source.year.filter(|y| *y > 0).map(|y| y.to_string()).unwrap_or_default())
+            .replace(
+                "{year}",
+                &source
+                    .year
+                    .filter(|y| *y > 0)
+                    .map(|y| y.to_string())
+                    .unwrap_or_default(),
+            )
             .replace("{genre}", &or_unknown(&source.genre, "Unknown Genre"));
         // A blank {track} leaves a dangling " - " at the start.
         let text = text.trim_start_matches([' ', '-', '_']).to_string();
@@ -184,7 +217,10 @@ fn render(template: &str, source: &Source) -> Option<PathBuf> {
 }
 
 fn with_suffix(path: &Path, n: usize) -> PathBuf {
-    let stem = path.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+    let stem = path
+        .file_stem()
+        .map(|s| s.to_string_lossy().into_owned())
+        .unwrap_or_default();
     let name = match path.extension() {
         Some(ext) => format!("{stem} ({n}).{}", ext.to_string_lossy()),
         None => format!("{stem} ({n})"),
@@ -222,8 +258,11 @@ async fn load(pool: &SqlitePool, ids: &[String]) -> Result<Vec<Source>, String> 
         })
         .collect();
     // Plan in the caller's order so suffixes are assigned predictably.
-    let position: std::collections::HashMap<&str, usize> =
-        ids.iter().enumerate().map(|(i, id)| (id.as_str(), i)).collect();
+    let position: std::collections::HashMap<&str, usize> = ids
+        .iter()
+        .enumerate()
+        .map(|(i, id)| (id.as_str(), i))
+        .collect();
     sources.sort_by_key(|s| position.get(s.id.as_str()).copied().unwrap_or(usize::MAX));
     Ok(sources)
 }
@@ -233,7 +272,11 @@ async fn load(pool: &SqlitePool, ids: &[String]) -> Result<Vec<Source>, String> 
 pub type TrackTemplates = HashMap<String, String>;
 
 fn template_for<'a>(template: &'a str, overrides: &'a TrackTemplates, id: &str) -> &'a str {
-    overrides.get(id).map(String::as_str).filter(|t| !t.trim().is_empty()).unwrap_or(template)
+    overrides
+        .get(id)
+        .map(String::as_str)
+        .filter(|t| !t.trim().is_empty())
+        .unwrap_or(template)
 }
 
 fn plan_sources(
@@ -335,19 +378,46 @@ pub struct OrganizeOptions<'a> {
     pub mode: OrganizeMode,
 }
 
-pub async fn preview(pool: &SqlitePool, ids: &[String], options: &OrganizeOptions<'_>) -> Result<OrganizePlan, String> {
+pub async fn preview(
+    pool: &SqlitePool,
+    ids: &[String],
+    options: &OrganizeOptions<'_>,
+) -> Result<OrganizePlan, String> {
     Ok(plan(pool, ids, options).await?.0)
 }
 
-async fn plan(pool: &SqlitePool, ids: &[String], options: &OrganizeOptions<'_>) -> Result<(OrganizePlan, HashMap<String, Option<String>>), String> {
+async fn plan(
+    pool: &SqlitePool,
+    ids: &[String],
+    options: &OrganizeOptions<'_>,
+) -> Result<(OrganizePlan, HashMap<String, Option<String>>), String> {
     check_destination(options.destination)?;
     let sources = load(pool, ids).await?;
-    let roots_before: HashMap<String, Option<String>> = sources.iter().map(|s| (s.id.clone(), s.root_id.clone())).collect();
-    let watched: Vec<PathBuf> = list_roots(pool).await?.into_iter().map(|r| PathBuf::from(r.path)).collect();
-    let (destination, template, overrides) = (options.destination.to_path_buf(), options.template.to_string(), options.overrides.clone());
+    let roots_before: HashMap<String, Option<String>> = sources
+        .iter()
+        .map(|s| (s.id.clone(), s.root_id.clone()))
+        .collect();
+    let watched: Vec<PathBuf> = list_roots(pool)
+        .await?
+        .into_iter()
+        .map(|r| PathBuf::from(r.path))
+        .collect();
+    let (destination, template, overrides) = (
+        options.destination.to_path_buf(),
+        options.template.to_string(),
+        options.overrides.clone(),
+    );
     let (collision, mode) = (options.collision, options.mode);
     let plan = tauri::async_runtime::spawn_blocking(move || {
-        plan_sources(&sources, &destination, &template, &overrides, collision, &watched, mode)
+        plan_sources(
+            &sources,
+            &destination,
+            &template,
+            &overrides,
+            collision,
+            &watched,
+            mode,
+        )
     })
     .await
     .map_err(|e| e.to_string())?;
@@ -404,14 +474,20 @@ fn place(from: &Path, to: &Path, mode: OrganizeMode) -> Result<(), String> {
             }
             // Different volume: verified copy, then remove the original.
             copy_verified(from, to)?;
-            std::fs::remove_file(from).map_err(|e| format!("copied, but could not remove the original: {e}"))
+            std::fs::remove_file(from)
+                .map_err(|e| format!("copied, but could not remove the original: {e}"))
         }
     }
 }
 
 /// Runs the plan for `ids`. A move must be confirmed explicitly. The plan is
 /// rebuilt at apply time so it reflects the disk as it is now.
-pub async fn apply(pool: &SqlitePool, ids: &[String], options: &OrganizeOptions<'_>, confirmed: bool) -> Result<OrganizeResult, String> {
+pub async fn apply(
+    pool: &SqlitePool,
+    ids: &[String],
+    options: &OrganizeOptions<'_>,
+    confirmed: bool,
+) -> Result<OrganizeResult, String> {
     let mode = options.mode;
     if mode == OrganizeMode::Move && !confirmed {
         return Err("Moving files changes your originals and needs confirmation".into());
@@ -437,7 +513,10 @@ pub async fn apply(pool: &SqlitePool, ids: &[String], options: &OrganizeOptions<
             continue;
         }
         let text = to.to_string_lossy().into_owned();
-        let root_id = roots.iter().find(|r| to.starts_with(&r.path)).map(|r| r.id.clone());
+        let root_id = roots
+            .iter()
+            .find(|r| to.starts_with(&r.path))
+            .map(|r| r.id.clone());
         let updated = sqlx::query(
             "UPDATE library_tracks SET path=?, folder=?, root_id=?, available=1, unavailable_since=NULL, mtime=NULL WHERE id=?",
         )
@@ -469,7 +548,11 @@ pub async fn apply(pool: &SqlitePool, ids: &[String], options: &OrganizeOptions<
         }
     }
     if !steps.is_empty() {
-        result.undo = Some(OrganizeUndo { mode, destination: options.destination.to_string_lossy().into_owned(), steps });
+        result.undo = Some(OrganizeUndo {
+            mode,
+            destination: options.destination.to_string_lossy().into_owned(),
+            steps,
+        });
     }
     Ok(result)
 }
@@ -497,20 +580,25 @@ pub async fn undo(pool: &SqlitePool, undo: &OrganizeUndo) -> Result<OrganizeResu
     let mut result = OrganizeResult::default();
     for step in undo.steps.iter().rev() {
         let (from, to) = (PathBuf::from(&step.from), PathBuf::from(&step.to));
-        let current: Option<String> = sqlx::query_scalar("SELECT path FROM library_tracks WHERE id = ?")
-            .bind(&step.id)
-            .fetch_optional(pool)
-            .await
-            .map_err(|e| e.to_string())?;
+        let current: Option<String> =
+            sqlx::query_scalar("SELECT path FROM library_tracks WHERE id = ?")
+                .bind(&step.id)
+                .fetch_optional(pool)
+                .await
+                .map_err(|e| e.to_string())?;
         if current.as_deref() != Some(step.to.as_str()) || !to.is_file() {
             result.skipped += 1;
-            result.errors.push(format!("{}: changed since it was organized", step.to));
+            result
+                .errors
+                .push(format!("{}: changed since it was organized", step.to));
             continue;
         }
         let restored = {
             let (from, to, mode) = (from.clone(), to.clone(), undo.mode);
             tauri::async_runtime::spawn_blocking(move || match mode {
-                OrganizeMode::Move if from.exists() => Err("the original location is taken".to_string()),
+                OrganizeMode::Move if from.exists() => {
+                    Err("the original location is taken".to_string())
+                }
                 OrganizeMode::Move => place(&to, &from, OrganizeMode::Move),
                 OrganizeMode::Copy if !from.is_file() => Err("the original is gone".to_string()),
                 OrganizeMode::Copy => Ok(()),
@@ -540,7 +628,10 @@ pub async fn undo(pool: &SqlitePool, undo: &OrganizeUndo) -> Result<OrganizeResu
         }
         if undo.mode == OrganizeMode::Copy {
             if let Err(error) = std::fs::remove_file(&to) {
-                result.errors.push(format!("{}: catalog restored, but the copy could not be removed: {error}", step.to));
+                result.errors.push(format!(
+                    "{}: catalog restored, but the copy could not be removed: {error}",
+                    step.to
+                ));
             }
         }
         remove_empty_folders(to.parent(), &destination);
@@ -552,12 +643,17 @@ pub async fn undo(pool: &SqlitePool, undo: &OrganizeUndo) -> Result<OrganizeResu
 /// Asks for the destination folder; `None` if cancelled.
 #[tauri::command]
 #[specta::specta]
-pub async fn library_organize_pick_destination(app: tauri::AppHandle) -> Result<Option<String>, String> {
+pub async fn library_organize_pick_destination(
+    app: tauri::AppHandle,
+) -> Result<Option<String>, String> {
     use tauri_plugin_dialog::DialogExt;
-    let picked = tauri::async_runtime::spawn_blocking(move || app.dialog().file().blocking_pick_folder())
-        .await
-        .map_err(|e| e.to_string())?;
-    Ok(picked.and_then(|p| p.into_path().ok()).map(|p| p.to_string_lossy().into_owned()))
+    let picked =
+        tauri::async_runtime::spawn_blocking(move || app.dialog().file().blocking_pick_folder())
+            .await
+            .map_err(|e| e.to_string())?;
+    Ok(picked
+        .and_then(|p| p.into_path().ok())
+        .map(|p| p.to_string_lossy().into_owned()))
 }
 
 #[tauri::command]
@@ -572,7 +668,13 @@ pub async fn library_organize_preview(
     track_templates: Option<TrackTemplates>,
 ) -> Result<OrganizePlan, String> {
     let overrides = track_templates.unwrap_or_default();
-    let options = OrganizeOptions { destination: Path::new(&destination), template: &template, overrides: &overrides, collision, mode };
+    let options = OrganizeOptions {
+        destination: Path::new(&destination),
+        template: &template,
+        overrides: &overrides,
+        collision,
+        mode,
+    };
     preview(&pool(&app).await?, &ids, &options).await
 }
 
@@ -589,14 +691,23 @@ pub async fn library_organize_apply(
     track_templates: Option<TrackTemplates>,
 ) -> Result<OrganizeResult, String> {
     let overrides = track_templates.unwrap_or_default();
-    let options = OrganizeOptions { destination: Path::new(&destination), template: &template, overrides: &overrides, collision, mode };
+    let options = OrganizeOptions {
+        destination: Path::new(&destination),
+        template: &template,
+        overrides: &overrides,
+        collision,
+        mode,
+    };
     apply(&pool(&app).await?, &ids, &options, confirmed).await
 }
 
 /// Undoes an organize with the `undo` its result returned.
 #[tauri::command]
 #[specta::specta]
-pub async fn library_organize_undo(app: tauri::AppHandle, undo: OrganizeUndo) -> Result<OrganizeResult, String> {
+pub async fn library_organize_undo(
+    app: tauri::AppHandle,
+    undo: OrganizeUndo,
+) -> Result<OrganizeResult, String> {
     self::undo(&pool(&app).await?, &undo).await
 }
 

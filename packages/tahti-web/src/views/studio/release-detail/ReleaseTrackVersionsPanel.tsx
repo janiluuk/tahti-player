@@ -28,7 +28,7 @@ function TrackVersions({
   releaseId: string;
   track: ReleaseTrack;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [versions, setVersions] = useState<ReleaseTrackVersion[] | null>(null);
   const [switchingId, setSwitchingId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
@@ -117,7 +117,7 @@ function TrackVersions({
               </span>
               {version.isActive ? (
                 <Badge variant="pill" color="green">
-                  {t('releaseTrackVersionsPanel.active')}
+                  {t('studio:releaseTrackVersionsPanel.active')}
                 </Badge>
               ) : version.status === 'READY' ? (
                 <Button
@@ -126,7 +126,7 @@ function TrackVersions({
                   disabled={switchingId !== null}
                   onClick={() => void activate(version.id)}
                 >
-                  {t('releaseTrackVersionsPanel.makeActive')}
+                  {t('studio:releaseTrackVersionsPanel.makeActive')}
                 </Button>
               ) : (
                 <Badge
@@ -134,8 +134,8 @@ function TrackVersions({
                   color={version.status === 'ERROR' ? 'red' : 'secondary'}
                 >
                   {version.status === 'ERROR'
-                    ? t('releaseTrackVersionsPanelStates.failed')
-                    : t('releaseTrackVersionsPanelStates.processing')}
+                    ? t('studio:releaseTrackVersionsPanelStates.failed')
+                    : t('studio:releaseTrackVersionsPanelStates.processing')}
                 </Badge>
               )}
             </li>
@@ -145,20 +145,25 @@ function TrackVersions({
       {adding ? (
         <div className="flex flex-col gap-2">
           <Input
-            label={t('releaseTrackVersionsPanel.versionLabel')}
+            label={t('studio:releaseTrackVersionsPanel.versionLabel')}
             placeholder={t('batch56.versionPlaceholder')}
             value={label}
             onChange={(event) => setLabel(event.target.value)}
           />
           <FilePicker
             labels={{
-              title: t('releaseTrackVersionsPanelLabels.newVersionOfTitle', {
-                title: track.title,
-              }),
-              description: t('releaseTrackVersionsPanelFields.wavFlacMp3AacOr'),
+              title: t(
+                'studio:releaseTrackVersionsPanelLabels.newVersionOfTitle',
+                {
+                  title: track.title,
+                },
+              ),
+              description: t(
+                'studio:releaseTrackVersionsPanelFields.wavFlacMp3AacOr',
+              ),
               browse: uploading
-                ? t('releaseTrackVersionsPanelStates.uploading')
-                : t('releaseTrackVersionsPanelStates.chooseAudioFile'),
+                ? t('studio:releaseTrackVersionsPanelStates.uploading')
+                : t('studio:releaseTrackVersionsPanelStates.chooseAudioFile'),
             }}
             accept={RELEASE_TRACK_VERSION_TYPES.join(',')}
             disabled={uploading}
@@ -171,7 +176,7 @@ function TrackVersions({
             disabled={uploading}
             onClick={() => setAdding(false)}
           >
-            {t('releaseTrackVersionsPanel.cancel')}
+            {t('studio:releaseTrackVersionsPanel.cancel')}
           </Button>
         </div>
       ) : (
@@ -181,7 +186,7 @@ function TrackVersions({
           className="self-start"
           onClick={() => setAdding(true)}
         >
-          {t('releaseTrackVersionsPanel.addAVersion')}
+          {t('studio:releaseTrackVersionsPanel.addAVersion')}
         </Button>
       )}
     </li>
@@ -196,18 +201,18 @@ export function ReleaseTrackVersionsPanel({
   releaseId: string;
   tracks: ReleaseTrack[];
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   return (
     <StudioPanel
-      title={t('releaseTrackVersionsPanel.trackVersions')}
+      title={t('studio:releaseTrackVersionsPanel.trackVersions')}
       description={t(
-        'releaseTrackVersionsPanel.earlierAndReplacementMastersOf',
+        'studio:releaseTrackVersionsPanel.earlierAndReplacementMastersOf',
       )}
     >
       {tracks.length === 0 ? (
         <PageEmpty
-          title={t('studioReleaseDetail.versionsEmptyTitle')}
-          description={t('studioReleaseDetail.versionsEmptyDescription')}
+          title={t('studio:studioReleaseDetail.versionsEmptyTitle')}
+          description={t('studio:studioReleaseDetail.versionsEmptyDescription')}
         />
       ) : (
         <ul

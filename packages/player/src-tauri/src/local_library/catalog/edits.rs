@@ -54,7 +54,10 @@ impl EditField {
     }
 
     fn is_number(self) -> bool {
-        matches!(self, EditField::Year | EditField::TrackNo | EditField::DiscNo)
+        matches!(
+            self,
+            EditField::Year | EditField::TrackNo | EditField::DiscNo
+        )
     }
 
     /// The value as stored, in the text form overrides use ('' = empty/NULL).
@@ -87,7 +90,11 @@ impl EditField {
                 let number: i64 = trimmed
                     .parse()
                     .map_err(|_| format!("\"{trimmed}\" is not a whole number."))?;
-                let (low, high) = if self == EditField::Year { (1000, 9999) } else { (0, 9999) };
+                let (low, high) = if self == EditField::Year {
+                    (1000, 9999)
+                } else {
+                    (0, 9999)
+                };
                 if !(low..=high).contains(&number) {
                     return Err(format!("Enter a number from {low} to {high}."));
                 }
@@ -165,7 +172,10 @@ pub(crate) async fn current_value(
         "SELECT title, COALESCE(CAST({} AS TEXT), '') FROM library_tracks WHERE id=?",
         field.column()
     );
-    let row = sqlx::query(&sql).bind(id).fetch_optional(&mut *conn).await?;
+    let row = sqlx::query(&sql)
+        .bind(id)
+        .fetch_optional(&mut *conn)
+        .await?;
     Ok(row.map(|row| (row.get::<String, _>(0), row.get::<String, _>(1))))
 }
 
@@ -178,9 +188,17 @@ pub(crate) async fn write_value(
     let sql = format!("UPDATE library_tracks SET {}=? WHERE id=?", field.column());
     if field.is_number() {
         let number = (!value.is_empty()).then(|| value.parse::<i64>().unwrap_or_default());
-        sqlx::query(&sql).bind(number).bind(id).execute(&mut *conn).await?;
+        sqlx::query(&sql)
+            .bind(number)
+            .bind(id)
+            .execute(&mut *conn)
+            .await?;
     } else {
-        sqlx::query(&sql).bind(value).bind(id).execute(&mut *conn).await?;
+        sqlx::query(&sql)
+            .bind(value)
+            .bind(id)
+            .execute(&mut *conn)
+            .await?;
     }
     Ok(())
 }
@@ -200,8 +218,10 @@ pub(crate) async fn set_override(
         }
         None => {
             sqlx::query("DELETE FROM library_track_overrides WHERE track_id=? AND field=?")
-                .bind(id).bind(field.column())
-                .execute(&mut *conn).await?;
+                .bind(id)
+                .bind(field.column())
+                .execute(&mut *conn)
+                .await?;
         }
     }
     Ok(())
@@ -226,7 +246,10 @@ pub(crate) async fn apply_edits_on(
     let mut changes = Vec::new();
     for id in ids {
         for (field, target) in &wanted {
-            let Some((title, current)) = current_value(conn, id, *field).await.map_err(|e| e.to_string())? else {
+            let Some((title, current)) = current_value(conn, id, *field)
+                .await
+                .map_err(|e| e.to_string())?
+            else {
                 continue;
             };
             let existing: Option<String> = sqlx::query_scalar(
@@ -238,7 +261,10 @@ pub(crate) async fn apply_edits_on(
             .await
             .map_err(|e| e.to_string())?;
             let (new_value, file_value) = match target {
-                Some(value) => (value.clone(), existing.clone().unwrap_or_else(|| current.clone())),
+                Some(value) => (
+                    value.clone(),
+                    existing.clone().unwrap_or_else(|| current.clone()),
+                ),
                 None => match &existing {
                     Some(extracted) => (extracted.clone(), extracted.clone()),
                     None => continue,
@@ -254,12 +280,18 @@ pub(crate) async fn apply_edits_on(
                 value: current,
                 extracted: existing,
             };
-            write_value(conn, id, *field, &new_value).await.map_err(|e| e.to_string())?;
+            write_value(conn, id, *field, &new_value)
+                .await
+                .map_err(|e| e.to_string())?;
             let extracted = will_override.then_some(file_value.as_str());
             set_override(conn, id, *field, &new_value, extracted)
                 .await
                 .map_err(|e| e.to_string())?;
-            changes.push(Change { snapshot, title, after: new_value });
+            changes.push(Change {
+                snapshot,
+                title,
+                after: new_value,
+            });
         }
     }
     Ok(changes)
@@ -275,7 +307,10 @@ pub async fn edit_preview(
     // Nothing is kept: the preview is the real edit, rolled back.
     tx.rollback().await.map_err(|e| e.to_string())?;
     let changes = changes?;
-    let changed: HashSet<&str> = changes.iter().map(|c| c.snapshot.track_id.as_str()).collect();
+    let changed: HashSet<&str> = changes
+        .iter()
+        .map(|c| c.snapshot.track_id.as_str())
+        .collect();
     Ok(EditPreview {
         tracks_changed: changed.len(),
         tracks_unchanged: ids.len().saturating_sub(changed.len()),
@@ -302,7 +337,10 @@ pub async fn apply_edits(
     let mut tx = pool.begin().await.map_err(|e| e.to_string())?;
     let changes = apply_edits_on(&mut tx, ids, edits).await?;
     tx.commit().await.map_err(|e| e.to_string())?;
-    let changed: HashSet<&str> = changes.iter().map(|c| c.snapshot.track_id.as_str()).collect();
+    let changed: HashSet<&str> = changes
+        .iter()
+        .map(|c| c.snapshot.track_id.as_str())
+        .collect();
     Ok(EditOutcome {
         tracks_changed: changed.len(),
         undo: changes.into_iter().map(|c| c.snapshot).collect(),
@@ -310,7 +348,10 @@ pub async fn apply_edits(
 }
 
 /// Puts fields back exactly as a previous `apply_edits` found them.
-pub async fn restore_edits(pool: &SqlitePool, snapshots: &[FieldSnapshot]) -> Result<usize, String> {
+pub async fn restore_edits(
+    pool: &SqlitePool,
+    snapshots: &[FieldSnapshot],
+) -> Result<usize, String> {
     let mut tx = pool.begin().await.map_err(|e| e.to_string())?;
     let mut restored = 0usize;
     // Each snapshot is the state before its own edit, and a track/field
@@ -326,9 +367,15 @@ pub async fn restore_edits(pool: &SqlitePool, snapshots: &[FieldSnapshot]) -> Re
         write_value(&mut tx, &snapshot.track_id, snapshot.field, &snapshot.value)
             .await
             .map_err(|e| e.to_string())?;
-        set_override(&mut tx, &snapshot.track_id, snapshot.field, &snapshot.value, snapshot.extracted.as_deref())
-            .await
-            .map_err(|e| e.to_string())?;
+        set_override(
+            &mut tx,
+            &snapshot.track_id,
+            snapshot.field,
+            &snapshot.value,
+            snapshot.extracted.as_deref(),
+        )
+        .await
+        .map_err(|e| e.to_string())?;
         restored += 1;
     }
     tx.commit().await.map_err(|e| e.to_string())?;
@@ -392,7 +439,11 @@ pub async fn field_summary(pool: &SqlitePool, ids: &[String]) -> Result<Vec<Fiel
         }
         for track in query.fetch_all(pool).await.map_err(|e| e.to_string())? {
             for field in EditField::ALL {
-                *values.entry(field).or_default().entry(field.value_of(&track)).or_default() += 1;
+                *values
+                    .entry(field)
+                    .or_default()
+                    .entry(field.value_of(&track))
+                    .or_default() += 1;
             }
         }
         let sql = format!("SELECT field FROM library_track_overrides WHERE track_id IN ({marks})");
@@ -413,7 +464,11 @@ pub async fn field_summary(pool: &SqlitePool, ids: &[String]) -> Result<Vec<Fiel
             FieldSummary {
                 field,
                 distinct: seen.len(),
-                value: if seen.len() == 1 { seen.into_keys().next().unwrap_or_default() } else { String::new() },
+                value: if seen.len() == 1 {
+                    seen.into_keys().next().unwrap_or_default()
+                } else {
+                    String::new()
+                },
                 edited: edited.get(&field).copied().unwrap_or(0),
             }
         })
@@ -440,11 +495,13 @@ pub async fn provenance(pool: &SqlitePool, id: &str) -> Result<Vec<FieldProvenan
         .await
         .map_err(|e| e.to_string())?
         .ok_or("Track is not in the library")?;
-    let rows = sqlx::query("SELECT field, extracted, updated_at FROM library_track_overrides WHERE track_id=?")
-        .bind(id)
-        .fetch_all(pool)
-        .await
-        .map_err(|e| e.to_string())?;
+    let rows = sqlx::query(
+        "SELECT field, extracted, updated_at FROM library_track_overrides WHERE track_id=?",
+    )
+    .bind(id)
+    .fetch_all(pool)
+    .await
+    .map_err(|e| e.to_string())?;
     let mut overrides: HashMap<EditField, (String, String)> = HashMap::new();
     for row in rows {
         if let Some(field) = EditField::from_column(&row.get::<String, _>(0)) {
@@ -456,8 +513,20 @@ pub async fn provenance(pool: &SqlitePool, id: &str) -> Result<Vec<FieldProvenan
         .map(|field| {
             let value = field.value_of(&track);
             match overrides.remove(&field) {
-                Some((file_value, at)) => FieldProvenance { field, value, edited: true, file_value, edited_at: Some(at) },
-                None => FieldProvenance { field, file_value: value.clone(), value, edited: false, edited_at: None },
+                Some((file_value, at)) => FieldProvenance {
+                    field,
+                    value,
+                    edited: true,
+                    file_value,
+                    edited_at: Some(at),
+                },
+                None => FieldProvenance {
+                    field,
+                    file_value: value.clone(),
+                    value,
+                    edited: false,
+                    edited_at: None,
+                },
             }
         })
         .collect())
@@ -469,30 +538,49 @@ pub async fn provenance(pool: &SqlitePool, id: &str) -> Result<Vec<FieldProvenan
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_edit_preview(app: tauri::AppHandle, ids: Vec<String>, edits: Vec<FieldEdit>) -> Result<EditPreview, String> {
+pub async fn library_edit_preview(
+    app: tauri::AppHandle,
+    ids: Vec<String>,
+    edits: Vec<FieldEdit>,
+) -> Result<EditPreview, String> {
     edit_preview(&pool(&app).await?, &ids, &edits).await
 }
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_edit_tracks(app: tauri::AppHandle, ids: Vec<String>, edits: Vec<FieldEdit>) -> Result<EditOutcome, String> {
+pub async fn library_edit_tracks(
+    app: tauri::AppHandle,
+    ids: Vec<String>,
+    edits: Vec<FieldEdit>,
+) -> Result<EditOutcome, String> {
     apply_edits(&pool(&app).await?, &ids, &edits).await
 }
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_restore_edits(app: tauri::AppHandle, snapshots: Vec<FieldSnapshot>) -> Result<u32, String> {
-    restore_edits(&pool(&app).await?, &snapshots).await.map(|n| n as u32)
+pub async fn library_restore_edits(
+    app: tauri::AppHandle,
+    snapshots: Vec<FieldSnapshot>,
+) -> Result<u32, String> {
+    restore_edits(&pool(&app).await?, &snapshots)
+        .await
+        .map(|n| n as u32)
 }
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_field_summary(app: tauri::AppHandle, ids: Vec<String>) -> Result<Vec<FieldSummary>, String> {
+pub async fn library_field_summary(
+    app: tauri::AppHandle,
+    ids: Vec<String>,
+) -> Result<Vec<FieldSummary>, String> {
     field_summary(&pool(&app).await?, &ids).await
 }
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_provenance(app: tauri::AppHandle, id: String) -> Result<Vec<FieldProvenance>, String> {
+pub async fn library_provenance(
+    app: tauri::AppHandle,
+    id: String,
+) -> Result<Vec<FieldProvenance>, String> {
     provenance(&pool(&app).await?, &id).await
 }

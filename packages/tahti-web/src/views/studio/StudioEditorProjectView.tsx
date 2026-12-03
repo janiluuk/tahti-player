@@ -28,7 +28,7 @@ import { StudioGate } from '../../components/StudioGate';
 import { StudioPanel } from '../../components/StudioPanel';
 
 export function StudioEditorProjectView({ id }: { id: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const [project, setProject] = useState<EditorProjectDetail | null>(null);
   const [timeline, setTimeline] = useState<EditorTimeline | null>(null);
@@ -103,7 +103,7 @@ export function StudioEditorProjectView({ id }: { id: string }) {
       <div className="studio-page-layout mx-auto flex w-full max-w-[1400px] flex-col gap-6 px-1 py-2">
         <PageBackLink
           to="/studio/editor"
-          label={t('studioEditorProjectView.editor')}
+          label={t('studio:studioEditorProjectView.editor')}
         />
         {!project ? (
           <StudioPanel>
@@ -118,16 +118,19 @@ export function StudioEditorProjectView({ id }: { id: string }) {
                   variant="ghost"
                   onClick={() => setConfirmDelete(true)}
                   disabled={deleting}
-                  aria-label={t('studioEditorProjectViewLabels.deleteTitle', {
-                    title: project.title,
-                  })}
+                  aria-label={t(
+                    'studio:studioEditorProjectViewLabels.deleteTitle',
+                    {
+                      title: project.title,
+                    },
+                  )}
                 >
                   <Trash2Icon
                     size={16}
                     aria-hidden
                     className="text-accent-red-strong mr-1.5"
                   />
-                  {t('studioEditorProjectView.delete')}
+                  {t('studio:studioEditorProjectView.delete')}
                 </Button>
                 {project.soundId ? (
                   <ButtonLink
@@ -135,21 +138,24 @@ export function StudioEditorProjectView({ id }: { id: string }) {
                     params={{ id: project.soundId }}
                     size="sm"
                     variant="secondary"
-                    aria-label={t('studioEditorProjectViewLabels.openTitle', {
-                      title: project.title,
-                    })}
+                    aria-label={t(
+                      'studio:studioEditorProjectViewLabels.openTitle',
+                      {
+                        title: project.title,
+                      },
+                    )}
                   >
                     <AudioLinesIcon size={16} aria-hidden className="mr-1.5" />
-                    {t('studioEditorProjectView.proEditor')}
+                    {t('studio:studioEditorProjectView.proEditor')}
                   </ButtonLink>
                 ) : null}
               </div>
               {error && <InlineError>{error}</InlineError>}
               {timeline && (
                 <StudioPanel
-                  title={t('studioEditorProjectView.timeline')}
+                  title={t('studio:studioEditorProjectView.timeline')}
                   description={t(
-                    'studioEditorProjectView.arrangeNativeArchiveClipsInto',
+                    'studio:studioEditorProjectView.arrangeNativeArchiveClipsInto',
                   )}
                   action={
                     <span
@@ -159,8 +165,8 @@ export function StudioEditorProjectView({ id }: { id: string }) {
                       {saveState === 'saving'
                         ? 'Saving…'
                         : saveState === 'error'
-                          ? t('studioEditorProjectViewStates.saveFailed')
-                          : t('studioEditorProjectViewStates.saved')}
+                          ? t('studio:studioEditorProjectViewStates.saveFailed')
+                          : t('studio:studioEditorProjectViewStates.saved')}
                     </span>
                   }
                 >
@@ -174,11 +180,11 @@ export function StudioEditorProjectView({ id }: { id: string }) {
                   />
                 </StudioPanel>
               )}
-              <StudioPanel title={t('studioEditorProjectView.session')}>
+              <StudioPanel title={t('studio:studioEditorProjectView.session')}>
                 <dl className="grid gap-3 text-sm sm:grid-cols-2">
                   <div>
                     <dt className="text-foreground-secondary text-xs uppercase">
-                      {t('studioEditorProjectView.updated')}
+                      {t('studio:studioEditorProjectView.updated')}
                     </dt>
                     <dd className="mt-0.5">
                       <ListingDate value={project.updatedAt} />
@@ -186,7 +192,7 @@ export function StudioEditorProjectView({ id }: { id: string }) {
                   </div>
                   <div>
                     <dt className="text-foreground-secondary text-xs uppercase">
-                      {t('studioEditorProjectView.soundLink')}
+                      {t('studio:studioEditorProjectView.soundLink')}
                     </dt>
                     <dd className="mt-0.5">
                       {project.soundId ? (
@@ -195,7 +201,7 @@ export function StudioEditorProjectView({ id }: { id: string }) {
                           params={{ id: project.soundId }}
                           className="underline-offset-2 hover:underline"
                         >
-                          {t('studioEditorProjectView.openInLibrary')}
+                          {t('studio:studioEditorProjectView.openInLibrary')}
                         </Link>
                       ) : (
                         'None'
@@ -228,12 +234,12 @@ export function StudioEditorProjectView({ id }: { id: string }) {
           isOpen={confirmDelete}
           title={
             project
-              ? t('studioEditorProject.deleteTitleNamed', {
+              ? t('studio:studioEditorProject.deleteTitleNamed', {
                   title: project.title,
                 })
-              : t('studioEditorProject.deleteTitle')
+              : t('studio:studioEditorProject.deleteTitle')
           }
-          description={t('studioEditorProject.deleteDescription')}
+          description={t('studio:studioEditorProject.deleteDescription')}
           confirmLabel={t('actions.delete')}
           destructive
           onCancel={() => setConfirmDelete(false)}
