@@ -49,7 +49,7 @@ Built from the open checkboxes of the parent todos on 2026-11-30, after 0.0.504.
 
 ## Listening party
 
-36. [ ] [Listening party: does party listening count?](listening-party-stats-decision.md) — open, decision.
+36. [x] [Listening party: does party listening count?](listening-party-stats-decision.md) — decided 2026-12-03: stays ignored (DECISIONS).
 38. [ ] [Listening party: verify against the real API](listening-party-real-api-verify.md) — blocked, verify.
 
 ## Launch and hardening

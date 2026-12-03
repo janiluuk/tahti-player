@@ -259,7 +259,12 @@ export function ShowInfoCard({
             label={t('broadcastPreflight.visibility')}
             value={values.visibility}
             disabled={isLive}
-            description={lockedHint}
+            description={
+              lockedHint ??
+              (values.visibility === 'PRIVATE'
+                ? t('goLivePage.showInfo.privateHideByUrlOnly')
+                : undefined)
+            }
             options={visibilityOptions(t)}
             onValueChange={(value) => {
               const visibility = value as BroadcastPreflight['visibility'];

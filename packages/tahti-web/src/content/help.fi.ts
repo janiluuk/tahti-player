@@ -481,6 +481,12 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
           'Lataukset ja fanitilausten eurot lasketaan myös vuosittaisiin osallistumisyksiköihin. Kelpoiset artistit jakavat osuuskunnan apurahapotin; se tulee jo tilauksista maksettujen rahojen lisäksi. Hahmontunnistus liputtaa liian siistin tekaistun aktiivisuuden (erissä luodut tilit, tasaiset välit, IP-klusterit, vastavuoroiset renkaat) hallituksen apurahakierroksen arvioon; yksiköitä ei leikata hiljaa.',
         ],
       },
+      {
+        heading: 'Jos hahmolippu osuu sinuun',
+        body: [
+          'Hallitus arvioi liput ennen kuin osallistumisyksiköitä peruutetaan — mikään ei leikkaudu pelkän algoritmin voimalla. Jos lippu on mielestäsi väärä, kirjoita hallitukselle Ohjeen kautta (tämä artikkeli) ja avaa Studio → Fanit → Ansiot, jotta tilaus- ja apurahakonteksti on valmiina. Studio → Fanit ohjaa tänne myös Apurahalipun ohje -kortista.',
+        ],
+      },
     ],
   },
   'keyboard-shortcuts': {

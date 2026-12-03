@@ -32,4 +32,4 @@ In the full-screen player (`packages/tahti-web/src/components/FullScreenPlayer.t
 
 ## Left
 
-- [ ] Pick the final default title transition. Listeners can choose it themselves in Settings → Appearance → "Full-screen title change" (0.0.491, `playbackPrefsStore.fullPlayerTitleTransition`); the default stays `fade` until the user picks.
+- [x] Default title transition stays `fade` (DECISIONS 2026-12-03). Listeners can still pick another in Settings → Appearance.

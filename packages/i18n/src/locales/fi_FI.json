@@ -1814,7 +1814,6 @@
       "uploadSourceConnected": "Yhdistetty",
       "uploadSourceNotConnected": "Ei yhdistetty",
       "uploadSourceNotAvailable": "Ei vielä saatavilla",
-      "importWizardOpen": "Tuo toisesta palvelusta",
       "importButton": "Tuo",
       "importPickerTitle": "Tuo palvelusta",
       "importPickerHint": "Valitse palvelu, josta tuot kappaleesi.",
@@ -3586,7 +3585,9 @@
       "storeTitle": "Kauppa",
       "storeDescription": "Mitä myyt kanavasivullasi, ja kappaleiden myynti.",
       "earningsTitle": "Tulot",
-      "earningsDescription": "Tilaajat, tilaukset, maksut, apurahat ja Stripe-tili."
+      "earningsDescription": "Tilaajat, tilaukset, maksut, apurahat ja Stripe-tili.",
+      "grantAppealTitle": "Ohje apurahalipusta",
+      "grantAppealDescription": "Miten kuviohälytykset toimivat ja miten saat yhteyden hallitukseen, jos lippu näyttää väärältä."
     },
     "studioSchedule": {
       "cancelTitleNamed": "Peruutetaanko \"{{title}}\"?",
@@ -4839,9 +4840,6 @@
       "cancel": "Peruuta",
       "signIn": "Kirjaudu",
       "setUpAChannel": "Perusta kanava",
-      "clickAnOpenHourAbove": "Napsauta vapaata tuntia yllä aloittaaksesi varauksen — napsauta omaa aikaasi nähdäksesi tai peruaksesi sen.",
-      "yourBookingsClickToView": "Omat varauksesi (napsauta nähdäksesi)",
-      "bookedByOthers": "Muiden varaamat",
       "cancelThisBooking": "Perutaanko tämä varaus?",
       "keepBooking": "Pidä varaus",
       "close": "Sulje",
@@ -10923,6 +10921,7 @@
         "tooLong": "Enintään {{max}} merkkiä.",
         "taglineOptional": "Iskulause (valinnainen)",
         "fansOnly": "Vain faneille",
+        "privateHideByUrlOnly": "Yksityinen piilottaa sivun listoista ja hausta. Kuka tahansa URL:n saanut voi silti avata HLS-striimin — MinIO ei vaadi kirjautumista.",
         "series": "Sarja",
         "episode": "Jakso {{number}}",
         "seriesEpisodeTitle": "{{series}} - Jakso {{number}}",

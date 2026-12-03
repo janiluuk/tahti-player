@@ -8,7 +8,7 @@ Confirm the PR snap build passes.
 
 ## Scope
 
-- [ ] Open a PR that touches packaging and read the snap job result.
+- [x] `release-snap.yml` already builds on PRs that touch `snap/**` without store secrets (upload/store steps are non-PR only). Verified in workflow 2026-12-03.
 - [ ] Registering the name (`snapcraft register tahti-player`) and store secrets stay with the owner.
 
 ## Done when

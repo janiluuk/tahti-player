@@ -14,77 +14,31 @@ const items = [
 
 describe('findOnAirRotationItemId', () => {
   it('is null when nothing is on air', () => {
-    expect(findOnAirRotationItemId(items, null, null)).toBeNull();
+    expect(findOnAirRotationItemId(items, null)).toBeNull();
   });
 
-  it('prefers the station sound id over the latest play and the title', () => {
+  it('prefers the station sound id over the title', () => {
     expect(
-      findOnAirRotationItemId(
-        items,
-        { title: 'Aurora', soundId: 's3' },
-        { title: 'Aurora', soundId: 's2' },
-      ),
+      findOnAirRotationItemId(items, { title: 'Aurora', soundId: 's3' }),
     ).toBe('r3');
   });
 
   it('does not fall back to the title when the station sound is not in the rotation', () => {
     expect(
-      findOnAirRotationItemId(
-        items,
-        { title: 'Aurora', soundId: 'other' },
-        null,
-      ),
+      findOnAirRotationItemId(items, { title: 'Aurora', soundId: 'other' }),
     ).toBeNull();
   });
 
-  it('uses the latest play when the station sends a null sound id', () => {
+  it('falls back to the title when the station has no sound id', () => {
     expect(
-      findOnAirRotationItemId(
-        items,
-        { title: 'Aurora', soundId: null },
-        { title: 'Aurora', soundId: 's3' },
-      ),
-    ).toBe('r3');
-  });
-
-  it('matches by sound id when the latest play agrees with the station', () => {
-    expect(
-      findOnAirRotationItemId(
-        items,
-        { title: 'Aurora' },
-        { title: 'Aurora', soundId: 's3' },
-      ),
-    ).toBe('r3');
-  });
-
-  it('does not fall back to the title when the playing sound is not in the rotation', () => {
-    expect(
-      findOnAirRotationItemId(
-        items,
-        { title: 'Aurora' },
-        { title: 'Aurora', soundId: 'other' },
-      ),
-    ).toBeNull();
-  });
-
-  it('falls back to the title when the latest play has no sound id', () => {
-    expect(
-      findOnAirRotationItemId(
-        items,
-        { title: 'Night Transit' },
-        { title: 'Night Transit', soundId: null },
-      ),
+      findOnAirRotationItemId(items, { title: 'Night Transit', soundId: null }),
     ).toBe('r1');
   });
 
-  it('falls back to the title when the latest play is a different track', () => {
-    expect(
-      findOnAirRotationItemId(
-        items,
-        { title: 'Night Transit' },
-        { title: 'Aurora', soundId: 's2' },
-      ),
-    ).toBe('r1');
+  it('falls back to the title when sound id is omitted', () => {
+    expect(findOnAirRotationItemId(items, { title: 'Night Transit' })).toBe(
+      'r1',
+    );
   });
 });
 

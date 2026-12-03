@@ -119,6 +119,27 @@ export function mockUnfollow(username: string): void {
   following.delete(username);
 }
 
+export function clearMockFollowing(): void {
+  following.clear();
+}
+
+export function replaceMockFollowing(users: FollowListUser[]): void {
+  following.clear();
+  for (const user of users) {
+    following.set(user.username, { ...user });
+  }
+}
+
+let followListFails = false;
+
+export function setMockFollowListFails(value: boolean): void {
+  followListFails = value;
+}
+
+export function mockFollowListFails(): boolean {
+  return followListFails;
+}
+
 export function listMockSubscriptions(): FanSubscriptionRow[] {
   return subscriptions.map((s) => ({ ...s, artist: { ...s.artist } }));
 }

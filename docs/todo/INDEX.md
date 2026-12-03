@@ -58,8 +58,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open    | [snap-build-check.md](snap-build-check.md) | Confirm the PR snap build passes |
 | blocked | [android-apk-keystore-run.md](android-apk-keystore-run.md) | Blocked on the release keystore (owner) |
 | partial | [ci-isolate-false-watch.md](ci-isolate-false-watch.md) | Shuffle hunt fixed five order-dependent tests, `pnpm test:shuffle` (2026-12-02); left: watch ten master CI runs |
-| open    | [ci-journeys-own-workflow.md](ci-journeys-own-workflow.md) | So beta and Storybook deploys do not wait for the e2e journeys |
-| open    | [listening-party-stats-decision.md](listening-party-stats-decision.md) | `ListenHeartbeat` ignores `party:` player ids |
+| open    | [ci-journeys-own-workflow.md](ci-journeys-own-workflow.md) | Decision + workflow shipped; fold when the PR merges |
 | blocked | [listening-party-real-api-verify.md](listening-party-real-api-verify.md) | Party page in every state and a real late join |
 | blocked | [screen-reader-pass.md](screen-reader-pass.md) | Code audit is done; a real run is not |
 | open    | [beta-content-cleanup.md](beta-content-cleanup.md) | Test releases show on the front page |
@@ -68,8 +67,8 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
-| partial | [seo-canonical-host.md](seo-canonical-host.md) | Apex host, OG image, per-route canonical for crawlers (0.0.474); OG image fixes + stack APP_URL in tahti-org#1159; left: check `stack.env` APP_URL on vimage |
-| partial | [radio-admin-playlist-ux.md](radio-admin-playlist-ux.md) | Now-playing sound id done on both sides (tahti-org#1159); left: merge + deploy, then drop the recently-played lookup |
+| partial | [seo-canonical-host.md](seo-canonical-host.md) | Apex host, OG image, per-route canonical for crawlers (0.0.474); stack.env APP_URL verified apex 2026-12-03 |
+| partial | [radio-admin-playlist-ux.md](radio-admin-playlist-ux.md) | Now-playing sound id + player dropped recently-played lookup; left: merge + deploy org #1159 |
 | partial | [selects-rotation-variety.md](selects-rotation-variety.md) | Variety branch merged as tahti-org#1160; left: confirm #1160/#1166 on production, run Fill rotation → Replace |
 | partial | [ui-performance-audit.md](ui-performance-audit.md) | Screen-sized backdrops, still mode without GPU, no per-tick table re-render (0.0.475, 10-13 → 60 fps in software mode); shared matchMedia cache (0.0.485), event banner still path + live frame monitor (0.0.487); event page 60 fps without GPU; left: Firefox on a real software-WebGL machine |
 | partial | [ci-performance-audit.md](ci-performance-audit.md) | Journeys sharded (master CI ~9 min), migration baseline parallel in tahti-org; tahti-web vitest isolate:false (0.0.485); faster local runs (0.0.487), SettingsView leak fixed (0.0.489); merge→prod: deploy ships CI-built bundle, journeys 6 shards (~12.5 → ~7.5 min est.); production artifact drops the 166 MB diagnostics atlas; journeys run against a built e2e-mock bundle (shard 3 locally 201 → 129 s); initial JS for / 605 → 578 KB gzip (Listen add-ons, auth dialog, tour lazy) with a non-blocking 600 KB budget in `web-dist`; turbo caches save on master only; left: watch CI with no isolation, journeys workflow call, turbo token, split the en `web` namespace |
@@ -77,8 +76,9 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [more-3d-visualizers.md](more-3d-visualizers.md) | Visualizers follow the artwork colour; left: 3-4 new 3D presets (user picks the list) |
 | partial | [discover-events-tab.md](discover-events-tab.md) | Events tab with range / past / city / venue / search filters and calendar view, posting, banner crop, event page backdrop built; left: live post check, event gallery API deploy (tahti-org#1122 merged) |
 | partial | [mobile-bottom-nav-readability.md](mobile-bottom-nav-readability.md) | Taller bar that grows by the gesture-bar inset, bigger labels/icons; left: check on a real Android phone |
-| open    | [pattern-detection-grants-ui.md](pattern-detection-grants-ui.md) | Board grant preview anomaly chips + PATTERN_FRAUD_ALERT activity; left: pitch copy after org merge |
+| open    | [pattern-detection-grants-ui.md](pattern-detection-grants-ui.md) | Board grant preview anomaly chips + PATTERN_FRAUD_ALERT activity; left: org notify + formal appeal API |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
+| open    | [next-50-batch-2026-12.md](next-50-batch-2026-12.md) | New Next 50 engineering batch (2026-12): decisions, appeal, CI/e2e, media, ops scripts, retention |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
 | partial | [events-import-daily.md](events-import-daily.md) | Helsinki, Espoo and Vantaa sources, ranking, multi-night fold and a three-failure alert built (tahti-org `feat/s30-slices`); left: one production run, curated-label decision |
 | partial | [waveform-bold-reflection-cover-color.md](waveform-bold-reflection-cover-color.md) | Waveforms: bold, reflection and cover colours done on all playback surfaces (0.0.505); left: one real-device check ([next-40 slice 6](waveform-real-playback-check.md)) |

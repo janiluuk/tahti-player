@@ -37,16 +37,15 @@ test('a moderator bans a chat sender and lifts a ban', async ({ page }) => {
   await expect(bans).toBeVisible();
 });
 
-test('board imports a translation CSV for a language', async ({ page }) => {
+test('board sees Languages without a CSV import until the API exists', async ({
+  page,
+}) => {
   await signInAsBoard(page);
   await page.goto('/admin/i18n');
-  await page.getByRole('button', { name: 'Import CSV' }).first().click();
-  await page.locator('input[type="file"][accept*="csv"]').setInputFiles({
-    name: 'fi.csv',
-    mimeType: 'text/csv',
-    buffer: Buffer.from('key,en,translation\nnav.listen,Listen,Kuuntele\n'),
-  });
-  await expect(page.getByText(/^Imported \d+ rows/)).toBeVisible();
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { name: 'Languages' })).toBeVisible();
+  await expect(main.getByRole('status')).toContainText('Not available yet');
+  await expect(main.getByRole('button', { name: /Import CSV/ })).toHaveCount(0);
 });
 
 test('artist schedules a listening party and cancels it', async ({ page }) => {

@@ -131,20 +131,19 @@ test('admin: add-ons filter to the ones that need review', async ({ page }) => {
   await expect(page.getByText('Something went wrong')).toHaveCount(0);
 });
 
-test('admin: New language opens its form', async ({ page }) => {
+test('admin: Languages says translation import is not wired yet', async ({
+  page,
+}) => {
   await open(page, '/admin/i18n');
-  await main(page).getByRole('button', { name: 'New language' }).click();
-  const dialog = page.getByRole('dialog', { name: 'New language' });
   await expect(
-    dialog.getByRole('button', { name: 'Add language' }),
-  ).toBeDisabled();
-  await dialog.getByRole('textbox', { name: 'Code (e.g. sv)' }).fill('sv');
-  await dialog
-    .getByRole('textbox', { name: 'Name (e.g. Swedish)' })
-    .fill('Swedish');
+    main(page).getByRole('heading', { name: 'Languages' }),
+  ).toBeVisible();
+  await expect(main(page).getByRole('status')).toContainText(
+    'Not available yet',
+  );
   await expect(
-    dialog.getByRole('button', { name: 'Add language' }),
-  ).toBeEnabled();
+    main(page).getByRole('button', { name: 'New language' }),
+  ).toHaveCount(0);
 });
 
 test('admin: Tahti Selects opens the add-to-rotation picker', async ({

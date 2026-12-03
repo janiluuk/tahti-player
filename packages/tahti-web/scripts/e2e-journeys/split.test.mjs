@@ -19,7 +19,10 @@ import {
   timingsFromReports,
 } from './split.mjs';
 
-const CI_WORKFLOW = join(WEB_DIR, '../../.github/workflows/ci.yml');
+const JOURNEYS_WORKFLOW = join(
+  WEB_DIR,
+  '../../.github/workflows/e2e-journeys.yml',
+);
 
 describe('CI journey spec list', () => {
   it('runs every spec under e2e/ unless it is listed as manual', () => {
@@ -49,8 +52,8 @@ describe('CI journey spec list', () => {
     expect(unused).toEqual([]);
   });
 
-  it('is what the CI journeys step runs', () => {
-    const workflow = readFileSync(CI_WORKFLOW, 'utf8');
+  it('is what the e2e-journeys workflow runs', () => {
+    const workflow = readFileSync(JOURNEYS_WORKFLOW, 'utf8');
     expect(workflow).toContain('node scripts/e2e-journeys/split.mjs --shard');
     expect(workflow).not.toMatch(/playwright test e2e\/[^\n]*--shard=/);
   });

@@ -13,11 +13,7 @@ import {
   type AdminRadioBrowseItem,
   type AdminRadioRotationItem,
 } from '../../api/admin';
-import {
-  fetchRadioRecentlyPlayed,
-  fetchRadioStation,
-  type RadioRecentlyPlayedItem,
-} from '../../api/client';
+import { fetchRadioStation } from '../../api/client';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
 import { StudioPanel } from '../../components/StudioPanel';
@@ -43,9 +39,6 @@ export function TahtiRadioPlaylistPanel() {
     title: string;
     soundId: string | null;
   } | null>(null);
-  const [latestPlay, setLatestPlay] = useState<RadioRecentlyPlayedItem | null>(
-    null,
-  );
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
@@ -63,29 +56,26 @@ export function TahtiRadioPlaylistPanel() {
     useState<AdminRadioRotationItem | null>(null);
 
   const reload = useCallback(() => {
-    void Promise.all([
-      fetchAdminRadioRotation(),
-      fetchRadioStation(),
-      fetchRadioRecentlyPlayed(),
-    ]).then(([rotationResult, stationResult, recentResult]) => {
-      setItems(rotationResult.data);
-      setLoadError(
-        rotationResult.meta.source === 'api'
-          ? (rotationResult.meta.reason ?? null)
-          : null,
-      );
-      const stationNowPlaying = stationResult.data.nowPlaying;
-      setNowPlaying(
-        stationNowPlaying
-          ? {
-              title: stationNowPlaying.title,
-              soundId: stationNowPlaying.soundId ?? null,
-            }
-          : null,
-      );
-      setLatestPlay(recentResult.data[0] ?? null);
-      setLoading(false);
-    });
+    void Promise.all([fetchAdminRadioRotation(), fetchRadioStation()]).then(
+      ([rotationResult, stationResult]) => {
+        setItems(rotationResult.data);
+        setLoadError(
+          rotationResult.meta.source === 'api'
+            ? (rotationResult.meta.reason ?? null)
+            : null,
+        );
+        const stationNowPlaying = stationResult.data.nowPlaying;
+        setNowPlaying(
+          stationNowPlaying
+            ? {
+                title: stationNowPlaying.title,
+                soundId: stationNowPlaying.soundId ?? null,
+              }
+            : null,
+        );
+        setLoading(false);
+      },
+    );
   }, []);
 
   useEffect(reload, [reload]);
@@ -185,7 +175,7 @@ export function TahtiRadioPlaylistPanel() {
       setMsg(t('admin:tahtiRadioPlaylistPanel.addedTracks', { count: added }));
     });
   };
-  const nowPlayingId = findOnAirRotationItemId(items, nowPlaying, latestPlay);
+  const nowPlayingId = findOnAirRotationItemId(items, nowPlaying);
 
   return (
     <div className="flex flex-col gap-4">

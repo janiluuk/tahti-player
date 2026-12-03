@@ -83,7 +83,7 @@ export const LEGAL_PAGES: LegalPage[] = [
       {
         heading: 'Keeping grants honest',
         paragraphs: [
-          'Grants use engagement units from downloads and fan money — not passive plays. Rate limits, dedup, and Tor/no-count networks already strip the easy bots. Pattern detection then flags batch accounts, even download intervals, network IP clusters, and reciprocal rings for board review on the grant preview; nothing is reversed silently by an algorithm. Artist notification and a formal appeal path are still being finished.',
+          'Grants use engagement units from downloads and fan money — not passive plays. Rate limits, dedup, and Tor/no-count networks already strip the easy bots. Pattern detection then flags batch accounts, even download intervals, network IP clusters, and reciprocal rings for board review on the grant preview; nothing is reversed silently by an algorithm. If a flag looks wrong, artists can reach the board through Help → Earnings (Studio → Fans links there too).',
         ],
       },
     ],
@@ -130,7 +130,7 @@ export const LEGAL_PAGES: LegalPage[] = [
         heading: 'Keeping the grant pool honest',
         paragraphs: [
           'Passive listening never earns grant units. Downloads are rate-limited and deduped; known bot and Tor networks can still download but do not count.',
-          'Pattern detection watches for batch-created accounts, suspiciously even download timing, tight IP clusters, and reciprocal rings that inflate each other. Flags show on the board grant preview and as audit alerts. A human reviews before units are reversed — no silent algorithmic docking. Telling the artist and a formal appeal path are the remaining product pieces.',
+          'Pattern detection watches for batch-created accounts, suspiciously even download timing, tight IP clusters, and reciprocal rings that inflate each other. Flags show on the board grant preview and as audit alerts. A human reviews before units are reversed — no silent algorithmic docking. Artists can open Help → Earnings (also linked from Studio → Fans) to contact the board about a flag.',
         ],
       },
     ],

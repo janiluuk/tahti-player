@@ -25,7 +25,7 @@ Ordinary surfaces: keep sidebar / drawer / bottom bar / Studio/Admin / in-page t
 ## Design system
 
 1. Storybook first — [`STORYBOOK-SURFACES.md`](STORYBOOK-SURFACES.md), `packages/storybook/src/` (+ `tahti-web/`).
-2. Else local shared (`ViewShell`, `StudioPanel`, `PageStates`, `InPageNav`, gates/navs).
+2. Else local shared (`ViewShell`, `StudioPanel`, `PageStates`, gates/navs).
 3. Else build + add story; flag `Missing states:` / `Orphan:`.
 4. Keep live data/features when swapping primitives.
 5. **Cross-check [`docs/VIEW-CATALOG.md`](../../docs/VIEW-CATALOG.md)** after adding/removing views, stories, or navigation items.

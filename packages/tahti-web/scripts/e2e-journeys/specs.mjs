@@ -6,7 +6,7 @@ export const WEB_DIR = join(dirname(fileURLToPath(import.meta.url)), '../..');
 export const E2E_DIR = join(WEB_DIR, 'e2e');
 
 /**
- * Specs the CI `e2e-mock` job runs against the mock bundle, as globs over
+ * Specs the `e2e-journeys` workflow runs against the mock bundle, as globs over
  * `e2e/` (only `*` is special, and only inside a file name). New journeys go
  * in a `use-cases-*` file.
  */

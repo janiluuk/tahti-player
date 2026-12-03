@@ -23,6 +23,9 @@ flowchart LR
 | 2026-09-05 | Root `AGENTS.md` is short; deep topics live under `docs/agent/*`. | - | `AGENTS.md` |
 | 2026-09-05 | WORKPLAN is epics only; leaf tasks are `docs/todo/INDEX.md`. | - | `WORKPLAN.md` |
 | 2026-10-19 | **Ops CLI is separate from product `tahti`.** Maintainer scripts fold into `@tahti-player/tahti-ops` (`tahti-ops`). Product CLI stays in `janiluuk/tahti-cli` (API/TUI-only). | Product CLI must not ship deploy SSH tooling. | `packages/tahti-ops`, `docs/todo/tahti-ops-cli.md` |
+| 2026-12-03 | **Operator scripts live only in `tahti-ops`.** Do not build a second `tahti-admin` CLI in tahti-org; fold `admin-cli-consolidation` into this surface. | One entry point for deploy hosts; tahti-ops already wraps the sibling scripts. | `packages/tahti-ops`, `../tahti-org/docs/todo/admin-cli-consolidation.md` |
+| 2026-12-03 | **Full-player title transition default stays `fade`.** Listeners can still pick another transition in Settings → Appearance. | Avoid surprising existing sessions; the setting is already exposed. | `playbackPrefsStore`, `full-player-living-backdrop.md` |
+| 2026-12-03 | **E2E journeys own workflow.** Journey shards live in `.github/workflows/e2e-journeys.yml`; the required `CI` gate and beta/Storybook deploys wait on build + unit tests only. Journeys still run on master push (and web PRs). Trade-off: a deploy can ship before journeys finish. | Shorter merge-to-production; journeys remain visible without blocking deploys. | `e2e-journeys.yml`, `ci-journeys-own-workflow.md` |
 
 ## Plugins and add-ons
 

@@ -23,7 +23,7 @@
 
 ## Left
 
-- [ ] tahti-org#1159 sets `APP_URL: https://tahti.live` in `infra/docker-stack.yml`; production compose reads it from `stack.env` on vimage: check that file says the apex. Original item: commit/merge `../tahti-org` `infra/docker-stack.yml` APP_URL so the next stack deploy does not revert to `app.tahti.live`
+- [x] Verified 2026-12-03: `/srv/tahti/infra/stack.env` has `APP_URL=https://tahti.live`; `scripts/assert-app-url-apex.sh` guards it.
 - [x] (tahti-org#1159, stable `/api/og/image/collection/:slug` 302 route) tahti-org `/api/og/collection/*` puts a presigned CDN URL (`X-Amz-Expires=3600`) in `og:image`; link previews cached by Facebook/Slack/X go blank after an hour. Use a stable public URL or an image proxy route.
 - [x] (tahti-org#1159, SVG falls back to avatar/banner/`og-image.png`) tahti-org `/api/og/release/*`: SVG covers need a raster rendition (or `og-image.png`) for `og:image`.
 - [x] (tahti-org#1159, first non-WebP/SVG/AVIF/HEIC image, then `og-image.png`) tahti-org `/api/og/channel|profile|track/*` uses the avatar `.webp` as `og:image`; some crawlers (LinkedIn, older Slack/iMessage) skip WebP. Prefer a JPEG/PNG rendition, with the channel banner or `og-image.png` as fallback.

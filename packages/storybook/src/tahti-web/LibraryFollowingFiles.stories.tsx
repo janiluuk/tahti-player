@@ -1,4 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import {
+  listMockFollowing,
+  replaceMockFollowing,
+  setMockFollowListFails,
+} from '@tahti-web/api/mock-session';
+import { clearSnapshots } from '@tahti-web/lib/useSnapshotFetch';
+import { useLibraryStore } from '@tahti-web/stores/libraryStore';
 import { LibraryView } from '@tahti-web/views/LibraryView';
 import { expect, within } from 'storybook/test';
 
@@ -37,6 +44,26 @@ const expectLibraryTabs = async (canvas: ReturnType<typeof within>) => {
   ]);
 };
 
+function withEmptyFollowing() {
+  const previousFollowing = listMockFollowing();
+  const previousFavorites = useLibraryStore.getState().favoriteChannels;
+  clearSnapshots();
+  replaceMockFollowing([]);
+  useLibraryStore.setState({ favoriteChannels: [] });
+  setMockFollowListFails(false);
+  return () => {
+    replaceMockFollowing(previousFollowing);
+    useLibraryStore.setState({ favoriteChannels: previousFavorites });
+    setMockFollowListFails(false);
+  };
+}
+
+function withFollowingLoadError() {
+  clearSnapshots();
+  setMockFollowListFails(true);
+  return () => setMockFollowListFails(false);
+}
+
 export const Following: Story = {
   args: { tab: 'following' },
   decorators: [withTahtiRouter('/library/following')],
@@ -47,6 +74,36 @@ export const Following: Story = {
       canvas.getByRole('tab', { name: 'Following' }),
     ).toHaveAttribute('aria-selected', 'true');
     await expect(await canvas.findByTestId('library-following')).toBeVisible();
+  },
+};
+
+export const FollowingEmpty: Story = {
+  name: 'Following empty',
+  args: { tab: 'following' },
+  beforeEach: withEmptyFollowing,
+  decorators: [withTahtiRouter('/library/following')],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      await canvas.findByText("You don't follow anyone yet"),
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('link', { name: 'Discover' }),
+    ).toHaveAttribute('href', '/discover');
+  },
+};
+
+export const FollowingLoadError: Story = {
+  name: 'Following load error',
+  args: { tab: 'following' },
+  beforeEach: withFollowingLoadError,
+  decorators: [withTahtiRouter('/library/following')],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      await canvas.findByText("Couldn't load who you follow"),
+    ).toBeVisible();
+    await expect(canvas.getByRole('button', { name: 'Retry' })).toBeVisible();
   },
 };
 
