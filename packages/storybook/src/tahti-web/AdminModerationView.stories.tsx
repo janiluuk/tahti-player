@@ -169,7 +169,12 @@ export const ThemesTab: Story = {
       ).toBeVisible(),
     );
     await waitFor(() => expect(canvas.getByText('Revontulet')).toBeVisible());
-    await expect(canvas.getByRole('button', { name: 'Approve' })).toBeVisible();
-    await expect(canvas.getByRole('button', { name: 'Reject' })).toBeVisible();
+    await expect(canvas.getByText('Kaamos')).toBeVisible();
+    await expect(
+      canvas.getAllByRole('button', { name: 'Approve' }),
+    ).toHaveLength(2);
+    await expect(
+      canvas.getAllByRole('button', { name: 'Reject' }),
+    ).toHaveLength(2);
   },
 };
