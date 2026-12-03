@@ -147,7 +147,7 @@ export async function loginRequest(
       return { ok: true, requiresTotp: true, challengeId: data.challengeId };
     }
     if (!data.user) {
-      return { ok: false, error: 'Login failed' };
+      return { ok: false, error: i18n.t('web:apiErrors.loginFailed') };
     }
     await captureLoginTokens(data, data.user.id);
     return { ok: true, user: data.user };
@@ -158,7 +158,10 @@ export async function loginRequest(
       EMAIL_NOT_VERIFIED_MESSAGE.test(err.message);
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Login failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.loginFailed'),
       ...(unverified ? { code: 'email_not_verified' as const } : {}),
     };
   }
@@ -188,7 +191,7 @@ export async function loginTotpRequest(
       setMockSessionUser(user);
       return { ok: true, user };
     }
-    return { ok: false, error: 'Invalid code.' };
+    return { ok: false, error: i18n.t('web:apiErrors.invalidCode') };
   }
   try {
     const { data } = await requestJson<{ user: AuthUser } & LoginTokenFields>(
@@ -207,14 +210,17 @@ export async function loginTotpRequest(
       },
     );
     if (!data.user) {
-      return { ok: false, error: 'Login failed' };
+      return { ok: false, error: i18n.t('web:apiErrors.loginFailed') };
     }
     await captureLoginTokens(data, data.user.id);
     return { ok: true, user: data.user };
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Invalid code',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.invalidCode'),
     };
   }
 }
@@ -320,7 +326,10 @@ export async function registerRequest(input: {
     }
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Registration failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.registrationFailed'),
     };
   }
 }
@@ -372,7 +381,10 @@ export async function verifyEmailRequest(
     );
     return { ok: true, message: data.message };
   } catch (err) {
-    const error = err instanceof Error ? err.message : 'Verification failed';
+    const error =
+      err instanceof Error
+        ? err.message
+        : i18n.t('web:apiErrors.verificationFailed');
     return { ok: false, error, reason: classifyVerifyError(error) };
   }
 }

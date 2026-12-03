@@ -19,9 +19,6 @@ const SCRIPTS = [
   'check-distribution-prod.sh',
   'check-tor-exit-list-fresh.mjs',
   'sync-tor-exit-list.mjs',
-  'check-design-tokens.sh',
-  'check-reference-token-values.sh',
-  'check-font-weight-cap.sh',
   'design-conformance-routes.sh',
   'channel-load-test.sh',
   'editor-load-test.sh',
@@ -29,9 +26,6 @@ const SCRIPTS = [
   'ci-docker-cleanup.sh',
   'dev-setup.sh',
   'unified-smoke.sh',
-  'e2e-screenshots.sh',
-  'capture-mobile-screenshots.mjs',
-  'demo-live-screenshots.mjs',
   'recover-tahti-radio.sh',
   'recover-stuck-sound-transcodes.sh',
   'trim-bullmq-backlog.sh',
@@ -64,14 +58,7 @@ const DRY_RUNS: [string[], string[]][] = [
     ['check', 'tor', '--sync'],
     ['dry-run: sync tor list — node', 'dry-run: check tor — node'],
   ],
-  [
-    ['check', 'design'],
-    [
-      'dry-run: check design tokens',
-      'dry-run: check design reference',
-      'dry-run: check design font-weight',
-    ],
-  ],
+  [['check', 'design'], ['dry-run: check design routes']],
   [['check', 'design', 'routes'], ['dry-run: check design routes']],
   [['load', 'channel'], ['dry-run: load channel']],
   [
@@ -86,13 +73,6 @@ const DRY_RUNS: [string[], string[]][] = [
     ['stack', 'smoke', '--unified', '--prod'],
     ['dry-run: stack smoke --unified --prod'],
   ],
-  [['e2e', 'capture'], ['dry-run: e2e capture desktop']],
-  [
-    ['e2e', 'capture', 'desktop', '--running'],
-    ['dry-run: e2e capture desktop --running'],
-  ],
-  [['e2e', 'capture', 'mobile'], ['dry-run: e2e capture mobile — node']],
-  [['e2e', 'capture', 'live'], ['dry-run: e2e capture live — node']],
   [['recover', 'radio', '--selects'], ['dry-run: recover radio --selects']],
   [
     ['recover', 'transcodes', '--list-only'],
@@ -149,12 +129,9 @@ describe('tahti-org script wrappers', () => {
 
   it('lists the wrappers in help', async () => {
     await main(['--help']);
-    for (const [argv] of DRY_RUNS.filter(([path]) => path[0] !== 'e2e')) {
+    for (const [argv] of DRY_RUNS) {
       expect(output()).toContain(`tahti-ops ${argv.slice(0, 2).join(' ')}`);
     }
-    expect(output()).toContain(
-      'tahti-ops e2e <journeys|tasks|playwright|capture>',
-    );
   });
 
   it('says which script is missing instead of running anything', async () => {
@@ -175,9 +152,6 @@ describe('tahti-org script wrappers', () => {
     await expect(main(['stack', 'smoke', '--prod'])).rejects.toThrow(
       /need --unified/,
     );
-    await expect(
-      main(['e2e', 'capture', 'mobile', '--running', '--dry-run']),
-    ).rejects.toThrow(/--running only applies/);
   });
 
   it('prints help when release changelog has no tag', async () => {
@@ -192,12 +166,12 @@ describe('tahti-org script wrappers', () => {
     vi.stubEnv('TAHTI_ORG_ROOT', root);
     vi.stubEnv('CALLS', calls);
 
-    expect(await main(['e2e', 'capture', 'desktop', '--running'])).toBe(0);
+    expect(await main(['recover', 'radio', '--selects'])).toBe(0);
     expect(await main(['check', 'tor', '--sync'])).toBe(0);
     expect(await main(['recover', 'transcodes', '--list-only'])).toBe(0);
 
     expect(readFileSync(calls, 'utf8').trim().split('\n')).toEqual([
-      'e2e-screenshots.sh --capture',
+      'recover-tahti-radio.sh --selects',
       'sync-tor-exit-list.mjs ',
       'check-tor-exit-list-fresh.mjs ',
       'recover-stuck-sound-transcodes.sh --list-only',

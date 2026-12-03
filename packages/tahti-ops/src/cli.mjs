@@ -16,7 +16,6 @@ import { runEnv } from './commands/env.mjs';
 import { runGithubCloseExternalIssue } from './commands/github.mjs';
 import { runInit } from './commands/init.mjs';
 import {
-  captureSteps,
   ORG_COMMANDS,
   runOrgSteps,
   unifiedSmokeSteps,
@@ -137,21 +136,6 @@ Examples:
     },
     run: ({ values }) =>
       runStackOperation('status', {
-        dryRun: Boolean(values['dry-run']),
-      }),
-  },
-  {
-    path: ['stack', 'screenshots'],
-    usage: 'tahti-ops stack screenshots [--dry-run]',
-    summary: 'Capture full-page screenshots from a running seeded local stack',
-    details: `Run \`tahti-ops stack up --seed\` first. Output stays in the sibling
-tahti-org checkout under docs/e2e-screenshots.
-  --dry-run   Print the action without running it`,
-    options: {
-      'dry-run': { type: 'boolean', default: false },
-    },
-    run: ({ values }) =>
-      runStackOperation('screenshots', {
         dryRun: Boolean(values['dry-run']),
       }),
   },
@@ -366,15 +350,10 @@ Arguments after -- go to the test runner, e.g.
   {
     path: ['e2e'],
     usage:
-      'tahti-ops e2e <journeys|tasks|playwright|capture> [names…] [--env-file <path>] [--dry-run]',
+      'tahti-ops e2e <journeys|tasks|playwright> [names…] [--env-file <path>] [--dry-run]',
     summary:
-      'Run e2e: screenshot journeys, real-backend task journeys, Playwright specs, stack captures',
+      'Run e2e: screenshot journeys, real-backend task journeys, Playwright specs',
     details: `Kinds:
-  capture [desktop|mobile|live] [--running]   Screenshots of the tahti-org Docker stack:
-                                              desktop = e2e-screenshots.sh (stack up + seed + capture;
-                                              --running when it is already up and seeded),
-                                              mobile = capture-mobile-screenshots.mjs,
-                                              live = demo-live-screenshots.mjs
   journeys [anonymous|listener|artist|admin]  Screenshot journeys on the mock app (starts a dev server)
   tasks <listener|artist>                     Task journeys against a real backend (default beta.tahti.live);
                                               needs TAHTI_E2E_* credentials, e.g. --env-file ~/.tahti-e2e.env
@@ -384,9 +363,6 @@ Arguments after -- go to the test runner, e.g.
     passthrough: true,
     run: (_parsed, argv) => {
       const { dryRun, args } = splitDryRun(argv);
-      if (args[0] === 'capture') {
-        return runOrgSteps(captureSteps(args.slice(1)), { dryRun });
-      }
       const { value: envFile, rest } = takeOption(args, '--env-file');
       return runE2e(rest[0], rest.slice(1), { dryRun, envFile });
     },

@@ -2,7 +2,6 @@ import {
   HeadphonesIcon,
   HeartIcon,
   LibraryIcon,
-  ListMusicIcon,
   Repeat2Icon,
 } from 'lucide-react';
 import { type FC, type ReactNode } from 'react';
@@ -27,6 +26,8 @@ export type SoundAudienceCollection = {
   id: string;
   name: string;
   coverUrl?: string | null;
+  /** Presigned 640 px copy of `coverUrl`, loaded first for the row. */
+  coverThumbUrl?: string | null;
   href?: string;
   /** Short muted line under the name, e.g. `by Liina · 24 tracks`. */
   meta?: string;
@@ -149,16 +150,11 @@ export const SoundAudience: FC<SoundAudienceProps> = ({
           <MediaArtwork
             size="sm"
             src={collection.coverUrl ?? undefined}
+            thumbSrc={collection.coverThumbUrl}
+            seed={collection.id}
             alt=""
             className="shrink-0 rounded"
             imageReveal={Boolean(collection.coverUrl)}
-            placeholder={
-              <ListMusicIcon
-                size={16}
-                className="text-foreground-secondary"
-                aria-hidden
-              />
-            }
           />
           <RowText name={collection.name} meta={collection.meta} />
         </span>,

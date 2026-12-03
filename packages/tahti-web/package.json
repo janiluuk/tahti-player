@@ -1,6 +1,6 @@
 {
   "name": "@tahti-player/tahti-web",
-  "version": "0.0.508",
+  "version": "0.0.509",
   "private": true,
   "type": "module",
   "description": "Tahti listening, artist, and governance web client",
@@ -12,6 +12,7 @@
     "build:e2e-mock": "vite build --mode e2e-mock",
     "preview:e2e-mock": "vite preview --mode e2e-mock --port 5196 --strictPort",
     "test": "vitest run --exclude 'e2e/**'",
+    "test:shuffle": "node scripts/test-shuffle.mjs",
     "test:e2e": "playwright test",
     "journeys": "./scripts/run-e2e-journeys.sh",
     "journeys:anonymous": "./scripts/run-e2e-journeys.sh anonymous",

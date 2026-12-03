@@ -58,21 +58,43 @@ pub fn normalize(cue: &HotCue) -> Result<HotCue, String> {
     if !cue.position.is_finite() || cue.position < 0.0 {
         return Err("Hot cue position must be zero or more seconds".into());
     }
-    let color = cue.color.trim().to_ascii_lowercase();
-    let valid_color = color.is_empty()
-        || (color.len() == 7 && color.starts_with('#') && color[1..].chars().all(|c| c.is_ascii_hexdigit()));
-    if !valid_color {
-        return Err(format!("Not a color (#rrggbb): {}", cue.color));
-    }
-    let source = cue.source.trim().to_ascii_lowercase();
     Ok(HotCue {
         slot: cue.slot,
-        // Millisecond precision, the finest any supported app stores.
-        position: (cue.position * 1000.0).round() / 1000.0,
-        label: cue.label.trim().chars().take(MAX_LABEL).collect(),
-        color,
-        source: if source.is_empty() { user_source() } else { source.chars().take(MAX_SOURCE).collect() },
+        position: round_position(cue.position),
+        label: normalize_label(&cue.label),
+        color: normalize_color(&cue.color)?,
+        source: normalize_source(&cue.source),
     })
+}
+
+/// Millisecond precision, the finest any supported app stores.
+pub(super) fn round_position(seconds: f64) -> f64 {
+    (seconds * 1000.0).round() / 1000.0
+}
+
+pub(super) fn normalize_label(label: &str) -> String {
+    label.trim().chars().take(MAX_LABEL).collect()
+}
+
+/// `#rrggbb` in lower case, or empty.
+pub(super) fn normalize_color(color: &str) -> Result<String, String> {
+    let normalized = color.trim().to_ascii_lowercase();
+    let valid = normalized.is_empty()
+        || (normalized.len() == 7 && normalized.starts_with('#') && normalized[1..].chars().all(|c| c.is_ascii_hexdigit()));
+    if valid {
+        Ok(normalized)
+    } else {
+        Err(format!("Not a color (#rrggbb): {color}"))
+    }
+}
+
+pub(super) fn normalize_source(source: &str) -> String {
+    let source = source.trim().to_ascii_lowercase();
+    if source.is_empty() {
+        user_source()
+    } else {
+        source.chars().take(MAX_SOURCE).collect()
+    }
 }
 
 pub async fn hot_cues(conn: &mut SqliteConnection, track_id: &str) -> Result<Vec<HotCue>, String> {

@@ -16,6 +16,8 @@ export type SoundAudience = {
       slug: string;
       name: string;
       coverUrl: string | null;
+      /** Presigned 640 px copy of `coverUrl` (newer APIs only). */
+      coverThumbUrl?: string | null;
       ownerUsername: string;
       ownerName: string;
       itemCount: number;

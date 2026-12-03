@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
+import { i18n } from '@tahti-player/i18n';
+
 import {
   fetchSoundEngagement,
   setSoundEngagement,
@@ -33,7 +35,10 @@ export function useSoundEngagement(
   const set = useCallback(
     async (active: boolean) => {
       if (!slug) {
-        return { ok: false as const, error: 'This track has no channel' };
+        return {
+          ok: false as const,
+          error: i18n.t('web:soundEngagement.noChannel'),
+        };
       }
       const result = await setSoundEngagement(kind, slug, soundId, active);
       if (result.ok) {

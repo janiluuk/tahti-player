@@ -13,8 +13,8 @@ import { appendMockChatMessage } from '../api/mock-chat-store';
 import type { ChatMessage } from '../api/types';
 import { centrifugoWsUrl } from '../lib/centrifugoWsUrl';
 import {
-  CHAT_OFF_MESSAGE,
   chatErrorFor,
+  chatOffMessage,
   isKnownChatError,
   type ChatErrorAction,
 } from '../lib/chatErrors';
@@ -658,7 +658,7 @@ export function ChannelChatPanel({
           role="status"
           className="border-border text-foreground-secondary border-t p-3 text-sm"
         >
-          {CHAT_OFF_MESSAGE}
+          {chatOffMessage()}
         </p>
       ) : !handle ? (
         <form

@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { ProcessingJob } from '../stores/processingJobsStore';
 
 export type ArchiveProcessingSource = {
@@ -49,7 +51,7 @@ export function encodingStatusLabel(jobs: ProcessingJob[]): string | null {
     return null;
   }
   if (jobs.length === 1) {
-    return `Encoding “${jobs[0]!.title}”…`;
+    return i18n.t('web:processingItems.encodingOne', { title: jobs[0]!.title });
   }
-  return `Encoding ${jobs.length} tracks…`;
+  return i18n.t('web:processingItems.encodingMany', { count: jobs.length });
 }

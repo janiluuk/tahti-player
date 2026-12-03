@@ -44,6 +44,23 @@ function themeState(): AdminTheme[] {
         updatedAt: '2026-09-20T10:00:00.000Z',
         authorUsername: 'aurora',
       },
+      {
+        id: 'theme-2',
+        name: 'Kaamos',
+        vars: {
+          '--background': '#10121c',
+          '--foreground': '#d9def0',
+          '--primary': '#7a8cff',
+        },
+        dark: {},
+        visibility: 'PENDING_REVIEW',
+        moderationNote: null,
+        prStatus: 'NONE',
+        prUrl: null,
+        createdAt: '2026-09-24T18:30:00.000Z',
+        updatedAt: '2026-09-24T18:30:00.000Z',
+        authorUsername: 'nightowl',
+      },
     ];
   }
   return mockThemes;

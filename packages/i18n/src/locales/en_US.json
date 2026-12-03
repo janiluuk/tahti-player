@@ -5612,7 +5612,12 @@
       "renewalDueAround": "Renewal due around",
       "nextRenewalAround": "Next renewal around",
       "yourMembershipLapsedRenewTo": "Your membership lapsed — renew to restore lossless streaming and unlimited live time.",
-      "verifyYourEmailBeforeCompleting": "Verify your email before completing membership checkout."
+      "verifyYourEmailBeforeCompleting": "Verify your email before completing membership checkout.",
+      "pendingEmail": "Pending email verification",
+      "pendingPayment": "Pending payment",
+      "active": "Active",
+      "suspended": "Suspended",
+      "resigned": "Resigned"
     },
     "lastFmRow": {
       "cancel": "Cancel",
@@ -7988,7 +7993,9 @@
       "tooManyTriesWaitA": "Too many tries. Wait a minute and try again.",
       "slowDownAFewReactions": "Slow down: a few reactions at a time.",
       "thisChannelDoesNotExist": "This channel does not exist any more.",
-      "slowModeIsOn": "Slow mode is on. Wait a moment before your next message."
+      "slowModeIsOn": "Slow mode is on. Wait a moment before your next message.",
+      "chatOff": "The artist has turned chat off.",
+      "generic": "Something went wrong with chat. Try again in a moment."
     },
     "helpViewMore": {
       "iWantToListen": "I want to listen",
@@ -9355,7 +9362,10 @@
       "removePageMusic": "Remove page music",
       "useAsPageMusic": "Use as page music",
       "deleting": "Deleting…",
-      "delete": "Delete"
+      "delete": "Delete",
+      "processing": "Processing",
+      "renderFailed": "Render failed. Open the editor to try again.",
+      "pausedClipsOff": "Paused - channel clips are off"
     },
     "channelRadioPlaylistPanelStates": {
       "on": "On",
@@ -12301,7 +12311,8 @@
       "openingMicrophone": "Opening microphone…",
       "finishing": "Finishing…",
       "recordingSeconds": "{{seconds}} s · recording WAV",
-      "limitsHint": "Lossless WAV · up to 10 minutes / 50 MB. Your microphone stops when you finish or leave this page."
+      "limitsHint": "Lossless WAV · up to 10 minutes / 50 MB. Your microphone stops when you finish or leave this page.",
+      "timeLeft": "{{time}} left"
     },
     "playHistoryDialogBatch31": {
       "couldNotLoadHistory": "Could not load history.",
@@ -13545,7 +13556,303 @@
       "chooseAnother": "Choose another",
       "cuePointsFound": "Cue points and loops found",
       "hotCuesStored": "Hot cues stored",
-      "cuesSkipped": "Memory cues and loops not stored"
+      "memoryCuesStored": "Memory cues and loops stored",
+      "cuesSkipped": "Cues not stored"
+    },
+    "playbackErrorToast": {
+      "namedStationUnavailable": "{{title}} is unavailable.",
+      "stationUnavailable": "This station is unavailable.",
+      "namedTrackFailed": "Can’t play “{{title}}” right now. Try again, or pick another track.",
+      "trackFailed": "Can’t play this right now. Try again, or pick another track."
+    },
+    "soundEngagement": {
+      "noChannel": "This track has no channel"
+    },
+    "streamFailure": {
+      "httpLabelStatus": "Server error (HTTP {{status}})",
+      "httpLabel": "Server error",
+      "unsupportedLabel": "Unsupported format",
+      "timeoutLabel": "Timed out",
+      "unreachableLabel": "Can’t connect",
+      "httpDescriptionStatus": "The station’s server answered with HTTP {{status}}.",
+      "httpDescription": "The station’s server answered with an error.",
+      "unsupportedDescription": "This browser can’t play the station’s stream format.",
+      "timeoutDescription": "The stream didn’t start within {{seconds}} seconds.",
+      "unreachableDescription": "Couldn’t reach the stream. It may be offline, or its server may not allow web players."
+    },
+    "channelPageItemMeta": {
+      "hero": {
+        "label": "Live stage",
+        "hint": "Visualizer + now playing"
+      },
+      "sound": {
+        "label": "Tracks",
+        "hint": "Published channel tracks"
+      },
+      "about": {
+        "label": "About",
+        "hint": "Bio and profile link"
+      },
+      "links": {
+        "label": "Links",
+        "hint": "Social / outbound links"
+      },
+      "subscribe": {
+        "label": "Subscribe CTA",
+        "hint": "Fan membership pitch"
+      },
+      "stats": {
+        "label": "Stats",
+        "hint": "Public metrics list (followers, plays, downloads)"
+      },
+      "headerStats": {
+        "label": "Header counts",
+        "hint": "Compact followers and plays in the header"
+      },
+      "events": {
+        "label": "Live shows",
+        "hint": "Upcoming & past broadcasts"
+      },
+      "navigation": {
+        "label": "Navigation",
+        "hint": "Section tabs under the player"
+      },
+      "programming": {
+        "label": "Programming",
+        "hint": "Next up + link to the full schedule — radio-channel pages only"
+      },
+      "embed": {
+        "label": "External embed",
+        "hint": "Configured streaming player"
+      },
+      "playlist": {
+        "label": "Playlist",
+        "hint": "Tracks from your library"
+      },
+      "avatar": {
+        "label": "Avatar",
+        "hint": "Profile picture in the backdrop — toggle from Backdrop settings"
+      },
+      "feed": {
+        "label": "Feed",
+        "hint": "Artist updates, filterable, tracklist/cards/both display"
+      }
+    },
+    "broadcastPresence": {
+      "live": "Live now",
+      "preview": "Preview",
+      "rotation": "24/7 playing",
+      "offline": "Broadcast offline"
+    },
+    "chatActivity": {
+      "none": "No messages",
+      "messages_one": "{{count}} message",
+      "messages_other": "{{count}} messages",
+      "atLeast_one": "{{count}}+ messages",
+      "atLeast_other": "{{count}}+ messages"
+    },
+    "newsletterDelivery": {
+      "delivered": "Delivered to {{count}}",
+      "failed": "{{count}} failed",
+      "bounced": "{{count}} bounced",
+      "sending": "{{count}} still sending"
+    },
+    "referrerSource": {
+      "listens_one": "{{formatted}} listen",
+      "listens_other": "{{formatted}} listens",
+      "direct": "Direct or unknown",
+      "otherPages": "Other pages",
+      "otherSites": "Other sites"
+    },
+    "revenueOrders": {
+      "fanSub": "Fan-sub — {{tier}}",
+      "royalties": "Distribution royalties — {{release}}"
+    },
+    "fanTierPerks": {
+      "fanChat": "Fan chat",
+      "fanNewsletter": "Fan newsletter",
+      "earlyAccess": "Early access",
+      "flac": "Lossless downloads",
+      "exclusiveContent": "Exclusive content"
+    },
+    "takeMetamorphCurves": {
+      "linear": "Linear",
+      "equalPower": "Equal power",
+      "sCurve": "S-curve",
+      "firstTake": "First take",
+      "secondTake": "Second take"
+    },
+    "librarySort": {
+      "sort": "Sort",
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "name": "Name A–Z"
+    },
+    "musicalKey": {
+      "notationMusical": "Musical (Am)",
+      "notationCamelot": "Camelot (8A)",
+      "notationOpenKey": "Open Key (1m)",
+      "relationSame": "Same key",
+      "relationUp": "One up the wheel",
+      "relationDown": "One down the wheel",
+      "relationRelative": "Relative major/minor",
+      "inputError": "Use a key like Am, F#, Bbm, 8A or 1m."
+    },
+    "imageUpload": {
+      "unsupportedTypeNamed": "Use a JPEG, PNG, or WebP image (“{{name}}”). SVG, GIF, and HEIC are not supported.",
+      "unsupportedType": "Use a JPEG, PNG, or WebP image. SVG, GIF, and HEIC are not supported."
+    },
+    "stemsToMultitrack": {
+      "downloadFailed": "Could not download stem ({{status}})",
+      "noFiles": "No stem files to load.",
+      "loadFailed": "Could not load stems."
+    },
+    "trackTableHeaders": {
+      "artist": "Artist",
+      "title": "Title",
+      "source": "Source",
+      "duration": "Duration",
+      "released": "Released",
+      "trackOptions": "Track options",
+      "removeFromList": "Remove from list"
+    },
+    "coverArtStyles": {
+      "weave-silk": {
+        "label": "Weave Silk",
+        "description": "Symmetrical flower-of-life fractal tracers with glowing trails"
+      },
+      "kaleidoscope": {
+        "label": "Kaleidoscope",
+        "description": "Sharp mirrored geometry with crisp lines and vivid colors"
+      },
+      "mandala": {
+        "label": "Mandala",
+        "description": "Soft concentric circles blooming from center point"
+      },
+      "spirograph": {
+        "label": "Spirograph",
+        "description": "Geometric gear-based curves with mathematical precision"
+      },
+      "nebula": {
+        "label": "Nebula",
+        "description": "Ethereal cloud-like swirls with heavy bloom and soft diffusion"
+      }
+    },
+    "coverArtPalettes": {
+      "aurora": "Aurora",
+      "coral": "Coral Reef",
+      "deep": "Deep Space",
+      "amber": "Amber Glow",
+      "violet": "Violet Dreams"
+    },
+    "apiErrors": {
+      "createFailed": "Create failed",
+      "updateFailed": "Update failed",
+      "titleIsRequired": "Title is required",
+      "failedToCreateShow": "Failed to create show",
+      "showNotFound": "Show not found",
+      "couldNotScheduleShow": "Could not schedule show",
+      "couldNotCancelShow": "Could not cancel show",
+      "failedToUpdateShow": "Failed to update show",
+      "failedToCreateEpisode": "Failed to create episode",
+      "episodeNotFound": "Episode not found",
+      "failedToUpdateEpisode": "Failed to update episode",
+      "attachAudioBeforeApproving": "Attach audio before approving",
+      "postNotFound": "Post not found.",
+      "saveFailed": "Save failed",
+      "chooseAJpegPngOrWebp": "Choose a JPEG, PNG, or WebP image.",
+      "imageUploadFailed": "Image upload failed",
+      "deleteFailed": "Delete failed",
+      "draftNotFound": "Draft not found",
+      "waitForTheSendToFinish": "Wait for the send to finish before removing it",
+      "sendFailed": "Send failed",
+      "reactFailed": "React failed",
+      "preFlightUpdateFailed": "Pre-flight update failed",
+      "recordingPreferenceFailed": "Recording preference failed",
+      "goLiveFailed": "Go live failed",
+      "endBroadcastFailed": "End broadcast failed",
+      "useJpegPngWebpOrGif": "Use JPEG, PNG, WebP, or GIF",
+      "couldNotAddModerator": "Could not add moderator",
+      "couldNotRemoveModerator": "Could not remove moderator",
+      "couldNotUnban": "Could not unban",
+      "couldNotSaveChatSettings": "Could not save chat settings",
+      "gallerySettingFailed": "Gallery setting failed",
+      "useJpegPngOrWebp": "Use JPEG, PNG, or WebP",
+      "uploadFailed": "Upload failed",
+      "imageNotFound": "Image not found",
+      "imageUpdateFailed": "Image update failed",
+      "commentNotFound": "Comment not found",
+      "voteFailed": "Vote failed",
+      "commentFailed": "Comment failed",
+      "logInFirstToRegisterA": "Log in first to register a venue.",
+      "slugTooShort": "Slug too short",
+      "slugAlreadyTaken": "Slug already taken",
+      "registrationFailed": "Registration failed",
+      "bandcampAlbumImportIsNotAvailable": "Bandcamp album import is not available yet (API catalog import:false).",
+      "disconnectFailed": "Disconnect failed",
+      "exportFailed": "Export failed",
+      "googleDrivePickingIsntAvailableIn": "Google Drive picking isn’t available in demo mode.",
+      "googleDrivePickingIsntSetUp": "Google Drive picking isn’t set up on this server yet.",
+      "yourGoogleDriveConnectionExpiredConnect": "Your Google Drive connection expired. Connect again.",
+      "couldNotOpenGoogleDrive": "Could not open Google Drive.",
+      "importFailed": "Import failed",
+      "shareCreationFailed": "Share creation failed",
+      "revokeFailed": "Revoke failed",
+      "loginFailed": "Login failed",
+      "invalidCode": "Invalid code.",
+      "verificationFailed": "Verification failed",
+      "couldNotScheduleTheListeningParty": "Could not schedule the listening party",
+      "couldNotSaveTheListeningParty": "Could not save the listening party",
+      "couldNotCancelTheListeningParty": "Could not cancel the listening party",
+      "couldNotChangeSlowMode": "Could not change slow mode",
+      "couldNotLoadGreenRoomAccess": "Could not load green room access",
+      "startFailed": "Start failed",
+      "couldNotAddTheMikseriTrack": "Could not add the Mikseri track",
+      "mixcloudLookupFailed": "Mixcloud lookup failed",
+      "couldNotAddTheCloudcast": "Could not add the cloudcast",
+      "spotifyLookupFailed": "Spotify lookup failed",
+      "couldNotRemoveTheGuest": "Could not remove the guest",
+      "couldNotInviteThatPerson": "Could not invite that person",
+      "pressKitImageLimit": "Press kit is limited to {{count}} images",
+      "queuedThenFailed": "Queued {{count}}, then: {{reason}}"
+    },
+    "nativePlayback": {
+      "missingSkipped_one": "1 file is missing and was skipped.",
+      "missingSkipped_other": "{{count}} files are missing and were skipped.",
+      "limited": "Only the first {{used}} of {{total}} tracks were used."
+    },
+    "bpm": {
+      "notANumber": "BPM must be a number.",
+      "outOfRange": "BPM must be between {{min}} and {{max}}."
+    },
+    "processingItems": {
+      "encodingOne": "Encoding “{{title}}”…",
+      "encodingMany_one": "Encoding {{count}} track…",
+      "encodingMany_other": "Encoding {{count}} tracks…"
+    },
+    "artistFollow": {
+      "followFailed": "Couldn't follow {{name}}: {{error}}",
+      "unfollowFailed": "Couldn't unfollow {{name}}: {{error}}"
+    },
+    "memoryCues": {
+      "title": "Memory cues and loops",
+      "empty": "No memory cues or loops yet. Add one at the playhead, or import them from Rekordbox, Traktor or Serato.",
+      "addAtPlayhead": "Add memory cue at the playhead",
+      "add": "Add memory cue",
+      "playToAdd": "Play this track to add a cue at the playhead",
+      "added": "Memory cue added.",
+      "removed": "Removed {{name}}.",
+      "undo": "Undo",
+      "couldNotUndo": "Could not undo.",
+      "couldNotSave": "Could not save the cue.",
+      "cue": "Memory cue",
+      "loop": "Loop",
+      "loopRange": "{{start}} to {{end}}",
+      "jumpTo": "Jump to {{name}} at {{position}}",
+      "playLoop": "Play loop {{name}} ({{range}})",
+      "exitLoop": "Exit loop {{name}}",
+      "remove": "Remove {{name}}",
+      "looping": "Looping {{range}}"
     }
   },
   "studioEditor": {

@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FetchMeta } from '../client';
 import { getJson, sendJson } from '../http';
 import { failMeta, isForceMock } from '../mode';
@@ -66,10 +68,16 @@ export async function createEngagementAdjustment(input: {
 }): Promise<{ ok: true } | { ok: false; error: string }> {
   const reason = input.reason.trim();
   if (!Number.isInteger(input.units) || input.units === 0) {
-    return { ok: false, error: 'Units must be a whole number other than 0' };
+    return {
+      ok: false,
+      error: i18n.t('admin:adminApiErrors.unitsMustBeAWholeNumber'),
+    };
   }
   if (!reason) {
-    return { ok: false, error: 'A reason is required' };
+    return {
+      ok: false,
+      error: i18n.t('admin:adminApiErrors.aReasonIsRequired'),
+    };
   }
   if (isForceMock()) {
     mockEngagementAdjustments(input.userId).unshift({
@@ -90,7 +98,10 @@ export async function createEngagementAdjustment(input: {
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Adjustment failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.adjustmentFailed'),
     };
   }
 }

@@ -4,7 +4,7 @@ import { StorageUploadError } from '../api/storage-upload';
 
 export class UploadAbortedError extends Error {
   constructor() {
-    super('Upload cancelled');
+    super(i18n.t('web:studioStringsBatch38.uploadCancelled'));
     this.name = 'UploadAbortedError';
   }
 }

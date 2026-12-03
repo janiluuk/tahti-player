@@ -238,8 +238,8 @@ artist gets stuck or misled), **P2** polish / inconsistency.
 
 ## Related
 
-[`beta-launch-findings.md`](beta-launch-findings.md) (Studio sidebar jump,
-sign-in lands on `/`), [`final-season-hardening.md`](final-season-hardening.md)
+[`beta-launch-findings.md`](beta-launch-findings.md) (Studio sidebar jump),
+[`final-season-hardening.md`](final-season-hardening.md)
 (hCaptcha sitekey), [`finnish-localization.md`](finnish-localization.md),
 [`google-facebook-login.md`](google-facebook-login.md),
 [`e2e-coverage-gap.md`](e2e-coverage-gap.md).

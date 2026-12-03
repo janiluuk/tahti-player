@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import { getAccountRole } from '../../lib/accountRoles';
 import type { FetchMeta } from '../client';
 import { apiBase, getJson, sendJson } from '../http';
@@ -242,7 +244,7 @@ export async function patchAdminUser(
     const users = mockUsers();
     const index = users.findIndex((candidate) => candidate.id === id);
     if (index < 0) {
-      return { ok: false, error: 'User not found' };
+      return { ok: false, error: i18n.t('admin:adminApiErrors.userNotFound') };
     }
     const current = users[index]!;
     const role = patch.role ?? current.role;
@@ -277,7 +279,10 @@ export async function patchAdminUser(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Update failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.updateFailed'),
     };
   }
 }
@@ -289,7 +294,7 @@ export async function suspendAdminUser(
   if (isForceMock()) {
     const user = mockUsers().find((candidate) => candidate.id === id);
     if (!user) {
-      return { ok: false, error: 'User not found' };
+      return { ok: false, error: i18n.t('admin:adminApiErrors.userNotFound') };
     }
     user.suspendedAt = new Date().toISOString();
     mockSuspendReasons.set(id, reason);
@@ -305,7 +310,10 @@ export async function suspendAdminUser(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Suspension failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.suspensionFailed'),
     };
   }
 }
@@ -316,7 +324,7 @@ export async function unsuspendAdminUser(
   if (isForceMock()) {
     const user = mockUsers().find((candidate) => candidate.id === id);
     if (!user) {
-      return { ok: false, error: 'User not found' };
+      return { ok: false, error: i18n.t('admin:adminApiErrors.userNotFound') };
     }
     user.suspendedAt = null;
     mockSuspendReasons.delete(id);
@@ -331,7 +339,10 @@ export async function unsuspendAdminUser(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Unsuspend failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.unsuspendFailed'),
     };
   }
 }
@@ -351,12 +362,12 @@ export async function deleteAdminUserAccount(
     const users = mockUsers();
     const index = users.findIndex((candidate) => candidate.id === id);
     if (index < 0) {
-      return { ok: false, error: 'User not found' };
+      return { ok: false, error: i18n.t('admin:adminApiErrors.userNotFound') };
     }
     if (users[index]!.isBoard) {
       return {
         ok: false,
-        error: 'Remove board role before deleting a board member',
+        error: i18n.t('admin:adminApiErrors.removeBoardRoleBeforeDeletingA'),
       };
     }
     users.splice(index, 1);
@@ -378,7 +389,10 @@ export async function deleteAdminUserAccount(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Deletion failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.deletionFailed'),
     };
   }
 }
@@ -405,7 +419,7 @@ export async function setAdminChannelKind(
       error:
         err instanceof Error
           ? err.message
-          : 'Could not change the channel type',
+          : i18n.t('admin:adminApiErrors.couldNotChangeTheChannelType'),
     };
   }
 }

@@ -1,3 +1,22 @@
+## 2026-12-02 — Next 37: image thumbs everywhere, DB audit indexes and caches, Finnish emails, string guard, memory cues, clip recorder (0.0.509)
+
+tahti-org (`feat/n37-slices`):
+- **DB audit:** partial and FK indexes (migrations 20261202140000–20261202152200); listening minutes summed in SQL (no 500k cap); top lists ranked per bucket with `ROW_NUMBER`; Redis caches latest tracks 30 s, sitemaps 1 h, `/api/v1/stats` 5 min.
+- **Images:** `coverThumbUrl` on groups, add-to-group and the audience collections tab (audience presigns covers, fixing a 403); post images keep original + crop; cleanup frees originals of replaced single-image fields.
+- **Audio:** announcement trims keep a 24-bit FLAC master next to the MP3 (`masterAudioKey`).
+- **Cleanup:** org `@tahti/ui` retired (Knob moved to `packages/audio-edit`); 33 Next-era Playwright/capture/seed files and the playwright devDep removed.
+- **Emails:** account, security, support, fan payment, money moves and newsletter emails in Finnish per `uiLocale`.
+- **Tests:** `pnpm seed:e2e <scenario>`; fixed reset-fresh `archiveItem` crash; per-worker cloned test DB (PLAT-012, `TAHTI_TEST_DB_PER_WORKER=0` opts out).
+
+tahti-web / player:
+- **i18n:** hook, lib and API errors through i18n (`admin:adminApiErrors`, `web:apiErrors`), `Intl.DisplayNames` for countries; `src/lib/hardcodedStrings.test.ts` fails on new hard-coded strings and on stale allowlist entries (`UPDATE_HARDCODED_ALLOWLIST=1` regenerates).
+- **Images:** track page, audience, groups and add-to-group pass `coverThumbUrl` as `thumbSrc`.
+- **DJ:** memory cues and loops stored, imported and listed (migration 0026, `MemoryCueList`: jump, loop, add, undo, backups).
+- **Channel clips:** list shows Processing / Render failed / Paused; stories for every clip state; in-browser recording via AudioWorklet to 32-bit float WAV, 10 min / 50 MB, remaining time shown.
+- **Tests:** e2e for admin theme approve/reject, Vendors launch status, Map review, artist Listen section order and Radio slot booking; five order-dependent unit tests fixed, `pnpm test:shuffle`; Storybook DevTools census script (`census-plays.mjs`, `STORYBOOK_CHROMIUM_ARGS`/`_PATH`) found no leak.
+- **tahti-ops:** `e2e capture`, `stack screenshots` and the tokens/reference/font-weight design checks removed (their tahti-org scripts are gone); `check design` runs `routes`.
+- **Docs:** org `channel-clip-editor.md` folded (shipped 2026-10-27); stale rows stripped from beta-launch-findings, ui-requests and e2e-coverage-gap.
+
 ## 2026-12-02 — Next 47: re-crop everywhere, CSRF behind a flag, DJ cues and imports, admin strings split, journeys by duration (0.0.508)
 
 tahti-org#1169 (cleanup jobs, peaks fixes and CSRF flags; CSRF, credentialed CORS and the host-only cookie are off until their env vars are set):

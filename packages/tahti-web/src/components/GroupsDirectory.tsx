@@ -80,6 +80,7 @@ export function GroupsDirectory() {
             image={
               <MediaArtwork
                 src={group.coverUrl ?? undefined}
+                thumbSrc={group.coverThumbUrl}
                 alt=""
                 seed={group.slug}
                 size="fill"

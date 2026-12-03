@@ -104,7 +104,7 @@ export async function playPlaylist(
     return;
   }
   const ordered = options.shuffle ? shuffled(trackIds) : trackIds;
-  const playables = await preparePlayables(library, ordered, 'playlist');
+  const playables = await preparePlayables(library, ordered);
   const start = options.startAtLinked ?? 0;
   const [head, ...rest] = options.shuffle
     ? playables

@@ -5612,7 +5612,12 @@
       "renewalDueAround": "Uusinta erääntyy noin",
       "nextRenewalAround": "Seuraava uusinta noin",
       "yourMembershipLapsedRenewTo": "Jäsenyytesi on rauennut. Uusi se palauttaaksesi häviöttömän suoratoiston ja rajattoman liveajan.",
-      "verifyYourEmailBeforeCompleting": "Vahvista sähköpostiosoitteesi ennen jäsenyyden maksamista."
+      "verifyYourEmailBeforeCompleting": "Vahvista sähköpostiosoitteesi ennen jäsenyyden maksamista.",
+      "pendingEmail": "Odottaa sähköpostin vahvistusta",
+      "pendingPayment": "Odottaa maksua",
+      "active": "Aktiivinen",
+      "suspended": "Jäädytetty",
+      "resigned": "Eronnut"
     },
     "lastFmRow": {
       "cancel": "Peruuta",
@@ -7988,7 +7993,9 @@
       "tooManyTriesWaitA": "Liian monta yritystä. Odota hetki ja yritä uudelleen.",
       "slowDownAFewReactions": "Hidasta: muutama reaktio kerrallaan.",
       "thisChannelDoesNotExist": "Tätä kanavaa ei ole enää olemassa.",
-      "slowModeIsOn": "Hidas tila on päällä. Odota hetki ennen seuraavaa viestiä."
+      "slowModeIsOn": "Hidas tila on päällä. Odota hetki ennen seuraavaa viestiä.",
+      "chatOff": "Artisti on sulkenut chatin.",
+      "generic": "Chatissa tapahtui virhe. Yritä hetken päästä uudelleen."
     },
     "helpViewMore": {
       "iWantToListen": "Haluan kuunnella",
@@ -9355,7 +9362,10 @@
       "removePageMusic": "Poista sivun musiikki",
       "useAsPageMusic": "Käytä sivun musiikkina",
       "deleting": "Poistetaan…",
-      "delete": "Poista"
+      "delete": "Poista",
+      "processing": "Käsitellään",
+      "renderFailed": "Käsittely epäonnistui. Avaa editori ja yritä uudelleen.",
+      "pausedClipsOff": "Tauolla - kanavan klipit ovat pois päältä"
     },
     "channelRadioPlaylistPanelStates": {
       "on": "Päällä",
@@ -12301,7 +12311,8 @@
       "openingMicrophone": "Avataan mikrofonia…",
       "finishing": "Viimeistellään…",
       "recordingSeconds": "{{seconds}} s · äänitetään WAV",
-      "limitsHint": "Häviötön WAV · enintään 10 minuuttia / 50 Mt. Mikrofoni sammuu, kun lopetat tai poistut sivulta."
+      "limitsHint": "Häviötön WAV · enintään 10 minuuttia / 50 Mt. Mikrofoni sammuu, kun lopetat tai poistut sivulta.",
+      "timeLeft": "{{time}} jäljellä"
     },
     "playHistoryDialogBatch31": {
       "couldNotLoadHistory": "Historiaa ei voitu ladata.",
@@ -13545,7 +13556,303 @@
       "chooseAnother": "Valitse toinen",
       "cuePointsFound": "Löydetyt cue-pisteet ja luupit",
       "hotCuesStored": "Tallennetut pikamerkit",
-      "cuesSkipped": "Muistimerkit ja luupit, joita ei tallennettu"
+      "memoryCuesStored": "Tallennetut muistimerkit ja luupit",
+      "cuesSkipped": "Merkit, joita ei tallennettu"
+    },
+    "playbackErrorToast": {
+      "namedStationUnavailable": "{{title}} ei ole saatavilla.",
+      "stationUnavailable": "Tämä asema ei ole saatavilla.",
+      "namedTrackFailed": "Kappaletta ”{{title}}” ei voi toistaa juuri nyt. Yritä uudelleen tai valitse toinen kappale.",
+      "trackFailed": "Tätä ei voi toistaa juuri nyt. Yritä uudelleen tai valitse toinen kappale."
+    },
+    "soundEngagement": {
+      "noChannel": "Tällä kappaleella ei ole kanavaa"
+    },
+    "streamFailure": {
+      "httpLabelStatus": "Palvelinvirhe (HTTP {{status}})",
+      "httpLabel": "Palvelinvirhe",
+      "unsupportedLabel": "Formaattia ei tueta",
+      "timeoutLabel": "Aikakatkaisu",
+      "unreachableLabel": "Ei yhteyttä",
+      "httpDescriptionStatus": "Aseman palvelin vastasi koodilla HTTP {{status}}.",
+      "httpDescription": "Aseman palvelin vastasi virheellä.",
+      "unsupportedDescription": "Tämä selain ei osaa toistaa aseman striimin formaattia.",
+      "timeoutDescription": "Striimi ei alkanut {{seconds}} sekunnin kuluessa.",
+      "unreachableDescription": "Striimiin ei saatu yhteyttä. Se voi olla poissa linjoilta, tai sen palvelin ei ehkä salli verkkosoittimia."
+    },
+    "channelPageItemMeta": {
+      "hero": {
+        "label": "Live-lava",
+        "hint": "Visualisoija + nyt soi"
+      },
+      "sound": {
+        "label": "Kappaleet",
+        "hint": "Kanavan julkaistut kappaleet"
+      },
+      "about": {
+        "label": "Tietoja",
+        "hint": "Esittely ja profiililinkki"
+      },
+      "links": {
+        "label": "Linkit",
+        "hint": "Some- ja ulkoiset linkit"
+      },
+      "subscribe": {
+        "label": "Tilauskehote",
+        "hint": "Fanijäsenyyden esittely"
+      },
+      "stats": {
+        "label": "Tilastot",
+        "hint": "Julkiset luvut (seuraajat, kuuntelut, lataukset)"
+      },
+      "headerStats": {
+        "label": "Yläosan luvut",
+        "hint": "Seuraajat ja kuuntelut tiiviisti yläosassa"
+      },
+      "events": {
+        "label": "Live-lähetykset",
+        "hint": "Tulevat ja menneet lähetykset"
+      },
+      "navigation": {
+        "label": "Navigointi",
+        "hint": "Osiovälilehdet soittimen alla"
+      },
+      "programming": {
+        "label": "Ohjelmisto",
+        "hint": "Seuraavaksi + linkki koko ohjelmaan - vain radiokanavien sivuilla"
+      },
+      "embed": {
+        "label": "Ulkoinen upotus",
+        "hint": "Määritetty suoratoistosoitin"
+      },
+      "playlist": {
+        "label": "Soittolista",
+        "hint": "Kappaleita kirjastostasi"
+      },
+      "avatar": {
+        "label": "Profiilikuva",
+        "hint": "Profiilikuva taustakuvassa - kytke taustakuvan asetuksista"
+      },
+      "feed": {
+        "label": "Syöte",
+        "hint": "Artistin päivitykset suodatettavina, kappalelistana, kortteina tai molempina"
+      }
+    },
+    "broadcastPresence": {
+      "live": "Nyt livenä",
+      "preview": "Esikatselu",
+      "rotation": "Soi 24/7",
+      "offline": "Lähetys ei ole käynnissä"
+    },
+    "chatActivity": {
+      "none": "Ei viestejä",
+      "messages_one": "{{count}} viesti",
+      "messages_other": "{{count}} viestiä",
+      "atLeast_one": "{{count}}+ viestiä",
+      "atLeast_other": "{{count}}+ viestiä"
+    },
+    "newsletterDelivery": {
+      "delivered": "Toimitettu {{count}} vastaanottajalle",
+      "failed": "{{count}} epäonnistui",
+      "bounced": "{{count}} palautui",
+      "sending": "{{count}} lähettämättä vielä"
+    },
+    "referrerSource": {
+      "listens_one": "{{formatted}} kuuntelu",
+      "listens_other": "{{formatted}} kuuntelua",
+      "direct": "Suora tai tuntematon",
+      "otherPages": "Muut sivut",
+      "otherSites": "Muut sivustot"
+    },
+    "revenueOrders": {
+      "fanSub": "Fanitilaus — {{tier}}",
+      "royalties": "Jakelun rojaltit — {{release}}"
+    },
+    "fanTierPerks": {
+      "fanChat": "Fanichat",
+      "fanNewsletter": "Fanien uutiskirje",
+      "earlyAccess": "Ennakkokuuntelu",
+      "flac": "Häviöttömät lataukset",
+      "exclusiveContent": "Eksklusiivista sisältöä"
+    },
+    "takeMetamorphCurves": {
+      "linear": "Lineaarinen",
+      "equalPower": "Tasateho",
+      "sCurve": "S-käyrä",
+      "firstTake": "Ensimmäinen otto",
+      "secondTake": "Toinen otto"
+    },
+    "librarySort": {
+      "sort": "Järjestä",
+      "newest": "Uusimmat ensin",
+      "oldest": "Vanhimmat ensin",
+      "name": "Nimi A–Ö"
+    },
+    "musicalKey": {
+      "notationMusical": "Musiikillinen (Am)",
+      "notationCamelot": "Camelot (8A)",
+      "notationOpenKey": "Open Key (1m)",
+      "relationSame": "Sama sävellaji",
+      "relationUp": "Yksi ylöspäin kehällä",
+      "relationDown": "Yksi alaspäin kehällä",
+      "relationRelative": "Rinnakkaissävellaji",
+      "inputError": "Anna sävellaji muodossa Am, F#, Bbm, 8A tai 1m."
+    },
+    "imageUpload": {
+      "unsupportedTypeNamed": "Käytä JPEG-, PNG- tai WebP-kuvaa (”{{name}}”). SVG-, GIF- ja HEIC-kuvia ei tueta.",
+      "unsupportedType": "Käytä JPEG-, PNG- tai WebP-kuvaa. SVG-, GIF- ja HEIC-kuvia ei tueta."
+    },
+    "stemsToMultitrack": {
+      "downloadFailed": "Raitaa ei voitu ladata ({{status}})",
+      "noFiles": "Ei ladattavia raitatiedostoja.",
+      "loadFailed": "Raitoja ei voitu ladata."
+    },
+    "trackTableHeaders": {
+      "artist": "Artisti",
+      "title": "Nimi",
+      "source": "Lähde",
+      "duration": "Kesto",
+      "released": "Julkaistu",
+      "trackOptions": "Kappaleen valinnat",
+      "removeFromList": "Poista listalta"
+    },
+    "coverArtStyles": {
+      "weave-silk": {
+        "label": "Silkkikudos",
+        "description": "Symmetrisiä elämänkukka-fraktaaleja hehkuvin jäljin"
+      },
+      "kaleidoscope": {
+        "label": "Kaleidoskooppi",
+        "description": "Teräviä peilattuja kuvioita, selkeitä viivoja ja kirkkaita värejä"
+      },
+      "mandala": {
+        "label": "Mandala",
+        "description": "Pehmeitä samankeskisiä ympyröitä, jotka kukkivat keskipisteestä"
+      },
+      "spirograph": {
+        "label": "Spirografi",
+        "description": "Hammasrataskäyriä matemaattisella tarkkuudella"
+      },
+      "nebula": {
+        "label": "Tähtisumu",
+        "description": "Utuisia pilvimäisiä pyörteitä, vahva hehku ja pehmeä sumennus"
+      }
+    },
+    "coverArtPalettes": {
+      "aurora": "Revontulet",
+      "coral": "Koralliriutta",
+      "deep": "Syvä avaruus",
+      "amber": "Meripihkan hehku",
+      "violet": "Violetit unet"
+    },
+    "apiErrors": {
+      "createFailed": "Luonti epäonnistui",
+      "updateFailed": "Päivitys epäonnistui",
+      "titleIsRequired": "Nimi vaaditaan",
+      "failedToCreateShow": "Ohjelman luonti epäonnistui",
+      "showNotFound": "Ohjelmaa ei löytynyt",
+      "couldNotScheduleShow": "Ohjelmaa ei voitu ajastaa",
+      "couldNotCancelShow": "Ohjelmaa ei voitu perua",
+      "failedToUpdateShow": "Ohjelman päivitys epäonnistui",
+      "failedToCreateEpisode": "Jakson luonti epäonnistui",
+      "episodeNotFound": "Jaksoa ei löytynyt",
+      "failedToUpdateEpisode": "Jakson päivitys epäonnistui",
+      "attachAudioBeforeApproving": "Liitä ääni ennen hyväksymistä",
+      "postNotFound": "Julkaisua ei löytynyt.",
+      "saveFailed": "Tallennus epäonnistui",
+      "chooseAJpegPngOrWebp": "Valitse JPEG-, PNG- tai WebP-kuva.",
+      "imageUploadFailed": "Kuvan lähetys epäonnistui",
+      "deleteFailed": "Poisto epäonnistui",
+      "draftNotFound": "Luonnosta ei löytynyt",
+      "waitForTheSendToFinish": "Odota, että lähetys valmistuu, ennen kuin poistat sen",
+      "sendFailed": "Lähetys epäonnistui",
+      "reactFailed": "Reaktio epäonnistui",
+      "preFlightUpdateFailed": "Esitarkistuksen päivitys epäonnistui",
+      "recordingPreferenceFailed": "Tallennusasetuksen muutos epäonnistui",
+      "goLiveFailed": "Lähetyksen aloitus epäonnistui",
+      "endBroadcastFailed": "Lähetyksen lopetus epäonnistui",
+      "useJpegPngWebpOrGif": "Käytä JPEG-, PNG-, WebP- tai GIF-kuvaa",
+      "couldNotAddModerator": "Moderaattoria ei voitu lisätä",
+      "couldNotRemoveModerator": "Moderaattoria ei voitu poistaa",
+      "couldNotUnban": "Eston poisto epäonnistui",
+      "couldNotSaveChatSettings": "Chat-asetuksia ei voitu tallentaa",
+      "gallerySettingFailed": "Galleria-asetuksen muutos epäonnistui",
+      "useJpegPngOrWebp": "Käytä JPEG-, PNG- tai WebP-kuvaa",
+      "uploadFailed": "Lähetys epäonnistui",
+      "imageNotFound": "Kuvaa ei löytynyt",
+      "imageUpdateFailed": "Kuvan päivitys epäonnistui",
+      "commentNotFound": "Kommenttia ei löytynyt",
+      "voteFailed": "Äänestys epäonnistui",
+      "commentFailed": "Kommentointi epäonnistui",
+      "logInFirstToRegisterA": "Kirjaudu ensin sisään rekisteröidäksesi tapahtumapaikan.",
+      "slugTooShort": "Osoitetunnus on liian lyhyt",
+      "slugAlreadyTaken": "Osoitetunnus on jo käytössä",
+      "registrationFailed": "Rekisteröinti epäonnistui",
+      "bandcampAlbumImportIsNotAvailable": "Bandcamp-albumien tuonti ei ole vielä käytettävissä (API catalog import:false).",
+      "disconnectFailed": "Yhteyden katkaisu epäonnistui",
+      "exportFailed": "Vienti epäonnistui",
+      "googleDrivePickingIsntAvailableIn": "Google Drive -valinta ei ole käytettävissä demotilassa.",
+      "googleDrivePickingIsntSetUp": "Google Drive -valintaa ei ole vielä otettu käyttöön tällä palvelimella.",
+      "yourGoogleDriveConnectionExpiredConnect": "Google Drive -yhteytesi vanheni. Yhdistä uudelleen.",
+      "couldNotOpenGoogleDrive": "Google Drivea ei voitu avata.",
+      "importFailed": "Tuonti epäonnistui",
+      "shareCreationFailed": "Jakolinkin luonti epäonnistui",
+      "revokeFailed": "Peruutus epäonnistui",
+      "loginFailed": "Kirjautuminen epäonnistui",
+      "invalidCode": "Virheellinen koodi.",
+      "verificationFailed": "Vahvistus epäonnistui",
+      "couldNotScheduleTheListeningParty": "Kuuntelujuhlia ei voitu ajastaa",
+      "couldNotSaveTheListeningParty": "Kuuntelujuhlia ei voitu tallentaa",
+      "couldNotCancelTheListeningParty": "Kuuntelujuhlia ei voitu perua",
+      "couldNotChangeSlowMode": "Hidasta tilaa ei voitu muuttaa",
+      "couldNotLoadGreenRoomAccess": "Green room -pääsyä ei voitu ladata",
+      "startFailed": "Aloitus epäonnistui",
+      "couldNotAddTheMikseriTrack": "Mikseri-kappaletta ei voitu lisätä",
+      "mixcloudLookupFailed": "Mixcloud-haku epäonnistui",
+      "couldNotAddTheCloudcast": "Cloudcastia ei voitu lisätä",
+      "spotifyLookupFailed": "Spotify-haku epäonnistui",
+      "couldNotRemoveTheGuest": "Vierasta ei voitu poistaa",
+      "couldNotInviteThatPerson": "Henkilöä ei voitu kutsua",
+      "pressKitImageLimit": "Lehdistöpakettiin mahtuu enintään {{count}} kuvaa",
+      "queuedThenFailed": "{{count}} jonossa, sitten: {{reason}}"
+    },
+    "nativePlayback": {
+      "missingSkipped_one": "1 tiedosto puuttuu, ja se ohitettiin.",
+      "missingSkipped_other": "{{count}} tiedostoa puuttuu, ja ne ohitettiin.",
+      "limited": "Vain ensimmäiset {{used}} kappaletta {{total}}:stä otettiin mukaan."
+    },
+    "bpm": {
+      "notANumber": "BPM:n täytyy olla luku.",
+      "outOfRange": "BPM:n täytyy olla välillä {{min}}–{{max}}."
+    },
+    "processingItems": {
+      "encodingOne": "Koodataan ”{{title}}”…",
+      "encodingMany_one": "Koodataan {{count}} kappale…",
+      "encodingMany_other": "Koodataan {{count}} kappaletta…"
+    },
+    "artistFollow": {
+      "followFailed": "Kohdetta {{name}} ei voitu seurata: {{error}}",
+      "unfollowFailed": "Kohteen {{name}} seuraamista ei voitu lopettaa: {{error}}"
+    },
+    "memoryCues": {
+      "title": "Muistimerkit ja luupit",
+      "empty": "Ei vielä muistimerkkejä tai luuppeja. Lisää merkki toistokohtaan tai tuo ne Rekordboxista, Traktorista tai Seratosta.",
+      "addAtPlayhead": "Lisää muistimerkki toistokohtaan",
+      "add": "Lisää muistimerkki",
+      "playToAdd": "Toista kappaletta lisätäksesi merkin toistokohtaan",
+      "added": "Muistimerkki lisätty.",
+      "removed": "{{name}} poistettu.",
+      "undo": "Kumoa",
+      "couldNotUndo": "Kumoaminen ei onnistunut.",
+      "couldNotSave": "Merkin tallentaminen ei onnistunut.",
+      "cue": "Muistimerkki",
+      "loop": "Luuppi",
+      "loopRange": "{{start}}–{{end}}",
+      "jumpTo": "Siirry kohtaan {{name}} ({{position}})",
+      "playLoop": "Toista luuppi {{name}} ({{range}})",
+      "exitLoop": "Lopeta luuppi {{name}}",
+      "remove": "Poista {{name}}",
+      "looping": "Luupataan {{range}}"
     }
   },
   "studioEditor": {

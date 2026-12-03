@@ -411,7 +411,10 @@ export async function createAdminInternetRadioPreset(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Create failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.createFailed'),
     };
   }
 }
@@ -439,7 +442,10 @@ export async function patchAdminInternetRadioPreset(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Update failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.updateFailed'),
     };
   }
 }

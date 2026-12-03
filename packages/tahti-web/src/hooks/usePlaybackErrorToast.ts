@@ -29,19 +29,26 @@ export function usePlaybackErrorToast(title: string | undefined) {
       return;
     }
     announced.current = key;
-    const name = title ? `“${title}”` : 'this';
     toast.error(
       isLive
-        ? `${title ? `${title} is` : 'This station is'} unavailable. ${
+        ? `${
+            title
+              ? i18n.t('web:playbackErrorToast.namedStationUnavailable', {
+                  title,
+                })
+              : i18n.t('web:playbackErrorToast.stationUnavailable')
+          } ${
             failure
               ? streamFailureDescription(failure)
               : i18n.t('web:batch52.streamOffAir')
           }`
-        : `Can’t play ${name} right now. Try again, or pick another track.`,
+        : title
+          ? i18n.t('web:playbackErrorToast.namedTrackFailed', { title })
+          : i18n.t('web:playbackErrorToast.trackFailed'),
       {
         id: 'playback-error',
         action: {
-          label: 'Try again',
+          label: i18n.t('web:actions.tryAgain'),
           onClick: () => usePlayerStore.getState().retry(),
         },
       },

@@ -72,67 +72,26 @@ export type ChannelPageItem = {
   feedDisplay?: 'tracklist' | 'cards' | 'both';
 };
 
-export const CHANNEL_PAGE_ITEM_META: Record<
-  ChannelPageItem['type'],
-  { label: string; hint: string }
-> = {
-  hero: {
-    label: 'Live stage',
-    hint: 'Visualizer + now playing',
-  },
-  sound: {
-    label: 'Tracks',
-    hint: 'Published channel tracks',
-  },
-  about: {
-    label: 'About',
-    hint: 'Bio and profile link',
-  },
-  links: {
-    label: 'Links',
-    hint: 'Social / outbound links',
-  },
-  subscribe: {
-    label: 'Subscribe CTA',
-    hint: 'Fan membership pitch',
-  },
-  stats: {
-    label: 'Stats',
-    hint: 'Public metrics list (followers, plays, downloads)',
-  },
-  headerStats: {
-    label: 'Header counts',
-    hint: 'Compact followers and plays in the header',
-  },
-  events: {
-    label: 'Live shows',
-    hint: 'Upcoming & past broadcasts',
-  },
-  navigation: {
-    label: 'Navigation',
-    hint: 'Section tabs under the player',
-  },
-  programming: {
-    label: 'Programming',
-    hint: 'Next up + link to the full schedule — radio-channel pages only',
-  },
-  embed: {
-    label: 'External embed',
-    hint: 'Configured streaming player',
-  },
-  playlist: {
-    label: 'Playlist',
-    hint: 'Tracks from your library',
-  },
-  avatar: {
-    label: 'Avatar',
-    hint: 'Profile picture in the backdrop — toggle from Backdrop settings',
-  },
-  feed: {
-    label: 'Feed',
-    hint: 'Artist updates, filterable, tracklist/cards/both display',
-  },
-};
+const CHANNEL_PAGE_META_TYPES = [
+  ...CHANNEL_PAGE_ITEM_TYPES,
+  'embed',
+  'playlist',
+] as const satisfies readonly ChannelPageItem['type'][];
+
+/** Getters, so the label and hint follow a language switch. */
+export const CHANNEL_PAGE_ITEM_META = Object.fromEntries(
+  CHANNEL_PAGE_META_TYPES.map((type) => [
+    type,
+    {
+      get label() {
+        return webT()(`channelPageItemMeta.${type}.label`);
+      },
+      get hint() {
+        return webT()(`channelPageItemMeta.${type}.hint`);
+      },
+    },
+  ]),
+) as Record<ChannelPageItem['type'], { label: string; hint: string }>;
 
 /** Fixed update-type tags a `feed` block can filter by. No real "channel
  * update/post" data model exists yet (checked ListenView.tsx's listener-

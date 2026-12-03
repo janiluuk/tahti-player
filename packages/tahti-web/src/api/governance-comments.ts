@@ -19,7 +19,9 @@ export async function removeMotionComment(
         return { ...c, body: '', removed: true };
       }),
     );
-    return found ? { ok: true } : { ok: false, error: 'Comment not found' };
+    return found
+      ? { ok: true }
+      : { ok: false, error: i18n.t('web:apiErrors.commentNotFound') };
   }
   try {
     await requestJson(

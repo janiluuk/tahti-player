@@ -137,6 +137,7 @@ export function TrackAudience({
         id: collection.slug,
         name: collection.name,
         coverUrl: collection.coverUrl,
+        coverThumbUrl: collection.coverThumbUrl,
         href: `/u/${collection.ownerUsername}/c/${collection.slug}`,
         meta: `by ${collection.ownerName} · ${collection.itemCount} ${collection.itemCount === 1 ? 'track' : 'tracks'}`,
       }))}

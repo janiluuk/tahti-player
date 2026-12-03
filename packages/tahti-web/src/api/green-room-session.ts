@@ -121,7 +121,10 @@ export async function removeGreenRoomInvite(
     );
     return { ok: true };
   } catch (err) {
-    return { ok: false, error: message(err, 'Could not remove the guest') };
+    return {
+      ok: false,
+      error: message(err, i18n.t('web:apiErrors.couldNotRemoveTheGuest')),
+    };
   }
 }
 
@@ -147,7 +150,10 @@ export async function inviteToGreenRoom(
     );
     return { ok: true, data };
   } catch (err) {
-    return { ok: false, error: message(err, 'Could not invite that person') };
+    return {
+      ok: false,
+      error: message(err, i18n.t('web:apiErrors.couldNotInviteThatPerson')),
+    };
   }
 }
 

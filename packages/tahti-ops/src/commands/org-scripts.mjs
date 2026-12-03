@@ -62,28 +62,10 @@ const single =
   };
 
 const DESIGN_CHECKS = {
-  tokens: { script: 'check-design-tokens.sh', label: 'check design tokens' },
-  reference: {
-    script: 'check-reference-token-values.sh',
-    label: 'check design reference',
-  },
-  'font-weight': {
-    script: 'check-font-weight-cap.sh',
-    label: 'check design font-weight',
-  },
   routes: {
     script: 'design-conformance-routes.sh',
     label: 'check design routes',
   },
-};
-
-const CAPTURES = {
-  desktop: { script: 'e2e-screenshots.sh', label: 'e2e capture desktop' },
-  mobile: {
-    script: 'capture-mobile-screenshots.mjs',
-    label: 'e2e capture mobile',
-  },
-  live: { script: 'demo-live-screenshots.mjs', label: 'e2e capture live' },
 };
 
 /** @type {OrgCommand[]} */
@@ -218,21 +200,14 @@ stack.env path. Read-only.`,
   },
   {
     path: ['check', 'design'],
-    usage:
-      'tahti-ops check design [tokens|reference|font-weight|routes] [--dry-run]',
-    summary:
-      'Design guards: raw hex colors, reference token values, font-weight cap',
-    details: `Checks (default: tokens, reference, font-weight):
-  tokens       check-design-tokens.sh (no raw hex outside token sources)
-  reference    check-reference-token-values.sh (tokens match reference/tokens.css)
-  font-weight  check-font-weight-cap.sh (no weight above 500 in @tahti/ui)
-  routes       design-conformance-routes.sh (print reference → route map)`,
+    usage: 'tahti-ops check design [routes] [--dry-run]',
+    summary: 'Design conformance: print the reference → route map',
+    details: `Checks (default: routes):
+  routes  design-conformance-routes.sh (print reference → route map)`,
     allowEmpty: true,
     steps: (args) => {
       const { values } = parseShape(args, { positionals: ['<check>'] });
-      const names = values.length
-        ? values
-        : ['tokens', 'reference', 'font-weight'];
+      const names = values.length ? values : ['routes'];
       return names.map((name) => {
         const spec = DESIGN_CHECKS[name];
         if (!spec) {
@@ -356,36 +331,6 @@ export function unifiedSmokeSteps(args) {
       script: 'unified-smoke.sh',
       args: flags,
       label: ['stack smoke --unified', ...flags].join(' '),
-    },
-  ];
-}
-
-/**
- * `e2e capture [desktop|mobile|live] [--running]`.
- * @param {string[]} args
- * @returns {OrgStep[]}
- */
-export function captureSteps(args) {
-  const { flags, values } = parseShape(args, {
-    flags: ['--running'],
-    positionals: ['<kind>'],
-  });
-  const kind = values[0] ?? 'desktop';
-  const spec = CAPTURES[kind];
-  if (!spec) {
-    throw new OpsError(
-      `Unknown capture: ${kind} (try: ${Object.keys(CAPTURES).join(', ')})`,
-    );
-  }
-  const running = flags.includes('--running');
-  if (running && kind !== 'desktop') {
-    throw new OpsError('--running only applies to e2e capture desktop');
-  }
-  return [
-    {
-      ...spec,
-      args: running ? ['--capture'] : [],
-      label: running ? `${spec.label} --running` : spec.label,
     },
   ];
 }

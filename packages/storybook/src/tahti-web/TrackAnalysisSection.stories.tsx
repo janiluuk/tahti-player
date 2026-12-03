@@ -65,3 +65,24 @@ export const UnreadableKey: Story = {
     ).toBeDisabled();
   },
 };
+
+export const MemoryCuesAndLoops: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const list = within(await canvas.findByTestId('memory-cues'));
+    await expect(
+      await list.findByRole('button', {
+        name: 'Jump to Memory cue at 1:04.500',
+      }),
+    ).toBeVisible();
+    await expect(list.getByText('1:36.000 to 1:44.000')).toBeVisible();
+    await expect(
+      list.getByRole('button', {
+        name: 'Play loop Build loop (1:36.000 to 1:44.000)',
+      }),
+    ).toHaveAttribute('aria-pressed', 'false');
+    await expect(
+      list.getByRole('button', { name: 'Add memory cue at the playhead' }),
+    ).toBeDisabled();
+  },
+};

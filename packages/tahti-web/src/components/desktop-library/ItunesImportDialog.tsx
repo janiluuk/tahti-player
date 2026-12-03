@@ -345,6 +345,7 @@ function ResultSummary({
           ],
           [t('itunesImportDialogBatch30.bpmValuesApplied'), result.bpmApplied],
           [t('djImport.hotCuesStored'), result.cuesStored ?? 0],
+          [t('djImport.memoryCuesStored'), result.memoryCuesStored ?? 0],
           [t('djImport.cuesSkipped'), result.cuesSkipped ?? 0],
           [
             t('itunesImportDialogBatch30.playlistsRenamed'),

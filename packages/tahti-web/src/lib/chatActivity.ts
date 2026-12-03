@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { ChatMessage } from '../api/types';
 
 export const CHAT_ACTIVITY_WINDOW_MS = 24 * 60 * 60 * 1000;
@@ -35,8 +37,9 @@ export function chatActivity(
 
 export function chatActivityLabel(activity: ChatActivity): string {
   if (activity.count === 0) {
-    return 'No messages';
+    return i18n.t('web:chatActivity.none');
   }
-  const count = `${activity.count}${activity.atLeast ? '+' : ''}`;
-  return `${count} ${activity.count === 1 && !activity.atLeast ? 'message' : 'messages'}`;
+  return activity.atLeast
+    ? i18n.t('web:chatActivity.atLeast', { count: activity.count })
+    : i18n.t('web:chatActivity.messages', { count: activity.count });
 }

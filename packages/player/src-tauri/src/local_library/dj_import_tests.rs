@@ -49,6 +49,21 @@ async fn stored_cues(pool: &SqlitePool, id: &str) -> Vec<(i64, f64, String, Stri
         .collect()
 }
 
+/// (position, loop end, label, color, source) of a track's memory cues and saved loops.
+async fn stored_memory(pool: &SqlitePool, id: &str) -> Vec<(f64, Option<f64>, String, String, String)> {
+    let mut conn = pool.acquire().await.unwrap();
+    super::memory_cues::memory_cues(&mut conn, id)
+        .await
+        .unwrap()
+        .into_iter()
+        .map(|c| (c.position, c.loop_end, c.label, c.color, c.source))
+        .collect()
+}
+
+fn memory_row(position: f64, loop_end: Option<f64>, label: &str, color: &str, source: &str) -> (f64, Option<f64>, String, String, String) {
+    (position, loop_end, label.into(), color.into(), source.into())
+}
+
 fn cue_row(slot: i64, position: f64, label: &str, color: &str, source: &str) -> (i64, f64, String, String, String) {
     (slot, position, label.into(), color.into(), source.into())
 }
@@ -121,8 +136,10 @@ async fn rekordbox_import_previews_commits_and_reimports_idempotently() {
     assert!(names.contains(&"Sets / Friday") && names.contains(&"Empty (Rekordbox)") && names.contains(&"By path"), "{names:?}");
     let friday = playlists.iter().find(|p| p.name == "Sets / Friday").unwrap();
     assert_eq!(entry_titles(&pool, &friday.id).await, ["Beta", "Alpha", "Gone"]);
-    assert_eq!((r.cues_stored, r.cues_skipped), (1, 2), "the memory cue and the loop have no pad to go to");
+    assert_eq!((r.cues_stored, r.memory_cues_stored, r.cues_skipped), (1, 2, 0));
     assert_eq!(stored_cues(&pool, &alpha.id).await, [cue_row(0, 0.025, "Intro", "#28e214", "rekordbox")]);
+    let memory = [memory_row(64.5, None, "", "", "rekordbox"), memory_row(96.0, Some(104.0), "Build loop", "#ff8c00", "rekordbox")];
+    assert_eq!(stored_memory(&pool, &alpha.id).await, memory);
     // A cue set in Tahti is never replaced by a later import.
     let mine = super::hot_cues::HotCue { slot: 0, position: 3.0, label: "Mine".into(), color: String::new(), source: "user".into() };
     super::hot_cues::write_hot_cues(&mut pool.acquire().await.unwrap(), &alpha.id, &[mine], super::hot_cues::CueWrite::ReplaceAll)
@@ -134,8 +151,9 @@ async fn rekordbox_import_previews_commits_and_reimports_idempotently() {
     assert_eq!(again.previously_imported, 2);
     let r2 = commit_format(&pool, REKORDBOX_FORMAT, &xml, &[], &|_, _, _| {}).await.unwrap();
     assert_eq!((r2.tracks_imported, r2.plays_added, r2.ratings_applied, r2.fields_filled, r2.playlists_created), (0, 0, 0, 0, 0));
-    assert_eq!(r2.cues_stored, 0);
+    assert_eq!((r2.cues_stored, r2.memory_cues_stored), (0, 0));
     assert_eq!(stored_cues(&pool, &alpha.id).await, [cue_row(0, 3.0, "Mine", "", "user")]);
+    assert_eq!(stored_memory(&pool, &alpha.id).await, memory, "a re-import adds no second copy");
     assert_eq!(by_title(&tracks(&pool).await, "Alpha").play_count, 7);
     assert_eq!(list_playlists(&pool).await.unwrap().len(), 4);
 }
@@ -213,14 +231,17 @@ async fn traktor_import_previews_commits_and_reimports_idempotently() {
     let playlists = list_playlists(&pool).await.unwrap();
     assert_eq!(playlists.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Gigs / Club"]);
     assert_eq!(entry_titles(&pool, &playlists[0].id).await, ["Beta", "Alpha", "Gone"]);
-    assert_eq!((r.cues_stored, r.cues_skipped), (1, 2));
+    assert_eq!((r.cues_stored, r.memory_cues_stored, r.cues_skipped), (1, 2, 0));
     let cues = stored_cues(&pool, &alpha.id).await;
     assert_eq!(cues, [cue_row(1, 61.0, "Drop", "", "traktor")]);
+    let memory = [memory_row(0.5, None, "", "", "traktor"), memory_row(90.0, Some(94.0), "Roll", "", "traktor")];
+    assert_eq!(stored_memory(&pool, &alpha.id).await, memory);
 
     let r2 = commit_format(&pool, TRAKTOR_FORMAT, &nml, &[], &|_, _, _| {}).await.unwrap();
     assert_eq!((r2.tracks_imported, r2.plays_added, r2.playlists_created, r2.playlists_already_imported), (0, 0, 0, 1));
-    assert_eq!(r2.cues_stored, 0);
+    assert_eq!((r2.cues_stored, r2.memory_cues_stored), (0, 0));
     assert_eq!(stored_cues(&pool, &alpha.id).await, cues);
+    assert_eq!(stored_memory(&pool, &alpha.id).await, memory);
     assert_eq!(by_title(&tracks(&pool).await, "Alpha").play_count, 4);
 }
 
@@ -377,11 +398,13 @@ async fn serato_import_previews_commits_and_reimports_idempotently() {
     names.sort();
     assert_eq!(names, ["Gigs", "Gigs / Club"]);
 
-    assert_eq!((r.cues_stored, r.cues_skipped), (1, 1), "the loop has no pad to go to");
+    assert_eq!((r.cues_stored, r.memory_cues_stored, r.cues_skipped), (1, 1, 0));
+    assert_eq!(stored_memory(&pool, &alpha.id).await, [memory_row(8.0, Some(12.0), "Roll", "", "serato")]);
     assert_eq!(stored_cues(&pool, &alpha.id).await, [cue_row(0, 1.5, "Intro", "#cc0000", "serato")]);
 
     let r2 = commit_format(&pool, SERATO_FORMAT, &serato, &[], &|_, _, _| {}).await.unwrap();
     assert_eq!((r2.tracks_imported, r2.playlists_created, r2.playlists_already_imported, r2.fields_filled), (0, 0, 2, 0));
-    assert_eq!(r2.cues_stored, 0);
+    assert_eq!((r2.cues_stored, r2.memory_cues_stored), (0, 0));
     assert_eq!(stored_cues(&pool, &alpha.id).await, [cue_row(0, 1.5, "Intro", "#cc0000", "serato")]);
+    assert_eq!(stored_memory(&pool, &alpha.id).await.len(), 1);
 }

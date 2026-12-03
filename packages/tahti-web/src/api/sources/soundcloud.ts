@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FetchMeta } from '.././client';
 import { DEMO_MP3 } from '.././mock';
 import { isForceMock } from '.././mode';
@@ -82,7 +84,10 @@ export async function importSoundcloudTracks(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Import failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.importFailed'),
     };
   }
 }

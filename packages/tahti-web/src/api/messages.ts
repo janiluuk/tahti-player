@@ -267,7 +267,7 @@ export async function sendDm(
     );
     return { ok: true, data };
   } catch (err) {
-    return dmFailure(err, 'Send failed');
+    return dmFailure(err, i18n.t('web:apiErrors.sendFailed'));
   }
 }
 
@@ -302,7 +302,7 @@ export async function startConversation(
     );
     return { ok: true, conversationId: data.conversationId };
   } catch (err) {
-    return dmFailure(err, 'Start failed');
+    return dmFailure(err, i18n.t('web:apiErrors.startFailed'));
   }
 }
 

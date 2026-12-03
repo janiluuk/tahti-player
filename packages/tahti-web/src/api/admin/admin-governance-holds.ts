@@ -39,7 +39,9 @@ export async function setRecordLegalHold(
     return {
       ok: false,
       error:
-        err instanceof Error ? err.message : 'Could not change the legal hold',
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.couldNotChangeTheLegalHold'),
     };
   }
 }

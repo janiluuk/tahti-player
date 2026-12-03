@@ -3,11 +3,21 @@ import type { TrackTableLabels } from '@tahti-player/ui';
 
 export const trackTableLabels: TrackTableLabels = {
   headers: {
-    artist: 'Artist',
-    title: 'Title',
-    album: 'Source',
-    duration: 'Duration',
-    releaseDate: 'Released',
+    get artist() {
+      return i18n.t('web:trackTableHeaders.artist');
+    },
+    get title() {
+      return i18n.t('web:trackTableHeaders.title');
+    },
+    get album() {
+      return i18n.t('web:trackTableHeaders.source');
+    },
+    get duration() {
+      return i18n.t('web:trackTableHeaders.duration');
+    },
+    get releaseDate() {
+      return i18n.t('web:trackTableHeaders.released');
+    },
   },
   get favorite() {
     return i18n.t('web:actions.like');
@@ -33,8 +43,12 @@ export const trackTableLabels: TrackTableLabels = {
   get inQueue() {
     return i18n.t('web:actions.inQueue');
   },
-  trackOptions: 'Track options',
-  remove: 'Remove from list',
+  get trackOptions() {
+    return i18n.t('web:trackTableHeaders.trackOptions');
+  },
+  get remove() {
+    return i18n.t('web:trackTableHeaders.removeFromList');
+  },
   get filterPlaceholder() {
     return i18n.t('web:library.filterTracks');
   },

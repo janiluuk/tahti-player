@@ -71,7 +71,13 @@ export async function fetchAdminAgendaItems(
     );
     return { ok: true, data };
   } catch (err) {
-    return { ok: false, error: errorText(err, 'Could not load the agenda') };
+    return {
+      ok: false,
+      error: errorText(
+        err,
+        i18n.t('admin:adminApiErrors.couldNotLoadTheAgenda'),
+      ),
+    };
   }
 }
 
@@ -108,7 +114,10 @@ export async function createAdminAgendaItem(
     );
     return { ok: true };
   } catch (err) {
-    return { ok: false, error: errorText(err, 'Could not add the item') };
+    return {
+      ok: false,
+      error: errorText(err, i18n.t('admin:adminApiErrors.couldNotAddTheItem')),
+    };
   }
 }
 
@@ -143,7 +152,10 @@ export async function updateAdminAgendaItem(
     );
     return { ok: true };
   } catch (err) {
-    return { ok: false, error: errorText(err, 'Could not save the item') };
+    return {
+      ok: false,
+      error: errorText(err, i18n.t('admin:adminApiErrors.couldNotSaveTheItem')),
+    };
   }
 }
 
@@ -166,7 +178,13 @@ export async function deleteAdminAgendaItem(
     );
     return { ok: true };
   } catch (err) {
-    return { ok: false, error: errorText(err, 'Could not remove the item') };
+    return {
+      ok: false,
+      error: errorText(
+        err,
+        i18n.t('admin:adminApiErrors.couldNotRemoveTheItem'),
+      ),
+    };
   }
 }
 
@@ -194,7 +212,13 @@ export async function reorderAdminAgendaItems(
     );
     return { ok: true };
   } catch (err) {
-    return { ok: false, error: errorText(err, 'Could not reorder the agenda') };
+    return {
+      ok: false,
+      error: errorText(
+        err,
+        i18n.t('admin:adminApiErrors.couldNotReorderTheAgenda'),
+      ),
+    };
   }
 }
 

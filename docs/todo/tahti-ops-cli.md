@@ -18,7 +18,7 @@ install the product CLI without deploy SSH tooling.
 | `tahti-ops stack smoke` | `scripts/stack-smoke.sh` | `--dry-run`; progress on stderr |
 | `tahti-ops backup status` | `scripts/backup.sh status` | cron may still call the script on the host |
 | `tahti-ops backup run\|postgres\|minio\|restore-test` | `scripts/backup.sh all\|postgres\|minio\|restore-test` | keeps the sibling script's env and safety checks |
-| `tahti-ops stack status\|screenshots` | `scripts/status-monitor.sh`, `scripts/stack-screenshots.sh` | screenshots require a running seeded local stack |
+| `tahti-ops stack status` | `scripts/status-monitor.sh` | |
 | `tahti-ops deploy migrate` | `scripts/db-migrate-deploy.sh` | `--image` supported; sibling script validates `DATABASE_URL` / `TAG` |
 | `tahti-ops init secrets\|buckets` | `scripts/init-secrets.sh`, `scripts/init-minio-buckets.sh` | interactive one-time production setup |
 | `tahti-ops deploy stack` | `scripts/deploy_prod.sh` | flags: `--no-cache` `--down` |
@@ -39,9 +39,9 @@ install the product CLI without deploy SSH tooling.
 | `tahti-ops package flatpak sources\|flathub` | `scripts/flatpak-generate-sources.sh`, `scripts/flatpak-update-flathub.sh` (deleted) | `--out <dir>`; `flathub <version>` needs `GH_TOKEN`; `update-flathub.yml` calls it |
 | `tahti-ops backup drill\|crons\|restore [key]\|snapshot` | `backup-drill.sh`, `install-crons.sh`, `restore-postgres.sh`, `pre-destructive-db-snapshot.sh` | restore keeps the script's list + confirm prompt |
 | `tahti-ops release tag\|changelog\|meta` | `next-release-tag.sh`, `release-changelog.sh`, `release-meta.sh` | server dated build tags; CI still calls the scripts |
-| `tahti-ops check prod\|mixcloud\|revelator\|distribution\|tor\|design` | `check-*-prod.sh`, `check-prod-readiness.sh`, tor-list `.mjs`, design guards | `check tor --sync`; `check design [tokens\|reference\|font-weight\|routes]` |
+| `tahti-ops check prod\|mixcloud\|revelator\|distribution\|tor\|design` | `check-*-prod.sh`, `check-prod-readiness.sh`, tor-list `.mjs`, `design-conformance-routes.sh` | `check tor --sync`; `check design [routes]` |
 | `tahti-ops load channel\|editor`, `docker cleanup [--ci]`, `dev setup` | `channel-load-test.sh`, `editor-load-test.sh`, `docker-disk-cleanup.sh` / `ci-docker-cleanup.sh`, `dev-setup.sh` | |
-| `tahti-ops stack smoke --unified`, `e2e capture desktop\|mobile\|live` | `unified-smoke.sh`, `e2e-screenshots.sh`, `capture-mobile-screenshots.mjs`, `demo-live-screenshots.mjs` | `--running` = `e2e-screenshots.sh --capture` |
+| `tahti-ops stack smoke --unified` | `unified-smoke.sh` | |
 | `tahti-ops recover radio\|transcodes\|bullmq\|media` | `recover-tahti-radio.sh`, `recover-stuck-sound-transcodes.sh`, `trim-bullmq-backlog.sh`, `redeploy-media-workers.sh` | flags pass through (`--selects`, `--list-only`, `--yes`, `--skip-transcode`) |
 
 Shared: `--help`, `--dry-run`, `TAHTI_ORG_ROOT`, short `→` / `✓` / `✗` labels.
@@ -64,6 +64,7 @@ hand in a terminal (stderr TTY, no `TAHTI_OPS_QUIET`).
 - 2026-10-27: `tahti-ops check size [--update|--prune]` replaces `scripts/check-file-size.mjs` (deleted). `pnpm check:file-size` (CI "File size guard") now calls it; same limit, roots and baseline file.
 - 2026-10-27: `tahti-ops package aur <version> [--no-push] [--dry-run]` replaces `scripts/update-aur.sh` (deleted), ported to Node (sha256 via fetch, template fill, makepkg as `builduser` when root, clone/commit/push). `update-aur.yml` installs `nodejs` in the Arch container and calls the CLI.
 - 2026-10-27: `tahti-ops package flatpak sources [--out <dir>]` and `package flatpak flathub <version> [--dry-run]` replace `scripts/flatpak-generate-sources.sh` and `scripts/flatpak-update-flathub.sh` (deleted), ported to Node. Fixes the pnpm tarball name (the old script kept the `+sha512…` suffix of `packageManager`). `update-flathub.yml` calls the CLI.
+- 2026-12-02: tahti-org retired the Next-app screenshot capture scripts and the @tahti/ui design-token guards; `e2e capture`, `stack screenshots` and `check design tokens|reference|font-weight` are gone (`check design` runs `routes` only).
 - 2026-12-02: every remaining tahti-org `scripts/` operator entry is wrapped (backup drill/crons/restore/snapshot, release tag/changelog/meta, check prod/mixcloud/revelator/distribution/tor/design, load, docker cleanup, dev setup, `stack smoke --unified`, `e2e capture`, `recover radio|transcodes|bullmq|media`), with one dry-run test per wrapper (`org-scripts.test.ts`). tahti-org scripts print a `hint:` line; ops/ docs, testing.md and rate-limit-policy.md show `tahti-ops` commands. Left: tahti-org `docs/todo/admin-cli-consolidation.md` proposes a separate `tahti-admin` for the same scripts - reconcile; CI workflows still call the scripts directly (by design).
 - 2026-11-29: `stack status`, `stack screenshots`, `deploy migrate`, `init secrets`, `init buckets`, and `backup run|postgres|minio|restore-test` expose the next nine sibling ops scripts with the shared dry-run/help/error surface. The sibling scripts remain canonical for credentials, destructive-operation checks, retention, and restore cleanup.
 
@@ -77,7 +78,7 @@ hand in a terminal (stderr TTY, no `TAHTI_OPS_QUIET`).
 | stack-smoke.sh | `stack smoke` | shipped |
 | unified-smoke.sh | `stack smoke --unified` | shipped |
 | status-monitor.sh | `stack status` | shipped |
-| stack-screenshots.sh | `stack screenshots` | shipped |
+| stack-screenshots.sh | - | retired in tahti-org (drove the removed Next app); command dropped |
 | stack-env.sh | `env …` | shipped (bundled until org merges) |
 | deploy_prod.sh | `deploy stack` | shipped |
 | deploy_worker_remote.sh | `deploy worker` | shipped |
@@ -100,7 +101,8 @@ hand in a terminal (stderr TTY, no `TAHTI_OPS_QUIET`).
 | check-distribution-prod.sh | `check distribution` | shipped |
 | sync-tor-exit-list.mjs / check-tor-exit-list-fresh.mjs | `check tor` | shipped |
 | channel-load-test.sh / editor-load-test.sh | `load channel` / `load editor` | shipped |
-| check-design-tokens.sh / check-reference-token-values.sh / check-font-weight-cap.sh / design-conformance-routes.sh | `check design …` | shipped |
+| design-conformance-routes.sh | `check design [routes]` | shipped |
+| check-design-tokens.sh / check-reference-token-values.sh / check-font-weight-cap.sh | - | retired in tahti-org (guarded the retired @tahti/ui); `check design` subchecks dropped |
 | dev-setup.sh | `dev setup` | shipped |
 | (lint + prettier + type-check) | `check ci` | done (`check-ci.mjs`) |
 | recover-tahti-radio.sh | `recover radio` | shipped |
@@ -110,7 +112,7 @@ hand in a terminal (stderr TTY, no `TAHTI_OPS_QUIET`).
 | pre-destructive-db-snapshot.sh | `backup snapshot` | shipped |
 | ci-docker-cleanup.sh / docker-disk-cleanup.sh | `docker cleanup` | shipped |
 | run-e2e-journeys.sh | `e2e journeys` | shipped (tahti-web copy; no org script) |
-| capture-e2e-screenshots.mjs / capture-mobile-screenshots.mjs / e2e-screenshots.sh / demo-live-screenshots.mjs | `e2e capture …` | shipped (`e2e capture desktop\|mobile\|live`; desktop runs capture-e2e via the .sh) |
+| capture-e2e-screenshots.mjs / capture-mobile-screenshots.mjs / e2e-screenshots.sh / demo-live-screenshots.mjs | - | capture tooling retired in tahti-org (drove the removed Next app); `e2e capture` dropped |
 
 ### tahti-player `scripts/` (secondary)
 

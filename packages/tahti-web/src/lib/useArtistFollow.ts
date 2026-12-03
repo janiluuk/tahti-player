@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
+import { i18n } from '@tahti-player/i18n';
+
 import { fetchFollowStatus } from '../api/follows';
 import { useLibraryStore, type FavoriteChannel } from '../stores/libraryStore';
 
@@ -54,8 +56,14 @@ export function useArtistFollow(
     if (!result.ok) {
       toast.error(
         following
-          ? `Couldn't unfollow ${current.displayName}: ${result.error}`
-          : `Couldn't follow ${current.displayName}: ${result.error}`,
+          ? i18n.t('web:artistFollow.unfollowFailed', {
+              name: current.displayName,
+              error: result.error,
+            })
+          : i18n.t('web:artistFollow.followFailed', {
+              name: current.displayName,
+              error: result.error,
+            }),
       );
       return;
     }

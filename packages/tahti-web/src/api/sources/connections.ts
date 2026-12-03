@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import { setMockOauthConnected, type MockOauthId } from '.././mock-session';
 import { isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
@@ -26,7 +28,10 @@ export async function disconnectIntegration(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Disconnect failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.disconnectFailed'),
     };
   }
 }

@@ -57,7 +57,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | blocked | [release-player-tag-run.md](release-player-tag-run.md) | The root cause is fixed; a real tag push still needs the owner's go-ahead |
 | open    | [snap-build-check.md](snap-build-check.md) | Confirm the PR snap build passes |
 | blocked | [android-apk-keystore-run.md](android-apk-keystore-run.md) | Blocked on the release keystore (owner) |
-| open    | [ci-isolate-false-watch.md](ci-isolate-false-watch.md) | Local shards went from ~85-93 s to ~15 s; watch for leaks in CI |
+| partial | [ci-isolate-false-watch.md](ci-isolate-false-watch.md) | Shuffle hunt fixed five order-dependent tests, `pnpm test:shuffle` (2026-12-02); left: watch ten master CI runs |
 | open    | [ci-journeys-own-workflow.md](ci-journeys-own-workflow.md) | So beta and Storybook deploys do not wait for the e2e journeys |
 | open    | [listening-party-stats-decision.md](listening-party-stats-decision.md) | `ListenHeartbeat` ignores `party:` player ids |
 | blocked | [listening-party-real-api-verify.md](listening-party-real-api-verify.md) | Party page in every state and a real late join |
@@ -92,10 +92,10 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [admin-overview-stats-and-grafana.md](admin-overview-stats-and-grafana.md) | Stats on top, slow calls cached (tahti-org#1128), Grafana embed unblocked in tahti-web CSP (0.0.442); Grafana `root_url` set on vimage6 (2026-11-23); left: live check of the embed after the 0.0.442 deploy |
 | partial | [google-facebook-login.md](google-facebook-login.md) | Google/Facebook sign-in built (web + tahti-org#1124, #1125); left: provider apps, server secrets, deploy, live check |
 | partial | [navigation-performance.md](navigation-performance.md) | Snapshots/GET cache/shell cuts done; remount assert in `useSnapshotFetch.test`; left: real-browser check vs live API |
-| partial | [server-image-renditions.md](server-image-renditions.md) | WebP copies, backfill, sized copies in web, presigned 640 copies, backdrops via `BackdropImage`; left: `coverThumbUrl` on track-page In collections, audience, groups and favourites APIs (tahti-org) |
+| partial | [server-image-renditions.md](server-image-renditions.md) | WebP copies, backfill, sized copies in web, presigned 640 copies everywhere incl. groups and audience (2026-12-02); left: push/merge org branch, watch backfill drain |
 | partial | [backdrop-video-renditions.md](backdrop-video-renditions.md) | Background video copies for channel, collection and sound videos, nightly cleanup of unused copies, 5 WebGL effects; left: device check, decision on deleting replaced originals |
-| open    | [storybook-play-runner-disconnect.md](storybook-play-runner-disconnect.md) | Many-file Chromium drop; shared local/CI runner uses fresh Chromium per ~50 files + drop-only retry; no single-file culprit yet |
-| open    | [e2e-coverage-gap.md](e2e-coverage-gap.md) | Journeys for groups, Co-op, listener stats, artist playlist/History/Following (2026-12-02); spec list guard test; left: collection player placement, product findings |
+| partial | [storybook-play-runner-disconnect.md](storybook-play-runner-disconnect.md) | DevTools census found no socket/worker leak; Chrome 158 and flags did not help (2026-12-02); chunked runs stay |
+| open | [e2e-coverage-gap.md](e2e-coverage-gap.md) | Journeys for admin themes, Vendors, Map, artist Listen order and Radio slots (2026-12-02); left: collection player placement (product decision) |
 | open    | [navigation-flow-audit.md](navigation-flow-audit.md) | Back-link convention + checks; left: cross-section trail on phones (design call) |
 | partial | [auth-refresh-tokens.md](auth-refresh-tokens.md) | JWT access + refresh: org #880 + web + CLI `--device` shipped; desktop keychain plugin + cookie cutover remain |
 | partial | [tahti-ops-cli.md](tahti-ops-cli.md) | Every tahti-org operator script wrapped with dry-run tests, scripts print tahti-ops hints (2026-12-02); left: tahti-ops vs tahti-admin decision |
@@ -121,7 +121,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | Status  | File | One-line |
 | ------- | ---- | -------- |
 | partial | [android-apk-release.md](android-apk-release.md) | Signed APK command and Android APK workflow shipped; left: repo secrets + first real run, then `ANDROID_RELEASES_ENABLED` |
-| partial | [dj-catalog-hardening.md](dj-catalog-hardening.md) | Hot cues, energy, beatgrid, Rekordbox/Traktor/Serato import with cues (2026-12-02); left: memory cues/loops store, real-export and real-music checks |
+| partial | [dj-catalog-hardening.md](dj-catalog-hardening.md) | Hot cues, memory cues and loops, energy, beatgrid, Rekordbox/Traktor/Serato import (2026-12-02); left: real-export and real-music checks, loop playback in the desktop app |
 | blocked | [desktop-pro-library.md](desktop-pro-library.md) | Real-music validation + Phases 6–7 untouched |
 | blocked | [desktop-smart-playlists.md](desktop-smart-playlists.md) | Manual check on real 10k+ desktop library |
 | blocked | [import-provider-set-to-native-library.md](import-provider-set-to-native-library.md) | Manual desktop run vs real hearthis.at / SoundCloud |

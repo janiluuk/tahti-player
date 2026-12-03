@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FetchMeta } from '../client';
 import { clearGetCache } from '../getCache';
 import { apiBase, getJson, sendJson } from '../http';
@@ -172,7 +174,10 @@ export async function importAdminLanguageCsv(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Import failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.importFailed'),
     };
   }
 }

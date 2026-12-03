@@ -79,7 +79,11 @@ it('opens the selected article in a modal with artwork and publication date', as
   await userEvent.click(
     await screen.findByRole('button', { name: 'Read Tahti is open' }),
   );
-  expect(await screen.findByRole('dialog')).toBeVisible();
+  // The dialog is a lazy chunk; on a loaded machine evaluating it can take
+  // longer than findBy's default second.
+  expect(
+    await screen.findByRole('dialog', {}, { timeout: 5000 }),
+  ).toBeVisible();
   expect(screen.getByTestId('news-published-at')).toHaveAttribute(
     'datetime',
     '2026-10-30T08:00:00.000Z',

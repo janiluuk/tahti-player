@@ -49,7 +49,7 @@ export async function uploadProfileAvatar(file: File): Promise<
 > {
   const contentType = avatarContentType(file);
   if (!AVATAR_TYPES.includes(contentType)) {
-    return { ok: false, error: 'Use JPEG, PNG, WebP, or GIF' };
+    return { ok: false, error: i18n.t('web:apiErrors.useJpegPngWebpOrGif') };
   }
   let poster: Blob | null = null;
   if (contentType === 'image/gif') {

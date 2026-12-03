@@ -8,4 +8,6 @@ Hot cues (eight slots, set at the playhead, jump, clear with undo, waveform mark
 
 Rekordbox XML, Traktor NML and Serato (`_Serato_` folder: database V2, crates, `Serato Markers2` cues in MP3/AIFF/WAV/FLAC tags) collection import ship through the iTunes import pipeline (Settings → Library). Imported hot cues on pads A-H go through `dj_cues::store_imported_cues` into `hot_cues::write_hot_cues` with `FillEmptySlots`, so cues set in Tahti win and a re-import writes nothing; the result reports stored and skipped cues.
 
-Still open: memory cues and saved loops have no store and are skipped (counted). Not verified: energy and first-beat accuracy on real music (synthetic signals only), hot cue jumps in the running desktop app, the three importers against real exports. Real-library check of mixable results is still manual.
+Memory cues and saved loops (any number per track, `local_library/memory_cues.rs`, migration `0026`) are stored by the same importers (one per position, so a re-import adds nothing), listed under the hot cues in the track details with jump, loop playback, add at the playhead and remove with undo, and carried in the backup.
+
+Not verified: loop playback in the running desktop app (the loop seeks back on the player's progress ticks, so it can overshoot the end by up to one tick), energy and first-beat accuracy on real music (synthetic signals only), hot cue jumps in the running desktop app, the three importers against real exports. Real-library check of mixable results is still manual.

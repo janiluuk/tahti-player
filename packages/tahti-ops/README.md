@@ -52,7 +52,6 @@ pnpm tahti-ops env preset ratelimit-loose --dry-run
 pnpm tahti-ops stack up [--seed] [--no-cache]
 pnpm tahti-ops stack down
 pnpm tahti-ops stack status
-pnpm tahti-ops stack screenshots   # after stack up --seed
 pnpm tahti-ops stack smoke --dry-run
 pnpm tahti-ops stack smoke
 
@@ -107,7 +106,7 @@ pnpm tahti-ops release meta [github]
 # production checks (read-only, Swarm manager) and repo guards
 pnpm tahti-ops check prod|mixcloud|revelator|distribution
 pnpm tahti-ops check tor [--sync]
-pnpm tahti-ops check design [tokens|reference|font-weight|routes]
+pnpm tahti-ops check design [routes]
 
 # load tests, Docker disk, first-time setup
 pnpm tahti-ops load channel <manifest-url> 25 4
@@ -115,9 +114,8 @@ pnpm tahti-ops load editor 90
 pnpm tahti-ops docker cleanup [--ci]
 pnpm tahti-ops dev setup
 
-# smoke and stack screenshots
+# unified smoke
 pnpm tahti-ops stack smoke --unified [--prod|--e2e|--seed|--all]
-pnpm tahti-ops e2e capture [desktop|mobile|live] [--running]
 
 # recovery (production; see the recovery runbooks)
 pnpm tahti-ops recover radio [--selects]
@@ -137,7 +135,6 @@ Progress lines go to stderr (`→` / `✓` / `✗`); script stdout is unchanged.
 | `../tahti-org/scripts/stack-up.sh` | `pnpm tahti-ops stack up` / `stack down` |
 | `../tahti-org/scripts/stack-smoke.sh` | `pnpm tahti-ops stack smoke` |
 | `../tahti-org/scripts/status-monitor.sh` | `pnpm tahti-ops stack status` |
-| `../tahti-org/scripts/stack-screenshots.sh` | `pnpm tahti-ops stack screenshots` |
 | `../tahti-org/scripts/init-secrets.sh` | `pnpm tahti-ops init secrets` |
 | `../tahti-org/scripts/init-minio-buckets.sh` | `pnpm tahti-ops init buckets` |
 | `../tahti-org/scripts/backup.sh …` | `pnpm tahti-ops backup run\|postgres\|minio\|restore-test\|status` |
@@ -151,12 +148,11 @@ Progress lines go to stderr (`→` / `✓` / `✗`); script stdout is unchanged.
 | `next-release-tag.sh` / `release-changelog.sh` / `release-meta.sh` | `pnpm tahti-ops release tag` / `changelog` / `meta` |
 | `check-prod-readiness.sh`, `check-{mixcloud,revelator,distribution}-prod.sh` | `pnpm tahti-ops check prod\|mixcloud\|revelator\|distribution` |
 | `node scripts/check-tor-exit-list-fresh.mjs` / `sync-tor-exit-list.mjs` | `pnpm tahti-ops check tor [--sync]` |
-| `check-design-tokens.sh`, `check-reference-token-values.sh`, `check-font-weight-cap.sh`, `design-conformance-routes.sh` | `pnpm tahti-ops check design [tokens\|reference\|font-weight\|routes]` |
+| `design-conformance-routes.sh` | `pnpm tahti-ops check design [routes]` |
 | `channel-load-test.sh` / `editor-load-test.sh` | `pnpm tahti-ops load channel` / `load editor` |
 | `docker-disk-cleanup.sh` / `ci-docker-cleanup.sh` | `pnpm tahti-ops docker cleanup [--ci]` |
 | `dev-setup.sh` | `pnpm tahti-ops dev setup` |
 | `unified-smoke.sh` | `pnpm tahti-ops stack smoke --unified` |
-| `e2e-screenshots.sh`, `capture-mobile-screenshots.mjs`, `demo-live-screenshots.mjs` | `pnpm tahti-ops e2e capture desktop\|mobile\|live` |
 | `recover-tahti-radio.sh` | `pnpm tahti-ops recover radio` |
 | `recover-stuck-sound-transcodes.sh` | `pnpm tahti-ops recover transcodes` |
 | `trim-bullmq-backlog.sh` | `pnpm tahti-ops recover bullmq` |

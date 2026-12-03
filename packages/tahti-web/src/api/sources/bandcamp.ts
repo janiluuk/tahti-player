@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FetchMeta } from '.././client';
 import { isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
@@ -73,7 +75,6 @@ export async function importBandcampAlbum(
   void album;
   return {
     ok: false,
-    error:
-      'Bandcamp album import is not available yet (API catalog import:false).',
+    error: i18n.t('web:apiErrors.bandcampAlbumImportIsNotAvailable'),
   };
 }

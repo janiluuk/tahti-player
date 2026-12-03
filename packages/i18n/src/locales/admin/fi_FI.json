@@ -2418,5 +2418,132 @@
     "degraded": "Heikentynyt",
     "unknown": "Tuntematon",
     "skipped": "Ohitettu"
+  },
+  "grafanaMonitoring": {
+    "dashboards": {
+      "vital": {
+        "title": "Elintärkeät palvelut",
+        "description": "API:n kunto, riippuvuudet ja blackbox-mittaukset."
+      },
+      "overview": {
+        "title": "Labran yleiskuva",
+        "description": "Sovelluksen mittarit, käyttäjät, Stripe, tallennustila, kappaleet, rekisteröitymiset."
+      },
+      "infrastructure": {
+        "title": "Infrastruktuuri",
+        "description": "Palvelimet, suoritin, muisti, levy, kontit ja julkiset mittaukset."
+      },
+      "docker": {
+        "title": "Docker ja käyttöjärjestelmä",
+        "description": "Konttikohtainen suoritin, muisti ja verkko labran palvelimella."
+      }
+    },
+    "services": {
+      "api": {
+        "note": "API:n kunto + riippuvuusmittarit",
+        "description": "Fastify-API:n kunto ja riippuvuustarkistukset."
+      },
+      "web": {
+        "note": "Sovelluksen blackbox-mittaus",
+        "description": "Kuuntelijasovelluksen ja beta.tahti.liven tavoitettavuus."
+      },
+      "worker": {
+        "note": "Kontin suoritin / muisti",
+        "description": "Taustatyöt (transkoodaus, maksut, sähköposti)."
+      },
+      "chat": {
+        "note": "Centrifugo-mittaus",
+        "description": "Reaaliaikaisen chatin yhdyskäytävä."
+      },
+      "icecast": {
+        "note": "Icecast-mittaus + riippuvuus",
+        "description": "Radion vastaanotto ja asemien mountit."
+      },
+      "minio": {
+        "note": "Tallennustilan elävyysmittaus",
+        "description": "Objektitallennus medialle ja kansikuville."
+      },
+      "postgres": {
+        "note": "Palvelin- ja varmuuskopiohälytykset",
+        "description": "Päätietokanta ja varmuuskopioiden ikähälytykset."
+      },
+      "redis": {
+        "note": "Jono- ja välimuistipalvelimen mittarit",
+        "description": "Jonot ja välimuisti."
+      }
+    }
+  },
+  "adminApiErrors": {
+    "registrationFailed": "Rekisteröinti epäonnistui",
+    "updateFailed": "Päivitys epäonnistui",
+    "approveFailed": "Hyväksyntä epäonnistui",
+    "rejectFailed": "Hylkäys epäonnistui",
+    "disableFailed": "Poistaminen käytöstä epäonnistui",
+    "publishFailed": "Julkaisu epäonnistui",
+    "installFailed": "Asennus epäonnistui",
+    "couldNotLoadTheClip": "Klippiä ei voitu ladata",
+    "couldNotRenderTheClip": "Klippiä ei voitu renderöidä",
+    "couldNotGenerateTheReport": "Raporttia ei voitu luoda",
+    "aReportThatIsNotApproved": "Hyväksymätön raportti luodaan uudelleen, sitä ei korjata",
+    "couldNotGenerateReport": "Raporttia ei voitu luoda",
+    "enterTheAmountAsAPositive": "Anna summa positiivisena euromääränä; luokka kertoo, onko kyse tulosta vai kulusta.",
+    "addADescription": "Lisää kuvaus.",
+    "setThePeriodTheEntryCovers": "Aseta kausi, jota merkintä koskee.",
+    "thePeriodMustEndOnOr": "Kauden täytyy päättyä samana päivänä tai alkunsa jälkeen.",
+    "couldNotLoadMembers": "Jäseniä ei voitu ladata",
+    "couldNotLoadTheAgenda": "Esityslistaa ei voitu ladata",
+    "couldNotAddTheItem": "Kohtaa ei voitu lisätä",
+    "couldNotSaveTheItem": "Kohtaa ei voitu tallentaa",
+    "couldNotRemoveTheItem": "Kohtaa ei voitu poistaa",
+    "couldNotReorderTheAgenda": "Esityslistan järjestystä ei voitu muuttaa",
+    "couldNotAddTheAuditor": "Tilintarkastajaa ei voitu lisätä",
+    "couldNotEndTheTerm": "Toimikautta ei voitu päättää",
+    "couldNotAddTheTerm": "Toimikautta ei voitu lisätä",
+    "couldNotSaveTheAnswer": "Vastausta ei voitu tallentaa",
+    "couldNotCallTheElection": "Vaalia ei voitu julistaa",
+    "couldNotSaveTheElection": "Vaalia ei voitu tallentaa",
+    "couldNotCancelTheElection": "Vaalia ei voitu perua",
+    "couldNotNominateTheMember": "Jäsentä ei voitu asettaa ehdolle",
+    "couldNotRecordTheResult": "Tulosta ei voitu kirjata",
+    "couldNotChangeTheLegalHold": "Säilytysvelvoitetta ei voitu muuttaa",
+    "couldNotLoadDeclarations": "Ilmoituksia ei voitu ladata",
+    "couldNotRecordIt": "Kirjaus epäonnistui",
+    "couldNotRemoveIt": "Poisto epäonnistui",
+    "couldNotLoadDeliveries": "Toimituksia ei voitu ladata",
+    "uploadFailed": "Lähetys epäonnistui",
+    "importFailed": "Tuonti epäonnistui",
+    "couldNotLoadTheRegister": "Jäsenluetteloa ei voitu ladata",
+    "audioCouldNotBeLoaded": "Ääntä ei voitu ladata",
+    "couldNotFillTheRotation": "Rotaatiota ei voitu täyttää",
+    "chooseFilesAndAtLeastOne": "Valitse tiedostot ja vähintään yksi muutos.",
+    "editAtMost200FilesAt": "Muokkaa enintään 200 tiedostoa kerrallaan.",
+    "couldNotUpdateTheFiles": "Tiedostoja ei voitu päivittää",
+    "chooseTheFilesToDelete": "Valitse poistettavat tiedostot.",
+    "deleteAtMost200FilesAt": "Poista enintään 200 tiedostoa kerrallaan.",
+    "couldNotDeleteTheFiles": "Tiedostoja ei voitu poistaa",
+    "ticketNotFound": "Tikettiä ei löytynyt",
+    "missedShowNotFound": "Väliin jäänyttä lähetystä ei löytynyt",
+    "unitsMustBeAWholeNumber": "Yksiköiden on oltava kokonaisluku, joka ei ole 0",
+    "aReasonIsRequired": "Syy vaaditaan",
+    "adjustmentFailed": "Oikaisu epäonnistui",
+    "durationMustBe1To3650": "Keston on oltava 1–3650 päivää",
+    "restrictionFailed": "Rajoitus epäonnistui",
+    "restrictionNotFound": "Rajoitusta ei löytynyt",
+    "liftingFailed": "Rajoituksen poisto epäonnistui",
+    "userNotFound": "Käyttäjää ei löytynyt",
+    "suspensionFailed": "Jäädytys epäonnistui",
+    "unsuspendFailed": "Jäädytyksen purku epäonnistui",
+    "removeBoardRoleBeforeDeletingA": "Poista hallitusrooli ennen hallituksen jäsenen poistamista",
+    "deletionFailed": "Poisto epäonnistui",
+    "couldNotLoadWorkers": "Taustatyöntekijöitä ei voitu ladata",
+    "couldNotLoadTheHistory": "Historiaa ei voitu ladata",
+    "couldNotLoadTheRuns": "Ajoja ei voitu ladata",
+    "couldNotApproveTheReport": "Raporttia ei voitu hyväksyä",
+    "couldNotPublishTheReport": "Raporttia ei voitu julkaista",
+    "couldNotSaveTheFiling": "Ilmoitusta ei voitu tallentaa",
+    "couldNotCorrectTheReport": "Raporttia ei voitu korjata",
+    "couldNotHoldTheReport": "Raporttia ei voitu asettaa säilytykseen",
+    "couldNotReleaseTheHold": "Säilytystä ei voitu purkaa",
+    "couldNotChangeTheChannelType": "Kanavan tyyppiä ei voitu muuttaa"
   }
 }

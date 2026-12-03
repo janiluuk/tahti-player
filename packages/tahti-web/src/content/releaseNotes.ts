@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.508',
+    version: '0.0.509',
     sections: [
       {
         id: 'listen',
@@ -122,6 +122,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Channel clips show when they are still processing, failed to render or are paused because channel clips are off, and a voice recording shows how much time is left.',
           'Every picture you upload in Studio keeps the full image, so Re-crop lets you change the framing later without uploading again: covers, profile picture, backdrop, logo and member pictures.',
           'When an upload of a cover, picture, press kit or track version fails, Tahti now says why in plain words.',
           'Uploading a track shows how far it has got, can be cancelled, and explains a failure in plain words. Leaving the page while the file is still being sent asks first.',
@@ -175,6 +176,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'Emails about your account, security, support requests, fan payments and newsletters now arrive in Finnish when Tahti is set to Finnish.',
           'Adding tracks to Tahti Radio or Tahti Selects lists every artist’s music, not just the newest uploads: the list mixes artists, and search finds tracks by artist name as well as title. Fill rotation in Selects picks one track per artist and leaves out your own.',
           'The admin dashboard is split into Health, Jobs, Monitoring and Activity tabs, and live channels, queues and cron jobs fit in a few compact rows, so the board sees what needs attention without scrolling through one long page.',
           'Grafana opens inside Admin → Monitoring again, and when it cannot load there you get a clear Open Grafana button instead of a blank frame.',

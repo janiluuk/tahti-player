@@ -3,10 +3,6 @@ import { runScript } from '../run-script.mjs';
 
 const OPERATIONS = {
   status: { script: 'status-monitor.sh', label: 'stack status' },
-  screenshots: {
-    script: 'stack-screenshots.sh',
-    label: 'stack screenshots',
-  },
 };
 
 export async function runStackOperation(operation, options = {}) {

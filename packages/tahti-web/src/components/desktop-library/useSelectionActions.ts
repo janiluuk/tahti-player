@@ -108,9 +108,9 @@ export function useSelectionActions({
     return scope === 'all' ? shown : shown.filter((id) => selectedIds.has(id));
   };
 
-  const playablesFor = async (scope: 'selected' | 'all', noun: string) => {
+  const playablesFor = async (scope: 'selected' | 'all') => {
     const ids = await orderedIds(scope);
-    return ids && library ? preparePlayables(library, ids, noun) : null;
+    return ids && library ? preparePlayables(library, ids) : null;
   };
 
   const runSelectionAction = async (
@@ -119,10 +119,7 @@ export function useSelectionActions({
   ) => {
     setSelectionBusy(true);
     try {
-      const playables = await playablesFor(
-        scope,
-        scope === 'all' ? 'matching' : 'selected',
-      );
+      const playables = await playablesFor(scope);
       if (playables?.length) {
         action(playables);
       } else if (playables) {

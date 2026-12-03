@@ -112,6 +112,19 @@ export type NativeHotCue = {
   source: string;
 };
 
+/** A memory cue, or a saved loop when `loopEnd` is set; positions in seconds. */
+export type NativeMemoryCue = {
+  /** Row id; 0 for a cue not saved yet. */
+  id: number;
+  position: number;
+  loopEnd: number | null;
+  label: string;
+  /** `#rrggbb`, or empty for the default color. */
+  color: string;
+  /** `user`, or the app it was imported from. */
+  source: string;
+};
+
 export type NativeSmartRule = {
   field: NativeRuleField;
   op: NativeRuleOp;
@@ -163,6 +176,14 @@ export type NativeAnalysis = {
     remove: (id: string, slot: number) => Promise<NativeHotCue[]>;
     /** Puts back a set returned by `set`/`remove`. */
     restore: (id: string, cues: NativeHotCue[]) => Promise<void>;
+  };
+  memoryCues: {
+    list: (id: string) => Promise<NativeMemoryCue[]>;
+    /** Adds a cue or loop; returns the cues as they were, for undo. */
+    add: (id: string, cue: NativeMemoryCue) => Promise<NativeMemoryCue[]>;
+    remove: (id: string, cueId: number) => Promise<NativeMemoryCue[]>;
+    /** Puts back a set returned by `add`/`remove`. */
+    restore: (id: string, cues: NativeMemoryCue[]) => Promise<void>;
   };
   smart: {
     list: () => Promise<NativeSmartPlaylist[]>;

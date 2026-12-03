@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import { isForceMock } from '.././mode';
 import { requestJson, RequestJsonError } from '.././request-json';
 
@@ -31,7 +33,7 @@ export async function fetchGoogleDrivePickerConfig(): Promise<GoogleDrivePickerC
     return {
       ok: false,
       reason: 'not-configured',
-      error: 'Google Drive picking isn’t available in demo mode.',
+      error: i18n.t('web:apiErrors.googleDrivePickingIsntAvailableIn'),
     };
   }
   try {
@@ -44,7 +46,7 @@ export async function fetchGoogleDrivePickerConfig(): Promise<GoogleDrivePickerC
       return {
         ok: false,
         reason: 'not-configured',
-        error: 'Google Drive picking isn’t set up on this server yet.',
+        error: i18n.t('web:apiErrors.googleDrivePickingIsntSetUp'),
       };
     }
     if (
@@ -54,14 +56,16 @@ export async function fetchGoogleDrivePickerConfig(): Promise<GoogleDrivePickerC
       return {
         ok: false,
         reason: 'not-connected',
-        error: 'Your Google Drive connection expired. Connect again.',
+        error: i18n.t('web:apiErrors.yourGoogleDriveConnectionExpiredConnect'),
       };
     }
     return {
       ok: false,
       reason: 'failed',
       error:
-        err instanceof Error ? err.message : 'Could not open Google Drive.',
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.couldNotOpenGoogleDrive'),
     };
   }
 }
@@ -90,10 +94,14 @@ export async function importGoogleDriveFiles(
     }
     return { ok: true, count: queued };
   } catch (err) {
-    const reason = err instanceof Error ? err.message : 'Import failed';
+    const reason =
+      err instanceof Error ? err.message : i18n.t('web:apiErrors.importFailed');
     return {
       ok: false,
-      error: queued > 0 ? `Queued ${queued}, then: ${reason}` : reason,
+      error:
+        queued > 0
+          ? i18n.t('web:apiErrors.queuedThenFailed', { count: queued, reason })
+          : reason,
     };
   }
 }

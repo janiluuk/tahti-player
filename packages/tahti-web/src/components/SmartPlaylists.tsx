@@ -58,7 +58,6 @@ async function playSmart(
   const playables = await preparePlayables(
     library,
     shuffle ? shuffled(ids) : ids,
-    'playlist',
   );
   const [head, ...rest] = playables;
   if (!head) {

@@ -38,7 +38,6 @@ Next `apps/web` removed 2026-10-28). Remaining host/build decisions are in
 - [x] Collections list uses one label — "Edit" (batch 79).
 - [x] Channel designer links to the public channel ("Open my channel →").
 - [x] Tracks rows have aria-labels / tooltips on icon actions.
-- [ ] Sign-in lands an artist on `/`, not Studio (product call).
 - [ ] **Channel add-on block layout** (parity): add-on widgets render on the
   channel page via `/api/v1/channels/:slug/addons`, but the stored order/width
   (Full / Half / Third) and logo block (`/api/me/channel/blocks*`,

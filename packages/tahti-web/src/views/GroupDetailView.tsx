@@ -183,6 +183,7 @@ export function GroupDetailView({ slug }: { slug: string }) {
         <div className="flex flex-wrap items-start gap-4">
           <MediaArtwork
             src={group.coverUrl ?? undefined}
+            thumbSrc={group.coverThumbUrl}
             alt={t('groupDetail.coverAlt', { name: group.name })}
             size="lg"
             className="rounded-xl"

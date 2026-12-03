@@ -15,6 +15,8 @@ Since 0.0.501, tahti-web crops and scales every new image upload in the browser 
 - Worker `image-renditions-backfill` runs as a `light-daily` subtask. Each run makes copies for up to 200 stored images under the image prefixes (including legacy `archive/`) that lack them.
 - tahti-web: `MediaArtworkRenditionProvider` (ui) plus `src/lib/imageRenditions.ts` load the copy sized for each `MediaArtwork` preset (`renditionWidth`, 1280 on heroes and the full-screen player). A copy that fails to load falls back to the original, then to the default artwork. Only plain public URLs on `VITE_MEDIA_ORIGIN` (default `https://cdn.tahti.live`) are rewritten.
 
+- `coverThumbUrl` (presigned 640 px copy) on groups (`groupSummary`, `GET /api/me/sound/:id/group-membership`) and the sound audience collections tab, which also presigns `coverUrl` now (tahti-org `feat/n37-images3`). Track page In collections already reads the public profile's `coverThumbUrl`. tahti-web passes it as `thumbSrc` on the track page, audience, groups directory/detail and the add-to-group list. Favourites needs none: liked tracks use public sound banners, which the web derives copies for.
+
 ## Left
 
 - [ ] Push and PR the tahti-org branch; merge and deploy. Watch the first `light-daily` runs and check that `remaining` drains to 0.

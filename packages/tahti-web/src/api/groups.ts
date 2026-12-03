@@ -35,6 +35,8 @@ export type ArtistGroupSummary = {
   name: string;
   description: string | null;
   coverUrl: string | null;
+  /** Presigned 640 px copy of `coverUrl` (newer APIs only). */
+  coverThumbUrl?: string | null;
   isPublic: boolean;
   joinPolicy: GroupJoinPolicy;
   submitPolicy: GroupSubmitPolicy;
@@ -54,6 +56,8 @@ export type GroupMembershipEntry = {
   slug: string;
   name: string;
   coverUrl: string | null;
+  /** Presigned 640 px copy of `coverUrl` (newer APIs only). */
+  coverThumbUrl?: string | null;
   isPublic: boolean;
   submitPolicy: GroupSubmitPolicy;
   role: ArtistGroupRole;

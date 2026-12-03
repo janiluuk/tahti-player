@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FetchMeta } from '../client';
 import { getJson, sendJson } from '../http';
 import { failMeta, isForceMock } from '../mode';
@@ -74,14 +76,20 @@ export async function createAccountRestriction(
 > {
   const reason = input.reason.trim();
   if (!reason) {
-    return { ok: false, error: 'A reason is required' };
+    return {
+      ok: false,
+      error: i18n.t('admin:adminApiErrors.aReasonIsRequired'),
+    };
   }
   const durationDays = input.durationDays ?? null;
   if (
     durationDays !== null &&
     (!Number.isInteger(durationDays) || durationDays < 1 || durationDays > 3650)
   ) {
-    return { ok: false, error: 'Duration must be 1 to 3650 days' };
+    return {
+      ok: false,
+      error: i18n.t('admin:adminApiErrors.durationMustBe1To3650'),
+    };
   }
   if (isForceMock()) {
     const now = Date.now();
@@ -109,7 +117,10 @@ export async function createAccountRestriction(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Restriction failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.restrictionFailed'),
     };
   }
 }
@@ -121,7 +132,10 @@ export async function liftAccountRestriction(
   if (isForceMock()) {
     const entry = mockList(userId).find((item) => item.id === restrictionId);
     if (!entry) {
-      return { ok: false, error: 'Restriction not found' };
+      return {
+        ok: false,
+        error: i18n.t('admin:adminApiErrors.restrictionNotFound'),
+      };
     }
     entry.liftedAt ??= new Date().toISOString();
     return { ok: true };
@@ -135,7 +149,10 @@ export async function liftAccountRestriction(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Lifting failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.liftingFailed'),
     };
   }
 }

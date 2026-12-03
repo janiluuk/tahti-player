@@ -7,10 +7,12 @@
  * shared fixtures in mock.ts. The app itself never sets overrides, so with
  * an empty registry every fixture passes through unchanged.
  */
+import type { AnnouncementClip } from './announcements';
 import type { PublicPressKitImage } from './artist-settings/press-kit-images';
 import type { BroadcastPreflight } from './broadcast';
 import type { ChannelVisual, ChannelVisualPreset } from './channel-design';
 import type { PublicChannelSchedule } from './channel-schedule';
+import type { ClipEditorSource } from './clip-editor';
 import type { ArtistEvent } from './events';
 import type { IntegrationView } from './integrations';
 import type { LikedTrack } from './likes';
@@ -30,6 +32,7 @@ import type {
   StudioShowBooking,
 } from './shows';
 import type { StudioShowSeries } from './shows/types';
+import type { ProgrammeView } from './studio-extras/schedule';
 import type {
   StudioCollection,
   StudioReleaseList,
@@ -66,6 +69,14 @@ import type {
  */
 export interface MockFixtures {
   announcements: { data: Announcement[]; args: [] };
+  /** The Studio channel clip library (seeds the mutable mock list). */
+  announcementClips: { data: AnnouncementClip[]; args: [] };
+  /** A function override that throws makes deleting a clip fail with that error. */
+  announcementClipDelete: { data: null; args: [id: string] };
+  /** A function override can step a preview render (PROCESSING, then ERROR). */
+  clipEditorSource: { data: ClipEditorSource; args: [id: string] };
+  /** Studio 24/7 rotation, including the channel-wide clip switch. */
+  programme: { data: ProgrammeView; args: [] };
   /** A function override that throws surfaces the Go live load error. */
   broadcastPreflight: { data: BroadcastPreflight; args: [] };
   channel: { data: PublicChannel; args: [slug: string] };

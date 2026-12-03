@@ -194,7 +194,8 @@ export async function voteFeatureRequest(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Vote failed',
+      error:
+        err instanceof Error ? err.message : i18n.t('web:apiErrors.voteFailed'),
     };
   }
 }
@@ -248,7 +249,10 @@ export async function postFeatureRequestComment(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Comment failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.commentFailed'),
     };
   }
 }

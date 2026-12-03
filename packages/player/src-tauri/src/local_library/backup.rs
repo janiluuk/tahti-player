@@ -69,6 +69,8 @@ struct BackupTrack {
     first_beat: Option<f64>,
     #[serde(default)]
     hot_cues: Vec<super::hot_cues::HotCue>,
+    #[serde(default)]
+    memory_cues: Vec<super::memory_cues::MemoryCue>,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -197,6 +199,24 @@ pub async fn export_backup(pool: &SqlitePool, dest: &Path) -> Result<BackupSumma
             source: row.get(5),
         });
     }
+    let mut memory: HashMap<String, Vec<super::memory_cues::MemoryCue>> = HashMap::new();
+    for row in sqlx::query(
+        "SELECT track_id, position, loop_end, label, color, source FROM library_memory_cues
+         ORDER BY track_id, position, IFNULL(loop_end, -1)",
+    )
+    .fetch_all(pool)
+    .await
+    .map_err(|e| e.to_string())?
+    {
+        memory.entry(row.get(0)).or_default().push(super::memory_cues::MemoryCue {
+            id: 0,
+            position: row.get(1),
+            loop_end: row.get(2),
+            label: row.get(3),
+            color: row.get(4),
+            source: row.get(5),
+        });
+    }
     let smart_playlists: Vec<_> = super::smart_playlists::list_smart(pool).await?.into_iter().map(|s| s.definition).collect();
     let mut edit_count = 0usize;
     let tracks: Vec<BackupTrack> = rows
@@ -211,6 +231,7 @@ pub async fn export_backup(pool: &SqlitePool, dest: &Path) -> Result<BackupSumma
                 key,
                 first_beat,
                 hot_cues: cues.remove(&id).unwrap_or_default(),
+                memory_cues: memory.remove(&id).unwrap_or_default(),
                 path: row.get(1),
                 rating: row.get(2),
                 color: row.get(3),
@@ -505,6 +526,10 @@ pub async fn restore_backup(pool: &SqlitePool, path: &Path, mappings: &[RootMapp
                 }
             }
             super::hot_cues::write_hot_cues(&mut tx, &id, &valid, super::hot_cues::CueWrite::ReplaceAll).await?;
+        }
+        if !track.memory_cues.is_empty() {
+            let valid: Vec<_> = track.memory_cues.iter().filter_map(|c| super::memory_cues::normalize(c).ok()).collect();
+            super::memory_cues::replace_memory_cues(&mut tx, &id, &valid).await?;
         }
         for name in &track.tags {
             let name = name.split_whitespace().collect::<Vec<_>>().join(" ");

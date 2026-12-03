@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 /** MIME types accepted by `/api/me/media` prepare + complete. */
 const IMAGE_UPLOAD_CONTENT_TYPES = [
   'image/jpeg',
@@ -45,6 +47,7 @@ export function resolveImageUploadContentType(
 }
 
 export function imageUploadTypeError(file: File): string {
-  const hint = file.name ? ` (“${file.name}”)` : '';
-  return `Use a JPEG, PNG, or WebP image${hint}. SVG, GIF, and HEIC are not supported.`;
+  return file.name
+    ? i18n.t('web:imageUpload.unsupportedTypeNamed', { name: file.name })
+    : i18n.t('web:imageUpload.unsupportedType');
 }

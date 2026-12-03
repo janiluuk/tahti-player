@@ -74,7 +74,9 @@ export type NativeItunesImportResult = {
   bpmApplied: number;
   /** DJ imports: hot cues written into empty pads A-H. Missing in older desktop builds. */
   cuesStored?: number;
-  /** DJ imports: memory cues, loops and pads past H, not stored. */
+  /** DJ imports: memory cues and saved loops written. Missing in older desktop builds. */
+  memoryCuesStored?: number;
+  /** DJ imports: pads past H, unusable positions and loops without an end. */
   cuesSkipped?: number;
   playlistsCreated: number;
   /** Created under a new name because the name was taken. */

@@ -180,7 +180,6 @@ describe('shortcut commands', () => {
     mkdirSync(join(root, 'scripts'));
     for (const name of [
       'status-monitor.sh',
-      'stack-screenshots.sh',
       'db-migrate-deploy.sh',
       'init-secrets.sh',
       'init-minio-buckets.sh',
@@ -192,7 +191,6 @@ describe('shortcut commands', () => {
 
     for (const command of [
       ['stack', 'status', '--dry-run'],
-      ['stack', 'screenshots', '--dry-run'],
       ['deploy', 'migrate', '--image', '--dry-run'],
       ['init', 'secrets', '--dry-run'],
       ['init', 'buckets', '--dry-run'],
@@ -206,7 +204,6 @@ describe('shortcut commands', () => {
 
     expect(output().split('\n')).toEqual([
       'dry-run: stack status',
-      'dry-run: stack screenshots',
       'dry-run: deploy migrate',
       'dry-run: init secrets',
       'dry-run: init buckets',

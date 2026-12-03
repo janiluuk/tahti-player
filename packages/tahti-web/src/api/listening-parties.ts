@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 /**
  * Listening parties: a release played once, start to finish, at a scheduled
  * time, with the host channel's chat and the artist's purchase tiers.
@@ -264,7 +266,10 @@ export async function createListeningParty(
     );
     return { ok: true, data };
   } catch (err) {
-    return mutationError(err, 'Could not schedule the listening party');
+    return mutationError(
+      err,
+      i18n.t('web:apiErrors.couldNotScheduleTheListeningParty'),
+    );
   }
 }
 
@@ -284,7 +289,10 @@ export async function updateListeningParty(
     );
     return { ok: true, data };
   } catch (err) {
-    return mutationError(err, 'Could not save the listening party');
+    return mutationError(
+      err,
+      i18n.t('web:apiErrors.couldNotSaveTheListeningParty'),
+    );
   }
 }
 
@@ -301,7 +309,10 @@ export async function cancelListeningParty(
     );
     return { ok: true, data };
   } catch (err) {
-    return mutationError(err, 'Could not cancel the listening party');
+    return mutationError(
+      err,
+      i18n.t('web:apiErrors.couldNotCancelTheListeningParty'),
+    );
   }
 }
 
@@ -320,6 +331,6 @@ export async function setListeningPartyChatSlowMode(
     );
     return { ok: true, data };
   } catch (err) {
-    return mutationError(err, 'Could not change slow mode');
+    return mutationError(err, i18n.t('web:apiErrors.couldNotChangeSlowMode'));
   }
 }

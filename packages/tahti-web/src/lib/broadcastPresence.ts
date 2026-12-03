@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 export type BroadcastPresenceKind = 'live' | 'rotation' | 'preview' | 'offline';
 
 export type BroadcastPresence = {
@@ -12,13 +14,16 @@ export function resolveBroadcastPresence(input: {
   channelState?: string | null;
 }): BroadcastPresence {
   if (input.signalConnected && input.channelState === 'LIVE') {
-    return { kind: 'live', label: 'Live now' };
+    return { kind: 'live', label: i18n.t('web:broadcastPresence.live') };
   }
   if (input.signalConnected && input.channelState === 'PREVIEW') {
-    return { kind: 'preview', label: 'Preview' };
+    return { kind: 'preview', label: i18n.t('web:broadcastPresence.preview') };
   }
   if (input.channelState === 'LIVE') {
-    return { kind: 'rotation', label: '24/7 playing' };
+    return {
+      kind: 'rotation',
+      label: i18n.t('web:broadcastPresence.rotation'),
+    };
   }
-  return { kind: 'offline', label: 'Broadcast offline' };
+  return { kind: 'offline', label: i18n.t('web:broadcastPresence.offline') };
 }

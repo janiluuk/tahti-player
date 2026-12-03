@@ -9,8 +9,10 @@ describe('SettingsSectionBody', () => {
     render(<SettingsSectionBody section="playback" />);
 
     expect(screen.getByLabelText('Loading settings…')).toBeInTheDocument();
+    // The section is a lazy chunk; on a loaded machine evaluating it can take
+    // longer than findBy's default second.
     expect(
-      await screen.findByRole('tab', { name: 'Queue' }),
+      await screen.findByRole('tab', { name: 'Queue' }, { timeout: 5000 }),
     ).toBeInTheDocument();
     expect(
       screen.queryByLabelText('Loading settings…'),

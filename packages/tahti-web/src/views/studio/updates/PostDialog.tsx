@@ -30,6 +30,10 @@ import {
 } from '../../../api/studio-extras';
 import { useImageCrop } from '../../../components/imageSlot/useImageCrop';
 import {
+  keepPickedOriginal,
+  type RecropFile,
+} from '../../../components/imageSlot/useImageRecrop';
+import {
   fromDatetimeLocalValue,
   toDatetimeLocalValue,
 } from '../../../lib/datetimeLocal';
@@ -65,12 +69,13 @@ export function PostDialog({
   const initialCategory: PostCategory = post?.category ?? 'STORY';
   const [category, setCategory] = useState<PostCategory>(initialCategory);
   const [title, setTitle] = useState(post?.title ?? '');
-  const { cropImage, cropDialog } = useImageCrop();
+  const { cropImageArea, cropDialog } = useImageCrop();
   const [body, setBody] = useState(post?.body ?? '');
   const [linkUrl, setLinkUrl] = useState(post?.linkUrl ?? '');
   const [linkLabel, setLinkLabel] = useState(post?.linkLabel ?? '');
   const [publishAt, setPublishAt] = useState(initialPublishAt);
-  const [image, setImage] = useState<File | null>(null);
+  const [picked, setPicked] = useState<RecropFile | null>(null);
+  const image = picked?.file ?? null;
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -138,7 +143,9 @@ export function PostDialog({
       }
       if (image) {
         const imageResult = await uploadArtistPostImage(result.data.id, image);
-        if (!imageResult.ok) {
+        if (imageResult.ok) {
+          await picked?.keep(imageResult.key);
+        } else {
           toast.error(
             t('postDialogBatch30.imageUploadFailed', {
               error: imageResult.error,
@@ -282,14 +289,17 @@ export function PostDialog({
               }}
               selectedFiles={image ? [image] : []}
               onFiles={(files) => {
-                const [picked] = files;
-                if (!picked) {
+                const [chosen] = files;
+                if (!chosen) {
                   return;
                 }
-                void cropImage(picked, 'photo').then((file) => {
-                  if (file) {
-                    setImage(file);
-                    setImagePreview(URL.createObjectURL(file));
+                void cropImageArea(chosen, 'photo').then((cropped) => {
+                  if (cropped) {
+                    setPicked({
+                      file: cropped.file,
+                      keep: keepPickedOriginal(chosen, cropped.crop),
+                    });
+                    setImagePreview(URL.createObjectURL(cropped.file));
                   }
                 });
               }}

@@ -1,12 +1,14 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { MembershipStatus } from '../api/types';
 
-const RAW_LABELS: Record<string, string> = {
-  PENDING_EMAIL: 'Pending email verification',
-  PENDING_PAYMENT: 'Pending payment',
-  ACTIVE: 'Active',
-  SUSPENDED: 'Suspended',
-  RESIGNED: 'Resigned',
-};
+const RAW_LABEL_KEYS = {
+  PENDING_EMAIL: 'web:membershipStatus.pendingEmail',
+  PENDING_PAYMENT: 'web:membershipStatus.pendingPayment',
+  ACTIVE: 'web:membershipStatus.active',
+  SUSPENDED: 'web:membershipStatus.suspended',
+  RESIGNED: 'web:membershipStatus.resigned',
+} as const;
 
 /**
  * Membership settings shouldn't leak the raw backend enum (e.g.
@@ -19,7 +21,9 @@ export function membershipStatusLabel(
   membership: Pick<MembershipStatus, 'status' | 'isMember' | 'emailVerified'>,
 ): string {
   if (membership.isMember || membership.emailVerified) {
-    return 'Active';
+    return i18n.t('web:membershipStatus.active');
   }
-  return RAW_LABELS[membership.status] ?? membership.status;
+  return Object.hasOwn(RAW_LABEL_KEYS, membership.status)
+    ? i18n.t(RAW_LABEL_KEYS[membership.status as keyof typeof RAW_LABEL_KEYS])
+    : membership.status;
 }

@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FetchMeta } from '.././client';
 import { apiBase } from '.././http';
 import {
@@ -75,7 +77,8 @@ export async function patchPressKitBio(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Save failed',
+      error:
+        err instanceof Error ? err.message : i18n.t('web:apiErrors.saveFailed'),
     };
   }
 }

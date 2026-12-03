@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import { getJson } from '../http';
 import { isForceMock } from '../mode';
 
@@ -104,7 +106,10 @@ export async function fetchAdminWorkers(): Promise<
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not load workers',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.couldNotLoadWorkers'),
     };
   }
 }
@@ -142,7 +147,10 @@ export async function fetchAdminWorkerHistory(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not load the history',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.couldNotLoadTheHistory'),
     };
   }
 }
@@ -186,7 +194,10 @@ export async function fetchAdminCronHistory(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not load the runs',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.couldNotLoadTheRuns'),
     };
   }
 }

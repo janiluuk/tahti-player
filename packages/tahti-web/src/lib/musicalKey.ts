@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 export type KeyNotation = 'musical' | 'camelot' | 'openKey';
 
 export type MusicalKey = { tonic: number; minor: boolean };
@@ -6,9 +8,24 @@ export type HarmonicRelation = 'same' | 'up' | 'down' | 'relative';
 
 export const KEY_NOTATIONS: ReadonlyArray<{ id: KeyNotation; label: string }> =
   [
-    { id: 'musical', label: 'Musical (Am)' },
-    { id: 'camelot', label: 'Camelot (8A)' },
-    { id: 'openKey', label: 'Open Key (1m)' },
+    {
+      id: 'musical',
+      get label() {
+        return i18n.t('web:musicalKey.notationMusical');
+      },
+    },
+    {
+      id: 'camelot',
+      get label() {
+        return i18n.t('web:musicalKey.notationCamelot');
+      },
+    },
+    {
+      id: 'openKey',
+      get label() {
+        return i18n.t('web:musicalKey.notationOpenKey');
+      },
+    },
   ];
 
 const NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -140,15 +157,23 @@ export function harmonicNeighbours(
 }
 
 export const RELATION_LABEL: Record<HarmonicRelation, string> = {
-  same: 'Same key',
-  up: 'One up the wheel',
-  down: 'One down the wheel',
-  relative: 'Relative major/minor',
+  get same() {
+    return i18n.t('web:musicalKey.relationSame');
+  },
+  get up() {
+    return i18n.t('web:musicalKey.relationUp');
+  },
+  get down() {
+    return i18n.t('web:musicalKey.relationDown');
+  },
+  get relative() {
+    return i18n.t('web:musicalKey.relationRelative');
+  },
 };
 
 export function keyInputError(raw: string): string | null {
   if (raw.trim() === '') {
     return null;
   }
-  return parseKey(raw) ? null : 'Use a key like Am, F#, Bbm, 8A or 1m.';
+  return parseKey(raw) ? null : i18n.t('web:musicalKey.inputError');
 }

@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FetchMeta } from '.././client';
 import { failMeta, isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
@@ -115,7 +117,10 @@ export async function addModerator(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not add moderator',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.couldNotAddModerator'),
     };
   }
 }
@@ -141,7 +146,10 @@ export async function removeModerator(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not remove moderator',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.couldNotRemoveModerator'),
     };
   }
 }
@@ -194,7 +202,10 @@ export async function unbanChat(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not unban',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.couldNotUnban'),
     };
   }
 }
@@ -240,7 +251,9 @@ export async function setChatSubscribersOnly(
     return {
       ok: false,
       error:
-        err instanceof Error ? err.message : 'Could not save chat settings',
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.couldNotSaveChatSettings'),
     };
   }
 }

@@ -44,7 +44,10 @@ export async function fetchAdminGovernanceConflicts(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not load declarations',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.couldNotLoadDeclarations'),
     };
   }
 }
@@ -78,7 +81,10 @@ export async function declareAdminGovernanceConflict(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not record it',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.couldNotRecordIt'),
     };
   }
 }
@@ -100,7 +106,10 @@ export async function removeAdminGovernanceConflict(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not remove it',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.couldNotRemoveIt'),
     };
   }
 }
@@ -121,7 +130,10 @@ export async function fetchAdminGovernanceNoticeDeliveries(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not load deliveries',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('admin:adminApiErrors.couldNotLoadDeliveries'),
     };
   }
 }

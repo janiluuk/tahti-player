@@ -63,6 +63,72 @@ export function jumpToPosition(
   return stop;
 }
 
+/**
+ * How far past a loop's end the playhead may be and still count as reaching
+ * it; the player reports its position a few times a second. Further than
+ * this means the listener sought away, which ends the loop.
+ */
+const LOOP_OVERSHOOT_SECONDS = 1;
+
+/**
+ * Plays `start`..`end` of a library track over and over: jumps to `start`
+ * (starting the track with `play` when needed), then seeks back to `start`
+ * each time playback reaches `end`. The loop ends when the returned stop is
+ * called, another track plays or the listener seeks outside it; `onExit`
+ * runs for the last two.
+ */
+export function loopRegion(
+  trackId: string,
+  start: number,
+  end: number,
+  play: () => void,
+  onExit?: () => void,
+): () => void {
+  const id = playableId(trackId);
+  let started = usePlayerStore.getState().currentId === id;
+  // Progress reported before the jump lands (zero while a track starts, or the
+  // old position) must not count as seeking away.
+  let armed = false;
+  let active = true;
+  const cancelJump = jumpToPosition(trackId, start, play);
+  const exit = () => {
+    stop();
+    onExit?.();
+  };
+  const stop = () => {
+    if (!active) {
+      return;
+    }
+    active = false;
+    cancelJump();
+    unsubscribe();
+  };
+  const unsubscribe = usePlayerStore.subscribe((state) => {
+    if (state.currentId !== id) {
+      if (started) {
+        exit();
+      }
+      return;
+    }
+    started = true;
+    const time = state.currentTime;
+    if (!armed) {
+      armed = time >= start && time <= end + LOOP_OVERSHOOT_SECONDS;
+      if (!armed) {
+        return;
+      }
+    }
+    if (time < start - LOOP_OVERSHOOT_SECONDS) {
+      exit();
+    } else if (time >= end && time <= end + LOOP_OVERSHOOT_SECONDS) {
+      state.seekTo(start);
+    } else if (time > end) {
+      exit();
+    }
+  });
+  return stop;
+}
+
 /** Bar lines (every fourth beat from the first beat) inside `duration`, thinned to at most `max`. */
 export function barLines(
   firstBeat: number,

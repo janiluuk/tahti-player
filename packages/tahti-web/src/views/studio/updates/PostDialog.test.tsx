@@ -4,10 +4,25 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ArtistPost } from '../../../api/studio-extras';
+import { confirmImageCrop } from '../../../test/imageCropMock';
 import { PostDialog } from './PostDialog';
 
 const createArtistPost = vi.fn();
 const updateArtistPost = vi.fn();
+const uploadArtistPostImage = vi.fn();
+
+vi.mock('@tahti-player/ui', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@tahti-player/ui')>()),
+  ImageCropDialog: (await import('../../../test/imageCropMock'))
+    .MockImageCropDialog,
+}));
+
+const originals = vi.hoisted(() => ({
+  fetchImageOriginal: vi.fn(),
+  saveImageOriginal: vi.fn(),
+  linkImageOriginal: vi.fn(),
+}));
+vi.mock('../../../api/image-originals', () => originals);
 
 vi.mock('../../../api/studio-extras', async (importOriginal) => {
   const actual =
@@ -16,6 +31,8 @@ vi.mock('../../../api/studio-extras', async (importOriginal) => {
     ...actual,
     createArtistPost: (...args: unknown[]) => createArtistPost(...args),
     updateArtistPost: (...args: unknown[]) => updateArtistPost(...args),
+    uploadArtistPostImage: (...args: unknown[]) =>
+      uploadArtistPostImage(...args),
   };
 });
 
@@ -104,6 +121,40 @@ describe('PostDialog - new post', () => {
 
     expect(createArtistPost).toHaveBeenCalledWith(
       expect.objectContaining({ body: 'Hello', publishAt: undefined }),
+    );
+  });
+
+  it('keeps the picked original and its crop for the uploaded image', async () => {
+    createArtistPost.mockResolvedValue({ ok: true, data: basePost });
+    uploadArtistPostImage.mockResolvedValue({
+      ok: true,
+      data: basePost,
+      key: 'posts/aino/post-1/image-abc.webp',
+    });
+    originals.saveImageOriginal.mockResolvedValue(null);
+    await renderDialog();
+
+    await change('Body', 'With a photo');
+    const picked = new File(['x'], 'photo.jpg', { type: 'image/jpeg' });
+    await act(async () => {
+      fireEvent.change(
+        document.querySelector('input[type="file"]') as HTMLInputElement,
+        { target: { files: [picked] } },
+      );
+    });
+    await confirmImageCrop();
+    await act(async () =>
+      fireEvent.click(screen.getByRole('button', { name: 'Publish' })),
+    );
+
+    expect(uploadArtistPostImage).toHaveBeenCalledWith(
+      'post-1',
+      expect.any(File),
+    );
+    expect(originals.saveImageOriginal).toHaveBeenCalledWith(
+      'posts/aino/post-1/image-abc.webp',
+      picked,
+      { x: 10, y: 20, width: 300, height: 300 },
     );
   });
 

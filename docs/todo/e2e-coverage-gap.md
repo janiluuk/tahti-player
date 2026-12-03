@@ -27,13 +27,13 @@ renders (route health) · ❌ nothing.
 
 ## Matrix
 
-Re-checked 2026-11-09 against the specs (several cells had gone stale).
+Re-checked 2026-12-02 against the specs.
 
 | Feature | Anonymous | Listener | Artist | Admin |
 | --- | --- | --- | --- | --- |
-| Front page (Listen), sections, order | ✅ (plays a release card) | ✅ (hide a section, Reset widgets, adds a Spotify artist row) | ◐ | — |
-| Latest News carousel, Sources | ✅ (news post dialog) | ✅ (add / remove a source) | ❌ | — |
-| Radio, schedule, radio show | ✅ (favorite a station) | ✅ (filter, play / pause a station, schedule weeks) | ◐ | — |
+| Front page (Listen), sections, order | ✅ (plays a release card) | ✅ (hide a section, Reset widgets, adds a Spotify artist row) | ✅ (moves a section up with the keyboard, order sticks) | — |
+| Latest News carousel, Sources | ✅ (news post dialog) | ✅ (add / remove a source) | ✅ (add / remove a source) | — |
+| Radio, schedule, radio show | ✅ (favorite a station) | ✅ (filter, play / pause a station, schedule weeks) | ✅ (books a slot from Radio → Shows, opens the show page) | — |
 | Discover, search, tags | ✅ (search opens a track; next events and Upcoming events open an event) | ✅ (Artists genre filter opens the artist, Venues on a phone) | ✅ (widget order sticks) | — |
 | Channel and artist pages, follow | ✅ (artist subdomain chrome) | ✅ (follow, channel comment) | ✅ (designer parity) | — |
 | Player: play, pause, seek, fullscreen | ✅ (play, pause) | ✅ (seek, full screen skip / pause / minimize) | ✅ (minimize, queue) | — |
@@ -51,22 +51,22 @@ Re-checked 2026-11-09 against the specs (several cells had gone stale).
 | Sign up, log in, verify, reset password | ✅ (register, Enter submits) | ✅ (listener sign-up) | ✅ | — |
 | Notifications, account menu dots | — | ✅ (unread announced, named quick view) | ✅ (filter, mark read) | ✅ (mark read) |
 | Settings (account, playback, appearance) | — | ✅ (playback switch, theme) | ✅ (Artist role and city, language to Finnish and back) | — |
-| Add-ons (Listen widgets, themes, visualizers) | — | ✅ (Radio Browser on / off, Spotify artist widget) | ✅ (stale) | — |
+| Add-ons (Listen widgets, themes, visualizers) | — | ✅ (Radio Browser on / off, Spotify artist widget) | ✅ (Radio Browser on / off, Pro Editor plugin chain) | — |
 | Membership and Co-op governance | ✅ (prompted to log in, history) | ✅ (correction request to the board) | ✅ (vote, discuss, draft motion) | ◐ |
 | Studio Home, stream manager | — | gate ✅ | ✅ | — |
 | Uploads, tracks, track editor, mastering | — | gate ✅ | ✅ (refuses a PDF named .mp3) | — |
 | Releases, distribution, smart links | — | — | ✅ (create, publish draft, smart link) | — |
 | Broadcast: go live, green room, schedule, shows, events | — | — | ✅ (new show, event, party, stream stop, green room open / invite / page) | — |
-| Channel designer, branding, gallery, press kit | — | — | ✅ (stale) | — |
+| Channel designer, branding, gallery, press kit | — | — | ✅ (designer elements, artist look and parity with the public page) | — |
 | Fans: posts, newsletter, memberships, store, earnings | — | — | ✅ (post, newsletter, tier, store price) | — |
 | Stats and insights | — | — | ✅ | — |
 | Profile hub | — | — | ✅ (profile story) | — |
 | Admin Overview (dashboard, status, monitoring) | — | denied ✅ | denied ✅ | ✅ |
-| Admin Inbox queues (support, beta, radio, reports, themes) | — | — | — | ✅ (support, beta, radio, reports) |
+| Admin Inbox queues (support, beta, radio, reports, themes) | — | — | — | ✅ (support, beta, radio, reports, themes approve / reject) |
 | Admin People (users, roles, suspension) | — | — | — | ✅ (suspend, role filter) |
 | Admin Content (news, announcements, Selects, top lists, radio, venues, presets) | — | — | — | ✅ (news, announcements, presets, top lists, venues, radio cover) |
 | Admin Co-op (board, AGM, grants, finances) | — | — | — | ✅ (AGM agenda item and meeting record, board term and election, payout retry and ledger entry, grant cycle) |
-| Admin Platform (add-ons, languages, vendors, storage, logs, map) | — | — | — | ✅ (add-on review, translation CSV, storage, logs) |
+| Admin Platform (add-ons, languages, vendors, storage, logs, map) | — | — | — | ✅ (add-on review, translation CSV, storage, logs, vendors launch status, map approve / comment) |
 | Layout: desktop / phone chrome | ✅ (phone More → Library) | ✅ (no Studio on phone) | ✅ | ✅ |
 
 ### Findings from the 2026-12-02 specs
@@ -84,13 +84,6 @@ Use cases already covered are in `HISTORY.md`; the matrix above shows what
 each role exercises.
 
 - [ ] Listener: plays a collection with the collection player; the row highlights. (Blocked: `CollectionPlayerWidget` is not placed anywhere yet; placement is a product decision.)
-- [x] Listener: Radio station filter and the public schedule's week paging (`use-cases-coverage-gap.spec.ts`).
-- [x] Anonymous queue, artist History listening stats and Library playlists (`use-cases-coverage-gap.spec.ts`).
-- [x] Artist Latest News sources and Admin Co-op beyond opening tabs (grant cycle preview, governance tabs) (`use-cases-coverage-gap-2.spec.ts`).
-- [x] Artist: likes a track from an artist-page list and finds it under Library → Favorites (`use-cases-coverage-gap.spec.ts`).
-- [x] Artist Settings → Artist, listener Listen section hide / reset, artist Discover widget order, anonymous radio favorite (`use-cases-coverage-gap-3.spec.ts`).
-- [x] Listener Radio play / pause, Discover Artists and Venues, a Spotify artist Listen widget, and artist Settings language (`use-cases-coverage-gap-4.spec.ts`).
-- [x] Artist refuses a non-audio upload, search announces its result count, listener notifications say which are unread (`use-cases-hardening.spec.ts`).
 - [ ] Remaining: the collection player (placement is a product decision).
 
 ## Run and review (next)
@@ -147,15 +140,9 @@ before each seek.
 
 The CI `e2e-mock` glob (`.github/workflows/ci.yml`) now also runs the routes, library, nav/layout, release-detail chrome, a11y play controls, event calendar, cutover-vital, real-user journeys, plugin store, radio cover, channel designer, clips, full-screen minimize, mastering and stash specs: 285 tests, passing twice in a row with `--retries=0` locally. New: `use-cases-channel-row-hover.spec.ts`, `use-cases-radio-add-by-url.spec.ts`. Deleted: `routes-listen.spec.ts` (redirects live in `routes-library`).
 
-Still outside CI (all in the `e2e-mock` glob since 2026-11-23, passing twice in a row with `--retries=0`):
-- [x] `listings-news`: phone row waveform width assertion predates the phone track-list grid (0.0.435); now asserts the waveform fills its grid column (past the artwork, right edge shared with the full-width actions row).
-- [x] `channel-designer-parity`: the mock disagreed with itself (`api/studio-extras/profile.ts` "Demo Artist" vs `mock-session.ts` "artist"); the mock Studio profile now takes id, username and display name from the mock session user.
-- [x] `listener-purchase-flow` (buy) and `fan-sub-and-track-purchase`: the upload lands on `/studio/sounds/<id>?edit=true` and the specs read `<id>?edit=true` as the sound id, so `setSoundAccess` patched nothing. Now parsed from the pathname (also in `stash-and-subscriber-access`). fan-sub also needed the named Download button (`Download <title>`) and the uploaded file's title instead of "riff" for the bundled WAV fallback.
-- [x] `artist-site-chrome`: the guard now accepts localhost too (it routes `artist-demo.tahti.live` to the local mock app). It was also red on the app since 0.0.433: the subdomain root opens `/u/<label>`, which never published the channel chrome (no header text, colours or sidebar / bottom bar toggles), and the AppShell `/` → `/u/<label>` redirect ignored `?home=1`. Both fixed in 0.0.441.
+The four specs still outside CI then (`listings-news`, `channel-designer-parity`, the two purchase specs and `artist-site-chrome`) joined the glob on 2026-11-23 (HISTORY).
 
-App findings (product calls, not fixed):
-- Radio show pages (`/radio/show/$channelSlug`) are only linked from `RadioBookingCalendar.tsx`; the Radio Shows tab is gone. Link them from Radio or Schedule?
-- The mock artist has no Studio events (`/studio/schedule?show=events` is empty) although `evt-mock-1` opens for editing.
+Both app findings from this audit are resolved: Radio → Shows (`RadioBookedShowsPanel`) links every booked show to `/radio/show/$channelSlug`, and the mock events shift with the current date, so the mock artist's Studio events list shows upcoming events and `evt-mock-1` under Past (`view-before-edit.spec.ts`).
 
 Run against `VITE_FORCE_MOCK=1` vite on `127.0.0.1:5197`, `--workers=2 --retries=0`.
 
@@ -182,10 +169,10 @@ None (2026-12-02): `narrow-desktop-overflow.spec.ts` joined the globs, and the l
 
 ### Findings
 
-- **Radio show pages have no entry point from Radio.** The Shows tab is gone; `/radio/show/$channelSlug` is only linked from `RadioBookingCalendar.tsx:581`. Product call: link shows from the Radio page or the Schedule.
+- **Radio show pages have no entry point from Radio (resolved).** Radio → Shows lists booked shows, each linking to `/radio/show/$channelSlug` (`use-cases-artist-8.spec.ts` books a slot and opens it).
 - **Purchase setup in the commerce specs did not stick on the mock (fixed 2026-11-23).** Not a mock bug: the specs took `<id>?edit=true` from the post-upload URL as the sound id, and `patchMockUploadedSound` ignores unknown ids while `setSoundAccess` still returns `{ ok: true }`.
 - **Mock data mismatch for the designer parity spec (fixed 2026-11-23).** The mock Studio profile hard-coded "Demo Artist"; it now follows the mock session user like `mockChannel`.
-- **Mock artist has no Studio events.** `/studio/schedule?show=events` shows "No events listed yet" for `artist@tahti.live`, while `/studio/events/evt-mock-1/edit` opens. Check whether that's intended.
+- **Mock artist has no Studio events (fixed).** The mock events shift with the current date (`mockEventsAroundNow` in `api/events.ts`), so Upcoming lists events and `evt-mock-1` is under Past (`view-before-edit.spec.ts`).
 
 ### Proposed CI glob
 

@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { FetchMeta } from '.././client';
 import { failMeta, isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
@@ -169,7 +171,10 @@ export async function createArtistPost(input: {
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Create failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.createFailed'),
     };
   }
 }
@@ -192,7 +197,7 @@ export async function updateArtistPost(
   if (isForceMock()) {
     const current = mockPosts.find((post) => post.id === id);
     if (!current) {
-      return { ok: false, error: 'Post not found.' };
+      return { ok: false, error: i18n.t('web:apiErrors.postNotFound') };
     }
     const data: ArtistPost = { ...current, ...patch };
     mockPosts = mockPosts.map((post) => (post.id === id ? data : post));
@@ -207,27 +212,33 @@ export async function updateArtistPost(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Save failed',
+      error:
+        err instanceof Error ? err.message : i18n.t('web:apiErrors.saveFailed'),
     };
   }
 }
 
+/** Appends `file` to the post. `key` is the stored image's bucket key, for
+ * keeping the original it was cropped from (null in mock mode). */
 export async function uploadArtistPostImage(
   postId: string,
   file: File,
-): Promise<{ ok: true; data: ArtistPost } | { ok: false; error: string }> {
+): Promise<
+  | { ok: true; data: ArtistPost; key: string | null }
+  | { ok: false; error: string }
+> {
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-    return { ok: false, error: 'Choose a JPEG, PNG, or WebP image.' };
+    return { ok: false, error: i18n.t('web:apiErrors.chooseAJpegPngOrWebp') };
   }
   if (isForceMock()) {
     const imageUrl = URL.createObjectURL(file);
     const current = mockPosts.find((post) => post.id === postId);
     if (!current) {
-      return { ok: false, error: 'Post not found.' };
+      return { ok: false, error: i18n.t('web:apiErrors.postNotFound') };
     }
     const data = { ...current, images: [...current.images, imageUrl] };
     mockPosts = mockPosts.map((post) => (post.id === postId ? data : post));
-    return { ok: true, data };
+    return { ok: true, data, key: null };
   }
   try {
     const prepared = await requestJson<{
@@ -245,11 +256,18 @@ export async function uploadArtistPostImage(
         body: JSON.stringify({ uploadKey: prepared.data.uploadKey }),
       },
     );
-    return { ok: true, data: { ...data, images: data.images ?? [] } };
+    return {
+      ok: true,
+      data: { ...data, images: data.images ?? [] },
+      key: prepared.data.uploadKey,
+    };
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Image upload failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.imageUploadFailed'),
     };
   }
 }
@@ -269,7 +287,10 @@ export async function deleteArtistPost(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Delete failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.deleteFailed'),
     };
   }
 }
@@ -302,12 +323,12 @@ export async function deleteNewsletterDraft(
   if (isForceMock()) {
     const draft = mockDrafts.find((entry) => entry.id === draftId);
     if (!draft) {
-      return { ok: false, error: 'Draft not found' };
+      return { ok: false, error: i18n.t('web:apiErrors.draftNotFound') };
     }
     if (draft.state === 'QUEUED') {
       return {
         ok: false,
-        error: 'Wait for the send to finish before removing it',
+        error: i18n.t('web:apiErrors.waitForTheSendToFinish'),
       };
     }
     mockDrafts = mockDrafts.filter((entry) => entry.id !== draftId);
@@ -322,7 +343,10 @@ export async function deleteNewsletterDraft(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Delete failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.deleteFailed'),
     };
   }
 }
@@ -348,7 +372,8 @@ export async function sendNewsletterDraft(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Send failed',
+      error:
+        err instanceof Error ? err.message : i18n.t('web:apiErrors.sendFailed'),
     };
   }
 }
@@ -385,7 +410,10 @@ export async function createNewsletterDraft(input: {
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Create failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.createFailed'),
     };
   }
 }
@@ -407,7 +435,10 @@ export async function postChatReaction(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'React failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:apiErrors.reactFailed'),
     };
   }
 }

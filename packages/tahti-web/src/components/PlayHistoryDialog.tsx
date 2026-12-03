@@ -83,7 +83,7 @@ export function PlayHistoryDialog({
 
   const resume = async () => {
     try {
-      const playables = await preparePlayables(library, sessionIds, 'session');
+      const playables = await preparePlayables(library, sessionIds);
       const [head, ...rest] = playables;
       if (!head) {
         toast.error(i18n.t('web:toasts.nonePlayable'));

@@ -54,6 +54,7 @@ export function ChannelAnnouncementsPanel() {
   );
   const [deleteError, setDeleteError] = useState('');
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [clipsOn, setClipsOn] = useState<boolean | null>(null);
   const previewRequest = useRef(0);
   const mounted = useRef(true);
 
@@ -69,6 +70,13 @@ export function ChannelAnnouncementsPanel() {
         setClips(result.data);
       }
       setLoading(false);
+    });
+  }, []);
+  useEffect(() => {
+    void fetchProgramme().then((result) => {
+      if (mounted.current && !result.meta.reason) {
+        setClipsOn(result.data.announcementsEnabled);
+      }
     });
   }, []);
   useEffect(() => {
@@ -273,9 +281,17 @@ export function ChannelAnnouncementsPanel() {
                         seconds: clip.durationSec,
                       })}{' '}
                   ·{' '}
-                  {clip.isEnabled
-                    ? t('channelAnnouncementsPanelStates.enabledInRotation')
-                    : t('channelAnnouncementsPanelStates.inactive')}
+                  {clip.renderStatus === 'PROCESSING'
+                    ? t('channelAnnouncementsPanelStates.processing')
+                    : clip.renderStatus === 'ERROR'
+                      ? t('channelAnnouncementsPanelStates.renderFailed')
+                      : !clip.isEnabled
+                        ? t('channelAnnouncementsPanelStates.inactive')
+                        : clipsOn === false
+                          ? t('channelAnnouncementsPanelStates.pausedClipsOff')
+                          : t(
+                              'channelAnnouncementsPanelStates.enabledInRotation',
+                            )}
                   {clip.draftStatus
                     ? ` · ${t(
                         'channelAnnouncementsPanelBatch30.previewStatus',

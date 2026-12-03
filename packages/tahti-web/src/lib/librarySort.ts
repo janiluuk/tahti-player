@@ -1,9 +1,26 @@
+import { i18n } from '@tahti-player/i18n';
+
 export type LibrarySort = 'name' | 'newest' | 'oldest';
 
 export const LIBRARY_SORT_OPTIONS: { id: LibrarySort; label: string }[] = [
-  { id: 'newest', label: 'Newest first' },
-  { id: 'oldest', label: 'Oldest first' },
-  { id: 'name', label: 'Name A–Z' },
+  {
+    id: 'newest',
+    get label() {
+      return i18n.t('web:librarySort.newest');
+    },
+  },
+  {
+    id: 'oldest',
+    get label() {
+      return i18n.t('web:librarySort.oldest');
+    },
+  },
+  {
+    id: 'name',
+    get label() {
+      return i18n.t('web:librarySort.name');
+    },
+  },
 ];
 
 const byText = (a: string, b: string) =>

@@ -1,6 +1,6 @@
 # Storybook play runner disconnects after ~90 seconds
 
-**Status:** open
+**Status:** partial
 
 ## Problem
 
@@ -75,8 +75,41 @@ keep local chunks ≤60.
 - Local and CI execution now share the same file selection, chunk size and
   retry policy.
 
+## CDP census and Chromium experiments (2026-12-02)
+
+`packages/storybook/scripts/census-plays.mjs` runs story files in one Chromium
+session (`--no-file-parallelism`) with `--remote-debugging-port` and samples
+every 2 s over DevTools: targets by type, `Performance.getMetrics` (frames,
+documents, listeners, JS heap), WebSockets opened / closed per page
+(`Network.webSocketCreated/Closed`) and the browser processes' established TCP
+sockets (`lsof`). `vitest.config.ts` takes extra launch args from
+`STORYBOOK_CHROMIUM_ARGS` and a browser from `STORYBOOK_CHROMIUM_PATH` for
+these experiments. Local Mac under heavy load (load average ~40), all of
+`src/tahti-web` (454 files):
+
+| Run | Dropped after | Files done | Peak frames / documents | Peak JS heap |
+| --- | --- | --- | --- | --- |
+| Playwright Chromium 153 (headless shell) | 114 s | 99 | 110 / 182 | 550 MB |
+| same, again | 80 s | 59 | 102 / 161 | 607 MB |
+| Google Chrome 158 (`STORYBOOK_CHROMIUM_PATH`) | 110 s | 93 | 94 / 129 | 513 MB |
+| `--disable-ipc-flooding-protection` | 72 s | 49 | 108 / 175 | 753 MB |
+| `--js-flags=--max-old-space-size=8192` | 118 s | 101 | 107 / 142 | 736 MB |
+
+77 files (`src/tahti-web/S*`) finished in 92 s without a drop.
+
+What the census rules out: nothing piles up in sockets or workers. Open
+WebSockets stay at 2-4 the whole run (one tester reconnect per file, each
+closed), there is one page target, 0-1 workers, no service workers, and TCP
+sockets stay at 30-36. Frames and documents climb inside each file and fall
+back at GC (sawtooth between ~50 and ~110), and the JS heap's peaks rise over
+the run (250 → 550-750 MB). The drop is not at a fixed file or time (49-101
+files, 72-118 s), so it is not one story. Neither a newer Chromium nor the
+two flags fixed it; no fix shipped. The chunked runner (`run-plays.mjs`, 50
+files per session) stays the mitigation.
+
 ## Next
 
-- [ ] Optional: CDP socket/worker census between files if a shard still drops
-      under ~50 files.
-- [ ] Try Chromium with `--disable-features=...` for websocket throttling, or a newer Playwright Chromium.
+- [ ] Record Chrome's own log at the drop (`--enable-logging=stderr --v=1`
+      via `STORYBOOK_CHROMIUM_ARGS`) to see which side closes the sockets.
+- [ ] Try a run on Linux CI with the census (`node scripts/census-plays.mjs src/tahti-web`)
+      to compare the heap curve with the Mac.
