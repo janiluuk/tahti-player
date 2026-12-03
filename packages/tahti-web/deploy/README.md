@@ -35,6 +35,17 @@ container while preserving the rest of `public/`.
 
 hCaptcha: CI passes the repository variable `HCAPTCHA_SITEKEY` as `VITE_HCAPTCHA_SITEKEY`; the manual script forwards `VITE_HCAPTCHA_SITEKEY` from the shell. Set the site key **before** the API gets a real `HCAPTCHA_SECRET`, or signup, password reset and chat join fail. With the API's placeholder secret, hCaptcha is not enforced. `deploy-vimage.sh` runs `scripts/check-hcaptcha-env.mjs`, which fails when `HCAPTCHA_SECRET` is set in the shell without `VITE_HCAPTCHA_SITEKEY`.
 
+## Rolling back
+
+The deploy rsyncs a fresh bundle over the live one and keeps no copy of the old one, so a rollback is a deploy of an older ref. Rehearse it without touching production:
+
+```bash
+./packages/tahti-web/deploy/rollback-rehearsal.sh            # print the plan for the previous tahti-web commit
+./packages/tahti-web/deploy/rollback-rehearsal.sh <ref> --apply   # build that ref with the prod profile and check it
+```
+
+`beta.tahti.live` redirects: [`BETA-REDIRECT.md`](BETA-REDIRECT.md).
+
 ## What gets installed
 
 | Path / port | Role |

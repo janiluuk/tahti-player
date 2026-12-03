@@ -7062,3 +7062,7 @@ Radio Nova / NRJ: production presets use the direct CORS-enabled `streaming.radi
 ## 2026-11-29 — Replay channels playable (tahti-org#1159 deployed)
 
 Verified on production after the deploy: `GET /api/v1/channels` lists 3 replays (yaniho, tahti-selects, tahti-radio), all with `nowPlaying` and `hlsUrl`. Before, it listed 8, and 5 of them streamed silence on a `CODECS="mp3"` FREE master. `nowPlaying.soundId` is live on `/api/channels/tahti-radio`. `/api/og/image/collection/sets` 302s to a fresh presigned cover. `api.tahti.live` sends no CSP header, so the enforced Caddy CSP is not on the production path (see `final-season-hardening.md` row 21).
+
+## 2026-12-03 — snap-build-check (next-40 slice 32)
+
+`release-snap.yml` builds the snap on pull requests that touch `snap/**` or the snap icons, without store secrets (upload and store steps run only on `workflow_call` / `workflow_dispatch`). The last pull-request run was green on 2026-10-20 (run 39347992288, `chore/repo-root-layout`). Registering the `tahti-player` snap name and the store secrets stay with the owner, tracked in `release-player-workflow-broken.md`.

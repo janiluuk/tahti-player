@@ -1,0 +1,84 @@
+# Next 40 batch (2026-12)
+
+**Status:** partial
+
+Engineering batch after Next 50 (`next-50-batch-2026-12.md` / 0.0.510). Carries SPA e2e ports, Studio i18n split, OpenAPI/TestContext, and media ops leftovers. One map file; fold rows when a slice ships.
+
+Settled for this batch (see `docs/DECISIONS.md`): host-only session cookie in prod; CSRF `off → report → enforce`; raw event retention windows below; collection mgmt take cap 2000; `beta.tahti.live` 301 → apex; pattern thresholds env-tunable with today’s hard-coded defaults.
+
+Org half: `../tahti-org` branch `feat/next-40-slices`, tracked in its `docs/todo/next-40-org-slices.md`. Items marked `(org)` below ship there.
+
+## A. CI / DX
+
+1. [ ] `ci-journey-timings-refresh`
+2. [ ] `vitest-isolate-false-leak-hunt`
+3. [ ] `storybook-play-census-ci`
+4. [x] `snap-build-ci-assert` — already asserted: `release-snap.yml` builds on PRs touching `snap/**`; last PR run green 2026-10-20 (run 39347992288); `snap-build-check.md` folded
+5. [ ] `vitest-shared-testcontext` (org)
+6. [ ] `openapi-zod-one-route` (org)
+7. [ ] `openapi-zod-route-gap-audit` (org)
+
+## B. Bundle / i18n
+
+8. [ ] `i18n-studio-namespace-split`
+
+## C. Media ops
+
+9. [x] `peaks-row-backfill-ops-wrap` — `tahti-ops recover peaks [--slug] [--enqueue]` wraps org `peaks-gap-audit.mjs`
+10. [x] `yaniho-hearthis-artwork-refetch` (org) — org `apps/api/scripts/yaniho-hearthis-artwork-refetch.ts`, dry run by default; run on production still open
+11. [ ] `yaniho-remaining-title-clean-script` (org)
+12. [ ] `image-originals-multi-slot-cleanup` (org)
+13. [ ] `backdrop-unused-originals-sweep` (org)
+14. [x] `image-originals-cors-assert` (org) — org `scripts/assert-minio-cors.sh`, `tahti-ops check minio-cors`
+
+## D. Waveform
+
+15. [ ] `desktop-peaks-waveform-embed`
+
+## E. Auth / CSRF / HLS
+
+16. [x] `csrf-report-mode-playbook` (org) — org `docs/technical/csrf-and-session-cookies.md` playbook
+17. [x] `host-only-cookie-prod-default` (org) — org: host-only is the default, stale `.tahti.live` cookies expired on sign-in/logout
+18. [ ] `auth-cookie-session-deprecation-flag`
+19. [ ] `private-hls-signed-get-spike` (org)
+
+## F. API hygiene
+
+20. [ ] `party-chat-slow-mode-ship` (org)
+21. [x] `collection-mgmt-items-take-cap` (org) — org: 2,000-item cap on management views
+22. [ ] `listen-event-retention-worker` (org) — windows settled below and in DECISIONS; sweep not built (`Download` rows feed grants, needs a design pass)
+23. [x] `worker-cron-manifest` (org) — already existed: `WORKER_CRON_JOBS` in `@tahti/shared`
+24. [x] `export-csv-admin-helper` (org) — org `sendCsvText`; ledger export uses it
+25. [ ] `redis-connection-singleton` (org)
+26. [ ] `member-number-allocation-centralise` (org)
+27. [x] `pattern-threshold-env-defaults` (org) — org `readPatternThresholds`, `PATTERN_*` env
+
+## G. Infra asserts
+
+28. [x] `minio-dr-alias-assert` (org) — org `scripts/assert-minio-dr.sh`, `tahti-ops check minio-dr`
+29. [x] `minio-mirror-health-check` (org) — same script as 28 (count drift of local mirror and DR copy)
+30. [x] `spa-rollback-rehearsal-script` — `packages/tahti-web/deploy/rollback-rehearsal.sh` (dry run default); a real `--apply` run is still to do
+
+## H. SPA e2e + polish
+
+31. [ ] `e2e-spa-anonymous-journey`
+32. [ ] `e2e-spa-listener-journey`
+33. [ ] `e2e-spa-artist-journey`
+34. [ ] `e2e-spa-admin-journey`
+35. [ ] `e2e-screenshot-capture-spa` (org)
+36. [ ] `e2e-screenshot-atlas-html` (org)
+37. [ ] `green-room-panel-heading-dedupe` — deferred: no heading defect found in `GreenRoomView`, `GreenRoomSessionPanel` or `BroadcastPanel` (each step name matches its panel title like the other Go Live panels); needs a screenshot of the duplicate
+38. [x] `nuclear-upstream-sync-policy-doc` — `docs/NUCLEAR-UPSTREAM-SYNC.md`
+39. [x] `beta-host-redirect-runbook` — `packages/tahti-web/deploy/BETA-REDIRECT.md` + nginx test
+40. [x] `streaming-architecture-live-audit` (org) — org: doc-vs-repo table in `streaming-architecture.md`
+
+## Retention defaults (slice 22)
+
+| Table | Days |
+| --- | --- |
+| ListenEvent / ListenSession | 90 |
+| Download | 180 |
+| ChatMessage / Mention | 365 |
+| Notification (all) | 90 |
+| SmartLinkClick / RadioPlayLog / NewsletterSend | 180 |
+| AuditLog | no TTL |

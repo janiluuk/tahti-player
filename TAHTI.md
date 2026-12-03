@@ -16,12 +16,9 @@ It is **not** the upstream Nuclear project. Do not open Nuclear PRs from this tr
 | `origin` | `https://github.com/janiluuk/tahti-player.git` | Tahti Player (push here) |
 | `upstream` | `https://github.com/nukeop/nuclear.git` | Nuclear upstream (fetch/rebase only) |
 
-Sync upstream later:
-
-```bash
-git fetch upstream
-git rebase upstream/master   # or merge
-```
+Do not rebase or merge `upstream/master` into this tree. Take upstream fixes by
+cherry-pick; the policy and the monthly check are in
+[`docs/NUCLEAR-UPSTREAM-SYNC.md`](docs/NUCLEAR-UPSTREAM-SYNC.md).
 
 ## Plugin & theme registry
 

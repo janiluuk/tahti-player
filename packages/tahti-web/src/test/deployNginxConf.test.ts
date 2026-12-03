@@ -26,6 +26,17 @@ function locationBlock(selector: string): string {
 }
 
 describe('deploy/nginx.conf', () => {
+  it('301-redirects beta and app hosts to the apex, keeping path and query', () => {
+    for (const host of ['beta.tahti.live', 'app.tahti.live']) {
+      expect(conf).toContain(`if ($host = ${host}) {`);
+    }
+    const redirects = conf.match(
+      /return 301 https:\/\/tahti\.live\$request_uri;/g,
+    );
+    expect(redirects?.length).toBeGreaterThanOrEqual(3);
+    expect(conf).toContain('$http_x_forwarded_host ~* ^app\\.tahti\\.live');
+  });
+
   it('lets only /embed/* pages be framed by other sites', () => {
     const ancestors = mapBlock('tahti_frame_ancestors');
     expect(ancestors).toMatch(/default "'self'";/);

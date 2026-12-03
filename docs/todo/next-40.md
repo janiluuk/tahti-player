@@ -42,7 +42,7 @@ Built from the open checkboxes of the parent todos on 2026-11-30, after 0.0.504.
 ## Release and CI
 
 31. [ ] [Release Player: one real tag run](release-player-tag-run.md) — blocked, ops.
-32. [ ] [Snap build check](snap-build-check.md) — open, verify.
+32. [x] Snap build check — folded into HISTORY 2026-12-03.
 33. [ ] [Android APK: keystore and first signed run](android-apk-keystore-run.md) — blocked, ops.
 34. [ ] [CI: watch runs with vitest isolate:false](ci-isolate-false-watch.md) — open, verify.
 35. [ ] [CI: journeys in their own workflow](ci-journeys-own-workflow.md) — open, decision.

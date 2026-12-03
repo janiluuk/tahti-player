@@ -107,6 +107,8 @@ hand in a terminal (stderr TTY, no `TAHTI_OPS_QUIET`).
 | (lint + prettier + type-check) | `check ci` | done (`check-ci.mjs`) |
 | recover-tahti-radio.sh | `recover radio` | shipped |
 | recover-stuck-sound-transcodes.sh | `recover transcodes` | shipped |
+| peaks-gap-audit.mjs | `recover peaks` | shipped |
+| assert-minio-dr.sh / assert-minio-cors.sh | `check minio-dr` / `check minio-cors` | shipped |
 | trim-bullmq-backlog.sh (+ .cjs) | `recover bullmq` | shipped |
 | redeploy-media-workers.sh | `recover media` | shipped |
 | pre-destructive-db-snapshot.sh | `backup snapshot` | shipped |

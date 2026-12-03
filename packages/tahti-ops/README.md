@@ -106,6 +106,8 @@ pnpm tahti-ops release meta [github]
 # production checks (read-only, Swarm manager) and repo guards
 pnpm tahti-ops check prod|mixcloud|revelator|distribution
 pnpm tahti-ops check tor [--sync]
+pnpm tahti-ops check minio-dr [--strict]
+pnpm tahti-ops check minio-cors
 pnpm tahti-ops check design [routes]
 
 # load tests, Docker disk, first-time setup
@@ -120,6 +122,7 @@ pnpm tahti-ops stack smoke --unified [--prod|--e2e|--seed|--all]
 # recovery (production; see the recovery runbooks)
 pnpm tahti-ops recover radio [--selects]
 pnpm tahti-ops recover transcodes [--list-only]
+pnpm tahti-ops recover peaks [--slug <channel>] [--enqueue]
 pnpm tahti-ops recover bullmq [--yes]
 pnpm tahti-ops recover media [--skip-transcode]
 ```
@@ -148,6 +151,7 @@ Progress lines go to stderr (`→` / `✓` / `✗`); script stdout is unchanged.
 | `next-release-tag.sh` / `release-changelog.sh` / `release-meta.sh` | `pnpm tahti-ops release tag` / `changelog` / `meta` |
 | `check-prod-readiness.sh`, `check-{mixcloud,revelator,distribution}-prod.sh` | `pnpm tahti-ops check prod\|mixcloud\|revelator\|distribution` |
 | `node scripts/check-tor-exit-list-fresh.mjs` / `sync-tor-exit-list.mjs` | `pnpm tahti-ops check tor [--sync]` |
+| `assert-minio-dr.sh` / `assert-minio-cors.sh` | `pnpm tahti-ops check minio-dr` / `check minio-cors` |
 | `design-conformance-routes.sh` | `pnpm tahti-ops check design [routes]` |
 | `channel-load-test.sh` / `editor-load-test.sh` | `pnpm tahti-ops load channel` / `load editor` |
 | `docker-disk-cleanup.sh` / `ci-docker-cleanup.sh` | `pnpm tahti-ops docker cleanup [--ci]` |
@@ -155,6 +159,7 @@ Progress lines go to stderr (`→` / `✓` / `✗`); script stdout is unchanged.
 | `unified-smoke.sh` | `pnpm tahti-ops stack smoke --unified` |
 | `recover-tahti-radio.sh` | `pnpm tahti-ops recover radio` |
 | `recover-stuck-sound-transcodes.sh` | `pnpm tahti-ops recover transcodes` |
+| `peaks-gap-audit.mjs` | `pnpm tahti-ops recover peaks` |
 | `trim-bullmq-backlog.sh` | `pnpm tahti-ops recover bullmq` |
 | `redeploy-media-workers.sh` | `pnpm tahti-ops recover media` |
 | (all three deploys) | `pnpm tahti-ops deploy all` (= `pnpm deploy:prod`) |
