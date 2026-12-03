@@ -99,36 +99,46 @@ export const ArrivesAfterFirstPaint: Story = {
   },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
+    const doc = canvasElement.ownerDocument;
     const sections = await canvas.findByTestId('listen-sections-stand-in');
     const topBefore = sections.getBoundingClientRect().top;
 
+    // Sonner's list outlives a story; clear leftovers before asserting this one.
+    toast.dismiss();
+
     await step('the inbox loads with a sticky notice', async () => {
       useNotificationInboxStore.setState({ items: [NOTICE], loaded: true });
+      await waitFor(() => {
+        expect(useNotificationInboxStore.getState().loaded).toBe(true);
+        expect(useNotificationInboxStore.getState().items).toHaveLength(1);
+      });
     });
 
     await step('it shows as a toast and the content stays put', async () => {
-      const page = within(canvasElement.ownerDocument.body);
-      // Sonner's toast list outlives a story, so earlier stories in the same
-      // browser session can leave their own toasts on the page.
-      const toastElement = await waitFor(() => {
-        const titles = page.getAllByText(NOTICE.title);
-        const element = titles[titles.length - 1].closest<HTMLElement>(
-          '[data-sonner-toast]',
-        );
-        expect(element).not.toBeNull();
-        return element!;
-      });
-      const toast = within(toastElement);
-      // Sonner mounts a toast at opacity 0 and fades it in, so visibility is
-      // only true once that entry animation has run.
-      await waitFor(() => expect(toast.getByText(NOTICE.title)).toBeVisible());
+      // Sonner does not put toast.id on the DOM. Use the class from
+      // GuidelinesBanner and wait for data-mounted (opacity 1) instead of
+      // matching body text among leftover toasts from earlier stories.
+      const toastElement = await waitFor(
+        () => {
+          const element = doc.querySelector<HTMLElement>(
+            '.guidelines-sticky-toast[data-sonner-toast][data-mounted="true"]',
+          );
+          expect(element).not.toBeNull();
+          return element!;
+        },
+        { timeout: 10_000 },
+      );
+      const stickyToast = within(toastElement);
+      await waitFor(() =>
+        expect(stickyToast.getByText(NOTICE.title)).toBeVisible(),
+      );
       await waitFor(() =>
         expect(
-          toast.getByRole('button', { name: 'Acknowledge' }),
+          stickyToast.getByRole('button', { name: 'Acknowledge' }),
         ).toBeVisible(),
       );
       await expect(
-        toast.getByRole('link', { name: 'Read guidelines' }),
+        stickyToast.getByRole('link', { name: 'Read guidelines' }),
       ).toHaveAttribute('href', NOTICE.url);
       await expect(canvas.queryByTestId('guidelines-banner')).toBeNull();
       await expect(sections.getBoundingClientRect().top).toBe(topBefore);

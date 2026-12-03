@@ -103,6 +103,7 @@ function UserGuidelinesBanner({ userId }: { userId: string | undefined }) {
       id: lateId,
       description: lateBody ?? i18n.t('web:batch52.reviewGuidelines'),
       sticky: true,
+      className: 'guidelines-sticky-toast',
       actionLabel: i18n.t('web:guidelinesBanner.acknowledge'),
       onAction: () => onAcknowledge(lateId),
       link: lateUrl
