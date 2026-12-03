@@ -65,8 +65,8 @@ Items marked **verify** were never confirmed done; check before closing them.
 - [ ] **Accessibility:** a real screen-reader pass on listen and studio
   critical paths (also P2 #23 below). A code audit fixed the first batch
   (0.0.411); a pass with VoiceOver or NVDA on a real device is still open.
-- [ ] **P2 policy:** upstream Nuclear sync policy for `@tahti-player/ui` and
-  themes; favorites/history stay device-local ([`LOCALSTORAGE-KEYS.md`](../../packages/tahti-web/LOCALSTORAGE-KEYS.md)) unless
+- [x] **P2 policy:** upstream Nuclear sync policy for `@tahti-player/ui` and
+  themes: [`docs/NUCLEAR-UPSTREAM-SYNC.md`](../NUCLEAR-UPSTREAM-SYNC.md) (cherry-pick only, monthly check). Favorites/history stay device-local ([`LOCALSTORAGE-KEYS.md`](../../packages/tahti-web/LOCALSTORAGE-KEYS.md)) unless
   an API sync is added.
 
 Desktop MCP / MPD / Jam are desktop-only; never expose `/mcp` on the public

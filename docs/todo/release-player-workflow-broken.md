@@ -45,7 +45,7 @@ uploads the `.snap` to the GitHub Release, and publishes to the Snap Store
 interactive `pnpm approve-builds`, Node 22 → 24 (repo `engines`), pnpm pinned
 to `packageManager`.
 
-- [ ] Confirm the PR snap build passes.
+- [x] Confirm the PR snap build passes (last PR run green 2026-10-20; HISTORY 2026-12-03).
 - [ ] User: `snapcraft register tahti-player`, then
       `snapcraft export-login --snaps=tahti-player --channels=stable -` →
       `gh secret set SNAPCRAFT_STORE_CREDENTIALS`.

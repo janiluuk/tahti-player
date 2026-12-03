@@ -28,6 +28,9 @@ const SCRIPTS = [
   'unified-smoke.sh',
   'recover-tahti-radio.sh',
   'recover-stuck-sound-transcodes.sh',
+  'peaks-gap-audit.mjs',
+  'assert-minio-dr.sh',
+  'assert-minio-cors.sh',
   'trim-bullmq-backlog.sh',
   'redeploy-media-workers.sh',
 ];
@@ -77,6 +80,14 @@ const DRY_RUNS: [string[], string[]][] = [
   [
     ['recover', 'transcodes', '--list-only'],
     ['dry-run: recover transcodes --list-only'],
+  ],
+  [['check', 'minio-dr'], ['dry-run: check minio-dr']],
+  [['check', 'minio-dr', '--strict'], ['dry-run: check minio-dr --strict']],
+  [['check', 'minio-cors'], ['dry-run: check minio-cors']],
+  [['recover', 'peaks'], ['dry-run: recover peaks']],
+  [
+    ['recover', 'peaks', '--slug', 'yaniho', '--enqueue'],
+    ['dry-run: recover peaks --slug yaniho --enqueue'],
   ],
   [['recover', 'bullmq'], ['dry-run: recover bullmq']],
   [
@@ -145,6 +156,12 @@ describe('tahti-org script wrappers', () => {
     vi.stubEnv('TAHTI_ORG_ROOT', fakeOrgRoot());
     await expect(main(['recover', 'bullmq', '--force'])).rejects.toThrow(
       /Unknown option: --force/,
+    );
+    await expect(main(['recover', 'peaks', '--slug'])).rejects.toThrow(
+      /Missing <channel> after --slug/,
+    );
+    await expect(main(['recover', 'peaks', '--all'])).rejects.toThrow(
+      /Unknown option: --all/,
     );
     await expect(main(['check', 'design', 'colors'])).rejects.toThrow(
       /Unknown design check: colors/,

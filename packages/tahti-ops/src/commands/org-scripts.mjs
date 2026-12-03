@@ -181,6 +181,27 @@ stack.env path. Read-only.`,
     steps: single(script, `check ${name}`),
   })),
   {
+    path: ['check', 'minio-dr'],
+    usage: 'tahti-ops check minio-dr [--strict] [--dry-run]',
+    summary: 'Is the MinIO DR alias set and do mirrors match the primary?',
+    details: `Wraps assert-minio-dr.sh. Run on the production host with mc configured.
+Read-only; SRC_ALIAS, DST_ALIAS and LOCAL_MIRROR_DIR override the defaults.
+  --strict   Exit 1 on a missing alias or count drift`,
+    allowEmpty: true,
+    steps: single('assert-minio-dr.sh', 'check minio-dr', {
+      flags: ['--strict'],
+    }),
+  },
+  {
+    path: ['check', 'minio-cors'],
+    usage: 'tahti-ops check minio-cors [--dry-run]',
+    summary: 'Does the tahti bucket allow browser originals uploads (CORS)?',
+    details: `Wraps assert-minio-cors.sh. Run on the production host with mc configured.
+Read-only; MINIO_TARGET overrides tahti/tahti.`,
+    allowEmpty: true,
+    steps: single('assert-minio-cors.sh', 'check minio-cors'),
+  },
+  {
     path: ['check', 'tor'],
     usage: 'tahti-ops check tor [--sync] [--dry-run]',
     summary: 'Fail when the bundled Tor exit list is empty or stale',
@@ -288,6 +309,43 @@ TAHTI_BOARD_EMAIL and TAHTI_BOARD_PASSWORD; API_BASE overrides the host).
     steps: single('recover-stuck-sound-transcodes.sh', 'recover transcodes', {
       flags: ['--list-only'],
     }),
+  },
+  {
+    path: ['recover', 'peaks'],
+    usage: 'tahti-ops recover peaks [--slug <channel>] [--enqueue] [--dry-run]',
+    summary: 'Count READY sounds missing waveform peaks; optionally re-queue',
+    details: `Wraps peaks-gap-audit.mjs (needs DATABASE_URL and REDIS_URL for the stack).
+Counts only unless --enqueue is given.
+  --slug <channel>   Limit to one channel
+  --enqueue          Queue the waveform job for the sounds missing peaks`,
+    allowEmpty: true,
+    steps: (args) => {
+      const passed = [];
+      for (let index = 0; index < args.length; index += 1) {
+        const arg = args[index];
+        if (arg === '--enqueue') {
+          passed.push(arg);
+        } else if (arg === '--slug') {
+          const slug = args[index + 1];
+          if (!slug || slug.startsWith('-')) {
+            throw new OpsError('Missing <channel> after --slug');
+          }
+          passed.push(arg, slug);
+          index += 1;
+        } else {
+          throw new OpsError(`Unknown option: ${arg}`);
+        }
+      }
+      return [
+        {
+          script: 'peaks-gap-audit.mjs',
+          args: passed,
+          label: passed.length
+            ? `recover peaks ${passed.join(' ')}`
+            : 'recover peaks',
+        },
+      ];
+    },
   },
   {
     path: ['recover', 'bullmq'],
