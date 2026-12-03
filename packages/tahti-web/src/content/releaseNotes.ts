@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.510',
+    version: '0.0.511',
     sections: [
       {
         id: 'listen',
@@ -164,6 +164,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'Signing in on an artist page (yourname.tahti.live) stays on that site only, so a stolen cookie from one hostname cannot open your session on another. You may need to sign in once more on those pages after this update.',
           'Settings → Playback is split into tabs: Output, Queue, Player and Radio, so volume, shuffle, the full-screen title animation and your radio stations each have their own place instead of one long page.',
           'Status pills (Verified, Scheduled, Live and the rest) are easy to read in every theme, including Gruvbox light: a soft tint of the colour with darker text and a matching outline, instead of dark text on a strong colour.',
           'Buttons are easier to read on the default Gruvbox theme: light-cream text on a deeper orange instead of black on orange. Only the main action on a screen stands out in orange; everyday actions like copy, play in a feed, approve in a list or close use the calmer secondary style. Buttons on artist and channel headers now take their colours from the header itself, so they stay readable on any backdrop.',
