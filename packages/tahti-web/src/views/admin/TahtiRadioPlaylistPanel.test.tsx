@@ -182,10 +182,7 @@ describe('TahtiRadioPlaylistPanel on-air row', () => {
     addedBy: 'board',
   });
 
-  const renderWith = async (
-    latest: { title: string; soundId: string | null } | null,
-    stationSoundId?: string | null,
-  ) => {
+  const renderWith = async (stationSoundId?: string | null) => {
     vi.spyOn(admin, 'fetchAdminRadioRotation').mockResolvedValue({
       data: [
         rotationItem('r1', 's1', 'Aurora'),
@@ -201,21 +198,6 @@ describe('TahtiRadioPlaylistPanel on-air row', () => {
       playable: null,
       meta: { source: 'mock' },
     } as never);
-    vi.spyOn(client, 'fetchRadioRecentlyPlayed').mockResolvedValue({
-      data: latest
-        ? [
-            {
-              id: 'log-1',
-              artistName: 'Aino',
-              artistUsername: null,
-              artworkUrl: null,
-              playedAt: '2026-11-25T10:00:00.000Z',
-              ...latest,
-            },
-          ]
-        : [],
-      meta: { source: 'mock' },
-    });
     editor.nowPlayingItemId = undefined;
     await renderWithRouter(<TahtiRadioPlaylistPanel />);
     await screen.findByText('On air: Aurora');
@@ -227,17 +209,12 @@ describe('TahtiRadioPlaylistPanel on-air row', () => {
   });
 
   it('marks the entry whose sound is playing, not the first with the same title', async () => {
-    await renderWith({ title: 'Aurora', soundId: 's2' });
+    await renderWith('s2');
     await waitFor(() => expect(editor.nowPlayingItemId).toBe('r2'));
   });
 
-  it('prefers the station now-playing sound id over the play log', async () => {
-    await renderWith({ title: 'Aurora', soundId: 's1' }, 's2');
-    await waitFor(() => expect(editor.nowPlayingItemId).toBe('r2'));
-  });
-
-  it('falls back to the title when the play log names no sound', async () => {
-    await renderWith({ title: 'Aurora', soundId: null });
+  it('falls back to the title when the station has no sound id', async () => {
+    await renderWith(null);
     await waitFor(() => expect(editor.nowPlayingItemId).toBe('r1'));
   });
 });
