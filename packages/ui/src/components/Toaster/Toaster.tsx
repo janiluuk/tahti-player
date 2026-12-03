@@ -28,6 +28,8 @@ type NotificationToastOptions = {
   sticky?: boolean;
   actionLabel?: string;
   onAction?: () => void;
+  /** Extra class on the Sonner toast root (tests / sticky layout). */
+  className?: string;
   /** A link beside the action (e.g. the document to read before
    * acknowledging). Following it leaves the toast up. */
   link?: { label: string; href: string };
@@ -41,12 +43,14 @@ export function showNotificationToast(
     sticky = false,
     actionLabel,
     onAction,
+    className,
     link,
   }: NotificationToastOptions = {},
 ) {
   return toast(title, {
     id,
     description,
+    className,
     duration: sticky ? STICKY_TOAST_DURATION : undefined,
     closeButton: sticky,
     // Sticky policy toasts sit top-center so they do not cover the queue

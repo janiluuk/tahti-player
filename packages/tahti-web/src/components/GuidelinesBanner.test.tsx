@@ -113,6 +113,7 @@ describe('GuidelinesBanner', () => {
         id: 'n1',
         description: 'Please read the new rules.',
         sticky: true,
+        className: 'guidelines-sticky-toast',
       }),
     );
     expect(
