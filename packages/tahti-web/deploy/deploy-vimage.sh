@@ -68,6 +68,7 @@ else
   echo "    hCaptcha sitekey: unset (chat join fails closed if API has HCAPTCHA_SECRET)"
 fi
 cd "$REPO_ROOT"
+node packages/tahti-web/scripts/check-hcaptcha-env.mjs
 
 BUILD_ENV=(
   env

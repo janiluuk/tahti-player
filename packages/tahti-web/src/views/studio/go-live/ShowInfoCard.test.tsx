@@ -204,8 +204,11 @@ describe('ShowInfoCard autosave', () => {
     );
   });
 
-  it('offers Private visibility', async () => {
+  it('offers Private visibility and warns that hide-by-URL is not auth', async () => {
     await renderCard({ visibility: 'PRIVATE' });
+    expect(
+      screen.getByText(/Private only hides the page from lists/i),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: /Visibility/ }),
     ).toHaveTextContent('Private');

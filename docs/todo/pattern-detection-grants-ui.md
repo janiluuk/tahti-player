@@ -16,5 +16,6 @@ in the org PR.
 
 ## Leftovers
 
-- [ ] Artist notify + appeal (org)
+- [ ] Artist notify + formal appeal API (org) — `pattern-fraud-appeal-api`
+- [x] Player Help + Studio pointer for appeal-via-Help until the API exists (`pattern-fraud-appeal-ui`, 2026-12-03)
 - [x] Marketing site `website/` updated on sibling org PR (no “(building)”)

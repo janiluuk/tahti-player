@@ -405,116 +405,9 @@ jobs:
       - name: Run stories as tests
         run: pnpm --filter @tahti-player/storybook test:plays --group "${{ matrix.group }}/3" --chunk 50 --jobs 1
 
-  # Role journeys (anonymous, listener, artist, admin) against the mock app.
-  # Part of the required `CI` gate: runs on every pull request that touches
-  # web code, so a journey that breaks cannot reach master (it used to run on
-  # master only, and broken journeys landed there unseen). The deploy
-  # workflows start when this whole workflow completes and these shards
-  # finish last, so their count sets the merge-to-production time. Each shard
-  # builds the mock bundle (`vite build --mode e2e-mock`, never a deploy
-  # build) and serves it with `vite preview`: a cold dev server compiled
-  # routes on first visit, which landed unevenly on shards. Building per
-  # shard is shorter on the critical path than a separate build job the
-  # shards would wait for.
-  e2e-mock:
-    name: E2E journeys (mock app ${{ matrix.shard }}/6)
-    runs-on: ubuntu-latest
-    needs: changes
-    if: needs.changes.outputs.code == 'true' && needs.changes.outputs.web == 'true'
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4, 5, 6]
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Setup
-        uses: ./.github/actions/setup
-
-      - name: Start building the mock bundle
-        working-directory: packages/tahti-web
-        # Runs alongside the Playwright install steps; "Serve the mock
-        # bundle" waits for it.
-        run: |
-          nohup bash -c "pnpm build:e2e-mock > '$RUNNER_TEMP/e2e-build.log' 2>&1; echo \$? > '$RUNNER_TEMP/e2e-build.exit'" > /dev/null 2>&1 &
-
-      - name: Get installed Playwright version
-        id: playwright-version
-        run: echo "version=$(pnpm --filter @tahti-player/tahti-web exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Playwright browsers
-        uses: actions/cache@v6
-        id: playwright-cache
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.version }}
-
-      - name: Install Playwright Chromium
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm --filter @tahti-player/tahti-web exec playwright install chromium --with-deps
-
-      - name: Install Playwright OS dependencies only
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm --filter @tahti-player/tahti-web exec playwright install-deps chromium
-
-      - name: Resolve Playwright Chromium path
-        run: |
-          CHROMIUM_PATH="$(find "$HOME/.cache/ms-playwright" -type f -path '*/chrome-linux*/chrome' 2>/dev/null | head -1)"
-          echo "PLAYWRIGHT_CHROMIUM_PATH=${CHROMIUM_PATH}" >> "$GITHUB_ENV"
-          echo "Using Chromium at: ${CHROMIUM_PATH}"
-
-      - name: Serve the mock bundle
-        working-directory: packages/tahti-web
-        run: |
-          for _ in $(seq 1 150); do
-            test -f "$RUNNER_TEMP/e2e-build.exit" && break
-            sleep 2
-          done
-          cat "$RUNNER_TEMP/e2e-build.log"
-          test "$(cat "$RUNNER_TEMP/e2e-build.exit" 2>/dev/null)" = 0
-          nohup pnpm preview:e2e-mock > "$RUNNER_TEMP/preview.log" 2>&1 &
-          for _ in $(seq 1 30); do
-            curl -sf http://localhost:5196/ > /dev/null && exit 0
-            sleep 1
-          done
-          cat "$RUNNER_TEMP/preview.log"
-          exit 1
-
-      # Shards are planned from the checked-in per-test durations
-      # (scripts/e2e-journeys/timings.json), not by test count; the spec list
-      # lives in scripts/e2e-journeys/specs.mjs.
-      - name: Role journeys
-        working-directory: packages/tahti-web
-        run: |
-          node scripts/e2e-journeys/split.mjs --shard ${{ matrix.shard }}/6 > "$RUNNER_TEMP/journey-tests.txt"
-          mapfile -t TESTS < "$RUNNER_TEMP/journey-tests.txt"
-          test "${#TESTS[@]}" -gt 0
-          pnpm exec playwright test "${TESTS[@]}" --fully-parallel --workers=2 --retries=1 --reporter=list,json
-        env:
-          PLAYWRIGHT_BASE_URL: http://localhost:5196
-          PLAYWRIGHT_JSON_OUTPUT_NAME: e2e-timings.json
-          PLAYWRIGHT_CHROMIUM_PATH: ${{ env.PLAYWRIGHT_CHROMIUM_PATH }}
-
-      - name: Upload per-test timings
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: e2e-mock-timings-${{ matrix.shard }}
-          path: packages/tahti-web/e2e-timings.json
-          if-no-files-found: warn
-          retention-days: 30
-
-      - name: Upload test results
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: e2e-mock-test-results-${{ matrix.shard }}
-          path: packages/tahti-web/test-results/
-          if-no-files-found: warn
-          retention-days: 14
+  # Role journeys live in `.github/workflows/e2e-journeys.yml` so beta and
+  # Storybook deploys (triggered by this workflow) wait only on build + unit
+  # tests. Journeys still run on master push and on web PRs.
 
   # The production bundle for this commit, built while the tests run.
   # deploy-tahti-web-selfhosted.yml downloads it from this run instead of
@@ -671,17 +564,18 @@ jobs:
   # Aggregate gate: the one required `CI` check on master (repository
   # ruleset). A job skipped because the change is docs-only or outside its
   # path filter counts as passed; beta e2e is manual-only and excluded.
+  # Role journeys are a separate workflow and are not required here.
   ci:
     name: CI
     runs-on: ubuntu-latest
-    needs: [changes, build-player, test-web, test-core, storybook, e2e-mock, web-dist]
+    needs: [changes, build-player, test-web, test-core, storybook, web-dist]
     if: always()
     steps:
       - name: Check required jobs
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
-          echo "changes=${{ needs.changes.result }} build-player=${{ needs.build-player.result }} test-web=${{ needs.test-web.result }} test-core=${{ needs.test-core.result }} storybook=${{ needs.storybook.result }} e2e-mock=${{ needs.e2e-mock.result }} web-dist=${{ needs.web-dist.result }}"
+          echo "changes=${{ needs.changes.result }} build-player=${{ needs.build-player.result }} test-web=${{ needs.test-web.result }} test-core=${{ needs.test-core.result }} storybook=${{ needs.storybook.result }} web-dist=${{ needs.web-dist.result }}"
           for result in $RESULTS; do
             if [ "$result" != success ] && [ "$result" != skipped ]; then
               echo "::error::A required job ended as $result"

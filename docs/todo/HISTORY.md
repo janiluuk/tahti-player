@@ -1,3 +1,14 @@
+## 2026-12-03 — Next 50 batch (0.0.510): decisions, CI, appeal UX, radio on-air
+
+Map `next-50-batch-2026-12.md`. Settled: party heartbeats ignored for stats; full-player title transition default `fade`; operator surface is `tahti-ops` only. Folded `listening-party-stats-decision.md`.
+
+Shipped this PR:
+- **CI:** journeys moved to `.github/workflows/e2e-journeys.yml` (not required for deploy gate); optional `vitest-shuffle.yml`; snap build without store secrets noted.
+- **UX:** Go-live Private HLS tip; Studio Fans → Help grant-flag pointer; Admin i18n honesty; Library Following stories; Orphan `InPageNav` removed; radio on-air drops recently-played fallback; hCaptcha env parity check script.
+- **Docs:** CSRF/cookie notes live in org; What’s new + version `0.0.510`.
+- **Follow-up on the same map:** SPA e2e ports / screenshot atlas, Studio i18n namespace split, OpenAPI-from-Zod spike, shared Vitest TestContext, peaks/yaniho/image multi-slot leftovers.
+
+
 ## 2026-12-02 — Next 37: image thumbs everywhere, DB audit indexes and caches, Finnish emails, string guard, memory cues, clip recorder (0.0.509)
 
 tahti-org (`feat/n37-slices`):

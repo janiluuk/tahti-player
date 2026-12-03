@@ -233,7 +233,6 @@ Generated from story `title` fields by `pnpm storybook:surfaces` (scripts/genera
 | `Tahti/Media/ImageLightbox` | `tahti-web/ImageLightbox.stories.tsx` |
 | `Tahti/Media/ImageUploadField` | `tahti-web/ImageUploadField.stories.tsx` |
 | `Tahti/Studio/ImportWizard` | `tahti-web/ImportWizard.stories.tsx` |
-| `Tahti/Page/InPageNav` | `tahti-web/InPageNav.stories.tsx` |
 | `Tahti/Misc/ItunesImportDialog` | `tahti-web/ItunesImportDialog.stories.tsx` |
 | `Tahti/Desktop/JamRemote` | `tahti-web/JamRemote.stories.tsx` |
 | `Tahti/Social/JamView` | `tahti-web/JamView.stories.tsx` |

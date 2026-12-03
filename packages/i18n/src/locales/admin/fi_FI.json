@@ -13,7 +13,6 @@
     "listens": "Kuuntelut",
     "minutesListened": "Kuunnellut minuutit",
     "signedInListeners": "Kirjautuneet kuuntelijat",
-    "chooseTranslatedCsv": "Valitse CSV, joka on käännetty englanninkielisestä pohjasta.",
     "agendaCallToOrder": "Kokouksen avaus",
     "agendaQuorumCheck": "Päätösvaltaisuuden toteaminen",
     "agendaAdoption": "Esityslistan hyväksyminen",
@@ -307,7 +306,6 @@
     "couldNotLoadTheContentOverview": "Sisällön yleiskatsausta ei voitu ladata",
     "couldnTLoadTheDashboard": "Hallintapaneelia ei voitu ladata",
     "couldNotLoadFinancialData": "Taloustietoja ei voitu ladata",
-    "couldNotLoadLanguages": "Kieliä ei voitu ladata",
     "couldNotLoadListening": "Kuuntelutietoja ei voitu ladata",
     "couldNotLoadRecentAuditEntries": "Viimeisimpiä lokimerkintöjä ei voitu ladata",
     "couldNotLoadTahtiRadio": "Tahti Radiota ei voitu ladata",
@@ -343,7 +341,6 @@
     "loadingDashboard": "Ladataan hallintapaneelia…",
     "loadingFinancialData": "Ladataan taloustietoja…",
     "loadingGrantPreview": "Ladataan apurahojen esikatselua…",
-    "loadingLanguages": "Ladataan kieliä…",
     "loadingListening": "Ladataan kuuntelutietoja…",
     "loadingRecentAuditEntries": "Ladataan viimeisimpiä lokimerkintöjä…",
     "loadingNews": "Ladataan uutisia…",
@@ -951,13 +948,7 @@
   },
   "adminI18nView": {
     "languages": "Kielet",
-    "notAvailableYetThisServer": "Ei vielä käytettävissä. Tällä palvelimella ei ole käännösten hallintaa, joten kieliä ei voi lisätä tai tuoda täällä. Sovelluksen käännökset tulevat jokaisen julkaisun mukana.",
-    "base": "Pohja",
-    "importCsv": "Tuo CSV",
-    "newLanguage": "Uusi kieli",
-    "cancel": "Peruuta",
-    "codeEGSv": "Koodi (esim. sv)",
-    "nameEGSwedish": "Nimi (esim. ruotsi)"
+    "notAvailableYetThisServer": "Ei vielä käytettävissä. Tällä palvelimella ei ole käännösten hallintaa, joten kieliä ei voi lisätä tai tuoda täällä. Sovelluksen käännökset tulevat jokaisen julkaisun mukana."
   },
   "adminStorageUserView": {
     "files": "Tiedostot",
@@ -1841,13 +1832,6 @@
     "noAddOnsNeedReview": "Yksikään lisäosa ei odota tarkistusta juuri nyt.",
     "noAddOnsRegisteredFor": "Tälle tyypille ei ole vielä rekisteröity lisäosia."
   },
-  "adminI18nViewStates": {
-    "adding": "Lisätään…",
-    "addLanguage": "Lisää kieli",
-    "importing": "Tuodaan…",
-    "translationCsv": "Käännös-CSV",
-    "chooseCsv": "Valitse CSV"
-  },
   "adminNewsViewStates": {
     "unpublish": "Peru julkaisu",
     "publish": "Julkaise",
@@ -2089,7 +2073,6 @@
     "giveHoldReason": "Anna säilytyskiellon syy"
   },
   "adminCoopText": {
-    "importCsvFor": "Tuo CSV — {{language}}",
     "sumCheckOk": "Summatarkistus: jaot = potti sentilleen suurimman jäännöksen menetelmällä.",
     "sumCheckOff": "Summatarkistus: jaot ≠ potti sentilleen suurimman jäännöksen menetelmällä.",
     "agmNoticeLaw": "Yhdistyslaki (24 §) edellyttää kirjallista kutsua kaikille jäsenille vähintään seitsemän päivää ennen vuosikokousta. Kutsussa on mainittava päivämäärä, paikka ja asialista.",

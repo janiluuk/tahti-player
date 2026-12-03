@@ -8,9 +8,9 @@ So beta and Storybook deploys do not wait for the e2e journeys.
 
 ## Scope
 
-- [ ] Product call: split the six journey shards into a separate workflow; deploys then depend only on build and tests.
-- [ ] Trade-off: a deploy can ship before journeys finish.
+- [x] Product call: split the six journey shards into a separate workflow; deploys then depend only on build and tests.
+- [x] Trade-off: a deploy can ship before journeys finish. Recorded in `docs/DECISIONS.md` (2026-12-03).
 
 ## Done when
 
-Decision recorded; a build slice follows if yes.
+Decision recorded; build slice shipped in `.github/workflows/e2e-journeys.yml` (journeys removed from the required `CI` gate). Fold this file when the PR merges.

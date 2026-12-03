@@ -33,7 +33,7 @@ Screen atlas remains available in beta/diagnostics builds via
 166 MB of review screenshots out of the CI artifact, Docker context and live
 container while preserving the rest of `public/`.
 
-hCaptcha: CI passes the repository variable `HCAPTCHA_SITEKEY` as `VITE_HCAPTCHA_SITEKEY`; the manual script forwards `VITE_HCAPTCHA_SITEKEY` from the shell. Set the site key **before** the API gets a real `HCAPTCHA_SECRET`, or signup, password reset and chat join fail. With the API's placeholder secret, hCaptcha is not enforced.
+hCaptcha: CI passes the repository variable `HCAPTCHA_SITEKEY` as `VITE_HCAPTCHA_SITEKEY`; the manual script forwards `VITE_HCAPTCHA_SITEKEY` from the shell. Set the site key **before** the API gets a real `HCAPTCHA_SECRET`, or signup, password reset and chat join fail. With the API's placeholder secret, hCaptcha is not enforced. `deploy-vimage.sh` runs `scripts/check-hcaptcha-env.mjs`, which fails when `HCAPTCHA_SECRET` is set in the shell without `VITE_HCAPTCHA_SITEKEY`.
 
 ## What gets installed
 

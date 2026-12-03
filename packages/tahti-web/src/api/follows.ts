@@ -1,7 +1,12 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { requestJson } from './client-request';
-import { listMockFollowing, mockFollow, mockUnfollow } from './mock-session';
+import {
+  listMockFollowing,
+  mockFollow,
+  mockFollowListFails,
+  mockUnfollow,
+} from './mock-session';
 import { apiErrorMeta, isForceMock, type FetchMeta } from './mode';
 import type { FollowListUser } from './types';
 
@@ -108,6 +113,9 @@ export async function fetchFollowList(
   offset = 0,
 ): Promise<FollowListPage | null> {
   if (isForceMock()) {
+    if (mockFollowListFails()) {
+      return null;
+    }
     return {
       users: direction === 'following' ? listMockFollowing() : [],
       hasMore: false,

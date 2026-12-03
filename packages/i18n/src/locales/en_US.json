@@ -1814,7 +1814,6 @@
       "uploadSourceConnected": "Connected",
       "uploadSourceNotConnected": "Not connected",
       "uploadSourceNotAvailable": "Not available yet",
-      "importWizardOpen": "Import from another service",
       "importButton": "Import",
       "importPickerTitle": "Import from",
       "importPickerHint": "Pick a service to bring your tracks from.",
@@ -3586,7 +3585,9 @@
       "storeTitle": "Store",
       "storeDescription": "What is for sale on your channel page, and your track sales.",
       "earningsTitle": "Earnings",
-      "earningsDescription": "Subscribers, orders, payouts, grants and the Stripe account."
+      "earningsDescription": "Subscribers, orders, payouts, grants and the Stripe account.",
+      "grantAppealTitle": "Grant flag help",
+      "grantAppealDescription": "How pattern flags work and how to reach the board if one looks wrong."
     },
     "studioSchedule": {
       "cancelTitleNamed": "Cancel \"{{title}}\"?",
@@ -4839,9 +4840,6 @@
       "cancel": "Cancel",
       "signIn": "Sign in",
       "setUpAChannel": "Set up a channel",
-      "clickAnOpenHourAbove": "Click an open hour above to start a booking — click one of your own slots to view or cancel it.",
-      "yourBookingsClickToView": "Your bookings (click to view)",
-      "bookedByOthers": "Booked by others",
       "cancelThisBooking": "Cancel this booking?",
       "keepBooking": "Keep booking",
       "close": "Close",
@@ -10923,6 +10921,7 @@
         "tooLong": "Keep it to {{max}} characters.",
         "taglineOptional": "Tagline (optional)",
         "fansOnly": "Fans only",
+        "privateHideByUrlOnly": "Private only hides the page from lists and search. Anyone with the URL can still open the HLS stream — MinIO does not require a login.",
         "series": "Series",
         "episode": "Episode {{number}}",
         "seriesEpisodeTitle": "{{series}} - Episode {{number}}",

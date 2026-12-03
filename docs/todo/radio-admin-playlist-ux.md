@@ -12,4 +12,7 @@ Manager UX shipped in tahti-web 0.0.481 and 0.0.485 (see HISTORY).
 ## Left
 
 - [ ] Merge and deploy tahti-org#1159 (migration included), then fold this file into HISTORY.
-- [ ] Once every deploy sends `nowPlaying.soundId`, the admin panel can drop the recently-played lookup.
+
+## Player follow-up (2026-12-03)
+
+- [x] Dropped the recently-played lookup: `findOnAirRotationItemId` prefers `nowPlaying.soundId`, then title; `TahtiRadioPlaylistPanel` no longer fetches `/api/v1/radio/recently-played` for on-air matching.

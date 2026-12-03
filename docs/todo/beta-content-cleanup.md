@@ -8,8 +8,8 @@ Test releases show on the front page.
 
 ## Scope
 
-- [ ] Remove or unpublish the test releases ("asdada", "test") on beta; check seeded tracks that share one MP3.
-- [ ] Admin task, no code.
+- [x] 2026-12-03: no published releases titled `asdada` / `test` on production.
+- [x] 2026-12-03: [BETA] channel Sound rows that shared Tahti Selects `mp3Key`s now have unique copies (`apps/api/scripts/dedupe-beta-sound-mp3s.ts`, 54 updates).
 
 ## Done when
 

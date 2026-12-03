@@ -50,7 +50,6 @@ Keep for Storybook / future placement; do not delete without a product home.
 | Component | Story | Notes |
 | --- | --- | --- |
 | `CollectionPlayerWidget` | `Tahti/Collections/CollectionPlayerWidget` | Placement is a product call |
-| `InPageNav` | `Tahti/Page/InPageNav` | No production importer today |
 | `HomeTiles` `CompactBroadcastTile` / `SummaryStat` | Studio Home tiles stories | Studio home uses other tiles |
 | `sourceTileSubtitle` | `SourceServiceIcon` story only | Helper for Storybook |
 
@@ -226,7 +225,7 @@ Every extracted Studio panel now has a story: the branding sections under `Tahti
 
 | View                          | Route                                                                  | File                                              | Storybook | Candidate For                        |
 | ----------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------- | --------- | ------------------------------------ |
-| [Messages](#messages)         | `/messages`, `/messages/$id` (also `/library/messages` redirects here) | `src/views/MessagesView.tsx`                      | Has Story | Card layout, InPageNav               |
+| [Messages](#messages)         | `/messages`, `/messages/$id` (also `/library/messages` redirects here) | `src/views/MessagesView.tsx`                      | Has Story | Card layout, Tabs                    |
 | Moderate channel              | `/moderate/$slug`                                                      | `src/views/ModerateChannelView.tsx`               | Has Story | Card layout (moderation panels)      |
 | Notifications                 | `/notifications` (top-bar bell → See all)                              | `src/views/NotificationsView.tsx`                 | Has Story | Card layout; the top-bar popover lists pending event tags first (`Tahti/Events/NotificationEventInvites`) |
 | [More](#more)                 | `/more` (diagnostics-gated; redirects to `/` otherwise)                | `src/views/MoreView.tsx`                          | Has Story (`MoreView.stories.tsx`, play) | Card layout; E2E runs section has its own story (`Tahti/Studio/E2eRunGallery`) |
@@ -329,7 +328,6 @@ These shared components are used across many views but lack dedicated Storybook 
 | **EntitySocialHeader**         | Artist, Channel, Collection pages             | Has story                                                    |
 | **FilterChips**                | Discover, Library, Studio                     | Shared UI story only                                         |
 | **LegalDocShell**              | Terms, Privacy, AGPL, About                   | Has story                                                    |
-| **InPageNav**                  | Long-form pages                               | Has story                                                    |
 | **EmbedButton**                | Channel, Collection, Release                  | Has story                                                    |
 | **AudioEngine**                | Player playback                               | Has story (non-visual)                                       |
 | **StemMixer**                  | Pro Editor                                    | Has story                                                    |

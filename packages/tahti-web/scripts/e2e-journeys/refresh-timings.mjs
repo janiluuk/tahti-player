@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Rewrites `timings.json` from the `e2e-mock-timings-<n>` artifacts (one
- * Playwright JSON report per journey shard) of a CI run on master:
+ * Playwright JSON report per journey shard) of an E2E journeys run on master:
  *
  *   node scripts/e2e-journeys/refresh-timings.mjs              latest green master run
  *   node scripts/e2e-journeys/refresh-timings.mjs --run <id>   that run
@@ -38,7 +38,7 @@ function latestGreenMasterRun() {
       'run',
       'list',
       '--workflow',
-      'ci.yml',
+      'e2e-journeys.yml',
       '--branch',
       'master',
       '--status',

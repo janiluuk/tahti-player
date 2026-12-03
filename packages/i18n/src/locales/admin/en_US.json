@@ -13,7 +13,6 @@
     "listens": "Listens",
     "minutesListened": "Minutes listened",
     "signedInListeners": "Signed-in listeners",
-    "chooseTranslatedCsv": "Choose a CSV translated from the English base.",
     "agendaCallToOrder": "Call to order",
     "agendaQuorumCheck": "Quorum check",
     "agendaAdoption": "Adoption of agenda",
@@ -307,7 +306,6 @@
     "couldNotLoadTheContentOverview": "Could not load the content overview",
     "couldnTLoadTheDashboard": "Couldn't load the dashboard",
     "couldNotLoadFinancialData": "Could not load financial data",
-    "couldNotLoadLanguages": "Could not load languages",
     "couldNotLoadListening": "Could not load listening",
     "couldNotLoadRecentAuditEntries": "Could not load recent audit entries",
     "couldNotLoadTahtiRadio": "Could not load Tahti Radio",
@@ -343,7 +341,6 @@
     "loadingDashboard": "Loading dashboard…",
     "loadingFinancialData": "Loading financial data…",
     "loadingGrantPreview": "Loading grant preview…",
-    "loadingLanguages": "Loading languages…",
     "loadingListening": "Loading listening…",
     "loadingRecentAuditEntries": "Loading recent audit entries…",
     "loadingNews": "Loading news…",
@@ -951,13 +948,7 @@
   },
   "adminI18nView": {
     "languages": "Languages",
-    "notAvailableYetThisServer": "Not available yet. This server has no translation management, so languages cannot be added or imported here. The app's translations ship with each release.",
-    "base": "Base",
-    "importCsv": "Import CSV",
-    "newLanguage": "New language",
-    "cancel": "Cancel",
-    "codeEGSv": "Code (e.g. sv)",
-    "nameEGSwedish": "Name (e.g. Swedish)"
+    "notAvailableYetThisServer": "Not available yet. This server has no translation management, so languages cannot be added or imported here. The app's translations ship with each release."
   },
   "adminStorageUserView": {
     "files": "Files",
@@ -1841,13 +1832,6 @@
     "noAddOnsNeedReview": "No add-ons need review right now.",
     "noAddOnsRegisteredFor": "No add-ons registered for this type yet."
   },
-  "adminI18nViewStates": {
-    "adding": "Adding…",
-    "addLanguage": "Add language",
-    "importing": "Importing…",
-    "translationCsv": "Translation CSV",
-    "chooseCsv": "Choose CSV"
-  },
   "adminNewsViewStates": {
     "unpublish": "Unpublish",
     "publish": "Publish",
@@ -2089,7 +2073,6 @@
     "giveHoldReason": "Give the reason for the hold"
   },
   "adminCoopText": {
-    "importCsvFor": "Import CSV — {{language}}",
     "sumCheckOk": "Sum check: allocations = pool to the cent using largest remainder.",
     "sumCheckOff": "Sum check: allocations ≠ pool to the cent using largest remainder.",
     "agmNoticeLaw": "Finnish association law (yhdistyslaki 24 §) requires written notice to all members at least seven days before the AGM. The notice must state the date, venue, and agenda.",

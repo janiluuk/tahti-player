@@ -42,9 +42,11 @@ Items marked **verify** were never confirmed done; check before closing them.
   disabled and the 166.6 MB Screen atlas is removed from the artifact. Left:
   decide on a production-named container/path or image and whether vending the SPA into
   tahti-org (Option A, decided 2026-08-17, never started) is still wanted.
-- [ ] **hCaptcha sitekey (verify).** The CI build does not pass
-  `VITE_HCAPTCHA_SITEKEY`. If the API has `HCAPTCHA_SECRET` set, chat join
-  fails closed.
+- [ ] **hCaptcha sitekey (verify).** CI passes repo var `HCAPTCHA_SITEKEY` as
+  `VITE_HCAPTCHA_SITEKEY` on the production bundle. Manual deploys run
+  `packages/tahti-web/scripts/check-hcaptcha-env.mjs` (fails if
+  `HCAPTCHA_SECRET` is set without `VITE_HCAPTCHA_SITEKEY`). Left: confirm
+  production's API secret state matches the site key.
 - [ ] **Apex vs marketing site.** The apex serves the SPA, but
   `tahti-org/website/` still exists and `deploy-production.yml` still
   deploys it. Decide whether to retire `website/` or put it back on the apex.

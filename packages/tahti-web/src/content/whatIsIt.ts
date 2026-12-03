@@ -184,7 +184,7 @@ export const WHAT_IS_IT_COPY: Record<ContentLocale, WhatIsItCopy> = {
       },
       {
         title: 'Pattern detection',
-        body: 'Batch-created accounts, even download intervals, network IP clusters, and reciprocal rings are flagged on the grant preview and in board audit — humans review before any units are reversed. Artist notice and a formal appeal path are next.',
+        body: 'Batch-created accounts, even download intervals, network IP clusters, and reciprocal rings are flagged on the grant preview and in board audit — humans review before any units are reversed. Artists can reach the board through Help → Earnings (Studio → Fans links there too).',
       },
       {
         title: 'Humans decide',

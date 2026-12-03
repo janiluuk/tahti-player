@@ -519,6 +519,12 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'Downloads and fan-sub euros also count toward yearly engagement units. Eligible artists share the cooperative grant pool — that is extra to the money already paid out on each order. Pattern detection flags tidy fake activity (batch accounts, even intervals, IP clusters, reciprocal rings) for board review on the grant cycle; units are never docked silently.',
         ],
       },
+      {
+        heading: 'If a pattern flag hits you',
+        body: [
+          'The board reviews flags before any engagement units are reversed — nothing is docked by an algorithm alone. If you believe a flag is wrong, write to the board through Help (this article) and open Studio → Fans → Earnings so you have the order and grant context ready. Studio → Fans also links here under Grant flag help.',
+        ],
+      },
     ],
   },
   {

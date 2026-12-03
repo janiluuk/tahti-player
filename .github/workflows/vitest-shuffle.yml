@@ -1,0 +1,32 @@
+# Optional order-dependent leak hunt for tahti-web (isolate:false).
+# Not a required gate; run on schedule and workflow_dispatch.
+name: Vitest shuffle
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: vitest-shuffle-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DO_NOT_TRACK: 1
+
+jobs:
+  shuffle:
+    name: tahti-web shuffle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Shuffle hunt
+        run: pnpm --filter @tahti-player/tahti-web test:shuffle

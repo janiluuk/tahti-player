@@ -1,5 +1,6 @@
 import {
   BanknoteIcon,
+  CircleHelpIcon,
   HeartIcon,
   MessageSquareIcon,
   NewspaperIcon,
@@ -58,6 +59,13 @@ export function StudioFansView() {
       icon: BanknoteIcon,
       title: t('studioFans.earningsTitle'),
       description: t('studioFans.earningsDescription'),
+    },
+    {
+      id: 'grant-appeal',
+      href: '/help/earnings',
+      icon: CircleHelpIcon,
+      title: t('studioFans.grantAppealTitle'),
+      description: t('studioFans.grantAppealDescription'),
     },
   ];
 
