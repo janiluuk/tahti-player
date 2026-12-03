@@ -42,9 +42,10 @@ test('board sees Languages without a CSV import until the API exists', async ({
 }) => {
   await signInAsBoard(page);
   await page.goto('/admin/i18n');
-  await expect(page.getByRole('heading', { name: 'Languages' })).toBeVisible();
-  await expect(page.getByRole('status')).toContainText('Not available yet');
-  await expect(page.getByRole('button', { name: /Import CSV/ })).toHaveCount(0);
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { name: 'Languages' })).toBeVisible();
+  await expect(main.getByRole('status')).toContainText('Not available yet');
+  await expect(main.getByRole('button', { name: /Import CSV/ })).toHaveCount(0);
 });
 
 test('artist schedules a listening party and cancels it', async ({ page }) => {
