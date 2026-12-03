@@ -1,8 +1,7 @@
-import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
-import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
 
 const script = join(
   dirname(fileURLToPath(import.meta.url)),
@@ -22,7 +21,7 @@ describe('check-hcaptcha-env', () => {
       HCAPTCHA_SECRET: '',
       VITE_HCAPTCHA_SITEKEY: '',
     });
-    assert.equal(result.status, 0);
+    expect(result.status).toBe(0);
   });
 
   it('passes when both secret and site key are set', () => {
@@ -30,7 +29,7 @@ describe('check-hcaptcha-env', () => {
       HCAPTCHA_SECRET: 'sec',
       VITE_HCAPTCHA_SITEKEY: 'site',
     });
-    assert.equal(result.status, 0);
+    expect(result.status).toBe(0);
   });
 
   it('fails when the secret is set without a site key', () => {
@@ -38,7 +37,7 @@ describe('check-hcaptcha-env', () => {
       HCAPTCHA_SECRET: 'sec',
       VITE_HCAPTCHA_SITEKEY: '',
     });
-    assert.equal(result.status, 1);
-    assert.match(result.stderr, /HCAPTCHA_SECRET is set/);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/HCAPTCHA_SECRET is set/);
   });
 });
