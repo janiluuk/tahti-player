@@ -99,7 +99,7 @@ export const ArrivesAfterFirstPaint: Story = {
   },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    const sections = canvas.getByTestId('listen-sections-stand-in');
+    const sections = await canvas.findByTestId('listen-sections-stand-in');
     const topBefore = sections.getBoundingClientRect().top;
 
     await step('the inbox loads with a sticky notice', async () => {
