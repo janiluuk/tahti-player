@@ -1,13 +1,20 @@
 # Tahti Player navigation sitemap
 
-Updated 2026-11-18 from `src/router/routes-*.tsx`, `AppShell.tsx`,
+Updated 2026-12-04 from `src/router/routes-*.tsx`, `AppShell.tsx`,
 `StudioNav.tsx`, `AdminNav.tsx`, `MobileChrome.tsx`, `LibraryView.tsx`,
 `views/settings/settingsNav.ts` and `lib/prodPathRedirects.ts`. This is the
 navigation audit source of truth for the Nuclear client. Persistent chrome
 is listed separately from routes that exist but are only reached
 contextually, so an orphan is not mistaken for a missing feature. The
 `/more` atlas mirrors this file in `src/content/flowDiagrams.ts` (Nuclear
-pack) and `src/content/mapScreens.ts`.
+pack) and `src/content/mapScreens.ts`. The one-picture overview of every
+feature is [`docs/NAVIGATION-GRAPH.md`](../../docs/NAVIGATION-GRAPH.md)
+(same graph as the map's first Flow gallery diagram,
+`src/content/featureNavigationGraph.ts`).
+
+**2026-12-04 changes:** Discover tabs are Discover · Feed · Events · Parties ·
+Artists · Groups · Venues. Settings' App group is General (language and
+full-screen player) · Library (desktop only) · Themes · Add-ons · About.
 
 **2026-11-18 changes:** Governance is wholly Co-op: the guide and the
 cooperative's documents are `/governance/guide` and `/governance/documents`
@@ -96,14 +103,14 @@ library. Playlists lists own PLAYLIST/DJ_SET_SERIES plus saved favorites.
 
 Settings modal sections (`settingsNav`) are account-only: Account (one tab
 row), Security, Notifications, Profile (only for an account without a
-channel), Playback (tabs Playback · Integrations); Appearance (Language,
-then themes), Add-ons, About (group "App"). Signed out, only Playback,
-Appearance, Add-ons and About show. An artist's
+channel), Playback (tabs Playback · Integrations); group "App": General
+(language and full-screen player), Library (desktop app only), Themes,
+Add-ons, About. Signed out, only Playback and the App group show. An artist's
 profile, channel and broadcast forms are Studio pages;
 `/settings/artist?tab=…` (for a channel owner), `/settings/channel?tab=…`
 and `/settings/broadcast?tab=…` redirect there.
 `/settings/integrations` opens Playback on its Integrations tab;
-`/settings/language` and `/settings/playback?tab=language` open Appearance. An unknown `$section` opens Account.
+`/settings/language` and `/settings/playback?tab=language` open General. An unknown `$section` opens Account.
 
 Admin sections (`ADMIN_SECTIONS`): **Overview · Inbox · People · Content ·
 Co-op · Platform**.
@@ -137,7 +144,7 @@ Desktop right rail: Queue only.
 | --- | --- | --- | --- |
 | Everyone | Listen | `/`, `/channel/$slug`, `/u/$username`, `/u/$username/c/$slug`, `/r/$slug`, `/t/$id`, `/search?tag=`, `/v/$slug` | Public playback destinations. `/feed`, `/listen/feed` and `/listen/history` are contextual from Listen, not chrome items. |
 | Everyone | Radio | `/radio`, `/radio/show/$channelSlug`, `/radio/station/$stationId` | `/schedule` is linked from the channel page programme block and the booking calendar, not from Radio. |
-| Everyone | Discover | `/discover` (+ `?tab=artists`, `venues`, `parties`, `feed`) | `/venues` redirects to the Venues tab. |
+| Everyone | Discover | `/discover` (+ `?tab=feed`, `events`, `parties`, `artists`, `groups`, `venues`) | `/venues` redirects to the Venues tab. |
 | Everyone | Library | `/library` (→ Favorites), `/library/favorites`, `/library/history`, `/library/following`, `/library/files`; `/library/media`, `/library/stash`, `/library/local` redirect to Files | Opening Library or Favorites does not ask for sign-in. Other tabs stay visible and grayed until there is an account. |
 | Everyone | Help | `/help`, `/help/$slug` | Articles reach `/status`, `/news`, `/whats-new`, legal pages and `/transparency`. |
 | Artist | Studio | `/studio`, music catalog under `/studio/sounds`, `/studio/collections`, `/studio/releases`, and related routes; broadcast and fans hubs and children; `/studio/stats`; `/studio/channel/$section`; `/studio/profile/$section` | Detail pages swap the section row for a back link. |

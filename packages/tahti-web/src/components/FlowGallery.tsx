@@ -12,14 +12,16 @@ import { MapCommentForm } from './MapCommentForm';
 import { MermaidDiagram } from './MermaidDiagram';
 
 export function FlowGallery() {
-  const [pack, setPack] = useState<FlowDiagramPack>('current');
+  const [pack, setPack] = useState<FlowDiagramPack>(
+    FLOW_PACKS[0]?.id ?? 'nuclear',
+  );
   const diagrams = useMemo(
     () => FLOW_DIAGRAMS.filter((d) => d.pack === pack),
     [pack],
   );
   const [selectedId, setSelectedId] = useState<string>(
     () =>
-      FLOW_DIAGRAMS.find((d) => d.pack === 'current')?.id ??
+      FLOW_DIAGRAMS.find((d) => d.pack === FLOW_PACKS[0]?.id)?.id ??
       FLOW_DIAGRAMS[0]?.id ??
       '',
   );
@@ -61,8 +63,9 @@ export function FlowGallery() {
             Flow gallery
           </h2>
           <p className="text-foreground-secondary mt-1 max-w-xl text-sm">
-            Mermaid journeys aligned with the atlas cases — anonymous, auth,
-            listener, artist, and edge gates. Toggle apps/web vs Nuclear.
+            Mermaid journeys aligned with the atlas cases, starting with the
+            navigation graph of every feature. Toggle tahti.live vs the legacy
+            apps/web.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

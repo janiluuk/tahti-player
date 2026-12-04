@@ -7110,6 +7110,10 @@ Verified on production after the deploy: `GET /api/v1/channels` lists 3 replays 
 
 `release-snap.yml` builds the snap on pull requests that touch `snap/**` or the snap icons, without store secrets (upload and store steps run only on `workflow_call` / `workflow_dispatch`). The last pull-request run was green on 2026-10-20 (run 39347992288, `chore/repo-root-layout`). Registering the `tahti-player` snap name and the store secrets stay with the owner, tracked in `release-player-workflow-broken.md`.
 
+## 2026-12-04 — navigation graph and Tahti map refresh
+
+New `docs/NAVIGATION-GRAPH.md` (linked from README and AGENTS.md) draws every feature and how to reach it, colored by who can open it. The same Mermaid source (`src/content/featureNavigationGraph.ts`) is now the first Flow gallery diagram on the Tahti map (`/more`, `/admin/map`), and `flowDiagrams.test.ts` fails if the doc copy drifts. The gallery opens on the tahti.live pack (legacy apps/web second). The sitemap and stable-navigation diagrams and `NAVIGATION-SITEMAP.md` now match current chrome: Studio Home · Music · Broadcast · Channel · Fans · Stats · Profile, Admin's six sections, Discover's seven tabs, Settings' General / Library App group.
+
 ## 2026-12-04 — track comment timeline bubbles (#2241)
 
 Timed comments sit as avatar bubbles on the track page waveform; the side list keeps untimed comments with an author colour accent. Shipped in #2241 (0.0.516) with its What's new line; the todo is folded here.

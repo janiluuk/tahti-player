@@ -155,6 +155,8 @@ There's also a command-line client, `tahti`, for managing your library, uploadin
 
 ## More screens
 
+The [navigation graph](./docs/NAVIGATION-GRAPH.md) shows every feature and how to reach it, colored by who can open it.
+
 The [view guide](./packages/tahti-web/docs/VIEW-GUIDE.md) has screenshots of every screen, grouped by listeners, channels and community, the artist studio and administration. The README screenshots come from the mock app: `packages/tahti-web/scripts/capture-readme-shots.mjs` regenerates them in dark and light.
 
 ## Development
@@ -197,7 +199,7 @@ On Linux the desktop app renders with the GPU. If the window stays blank or cras
 | [`janiluuk/tahti-cli`](https://github.com/janiluuk/tahti-cli) | The `tahti` command-line client (sibling repo) |
 | `@tahti-player/tahti-ops` | Maintainer tooling: deploys, stack, tests |
 
-The API lives in [janiluuk/tahti-org](https://github.com/janiluuk/tahti-org). Its public docs are at [api.tahti.live/api](https://api.tahti.live/api). How the pieces fit together: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md). Settled decisions: [`docs/DECISIONS.md`](./docs/DECISIONS.md). Web app details and configuration: [`packages/tahti-web/README.md`](./packages/tahti-web/README.md).
+The API lives in [janiluuk/tahti-org](https://github.com/janiluuk/tahti-org). Its public docs are at [api.tahti.live/api](https://api.tahti.live/api). How the pieces fit together: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md). Every feature and how to reach it: [`docs/NAVIGATION-GRAPH.md`](./docs/NAVIGATION-GRAPH.md). Settled decisions: [`docs/DECISIONS.md`](./docs/DECISIONS.md). Web app details and configuration: [`packages/tahti-web/README.md`](./packages/tahti-web/README.md).
 
 ## Contributing
 

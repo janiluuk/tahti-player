@@ -1,6 +1,9 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import mermaid from 'mermaid';
 import { describe, expect, it } from 'vitest';
 
+import { FEATURE_NAVIGATION_MERMAID } from './featureNavigationGraph';
 import { FLOW_DIAGRAMS } from './flowDiagrams';
 import { caseFlowchart, MAP_CASES } from './mapScreens';
 
@@ -30,4 +33,12 @@ describe('Tahti map Mermaid graphs', () => {
       await expect(mermaid.parse(chart)).resolves.toBeTruthy();
     },
   );
+
+  it('keeps docs/NAVIGATION-GRAPH.md in sync with the map navigation graph', () => {
+    const doc = readFileSync(
+      join(__dirname, '../../../../docs/NAVIGATION-GRAPH.md'),
+      'utf8',
+    );
+    expect(doc).toContain('```mermaid\n' + FEATURE_NAVIGATION_MERMAID + '```');
+  });
 });

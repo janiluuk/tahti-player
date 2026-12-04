@@ -1,5 +1,9 @@
 // Mermaid journeys for /more (Tahti map).
-// Packs: production apps/web vs this client (tahti.live) on the same API.
+// Packs: this client (tahti.live) vs the retired apps/web, on the same API.
+import {
+  FEATURE_NAVIGATION_GRAPH_ID,
+  FEATURE_NAVIGATION_MERMAID,
+} from './featureNavigationGraph';
 import { MAP_CASE_GROUPS } from './mapScreens';
 
 export type FlowDiagramPack = 'current' | 'nuclear';
@@ -13,6 +17,16 @@ export type FlowDiagram = {
 };
 
 export const FLOW_DIAGRAMS: FlowDiagram[] = [
+  {
+    id: FEATURE_NAVIGATION_GRAPH_ID,
+    pack: 'nuclear',
+    source:
+      'AppShell · MobileChrome · StudioNav · AdminNav · LibraryView · DiscoverView · settingsNav (2026-12-04)',
+    title: 'Navigation graph - every feature and how to reach it',
+    blurb:
+      'Every section in the app shell with its features, the public pages they lead to, and the dashed links where Studio work shows up on public pages. Colors: blue public, green signed in, purple artists, red board. The same graph is in docs/NAVIGATION-GRAPH.md.',
+    mermaid: FEATURE_NAVIGATION_MERMAID,
+  },
   {
     id: 'nuclear-content-data-model-2026-09',
     pack: 'nuclear',
@@ -114,19 +128,21 @@ export const FLOW_DIAGRAMS: FlowDiagram[] = [
   {
     id: 'nuclear-sitemap-2026',
     pack: 'nuclear',
-    source: 'src/router/routes-*.tsx · current routes (2026-10-03)',
+    source: 'src/router/routes-*.tsx · current routes (2026-12-04)',
     title: 'Tahti map - current sitemap',
     blurb:
       'The deployed route tree grouped by anonymous, listener, artist, and board access. Redirect-only aliases are in the "Redirects and deep links" graph.',
     mermaid: `flowchart TB
   Home["/ Listen"] --> Public["Public listening"]
+  Public --> ListenSub["/listen/feed · /search?tag="]
   Public --> Radio["/radio"]
   Radio --> RadioShow["/radio/show/$channelSlug · episodes + recordings"]
   Radio --> RadioStation["/radio/station/$stationId"]
-  Radio --> Schedule["/schedule · public programme"]
-  Public --> Discover["/discover · Artists · Venues tabs"]
-  Public --> TagSearch["/search?tag= · tracks by tag"]
-  Public --> Favorites["/library/favorites"]
+  Public --> Schedule["/schedule · public programme"]
+  Public --> Discover["/discover · Discover · Feed · Events · Parties · Artists · Groups · Venues"]
+  Discover --> Events["/events/$eventId"]
+  Discover --> Party["/party/$id"]
+  Discover --> Groups["/groups/$slug"]
   Public --> Channel["/channel/$slug · upcoming shows · stage up next"]
   Public --> Artist["/u/$username"]
   Artist --> Collection["/u/$username/c/$slug"]
@@ -138,35 +154,33 @@ export const FLOW_DIAGRAMS: FlowDiagram[] = [
   Venue --> VenueReg["/venues/register"]
   Public --> Jam["/jam/$code"]
   Public --> Chat["/chat · /chat/$slug"]
+  Public --> Library["/library · Favorites"]
   Public --> Info["/help · /help/$slug · /news · /whats-new · /status"]
   Public --> Trust["/transparency/* · /about · /terms · /privacy · /agpl"]
   Public --> StudioGate["/studio · sign-in prompt (StudioGate)"]
   Login["/login · /join · /verify · password reset"] --> Session["Signed in"]
-  Session --> Feed["/discover?tab=feed"]
-  Session --> History["/library/history"]
-  Session --> Library["/library · Tracks · Collections · Upload · Recordings · Media · Stash · Embeds · Smart links"]
-  Session --> Messages["/messages · /messages/$id"]
+  Session --> LibraryTabs["/library · Playlists · History · Following · Files"]
+  Session --> Messages["/messages · /messages/$id · /notifications"]
   Session --> Onboarding["/onboarding"]
   Session --> Settings["Settings modal · /settings/$section"]
-  Settings --> Governance["Account → /governance"]
-  Governance --> GovPages["members · meetings/$id · motions/$id · history · feature-requests"]
+  Session --> Governance["Co-op /governance"]
+  Governance --> GovPages["members · meetings/$id · motions/$id · history · discussions · feature-requests · guide · documents"]
   StudioGate --> Studio["Signed in + channel → /studio"]
-  Studio --> StudioMenu["Overview · Stats · Governance · Posts · Audience · Releases · Editor · Broadcast"]
-  Studio --> Broadcast["Broadcast: Go Live · Schedule · Events · Shows · Channel · Radio"]
-  Studio --> StudioDetail["sounds/$id · releases/$id · shows/$id · events/$eventId/edit · insights · branding · distribution"]
+  Studio --> StudioMenu["Home · Music · Broadcast · Channel · Fans · Stats · Profile"]
+  Studio --> StudioMusic["Music: sounds · releases · collections · distribution · editor · groups · upload"]
+  Studio --> Broadcast["Broadcast: go-live · schedule · shows · events · listening-parties · venues"]
+  Studio --> StudioDetail["sounds/$id · releases/$id · shows/$id · channel/$section · profile/$section · insights"]
   Board["Board role"] --> Admin["/admin"]
-  Admin --> AdminOverview["Overview: Dashboard · Financial · Storage · Artwork presets · Logs · Status · Vendors"]
-  Admin --> AdminCommunity["Community: Moderation · Users · Governance"]
-  Admin --> AdminContent["Content: Content · Radio · Tahti Selects · News · Top lists · Announcements"]
-  Admin --> AdminManage["Manage: Streams · Venues · Add-ons · Languages · Orphan pages · Map"]
+  Admin --> AdminSections["Overview · Inbox · People · Content · Co-op · Platform"]
+  AdminSections --> AdminHubs["/admin/hubs/content · coop · platform · /admin/diagnostics"]
   classDef public fill:#eef4ff,stroke:#3b82f6,color:#1e3a8a;
   classDef session fill:#ecfdf5,stroke:#10b981,color:#065f46;
   classDef artist fill:#f3e8ff,stroke:#9333ea,color:#6b21a8;
   classDef board fill:#fef2f2,stroke:#ef4444,color:#7f1d1d;
-  class Home,Public,Radio,RadioShow,RadioStation,Schedule,Discover,TagSearch,Favorites,Channel,Artist,Collection,Subscribe,GreenRoom,Track,Smart,Venue,VenueReg,Jam,Chat,Info,Trust,StudioGate public;
-  class Login,Session,Feed,History,Library,Messages,Onboarding,Settings,Governance,GovPages session;
-  class Studio,StudioMenu,Broadcast,StudioDetail artist;
-  class Board,Admin,AdminOverview,AdminCommunity,AdminContent,AdminManage board;
+  class Home,Public,ListenSub,Radio,RadioShow,RadioStation,Schedule,Discover,Events,Party,Groups,Channel,Artist,Collection,Subscribe,GreenRoom,Track,Smart,Venue,VenueReg,Jam,Chat,Library,Info,Trust,StudioGate public;
+  class Login,Session,LibraryTabs,Messages,Onboarding,Settings,Governance,GovPages session;
+  class Studio,StudioMenu,StudioMusic,Broadcast,StudioDetail artist;
+  class Board,Admin,AdminSections,AdminHubs board;
 `,
   },
   {
@@ -207,39 +221,46 @@ export const FLOW_DIAGRAMS: FlowDiagram[] = [
     id: 'nuclear-navigation-stable-2026-08',
     pack: 'nuclear',
     source:
-      'AppShell · StudioNav · AdminNav · LibraryView · settingsNav (2026-10-16)',
+      'AppShell · StudioNav · AdminNav · LibraryView · settingsNav (2026-12-04)',
     title: 'Current navigation - stable sections',
     blurb:
-      'The persistent app shell stays fixed while each section changes only its submenu and page content. Broadcast and Audience have their own nested tab strips; Admin Governance and Moderation fold their old pages into tabs. Settings uses Channel & chat (Designer · Discovery · Username · Chat · Moderators).',
+      'The persistent app shell stays fixed while each section changes only its submenu and page content. Studio Music, Broadcast, Channel and Profile have their own tab rows; Admin groups pages into six sections with hubs. Settings is account-only; an artist edits profile and channel in Studio.',
     mermaid: `flowchart TB
-  Shell["Persistent app shell"] --> Listener["Listen · Radio · Discover · Favorites"]
-  Shell --> Library["Library · signed in"]
+  Shell["Persistent app shell"] --> Listener["Listen · Radio · Discover"]
+  Shell --> Library["Library"]
+  Shell --> Coop["Co-op · members"]
   Shell --> HelpSettings["Help center · Settings"]
   Shell --> Studio["Studio"]
-  Shell --> Admin["Admin · board role + diagnostics"]
+  Shell --> Admin["Admin · board role"]
 
   subgraph libraryTabs["Library tabs"]
-    Library --> LibraryMenu["Overview · Tracks · Collections · Upload · Recordings · Media · Stash · Embeds · Smart links"]
+    Library --> LibraryMenu["Favorites · Playlists · History · Following · Files"]
+    LibraryMenu --> FilesChips["Files chips: Media · Stash · Local"]
   end
 
   subgraph studio["Studio sections"]
-    Studio --> StudioMenu["Studio: Overview · Stats · Governance · Posts · Audience · Releases · Editor · Broadcast"]
-    StudioMenu --> BroadcastSub["Broadcast tabs: Go Live · Schedule · Events · Shows · Channel · Radio"]
-    StudioMenu --> AudienceSub["Audience tabs: Overview · Tiers · Stripe when configured"]
+    Studio --> StudioMenu["Studio: Home · Music · Broadcast · Channel · Fans · Stats · Profile"]
+    StudioMenu --> MusicSub["Music: Tracks · Releases · Collections · Distribution · Editor · Groups"]
+    StudioMenu --> BroadcastSub["Broadcast: Go live · Schedule · Shows"]
+    StudioMenu --> ChannelSub["Channel: Design · Radio · Visibility · Address"]
+    StudioMenu --> FansSub["Fans: Posts · Newsletter · Memberships · Store · Chat · Earnings"]
+    StudioMenu --> ProfileSub["Profile: Identity · Links · Link page · Branding · Gallery and press kit"]
   end
 
   subgraph settings["Settings modal sections"]
-    HelpSettings --> SettingsMenu["Settings: Account · Artist · Channel and chat · Broadcast · Playback · Integrations"]
-    HelpSettings --> AppMenu["App: Themes · Add-ons · Logs · What's new"]
+    HelpSettings --> SettingsMenu["Settings: Account · Security · Notifications · Profile · Playback"]
+    HelpSettings --> AppMenu["App: General · Library · Themes · Add-ons · About"]
   end
 
   subgraph admin["Admin sections"]
-    Admin --> AdminOverview["Overview: Dashboard · Financial · Storage · Artwork presets · Logs · Status · Vendors"]
-    Admin --> AdminCommunity["Community: Moderation · Users · Governance"]
-    Admin --> AdminContent["Content: Content · Radio · Tahti Selects · News · Top lists · Announcements"]
-    Admin --> AdminManage["Manage: Streams · Venues · Add-ons · Languages · Orphan pages · Map"]
-    AdminCommunity --> GovTabs["Governance tabs: Overview · Annual reports · Grants · AGM"]
-    AdminCommunity --> ModTabs["Moderation tabs: Support · Beta · Radio submissions · Content reports · Feature requests · Missed shows"]
+    Admin --> AdminOverview["Overview"]
+    Admin --> AdminInbox["Inbox: moderation queue chips"]
+    Admin --> AdminPeople["People: Users · Community"]
+    Admin --> AdminContent["Content: News · Announcements · Selects · Top lists · Radio · Venues · Artwork · Catalog"]
+    Admin --> AdminCoop["Co-op: Governance · Financial"]
+    Admin --> AdminPlatform["Platform: Add-ons · Languages · Vendors · Storage · Streams · Encoding queue · Diagnostics"]
+    AdminCoop --> GovTabs["Governance areas: Overview · Annual reports · Grants · AGM"]
+    AdminPlatform --> DiagHub["Diagnostics: Logs · Orphan pages · Map"]
   end
 
   Studio -.-> Content["Only the page content changes"]
@@ -248,8 +269,8 @@ export const FLOW_DIAGRAMS: FlowDiagram[] = [
   classDef studioNode fill:#f3e8ff,stroke:#9333ea,color:#4c1d95;
   classDef adminNode fill:#fef2f2,stroke:#ef4444,color:#7f1d1d;
   class Shell,Content shell;
-  class Studio,StudioMenu,BroadcastSub,AudienceSub studioNode;
-  class Admin,AdminOverview,AdminCommunity,AdminContent,AdminManage,GovTabs,ModTabs adminNode;
+  class Studio,StudioMenu,MusicSub,BroadcastSub,ChannelSub,FansSub,ProfileSub studioNode;
+  class Admin,AdminOverview,AdminInbox,AdminPeople,AdminContent,AdminCoop,AdminPlatform,GovTabs,DiagHub adminNode;
 `,
   },
   {
@@ -1477,13 +1498,13 @@ export const FLOW_PACKS: {
   hint: string;
 }[] = [
   {
-    id: 'current',
-    label: 'apps/web',
-    hint: 'Canonical hosted product · docs/flows + e2e screenshots',
+    id: 'nuclear',
+    label: 'tahti.live',
+    hint: 'tahti.live · this client · live since 2026-10-21',
   },
   {
-    id: 'nuclear',
-    label: 'Nuclear',
-    hint: 'tahti.live · same API · this client',
+    id: 'current',
+    label: 'Legacy apps/web',
+    hint: 'Retired hosted app · kept for comparison',
   },
 ];
