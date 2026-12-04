@@ -24,7 +24,7 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 8. [x] `track-hero-storybook-check` — layout matches goal (`lg:w-72` artwork + `track-hero-actions`); Storybook `Listener`/`Owner` plays cover the surface (local Storybook blocked by ENOSPC watchers)
 9. [ ] `listener-world-map-live-check` — Studio → Stats → Audience on a real session
 10. [ ] `beta-content-cleanup-run` — remove test releases from the front page
-11. [ ] `events-import-prod-run` — one production Linked Events import after deploy
+11. [ ] `events-import-prod-run` — production Linked Events extract so Discover lists more events; then cap/paging if still sparse (see events-import-daily)
 
 ## D. MinIO / ops asserts
 
@@ -34,7 +34,7 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 
 ## E. OpenAPI / DX follow-ups
 
-15. [x] `openapi-admin-body-batch` (org) — through #1187 (~255 → ~140 gaps; parties/imports/me media next)
+15. [x] `openapi-admin-body-batch` (org) — through #1192 (~255 → ~133 gaps; channel/addons/tokens/avatar + parties/imports/jam)
 16. [x] `prepare-openapi-body-name` (org) — tahti-org#1183 merged (`PrepareUploadBody` + `withArtistApi` test)
 17. [x] `api-routes-allowlist-events-trim` — drop admin events allowlist once OpenAPI release includes #1181 paths
 
