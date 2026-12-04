@@ -60,6 +60,56 @@ export async function fetchSoundcloudTracks(): Promise<{
   }
 }
 
+/**
+ * Downloadable tracks for a SoundCloud profile URL or handle (e.g. yani-ho),
+ * used when the artist has linked that name in the Import wizard.
+ */
+export async function fetchSoundcloudArtistTracks(profileUrl: string): Promise<{
+  data: SoundcloudTrack[];
+  needsReconnect?: boolean;
+  meta: FetchMeta;
+}> {
+  const trimmed = profileUrl.trim();
+  if (!trimmed) {
+    return { data: [], meta: { source: 'mock', reason: 'empty-profile' } };
+  }
+  if (isForceMock()) {
+    const handle =
+      trimmed
+        .replace(/^https?:\/\/(?:(?:www|m|on)\.)?soundcloud\.com\//i, '')
+        .split('/')[0]
+        ?.trim() || trimmed;
+    return {
+      data: [
+        {
+          id: `sc-${handle}-1`,
+          title: `${handle} — Northern Lights`,
+          durationMs: 240_000,
+          downloadable: true,
+        },
+        {
+          id: `sc-${handle}-2`,
+          title: `${handle} — Soft Focus`,
+          durationMs: 198_000,
+          downloadable: true,
+        },
+      ],
+      meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
+    };
+  }
+  try {
+    const { data } = await requestJson<{ tracks: SoundcloudTrack[] }>(
+      `/api/me/soundcloud/by-username?profileUrl=${encodeURIComponent(trimmed)}`,
+    );
+    return { data: data.tracks ?? [], meta: { source: 'api' } };
+  } catch (err) {
+    if (soundcloudNeedsReconnect(err)) {
+      return { data: [], needsReconnect: true, meta: failMeta(err) };
+    }
+    return { data: [], meta: failMeta(err) };
+  }
+}
+
 export async function importSoundcloudTracks(
   tracks: Array<{ trackId: string; title: string }>,
 ): Promise<{ ok: true; count: number } | { ok: false; error: string }> {

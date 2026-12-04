@@ -21,6 +21,7 @@ export {
   isSoundcloudLink,
   resolveSoundcloudPlaylist,
   fetchSoundcloudTracks,
+  fetchSoundcloudArtistTracks,
   importSoundcloudTracks,
   playableFromSoundcloud,
 } from './sources/soundcloud';

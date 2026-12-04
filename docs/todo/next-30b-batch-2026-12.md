@@ -25,7 +25,8 @@ and opens the next engineering map. Org half: `../tahti-org` branch
 ## C. OpenAPI / API docs
 
 10. [x] `support-contact-openapi-body` (org)
-11. [ ] `openapi-zod-uploads-prepare` (org) — next undocumented body after the audit
+11. [x] `soundcloud-profile-import` — Import wizard lists downloadable tracks for a saved SoundCloud handle (e.g. yani-ho); org `GET /api/me/soundcloud/by-username`
+12. [ ] `openapi-zod-uploads-prepare` (org) — next undocumented body after the audit
 12. [ ] `openapi-zod-listen-heartbeat` (org)
 13. [ ] `openapi-public-spec-gap-triage` (org) — triage `--spec` output into intentional vs fix
 

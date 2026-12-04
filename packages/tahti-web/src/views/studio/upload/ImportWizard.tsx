@@ -12,10 +12,7 @@ import {
   Tabs,
 } from '@tahti-player/ui';
 
-import {
-  fetchMeProfile,
-  patchMeProfile,
-} from '../../../api/studio-extras/profile';
+import { patchSocialConnections } from '../../../api/artist-settings/social';
 import { fetchStudioCollections } from '../../../api/studio/studio-collections';
 import { soundcloudSourceAdapter } from '../../../plugins/import-sources/oauth';
 import {
@@ -183,21 +180,16 @@ export function ImportWizard({
     }
     setLoading(true);
     setError(null);
-    const profile = await fetchMeProfile();
-    const saved = await patchMeProfile({
-      socialLinks: {
-        ...(profile.data.socialLinks ?? {}),
-        [SOCIAL_KEY[service]]: value,
-      },
+    const saved = await patchSocialConnections({
+      [SOCIAL_KEY[service]]: value,
     });
     if (!saved.ok) {
       setError(saved.error);
       setLoading(false);
       return;
     }
-    const social = await loadSocial();
     setSkippedAccount(false);
-    await showChoices(service, social);
+    await showChoices(service, saved.data);
   };
 
   const accept = async () => {
