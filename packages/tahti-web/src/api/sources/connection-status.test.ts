@@ -25,15 +25,10 @@ describe('fetchConnectionStatus', () => {
     expect(data).toEqual({ connected: false, configured: false });
   });
 
-  it('reads Spotify as connected from the linked artist profile', async () => {
+  it('reads Spotify as connected from user OAuth status', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () =>
-        json({
-          configured: true,
-          profile: { artistId: 'abc', name: 'Aino', imageUrl: null },
-        }),
-      ),
+      vi.fn(async () => json({ connected: true, configured: true })),
     );
 
     const { data } = await fetchConnectionStatus('spotify');
@@ -41,15 +36,15 @@ describe('fetchConnectionStatus', () => {
     expect(data).toEqual({ connected: true, configured: true });
   });
 
-  it('reads Spotify as not connected when no artist is linked', async () => {
+  it('reads Spotify as not connected when user OAuth is missing', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => json({ configured: false, profile: null })),
+      vi.fn(async () => json({ connected: false, configured: true })),
     );
 
     const { data } = await fetchConnectionStatus('spotify');
 
-    expect(data).toEqual({ connected: false, configured: false });
+    expect(data).toEqual({ connected: false, configured: true });
   });
 
   it('marks a failed status request as unavailable, not as needing setup', async () => {

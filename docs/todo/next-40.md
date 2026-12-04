@@ -12,7 +12,7 @@ Built from the open checkboxes of the parent todos on 2026-11-30, after 0.0.504.
 
 ## Events importer
 
-10. [ ] [Events importer: one production run](events-import-prod-run.md) — open, verify.
+10. [x] Events importer: one production run — folded 2026-12-04 (12→521 published); see HISTORY.
 11. [x] Imported events: curated-listing label — decided 2026-12-04 (publish on import, source label); see DECISIONS and HISTORY.
 
 ## Image renditions

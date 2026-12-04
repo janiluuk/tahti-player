@@ -24,7 +24,7 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 8. [x] `track-hero-storybook-check` — layout matches goal (`lg:w-72` artwork + `track-hero-actions`); Storybook `Listener`/`Owner` plays cover the surface (local Storybook blocked by ENOSPC watchers)
 9. [ ] `listener-world-map-live-check` — Studio → Stats → Audience on a real session
 10. [ ] `beta-content-cleanup-run` — remove test releases from the front page
-11. [ ] `events-import-prod-run` — production Linked Events extract so Discover lists more events; then cap/paging if still sparse (see events-import-daily)
+11. [x] `events-import-prod-run` — prod extract 109 imported, published 12→521 (2026-12-04); leftover nightly fill in events-import-daily
 
 ## D. MinIO / ops asserts
 

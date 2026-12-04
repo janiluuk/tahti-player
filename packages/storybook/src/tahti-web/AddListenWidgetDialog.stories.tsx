@@ -18,7 +18,7 @@ const meta: Meta<typeof AddListenWidgetDialog> = {
     docs: {
       description: {
         component:
-          "The Listen header's **Add widget to Listen** button: choose a service, paste a playlist link (an example is shown; Spotify also takes an artist link) or pick one of your own playlists when signed in, and the playlist becomes its own Listen row. **Browse all add-ons** opens the full add-on store.",
+          "The Listen header's **Add widget to Listen** button: choose Spotify or SoundCloud, connect once, then tap a playlist to add it. Paste a link remains as a fallback (Spotify also takes an artist link). **Browse all add-ons** opens the full add-on store.",
       },
     },
   },
@@ -40,6 +40,9 @@ export const AddFromLink: Story = {
     const body = withinBody(canvasElement);
     await userEvent.click(
       await body.findByTestId('add-listen-widget-service-spotify'),
+    );
+    await userEvent.click(
+      await body.findByTestId('add-listen-widget-paste-toggle'),
     );
     await expect(
       body.getByText(/^Example: https:\/\/open\.spotify\.com/),
@@ -68,6 +71,9 @@ export const SpotifyArtistAndAlbumError: Story = {
     await userEvent.click(
       await body.findByTestId('add-listen-widget-service-spotify'),
     );
+    await userEvent.click(
+      await body.findByTestId('add-listen-widget-paste-toggle'),
+    );
     const link = body.getByLabelText('Playlist or artist link');
     await userEvent.type(
       link,
@@ -91,7 +97,7 @@ export const SpotifyArtistAndAlbumError: Story = {
   },
 };
 
-export const LinkedSpotifyArtist: Story = {
+export const OneTapSpotifyPlaylist: Story = {
   beforeEach: async () => {
     useAuthStore.setState({ user: { username: 'aino' } as AuthUser });
     await linkSpotifyArtistProfile('https://open.spotify.com/artist/mock');
@@ -111,11 +117,15 @@ export const LinkedSpotifyArtist: Story = {
       await body.findByTestId('add-listen-widget-service-spotify'),
     );
     await expect(
-      await body.findByText('Your linked Spotify artist'),
+      await body.findByText('Your Spotify playlists'),
     ).toBeInTheDocument();
-    await userEvent.click(body.getByRole('button', { name: /Mock Artist/ }));
-    await expect(body.getByLabelText('Playlist or artist link')).toHaveValue(
-      'https://open.spotify.com/artist/mock-artist',
+    await userEvent.click(
+      await body.findByRole('button', { name: /Mock Spotify playlist/ }),
+    );
+    await waitFor(() =>
+      expect(useListenerWidgetsStore.getState().instances[0]?.typeId).toBe(
+        'spotify',
+      ),
     );
   },
 };
