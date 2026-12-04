@@ -323,6 +323,7 @@ function toHostedListItem(
       item.durationSec != null ? formatDuration(item.durationSec) : undefined,
     durationSec: item.durationSec ?? null,
     stats,
+    statsVariant: 'pills',
     processing: isProcessingSound(item),
     peaks,
     progress: 0,

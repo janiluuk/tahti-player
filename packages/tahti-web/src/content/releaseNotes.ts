@@ -133,6 +133,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         label: 'Studio',
         highlights: [
           'If the download check flags your channel and you think it got it wrong, Studio → Fans → Appeal a download flag lets you tell the board what happened and follow their answer; you get a notification when they decide.',
+          'In Studio → Sounds each track’s date, plays, likes, downloads and comments sit in their own pills next to its status, so you can scan a long list for what is doing well.',
           'Channel → Radio tells you when an older linked collection is playing on your 24/7 radio instead of the rotation you edit, with one button to switch back.',
           'Listener stats show a tighter world map with a colour scale from cyan to orange, so you can read where plays come from without a stretched polar blob.',
           'In Sounds, the type filter uses a coloured pill for each kind (track, DJ set, podcast and the rest), so you can spot the filter you want at a glance.',
