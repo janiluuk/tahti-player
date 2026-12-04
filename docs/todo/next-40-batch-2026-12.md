@@ -26,9 +26,9 @@ Org half: `../tahti-org` branch `feat/next-40-slices`, tracked in its `docs/todo
 
 9. [x] `peaks-row-backfill-ops-wrap` — `tahti-ops recover peaks [--slug] [--enqueue]` wraps org `peaks-gap-audit.mjs`
 10. [x] `yaniho-hearthis-artwork-refetch` (org) — org `apps/api/scripts/yaniho-hearthis-artwork-refetch.ts`, dry run by default; run on production still open
-11. [ ] `yaniho-remaining-title-clean-script` (org)
-12. [ ] `image-originals-multi-slot-cleanup` (org)
-13. [ ] `backdrop-unused-originals-sweep` (org)
+11. [x] `yaniho-remaining-title-clean-script` (org) — `yaniho-remaining-title-clean.ts`; prod `--apply` still open
+12. [x] `image-originals-multi-slot-cleanup` (org) — worker + `IMAGE_ORIGINALS_MULTI_SLOT` (default dry-run)
+13. [x] `backdrop-unused-originals-sweep` (org) — worker `backdrop-originals-sweep` + `BACKDROP_ORIGINALS_SWEEP`
 14. [x] `image-originals-cors-assert` (org) — org `scripts/assert-minio-cors.sh`, `tahti-ops check minio-cors`
 
 ## D. Waveform
@@ -40,17 +40,17 @@ Org half: `../tahti-org` branch `feat/next-40-slices`, tracked in its `docs/todo
 16. [x] `csrf-report-mode-playbook` (org) — org `docs/technical/csrf-and-session-cookies.md` playbook
 17. [x] `host-only-cookie-prod-default` (org) — org: host-only is the default, stale `.tahti.live` cookies expired on sign-in/logout
 18. [ ] `auth-cookie-session-deprecation-flag`
-19. [ ] `private-hls-signed-get-spike` (org)
+19. [x] `private-hls-signed-get-spike` (org) — spike + signer + `/internal/hls-auth`; edge enforce still open on Next 30d
 
 ## F. API hygiene
 
-20. [ ] `party-chat-slow-mode-ship` (org)
+20. [x] `party-chat-slow-mode-ship` (org) — already on main (`PUT .../chat-slow-mode` + chat refuse)
 21. [x] `collection-mgmt-items-take-cap` (org) — org: 2,000-item cap on management views
 22. [ ] `listen-event-retention-worker` (org) — windows settled below and in DECISIONS; sweep not built (`Download` rows feed grants, needs a design pass)
 23. [x] `worker-cron-manifest` (org) — already existed: `WORKER_CRON_JOBS` in `@tahti/shared`
 24. [x] `export-csv-admin-helper` (org) — org `sendCsvText`; ledger export uses it
-25. [ ] `redis-connection-singleton` (org)
-26. [ ] `member-number-allocation-centralise` (org)
+25. [x] `redis-connection-singleton` (org) — already shipped on earlier next-30/40 work
+26. [x] `member-number-allocation-centralise` (org) — already shipped on earlier next-30/40 work
 27. [x] `pattern-threshold-env-defaults` (org) — org `readPatternThresholds`, `PATTERN_*` env
 
 ## G. Infra asserts

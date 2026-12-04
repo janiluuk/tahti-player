@@ -8,7 +8,7 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 
 ## A. Private media / security
 
-1. [ ] `private-hls-secure-link-prototype` (org) — signer + owner channel URL (tahti-org#1184); left: nginx enforce + Go live preview check
+1. [ ] `private-hls-secure-link-prototype` (org) — signer + stream-settings + `/internal/hls-auth` + Caddy sketch on #1185; left: uncomment forward_auth + m3u8 rewrite + Go live PRIVATE check
 2. [x] `private-hls-decision` (org) — option A in `docs/DECISIONS.md` (2026-12-04)
 3. [ ] `csrf-report-mode-prod-enable` (org) — ops: flip report mode after the playbook
 4. [x] `csrf-enforce-flag-doc` — short playbook pointer in final-season-hardening
@@ -16,7 +16,7 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 ## B. Image / media leftovers
 
 5. [x] `image-recrop-post-images` — post image re-crop UI parity (org + web)
-6. [ ] `image-originals-cors-assert` (org) — staging: presigned originals load in the browser
+6. [ ] `image-originals-cors-assert` (org) — staging: run `tahti-ops check minio-cors` / assert script, then browser Re-crop check
 7. [x] `image-replaced-original-cleanup` (org) — nightly `image-originals-cleanup` drops superseded single-slot originals; post unlisted via `IMAGE_ORIGINALS_MULTI_SLOT` (default dry-run)
 
 ## C. Live / visual checks (fold the leaf when checked)
@@ -28,13 +28,13 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 
 ## D. MinIO / ops asserts
 
-12. [ ] `minio-cors-prod-assert` (org)
-13. [ ] `minio-dr-prod-assert` (org)
+12. [ ] `minio-cors-prod-assert` (org) — script ready (`tahti-ops check minio-cors`); run on prod
+13. [ ] `minio-dr-prod-assert` (org) — script ready (`tahti-ops check minio-dr`); run on prod
 14. [ ] `first-100-leaked-restore-containers` (org) — leftover from first-100-users-infra
 
 ## E. OpenAPI / DX follow-ups
 
-15. [x] `openapi-admin-body-batch` (org) — admin write routes on #1184 + follow-on (artwork-presets, discussions, engagement, collections, notifications, internet-radio, ledger); more remain in the gap audit
+15. [x] `openapi-admin-body-batch` (org) — #1185: admin + auth + chat + comments + fansubs + collections/me (+ exclusiveMinimum strip); gap audit ~255 → ~200 remaining
 16. [x] `prepare-openapi-body-name` (org) — tahti-org#1183 merged (`PrepareUploadBody` + `withArtistApi` test)
 17. [x] `api-routes-allowlist-events-trim` — drop admin events allowlist once OpenAPI release includes #1181 paths
 
@@ -44,7 +44,7 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 19. [ ] `yaniho-sets-public-covers` — public-read covers for set embeds (blocked on product decision)
 20. [x] `pattern-detection-grants-notify` (org) — PatternFraudAppeal API + Studio/Admin appeals + board/artist notices (folded `pattern-detection-grants-ui.md`)
 21. [ ] `selects-rotation-prod-confirm` — confirm #1160/#1166 on production; Fill rotation → Replace
-22. [ ] `radio-admin-playlist-deploy` — merge/deploy org #1159 leftovers if any
+22. [x] `radio-admin-playlist-deploy` — tahti-org#1159 merged; folded `radio-admin-playlist-ux.md`
 
 ## G. Desktop / player
 
