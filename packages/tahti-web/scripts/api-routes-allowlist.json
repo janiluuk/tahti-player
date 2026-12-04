@@ -1,3 +1,5 @@
 {
-  "/api/admin/i18n/languages": "The API has no translation routes. Admin → Languages shows \"Not available yet\" on a 404 instead of offering Add/Import."
+  "/api/admin/i18n/languages": "The API has no translation routes. Admin → Languages shows \"Not available yet\" on a 404 instead of offering Add/Import.",
+  "/api/me/groups/:param/cover/prepare": "tahti-org#1193 group cover upload; remove once that release's OpenAPI ships",
+  "/api/me/groups/:param/cover/complete": "tahti-org#1193 group cover upload; remove once that release's OpenAPI ships"
 }
