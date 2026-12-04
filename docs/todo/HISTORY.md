@@ -1346,6 +1346,12 @@ component test added. Live geo fetch/ranking list unchanged.
 
 ## 2026-10-18 — Todo INDEX cleanup (fold shipped / intentional deferrals)
 
+### 2026-12-04 — Next 30b: chart exclusions, OpenAPI leftovers, journeys fold
+
+- Charts / top-lists / loved omit `PUBLIC_RANKING_EXCLUDED_USERNAMES` (yaniho), shared with Tahti Selects (`../tahti-org` `feat/next-30b-slices`).
+- Next 30 org leftovers shipped there: OpenAPI gap audit, posts + support contact `openApiBody`, `withArtistApi` TestContext, private HLS signed-GET spike doc.
+- Folded `exclude-yaniho-from-charts.md` and `ci-journeys-own-workflow.md` (decision + `e2e-journeys.yml` already on master).
+
 ### theDAW editor/viz UX fixlist
 
 Folded from `thedaw-editor-viz-ux-fixlist.md`. P0/P1 and section C shipped in #598/#613 (audio graph, empty doc, bounce UX, editor stream, ChannelVisualizer suspend, a11y, stems→lanes, bounce upload). No open code checkboxes remain.

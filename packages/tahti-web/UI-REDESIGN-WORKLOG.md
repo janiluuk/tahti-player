@@ -1,3 +1,7 @@
+## 2026-12-04 — Next 30b (0.0.517)
+
+Charts hide the yaniho demo account (org ranking exclusion). Next 30 OpenAPI / TestContext / private-HLS leftovers fold with the org half of this batch.
+
 ## 2026-12-04 - Track comment bubbles on the waveform (0.0.516)
 
 Timed comments are avatar bubbles on the track waveform (author colour ring).
