@@ -25,7 +25,7 @@ exports[`SectionTitle > (Snapshot) renders title, badge, and accent className 1`
         On air
       </h2>
       <span
-        class="inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold border-accent-green/60 bg-[color-mix(in_oklab,var(--accent-green)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-green-strong)_70%,var(--foreground))]"
+        class="inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold border-accent-green/60 text-foreground bg-[color-mix(in_oklab,var(--accent-green)_18%,var(--background))]"
         data-testid="section-title-badge"
       >
         Live
@@ -41,7 +41,7 @@ exports[`SectionTitle > (Snapshot) renders title, badge, and accent className 1`
         Recently played
       </h2>
       <span
-        class="inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold border-accent-yellow/60 bg-[color-mix(in_oklab,var(--accent-yellow)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-yellow-strong)_70%,var(--foreground))]"
+        class="inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold border-accent-yellow/60 text-foreground bg-[color-mix(in_oklab,var(--accent-yellow)_18%,var(--background))]"
         data-testid="section-title-badge"
       >
         History

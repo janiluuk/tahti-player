@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.512',
+    version: '0.0.513',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Default and demo covers are a more varied set of artwork, so artist pages and track grids no longer look like the same abstract blob repeated.',
           'Joining is clearer: after Create account the form turns into a Check your email note with a Resend button, the web address made from your name keeps Finnish letters readable (Äänitys becomes aanitys) and can be edited, and a sign-in blocked by an unverified email offers to send the link again.',
           'The email verification link now just verifies, says so when it was already used, and offers a new link when it has expired.',
           'Tahti Selects has a richer set of distinct covers in the demo, so the row feels like a real selection instead of repeated placeholder art.',
@@ -122,6 +123,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'In Sounds, the type filter uses a coloured pill for each kind (track, DJ set, podcast and the rest), so you can spot the filter you want at a glance.',
           'When you set a show to Private, Go live explains that the stream address is only hidden, not locked behind a login, so you do not treat the link as a secret vault.',
           'Studio Fans points you to Help if a grant review flags unusual listening patterns, so you know how to ask the board for a second look.',
           'Channel clips show when they are still processing, failed to render or are paused because channel clips are off, and a voice recording shows how much time is left.',

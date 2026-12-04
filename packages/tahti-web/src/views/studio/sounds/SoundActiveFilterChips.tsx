@@ -3,6 +3,7 @@ import { XIcon } from 'lucide-react';
 import { useTranslation } from '@tahti-player/i18n';
 import { Button } from '@tahti-player/ui';
 
+import { contentTypeLabel } from '../../../content/contentTypes';
 import type { StudioSoundsState } from './useStudioSoundsState';
 
 export function SoundActiveFilterChips({
@@ -60,7 +61,9 @@ export function SoundActiveFilterChips({
   if (contentTypeFilter !== 'ALL') {
     chips.push({
       id: 'type',
-      label: t('library.filterChipType', { value: contentTypeFilter }),
+      label: t('library.filterChipType', {
+        value: contentTypeLabel(contentTypeFilter),
+      }),
       onRemove: () => setContentTypeFilter('ALL'),
     });
   }
@@ -129,30 +132,53 @@ export function SoundActiveFilterChips({
     });
   }
   if (statusFilter !== 'ALL') {
+    const statusLabel =
+      statusFilter === 'READY'
+        ? t('library.statusReady')
+        : statusFilter === 'PROCESSING'
+          ? t('library.statusProcessing')
+          : statusFilter === 'PENDING'
+            ? t('library.statusPending')
+            : t('library.statusError');
     chips.push({
       id: 'status',
-      label: t('library.filterChipStatus', { value: statusFilter }),
+      label: t('library.filterChipStatus', { value: statusLabel }),
       onRemove: () => setStatusFilter('ALL'),
     });
   }
   if (visibilityFilter !== 'ALL') {
     chips.push({
       id: 'visibility',
-      label: t('library.filterChipVisibility', { value: visibilityFilter }),
+      label: t('library.filterChipVisibility', {
+        value:
+          visibilityFilter === 'public'
+            ? t('library.soundsBulkPublic')
+            : t('library.soundsBulkPrivate'),
+      }),
       onRemove: () => setVisibilityFilter('ALL'),
     });
   }
   if (pinnedFilter !== 'ALL') {
     chips.push({
       id: 'pinned',
-      label: t('library.filterChipPinned', { value: pinnedFilter }),
+      label: t('library.filterChipPinned', {
+        value:
+          pinnedFilter === 'pinned'
+            ? t('library.pinnedOnly')
+            : t('library.unpinnedOnly'),
+      }),
       onRemove: () => setPinnedFilter('ALL'),
     });
   }
   if (fallbackFilter !== 'ALL') {
     chips.push({
       id: 'fallback',
-      label: t('library.filterChipFallback', { value: fallbackFilter }),
+      label: t('library.filterChipFallback', {
+        value:
+          fallbackFilter === 'fallback'
+            ? t('library.fallbackOnly')
+            : t('library.notFallbackOnly'),
+      }),
       onRemove: () => setFallbackFilter('ALL'),
     });
   }

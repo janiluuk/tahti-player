@@ -40,6 +40,7 @@ import type {
 import { ConfirmDialog } from '../../../components/ConfirmDialog';
 import { PageEmpty } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
+import { contentTypeLabel } from '../../../content/contentTypes';
 import {
   composeDspUrl,
   displayDspPrefix,
@@ -598,7 +599,10 @@ export function ReleaseSmartLinksPanel({
                 ...new Set(
                   sounds.map((item) => item.contentType).filter(Boolean),
                 ),
-              ].map((type) => ({ id: type ?? '', label: type ?? '' })),
+              ].map((type) => ({
+                id: type ?? '',
+                label: contentTypeLabel(type),
+              })),
             ]}
           />
           <SearchIcon
@@ -628,7 +632,7 @@ export function ReleaseSmartLinksPanel({
               >
                 <span className="min-w-0 flex-1 truncate">{item.title}</span>
                 <span className="text-foreground-secondary text-xs">
-                  {item.contentType ?? t('contentTypes.track')}
+                  {contentTypeLabel(item.contentType)}
                 </span>
                 {alreadyAdded ? (
                   <span className="text-xs">

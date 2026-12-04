@@ -8,10 +8,11 @@ import {
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
+  badgeVariants,
   Button,
+  cn,
   FilterBar,
   Input,
-  SegmentedControl,
   Select,
   SortMenuButton,
   Tooltip,
@@ -21,10 +22,15 @@ import {
   trackViewOptions,
   TrackViewPicker,
 } from '../../../components/TrackViewPicker';
+import {
+  contentTypeBadgeColor,
+  type ContentTypeId,
+} from '../../../content/contentTypes';
 import { useTrackListViewStore } from '../../../stores/trackListViewStore';
 import {
   contentTypeFilters,
   sortFields,
+  type ContentTypeFilter,
   type FallbackFilter,
   type PinnedFilter,
   type SortField,
@@ -32,6 +38,18 @@ import {
   type VisibilityFilter,
 } from './studioSoundsFilters';
 import type { StudioSoundsState } from './useStudioSoundsState';
+
+function typePillClass(id: ContentTypeFilter, selected: boolean): string {
+  const color =
+    id === 'ALL' ? 'secondary' : contentTypeBadgeColor(id as ContentTypeId);
+  return cn(
+    badgeVariants({ variant: 'pill', color }),
+    'cursor-pointer transition-[box-shadow,opacity]',
+    selected
+      ? 'ring-foreground/35 ring-offset-background ring-2 ring-offset-1'
+      : 'opacity-80 hover:opacity-100',
+  );
+}
 
 export function SoundFilters({ state }: { state: StudioSoundsState }) {
   const { t } = useTranslation('web');
@@ -108,23 +126,34 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
 
   return (
     <>
-      <div className="mb-3" data-testid="sound-type-tabs">
-        <SegmentedControl
-          aria-label={t('library.typeFilter')}
-          className="tahti-hide-scrollbar w-fit max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:[&>*]:shrink-0"
-          value={contentTypeFilter}
-          onChange={(value) => setContentTypeFilter(value)}
-          options={contentTypeFilters(t).map((filterOption) => ({
-            id: filterOption.id,
-            label:
-              filterOption.id === 'ALL'
-                ? t('library.allTypesTab')
-                : withCount(
-                    filterOption.label,
-                    facetCount('contentType', filterOption.id),
-                  ),
-          }))}
-        />
+      <div
+        className="tahti-hide-scrollbar mb-3 flex w-fit max-w-full flex-wrap gap-1.5 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:[&>*]:shrink-0"
+        role="radiogroup"
+        aria-label={t('library.typeFilter')}
+        data-testid="sound-type-tabs"
+      >
+        {contentTypeFilters(t).map((filterOption) => {
+          const selected = contentTypeFilter === filterOption.id;
+          const label =
+            filterOption.id === 'ALL'
+              ? t('library.allTypesTab')
+              : withCount(
+                  filterOption.label,
+                  facetCount('contentType', filterOption.id),
+                );
+          return (
+            <button
+              key={filterOption.id}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              className={typePillClass(filterOption.id, selected)}
+              onClick={() => setContentTypeFilter(filterOption.id)}
+            >
+              {label}
+            </button>
+          );
+        })}
       </div>
       <FilterBar
         className="mb-4"

@@ -73,50 +73,49 @@ export const badgeVariants = cva(
         color: 'inverted',
         className: 'bg-foreground text-background-secondary',
       },
-      // The tint is opaque (mixed into --background) so a pill keeps the same
-      // contrast on any surface, e.g. a selected tab; the text is mixed toward
-      // --foreground, darker on light themes and lighter on dark ones.
+      // Tint + border carry the colour; text stays on --foreground so pills
+      // clear WCAG 4.5:1 on light and dark themes (axe on Studio Sounds).
       {
         variant: 'pill',
         color: 'green',
         className:
-          'border-accent-green/60 bg-[color-mix(in_oklab,var(--accent-green)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-green-strong)_70%,var(--foreground))]',
+          'border-accent-green/60 text-foreground bg-[color-mix(in_oklab,var(--accent-green)_18%,var(--background))]',
       },
       {
         variant: 'pill',
         color: 'cyan',
         className:
-          'border-accent-cyan/60 bg-[color-mix(in_oklab,var(--accent-cyan)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-cyan-strong)_70%,var(--foreground))]',
+          'border-accent-cyan/60 text-foreground bg-[color-mix(in_oklab,var(--accent-cyan)_18%,var(--background))]',
       },
       {
         variant: 'pill',
         color: 'orange',
         className:
-          'border-accent-orange/60 bg-[color-mix(in_oklab,var(--accent-orange)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-orange-strong)_70%,var(--foreground))]',
+          'border-accent-orange/60 text-foreground bg-[color-mix(in_oklab,var(--accent-orange)_18%,var(--background))]',
       },
       {
         variant: 'pill',
         color: 'red',
         className:
-          'border-accent-red/60 bg-[color-mix(in_oklab,var(--accent-red)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-red-strong)_70%,var(--foreground))]',
+          'border-accent-red/60 text-foreground bg-[color-mix(in_oklab,var(--accent-red)_18%,var(--background))]',
       },
       {
         variant: 'pill',
         color: 'yellow',
         className:
-          'border-accent-yellow/60 bg-[color-mix(in_oklab,var(--accent-yellow)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-yellow-strong)_70%,var(--foreground))]',
+          'border-accent-yellow/60 text-foreground bg-[color-mix(in_oklab,var(--accent-yellow)_18%,var(--background))]',
       },
       {
         variant: 'pill',
         color: 'purple',
         className:
-          'border-accent-purple/60 bg-[color-mix(in_oklab,var(--accent-purple)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-purple-strong)_70%,var(--foreground))]',
+          'border-accent-purple/60 text-foreground bg-[color-mix(in_oklab,var(--accent-purple)_18%,var(--background))]',
       },
       {
         variant: 'pill',
         color: 'blue',
         className:
-          'border-accent-blue/60 bg-[color-mix(in_oklab,var(--accent-blue)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-blue-strong)_70%,var(--foreground))]',
+          'border-accent-blue/60 text-foreground bg-[color-mix(in_oklab,var(--accent-blue)_18%,var(--background))]',
       },
     ],
     defaultVariants: {

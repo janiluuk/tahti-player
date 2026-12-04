@@ -1,3 +1,11 @@
+## 2026-12-04 - Varied artwork presets + Studio type pills (0.0.513)
+
+Replaced the sixteen samey fluid-abstract `/artwork-presets/` covers with a
+more varied set; client SVG placeholders also use more palettes and shapes.
+Studio Sounds type filter (and active chips / release smart-links) show each
+content type as a coloured pill. Org ops script varies `@beta.tahti.live`
+artist page gallery/visual/accent and swaps some covers onto the new presets.
+
 ## 2026-11-25 - Artist backdrop load race (0.0.486)
 
 Artist profiles wait for their channel visual request before using the profile
