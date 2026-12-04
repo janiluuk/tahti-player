@@ -23,10 +23,10 @@ Settled for this batch (see `docs/DECISIONS.md`): party heartbeats stay ignored 
 
 ## B–H. Build / ops
 
-13. [ ] `e2e-spa-anonymous-journey` — follow-up
-14. [ ] `e2e-spa-listener-journey` — follow-up
-15. [ ] `e2e-spa-artist-journey` — follow-up
-16. [ ] `e2e-spa-admin-journey` — follow-up
+13. [x] `e2e-spa-anonymous-journey` — spa-roles e2e
+14. [x] `e2e-spa-listener-journey` — spa-roles e2e
+15. [x] `e2e-spa-artist-journey` — spa-roles e2e
+16. [x] `e2e-spa-admin-journey` — spa-roles e2e
 17. [ ] `e2e-screenshot-capture-spa` — follow-up
 18. [ ] `e2e-screenshot-atlas-html` — follow-up
 19. [x] `go-live-private-hls-tooltip`

@@ -14,9 +14,9 @@ Org half: `../tahti-org` branch `feat/next-40-slices`, tracked in its `docs/todo
 2. [ ] `vitest-isolate-false-leak-hunt`
 3. [ ] `storybook-play-census-ci`
 4. [x] `snap-build-ci-assert` — already asserted: `release-snap.yml` builds on PRs touching `snap/**`; last PR run green 2026-10-20 (run 39347992288); `snap-build-check.md` folded
-5. [ ] `vitest-shared-testcontext` (org)
-6. [ ] `openapi-zod-one-route` (org)
-7. [ ] `openapi-zod-route-gap-audit` (org)
+5. [x] `vitest-shared-testcontext` (org) — `withArtistApi` on main
+6. [x] `openapi-zod-one-route` (org) — openApiBody batches through #1185/#1186
+7. [x] `openapi-zod-route-gap-audit` (org) — audit script + triage doc on main
 
 ## B. Bundle / i18n
 
@@ -61,10 +61,10 @@ Org half: `../tahti-org` branch `feat/next-40-slices`, tracked in its `docs/todo
 
 ## H. SPA e2e + polish
 
-31. [ ] `e2e-spa-anonymous-journey`
-32. [ ] `e2e-spa-listener-journey`
-33. [ ] `e2e-spa-artist-journey`
-34. [ ] `e2e-spa-admin-journey`
+31. [x] `e2e-spa-anonymous-journey` — `e2e/use-cases-spa-roles.spec.ts` (shipped Next 30)
+32. [x] `e2e-spa-listener-journey` — same spa-roles + listener role specs
+33. [x] `e2e-spa-artist-journey` — same spa-roles artist coverage
+34. [x] `e2e-spa-admin-journey` — same spa-roles admin coverage
 35. [ ] `e2e-screenshot-capture-spa` (org)
 36. [ ] `e2e-screenshot-atlas-html` (org)
 37. [ ] `green-room-panel-heading-dedupe` — deferred: no heading defect found in `GreenRoomView`, `GreenRoomSessionPanel` or `BroadcastPanel` (each step name matches its panel title like the other Go Live panels); needs a screenshot of the duplicate
