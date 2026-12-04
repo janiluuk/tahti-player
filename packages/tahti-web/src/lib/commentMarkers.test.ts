@@ -22,8 +22,19 @@ describe('buildCommentMarkers', () => {
         seconds: 65,
         label: '1:05 · Aino: love this break',
         count: 1,
+        authorDisplayName: 'Aino',
+        authorUsername: 'aino',
+        authorAvatarUrl: null,
+        text: 'love this break',
       },
     ]);
+  });
+
+  it('picks a stable accent colour per author', async () => {
+    const { commentAuthorAccent } = await import('./commentMarkers');
+    const accent = commentAuthorAccent('aino');
+    expect(accent).toMatch(/^var\(--color-accent-/);
+    expect(commentAuthorAccent('aino')).toBe(accent);
   });
 
   it('groups comments within 1.5% of the track and skips untimed ones', () => {

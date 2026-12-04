@@ -17,6 +17,7 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 | partial | [first-100-users-infra.md](first-100-users-infra.md) | Verified on vimage 2026-11-02: rate limits fail closed, disk fine; backup restore test + vimage6 push fixed in tahti-org#1042; left: leaked restore containers, MinIO mirror + DR alias |
 | partial | [yaniho-sets-covers.md](yaniho-sets-covers.md) | 183 DJ_SET on yaniho (Sounds Type filter OK); left: owner DJ_SET_SERIES style, public-read covers, ops artwork re-fetch |
 | partial | [hearthis-import-embeds-originals.md](hearthis-import-embeds-originals.md) | CLI import-embeds hardened; left: merge org DJ_SET-preserve localize + live yaniho run |
+| open    | [track-comment-timeline-bubbles.md](track-comment-timeline-bubbles.md) | Timed comments as waveform avatar bubbles; side list untimed + colour accent only |
 | blocked | [fan-live-chat-discoverable.md](fan-live-chat-discoverable.md) | Live verify Centrifugo Send on brand-new channel — playbook ready |
 
 ## Next 50 slices

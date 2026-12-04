@@ -107,8 +107,8 @@ export const ArrivesAfterFirstPaint: Story = {
     toast.dismiss();
 
     await step('the inbox loads with a sticky notice', async () => {
-      useNotificationInboxStore.setState({ items: [NOTICE], loaded: true });
       await waitFor(() => {
+        useNotificationInboxStore.setState({ items: [NOTICE], loaded: true });
         expect(useNotificationInboxStore.getState().loaded).toBe(true);
         expect(useNotificationInboxStore.getState().items).toHaveLength(1);
       });

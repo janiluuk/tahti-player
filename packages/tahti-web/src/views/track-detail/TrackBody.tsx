@@ -12,6 +12,7 @@ import { PageEmpty } from '../../components/PageStates';
 import { ReleaseTrackStemsList } from '../../components/ReleaseTrackStemsList';
 import { TrackAudience } from '../../components/TrackAudience';
 import { cn } from '../../lib/cn';
+import { commentAuthorAccent } from '../../lib/commentMarkers';
 import { placeholderArtworkUrl } from '../../lib/placeholderArt';
 import { formatDuration } from '../../lib/playableToTrack';
 import { soundIdFromPlayableId } from '../../lib/soundId';
@@ -141,53 +142,50 @@ export function TrackBody({
             <h2 className="mb-4 text-sm font-semibold tracking-wide uppercase">
               {t('trackBody.comments')}
             </h2>
-            {comments.length === 0 ? (
-              <PageEmpty
-                title={t('trackDetail.commentsEmptyTitle')}
-                description={t('trackDetail.commentsEmptyDescription')}
-                action={
-                  !commentsEnabled ? undefined : user ? (
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      onClick={() => composerRef.current?.focus()}
-                    >
-                      <MessageSquarePlus size={16} aria-hidden />
-                      {t('emptyActions.beFirstToComment')}
-                    </Button>
-                  ) : (
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      onClick={() => openAuth('login')}
-                    >
-                      {t('channelComments.logInToComment')}
-                    </Button>
-                  )
-                }
-              />
-            ) : (
-              <ul className="flex flex-col gap-4">
-                {comments.map((comment) => {
-                  const parsed = parseTimedComment(comment.body);
-                  const cueSeconds = parsed.seconds;
-                  return (
+            {(() => {
+              const sideComments = comments.filter(
+                (comment) => parseTimedComment(comment.body).seconds == null,
+              );
+              if (sideComments.length === 0) {
+                return (
+                  <PageEmpty
+                    title={t('trackDetail.commentsEmptyTitle')}
+                    description={
+                      comments.length > 0
+                        ? t('trackBody.timedCommentsOnWaveform')
+                        : t('trackDetail.commentsEmptyDescription')
+                    }
+                    action={
+                      !commentsEnabled ? undefined : user ? (
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          onClick={() => composerRef.current?.focus()}
+                        >
+                          <MessageSquarePlus size={16} aria-hidden />
+                          {t('emptyActions.beFirstToComment')}
+                        </Button>
+                      ) : (
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          onClick={() => openAuth('login')}
+                        >
+                          {t('channelComments.logInToComment')}
+                        </Button>
+                      )
+                    }
+                  />
+                );
+              }
+              return (
+                <ul className="flex flex-col gap-4">
+                  {sideComments.map((comment) => (
                     <CommentItem
                       key={comment.id}
                       comment={comment}
-                      text={parsed.text}
-                      meta={
-                        parsed.timestamp && cueSeconds != null ? (
-                          <Button
-                            variant="text"
-                            size="sm"
-                            className="text-primary-strong tabular-nums"
-                            onClick={() => jumpTo(cueSeconds)}
-                          >
-                            {parsed.timestamp}
-                          </Button>
-                        ) : null
-                      }
+                      text={parseTimedComment(comment.body).text}
+                      accentColor={commentAuthorAccent(comment.authorUsername)}
                       onDelete={
                         canDeleteComment(comment)
                           ? () => setPendingDeleteId(comment.id)
@@ -195,10 +193,10 @@ export function TrackBody({
                       }
                       deleting={deletingCommentId === comment.id}
                     />
-                  );
-                })}
-              </ul>
-            )}
+                  ))}
+                </ul>
+              );
+            })()}
             {commentsEnabled && user ? (
               <div className="mt-4">
                 <CommentComposer

@@ -6469,7 +6469,8 @@
     },
     "trackBody": {
       "comments": "Comments",
-      "collections": "Collections"
+      "collections": "Collections",
+      "timedCommentsOnWaveform": "Timed comments sit as bubbles on the waveform above. Leave a note here without a timestamp."
     },
     "referrerSources": {
       "whereListenersCameFrom": "Where listeners came from",

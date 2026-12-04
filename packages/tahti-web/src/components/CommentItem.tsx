@@ -1,10 +1,11 @@
 import { Trash2Icon } from 'lucide-react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, MediaArtwork } from '@tahti-player/ui';
 
 import type { TrackComment } from '../api/types';
+import { cn } from '../lib/cn';
 import { placeholderArtworkUrl } from '../lib/placeholderArt';
 import { useAuthStore } from '../stores/authStore';
 import { ListingDate } from './ListingDate';
@@ -19,6 +20,9 @@ export function CommentItem({
   meta,
   onDelete,
   deleting,
+  className,
+  style,
+  accentColor,
 }: {
   comment: TrackComment;
   /** Body to show when the caller has stripped markup (e.g. a timestamp). */
@@ -27,24 +31,47 @@ export function CommentItem({
   meta?: ReactNode;
   onDelete?: () => void;
   deleting?: boolean;
+  className?: string;
+  style?: CSSProperties;
+  /** Coloured left edge for side-panel comments. */
+  accentColor?: string;
 }) {
   const { t } = useTranslation('web');
   const viewerUsername = useAuthStore((s) => s.user?.username);
   const isOwn = viewerUsername === comment.authorUsername;
   return (
-    <li className="flex gap-3">
-      <MediaArtwork
-        src={
-          comment.authorAvatarUrl ??
-          placeholderArtworkUrl(comment.authorUsername)
-        }
-        alt=""
-        size="sm"
-        className="rounded-full"
-      />
+    <li
+      className={cn(
+        'flex gap-3',
+        accentColor && 'rounded-r-lg border-l-4 pl-3',
+        className,
+      )}
+      style={{
+        ...style,
+        ...(accentColor ? { borderLeftColor: accentColor } : null),
+      }}
+      data-testid={accentColor ? 'side-comment' : undefined}
+    >
+      <span
+        className={cn('inline-flex rounded-full', accentColor && 'p-0.5')}
+        style={accentColor ? { backgroundColor: accentColor } : undefined}
+      >
+        <MediaArtwork
+          src={
+            comment.authorAvatarUrl ??
+            placeholderArtworkUrl(comment.authorUsername)
+          }
+          alt=""
+          size="sm"
+          className="rounded-full"
+        />
+      </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-2">
-          <span className="text-sm font-semibold">
+          <span
+            className="text-sm font-semibold"
+            style={accentColor ? { color: accentColor } : undefined}
+          >
             {comment.authorDisplayName}
           </span>
           {meta}

@@ -1,9 +1,8 @@
-import { MessageCircleIcon } from 'lucide-react';
-
 import { useTranslation } from '@tahti-player/i18n';
-import { Button, Tooltip, Waveform } from '@tahti-player/ui';
+import { Button, MediaArtwork, Tooltip, Waveform } from '@tahti-player/ui';
 
 import { cn } from '../lib/cn';
+import { commentAuthorAccent } from '../lib/commentMarkers';
 import { formatDuration } from '../lib/playableToTrack';
 import { useDominantColor } from '../lib/useDominantColor';
 import { usePlayerStore } from '../stores/playerStore';
@@ -14,8 +13,15 @@ export type PlayerWaveformProps = {
   height?: number;
   className?: string;
   trackId?: string;
-  /** Timed comments; with a `label` each becomes a button that seeks. */
-  markers?: Array<{ fraction: number; label?: string; count?: number }>;
+  /** Timed comments; with a `label` each becomes an avatar bubble that seeks. */
+  markers?: Array<{
+    fraction: number;
+    label?: string;
+    count?: number;
+    authorUsername?: string;
+    authorAvatarUrl?: string | null;
+    text?: string;
+  }>;
   onSeek?: (fraction: number) => void;
   /** Accessible name, e.g. the track title; defaults to "Waveform". */
   label?: string;
@@ -70,7 +76,7 @@ export function PlayerWaveform({
   };
 
   return (
-    <div className="relative w-full" data-track-id={trackId}>
+    <div className="relative w-full pt-5" data-track-id={trackId}>
       <Waveform
         peaks={resolvedPeaks}
         durationSec={totalDuration}
@@ -86,27 +92,28 @@ export function PlayerWaveform({
       />
       {markers?.map((marker, index) => {
         const left = `${Math.min(100, Math.max(0, marker.fraction)) * 100}%`;
-        const icon = (
-          <MessageCircleIcon size={12} className="fill-current" aria-hidden />
-        );
+        const accent = marker.authorUsername
+          ? commentAuthorAccent(marker.authorUsername)
+          : 'var(--color-accent-yellow)';
+        const seed = marker.authorUsername ?? `marker-${index}`;
         if (!marker.label) {
           return (
             <span
               key={`marker-${index}`}
-              className={cn(
-                'text-accent-yellow-strong pointer-events-none absolute top-0',
-                '-translate-x-1/2 -translate-y-1/4 drop-shadow',
-              )}
+              className="pointer-events-none absolute top-0 -translate-x-1/2"
               style={{ left }}
             >
-              {icon}
+              <span
+                className="block size-5 rounded-full border-2 border-white/90 shadow"
+                style={{ backgroundColor: accent }}
+              />
             </span>
           );
         }
         return (
           <span
             key={`marker-${marker.fraction}-${index}`}
-            className="absolute top-0 z-10 -translate-x-1/2 -translate-y-1/2"
+            className="absolute top-0 z-10 -translate-x-1/2"
             style={{ left }}
           >
             <Tooltip content={marker.label} side="top" multiline>
@@ -117,10 +124,21 @@ export function PlayerWaveform({
                   label: marker.label,
                 })}
                 data-testid="waveform-comment-marker"
-                className="text-accent-yellow-strong relative size-6 justify-center rounded-full p-0 drop-shadow"
+                className={cn(
+                  'relative size-7 justify-center rounded-full p-0',
+                  'ring-2 ring-offset-1 ring-offset-black/40 transition-transform hover:scale-110',
+                  'shadow-[0_2px_8px_rgba(0,0,0,0.35)]',
+                )}
+                style={{ ['--tw-ring-color' as string]: accent }}
                 onClick={() => handleSeek(marker.fraction)}
               >
-                {icon}
+                <MediaArtwork
+                  src={marker.authorAvatarUrl ?? undefined}
+                  seed={seed}
+                  alt=""
+                  size="sm"
+                  className="size-7 min-w-7 rounded-full"
+                />
                 {marker.count && marker.count > 1 ? (
                   <span className="bg-background text-foreground absolute -top-1 -right-1 rounded-full px-1 text-[9px] leading-tight font-semibold">
                     {marker.count}

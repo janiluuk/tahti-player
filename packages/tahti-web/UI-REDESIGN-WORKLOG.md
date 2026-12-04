@@ -1,3 +1,8 @@
+## 2026-12-04 - Track comment bubbles on the waveform (0.0.516)
+
+Timed comments are avatar bubbles on the track waveform (author colour ring).
+The side Comments list shows only untimed notes, each with a colour accent.
+
 ## 2026-12-04 - Link page Julkaisut + beta artist style packs (0.0.515)
 
 Artist link page section rename: FI Äänet→Julkaisut, EN Sounds→Releases (and

@@ -27,8 +27,18 @@ describe('PlayerWaveform', () => {
         label="First Light"
         onSeek={onSeek}
         markers={[
-          { fraction: 0.2, label: '0:40 · 2 comments', count: 2 },
-          { fraction: 0.6, label: '2:00 · Aino: nice' },
+          {
+            fraction: 0.2,
+            label: '0:40 · 2 comments',
+            count: 2,
+            authorUsername: 'aino',
+          },
+          {
+            fraction: 0.6,
+            label: '2:00 · Aino: nice',
+            authorUsername: 'aino',
+            text: 'nice',
+          },
         ]}
       />,
     );
