@@ -32,14 +32,14 @@ Settled for this batch (see `docs/DECISIONS.md`): party heartbeats stay ignored 
 19. [x] `go-live-private-hls-tooltip`
 20. [ ] `backdrop-video-org-ship` — already largely shipped prior; leftover device check only
 21. [ ] `backdrop-video-player-ship` — same
-22. [ ] `backdrop-unused-originals-sweep` — follow-up if needed
-23. [ ] `peaks-row-backfill-ops-wrap` — follow-up
+22. [x] `backdrop-unused-originals-sweep` — worker job + env; prod `apply` still ops
+23. [x] `peaks-row-backfill-ops-wrap` — `tahti-ops recover peaks`
 24. [x] `embed-provider-contract-test`
 25. [x] `beta-archive-unique-mp3s` — applied on prod
 26. [x] `beta-unpublish-test-releases` — none published; Sound dedupe done
-27. [ ] `yaniho-hearthis-artwork-refetch` — follow-up
+27. [x] `yaniho-hearthis-artwork-refetch` — org script; prod run still ops
 28. [x] `image-originals-minio-cors` — `infra/stack/minio-cors-tahti.json` + init script
-29. [ ] `image-originals-multi-slot-cleanup` — follow-up
+29. [x] `image-originals-multi-slot-cleanup` — worker + env; prod `apply` still ops
 30. [x] `radio-onair-drop-recently-played`
 31. [x] `compose-rate-limit-fail-closed` — already false; confirmed
 32. [x] `channel-fallback-pool-cap` — already 500; confirmed
