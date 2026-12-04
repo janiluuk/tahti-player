@@ -34,7 +34,6 @@ Split out of [next-50.md](next-50.md). One file per slice. The parent file stays
 | open    | [embed-downloads-product-call.md](embed-downloads-product-call.md) | Decide whether an embed offers downloads |
 | open    | [fans-chat-live-verify.md](fans-chat-live-verify.md) | Verify Fans Chat on the hub after merge |
 | partial | [listener-world-map-compact.md](listener-world-map-compact.md) | Compact choropleth listener map; left: live Studio visual check |
-| partial | [track-hero-artwork-actions.md](track-hero-artwork-actions.md) | Track page: big cover left + unified icon actions; left: Storybook visual check |
 
 ## Next 40 slices
 
@@ -79,9 +78,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open    | [pattern-detection-grants-ui.md](pattern-detection-grants-ui.md) | Board grant preview anomaly chips + PATTERN_FRAUD_ALERT activity; left: org notify + formal appeal API |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
 | open    | [next-50-batch-2026-12.md](next-50-batch-2026-12.md) | New Next 50 engineering batch (2026-12): decisions, appeal, CI/e2e, media, ops scripts, retention |
-| partial | [next-30-batch-2026-12.md](next-30-batch-2026-12.md) | Next 30 after 0.0.511: SPA e2e/Studio i18n/CSRF + org OpenAPI/TestContext/private-HLS spike (30b); fold when 30b merges |
-| partial | [next-30b-batch-2026-12.md](next-30b-batch-2026-12.md) | Next 30b: chart exclusions, OpenAPI gap audit, TestContext, private HLS spike; left: more OpenAPI routes, retention, live checks |
-| partial | [next-30c-batch-2026-12.md](next-30c-batch-2026-12.md) | Next 30c (0.0.518): city events published daily from Helsinki and Espoo calendars, appeals UI + notices, linked-collection notice; all 30 built, fold when tahti-org#1181 and #2244 merge |
+| open    | [next-30d-batch-2026-12.md](next-30d-batch-2026-12.md) | Next 30d: private HLS prototype, image re-crop leftovers, MinIO asserts, live checks |
 | partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Engine DJ + playlist files + virtualized facets (0.0.514); left: release scroll check, Rekordbox master.db |
 | partial | [next-40-batch-2026-12.md](next-40-batch-2026-12.md) | Next 40 engineering batch (2026-12): 16 of 40 slices shipped (docs, scripts, ops wraps, org defaults); left: SPA e2e ports, Studio i18n split, OpenAPI/TestContext, retention worker |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
