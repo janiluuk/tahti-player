@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Adding a Spotify or SoundCloud playlist to Listen is one tap after you connect the account: your playlists appear in Add widget, and a paste link still works with the name filled in for you.',
           'Discover → Events fills up with hundreds of upcoming concerts and gigs in Helsinki, Espoo and Vantaa, picked up every night from the cities’ own event calendars. Each one says which calendar it came from and links to the organiser’s page for tickets.',
           'A Who posted it filter on Discover → Events shows everything, only Tahti artists’ own events, or only the city listings, and the Coming up row always puts artists’ shows first.',
           'An empty chart now says whether nothing was played this week or your genre and type filters simply match nothing, so it never looks broken.',

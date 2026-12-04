@@ -3686,7 +3686,12 @@
       "trackCount_one": "{{count}} track",
       "trackCount_other": "{{count}} tracks",
       "add": "Add",
-      "added": "Added {{name}} to Listen"
+      "added": "Added {{name}} to Listen",
+      "connect": "Connect {{service}}",
+      "connectHint": "Connect {{service}} once to pick from your playlists here.",
+      "notConfigured": "{{service}} is not set up on this server yet.",
+      "orPaste": "Or paste a link",
+      "filterPlaylists": "Filter playlists"
     },
     "tooltips": {
       "undoCtrlZ": "Undo (Ctrl+Z)",
@@ -10061,7 +10066,8 @@
       "title": "Add a playlist or artist from Spotify",
       "link": "Playlist or artist link",
       "linkedArtist": "Your linked Spotify artist",
-      "yourArtist": "Your Spotify artist"
+      "yourArtist": "Your Spotify artist",
+      "yourPlaylists": "Your Spotify playlists"
     },
     "governanceGuide": {
       "documentsTitle": "Documents",
