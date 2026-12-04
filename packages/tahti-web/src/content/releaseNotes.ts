@@ -40,12 +40,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.514',
+    version: '0.0.515',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'On an artist’s short link page, the track section is called Releases (Julkaisut in Finnish) instead of Sounds / Äänet.',
+          'Demo beta artist pages each use a different layout, colour scheme and stage style, so browsing them no longer feels like the same page with a new name.',
           'The track page puts a larger cover on the left and keeps like, share, add and the other actions as matching icon buttons beside play, so the player reads as one row instead of a scatter of controls.',
           'Default and demo covers are a more varied set of artwork, so artist pages and track grids no longer look like the same abstract blob repeated.',
           'Joining is clearer: after Create account the form turns into a Check your email note with a Resend button, the web address made from your name keeps Finnish letters readable (Äänitys becomes aanitys) and can be edited, and a sign-in blocked by an unverified email offers to send the link again.',

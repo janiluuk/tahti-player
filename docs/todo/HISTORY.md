@@ -1,3 +1,7 @@
+## 2026-12-04 — Link page Julkaisut + richer beta artist styles (0.0.515)
+
+Player: link page `sounds` label FI Äänet→Julkaisut / EN Sounds→Releases (+ hints). Org script `vary-beta-artist-pages.ts` expanded with six style packs (`pageLayoutJson`, overlay, `artistBlockVisibilityJson`, fuller colour schemes, BLOOM on alternate artists); `--apply` on prod for all 16 `@beta.tahti.live` channels.
+
 ## 2026-12-04 — Varied artwork presets + beta artist pages (0.0.513)
 
 Player #2238: sixteen distinct `/artwork-presets/` covers, richer SVG placeholders, Studio Sounds type pills (Badge pill text on `--foreground` for axe). Org #1175 + prod `--apply`: 16 `@beta.tahti.live` channels got distinct gallery/visual/accent mixes and rotated preset covers. Deployed to beta.tahti.live.
