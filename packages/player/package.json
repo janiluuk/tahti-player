@@ -1,6 +1,6 @@
 {
   "name": "@tahti-player/player",
-  "version": "1.47.430",
+  "version": "1.47.431",
   "private": true,
   "type": "module",
   "scripts": {
