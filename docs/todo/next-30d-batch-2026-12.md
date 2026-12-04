@@ -28,8 +28,8 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 
 ## D. MinIO / ops asserts
 
-12. [ ] `minio-cors-prod-assert` (org)
-13. [ ] `minio-dr-prod-assert` (org)
+12. [ ] `minio-cors-prod-assert` (org) — script ready (`tahti-ops check minio-cors`); run on prod
+13. [ ] `minio-dr-prod-assert` (org) — script ready (`tahti-ops check minio-dr`); run on prod
 14. [ ] `first-100-leaked-restore-containers` (org) — leftover from first-100-users-infra
 
 ## E. OpenAPI / DX follow-ups
