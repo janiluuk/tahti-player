@@ -20,6 +20,11 @@ import {
 } from '@tahti-player/ui';
 
 import {
+  fetchLinkedFallbackCollection,
+  unlinkFallbackCollection,
+  type LinkedFallbackCollection,
+} from '../api/channel-fallback-collection';
+import {
   createStudioCollection,
   deleteStudioCollection,
   fetchEditorSource,
@@ -37,6 +42,7 @@ import {
 } from '../api/studio-extras';
 import type { StudioCollection, StudioRelease } from '../api/studio-types';
 import { toastWithUndo } from '../lib/undoToast';
+import { useAuthStore } from '../stores/authStore';
 import { usePlayerStore } from '../stores/playerStore';
 import { ChannelRotationEditor } from './ChannelRotationEditor';
 import { PageError } from './PageStates';
@@ -71,6 +77,8 @@ export const ChannelRadioPlaylistPanel: FC = () => {
   const [activeTab, setActiveTab] = useState<'programme' | 'rotation'>(
     'programme',
   );
+  const channelSlug = useAuthStore((state) => state.user?.channel?.slug);
+  const [linked, setLinked] = useState<LinkedFallbackCollection | null>(null);
   const play = usePlayerStore((state) => state.play);
   const previewCurrentId = usePlayerStore((state) => state.currentId);
   const previewStatus = usePlayerStore((state) => state.status);
@@ -133,6 +141,34 @@ export const ChannelRadioPlaylistPanel: FC = () => {
   useEffect(() => {
     reload();
   }, []);
+
+  useEffect(() => {
+    if (!channelSlug) {
+      return;
+    }
+    let cancelled = false;
+    void fetchLinkedFallbackCollection(channelSlug).then((next) => {
+      if (!cancelled) {
+        setLinked(next);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [channelSlug]);
+
+  const unlink = async () => {
+    if (!channelSlug) {
+      return false;
+    }
+    const result = await unlinkFallbackCollection(channelSlug);
+    if (!result.ok) {
+      toast.error(result.error);
+      return false;
+    }
+    setLinked(null);
+    return true;
+  };
 
   const rotation = useMemo(
     () =>
@@ -267,6 +303,9 @@ export const ChannelRadioPlaylistPanel: FC = () => {
       return;
     }
     applyProgramme(result.data);
+    if (linked) {
+      await unlink();
+    }
     toast.success(
       t('toasts.radioPlaylistApplied', {
         name: data.name,
@@ -423,6 +462,37 @@ export const ChannelRadioPlaylistPanel: FC = () => {
           />
         </div>
       </header>
+
+      {linked ? (
+        <div
+          role="status"
+          data-testid="linked-fallback-collection"
+          className="border-border bg-accent-orange/10 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 text-sm sm:px-5"
+        >
+          <p className="min-w-0">
+            {t('radioPlaylist.linkedCollection', {
+              name: linked.name,
+              tracks: linked.trackCount,
+            })}
+          </p>
+          <Button
+            size="sm"
+            variant="secondary"
+            disabled={busy}
+            onClick={() => {
+              setBusy(true);
+              void unlink().then((ok) => {
+                setBusy(false);
+                if (ok) {
+                  toast.success(t('radioPlaylist.linkedCollectionCleared'));
+                }
+              });
+            }}
+          >
+            {t('radioPlaylist.unlinkCollection')}
+          </Button>
+        </div>
+      ) : null}
 
       <Tabs.Root
         selectedIndex={activeTab === 'rotation' ? 1 : 0}

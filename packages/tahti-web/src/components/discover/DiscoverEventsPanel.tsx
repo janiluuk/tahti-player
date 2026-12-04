@@ -6,6 +6,7 @@ import { Badge, Button, ButtonLink, MediaArtwork } from '@tahti-player/ui';
 
 import type { UpcomingEvent } from '../../api/upcoming-events';
 import { cn } from '../../lib/cn';
+import { eventHostLabel } from '../../lib/eventSource';
 import { formatScheduleWindow } from '../../lib/scheduleTime';
 import { useAuthModalStore } from '../../stores/authModalStore';
 import { useAuthStore } from '../../stores/authStore';
@@ -15,6 +16,7 @@ import { upcomingEventPlace } from '../events/UpcomingEventCard';
 import { PageEmpty, PageError, PageLoading } from '../PageStates';
 import { DiscoverEventsFilterBar } from './DiscoverEventsFilterBar';
 import type { EventsFilters } from './eventFilters';
+import { ImportCityEventsButton } from './ImportCityEventsButton';
 import { useDiscoverEvents } from './useDiscoverEvents';
 
 export function DiscoverEventCard({
@@ -65,7 +67,7 @@ export function DiscoverEventCard({
           </Link>
         </h3>
         <p className="text-foreground-secondary truncate text-xs">
-          {event.artistDisplayName}
+          {eventHostLabel(event)}
         </p>
         <p className="text-foreground-secondary flex items-center gap-1.5 text-xs">
           <CalendarDaysIcon size={14} aria-hidden />
@@ -132,6 +134,7 @@ export function DiscoverEventsPanel({
             {t('discoverEvents.signInToPost')}
           </p>
         )}
+        {user?.isBoard ? <ImportCityEventsButton /> : null}
       </header>
       <DiscoverEventsFilterBar state={state} />
       {loaded === null ? (

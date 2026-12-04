@@ -326,7 +326,9 @@ function SoulseekConfigureDialog({
                 </Button>
                 <p
                   role="status"
-                  className={testError ? 'text-accent-red text-sm' : 'text-sm'}
+                  className={
+                    testError ? 'text-accent-red-strong text-sm' : 'text-sm'
+                  }
                 >
                   {lifecycle.test.status === 'passed'
                     ? t('soulseekCard.testPassed')

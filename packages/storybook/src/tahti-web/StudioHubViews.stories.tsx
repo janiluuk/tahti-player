@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { StudioAppealsView } from '@tahti-web/views/studio/StudioAppealsView';
 import { StudioBroadcastView } from '@tahti-web/views/studio/StudioBroadcastView';
 import { StudioChatView } from '@tahti-web/views/studio/StudioChatView';
 import { StudioFansView } from '@tahti-web/views/studio/StudioFansView';
@@ -47,13 +48,30 @@ export const Fans: Story = {
       '/studio/audience?tab=tiers',
       '/studio/audience?tab=store',
       '/studio/audience',
-      '/help/earnings',
+      '/studio/appeals',
     ]);
     await expect(
       canvas.queryByRole('heading', {
         name: /^Recent messages$|^Viimeisimmät viestit$/,
       }),
     ).toBeNull();
+  },
+};
+
+export const Appeals: Story = {
+  decorators: [withTahtiRouter('/studio/appeals?code=EVEN_INTERVALS')],
+  render: () => <StudioAppealsView />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      await canvas.findByRole('heading', { name: /^Appeals$|^Valitukset$/ }),
+    ).toBeInTheDocument();
+    await expect(
+      await canvas.findByText(/A radio show played the track/),
+    ).toBeInTheDocument();
+    await expect(
+      canvas.getByRole('button', { name: /^Send appeal$|^Lähetä valitus$/ }),
+    ).toBeDisabled();
   },
 };
 

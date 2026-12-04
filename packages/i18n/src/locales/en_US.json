@@ -1496,7 +1496,11 @@
         "randomTrack": "One track at random from the genres you pick",
         "upcomingEvents": "Gigs, release shows and streams coming up"
       },
-      "emptyEvents": "No upcoming events yet."
+      "emptyEvents": "No upcoming events yet.",
+      "emptyChartWeek": "Nothing has been played this week yet.",
+      "emptyChartWeekFiltered": "Nothing in these genres or types was played this week. Try clearing the filters.",
+      "emptyChartAllTime": "No plays counted yet.",
+      "emptyChartAllTimeFiltered": "No tracks in these genres or types have plays yet. Try clearing the filters."
     },
     "discoverParties": {
       "startParty": "Start a party",
@@ -2513,7 +2517,8 @@
       "contentReports": "Content reports",
       "featureRequests": "Feature requests",
       "missedShows": "Missed shows",
-      "themes": "Themes"
+      "themes": "Themes",
+      "appeals": "Appeals"
     },
     "radioStation": {
       "notFoundTitle": "Station not found",
@@ -3426,8 +3431,8 @@
       "storeDescription": "What is for sale on your channel page, and your track sales.",
       "earningsTitle": "Earnings",
       "earningsDescription": "Subscribers, orders, payouts, grants and the Stripe account.",
-      "grantAppealTitle": "Grant flag help",
-      "grantAppealDescription": "How pattern flags work and how to reach the board if one looks wrong."
+      "grantAppealTitle": "Appeal a download flag",
+      "grantAppealDescription": "Answer a flag on your downloads and follow the board's decision."
     },
     "studioBranding": {
       "replaceGalleryTitle": "Replace all {{count}} existing gallery images?",
@@ -4205,7 +4210,10 @@
       "playClipsBetweenPrograms": "Play clips between programs",
       "includeActiveClipsFromThe": "Add enabled station IDs, voice links and announcements between program items.",
       "manageClips": "Manage clips",
-      "saveSettings": "Save settings"
+      "saveSettings": "Save settings",
+      "linkedCollection": "Your 24/7 radio plays the collection “{{name}}” ({{tracks}} tracks), linked earlier. The rotation below only plays after you unlink it.",
+      "unlinkCollection": "Unlink and play this rotation",
+      "linkedCollectionCleared": "Unlinked. Your 24/7 radio plays the rotation below."
     },
     "studioStripe": {
       "fanSubOrdersStillAppear": "Fan-sub orders still appear under Audience. Turn Stripe on to connect a payout account and open the Express dashboard.",
@@ -11449,7 +11457,11 @@
       "noMatchDescription": "Try another city, venue or search.",
       "clear": "Clear filters",
       "pastEmptyTitle": "No past events",
-      "pastEmptyDescription": "Nothing happened in the last 92 days."
+      "pastEmptyDescription": "Nothing happened in the last 92 days.",
+      "hosted": "Who posted it",
+      "hostedAll": "All",
+      "hostedArtists": "Tahti artists",
+      "hostedListings": "City listings"
     },
     "oauthLogin": {
       "continueWithGoogle": "Continue with Google",
@@ -12055,6 +12067,21 @@
       "exitLoop": "Exit loop {{name}}",
       "remove": "Remove {{name}}",
       "looping": "Looping {{range}}"
+    },
+    "eventSource": {
+      "helsinki": "City of Helsinki event calendar",
+      "espoo": "City of Espoo event calendar",
+      "other": "Imported listing",
+      "note": "Listed from the {{source}}. Check times and tickets on the organiser's page.",
+      "organiserPage": "Organiser's page",
+      "hideListing": "Hide this listing",
+      "showListing": "Show it again",
+      "boardHint": "Board: hide an imported listing that doesn't belong on Tahti. The daily import won't bring it back.",
+      "hiddenNote": "Hidden from every public list. Only the board can still open this page.",
+      "hiddenToast": "Listing hidden",
+      "shownToast": "Listing shown again",
+      "importNow": "Import city events now",
+      "importQueued": "Import started. New listings show up in a minute or two."
     }
   },
   "studioEditor": {

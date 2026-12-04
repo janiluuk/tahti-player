@@ -29,6 +29,18 @@ afterEach(() => {
 });
 
 describe('AdminTopListsView', () => {
+  it('names the accounts kept off public charts', async () => {
+    fetchAdminTopLists.mockResolvedValue({
+      data: [],
+      meta: { source: 'api' },
+      excludedUsernames: ['yaniho'],
+    });
+    await renderWithRouter(<AdminTopListsView />);
+    expect(await screen.findByTestId('top-lists-excluded')).toHaveTextContent(
+      'Kept off every public chart and Tahti Selects: @yaniho.',
+    );
+  });
+
   it('shows a PageError with retry when the API fails', async () => {
     fetchAdminTopLists.mockResolvedValue({
       data: [],

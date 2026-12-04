@@ -1805,5 +1805,32 @@
     "addToRelease": "Add to a release or playlist",
     "goLive": "Go live",
     "dismiss": "Dismiss"
+  },
+  "studioAppeals": {
+    "title": "Appeals",
+    "subtitle": "If the daily download check flagged your channel and you think it got it wrong, tell the board what happened. You'll get a notification when they decide.",
+    "formTitle": "Appeal a flag",
+    "codeLabel": "Which flag",
+    "codes": {
+      "BATCH_ACCOUNTS": "Many new accounts downloading at once",
+      "EVEN_INTERVALS": "Downloads at suspiciously even intervals",
+      "NETWORK_CLUSTERS": "Many downloads from the same network",
+      "RECIPROCAL_RINGS": "Artists downloading each other's tracks in a ring"
+    },
+    "bodyLabel": "What happened",
+    "bodyPlaceholder": "For example: a radio show played the track and asked listeners to download it.",
+    "submit": "Send appeal",
+    "sent": "Sent. The board has been told.",
+    "alreadyOpen": "You already have an open appeal for this flag. The board will answer it first.",
+    "listTitle": "Your appeals",
+    "empty": "No appeals yet",
+    "loading": "Loading appeals",
+    "boardNote": "Board's note:",
+    "status": {
+      "OPEN": "Waiting",
+      "REVIEWING": "Under review",
+      "ACTIONED": "Upheld",
+      "DISMISSED": "Flag kept"
+    }
   }
 }

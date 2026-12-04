@@ -12,11 +12,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MediaArtworkDefaultProvider } from '@tahti-player/ui';
 
+import * as listings from '../../api/admin/admin-event-listings';
 import {
   fetchEventCalendar,
   type CalendarEvent,
 } from '../../api/event-calendar';
 import { normalizeEvent } from '../../api/events';
+import { matchesHosted } from '../../lib/eventSource';
 import { useAuthModalStore } from '../../stores/authModalStore';
 import { useAuthStore } from '../../stores/authStore';
 import { renderWithRouter } from '../../test/renderWithRouter';
@@ -69,11 +71,13 @@ const club = row('evt-c', 'Club night', 17, {
   location: 'Helsinki, Finland',
 });
 
+/** "All" asks for artists' events and city listings separately, so every
+ * window change makes two calls. */
 function serve(items: CalendarEvent[], reason?: string) {
-  vi.mocked(fetchEventCalendar).mockResolvedValue({
-    data: items,
+  vi.mocked(fetchEventCalendar).mockImplementation(async (params) => ({
+    data: items.filter((item) => matchesHosted(item, params.hosted ?? 'all')),
     meta: reason ? { source: 'api', reason } : { source: 'api' },
-  });
+  }));
 }
 
 function lastWindow() {
@@ -179,7 +183,7 @@ describe('DiscoverEventsPanel', () => {
       from: TODAY,
       to: new Date(2030, 6, 1).getTime(),
     });
-    expect(fetchEventCalendar).toHaveBeenCalledTimes(3);
+    expect(fetchEventCalendar).toHaveBeenCalledTimes(6);
   });
 
   it('shows past events from the last 92 days newest first, marked as past', async () => {
@@ -272,7 +276,62 @@ describe('DiscoverEventsPanel', () => {
     expect(within(calendar).getByText('Rooftop closing set')).toBeTruthy();
     expect(within(calendar).queryByText('Garage jam')).toBeNull();
     expect(screen.queryByTestId('discover-event-card')).toBeNull();
-    expect(fetchEventCalendar).toHaveBeenCalledTimes(1);
+    expect(fetchEventCalendar).toHaveBeenCalledTimes(2);
+  });
+
+  it('lets the board run the city event import now', async () => {
+    serve([]);
+    const run = vi
+      .spyOn(listings, 'importCityEventsNow')
+      .mockResolvedValue({ ok: true });
+    useAuthStore.setState({
+      user: { id: 'b1', username: 'board', isBoard: true },
+    } as never);
+    await renderPanel();
+    await act(async () => {
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Import city events now' }),
+      );
+    });
+    expect(run).toHaveBeenCalled();
+    act(() => {
+      useAuthStore.setState({
+        user: { id: 'a1', username: 'artist', isBoard: false },
+      } as never);
+    });
+    expect(
+      screen.queryByRole('button', { name: 'Import city events now' }),
+    ).toBeNull();
+  });
+
+  it('names a city listing by its calendar and filters by who posted it', async () => {
+    const listing = row('evt-l', 'HKO New Year concert', 12, {
+      artistDisplayName: 'Tahti',
+      importedFrom: 'linkedevents-helsinki',
+    });
+    serve([rooftop, listing]);
+    await renderPanel();
+    const card = (await screen.findByText('HKO New Year concert')).closest(
+      '[data-testid="discover-event-card"]',
+    ) as HTMLElement;
+    expect(
+      within(card).getByText('City of Helsinki event calendar'),
+    ).toBeTruthy();
+    expect(within(card).queryByText('Tahti')).toBeNull();
+    expect(
+      vi.mocked(fetchEventCalendar).mock.calls.map(([params]) => params.hosted),
+    ).toEqual(['artists', 'listings']);
+    await act(async () => {
+      fireEvent.click(screen.getByRole('radio', { name: 'Tahti artists' }));
+    });
+    await waitFor(() => expect(cardTitles()).toEqual(['Rooftop closing set']));
+    expect(vi.mocked(fetchEventCalendar).mock.lastCall?.[0].hosted).toBe(
+      'artists',
+    );
+    await act(async () => {
+      fireEvent.click(screen.getByRole('radio', { name: 'City listings' }));
+    });
+    await waitFor(() => expect(cardTitles()).toEqual(['HKO New Year concert']));
   });
 
   it('renders from URL filters and reports changes, replacing history for search', async () => {
@@ -326,7 +385,7 @@ describe('DiscoverEventsPanel', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
     });
     expect(await screen.findByText('Rooftop closing set')).toBeTruthy();
-    expect(fetchEventCalendar).toHaveBeenCalledTimes(2);
+    expect(fetchEventCalendar).toHaveBeenCalledTimes(4);
   });
 
   it('links Post event to the form when signed in', async () => {

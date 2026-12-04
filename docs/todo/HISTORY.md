@@ -7099,3 +7099,11 @@ Verified on production after the deploy: `GET /api/v1/channels` lists 3 replays 
 ## 2026-12-03 — snap-build-check (next-40 slice 32)
 
 `release-snap.yml` builds the snap on pull requests that touch `snap/**` or the snap icons, without store secrets (upload and store steps run only on `workflow_call` / `workflow_dispatch`). The last pull-request run was green on 2026-10-20 (run 39347992288, `chore/repo-root-layout`). Registering the `tahti-player` snap name and the store secrets stay with the owner, tracked in `release-player-workflow-broken.md`.
+
+## 2026-12-04 — track comment timeline bubbles (#2241)
+
+Timed comments sit as avatar bubbles on the track page waveform; the side list keeps untimed comments with an author colour accent. Shipped in #2241 (0.0.516) with its What's new line; the todo is folded here.
+
+## 2026-12-04 — Next 30c: city events daily, appeals, fallback rotation notice (0.0.518)
+
+Cross-repo batch (tahti-org#1180 + #1181, tahti-player#2244; map in `docs/todo/next-30c-batch-2026-12.md` until it merges). Events (user request): the nightly Linked Events import publishes on import, adds Espoo's own calendar, concerts and gigs keywords, skips exhibitions/courses/multi-day runs, caps at 400, folds other cities' copies, links verified venues; DTOs say `importedFrom`, lists filter `hosted=`; the web names the city calendar, filters by who posted it, keeps Coming up artists first; the board hides a listing (never republished) or runs the import now. Decided in DECISIONS 2026-12-04; `events-import-curated-label` folded. Appeals: board and artist notices (two new notification types), Studio `/studio/appeals`, Admin Inbox Appeals queue. Studio Channel → Radio says when a linked collection overrides the 24/7 rotation. Empty charts explain themselves; Admin top lists name excluded accounts. Org docs: OpenAPI spec gap triage, upload and listen bodies documented without changing validation (`handlerValidatedBody`), listen/download retention design, one more suite on `withArtistApi`. Dropped as false positives after checking: notification kinds the web "didn't know" (both sides file them under Other) and hearthis Sets (the wizard already lists them via hearthis.at).

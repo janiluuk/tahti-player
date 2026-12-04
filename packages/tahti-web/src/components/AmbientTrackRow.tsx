@@ -96,26 +96,57 @@ export type AmbientTrackStats = {
   comments?: number;
 };
 
+/** `pills`: each stat in its own status pill, as on Studio → Sounds. */
+export type AmbientTrackStatsVariant = 'plain' | 'pills';
+
+function StatPart({
+  variant,
+  stat,
+  children,
+}: {
+  variant: AmbientTrackStatsVariant;
+  stat: string;
+  children: ReactNode;
+}) {
+  if (variant === 'pills') {
+    return (
+      <Badge
+        variant="pill"
+        color="secondary"
+        className="gap-1 font-medium"
+        data-testid="ambient-track-stat-pill"
+        data-stat={stat}
+      >
+        {children}
+      </Badge>
+    );
+  }
+  return <span className="inline-flex items-center gap-1">{children}</span>;
+}
+
 function TrackStats({
   stats,
   className,
+  variant = 'plain',
 }: {
   stats: AmbientTrackStats;
   className: string;
+  variant?: AmbientTrackStatsVariant;
 }) {
   const { t } = useTranslation('web');
   const parts: ReactNode[] = [];
+  const iconSize = variant === 'pills' ? 12 : 14;
   if (stats.releaseDate) {
     parts.push(
-      <span key="date" className="inline-flex items-center gap-1">
-        <ClockIcon size={14} aria-hidden />
+      <StatPart key="date" stat="date" variant={variant}>
+        <ClockIcon size={iconSize} aria-hidden />
         <time
           dateTime={stats.releaseDate}
           title={new Date(stats.releaseDate).toLocaleString(dateLocaleTag())}
         >
           {relativeDate(stats.releaseDate)}
         </time>
-      </span>,
+      </StatPart>,
     );
   }
   const counts: Array<
@@ -125,21 +156,29 @@ function TrackStats({
       ReactNode,
     ]
   > = [
-    ['likes', stats.likes, <HeartIcon size={14} aria-hidden />],
-    ['plays', stats.plays, <CirclePlayIcon size={14} aria-hidden />],
-    ['downloads', stats.downloads, <DownloadIcon size={14} aria-hidden />],
-    ['comments', stats.comments, <MessageCircleIcon size={14} aria-hidden />],
+    ['likes', stats.likes, <HeartIcon size={iconSize} aria-hidden />],
+    ['plays', stats.plays, <CirclePlayIcon size={iconSize} aria-hidden />],
+    [
+      'downloads',
+      stats.downloads,
+      <DownloadIcon size={iconSize} aria-hidden />,
+    ],
+    [
+      'comments',
+      stats.comments,
+      <MessageCircleIcon size={iconSize} aria-hidden />,
+    ],
   ];
   for (const [key, value, icon] of counts) {
     if (value != null) {
       parts.push(
-        <span key={key} className="inline-flex items-center gap-1">
+        <StatPart key={key} stat={key} variant={variant}>
           {icon}
           <span aria-hidden>{value.toLocaleString(dateLocaleTag())}</span>
           <span className="sr-only">
             {t(`ambientTrackRow.${key}`, { count: value })}
           </span>
-        </span>,
+        </StatPart>,
       );
     }
   }
@@ -149,7 +188,8 @@ function TrackStats({
   return (
     <div
       className={cn(
-        'text-foreground-secondary ml-auto flex flex-wrap items-center gap-3 tabular-nums max-md:gap-2',
+        'text-foreground-secondary ml-auto flex flex-wrap items-center tabular-nums',
+        variant === 'pills' ? 'gap-1.5' : 'gap-3 max-md:gap-2',
         className,
       )}
       data-testid="ambient-track-stats"
@@ -221,6 +261,8 @@ export type AmbientTrackRowProps = {
   /** Public totals and the release date, shown bottom-right like a
    * hearthis.at row. Each part shows only when present. */
   stats?: AmbientTrackStats;
+  /** How the stats look; `pills` puts each in a status pill. */
+  statsVariant?: AmbientTrackStatsVariant;
   /** A like toggle with its public count, shown first in the actions row
    * (the count then leaves the stats line). */
   like?: AmbientTrackLike;
@@ -265,6 +307,7 @@ function AmbientTrackRowView({
   durationSec,
   genreLabel,
   stats,
+  statsVariant = 'plain',
   like,
   peaks,
   processing = false,
@@ -466,6 +509,7 @@ function AmbientTrackRowView({
               <TrackStats
                 stats={like ? { ...stats, likes: undefined } : stats}
                 className={layout.meta}
+                variant={statsVariant}
               />
             ) : null}
           </div>

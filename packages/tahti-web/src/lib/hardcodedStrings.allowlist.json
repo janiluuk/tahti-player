@@ -366,6 +366,7 @@
     "Aurora Drift b2b Northern Lights",
     "Back-to-back closing set on the roof terrace.",
     "Demo Artist",
+    "Helsinki Philharmonic: New Year concert",
     "Kaiku Collective",
     "Kaiku Collective night",
     "Month opener at Kaiku",
@@ -548,6 +549,10 @@
     "Review the updated community guidelines",
     "Someone asked to join Trance Mixes and DJ Sets.",
     "Your event is coming up"
+  ],
+  "api/pattern-fraud-appeals.ts": [
+    "A radio show played the track and asked people to download it.",
+    "Demo Artist"
   ],
   "api/profile-backdrop.ts": ["Use JPEG, PNG, or WebP"],
   "api/profile-logo.ts": ["Use PNG or WebP so the logo keeps its transparency"],

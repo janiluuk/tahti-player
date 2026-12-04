@@ -36,6 +36,7 @@ import { eventLocalTime } from '../components/events/EventCard';
 import { EventGallery } from '../components/events/EventGallery';
 import { EventParticipantChips } from '../components/events/EventParticipantChips';
 import { EventStatusBadge } from '../components/events/EventStatusBadge';
+import { HideListingButton } from '../components/events/HideListingButton';
 import { useEventBrowse } from '../components/events/useEventBrowse';
 import {
   PageEmpty,
@@ -43,6 +44,7 @@ import {
   PageLoading,
 } from '../components/PageStates';
 import { cn } from '../lib/cn';
+import { eventSourceLabel } from '../lib/eventSource';
 import { formatScheduleWindow } from '../lib/scheduleTime';
 import { apiResult, useSnapshotFetch } from '../lib/useSnapshotFetch';
 import { useAuthStore } from '../stores/authStore';
@@ -240,11 +242,15 @@ export function EventView({ eventId }: { eventId: string }) {
     );
   }
 
+  const sourceLabel = eventSourceLabel(event.importedFrom);
+
   return (
     <ViewShell
       title={event.title}
       subtitle={
-        event.channelSlug ? (
+        sourceLabel ? (
+          <span data-testid="event-source">{sourceLabel}</span>
+        ) : event.channelSlug ? (
           <Link
             to="/channel/$slug"
             params={{ slug: event.channelSlug }}
@@ -324,6 +330,25 @@ export function EventView({ eventId }: { eventId: string }) {
           {event.description ? (
             <p className="text-sm whitespace-pre-wrap">{event.description}</p>
           ) : null}
+          {sourceLabel ? (
+            <p
+              className="text-foreground-secondary text-xs"
+              data-testid="event-source-note"
+            >
+              {t('eventSource.note', { source: sourceLabel })}
+              {event.eventUrl ? (
+                <>
+                  {' '}
+                  <ExternalLink
+                    href={event.eventUrl}
+                    className="text-primary-strong"
+                  >
+                    {t('eventSource.organiserPage')}
+                  </ExternalLink>
+                </>
+              ) : null}
+            </p>
+          ) : null}
           <EventGallery
             images={event.gallery}
             title={event.title}
@@ -345,15 +370,20 @@ export function EventView({ eventId }: { eventId: string }) {
                 {t('events.addToCalendar')}
               </ExternalLink>
             ) : null}
-            <ExternalLink
-              href={eventsIcsUrl(event.artistUsername)}
-              className="text-primary-strong inline-flex items-center gap-1.5"
-            >
-              <RssIcon size={15} aria-hidden />
-              {t('events.downloadIcs')}
-            </ExternalLink>
+            {sourceLabel ? null : (
+              <ExternalLink
+                href={eventsIcsUrl(event.artistUsername)}
+                className="text-primary-strong inline-flex items-center gap-1.5"
+              >
+                <RssIcon size={15} aria-hidden />
+                {t('events.downloadIcs')}
+              </ExternalLink>
+            )}
             <CopyButton text={window.location.href} label={t('events.share')} />
           </div>
+          {sourceLabel && viewer?.isBoard && event.status !== 'CANCELLED' ? (
+            <HideListingButton eventId={event.id} />
+          ) : null}
           {event.status !== 'CANCELLED' ? (
             <EventComments
               eventId={event.id}

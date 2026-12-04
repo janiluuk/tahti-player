@@ -1496,7 +1496,11 @@
         "randomTrack": "Yksi satunnainen kappale valitsemistasi genreistä",
         "upcomingEvents": "Tulevat keikat, julkaisukeikat ja striimit"
       },
-      "emptyEvents": "Tulevia tapahtumia ei vielä ole."
+      "emptyEvents": "Tulevia tapahtumia ei vielä ole.",
+      "emptyChartWeek": "Tällä viikolla ei ole vielä kuunneltu mitään.",
+      "emptyChartWeekFiltered": "Näistä tyylilajeista tai tyypeistä ei kuunneltu mitään tällä viikolla. Kokeile poistaa suodattimet.",
+      "emptyChartAllTime": "Kuuntelukertoja ei ole vielä laskettu.",
+      "emptyChartAllTimeFiltered": "Näiden tyylilajien tai tyyppien kappaleilla ei ole vielä kuuntelukertoja. Kokeile poistaa suodattimet."
     },
     "discoverParties": {
       "startParty": "Järjestä bileet",
@@ -2513,7 +2517,8 @@
       "contentReports": "Sisältöilmoitukset",
       "featureRequests": "Ominaisuustoiveet",
       "missedShows": "Myöhästyneet ohjelmat",
-      "themes": "Teemat"
+      "themes": "Teemat",
+      "appeals": "Valitukset"
     },
     "radioStation": {
       "notFoundTitle": "Asemaa ei löytynyt",
@@ -3426,8 +3431,8 @@
       "storeDescription": "Mitä myyt kanavasivullasi, ja kappaleiden myynti.",
       "earningsTitle": "Tulot",
       "earningsDescription": "Tilaajat, tilaukset, maksut, apurahat ja Stripe-tili.",
-      "grantAppealTitle": "Ohje apurahalipusta",
-      "grantAppealDescription": "Miten kuviohälytykset toimivat ja miten saat yhteyden hallitukseen, jos lippu näyttää väärältä."
+      "grantAppealTitle": "Valita latausmerkinnästä",
+      "grantAppealDescription": "Vastaa latauksiasi koskevaan merkintään ja seuraa hallituksen päätöstä."
     },
     "studioBranding": {
       "replaceGalleryTitle": "Korvataanko kaikki {{count}} nykyistä galleriakuvaa?",
@@ -4205,7 +4210,10 @@
       "playClipsBetweenPrograms": "Soita klippejä ohjelmien välissä",
       "includeActiveClipsFromThe": "Lisää käytössä olevat kanavatunnukset, spiikit ja tiedotteet ohjelmien väliin.",
       "manageClips": "Hallitse klippejä",
-      "saveSettings": "Tallenna asetukset"
+      "saveSettings": "Tallenna asetukset",
+      "linkedCollection": "24/7-radiosi soittaa aiemmin linkitettyä kokoelmaa ”{{name}}” ({{tracks}} kappaletta). Alla oleva kierto soi vasta, kun poistat linkin.",
+      "unlinkCollection": "Poista linkki ja soita tämä kierto",
+      "linkedCollectionCleared": "Linkki poistettu. 24/7-radiosi soittaa alla olevaa kiertoa."
     },
     "studioStripe": {
       "fanSubOrdersStillAppear": "Fanitilaukset näkyvät edelleen Yleisö-kohdassa. Ota Stripe käyttöön yhdistääksesi tilitystilin ja avataksesi Express-hallintapaneelin.",
@@ -11449,7 +11457,11 @@
       "noMatchDescription": "Kokeile toista kaupunkia, tapahtumapaikkaa tai hakua.",
       "clear": "Tyhjennä suodattimet",
       "pastEmptyTitle": "Ei menneitä tapahtumia",
-      "pastEmptyDescription": "Viimeisen 92 päivän aikana ei ollut tapahtumia."
+      "pastEmptyDescription": "Viimeisen 92 päivän aikana ei ollut tapahtumia.",
+      "hosted": "Kuka julkaisi",
+      "hostedAll": "Kaikki",
+      "hostedArtists": "Tahti-artistit",
+      "hostedListings": "Kaupunkien tapahtumat"
     },
     "oauthLogin": {
       "continueWithGoogle": "Jatka Google-tilillä",
@@ -12055,6 +12067,21 @@
       "exitLoop": "Lopeta luuppi {{name}}",
       "remove": "Poista {{name}}",
       "looping": "Luupataan {{range}}"
+    },
+    "eventSource": {
+      "helsinki": "Helsingin kaupungin tapahtumakalenteri",
+      "espoo": "Espoon kaupungin tapahtumakalenteri",
+      "other": "Tuotu tapahtuma",
+      "note": "Tapahtuma on haettu: {{source}}. Tarkista ajat ja liput järjestäjän sivulta.",
+      "organiserPage": "Järjestäjän sivu",
+      "hideListing": "Piilota tapahtuma",
+      "showListing": "Näytä uudelleen",
+      "boardHint": "Hallitus: piilota tuotu tapahtuma, joka ei kuulu Tahtiin. Päivittäinen haku ei tuo sitä takaisin.",
+      "hiddenNote": "Piilotettu kaikilta julkisilta listoilta. Vain hallitus voi vielä avata tämän sivun.",
+      "hiddenToast": "Tapahtuma piilotettu",
+      "shownToast": "Tapahtuma näytetään taas",
+      "importNow": "Hae kaupunkien tapahtumat nyt",
+      "importQueued": "Haku aloitettu. Uudet tapahtumat näkyvät minuutin parin päästä."
     }
   },
   "studioEditor": {

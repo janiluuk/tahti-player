@@ -1060,7 +1060,8 @@
     "searchTopLists": "Hae suosituimmista",
     "topListPeriod": "Listan ajanjakso",
     "topListGrouping": "Listan ryhmittely",
-    "topListOrder": "Listan järjestys"
+    "topListOrder": "Listan järjestys",
+    "excludedAccounts": "Pidetään poissa kaikilta julkisilta listoilta ja Tahti Selectsistä: {{names}}. Heidän omat Studio-tilastonsa lasketaan edelleen."
   },
   "adminContentView": {
     "catalog": "Luettelo",
@@ -2528,5 +2529,24 @@
     "couldNotHoldTheReport": "Raporttia ei voitu asettaa säilytykseen",
     "couldNotReleaseTheHold": "Säilytystä ei voitu purkaa",
     "couldNotChangeTheChannelType": "Kanavan tyyppiä ei voitu muuttaa"
+  },
+  "adminAppeals": {
+    "intro": "Artistien valitukset päivittäisen lataustarkistuksen merkinnöistä. Kun suljet valituksen, artisti saa ilmoituksen huomautuksesi kanssa.",
+    "statusAria": "Valituksen tila",
+    "filter": {
+      "OPEN": "Avoimet",
+      "REVIEWING": "Käsittelyssä",
+      "ACTIONED": "Hyväksytyt",
+      "DISMISSED": "Merkintä pysyi",
+      "all": "Kaikki"
+    },
+    "loading": "Ladataan valituksia",
+    "empty": "Ei valituksia",
+    "noteAria": "Huomautus artistille",
+    "notePlaceholder": "Huomautus artistille (valinnainen)",
+    "startReview": "Aloita käsittely",
+    "uphold": "Hyväksy",
+    "keepFlag": "Pidä merkintä",
+    "artistIsTold": "Artisti saa ilmoituksen, kun hyväksyt valituksen tai pidät merkinnän."
   }
 }

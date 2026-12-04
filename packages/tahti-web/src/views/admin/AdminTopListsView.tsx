@@ -65,9 +65,14 @@ export function AdminTopListsView() {
   const [dimension, setDimension] = useState<AdminTopListDimension>('type');
   const [sort, setSort] = useState<AdminTopListSort>('desc');
   const [query, setQuery] = useState('');
+  const [excluded, setExcluded] = useState<string[]>([]);
   const snapshot = useSnapshotFetch<AdminTopListBucket[]>(
     `admin-top-lists:${period}:${dimension}:${sort}`,
-    async () => apiResult(await fetchAdminTopLists(period, dimension, sort)),
+    async () => {
+      const result = await fetchAdminTopLists(period, dimension, sort);
+      setExcluded(result.excludedUsernames ?? []);
+      return apiResult(result);
+    },
   );
   const buckets = snapshot.data ?? [];
   const { loading, error: loadError, retry } = snapshot;
@@ -131,6 +136,16 @@ export function AdminTopListsView() {
                   aria-label={t('admin:adminTopListsView.topListOrder')}
                 />
               </div>
+              {excluded.length > 0 ? (
+                <p
+                  className="text-foreground-secondary text-xs"
+                  data-testid="top-lists-excluded"
+                >
+                  {t('admin:adminTopListsView.excludedAccounts', {
+                    names: excluded.map((name) => `@${name}`).join(', '),
+                  })}
+                </p>
+              ) : null}
             </div>
 
             {loading ? (

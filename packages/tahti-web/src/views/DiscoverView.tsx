@@ -56,7 +56,7 @@ import type {
   TahtiPlayable,
 } from '../api/types';
 import {
-  fetchUpcomingEvents,
+  fetchComingUpEvents,
   type UpcomingEvent,
 } from '../api/upcoming-events';
 import { DirectoryArtistsBrowser } from '../components/DirectoryArtistsBrowser';
@@ -81,6 +81,7 @@ import {
   pickRandomTrack,
   TOP_LIST_WIDGET_IDS,
   WIDGET_LABEL_KEYS,
+  widgetEmptyKey,
 } from '../components/discover/widgetMeta';
 import { DiscoverGatewayBackground } from '../components/DiscoverGatewayBackground';
 import { GroupsDirectory } from '../components/GroupsDirectory';
@@ -342,7 +343,7 @@ export function DiscoverView() {
             };
           }
           case 'upcoming-events': {
-            const { data: events, meta } = await fetchUpcomingEvents();
+            const { data: events, meta } = await fetchComingUpEvents();
             return {
               loading: false,
               error: apiReason(meta),
@@ -709,21 +710,12 @@ export function DiscoverView() {
                     events={widgetData?.events}
                     artist={widgetData?.artist}
                     showRank={TOP_LIST_WIDGET_IDS.has(id)}
-                    emptyMessage={
-                      id === 'loved'
-                        ? t('discover.emptyLoved')
-                        : id === 'public-playlists'
-                          ? t('discover.emptyPlaylists')
-                          : id === 'tahti-selects'
-                            ? t('discover.emptySelects')
-                            : id === 'latest-releases'
-                              ? t('discover.emptyReleases')
-                              : id === 'random-track'
-                                ? t('discover.emptyGenres')
-                                : id === 'upcoming-events'
-                                  ? t('discover.emptyEvents')
-                                  : t('discover.emptyDefault')
-                    }
+                    emptyMessage={t(
+                      widgetEmptyKey(
+                        id,
+                        genreFilter.length > 0 || contentTypeFilter.length > 0,
+                      ),
+                    )}
                     canMoveUp={index > 0}
                     canMoveDown={index < columnWidgets.length - 1}
                     onMove={moveWidget}

@@ -149,6 +149,44 @@ describe('AmbientTrackRow', () => {
     );
   });
 
+  it('puts each stat in a status pill with statsVariant pills', () => {
+    render(
+      <AmbientTrackRow
+        trackId="t-pills"
+        title="Studio Mix"
+        artist="Yaniho"
+        ambientRgb={null}
+        statsVariant="pills"
+        stats={{
+          releaseDate: '2026-10-17T12:00:00.000Z',
+          plays: 31,
+          downloads: 15,
+        }}
+      />,
+    );
+    const pills = screen.getAllByTestId('ambient-track-stat-pill');
+    expect(pills.map((pill) => pill.getAttribute('data-stat'))).toEqual([
+      'date',
+      'plays',
+      'downloads',
+    ]);
+    expect(pills[1]).toHaveTextContent('31');
+    expect(screen.getByText('31 plays')).toBeTruthy();
+  });
+
+  it('keeps the plain stats line by default', () => {
+    render(
+      <AmbientTrackRow
+        trackId="t-plain"
+        title="Plain"
+        artist="Yaniho"
+        ambientRgb={null}
+        stats={{ plays: 2 }}
+      />,
+    );
+    expect(screen.queryByTestId('ambient-track-stat-pill')).toBeNull();
+  });
+
   it('shows a like toggle with its count and keeps likes out of the stats', () => {
     const onToggle = vi.fn();
     render(

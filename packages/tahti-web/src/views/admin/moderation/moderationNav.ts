@@ -9,7 +9,8 @@ export type AdminModerationTabId =
   | 'content-reports'
   | 'feature-requests'
   | 'missed-shows'
-  | 'themes';
+  | 'themes'
+  | 'appeals';
 
 export type AdminModerationTabItem = {
   id: AdminModerationTabId;
@@ -26,6 +27,7 @@ export const ADMIN_MODERATION_TABS: AdminModerationTabItem[] = [
   { id: 'feature-requests', labelKey: 'adminModeration.featureRequests' },
   { id: 'missed-shows', labelKey: 'adminModeration.missedShows' },
   { id: 'themes', labelKey: 'adminModeration.themes' },
+  { id: 'appeals', labelKey: 'adminModeration.appeals' },
 ];
 
 export const DEFAULT_ADMIN_MODERATION_TAB: AdminModerationTabId = 'support';

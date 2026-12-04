@@ -1805,5 +1805,32 @@
     "addToRelease": "Lisää julkaisuun tai soittolistaan",
     "goLive": "Mene liveen",
     "dismiss": "Sulje"
+  },
+  "studioAppeals": {
+    "title": "Valitukset",
+    "subtitle": "Jos päivittäinen lataustarkistus merkitsi kanavasi ja merkintä on mielestäsi väärä, kerro hallitukselle mitä tapahtui. Saat ilmoituksen, kun hallitus päättää.",
+    "formTitle": "Valita merkinnästä",
+    "codeLabel": "Mikä merkintä",
+    "codes": {
+      "BATCH_ACCOUNTS": "Monta uutta tiliä latasi kerralla",
+      "EVEN_INTERVALS": "Lataukset epäilyttävän tasaisin välein",
+      "NETWORK_CLUSTERS": "Paljon latauksia samasta verkosta",
+      "RECIPROCAL_RINGS": "Artistit lataavat toistensa kappaleita kehässä"
+    },
+    "bodyLabel": "Mitä tapahtui",
+    "bodyPlaceholder": "Esimerkiksi: radio-ohjelma soitti kappaleen ja pyysi kuulijoita lataamaan sen.",
+    "submit": "Lähetä valitus",
+    "sent": "Lähetetty. Hallitukselle on ilmoitettu.",
+    "alreadyOpen": "Sinulla on jo avoin valitus tästä merkinnästä. Hallitus vastaa siihen ensin.",
+    "listTitle": "Valituksesi",
+    "empty": "Ei valituksia",
+    "loading": "Ladataan valituksia",
+    "boardNote": "Hallituksen huomautus:",
+    "status": {
+      "OPEN": "Odottaa",
+      "REVIEWING": "Käsittelyssä",
+      "ACTIONED": "Hyväksytty",
+      "DISMISSED": "Merkintä pysyy"
+    }
   }
 }

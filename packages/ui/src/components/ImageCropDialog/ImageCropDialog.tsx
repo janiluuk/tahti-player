@@ -419,7 +419,7 @@ export const ImageCropDialog: FC<ImageCropDialogProps> = ({
                 aria-label={labels.remove}
                 disabled={busy}
                 onClick={onRemove}
-                className="text-accent-red"
+                className="text-accent-red-strong"
               >
                 <Trash2Icon size={18} aria-hidden />
               </Button>

@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { matchesHosted, type EventsHosted } from '../lib/eventSource';
 import type { FetchMeta } from './client';
 import {
   mockEventGallery,
@@ -83,6 +84,25 @@ function mockCalendarRows(): CalendarEvent[] {
     },
     {
       ...normalizeEvent({
+        id: 'evt-mock-city-listing',
+        title: 'Helsinki Philharmonic: New Year concert',
+        description:
+          'Lähde: Helsingin kaupungin tapahtumarajapinta (Linked Events), CC BY 4.0.',
+        place: 'Musiikkitalo',
+        location: 'Helsinki',
+        eventUrl: 'https://tapahtumat.hel.fi/fi/events/helsinki:mock',
+        startAt: new Date(base + 5 * DAY).toISOString(),
+        status: 'PUBLISHED',
+        imageUrl: '/artwork-presets/artwork-07.webp',
+        importedFrom: 'linkedevents-helsinki',
+      }),
+      artistDisplayName: 'Tahti',
+      artistUsername: 'tahti',
+      channelSlug: null,
+      avatarUrl: null,
+    },
+    {
+      ...normalizeEvent({
         id: 'evt-mock-month-opener',
         title: 'Month opener at Kaiku',
         description: 'Monthly club night that opens the calendar month.',
@@ -105,12 +125,15 @@ function monthOpenerStart(now: number): Date {
 }
 
 /** Public events between `from` and `to` (at most 92 days), optionally for
- * one artist including events they accepted a tag on. */
+ * one artist including events they accepted a tag on, or only artists' own
+ * events or only imported city listings (`hosted`). */
 export async function fetchEventCalendar(params: {
   from: Date;
   to: Date;
   artist?: string;
+  hosted?: EventsHosted;
 }): Promise<{ data: CalendarEvent[]; meta: FetchMeta }> {
+  const hosted = params.hosted ?? 'all';
   const from = params.from.toISOString();
   const to = params.to.toISOString();
   if (isForceMock()) {
@@ -119,6 +142,7 @@ export async function fetchEventCalendar(params: {
         event.status !== 'DRAFT' &&
         event.startAt >= from &&
         event.startAt < to &&
+        matchesHosted(event, hosted) &&
         (!params.artist ||
           event.artistUsername === params.artist ||
           event.participants.some(
@@ -134,13 +158,18 @@ export async function fetchEventCalendar(params: {
   if (params.artist) {
     query.set('artist', params.artist);
   }
+  if (hosted !== 'all') {
+    query.set('hosted', hosted);
+  }
   try {
     const { data } = await requestJson<CalendarEvent[]>(
       `/api/v1/events?${query.toString()}`,
     );
     return {
       data: Array.isArray(data)
-        ? data.map((row) => ({ ...row, ...normalizeEvent(row) }))
+        ? data
+            .map((row) => ({ ...row, ...normalizeEvent(row) }))
+            .filter((row) => matchesHosted(row, hosted))
         : [],
       meta: { source: 'api' },
     };

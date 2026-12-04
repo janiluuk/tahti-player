@@ -4,6 +4,7 @@ import { CalendarDaysIcon, MapPinIcon, UserIcon } from 'lucide-react';
 import { Card, MediaArtwork } from '@tahti-player/ui';
 
 import type { UpcomingEvent } from '../../api/upcoming-events';
+import { eventHostLabel } from '../../lib/eventSource';
 import { formatScheduleWindow } from '../../lib/scheduleTime';
 import { useRememberEventRow } from './EventBrowseRow';
 
@@ -58,8 +59,8 @@ export function UpcomingEventCard({ event }: { event: UpcomingEvent }) {
           </span>
           <span className="flex min-w-0 items-center gap-1">
             <UserIcon size={12} className="shrink-0" aria-hidden />
-            <span className="truncate" title={event.artistDisplayName}>
-              {event.artistDisplayName}
+            <span className="truncate" title={eventHostLabel(event)}>
+              {eventHostLabel(event)}
             </span>
           </span>
           {place ? (

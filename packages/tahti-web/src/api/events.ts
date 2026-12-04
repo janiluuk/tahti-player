@@ -62,6 +62,9 @@ export type ArtistEvent = {
   publishedAt: string | null;
   participants: ArtistEventParticipant[];
   gallery: ArtistEventGalleryImage[];
+  /** Outside calendar an imported listing came from; null for an artist's
+   * own event. */
+  importedFrom?: string | null;
 };
 
 export function normalizeEvent(

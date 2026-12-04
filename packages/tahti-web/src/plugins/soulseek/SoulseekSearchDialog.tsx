@@ -175,7 +175,7 @@ export function SoulseekSearchDialog({ soulseek, onClose }: Props) {
       </form>
       <div role="status" className="mt-3 text-sm">
         {error ? (
-          <p className="text-accent-red">{error}</p>
+          <p className="text-accent-red-strong">{error}</p>
         ) : results && !searching ? (
           <p className="text-foreground-secondary">
             {rows.length === 0

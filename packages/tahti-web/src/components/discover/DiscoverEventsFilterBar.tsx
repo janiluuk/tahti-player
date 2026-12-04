@@ -3,6 +3,7 @@ import { CalendarDaysIcon, LayoutGridIcon, SearchIcon } from 'lucide-react';
 import { useTranslation } from '@tahti-player/i18n';
 import { Input, SegmentedControl, Select, Toggle } from '@tahti-player/ui';
 
+import type { EventsHosted } from '../../lib/eventSource';
 import type { EventsRange } from './eventFilters';
 import type { DiscoverEventsState } from './useDiscoverEvents';
 
@@ -12,6 +13,12 @@ const RANGE_LABEL_KEYS = {
   month: 'discoverEventsFilters.rangeMonth',
   next3months: 'discoverEventsFilters.rangeNext3Months',
 } as const satisfies Record<EventsRange, string>;
+
+const HOSTED_LABEL_KEYS = {
+  all: 'discoverEventsFilters.hostedAll',
+  artists: 'discoverEventsFilters.hostedArtists',
+  listings: 'discoverEventsFilters.hostedListings',
+} as const satisfies Record<EventsHosted, string>;
 
 /** Range, past, city, venue, search and list / calendar controls of
  * Discover → Events. */
@@ -36,6 +43,15 @@ export function DiscoverEventsFilterBar({
             )}
           />
         )}
+        <SegmentedControl
+          aria-label={t('discoverEventsFilters.hosted')}
+          className="tahti-hide-scrollbar flex-nowrap overflow-x-auto"
+          value={current.hosted}
+          onChange={(hosted) => set({ hosted })}
+          options={(Object.keys(HOSTED_LABEL_KEYS) as EventsHosted[]).map(
+            (id) => ({ id, label: t(HOSTED_LABEL_KEYS[id]) }),
+          )}
+        />
         <Toggle
           checked={current.past}
           onChange={(past) => set({ past })}
