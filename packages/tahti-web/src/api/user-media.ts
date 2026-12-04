@@ -93,6 +93,15 @@ export async function uploadUserMediaFile(
     if (!contentType) {
       return { ok: false, error: imageUploadTypeError(file) };
     }
+    const existing = mockMedia.find(
+      (entry) =>
+        entry.sizeBytes === file.size &&
+        entry.contentType === contentType &&
+        entry.filename === file.name,
+    );
+    if (existing) {
+      return { ok: true, data: existing };
+    }
     const data: UserMediaFile = {
       id: `media-${Date.now()}-${file.name}`,
       filename: file.name,

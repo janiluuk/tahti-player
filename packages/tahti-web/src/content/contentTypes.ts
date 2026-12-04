@@ -29,6 +29,37 @@ export type ContentTypeOption = {
   selectable: boolean;
 };
 
+/** Badge/FilterChips tint for a content type — keeps type filters and row
+ * pills visually distinct without spelling the enum. */
+export type ContentTypeBadgeColor =
+  | 'green'
+  | 'cyan'
+  | 'orange'
+  | 'red'
+  | 'yellow'
+  | 'purple'
+  | 'blue'
+  | 'secondary';
+
+const CONTENT_TYPE_BADGE_COLOR: Record<ContentTypeId, ContentTypeBadgeColor> = {
+  TRACK: 'blue',
+  DJ_SET: 'purple',
+  PODCAST: 'orange',
+  REMIX: 'cyan',
+  SHOW: 'yellow',
+  EPISODE: 'green',
+  CLIP: 'red',
+  LIVE: 'green',
+  EMBED: 'secondary',
+};
+
+export function contentTypeBadgeColor(
+  contentType: string | null | undefined,
+): ContentTypeBadgeColor {
+  const resolved = resolveContentTypeId(contentType);
+  return resolved ? CONTENT_TYPE_BADGE_COLOR[resolved] : 'secondary';
+}
+
 export function contentTypes(t: TFunction<'web'>): ContentTypeOption[] {
   return [
     { id: 'LIVE', label: t('contentTypes.liveBroadcast'), selectable: false },

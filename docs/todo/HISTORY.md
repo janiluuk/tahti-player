@@ -1,3 +1,11 @@
+## 2026-12-04 — Yaniho DJ sets: contentType + bulk hearthis import
+
+tahti-org `feat/yaniho-dj-set-content-type`: hearthis add tags `durationSec >= 15m` as `DJ_SET` (else `TRACK`); localize keeps that tag. Ops backfill retagged legacy `HEARTHIS_EMBED` rows; bulk import added **168** missing “Recorded sets from gigs” embeds into collection `sets`. Prod now has **183** Yaniho `DJ_SET` sounds so Sounds → Type → DJ set is populated. Leftovers (collection style `DJ_SET_SERIES`, public-read covers, artwork re-fetch) stay on `yaniho-sets-covers.md`.
+
+## 2026-12-04 — Library Files: identical images collapse by ETag
+
+tahti-org (`fix(api): collapse identical Files uploads by ETag`): on complete, same MinIO ETag reuses the existing object; on list, leftover clones are deleted (prefer a key still in use). Deployed to prod; one-shot sweep removed 26 duplicate `media/yaniho/…` objects (Radio Helsinki logo stack) and left 3 unique files.
+
 ## 2026-12-04 — Next 30 batch (0.0.512): Studio i18n, SPA e2e atlas, CSRF/auth, desktop playlists
 
 Map `next-30-batch-2026-12.md`. Player PR ships most slices; org half on `feat/next-30-slices`.
