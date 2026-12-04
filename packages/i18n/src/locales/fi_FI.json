@@ -12073,7 +12073,13 @@
       "espoo": "Espoon kaupungin tapahtumakalenteri",
       "other": "Tuotu tapahtuma",
       "note": "Tapahtuma on haettu: {{source}}. Tarkista ajat ja liput järjestäjän sivulta.",
-      "organiserPage": "Järjestäjän sivu"
+      "organiserPage": "Järjestäjän sivu",
+      "hideListing": "Piilota tapahtuma",
+      "showListing": "Näytä uudelleen",
+      "boardHint": "Hallitus: piilota tuotu tapahtuma, joka ei kuulu Tahtiin. Päivittäinen haku ei tuo sitä takaisin.",
+      "hiddenNote": "Piilotettu kaikilta julkisilta listoilta. Vain hallitus voi vielä avata tämän sivun.",
+      "hiddenToast": "Tapahtuma piilotettu",
+      "shownToast": "Tapahtuma näytetään taas"
     }
   },
   "studioEditor": {

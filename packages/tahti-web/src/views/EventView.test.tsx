@@ -4,9 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MediaArtworkDefaultProvider } from '@tahti-player/ui';
 
+import * as listings from '../api/admin/admin-event-listings';
 import * as calendar from '../api/event-calendar';
 import type { CalendarEvent } from '../api/event-calendar';
 import * as upcoming from '../api/upcoming-events';
+import { useAuthStore } from '../stores/authStore';
 import { useEventBrowseStore } from '../stores/eventBrowseStore';
 import { renderWithRouter } from '../test/renderWithRouter';
 import { EventView } from './EventView';
@@ -28,6 +30,7 @@ describe('EventView', () => {
     vi.stubEnv('VITE_FORCE_MOCK', '1');
   });
   afterEach(() => {
+    useAuthStore.setState({ user: null });
     useEventBrowseStore.setState({ items: null, arrival: null });
     cleanup();
     vi.restoreAllMocks();
@@ -69,6 +72,53 @@ describe('EventView', () => {
       ),
     ).toBeTruthy();
     expect(screen.getByTestId('event-page')).toBeTruthy();
+  });
+
+  it('names the city calendar of an imported listing and lets the board hide it', async () => {
+    const event = {
+      ...(await mockEvent()),
+      importedFrom: 'linkedevents-helsinki',
+      eventUrl: 'https://tapahtumat.hel.fi/fi/events/x',
+      artistDisplayName: 'Tahti',
+    };
+    vi.spyOn(calendar, 'fetchPublicEvent').mockResolvedValue({
+      data: event,
+      meta: { source: 'api' },
+    });
+    const hide = vi
+      .spyOn(listings, 'setEventListingHidden')
+      .mockResolvedValue({ ok: true });
+    const first = await renderWithRouter(<EventView eventId={event.id} />);
+    expect(await screen.findByTestId('event-source')).toHaveTextContent(
+      'City of Helsinki event calendar',
+    );
+    expect(screen.queryByTestId('event-host-link')).toBeNull();
+    expect(
+      screen.getByRole('link', { name: /Organiser's page/ }),
+    ).toHaveAttribute('href', 'https://tapahtumat.hel.fi/fi/events/x');
+    expect(screen.queryByTestId('hide-listing')).toBeNull();
+    first.unmount();
+
+    useAuthStore.setState({
+      user: {
+        id: 'board-1',
+        email: 'board@tahti.live',
+        username: 'board',
+        displayName: 'Board',
+        role: 'ARTIST',
+        isBoard: true,
+        isMember: true,
+        channel: null,
+      },
+    } as never);
+    await renderWithRouter(<EventView eventId={event.id} />);
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Hide this listing' }),
+    );
+    expect(hide).toHaveBeenCalledWith(event.id, true);
+    expect(
+      await screen.findByRole('button', { name: 'Show it again' }),
+    ).toBeTruthy();
   });
 
   it('says the event was not found when nothing was saved', async () => {

@@ -12073,7 +12073,13 @@
       "espoo": "City of Espoo event calendar",
       "other": "Imported listing",
       "note": "Listed from the {{source}}. Check times and tickets on the organiser's page.",
-      "organiserPage": "Organiser's page"
+      "organiserPage": "Organiser's page",
+      "hideListing": "Hide this listing",
+      "showListing": "Show it again",
+      "boardHint": "Board: hide an imported listing that doesn't belong on Tahti. The daily import won't bring it back.",
+      "hiddenNote": "Hidden from every public list. Only the board can still open this page.",
+      "hiddenToast": "Listing hidden",
+      "shownToast": "Listing shown again"
     }
   },
   "studioEditor": {

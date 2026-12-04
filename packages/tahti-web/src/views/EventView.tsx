@@ -36,6 +36,7 @@ import { eventLocalTime } from '../components/events/EventCard';
 import { EventGallery } from '../components/events/EventGallery';
 import { EventParticipantChips } from '../components/events/EventParticipantChips';
 import { EventStatusBadge } from '../components/events/EventStatusBadge';
+import { HideListingButton } from '../components/events/HideListingButton';
 import { useEventBrowse } from '../components/events/useEventBrowse';
 import {
   PageEmpty,
@@ -380,6 +381,9 @@ export function EventView({ eventId }: { eventId: string }) {
             )}
             <CopyButton text={window.location.href} label={t('events.share')} />
           </div>
+          {sourceLabel && viewer?.isBoard && event.status !== 'CANCELLED' ? (
+            <HideListingButton eventId={event.id} />
+          ) : null}
           {event.status !== 'CANCELLED' ? (
             <EventComments
               eventId={event.id}
