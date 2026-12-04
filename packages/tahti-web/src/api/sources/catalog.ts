@@ -154,7 +154,7 @@ export const SOURCE_DEFS: SourceDef[] = [
     id: 'spotify',
     name: 'Spotify search',
     description:
-      'Search Spotify tracks (app token) to add into mixed-source collections. Connect Spotify to list your playlists on Listen.',
+      'Search Spotify tracks (app token) to add into mixed-source collections.',
     oauthStartPath: '/api/me/spotify/oauth/start',
     kind: 'search',
     capabilities: {

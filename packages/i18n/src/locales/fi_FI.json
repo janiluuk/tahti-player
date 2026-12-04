@@ -3686,7 +3686,12 @@
       "trackCount_one": "{{count}} kappale",
       "trackCount_other": "{{count}} kappaletta",
       "add": "Lisää",
-      "added": "{{name}} lisätty Kuuntele-sivulle"
+      "added": "{{name}} lisätty Kuuntele-sivulle",
+      "connect": "Yhdistä {{service}}",
+      "connectHint": "Yhdistä {{service}} kerran, niin voit valita soittolistan tästä.",
+      "notConfigured": "{{service}} ei ole vielä käytössä tällä palvelimella.",
+      "orPaste": "Tai liitä linkki",
+      "filterPlaylists": "Suodata soittolistoja"
     },
     "tooltips": {
       "undoCtrlZ": "Kumoa (Ctrl+Z)",
@@ -10061,7 +10066,8 @@
       "title": "Lisää soittolista tai artisti Spotifysta",
       "link": "Soittolistan tai artistin linkki",
       "linkedArtist": "Linkitetty Spotify-artistisi",
-      "yourArtist": "Spotify-artistisi"
+      "yourArtist": "Spotify-artistisi",
+      "yourPlaylists": "Omat Spotify-soittolistasi"
     },
     "governanceGuide": {
       "documentsTitle": "Asiakirjat",
