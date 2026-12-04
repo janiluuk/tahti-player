@@ -110,3 +110,49 @@ export const TOP_LIST_WIDGET_IDS = new Set<DiscoverWidgetId>([
   'this-week-least-played',
   'most-played',
 ]);
+
+type EmptyKey =
+  | 'discover.emptyLoved'
+  | 'discover.emptyPlaylists'
+  | 'discover.emptySelects'
+  | 'discover.emptyReleases'
+  | 'discover.emptyGenres'
+  | 'discover.emptyEvents'
+  | 'discover.emptyDefault'
+  | 'discover.emptyChartWeek'
+  | 'discover.emptyChartWeekFiltered'
+  | 'discover.emptyChartAllTime'
+  | 'discover.emptyChartAllTimeFiltered';
+
+/** What an empty widget says: charts tell a quiet week from filters that
+ * match nothing, so an empty chart never reads as broken. */
+export function widgetEmptyKey(
+  id: DiscoverWidgetId,
+  filtered: boolean,
+): EmptyKey {
+  switch (id) {
+    case 'this-week-most-played':
+    case 'this-week-least-played':
+      return filtered
+        ? 'discover.emptyChartWeekFiltered'
+        : 'discover.emptyChartWeek';
+    case 'most-played':
+      return filtered
+        ? 'discover.emptyChartAllTimeFiltered'
+        : 'discover.emptyChartAllTime';
+    case 'loved':
+      return 'discover.emptyLoved';
+    case 'public-playlists':
+      return 'discover.emptyPlaylists';
+    case 'tahti-selects':
+      return 'discover.emptySelects';
+    case 'latest-releases':
+      return 'discover.emptyReleases';
+    case 'random-track':
+      return 'discover.emptyGenres';
+    case 'upcoming-events':
+      return 'discover.emptyEvents';
+    default:
+      return 'discover.emptyDefault';
+  }
+}

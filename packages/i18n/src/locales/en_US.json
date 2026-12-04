@@ -1496,7 +1496,11 @@
         "randomTrack": "One track at random from the genres you pick",
         "upcomingEvents": "Gigs, release shows and streams coming up"
       },
-      "emptyEvents": "No upcoming events yet."
+      "emptyEvents": "No upcoming events yet.",
+      "emptyChartWeek": "Nothing has been played this week yet.",
+      "emptyChartWeekFiltered": "Nothing in these genres or types was played this week. Try clearing the filters.",
+      "emptyChartAllTime": "No plays counted yet.",
+      "emptyChartAllTimeFiltered": "No tracks in these genres or types have plays yet. Try clearing the filters."
     },
     "discoverParties": {
       "startParty": "Start a party",

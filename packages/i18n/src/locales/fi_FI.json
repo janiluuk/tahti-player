@@ -1496,7 +1496,11 @@
         "randomTrack": "Yksi satunnainen kappale valitsemistasi genreistä",
         "upcomingEvents": "Tulevat keikat, julkaisukeikat ja striimit"
       },
-      "emptyEvents": "Tulevia tapahtumia ei vielä ole."
+      "emptyEvents": "Tulevia tapahtumia ei vielä ole.",
+      "emptyChartWeek": "Tällä viikolla ei ole vielä kuunneltu mitään.",
+      "emptyChartWeekFiltered": "Näistä tyylilajeista tai tyypeistä ei kuunneltu mitään tällä viikolla. Kokeile poistaa suodattimet.",
+      "emptyChartAllTime": "Kuuntelukertoja ei ole vielä laskettu.",
+      "emptyChartAllTimeFiltered": "Näiden tyylilajien tai tyyppien kappaleilla ei ole vielä kuuntelukertoja. Kokeile poistaa suodattimet."
     },
     "discoverParties": {
       "startParty": "Järjestä bileet",
