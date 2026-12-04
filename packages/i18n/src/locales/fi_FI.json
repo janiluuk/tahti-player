@@ -896,7 +896,6 @@
       "preparingDownload": "Valmistellaan latausta",
       "preparingDownloadOf": "Valmistellaan kohteen {{title}} latausta",
       "preparing": "Valmistellaan…",
-      "add": "Lisää",
       "back": "Takaisin",
       "shareItem": "Jaa {{title}}",
       "backTo": "Takaisin: {{name}}",
@@ -3167,7 +3166,6 @@
       "sounds_other": "{{count}} ääntä",
       "settingsTitle": "Asetukset",
       "settingsDescription": "Kuka voi liittyä ja miten uudet äänet päätyvät yhteiseen soittolistaan.",
-      "coverUrl": "Kansikuvan URL",
       "coverImage": "Kansikuva",
       "uploadCover": "Lataa kansikuva",
       "changeCover": "Vaihda kansikuva",
@@ -10065,7 +10063,6 @@
     "addListenWidgetSpotify": {
       "title": "Lisää soittolista tai artisti Spotifysta",
       "link": "Soittolistan tai artistin linkki",
-      "linkedArtist": "Linkitetty Spotify-artistisi",
       "yourArtist": "Spotify-artistisi",
       "yourPlaylists": "Omat Spotify-soittolistasi"
     },

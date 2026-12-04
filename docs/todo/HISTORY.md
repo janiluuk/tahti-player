@@ -1,3 +1,9 @@
+## 2026-12-04 — Group cover crop/upload (fold)
+
+From `group-cover-uploader.md`. Studio group create + settings use
+FilePicker + ImageCropDialog (tahti-player#2251); org cover routes
+on `/api/me/groups/:slug/cover/*` (tahti-org#1193). Folded after merge.
+
 ## 2026-12-04 — Events Linked Events prod extract (fold)
 
 From `events-import-prod-run.md`. Manual prod run on vimage: 109 imported
