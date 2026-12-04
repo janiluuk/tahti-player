@@ -1,3 +1,17 @@
+## 2026-12-04 — Pattern-fraud grant UI + appeal (fold)
+
+From `pattern-detection-grants-ui.md`. Board grant preview anomaly chips,
+`PATTERN_FRAUD_ALERT` activity, Help honesty copy, Studio `/studio/appeals`
+and Admin Inbox Appeals (tahti-org PatternFraudAppeal API + notices). Folded.
+
+## 2026-12-04 — Next 30d: post Re-crop, CSRF playbook, events allowlist (#2246)
+
+Studio post edit Re-crops from the kept original; CSRF off→report→enforce
+playbook in `final-season-hardening`; admin events routes off the API
+allowlist; Discover Events manual + What's new; tahti-web 0.0.519. Org #1184
+private HLS signer + admin `openApiBody` batch. Leftovers stay in
+`next-30d-batch-2026-12.md`.
+
 ## 2026-12-04 — Fold Next 30 / 30b / 30c batch maps
 
 Buildable slices shipped (#2242 SoundCloud by-username + charts, #2244 /
