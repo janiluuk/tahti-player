@@ -7,6 +7,10 @@ type StationProgramme = { title: string | null; artist: string | null };
 const CACHE_MS = 20_000;
 const cache = new Map<string, { at: number; value: string | null }>();
 
+/** Programme pages the API has no parser for (it answers 404). That does
+ * not change while the page is open, so they are not asked about again. */
+const unsupported = new Set<string>();
+
 // Shorter than the 30 s poll so each poller still gets a fresh answer every
 // interval, while the player bar, the station page and Listen polling the
 // same station share one request.
@@ -36,6 +40,9 @@ export async function fetchStationProgramme(
   if (isForceMock()) {
     return null;
   }
+  if (unsupported.has(programmingUrl)) {
+    return null;
+  }
   const cached = cache.get(programmingUrl);
   if (cached && Date.now() - cached.at < CACHE_MS) {
     return cached.value;
@@ -47,7 +54,10 @@ export async function fetchStationProgramme(
         `/api/v1/internet-radio/now-playing?url=${encodeURIComponent(programmingUrl)}`,
       ),
     );
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.message.endsWith('→ 404')) {
+      unsupported.add(programmingUrl);
+    }
     value = null;
   }
   cache.set(programmingUrl, { at: Date.now(), value });
@@ -89,5 +99,6 @@ async function lookUpStationNowPlaying(station: {
 
 export function clearStationProgrammeCache() {
   cache.clear();
+  unsupported.clear();
   nowPlayingCache.clear();
 }

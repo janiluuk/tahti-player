@@ -127,6 +127,14 @@ export const themesRoute = createRoute({
   },
 });
 
+export const eventsRoute = createRoute({
+  getParentRoute: () => appLayoutRoute,
+  path: '/events',
+  beforeLoad: () => {
+    throw redirect({ to: '/discover', search: { tab: 'events' } });
+  },
+});
+
 export const eventRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: '/events/$eventId',

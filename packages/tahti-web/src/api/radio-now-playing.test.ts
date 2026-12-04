@@ -45,6 +45,43 @@ describe('station now playing', () => {
     );
   });
 
+  it('stops asking about a page the API has no parser for', async () => {
+    vi.useFakeTimers();
+    try {
+      const url = 'https://www.supla.fi/suomipop';
+      const get = vi
+        .spyOn(http, 'getJson')
+        .mockRejectedValue(
+          new Error(
+            `/api/v1/internet-radio/now-playing?url=${encodeURIComponent(url)} → 404`,
+          ),
+        );
+      expect(await fetchStationProgramme(url)).toBeNull();
+      vi.advanceTimersByTime(60_000);
+      expect(await fetchStationProgramme(url)).toBeNull();
+      expect(get).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('asks again after a server error', async () => {
+    vi.useFakeTimers();
+    try {
+      const get = vi
+        .spyOn(http, 'getJson')
+        .mockRejectedValueOnce(new Error('/api/v1/x → 502'))
+        .mockResolvedValueOnce({ title: 'Show', artist: null });
+      const url = 'https://www.radioplay.fi/nova';
+      expect(await fetchStationProgramme(url)).toBeNull();
+      vi.advanceTimersByTime(21_000);
+      expect(await fetchStationProgramme(url)).toBe('Show');
+      expect(get).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('asks the API again once 20 seconds have passed', async () => {
     vi.useFakeTimers();
     try {

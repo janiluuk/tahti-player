@@ -72,6 +72,11 @@ type AuthState = {
 
 let sessionMutationVersion = 0;
 
+/** The `/api/auth/me` check in flight, shared by callers that start one
+ * before it answers (the persisted-state rehydrate and AppShell both do on
+ * boot). A sign-in or sign-out in between starts a fresh one. */
+let refreshInFlight: { version: number; promise: Promise<void> } | null = null;
+
 /** Waits between the retries of `/api/auth/me` right after signing in. */
 export const PROFILE_RETRY_DELAYS_MS = [300, 1000, 3000];
 /** How often a missing profile is fetched again in the background. */
@@ -191,6 +196,51 @@ export const useAuthStore = create<AuthState>()(
         }, PROFILE_BACKGROUND_RETRY_MS);
       };
 
+      const runRefresh = async () => {
+        const refreshVersion = sessionMutationVersion;
+        set({ loading: true, error: null });
+        try {
+          const { data, meta } = await fetchAuthMe();
+          if (refreshVersion !== sessionMutationVersion) {
+            set({ loading: false, hydrated: true });
+            return;
+          }
+          if (data) {
+            stopProfileRetry();
+            set({
+              user: data,
+              profileLoaded: true,
+              loading: false,
+              hydrated: true,
+            });
+            await afterUserChange(data);
+            return;
+          }
+          // Rehydrate in-memory mock session from persisted zustand user
+          if (import.meta.env.VITE_FORCE_MOCK === '1' && get().user) {
+            setMockSessionUser(get().user);
+            set({ profileLoaded: true, loading: false, hydrated: true });
+            await afterUserChange(get().user);
+            return;
+          }
+          if (meta.reason && get().user) {
+            set({ profileLoaded: false, loading: false, hydrated: true });
+            scheduleProfileRetry();
+            return;
+          }
+          stopProfileRetry();
+          set({
+            user: null,
+            profileLoaded: false,
+            loading: false,
+            hydrated: true,
+          });
+          await afterUserChange(null);
+        } catch {
+          set({ loading: false, hydrated: true });
+        }
+      };
+
       return {
         user: null,
         profileLoaded: false,
@@ -207,49 +257,18 @@ export const useAuthStore = create<AuthState>()(
         cancelTotp: () =>
           set({ totpChallengeId: null, error: null, errorCode: null }),
 
-        refresh: async () => {
-          const refreshVersion = sessionMutationVersion;
-          set({ loading: true, error: null });
-          try {
-            const { data, meta } = await fetchAuthMe();
-            if (refreshVersion !== sessionMutationVersion) {
-              set({ loading: false, hydrated: true });
-              return;
-            }
-            if (data) {
-              stopProfileRetry();
-              set({
-                user: data,
-                profileLoaded: true,
-                loading: false,
-                hydrated: true,
-              });
-              await afterUserChange(data);
-              return;
-            }
-            // Rehydrate in-memory mock session from persisted zustand user
-            if (import.meta.env.VITE_FORCE_MOCK === '1' && get().user) {
-              setMockSessionUser(get().user);
-              set({ profileLoaded: true, loading: false, hydrated: true });
-              await afterUserChange(get().user);
-              return;
-            }
-            if (meta.reason && get().user) {
-              set({ profileLoaded: false, loading: false, hydrated: true });
-              scheduleProfileRetry();
-              return;
-            }
-            stopProfileRetry();
-            set({
-              user: null,
-              profileLoaded: false,
-              loading: false,
-              hydrated: true,
-            });
-            await afterUserChange(null);
-          } catch {
-            set({ loading: false, hydrated: true });
+        refresh: () => {
+          if (refreshInFlight?.version === sessionMutationVersion) {
+            return refreshInFlight.promise;
           }
+          const version = sessionMutationVersion;
+          const promise = runRefresh().finally(() => {
+            if (refreshInFlight?.promise === promise) {
+              refreshInFlight = null;
+            }
+          });
+          refreshInFlight = { version, promise };
+          return promise;
         },
 
         login: async (email, password) => {

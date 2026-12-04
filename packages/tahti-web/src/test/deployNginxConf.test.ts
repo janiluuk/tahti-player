@@ -59,6 +59,8 @@ describe('deploy/nginx.conf', () => {
     for (const selector of [
       '= /index.html',
       '^~ /assets/',
+      '= /theme-boot.js',
+      '~* \\.(?:svg|png|jpe?g|webp|ico)$',
       '~ "^/widget-sandbox/([0-9a-f]{64})/?$"',
     ]) {
       const block = locationBlock(selector);
@@ -94,5 +96,14 @@ describe('deploy/nginx.conf', () => {
     expect(ancestors).not.toMatch(/~\^\/library\//);
     expect(ancestors).not.toMatch(/~\^\/studio\//);
     expect(ancestors).toMatch(/~\^\/embed\/ "\*";/);
+  });
+
+  it('caches unhashed images for a day and theme-boot.js briefly', () => {
+    expect(locationBlock('~* \\.(?:svg|png|jpe?g|webp|ico)$')).toContain(
+      'max-age=86400, stale-while-revalidate=604800',
+    );
+    expect(locationBlock('= /theme-boot.js')).toContain(
+      'max-age=600, stale-while-revalidate=86400',
+    );
   });
 });

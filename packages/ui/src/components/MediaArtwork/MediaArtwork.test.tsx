@@ -253,6 +253,17 @@ describe('MediaArtwork alt text', () => {
   });
 });
 
+describe('MediaArtwork loading', () => {
+  it('lazy-loads and async-decodes the plain image', () => {
+    const { container } = render(
+      <MediaArtwork src="/a.jpg" alt="A" imageReveal={false} size="md" />,
+    );
+    const img = container.querySelector('img')!;
+    expect(img).toHaveAttribute('loading', 'lazy');
+    expect(img).toHaveAttribute('decoding', 'async');
+  });
+});
+
 describe('MediaArtwork default artwork', () => {
   const defaultSrc = (seed: string) => `/default/${seed}.webp`;
 
@@ -310,6 +321,29 @@ describe('MediaArtwork renditions', () => {
         </MediaArtworkRenditionProvider>
       </MediaArtworkDefaultProvider>,
     );
+
+  it('loads the sized copy of the default artwork, then the full one', () => {
+    const { container } = render(
+      <MediaArtworkDefaultProvider value={(seed) => `/default/${seed}.webp`}>
+        <MediaArtworkRenditionProvider
+          value={(src, width) =>
+            src.startsWith('/default/')
+              ? src.replace('.webp', `.w${width}.webp`)
+              : null
+          }
+        >
+          <MediaArtwork seed="t1" size="thumb" imageReveal={false} />
+        </MediaArtworkRenditionProvider>
+      </MediaArtworkDefaultProvider>,
+    );
+    const img = container.querySelector('img')!;
+    expect(img).toHaveAttribute('src', '/default/t1.w256.webp');
+    fireEvent.error(img);
+    expect(container.querySelector('img')).toHaveAttribute(
+      'src',
+      '/default/t1.webp',
+    );
+  });
 
   it('loads the copy sized for the preset', () => {
     renderWith(

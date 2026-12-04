@@ -73,4 +73,34 @@ describe('prefetchCommonRoutes', () => {
     const { prefetchCommonRoutes } = await freshLoader();
     expect(() => prefetchCommonRoutes()).not.toThrow();
   });
+
+  it('warms Studio Home only for a signed-in visitor', async () => {
+    const studioHome = vi.fn(() => ({}));
+    const stub = () => ({});
+    const mockViews = () => {
+      vi.doMock('../views/studio/StudioHomeView', studioHome);
+      vi.doMock('../views/LibraryView', stub);
+      vi.doMock('../views/RadioView', stub);
+      vi.doMock('../components/AuthDialog', stub);
+    };
+    const signIn = async (user: unknown) => {
+      const { useAuthStore } = await import('../stores/authStore');
+      useAuthStore.setState({ user } as never);
+    };
+
+    mockViews();
+    let loader = await freshLoader();
+    mockViews();
+    await signIn(null);
+    loader.prefetchCommonRoutes();
+    await vi.dynamicImportSettled();
+    expect(studioHome).not.toHaveBeenCalled();
+
+    loader = await freshLoader();
+    mockViews();
+    await signIn({ id: 'u1', username: 'demo' });
+    loader.prefetchCommonRoutes();
+    await vi.dynamicImportSettled();
+    expect(studioHome).toHaveBeenCalled();
+  });
 });
