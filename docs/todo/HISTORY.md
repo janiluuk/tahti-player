@@ -1,3 +1,13 @@
+## 2026-12-04 — Fold Next 30 / 30b / 30c batch maps
+
+Buildable slices shipped (#2242 SoundCloud by-username + charts, #2244 /
+tahti-org#1180–#1181 city events + appeals). HISTORY already has the batch
+entries; map files deleted. Leftovers (private HLS prototype, MinIO asserts,
+live visual checks, image re-crop CORS) continue in `next-30d-batch-2026-12.md`.
+Folded `track-hero-artwork-actions.md` after code + Storybook play review
+(artwork `lg:w-72`, unified `track-hero-actions`; local Storybook server hit
+ENOSPC watchers).
+
 ## 2026-12-04 — Link page Julkaisut + richer beta artist styles (0.0.515)
 
 Player: link page `sounds` label FI Äänet→Julkaisut / EN Sounds→Releases (+ hints). Org script `vary-beta-artist-pages.ts` expanded with six style packs (`pageLayoutJson`, overlay, `artistBlockVisibilityJson`, fuller colour schemes, BLOOM on alternate artists); `--apply` on prod for all 16 `@beta.tahti.live` channels.

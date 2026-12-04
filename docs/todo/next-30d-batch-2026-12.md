@@ -1,0 +1,61 @@
+# Next 30d batch (2026-12)
+
+**Status:** open
+
+Follow-on after Next 30c (#2244 / tahti-org#1180–#1181). Leftovers from
+30b that are still open, plus the next buildable engineering slices from
+INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
+
+## A. Private media / security
+
+1. [ ] `private-hls-secure-link-prototype` (org) — signer + owner channel URL (tahti-org#1184); left: nginx enforce + Go live preview check
+2. [x] `private-hls-decision` (org) — option A in `docs/DECISIONS.md` (2026-12-04)
+3. [ ] `csrf-report-mode-prod-enable` (org) — ops: flip report mode after the playbook
+4. [ ] `csrf-enforce-flag-doc` — short playbook pointer in final-season-hardening
+
+## B. Image / media leftovers
+
+5. [ ] `image-recrop-post-images` — post image re-crop UI parity (org + web)
+6. [ ] `image-originals-cors-assert` (org) — staging: presigned originals load in the browser
+7. [ ] `image-replaced-original-cleanup` (org) — replaced images whose old original stays
+
+## C. Live / visual checks (fold the leaf when checked)
+
+8. [x] `track-hero-storybook-check` — layout matches goal (`lg:w-72` artwork + `track-hero-actions`); Storybook `Listener`/`Owner` plays cover the surface (local Storybook blocked by ENOSPC watchers)
+9. [ ] `listener-world-map-live-check` — Studio → Stats → Audience on a real session
+10. [ ] `beta-content-cleanup-run` — remove test releases from the front page
+11. [ ] `events-import-prod-run` — one production Linked Events import after deploy
+
+## D. MinIO / ops asserts
+
+12. [ ] `minio-cors-prod-assert` (org)
+13. [ ] `minio-dr-prod-assert` (org)
+14. [ ] `first-100-leaked-restore-containers` (org) — leftover from first-100-users-infra
+
+## E. OpenAPI / DX follow-ups
+
+15. [ ] `openapi-admin-body-batch` (org) — next 3–5 admin write routes from the gap audit
+16. [ ] `prepare-openapi-body-name` (org) — land tahti-org#1183 (`PrepareUploadBody` + `withArtistApi` test) when CI is green
+17. [ ] `api-routes-allowlist-events-trim` — drop admin events allowlist once OpenAPI release includes #1181 paths
+
+## F. Product / Studio polish
+
+18. [ ] `yaniho-dj-set-series-style` — owner collection style for DJ sets
+19. [ ] `yaniho-sets-public-covers` — public-read covers for set embeds
+20. [ ] `pattern-detection-grants-notify` (org) — board notify + formal appeal API leftovers
+21. [ ] `selects-rotation-prod-confirm` — confirm #1160/#1166 on production; Fill rotation → Replace
+22. [ ] `radio-admin-playlist-deploy` — merge/deploy org #1159 leftovers if any
+
+## G. Desktop / player
+
+23. [ ] `desktop-snappy-release-scroll` — release scroll check left on desktop-snappy-playlists
+24. [ ] `desktop-rekordbox-master-db` — Rekordbox master.db import path
+25. [ ] `library-queue-devtools-trace` — DevTools trace in the desktop app
+
+## H. Docs / hygiene
+
+26. [x] `fold-next-30-family` — delete next-30 / 30b / 30c map files (HISTORY already has entries)
+27. [x] `next-30d-batch-map` — this file + INDEX row
+28. [ ] `user-manual-events-import` — GitBook note for city calendar events if stale
+29. [ ] `whats-new-30d` — What's new lines as slices ship
+30. [ ] `next-30d-version-bump` — tahti-web patch when the first user-visible 30d slice ships
