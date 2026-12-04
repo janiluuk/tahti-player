@@ -17,7 +17,7 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 
 5. [x] `image-recrop-post-images` — post image re-crop UI parity (org + web)
 6. [ ] `image-originals-cors-assert` (org) — staging: presigned originals load in the browser
-7. [ ] `image-replaced-original-cleanup` (org) — replaced images whose old original stays
+7. [x] `image-replaced-original-cleanup` (org) — nightly `image-originals-cleanup` drops superseded single-slot originals; post unlisted via `IMAGE_ORIGINALS_MULTI_SLOT` (default dry-run)
 
 ## C. Live / visual checks (fold the leaf when checked)
 
@@ -34,15 +34,15 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 
 ## E. OpenAPI / DX follow-ups
 
-15. [x] `openapi-admin-body-batch` (org) — next admin write routes on #1184 (channel-kind, content-reports, beta, restrictions, feature-requests, users, news, pattern-fraud appeals, missed live-shows, discord-bot); more remain in the gap audit
+15. [x] `openapi-admin-body-batch` (org) — admin write routes on #1184 + follow-on (artwork-presets, discussions, engagement, collections, notifications, internet-radio, ledger); more remain in the gap audit
 16. [x] `prepare-openapi-body-name` (org) — tahti-org#1183 merged (`PrepareUploadBody` + `withArtistApi` test)
 17. [x] `api-routes-allowlist-events-trim` — drop admin events allowlist once OpenAPI release includes #1181 paths
 
 ## F. Product / Studio polish
 
 18. [ ] `yaniho-dj-set-series-style` — owner collection style for DJ sets
-19. [ ] `yaniho-sets-public-covers` — public-read covers for set embeds
-20. [ ] `pattern-detection-grants-notify` (org) — board notify + formal appeal API leftovers
+19. [ ] `yaniho-sets-public-covers` — public-read covers for set embeds (blocked on product decision)
+20. [x] `pattern-detection-grants-notify` (org) — PatternFraudAppeal API + Studio/Admin appeals + board/artist notices (folded `pattern-detection-grants-ui.md`)
 21. [ ] `selects-rotation-prod-confirm` — confirm #1160/#1166 on production; Fill rotation → Replace
 22. [ ] `radio-admin-playlist-deploy` — merge/deploy org #1159 leftovers if any
 
