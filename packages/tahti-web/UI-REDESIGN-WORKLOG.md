@@ -1,3 +1,9 @@
+## 2026-12-04 - Desktop Engine DJ import + loop/facet polish (0.0.514)
+
+Settings → Library imports Engine DJ’s `m.db` (Engine Library folder). Saved
+loops follow the audio clock via rAF. Artists/Albums/Folders facet lists
+virtualize past ~40 rows.
+
 ## 2026-12-04 - Varied artwork presets + Studio type pills (0.0.513)
 
 Replaced the sixteen samey fluid-abstract `/artwork-presets/` covers with a

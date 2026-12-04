@@ -16,6 +16,7 @@ const DJ_FORMATS: NativeDjFormat[] = [
   'rekordbox',
   'traktor',
   'serato',
+  'engine',
   'playlists',
 ];
 
@@ -47,6 +48,12 @@ export function LibrarySettingsPanel() {
       title: t('djImport.seratoTitle'),
       description: t('djImport.seratoDescription'),
       choose: t('djImport.seratoChoose'),
+      chooseAnother: t('djImport.chooseAnother'),
+    },
+    engine: {
+      title: t('djImport.engineTitle'),
+      description: t('djImport.engineDescription'),
+      choose: t('djImport.engineChoose'),
       chooseAnother: t('djImport.chooseAnother'),
     },
     playlists: {

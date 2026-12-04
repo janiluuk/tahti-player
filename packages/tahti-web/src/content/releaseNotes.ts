@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.513',
+    version: '0.0.514',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'The track page puts a larger cover on the left and keeps like, share, add and the other actions as matching icon buttons beside play, so the player reads as one row instead of a scatter of controls.',
           'Default and demo covers are a more varied set of artwork, so artist pages and track grids no longer look like the same abstract blob repeated.',
           'Joining is clearer: after Create account the form turns into a Check your email note with a Resend button, the web address made from your name keeps Finnish letters readable (Äänitys becomes aanitys) and can be edited, and a sign-in blocked by an unverified email offers to send the link again.',
           'The email verification link now just verifies, says so when it was already used, and offers a new link when it has expired.',
@@ -123,6 +124,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Listener stats show a tighter world map with a colour scale from cyan to orange, so you can read where plays come from without a stretched polar blob.',
           'In Sounds, the type filter uses a coloured pill for each kind (track, DJ set, podcast and the rest), so you can spot the filter you want at a glance.',
           'When you set a show to Private, Go live explains that the stream address is only hidden, not locked behind a login, so you do not treat the link as a secret vault.',
           'Studio Fans points you to Help if a grant review flags unusual listening patterns, so you know how to ask the board for a second look.',
@@ -181,6 +183,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'desktop',
         label: 'Desktop',
         highlights: [
+          'Settings → Library can import an Engine DJ library (the Engine Library folder), alongside playlist files from Native Instruments through Pioneer. Artist, album and folder browse lists stay light when you have hundreds of groups, and saved loops wrap more tightly to the playhead.',
           'Settings → Library can import playlist files from Native Instruments through Pioneer: M3U, PLS, a Traktor collection, a Rekordbox XML export, and VirtualDJ playlists, including a whole folder with its subfolders. The desktop library list also asks for the next page and the total at the same time, so a large library stays responsive while you scroll.',
         ],
       },

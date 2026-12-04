@@ -1,3 +1,7 @@
+## 2026-12-04 — Varied artwork presets + beta artist pages (0.0.513)
+
+Player #2238: sixteen distinct `/artwork-presets/` covers, richer SVG placeholders, Studio Sounds type pills (Badge pill text on `--foreground` for axe). Org #1175 + prod `--apply`: 16 `@beta.tahti.live` channels got distinct gallery/visual/accent mixes and rotated preset covers. Deployed to beta.tahti.live.
+
 ## 2026-12-04 — Yaniho DJ sets: contentType + bulk hearthis import
 
 tahti-org `feat/yaniho-dj-set-content-type`: hearthis add tags `durationSec >= 15m` as `DJ_SET` (else `TRACK`); localize keeps that tag. Ops backfill retagged legacy `HEARTHIS_EMBED` rows; bulk import added **168** missing “Recorded sets from gigs” embeds into collection `sets`. Prod now has **183** Yaniho `DJ_SET` sounds so Sounds → Type → DJ set is populated. Leftovers (collection style `DJ_SET_SERIES`, public-read covers, artwork re-fetch) stay on `yaniho-sets-covers.md`.

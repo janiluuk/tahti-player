@@ -121,14 +121,14 @@ describe('MemoryCueList', () => {
     );
 
     usePlayerStore.setState({ seekTarget: null });
-    playing(104.2);
+    playing(104.05);
     expect(usePlayerStore.getState().seekTarget).toBe(96);
 
     fireEvent.click(
       screen.getByRole('button', { name: 'Exit loop Build loop' }),
     );
     usePlayerStore.setState({ seekTarget: null });
-    playing(104.2);
+    playing(104.05);
     expect(usePlayerStore.getState().seekTarget).toBeNull();
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
@@ -186,14 +186,31 @@ describe('loopRegion', () => {
     usePlayerStore.setState({ duration: 200 });
     expect(usePlayerStore.getState().seekTarget).toBe(30);
 
-    usePlayerStore.setState({ seekTarget: null, currentTime: 34.25 });
+    usePlayerStore.setState({ seekTarget: null, currentTime: 34.05 });
     expect(usePlayerStore.getState().seekTarget).toBe(30);
     expect(onExit).not.toHaveBeenCalled();
 
     usePlayerStore.setState({ seekTarget: null, currentTime: 120 });
     expect(onExit).toHaveBeenCalledOnce();
-    usePlayerStore.setState({ currentTime: 34.25 });
+    usePlayerStore.setState({ currentTime: 34.05 });
     expect(usePlayerStore.getState().seekTarget).toBeNull();
+    stop();
+  });
+
+  it('reads the audio element clock when present', () => {
+    const audio = { currentTime: 30 } as HTMLAudioElement;
+    usePlayerStore.setState({
+      currentId: 'local:t1',
+      duration: 200,
+      currentTime: 0,
+      audioElement: audio,
+      seekTarget: null,
+      isLive: false,
+    });
+    const stop = loopRegion('t1', 30, 34, vi.fn());
+    audio.currentTime = 34.04;
+    usePlayerStore.setState({ currentTime: 33 });
+    expect(usePlayerStore.getState().seekTarget).toBe(30);
     stop();
   });
 

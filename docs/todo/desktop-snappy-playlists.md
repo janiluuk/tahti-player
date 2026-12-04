@@ -2,6 +2,6 @@
 
 **Status:** partial
 
-Settings → Library imports playlist files from Native Instruments through Pioneer (M3U, M3U8, PLS, Traktor `.nml`, Rekordbox XML, VirtualDJ `.vdjfolder` and `database.xml`, and a folder of those, keeping subfolders). The track list runs its count and its page at the same time, and catalog rows isolate their paint so scrolling a long library does less work in the web view.
+Settings → Library imports playlist files from Native Instruments through Pioneer (M3U, M3U8, PLS, Traktor `.nml`, Rekordbox XML, VirtualDJ `.vdjfolder` and `database.xml`, Engine DJ’s `m.db` / Engine Library folder, and a folder of those, keeping subfolders). The track list runs its count and its page at the same time, catalog rows isolate their paint, and Artists / Albums / Folders (and other) facet lists virtualize once they grow past a few dozen rows.
 
-Left: a scroll check in the release desktop app on this machine; Rekordbox `master.db` / device `export.pdb` (proprietary); Engine DJ's SQLite library.
+Left: a scroll check in the release desktop app on this machine; Rekordbox `master.db` / device `export.pdb` (proprietary).

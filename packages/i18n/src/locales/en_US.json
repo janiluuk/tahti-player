@@ -6501,7 +6501,9 @@
     },
     "listenerWorldMap": {
       "updatingMap": "Updating map…",
-      "listenerWorldMap": "Listener world map"
+      "listenerWorldMap": "Listener world map",
+      "fewer": "Fewer",
+      "more": "More"
     },
     "currentBoardPanel": {
       "board": "Board",
@@ -11735,7 +11737,7 @@
     },
     "djImport": {
       "sectionTitle": "Import from DJ software",
-      "sectionHint": "Brings in tracks, playlists (folders become “Folder / Playlist” names), ratings, play counts, BPM and hot cues (into empty pads A-H) from Rekordbox, Traktor, Serato, or playlist files (M3U, PLS, Traktor, Rekordbox and VirtualDJ). You see what will happen before anything is written, and running it again on the same export changes nothing.",
+      "sectionHint": "Brings in tracks, playlists (folders become “Folder / Playlist” names), ratings, play counts, BPM and hot cues (into empty pads A-H) from Rekordbox, Traktor, Serato, Engine DJ, or playlist files (M3U, PLS, Traktor, Rekordbox and VirtualDJ). You see what will happen before anything is written, and running it again on the same export changes nothing.",
       "rekordboxTitle": "Import Rekordbox collection",
       "rekordboxDescription": "Reads a Rekordbox collection export (File → Export Collection in xml format). Your audio files are not changed, and tags already in a file are kept.",
       "rekordboxChoose": "Choose Rekordbox XML…",
@@ -11745,8 +11747,11 @@
       "seratoTitle": "Import Serato library",
       "seratoDescription": "Reads the _Serato_ folder (in Music, or at the top of an external drive): its crates and track details, and the cue points stored in the files. Your audio files are not changed, and tags already in a file are kept.",
       "seratoChoose": "Choose _Serato_ folder…",
+      "engineTitle": "Import Engine DJ library",
+      "engineDescription": "Reads Engine DJ’s library database (the Engine Library folder, or Database2 inside it). Tracks and playlists come across; your audio files are not changed, and tags already in a file are kept.",
+      "engineChoose": "Choose Engine Library folder…",
       "playlistsTitle": "Import playlist files",
-      "playlistsDescription": "Reads playlist files from Native Instruments through Pioneer: M3U and M3U8, PLS, a Traktor .nml, a Rekordbox XML export, and VirtualDJ playlists or database.xml. A folder imports every playlist in it and keeps subfolders as folders. Your audio files are not changed, and tags already in a file are kept.",
+      "playlistsDescription": "Reads playlist files from Native Instruments through Pioneer: M3U and M3U8, PLS, a Traktor .nml, a Rekordbox XML export, VirtualDJ playlists or database.xml, and Engine DJ’s m.db. A folder imports every playlist in it and keeps subfolders as folders. Your audio files are not changed, and tags already in a file are kept.",
       "playlistsChoose": "Choose a playlist file…",
       "playlistsChooseFolder": "Choose a folder of playlists…",
       "chooseAnother": "Choose another",

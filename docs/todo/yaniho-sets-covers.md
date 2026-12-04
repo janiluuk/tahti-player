@@ -7,9 +7,10 @@ Report (2026-11-26): Yaniho's imported DJ sets have no cover art and cannot be f
 ## Where the sets are (production, 2026-12-04)
 
 - **183** `contentType: DJ_SET` / `source: HEARTHIS_EMBED` sounds on channel `yaniho` (was ~15 long embeds wrongly tagged `TRACK`/`EMBED`, plus **168** newly imported from hearthis playlist “Recorded sets from gigs” `378936-9675121`).
-- Collection `sets` now has **174** items (bulk import target).
-- Studio/Library Sounds → Type → DJ set matches `contentType=DJ_SET` (no special EMBED case).
-- Collection `yaniho-2026-sets` and owner style `DJ_SET_SERIES` leftovers remain below.
+- Also on that channel: **72** `TRACK`/`UPLOAD`, **7** short `TRACK`/`HEARTHIS_EMBED`; **0** leftover `contentType: EMBED`.
+- Collection `sets` has **174** items (bulk import target); style still `PLAYLIST` until the owner sets `DJ_SET_SERIES`.
+- Studio/Library Sounds → Type → DJ set matches `contentType=DJ_SET` via `/api/me/sound` facets/filter (no special EMBED case). Re-verified on prod 2026-12-04.
+- Collection `yaniho-2026-sets` and owner style leftovers remain below.
 
 ## Root causes
 
@@ -28,3 +29,4 @@ Report (2026-11-26): Yaniho's imported DJ sets have no cover art and cannot be f
 - [x] (tahti-org#1159, `publicCollectionItemCountSelect`) tahti-org (optional): `2026 sets` reports `itemCount` 7 but lists 6 public items; `_count.items` counts a private or withdrawn sound. Count only items the public route returns.
 - [ ] Ops (after review): re-fetch hearthis.at artwork for the three preset-banner sets (`cmsxkpd4u0007h67mzeu0dlbl`, `cmsxkpflq000bh67m59fobaha`, `cmt4xu6l40020oyp6kc1iglxl`), or let the owner pick covers in Studio.
 - [x] (2026-12-04) Import/backfill: tag long hearthis embeds as `DJ_SET`; bulk-import remaining “Recorded sets from gigs” into `sets`.
+- [ ] Replace embeds with original hearthis downloads via `tahti hearthis import-embeds --content-type DJ_SET` (see [hearthis-import-embeds-originals.md](hearthis-import-embeds-originals.md); needs org localize preserve deploy).

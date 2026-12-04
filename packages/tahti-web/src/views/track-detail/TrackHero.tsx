@@ -191,9 +191,16 @@ export function TrackHero({
             {t('trackHero.privateViewingViaShareLink')}
           </Badge>
         ) : null}
-        <div className="flex items-start gap-6 pl-14">
+        <div className="flex items-start gap-5 pl-14 sm:gap-7">
+          <div
+            className="relative aspect-square w-36 shrink-0 overflow-hidden rounded-md shadow-2xl sm:w-52 md:w-60 lg:w-72"
+            data-testid="track-hero-artwork"
+          >
+            <MediaArtwork src={cover} alt="" />
+          </div>
+
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               {accessGate ? null : embedSrc ? (
                 <span className="border-border/40 flex size-14 shrink-0 items-center justify-center rounded-full border bg-white/10">
                   <PlayIcon
@@ -248,7 +255,168 @@ export function TrackHero({
               <AiGeneratedBadge show={detail?.isAiGenerated} />
             </div>
 
-            <div className="mt-6">
+            <div
+              className="mt-3 flex flex-wrap items-center gap-1.5"
+              data-testid="track-hero-actions"
+            >
+              {canEdit ? (
+                <EditIconButton
+                  className="size-9"
+                  variant="secondary"
+                  label={t('actions.editItem', { title: playable.title })}
+                  onClick={() => setEditOpen(true)}
+                />
+              ) : null}
+              <Tooltip
+                content={
+                  liked
+                    ? t('actions.unlikeItem', { title: playable.title })
+                    : t('actions.likeItem', { title: playable.title })
+                }
+                side="top"
+              >
+                <Button
+                  size="icon-sm"
+                  className="size-9"
+                  variant="secondary"
+                  aria-label={
+                    liked
+                      ? t('actions.unlikeItem', { title: playable.title })
+                      : t('actions.likeItem', { title: playable.title })
+                  }
+                  aria-pressed={liked}
+                  onClick={() => toggleLike(likeSubject)}
+                >
+                  <HeartIcon
+                    size={15}
+                    aria-hidden
+                    className={
+                      liked ? 'fill-accent-red text-accent-red' : undefined
+                    }
+                  />
+                </Button>
+              </Tooltip>
+              <Tooltip content={t('actions.share')} side="top">
+                <Button
+                  size="icon-sm"
+                  className="size-9"
+                  variant="secondary"
+                  aria-label={t('actions.shareItem', { title: playable.title })}
+                  onClick={() => void shareTrack()}
+                >
+                  <Share2Icon size={15} aria-hidden />
+                </Button>
+              </Tooltip>
+              <Tooltip
+                content={t('actions.addToPlaylistItem', {
+                  title: playable.title,
+                })}
+                side="top"
+              >
+                <Button
+                  size="icon-sm"
+                  className="size-9"
+                  variant="secondary"
+                  aria-label={t('actions.addToPlaylistItem', {
+                    title: playable.title,
+                  })}
+                  onClick={() =>
+                    user
+                      ? setPlaylistOpen(true)
+                      : useAuthModalStore.getState().open('login')
+                  }
+                >
+                  <PlusIcon size={15} aria-hidden />
+                </Button>
+              </Tooltip>
+              {user && !isOwner && repost.state ? (
+                <Tooltip
+                  content={
+                    repost.state.active
+                      ? t('actions.reposted')
+                      : t('actions.repost')
+                  }
+                  side="top"
+                >
+                  <Button
+                    size="icon-sm"
+                    className="size-9"
+                    variant={repost.state.active ? 'default' : 'secondary'}
+                    aria-label={
+                      repost.state.active
+                        ? t('actions.undoRepostItem', {
+                            title: playable.title,
+                          })
+                        : t('actions.repostItem', { title: playable.title })
+                    }
+                    aria-pressed={repost.state.active}
+                    onClick={() => {
+                      void repost.set(!repost.state?.active).then((result) => {
+                        if (!result.ok) {
+                          toast.error(result.error);
+                        } else if (result.data.active) {
+                          toast.success(t('toasts.reposted'));
+                        }
+                      });
+                    }}
+                  >
+                    <Repeat2Icon size={15} aria-hidden />
+                  </Button>
+                </Tooltip>
+              ) : null}
+              {!isOwner ? (
+                <ReportButton
+                  targetType="SOUND_ITEM"
+                  targetId={id}
+                  label={playable.title}
+                  className="size-9"
+                />
+              ) : null}
+              {accessGate ? null : showBuyTrack ? (
+                <Button
+                  size="icon-sm"
+                  className="size-9"
+                  variant="secondary"
+                  disabled={buyBusy || !detail}
+                  aria-label={
+                    buyBusy
+                      ? t('trackHeroStates.buying')
+                      : t('trackHeroStates.buyThisTrack')
+                  }
+                  onClick={startBuy}
+                >
+                  <ShoppingBagIcon size={15} aria-hidden />
+                </Button>
+              ) : showDownload ? (
+                <Tooltip
+                  content={
+                    downloadBusy
+                      ? t('actions.preparingDownload')
+                      : t('actions.download')
+                  }
+                  side="top"
+                >
+                  <Button
+                    size="icon-sm"
+                    className="size-9"
+                    variant="secondary"
+                    aria-label={
+                      downloadBusy
+                        ? t('actions.preparingDownloadOf', {
+                            title: playable.title,
+                          })
+                        : t('actions.downloadItem', { title: playable.title })
+                    }
+                    disabled={downloadBusy || !detail || Boolean(embedSrc)}
+                    onClick={() => void downloadTrack()}
+                  >
+                    <DownloadIcon size={15} aria-hidden />
+                  </Button>
+                </Tooltip>
+              ) : null}
+            </div>
+
+            <div className="mt-5">
               {accessGate && detail ? (
                 <TrackAccessGate
                   gate={accessGate}
@@ -312,10 +480,6 @@ export function TrackHero({
                 />
               ) : null}
             </div>
-          </div>
-
-          <div className="relative hidden aspect-square w-40 shrink-0 overflow-hidden rounded-md shadow-2xl sm:block lg:w-48">
-            <MediaArtwork src={cover} alt="" />
           </div>
         </div>
 
@@ -381,7 +545,7 @@ export function TrackHero({
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div
-            className="order-last flex items-center gap-3 text-xs text-white/70 sm:order-none"
+            className="flex items-center gap-3 text-xs text-white/70"
             data-testid="track-hero-stats"
           >
             {detail?.releasedAt ? (
@@ -417,147 +581,6 @@ export function TrackHero({
               {engagement.likeCount}
             </span>
             <ActivityIcon size={13} aria-hidden className="opacity-70" />
-          </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            {canEdit ? (
-              <EditIconButton
-                className="size-9"
-                variant="default"
-                label={t('actions.editItem', { title: playable.title })}
-                onClick={() => setEditOpen(true)}
-              />
-            ) : null}
-            <Tooltip
-              content={
-                liked
-                  ? t('actions.unlikeItem', { title: playable.title })
-                  : t('actions.likeItem', { title: playable.title })
-              }
-              side="top"
-            >
-              <Button
-                size="icon-sm"
-                className="size-9"
-                variant="secondary"
-                aria-label={
-                  liked
-                    ? t('actions.unlikeItem', { title: playable.title })
-                    : t('actions.likeItem', { title: playable.title })
-                }
-                aria-pressed={liked}
-                onClick={() => toggleLike(likeSubject)}
-              >
-                <HeartIcon
-                  size={15}
-                  aria-hidden
-                  className={
-                    liked ? 'fill-accent-red text-accent-red' : undefined
-                  }
-                />
-              </Button>
-            </Tooltip>
-            <Tooltip content={t('actions.share')} side="top">
-              <Button
-                size="icon-sm"
-                className="size-9"
-                variant="secondary"
-                aria-label={t('actions.shareItem', { title: playable.title })}
-                onClick={() => void shareTrack()}
-              >
-                <Share2Icon size={15} aria-hidden />
-              </Button>
-            </Tooltip>
-            <Button
-              size="sm"
-              variant="secondary"
-              onClick={() =>
-                user
-                  ? setPlaylistOpen(true)
-                  : useAuthModalStore.getState().open('login')
-              }
-            >
-              <PlusIcon size={14} aria-hidden className="mr-1.5" />
-              {t('actions.add')}
-            </Button>
-            {user && !isOwner && repost.state ? (
-              <Tooltip
-                content={
-                  repost.state.active
-                    ? t('actions.reposted')
-                    : t('actions.repost')
-                }
-                side="top"
-              >
-                <Button
-                  size="icon-sm"
-                  className="size-9"
-                  variant={repost.state.active ? 'default' : 'secondary'}
-                  aria-label={
-                    repost.state.active
-                      ? t('actions.undoRepostItem', { title: playable.title })
-                      : t('actions.repostItem', { title: playable.title })
-                  }
-                  aria-pressed={repost.state.active}
-                  onClick={() => {
-                    void repost.set(!repost.state?.active).then((result) => {
-                      if (!result.ok) {
-                        toast.error(result.error);
-                      } else if (result.data.active) {
-                        toast.success(t('toasts.reposted'));
-                      }
-                    });
-                  }}
-                >
-                  <Repeat2Icon size={15} aria-hidden />
-                </Button>
-              </Tooltip>
-            ) : null}
-            {!isOwner ? (
-              <ReportButton
-                targetType="SOUND_ITEM"
-                targetId={id}
-                label={playable.title}
-              />
-            ) : null}
-            {accessGate ? null : showBuyTrack ? (
-              <Button
-                size="sm"
-                variant="default"
-                disabled={buyBusy || !detail}
-                onClick={startBuy}
-              >
-                <ShoppingBagIcon size={14} aria-hidden className="mr-1.5" />
-                {buyBusy
-                  ? t('trackHeroStates.buying')
-                  : t('trackHeroStates.buyThisTrack')}
-              </Button>
-            ) : showDownload ? (
-              <Tooltip
-                content={
-                  downloadBusy
-                    ? t('actions.preparingDownload')
-                    : t('actions.download')
-                }
-                side="top"
-              >
-                <Button
-                  size="icon-sm"
-                  className="size-9"
-                  variant="secondary"
-                  aria-label={
-                    downloadBusy
-                      ? t('actions.preparingDownloadOf', {
-                          title: playable.title,
-                        })
-                      : t('actions.downloadItem', { title: playable.title })
-                  }
-                  disabled={downloadBusy || !detail || Boolean(embedSrc)}
-                  onClick={() => void downloadTrack()}
-                >
-                  <DownloadIcon size={15} aria-hidden />
-                </Button>
-              </Tooltip>
-            ) : null}
           </div>
           {detail ? (
             <Link

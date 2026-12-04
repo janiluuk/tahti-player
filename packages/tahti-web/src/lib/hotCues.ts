@@ -64,16 +64,30 @@ export function jumpToPosition(
 }
 
 /**
- * How far past a loop's end the playhead may be and still count as reaching
- * it; the player reports its position a few times a second. Further than
- * this means the listener sought away, which ends the loop.
+ * How far past a loop's end still counts as reaching it (rAF + audio clock
+ * are tight; a larger gap means the listener sought away).
  */
-const LOOP_OVERSHOOT_SECONDS = 1;
+const LOOP_OVERSHOOT_SECONDS = 0.12;
+
+function playbackTime(trackPlayableId: string): number {
+  const state = usePlayerStore.getState();
+  const audio = state.audioElement;
+  if (
+    audio &&
+    state.currentId === trackPlayableId &&
+    Number.isFinite(audio.currentTime)
+  ) {
+    return audio.currentTime;
+  }
+  return state.currentTime;
+}
 
 /**
  * Plays `start`..`end` of a library track over and over: jumps to `start`
  * (starting the track with `play` when needed), then seeks back to `start`
- * each time playback reaches `end`. The loop ends when the returned stop is
+ * each time playback reaches `end`. Timing follows the audio element's clock
+ * via `requestAnimationFrame` (with a store subscribe fallback for tests and
+ * when the element is not ready). The loop ends when the returned stop is
  * called, another track plays or the listener seeks outside it; `onExit`
  * runs for the last two.
  */
@@ -90,6 +104,8 @@ export function loopRegion(
   // old position) must not count as seeking away.
   let armed = false;
   let active = true;
+  let raf = 0;
+  let wrapping = false;
   const cancelJump = jumpToPosition(trackId, start, play);
   const exit = () => {
     stop();
@@ -101,9 +117,14 @@ export function loopRegion(
     }
     active = false;
     cancelJump();
+    cancelAnimationFrame(raf);
     unsubscribe();
   };
-  const unsubscribe = usePlayerStore.subscribe((state) => {
+  const evaluate = () => {
+    if (!active || wrapping) {
+      return;
+    }
+    const state = usePlayerStore.getState();
     if (state.currentId !== id) {
       if (started) {
         exit();
@@ -111,7 +132,7 @@ export function loopRegion(
       return;
     }
     started = true;
-    const time = state.currentTime;
+    const time = playbackTime(id);
     if (!armed) {
       armed = time >= start && time <= end + LOOP_OVERSHOOT_SECONDS;
       if (!armed) {
@@ -121,10 +142,31 @@ export function loopRegion(
     if (time < start - LOOP_OVERSHOOT_SECONDS) {
       exit();
     } else if (time >= end && time <= end + LOOP_OVERSHOOT_SECONDS) {
+      wrapping = true;
+      const audio = state.audioElement;
+      if (audio && state.currentId === id) {
+        try {
+          audio.currentTime = start;
+        } catch {
+          /* element may reject until metadata is ready */
+        }
+      }
       state.seekTo(start);
+      wrapping = false;
     } else if (time > end) {
       exit();
     }
+  };
+  const tick = () => {
+    if (!active) {
+      return;
+    }
+    evaluate();
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+  const unsubscribe = usePlayerStore.subscribe(() => {
+    evaluate();
   });
   return stop;
 }

@@ -6501,7 +6501,9 @@
     },
     "listenerWorldMap": {
       "updatingMap": "Päivitetään karttaa…",
-      "listenerWorldMap": "Kuuntelijoiden maailmankartta"
+      "listenerWorldMap": "Kuuntelijoiden maailmankartta",
+      "fewer": "Vähemmän",
+      "more": "Enemmän"
     },
     "currentBoardPanel": {
       "board": "Hallitus",
@@ -11735,7 +11737,7 @@
     },
     "djImport": {
       "sectionTitle": "Tuo DJ-ohjelmistosta",
-      "sectionHint": "Tuo kappaleet, soittolistat (kansioista tulee ”Kansio / Soittolista” -nimiä), arviot, soittokerrat, BPM:t ja pikamerkit (tyhjiin paikkoihin A-H) Rekordboxista, Traktorista, Seratosta tai soittolistatiedostoista (M3U, PLS, Traktor, Rekordbox ja VirtualDJ). Näet, mitä tapahtuu, ennen kuin mitään kirjoitetaan, eikä saman viennin tuominen uudelleen muuta mitään.",
+      "sectionHint": "Tuo kappaleet, soittolistat (kansioista tulee ”Kansio / Soittolista” -nimiä), arviot, soittokerrat, BPM:t ja pikamerkit (tyhjiin paikkoihin A-H) Rekordboxista, Traktorista, Seratosta, Engine DJ:stä tai soittolistatiedostoista (M3U, PLS, Traktor, Rekordbox ja VirtualDJ). Näet, mitä tapahtuu, ennen kuin mitään kirjoitetaan, eikä saman viennin tuominen uudelleen muuta mitään.",
       "rekordboxTitle": "Tuo Rekordbox-kokoelma",
       "rekordboxDescription": "Lukee Rekordbox-kokoelman viennin (File → Export Collection in xml format). Äänitiedostojasi ei muuteta, ja tiedostossa jo olevat tagit säilyvät.",
       "rekordboxChoose": "Valitse Rekordbox-XML…",
@@ -11745,8 +11747,11 @@
       "seratoTitle": "Tuo Serato-kirjasto",
       "seratoDescription": "Lukee _Serato_-kansion (Musiikki-kansiosta tai ulkoisen aseman juuresta): sen cratet, kappaleiden tiedot ja tiedostoihin tallennetut cue-pisteet. Äänitiedostojasi ei muuteta, ja tiedostossa jo olevat tagit säilyvät.",
       "seratoChoose": "Valitse _Serato_-kansio…",
+      "engineTitle": "Tuo Engine DJ -kirjasto",
+      "engineDescription": "Lukee Engine DJ:n kirjastotietokannan (Engine Library -kansio tai sen Database2). Raidat ja soittolistat tulevat mukaan; äänitiedostoja ei muuteta, ja tiedostossa jo olevat tagit säilyvät.",
+      "engineChoose": "Valitse Engine Library -kansio…",
       "playlistsTitle": "Tuo soittolistatiedostoja",
-      "playlistsDescription": "Lukee soittolistoja Native Instrumentsista Pioneerille: M3U ja M3U8, PLS, Traktorin .nml, Rekordboxin XML-vienti sekä VirtualDJ-soittolistat tai database.xml. Kansio tuo jokaisen soittolistan ja säilyttää alikansiot kansioina. Äänitiedostojasi ei muuteta, ja tiedostossa jo olevat tagit säilyvät.",
+      "playlistsDescription": "Lukee soittolistoja Native Instrumentsista Pioneerille: M3U ja M3U8, PLS, Traktorin .nml, Rekordboxin XML-vienti, VirtualDJ-soittolistat tai database.xml sekä Engine DJ:n m.db. Kansio tuo jokaisen soittolistan ja säilyttää alikansiot kansioina. Äänitiedostojasi ei muuteta, ja tiedostossa jo olevat tagit säilyvät.",
       "playlistsChoose": "Valitse soittolistatiedosto…",
       "playlistsChooseFolder": "Valitse soittolistojen kansio…",
       "chooseAnother": "Valitse toinen",
