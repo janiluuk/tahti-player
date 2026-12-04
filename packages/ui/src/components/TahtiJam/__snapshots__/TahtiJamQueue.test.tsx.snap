@@ -62,7 +62,7 @@ exports[`TahtiJamQueue > (Snapshot) renders the queue with items 1`] = `
         Up next
       </span>
       <span
-        class="inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold border-accent-yellow/60 bg-[color-mix(in_oklab,var(--accent-yellow)_18%,var(--background))] text-[color-mix(in_oklab,var(--accent-yellow-strong)_70%,var(--foreground))] dark:bg-accent-green dark:border-background dark:text-accent-foreground"
+        class="inline-flex items-center justify-center border-(length:--border-width) whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold border-accent-yellow/60 bg-[color-mix(in_oklab,var(--accent-yellow)_18%,var(--background))] text-foreground dark:bg-accent-green dark:border-background dark:text-accent-foreground"
         data-testid="jam-queue-count"
       >
         3
