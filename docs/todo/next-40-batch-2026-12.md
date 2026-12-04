@@ -61,10 +61,10 @@ Org half: `../tahti-org` branch `feat/next-40-slices`, tracked in its `docs/todo
 
 ## H. SPA e2e + polish
 
-31. [ ] `e2e-spa-anonymous-journey`
-32. [ ] `e2e-spa-listener-journey`
-33. [ ] `e2e-spa-artist-journey`
-34. [ ] `e2e-spa-admin-journey`
+31. [x] `e2e-spa-anonymous-journey` — `e2e/use-cases-spa-roles.spec.ts` (shipped Next 30)
+32. [x] `e2e-spa-listener-journey` — same spa-roles + listener role specs
+33. [x] `e2e-spa-artist-journey` — same spa-roles artist coverage
+34. [x] `e2e-spa-admin-journey` — same spa-roles admin coverage
 35. [ ] `e2e-screenshot-capture-spa` (org)
 36. [ ] `e2e-screenshot-atlas-html` (org)
 37. [ ] `green-room-panel-heading-dedupe` — deferred: no heading defect found in `GreenRoomView`, `GreenRoomSessionPanel` or `BroadcastPanel` (each step name matches its panel title like the other Go Live panels); needs a screenshot of the duplicate

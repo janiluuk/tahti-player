@@ -34,7 +34,7 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 
 ## E. OpenAPI / DX follow-ups
 
-15. [x] `openapi-admin-body-batch` (org) — through #1186 + follow-on (~255 → ~165 gaps; governance/groups next)
+15. [x] `openapi-admin-body-batch` (org) — through #1187 (~255 → ~140 gaps; parties/imports/me media next)
 16. [x] `prepare-openapi-body-name` (org) — tahti-org#1183 merged (`PrepareUploadBody` + `withArtistApi` test)
 17. [x] `api-routes-allowlist-events-trim` — drop admin events allowlist once OpenAPI release includes #1181 paths
 
