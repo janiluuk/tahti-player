@@ -12,6 +12,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MediaArtworkDefaultProvider } from '@tahti-player/ui';
 
+import * as listings from '../../api/admin/admin-event-listings';
 import {
   fetchEventCalendar,
   type CalendarEvent,
@@ -276,6 +277,31 @@ describe('DiscoverEventsPanel', () => {
     expect(within(calendar).queryByText('Garage jam')).toBeNull();
     expect(screen.queryByTestId('discover-event-card')).toBeNull();
     expect(fetchEventCalendar).toHaveBeenCalledTimes(2);
+  });
+
+  it('lets the board run the city event import now', async () => {
+    serve([]);
+    const run = vi
+      .spyOn(listings, 'importCityEventsNow')
+      .mockResolvedValue({ ok: true });
+    useAuthStore.setState({
+      user: { id: 'b1', username: 'board', isBoard: true },
+    } as never);
+    await renderPanel();
+    await act(async () => {
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Import city events now' }),
+      );
+    });
+    expect(run).toHaveBeenCalled();
+    act(() => {
+      useAuthStore.setState({
+        user: { id: 'a1', username: 'artist', isBoard: false },
+      } as never);
+    });
+    expect(
+      screen.queryByRole('button', { name: 'Import city events now' }),
+    ).toBeNull();
   });
 
   it('names a city listing by its calendar and filters by who posted it', async () => {

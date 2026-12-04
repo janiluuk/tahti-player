@@ -12079,7 +12079,9 @@
       "boardHint": "Hallitus: piilota tuotu tapahtuma, joka ei kuulu Tahtiin. Päivittäinen haku ei tuo sitä takaisin.",
       "hiddenNote": "Piilotettu kaikilta julkisilta listoilta. Vain hallitus voi vielä avata tämän sivun.",
       "hiddenToast": "Tapahtuma piilotettu",
-      "shownToast": "Tapahtuma näytetään taas"
+      "shownToast": "Tapahtuma näytetään taas",
+      "importNow": "Hae kaupunkien tapahtumat nyt",
+      "importQueued": "Haku aloitettu. Uudet tapahtumat näkyvät minuutin parin päästä."
     }
   },
   "studioEditor": {

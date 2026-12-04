@@ -16,6 +16,7 @@ import { upcomingEventPlace } from '../events/UpcomingEventCard';
 import { PageEmpty, PageError, PageLoading } from '../PageStates';
 import { DiscoverEventsFilterBar } from './DiscoverEventsFilterBar';
 import type { EventsFilters } from './eventFilters';
+import { ImportCityEventsButton } from './ImportCityEventsButton';
 import { useDiscoverEvents } from './useDiscoverEvents';
 
 export function DiscoverEventCard({
@@ -133,6 +134,7 @@ export function DiscoverEventsPanel({
             {t('discoverEvents.signInToPost')}
           </p>
         )}
+        {user?.isBoard ? <ImportCityEventsButton /> : null}
       </header>
       <DiscoverEventsFilterBar state={state} />
       {loaded === null ? (
