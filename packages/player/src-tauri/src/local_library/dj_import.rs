@@ -15,7 +15,7 @@ use super::itunes_import::{
     Planned, Status, PROGRESS_EVENT,
 };
 use super::itunes_xml::{parse_library, XmlLibrary};
-use super::{playlist_files, pool, rekordbox_xml, serato_crates, traktor_nml};
+use super::{engine_dj, playlist_files, pool, rekordbox_xml, serato_crates, traktor_nml};
 
 /// DJ software whose collection can be imported like an iTunes library.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize, specta::Type)]
@@ -27,6 +27,8 @@ pub enum DjFormat {
     Traktor,
     /// The `_Serato_` folder (database V2 and Subcrates).
     Serato,
+    /// Engine DJ `m.db` (under `Engine Library/Database2`).
+    Engine,
     /// M3U, M3U8, PLS, Traktor `.nml`, Rekordbox XML, VirtualDJ, or a folder of them.
     Playlists,
 }
@@ -45,6 +47,7 @@ impl LibraryFormat {
             LibraryFormat::Dj(DjFormat::Rekordbox) => "Rekordbox",
             LibraryFormat::Dj(DjFormat::Traktor) => "Traktor",
             LibraryFormat::Dj(DjFormat::Serato) => "Serato",
+            LibraryFormat::Dj(DjFormat::Engine) => "Engine DJ",
             LibraryFormat::Dj(DjFormat::Playlists) => "Playlists",
         }
     }
@@ -53,6 +56,9 @@ impl LibraryFormat {
 pub(super) fn read_library(format: LibraryFormat, source: &Path) -> Result<XmlLibrary, String> {
     if format == LibraryFormat::Dj(DjFormat::Serato) {
         return serato_crates::read_library(source);
+    }
+    if format == LibraryFormat::Dj(DjFormat::Engine) {
+        return engine_dj::read_library(source);
     }
     if format == LibraryFormat::Dj(DjFormat::Playlists) {
         return playlist_files::read_library(source);
@@ -71,7 +77,9 @@ pub(super) fn read_library(format: LibraryFormat, source: &Path) -> Result<XmlLi
                     .clone()
             })
         }
-        LibraryFormat::Dj(DjFormat::Serato) | LibraryFormat::Dj(DjFormat::Playlists) => {
+        LibraryFormat::Dj(DjFormat::Serato)
+        | LibraryFormat::Dj(DjFormat::Engine)
+        | LibraryFormat::Dj(DjFormat::Playlists) => {
             unreachable!("read above")
         }
     }
@@ -128,11 +136,11 @@ pub async fn library_dj_pick(
             DjFormat::Traktor => dialog
                 .add_filter("Traktor collection", &["nml"])
                 .blocking_pick_file(),
-            DjFormat::Serato => dialog.blocking_pick_folder(),
+            DjFormat::Serato | DjFormat::Engine => dialog.blocking_pick_folder(),
             DjFormat::Playlists => dialog
                 .add_filter(
                     "Playlist",
-                    &["m3u", "m3u8", "pls", "nml", "xml", "vdjfolder"],
+                    &["m3u", "m3u8", "pls", "nml", "xml", "vdjfolder", "db"],
                 )
                 .blocking_pick_file(),
         };

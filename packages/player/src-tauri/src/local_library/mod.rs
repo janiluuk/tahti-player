@@ -15,6 +15,7 @@ pub mod changes;
 pub mod dj_cues;
 pub mod dj_import;
 mod dj_xml;
+pub mod engine_dj;
 pub mod hot_cues;
 pub mod import;
 pub mod import_jobs;

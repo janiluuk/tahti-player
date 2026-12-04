@@ -10,4 +10,4 @@ Rekordbox XML, Traktor NML and Serato (`_Serato_` folder: database V2, crates, `
 
 Memory cues and saved loops (any number per track, `local_library/memory_cues.rs`, migration `0026`) are stored by the same importers (one per position, so a re-import adds nothing), listed under the hot cues in the track details with jump, loop playback, add at the playhead and remove with undo, and carried in the backup.
 
-Not verified: loop playback in the running desktop app (the loop seeks back on the player's progress ticks, so it can overshoot the end by up to one tick), energy and first-beat accuracy on real music (synthetic signals only), hot cue jumps in the running desktop app, the three importers against real exports. Real-library check of mixable results is still manual.
+Saved loops follow the audio element clock via `requestAnimationFrame` (with a tight overshoot window) instead of the throttled progress store. Not verified on hardware: energy and first-beat accuracy on real music (synthetic signals only), hot cue jumps and loop feel in the running desktop app, the DJ importers against real exports. Real-library check of mixable results is still manual.

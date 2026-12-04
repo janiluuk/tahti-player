@@ -15,7 +15,8 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 | partial | [signup-to-first-upload-audit.md](signup-to-first-upload-audit.md) | Resend verification, clean /verify, Join confirmation + editable handle, first-run Studio card, upload progress/cancel, after-upload next steps shipped (2026-12-02); left: terms step, Listener/Artist choice, membership story, onboarding steps (product calls), production hCaptcha check |
 | open    | [final-season-hardening.md](final-season-hardening.md) | Batch A/B + CSP + SR code-audit; CSRF/CORS/host-only cookie built behind flags (tahti-org, off by default); left: CSRF rollout off → report → enforce, host-only cookie decision, real screen-reader run |
 | partial | [first-100-users-infra.md](first-100-users-infra.md) | Verified on vimage 2026-11-02: rate limits fail closed, disk fine; backup restore test + vimage6 push fixed in tahti-org#1042; left: leaked restore containers, MinIO mirror + DR alias |
-| partial | [yaniho-sets-covers.md](yaniho-sets-covers.md) | DJ_SET tagging + 168 gigs imported (2026-12-04); left: owner DJ_SET_SERIES style, public-read covers, ops artwork re-fetch |
+| partial | [yaniho-sets-covers.md](yaniho-sets-covers.md) | 183 DJ_SET on yaniho (Sounds Type filter OK); left: owner DJ_SET_SERIES style, public-read covers, ops artwork re-fetch |
+| partial | [hearthis-import-embeds-originals.md](hearthis-import-embeds-originals.md) | CLI import-embeds hardened; left: merge org DJ_SET-preserve localize + live yaniho run |
 | blocked | [fan-live-chat-discoverable.md](fan-live-chat-discoverable.md) | Live verify Centrifugo Send on brand-new channel — playbook ready |
 
 ## Next 50 slices
@@ -32,6 +33,9 @@ Split out of [next-50.md](next-50.md). One file per slice. The parent file stays
 | open    | [board-track-edit-product-call.md](board-track-edit-product-call.md) | Decide how board members edit a track |
 | open    | [embed-downloads-product-call.md](embed-downloads-product-call.md) | Decide whether an embed offers downloads |
 | open    | [fans-chat-live-verify.md](fans-chat-live-verify.md) | Verify Fans Chat on the hub after merge |
+| open    | [exclude-yaniho-from-charts.md](exclude-yaniho-from-charts.md) | Hide yaniho from all charts / top-lists (reuse Selects exclusion list) |
+| partial | [listener-world-map-compact.md](listener-world-map-compact.md) | Compact choropleth listener map; left: live Studio visual check |
+| partial | [track-hero-artwork-actions.md](track-hero-artwork-actions.md) | Track page: big cover left + unified icon actions; left: Storybook visual check |
 
 ## Next 40 slices
 
@@ -75,12 +79,11 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [more-3d-visualizers.md](more-3d-visualizers.md) | Visualizers follow the artwork colour; left: 3-4 new 3D presets (user picks the list) |
 | partial | [discover-events-tab.md](discover-events-tab.md) | Events tab with range / past / city / venue / search filters and calendar view, posting, banner crop, event page backdrop built; left: live post check, event gallery API deploy (tahti-org#1122 merged) |
 | partial | [mobile-bottom-nav-readability.md](mobile-bottom-nav-readability.md) | Taller bar that grows by the gesture-bar inset, bigger labels/icons; left: check on a real Android phone |
-| open    | [varied-beta-artist-pages.md](varied-beta-artist-pages.md) | New artwork presets + distinct beta artist page layouts; Studio type filter pills |
 | open    | [pattern-detection-grants-ui.md](pattern-detection-grants-ui.md) | Board grant preview anomaly chips + PATTERN_FRAUD_ALERT activity; left: org notify + formal appeal API |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
 | open    | [next-50-batch-2026-12.md](next-50-batch-2026-12.md) | New Next 50 engineering batch (2026-12): decisions, appeal, CI/e2e, media, ops scripts, retention |
 | partial | [next-30-batch-2026-12.md](next-30-batch-2026-12.md) | Next 30 after 0.0.511: SPA e2e/Studio i18n/CSRF shipped in 0.0.512; left: org OpenAPI/TestContext + private HLS spike |
-| partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Playlist-file import + snappier desktop library lists (0.0.512); left: scroll check on release build |
+| partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Engine DJ + playlist files + virtualized facets (0.0.514); left: release scroll check, Rekordbox master.db |
 | partial | [next-40-batch-2026-12.md](next-40-batch-2026-12.md) | Next 40 engineering batch (2026-12): 16 of 40 slices shipped (docs, scripts, ops wraps, org defaults); left: SPA e2e ports, Studio i18n split, OpenAPI/TestContext, retention worker |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
 | partial | [events-import-daily.md](events-import-daily.md) | Helsinki, Espoo and Vantaa sources, ranking, multi-night fold and a three-failure alert built (tahti-org `feat/s30-slices`); left: one production run, curated-label decision |
@@ -124,12 +127,11 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | Status  | File | One-line |
 | ------- | ---- | -------- |
 | partial | [android-apk-release.md](android-apk-release.md) | Signed APK command and Android APK workflow shipped; left: repo secrets + first real run, then `ANDROID_RELEASES_ENABLED` |
-| partial | [dj-catalog-hardening.md](dj-catalog-hardening.md) | Hot cues, memory cues and loops, energy, beatgrid, Rekordbox/Traktor/Serato import (2026-12-02); left: real-export and real-music checks, loop playback in the desktop app |
+| partial | [dj-catalog-hardening.md](dj-catalog-hardening.md) | Hot cues, memory cues and loops, energy, beatgrid, DJ imports; loop seek uses audio clock (0.0.514); left: real-export and real-music checks |
 | blocked | [desktop-pro-library.md](desktop-pro-library.md) | Real-music validation + Phases 6–7 untouched |
 | blocked | [desktop-smart-playlists.md](desktop-smart-playlists.md) | Manual check on real 10k+ desktop library |
 | blocked | [import-provider-set-to-native-library.md](import-provider-set-to-native-library.md) | Manual desktop run vs real hearthis.at / SoundCloud |
 | partial | [desktop-ui-slowness.md](desktop-ui-slowness.md) | Ambient backdrop cheap path + softer PlayerBar blur (2026-11-19); waiting on the user's scroll check |
-| partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Playlist files from Traktor through Rekordbox and VirtualDJ; list count runs with the page. Left: release-app scroll check, Rekordbox database, Engine DJ |
 
 ## Fold rule (copy into CLAUDE / chat)
 

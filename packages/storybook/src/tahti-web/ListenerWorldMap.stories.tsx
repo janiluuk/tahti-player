@@ -51,3 +51,14 @@ export const Compact: Story = {
     compact: true,
   },
 };
+
+export const SparseAudience: Story = {
+  args: {
+    data: [
+      { countryCode: 'FI', displayName: 'Finland', count: 42 },
+      { countryCode: 'DE', displayName: 'Germany', count: 11 },
+      { countryCode: 'US', displayName: 'United States', count: 3 },
+    ],
+    compact: true,
+  },
+};

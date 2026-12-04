@@ -1,4 +1,6 @@
+import { useVirtualizer } from '@tanstack/react-virtual';
 import { ListPlusIcon } from 'lucide-react';
+import { useRef } from 'react';
 
 import {
   useTranslation,
@@ -18,6 +20,11 @@ import type {
   NativeLibraryTotals,
 } from '../lib/nativeLibrary';
 import { webT } from '../lib/webT';
+
+const FACET_VIRTUALIZE_AT = 40;
+const FACET_ROW_ESTIMATE_PX = 52;
+const FACET_ROW_GAP_PX = 4;
+const FACET_OVERSCAN = 8;
 
 export type BrowseKind = 'tracks' | 'playlists' | NativeFacetKind;
 
@@ -138,6 +145,59 @@ function facetSubtitle(kind: NativeFacetKind, group: NativeFacetGroup) {
   return parts.join(' · ');
 }
 
+function FacetGroupRow({
+  kind,
+  group,
+  onSelect,
+  onAddToPlaylist,
+}: {
+  kind: NativeFacetKind;
+  group: NativeFacetGroup;
+  onSelect: (group: NativeFacetGroup) => void;
+  onAddToPlaylist?: (group: NativeFacetGroup) => void;
+}) {
+  const { t } = useTranslation('web');
+  return (
+    <div className="flex items-center gap-1">
+      <Tooltip
+        content={group.name}
+        side="top"
+        disabled={kind !== 'folders'}
+        wrapperClassName="flex min-w-0 flex-1"
+      >
+        <Button
+          variant="text"
+          className="border-border h-auto w-full min-w-0 justify-start rounded-md border px-2 py-1.5 text-left"
+          onClick={() => onSelect(group)}
+        >
+          <span className="flex min-w-0 flex-col">
+            <span className="truncate text-sm font-semibold">
+              {facetTitle(kind, group)}
+            </span>
+            <span className="text-foreground-secondary truncate text-xs font-normal">
+              {facetSubtitle(kind, group)}
+            </span>
+          </span>
+        </Button>
+      </Tooltip>
+      {onAddToPlaylist ? (
+        <Tooltip content={t('localLibraryBrowse.addToPlaylist')} side="top">
+          <Button
+            size="icon-sm"
+            variant="text"
+            aria-label={webT()('a11yNamed.addToPlaylist', {
+              name: facetTitle(kind, group),
+            })}
+            onClick={() => onAddToPlaylist(group)}
+          >
+            <ListPlusIcon size={14} aria-hidden />
+          </Button>
+        </Tooltip>
+      ) : null}
+    </div>
+  );
+}
+
 export function FacetGroupList({
   kind,
   groups,
@@ -151,53 +211,73 @@ export function FacetGroupList({
   onAddToPlaylist?: (group: NativeFacetGroup) => void;
 }) {
   const { t } = useTranslation('web');
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+  const virtualize = groups.length > FACET_VIRTUALIZE_AT;
+  const virtualizer = useVirtualizer({
+    count: virtualize ? groups.length : 0,
+    getScrollElement: () => viewportRef.current,
+    estimateSize: () => FACET_ROW_ESTIMATE_PX,
+    getItemKey: (index) =>
+      `${groups[index]?.name ?? ''}\u0000${groups[index]?.secondary ?? ''}`,
+    gap: FACET_ROW_GAP_PX,
+    overscan: FACET_OVERSCAN,
+  });
+
+  if (!virtualize) {
+    return (
+      <ul
+        className="tahti-hide-scrollbar flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto"
+        aria-label={t(FACET_GROUPS_LABEL[kind])}
+      >
+        {groups.map((group) => (
+          <li key={`${group.name}\u0000${group.secondary}`}>
+            <FacetGroupRow
+              kind={kind}
+              group={group}
+              onSelect={onSelect}
+              onAddToPlaylist={onAddToPlaylist}
+            />
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
   return (
-    <ul
-      className="tahti-hide-scrollbar flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto"
+    <div
+      ref={viewportRef}
+      className="tahti-hide-scrollbar min-h-0 flex-1 overflow-y-auto"
+      role="list"
       aria-label={t(FACET_GROUPS_LABEL[kind])}
     >
-      {groups.map((group) => (
-        <li
-          key={`${group.name}\u0000${group.secondary}`}
-          className="flex items-center gap-1"
-        >
-          <Tooltip
-            content={group.name}
-            side="top"
-            disabled={kind !== 'folders'}
-            wrapperClassName="flex min-w-0 flex-1"
-          >
-            <Button
-              variant="text"
-              className="border-border h-auto w-full min-w-0 justify-start rounded-md border px-2 py-1.5 text-left"
-              onClick={() => onSelect(group)}
+      <div
+        className="relative w-full"
+        style={{ height: virtualizer.getTotalSize() }}
+      >
+        {virtualizer.getVirtualItems().map((row) => {
+          const group = groups[row.index];
+          if (!group) {
+            return null;
+          }
+          return (
+            <div
+              key={row.key}
+              role="listitem"
+              data-index={row.index}
+              ref={virtualizer.measureElement}
+              className="absolute top-0 left-0 w-full"
+              style={{ transform: `translateY(${row.start}px)` }}
             >
-              <span className="flex min-w-0 flex-col">
-                <span className="truncate text-sm font-semibold">
-                  {facetTitle(kind, group)}
-                </span>
-                <span className="text-foreground-secondary truncate text-xs font-normal">
-                  {facetSubtitle(kind, group)}
-                </span>
-              </span>
-            </Button>
-          </Tooltip>
-          {onAddToPlaylist ? (
-            <Tooltip content={t('localLibraryBrowse.addToPlaylist')} side="top">
-              <Button
-                size="icon-sm"
-                variant="text"
-                aria-label={webT()('a11yNamed.addToPlaylist', {
-                  name: facetTitle(kind, group),
-                })}
-                onClick={() => onAddToPlaylist(group)}
-              >
-                <ListPlusIcon size={14} aria-hidden />
-              </Button>
-            </Tooltip>
-          ) : null}
-        </li>
-      ))}
-    </ul>
+              <FacetGroupRow
+                kind={kind}
+                group={group}
+                onSelect={onSelect}
+                onAddToPlaylist={onAddToPlaylist}
+              />
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }

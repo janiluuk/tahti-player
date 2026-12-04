@@ -542,6 +542,8 @@ export type DjFormat =
 "traktor" | 
 /**  The `_Serato_` folder (database V2 and Subcrates). */
 "serato" | 
+/**  Engine DJ `m.db` (under `Engine Library/Database2`). */
+"engine" | 
 /**  M3U, M3U8, PLS, Traktor `.nml`, Rekordbox XML, VirtualDJ, or a folder of them. */
 "playlists";
 
