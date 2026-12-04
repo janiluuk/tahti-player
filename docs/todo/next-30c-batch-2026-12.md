@@ -2,57 +2,60 @@
 
 **Status:** partial
 
-Cross-repo batch after Next 30b (0.0.517). Org half: `../tahti-org` branch
-`feat/next-30c-slices` (tahti-org#1180); player half: branch
-`feat/next-30c-slices` (#2244). Slices were picked from the open rows of
+Cross-repo batch after Next 30b (0.0.517 → 0.0.518). Org half: `../tahti-org`
+branch `feat/next-30c-slices` (tahti-org#1180); player half: branch
+`feat/next-30c-slices` (#2244). Slices came from the open rows of
 `next-30b-batch-2026-12.md`, the user's 2026-12-04 request for more events
-added daily, and a reverse route diff (org routes no tahti-web code calls)
-plus an org-vs-web notification type diff.
+added daily, and a reverse route diff (org routes no tahti-web code calls).
+Fold into HISTORY (entry already written) and delete this file once both PRs
+merge; the only thing left after that is the production run in
+[events-import-daily.md](events-import-daily.md).
 
 ## A. Events: more, added daily (user request 2026-12-04)
 
-1. [x] `events-import-auto-publish` (org) — imports go live, `EVENTS_IMPORT_PUBLISH` off keeps drafts; earlier upcoming drafts published
-2. [x] `events-import-espoo-instance` (org) — Espoo's own Linked Events API as a source
+1. [x] `events-import-auto-publish` (org) — published on import; `EVENTS_IMPORT_PUBLISH=off` keeps drafts; earlier drafts published
+2. [x] `events-import-espoo-instance` (org) — Espoo's own Linked Events API
 3. [x] `events-import-concert-keywords` (org) — concerts and gigs besides music
 4. [x] `events-import-not-a-show-filter` (org) — exhibitions, courses, workshops, 3+ day spans skipped
-5. [x] `events-import-cap-400` (org) — dry run: 400 imported, 126 left for the next day
-6. [x] `events-import-loose-dedupe` (org) — other cities' copies fold by title, place and night
-7. [x] `events-imported-from-dto` (org) — `importedFrom` + `hosted=all|artists|listings`
+5. [x] `events-import-cap-400` (org) — dry run: 400 imported, 126 for the next day
+6. [x] `events-import-loose-dedupe` (org) — other cities' copies fold
+7. [x] `events-imported-from-dto` (org) — `importedFrom` + `hosted=`
 8. [x] `events-source-label` — cards, calendar and event page name the city calendar
-9. [x] `events-hosted-filter` — Discover → Events "Who posted it"; Coming up artists first
-10. [ ] `events-import-decision-fold` — DECISIONS entry, fold events-import todos
+9. [x] `events-hosted-filter` — Who posted it filter; Coming up artists first
+10. [x] `events-import-decision-fold` — DECISIONS 2026-12-04; curated-label todo folded
+11. [x] `events-import-venue-link` (org) — listings link to verified venues
+12. [x] `events-listing-hide` (org + web) — board hides a listing; never republished
+13. [x] `events-import-run-now` (org + web) — board runs the import from Discover → Events
 
-## B. Pattern-fraud appeals (API without UI)
+## B. Pattern-fraud appeals (API had no UI)
 
-11. [ ] `appeal-filed-board-notice` (org)
-12. [ ] `appeal-resolved-artist-notice` (org)
-13. [ ] `appeal-studio-form` — file an appeal and see its status
-14. [ ] `appeal-admin-inbox` — board list + resolve
-15. [ ] `appeal-notification-kinds` — web kinds and links for the two notices
+14. [x] `appeal-filed-board-notice` (org)
+15. [x] `appeal-resolved-artist-notice` (org)
+16. [x] `appeal-studio-form` — `/studio/appeals`
+17. [x] `appeal-admin-inbox` — Inbox → Appeals
+18. [x] `appeal-notification-kinds` — outcome under Money
 
-## C. Notification types the web did not know
+## C. Other API/web disagreements
 
-16. [ ] `notification-kinds-moderation` — ACCOUNT_RESTRICTED, CONTENT_REMOVED_BY_BOARD, CONTENT_REPORTED, BOARD_ACCOUNT_CHANGE
-17. [ ] `notification-kinds-support` — SUPPORT_TICKET, SUPPORT_REPLY, ADDON_REVIEWED, MISSED_LIVE_SHOW_FLAGGED
+19. [x] `channel-linked-collection-notice` — Channel → Radio names a linked collection that overrides the rotation
 
-## D. Other API without UI
+## D. Next 30b leftovers
 
-18. [ ] `channel-fallback-collection-picker` — Studio Channel → Radio: which collection the 24/7 rotation plays
-19. [ ] `hearthis-sets-import` — Import wizard lists hearthis.at Sets and their tracks
+20. [x] `discover-chart-empty-state-copy`
+21. [x] `admin-top-lists-exclusion-note` (org + web)
+22. [x] `openapi-zod-uploads-prepare` (org)
+23. [x] `openapi-zod-listen-heartbeat` (org)
+24. [x] `openapi-public-spec-gap-triage` (org)
+25. [x] `vitest-testcontext-second-consumer` (org)
+26. [x] `listen-event-retention-design` (org)
+27. [x] `track-comment-bubbles-fold`
 
-## E. Next 30b leftovers
+## E. Wrap-up
 
-20. [ ] `discover-chart-empty-state-copy`
-21. [ ] `admin-top-lists-exclusion-note` (org + web)
-22. [ ] `openapi-zod-uploads-prepare` (org)
-23. [ ] `openapi-zod-listen-heartbeat` (org)
-24. [ ] `openapi-public-spec-gap-triage` (org)
-25. [ ] `vitest-testcontext-second-consumer` (org)
-26. [ ] `listen-event-retention-design` (org)
-27. [ ] `track-comment-bubbles-fold`
+28. [x] `next-30b-map-fold` — 30b rows done here ticked
+29. [x] `next-30c-version-bump` — tahti-web 0.0.518 + What's new
+30. [x] `next-30c-batch-map` — this file + INDEX row
 
-## F. Wrap-up
-
-28. [ ] `next-30b-map-fold` — tick 30b rows done here
-29. [ ] `next-30c-version-bump` — tahti-web version + What's new
-30. [ ] `next-30c-batch-map` — this file + INDEX row
+Checked and dropped: org notification types the web "didn't know" (both
+sides file them under Other, so nothing was wrong) and hearthis.at Sets
+(the import wizard already lists them through hearthis.at's public API).

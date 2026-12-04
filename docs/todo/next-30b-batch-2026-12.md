@@ -19,16 +19,16 @@ and opens the next engineering map. Org half: `../tahti-org` branch
 5. [x] `exclude-yaniho-from-charts` (org) — `PUBLIC_RANKING_EXCLUDED_USERNAMES` on top-lists, loved, admin buckets
 6. [x] `ranking-exclusion-shared-const` (org) — Selects list aliases the same constant
 7. [x] `charts-exclusion-whats-new` — What's new (Listen) for quieter charts
-8. [ ] `discover-chart-empty-state-copy` — when a filtered chart is empty, say so plainly (product copy)
-9. [ ] `admin-top-lists-exclusion-note` — board UI mentions the shared exclusion list
+8. [x] `discover-chart-empty-state-copy` — Next 30c: quiet week vs filters that match nothing
+9. [x] `admin-top-lists-exclusion-note` — Next 30c: `excludedUsernames` on admin top lists
 
 ## C. OpenAPI / API docs
 
 10. [x] `support-contact-openapi-body` (org)
 11. [x] `soundcloud-profile-import` — Import wizard lists downloadable tracks for a saved SoundCloud handle (e.g. yani-ho); org `GET /api/me/soundcloud/by-username`
-12. [ ] `openapi-zod-uploads-prepare` (org) — next undocumented body after the audit
-13. [ ] `openapi-zod-listen-heartbeat` (org)
-14. [ ] `openapi-public-spec-gap-triage` (org) — triage `--spec` output into intentional vs fix
+12. [x] `openapi-zod-uploads-prepare` (org) — Next 30c, with `handlerValidatedBody`
+13. [x] `openapi-zod-listen-heartbeat` (org) — Next 30c (+ listen events)
+14. [x] `openapi-public-spec-gap-triage` (org) — `docs/technical/openapi-spec-gap-triage.md` (Next 30c)
 
 ## D. Auth / media follow-ups
 
@@ -45,7 +45,7 @@ and opens the next engineering map. Org half: `../tahti-org` branch
 
 ## F. Studio / Listen polish
 
-22. [ ] `track-comment-bubbles-fold` — fold when #2241 merges
+22. [x] `track-comment-bubbles-fold` — folded in Next 30c (#2241 merged)
 23. [ ] `listener-world-map-live-check` — Studio visual check left on compact map
 24. [ ] `track-hero-storybook-check` — Storybook visual check left on track hero
 25. [ ] `image-recrop-post-images` — post image re-crop parity (org + web)
@@ -53,11 +53,11 @@ and opens the next engineering map. Org half: `../tahti-org` branch
 
 ## G. Retention / ops
 
-27. [ ] `listen-event-retention-design` (org) — design pass before the sweep (Download rows)
+27. [x] `listen-event-retention-design` (org) — `docs/technical/listen-event-retention.md` (Next 30c)
 28. [ ] `minio-cors-prod-assert` (org) — run assert script on production host
 29. [ ] `minio-dr-prod-assert` (org) — run DR assert on production host
 
 ## H. DX
 
-30. [ ] `vitest-testcontext-second-consumer` (org) — migrate one more route suite to `withArtistApi`
+30. [x] `vitest-testcontext-second-consumer` (org) — notification preferences suite (Next 30c)
 31. [x] `next-30b-version-bump` — tahti-web 0.0.517 + What's new entry

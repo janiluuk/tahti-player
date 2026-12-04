@@ -40,12 +40,15 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.517',
+    version: '0.0.518',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Discover → Events fills up with hundreds of upcoming concerts and gigs in Helsinki, Espoo and Vantaa, picked up every night from the cities’ own event calendars. Each one says which calendar it came from and links to the organiser’s page for tickets.',
+          'A Who posted it filter on Discover → Events shows everything, only Tahti artists’ own events, or only the city listings, and the Coming up row always puts artists’ shows first.',
+          'An empty chart now says whether nothing was played this week or your genre and type filters simply match nothing, so it never looks broken.',
           'Charts and most-loved lists no longer include the yaniho demo account, so Discover rankings stay about community listening.',
           'Import from SoundCloud asks for your SoundCloud profile name first (for example yani-ho), then lists that account’s downloadable tracks so you can pull them into your archive.',
           'Timed comments on a track sit as avatar bubbles on the waveform; the side list keeps only untimed notes, each with a coloured accent for the author.',
@@ -129,6 +132,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'If the download check flags your channel and you think it got it wrong, Studio → Fans → Appeal a download flag lets you tell the board what happened and follow their answer; you get a notification when they decide.',
+          'Channel → Radio tells you when an older linked collection is playing on your 24/7 radio instead of the rotation you edit, with one button to switch back.',
           'Listener stats show a tighter world map with a colour scale from cyan to orange, so you can read where plays come from without a stretched polar blob.',
           'In Sounds, the type filter uses a coloured pill for each kind (track, DJ set, podcast and the rest), so you can spot the filter you want at a glance.',
           'When you set a show to Private, Go live explains that the stream address is only hidden, not locked behind a login, so you do not treat the link as a secret vault.',
@@ -196,6 +201,9 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'Appeals against download flags have their own Inbox queue: start a review, uphold or keep the flag, and the artist is told with your note. A new appeal notifies the board.',
+          'The board can hide an imported city event that doesn’t belong on Tahti straight from its page (the nightly import won’t bring it back), and can run the import on demand from Discover → Events.',
+          'Admin → Top lists names the accounts kept off every public chart and Tahti Selects.',
           'The Admin languages page says plainly that board translation import is not wired to the API yet, instead of pretending the tools already work.',
           'Emails about your account, security, support requests, fan payments and newsletters now arrive in Finnish when Tahti is set to Finnish.',
           'Adding tracks to Tahti Radio or Tahti Selects lists every artist’s music, not just the newest uploads: the list mixes artists, and search finds tracks by artist name as well as title. Fill rotation in Selects picks one track per artist and leaves out your own.',
