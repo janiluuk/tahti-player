@@ -4206,7 +4206,10 @@
       "playClipsBetweenPrograms": "Soita klippejä ohjelmien välissä",
       "includeActiveClipsFromThe": "Lisää käytössä olevat kanavatunnukset, spiikit ja tiedotteet ohjelmien väliin.",
       "manageClips": "Hallitse klippejä",
-      "saveSettings": "Tallenna asetukset"
+      "saveSettings": "Tallenna asetukset",
+      "linkedCollection": "24/7-radiosi soittaa aiemmin linkitettyä kokoelmaa ”{{name}}” ({{tracks}} kappaletta). Alla oleva kierto soi vasta, kun poistat linkin.",
+      "unlinkCollection": "Poista linkki ja soita tämä kierto",
+      "linkedCollectionCleared": "Linkki poistettu. 24/7-radiosi soittaa alla olevaa kiertoa."
     },
     "studioStripe": {
       "fanSubOrdersStillAppear": "Fanitilaukset näkyvät edelleen Yleisö-kohdassa. Ota Stripe käyttöön yhdistääksesi tilitystilin ja avataksesi Express-hallintapaneelin.",

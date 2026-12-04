@@ -4206,7 +4206,10 @@
       "playClipsBetweenPrograms": "Play clips between programs",
       "includeActiveClipsFromThe": "Add enabled station IDs, voice links and announcements between program items.",
       "manageClips": "Manage clips",
-      "saveSettings": "Save settings"
+      "saveSettings": "Save settings",
+      "linkedCollection": "Your 24/7 radio plays the collection “{{name}}” ({{tracks}} tracks), linked earlier. The rotation below only plays after you unlink it.",
+      "unlinkCollection": "Unlink and play this rotation",
+      "linkedCollectionCleared": "Unlinked. Your 24/7 radio plays the rotation below."
     },
     "studioStripe": {
       "fanSubOrdersStillAppear": "Fan-sub orders still appear under Audience. Turn Stripe on to connect a payout account and open the Express dashboard.",
