@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { HeartIcon } from 'lucide-react';
 
-import { ImageReveal, MEDIA_ROW_GROUP, MediaArtwork } from '@tahti-player/ui';
+import { MEDIA_ROW_GROUP, MediaArtwork } from '@tahti-player/ui';
 
 import type { DiscoverTrackItem } from '../../api/types';
 import { useDiscoverTrackPlayback } from '../../hooks/useDiscoverTrackPlayback';
@@ -70,11 +70,12 @@ export function WidgetTrackRow({
         <span className="block truncate text-sm font-medium">{item.title}</span>
         <span className="text-foreground-secondary flex min-w-0 items-center gap-1.5 text-xs">
           {item.artistAvatarUrl ? (
-            <ImageReveal
+            <MediaArtwork
               src={item.artistAvatarUrl}
               alt=""
-              className="bg-background-secondary size-4 shrink-0 rounded-full"
-              imgClassName="object-cover"
+              seed={item.artist}
+              size="sm"
+              className="size-4 min-w-4 shrink-0 rounded-full"
             />
           ) : null}
           <span className="truncate">{item.artist}</span>
@@ -82,7 +83,7 @@ export function WidgetTrackRow({
       </span>
       {item.listens !== undefined && (
         <span className="text-foreground-secondary shrink-0 text-xs tabular-nums">
-          {item.listens.toLocaleString(dateLocaleTag())} plays
+          {webT()('ambientTrackRow.plays', { count: item.listens })}
         </span>
       )}
       {item.loves !== undefined && (

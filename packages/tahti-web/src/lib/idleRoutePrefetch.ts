@@ -1,20 +1,20 @@
+import { useAuthStore } from '../stores/authStore';
+import { prefersLightNetwork } from './networkHints';
+
 const IDLE_TIMEOUT_MS = 5000;
 const IDLE_FALLBACK_DELAY_MS = 3000;
 
 let idlePrefetchScheduled = false;
 
-function saveDataEnabled(): boolean {
-  const connection = (
-    navigator as Navigator & { connection?: { saveData?: boolean } }
-  ).connection;
-  return connection?.saveData === true;
-}
-
+/** Warms the views a visitor most often opens next. Studio Home only for
+ * signed-in visitors: a guest gets the sign-in gate, not the Studio. */
 export function prefetchCommonRoutes(): void {
-  if (typeof navigator !== 'undefined' && saveDataEnabled()) {
+  if (prefersLightNetwork()) {
     return;
   }
-  void import('../views/studio/StudioHomeView');
+  if (useAuthStore.getState().user) {
+    void import('../views/studio/StudioHomeView');
+  }
   void import('../views/LibraryView');
   void import('../views/RadioView');
   void import('../components/AuthDialog');

@@ -22,4 +22,23 @@ describe('imageRenditionUrl', () => {
     ).toBeNull();
     expect(imageRenditionUrl('/assets/cover.png', 640, ORIGIN)).toBeNull();
   });
+
+  it('maps the bundled default covers to their 256 and 640 px copies', () => {
+    expect(
+      imageRenditionUrl('/artwork-presets/artwork-07.webp', 256, ORIGIN),
+    ).toBe('/artwork-presets/artwork-07.w256.webp');
+    expect(
+      imageRenditionUrl(
+        `${window.location.origin}/artwork-presets/artwork-12.webp`,
+        640,
+        ORIGIN,
+      ),
+    ).toBe('/artwork-presets/artwork-12.w640.webp');
+    expect(
+      imageRenditionUrl('/artwork-presets/artwork-12.webp', 1280, ORIGIN),
+    ).toBe('/artwork-presets/artwork-12.webp');
+    expect(
+      imageRenditionUrl('/artwork-presets/artwork-12.w256.webp', 256, ORIGIN),
+    ).toBeNull();
+  });
 });

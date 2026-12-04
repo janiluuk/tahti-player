@@ -20,7 +20,7 @@ export const RADIO_STATIONS: RadioStation[] = [
   {
     id: 'ylex',
     name: 'YleX',
-    logoUrl: '/radio-logos/ylex.png',
+    logoUrl: '/radio-logos/ylex.webp',
     language: 'Finnish',
     bitrateKbps: 128,
     codec: 'AAC',
@@ -33,7 +33,7 @@ export const RADIO_STATIONS: RadioStation[] = [
   {
     id: 'radio-helsinki',
     name: 'Radio Helsinki',
-    logoUrl: '/radio-logos/radio-helsinki.png',
+    logoUrl: '/radio-logos/radio-helsinki.webp',
     language: 'Finnish',
     bitrateKbps: 256,
     codec: 'MP3',
@@ -45,7 +45,7 @@ export const RADIO_STATIONS: RadioStation[] = [
   {
     id: 'radio-rock',
     name: 'Radio Rock',
-    logoUrl: '/radio-logos/radio-rock.jpg',
+    logoUrl: '/radio-logos/radio-rock.webp',
     language: 'Finnish',
     bitrateKbps: 256,
     codec: 'AAC',
@@ -59,7 +59,7 @@ export const RADIO_STATIONS: RadioStation[] = [
   {
     id: 'suomipop',
     name: 'Suomipop',
-    logoUrl: '/radio-logos/suomipop.jpg',
+    logoUrl: '/radio-logos/suomipop.webp',
     language: 'Finnish',
     bitrateKbps: 256,
     codec: 'AAC',
@@ -73,7 +73,7 @@ export const RADIO_STATIONS: RadioStation[] = [
   {
     id: 'finnradio',
     name: 'FinnRadio',
-    logoUrl: '/radio-logos/finnradio.png',
+    logoUrl: '/radio-logos/finnradio.webp',
     language: 'Finnish',
     bitrateKbps: 192,
     codec: 'MP3',

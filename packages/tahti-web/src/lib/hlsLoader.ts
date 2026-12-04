@@ -1,3 +1,5 @@
+import { prefersLightNetwork } from './networkHints';
+
 type HlsModule = typeof import('hls.js');
 
 const HLS_MIME = 'application/vnd.apple.mpegurl';
@@ -53,25 +55,18 @@ export function isHlsStream(playable: {
   );
 }
 
-function saveDataEnabled(): boolean {
-  const connection = (
-    navigator as Navigator & { connection?: { saveData?: boolean } }
-  ).connection;
-  return connection?.saveData === true;
-}
-
 function shouldPrefetchHls(): boolean {
   if (typeof document === 'undefined' || typeof navigator === 'undefined') {
     return false;
   }
-  if (saveDataEnabled()) {
+  if (prefersLightNetwork()) {
     return false;
   }
   return !prefersNativeHls(document.createElement('audio'));
 }
 
 /** Warms the hls.js chunk ahead of an HLS play; a no-op where it would never
- * be used or the user asked to save data. */
+ * be used or on a slow or data-saving connection. */
 export function prefetchHls(): void {
   if (hlsModule || !shouldPrefetchHls()) {
     return;

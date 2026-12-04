@@ -231,6 +231,8 @@ exports[`TrackTable > (Snapshot) Basic 1`] = `
                     <img
                       alt="Track 1"
                       class="absolute inset-0 h-full w-full object-cover"
+                      decoding="async"
+                      loading="lazy"
                       src="https://i.imgur.com/4euOws2.jpg"
                     />
                   </div>
@@ -306,6 +308,8 @@ exports[`TrackTable > (Snapshot) Basic 1`] = `
                     <img
                       alt="Track 2"
                       class="absolute inset-0 h-full w-full object-cover"
+                      decoding="async"
+                      loading="lazy"
                       src="https://i.imgur.com/4euOws2.jpg"
                     />
                   </div>
@@ -381,6 +385,8 @@ exports[`TrackTable > (Snapshot) Basic 1`] = `
                     <img
                       alt="Track 3"
                       class="absolute inset-0 h-full w-full object-cover"
+                      decoding="async"
+                      loading="lazy"
                       src="https://i.imgur.com/4euOws2.jpg"
                     />
                   </div>
@@ -677,6 +683,8 @@ exports[`TrackTable > (Snapshot) DragAndDrop 1`] = `
                     <img
                       alt="Track 1"
                       class="absolute inset-0 h-full w-full object-cover"
+                      decoding="async"
+                      loading="lazy"
                       src="https://i.imgur.com/4euOws2.jpg"
                     />
                   </div>
@@ -757,6 +765,8 @@ exports[`TrackTable > (Snapshot) DragAndDrop 1`] = `
                     <img
                       alt="Track 2"
                       class="absolute inset-0 h-full w-full object-cover"
+                      decoding="async"
+                      loading="lazy"
                       src="https://i.imgur.com/4euOws2.jpg"
                     />
                   </div>
@@ -837,6 +847,8 @@ exports[`TrackTable > (Snapshot) DragAndDrop 1`] = `
                     <img
                       alt="Track 3"
                       class="absolute inset-0 h-full w-full object-cover"
+                      decoding="async"
+                      loading="lazy"
                       src="https://i.imgur.com/4euOws2.jpg"
                     />
                   </div>
@@ -917,6 +929,8 @@ exports[`TrackTable > (Snapshot) DragAndDrop 1`] = `
                     <img
                       alt="Track 4"
                       class="absolute inset-0 h-full w-full object-cover"
+                      decoding="async"
+                      loading="lazy"
                       src="https://i.imgur.com/4euOws2.jpg"
                     />
                   </div>
@@ -997,6 +1011,8 @@ exports[`TrackTable > (Snapshot) DragAndDrop 1`] = `
                     <img
                       alt="Track 5"
                       class="absolute inset-0 h-full w-full object-cover"
+                      decoding="async"
+                      loading="lazy"
                       src="https://i.imgur.com/4euOws2.jpg"
                     />
                   </div>
@@ -1305,6 +1321,8 @@ exports[`TrackTable > (Snapshot) Filtering 1`] = `
                     <img
                       alt="Track 1"
                       class="absolute inset-0 h-full w-full object-cover"
+                      decoding="async"
+                      loading="lazy"
                       src="https://i.imgur.com/4euOws2.jpg"
                     />
                   </div>
@@ -1380,6 +1398,8 @@ exports[`TrackTable > (Snapshot) Filtering 1`] = `
                     <img
                       alt="Track 2"
                       class="absolute inset-0 h-full w-full object-cover"
+                      decoding="async"
+                      loading="lazy"
                       src="https://i.imgur.com/4euOws2.jpg"
                     />
                   </div>
@@ -1455,6 +1475,8 @@ exports[`TrackTable > (Snapshot) Filtering 1`] = `
                     <img
                       alt="Track 3"
                       class="absolute inset-0 h-full w-full object-cover"
+                      decoding="async"
+                      loading="lazy"
                       src="https://i.imgur.com/4euOws2.jpg"
                     />
                   </div>
@@ -1530,6 +1552,8 @@ exports[`TrackTable > (Snapshot) Filtering 1`] = `
                     <img
                       alt="Track 4"
                       class="absolute inset-0 h-full w-full object-cover"
+                      decoding="async"
+                      loading="lazy"
                       src="https://i.imgur.com/4euOws2.jpg"
                     />
                   </div>
@@ -1605,6 +1629,8 @@ exports[`TrackTable > (Snapshot) Filtering 1`] = `
                     <img
                       alt="Track 5"
                       class="absolute inset-0 h-full w-full object-cover"
+                      decoding="async"
+                      loading="lazy"
                       src="https://i.imgur.com/4euOws2.jpg"
                     />
                   </div>
@@ -1899,6 +1925,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 1"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -1974,6 +2002,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 2"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -2049,6 +2079,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 3"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -2124,6 +2156,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 4"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -2199,6 +2233,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 5"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -2274,6 +2310,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 6"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -2349,6 +2387,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 7"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -2424,6 +2464,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 8"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -2499,6 +2541,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 9"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -2574,6 +2618,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 10"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -2649,6 +2695,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 11"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -2724,6 +2772,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 12"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -2799,6 +2849,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 13"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -2874,6 +2926,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 14"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -2949,6 +3003,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 15"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -3024,6 +3080,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 16"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -3099,6 +3157,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 17"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -3174,6 +3234,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 18"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -3249,6 +3311,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 19"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -3324,6 +3388,8 @@ exports[`TrackTable > (Snapshot) LargeDataset 1`] = `
                       <img
                         alt="Track 20"
                         class="absolute inset-0 h-full w-full object-cover"
+                        decoding="async"
+                        loading="lazy"
                         src="https://i.imgur.com/4euOws2.jpg"
                       />
                     </div>
@@ -3681,6 +3747,8 @@ exports[`TrackTable > (Snapshot) Toolbar 1`] = `
                     <img
                       alt="Track 1"
                       class="absolute inset-0 h-full w-full object-cover"
+                      decoding="async"
+                      loading="lazy"
                       src="https://i.imgur.com/4euOws2.jpg"
                     />
                   </div>
@@ -3756,6 +3824,8 @@ exports[`TrackTable > (Snapshot) Toolbar 1`] = `
                     <img
                       alt="Track 2"
                       class="absolute inset-0 h-full w-full object-cover"
+                      decoding="async"
+                      loading="lazy"
                       src="https://i.imgur.com/4euOws2.jpg"
                     />
                   </div>
@@ -3831,6 +3901,8 @@ exports[`TrackTable > (Snapshot) Toolbar 1`] = `
                     <img
                       alt="Track 3"
                       class="absolute inset-0 h-full w-full object-cover"
+                      decoding="async"
+                      loading="lazy"
                       src="https://i.imgur.com/4euOws2.jpg"
                     />
                   </div>

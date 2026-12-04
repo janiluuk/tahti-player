@@ -261,9 +261,16 @@ export const MediaArtwork: FC<MediaArtworkProps> = ({
     defaultSrcFor && !placeholder && !fallbackBackground
       ? defaultSrcFor(seed || alt || '')
       : undefined;
-  const candidates = [renditionSrc, ownSrc, defaultSrc].filter(
-    (candidate): candidate is string => Boolean(candidate),
-  );
+  const defaultRenditionSrc =
+    defaultSrc && renditionFor && width !== 'original'
+      ? renditionFor(defaultSrc, width)
+      : null;
+  const candidates = [
+    renditionSrc,
+    ownSrc,
+    defaultRenditionSrc,
+    defaultSrc,
+  ].filter((candidate): candidate is string => Boolean(candidate));
   const resolvedSrc = candidates.find(
     (candidate) => !failedSrcs.includes(candidate),
   );
@@ -425,6 +432,8 @@ export const MediaArtwork: FC<MediaArtworkProps> = ({
           <img
             src={resolvedSrc}
             alt={alt ?? ''}
+            loading="lazy"
+            decoding="async"
             onError={onImageError}
             className={cn(
               'absolute inset-0 h-full w-full',

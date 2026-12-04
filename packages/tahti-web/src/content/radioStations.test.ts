@@ -17,7 +17,7 @@ describe('stationNowPlayingSource', () => {
       name: 'FinnRadio',
       codec: 'MP3',
       bitrateKbps: 192,
-      logoUrl: '/radio-logos/finnradio.png',
+      logoUrl: '/radio-logos/finnradio.webp',
       programmingUrl: 'https://www.finnradio.live/ohjelmaopas',
     });
     expect(stationNowPlayingSource(station)).toEqual({

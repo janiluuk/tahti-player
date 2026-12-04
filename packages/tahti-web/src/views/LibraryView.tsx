@@ -8,11 +8,12 @@ import {
   PackageIcon,
   UserPlusIcon,
 } from 'lucide-react';
+import { lazy, Suspense, type ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { FilterChips, TabLabel, Tabs, ViewShell } from '@tahti-player/ui';
 
-import { DesktopLibraryPanel } from '../components/DesktopLibraryPanel';
+import { PageLoading } from '../components/PageStates';
 import {
   PHONE_SCROLL_TAB_LIST,
   useSelectedTabInView,
@@ -25,11 +26,28 @@ import {
 import { getNativeLibrary } from '../lib/nativeLibrary';
 import { useAuthStore } from '../stores/authStore';
 import { FavoritesView } from './FavoritesView';
-import { HistoryView } from './HistoryView';
 import { LibraryFollowingView } from './LibraryFollowingView';
-import { LibraryMediaView } from './LibraryMediaView';
 import { LibraryPlaylistsView } from './LibraryPlaylistsView';
-import { StudioStashView } from './studio/StudioStashView';
+
+const HistoryView = lazy(async () => ({
+  default: (await import('./HistoryView')).HistoryView,
+}));
+const LibraryMediaView = lazy(async () => ({
+  default: (await import('./LibraryMediaView')).LibraryMediaView,
+}));
+const StudioStashView = lazy(async () => ({
+  default: (await import('./studio/StudioStashView')).StudioStashView,
+}));
+const DesktopLibraryPanel = lazy(async () => ({
+  default: (await import('../components/DesktopLibraryPanel'))
+    .DesktopLibraryPanel,
+}));
+
+/** History (charts) and Files load with their tab, so opening Library on
+ * Favorites doesn't download the chart library. */
+function TabSuspense({ children }: { children: ReactNode }) {
+  return <Suspense fallback={<PageLoading />}>{children}</Suspense>;
+}
 
 export type Tab = 'favorites' | 'playlists' | 'history' | 'following' | 'files';
 
@@ -177,13 +195,15 @@ function LibraryFiles({ kind }: { kind: LibraryFileKind }) {
           });
         }}
       />
-      {shown === 'media' ? <LibraryMediaView /> : null}
-      {shown === 'stash' ? <StudioStashView embedded /> : null}
-      {shown === 'local' ? (
-        <div className="h-[28rem]">
-          <DesktopLibraryPanel />
-        </div>
-      ) : null}
+      <TabSuspense>
+        {shown === 'media' ? <LibraryMediaView /> : null}
+        {shown === 'stash' ? <StudioStashView embedded /> : null}
+        {shown === 'local' ? (
+          <div className="h-[28rem]">
+            <DesktopLibraryPanel />
+          </div>
+        ) : null}
+      </TabSuspense>
     </div>
   );
 }
@@ -218,7 +238,9 @@ export function LibraryView({
         {tab === 'playlists' ? <LibraryPlaylistsView /> : null}
         {tab === 'history' ? (
           <div className="mt-2">
-            <HistoryView embedded />
+            <TabSuspense>
+              <HistoryView embedded />
+            </TabSuspense>
           </div>
         ) : null}
         {tab === 'following' ? (

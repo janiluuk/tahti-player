@@ -118,6 +118,15 @@ describe('auth store profile loading', () => {
     expect(useAuthStore.getState().user).toBeNull();
   });
 
+  it('shares one /auth/me request between refreshes started together', async () => {
+    api.fetchAuthMe.mockResolvedValue(signedOut);
+    const store = useAuthStore.getState();
+    await Promise.all([store.refresh(), store.refresh()]);
+    expect(api.fetchAuthMe).toHaveBeenCalledTimes(1);
+    await useAuthStore.getState().refresh();
+    expect(api.fetchAuthMe).toHaveBeenCalledTimes(2);
+  });
+
   it('holds a two-factor challenge until the authenticator code completes login', async () => {
     api.loginRequest.mockResolvedValue({
       ok: true,
