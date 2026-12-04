@@ -40,12 +40,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.516',
+    version: '0.0.517',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Charts and most-loved lists no longer include the yaniho demo account, so Discover rankings stay about community listening.',
+          'Import from SoundCloud asks for your SoundCloud profile name first (for example yani-ho), then lists that account’s downloadable tracks so you can pull them into your archive.',
           'Timed comments on a track sit as avatar bubbles on the waveform; the side list keeps only untimed notes, each with a coloured accent for the author.',
           'On an artist’s short link page, the track section is called Releases (Julkaisut in Finnish) instead of Sounds / Äänet.',
           'Demo beta artist pages each use a different layout, colour scheme and stage style, so browsing them no longer feels like the same page with a new name.',

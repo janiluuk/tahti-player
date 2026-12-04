@@ -2,7 +2,6 @@ import { i18n } from '@tahti-player/i18n';
 
 import { fetchSocialConnections } from '../../../api/artist-settings/social';
 import type { SocialConnections } from '../../../api/artist-settings/social';
-import { fetchConnectionStatus } from '../../../api/sources';
 import {
   fetchHearthisArtistTracks,
   fetchHearthisCollectionTracks,
@@ -16,6 +15,7 @@ import {
   fetchMyMixcloudCloudcasts,
 } from '../../../api/sources/mixcloud';
 import {
+  fetchSoundcloudArtistTracks,
   fetchSoundcloudPlaylists,
   fetchSoundcloudPlaylistTracks,
   fetchSoundcloudTracks,
@@ -78,8 +78,9 @@ export async function serviceReady(
     return true;
   }
   if (service === 'soundcloud') {
-    const status = await fetchConnectionStatus('soundcloud');
-    return Boolean(status.data.connected);
+    // SoundCloud needs a profile handle (e.g. yani-ho) so the wizard can list
+    // that catalog; OAuth alone is not enough to skip the account step.
+    return false;
   }
   if (service === 'hearthis') {
     const library = await fetchHearthisLibrary();
@@ -116,12 +117,31 @@ export async function loadChoices(
   social: SocialConnections,
 ): Promise<{ choices: ImportChoice[]; needsConnect: boolean }> {
   if (service === 'soundcloud') {
-    const [tracks, playlists] = await Promise.all([
+    const profile = savedProfile(service, social);
+    const [tracks, fromProfile, playlists] = await Promise.all([
       fetchSoundcloudTracks(),
+      profile
+        ? fetchSoundcloudArtistTracks(profile)
+        : Promise.resolve({
+            data: [] as Awaited<
+              ReturnType<typeof fetchSoundcloudArtistTracks>
+            >['data'],
+            needsReconnect: false as boolean | undefined,
+          }),
       fetchSoundcloudPlaylists().catch(() => []),
     ]);
+    const seen = new Set<string>();
+    const mergedTracks = [...fromProfile.data, ...tracks.data].filter(
+      (item) => {
+        if (seen.has(item.id)) {
+          return false;
+        }
+        seen.add(item.id);
+        return true;
+      },
+    );
     const choices = [
-      ...tracks.data.map((item) =>
+      ...mergedTracks.map((item) =>
         track(item.id, item.title, 'SoundCloud', item.id),
       ),
       ...playlists.map((item) =>
@@ -137,7 +157,9 @@ export async function loadChoices(
     ];
     return {
       choices,
-      needsConnect: Boolean(tracks.needsReconnect) && choices.length === 0,
+      needsConnect:
+        Boolean(tracks.needsReconnect || fromProfile.needsReconnect) &&
+        choices.length === 0,
     };
   }
   if (service === 'hearthis') {

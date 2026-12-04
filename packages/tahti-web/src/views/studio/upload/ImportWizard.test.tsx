@@ -29,6 +29,10 @@ describe('ImportWizard', () => {
       data: [{ id: 'sc-1', title: 'Polar Nights' }],
       meta: { source: 'mock' },
     });
+    vi.spyOn(soundcloud, 'fetchSoundcloudArtistTracks').mockResolvedValue({
+      data: [{ id: 'sc-1', title: 'Polar Nights' }],
+      meta: { source: 'mock' },
+    });
     vi.spyOn(soundcloud, 'fetchSoundcloudPlaylists').mockResolvedValue([]);
     vi.spyOn(sources, 'fetchConnectionStatus').mockResolvedValue({
       data: { connected: false, configured: true },
@@ -45,13 +49,13 @@ describe('ImportWizard', () => {
     expect(screen.queryByLabelText(/profile link/i)).toBeNull();
   });
 
-  it('asks for a profile when SoundCloud is not connected', async () => {
+  it('asks for a profile even when SoundCloud OAuth is connected', async () => {
     vi.spyOn(socialApi, 'fetchSocialConnections').mockResolvedValue({
       data: social,
       meta: { source: 'mock' },
     });
     vi.spyOn(sources, 'fetchConnectionStatus').mockResolvedValue({
-      data: { connected: false, configured: true },
+      data: { connected: true, configured: true },
       meta: { source: 'mock' },
     });
 
@@ -120,5 +124,54 @@ describe('ImportWizard', () => {
       .map((node) => node.getAttribute('data-testid'));
     expect(order[0]).toBe('import-wizard-source-hearthis');
     expect(hearthis).toBeTruthy();
+  });
+
+  it('loads yani-ho SoundCloud tracks after saving that profile name', async () => {
+    vi.spyOn(socialApi, 'fetchSocialConnections').mockResolvedValue({
+      data: social,
+      meta: { source: 'mock' },
+    });
+    vi.spyOn(socialApi, 'patchSocialConnections').mockResolvedValue({
+      ok: true,
+      data: { ...social, soundcloud: 'yani-ho' },
+    });
+    vi.spyOn(sources, 'fetchConnectionStatus').mockResolvedValue({
+      data: { connected: false, configured: true },
+      meta: { source: 'mock' },
+    });
+    vi.spyOn(soundcloud, 'fetchSoundcloudTracks').mockResolvedValue({
+      data: [],
+      needsReconnect: true,
+      meta: { source: 'mock' },
+    });
+    vi.spyOn(soundcloud, 'fetchSoundcloudArtistTracks').mockResolvedValue({
+      data: [
+        {
+          id: 'sc-yani-ho-1',
+          title: 'yani-ho — Northern Lights',
+          durationMs: 240_000,
+          downloadable: true,
+        },
+      ],
+      meta: { source: 'mock' },
+    });
+    vi.spyOn(soundcloud, 'fetchSoundcloudPlaylists').mockResolvedValue([]);
+
+    await renderWithRouter(
+      <ImportWizard start="soundcloud" onClose={() => undefined} />,
+    );
+
+    fireEvent.change(await screen.findByLabelText(/profile link/i), {
+      target: { value: 'yani-ho' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /save and continue/i }));
+    expect(
+      await screen.findByRole('checkbox', {
+        name: 'yani-ho — Northern Lights',
+      }),
+    ).toBeTruthy();
+    expect(soundcloud.fetchSoundcloudArtistTracks).toHaveBeenCalledWith(
+      'yani-ho',
+    );
   });
 });

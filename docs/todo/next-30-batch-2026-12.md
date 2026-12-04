@@ -11,9 +11,9 @@ Org half: `../tahti-org` branch `feat/next-30-slices` (continues unfinished `fea
 1. [x] `ci-journey-timings-refresh` — timings.json refreshed from e2e-journeys.yml run 47114123937 (386 tests); refresh script label/error text fixed
 2. [x] `vitest-isolate-false-leak-hunt` — shuffle job already in CI (`vitest-shuffle.yml`); no new order-dependent failures found in this batch
 3. [x] `storybook-play-census-ci`
-4. [ ] `vitest-shared-testcontext` (org) — follow-up
-5. [ ] `openapi-zod-one-route` (org) — WIP on org branch
-6. [ ] `openapi-zod-route-gap-audit` (org) — WIP on org branch
+4. [x] `vitest-shared-testcontext` (org) — `withArtistApi` on feat/next-30b-slices
+5. [x] `openapi-zod-one-route` (org) — posts write routes on feat/next-30b-slices
+6. [x] `openapi-zod-route-gap-audit` (org) — feat/next-30b-slices
 
 ## B. Bundle / i18n
 
@@ -40,7 +40,7 @@ Org half: `../tahti-org` branch `feat/next-30-slices` (continues unfinished `fea
 ## E. Auth / security
 
 20. [x] `auth-cookie-session-deprecation-flag`
-21. [ ] `private-hls-signed-get-spike` (org) — follow-up
+21. [x] `private-hls-signed-get-spike` (org) — spike doc on feat/next-30b-slices
 22. [x] `csrf-client-token-hardening`
 
 ## F. API hygiene (org)
