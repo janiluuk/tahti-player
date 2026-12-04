@@ -35,7 +35,7 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 ## E. OpenAPI / DX follow-ups
 
 15. [x] `openapi-admin-body-batch` (org) — next admin write routes on #1184 (channel-kind, content-reports, beta, restrictions, feature-requests, users, news, pattern-fraud appeals, missed live-shows, discord-bot); more remain in the gap audit
-16. [ ] `prepare-openapi-body-name` (org) — land tahti-org#1183 (`PrepareUploadBody` + `withArtistApi` test) when CI is green
+16. [x] `prepare-openapi-body-name` (org) — tahti-org#1183 merged (`PrepareUploadBody` + `withArtistApi` test)
 17. [x] `api-routes-allowlist-events-trim` — drop admin events allowlist once OpenAPI release includes #1181 paths
 
 ## F. Product / Studio polish
