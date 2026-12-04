@@ -1,3 +1,11 @@
+## 2026-12-04 - Link page Julkaisut + beta artist style packs (0.0.515)
+
+Artist link page section rename: FI Äänet→Julkaisut, EN Sounds→Releases (and
+matching editor/hint copy). Org `vary-beta-artist-pages.ts` now assigns six
+page-style packs (layout, colour scheme, overlay, block visibility, bloom) so
+each of the 16 `@beta.tahti.live` artists differs in structure, not only hue;
+applied on production.
+
 ## 2026-12-04 - Desktop Engine DJ import + loop/facet polish (0.0.514)
 
 Settings → Library imports Engine DJ’s `m.db` (Engine Library folder). Saved
