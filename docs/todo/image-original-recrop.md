@@ -19,4 +19,5 @@ Store the capped original and crop rectangle; Re-crop opens the editor on it.
 
 ## Left
 
-- [ ] Check on staging that the presigned original loads in the browser (bucket CORS for `originals/`), then that Re-crop restores the full image with the previous crop.
+- [x] Post images Re-crop (`PostDialog` + `useImageRecrop`, #2246).
+- [ ] Check on staging that the presigned original loads in the browser (bucket CORS for `originals/`), then that Re-crop restores the full image with the previous crop. Assert script: org `scripts/assert-minio-cors.sh` / `tahti-ops check minio-cors`.

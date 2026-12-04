@@ -43,7 +43,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | ------- | ---- | -------- |
 | blocked | [waveform-real-playback-check.md](waveform-real-playback-check.md) | Check played colour, bar width and contrast on a real playing track (needs a device) |
 | open    | [events-import-prod-run.md](events-import-prod-run.md) | After deploy, run once and read the counts |
-| partial | [image-original-recrop.md](image-original-recrop.md) | Originals + crop kept and Re-crop on every Studio image field but post images; nightly cleanup of unused originals; left: replaced images whose old file stays, post images, bucket CORS check |
+| partial | [image-original-recrop.md](image-original-recrop.md) | Originals + Re-crop on every Studio image field incl. posts (#2246); nightly cleanup; left: staging CORS / browser Re-crop assert |
 | blocked | [image-renditions-deploy-watch.md](image-renditions-deploy-watch.md) | Merge and deploy the tahti-org branch, then watch `light-daily` drain `remaining` to 0 |
 | open    | [visualizer-new-presets-pick.md](visualizer-new-presets-pick.md) | Choose 3-4 presets that look clearly different |
 | blocked | [visualizer-first-new-preset.md](visualizer-first-new-preset.md) | One preset end to end: `index.ts` + `meta.ts` entry, reduced motion, test, story |

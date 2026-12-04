@@ -40,7 +40,7 @@ Org half: `../tahti-org` branch `feat/next-40-slices`, tracked in its `docs/todo
 16. [x] `csrf-report-mode-playbook` (org) — org `docs/technical/csrf-and-session-cookies.md` playbook
 17. [x] `host-only-cookie-prod-default` (org) — org: host-only is the default, stale `.tahti.live` cookies expired on sign-in/logout
 18. [ ] `auth-cookie-session-deprecation-flag`
-19. [ ] `private-hls-signed-get-spike` (org)
+19. [x] `private-hls-signed-get-spike` (org) — spike + signer + `/internal/hls-auth`; edge enforce still open on Next 30d
 
 ## F. API hygiene
 
