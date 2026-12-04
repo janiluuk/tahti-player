@@ -24,7 +24,7 @@ tahti hearthis import-embeds --content-type DJ_SET --wait 3600 --json
 
 ## Left
 
-- [ ] Merge/deploy org localize preserve
+- [x] Org localize preserve on main (`c72b09c1` keep DJ_SET when localizing)
 - [ ] Live dry-run then apply for yaniho (needs write token + hearthis downloads on)
 
 ## Yaniho gap (checked 2026-12-04 against hearthis.at's public API)

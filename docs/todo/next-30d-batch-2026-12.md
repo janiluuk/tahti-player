@@ -8,7 +8,7 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 
 ## A. Private media / security
 
-1. [ ] `private-hls-secure-link-prototype` (org) — signer + stream-settings + `/internal/hls-auth` + Caddy sketch on #1185; left: uncomment forward_auth + m3u8 rewrite + Go live PRIVATE check
+1. [ ] `private-hls-secure-link-prototype` (org) — signer + hls-auth + `stampPrivateHlsPlaylistBody`; left: Caddy forward_auth + wire rewrite + Go live PRIVATE check
 2. [x] `private-hls-decision` (org) — option A in `docs/DECISIONS.md` (2026-12-04)
 3. [ ] `csrf-report-mode-prod-enable` (org) — ops: flip report mode after the playbook
 4. [x] `csrf-enforce-flag-doc` — short playbook pointer in final-season-hardening
@@ -34,7 +34,7 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 
 ## E. OpenAPI / DX follow-ups
 
-15. [x] `openapi-admin-body-batch` (org) — #1185: admin + auth + chat + comments + fansubs + collections/me (+ exclusiveMinimum strip); gap audit ~255 → ~200 remaining
+15. [x] `openapi-admin-body-batch` (org) — through #1186 + follow-on (~255 → ~165 gaps; governance/groups next)
 16. [x] `prepare-openapi-body-name` (org) — tahti-org#1183 merged (`PrepareUploadBody` + `withArtistApi` test)
 17. [x] `api-routes-allowlist-events-trim` — drop admin events allowlist once OpenAPI release includes #1181 paths
 

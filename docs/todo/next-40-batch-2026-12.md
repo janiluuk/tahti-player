@@ -14,9 +14,9 @@ Org half: `../tahti-org` branch `feat/next-40-slices`, tracked in its `docs/todo
 2. [ ] `vitest-isolate-false-leak-hunt`
 3. [ ] `storybook-play-census-ci`
 4. [x] `snap-build-ci-assert` — already asserted: `release-snap.yml` builds on PRs touching `snap/**`; last PR run green 2026-10-20 (run 39347992288); `snap-build-check.md` folded
-5. [ ] `vitest-shared-testcontext` (org)
-6. [ ] `openapi-zod-one-route` (org)
-7. [ ] `openapi-zod-route-gap-audit` (org)
+5. [x] `vitest-shared-testcontext` (org) — `withArtistApi` on main
+6. [x] `openapi-zod-one-route` (org) — openApiBody batches through #1185/#1186
+7. [x] `openapi-zod-route-gap-audit` (org) — audit script + triage doc on main
 
 ## B. Bundle / i18n
 
