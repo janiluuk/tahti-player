@@ -2513,7 +2513,8 @@
       "contentReports": "Sisältöilmoitukset",
       "featureRequests": "Ominaisuustoiveet",
       "missedShows": "Myöhästyneet ohjelmat",
-      "themes": "Teemat"
+      "themes": "Teemat",
+      "appeals": "Valitukset"
     },
     "radioStation": {
       "notFoundTitle": "Asemaa ei löytynyt",
@@ -3426,8 +3427,8 @@
       "storeDescription": "Mitä myyt kanavasivullasi, ja kappaleiden myynti.",
       "earningsTitle": "Tulot",
       "earningsDescription": "Tilaajat, tilaukset, maksut, apurahat ja Stripe-tili.",
-      "grantAppealTitle": "Ohje apurahalipusta",
-      "grantAppealDescription": "Miten kuviohälytykset toimivat ja miten saat yhteyden hallitukseen, jos lippu näyttää väärältä."
+      "grantAppealTitle": "Valita latausmerkinnästä",
+      "grantAppealDescription": "Vastaa latauksiasi koskevaan merkintään ja seuraa hallituksen päätöstä."
     },
     "studioBranding": {
       "replaceGalleryTitle": "Korvataanko kaikki {{count}} nykyistä galleriakuvaa?",

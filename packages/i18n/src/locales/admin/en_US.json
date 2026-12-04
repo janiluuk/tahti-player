@@ -2528,5 +2528,24 @@
     "couldNotHoldTheReport": "Could not hold the report",
     "couldNotReleaseTheHold": "Could not release the hold",
     "couldNotChangeTheChannelType": "Could not change the channel type"
+  },
+  "adminAppeals": {
+    "intro": "Artists' appeals against a download flag from the daily pattern check. Closing one tells the artist, with your note.",
+    "statusAria": "Appeal status",
+    "filter": {
+      "OPEN": "Open",
+      "REVIEWING": "Under review",
+      "ACTIONED": "Upheld",
+      "DISMISSED": "Flag kept",
+      "all": "All"
+    },
+    "loading": "Loading appeals",
+    "empty": "No appeals here",
+    "noteAria": "Note to the artist",
+    "notePlaceholder": "Note to the artist (optional)",
+    "startReview": "Start review",
+    "uphold": "Uphold",
+    "keepFlag": "Keep the flag",
+    "artistIsTold": "The artist gets a notification when you uphold the appeal or keep the flag."
   }
 }

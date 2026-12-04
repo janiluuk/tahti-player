@@ -62,7 +62,7 @@ export function StudioFansView() {
     },
     {
       id: 'grant-appeal',
-      href: '/help/earnings',
+      href: '/studio/appeals',
       icon: CircleHelpIcon,
       title: t('studioFans.grantAppealTitle'),
       description: t('studioFans.grantAppealDescription'),

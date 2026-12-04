@@ -37,6 +37,8 @@ describe('notificationKindOf', () => {
     expect(notificationKindOf('BACKGROUND_JOB_FAILED')).toBe('music');
     expect(notificationKindOf('MEMBERSHIP_ENDED')).toBe('money');
     expect(notificationKindOf('PATTERN_FRAUD_FLAGGED')).toBe('money');
+    expect(notificationKindOf('PATTERN_FRAUD_APPEAL_RESOLVED')).toBe('money');
+    expect(notificationKindOf('PATTERN_FRAUD_APPEAL_FILED')).toBe('other');
     expect(notificationKindOf('DISCUSSION_REPLY')).toBe('governance');
     expect(notificationKindOf('DISCUSSION_OPENED')).toBe('governance');
     expect(notificationKindOf('DISCUSSION_CLOSED')).toBe('governance');

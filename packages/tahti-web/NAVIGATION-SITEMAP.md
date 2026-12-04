@@ -76,7 +76,8 @@ Channel · Fans · Stats · Profile**.
   with chips All · Shows · Events · Parties, cards for Go live, Schedule,
   24/7, Recordings, Tahti Radio. Go live is a chrome takeover (shipped)
   work.
-- Fans hub: Posts · Newsletter · Memberships · Store · Earnings (back links).
+- Fans hub: Posts · Newsletter · Memberships · Store · Earnings · Appeal a
+  download flag (`/studio/appeals`; back links).
 - Broadcast sub-tabs (`BroadcastSubNav`): Go live · Schedule · Shows.
 - Channel sub-tabs (`ChannelSubNav`, `/studio/channel/$section`): Design ·
   Radio (Stream · Pinned, plus links to Schedule, stats, chat, green room and
@@ -110,7 +111,7 @@ Co-op · Platform**.
 - Overview: one page at `/admin` (health, queues, community stats, Grafana).
   `/admin/status` and `/admin/monitoring` redirect there with hash anchors.
 - Inbox: `/admin/moderation` with queue chips (support, beta, radio, reports,
-  features, missed shows, themes); Support opens tickets in a side panel.
+  features, missed shows, themes, appeals); Support opens tickets in a side panel.
 - People: Users.
 - Content hub (`/admin/hubs/content`): News, Announcements, Selects, Top
   lists, Radio, Venues, Artwork presets, Catalog.

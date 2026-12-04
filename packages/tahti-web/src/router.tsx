@@ -174,6 +174,7 @@ import {
 } from './router/routes-settings';
 import {
   libraryUploadRoute,
+  studioAppealsRoute,
   studioArchiveEditorRedirectRoute,
   studioArchiveItemRedirectRoute,
   studioArchiveRedirectRoute,
@@ -432,6 +433,7 @@ const routeTree = rootRoute.addChildren([
     studioRevenueRoute,
     studioBroadcastRoute,
     studioFansRoute,
+    studioAppealsRoute,
     studioChatRoute,
     studioProfileRoute,
     studioProfileSectionRoute,

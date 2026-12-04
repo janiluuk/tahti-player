@@ -2513,7 +2513,8 @@
       "contentReports": "Content reports",
       "featureRequests": "Feature requests",
       "missedShows": "Missed shows",
-      "themes": "Themes"
+      "themes": "Themes",
+      "appeals": "Appeals"
     },
     "radioStation": {
       "notFoundTitle": "Station not found",
@@ -3426,8 +3427,8 @@
       "storeDescription": "What is for sale on your channel page, and your track sales.",
       "earningsTitle": "Earnings",
       "earningsDescription": "Subscribers, orders, payouts, grants and the Stripe account.",
-      "grantAppealTitle": "Grant flag help",
-      "grantAppealDescription": "How pattern flags work and how to reach the board if one looks wrong."
+      "grantAppealTitle": "Appeal a download flag",
+      "grantAppealDescription": "Answer a flag on your downloads and follow the board's decision."
     },
     "studioBranding": {
       "replaceGalleryTitle": "Replace all {{count}} existing gallery images?",

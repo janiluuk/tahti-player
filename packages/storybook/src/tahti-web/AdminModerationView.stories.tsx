@@ -38,7 +38,7 @@ async function expectQueue(
   const queues = within(
     canvas.getByRole('radiogroup', { name: 'Inbox queues' }),
   );
-  await expect(queues.getAllByRole('radio')).toHaveLength(7);
+  await expect(queues.getAllByRole('radio')).toHaveLength(8);
   await waitFor(() =>
     expect(
       queues.getByRole('radio', { name: new RegExp(`^${label}`) }),
@@ -176,5 +176,19 @@ export const ThemesTab: Story = {
     await expect(
       canvas.getAllByRole('button', { name: 'Reject' }),
     ).toHaveLength(2);
+  },
+};
+
+export const AppealsTab: Story = {
+  render: renderTab('appeals'),
+  play: async ({ canvasElement }) => {
+    const canvas = await expectQueue(canvasElement, 'Appeals', true);
+    await waitFor(() =>
+      expect(canvas.getByText(/A radio show played the track/)).toBeVisible(),
+    );
+    await expect(canvas.getByRole('button', { name: 'Uphold' })).toBeVisible();
+    await expect(
+      canvas.getByRole('button', { name: 'Keep the flag' }),
+    ).toBeVisible();
   },
 };

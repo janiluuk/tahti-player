@@ -23,6 +23,7 @@ import { editSearch } from '../lib/useEditMode';
 import { StudioSetupChannelRedirect } from '../views/studio/StudioSetupChannelRedirect';
 import { appLayoutRoute } from './router-core';
 import {
+  StudioAppealsView,
   StudioBroadcastView,
   StudioChannelClipsView,
   StudioChannelView,
@@ -574,6 +575,14 @@ export const studioFansRoute = createRoute({
     }
   },
   component: StudioFansView,
+});
+
+export const studioAppealsRoute = createRoute({
+  getParentRoute: () => appLayoutRoute,
+  path: '/studio/appeals',
+  validateSearch: (search: Record<string, unknown>): { code?: string } =>
+    typeof search.code === 'string' ? { code: search.code } : {},
+  component: StudioAppealsView,
 });
 
 export const studioChatRoute = createRoute({

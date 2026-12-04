@@ -83,6 +83,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open    | [next-50-batch-2026-12.md](next-50-batch-2026-12.md) | New Next 50 engineering batch (2026-12): decisions, appeal, CI/e2e, media, ops scripts, retention |
 | partial | [next-30-batch-2026-12.md](next-30-batch-2026-12.md) | Next 30 after 0.0.511: SPA e2e/Studio i18n/CSRF + org OpenAPI/TestContext/private-HLS spike (30b); fold when 30b merges |
 | partial | [next-30b-batch-2026-12.md](next-30b-batch-2026-12.md) | Next 30b: chart exclusions, OpenAPI gap audit, TestContext, private HLS spike; left: more OpenAPI routes, retention, live checks |
+| partial | [next-30c-batch-2026-12.md](next-30c-batch-2026-12.md) | Next 30c (cross-repo): city events published daily from Helsinki and Espoo calendars, appeals UI, notification kinds, fallback rotation, hearthis Sets |
 | partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Engine DJ + playlist files + virtualized facets (0.0.514); left: release scroll check, Rekordbox master.db |
 | partial | [next-40-batch-2026-12.md](next-40-batch-2026-12.md) | Next 40 engineering batch (2026-12): 16 of 40 slices shipped (docs, scripts, ops wraps, org defaults); left: SPA e2e ports, Studio i18n split, OpenAPI/TestContext, retention worker |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
