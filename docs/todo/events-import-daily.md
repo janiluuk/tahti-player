@@ -26,6 +26,14 @@ Espoo 71, Vantaa 10, all with images), 72 folded, 126 left for the next day.
 
 ## Left
 
-- [ ] After deploy, run the import once (Discover → Events → Import city
-  events now, as a board member) and record the counts here
-  ([events-import-prod-run.md](events-import-prod-run.md)).
+- [ ] **More events on the site (requested 2026-12-04):** extract / import
+  enough city-calendar listings that Discover → Events (and the public
+  listings feed) feels populated — not a thin sample.
+  1. Run the production import once and record counts
+     ([events-import-prod-run.md](events-import-prod-run.md)).
+  2. If the site still looks sparse after a full 400-cap run: raise or
+     page the cap, widen keywords / divisions, or pull the leftover queue
+     from the dry-run (126 left for “next day”) so subsequent nightly
+     runs fill in; confirm published rows actually appear on the web.
+  3. Optional follow-on sources only after Linked Events is clearly
+     emptying into the UI (other city APIs, promoter feeds — new slice).

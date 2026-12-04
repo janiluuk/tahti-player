@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.519',
+    version: '0.0.520',
     sections: [
       {
         id: 'listen',
@@ -132,6 +132,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'When you start a group or edit its settings, you pick a cover with the same crop-and-upload tool as playlists, instead of pasting an image URL.',
           'If the download check flags your channel and you think it got it wrong, Studio → Fans → Appeal a download flag lets you tell the board what happened and follow their answer; you get a notification when they decide.',
           'In Studio → Sounds each track’s date, plays, likes, downloads and comments sit in their own pills next to its status, so you can scan a long list for what is doing well.',
           'Channel → Radio tells you when an older linked collection is playing on your 24/7 radio instead of the rotation you edit, with one button to switch back.',
