@@ -1,3 +1,9 @@
+## 2026-12-04 — Radio playlist now-playing sound id (fold)
+
+From `radio-admin-playlist-ux.md`. tahti-org#1159 stores
+`Channel.nowPlayingSoundId` and exposes `nowPlaying.soundId`; the player
+matches on-air rotation by that id (then title). Folded after deploy.
+
 ## 2026-12-04 — Pattern-fraud grant UI + appeal (fold)
 
 From `pattern-detection-grants-ui.md`. Board grant preview anomaly chips,

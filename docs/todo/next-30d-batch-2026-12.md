@@ -44,7 +44,7 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 19. [ ] `yaniho-sets-public-covers` — public-read covers for set embeds (blocked on product decision)
 20. [x] `pattern-detection-grants-notify` (org) — PatternFraudAppeal API + Studio/Admin appeals + board/artist notices (folded `pattern-detection-grants-ui.md`)
 21. [ ] `selects-rotation-prod-confirm` — confirm #1160/#1166 on production; Fill rotation → Replace
-22. [ ] `radio-admin-playlist-deploy` — merge/deploy org #1159 leftovers if any
+22. [x] `radio-admin-playlist-deploy` — tahti-org#1159 merged; folded `radio-admin-playlist-ux.md`
 
 ## G. Desktop / player
 
