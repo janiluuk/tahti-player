@@ -3,12 +3,12 @@
 **Status:** partial
 
 Cross-repo batch after Next 30b (0.0.517 → 0.0.518). Org half: `../tahti-org`
-branch `feat/next-30c-slices` (tahti-org#1180); player half: branch
+branch `feat/next-30c-slices` (tahti-org#1180, merged) and `feat/next-30c-slices-2` (tahti-org#1181); player half: branch
 `feat/next-30c-slices` (#2244). Slices came from the open rows of
 `next-30b-batch-2026-12.md`, the user's 2026-12-04 request for more events
 added daily, and a reverse route diff (org routes no tahti-web code calls).
-Fold into HISTORY (entry already written) and delete this file once both PRs
-merge; the only thing left after that is the production run in
+Fold into HISTORY (entry already written) and delete this file once #1181
+and #2244 merge; the only thing left after that is the production run in
 [events-import-daily.md](events-import-daily.md).
 
 ## A. Events: more, added daily (user request 2026-12-04)

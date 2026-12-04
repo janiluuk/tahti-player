@@ -6,7 +6,7 @@ Requested 2026-11-30, extended 2026-12-04 ("parse and find more events and
 make the event scraping daily to add new events"). Lives in `../tahti-org`:
 worker job `import-helsinki-music-events` (03:35 daily).
 
-## Shipped (Next 30c, tahti-org#1180 + tahti-player#2244)
+## Shipped (Next 30c, tahti-org#1180 + #1181, tahti-player#2244)
 
 - Published on import (`EVENTS_IMPORT_PUBLISH`, default on); earlier upcoming
   drafts are published on the next run; a listing the board hid stays hidden.
