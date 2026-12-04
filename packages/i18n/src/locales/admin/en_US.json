@@ -1060,7 +1060,8 @@
     "searchTopLists": "Search top lists",
     "topListPeriod": "Top list period",
     "topListGrouping": "Top list grouping",
-    "topListOrder": "Top list order"
+    "topListOrder": "Top list order",
+    "excludedAccounts": "Kept off every public chart and Tahti Selects: {{names}}. Their own Studio stats still count."
   },
   "adminContentView": {
     "catalog": "Catalog",

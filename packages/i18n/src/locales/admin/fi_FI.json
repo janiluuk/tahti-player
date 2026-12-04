@@ -1060,7 +1060,8 @@
     "searchTopLists": "Hae suosituimmista",
     "topListPeriod": "Listan ajanjakso",
     "topListGrouping": "Listan ryhmittely",
-    "topListOrder": "Listan järjestys"
+    "topListOrder": "Listan järjestys",
+    "excludedAccounts": "Pidetään poissa kaikilta julkisilta listoilta ja Tahti Selectsistä: {{names}}. Heidän omat Studio-tilastonsa lasketaan edelleen."
   },
   "adminContentView": {
     "catalog": "Luettelo",

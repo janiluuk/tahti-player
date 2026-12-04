@@ -81,7 +81,12 @@ export async function fetchAdminTopLists(
   period: AdminTopListPeriod,
   dimension: AdminTopListDimension,
   sort: AdminTopListSort,
-): Promise<{ data: AdminTopListBucket[]; meta: FetchMeta }> {
+): Promise<{
+  data: AdminTopListBucket[];
+  meta: FetchMeta;
+  /** Accounts kept off every public chart and Tahti Selects. */
+  excludedUsernames?: string[];
+}> {
   if (isForceMock()) {
     const buckets = mockTopLists(dimension).map((b) => ({
       bucket: b.bucket,
@@ -92,13 +97,21 @@ export async function fetchAdminTopLists(
     return {
       data: buckets,
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
+      excludedUsernames: ['yaniho'],
     };
   }
   try {
-    const data = await getJson<{ buckets: AdminTopListBucket[] }>(
+    const data = await getJson<{
+      buckets: AdminTopListBucket[];
+      excludedUsernames?: string[];
+    }>(
       `/api/admin/top-lists?period=${period}&dimension=${dimension}&sort=${sort}`,
     );
-    return { data: data.buckets, meta: { source: 'api' } };
+    return {
+      data: data.buckets,
+      meta: { source: 'api' },
+      excludedUsernames: data.excludedUsernames,
+    };
   } catch (err) {
     return { data: [], meta: failMeta(err) };
   }
