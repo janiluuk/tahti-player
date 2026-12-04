@@ -44,3 +44,16 @@ tahti hearthis import-embeds --content-type DJ_SET --wait 3600 --json
   missing uploads as local audio (`tahti hearthis import-sets` / `hearthis
   release`) with yaniho's write token, and check Studio → Sounds → Type.
 
+
+## Run 2026-12-04 (production)
+
+- Production DB: 183 `DJ_SET` + 7 `TRACK` hearthis embeds, 72 uploads on
+  channel yaniho; dry run: all 190 "would import".
+- Converted the 7 short tracks: 4 ready as local audio; 3 "missing url" (no
+  hearthis page stored: The Ombudsman, All nite long, Hysterizer) — re-add
+  them from their hearthis.at page or import by URL.
+- **Blocked: the 183 mixes.** hearthis.at serves yaniho's originals as WAV
+  (~635 MB per hour), about 100–150 GB in all; MinIO data is on vimage's root
+  disk (`/opt/docker/volumes/tahti-stack_stack_minio`, 26 GB, 29 GB free, same
+  disk as Postgres). Move MinIO to `/share/disk2` (814 GB free) first, or
+  convert in small batches with `--limit`.
