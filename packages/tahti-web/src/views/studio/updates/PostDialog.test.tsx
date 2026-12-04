@@ -24,6 +24,12 @@ const originals = vi.hoisted(() => ({
 }));
 vi.mock('../../../api/image-originals', () => originals);
 
+const fileFromUrl = vi.hoisted(() => vi.fn());
+vi.mock('../../../lib/imageSlots', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../../lib/imageSlots')>()),
+  imageFileFromUrl: fileFromUrl,
+}));
+
 vi.mock('../../../api/studio-extras', async (importOriginal) => {
   const actual =
     await importOriginal<typeof import('../../../api/studio-extras')>();
@@ -53,6 +59,7 @@ const onSaved = vi.fn();
 const onClose = vi.fn();
 
 beforeEach(() => {
+  originals.fetchImageOriginal.mockResolvedValue(null);
   container = document.createElement('div');
   document.body.appendChild(container);
   root = createRoot(container);
@@ -272,5 +279,53 @@ describe('PostDialog - editing', () => {
     );
 
     expect(updateArtistPost.mock.calls[0]![1]).not.toHaveProperty('publishAt');
+  });
+
+  it('re-crops an existing post image from its kept original', async () => {
+    const withImage = {
+      ...basePost,
+      images: ['https://cdn/posts/aino/post-1.webp'],
+    };
+    originals.fetchImageOriginal.mockResolvedValue({
+      originalKey: 'originals/aino/posts/post-1.png',
+      originalUrl: 'https://s3/originals/aino/posts/post-1.png?sig',
+      crop: { x: 5, y: 5, width: 400, height: 300 },
+    });
+    fileFromUrl.mockResolvedValue(
+      new File(['x'], 'post.png', { type: 'image/png' }),
+    );
+    updateArtistPost.mockResolvedValue({ ok: true, data: withImage });
+    uploadArtistPostImage.mockResolvedValue({
+      ok: true,
+      data: withImage,
+      key: 'posts/aino/post-1/image-new.webp',
+    });
+    originals.linkImageOriginal.mockResolvedValue(null);
+    await renderDialog(withImage);
+
+    expect(
+      await screen.findByTestId('post-dialog-existing-image'),
+    ).toBeInTheDocument();
+    const recrop = await screen.findByRole('button', { name: 'Re-crop' });
+    await act(async () => {
+      fireEvent.click(recrop);
+    });
+    expect(
+      JSON.parse(screen.getByTestId('crop-dialog').dataset.initialCrop!),
+    ).toEqual({ x: 5, y: 5, width: 400, height: 300 });
+    await confirmImageCrop();
+    await act(async () =>
+      fireEvent.click(screen.getByRole('button', { name: 'Save' })),
+    );
+
+    expect(uploadArtistPostImage).toHaveBeenCalledWith(
+      'post-1',
+      expect.any(File),
+    );
+    expect(originals.linkImageOriginal).toHaveBeenCalledWith(
+      'posts/aino/post-1/image-new.webp',
+      'originals/aino/posts/post-1.png',
+      { x: 10, y: 20, width: 300, height: 300 },
+    );
   });
 });

@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.518',
+    version: '0.0.519',
     sections: [
       {
         id: 'listen',
@@ -140,7 +140,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'When you set a show to Private, Go live explains that the stream address is only hidden, not locked behind a login, so you do not treat the link as a secret vault.',
           'Studio Fans points you to Help if a grant review flags unusual listening patterns, so you know how to ask the board for a second look.',
           'Channel clips show when they are still processing, failed to render or are paused because channel clips are off, and a voice recording shows how much time is left.',
-          'Every picture you upload in Studio keeps the full image, so Re-crop lets you change the framing later without uploading again: covers, profile picture, backdrop, logo and member pictures.',
+          'Every picture you upload in Studio keeps the full image, so Re-crop lets you change the framing later without uploading again: covers, profile picture, backdrop, logo, member pictures and post images.',
           'When an upload of a cover, picture, press kit or track version fails, Tahti now says why in plain words.',
           'Uploading a track shows how far it has got, can be cancelled, and explains a failure in plain words. Leaving the page while the file is still being sent asks first.',
           'An untitled upload gets a readable name from its file name, so final_mix_v3.wav becomes Final mix v3.',

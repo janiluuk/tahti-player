@@ -13,6 +13,7 @@ import {
   Button,
   Dialog,
   FilePicker,
+  ImageReveal,
   Input,
   Select,
   Textarea,
@@ -28,9 +29,11 @@ import {
   type ArtistPost,
   type ArtistPostPatch,
 } from '../../../api/studio-extras';
+import { RecropButton } from '../../../components/imageSlot/RecropButton';
 import { useImageCrop } from '../../../components/imageSlot/useImageCrop';
 import {
   keepPickedOriginal,
+  useImageRecrop,
   type RecropFile,
 } from '../../../components/imageSlot/useImageRecrop';
 import {
@@ -79,6 +82,17 @@ export function PostDialog({
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const existingImageUrl = post?.images?.[0] ?? null;
+  const {
+    original: existingOriginal,
+    loading: existingOriginalLoading,
+    recrop: recropExisting,
+    cropDialog: existingCropDialog,
+  } = useImageRecrop({
+    imageUrl: existingImageUrl,
+    enabled: editing && !image,
+    slot: 'photo',
+  });
 
   useEffect(() => {
     return () => {
@@ -276,6 +290,33 @@ export function PostDialog({
                 error={scheduleError}
               />
             )}
+            {editing && existingImageUrl && !imagePreview ? (
+              <div
+                className="flex flex-col gap-2"
+                data-testid="post-dialog-existing-image"
+              >
+                <ImageReveal
+                  src={existingImageUrl}
+                  alt={t('studio:postDialogStates.postImage')}
+                  className="bg-background-secondary max-h-48 w-full rounded-lg object-contain"
+                />
+                {existingOriginal ? (
+                  <RecropButton
+                    size="sm"
+                    disabled={busy || existingOriginalLoading}
+                    onClick={() => {
+                      void recropExisting().then((cropped) => {
+                        if (!cropped) {
+                          return;
+                        }
+                        setPicked(cropped);
+                        setImagePreview(URL.createObjectURL(cropped.file));
+                      });
+                    }}
+                  />
+                ) : null}
+              </div>
+            ) : null}
             <FilePicker
               accept={IMAGE_UPLOAD_ACCEPT_ATTR}
               labels={{
@@ -305,6 +346,7 @@ export function PostDialog({
               }}
             />
             {cropDialog}
+            {existingCropDialog}
           </div>
           <Dialog.Actions>
             <Dialog.Close>{t('studio:postDialog.cancel')}</Dialog.Close>
