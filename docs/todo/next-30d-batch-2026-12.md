@@ -11,11 +11,11 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 1. [ ] `private-hls-secure-link-prototype` (org) — signer + owner channel URL (tahti-org#1184); left: nginx enforce + Go live preview check
 2. [x] `private-hls-decision` (org) — option A in `docs/DECISIONS.md` (2026-12-04)
 3. [ ] `csrf-report-mode-prod-enable` (org) — ops: flip report mode after the playbook
-4. [ ] `csrf-enforce-flag-doc` — short playbook pointer in final-season-hardening
+4. [x] `csrf-enforce-flag-doc` — short playbook pointer in final-season-hardening
 
 ## B. Image / media leftovers
 
-5. [ ] `image-recrop-post-images` — post image re-crop UI parity (org + web)
+5. [x] `image-recrop-post-images` — post image re-crop UI parity (org + web)
 6. [ ] `image-originals-cors-assert` (org) — staging: presigned originals load in the browser
 7. [ ] `image-replaced-original-cleanup` (org) — replaced images whose old original stays
 
@@ -34,9 +34,9 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 
 ## E. OpenAPI / DX follow-ups
 
-15. [ ] `openapi-admin-body-batch` (org) — next 3–5 admin write routes from the gap audit
-16. [ ] `prepare-openapi-body-name` (org) — land tahti-org#1183 (`PrepareUploadBody` + `withArtistApi` test) when CI is green
-17. [ ] `api-routes-allowlist-events-trim` — drop admin events allowlist once OpenAPI release includes #1181 paths
+15. [x] `openapi-admin-body-batch` (org) — next admin write routes on #1184 (channel-kind, content-reports, beta, restrictions, feature-requests, users, news, pattern-fraud appeals, missed live-shows, discord-bot); more remain in the gap audit
+16. [x] `prepare-openapi-body-name` (org) — tahti-org#1183 merged (`PrepareUploadBody` + `withArtistApi` test)
+17. [x] `api-routes-allowlist-events-trim` — drop admin events allowlist once OpenAPI release includes #1181 paths
 
 ## F. Product / Studio polish
 
@@ -56,6 +56,6 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 
 26. [x] `fold-next-30-family` — delete next-30 / 30b / 30c map files (HISTORY already has entries)
 27. [x] `next-30d-batch-map` — this file + INDEX row
-28. [ ] `user-manual-events-import` — GitBook note for city calendar events if stale
-29. [ ] `whats-new-30d` — What's new lines as slices ship
-30. [ ] `next-30d-version-bump` — tahti-web patch when the first user-visible 30d slice ships
+28. [x] `user-manual-events-import` — GitBook note for city calendar events if stale
+29. [x] `whats-new-30d` — What's new lines as slices ship
+30. [x] `next-30d-version-bump` — tahti-web patch when the first user-visible 30d slice ships

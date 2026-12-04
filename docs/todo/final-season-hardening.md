@@ -92,6 +92,12 @@ Shipped: deploy builds fail if the client bundle inlines an absolute
 
 ### #20 CSRF rollout
 
+**Playbook (production):** `off` → `report` (watch Loki ~7 days) → `enforce`.
+Rollback is `report`. Same order is settled in tahti-org `docs/DECISIONS.md`
+(2026-12-03). Ops flip: set `CSRF_PROTECTION` in `infra/stack.env` on vimage
+and redeploy the API (`pnpm tahti-ops deploy stack`). Do not jump to
+`enforce` until the report window is quiet.
+
 Shipped 2026-12-02 (tahti-org `feat/n50-account`, tahti-player
 `feat/n50-account`), every switch off by default so merging changes nothing:
 

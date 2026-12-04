@@ -24,6 +24,8 @@ Listen also shows Disco-widgets you installed from Settings → Add-ons → Disc
 
 **Discover → Feed → Calendar** shows every public event in a month: a month grid on larger screens, a list on phones. Cancelled events stay listed, struck through. Open an event for its page with the time, place, who plays, tickets, **Add to Google Calendar** and a subscribe link; **Subscribe to the calendar (.ics)** adds the whole calendar to your calendar app.
 
+The calendar also includes concerts and gigs from the Helsinki, Espoo and Vantaa city calendars. Each imported listing names the city calendar it came from and links to the organiser; artists' own events stay separate so city listings never crowd them out.
+
 ## Search
 
 The search box in the top bar finds artists, tracks and playlists as you type:
