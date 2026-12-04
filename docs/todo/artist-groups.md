@@ -27,3 +27,6 @@ Artists run or join groups that share one collective playlist. Members submit so
 ## Open (ops / product)
 
 - Optional: Library sidebar entry.
+- Cover art: Studio create + settings use the standard image cropper/uploader
+  (player `feat/group-cover-uploader`, org `/api/me/groups/:slug/cover/*`) —
+  fold when those PRs merge.

@@ -24,6 +24,7 @@ import {
   mockFallbackMeta,
 } from './mode';
 import { requestJson } from './request-json';
+import { putToStorage } from './storage-upload';
 
 export type ArtistGroupRole = 'OWNER' | 'ADMIN' | 'MEMBER';
 export type GroupJoinPolicy = 'OPEN' | 'REQUEST';
@@ -132,6 +133,47 @@ export async function createArtistGroup(input: {
         err instanceof Error
           ? err.message
           : i18n.t('web:batch52.couldNotCreateGroup'),
+    };
+  }
+}
+
+export async function uploadGroupCover(
+  slug: string,
+  file: File,
+): Promise<
+  | { ok: true; coverUrl: string; coverKey?: string }
+  | { ok: false; error: string }
+> {
+  if (isForceMock()) {
+    return { ok: true, coverUrl: URL.createObjectURL(file) };
+  }
+  try {
+    const { data: prep } = await requestJson<{
+      uploadKey: string;
+      uploadUrl: string;
+    }>(`/api/me/groups/${encodeURIComponent(slug)}/cover/prepare`, {
+      method: 'POST',
+      body: JSON.stringify({
+        filename: file.name,
+        contentType: file.type || 'image/jpeg',
+      }),
+    });
+    await putToStorage(prep.uploadUrl, file, file.type || 'image/jpeg');
+    const { data: done } = await requestJson<{ url?: string | null }>(
+      `/api/me/groups/${encodeURIComponent(slug)}/cover/complete`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ uploadKey: prep.uploadKey }),
+      },
+    );
+    return { ok: true, coverUrl: done.url ?? '', coverKey: prep.uploadKey };
+  } catch (err) {
+    return {
+      ok: false,
+      error:
+        err instanceof Error
+          ? err.message
+          : i18n.t('web:studioStringsBatch38.coverUploadFailed'),
     };
   }
 }

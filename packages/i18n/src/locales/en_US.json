@@ -896,7 +896,6 @@
       "preparingDownload": "Preparing download",
       "preparingDownloadOf": "Preparing download of {{title}}",
       "preparing": "Preparing…",
-      "add": "Add",
       "back": "Back",
       "shareItem": "Share {{title}}",
       "backTo": "Back to {{name}}",
@@ -3167,7 +3166,14 @@
       "sounds_other": "{{count}} sounds",
       "settingsTitle": "Settings",
       "settingsDescription": "Who can join and how new sounds reach the collective playlist.",
-      "coverUrl": "Cover image URL",
+      "coverImage": "Cover image",
+      "uploadCover": "Upload cover",
+      "changeCover": "Change cover",
+      "removeCover": "Remove cover",
+      "uploadCoverDescription": "Square crop, same as playlist covers.",
+      "coverImageTypes": "JPEG, PNG, WebP or GIF",
+      "chooseCoverImage": "Choose image",
+      "uploadingCover": "Uploading…",
       "saveSettings": "Save settings",
       "deleteGroup": "Delete group",
       "deleteTitle": "Delete {{name}}?",
@@ -3678,7 +3684,12 @@
       "trackCount_one": "{{count}} track",
       "trackCount_other": "{{count}} tracks",
       "add": "Add",
-      "added": "Added {{name}} to Listen"
+      "added": "Added {{name}} to Listen",
+      "connect": "Connect {{service}}",
+      "connectHint": "Connect {{service}} once to pick from your playlists here.",
+      "notConfigured": "{{service}} is not set up on this server yet.",
+      "orPaste": "Or paste a link",
+      "filterPlaylists": "Filter playlists"
     },
     "tooltips": {
       "undoCtrlZ": "Undo (Ctrl+Z)",
@@ -10052,8 +10063,8 @@
     "addListenWidgetSpotify": {
       "title": "Add a playlist or artist from Spotify",
       "link": "Playlist or artist link",
-      "linkedArtist": "Your linked Spotify artist",
-      "yourArtist": "Your Spotify artist"
+      "yourArtist": "Your Spotify artist",
+      "yourPlaylists": "Your Spotify playlists"
     },
     "governanceGuide": {
       "documentsTitle": "Documents",

@@ -9,6 +9,8 @@ import {
   Badge,
   Button,
   ButtonLink,
+  Dialog,
+  FilePicker,
   Input,
   MediaArtwork,
   Select,
@@ -20,10 +22,12 @@ import {
 import {
   createArtistGroup,
   fetchMyGroups,
+  uploadGroupCover,
   type GroupJoinPolicy,
   type GroupSubmitPolicy,
   type MyArtistGroup,
 } from '../../api/groups';
+import { useImageRecrop } from '../../components/imageSlot/useImageRecrop';
 import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
 import { StudioGate } from '../../components/StudioGate';
 import { StudioPanel } from '../../components/StudioPanel';
@@ -45,6 +49,16 @@ export function StudioGroupsView() {
   const [joinPolicy, setJoinPolicy] = useState<GroupJoinPolicy>('OPEN');
   const [submitPolicy, setSubmitPolicy] = useState<GroupSubmitPolicy>('OPEN');
   const [busy, setBusy] = useState(false);
+  const [pendingCover, setPendingCover] = useState<File | null>(null);
+  const [pendingCoverPreview, setPendingCoverPreview] = useState<string | null>(
+    null,
+  );
+  const [coverPickerOpen, setCoverPickerOpen] = useState(false);
+  const createCoverCrop = useImageRecrop({
+    imageUrl: pendingCoverPreview,
+    enabled: coverPickerOpen,
+    slot: 'cover',
+  });
 
   const roleLabel = {
     OWNER: t('groupDetail.roleOwner'),
@@ -77,6 +91,12 @@ export function StudioGroupsView() {
       if (!result.ok) {
         toast.error(result.error);
         return;
+      }
+      if (pendingCover) {
+        const cover = await uploadGroupCover(result.data.slug, pendingCover);
+        if (!cover.ok) {
+          toast.error(cover.error);
+        }
       }
       toast.success(t('toasts.groupCreated', { name: result.data.name }));
       void navigate({
@@ -215,6 +235,44 @@ export function StudioGroupsView() {
                   onChange={(event) => setDescription(event.target.value)}
                   rows={3}
                 />
+                <div className="flex flex-col gap-2">
+                  <span className="text-sm font-medium">
+                    {t('studioGroups.coverImage')}
+                  </span>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <MediaArtwork
+                      src={pendingCoverPreview ?? undefined}
+                      alt=""
+                      size="lg"
+                      className="rounded-md"
+                    />
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => setCoverPickerOpen(true)}
+                      >
+                        {pendingCover
+                          ? t('studioGroups.changeCover')
+                          : t('studioGroups.uploadCover')}
+                      </Button>
+                      {pendingCover ? (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="text"
+                          onClick={() => {
+                            setPendingCover(null);
+                            setPendingCoverPreview(null);
+                          }}
+                        >
+                          {t('studioGroups.removeCover')}
+                        </Button>
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
                 <Select
                   label={t('studioGroups.whoCanJoin')}
                   value={joinPolicy}
@@ -251,6 +309,45 @@ export function StudioGroupsView() {
                   </Button>
                 </div>
               </form>
+              <Dialog.Root
+                isOpen={coverPickerOpen}
+                onClose={() => setCoverPickerOpen(false)}
+              >
+                <Dialog.Title>{t('studioGroups.uploadCover')}</Dialog.Title>
+                <Dialog.Description>
+                  {t('studioGroups.uploadCoverDescription')}
+                </Dialog.Description>
+                <div className="mt-4">
+                  <FilePicker
+                    labels={{
+                      title: t('studioGroups.coverImage'),
+                      description: t('studioGroups.coverImageTypes'),
+                      browse: t('studioGroups.chooseCoverImage'),
+                    }}
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    onFiles={(files) => {
+                      const picked = files[0];
+                      if (!picked) {
+                        return;
+                      }
+                      void createCoverCrop.crop(picked).then((cropped) => {
+                        if (!cropped) {
+                          return;
+                        }
+                        setPendingCover(cropped.file);
+                        setPendingCoverPreview(
+                          URL.createObjectURL(cropped.file),
+                        );
+                        setCoverPickerOpen(false);
+                      });
+                    }}
+                  />
+                </div>
+                {createCoverCrop.cropDialog}
+                <Dialog.Actions>
+                  <Dialog.Close>{t('actions.cancel')}</Dialog.Close>
+                </Dialog.Actions>
+              </Dialog.Root>
             </StudioPanel>
           ) : null}
           <StudioPanel title={t('studioGroups.yourGroups')}>

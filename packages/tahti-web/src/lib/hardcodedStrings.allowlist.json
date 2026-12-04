@@ -659,6 +659,7 @@
     "Mock SoundCloud track",
     "Mock SoundCloud track ${n}"
   ],
+  "api/sources/spotify-listen.ts": ["Mock Spotify playlist"],
   "api/sources/spotify-collection.ts": [
     "Mock Artist",
     "Mock EP",

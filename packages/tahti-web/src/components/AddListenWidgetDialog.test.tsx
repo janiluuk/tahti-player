@@ -10,6 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as distribution from '../api/distribution';
 import * as catalog from '../api/sources/catalog';
 import * as soundcloud from '../api/sources/soundcloud';
+import * as spotifyListen from '../api/sources/spotify-listen';
 import { useAuthStore, type AuthUser } from '../stores/authStore';
 import { useListenerWidgetsStore } from '../stores/listenerWidgetsStore';
 import { AddListenWidgetDialog } from './AddListenWidgetDialog';
@@ -61,8 +62,15 @@ describe('AddListenWidgetDialog', () => {
   });
 
   it('says what is wrong with a link it cannot use', async () => {
+    vi.spyOn(spotifyListen, 'fetchSpotifyListenConnection').mockResolvedValue({
+      connected: false,
+      configured: true,
+    });
     render(<AddListenWidgetDialog />);
     await openService('spotify');
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('add-listen-widget-paste-toggle'));
+    });
     fireEvent.change(screen.getByLabelText('Playlist or artist link'), {
       target: { value: 'https://example.com/not-spotify' },
     });
@@ -73,7 +81,11 @@ describe('AddListenWidgetDialog', () => {
     expect(useListenerWidgetsStore.getState().instances).toHaveLength(0);
   });
 
-  it('adds a Spotify artist and turns away an album link with a reason', async () => {
+  it('adds a Spotify artist from paste and turns away an album link', async () => {
+    vi.spyOn(spotifyListen, 'fetchSpotifyListenConnection').mockResolvedValue({
+      connected: false,
+      configured: true,
+    });
     render(<AddListenWidgetDialog />);
     await openService('spotify');
     expect(
@@ -81,6 +93,9 @@ describe('AddListenWidgetDialog', () => {
         name: 'Add a playlist or artist from Spotify',
       }),
     ).toBeTruthy();
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('add-listen-widget-paste-toggle'));
+    });
     const link = screen.getByLabelText('Playlist or artist link');
     fireEvent.change(link, {
       target: {
@@ -107,7 +122,7 @@ describe('AddListenWidgetDialog', () => {
     });
   });
 
-  it('lists a signed-in listener’s own SoundCloud playlists to pick from', async () => {
+  it('one-tap adds a signed-in listener’s SoundCloud playlist', async () => {
     useAuthStore.setState({ user: { username: 'aino' } as AuthUser });
     vi.spyOn(catalog, 'fetchConnectionStatus').mockResolvedValue({
       data: { connected: true, configured: true },
@@ -128,20 +143,66 @@ describe('AddListenWidgetDialog', () => {
     await act(async () => {
       fireEvent.click(pick);
     });
-    expect(
-      (screen.getByLabelText('Playlist link') as HTMLInputElement).value,
-    ).toBe('https://soundcloud.com/aino/sets/night-drive');
-    await act(async () => {
-      fireEvent.click(screen.getByTestId('add-listen-widget-submit'));
-    });
     expect(useListenerWidgetsStore.getState().instances[0]).toMatchObject({
       typeId: 'soundcloud',
       label: 'Night drive',
     });
   });
 
-  it('offers the Spotify artist linked in Add-ons as a pick', async () => {
+  it('shows a Connect SoundCloud control when not linked', async () => {
     useAuthStore.setState({ user: { username: 'aino' } as AuthUser });
+    vi.spyOn(catalog, 'fetchConnectionStatus').mockResolvedValue({
+      data: { connected: false, configured: true },
+      meta: { source: 'api' },
+    });
+    render(<AddListenWidgetDialog />);
+    await openService('soundcloud');
+    expect(
+      await screen.findByTestId('add-listen-widget-connect-link'),
+    ).toBeTruthy();
+  });
+
+  it('one-tap adds a Spotify playlist from the connected account', async () => {
+    useAuthStore.setState({ user: { username: 'aino' } as AuthUser });
+    vi.spyOn(spotifyListen, 'fetchSpotifyListenConnection').mockResolvedValue({
+      connected: true,
+      configured: true,
+    });
+    vi.spyOn(spotifyListen, 'fetchSpotifyListenPlaylists').mockResolvedValue([
+      {
+        id: 'pl1',
+        title: 'Morning mix',
+        trackCount: 20,
+        artworkUrl: null,
+        permalinkUrl: 'https://open.spotify.com/playlist/pl1',
+      },
+    ]);
+    vi.spyOn(distribution, 'fetchSpotifyArtistProfile').mockResolvedValue({
+      data: { configured: true, profile: null },
+      meta: { source: 'api' },
+    });
+    render(<AddListenWidgetDialog />);
+    await openService('spotify');
+    const pick = await screen.findByRole('button', { name: /Morning mix/ });
+    await act(async () => {
+      fireEvent.click(pick);
+    });
+    expect(useListenerWidgetsStore.getState().instances[0]).toMatchObject({
+      typeId: 'spotify',
+      label: 'Morning mix',
+      input: 'https://open.spotify.com/playlist/pl1',
+    });
+  });
+
+  it('one-tap adds the linked Spotify artist when listed', async () => {
+    useAuthStore.setState({ user: { username: 'aino' } as AuthUser });
+    vi.spyOn(spotifyListen, 'fetchSpotifyListenConnection').mockResolvedValue({
+      connected: true,
+      configured: true,
+    });
+    vi.spyOn(spotifyListen, 'fetchSpotifyListenPlaylists').mockResolvedValue(
+      [],
+    );
     vi.spyOn(distribution, 'fetchSpotifyArtistProfile').mockResolvedValue({
       data: {
         configured: true,
@@ -151,20 +212,14 @@ describe('AddListenWidgetDialog', () => {
     });
     render(<AddListenWidgetDialog />);
     await openService('spotify');
-    expect(await screen.findByText('Your linked Spotify artist')).toBeTruthy();
+    expect(await screen.findByText('Your Spotify playlists')).toBeTruthy();
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /Aino/ }));
-    });
-    expect(
-      (screen.getByLabelText('Playlist or artist link') as HTMLInputElement)
-        .value,
-    ).toBe('https://open.spotify.com/artist/abc123');
-    await act(async () => {
-      fireEvent.click(screen.getByTestId('add-listen-widget-submit'));
     });
     expect(useListenerWidgetsStore.getState().instances[0]).toMatchObject({
       typeId: 'spotify',
       label: 'Aino',
+      input: 'https://open.spotify.com/artist/abc123',
     });
   });
 });

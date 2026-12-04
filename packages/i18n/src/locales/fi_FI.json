@@ -896,7 +896,6 @@
       "preparingDownload": "Valmistellaan latausta",
       "preparingDownloadOf": "Valmistellaan kohteen {{title}} latausta",
       "preparing": "Valmistellaan…",
-      "add": "Lisää",
       "back": "Takaisin",
       "shareItem": "Jaa {{title}}",
       "backTo": "Takaisin: {{name}}",
@@ -3167,7 +3166,14 @@
       "sounds_other": "{{count}} ääntä",
       "settingsTitle": "Asetukset",
       "settingsDescription": "Kuka voi liittyä ja miten uudet äänet päätyvät yhteiseen soittolistaan.",
-      "coverUrl": "Kansikuvan URL",
+      "coverImage": "Kansikuva",
+      "uploadCover": "Lataa kansikuva",
+      "changeCover": "Vaihda kansikuva",
+      "removeCover": "Poista kansikuva",
+      "uploadCoverDescription": "Neliörajaus, sama kuin soittolistojen kansikuvissa.",
+      "coverImageTypes": "JPEG, PNG, WebP tai GIF",
+      "chooseCoverImage": "Valitse kuva",
+      "uploadingCover": "Ladataan…",
       "saveSettings": "Tallenna asetukset",
       "deleteGroup": "Poista ryhmä",
       "deleteTitle": "Poistetaanko {{name}}?",
@@ -3678,7 +3684,12 @@
       "trackCount_one": "{{count}} kappale",
       "trackCount_other": "{{count}} kappaletta",
       "add": "Lisää",
-      "added": "{{name}} lisätty Kuuntele-sivulle"
+      "added": "{{name}} lisätty Kuuntele-sivulle",
+      "connect": "Yhdistä {{service}}",
+      "connectHint": "Yhdistä {{service}} kerran, niin voit valita soittolistan tästä.",
+      "notConfigured": "{{service}} ei ole vielä käytössä tällä palvelimella.",
+      "orPaste": "Tai liitä linkki",
+      "filterPlaylists": "Suodata soittolistoja"
     },
     "tooltips": {
       "undoCtrlZ": "Kumoa (Ctrl+Z)",
@@ -10052,8 +10063,8 @@
     "addListenWidgetSpotify": {
       "title": "Lisää soittolista tai artisti Spotifysta",
       "link": "Soittolistan tai artistin linkki",
-      "linkedArtist": "Linkitetty Spotify-artistisi",
-      "yourArtist": "Spotify-artistisi"
+      "yourArtist": "Spotify-artistisi",
+      "yourPlaylists": "Omat Spotify-soittolistasi"
     },
     "governanceGuide": {
       "documentsTitle": "Asiakirjat",

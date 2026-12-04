@@ -272,12 +272,7 @@ export async function fetchConnectionStatus(
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }
-  const path =
-    id === 'stash'
-      ? null
-      : id === 'spotify'
-        ? '/api/me/spotify-profile'
-        : `/api/me/${id}`;
+  const path = id === 'stash' ? null : `/api/me/${id}`;
   if (!path) {
     // stash: probe list
     try {
@@ -294,19 +289,6 @@ export async function fetchConnectionStatus(
     }
   }
   try {
-    if (id === 'spotify') {
-      const { data } = await requestJson<{
-        configured?: boolean;
-        profile?: { artistId?: string | null } | null;
-      }>(path);
-      return {
-        data: {
-          connected: Boolean(data.profile?.artistId),
-          configured: data.configured !== false,
-        },
-        meta: { source: 'api' },
-      };
-    }
     const { data } = await requestJson<ConnectionStatus>(path);
     return { data, meta: { source: 'api' } };
   } catch (err) {

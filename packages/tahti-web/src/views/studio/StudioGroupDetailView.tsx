@@ -10,7 +10,10 @@ import {
   Button,
   ButtonLink,
   ConfirmDialog,
+  Dialog,
+  FilePicker,
   Input,
+  MediaArtwork,
   Select,
   Textarea,
   Toggle,
@@ -27,12 +30,18 @@ import {
   patchArtistGroup,
   rejectGroupSubmission,
   resolveGroupJoinRequest,
+  uploadGroupCover,
   type GroupJoinPolicy,
   type GroupJoinRequest,
   type GroupSoundSubmission,
   type GroupSubmitPolicy,
   type MyArtistGroup,
 } from '../../api/groups';
+import { RecropButton } from '../../components/imageSlot/RecropButton';
+import {
+  useImageRecrop,
+  type RecropFile,
+} from '../../components/imageSlot/useImageRecrop';
 import {
   PageEmpty,
   PageError,
@@ -107,20 +116,26 @@ function GroupDetail({ slug }: Props) {
     }));
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [coverUrl, setCoverUrl] = useState('');
+  const [coverUrl, setCoverUrl] = useState<string | null>(null);
   const [isPublic, setIsPublic] = useState(true);
   const [joinPolicy, setJoinPolicy] = useState<GroupJoinPolicy>('OPEN');
   const [submitPolicy, setSubmitPolicy] = useState<GroupSubmitPolicy>('OPEN');
   const [saving, setSaving] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const [uploadingCover, setUploadingCover] = useState(false);
+  const coverCrop = useImageRecrop({
+    imageUrl: coverUrl,
+    enabled: uploadOpen,
+    slot: 'cover',
+  });
 
   const [seeded, setSeeded] = useState<MyArtistGroup | null>(null);
   const formDirty =
     seeded !== null &&
     (name !== seeded.name ||
       description !== (seeded.description ?? '') ||
-      coverUrl !== (seeded.coverUrl ?? '') ||
       isPublic !== seeded.isPublic ||
       joinPolicy !== seeded.joinPolicy ||
       submitPolicy !== seeded.submitPolicy);
@@ -129,7 +144,7 @@ function GroupDetail({ slug }: Props) {
     setSeeded(next);
     setName(next.name);
     setDescription(next.description ?? '');
-    setCoverUrl(next.coverUrl ?? '');
+    setCoverUrl(next.coverUrl ?? null);
     setIsPublic(next.isPublic);
     setJoinPolicy(next.joinPolicy);
     setSubmitPolicy(next.submitPolicy);
@@ -152,7 +167,6 @@ function GroupDetail({ slug }: Props) {
       const result = await patchArtistGroup(slug, {
         name: trimmed,
         description: description.trim() || null,
-        coverUrl: coverUrl.trim() || null,
         isPublic,
         joinPolicy,
         submitPolicy,
@@ -168,6 +182,44 @@ function GroupDetail({ slug }: Props) {
     } finally {
       setSaving(false);
     }
+  };
+
+  const applyCover = async (cropped: RecropFile | null) => {
+    if (!cropped || !group) {
+      return;
+    }
+    setUploadingCover(true);
+    const result = await uploadGroupCover(slug, cropped.file);
+    if (result.ok) {
+      await cropped.keep(result.coverKey);
+    }
+    setUploadingCover(false);
+    if (!result.ok) {
+      toast.error(result.error);
+      return;
+    }
+    setCoverUrl(result.coverUrl);
+    const saved = { ...group, coverUrl: result.coverUrl };
+    setGroup(() => saved);
+    setSeeded(saved);
+    setUploadOpen(false);
+    toast.success(t('toasts.coverUploaded'));
+  };
+
+  const removeCover = async () => {
+    if (!group) {
+      return;
+    }
+    const result = await patchArtistGroup(slug, { coverUrl: null });
+    if (!result.ok) {
+      toast.error(result.error);
+      return;
+    }
+    setCoverUrl(null);
+    const saved = { ...group, coverUrl: null };
+    setGroup(() => saved);
+    setSeeded(saved);
+    toast.success(t('toasts.coverRemoved'));
   };
 
   const resolveRequest = async (
@@ -318,12 +370,41 @@ function GroupDetail({ slug }: Props) {
                 onChange={(event) => setDescription(event.target.value)}
                 rows={3}
               />
-              <Input
-                label={t('studioGroups.coverUrl')}
-                value={coverUrl}
-                onChange={(event) => setCoverUrl(event.target.value)}
-                placeholder="https://"
-              />
+              <div className="flex flex-col gap-2">
+                <span className="text-sm font-medium">
+                  {t('studioGroups.coverImage')}
+                </span>
+                <div className="flex flex-wrap items-center gap-3">
+                  <MediaArtwork
+                    src={coverUrl ?? undefined}
+                    alt=""
+                    size="lg"
+                    className="rounded-md"
+                  />
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="secondary"
+                      onClick={() => setUploadOpen(true)}
+                    >
+                      {coverUrl
+                        ? t('studioGroups.changeCover')
+                        : t('studioGroups.uploadCover')}
+                    </Button>
+                    {coverUrl ? (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="text"
+                        onClick={() => void removeCover()}
+                      >
+                        {t('studioGroups.removeCover')}
+                      </Button>
+                    ) : null}
+                  </div>
+                </div>
+              </div>
               <Select
                 label={t('studioGroups.whoCanJoin')}
                 value={joinPolicy}
@@ -516,6 +597,49 @@ function GroupDetail({ slug }: Props) {
         onCancel={() => setConfirmDelete(false)}
         onConfirm={() => void remove()}
       />
+      <Dialog.Root
+        isOpen={uploadOpen}
+        onClose={() => {
+          if (!uploadingCover) {
+            setUploadOpen(false);
+          }
+        }}
+      >
+        <Dialog.Title>{t('studioGroups.uploadCover')}</Dialog.Title>
+        <Dialog.Description>
+          {t('studioGroups.uploadCoverDescription')}
+        </Dialog.Description>
+        <div className="mt-4">
+          <FilePicker
+            labels={{
+              title: t('studioGroups.coverImage'),
+              description: t('studioGroups.coverImageTypes'),
+              browse: uploadingCover
+                ? t('studioGroups.uploadingCover')
+                : t('studioGroups.chooseCoverImage'),
+            }}
+            accept="image/jpeg,image/png,image/webp,image/gif"
+            disabled={uploadingCover}
+            onFiles={(files) => {
+              const picked = files[0];
+              if (picked) {
+                void coverCrop.crop(picked).then(applyCover);
+              }
+            }}
+          />
+          {coverCrop.original ? (
+            <RecropButton
+              className="mt-3"
+              disabled={uploadingCover || coverCrop.loading}
+              onClick={() => void coverCrop.recrop().then(applyCover)}
+            />
+          ) : null}
+        </div>
+        {coverCrop.cropDialog}
+        <Dialog.Actions>
+          <Dialog.Close>{t('actions.cancel')}</Dialog.Close>
+        </Dialog.Actions>
+      </Dialog.Root>
     </div>
   );
 }

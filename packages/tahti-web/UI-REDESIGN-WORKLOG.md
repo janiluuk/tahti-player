@@ -7262,3 +7262,11 @@ Desktop main-pane padding is four pixels tighter at each breakpoint, full-bleed 
 ## 2026-12-04 - Next 30 (0.0.512)
 
 Studio strings load with Studio pages; desktop Library imports playlist files and pages a large catalogue more smoothly; e2e journey atlas and rollback dry-run stay in CI.
+
+## 2026-12-04 — Group cover crop/upload
+
+Studio group create + settings use FilePicker + ImageCropDialog instead of a cover URL field (0.0.520). Org adds `/api/me/groups/:slug/cover/*`.
+
+## 2026-12-04 — Listen playlist one-tap
+
+Add widget lists Spotify/SoundCloud playlists after connect; one tap adds the row. Paste remains with auto-name (0.0.520).

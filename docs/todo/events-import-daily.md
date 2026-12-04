@@ -24,8 +24,12 @@ worker job `import-helsinki-music-events` (03:35 daily).
 Dry run against the live APIs on 2026-12-04: 400 imported (Helsinki 319,
 Espoo 71, Vantaa 10, all with images), 72 folded, 126 left for the next day.
 
+Prod run 2026-12-04 (folded `events-import-prod-run.md`): 109 imported
+(Helsinki 85, Espoo 17, Vantaa 4, Espoo events API 3), 70 folded, 423 skipped;
+published artist events 12 → 521.
+
 ## Left
 
-- [ ] After deploy, run the import once (Discover → Events → Import city
-  events now, as a board member) and record the counts here
-  ([events-import-prod-run.md](events-import-prod-run.md)).
+- [ ] Spot-check Discover → Events after a few nightly runs that the leftover
+  queue keeps filling; only then raise cap / widen keywords if still thin.
+- [ ] Optional follow-on sources (other city APIs, promoter feeds) — new slice.

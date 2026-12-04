@@ -29,6 +29,7 @@ test('listener: adds a Spotify artist to Listen after an album link is refused',
       name: 'Add a playlist or artist from Spotify',
     }),
   ).toBeVisible();
+  await dialog.getByTestId('add-listen-widget-paste-toggle').click();
   const link = dialog.getByLabel('Playlist or artist link');
   await link.fill('https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy');
   await dialog.getByTestId('add-listen-widget-submit').click();
