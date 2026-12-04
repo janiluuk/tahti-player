@@ -205,9 +205,12 @@ describe('URL search', () => {
       venue: 'Kaiku',
       q: 'set',
       view: 'calendar' as const,
+      hosted: 'listings' as const,
     };
     expect(eventsFiltersFromSearch(eventsFiltersToSearch(filters))).toEqual(
       filters,
     );
+    expect(eventsFiltersToSearch(filters).hosted).toBe('listings');
+    expect(parseEventsSearch({ hosted: 'bots' })).toEqual({});
   });
 });

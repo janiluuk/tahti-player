@@ -11449,7 +11449,11 @@
       "noMatchDescription": "Try another city, venue or search.",
       "clear": "Clear filters",
       "pastEmptyTitle": "No past events",
-      "pastEmptyDescription": "Nothing happened in the last 92 days."
+      "pastEmptyDescription": "Nothing happened in the last 92 days.",
+      "hosted": "Who posted it",
+      "hostedAll": "All",
+      "hostedArtists": "Tahti artists",
+      "hostedListings": "City listings"
     },
     "oauthLogin": {
       "continueWithGoogle": "Continue with Google",
@@ -12055,6 +12059,13 @@
       "exitLoop": "Exit loop {{name}}",
       "remove": "Remove {{name}}",
       "looping": "Looping {{range}}"
+    },
+    "eventSource": {
+      "helsinki": "City of Helsinki event calendar",
+      "espoo": "City of Espoo event calendar",
+      "other": "Imported listing",
+      "note": "Listed from the {{source}}. Check times and tickets on the organiser's page.",
+      "organiserPage": "Organiser's page"
     }
   },
   "studioEditor": {

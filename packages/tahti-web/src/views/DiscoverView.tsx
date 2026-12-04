@@ -56,7 +56,7 @@ import type {
   TahtiPlayable,
 } from '../api/types';
 import {
-  fetchUpcomingEvents,
+  fetchComingUpEvents,
   type UpcomingEvent,
 } from '../api/upcoming-events';
 import { DirectoryArtistsBrowser } from '../components/DirectoryArtistsBrowser';
@@ -342,7 +342,7 @@ export function DiscoverView() {
             };
           }
           case 'upcoming-events': {
-            const { data: events, meta } = await fetchUpcomingEvents();
+            const { data: events, meta } = await fetchComingUpEvents();
             return {
               loading: false,
               error: apiReason(meta),

@@ -17,6 +17,7 @@ import {
 } from '@tahti-player/ui';
 
 import type { UpcomingEvent } from '../../api/upcoming-events';
+import { eventHostLabel } from '../../lib/eventSource';
 import { formatScheduleWindow } from '../../lib/scheduleTime';
 import {
   toEventBrowseItems,
@@ -202,7 +203,7 @@ export function UpcomingEventsCarousel({
                 </span>
                 <span className="inline-flex min-w-0 items-center gap-1">
                   <UserIcon size={13} className="shrink-0" aria-hidden />
-                  <span className="truncate">{current.artistDisplayName}</span>
+                  <span className="truncate">{eventHostLabel(current)}</span>
                 </span>
                 {place ? (
                   <span className="inline-flex min-w-0 items-center gap-1">

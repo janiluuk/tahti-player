@@ -1,4 +1,5 @@
 import type { CalendarEvent } from '../../api/event-calendar';
+import { matchesHosted, type EventsHosted } from '../../lib/eventSource';
 
 export type EventsRange = 'upcoming' | 'week' | 'month' | 'next3months';
 export type EventsView = 'list' | 'calendar';
@@ -10,6 +11,7 @@ export type EventsFilters = {
   venue: string;
   q: string;
   view: EventsView;
+  hosted: EventsHosted;
 };
 
 /** URL form of `EventsFilters` under `/discover?tab=events`; defaults are
@@ -21,6 +23,7 @@ export type EventsSearch = {
   venue?: string;
   q?: string;
   view?: 'calendar';
+  hosted?: Exclude<EventsHosted, 'all'>;
 };
 
 export const DEFAULT_EVENTS_FILTERS: EventsFilters = {
@@ -30,6 +33,7 @@ export const DEFAULT_EVENTS_FILTERS: EventsFilters = {
   venue: '',
   q: '',
   view: 'list',
+  hosted: 'all',
 };
 
 const DAY = 86_400_000;
@@ -65,6 +69,9 @@ export function parseEventsSearch(search: Record<string, unknown>) {
   if (search.view === 'calendar') {
     out.view = 'calendar';
   }
+  if (search.hosted === 'artists' || search.hosted === 'listings') {
+    out.hosted = search.hosted;
+  }
   return out;
 }
 
@@ -76,6 +83,7 @@ export function eventsFiltersFromSearch(search: EventsSearch): EventsFilters {
     venue: search.venue ?? '',
     q: search.q ?? '',
     view: search.view ?? 'list',
+    hosted: search.hosted ?? 'all',
   };
 }
 
@@ -87,6 +95,7 @@ export function eventsFiltersToSearch(filters: EventsFilters): EventsSearch {
     venue: filters.venue,
     q: filters.q,
     view: filters.view,
+    hosted: filters.hosted,
   });
 }
 
@@ -198,22 +207,30 @@ export function matchesQuery(event: CalendarEvent, q: string): boolean {
 }
 
 export function hasActiveFilters(
-  filters: Pick<EventsFilters, 'city' | 'venue' | 'q'>,
+  filters: Pick<EventsFilters, 'city' | 'venue' | 'q'> &
+    Partial<Pick<EventsFilters, 'hosted'>>,
 ) {
-  return Boolean(filters.city || filters.venue || filters.q.trim());
+  return Boolean(
+    filters.city ||
+    filters.venue ||
+    filters.q.trim() ||
+    (filters.hosted && filters.hosted !== 'all'),
+  );
 }
 
 /** Listable events matching city, venue and text; soonest first, or
  * newest first in the past view. */
 export function filterEvents(
   events: CalendarEvent[],
-  filters: Pick<EventsFilters, 'city' | 'venue' | 'q' | 'past'>,
+  filters: Pick<EventsFilters, 'city' | 'venue' | 'q' | 'past'> &
+    Partial<Pick<EventsFilters, 'hosted'>>,
 ): CalendarEvent[] {
   return events
     .filter(
       (event) =>
         event.status === 'PUBLISHED' &&
         event.visibility === 'PUBLIC' &&
+        matchesHosted(event, filters.hosted ?? 'all') &&
         (!filters.city || same(eventCity(event), filters.city)) &&
         (!filters.venue || same(eventVenueName(event), filters.venue)) &&
         matchesQuery(event, filters.q),

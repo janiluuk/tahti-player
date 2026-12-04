@@ -16,6 +16,7 @@ import {
   fetchEventCalendar,
   type CalendarEvent,
 } from '../../api/event-calendar';
+import { eventHostLabel } from '../../lib/eventSource';
 import { currentLocale } from '../../lib/locale';
 import {
   toEventBrowseItems,
@@ -198,8 +199,10 @@ export function EventCalendar({
                     event={event}
                     linkToPage
                     host={{
-                      displayName: event.artistDisplayName,
-                      channelSlug: event.channelSlug,
+                      displayName: eventHostLabel(event),
+                      channelSlug: event.importedFrom
+                        ? null
+                        : event.channelSlug,
                     }}
                   />
                 </li>
@@ -265,7 +268,7 @@ export function EventCalendar({
                         params={{ eventId: event.id }}
                         onClick={rememberRow}
                         className={`truncate rounded px-1 py-0.5 text-xs hover:underline ${event.status === 'CANCELLED' ? 'bg-accent-red/15 line-through' : 'bg-primary/15'}`}
-                        title={`${event.title} · ${event.artistDisplayName}`}
+                        title={`${event.title} · ${eventHostLabel(event)}`}
                       >
                         {event.title}
                       </Link>

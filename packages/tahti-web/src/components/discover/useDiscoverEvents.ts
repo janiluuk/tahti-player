@@ -2,10 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { toBcp47 } from '@tahti-player/i18n';
 
+import type { FetchMeta } from '../../api/client';
 import {
   fetchEventCalendar,
   type CalendarEvent,
 } from '../../api/event-calendar';
+import type { EventsHosted } from '../../lib/eventSource';
 import { currentLocale } from '../../lib/locale';
 import {
   cityOptions,
@@ -22,6 +24,29 @@ export const SEARCH_DEBOUNCE_MS = 250;
 type Change = (next: EventsFilters, options?: { replace?: boolean }) => void;
 
 export type DiscoverEventsState = ReturnType<typeof useDiscoverEvents>;
+
+/** "All" loads artists' events and city listings separately, so the list
+ * cap on hundreds of imported concerts never drops an artist's show. */
+async function loadCalendar(
+  window: { from: Date; to: Date },
+  hosted: EventsHosted,
+): Promise<{ data: CalendarEvent[]; meta: FetchMeta }> {
+  if (hosted !== 'all') {
+    return fetchEventCalendar({ ...window, hosted });
+  }
+  const [artists, listings] = await Promise.all([
+    fetchEventCalendar({ ...window, hosted: 'artists' }),
+    fetchEventCalendar({ ...window, hosted: 'listings' }),
+  ]);
+  const byId = new Map<string, CalendarEvent>();
+  for (const event of [...artists.data, ...listings.data]) {
+    byId.set(event.id, event);
+  }
+  return {
+    data: [...byId.values()].sort((a, b) => a.startAt.localeCompare(b.startAt)),
+    meta: artists.meta.reason ? artists.meta : listings.meta,
+  };
+}
 
 /** Loads the calendar window for the chosen range / past view and applies
  * the city, venue and (debounced) text filters on the client. */
@@ -47,11 +72,11 @@ export function useDiscoverEvents(
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState(current.q);
 
-  const { range, past } = current;
+  const { range, past, hosted } = current;
   useEffect(() => {
     let cancelled = false;
     setLoaded(null);
-    void fetchEventCalendar(eventsWindow({ range, past })).then((result) => {
+    void loadCalendar(eventsWindow({ range, past }), hosted).then((result) => {
       if (cancelled) {
         return;
       }
@@ -63,7 +88,7 @@ export function useDiscoverEvents(
     return () => {
       cancelled = true;
     };
-  }, [range, past, reloadKey]);
+  }, [range, past, hosted, reloadKey]);
 
   useEffect(() => {
     setQuery(current.q);
@@ -116,7 +141,7 @@ export function useDiscoverEvents(
     },
     clear: () => {
       setQuery('');
-      change({ ...current, city: '', venue: '', q: '' });
+      change({ ...current, city: '', venue: '', q: '', hosted: 'all' });
     },
   };
 }

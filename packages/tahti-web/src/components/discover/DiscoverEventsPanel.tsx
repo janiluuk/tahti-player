@@ -6,6 +6,7 @@ import { Badge, Button, ButtonLink, MediaArtwork } from '@tahti-player/ui';
 
 import type { UpcomingEvent } from '../../api/upcoming-events';
 import { cn } from '../../lib/cn';
+import { eventHostLabel } from '../../lib/eventSource';
 import { formatScheduleWindow } from '../../lib/scheduleTime';
 import { useAuthModalStore } from '../../stores/authModalStore';
 import { useAuthStore } from '../../stores/authStore';
@@ -65,7 +66,7 @@ export function DiscoverEventCard({
           </Link>
         </h3>
         <p className="text-foreground-secondary truncate text-xs">
-          {event.artistDisplayName}
+          {eventHostLabel(event)}
         </p>
         <p className="text-foreground-secondary flex items-center gap-1.5 text-xs">
           <CalendarDaysIcon size={14} aria-hidden />

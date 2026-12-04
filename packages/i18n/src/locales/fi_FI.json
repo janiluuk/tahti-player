@@ -11449,7 +11449,11 @@
       "noMatchDescription": "Kokeile toista kaupunkia, tapahtumapaikkaa tai hakua.",
       "clear": "Tyhjennä suodattimet",
       "pastEmptyTitle": "Ei menneitä tapahtumia",
-      "pastEmptyDescription": "Viimeisen 92 päivän aikana ei ollut tapahtumia."
+      "pastEmptyDescription": "Viimeisen 92 päivän aikana ei ollut tapahtumia.",
+      "hosted": "Kuka julkaisi",
+      "hostedAll": "Kaikki",
+      "hostedArtists": "Tahti-artistit",
+      "hostedListings": "Kaupunkien tapahtumat"
     },
     "oauthLogin": {
       "continueWithGoogle": "Jatka Google-tilillä",
@@ -12055,6 +12059,13 @@
       "exitLoop": "Lopeta luuppi {{name}}",
       "remove": "Poista {{name}}",
       "looping": "Luupataan {{range}}"
+    },
+    "eventSource": {
+      "helsinki": "Helsingin kaupungin tapahtumakalenteri",
+      "espoo": "Espoon kaupungin tapahtumakalenteri",
+      "other": "Tuotu tapahtuma",
+      "note": "Tapahtuma on haettu: {{source}}. Tarkista ajat ja liput järjestäjän sivulta.",
+      "organiserPage": "Järjestäjän sivu"
     }
   },
   "studioEditor": {
