@@ -25,7 +25,7 @@ export function CopyField({
    * host, mount point). */
   maskable?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [revealed, setRevealed] = useState(!maskable);
   return (
     <div className="border-border bg-background-secondary flex flex-col gap-1 rounded-lg border p-3">
@@ -66,7 +66,7 @@ export function CopyField({
           text={value}
           variant="secondary"
           toastMessage={`${label} copied.`}
-          aria-label={t('copyFieldLabels.copyLabel', { label })}
+          aria-label={t('studio:copyFieldLabels.copyLabel', { label })}
         />
         {action}
       </div>

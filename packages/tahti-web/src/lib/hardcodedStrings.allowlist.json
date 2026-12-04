@@ -871,5 +871,79 @@
     "Track ${fallbackIndex + 1}",
     "Track ${index + 1}",
     "Track Title"
+  ],
+  "views/studio/ReleaseCsvImportButton.tsx": [
+    "Created ${res.data.created} release${res.data.created === 1 ? '' : 's'}."
+  ],
+  "views/studio/StudioBroadcastView.tsx": ["Tahti Radio"],
+  "views/studio/StudioCollectionsView.tsx": [
+    "Created ${created.name}.",
+    "Removed ${created.name}."
+  ],
+  "views/studio/StudioEventCreateView.tsx": [
+    "Created ${created.title}.",
+    "Removed ${created.title}."
+  ],
+  "views/studio/StudioSmartLinksView.tsx": ["Apple Music", "YouTube Music"],
+  "views/studio/collection-edit/SpotifyImportPanel.tsx": [
+    "Link your Spotify artist profile in Add-ons → Spotify first."
+  ],
+  "views/studio/collection-edit/useCollectionPlayback.ts": [
+    "Added ${queued} track${queued === 1 ? '' : 's'} to the queue."
+  ],
+  "views/studio/distribution/DeliveryTab.tsx": [
+    "Pay ${euros(billing.feeCents)} & submit",
+    "Submit to ${exportProviderName}"
+  ],
+  "views/studio/distribution/distribution-content.tsx": [
+    "Apple Music for Artists",
+    "PRS for Music",
+    "Spotify for Artists",
+    "YouTube Official Artist Channel"
+  ],
+  "views/studio/pro-editor/PluginControls.tsx": [
+    "Band ${i + 1} Q",
+    "Band ${i + 1} freq",
+    "Band ${i + 1} gain"
+  ],
+  "views/studio/pro-editor/RegionList.tsx": [
+    "Remove fade ${fade.type} at ${formatClock(fade.at, PRECISION)}"
+  ],
+  "views/studio/pro-editor/StemsPanel.tsx": [
+    "Splitting into ${setLabel.toLowerCase()}… We notify you when the stems are ready."
+  ],
+  "views/studio/pro-editor/prompt-bridge/parseMidiPhrase.ts": [
+    "No pitched notes found in this MIDI file.",
+    "This file could not be read as MIDI."
+  ],
+  "views/studio/pro-editor/waveform/useWaveformData.ts": [
+    "HTTP ${res.status}",
+    "No Web Audio"
+  ],
+  "views/studio/recordings/helpers.ts": ["Untitled recordings"],
+  "views/studio/release-detail/ReleaseTrackVersionsPanel.tsx": [
+    "Version uploaded. It can be made active once it is processed; if it can't be, we notify you."
+  ],
+  "views/studio/show-detail/StudioEpisodeReviewView.tsx": [
+    "Episode ${episode.episodeNumber} review"
+  ],
+  "views/studio/show-detail/useShowDetail.ts": [
+    "Episode setup failed, so the slot was released: ${episode.error}",
+    "Episode setup failed: ${episode.error} The slot is booked but has no episode yet — try creating it again."
+  ],
+  "views/studio/sound/useSoundEditor.ts": [
+    "Queued as version — the previous version stays available below.",
+    "Quick auto-trim",
+    "Quick normalize"
+  ],
+  "views/studio/sounds/studioSoundsBulkActions.ts": [
+    "Select at most ${STUDIO_SOUND_BULK_MAX_IDS} sounds, or use “Select all matching” with a filter."
+  ],
+  "views/studio/sounds/studioSoundsFilters.ts": ["Tahti audio"],
+  "views/studio/stats/AudienceBreakdown.tsx": ["Tahti Radio"],
+  "views/studio/stats/DownloadGatesPanel.tsx": ["No download gate stats"],
+  "views/studio/useMultitrackSession.ts": [
+    "Loaded ${result.trackIds.length} stem lanes into Multitrack.",
+    "Multitrack session"
   ]
 }

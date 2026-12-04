@@ -51,6 +51,39 @@ pnpm --filter @tahti-player/tahti-web journeys
 pnpm --filter @tahti-player/tahti-web journeys:artist
 ```
 
+HTML atlas of every captured PNG:
+
+```bash
+pnpm --filter @tahti-player/tahti-web journeys:atlas
+# → docs/e2e-journeys/atlas.html
+```
+
+### SPA capture on the built mock bundle
+
+Quick step screenshots (3–4 key routes per role: anonymous, listener, artist,
+admin) on the same `e2e-mock` bundle the CI journeys run against, plus an
+atlas that groups them by role:
+
+```bash
+pnpm --filter @tahti-player/tahti-web build:e2e-mock
+pnpm --filter @tahti-player/tahti-web preview:e2e-mock   # :5196, leave running
+pnpm tahti-ops e2e capture [anonymous|listener|artist|admin]
+# → packages/tahti-web/test-results/spa-atlas/{<role>/NN-<step>.png,manifest.json,atlas.html}
+```
+
+Or `node scripts/e2e-journeys/capture-spa.mjs [--base <url>] [--out <dir>] [--only artist,admin]`.
+Output is gitignored. Rebuild just the atlas for any folder with
+`node scripts/e2e-journeys/build-atlas.mjs --dir <path>`.
+
+### CI journey specs and timings
+
+Role smoke journeys on the built SPA live in `e2e/use-cases-spa-roles.spec.ts`
+(Listen home, Settings, Studio home, Admin overview per role). CI shards the
+journey specs by `scripts/e2e-journeys/timings.json`; refresh it from the latest
+green master `e2e-journeys.yml` run with
+`node scripts/e2e-journeys/refresh-timings.mjs` (needs `gh`; the
+`e2e-mock-timings-*` artifacts expire after 30 days), then commit it.
+
 Individually (dev server already up on port 5195):
 
 ```bash

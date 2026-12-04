@@ -18,7 +18,10 @@ impl SecretStore for MemoryStore {
     }
 
     fn set(&self, account: &str, value: &str) -> Result<(), SecretStoreError> {
-        self.values.lock().unwrap().insert(account.to_string(), value.to_string());
+        self.values
+            .lock()
+            .unwrap()
+            .insert(account.to_string(), value.to_string());
         Ok(())
     }
 
@@ -39,7 +42,8 @@ fn input(username: &str, password: Option<&str>) -> SoulseekSettingsInput {
 #[test]
 fn defaults_when_nothing_is_saved() {
     let dir = tempfile::tempdir().unwrap();
-    let settings = load_settings(&dir.path().join("soulseek.json"), &MemoryStore::default()).unwrap();
+    let settings =
+        load_settings(&dir.path().join("soulseek.json"), &MemoryStore::default()).unwrap();
     assert_eq!(
         settings,
         SoulseekSettings {
@@ -62,7 +66,10 @@ fn save_keeps_the_password_in_the_keychain_not_the_file() {
     assert!(!saved.enabled);
     let file = std::fs::read_to_string(&path).unwrap();
     assert!(!file.contains("hunter2"));
-    assert_eq!(secrets.get(PASSWORD_ACCOUNT).unwrap().as_deref(), Some("hunter2"));
+    assert_eq!(
+        secrets.get(PASSWORD_ACCOUNT).unwrap().as_deref(),
+        Some("hunter2")
+    );
 }
 
 #[test]
@@ -101,9 +108,17 @@ fn enabling_needs_saved_credentials_and_an_account_change_turns_it_off() {
     port_only.listen_port = 50000;
     assert!(save_settings(&path, &secrets, port_only).unwrap().enabled);
 
-    assert!(!save_settings(&path, &secrets, input("other", None)).unwrap().enabled);
+    assert!(
+        !save_settings(&path, &secrets, input("other", None))
+            .unwrap()
+            .enabled
+    );
     set_enabled(&path, &secrets, true).unwrap();
-    assert!(!save_settings(&path, &secrets, input("other", Some("new"))).unwrap().enabled);
+    assert!(
+        !save_settings(&path, &secrets, input("other", Some("new")))
+            .unwrap()
+            .enabled
+    );
 }
 
 #[test]
@@ -117,7 +132,10 @@ fn login_frame_matches_the_protocol_layout() {
     assert_eq!(read_string(body, 10).as_deref(), Some("cd"));
     assert_eq!(read_u32(body, 16), Some(160));
     // MD5("abcd")
-    assert_eq!(read_string(body, 20).as_deref(), Some("e2fc714c4727ee9395f324cd2e7f331f"));
+    assert_eq!(
+        read_string(body, 20).as_deref(),
+        Some("e2fc714c4727ee9395f324cd2e7f331f")
+    );
     assert_eq!(read_u32(body, 56), Some(1));
 }
 
@@ -170,7 +188,9 @@ async fn test_connection_maps_rejections() {
         Err(TestFailure::InvalidPassword)
     );
     let address = fake_server(vec![reply(false, "INVALIDVERSION")]).await;
-    let failure = test_connection(&address, "listener", "pw").await.unwrap_err();
+    let failure = test_connection(&address, "listener", "pw")
+        .await
+        .unwrap_err();
     assert_eq!(failure.code(), "rejected:INVALIDVERSION");
 }
 

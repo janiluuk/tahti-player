@@ -80,7 +80,7 @@ const RELEASE_TYPE_DEFS = [
 ] as const;
 
 export function StudioReleasesView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const releaseTypes = RELEASE_TYPE_DEFS.map((item) => ({
     id: item.id,
@@ -244,7 +244,7 @@ export function StudioReleasesView() {
                   },
                   {
                     id: 'csv',
-                    label: t('releaseCsvImportButton.importFromCsv'),
+                    label: t('studio:releaseCsvImportButton.importFromCsv'),
                     icon: <FileUpIcon size={14} aria-hidden />,
                     onSelect: () => setCsvOpen(true),
                   },

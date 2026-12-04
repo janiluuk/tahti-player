@@ -8,11 +8,11 @@
 //! user set and what the file's own tag said, so a rescan re-applies the edit
 //! (`reapply_overrides`) and "revert to file tag" is exact.
 
-use std::collections::{BTreeMap, HashMap, HashSet};
-use std::sync::atomic::Ordering;
 use serde::{Deserialize, Serialize};
 use specta_typescript::Number;
 use sqlx::{Row, SqliteConnection, SqlitePool};
+use std::collections::{BTreeMap, HashMap, HashSet};
+use std::sync::atomic::Ordering;
 use tauri::{Emitter, Manager};
 
 pub mod duplicates;
@@ -20,11 +20,11 @@ pub mod edits;
 pub mod plays;
 pub mod user_data;
 
+use super::{pool, LibraryState, LibraryTrack};
 pub use duplicates::*;
 pub use edits::*;
 pub use plays::*;
 pub use user_data::*;
-use super::{pool, LibraryState, LibraryTrack};
 
 /// Color labels a track can carry. A closed set, so the UI can render a fixed
 /// palette and a filter never has to guess.

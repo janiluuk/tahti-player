@@ -69,7 +69,7 @@ import { ReleaseTrackVersionsPanel } from './release-detail/ReleaseTrackVersions
 import { useReleaseDetail } from './release-detail/useReleaseDetail';
 
 export function StudioReleaseDetailView({ id }: { id: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     user,
     release,
@@ -182,7 +182,7 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
       ? [
           {
             key: 'tracks',
-            label: t('studioReleaseDetail.tabTracks'),
+            label: t('studio:studioReleaseDetail.tabTracks'),
             value: release.tracks.length,
             icon: MusicIcon,
           },
@@ -193,27 +193,27 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
     <StudioGate requireChannel={false}>
       <div className="studio-page-layout relative flex w-full flex-col gap-6 px-1 py-2">
         <Tooltip
-          content={t('studioReleaseDetail.backToReleases')}
+          content={t('studio:studioReleaseDetail.backToReleases')}
           side="right"
           wrapperClassName={backButtonCornerClassName}
         >
           <BackButtonLink
             to="/studio/releases"
-            aria-label={t('studioReleaseDetail.backToReleases')}
+            aria-label={t('studio:studioReleaseDetail.backToReleases')}
           />
         </Tooltip>
         {!release ? (
           <StudioPanel>
             {loaded && loadError ? (
               <PageError
-                title={t('studioReleaseDetail.loadError')}
+                title={t('studio:studioReleaseDetail.loadError')}
                 description={loadError}
                 onRetry={retryLoad}
               />
             ) : loaded ? (
               <PageEmpty
                 headingLevel={1}
-                title={t('studioReleaseDetail.notFound')}
+                title={t('studio:studioReleaseDetail.notFound')}
               />
             ) : (
               <PageLoading label={t('settingsBody.loading')} />
@@ -256,12 +256,12 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
                     onClick={() => setDetailsExpanded(!detailsExpanded)}
                   />
                   <OverflowMenu
-                    label={t('studioReleaseDetail.moreActions')}
+                    label={t('studio:studioReleaseDetail.moreActions')}
                     data-testid="studio-release-more"
                     items={[
                       {
                         id: 'embed',
-                        label: t('studioReleaseDetail.openEmbedAria'),
+                        label: t('studio:studioReleaseDetail.openEmbedAria'),
                         icon: <Code2Icon size={14} aria-hidden />,
                         onSelect: () => {
                           void navigate({
@@ -272,7 +272,9 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
                       },
                       {
                         id: 'party',
-                        label: t('studioReleaseDetail.schedulePartyAria'),
+                        label: t(
+                          'studio:studioReleaseDetail.schedulePartyAria',
+                        ),
                         icon: <PartyPopperIcon size={14} aria-hidden />,
                         disabled: !release.tracks?.length,
                         onSelect: () => {
@@ -284,7 +286,7 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
                       },
                       {
                         id: 'delete',
-                        label: t('studioReleaseDetail.deleteAria'),
+                        label: t('studio:studioReleaseDetail.deleteAria'),
                         icon: (
                           <Trash2Icon
                             className="text-accent-red-strong"
@@ -315,7 +317,7 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
             <CoverArtPickerDialog
               isOpen={artworkPickerOpen}
               onClose={() => setArtworkPickerOpen(false)}
-              label={t('studioReleaseDetail.artworkLabel')}
+              label={t('studio:studioReleaseDetail.artworkLabel')}
               value={artworkPreview}
               upload={uploadArtworkFile}
               onSelect={selectReleaseArtwork}
@@ -335,9 +337,9 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
 
             <ConfirmDialog
               isOpen={confirmPublish}
-              title={t('studioReleaseDetail.publishTitle')}
-              description={t('studioReleaseDetail.publishDescription')}
-              confirmLabel={t('studioReleaseDetail.publishConfirm')}
+              title={t('studio:studioReleaseDetail.publishTitle')}
+              description={t('studio:studioReleaseDetail.publishDescription')}
+              confirmLabel={t('studio:studioReleaseDetail.publishConfirm')}
               onCancel={() => setConfirmPublish(false)}
               onConfirm={() => {
                 setConfirmPublish(false);
@@ -347,9 +349,9 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
 
             <ConfirmDialog
               isOpen={confirmDelete}
-              title={t('studioReleaseDetail.deleteTitle')}
-              description={t('studioReleaseDetail.deleteDescription')}
-              confirmLabel={t('studioReleaseDetail.deleteConfirm')}
+              title={t('studio:studioReleaseDetail.deleteTitle')}
+              description={t('studio:studioReleaseDetail.deleteDescription')}
+              confirmLabel={t('studio:studioReleaseDetail.deleteConfirm')}
               destructive
               onCancel={() => setConfirmDelete(false)}
               onConfirm={() => {
@@ -360,9 +362,13 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
 
             <ConfirmDialog
               isOpen={pendingArtworkDelete}
-              title={t('studioReleaseDetail.removeArtworkTitle')}
-              description={t('studioReleaseDetail.removeArtworkDescription')}
-              confirmLabel={t('studioReleaseDetail.removeArtworkConfirm')}
+              title={t('studio:studioReleaseDetail.removeArtworkTitle')}
+              description={t(
+                'studio:studioReleaseDetail.removeArtworkDescription',
+              )}
+              confirmLabel={t(
+                'studio:studioReleaseDetail.removeArtworkConfirm',
+              )}
               destructive
               onCancel={() => setPendingArtworkDelete(false)}
               onConfirm={() => {
@@ -384,19 +390,19 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
               items={[
                 {
                   id: 'overview',
-                  label: t('studioReleaseDetail.tabOverview'),
+                  label: t('studio:studioReleaseDetail.tabOverview'),
                   icon: <LayoutDashboardIcon size={14} />,
                   content: (
                     <div className="flex flex-col gap-6">
                       {
                         <>
                           <StudioPanel
-                            title={t('studioReleaseDetail.detailsTitle')}
+                            title={t('studio:studioReleaseDetail.detailsTitle')}
                           >
                             {detailsExpanded ? (
                               <Textarea
                                 label={t(
-                                  'studioReleaseDetail.descriptionLabel',
+                                  'studio:studioReleaseDetail.descriptionLabel',
                                 )}
                                 tone="secondary"
                                 value={description}
@@ -408,7 +414,7 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
                               />
                             ) : descriptionLines.length === 0 ? (
                               <p className="text-foreground-secondary text-sm">
-                                {t('studioReleaseDetail.noDescription')}
+                                {t('studio:studioReleaseDetail.noDescription')}
                               </p>
                             ) : descriptionLines.length === 1 ? (
                               <p className="text-foreground-secondary text-sm whitespace-pre-wrap">
@@ -425,7 +431,9 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
 
                           {release.tracks && release.tracks.length > 0 && (
                             <StudioPanel
-                              title={t('studioReleaseDetail.tracksTitle')}
+                              title={t(
+                                'studio:studioReleaseDetail.tracksTitle',
+                              )}
                             >
                               <div className="min-h-[200px]">
                                 <ReleaseTracksTable
@@ -452,8 +460,8 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
                                 className="mr-1.5"
                               />
                               {release.state === 'PUBLISHED'
-                                ? t('studioReleaseDetail.published')
-                                : t('studioReleaseDetail.publish')}
+                                ? t('studio:studioReleaseDetail.published')
+                                : t('studio:studioReleaseDetail.publish')}
                             </Button>
                           </div>
                           {release.state === 'PUBLISHED' ? (
@@ -469,9 +477,9 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
                       }
                       {
                         <StudioPanel
-                          title={t('studioReleaseDetail.creditsTitle')}
+                          title={t('studio:studioReleaseDetail.creditsTitle')}
                           description={t(
-                            'studioReleaseDetail.creditsDescription',
+                            'studio:studioReleaseDetail.creditsDescription',
                           )}
                         >
                           {release.tracks && release.tracks.length > 0 ? (
@@ -495,9 +503,11 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
                             />
                           ) : (
                             <PageEmpty
-                              title={t('studioReleaseDetail.noTracksTitle')}
+                              title={t(
+                                'studio:studioReleaseDetail.noTracksTitle',
+                              )}
                               description={t(
-                                'studioReleaseDetail.noTracksDescription',
+                                'studio:studioReleaseDetail.noTracksDescription',
                               )}
                               action={
                                 <Button
@@ -518,7 +528,7 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
                 },
                 {
                   id: 'links',
-                  label: t('studioReleaseDetail.tabLinks'),
+                  label: t('studio:studioReleaseDetail.tabLinks'),
                   icon: <Link2Icon size={14} />,
                   content: (
                     <div className="flex flex-col gap-6">
@@ -551,9 +561,9 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
                       }
                       {
                         <StudioPanel
-                          title={t('studioReleaseDetail.exportTitle')}
+                          title={t('studio:studioReleaseDetail.exportTitle')}
                           description={t(
-                            'studioReleaseDetail.exportDescription',
+                            'studio:studioReleaseDetail.exportDescription',
                           )}
                         >
                           <MusicBrainzSubmissionAssistant
@@ -571,7 +581,7 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
                 },
                 {
                   id: 'stats',
-                  label: t('studioReleaseDetail.tabStats'),
+                  label: t('studio:studioReleaseDetail.tabStats'),
                   icon: <BarChart3Icon size={14} />,
                   content: (
                     <ReleaseStatsPanel
@@ -582,7 +592,7 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
                 },
                 {
                   id: 'advanced',
-                  label: t('studioReleaseDetail.tabAdvanced'),
+                  label: t('studio:studioReleaseDetail.tabAdvanced'),
                   icon: <LayersIcon size={14} />,
                   content: (
                     <div className="flex flex-col gap-6">

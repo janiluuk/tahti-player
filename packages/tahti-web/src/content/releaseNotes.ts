@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.511',
+    version: '0.0.512',
     sections: [
       {
         id: 'listen',
@@ -173,6 +173,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Settings → Appearance is quieter: explanations sit behind a small question-mark icon. What visitors see on your profile (counts, connections, top lists, comments) moved to Studio → Profile → Visibility, and sub-pages have a round back arrow instead of a text link.',
           'Settings → Account is easier to read at a glance: your subscriptions and purchases share one tab with totals on top, each subscription shows a coloured status, and Storage shows used and free space as a ring chart.',
           'The Account overview says exactly what each button does, Language opens the right page, and the Account tabs stay on one row you can swipe on a phone.',
+        ],
+      },
+      {
+        id: 'desktop',
+        label: 'Desktop',
+        highlights: [
+          'Settings → Library can import playlist files from Native Instruments through Pioneer: M3U, PLS, a Traktor collection, a Rekordbox XML export, and VirtualDJ playlists, including a whole folder with its subfolders. The desktop library list also asks for the next page and the total at the same time, so a large library stays responsive while you scroll.',
         ],
       },
       {

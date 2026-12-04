@@ -10,15 +10,22 @@ use quick_xml::events::{BytesStart, Event};
 use quick_xml::Reader;
 
 use super::dj_cues::{ImportedCue, ImportedCueKind};
-use super::dj_xml::{attrs, catalog_date, number, positive_int, rating_from_255, text, Attrs, PlaylistTree};
+use super::dj_xml::{
+    attrs, catalog_date, number, positive_int, rating_from_255, text, Attrs, PlaylistTree,
+};
 use super::itunes_xml::{XmlLibrary, XmlTrack};
 
 const NOT_A_COLLECTION: &str = "This is not a Rekordbox collection XML file.";
 pub const ID_PREFIX: &str = "rekordbox";
 
 fn track_from(a: &Attrs, track_id: i64) -> XmlTrack {
-    let location = a.get("Location").map(|s| s.trim().to_owned()).filter(|s| !s.is_empty());
-    let key = location.clone().unwrap_or_else(|| format!("id:{}", text(a, "TrackID")));
+    let location = a
+        .get("Location")
+        .map(|s| s.trim().to_owned())
+        .filter(|s| !s.is_empty());
+    let key = location
+        .clone()
+        .unwrap_or_else(|| format!("id:{}", text(a, "TrackID")));
     XmlTrack {
         track_id,
         persistent_id: format!("{ID_PREFIX}:{key}"),
@@ -35,7 +42,9 @@ fn track_from(a: &Attrs, track_id: i64) -> XmlTrack {
         date_added: a.get("DateAdded").and_then(|d| catalog_date(d)),
         rating: rating_from_255(number(a, "Rating")),
         play_count: positive_int(a, "PlayCount").unwrap_or_default(),
-        total_time: number(a, "TotalTime").filter(|&s| s > 0.0).map(|s| (s * 1000.0).round() as i64),
+        total_time: number(a, "TotalTime")
+            .filter(|&s| s > 0.0)
+            .map(|s| (s * 1000.0).round() as i64),
         location,
         ..XmlTrack::default()
     }
@@ -45,7 +54,10 @@ fn track_from(a: &Attrs, track_id: i64) -> XmlTrack {
 /// skipped); `Num` -1 is a memory cue, 0-7 a hot-cue pad; times in seconds.
 fn cue_from(a: &Attrs) -> Option<ImportedCue> {
     let start = number(a, "Start")?;
-    let slot = number(a, "Num").map(|n| n as i64).filter(|&n| n >= 0).map(|n| n as u32);
+    let slot = number(a, "Num")
+        .map(|n| n as i64)
+        .filter(|&n| n >= 0)
+        .map(|n| n as u32);
     let kind = match text(a, "Type").as_str() {
         "0" if slot.is_some() => ImportedCueKind::HotCue,
         "0" => ImportedCueKind::MemoryCue,
@@ -61,7 +73,11 @@ fn cue_from(a: &Attrs) -> Option<ImportedCue> {
         kind,
         slot,
         start_secs: start,
-        end_secs: if kind == ImportedCueKind::Loop { number(a, "End") } else { None },
+        end_secs: if kind == ImportedCueKind::Loop {
+            number(a, "End")
+        } else {
+            None
+        },
         name: text(a, "Name"),
         color,
     })
@@ -103,7 +119,9 @@ impl Parser {
             }
             b"POSITION_MARK" => {
                 if let Some(index) = self.track {
-                    self.library.tracks[index].cues.extend(cue_from(&attrs(tag)?));
+                    self.library.tracks[index]
+                        .cues
+                        .extend(cue_from(&attrs(tag)?));
                 }
             }
             b"NODE" if self.in_playlists => {
@@ -124,7 +142,11 @@ impl Parser {
             b"TRACK" if self.in_playlists => {
                 let a = attrs(tag)?;
                 let key = text(&a, "Key");
-                let id = if self.keyed_by_location { self.by_location.get(&key) } else { self.by_id.get(&key) };
+                let id = if self.keyed_by_location {
+                    self.by_location.get(&key)
+                } else {
+                    self.by_id.get(&key)
+                };
                 if let (Some(&id), Some(playlist)) = (id, self.tree.current()) {
                     self.tree.playlists[playlist].track_ids.push(id);
                 }
@@ -152,7 +174,10 @@ pub fn parse_collection<R: BufRead>(source: R) -> Result<XmlLibrary, String> {
     };
     loop {
         buf.clear();
-        match reader.read_event_into(&mut buf).map_err(|e| format!("{NOT_A_COLLECTION} ({e})"))? {
+        match reader
+            .read_event_into(&mut buf)
+            .map_err(|e| format!("{NOT_A_COLLECTION} ({e})"))?
+        {
             Event::Start(tag) => p.element(&tag, false)?,
             Event::Empty(tag) => p.element(&tag, true)?,
             Event::End(tag) => match tag.name().as_ref() {

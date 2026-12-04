@@ -172,7 +172,14 @@ pub async fn duplicate_playlist(pool: &SqlitePool, id: &str) -> Result<PlaylistS
     let rows = raw_entries_in_order(pool, id).await?;
     let mut tx = pool.begin().await.map_err(|err| err.to_string())?;
     for (position, row) in rows.iter().enumerate() {
-        insert_entry(&mut tx, &copy.id, position as i64, &uuid::Uuid::new_v4().to_string(), row).await?;
+        insert_entry(
+            &mut tx,
+            &copy.id,
+            position as i64,
+            &uuid::Uuid::new_v4().to_string(),
+            row,
+        )
+        .await?;
     }
     tx.commit().await.map_err(|err| err.to_string())?;
     get_playlist(pool, &copy.id).await
@@ -197,11 +204,13 @@ pub(super) async fn insert_entry(
 ) -> Result<(), String> {
     // A track id that no longer exists is stored as an unlinked entry.
     let track_id = match &row.track_id {
-        Some(track_id) => sqlx::query_scalar::<_, String>("SELECT id FROM library_tracks WHERE id = ?")
-            .bind(track_id)
-            .fetch_optional(&mut *conn)
-            .await
-            .map_err(|err| err.to_string())?,
+        Some(track_id) => {
+            sqlx::query_scalar::<_, String>("SELECT id FROM library_tracks WHERE id = ?")
+                .bind(track_id)
+                .fetch_optional(&mut *conn)
+                .await
+                .map_err(|err| err.to_string())?
+        }
         None => None,
     };
     sqlx::query("INSERT INTO library_playlist_entries (id, playlist_id, position, track_id, path, title, artist, duration) VALUES (?,?,?,?,?,?,?,?)")
@@ -263,7 +272,8 @@ pub async fn add_tracks(
     at: Option<usize>,
 ) -> Result<usize, String> {
     get_playlist(pool, playlist_id).await?;
-    let mut known: std::collections::HashMap<String, LibraryTrack> = std::collections::HashMap::new();
+    let mut known: std::collections::HashMap<String, LibraryTrack> =
+        std::collections::HashMap::new();
     for chunk in track_ids.chunks(500) {
         let marks = vec!["?"; chunk.len()].join(",");
         let sql = format!("SELECT * FROM library_tracks WHERE id IN ({marks})");
@@ -280,7 +290,9 @@ pub async fn add_tracks(
     let base = order.len();
     let mut added = Vec::new();
     for track_id in track_ids {
-        let Some(track) = known.get(track_id) else { continue };
+        let Some(track) = known.get(track_id) else {
+            continue;
+        };
         let entry_id = uuid::Uuid::new_v4().to_string();
         let row = RawEntry {
             entry_id: entry_id.clone(),
@@ -290,7 +302,14 @@ pub async fn add_tracks(
             artist: track.artist.clone(),
             duration: track.duration,
         };
-        insert_entry(&mut tx, playlist_id, (base + added.len()) as i64, &entry_id, &row).await?;
+        insert_entry(
+            &mut tx,
+            playlist_id,
+            (base + added.len()) as i64,
+            &entry_id,
+            &row,
+        )
+        .await?;
         added.push(entry_id);
     }
     if let Some(index) = at.filter(|index| *index < base) {
@@ -344,8 +363,9 @@ pub async fn remove_entries(
     .fetch_all(&mut *tx)
     .await
     .map_err(|err| err.to_string())?;
-    let (removed, kept): (Vec<RawEntry>, Vec<RawEntry>) =
-        all.into_iter().partition(|row| wanted.contains(&row.entry_id));
+    let (removed, kept): (Vec<RawEntry>, Vec<RawEntry>) = all
+        .into_iter()
+        .partition(|row| wanted.contains(&row.entry_id));
     for row in &removed {
         sqlx::query("DELETE FROM library_playlist_entries WHERE id = ?")
             .bind(&row.entry_id)
@@ -371,18 +391,31 @@ pub async fn restore_entries(
     get_playlist(pool, playlist_id).await?;
     let mut tx = pool.begin().await.map_err(|err| err.to_string())?;
     for (index, row) in entries.iter().enumerate() {
-        let exists = sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM library_playlist_entries WHERE id = ?")
-            .bind(&row.entry_id)
-            .fetch_one(&mut *tx)
-            .await
-            .map_err(|err| err.to_string())?;
+        let exists = sqlx::query_scalar::<_, i64>(
+            "SELECT COUNT(*) FROM library_playlist_entries WHERE id = ?",
+        )
+        .bind(&row.entry_id)
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(|err| err.to_string())?;
         if exists == 0 {
-            insert_entry(&mut tx, playlist_id, (order.len() + index) as i64, &row.entry_id, row).await?;
+            insert_entry(
+                &mut tx,
+                playlist_id,
+                (order.len() + index) as i64,
+                &row.entry_id,
+                row,
+            )
+            .await?;
         }
     }
     let current = load_order(&mut tx, playlist_id).await?;
     let present: std::collections::HashSet<&String> = current.iter().collect();
-    let mut final_order: Vec<String> = order.iter().filter(|id| present.contains(id)).cloned().collect();
+    let mut final_order: Vec<String> = order
+        .iter()
+        .filter(|id| present.contains(id))
+        .cloned()
+        .collect();
     let listed: std::collections::HashSet<String> = final_order.iter().cloned().collect();
     final_order.extend(current.iter().filter(|id| !listed.contains(*id)).cloned());
     write_order(&mut tx, playlist_id, &final_order).await?;
@@ -392,7 +425,11 @@ pub async fn restore_entries(
 
 /// Sets the full order (undo of a move). Entries not listed keep their
 /// relative order after the listed ones.
-pub async fn set_order(pool: &SqlitePool, playlist_id: &str, order: &[String]) -> Result<(), String> {
+pub async fn set_order(
+    pool: &SqlitePool,
+    playlist_id: &str,
+    order: &[String],
+) -> Result<(), String> {
     restore_entries(pool, playlist_id, &[], order).await
 }
 
@@ -435,7 +472,8 @@ pub async fn entries_page(
     .await
     .map_err(|err| err.to_string())?;
     let track_ids: Vec<&String> = rows.iter().filter_map(|row| row.2.as_ref()).collect();
-    let mut tracks: std::collections::HashMap<String, LibraryTrack> = std::collections::HashMap::new();
+    let mut tracks: std::collections::HashMap<String, LibraryTrack> =
+        std::collections::HashMap::new();
     if !track_ids.is_empty() {
         let marks = vec!["?"; track_ids.len()].join(",");
         let sql = format!("SELECT * FROM library_tracks WHERE id IN ({marks})");
@@ -449,19 +487,21 @@ pub async fn entries_page(
     }
     let entries = rows
         .into_iter()
-        .map(|(entry_id, position, track_id, path, title, artist, duration)| {
-            let track = track_id.and_then(|id| tracks.get(&id).cloned());
-            PlaylistEntry {
-                entry_id,
-                position,
-                unavailable: track.as_ref().map(|t| !t.available).unwrap_or(true),
-                title: track.as_ref().map(|t| t.title.clone()).unwrap_or(title),
-                artist: track.as_ref().map(|t| t.artist.clone()).unwrap_or(artist),
-                duration: track.as_ref().map(|t| t.duration).unwrap_or(duration),
-                path: track.as_ref().map(|t| t.path.clone()).unwrap_or(path),
-                track,
-            }
-        })
+        .map(
+            |(entry_id, position, track_id, path, title, artist, duration)| {
+                let track = track_id.and_then(|id| tracks.get(&id).cloned());
+                PlaylistEntry {
+                    entry_id,
+                    position,
+                    unavailable: track.as_ref().map(|t| !t.available).unwrap_or(true),
+                    title: track.as_ref().map(|t| t.title.clone()).unwrap_or(title),
+                    artist: track.as_ref().map(|t| t.artist.clone()).unwrap_or(artist),
+                    duration: track.as_ref().map(|t| t.duration).unwrap_or(duration),
+                    path: track.as_ref().map(|t| t.path.clone()).unwrap_or(path),
+                    track,
+                }
+            },
+        )
         .collect();
     Ok(PlaylistPage { entries, total })
 }
@@ -487,7 +527,10 @@ pub async fn playlist_list(app: tauri::AppHandle) -> Result<Vec<PlaylistSummary>
 
 #[tauri::command]
 #[specta::specta]
-pub async fn playlist_create(app: tauri::AppHandle, name: String) -> Result<PlaylistSummary, String> {
+pub async fn playlist_create(
+    app: tauri::AppHandle,
+    name: String,
+) -> Result<PlaylistSummary, String> {
     create_playlist(&pool(&app).await?, &name).await
 }
 
@@ -503,7 +546,10 @@ pub async fn playlist_rename(
 
 #[tauri::command]
 #[specta::specta]
-pub async fn playlist_duplicate(app: tauri::AppHandle, id: String) -> Result<PlaylistSummary, String> {
+pub async fn playlist_duplicate(
+    app: tauri::AppHandle,
+    id: String,
+) -> Result<PlaylistSummary, String> {
     duplicate_playlist(&pool(&app).await?, &id).await
 }
 
@@ -521,9 +567,14 @@ pub async fn playlist_add_tracks(
     track_ids: Vec<String>,
     at: Option<u32>,
 ) -> Result<u32, String> {
-    add_tracks(&pool(&app).await?, &id, &track_ids, at.map(|value| value as usize))
-        .await
-        .map(|added| added as u32)
+    add_tracks(
+        &pool(&app).await?,
+        &id,
+        &track_ids,
+        at.map(|value| value as usize),
+    )
+    .await
+    .map(|added| added as u32)
 }
 
 #[tauri::command]

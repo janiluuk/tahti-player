@@ -11,11 +11,11 @@ export function RecentBroadcastRow({
 }: {
   broadcast: RecentBroadcast;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const title =
     broadcast.title ||
     broadcast.soundTitle ||
-    t('recentBroadcastRow.broadcastWhen', {
+    t('studio:recentBroadcastRow.broadcastWhen', {
       when: relativeDate(broadcast.startedAt),
     });
   const published = broadcast.soundStatus === 'READY';
@@ -46,8 +46,8 @@ export function RecentBroadcastRow({
         }`}
       >
         {published
-          ? t('recentBroadcastRow.published')
-          : t('recentBroadcastRow.recorded')}
+          ? t('studio:recentBroadcastRow.published')
+          : t('studio:recentBroadcastRow.recorded')}
       </span>
       <ButtonLink
         to={broadcast.soundId ? '/studio/sounds/$id' : '/studio/recordings'}
@@ -56,8 +56,8 @@ export function RecentBroadcastRow({
         variant="secondary"
       >
         {broadcast.soundId
-          ? t('recentBroadcastRow.open')
-          : t('recentBroadcastRow.publish')}
+          ? t('studio:recentBroadcastRow.open')
+          : t('studio:recentBroadcastRow.publish')}
       </ButtonLink>
     </li>
   );

@@ -20,7 +20,11 @@ fn wavs(dir: &Path, count: usize) -> Vec<PathBuf> {
         .collect()
 }
 
-async fn run(pool: &SqlitePool, runs: Vec<JobRun>, cancel_after_batches: Option<usize>) -> ImportResult {
+async fn run(
+    pool: &SqlitePool,
+    runs: Vec<JobRun>,
+    cancel_after_batches: Option<usize>,
+) -> ImportResult {
     let batches = Cell::new(0usize);
     run_jobs(
         pool,
@@ -80,9 +84,20 @@ async fn a_flac_named_file_that_is_not_audio_fails_only_that_file() {
 
     assert_eq!(result.imported, 2, "errors: {:?}", result.errors);
     assert_eq!(result.errors.len(), 2);
-    let fake_error = result.errors.iter().find(|f| f.path.ends_with("notes.flac")).unwrap();
-    assert!(fake_error.error.starts_with("Not a playable FLAC file"), "{}", fake_error.error);
-    assert!(result.errors.iter().any(|f| f.path.ends_with("cut-off.flac")));
+    let fake_error = result
+        .errors
+        .iter()
+        .find(|f| f.path.ends_with("notes.flac"))
+        .unwrap();
+    assert!(
+        fake_error.error.starts_with("Not a playable FLAC file"),
+        "{}",
+        fake_error.error
+    );
+    assert!(result
+        .errors
+        .iter()
+        .any(|f| f.path.ends_with("cut-off.flac")));
     assert_eq!(total(&pool).await, 2);
 }
 
@@ -104,8 +119,15 @@ async fn a_cancelled_import_resumes_with_the_files_it_had_not_reached() {
     let resumed = run(&pool, pending_runs(&pool).await.unwrap(), None).await;
 
     assert!(!resumed.cancelled);
-    assert_eq!(resumed.imported, 4, "only the files the first run had not reached");
-    assert_eq!(total(&pool).await, (IMPORT_BATCH + 4) as i64, "no duplicate rows");
+    assert_eq!(
+        resumed.imported, 4,
+        "only the files the first run had not reached"
+    );
+    assert_eq!(
+        total(&pool).await,
+        (IMPORT_BATCH + 4) as i64,
+        "no duplicate rows"
+    );
     assert_eq!(pending_imports(&pool).await.unwrap(), None);
     let jobs: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM library_import_jobs")
         .fetch_one(&pool)
@@ -126,12 +148,14 @@ async fn a_job_left_by_a_quit_resumes_without_rereading_finished_files() {
         .await
         .unwrap();
     for (i, path) in paths.iter().enumerate() {
-        sqlx::query("INSERT INTO library_import_job_paths (job_id, path, done) VALUES ('crashed', ?, ?)")
-            .bind(path.to_string_lossy().into_owned())
-            .bind(i64::from(i < 2))
-            .execute(&pool)
-            .await
-            .unwrap();
+        sqlx::query(
+            "INSERT INTO library_import_job_paths (job_id, path, done) VALUES ('crashed', ?, ?)",
+        )
+        .bind(path.to_string_lossy().into_owned())
+        .bind(i64::from(i < 2))
+        .execute(&pool)
+        .await
+        .unwrap();
     }
     // A finished file edited afterwards would change on a re-read.
     write_wav(&paths[0], "Edited Later", "Artist");
@@ -140,8 +164,17 @@ async fn a_job_left_by_a_quit_resumes_without_rereading_finished_files() {
 
     assert_eq!(resumed.imported, 3);
     assert_eq!(total(&pool).await, 5);
-    let titles: Vec<String> = list(&pool, "", 0).await.unwrap().tracks.into_iter().map(|t| t.title).collect();
-    assert!(titles.contains(&"Track 00".to_owned()), "finished file not re-read: {titles:?}");
+    let titles: Vec<String> = list(&pool, "", 0)
+        .await
+        .unwrap()
+        .tracks
+        .into_iter()
+        .map(|t| t.title)
+        .collect();
+    assert!(
+        titles.contains(&"Track 00".to_owned()),
+        "finished file not re-read: {titles:?}"
+    );
     assert_eq!(pending_imports(&pool).await.unwrap(), None);
 }
 
@@ -155,16 +188,28 @@ async fn importing_the_same_folder_again_continues_the_interrupted_job() {
     let pool = pool().await;
     run(&pool, job(&pool, "/music", paths.clone()).await, Some(1)).await;
 
-    let (_, remaining) = start_job(&pool, "/music", None, paths.clone()).await.unwrap();
+    let (_, remaining) = start_job(&pool, "/music", None, paths.clone())
+        .await
+        .unwrap();
 
-    assert_eq!(remaining, paths[IMPORT_BATCH..].to_vec(), "finished files are left out");
+    assert_eq!(
+        remaining,
+        paths[IMPORT_BATCH..].to_vec(),
+        "finished files are left out"
+    );
     let jobs: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM library_import_jobs")
         .fetch_one(&pool)
         .await
         .unwrap();
     assert_eq!(jobs, 1, "the new job replaces the interrupted one");
-    let (_, other) = start_job(&pool, "/elsewhere", None, paths.clone()).await.unwrap();
-    assert_eq!(other.len(), paths.len(), "another source starts from scratch");
+    let (_, other) = start_job(&pool, "/elsewhere", None, paths.clone())
+        .await
+        .unwrap();
+    assert_eq!(
+        other.len(),
+        paths.len(),
+        "another source starts from scratch"
+    );
 }
 
 #[tokio::test]
@@ -180,8 +225,14 @@ async fn failed_files_do_not_keep_a_job_pending_but_are_retried_by_a_new_import(
 
     assert_eq!((result.imported, result.errors.len()), (1, 1));
     assert_eq!(pending_imports(&pool).await.unwrap(), None);
-    let (_, remaining) = start_job(&pool, "/music", None, paths.clone()).await.unwrap();
-    assert_eq!(remaining.len(), 2, "the job was finished, so a new import reads everything");
+    let (_, remaining) = start_job(&pool, "/music", None, paths.clone())
+        .await
+        .unwrap();
+    assert_eq!(
+        remaining.len(),
+        2,
+        "the job was finished, so a new import reads everything"
+    );
 }
 
 #[tokio::test]
@@ -190,12 +241,20 @@ async fn removing_a_root_or_discarding_drops_unfinished_jobs() {
     let paths = wavs(dir.path(), 3);
     let pool = pool().await;
     let root = add_root(&pool, dir.path()).await.unwrap();
-    start_job(&pool, &root.path, Some(&root.id), paths.clone()).await.unwrap();
+    start_job(&pool, &root.path, Some(&root.id), paths.clone())
+        .await
+        .unwrap();
     start_job(&pool, "", None, paths).await.unwrap();
-    assert_eq!(pending_imports(&pool).await.unwrap(), Some(PendingImport { files: 6, jobs: 2 }));
+    assert_eq!(
+        pending_imports(&pool).await.unwrap(),
+        Some(PendingImport { files: 6, jobs: 2 })
+    );
 
     remove_root(&pool, &root.id).await.unwrap();
-    assert_eq!(pending_imports(&pool).await.unwrap(), Some(PendingImport { files: 3, jobs: 1 }));
+    assert_eq!(
+        pending_imports(&pool).await.unwrap(),
+        Some(PendingImport { files: 3, jobs: 1 })
+    );
 
     discard_pending_imports(&pool).await.unwrap();
     assert_eq!(pending_imports(&pool).await.unwrap(), None);

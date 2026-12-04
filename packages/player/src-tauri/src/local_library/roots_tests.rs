@@ -70,7 +70,10 @@ async fn rescan_discovers_only_new_files() {
     import_into_root(&pool, &root.id, fresh).await;
 
     let (fresh, _) = discover_new_paths(&pool, &root).await.unwrap();
-    assert!(fresh.is_empty(), "second scan with no changes finds nothing (idempotent)");
+    assert!(
+        fresh.is_empty(),
+        "second scan with no changes finds nothing (idempotent)"
+    );
 
     let nested = dir.path().join("New Album");
     std::fs::create_dir_all(&nested).unwrap();
@@ -92,7 +95,11 @@ async fn ad_hoc_imports_under_a_root_are_adopted_on_scan() {
     assert_eq!(fresh.len(), 1, "not yet a member, so re-read once");
     import_into_root(&pool, &root.id, fresh).await;
 
-    assert_eq!(list(&pool, "", 0).await.unwrap().total, 1, "adopted, not duplicated");
+    assert_eq!(
+        list(&pool, "", 0).await.unwrap().total,
+        1,
+        "adopted, not duplicated"
+    );
     assert_eq!(get_root(&pool, &root.id).await.unwrap().track_count, 1);
 }
 
@@ -108,17 +115,30 @@ async fn root_availability_tracks_missing_and_recovered_files() {
     let (fresh, _) = discover_new_paths(&pool, &root).await.unwrap();
     import_into_root(&pool, &root.id, fresh).await;
 
-    assert_eq!(refresh_root_availability(&pool, &root.id).await.unwrap(), (0, 0));
+    assert_eq!(
+        refresh_root_availability(&pool, &root.id).await.unwrap(),
+        (0, 0)
+    );
 
     let stash = dir.path().join("b.wav.bak");
     std::fs::rename(&b, &stash).unwrap();
-    assert_eq!(refresh_root_availability(&pool, &root.id).await.unwrap(), (1, 0));
+    assert_eq!(
+        refresh_root_availability(&pool, &root.id).await.unwrap(),
+        (1, 0)
+    );
     assert_eq!(get_root(&pool, &root.id).await.unwrap().missing_count, 1);
     assert_eq!(list_unavailable(&pool).await.unwrap().len(), 1);
-    assert_eq!(refresh_root_availability(&pool, &root.id).await.unwrap(), (0, 0), "no repeat flapping");
+    assert_eq!(
+        refresh_root_availability(&pool, &root.id).await.unwrap(),
+        (0, 0),
+        "no repeat flapping"
+    );
 
     std::fs::rename(&stash, &b).unwrap();
-    assert_eq!(refresh_root_availability(&pool, &root.id).await.unwrap(), (0, 1));
+    assert_eq!(
+        refresh_root_availability(&pool, &root.id).await.unwrap(),
+        (0, 1)
+    );
     assert_eq!(get_root(&pool, &root.id).await.unwrap().missing_count, 0);
 }
 
@@ -148,12 +168,22 @@ async fn relinking_a_root_moves_proven_tracks_and_keeps_ids() {
     let root = add_root(&pool, old.path()).await.unwrap();
     let (fresh, _) = discover_new_paths(&pool, &root).await.unwrap();
     import_into_root(&pool, &root.id, fresh).await;
-    let ids_before: Vec<String> = list(&pool, "", 0).await.unwrap().tracks.into_iter().map(|t| t.id).collect();
+    let ids_before: Vec<String> = list(&pool, "", 0)
+        .await
+        .unwrap()
+        .tracks
+        .into_iter()
+        .map(|t| t.id)
+        .collect();
 
     // The drive "moves": same layout at a new location; one file is missing there.
     let new = tempfile::tempdir().unwrap();
     std::fs::create_dir_all(new.path().join("Album")).unwrap();
-    std::fs::copy(old.path().join("Album/one.wav"), new.path().join("Album/one.wav")).unwrap();
+    std::fs::copy(
+        old.path().join("Album/one.wav"),
+        new.path().join("Album/one.wav"),
+    )
+    .unwrap();
     std::fs::remove_dir_all(old.path().join("Album")).unwrap();
     std::fs::remove_file(old.path().join("two.wav")).unwrap();
 
@@ -161,13 +191,18 @@ async fn relinking_a_root_moves_proven_tracks_and_keeps_ids() {
 
     assert_eq!(result.relinked, 1);
     assert_eq!(result.unmatched, 1);
-    assert!(result.root.path.starts_with(new.path().canonicalize().unwrap().to_str().unwrap()));
+    assert!(result
+        .root
+        .path
+        .starts_with(new.path().canonicalize().unwrap().to_str().unwrap()));
     let after = list(&pool, "", 0).await.unwrap().tracks;
     let ids_after: Vec<String> = after.iter().map(|t| t.id.clone()).collect();
     assert_eq!(ids_before.len(), ids_after.len());
     let one = after.iter().find(|t| t.title == "One").unwrap();
     assert!(one.available);
-    assert!(one.path.starts_with(new.path().canonicalize().unwrap().to_str().unwrap()));
+    assert!(one
+        .path
+        .starts_with(new.path().canonicalize().unwrap().to_str().unwrap()));
 }
 
 #[tokio::test]
@@ -180,9 +215,15 @@ async fn relinking_to_a_folder_with_no_matching_files_is_rejected() {
     import_into_root(&pool, &root.id, fresh).await;
 
     let wrong = tempfile::tempdir().unwrap();
-    let error = relink_root(&pool, &root.id, wrong.path()).await.unwrap_err();
+    let error = relink_root(&pool, &root.id, wrong.path())
+        .await
+        .unwrap_err();
     assert!(error.contains("None of this root"), "{error}");
-    assert_eq!(get_root(&pool, &root.id).await.unwrap().path, root.path, "root unchanged");
+    assert_eq!(
+        get_root(&pool, &root.id).await.unwrap().path,
+        root.path,
+        "root unchanged"
+    );
 }
 
 #[tokio::test]
@@ -207,12 +248,18 @@ async fn folder_follows_a_root_relink() {
 
     let new = tempfile::tempdir().unwrap();
     std::fs::create_dir_all(new.path().join("Album")).unwrap();
-    std::fs::copy(old.path().join("Album/one.wav"), new.path().join("Album/one.wav")).unwrap();
+    std::fs::copy(
+        old.path().join("Album/one.wav"),
+        new.path().join("Album/one.wav"),
+    )
+    .unwrap();
     relink_root(&pool, &root.id, new.path()).await.unwrap();
 
     let folders = facets(&pool, FacetKind::Folders).await.unwrap();
     assert_eq!(folders.len(), 1);
-    assert!(folders[0].name.starts_with(new.path().canonicalize().unwrap().to_str().unwrap()));
+    assert!(folders[0]
+        .name
+        .starts_with(new.path().canonicalize().unwrap().to_str().unwrap()));
 }
 
 #[tokio::test]
@@ -231,10 +278,17 @@ async fn a_root_on_an_unplugged_drive_goes_missing_and_recovers_with_ids_intact(
     std::fs::rename(&root_dir, &away).unwrap();
     refresh_root_availability(&pool, &root.id).await.unwrap();
     let page = list(&pool, "", 0).await.unwrap();
-    assert_eq!((page.total, page.tracks[0].available), (1, false), "kept, marked missing");
+    assert_eq!(
+        (page.total, page.tracks[0].available),
+        (1, false),
+        "kept, marked missing"
+    );
 
     std::fs::rename(&away, &root_dir).unwrap();
     refresh_root_availability(&pool, &root.id).await.unwrap();
     let page = list(&pool, "", 0).await.unwrap();
-    assert_eq!((page.tracks[0].id.clone(), page.tracks[0].available), (id, true));
+    assert_eq!(
+        (page.tracks[0].id.clone(), page.tracks[0].available),
+        (id, true)
+    );
 }

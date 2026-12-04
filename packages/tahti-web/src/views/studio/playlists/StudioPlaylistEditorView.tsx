@@ -69,7 +69,7 @@ import { PlaylistAddItemsPanel } from './PlaylistAddItemsPanel';
 import { playlistTrackOrderOptions } from './playlistTrackOrderOptions';
 
 export function StudioPlaylistEditorView({ slug }: { slug: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [editing, setEditing] = useEditMode();
   const [col, setCol] = useState<StudioCollection | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -103,8 +103,8 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
   const setPlayerStatus = usePlayerStore((s) => s.setStatus);
   const isDjSet = normalizeCollectionStyle(col?.style) === 'DJ_SET_SERIES';
   const kindLabel = isDjSet
-    ? t('studioPlaylistEditorViewLeftovers.djSet')
-    : t('studioPlaylistEditorViewLeftovers.playlist');
+    ? t('studio:studioPlaylistEditorViewLeftovers.djSet')
+    : t('studio:studioPlaylistEditorViewLeftovers.playlist');
 
   const reload = () => {
     void Promise.all([
@@ -172,7 +172,7 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
       ? [
           {
             key: 'tracks',
-            label: t('studioPlaylistEditorView.tracks'),
+            label: t('studio:studioPlaylistEditorView.tracks'),
             value: items.length,
             icon: MusicIcon,
           },
@@ -194,7 +194,9 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
       if (itemId) {
         toastWithUndo(success, {
           undo: () => removeStudioCollectionItem(slug, itemId),
-          undoneMessage: t('studioPlaylistEditorViewBatch31.removedAgain'),
+          undoneMessage: t(
+            'studio:studioPlaylistEditorViewBatch31.removedAgain',
+          ),
           onUndone: () => void refreshItems(),
         });
       } else {
@@ -367,20 +369,22 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
       <div className="studio-page-layout flex w-full flex-col gap-6 px-1 py-2">
         <div className="relative flex flex-col gap-6">
           <Tooltip
-            content={t('playlistEditor.backToCollections')}
+            content={t('studio:playlistEditor.backToCollections')}
             side="right"
             wrapperClassName={backButtonCornerClassName}
           >
             <BackButtonLink
               to="/studio/collections"
-              aria-label={t('playlistEditor.backToCollections')}
+              aria-label={t('studio:playlistEditor.backToCollections')}
             />
           </Tooltip>
 
           {!col && loadError ? (
             <StudioPanel>
               <PageError
-                title={t('playlistEditorLabels.loadError', { kindLabel })}
+                title={t('studio:playlistEditorLabels.loadError', {
+                  kindLabel,
+                })}
                 description={loadError}
                 onRetry={reload}
               />
@@ -403,8 +407,10 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
                 }
                 subtitle={
                   isDjSet
-                    ? t('studioPlaylistEditorViewLeftovers.djSet')
-                    : t('studioPlaylistEditorViewLeftovers.playlistTitle')
+                    ? t('studio:studioPlaylistEditorViewLeftovers.djSet')
+                    : t(
+                        'studio:studioPlaylistEditorViewLeftovers.playlistTitle',
+                      )
                 }
                 description={description.trim() || undefined}
                 stats={headerStats}
@@ -415,8 +421,8 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
                       color={isPublic ? 'green' : 'secondary'}
                     >
                       {isPublic
-                        ? t('studioPlaylistEditorViewLeftovers.public')
-                        : t('studioPlaylistEditorViewLeftovers.private')}
+                        ? t('studio:studioPlaylistEditorViewLeftovers.public')
+                        : t('studio:studioPlaylistEditorViewLeftovers.private')}
                     </Badge>
                     {editing ? (
                       <SaveButton
@@ -425,7 +431,7 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
                       />
                     ) : null}
                     <EditIconButton
-                      label={t('playlistEditor.editDetails')}
+                      label={t('studio:playlistEditor.editDetails')}
                       editing={editing}
                       onClick={() => setEditing(!editing)}
                     />
@@ -440,32 +446,32 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
                     disabled={items.length === 0}
                   >
                     <PlayIcon size={16} aria-hidden className="mr-1.5" />
-                    {t('playlistEditor.play')}
+                    {t('studio:playlistEditor.play')}
                   </Button>
                   <StudioCollectionMoreMenu col={col} kindLabel={kindLabel} />
                 </div>
               </EntitySocialHeader>
 
               {editing ? (
-                <StudioPanel title={t('playlistEditor.details')}>
+                <StudioPanel title={t('studio:playlistEditor.details')}>
                   <div className="flex flex-col gap-3">
                     <Input
                       autoComplete="off"
-                      label={t('playlistEditor.name')}
+                      label={t('studio:playlistEditor.name')}
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                     />
                     <Textarea
-                      label={t('playlistEditor.description')}
+                      label={t('studio:playlistEditor.description')}
                       tone="secondary"
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
                       rows={2}
                     />
                     <div className="flex items-center justify-between gap-3 text-sm">
-                      <span>{t('playlistEditor.publicOnProfile')}</span>
+                      <span>{t('studio:playlistEditor.publicOnProfile')}</span>
                       <Toggle
-                        label={t('playlistEditor.publicOnProfile')}
+                        label={t('studio:playlistEditor.publicOnProfile')}
                         checked={isPublic}
                         onChange={(checked) => {
                           setIsPublic(checked);
@@ -478,11 +484,13 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
                     {!isDjSet ? (
                       <div className="flex items-center justify-between gap-3 text-sm">
                         <span>
-                          {t('playlistEditor.othersCanAddTracksCollaborative')}
+                          {t(
+                            'studio:playlistEditor.othersCanAddTracksCollaborative',
+                          )}
                         </span>
                         <Toggle
                           label={t(
-                            'playlistEditor.othersCanAddTracksCollaborative',
+                            'studio:playlistEditor.othersCanAddTracksCollaborative',
                           )}
                           checked={collaborative}
                           disabled={!isPublic}
@@ -491,8 +499,10 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
                       </div>
                     ) : null}
                     <Select
-                      label={t('playlistEditor.trackOrder')}
-                      description={t('playlistEditor.howTracksAreOrderedOn')}
+                      label={t('studio:playlistEditor.trackOrder')}
+                      description={t(
+                        'studio:playlistEditor.howTracksAreOrderedOn',
+                      )}
                       value={trackSortMode}
                       onValueChange={(value) =>
                         setTrackSortMode(value as CollectionTrackSortMode)
@@ -504,10 +514,13 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
               ) : null}
 
               <StudioPanel
-                title={t('playlistEditor.tracks')}
-                description={t('studioPlaylistEditorViewBatch31.itemCount', {
-                  count: items.length,
-                })}
+                title={t('studio:playlistEditor.tracks')}
+                description={t(
+                  'studio:studioPlaylistEditorViewBatch31.itemCount',
+                  {
+                    count: items.length,
+                  },
+                )}
                 action={
                   editing && items.length > 1 ? (
                     <CollectionSortSounds
@@ -528,13 +541,15 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
                   <PageEmpty
                     title={t(
                       isDjSet
-                        ? 'studioPlaylistEditorViewBatch31.emptyDjSet'
-                        : 'studioPlaylistEditorViewBatch31.emptyPlaylist',
+                        ? 'studio:studioPlaylistEditorViewBatch31.emptyDjSet'
+                        : 'studio:studioPlaylistEditorViewBatch31.emptyPlaylist',
                     )}
                     description={
                       editing
-                        ? t('studioPlaylistEditorViewBatch31.addBelow')
-                        : t('studioPlaylistEditorViewBatch31.clickEditDetails')
+                        ? t('studio:studioPlaylistEditorViewBatch31.addBelow')
+                        : t(
+                            'studio:studioPlaylistEditorViewBatch31.clickEditDetails',
+                          )
                     }
                     action={
                       editing ? undefined : (
@@ -584,7 +599,9 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
                             title:
                               item.sound?.title ??
                               item.release?.title ??
-                              t('studioPlaylistEditorViewBatch31.thisItem'),
+                              t(
+                                'studio:studioPlaylistEditorViewBatch31.thisItem',
+                              ),
                           });
                         },
                         onPlayNow: (t) => {
@@ -668,20 +685,24 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
               }
             }}
           >
-            <Dialog.Title>{t('playlistEditor.uploadCover')}</Dialog.Title>
+            <Dialog.Title>
+              {t('studio:playlistEditor.uploadCover')}
+            </Dialog.Title>
             <Dialog.Description>
-              {t('studioPlaylistEditorViewBatch31.chooseCoverImage', {
+              {t('studio:studioPlaylistEditorViewBatch31.chooseCoverImage', {
                 kind: kindLabel,
               })}
             </Dialog.Description>
             <div className="mt-4">
               <FilePicker
                 labels={{
-                  title: t('studioPlaylistEditorView.coverImage'),
-                  description: t('studioPlaylistEditorView.jpegPngWebpOrGif'),
+                  title: t('studio:studioPlaylistEditorView.coverImage'),
+                  description: t(
+                    'studio:studioPlaylistEditorView.jpegPngWebpOrGif',
+                  ),
                   browse: uploadingImage
-                    ? t('studioPlaylistEditorViewLeftovers.uploading')
-                    : t('studioPlaylistEditorViewLeftovers.chooseImage'),
+                    ? t('studio:studioPlaylistEditorViewLeftovers.uploading')
+                    : t('studio:studioPlaylistEditorViewLeftovers.chooseImage'),
                 }}
                 accept="image/jpeg,image/png,image/webp,image/gif"
                 disabled={uploadingImage}
@@ -703,12 +724,15 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
 
           <ConfirmDialog
             isOpen={pendingRemove !== null}
-            title={t('studioPlaylistEditor.removeTrackTitle', {
+            title={t('studio:studioPlaylistEditor.removeTrackTitle', {
               title: pendingRemove?.title ?? '',
             })}
-            description={t('studioPlaylistEditor.removeTrackDescription', {
-              kind: kindLabel,
-            })}
+            description={t(
+              'studio:studioPlaylistEditor.removeTrackDescription',
+              {
+                kind: kindLabel,
+              },
+            )}
             confirmLabel={t('actions.remove')}
             destructive
             onCancel={() => setPendingRemove(null)}
@@ -736,11 +760,14 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
 
           <ConfirmDialog
             isOpen={pendingCoverDelete}
-            title={t('studioPlaylistEditor.removeCoverTitle')}
-            description={t('studioPlaylistEditor.removeCoverDescription', {
-              kind: kindLabel,
-            })}
-            confirmLabel={t('studioPlaylistEditor.removeCover')}
+            title={t('studio:studioPlaylistEditor.removeCoverTitle')}
+            description={t(
+              'studio:studioPlaylistEditor.removeCoverDescription',
+              {
+                kind: kindLabel,
+              },
+            )}
+            confirmLabel={t('studio:studioPlaylistEditor.removeCover')}
             destructive
             onCancel={() => setPendingCoverDelete(false)}
             onConfirm={() => {

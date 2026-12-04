@@ -3,7 +3,7 @@ import { useTranslation } from '@tahti-player/i18n';
 import { fetchSignalStatus, mockSimulateSignal } from '../../../api/broadcast';
 import { SignalCheckWidget } from '../../../components/SignalCheckWidget';
 import { StudioPanel } from '../../../components/StudioPanel';
-import { webT } from '../../../lib/webT';
+import { studioT } from '../../../lib/webT';
 import { BroadcastUsageMeter } from './BroadcastUsageMeter';
 import { formatClockTime } from './goLiveTime';
 import type { GoLiveState } from './useGoLiveState';
@@ -15,20 +15,20 @@ export function signalAnnouncement(
   signalOk: boolean,
   blocked: boolean | undefined,
 ): string {
-  const t = webT();
+  const t = studioT();
   if (isBroadcastLive) {
-    return t('signalPanelStates.yourBroadcastIsOnAir');
+    return t('studio:signalPanelStates.yourBroadcastIsOnAir');
   }
   if (!signalOk) {
-    return t('signalPanelStates.noSignalFromYourEncoder');
+    return t('studio:signalPanelStates.noSignalFromYourEncoder');
   }
   return blocked
-    ? t('signalPanelStates.signalReceivedButYourBroadcast')
-    : t('signalPanelStates.signalReceivedYouCanGo');
+    ? t('studio:signalPanelStates.signalReceivedButYourBroadcast')
+    : t('studio:signalPanelStates.signalReceivedYouCanGo');
 }
 
 export function SignalPanel({ state }: { state: GoLiveState }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     signal,
     setSignal,
@@ -52,8 +52,8 @@ export function SignalPanel({ state }: { state: GoLiveState }) {
       : rotationPlaying && signalOk
         ? t('goLivePage.encoder.takeOverTitle')
         : signalOk
-          ? t('signalPanelStates.signalReady')
-          : t('signalPanelStates.startYourEncoder');
+          ? t('studio:signalPanelStates.signalReady')
+          : t('studio:signalPanelStates.startYourEncoder');
 
   return (
     <StudioPanel

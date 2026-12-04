@@ -31,41 +31,41 @@ import { BroadcastPanel } from '../settings/panels/BroadcastPanel';
 import { ChannelPanel } from '../settings/panels/ChannelPanel';
 import { StudioSectionPage } from './StudioSectionPage';
 
-function radioSettingTabs(t: TFunction<'web'>) {
+function radioSettingTabs(t: TFunction<['web', 'studio']>) {
   return [
     {
       id: 'stream' as const,
-      label: t('studioChannelViewMore.stream'),
+      label: t('studio:studioChannelViewMore.stream'),
       icon: RadioTowerIcon,
     },
     {
       id: 'pinned' as const,
-      label: t('studioChannelViewMore.pinned'),
+      label: t('studio:studioChannelViewMore.pinned'),
       icon: PinIcon,
     },
   ] satisfies { id: ChannelRadioTab; label: string; icon: unknown }[];
 }
 
 function ChannelSetupPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const user = useAuthStore((s) => s.user);
   const openChannelSetup = useChannelSetupModalStore((s) => s.open);
   const host = `${user?.username ?? 'your-name'}.tahti.live`;
   return (
     <StudioPanel
       title={t('studioChannelView.channelSetup')}
-      description={t('studioChannelText.createToUnlock', { host })}
+      description={t('studio:studioChannelText.createToUnlock', { host })}
     >
       <Button disabled={!user} onClick={openChannelSetup}>
         <PlusIcon size={16} aria-hidden className="mr-1.5" />
-        {t('studioChannelText.createHost', { host })}
+        {t('studio:studioChannelText.createHost', { host })}
       </Button>
     </StudioPanel>
   );
 }
 
 function ChannelHomeLinks() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const username = useAuthStore((s) => s.user?.username);
   return (
     <StudioPanel
@@ -127,7 +127,7 @@ function ChannelHomeLinks() {
 }
 
 function RadioSection() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as { tab?: string };
   const tab = isChannelRadioTab(search.tab) ? search.tab : 'stream';

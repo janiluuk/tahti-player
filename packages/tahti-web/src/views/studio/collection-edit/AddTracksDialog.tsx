@@ -49,7 +49,7 @@ export function AddTracksDialog({
   onPause: () => void;
   onAdd: (sound: StudioSound) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [query, setQuery] = useState('');
 
   const available = useMemo(() => {
@@ -70,22 +70,24 @@ export function AddTracksDialog({
     <Dialog.Root isOpen={isOpen} onClose={onClose} className="max-w-3xl">
       <Dialog.Title>{title}</Dialog.Title>
       <Dialog.Description>
-        {t('collectionAddTracks.chooseLibraryTracksToAdd')}
+        {t('studio:collectionAddTracks.chooseLibraryTracksToAdd')}
       </Dialog.Description>
       <div className="mt-4 flex min-w-0 flex-col gap-3">
         <FilterBar
           searchValue={query}
           onSearchChange={setQuery}
-          searchPlaceholder={t('collectionAddTracks.searchTracksByTitleGenre')}
-          searchLabel={t('collectionAddTracks.searchLibraryTracks')}
+          searchPlaceholder={t(
+            'studio:collectionAddTracks.searchTracksByTitleGenre',
+          )}
+          searchLabel={t('studio:collectionAddTracks.searchLibraryTracks')}
         />
         <div className="border-border max-h-96 min-h-0 overflow-auto rounded-md border">
           {available.length === 0 ? (
             <PageEmpty
               title={
                 query.trim()
-                  ? t('addTracksDialogStates.noAvailableTracksMatchYour')
-                  : t('addTracksDialogStates.allLibraryTracksAreAlready')
+                  ? t('studio:addTracksDialogStates.noAvailableTracksMatchYour')
+                  : t('studio:addTracksDialogStates.allLibraryTracksAreAlready')
               }
               action={
                 query.trim() ? (
@@ -94,13 +96,17 @@ export function AddTracksDialog({
                     variant="secondary"
                     onClick={() => setQuery('')}
                   >
-                    {t('collectionAddTracks.clearSearch')}
+                    {t('studio:collectionAddTracks.clearSearch')}
                   </Button>
                 ) : undefined
               }
             />
           ) : (
-            <ul aria-label={t('collectionAddTracks.availableLibraryTracks')}>
+            <ul
+              aria-label={t(
+                'studio:collectionAddTracks.availableLibraryTracks',
+              )}
+            >
               {available.map((sound, index) => {
                 const previewing = isPreviewing(sound);
                 const notReady = notReadyLabel(sound.status ?? '');
@@ -113,7 +119,7 @@ export function AddTracksDialog({
                       content={
                         previewing
                           ? t('actions.pauseItem', { title: sound.title })
-                          : t('addTracksDialogStates.previewItem', {
+                          : t('studio:addTracksDialogStates.previewItem', {
                               title: sound.title,
                             })
                       }
@@ -125,7 +131,7 @@ export function AddTracksDialog({
                         aria-label={
                           previewing
                             ? t('actions.pauseItem', { title: sound.title })
-                            : t('addTracksDialogStates.previewItem', {
+                            : t('studio:addTracksDialogStates.previewItem', {
                                 title: sound.title,
                               })
                         }
@@ -170,8 +176,8 @@ export function AddTracksDialog({
                     >
                       <PlusIcon size={15} aria-hidden className="mr-1" />
                       {addBusyId === sound.id
-                        ? t('addTracksDialogStates.adding')
-                        : t('addTracksDialogStates.add')}
+                        ? t('studio:addTracksDialogStates.adding')
+                        : t('studio:addTracksDialogStates.add')}
                     </Button>
                   </li>
                 );
@@ -181,7 +187,7 @@ export function AddTracksDialog({
         </div>
       </div>
       <Dialog.Actions>
-        <Dialog.Close>{t('collectionAddTracks.done')}</Dialog.Close>
+        <Dialog.Close>{t('studio:collectionAddTracks.done')}</Dialog.Close>
       </Dialog.Actions>
     </Dialog.Root>
   );

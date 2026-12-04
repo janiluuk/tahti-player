@@ -62,7 +62,7 @@ function RecordedBroadcastCard({
   onPlay: () => void;
   onSeek: (fraction: number) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const playableId = `broadcast:${broadcast.id}`;
   const isCurrent = currentId === playableId;
   const isPlaying = isCurrent && status === 'playing';
@@ -132,7 +132,7 @@ function RecordedBroadcastCard({
 }
 
 export function StudioUploadView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const play = usePlayerStore((state) => state.play);
   const setStatus = usePlayerStore((state) => state.setStatus);
@@ -258,7 +258,7 @@ export function StudioUploadView() {
                   onFiles={(files) => setFile(files[0] ?? null)}
                 />
                 <p className="text-foreground-secondary mt-3 text-xs">
-                  {t('studioUploadView.uploadFirstAndWeLl')}
+                  {t('studio:studioUploadView.uploadFirstAndWeLl')}
                 </p>
                 <div className="mt-3">
                   <UploadVisibilityControl
@@ -293,7 +293,7 @@ export function StudioUploadView() {
                 <div className="border-border bg-background-secondary/40 rounded-xl border p-5 sm:p-6">
                   <div className="flex items-center gap-2 text-xs font-semibold tracking-wide uppercase">
                     <RadioIcon size={15} aria-hidden />
-                    {t('studioUploadView.lastRecordedBroadcasts')}
+                    {t('studio:studioUploadView.lastRecordedBroadcasts')}
                   </div>
                   {recordings.length === 0 ? (
                     <PageError
@@ -338,7 +338,7 @@ export function StudioUploadView() {
               to="/studio/collections"
               className="text-accent-cyan-strong text-sm underline-offset-2 hover:underline"
             >
-              {t('studioUploadView.organiseIntoCollections')}
+              {t('studio:studioUploadView.organiseIntoCollections')}
             </Link>
           </div>
         </ViewShell>

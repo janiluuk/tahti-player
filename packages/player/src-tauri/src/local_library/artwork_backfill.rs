@@ -57,8 +57,18 @@ struct BatchOutcome {
     cancelled: bool,
 }
 
-fn extract_batch(rows: Vec<(String, String)>, dir: &Path, budget: &Budget, control: &BackfillControl) -> BatchOutcome {
-    let mut outcome = BatchOutcome { found: Vec::new(), checked: 0, cache_full: 0, cancelled: false };
+fn extract_batch(
+    rows: Vec<(String, String)>,
+    dir: &Path,
+    budget: &Budget,
+    control: &BackfillControl,
+) -> BatchOutcome {
+    let mut outcome = BatchOutcome {
+        found: Vec::new(),
+        checked: 0,
+        cache_full: 0,
+        cancelled: false,
+    };
     for (id, path) in rows {
         if control.cancel.load(Ordering::Relaxed) {
             outcome.cancelled = true;
@@ -84,11 +94,12 @@ pub async fn backfill(
     on_progress: &(dyn Fn(ArtworkBackfillProgress) + Sync),
 ) -> Result<ArtworkBackfillResult, String> {
     artwork::prune(pool, dir, budget).await?;
-    let total: i64 =
-        sqlx::query_scalar("SELECT COUNT(*) FROM library_tracks WHERE available = 1 AND artwork_key IS NULL")
-            .fetch_one(pool)
-            .await
-            .map_err(|err| err.to_string())?;
+    let total: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM library_tracks WHERE available = 1 AND artwork_key IS NULL",
+    )
+    .fetch_one(pool)
+    .await
+    .map_err(|err| err.to_string())?;
     let mut total = total as usize;
     let mut result = ArtworkBackfillResult::default();
     on_progress(ArtworkBackfillProgress { done: 0, total });
@@ -109,24 +120,31 @@ pub async fn backfill(
         };
         after = last.clone();
         let (batch_dir, job) = (dir.to_path_buf(), Arc::clone(control));
-        let outcome = tauri::async_runtime::spawn_blocking(move || extract_batch(rows, &batch_dir, budget, &job))
-            .await
-            .map_err(|err| err.to_string())?;
+        let outcome = tauri::async_runtime::spawn_blocking(move || {
+            extract_batch(rows, &batch_dir, budget, &job)
+        })
+        .await
+        .map_err(|err| err.to_string())?;
         let mut tx = pool.begin().await.map_err(|err| err.to_string())?;
         for (id, key) in &outcome.found {
-            let updated = sqlx::query("UPDATE library_tracks SET artwork_key = ? WHERE id = ? AND artwork_key IS NULL")
-                .bind(key)
-                .bind(id)
-                .execute(&mut *tx)
-                .await
-                .map_err(|err| err.to_string())?;
+            let updated = sqlx::query(
+                "UPDATE library_tracks SET artwork_key = ? WHERE id = ? AND artwork_key IS NULL",
+            )
+            .bind(key)
+            .bind(id)
+            .execute(&mut *tx)
+            .await
+            .map_err(|err| err.to_string())?;
             result.found += updated.rows_affected() as usize;
         }
         tx.commit().await.map_err(|err| err.to_string())?;
         result.checked += outcome.checked;
         result.cache_full += outcome.cache_full;
         total = total.max(result.checked);
-        on_progress(ArtworkBackfillProgress { done: result.checked, total });
+        on_progress(ArtworkBackfillProgress {
+            done: result.checked,
+            total,
+        });
         if outcome.cancelled {
             result.cancelled = true;
             break;
@@ -138,7 +156,9 @@ pub async fn backfill(
 /// Looks for embedded artwork in tracks that have none yet.
 #[tauri::command]
 #[specta::specta]
-pub async fn library_artwork_backfill(app: tauri::AppHandle) -> Result<ArtworkBackfillResult, String> {
+pub async fn library_artwork_backfill(
+    app: tauri::AppHandle,
+) -> Result<ArtworkBackfillResult, String> {
     let pool = pool(&app).await?;
     let dir = artwork::init_cache_dir(&app)?;
     let control = Arc::clone(&app.state::<LibraryState>().artwork_backfill);
@@ -147,9 +167,15 @@ pub async fn library_artwork_backfill(app: tauri::AppHandle) -> Result<ArtworkBa
     }
     control.cancel.store(false, Ordering::SeqCst);
     let emitter = app.clone();
-    let result = backfill(&pool, dir, artwork::cache_budget(dir), &control, &move |progress| {
-        let _ = emitter.emit(PROGRESS_EVENT, progress);
-    })
+    let result = backfill(
+        &pool,
+        dir,
+        artwork::cache_budget(dir),
+        &control,
+        &move |progress| {
+            let _ = emitter.emit(PROGRESS_EVENT, progress);
+        },
+    )
     .await;
     control.running.store(false, Ordering::SeqCst);
     result
@@ -158,6 +184,9 @@ pub async fn library_artwork_backfill(app: tauri::AppHandle) -> Result<ArtworkBa
 #[tauri::command]
 #[specta::specta]
 pub async fn library_artwork_backfill_cancel(app: tauri::AppHandle) -> Result<(), String> {
-    app.state::<LibraryState>().artwork_backfill.cancel.store(true, Ordering::SeqCst);
+    app.state::<LibraryState>()
+        .artwork_backfill
+        .cancel
+        .store(true, Ordering::SeqCst);
     Ok(())
 }

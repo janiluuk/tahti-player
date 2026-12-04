@@ -16,7 +16,7 @@ use tokio::net::TcpStream;
 
 use crate::auth_keychain::{OsKeychain, SecretStore};
 use crate::local_library::ImportResult;
-use crate::soulseek_session::{self, DownloadRequest, SoulseekSearchResult, SessionConfig};
+use crate::soulseek_session::{self, DownloadRequest, SessionConfig, SoulseekSearchResult};
 use tokio_util::sync::CancellationToken;
 
 const SETTINGS_FILE: &str = "soulseek.json";
@@ -111,7 +111,9 @@ pub fn validate_username(username: &str) -> Result<(), String> {
         return Err("Username is required".into());
     }
     if trimmed.chars().count() > MAX_USERNAME_CHARS {
-        return Err(format!("Username is longer than {MAX_USERNAME_CHARS} characters"));
+        return Err(format!(
+            "Username is longer than {MAX_USERNAME_CHARS} characters"
+        ));
     }
     Ok(())
 }
@@ -177,7 +179,9 @@ pub fn save_settings(
     }
     let account_changed = username != previous.username || new_password.is_some();
     if let Some(password) = &new_password {
-        secrets.set(PASSWORD_ACCOUNT, password).map_err(|err| err.message().to_string())?;
+        secrets
+            .set(PASSWORD_ACCOUNT, password)
+            .map_err(|err| err.message().to_string())?;
     }
     let stored = StoredSettings {
         username,
@@ -188,7 +192,11 @@ pub fn save_settings(
     present(stored, secrets)
 }
 
-pub fn set_enabled(path: &Path, secrets: &dyn SecretStore, enabled: bool) -> Result<SoulseekSettings, String> {
+pub fn set_enabled(
+    path: &Path,
+    secrets: &dyn SecretStore,
+    enabled: bool,
+) -> Result<SoulseekSettings, String> {
     let mut stored = read_stored(path);
     if enabled && (stored.username.is_empty() || saved_password(secrets)?.is_none()) {
         return Err("Save a username and password before enabling Soulseek".into());
@@ -221,7 +229,9 @@ pub fn login_frame(username: &str, password: &str) -> Vec<u8> {
 }
 
 fn read_u32(bytes: &[u8], at: usize) -> Option<u32> {
-    bytes.get(at..at + 4).map(|slice| u32::from_le_bytes([slice[0], slice[1], slice[2], slice[3]]))
+    bytes
+        .get(at..at + 4)
+        .map(|slice| u32::from_le_bytes([slice[0], slice[1], slice[2], slice[3]]))
 }
 
 fn read_string(bytes: &[u8], at: usize) -> Option<String> {
@@ -258,13 +268,19 @@ pub(crate) async fn login<S: AsyncRead + AsyncWrite + Unpin>(
         .map_err(|_| TestFailure::Unreachable)?;
     loop {
         let mut len = [0u8; 4];
-        stream.read_exact(&mut len).await.map_err(|_| TestFailure::Protocol)?;
+        stream
+            .read_exact(&mut len)
+            .await
+            .map_err(|_| TestFailure::Protocol)?;
         let len = u32::from_le_bytes(len);
         if !(4..=MAX_FRAME_BYTES).contains(&len) {
             return Err(TestFailure::Protocol);
         }
         let mut body = vec![0u8; len as usize];
-        stream.read_exact(&mut body).await.map_err(|_| TestFailure::Protocol)?;
+        stream
+            .read_exact(&mut body)
+            .await
+            .map_err(|_| TestFailure::Protocol)?;
         if read_u32(&body, 0) == Some(LOGIN_CODE) {
             return parse_login_reply(&body);
         }
@@ -273,12 +289,18 @@ pub(crate) async fn login<S: AsyncRead + AsyncWrite + Unpin>(
 
 /// Signs in once and disconnects. The server registers an unknown username
 /// with the given password, and signs out any other session of the same user.
-pub async fn test_connection(address: &str, username: &str, password: &str) -> Result<(), TestFailure> {
+pub async fn test_connection(
+    address: &str,
+    username: &str,
+    password: &str,
+) -> Result<(), TestFailure> {
     if username.is_empty() || password.is_empty() {
         return Err(TestFailure::MissingCredentials);
     }
     let attempt = async {
-        let mut stream = TcpStream::connect(address).await.map_err(|_| TestFailure::Unreachable)?;
+        let mut stream = TcpStream::connect(address)
+            .await
+            .map_err(|_| TestFailure::Unreachable)?;
         let outcome = login(&mut stream, username, password).await;
         let _ = stream.shutdown().await;
         outcome
@@ -289,7 +311,11 @@ pub async fn test_connection(address: &str, username: &str, password: &str) -> R
 }
 
 fn settings_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    Ok(app.path().app_config_dir().map_err(|err| err.to_string())?.join(SETTINGS_FILE))
+    Ok(app
+        .path()
+        .app_config_dir()
+        .map_err(|err| err.to_string())?
+        .join(SETTINGS_FILE))
 }
 
 async fn blocking<T: Send + 'static>(
@@ -319,7 +345,10 @@ pub async fn soulseek_settings_save(
 
 #[tauri::command]
 #[specta::specta]
-pub async fn soulseek_set_enabled(app: tauri::AppHandle, enabled: bool) -> Result<SoulseekSettings, String> {
+pub async fn soulseek_set_enabled(
+    app: tauri::AppHandle,
+    enabled: bool,
+) -> Result<SoulseekSettings, String> {
     let path = settings_path(&app)?;
     blocking(move || set_enabled(&path, &OsKeychain, enabled)).await
 }
@@ -335,9 +364,13 @@ pub async fn soulseek_test_connection(input: SoulseekTestInput) -> Result<(), St
             .await
             .map_err(|message| TestFailure::Keychain(message).code())?,
     };
-    test_connection(SERVER_ADDRESS, &username, password.as_deref().unwrap_or_default())
-        .await
-        .map_err(|failure| failure.code())
+    test_connection(
+        SERVER_ADDRESS,
+        &username,
+        password.as_deref().unwrap_or_default(),
+    )
+    .await
+    .map_err(|failure| failure.code())
 }
 
 const SEARCH_WINDOW: Duration = Duration::from_secs(8);
@@ -434,9 +467,15 @@ pub async fn soulseek_search(
     let query = validate_query(&query)?;
     let config = session_config(&app).await?;
     let _session = state.busy.try_lock().map_err(|_| "busy".to_string())?;
-    soulseek_session::search(&config, &query, SEARCH_WINDOW, MAX_SEARCH_RESULTS, &CancellationToken::new())
-        .await
-        .map_err(|error| error.code())
+    soulseek_session::search(
+        &config,
+        &query,
+        SEARCH_WINDOW,
+        MAX_SEARCH_RESULTS,
+        &CancellationToken::new(),
+    )
+    .await
+    .map_err(|error| error.code())
 }
 
 /// Downloads into `<Music>/Soulseek`, then imports the file into the local
@@ -492,8 +531,16 @@ pub async fn soulseek_download(
 
 #[tauri::command]
 #[specta::specta]
-pub async fn soulseek_cancel_download(state: tauri::State<'_, SoulseekState>, id: String) -> Result<(), String> {
-    if let Some(cancel) = state.downloads.lock().map_err(|err| err.to_string())?.get(&id) {
+pub async fn soulseek_cancel_download(
+    state: tauri::State<'_, SoulseekState>,
+    id: String,
+) -> Result<(), String> {
+    if let Some(cancel) = state
+        .downloads
+        .lock()
+        .map_err(|err| err.to_string())?
+        .get(&id)
+    {
         cancel.cancel();
     }
     Ok(())

@@ -58,7 +58,7 @@ export function DeliveryTab({
 }) {
   const [platforms, setPlatforms] = useState<DistributionPlatformMode[]>([]);
   const [platformsError, setPlatformsError] = useState<string | null>(null);
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [platformsAttempt, setPlatformsAttempt] = useState(0);
 
   useEffect(() => {
@@ -101,7 +101,7 @@ export function DeliveryTab({
         </div>
       ) : null}
       <p className="text-foreground-secondary text-xs">
-        {t('deliveryTab.submitsCatalogMetadataToRevelator')}
+        {t('studio:deliveryTab.submitsCatalogMetadataToRevelator')}
       </p>
       {revelatorStatus && (
         <p className="text-xs">
@@ -162,15 +162,15 @@ export function DeliveryTab({
 
       <ConfirmDialog
         isOpen={confirmSubmit}
-        title={t('studioDistributionSubmit.title')}
+        title={t('studio:studioDistributionSubmit.title')}
         description={
           billing && !billing.paid && billing.feeCents > 0
-            ? t('studioDistributionSubmit.descriptionCheckout', {
+            ? t('studio:studioDistributionSubmit.descriptionCheckout', {
                 amount: euros(billing.feeCents),
               })
-            : t('studioDistributionSubmit.descriptionPaid')
+            : t('studio:studioDistributionSubmit.descriptionPaid')
         }
-        confirmLabel={t('studioDistributionSubmit.confirm')}
+        confirmLabel={t('studio:studioDistributionSubmit.confirm')}
         onCancel={() => setConfirmSubmit(false)}
         onConfirm={() => {
           setConfirmSubmit(false);
@@ -181,7 +181,7 @@ export function DeliveryTab({
       {showRoyalties && (
         <div className="border-border border-t pt-3">
           <p className="mb-1 text-xs font-medium">
-            {t('deliveryTab.royaltyReports')}
+            {t('studio:deliveryTab.royaltyReports')}
           </p>
           {!royaltiesLoaded ? (
             <PageLoading label={t('loading.loading')} />

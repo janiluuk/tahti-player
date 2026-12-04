@@ -10,7 +10,11 @@
  *   node scripts/run-plays.mjs --changed origin/master   …or by the branch since a ref
  *   node scripts/run-plays.mjs src/tahti-web/Studio  path filters, as for vitest
  *   options: --chunk <files> (default 50), --jobs <parallel chunks> (default 2),
+ *            --retries <n> (default 1; reruns a chunk only when its browser
+ *            connection dropped without a failing story),
  *            --group <n/total>, --list (print selected story files and stop)
+ *   env: STORYBOOK_PLAYS_CHUNK / STORYBOOK_PLAYS_JOBS / STORYBOOK_PLAYS_RETRIES
+ *        set the defaults; the flags win. Keep chunk <= 60 files per session.
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -19,10 +23,31 @@ import { fileURLToPath } from 'node:url';
 
 const packageDir = fileURLToPath(new URL('..', import.meta.url));
 
+const DEFAULT_CHUNK = 50;
+const DEFAULT_JOBS = 2;
+const DEFAULT_RETRIES = 1;
+const MAX_CHUNK = 60;
+
+function positiveInt(value, name, { min = 1 } = {}) {
+  const number = Number(value);
+  if (!Number.isInteger(number) || number < min) {
+    throw new Error(`${name} must be an integer >= ${min} (got: ${value})`);
+  }
+  return number;
+}
+
+function envInt(name, fallback, min) {
+  const raw = process.env[name];
+  return raw === undefined || raw === ''
+    ? fallback
+    : positiveInt(raw, name, { min });
+}
+
 function parseArgs(argv) {
   const options = {
-    chunk: 50,
-    jobs: 2,
+    chunk: envInt('STORYBOOK_PLAYS_CHUNK', DEFAULT_CHUNK, 1),
+    jobs: envInt('STORYBOOK_PLAYS_JOBS', DEFAULT_JOBS, 1),
+    retries: envInt('STORYBOOK_PLAYS_RETRIES', DEFAULT_RETRIES, 0),
     group: null,
     changed: null,
     list: false,
@@ -31,9 +56,11 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--chunk') {
-      options.chunk = Number(argv[++i]);
+      options.chunk = positiveInt(argv[++i], '--chunk');
     } else if (arg === '--jobs') {
-      options.jobs = Number(argv[++i]);
+      options.jobs = positiveInt(argv[++i], '--jobs');
+    } else if (arg === '--retries') {
+      options.retries = positiveInt(argv[++i], '--retries', { min: 0 });
     } else if (arg === '--group') {
       options.group = parseGroup(argv[++i]);
     } else if (arg === '--list') {
@@ -187,14 +214,24 @@ function summary(output) {
     .join('\n');
 }
 
-async function runWithRetry(files, label) {
-  let result = await runChunk(files, label);
-  const dropped =
+function connectionDropped(result) {
+  return (
     result.code !== 0 &&
     /Browser connection was closed/.test(result.output) &&
-    !/ FAIL .*>/.test(result.output);
-  if (dropped) {
-    process.stdout.write(`${label}: browser connection dropped, retrying\n`);
+    !/ FAIL .*>/.test(result.output)
+  );
+}
+
+async function runWithRetry(files, label, retries) {
+  let result = await runChunk(files, label);
+  for (
+    let attempt = 1;
+    attempt <= retries && connectionDropped(result);
+    attempt += 1
+  ) {
+    process.stdout.write(
+      `${label}: browser connection dropped, retry ${attempt}/${retries}\n`,
+    );
     result = await runChunk(files, label);
   }
   return result;
@@ -211,12 +248,17 @@ async function main() {
     process.stdout.write('No story files to run.\n');
     return;
   }
+  if (options.chunk > MAX_CHUNK) {
+    process.stderr.write(
+      `warning: --chunk ${options.chunk} is above ${MAX_CHUNK} files per Chromium session; the browser connection may drop (docs/agent/TESTING.md)\n`,
+    );
+  }
   const chunks = [];
   for (let i = 0; i < files.length; i += options.chunk) {
     chunks.push(files.slice(i, i + options.chunk));
   }
   process.stdout.write(
-    `${files.length} story files in ${chunks.length} chunk(s), ${options.jobs} at a time${options.group ? `, group ${options.group.index}/${options.group.total}` : ''}\n`,
+    `${files.length} story files in ${chunks.length} chunk(s) of up to ${options.chunk}, ${options.jobs} at a time, ${options.retries} drop retr${options.retries === 1 ? 'y' : 'ies'}${options.group ? `, group ${options.group.index}/${options.group.total}` : ''}\n`,
   );
   const started = Date.now();
   const failed = [];
@@ -226,7 +268,7 @@ async function main() {
       const index = next;
       next += 1;
       const label = `chunk ${index + 1}/${chunks.length}`;
-      const result = await runWithRetry(chunks[index], label);
+      const result = await runWithRetry(chunks[index], label, options.retries);
       process.stdout.write(`${label}\n${summary(result.output)}\n`);
       if (result.code !== 0) {
         failed.push(result);
@@ -246,4 +288,9 @@ async function main() {
   }
 }
 
-await main();
+try {
+  await main();
+} catch (error) {
+  process.stderr.write(`${error instanceof Error ? error.message : error}\n`);
+  process.exitCode = 2;
+}

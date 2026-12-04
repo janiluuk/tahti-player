@@ -33,7 +33,7 @@ function apiErrorReason(meta: FetchMeta): string | null {
 
 /** Loads and derives every number/list shown on the Studio home dashboard. */
 export function useStudioHome() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const user = useAuthStore((s) => s.user);
   const profileLoaded = useAuthStore((s) => s.profileLoaded);
   const openChannelSetup = useChannelSetupModalStore((s) => s.open);
@@ -161,7 +161,7 @@ export function useStudioHome() {
       })
       .catch(() => {
         if (!cancelled) {
-          setGovernanceError(t('studioHub.governanceLoadError'));
+          setGovernanceError(t('studio:studioHub.governanceLoadError'));
         }
       });
     return () => {
@@ -187,7 +187,7 @@ export function useStudioHome() {
       .map((motion) => ({
         id: `motion-${motion.id}`,
         title: motion.title,
-        detail: t('studioHub.discussionComments', {
+        detail: t('studio:studioHub.discussionComments', {
           count: motion.commentCount ?? 0,
         }),
         to: '/governance' as const,
@@ -197,7 +197,7 @@ export function useStudioHome() {
       .map((request) => ({
         id: `request-${request.id}`,
         title: request.title,
-        detail: t('studioHub.discussionComments', {
+        detail: t('studio:studioHub.discussionComments', {
           count: request.commentCount,
         }),
         to: '/governance/feature-requests' as const,

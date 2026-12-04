@@ -18,7 +18,7 @@ import {
   type MockOverrides,
 } from '@tahti-web/api/mock-overrides';
 
-import { loadAdminNamespace } from '@tahti-player/i18n';
+import { loadAdminNamespace, loadStudioNamespace } from '@tahti-player/i18n';
 import { listBasicThemes } from '@tahti-player/themes';
 
 import {
@@ -91,11 +91,12 @@ const withTahtiTheme: Decorator = (Story, context) => {
 
 const preview: Preview = {
   decorators: [withReducedMotion, withTahtiTheme],
-  // The app loads admin strings with the admin route chunk; stories render
-  // admin views without that route, so load them up front.
+  // The app loads admin and studio strings with their route chunks; stories
+  // render those views without the routes, so load them up front.
   loaders: [
     async () => {
       await loadAdminNamespace();
+      await loadStudioNamespace();
       return {};
     },
   ],

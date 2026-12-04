@@ -18,20 +18,20 @@ export function TakeMetamorphPanel({
   /** Called with the new clip's provenance name once it is on the arrange. */
   onAdded?: (name: string) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [open, setOpen] = useState(false);
   return (
     <StudioPanel
-      title={t('takeMetamorphPanel.metamorphBetweenTakes')}
-      description={t('takeMetamorphPanel.sameSongNewSkinKeep')}
+      title={t('studio:takeMetamorphPanel.metamorphBetweenTakes')}
+      description={t('studio:takeMetamorphPanel.sameSongNewSkinKeep')}
       action={
         <Button size="sm" variant="secondary" onClick={() => setOpen(true)}>
-          {t('takeMetamorphPanel.morphVersions')}
+          {t('studio:takeMetamorphPanel.morphVersions')}
         </Button>
       }
     >
       <p className="text-foreground-secondary text-sm">
-        {t('takeMetamorphPanel.theMorphRendersInThis')}
+        {t('studio:takeMetamorphPanel.theMorphRendersInThis')}
       </p>
       <TakeMetamorphDialog
         isOpen={open}

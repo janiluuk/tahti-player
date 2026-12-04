@@ -93,7 +93,7 @@ function isProcessingSound(item: StudioSound): boolean {
 
 /** Coloured pill for a track's state: processing, failed, or its visibility. */
 export function SoundStatusPill({ item }: { item: StudioSound }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   if (isProcessingSound(item)) {
     return (
       <Badge
@@ -140,7 +140,7 @@ export function SoundStatusLine({
   /** Off when the row's stats already show the date with a clock icon. */
   showUploaded?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const failed = item.status === 'ERROR';
   const uploaded = showUploaded ? formatUploadDate(item.createdAt) : null;
   // A ready track needs no status word; only the exceptions are spelled out.
@@ -184,7 +184,7 @@ function SoundStatusWithRetry({
     retryingId: string | null;
   };
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   return (
     <>
       <SoundStatusLine item={item} showUploaded={showUploaded} />
@@ -221,7 +221,7 @@ function SoundRowActions({
     setStatsItem,
     setPendingDeleteItem,
   } = state;
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const hasEmbed = isEmbedSound(item);
 
   return (
@@ -230,7 +230,10 @@ function SoundRowActions({
       data-testid="sound-row-actions"
     >
       {!hasEmbed ? (
-        <Tooltip content={t('soundsAmbientList.downloadOriginal')} side="top">
+        <Tooltip
+          content={t('studio:soundsAmbientList.downloadOriginal')}
+          side="top"
+        >
           <Button
             size="icon-sm"
             variant="text"
@@ -247,12 +250,12 @@ function SoundRowActions({
         label={t('actions.editNamed', { name: item.title })}
         onClick={() => setEditingId(item.id)}
       />
-      <Tooltip content={t('soundsAmbientList.stats')} side="top">
+      <Tooltip content={t('studio:soundsAmbientList.stats')} side="top">
         <Button
           size="icon-sm"
           variant="text"
           onClick={() => setStatsItem(item)}
-          aria-label={t('soundsAmbientListLabels.showStatsForTitle', {
+          aria-label={t('studio:soundsAmbientListLabels.showStatsForTitle', {
             title: item.title,
           })}
         >
@@ -372,7 +375,7 @@ export function SoundsAmbientList({
   items: StudioSound[];
   state: StudioSoundsState;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const currentId = usePlayerStore((s) => s.currentId);
   const status = usePlayerStore((s) => s.status);
   const currentTime = usePlayerStore((s) => s.currentTime);
@@ -431,8 +434,8 @@ export function SoundsAmbientList({
           hideViewPicker
           emptyMessage={
             embeds.length > 0
-              ? t('soundsAmbientListStates.noHostedSoundsMatchThese')
-              : t('soundsAmbientListStates.noSoundsMatchTheseFilters')
+              ? t('studio:soundsAmbientListStates.noHostedSoundsMatchThese')
+              : t('studio:soundsAmbientListStates.noSoundsMatchTheseFilters')
           }
           renderList={() => <SoundsListTable items={hosted} state={state} />}
         />
@@ -449,7 +452,7 @@ export function SoundsAmbientList({
               id="sounds-embeds-heading"
               className="font-display text-lg font-bold tracking-tight"
             >
-              {t('soundsAmbientList.embeds')}
+              {t('studio:soundsAmbientList.embeds')}
             </h2>
             <p className="text-foreground-secondary mt-1 text-sm">
               hearthis.at, Spotify, Mixcloud and Bandcamp play in the provider

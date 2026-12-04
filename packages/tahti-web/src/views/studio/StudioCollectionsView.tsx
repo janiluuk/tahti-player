@@ -169,7 +169,7 @@ function collectionItemPlayable(
 }
 
 export function StudioCollectionsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const user = useAuthStore((s) => s.user);
   const play = usePlayerStore((s) => s.play);
   const [playingSlug, setPlayingSlug] = useState<string | null>(null);
@@ -581,7 +581,7 @@ export function StudioCollectionsView() {
                       </p>
                     </div>
                     <Tooltip
-                      content={t('studioCollectionsViewText.play')}
+                      content={t('studio:studioCollectionsViewText.play')}
                       side="top"
                     >
                       <Button

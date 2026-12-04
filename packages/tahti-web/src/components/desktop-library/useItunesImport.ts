@@ -112,6 +112,21 @@ export function useItunesImport({
     }
   }, [itunesImport, runPreview, drafts]);
 
+  const pickDirectory = useCallback(async () => {
+    setError(null);
+    try {
+      const path = await pickFolder();
+      if (!path) {
+        return;
+      }
+      setSourcePath(path);
+      setPreview(null);
+      await runPreview(path, completeMappings(drafts));
+    } catch (failure) {
+      setError(message(failure, 'Could not choose a folder.'));
+    }
+  }, [pickFolder, runPreview, drafts]);
+
   const addMapping = useCallback(() => {
     setDrafts((current) => {
       const suggested = preview?.musicFolder ?? '';
@@ -212,6 +227,7 @@ export function useItunesImport({
     progress,
     error,
     pickFile,
+    pickDirectory,
     addMapping,
     updateMapping,
     removeMapping,

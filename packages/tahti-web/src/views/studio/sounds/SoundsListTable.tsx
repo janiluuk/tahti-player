@@ -16,7 +16,7 @@ import { usePersistedCatalogTable } from '../../../hooks/usePersistedCatalogTabl
 import { usePhoneViewport } from '../../../hooks/usePhoneViewport';
 import { EMBED_PROVIDER_LABEL, embedSrcFor } from '../../../lib/embedSrc';
 import { formatDuration } from '../../../lib/playableToTrack';
-import { webT } from '../../../lib/webT';
+import { studioT } from '../../../lib/webT';
 import { usePlayerStore } from '../../../stores/playerStore';
 import { formatUploadDate, SoundTitle } from './SoundsAmbientList';
 import type { StudioSoundsState } from './useStudioSoundsState';
@@ -33,17 +33,17 @@ function isProcessingSound(sound: StudioSound): boolean {
 
 function visibilityLabel(sound: StudioSound): string {
   if (sound.visibility === 'UNLISTED') {
-    return webT()('soundsListTableStates.unlisted');
+    return studioT()('studio:soundsListTableStates.unlisted');
   }
   if (sound.visibility === 'STASH') {
-    return webT()('soundsListTableStates.stash');
+    return studioT()('studio:soundsListTableStates.stash');
   }
   if (sound.visibility === 'PRIVATE') {
-    return webT()('soundsListTableStates.private');
+    return studioT()('studio:soundsListTableStates.private');
   }
   return sound.isPublic === false
-    ? webT()('soundsListTableStates.private')
-    : webT()('soundsListTableStates.public');
+    ? studioT()('studio:soundsListTableStates.private')
+    : studioT()('studio:soundsListTableStates.public');
 }
 
 function statusCell(sound: StudioSound) {
@@ -53,13 +53,13 @@ function statusCell(sound: StudioSound) {
   if (sound.status === 'ERROR') {
     return (
       <Badge variant="pill" color="red">
-        {webT()('soundsListTableText.failed')}
+        {studioT()('studio:soundsListTableText.failed')}
       </Badge>
     );
   }
   return (
     <span className="text-foreground-secondary text-xs">
-      {webT()('soundsListTableText.ready')}
+      {studioT()('studio:soundsListTableText.ready')}
     </span>
   );
 }
@@ -71,11 +71,11 @@ function statusBadge(sound: StudioSound) {
   }
   return sound.status === 'ERROR' ? (
     <Badge variant="pill" color="red">
-      {webT()('soundsListTableText.failed')}
+      {studioT()('studio:soundsListTableText.failed')}
     </Badge>
   ) : (
     <Badge variant="pill" color="secondary">
-      {webT()('soundsListTableText.ready')}
+      {studioT()('studio:soundsListTableText.ready')}
     </Badge>
   );
 }
@@ -118,7 +118,7 @@ function SoundsListTableView({
   items: StudioSound[];
   state: StudioSoundsState;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const currentId = usePlayerStore((s) => s.currentId);
   const status = usePlayerStore((s) => s.status);
   const isPhone = usePhoneViewport();
@@ -136,7 +136,7 @@ function SoundsListTableView({
     () => [
       {
         id: 'title',
-        header: t('soundsListTableStates.title'),
+        header: t('studio:soundsListTableStates.title'),
         width: 320,
         sortable: true,
         required: true,
@@ -159,10 +159,10 @@ function SoundsListTableView({
                 isPlaying={isPlaying && status !== 'loading'}
                 isLoading={isCurrent && status === 'loading'}
                 playDisabled={isProcessingSound(sound)}
-                playLabel={t('soundsListTableStates.preview', {
+                playLabel={t('studio:soundsListTableStates.preview', {
                   title: sound.title,
                 })}
-                pauseLabel={webT()('a11yNamed.pause', { name: sound.title })}
+                pauseLabel={studioT()('a11yNamed.pause', { name: sound.title })}
                 onPlay={() =>
                   embedSrc
                     ? playEmbedItem(sound)
@@ -189,14 +189,14 @@ function SoundsListTableView({
       },
       {
         id: 'status',
-        header: t('soundsListTableStates.status'),
+        header: t('studio:soundsListTableStates.status'),
         width: 120,
         sortable: true,
         render: statusCell,
       },
       {
         id: 'duration',
-        header: t('soundsListTableStates.length'),
+        header: t('studio:soundsListTableStates.length'),
         width: 90,
         sortable: true,
         align: 'right',
@@ -205,55 +205,55 @@ function SoundsListTableView({
       },
       {
         id: 'genre',
-        header: t('soundsListTableStates.genre'),
+        header: t('studio:soundsListTableStates.genre'),
         width: 140,
         sortable: true,
         render: (sound) => dash(sound.genre),
       },
       {
         id: 'uploaded',
-        header: t('soundsListTableStates.uploaded'),
+        header: t('studio:soundsListTableStates.uploaded'),
         width: 130,
         sortable: true,
         render: (sound) => dash(formatUploadDate(sound.createdAt)),
       },
       {
         id: 'visibility',
-        header: t('soundsListTableStates.visibility'),
+        header: t('studio:soundsListTableStates.visibility'),
         width: 110,
         sortable: true,
         render: visibilityLabel,
       },
       {
         id: 'downloads',
-        header: t('soundsListTableStates.downloads'),
+        header: t('studio:soundsListTableStates.downloads'),
         width: 110,
         render: (sound) =>
           sound.downloadsEnabled === false
-            ? t('soundsListTableStates.off')
-            : t('soundsListTableStates.on'),
+            ? t('studio:soundsListTableStates.off')
+            : t('studio:soundsListTableStates.on'),
       },
       {
         id: 'access',
-        header: t('soundsListTableStates.access'),
+        header: t('studio:soundsListTableStates.access'),
         width: 130,
         hiddenByDefault: true,
         render: (sound) =>
           sound.accessMode === 'SUBSCRIBERS_ONLY'
-            ? t('soundsListTableStates.subscribers')
+            ? t('studio:soundsListTableStates.subscribers')
             : sound.accessMode === 'PURCHASE'
-              ? t('soundsListTableStates.forSale')
-              : t('soundsListTableStates.free'),
+              ? t('studio:soundsListTableStates.forSale')
+              : t('studio:soundsListTableStates.free'),
       },
       {
         id: 'source',
-        header: t('soundsListTableStates.source'),
+        header: t('studio:soundsListTableStates.source'),
         width: 120,
         hiddenByDefault: true,
         render: (sound) =>
           sound.embedProvider
             ? (EMBED_PROVIDER_LABEL[sound.embedProvider] ?? sound.embedProvider)
-            : t('soundsListTableStates.upload'),
+            : t('studio:soundsListTableStates.upload'),
       },
     ],
     [currentId, status, togglePlayItem, playEmbedItem, t, isPhone],

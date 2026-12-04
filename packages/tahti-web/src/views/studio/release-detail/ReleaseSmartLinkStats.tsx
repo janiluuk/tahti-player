@@ -15,7 +15,7 @@ import { dateLocaleTag } from '../../../lib/locale';
 import { STUDIO_METRIC_TONES } from '../stats/metricTones';
 
 export function ReleaseSmartLinkStats({ releaseId }: { releaseId: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [stats, setStats] = useState<ReleaseSmartLinkAnalytics | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -37,7 +37,7 @@ export function ReleaseSmartLinkStats({ releaseId }: { releaseId: string }) {
 
   if (error) {
     return (
-      <StudioPanel title={t('releaseSmartLinkStats.smartLinkStats')}>
+      <StudioPanel title={t('studio:releaseSmartLinkStats.smartLinkStats')}>
         <PageError
           title={t('loadErrors.couldnTLoadSmartLinkStats')}
           description={error}
@@ -61,24 +61,24 @@ export function ReleaseSmartLinkStats({ releaseId }: { releaseId: string }) {
 
   return (
     <StudioPanel
-      title={t('releaseSmartLinkStats.smartLinkStats')}
-      description={t('releaseSmartLinkStats.visitsToThisReleaseS')}
+      title={t('studio:releaseSmartLinkStats.smartLinkStats')}
+      description={t('studio:releaseSmartLinkStats.visitsToThisReleaseS')}
     >
       <div className="grid gap-3 sm:grid-cols-3">
         <StatTile
-          label={t('releaseSmartLinkStats.views')}
+          label={t('studio:releaseSmartLinkStats.views')}
           value={stats.smartLinkViewCount.toLocaleString(dateLocaleTag())}
           tone={STUDIO_METRIC_TONES.smartLinkViews}
           icon={<EyeIcon size={16} />}
         />
         <StatTile
-          label={t('releaseSmartLinkStats.clicks')}
+          label={t('studio:releaseSmartLinkStats.clicks')}
           value={stats.totalClicks.toLocaleString(dateLocaleTag())}
           tone={STUDIO_METRIC_TONES.smartLinkClicks}
           icon={<ExternalLinkIcon size={16} />}
         />
         <StatTile
-          label={t('releaseSmartLinkStats.clickThrough')}
+          label={t('studio:releaseSmartLinkStats.clickThrough')}
           value={clickRate === null ? '—' : `${clickRate}%`}
           tone={STUDIO_METRIC_TONES.clickThrough}
           icon={<PercentIcon size={16} />}

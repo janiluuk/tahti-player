@@ -29,32 +29,32 @@ export function PluginIcon({
   );
 }
 
-export function filterModes(t: TFunction<'web'>) {
+export function filterModes(t: TFunction<['web', 'studio']>) {
   return [
     {
       id: 'lowpass',
-      label: t('pluginUi.lowPass'),
+      label: t('studio:pluginUi.lowPass'),
       path: 'M2 4 C8 4 10 20 22 20 H30',
     },
     {
       id: 'highpass',
-      label: t('pluginUi.highPass'),
+      label: t('studio:pluginUi.highPass'),
       path: 'M2 20 H12 C20 20 22 4 30 4',
     },
     {
       id: 'lowshelf',
-      label: t('pluginUi.lowShelf'),
+      label: t('studio:pluginUi.lowShelf'),
       path: 'M2 18 C10 18 14 17 20 10 S26 6 30 6',
     },
     {
       id: 'highshelf',
-      label: t('pluginUi.highShelf'),
+      label: t('studio:pluginUi.highShelf'),
       path: 'M2 6 C10 6 14 7 20 14 S26 18 30 18',
     },
   ] as const;
 }
 
-export function filterSlopes(t: TFunction<'web'>) {
+export function filterSlopes(t: TFunction<['web', 'studio']>) {
   return [
     {
       id: '12db',
@@ -68,7 +68,7 @@ export function filterSlopes(t: TFunction<'web'>) {
     },
     {
       id: 'brickwall',
-      label: t('pluginUi.brickwall'),
+      label: t('studio:pluginUi.brickwall'),
       path: 'M2 5 H22 V20 H30',
     },
   ] as const;

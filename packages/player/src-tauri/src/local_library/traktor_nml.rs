@@ -10,7 +10,9 @@ use quick_xml::events::{BytesStart, Event};
 use quick_xml::Reader;
 
 use super::dj_cues::{ImportedCue, ImportedCueKind};
-use super::dj_xml::{attrs, catalog_date, number, positive_int, rating_from_255, text, Attrs, PlaylistTree};
+use super::dj_xml::{
+    attrs, catalog_date, number, positive_int, rating_from_255, text, Attrs, PlaylistTree,
+};
 use super::itunes_xml::{path_to_location, XmlLibrary, XmlTrack};
 
 const NOT_A_COLLECTION: &str = "This is not a Traktor collection (.nml) file.";
@@ -32,10 +34,18 @@ pub fn mounted_volume(volume: &str) -> Option<String> {
 /// The primary key Traktor playlists use for a track: volume, then the
 /// `/:`-separated folder, then the file name.
 fn primary_key(location: &Attrs) -> String {
-    format!("{}{}{}", text(location, "VOLUME"), text(location, "DIR"), text(location, "FILE"))
+    format!(
+        "{}{}{}",
+        text(location, "VOLUME"),
+        text(location, "DIR"),
+        text(location, "FILE")
+    )
 }
 
-fn local_path(location: &Attrs, volume_root: &mut impl FnMut(&str) -> Option<String>) -> Option<String> {
+fn local_path(
+    location: &Attrs,
+    volume_root: &mut impl FnMut(&str) -> Option<String>,
+) -> Option<String> {
     let file = text(location, "FILE");
     if file.is_empty() {
         return None;
@@ -43,8 +53,13 @@ fn local_path(location: &Attrs, volume_root: &mut impl FnMut(&str) -> Option<Str
     let dir = text(location, "DIR").replace("/:", "/");
     let relative = format!("{}/{file}", dir.trim_end_matches('/'));
     let volume = text(location, "VOLUME");
-    let is_drive = volume.len() == 2 && volume.ends_with(':') && volume.as_bytes()[0].is_ascii_alphabetic();
-    let prefix = if is_drive { Some(volume) } else { volume_root(&volume) };
+    let is_drive =
+        volume.len() == 2 && volume.ends_with(':') && volume.as_bytes()[0].is_ascii_alphabetic();
+    let prefix = if is_drive {
+        Some(volume)
+    } else {
+        volume_root(&volume)
+    };
     Some(match prefix {
         Some(prefix) => format!("{}{relative}", prefix.trim_end_matches('/')),
         None => relative,
@@ -55,7 +70,10 @@ fn local_path(location: &Attrs, volume_root: &mut impl FnMut(&str) -> Option<Str
 /// anchor are skipped); `HOTCUE` -1 has no pad; times in milliseconds.
 fn cue_from(a: &Attrs) -> Option<ImportedCue> {
     let start = number(a, "START")?;
-    let slot = number(a, "HOTCUE").map(|n| n as i64).filter(|&n| n >= 0).map(|n| n as u32);
+    let slot = number(a, "HOTCUE")
+        .map(|n| n as i64)
+        .filter(|&n| n >= 0)
+        .map(|n| n as u32);
     let kind = match text(a, "TYPE").as_str() {
         "0" | "3" if slot.is_some() => ImportedCueKind::HotCue,
         "0" | "3" => ImportedCueKind::MemoryCue,
@@ -67,7 +85,8 @@ fn cue_from(a: &Attrs) -> Option<ImportedCue> {
         kind,
         slot,
         start_secs: start / 1000.0,
-        end_secs: (kind == ImportedCueKind::Loop).then(|| (start + number(a, "LEN").unwrap_or(0.0)) / 1000.0),
+        end_secs: (kind == ImportedCueKind::Loop)
+            .then(|| (start + number(a, "LEN").unwrap_or(0.0)) / 1000.0),
         name: if name == "n.n." { String::new() } else { name },
         color: None,
     })
@@ -110,7 +129,8 @@ impl<F: FnMut(&str) -> Option<String>> Parser<F> {
                 let a = attrs(tag)?;
                 let key = primary_key(&a);
                 track.persistent_id = format!("{ID_PREFIX}:{key}");
-                track.location = local_path(&a, &mut self.volume_root).map(|p| path_to_location(&p));
+                track.location =
+                    local_path(&a, &mut self.volume_root).map(|p| path_to_location(&p));
                 self.by_key.insert(key, track.track_id);
             }
             (b"ALBUM", Some(track)) => {
@@ -145,9 +165,12 @@ impl<F: FnMut(&str) -> Option<String>> Parser<F> {
                 match text(&a, "TYPE").as_str() {
                     "PLAYLIST" => {
                         let index = self.tree.open(&name, false, None);
-                        self.tree.playlists[index].builtin = BUILTIN_PLAYLISTS.contains(&name.as_str());
+                        self.tree.playlists[index].builtin =
+                            BUILTIN_PLAYLISTS.contains(&name.as_str());
                     }
-                    "FOLDER" if self.tree.current().is_none() && name == "$ROOT" => self.tree.open_root(),
+                    "FOLDER" if self.tree.current().is_none() && name == "$ROOT" => {
+                        self.tree.open_root()
+                    }
                     "FOLDER" => {
                         self.tree.open(&name, true, None);
                     }
@@ -166,7 +189,9 @@ impl<F: FnMut(&str) -> Option<String>> Parser<F> {
             }
             (b"PRIMARYKEY", _) if self.in_playlists => {
                 let a = attrs(tag)?;
-                if let (Some(&id), Some(index)) = (self.by_key.get(&text(&a, "KEY")), self.tree.current()) {
+                if let (Some(&id), Some(index)) =
+                    (self.by_key.get(&text(&a, "KEY")), self.tree.current())
+                {
                     self.tree.playlists[index].track_ids.push(id);
                 }
             }
@@ -178,7 +203,10 @@ impl<F: FnMut(&str) -> Option<String>> Parser<F> {
 
 /// `volume_root` says where a Traktor volume name is mounted, for volumes
 /// other than the one the system runs from (whose paths are already absolute).
-pub fn parse_collection<R: BufRead>(source: R, volume_root: impl FnMut(&str) -> Option<String>) -> Result<XmlLibrary, String> {
+pub fn parse_collection<R: BufRead>(
+    source: R,
+    volume_root: impl FnMut(&str) -> Option<String>,
+) -> Result<XmlLibrary, String> {
     let mut reader = Reader::from_reader(source);
     let mut buf = Vec::with_capacity(4096);
     let mut p = Parser {
@@ -194,7 +222,10 @@ pub fn parse_collection<R: BufRead>(source: R, volume_root: impl FnMut(&str) -> 
     };
     loop {
         buf.clear();
-        match reader.read_event_into(&mut buf).map_err(|e| format!("{NOT_A_COLLECTION} ({e})"))? {
+        match reader
+            .read_event_into(&mut buf)
+            .map_err(|e| format!("{NOT_A_COLLECTION} ({e})"))?
+        {
             Event::Start(tag) => p.element(&tag, false)?,
             Event::Empty(tag) => p.element(&tag, true)?,
             Event::End(tag) => match tag.name().as_ref() {

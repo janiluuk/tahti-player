@@ -111,7 +111,7 @@ export type NativeItunesImport = {
 };
 
 /** DJ software whose collection imports through the same preview / commit flow. */
-export type NativeDjFormat = 'rekordbox' | 'traktor' | 'serato';
+export type NativeDjFormat = 'rekordbox' | 'traktor' | 'serato' | 'playlists';
 
 /** One importer per DJ format, with the iTunes importer's shape. */
 export type NativeDjImport = Record<NativeDjFormat, NativeItunesImport>;

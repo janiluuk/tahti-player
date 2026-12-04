@@ -10,7 +10,7 @@ export function ReleaseTrackUploadProgress({
   progress: number;
   onCancel: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const pct = Math.round(progress * 100);
   return (
     <div className="flex w-full items-center gap-2 text-xs">
@@ -18,16 +18,19 @@ export function ReleaseTrackUploadProgress({
         role="progressbar"
         value={pct}
         className="flex-1"
-        aria-label={t('releaseTrackUploadProgressLabels.uploadingTitlePct', {
-          title,
-          pct,
-        })}
+        aria-label={t(
+          'studio:releaseTrackUploadProgressLabels.uploadingTitlePct',
+          {
+            title,
+            pct,
+          },
+        )}
       />
       <span className="text-foreground-secondary w-9 text-right tabular-nums">
         {pct}%
       </span>
       <Button size="sm" variant="text" onClick={onCancel}>
-        {t('releaseTrackUploadProgressText.cancel')}
+        {t('studio:releaseTrackUploadProgressText.cancel')}
       </Button>
     </div>
   );

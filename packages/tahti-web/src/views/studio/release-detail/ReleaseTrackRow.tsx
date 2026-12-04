@@ -31,7 +31,7 @@ export function ReleaseTrackRow({
   sound?: StudioSound;
 }) {
   const play = usePlayerStore((state) => state.play);
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [downloading, setDownloading] = useState(false);
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
   const [embed, setEmbed] = useState<{
@@ -92,13 +92,15 @@ export function ReleaseTrackRow({
       <span className="min-w-0 flex-1 truncate">{track.title}</span>
       {sourceUrl ? (
         <Tooltip
-          content={t('releaseTrackRowLabels.playTitle', { title: track.title })}
+          content={t('studio:releaseTrackRowLabels.playTitle', {
+            title: track.title,
+          })}
           side="top"
         >
           <Button
             size="icon-sm"
             variant="secondary"
-            aria-label={t('releaseTrackRowLabels.playTitle', {
+            aria-label={t('studio:releaseTrackRowLabels.playTitle', {
               title: track.title,
             })}
             onClick={() =>
@@ -154,11 +156,14 @@ export function ReleaseTrackRow({
         </Link>
       ) : null}
       {shopUrl ? (
-        <Tooltip content={t('releaseTrackRowText.openOnBandcamp')} side="top">
+        <Tooltip
+          content={t('studio:releaseTrackRowText.openOnBandcamp')}
+          side="top"
+        >
           <ExternalLink
             href={shopUrl}
             className="border-border size-7 justify-center overflow-hidden rounded border no-underline"
-            aria-label={t('releaseTrackRowLabels.openTitleOnBandcamp', {
+            aria-label={t('studio:releaseTrackRowLabels.openTitleOnBandcamp', {
               title: track.title,
             })}
           >

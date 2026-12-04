@@ -41,6 +41,8 @@ export type ImportDialogCopy = {
   description: string;
   choose: string;
   chooseAnother: string;
+  /** Second picker for a folder of playlist files. */
+  chooseFolder?: string;
 };
 
 const n = (value: number) => value.toLocaleString('en-US');
@@ -464,11 +466,21 @@ export function ItunesImportDialog({
       {state.error ? <InlineError>{state.error}</InlineError> : null}
 
       {state.phase === 'pick' ? (
-        <div className="py-2">
+        <div className="flex flex-wrap gap-2 py-2">
           <Button className="gap-1.5" onClick={() => void state.pickFile()}>
             <FolderOpenIcon size={14} aria-hidden />
             {text.choose}
           </Button>
+          {text.chooseFolder ? (
+            <Button
+              variant="secondary"
+              className="gap-1.5"
+              onClick={() => void state.pickDirectory()}
+            >
+              <FolderOpenIcon size={14} aria-hidden />
+              {text.chooseFolder}
+            </Button>
+          ) : null}
         </div>
       ) : null}
 

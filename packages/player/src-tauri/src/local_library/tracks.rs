@@ -29,7 +29,11 @@ pub async fn resolve_path(pool: &SqlitePool, id: &str) -> Result<String, String>
 /// Persists the availability state `resolve_path` (and, later, Phase 1's
 /// re-scan) observes -- `unavailable_since` is set once on the transition to
 /// missing and cleared on recovery, not bumped on every repeated failure.
-pub(super) async fn mark_availability(pool: &SqlitePool, id: &str, available: bool) -> Result<(), String> {
+pub(super) async fn mark_availability(
+    pool: &SqlitePool,
+    id: &str,
+    available: bool,
+) -> Result<(), String> {
     if available {
         sqlx::query("UPDATE library_tracks SET available=1, unavailable_since=NULL WHERE id=? AND available=0")
             .bind(id).execute(pool).await.map_err(|err| err.to_string())?;
@@ -119,8 +123,12 @@ pub async fn relink(
         .execute(pool).await;
     if updated.is_ok() {
         let mut conn = pool.acquire().await.map_err(|err| err.to_string())?;
-        catalog::reapply_overrides(&mut conn, &extracted).await.map_err(|err| err.to_string())?;
-        super::analysis::write_file_tags(&mut *conn, id, &extracted.file_tags).await.map_err(|err| err.to_string())?;
+        catalog::reapply_overrides(&mut conn, &extracted)
+            .await
+            .map_err(|err| err.to_string())?;
+        super::analysis::write_file_tags(&mut *conn, id, &extracted.file_tags)
+            .await
+            .map_err(|err| err.to_string())?;
         drop(conn);
         super::analysis::refresh_effective(pool, &[id.to_owned()]).await?;
     }
@@ -174,10 +182,7 @@ pub async fn library_reveal(app: tauri::AppHandle, id: String) -> Result<(), Str
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_remove_many(
-    app: tauri::AppHandle,
-    ids: Vec<String>,
-) -> Result<u32, String> {
+pub async fn library_remove_many(app: tauri::AppHandle, ids: Vec<String>) -> Result<u32, String> {
     let pool = pool(&app).await?;
     let removed = remove_many(&pool, &ids).await?;
     artwork::prune_in_background(pool);

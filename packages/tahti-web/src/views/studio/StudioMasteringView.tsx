@@ -23,14 +23,16 @@ import type { MasteringStage } from '../../plugins/mastering/match';
 import { useMasteringWorker } from '../../plugins/mastering/useMasteringWorker';
 
 const STAGE_LABELS = {
-  'matching-levels': 'studioMasteringViewBatch31.stageMatchingLevels',
-  'matching-frequencies': 'studioMasteringViewBatch31.stageMatchingFrequencies',
-  'correcting-levels': 'studioMasteringViewBatch31.stageCorrectingLevels',
-  limiting: 'studioMasteringViewBatch31.stageLimiting',
+  'matching-levels': 'studio:studioMasteringViewBatch31.stageMatchingLevels',
+  'matching-frequencies':
+    'studio:studioMasteringViewBatch31.stageMatchingFrequencies',
+  'correcting-levels':
+    'studio:studioMasteringViewBatch31.stageCorrectingLevels',
+  limiting: 'studio:studioMasteringViewBatch31.stageLimiting',
 } as const satisfies Record<MasteringStage, string>;
 
 export function StudioMasteringView({ soundId }: { soundId: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   // The saved source only fills the page while it refreshes: its audio URL
   // may have expired, so matching waits for the fresh one and a failed
   // refresh shows the error.
@@ -80,7 +82,7 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
       setDecodeError(
         err instanceof Error
           ? err.message
-          : t('studioMasteringViewBatch31.couldNotReadAudio'),
+          : t('studio:studioMasteringViewBatch31.couldNotReadAudio'),
       );
     } finally {
       setDecoding(false);
@@ -101,19 +103,19 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
             search={{ edit: true }}
             className="text-foreground-secondary hover:underline"
           >
-            {t('studioMastering.metadata')}
+            {t('studio:studioMastering.metadata')}
           </Link>
           <Link
             to="/studio/sounds/$id/editor"
             params={{ id: soundId }}
             className="text-foreground-secondary hover:underline"
           >
-            {t('studioMastering.audioEditor')}
+            {t('studio:studioMastering.audioEditor')}
           </Link>
         </div>
 
         <ViewShell
-          title={t('studioMastering.referenceMastering')}
+          title={t('studio:studioMastering.referenceMastering')}
           classes={{ root: 'px-0 pt-0' }}
         >
           {loading ? (
@@ -122,19 +124,20 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
             <PageError
               title={t('loadErrors.couldNotLoadThisTrack')}
               description={
-                loadError ?? t('studioMasteringViewBatch31.sourceUnavailable')
+                loadError ??
+                t('studio:studioMasteringViewBatch31.sourceUnavailable')
               }
               onRetry={retry}
             />
           ) : (
             <>
               <StudioPanel
-                title={t('studioMastering.track')}
+                title={t('studio:studioMastering.track')}
                 description={source.title}
               >
                 <p className="text-foreground-secondary text-sm">
                   {source.durationSec != null
-                    ? t('studioMasteringViewBatch31.durationPrefix', {
+                    ? t('studio:studioMasteringViewBatch31.durationPrefix', {
                         seconds: Math.round(source.durationSec),
                       })
                     : ''}
@@ -143,16 +146,20 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
               </StudioPanel>
 
               <StudioPanel
-                title={t('studioMastering.referenceTrack')}
-                description={t('studioMastering.aCommerciallyMasteredTrackOr')}
+                title={t('studio:studioMastering.referenceTrack')}
+                description={t(
+                  'studio:studioMastering.aCommerciallyMasteredTrackOr',
+                )}
               >
                 <FilePicker
                   labels={{
-                    title: t('studioMasteringView.referenceTrack'),
-                    description: t('studioMasteringView.dropAnAudioFileOr'),
+                    title: t('studio:studioMasteringView.referenceTrack'),
+                    description: t(
+                      'studio:studioMasteringView.dropAnAudioFileOr',
+                    ),
                     browse: referenceFile
-                      ? t('studioMasteringViewStates.chooseAnotherFile')
-                      : t('studioMasteringViewStates.chooseFile'),
+                      ? t('studio:studioMasteringViewStates.chooseAnotherFile')
+                      : t('studio:studioMasteringViewStates.chooseFile'),
                   }}
                   accept="audio/*"
                   selectedFiles={referenceFile ? [referenceFile] : []}
@@ -164,7 +171,7 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
                 ) : null}
               </StudioPanel>
 
-              <StudioPanel title={t('studioMastering.match')}>
+              <StudioPanel title={t('studio:studioMastering.match')}>
                 <div className="flex flex-wrap items-center gap-3">
                   <Button
                     onClick={() => void startMatching()}
@@ -175,13 +182,13 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
                       aria-hidden
                       className="mr-1.5"
                     />
-                    {t('studioMastering.matchToReference')}
+                    {t('studio:studioMastering.matchToReference')}
                   </Button>
                   {busy ? (
                     <span className="text-foreground-secondary text-sm">
                       {status in STAGE_LABELS
                         ? t(STAGE_LABELS[status as MasteringStage])
-                        : t('studioMasteringViewBatch31.readingAudio')}
+                        : t('studio:studioMasteringViewBatch31.readingAudio')}
                     </span>
                   ) : null}
                 </div>
@@ -201,7 +208,7 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
                       className="w-fit"
                     >
                       <DownloadIcon size={14} aria-hidden className="mr-1.5" />
-                      {t('studioMastering.downloadWav')}
+                      {t('studio:studioMastering.downloadWav')}
                     </ButtonAnchor>
                   </div>
                 ) : null}

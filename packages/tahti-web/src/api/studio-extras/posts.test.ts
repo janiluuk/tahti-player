@@ -5,6 +5,7 @@ import {
   fetchNewsletterSubscriberStats,
   isScheduledPost,
   updateArtistPost,
+  uploadArtistPostImage,
 } from './posts';
 
 describe('fetchNewsletterSubscriberStats', () => {
@@ -115,6 +116,80 @@ describe('updateArtistPost', () => {
   });
 });
 
+describe('uploadArtistPostImage', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  const image = () => new File(['x'], 'photo.webp', { type: 'image/webp' });
+
+  it('returns the stored upload key so the original can be kept', async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            uploadKey: 'posts/aino/post-1/image-abc.webp',
+            uploadUrl: 'https://storage.example/put',
+          }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValueOnce(new Response(null, { status: 200 }))
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ ...postRow, images: ['https://cdn/x.webp'] }),
+          { status: 200 },
+        ),
+      );
+
+    await expect(
+      uploadArtistPostImage('post-1', image()),
+    ).resolves.toMatchObject({
+      ok: true,
+      key: 'posts/aino/post-1/image-abc.webp',
+      data: { images: ['https://cdn/x.webp'] },
+    });
+
+    expect(fetchSpy.mock.calls[0]![0]).toBe(
+      '/tahti-api/api/me/posts/post-1/images/prepare',
+    );
+    expect(fetchSpy.mock.calls[1]![0]).toBe('https://storage.example/put');
+    const complete = fetchSpy.mock.calls[2]!;
+    expect(complete[0]).toBe('/tahti-api/api/me/posts/post-1/images/complete');
+    expect(JSON.parse(String(complete[1]?.body))).toEqual({
+      uploadKey: 'posts/aino/post-1/image-abc.webp',
+    });
+  });
+
+  it('refuses a file type the API does not take, without any request', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    await expect(
+      uploadArtistPostImage(
+        'post-1',
+        new File(['x'], 'photo.gif', { type: 'image/gif' }),
+      ),
+    ).resolves.toMatchObject({ ok: false });
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('reports a failed storage upload and never completes the image', async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ uploadKey: 'k', uploadUrl: 'https://s.example/p' }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValueOnce(new Response('<Error/>', { status: 403 }));
+    await expect(
+      uploadArtistPostImage('post-1', image()),
+    ).resolves.toMatchObject({ ok: false });
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+  });
+});
+
 describe('isScheduledPost', () => {
   it('is true only for a publish time still ahead', () => {
     const now = Date.parse('2026-10-03T12:00:00.000Z');
@@ -125,5 +200,73 @@ describe('isScheduledPost', () => {
       isScheduledPost({ publishAt: '2026-10-02T12:00:00.000Z' }, now),
     ).toBe(false);
     expect(isScheduledPost({ publishAt: 'garbage' }, now)).toBe(false);
+  });
+});
+
+describe('uploadArtistPostImage', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('returns the stored key so the picked original can be kept', async () => {
+    const calls: string[] = [];
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+      const url = String(input);
+      calls.push(`${init?.method ?? 'GET'} ${url}`);
+      if (url.endsWith('/images/prepare')) {
+        return new Response(
+          JSON.stringify({
+            uploadKey: 'posts/aino/post-1/image-abc.webp',
+            uploadUrl: 'https://storage.example/put?sig=1',
+          }),
+          { status: 200 },
+        );
+      }
+      if (url.startsWith('https://storage.example')) {
+        return new Response(null, { status: 200 });
+      }
+      return new Response(
+        JSON.stringify({ ...postRow, images: ['https://cdn/x.webp'] }),
+        { status: 200 },
+      );
+    });
+
+    const result = await uploadArtistPostImage(
+      'post-1',
+      new File(['x'], 'photo.webp', { type: 'image/webp' }),
+    );
+
+    expect(result).toMatchObject({
+      ok: true,
+      key: 'posts/aino/post-1/image-abc.webp',
+      data: { images: ['https://cdn/x.webp'] },
+    });
+    expect(calls).toEqual([
+      'POST /tahti-api/api/me/posts/post-1/images/prepare',
+      'PUT https://storage.example/put?sig=1',
+      'POST /tahti-api/api/me/posts/post-1/images/complete',
+    ]);
+  });
+
+  it('refuses other file types before any request', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    const result = await uploadArtistPostImage(
+      'post-1',
+      new File(['x'], 'clip.gif', { type: 'image/gif' }),
+    );
+    expect(result.ok).toBe(false);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('reports a failed prepare without a key', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response('{}', { status: 500 }),
+    );
+    const result = await uploadArtistPostImage(
+      'post-1',
+      new File(['x'], 'photo.jpg', { type: 'image/jpeg' }),
+    );
+    expect(result.ok).toBe(false);
+    expect(result).not.toHaveProperty('key');
   });
 });

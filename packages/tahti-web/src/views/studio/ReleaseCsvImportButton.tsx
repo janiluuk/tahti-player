@@ -28,7 +28,7 @@ export function ReleaseCsvImportButton({
   onOpenChange?: (open: boolean) => void;
   hideTrigger?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [internalOpen, setInternalOpen] = useState(false);
   const open = openProp ?? internalOpen;
   const setOpen = onOpenChange ?? setInternalOpen;
@@ -70,11 +70,16 @@ export function ReleaseCsvImportButton({
   return (
     <>
       {hideTrigger ? null : (
-        <Tooltip content={t('releaseCsvImportButton.importFromCsv')} side="top">
+        <Tooltip
+          content={t('studio:releaseCsvImportButton.importFromCsv')}
+          side="top"
+        >
           <Button
             size="icon-sm"
             variant="secondary"
-            aria-label={t('releaseCsvImportButton.importReleasesFromCsv')}
+            aria-label={t(
+              'studio:releaseCsvImportButton.importReleasesFromCsv',
+            )}
             onClick={() => setOpen(true)}
           >
             <FileUpIcon size={16} aria-hidden />
@@ -83,10 +88,10 @@ export function ReleaseCsvImportButton({
       )}
       <Dialog.Root isOpen={open} onClose={close} className="max-w-xl">
         <Dialog.Title>
-          {t('releaseCsvImportButton.importReleasesFromCsv')}
+          {t('studio:releaseCsvImportButton.importReleasesFromCsv')}
         </Dialog.Title>
         <Dialog.Description>
-          {t('releaseCsvImportButton.description', {
+          {t('studio:releaseCsvImportButton.description', {
             columns: RELEASE_CSV_COLUMNS.join(', '),
           })}
         </Dialog.Description>
@@ -101,9 +106,9 @@ export function ReleaseCsvImportButton({
             <FilePicker
               accept=".csv,text/csv"
               labels={{
-                title: t('releaseCsvImportButtonMore.chooseACsvFile'),
+                title: t('studio:releaseCsvImportButtonMore.chooseACsvFile'),
                 description: t(
-                  'releaseCsvImportButtonMore.orPasteTheRowsBelow',
+                  'studio:releaseCsvImportButtonMore.orPasteTheRowsBelow',
                 ),
                 browse: 'Browse',
               }}
@@ -114,7 +119,7 @@ export function ReleaseCsvImportButton({
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
-              aria-label={t('releaseCsvImportButton.csvRows')}
+              aria-label={t('studio:releaseCsvImportButton.csvRows')}
               rows={8}
               value={csv}
               onChange={(event) => {
@@ -127,7 +132,7 @@ export function ReleaseCsvImportButton({
             {result ? (
               <div className="text-sm" role="status">
                 <p>
-                  {t('releaseCsvImportButton.result', {
+                  {t('studio:releaseCsvImportButton.result', {
                     created: result.created,
                     skipped: result.skipped,
                   })}
@@ -145,13 +150,13 @@ export function ReleaseCsvImportButton({
           <Dialog.Actions>
             <Dialog.Close>
               {result
-                ? t('releaseCsvImportButtonStates.done')
-                : t('releaseCsvImportButtonStates.cancel')}
+                ? t('studio:releaseCsvImportButtonStates.done')
+                : t('studio:releaseCsvImportButtonStates.cancel')}
             </Dialog.Close>
             <Button type="submit" disabled={busy || !csv.trim()}>
               {busy
-                ? t('releaseCsvImportButtonStates.importing')
-                : t('releaseCsvImportButtonStates.import')}
+                ? t('studio:releaseCsvImportButtonStates.importing')
+                : t('studio:releaseCsvImportButtonStates.import')}
             </Button>
           </Dialog.Actions>
         </form>

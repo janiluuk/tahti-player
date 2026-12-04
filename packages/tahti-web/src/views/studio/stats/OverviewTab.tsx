@@ -48,7 +48,7 @@ function EngagementUnitList({
 }
 
 export function KeyMetrics({ state }: { state: StatsData }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const { keyMetrics, loading } = state;
   const [hero, ...rest] = keyMetrics;
   if (!hero) {
@@ -60,7 +60,7 @@ export function KeyMetrics({ state }: { state: StatsData }) {
   return (
     <section
       className="flex flex-col gap-4"
-      aria-label={t('overviewTab.keyMetrics')}
+      aria-label={t('studio:overviewTab.keyMetrics')}
     >
       <StudioPanel
         className={cn(
@@ -135,38 +135,40 @@ export function KeyMetrics({ state }: { state: StatsData }) {
 }
 
 export function EngagementSection({ state }: { state: StatsData }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const { engagementEntries, grant } = state;
   return (
     <div className="flex flex-col gap-3">
       <StudioPanel
-        title={t('overviewTab.engagementUnits')}
-        description={t('overviewTab.engagementDescription')}
+        title={t('studio:overviewTab.engagementUnits')}
+        description={t('studio:overviewTab.engagementDescription')}
       >
         <EngagementUnitList entries={engagementEntries} />
         <div className="border-border mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-4 text-sm">
           <span className="text-foreground-secondary">
             {grant?.eligible
-              ? t('overviewTab.estimatedGrantShare', { year: grant.year })
-              : t('overviewTab.grantProgress', {
+              ? t('studio:overviewTab.estimatedGrantShare', {
+                  year: grant.year,
+                })
+              : t('studio:overviewTab.grantProgress', {
                   year: grant?.year ?? new Date().getFullYear(),
                 })}
           </span>
           <strong>
             {grant?.eligible
               ? `€${((grant.estimateCents ?? 0) / 100).toFixed(2)}`
-              : t('overviewTab.units', { count: grant?.units ?? 0 })}
+              : t('studio:overviewTab.units', { count: grant?.units ?? 0 })}
           </strong>
         </div>
       </StudioPanel>
 
       <p className="text-foreground-secondary text-xs">
-        {t('overviewTab.payoutsUnder')}{' '}
+        {t('studio:overviewTab.payoutsUnder')}{' '}
         <Link
           to="/studio/audience"
           className="underline-offset-2 hover:underline"
         >
-          {t('overviewTab.revenue')}
+          {t('studio:overviewTab.revenue')}
         </Link>
         .
       </p>

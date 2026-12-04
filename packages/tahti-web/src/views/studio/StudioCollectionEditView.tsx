@@ -39,7 +39,7 @@ export function collectionEditTab(value: unknown): CollectionEditTab {
 }
 
 export function StudioCollectionEditView({ slug }: { slug: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as {
     edit?: true;
@@ -119,13 +119,15 @@ export function StudioCollectionEditView({ slug }: { slug: string }) {
       <div className="studio-page-layout flex w-full flex-col gap-6 px-1 py-2">
         <div className="relative flex flex-col gap-6">
           <Tooltip
-            content={t('studioCollectionEditView.backToCollections')}
+            content={t('studio:studioCollectionEditView.backToCollections')}
             side="right"
             wrapperClassName={backButtonCornerClassName}
           >
             <BackButtonLink
               to="/studio/collections"
-              aria-label={t('studioCollectionEditView.backToCollections')}
+              aria-label={t(
+                'studio:studioCollectionEditView.backToCollections',
+              )}
             />
           </Tooltip>
           {!col && loadError ? (
@@ -175,24 +177,24 @@ export function StudioCollectionEditView({ slug }: { slug: string }) {
                   items={[
                     {
                       id: 'tracks',
-                      label: t('studioCollectionEditView.tracks'),
+                      label: t('studio:studioCollectionEditView.tracks'),
                       icon: <ListMusicIcon size={14} />,
                       content: tracksContent,
                     },
                     {
                       id: 'details',
-                      label: t('collectionDetails.details'),
+                      label: t('studio:collectionDetails.details'),
                       icon: <SlidersHorizontalIcon size={14} />,
                       content: <DetailsPanel state={state} />,
                     },
                     {
                       id: 'artwork',
-                      label: t('studioCollectionEditView.artwork'),
+                      label: t('studio:studioCollectionEditView.artwork'),
                       icon: <ImageIcon size={14} />,
                       content: (
                         <div className="flex flex-col gap-4">
                           <p className="text-foreground-secondary text-sm">
-                            {t('studioCollectionEditView.artworkHint')}
+                            {t('studio:studioCollectionEditView.artworkHint')}
                           </p>
                           <TextLayerPanel slug={slug} />
                         </div>
@@ -200,7 +202,7 @@ export function StudioCollectionEditView({ slug }: { slug: string }) {
                     },
                     {
                       id: 'sharing',
-                      label: t('studioCollectionEditView.sharing'),
+                      label: t('studio:studioCollectionEditView.sharing'),
                       icon: <Share2Icon size={14} />,
                       content: <SharingPanel state={state} />,
                     },

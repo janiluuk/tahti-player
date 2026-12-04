@@ -158,6 +158,35 @@ describe('PostDialog - new post', () => {
     );
   });
 
+  it('does not keep an original when the image upload is mocked without a key', async () => {
+    createArtistPost.mockResolvedValue({ ok: true, data: basePost });
+    uploadArtistPostImage.mockResolvedValue({
+      ok: true,
+      data: basePost,
+      key: null,
+    });
+    await renderDialog();
+
+    await change('Body', 'With a photo');
+    await act(async () => {
+      fireEvent.change(
+        document.querySelector('input[type="file"]') as HTMLInputElement,
+        {
+          target: {
+            files: [new File(['x'], 'photo.jpg', { type: 'image/jpeg' })],
+          },
+        },
+      );
+    });
+    await confirmImageCrop();
+    await act(async () =>
+      fireEvent.click(screen.getByRole('button', { name: 'Publish' })),
+    );
+
+    expect(uploadArtistPostImage).toHaveBeenCalled();
+    expect(originals.saveImageOriginal).not.toHaveBeenCalled();
+  });
+
   it('sends a News category, and leaves the default Story out', async () => {
     createArtistPost.mockResolvedValue({ ok: true, data: basePost });
     await renderDialog();

@@ -64,7 +64,7 @@ import {
 import { GuidesTab } from './GuidesTab';
 
 export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [open, setOpen] = useState(false);
   const [catalog, setCatalog] = useState<ReleaseCatalog | null>(null);
   const [form, setForm] = useState<CatalogForm | null>(null);
@@ -159,7 +159,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
         setBilling(b.data);
       })
       .catch(() => {
-        setCatalogError(t('releaseOpsPanelBatch31.couldNotLoadDetails'));
+        setCatalogError(t('studio:releaseOpsPanelBatch31.couldNotLoadDetails'));
         toast.error(i18n.t('web:toasts.couldNotLoadDistributionDetails'));
       })
       .finally(() => setLoading(false));
@@ -244,7 +244,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
         }
         return;
       }
-      toast.success(t('releaseOpsPanelBatch31.queuedForDistribution'));
+      toast.success(t('studio:releaseOpsPanelBatch31.queuedForDistribution'));
       setCatalog((prev) =>
         prev ? { ...prev, revelatorStatus: r.data.revelatorStatus } : prev,
       );
@@ -299,8 +299,8 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
       await navigator.clipboard.writeText(text);
       toast.success(
         mode === 'musicbrainz'
-          ? t('releaseOpsPanelStates.musicbrainzPrefillCopied')
-          : t('releaseOpsPanelStates.discogsPrefillCopied'),
+          ? t('studio:releaseOpsPanelStates.musicbrainzPrefillCopied')
+          : t('studio:releaseOpsPanelStates.discogsPrefillCopied'),
       );
     } catch {
       toast.error(i18n.t('web:toasts.couldNotReadExportPack'));
@@ -330,10 +330,10 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
 
       <div>
         <p className="mb-2 text-xs font-medium" aria-hidden>
-          {t('releaseOps.catalogMethods')}
+          {t('studio:releaseOps.catalogMethods')}
         </p>
         <SelectableTiles
-          aria-label={t('releaseOps.catalogMethods')}
+          aria-label={t('studio:releaseOps.catalogMethods')}
           multiple
           items={catalogMethodTiles(t)}
           selected={[...activeMethods]}
@@ -342,7 +342,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
         />
         {activeMethods.size === 0 ? (
           <InlineError announce={false} textSize="xs" className="mt-2">
-            {t('releaseOps.selectAtLeastOneCatalog')}
+            {t('studio:releaseOps.selectAtLeastOneCatalog')}
           </InlineError>
         ) : null}
       </div>
@@ -352,7 +352,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
           <Input
             inputMode="numeric"
             spellCheck={false}
-            label={t('releaseOps.upcEan')}
+            label={t('studio:releaseOps.upcEan')}
             value={form?.upc ?? ''}
             disabled={busy}
             onChange={(e) =>
@@ -365,7 +365,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
         {activeMethods.has('musicbrainz') && (
           <>
             <Input
-              label={t('releaseOps.musicbrainzReleaseMbid')}
+              label={t('studio:releaseOps.musicbrainzReleaseMbid')}
               value={form?.musicbrainzReleaseId ?? ''}
               disabled={busy}
               onChange={(e) =>
@@ -377,7 +377,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
               }
             />
             <Input
-              label={t('releaseOps.musicbrainzArtistMbid')}
+              label={t('studio:releaseOps.musicbrainzArtistMbid')}
               value={form?.musicbrainzArtistId ?? ''}
               disabled={busy}
               onChange={(e) =>
@@ -394,7 +394,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
           <Input
             inputMode="numeric"
             spellCheck={false}
-            label={t('releaseOps.discogsReleaseId')}
+            label={t('studio:releaseOps.discogsReleaseId')}
             value={form?.discogsReleaseId ?? ''}
             disabled={busy}
             onChange={(e) =>
@@ -413,10 +413,10 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
                 key={key}
                 label={
                   key === 'pLine'
-                    ? t('releaseOpsPanelBatch31.pLine')
+                    ? t('studio:releaseOpsPanelBatch31.pLine')
                     : key === 'cLine'
-                      ? t('releaseOpsPanelStates.cLine')
-                      : t('releaseOpsPanelStates.labelImprint')
+                      ? t('studio:releaseOpsPanelStates.cLine')
+                      : t('studio:releaseOpsPanelStates.labelImprint')
                 }
                 value={form?.[key] ?? ''}
                 disabled={busy}
@@ -439,7 +439,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
         <SaveButton
           saving={busy}
           disabled={activeMethods.size === 0}
-          label={t('releaseOps.saveCatalog')}
+          label={t('studio:releaseOps.saveCatalog')}
           onClick={saveCatalog}
         />
         <Button
@@ -449,7 +449,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
           onClick={() => void runExport('download')}
         >
           <DownloadIcon size={14} aria-hidden className="mr-1.5" />
-          {t('releaseOps.exportJson')}
+          {t('studio:releaseOps.exportJson')}
         </Button>
         <Button
           size="sm"
@@ -458,14 +458,14 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
           onClick={() => void runExport('musicbrainz')}
         >
           <CopyIcon size={14} aria-hidden className="mr-1.5" />
-          {t('releaseOps.copyMusicbrainzPrefill')}
+          {t('studio:releaseOps.copyMusicbrainzPrefill')}
         </Button>
         <ExternalLink
           href={MUSICBRAINZ_SUBMIT_URL}
           showIcon
           className="text-foreground-secondary text-xs"
         >
-          {t('releaseOps.addOnMusicbrainz')}
+          {t('studio:releaseOps.addOnMusicbrainz')}
         </ExternalLink>
         <Button
           size="sm"
@@ -474,14 +474,14 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
           onClick={() => void runExport('discogs')}
         >
           <CopyIcon size={14} aria-hidden className="mr-1.5" />
-          {t('releaseOps.copyDiscogsPrefill')}
+          {t('studio:releaseOps.copyDiscogsPrefill')}
         </Button>
         <ExternalLink
           href={DISCOGS_SUBMIT_URL}
           showIcon
           className="text-foreground-secondary text-xs"
         >
-          {t('releaseOps.searchOnDiscogs')}
+          {t('studio:releaseOps.searchOnDiscogs')}
         </ExternalLink>
       </div>
     </div>
@@ -560,11 +560,11 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
             onClick={() => setOpen(!open)}
           >
             {checklist.length > 0
-              ? t('releaseOpsPanel.releaseOpsProgress', {
+              ? t('studio:releaseOpsPanel.releaseOpsProgress', {
                   done: doneCount,
                   total: checklist.length,
                 })
-              : t('releaseOpsPanel.releaseOps')}
+              : t('studio:releaseOpsPanel.releaseOps')}
             {open ? (
               <ChevronUpIcon size={14} aria-hidden className="ml-1" />
             ) : (
@@ -595,19 +595,19 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
             items={[
               {
                 id: 'catalog',
-                label: t('releaseOpsPanel.catalogCredits'),
+                label: t('studio:releaseOpsPanel.catalogCredits'),
                 icon: <BookOpenIcon size={14} />,
                 content: catalogTab,
               },
               {
                 id: 'delivery',
-                label: t('releaseOpsPanel.deliveryRoyalties'),
+                label: t('studio:releaseOpsPanel.deliveryRoyalties'),
                 icon: <LinkIcon size={14} />,
                 content: deliveryTab,
               },
               {
                 id: 'guides',
-                label: t('releaseOpsPanel.guides'),
+                label: t('studio:releaseOpsPanel.guides'),
                 icon: <BookOpenIcon size={14} />,
                 content: guidesTab,
               },

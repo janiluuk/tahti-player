@@ -107,9 +107,17 @@ files, 72-118 s), so it is not one story. Neither a newer Chromium nor the
 two flags fixed it; no fix shipped. The chunked runner (`run-plays.mjs`, 50
 files per session) stays the mitigation.
 
+## Runner defaults (2026-12-03, next-30)
+
+`run-plays.mjs` now validates its numbers (exit 2 on a bad value), takes
+`--retries <n>` (default 1, drop-only) and the `STORYBOOK_PLAYS_CHUNK` /
+`_JOBS` / `_RETRIES` env defaults, and warns above 60 files per session.
+Documented in `docs/agent/TESTING.md`.
+
 ## Next
 
 - [ ] Record Chrome's own log at the drop (`--enable-logging=stderr --v=1`
       via `STORYBOOK_CHROMIUM_ARGS`) to see which side closes the sockets.
-- [ ] Try a run on Linux CI with the census (`node scripts/census-plays.mjs src/tahti-web`)
-      to compare the heap curve with the Mac.
+- [ ] Try a run on Linux CI with the census to compare the heap curve with the
+      Mac: run the manual **Storybook census** workflow
+      (`.github/workflows/storybook-census.yml`, workflow_dispatch, uploads the CSV).

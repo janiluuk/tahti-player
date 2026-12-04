@@ -53,5 +53,7 @@ pub fn watch(app: tauri::AppHandle, pool: SqlitePool) {
 #[tauri::command]
 #[specta::specta]
 pub async fn library_change_version(app: tauri::AppHandle) -> Result<LibraryChangeVersion, String> {
-    Ok(LibraryChangeVersion { version: change_version(&pool(&app).await?).await? })
+    Ok(LibraryChangeVersion {
+        version: change_version(&pool(&app).await?).await?,
+    })
 }

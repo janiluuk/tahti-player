@@ -16,7 +16,7 @@ import { UpcomingShowsSection } from './home/UpcomingShowsSection';
 import { useStudioHome } from './home/useStudioHome';
 
 export function StudioHomeView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const state = useStudioHome();
   const {
     user,
@@ -36,14 +36,14 @@ export function StudioHomeView() {
     <StudioGate requireChannel={false}>
       <div className="studio-page-layout flex min-w-0 flex-col gap-6">
         <ViewShell
-          title={t('studioHomeView.studio')}
+          title={t('studio:studioHomeView.studio')}
           classes={{ root: '@container px-0 pt-0', content: 'gap-6' }}
         >
           <div className="flex flex-wrap items-center justify-between gap-4">
             {user ? (
               <div
                 role="group"
-                aria-label={t('studioHomeView.accountStatus')}
+                aria-label={t('studio:studioHomeView.accountStatus')}
                 className="flex flex-wrap items-center gap-2"
               >
                 <Badge variant="pill" color="purple">
@@ -54,8 +54,8 @@ export function StudioHomeView() {
                   color={user.isMember ? 'green' : 'secondary'}
                 >
                   {user.isMember
-                    ? t('studioHomeViewStates.member')
-                    : t('studioHomeViewStates.communityAccount')}
+                    ? t('studio:studioHomeViewStates.member')
+                    : t('studio:studioHomeViewStates.communityAccount')}
                 </Badge>
               </div>
             ) : null}
@@ -63,7 +63,7 @@ export function StudioHomeView() {
               <div className="flex flex-wrap gap-2">
                 <ButtonLink to="/studio/upload" size="sm">
                   <UploadCloudIcon size={16} aria-hidden className="mr-2" />
-                  {t('studioHomeGrid.upload')}
+                  {t('studio:studioHomeGrid.upload')}
                 </ButtonLink>
                 <ButtonLink
                   to="/studio/releases"
@@ -72,11 +72,11 @@ export function StudioHomeView() {
                   variant="tertiary"
                 >
                   <PlusIcon size={16} aria-hidden className="mr-2" />
-                  {t('librarySmartLinksView.createRelease')}
+                  {t('studio:librarySmartLinksView.createRelease')}
                 </ButtonLink>
                 <ButtonLink to="/studio/go-live" size="sm" variant="tertiary">
                   <RadioIcon size={16} aria-hidden className="mr-2" />
-                  {t('studioHub.goLive')}
+                  {t('studio:studioHub.goLive')}
                 </ButtonLink>
               </div>
             ) : null}
@@ -84,10 +84,10 @@ export function StudioHomeView() {
           {!channel ? (
             <div className="flex flex-col items-start gap-3">
               <p className="text-foreground-secondary text-sm">
-                {t('studioHomeView.createChannelToUnlock')}
+                {t('studio:studioHomeView.createChannelToUnlock')}
               </p>
               <Button type="button" size="sm" onClick={openChannelSetup}>
-                {t('studioHomeView.createYourChannel')}
+                {t('studio:studioHomeView.createYourChannel')}
               </Button>
             </div>
           ) : null}
@@ -100,21 +100,23 @@ export function StudioHomeView() {
                 <div className="flex min-w-0 flex-col gap-6">
                   <RecentActivitySection />
                   {showBroadcasts ? (
-                    <Group title={t('studioHub.recentBroadcasts')}>
+                    <Group title={t('studio:studioHub.recentBroadcasts')}>
                       {broadcastsError && recentBroadcasts.length === 0 ? (
                         <PageError
-                          title={t('studioHub.broadcastsLoadError')}
+                          title={t('studio:studioHub.broadcastsLoadError')}
                           description={broadcastsError}
                           onRetry={reloadOverview}
                         />
                       ) : recentBroadcasts.length === 0 ? (
                         <PageEmpty
                           className="border-border rounded-xl border"
-                          title={t('studioHub.noBroadcastsTitle')}
-                          description={t('studioHub.noBroadcastsDescription')}
+                          title={t('studio:studioHub.noBroadcastsTitle')}
+                          description={t(
+                            'studio:studioHub.noBroadcastsDescription',
+                          )}
                           action={
                             <ButtonLink to="/studio/go-live">
-                              {t('studioHub.goLive')}
+                              {t('studio:studioHub.goLive')}
                             </ButtonLink>
                           }
                         />
@@ -133,7 +135,7 @@ export function StudioHomeView() {
                               to="/studio/recordings"
                               className="text-foreground-secondary text-xs underline-offset-2 hover:underline"
                             >
-                              {t('studioHub.viewAllRecordings')}
+                              {t('studio:studioHub.viewAllRecordings')}
                             </Link>
                           </div>
                         </div>

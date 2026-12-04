@@ -173,6 +173,18 @@ pnpm exec vitest --project storybook --no-file-parallelism \
 pnpm tahti-ops test storybook -- src/tahti-web/Admin
 ```
 
+Runner defaults (`packages/storybook/scripts/run-plays.mjs`, what `pnpm test:stories`
+and CI use): **50 files per Chromium session** (`--chunk`, warns above 60),
+**2 chunks at a time** (`--jobs`; CI uses 1), **1 retry** (`--retries`) that
+fires only when the browser connection dropped and no story failed, so a real
+play failure is never retried. Override per machine with
+`STORYBOOK_PLAYS_CHUNK`, `STORYBOOK_PLAYS_JOBS`, `STORYBOOK_PLAYS_RETRIES`;
+the flags win over the env. Invalid values fail fast with exit code 2. To
+compare heap/socket growth in one session, `pnpm --filter @tahti-player/storybook
+test:plays:census src/tahti-web/S` (CDP census, writes `census.csv`); the
+manual **Storybook census** workflow (`storybook-census.yml`, workflow_dispatch
+only, non-blocking) runs it on Linux CI and uploads the CSV.
+
 CI shards (~50 files) plus one retry; Chromium launches with
 `--disable-dev-shm-usage` (see `packages/storybook/vitest.config.ts`) so small
 `/dev/shm` runners do not kill the renderer mid-run.

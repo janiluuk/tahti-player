@@ -11,12 +11,12 @@ import type { StudioHomeState } from './useStudioHome';
 /** The programme itself is the Broadcast agenda; Home only says what is next
  * and links there, so there is one list to keep in sync. */
 export function UpcomingShowsSection({ state }: { state: StudioHomeState }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const { upcomingShows, scheduleError, reloadOverview } = state;
 
   if (scheduleError && upcomingShows.length === 0) {
     return (
-      <Group title={t('upcomingShowsSection.upcomingShows')}>
+      <Group title={t('studio:upcomingShowsSection.upcomingShows')}>
         <PageError
           title={t('loadErrors.couldNotLoadUpcomingShows')}
           description={scheduleError}
@@ -32,7 +32,7 @@ export function UpcomingShowsSection({ state }: { state: StudioHomeState }) {
   }
 
   return (
-    <Group title={t('upcomingShowsSection.upcomingShows')}>
+    <Group title={t('studio:upcomingShowsSection.upcomingShows')}>
       <div
         className="border-border flex flex-wrap items-center gap-3 rounded-xl border px-4 py-3"
         data-testid="studio-home-next-show"
@@ -42,21 +42,21 @@ export function UpcomingShowsSection({ state }: { state: StudioHomeState }) {
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-bold">
-            {t('upcomingShowsSection.nextUp', { title: next.title })}
+            {t('studio:upcomingShowsSection.nextUp', { title: next.title })}
           </p>
           <p className="text-foreground-secondary text-xs">
             <time dateTime={next.startAt}>
               {formatScheduleWindow(next.startAt)}
             </time>
             {upcomingShows.length > 1
-              ? ` · ${t('upcomingShowsSection.moreComingUp', {
+              ? ` · ${t('studio:upcomingShowsSection.moreComingUp', {
                   count: upcomingShows.length - 1,
                 })}`
               : ''}
           </p>
         </div>
         <ButtonLink to="/studio/broadcast" size="sm" variant="secondary">
-          {t('upcomingShowsSection.openAgenda')}
+          {t('studio:upcomingShowsSection.openAgenda')}
         </ButtonLink>
       </div>
     </Group>

@@ -49,7 +49,7 @@ function releaseTargets(release: StudioRelease): Array<[string, string]> {
 }
 
 export function StudioSmartLinksView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const snapshot = useSnapshotFetch<StudioRelease[]>(
     'library-smart-links',
     async () => apiResult(await fetchStudioReleases()).releases,
@@ -102,7 +102,7 @@ export function StudioSmartLinksView() {
           classes={{ root: 'px-0 pt-0' }}
           actions={
             <ButtonLink to="/studio/releases" size="sm">
-              {t('librarySmartLinksView.newRelease')}
+              {t('studio:librarySmartLinksView.newRelease')}
             </ButtonLink>
           }
         >
@@ -127,7 +127,7 @@ export function StudioSmartLinksView() {
                     size="sm"
                     variant="secondary"
                   >
-                    {t('librarySmartLinksView.createRelease')}
+                    {t('studio:librarySmartLinksView.createRelease')}
                   </ButtonLink>
                 }
               />
@@ -148,7 +148,7 @@ export function StudioSmartLinksView() {
                       selected={dspFilter}
                       onChange={setDspFilter}
                       aria-label={t(
-                        'librarySmartLinksView.filterSmartlinksByPlatform',
+                        'studio:librarySmartLinksView.filterSmartlinksByPlatform',
                       )}
                     />
                   ) : null}
@@ -156,7 +156,7 @@ export function StudioSmartLinksView() {
                     <LibrarySortSelect
                       value={sort}
                       onChange={setSort}
-                      label={t('librarySmartLinksView.sortSmartlinks')}
+                      label={t('studio:librarySmartLinksView.sortSmartlinks')}
                     />
                   ) : null}
                 </LibrarySectionToolbar>
@@ -200,14 +200,14 @@ export function StudioSmartLinksView() {
                                 {releaseTypeLabel(release.type, t)} ·{' '}
                                 {releaseStateLabel(release.state, t)}
                                 {typeof release._count?.tracks === 'number'
-                                  ? ` · ${t('librarySmartLinksView.trackCount', { count: release._count.tracks })}`
+                                  ? ` · ${t('studio:librarySmartLinksView.trackCount', { count: release._count.tracks })}`
                                   : ''}
                               </>
                             }
                             meta={
                               <>
                                 {targets.length > 0
-                                  ? t('librarySmartLinksView.dspLinks', {
+                                  ? t('studio:librarySmartLinksView.dspLinks', {
                                       count: targets.length,
                                       names: targets
                                         .map(([provider]) =>
@@ -215,15 +215,20 @@ export function StudioSmartLinksView() {
                                         )
                                         .join(', '),
                                     })
-                                  : t('librarySmartLinksView.noDspLinks')}
+                                  : t(
+                                      'studio:librarySmartLinksView.noDspLinks',
+                                    )}
                                 {typeof release.smartLinkViewCount === 'number'
-                                  ? ` · ${t('librarySmartLinksView.viewCount', {
-                                      count: release.smartLinkViewCount,
-                                      views:
-                                        release.smartLinkViewCount.toLocaleString(
-                                          dateLocaleTag(),
-                                        ),
-                                    })}`
+                                  ? ` · ${t(
+                                      'studio:librarySmartLinksView.viewCount',
+                                      {
+                                        count: release.smartLinkViewCount,
+                                        views:
+                                          release.smartLinkViewCount.toLocaleString(
+                                            dateLocaleTag(),
+                                          ),
+                                      },
+                                    )}`
                                   : ''}
                               </>
                             }
@@ -235,11 +240,11 @@ export function StudioSmartLinksView() {
                                   size="sm"
                                   variant="secondary"
                                 >
-                                  {t('librarySmartLinksView.manage')}
+                                  {t('studio:librarySmartLinksView.manage')}
                                 </ButtonLink>
                                 <Tooltip
                                   content={t(
-                                    'librarySmartLinksView.openSmartlink',
+                                    'studio:librarySmartLinksView.openSmartlink',
                                   )}
                                   side="top"
                                 >
@@ -249,7 +254,7 @@ export function StudioSmartLinksView() {
                                     size="sm"
                                     variant="text"
                                     aria-label={t(
-                                      'librarySmartLinksViewLabels.openSmartlinkForTitle',
+                                      'studio:librarySmartLinksViewLabels.openSmartlinkForTitle',
                                       { title: release.title },
                                     )}
                                   >

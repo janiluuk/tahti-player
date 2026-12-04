@@ -26,18 +26,18 @@ export function statusColor(
 }
 
 const REVELATOR_STATUS_KEYS = {
-  pending: 'releaseOpsPanel.statusPending',
-  submitted: 'releaseOpsPanel.statusSubmitted',
-  delivered: 'releaseOpsPanel.statusDelivered',
-  live: 'releaseOpsPanel.statusLive',
-  failed: 'releaseOpsPanel.statusFailed',
+  pending: 'studio:releaseOpsPanel.statusPending',
+  submitted: 'studio:releaseOpsPanel.statusSubmitted',
+  delivered: 'studio:releaseOpsPanel.statusDelivered',
+  live: 'studio:releaseOpsPanel.statusLive',
+  failed: 'studio:releaseOpsPanel.statusFailed',
 } as const;
 
 /** The Revelator delivery status in the current language; no status reads
  * "Not submitted". */
 export function revelatorStatusLabel(
   status: string | null,
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'studio']>,
 ): string {
   const key =
     status &&
@@ -45,7 +45,7 @@ export function revelatorStatusLabel(
   if (key) {
     return t(key);
   }
-  return status ? status : t('releaseOpsPanel.statusNotSubmitted');
+  return status ? status : t('studio:releaseOpsPanel.statusNotSubmitted');
 }
 
 export type CatalogForm = {

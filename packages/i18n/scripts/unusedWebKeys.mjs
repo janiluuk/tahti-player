@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 
 const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/;
 const SOURCE_EXTENSIONS = /\.(ts|tsx|mts|mjs|js|jsx)$/;
@@ -46,7 +46,7 @@ export function collectKeys(value, prefix = '') {
 export function findDynamicPrefixes(source) {
   const prefixes = new Set();
   for (const match of source.matchAll(
-    /`(?:web:|admin:)?([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]*)+)\$\{/g,
+    /`(?:web:|admin:|studio:)?([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]*)+)\$\{/g,
   )) {
     prefixes.add(match[1]);
   }
@@ -69,7 +69,7 @@ export function findUnusedWebKeys({
   const dynamic = [...findDynamicPrefixes(source), ...allowlist];
   const quotedTokens = new Set();
   for (const match of source.matchAll(
-    /['"`](?:web:|admin:)?([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)+)['"`]/g,
+    /['"`](?:web:|admin:|studio:)?([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)+)['"`]/g,
   )) {
     quotedTokens.add(match[1]);
   }
@@ -107,7 +107,7 @@ export function listSourceFiles(dir) {
 
 /**
  * @param {string} repoRoot
- * @returns {string[]} unused keys qualified by namespace (`web.x`, `admin.y`)
+ * @returns {string[]} unused keys qualified by namespace (`web.x`, `admin.y`, `studio.z`)
  */
 export function reportUnusedWebKeys(repoRoot) {
   const packagesDir = join(repoRoot, 'packages');
@@ -128,10 +128,60 @@ export function reportUnusedWebKeys(repoRoot) {
   const catalogs = {
     web: JSON.parse(readFileSync(join(locales, 'en_US.json'), 'utf8')).web,
     admin: JSON.parse(readFileSync(join(locales, 'admin/en_US.json'), 'utf8')),
+    studio: JSON.parse(
+      readFileSync(join(locales, 'studio/en_US.json'), 'utf8'),
+    ),
   };
   return Object.entries(catalogs).flatMap(([namespace, catalog]) =>
     findUnusedWebKeys({ keys: collectKeys(catalog), source }).map(
       (key) => `${namespace}.${key}`,
     ),
   );
+}
+
+const STUDIO_SOURCE =
+  /^packages\/tahti-web\/src\/(views\/studio\/|api\/studio\/)/;
+
+/**
+ * `studio:` keys a source file under `files` mentions. A key used outside
+ * the Studio source dirs only works if that surface loads the namespace
+ * first, so each such file has to be listed on purpose.
+ *
+ * @param {Record<string, string>} files repo-relative path -> source
+ * @returns {string[]} paths outside Studio sources that use `studio:` keys
+ */
+export function findStudioKeyUsesOutsideStudio(files) {
+  return Object.entries(files)
+    .filter(
+      ([path, source]) =>
+        !STUDIO_SOURCE.test(path) &&
+        !/\.(test|spec|stories)\.(ts|tsx)$/.test(path) &&
+        /['"`]studio:[A-Za-z0-9_]+\./.test(source),
+    )
+    .map(([path]) => path)
+    .sort();
+}
+
+/**
+ * @param {string} repoRoot
+ * @returns {string[]}
+ */
+export function listStudioKeyUsesOutsideStudio(repoRoot) {
+  const packagesDir = join(repoRoot, 'packages');
+  const files = {};
+  for (const name of readdirSync(packagesDir)) {
+    const dir = join(packagesDir, name, 'src');
+    try {
+      if (!statSync(dir).isDirectory()) {
+        continue;
+      }
+    } catch {
+      continue;
+    }
+    for (const file of listSourceFiles(dir)) {
+      const path = relative(repoRoot, file).split('\\').join('/');
+      files[path] = readFileSync(file, 'utf8');
+    }
+  }
+  return findStudioKeyUsesOutsideStudio(files);
 }

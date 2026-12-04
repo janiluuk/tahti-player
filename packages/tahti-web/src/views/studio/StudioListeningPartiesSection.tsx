@@ -35,7 +35,7 @@ import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
 /** The listening-parties filter of Studio → Broadcast → Schedule
  * (`?show=parties`). */
 export function StudioListeningPartiesSection() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [pendingCancel, setPendingCancel] =
     useState<ListeningPartySummaryDto | null>(null);
 
@@ -44,16 +44,19 @@ export function StudioListeningPartiesSection() {
     { label: string; color: 'green' | 'blue' | 'secondary' | 'red' }
   > = {
     SCHEDULED: {
-      label: t('studioListeningParties.stateScheduled'),
+      label: t('studio:studioListeningParties.stateScheduled'),
       color: 'blue',
     },
-    LIVE: { label: t('studioListeningParties.stateLive'), color: 'green' },
+    LIVE: {
+      label: t('studio:studioListeningParties.stateLive'),
+      color: 'green',
+    },
     ENDED: {
-      label: t('studioListeningParties.stateEnded'),
+      label: t('studio:studioListeningParties.stateEnded'),
       color: 'secondary',
     },
     CANCELED: {
-      label: t('studioListeningParties.stateCanceled'),
+      label: t('studio:studioListeningParties.stateCanceled'),
       color: 'red',
     },
   };
@@ -105,12 +108,12 @@ export function StudioListeningPartiesSection() {
     withCreate = false,
   ) => {
     if (loading) {
-      return <PageLoading label={t('studioListeningParties.loading')} />;
+      return <PageLoading label={t('studio:studioListeningParties.loading')} />;
     }
     if (error && parties.length === 0) {
       return (
         <PageError
-          title={t('studioListeningParties.loadError')}
+          title={t('studio:studioListeningParties.loadError')}
           description={error}
           onRetry={reload}
         />
@@ -128,7 +131,7 @@ export function StudioListeningPartiesSection() {
                 variant="secondary"
               >
                 <CalendarPlusIcon size={16} aria-hidden />
-                {t('studioListeningParties.scheduleParty')}
+                {t('studio:studioListeningParties.scheduleParty')}
               </ButtonLink>
             ) : undefined
           }
@@ -167,7 +170,7 @@ export function StudioListeningPartiesSection() {
                   {party.state === 'SCHEDULED' && reminderCounts[party.id] ? (
                     <span className="text-foreground-secondary ml-2 inline-flex items-center gap-1 text-xs">
                       <BellIcon size={12} aria-hidden />
-                      {t('studioListeningParties.reminders', {
+                      {t('studio:studioListeningParties.reminders', {
                         count: reminderCounts[party.id],
                       })}
                     </span>
@@ -182,7 +185,7 @@ export function StudioListeningPartiesSection() {
                   variant="text"
                 >
                   <ExternalLinkIcon size={14} aria-hidden className="mr-1.5" />
-                  {t('studioListeningParties.open')}
+                  {t('studio:studioListeningParties.open')}
                 </ButtonLink>
                 {party.state === 'SCHEDULED' ? (
                   <>
@@ -191,23 +194,29 @@ export function StudioListeningPartiesSection() {
                       params={{ partyId: party.id }}
                       size="sm"
                       variant="text"
-                      aria-label={t('studioListeningParties.rescheduleAria', {
-                        title: party.release.title,
-                      })}
+                      aria-label={t(
+                        'studio:studioListeningParties.rescheduleAria',
+                        {
+                          title: party.release.title,
+                        },
+                      )}
                     >
                       <PencilIcon size={14} aria-hidden className="mr-1.5" />
-                      {t('studioListeningParties.reschedule')}
+                      {t('studio:studioListeningParties.reschedule')}
                     </ButtonLink>
                     <Button
                       size="sm"
                       variant="text"
-                      aria-label={t('studioListeningParties.cancelAria', {
-                        title: party.release.title,
-                      })}
+                      aria-label={t(
+                        'studio:studioListeningParties.cancelAria',
+                        {
+                          title: party.release.title,
+                        },
+                      )}
                       onClick={() => setPendingCancel(party)}
                     >
                       <XCircleIcon size={14} aria-hidden className="mr-1.5" />
-                      {t('studioListeningParties.cancel')}
+                      {t('studio:studioListeningParties.cancel')}
                     </Button>
                   </>
                 ) : null}
@@ -227,16 +236,18 @@ export function StudioListeningPartiesSection() {
         items={[
           {
             id: 'upcoming',
-            label: t('studioListeningParties.upcoming'),
+            label: t('studio:studioListeningParties.upcoming'),
             icon: <CalendarClockIcon size={14} />,
             content: (
               <StudioPanel
-                title={t('studioListeningParties.upcomingTitle')}
-                description={t('studioListeningParties.upcomingDescription')}
+                title={t('studio:studioListeningParties.upcomingTitle')}
+                description={t(
+                  'studio:studioListeningParties.upcomingDescription',
+                )}
               >
                 {renderList(
                   upcoming,
-                  t('studioListeningParties.emptyUpcoming'),
+                  t('studio:studioListeningParties.emptyUpcoming'),
                   true,
                 )}
               </StudioPanel>
@@ -244,11 +255,11 @@ export function StudioListeningPartiesSection() {
           },
           {
             id: 'past',
-            label: t('studioListeningParties.past'),
+            label: t('studio:studioListeningParties.past'),
             icon: <HistoryIcon size={14} />,
             content: (
-              <StudioPanel title={t('studioListeningParties.pastTitle')}>
-                {renderList(past, t('studioListeningParties.emptyPast'))}
+              <StudioPanel title={t('studio:studioListeningParties.pastTitle')}>
+                {renderList(past, t('studio:studioListeningParties.emptyPast'))}
               </StudioPanel>
             ),
           },
@@ -259,13 +270,13 @@ export function StudioListeningPartiesSection() {
         isOpen={pendingCancel !== null}
         title={
           pendingCancel
-            ? t('studioListeningParties.cancelTitle', {
+            ? t('studio:studioListeningParties.cancelTitle', {
                 title: pendingCancel.release.title,
               })
-            : t('studioListeningParties.cancelTitleFallback')
+            : t('studio:studioListeningParties.cancelTitleFallback')
         }
-        description={t('studioListeningParties.cancelDescription')}
-        confirmLabel={t('studioListeningParties.cancelConfirm')}
+        description={t('studio:studioListeningParties.cancelDescription')}
+        confirmLabel={t('studio:studioListeningParties.cancelConfirm')}
         onCancel={() => setPendingCancel(null)}
         onConfirm={() => {
           const party = pendingCancel;

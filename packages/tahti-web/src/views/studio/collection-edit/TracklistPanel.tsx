@@ -22,7 +22,7 @@ export function TracklistPanel({
   editing?: boolean;
   onAddTracks?: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     items,
     tracks,
@@ -45,8 +45,8 @@ export function TracklistPanel({
     <StudioPanel
       title={
         isAlbumLike
-          ? t('tracklistPanelStates.tracklist')
-          : t('tracklistPanelStates.items')
+          ? t('studio:tracklistPanelStates.tracklist')
+          : t('studio:tracklistPanelStates.items')
       }
       description={`${items.length} track${items.length === 1 ? '' : 's'}`}
       action={
@@ -68,11 +68,11 @@ export function TracklistPanel({
 
       {items.length === 0 ? (
         <PageEmpty
-          title={t('tracklistPanelFields.noTracksYet')}
+          title={t('studio:tracklistPanelFields.noTracksYet')}
           description={
             editing
-              ? t('tracklistPanelStates.addSoundItemsBelow')
-              : t('tracklistPanelStates.clickEditToAddTracks')
+              ? t('studio:tracklistPanelStates.addSoundItemsBelow')
+              : t('studio:tracklistPanelStates.clickEditToAddTracks')
           }
           action={
             onAddTracks ? (

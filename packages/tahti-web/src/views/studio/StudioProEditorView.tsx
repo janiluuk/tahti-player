@@ -67,21 +67,23 @@ export function StudioProEditorView({ soundId }: { soundId: string }) {
 }
 
 function ProEditor({ soundId }: { soundId: string }) {
-  const { t } = useTranslation('web');
-  const defaultVersionLabel = t('studioProEditorViewLeftovers.editedMix');
+  const { t } = useTranslation(['web', 'studio']);
+  const defaultVersionLabel = t(
+    'studio:studioProEditorViewLeftovers.editedMix',
+  );
   const multitrackBounceLabel = t(
-    'studioProEditorViewLeftovers.multitrackBounce',
+    'studio:studioProEditorViewLeftovers.multitrackBounce',
   );
   const editorModeOptions = useMemo(
     () =>
       [
         {
           id: 'trim' as const,
-          label: t('studioProEditorViewLeftovers.trimEffects'),
+          label: t('studio:studioProEditorViewLeftovers.trimEffects'),
         },
         {
           id: 'multitrack' as const,
-          label: t('studioProEditorViewLeftovers.multitrackViz'),
+          label: t('studio:studioProEditorViewLeftovers.multitrackViz'),
         },
       ] as const,
     [t],
@@ -247,13 +249,13 @@ function ProEditor({ soundId }: { soundId: string }) {
           const text =
             version.status === 'READY'
               ? version.isActive
-                ? t('studioProEditorViewBatch30.versionReadyLive', {
+                ? t('studio:studioProEditorViewBatch30.versionReadyLive', {
                     number: version.versionNumber,
                   })
-                : t('studioProEditorViewBatch30.versionReadyInactive', {
+                : t('studio:studioProEditorViewBatch30.versionReadyInactive', {
                     number: version.versionNumber,
                   })
-              : t('studioProEditorViewBatch30.versionFailed', {
+              : t('studio:studioProEditorViewBatch30.versionFailed', {
                   number: version.versionNumber,
                 });
           setMessage(text);
@@ -340,15 +342,15 @@ function ProEditor({ soundId }: { soundId: string }) {
       if (result.status === 'PENDING' || result.status === 'PROCESSING') {
         setRenderPendingVersionId(result.versionId);
         text = activate
-          ? t('studioProEditorViewBatch30.renderingLive')
-          : t('studioProEditorViewBatch30.renderingNewRevision');
+          ? t('studio:studioProEditorViewBatch30.renderingLive')
+          : t('studio:studioProEditorViewBatch30.renderingNewRevision');
       } else {
         text = activate
-          ? t('studioProEditorViewBatch30.renderStartedLive', {
+          ? t('studio:studioProEditorViewBatch30.renderStartedLive', {
               versionId: result.versionId,
               status: result.status.toLowerCase(),
             })
-          : t('studioProEditorViewBatch30.savedAsNewRevision', {
+          : t('studio:studioProEditorViewBatch30.savedAsNewRevision', {
               versionId: result.versionId,
               status: result.status.toLowerCase(),
             });
@@ -376,13 +378,13 @@ function ProEditor({ soundId }: { soundId: string }) {
             search={{ edit: true }}
             className="text-foreground-secondary hover:underline"
           >
-            {t('proEditor.metadata')}
+            {t('studio:proEditor.metadata')}
           </Link>
           <Link
             to="/studio/editor"
             className="text-foreground-secondary hover:underline"
           >
-            {t('proEditor.projects')}
+            {t('studio:proEditor.projects')}
           </Link>
           {masteringEnabled && (
             <Link
@@ -390,24 +392,24 @@ function ProEditor({ soundId }: { soundId: string }) {
               params={{ id: soundId }}
               className="text-foreground-secondary hover:underline"
             >
-              {t('proEditor.mastering')}
+              {t('studio:proEditor.mastering')}
             </Link>
           )}
         </div>
 
         <ViewShell
-          title={title || t('studioProEditorViewBatch30.proEditor')}
+          title={title || t('studio:studioProEditorViewBatch30.proEditor')}
           classes={{ root: 'px-0 pt-0' }}
         >
           <ClientCapabilityNotice
             kind="partial"
-            title={t('proEditor.studioEditor')}
+            title={t('studio:proEditor.studioEditor')}
           >
-            {t('studioProEditorViewBatch30.capabilityNotice')}
+            {t('studio:studioProEditorViewBatch30.capabilityNotice')}
           </ClientCapabilityNotice>
 
           <SegmentedControl
-            aria-label={t('proEditor.editorMode')}
+            aria-label={t('studio:proEditor.editorMode')}
             className="w-fit"
             options={editorModeOptions}
             value={editorMode}
@@ -472,15 +474,21 @@ function ProEditor({ soundId }: { soundId: string }) {
                       );
                       if (uploaded.ok) {
                         toast.success(
-                          t('studioProEditorViewBatch30.bounceUploaded', {
-                            number: uploaded.versionNumber,
-                          }),
+                          t(
+                            'studio:studioProEditorViewBatch30.bounceUploaded',
+                            {
+                              number: uploaded.versionNumber,
+                            },
+                          ),
                         );
                         setMessage(
-                          t('studioProEditorViewBatch30.bounceUploadedStatus', {
-                            number: uploaded.versionNumber,
-                            status: uploaded.status,
-                          }),
+                          t(
+                            'studio:studioProEditorViewBatch30.bounceUploadedStatus',
+                            {
+                              number: uploaded.versionNumber,
+                              status: uploaded.status,
+                            },
+                          ),
                         );
                       } else {
                         toast.error(uploaded.error);
@@ -509,7 +517,7 @@ function ProEditor({ soundId }: { soundId: string }) {
                       }
                     />
 
-                    <StudioPanel title={t('proEditor.export')}>
+                    <StudioPanel title={t('studio:proEditor.export')}>
                       <form
                         className="flex flex-col gap-3"
                         onSubmit={(event) => {
@@ -518,7 +526,7 @@ function ProEditor({ soundId }: { soundId: string }) {
                         }}
                       >
                         <Input
-                          label={t('proEditor.versionLabel')}
+                          label={t('studio:proEditor.versionLabel')}
                           value={versionLabel}
                           onChange={(e) => setVersionLabel(e.target.value)}
                         />
@@ -534,11 +542,11 @@ function ProEditor({ soundId }: { soundId: string }) {
                               aria-hidden
                               className="mr-1.5"
                             />
-                            {t('proEditor.renderVersion')}
+                            {t('studio:proEditor.renderVersion')}
                           </Button>
                           <SaveButton
                             saving={busy}
-                            label={t('proEditor.saveDraft')}
+                            label={t('studio:proEditor.saveDraft')}
                             type="submit"
                           />
                         </div>
@@ -571,26 +579,28 @@ function ProEditor({ soundId }: { soundId: string }) {
                     soundId={soundId}
                     onAdded={setVersionLabel}
                   />
-                  <StudioPanel title={t('proEditor.multitrackSession')}>
+                  <StudioPanel title={t('studio:proEditor.multitrackSession')}>
                     <div className="flex flex-col gap-3">
                       <p
                         className="text-foreground-secondary text-sm"
                         role="status"
                       >
                         {sessionSync === 'synced'
-                          ? t('studioProEditorViewBatch30.sessionSynced')
+                          ? t('studio:studioProEditorViewBatch30.sessionSynced')
                           : sessionSync === 'syncing'
-                            ? t('studioProEditorViewBatch30.syncingSession')
+                            ? t(
+                                'studio:studioProEditorViewBatch30.syncingSession',
+                              )
                             : sessionSync === 'local'
                               ? t(
-                                  'studioProEditorViewStates.localOnlyServerSyncUnavailable',
+                                  'studio:studioProEditorViewStates.localOnlyServerSyncUnavailable',
                                 )
                               : t(
-                                  'studioProEditorViewStates.openMultitrackToLinkAn',
+                                  'studio:studioProEditorViewStates.openMultitrackToLinkAn',
                                 )}
                       </p>
                       <Input
-                        label={t('proEditor.versionLabel')}
+                        label={t('studio:proEditor.versionLabel')}
                         value={versionLabel}
                         onChange={(e) => setVersionLabel(e.target.value)}
                       />
@@ -601,12 +611,12 @@ function ProEditor({ soundId }: { soundId: string }) {
                           disabled={busy || !editorProjectId}
                           onClick={() => void persistSession()}
                         >
-                          {t('proEditor.saveSession')}
+                          {t('studio:proEditor.saveSession')}
                         </Button>
                       </div>
                       <p className="text-foreground-secondary text-sm">
-                        <strong>{t('proEditor.bounce')}</strong>{' '}
-                        {t('studioProEditorViewBatch30.bounceHelp')}
+                        <strong>{t('studio:proEditor.bounce')}</strong>{' '}
+                        {t('studio:studioProEditorViewBatch30.bounceHelp')}
                       </p>
                       {message && (
                         <p
@@ -631,20 +641,20 @@ function ProEditor({ soundId }: { soundId: string }) {
           onClose={() => setRenderPromptOpen(false)}
         >
           <Dialog.Title>
-            {t('studioProEditorViewBatch30.renderTitle', {
+            {t('studio:studioProEditorViewBatch30.renderTitle', {
               label: versionLabel.trim() || defaultVersionLabel,
             })}
           </Dialog.Title>
           <Dialog.Description>
-            {t('proEditor.overwriteReplacesWhatAposS')}
+            {t('studio:proEditor.overwriteReplacesWhatAposS')}
           </Dialog.Description>
           <Dialog.Actions>
-            <Dialog.Close>{t('proEditor.cancel')}</Dialog.Close>
+            <Dialog.Close>{t('studio:proEditor.cancel')}</Dialog.Close>
             <Button variant="secondary" onClick={() => void render(false)}>
-              {t('proEditor.saveAsNewRevision')}
+              {t('studio:proEditor.saveAsNewRevision')}
             </Button>
             <Button intent="danger" onClick={() => void render(true)}>
-              {t('proEditor.overwriteLiveVersion')}
+              {t('studio:proEditor.overwriteLiveVersion')}
             </Button>
           </Dialog.Actions>
         </Dialog.Root>
@@ -653,14 +663,16 @@ function ProEditor({ soundId }: { soundId: string }) {
           isOpen={leaveGuard.status === 'blocked'}
           onClose={() => leaveGuard.reset?.()}
         >
-          <Dialog.Title>{t('proEditor.leaveWithoutSaving')}</Dialog.Title>
+          <Dialog.Title>
+            {t('studio:proEditor.leaveWithoutSaving')}
+          </Dialog.Title>
           <Dialog.Description>
-            {t('proEditor.yourEditsToThisTrack')}
+            {t('studio:proEditor.yourEditsToThisTrack')}
           </Dialog.Description>
           <Dialog.Actions>
-            <Dialog.Close>{t('proEditor.stay')}</Dialog.Close>
+            <Dialog.Close>{t('studio:proEditor.stay')}</Dialog.Close>
             <Button intent="danger" onClick={() => leaveGuard.proceed?.()}>
-              {t('proEditor.leaveWithoutSaving2')}
+              {t('studio:proEditor.leaveWithoutSaving2')}
             </Button>
           </Dialog.Actions>
         </Dialog.Root>

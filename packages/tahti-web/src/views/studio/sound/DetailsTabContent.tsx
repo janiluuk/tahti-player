@@ -17,7 +17,7 @@ export function DetailsTabContent({
   id: string;
   state: SoundEditorState;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     item,
     user,
@@ -55,12 +55,12 @@ export function DetailsTabContent({
     <>
       <div className="grid gap-4 sm:grid-cols-2">
         <Input
-          label={t('soundDetailsTab.title')}
+          label={t('studio:soundDetailsTab.title')}
           value={title}
           onChange={(event) => setTitle(event.target.value)}
         />
         <Select
-          label={t('soundDetailsTab.contentType')}
+          label={t('studio:soundDetailsTab.contentType')}
           value={contentType}
           onValueChange={setContentType}
           options={selectableContentTypes(t).map(({ id, label }) => ({
@@ -70,7 +70,7 @@ export function DetailsTabContent({
         />
         <Textarea
           id="sound-description"
-          label={t('soundDetailsTab.description')}
+          label={t('studio:soundDetailsTab.description')}
           fieldClassName="sm:col-span-2"
           tone="secondary"
           value={description}
@@ -81,7 +81,7 @@ export function DetailsTabContent({
           <div className="w-full min-w-0 sm:col-span-2 sm:w-44">
             <Input
               type="date"
-              label={t('soundDetailsTab.releaseDate')}
+              label={t('studio:soundDetailsTab.releaseDate')}
               value={releaseDate}
               onChange={(event) => setReleaseDate(event.target.value)}
               className="w-full min-w-[11rem]"
@@ -101,14 +101,14 @@ export function DetailsTabContent({
         <div className="border-border flex items-center justify-between gap-3 rounded-lg border p-3 text-sm sm:col-span-2">
           <span>
             <span className="block font-medium">
-              {t('soundDetailsTab.allowComments')}
+              {t('studio:soundDetailsTab.allowComments')}
             </span>
             <span className="text-foreground-secondary block text-xs">
-              {t('soundDetailsTab.listenersCanDiscussThisTrack')}
+              {t('studio:soundDetailsTab.listenersCanDiscussThisTrack')}
             </span>
           </span>
           <Toggle
-            label={t('soundDetailsTab.allowComments')}
+            label={t('studio:soundDetailsTab.allowComments')}
             checked={commentsEnabled}
             onChange={setCommentsEnabled}
           />

@@ -4,6 +4,18 @@ import { resolve } from 'node:path';
 import { OpsError, playerRoot } from '../paths.mjs';
 import { runProgram, runScript } from '../run-script.mjs';
 
+export function runCheckRollback({ dryRun = false, ref = null } = {}) {
+  const script = resolve(
+    playerRoot(),
+    'packages/tahti-web/deploy/rollback-rehearsal.sh',
+  );
+  return runProgram('bash', ref ? [script, ref] : [script], {
+    dryRun,
+    cwd: playerRoot(),
+    label: 'check rollback (rehearsal dry run only)',
+  });
+}
+
 const JOURNEYS = ['anonymous', 'listener', 'artist', 'admin'];
 const TASKS = ['listener', 'artist'];
 
@@ -42,6 +54,23 @@ export function runE2e(kind, names, options = {}) {
       label: `e2e journeys ${names.join(' ') || 'all'} (mock app)`,
     });
   }
+  if (kind === 'capture') {
+    const roles = names.join(',');
+    return runProgram(
+      'node',
+      [
+        'scripts/e2e-journeys/capture-spa.mjs',
+        ...(roles ? ['--only', roles] : []),
+        ...extraArgs,
+      ],
+      {
+        dryRun,
+        cwd: web,
+        env,
+        label: `e2e capture ${names.join(' ') || 'all roles'} (${env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:5196'}, built e2e-mock SPA)`,
+      },
+    );
+  }
   if (kind === 'tasks') {
     const name = names[0];
     if (!TASKS.includes(name)) {
@@ -69,6 +98,6 @@ export function runE2e(kind, names, options = {}) {
     });
   }
   throw new OpsError(
-    `Unknown e2e kind: ${kind ?? '(none)'} (try: journeys, tasks, playwright)`,
+    `Unknown e2e kind: ${kind ?? '(none)'} (try: journeys, capture, tasks, playwright)`,
   );
 }

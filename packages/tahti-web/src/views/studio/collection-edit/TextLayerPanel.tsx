@@ -16,7 +16,7 @@ import { ChannelTextOverlayView } from '../../../components/ChannelTextOverlayVi
 import { StudioPanel } from '../../../components/StudioPanel';
 
 export function TextLayerPanel({ slug }: { slug: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [draft, setDraft] = useState<TextOverlayDraft | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -66,13 +66,13 @@ export function TextLayerPanel({ slug }: { slug: string }) {
 
   return (
     <StudioPanel
-      title={t('textLayerPanel.textLayer')}
-      description={t('textLayerPanel.aStyledHeadlineShownOn')}
+      title={t('studio:textLayerPanel.textLayer')}
+      description={t('studio:textLayerPanel.aStyledHeadlineShownOn')}
       action={
         <Button size="sm" onClick={() => void save()} disabled={saving}>
           {saving
-            ? t('textLayerPanelStates.saving')
-            : t('textLayerPanelStates.saveTextLayer')}
+            ? t('studio:textLayerPanelStates.saving')
+            : t('studio:textLayerPanelStates.saveTextLayer')}
         </Button>
       }
     >

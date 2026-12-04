@@ -1,0 +1,67 @@
+# Optional CDP census of one Storybook Chromium session (frames, documents,
+# JS heap, WebSockets, TCP sockets) while story plays run, to compare Linux
+# CI with local runs. See docs/todo/storybook-play-runner-disconnect.md.
+# Not a required gate and never triggered by pushes or pull requests.
+name: Storybook census
+
+on:
+  workflow_dispatch:
+    inputs:
+      filter:
+        description: Story path filter passed to vitest (keep it under ~100 files)
+        default: src/tahti-web/S
+        required: true
+        type: string
+
+concurrency:
+  group: storybook-census-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DO_NOT_TRACK: 1
+
+jobs:
+  census:
+    name: Storybook census
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Install Playwright Chromium
+        run: pnpm --filter @tahti-player/storybook exec playwright install chromium --with-deps
+
+      - name: Run census
+        continue-on-error: true
+        working-directory: packages/storybook
+        env:
+          CENSUS_FILTER: ${{ inputs.filter }}
+        run: node scripts/census-plays.mjs --out "$RUNNER_TEMP/census.csv" "$CENSUS_FILTER" | tee "$RUNNER_TEMP/census.summary.txt"
+
+      - name: Summarise
+        if: always()
+        run: |
+          {
+            echo '### Storybook census'
+            echo '```'
+            tail -n 12 "$RUNNER_TEMP/census.summary.txt" 2>/dev/null || echo 'no summary'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload census
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: storybook-census
+          path: |
+            ${{ runner.temp }}/census.csv
+            ${{ runner.temp }}/census.vitest.log
+            ${{ runner.temp }}/census.summary.txt
+          if-no-files-found: ignore

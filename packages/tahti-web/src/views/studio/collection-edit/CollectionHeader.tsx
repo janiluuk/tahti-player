@@ -37,7 +37,7 @@ export function CollectionHeader({
   editing: boolean;
   onEditingChange: (next: boolean) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     name,
     coverUrl,
@@ -63,7 +63,7 @@ export function CollectionHeader({
       ? [
           {
             key: 'tracks',
-            label: t('collectionHeaderFields.tracks'),
+            label: t('studio:collectionHeaderFields.tracks'),
             value: items.length,
             icon: MusicIcon,
           },
@@ -97,8 +97,8 @@ export function CollectionHeader({
               <Tooltip
                 content={
                   backdropUrl
-                    ? t('collectionHeaderStates.previewBackdrop')
-                    : t('collectionHeaderStates.changeBackdrop')
+                    ? t('studio:collectionHeaderStates.previewBackdrop')
+                    : t('studio:collectionHeaderStates.changeBackdrop')
                 }
                 side="top"
               >
@@ -108,8 +108,8 @@ export function CollectionHeader({
                   className="bg-background text-foreground border-border rounded-md border-(length:--border-width)"
                   aria-label={
                     backdropUrl
-                      ? t('collectionHeaderStates.previewBackdrop')
-                      : t('collectionHeaderStates.changeBackdrop')
+                      ? t('studio:collectionHeaderStates.previewBackdrop')
+                      : t('studio:collectionHeaderStates.changeBackdrop')
                   }
                   onClick={() =>
                     backdropUrl
@@ -122,7 +122,7 @@ export function CollectionHeader({
               </Tooltip>
               {backdropUrl ? (
                 <ImageSlotDeleteBadge
-                  label={t('collectionHeader.backdrop')}
+                  label={t('studio:collectionHeader.backdrop')}
                   onClick={backdropChrome.requestDelete}
                 />
               ) : null}
@@ -138,7 +138,7 @@ export function CollectionHeader({
             <SaveButton saving={saving} onClick={() => void saveMeta()} />
           ) : null}
           <EditIconButton
-            label={t('collectionHeader.editDetails')}
+            label={t('studio:collectionHeader.editDetails')}
             editing={editing}
             onClick={() => onEditingChange(!editing)}
           />
@@ -153,15 +153,18 @@ export function CollectionHeader({
           disabled={items.length === 0}
         >
           <PlayIcon size={16} aria-hidden className="mr-1.5" />
-          {t('collectionHeader.play')}
+          {t('studio:collectionHeader.play')}
         </Button>
-        <Tooltip content={t('collectionHeader.addAllToQueue')} side="top">
+        <Tooltip
+          content={t('studio:collectionHeader.addAllToQueue')}
+          side="top"
+        >
           <Button
             variant="secondary"
             size="icon"
             onClick={() => void queueAllTracks()}
             disabled={items.length === 0}
-            aria-label={t('collectionHeader.addAllToQueue')}
+            aria-label={t('studio:collectionHeader.addAllToQueue')}
           >
             <ListPlusIcon size={16} aria-hidden />
           </Button>

@@ -20,7 +20,7 @@ export function MikseriImportPanel({
     soundId: string,
   ) => Promise<{ ok: true } | { ok: false; error: string }>;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [trackUrl, setTrackUrl] = useState('');
   const [title, setTitle] = useState('');
   const [artistName, setArtistName] = useState('');
@@ -31,11 +31,11 @@ export function MikseriImportPanel({
 
   const submit = async () => {
     if (!mikseriTrackEmbedUrl(trackUrl)) {
-      setError(t('mikseriImportPanelBatch32.invalidTrack'));
+      setError(t('studio:mikseriImportPanelBatch32.invalidTrack'));
       return;
     }
     if (!rightsConfirmed) {
-      setError(t('mikseriImportPanelBatch32.confirmRights'));
+      setError(t('studio:mikseriImportPanelBatch32.confirmRights'));
       return;
     }
     setBusy(true);
@@ -54,12 +54,15 @@ export function MikseriImportPanel({
       return;
     }
     const addedTitle = title.trim();
-    toastWithUndo(t('mikseriImportPanelBatch32.added', { title: addedTitle }), {
-      undo: () => onUndoAdd(result.data.soundId),
-      undoneMessage: t('mikseriImportPanelBatch32.removed', {
-        title: addedTitle,
-      }),
-    });
+    toastWithUndo(
+      t('studio:mikseriImportPanelBatch32.added', { title: addedTitle }),
+      {
+        undo: () => onUndoAdd(result.data.soundId),
+        undoneMessage: t('studio:mikseriImportPanelBatch32.removed', {
+          title: addedTitle,
+        }),
+      },
+    );
     setTrackUrl('');
     setTitle('');
     setGenre('');
@@ -69,8 +72,8 @@ export function MikseriImportPanel({
 
   return (
     <StudioPanel
-      title={t('mikseriImport.addYourMusicFromMikseri')}
-      description={t('mikseriImport.tahtiStoresTheOfficialEmbed')}
+      title={t('studio:mikseriImport.addYourMusicFromMikseri')}
+      description={t('studio:mikseriImport.tahtiStoresTheOfficialEmbed')}
     >
       <form
         className="grid gap-3 md:grid-cols-2"
@@ -80,34 +83,38 @@ export function MikseriImportPanel({
         }}
       >
         <Input
-          label={t('mikseriImport.mikseriTrack')}
+          label={t('studio:mikseriImport.mikseriTrack')}
           value={trackUrl}
           onChange={(event) => setTrackUrl(event.target.value)}
-          placeholder={t('mikseriImport.trackPageEmbedUrlOr')}
+          placeholder={t('studio:mikseriImport.trackPageEmbedUrlOr')}
           required
         />
         <Input
-          label={t('mikseriImport.trackTitle')}
+          label={t('studio:mikseriImport.trackTitle')}
           value={title}
           onChange={(event) => setTitle(event.target.value)}
           required
         />
         <Input
-          label={t('mikseriImport.artistName')}
+          label={t('studio:mikseriImport.artistName')}
           value={artistName}
           onChange={(event) => setArtistName(event.target.value)}
           required
         />
         <Input
-          label={t('mikseriImport.genre')}
+          label={t('studio:mikseriImport.genre')}
           value={genre}
           onChange={(event) => setGenre(event.target.value)}
-          description={t('mikseriImport.optionalUsedByCollectionFilters')}
+          description={t(
+            'studio:mikseriImport.optionalUsedByCollectionFilters',
+          )}
         />
         <div className="flex items-center justify-between gap-3 md:col-span-2">
-          <span className="text-sm">{t('mikseriImport.iOwnThisTrackOr')}</span>
+          <span className="text-sm">
+            {t('studio:mikseriImport.iOwnThisTrackOr')}
+          </span>
           <Toggle
-            label={t('mikseriImport.rightsConfirmed')}
+            label={t('studio:mikseriImport.rightsConfirmed')}
             checked={rightsConfirmed}
             onChange={setRightsConfirmed}
           />
@@ -127,8 +134,8 @@ export function MikseriImportPanel({
         >
           <PlusIcon size={15} aria-hidden />
           {busy
-            ? t('mikseriImportPanelStates.adding')
-            : t('mikseriImportPanelStates.addEmbed')}
+            ? t('studio:mikseriImportPanelStates.adding')
+            : t('studio:mikseriImportPanelStates.addEmbed')}
         </Button>
       </form>
     </StudioPanel>

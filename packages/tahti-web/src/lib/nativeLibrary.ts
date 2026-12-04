@@ -210,6 +210,10 @@ export function withReadCache(library: TahtiNativeLibrary): TahtiNativeLibrary {
         ...library.djImport.serato,
         commit: mutating(library.djImport.serato.commit),
       },
+      playlists: {
+        ...library.djImport.playlists,
+        commit: mutating(library.djImport.playlists.commit),
+      },
     },
     artworkBackfill: library.artworkBackfill && {
       ...library.artworkBackfill,

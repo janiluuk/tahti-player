@@ -454,6 +454,10 @@ jobs:
       - name: Initial JS budget for /
         run: node packages/tahti-web/scripts/check-bundle-budget.mjs packages/tahti-web/dist
 
+      # Dry run only (no --apply): keeps deploy/rollback-rehearsal.sh working.
+      - name: Rollback rehearsal (dry run)
+        run: pnpm tahti-ops check rollback HEAD
+
       # The manifest only feeds the budget check; deploys never serve it.
       - name: Drop the Vite manifest
         run: rm -rf packages/tahti-web/dist/.vite

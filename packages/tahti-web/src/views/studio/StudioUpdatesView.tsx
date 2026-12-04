@@ -49,7 +49,7 @@ export function StudioUpdatesView({
 }: {
   tab?: StudioUpdatesTab;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [posts, setPosts] = useState<ArtistPost[]>([]);
   const [drafts, setDrafts] = useState<NewsletterDraft[]>([]);
   const [msg, setMsg] = useState<string | null>(null);
@@ -80,7 +80,7 @@ export function StudioUpdatesView({
     displayName:
       user?.displayName ||
       user?.username ||
-      t('studioUpdatesViewBatch32.artistFallback'),
+      t('studio:studioUpdatesViewBatch32.artistFallback'),
     avatarUrl: user?.avatarUrl ?? null,
   };
 
@@ -126,8 +126,8 @@ export function StudioUpdatesView({
       }
       toast.success(
         r.queued != null
-          ? t('studioUpdatesViewBatch32.queuedSend', { count: r.queued })
-          : t('studioUpdatesViewBatch32.sendQueued'),
+          ? t('studio:studioUpdatesViewBatch32.queuedSend', { count: r.queued })
+          : t('studio:studioUpdatesViewBatch32.sendQueued'),
       );
       reload();
     } catch {
@@ -160,8 +160,8 @@ export function StudioUpdatesView({
         <ViewShell
           title={
             tab === 'newsletter'
-              ? t('studioUpdatesViewStates.newsletter')
-              : t('studioUpdatesViewStates.posts')
+              ? t('studio:studioUpdatesViewStates.newsletter')
+              : t('studio:studioUpdatesViewStates.posts')
           }
           classes={{ root: 'px-0 pt-0' }}
           actions={
@@ -175,7 +175,7 @@ export function StudioUpdatesView({
                 data-testid="studio-posts-primary"
               >
                 <PlusIcon size={16} aria-hidden className="mr-1.5" />
-                {t('studioUpdates.newPost')}
+                {t('studio:studioUpdates.newPost')}
               </Button>
             ) : (
               <Button
@@ -187,7 +187,7 @@ export function StudioUpdatesView({
                 data-testid="studio-posts-primary"
               >
                 <PlusIcon size={16} aria-hidden className="mr-1.5" />
-                {t('studioUpdates.newDraft')}
+                {t('studio:studioUpdates.newDraft')}
               </Button>
             )
           }
@@ -203,7 +203,7 @@ export function StudioUpdatesView({
               {posts.length === 0 ? (
                 <PageEmpty
                   title={t('empties.noPostsYet')}
-                  description={t('studioUpdates.postsEmptyDescription')}
+                  description={t('studio:studioUpdates.postsEmptyDescription')}
                 />
               ) : (
                 <ul
@@ -237,7 +237,7 @@ export function StudioUpdatesView({
                           authorAvatarSrc={storyAuthor.avatarUrl}
                           onOpen={() => setPreviewPost(p)}
                           openLabel={t(
-                            'studioUpdatesViewLabels.previewPosttitle',
+                            'studio:studioUpdatesViewLabels.previewPosttitle',
                             {
                               postTitle,
                             },
@@ -248,24 +248,27 @@ export function StudioUpdatesView({
                             size="sm"
                             variant="text"
                             aria-label={t(
-                              'studioUpdatesViewLabels.previewPosttitle',
+                              'studio:studioUpdatesViewLabels.previewPosttitle',
                               { postTitle },
                             )}
                             onClick={() => setPreviewPost(p)}
                           >
                             <EyeIcon size={15} aria-hidden className="mr-1.5" />
-                            {t('studioUpdates.preview')}
+                            {t('studio:studioUpdates.preview')}
                           </Button>
                           <EditIconButton
                             variant="text"
-                            label={t('studioUpdatesViewLabels.editPosttitle', {
-                              postTitle,
-                            })}
+                            label={t(
+                              'studio:studioUpdatesViewLabels.editPosttitle',
+                              {
+                                postTitle,
+                              },
+                            )}
                             onClick={() => setPostEditor({ post: p })}
                           />
                           <Tooltip
                             content={t(
-                              'studioUpdatesViewLabels.deletePosttitle',
+                              'studio:studioUpdatesViewLabels.deletePosttitle',
                               { postTitle },
                             )}
                             side="top"
@@ -274,7 +277,7 @@ export function StudioUpdatesView({
                               size="icon-sm"
                               variant="text"
                               aria-label={t(
-                                'studioUpdatesViewLabels.deletePosttitle',
+                                'studio:studioUpdatesViewLabels.deletePosttitle',
                                 { postTitle },
                               )}
                               onClick={() => setPendingDeletePost(p)}
@@ -302,7 +305,7 @@ export function StudioUpdatesView({
               {drafts.length === 0 ? (
                 <PageEmpty
                   title={t('empties.noDraftsYet')}
-                  description={t('studioUpdates.draftsEmptyDescription')}
+                  description={t('studio:studioUpdates.draftsEmptyDescription')}
                 />
               ) : (
                 <ul className="divide-border divide-y">
@@ -320,16 +323,18 @@ export function StudioUpdatesView({
                         )}
                         <p className="text-foreground-secondary mt-1 text-xs">
                           {d.subscribersOnly
-                            ? t('studioUpdatesViewStates.fansOnly')
-                            : t('studioUpdatesViewStates.allSubscribers')}
+                            ? t('studio:studioUpdatesViewStates.fansOnly')
+                            : t(
+                                'studio:studioUpdatesViewStates.allSubscribers',
+                              )}
                           {d.state ? `, ${d.state}` : ''}
                           {d.sentAt
-                            ? t('studioUpdatesViewBatch32.sentAt', {
+                            ? t('studio:studioUpdatesViewBatch32.sentAt', {
                                 date: new Date(d.sentAt).toLocaleString(
                                   dateLocaleTag(),
                                 ),
                               })
-                            : t('studioUpdatesViewBatch32.draft')}
+                            : t('studio:studioUpdatesViewBatch32.draft')}
                         </p>
                         {newsletterDeliverySummary(d.delivery) ? (
                           <p className="text-foreground-secondary mt-0.5 text-xs">
@@ -350,13 +355,13 @@ export function StudioUpdatesView({
                               aria-hidden
                               className="mr-1.5"
                             />
-                            {t('studioUpdates.send')}
+                            {t('studio:studioUpdates.send')}
                           </Button>
                         )}
                         {d.state !== 'QUEUED' && (
                           <Tooltip
                             content={t(
-                              'studioUpdatesViewLabels.removeSubject',
+                              'studio:studioUpdatesViewLabels.removeSubject',
                               { subject: d.subject },
                             )}
                             side="top"
@@ -365,7 +370,7 @@ export function StudioUpdatesView({
                               size="icon-sm"
                               variant="text"
                               aria-label={t(
-                                'studioUpdatesViewLabels.removeSubject',
+                                'studio:studioUpdatesViewLabels.removeSubject',
                                 { subject: d.subject },
                               )}
                               onClick={() => setPendingDeleteDraft(d)}
@@ -402,7 +407,7 @@ export function StudioUpdatesView({
           isOpen={previewPost !== null}
           onClose={() => setPreviewPost(null)}
         >
-          <Dialog.Title>{t('studioUpdates.postPreview')}</Dialog.Title>
+          <Dialog.Title>{t('studio:studioUpdates.postPreview')}</Dialog.Title>
           {previewPost && (
             <div className="mt-4">
               <PostPreview
@@ -419,7 +424,7 @@ export function StudioUpdatesView({
             </div>
           )}
           <Dialog.Actions>
-            <Dialog.Close>{t('studioUpdates.close')}</Dialog.Close>
+            <Dialog.Close>{t('studio:studioUpdates.close')}</Dialog.Close>
           </Dialog.Actions>
         </Dialog.Root>
 
@@ -427,7 +432,7 @@ export function StudioUpdatesView({
           <ImageLightbox
             images={lightbox.images.map((image) => ({ imageUrl: image }))}
             index={lightbox.index}
-            label={t('studioUpdates.postImageViewer')}
+            label={t('studio:studioUpdates.postImageViewer')}
             onIndexChange={(index) => setLightbox({ ...lightbox, index })}
             onClose={() => setLightbox(null)}
           />
@@ -444,17 +449,17 @@ export function StudioUpdatesView({
           isOpen={pendingSend !== null}
           title={
             pendingSend?.subject
-              ? t('studioUpdates.sendTitleNamed', {
+              ? t('studio:studioUpdates.sendTitleNamed', {
                   subject: pendingSend.subject,
                 })
-              : t('studioUpdates.sendTitle')
+              : t('studio:studioUpdates.sendTitle')
           }
           description={
             pendingSend?.subscribersOnly
-              ? t('studioUpdates.sendDescriptionFans')
-              : t('studioUpdates.sendDescription')
+              ? t('studio:studioUpdates.sendDescriptionFans')
+              : t('studio:studioUpdates.sendDescription')
           }
-          confirmLabel={t('studioUpdates.sendConfirm')}
+          confirmLabel={t('studio:studioUpdates.sendConfirm')}
           destructive
           onCancel={() => setPendingSend(null)}
           onConfirm={() => {
@@ -470,13 +475,14 @@ export function StudioUpdatesView({
           isOpen={pendingDeletePost !== null}
           title={
             pendingDeletePost
-              ? t('studioUpdates.deletePostTitleNamed', {
+              ? t('studio:studioUpdates.deletePostTitleNamed', {
                   title:
-                    pendingDeletePost.title || t('studioUpdates.untitledPost'),
+                    pendingDeletePost.title ||
+                    t('studio:studioUpdates.untitledPost'),
                 })
-              : t('studioUpdates.deletePostTitle')
+              : t('studio:studioUpdates.deletePostTitle')
           }
-          description={t('studioUpdates.deletePostDescription')}
+          description={t('studio:studioUpdates.deletePostDescription')}
           confirmLabel={t('actions.delete')}
           destructive
           onCancel={() => setPendingDeletePost(null)}
@@ -508,12 +514,12 @@ export function StudioUpdatesView({
           isOpen={pendingDeleteDraft !== null}
           title={
             pendingDeleteDraft
-              ? t('studioUpdates.removeNewsletterTitleNamed', {
+              ? t('studio:studioUpdates.removeNewsletterTitleNamed', {
                   subject: pendingDeleteDraft.subject,
                 })
-              : t('studioUpdates.removeNewsletterTitle')
+              : t('studio:studioUpdates.removeNewsletterTitle')
           }
-          description={t('studioUpdates.removeNewsletterDescription')}
+          description={t('studio:studioUpdates.removeNewsletterDescription')}
           confirmLabel={t('actions.remove')}
           destructive
           onCancel={() => setPendingDeleteDraft(null)}

@@ -15,6 +15,8 @@ interface ImportMetaEnv {
   readonly VITE_MEDIA_ORIGIN?: string;
   readonly VITE_CENTRIFUGO_WS?: string;
   readonly VITE_HCAPTCHA_SITEKEY?: string;
+  /** `1` prefers the JWT access token + refresh cookie over the cookie session (cookie stays the fallback). */
+  readonly VITE_AUTH_PREFER_TOKENS?: string;
 }
 
 interface ImportMeta {

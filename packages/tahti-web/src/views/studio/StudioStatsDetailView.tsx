@@ -51,7 +51,7 @@ function formatAxisDate(iso: string): string {
 }
 
 export function StudioStatsDetailView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const isDark = useThemeStore((state) => state.dark);
   const [range, setRange] = useState<StatsPlaysRange>('30');
   const { data, loading, error, retry } = useSnapshotFetch<StatsPlays>(
@@ -66,7 +66,7 @@ export function StudioStatsDetailView() {
         ? t('library.days7').toLowerCase()
         : range === '30'
           ? t('library.days30').toLowerCase()
-          : t('rangeControls.allTime').toLowerCase();
+          : t('studio:rangeControls.allTime').toLowerCase();
 
   const useHeatmap = (data?.daily.length ?? 0) > HEATMAP_DAY_THRESHOLD;
   const chartLabels = useMemo(
@@ -90,11 +90,11 @@ export function StudioStatsDetailView() {
       <div className="studio-page-layout mx-auto flex max-w-5xl flex-col gap-6 px-1 py-2">
         <PageBackLink
           to="/studio/stats"
-          label={t('studioStatsDetailView.stats')}
+          label={t('studio:studioStatsDetailView.stats')}
         />
         <ViewShell
-          title={t('studioStatsDetailView.insights')}
-          subtitle={t('studioStatsDetailView.subtitle')}
+          title={t('studio:studioStatsDetailView.insights')}
+          subtitle={t('studio:studioStatsDetailView.subtitle')}
           classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
         >
           <SegmentedControl
@@ -102,7 +102,7 @@ export function StudioStatsDetailView() {
             options={statsRanges(t)}
             value={range}
             onChange={(id) => setRange(id)}
-            aria-label={t('studioStatsDetailView.playsTimeRange')}
+            aria-label={t('studio:studioStatsDetailView.playsTimeRange')}
           />
 
           {loading ? (
@@ -141,12 +141,14 @@ export function StudioStatsDetailView() {
                 </p>
               </StudioPanel>
 
-              <StudioPanel title={t('studioStatsDetailView.dailyActivity')}>
+              <StudioPanel
+                title={t('studio:studioStatsDetailView.dailyActivity')}
+              >
                 {data.daily.length === 0 ? (
                   <PageEmpty title={t('empties.noDailyActivity')} />
                 ) : useHeatmap ? (
                   <HorizontalScroll
-                    label={t('studioStatsDetailView.dailyActivity')}
+                    label={t('studio:studioStatsDetailView.dailyActivity')}
                   >
                     <CalendarHeatmap
                       days={data.daily.map((day) => ({
@@ -181,7 +183,7 @@ export function StudioStatsDetailView() {
 
               {(data.downloadCountries?.length ?? 0) > 0 ? (
                 <StudioPanel
-                  title={t('studioStatsDetailView.downloadCountries')}
+                  title={t('studio:studioStatsDetailView.downloadCountries')}
                 >
                   <ul className="flex flex-col gap-2 text-sm">
                     {data.downloadCountries!.map((country) => (

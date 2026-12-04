@@ -36,7 +36,7 @@ import { usePlayerStore } from '../../../stores/playerStore';
 
 /** Loading, editing, playback and quick-render actions for one sound. */
 export function useSoundEditor(id: string) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as {
     tab?: 'details' | 'playlists' | 'insights';
@@ -185,8 +185,8 @@ export function useSoundEditor(id: string) {
       await patchAndReport(
         { pinned: next },
         next
-          ? t('useSoundEditorStates.pinnedToYourPublicPage')
-          : t('useSoundEditorStates.unpinned'),
+          ? t('studio:useSoundEditorStates.pinnedToYourPublicPage')
+          : t('studio:useSoundEditorStates.unpinned'),
       );
     } finally {
       setPinBusy(false);
@@ -203,8 +203,8 @@ export function useSoundEditor(id: string) {
       await patchAndReport(
         { isFallback: next },
         next
-          ? t('useSoundEditorStates.addedToYour247')
-          : t('useSoundEditorStates.removedFromRotation'),
+          ? t('studio:useSoundEditorStates.addedToYour247')
+          : t('studio:useSoundEditorStates.removedFromRotation'),
       );
     } finally {
       setRotationBusy(false);

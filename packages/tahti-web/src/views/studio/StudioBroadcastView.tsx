@@ -40,64 +40,70 @@ import { isHumanLive } from '../../lib/channelLive';
 import { formatScheduleWindow } from '../../lib/scheduleTime';
 import { useAuthStore } from '../../stores/authStore';
 
-export function studioBroadcastItems(t: TFunction<'web'>): HubCardItem[] {
+export function studioBroadcastItems(
+  t: TFunction<['web', 'studio']>,
+): HubCardItem[] {
   return [
     {
       id: 'schedule',
       href: '/studio/schedule',
       icon: CalendarDaysIcon,
-      title: t('studioBroadcastViewMore.schedule'),
-      description: t('studioBroadcastViewMore.yourChannelSWeekShows'),
+      title: t('studio:studioBroadcastViewMore.schedule'),
+      description: t('studio:studioBroadcastViewMore.yourChannelSWeekShows'),
     },
     {
       id: 'shows',
       href: '/studio/shows',
       icon: MicIcon,
-      title: t('studioBroadcastViewMore.shows'),
-      description: t('studioBroadcastViewMore.recurringShowsTheirEpisodesAnd'),
+      title: t('studio:studioBroadcastViewMore.shows'),
+      description: t(
+        'studio:studioBroadcastViewMore.recurringShowsTheirEpisodesAnd',
+      ),
     },
     {
       id: 'events',
       href: '/studio/schedule?show=events',
       icon: CalendarIcon,
-      title: t('studioBroadcastViewMore.events'),
-      description: t('studioBroadcastViewMore.gigsAndHappeningsOnYour'),
+      title: t('studio:studioBroadcastViewMore.events'),
+      description: t('studio:studioBroadcastViewMore.gigsAndHappeningsOnYour'),
     },
     {
       id: 'parties',
       href: '/studio/schedule?show=parties',
       icon: PartyPopperIcon,
-      title: t('studioBroadcastViewMore.listeningParties'),
-      description: t('studioBroadcastViewMore.premiereAReleaseWithYour'),
+      title: t('studio:studioBroadcastViewMore.listeningParties'),
+      description: t('studio:studioBroadcastViewMore.premiereAReleaseWithYour'),
     },
     {
       id: 'radio',
       href: '/studio/channel/settings',
       icon: RepeatIcon,
-      title: t('studioBroadcastView.radio247'),
-      description: t('studioBroadcastViewMore.whatYourChannelPlaysWhen'),
+      title: t('studio:studioBroadcastView.radio247'),
+      description: t('studio:studioBroadcastViewMore.whatYourChannelPlaysWhen'),
     },
     {
       id: 'recordings',
       href: '/studio/recordings',
       icon: DiscIcon,
-      title: t('studioBroadcastViewMore.recordings'),
-      description: t('studioBroadcastViewMore.pastBroadcastsReadyToPublish'),
+      title: t('studio:studioBroadcastViewMore.recordings'),
+      description: t(
+        'studio:studioBroadcastViewMore.pastBroadcastsReadyToPublish',
+      ),
     },
     {
       id: 'tahti-radio',
       href: '/studio/channel/radio',
       icon: RadioIcon,
       title: 'Tahti Radio',
-      description: t('studioBroadcastViewMore.bookASlotOnThe'),
+      description: t('studio:studioBroadcastViewMore.bookASlotOnThe'),
     },
   ];
 }
 
 const KIND_LABEL_KEYS = {
-  show: 'studioBroadcastView.kindShow',
-  event: 'studioBroadcastView.kindEvent',
-  party: 'studioBroadcastView.kindParty',
+  show: 'studio:studioBroadcastView.kindShow',
+  event: 'studio:studioBroadcastView.kindEvent',
+  party: 'studio:studioBroadcastView.kindParty',
 } as const satisfies Record<AgendaKind, string>;
 
 const EMPTY_CREATE = {
@@ -109,19 +115,19 @@ const EMPTY_CREATE = {
   all: { to: '/studio/schedule', label: 'emptyActions.addBroadcast' },
 } as const;
 
-function filters(t: TFunction<'web'>) {
+function filters(t: TFunction<['web', 'studio']>) {
   return [
-    { id: 'all', label: t('studioBroadcastView.filterAll') },
-    { id: 'show', label: t('studioBroadcastViewMore.shows') },
-    { id: 'event', label: t('studioBroadcastViewMore.events') },
-    { id: 'party', label: t('studioBroadcastViewMore.parties') },
+    { id: 'all', label: t('studio:studioBroadcastView.filterAll') },
+    { id: 'show', label: t('studio:studioBroadcastViewMore.shows') },
+    { id: 'event', label: t('studio:studioBroadcastViewMore.events') },
+    { id: 'party', label: t('studio:studioBroadcastViewMore.parties') },
   ];
 }
 
 const formatStart = (iso: string) => formatScheduleWindow(iso);
 
 function AgendaRow({ item }: { item: AgendaItem }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   return (
     <li>
       <Link
@@ -132,7 +138,7 @@ function AgendaRow({ item }: { item: AgendaItem }) {
       >
         <Badge variant="pill" color={item.live ? 'red' : 'secondary'}>
           {item.live
-            ? t('studioBroadcastView.live')
+            ? t('studio:studioBroadcastView.live')
             : t(KIND_LABEL_KEYS[item.kind])}
         </Badge>
         <span className="flex min-w-0 flex-1 flex-col">
@@ -155,7 +161,7 @@ function AgendaRow({ item }: { item: AgendaItem }) {
 }
 
 export function StudioBroadcastView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const channel = useAuthStore((state) => state.user?.channel);
   const live = isHumanLive(channel);
   const { isPlaying: listeningInPlayer, toggle: toggleListenInPlayer } =
@@ -196,7 +202,7 @@ export function StudioBroadcastView() {
     <StudioGate>
       <div className="studio-page-layout mx-auto flex max-w-4xl flex-col gap-4 px-1 py-2">
         <ViewShell
-          title={t('studioBroadcastView.broadcast')}
+          title={t('studio:studioBroadcastView.broadcast')}
           classes={{ root: 'px-0 pt-0', content: 'gap-5' }}
         >
           <div
@@ -216,21 +222,21 @@ export function StudioBroadcastView() {
               <span className="flex flex-col">
                 <span className="text-base font-bold">
                   {live
-                    ? t('studioBroadcastViewStates.onAir')
-                    : t('studioBroadcastViewStates.offAir')}
+                    ? t('studio:studioBroadcastViewStates.onAir')
+                    : t('studio:studioBroadcastViewStates.offAir')}
                 </span>
                 <span className="text-foreground-secondary text-xs">
                   {live
-                    ? t('studioBroadcastViewStates.youAreLiveOnYour')
-                    : t('studioBroadcastViewStates.your247RadioPlays')}
+                    ? t('studio:studioBroadcastViewStates.youAreLiveOnYour')
+                    : t('studio:studioBroadcastViewStates.your247RadioPlays')}
                 </span>
               </span>
             </span>
             <ButtonLink to="/studio/go-live" className="gap-1.5">
               <RadioTowerIcon size={16} aria-hidden />
               {live
-                ? t('studioBroadcastViewStates.openTheGreenRoom')
-                : t('studioBroadcastViewStates.goLive')}
+                ? t('studio:studioBroadcastViewStates.openTheGreenRoom')
+                : t('studio:studioBroadcastViewStates.goLive')}
             </ButtonLink>
           </div>
           {channel?.slug ? (
@@ -244,14 +250,14 @@ export function StudioBroadcastView() {
             </section>
           ) : null}
           <StudioPanel
-            title={t('studioBroadcastView.comingUp')}
+            title={t('studio:studioBroadcastView.comingUp')}
             description={t(
-              'studioBroadcastView.showsEventsAndListeningParties',
+              'studio:studioBroadcastView.showsEventsAndListeningParties',
             )}
           >
             <div className="flex flex-col gap-3">
               <FilterChips
-                aria-label={t('studioBroadcastView.agendaFilter')}
+                aria-label={t('studio:studioBroadcastView.agendaFilter')}
                 items={filters(t)}
                 selected={filter}
                 onChange={setFilter}
@@ -275,7 +281,7 @@ export function StudioBroadcastView() {
                 />
               ) : (
                 <ul
-                  aria-label={t('studioBroadcastView.comingUp')}
+                  aria-label={t('studio:studioBroadcastView.comingUp')}
                   className="flex flex-col"
                 >
                   {shown.slice(0, 12).map((item) => (
@@ -286,7 +292,7 @@ export function StudioBroadcastView() {
             </div>
           </StudioPanel>
           <HubCards
-            aria-label={t('studioBroadcastView.broadcastTools')}
+            aria-label={t('studio:studioBroadcastView.broadcastTools')}
             items={studioBroadcastItems(t)}
             renderLink={renderHubLink}
           />

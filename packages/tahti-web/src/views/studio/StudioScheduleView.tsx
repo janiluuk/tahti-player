@@ -30,26 +30,32 @@ export type ScheduleShow = 'broadcasts' | 'events' | 'parties';
 export const scheduleShow = (value: unknown): ScheduleShow =>
   value === 'events' || value === 'parties' ? value : 'broadcasts';
 
-function showFilters(t: TFunction<'web'>) {
+function showFilters(t: TFunction<['web', 'studio']>) {
   return [
-    { id: 'broadcasts', label: t('studioScheduleView.filterBroadcasts') },
+    {
+      id: 'broadcasts',
+      label: t('studio:studioScheduleView.filterBroadcasts'),
+    },
     { id: 'events', label: t('studio.events') },
     { id: 'parties', label: t('studio.listeningParties') },
   ];
 }
 
 const CREATE_LINKS = {
-  events: { to: '/studio/events/new', labelKey: 'studioEvents.addEvent' },
+  events: {
+    to: '/studio/events/new',
+    labelKey: 'studio:studioEvents.addEvent',
+  },
   parties: {
     to: '/studio/listening-parties/new',
-    labelKey: 'studioListeningParties.schedule',
+    labelKey: 'studio:studioListeningParties.schedule',
   },
 } as const;
 
 /** Broadcasts, events and listening parties on one page, one filter at a
  * time (`?show=events|parties`). */
 export function StudioScheduleView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as {
     show?: string;
@@ -62,7 +68,7 @@ export function StudioScheduleView() {
     <StudioGate>
       <div className="studio-page-layout mx-auto flex max-w-5xl flex-col gap-6 px-1 py-2">
         <ViewShell
-          title={t('studioScheduleView.schedule')}
+          title={t('studio:studioScheduleView.schedule')}
           classes={{ root: 'px-0 pt-0', content: 'gap-5' }}
           actions={
             show === 'broadcasts' ? (
@@ -87,7 +93,7 @@ export function StudioScheduleView() {
           }
         >
           <FilterChips
-            aria-label={t('studioScheduleView.filterLabel')}
+            aria-label={t('studio:studioScheduleView.filterLabel')}
             data-testid="schedule-show-filter"
             items={showFilters(t)}
             selected={show}
@@ -120,7 +126,7 @@ function ScheduleBroadcasts({
 }: {
   form: ReturnType<typeof useScheduleForm>;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     shows,
     scheduledShows,
@@ -143,8 +149,10 @@ function ScheduleBroadcasts({
 
       {scheduledShows.length > 0 ? (
         <StudioPanel
-          title={t('studioScheduleView.scheduledShowEpisodes')}
-          description={t('studioScheduleView.oneOffAndRecurringEpisodes')}
+          title={t('studio:studioScheduleView.scheduledShowEpisodes')}
+          description={t(
+            'studio:studioScheduleView.oneOffAndRecurringEpisodes',
+          )}
         >
           <ul className="divide-border divide-y">
             {scheduledShows.map((show) => {
@@ -187,7 +195,7 @@ function ScheduleBroadcasts({
                     variant="text"
                     onClick={() => setPendingCancel(show)}
                   >
-                    {t('studioScheduleView.cancel')}
+                    {t('studio:studioScheduleView.cancel')}
                   </Button>
                 </li>
               );
@@ -201,13 +209,13 @@ function ScheduleBroadcasts({
         isOpen={pendingCancel !== null}
         title={
           pendingCancel?.title
-            ? t('studioSchedule.cancelTitleNamed', {
+            ? t('studio:studioSchedule.cancelTitleNamed', {
                 title: pendingCancel.title,
               })
-            : t('studioSchedule.cancelTitle')
+            : t('studio:studioSchedule.cancelTitle')
         }
-        description={t('studioSchedule.cancelDescription')}
-        confirmLabel={t('studioSchedule.cancelConfirm')}
+        description={t('studio:studioSchedule.cancelDescription')}
+        confirmLabel={t('studio:studioSchedule.cancelConfirm')}
         onCancel={() => setPendingCancel(null)}
         onConfirm={() => {
           const target = pendingCancel;

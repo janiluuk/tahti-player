@@ -13,10 +13,10 @@ import { Group, StudioActionTile } from './HomeTiles';
 
 /** One shortcut tile per Studio top tab, each saying what that tab holds. */
 export function MusicAudienceGrids() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
 
   return (
-    <Group title={t('studioHomeView.studio')}>
+    <Group title={t('studio:studioHomeView.studio')}>
       <div className="grid grid-cols-1 gap-2 @lg:grid-cols-2 @4xl:grid-cols-1">
         <StudioActionTile
           to="/studio/sounds"

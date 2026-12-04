@@ -34,7 +34,7 @@ const labelClass =
 /** Studio home: the newest uploads and this month's fan-subscription
  * income, as on the legacy dashboard. */
 export function RecentActivitySection() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [sounds, setSounds] = useState<RecentSound[]>([]);
   const [incomeCents, setIncomeCents] = useState<number | null>(null);
   const [soundsError, setSoundsError] = useState<string | null>(null);
@@ -65,9 +65,9 @@ export function RecentActivitySection() {
 
   if (sounds.length === 0 && incomeCents == null) {
     return error ? (
-      <Group title={t('studioHub.recentActivity')}>
+      <Group title={t('studio:studioHub.recentActivity')}>
         <PageError
-          title={t('studioHub.recentActivityLoadError')}
+          title={t('studio:studioHub.recentActivityLoadError')}
           description={error}
           onRetry={retry}
         />
@@ -76,10 +76,10 @@ export function RecentActivitySection() {
   }
 
   return (
-    <Group title={t('studioHub.recentActivity')}>
+    <Group title={t('studio:studioHub.recentActivity')}>
       {error ? (
         <PageErrorBanner
-          title={t('studioHub.recentActivityRefreshError')}
+          title={t('studio:studioHub.recentActivityRefreshError')}
           description={error}
           onRetry={retry}
         />
@@ -87,7 +87,7 @@ export function RecentActivitySection() {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {sounds.length > 0 ? (
           <section
-            aria-label={t('recentActivitySection.recentUploads')}
+            aria-label={t('studio:recentActivitySection.recentUploads')}
             className={cardClass}
           >
             <span className={labelClass}>
@@ -96,7 +96,7 @@ export function RecentActivitySection() {
                 aria-hidden
                 className="text-primary-strong"
               />
-              {t('recentActivitySection.recentUploads')}
+              {t('studio:recentActivitySection.recentUploads')}
             </span>
             <ul className="flex flex-col gap-1.5 text-sm">
               {sounds.map((sound) => (
@@ -135,7 +135,7 @@ export function RecentActivitySection() {
                 aria-hidden
                 className="text-primary-strong"
               />
-              {t('recentActivitySection.fanSubscriptions')}
+              {t('studio:recentActivitySection.fanSubscriptions')}
             </span>
             <span className="font-display text-2xl font-extrabold tabular-nums">
               {money.format(incomeCents / 100)}

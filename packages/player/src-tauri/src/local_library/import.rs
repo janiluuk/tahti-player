@@ -68,7 +68,9 @@ pub(crate) fn is_supported_audio_file(path: &Path) -> bool {
 /// Recursively walks `root`, returning supported audio files (stable path
 /// order, symlinks not followed) plus a count of files seen but skipped
 /// (present but unsupported extension).
-pub(super) fn collect_audio_paths_with_skipped(root: &Path) -> Result<(Vec<PathBuf>, usize), String> {
+pub(super) fn collect_audio_paths_with_skipped(
+    root: &Path,
+) -> Result<(Vec<PathBuf>, usize), String> {
     if !root.is_dir() {
         return Err("Selected path is not a folder".into());
     }
@@ -147,9 +149,13 @@ pub(super) async fn insert_track(
         .bind(&track.album_artist).bind(track.track_no).bind(track.disc_no).bind(track.year).bind(&track.genre).bind(&track.comment).bind(track.bitrate_kbps).bind(folder_of(&track.path)).bind(&track.artwork_key)
         .bind(track.file_tags.bpm).bind(&track.file_tags.key).bind(track.file_tags.replaygain_track_gain).bind(track.file_tags.replaygain_track_peak).bind(track.file_tags.replaygain_album_gain).bind(track.file_tags.replaygain_album_peak).bind(&track.composer).bind(mtime)
         .execute(&mut *conn).await?;
-    sqlx::query(&format!("UPDATE library_tracks SET {} WHERE path = ?", super::analysis::EFFECTIVE_SET))
-        .bind(&track.path)
-        .execute(&mut *conn).await?;
+    sqlx::query(&format!(
+        "UPDATE library_tracks SET {} WHERE path = ?",
+        super::analysis::EFFECTIVE_SET
+    ))
+    .bind(&track.path)
+    .execute(&mut *conn)
+    .await?;
     catalog::reapply_overrides(conn, track).await?;
     Ok(())
 }
@@ -249,7 +255,10 @@ pub(super) async fn import_batch_in_job(
     match tx.commit().await {
         Ok(()) => result.imported += written,
         Err(error) => result.errors.push(ImportFailure {
-            path: tracks.first().map(|(_, (t, _))| t.path.clone()).unwrap_or_default(),
+            path: tracks
+                .first()
+                .map(|(_, (t, _))| t.path.clone())
+                .unwrap_or_default(),
             error: format!("Could not save {written} tracks: {error}"),
         }),
     }
@@ -409,10 +418,9 @@ pub async fn library_import_paths(
                         collected.append(&mut found);
                         skipped += found_skipped;
                     }
-                    Ok(Err(error)) | Err(error) => result.errors.push(ImportFailure {
-                        path: raw,
-                        error,
-                    }),
+                    Ok(Err(error)) | Err(error) => {
+                        result.errors.push(ImportFailure { path: raw, error })
+                    }
                 }
             }
             Ok(meta) if meta.is_file() => {

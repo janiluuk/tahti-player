@@ -236,7 +236,11 @@ async fn remove_many_deletes_in_one_go_and_keeps_search_in_sync() {
 
     assert_eq!(removed, 1_100);
     assert_eq!(list(&pool, "", 0).await.unwrap().total, 100);
-    assert_eq!(remove_many(&pool, &doomed).await.unwrap(), 0, "already gone");
+    assert_eq!(
+        remove_many(&pool, &doomed).await.unwrap(),
+        0,
+        "already gone"
+    );
     assert_eq!(remove_many(&pool, &[]).await.unwrap(), 0);
     let kept = list(&pool, "Generated Track", 0).await.unwrap();
     assert_eq!(kept.total, 100, "search index followed the deletes");

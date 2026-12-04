@@ -541,7 +541,9 @@ export type DjFormat =
 /**  `collection.nml`. */
 "traktor" | 
 /**  The `_Serato_` folder (database V2 and Subcrates). */
-"serato";
+"serato" | 
+/**  M3U, M3U8, PLS, Traktor `.nml`, Rekordbox XML, VirtualDJ, or a folder of them. */
+"playlists";
 
 export type DuplicateGroup = {
 	kind: DuplicateKind,

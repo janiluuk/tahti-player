@@ -27,16 +27,16 @@ import { GreenRoomInviteForm } from './GreenRoomInviteForm';
 const REFRESH_MS = 20_000;
 
 const SOURCE_LABEL_KEYS = {
-  MODERATOR: 'greenRoomSessionPanelBatch32.sourceModerator',
-  FAN_SUB: 'greenRoomSessionPanelBatch32.sourceFanSub',
-  MANUAL: 'greenRoomSessionPanelBatch32.sourceManual',
-  PUBLIC: 'greenRoomSessionPanelBatch32.sourcePublic',
+  MODERATOR: 'studio:greenRoomSessionPanelBatch32.sourceModerator',
+  FAN_SUB: 'studio:greenRoomSessionPanelBatch32.sourceFanSub',
+  MANUAL: 'studio:greenRoomSessionPanelBatch32.sourceManual',
+  PUBLIC: 'studio:greenRoomSessionPanelBatch32.sourcePublic',
 } as const satisfies Record<GreenRoomInvite['source'], string>;
 
 /** The green room of the broadcast in progress: open it, see who's been
  * invited and who has joined, and take guests off the list. */
 export function GreenRoomSessionPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const username = useAuthStore((s) => s.user?.username);
   const [session, setSession] = useState<GreenRoomSession | null>(null);
   const [busy, setBusy] = useState(false);
@@ -97,8 +97,8 @@ export function GreenRoomSessionPanel() {
 
   return (
     <StudioPanel
-      title={t('greenRoomSession.greenRoom')}
-      description={t('greenRoomSession.letInvitedGuestsHearYour')}
+      title={t('studio:greenRoomSession.greenRoom')}
+      description={t('studio:greenRoomSession.letInvitedGuestsHearYour')}
     >
       {username ? (
         <ButtonAnchor
@@ -108,21 +108,21 @@ export function GreenRoomSessionPanel() {
           className="mb-3 self-start"
         >
           <MessageSquareIcon size={14} aria-hidden className="mr-1.5" />
-          {t('greenRoomSession.openGreenRoomChat')}
+          {t('studio:greenRoomSession.openGreenRoomChat')}
         </ButtonAnchor>
       ) : null}
       {!live ? (
         <p className="text-foreground-secondary text-sm">
-          {t('greenRoomSession.startStreamingToOpenA')}
+          {t('studio:greenRoomSession.startStreamingToOpenA')}
         </p>
       ) : (
         <div className="flex flex-col gap-3">
           <div className="border-border bg-background flex items-center justify-between gap-3 rounded-lg border p-3 text-sm">
             <span className="font-semibold">
-              {t('greenRoomSession.openTheGreenRoom')}
+              {t('studio:greenRoomSession.openTheGreenRoom')}
             </span>
             <Toggle
-              label={t('greenRoomSession.openTheGreenRoom')}
+              label={t('studio:greenRoomSession.openTheGreenRoom')}
               checked={session.enabled}
               disabled={busy}
               onChange={(value) => void toggle(value)}
@@ -131,20 +131,20 @@ export function GreenRoomSessionPanel() {
           {session.enabled && guestUrl ? (
             <div className="flex items-center gap-2 text-xs">
               <span className="text-foreground-secondary min-w-0 flex-1 truncate">
-                {t('greenRoomSessionPanelBatch32.guestsJoinAt', {
+                {t('studio:greenRoomSessionPanelBatch32.guestsJoinAt', {
                   url: guestUrl,
                 })}
               </span>
               <CopyButton
                 text={guestUrl}
-                label={t('greenRoomSession.copyLink')}
+                label={t('studio:greenRoomSession.copyLink')}
               />
             </div>
           ) : null}
           {session.enabled ? (
             session.invites.length === 0 ? (
               <p className="text-foreground-secondary text-sm">
-                {t('greenRoomSession.nobodyIsInvitedYet')}
+                {t('studio:greenRoomSession.nobodyIsInvitedYet')}
               </p>
             ) : (
               <ul
@@ -167,8 +167,8 @@ export function GreenRoomSessionPanel() {
                       color={invite.joinedAt ? 'green' : 'secondary'}
                     >
                       {invite.joinedAt
-                        ? t('greenRoomSessionPanelStates.joined')
-                        : t('greenRoomSessionPanelStates.notJoined')}
+                        ? t('studio:greenRoomSessionPanelStates.joined')
+                        : t('studio:greenRoomSessionPanelStates.notJoined')}
                     </Badge>
                     <Button
                       variant="text"

@@ -24,7 +24,7 @@ export function ShowHeader({
   editing: boolean;
   onEditingChange: (next: boolean) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     thumbnailUrl,
     backdropUrl,
@@ -43,25 +43,25 @@ export function ShowHeader({
         imageUrl={thumbnailUrl}
         imageAlt=""
         backdropUrl={backdropUrl}
-        subtitle={`${show.showType === 'LIVE_SET' ? t('showHeaderStates.liveSet') : t('showHeaderStates.talkShow')} · ${show.mode === 'SINGLE' ? t('showHeaderStates.singleShow') : t('showHeaderStates.series')}`}
+        subtitle={`${show.showType === 'LIVE_SET' ? t('studio:showHeaderStates.liveSet') : t('studio:showHeaderStates.talkShow')} · ${show.mode === 'SINGLE' ? t('studio:showHeaderStates.singleShow') : t('studio:showHeaderStates.series')}`}
         description={description.trim() || undefined}
         actions={
           <>
             {show.mode === 'SINGLE' ? null : (
-              <Tooltip content={t('showHeader.newEpisode')} side="top">
+              <Tooltip content={t('studio:showHeader.newEpisode')} side="top">
                 <Button
                   variant="secondary"
                   size="icon-sm"
                   className="bg-background text-foreground border-border rounded-md border-(length:--border-width)"
                   onClick={() => setCreateOpen(true)}
-                  aria-label={t('showHeader.newEpisode')}
+                  aria-label={t('studio:showHeader.newEpisode')}
                 >
                   <PlusIcon size={16} aria-hidden />
                 </Button>
               </Tooltip>
             )}
             <EditIconButton
-              label={t('showHeader.editDetails')}
+              label={t('studio:showHeader.editDetails')}
               editing={editing}
               onClick={() => onEditingChange(!editing)}
             />
@@ -80,10 +80,10 @@ export function ShowHeader({
           );
         }}
       >
-        <Tabs.List aria-label={t('showHeader.showSections')}>
+        <Tabs.List aria-label={t('studio:showHeader.showSections')}>
           <Tabs.Tab>
             <TabLabel icon={<InfoIcon size={14} />}>
-              {t('showHeader.overview')}
+              {t('studio:showHeader.overview')}
             </TabLabel>
           </Tabs.Tab>
           <Tabs.Tab>
@@ -91,12 +91,12 @@ export function ShowHeader({
               icon={<ListMusicIcon size={14} />}
               count={episodes.length}
             >
-              {t('showHeader.episodes')}
+              {t('studio:showHeader.episodes')}
             </TabLabel>
           </Tabs.Tab>
           <Tabs.Tab>
             <TabLabel icon={<CircleDotIcon size={14} />} count={recordingCount}>
-              {t('showHeader.recordings')}
+              {t('studio:showHeader.recordings')}
             </TabLabel>
           </Tabs.Tab>
         </Tabs.List>

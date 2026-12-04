@@ -104,21 +104,24 @@ pub async fn restart(app: &tauri::AppHandle) {
         *control.watcher.lock().unwrap() = None;
         return;
     }
-    let Ok(roots) = list_roots(&db).await else { return };
-    let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel::<Vec<PathBuf>>();
-    let mut watcher = match notify::recommended_watcher(move |event: notify::Result<notify::Event>| {
-        if let Ok(event) = event {
-            if is_content_event(&event.kind) {
-                let _ = tx.send(event.paths);
-            }
-        }
-    }) {
-        Ok(watcher) => watcher,
-        Err(err) => {
-            log::warn!("library watcher unavailable: {err}");
-            return;
-        }
+    let Ok(roots) = list_roots(&db).await else {
+        return;
     };
+    let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel::<Vec<PathBuf>>();
+    let mut watcher =
+        match notify::recommended_watcher(move |event: notify::Result<notify::Event>| {
+            if let Ok(event) = event {
+                if is_content_event(&event.kind) {
+                    let _ = tx.send(event.paths);
+                }
+            }
+        }) {
+            Ok(watcher) => watcher,
+            Err(err) => {
+                log::warn!("library watcher unavailable: {err}");
+                return;
+            }
+        };
     for root in &roots {
         // A missing drive fails here; the fallback rescan picks it up later.
         if let Err(err) = watcher.watch(Path::new(&root.path), RecursiveMode::Recursive) {
@@ -215,7 +218,9 @@ mod tests {
     #[tokio::test]
     async fn watching_defaults_on_and_persists_the_pause() {
         let dir = tempfile::tempdir().unwrap();
-        let pool = crate::local_library::open(&dir.path().join("library.db")).await.unwrap();
+        let pool = crate::local_library::open(&dir.path().join("library.db"))
+            .await
+            .unwrap();
         assert!(watching_enabled(&pool).await);
         set_watching_enabled(&pool, false).await.unwrap();
         assert!(!watching_enabled(&pool).await);
@@ -225,7 +230,11 @@ mod tests {
 
     #[test]
     fn access_events_are_ignored() {
-        assert!(!is_content_event(&EventKind::Access(notify::event::AccessKind::Any)));
-        assert!(is_content_event(&EventKind::Create(notify::event::CreateKind::File)));
+        assert!(!is_content_event(&EventKind::Access(
+            notify::event::AccessKind::Any
+        )));
+        assert!(is_content_event(&EventKind::Create(
+            notify::event::CreateKind::File
+        )));
     }
 }

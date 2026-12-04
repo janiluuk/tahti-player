@@ -135,7 +135,11 @@ fn true_peak_kernels() -> [[f32; TP_TAPS]; 3] {
         for (tap, value) in values.iter_mut().enumerate() {
             // Taps sit at offsets -7..=8 around the interpolation point.
             let x = tap as f64 - (TP_TAPS / 2 - 1) as f64 - frac;
-            let sinc = if x.abs() < 1e-12 { 1.0 } else { (PI * x).sin() / (PI * x) };
+            let sinc = if x.abs() < 1e-12 {
+                1.0
+            } else {
+                (PI * x).sin() / (PI * x)
+            };
             let window = 0.5 + 0.5 * (PI * x / (TP_TAPS as f64 / 2.0)).cos();
             *value = sinc * window;
             sum += *value;
@@ -158,12 +162,21 @@ struct Fft {
 
 impl Fft {
     fn new(size: usize) -> Self {
-        let cos = (0..size / 2).map(|i| (-2.0 * PI * i as f64 / size as f64).cos() as f32).collect();
-        let sin = (0..size / 2).map(|i| (-2.0 * PI * i as f64 / size as f64).sin() as f32).collect();
+        let cos = (0..size / 2)
+            .map(|i| (-2.0 * PI * i as f64 / size as f64).cos() as f32)
+            .collect();
+        let sin = (0..size / 2)
+            .map(|i| (-2.0 * PI * i as f64 / size as f64).sin() as f32)
+            .collect();
         let window = (0..size)
             .map(|i| (0.5 - 0.5 * (2.0 * PI * i as f64 / size as f64).cos()) as f32)
             .collect();
-        Self { size, cos, sin, window }
+        Self {
+            size,
+            cos,
+            sin,
+            window,
+        }
     }
 
     fn transform(&self, re: &mut [f32], im: &mut [f32]) {
@@ -384,10 +397,15 @@ impl Analyzer {
             self.block_peaks.push(self.block_peak);
         }
         if self.sub_frames > 0 && self.sub_energies.is_empty() {
-            self.sub_energies.push(self.sub_sum / self.sub_frames as f64);
+            self.sub_energies
+                .push(self.sub_sum / self.sub_frames as f64);
         }
         let silent = !self.any_sample;
-        let loudness_lufs = if silent { None } else { integrated_loudness(&self.sub_energies) };
+        let loudness_lufs = if silent {
+            None
+        } else {
+            integrated_loudness(&self.sub_energies)
+        };
         let true_peak_dbtp = if silent || self.true_peak <= 0.0 {
             None
         } else {
@@ -395,7 +413,9 @@ impl Analyzer {
         };
         let flat = detrended_onsets(&self.onset);
         let bpm = estimate_bpm(&flat);
-        let first_beat = bpm.as_ref().and_then(|b| first_beat(&flat, 60.0 * ONSET_RATE / b.value));
+        let first_beat = bpm
+            .as_ref()
+            .and_then(|b| first_beat(&flat, 60.0 * ONSET_RATE / b.value));
         let energy = estimate_energy(loudness_lufs, &flat, self.band_low, self.band_high);
         let key = estimate_key(&self.excerpt, self.rate / self.decimate as f64);
         Analysis {
@@ -417,8 +437,12 @@ fn bucket_peaks(blocks: &[f32]) -> Vec<u8> {
     }
     for (bucket, slot) in out.iter_mut().enumerate() {
         let from = bucket * blocks.len() / PEAK_BUCKETS;
-        let to = ((bucket + 1) * blocks.len() / PEAK_BUCKETS).max(from + 1).min(blocks.len());
-        let peak = blocks[from.min(blocks.len() - 1)..to].iter().fold(0f32, |a, &b| a.max(b));
+        let to = ((bucket + 1) * blocks.len() / PEAK_BUCKETS)
+            .max(from + 1)
+            .min(blocks.len());
+        let peak = blocks[from.min(blocks.len() - 1)..to]
+            .iter()
+            .fold(0f32, |a, &b| a.max(b));
         *slot = (peak.min(1.0) * 255.0).round() as u8;
     }
     out
@@ -432,14 +456,23 @@ fn integrated_loudness(sub: &[f64]) -> Option<f64> {
     let blocks: Vec<f64> = if sub.len() < 4 {
         vec![sub.iter().sum::<f64>() / sub.len() as f64]
     } else {
-        sub.windows(4).map(|w| w.iter().sum::<f64>() / 4.0).collect()
+        sub.windows(4)
+            .map(|w| w.iter().sum::<f64>() / 4.0)
+            .collect()
     };
-    let absolute: Vec<f64> = blocks.iter().copied().filter(|&e| e > 0.0 && lufs(e) > -70.0).collect();
+    let absolute: Vec<f64> = blocks
+        .iter()
+        .copied()
+        .filter(|&e| e > 0.0 && lufs(e) > -70.0)
+        .collect();
     if absolute.is_empty() {
         return None;
     }
     let relative_gate = lufs(absolute.iter().sum::<f64>() / absolute.len() as f64) - 10.0;
-    let gated: Vec<f64> = absolute.into_iter().filter(|&e| lufs(e) > relative_gate).collect();
+    let gated: Vec<f64> = absolute
+        .into_iter()
+        .filter(|&e| lufs(e) > relative_gate)
+        .collect();
     if gated.is_empty() {
         return None;
     }
@@ -459,7 +492,10 @@ fn detrended_onsets(onset: &[f32]) -> Vec<f64> {
     }
     (0..onset.len())
         .map(|i| {
-            let (a, b) = (i.saturating_sub(window / 2), (i + window / 2).min(onset.len()));
+            let (a, b) = (
+                i.saturating_sub(window / 2),
+                (i + window / 2).min(onset.len()),
+            );
             let mean = (prefix[b] - prefix[a]) / (b - a) as f64;
             (f64::from(onset[i]) - mean).max(0.0)
         })
@@ -481,7 +517,12 @@ fn estimate_bpm(flat: &[f64]) -> Option<Estimate<f64>> {
     let ac: Vec<f64> = (0..=max_lag.min(flat.len() - 1))
         .map(|lag| {
             let n = flat.len() - lag;
-            flat[..n].iter().zip(&flat[lag..]).map(|(a, b)| a * b).sum::<f64>() / n as f64
+            flat[..n]
+                .iter()
+                .zip(&flat[lag..])
+                .map(|(a, b)| a * b)
+                .sum::<f64>()
+                / n as f64
         })
         .collect();
     let at = |lag: usize| ac.get(lag).copied().unwrap_or(0.0);
@@ -500,15 +541,26 @@ fn estimate_bpm(flat: &[f64]) -> Option<Estimate<f64>> {
     let refined = if best > 1 && best + 1 < ac.len() {
         let (a, b, c) = (at(best - 1), at(best), at(best + 1));
         let denom = a - 2.0 * b + c;
-        if denom.abs() > 1e-12 { best as f64 + 0.5 * (a - c) / denom } else { best as f64 }
+        if denom.abs() > 1e-12 {
+            best as f64 + 0.5 * (a - c) / denom
+        } else {
+            best as f64
+        }
     } else {
         best as f64
     };
     let bpm = 60.0 * ONSET_RATE / refined;
     let range = &ac[lag_min..=lag_max.min(ac.len() - 1)];
     let mean = range.iter().sum::<f64>() / range.len() as f64;
-    let confidence = if at(best) > 0.0 { (1.0 - mean / at(best)).clamp(0.0, 1.0) } else { 0.0 };
-    Some(Estimate { value: (bpm * 10.0).round() / 10.0, confidence })
+    let confidence = if at(best) > 0.0 {
+        (1.0 - mean / at(best)).clamp(0.0, 1.0)
+    } else {
+        0.0
+    };
+    Some(Estimate {
+        value: (bpm * 10.0).round() / 10.0,
+        confidence,
+    })
 }
 
 const GRID_BEATS: usize = 32;
@@ -526,7 +578,13 @@ fn first_beat(flat: &[f64], period: f64) -> Option<f64> {
         return None;
     }
     let start = flat.iter().position(|&v| v >= 0.3 * peak)?;
-    let at = |i: isize| if i < 0 { 0.0 } else { flat.get(i as usize).copied().unwrap_or(0.0) };
+    let at = |i: isize| {
+        if i < 0 {
+            0.0
+        } else {
+            flat.get(i as usize).copied().unwrap_or(0.0)
+        }
+    };
     let score = |phase: f64| -> f64 {
         (0..GRID_BEATS)
             .map(|k| {
@@ -547,7 +605,10 @@ fn first_beat(flat: &[f64], period: f64) -> Option<f64> {
         })?;
     // The one-hop tolerance lets the neighbours tie; settle on the onset itself.
     let p = best.0;
-    let exact = [p - 1, p, p + 1].into_iter().filter(|&i| i >= 0).max_by(|&a, &b| at(a).total_cmp(&at(b)))?;
+    let exact = [p - 1, p, p + 1]
+        .into_iter()
+        .filter(|&i| i >= 0)
+        .max_by(|&a, &b| at(a).total_cmp(&at(b)))?;
     Some(exact as f64 / ONSET_RATE)
 }
 
@@ -575,16 +636,26 @@ fn estimate_energy(loudness: Option<f64>, flat: &[f64], low: f64, high: f64) -> 
         let per_second = events as f64 / (flat.len() as f64 / ONSET_RATE);
         (per_second / 4.0).clamp(0.0, 1.0)
     };
-    let bright = if low + high > 0.0 { (high / (low + high) / 0.6).clamp(0.0, 1.0) } else { 0.0 };
+    let bright = if low + high > 0.0 {
+        (high / (low + high) / 0.6).clamp(0.0, 1.0)
+    } else {
+        0.0
+    };
     let score = 0.5 * loud + 0.35 * density + 0.15 * bright;
     Some((1.0 + 9.0 * score).round().clamp(1.0, 10.0) as i64)
 }
 
 // ---------------------------------------------------------------- key
 
-const MAJOR: [f64; 12] = [6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88];
-const MINOR: [f64; 12] = [6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17];
-const NOTES: [&str; 12] = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+const MAJOR: [f64; 12] = [
+    6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88,
+];
+const MINOR: [f64; 12] = [
+    6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17,
+];
+const NOTES: [&str; 12] = [
+    "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B",
+];
 
 /// `tonic` 0 = C; `minor` adds an `m` suffix.
 pub fn key_name(tonic: usize, minor: bool) -> String {
@@ -599,7 +670,11 @@ fn pearson(a: &[f64; 12], b: &[f64; 12]) -> f64 {
         da += (a[i] - ma).powi(2);
         db += (b[i] - mb).powi(2);
     }
-    if da <= 0.0 || db <= 0.0 { 0.0 } else { num / (da * db).sqrt() }
+    if da <= 0.0 || db <= 0.0 {
+        0.0
+    } else {
+        num / (da * db).sqrt()
+    }
 }
 
 fn estimate_key(excerpt: &[f32], rate: f64) -> Option<Estimate<String>> {
@@ -613,9 +688,9 @@ fn estimate_key(excerpt: &[f32], rate: f64) -> Option<Estimate<String>> {
     let bin_class: Vec<Option<usize>> = (0..KEY_FFT / 2)
         .map(|bin| {
             let freq = bin as f64 * rate / KEY_FFT as f64;
-            (65.0..=1200.0)
-                .contains(&freq)
-                .then(|| ((12.0 * (freq / 440.0).log2()).round() as i64 + 69).rem_euclid(12) as usize)
+            (65.0..=1200.0).contains(&freq).then(|| {
+                ((12.0 * (freq / 440.0).log2()).round() as i64 + 69).rem_euclid(12) as usize
+            })
         })
         .collect();
     let mut frames = 0;
@@ -675,7 +750,11 @@ pub fn normalize_key(raw: &str) -> Option<String> {
                 // 8A = A minor (tonic 9), 8B = C major; each step is a fifth.
                 let major_tonic = [11, 6, 1, 8, 3, 10, 5, 0, 7, 2, 9, 4]; // 1B..12B
                 let major = major_tonic[number - 1];
-                return Some(if letter == 'B' { key_name(major, false) } else { key_name((major + 9) % 12, true) });
+                return Some(if letter == 'B' {
+                    key_name(major, false)
+                } else {
+                    key_name((major + 9) % 12, true)
+                });
             }
         }
     }
@@ -694,7 +773,9 @@ pub fn normalize_key(raw: &str) -> Option<String> {
     let rest: String = chars.collect();
     let (shift, rest) = match rest.chars().next() {
         Some('#') | Some('♯') => (1, rest.chars().skip(1).collect::<String>()),
-        Some('b') | Some('♭') if rest.chars().count() == 1 || !rest.to_ascii_lowercase().starts_with("b ") => {
+        Some('b') | Some('♭')
+            if rest.chars().count() == 1 || !rest.to_ascii_lowercase().starts_with("b ") =>
+        {
             (-1, rest.chars().skip(1).collect::<String>())
         }
         _ => (0, rest),

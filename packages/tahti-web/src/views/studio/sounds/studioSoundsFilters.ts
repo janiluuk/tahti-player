@@ -7,7 +7,7 @@ import {
   type ContentTypeId,
 } from '../../../content/contentTypes';
 import type { EmbedProvider } from '../../../lib/embedSrc';
-import { webT } from '../../../lib/webT';
+import { studioT } from '../../../lib/webT';
 
 export type EmbedFilter = 'ALL' | 'NATIVE' | EmbedProvider;
 export type SortField = 'title' | 'uploaded' | 'duration';
@@ -18,10 +18,10 @@ export type PinnedFilter = 'ALL' | 'pinned' | 'unpinned';
 export type FallbackFilter = 'ALL' | 'fallback' | 'not-fallback';
 
 export function embedFilters(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'studio']>,
 ): Array<{ id: EmbedFilter; label: string }> {
   return [
-    { id: 'ALL', label: t('useStudioSoundsState.allSources') },
+    { id: 'ALL', label: t('studio:useStudioSoundsState.allSources') },
     { id: 'NATIVE', label: 'Tahti audio' },
     { id: 'HEARTHIS', label: 'hearthis.at' },
     { id: 'MIXCLOUD', label: 'Mixcloud' },
@@ -32,16 +32,16 @@ export function embedFilters(
 }
 
 export function sortFields(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'studio']>,
 ): Array<{ id: SortField; label: string }> {
   return [
-    { id: 'title', label: t('useStudioSoundsState.title') },
-    { id: 'uploaded', label: t('useStudioSoundsState.uploadDate') },
-    { id: 'duration', label: t('useStudioSoundsState.duration') },
+    { id: 'title', label: t('studio:useStudioSoundsState.title') },
+    { id: 'uploaded', label: t('studio:useStudioSoundsState.uploadDate') },
+    { id: 'duration', label: t('studio:useStudioSoundsState.duration') },
   ];
 }
 
-export function contentTypeFilters(t: TFunction<'web'>): Array<{
+export function contentTypeFilters(t: TFunction<['web', 'studio']>): Array<{
   id: ContentTypeFilter;
   label: string;
 }> {
@@ -61,7 +61,7 @@ export function parseContentTypeFilter(
   if (!resolved) {
     return 'ALL';
   }
-  if (selectableContentTypes(webT()).some((type) => type.id === resolved)) {
+  if (selectableContentTypes(studioT()).some((type) => type.id === resolved)) {
     return resolved;
   }
   return 'ALL';

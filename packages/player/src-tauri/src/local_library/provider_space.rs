@@ -72,7 +72,14 @@ async fn remote_size(client: reqwest::Client, download_url: String) -> Option<u6
     if !matches!(url.scheme(), "http" | "https") {
         return None;
     }
-    let response = client.head(url).timeout(SIZE_TIMEOUT).send().await.ok()?.error_for_status().ok()?;
+    let response = client
+        .head(url)
+        .timeout(SIZE_TIMEOUT)
+        .send()
+        .await
+        .ok()?
+        .error_for_status()
+        .ok()?;
     // Read the header itself: for a HEAD response reqwest's `content_length()`
     // reports the (empty) body, not the file.
     response
@@ -123,10 +130,21 @@ fn free_space_at(path: &Path) -> Option<u64> {
 fn free_space_at(path: &Path) -> Option<u64> {
     use std::os::windows::ffi::OsStrExt;
     use windows_sys::Win32::Storage::FileSystem::GetDiskFreeSpaceExW;
-    let wide: Vec<u16> = path.as_os_str().encode_wide().chain(std::iter::once(0)).collect();
+    let wide: Vec<u16> = path
+        .as_os_str()
+        .encode_wide()
+        .chain(std::iter::once(0))
+        .collect();
     let mut available = 0u64;
     // SAFETY: `wide` is NUL-terminated; the totals we do not need may be null.
-    let ok = unsafe { GetDiskFreeSpaceExW(wide.as_ptr(), &mut available, std::ptr::null_mut(), std::ptr::null_mut()) };
+    let ok = unsafe {
+        GetDiskFreeSpaceExW(
+            wide.as_ptr(),
+            &mut available,
+            std::ptr::null_mut(),
+            std::ptr::null_mut(),
+        )
+    };
     (ok != 0).then_some(available)
 }
 
@@ -177,7 +195,10 @@ pub(crate) async fn estimate(
         .buffer_unordered(SIZE_CONCURRENCY)
         .collect()
         .await;
-    let needed_bytes = sizes.iter().flatten().fold(0u64, |sum, size| sum.saturating_add(*size));
+    let needed_bytes = sizes
+        .iter()
+        .flatten()
+        .fold(0u64, |sum, size| sum.saturating_add(*size));
     let sized = sizes.iter().filter(|size| size.is_some()).count();
     let free_bytes = free_space(destination);
     Ok(ProviderImportSpace {

@@ -66,12 +66,17 @@ fn true_peak_sees_inter_sample_overshoot() {
     // A sine at a quarter of the sample rate, phase-shifted so no sample
     // lands on the crest: sample peak ~0.707, true peak 1.0 (~0 dBTP).
     let samples: Vec<f32> = (0..RATE as usize * 2)
-        .map(|i| (2.0 * PI * f64::from(RATE) / 4.0 * i as f64 / f64::from(RATE) + PI / 4.0).sin() as f32)
+        .map(|i| {
+            (2.0 * PI * f64::from(RATE) / 4.0 * i as f64 / f64::from(RATE) + PI / 4.0).sin() as f32
+        })
         .collect();
     let mut a = Analyzer::new(RATE, 1, 0);
     run(&mut a, &samples);
     let peak = a.finish().true_peak_dbtp.unwrap();
-    assert!(peak > -1.2, "true peak {peak} dBTP should exceed the -3 dB sample peak");
+    assert!(
+        peak > -1.2,
+        "true peak {peak} dBTP should exceed the -3 dB sample peak"
+    );
 }
 
 fn click_track(bpm: f64, seconds: f64) -> Vec<f32> {
@@ -96,9 +101,20 @@ fn tempo_of_a_steady_kick_is_found_within_a_bpm_or_two() {
     for bpm in [100.0, 120.0, 128.0, 140.0] {
         let mut a = Analyzer::new(RATE, 1, 0);
         run(&mut a, &click_track(bpm, 40.0));
-        let estimate = a.finish().bpm.unwrap_or_else(|| panic!("no estimate for {bpm}"));
-        assert!((estimate.value - bpm).abs() < 2.0, "{bpm}: got {}", estimate.value);
-        assert!(estimate.confidence > 0.3, "{bpm}: confidence {}", estimate.confidence);
+        let estimate = a
+            .finish()
+            .bpm
+            .unwrap_or_else(|| panic!("no estimate for {bpm}"));
+        assert!(
+            (estimate.value - bpm).abs() < 2.0,
+            "{bpm}: got {}",
+            estimate.value
+        );
+        assert!(
+            estimate.confidence > 0.3,
+            "{bpm}: confidence {}",
+            estimate.confidence
+        );
     }
 }
 
@@ -109,8 +125,14 @@ fn the_first_beat_lands_on_the_first_kick_after_a_lead_in() {
         samples.extend(click_track(bpm, 40.0));
         let mut a = Analyzer::new(RATE, 1, 0);
         run(&mut a, &samples);
-        let first = a.finish().first_beat.unwrap_or_else(|| panic!("no first beat for {bpm}"));
-        assert!((first - lead).abs() <= 0.02, "{bpm} BPM, lead {lead}: got {first}");
+        let first = a
+            .finish()
+            .first_beat
+            .unwrap_or_else(|| panic!("no first beat for {bpm}"));
+        assert!(
+            (first - lead).abs() <= 0.02,
+            "{bpm} BPM, lead {lead}: got {first}"
+        );
     }
 }
 
@@ -124,8 +146,16 @@ fn energy_rises_with_level_and_density_and_silence_has_none() {
     assert_eq!(energy(&vec![0f32; RATE as usize * 10]), None);
     let calm = energy(&sine(220.0, 0.05, 30.0)).unwrap();
     // A kick on every beat and a noisy hat on every eighth over a sustained chord.
-    let pad: Vec<f32> = sine(220.0, 0.25, 30.0).iter().zip(sine(330.0, 0.25, 30.0)).map(|(a, b)| a + b).collect();
-    let mut busy: Vec<f32> = click_track(128.0, 30.0).iter().zip(&pad).map(|(a, b)| a + b).collect();
+    let pad: Vec<f32> = sine(220.0, 0.25, 30.0)
+        .iter()
+        .zip(sine(330.0, 0.25, 30.0))
+        .map(|(a, b)| a + b)
+        .collect();
+    let mut busy: Vec<f32> = click_track(128.0, 30.0)
+        .iter()
+        .zip(&pad)
+        .map(|(a, b)| a + b)
+        .collect();
     let eighth = (60.0 / 128.0 / 2.0 * f64::from(RATE)) as usize;
     let mut seed = 1u32;
     for start in (0..busy.len()).step_by(eighth) {
@@ -155,7 +185,9 @@ fn chord(notes: &[(f64, f32)], seconds: f64) -> Vec<f32> {
             notes
                 .iter()
                 .map(|&(f, a)| {
-                    let harmonics: f64 = (1..=3).map(|h| (2.0 * PI * f * f64::from(h) * t).sin() / f64::from(h)).sum();
+                    let harmonics: f64 = (1..=3)
+                        .map(|h| (2.0 * PI * f * f64::from(h) * t).sin() / f64::from(h))
+                        .sum();
                     a * harmonics as f32
                 })
                 .sum::<f32>()

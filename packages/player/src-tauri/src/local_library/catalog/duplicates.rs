@@ -16,8 +16,15 @@ pub struct MergeResult {
 /// entries and history at it, then removes them from the catalog (files on
 /// disk are never touched): best rating, first color, summed plays and skips, latest
 /// last-played, union of tags.
-pub async fn merge_tracks(pool: &SqlitePool, keep_id: &str, remove_ids: &[String]) -> Result<MergeResult, String> {
-    let remove: Vec<&String> = remove_ids.iter().filter(|id| id.as_str() != keep_id).collect();
+pub async fn merge_tracks(
+    pool: &SqlitePool,
+    keep_id: &str,
+    remove_ids: &[String],
+) -> Result<MergeResult, String> {
+    let remove: Vec<&String> = remove_ids
+        .iter()
+        .filter(|id| id.as_str() != keep_id)
+        .collect();
     let mut tx = pool.begin().await.map_err(|e| e.to_string())?;
     let keep = sqlx::query("SELECT rating, color, play_count, last_played_at, path, title, artist, duration, skip_count FROM library_tracks WHERE id=?")
         .bind(keep_id)
@@ -32,7 +39,10 @@ pub async fn merge_tracks(pool: &SqlitePool, keep_id: &str, remove_ids: &[String
     let mut skips: i64 = keep.get(8);
     let (path, title, artist, duration): (String, String, String, f64) =
         (keep.get(4), keep.get(5), keep.get(6), keep.get(7));
-    let mut result = MergeResult { removed: 0, playlist_entries_moved: 0 };
+    let mut result = MergeResult {
+        removed: 0,
+        playlist_entries_moved: 0,
+    };
     for id in remove {
         let Some(row) = sqlx::query("SELECT rating, color, play_count, last_played_at, skip_count FROM library_tracks WHERE id=?")
             .bind(id)
@@ -60,11 +70,16 @@ pub async fn merge_tracks(pool: &SqlitePool, keep_id: &str, remove_ids: &[String
             .execute(&mut *tx).await.map_err(|e| e.to_string())?
             .rows_affected() as usize;
         sqlx::query("UPDATE library_play_log SET track_id=? WHERE track_id=?")
-            .bind(keep_id).bind(id)
-            .execute(&mut *tx).await.map_err(|e| e.to_string())?;
+            .bind(keep_id)
+            .bind(id)
+            .execute(&mut *tx)
+            .await
+            .map_err(|e| e.to_string())?;
         sqlx::query("DELETE FROM library_tracks WHERE id=?")
             .bind(id)
-            .execute(&mut *tx).await.map_err(|e| e.to_string())?;
+            .execute(&mut *tx)
+            .await
+            .map_err(|e| e.to_string())?;
         result.removed += 1;
     }
     sqlx::query("UPDATE library_tracks SET rating=?, color=?, play_count=?, skip_count=?, last_played_at=? WHERE id=?")
@@ -144,7 +159,11 @@ pub(crate) fn hash_file(path: &str) -> Result<(String, i64, i64), String> {
         }
         hasher.update(&buffer[..read]);
     }
-    let hex: String = hasher.finalize().iter().map(|b| format!("{b:02x}")).collect();
+    let hex: String = hasher
+        .finalize()
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect();
     Ok((hex, size, mtime))
 }
 
@@ -219,7 +238,10 @@ pub async fn hash_tracks(
                 Err(_) => result.failed += 1,
             }
         }
-        on_progress(HashProgress { done: index + 1, total });
+        on_progress(HashProgress {
+            done: index + 1,
+            total,
+        });
     }
     Ok(result)
 }
@@ -231,7 +253,11 @@ pub(crate) fn similarity_key(track: &LibraryTrack) -> String {
             .flat_map(|c| c.to_lowercase())
             .collect::<String>()
     };
-    let artist = if track.album_artist.is_empty() { &track.artist } else { &track.album_artist };
+    let artist = if track.album_artist.is_empty() {
+        &track.artist
+    } else {
+        &track.album_artist
+    };
     format!("{}\u{1}{}", fold(&track.title), fold(artist))
 }
 
@@ -247,24 +273,33 @@ pub async fn duplicate_groups(pool: &SqlitePool) -> Result<Vec<DuplicateGroup>, 
     .await
     .map_err(|e| e.to_string())?;
     for hash in hashes {
-        let tracks = sqlx::query_as::<_, LibraryTrack>("SELECT * FROM library_tracks WHERE content_hash=? ORDER BY path")
-            .bind(&hash)
-            .fetch_all(pool)
-            .await
-            .map_err(|e| e.to_string())?;
-        groups.push(DuplicateGroup { kind: DuplicateKind::Exact, tracks, confirmed_different: false });
-    }
-    let hash_by_id: HashMap<String, Option<String>> = sqlx::query("SELECT id, content_hash FROM library_tracks")
-        .fetch_all(pool)
-        .await
-        .map_err(|e| e.to_string())?
-        .into_iter()
-        .map(|row| (row.get(0), row.get(1)))
-        .collect();
-    let all = sqlx::query_as::<_, LibraryTrack>("SELECT * FROM library_tracks ORDER BY title COLLATE NOCASE, id")
+        let tracks = sqlx::query_as::<_, LibraryTrack>(
+            "SELECT * FROM library_tracks WHERE content_hash=? ORDER BY path",
+        )
+        .bind(&hash)
         .fetch_all(pool)
         .await
         .map_err(|e| e.to_string())?;
+        groups.push(DuplicateGroup {
+            kind: DuplicateKind::Exact,
+            tracks,
+            confirmed_different: false,
+        });
+    }
+    let hash_by_id: HashMap<String, Option<String>> =
+        sqlx::query("SELECT id, content_hash FROM library_tracks")
+            .fetch_all(pool)
+            .await
+            .map_err(|e| e.to_string())?
+            .into_iter()
+            .map(|row| (row.get(0), row.get(1)))
+            .collect();
+    let all = sqlx::query_as::<_, LibraryTrack>(
+        "SELECT * FROM library_tracks ORDER BY title COLLATE NOCASE, id",
+    )
+    .fetch_all(pool)
+    .await
+    .map_err(|e| e.to_string())?;
     let mut by_key: BTreeMap<String, Vec<LibraryTrack>> = BTreeMap::new();
     for track in all {
         let key = similarity_key(&track);
@@ -307,7 +342,11 @@ pub async fn duplicate_groups(pool: &SqlitePool) -> Result<Vec<DuplicateGroup>, 
                 continue;
             }
             let confirmed_different = all_hashed && distinct.len() == cluster.len();
-            groups.push(DuplicateGroup { kind: DuplicateKind::Similar, tracks: cluster, confirmed_different });
+            groups.push(DuplicateGroup {
+                kind: DuplicateKind::Similar,
+                tracks: cluster,
+                confirmed_different,
+            });
             if groups.len() >= 1000 {
                 return Ok(groups);
             }
@@ -318,15 +357,25 @@ pub async fn duplicate_groups(pool: &SqlitePool) -> Result<Vec<DuplicateGroup>, 
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_hash_tracks(app: tauri::AppHandle, ids: Vec<String>) -> Result<HashResult, String> {
+pub async fn library_hash_tracks(
+    app: tauri::AppHandle,
+    ids: Vec<String>,
+) -> Result<HashResult, String> {
     let pool = pool(&app).await?;
-    app.state::<LibraryState>().cancel_hash.store(false, Ordering::Relaxed);
+    app.state::<LibraryState>()
+        .cancel_hash
+        .store(false, Ordering::Relaxed);
     let emitter = app.clone();
     let watcher = app.clone();
     hash_tracks(
         &pool,
         &ids,
-        &move || watcher.state::<LibraryState>().cancel_hash.load(Ordering::Relaxed),
+        &move || {
+            watcher
+                .state::<LibraryState>()
+                .cancel_hash
+                .load(Ordering::Relaxed)
+        },
         &move |progress| {
             let _ = emitter.emit(HASH_PROGRESS_EVENT, progress);
         },
@@ -337,7 +386,9 @@ pub async fn library_hash_tracks(app: tauri::AppHandle, ids: Vec<String>) -> Res
 #[tauri::command]
 #[specta::specta]
 pub async fn library_hash_cancel(app: tauri::AppHandle) -> Result<(), String> {
-    app.state::<LibraryState>().cancel_hash.store(true, Ordering::Relaxed);
+    app.state::<LibraryState>()
+        .cancel_hash
+        .store(true, Ordering::Relaxed);
     Ok(())
 }
 
@@ -349,6 +400,10 @@ pub async fn library_duplicates(app: tauri::AppHandle) -> Result<Vec<DuplicateGr
 
 #[tauri::command]
 #[specta::specta]
-pub async fn library_merge_tracks(app: tauri::AppHandle, keep_id: String, remove_ids: Vec<String>) -> Result<MergeResult, String> {
+pub async fn library_merge_tracks(
+    app: tauri::AppHandle,
+    keep_id: String,
+    remove_ids: Vec<String>,
+) -> Result<MergeResult, String> {
     merge_tracks(&pool(&app).await?, &keep_id, &remove_ids).await
 }

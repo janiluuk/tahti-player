@@ -12,12 +12,12 @@ export function StudioRecordingsView({
 }: {
   embedded?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const state = useRecordingsState();
 
   const browseShowsAction = (
     <ButtonLink to="/studio/shows" size="sm" variant="secondary">
-      {t('studioRecordings.browseShows')}
+      {t('studio:studioRecordings.browseShows')}
     </ButtonLink>
   );
 
@@ -32,14 +32,14 @@ export function StudioRecordingsView({
       {!embedded ? (
         <>
           <ViewShell
-            title={t('studioRecordings.title')}
+            title={t('studio:studioRecordings.title')}
             classes={{ root: 'px-0 pt-0' }}
           >
             <RecordingsPanel state={state} action={browseShowsAction} />
             <StudioPanel
               id="recording-settings"
-              title={t('studioRecordings.settingsTitle')}
-              description={t('studioRecordings.settingsDescription')}
+              title={t('studio:studioRecordings.settingsTitle')}
+              description={t('studio:studioRecordings.settingsDescription')}
             >
               <div className="flex flex-col gap-4">
                 <BroadcastRecordingToggles />

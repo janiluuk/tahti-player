@@ -41,7 +41,7 @@ type Props = {
 
 /** Normalization, master gain and the drag-to-reorder audio add-on chain. */
 export function MasteringPanel({ editList, onChange }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [collapsed, setCollapsed] = useState(true);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [removeTarget, setRemoveTarget] = useState<ProEditorPluginId | null>(
@@ -89,26 +89,26 @@ export function MasteringPanel({ editList, onChange }: Props) {
     onChange({ ...editList, loudnorm: { ...editList.loudnorm, enabled } });
     toast.info(
       enabled
-        ? t('masteringPanelBatch31.normalizingToast', {
+        ? t('studio:masteringPanelBatch31.normalizingToast', {
             lufs: editList.loudnorm.targetLufs,
           })
-        : t('masteringPanelBatch31.normalizationOff'),
+        : t('studio:masteringPanelBatch31.normalizationOff'),
     );
   };
 
   return (
     <>
       <StudioPanel
-        title={t('masteringPanelMore.mastering')}
+        title={t('studio:masteringPanelMore.mastering')}
         description={
-          collapsed ? undefined : t('masteringPanelBatch31.description')
+          collapsed ? undefined : t('studio:masteringPanelBatch31.description')
         }
         action={
           <Tooltip
             content={
               collapsed
-                ? t('masteringPanelStates.expandMastering')
-                : t('masteringPanelStates.minimizeMastering')
+                ? t('studio:masteringPanelStates.expandMastering')
+                : t('studio:masteringPanelStates.minimizeMastering')
             }
             side="top"
           >
@@ -117,8 +117,8 @@ export function MasteringPanel({ editList, onChange }: Props) {
               variant="text"
               aria-label={
                 collapsed
-                  ? t('masteringPanelStates.expandMastering')
-                  : t('masteringPanelStates.minimizeMastering')
+                  ? t('studio:masteringPanelStates.expandMastering')
+                  : t('studio:masteringPanelStates.minimizeMastering')
               }
               onClick={() => setCollapsed((v) => !v)}
             >
@@ -141,17 +141,17 @@ export function MasteringPanel({ editList, onChange }: Props) {
               >
                 <Wand2Icon size={14} aria-hidden className="mr-1.5" />
                 {editList.loudnorm.enabled
-                  ? t('masteringPanelBatch31.normalizing', {
+                  ? t('studio:masteringPanelBatch31.normalizing', {
                       lufs: editList.loudnorm.targetLufs,
                     })
-                  : t('masteringPanelBatch31.normalize')}
+                  : t('studio:masteringPanelBatch31.normalize')}
               </Button>
             </div>
 
             {editList.loudnorm.enabled && (
               <div className="grid max-w-xl gap-2 sm:grid-cols-2">
                 <Slider
-                  label={t('masteringPanelMore.targetLoudness')}
+                  label={t('studio:masteringPanelMore.targetLoudness')}
                   value={editList.loudnorm.targetLufs}
                   min={-30}
                   max={-5}
@@ -161,7 +161,7 @@ export function MasteringPanel({ editList, onChange }: Props) {
                   onValueChange={(targetLufs) => setLoudnorm({ targetLufs })}
                 />
                 <Slider
-                  label={t('masteringPanelMore.truePeak')}
+                  label={t('studio:masteringPanelMore.truePeak')}
                   value={editList.loudnorm.targetTp}
                   min={-6}
                   max={0}
@@ -174,7 +174,7 @@ export function MasteringPanel({ editList, onChange }: Props) {
             )}
 
             <Slider
-              label={t('masteringPanelMore.masterGain')}
+              label={t('studio:masteringPanelMore.masterGain')}
               value={editList.gainDb}
               min={-24}
               max={12}
@@ -243,14 +243,14 @@ export function MasteringPanel({ editList, onChange }: Props) {
                           {meta.description}
                         </span>
                         <Tooltip
-                          content={t('masteringPanelMore.moveEarlier')}
+                          content={t('studio:masteringPanelMore.moveEarlier')}
                           side="top"
                         >
                           <Button
                             size="icon-sm"
                             variant="text"
                             aria-label={t(
-                              'masteringPanelLabels.moveLabelEarlierInThe',
+                              'studio:masteringPanelLabels.moveLabelEarlierInThe',
                               { label: meta.label },
                             )}
                             disabled={visiblePluginChain.indexOf(id) === 0}
@@ -260,14 +260,14 @@ export function MasteringPanel({ editList, onChange }: Props) {
                           </Button>
                         </Tooltip>
                         <Tooltip
-                          content={t('masteringPanelMore.moveLater')}
+                          content={t('studio:masteringPanelMore.moveLater')}
                           side="top"
                         >
                           <Button
                             size="icon-sm"
                             variant="text"
                             aria-label={t(
-                              'masteringPanelLabels.moveLabelLaterInThe',
+                              'studio:masteringPanelLabels.moveLabelLaterInThe',
                               { label: meta.label },
                             )}
                             disabled={
@@ -284,26 +284,32 @@ export function MasteringPanel({ editList, onChange }: Props) {
                           onChange={() => togglePluginEnabled(id)}
                           aria-label={
                             meta.isEnabled(editList)
-                              ? t('masteringPanelStates.disableItem', {
+                              ? t('studio:masteringPanelStates.disableItem', {
                                   name: meta.label,
                                 })
-                              : t('masteringPanelStates.enableItem', {
+                              : t('studio:masteringPanelStates.enableItem', {
                                   name: meta.label,
                                 })
                           }
                         />
                         <Tooltip
-                          content={t('masteringPanelLabels.removeLabel', {
-                            label: meta.label,
-                          })}
+                          content={t(
+                            'studio:masteringPanelLabels.removeLabel',
+                            {
+                              label: meta.label,
+                            },
+                          )}
                           side="top"
                         >
                           <Button
                             size="icon-sm"
                             variant="text"
-                            aria-label={t('masteringPanelLabels.removeLabel', {
-                              label: meta.label,
-                            })}
+                            aria-label={t(
+                              'studio:masteringPanelLabels.removeLabel',
+                              {
+                                label: meta.label,
+                              },
+                            )}
                             onClick={() => setRemoveTarget(id)}
                           >
                             <XIcon size={14} aria-hidden />
@@ -341,12 +347,12 @@ export function MasteringPanel({ editList, onChange }: Props) {
         isOpen={removeTarget !== null}
         title={
           removeTarget
-            ? t('masteringPanel.removeTitleNamed', {
+            ? t('studio:masteringPanel.removeTitleNamed', {
                 name: AUDIO_FX_PLUGINS[removeTarget].label,
               })
-            : t('masteringPanel.removeTitle')
+            : t('studio:masteringPanel.removeTitle')
         }
-        description={t('masteringPanel.removeDescription')}
+        description={t('studio:masteringPanel.removeDescription')}
         confirmLabel={t('actions.remove')}
         onCancel={() => setRemoveTarget(null)}
         onConfirm={() => {
@@ -358,7 +364,9 @@ export function MasteringPanel({ editList, onChange }: Props) {
       />
 
       <Dialog.Root isOpen={pickerOpen} onClose={() => setPickerOpen(false)}>
-        <Dialog.Title>{t('masteringPanelMore.addAnAudioAddOn')}</Dialog.Title>
+        <Dialog.Title>
+          {t('studio:masteringPanelMore.addAnAudioAddOn')}
+        </Dialog.Title>
         <CardGrid className="grid-cols-[repeat(auto-fit,minmax(8rem,1fr))]">
           {addablePluginIds.map((id) => (
             <Card

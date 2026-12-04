@@ -48,7 +48,10 @@ fn counts_unsupported_files_seen_during_a_folder_walk_as_skipped() {
     let (paths, skipped) = collect_audio_paths_with_skipped(dir.path()).unwrap();
 
     assert_eq!(paths.len(), 2);
-    assert_eq!(skipped, 2, "cover.jpg and liner-notes.pdf should be skipped, not imported or errored");
+    assert_eq!(
+        skipped, 2,
+        "cover.jpg and liner-notes.pdf should be skipped, not imported or errored"
+    );
 }
 
 #[test]
@@ -80,7 +83,14 @@ async fn rejects_unsupported_extension() {
 async fn imports_mp3_with_tags_and_a_duration_from_the_tag_reader() {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("tone.mp3");
-    std::fs::copy(concat!(env!("CARGO_MANIFEST_DIR"), "/src/local_library/fixtures/tone.mp3"), &path).unwrap();
+    std::fs::copy(
+        concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/src/local_library/fixtures/tone.mp3"
+        ),
+        &path,
+    )
+    .unwrap();
 
     let pool = pool().await;
     let result = import_paths(&pool, vec![path]).await;
@@ -90,17 +100,30 @@ async fn imports_mp3_with_tags_and_a_duration_from_the_tag_reader() {
     assert_eq!(track.format, "mp3");
     assert_eq!(track.title, "Tone MP3");
     assert_eq!(track.artist, "Fixture Artist");
-    assert!((1.5..2.5).contains(&track.duration), "duration {}", track.duration);
+    assert!(
+        (1.5..2.5).contains(&track.duration),
+        "duration {}",
+        track.duration
+    );
     assert!(track.bitrate_kbps.is_some());
 }
 
 #[test]
 fn accepts_every_supported_extension_case_insensitively() {
-    for name in ["a.mp3", "b.AIFF", "c.aif", "d.m4a", "e.ogg", "f.oga", "g.Flac", "h.wav"] {
-        assert!(super::import::is_supported_audio_file(std::path::Path::new(name)), "{name}");
+    for name in [
+        "a.mp3", "b.AIFF", "c.aif", "d.m4a", "e.ogg", "f.oga", "g.Flac", "h.wav",
+    ] {
+        assert!(
+            super::import::is_supported_audio_file(std::path::Path::new(name)),
+            "{name}"
+        );
     }
-    assert!(!super::import::is_supported_audio_file(std::path::Path::new("notes.txt")));
-    assert!(!super::import::is_supported_audio_file(std::path::Path::new("no-extension")));
+    assert!(!super::import::is_supported_audio_file(
+        std::path::Path::new("notes.txt")
+    ));
+    assert!(!super::import::is_supported_audio_file(
+        std::path::Path::new("no-extension")
+    ));
 }
 
 #[tokio::test]
@@ -261,10 +284,21 @@ async fn extracts_rich_tags_bitrate_and_searches_them() {
     assert_eq!(track.comment, "Recorded in Helsinki");
     assert_eq!(track.year, Some(2001));
     assert_eq!(track.track_no, Some(3));
-    assert!(track.bitrate_kbps.unwrap_or(0) > 0, "bitrate derived from size and duration");
+    assert!(
+        track.bitrate_kbps.unwrap_or(0) > 0,
+        "bitrate derived from size and duration"
+    );
 
-    assert_eq!(list(&pool, "dub tech", 0).await.unwrap().total, 1, "genre is searchable");
-    assert_eq!(list(&pool, "helsinki", 0).await.unwrap().total, 1, "comment is searchable");
+    assert_eq!(
+        list(&pool, "dub tech", 0).await.unwrap().total,
+        1,
+        "genre is searchable"
+    );
+    assert_eq!(
+        list(&pool, "helsinki", 0).await.unwrap().total,
+        1,
+        "comment is searchable"
+    );
 }
 
 #[tokio::test]
@@ -279,7 +313,10 @@ async fn untagged_files_keep_unknown_values_empty_not_guessed() {
     assert_eq!(track.artist, "");
     assert_eq!(track.album_artist, "");
     assert_eq!(track.genre, "");
-    assert_eq!((track.year, track.track_no, track.disc_no), (None, None, None));
+    assert_eq!(
+        (track.year, track.track_no, track.disc_no),
+        (None, None, None)
+    );
 }
 
 const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/src/local_library/fixtures");
@@ -296,8 +333,14 @@ async fn a_wav_named_flac_is_recorded_as_wav_with_its_tags() {
     assert_eq!(result.imported, 1, "errors: {:?}", result.errors);
     let track = &list(&pool, "", 0).await.unwrap().tracks[0];
     assert_eq!(track.format, "wav");
-    assert_eq!((track.title.as_str(), track.artist.as_str()), ("Hidden Wav", "Wav Artist"));
-    assert!(track.path.ends_with("mislabelled.flac"), "the file keeps its name");
+    assert_eq!(
+        (track.title.as_str(), track.artist.as_str()),
+        ("Hidden Wav", "Wav Artist")
+    );
+    assert!(
+        track.path.ends_with("mislabelled.flac"),
+        "the file keeps its name"
+    );
 }
 
 #[tokio::test]
@@ -312,8 +355,15 @@ async fn an_mp3_named_m4a_is_recorded_as_mp3_with_its_tags_and_duration() {
     assert_eq!(result.imported, 1, "errors: {:?}", result.errors);
     let track = &list(&pool, "", 0).await.unwrap().tracks[0];
     assert_eq!(track.format, "mp3");
-    assert_eq!((track.title.as_str(), track.artist.as_str()), ("Tone MP3", "Fixture Artist"));
-    assert!((1.5..2.5).contains(&track.duration), "duration {}", track.duration);
+    assert_eq!(
+        (track.title.as_str(), track.artist.as_str()),
+        ("Tone MP3", "Fixture Artist")
+    );
+    assert!(
+        (1.5..2.5).contains(&track.duration),
+        "duration {}",
+        track.duration
+    );
 }
 
 #[tokio::test]
@@ -330,7 +380,13 @@ async fn correctly_named_files_keep_their_format() {
     let result = import_paths(&pool, vec![wav, flac, mp3]).await;
 
     assert_eq!(result.imported, 3, "errors: {:?}", result.errors);
-    let mut formats: Vec<String> = list(&pool, "", 0).await.unwrap().tracks.into_iter().map(|t| t.format).collect();
+    let mut formats: Vec<String> = list(&pool, "", 0)
+        .await
+        .unwrap()
+        .tracks
+        .into_iter()
+        .map(|t| t.format)
+        .collect();
     formats.sort();
     assert_eq!(formats, ["flac", "mp3", "wav"]);
 }
@@ -351,5 +407,8 @@ fn detected_format_keeps_the_extension_within_the_same_family_or_when_unrecognis
     let unknown = dir.path().join("z.ogg");
     std::fs::write(&unknown, [0x42u8; 64]).unwrap();
     assert_eq!(detect_format(&unknown, "OGG"), "ogg");
-    assert_eq!(detect_format(&dir.path().join("missing.flac"), "flac"), "flac");
+    assert_eq!(
+        detect_format(&dir.path().join("missing.flac"), "flac"),
+        "flac"
+    );
 }

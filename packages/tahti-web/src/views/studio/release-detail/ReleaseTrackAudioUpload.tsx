@@ -44,7 +44,7 @@ export function ReleaseTrackAudioUpload({
     patch: Pick<StudioReleaseTrack, 'sourceKey' | 'status'>,
   ) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [picking, setPicking] = useState(false);
   const { uploading, progress, upload, cancel } = useReleaseTrackUpload();
 
@@ -80,7 +80,7 @@ export function ReleaseTrackAudioUpload({
   if (isReleaseTrackProcessing(track.status)) {
     return (
       <Badge variant="pill" color="secondary">
-        {t('releaseTrackAudioUpload.processing')}
+        {t('studio:releaseTrackAudioUpload.processing')}
       </Badge>
     );
   }
@@ -94,10 +94,12 @@ export function ReleaseTrackAudioUpload({
       <div className="flex w-full flex-col gap-2">
         <FilePicker
           labels={{
-            title: t('releaseTrackAudioUploadLabels.audioForTitle', {
+            title: t('studio:releaseTrackAudioUploadLabels.audioForTitle', {
               title: track.title,
             }),
-            description: t('releaseTrackAudioUploadFields.wavFlacMp3AacOr'),
+            description: t(
+              'studio:releaseTrackAudioUploadFields.wavFlacMp3AacOr',
+            ),
             browse: t('library.chooseAudioFileBrowse'),
           }}
           accept={RELEASE_TRACK_AUDIO_TYPES.join(',')}
@@ -109,7 +111,7 @@ export function ReleaseTrackAudioUpload({
           className="self-start"
           onClick={() => setPicking(false)}
         >
-          {t('releaseTrackAudioUpload.close')}
+          {t('studio:releaseTrackAudioUpload.close')}
         </Button>
       </div>
     );
@@ -119,14 +121,14 @@ export function ReleaseTrackAudioUpload({
     <div className="flex items-center gap-2">
       {track.status === 'FAILED' ? (
         <Badge variant="pill" color="red">
-          {t('releaseTrackAudioUpload.processingFailed')}
+          {t('studio:releaseTrackAudioUpload.processingFailed')}
         </Badge>
       ) : null}
       <Button size="sm" variant="secondary" onClick={() => setPicking(true)}>
         <UploadIcon size={14} aria-hidden className="mr-1.5" />
         {track.status === 'FAILED'
-          ? t('releaseTrackAudioUploadStates.uploadAgain')
-          : t('releaseTrackAudioUploadStates.uploadAudio')}
+          ? t('studio:releaseTrackAudioUploadStates.uploadAgain')
+          : t('studio:releaseTrackAudioUploadStates.uploadAudio')}
       </Button>
     </div>
   );

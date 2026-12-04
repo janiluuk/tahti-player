@@ -23,7 +23,7 @@ const MAX_MIDI_BYTES = 2 * 1024 * 1024;
 export function PromptScoreBridgePanel({
   initial,
 }: PromptScoreBridgePanelProps) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const promptId = useId();
   const [loaded, setLoaded] = useState<LoadedPhrase | null>(initial ?? null);
   const [error, setError] = useState<string | null>(null);
@@ -38,7 +38,7 @@ export function PromptScoreBridgePanel({
   const loadFile = async (file: File) => {
     setError(null);
     if (file.size > MAX_MIDI_BYTES) {
-      setError(t('promptScoreBridgePanelBatch32.fileTooLarge'));
+      setError(t('studio:promptScoreBridgePanelBatch32.fileTooLarge'));
       return;
     }
     try {
@@ -52,24 +52,24 @@ export function PromptScoreBridgePanel({
       setError(
         err instanceof MidiPhraseError
           ? err.message
-          : t('promptScoreBridgePanelBatch32.notMidi'),
+          : t('studio:promptScoreBridgePanelBatch32.notMidi'),
       );
     }
   };
 
   return (
     <StudioPanel
-      title={t('promptScoreBridge.describeAMelody')}
-      description={t('promptScoreBridge.dropAShortMidiPhrase')}
+      title={t('studio:promptScoreBridge.describeAMelody')}
+      description={t('studio:promptScoreBridge.dropAShortMidiPhrase')}
     >
       <div className="flex flex-col gap-4">
         <FilePicker
           accept=".mid,.midi,audio/midi,audio/x-midi"
           labels={{
-            title: t('promptScoreBridgePanelFields.midiPhrase'),
-            description: t('promptScoreBridgePanelBatch32.fileHint'),
-            browse: t('studioMasteringViewStates.chooseFile'),
-            selected: t('promptScoreBridgePanelBatch32.analysed'),
+            title: t('studio:promptScoreBridgePanelFields.midiPhrase'),
+            description: t('studio:promptScoreBridgePanelBatch32.fileHint'),
+            browse: t('studio:studioMasteringViewStates.chooseFile'),
+            selected: t('studio:promptScoreBridgePanelBatch32.analysed'),
           }}
           selectedFiles={
             loaded ? [new File([], loaded.fileName, { lastModified: 0 })] : []
@@ -87,7 +87,7 @@ export function PromptScoreBridgePanel({
         {description ? (
           <>
             <ul
-              aria-label={t('promptScoreBridge.melodyDescription')}
+              aria-label={t('studio:promptScoreBridge.melodyDescription')}
               className="text-foreground-secondary flex flex-col gap-1 text-sm"
             >
               {describePhrase(description).map((text) => (
@@ -97,14 +97,14 @@ export function PromptScoreBridgePanel({
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between gap-2">
                 <label htmlFor={promptId} className="text-sm font-semibold">
-                  {t('promptScoreBridge.promptSnippet')}
+                  {t('studio:promptScoreBridge.promptSnippet')}
                 </label>
                 <CopyButton
                   text={prompt}
-                  label={t('promptScoreBridge.copy')}
+                  label={t('studio:promptScoreBridge.copy')}
                   variant="secondary"
                   toastMessage={t(
-                    'promptScoreBridgePanelBatch32.snippetCopied',
+                    'studio:promptScoreBridgePanelBatch32.snippetCopied',
                   )}
                   disabled={!prompt.trim()}
                 />

@@ -32,7 +32,7 @@ export function MultistreamPanel({
   reload: () => void | Promise<void>;
   loadError?: string | null;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [showAddDestination, setShowAddDestination] = useState(false);
   const [configuringDestination, setConfiguringDestination] =
     useState<MulticastConfiguring | null>(null);
@@ -43,15 +43,18 @@ export function MultistreamPanel({
     <>
       <StudioPanel
         title={t('goLivePage.steps.destinations')}
-        description={t('multistreamPanel.destinationsForThisSessionAdd')}
+        description={t('studio:multistreamPanel.destinationsForThisSessionAdd')}
         action={
           <div className="flex items-center gap-2">
-            <Tooltip content={t('multistreamPanel.addDestination')} side="top">
+            <Tooltip
+              content={t('studio:multistreamPanel.addDestination')}
+              side="top"
+            >
               <Button
                 size="icon-sm"
                 variant="secondary"
                 onClick={() => setShowAddDestination(true)}
-                aria-label={t('multistreamPanel.addDestination')}
+                aria-label={t('studio:multistreamPanel.addDestination')}
               >
                 <PlusIcon size={16} />
               </Button>
@@ -93,8 +96,8 @@ export function MultistreamPanel({
                     </p>
                     <p className="text-foreground-secondary text-xs">
                       {target.enabled
-                        ? t('multistreamPanelStates.enabled')
-                        : t('multistreamPanelStates.disabled')}{' '}
+                        ? t('studio:multistreamPanelStates.enabled')
+                        : t('studio:multistreamPanelStates.disabled')}{' '}
                       · …{target.keyLast4 ?? '????'}
                     </p>
                   </div>
@@ -131,11 +134,11 @@ export function MultistreamPanel({
                     >
                       <PowerIcon size={14} aria-hidden className="mr-1.5" />
                       {target.enabled
-                        ? t('multistreamPanelStates.disable')
-                        : t('multistreamPanelStates.enable')}
+                        ? t('studio:multistreamPanelStates.disable')
+                        : t('studio:multistreamPanelStates.enable')}
                     </Button>
                     <Tooltip
-                      content={t('multistreamPanel.removeDestination')}
+                      content={t('studio:multistreamPanel.removeDestination')}
                       side="top"
                     >
                       <Button
@@ -168,11 +171,11 @@ export function MultistreamPanel({
         <Dialog.Title>
           <span className="inline-flex items-center gap-2">
             <ListMusicIcon size={18} aria-hidden />
-            {t('multistreamPanel.addMultistreamDestination')}
+            {t('studio:multistreamPanel.addMultistreamDestination')}
           </span>
         </Dialog.Title>
         <Dialog.Description>
-          {t('multistreamPanel.chooseAPlatformToConfigure')}
+          {t('studio:multistreamPanel.chooseAPlatformToConfigure')}
         </Dialog.Description>
         <ul className="mt-4 flex flex-col gap-1.5">
           {multicastProviders

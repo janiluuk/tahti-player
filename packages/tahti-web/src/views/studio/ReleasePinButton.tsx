@@ -16,7 +16,7 @@ export function ReleasePinButton({
   release: StudioRelease;
   onChange: (pinnedAt: string | null) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [saving, setSaving] = useState(false);
   const pinned = Boolean(release.pinnedAt);
   // Only published releases reach the public profile; unpin stays available so
@@ -25,8 +25,8 @@ export function ReleasePinButton({
     return null;
   }
   const label = pinned
-    ? t('releasePinButton.unpin')
-    : t('releasePinButton.pin');
+    ? t('studio:releasePinButton.unpin')
+    : t('studio:releasePinButton.pin');
 
   const toggle = async () => {
     setSaving(true);
@@ -38,7 +38,9 @@ export function ReleasePinButton({
     }
     onChange(result.data.pinnedAt ?? null);
     toast.success(
-      pinned ? t('releasePinButton.unpinned') : t('releasePinButton.pinned'),
+      pinned
+        ? t('studio:releasePinButton.unpinned')
+        : t('studio:releasePinButton.pinned'),
     );
   };
 

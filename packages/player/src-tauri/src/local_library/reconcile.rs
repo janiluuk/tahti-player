@@ -72,14 +72,23 @@ pub fn pair_renames(
 pub type AudioKey = (String, i64, i64);
 
 pub fn audio_key(format: &str, sample_rate: i64, duration_secs: f64) -> Option<AudioKey> {
-    (duration_secs >= 1.0).then(|| (format.to_ascii_lowercase(), sample_rate, (duration_secs * 1000.0).round() as i64))
+    (duration_secs >= 1.0).then(|| {
+        (
+            format.to_ascii_lowercase(),
+            sample_rate,
+            (duration_secs * 1000.0).round() as i64,
+        )
+    })
 }
 
 /// Third pass for a file that was renamed *and* re-tagged (new name, new
 /// size, new mtime): pairs the remaining vanished tracks with new files by
 /// their audio key, again only one-to-one, so two copies of one recording
 /// never match.
-pub fn pair_retagged(vanished: &[(String, AudioKey)], fresh: &[(PathBuf, AudioKey)]) -> Vec<(String, PathBuf)> {
+pub fn pair_retagged(
+    vanished: &[(String, AudioKey)],
+    fresh: &[(PathBuf, AudioKey)],
+) -> Vec<(String, PathBuf)> {
     let mut old: HashMap<&AudioKey, Vec<&String>> = HashMap::new();
     for (id, key) in vanished {
         old.entry(key).or_default().push(id);
@@ -126,12 +135,16 @@ pub async fn relink_moved(
     let rows: Vec<(String, String, i64, Option<i64>, String, i64, f64)> = rows
         .into_iter()
         .filter(|row| !row.7.as_ref().is_some_and(|id| offline_roots.contains(id)))
-        .map(|(id, path, size, mtime, format, rate, duration, _)| (id, path, size, mtime, format, rate, duration))
+        .map(|(id, path, size, mtime, format, rate, duration, _)| {
+            (id, path, size, mtime, format, rate, duration)
+        })
         .collect();
     let (pairs, retagged, fresh) = tauri::async_runtime::spawn_blocking(move || {
         let audio: HashMap<String, Option<AudioKey>> = rows
             .iter()
-            .map(|(id, _, _, _, format, rate, duration)| (id.clone(), audio_key(format, *rate, *duration)))
+            .map(|(id, _, _, _, format, rate, duration)| {
+                (id.clone(), audio_key(format, *rate, *duration))
+            })
             .collect();
         let vanished: Vec<(String, PathBuf, i64, Option<i64>)> = rows
             .into_iter()
@@ -161,8 +174,10 @@ pub async fn relink_moved(
             .collect();
         let renamed = pair_renames(&left_old, &left_new);
         pairs.extend(renamed);
-        let claimed: std::collections::HashSet<String> = pairs.iter().map(|(id, _)| id.clone()).collect();
-        let taken: std::collections::HashSet<PathBuf> = pairs.iter().map(|(_, p)| p.clone()).collect();
+        let claimed: std::collections::HashSet<String> =
+            pairs.iter().map(|(id, _)| id.clone()).collect();
+        let taken: std::collections::HashSet<PathBuf> =
+            pairs.iter().map(|(_, p)| p.clone()).collect();
         let retag_old: Vec<(String, AudioKey)> = vanished
             .iter()
             .filter(|(id, ..)| !claimed.contains(id))
@@ -175,7 +190,10 @@ pub async fn relink_moved(
                 .filter(|(p, _)| !taken.contains(p))
                 .filter_map(|(p, _)| {
                     let track = super::metadata::read(p).ok()?;
-                    Some((p.clone(), audio_key(&track.format, track.sample_rate, track.duration)?))
+                    Some((
+                        p.clone(),
+                        audio_key(&track.format, track.sample_rate, track.duration)?,
+                    ))
                 })
                 .collect();
             let retagged = pair_retagged(&retag_old, &retag_new);
@@ -204,11 +222,20 @@ pub async fn relink_moved(
             consumed.insert(path);
         }
     }
-    let reread: Vec<PathBuf> = retagged.into_iter().filter(|p| consumed.contains(p)).collect();
+    let reread: Vec<PathBuf> = retagged
+        .into_iter()
+        .filter(|p| consumed.contains(p))
+        .collect();
     if !reread.is_empty() {
         reread_and_stamp(pool, &root.id, reread).await?;
     }
-    Ok((moved, fresh.into_iter().filter(|p| !consumed.contains(p)).collect()))
+    Ok((
+        moved,
+        fresh
+            .into_iter()
+            .filter(|p| !consumed.contains(p))
+            .collect(),
+    ))
 }
 
 /// Re-reads available root tracks whose size or mtime changed since they
@@ -263,7 +290,11 @@ pub async fn refresh_changed(pool: &SqlitePool, root: &LibraryRoot) -> Result<us
 /// Re-reads catalog files in place (same rows, user overrides reapplied) and
 /// records their current mtime so the next scan does not read them again.
 /// Returns how many were read without error.
-async fn reread_and_stamp(pool: &SqlitePool, root_id: &str, paths: Vec<PathBuf>) -> Result<usize, String> {
+async fn reread_and_stamp(
+    pool: &SqlitePool,
+    root_id: &str,
+    paths: Vec<PathBuf>,
+) -> Result<usize, String> {
     let count = paths.len();
     let mut result = ImportResult::default();
     for batch in paths.chunks(50) {
@@ -301,7 +332,10 @@ mod tests {
             &[v("t1", "/m/a/song.flac", 100)],
             &[(PathBuf::from("/m/b/song.flac"), 100)],
         );
-        assert_eq!(pairs, vec![("t1".to_string(), PathBuf::from("/m/b/song.flac"))]);
+        assert_eq!(
+            pairs,
+            vec![("t1".to_string(), PathBuf::from("/m/b/song.flac"))]
+        );
     }
 
     #[test]
@@ -310,7 +344,10 @@ mod tests {
             &[("t1".to_string(), 100, Some(5))],
             &[(PathBuf::from("/m/new name.flac"), 100, Some(5))],
         );
-        assert_eq!(pairs, vec![("t1".to_string(), PathBuf::from("/m/new name.flac"))]);
+        assert_eq!(
+            pairs,
+            vec![("t1".to_string(), PathBuf::from("/m/new name.flac"))]
+        );
     }
 
     #[test]
@@ -319,7 +356,10 @@ mod tests {
         assert!(pair_renames(&[("t1".to_string(), 100, None)], &fresh).is_empty());
         assert!(pair_renames(&[("t1".to_string(), 100, Some(6))], &fresh).is_empty());
         assert!(pair_renames(
-            &[("t1".to_string(), 100, Some(5)), ("t2".to_string(), 100, Some(5))],
+            &[
+                ("t1".to_string(), 100, Some(5)),
+                ("t2".to_string(), 100, Some(5))
+            ],
             &fresh
         )
         .is_empty());

@@ -8,19 +8,26 @@ use lofty::picture::{MimeType, Picture, PictureType};
 use lofty::prelude::*;
 use lofty::tag::Tag;
 
-use super::artwork::{self, prune_unused, store, Budget, Pruned, Stored, MAX_ARTWORK_BYTES, MAX_CACHE_BYTES};
+use super::artwork::{
+    self, prune_unused, store, Budget, Pruned, Stored, MAX_ARTWORK_BYTES, MAX_CACHE_BYTES,
+};
 use super::test_support::{pool, write_wav};
 use super::{import_paths, list, remove};
 
 const PNG: &[u8] = &[
-    0x89, b'P', b'N', b'G', 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 0x0D, b'I', b'H', b'D', b'R', 0, 0, 0, 1,
-    0, 0, 0, 1, 8, 6, 0, 0, 0, 0x1F, 0x15, 0xC4, 0x89,
+    0x89, b'P', b'N', b'G', 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 0x0D, b'I', b'H', b'D', b'R', 0, 0, 0,
+    1, 0, 0, 0, 1, 8, 6, 0, 0, 0, 0x1F, 0x15, 0xC4, 0x89,
 ];
-const JPEG: &[u8] = &[0xFF, 0xD8, 0xFF, 0xE0, 0, 0x10, b'J', b'F', b'I', b'F', 0, 1, 0xFF, 0xD9];
+const JPEG: &[u8] = &[
+    0xFF, 0xD8, 0xFF, 0xE0, 0, 0x10, b'J', b'F', b'I', b'F', 0, 1, 0xFF, 0xD9,
+];
 
 fn fixture(dir: &Path, name: &str) -> PathBuf {
     let target = dir.join(name);
-    let source = format!("{}/src/local_library/fixtures/{name}", env!("CARGO_MANIFEST_DIR"));
+    let source = format!(
+        "{}/src/local_library/fixtures/{name}",
+        env!("CARGO_MANIFEST_DIR")
+    );
     std::fs::copy(source, &target).unwrap();
     target
 }
@@ -34,8 +41,17 @@ fn embed(path: &Path, pictures: &[(PictureType, &[u8])]) {
         .cloned()
         .unwrap_or_else(|| Tag::new(tagged.primary_tag_type()));
     for (kind, bytes) in pictures {
-        let mime = if bytes.starts_with(PNG) { MimeType::Png } else { MimeType::Jpeg };
-        tag.push_picture(Picture::new_unchecked(*kind, Some(mime), None, bytes.to_vec()));
+        let mime = if bytes.starts_with(PNG) {
+            MimeType::Png
+        } else {
+            MimeType::Jpeg
+        };
+        tag.push_picture(Picture::new_unchecked(
+            *kind,
+            Some(mime),
+            None,
+            bytes.to_vec(),
+        ));
     }
     tag.save_to_path(path, WriteOptions::default()).unwrap();
 }
@@ -66,13 +82,34 @@ async fn imports_embedded_art_from_flac_mp3_and_wav() {
     assert_eq!(result.imported, 3, "errors: {:?}", result.errors);
     let tracks = list(&pool, "", 0).await.unwrap().tracks;
     for track in &tracks {
-        let key = track.artwork_key.as_deref().unwrap_or_else(|| panic!("no art for {}", track.path));
+        let key = track
+            .artwork_key
+            .as_deref()
+            .unwrap_or_else(|| panic!("no art for {}", track.path));
         let expected: &[u8] = if track.format == "mp3" { JPEG } else { PNG };
-        assert_eq!(std::fs::read(cache.join(key)).unwrap(), expected, "{}", track.path);
+        assert_eq!(
+            std::fs::read(cache.join(key)).unwrap(),
+            expected,
+            "{}",
+            track.path
+        );
     }
-    let flac_key = tracks.iter().find(|t| t.format == "flac").unwrap().artwork_key.clone();
-    let wav_key = tracks.iter().find(|t| t.format == "wav").unwrap().artwork_key.clone();
-    assert_eq!(flac_key, wav_key, "identical art is stored once under one key");
+    let flac_key = tracks
+        .iter()
+        .find(|t| t.format == "flac")
+        .unwrap()
+        .artwork_key
+        .clone();
+    let wav_key = tracks
+        .iter()
+        .find(|t| t.format == "wav")
+        .unwrap()
+        .artwork_key
+        .clone();
+    assert_eq!(
+        flac_key, wav_key,
+        "identical art is stored once under one key"
+    );
     assert!(flac_key.unwrap().ends_with(".png"));
 }
 
@@ -81,7 +118,10 @@ async fn prefers_the_front_cover_over_other_pictures() {
     cache_dir();
     let dir = tempfile::tempdir().unwrap();
     let flac = fixture(dir.path(), "tone.flac");
-    embed(&flac, &[(PictureType::Artist, JPEG), (PictureType::CoverFront, PNG)]);
+    embed(
+        &flac,
+        &[(PictureType::Artist, JPEG), (PictureType::CoverFront, PNG)],
+    );
 
     assert_eq!(artwork::read_embedded(&flac).as_deref(), Some(PNG));
 }
@@ -94,12 +134,17 @@ async fn reimport_without_art_clears_the_key_and_files_without_art_have_none() {
     embed(&flac, &[(PictureType::CoverFront, PNG)]);
     let pool = pool().await;
     import_paths(&pool, vec![flac.clone()]).await;
-    assert!(list(&pool, "", 0).await.unwrap().tracks[0].artwork_key.is_some());
+    assert!(list(&pool, "", 0).await.unwrap().tracks[0]
+        .artwork_key
+        .is_some());
 
     fixture(dir.path(), "tone.flac");
     import_paths(&pool, vec![flac]).await;
 
-    assert_eq!(list(&pool, "", 0).await.unwrap().tracks[0].artwork_key, None);
+    assert_eq!(
+        list(&pool, "", 0).await.unwrap().tracks[0].artwork_key,
+        None
+    );
 }
 
 #[test]
@@ -109,9 +154,18 @@ fn skips_oversized_and_unsupported_pictures() {
     huge.resize(MAX_ARTWORK_BYTES + 1, 0);
     let budget = Budget::new(MAX_CACHE_BYTES, 0);
 
-    assert_eq!(store(dir.path(), &huge, &budget).unwrap(), Stored::Unsupported);
-    assert_eq!(store(dir.path(), b"II*\0 tiff", &budget).unwrap(), Stored::Unsupported);
-    assert_eq!(store(dir.path(), &[], &budget).unwrap(), Stored::Unsupported);
+    assert_eq!(
+        store(dir.path(), &huge, &budget).unwrap(),
+        Stored::Unsupported
+    );
+    assert_eq!(
+        store(dir.path(), b"II*\0 tiff", &budget).unwrap(),
+        Stored::Unsupported
+    );
+    assert_eq!(
+        store(dir.path(), &[], &budget).unwrap(),
+        Stored::Unsupported
+    );
     assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 0);
 }
 
@@ -128,7 +182,13 @@ async fn prune_removes_only_unreferenced_cache_files() {
     import_paths(&pool, vec![keep, wav]).await;
     let tracks = list(&pool, "", 0).await.unwrap().tracks;
     let gone = tracks.iter().find(|t| t.format == "wav").unwrap();
-    let kept_key = tracks.iter().find(|t| t.format == "flac").unwrap().artwork_key.clone().unwrap();
+    let kept_key = tracks
+        .iter()
+        .find(|t| t.format == "flac")
+        .unwrap()
+        .artwork_key
+        .clone()
+        .unwrap();
     let gone_key = gone.artwork_key.clone().unwrap();
     remove(&pool, &gone.id).await.unwrap();
 
@@ -139,15 +199,27 @@ async fn prune_removes_only_unreferenced_cache_files() {
         std::fs::copy(cache.join(key), private.path().join(key)).unwrap();
     }
     std::fs::write(private.path().join("notes.txt"), b"not ours").unwrap();
-    let used: HashSet<String> = sqlx::query_scalar("SELECT artwork_key FROM library_tracks WHERE artwork_key IS NOT NULL")
-        .fetch_all(&pool)
-        .await
-        .unwrap()
-        .into_iter()
-        .collect();
+    let used: HashSet<String> =
+        sqlx::query_scalar("SELECT artwork_key FROM library_tracks WHERE artwork_key IS NOT NULL")
+            .fetch_all(&pool)
+            .await
+            .unwrap()
+            .into_iter()
+            .collect();
 
-    assert_eq!(prune_unused(private.path(), &used, Duration::from_secs(3600)).unwrap().files, 0, "recent files are kept");
-    assert_eq!(prune_unused(private.path(), &used, Duration::ZERO).unwrap().files, 1);
+    assert_eq!(
+        prune_unused(private.path(), &used, Duration::from_secs(3600))
+            .unwrap()
+            .files,
+        0,
+        "recent files are kept"
+    );
+    assert_eq!(
+        prune_unused(private.path(), &used, Duration::ZERO)
+            .unwrap()
+            .files,
+        1
+    );
     assert!(private.path().join(&kept_key).exists());
     assert!(!private.path().join(&gone_key).exists());
     assert!(private.path().join("notes.txt").exists());
@@ -156,7 +228,8 @@ async fn prune_removes_only_unreferenced_cache_files() {
 /// Backdates a cache file past the prune grace period.
 fn age(path: &Path) {
     let file = std::fs::File::options().append(true).open(path).unwrap();
-    file.set_modified(std::time::SystemTime::now() - Duration::from_secs(2 * 3600)).unwrap();
+    file.set_modified(std::time::SystemTime::now() - Duration::from_secs(2 * 3600))
+        .unwrap();
 }
 
 fn stored_key(stored: Stored) -> String {
@@ -178,7 +251,10 @@ fn a_full_cache_skips_new_art_but_still_finds_cached_art() {
     assert_eq!(budget.used(), PNG.len() as u64);
 
     budget.release(JPEG.len() as u64);
-    assert!(matches!(store(dir.path(), JPEG, &budget).unwrap(), Stored::Key(_)));
+    assert!(matches!(
+        store(dir.path(), JPEG, &budget).unwrap(),
+        Stored::Key(_)
+    ));
 }
 
 #[test]
@@ -187,7 +263,10 @@ fn the_budget_starts_from_the_cache_files_already_on_disk() {
     store(dir.path(), PNG, &Budget::new(MAX_CACHE_BYTES, 0)).unwrap();
     std::fs::write(dir.path().join("notes.txt"), b"not ours").unwrap();
 
-    assert_eq!(Budget::for_dir(MAX_CACHE_BYTES, dir.path()).used(), PNG.len() as u64);
+    assert_eq!(
+        Budget::for_dir(MAX_CACHE_BYTES, dir.path()).used(),
+        PNG.len() as u64
+    );
     assert_eq!(artwork::dir_size(&dir.path().join("missing")), 0);
 }
 
@@ -207,16 +286,30 @@ async fn prune_frees_orphan_space_and_never_evicts_referenced_art() {
     age(&private.path().join(&orphan));
     let budget = Budget::for_dir((PNG.len() + JPEG.len()) as u64, private.path());
 
-    let pruned = artwork::prune(&pool, private.path(), &budget).await.unwrap();
+    let pruned = artwork::prune(&pool, private.path(), &budget)
+        .await
+        .unwrap();
 
-    assert_eq!(pruned, Pruned { files: 1, bytes: JPEG.len() as u64 });
+    assert_eq!(
+        pruned,
+        Pruned {
+            files: 1,
+            bytes: JPEG.len() as u64
+        }
+    );
     assert_eq!(budget.used(), PNG.len() as u64);
     assert!(private.path().join(&referenced).exists());
     assert!(!private.path().join(&orphan).exists());
 
     let tight = Budget::for_dir(PNG.len() as u64, private.path());
-    assert_eq!(artwork::prune(&pool, private.path(), &tight).await.unwrap(), Pruned::default());
-    assert_eq!(store(private.path(), JPEG, &tight).unwrap(), Stored::CacheFull);
+    assert_eq!(
+        artwork::prune(&pool, private.path(), &tight).await.unwrap(),
+        Pruned::default()
+    );
+    assert_eq!(
+        store(private.path(), JPEG, &tight).unwrap(),
+        Stored::CacheFull
+    );
     assert!(private.path().join(&referenced).exists());
 }
 
@@ -250,12 +343,16 @@ mod backfill {
         let pool = pool().await;
         let result = import_paths(&pool, vec![flac, mp3, wav, gone]).await;
         assert_eq!(result.imported, 4, "errors: {:?}", result.errors);
-        sqlx::query("UPDATE library_tracks SET artwork_key = NULL").execute(&pool).await.unwrap();
-        // The stored path is canonical (e.g. /private/var on macOS), so match its file name.
-        let marked = sqlx::query("UPDATE library_tracks SET available = 0 WHERE path LIKE '%gone.flac'")
+        sqlx::query("UPDATE library_tracks SET artwork_key = NULL")
             .execute(&pool)
             .await
             .unwrap();
+        // The stored path is canonical (e.g. /private/var on macOS), so match its file name.
+        let marked =
+            sqlx::query("UPDATE library_tracks SET available = 0 WHERE path LIKE '%gone.flac'")
+                .execute(&pool)
+                .await
+                .unwrap();
         assert_eq!(marked.rows_affected(), 1);
         pool
     }
@@ -273,10 +370,12 @@ mod backfill {
     }
 
     async fn keys(pool: &sqlx::SqlitePool) -> Vec<(String, Option<String>)> {
-        sqlx::query_as("SELECT format, artwork_key FROM library_tracks WHERE available = 1 ORDER BY format")
-            .fetch_all(pool)
-            .await
-            .unwrap()
+        sqlx::query_as(
+            "SELECT format, artwork_key FROM library_tracks WHERE available = 1 ORDER BY format",
+        )
+        .fetch_all(pool)
+        .await
+        .unwrap()
     }
 
     #[tokio::test]
@@ -289,7 +388,15 @@ mod backfill {
 
         let (first, events) = run(&pool, cache.path(), budget, &control).await;
 
-        assert_eq!((first.checked, first.found, first.cache_full, first.cancelled), (3, 2, 0, false));
+        assert_eq!(
+            (
+                first.checked,
+                first.found,
+                first.cache_full,
+                first.cancelled
+            ),
+            (3, 2, 0, false)
+        );
         assert_eq!(events.first(), Some(&(0, 3)));
         assert_eq!(events.last(), Some(&(3, 3)));
         let found = keys(&pool).await;
@@ -307,7 +414,11 @@ mod backfill {
 
         let (second, _) = run(&pool, cache.path(), budget, &control).await;
 
-        assert_eq!((second.checked, second.found), (1, 0), "only the track without art is read again");
+        assert_eq!(
+            (second.checked, second.found),
+            (1, 0),
+            "only the track without art is read again"
+        );
         assert_eq!(keys(&pool).await, found);
     }
 
@@ -360,7 +471,13 @@ mod backfill {
         let cache = tempfile::tempdir().unwrap();
         let control = Arc::new(BackfillControl::default());
 
-        let (result, events) = run(&pool, cache.path(), leak(Budget::new(MAX_CACHE_BYTES, 0)), &control).await;
+        let (result, events) = run(
+            &pool,
+            cache.path(),
+            leak(Budget::new(MAX_CACHE_BYTES, 0)),
+            &control,
+        )
+        .await;
 
         assert_eq!((result.checked, result.found), (rows, 0));
         assert_eq!(events.len(), 1 + 3, "one start event and one per batch");

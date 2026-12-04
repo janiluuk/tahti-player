@@ -26,23 +26,23 @@ import {
   type ShowInfoFieldErrors,
 } from './useShowInfoAutosave';
 
-function showTypeOptions(t: TFunction<'web'>) {
+function showTypeOptions(t: TFunction<['web', 'studio']>) {
   return [
-    { id: 'LIVE_SET', label: t('broadcastPreflightPanel.liveSet') },
-    { id: 'TALK', label: t('broadcastPreflightPanel.talk') },
+    { id: 'LIVE_SET', label: t('studio:broadcastPreflightPanel.liveSet') },
+    { id: 'TALK', label: t('studio:broadcastPreflightPanel.talk') },
   ];
 }
 
-function visibilityOptions(t: TFunction<'web'>) {
+function visibilityOptions(t: TFunction<['web', 'studio']>) {
   return [
-    { id: 'PUBLIC', label: t('broadcastPreflightPanel.public') },
+    { id: 'PUBLIC', label: t('studio:broadcastPreflightPanel.public') },
     { id: 'FAN_ONLY', label: t('goLivePage.showInfo.fansOnly') },
-    { id: 'PRIVATE', label: t('broadcastPreflightPanel.private') },
+    { id: 'PRIVATE', label: t('studio:broadcastPreflightPanel.private') },
   ];
 }
 
 function fieldError(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'studio']>,
   error: ShowInfoFieldErrors['title'] | ShowInfoFieldErrors['tagline'],
   max: number,
 ): string | undefined {
@@ -55,7 +55,7 @@ function fieldError(
   return undefined;
 }
 
-function statusText(t: TFunction<'web'>, status: AutosaveStatus) {
+function statusText(t: TFunction<['web', 'studio']>, status: AutosaveStatus) {
   if (status === 'saving') {
     return t('goLivePage.autosave.saving');
   }
@@ -75,7 +75,7 @@ function CoverSlot({
   coverUrl: string | null;
   onUploaded: (url: string) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const input = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -164,7 +164,7 @@ export function ShowInfoCard({
   onSaved: (preflight: BroadcastPreflight) => void;
   footer?: ReactNode;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const headingId = useId();
   const helperId = useId();
   const [series, setSeries] = useState<StudioShowSeries[]>([]);
@@ -285,7 +285,9 @@ export function ShowInfoCard({
             options={[
               {
                 id: '',
-                label: t('broadcastPreflightPanelFields.oneOffBroadcast'),
+                label: t(
+                  'studio:broadcastPreflightPanelFields.oneOffBroadcast',
+                ),
               },
               ...series.map((show) => ({ id: show.id, label: show.title })),
             ]}

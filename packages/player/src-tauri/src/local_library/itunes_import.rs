@@ -37,12 +37,13 @@ use super::catalog::{apply_edits_on, tag_id_for, EditField, FieldEdit};
 use super::dj_cues::store_imported_cues;
 use super::dj_import::{common_folder, read_file_cues, read_library, LibraryFormat};
 use super::import::IMPORT_BATCH;
+pub use super::itunes_report::{
+    ItunesImportProgress, ItunesImportResult, ItunesImportStage, ItunesPreview, ItunesUnresolved,
+    UnresolvedReason,
+};
 use super::itunes_xml::{location_to_path, XmlLibrary, XmlTrack};
 use super::playlists::{insert_entry, RawEntry};
 use super::{import_batch, is_supported_audio_file, pool, ImportResult};
-pub use super::itunes_report::{
-    ItunesImportProgress, ItunesImportResult, ItunesImportStage, ItunesPreview, ItunesUnresolved, UnresolvedReason,
-};
 
 pub const LOVED_TAG: &str = "Loved";
 const FOLDER_SEPARATOR: &str = " / ";
@@ -89,7 +90,8 @@ impl DiskLookup {
         if path.is_ascii() {
             return direct.is_file().then(|| direct.to_path_buf());
         }
-        self.respell(direct).or_else(|| direct.is_file().then(|| direct.to_path_buf()))
+        self.respell(direct)
+            .or_else(|| direct.is_file().then(|| direct.to_path_buf()))
     }
 
     fn respell(&mut self, path: &Path) -> Option<PathBuf> {
@@ -102,7 +104,10 @@ impl DiskLookup {
                         out.push(name);
                         continue;
                     }
-                    let listing = self.listings.entry(out.clone()).or_insert_with(|| list_dir(&out));
+                    let listing = self
+                        .listings
+                        .entry(out.clone())
+                        .or_insert_with(|| list_dir(&out));
                     let real = listing.as_ref()?.get(&nfc(&text))?.clone();
                     out.push(real);
                 }
@@ -132,10 +137,17 @@ async fn catalog_paths(pool: &SqlitePool) -> Result<HashMap<String, String>, Str
         .fetch_all(pool)
         .await
         .map_err(|e| e.to_string())?;
-    Ok(rows.into_iter().map(|row| (nfc(&row.get::<String, _>(0)), row.get(1))).collect())
+    Ok(rows
+        .into_iter()
+        .map(|row| (nfc(&row.get::<String, _>(0)), row.get(1)))
+        .collect())
 }
 
-fn plan_tracks(library: &XmlLibrary, mappings: &[RootMapping], catalog: &HashMap<String, String>) -> Vec<Planned> {
+fn plan_tracks(
+    library: &XmlLibrary,
+    mappings: &[RootMapping],
+    catalog: &HashMap<String, String>,
+) -> Vec<Planned> {
     let mut disk = DiskLookup::default();
     let mut seen: HashSet<String> = HashSet::new();
     library
@@ -143,18 +155,29 @@ fn plan_tracks(library: &XmlLibrary, mappings: &[RootMapping], catalog: &HashMap
         .iter()
         .map(|track| {
             let Some(decoded) = track.location.as_deref().and_then(location_to_path) else {
-                return Planned { status: Status::NotLocal, path: None, duplicate: false };
+                return Planned {
+                    status: Status::NotLocal,
+                    path: None,
+                    duplicate: false,
+                };
             };
             let mapped = map_path(&decoded, mappings);
             if !is_supported_audio_file(Path::new(&mapped)) {
                 let duplicate = !seen.insert(nfc(&mapped));
-                return Planned { status: Status::Unsupported, path: Some(mapped), duplicate };
+                return Planned {
+                    status: Status::Unsupported,
+                    path: Some(mapped),
+                    duplicate,
+                };
             }
             // The importer stores canonical paths (symlinks resolved), so
             // matching must compare against the same form.
-            let on_disk = disk
-                .resolve(&mapped)
-                .map(|p| std::fs::canonicalize(&p).unwrap_or(p).to_string_lossy().into_owned());
+            let on_disk = disk.resolve(&mapped).map(|p| {
+                std::fs::canonicalize(&p)
+                    .unwrap_or(p)
+                    .to_string_lossy()
+                    .into_owned()
+            });
             let path = on_disk.clone().unwrap_or(mapped);
             let key = nfc(&path);
             let duplicate = !seen.insert(key.clone());
@@ -163,7 +186,11 @@ fn plan_tracks(library: &XmlLibrary, mappings: &[RootMapping], catalog: &HashMap
                 (None, Some(_)) => Status::ToImport,
                 (None, None) => Status::Missing,
             };
-            Planned { status, path: Some(path), duplicate }
+            Planned {
+                status,
+                path: Some(path),
+                duplicate,
+            }
         })
         .collect()
 }
@@ -206,7 +233,11 @@ async fn imported_playlist_ids(pool: &SqlitePool) -> Result<HashSet<String>, Str
     .map_err(|e| e.to_string())
 }
 
-pub async fn preview(pool: &SqlitePool, source: &Path, mappings: &[RootMapping]) -> Result<ItunesPreview, String> {
+pub async fn preview(
+    pool: &SqlitePool,
+    source: &Path,
+    mappings: &[RootMapping],
+) -> Result<ItunesPreview, String> {
     preview_format(pool, LibraryFormat::Itunes, source, mappings).await
 }
 
@@ -217,17 +248,27 @@ pub async fn preview_format(
     mappings: &[RootMapping],
 ) -> Result<ItunesPreview, String> {
     let (library, plans) = load_and_plan(pool, format, source, mappings).await?;
-    let known: HashSet<String> = sqlx::query_scalar("SELECT persistent_id FROM library_itunes_tracks WHERE track_id IS NOT NULL")
-        .fetch_all(pool)
-        .await
-        .map_err(|e| e.to_string())?
-        .into_iter()
-        .collect();
+    let known: HashSet<String> = sqlx::query_scalar(
+        "SELECT persistent_id FROM library_itunes_tracks WHERE track_id IS NOT NULL",
+    )
+    .fetch_all(pool)
+    .await
+    .map_err(|e| e.to_string())?
+    .into_iter()
+    .collect();
     let imported_playlists = imported_playlist_ids(pool).await?;
-    let music_folder = library.music_folder.as_deref().and_then(location_to_path).or_else(|| {
-        let decoded: Vec<String> = library.tracks.iter().filter_map(|t| t.location.as_deref().and_then(location_to_path)).collect();
-        common_folder(decoded.iter().map(String::as_str))
-    });
+    let music_folder = library
+        .music_folder
+        .as_deref()
+        .and_then(location_to_path)
+        .or_else(|| {
+            let decoded: Vec<String> = library
+                .tracks
+                .iter()
+                .filter_map(|t| t.location.as_deref().and_then(location_to_path))
+                .collect();
+            common_folder(decoded.iter().map(String::as_str))
+        });
     let music_folder_missing = music_folder
         .as_deref()
         .is_some_and(|folder| !Path::new(&map_path(folder, mappings)).is_dir());
@@ -273,7 +314,10 @@ pub async fn preview_format(
             out.unresolved.push(ItunesUnresolved {
                 name: track.name.clone(),
                 artist: track.artist.clone(),
-                path: plan.path.clone().filter(|_| reason != UnresolvedReason::NotLocal),
+                path: plan
+                    .path
+                    .clone()
+                    .filter(|_| reason != UnresolvedReason::NotLocal),
                 reason,
             });
         }
@@ -294,13 +338,22 @@ pub async fn preview_format(
             out.playlists_already_imported += 1;
         } else {
             out.playlists += 1;
-            out.playlist_entries += playlist.track_ids.iter().filter(|id| local_ids.contains(id)).count();
+            out.playlist_entries += playlist
+                .track_ids
+                .iter()
+                .filter(|id| local_ids.contains(id))
+                .count();
         }
     }
     Ok(out)
 }
 
-async fn import_missing(pool: &SqlitePool, plans: &[Planned], result: &mut ItunesImportResult, progress: &Progress<'_>) -> Result<(), String> {
+async fn import_missing(
+    pool: &SqlitePool,
+    plans: &[Planned],
+    result: &mut ItunesImportResult,
+    progress: &Progress<'_>,
+) -> Result<(), String> {
     let roots: Vec<(String, String)> = sqlx::query("SELECT path, id FROM library_roots")
         .fetch_all(pool)
         .await
@@ -309,14 +362,20 @@ async fn import_missing(pool: &SqlitePool, plans: &[Planned], result: &mut Itune
         .map(|row| (row.get(0), row.get(1)))
         .collect();
     let mut by_root: HashMap<Option<String>, Vec<PathBuf>> = HashMap::new();
-    for plan in plans.iter().filter(|p| p.status == Status::ToImport && !p.duplicate) {
+    for plan in plans
+        .iter()
+        .filter(|p| p.status == Status::ToImport && !p.duplicate)
+    {
         let Some(path) = &plan.path else { continue };
         let root_id = roots
             .iter()
             .filter(|(root, _)| under(path, root))
             .max_by_key(|(root, _)| root.len())
             .map(|(_, id)| id.clone());
-        by_root.entry(root_id).or_default().push(PathBuf::from(path));
+        by_root
+            .entry(root_id)
+            .or_default()
+            .push(PathBuf::from(path));
     }
     let total: usize = by_root.values().map(Vec::len).sum();
     let mut done = 0;
@@ -336,12 +395,19 @@ async fn import_missing(pool: &SqlitePool, plans: &[Planned], result: &mut Itune
 }
 
 fn file_stem(path: &str) -> String {
-    Path::new(path).file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default()
+    Path::new(path)
+        .file_stem()
+        .map(|s| s.to_string_lossy().into_owned())
+        .unwrap_or_default()
 }
 
 /// Tag values from the XML that may fill a gap, in their stored text form.
 fn xml_fields(track: &XmlTrack) -> Vec<(EditField, String)> {
-    let number = |value: Option<i64>, low: i64| value.filter(|n| (low..=9999).contains(n)).map(|n| n.to_string());
+    let number = |value: Option<i64>, low: i64| {
+        value
+            .filter(|n| (low..=9999).contains(n))
+            .map(|n| n.to_string())
+    };
     [
         (EditField::Title, Some(track.name.clone())),
         (EditField::Artist, Some(track.artist.clone())),
@@ -378,15 +444,19 @@ async fn apply_overlay(
 ) -> Result<(), String> {
     let err = |e: sqlx::Error| e.to_string();
     let key = track_key(track);
-    let previous = sqlx::query("SELECT track_id, play_count, skip_count FROM library_itunes_tracks WHERE persistent_id=?")
-        .bind(&key)
-        .fetch_optional(&mut *conn)
-        .await
-        .map_err(err)?;
+    let previous = sqlx::query(
+        "SELECT track_id, play_count, skip_count FROM library_itunes_tracks WHERE persistent_id=?",
+    )
+    .bind(&key)
+    .fetch_optional(&mut *conn)
+    .await
+    .map_err(err)?;
     // Counts already added only matter if they went to this same catalog
     // track; a track removed and re-imported starts from zero again.
     let (seen_plays, seen_skips) = match previous {
-        Some(row) if row.get::<Option<String>, _>(0).as_deref() == Some(id) => (row.get::<i64, _>(1), row.get::<i64, _>(2)),
+        Some(row) if row.get::<Option<String>, _>(0).as_deref() == Some(id) => {
+            (row.get::<i64, _>(1), row.get::<i64, _>(2))
+        }
         _ => (0, 0),
     };
     let plays = (track.play_count - seen_plays).max(0);
@@ -430,23 +500,25 @@ async fn apply_overlay(
 
     if track.loved {
         let tag = tag_id_for(conn, LOVED_TAG).await.map_err(err)?;
-        let added = sqlx::query("INSERT OR IGNORE INTO library_track_tags (track_id, tag_id) VALUES (?,?)")
-            .bind(id)
-            .bind(&tag)
-            .execute(&mut *conn)
-            .await
-            .map_err(err)?
-            .rows_affected();
+        let added =
+            sqlx::query("INSERT OR IGNORE INTO library_track_tags (track_id, tag_id) VALUES (?,?)")
+                .bind(id)
+                .bind(&tag)
+                .execute(&mut *conn)
+                .await
+                .map_err(err)?
+                .rows_affected();
         result.loved_tagged += added as usize;
     }
 
-    let edited: HashSet<String> = sqlx::query_scalar("SELECT field FROM library_track_overrides WHERE track_id=?")
-        .bind(id)
-        .fetch_all(&mut *conn)
-        .await
-        .map_err(err)?
-        .into_iter()
-        .collect();
+    let edited: HashSet<String> =
+        sqlx::query_scalar("SELECT field FROM library_track_overrides WHERE track_id=?")
+            .bind(id)
+            .fetch_all(&mut *conn)
+            .await
+            .map_err(err)?
+            .into_iter()
+            .collect();
     let path: String = row.get(3);
     let current = |field: EditField| -> String {
         let index = match field {
@@ -464,7 +536,11 @@ async fn apply_overlay(
         row.get(index)
     };
     let mut edits = Vec::new();
-    let fields = if fill_tags { xml_fields(track) } else { Vec::new() };
+    let fields = if fill_tags {
+        xml_fields(track)
+    } else {
+        Vec::new()
+    };
     for (field, value) in fields {
         if edited.contains(field.column()) {
             continue;
@@ -474,7 +550,10 @@ async fn apply_overlay(
         // placeholder is a gap, not a tag.
         let gap = now.trim().is_empty() || (field == EditField::Title && now == file_stem(&path));
         if gap && now != value {
-            edits.push(FieldEdit { field, value: Some(value) });
+            edits.push(FieldEdit {
+                field,
+                value: Some(value),
+            });
         } else if now.trim() != value.trim() {
             result.fields_kept_from_file += 1;
         }
@@ -492,13 +571,15 @@ async fn apply_overlay(
     let bpm: Option<f64> = row.get(13);
     if let Some(value) = track.bpm.filter(|v| (30.0..=300.0).contains(v)) {
         if bpm.is_none() {
-            let inserted = sqlx::query("INSERT OR IGNORE INTO library_analysis_user (track_id, bpm) VALUES (?,?)")
-                .bind(id)
-                .bind(value)
-                .execute(&mut *conn)
-                .await
-                .map_err(err)?
-                .rows_affected();
+            let inserted = sqlx::query(
+                "INSERT OR IGNORE INTO library_analysis_user (track_id, bpm) VALUES (?,?)",
+            )
+            .bind(id)
+            .bind(value)
+            .execute(&mut *conn)
+            .await
+            .map_err(err)?
+            .rows_affected();
             if inserted > 0 {
                 result.bpm_applied += 1;
                 bpm_ids.push(id.to_owned());
@@ -526,7 +607,12 @@ fn folder_chain(library: &XmlLibrary, parent: Option<&str>) -> Vec<String> {
     let by_id: HashMap<&str, (&str, Option<&str>)> = library
         .playlists
         .iter()
-        .map(|p| (p.persistent_id.as_str(), (p.name.as_str(), p.parent_persistent_id.as_deref())))
+        .map(|p| {
+            (
+                p.persistent_id.as_str(),
+                (p.name.as_str(), p.parent_persistent_id.as_deref()),
+            )
+        })
         .collect();
     let mut chain = Vec::new();
     let mut visited = HashSet::new();
@@ -535,7 +621,9 @@ fn folder_chain(library: &XmlLibrary, parent: Option<&str>) -> Vec<String> {
         if !visited.insert(id) {
             break;
         }
-        let Some((name, parent)) = by_id.get(id) else { break };
+        let Some((name, parent)) = by_id.get(id) else {
+            break;
+        };
         chain.push((*name).to_owned());
         next = *parent;
     }
@@ -552,9 +640,18 @@ async fn import_playlists(
     result: &mut ItunesImportResult,
     progress: &Progress<'_>,
 ) -> Result<(), String> {
-    let index: HashMap<i64, usize> = library.tracks.iter().enumerate().map(|(i, t)| (t.track_id, i)).collect();
+    let index: HashMap<i64, usize> = library
+        .tracks
+        .iter()
+        .enumerate()
+        .map(|(i, t)| (t.track_id, i))
+        .collect();
     let already = imported_playlist_ids(pool).await?;
-    let wanted: Vec<_> = library.playlists.iter().filter(|p| !p.builtin && !p.folder).collect();
+    let wanted: Vec<_> = library
+        .playlists
+        .iter()
+        .filter(|p| !p.builtin && !p.folder)
+        .collect();
     progress(ItunesImportStage::Playlists, 0, wanted.len());
     for (done, playlist) in wanted.iter().enumerate() {
         progress(ItunesImportStage::Playlists, done, wanted.len());
@@ -563,8 +660,17 @@ async fn import_playlists(
             continue;
         }
         let folders = folder_chain(library, playlist.parent_persistent_id.as_deref());
-        let own = if playlist.name.is_empty() { "Untitled playlist".to_owned() } else { playlist.name.clone() };
-        let wanted: String = folders.iter().cloned().chain([own]).collect::<Vec<_>>().join(FOLDER_SEPARATOR);
+        let own = if playlist.name.is_empty() {
+            "Untitled playlist".to_owned()
+        } else {
+            playlist.name.clone()
+        };
+        let wanted: String = folders
+            .iter()
+            .cloned()
+            .chain([own])
+            .collect::<Vec<_>>()
+            .join(FOLDER_SEPARATOR);
         let name = free_playlist_name(pool, &wanted, format.label()).await?;
         if name != wanted {
             result.playlists_renamed += 1;
@@ -584,7 +690,11 @@ async fn import_playlists(
                 continue;
             };
             let (track, plan) = (&library.tracks[i], &plans[i]);
-            let Some(path) = plan.path.clone().filter(|_| plan.status != Status::NotLocal) else {
+            let Some(path) = plan
+                .path
+                .clone()
+                .filter(|_| plan.status != Status::NotLocal)
+            else {
                 result.playlist_entries_skipped += 1;
                 continue;
             };
@@ -594,12 +704,23 @@ async fn import_playlists(
             let raw = RawEntry {
                 entry_id: String::new(),
                 track_id: ids[i].clone(),
-                title: if track.name.is_empty() { file_stem(&path) } else { track.name.clone() },
+                title: if track.name.is_empty() {
+                    file_stem(&path)
+                } else {
+                    track.name.clone()
+                },
                 artist: track.artist.clone(),
                 duration: track.total_time.map(|ms| ms as f64 / 1000.0).unwrap_or(0.0),
                 path,
             };
-            insert_entry(&mut tx, &playlist_id, position, &uuid::Uuid::new_v4().to_string(), &raw).await?;
+            insert_entry(
+                &mut tx,
+                &playlist_id,
+                position,
+                &uuid::Uuid::new_v4().to_string(),
+                &raw,
+            )
+            .await?;
             position += 1;
         }
         sqlx::query(
@@ -623,7 +744,11 @@ async fn import_playlists(
 /// Reports `(stage, done, total)`; called after each batch.
 pub type Progress<'a> = dyn Fn(ItunesImportStage, usize, usize) + Sync + 'a;
 
-pub async fn commit(pool: &SqlitePool, source: &Path, mappings: &[RootMapping]) -> Result<ItunesImportResult, String> {
+pub async fn commit(
+    pool: &SqlitePool,
+    source: &Path,
+    mappings: &[RootMapping],
+) -> Result<ItunesImportResult, String> {
     commit_with_progress(pool, source, mappings, &|_, _, _| {}).await
 }
 
@@ -684,10 +809,23 @@ pub async fn commit_format(
     for (index, chunk) in linked.chunks(OVERLAY_CHUNK).enumerate() {
         let mut tx = pool.begin().await.map_err(|e| e.to_string())?;
         for (track, id, fill_tags) in chunk {
-            apply_overlay(&mut tx, id, track, *fill_tags, &cue_source, &mut result, &mut bpm_ids).await?;
+            apply_overlay(
+                &mut tx,
+                id,
+                track,
+                *fill_tags,
+                &cue_source,
+                &mut result,
+                &mut bpm_ids,
+            )
+            .await?;
         }
         tx.commit().await.map_err(|e| e.to_string())?;
-        progress(ItunesImportStage::Metadata, (index * OVERLAY_CHUNK + chunk.len()).min(linked.len()), linked.len());
+        progress(
+            ItunesImportStage::Metadata,
+            (index * OVERLAY_CHUNK + chunk.len()).min(linked.len()),
+            linked.len(),
+        );
     }
     super::analysis::refresh_effective(pool, &bpm_ids).await?;
 
@@ -730,8 +868,13 @@ pub async fn library_itunes_commit(
     mappings: Vec<RootMapping>,
 ) -> Result<ItunesImportResult, String> {
     let emitter = app.clone();
-    commit_with_progress(&pool(&app).await?, Path::new(&source_path), &mappings, &move |stage, done, total| {
-        let _ = emitter.emit(PROGRESS_EVENT, ItunesImportProgress { stage, done, total });
-    })
+    commit_with_progress(
+        &pool(&app).await?,
+        Path::new(&source_path),
+        &mappings,
+        &move |stage, done, total| {
+            let _ = emitter.emit(PROGRESS_EVENT, ItunesImportProgress { stage, done, total });
+        },
+    )
     .await
 }

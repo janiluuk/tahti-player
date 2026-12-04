@@ -27,7 +27,7 @@ import {
   MORPH_CURVE_LABELS,
   morphableVersions,
 } from '../../../lib/takeMetamorph';
-import { webT } from '../../../lib/webT';
+import { studioT } from '../../../lib/webT';
 
 export type TakeLoader = (
   soundId: string,
@@ -43,7 +43,7 @@ const loadTakeFromApi: TakeLoader = async (soundId, versionId, ctx) => {
   const res = await fetch(link.url, { credentials: 'include' });
   if (!res.ok) {
     throw new Error(
-      webT()('takeMetamorphDialogLeftovers.couldNotDownloadVersion', {
+      studioT()('studio:takeMetamorphDialogLeftovers.couldNotDownloadVersion', {
         status: res.status,
       }),
     );
@@ -77,7 +77,7 @@ export function TakeMetamorphDialog({
   onAddClip: (blob: Blob, name: string) => void | Promise<void>;
   loadTake?: TakeLoader;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [versions, setVersions] = useState<SoundVersion[] | null>(null);
   const [hostId, setHostId] = useState('');
   const [donorId, setDonorId] = useState('');
@@ -187,7 +187,7 @@ export function TakeMetamorphDialog({
       setError(
         err instanceof Error
           ? err.message
-          : t('takeMetamorphDialogLeftovers.morphFailed'),
+          : t('studio:takeMetamorphDialogLeftovers.morphFailed'),
       );
     } finally {
       setBusy(null);
@@ -229,7 +229,7 @@ export function TakeMetamorphDialog({
 
   const versionOptions = (versions ?? []).map((v) => ({
     id: v.id,
-    label: `v${v.versionNumber}${v.versionLabel ? ` · ${v.versionLabel}` : ''}${v.isActive ? t('takeMetamorphDialogLeftovers.live') : ''}`,
+    label: `v${v.versionNumber}${v.versionLabel ? ` · ${v.versionLabel}` : ''}${v.isActive ? t('studio:takeMetamorphDialogLeftovers.live') : ''}`,
   }));
 
   const close = () => {
@@ -239,13 +239,15 @@ export function TakeMetamorphDialog({
 
   return (
     <Dialog.Root isOpen={isOpen} onClose={close} className="max-w-xl">
-      <Dialog.Title>{t('takeMetamorph.metamorphBetweenTakes')}</Dialog.Title>
+      <Dialog.Title>
+        {t('studio:takeMetamorph.metamorphBetweenTakes')}
+      </Dialog.Title>
       <Dialog.Description>
-        {t('takeMetamorph.keepOneVersionAposS')}
+        {t('studio:takeMetamorph.keepOneVersionAposS')}
       </Dialog.Description>
       <div className="mt-4 flex min-w-0 flex-col gap-4">
         {versions === null ? (
-          <InlineLoader label={t('takeMetamorph.loadingVersions')} />
+          <InlineLoader label={t('studio:takeMetamorph.loadingVersions')} />
         ) : versions.length < 2 ? (
           <PageEmpty
             title={t('empties.twoVersionsNeeded')}
@@ -255,7 +257,7 @@ export function TakeMetamorphDialog({
           <>
             <div className="grid gap-3 sm:grid-cols-2">
               <Select
-                label={t('takeMetamorph.keepTheShapeOf')}
+                label={t('studio:takeMetamorph.keepTheShapeOf')}
                 options={versionOptions}
                 value={hostId}
                 onValueChange={(id) => {
@@ -264,12 +266,12 @@ export function TakeMetamorphDialog({
                 }}
               />
               <Select
-                label={t('takeMetamorph.bleedInTheSoundOf')}
+                label={t('studio:takeMetamorph.bleedInTheSoundOf')}
                 options={versionOptions}
                 value={donorId}
                 error={
                   samePick
-                    ? t('takeMetamorphDialogLeftovers.pickTwoDifferent')
+                    ? t('studio:takeMetamorphDialogLeftovers.pickTwoDifferent')
                     : undefined
                 }
                 onValueChange={(id) => {
@@ -279,7 +281,7 @@ export function TakeMetamorphDialog({
               />
             </div>
             <Slider
-              label={t('takeMetamorph.morphAmount')}
+              label={t('studio:takeMetamorph.morphAmount')}
               min={0}
               max={100}
               step={1}
@@ -292,7 +294,7 @@ export function TakeMetamorphDialog({
             />
             <div className="grid items-end gap-3 sm:grid-cols-2">
               <Select
-                label={t('takeMetamorph.crossfadeCurve')}
+                label={t('studio:takeMetamorph.crossfadeCurve')}
                 options={curveOptions()}
                 value={curve}
                 onValueChange={(id) => setCurve(id as MorphCurve)}
@@ -301,12 +303,12 @@ export function TakeMetamorphDialog({
                 <Toggle
                   checked={rising}
                   onChange={setRising}
-                  label={t('takeMetamorph.riseAcrossTheTrack')}
+                  label={t('studio:takeMetamorph.riseAcrossTheTrack')}
                 />
                 <span className="text-sm">
-                  {t('takeMetamorph.riseAcrossTheTrack')}
+                  {t('studio:takeMetamorph.riseAcrossTheTrack')}
                   <span className="text-foreground-secondary block text-xs">
-                    {t('takeMetamorph.startAsTheFirstTake')}
+                    {t('studio:takeMetamorph.startAsTheFirstTake')}
                   </span>
                 </span>
               </div>
@@ -315,18 +317,18 @@ export function TakeMetamorphDialog({
               <InlineError>{error}</InlineError>
             ) : busy === 'render' ? (
               <p className="text-foreground-secondary text-sm" role="status">
-                {t('takeMetamorph.renderingTheMorphInYour')}
+                {t('studio:takeMetamorph.renderingTheMorphInYour')}
               </p>
             ) : null}
           </>
         )}
       </div>
       <Dialog.Actions>
-        <Dialog.Close>{t('takeMetamorph.cancel')}</Dialog.Close>
+        <Dialog.Close>{t('studio:takeMetamorph.cancel')}</Dialog.Close>
         {previewing ? (
           <Button className="gap-1.5" variant="secondary" onClick={stopPreview}>
             <PauseIcon size={16} aria-hidden />
-            {t('takeMetamorph.stopPreview')}
+            {t('studio:takeMetamorph.stopPreview')}
           </Button>
         ) : (
           <Button
@@ -336,7 +338,7 @@ export function TakeMetamorphDialog({
             onClick={() => void preview()}
           >
             <PlayIcon size={16} aria-hidden />
-            {t('takeMetamorph.preview')}
+            {t('studio:takeMetamorph.preview')}
           </Button>
         )}
         <Button
@@ -346,8 +348,8 @@ export function TakeMetamorphDialog({
         >
           <PlusIcon size={16} aria-hidden />
           {busy === 'add'
-            ? t('takeMetamorphDialogStates.adding')
-            : t('takeMetamorphDialogStates.addToMultitrack')}
+            ? t('studio:takeMetamorphDialogStates.adding')
+            : t('studio:takeMetamorphDialogStates.addToMultitrack')}
         </Button>
       </Dialog.Actions>
     </Dialog.Root>

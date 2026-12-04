@@ -9,17 +9,17 @@ const unused = reportUnusedWebKeys(repoRoot);
 
 if (unused.length === 0) {
   console.log(
-    'i18n: every web.* and admin.* key is referenced in packages/*/src.',
+    'i18n: every web.*, admin.* and studio.* key is referenced in packages/*/src.',
   );
 } else {
   console.log(
-    `i18n: ${unused.length} web.*/admin.* key(s) have no reference in packages/*/src:`,
+    `i18n: ${unused.length} web.*/admin.*/studio.* key(s) have no reference in packages/*/src:`,
   );
   for (const key of unused) {
     console.log(`  ${key}`);
   }
   console.log(
-    '\nRemove them from en_US.json and fi_FI.json (admin.*: admin/en_US.json and admin/fi_FI.json), or add a dynamic prefix to DYNAMIC_KEY_ALLOWLIST in packages/i18n/scripts/unusedWebKeys.mjs.',
+    '\nRemove them from en_US.json and fi_FI.json (admin.*: admin/en_US.json and admin/fi_FI.json; studio.*: studio/en_US.json and studio/fi_FI.json), or add a dynamic prefix to DYNAMIC_KEY_ALLOWLIST in packages/i18n/scripts/unusedWebKeys.mjs.',
   );
 }
 

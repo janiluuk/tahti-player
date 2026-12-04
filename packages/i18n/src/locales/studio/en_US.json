@@ -1,0 +1,1809 @@
+{
+  "studioHub": {
+    "governanceLoadError": "Could not load governance",
+    "recentActivity": "Recent activity",
+    "recentActivityLoadError": "Could not load recent activity",
+    "recentActivityRefreshError": "Could not refresh recent activity",
+    "recentBroadcasts": "Recent broadcasts",
+    "broadcastsLoadError": "Could not load recent broadcasts",
+    "noBroadcastsTitle": "No broadcasts yet",
+    "noBroadcastsDescription": "Go live when you are ready — finished shows land here as recordings.",
+    "goLive": "Go live",
+    "viewAllRecordings": "View all recordings →",
+    "discussionComments_one": "{{count}} discussion comment",
+    "discussionComments_other": "{{count}} discussion comments"
+  },
+  "studioReleaseDetail": {
+    "backToReleases": "Back to Releases",
+    "loadError": "Could not load this release",
+    "notFound": "Release not found in list",
+    "openEmbedAria": "Open release embed",
+    "schedulePartyAria": "Schedule listening party",
+    "deleteAria": "Delete release",
+    "moreActions": "More release actions",
+    "artworkLabel": "Release artwork",
+    "publishTitle": "Publish this release?",
+    "publishDescription": "Publishing makes the release and its smart link visible to listeners.",
+    "publishConfirm": "Publish",
+    "deleteTitle": "Delete this release?",
+    "deleteDescription": "Its tracklist, smart link and stats are removed. Tracks you uploaded stay in your library. This can't be undone.",
+    "deleteConfirm": "Delete release",
+    "removeArtworkTitle": "Remove artwork?",
+    "removeArtworkDescription": "The release will fall back to its default placeholder until you upload new artwork.",
+    "removeArtworkConfirm": "Remove artwork",
+    "tabOverview": "Overview",
+    "tabTracks": "Tracks",
+    "tabLinks": "Links",
+    "tabStats": "Stats",
+    "tabAdvanced": "Advanced",
+    "detailsTitle": "Details",
+    "descriptionLabel": "Description",
+    "tracksTitle": "Tracks",
+    "creditsTitle": "Track credits",
+    "creditsDescription": "Who played, sang, wrote or produced each track.",
+    "noTracksTitle": "No tracks on this release yet",
+    "noTracksDescription": "Add tracks first, then credit the people on each one.",
+    "exportTitle": "Export release",
+    "exportDescription": "Prepare this release for MusicBrainz and manage its distribution metadata.",
+    "fingerprintTitle": "Fingerprinting",
+    "fingerprintDescription": "Optional. Checks each track against AcoustID's public database of released music, so you get a heads-up if it matches something already out there.",
+    "fingerprintNoAudioTitle": "No tracks have audio uploaded yet",
+    "fingerprintNoAudioDescription": "Fingerprinting needs a track's audio file on file first.",
+    "noDescription": "No description set yet.",
+    "published": "Published",
+    "publish": "Publish",
+    "versionsEmptyTitle": "No tracks on this release yet",
+    "versionsEmptyDescription": "Add tracks first, then manage their versions.",
+    "creditsEmpty": "No credits on this track yet.",
+    "stemsTitle": "Stems",
+    "stemsDescription": "Upload vocals, drums, bass or other stems for each track. Listeners can play them on the release.",
+    "stemsEmpty": "No stems on this track yet.",
+    "stemsAdd": "Add stem",
+    "stemsReplace": "Replace",
+    "stemsRemove": "Remove stem",
+    "stemsRemoveRole": "Remove {{role}} stem",
+    "stemsRoleLabel": "Stem role",
+    "stemsPickerTitle": "Audio for {{role}}",
+    "stemsBrowse": "Choose audio file",
+    "stemsNoTracksTitle": "No tracks on this release yet",
+    "stemsNoTracksDescription": "Add tracks first, then attach stems."
+  },
+  "studioEvents": {
+    "addEvent": "Add event",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "upcomingTitle": "Upcoming events",
+    "upcomingDescription": "Festivals, live shows, and public appearances.",
+    "pastTitle": "Past events",
+    "pastDescription": "Your previous appearances and performances.",
+    "empty": "No events listed yet",
+    "remove": "Remove",
+    "removeConfirmTitle": "Remove event?",
+    "removeConfirmTitleNamed": "Remove “{{title}}”?",
+    "removeConfirmDescription": "The event leaves your upcoming and past lists.",
+    "loading": "Loading…"
+  },
+  "studioListeningParties": {
+    "schedule": "Schedule listening party",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "upcomingTitle": "Upcoming parties",
+    "upcomingDescription": "Fans hear the release once, start to finish, with you in the chat.",
+    "pastTitle": "Past parties",
+    "emptyUpcoming": "No listening parties scheduled",
+    "emptyPast": "No past listening parties",
+    "loading": "Loading…",
+    "loadError": "Could not load your listening parties",
+    "open": "Open",
+    "reschedule": "Reschedule",
+    "rescheduleAria": "Reschedule {{title}}",
+    "cancel": "Cancel",
+    "cancelAria": "Cancel {{title}}",
+    "stateScheduled": "Scheduled",
+    "stateLive": "Live",
+    "stateEnded": "Ended",
+    "stateCanceled": "Canceled",
+    "cancelTitle": "Cancel the {{title}} listening party?",
+    "cancelTitleFallback": "Cancel listening party?",
+    "cancelDescription": "The party page tells visitors it was canceled. This cannot be undone.",
+    "cancelConfirm": "Cancel party",
+    "reminders_one": "{{count}} reminder",
+    "reminders_other": "{{count}} reminders",
+    "scheduleParty": "Schedule party"
+  },
+  "studioRevenue": {
+    "openTiers": "Open tiers editor",
+    "emptyDisbursements": "No disbursements yet"
+  },
+  "studioStatsTop": {
+    "noListens": "No listens recorded for this period yet",
+    "noTrackStats": "No track stats yet",
+    "noCountryData": "No country data yet"
+  },
+  "studioRecordings": {
+    "title": "Recordings",
+    "browseShows": "Browse shows",
+    "searchPlaceholder": "Search recordings…",
+    "searchAria": "Search recordings",
+    "sortLabel": "Sort recordings",
+    "sortNewest": "Newest first",
+    "sortOldest": "Oldest first",
+    "sortTitle": "Title A–Z",
+    "loading": "Loading…",
+    "loadError": "Could not load your recordings",
+    "emptyTitle": "No recorded shows yet",
+    "emptySearch": "No recordings match your search",
+    "emptyDescription": "Enable recording when you go live and completed shows will appear here.",
+    "openBroadcast": "Open broadcast studio",
+    "draftsHeading": "Drafts · not yet published ({{count}})",
+    "panelSummary_one": "{{count}} recording, grouped by show. Drafts that haven't been published yet are pinned at the top.",
+    "panelSummary_other": "{{count}} recordings, grouped by show. Drafts that haven't been published yet are pinned at the top.",
+    "settingsTitle": "Recording defaults",
+    "settingsDescription": "Whether new broadcasts are recorded and published. Go live can change it for one show."
+  },
+  "studioDistribution": {
+    "title": "Distribution",
+    "releases": "Releases",
+    "loading": "Loading…",
+    "loadError": "Could not load your releases",
+    "refreshError": "Could not refresh your releases.",
+    "emptyTitle": "No releases yet",
+    "emptyDescription": "Create one under Releases first.",
+    "royaltiesError": "Could not load your royalty reports.",
+    "royaltiesTitle": "All royalty reports"
+  },
+  "studioPlaylistEditor": {
+    "removeTrackTitle": "Remove \"{{title}}\"?",
+    "removeTrackDescription": "This removes the track from this {{kind}}. It stays in your library.",
+    "removeCoverTitle": "Remove cover image?",
+    "removeCoverDescription": "The {{kind}} will fall back to its default placeholder until you upload a new cover.",
+    "removeCover": "Remove cover"
+  },
+  "studioSchedule": {
+    "cancelTitleNamed": "Cancel \"{{title}}\"?",
+    "cancelTitle": "Cancel \"this show\"?",
+    "cancelDescription": "The scheduled episode is removed from your schedule and the public channel.",
+    "cancelConfirm": "Cancel episode"
+  },
+  "studioUpdates": {
+    "sendTitleNamed": "Send “{{subject}}”?",
+    "sendTitle": "Send “this newsletter”?",
+    "sendDescription": "This emails all of your subscribers now. It cannot be undone.",
+    "sendConfirm": "Send newsletter",
+    "deletePostTitleNamed": "Delete “{{title}}”?",
+    "deletePostTitle": "Delete post?",
+    "deletePostDescription": "This cannot be undone.",
+    "removeNewsletterTitleNamed": "Remove “{{subject}}”?",
+    "removeNewsletterTitle": "Remove newsletter?",
+    "removeNewsletterDescription": "This removes the draft or past send from your list. It cannot be undone.",
+    "sendDescriptionFans": "This emails all of your fan subscribers now. It cannot be undone.",
+    "untitledPost": "Untitled",
+    "preview": "Preview",
+    "newDraft": "New draft",
+    "send": "Send",
+    "postPreview": "Post preview",
+    "close": "Close",
+    "newPost": "New post",
+    "postImageViewer": "Post image viewer",
+    "postsEmptyDescription": "Share news, show notes or tour dates with your followers. New post starts one.",
+    "draftsEmptyDescription": "Draft a newsletter when you are ready to write to your subscribers. New draft starts one."
+  },
+  "studioEditorProject": {
+    "deleteTitleNamed": "Delete “{{title}}”?",
+    "deleteTitle": "Delete this project?",
+    "deleteDescription": "This removes the multitrack session. Linked archive audio stays in your library."
+  },
+  "studioGoLiveCredentials": {
+    "rotateStreamKeyTitle": "Make a new stream key?",
+    "rotateIcecastTitle": "Make a new Icecast password?",
+    "rotateKeyTitle": "Make a new key?",
+    "rotateLiveDescription": "You're live, so the current {{name}} keeps working for 24 hours. Update your software before then.",
+    "rotateOfflineDescription": "The current {{name}} stops working right away. Update your software before you next go live.",
+    "rotateConfirm": "Make a new one",
+    "streamKeyName": "stream key",
+    "passwordName": "password",
+    "streamKeyAction": "Make a new stream key",
+    "icecastAction": "Make a new Icecast password",
+    "streamKeySaved": "New stream key ready. Paste it into your broadcasting software.",
+    "icecastSaved": "New Icecast password ready. Paste it into your DJ software."
+  },
+  "studioDistributionSubmit": {
+    "title": "Submit to Revelator?",
+    "descriptionPaid": "This sends the release to Revelator for distribution to stores.",
+    "descriptionCheckout": "You will be taken to checkout to pay {{amount}}. Submitting sends this release to stores.",
+    "confirm": "Submit"
+  },
+  "releaseSmartLinks": {
+    "removeTitleNamed": "Remove \"{{title}}\" from this release?",
+    "removeTitle": "Remove track?",
+    "removeDescription": "The track leaves this release. It stays in your library."
+  },
+  "studioCollectionEdit": {
+    "removeTrackTitle": "Remove \"{{title}}\"?",
+    "removeTrackDescription": "This removes the track from this {{kind}}. It stays in your library.",
+    "removeCoverTitle": "Remove cover image?",
+    "removeCoverDescription": "The collection will fall back to its default placeholder until you upload a new cover.",
+    "removeCoverConfirm": "Remove cover",
+    "removeBackdropTitle": "Remove this image from the backdrop?",
+    "removeBackdropDescription": "It will be removed from the slideshow immediately.",
+    "kindAlbum": "album",
+    "kindCollection": "collection"
+  },
+  "masteringPanel": {
+    "removeTitleNamed": "Remove {{name}}?",
+    "removeTitle": "Remove add-on?",
+    "removeDescription": "Takes it out of the mastering chain; its settings are kept if you add it again. You can undo this."
+  },
+  "goLive": {
+    "howBroadcastingWorksHere": "How broadcasting works here",
+    "goLive": "Go live"
+  },
+  "broadcastCredentials": {
+    "readyMadeObsSetup": "Ready-made OBS setup",
+    "server": "Server",
+    "streamKey": "Stream key",
+    "mount": "Mount",
+    "password": "Password",
+    "connectBroadcastingSoftware": "Connect broadcasting software"
+  },
+  "postDialog": {
+    "cancel": "Cancel",
+    "preview": "Preview",
+    "postPreview": "Post preview",
+    "close": "Close",
+    "type": "Type",
+    "shownOnThePostCard": "Shown on the post card, e.g. in Community stories.",
+    "titleOptional": "Title (optional)",
+    "body": "Body",
+    "linkOptional": "Link (optional)",
+    "linkLabelOptional": "Link label (optional)",
+    "shownInsteadOfTheAddress": "Shown instead of the address, e.g. “Get tickets”.",
+    "publishAtOptional": "Publish at (optional)"
+  },
+  "studioMastering": {
+    "metadata": "Metadata",
+    "audioEditor": "Audio editor",
+    "matchToReference": "Match to reference",
+    "downloadWav": "Download WAV",
+    "referenceMastering": "Reference mastering",
+    "track": "Track",
+    "referenceTrack": "Reference track",
+    "aCommerciallyMasteredTrackOr": "A commercially mastered track (or any reference) you want this track to sound like.",
+    "match": "Match"
+  },
+  "collectionDetails": {
+    "style": "Style",
+    "details": "Details",
+    "title": "Title",
+    "releaseDate": "Release date",
+    "genres": "Genres",
+    "electronicAmbient": "Electronic, Ambient",
+    "trackOrder": "Track order",
+    "howTracksAreOrderedOn": "How tracks are ordered on the public page.",
+    "description": "Description",
+    "visibility": "Visibility",
+    "chooseWhoCanFindThis": "Choose who can find this collection."
+  },
+  "takeMetamorph": {
+    "metamorphBetweenTakes": "Metamorph between takes",
+    "keepOneVersionAposS": "Keep one version's timing and dynamics and bleed in the sound of another. The result lands on a new Multitrack lane, ready to bounce as a revision.",
+    "riseAcrossTheTrack": "Rise across the track",
+    "startAsTheFirstTake": "Start as the first take, end at the amount above.",
+    "renderingTheMorphInYour": "Rendering the morph in your browser…",
+    "cancel": "Cancel",
+    "stopPreview": "Stop preview",
+    "preview": "Preview",
+    "loadingVersions": "Loading versions…",
+    "keepTheShapeOf": "Keep the shape of",
+    "bleedInTheSoundOf": "Bleed in the sound of",
+    "morphAmount": "Morph amount",
+    "crossfadeCurve": "Crossfade curve"
+  },
+  "pluginControls": {
+    "filterType": "Filter type",
+    "slope": "Slope",
+    "threshold": "Threshold",
+    "ratio": "Ratio",
+    "attack": "Attack",
+    "release": "Release",
+    "makeup": "Makeup",
+    "ceiling": "Ceiling",
+    "freq": "Freq"
+  },
+  "mikseriImport": {
+    "iOwnThisTrackOr": "I own this track or have permission to embed it",
+    "addYourMusicFromMikseri": "Add your music from Mikseri.net",
+    "tahtiStoresTheOfficialEmbed": "Tahti stores the official embed reference and your metadata; it never copies the audio.",
+    "mikseriTrack": "Mikseri track",
+    "trackPageEmbedUrlOr": "Track page, embed URL, or track ID",
+    "trackTitle": "Track title",
+    "artistName": "Artist name",
+    "genre": "Genre",
+    "optionalUsedByCollectionFilters": "Optional; used by collection filters.",
+    "rightsConfirmed": "Rights confirmed"
+  },
+  "scheduleEditor": {
+    "nextPlannedBroadcast": "Next planned broadcast",
+    "thisIsShownOnYour": "This is shown on your public channel so listeners know when to return.",
+    "quickPick": "Quick pick",
+    "nextFriday": "Next Friday",
+    "taglineAirTimeVisibilityRecording": "Tagline, air time, visibility, recording and numbering are the show's own settings — change them on its show page. They apply here only when you create a new show.",
+    "publishRecordingsAutomatically": "Publish recordings automatically",
+    "numberEpisodesAutomatically": "Number episodes automatically",
+    "weeklyRecurrence": "Weekly recurrence",
+    "selectDaysToGenerateEpisodes": "Select days to generate episodes automatically; leave empty for a one-off show.",
+    "stopRecurringSchedule": "Stop recurring schedule",
+    "scheduleEpisode": "Schedule episode",
+    "cancel": "Cancel",
+    "date": "Date",
+    "localTime": "Local time",
+    "clearPlannedTime": "Clear planned time",
+    "showTagline": "Show tagline",
+    "optionalSubtitle": "Optional subtitle",
+    "whenItAirs": "When it airs",
+    "visibility": "Visibility",
+    "startEpisode": "Start episode",
+    "durationExtraMinutes": "Duration: extra minutes",
+    "saveWeeklySchedule": "Save weekly schedule",
+    "venue": "Venue",
+    "optionalVenue": "Optional venue",
+    "location": "Location",
+    "cityCountryOrOnline": "City, country, or online",
+    "episodeArtwork": "Episode artwork",
+    "jpegPngWebpOrGif": "JPEG, PNG, WebP, or GIF",
+    "saveNextBroadcast": "Save next broadcast"
+  },
+  "showOverview": {
+    "publishRecordingsAutomatically": "Publish recordings automatically",
+    "recordedBroadcastsOfThisShow": "Recorded broadcasts of this show are published without a manual approval step.",
+    "numberEpisodesAutomatically": "Number episodes automatically",
+    "newEpisodesGetTheNext": "New episodes get the next number in their title.",
+    "streamLive": "Stream live",
+    "showDefaults": "Show defaults",
+    "manageTheShowIdentityAnd": "Manage the show identity and defaults inherited by new episodes.",
+    "title": "Title",
+    "tagline": "Tagline",
+    "shortLineUnderTheShow": "Short line under the show name. New broadcasts start with it.",
+    "description": "Description",
+    "whenItAirs": "When it airs",
+    "shownWithYourUpcomingShows": "Shown with your upcoming shows, e.g. Fridays 20:00.",
+    "showThumbnail": "Show thumbnail",
+    "jpegPngWebpOrGif": "JPEG, PNG, WebP, or GIF",
+    "showBackdrop": "Show backdrop",
+    "wideJpegPngWebpOr": "Wide JPEG, PNG, WebP, or GIF",
+    "visibility": "Visibility",
+    "whoCanSeeThisShow": "Who can see this show and its episodes.",
+    "nextEpisodeNumber": "Next episode number",
+    "saveDefaults": "Save defaults",
+    "schedule": "Schedule",
+    "episodes": "Episodes"
+  },
+  "studioHomeGrid": {
+    "upload": "Upload"
+  },
+  "waveformToolbar": {
+    "editorTools": "Editor tools",
+    "transport": "Transport",
+    "previewSelection": "Preview selection",
+    "history": "History",
+    "undo": "Undo",
+    "redo": "Redo",
+    "selection": "Selection",
+    "startSelectionAtPlayhead": "Start selection at playhead",
+    "endSelectionAtPlayhead": "End selection at playhead",
+    "cutAndTrim": "Cut and trim",
+    "cutSelection": "Cut selection",
+    "trimToSelection": "Trim to selection",
+    "trimLeadingTrailingSilence": "Trim leading/trailing silence",
+    "clearAllCuts": "Clear all cuts",
+    "clearSelection": "Clear selection",
+    "fades": "Fades",
+    "fadeInOverSelection": "Fade in over selection",
+    "fadeOutOverSelection": "Fade out over selection",
+    "addMarkerAtPlayhead": "Add marker at playhead",
+    "zoom": "Zoom",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "zoomToSelection": "Zoom to selection",
+    "showWholeTrack": "Show whole track",
+    "snapToZero": "Snap to zero",
+    "moveSelectionEdgesToThe": "Move selection edges to the nearest zero crossing so cuts don't click",
+    "skipCuts": "Skip cuts",
+    "jumpOverCutRegionsDuring": "Jump over cut regions during playback"
+  },
+  "downloadGates": {
+    "track": "Track",
+    "gate": "Gate",
+    "downloads": "Downloads",
+    "blocked": "Blocked",
+    "reposts": "Reposts",
+    "follow": "Follow",
+    "repost": "Repost",
+    "downloadGates": "Download gates",
+    "followAndRepostGatesOn": "Follow and repost gates on your free downloads over the last 14 days.",
+    "passedTheGate": "Passed the gate",
+    "stoppedAtAGate": "Stopped at a gate",
+    "toUnlockADownload": "To unlock a download",
+    "followers": "Followers",
+    "currentAudience": "Current audience",
+    "gatedDownloads": "Gated downloads"
+  },
+  "episodeReview": {
+    "peakNormalizeLoudnessStreamTarget": "Peak normalize / loudness (stream target)",
+    "openFullEditor": "Open full editor",
+    "goLiveToRecord": "Go Live to record",
+    "openInLibrary": "Open in Library",
+    "backToShow": "Back to show",
+    "editDetails": "Edit details",
+    "publicShowDetails": "Public show details",
+    "whatListenersSeeWhenThey": "What listeners see when they open this show from the Tahti Radio schedule.",
+    "episodeTitle": "Episode title",
+    "description": "Description",
+    "savePublicDetails": "Save public details",
+    "reviewBeforeApprove": "Review before approve",
+    "recordedEpisodesMustBeApproved": "Recorded episodes must be approved before they can go live. Trim and normalize, then approve.",
+    "trimStartSec": "Trim start (sec)",
+    "trimEndSec0Full": "Trim end (sec, 0 = full)"
+  },
+  "releaseOps": {
+    "catalogMethods": "Catalog methods",
+    "selectAtLeastOneCatalog": "Select at least one catalog method to save catalog details.",
+    "exportJson": "Export JSON",
+    "copyMusicbrainzPrefill": "Copy MusicBrainz prefill",
+    "addOnMusicbrainz": "Add on MusicBrainz",
+    "copyDiscogsPrefill": "Copy Discogs prefill",
+    "searchOnDiscogs": "Search on Discogs",
+    "upcEan": "UPC / EAN",
+    "musicbrainzReleaseMbid": "MusicBrainz release MBID",
+    "musicbrainzArtistMbid": "MusicBrainz artist MBID",
+    "discogsReleaseId": "Discogs release ID",
+    "saveCatalog": "Save catalog"
+  },
+  "studioRevenue2": {
+    "earningsGuide": "Earnings guide",
+    "openStripeSetup": "Open Stripe setup",
+    "openStripeDashboard": "Open Stripe dashboard",
+    "helpTakeAGuidedTour": "Help — take a guided tour of order management",
+    "moreActions": "More earnings actions",
+    "fanSubscriptionTiers": "Fan subscription tiers",
+    "setTheMonthlySupportTiers": "Set the monthly support tiers fans can subscribe to.",
+    "channelStore": "Channel store",
+    "followTheStepsNothingIs": "Follow the steps. Nothing is for sale on your channel page until you put it in the Store.",
+    "trackSales": "Track sales",
+    "paidOneTimePurchasesNewest": "Paid one-time purchases, newest first.",
+    "payments": "Payments",
+    "orderManagement": "Order management",
+    "subscribersNetRevenuePayoutHealth": "Subscribers, net revenue, payout health, and recent fan-sub plus distribution payouts.",
+    "stripe": "Stripe",
+    "payoutAccountAndExpressDashboard": "Payout account and Express dashboard — only listed in Studio when Stripe is enabled.",
+    "pastGrants": "Past grants"
+  },
+  "smartLinks": {
+    "addTracksFromLibrary": "Add tracks from library",
+    "uploadANewTrack": "Upload a new track",
+    "fillAll": "Fill all",
+    "addOns": "Add-ons",
+    "searchYourSoundsAndAdd": "Search your sounds and add them to this release.",
+    "added": "Added",
+    "clearSearch": "Clear search",
+    "done": "Done",
+    "smartLinkDestinations": "Smart-link destinations",
+    "spotifyAndSoundcloudUseThe": "Spotify and SoundCloud use the stream URLs from your embed, import, and export plugin settings. Fill all, then edit any link.",
+    "pathForEveryService": "Path for every service",
+    "spotifyAndSoundcloudCopyYour": "Spotify and SoundCloud copy your add-on stream URLs. Other services append this path.",
+    "saveDestinations": "Save destinations",
+    "smartLinkPlaylist": "Smart-link playlist",
+    "arrangeTheReleaseOrderPlay": "Arrange the release order, play a track, remove it, add audio from your library or upload it from your device.",
+    "dragToReorder": "Drag to reorder",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "removeFromRelease": "Remove from release",
+    "search": "Search",
+    "type": "Type"
+  },
+  "proEditor": {
+    "metadata": "Metadata",
+    "projects": "Projects",
+    "mastering": "Mastering",
+    "renderVersion": "Render version",
+    "saveSession": "Save session",
+    "bounce": "Bounce",
+    "overwriteReplacesWhatAposS": "Overwrite replaces what's live right now. Save as a new revision renders and adds it to Revision history without touching the current live version — activate it there whenever you're ready.",
+    "cancel": "Cancel",
+    "saveAsNewRevision": "Save as new revision",
+    "overwriteLiveVersion": "Overwrite live version",
+    "leaveWithoutSaving": "Leave without saving?",
+    "yourEditsToThisTrack": "Your edits to this track haven't been saved as a draft. They will be lost if you leave now.",
+    "stay": "Stay",
+    "leaveWithoutSaving2": "Leave without saving",
+    "studioEditor": "Studio editor",
+    "editorMode": "Editor mode",
+    "export": "Export",
+    "versionLabel": "Version label",
+    "saveDraft": "Save draft",
+    "multitrackSession": "Multitrack session"
+  },
+  "playlistEditor": {
+    "play": "Play",
+    "publicOnProfile": "Public on profile",
+    "othersCanAddTracksCollaborative": "Others can add tracks (collaborative)",
+    "addTrack": "Add track",
+    "addRelease": "Add release",
+    "uploadCover": "Upload cover",
+    "backToCollections": "Back to Collections",
+    "editDetails": "Edit details",
+    "details": "Details",
+    "name": "Name",
+    "description": "Description",
+    "trackOrder": "Track order",
+    "howTracksAreOrderedOn": "How tracks are ordered on the public page.",
+    "tracks": "Tracks",
+    "addFromLibrary": "Add from Library",
+    "addAnyPublicTrack": "Add any public track"
+  },
+  "distributionGuides": {
+    "postReleaseClaimLinks": "Post-release claim links",
+    "collectingSocieties": "Collecting societies",
+    "distributionGuides": "Distribution guides",
+    "automation": "Automation"
+  },
+  "greenRoomSession": {
+    "openGreenRoomChat": "Open Green Room chat",
+    "startStreamingToOpenA": "Start streaming to open a green room for this broadcast.",
+    "openTheGreenRoom": "Open the green room",
+    "nobodyIsInvitedYet": "Nobody is invited yet.",
+    "greenRoom": "Green room",
+    "letInvitedGuestsHearYour": "Let invited guests hear your stream before it goes public. Default invite rules live in Studio → Channel → Settings.",
+    "copyLink": "Copy link"
+  },
+  "newEpisode": {
+    "newEpisode": "New episode",
+    "prefillsFromTheShowYou": "Prefills from the show — you only need audio.",
+    "episodeNumber": "Episode number",
+    "scheduleBookASlotAfter": "Schedule: book a slot after create if needed",
+    "createsAPendingEpisodeGo": "Creates a pending episode. Go Live to capture, then review, trim/normalize, and approve before it can air.",
+    "cancel": "Cancel",
+    "episodeSource": "Episode source"
+  },
+  "newDraft": {
+    "newDraft": "New draft",
+    "fansSubscribersOnly": "Fans / subscribers only",
+    "cancel": "Cancel",
+    "subject": "Subject",
+    "bodyMarkdown": "Body (markdown)",
+    "saveDraft": "Save draft"
+  },
+  "goLiveRecording": {
+    "prefs": "Prefs",
+    "recordBroadcast": "Record broadcast",
+    "editAndReleaseSavedRecordings": "Edit and release saved recordings",
+    "recording": "Recording",
+    "forThisBroadcastOnlyDefault": "For this broadcast only. The default for future shows is on the Recordings page.",
+    "openRecordings": "Open recordings"
+  },
+  "collectionAddTracks": {
+    "chooseLibraryTracksToAdd": "Choose library tracks to add. Tracks already in this collection are hidden.",
+    "clearSearch": "Clear search",
+    "done": "Done",
+    "searchTracksByTitleGenre": "Search tracks by title, genre, or type…",
+    "searchLibraryTracks": "Search library tracks",
+    "availableLibraryTracks": "Available library tracks"
+  },
+  "soundDetailsTab": {
+    "allowComments": "Allow comments",
+    "listenersCanDiscussThisTrack": "Listeners can discuss this track on its public page.",
+    "title": "Title",
+    "contentType": "Content type",
+    "description": "Description",
+    "releaseDate": "Release date"
+  },
+  "showHeader": {
+    "overview": "Overview",
+    "episodes": "Episodes",
+    "recordings": "Recordings",
+    "newEpisode": "New episode",
+    "editDetails": "Edit details",
+    "showSections": "Show sections"
+  },
+  "statsRange": {
+    "applyPeriod": "Apply period",
+    "pickDatesAndApplyTo": "Pick dates and apply to load plays for that window.",
+    "statsTimeRange": "Stats time range",
+    "customPeriod": "Custom period",
+    "from": "From",
+    "to": "To"
+  },
+  "mixcloudImport": {
+    "addFromMixcloud": "Add from Mixcloud",
+    "cloudcastsAreEmbeddedFromMixcloud": "Cloudcasts are embedded from Mixcloud; Tahti never copies the audio.",
+    "mixcloudSource": "Mixcloud source",
+    "mixcloudCloudcasts": "Mixcloud cloudcasts"
+  },
+  "promptScoreBridge": {
+    "promptSnippet": "Prompt snippet",
+    "describeAMelody": "Describe a melody",
+    "dropAShortMidiPhrase": "Drop a short MIDI phrase to get a plain description and a prompt snippet you can copy into a generator. Everything runs in this browser.",
+    "melodyDescription": "Melody description",
+    "copy": "Copy"
+  },
+  "studioTrackInsightsView": {
+    "releaseStats": "Release stats",
+    "releases": "Releases",
+    "trackInsights": "Track insights",
+    "subtitle": "Plays, audience, and downloads for this track."
+  },
+  "soundHeader": {
+    "quickEdits": "Quick edits",
+    "openAudioEditor": "Open audio editor",
+    "editDetails": "Edit details"
+  },
+  "takeMetamorphPanel": {
+    "morphVersions": "Morph versions",
+    "theMorphRendersInThis": "The morph renders in this browser and lands on its own lane, named after the two versions it came from. Bounce to publish it as a revision.",
+    "metamorphBetweenTakes": "Metamorph between takes",
+    "sameSongNewSkinKeep": "Same song, new skin: keep one version's timing and bleed in the sound of another."
+  },
+  "regionList": {
+    "clearMarkers": "Clear markers",
+    "cuts": "Cuts",
+    "fades": "Fades",
+    "markers": "Markers"
+  },
+  "greenRoomInviteForm": {
+    "invite": "Invite",
+    "inviteByHandle": "Invite by handle",
+    "theyGetANotificationWith": "They get a notification with a link to join.",
+    "suggestedGuests": "Suggested guests"
+  },
+  "collectionHeader": {
+    "play": "Play",
+    "backdrop": "Backdrop",
+    "editDetails": "Edit details",
+    "addAllToQueue": "Add all to queue"
+  },
+  "overviewTab": {
+    "revenue": "Revenue",
+    "keyMetrics": "Key metrics",
+    "engagementUnits": "Engagement units",
+    "engagementDescription": "How free downloads, paid downloads, and fan subscriptions add up toward your grant share.",
+    "estimatedGrantShare": "Estimated {{year}} grant share",
+    "grantProgress": "Progress toward {{year}} grant eligibility",
+    "units_one": "1 unit",
+    "units_other": "{{count}} units",
+    "payoutsUnder": "Fan subscription payouts and grant history remain under"
+  },
+  "hourlyDialog": {
+    "distributionOfPlaysAcrossThe": "Distribution of plays across the day. Click another day on the chart to compare.",
+    "close": "Close",
+    "loadingHours": "Loading hours…"
+  },
+  "releaseTrackAudioUpload": {
+    "processing": "Processing",
+    "close": "Close",
+    "processingFailed": "Processing failed"
+  },
+  "releaseCsvImportButton": {
+    "importReleasesFromCsv": "Import releases from CSV",
+    "importFromCsv": "Import from CSV",
+    "csvRows": "CSV rows",
+    "description": "One row per track. Rows with the same release title and date become one draft release. Columns: {{columns}}.",
+    "result": "Created {{created}}, skipped {{skipped}}."
+  },
+  "waveformEditor": {
+    "effectsArenTHeardIn": "Effects aren’t heard in this preview yet: the file’s host doesn’t allow the browser to process it. You’re hearing it unprocessed until the editor has its own copy; renders still apply every effect.",
+    "wavesurferFailed": "Couldn’t start the detailed waveform in this browser. Try reloading the editor."
+  },
+  "scheduleAnalytics": {
+    "broadcastAnalytics": "Broadcast analytics",
+    "recentListeningActivityAroundYour": "Recent listening activity around your scheduled broadcasts."
+  },
+  "broadcastUsageMeter": {
+    "weeklyLiveTime": "Weekly live time",
+    "getUnlimitedLiveTime": "Get unlimited live time"
+  },
+  "textLayerPanel": {
+    "textLayer": "Text layer",
+    "aStyledHeadlineShownOn": "A styled headline shown on the public page of this collection."
+  },
+  "scheduledTimes": {
+    "yourNextBroadcasts": "Your next broadcasts",
+    "fansOnly": "Fans only",
+    "when": "When",
+    "location": "Location",
+    "showDetailsWillAppearHere": "Show details will appear here once the show has a description.",
+    "openShow": "Open show",
+    "close": "Close",
+    "scheduleView": "Schedule view",
+    "editNextBroadcast": "Edit next broadcast"
+  },
+  "studioEditorProjectView": {
+    "delete": "Delete",
+    "proEditor": "Pro editor",
+    "updated": "Updated",
+    "soundLink": "Sound link",
+    "openInLibrary": "Open in Library",
+    "editor": "Editor",
+    "timeline": "Timeline",
+    "arrangeNativeArchiveClipsInto": "Arrange native archive clips into a non-destructive multitrack session.",
+    "session": "Session"
+  },
+  "playsTab": {
+    "anonymizedCountriesFromChannelListening": "Anonymized countries from channel listening and downloads.",
+    "downloadCsv": "Download CSV",
+    "downloads": "Downloads",
+    "smartLinkClicks": "Smart-link clicks",
+    "clickADayForHourly": "Click a day for hourly listening.",
+    "listenerMap": "Listener map",
+    "playsOverTime": "Plays over time",
+    "dailyPlays": "Daily plays",
+    "chartLegend": "Chart legend"
+  },
+  "releaseTrackVersionsPanel": {
+    "active": "Active",
+    "makeActive": "Make active",
+    "cancel": "Cancel",
+    "addAVersion": "Add a version",
+    "versionLabel": "Version label",
+    "trackVersions": "Track versions",
+    "earlierAndReplacementMastersOf": "Earlier and replacement masters of each track. The active one is what listeners hear and what gets distributed."
+  },
+  "masteringPanelMore": {
+    "addAnAudioAddOn": "Add an audio add-on",
+    "mastering": "Mastering",
+    "targetLoudness": "Target loudness",
+    "truePeak": "True peak",
+    "masterGain": "Master gain",
+    "moveEarlier": "Move earlier",
+    "moveLater": "Move later"
+  },
+  "studioBroadcastView": {
+    "broadcast": "Broadcast",
+    "comingUp": "Coming up",
+    "showsEventsAndListeningParties": "Shows, events and listening parties, soonest first.",
+    "agendaFilter": "Agenda filter",
+    "broadcastTools": "Broadcast tools",
+    "kindShow": "Show",
+    "kindEvent": "Event",
+    "kindParty": "Party",
+    "live": "Live",
+    "filterAll": "All",
+    "radio247": "24/7 radio"
+  },
+  "studioListeningPartyFormView": {
+    "release": "Release",
+    "cancel": "Cancel",
+    "everyoneHearsTheReleaseOnce": "Everyone hears the release once, start to finish, at the same time.",
+    "partyDetails": "Party details",
+    "starts": "Starts",
+    "noteToListenersOptional": "Note to listeners (optional)",
+    "whatToExpectWhatTo": "What to expect, what to listen for, when you will be in the chat…"
+  },
+  "studioShowsView": {
+    "clearSearch": "Clear search",
+    "manage": "Manage",
+    "showThumbnail": "Show thumbnail",
+    "jpegPngWebpOrGif": "JPEG, PNG, WebP, or GIF",
+    "showBackdrop": "Show backdrop",
+    "wideJpegPngWebpOr": "Wide JPEG, PNG, WebP, or GIF"
+  },
+  "studioEventView": {
+    "backToEvents": "Back to Events",
+    "eventDetails": "Event details"
+  },
+  "releaseStatsPanel": {
+    "anonymizedCountriesForThisRelease": "Anonymized countries for this release's counted plays and downloads.",
+    "period": "Period",
+    "plays": "Plays",
+    "downloads": "Downloads",
+    "tracksByPlays": "Tracks by plays",
+    "listenerMap": "Listener map"
+  },
+  "multistreamPanel": {
+    "addMultistreamDestination": "Add multistream destination",
+    "chooseAPlatformToConfigure": "Choose a platform to configure.",
+    "destinationsForThisSessionAdd": "Destinations for this session. Add or edit targets here; saved destinations live under Studio → Channel.",
+    "addDestination": "Add destination",
+    "removeDestination": "Remove destination"
+  },
+  "creditsEditor": {
+    "creditsRoles": "Credits & roles",
+    "creditRole": "Credit role",
+    "name": "Name",
+    "creditName": "Credit name",
+    "tahtiUsername": "Tahti username",
+    "removeCredit": "Remove credit"
+  },
+  "librarySmartLinksView": {
+    "newRelease": "New release",
+    "createRelease": "Create release",
+    "manage": "Manage",
+    "filterSmartlinksByPlatform": "Filter smartlinks by platform",
+    "sortSmartlinks": "Sort smartlinks",
+    "openSmartlink": "Open smartlink",
+    "trackCount_one": "1 track",
+    "trackCount_other": "{{count}} tracks",
+    "dspLinks_one": "1 DSP link: {{names}}",
+    "dspLinks_other": "{{count}} DSP links: {{names}}",
+    "noDspLinks": "No DSP links added yet",
+    "viewCount_one": "1 view",
+    "viewCount_other": "{{views}} views"
+  },
+  "newsletterSubscriberStats": {
+    "subscribers": "Subscribers",
+    "confirmed": "Confirmed",
+    "newIn30Days": "New in 30 days",
+    "fansOnly": "Fans only",
+    "getFanOnlySends": "Get fan-only sends"
+  },
+  "studioStatsView": {
+    "stats": "Stats",
+    "subtitle": "Plays, audience, and rankings for the period you pick."
+  },
+  "studioStatsDetailView": {
+    "stats": "Stats",
+    "insights": "Insights",
+    "subtitle": "Daily plays for the period you pick.",
+    "playsTimeRange": "Plays time range",
+    "dailyActivity": "Daily activity",
+    "downloadCountries": "Download countries"
+  },
+  "studioScheduleView": {
+    "cancel": "Cancel",
+    "schedule": "Schedule",
+    "scheduledShowEpisodes": "Scheduled show episodes",
+    "oneOffAndRecurringEpisodes": "One-off and recurring episodes generated from your shows.",
+    "filterBroadcasts": "Broadcasts",
+    "filterLabel": "Show on the schedule"
+  },
+  "releaseSmartLinkStats": {
+    "smartLinkStats": "Smart link stats",
+    "visitsToThisReleaseS": "Visits to this release's smart link and clicks through to each service.",
+    "views": "Views",
+    "clicks": "Clicks",
+    "clickThrough": "Click-through"
+  },
+  "collectionDialogs": {
+    "uploadBackdrop": "Upload backdrop",
+    "chooseOneImageForA": "Choose one image for a still backdrop, or several for a slideshow.",
+    "cancel": "Cancel",
+    "coverArt": "Cover art",
+    "backdrop": "Backdrop"
+  },
+  "spotifyImportPanel": {
+    "addFromSpotify": "Add from Spotify",
+    "tracksAreEmbeddedFromSpotify": "Tracks are embedded from Spotify; Tahti never copies the audio.",
+    "spotifySource": "Spotify source",
+    "spotifyTracks": "Spotify tracks"
+  },
+  "studioUploadView": {
+    "uploadFirstAndWeLl": "Upload first and we’ll read the embedded title and artist metadata. If the file has none, its filename is used and you can name it in the editor afterwards.",
+    "lastRecordedBroadcasts": "Last recorded broadcasts",
+    "organiseIntoCollections": "Organise into collections →"
+  },
+  "studioHomeView": {
+    "createYourChannel": "Create your channel",
+    "studio": "Studio",
+    "accountStatus": "Account status",
+    "createChannelToUnlock": "Create your channel to unlock Music and Broadcast."
+  },
+  "topListsTab": {
+    "contentRankings": "Content rankings",
+    "topListGrouping": "Top list grouping",
+    "topListOrder": "Top list order"
+  },
+  "soundsAmbientList": {
+    "embeds": "Embeds",
+    "downloadOriginal": "Download original",
+    "stats": "Stats"
+  },
+  "recordingsTab": {
+    "playRecording": "Play recording",
+    "recordingsFromThisShow": "Recordings from this show",
+    "broadcastRecordingsLinkedToThis": "Broadcast recordings linked to this show series."
+  },
+  "studioSoundView": {
+    "stillProcessingThisCanTake": "Still processing — this can take a minute for longer files. Playback, the waveform, and quick fixes will unlock once it's ready; metadata below is safe to edit and save now.",
+    "backToTracks": "Back to Tracks"
+  },
+  "episodesTab": {
+    "allEpisodes": "All episodes",
+    "editEveryEpisodeAndReview": "Edit every episode and review its publishing and listening metadata."
+  },
+  "releaseTrackCreditsPanel": {
+    "name": "Name",
+    "saveCredits": "Save credits"
+  },
+  "upcomingShowsSection": {
+    "upcomingShows": "Upcoming shows",
+    "nextUp": "Next: {{title}}",
+    "moreComingUp_one": "{{count}} more coming up",
+    "moreComingUp_other": "{{count}} more coming up",
+    "openAgenda": "Open the agenda"
+  },
+  "recentActivitySection": {
+    "recentUploads": "Recent uploads",
+    "fanSubscriptions": "Fan subscriptions"
+  },
+  "deliveryTab": {
+    "submitsCatalogMetadataToRevelator": "Submits catalog metadata to Revelator (Spotify, Apple, etc.). Requires UPC or ISRC on every track.",
+    "royaltyReports": "Royalty reports"
+  },
+  "studioShowDetailView": {
+    "backToShows": "Back to Shows"
+  },
+  "studioCollectionEditView": {
+    "backToCollections": "Back to Collections",
+    "artwork": "Artwork",
+    "artworkHint": "Cover and backdrop live in the header above. Text overlays are below.",
+    "tracks": "Tracks",
+    "sharing": "Sharing"
+  },
+  "studioDistributionTabs": {
+    "status": "Status",
+    "settings": "Settings",
+    "royalties": "Royalty reports"
+  },
+  "processingFailedAlert": {
+    "retryProcessing": "Retry processing"
+  },
+  "playlistsTabContent": {
+    "moveToPrivateStash": "Move to private stash"
+  },
+  "recordingRow": {
+    "stillBeingSavedToYour": "Still being saved to your library. It shows up in Sounds, ready to edit and publish, when it's done."
+  },
+  "waveformEditorMore": {
+    "clearAllCuts": "Clear all cuts?",
+    "clearCuts": "Clear cuts",
+    "removeThisCut": "Remove this cut?",
+    "removeCut": "Remove cut",
+    "removeThisFade": "Remove this fade?",
+    "youCanUndoThis": "You can undo this.",
+    "removeFade": "Remove fade",
+    "removeThisMarker": "Remove this marker?",
+    "removeMarker": "Remove marker",
+    "clearAllMarkers": "Clear all markers?",
+    "clearMarkers": "Clear markers"
+  },
+  "studioPlaylistEditorView": {
+    "tracks": "Tracks",
+    "selectTrack": "Select track…",
+    "selectRelease": "Select release…",
+    "coverImage": "Cover image",
+    "jpegPngWebpOrGif": "JPEG, PNG, WebP, or GIF"
+  },
+  "topListsTabMore": {
+    "byType": "By type",
+    "byGenre": "By genre",
+    "mostListened": "Most listened",
+    "leastListened": "Least listened"
+  },
+  "newEpisodeDialog": {
+    "uploadAudio": "Upload audio",
+    "recordFromBroadcast": "Record from broadcast",
+    "episodeAudio": "Episode audio",
+    "mp3WavFlacOrAiff": "MP3, WAV, FLAC, or AIFF"
+  },
+  "detailsPanel": {
+    "public": "Public",
+    "unlistedDirectLinkOnly": "Unlisted — direct link only",
+    "privateOnlyYou": "Private — only you"
+  },
+  "studioSoundViewMore": {
+    "details": "Details",
+    "playlists": "Playlists",
+    "insights": "Insights"
+  },
+  "releaseOpsPanel": {
+    "catalogCredits": "Catalog & credits",
+    "deliveryRoyalties": "Delivery & royalties",
+    "guides": "Guides",
+    "releaseOps": "Release ops",
+    "releaseOpsProgress": "Release ops ({{done}}/{{total}})",
+    "statusNotSubmitted": "Not submitted",
+    "statusPending": "Pending",
+    "statusSubmitted": "Submitted",
+    "statusDelivered": "Delivered",
+    "statusLive": "Live",
+    "statusFailed": "Failed"
+  },
+  "studioMasteringView": {
+    "referenceTrack": "Reference track",
+    "dropAnAudioFileOr": "Drop an audio file, or browse for one."
+  },
+  "showOverviewTab": {
+    "public": "Public",
+    "fansOnly": "Fans only"
+  },
+  "scheduleEditorDialog": {
+    "public": "Public",
+    "fansOnly": "Fans only"
+  },
+  "releaseCsvImportButtonMore": {
+    "chooseACsvFile": "Choose a CSV file",
+    "orPasteTheRowsBelow": "Or paste the rows below."
+  },
+  "collectionDialogsMore": {
+    "backdropImages": "Backdrop images",
+    "jpegPngWebpOrGif": "JPEG, PNG, WebP, or GIF"
+  },
+  "distributionDistributionContent": {
+    "identifyTheReleaseWithIts": "Identify the release with its barcode.",
+    "linkTheOpenCatalogRelease": "Link the open catalog release and artist records.",
+    "linkTheCommunityCatalogRelease": "Link the community catalog release entry.",
+    "rightsLabel": "Rights & label",
+    "storePLineCLine": "Store P-line, C-line, and label imprint details.",
+    "automation": "Automation",
+    "worksAndPerformersForPublic": "Works and performers for public performance royalties.",
+    "neighbouringRightsForRecordings": "Neighbouring rights for recordings.",
+    "ukCompositionPerformanceRights": "UK composition performance rights.",
+    "usProForSongwritersAnd": "US PRO for songwriters and publishers."
+  },
+  "studioBroadcastViewMore": {
+    "schedule": "Schedule",
+    "yourChannelSWeekShows": "Your channel’s week: shows, slots and what plays when.",
+    "shows": "Shows",
+    "recurringShowsTheirEpisodesAnd": "Recurring shows, their episodes and artwork.",
+    "events": "Events",
+    "gigsAndHappeningsOnYour": "Gigs and happenings on your channel page.",
+    "listeningParties": "Listening parties",
+    "premiereAReleaseWithYour": "Premiere a release with your fans in chat.",
+    "whatYourChannelPlaysWhen": "What your channel plays when you are not live.",
+    "recordings": "Recordings",
+    "pastBroadcastsReadyToPublish": "Past broadcasts, ready to publish or trim.",
+    "bookASlotOnThe": "Book a slot on the shared member relay.",
+    "parties": "Parties"
+  },
+  "useStudioSoundsState": {
+    "allSources": "All sources",
+    "title": "Title",
+    "uploadDate": "Upload date",
+    "duration": "Duration"
+  },
+  "studioChannelViewMore": {
+    "stream": "Stream",
+    "pinned": "Pinned"
+  },
+  "pluginUi": {
+    "lowPass": "Low-pass",
+    "highPass": "High-pass",
+    "lowShelf": "Low shelf",
+    "highShelf": "High shelf",
+    "brickwall": "Brickwall"
+  },
+  "broadcastPreflightPanel": {
+    "liveSet": "Live set",
+    "talk": "Talk",
+    "public": "Public",
+    "private": "Private"
+  },
+  "studioStatsViewMore": {
+    "overview": "Overview",
+    "plays": "Plays",
+    "audience": "Audience",
+    "topLists": "Top lists",
+    "insights": "Insights"
+  },
+  "rangeControls": {
+    "today": "Today",
+    "allTime": "All time",
+    "custom": "Custom"
+  },
+  "studioPlaylistEditorViewMore": {
+    "manualTracklistOrder": "Manual (tracklist order)",
+    "oldestFirst": "Oldest first",
+    "titleAZ": "Title (A-Z)"
+  },
+  "spotifyImportPanelMore": {
+    "searchSpotify": "Search Spotify",
+    "yourTracks": "Your tracks",
+    "byArtistLink": "By artist link"
+  },
+  "mixcloudImportPanel": {
+    "searchMixcloud": "Search Mixcloud",
+    "yourMixes": "Your mixes",
+    "byProfileUrl": "By profile URL"
+  },
+  "collectionEditDetailsPanel": {
+    "manualTracklistOrder": "Manual (tracklist order)",
+    "oldestFirst": "Oldest first",
+    "titleAZ": "Title (A-Z)"
+  },
+  "studioUpdatesViewLabels": {
+    "previewPosttitle": "Preview {{postTitle}}",
+    "editPosttitle": "Edit {{postTitle}}",
+    "deletePosttitle": "Delete {{postTitle}}",
+    "removeSubject": "Remove {{subject}}"
+  },
+  "releaseSmartLinksPanelLabels": {
+    "openTitle": "Open {{title}}",
+    "moveTitleUp": "Move {{title}} up",
+    "moveTitleDown": "Move {{title}} down",
+    "removeTitle": "Remove {{title}}"
+  },
+  "masteringPanelLabels": {
+    "moveLabelEarlierInThe": "Move {{label}} earlier in the chain",
+    "moveLabelLaterInThe": "Move {{label}} later in the chain",
+    "removeLabel": "Remove {{label}}"
+  },
+  "releaseTrackRowLabels": {
+    "playTitle": "Play {{title}}",
+    "openTitleOnBandcamp": "Open {{title}} on Bandcamp"
+  },
+  "studioEditorProjectViewLabels": {
+    "deleteTitle": "Delete {{title}}",
+    "openTitle": "Open {{title}}"
+  },
+  "topListsTabLabels": {
+    "topTracksToprangelabel": "Top tracks · {{topRangeLabel}}",
+    "topCountriesToprangelabel": "Top countries · {{topRangeLabel}}"
+  },
+  "studioShowsViewLabels": {
+    "manageTitle": "Manage {{title}}"
+  },
+  "studioRevenueViewLabels": {
+    "grantEstimateYear": "Grant estimate ({{year}})"
+  },
+  "studioEventViewLabels": {
+    "editTitle": "Edit {{title}}"
+  },
+  "soundsAmbientListLabels": {
+    "showStatsForTitle": "Show stats for {{title}}"
+  },
+  "show-detailOverviewTabLabels": {
+    "noEpisodesYetCreateOne": "No episodes yet. Create one — episode #{{nextEpisodeNumber}} is ready."
+  },
+  "episodeEditorRowLabels": {
+    "editTitle": "Edit {{title}}"
+  },
+  "releaseTrackVersionsPanelLabels": {
+    "newVersionOfTitle": "New version of {{title}}"
+  },
+  "releaseTrackUploadProgressLabels": {
+    "uploadingTitlePct": "Uploading {{title}}, {{pct}}%"
+  },
+  "releaseTrackCreditsPanelLabels": {
+    "saveCreditsForTitle": "Save credits for {{title}}"
+  },
+  "releaseTrackAudioUploadLabels": {
+    "audioForTitle": "Audio for {{title}}"
+  },
+  "recordingRowLabels": {
+    "editTitle": "Edit {{title}}"
+  },
+  "waveformEditorLabels": {
+    "removesAllLengthCutS": "Removes all {{length}} cut(s) from this draft. You can undo this."
+  },
+  "stemsPanelLabels": {
+    "splittingIntoSetlabel": "Splitting into {{setLabel}}"
+  },
+  "copyFieldLabels": {
+    "copyLabel": "Copy {{label}}"
+  },
+  "broadcastUsageMeterLabels": {
+    "weeklyLiveTimeUsedOf": "Weekly live time: {{used}} of {{cap}} used"
+  },
+  "playlistEditorLabels": {
+    "loadError": "Could not load this {{kindLabel}}"
+  },
+  "librarySmartLinksViewLabels": {
+    "openSmartlinkForTitle": "Open smartlink for {{title}}"
+  },
+  "soundsListTableText": {
+    "failed": "Failed",
+    "ready": "Ready"
+  },
+  "releaseTrackVersionsPanelFields": {
+    "wavFlacMp3AacOr": "WAV, FLAC, MP3, AAC or AIFF"
+  },
+  "studioCollectionsViewText": {
+    "play": "Play"
+  },
+  "releaseTrackRowText": {
+    "openOnBandcamp": "Open on Bandcamp"
+  },
+  "soundHeaderText": {
+    "master": "Master"
+  },
+  "releasePoweredByFooterToggleText": {
+    "addsASmallFooterLinking": "Adds a small footer linking to Tahti at the bottom of the public smart-link page."
+  },
+  "stemsPanelText": {
+    "stems": "Stems"
+  },
+  "releaseTrackAudioUploadFields": {
+    "wavFlacMp3AacOr": "WAV, FLAC, MP3, AAC or AIFF"
+  },
+  "tracklistPanelFields": {
+    "noTracksYet": "No tracks yet"
+  },
+  "postDialogFields": {
+    "jpegPngOrWebpOne": "JPEG, PNG, or WebP. One image at a time."
+  },
+  "collectionHeaderFields": {
+    "tracks": "Tracks"
+  },
+  "releaseSmartLinksPanelFields": {
+    "allContent": "All content"
+  },
+  "promptScoreBridgePanelFields": {
+    "midiPhrase": "MIDI phrase"
+  },
+  "broadcastPreflightPanelFields": {
+    "oneOffBroadcast": "One-off broadcast"
+  },
+  "releaseTrackUploadProgressText": {
+    "cancel": "Cancel"
+  },
+  "studioBroadcastViewStates": {
+    "onAir": "On air",
+    "offAir": "Off air",
+    "youAreLiveOnYour": "You are live on your channel.",
+    "your247RadioPlays": "Your 24/7 radio plays while you are off air.",
+    "openTheGreenRoom": "Open the green room",
+    "goLive": "Go live"
+  },
+  "broadcastCredentialsPanelStates": {
+    "hideBroadcastingOptions": "Hide broadcasting options",
+    "showBroadcastingOptions": "Show broadcasting options"
+  },
+  "greenRoomInviteFormStates": {
+    "updating": "Updating…",
+    "inviteAnyoneNewFromMy": "Invite anyone new from my invite pool"
+  },
+  "greenRoomSessionPanelStates": {
+    "joined": "Joined",
+    "notJoined": "Not joined"
+  },
+  "multistreamPanelStates": {
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "disable": "Disable",
+    "enable": "Enable"
+  },
+  "recordingPanelStates": {
+    "onSavedWhenTheBroadcast": "On · saved when the broadcast ends",
+    "offThisBroadcastWillNot": "Off · this broadcast will not be saved"
+  },
+  "signalPanelStates": {
+    "signalReceivedButYourBroadcast": "Signal received, but your broadcast time for this week is used up.",
+    "signalReceivedYouCanGo": "Signal received. You can go live.",
+    "signalReady": "Signal ready",
+    "startYourEncoder": "Start your encoder",
+    "yourBroadcastIsOnAir": "Your broadcast is on air.",
+    "noSignalFromYourEncoder": "No signal from your encoder."
+  },
+  "studioEditorProjectViewStates": {
+    "saveFailed": "Save failed",
+    "saved": "Saved"
+  },
+  "studioMasteringViewStates": {
+    "chooseAnotherFile": "Choose another file",
+    "chooseFile": "Choose file"
+  },
+  "masteringPanelStates": {
+    "expandMastering": "Expand mastering",
+    "minimizeMastering": "Minimize mastering",
+    "disableItem": "Disable {{name}}",
+    "enableItem": "Enable {{name}}"
+  },
+  "stemsPanelStates": {
+    "splitting": "Splitting…",
+    "splitIntoStems": "Split into stems",
+    "loadingLanes": "Loading lanes…",
+    "sendToMultitrack": "Send to Multitrack"
+  },
+  "takeMetamorphDialogStates": {
+    "adding": "Adding…",
+    "addToMultitrack": "Add to Multitrack"
+  },
+  "waveformToolbarStates": {
+    "pause": "Pause",
+    "play": "Play"
+  },
+  "playlistsTabContentStates": {
+    "removeFromRotation": "Remove from rotation",
+    "addToRotation": "Add to rotation"
+  },
+  "processingFailedAlertStates": {
+    "tryProcessingItAgainIf": "Try processing it again. If it keeps failing, upload the file again or contact support.",
+    "tryUploadingItAgainOr": "Try uploading it again, or contact support if it keeps happening."
+  },
+  "soundHeaderStates": {
+    "unpinFromPage": "Unpin from page",
+    "pinToPage": "Pin to page",
+    "normalizing": "Normalizing…",
+    "normalizeAudio": "Normalize audio",
+    "trimmingSilence": "Trimming silence…",
+    "trimSilence": "Trim silence",
+    "pauseTrack": "Pause track",
+    "playTrack": "Play track"
+  },
+  "useSoundEditorStates": {
+    "pinnedToYourPublicPage": "Pinned to your public page.",
+    "unpinned": "Unpinned.",
+    "addedToYour247": "Added to your 24/7 rotation.",
+    "removedFromRotation": "Removed from rotation."
+  },
+  "soundsAmbientListStates": {
+    "noHostedSoundsMatchThese": "No hosted tracks match these filters.",
+    "noSoundsMatchTheseFilters": "No tracks match these filters."
+  },
+  "regionListStates": {
+    "fadeIn": "In {{range}}",
+    "fadeOut": "Out {{range}}"
+  },
+  "releaseCsvImportButtonStates": {
+    "done": "Done",
+    "cancel": "Cancel",
+    "importing": "Importing…",
+    "import": "Import"
+  },
+  "studioHomeViewStates": {
+    "member": "Member",
+    "communityAccount": "Community account"
+  },
+  "studioListeningPartyFormViewStates": {
+    "rescheduleListeningParty": "Reschedule listening party",
+    "scheduleListeningParty": "Schedule listening party",
+    "addTracksToARelease": "Add tracks to a release first",
+    "chooseARelease": "Choose a release",
+    "saveChanges": "Save changes",
+    "scheduleParty": "Schedule party"
+  },
+  "studioRevenueViewStates": {
+    "store": "Store",
+    "earnings": "Earnings"
+  },
+  "studioUpdatesViewStates": {
+    "newsletter": "Newsletter",
+    "posts": "Posts",
+    "fansOnly": "Fans only",
+    "allSubscribers": "All subscribers"
+  },
+  "addTracksDialogStates": {
+    "noAvailableTracksMatchYour": "No available tracks match your search",
+    "allLibraryTracksAreAlready": "All library tracks are already in this collection",
+    "adding": "Adding…",
+    "add": "Add",
+    "previewItem": "Preview {{title}}"
+  },
+  "collectionDialogsStates": {
+    "uploading": "Uploading…",
+    "chooseImageS": "Choose image(s)"
+  },
+  "collectionHeaderStates": {
+    "previewBackdrop": "Preview backdrop",
+    "changeBackdrop": "Change backdrop"
+  },
+  "mikseriImportPanelStates": {
+    "adding": "Adding…",
+    "addEmbed": "Add embed"
+  },
+  "mixcloudImportPanelStates": {
+    "mixcloudProfileUrl": "Mixcloud profile URL",
+    "searchMixcloud": "Search Mixcloud",
+    "looking": "Looking…",
+    "find": "Find",
+    "noMixesFoundAddYour": "No mixes found. Add your Mixcloud handle to your social links first.",
+    "noCloudcastsFound": "No cloudcasts found.",
+    "adding": "Adding…",
+    "add": "Add"
+  },
+  "spotifyImportPanelStates": {
+    "spotifyArtistLink": "Spotify artist link",
+    "searchSpotify": "Search Spotify",
+    "looking": "Looking…",
+    "find": "Find",
+    "adding": "Adding…",
+    "add": "Add"
+  },
+  "textLayerPanelStates": {
+    "saving": "Saving…",
+    "saveTextLayer": "Save text layer"
+  },
+  "tracklistPanelStates": {
+    "tracklist": "Tracklist",
+    "items": "Items",
+    "addSoundItemsBelow": "Add sound items below.",
+    "clickEditToAddTracks": "Click Edit to add tracks."
+  },
+  "releaseOpsPanelStates": {
+    "musicbrainzPrefillCopied": "MusicBrainz prefill copied.",
+    "discogsPrefillCopied": "Discogs prefill copied.",
+    "cLine": "C-line",
+    "labelImprint": "Label imprint"
+  },
+  "recordingRowStates": {
+    "processing": "Processing",
+    "draft": "Draft",
+    "published": "Published"
+  },
+  "releasePoweredByFooterToggleStates": {
+    "footerShownOnTheSmart": "Footer shown on the smart link.",
+    "footerHidden": "Footer hidden."
+  },
+  "releaseTrackAudioUploadStates": {
+    "uploadAgain": "Upload again",
+    "uploadAudio": "Upload audio"
+  },
+  "releaseTrackVersionsPanelStates": {
+    "failed": "Failed",
+    "processing": "Processing",
+    "uploading": "Uploading…",
+    "chooseAudioFile": "Choose audio file"
+  },
+  "episodeEditorRowStates": {
+    "recorded": "Recorded",
+    "uploaded": "Uploaded",
+    "broadcastRecording": "Broadcast recording",
+    "uploadedAudio": "Uploaded audio",
+    "attached": "Attached",
+    "notAttached": "Not attached"
+  },
+  "newEpisodeDialogStates": {
+    "chooseAnotherFile": "Choose another file",
+    "chooseAudio": "Choose audio",
+    "createGoRecord": "Create & go record",
+    "createEpisode": "Create episode"
+  },
+  "overviewTabStates": {
+    "review": "Review",
+    "open": "Open",
+    "reviewItem": "Review {{title}}",
+    "openItem": "Open {{title}}"
+  },
+  "studioEpisodeReviewViewStates": {
+    "rendering": "Rendering…",
+    "applyTrimNormalize": "Apply trim / normalize",
+    "approved": "Approved",
+    "approveEpisode": "Approve episode"
+  },
+  "postDialogStates": {
+    "postSaved": "Post saved.",
+    "postPublished": "Post published.",
+    "schedule": "Schedule",
+    "publish": "Publish",
+    "editPost": "Edit post",
+    "newPost": "New post",
+    "yourLocalTimeClearIt": "Your local time. Clear it to publish now.",
+    "yourLocalTimeLeaveEmpty": "Your local time. Leave empty to publish now.",
+    "addAnImage": "Add an image",
+    "postImage": "Post image",
+    "chooseAnotherImage": "Choose another image",
+    "chooseImage": "Choose image"
+  },
+  "showHeaderStates": {
+    "liveSet": "Live set",
+    "talkShow": "Talk show",
+    "singleShow": "Single show",
+    "series": "Series"
+  },
+  "studioProEditorViewStates": {
+    "localOnlyServerSyncUnavailable": "Local only — server sync unavailable. OPFS autosave still applies.",
+    "openMultitrackToLinkAn": "Open Multitrack to link an editor project for this sound."
+  },
+  "goLiveStates": {
+    "streamSettingsUnavailable": "Stream settings are unavailable.",
+    "streamSettingsError": "Stream settings: {{reason}} — log in as an artist with a channel.",
+    "liveHandover": "You’re live. The rotation has handed over to your broadcast.",
+    "recordingEnabled": "Recording enabled.",
+    "recordingDisabled": "Recording disabled."
+  },
+  "soundsListTableStates": {
+    "unlisted": "Unlisted",
+    "stash": "Stash",
+    "private": "Private",
+    "public": "Public",
+    "title": "Title",
+    "preview": "Preview {{title}}",
+    "status": "Status",
+    "length": "Length",
+    "genre": "Genre",
+    "uploaded": "Uploaded",
+    "visibility": "Visibility",
+    "downloads": "Downloads",
+    "off": "Off",
+    "on": "On",
+    "access": "Access",
+    "subscribers": "Subscribers",
+    "forSale": "For sale",
+    "free": "Free",
+    "source": "Source",
+    "upload": "Upload"
+  },
+  "releasePinButton": {
+    "unpin": "Unpin from profile",
+    "pin": "Pin to profile",
+    "unpinned": "Unpinned from your profile.",
+    "pinned": "Pinned to your profile."
+  },
+  "recentBroadcastRow": {
+    "broadcastWhen": "Broadcast {{when}}",
+    "published": "Published",
+    "recorded": "Recorded",
+    "open": "Open",
+    "publish": "Publish"
+  },
+  "editorWaveSurfer": {
+    "waveform": "Waveform",
+    "cut": "Cut",
+    "fadeIn": "Fade in",
+    "fadeOut": "Fade out",
+    "keyboardHelp": "{{label}}. Space plays or pauses, arrow keys move the playhead, left and right bracket start and end a selection at the playhead, plus and minus zoom, Z zooms to the selection, Delete cuts it, Escape clears it."
+  },
+  "studioPlaylistEditorViewLeftovers": {
+    "djSet": "DJ set",
+    "playlist": "playlist",
+    "playlistTitle": "Playlist",
+    "public": "Public",
+    "private": "Private",
+    "uploading": "Uploading…",
+    "chooseImage": "Choose image"
+  },
+  "studioEpisodeReviewViewLeftovers": {
+    "couldNotLoadEpisode": "Could not load this episode.",
+    "episodeApproved": "Episode approved — ready to schedule or publish."
+  },
+  "takeMetamorphDialogLeftovers": {
+    "couldNotDownloadVersion": "Could not download the version ({{status}})",
+    "morphFailed": "The morph failed.",
+    "live": " (live)",
+    "pickTwoDifferent": "Pick two different versions."
+  },
+  "studioProEditorViewLeftovers": {
+    "trimEffects": "Trim / effects",
+    "multitrackViz": "Multitrack + viz",
+    "editedMix": "Edited mix",
+    "multitrackBounce": "Multitrack bounce"
+  },
+  "useShowDetailLeftovers": {
+    "couldNotLoadShow": "Could not load the show.",
+    "couldNotLoadEpisodes": "Could not load the episodes.",
+    "couldNotLoadBookings": "Could not load bookings.",
+    "couldNotSaveShow": "Could not save the show."
+  },
+  "studioChannelText": {
+    "createToUnlock": "Create {{host}} to unlock broadcasting, uploads and your public channel.",
+    "createHost": "Create {{host}}"
+  },
+  "guidesTabBatch30": {
+    "openMusicBrainzEditor": "Open MusicBrainz release editor",
+    "searchDiscogs": "Search Discogs",
+    "upcStepBarcode": "Use the barcode assigned to this exact release, not an artist or catalog number.",
+    "upcStepSave": "Save it under Catalog & credits; it is included in the export JSON and distribution checklist.",
+    "upcStepIsrc": "If the release has no UPC/EAN, add ISRC values to every track before delivery.",
+    "automationStepExport": "Export JSON creates a portable metadata package for MusicBrainz, Discogs, and future delivery tools.",
+    "automationStepPrefill": "Copy prefill prepares the relevant form with the release title, barcode, credits, and tracklist.",
+    "automationStepDelivery": "Delivery & royalties can submit eligible releases to Revelator and show status and royalty reports here."
+  },
+  "broadcastUsageMeterBatch30": {
+    "blocked": "Your live time for this week is used up. It resets Monday 00:00 UTC.",
+    "graceSecondsLeft_one": "You've reached this week's live time. Your set has about {{count}} second left before it ends.",
+    "graceSecondsLeft_other": "You've reached this week's live time. Your set has about {{count}} seconds left before it ends.",
+    "graceWrappingUp": "You've reached this week's live time. Your set is wrapping up.",
+    "onlyLeft": "Only {{left}} of live time left this week.",
+    "closeToCap": "You are close to this week’s live time.",
+    "usedOfCap": "{{used}} of {{cap}} used this week",
+    "membershipUnlimited": "Membership gives you unlimited live time."
+  },
+  "studioProEditorViewBatch30": {
+    "versionReadyLive": "Version {{number}} is ready and live.",
+    "versionReadyInactive": "Version {{number}} is ready — activate it from Revision history when you're ready.",
+    "versionFailed": "Version {{number}} failed to render.",
+    "renderingLive": "Rendering — this version will go live once it's ready. You can close the editor; we notify you when it's done.",
+    "renderingNewRevision": "Rendering as a new revision — the current live version is untouched. You can close the editor; we notify you when it's done.",
+    "renderStartedLive": "Render started — version {{versionId}} will go live, {{status}}.",
+    "savedAsNewRevision": "Saved as a new revision — version {{versionId}}, {{status}}. The current live version is untouched; activate it from Revision history when you're ready.",
+    "proEditor": "Pro editor",
+    "capabilityNotice": "Trim mode keeps the draft/render pipeline. Multitrack mode ports theDAW's browser rack + live mixer; bounce downloads a WAV you can attach as a version after render.",
+    "bounceUploaded": "Bounce uploaded as revision {{number}}.",
+    "bounceUploadedStatus": "Bounce uploaded as revision {{number}} ({{status}}).",
+    "sessionSynced": "Session synced to editor projects (arrange metadata). FX and audio stay in this browser (OPFS).",
+    "syncingSession": "Syncing session…",
+    "bounceHelp": "uploads a WAV revision via sound versions. Full mix FX remain local until bounce.",
+    "renderTitle": "Render “{{label}}”"
+  },
+  "waveformEditorBatch30": {
+    "statusDecoding": "Loading the sample-accurate waveform…",
+    "statusFine": "Long file: showing 10 ms peaks from the server (zoom stops at that resolution).",
+    "statusOverviewOnly": "Showing overview peaks only: the file is too long (or could not be decoded) for a sample-level view.",
+    "statusFailed": "Could not decode the audio for a detailed waveform.",
+    "kept": "Kept {{time}}",
+    "cuts_one": "{{count}} cut",
+    "cuts_other": "{{count}} cuts",
+    "view": "View {{time}}",
+    "selectionRange": "Selection {{start}}–{{end}} ({{length}})",
+    "selectionAnnouncement": "Selection {{start}} to {{end}}",
+    "noSelection": "No selection",
+    "zoomHelp": "Ctrl/⌘ + scroll or pinch to zoom, Shift + scroll to pan. Focus the waveform for keyboard shortcuts.",
+    "removeCutDescription": "The audio in it will be kept on render. You can undo this."
+  },
+  "postDialogBatch30": {
+    "linkError": "Enter a full web address starting with https://",
+    "scheduleError": "Pick a time in the future, or leave it empty to publish now.",
+    "imageUploadFailed": "Post saved, but image upload failed: {{error}}",
+    "scheduledFor": "Post scheduled for {{date}}.",
+    "postRemoved": "Post removed.",
+    "saving": "Saving…",
+    "save": "Save"
+  },
+  "releaseTrackCreditsPanelBatch30": {
+    "roleFor": "Role for credit {{n}} on {{title}}",
+    "nameFor": "Name for credit {{n}} on {{title}}",
+    "usernameFor": "Tahti username for credit {{n}} on {{title}}"
+  },
+  "studioListeningPartyFormViewBatch30": {
+    "couldNotLoad": "Could not load the listening party",
+    "rescheduled": "Rescheduled the {{title}} listening party.",
+    "scheduled": "Scheduled a listening party for {{title}}.",
+    "canceled": "Listening party canceled.",
+    "tooSoon": "Start at least 5 minutes from now."
+  },
+  "studioMasteringViewBatch31": {
+    "stageMatchingLevels": "Matching loudness…",
+    "stageMatchingFrequencies": "Matching tone…",
+    "stageCorrectingLevels": "Correcting levels…",
+    "stageLimiting": "Finalizing…",
+    "readingAudio": "Reading audio…",
+    "couldNotReadAudio": "Could not read that audio.",
+    "sourceUnavailable": "Source audio is unavailable.",
+    "durationPrefix": "{{seconds}}s — "
+  },
+  "studioPlaylistEditorViewBatch31": {
+    "removedAgain": "Removed again.",
+    "itemCount_one": "{{count}} item",
+    "itemCount_other": "{{count}} items",
+    "emptyDjSet": "This DJ set is empty",
+    "emptyPlaylist": "This playlist is empty",
+    "addBelow": "Add sound tracks or whole releases below.",
+    "clickEditDetails": "Click Edit details to add tracks.",
+    "thisItem": "this item",
+    "trackAdded": "Track added.",
+    "releaseAdded": "Release added.",
+    "addedTitle": "Added {{title}}.",
+    "chooseCoverImage": "Choose an image for this {{kind}}'s cover art."
+  },
+  "releaseOpsPanelBatch31": {
+    "couldNotLoadDetails": "Could not load the distribution details.",
+    "queuedForDistribution": "Queued for distribution. We notify you once it is sent, or if it fails.",
+    "pLine": "P-line"
+  },
+  "distributionContentBatch31": {
+    "musicbrainzStepExport": "Export JSON (or copy UPC, ISRC, credits, P/C-lines).",
+    "musicbrainzStepOpen": "Open MusicBrainz “Add release” and choose the release type.",
+    "musicbrainzStepDetails": "Enter title, artist credit, and date — match your Tahti release.",
+    "musicbrainzStepTracklist": "Add medium and tracklist; paste ISRCs from your export when you have them.",
+    "musicbrainzStepLabel": "Add label, catalog number, and barcode if applicable.",
+    "musicbrainzStepSave": "Save, then copy the release MBID back into Tahti.",
+    "discogsStepExport": "Export JSON (or copy title, label, barcode, and credits).",
+    "discogsStepSearch": "Search Discogs first — only add if the release is missing.",
+    "discogsStepSubmit": "Submit a new release with title, label, format, country, and date.",
+    "discogsStepTracklist": "Add the tracklist in order with durations from your export.",
+    "discogsStepBarcode": "Add barcode and catalog number if applicable, then submit for review.",
+    "discogsStepCopy": "Copy the release URL or numeric ID back into Tahti."
+  },
+  "soundsBulkEditDialogBatch31": {
+    "otherGenre": "Other"
+  },
+  "scheduleEditorDialogBatch31": {
+    "tomorrowAt": "Tomorrow at {{time}}",
+    "whenItAirsPlaceholder": "e.g. Fridays 20:00",
+    "everyWeekday": "Every {{day}}",
+    "dateAtTime": "{{date}} at {{time}}",
+    "noNextBroadcast": "No next broadcast selected"
+  },
+  "masteringPanelBatch31": {
+    "normalizingToast": "Normalizing to {{lufs}} LUFS on render.",
+    "normalizationOff": "Normalization turned off.",
+    "description": "Enabled effects are audible live in Play and Preview selection — this is a real-time approximation for monitoring, not the final render.",
+    "normalizing": "Normalizing ({{lufs}} LUFS)",
+    "normalize": "Normalize"
+  },
+  "greenRoomSessionPanelBatch32": {
+    "sourceModerator": "Moderator",
+    "sourceFanSub": "Fan subscriber",
+    "sourceManual": "Invited",
+    "sourcePublic": "Public",
+    "guestsJoinAt": "Guests join at {{url}}"
+  },
+  "mikseriImportPanelBatch32": {
+    "invalidTrack": "Paste a Mikseri track page, official track embed, or numeric track ID.",
+    "confirmRights": "Confirm that you own the track or have permission to embed it.",
+    "added": "{{title}} added from Mikseri.net.",
+    "removed": "{{title}} removed."
+  },
+  "studioUpdatesViewBatch32": {
+    "artistFallback": "Artist",
+    "queuedSend_one": "Queued send to {{count}} subscriber.",
+    "queuedSend_other": "Queued send to {{count}} subscribers.",
+    "sendQueued": "Send queued.",
+    "sentAt": ", sent {{date}}",
+    "draft": ", draft"
+  },
+  "playsTabBatch32": {
+    "peakDay_one": "Peak day: {{formatted}} listener",
+    "peakDay_other": "Peak day: {{formatted}} listeners",
+    "busiestDay_one": "Busiest day: {{date}} · {{formatted}} play",
+    "busiestDay_other": "Busiest day: {{date}} · {{formatted}} plays",
+    "dailyActivityEmpty": "Daily activity appears after your first play.",
+    "playsValue_one": "{{formatted}} play",
+    "playsValue_other": "{{formatted}} plays"
+  },
+  "hourlyDialogBatch32": {
+    "title": "Hourly plays",
+    "titleWithDate": "Hourly plays · {{date}}",
+    "busiestHourValue": "Plays in busiest hour",
+    "playsValue_one": "{{formatted}} play",
+    "playsValue_other": "{{formatted}} plays"
+  },
+  "processingFailedAlertBatch32": {
+    "failedWithReason": "Processing failed: {{reason}}",
+    "failedForFile": "Processing failed for this file."
+  },
+  "studioEpisodeReviewViewBatch32": {
+    "renderQueued": "Render queued — check the archive editor for progress.",
+    "publicDetailsSaved": "Public show details saved.",
+    "episodeNumber": "Episode #{{number}}",
+    "showFallback": "Show",
+    "episodeStatus": "Episode #{{number}} is {{status}}."
+  },
+  "releaseStatsPanelBatch32": {
+    "downloads_one": "{{formatted}} download",
+    "downloads_other": "{{formatted}} downloads",
+    "noStatsYet": "No stats yet",
+    "playsCountLabel": "plays"
+  },
+  "releaseSmartLinksPanelBatch32": {
+    "addedToRelease": "{{title}} added to release.",
+    "removedFromRelease": "{{title}} removed from the release.",
+    "missingPluginBefore": "Set {{services}} in",
+    "missingPluginAfter": "(import, embed, or export) to use those add-on stream URLs.",
+    "listJoinAnd": " and ",
+    "missingUrls": "Missing smart-link URLs: {{services}}.",
+    "slugPlaceholder": "slug or full URL",
+    "views_one": "{{count}} view · /r/{{slug}}",
+    "views_other": "{{count}} views · /r/{{slug}}",
+    "noMatchQuery": "No library items match “{{query}}”.",
+    "noMatch": "No library items match."
+  },
+  "promptScoreBridgePanelBatch32": {
+    "fileTooLarge": "That file is too large for a phrase. Use a short MIDI clip.",
+    "notMidi": "This file could not be read as MIDI.",
+    "fileHint": ".mid or .midi, a few bars works best",
+    "analysed": "Analysed",
+    "snippetCopied": "Prompt snippet copied"
+  },
+  "liveTimeBatch35": {
+    "minutes": "{{m}}m",
+    "hours": "{{h}}h",
+    "hoursMinutes": "{{h}}h {{m}}m"
+  },
+  "studioFirstRun": {
+    "title": "Get started",
+    "description": "Three steps to your first listeners.",
+    "uploadTitle": "Upload your first track",
+    "uploadDescription": "Add a song, mix or recording. You can keep it private while it uploads.",
+    "uploadAction": "Upload",
+    "profileTitle": "Set up your profile",
+    "profileDescription": "Name, photo and a few words about you.",
+    "profileAction": "Edit profile",
+    "goLiveTitle": "Go live",
+    "goLiveDescription": "Broadcast a set or a show from your browser.",
+    "goLiveAction": "Go live"
+  },
+  "uploadedNextSteps": {
+    "publicTitle": "Your track is public",
+    "publicBody": "Anyone can hear it on your channel.",
+    "publicRotationBody": "Anyone can hear it on your channel, and it plays in your 24/7 rotation.",
+    "processingNote": "It goes live as soon as processing finishes. You can leave this page; if processing fails, we notify you.",
+    "processingNotePrivate": "It is still processing. You can leave this page; if processing fails, we notify you.",
+    "privateTitle": "Your track is private",
+    "privateBody": "Only you can hear it. Make it public under Details when you are ready.",
+    "copyLink": "Copy track link",
+    "linkCopied": "Track link copied",
+    "addToRelease": "Add to a release or playlist",
+    "goLive": "Go live",
+    "dismiss": "Dismiss"
+  }
+}

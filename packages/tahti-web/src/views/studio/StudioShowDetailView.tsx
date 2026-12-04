@@ -17,7 +17,7 @@ import { ShowHeader } from './show-detail/ShowHeader';
 import { useShowDetail } from './show-detail/useShowDetail';
 
 export function StudioShowDetailView({ id }: { id: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const state = useShowDetail(id);
   const { show, loaded, showLoadError, showTab, msg, reload } = state;
   const [editing, setEditing] = useEditMode();
@@ -29,13 +29,13 @@ export function StudioShowDetailView({ id }: { id: string }) {
         data-testid="studio-page-layout"
       >
         <Tooltip
-          content={t('studioShowDetailView.backToShows')}
+          content={t('studio:studioShowDetailView.backToShows')}
           side="right"
           wrapperClassName={backButtonCornerClassName}
         >
           <BackButtonLink
             to="/studio/shows"
-            aria-label={t('studioShowDetailView.backToShows')}
+            aria-label={t('studio:studioShowDetailView.backToShows')}
           />
         </Tooltip>
 

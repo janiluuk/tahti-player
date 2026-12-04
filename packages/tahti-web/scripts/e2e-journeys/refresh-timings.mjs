@@ -3,7 +3,7 @@
  * Rewrites `timings.json` from the `e2e-mock-timings-<n>` artifacts (one
  * Playwright JSON report per journey shard) of an E2E journeys run on master:
  *
- *   node scripts/e2e-journeys/refresh-timings.mjs              latest green master run
+ *   node scripts/e2e-journeys/refresh-timings.mjs              latest green master run (e2e-journeys.yml)
  *   node scripts/e2e-journeys/refresh-timings.mjs --run <id>   that run
  *   node scripts/e2e-journeys/refresh-timings.mjs --from <dir> reports already on disk
  *
@@ -50,7 +50,9 @@ function latestGreenMasterRun() {
     ]),
   );
   if (!run) {
-    throw new Error('No successful ci.yml run on master');
+    throw new Error(
+      'No successful e2e-journeys.yml run on master (the e2e-mock-timings-* artifacts expire after 30 days; re-run the workflow on master)',
+    );
   }
   return String(run.databaseId);
 }
@@ -87,7 +89,7 @@ function main(argv) {
       downloaded,
     ]);
     dir = downloaded;
-    source = `ci.yml run ${runId}`;
+    source = `e2e-journeys.yml run ${runId}`;
   }
   try {
     const reports = findReports(dir).map((path) =>

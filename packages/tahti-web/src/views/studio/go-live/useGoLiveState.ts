@@ -123,7 +123,7 @@ export function useGoLiveState() {
       settingsResult.data
         ? null
         : (settingsResult.meta.reason ??
-            i18n.t('web:goLiveStates.streamSettingsUnavailable')),
+            i18n.t('studio:goLiveStates.streamSettingsUnavailable')),
     );
     setUsage(usageResult.data);
     setTargets(targetResult.data);
@@ -148,7 +148,7 @@ export function useGoLiveState() {
     ) {
       setMessage({
         tone: 'error',
-        text: i18n.t('web:goLiveStates.streamSettingsError', {
+        text: i18n.t('studio:goLiveStates.streamSettingsError', {
           reason: settingsResult.meta.reason,
         }),
       });
@@ -236,7 +236,7 @@ export function useGoLiveState() {
     patchLocalChannel('LIVE');
     setMessage({
       tone: 'success',
-      text: i18n.t('web:goLiveStates.liveHandover'),
+      text: i18n.t('studio:goLiveStates.liveHandover'),
     });
     toast.success(i18n.t('web:toasts.youreLive'));
     playStream();
@@ -277,8 +277,8 @@ export function useGoLiveState() {
     }
     toast.success(
       next
-        ? i18n.t('web:goLiveStates.recordingEnabled')
-        : i18n.t('web:goLiveStates.recordingDisabled'),
+        ? i18n.t('studio:goLiveStates.recordingEnabled')
+        : i18n.t('studio:goLiveStates.recordingDisabled'),
     );
   };
 

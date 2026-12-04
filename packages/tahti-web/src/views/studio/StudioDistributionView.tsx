@@ -32,7 +32,7 @@ export function distributionTab(value: unknown): DistributionTab {
 }
 
 export function StudioDistributionView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as { tab?: string };
   const tab = distributionTab(search.tab);
@@ -59,26 +59,26 @@ export function StudioDistributionView() {
     <section className="flex flex-col gap-3">
       {!loading && loadError && releases.length > 0 ? (
         <PageErrorBanner
-          title={t('studioDistribution.refreshError')}
+          title={t('studio:studioDistribution.refreshError')}
           description={loadError}
           onRetry={retry}
         />
       ) : null}
       {loading ? (
-        <PageLoading label={t('studioDistribution.loading')} />
+        <PageLoading label={t('studio:studioDistribution.loading')} />
       ) : loadError && releases.length === 0 ? (
         <PageError
-          title={t('studioDistribution.loadError')}
+          title={t('studio:studioDistribution.loadError')}
           description={loadError}
           onRetry={retry}
         />
       ) : releases.length === 0 ? (
         <PageEmpty
-          title={t('studioDistribution.emptyTitle')}
-          description={t('studioDistribution.emptyDescription')}
+          title={t('studio:studioDistribution.emptyTitle')}
+          description={t('studio:studioDistribution.emptyDescription')}
           action={
             <ButtonLink to="/studio/releases" size="sm" variant="secondary">
-              {t('studioDistribution.releases')}
+              {t('studio:studioDistribution.releases')}
             </ButtonLink>
           }
         />
@@ -94,13 +94,13 @@ export function StudioDistributionView() {
     <>
       {royaltiesError ? (
         <PageErrorBanner
-          title={t('studioDistribution.royaltiesError')}
+          title={t('studio:studioDistribution.royaltiesError')}
           description={royaltiesError}
           onRetry={retry}
         />
       ) : null}
       {allRoyalties.length > 0 ? (
-        <StudioPanel title={t('studioDistribution.royaltiesTitle')}>
+        <StudioPanel title={t('studio:studioDistribution.royaltiesTitle')}>
           <ul className="divide-border divide-y text-sm">
             {allRoyalties.map((row) => (
               <li
@@ -124,7 +124,7 @@ export function StudioDistributionView() {
           </ul>
         </StudioPanel>
       ) : !royaltiesError ? (
-        <PageEmpty title={t('studioDistribution.royaltiesTitle')} />
+        <PageEmpty title={t('studio:studioDistribution.royaltiesTitle')} />
       ) : null}
     </>
   );
@@ -134,10 +134,10 @@ export function StudioDistributionView() {
       <div className="studio-page-layout mx-auto flex max-w-3xl flex-col gap-6">
         <PageBackLink
           to="/studio/releases"
-          label={t('studioDistribution.releases')}
+          label={t('studio:studioDistribution.releases')}
         />
         <ViewShell
-          title={t('studioDistribution.title')}
+          title={t('studio:studioDistribution.title')}
           classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
         >
           <Tabs
@@ -156,23 +156,25 @@ export function StudioDistributionView() {
             items={[
               {
                 id: 'status',
-                label: t('studioDistributionTabs.status'),
+                label: t('studio:studioDistributionTabs.status'),
                 icon: <ListMusicIcon size={14} />,
                 content: statusContent,
               },
               {
                 id: 'settings',
-                label: t('studioDistributionTabs.settings'),
+                label: t('studio:studioDistributionTabs.settings'),
                 icon: <BookOpenIcon size={14} />,
                 content: (
-                  <StudioPanel title={t('studioDistributionTabs.settings')}>
+                  <StudioPanel
+                    title={t('studio:studioDistributionTabs.settings')}
+                  >
                     <GuidesTab />
                   </StudioPanel>
                 ),
               },
               {
                 id: 'royalties',
-                label: t('studioDistributionTabs.royalties'),
+                label: t('studio:studioDistributionTabs.royalties'),
                 icon: <WalletIcon size={14} />,
                 content: royaltiesContent,
               },

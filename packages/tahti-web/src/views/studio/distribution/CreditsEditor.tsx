@@ -20,13 +20,13 @@ export function CreditsEditor({
   setCredits: (credits: ReleaseCredit[]) => void;
   busy: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const addCredit = () =>
     setCredits([...credits, { role: 'writer', name: '' }]);
   return (
     <div>
       <p className="mb-2 text-xs font-medium">
-        {t('creditsEditor.creditsRoles')}
+        {t('studio:creditsEditor.creditsRoles')}
       </p>
       {credits.length === 0 && (
         <PageEmpty
@@ -58,7 +58,7 @@ export function CreditsEditor({
               }))}
               value={credit.role}
               disabled={busy}
-              label={t('creditsEditor.creditRole')}
+              label={t('studio:creditsEditor.creditRole')}
               onValueChange={(role) => {
                 const next = [...credits];
                 next[index] = {
@@ -70,9 +70,9 @@ export function CreditsEditor({
             />
             <Input
               value={credit.name}
-              placeholder={t('creditsEditor.name')}
+              placeholder={t('studio:creditsEditor.name')}
               disabled={busy}
-              aria-label={t('creditsEditor.creditName')}
+              aria-label={t('studio:creditsEditor.creditName')}
               onChange={(e) => {
                 const next = [...credits];
                 next[index] = { ...credit, name: e.target.value };
@@ -87,7 +87,7 @@ export function CreditsEditor({
               placeholder="@username"
               disabled={busy}
               maxLength={33}
-              aria-label={t('creditsEditor.tahtiUsername')}
+              aria-label={t('studio:creditsEditor.tahtiUsername')}
               onChange={(e) => {
                 const raw = e.target.value
                   .trim()
@@ -101,7 +101,10 @@ export function CreditsEditor({
                 setCredits(next);
               }}
             />
-            <Tooltip content={t('creditsEditor.removeCredit')} side="top">
+            <Tooltip
+              content={t('studio:creditsEditor.removeCredit')}
+              side="top"
+            >
               <Button
                 size="icon-sm"
                 variant="text"

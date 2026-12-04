@@ -46,7 +46,7 @@ function FrequencySlider({
 /** The parameter controls of one audio add-on in the mastering chain.
  * Ranges match what the render accepts (`@tahti/audio-edit` schema). */
 export function PluginControls({ id, editList, onChange }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   if (id === 'eq') {
     const setBand = (
       index: number,
@@ -101,7 +101,7 @@ export function PluginControls({ id, editList, onChange }: Props) {
     return (
       <div className="grid gap-2 sm:grid-cols-2">
         <Slider
-          label={t('pluginControls.threshold')}
+          label={t('studio:pluginControls.threshold')}
           value={editList.comp.thresholdDb}
           min={-60}
           max={0}
@@ -111,7 +111,7 @@ export function PluginControls({ id, editList, onChange }: Props) {
           onValueChange={(thresholdDb) => setComp({ thresholdDb })}
         />
         <Slider
-          label={t('pluginControls.ratio')}
+          label={t('studio:pluginControls.ratio')}
           value={editList.comp.ratio}
           min={1}
           max={20}
@@ -121,7 +121,7 @@ export function PluginControls({ id, editList, onChange }: Props) {
           onValueChange={(ratio) => setComp({ ratio })}
         />
         <Slider
-          label={t('pluginControls.attack')}
+          label={t('studio:pluginControls.attack')}
           value={editList.comp.attackMs}
           min={0.1}
           max={500}
@@ -131,7 +131,7 @@ export function PluginControls({ id, editList, onChange }: Props) {
           onValueChange={(attackMs) => setComp({ attackMs })}
         />
         <Slider
-          label={t('pluginControls.release')}
+          label={t('studio:pluginControls.release')}
           value={editList.comp.releaseMs}
           min={1}
           max={5000}
@@ -141,7 +141,7 @@ export function PluginControls({ id, editList, onChange }: Props) {
           onValueChange={(releaseMs) => setComp({ releaseMs })}
         />
         <Slider
-          label={t('pluginControls.makeup')}
+          label={t('studio:pluginControls.makeup')}
           value={editList.comp.makeupDb}
           min={0}
           max={24}
@@ -160,7 +160,7 @@ export function PluginControls({ id, editList, onChange }: Props) {
     return (
       <div className="grid gap-2 sm:grid-cols-2">
         <Slider
-          label={t('pluginControls.ceiling')}
+          label={t('studio:pluginControls.ceiling')}
           value={Math.max(-3, editList.limiter.ceilingDb)}
           min={-3}
           max={0}
@@ -170,7 +170,7 @@ export function PluginControls({ id, editList, onChange }: Props) {
           onValueChange={(ceilingDb) => setLimiter({ ceilingDb })}
         />
         <Slider
-          label={t('pluginControls.release')}
+          label={t('studio:pluginControls.release')}
           value={editList.limiter.releaseMs}
           min={1}
           max={1000}
@@ -191,10 +191,10 @@ export function PluginControls({ id, editList, onChange }: Props) {
       <div className="flex flex-col gap-3">
         <div>
           <p className="text-foreground-secondary mb-2 text-xs uppercase">
-            {t('pluginControls.filterType')}
+            {t('studio:pluginControls.filterType')}
           </p>
           <FilterChips
-            aria-label={t('pluginControls.filterType')}
+            aria-label={t('studio:pluginControls.filterType')}
             items={filterModes(t).map((option) => ({
               id: option.id,
               label: option.label,
@@ -217,7 +217,7 @@ export function PluginControls({ id, editList, onChange }: Props) {
           ) : null}
         </div>
         <FrequencySlider
-          label={t('pluginControls.freq')}
+          label={t('studio:pluginControls.freq')}
           value={editList.filter.freq}
           onChange={(freq) =>
             onChange({ ...editList, filter: { ...editList.filter, freq } })
@@ -225,7 +225,7 @@ export function PluginControls({ id, editList, onChange }: Props) {
         />
         <div>
           <p className="text-foreground-secondary mb-2 text-xs uppercase">
-            {t('pluginControls.slope')}
+            {t('studio:pluginControls.slope')}
           </p>
           <div className="flex flex-wrap gap-2">
             {filterSlopes(t).map((option) => {

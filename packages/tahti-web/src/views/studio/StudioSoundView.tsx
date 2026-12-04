@@ -22,7 +22,7 @@ import { UploadedNextSteps } from './sound/UploadedNextSteps';
 import { useSoundEditor } from './sound/useSoundEditor';
 
 export function StudioSoundView({ id }: { id: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const state = useSoundEditor(id);
   const { item, tab, setTab, notReady, hasError, isAudioClip, setItem } = state;
   const [editing, setEditing] = useEditMode();
@@ -39,13 +39,13 @@ export function StudioSoundView({ id }: { id: string }) {
       <div className="studio-page-layout flex w-full flex-col gap-6">
         <div className="relative flex flex-col gap-6">
           <Tooltip
-            content={t('studioSoundView.backToTracks')}
+            content={t('studio:studioSoundView.backToTracks')}
             side="right"
             wrapperClassName={backButtonCornerClassName}
           >
             <BackButtonLink
               to="/studio/sounds"
-              aria-label={t('studioSoundView.backToTracks')}
+              aria-label={t('studio:studioSoundView.backToTracks')}
             />
           </Tooltip>
           {!item ? (
@@ -84,7 +84,7 @@ export function StudioSoundView({ id }: { id: string }) {
 
               {notReady && (
                 <Alert tone="neutral" aria-live="polite">
-                  {t('studioSoundView.stillProcessingThisCanTake')}
+                  {t('studio:studioSoundView.stillProcessingThisCanTake')}
                 </Alert>
               )}
 
@@ -112,7 +112,7 @@ export function StudioSoundView({ id }: { id: string }) {
                     ? [
                         {
                           id: 'details' as const,
-                          label: t('studioSoundViewMore.details'),
+                          label: t('studio:studioSoundViewMore.details'),
                           icon: <TagsIcon size={15} />,
                           content: <DetailsTabContent id={id} state={state} />,
                         },
@@ -122,7 +122,7 @@ export function StudioSoundView({ id }: { id: string }) {
                     ? [
                         {
                           id: 'playlists' as const,
-                          label: t('studioSoundViewMore.playlists'),
+                          label: t('studio:studioSoundViewMore.playlists'),
                           icon: <ListMusicIcon size={15} />,
                           content: (
                             <PlaylistsTabContent
@@ -135,7 +135,7 @@ export function StudioSoundView({ id }: { id: string }) {
                     : []),
                   {
                     id: 'insights',
-                    label: t('studioSoundViewMore.insights'),
+                    label: t('studio:studioSoundViewMore.insights'),
                     icon: <BarChart3Icon size={15} />,
                     content: <TrackInsightsPanel kind="sound" id={id} />,
                   },
