@@ -71,7 +71,9 @@ test('listener: leaves a timed comment on a track', async ({ page }) => {
   const box = page.getByRole('textbox', { name: 'Write a timed comment' });
   await box.fill(text);
   await box.press('Enter');
-  await expect(page.getByText(text).first()).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: `Jump to comment: ${text}` }).first(),
+  ).toBeVisible();
 });
 
 test('listener: a played track shows up in Library → History', async ({

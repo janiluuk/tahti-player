@@ -23,7 +23,7 @@ test('anonymous: plays a release card from the front page', async ({
   await expect(page.getByTestId('now-playing-title')).not.toBeEmpty();
 });
 
-test('listener: deletes their own timed comment', async ({ page }) => {
+test('listener: deletes their own untimed comment', async ({ page }) => {
   await signInAsListener(page);
   await open(page, '/t/demo-archive-1');
   const remove = page

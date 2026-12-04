@@ -859,6 +859,14 @@ function buildMockTrackComments(id: string): TrackComment[] {
       createdAt: '2026-01-14T21:01:00.000Z',
     },
     {
+      id: `${id}-c1b`,
+      body: 'Great set overall',
+      authorUsername: 'listener',
+      authorDisplayName: 'Listener',
+      authorAvatarUrl: null,
+      createdAt: '2026-01-14T21:05:00.000Z',
+    },
+    {
       id: `${id}-c2`,
       body: 'Thanks for joining!',
       authorUsername: 'yaniho',
