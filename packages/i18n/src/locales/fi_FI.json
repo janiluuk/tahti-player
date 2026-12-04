@@ -6469,7 +6469,8 @@
     },
     "trackBody": {
       "comments": "Kommentit",
-      "collections": "Kokoelmat"
+      "collections": "Kokoelmat",
+      "timedCommentsOnWaveform": "Aikaleimalliset kommentit näkyvät kuplina aaltomuodossa. Kirjoita tähän huomio ilman aikaleimaa."
     },
     "referrerSources": {
       "whereListenersCameFrom": "Mistä kuuntelijat tulivat",

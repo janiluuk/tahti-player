@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.515',
+    version: '0.0.516',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Timed comments on a track sit as avatar bubbles on the waveform; the side list keeps only untimed notes, each with a coloured accent for the author.',
           'On an artist’s short link page, the track section is called Releases (Julkaisut in Finnish) instead of Sounds / Äänet.',
           'Demo beta artist pages each use a different layout, colour scheme and stage style, so browsing them no longer feels like the same page with a new name.',
           'The track page puts a larger cover on the left and keeps like, share, add and the other actions as matching icon buttons beside play, so the player reads as one row instead of a scatter of controls.',

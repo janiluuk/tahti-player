@@ -12,7 +12,7 @@ const meta: Meta<typeof PlayerWaveform> = {
     docs: {
       description: {
         component:
-          'Large track waveform (track page, Studio sound header, edit dialog) bound to the global player. Timed comments show as markers: hover for the comment, click to jump there.',
+          'Large track waveform (track page, Studio sound header, edit dialog) bound to the global player. Timed comments show as avatar bubbles: hover for the comment, click to jump there.',
       },
     },
   },
@@ -35,14 +35,30 @@ export const WithCommentMarkers: Story = {
           height={112}
           onSeek={setJumped}
           markers={[
-            { fraction: 0.2, label: '0:40 · 3 comments', count: 3 },
-            { fraction: 0.55, label: '1:50 · Aino: this drop is unreal' },
-            { fraction: 0.85, label: '2:50 · Ben: perfect outro' },
+            {
+              fraction: 0.2,
+              label: '0:40 · 3 comments',
+              count: 3,
+              authorUsername: 'aino',
+              text: 'one',
+            },
+            {
+              fraction: 0.55,
+              label: '1:50 · Aino: this drop is unreal',
+              authorUsername: 'aino',
+              text: 'this drop is unreal',
+            },
+            {
+              fraction: 0.85,
+              label: '2:50 · Ben: perfect outro',
+              authorUsername: 'ben',
+              text: 'perfect outro',
+            },
           ]}
         />
         <p className="text-foreground-secondary text-xs">
           {jumped == null
-            ? 'Click a comment marker to jump to it.'
+            ? 'Click a comment bubble to jump to it.'
             : `Jumped to ${Math.round(jumped * 200)} s.`}
         </p>
       </div>

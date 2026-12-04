@@ -9,16 +9,43 @@ export type WaveformMarker = {
   /** Tooltip / accessible name, e.g. "1:05 · Aino: love this break". */
   label: string;
   count: number;
+  authorDisplayName: string;
+  authorUsername: string;
+  authorAvatarUrl: string | null;
+  /** First comment's body text (without the timestamp prefix). */
+  text: string;
 };
 
 const GROUP_GAP_FRACTION = 0.015;
 const TEXT_LIMIT = 80;
+
+const BUBBLE_ACCENTS = [
+  'var(--color-accent-purple)',
+  'var(--color-accent-cyan)',
+  'var(--color-accent-red)',
+  'var(--color-accent-green)',
+  'var(--color-accent-yellow)',
+  'var(--color-accent-blue)',
+] as const;
 
 function clip(text: string): string {
   const trimmed = text.trim();
   return trimmed.length > TEXT_LIMIT
     ? `${trimmed.slice(0, TEXT_LIMIT - 1)}…`
     : trimmed;
+}
+
+function hashHue(seed: string): number {
+  let hash = 0;
+  for (let i = 0; i < seed.length; i++) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  return hash;
+}
+
+/** Stable accent colour for a comment author (bubbles + side list). */
+export function commentAuthorAccent(username: string): string {
+  return BUBBLE_ACCENTS[hashHue(username) % BUBBLE_ACCENTS.length]!;
 }
 
 /** Timed comments as waveform markers. Comments closer than 1.5% of the
@@ -69,6 +96,10 @@ export function buildCommentMarkers(
       seconds: first.seconds,
       label,
       count: group.length,
+      authorDisplayName: first.comment.authorDisplayName,
+      authorUsername: first.comment.authorUsername,
+      authorAvatarUrl: first.comment.authorAvatarUrl,
+      text: first.text,
     };
   });
 }
