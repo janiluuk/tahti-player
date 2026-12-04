@@ -27,37 +27,37 @@ and opens the next engineering map. Org half: `../tahti-org` branch
 10. [x] `support-contact-openapi-body` (org)
 11. [x] `soundcloud-profile-import` — Import wizard lists downloadable tracks for a saved SoundCloud handle (e.g. yani-ho); org `GET /api/me/soundcloud/by-username`
 12. [ ] `openapi-zod-uploads-prepare` (org) — next undocumented body after the audit
-12. [ ] `openapi-zod-listen-heartbeat` (org)
-13. [ ] `openapi-public-spec-gap-triage` (org) — triage `--spec` output into intentional vs fix
+13. [ ] `openapi-zod-listen-heartbeat` (org)
+14. [ ] `openapi-public-spec-gap-triage` (org) — triage `--spec` output into intentional vs fix
 
 ## D. Auth / media follow-ups
 
-14. [x] `go-live-private-hls-spike-link` (org) — go-live todo points at the spike
-15. [ ] `private-hls-secure-link-prototype` (org) — implement option A from the spike
-16. [ ] `csrf-report-mode-prod-enable` (org) — ops: flip report mode after the playbook
+15. [x] `go-live-private-hls-spike-link` (org) — go-live todo points at the spike
+16. [ ] `private-hls-secure-link-prototype` (org) — implement option A from the spike
+17. [ ] `csrf-report-mode-prod-enable` (org) — ops: flip report mode after the playbook
 
 ## E. Todo / CI hygiene (player)
 
-17. [x] `fold-next-30-leftovers` — next-30 map marked complete for org leftovers
-18. [x] `fold-exclude-yaniho-todo` — leaf folded into HISTORY
-19. [x] `fold-ci-journeys-own-workflow` — decision + workflow already on master
-20. [x] `next-30b-batch-map` — this file + INDEX row
+18. [x] `fold-next-30-leftovers` — next-30 map marked complete for org leftovers
+19. [x] `fold-exclude-yaniho-todo` — leaf folded into HISTORY
+20. [x] `fold-ci-journeys-own-workflow` — decision + workflow already on master
+21. [x] `next-30b-batch-map` — this file + INDEX row
 
 ## F. Studio / Listen polish
 
-21. [ ] `track-comment-bubbles-fold` — fold when #2241 merges
-22. [ ] `listener-world-map-live-check` — Studio visual check left on compact map
-23. [ ] `track-hero-storybook-check` — Storybook visual check left on track hero
-24. [ ] `image-recrop-post-images` — post image re-crop parity (org + web)
-25. [ ] `beta-content-cleanup-run` — remove test releases from the front page
+22. [ ] `track-comment-bubbles-fold` — fold when #2241 merges
+23. [ ] `listener-world-map-live-check` — Studio visual check left on compact map
+24. [ ] `track-hero-storybook-check` — Storybook visual check left on track hero
+25. [ ] `image-recrop-post-images` — post image re-crop parity (org + web)
+26. [ ] `beta-content-cleanup-run` — remove test releases from the front page
 
 ## G. Retention / ops
 
-26. [ ] `listen-event-retention-design` (org) — design pass before the sweep (Download rows)
-27. [ ] `minio-cors-prod-assert` (org) — run assert script on production host
-28. [ ] `minio-dr-prod-assert` (org) — run DR assert on production host
+27. [ ] `listen-event-retention-design` (org) — design pass before the sweep (Download rows)
+28. [ ] `minio-cors-prod-assert` (org) — run assert script on production host
+29. [ ] `minio-dr-prod-assert` (org) — run DR assert on production host
 
 ## H. DX
 
-29. [ ] `vitest-testcontext-second-consumer` (org) — migrate one more route suite to `withArtistApi`
-30. [x] `next-30b-version-bump` — tahti-web 0.0.517 + What's new entry
+30. [ ] `vitest-testcontext-second-consumer` (org) — migrate one more route suite to `withArtistApi`
+31. [x] `next-30b-version-bump` — tahti-web 0.0.517 + What's new entry
