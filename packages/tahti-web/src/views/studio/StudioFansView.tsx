@@ -15,7 +15,8 @@ import { renderHubLink } from '../../components/HubLink';
 import { StudioGate } from '../../components/StudioGate';
 
 export function StudioFansView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation('studio');
+  const { t: tWeb } = useTranslation('web');
 
   const items: HubCardItem[] = [
     {
@@ -37,7 +38,7 @@ export function StudioFansView() {
       href: '/studio/chat',
       icon: MessageSquareIcon,
       title: t('studioFans.tabChat'),
-      description: t('channelChatSettings.turnChatOnForYour'),
+      description: tWeb('channelChatSettings.turnChatOnForYour'),
     },
     {
       id: 'memberships',

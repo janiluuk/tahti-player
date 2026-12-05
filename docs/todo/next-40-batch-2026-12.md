@@ -20,7 +20,7 @@ Org half: `../tahti-org` branch `feat/next-40-slices`, tracked in its `docs/todo
 
 ## B. Bundle / i18n
 
-8. [ ] `i18n-studio-namespace-split`
+8. [~] `i18n-studio-namespace-split` — partial: `studioFans` moved to `studio` namespace; leftover groups in [i18n-studio-namespace-split.md](i18n-studio-namespace-split.md)
 
 ## C. Media ops
 
