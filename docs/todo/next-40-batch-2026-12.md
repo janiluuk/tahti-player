@@ -67,7 +67,7 @@ Org half: `../tahti-org` branch `feat/next-40-slices`, tracked in its `docs/todo
 34. [x] `e2e-spa-admin-journey` — same spa-roles admin coverage
 35. [ ] `e2e-screenshot-capture-spa` (org)
 36. [ ] `e2e-screenshot-atlas-html` (org)
-37. [ ] `green-room-panel-heading-dedupe` — deferred: no heading defect found in `GreenRoomView`, `GreenRoomSessionPanel` or `BroadcastPanel` (each step name matches its panel title like the other Go Live panels); needs a screenshot of the duplicate
+37. [x] `green-room-panel-heading-dedupe` — done (closed, no defect): `StudioGoLiveView.test.tsx` asserts the Show info, Recording, Destinations and Green room panels each render exactly one heading equal to their step name, and Credentials/Encoder repeat no heading
 38. [x] `nuclear-upstream-sync-policy-doc` — `docs/NUCLEAR-UPSTREAM-SYNC.md`
 39. [x] `beta-host-redirect-runbook` — `packages/tahti-web/deploy/BETA-REDIRECT.md` + nginx test
 40. [x] `streaming-architecture-live-audit` (org) — org: doc-vs-repo table in `streaming-architecture.md`
