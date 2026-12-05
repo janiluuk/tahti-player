@@ -4,7 +4,7 @@ import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 
 import { i18n, useTranslation } from '@tahti-player/i18n';
-import { FilterBar } from '@tahti-player/ui';
+import { Button, FilterBar } from '@tahti-player/ui';
 
 import type { TahtiPlayable } from '../api/types';
 import { useTrackLikes } from '../hooks/useTrackLikes';
@@ -79,6 +79,7 @@ export function PlayableAmbientTrackList({
   surfaceClassName,
   flushOnPhone,
   hideArtist = false,
+  initialLimit,
   className,
 }: {
   items: TahtiPlayable[];
@@ -120,6 +121,10 @@ export function PlayableAmbientTrackList({
   flushOnPhone?: AmbientTrackListProps['flushOnPhone'];
   /** Every row is by the same artist, e.g. on that artist's own page. */
   hideArtist?: boolean;
+  /** Renders only this many rows (after sorting) until the viewer taps
+   * Show more or types in the filter, which searches every track. Playback
+   * still queues the whole list. */
+  initialLimit?: number;
   className?: string;
 }) {
   const play = usePlayerStore((s) => s.play);
@@ -158,6 +163,16 @@ export function PlayableAmbientTrackList({
     );
   }, [items, query, filterable]);
   const sorted = useMemo(() => sortTracks(filtered, sort), [filtered, sort]);
+  const [expanded, setExpanded] = useState(false);
+  const limited =
+    initialLimit != null &&
+    !expanded &&
+    !query.trim() &&
+    sorted.length > initialLimit;
+  const shown = useMemo(
+    () => (limited ? sorted.slice(0, initialLimit) : sorted),
+    [limited, sorted, initialLimit],
+  );
   const filterBox =
     filterable && items.length > 1 ? (
       <FilterBar
@@ -176,7 +191,7 @@ export function PlayableAmbientTrackList({
   // the current row, and the memoized rows skip re-rendering.
   const baseItems = useMemo(
     () =>
-      sorted.map((item): AmbientTrackListItem => {
+      shown.map((item): AmbientTrackListItem => {
         const isCurrent = currentId === item.id;
         const isPlaying =
           isCurrent && (status === 'playing' || status === 'loading');
@@ -351,6 +366,7 @@ export function PlayableAmbientTrackList({
       }),
     [
       sorted,
+      shown,
       currentId,
       status,
       queue,
@@ -398,7 +414,7 @@ export function PlayableAmbientTrackList({
     () => (
       <Suspense fallback={<PageLoading label={t('loading.loading')} />}>
         <PlayableTrackTable
-          items={sorted}
+          items={shown}
           emptyMessage={shownEmptyMessage}
           filterable={tableFilterable}
           playAll={playAll}
@@ -414,7 +430,7 @@ export function PlayableAmbientTrackList({
     ),
     [
       t,
-      sorted,
+      shown,
       shownEmptyMessage,
       tableFilterable,
       playAll,
@@ -448,6 +464,21 @@ export function PlayableAmbientTrackList({
         }
         renderList={() => listView}
       />
+      {limited ? (
+        <div className="flex justify-center pt-3">
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            data-testid="track-list-show-more"
+            onClick={() => setExpanded(true)}
+          >
+            {t('library.showMoreTracks', {
+              count: sorted.length - (initialLimit ?? 0),
+            })}
+          </Button>
+        </div>
+      ) : null}
       {playlistTarget ? (
         <AddToPlaylistPanel
           isOpen
