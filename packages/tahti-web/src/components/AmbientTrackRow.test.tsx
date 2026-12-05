@@ -200,7 +200,7 @@ describe('AmbientTrackRow', () => {
       />,
     );
     const button = screen.getByRole('button', {
-      name: 'Like Late Session (3 likes)',
+      name: 'Like Late Session, 3 likes',
     });
     expect(button.getAttribute('aria-pressed')).toBe('false');
     button.click();
@@ -221,7 +221,7 @@ describe('AmbientTrackRow', () => {
       />,
     );
     expect(
-      screen.getByRole('button', { name: 'Unlike Solo (1 like)' }),
+      screen.getByRole('button', { name: 'Unlike Solo, 1 like' }),
     ).toBeTruthy();
     expect(screen.getByText('1 play')).toBeTruthy();
   });

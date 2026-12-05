@@ -85,7 +85,7 @@ describe('ArtistFollowButton', () => {
     );
 
     const button = screen.getByRole('button', {
-      name: 'Follow Northern Lights',
+      name: 'Following Northern Lights',
     });
     expect(button.getAttribute('aria-pressed')).toBe('true');
     expect(button.textContent).toBe('Following');
