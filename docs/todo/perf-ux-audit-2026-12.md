@@ -39,8 +39,8 @@ Initial JS for `/`: 538 KB gz of a 560 KB budget (shell 371, en catalog 165).
 - [ ] **Public collection covers are presigned** (`?X-Amz-…`): a new URL on every response, so the browser never reuses them and no small copy can be derived. Public covers should be plain public URLs like avatars and track art.
 - [ ] **`/api/v1/u/:username/profile` is 98.6 KB gzipped** for yaniho on the channel page. Find what it inlines (whole catalog?) and page it.
 - [ ] **Now-playing has no parser** for YleX (`areena.yle.fi`), Suomipop (`supla.fi`) and Radio Rock (`radiorock.fi`); add parsers or drop their `programmingUrl`.
-- [ ] **Unwired:** `/api/top-lists/ranks` + web `fetchTopListRanks` have had no UI since the rank badges were removed in #1789. Bring the badges back or delete both.
-- [ ] **Unwired:** admin languages API + web `fetchAdminLanguages` / `createAdminLanguage` / `importAdminLanguageCsv` have had no UI since 0.0.510 pulled the Languages page (DECISIONS 2026-08-17: not built). Build or delete.
+- [x] **Unwired ranks:** deleted web `fetchTopListRanks` (no UI since #1789); org route removed in matching PR.
+- [x] **Unwired admin languages:** deleted web client helpers (Languages page not built, DECISIONS 2026-08-17).
 
 ## Flagged: tahti-web, left
 

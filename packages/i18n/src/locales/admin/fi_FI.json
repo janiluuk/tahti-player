@@ -2495,7 +2495,6 @@
     "couldNotRemoveIt": "Poisto epäonnistui",
     "couldNotLoadDeliveries": "Toimituksia ei voitu ladata",
     "uploadFailed": "Lähetys epäonnistui",
-    "importFailed": "Tuonti epäonnistui",
     "couldNotLoadTheRegister": "Jäsenluetteloa ei voitu ladata",
     "audioCouldNotBeLoaded": "Ääntä ei voitu ladata",
     "couldNotFillTheRotation": "Rotaatiota ei voitu täyttää",
