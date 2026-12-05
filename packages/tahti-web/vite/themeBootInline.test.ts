@@ -8,7 +8,7 @@ import {
   themeBootScript,
 } from './themeBootInline';
 
-const root = join(__dirname, '../..');
+const root = join(__dirname, '..');
 const indexHtml = readFileSync(join(root, 'index.html'), 'utf8');
 const nginxConf = readFileSync(join(root, 'deploy/nginx.conf'), 'utf8');
 

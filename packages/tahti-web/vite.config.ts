@@ -14,11 +14,11 @@ import {
   validateProductionBuildEnvironment,
 } from './src/lib/buildPolicy';
 import { sandboxDocumentHtml } from './src/lib/disco-widget-sandbox';
-import { inlineThemeBoot } from './src/lib/themeBootInline';
 import {
   GRUVBOX_THEME,
   GRUVBOX_THEME_ID,
 } from './src/plugins/themes/presets-community-claude-to-neon';
+import { inlineThemeBoot } from './vite/themeBootInline';
 
 function defaultThemeBootStylePlugin(): Plugin {
   return {
