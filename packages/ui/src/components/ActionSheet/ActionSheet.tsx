@@ -1,5 +1,5 @@
 import { DialogPanel, Dialog as HeadlessDialog } from '@headlessui/react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import {
   createContext,
   FC,
@@ -61,7 +61,7 @@ const ActionSheetImpl: FC<ActionSheetProps> = ({
         >
           <DialogOverlayBackdrop />
           <div className="fixed inset-0 flex items-end justify-center sm:items-center sm:p-4">
-            <motion.div
+            <m.div
               className="w-full sm:max-w-sm"
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
@@ -81,7 +81,7 @@ const ActionSheetImpl: FC<ActionSheetProps> = ({
                 />
                 {children}
               </DialogPanel>
-            </motion.div>
+            </m.div>
           </div>
         </HeadlessDialog>
       )}

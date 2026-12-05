@@ -7,7 +7,7 @@ import {
   RadioIcon,
   XIcon,
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
@@ -274,7 +274,7 @@ export function MobileDrawer({
           aria-label={title}
           data-testid="mobile-drawer"
         >
-          <motion.div
+          <m.div
             className="absolute inset-0"
             initial={{ opacity: reducedMotion ? 1 : 0 }}
             animate={{ opacity: 1 }}
@@ -294,8 +294,8 @@ export function MobileDrawer({
               className="absolute inset-0 rounded-none bg-black/50 active:scale-100"
               onClick={onClose}
             />
-          </motion.div>
-          <motion.div
+          </m.div>
+          <m.div
             ref={panelRef}
             tabIndex={-1}
             className={cn(
@@ -341,7 +341,7 @@ export function MobileDrawer({
             <div className="tahti-hide-scrollbar min-h-0 flex-1 overflow-auto overscroll-contain p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
               {children}
             </div>
-          </motion.div>
+          </m.div>
         </div>
       ) : null}
     </AnimatePresence>
