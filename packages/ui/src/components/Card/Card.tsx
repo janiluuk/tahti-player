@@ -95,6 +95,7 @@ export const Card: FC<CardProps> = ({
   const artwork = image ?? (
     <MediaArtwork
       size={isRow ? 'md' : 'fill'}
+      renditionWidth={isRow ? undefined : 384}
       src={src}
       thumbSrc={thumbSrc}
       seed={seed}

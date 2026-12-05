@@ -1,9 +1,46 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 
 import { Card } from '.';
-import { MediaArtworkDefaultProvider } from '../MediaArtwork';
+import {
+  MediaArtworkDefaultProvider,
+  MediaArtworkRenditionProvider,
+} from '../MediaArtwork';
+import { CardLayoutContext } from './CardLayoutContext';
 
 describe('Card', () => {
+  it('loads the 384 px copy for tiles and 256 px for rows', () => {
+    const renditionFor = (src: string, width: number) =>
+      `${src}.w${width}.webp`;
+    const { rerender } = render(
+      <MediaArtworkRenditionProvider value={renditionFor}>
+        <Card
+          src="https://media.example/a.jpg"
+          title="Tile"
+          imageReveal={false}
+        />
+      </MediaArtworkRenditionProvider>,
+    );
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      'https://media.example/a.jpg.w384.webp',
+    );
+    rerender(
+      <MediaArtworkRenditionProvider value={renditionFor}>
+        <CardLayoutContext.Provider value="row">
+          <Card
+            src="https://media.example/a.jpg"
+            title="Row"
+            imageReveal={false}
+          />
+        </CardLayoutContext.Provider>
+      </MediaArtworkRenditionProvider>,
+    );
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      'https://media.example/a.jpg.w256.webp',
+    );
+  });
+
   it('(Snapshot) renders correctly', async () => {
     const { container } = render(
       <Card
