@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.520',
+    version: '0.0.521',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Cover cards on Listen and Library load a smaller copy of each cover, about half the data for the same sharp-looking tile, so grids fill in faster on a slow connection.',
           'Listen and Library open with much less to download: track rows load small copies of the default covers and radio logos instead of full-size pictures, covers further down a list wait until you scroll to them, and Library only fetches the listening charts when you open History. On a slow or data-saving connection Tahti no longer preloads pages in the background.',
           'Typing tahti.live/events takes you straight to Discover → Events.',
           'Adding a Spotify or SoundCloud playlist to Listen is one tap after you connect the account: your playlists appear in Add widget, and a paste link still works with the name filled in for you.',

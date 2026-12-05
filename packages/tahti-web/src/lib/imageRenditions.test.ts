@@ -9,6 +9,15 @@ describe('imageRenditionUrl', () => {
     ).toBe(`${ORIGIN}/tahti/avatars/me/a.JPG.w256.webp`);
   });
 
+  it('maps the 384 px card width like any other', () => {
+    expect(imageRenditionUrl(`${ORIGIN}/tahti/media/a.png`, 384, ORIGIN)).toBe(
+      `${ORIGIN}/tahti/media/a.png.w384.webp`,
+    );
+    expect(
+      imageRenditionUrl('/artwork-presets/artwork-03.webp', 384, ORIGIN),
+    ).toBe('/artwork-presets/artwork-03.w384.webp');
+  });
+
   it('leaves other hosts, presigned links, SVG and renditions alone', () => {
     expect(
       imageRenditionUrl('https://elsewhere.example/a.png', 640, ORIGIN),
@@ -23,7 +32,7 @@ describe('imageRenditionUrl', () => {
     expect(imageRenditionUrl('/assets/cover.png', 640, ORIGIN)).toBeNull();
   });
 
-  it('maps the bundled default covers to their 256 and 640 px copies', () => {
+  it('maps the bundled default covers to their 256, 384 and 640 px copies', () => {
     expect(
       imageRenditionUrl('/artwork-presets/artwork-07.webp', 256, ORIGIN),
     ).toBe('/artwork-presets/artwork-07.w256.webp');

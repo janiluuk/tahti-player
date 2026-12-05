@@ -4,7 +4,7 @@ import type {
 } from '@tahti-player/ui';
 
 /** The tahti-org public media host. Images stored there get WebP copies next
- * to the original (`<url>.w256.webp`, `.w640.webp`, `.w1280.webp`), made on
+ * to the original (`<url>.w256.webp`, `.w384.webp`, `.w640.webp`, `.w1280.webp`), made on
  * upload and by the nightly backfill (tahti-org `@tahti/images`). */
 export const MEDIA_ORIGIN =
   import.meta.env.VITE_MEDIA_ORIGIN?.replace(/\/$/, '') ||
@@ -13,8 +13,8 @@ export const MEDIA_ORIGIN =
 const RASTER_PATH = /\.(jpe?g|png|webp|gif|avif)$/i;
 const RENDITION_PATH = /\.w\d+\.webp$/;
 
-/** The bundled default covers (`public/artwork-presets/`) ship 256 and
- * 640 px copies next to the 800 px original. */
+/** The bundled default covers (`public/artwork-presets/`) ship 256, 384
+ * and 640 px copies next to the 800 px original. */
 const PRESET_PATH = /^\/artwork-presets\/artwork-\d{2}\.webp$/;
 
 function bundledPresetPath(src: string): string | null {

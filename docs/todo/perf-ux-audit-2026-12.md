@@ -48,5 +48,5 @@ Initial JS for `/`: 538 KB gz of a 560 KB budget (shell 371, en catalog 165).
 - [ ] `motion` is ~40 KB gz of the shell. `LazyMotion` + `m.*` with `domMax` loaded async would move it off first load, but `m` without features renders the initial state (opacity 0), so the provider must wrap the app, every Storybook story and the test wrappers first (19 files use `motion`; `CardsRowItemMotion` needs `layout`).
 - [ ] hls.js (181 KB gz) is still idle-prefetched for every MSE-browser visitor on a fast connection; could wait for a live channel on screen or a hover (`RadioListItem` and `ChannelStagePlayer` already prefetch on intent).
 - [ ] Home is 2,768 DOM elements (New tracks ~1,050, Trending ~470). `content-visibility` on the blocks was tried on paper and rejected: paint containment clips the offset card shadows. A shorter New tracks list with Show more is the safer cut.
-- [ ] Cards (160 CSS px) load the 640 px copy; a 320/384 px rendition from `@tahti/images` would roughly halve card image bytes.
+- [x] Cards (160 CSS px) load a 384 px copy: `@tahti/images` adds `w384` (tahti-org#1204, nightly backfill fills existing images), `Card` tiles ask `MediaArtwork` for 384 and fall back to 640 then the original while a copy is missing, bundled presets ship `w384`.
 - [ ] `theme-boot.js` blocks first paint; inlining it needs a CSP hash in `nginx.conf` and `index.html`.
