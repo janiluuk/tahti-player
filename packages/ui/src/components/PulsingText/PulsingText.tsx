@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { ComponentProps, FC } from 'react';
 
 type PulsingTextProps = ComponentProps<'span'> & {
@@ -28,7 +28,7 @@ export const PulsingText: FC<PulsingTextProps> = ({
   return (
     <span className={className} {...props}>
       {[...text].map((letter, index) => (
-        <motion.span
+        <m.span
           key={`${index}-${letter}`}
           className="inline-block"
           style={letter === ' ' ? { width: '0.25em' } : undefined}
@@ -42,7 +42,7 @@ export const PulsingText: FC<PulsingTextProps> = ({
           }}
         >
           {letter === ' ' ? '\u00A0' : letter}
-        </motion.span>
+        </m.span>
       ))}
     </span>
   );
