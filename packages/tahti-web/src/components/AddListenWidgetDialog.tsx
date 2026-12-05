@@ -574,7 +574,7 @@ export function AddListenWidgetDialog() {
                           service: type.name,
                         })}
                   </h3>
-                  {own.length > 6 ? (
+                  {(own?.length ?? 0) > 6 ? (
                     <Input
                       label={t('addListenWidget.filterPlaylists')}
                       value={filter}
