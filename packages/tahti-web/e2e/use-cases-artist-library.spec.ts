@@ -81,9 +81,7 @@ test('artist: follows a channel, finds it under Following and unfollows', async 
   page,
 }) => {
   await open(page, '/u/midnight-cartography');
-  const follow = page
-    .getByRole('main')
-    .getByRole('button', { name: 'Follow Midnight Cartography' });
+  const follow = page.getByRole('main').getByTestId('artist-follow-button');
   await expect(follow).toHaveAttribute('aria-pressed', 'false');
   await follow.click();
   await expect(follow).toHaveAttribute('aria-pressed', 'true');
