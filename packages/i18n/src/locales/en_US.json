@@ -3423,24 +3423,6 @@
       "removeTitle": "Remove destination?",
       "removeDescription": "This deletes the saved stream key."
     },
-    "studioFans": {
-      "title": "Fans",
-      "subtitle": "Everything between you and the people who support you: posts, the newsletter, memberships, the store, chat and what you earn.",
-      "ariaLabel": "Fans tools",
-      "tabChat": "Chat",
-      "postsTitle": "Posts",
-      "postsDescription": "Updates on your channel page and in your followers’ feeds.",
-      "newsletterTitle": "Newsletter",
-      "newsletterDescription": "Email a post to the fans who signed up for it.",
-      "membershipsTitle": "Memberships",
-      "membershipsDescription": "Monthly support tiers fans can subscribe to.",
-      "storeTitle": "Store",
-      "storeDescription": "What is for sale on your channel page, and your track sales.",
-      "earningsTitle": "Earnings",
-      "earningsDescription": "Subscribers, orders, payouts, grants and the Stripe account.",
-      "grantAppealTitle": "Appeal a download flag",
-      "grantAppealDescription": "Answer a flag on your downloads and follow the board's decision."
-    },
     "studioBranding": {
       "replaceGalleryTitle": "Replace all {{count}} existing gallery images?",
       "replaceGalleryDescription": "This upload replaces every current gallery photo.",
