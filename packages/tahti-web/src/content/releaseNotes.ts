@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Cover cards on Listen and Library load a smaller copy of each cover, about half the data for the same sharp-looking tile, so grids fill in faster on a slow connection.',
           'New tracks on Listen starts with a dozen fresh tracks and a Show more button for the rest, so the home page opens and scrolls lighter on phones and older laptops.',
           'After you connect Spotify or SoundCloud from Add widget, Tahti brings you straight back to Listen with your playlists ready to pick, instead of dropping you in Settings.',
           'Listen and Library open with much less to download: track rows load small copies of the default covers and radio logos instead of full-size pictures, covers further down a list wait until you scroll to them, and Library only fetches the listening charts when you open History. On a slow or data-saving connection Tahti no longer preloads pages in the background.',

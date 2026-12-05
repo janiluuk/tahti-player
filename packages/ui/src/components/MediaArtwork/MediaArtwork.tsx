@@ -37,11 +37,12 @@ const MediaArtworkDefaultContext = createContext<MediaArtworkDefaultSrc | null>(
 
 export const MediaArtworkDefaultProvider = MediaArtworkDefaultContext.Provider;
 
-export type MediaArtworkRenditionWidth = 256 | 640 | 1280;
+export type MediaArtworkRenditionWidth = 256 | 384 | 640 | 1280;
 
 /** Maps an image URL to a server-made smaller copy, or null when the URL has
  * none (another host, a presigned link). A copy that fails to load falls back
- * to the original URL. */
+ * to the original URL; a 384 copy tries the 640 one first, since images stored
+ * before 384 existed lack it until the server backfill reaches them. */
 export type MediaArtworkRenditionSrc = (
   src: string,
   width: MediaArtworkRenditionWidth,
@@ -103,8 +104,8 @@ export type MediaArtworkProps = {
    * map (a presigned URL). Used for sizes up to 640; falls back to `src`. */
   thumbSrc?: string | null;
   /** Width of the server copy to load under a `MediaArtworkRenditionProvider`.
-   * Defaults by `size` (640 for `fill`); pass 1280 for hero-sized artwork or
-   * `original` for the uploaded file. */
+   * Defaults by `size` (640 for `fill`; `Card` tiles ask for 384); pass 1280
+   * for hero-sized artwork or `original` for the uploaded file. */
   renditionWidth?: MediaArtworkRenditionWidth | 'original';
   /** `contain` letterboxes the image (station logos, previews that must not
    * be cropped); the default `cover` fills and crops. */
@@ -265,12 +266,19 @@ export const MediaArtwork: FC<MediaArtworkProps> = ({
     defaultSrc && renditionFor && width !== 'original'
       ? renditionFor(defaultSrc, width)
       : null;
+  const fallbackRendition = (target: string | undefined) =>
+    target && renditionFor && width === 384 ? renditionFor(target, 640) : null;
   const candidates = [
     renditionSrc,
+    providedRendition ? fallbackRendition(ownSrc) : null,
     ownSrc,
     defaultRenditionSrc,
+    fallbackRendition(defaultSrc),
     defaultSrc,
-  ].filter((candidate): candidate is string => Boolean(candidate));
+  ].filter(
+    (candidate, index, all): candidate is string =>
+      Boolean(candidate) && all.indexOf(candidate) === index,
+  );
   const resolvedSrc = candidates.find(
     (candidate) => !failedSrcs.includes(candidate),
   );
