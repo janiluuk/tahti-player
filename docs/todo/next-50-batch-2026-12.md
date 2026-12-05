@@ -51,7 +51,7 @@ Settled for this batch (see `docs/DECISIONS.md`): party heartbeats stay ignored 
 38. [x] `inpage-nav-orphan-retire`
 39. [x] `i18n-unused-keys-purge` — report clean
 40. [ ] `i18n-studio-namespace-split` — follow-up (M)
-41. [ ] `ci-journey-timings-refresh` — follow-up
+41. [x] `ci-journey-timings-refresh` — refreshed 2026-12-05 (run 47464068929), see `next-40-batch-2026-12.md` item 1
 42. [x] `ci-isolate-false-shuffle-job` — `.github/workflows/vitest-shuffle.yml`
 43. [x] `snap-build-ci-green` — PR builds without store secrets
 44. [x] `admin-i18n-page-honesty`
