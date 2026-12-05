@@ -12,9 +12,12 @@ import { useResendVerification } from '../lib/useResendVerification';
 export function ResendVerification({
   email,
   className,
+  onSent,
 }: {
   email: string;
   className?: string;
+  /** Fired after a new link is stored, so a visible demo link can refresh. */
+  onSent?: () => void;
 }) {
   const { t } = useTranslation('web');
   const { status, message, resend } = useResendVerification();
@@ -28,11 +31,17 @@ export function ResendVerification({
       return;
     }
     setCaptchaMissing(false);
-    void resend(email, token).finally(() => {
-      if (configured) {
-        reset();
-      }
-    });
+    void resend(email, token)
+      .then((ok) => {
+        if (ok) {
+          onSent?.();
+        }
+      })
+      .finally(() => {
+        if (configured) {
+          reset();
+        }
+      });
   };
 
   return (

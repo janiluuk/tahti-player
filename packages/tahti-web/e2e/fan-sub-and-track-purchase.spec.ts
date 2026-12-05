@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
 
+import { openRegistrationEmail, verifiedEmailLogIn } from './helpers/auth';
 import { waitForE2eHooks, type TahtiE2eHooks } from './helpers/e2eHooks';
 import { grantBoardView, installStripeMock } from './helpers/mockStripe';
 
@@ -114,18 +115,13 @@ async function signUpFan(
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByLabel('Confirm password').fill(password);
   await page.getByRole('button', { name: 'Create account' }).click();
+  await openRegistrationEmail(page);
+  await verifiedEmailLogIn(page).click();
+  const logIn = page.getByRole('dialog', { name: /Log in|Sign in/i });
+  await logIn.getByLabel('Email').fill(email);
+  await logIn.getByLabel('Password', { exact: true }).fill(password);
+  await logIn.getByRole('button', { name: 'Sign in' }).click();
   const signedIn = page.getByRole('button', { name: /^Signed in as/ });
-  const continueSignIn = page
-    .getByRole('dialog', { name: 'Check your email' })
-    .getByRole('button', { name: 'Sign in' });
-  await expect(signedIn.or(continueSignIn)).toBeVisible();
-  if (await continueSignIn.isVisible()) {
-    await continueSignIn.click();
-    const logIn = page.getByRole('dialog', { name: /Log in|Sign in/i });
-    await logIn.getByLabel('Email').fill(email);
-    await logIn.getByLabel('Password', { exact: true }).fill(password);
-    await logIn.getByRole('button', { name: 'Sign in' }).click();
-  }
   await expect(signedIn).toBeVisible({ timeout: 20_000 });
   await markOnboarded(page);
 }

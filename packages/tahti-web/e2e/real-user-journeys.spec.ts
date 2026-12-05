@@ -4,7 +4,9 @@ import {
   acknowledgeGuidelines,
   E2E_EMAIL,
   E2E_PASSWORD,
+  openRegistrationEmail,
   signIn,
+  verifiedEmailLogIn,
 } from './helpers/auth';
 
 // Covers the real, UI-complete journeys behind the "signup + governance
@@ -40,12 +42,8 @@ test('a new account can complete registration and immediately log in with it', a
   await page.getByLabel('Confirm password').fill('Secure-Passw0rd');
   await page.getByRole('button', { name: 'Create account' }).click();
 
-  // Mock registration ends on "Check your email"; its Sign in action opens
-  // the Log in form.
-  await page
-    .getByRole('dialog', { name: 'Check your email' })
-    .getByRole('button', { name: 'Sign in' })
-    .click();
+  await openRegistrationEmail(page);
+  await verifiedEmailLogIn(page).click();
   const logIn = page.getByRole('dialog', { name: /Log in|Sign in/i });
   await logIn.getByLabel('Email').fill(email);
   await logIn.getByLabel('Password', { exact: true }).fill('Secure-Passw0rd');

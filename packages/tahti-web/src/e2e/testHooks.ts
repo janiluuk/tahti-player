@@ -1,4 +1,5 @@
 import { fetchTrackDetail } from '../api/client';
+import { mockVerificationPath } from '../api/mock-mailbox';
 import { getMockSessionUser, setMockSessionUser } from '../api/mock-session';
 import { fetchPublicSoundDownload } from '../api/public-sound-download';
 import { createPurchaseTier, setSoundAccess } from '../api/purchase-tiers';
@@ -18,6 +19,7 @@ export const tahtiE2eHooks = {
   fetchMeProfile,
   getMockSessionUser,
   setMockSessionUser,
+  verificationUrl: mockVerificationPath,
   setTheme: (theme: string, mode: 'light' | 'dark') => {
     useThemeStore.getState().setTheme(theme);
     useThemeStore.getState().setColorMode(mode);

@@ -310,7 +310,6 @@
     "Email already verified",
     "Invalid verification token",
     "Missing or invalid token",
-    "Mock registration OK — verify is skipped offline. You can log in with any password.",
     "Mock verify OK",
     "New Artist",
     "Please verify your email before logging in",

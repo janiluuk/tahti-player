@@ -13,6 +13,7 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 | ------- | ---- | -------- |
 | partial | [beta-launch-findings.md](beta-launch-findings.md) | Channel blocks packing regression covered; left: beta content cleanup + live beta checks |
 | partial | [signup-to-first-upload-audit.md](signup-to-first-upload-audit.md) | Resend verification, clean /verify, Join confirmation + editable handle, first-run Studio card, upload progress/cancel, after-upload next steps shipped (2026-12-02); left: terms step, Listener/Artist choice, membership story, onboarding steps (product calls), production hCaptcha check |
+| partial | [invite-readiness.md](invite-readiness.md) | 2026-12-05 prod check: API healthy, captcha off on both sides, DKIM CNAMEs point at the apex so invite mail can be quarantined; mock e2e covers verify-then-publish |
 | open    | [final-season-hardening.md](final-season-hardening.md) | Batch A/B + CSP + SR code-audit; CSRF/CORS/host-only cookie built behind flags (tahti-org, off by default); left: CSRF rollout off → report → enforce, host-only cookie decision, real screen-reader run |
 | partial | [first-100-users-infra.md](first-100-users-infra.md) | Verified on vimage 2026-11-02: rate limits fail closed, disk fine; backup restore test + vimage6 push fixed in tahti-org#1042; left: leaked restore containers, MinIO mirror + DR alias |
 | partial | [yaniho-sets-covers.md](yaniho-sets-covers.md) | 183 DJ_SET on yaniho (Sounds Type filter OK); left: owner DJ_SET_SERIES style, public-read covers, ops artwork re-fetch |

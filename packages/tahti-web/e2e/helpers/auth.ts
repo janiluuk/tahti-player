@@ -53,6 +53,27 @@ export async function signInAsBoard(page: Page): Promise<void> {
   await page.reload();
 }
 
+/** Opens the demo confirmation link and waits until the address is verified.
+ * The dialog root itself stays `hidden` to Playwright (Headless UI), so this
+ * waits on the heading and the link. */
+export async function openRegistrationEmail(page: Page): Promise<void> {
+  await expect(
+    page.getByRole('heading', { name: 'Check your email' }),
+  ).toBeVisible();
+  await page.getByRole('link', { name: 'Open the confirmation link' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Email verified' }),
+  ).toBeVisible();
+}
+
+/** The verify page's Log in button. The top bar has another control with
+ * the same name. */
+export function verifiedEmailLogIn(page: Page) {
+  return page
+    .getByTestId('player-workspace-main')
+    .getByRole('button', { name: 'Log in' });
+}
+
 /** Dismisses the community guidelines toast when it covers the page. */
 export async function acknowledgeGuidelines(page: Page): Promise<void> {
   await page.evaluate(() => {

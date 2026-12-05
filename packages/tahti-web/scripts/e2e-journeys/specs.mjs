@@ -38,6 +38,7 @@ export const JOURNEY_SPEC_GLOBS = [
   'channel-designer-parity.spec.ts',
   'listener-purchase-flow.spec.ts',
   'fan-sub-and-track-purchase.spec.ts',
+  'new-artist-first-track.spec.ts',
   'artist-site-chrome.spec.ts',
   'phone-*.spec.ts',
   'studio-dashboard-contrast.spec.ts',

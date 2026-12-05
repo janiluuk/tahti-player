@@ -5,11 +5,12 @@ import {
   MailCheckIcon,
   UserPlusIcon,
 } from 'lucide-react';
-import { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useMemo, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
   Button,
+  ButtonAnchor,
   Dialog,
   InlineError,
   Input,
@@ -17,6 +18,7 @@ import {
 } from '@tahti-player/ui';
 
 import type { RegisterField } from '../api/client';
+import { mockVerificationPath } from '../api/mock-mailbox';
 import { handleFromName, sanitizeHandleInput } from '../lib/handleFromName';
 import { OAUTH_ERROR_KEYS } from '../lib/oauthReturn';
 import { passwordProblem, passwordRulesHint } from '../lib/passwordRules';
@@ -94,6 +96,13 @@ export const AuthDialog: FC = () => {
   const mockRegistration =
     import.meta.env.VITE_FORCE_MOCK === '1' &&
     registrationSuccessEmail !== null;
+  const [mailRevision, setMailRevision] = useState(0);
+  const confirmationPath = useMemo(() => {
+    if (!mockRegistration || !registrationSuccessEmail) {
+      return null;
+    }
+    return mockVerificationPath(registrationSuccessEmail);
+  }, [mailRevision, mockRegistration, registrationSuccessEmail]);
   const joinCaptcha = useHcaptcha(
     isOpen && mode === 'join' && !totpChallengeId && !registrationSuccessEmail,
   );
@@ -270,12 +279,20 @@ export const AuthDialog: FC = () => {
               {t('auth.registrationSuccessMockDescription')}
             </p>
           ) : null}
+          {confirmationPath ? (
+            <ButtonAnchor href={confirmationPath} size="sm">
+              {t('auth.registrationSuccessOpenLink')}
+            </ButtonAnchor>
+          ) : null}
         </div>
         <div className="mt-4 flex flex-col gap-2">
           <p className="text-foreground-secondary text-sm">
             {t('auth.registrationSuccessNoEmail')}
           </p>
-          <ResendVerification email={registrationSuccessEmail} />
+          <ResendVerification
+            email={registrationSuccessEmail}
+            onSent={() => setMailRevision((revision) => revision + 1)}
+          />
         </div>
         <Dialog.Actions>
           {mockRegistration ? (
