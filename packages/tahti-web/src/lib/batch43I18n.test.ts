@@ -16,7 +16,6 @@ describe('batch 43 i18n leftovers', () => {
       expect(t('toasts.channelLookSaved').length).toBeGreaterThan(0);
       expect(t('toasts.presetNameRequired').length).toBeGreaterThan(0);
       expect(t('dm.blockConfirmTitle', { name: 'Nova' })).toMatch(/Nova/);
-      expect(t('studioFans.title').length).toBeGreaterThan(0);
       expect(t('channelComments.emptyTitle').length).toBeGreaterThan(0);
       expect(
         t('toasts.radioPlaylistApplied', { name: 'Night', count: 3 }),
