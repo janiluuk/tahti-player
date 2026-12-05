@@ -74,4 +74,30 @@ describe('ChatReactionBar', () => {
     expect(postChatReaction).toHaveBeenCalledWith('night-drive', '🔥');
     expect(screen.getByRole('status')).toHaveTextContent('Sent 🔥');
   });
+
+  it('clears pending timers on unmount so later suites do not setState after teardown', async () => {
+    vi.useFakeTimers();
+    const { unmount } = await act(async () =>
+      render(<ChatReactionBar slug="night-drive" onError={vi.fn()} />),
+    );
+    const ws = FakeSocket.last!;
+    act(() => {
+      ws.onopen?.();
+      ws.onmessage?.({ data: JSON.stringify({ id: 1, connect: {} }) });
+      ws.onmessage?.({
+        data: JSON.stringify({
+          push: {
+            channel: 'reactions:night-drive',
+            pub: { data: { emoji: '🔥' } },
+          },
+        }),
+      });
+    });
+    expect(screen.getByTestId('incoming-reactions')).toHaveTextContent('🔥');
+    unmount();
+    await act(async () => {
+      await vi.runAllTimersAsync();
+    });
+    vi.useRealTimers();
+  });
 });

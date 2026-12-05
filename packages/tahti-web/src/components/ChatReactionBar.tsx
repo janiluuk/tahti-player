@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Button } from '@tahti-player/ui';
@@ -7,9 +7,6 @@ import { postChatReaction } from '../api/studio-extras';
 import { useChannelReactions } from '../lib/useChannelReactions';
 import { Eyebrow } from './tahti/Eyebrow';
 
-// Must match the backend's CHAT_REACTION_EMOJIS whitelist exactly
-// (packages/shared/src/dto/chat.ts in the main tahti repo) -- anything
-// outside this set gets rejected server-side with "Invalid emoji".
 const REACTION_EMOJIS = ['💜', '🔥', '🎶', '🎵', '🌟', '👏', '✨'] as const;
 const REACTION_EMOJI_LABEL_KEYS = {
   '💜': 'chatReactionBar.emojiPurpleHeart',
@@ -41,15 +38,37 @@ export function ChatReactionBar({
   );
   const [busy, setBusy] = useState(false);
   const [incoming, setIncoming] = useState<Incoming[]>([]);
+  const timersRef = useRef<Set<number>>(new Set());
 
-  const showIncoming = useCallback((emoji: string) => {
-    const id = ++incomingId;
-    setIncoming((prev) => [...prev, { id, emoji }].slice(-INCOMING_MAX));
-    window.setTimeout(
-      () => setIncoming((prev) => prev.filter((item) => item.id !== id)),
-      INCOMING_VISIBLE_MS,
-    );
+  useEffect(() => {
+    const timers = timersRef.current;
+    return () => {
+      for (const timer of timers) {
+        window.clearTimeout(timer);
+      }
+      timers.clear();
+    };
   }, []);
+
+  const schedule = useCallback((fn: () => void, ms: number) => {
+    const timer = window.setTimeout(() => {
+      timersRef.current.delete(timer);
+      fn();
+    }, ms);
+    timersRef.current.add(timer);
+  }, []);
+
+  const showIncoming = useCallback(
+    (emoji: string) => {
+      const id = ++incomingId;
+      setIncoming((prev) => [...prev, { id, emoji }].slice(-INCOMING_MAX));
+      schedule(
+        () => setIncoming((prev) => prev.filter((item) => item.id !== id)),
+        INCOMING_VISIBLE_MS,
+      );
+    },
+    [schedule],
+  );
 
   useChannelReactions(slug, showIncoming);
 
@@ -71,7 +90,7 @@ export function ChatReactionBar({
               setBusy(false);
               if (r.ok) {
                 setSent(emoji);
-                window.setTimeout(() => setSent(null), 1200);
+                schedule(() => setSent(null), 1200);
               } else {
                 onError(r.error);
               }
