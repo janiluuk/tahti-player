@@ -14,6 +14,7 @@ import {
   validateProductionBuildEnvironment,
 } from './src/lib/buildPolicy';
 import { sandboxDocumentHtml } from './src/lib/disco-widget-sandbox';
+import { inlineThemeBoot } from './src/lib/themeBootInline';
 import {
   GRUVBOX_THEME,
   GRUVBOX_THEME_ID,
@@ -33,6 +34,16 @@ function defaultThemeBootStylePlugin(): Plugin {
         injectTo: 'head-prepend',
       },
     ],
+  };
+}
+
+function inlineThemeBootPlugin(): Plugin {
+  return {
+    name: 'tahti-inline-theme-boot',
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html) => inlineThemeBoot(html),
+    },
   };
 }
 
@@ -201,6 +212,7 @@ export default defineConfig(({ command, mode }) => {
       reviewStateApiPlugin(),
       discoWidgetSandboxPlugin(),
       defaultThemeBootStylePlugin(),
+      inlineThemeBootPlugin(),
       // The journeys only read the /more page text, not the 166 MB atlas
       // screenshots the shards would otherwise download.
       diagnosticsAssetsPlugin(buildDiagnostics && !e2eMock),

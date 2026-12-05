@@ -7270,3 +7270,7 @@ Studio group create + settings use FilePicker + ImageCropDialog instead of a cov
 ## 2026-12-04 — Listen playlist one-tap
 
 Add widget lists Spotify/SoundCloud playlists after connect; one tap adds the row. Paste remains with auto-name (0.0.520).
+
+## 2026-12-05 — theme-boot inline
+
+`theme-boot.js` is inlined into `index.html` by a Vite plugin and allowed in the nginx CSP by sha256, so it no longer blocks first paint (0.0.524). Edit `public/theme-boot.js` and `themeBootInline.test.ts` tells you the new hash for `deploy/nginx.conf`.
