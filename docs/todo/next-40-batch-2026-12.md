@@ -11,7 +11,7 @@ Org half: `../tahti-org` branch `feat/next-40-slices`, tracked in its `docs/todo
 ## A. CI / DX
 
 1. [x] `ci-journey-timings-refresh` — `timings.json` refreshed from green master run 47464068929 (395 tests; evidence in `ci-performance-audit.md` → Timings refresh); wall-time check on the first master run after merge is the only leftover
-2. [ ] `vitest-isolate-false-leak-hunt`
+2. [x] `vitest-isolate-false-leak-hunt` — `ChatReactionBar` clears incoming/sent timeouts on unmount (was `window is not defined` after jsdom teardown under `isolate:false`)
 3. [ ] `storybook-play-census-ci`
 4. [x] `snap-build-ci-assert` — already asserted: `release-snap.yml` builds on PRs touching `snap/**`; last PR run green 2026-10-20 (run 39347992288); `snap-build-check.md` folded
 5. [x] `vitest-shared-testcontext` (org) — `withArtistApi` on main
