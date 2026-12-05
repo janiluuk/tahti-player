@@ -3,14 +3,11 @@ import { prefersLightNetwork } from './networkHints';
 type HlsModule = typeof import('hls.js');
 
 const HLS_MIME = 'application/vnd.apple.mpegurl';
-const IDLE_TIMEOUT_MS = 5000;
-const IDLE_FALLBACK_DELAY_MS = 3000;
 
 let hlsModule: Promise<HlsModule> | null = null;
-let idlePrefetchScheduled = false;
 
 /** hls.js is most of a megabyte, so it loads on the first HLS stream (or an
- * idle / intent prefetch) instead of with the app shell. */
+ * intent prefetch) instead of with the app shell. */
 export function loadHls(): Promise<HlsModule> {
   hlsModule ??= import('hls.js').catch((error: unknown) => {
     hlsModule = null;
@@ -72,27 +69,4 @@ export function prefetchHls(): void {
     return;
   }
   void loadHls().catch(() => undefined);
-}
-
-/** Schedules one prefetch for when the browser is idle after startup.
- * Returns a cancel function. */
-export function scheduleIdleHlsPrefetch(): () => void {
-  if (idlePrefetchScheduled || typeof window === 'undefined') {
-    return () => undefined;
-  }
-  idlePrefetchScheduled = true;
-  if (typeof window.requestIdleCallback === 'function') {
-    const handle = window.requestIdleCallback(prefetchHls, {
-      timeout: IDLE_TIMEOUT_MS,
-    });
-    return () => {
-      window.cancelIdleCallback(handle);
-      idlePrefetchScheduled = false;
-    };
-  }
-  const handle = window.setTimeout(prefetchHls, IDLE_FALLBACK_DELAY_MS);
-  return () => {
-    window.clearTimeout(handle);
-    idlePrefetchScheduled = false;
-  };
 }
