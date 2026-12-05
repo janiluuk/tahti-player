@@ -66,50 +66,16 @@ describe('loadHls', () => {
   });
 });
 
-describe('scheduleIdleHlsPrefetch', () => {
-  it('prefetches once when the browser goes idle', async () => {
-    const callbacks: IdleRequestCallback[] = [];
-    const requestIdleCallback = vi.fn((cb: IdleRequestCallback) => {
-      callbacks.push(cb);
-      return callbacks.length;
-    });
+describe('idle behaviour', () => {
+  it('does not fetch hls.js just by loading the module', async () => {
+    vi.useFakeTimers();
+    const requestIdleCallback = vi.fn();
     vi.stubGlobal('requestIdleCallback', requestIdleCallback);
-    vi.stubGlobal('cancelIdleCallback', vi.fn());
-    const { scheduleIdleHlsPrefetch } = await freshLoader();
-
-    scheduleIdleHlsPrefetch();
-    scheduleIdleHlsPrefetch();
-    expect(requestIdleCallback).toHaveBeenCalledTimes(1);
-    expect(loads.count).toBe(0);
-
-    callbacks[0]?.({ didTimeout: false, timeRemaining: () => 50 });
-    await flush();
-    expect(loads.count).toBe(1);
-  });
-
-  it('falls back to a timeout without requestIdleCallback', async () => {
-    vi.useFakeTimers();
-    vi.stubGlobal('requestIdleCallback', undefined);
-    const { scheduleIdleHlsPrefetch } = await freshLoader();
-
-    scheduleIdleHlsPrefetch();
-    expect(loads.count).toBe(0);
+    await freshLoader();
     await vi.runAllTimersAsync();
     vi.useRealTimers();
     await flush();
-    expect(loads.count).toBe(1);
-  });
-
-  it('does nothing once cancelled', async () => {
-    vi.useFakeTimers();
-    vi.stubGlobal('requestIdleCallback', undefined);
-    const { scheduleIdleHlsPrefetch } = await freshLoader();
-
-    const cancel = scheduleIdleHlsPrefetch();
-    cancel();
-    await vi.runAllTimersAsync();
-    vi.useRealTimers();
-    await flush();
+    expect(requestIdleCallback).not.toHaveBeenCalled();
     expect(loads.count).toBe(0);
   });
 });
