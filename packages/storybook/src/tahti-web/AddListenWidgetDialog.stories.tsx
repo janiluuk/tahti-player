@@ -8,22 +8,25 @@ import { useAuthStore, type AuthUser } from '@tahti-web/stores/authStore';
 import { useListenerWidgetsStore } from '@tahti-web/stores/listenerWidgetsStore';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
+import { withTahtiRouter } from './_lib/decorators';
 import { withinBody } from './_lib/play';
 
 const meta: Meta<typeof AddListenWidgetDialog> = {
   title: 'Tahti/Widgets/AddListenWidgetDialog',
   component: AddListenWidgetDialog,
+  decorators: [withTahtiRouter()],
   parameters: {
     layout: 'centered',
     docs: {
       description: {
         component:
-          "The Listen header's **Add widget to Listen** button: choose Spotify or SoundCloud, connect once, then tap a playlist to add it. Paste a link remains as a fallback (Spotify also takes an artist link). **Browse all add-ons** opens the full add-on store.",
+          "The Listen header's **Add widget to Listen** button: choose Spotify or SoundCloud, connect once, then tap a playlist to add it. Signed out, without playlists, or when connecting is unavailable, the paste field opens straight away (Spotify also takes an artist link). **Browse all add-ons** opens the full add-on store.",
       },
     },
   },
   beforeEach: () => {
     useListenerWidgetsStore.setState({ instances: [] });
+    useAuthStore.setState({ user: null });
   },
 };
 
@@ -41,14 +44,14 @@ export const AddFromLink: Story = {
     await userEvent.click(
       await body.findByTestId('add-listen-widget-service-spotify'),
     );
-    await userEvent.click(
-      await body.findByTestId('add-listen-widget-paste-toggle'),
-    );
+    await expect(
+      await body.findByTestId('add-listen-widget-signin'),
+    ).toHaveTextContent(/Paste a Spotify link below/);
     await expect(
       body.getByText(/^Example: https:\/\/open\.spotify\.com/),
     ).toBeInTheDocument();
     await userEvent.type(
-      body.getByLabelText('Playlist or artist link'),
+      await body.findByLabelText('Playlist or artist link'),
       'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M',
     );
     await userEvent.click(body.getByTestId('add-listen-widget-submit'));
@@ -71,10 +74,7 @@ export const SpotifyArtistAndAlbumError: Story = {
     await userEvent.click(
       await body.findByTestId('add-listen-widget-service-spotify'),
     );
-    await userEvent.click(
-      await body.findByTestId('add-listen-widget-paste-toggle'),
-    );
-    const link = body.getByLabelText('Playlist or artist link');
+    const link = await body.findByLabelText('Playlist or artist link');
     await userEvent.type(
       link,
       'https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy',
