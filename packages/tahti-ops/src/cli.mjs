@@ -2,6 +2,10 @@
 import { parseArgs } from 'node:util';
 
 import { runBackup } from './commands/backup-status.mjs';
+import {
+  DEFAULT_RUN_LIMIT,
+  runCheckCiMaster,
+} from './commands/check-ci-master.mjs';
 import { runCheckCi } from './commands/check-ci.mjs';
 import {
   BASELINE_FILE,
@@ -466,6 +470,35 @@ This command checks the files exist; it does not call the GitHub API.`,
       'dry-run': { type: 'boolean', default: false },
     },
     run: ({ values }) => runCheckCi({ dryRun: Boolean(values['dry-run']) }),
+  },
+  {
+    path: ['check', 'ci-master'],
+    usage: 'tahti-ops check ci-master [--limit <n>] [--strict] [--dry-run]',
+    summary: 'Summarize the last master CI runs and the jobs that failed',
+    details: `Calls gh run list for ci.yml on master, then gh run view for each
+failed run and prints its failing jobs and steps. Needs gh (gh auth login).
+Use it to watch for flaky shards, for example after the vitest isolate:false
+change (docs/todo/ci-isolate-false-watch.md).
+
+  --limit <n>   Runs to look at (default ${DEFAULT_RUN_LIMIT})
+  --strict      Exit 1 when any of those runs failed
+  --dry-run     Print the gh call without running it`,
+    options: {
+      limit: { type: 'string', default: String(DEFAULT_RUN_LIMIT) },
+      strict: { type: 'boolean', default: false },
+      'dry-run': { type: 'boolean', default: false },
+    },
+    run: ({ values }) => {
+      const limit = Number(values.limit);
+      if (!Number.isInteger(limit) || limit < 1) {
+        throw new OpsError('--limit must be a positive integer');
+      }
+      return runCheckCiMaster({
+        limit,
+        strict: Boolean(values.strict),
+        dryRun: Boolean(values['dry-run']),
+      });
+    },
   },
   {
     path: ['check', 'rollback'],

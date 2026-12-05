@@ -57,6 +57,7 @@ pnpm tahti-ops stack smoke
 
 # local CI gate
 pnpm tahti-ops check ci --dry-run
+pnpm tahti-ops check ci-master              # last 10 master CI runs, failing jobs (needs gh auth; --limit, --strict)
 
 # one-time production initialization
 pnpm tahti-ops init secrets
