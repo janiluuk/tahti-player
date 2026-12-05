@@ -34,7 +34,7 @@ Initial JS for `/`: 538 KB gz of a 560 KB budget (shell 371, en catalog 165).
 
 ## Flagged: tahti-org / infra
 
-- [ ] **API GETs send no `Cache-Control` or `ETag`.** Every public read on Listen and the channel page (`discover/latest-tracks`, `tahti-selects/gallery`, `top-lists`, `releases/latest`, `internet-radio/presets/enabled`, `v1/channels`, `addons/homepage`, `u/:name/profile`, `channels/:slug/*`). Anonymous responses could carry `public, max-age=30, stale-while-revalidate=300` (with `Vary: Cookie, Authorization`), or `@fastify/etag` for cheap 304s.
+- [x] **API GETs Cache-Control** for the main Listen anonymous reads (`discover/latest-tracks`, selects gallery, top-lists, releases/latest, radio presets, homepage addons) via tahti-org#1199 (`public, max-age=30, stale-while-revalidate=300` + `Vary`). Left: ETag, live `v1/channels`, profile and `channels/:slug/*`.
 - [ ] **`cdn.tahti.live` sends no `Cache-Control`.** Originals and `.wNNN.webp` copies have content-hashed names, so `public, max-age=31536000, immutable` is safe (Caddy/openresty on vimage).
 - [ ] **Public collection covers are presigned** (`?X-Amz-…`): a new URL on every response, so the browser never reuses them and no small copy can be derived. Public covers should be plain public URLs like avatars and track art.
 - [ ] **`/api/v1/u/:username/profile` is 98.6 KB gzipped** for yaniho on the channel page. Find what it inlines (whole catalog?) and page it.
