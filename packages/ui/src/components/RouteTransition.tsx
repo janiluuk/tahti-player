@@ -4,7 +4,7 @@ import {
   useRouter,
   useRouterState,
 } from '@tanstack/react-router';
-import { AnimatePresence, motion, useIsPresent } from 'motion/react';
+import { AnimatePresence, m, useIsPresent } from 'motion/react';
 import { forwardRef, memo, useRef } from 'react';
 
 import { useSkipEnterMotion } from '../hooks/useSkipEnterMotion';
@@ -116,7 +116,7 @@ const AnimatedOutlet = forwardRef<HTMLDivElement, { fast?: boolean }>(
     const outletRouter = frozen.current ?? router;
 
     return (
-      <motion.div
+      <m.div
         ref={ref}
         className="min-h-full w-full"
         variants={fast ? fadeVariants : slideVariants}
@@ -135,7 +135,7 @@ const AnimatedOutlet = forwardRef<HTMLDivElement, { fast?: boolean }>(
         <RouterContextProvider router={outletRouter}>
           <Outlet />
         </RouterContextProvider>
-      </motion.div>
+      </m.div>
     );
   },
 );
