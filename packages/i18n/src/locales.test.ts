@@ -77,6 +77,14 @@ describe('studio namespace', () => {
     expect(Object.keys(en_US)).not.toContain('studio');
     expect(Object.keys(fi_FI)).not.toContain('studio');
   });
+
+  it('owns the Fans hub strings, moved out of web', () => {
+    const fansKeys = collectKeys(studio_en_US.studioFans);
+    expect(fansKeys.length).toBeGreaterThan(0);
+    expect(Object.keys(en_US.web)).not.toContain('studioFans');
+    expect(Object.keys(fi_FI.web)).not.toContain('studioFans');
+    expect(collectKeys(studio_fi_FI.studioFans)).toEqual(fansKeys);
+  });
 });
 
 describe('Finnish catalog', () => {
