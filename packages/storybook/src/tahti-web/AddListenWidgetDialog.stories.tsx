@@ -26,6 +26,7 @@ const meta: Meta<typeof AddListenWidgetDialog> = {
   },
   beforeEach: () => {
     useListenerWidgetsStore.setState({ instances: [] });
+    useAuthStore.setState({ user: null });
   },
 };
 
@@ -45,12 +46,12 @@ export const AddFromLink: Story = {
     );
     await expect(
       await body.findByTestId('add-listen-widget-signin'),
-    ).toHaveTextContent('Paste a Spotify link below');
+    ).toHaveTextContent(/Paste a Spotify link below/);
     await expect(
       body.getByText(/^Example: https:\/\/open\.spotify\.com/),
     ).toBeInTheDocument();
     await userEvent.type(
-      body.getByLabelText('Playlist or artist link'),
+      await body.findByLabelText('Playlist or artist link'),
       'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M',
     );
     await userEvent.click(body.getByTestId('add-listen-widget-submit'));
@@ -73,7 +74,7 @@ export const SpotifyArtistAndAlbumError: Story = {
     await userEvent.click(
       await body.findByTestId('add-listen-widget-service-spotify'),
     );
-    const link = body.getByLabelText('Playlist or artist link');
+    const link = await body.findByLabelText('Playlist or artist link');
     await userEvent.type(
       link,
       'https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy',
