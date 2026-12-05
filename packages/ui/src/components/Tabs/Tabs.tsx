@@ -125,7 +125,7 @@ const TabsImpl: FC<TabsProps> = ({
           const name =
             typeof item.label === 'string'
               ? item.count != null
-                ? `${item.label} (${item.count})`
+                ? `${item.label} ${item.count}`
                 : item.label
               : undefined;
           return iconOnly && item.icon ? (

@@ -20,7 +20,7 @@ test('artist: likes a track from a list and finds it in Favorites', async ({
     .first();
   await row
     .getByRole('button', {
-      name: 'Like Archive Session 02 (1 like)',
+      name: 'Like Archive Session 02, 1 like',
       exact: true,
     })
     .click();

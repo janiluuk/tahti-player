@@ -888,6 +888,7 @@
       "upload": "Upload",
       "confirm": "Confirm",
       "followArtist": "Follow {{name}}",
+      "followingArtist": "Following {{name}}",
       "logInToFollow": "Log in to follow {{name}}",
       "favorited": "Favorited",
       "favoriteItem": "Favorite {{title}}",
@@ -7489,10 +7490,10 @@
       "readTitle": "Read {{title}}"
     },
     "ambientTrackRow": {
-      "likeTrack_one": "Like {{title}} ({{count}} like)",
-      "likeTrack_other": "Like {{title}} ({{count}} likes)",
-      "unlikeTrack_one": "Unlike {{title}} ({{count}} like)",
-      "unlikeTrack_other": "Unlike {{title}} ({{count}} likes)",
+      "likeTrack_one": "Like {{title}}, {{count}} like",
+      "likeTrack_other": "Like {{title}}, {{count}} likes",
+      "unlikeTrack_one": "Unlike {{title}}, {{count}} like",
+      "unlikeTrack_other": "Unlike {{title}}, {{count}} likes",
       "likes_one": "{{count}} like",
       "likes_other": "{{count}} likes",
       "plays_one": "{{count}} play",
