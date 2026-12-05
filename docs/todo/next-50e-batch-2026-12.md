@@ -1,6 +1,6 @@
 # Next 50e batch (2026-12-06)
 
-**Status:** open
+**Status:** partial
 
 Engineering batch after Next 50 / Next 40 / Next 30d. Prefer PR-sized
 follow-ups that are **not** already named open slices in INDEX (those stay
@@ -23,7 +23,7 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 5. [ ] `theme-submit-registry-pr-prep` — GitHub App/PAT dry-run for theme → `tahti-registry` PR (secret left for owner)
 6. [ ] `backdrop-replaced-originals-decision` — delete replaced backdrop-video originals or keep
 7. [ ] `download-grants-retention-design` — design for `Download` rows that feed grants (180-day window)
-8. [ ] `signup-guided-steps-retire` — drop consolidated signup profile/broadcast lines from FEATURES docs
+8. [x] `signup-guided-steps-retire` — drop consolidated signup profile/broadcast lines from FEATURES docs
 
 ## B. E2E on the mock app
 
@@ -66,10 +66,10 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 33. [ ] `tahti-ops-check-prod-readiness` — one report: minio-cors/dr, hcaptcha, APP_URL apex, CSRF mode, DKIM
 34. [ ] `mail-dns-dkim-apex-prep` — `tahti-ops check mail-dns` + note for DKIM CNAMEs at apex
 35. [ ] `beta-content-cleanup-dry-run` — list test releases to unpublish before `--apply`
-36. [ ] `ci-master-runs-health-script` — summarize last 10 master CI runs (closes isolate:false watch)
+36. [x] `ci-master-runs-health-script` — summarize last 10 master CI runs (closes isolate:false watch)
 37. [ ] `api-csp-prod-path-trace` — find why `api.tahti.live` may skip the Caddy CSP on the prod path
-38. [ ] `release-notes-lint` — `releaseNotes.ts` newest-first, section names, version matches package
-39. [ ] `view-catalog-drift-test` — every VIEW-CATALOG route exists in the router and reverse
+38. [x] `release-notes-lint` — `releaseNotes.ts` newest-first, section names, version matches package
+39. [x] `view-catalog-drift-test` — every VIEW-CATALOG route exists in the router and reverse
 
 ## G. Studio / Listen
 
