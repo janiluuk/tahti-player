@@ -82,7 +82,10 @@ Role smoke journeys on the built SPA live in `e2e/use-cases-spa-roles.spec.ts`
 journey specs by `scripts/e2e-journeys/timings.json`; refresh it from the latest
 green master `e2e-journeys.yml` run with
 `node scripts/e2e-journeys/refresh-timings.mjs` (needs `gh`; the
-`e2e-mock-timings-*` artifacts expire after 30 days), then commit it.
+`e2e-mock-timings-*` artifacts expire after 30 days), then commit it. Add
+`--run <id>` for a specific run or `--from <dir>` for reports already on disk.
+Refresh when a shard's Playwright step is more than a minute off the median;
+last refresh 2026-12-05 from run 47464068929 (395 tests).
 
 Individually (dev server already up on port 5195):
 
