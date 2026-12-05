@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { FC } from 'react';
 
 import { cn } from '../../../utils';
@@ -16,7 +16,7 @@ export const ClockWedge: FC<ClockWedgeProps> = ({
   active,
   barClassName,
 }) => (
-  <motion.path
+  <m.path
     data-testid="listening-clock-bar"
     data-hour={hour}
     data-active={active}

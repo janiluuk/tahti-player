@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import type { Decorator, Preview } from '@storybook/react-vite';
-import { MotionConfig, MotionGlobalConfig } from 'motion/react';
+import { domMax, MotionConfig, MotionGlobalConfig } from 'motion/react';
 import { createElement } from 'react';
 import { configure } from 'storybook/test';
 
@@ -20,6 +20,7 @@ import {
 
 import { loadAdminNamespace, loadStudioNamespace } from '@tahti-player/i18n';
 import { listBasicThemes } from '@tahti-player/themes';
+import { MotionProvider } from '@tahti-player/ui';
 
 import {
   forgetStoryRouter,
@@ -50,9 +51,13 @@ if (import.meta.env.VITEST_STORYBOOK !== undefined) {
 
 const withReducedMotion: Decorator = (Story) =>
   createElement(
-    MotionConfig,
-    { reducedMotion: 'always' },
-    createElement(Story),
+    MotionProvider,
+    { features: domMax },
+    createElement(
+      MotionConfig,
+      { reducedMotion: 'always' },
+      createElement(Story),
+    ),
   );
 // Every real basic theme (Default/Aurora/Ember/Lagoon/Moss/Tahti), read
 // from the same source the live app's theme picker uses — see

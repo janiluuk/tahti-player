@@ -1,5 +1,5 @@
 import { PanelLeft, PanelRight } from 'lucide-react';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { FC, ReactNode, useRef } from 'react';
 
 import { cn } from '../../utils';
@@ -48,7 +48,7 @@ export const PlayerWorkspaceSidebar: FC<PlayerWorkspaceSidebarProps> = ({
   const toggleLabel = `${isCollapsed ? 'Expand' : 'Collapse'} ${side} panel`;
 
   return (
-    <motion.div
+    <m.div
       ref={sidebarRef}
       initial={false}
       className={cn(
@@ -134,6 +134,6 @@ export const PlayerWorkspaceSidebar: FC<PlayerWorkspaceSidebarProps> = ({
           onMouseDown={handleMouseDown}
         />
       )}
-    </motion.div>
+    </m.div>
   );
 };
