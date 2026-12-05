@@ -15,10 +15,10 @@
     "Now spinning ticker",
     "Platform pulse",
     "Scrolling ticker of what every station is playing right now.",
-    "Shows the artist channel\u2019s current listener statistics."
+    "Shows the artist channel’s current listener statistics."
   ],
   "api/admin/admin-announcements.ts": [
-    "AGM reminder \u2014 October",
+    "AGM reminder — October",
     "Welcome to Tahti"
   ],
   "api/admin/admin-beta.ts": [
@@ -37,7 +37,7 @@
     "Uses an unlicensed sample around 1:40."
   ],
   "api/admin/admin-dashboard.ts": [
-    "Beta application \u00b7 applied 12 Aug",
+    "Beta application · applied 12 Aug",
     "Blue Hour",
     "Boathouse Sessions",
     "Boathouse Studio, Savonlinna",
@@ -47,18 +47,18 @@
     "Fan-sub payout failed",
     "Field Notes Vol. 2",
     "Kaiku Collective",
-    "Kaiku Collective \u00b7 dj",
+    "Kaiku Collective · dj",
     "Late-night broadcast",
     "Moss Archive",
     "Northern Lights",
     "Northern Lights Hall",
-    "Northern Lights \u2014 Live Set",
+    "Northern Lights — Live Set",
     "Postgres dump to offsite storage",
     "Retry failed Stripe transfers",
     "Ring Rail after dark",
     "Saimaa Sessions",
     "Stripe transfer rejected",
-    "Venue verification \u00b7 submitted 10 Aug",
+    "Venue verification · submitted 10 Aug",
     "Weekly listener digest mail"
   ],
   "api/admin/admin-feature-requests.ts": [
@@ -76,11 +76,11 @@
   "api/admin/admin-financial.ts": [
     "Aino Virtanen",
     "DJ Moonlight",
-    "Fan subscriptions \u2014 July settlement",
+    "Fan subscriptions — July settlement",
     "Listener One",
     "Member donation drive",
     "Northern Lights",
-    "Ops contractor \u2014 August"
+    "Ops contractor — August"
   ],
   "api/admin/admin-governance-agenda.ts": [
     "Annual report 2025",
@@ -135,7 +135,7 @@
     "The doors are open! Discover independent music, tune into community radio and build a collection that sounds like you.\\n\\nArtists, this is your stage: share your music, tell your story and bring listeners along. No ads. No tracking. Just music and the people who make it.\\n\\nPress play, explore a new channel and help shape what comes next."
   ],
   "api/admin/admin-queue-jobs.ts": [
-    "Northern Lights \u2014 Live Set",
+    "Northern Lights — Live Set",
     "Stuck upload"
   ],
   "api/admin/admin-radio-submissions.ts": [
@@ -185,7 +185,7 @@
     "Midnight Cartography",
     "Moonlight Drive",
     "Northern Lights",
-    "Object storage is billed by usage, not a fixed volume \u2014 there is no total/free to report.",
+    "Object storage is billed by usage, not a fixed volume — there is no total/free to report.",
     "Route 550 (live set)"
   ],
   "api/admin/admin-streams.ts": [
@@ -196,7 +196,7 @@
   ],
   "api/admin/admin-support.ts": [
     "Cannot connect OBS to multistream target",
-    "Checking with Stripe on the transfer \u2014 will update within a day.",
+    "Checking with Stripe on the transfer — will update within a day.",
     "DJ Moonlight",
     "Friday Frequency",
     "How do I change my channel URL?",
@@ -231,7 +231,7 @@
   ],
   "api/admin/admin-vendors.ts": [
     "Sound uploads connected",
-    "Stub mode \u2014 API key not set"
+    "Stub mode — API key not set"
   ],
   "api/admin/admin-workers.ts": [
     "Timed out after 30 s"
@@ -271,13 +271,13 @@
     "Update failed"
   ],
   "api/broadcast.ts": [
-    "Audio-only DJ apps (Mixxx, Traktor, butt) \u2014 not OBS."
+    "Audio-only DJ apps (Mixxx, Traktor, butt) — not OBS."
   ],
   "api/catalog-search.ts": [
     "Demo Artist",
     "Frost Lines",
     "Midnight Ferry",
-    "Northern Lights \u2014 Live Set",
+    "Northern Lights — Live Set",
     "Search failed"
   ],
   "api/channel-blocks.ts": [
@@ -355,7 +355,7 @@
     "Email already verified",
     "Invalid verification token",
     "Missing or invalid token",
-    "Mock registration OK \u2014 verify is skipped offline. You can log in with any password.",
+    "Mock registration OK — verify is skipped offline. You can log in with any password.",
     "Mock verify OK",
     "New Artist",
     "Please verify your email before logging in",
@@ -431,28 +431,28 @@
     "See you on the dancefloor."
   ],
   "api/events.ts": [
-    "A rare in-person edition of the Thursday show \u2014 recorded live in front of an audience, includes a Q&A on the tape-warp bass chain between sets. BYO headphones for the silent-disco closer.",
+    "A rare in-person edition of the Thursday show — recorded live in front of an audience, includes a Q&A on the tape-warp bass chain between sets. BYO headphones for the silent-disco closer.",
     "Album release show",
     "All six Kaiku Collective producers on one bill, each playing the beat they contributed to Loop Diary before joining a closing group freestyle. All ages until 22:00, 18+ after.",
     "All-night analog stream",
     "An acoustic set recorded and played back the same evening, outdoors near the recording location. Weather-dependent; bring a blanket. Free entry, donations to the local trail fund.",
-    "Boathouse Sessions \u2014 audience recording",
+    "Boathouse Sessions — audience recording",
     "Crowd after the encore",
     "Doors open - the queue reached the corner",
     "End-of-residency showcase featuring three of this season's Northern Lights guest artists, closing with a joint ambient set built during the residency's final week.",
-    "Forest Cover \u2014 outdoor listening session",
+    "Forest Cover — outdoor listening session",
     "Kuudes Linja",
     "Late-night broadcast + open studio",
     "Live debut of the full \"Polar Static\" record, played start to finish with the modular rig that built it. Doors 18:00, set starts 19:30. Limited-run cassette on sale at the door.",
     "Loop Diary release cypher",
     "Modular rig during the opening set",
-    "Monthly all-night synth broadcast for the arcade crowd \u2014 six hours, no laptops, tape-to-tape only. Streamed live on the channel with an in-person watch party at the venue bar.",
+    "Monthly all-night synth broadcast for the arcade crowd — six hours, no laptops, tape-to-tape only. Streamed live on the channel with an in-person watch party at the venue bar.",
     "Northern Lights Hall",
     "Northern Signals",
     "Northern Signals joined for the closing track",
-    "Nuuksio National Park \u2014 Haukkalampi",
+    "Nuuksio National Park — Haukkalampi",
     "Pelikonepelastus Arcade Bar",
-    "Quarterly in-person edition of the boathouse improv sessions. Bring a chair; seating is on the dock. Set list is fully improvised and never repeated \u2014 this one will be pressed for Vol. 2.",
+    "Quarterly in-person edition of the boathouse improv sessions. Bring a chair; seating is on the dock. Set list is fully improvised and never repeated — this one will be pressed for Vol. 2.",
     "Rovaniemi Cultural House Korundi",
     "Saimaa Boathouse Studio",
     "Vanha Kutomo",
@@ -463,7 +463,7 @@
   ],
   "api/fan-subscribe.ts": [
     "Log in first to activate a fan sub.",
-    "Mock subscribed to ${row.tierName} \u2014 ${row.artist.displayName}",
+    "Mock subscribed to ${row.tierName} — ${row.artist.displayName}",
     "Subscribe failed",
     "Subscribed to ${data.tierName ?? 'tier'} (dev activate)",
     "Unexpected subscribe response"
@@ -479,11 +479,11 @@
     "Demo Member",
     "Kaiku Collective",
     "Members asked for a History tab. The board closed this after it shipped.",
-    "Mock comment \u2014 agreed, this would help a lot during transitions.",
+    "Mock comment — agreed, this would help a lot during transitions.",
     "Northern Lights",
     "Selecting multiple archive items and applying a genre or visibility change at once would save a lot of clicking.",
     "Show listening history on Listen",
-    "This is still unresolved \u2014 tagging one track at a time does not scale.",
+    "This is still unresolved — tagging one track at a time does not scale.",
     "We needed a place to find what we already played.",
     "Would love a short crossfade option on the archive player, same as the 24/7 rotation already has."
   ],
@@ -514,7 +514,7 @@
     "Liis Kask",
     "Mart Saar",
     "Membership fee for 2026",
-    "The fee stays at 20 \u20ac this year. Thanks for the comments.",
+    "The fee stays at 20 € this year. Thanks for the comments.",
     "We have been offered a small stage for one evening. Who would play, and what should the evening sound like?"
   ],
   "api/governance-elections.ts": [
@@ -547,12 +547,12 @@
     "Demo Member",
     "Kaiku Collective",
     "Keep overnight radio hours uncapped",
-    "Keeps overnight radio broadcast hours uncapped rather than introducing the proposed midnight\u20136am shift limit, to protect small overnight stations.",
-    "Members rejected this \u2014 keep the overnight window open.",
-    "Mock comment \u2014 looks good.",
+    "Keeps overnight radio broadcast hours uncapped rather than introducing the proposed midnight–6am shift limit, to protect small overnight stations.",
+    "Members rejected this — keep the overnight window open.",
+    "Mock comment — looks good.",
     "Northern Lights",
-    "Public mock decision history. Members favored NO \u2014 the blackout did not pass.",
-    "Public mock decision history. Members favored YES \u2014 the report stands.",
+    "Public mock decision history. Members favored NO — the blackout did not pass.",
+    "Public mock decision history. Members favored YES — the report stands.",
     "Require overnight radio blackout",
     "Requires an overnight broadcast blackout window to reduce infrastructure costs; rejected by members in favor of keeping overnight hours uncapped (motion-3).",
     "This formula underweights overnight shows and should be voted down.",
@@ -629,9 +629,9 @@
     "Could not unsubscribe (${res.status})."
   ],
   "api/notifications.ts": [
-    "Acknowledge once you have read the summary \u2014 it stays out of the way after that.",
+    "Acknowledge once you have read the summary — it stays out of the way after that.",
     "Album release show starts tomorrow at 18:00.",
-    "Kaiku Collective night \u00b7 Vanha Kutomo, Turku, Finland",
+    "Kaiku Collective night · Vanha Kutomo, Turku, Finland",
     "Kaiku Collective tagged you on an event",
     "Midnight Cartography",
     "Midnight Cartography started following your channel.",
@@ -665,7 +665,7 @@
     "Northern Lights"
   ],
   "api/radio-sources.ts": [
-    "Couldn't reach this stream from your browser \u2014 it may be offline, or its server may not allow cross-origin requests (this doesn't always mean the stream is actually down).",
+    "Couldn't reach this stream from your browser — it may be offline, or its server may not allow cross-origin requests (this doesn't always mean the stream is actually down).",
     "Internet radio",
     "No response within ${Math.round(timeoutMs / 1000)}s.",
     "Stream responded (HTTP ${probe.status}).",
@@ -681,7 +681,7 @@
     "New version"
   ],
   "api/revenue.ts": [
-    "Track purchase \u2014 ${order.title}"
+    "Track purchase — ${order.title}"
   ],
   "api/rss-feed.ts": [
     "A look at the infrastructure work that cut stream startup latency in half, and what it means for artists going live.",
@@ -690,11 +690,11 @@
     "Artists going live now reach listeners in under three seconds on most connections.",
     "Behind the scenes: rebuilding the broadcast pipeline",
     "Each artist's share follows engagement units from the past year: plays, live minutes and fan support all count.",
-    "Meet the latest artists to join Tahti \u2014 genres, first releases, and where to catch their debut broadcasts.",
+    "Meet the latest artists to join Tahti — genres, first releases, and where to catch their debut broadcasts.",
     "Stream startup latency dropped by half after the broadcast pipeline rebuild.",
     "Tahti News",
     "Tahti ry opens applications for the winter grant round",
-    "The cooperative\u2019s member-voted grant pool is open again \u2014 here\u2019s how the engagement-unit split works and how to apply before the deadline.",
+    "The cooperative’s member-voted grant pool is open again — here’s how the engagement-unit split works and how to apply before the deadline.",
     "The member-voted grant pool is open for the winter round.",
     "Their first broadcasts are on the schedule this weekend.",
     "Three collectives join the roster this month, from ambient to breakbeat."
@@ -731,7 +731,7 @@
     "Connect first",
     "Could not connect Bluesky",
     "Could not queue the post",
-    "New release: {release} by {artist} \u2014 {smart_link}"
+    "New release: {release} by {artist} — {smart_link}"
   ],
   "api/sound-audience.ts": [
     "DJ Moonlight",
@@ -762,12 +762,12 @@
     "OAuth connect, list downloadable tracks, queue server-side import to archive.",
     "Paste Spotify/Bandcamp/etc. URLs to seed smart-link targets on a release.",
     "Paste an M3U/M3U8 playlist or direct stream URL to play a station (client-side; no search API). Curated station catalogs are a separate Radio add-on.",
-    "Private file locker \u2014 upload stems/masters without publishing to the channel.",
+    "Private file locker — upload stems/masters without publishing to the channel.",
     "Search Mixcloud cloudcasts and add them as provider-hosted embeds (no audio re-host) from a collection in Studio. Distinct from Mixcloud OAuth upload/rescue.",
     "Search Spotify tracks (app token) to add into mixed-source collections.",
     "Search hearthis.at's public catalogue and queue tracks as provider-hosted embeds.",
     "Spotify search",
-    "Upload audio files into your archive (prepare \u2192 MinIO \u2192 complete)."
+    "Upload audio files into your archive (prepare → MinIO → complete)."
   ],
   "api/sources/hearthis.ts": [
     "Deep Space Transmission",
@@ -787,19 +787,19 @@
     "Mock SoundCloud track",
     "Mock SoundCloud track ${n}"
   ],
-  "api/sources/spotify-listen.ts": [
-    "Mock Spotify playlist"
-  ],
   "api/sources/spotify-collection.ts": [
     "Mock Artist",
     "Mock EP",
     "Night Drive"
   ],
+  "api/sources/spotify-listen.ts": [
+    "Mock Spotify playlist"
+  ],
   "api/studio-extras/download-gates.ts": [
     "Night Drive (Extended Mix)"
   ],
   "api/studio-extras/posts.ts": [
-    "Archive just dropped \u2014 listen on the channel.",
+    "Archive just dropped — listen on the channel.",
     "New set up",
     "Thanks for tuning in.",
     "This week on the channel"
@@ -814,7 +814,7 @@
     "Could not add to the rotation",
     "Mock Friday set",
     "Next live session",
-    "Northern Lights \u2014 Live Set",
+    "Northern Lights — Live Set",
     "Northern Signals #5",
     "Playlist has no archive tracks to rotate",
     "Rotation ${idx + 1}",
@@ -830,7 +830,7 @@
     "United States"
   ],
   "api/studio-extras/stats.ts": [
-    "Northern Lights \u2014 Live Set",
+    "Northern Lights — Live Set",
     "Studio sketch A"
   ],
   "api/studio/release-track-download.ts": [
@@ -857,7 +857,7 @@
     "Delete failed",
     "Mock project",
     "Mock source",
-    "Northern Lights \u2014 edit",
+    "Northern Lights — edit",
     "Project not found",
     "Render failed",
     "Save failed",
@@ -929,7 +929,7 @@
   "lib/clientLogEvents.ts": [
     "Now playing: ${title}",
     "Now playing: ${title} - ${artist}",
-    "Queue changed: ${prev.queue.length} \u2192 ${state.queue.length} items",
+    "Queue changed: ${prev.queue.length} → ${state.queue.length} items",
     "Signed in as @${state.user.username}",
     "Signed out"
   ],
@@ -1030,7 +1030,7 @@
     "Track purchase"
   ],
   "lib/takeMetamorph.ts": [
-    "Metamorph ${shortLabel(host)} \u00d7 ${shortLabel(donor)} (${pct}% ${shape})"
+    "Metamorph ${shortLabel(host)} × ${shortLabel(donor)} (${pct}% ${shape})"
   ],
   "lib/tracklistImport.ts": [
     "PLAYLISTS PLAYLIST",
@@ -1057,7 +1057,7 @@
     "YouTube Music"
   ],
   "views/studio/collection-edit/SpotifyImportPanel.tsx": [
-    "Link your Spotify artist profile in Add-ons \u2192 Spotify first."
+    "Link your Spotify artist profile in Add-ons → Spotify first."
   ],
   "views/studio/collection-edit/useCollectionPlayback.ts": [
     "Added ${queued} track${queued === 1 ? '' : 's'} to the queue."
@@ -1081,7 +1081,7 @@
     "Remove fade ${fade.type} at ${formatClock(fade.at, PRECISION)}"
   ],
   "views/studio/pro-editor/StemsPanel.tsx": [
-    "Splitting into ${setLabel.toLowerCase()}\u2026 We notify you when the stems are ready."
+    "Splitting into ${setLabel.toLowerCase()}… We notify you when the stems are ready."
   ],
   "views/studio/pro-editor/prompt-bridge/parseMidiPhrase.ts": [
     "No pitched notes found in this MIDI file.",
@@ -1102,15 +1102,15 @@
   ],
   "views/studio/show-detail/useShowDetail.ts": [
     "Episode setup failed, so the slot was released: ${episode.error}",
-    "Episode setup failed: ${episode.error} The slot is booked but has no episode yet \u2014 try creating it again."
+    "Episode setup failed: ${episode.error} The slot is booked but has no episode yet — try creating it again."
   ],
   "views/studio/sound/useSoundEditor.ts": [
-    "Queued as version \u2014 the previous version stays available below.",
+    "Queued as version — the previous version stays available below.",
     "Quick auto-trim",
     "Quick normalize"
   ],
   "views/studio/sounds/studioSoundsBulkActions.ts": [
-    "Select at most ${STUDIO_SOUND_BULK_MAX_IDS} sounds, or use \u201cSelect all matching\u201d with a filter."
+    "Select at most ${STUDIO_SOUND_BULK_MAX_IDS} sounds, or use “Select all matching” with a filter."
   ],
   "views/studio/sounds/studioSoundsFilters.ts": [
     "Tahti audio"
