@@ -110,6 +110,45 @@ describe('PlayableAmbientTrackList during playback', () => {
   });
 });
 
+describe('PlayableAmbientTrackList initialLimit', () => {
+  const rowCount = () =>
+    screen.queryAllByRole('button', { name: /^Seek Track / }).length;
+
+  it('renders the first rows and reveals the rest on Show more', async () => {
+    await renderWithRouter(
+      <PlayableAmbientTrackList items={items} initialLimit={8} />,
+    );
+    expect(rowCount()).toBe(8);
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Show 12 more tracks' }),
+    );
+
+    expect(rowCount()).toBe(ROWS);
+    expect(screen.queryByTestId('track-list-show-more')).toBeNull();
+  });
+
+  it('shows no control when the list already fits', async () => {
+    await renderWithRouter(
+      <PlayableAmbientTrackList items={items} initialLimit={ROWS} />,
+    );
+    expect(rowCount()).toBe(ROWS);
+    expect(screen.queryByTestId('track-list-show-more')).toBeNull();
+  });
+
+  it('filters across every track, not just the visible ones', async () => {
+    await renderWithRouter(
+      <PlayableAmbientTrackList items={items} initialLimit={8} filterable />,
+    );
+    fireEvent.change(screen.getByRole('searchbox'), {
+      target: { value: 'Track 19' },
+    });
+
+    expect(screen.getByRole('button', { name: 'Seek Track 19' })).toBeTruthy();
+    expect(screen.queryByTestId('track-list-show-more')).toBeNull();
+  });
+});
+
 describe('PlayableAmbientTrackList row actions', () => {
   afterEach(() => {
     cleanup();
