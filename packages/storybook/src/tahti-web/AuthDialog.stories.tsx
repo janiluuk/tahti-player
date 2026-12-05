@@ -1,4 +1,8 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
+import {
+  clearMockMailbox,
+  issueMockVerification,
+} from '@tahti-web/api/mock-mailbox';
 import { AuthDialog } from '@tahti-web/components/AuthDialog';
 import { useAuthModalStore } from '@tahti-web/stores/authModalStore';
 import { useAuthStore } from '@tahti-web/stores/authStore';
@@ -169,13 +173,17 @@ export const TwoFactorChallenge: Story = {
 export const RegistrationSuccess: Story = {
   decorators: [
     (Story) => {
+      clearMockMailbox();
       useAuthStore.setState({
         user: null,
         hydrated: true,
         loading: false,
         error: null,
         totpChallengeId: null,
-        register: async () => 'Registration successful',
+        register: async ({ email }) => {
+          issueMockVerification(email);
+          return 'Registration successful';
+        },
       });
       useAuthModalStore.setState({ isOpen: true, mode: 'join' });
       return <Story />;
@@ -211,7 +219,9 @@ export const RegistrationSuccess: Story = {
         'If join@example.com still needs verifying, a new link is on its way.',
       ),
     ).toBeVisible();
-    await expect(success.getByRole('button', { name: 'Close' })).toBeVisible();
+    await expect(
+      success.getByText('Close', { selector: 'button' }),
+    ).toBeVisible();
   },
 };
 
