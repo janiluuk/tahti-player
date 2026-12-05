@@ -10,12 +10,12 @@ out, 1440×900, Chromium, cold cache) with `/`, `/discover`, `/channel/yaniho`,
 
 ## Measured before
 
-| Page | Requests | Transfer | Notes |
-| ---- | -------- | -------- | ----- |
-| `/` | 236 | 2.3 MB | 1.0 MB images (default covers 800 px shown at 64–160 px), hls.js 181 KB gz, Library + charts 150 KB gz from idle prefetch, 2,768 DOM elements, 24 eager images below the fold |
-| `/discover` | 97 | 2.7 MB | 1.8 MB images; artist avatars 800 px shown at 16 px |
-| `/channel/yaniho` | 164 | 1.8 MB | profile JSON 98.6 KB gz; collection covers presigned (no cache, no small copy) |
-| `/library` | 135 | 1.1 MB | recharts (93 KB gz) loaded for the Favorites tab |
+| Page              | Requests | Transfer | Notes                                                                                                                                                                         |
+| ----------------- | -------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`               | 236      | 2.3 MB   | 1.0 MB images (default covers 800 px shown at 64–160 px), hls.js 181 KB gz, Library + charts 150 KB gz from idle prefetch, 2,768 DOM elements, 24 eager images below the fold |
+| `/discover`       | 97       | 2.7 MB   | 1.8 MB images; artist avatars 800 px shown at 16 px                                                                                                                           |
+| `/channel/yaniho` | 164      | 1.8 MB   | profile JSON 98.6 KB gz; collection covers presigned (no cache, no small copy)                                                                                                |
+| `/library`        | 135      | 1.1 MB   | recharts (93 KB gz) loaded for the Favorites tab                                                                                                                              |
 
 Initial JS for `/`: 538 KB gz of a 560 KB budget (shell 371, en catalog 165).
 
@@ -29,6 +29,7 @@ Initial JS for `/`: 538 KB gz of a 560 KB budget (shell 371, en catalog 165).
 - [x] Idle prefetch: Studio Home only for signed-in visitors; route and hls.js prefetch skipped on Save-Data and 2G/3G (`lib/networkHints.ts`).
 - [x] One `/api/auth/me` on boot instead of two (rehydrate and AppShell share the in-flight refresh).
 - [x] Radio "now playing": a 404 (no parser for that programme page) is remembered for the session instead of re-asked every 20 s.
+- [x] hls.js (181 KB gz) is no longer idle-prefetched: it loads on hover/focus of a radio item or the channel stage play button (`RadioListItem`, `ChannelStagePlayer`), or when the queue's current track is HLS (`AudioEngine`). `scheduleIdleHlsPrefetch` removed (0.0.521).
 - [x] `/events` redirects to Discover → Events (was a 404).
 - [x] nginx: unhashed images (and `.ico`) `max-age=86400, stale-while-revalidate=604800` (was 3600); `theme-boot.js` `max-age=600, stale-while-revalidate=86400` (had none); gzip for XML and plain text.
 
@@ -46,7 +47,6 @@ Initial JS for `/`: 538 KB gz of a 560 KB budget (shell 371, en catalog 165).
 
 - [ ] English `web` catalog is 165 KB gz of the 538 KB first load (31%); same item as "split the en `web` namespace" in [ci-performance-audit.md](ci-performance-audit.md).
 - [ ] `motion` is ~40 KB gz of the shell. `LazyMotion` + `m.*` with `domMax` loaded async would move it off first load, but `m` without features renders the initial state (opacity 0), so the provider must wrap the app, every Storybook story and the test wrappers first (19 files use `motion`; `CardsRowItemMotion` needs `layout`).
-- [ ] hls.js (181 KB gz) is still idle-prefetched for every MSE-browser visitor on a fast connection; could wait for a live channel on screen or a hover (`RadioListItem` and `ChannelStagePlayer` already prefetch on intent).
 - [~] Home is 2,768 DOM elements (New tracks ~1,050, Trending ~470). `content-visibility` was rejected: paint containment clips the offset card shadows. Shipped in 0.0.523: New tracks renders 12 rows with Show more (`PlayableAmbientTrackList` `initialLimit`; the filter still searches all). Left: re-measure the DOM count and cap Trending the same way if it is still heavy.
 - [ ] Cards (160 CSS px) load the 640 px copy; a 320/384 px rendition from `@tahti/images` would roughly halve card image bytes.
 - [ ] `theme-boot.js` blocks first paint; inlining it needs a CSP hash in `nginx.conf` and `index.html`.
