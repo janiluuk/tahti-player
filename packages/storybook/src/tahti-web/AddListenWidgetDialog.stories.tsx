@@ -34,6 +34,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const AddFromLink: Story = {
+  beforeEach: () => {
+    useAuthStore.setState({ user: null });
+  },
   play: async ({ canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', {
@@ -64,6 +67,9 @@ export const AddFromLink: Story = {
 };
 
 export const SpotifyArtistAndAlbumError: Story = {
+  beforeEach: () => {
+    useAuthStore.setState({ user: null });
+  },
   play: async ({ canvasElement }) => {
     await userEvent.click(
       within(canvasElement).getByRole('button', {
