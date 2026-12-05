@@ -8,6 +8,11 @@ import {
 } from './auth-session-client';
 import { requestJson } from './client-request';
 import { apiBase } from './http';
+import {
+  confirmMockVerification,
+  issueMockVerification,
+  mockAccountNeedsVerification,
+} from './mock-mailbox';
 import { mockFixture, type PasswordLinkInfo } from './mock-overrides';
 import {
   buildMockLoginUser,
@@ -114,7 +119,7 @@ export async function loginRequest(
   | { ok: false; error: string; code?: LoginErrorCode; mock?: boolean }
 > {
   if (isForceMock()) {
-    if (email.includes('+unverified')) {
+    if (email.includes('+unverified') || mockAccountNeedsVerification(email)) {
       return {
         ok: false,
         error: MOCK_UNVERIFIED_LOGIN_ERROR,
@@ -312,10 +317,12 @@ export async function registerRequest(input: {
     }
 > {
   if (isForceMock()) {
+    issueMockVerification(input.email);
     return {
       ok: true,
-      message:
-        'Mock registration OK — verify is skipped offline. You can log in with any password.',
+      message: i18n.t('web:auth.registrationSuccessDescription', {
+        email: input.email,
+      }),
     };
   }
   try {
@@ -381,9 +388,29 @@ export async function verifyEmailRequest(
 > {
   if (isForceMock()) {
     const mockError = MOCK_VERIFY_ERRORS[token];
-    return mockError
-      ? { ok: false, error: mockError, reason: classifyVerifyError(mockError) }
-      : { ok: true, message: 'Mock verify OK' };
+    if (mockError) {
+      return {
+        ok: false,
+        error: mockError,
+        reason: classifyVerifyError(mockError),
+      };
+    }
+    const confirmed = confirmMockVerification(token);
+    if (confirmed === 'used') {
+      return {
+        ok: false,
+        error: 'Token already used',
+        reason: 'alreadyVerified',
+      };
+    }
+    if (confirmed === 'missing') {
+      return {
+        ok: false,
+        error: 'Token expired',
+        reason: 'invalid',
+      };
+    }
+    return { ok: true, message: 'Mock verify OK' };
   }
   try {
     const { data } = await requestJson<{ message: string }>(

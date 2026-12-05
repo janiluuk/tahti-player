@@ -1,5 +1,9 @@
 import { webT } from '../lib/webT';
 import { requestJson } from './client-request';
+import {
+  issueMockVerification,
+  mockAccountNeedsVerification,
+} from './mock-mailbox';
 import { mockFixture } from './mock-overrides';
 import {
   listMockPurchases,
@@ -167,6 +171,9 @@ export async function resendVerificationEmail(
   hcaptchaToken?: string,
 ): Promise<{ ok: true; message: string } | { ok: false; error: string }> {
   if (isForceMock()) {
+    if (mockAccountNeedsVerification(email)) {
+      issueMockVerification(email);
+    }
     return {
       ok: true,
       message: webT()('membershipApiLeftovers.mockVerificationSent'),

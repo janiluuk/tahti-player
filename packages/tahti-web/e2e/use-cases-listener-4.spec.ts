@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-import { signIn } from './helpers/auth';
+import {
+  openRegistrationEmail,
+  signIn,
+  verifiedEmailLogIn,
+} from './helpers/auth';
 
 test('a new listener signs up, signs in and has no Studio or channel prompt', async ({
   page,
@@ -16,21 +20,13 @@ test('a new listener signs up, signs in and has no Studio or channel prompt', as
   await join.getByLabel('Password', { exact: true }).fill(password);
   await join.getByLabel('Confirm password').fill(password);
   await join.getByRole('button', { name: 'Create account' }).click();
-
+  await openRegistrationEmail(page);
+  await verifiedEmailLogIn(page).click();
+  const logIn = page.getByRole('dialog', { name: /Log in|Sign in/i });
+  await logIn.getByLabel('Email').fill(email);
+  await logIn.getByLabel('Password', { exact: true }).fill(password);
+  await logIn.getByRole('button', { name: 'Sign in' }).click();
   const signedIn = page.getByRole('button', { name: /^Signed in as/ });
-  // Mock join ends on "Check your email" with a Sign in action that opens
-  // the Log in form (title is "Log in", submit is still "Sign in").
-  const continueSignIn = page
-    .getByRole('dialog')
-    .getByRole('button', { name: 'Sign in' });
-  await expect(signedIn.or(continueSignIn)).toBeVisible();
-  if (await continueSignIn.isVisible()) {
-    await continueSignIn.click();
-    const logIn = page.getByRole('dialog', { name: /Log in|Sign in/i });
-    await logIn.getByLabel('Email').fill(email);
-    await logIn.getByLabel('Password', { exact: true }).fill(password);
-    await logIn.getByRole('button', { name: 'Sign in' }).click();
-  }
   await expect(signedIn).toBeVisible();
 
   await page.goto('/');
