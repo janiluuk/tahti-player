@@ -55,6 +55,7 @@ export const createFramerMotionMock = (mod: typeof import('motion/react')) => {
   return {
     ...mod,
     motion,
+    m: motion,
     AnimatePresence,
     MotionConfig,
     useReducedMotion: () => true,
