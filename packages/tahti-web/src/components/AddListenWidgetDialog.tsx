@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import {
   ArrowLeftIcon,
   ChevronDownIcon,
@@ -31,6 +32,7 @@ import {
   resolveListenerWidgetInput,
   type ListenerWidgetType,
 } from '../content/listenerWidgets';
+import { markListenConnectReturn } from '../lib/listenConnectReturn';
 import { isHttpUrl } from '../lib/parseRss';
 import { useAuthStore } from '../stores/authStore';
 import {
@@ -180,18 +182,34 @@ async function resolvePastedTitle(
   return null;
 }
 
-function readOauthReturnService(): ListenerWidgetType | null {
+type OauthReturn = { service: ListenerWidgetType; status: string };
+
+function readOauthReturn(): OauthReturn | null {
   if (typeof window === 'undefined') {
     return null;
   }
   const params = new URLSearchParams(window.location.search);
   const spotify = params.get('spotify');
   const sc = params.get('sc');
-  if (spotify === 'connected' || sc === 'connected') {
-    const id = spotify === 'connected' ? 'spotify' : 'soundcloud';
-    return LISTENER_WIDGET_TYPES.find((service) => service.id === id) ?? null;
+  const id = spotify ? 'spotify' : sc ? 'soundcloud' : null;
+  const service = LISTENER_WIDGET_TYPES.find((entry) => entry.id === id);
+  if (!service) {
+    return null;
   }
-  return null;
+  return { service, status: (spotify ?? sc) as string };
+}
+
+function oauthReturnError(
+  status: string,
+  service: string,
+  t: TFunction<'web'>,
+): string | null {
+  if (status === 'connected') {
+    return null;
+  }
+  return status === 'login'
+    ? t('addListenWidget.connectLogin', { service })
+    : t('addListenWidget.connectFailed', { service });
 }
 
 function clearOauthReturnParams() {
@@ -238,15 +256,18 @@ export function AddListenWidgetDialog() {
   const [pasteOpen, setPasteOpen] = useState(false);
 
   useEffect(() => {
-    const returned = readOauthReturnService();
-    if (!returned || !signedIn) {
+    const returned = readOauthReturn();
+    if (!returned || (!signedIn && returned.status === 'connected')) {
       return;
     }
     clearOauthReturnParams();
-    setType(returned);
+    const failure = oauthReturnError(returned.status, returned.service.name, t);
+    setType(returned.service);
+    setPasteOpen(Boolean(failure));
+    setError(failure);
     setView('playlist');
     setIsOpen(true);
-  }, [signedIn]);
+  }, [signedIn, t]);
 
   useEffect(() => {
     if (!type || !signedIn) {
@@ -362,6 +383,12 @@ export function AddListenWidgetDialog() {
   };
 
   const listFirst = type ? PICK_FIRST.has(type.id) : false;
+  const ownList = own ?? [];
+  const hasOwn = ownList.length > 0;
+  const loadingOwn = listFirst && signedIn && own === null;
+  const showPaste = !listFirst || pasteOpen || (!hasOwn && !loadingOwn);
+  const emptyOwn =
+    listFirst && signedIn && own !== null && !hasOwn && connect?.connected;
 
   return (
     <>
@@ -479,7 +506,37 @@ export function AddListenWidgetDialog() {
               {t('addListenWidget.back')}
             </Button>
             <div className="mt-2 flex flex-col gap-3">
-              {listFirst && connect && !connect.connected ? (
+              {listFirst && !signedIn ? (
+                <p
+                  className="text-foreground-secondary text-sm"
+                  data-testid="add-listen-widget-signin"
+                >
+                  {t('addListenWidget.signInHint', { service: type.name })}{' '}
+                  <Link to="/login" className="underline" onClick={close}>
+                    {t('addListenWidget.signIn')}
+                  </Link>
+                </p>
+              ) : null}
+              {loadingOwn ? (
+                <p
+                  role="status"
+                  className="text-foreground-secondary text-sm"
+                  data-testid="add-listen-widget-loading"
+                >
+                  {t('addListenWidget.loadingPlaylists', {
+                    service: type.name,
+                  })}
+                </p>
+              ) : null}
+              {emptyOwn ? (
+                <p
+                  className="text-foreground-secondary text-sm"
+                  data-testid="add-listen-widget-empty"
+                >
+                  {t('addListenWidget.noPlaylists', { service: type.name })}
+                </p>
+              ) : null}
+              {listFirst && signedIn && connect && !connect.connected ? (
                 <div
                   className="flex flex-col gap-2"
                   data-testid="add-listen-widget-connect"
@@ -492,6 +549,7 @@ export function AddListenWidgetDialog() {
                   {connect.oauthUrl ? (
                     <ButtonAnchor
                       href={connect.oauthUrl}
+                      onClick={() => markListenConnectReturn(type.id)}
                       data-testid="add-listen-widget-connect-link"
                     >
                       {t('addListenWidget.connect', {
@@ -499,7 +557,7 @@ export function AddListenWidgetDialog() {
                       })}
                     </ButtonAnchor>
                   ) : (
-                    <p role="alert" className="text-accent-red-strong text-sm">
+                    <p className="text-foreground-secondary text-sm">
                       {t('addListenWidget.notConfigured', {
                         service: type.name,
                       })}
@@ -508,7 +566,7 @@ export function AddListenWidgetDialog() {
                 </div>
               ) : null}
 
-              {listFirst && own && own.length > 0 ? (
+              {listFirst && hasOwn ? (
                 <section className="flex flex-col gap-1">
                   <h3 className="text-foreground-secondary text-xs font-semibold tracking-wide uppercase">
                     {type.id === 'spotify'
@@ -517,7 +575,7 @@ export function AddListenWidgetDialog() {
                           service: type.name,
                         })}
                   </h3>
-                  {own.length > 6 ? (
+                  {ownList.length > 6 ? (
                     <Input
                       label={t('addListenWidget.filterPlaylists')}
                       value={filter}
@@ -556,7 +614,7 @@ export function AddListenWidgetDialog() {
                 </section>
               ) : null}
 
-              {listFirst ? (
+              {listFirst && hasOwn ? (
                 <Button
                   variant="text"
                   size="sm"
@@ -574,7 +632,7 @@ export function AddListenWidgetDialog() {
                 </Button>
               ) : null}
 
-              {!listFirst || pasteOpen ? (
+              {showPaste ? (
                 <>
                   <Input
                     label={
