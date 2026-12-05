@@ -197,7 +197,12 @@ export const RegistrationSuccess: Story = {
     await expect(
       success.getByText(/We sent a verification link to join@example.com/),
     ).toBeVisible();
-    await expect(success.getByText(/Mock registration is ready/)).toBeVisible();
+    await expect(
+      success.getByText(/keeps the confirmation link here/),
+    ).toBeVisible();
+    await expect(
+      success.getByRole('link', { name: 'Open the confirmation link' }),
+    ).toBeVisible();
     await userEvent.click(
       success.getByRole('button', { name: 'Resend verification email' }),
     );
@@ -206,9 +211,7 @@ export const RegistrationSuccess: Story = {
         'If join@example.com still needs verifying, a new link is on its way.',
       ),
     ).toBeVisible();
-    await expect(
-      success.getByText('Close', { selector: 'button' }),
-    ).toBeVisible();
+    await expect(success.getByRole('button', { name: 'Close' })).toBeVisible();
   },
 };
 

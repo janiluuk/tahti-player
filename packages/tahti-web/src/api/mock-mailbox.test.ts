@@ -68,4 +68,10 @@ describe('mock verification mail', () => {
       loginRequest('artist@tahti.live', 'demo-password'),
     ).resolves.toMatchObject({ ok: true });
   });
+
+  it('keeps the Storybook fixture token working', async () => {
+    await expect(
+      verifyEmailRequest('mock-verify-token'),
+    ).resolves.toMatchObject({ ok: true });
+  });
 });

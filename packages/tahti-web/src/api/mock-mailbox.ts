@@ -75,7 +75,7 @@ export function confirmMockVerification(
   const box = { ...load() };
   const hit = Object.entries(box).find(([, entry]) => entry.token === token);
   if (!hit) {
-    return token.startsWith('mock-verify-') ? 'missing' : 'untracked';
+    return /^mock-verify-.+-[a-z0-9]{8}$/.test(token) ? 'missing' : 'untracked';
   }
   const [email, entry] = hit;
   if (entry.verified) {
