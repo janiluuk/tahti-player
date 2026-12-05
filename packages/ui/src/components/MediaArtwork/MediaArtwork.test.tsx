@@ -412,6 +412,31 @@ describe('MediaArtwork renditions', () => {
     );
   });
 
+  it('tries the 640 copy when a 384 copy is missing, then the original', () => {
+    renderWith(
+      <MediaArtwork
+        src="https://media.example/a.jpg"
+        alt="A"
+        renditionWidth={384}
+        imageReveal={false}
+      />,
+    );
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      'https://media.example/a.jpg.w384.webp',
+    );
+    fireEvent.error(screen.getByRole('img'));
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      'https://media.example/a.jpg.w640.webp',
+    );
+    fireEvent.error(screen.getByRole('img'));
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      'https://media.example/a.jpg',
+    );
+  });
+
   it('keeps URLs the provider does not map', () => {
     renderWith(
       <MediaArtwork
