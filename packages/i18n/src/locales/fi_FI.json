@@ -1660,6 +1660,8 @@
       "noTracksYet": "Ei kappaleita vielä.",
       "noTracksMatch": "Mikään kappale ei vastaa hakua “{{query}}”.",
       "filterTracks": "Suodata kappaleita",
+      "showMoreTracks_one": "Näytä {{count}} kappale lisää",
+      "showMoreTracks_other": "Näytä {{count}} kappaletta lisää",
       "visibilityPublic": "Julkinen",
       "collectionTitle": "Otsikko",
       "collectionGenres": "Genret",

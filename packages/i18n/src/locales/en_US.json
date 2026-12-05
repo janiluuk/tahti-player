@@ -1660,6 +1660,8 @@
       "noTracksYet": "No tracks yet.",
       "noTracksMatch": "No tracks match “{{query}}”.",
       "filterTracks": "Filter tracks",
+      "showMoreTracks_one": "Show {{count}} more track",
+      "showMoreTracks_other": "Show {{count}} more tracks",
       "visibilityPublic": "Public",
       "collectionTitle": "Title",
       "collectionGenres": "Genres",

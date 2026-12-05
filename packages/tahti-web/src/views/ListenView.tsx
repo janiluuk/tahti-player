@@ -59,6 +59,8 @@ import {
 import { usePlayerStore } from '../stores/playerStore';
 import { useStationHealthStore } from '../stores/stationHealthStore';
 
+const NEW_TRACKS_INITIAL_ROWS = 12;
+
 type OnAirRowItem = { id: string; title: string; channel: OnAirChannel };
 
 /** The stored order first; blocks it doesn't know (new sections, widgets
@@ -286,6 +288,7 @@ export function ListenView() {
               heading={t('listen.newTracks')}
               initialView="list"
               filterable
+              initialLimit={NEW_TRACKS_INITIAL_ROWS}
               className="sm:border-border/40 sm:bg-background-secondary/40 sm:rounded-[var(--radius-card)] sm:border sm:p-3"
               playAll
               getTrackMeta={latestTrackMeta}
