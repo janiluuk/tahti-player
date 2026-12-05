@@ -15,7 +15,6 @@ import {
   loadHls,
   prefersNativeHls,
   prefetchHls,
-  scheduleIdleHlsPrefetch,
 } from '../lib/hlsLoader';
 import { mediaSessionArtwork } from '../lib/mediaSessionArtwork';
 import { getNativeLibrary } from '../lib/nativeLibrary';
@@ -102,8 +101,6 @@ export function AudioEngine() {
     () => (current ? playableFromQueueItem(current) : null),
     [current],
   );
-
-  useEffect(() => scheduleIdleHlsPrefetch(), []);
 
   useEffect(() => {
     setAudioElement(audioRef.current);

@@ -40,13 +40,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.520',
+    version: '0.0.522',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
           'Listen and Library open with much less to download: track rows load small copies of the default covers and radio logos instead of full-size pictures, covers further down a list wait until you scroll to them, and Library only fetches the listening charts when you open History. On a slow or data-saving connection Tahti no longer preloads pages in the background.',
+          'Tahti no longer downloads its live-stream player in the background for every visitor: it loads when you hover a radio station or a live channel’s play button, or start a stream, so pages open lighter and stay out of the way of what you came to see.',
           'Typing tahti.live/events takes you straight to Discover → Events.',
           'Adding a Spotify or SoundCloud playlist to Listen is one tap after you connect the account: your playlists appear in Add widget, and a paste link still works with the name filled in for you.',
           'Discover → Events fills up with hundreds of upcoming concerts and gigs in Helsinki, Espoo and Vantaa, picked up every night from the cities’ own event calendars. Each one says which calendar it came from and links to the organiser’s page for tickets.',
