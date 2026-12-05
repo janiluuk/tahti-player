@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 import {
   MediaArtworkDefaultProvider,
   MediaArtworkRenditionProvider,
+  MotionProvider,
 } from '@tahti-player/ui';
 
 import { AppErrorBoundary } from './components/AppErrorBoundary';
@@ -29,13 +30,15 @@ import { usePlayerStore } from './stores/playerStore';
 export function TahtiApp() {
   return (
     <AppErrorBoundary>
-      <MediaArtworkDefaultProvider value={defaultArtworkUrl}>
-        <MediaArtworkRenditionProvider value={mediaArtworkRendition}>
-          <WebUiLabelsProvider>
-            <RouterProvider router={router} />
-          </WebUiLabelsProvider>
-        </MediaArtworkRenditionProvider>
-      </MediaArtworkDefaultProvider>
+      <MotionProvider>
+        <MediaArtworkDefaultProvider value={defaultArtworkUrl}>
+          <MediaArtworkRenditionProvider value={mediaArtworkRendition}>
+            <WebUiLabelsProvider>
+              <RouterProvider router={router} />
+            </WebUiLabelsProvider>
+          </MediaArtworkRenditionProvider>
+        </MediaArtworkDefaultProvider>
+      </MotionProvider>
     </AppErrorBoundary>
   );
 }

@@ -1,5 +1,5 @@
 import { DialogPanel, Dialog as HeadlessDialog } from '@headlessui/react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import React, { FC, PropsWithChildren } from 'react';
 
 import { cn } from '../../utils';
@@ -53,7 +53,7 @@ export const DialogRoot: FC<DialogRootProps> = ({
                   : 'pointer-events-none fixed inset-0 flex items-center justify-center p-4'
               }
             >
-              <motion.div
+              <m.div
                 className={
                   fullScreen
                     ? 'pointer-events-auto flex h-full w-full flex-col'
@@ -80,7 +80,7 @@ export const DialogRoot: FC<DialogRootProps> = ({
                   {children}
                   {showCloseButton ? <DialogXClose /> : null}
                 </DialogPanel>
-              </motion.div>
+              </m.div>
             </div>
           </HeadlessDialog>
         )}

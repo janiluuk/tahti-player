@@ -1,5 +1,5 @@
 import { TabPanel } from '@headlessui/react';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { FC, PropsWithChildren } from 'react';
 
 import { useSkipEnterMotion } from '../../hooks/useSkipEnterMotion';
@@ -26,14 +26,14 @@ export const TabsPanel: FC<TabsPanelProps> = ({ children, className }) => {
         className,
       )}
     >
-      <motion.div
+      <m.div
         className="h-full"
         initial={reducedMotion ? false : { opacity: 0, y: 4 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.14, ease: 'easeOut' }}
       >
         <ScrollableArea>{children}</ScrollableArea>
-      </motion.div>
+      </m.div>
     </TabPanel>
   );
 };

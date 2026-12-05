@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { FC, ReactNode, SyntheticEvent, useState } from 'react';
 
 import { useSkipEnterMotion } from '../../hooks/useSkipEnterMotion';
@@ -95,7 +95,7 @@ const ImageRevealContent: FC<ImageRevealProps> = ({
             decoding={decoding}
           />
         ) : (
-          <motion.img
+          <m.img
             key={src}
             src={src}
             srcSet={srcSet}
@@ -130,7 +130,7 @@ const ImageRevealContent: FC<ImageRevealProps> = ({
           </div>
         ) : (
           <AnimatePresence initial>
-            <motion.div
+            <m.div
               key="image-reveal-placeholder"
               className="pointer-events-none absolute inset-0 flex items-center justify-center"
               initial={{ opacity: 0.5 }}
@@ -139,7 +139,7 @@ const ImageRevealContent: FC<ImageRevealProps> = ({
               transition={{ duration: 0.25 }}
             >
               {placeholder}
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         ))}
     </div>
