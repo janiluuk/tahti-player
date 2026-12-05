@@ -59,6 +59,14 @@ if (typeof globalThis.sessionStorage === 'undefined') {
 
 setupDomMocks();
 
+// Components use the lazy `m` factory, which renders its `initial` state
+// (opacity 0) until a LazyMotion provider has loaded features. Tests render
+// components without TahtiApp's provider, so alias `m` to the full `motion`.
+vi.mock('motion/react', async (importOriginal) => {
+  const mod = await importOriginal<typeof import('motion/react')>();
+  return { ...mod, m: mod.motion };
+});
+
 // The app loads admin and studio strings with their route chunks; tests render
 // those views directly.
 await loadAdminNamespace();

@@ -13,7 +13,7 @@ import {
   UsersIcon,
   UsersRoundIcon,
 } from 'lucide-react';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useTranslation, type ParseKeys } from '@tahti-player/i18n';
@@ -689,7 +689,7 @@ export function DiscoverView() {
             {columnWidgets.map((id, index) => {
               const widgetData = data[id];
               return (
-                <motion.div
+                <m.div
                   key={id}
                   data-widget-id={id}
                   className="min-w-0"
@@ -752,7 +752,7 @@ export function DiscoverView() {
                       ) : undefined
                     }
                   />
-                </motion.div>
+                </m.div>
               );
             })}
             <DiscoverPartiesRow />

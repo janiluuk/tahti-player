@@ -4,7 +4,7 @@ import {
   PopoverPanel,
   PopoverPanelProps,
 } from '@headlessui/react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { FC, ReactElement, ReactNode } from 'react';
 
 import { cn } from '../../utils';
@@ -63,7 +63,7 @@ const PopoverImpl: FC<PopoverProps> = ({
                 )}
                 <PopoverPanel
                   static
-                  as={motion.div}
+                  as={m.div}
                   initial={{ opacity: 0, y: 4, scale: 0.98 }}
                   animate={{ opacity: 1, y: 8, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.98 }}

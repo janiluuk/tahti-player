@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import { forwardRef, type ReactNode } from 'react';
 
 import { cn } from '../../utils';
@@ -21,7 +21,7 @@ export const CardsRowItemMotion = forwardRef<
   ref,
 ) {
   const reduceMotion = useReducedMotion();
-  const MotionTag = as === 'li' ? motion.li : motion.div;
+  const MotionTag = as === 'li' ? m.li : m.div;
 
   return (
     <MotionTag
