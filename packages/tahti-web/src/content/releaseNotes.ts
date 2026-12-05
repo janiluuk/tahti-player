@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.520',
+    version: '0.0.524',
     sections: [
       {
         id: 'listen',
@@ -120,6 +120,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'On an artist’s page, open their followers and switch to Following to see who they follow.',
           'On an event page, tap the host’s name to go straight to their channel or profile.',
           'Event, party, show and radio times use the 24-hour clock in every language, so 18:00 reads the same in English and Finnish.',
+          'Tahti paints its first screen sooner: your saved colours and light or dark mode apply without waiting on a separate download, so a slow connection no longer holds the page blank.',
         ],
       },
       {

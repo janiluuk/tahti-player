@@ -19,7 +19,7 @@ out, 1440×900, Chromium, cold cache) with `/`, `/discover`, `/channel/yaniho`,
 
 Initial JS for `/`: 538 KB gz of a 560 KB budget (shell 371, en catalog 165).
 
-## Done (tahti-web 0.0.520)
+## Done (tahti-web 0.0.520 – 0.0.524)
 
 - [x] Default covers ship 256 and 640 px copies (`public/artwork-presets/*.w256|w640.webp`); `imageRenditionUrl` maps the bundled presets, and `MediaArtwork` runs its default artwork through the rendition mapper too. Home page presets 768 KB → 97 KB (rows) / 428 KB (cards).
 - [x] Radio logos 256 px WebP (Radio Helsinki 773 KB → 17 KB); the old `.png`/`.jpg` paths stay, downsized, for the API preset rows that still point at them.
@@ -31,6 +31,7 @@ Initial JS for `/`: 538 KB gz of a 560 KB budget (shell 371, en catalog 165).
 - [x] Radio "now playing": a 404 (no parser for that programme page) is remembered for the session instead of re-asked every 20 s.
 - [x] `/events` redirects to Discover → Events (was a 404).
 - [x] nginx: unhashed images (and `.ico`) `max-age=86400, stale-while-revalidate=604800` (was 3600); `theme-boot.js` `max-age=600, stale-while-revalidate=86400` (had none); gzip for XML and plain text.
+- [x] `theme-boot.js` no longer blocks first paint (0.0.524): a Vite `transformIndexHtml` plugin (`src/lib/themeBootInline.ts`) inlines `public/theme-boot.js` into `index.html`, and `$tahti_csp` in `deploy/nginx.conf` allows it by `'sha256-…'` (no `'unsafe-inline'`). `themeBootInline.test.ts` fails when the file and the hash drift apart. The file stays in `public/` and keeps its nginx location for documents cached from before the inline.
 
 ## Flagged: tahti-org / infra
 
@@ -49,4 +50,3 @@ Initial JS for `/`: 538 KB gz of a 560 KB budget (shell 371, en catalog 165).
 - [ ] hls.js (181 KB gz) is still idle-prefetched for every MSE-browser visitor on a fast connection; could wait for a live channel on screen or a hover (`RadioListItem` and `ChannelStagePlayer` already prefetch on intent).
 - [ ] Home is 2,768 DOM elements (New tracks ~1,050, Trending ~470). `content-visibility` on the blocks was tried on paper and rejected: paint containment clips the offset card shadows. A shorter New tracks list with Show more is the safer cut.
 - [ ] Cards (160 CSS px) load the 640 px copy; a 320/384 px rendition from `@tahti/images` would roughly halve card image bytes.
-- [ ] `theme-boot.js` blocks first paint; inlining it needs a CSP hash in `nginx.conf` and `index.html`.
