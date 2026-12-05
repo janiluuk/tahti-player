@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Badge, Card, CardsRow } from '@tahti-player/ui';
+import { Badge, Button, Card, CardsRow } from '@tahti-player/ui';
 
 import { fetchSmartLink, type FetchMeta } from '../../api/client';
 import { fetchTahtiSelects, fetchTopTracks } from '../../api/discover';
@@ -123,6 +123,9 @@ const renderTrack = ({ track, rank }: TrackRowItem) => (
 );
 
 const loadSelects = () => fetchTahtiSelects();
+const TRENDING_MAX_ITEMS = 12;
+const TRENDING_INITIAL_ITEMS = 6;
+
 const loadTrending = () =>
   fetchTopTracks('week', 'desc', { genres: [], contentTypes: [] });
 const loadReleases = () => fetchLatestReleases(12);
@@ -164,14 +167,19 @@ export function TrendingRow() {
   const { t } = useTranslation('web');
   const rowLabels = useRowLabels();
   const trending = useSection('listen:trending', loadTrending);
-  const items: TrackRowItem[] = trending.data
-    .slice(0, 12)
-    .map((track, index) => ({
-      id: track.id,
-      title: track.title,
-      track,
-      rank: index + 1,
-    }));
+  const [expanded, setExpanded] = useState(false);
+  const ranked = trending.data.slice(0, TRENDING_MAX_ITEMS);
+  const hiddenCount = expanded
+    ? 0
+    : Math.max(0, ranked.length - TRENDING_INITIAL_ITEMS);
+  const items: TrackRowItem[] = (
+    expanded ? ranked : ranked.slice(0, TRENDING_INITIAL_ITEMS)
+  ).map((track, index) => ({
+    id: track.id,
+    title: track.title,
+    track,
+    rank: index + 1,
+  }));
   return (
     <ListenSection
       data-testid="listen-trending"
@@ -190,6 +198,19 @@ export function TrendingRow() {
         labels={rowLabels}
         renderItem={renderTrack}
       />
+      {hiddenCount > 0 ? (
+        <div className="flex justify-center pt-3">
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            data-testid="trending-show-more"
+            onClick={() => setExpanded(true)}
+          >
+            {t('library.showMoreTracks', { count: hiddenCount })}
+          </Button>
+        </div>
+      ) : null}
     </ListenSection>
   );
 }

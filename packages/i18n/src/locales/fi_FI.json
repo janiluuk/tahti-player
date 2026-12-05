@@ -3424,24 +3424,6 @@
       "removeTitle": "Poistetaanko kohde?",
       "removeDescription": "Tämä poistaa tallennetun stream-avaimen."
     },
-    "studioFans": {
-      "title": "Fanit",
-      "subtitle": "Kaikki sinun ja tukijoidesi välillä: julkaisut, uutiskirje, jäsenyydet, kauppa, chat ja tulot.",
-      "ariaLabel": "Fanityökalut",
-      "tabChat": "Chat",
-      "postsTitle": "Julkaisut",
-      "postsDescription": "Päivitykset kanavasivullasi ja seuraajien syötteissä.",
-      "newsletterTitle": "Uutiskirje",
-      "newsletterDescription": "Lähetä julkaisu sähköpostitse tilanneille faneille.",
-      "membershipsTitle": "Jäsenyydet",
-      "membershipsDescription": "Kuukausittaiset tukitasot, joihin fanit voivat tilata.",
-      "storeTitle": "Kauppa",
-      "storeDescription": "Mitä myyt kanavasivullasi, ja kappaleiden myynti.",
-      "earningsTitle": "Tulot",
-      "earningsDescription": "Tilaajat, tilaukset, maksut, apurahat ja Stripe-tili.",
-      "grantAppealTitle": "Valita latausmerkinnästä",
-      "grantAppealDescription": "Vastaa latauksiasi koskevaan merkintään ja seuraa hallituksen päätöstä."
-    },
     "studioBranding": {
       "replaceGalleryTitle": "Korvataanko kaikki {{count}} nykyistä galleriakuvaa?",
       "replaceGalleryDescription": "Tämä lataus korvaa jokaisen nykyisen galleriakuvan.",

@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.523',
+    version: '0.0.526',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Trending this week on Listen opens with the top six tracks and a Show more button for the rest, so the home page loads and scrolls lighter on phones and older laptops.',
           'New tracks on Listen starts with a dozen fresh tracks and a Show more button for the rest, so the home page opens and scrolls lighter on phones and older laptops.',
           'Listen and Library open with much less to download: track rows load small copies of the default covers and radio logos instead of full-size pictures, covers further down a list wait until you scroll to them, and Library only fetches the listening charts when you open History. On a slow or data-saving connection Tahti no longer preloads pages in the background.',
           'Typing tahti.live/events takes you straight to Discover → Events.',

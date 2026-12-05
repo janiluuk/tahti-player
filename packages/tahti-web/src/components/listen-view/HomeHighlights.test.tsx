@@ -50,6 +50,27 @@ describe('HomeHighlights', () => {
     expect(ranks[1]).toHaveTextContent('Rank 2');
   });
 
+  it('shows six trending tracks first and the rest on Show more', async () => {
+    vi.spyOn(discover, 'fetchTopTracks').mockResolvedValue({
+      data: Array.from({ length: 10 }, (_, i) =>
+        track(`t${i}`, `Hit ${i + 1}`),
+      ),
+      meta: { source: 'api' },
+    });
+
+    await renderWithRouter(<TrendingRow />);
+
+    await screen.findByRole('link', { name: 'Hit 1' });
+    expect(screen.getAllByTestId('track-rank')).toHaveLength(6);
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Show 4 more tracks' }),
+    );
+
+    expect(screen.getAllByTestId('track-rank')).toHaveLength(10);
+    expect(screen.queryByTestId('trending-show-more')).toBeNull();
+  });
+
   it('plays a release from its card, shows its type pill and preserves its title link', async () => {
     usePlayerStore.setState(usePlayerStore.getInitialState());
     vi.spyOn(client, 'fetchSmartLink').mockResolvedValue({
