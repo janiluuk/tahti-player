@@ -339,6 +339,33 @@ describe('StudioGoLiveView steps', () => {
     );
   });
 
+  it.each([
+    ['show-info', 'Show info'],
+    ['recording', 'Recording'],
+    ['destinations', 'Destinations'],
+    ['green-room', 'Green room'],
+  ])(
+    'shows one panel heading for %s that matches its step name',
+    async (step, name) => {
+      await renderView(`/studio/go-live?step=${step}`);
+      const panel = screen.getByTestId(`go-live-step-${step}`);
+      const headings = within(panel).queryAllByRole('heading');
+      expect(headings.filter((h) => h.textContent === name)).toHaveLength(1);
+    },
+  );
+
+  it.each(['credentials', 'encoder'])(
+    'does not repeat a panel heading on the %s step',
+    async (step) => {
+      await renderView(`/studio/go-live?step=${step}`);
+      const panel = screen.getByTestId(`go-live-step-${step}`);
+      const texts = within(panel)
+        .queryAllByRole('heading')
+        .map((h) => h.textContent);
+      expect(new Set(texts).size).toBe(texts.length);
+    },
+  );
+
   it('keeps the stepper and offers Retry when show info fails to load', async () => {
     state.preflightFails = true;
     await renderView();
