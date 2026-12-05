@@ -5,6 +5,7 @@ import {
   resolveDashboardCallbackRedirect,
 } from '../lib/cutoverReturns';
 import { parseFanCheckoutReturnSearch } from '../lib/fanCheckoutReturn';
+import { takeListenConnectReturn } from '../lib/listenConnectReturn';
 import { resolveDashboardRedirect } from '../lib/prodPathRedirects';
 import { useAuthStore } from '../stores/authStore';
 import { appLayoutRoute, rootRoute } from './router-core';
@@ -56,8 +57,10 @@ export const embedUserColRoute = createRoute({
 export const listenAliasRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: '/listen',
-  beforeLoad: () => {
-    throw redirect({ to: '/' });
+  beforeLoad: ({ search }) => {
+    throw redirect({
+      href: appendSearchParams('/', search as Record<string, unknown>),
+    });
   },
 });
 
@@ -131,6 +134,10 @@ export const dashboardSplatAliasRoute = createRoute({
       const provider = importMatch[1];
       const statusKey = OAUTH_IMPORT_STATUS_KEYS[provider]!;
       const status = (search as Record<string, unknown>)[statusKey];
+      const listenReturn = takeListenConnectReturn(provider, status);
+      if (listenReturn) {
+        throw redirect({ href: listenReturn });
+      }
       throw redirect({
         to: '/settings/$section',
         params: { section: 'plugin-store' },
