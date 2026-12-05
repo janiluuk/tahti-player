@@ -383,7 +383,8 @@ export function AddListenWidgetDialog() {
   };
 
   const listFirst = type ? PICK_FIRST.has(type.id) : false;
-  const hasOwn = Boolean(own && own.length > 0);
+  const ownList = own ?? [];
+  const hasOwn = ownList.length > 0;
   const loadingOwn = listFirst && signedIn && own === null;
   const showPaste = !listFirst || pasteOpen || (!hasOwn && !loadingOwn);
   const emptyOwn =
@@ -574,7 +575,7 @@ export function AddListenWidgetDialog() {
                           service: type.name,
                         })}
                   </h3>
-                  {(own?.length ?? 0) > 6 ? (
+                  {ownList.length > 6 ? (
                     <Input
                       label={t('addListenWidget.filterPlaylists')}
                       value={filter}
