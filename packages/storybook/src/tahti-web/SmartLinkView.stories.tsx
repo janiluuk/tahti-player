@@ -9,6 +9,7 @@ import {
   LOCKED_TRACK_TITLE,
   MUSICBRAINZ_URL,
   RELEASE_TITLE,
+  richSmartLink,
   SMART_LINK_SLUG,
   smartLinkNoFooterData,
   smartLinkNoTargetsData,
@@ -219,5 +220,71 @@ export const NoStreamingTargets: Story = {
     const listenOn = within(canvas.getByRole('region', { name: 'Listen on' }));
     await expect(listenOn.getAllByRole('link')).toHaveLength(1);
     await expect(listenOn.getByRole('link', { name: 'Tahti' })).toBeVisible();
+  },
+};
+
+function withPageLayout(
+  layout: 'classic' | 'split' | 'immersive' | 'editorial',
+) {
+  return {
+    smartLink: (base: Parameters<typeof richSmartLink>[0]) => {
+      const data = richSmartLink(base);
+      return {
+        ...data,
+        release: { ...data.release, pageLayout: layout },
+      };
+    },
+  };
+}
+
+/** Wide split: cover and credits beside the track list on large screens. */
+export const LayoutSplit: Story = {
+  decorators: [withMockAuth(MOCK_USERS.listener)],
+  parameters: { mockData: withPageLayout('split') },
+  play: async ({ canvasElement }) => {
+    const canvas = await findRelease(canvasElement);
+    await expect(canvas.getByTestId('smart-link-page')).toHaveAttribute(
+      'data-layout',
+      'split',
+    );
+  },
+};
+
+/** Narrower stacked classic page. */
+export const LayoutClassic: Story = {
+  decorators: [withMockAuth(MOCK_USERS.listener)],
+  parameters: { mockData: withPageLayout('classic') },
+  play: async ({ canvasElement }) => {
+    const canvas = await findRelease(canvasElement);
+    await expect(canvas.getByTestId('smart-link-page')).toHaveAttribute(
+      'data-layout',
+      'classic',
+    );
+  },
+};
+
+/** Blurred cover wash behind a denser DSP grid. */
+export const LayoutImmersive: Story = {
+  decorators: [withMockAuth(MOCK_USERS.listener)],
+  parameters: { mockData: withPageLayout('immersive') },
+  play: async ({ canvasElement }) => {
+    const canvas = await findRelease(canvasElement);
+    await expect(canvas.getByTestId('smart-link-page')).toHaveAttribute(
+      'data-layout',
+      'immersive',
+    );
+  },
+};
+
+/** Wide editorial stack with a DSP chip grid. */
+export const LayoutEditorial: Story = {
+  decorators: [withMockAuth(MOCK_USERS.listener)],
+  parameters: { mockData: withPageLayout('editorial') },
+  play: async ({ canvasElement }) => {
+    const canvas = await findRelease(canvasElement);
+    await expect(canvas.getByTestId('smart-link-page')).toHaveAttribute(
+      'data-layout',
+      'editorial',
+    );
   },
 };

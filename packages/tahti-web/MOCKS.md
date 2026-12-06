@@ -51,7 +51,7 @@ Use `FEATURES.md` for the port + demock checklist.
 - [x] TOTP setup/confirm/disable mock path
 - [ ] Visualizer: no mock needed — needs real WebGL runtime
 - [x] Stash share mock — create/revoke toasts + list refresh (`StashFilesPanel` / `api/sources/stash.ts`)
-- [x] Sound share links (PRIVATE/STASH sound → keyed `/t/:id?key=...` link) — mock create/list/revoke in `api/studio.ts`; backend routes in review in tahti-org#568/#569 (see FEATURES.md)
+- [x] Sound share links (PRIVATE/STASH sound → keyed `/t/:id?key=...` link) — mock create/list/revoke in `api/studio.ts`; live API tahti-org#568/#569 + `SOUND_SHARE_ACCESS` audit (see FEATURES.md)
 - [x] Mock archive upload visibility — `arch-mock-*` ids resolve on `/t/:id` and return the uploaded bytes when public (`src/api/mock-uploads.ts`)
 
 ## Run

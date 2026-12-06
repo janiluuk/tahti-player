@@ -28,4 +28,4 @@ To broadcast on Tahti Radio itself, open **Radio** and **Book a slot** in the bo
 - **Publish** can also announce the event on your connected Mastodon and Bluesky accounts (connect them in Settings → Artist). The event page then shows each announcement as Sending, Posted or Failed, with **Retry** on a failure.
 - **Cancel event** keeps it listed with a **Cancelled** badge so people who planned to come see it; you can publish it again later.
 
-Published events appear on your channel, in the **Coming up** row on the front page, and in the public calendar (**Discover → Feed → Calendar**), where each event has its own page with **Add to Google Calendar** and a subscribe (.ics) link.
+Published events appear on your channel, in the **Coming up** row on the front page, and under **Discover → Events** (list, calendar or map), where each event has its own page with **Add to Google Calendar** and a subscribe (.ics) link.

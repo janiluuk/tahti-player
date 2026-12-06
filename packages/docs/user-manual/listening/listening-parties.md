@@ -8,7 +8,7 @@ A listening party is a scheduled première: at the start time, the artist's rele
 
 ## Join a party
 
-Parties have their own page at `/party/<id>`. You reach it from the artist's link, or from the banner on their channel page while a party is coming up or live.
+Parties have their own page at `/party/<id>`. You reach it from **Discover → Parties**, the artist's link, or the banner on their channel page while a party is coming up or live.
 
 - **Before the start** the page counts down to showtime. Choose **Join at the start** and leave the page open: playback begins on its own when the party starts. Signed in, **Remind me** gets you a notification when the party starts; the button then reads **Reminder set**, and pressing it again removes the reminder. The page also shows how many people want a reminder.
 - **During the party** choose **Join the party**. Playback starts in the player at the point everyone else has reached, so joining late puts you in sync, not at track one. If your player drifts more than a couple of seconds, the page nudges it back.

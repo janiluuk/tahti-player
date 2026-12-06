@@ -45,4 +45,20 @@ A sound counts as a gap when it is `READY`, has an audio file (`flacKey`, `rawKe
 - Sounds still `PENDING` / `PROCESSING` are not gaps; use `pnpm tahti-ops recover transcodes` for those.
 - Never edit `peaks` by hand; the worker owns both columns.
 
+## Release tracks (`/r/…` smart links)
+
+Release tracks keep their own `peaks` column (separate from Sound). Empty
+waveforms on a smart-link page usually mean those rows are null — or the API
+was omitting them (fixed: smart link returns `ReleaseTrack.peaks`).
+
+```bash
+pnpm tahti-ops recover release-peaks --smart-link hollow-bell-minh-nguyen-vn-99dd25 --dry-run
+pnpm tahti-ops recover release-peaks --smart-link hollow-bell-minh-nguyen-vn-99dd25
+pnpm tahti-ops recover release-peaks --smart-link hollow-bell-minh-nguyen-vn-99dd25 --enqueue
+pnpm tahti-ops recover release-peaks --slug minh-nguyen-vn --enqueue
+```
+
+Each `--enqueue` queues at most 48 `backfill-release-track-peaks` jobs. Repeat
+until the count is 0. Deploy the worker that knows that job name before enqueueing.
+
 See also `pnpm tahti-ops recover --help` and the [wavesurfer waveforms notes](../../../docs/todo/wavesurfer-waveforms.md).

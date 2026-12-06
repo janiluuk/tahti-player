@@ -89,6 +89,7 @@ PRIVATE/non-public sounds → keyed access. Client:
 - `GET /api/me/sound/:id/shares` → `{ shares: SoundShare[] }`.
 - Public read: `GET /api/tracks/:id?key=`, comments with the same `?key=`
   (share grants access when `isPublic` is false).
+- Keyed opens write a `SOUND_SHARE_ACCESS` audit event (no listen event).
 
 Bandcamp album **import** remains unavailable (`import: false` on
 `GET /api/me/import-plugins`); albums list may return an empty stub message.

@@ -1,3 +1,13 @@
+## 2026-12-06 — README screenshots, FEATURES and Discover docs (fold)
+
+From `readme-screenshots-features-docs.md`. Regenerated root README shots
+(`docs/screenshots/readme/`, dark + light) and the VIEW-GUIDE gallery
+(`packages/tahti-web/docs/readme-shots/`) from e2e-mock. FEATURES: sound
+share → `live-api`; added Discover Events, Listening parties, Groups and
+Support mailbox rows. User docs: Discover’s seven tabs, Events path,
+listening parties via Discover → Parties. `capture-readme-shots.mjs` imports
+`@playwright/test` (playwright package not hoisted).
+
 ## 2026-12-06 — Discover Events music/source filters (fold)
 
 From `events-music-source-filters.md` (#2301, 0.0.546): music-only default,
