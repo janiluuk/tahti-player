@@ -13,6 +13,7 @@ import {
 import { uploadUserMediaFile } from '../api/user-media';
 import type { ImageSlot } from '../lib/imageSlots';
 import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../lib/imageUploadContentType';
+import { webT } from '../lib/webT';
 import { ImageSlotDeleteBadge } from './imageSlot/ImageSlotDeleteBadge';
 import { ImageSlotPreviewDialog } from './imageSlot/ImageSlotPreviewDialog';
 import { useImageRecrop, type RecropFile } from './imageSlot/useImageRecrop';
@@ -112,7 +113,7 @@ export function ImageUploadField({
             >
               <MediaArtwork
                 src={value}
-                alt={`${label} preview`}
+                alt={webT()('imageAlts30j.preview', { name: label })}
                 imageReveal={false}
                 className="relative h-20 w-20 rounded-md"
               />

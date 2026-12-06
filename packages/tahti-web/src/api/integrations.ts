@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { webT } from '../lib/webT';
 import { apiBase } from './http';
 import { mockFixture } from './mock-overrides';
 import { isForceMock } from './mode';
@@ -71,7 +72,10 @@ export async function installMeIntegration(
       };
     }
     if (slug === 'listenbrainz' && fields.userToken.trim() === 'bad') {
-      return { ok: false, error: 'ListenBrainz token is invalid.' };
+      return {
+        ok: false,
+        error: webT()('apiErrors.listenbrainzTokenIsInvalid'),
+      };
     }
     mockInstalled.add(slug);
     return { ok: true };
@@ -88,7 +92,8 @@ export async function installMeIntegration(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Install failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.installFailed'),
     };
   }
 }
@@ -108,7 +113,10 @@ export async function uninstallMeIntegration(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Uninstall failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : webT()('apiErrors.uninstallFailed'),
     };
   }
 }

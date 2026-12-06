@@ -26,6 +26,7 @@ import { flagEmoji } from '../../lib/countries';
 import { monthLabelsShort, weekdayLabelsShort } from '../../lib/historyStats';
 import { dateLocaleTag } from '../../lib/locale';
 import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
+import { studioT } from '../../lib/webT';
 import { useThemeStore } from '../../plugins/themes';
 import { STUDIO_METRIC_TONES } from './stats/metricTones';
 
@@ -163,7 +164,9 @@ export function StudioStatsDetailView() {
                         legendMore: t('library.legendMore'),
                       }}
                       formatValue={(value) =>
-                        `${value.toLocaleString(dateLocaleTag())} plays`
+                        studioT()('studio:statsCounts30j.plays', {
+                          n: value.toLocaleString(dateLocaleTag()),
+                        })
                       }
                       formatDate={formatAxisDate}
                     />
@@ -174,7 +177,9 @@ export function StudioStatsDetailView() {
                       values={data.daily.map((day) => day.plays)}
                       labels={{ weekdays: chartLabels }}
                       formatValue={(value) =>
-                        `${value.toLocaleString(dateLocaleTag())} plays`
+                        studioT()('studio:statsCounts30j.plays', {
+                          n: value.toLocaleString(dateLocaleTag()),
+                        })
                       }
                     />
                   </div>

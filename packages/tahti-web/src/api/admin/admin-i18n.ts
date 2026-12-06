@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { webT } from '../../lib/webT';
 import type { FetchMeta } from '../client';
 import { requestJson } from '../client-request';
 import { getJson, sendJson } from '../http';
@@ -119,7 +120,10 @@ export async function createAdminLanguage(input: {
     );
     return { ok: true, data };
   } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : 'Failed' };
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : webT()('apiErrors.failed'),
+    };
   }
 }
 

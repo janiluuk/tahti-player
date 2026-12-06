@@ -49,3 +49,18 @@ export function currentLocale(): WebLocale {
 export function dateLocaleTag(): string {
   return toBcp47(currentLocale());
 }
+
+export function formatNumber(value: number): string {
+  return value.toLocaleString(dateLocaleTag());
+}
+
+export function formatEuros(
+  cents: number,
+  options: Intl.NumberFormatOptions = {},
+): string {
+  return new Intl.NumberFormat(dateLocaleTag(), {
+    style: 'currency',
+    currency: 'EUR',
+    ...options,
+  }).format(cents / 100);
+}

@@ -21,6 +21,7 @@ import { StudioGate } from '../../components/StudioGate';
 import { StudioPanel } from '../../components/StudioPanel';
 import { dateLocaleTag } from '../../lib/locale';
 import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
+import { studioT } from '../../lib/webT';
 import { euros } from './distribution/distribution-helpers';
 import { GuidesTab } from './distribution/GuidesTab';
 import { ReleaseOpsPanel } from './distribution/ReleaseOpsPanel';
@@ -115,7 +116,9 @@ export function StudioDistributionView() {
                 </div>
                 <div className="text-foreground-secondary text-xs">
                   {row.streams != null
-                    ? `${row.streams.toLocaleString(dateLocaleTag())} streams · `
+                    ? studioT()('studio:statsCounts30j.streams', {
+                        n: row.streams.toLocaleString(dateLocaleTag()),
+                      })
                     : ''}
                   {euros(row.amountCents)} {row.currency}
                 </div>

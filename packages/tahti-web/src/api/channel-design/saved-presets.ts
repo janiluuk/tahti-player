@@ -1,3 +1,4 @@
+import { webT } from '../../lib/webT';
 import type { FetchMeta } from '.././client';
 import { mockFixture } from '.././mock-overrides';
 import {
@@ -78,7 +79,8 @@ export async function saveChannelVisualPreset(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Save failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.saveFailed'),
     };
   }
 }
@@ -98,7 +100,8 @@ export async function deleteChannelVisualPreset(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Delete failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.deleteFailed'),
     };
   }
 }

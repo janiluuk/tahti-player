@@ -33,6 +33,7 @@ import {
 } from '../lib/channelVizPreset';
 import { soundIdFromPlayableId } from '../lib/soundId';
 import { useDominantColor } from '../lib/useDominantColor';
+import { webT } from '../lib/webT';
 import { useLayoutStore } from '../stores/layoutStore';
 import {
   usePlaybackPrefsStore,
@@ -490,7 +491,9 @@ export function FullScreenPlayer({
               <MediaArtwork
                 src={coverUrl}
                 seed={artworkSeed}
-                alt={isLive ? `${artist} logo` : ''}
+                alt={
+                  isLive ? webT()('imageAlts30j.logo', { name: artist }) : ''
+                }
                 fit={isLive ? 'contain' : 'cover'}
                 imageReveal={false}
                 className="relative size-full"

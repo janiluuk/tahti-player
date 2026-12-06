@@ -21,6 +21,7 @@ import {
   toggleStemSolo,
   type StemMix,
 } from '../lib/stemMix';
+import { webT } from '../lib/webT';
 
 type StemFile = { label: string; url: string };
 
@@ -189,7 +190,9 @@ export function StemMixer({
                   }
                 >
                   <div className="sr-only">
-                    <Slider.Header label={`${f.label} level`} />
+                    <Slider.Header
+                      label={webT()('stemMixer30j.level', { name: f.label })}
+                    />
                   </div>
                   <Slider.Surface>
                     <Slider.Track />

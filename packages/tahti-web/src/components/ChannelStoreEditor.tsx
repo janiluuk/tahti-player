@@ -11,6 +11,7 @@ import {
 } from '../api/purchase-tiers';
 import { fetchStudioSounds } from '../api/studio';
 import type { StudioSound } from '../api/studio-types';
+import { webT } from '../lib/webT';
 import { PageEmpty, PageError, PageLoading } from './PageStates';
 import { PurchaseTiersEditor } from './PurchaseTiersEditor';
 
@@ -22,8 +23,14 @@ function euros(cents: number): string {
 
 function priceLabel(tier: PurchaseTierRow): string {
   return tier.priceOptional
-    ? `${tier.name} — pay what you want, suggested ${euros(tier.priceCents)}`
-    : `${tier.name} — ${euros(tier.priceCents)}`;
+    ? webT()('purchaseAccessSectionFields.tierPayWhatYouWant', {
+        name: tier.name,
+        price: euros(tier.priceCents),
+      })
+    : webT()('purchaseAccessSectionFields.tierPrice', {
+        name: tier.name,
+        price: euros(tier.priceCents),
+      });
 }
 
 function optionFor(sound: StudioSound): string {

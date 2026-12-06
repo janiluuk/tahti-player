@@ -1,3 +1,7 @@
+## 2026-12-06 — Next 30j: API errors, smart playlists, locale numbers (0.0.541)
+
+Code-scan batch: API fallback errors, smart playlist vocabulary, `formatNumber`/`formatEuros`, and the remaining English built in JSX text or variable-first templates now read from en/fi keys. See HISTORY.
+
 ## 2026-12-06 — Next 30i: leftovers, last English strings, state labels (0.0.540)
 
 Sweeps at 768/1024 px (en, fi) and 360 px signed out were nearly clean after Next 30h. Fixed the three 30h leftovers and the track hero squeeze on phones, then translated strings that were built in code (template literals, `setError('…')`) and gave raw API states (payout, grant, stem, episode, status checks) labels. See HISTORY.

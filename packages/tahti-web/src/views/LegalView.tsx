@@ -36,7 +36,7 @@ export function LegalView({ slug }: { slug: string }) {
             href={`${PRODUCTION}${page.productionPath}`}
             className="no-underline underline-offset-2 hover:underline"
           >
-            Full page on tahti.live{page.productionPath}
+            {t('jsxText30j.fullPageOn', { path: page.productionPath })}
           </ExternalLink>
         }
       />

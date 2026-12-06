@@ -7,6 +7,7 @@ import { CollectionSortSounds } from '../../../components/CollectionSortSounds';
 import { PageEmpty } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
 import { trackTableLabels } from '../../../lib/trackTableLabels';
+import { studioT } from '../../../lib/webT';
 import { useStudioContributions } from '../useStudioContributions';
 import { NowPlayingBar } from './NowPlayingBar';
 import type { CollectionEditState } from './useCollectionEditState';
@@ -48,7 +49,9 @@ export function TracklistPanel({
           ? t('studio:tracklistPanelStates.tracklist')
           : t('studio:tracklistPanelStates.items')
       }
-      description={`${items.length} track${items.length === 1 ? '' : 's'}`}
+      description={studioT()('studio:collectionEdit30j.trackCount', {
+        count: items.length,
+      })}
       action={
         editing && items.length > 1 ? (
           <CollectionSortSounds

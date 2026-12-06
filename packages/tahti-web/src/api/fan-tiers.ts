@@ -1,3 +1,4 @@
+import { webT } from '../lib/webT';
 import type { FetchMeta } from './client';
 import {
   allowMockFallback,
@@ -82,7 +83,8 @@ export async function createFanTier(input: {
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Create failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.createFailed'),
     };
   }
 }
@@ -104,7 +106,8 @@ export async function setFanTierActive(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Update failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.updateFailed'),
     };
   }
 }

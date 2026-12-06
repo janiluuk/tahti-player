@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.540',
+    version: '0.0.541',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'When something fails without a reason from the server, the message now reads in your language too, and the green room, blocked accounts, queue restore, star ratings and image descriptions are in Finnish.',
           'Finnish reaches more corners: fan subscription and purchase prices, the track inspector, grant states on Transparency, the status page and a dozen form messages now read in your language, and payout and grant states say Paid or Pending instead of a code.',
           'On a phone, a track page puts the artwork above the title so the play, like and react buttons fit, and Transparency’s History and Resolutions links are big enough to tap.',
           'Cards on Listen and Discover give the title and the artist name a full finger-sized row each, so tapping one on a phone no longer opens the other.',
@@ -147,6 +148,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'library',
         label: 'Library',
         highlights: [
+          'Smart playlists speak Finnish: rule fields, conditions and the one-line summary, and track counts in library tools use your language’s number format.',
           'Clicking a playlist’s cover in Library → Playlists opens the playlist, the same as clicking its name.',
           'Stash files and media in your Library show their type, size, status and shares as small coloured pills that wrap neatly on a phone, instead of a plain line of text.',
           'Every channel you follow or favorite is in one place, Library → Following, so you no longer check two lists.',
@@ -157,6 +159,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Studio money and play counts follow your language (12,50 € in Finnish), and collection, stem, schedule and press-kit messages are translated.',
           'Studio speaks Finnish in more places: stem splitting, episode setup errors, distribution submit buttons, BPM and key limits, and stem and episode states (Ready, Waiting for approval) instead of raw codes; the income table no longer squeezes the description on a phone.',
           'The multitrack editor keeps mute and solo at full size; track gain opens from the dB value, so the controls are easy to hit on any screen.',
           'Studio group and channel radio settings fit a phone: header buttons wrap and the Play clips switch gets its own row instead of a squeezed column.',

@@ -25,6 +25,7 @@ import type {
 } from '../../../api/studio-extras/schedule';
 import { PageEmpty } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
+import { adminT } from '../../../lib/webT';
 import { RotationReleaseLibrary } from './RotationReleaseLibrary';
 
 function formatDuration(sec: number | null): string {
@@ -225,7 +226,9 @@ export function ChannelRotationPanel() {
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <Toggle
-                      label={`${item.title} in rotation`}
+                      label={adminT()('admin:adminBatch30j.inRotation', {
+                        name: item.title,
+                      })}
                       checked={item.isFallback}
                       disabled={Boolean(item.embedProvider)}
                       onChange={(checked) =>

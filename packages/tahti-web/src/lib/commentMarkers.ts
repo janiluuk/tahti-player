@@ -1,6 +1,7 @@
 import type { TrackComment } from '../api/types';
 import { formatDuration } from './playableToTrack';
 import { parseTimedComment } from './timedComment';
+import { webT } from './webT';
 
 export type WaveformMarker = {
   /** 0..1 position on the waveform. */
@@ -90,7 +91,7 @@ export function buildCommentMarkers(
     const label =
       group.length === 1
         ? `${clock} · ${author}: ${clip(first.text)}`
-        : `${clock} · ${group.length} comments`;
+        : webT()('commentMarkers30j.many', { clock, count: group.length });
     return {
       fraction: first.seconds / totalDuration,
       seconds: first.seconds,

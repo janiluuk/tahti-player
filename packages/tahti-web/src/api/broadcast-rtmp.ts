@@ -1,3 +1,4 @@
+import { webT } from '../lib/webT';
 import type { MulticastProviderId } from '../plugins/multicast';
 import type { FetchMeta } from './client';
 import {
@@ -89,7 +90,10 @@ export async function createRtmpTarget(
 ): Promise<{ ok: true; target: RtmpTarget } | { ok: false; error: string }> {
   if (isForceMock()) {
     if (input.streamKey.trim() === 'fail') {
-      return { ok: false, error: 'Ingest rejected the stream key.' };
+      return {
+        ok: false,
+        error: webT()('apiErrors.ingestRejectedTheStreamKey'),
+      };
     }
     const target: RtmpTarget = {
       id: `rtmp-mock-${Date.now()}`,
@@ -112,7 +116,8 @@ export async function createRtmpTarget(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Create failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.createFailed'),
     };
   }
 }
@@ -138,7 +143,8 @@ export async function patchRtmpTarget(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Update failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.updateFailed'),
     };
   }
 }
@@ -162,7 +168,8 @@ export async function deleteRtmpTarget(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Delete failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.deleteFailed'),
     };
   }
 }
@@ -186,7 +193,8 @@ export async function testRtmpTarget(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Test failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.testFailed'),
     };
   }
 }

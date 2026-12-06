@@ -10,6 +10,7 @@ import { fetchPublicMentions, type PublicMention } from '../../api/mentions';
 import type { PublicProfile } from '../../api/types';
 import { musicGroupJsonLd, syncDocumentMetadata } from '../../lib/seo';
 import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
+import { webT } from '../../lib/webT';
 
 export function useArtistProfileLoad(username: string, isOwner: boolean) {
   const {
@@ -69,7 +70,9 @@ export function useArtistProfileLoad(username: string, isOwner: boolean) {
       })
       .catch((err) => {
         if (!cancelled) {
-          setMentionsError(err instanceof Error ? err.message : 'Failed');
+          setMentionsError(
+            err instanceof Error ? err.message : webT()('apiErrors.failed'),
+          );
         }
       });
     return () => {
@@ -103,7 +106,9 @@ export function useArtistProfileLoad(username: string, isOwner: boolean) {
       })
       .catch((err) => {
         if (!cancelled) {
-          setGalleryError(err instanceof Error ? err.message : 'Failed');
+          setGalleryError(
+            err instanceof Error ? err.message : webT()('apiErrors.failed'),
+          );
         }
       })
       .finally(() => {

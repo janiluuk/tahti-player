@@ -34,7 +34,7 @@ function visibilityLabel(entry: SetMembershipEntry): string {
 }
 
 function soundsLabel(count: number): string {
-  return count === 1 ? '1 sound' : `${count} sounds`;
+  return webT()('materialCounts30j.sounds', { count });
 }
 
 type Props = {

@@ -52,10 +52,11 @@ function ArtistFanTiers({ tiers }: { tiers: FanTiers }) {
   if (!hasDetails) {
     return (
       <p className="text-foreground-secondary text-xs">
-        Fan tiers:{' '}
-        {tiers
-          .map((t) => `${t.name} (${fanTierPrice(t.amountCents)})`)
-          .join(', ')}
+        {t('jsxText30j.fanTiersList', {
+          tiers: tiers
+            .map((tier) => `${tier.name} (${fanTierPrice(tier.amountCents)})`)
+            .join(', '),
+        })}
       </p>
     );
   }

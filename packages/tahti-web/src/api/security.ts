@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { webT } from '../lib/webT';
 import {
   allowMockFallback,
   isForceMock,
@@ -54,7 +55,8 @@ export async function setupTotp(): Promise<
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Setup failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.setupFailed'),
     };
   }
 }
@@ -64,7 +66,7 @@ export async function confirmTotp(
 ): Promise<{ ok: true; backupCodes: string[] } | { ok: false; error: string }> {
   if (isForceMock()) {
     if (code.replace(/\s/g, '').length < 6) {
-      return { ok: false, error: 'Invalid code' };
+      return { ok: false, error: webT()('apiErrors.invalidCode') };
     }
     mockTotpEnabled = true;
     return {
@@ -81,7 +83,8 @@ export async function confirmTotp(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Confirm failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.confirmFailed'),
     };
   }
 }
@@ -105,7 +108,8 @@ export async function disableTotp(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Disable failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.disableFailed'),
     };
   }
 }

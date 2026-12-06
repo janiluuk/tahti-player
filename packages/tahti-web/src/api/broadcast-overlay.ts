@@ -1,3 +1,4 @@
+import { webT } from '../lib/webT';
 import type { StoredVisualPreset } from './channel-design/presets';
 import type { FetchMeta } from './client';
 import {
@@ -74,7 +75,8 @@ export async function patchStreamOverlay(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Save failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.saveFailed'),
     };
   }
 }

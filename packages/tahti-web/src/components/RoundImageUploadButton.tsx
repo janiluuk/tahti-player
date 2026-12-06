@@ -9,6 +9,7 @@ import { uploadUserMediaFile } from '../api/user-media';
 import { cn } from '../lib/cn';
 import type { ImageSlot } from '../lib/imageSlots';
 import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../lib/imageUploadContentType';
+import { webT } from '../lib/webT';
 import { CoverArtPickerDialog } from './CoverArtPickerDialog';
 import { ImageSlotDeleteBadge } from './imageSlot/ImageSlotDeleteBadge';
 import { ImageSlotPreviewDialog } from './imageSlot/ImageSlotPreviewDialog';
@@ -89,7 +90,7 @@ export function RoundImageUploadButton({
       }
       await cropped.keep(result.data.key);
       onChange(result.data.url);
-      toast.success(`${label} updated.`);
+      toast.success(webT()('uploadToasts30j.updated', { name: label }));
     } catch {
       toast.error(
         i18n.t('web:toasts.couldNotUploadLabel', {

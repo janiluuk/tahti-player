@@ -2643,6 +2643,22 @@
     "correctionChange": "Kerro, mitä korjaus muuttaa.",
     "filedDay": "Valitse jättöpäivä.",
     "memberAndStart": "Valitse jäsen ja kauden alkamispäivä.",
-    "nameAndStart": "Anna nimi ja kauden alkamispäivä."
+    "nameAndStart": "Anna nimi ja kauden alkamispäivä.",
+    "onlySeats_one": "Vain yksi paikka on avoinna.",
+    "onlySeats_other": "Vain {{count}} paikkaa on avoinna.",
+    "seatCount_one": "{{count}} paikka",
+    "seatCount_other": "{{count}} paikkaa",
+    "replyCount_one": "{{count}} vastaus",
+    "replyCount_other": "{{count}} vastausta"
+  },
+  "adminBatch30j": {
+    "scheduledDetected": "Ajastettu",
+    "detected": "havaittu",
+    "by": "Kirjoittaja {{name}}",
+    "published": "Julkaistu",
+    "draft": "Luonnos",
+    "radioApproved": "{{name}} on hyväksytty Tahti Radioon.",
+    "radioRejected": "{{name}} hylättiin.",
+    "inRotation": "{{name}} kierrossa"
   }
 }

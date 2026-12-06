@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { webT } from '../lib/webT';
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
 import { putToStorage } from './storage-upload';
@@ -32,7 +33,7 @@ export async function uploadProfileLogo(
   if (!LOGO_TYPES.includes(contentType)) {
     return {
       ok: false,
-      error: 'Use PNG or WebP so the logo keeps its transparency',
+      error: webT()('apiErrors.usePNGOrWebPSoTheLogoKeepsItsTransparency'),
     };
   }
   if (isForceMock()) {

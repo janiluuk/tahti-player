@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { webT } from '../lib/webT';
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
 import { putToStorage } from './storage-upload';
@@ -17,7 +18,7 @@ export async function uploadProfileBackdrop(
 ): Promise<Result<{ backdropUrl: string; backdropKey?: string }>> {
   const contentType = file.type || 'image/jpeg';
   if (!BACKDROP_TYPES.includes(contentType)) {
-    return { ok: false, error: 'Use JPEG, PNG, or WebP' };
+    return { ok: false, error: webT()('apiErrors.useJPEGPNGOrWebP') };
   }
   if (isForceMock()) {
     return { ok: true, data: { backdropUrl: URL.createObjectURL(file) } };

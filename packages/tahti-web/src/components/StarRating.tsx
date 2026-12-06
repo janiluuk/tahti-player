@@ -1,5 +1,7 @@
 import { StarIcon } from 'lucide-react';
 
+import { webT } from '../lib/webT';
+
 export function StarRating({
   stars,
   max = 5,
@@ -11,7 +13,7 @@ export function StarRating({
     <div
       className="flex gap-0.5"
       role="img"
-      aria-label={`${stars} of ${max} stars`}
+      aria-label={webT()('starRating30j.label', { stars, max })}
     >
       {Array.from({ length: max }, (_, i) => (
         <StarIcon

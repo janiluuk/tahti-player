@@ -243,7 +243,7 @@ export function DiscordBotAddonCard() {
               data-testid="discord-bot-token"
             />
             <p className="text-foreground-secondary text-xs">
-              Privacy policy and terms for the Discord app:{' '}
+              {t('jsxText30j.discordPrivacy')}{' '}
               <ExternalLink href="https://tahti.live/privacy">
                 tahti.live/privacy
               </ExternalLink>

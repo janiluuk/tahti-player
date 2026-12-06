@@ -20,6 +20,7 @@ import {
   PageLoading,
 } from '../../../components/PageStates';
 import { dateLocaleTag } from '../../../lib/locale';
+import { studioT } from '../../../lib/webT';
 import { euros } from './distribution-helpers';
 
 export function DeliveryTab({
@@ -215,7 +216,9 @@ export function DeliveryTab({
                   <span>{row.periodStart.slice(0, 7)}</span>
                   <span className="text-foreground-secondary">
                     {row.streams != null
-                      ? `${row.streams.toLocaleString(dateLocaleTag())} streams · `
+                      ? studioT()('studio:statsCounts30j.streams', {
+                          n: row.streams.toLocaleString(dateLocaleTag()),
+                        })
                       : ''}
                     {euros(row.amountCents)} {row.currency}
                   </span>

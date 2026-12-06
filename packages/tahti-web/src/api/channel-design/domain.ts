@@ -1,3 +1,4 @@
+import { webT } from '../../lib/webT';
 import type { FetchMeta } from '.././client';
 import { failMeta, isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
@@ -42,7 +43,7 @@ export async function updateChannelSlug(
 ): Promise<ChannelSlugRenamed | { ok: false; error: string }> {
   if (isForceMock()) {
     if (slug.length < 3) {
-      return { ok: false, error: 'Slug too short' };
+      return { ok: false, error: webT()('apiErrors.slugTooShort') };
     }
     return {
       ok: true,
@@ -67,7 +68,8 @@ export async function updateChannelSlug(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Rename failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.renameFailed'),
     };
   }
 }
@@ -99,7 +101,10 @@ export async function setCustomDomain(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Set domain failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : webT()('apiErrors.setDomainFailed'),
     };
   }
 }
@@ -119,7 +124,8 @@ export async function verifyCustomDomain(): Promise<
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Verify failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.verifyFailed'),
     };
   }
 }

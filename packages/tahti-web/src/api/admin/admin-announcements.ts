@@ -4,6 +4,7 @@ import {
   announcementDurationSec,
   readAudioFileDuration,
 } from '../../lib/audioFileDuration';
+import { webT } from '../../lib/webT';
 import type { FetchMeta } from '../client';
 import { getJson, mutate, sendJson } from '../http';
 import { failMeta, isForceMock } from '../mode';
@@ -177,7 +178,10 @@ export async function uploadAnnouncementClip(
     );
     return { ok: true, clip };
   } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : 'Failed' };
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : webT()('apiErrors.failed'),
+    };
   }
 }
 

@@ -22,6 +22,7 @@ import type {
 import { useImageSlotChrome } from '../../../components/imageSlot/useImageSlotChrome';
 import { collectionItemToTrack } from '../../../lib/collectionTrackMapping';
 import { toastWithUndo } from '../../../lib/undoToast';
+import { studioT } from '../../../lib/webT';
 import { useCollectionImages } from './useCollectionImages';
 import { useCollectionPlayback } from './useCollectionPlayback';
 
@@ -195,14 +196,21 @@ export function useCollectionEditState(slug: string) {
     const fresh = await refreshItems();
     const added = fresh?.filter((item) => item.sound?.id === sound.id).at(-1);
     if (!added) {
-      toast.success(`${sound.title} added.`);
+      toast.success(
+        studioT()('studio:collectionEdit30j.added', { name: sound.title }),
+      );
       return;
     }
-    toastWithUndo(`${sound.title} added.`, {
-      undo: () => removeStudioCollectionItem(slug, added.id),
-      undoneMessage: `${sound.title} removed.`,
-      onUndone: () => void refreshItems(),
-    });
+    toastWithUndo(
+      studioT()('studio:collectionEdit30j.added', { name: sound.title }),
+      {
+        undo: () => removeStudioCollectionItem(slug, added.id),
+        undoneMessage: studioT()('studio:collectionEdit30j.removed', {
+          name: sound.title,
+        }),
+        onUndone: () => void refreshItems(),
+      },
+    );
   };
 
   const onReorder = (from: number, to: number) => {

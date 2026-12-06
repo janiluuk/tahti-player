@@ -10,14 +10,9 @@ import {
   type RecentSound,
 } from '../../../api/studio/studio-recent';
 import { PageError, PageErrorBanner } from '../../../components/PageStates';
-import { dateLocaleTag } from '../../../lib/locale';
+import { dateLocaleTag, formatEuros } from '../../../lib/locale';
 import { formatDuration } from '../../../lib/playableToTrack';
 import { Group } from './HomeTiles';
-
-const money = new Intl.NumberFormat(undefined, {
-  style: 'currency',
-  currency: 'EUR',
-});
 
 function formatActivityDate(value: string): string {
   return new Intl.DateTimeFormat(dateLocaleTag(), {
@@ -138,10 +133,10 @@ export function RecentActivitySection() {
               {t('studio:recentActivitySection.fanSubscriptions')}
             </span>
             <span className="font-display text-2xl font-extrabold tabular-nums">
-              {money.format(incomeCents / 100)}
+              {formatEuros(incomeCents)}
             </span>
             <span className="text-foreground-secondary text-xs">
-              Paid out to you this month · Fans &amp; revenue
+              {t('studio:recentActivitySection.paidOutThisMonth')}
             </span>
           </Link>
         ) : null}

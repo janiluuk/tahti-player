@@ -2643,6 +2643,22 @@
     "correctionChange": "Say what the correction changes.",
     "filedDay": "Choose the day it was filed.",
     "memberAndStart": "Choose the member and the day the term starts.",
-    "nameAndStart": "Give the name and the day the term starts."
+    "nameAndStart": "Give the name and the day the term starts.",
+    "onlySeats_one": "Only one seat is open.",
+    "onlySeats_other": "Only {{count}} seats are open.",
+    "seatCount_one": "{{count}} seat",
+    "seatCount_other": "{{count}} seats",
+    "replyCount_one": "{{count}} reply",
+    "replyCount_other": "{{count}} replies"
+  },
+  "adminBatch30j": {
+    "scheduledDetected": "Scheduled",
+    "detected": "detected",
+    "by": "By {{name}}",
+    "published": "Published",
+    "draft": "Draft",
+    "radioApproved": "{{name}} is approved for Tahti Radio.",
+    "radioRejected": "{{name}} was rejected.",
+    "inRotation": "{{name}} in rotation"
   }
 }

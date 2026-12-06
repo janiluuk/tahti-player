@@ -42,6 +42,7 @@ import {
 } from '../api/studio-extras';
 import type { StudioCollection, StudioRelease } from '../api/studio-types';
 import { toastWithUndo } from '../lib/undoToast';
+import { webT } from '../lib/webT';
 import { useAuthStore } from '../stores/authStore';
 import { usePlayerStore } from '../stores/playerStore';
 import { ChannelRotationEditor } from './ChannelRotationEditor';
@@ -543,7 +544,10 @@ export const ChannelRadioPlaylistPanel: FC = () => {
               }
               options={playlists.map((playlist) => ({
                 id: playlist.slug,
-                label: `${playlist.name} · ${playlist.itemCount ?? playlist.items?.length ?? 0} tracks`,
+                label: webT()('radioPlaylist30j.option', {
+                  name: playlist.name,
+                  count: playlist.itemCount ?? playlist.items?.length ?? 0,
+                }),
               }))}
             />
 
@@ -714,7 +718,10 @@ export const ChannelRadioPlaylistPanel: FC = () => {
         </Dialog.Title>
         <Dialog.Description>
           {pendingAdd
-            ? `${pendingAdd.label} contains ${pendingAdd.items.length} track${pendingAdd.items.length === 1 ? '' : 's'}. Choose how to add it.`
+            ? webT()('radioPlaylist30j.contains', {
+                name: pendingAdd.label,
+                count: pendingAdd.items.length,
+              })
             : ''}
         </Dialog.Description>
         <div className="border-border bg-background-secondary/40 rounded-lg border p-3 text-sm">

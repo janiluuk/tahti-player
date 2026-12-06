@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { webT } from '../../lib/webT';
 import type { FetchMeta } from '../client';
 import { mockFixture, onMockOverridesReset } from '../mock-overrides';
 import { apiErrorMeta, isForceMock } from '../mode';
@@ -230,7 +231,7 @@ export async function addStudioCollectionItem(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Add failed',
+      error: err instanceof Error ? err.message : webT()('apiErrors.addFailed'),
     };
   }
 }
@@ -254,7 +255,8 @@ export async function reorderStudioCollectionItems(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Reorder failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.reorderFailed'),
     };
   }
 }
@@ -278,7 +280,8 @@ export async function removeStudioCollectionItem(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Remove failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.removeFailed'),
     };
   }
 }
@@ -297,7 +300,8 @@ export async function deleteStudioCollection(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Delete failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.deleteFailed'),
     };
   }
 }
@@ -365,7 +369,8 @@ export async function createStudioCollection(input: {
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Create failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.createFailed'),
     };
   }
 }
@@ -437,7 +442,8 @@ export async function patchStudioCollection(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Save failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.saveFailed'),
     };
   }
 }

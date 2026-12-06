@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { webT } from '../../lib/webT';
 import type { FetchMeta } from '../client';
 import { apiBase } from '../http';
 import { DEMO_MP3 } from '../mock';
@@ -218,7 +219,8 @@ export async function patchStudioSound(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Patch failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.patchFailed'),
     };
   }
 }
@@ -386,7 +388,8 @@ export async function revokeSoundShare(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Revoke failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.revokeFailed'),
     };
   }
 }
@@ -447,7 +450,10 @@ export async function submitTracksToRadioRotation(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Submission failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : webT()('apiErrors.submissionFailed'),
     };
   }
 }
@@ -560,7 +566,8 @@ export async function deleteStudioSound(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Delete failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.deleteFailed'),
     };
   }
 }

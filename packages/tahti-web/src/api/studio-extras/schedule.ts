@@ -1,3 +1,4 @@
+import { webT } from '../../lib/webT';
 import type { FetchMeta } from '.././client';
 import { mockFixture } from '.././mock-overrides';
 import { failMeta, isForceMock } from '.././mode';
@@ -139,7 +140,8 @@ export async function patchChannelSchedule(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Save failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.saveFailed'),
     };
   }
 }
@@ -282,7 +284,8 @@ export async function patchProgramme(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Save failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.saveFailed'),
     };
   }
 }
@@ -339,7 +342,9 @@ export async function addReleaseTrackToProgramme(input: {
     return {
       ok: false,
       error:
-        err instanceof Error ? err.message : 'Could not add to the rotation',
+        err instanceof Error
+          ? err.message
+          : webT()('apiErrors.couldNotAddToTheRotation'),
     };
   }
 }
@@ -356,7 +361,10 @@ export async function applyPlaylistToProgramme(
 ): Promise<{ ok: true; data: ProgrammeView } | { ok: false; error: string }> {
   const ids = soundIds.filter(Boolean);
   if (ids.length === 0) {
-    return { ok: false, error: 'Playlist has no archive tracks to rotate' };
+    return {
+      ok: false,
+      error: webT()('apiErrors.playlistHasNoArchiveTracksToRotate'),
+    };
   }
   return patchProgramme({
     fallbackEnabled: opts?.enable ?? true,

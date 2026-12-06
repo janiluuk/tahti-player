@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { webT } from '../lib/webT';
 import type { FetchMeta } from './client';
 import { apiBase } from './http';
 import { failMeta, isForceMock } from './mode';
@@ -156,7 +157,10 @@ export async function saveBluesky(input: BlueskyConnectInput): Promise<Result> {
     );
     return { ok: true, data };
   } catch (err) {
-    return { ok: false, error: errorMessage(err, 'Could not connect Bluesky') };
+    return {
+      ok: false,
+      error: errorMessage(err, webT()('apiErrors.couldNotConnectBluesky')),
+    };
   }
 }
 
@@ -171,7 +175,7 @@ export async function patchSocialOAuth(
   if (isForceMock()) {
     const current = mockSettings[platform];
     if (!current.connected) {
-      return { ok: false, error: 'Connect first' };
+      return { ok: false, error: webT()('apiErrors.connectFirst') };
     }
     mockSettings = {
       ...mockSettings,
@@ -290,6 +294,9 @@ export async function postToSocial(
     });
     return { ok: true, post: data };
   } catch (err) {
-    return { ok: false, error: errorMessage(err, 'Could not queue the post') };
+    return {
+      ok: false,
+      error: errorMessage(err, webT()('apiErrors.couldNotQueueThePost')),
+    };
   }
 }

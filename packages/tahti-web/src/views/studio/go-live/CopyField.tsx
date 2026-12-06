@@ -4,7 +4,7 @@ import { useState, type ReactNode } from 'react';
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, CopyButton, Tooltip } from '@tahti-player/ui';
 
-import { webT } from '../../../lib/webT';
+import { studioT, webT } from '../../../lib/webT';
 
 // System rule: any field displaying a value meant to be copied (URLs,
 // stream keys, credentials) pairs a visible <code> with the shared
@@ -65,7 +65,9 @@ export function CopyField({
         <CopyButton
           text={value}
           variant="secondary"
-          toastMessage={`${label} copied.`}
+          toastMessage={studioT()('studio:studioBatch30i.copied', {
+            name: label,
+          })}
           aria-label={t('studio:copyFieldLabels.copyLabel', { label })}
         />
         {action}

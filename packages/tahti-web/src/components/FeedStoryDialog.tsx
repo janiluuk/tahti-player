@@ -20,6 +20,7 @@ import {
 
 import { useArrowKeyPager } from '../hooks/useArrowKeyPager';
 import { storyDate, storyDateTitle } from '../lib/storyDate';
+import { webT } from '../lib/webT';
 
 export type FeedStory = {
   id: string;
@@ -123,7 +124,7 @@ export function FeedStoryArticle({
               <ImageReveal
                 key={imageSrc}
                 src={imageSrc}
-                alt={`${story.title} artwork`}
+                alt={webT()('imageAlts30j.artwork', { name: story.title })}
                 className="absolute inset-0"
                 imgClassName="h-full w-full object-cover"
                 onError={imageFailed ? undefined : () => setImageFailed(true)}
@@ -131,7 +132,7 @@ export function FeedStoryArticle({
             ) : (
               <MediaArtwork
                 src={imageSrc}
-                alt={`${story.title} artwork`}
+                alt={webT()('imageAlts30j.artwork', { name: story.title })}
                 size="fill"
                 imageReveal={false}
               />

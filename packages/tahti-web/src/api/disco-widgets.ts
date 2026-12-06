@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { webT } from '../lib/webT';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -136,7 +137,8 @@ export async function patchDiscoWidgetInstall(
     return { error: null, data };
   } catch (err) {
     return {
-      error: err instanceof Error ? err.message : 'Failed to update',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.failedToUpdate'),
     };
   }
 }
@@ -157,7 +159,8 @@ export async function removeDiscoWidgetInstall(
     return { error: null, data: undefined };
   } catch (err) {
     return {
-      error: err instanceof Error ? err.message : 'Failed to remove',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.failedToRemove'),
     };
   }
 }

@@ -21,6 +21,7 @@ import {
 import { PageEmpty } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
 import { toastWithUndo } from '../../../lib/undoToast';
+import { studioT } from '../../../lib/webT';
 
 type Mode = 'search' | 'mine' | 'profile';
 
@@ -97,16 +98,21 @@ export function MixcloudImportPanel({
     }
     setAdded((current) => new Set(current).add(cloudcast.url));
     onAdded();
-    toastWithUndo(`${cloudcast.title} added.`, {
-      undo: () => onUndoAdd(res.data.soundId),
-      undoneMessage: `${cloudcast.title} removed.`,
-      onUndone: () =>
-        setAdded((current) => {
-          const next = new Set(current);
-          next.delete(cloudcast.url);
-          return next;
+    toastWithUndo(
+      studioT()('studio:collectionEdit30j.added', { name: cloudcast.title }),
+      {
+        undo: () => onUndoAdd(res.data.soundId),
+        undoneMessage: studioT()('studio:collectionEdit30j.removed', {
+          name: cloudcast.title,
         }),
-    });
+        onUndone: () =>
+          setAdded((current) => {
+            const next = new Set(current);
+            next.delete(cloudcast.url);
+            return next;
+          }),
+      },
+    );
   };
 
   return (

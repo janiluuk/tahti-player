@@ -11,12 +11,13 @@ import {
   Tooltip,
 } from '@tahti-player/ui';
 
+import { formatNumber } from '../lib/locale';
 import type {
   NativeWriteTagsPreview,
   TahtiNativeLibrary,
 } from '../lib/nativeLibrary';
 
-const n = (value: number) => value.toLocaleString('en-US');
+const n = formatNumber;
 
 type Props = {
   isOpen: boolean;

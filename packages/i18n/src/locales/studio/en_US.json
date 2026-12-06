@@ -376,7 +376,8 @@
     "nextEpisodeNumber": "Next episode number",
     "saveDefaults": "Save defaults",
     "schedule": "Schedule",
-    "episodes": "Episodes"
+    "episodes": "Episodes",
+    "nextSlot": "Next slot:"
   },
   "studioHomeGrid": {
     "upload": "Upload"
@@ -925,7 +926,8 @@
   },
   "recentActivitySection": {
     "recentUploads": "Recent uploads",
-    "fanSubscriptions": "Fan subscriptions"
+    "fanSubscriptions": "Fan subscriptions",
+    "paidOutThisMonth": "Paid out to you this month · Fans & revenue"
   },
   "deliveryTab": {
     "submitsCatalogMetadataToRevelator": "Submits catalog metadata to Revelator (Spotify, Apple, etc.). Requires UPC or ISRC on every track.",
@@ -3096,7 +3098,12 @@
     "payAndSubmit": "Pay {{fee}} & submit",
     "submitTo": "Submit to {{provider}}",
     "selectAtMost": "Select at most {{max}} sounds, or use “Select all matching” with a filter.",
-    "removeFade": "Remove fade: {{fade}}"
+    "removeFade": "Remove fade: {{fade}}",
+    "audioUploadedLater": "{{error}} The audio was uploaded to your library; add it to an episode later.",
+    "splitReady": "{{name}} split ready.",
+    "splitFailed": "{{name}} split failed.",
+    "scheduled": "{{name}} scheduled.",
+    "copied": "{{name}} copied."
   },
   "statusLabels30i": {
     "stem": {
@@ -3112,5 +3119,21 @@
       "SCHEDULED": "Scheduled",
       "LIVE": "Live"
     }
+  },
+  "statsCounts30j": {
+    "plays": "{{n}} plays",
+    "streams": "{{n}} streams · ",
+    "unconfirmed": "{{count}} unconfirmed or unsubscribed"
+  },
+  "pressKit30j": {
+    "imagesAdded_one": "{{count}} image added.",
+    "imagesAdded_other": "{{count}} images added."
+  },
+  "collectionEdit30j": {
+    "trackCount_one": "{{count}} track",
+    "trackCount_other": "{{count}} tracks",
+    "versions": "{{name}} versions",
+    "added": "{{name}} added.",
+    "removed": "{{name}} removed."
   }
 }

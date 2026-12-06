@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { webT } from '../lib/webT';
 /**
  * One-time purchase tiers (mock + live API client).
  */
@@ -263,7 +264,7 @@ export async function checkoutPurchaseTier(
     if (data.checkoutUrl) {
       return { ok: true, checkoutUrl: data.checkoutUrl };
     }
-    return { ok: false, error: 'Unexpected checkout response' };
+    return { ok: false, error: webT()('apiErrors.unexpectedCheckoutResponse') };
   } catch (err) {
     return {
       ok: false,
@@ -298,7 +299,8 @@ export async function setPurchaseTierActive(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Update failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.updateFailed'),
     };
   }
 }

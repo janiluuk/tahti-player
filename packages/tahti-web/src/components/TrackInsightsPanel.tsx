@@ -25,6 +25,7 @@ import {
   weekdayLabelsShort,
 } from '../lib/historyStats';
 import { dateLocaleTag } from '../lib/locale';
+import { webT } from '../lib/webT';
 import { useThemeStore } from '../plugins/themes';
 import { AudienceBreakdown } from '../views/studio/stats/AudienceBreakdown';
 import { ListenerLocations } from '../views/studio/stats/ListenerLocations';
@@ -48,7 +49,9 @@ function formatListeners(count: number): string {
   if (count === 1) {
     return '1 listener';
   }
-  return `${count.toLocaleString(dateLocaleTag())} listeners`;
+  return webT()('trackInsights30j.listeners', {
+    n: count.toLocaleString(dateLocaleTag()),
+  });
 }
 
 function hasAnyListeners(insights: TrackInsights): boolean {

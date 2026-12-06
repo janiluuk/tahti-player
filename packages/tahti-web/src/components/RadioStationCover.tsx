@@ -252,7 +252,7 @@ export const RadioStationCover: FC<RadioStationCoverProps> = ({
           <ImageSlotPreviewDialog
             isOpen={previewOpen}
             onClose={() => setPreviewOpen(false)}
-            label={`${label} cover`}
+            label={webT()('imageAlts30j.cover', { name: label })}
             src={src}
             hideDelete
             onChangeClick={() => {

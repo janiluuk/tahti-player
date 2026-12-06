@@ -16,6 +16,7 @@ import {
   fetchUpcomingBroadcasts,
   patchChannelSchedule,
 } from '../../../api/studio-extras';
+import { studioT } from '../../../lib/webT';
 import {
   endAtFor,
   fromLocalParts,
@@ -192,7 +193,9 @@ export function useScheduleForm() {
       return;
     }
     dispatch({ type: 'episodeScheduled', episode: result.data });
-    toast.success(`${result.data.title} scheduled.`);
+    toast.success(
+      studioT()('studio:studioBatch30i.scheduled', { name: result.data.title }),
+    );
   };
 
   const cancelEpisode = async (id: string) => {

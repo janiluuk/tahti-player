@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { webT } from '../lib/webT';
 import { apiBase } from './http';
 import {
   allowMockFallback,
@@ -371,7 +372,8 @@ export async function submitToRevelator(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Submit failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.submitFailed'),
     };
   }
 }
@@ -523,7 +525,8 @@ export async function fetchReleaseExportJson(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Export failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.exportFailed'),
     };
   }
 }
@@ -582,7 +585,8 @@ export async function linkSpotifyArtistProfile(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Link failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.linkFailed'),
     };
   }
 }
@@ -600,7 +604,8 @@ export async function unlinkSpotifyArtistProfile(): Promise<
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Unlink failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.unlinkFailed'),
     };
   }
 }

@@ -1,3 +1,4 @@
+import { webT } from '../../lib/webT';
 import type { FetchMeta } from '../client';
 import { DEMO_MP3 } from '../mock';
 import {
@@ -95,7 +96,8 @@ export async function createEditorProject(input: {
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Create failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.createFailed'),
     };
   }
 }
@@ -148,7 +150,7 @@ export async function updateEditorProject(
   if (isForceMock()) {
     const project = mockProjects.find((item) => item.id === id);
     if (!project) {
-      return { ok: false, error: 'Project not found' };
+      return { ok: false, error: webT()('apiErrors.projectNotFound') };
     }
     mockProjectTimelines.set(id, timeline);
     const next = { ...project, updatedAt: new Date().toISOString(), timeline };
@@ -164,7 +166,8 @@ export async function updateEditorProject(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Save failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.saveFailed'),
     };
   }
 }
@@ -185,7 +188,8 @@ export async function deleteEditorProject(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Delete failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.deleteFailed'),
     };
   }
 }
@@ -258,7 +262,8 @@ export async function saveEditorDraft(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Save failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.saveFailed'),
     };
   }
 }
@@ -300,7 +305,8 @@ export async function renderEditorDraft(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Render failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.renderFailed'),
     };
   }
 }

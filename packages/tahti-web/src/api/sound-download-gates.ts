@@ -1,4 +1,5 @@
 import { listenerFingerprint } from '../lib/listenerFingerprint';
+import { webT } from '../lib/webT';
 import { getJson } from './http';
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
@@ -48,7 +49,10 @@ export async function acknowledgeRepost(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not record the share',
+      error:
+        err instanceof Error
+          ? err.message
+          : webT()('apiErrors.couldNotRecordTheShare'),
     };
   }
 }

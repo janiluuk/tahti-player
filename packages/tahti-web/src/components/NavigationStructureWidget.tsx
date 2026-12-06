@@ -11,6 +11,7 @@ import { useState } from 'react';
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, Input, Tooltip } from '@tahti-player/ui';
 
+import { webT } from '../lib/webT';
 import {
   useNavigationStructureStore,
   type NavigationStructureItem,
@@ -338,7 +339,7 @@ function NavigationItem({
       {expanded && children.length > 0 && (
         <ul
           className="mt-2 flex flex-col gap-2"
-          aria-label={`${item.label} submenu`}
+          aria-label={webT()('navStructure30j.submenu', { name: item.label })}
         >
           {children.map((child, childIndex) => (
             <NavigationItem

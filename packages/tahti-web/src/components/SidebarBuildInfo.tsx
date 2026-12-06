@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { usePolling } from '../hooks/usePolling';
+import { webT } from '../lib/webT';
 
 const RELATIVE_TIME_UPDATE_MS = 60_000;
 
@@ -12,18 +13,18 @@ function relativeBuildTime(now: number): string {
 
   const elapsedSeconds = Math.max(0, Math.floor((now - buildTime) / 1000));
   if (elapsedSeconds < 60) {
-    return 'just now';
+    return webT()('buildAge30j.justNow');
   }
   if (elapsedSeconds < 3600) {
     const minutes = Math.floor(elapsedSeconds / 60);
-    return `${minutes} minute${minutes === 1 ? '' : 's'} ago`;
+    return webT()('buildAge30j.minutes', { count: minutes });
   }
   if (elapsedSeconds < 86_400) {
     const hours = Math.floor(elapsedSeconds / 3600);
-    return `${hours} hour${hours === 1 ? '' : 's'} ago`;
+    return webT()('buildAge30j.hours', { count: hours });
   }
   const days = Math.floor(elapsedSeconds / 86_400);
-  return `${days} day${days === 1 ? '' : 's'} ago`;
+  return webT()('buildAge30j.days', { count: days });
 }
 
 export function SidebarBuildInfo() {

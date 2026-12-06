@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { webT } from '../lib/webT';
 import type { FetchMeta } from './client';
 import { getJson, mutate, sendJson } from './http';
 import { failMeta, isForceMock } from './mode';
@@ -83,7 +84,10 @@ export async function createAdminArtworkPreset(
     );
     return { ok: true, data };
   } catch (err) {
-    return { ok: false, error: errorMessage(err, 'Could not add the artwork') };
+    return {
+      ok: false,
+      error: errorMessage(err, webT()('apiErrors.couldNotAddTheArtwork')),
+    };
   }
 }
 
@@ -110,7 +114,10 @@ export async function patchAdminArtworkPreset(
     );
     return { ok: true, data };
   } catch (err) {
-    return { ok: false, error: errorMessage(err, 'Update failed') };
+    return {
+      ok: false,
+      error: errorMessage(err, webT()('apiErrors.updateFailed')),
+    };
   }
 }
 

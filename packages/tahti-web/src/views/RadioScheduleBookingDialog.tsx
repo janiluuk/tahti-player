@@ -8,6 +8,7 @@ import {
 } from '@tahti-player/ui';
 
 import type { ShowType, StudioShowBooking } from '../api/shows';
+import { dateLocaleTag } from '../lib/locale';
 import { webT } from '../lib/webT';
 
 export function formatHour(hour: number): string {
@@ -58,11 +59,14 @@ export function RadioScheduleBookingDialog({
             <Dialog.Description>
               {t('radioScheduleViewBatch33.cancelDescription', {
                 time: formatHour(new Date(booking.startAt).getHours()),
-                date: new Date(booking.startAt).toLocaleDateString(undefined, {
-                  weekday: 'long',
-                  month: 'long',
-                  day: 'numeric',
-                }),
+                date: new Date(booking.startAt).toLocaleDateString(
+                  dateLocaleTag(),
+                  {
+                    weekday: 'long',
+                    month: 'long',
+                    day: 'numeric',
+                  },
+                ),
               })}
             </Dialog.Description>
             <Dialog.Actions>
@@ -88,7 +92,7 @@ export function RadioScheduleBookingDialog({
           <>
             <Dialog.Title>{bookingTitle(booking)}</Dialog.Title>
             <Dialog.Description>
-              {new Date(booking.startAt).toLocaleDateString(undefined, {
+              {new Date(booking.startAt).toLocaleDateString(dateLocaleTag(), {
                 weekday: 'long',
                 month: 'long',
                 day: 'numeric',
