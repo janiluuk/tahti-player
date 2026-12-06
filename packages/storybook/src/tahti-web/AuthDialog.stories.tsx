@@ -107,34 +107,22 @@ export const OAuthEmailInUse: Story = {
   },
 };
 
-/** Join checks the passwords and the account type changes the name label. */
+/** Join is email + passwords; mismatched confirm stays disabled. */
 export const Join: Story = {
   decorators: [withAuthModal('join')],
   play: async ({ canvasElement }) => {
     const dialog = await findDialog(canvasElement, /Join/);
     await expect(
-      dialog.getByText('Create an account, then verify your email.'),
-    ).toBeVisible();
-    await expect(
-      dialog.getByRole('heading', { name: 'Your account' }),
-    ).toBeVisible();
-    await expect(
-      dialog.getByRole('heading', { name: 'Password' }),
+      dialog.getByText('Create an account with your email, then confirm it.'),
     ).toBeVisible();
     const create = dialog.getByRole('button', { name: 'Create account' });
     await expect(create).toBeDisabled();
-
-    await expect(dialog.getByLabelText('Artist name')).toBeVisible();
-    await userEvent.click(
-      dialog.getByRole('radio', { name: 'Band / Collective' }),
-    );
-    await expect(dialog.getByLabelText('Collective name')).toBeVisible();
+    await expect(dialog.queryByLabelText('Artist name')).toBeNull();
+    await expect(
+      dialog.queryByRole('heading', { name: 'Password' }),
+    ).toBeNull();
 
     await userEvent.type(dialog.getByLabelText('Email'), 'band@example.com');
-    await userEvent.type(
-      dialog.getByLabelText('Collective name'),
-      'Aurora Unit',
-    );
     await userEvent.type(dialog.getByLabelText('Password'), 'Secret-pass1');
     await userEvent.type(dialog.getByLabelText('Confirm password'), 'other');
     await expect(dialog.getByText('Passwords do not match.')).toBeVisible();
@@ -169,7 +157,7 @@ export const TwoFactorChallenge: Story = {
   },
 };
 
-/** Successful join replaces the form with a check-your-email modal. */
+/** Successful join replaces the form with a check-your-email modal that waits. */
 export const RegistrationSuccess: Story = {
   decorators: [
     (Story) => {
@@ -184,6 +172,7 @@ export const RegistrationSuccess: Story = {
           issueMockVerification(email);
           return 'Registration successful';
         },
+        tryLoginAfterVerification: async () => ({ status: 'waiting' }),
       });
       useAuthModalStore.setState({ isOpen: true, mode: 'join' });
       return <Story />;
@@ -192,7 +181,6 @@ export const RegistrationSuccess: Story = {
   play: async ({ canvasElement }) => {
     const dialog = await findDialog(canvasElement, /Join/);
     await userEvent.type(dialog.getByLabelText('Email'), 'join@example.com');
-    await userEvent.type(dialog.getByLabelText('Artist name'), 'Joiner');
     await userEvent.type(dialog.getByLabelText('Password'), 'Secret-pass1');
     await userEvent.type(
       dialog.getByLabelText('Confirm password'),
@@ -206,11 +194,14 @@ export const RegistrationSuccess: Story = {
       success.getByText(/We sent a verification link to join@example.com/),
     ).toBeVisible();
     await expect(
+      success.getByText(/Waiting for you to confirm your email/),
+    ).toBeVisible();
+    await expect(
       success.getByText(/keeps the confirmation link here/),
     ).toBeVisible();
     await expect(
       success.getByRole('link', { name: 'Open the confirmation link' }),
-    ).toBeVisible();
+    ).toHaveAttribute('target', '_blank');
     await userEvent.click(
       success.getByRole('button', { name: 'Resend verification email' }),
     );
@@ -249,30 +240,5 @@ export const LoginEmailNotVerified: Story = {
     await expect(
       await dialog.findByRole('button', { name: 'Send again' }),
     ).toBeVisible();
-  },
-};
-
-/** Finnish names keep their letters in the handle; an emoji-only name says
- * why Create account is disabled; the handle can be edited directly. */
-export const JoinHandleFromName: Story = {
-  decorators: [withAuthModal('join')],
-  play: async ({ canvasElement }) => {
-    const dialog = await findDialog(canvasElement, /Join/);
-    await userEvent.type(dialog.getByLabelText('Email'), 'aani@example.com');
-    await userEvent.type(dialog.getByLabelText('Artist name'), 'Äänitys');
-    await expect(dialog.getByLabelText('Handle')).toHaveValue('aanitys');
-
-    await userEvent.clear(dialog.getByLabelText('Artist name'));
-    await userEvent.type(dialog.getByLabelText('Artist name'), '🎵');
-    await expect(dialog.getByLabelText('Handle')).toHaveValue('');
-    await expect(
-      dialog.getByText(/Before you can create the account/),
-    ).toBeVisible();
-    await expect(
-      dialog.getByRole('button', { name: 'Create account' }),
-    ).toBeDisabled();
-
-    await userEvent.type(dialog.getByLabelText('Handle'), 'Ääni Walli');
-    await expect(dialog.getByLabelText('Handle')).toHaveValue('aani-walli');
   },
 };

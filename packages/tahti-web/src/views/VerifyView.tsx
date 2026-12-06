@@ -7,7 +7,12 @@ import { Button, InlineError, Input } from '@tahti-player/ui';
 import { verifyEmailRequest } from '../api/client-auth';
 import { PageLoading } from '../components/PageStates';
 import { ResendVerificationForm } from '../components/ResendVerificationForm';
+import {
+  clearPendingSignupLogin,
+  readPendingSignupLogin,
+} from '../lib/pendingSignupLogin';
 import { useAuthModalStore } from '../stores/authModalStore';
+import { useAuthStore } from '../stores/authStore';
 
 type VerifyState =
   | { kind: 'idle' }
@@ -29,18 +34,40 @@ function tokenFromSearch(): string {
 export function VerifyView() {
   const { t } = useTranslation('web');
   const openAuth = useAuthModalStore((s) => s.open);
+  const tryLoginAfterVerification = useAuthStore(
+    (s) => s.tryLoginAfterVerification,
+  );
   const [state, setState] = useState<VerifyState>(() =>
     tokenFromSearch() ? { kind: 'verifying' } : { kind: 'idle' },
   );
   const [manualOpen, setManualOpen] = useState(false);
   const [manualToken, setManualToken] = useState('');
+  const [autoSigningIn, setAutoSigningIn] = useState(false);
   const started = useRef(false);
+
+  const signInIfPending = async () => {
+    const pending = readPendingSignupLogin();
+    if (!pending) {
+      return;
+    }
+    setAutoSigningIn(true);
+    const result = await tryLoginAfterVerification(
+      pending.email,
+      pending.password,
+    );
+    if (result.status === 'signed_in') {
+      clearPendingSignupLogin();
+      return;
+    }
+    setAutoSigningIn(false);
+  };
 
   const runVerify = (token: string) => {
     setState({ kind: 'verifying' });
-    void verifyEmailRequest(token).then((result) => {
+    void verifyEmailRequest(token).then(async (result) => {
       if (result.ok) {
         setState({ kind: 'verified' });
+        await signInIfPending();
         return;
       }
       setState(
@@ -111,9 +138,15 @@ export function VerifyView() {
 
       {done ? (
         <div>
-          <Button onClick={() => openAuth('login')}>
-            {t('verifyFlow.logIn')}
-          </Button>
+          {autoSigningIn ? (
+            <p className="text-foreground-secondary text-sm" role="status">
+              {t('auth.registrationSuccessSigningIn')}
+            </p>
+          ) : (
+            <Button onClick={() => openAuth('login')}>
+              {t('verifyFlow.logIn')}
+            </Button>
+          )}
         </div>
       ) : null}
 

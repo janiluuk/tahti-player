@@ -22,7 +22,6 @@ async function verificationPath(page: Page, email: string): Promise<string> {
 async function joinWithoutVerifying(page: Page, email: string): Promise<void> {
   await page.goto('/join');
   await page.getByLabel('Email').fill(email);
-  await page.getByLabel('Artist name').fill('Resend Night');
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByLabel('Confirm password').fill(PASSWORD);
   await page.getByRole('button', { name: 'Create account' }).click();

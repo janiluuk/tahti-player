@@ -86,11 +86,13 @@ artist gets stuck or misled), **P2** polish / inconsistency.
 
 ## P1 — must ship with the launch
 
-- [ ] **"Listener / Artist / Band" on Join is cosmetic.** `register` does not
-  send the kind and the API creates a channel for every account, so
+- [~] **"Listener / Artist / Band" on Join is cosmetic.** Join no longer shows
+  the picker (2026-12-06): everyone registers as a listener by default;
+  `/join?as=artist|band` only stores a pending artist hint. The API still
+  creates a channel for every account, so
   `getAccountRole` returns ARTIST for everyone (channel present) and
   `StudioGate`'s "Studio is for artists / create your channel" state cannot
-  appear for a web signup. A user who picked Listener still gets Studio, a
+  appear for a web signup. A listener signup still gets Studio, a
   channel and an `@slug.tahti.live` address. Decide: create the channel only
   for artist kinds (API) or drop the choice from Join. Related UI facts:
   Artist is preselected while the front-page CTA says "Join free" (listener

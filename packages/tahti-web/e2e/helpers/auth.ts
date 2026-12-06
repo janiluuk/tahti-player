@@ -53,17 +53,27 @@ export async function signInAsBoard(page: Page): Promise<void> {
   await page.reload();
 }
 
-/** Opens the demo confirmation link and waits until the address is verified.
- * The dialog root itself stays `hidden` to Playwright (Headless UI), so this
- * waits on the heading and the link. */
-export async function openRegistrationEmail(page: Page): Promise<void> {
+/** Confirms the mock verification mail without leaving the Join dialog, so
+ * the dialog can poll and sign the user in. */
+export async function openRegistrationEmail(
+  page: Page,
+  email: string,
+): Promise<void> {
   await expect(
     page.getByRole('heading', { name: 'Check your email' }),
   ).toBeVisible();
-  await page.getByRole('link', { name: 'Open the confirmation link' }).click();
-  await expect(
-    page.getByRole('heading', { name: 'Email verified' }),
-  ).toBeVisible();
+  const confirmed = await page.evaluate(
+    (address) => window.__tahtiE2e?.confirmEmail?.(address) ?? null,
+    email,
+  );
+  expect(confirmed).toBe('ok');
+}
+
+/** Waits until Join's verification poll signs the new account in. */
+export async function waitForRegistrationSignIn(page: Page): Promise<void> {
+  await expect(page.getByRole('button', { name: /^Signed in as/ })).toBeVisible(
+    { timeout: 15_000 },
+  );
 }
 
 /** The verify page's Log in button. The top bar has another control with

@@ -46,6 +46,16 @@ type AuthState = {
     email: string,
     password: string,
   ) => Promise<{ requiresTotp?: boolean; challengeId?: string }>;
+  /** Quiet login used while waiting for email confirmation — no loading/error
+   * chrome. Returns `waiting` until the address is verified. */
+  tryLoginAfterVerification: (
+    email: string,
+    password: string,
+  ) => Promise<
+    | { status: 'signed_in' }
+    | { status: 'waiting' }
+    | { status: 'totp'; challengeId: string }
+  >;
   completeTotp: (code: string) => Promise<void>;
   cancelTotp: () => void;
   register: (input: {
@@ -298,6 +308,27 @@ export const useAuthStore = create<AuthState>()(
           }
           await applySignedIn(result.user);
           return {};
+        },
+
+        tryLoginAfterVerification: async (email, password) => {
+          const result = await loginRequest(email, password);
+          if (!result.ok) {
+            return { status: 'waiting' };
+          }
+          if ('requiresTotp' in result && result.requiresTotp) {
+            set({
+              totpChallengeId: result.challengeId ?? null,
+              error: null,
+              errorCode: null,
+            });
+            return {
+              status: 'totp',
+              challengeId: result.challengeId ?? '',
+            };
+          }
+          sessionMutationVersion += 1;
+          await applySignedIn(result.user);
+          return { status: 'signed_in' };
         },
 
         completeTotp: async (code) => {

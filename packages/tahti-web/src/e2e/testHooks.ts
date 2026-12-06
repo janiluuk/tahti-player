@@ -2,7 +2,10 @@ import { getAuthSession } from '../api/auth-session-client';
 import { fetchTrackDetail } from '../api/client';
 import { getLastMockRegisterInput } from '../api/client-auth';
 import { getJson } from '../api/client-request';
-import { mockVerificationPath } from '../api/mock-mailbox';
+import {
+  confirmMockVerification,
+  mockVerificationPath,
+} from '../api/mock-mailbox';
 import {
   getMockSessionUser,
   setMockEmptyListenPlaylists,
@@ -29,6 +32,17 @@ export const tahtiE2eHooks = {
   getMockSessionUser,
   setMockSessionUser,
   verificationUrl: mockVerificationPath,
+  confirmEmail: (email: string) => {
+    const path = mockVerificationPath(email);
+    if (!path) {
+      return 'missing' as const;
+    }
+    const token = new URL(path, 'https://tahti.live').searchParams.get('token');
+    if (!token) {
+      return 'missing' as const;
+    }
+    return confirmMockVerification(token);
+  },
   lastRegisterInput: getLastMockRegisterInput,
   setMockOauthConnected: (id: MockOauthId, connected: boolean) =>
     setMockOauthConnected(id, connected),

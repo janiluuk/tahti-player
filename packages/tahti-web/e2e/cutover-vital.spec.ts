@@ -21,19 +21,16 @@ test('legacy callbacks land on the matching SPA surface', async ({ page }) => {
   await expect(page).toHaveURL(/\/settings\/plugin-store/);
 });
 
-test('registration asks for an artist name and matching passwords', async ({
-  page,
-}) => {
+test('registration asks for email and matching passwords', async ({ page }) => {
   await page.goto('/join');
 
-  await expect(page.getByLabel('Artist name')).toBeVisible();
+  await expect(page.getByLabel('Email')).toBeVisible();
+  await expect(page.getByLabel('Artist name')).toHaveCount(0);
   await expect(
     page.getByRole('radiogroup', { name: 'Account type' }),
-  ).toBeVisible();
+  ).toHaveCount(0);
   await expect(page.getByLabel('Verification token')).toHaveCount(0);
   await page.getByLabel('Email').fill('new-artist@tahti.live');
-  await page.getByLabel('Artist name').fill('New Artist');
-  await expect(page.getByTestId('username-hint')).toContainText('new-artist');
   await page.getByLabel('Password', { exact: true }).fill('Secure-Passw0rd');
   await page.getByLabel('Confirm password').fill('Different-Passw0rd');
   await expect(

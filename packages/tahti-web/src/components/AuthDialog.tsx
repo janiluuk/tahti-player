@@ -5,7 +5,7 @@ import {
   MailCheckIcon,
   UserPlusIcon,
 } from 'lucide-react';
-import { FC, useEffect, useMemo, useState } from 'react';
+import { FC, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
@@ -14,31 +14,29 @@ import {
   Dialog,
   InlineError,
   Input,
-  SegmentedControl,
 } from '@tahti-player/ui';
 
 import type { RegisterField } from '../api/client';
 import { mockVerificationPath } from '../api/mock-mailbox';
-import { handleFromName, sanitizeHandleInput } from '../lib/handleFromName';
 import { OAUTH_ERROR_KEYS } from '../lib/oauthReturn';
 import { passwordProblem, passwordRulesHint } from '../lib/passwordRules';
 import {
   persistListenerSignup,
   persistPendingArtistKind,
-  type ArtistKind,
 } from '../lib/pendingArtistKind';
+import {
+  clearPendingSignupLogin,
+  persistPendingSignupLogin,
+} from '../lib/pendingSignupLogin';
+import { signupIdentityFromEmail } from '../lib/signupIdentityFromEmail';
 import { useHcaptcha } from '../lib/useHcaptcha';
-import { useThemeStore, type ColorMode } from '../plugins/themes';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
 import { OAuthSignInButtons } from './OAuthSignInButtons';
 import { ResendVerification } from './ResendVerification';
-import { UsernameAvailabilityHint } from './UsernameAvailabilityHint';
-
-type AccountKind = ArtistKind | 'LISTENER';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const VALID_USERNAME = /^[a-z0-9_-]{2,32}$/;
+const VERIFY_POLL_MS = 2500;
 
 const JOIN_BLOCKER_ID = 'auth-dialog-join-blocker';
 
@@ -65,6 +63,9 @@ export const AuthDialog: FC = () => {
 
   const login = useAuthStore((s) => s.login);
   const register = useAuthStore((s) => s.register);
+  const tryLoginAfterVerification = useAuthStore(
+    (s) => s.tryLoginAfterVerification,
+  );
   const completeTotp = useAuthStore((s) => s.completeTotp);
   const cancelTotp = useAuthStore((s) => s.cancelTotp);
   const totpChallengeId = useAuthStore((s) => s.totpChallengeId);
@@ -74,29 +75,24 @@ export const AuthDialog: FC = () => {
   const fieldErrors = useAuthStore((s) => s.fieldErrors);
   const clearError = useAuthStore((s) => s.clearError);
   const user = useAuthStore((s) => s.user);
-  const colorMode = useThemeStore((s) => s.colorMode);
-  const setColorMode = useThemeStore((s) => s.setColorMode);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [username, setUsername] = useState('');
-  const [handleEdited, setHandleEdited] = useState(false);
   const [captchaMissing, setCaptchaMissing] = useState(false);
-  const [artistName, setArtistName] = useState('');
-  const [artistKind, setArtistKind] = useState<AccountKind>('SINGLE');
   const [totpCode, setTotpCode] = useState('');
   const [registrationSuccessEmail, setRegistrationSuccessEmail] = useState<
     string | null
   >(null);
+  const [pendingPassword, setPendingPassword] = useState<string | null>(null);
+  const [signingInAfterVerify, setSigningInAfterVerify] = useState(false);
   const [attempted, setAttempted] = useState(false);
-  const [usernameAvailable, setUsernameAvailable] = useState<boolean | null>(
-    null,
-  );
+  const [mailRevision, setMailRevision] = useState(0);
+  const pollGeneration = useRef(0);
+
   const mockRegistration =
     import.meta.env.VITE_FORCE_MOCK === '1' &&
     registrationSuccessEmail !== null;
-  const [mailRevision, setMailRevision] = useState(0);
   const confirmationPath = useMemo(() => {
     if (!mockRegistration || !registrationSuccessEmail) {
       return null;
@@ -110,6 +106,8 @@ export const AuthDialog: FC = () => {
   useEffect(() => {
     if (!isOpen) {
       setRegistrationSuccessEmail(null);
+      setPendingPassword(null);
+      setSigningInAfterVerify(false);
       return;
     }
     clearError();
@@ -117,31 +115,7 @@ export const AuthDialog: FC = () => {
     setConfirmPassword('');
     setAttempted(false);
     setCaptchaMissing(false);
-    setUsernameAvailable(null);
   }, [isOpen, mode, clearError]);
-
-  useEffect(() => {
-    if (isOpen && joinKind) {
-      setArtistKind(joinKind);
-    }
-  }, [isOpen, joinKind]);
-
-  const changeArtistName = (value: string) => {
-    setArtistName(value);
-    if (!handleEdited) {
-      setUsername(handleFromName(value));
-      setUsernameAvailable(null);
-      dropFieldError('username');
-    }
-    dropFieldError('displayName');
-  };
-
-  const changeHandle = (value: string) => {
-    setHandleEdited(true);
-    setUsername(sanitizeHandleInput(value));
-    setUsernameAvailable(null);
-    dropFieldError('username');
-  };
 
   useEffect(() => {
     if (user && isOpen && !totpChallengeId && !registrationSuccessEmail) {
@@ -149,11 +123,92 @@ export const AuthDialog: FC = () => {
     }
   }, [user, isOpen, totpChallengeId, registrationSuccessEmail, close]);
 
+  useEffect(() => {
+    if (!registrationSuccessEmail || !pendingPassword) {
+      return;
+    }
+    const generation = ++pollGeneration.current;
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    let inFlight = false;
+
+    const finishSignedIn = () => {
+      clearPendingSignupLogin();
+      setRegistrationSuccessEmail(null);
+      setPendingPassword(null);
+      setSigningInAfterVerify(false);
+      close();
+    };
+
+    const schedule = (delayMs: number) => {
+      if (timer) {
+        clearTimeout(timer);
+      }
+      timer = setTimeout(() => {
+        void poll();
+      }, delayMs);
+    };
+
+    const poll = async () => {
+      if (cancelled || pollGeneration.current !== generation || inFlight) {
+        return;
+      }
+      inFlight = true;
+      setSigningInAfterVerify(true);
+      try {
+        const result = await tryLoginAfterVerification(
+          registrationSuccessEmail,
+          pendingPassword,
+        );
+        if (cancelled || pollGeneration.current !== generation) {
+          return;
+        }
+        if (result.status === 'signed_in') {
+          finishSignedIn();
+          return;
+        }
+        if (result.status === 'totp') {
+          clearPendingSignupLogin();
+          setRegistrationSuccessEmail(null);
+          setPendingPassword(null);
+          setSigningInAfterVerify(false);
+          return;
+        }
+        setSigningInAfterVerify(false);
+        schedule(VERIFY_POLL_MS);
+      } finally {
+        inFlight = false;
+      }
+    };
+
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        schedule(0);
+      }
+    };
+
+    void poll();
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      cancelled = true;
+      if (timer) {
+        clearTimeout(timer);
+      }
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [
+    registrationSuccessEmail,
+    pendingPassword,
+    tryLoginAfterVerification,
+    close,
+  ]);
+
   const oauthErrorMessage = oauthError ? t(OAUTH_ERROR_KEYS[oauthError]) : null;
 
   const handleClose = () => {
     cancelTotp();
     setRegistrationSuccessEmail(null);
+    setPendingPassword(null);
     close();
   };
 
@@ -167,21 +222,6 @@ export const AuthDialog: FC = () => {
     <LogInIcon size={18} aria-hidden />
   );
 
-  const accountKindOptions: { id: AccountKind; label: string }[] = [
-    { id: 'LISTENER', label: t('auth.listener') },
-    { id: 'SINGLE', label: t('auth.artist') },
-    { id: 'COLLECTIVE', label: t('auth.collective') },
-  ];
-  const appearanceOptions: { id: ColorMode; label: string }[] = [
-    { id: 'system', label: t('auth.appearanceSystem') },
-    { id: 'light', label: t('auth.appearanceLight') },
-    { id: 'dark', label: t('auth.appearanceDark') },
-  ];
-  const nameLabel: Record<AccountKind, string> = {
-    LISTENER: t('auth.displayName'),
-    SINGLE: t('auth.artistName'),
-    COLLECTIVE: t('auth.collectiveName'),
-  };
   const title = registrationSuccessEmail
     ? t('auth.registrationSuccessTitle')
     : totpChallengeId
@@ -213,17 +253,7 @@ export const AuthDialog: FC = () => {
     : EMAIL_PATTERN.test(trimmedEmail)
       ? null
       : t('auth.emailInvalid');
-  const nameIssue = !artistName.trim() ? t('auth.nameRequired') : null;
-  const handleIssue = !username
-    ? t('auth.handleRequired')
-    : !VALID_USERNAME.test(username)
-      ? t('auth.usernameInvalid')
-      : usernameAvailable === false
-        ? t('auth.usernameTaken')
-        : null;
   const emailApiIssue = apiFieldMessage('email');
-  const nameApiIssue = apiFieldMessage('displayName');
-  const handleApiIssue = apiFieldMessage('username');
   const passwordApiIssue = apiFieldMessage('password');
   const passwordIssue =
     password.length > 0
@@ -237,24 +267,11 @@ export const AuthDialog: FC = () => {
   const firstJoinIssue =
     emailIssue ??
     emailApiIssue ??
-    nameIssue ??
-    nameApiIssue ??
-    handleIssue ??
-    handleApiIssue ??
     passwordProblem(password) ??
     passwordApiIssue ??
     confirmIssue;
   const joinReady = !firstJoinIssue;
-  const joinTouched = Boolean(
-    email || artistName || password || confirmPassword,
-  );
-  // A taken handle is reported by UsernameAvailabilityHint with suggestions.
-  const handleError =
-    handleApiIssue ??
-    ((attempted || artistName.trim() || handleEdited) &&
-    usernameAvailable !== false
-      ? handleIssue
-      : null);
+  const joinTouched = Boolean(email || password || confirmPassword);
   const joinBlocker =
     joinTouched && !loading && firstJoinIssue ? firstJoinIssue : null;
 
@@ -274,13 +291,23 @@ export const AuthDialog: FC = () => {
               email: registrationSuccessEmail,
             })}
           </Dialog.Description>
+          <p className="text-foreground-secondary text-sm" role="status">
+            {signingInAfterVerify
+              ? t('auth.registrationSuccessSigningIn')
+              : t('auth.registrationSuccessWaiting')}
+          </p>
           {mockRegistration ? (
             <p className="text-foreground-secondary text-xs">
               {t('auth.registrationSuccessMockDescription')}
             </p>
           ) : null}
           {confirmationPath ? (
-            <ButtonAnchor href={confirmationPath} size="sm">
+            <ButtonAnchor
+              href={confirmationPath}
+              size="sm"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {t('auth.registrationSuccessOpenLink')}
             </ButtonAnchor>
           ) : null}
@@ -295,18 +322,17 @@ export const AuthDialog: FC = () => {
           />
         </div>
         <Dialog.Actions>
-          {mockRegistration ? (
-            <Button
-              variant="text"
-              size="sm"
-              onClick={() => {
-                setRegistrationSuccessEmail(null);
-                setMode('login');
-              }}
-            >
-              {t('auth.registrationSuccessSignIn')}
-            </Button>
-          ) : null}
+          <Button
+            variant="text"
+            size="sm"
+            onClick={() => {
+              setRegistrationSuccessEmail(null);
+              setPendingPassword(null);
+              setMode('login');
+            }}
+          >
+            {t('auth.registrationSuccessSignIn')}
+          </Button>
           <Button onClick={handleClose}>{t('auth.close')}</Button>
         </Dialog.Actions>
       </Dialog.Root>
@@ -314,11 +340,7 @@ export const AuthDialog: FC = () => {
   }
 
   return (
-    <Dialog.Root
-      isOpen={isOpen}
-      onClose={handleClose}
-      className={mode === 'join' ? 'max-w-2xl' : undefined}
-    >
+    <Dialog.Root isOpen={isOpen} onClose={handleClose}>
       <Dialog.Title>
         <span className="inline-flex items-center gap-2">
           {titleIcon}
@@ -445,7 +467,7 @@ export const AuthDialog: FC = () => {
         </form>
       ) : (
         <form
-          className="mt-4 flex flex-col gap-5"
+          className="mt-4 flex flex-col gap-3"
           onSubmit={(e) => {
             e.preventDefault();
             setAttempted(true);
@@ -459,155 +481,85 @@ export const AuthDialog: FC = () => {
             }
             setCaptchaMissing(false);
             clearError();
-            void register({
-              email: trimmedEmail,
-              password,
-              username,
-              displayName: artistName.trim(),
-              ...(hcaptchaToken ? { hcaptchaToken } : {}),
-            })
-              .then(() => {
-                if (artistKind === 'LISTENER') {
-                  persistListenerSignup({ email: trimmedEmail, username });
-                } else {
-                  persistPendingArtistKind(artistKind);
-                }
-                setRegistrationSuccessEmail(trimmedEmail);
-              })
-              .catch(() => {
-                if (joinCaptcha.configured) {
-                  joinCaptcha.reset();
-                }
+            void (async () => {
+              const identity = await signupIdentityFromEmail(trimmedEmail);
+              await register({
+                email: trimmedEmail,
+                password,
+                username: identity.username,
+                displayName: identity.displayName,
+                ...(hcaptchaToken ? { hcaptchaToken } : {}),
               });
+              if (joinKind === 'SINGLE' || joinKind === 'COLLECTIVE') {
+                persistPendingArtistKind(joinKind);
+              } else {
+                persistListenerSignup({
+                  email: trimmedEmail,
+                  username: identity.username,
+                });
+              }
+              persistPendingSignupLogin({
+                email: trimmedEmail,
+                password,
+              });
+              setPendingPassword(password);
+              setRegistrationSuccessEmail(trimmedEmail);
+            })().catch(() => {
+              if (joinCaptcha.configured) {
+                joinCaptcha.reset();
+              }
+            });
           }}
         >
-          <section className="flex flex-col gap-3">
-            <h3 className="text-foreground text-sm font-semibold">
-              {t('auth.sectionAccount')}
-            </h3>
-            <div className="flex flex-col gap-1.5">
-              <span className="text-foreground-secondary text-xs font-medium">
-                {t('auth.accountType')}
-              </span>
-              <SegmentedControl
-                aria-label={t('auth.accountType')}
-                options={accountKindOptions}
-                value={artistKind}
-                onChange={setArtistKind}
-              />
-            </div>
-            <Input
-              inputMode="email"
-              autoCapitalize="none"
-              autoCorrect="off"
-              spellCheck={false}
-              label={t('auth.email')}
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                dropFieldError('email');
-              }}
-              autoComplete="email"
-              error={
-                (attempted && emailIssue ? emailIssue : emailApiIssue) ??
-                undefined
-              }
-            />
-            <Input
-              label={nameLabel[artistKind]}
-              value={artistName}
-              onChange={(e) => changeArtistName(e.target.value)}
-              autoComplete="name"
-              error={
-                (attempted && nameIssue ? nameIssue : nameApiIssue) ?? undefined
-              }
-            />
-            <div className="flex flex-col gap-1">
-              <Input
-                label={t('auth.handle')}
-                value={username}
-                onChange={(e) => changeHandle(e.target.value)}
-                autoCapitalize="none"
-                autoCorrect="off"
-                spellCheck={false}
-                autoComplete="username"
-                endAddon=".tahti.live"
-                endAddonActive={false}
-                description={t('auth.handleHint', {
-                  handle: username || t('auth.handlePlaceholder'),
-                })}
-                error={handleError ?? undefined}
-              />
-              {VALID_USERNAME.test(username) ? (
-                <UsernameAvailabilityHint
-                  username={username}
-                  onPick={(picked) => {
-                    setHandleEdited(true);
-                    setUsername(picked);
-                    dropFieldError('username');
-                  }}
-                  onAvailability={setUsernameAvailable}
-                />
-              ) : null}
-            </div>
-          </section>
-
-          <section className="flex flex-col gap-3">
-            <h3 className="text-foreground text-sm font-semibold">
-              {t('auth.sectionPassword')}
-            </h3>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <Input
-                label={t('auth.password')}
-                variant="password"
-                size="sm"
-                value={password}
-                onChange={(e) => {
-                  setPassword(e.target.value);
-                  dropFieldError('password');
-                }}
-                description={
-                  attempted && passwordIssue ? undefined : passwordRulesHint()
-                }
-                error={
-                  attempted && passwordIssue
-                    ? passwordIssue
-                    : password.length > 0 && passwordProblem(password)
-                      ? passwordProblem(password)!
-                      : (passwordApiIssue ?? undefined)
-                }
-                autoComplete="new-password"
-              />
-              <Input
-                label={t('auth.confirmPassword')}
-                variant="password"
-                size="sm"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                error={
-                  (attempted || confirmPassword.length > 0) && confirmIssue
-                    ? confirmIssue
-                    : undefined
-                }
-                autoComplete="new-password"
-              />
-            </div>
-          </section>
-
-          <section className="flex flex-col gap-3">
-            <h3 className="text-foreground text-sm font-semibold">
-              {t('auth.appearance')}
-            </h3>
-            <SegmentedControl
-              aria-label={t('auth.appearance')}
-              options={appearanceOptions}
-              value={colorMode}
-              onChange={setColorMode}
-            />
-            <span className="text-foreground-secondary text-xs">
-              {t('auth.appearanceHint')}
-            </span>
-          </section>
+          <Input
+            inputMode="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            label={t('auth.email')}
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              dropFieldError('email');
+            }}
+            autoComplete="email"
+            error={
+              (attempted && emailIssue ? emailIssue : emailApiIssue) ??
+              undefined
+            }
+          />
+          <Input
+            label={t('auth.password')}
+            variant="password"
+            value={password}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              dropFieldError('password');
+            }}
+            description={
+              attempted && passwordIssue ? undefined : passwordRulesHint()
+            }
+            error={
+              attempted && passwordIssue
+                ? passwordIssue
+                : password.length > 0 && passwordProblem(password)
+                  ? passwordProblem(password)!
+                  : (passwordApiIssue ?? undefined)
+            }
+            autoComplete="new-password"
+          />
+          <Input
+            label={t('auth.confirmPassword')}
+            variant="password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            error={
+              (attempted || confirmPassword.length > 0) && confirmIssue
+                ? confirmIssue
+                : undefined
+            }
+            autoComplete="new-password"
+          />
 
           {joinCaptcha.configured ? (
             <div className="flex flex-col gap-1">

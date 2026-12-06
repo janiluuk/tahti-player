@@ -1,3 +1,11 @@
+## 2026-12-06 — Simple Join: listener default + verify poll (fold)
+
+From `register-listener-simple.md`. Join is email + password + confirm;
+username/display name come from the email local part; after Create account
+the dialog polls until the address is verified and signs the user in.
+`/join?as=artist|band` still stores a pending artist hint. Duplicate
+Password section heading removed. tahti-web 0.0.531.
+
 ## 2026-12-06 — Next 50e shippable A slices (partial fold)
 
 Mock e2e 10–16, reduced-motion + dialog focus-return, radio URL cleanup,

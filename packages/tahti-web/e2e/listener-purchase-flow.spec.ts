@@ -2,7 +2,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
 
-import { openRegistrationEmail, verifiedEmailLogIn } from './helpers/auth';
+import {
+  openRegistrationEmail,
+  waitForRegistrationSignIn,
+} from './helpers/auth';
 import { waitForE2eHooks, type TahtiE2eHooks } from './helpers/e2eHooks';
 import { installStripeMock } from './helpers/mockStripe';
 
@@ -69,22 +72,14 @@ async function signUpFan(
   email: string,
   password: string,
 ): Promise<void> {
-  const username = email.split('@')[0]?.replace(/[^a-zA-Z0-9]/g, '') ?? 'fan';
   await page.goto('/join');
   await expect(page.getByLabel('Email')).toBeVisible();
   await page.getByLabel('Email').fill(email);
-  await page.getByLabel('Artist name').fill(`Fan ${username}`);
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByLabel('Confirm password').fill(password);
   await page.getByRole('button', { name: 'Create account' }).click();
-  await openRegistrationEmail(page);
-  await verifiedEmailLogIn(page).click();
-  const logIn = page.getByRole('dialog', { name: /Log in|Sign in/i });
-  await logIn.getByLabel('Email').fill(email);
-  await logIn.getByLabel('Password', { exact: true }).fill(password);
-  await logIn.getByRole('button', { name: 'Sign in' }).click();
-  const signedIn = page.getByRole('button', { name: /^Signed in as/ });
-  await expect(signedIn).toBeVisible({ timeout: 20_000 });
+  await openRegistrationEmail(page, email);
+  await waitForRegistrationSignIn(page);
   await markOnboarded(page);
 }
 
