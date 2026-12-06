@@ -106,7 +106,7 @@ test('anonymous: opens a Tahti news post in its dialog', async ({ page }) => {
   ).toBeVisible();
 });
 
-test('anonymous: Show queue opens the right rail after a track plays', async ({
+test('anonymous: Show queue opens the signed-out queue popover after a track plays', async ({
   page,
 }) => {
   const errors = collectPageErrors(page);
@@ -120,9 +120,10 @@ test('anonymous: Show queue opens the right rail after a track plays', async ({
     'Midnight Broadcast',
   );
   await page.getByRole('button', { name: /Show queue/i }).click();
-  await expect(page.getByTestId('right-rail')).toHaveAttribute(
-    'data-right-rail-view',
-    'queue',
-  );
+  await expect(page.getByTestId('signed-out-queue-popover')).toBeVisible();
+  await expect(
+    page.getByTestId('signed-out-queue-popover').getByTestId('sidebar-queue'),
+  ).toBeVisible();
+  await expect(page.getByTestId('right-rail')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
