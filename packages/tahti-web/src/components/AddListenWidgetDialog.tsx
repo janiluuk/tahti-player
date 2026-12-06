@@ -1,4 +1,3 @@
-import { Link } from '@tanstack/react-router';
 import {
   ArrowLeftIcon,
   ChevronDownIcon,
@@ -32,7 +31,6 @@ import {
   resolveListenerWidgetInput,
   type ListenerWidgetType,
 } from '../content/listenerWidgets';
-import { markListenConnectReturn } from '../lib/listenConnectReturn';
 import { isHttpUrl } from '../lib/parseRss';
 import { useAuthStore } from '../stores/authStore';
 import {
@@ -182,34 +180,18 @@ async function resolvePastedTitle(
   return null;
 }
 
-type OauthReturn = { service: ListenerWidgetType; status: string };
-
-function readOauthReturn(): OauthReturn | null {
+function readOauthReturnService(): ListenerWidgetType | null {
   if (typeof window === 'undefined') {
     return null;
   }
   const params = new URLSearchParams(window.location.search);
   const spotify = params.get('spotify');
   const sc = params.get('sc');
-  const id = spotify ? 'spotify' : sc ? 'soundcloud' : null;
-  const service = LISTENER_WIDGET_TYPES.find((entry) => entry.id === id);
-  if (!service) {
-    return null;
+  if (spotify === 'connected' || sc === 'connected') {
+    const id = spotify === 'connected' ? 'spotify' : 'soundcloud';
+    return LISTENER_WIDGET_TYPES.find((service) => service.id === id) ?? null;
   }
-  return { service, status: (spotify ?? sc) as string };
-}
-
-function oauthReturnError(
-  status: string,
-  service: string,
-  t: TFunction<'web'>,
-): string | null {
-  if (status === 'connected') {
-    return null;
-  }
-  return status === 'login'
-    ? t('addListenWidget.connectLogin', { service })
-    : t('addListenWidget.connectFailed', { service });
+  return null;
 }
 
 function clearOauthReturnParams() {
@@ -256,18 +238,15 @@ export function AddListenWidgetDialog() {
   const [pasteOpen, setPasteOpen] = useState(false);
 
   useEffect(() => {
-    const returned = readOauthReturn();
-    if (!returned || (!signedIn && returned.status === 'connected')) {
+    const returned = readOauthReturnService();
+    if (!returned || !signedIn) {
       return;
     }
     clearOauthReturnParams();
-    const failure = oauthReturnError(returned.status, returned.service.name, t);
-    setType(returned.service);
-    setPasteOpen(Boolean(failure));
-    setError(failure);
+    setType(returned);
     setView('playlist');
     setIsOpen(true);
-  }, [signedIn, t]);
+  }, [signedIn]);
 
   useEffect(() => {
     if (!type || !signedIn) {
@@ -389,193 +368,6 @@ export function AddListenWidgetDialog() {
   const showPaste = !listFirst || pasteOpen || (!hasOwn && !loadingOwn);
   const emptyOwn =
     listFirst && signedIn && own !== null && !hasOwn && connect?.connected;
-
-  return (
-    <>
-      <Tooltip content={t('addListenWidget.open')} side="top">
-        <Button
-          size="icon"
-          variant="secondary"
-          onClick={() => setIsOpen(true)}
-          aria-label={t('addListenWidget.open')}
-          data-testid="add-listen-widget"
-          className="md:w-auto md:gap-2 md:px-4"
-        >
-          <PlusIcon size={17} aria-hidden />
-          <span aria-hidden className="hidden md:inline">
-            {t('listen.addWidget')}
-          </span>
-        </Button>
-      </Tooltip>
-      <Dialog.Root isOpen={isOpen} onClose={close} className="max-w-xl">
-        {view === 'services' ? (
-          <>
-            <Dialog.Title>{t('addListenWidget.title')}</Dialog.Title>
-            <Dialog.Description>
-              {t('addListenWidget.chooseService')}
-            </Dialog.Description>
-            {hiddenListenBlockIds.length > 0 ? (
-              <section
-                className="mt-4 flex flex-col gap-2"
-                data-testid="add-listen-widget-hidden"
-              >
-                <h3 className="text-foreground-secondary text-xs font-semibold tracking-wide uppercase">
-                  {t('listenLayout.hiddenSections')}
-                </h3>
-                <ul className="flex flex-col gap-1">
-                  {hiddenListenBlockIds.map((id) => {
-                    const name = listenBlockLabel(id, instances);
-                    return (
-                      <li key={id}>
-                        <Button
-                          variant="secondary"
-                          size="sm"
-                          onClick={() => showListenBlock(id)}
-                        >
-                          {t('listenLayout.addBack', { label: name })}
-                        </Button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            ) : null}
-            <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {LISTENER_WIDGET_TYPES.map((service) => (
-                <li key={service.id}>
-                  <Button
-                    variant="secondary"
-                    size="flexible"
-                    className="flex w-full items-center gap-2 p-2 text-left"
-                    onClick={() => pickService(service)}
-                    data-testid={`add-listen-widget-service-${service.id}`}
-                  >
-                    <span className="size-8 shrink-0 overflow-hidden rounded">
-                      <SourceServiceIcon id={ICON_ID[service.id] ?? 'url'} />
-                    </span>
-                    <span className="truncate text-sm font-semibold">
-                      {service.name}
-                    </span>
-                  </Button>
-                </li>
-              ))}
-            </ul>
-            {signedIn ? (
-              <Button
-                variant="text"
-                size="sm"
-                className="mt-3"
-                onClick={() => setView('addons')}
-              >
-                {t('addListenWidget.allAddons')}
-              </Button>
-            ) : null}
-          </>
-        ) : view === 'addons' ? (
-          <>
-            <Dialog.Title>{t('addListenWidget.allAddonsTitle')}</Dialog.Title>
-            <Button
-              variant="text"
-              size="sm"
-              className="self-start"
-              onClick={() => setView('services')}
-            >
-              <ArrowLeftIcon size={14} aria-hidden />
-              {t('addListenWidget.back')}
-            </Button>
-            <div className="mt-2 flex flex-col gap-3">
-              <Suspense fallback={null}>
-                <ListenAddonsPanel initialTab="available" compact />
-              </Suspense>
-            </div>
-          </>
-        ) : type ? (
-          <>
-            <Dialog.Title>
-              {type.id === 'spotify'
-                ? t('addListenWidgetSpotify.title')
-                : t('addListenWidget.fromService', { service: type.name })}
-            </Dialog.Title>
-            <Button
-              variant="text"
-              size="sm"
-              className="self-start"
-              onClick={() => setView('services')}
-            >
-              <ArrowLeftIcon size={14} aria-hidden />
-              {t('addListenWidget.back')}
-            </Button>
-            <div className="mt-2 flex flex-col gap-3">
-              {listFirst && !signedIn ? (
-                <p
-                  className="text-foreground-secondary text-sm"
-                  data-testid="add-listen-widget-signin"
-                >
-                  {t('addListenWidget.signInHint', { service: type.name })}{' '}
-                  <Link to="/login" className="underline" onClick={close}>
-                    {t('addListenWidget.signIn')}
-                  </Link>
-                </p>
-              ) : null}
-              {loadingOwn ? (
-                <p
-                  role="status"
-                  className="text-foreground-secondary text-sm"
-                  data-testid="add-listen-widget-loading"
-                >
-                  {t('addListenWidget.loadingPlaylists', {
-                    service: type.name,
-                  })}
-                </p>
-              ) : null}
-              {emptyOwn ? (
-                <p
-                  className="text-foreground-secondary text-sm"
-                  data-testid="add-listen-widget-empty"
-                >
-                  {t('addListenWidget.noPlaylists', { service: type.name })}
-                </p>
-              ) : null}
-              {listFirst && signedIn && connect && !connect.connected ? (
-                <div
-                  className="flex flex-col gap-2"
-                  data-testid="add-listen-widget-connect"
-                >
-                  <p className="text-foreground-secondary text-sm">
-                    {t('addListenWidget.connectHint', {
-                      service: type.name,
-                    })}
-                  </p>
-                  {connect.oauthUrl ? (
-                    <ButtonAnchor
-                      href={connect.oauthUrl}
-                      onClick={() => markListenConnectReturn(type.id)}
-                      data-testid="add-listen-widget-connect-link"
-                    >
-                      {t('addListenWidget.connect', {
-                        service: type.name,
-                      })}
-                    </ButtonAnchor>
-                  ) : (
-                    <p className="text-foreground-secondary text-sm">
-                      {t('addListenWidget.notConfigured', {
-                        service: type.name,
-                      })}
-                    </p>
-                  )}
-                </div>
-              ) : null}
-
-              {listFirst && hasOwn ? (
-                <section className="flex flex-col gap-1">
-                  <h3 className="text-foreground-secondary text-xs font-semibold tracking-wide uppercase">
-                    {type.id === 'spotify'
-                      ? t('addListenWidgetSpotify.yourPlaylists')
-                      : t('addListenWidget.yourPlaylists', {
-                          service: type.name,
-                        })}
-                  </h3>
-                  {ownList.length > 6 ? (
                     <Input
                       label={t('addListenWidget.filterPlaylists')}
                       value={filter}
@@ -614,7 +406,7 @@ export function AddListenWidgetDialog() {
                 </section>
               ) : null}
 
-              {listFirst && hasOwn ? (
+              {listFirst ? (
                 <Button
                   variant="text"
                   size="sm"
@@ -632,7 +424,7 @@ export function AddListenWidgetDialog() {
                 </Button>
               ) : null}
 
-              {showPaste ? (
+              {!listFirst || pasteOpen ? (
                 <>
                   <Input
                     label={

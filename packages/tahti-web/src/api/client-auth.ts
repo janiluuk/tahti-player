@@ -1,6 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
-import { dropCookieSession, preferTokenAuth } from '../lib/authTokenPreference';
+import { preferTokenAuth } from '../lib/authTokenPreference';
 import {
   getAuthSession,
   usesNativeAuthStorage,
@@ -66,10 +66,6 @@ export async function fetchAuthMe(): Promise<{
   try {
     await whenAuthSessionRestored();
     const accessToken = getAuthSession().getAccessToken();
-    const dropCookie = dropCookieSession();
-    if (dropCookie && !accessToken) {
-      return { data: null, meta: { source: 'api' } };
-    }
     const meUrl = `${apiBase()}/api/auth/me`;
     const requestMe = (credentials: RequestCredentials, bearer: boolean) =>
       fetch(meUrl, {
@@ -83,7 +79,7 @@ export async function fetchAuthMe(): Promise<{
       });
     const bearerOnly = Boolean(accessToken) && preferTokenAuth();
     let res = await requestMe(bearerOnly ? 'omit' : 'include', true);
-    if (bearerOnly && res.status === 401 && !dropCookie) {
+    if (bearerOnly && res.status === 401) {
       res = await requestMe('include', false);
     }
     if (res.status === 401) {

@@ -1,9 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import {
-  setDropCookieSession,
-  setPreferTokenAuth,
-} from '../lib/authTokenPreference';
+import { setPreferTokenAuth } from '../lib/authTokenPreference';
 import type { NativeAuthStorage } from '../lib/nativeAuthStorage';
 import {
   getAuthSession,
@@ -11,7 +8,6 @@ import {
   startAuthSession,
 } from './auth-session-client';
 import { fetchAuthMe, loginRequest } from './client-auth';
-import { getJson } from './client-request';
 
 type Call = { url: string; init?: RequestInit };
 
@@ -245,72 +241,6 @@ describe('auth session client', () => {
         'include',
       ]);
       expect(header(meCalls[1], 'Authorization')).toBeNull();
-    });
-  });
-  describe('with the cookie session dropped', () => {
-    beforeEach(() => {
-      setPreferTokenAuth(true);
-      setDropCookieSession(true);
-    });
-
-    afterEach(() => {
-      setPreferTokenAuth(null);
-      setDropCookieSession(null);
-    });
-
-    it('does not retry /me with the cookie when the bearer token is rejected', async () => {
-      stubFetch((url) =>
-        url.endsWith('/api/auth/token/refresh')
-          ? json({ accessToken: 'access-1', expiresIn: 900 })
-          : json({ error: 'Unauthorized' }, 401),
-      );
-
-      await startAuthSession();
-      const me = await fetchAuthMe();
-
-      expect(me.data).toBeNull();
-      const meCalls = calls.filter((c) => c.url.endsWith('/api/auth/me'));
-      expect(meCalls).toHaveLength(1);
-      expect(meCalls[0]?.init?.credentials).toBe('omit');
-    });
-
-    it('signs a legacy cookie-only visitor out without asking /me', async () => {
-      stubFetch((url) =>
-        url.endsWith('/api/auth/token/refresh')
-          ? json({ error: 'No refresh token' }, 401)
-          : json(user),
-      );
-
-      expect(await startAuthSession()).toBe(false);
-      const me = await fetchAuthMe();
-
-      expect(me.data).toBeNull();
-      expect(calls.some((c) => c.url.endsWith('/api/auth/me'))).toBe(false);
-    });
-
-    it('sends API calls without cookies and does not retry them with one', async () => {
-      stubFetch((url) =>
-        url.endsWith('/api/auth/token/refresh')
-          ? json({ accessToken: 'access-1', expiresIn: 900 })
-          : json({ error: 'Unauthorized' }, 401),
-      );
-
-      await startAuthSession();
-      await expect(getJson('/api/me/library')).rejects.toThrow();
-
-      const apiCalls = calls.filter((c) => c.url.endsWith('/api/me/library'));
-      expect(apiCalls.length).toBeGreaterThan(0);
-      for (const call of apiCalls) {
-        expect(call.init?.credentials).toBe('omit');
-      }
-    });
-
-    it('keeps login and refresh on credentials so the refresh cookie is set', async () => {
-      stubFetch(() => json({ user, accessToken: 'access-1', expiresIn: 900 }));
-
-      await loginRequest('artist@tahti.live', 'pw');
-
-      expect(calls[0]?.init?.credentials).toBe('include');
     });
   });
 });
