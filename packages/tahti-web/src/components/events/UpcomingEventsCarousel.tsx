@@ -23,6 +23,7 @@ import {
   toEventBrowseItems,
   useEventBrowseStore,
 } from '../../stores/eventBrowseStore';
+import { EventImageLoading } from './EventImageLoading';
 import { upcomingEventPlace } from './UpcomingEventCard';
 
 const SWIPE_THRESHOLD_PX = 40;
@@ -171,6 +172,7 @@ export function UpcomingEventsCarousel({
                 src={imageUrl}
                 alt=""
                 seed={current.id}
+                loadingPlaceholder={<EventImageLoading />}
               />
             </div>
             <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-4 pt-10 pb-3 text-white">

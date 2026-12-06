@@ -13,7 +13,7 @@ import type { ReactNode } from 'react';
 
 import type { IntegrationId } from '../api/sources';
 
-/** Brand mark colors — filled tile backgrounds under white/light glyphs. */
+/** Brand mark colors — filled tile backgrounds under a white or black glyph, whichever reads. */
 const TILE: Record<
   IntegrationId,
   {
@@ -25,18 +25,18 @@ const TILE: Record<
 > = {
   upload: { bg: 'var(--color-primary, #6d28d9)', fg: '#fff', Icon: Upload },
   stash: { bg: '#1e293b', fg: '#e2e8f0', Icon: Archive },
-  bandcamp: { bg: '#1da0c3', fg: '#fff', brand: 'bc' },
-  soundcloud: { bg: '#ff5500', fg: '#fff', brand: 'sc' },
+  bandcamp: { bg: '#1da0c3', fg: '#000', brand: 'bc' },
+  soundcloud: { bg: '#ff5500', fg: '#000', brand: 'sc' },
   'google-drive': { bg: '#0f172a', fg: '#fff', brand: 'gd' },
   mixcloud: { bg: '#5000ff', fg: '#fff', brand: 'mc' },
   'mixcloud-embed': { bg: '#5000ff', fg: '#fff', brand: 'mc' },
   url: { bg: '#334155', fg: '#f8fafc', Icon: Link2 },
-  spotify: { bg: '#1db954', fg: '#fff', brand: 'sp' },
+  spotify: { bg: '#1db954', fg: '#000', brand: 'sp' },
   // hearthis.at's own embed widget color (see hcolor in lib/embedSrc.ts) —
   // no distinctive wordmark to draw, so a plain waveform glyph stands in.
-  hearthis: { bg: '#55acee', fg: '#fff', Icon: AudioWaveform },
+  hearthis: { bg: '#55acee', fg: '#000', Icon: AudioWaveform },
   mikseri: { bg: '#dc2626', fg: '#fff', Icon: ListMusic },
-  broadcast: { bg: '#0ea5e9', fg: '#fff', Icon: Radio },
+  broadcast: { bg: '#0ea5e9', fg: '#000', Icon: Radio },
   radio: { bg: '#7c3aed', fg: '#fff', Icon: RadioTower },
   musicbrainz: { bg: '#ba478f', fg: '#fff', Icon: Fingerprint },
 };

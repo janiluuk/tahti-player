@@ -2787,5 +2787,11 @@
     "hubPlatformCardDescription": "Add-ons, languages, vendors, storage, streams, the encoding queue and diagnostics.",
     "plugins": "Plugins",
     "pluginsDescription": "Read-only marketplace catalog and which discovery add-ons this install has."
+  },
+  "adminBatch30k": {
+    "memberSince": "member since",
+    "approve": "Approve",
+    "reject": "Reject",
+    "nominationsClose": "nominations close {{date}}"
   }
 }

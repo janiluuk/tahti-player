@@ -31,6 +31,7 @@ import { fetchChannel } from '../api/client';
 import { fetchMeProfile } from '../api/studio-extras';
 import { uploadUserMediaFile } from '../api/user-media';
 import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../lib/imageUploadContentType';
+import { webT } from '../lib/webT';
 import { useAuthStore } from '../stores/authStore';
 import { BackdropUploadButton } from './BackdropUploadButton';
 import { HelpLayer } from './HelpLayer';
@@ -313,7 +314,7 @@ export function StreamOverlayEditor({ onSaved }: { onSaved?: () => void }) {
         </Button>
         {overlay.streamOverlayCoverUrl ? (
           <ImageSlotDeleteBadge
-            label="overlay cover"
+            label={webT()('jsxText30k.overlayCover')}
             onClick={coverChrome.requestDelete}
           />
         ) : null}

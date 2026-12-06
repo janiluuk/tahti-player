@@ -6,6 +6,7 @@ import { Button, ButtonLink, InlineLoader, Select } from '@tahti-player/ui';
 
 import { fetchStudioCollections } from '../api/studio';
 import type { StudioCollection } from '../api/studio-types';
+import { webT } from '../lib/webT';
 import { PageEmpty, PageError } from './PageStates';
 
 type Props = {
@@ -115,7 +116,7 @@ export function ChannelPlaylistPicker({
           const used = usedSlugs.includes(playlist.slug);
           return {
             id: playlist.slug,
-            label: `${playlist.name}${used ? ' · on page' : ''} · ${
+            label: `${playlist.name}${used ? ` · ${webT()('jsxText30k.onPage')}` : ''} · ${
               playlist.itemCount ?? playlist.items?.length ?? 0
             } tracks`,
           };

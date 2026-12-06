@@ -12,7 +12,7 @@ exports[`LogEntry > (Snapshot) renders core log entry 1`] = `
     />
   </div>
   <span
-    class="text-foreground/60 whitespace-nowrap"
+    class="text-foreground-secondary whitespace-nowrap"
     data-testid="log-timestamp"
   >
     12:30:45.123
@@ -98,7 +98,7 @@ exports[`LogEntry > (Snapshot) renders plugin log entry 1`] = `
     />
   </div>
   <span
-    class="text-foreground/60 whitespace-nowrap"
+    class="text-foreground-secondary whitespace-nowrap"
     data-testid="log-timestamp"
   >
     12:30:45.123

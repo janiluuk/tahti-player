@@ -12,6 +12,7 @@ import {
   Tooltip,
 } from '@tahti-player/ui';
 
+import { formatNumber } from '../../lib/locale';
 import type { NativeProviderImport } from '../../lib/nativeLibrary';
 import { formatBytes } from '../../lib/storageFormat';
 import type { SetImportSource } from './setImportSources';
@@ -31,7 +32,7 @@ type Props = {
   onImported: () => void;
 };
 
-const formatCount = (count: number) => count.toLocaleString('en-US');
+const formatCount = (count: number) => formatNumber(count);
 
 function formatDuration(totalSec: number): string {
   const hours = Math.floor(totalSec / 3600);

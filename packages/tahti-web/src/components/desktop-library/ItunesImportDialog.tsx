@@ -13,6 +13,7 @@ import {
   Tooltip,
 } from '@tahti-player/ui';
 
+import { formatNumber } from '../../lib/locale';
 import type {
   NativeItunesImport,
   NativeItunesImportProgress,
@@ -45,7 +46,7 @@ export type ImportDialogCopy = {
   chooseFolder?: string;
 };
 
-const n = (value: number) => value.toLocaleString('en-US');
+const n = (value: number) => formatNumber(value);
 
 function Counts({ rows }: { rows: Array<[string, number]> }) {
   const shown = rows.filter(([, value]) => value > 0);

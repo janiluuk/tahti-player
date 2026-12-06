@@ -1,3 +1,8 @@
+## 2026-12-06 — Next 30k: event image shimmer, contrast, android keystore check (0.0.544)
+
+MediaArtwork `loadingPlaceholder` + event Skeleton shimmer; light-mode LogViewer /
+social-icon contrast; Android release workflow fails fast when the keystore
+secrets do not open. Finland region filter deferred.
 ## 2026-12-06 — Next 50i partials (0.0.543)
 
 Residual i18n unused-key purge, Studio Releases/Collections filter chrome,

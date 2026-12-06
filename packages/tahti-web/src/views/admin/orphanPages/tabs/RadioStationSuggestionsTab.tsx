@@ -14,6 +14,7 @@ import {
 import { PageEmpty, PageLoading } from '../../../../components/PageStates';
 import { StudioPanel } from '../../../../components/StudioPanel';
 import { apiResult, useSnapshotFetch } from '../../../../lib/useSnapshotFetch';
+import { adminT } from '../../../../lib/webT';
 
 function statusBadge(status: AdminRadioStationSuggestionStatus): {
   labelKey: ParseKeys<['web', 'admin']>;
@@ -167,7 +168,7 @@ export function RadioStationSuggestionsTab() {
                             className="mr-1.5"
                           />
                         )}
-                        Approve
+                        {adminT()('admin:adminBatch30k.approve')}
                       </Button>
                       <Button
                         type="button"
@@ -205,7 +206,7 @@ export function RadioStationSuggestionsTab() {
                             className="mr-1.5"
                           />
                         )}
-                        Reject
+                        {adminT()('admin:adminBatch30k.reject')}
                       </Button>
                     </div>
                   </form>

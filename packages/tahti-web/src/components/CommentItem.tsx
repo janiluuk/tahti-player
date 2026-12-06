@@ -68,10 +68,7 @@ export function CommentItem({
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-2">
-          <span
-            className="text-sm font-semibold"
-            style={accentColor ? { color: accentColor } : undefined}
-          >
+          <span className="text-sm font-semibold">
             {comment.authorDisplayName}
           </span>
           {meta}

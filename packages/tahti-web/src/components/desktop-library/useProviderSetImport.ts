@@ -237,7 +237,11 @@ export function useProviderSetImport({
         );
         setPhase('review');
       } catch (failure) {
-        setError(`Could not load the set: ${errorText(failure)}`);
+        setError(
+          webT()('desktopLib30k.couldNotLoadSet', {
+            reason: errorText(failure),
+          }),
+        );
         setPhase('pick');
       }
     },
@@ -251,7 +255,9 @@ export function useProviderSetImport({
       setPhase('loading');
       set = await source.resolveLink(link);
     } catch (failure) {
-      setError(`Could not load the set: ${errorText(failure)}`);
+      setError(
+        webT()('desktopLib30k.couldNotLoadSet', { reason: errorText(failure) }),
+      );
       setPhase('pick');
       return;
     }

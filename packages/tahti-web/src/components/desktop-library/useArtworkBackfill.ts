@@ -3,22 +3,28 @@ import { toast } from 'sonner';
 
 import { i18n } from '@tahti-player/i18n';
 
+import { formatNumber } from '../../lib/locale';
 import type {
   NativeArtworkBackfill,
   NativeArtworkBackfillResult,
 } from '../../lib/nativeLibrary';
+import { webT } from '../../lib/webT';
 
 const TOAST_ID = 'library-artwork-backfill';
 
 const tracks = (count: number) =>
-  `${count.toLocaleString('en-US')} track${count === 1 ? '' : 's'}`;
+  webT()('desktopLib30k.tracks', { count, n: formatNumber(count) });
 
 function report(result: NativeArtworkBackfillResult) {
   const withoutArt = result.checked - result.found - result.cacheFull;
   const details = [
-    withoutArt > 0 ? `${tracks(withoutArt)} have no embedded picture.` : '',
+    withoutArt > 0
+      ? webT()('desktopLib30k.noEmbeddedPicture', {
+          tracks: tracks(withoutArt),
+        })
+      : '',
     result.cacheFull > 0
-      ? `${tracks(result.cacheFull)} skipped because the artwork cache is full.`
+      ? webT()('desktopLib30k.cacheFull', { tracks: tracks(result.cacheFull) })
       : '',
   ]
     .filter(Boolean)
@@ -65,7 +71,7 @@ export function useArtworkBackfill(
     }
     setRunning(true);
     const cancel = {
-      label: 'Cancel',
+      label: webT()('desktopLib30k.cancel'),
       onClick: (event: { preventDefault: () => void }) => {
         event.preventDefault();
         void backfill.cancel();
@@ -78,8 +84,8 @@ export function useArtworkBackfill(
     const unsubscribe = backfill.onProgress(({ done, total }) => {
       toast.loading(
         i18n.t('web:batch56.lookingForArtworkProgress', {
-          done: done.toLocaleString('en-US'),
-          total: total.toLocaleString('en-US'),
+          done: formatNumber(done),
+          total: formatNumber(total),
         }),
         { id: TOAST_ID, action: cancel },
       );
@@ -91,7 +97,7 @@ export function useArtworkBackfill(
       toast.error(
         failure instanceof Error
           ? failure.message
-          : 'Could not look for missing artwork.',
+          : webT()('desktopLib30k.couldNotFindArtwork'),
         { id: TOAST_ID },
       );
     } finally {

@@ -12,6 +12,7 @@ import {
   PageLoading,
 } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
+import { adminT } from '../../../lib/webT';
 
 function memberName(member: AdminLegacyMember): string {
   const name = member.displayName.trim();
@@ -86,7 +87,7 @@ export function LegacyMembersPanel() {
                   @{member.username}
                   {member.memberSince ? (
                     <>
-                      {' · member since '}
+                      {` · ${adminT()('admin:adminBatch30k.memberSince')} `}
                       <ListingDate value={member.memberSince} />
                     </>
                   ) : null}

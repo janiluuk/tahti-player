@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.543',
+    version: '0.0.544',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Event photos show a soft loading shimmer instead of popping in empty, so Discover, the Coming up row and event pages feel steadier while covers load.',
           'When a live stream answers “forbidden”, the player says the stream is private or blocked instead of a raw HTTP 403, so it is clearer what to try next.',
           'An empty Member pill no longer appears beside a channel name when membership is unknown.',
           'A long Popular tracks list on an artist page starts with two dozen rows and Show more, so huge catalogs stay lighter.',

@@ -34,6 +34,7 @@ import { EventComments } from '../components/EventComments';
 import { EventBannerBackdrop } from '../components/events/EventBannerBackdrop';
 import { eventLocalTime } from '../components/events/EventCard';
 import { EventGallery } from '../components/events/EventGallery';
+import { EventImageLoading } from '../components/events/EventImageLoading';
 import { EventParticipantChips } from '../components/events/EventParticipantChips';
 import { EventStatusBadge } from '../components/events/EventStatusBadge';
 import { HideListingButton } from '../components/events/HideListingButton';
@@ -309,7 +310,7 @@ export function EventView({ eventId }: { eventId: string }) {
                 renditionWidth={1280}
                 alt={t('eventPage.bannerAlt', { title: event.title })}
                 seed={event.id}
-                imageReveal={false}
+                loadingPlaceholder={<EventImageLoading />}
               />
             </div>
           </section>

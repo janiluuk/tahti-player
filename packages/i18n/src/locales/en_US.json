@@ -10730,6 +10730,37 @@
       "couldNotRefreshList": "Could not refresh this list: {{message}}",
       "featureRequestsGated": "Feature requests are open to active Tahti ry members. Signed in as @{{username}}.",
       "radioStationSuggestions": "Radio station suggestions"
+    },
+    "jsxText30k": {
+      "and": "and",
+      "save": "Save",
+      "overlayCover": "overlay cover",
+      "uninstall": "Uninstall",
+      "add": "Add",
+      "onPage": "on page",
+      "play": "Play",
+      "analyze": "Analyze",
+      "now": "Now",
+      "doesNotChain": "does not chain"
+    },
+    "desktopLib30k": {
+      "tracks_one": "{{n}} track",
+      "tracks_other": "{{n}} tracks",
+      "noEmbeddedPicture": "{{tracks}} have no embedded picture.",
+      "cacheFull": "{{tracks}} skipped because the artwork cache is full.",
+      "cancel": "Cancel",
+      "couldNotFindArtwork": "Could not look for missing artwork.",
+      "couldNotLoadSet": "Could not load the set: {{reason}}",
+      "removedTitle": "Removed “{{title}}” from the library.",
+      "removedTracks_one": "Removed {{n}} track from the library.",
+      "removedTracks_other": "Removed {{n}} tracks from the library.",
+      "playingNext_one": "Playing {{n}} track next.",
+      "playingNext_other": "Playing {{n}} tracks next.",
+      "selectedTracks_one": "{{n}} selected track",
+      "selectedTracks_other": "{{n}} selected tracks",
+      "allMatching": "All {{n}} tracks matching the current view",
+      "groupTracks_one": "{{n}} track from “{{name}}”",
+      "groupTracks_other": "{{n}} tracks from “{{name}}”"
     }
   },
   "studioEditor": {

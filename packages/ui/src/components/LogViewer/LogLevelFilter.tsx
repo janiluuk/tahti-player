@@ -16,7 +16,9 @@ export const LogLevelFilter: FC = () => {
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-foreground/60 text-sm">{labels.levelLabel}</span>
+      <span className="text-foreground-secondary text-sm">
+        {labels.levelLabel}
+      </span>
       <FilterChips
         multiple
         items={items}

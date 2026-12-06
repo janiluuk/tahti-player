@@ -206,7 +206,7 @@ export function SmartPlaylistDialog({
                   <SmartRuleValueInput
                     rule={rule}
                     which="value2"
-                    label="and"
+                    label={webT()('jsxText30k.and')}
                     onChange={(value2) => setRule(index, { ...rule, value2 })}
                   />
                 ) : null}
@@ -315,7 +315,7 @@ export function SmartPlaylistDialog({
             type="submit"
           >
             {saving ? <Loader size="inline" shape="circle" /> : null}
-            Save
+            {webT()('jsxText30k.save')}
           </Button>
         </Dialog.Actions>
       </form>

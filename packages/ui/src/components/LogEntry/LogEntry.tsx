@@ -136,7 +136,7 @@ const LogEntryImpl: FC<LogEntryProps> = ({
       </div>
       <span
         data-testid="log-timestamp"
-        className="text-foreground/60 whitespace-nowrap"
+        className="text-foreground-secondary whitespace-nowrap"
       >
         {formattedTime}
       </span>
