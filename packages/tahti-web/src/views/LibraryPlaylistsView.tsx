@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router';
+import { Link, useNavigate } from '@tanstack/react-router';
 import { ListMusicIcon, PlusIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
@@ -30,6 +30,16 @@ function collectionStyleIsPlaylist(style: string | undefined): boolean {
 
 export function LibraryPlaylistsView() {
   const { t } = useTranslation('web');
+  const navigate = useNavigate();
+  const openPlaylist = (owner: string | null | undefined, slug: string) => {
+    if (!owner) {
+      return;
+    }
+    void navigate({
+      to: '/u/$username/c/$slug',
+      params: { username: owner, slug },
+    });
+  };
   const userId = useAuthStore((s) => s.user?.id ?? null);
   const username = useAuthStore((s) => s.user?.username ?? null);
   const hydrated = useAuthStore((s) => s.hydrated);
@@ -122,30 +132,31 @@ export function LibraryPlaylistsView() {
       {!empty && own.length > 0 ? (
         <SectionShell title={t('library.playlists.own')}>
           <CardGrid className="grid-cols-2 sm:grid-cols-[repeat(auto-fill,11.5rem)]">
-            {own.map((row) => (
-              <Card
-                key={row.id}
-                surface="neutral"
-                src={row.coverUrl ?? placeholderArtworkUrl(row.slug)}
-                thumbSrc={row.coverThumbUrl}
-                title={
-                  username ? (
-                    <Link
-                      to="/u/$username/c/$slug"
-                      params={{ username, slug: row.slug }}
-                      className="hover:underline"
-                    >
-                      {row.name}
-                    </Link>
-                  ) : (
-                    row.name
-                  )
-                }
-                subtitle={t('library.playlists.itemCount', {
-                  count: row.itemCount ?? 0,
-                })}
-              />
-            ))}
+            {own.map((row) => {
+              const card = (
+                <Card
+                  surface="neutral"
+                  src={row.coverUrl ?? placeholderArtworkUrl(row.slug)}
+                  thumbSrc={row.coverThumbUrl}
+                  title={row.name}
+                  subtitle={t('library.playlists.itemCount', {
+                    count: row.itemCount ?? 0,
+                  })}
+                />
+              );
+              return username ? (
+                <Link
+                  key={row.id}
+                  to="/u/$username/c/$slug"
+                  params={{ username, slug: row.slug }}
+                  data-testid="library-playlist-link"
+                >
+                  {card}
+                </Link>
+              ) : (
+                <div key={row.id}>{card}</div>
+              );
+            })}
           </CardGrid>
         </SectionShell>
       ) : null}
@@ -175,6 +186,11 @@ export function LibraryPlaylistsView() {
                 }
                 subtitle={
                   row.ownerUsername ? `@${row.ownerUsername}` : undefined
+                }
+                onClick={
+                  row.ownerUsername
+                    ? () => openPlaylist(row.ownerUsername, row.slug)
+                    : undefined
                 }
                 onFavorite={() => toggleFavoritePlaylist(row)}
                 favorited

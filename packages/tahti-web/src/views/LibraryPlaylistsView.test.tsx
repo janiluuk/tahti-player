@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import * as collections from '../api/studio/studio-collections';
@@ -49,5 +49,62 @@ describe('LibraryPlaylistsView', () => {
       role: 'LISTENER',
     } as AuthUser);
     expect(screen.queryByRole('link', { name: 'Create playlist' })).toBeNull();
+  });
+
+  it('opens your playlist from its cover, not just its name', async () => {
+    useAuthStore.setState({
+      user: { id: 'a1', username: 'artist', role: 'ARTIST' } as AuthUser,
+      hydrated: true,
+    });
+    useLibraryStore.setState({ favoritePlaylists: [] });
+    vi.spyOn(collections, 'fetchStudioCollections').mockResolvedValue({
+      data: [
+        {
+          id: 'c1',
+          slug: 'late-nights',
+          name: 'Late nights',
+          coverUrl: null,
+          itemCount: 3,
+          style: 'PLAYLIST',
+        },
+      ],
+      meta: { source: 'api' },
+    } as unknown as Awaited<
+      ReturnType<typeof collections.fetchStudioCollections>
+    >);
+    await renderWithRouter(<LibraryPlaylistsView />, {
+      paths: ['/library/playlists', '/u/$username/c/$slug'],
+    });
+    const link = await screen.findByTestId('library-playlist-link');
+    expect(link.getAttribute('href')).toBe('/u/artist/c/late-nights');
+    expect(link.querySelector('[class*="group/media"]')).not.toBeNull();
+  });
+
+  it('opens a saved playlist from its cover', async () => {
+    useAuthStore.setState({
+      user: { id: 'l1', username: 'listener', role: 'LISTENER' } as AuthUser,
+      hydrated: true,
+    });
+    useLibraryStore.setState({
+      favoritePlaylists: [
+        { slug: 'warm-up', name: 'Warm up', ownerUsername: 'dj' },
+      ],
+    });
+    vi.spyOn(collections, 'fetchStudioCollections').mockResolvedValue({
+      data: [],
+      meta: { source: 'api' },
+    } as Awaited<ReturnType<typeof collections.fetchStudioCollections>>);
+    const { router } = await renderWithRouter(<LibraryPlaylistsView />, {
+      paths: ['/library/playlists', '/u/$username/c/$slug'],
+    });
+    await screen.findByText('Warm up');
+    const artwork = screen
+      .getByTestId('card')
+      .querySelector('[class*="group/media"]');
+    expect(artwork).not.toBeNull();
+    fireEvent.click(artwork as Element);
+    await waitFor(() =>
+      expect(router.state.location.pathname).toBe('/u/dj/c/warm-up'),
+    );
   });
 });
