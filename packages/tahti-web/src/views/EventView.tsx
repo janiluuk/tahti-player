@@ -57,9 +57,11 @@ import {
 function EventBrowseNav({
   neighbours,
   onGo,
+  overlay = false,
 }: {
   neighbours: EventNeighbours;
   onGo: (direction: 'next' | 'previous') => void;
+  overlay?: boolean;
 }) {
   const { t } = useTranslation('web');
   const { previous, next } = neighbours;
@@ -69,43 +71,57 @@ function EventBrowseNav({
   const nextLabel = next
     ? t('eventPage.nextEvent', { title: next.title })
     : t('eventPage.noNextEvent');
+  const arrowClassName = overlay
+    ? 'bg-background/70 hover:bg-background/90 pointer-events-auto size-10 rounded-full shadow-lg backdrop-blur-sm disabled:opacity-0'
+    : undefined;
   return (
     <nav
       aria-label={t('eventPage.browse')}
       data-testid="event-browse"
-      className="flex items-center gap-1"
+      className={
+        overlay
+          ? 'pointer-events-none absolute inset-0 flex items-center justify-between px-2 sm:px-3'
+          : 'flex items-center gap-1'
+      }
     >
-      <Tooltip content={previousLabel} side="bottom">
+      <Tooltip content={previousLabel} side={overlay ? 'right' : 'bottom'}>
         <Button
           size="icon-sm"
           variant="secondary"
           aria-label={previousLabel}
           disabled={!previous}
           data-testid="event-previous"
+          className={arrowClassName}
           onClick={() => onGo('previous')}
         >
-          <ChevronLeftIcon size={18} aria-hidden />
+          <ChevronLeftIcon size={overlay ? 22 : 18} aria-hidden />
         </Button>
       </Tooltip>
       <span
         data-testid="event-browse-position"
-        className="text-foreground-secondary min-w-12 text-center text-xs whitespace-nowrap tabular-nums"
+        className={cn(
+          'text-xs whitespace-nowrap tabular-nums',
+          overlay
+            ? 'bg-background/70 text-foreground absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full px-2.5 py-1 backdrop-blur-sm'
+            : 'text-foreground-secondary min-w-12 text-center',
+        )}
       >
         {t('uxFollowupsPages.eventPosition', {
           position: neighbours.position,
           total: neighbours.total,
         })}
       </span>
-      <Tooltip content={nextLabel} side="bottom">
+      <Tooltip content={nextLabel} side={overlay ? 'left' : 'bottom'}>
         <Button
           size="icon-sm"
           variant="secondary"
           aria-label={nextLabel}
           disabled={!next}
           data-testid="event-next"
+          className={arrowClassName}
           onClick={() => onGo('next')}
         >
-          <ChevronRightIcon size={18} aria-hidden />
+          <ChevronRightIcon size={overlay ? 22 : 18} aria-hidden />
         </Button>
       </Tooltip>
     </nav>
@@ -244,6 +260,14 @@ export function EventView({ eventId }: { eventId: string }) {
   }
 
   const sourceLabel = eventSourceLabel(event.importedFrom);
+  const backdrop = (
+    <EventBannerBackdrop
+      key={event.id}
+      src={event.imageUrl}
+      seed={event.id}
+      className="tahti-backdrop-fade-in inset-x-0 top-0 bottom-auto h-[min(85vh,56rem)]"
+    />
+  );
 
   return (
     <ViewShell
@@ -271,10 +295,17 @@ export function EventView({ eventId }: { eventId: string }) {
           </Link>
         )
       }
-      corner={corner}
-      actions={actions}
+      corner={
+        <>
+          {backdrop}
+          {corner}
+        </>
+      }
       data-testid="event-page"
-      classes={{ content: 'mx-auto w-full max-w-2xl lg:max-w-5xl' }}
+      classes={{
+        root: 'isolate',
+        content: 'mx-auto w-full max-w-2xl lg:max-w-5xl',
+      }}
     >
       <div
         key={event.id}
@@ -301,10 +332,9 @@ export function EventView({ eventId }: { eventId: string }) {
           <EventFacts event={event} />
           <section
             data-testid="event-hero"
-            className="relative isolate overflow-hidden rounded-xl p-3 sm:p-5"
+            className="relative overflow-hidden rounded-xl shadow-2xl"
           >
-            <EventBannerBackdrop src={event.imageUrl} seed={event.id} />
-            <div className="relative aspect-[3/1] w-full overflow-hidden rounded-lg shadow-lg">
+            <div className="relative aspect-[3/1] w-full overflow-hidden">
               <MediaArtwork
                 src={event.imageUrl}
                 renditionWidth={1280}
@@ -313,6 +343,9 @@ export function EventView({ eventId }: { eventId: string }) {
                 loadingPlaceholder={<EventImageLoading />}
               />
             </div>
+            {neighbours ? (
+              <EventBrowseNav neighbours={neighbours} onGo={go} overlay />
+            ) : null}
           </section>
           {viewer && viewer.username === event.artistUsername ? (
             <div className="flex justify-end">

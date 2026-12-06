@@ -18,11 +18,13 @@ export function DjSettingsPopover() {
   const setBpmTolerance = useDjPrefsStore((state) => state.setBpmTolerance);
   const halfDouble = useDjPrefsStore((state) => state.halfDouble);
   const setHalfDouble = useDjPrefsStore((state) => state.setHalfDouble);
+  const colorCoding = useDjPrefsStore((state) => state.colorCoding);
+  const setColorCoding = useDjPrefsStore((state) => state.setColorCoding);
   return (
     <Popover
       anchor="bottom end"
       panelClassName="w-80"
-      tooltip={{ content: 'DJ settings', side: 'top' }}
+      tooltip={{ content: t('djSettings.djSettings'), side: 'top' }}
       trigger={
         <Button
           size="icon-sm"
@@ -61,6 +63,14 @@ export function DjSettingsPopover() {
           description={t('djSettings.a70BpmTrackThen')}
           checked={halfDouble}
           onChange={setHalfDouble}
+        />
+        <Toggle
+          label={t('djSettings.colorCoding')}
+          showLabel
+          labelPosition="start"
+          description={t('djSettings.colorCodingHint')}
+          checked={colorCoding}
+          onChange={setColorCoding}
         />
       </div>
     </Popover>

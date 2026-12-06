@@ -68,6 +68,7 @@ describe('ChannelComments', () => {
     const post = vi
       .spyOn(api, 'postChannelComment')
       .mockResolvedValue({ ok: true, data: comment('c3', 'fan') });
+    fireEvent.click(screen.getByRole('button', { name: 'Comment' }));
     fireEvent.change(screen.getByLabelText('Write a comment'), {
       target: { value: '  Great show  ' },
     });

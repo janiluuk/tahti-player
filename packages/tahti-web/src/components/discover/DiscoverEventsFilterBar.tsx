@@ -3,6 +3,7 @@ import {
   ChevronDownIcon,
   FilterIcon,
   LayoutGridIcon,
+  MapIcon,
   SearchIcon,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -25,6 +26,7 @@ import type { DiscoverEventsState } from './useDiscoverEvents';
 
 const RANGE_LABEL_KEYS = {
   upcoming: 'discover:discoverEventsFilters.rangeUpcoming',
+  today: 'discover:discoverEventsFilters.rangeToday',
   week: 'discover:discoverEventsFilters.rangeWeek',
   month: 'discover:discoverEventsFilters.rangeMonth',
   next3months: 'discover:discoverEventsFilters.rangeNext3Months',
@@ -87,6 +89,11 @@ export function DiscoverEventsFilterBar({
               id: 'calendar',
               label: t('discover:discoverEventsFilters.viewCalendar'),
               icon: <CalendarDaysIcon size={15} />,
+            },
+            {
+              id: 'map',
+              label: t('discover:discoverEventsFilters.viewMap'),
+              icon: <MapIcon size={15} />,
             },
           ]}
         />

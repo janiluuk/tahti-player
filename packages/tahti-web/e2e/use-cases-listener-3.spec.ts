@@ -26,6 +26,7 @@ test('listener: comments on a channel page', async ({ page }) => {
   const text = `Great set tonight ${Date.now()}`;
   await open(page, '/channel/northern-lights');
   await page.getByRole('tab', { name: 'Comments' }).click();
+  await page.getByRole('button', { name: 'Comment', exact: true }).click();
   const box = page.getByRole('textbox', { name: 'Write a comment' });
   await box.fill(text);
   await box.press('Enter');

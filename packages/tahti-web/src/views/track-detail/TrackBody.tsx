@@ -1,14 +1,16 @@
 import { Link } from '@tanstack/react-router';
-import { InfoIcon, MessageSquarePlus } from 'lucide-react';
+import { InfoIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, MediaArtwork } from '@tahti-player/ui';
 
-import { CommentComposer } from '../../components/CommentComposer';
+import {
+  CommentComposer,
+  type CommentComposerHandle,
+} from '../../components/CommentComposer';
 import { CommentItem } from '../../components/CommentItem';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
-import { PageEmpty } from '../../components/PageStates';
 import { ReleaseTrackStemsList } from '../../components/ReleaseTrackStemsList';
 import { TrackAudience } from '../../components/TrackAudience';
 import { cn } from '../../lib/cn';
@@ -49,7 +51,7 @@ export function TrackBody({
     submitComment,
   } = page;
   const openAuth = useAuthModalStore((s) => s.open);
-  const composerRef = useRef<HTMLTextAreaElement>(null);
+  const composerRef = useRef<CommentComposerHandle>(null);
   const [draft, setDraft] = useState('');
   const postDraft = async () => {
     if (await submitComment(draft, { timed: false })) {
@@ -148,34 +150,14 @@ export function TrackBody({
               );
               if (sideComments.length === 0) {
                 return (
-                  <PageEmpty
-                    title={t('trackDetail.commentsEmptyTitle')}
-                    description={
-                      comments.length > 0
-                        ? t('trackBody.timedCommentsOnWaveform')
-                        : t('trackDetail.commentsEmptyDescription')
-                    }
-                    action={
-                      !commentsEnabled ? undefined : user ? (
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          onClick={() => composerRef.current?.focus()}
-                        >
-                          <MessageSquarePlus size={16} aria-hidden />
-                          {t('emptyActions.beFirstToComment')}
-                        </Button>
-                      ) : (
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          onClick={() => openAuth('login')}
-                        >
-                          {t('channelComments.logInToComment')}
-                        </Button>
-                      )
-                    }
-                  />
+                  <p
+                    className="text-foreground-secondary text-sm"
+                    data-testid="track-comments-empty"
+                  >
+                    {comments.length > 0
+                      ? t('trackBody.timedCommentsOnWaveform')
+                      : t('commentComposer.noComments')}
+                  </p>
                 );
               }
               return (
@@ -210,9 +192,9 @@ export function TrackBody({
                   data-testid="track-comments-composer"
                 />
               </div>
-            ) : commentsEnabled && comments.length > 0 ? (
+            ) : commentsEnabled ? (
               <Button
-                variant="secondary"
+                variant="text"
                 size="sm"
                 className="mt-4"
                 onClick={() => openAuth('login')}

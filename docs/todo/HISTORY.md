@@ -7241,3 +7241,11 @@ The Studio i18n split (`next-40` item 8) is finished in 31 slices: every `web` s
 ## 2026-12-06 — Events: filter by Finnish region (0.0.545)
 
 User request. Discover → Events gets a Region select (All of Finland + the 19 regions that have loaded events). `lib/finlandRegions.ts` maps ~300 municipality, Swedish and resort names (Helsingfors, Åbo, Levi, Ruka) to a region; an event's region comes from the venue city, then any comma part of the typed location, then the place. Region narrows the event list and the city list, clears a city outside it, round-trips as `?region=` and counts as an active filter. Labels in the `discover` namespace (en + fi). Tests in `eventFilters.test.ts`.
+
+## 2026-12-06 — Next 50j: desktop key/tempo colours, quiet comments, event page, Today + map (0.0.547)
+
+- Desktop library: DJ settings → "Colour code by key and tempo" tints each key on the Camelot wheel and marks keys and BPMs that match the playing track (`lib/mixMatch.ts` `keyRelation` / `bpmLikeness`, `mixReferenceStore`, `KeyCell`, new `BpmCell`).
+- Comments: `CommentComposer` is a Comment button that opens a textarea with Cancel / Post; the big "No comments yet" card is one quiet line. Used by track, event and channel comments, co-op motion discussions and feature requests.
+- Event page: the blurred banner backdrop fills the top of the page and fades in per event, prev / next arrows sit on the banner edges with an "Event n of m" pill, and the switch eases over 0.45 s.
+- Discover → Events: a Today range and a Map view (Leaflet + OpenStreetMap tiles, lazy-loaded with the view). Pins are per town, from `lib/finlandPlaceCoords.json` (geocoded once from the region place list); events with no known town are counted under the map. Exact venue pins need event responses to carry venue latitude / longitude (tahti-org).
+- Audio editor audit closed: cdn.tahti.live answers CORS (GET, Range, preflight), so the effects preview and waveform work on real files.

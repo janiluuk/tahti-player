@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { CalendarDaysIcon, MapPinIcon, PlusIcon } from 'lucide-react';
+import { lazy, Suspense } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Badge, Button, ButtonLink, MediaArtwork } from '@tahti-player/ui';
@@ -19,6 +20,8 @@ import { DiscoverEventsFilterBar } from './DiscoverEventsFilterBar';
 import type { EventsFilters } from './eventFilters';
 import { ImportCityEventsButton } from './ImportCityEventsButton';
 import { useDiscoverEvents } from './useDiscoverEvents';
+
+const EventMap = lazy(() => import('../events/EventMap'));
 
 export function DiscoverEventCard({
   event,
@@ -158,6 +161,17 @@ export function DiscoverEventsPanel({
         />
       ) : current.view === 'calendar' ? (
         <EventCalendar events={visible} />
+      ) : current.view === 'map' ? (
+        <Suspense
+          fallback={<PageLoading label={t('discover:eventMap.loading')} />}
+        >
+          <EventMap
+            events={visible}
+            renderEvent={(event) => (
+              <DiscoverEventCard event={event} past={current.past} />
+            )}
+          />
+        </Suspense>
       ) : visible.length === 0 ? (
         current.past ? (
           <PageEmpty

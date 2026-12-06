@@ -25,7 +25,11 @@ tahti hearthis import-embeds --content-type DJ_SET --wait 3600 --json
 ## Left
 
 - [x] Org localize preserve on main (`c72b09c1` keep DJ_SET when localizing)
-- [ ] Live dry-run then apply for yaniho (needs write token + hearthis downloads on)
+- [x] Live dry-run for yaniho (2026-12-06): 190 embeds would import; 37 Sets, 29 new, 8 already exist as collections (rerun with `--slug`)
+- [ ] Apply: embeds kicked off 2026-12-06 (183 importing, 1 not downloadable, 6 missing source url); Sets import stopped twice
+- [ ] CLI: a collection run can exit 0 with no output mid-download (seen on `import-sets` and `collection`); find the unsettled promise
+- [ ] CLI: the import's access token was revoked mid-run (refresh rotated by another process sharing `~/.config/tahti`); run long imports with their own `XDG_CONFIG_HOME`
+- [ ] Rerun `/home/jani/workspace/hearthis-yaniho/run.sh` (resumable: Sets state + uploads ledger) after `XDG_CONFIG_HOME=$HOME/.config/tahti-import tahti login --device`
 
 ## Yaniho gap (checked 2026-12-04 against hearthis.at's public API)
 
