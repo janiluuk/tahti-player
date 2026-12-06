@@ -40,7 +40,7 @@ public-cover `--apply`.
 
 ## C. Org (code / dry scripts)
 
-21. [ ] `org-vary-beta-avatar-unit` — dry assert for avatar preset rotation
+21. [x] `org-vary-beta-avatar-unit` — dry assert for avatar preset rotation (org PR)
 22. [ ] `org-news-seed-governing-members` — dry seed helper for governing post
 23. [ ] `org-support-contact-feedback-assert` — contact → admin tickets vitest
 24. [ ] `org-openapi-support-contact-schema` — keep OpenAPI honest if fields change
@@ -84,7 +84,7 @@ public-cover `--apply`.
 ## H. Leaf sync + map
 
 49. [ ] `mark-next-50k-partial-carry` — live/ops stay on INDEX leaves
-50. [ ] `index-next-50l-row` — INDEX row for this file
+50. [x] `index-next-50l-row` — INDEX row for this file
 
 ## Leftovers (not this PR)
 
