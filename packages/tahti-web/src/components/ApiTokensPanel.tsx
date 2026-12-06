@@ -124,16 +124,23 @@ export function ApiTokensPanel() {
         <p className="text-foreground-secondary text-sm">
           {t('settingsBody.account.apiTokensMcpIntro')}
         </p>
-        <div className="flex items-center gap-2">
-          <code className="border-border bg-background-secondary min-w-0 flex-1 overflow-x-auto rounded-md border px-3 py-2 text-sm whitespace-nowrap">
-            {mcpEndpointUrl()}
-          </code>
-          <CopyButton
-            text={mcpEndpointUrl()}
-            aria-label={t('settingsBody.account.apiTokensCopyMcpAria')}
-            toastMessage={t('settingsBody.account.apiTokensUrlCopied')}
-          />
-        </div>
+        <Input
+          aria-label={t('settingsBody.account.apiTokensMcpUrlAria')}
+          value={mcpEndpointUrl()}
+          readOnly
+          className="font-mono text-sm"
+          onFocus={(event) => event.currentTarget.select()}
+          endAddonActive={false}
+          endAddon={
+            <CopyButton
+              text={mcpEndpointUrl()}
+              variant="ghost"
+              className="-mx-2"
+              aria-label={t('settingsBody.account.apiTokensCopyMcpAria')}
+              toastMessage={t('settingsBody.account.apiTokensUrlCopied')}
+            />
+          }
+        />
       </div>
       {loading ? (
         <PageLoading label={t('settingsBody.account.apiTokensLoading')} />
@@ -145,20 +152,30 @@ export function ApiTokensPanel() {
               className="text-foreground"
               title={t('settingsBody.account.apiTokensNewAlert')}
             >
-              <div className="mt-2 flex flex-wrap gap-2">
-                <Input
-                  aria-label={t('settingsBody.account.apiTokensNewAria')}
-                  value={revealedToken}
-                  readOnly
-                  onFocus={(event) => event.currentTarget.select()}
-                />
-                <CopyButton
-                  text={revealedToken}
-                  size="sm"
-                  variant="secondary"
-                  toastMessage={t('settingsBody.account.apiTokensTokenCopied')}
-                  aria-label={t('settingsBody.account.apiTokensCopyTokenAria')}
-                />
+              <div className="mt-2 flex items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <Input
+                    aria-label={t('settingsBody.account.apiTokensNewAria')}
+                    value={revealedToken}
+                    readOnly
+                    className="font-mono text-sm"
+                    onFocus={(event) => event.currentTarget.select()}
+                    endAddonActive={false}
+                    endAddon={
+                      <CopyButton
+                        text={revealedToken}
+                        variant="ghost"
+                        className="-mx-2"
+                        toastMessage={t(
+                          'settingsBody.account.apiTokensTokenCopied',
+                        )}
+                        aria-label={t(
+                          'settingsBody.account.apiTokensCopyTokenAria',
+                        )}
+                      />
+                    }
+                  />
+                </div>
                 <Button
                   size="sm"
                   variant="text"

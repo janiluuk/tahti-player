@@ -63,8 +63,8 @@ describe('ApiTokensPanel', () => {
   it('shows the MCP server URL an AI tool uses with a token', async () => {
     await renderPanel([]);
     expect(
-      screen.getByTestId('api-tokens-mcp').querySelector('code')?.textContent,
-    ).toBe(`${window.location.origin}/tahti-api/api/v1/mcp`);
+      screen.getByRole('textbox', { name: 'MCP server address' }),
+    ).toHaveValue(`${window.location.origin}/tahti-api/api/v1/mcp`);
     expect(
       screen.getByRole('button', { name: 'Copy MCP server URL' }),
     ).toBeTruthy();

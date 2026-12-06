@@ -1,8 +1,9 @@
+import { LogOutIcon, MonitorIcon, SmartphoneIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
-import { useTranslation } from '@tahti-player/i18n';
-import { Badge, Button } from '@tahti-player/ui';
+import { toBcp47, useTranslation } from '@tahti-player/i18n';
+import { Badge, Box, Button, Tooltip } from '@tahti-player/ui';
 
 import {
   fetchDeviceSessions,
@@ -10,6 +11,7 @@ import {
   revokeDeviceSession,
   type DeviceSession,
 } from '../api/sessions';
+import { currentLocale } from '../lib/locale';
 import { ConfirmDialog } from './ConfirmDialog';
 import { ListingDate } from './ListingDate';
 import {
@@ -18,6 +20,23 @@ import {
   PageErrorBanner,
   PageLoading,
 } from './PageStates';
+
+const PHONE_LABEL = /iphone|android|mobile|phone|ipad/i;
+
+function countryName(code: string | null | undefined): string | null {
+  if (!code) {
+    return null;
+  }
+  try {
+    return (
+      new Intl.DisplayNames([toBcp47(currentLocale())], {
+        type: 'region',
+      }).of(code) ?? code
+    );
+  } catch {
+    return code;
+  }
+}
 
 export function DevicesSessionsPanel() {
   const { t } = useTranslation('web');
@@ -86,47 +105,77 @@ export function DevicesSessionsPanel() {
         </Button>
       </div>
 
-      <ul className="flex flex-col gap-3">
-        {sessions.map((session) => (
-          <li
-            key={session.id}
-            className="border-border flex flex-wrap items-center justify-between gap-3 border-(length:--border-width) p-3"
-          >
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <p className="truncate font-medium">
-                  {session.deviceLabel?.trim() ||
-                    t('settingsBody.account.unknownDevice')}
-                </p>
-                {session.current ? (
-                  <Badge variant="pill" color="green">
-                    {t('settingsBody.account.thisDevice')}
-                  </Badge>
-                ) : null}
-              </div>
-              <p className="text-foreground/70 flex flex-wrap items-center gap-x-1 text-sm">
-                <span>{t('settingsBody.account.signedIn')}</span>
-                <ListingDate value={session.createdAt} />
-                {session.lastUsedAt ? (
-                  <>
-                    <span>· {t('settingsBody.account.lastActive')}</span>
-                    <ListingDate value={session.lastUsedAt} />
-                  </>
-                ) : null}
-              </p>
-            </div>
-            {!session.current ? (
-              <Button
-                size="sm"
-                variant="text"
-                disabled={busy}
-                onClick={() => setPending(session)}
+      <ul className="flex flex-col gap-2" data-testid="device-sessions">
+        {sessions.map((session) => {
+          const label =
+            session.deviceLabel?.trim() ||
+            t('settingsBody.account.unknownDevice');
+          const country = countryName(session.countryCode);
+          const DeviceIcon = PHONE_LABEL.test(label)
+            ? SmartphoneIcon
+            : MonitorIcon;
+          return (
+            <li key={session.id}>
+              <Box
+                variant="tertiary"
+                data-testid="device-session"
+                className="h-auto w-auto flex-row items-center gap-3 p-2"
               >
-                {t('authToasts.signOut')}
-              </Button>
-            ) : null}
-          </li>
-        ))}
+                <Box
+                  variant="tertiary"
+                  className="h-8 w-8 shrink-0 items-center justify-center p-0"
+                >
+                  <DeviceIcon size={16} aria-hidden />
+                </Box>
+                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <p className="truncate text-sm leading-tight font-bold">
+                      {label}
+                    </p>
+                    {session.current ? (
+                      <Badge variant="pill" color="green">
+                        {t('settingsBody.account.thisDevice')}
+                      </Badge>
+                    ) : null}
+                  </div>
+                  <p className="text-foreground-secondary flex flex-wrap items-center gap-x-1 text-xs">
+                    {session.ipAddress || country ? (
+                      <span data-testid="device-session-where">
+                        {[country, session.ipAddress]
+                          .filter(Boolean)
+                          .join(' · ')}{' '}
+                        ·
+                      </span>
+                    ) : null}
+                    <span>{t('settingsBody.account.signedIn')}</span>
+                    <ListingDate value={session.createdAt} />
+                    {session.lastUsedAt ? (
+                      <>
+                        <span>· {t('settingsBody.account.lastActive')}</span>
+                        <ListingDate value={session.lastUsedAt} />
+                      </>
+                    ) : null}
+                  </p>
+                </div>
+                {!session.current ? (
+                  <Tooltip content={t('authToasts.signOut')}>
+                    <Button
+                      size="icon-sm"
+                      variant="ghost"
+                      disabled={busy}
+                      aria-label={t('settingsBody.account.signOutDevice', {
+                        device: label,
+                      })}
+                      onClick={() => setPending(session)}
+                    >
+                      <LogOutIcon size={16} aria-hidden />
+                    </Button>
+                  </Tooltip>
+                ) : null}
+              </Box>
+            </li>
+          );
+        })}
       </ul>
 
       <ConfirmDialog

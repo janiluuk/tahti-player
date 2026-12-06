@@ -27,6 +27,8 @@ async function renderPanel() {
       {
         id: 'phone',
         deviceLabel: 'Safari on iPhone',
+        ipAddress: '198.51.100.7',
+        countryCode: 'SE',
         createdAt: '2026-10-02T00:00:00.000Z',
         lastUsedAt: '2026-10-02T09:00:00.000Z',
         current: false,
@@ -61,9 +63,19 @@ describe('DevicesSessionsPanel', () => {
     );
   });
 
+  it('says where each device signed in from when the server knows', async () => {
+    await renderPanel();
+    expect(screen.getAllByTestId('device-session-where')).toHaveLength(1);
+    expect(screen.getByTestId('device-session-where').textContent).toContain(
+      'Sweden · 198.51.100.7',
+    );
+  });
+
   it('confirms signing out one device with a red button', async () => {
     await renderPanel();
-    fireEvent.click(screen.getByRole('button', { name: 'Sign out' }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Sign out Safari on iPhone' }),
+    );
     const dialog = within(
       screen.getByRole('dialog', { name: 'Sign out this device?' }),
     );
