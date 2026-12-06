@@ -70,7 +70,7 @@ export const ViewShell: FC<ViewShellProps> = ({
               </p>
             )}
           </div>
-          <div className="flex flex-shrink-0 flex-row items-center gap-2 pt-1">
+          <div className="flex max-w-full flex-shrink-0 flex-row flex-wrap items-center gap-2 pt-1">
             {actions}
           </div>
         </div>
