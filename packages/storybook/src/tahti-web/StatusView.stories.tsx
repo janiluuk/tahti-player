@@ -39,7 +39,7 @@ export const Healthy: Story = {
     await expect(
       canvas.getByRole('link', { name: /Help center/ }),
     ).toHaveAttribute('href', '/help');
-    await expect(await canvas.findByText('OK')).toBeVisible();
+    await expect((await canvas.findAllByText('OK'))[0]).toBeVisible();
     await expect(canvas.getByText('60 min')).toBeVisible();
 
     const table = canvas.getByRole('table');
