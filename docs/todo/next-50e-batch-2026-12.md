@@ -6,8 +6,8 @@ Engineering batch after Next 50 / Next 40 / Next 30d. Prefer PR-sized
 follow-ups that are **not** already named open slices in INDEX (those stay
 on their leaf / older map). One map file; fold rows here when a slice ships.
 
-Next 50e (2026-12-06), shipped through this map: 5, 8, 9, 14–16, 19, 21, 25, 26,
-28–37, 38, 39, 42, 44–48, 50. Skipped 24 (listen/discover en split needs
+Next 50e (2026-12-06), shipped through this map: 5, 7–9, 14–17, 19, 21, 23, 25,
+26, 28–39, 42, 44–48, 50. Skipped 24 (listen/discover en split needs
 namespace scaffolding; not a cheap studioFans-sized chunk).
 
 Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
@@ -26,7 +26,7 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 4. [ ] `multitrack-render-scope-decision` — server ffmpeg vs client export for theDAW multitrack
 5. [x] `theme-submit-registry-pr-prep` — GitHub App/PAT dry-run for theme → `tahti-registry` PR (secret left for owner)
 6. [ ] `backdrop-replaced-originals-decision` — delete replaced backdrop-video originals or keep
-7. [ ] `download-grants-retention-design` — design for `Download` rows that feed grants (180-day window)
+7. [x] `download-grants-retention-design` — grant-year guard + rollup order in `../tahti-org/docs/technical/listen-event-retention.md`
 8. [x] `signup-guided-steps-retire` — drop consolidated signup profile/broadcast lines from FEATURES docs
 
 ## B. E2E on the mock app
@@ -42,7 +42,7 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 
 ## C. Media
 
-17. [ ] `track-peaks-server-consume` — web waveform uses API peaks (`ui-requests` + `backfill:row-peaks`)
+17. [x] `track-peaks-server-consume` — list/detail surfaces use stored peaks; prod backfill remains ops (`backfill:row-peaks`)
 18. [x] `embed-track-api-fix` — embed track API ships `embedProvider`/`embedUri` (tahti-org#1052; live Mixcloud/hearthis verify remains in ui-requests)
 19. [x] `radio-now-playing-parsers` — missing parsers flagged in `perf-ux-audit-2026-12.md` (or drop URLs)
 20. [ ] `yaniho-hearthis-album-1to1-check` — dry-run compare album lists vs hearthis.at (no data change)
@@ -51,7 +51,7 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 
 21. [x] `api-cache-headers-audit` — Cache-Control on remaining public GETs (channels, profile, track; tahti-org#1208)
 22. [ ] `presigned-cover-cache-stability` — public collection covers should not be per-response presigned URLs
-23. [ ] `profile-json-slimming` — shrink ~99 KB gz artist profile JSON
+23. [x] `profile-json-slimming` — omit peaks on profile tracks (tahti-org#1210; ~60% of yaniho JSON)
 24. [ ] `i18n-web-namespace-split-listen-admin` — split en `web` for Listen / Discover / Admin (after Studio Fans)
 25. [x] `bundle-budget-ratchet-blocking` — ratchet `check-bundle-budget.mjs` toward current gzip; report LazyMotion size
 26. [x] `home-dom-size-guard` — node-count guard on home DOM (New tracks / Trending)
