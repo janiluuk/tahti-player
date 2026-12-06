@@ -41,7 +41,6 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
     version: '0.0.534',
-    version: '0.0.531',
     sections: [
       {
         id: 'listen',
