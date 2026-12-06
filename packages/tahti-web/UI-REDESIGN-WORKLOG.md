@@ -13,7 +13,7 @@ full-width + CoverAmbience; notifications menu time + discard X; toast
 close X; notification cover thumbs (imageUrl when API sends it); radio
 widget compact tracks + fullscreen-parity viz menu. Storybook 4×/chunk 45.
 
-## 2026-12-07 — Join Listener/Artist tabs + field errors (0.0.567)
+## 2026-12-07 — Join Listener/Artist tabs + field errors (0.0.573)
 
 Join again offers Listener and Artist as segmented tabs (same short email +
 passwords form; artist name/handle/channel stay in Studio). Validation and API

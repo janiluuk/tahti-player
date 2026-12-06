@@ -1,6 +1,6 @@
 ## 2026-12-07 — Join Listener/Artist tabs + field errors (fold)
 
-From `signup-listener-artist-tabs.md` (0.0.567). Join has Listener | Artist
+From `signup-listener-artist-tabs.md` (0.0.573). Join has Listener | Artist
 segmented tabs (same email + passwords; artist name/handle/channel deferred
 to Studio). Field-level validation and API errors use Input error /
 `text-accent-red-strong`; the secondary create-account dump is gone. No API

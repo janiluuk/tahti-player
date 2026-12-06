@@ -223,7 +223,7 @@ export const JoinFieldErrors: Story = {
   play: async ({ canvasElement }) => {
     const dialog = await findDialog(canvasElement, /Join/);
     await expect(
-      dialog.getByText(/An account with this email already exists/),
+      await dialog.findByText(/An account with this email already exists/),
     ).toBeVisible();
     await expect(
       dialog.queryByText(/Before you can create the account/),
