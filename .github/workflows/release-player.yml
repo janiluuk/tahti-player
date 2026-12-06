@@ -16,8 +16,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing tag to release, e.g. player@1.47.112'
-        required: true
+        description: 'Tag to release, e.g. player@1.47.112 (empty = newest player tag)'
+        required: false
+        default: ''
         type: string
 
 concurrency:
@@ -29,10 +30,37 @@ permissions:
 
 env:
   DO_NOT_TRACK: 1
-  RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
 
 jobs:
+  resolve-tag:
+    runs-on: ubuntu-22.04
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - name: Pick the release tag (input, pushed tag, or the newest player tag)
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          elif [ "$REF_TYPE" = tag ]; then
+            TAG="$REF_NAME"
+          else
+            TAG=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/player@" --paginate --jq '.[].ref' | sed 's#^refs/tags/##' | grep -E '^player@[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+          fi
+          [[ "$TAG" =~ ^player@[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::No player@X.Y.Z tag to release (got '$TAG')"; exit 1; }
+          echo "Releasing $TAG"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
   release-desktop:
+    needs: resolve-tag
+    env:
+      RELEASE_TAG: ${{ needs.resolve-tag.outputs.tag }}
     strategy:
       fail-fast: false
       matrix:
@@ -146,43 +174,43 @@ jobs:
           args: ${{ matrix.args }}
 
   release-snap:
-    needs: release-desktop
+    needs: [resolve-tag, release-desktop]
     uses: ./.github/workflows/release-snap.yml
     with:
-      version: ${{ inputs.tag || github.ref_name }}
+      version: ${{ needs.resolve-tag.outputs.tag }}
     secrets: inherit
 
   update-aur:
-    needs: release-desktop
+    needs: [resolve-tag, release-desktop]
     uses: ./.github/workflows/update-aur.yml
     with:
-      tag: ${{ inputs.tag || github.ref_name }}
+      tag: ${{ needs.resolve-tag.outputs.tag }}
     secrets:
       AUR_SSH_KEY: ${{ secrets.AUR_SSH_KEY }}
       AUR_KNOWN_HOSTS: ${{ secrets.AUR_KNOWN_HOSTS }}
 
   update-flathub:
-    needs: release-desktop
+    needs: [resolve-tag, release-desktop]
     uses: ./.github/workflows/update-flathub.yml
     with:
-      tag: ${{ inputs.tag || github.ref_name }}
+      tag: ${{ needs.resolve-tag.outputs.tag }}
     secrets:
       FLATHUB_TOKEN: ${{ secrets.FLATHUB_TOKEN }}
 
   update-winget:
-    needs: release-desktop
+    needs: [resolve-tag, release-desktop]
     uses: ./.github/workflows/update-winget.yml
     with:
-      tag: ${{ inputs.tag || github.ref_name }}
+      tag: ${{ needs.resolve-tag.outputs.tag }}
     secrets:
       WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
 
   release-android:
     if: vars.ANDROID_RELEASES_ENABLED == 'true'
-    needs: release-desktop
+    needs: [resolve-tag, release-desktop]
     uses: ./.github/workflows/release-android.yml
     with:
-      tag: ${{ inputs.tag || github.ref_name }}
+      tag: ${{ needs.resolve-tag.outputs.tag }}
       publish: true
     secrets: inherit
 
@@ -193,7 +221,10 @@ jobs:
   verify-ios-build:
     # Mobile releases are paused for now -- flip this to `true` to resume.
     if: false
+    needs: resolve-tag
     runs-on: macos-latest
+    env:
+      RELEASE_TAG: ${{ needs.resolve-tag.outputs.tag }}
     continue-on-error: true
 
     steps:
