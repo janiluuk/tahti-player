@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.551',
+    version: '0.0.552',
     sections: [
       {
         id: 'listen',
@@ -185,6 +185,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'While a track is still processing, Studio says it in your language (Käsitellään in Finnish) on the Tracks list and the sound page, instead of leaving English Processing.',
           'A playlist named like a set (“Sets”, “2026 sets”) gets a Mark as DJ set series choice in its ⋮ menu, so your recorded gigs move to the DJ sets tab in one click.',
           'Studio money and play counts follow your language (12,50 € in Finnish), and collection, stem, schedule and press-kit messages are translated.',
           'Studio speaks Finnish in more places: stem splitting, episode setup errors, distribution submit buttons, BPM and key limits, and stem and episode states (Ready, Waiting for approval) instead of raw codes; the income table no longer squeezes the description on a phone.',

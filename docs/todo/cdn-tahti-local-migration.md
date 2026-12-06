@@ -77,17 +77,21 @@ old `tahti-stack_stack_minio` volume both hold `tahti` 13.1 GB (`raw` 7.9 GB,
 press kits, collections), `backups` 1.6 GB, `hls-live`. `audio`, `covers`,
 `recordings` are empty, which is why the MinIO backup mirror is 4 KB.
 
-- [ ] `docker restart tahti-stack-minio-1` on vimage, then check a banner,
-      avatar and presigned FLAC from the incident (all 404 before).
-- [ ] Docker waits for data mounts (systemd drop-in above).
-- [ ] Keep the old `tahti-stack_stack_minio` volume until the tahti.local seed
-      and the DR copy are verified; it is the only second copy today.
-- [ ] Seed tahti.local from the live store (Phase 2), not the old volume (it
-      lacks writes after 2026-12-04).
-- [ ] Hotfix independent of the migration (tahti-org): `MIRROR_BUCKETS` must
-      include `tahti` and `hls-live` excluded on purpose; add an assert in
-      `assert-minio-dr.sh` that fails when a bucket the app writes is not
-      mirrored.
+- [x] `docker restart tahti-stack-minio-1` on vimage (done earlier 2026-12-06);
+      re-check 2026-12-06 evening: health 200, `cdn.tahti.live` avatar 200,
+      `tahti` ~23 GB / thousands of objects on `/share/disk2/tahti-minio`.
+- [x] Docker waits for data mounts: `RequiresMountsFor=/share/disk1
+      /share/disk2` in `docker.service.d/disk-mounts.conf`.
+- [x] Keep the old `tahti-stack_stack_minio` volume until the tahti.local seed
+      and the DR copy are verified; it is the only second copy today
+      (still present, 13.1 GB `tahti`).
+- [~] Seed tahti.local from the live store (Phase 2): `mc mirror local/tahti
+      → tahl/tahti` and backups started 2026-12-06; watch
+      `/tmp/minio-seed-tahl-*.log` on vimage until counts match.
+- [x] Hotfix (tahti-org): `MIRROR_BUCKETS` includes `tahti` (not `hls-live`);
+      `assert-minio-dr.sh` requires app bucket `tahti` in the mirror list.
+      Local disk mirror of `tahti` also started
+      (`/share/disk2/tahti-backups/minio-mirror/tahti`).
 
 ## Phase 1 — harden tahti.local (one evening)
 
@@ -212,11 +216,13 @@ An nginx (or OpenResty) container on tahti.local, `:8080`, upstream
 - [ ] **Point-in-time safety:** versioning (Phase 2) + 30-day noncurrent
       retention covers app bugs that overwrite or delete; replication of
       deletes is safe because versions survive.
-- [ ] **Offsite:** fix `backup.sh minio` (`MIRROR_BUCKETS` incl. `tahti`). The
-      113 GB `/mnt/fast` SSD is too small for a full local mirror, so mirror to
-      vimage6 (existing rsync target) and provision `tahti-dr` (UpCloud object
-      storage or a Backblaze B2 bucket) with `mc mirror --overwrite` nightly and
-      object-lock/retention on the DR side so a compromised key cannot wipe it.
+- [ ] **Offsite:** `MIRROR_BUCKETS` now includes `tahti` (hotfix applied). The
+      113 GB `/mnt/fast` SSD is too small for a full local mirror. LAN second
+      copy = tahti.local (seed in progress). Offsite third copy =
+      **Hetzner HEL1 MinIO** (see org `docs/failover-home-hetzner.md` /
+      `docs/todo/home-hetzner-failover.md`), not UpCloud/`tahti-dr`
+      placeholder — object-lock/retention on the DR side so a compromised key
+      cannot wipe it.
 - [ ] Postgres stays on vimage; the weekly `backup.sh restore-test` can move to
       tahti.local `/mnt/fast` (throwaway DB), as onboarding suggested.
 - [ ] Monthly restore drill: pick 20 random keys from Postgres

@@ -48,7 +48,7 @@ function visibilityLabel(sound: StudioSound): string {
 
 function statusCell(sound: StudioSound) {
   if (isProcessingSound(sound)) {
-    return <TrackProcessing />;
+    return <TrackProcessing label={studioT()('studio:library.processing')} />;
   }
   if (sound.status === 'ERROR') {
     return (
@@ -67,7 +67,7 @@ function statusCell(sound: StudioSound) {
 /** Phones show status as a pill under the title instead of its own column. */
 function statusBadge(sound: StudioSound) {
   if (isProcessingSound(sound)) {
-    return <TrackProcessing />;
+    return <TrackProcessing label={studioT()('studio:library.processing')} />;
   }
   return sound.status === 'ERROR' ? (
     <Badge variant="pill" color="red">

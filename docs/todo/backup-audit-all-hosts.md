@@ -79,16 +79,18 @@ quarter. Companion: [cdn-tahti-local-migration.md](cdn-tahti-local-migration.md)
   2. **vimage `/share/disk1`** (880 GB, 36% used, separate disk from disk2) —
      second onsite repo, used for tahti.local's own data so the box never only
      backs up to itself. Later: vimage6 once it is back and healthy.
-  3. **Offsite** (provision `tahti-dr`): Backblaze B2 or UpCloud Object
-     Storage; nightly `restic copy` of every repo, plus the Tahti MinIO bucket
-     via bucket replication/`mc mirror`. Size today: class A+B ≈ 15 GB Tahti +
+  3. **Offsite** (Hetzner HEL1 — replaces never-provisioned `tahti-dr`):
+     nightly `restic copy` of every repo, plus the Tahti MinIO bucket via
+     bucket replication/`mc mirror` to Hetzner MinIO. See org
+     `docs/failover-home-hetzner.md`. Size today: class A+B ≈ 15–35 GB Tahti +
      ~1 GB other DBs + photos (PhotoPrism + `/share/photos`, ~0.5–0.9 TB to
      measure).
 - **Tahti specific:** keep `backup.sh` for Postgres (dumps are the restore
   format the drill uses) but write them to tahti.local and the restic repos,
-  not only `/share/disk2`; add `tahti` to `MIRROR_BUCKETS` (or replace the
-  mirror with MinIO replication per the CDN plan); add WAL archiving
-  (pgBackRest or `wal-g` to the MinIO repo) for ≤ 15 min RPO later.
+  not only `/share/disk2`; **`tahti` is in `MIRROR_BUCKETS`** (hotfix
+  2026-12-06; local mirror running). Prefer MinIO replication to tahti.local
+  per the CDN plan for the LAN copy; add WAL archiving (pgBackRest or
+  `wal-g` to the MinIO repo) for ≤ 15 min RPO later.
 - **Secrets:** a single age-encrypted secrets bundle (`stack.env` files,
   restic repo passwords, MinIO keys, NPM DB, SSH host keys, OAuth/Stripe
   keys) kept in the backups **and** offline in the password manager.
