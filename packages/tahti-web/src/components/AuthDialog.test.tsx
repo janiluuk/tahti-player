@@ -38,7 +38,7 @@ function fillJoin({
   fireEvent.change(screen.getByLabelText('Email'), {
     target: { value: email },
   });
-  fireEvent.change(screen.getByLabelText('Password'), {
+  fireEvent.change(screen.getByLabelText('Password', { exact: true }), {
     target: { value: password },
   });
   fireEvent.change(screen.getByLabelText('Confirm password'), {
@@ -265,6 +265,24 @@ describe('AuthDialog', () => {
       await screen.findByText(
         'If new@example.com still needs verifying, a new link is on its way.',
       ),
+    ).toBeVisible();
+  });
+
+  it('clears the pending auto-login when the user chooses Sign in', async () => {
+    const { clearPendingSignupLogin, readPendingSignupLogin } =
+      await import('../lib/pendingSignupLogin');
+    clearPendingSignupLogin();
+    useAuthModalStore.setState({ mode: 'join' });
+    useAuthStore.setState({ error: null, register: vi.fn(async () => 'ok') });
+    render(<AuthDialog />);
+    fillJoin();
+    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    await screen.findByRole('heading', { name: /Check your email/i });
+    expect(readPendingSignupLogin()?.email).toBe('new@example.com');
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(readPendingSignupLogin()).toBeNull();
+    expect(
+      screen.getByRole('dialog', { name: /Log in|Sign in/i }),
     ).toBeVisible();
   });
 

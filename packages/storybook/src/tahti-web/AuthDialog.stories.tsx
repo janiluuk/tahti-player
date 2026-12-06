@@ -181,7 +181,10 @@ export const RegistrationSuccess: Story = {
   play: async ({ canvasElement }) => {
     const dialog = await findDialog(canvasElement, /Join/);
     await userEvent.type(dialog.getByLabelText('Email'), 'join@example.com');
-    await userEvent.type(dialog.getByLabelText('Password'), 'Secret-pass1');
+    await userEvent.type(
+      dialog.getByLabelText('Password', { exact: true }),
+      'Secret-pass1',
+    );
     await userEvent.type(
       dialog.getByLabelText('Confirm password'),
       'Secret-pass1',
@@ -194,7 +197,7 @@ export const RegistrationSuccess: Story = {
       success.getByText(/We sent a verification link to join@example.com/),
     ).toBeVisible();
     await expect(
-      success.getByText(/Waiting for you to confirm your email/),
+      await success.findByText(/Waiting for you to confirm your email/),
     ).toBeVisible();
     await expect(
       success.getByText(/keeps the confirmation link here/),
@@ -205,11 +208,13 @@ export const RegistrationSuccess: Story = {
     await userEvent.click(
       success.getByRole('button', { name: 'Resend verification email' }),
     );
-    await expect(
-      await success.findByText(
-        'If join@example.com still needs verifying, a new link is on its way.',
-      ),
-    ).toBeVisible();
+    await waitFor(() =>
+      expect(
+        success.getByText(
+          'If join@example.com still needs verifying, a new link is on its way.',
+        ),
+      ).toBeVisible(),
+    );
     await expect(
       success.getByText('Close', { selector: 'button' }),
     ).toBeVisible();

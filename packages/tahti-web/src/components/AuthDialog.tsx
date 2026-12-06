@@ -154,7 +154,6 @@ export const AuthDialog: FC = () => {
         return;
       }
       inFlight = true;
-      setSigningInAfterVerify(true);
       try {
         const result = await tryLoginAfterVerification(
           registrationSuccessEmail,
@@ -164,6 +163,7 @@ export const AuthDialog: FC = () => {
           return;
         }
         if (result.status === 'signed_in') {
+          setSigningInAfterVerify(true);
           finishSignedIn();
           return;
         }
@@ -174,7 +174,6 @@ export const AuthDialog: FC = () => {
           setSigningInAfterVerify(false);
           return;
         }
-        setSigningInAfterVerify(false);
         schedule(VERIFY_POLL_MS);
       } finally {
         inFlight = false;
@@ -326,8 +325,10 @@ export const AuthDialog: FC = () => {
             variant="text"
             size="sm"
             onClick={() => {
+              clearPendingSignupLogin();
               setRegistrationSuccessEmail(null);
               setPendingPassword(null);
+              setSigningInAfterVerify(false);
               setMode('login');
             }}
           >

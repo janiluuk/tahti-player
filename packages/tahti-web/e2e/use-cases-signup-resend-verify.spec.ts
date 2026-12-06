@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { verifiedEmailLogIn } from './helpers/auth';
+import { verifiedEmailLogIn, waitForRegistrationSignIn } from './helpers/auth';
 import { waitForE2eHooks } from './helpers/e2eHooks';
 
 const PASSWORD = 'Secure-Passw0rd';
@@ -27,6 +27,17 @@ async function joinWithoutVerifying(page: Page, email: string): Promise<void> {
   await page.getByRole('button', { name: 'Create account' }).click();
   await expect(
     page.getByRole('heading', { name: 'Check your email' }),
+  ).toBeVisible();
+}
+
+/** Leaves the check-your-email wait so a later /verify visit stays manual. */
+async function abandonAutoSignIn(page: Page): Promise<void> {
+  await page
+    .getByRole('dialog', { name: /Check your email/i })
+    .getByRole('button', { name: 'Sign in' })
+    .click();
+  await expect(
+    page.getByRole('dialog', { name: /Log in|Sign in/i }),
   ).toBeVisible();
 }
 
@@ -84,6 +95,8 @@ test('the verify page takes a code typed by hand', async ({ page }) => {
     await verificationPath(page, email),
     'http://localhost',
   ).searchParams.get('token') as string;
+  await abandonAutoSignIn(page);
+  await page.getByTestId('dialog-x-close').click();
 
   await page.goto('/verify');
   await expect(
@@ -163,4 +176,14 @@ test('an expired link on the verify page leads to a Resend that works', async ({
   await expect(
     page.getByRole('heading', { name: 'Email verified' }),
   ).toBeVisible();
+});
+
+test('confirming the emailed link signs a pending join in', async ({
+  page,
+}) => {
+  const email = uniqueEmail('auto-signin');
+  await joinWithoutVerifying(page, email);
+  const path = await verificationPath(page, email);
+  await page.goto(path);
+  await waitForRegistrationSignIn(page);
 });
