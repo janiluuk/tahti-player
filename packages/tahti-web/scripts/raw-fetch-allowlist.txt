@@ -1,6 +1,7 @@
 packages/tahti-web/src/api/admin/admin-registry-plugins.ts:154
 packages/tahti-web/src/api/admin/admin-status.ts:58
 packages/tahti-web/src/api/announcements.ts:245
+packages/tahti-web/src/api/announcements.ts:69
 packages/tahti-web/src/api/channel-provision.ts:25
 packages/tahti-web/src/api/client-auth.ts:75
 packages/tahti-web/src/api/client-request.ts:55
@@ -34,9 +35,9 @@ packages/tahti-web/src/api/storage-upload.ts:38
 packages/tahti-web/src/api/studio/studio-sounds.ts:603
 packages/tahti-web/src/api/studio/studio-sounds.ts:609
 packages/tahti-web/src/api/user-media.ts:48
-packages/tahti-web/src/components/channel-clips/ClipEditorDialog.tsx:189
 packages/tahti-web/src/components/CoverArtGenerator.tsx:67
 packages/tahti-web/src/components/ScreenAtlas.tsx:252
+packages/tahti-web/src/components/channel-clips/ClipEditorDialog.tsx:189
 packages/tahti-web/src/content/listenerWidgets.ts:344
 packages/tahti-web/src/content/listenerWidgets.ts:350
 packages/tahti-web/src/content/listenerWidgets.ts:383

@@ -96,7 +96,7 @@ async function loadConnectState(typeId: string): Promise<ConnectState | null> {
 
 async function loadOwnPlaylists(
   typeId: string,
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'listen']>,
 ): Promise<OwnPlaylist[]> {
   if (typeId === 'spotify') {
     const rows: OwnPlaylist[] = [];
@@ -202,7 +202,7 @@ function readOauthReturn(): OauthReturn | null {
 function oauthReturnError(
   status: string,
   service: string,
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'listen']>,
 ): string | null {
   if (status === 'connected') {
     return null;
@@ -233,7 +233,7 @@ function clearOauthReturnParams() {
  * row. For Spotify and SoundCloud, connect once then tap a playlist to add
  * it; paste stays as a fallback with auto-filled row names. */
 export function AddListenWidgetDialog() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const signedIn = useAuthStore((s) => Boolean(s.user));
   const addInstance = useListenerWidgetsStore((s) => s.addInstance);
   const hiddenListenBlockIds = useListenerWidgetsStore(

@@ -21,7 +21,7 @@ const PlatformNewsDialog = lazy(() =>
 
 /** The latest Tahti news posts on Discover, linking to /news. */
 export function HomeNews({ limit = 3 }: { limit?: number }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const [selected, setSelected] = useState<Announcement | null>(null);
   const [posts, setPosts] = useState<Announcement[]>([]);
   const [status, setStatus] = useState<ListenSectionStatus>('loading');

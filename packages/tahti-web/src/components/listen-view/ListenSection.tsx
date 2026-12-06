@@ -61,7 +61,7 @@ export function ListenSection({
   expectFilter = false,
   children,
 }: ListenSectionProps) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   if (status === 'ready' && !empty) {
     return <ContentReveal>{children}</ContentReveal>;
   }

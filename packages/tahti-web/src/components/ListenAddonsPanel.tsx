@@ -46,7 +46,7 @@ export function ListenAddonsPanel({
   initialTab?: 'installed' | 'available';
   compact?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const installedTypeIds = useListenerWidgetsStore((s) => s.installedTypeIds);
   const [installTab, setInstallTab] = useState<'installed' | 'available'>(
     initialTab === 'installed' && installedTypeIds.length === 0

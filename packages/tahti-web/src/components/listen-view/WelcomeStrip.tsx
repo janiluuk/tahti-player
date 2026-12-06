@@ -17,7 +17,7 @@ function readDismissed(): boolean {
 /** First-visit introduction on the front page for signed-out visitors:
  * what Tahti is, and where to go next. Can be hidden for good. */
 export function WelcomeStrip() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const [dismissed, setDismissed] = useState(readDismissed);
   if (dismissed) {
     return null;
