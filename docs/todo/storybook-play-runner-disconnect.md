@@ -77,6 +77,12 @@ keep local chunks ≤60.
 - Local and CI execution now share the same file selection, chunk size and
   retry policy.
 
+## CI groups (2026-12-07)
+
+Storybook CI jobs went from three groups (`--group n/3`, chunk 50) to four
+(`n/4`, chunk 45) so the slowest group finishes sooner and each Chromium
+session stays further under the disconnect window. Drop-only retries stay.
+
 ## CDP census and Chromium experiments (2026-12-02)
 
 `packages/storybook/scripts/census-plays.mjs` runs story files in one Chromium

@@ -1,4 +1,5 @@
 import { AudioWaveformIcon, CheckIcon } from 'lucide-react';
+import { useRef, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 
 import { useTranslation, type ParseKeys } from '@tahti-player/i18n';
 import { Button, Popover } from '@tahti-player/ui';
@@ -29,7 +30,8 @@ const AMBIENT_LABEL_KEYS = {
   'ambient-water': 'visualizerModeMenu.ambientWater',
 } as const satisfies Record<AmbientScene, ParseKeys<'web'>>;
 
-/** Small static tile hinting at each cover-art scene. */
+const GRID_COLUMNS = 2;
+
 function AmbientScenePreview({ scene }: { scene: AmbientScene }) {
   return scene === 'ambient-glow' ? (
     <span
@@ -64,6 +66,52 @@ const GROUPS = [
   modes: readonly VisualizerMode[];
 }[];
 
+function moveGridFocus(
+  event: ReactKeyboardEvent<HTMLElement>,
+  columns: number,
+) {
+  const key = event.key;
+  if (
+    key !== 'ArrowRight' &&
+    key !== 'ArrowLeft' &&
+    key !== 'ArrowDown' &&
+    key !== 'ArrowUp'
+  ) {
+    return;
+  }
+  const root = event.currentTarget;
+  const items = Array.from(
+    root.querySelectorAll<HTMLElement>('[role="menuitemradio"]'),
+  );
+  if (items.length === 0) {
+    return;
+  }
+  const active = document.activeElement;
+  const index = items.findIndex((item) => item === active);
+  if (index < 0) {
+    return;
+  }
+  const column = index % columns;
+  let next = index;
+  if (key === 'ArrowRight') {
+    next = column < columns - 1 && index + 1 < items.length ? index + 1 : index;
+  } else if (key === 'ArrowLeft') {
+    next = column > 0 ? index - 1 : index;
+  } else if (key === 'ArrowDown') {
+    const candidate = index + columns;
+    next = candidate < items.length ? candidate : index;
+  } else if (key === 'ArrowUp') {
+    const candidate = index - columns;
+    next = candidate >= 0 ? candidate : index;
+  }
+  if (next === index) {
+    return;
+  }
+  event.preventDefault();
+  items[next]?.focus();
+  items[next]?.scrollIntoView({ block: 'nearest' });
+}
+
 export function VisualizerModeMenu({
   mode,
   onModeChange,
@@ -71,9 +119,22 @@ export function VisualizerModeMenu({
   panelClassName,
 }: Props) {
   const { t } = useTranslation('web');
+  const menuRef = useRef<HTMLDivElement | null>(null);
   const currentLabel = isAmbientScene(mode)
     ? t(AMBIENT_LABEL_KEYS[mode])
     : visualizerModeLabel(t, mode);
+
+  const bindMenu = (node: HTMLDivElement | null) => {
+    menuRef.current = node;
+    if (!node) {
+      return;
+    }
+    const selected = node.querySelector<HTMLElement>(
+      '[role="menuitemradio"][aria-checked="true"]',
+    );
+    selected?.scrollIntoView({ block: 'nearest' });
+  };
+
   return (
     <Popover
       anchor="bottom end"
@@ -98,10 +159,12 @@ export function VisualizerModeMenu({
       }
     >
       <Popover.Menu
+        ref={bindMenu}
         role="menu"
         aria-label={t('visualizerModeMenuText.visualizer')}
         data-testid="visualizer-mode-menu"
-        className="max-h-[min(32rem,70dvh)] w-80 max-w-[calc(100vw-3rem)] gap-3 overflow-y-auto"
+        className="max-h-[min(32rem,70dvh)] w-80 max-w-[calc(100vw-3rem)] gap-3 overflow-y-auto scroll-smooth"
+        onKeyDown={(event) => moveGridFocus(event, GRID_COLUMNS)}
       >
         <Popover.Section
           label={t('visualizerModeMenu.ambience')}

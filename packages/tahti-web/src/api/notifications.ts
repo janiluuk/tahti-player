@@ -56,6 +56,7 @@ export type TahtiNotification = {
   readAt: string | null;
   sticky: boolean;
   createdAt: string;
+  imageUrl?: string | null;
 };
 
 function emptyMeta(err: unknown): FetchMeta {
@@ -157,6 +158,39 @@ function buildMockNotifications(
       readAt: null,
       sticky: false,
       createdAt: new Date(Date.now() - 5 * 3600_000).toISOString(),
+      imageUrl: '/mock/northern-lights/cover-polar-static.svg',
+    },
+    {
+      id: 'notification-mock-new-track',
+      type: 'NEW_TRACK',
+      actor: {
+        username: 'northern-lights',
+        displayName: 'Northern Lights',
+        avatarUrl: null,
+      },
+      title: 'Northern Lights published a track',
+      body: 'First Light',
+      url: '/t/mock-first-light',
+      readAt: null,
+      sticky: false,
+      createdAt: new Date(Date.now() - 6 * 3600_000).toISOString(),
+      imageUrl: '/mock/northern-lights/cover-first-light.svg',
+    },
+    {
+      id: 'notification-mock-like',
+      type: 'NEW_LIKE',
+      actor: {
+        username: 'midnight-cartography',
+        displayName: 'Midnight Cartography',
+        avatarUrl: null,
+      },
+      title: 'Midnight Cartography loved your track',
+      body: 'Aurora Drift',
+      url: '/t/mock-aurora-drift',
+      readAt: '2026-12-06T12:00:00.000Z',
+      sticky: false,
+      createdAt: new Date(Date.now() - 8 * 3600_000).toISOString(),
+      imageUrl: null,
     },
   ];
   for (const item of extras) {

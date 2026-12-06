@@ -1,26 +1,32 @@
 import { Link } from '@tanstack/react-router';
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Box, MediaArtwork } from '@tahti-player/ui';
+import type { VisualizerMode } from '@tahti-player/visualizer';
 
 import type { PublicChannel } from '../../api/types';
+import {
+  isAmbientScene,
+  loadChannelVizMode,
+  saveChannelVizMode,
+  type PlayerScene,
+} from '../../lib/channelVizPreset';
 import { cn } from '../../lib/cn';
 import { radioVisualizerRotation } from '../../lib/radioVisualizer';
+import { useDominantColor } from '../../lib/useDominantColor';
 import { useFadeGhost } from '../../lib/useFadeGhost';
 import { ChannelVisualizer } from '../ChannelVisualizer';
+import { VisualizerModeMenu } from '../VisualizerModeMenu';
+import { CoverAmbience } from '../visuals/CoverAmbience';
 
 export type RadioHeroLiveChannel = { slug: string; name: string };
 
-/** One image size for both the compact strip and the expanded cover, so
- * toggling the player never swaps the image for a different file. */
 const COVER_RENDITION_WIDTH = 640;
 
-/** Radio's on-air hero: the station visualizer as a large backdrop with one
- * cover (full strip height when compact) (the playing track's cover, else the station logo), what is
- * playing and the station actions laid over it. The scrim takes
- * `--radio-ambient` from the parent widget when set. When `embedded`, skip the outer Box so a
- * parent (RadioPlayerWidget) can own the chrome. */
+const VIZ_TRIGGER_CLASS =
+  'size-10 rounded-full border-0 bg-background/55 text-foreground shadow-none backdrop-blur-md hover:bg-background/80 sm:size-11';
+
 export function RadioVisualizerHero({
   station,
   logoUrl,
@@ -41,14 +47,11 @@ export function RadioVisualizerHero({
   liveChannel?: RadioHeroLiveChannel | null;
   info: ReactNode;
   actions: ReactNode;
-  /** Play / pause lives on the cover as MediaArtwork's hover control. Not
-   * passed while something other than the station plays. */
   onPlay?: () => void;
   isPlaying?: boolean;
   playLabel?: string;
   pauseLabel?: string;
   embedded?: boolean;
-  /** Short strip with a small logo, for the minimized player widget. */
   compact?: boolean;
 }) {
   const { t } = useTranslation('web');
@@ -61,10 +64,36 @@ export function RadioVisualizerHero({
     : 'size-28 text-3xl sm:size-44 sm:text-5xl';
   const artworkClass = compact ? compactThumbClass : thumbClass;
   const coverKey = artworkUrl || logoUrl || 'station';
-  const mode = radioVisualizerRotation(station.slug, coverKey);
+  const rotationFallback = radioVisualizerRotation(station.slug, coverKey);
+  const [engineMode, setEngineMode] = useState<PlayerScene>(() =>
+    loadChannelVizMode(station.slug, rotationFallback),
+  );
+  useEffect(() => {
+    setEngineMode(
+      loadChannelVizMode(
+        station.slug,
+        radioVisualizerRotation(station.slug, coverKey),
+      ),
+    );
+  }, [station.slug, coverKey]);
+  const onEngineModeChange = (mode: PlayerScene) => {
+    setEngineMode(mode);
+    saveChannelVizMode(station.slug, mode);
+  };
   const coverSrc = artworkUrl || (liveChannel ? null : logoUrl);
+  const ambientCoverSrc = artworkUrl || logoUrl;
+  const coverRgb = useDominantColor(ambientCoverSrc);
   const ghostCoverSrc = useFadeGhost(coverSrc, 760);
-  const ghostMode = useFadeGhost(mode, 760);
+  const vizMode = isAmbientScene(engineMode) ? null : engineMode;
+  const ghostMode = useFadeGhost(vizMode, 760);
+  const vizControls = (
+    <VisualizerModeMenu
+      mode={engineMode}
+      onModeChange={onEngineModeChange}
+      triggerClassName={VIZ_TRIGGER_CLASS}
+      panelClassName="z-[70]"
+    />
+  );
   const renderCover = () => (
     <MediaArtwork
       size="fill"
@@ -85,39 +114,51 @@ export function RadioVisualizerHero({
   );
   const body = (
     <>
-      {/* Fixed at the expanded height and centred, so opening or closing the
-          player only moves and clips the canvas. Resizing it would clear the
-          WebGL/2D bitmap on every frame of the height transition. A change of
-          visualizer fades the old canvas out over the new one. */}
       <div className="absolute inset-x-0 top-1/2 h-[340px] -translate-y-1/2 sm:h-[440px]">
-        <div
-          key={mode}
-          className="absolute inset-0"
-          data-visualizer-mode={mode}
-        >
-          <ChannelVisualizer
-            preset={mode}
-            colorSchemeJson={station.colorSchemeJson}
-            visualSettingsJson={station.visualSettingsJson}
-            showModeButtons={false}
-            className="size-full"
+        {isAmbientScene(engineMode) ? (
+          <CoverAmbience
+            coverUrl={ambientCoverSrc}
+            rgb={coverRgb}
+            variant={engineMode === 'ambient-water' ? 'water' : 'glow'}
+            className="absolute inset-0"
+            subtleMotion
           />
-        </div>
-        {ghostMode ? (
-          <div
-            key={`ghost-${ghostMode}`}
-            aria-hidden
-            className="tahti-radio-ghost absolute inset-0"
-          >
-            <ChannelVisualizer
-              preset={ghostMode}
-              colorSchemeJson={station.colorSchemeJson}
-              visualSettingsJson={station.visualSettingsJson}
-              showModeButtons={false}
-              className="size-full"
-            />
-          </div>
-        ) : null}
+        ) : (
+          <>
+            <div
+              key={engineMode}
+              className="absolute inset-0"
+              data-visualizer-mode={engineMode}
+            >
+              <ChannelVisualizer
+                engineMode={engineMode as VisualizerMode}
+                artworkUrl={ambientCoverSrc}
+                followArtworkColor
+                colorSchemeJson={station.colorSchemeJson}
+                visualSettingsJson={station.visualSettingsJson}
+                showModeButtons={false}
+                className="size-full"
+              />
+            </div>
+            {ghostMode ? (
+              <div
+                key={`ghost-${ghostMode}`}
+                aria-hidden
+                className="tahti-radio-ghost absolute inset-0"
+              >
+                <ChannelVisualizer
+                  engineMode={ghostMode}
+                  artworkUrl={ambientCoverSrc}
+                  followArtworkColor
+                  colorSchemeJson={station.colorSchemeJson}
+                  visualSettingsJson={station.visualSettingsJson}
+                  showModeButtons={false}
+                  className="size-full"
+                />
+              </div>
+            ) : null}
+          </>
+        )}
       </div>
       <div
         aria-hidden
@@ -188,6 +229,7 @@ export function RadioVisualizerHero({
             {info}
             {compact ? (
               <div className="flex flex-wrap items-center gap-2 py-1 sm:gap-3">
+                {vizControls}
                 {actions}
               </div>
             ) : null}
@@ -198,6 +240,7 @@ export function RadioVisualizerHero({
             className="flex flex-wrap items-center gap-4 pt-1"
             data-testid="radio-hero-controls"
           >
+            {vizControls}
             {actions}
           </div>
         )}

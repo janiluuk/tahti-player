@@ -1160,6 +1160,7 @@
       "empty": "No notifications yet",
       "needsAcknowledgement": "Needs acknowledgement",
       "acknowledge": "Acknowledge",
+      "discardAria": "Discard: {{title}}",
       "showOlder": "Show older",
       "loading": "Loading…",
       "eventInvites": "Event invites",

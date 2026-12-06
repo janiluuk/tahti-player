@@ -13,7 +13,12 @@ import {
 } from '@tahti-player/ui';
 
 import { patchSocialConnections } from '../../../api/artist-settings/social';
+import type { IntegrationId } from '../../../api/sources';
 import { fetchStudioCollections } from '../../../api/studio/studio-collections';
+import { servicePluginsForCategory } from '../../../components/plugin-store/serviceCatalog';
+import { ServiceCard } from '../../../components/plugin-store/ServiceCategory';
+import { ConfigureDialogHost } from '../../../components/plugin-store/shared';
+import { SourceServiceIcon } from '../../../components/SourceServiceIcon';
 import { soundcloudSourceAdapter } from '../../../plugins/import-sources/oauth';
 import {
   expandChoices,
@@ -27,11 +32,19 @@ import {
   type WizardService,
 } from './importWizardCatalog';
 
-const SERVICE_NAME: Record<WizardService, string> = {
+const PICK_SOURCES = [...WIZARD_SERVICES, 'google-drive'] as const;
+type PickSource = (typeof PICK_SOURCES)[number];
+
+const GOOGLE_DRIVE_PLUGIN = servicePluginsForCategory('import').find(
+  (plugin) => plugin.id === 'google-drive',
+);
+
+const SERVICE_NAME: Record<PickSource, string> = {
   soundcloud: 'SoundCloud',
   hearthis: 'hearthis.at',
   spotify: 'Spotify',
   mixcloud: 'Mixcloud',
+  'google-drive': GOOGLE_DRIVE_PLUGIN?.name ?? 'Drive',
 };
 
 const SOCIAL_KEY = {
@@ -69,6 +82,7 @@ export function ImportWizard({
   const [linked, setLinked] = useState<Partial<Record<WizardService, string>>>(
     {},
   );
+  const [driveOpen, setDriveOpen] = useState(false);
 
   const begin = async (next: WizardService) => {
     setService(next);
@@ -105,11 +119,13 @@ export function ImportWizard({
   useEffect(() => {
     if (!start) {
       opened.current = null;
+      setDriveOpen(false);
       return;
     }
     if (start === 'pick') {
       if (opened.current !== 'pick') {
         opened.current = 'pick';
+        setDriveOpen(false);
         setStep('source');
         setService(null);
         void loadSocial()
@@ -152,6 +168,21 @@ export function ImportWizard({
 
   if (!start) {
     return null;
+  }
+
+  if (driveOpen && GOOGLE_DRIVE_PLUGIN) {
+    return (
+      <ConfigureDialogHost.Provider
+        value={{
+          onClose: () => {
+            setDriveOpen(false);
+            onClose();
+          },
+        }}
+      >
+        <ServiceCard plugin={GOOGLE_DRIVE_PLUGIN} />
+      </ConfigureDialogHost.Provider>
+    );
   }
 
   const name = service ? SERVICE_NAME[service] : '';
@@ -326,29 +357,55 @@ export function ImportWizard({
         ) : null}
         {error ? <InlineError>{error}</InlineError> : null}
         {step === 'source' ? (
-          <div className="flex flex-col gap-2">
-            {[...WIZARD_SERVICES]
-              .sort((a, b) => Number(!linked[a]) - Number(!linked[b]))
-              .map((id) => (
-                <Button
-                  key={id}
-                  variant="secondary"
-                  size="flexible"
-                  className="flex-col items-start gap-0.5 px-4 py-2.5 text-left"
-                  data-testid={`import-wizard-source-${id}`}
-                  onClick={() => void begin(id)}
-                >
-                  <span className="font-semibold">{SERVICE_NAME[id]}</span>
-                  {linked[id] ? (
-                    <span className="text-foreground-secondary text-xs font-normal">
-                      {t('studio:library.importWizardUsesLinked', {
-                        profile: linked[id],
-                      })}
-                    </span>
-                  ) : null}
-                </Button>
-              ))}
-          </div>
+          <ul className="flex flex-col gap-2 sm:grid sm:grid-cols-2">
+            {[...PICK_SOURCES]
+              .sort((a, b) => {
+                const aLinked =
+                  a !== 'google-drive' && Boolean(linked[a as WizardService]);
+                const bLinked =
+                  b !== 'google-drive' && Boolean(linked[b as WizardService]);
+                return Number(!aLinked) - Number(!bLinked);
+              })
+              .map((id) => {
+                const linkedProfile =
+                  id === 'google-drive'
+                    ? undefined
+                    : linked[id as WizardService];
+                return (
+                  <li key={id}>
+                    <Button
+                      variant="secondary"
+                      size="flexible"
+                      className="w-full justify-start gap-3 px-3 py-2.5 text-left"
+                      data-testid={`import-wizard-source-${id}`}
+                      onClick={() => {
+                        if (id === 'google-drive') {
+                          setDriveOpen(true);
+                          return;
+                        }
+                        void begin(id);
+                      }}
+                    >
+                      <span className="size-10 shrink-0 overflow-hidden rounded-lg">
+                        <SourceServiceIcon id={id as IntegrationId} />
+                      </span>
+                      <span className="flex min-w-0 flex-col items-start gap-0.5">
+                        <span className="truncate font-semibold">
+                          {SERVICE_NAME[id]}
+                        </span>
+                        {linkedProfile ? (
+                          <span className="text-foreground-secondary text-xs font-normal">
+                            {t('studio:library.importWizardUsesLinked', {
+                              profile: linkedProfile,
+                            })}
+                          </span>
+                        ) : null}
+                      </span>
+                    </Button>
+                  </li>
+                );
+              })}
+          </ul>
         ) : null}
         {step === 'account' && service ? (
           <form

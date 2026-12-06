@@ -1,4 +1,5 @@
 import { useRouter } from '@tanstack/react-router';
+import { XIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
@@ -6,6 +7,8 @@ import { Badge, Button, ButtonLink } from '@tahti-player/ui';
 
 import { cn } from '../../lib/cn';
 import { inAppPath, isPlainLeftClick } from '../../lib/inAppPath';
+import { ListingDate } from '../ListingDate';
+import { NotificationCoverThumb } from '../NotificationCoverThumb';
 import { PageEmpty, PageError } from '../PageStates';
 import { NotificationEventInvites } from './NotificationEventInvites';
 import { type TopNavState } from './useTopNavState';
@@ -53,6 +56,7 @@ export function NotificationsPopover({ nav }: { nav: TopNavState }) {
     setNotificationsOpen,
     notifications,
     acknowledgeNotification,
+    discardNotification,
     hasOlderNotifications,
     loadingOlderNotifications,
     loadOlderNotifications,
@@ -129,6 +133,7 @@ export function NotificationsPopover({ nav }: { nav: TopNavState }) {
                   )}
                 >
                   <div className="flex items-start gap-2">
+                    <NotificationCoverThumb notification={notification} />
                     <div className="min-w-0 flex-1">
                       {notification.readAt ? null : (
                         <span className="sr-only">
@@ -170,18 +175,37 @@ export function NotificationsPopover({ nav }: { nav: TopNavState }) {
                           ) : null}
                         </>
                       )}
+                      <ListingDate
+                        value={notification.createdAt}
+                        className="text-foreground-secondary mt-1"
+                      />
                     </div>
-                    {notification.sticky && !notification.readAt ? (
+                    <div className="flex shrink-0 items-start gap-1">
+                      {notification.sticky && !notification.readAt ? (
+                        <Button
+                          size="xs"
+                          variant="secondary"
+                          onClick={() =>
+                            void acknowledgeNotification(notification.id)
+                          }
+                        >
+                          {t('notificationsPopover.acknowledge')}
+                        </Button>
+                      ) : null}
                       <Button
-                        size="xs"
-                        variant="secondary"
+                        size="icon-sm"
+                        variant="text"
+                        className="size-6"
+                        aria-label={t('notificationsPopover.discardAria', {
+                          title: notification.title,
+                        })}
                         onClick={() =>
-                          void acknowledgeNotification(notification.id)
+                          void discardNotification(notification.id)
                         }
                       >
-                        {t('notificationsPopover.acknowledge')}
+                        <XIcon size={14} aria-hidden />
                       </Button>
-                    ) : null}
+                    </div>
                   </div>
                 </li>
               ))}

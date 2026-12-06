@@ -3,12 +3,16 @@ import { NotificationToasts } from '@tahti-web/components/NotificationToasts';
 
 import {
   Button,
+  MediaArtwork,
+  MediaArtworkDefaultProvider,
   showNotificationToast,
   toast,
   Toaster,
 } from '@tahti-player/ui';
 
 import { withMockAuth } from './_lib/decorators';
+
+const DEFAULT_ARTWORK = '/mock/northern-lights/cover-first-light.svg';
 
 /**
  * `NotificationToasts` itself renders nothing — while a user is signed in
@@ -25,7 +29,14 @@ const meta: Meta<typeof NotificationToasts> = {
   component: NotificationToasts,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
-  decorators: [withMockAuth()],
+  decorators: [
+    (Story) => (
+      <MediaArtworkDefaultProvider value={() => DEFAULT_ARTWORK}>
+        <Story />
+      </MediaArtworkDefaultProvider>
+    ),
+    withMockAuth(),
+  ],
 };
 
 export default meta;
@@ -35,10 +46,11 @@ export const StickyAndOrdinary: Story = {
   render: () => (
     <div className="flex flex-col items-start gap-3">
       <NotificationToasts />
-      <Toaster richColors />
+      <Toaster richColors closeButton />
       <p className="text-foreground-secondary max-w-sm text-sm">
-        Ordinary toasts fade. Sticky toasts stay until you acknowledge them,
-        matching the notifications list.
+        Ordinary toasts fade and have a small close X for the mouse. Sticky
+        toasts stay until you acknowledge them, matching the notifications list;
+        the X only hides the toast.
       </p>
       <div className="flex gap-2">
         <Button
@@ -63,6 +75,25 @@ export const StickyAndOrdinary: Story = {
           }
         >
           Sticky
+        </Button>
+        <Button
+          onClick={() =>
+            showNotificationToast('Northern Lights published a track', {
+              id: 'story-inbox-track',
+              description: 'First Light',
+              icon: (
+                <MediaArtwork
+                  src="/mock/northern-lights/cover-first-light.svg"
+                  seed="mock-first-light"
+                  size="sm"
+                  alt=""
+                  queueOverlay={false}
+                />
+              ),
+            })
+          }
+        >
+          With cover
         </Button>
       </div>
     </div>

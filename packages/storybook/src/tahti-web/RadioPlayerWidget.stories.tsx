@@ -323,6 +323,54 @@ export const ExpandedControls: Story = {
     await expect(
       within(controls).getByRole('button', { name: 'Add to favorites' }),
     ).toBeInTheDocument();
+    await expect(
+      within(controls).getByTestId('visualizer-mode-trigger'),
+    ).toBeInTheDocument();
+  },
+};
+
+export const CompactTrackList: Story = {
+  name: 'Compact track list',
+  render: () => <DemoWidget />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(
+      () => expect(canvas.getByTestId('radio-up-next-rotation')).toBeVisible(),
+      { timeout: 5_000 },
+    );
+    const section = canvas.getByTestId('radio-up-next-rotation');
+    const table = within(section).getByRole('table');
+    await expect(table.className).toMatch(/text-sm/);
+    const row = within(table).getByText('Night Transit').closest('tr');
+    await expect(row).not.toBeNull();
+    await expect(row!.getBoundingClientRect().height).toBeLessThanOrEqual(52);
+  },
+};
+
+export const VisualizerMenu: Story = {
+  name: 'Visualizer menu',
+  render: () => <DemoWidget />,
+  play: async ({ canvasElement }) => {
+    localStorage.clear();
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByTestId('visualizer-mode-trigger'));
+    const menu = await body.findByTestId('visualizer-mode-menu');
+    await expect(
+      within(menu).getByTestId('visualizer-scene-ambient-glow'),
+    ).toBeInTheDocument();
+    const ambientGlow = within(menu).getByTestId(
+      'visualizer-scene-ambient-glow',
+    );
+    await userEvent.click(ambientGlow);
+    await expect(localStorage.getItem('tahti.viz.channel.tahti-radio')).toBe(
+      'ambient-glow',
+    );
+    ambientGlow.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(
+      within(menu).getByTestId('visualizer-scene-ambient-water'),
+    ).toHaveFocus();
   },
 };
 

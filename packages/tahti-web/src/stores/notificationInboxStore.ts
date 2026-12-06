@@ -1,13 +1,19 @@
+import { createElement } from 'react';
 import { create } from 'zustand';
 
-import { showNotificationToast, toast } from '@tahti-player/ui';
+import { MediaArtwork, showNotificationToast, toast } from '@tahti-player/ui';
 
 import {
   dismissNotification,
   fetchNotifications,
   markAllNotificationsRead,
+  removeNotification,
   type TahtiNotification,
 } from '../api/notifications';
+import {
+  notificationCoverSeed,
+  notificationShowsCover,
+} from '../lib/notificationCover';
 
 const POLL_MS = 20_000;
 
@@ -22,6 +28,7 @@ type NotificationInboxState = {
   load: (opts?: { toastNew?: boolean }) => Promise<void>;
   loadOlder: () => Promise<void>;
   acknowledge: (id: string) => Promise<void>;
+  discard: (id: string) => Promise<void>;
   markNonStickyRead: () => Promise<void>;
   reset: () => void;
 };
@@ -41,6 +48,15 @@ function presentToast(
     actionLabel: notification.sticky ? 'Acknowledge' : undefined,
     onAction: notification.sticky
       ? () => void onAcknowledge(notification.id)
+      : undefined,
+    icon: notificationShowsCover(notification)
+      ? createElement(MediaArtwork, {
+          src: notification.imageUrl,
+          seed: notificationCoverSeed(notification),
+          size: 'sm',
+          alt: '',
+          queueOverlay: false,
+        })
       : undefined,
   });
 }
@@ -127,6 +143,26 @@ export const useNotificationInboxStore = create<NotificationInboxState>(
           ? Math.max(0, state.unreadCount - 1)
           : state.unreadCount,
       }));
+    },
+
+    discard: async (id) => {
+      const item = get().items.find((entry) => entry.id === id);
+      if (item?.sticky && !item.readAt) {
+        await dismissNotification(id);
+      }
+      await removeNotification(id);
+      toast.dismiss(id);
+      set((state) => {
+        const wasUnread = state.items.some(
+          (entry) => entry.id === id && !entry.readAt,
+        );
+        return {
+          items: state.items.filter((entry) => entry.id !== id),
+          unreadCount: wasUnread
+            ? Math.max(0, state.unreadCount - 1)
+            : state.unreadCount,
+        };
+      });
     },
 
     markNonStickyRead: async () => {

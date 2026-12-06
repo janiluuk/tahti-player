@@ -3,9 +3,13 @@ import { AppTopNav } from '@tahti-web/components/AppTopNav';
 import { useNotificationInboxStore } from '@tahti-web/stores/notificationInboxStore';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
+import { MediaArtworkDefaultProvider } from '@tahti-player/ui';
+
 import { CHROME_CONVERSATIONS, CHROME_NOTIFICATIONS } from './_fixtures/chrome';
 import { MOCK_USERS, withMockAuth, withTahtiRouter } from './_lib/decorators';
 import { mockData } from './_lib/mock-data';
+
+const DEFAULT_ARTWORK = '/mock/northern-lights/cover-first-light.svg';
 
 const meta: Meta<typeof AppTopNav> = {
   title: 'Tahti/Chrome/AppTopNav',
@@ -20,9 +24,11 @@ const meta: Meta<typeof AppTopNav> = {
   tags: ['autodocs'],
   decorators: [
     (Story) => (
-      <div className="min-h-[28rem]">
-        <Story />
-      </div>
+      <MediaArtworkDefaultProvider value={() => DEFAULT_ARTWORK}>
+        <div className="min-h-[28rem]">
+          <Story />
+        </div>
+      </MediaArtworkDefaultProvider>
     ),
     withTahtiRouter('/'),
   ],
@@ -117,8 +123,23 @@ export const NotificationsOpen: Story = {
     await expect(menu.getByText('Needs acknowledgement')).toBeVisible();
     await expect(menu.getByText('New fan')).toBeVisible();
     await expect(menu.getByText('Your event is coming up')).toBeVisible();
+    await expect(menu.getByText('10 minutes ago')).toBeVisible();
+    await expect(menu.getByText('15 minutes ago')).toBeVisible();
+    await expect(menu.getByText('2 hours ago')).toBeVisible();
+    await expect(
+      menu.getByText('Northern Lights published a track'),
+    ).toBeVisible();
+    await expect(
+      menu.getAllByTestId('notification-cover-thumb').length,
+    ).toBeGreaterThanOrEqual(2);
     await expect(
       menu.getByRole('button', { name: 'Acknowledge' }),
+    ).toBeVisible();
+    await expect(
+      menu.getByRole('button', { name: 'Discard: Board vote closes tonight' }),
+    ).toBeVisible();
+    await expect(
+      menu.getByRole('button', { name: 'Discard: New fan' }),
     ).toBeVisible();
   },
 };

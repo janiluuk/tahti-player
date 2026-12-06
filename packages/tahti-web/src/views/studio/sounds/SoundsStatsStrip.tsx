@@ -1,5 +1,5 @@
 import { useTranslation, type TFunction } from '@tahti-player/i18n';
-import { Button } from '@tahti-player/ui';
+import { Badge, Button } from '@tahti-player/ui';
 
 import type { StudioSoundsState } from './useStudioSoundsState';
 
@@ -20,6 +20,39 @@ function formatDuration(
     : t('studio:library.soundsDurationHours', { hours });
 }
 
+function StatPill({
+  label,
+  color = 'secondary',
+  onClick,
+}: {
+  label: string;
+  color?: 'secondary' | 'green' | 'cyan' | 'yellow' | 'orange' | 'red';
+  onClick?: () => void;
+}) {
+  const pill = (
+    <Badge variant="pill" color={color}>
+      {label}
+    </Badge>
+  );
+  if (!onClick) {
+    return <li>{pill}</li>;
+  }
+  return (
+    <li>
+      <Button
+        type="button"
+        variant="plain"
+        size="flexible"
+        className="rounded-full p-0 active:scale-100"
+        onClick={onClick}
+      >
+        {pill}
+      </Button>
+    </li>
+  );
+}
+
+/** Library totals for Studio → Tracks: pills in the panel’s top-right. */
 export function SoundsStatsStrip({ state }: { state: StudioSoundsState }) {
   const { t } = useTranslation(['web', 'studio']);
   const {
@@ -53,87 +86,66 @@ export function SoundsStatsStrip({ state }: { state: StudioSoundsState }) {
   };
 
   return (
-    <p
-      className="text-foreground-secondary mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm"
+    <ul
+      className="flex flex-wrap items-center justify-end gap-1.5"
       aria-live="polite"
+      data-testid="sounds-stats-pills"
     >
-      <span>{t('ambientTrackList.trackCount', { count: row.total })}</span>
+      <StatPill
+        label={t('ambientTrackList.trackCount', { count: row.total })}
+        color="secondary"
+      />
       {row.durationSec > 0 ? (
-        <>
-          <span aria-hidden>·</span>
-          <span>{formatDuration(row.durationSec, t)}</span>
-        </>
+        <StatPill
+          label={formatDuration(row.durationSec, t)}
+          color="secondary"
+        />
       ) : null}
       {row.publicCount > 0 || row.privateCount > 0 ? (
         <>
-          <span aria-hidden>·</span>
-          <Button
-            type="button"
-            size="sm"
-            variant="text"
-            className="h-auto min-h-0 px-0 py-0 text-sm"
+          <StatPill
+            label={t('studio:library.soundsStripPublic', {
+              count: row.publicCount,
+            })}
+            color="cyan"
             onClick={() => applyVisibility('public')}
-          >
-            {t('studio:library.soundsStripPublic', { count: row.publicCount })}
-          </Button>
-          <span aria-hidden>·</span>
-          <Button
-            type="button"
-            size="sm"
-            variant="text"
-            className="h-auto min-h-0 px-0 py-0 text-sm"
-            onClick={() => applyVisibility('private')}
-          >
-            {t('studio:library.soundsStripPrivate', {
+          />
+          <StatPill
+            label={t('studio:library.soundsStripPrivate', {
               count: row.privateCount,
             })}
-          </Button>
+            color="secondary"
+            onClick={() => applyVisibility('private')}
+          />
         </>
       ) : null}
       {row.readyCount > 0 ? (
-        <>
-          <span aria-hidden>·</span>
-          <Button
-            type="button"
-            size="sm"
-            variant="text"
-            className="h-auto min-h-0 px-0 py-0 text-sm"
-            onClick={() => applyStatus('READY')}
-          >
-            {t('studio:library.soundsStripReady', { count: row.readyCount })}
-          </Button>
-        </>
+        <StatPill
+          label={t('studio:library.soundsStripReady', {
+            count: row.readyCount,
+          })}
+          color="green"
+          onClick={() => applyStatus('READY')}
+        />
       ) : null}
       {row.processingCount > 0 ? (
-        <>
-          <span aria-hidden>·</span>
-          <Button
-            type="button"
-            size="sm"
-            variant="text"
-            className="h-auto min-h-0 px-0 py-0 text-sm"
-            onClick={() => applyStatus('PROCESSING')}
-          >
-            {t('studio:library.soundsStripProcessing', {
-              count: row.processingCount,
-            })}
-          </Button>
-        </>
+        <StatPill
+          label={t('studio:library.soundsStripProcessing', {
+            count: row.processingCount,
+          })}
+          color="yellow"
+          onClick={() => applyStatus('PROCESSING')}
+        />
       ) : null}
       {row.errorCount > 0 ? (
-        <>
-          <span aria-hidden>·</span>
-          <Button
-            type="button"
-            size="sm"
-            variant="text"
-            className="h-auto min-h-0 px-0 py-0 text-sm"
-            onClick={() => applyStatus('ERROR')}
-          >
-            {t('studio:library.soundsStripFailed', { count: row.errorCount })}
-          </Button>
-        </>
+        <StatPill
+          label={t('studio:library.soundsStripFailed', {
+            count: row.errorCount,
+          })}
+          color="red"
+          onClick={() => applyStatus('ERROR')}
+        />
       ) : null}
-    </p>
+    </ul>
   );
 }

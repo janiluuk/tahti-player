@@ -44,6 +44,21 @@ describe('Toaster', () => {
     expect(await screen.findByText('Saved playlist')).toBeInTheDocument();
   });
 
+  it('puts a close control on ordinary notification toasts', async () => {
+    const user = userEvent.setup();
+    render(<Toaster />);
+    showNotificationToast('New fan', {
+      id: 'ordinary-fan',
+      description: 'Someone started following your channel.',
+    });
+    expect(await screen.findByText('New fan')).toBeInTheDocument();
+    const close = screen.getByRole('button', { name: 'Close' });
+    expect(close).toBeVisible();
+    await user.click(close);
+    await act(() => new Promise((resolve) => setTimeout(resolve, 300)));
+    expect(screen.queryByText('New fan')).not.toBeInTheDocument();
+  });
+
   it('keeps a sticky toast until it is acknowledged', async () => {
     const user = userEvent.setup();
     const onAction = vi.fn();
@@ -77,5 +92,19 @@ describe('Toaster', () => {
     await user.click(link);
     expect(screen.getByText('Guidelines updated')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Acknowledge' })).toBeVisible();
+  });
+
+  it('renders an icon beside the toast title', async () => {
+    render(<Toaster />);
+    showNotificationToast('Northern Lights published a track', {
+      id: 'toast-with-cover',
+      description: 'First Light',
+      icon: <span data-testid="toast-cover-icon">cover</span>,
+    });
+
+    expect(
+      await screen.findByText('Northern Lights published a track'),
+    ).toBeInTheDocument();
+    expect(screen.getByTestId('toast-cover-icon')).toBeInTheDocument();
   });
 });

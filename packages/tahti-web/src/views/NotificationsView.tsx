@@ -24,6 +24,7 @@ import {
   type TahtiNotification,
 } from '../api/notifications';
 import { ListingDate } from '../components/ListingDate';
+import { NotificationCoverThumb } from '../components/NotificationCoverThumb';
 import { PageEmpty, PageError } from '../components/PageStates';
 import { cn } from '../lib/cn';
 import { useAuthModalStore } from '../stores/authModalStore';
@@ -291,6 +292,7 @@ export function NotificationsView() {
                     unread ? 'bg-accent-cyan/10' : 'bg-background',
                   )}
                 >
+                  <NotificationCoverThumb notification={notification} />
                   <div className="min-w-0 flex-1">
                     {unread ? (
                       <span className="sr-only">

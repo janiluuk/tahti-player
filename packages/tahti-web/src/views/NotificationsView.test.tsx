@@ -7,6 +7,8 @@ import {
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { MediaArtworkDefaultProvider } from '@tahti-player/ui';
+
 import * as api from '../api/notifications';
 import type { TahtiNotification } from '../api/notifications';
 import { useAuthStore } from '../stores/authStore';
@@ -36,7 +38,11 @@ function renderView() {
     routeTree: rootRoute,
     history: createMemoryHistory({ initialEntries: ['/'] }),
   });
-  return render(<RouterProvider router={router} />);
+  return render(
+    <MediaArtworkDefaultProvider value={(seed) => `/artwork/${seed}.webp`}>
+      <RouterProvider router={router} />
+    </MediaArtworkDefaultProvider>,
+  );
 }
 
 const signedIn = {
@@ -110,6 +116,33 @@ describe('NotificationsView', () => {
     expect(await screen.findByText('Title fan')).toBeTruthy();
     expect(screen.getByText('Social ·')).toBeTruthy();
     expect(screen.getByText('Governance ·')).toBeTruthy();
+  });
+
+  it('shows cover thumbs for track notifications', async () => {
+    vi.spyOn(api, 'fetchNotifications').mockResolvedValue({
+      data: [
+        note('track', {
+          type: 'NEW_TRACK',
+          title: 'Published a track',
+          url: '/t/sound-1',
+          imageUrl: 'https://cdn.example/cover.jpg',
+        }),
+        note('like', {
+          type: 'NEW_LIKE',
+          title: 'Loved your track',
+          url: '/t/sound-2',
+          imageUrl: null,
+        }),
+        note('fan', { title: 'New fan' }),
+      ],
+      unreadCount: 3,
+      hasMore: false,
+      meta: { source: 'api' },
+    });
+    renderView();
+
+    expect(await screen.findByText('Published a track')).toBeTruthy();
+    expect(screen.getAllByTestId('notification-cover-thumb')).toHaveLength(2);
   });
 
   it('keeps sticky notices unread on Mark all read', async () => {
