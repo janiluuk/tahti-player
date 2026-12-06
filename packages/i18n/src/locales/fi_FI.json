@@ -7418,6 +7418,7 @@
       "joinAtTheStart": "Liity alussa"
     },
     "radioBookingCalendarStates": {
+      "onlyMyShows": "Vain omat ohjelmani",
       "myChannelSchedule": "Kanavani aikataulu",
       "tahtiRadioSchedule": "Tahti Radion aikataulu",
       "yourBookedSlotsAndShows": "Varaamasi vuorot ja ohjelmasi Tahti Radiossa.",

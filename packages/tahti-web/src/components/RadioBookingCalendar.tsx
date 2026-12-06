@@ -6,6 +6,7 @@ import {
   ChevronRightIcon,
   MessageCircleIcon,
   MicIcon,
+  UserIcon,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -111,6 +112,7 @@ export function RadioBookingCalendar({
     startOfMonth(new Date()),
   );
   const [bookings, setBookings] = useState<StudioShowBooking[]>([]);
+  const [onlyMine, setOnlyMine] = useState(scope === 'mine');
   const [loading, setLoading] = useState(true);
   const [selectedDate, setSelectedDate] = useState<Date>(() => new Date());
   const [startTime, setStartTime] = useState('20:00');
@@ -139,7 +141,7 @@ export function RadioBookingCalendar({
       days[days.length - 1]!.getTime() + 24 * 3600_000,
     ).toISOString();
     void fetchShowBookings(from, to).then((r) => {
-      setBookings(scope === 'mine' ? r.data.filter((b) => b.isMine) : r.data);
+      setBookings(r.data);
       setLoadError(r.meta.source === 'api' ? (r.meta.reason ?? null) : null);
       setLoading(false);
     });
@@ -182,7 +184,7 @@ export function RadioBookingCalendar({
 
   const bookingsByDay = useMemo(() => {
     const map = new Map<string, StudioShowBooking[]>();
-    for (const b of bookings) {
+    for (const b of onlyMine ? bookings.filter((x) => x.isMine) : bookings) {
       const key = new Date(b.startAt).toDateString();
       const list = map.get(key) ?? [];
       list.push(b);
@@ -192,7 +194,7 @@ export function RadioBookingCalendar({
       list.sort((a, b) => a.startAt.localeCompare(b.startAt));
     }
     return map;
-  }, [bookings]);
+  }, [bookings, onlyMine]);
 
   const today = new Date();
   const selectedKey = selectedDate.toDateString();
@@ -299,10 +301,23 @@ export function RadioBookingCalendar({
       <Dialog.Root isOpen={isOpen} onClose={onClose} className="max-w-2xl">
         <div className="flex items-center gap-2 pr-8">
           <Dialog.Title>
-            {scope === 'mine'
+            {onlyMine
               ? t('radioBookingCalendarStates.myChannelSchedule')
               : t('radioBookingCalendarStates.tahtiRadioSchedule')}
           </Dialog.Title>
+          {user ? (
+            <Button
+              size="sm"
+              variant={onlyMine ? 'default' : 'secondary'}
+              className="gap-1.5"
+              aria-pressed={onlyMine}
+              data-testid="radio-calendar-only-mine"
+              onClick={() => setOnlyMine((value) => !value)}
+            >
+              <UserIcon size={14} aria-hidden />
+              {t('radioBookingCalendarStates.onlyMyShows')}
+            </Button>
+          ) : null}
           <Tooltip content={t('bookingCalendar.openFullCalendar')} side="top">
             <ButtonLink
               to="/schedule"
@@ -316,7 +331,7 @@ export function RadioBookingCalendar({
           </Tooltip>
         </div>
         <Dialog.Description>
-          {scope === 'mine'
+          {onlyMine
             ? t('radioBookingCalendarStates.yourBookedSlotsAndShows')
             : t('radioBookingCalendarStates.communitySlotCalendarBookTime')}
         </Dialog.Description>

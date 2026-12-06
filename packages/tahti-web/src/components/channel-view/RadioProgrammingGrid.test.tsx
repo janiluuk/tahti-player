@@ -119,6 +119,26 @@ describe('RadioProgrammingGrid', () => {
     ).toBeTruthy();
   });
 
+  it('opens the schedule calendar when reached from the Radio widget', async () => {
+    vi.spyOn(shows, 'fetchPublicRadioSlots').mockResolvedValue({
+      data: [],
+      meta: { source: 'api' },
+    });
+    window.history.replaceState(
+      null,
+      '',
+      '/channel/tahti-radio?view=channel&calendar=true',
+    );
+    try {
+      render(<RadioProgrammingGrid nowMs={now.getTime()} />);
+      expect(
+        await screen.findByRole('dialog', { name: 'Tahti Radio schedule' }),
+      ).toBeTruthy();
+    } finally {
+      window.history.replaceState(null, '', '/');
+    }
+  });
+
   it('offers no booking to a signed-out visitor', async () => {
     vi.spyOn(shows, 'fetchPublicRadioSlots').mockResolvedValue({
       data: [],

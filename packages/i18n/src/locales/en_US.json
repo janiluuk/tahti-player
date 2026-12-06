@@ -7418,6 +7418,7 @@
       "joinAtTheStart": "Join at the start"
     },
     "radioBookingCalendarStates": {
+      "onlyMyShows": "Only my shows",
       "myChannelSchedule": "My channel schedule",
       "tahtiRadioSchedule": "Tahti Radio schedule",
       "yourBookedSlotsAndShows": "Your booked slots and shows on Tahti Radio.",
