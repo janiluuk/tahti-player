@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AdminModerationView } from '@tahti-web/views/admin/moderation/AdminModerationView';
 import type { AdminModerationTabId } from '@tahti-web/views/admin/moderation/moderationNav';
-import { expect, waitFor, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { withMockAuth, withTahtiRouter } from './_lib/decorators';
 
@@ -23,7 +23,7 @@ function renderTab(tab?: AdminModerationTabId) {
   );
 }
 
-/** Asserts the page heading and the queue chip for `label`. The default Support chip stays idle. */
+/** Asserts the page heading and the queue chip for `label`. The default Mail chip stays idle. */
 async function expectQueue(
   canvasElement: HTMLElement,
   label: string,
@@ -38,7 +38,7 @@ async function expectQueue(
   const queues = within(
     canvas.getByRole('radiogroup', { name: 'Inbox queues' }),
   );
-  await expect(queues.getAllByRole('radio')).toHaveLength(8);
+  await expect(queues.getAllByRole('radio')).toHaveLength(9);
   await waitFor(() =>
     expect(
       queues.getByRole('radio', { name: new RegExp(`^${label}`) }),
@@ -47,11 +47,37 @@ async function expectQueue(
   return canvas;
 }
 
-/** No `tab` prop: lands on Support, with the open ticket and its reply box. */
+/** No `tab` prop: lands on Mail, with the shared-box list and a selectable message. */
 export const Default: Story = {
   render: renderTab(),
   play: async ({ canvasElement }) => {
-    const canvas = await expectQueue(canvasElement, 'Support', false);
+    const canvas = await expectQueue(canvasElement, 'Mail', false);
+    await waitFor(() =>
+      expect(canvas.getByText('Shared support mailbox')).toBeVisible(),
+    );
+    const message = await canvas.findByRole('button', {
+      name: /OBS keeps dropping on multistream/,
+    });
+    await userEvent.click(message);
+    await waitFor(() =>
+      expect(
+        canvas.getByRole('heading', {
+          level: 2,
+          name: 'OBS keeps dropping on multistream',
+        }),
+      ).toBeVisible(),
+    );
+    await expect(canvas.getByRole('textbox', { name: 'Reply' })).toBeVisible();
+    await expect(
+      canvas.getByRole('button', { name: 'Send reply' }),
+    ).toBeVisible();
+  },
+};
+
+export const SupportTab: Story = {
+  render: renderTab('support'),
+  play: async ({ canvasElement }) => {
+    const canvas = await expectQueue(canvasElement, 'Support', true);
     const ticket = await canvas.findByRole('heading', {
       level: 2,
       name: 'Cannot connect OBS to multistream target',
