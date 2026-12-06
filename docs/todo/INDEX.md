@@ -61,7 +61,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | blocked | [pulseforge-licence-decision.md](pulseforge-licence-decision.md) | Waiting on the author's LICENSE and the owner's go-ahead |
 | blocked | [track-video-pixi-spike.md](track-video-pixi-spike.md) | One layer stack from a Tahti track, full screen, play/pause |
 | blocked | [release-player-tag-run.md](release-player-tag-run.md) | The root cause is fixed; a real tag push still needs the owner's go-ahead |
-| open    | [android-apk-keystore-run.md](android-apk-keystore-run.md) | Keystore secrets exist; CI run 2026-12-05 fails on 11 desktop-only Rust errors (needs `#[cfg(desktop)]` gates) |
+| blocked | [android-apk-keystore-run.md](android-apk-keystore-run.md) | APK builds (#2283); signing fails: keystore password secret does not match the keystore (user) |
 | blocked | [listening-party-real-api-verify.md](listening-party-real-api-verify.md) | Party page in every state and a real late join |
 | blocked | [screen-reader-pass.md](screen-reader-pass.md) | Code audit is done; a real run is not |
 | open    | [beta-content-cleanup.md](beta-content-cleanup.md) | Test releases show on the front page |
