@@ -127,7 +127,7 @@ export function ArtistRelatedArtists({
             <Link
               to="/u/$username"
               params={{ username: related.username }}
-              className="hover:bg-primary/10 focus-visible:bg-primary/10 flex items-center gap-3 px-3 py-2 outline-none"
+              className="hover:bg-primary/10 focus-visible:bg-primary/10 focus-visible:ring-primary flex items-center gap-3 px-3 py-2 outline-none focus-visible:ring-2 focus-visible:ring-inset"
             >
               <MediaArtwork
                 size="sm"
