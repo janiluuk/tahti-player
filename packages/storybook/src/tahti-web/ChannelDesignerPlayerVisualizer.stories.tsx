@@ -6,7 +6,8 @@ import { useState } from 'react';
  * Player → Visualizer chrome. Tuning slot is optional; picker dialog stays
  * in ChannelDesigner.
  *
- * Missing states: every VISUAL_PRESETS icon, docked tuning with live sliders.
+ * Missing states: every VISUAL_PRESETS icon (picker dialog). Docked tuning
+ * with a live sliders slot is covered by `WithTuning`.
  */
 const meta: Meta<typeof PlayerVisualizerControls> = {
   title: 'Tahti/Channel/Designer/PlayerVisualizerControls',

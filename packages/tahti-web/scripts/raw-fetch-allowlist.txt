@@ -2,13 +2,9 @@ packages/tahti-web/src/api/admin/admin-registry-plugins.ts:154
 packages/tahti-web/src/api/admin/admin-status.ts:58
 packages/tahti-web/src/api/announcements.ts:249
 packages/tahti-web/src/api/announcements.ts:70
-packages/tahti-web/src/api/channel-provision.ts:29
 packages/tahti-web/src/api/client-auth.ts:75
 packages/tahti-web/src/api/client-request.ts:55
 packages/tahti-web/src/api/client.ts:506
-packages/tahti-web/src/api/discord-bot.ts:137
-packages/tahti-web/src/api/discord-bot.ts:30
-packages/tahti-web/src/api/discord-bot.ts:41
 packages/tahti-web/src/api/discover.ts:18
 packages/tahti-web/src/api/distribution.ts:30
 packages/tahti-web/src/api/distribution.ts:57
@@ -26,7 +22,6 @@ packages/tahti-web/src/api/radio-sources.ts:247
 packages/tahti-web/src/api/radio-sources.ts:308
 packages/tahti-web/src/api/radio-sources.ts:441
 packages/tahti-web/src/api/radio-sources.ts:66
-packages/tahti-web/src/api/release-download.ts:53
 packages/tahti-web/src/api/request-json.ts:26
 packages/tahti-web/src/api/rss-feed.ts:69
 packages/tahti-web/src/api/smart-link-clicks.ts:18

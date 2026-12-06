@@ -43,8 +43,9 @@ import { expectNoDialog, findDialog, selectTab, withinBody } from './_lib/play';
  *
  * Correction tracker: `docs/todo/storybook-parity-and-atlas-refresh.md`.
  *
- * Missing states: video-loop upload progress, player tab with every
- * visualizer preset. Slideshow with many frames:
+ * Missing states: player tab with every visualizer preset. Video-loop
+ * upload progress: `ChannelDesignerVideoOrImageField` → Uploading stub.
+ * Slideshow with many frames:
  * `ChannelDesignerSlideshowControls` → LongSlideshowStrip.
  */
 const meta: Meta<typeof ChannelDesigner> = {

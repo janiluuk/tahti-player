@@ -2,8 +2,8 @@ import { i18n } from '@tahti-player/i18n';
 
 import { listenerFingerprint } from '../lib/listenerFingerprint';
 import { webT } from '../lib/webT';
-import { apiBase } from './http';
 import { isForceMock } from './mode';
+import { requestJson, RequestJsonError } from './request-json';
 import type { TrackAccessGate } from './track-detail-types';
 
 /** One release track as `GET /api/v1/r/:slug` returns it. `audioUrl` is
@@ -50,17 +50,14 @@ export async function downloadReleaseTrack(
     return { ok: true, url: 'https://example.com/mock-download.opus' };
   }
   try {
-    const res = await fetch(
-      `${apiBase()}/api/v1/releases/${encodeURIComponent(smartLinkSlug)}/tracks/${encodeURIComponent(trackId)}/download?fp=${encodeURIComponent(listenerFingerprint())}`,
-      { credentials: 'include', headers: { Accept: 'application/json' } },
-    );
-    const body = (await res.json().catch(() => ({}))) as {
+    const path = `/api/v1/releases/${encodeURIComponent(smartLinkSlug)}/tracks/${encodeURIComponent(trackId)}/download?fp=${encodeURIComponent(listenerFingerprint())}`;
+    const { data: body } = await requestJson<{
       url?: string;
       error?: string;
       gates?: string[];
       soundId?: string;
-    };
-    if (res.ok && body.url) {
+    }>(path);
+    if (body.url) {
       return { ok: true, url: body.url };
     }
     return {
@@ -71,6 +68,22 @@ export async function downloadReleaseTrack(
         : {}),
     };
   } catch (err) {
+    if (err instanceof RequestJsonError) {
+      const body = err.body as
+        | {
+            error?: string;
+            gates?: string[];
+            soundId?: string;
+          }
+        | undefined;
+      return {
+        ok: false,
+        error: body?.error ?? err.message,
+        ...(body?.gates?.length && body.soundId
+          ? { unlockSoundId: body.soundId }
+          : {}),
+      };
+    }
     return {
       ok: false,
       error:

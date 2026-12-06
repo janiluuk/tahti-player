@@ -1,3 +1,9 @@
+## 2026-12-06 — Next 50i partials (0.0.543)
+
+Residual i18n unused-key purge, Studio Releases/Collections filter chrome,
+channel stream 403 honesty, dry tahti-ops checks (retention/CSRF/covers/grafana),
+e2e + Storybook MissingApi/Uploading stubs. Map: `docs/todo/next-50i-batch-2026-12.md`.
+
 ## 2026-12-06 — Next 30j: API errors, smart playlists, locale numbers (0.0.541)
 
 Code-scan batch: API fallback errors, smart playlist vocabulary, `formatNumber`/`formatEuros`, and the remaining English built in JSX text or variable-first templates now read from en/fi keys. See HISTORY.

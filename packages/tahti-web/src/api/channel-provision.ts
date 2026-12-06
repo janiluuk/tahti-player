@@ -1,8 +1,8 @@
 import { webT } from '../lib/webT';
 import { clearGetCache } from './getCache';
-import { apiBase } from './http';
 import { getMockSessionUser, setMockSessionUser } from './mock-session';
 import { isForceMock } from './mode';
+import { requestJson, RequestJsonError } from './request-json';
 
 export async function provisionChannel(): Promise<
   { ok: true; slug: string } | { ok: false; error: string }
@@ -26,25 +26,11 @@ export async function provisionChannel(): Promise<
     return { ok: true, slug };
   }
   try {
-    const res = await fetch(`${apiBase()}/api/me/channel/provision`, {
-      method: 'POST',
-      credentials: 'include',
-      headers: { Accept: 'application/json' },
-    });
+    const { data } = await requestJson<{ slug?: string }>(
+      '/api/me/channel/provision',
+      { method: 'POST' },
+    );
     clearGetCache();
-    if (!res.ok) {
-      let detail = `Provision failed (${res.status})`;
-      try {
-        const body = (await res.json()) as { error?: string };
-        if (body.error) {
-          detail = body.error;
-        }
-      } catch {
-        // ignore
-      }
-      return { ok: false, error: detail };
-    }
-    const data = (await res.json()) as { slug?: string };
     if (!data.slug) {
       return {
         ok: false,
@@ -53,6 +39,9 @@ export async function provisionChannel(): Promise<
     }
     return { ok: true, slug: data.slug };
   } catch (err) {
+    if (err instanceof RequestJsonError) {
+      return { ok: false, error: err.message };
+    }
     return {
       ok: false,
       error:

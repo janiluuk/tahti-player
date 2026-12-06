@@ -40,12 +40,17 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.542',
+    version: '0.0.543',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'When a live stream answers “forbidden”, the player says the stream is private or blocked instead of a raw HTTP 403, so it is clearer what to try next.',
+          'An empty Member pill no longer appears beside a channel name when membership is unknown.',
+          'A long Popular tracks list on an artist page starts with two dozen rows and Show more, so huge catalogs stay lighter.',
+          'Studio Releases and Collections put search and type filters in the same bordered bar as Tracks, so the studio music pages feel like one surface.',
+          'Creating a DJ set series in Studio explains what the style is for, so mix collections are easier to start on purpose.',
           'When something fails without a reason from the server, the message now reads in your language too, and the green room, blocked accounts, queue restore, star ratings and image descriptions are in Finnish.',
           'Discover’s own language pack loads with Discover, so Listen and Studio first paint stay lighter while Finnish stays in step.',
           "An artist's Popular tracks show which songs are in Tahti's top lists again, so a charting track is obvious on their page.",

@@ -15,11 +15,11 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 | open    | [backup-audit-all-hosts.md](backup-audit-all-hosts.md) | Backups across all monitored hosts: vimage6 (monitoring + off-host target) down, tahti media never backed up, pi4/pi5/web have none; restic 3-2-1 plan |
 | open    | [cdn-tahti-local-migration.md](cdn-tahti-local-migration.md) | Production media lost (tahti bucket never backed up); recover, move MinIO + cache to tahti.local, replica on vimage, offsite DR |
 | partial | [beta-launch-findings.md](beta-launch-findings.md) | Channel blocks packing regression covered; left: beta content cleanup + live beta checks |
-| partial | [signup-to-first-upload-audit.md](signup-to-first-upload-audit.md) | Resend/verify/first-run/upload path shipped; DECISIONS 2026-12-06 settle Terms sentence + listener-default Join (UI on #2278); left: membership story, onboarding steps, prod hCaptcha check, API channel-on-register follow-up |
+| partial | [signup-to-first-upload-audit.md](signup-to-first-upload-audit.md) | Resend/verify/first-run/upload path shipped; DECISIONS 2026-12-06 defer membership pitch + guided onboarding; left: prod hCaptcha check, API channel-on-register follow-up |
 | partial | [invite-readiness.md](invite-readiness.md) | 2026-12-05 prod check: API healthy, captcha off on both sides, DKIM CNAMEs point at the apex so invite mail can be quarantined; mock e2e covers verify-then-publish |
 | open    | [final-season-hardening.md](final-season-hardening.md) | Batch A/B + CSP + SR code-audit; CSRF/CORS/host-only cookie built behind flags (tahti-org, off by default); left: CSRF rollout off → report → enforce, host-only cookie decision, real screen-reader run |
 | partial | [first-100-users-infra.md](first-100-users-infra.md) | Verified on vimage 2026-11-02: rate limits fail closed, disk fine; backup restore test + vimage6 push fixed in tahti-org#1042; left: leaked restore containers, MinIO mirror + DR alias |
-| partial | [yaniho-sets-covers.md](yaniho-sets-covers.md) | 183 DJ_SET on yaniho (Sounds Type filter OK); left: owner DJ_SET_SERIES style, public-read covers, ops artwork re-fetch |
+| partial | [yaniho-sets-covers.md](yaniho-sets-covers.md) | 183 DJ_SET on yaniho; Studio DJ set series create hint (next-50i); left: public-read covers, ops artwork re-fetch |
 | partial | [hearthis-import-embeds-originals.md](hearthis-import-embeds-originals.md) | CLI + org DJ_SET-preserve localize on main; left: live yaniho dry-run → apply |
 | blocked | [fan-live-chat-discoverable.md](fan-live-chat-discoverable.md) | Live verify Centrifugo Send on brand-new channel — playbook ready |
 
@@ -84,7 +84,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open    | [seo-live-curl-checklist.md](seo-live-curl-checklist.md) | Post-deploy curl checklist for OG/JSON-LD on artist and track pages |
 | partial | [next-50i-batch-2026-12.md](next-50i-batch-2026-12.md) | Next 50i (2026-12-06): residual i18n, Studio filter chrome, channel live bugs, auth/CSRF tests, dry tahti-ops, leaf hygiene |
 | partial | [next-50h-batch-2026-12.md](next-50h-batch-2026-12.md) | Next 50h (2026-12-06): finish partial leftovers — decisions folds, listen/discover i18n, ranks UI, e2e, android gates |
-| partial | [next-50i-batch-2026-12.md](next-50i-batch-2026-12.md) | Next 50i (2026-12-06): residual i18n, Studio filter chrome, channel live bugs, auth/CSRF tests, dry ops scripts |
+| partial | [next-50i-batch-2026-12.md](next-50i-batch-2026-12.md) | Next 50i (2026-12-06): 50/50 map shipped (0.0.543); live/ops leftovers stay on INDEX leaves |
 | partial | [next-50e-batch-2026-12.md](next-50e-batch-2026-12.md) | Next 50e (2026-12-06), 41 of 50 shipped; live/ops leftovers (covers flag, CDN openresty, retention dry-run, grafana 502); decisions deferred in DECISIONS |
 | partial | [next-30g-batch-2026-12.md](next-30g-batch-2026-12.md) | Next 30g (2026-12-06): 29/30 — listen i18n beachhead + census ranks; left: Discover/Admin i18n split |
 | partial | [next-50f-batch-2026-12.md](next-50f-batch-2026-12.md) | Next 50f (2026-12-06): catalog/auth ships done; leftover decision rows deferred in DECISIONS / next-50i hygiene |

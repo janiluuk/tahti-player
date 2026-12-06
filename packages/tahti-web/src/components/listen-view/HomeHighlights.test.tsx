@@ -166,14 +166,16 @@ describe('HomeHighlights', () => {
       meta: { source: 'api' },
     });
 
-    await renderWithRouter(<TrendingRow />);
+    const { container } = await renderWithRouter(<TrendingRow />);
     expect(await screen.findByRole('link', { name: 'Trend 0' })).toBeVisible();
     expect(screen.getByRole('link', { name: 'Trend 11' })).toBeVisible();
     expect(screen.queryByRole('link', { name: 'Trend 12' })).toBeNull();
+    const before = container.querySelectorAll('*').length;
     fireEvent.click(
       screen.getByRole('button', { name: /Show 8 more tracks/i }),
     );
     expect(screen.getByRole('link', { name: 'Trend 12' })).toBeVisible();
     expect(screen.getByRole('link', { name: 'Trend 19' })).toBeVisible();
+    expect(container.querySelectorAll('*').length).toBeLessThan(before + 1200);
   });
 });

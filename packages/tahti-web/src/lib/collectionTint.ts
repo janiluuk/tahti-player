@@ -1,4 +1,5 @@
 import type { PublicCollection } from '../api/types';
+import { preferPublicCoverUrl } from './preferPublicCoverUrl';
 
 export type Rgb = [number, number, number];
 
@@ -9,12 +10,14 @@ export type Rgb = [number, number, number];
 export function collectionTintUrl(
   collection: Pick<PublicCollection, 'coverUrl' | 'items'>,
 ): string | null {
-  if (collection.coverUrl) {
-    return collection.coverUrl;
+  const cover = preferPublicCoverUrl(collection.coverUrl);
+  if (cover) {
+    return cover;
   }
   for (const item of collection.items) {
-    if (item.sound?.bannerUrl) {
-      return item.sound.bannerUrl;
+    const banner = preferPublicCoverUrl(item.sound?.bannerUrl);
+    if (banner) {
+      return banner;
     }
   }
   return null;

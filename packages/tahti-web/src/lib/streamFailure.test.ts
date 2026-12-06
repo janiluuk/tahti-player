@@ -54,6 +54,12 @@ describe('streamFailureLabel', () => {
     expect(streamFailureLabel({ reason: 'http', status: 404 })).toBe(
       'Server error (HTTP 404)',
     );
+    expect(streamFailureLabel({ reason: 'http', status: 403 })).toBe(
+      'Not allowed',
+    );
+    expect(streamFailureDescription({ reason: 'http', status: 403 })).toBe(
+      'This stream is private or blocked for web players.',
+    );
     expect(streamFailureLabel({ reason: 'unsupported' })).toBe(
       'Unsupported format',
     );

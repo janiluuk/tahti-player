@@ -2708,7 +2708,8 @@
     "visibilityPrivate": "Yksityinen — vain sinä",
     "visibilityPublic": "Julkinen",
     "visibilityUnlisted": "Listaamaton — vain suora linkki",
-    "yearFilter": "Latausvuosi"
+    "yearFilter": "Latausvuosi",
+    "djSetSeriesHint": "DJ-settisarja ryhmittelee miksauksia. Lisäämäsi raidat pysyvät DJ-setteinä."
   },
   "toasts": {
     "addTextOrNoneEffect": "Lisää tekstiä tai valitse tehosteeksi \"Ei mitään\".",

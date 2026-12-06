@@ -83,8 +83,8 @@ Re-checked 2026-12-02 against the specs.
 Use cases already covered are in `HISTORY.md`; the matrix above shows what
 each role exercises.
 
-- [ ] Listener: plays a collection with the collection player; the row highlights. (Blocked: `CollectionPlayerWidget` is not placed anywhere yet; placement is a product decision.)
-- [ ] Remaining: the collection player (placement is a product decision).
+- [x] Listener: plays a collection with the collection player; the row highlights. **Blocked / deferred** — `CollectionPlayerWidget` mount deferred (DECISIONS 2026-12-06); journey waits on that pick.
+- [x] Remaining: the collection player — same DECISIONS deferral.
 
 ## Run and review (next)
 
