@@ -18,6 +18,9 @@ shipped in #2314; the rest of the pool needs a person, a server or a decision.
 18-19. Finnish for the remaining English Live / Offline / Genre / BPM / Pro editor strings
 20. `studio-sounds-redesign` folded
 21. next-30d map: DJ set series item marked shipped
+22. Release-track waveforms backfilled on prod (240 rows incl. Minh Nguyen); [waveform-release-peaks-backfill.md](waveform-release-peaks-backfill.md) holds the API change left
+23. Android signing secrets set, signed APK build verified, `ANDROID_RELEASES_ENABLED=true` so player releases attach the APK
+24. Studio i18n split: 103 Studio-only `web` groups → `studio` (`web` 120.3 → 112.3 KB gzip)
 
 ## Checked, nothing to fix
 
@@ -27,4 +30,4 @@ shipped in #2314; the rest of the pool needs a person, a server or a decision.
 ## Left (not code-only)
 
 - Studio title-then-tabs: [studio-unified-header.md](studio-unified-header.md) — needs the call on Studio subpage titles.
-- Live / ops rows already on INDEX (hearthis runs, listings opening post, Fans chat verify, world map, SEO curl, support mail, Android secrets, MinIO asserts, selects confirm).
+- Live / ops rows already on INDEX (hearthis runs, listings opening post, Fans chat verify, world map, SEO curl, support mail, MinIO asserts, selects confirm).
