@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Three new 3D visualizers: fly through a tunnel of rings that speeds up with the music, watch a planet’s rings pulse while its moons orbit, or see a field of cubes ripple out from the centre on every beat.',
           'Artist and track pages share clearer titles, descriptions and artwork with search engines and link previews, so finding someone or a track by name leads to the right page more often.',
           'Radio stations without a working programme feed no longer show a broken “what’s playing” link: YleX, Suomipop and Radio Rock stick to the live stream title instead.',
           'Backdrop video, living cover glow, title changes and visualizers stay still when you ask the system to reduce motion, so full-screen listening stays calm.',
