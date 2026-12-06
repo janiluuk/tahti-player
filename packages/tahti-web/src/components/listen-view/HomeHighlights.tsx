@@ -159,19 +159,25 @@ export function TahtiSelectsRow() {
   );
 }
 
+const TRENDING_INITIAL = 12;
+
 /** The most played tracks of the past week, ranked. */
 export function TrendingRow() {
   const { t } = useTranslation('web');
   const rowLabels = useRowLabels();
   const trending = useSection('listen:trending', loadTrending);
-  const items: TrackRowItem[] = trending.data
-    .slice(0, 12)
-    .map((track, index) => ({
-      id: track.id,
-      title: track.title,
-      track,
-      rank: index + 1,
-    }));
+  const [expanded, setExpanded] = useState(false);
+  const limited =
+    !expanded &&
+    trending.data.length > TRENDING_INITIAL &&
+    trending.data.slice(0, TRENDING_INITIAL);
+  const visible = limited ?? trending.data;
+  const items: TrackRowItem[] = visible.map((track, index) => ({
+    id: track.id,
+    title: track.title,
+    track,
+    rank: index + 1,
+  }));
   return (
     <ListenSection
       data-testid="listen-trending"
@@ -190,6 +196,17 @@ export function TrendingRow() {
         labels={rowLabels}
         renderItem={renderTrack}
       />
+      {limited ? (
+        <button
+          type="button"
+          className="text-foreground-secondary hover:text-foreground self-start text-sm underline"
+          onClick={() => setExpanded(true)}
+        >
+          {t('library.showMoreTracks', {
+            count: trending.data.length - TRENDING_INITIAL,
+          })}
+        </button>
+      ) : null}
     </ListenSection>
   );
 }

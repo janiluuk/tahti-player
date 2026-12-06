@@ -1,8 +1,14 @@
 import { Link, useNavigate } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { ButtonLink, Card, CardGrid, MediaArtwork } from '@tahti-player/ui';
+import {
+  ButtonLink,
+  Card,
+  CardGrid,
+  Input,
+  MediaArtwork,
+} from '@tahti-player/ui';
 
 import { fetchVenues } from '../api/client';
 import type { VenueDirectoryItem } from '../api/types';
@@ -22,6 +28,7 @@ export function VenuesDirectory() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -40,6 +47,20 @@ export function VenuesDirectory() {
       cancelled = true;
     };
   }, [attempt]);
+
+  const filtered = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) {
+      return venues;
+    }
+    return venues.filter((venue) => {
+      const haystack = [venue.name, venue.city, venue.countryCode, venue.slug]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(needle);
+    });
+  }, [query, venues]);
 
   if (loading) {
     return <PageLoading label={t('loading.loadingVenues')} />;
@@ -78,8 +99,21 @@ export function VenuesDirectory() {
           onRetry={() => setAttempt((n) => n + 1)}
         />
       ) : null}
+      <Input
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder={t('listen.filterPlaceholder')}
+        aria-label={t('listen.filterPlaceholder')}
+        data-testid="venues-directory-filter"
+      />
+      {filtered.length === 0 ? (
+        <PageEmpty
+          title={t('listen.nothingFound')}
+          description={t('empties.noVerifiedVenuesAreAvailableRight')}
+        />
+      ) : null}
       <CardGrid className={DIRECTORY_CARD_GRID} data-testid="venues-directory">
-        {venues.map((venue) => {
+        {filtered.map((venue) => {
           const photo = venue.photos?.[1] ?? venue.photos?.[0];
           const place = [
             venue.city,

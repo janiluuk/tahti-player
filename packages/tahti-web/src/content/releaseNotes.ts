@@ -40,12 +40,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
+    version: '0.0.535',
     version: '0.0.531',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Studio Tracks remembers your search and genre in the address bar, so a filtered list survives a refresh, and Listen’s Trending row can Show more when the week has more than a dozen plays.',
           'Joining is just email and password now: you start as a listener, confirm the link we send, and Tahti signs you in as soon as the address is verified — no account-type picker or duplicate password heading on the way in.',
           'Three new 3D visualizers: fly through a tunnel of rings that speeds up with the music, watch a planet’s rings pulse while its moons orbit, or see a field of cubes ripple out from the centre on every beat.',
           'Artist and track pages share clearer titles, descriptions and artwork with search engines and link previews, so finding someone or a track by name leads to the right page more often.',

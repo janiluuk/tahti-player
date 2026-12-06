@@ -1,0 +1,59 @@
+# Next 30g batch (2026-12-06)
+
+**Status:** partial
+
+Engineering batch after Next 50f. Prefer PR-sized slices that are **not**
+already named open leaves only waiting on owner/ops. One map file; fold rows
+here when a slice ships. Skip pure ops / product-blocked picks unless the
+slice is a DECISIONS “deferred until owner picks” row.
+
+Do not re-open here: channel empty/catalog (#2288), become-artist / raw-fetch /
+folder-picker / release-notes CI (#2289), Join auto-signin e2e (#2278).
+
+## A. Auth / e2e / Storybook
+
+1. [x] `e2e-anonymous-queue-journey` — signed-out queue affordance on mock app
+2. [ ] `storybook-authdialog-fi-parity` — fi Join strings asserted after #2278 lands
+3. [ ] `e2e-governance-admin-deep` — AGM/board beyond route health on admin
+4. [ ] `ci-journey-timings-refresh` — refresh journey timing baselines
+5. [ ] `vitest-isolate-false-leak-hunt` — finish shuffle/isolate leftovers
+
+## B. Listen / Studio polish
+
+6. [x] `home-trending-show-more` — Trending row Show more when API returns >12
+7. [x] `studio-sounds-url-query-genre` — persist search query + genre in URL
+8. [ ] `studio-sounds-url-status-visibility` — persist status/visibility/pinned in URL
+9. [x] `venues-list-depth` — search/empty/error polish on VenuesDirectory
+10. [ ] `view-catalog-studio-toggle-chip` — one VIEW-CATALOG FilterChips/toggle gap
+
+## C. Editor / media / desktop
+
+11. [ ] `audio-editor-autosave-regression-test` — lock failed-load / open-no-save
+12. [ ] `desktop-peaks-waveform-embed` — waveform uses stored peaks when present
+13. [ ] `rekordbox-master-db-import-path` — wire fixture parser into import UI
+14. [ ] `storybook-orphan-sweep-batch` — close one Missing states cluster
+
+## D. Admin / ops DX (code only)
+
+15. [ ] `admin-plugin-panel-phase1-ui` — read-only registry list from phase-1 spec
+16. [ ] `tahti-ops-storage-usage-dry-run` — MinIO usage snapshot dry-run command
+17. [ ] `admin-storage-usage-empty-ui` — empty Storage UI when tokens missing (#2287 leftover)
+18. [ ] `e2e-screenshot-capture-spa` — SPA role screenshot capture path
+19. [ ] `e2e-screenshot-atlas-html` — atlas HTML for SPA captures
+
+## E. i18n / a11y / docs
+
+20. [ ] `i18n-web-namespace-split-listen` — split en `web` Listen keys
+21. [ ] `i18n-web-namespace-split-discover-admin` — Discover + Admin split
+22. [ ] `storybook-play-census-ci` — census flake ranking job
+23. [ ] `screen-reader-runbook-extend` — next routes after #2288 batch
+
+## F. Decisions (deferred rows only — no inventing the pick)
+
+24. [x] `signup-membership-story-deferred` — DECISIONS: membership pitch deferred
+25. [x] `collection-player-placement-deferred` — DECISIONS: widget mount deferred
+26. [x] `radio-station-programming-deferred` — DECISIONS: RADIO schedule deferred
+27. [x] `backdrop-replaced-originals-deferred` — DECISIONS: keep/delete deferred
+28. [x] `board-track-edit-deferred` — DECISIONS: board edit deferred
+29. [x] `embed-downloads-deferred` — DECISIONS: embed downloads deferred
+30. [x] `parties-non-artist-host-deferred` — DECISIONS: non-artist host deferred

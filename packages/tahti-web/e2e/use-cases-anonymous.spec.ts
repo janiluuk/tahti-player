@@ -105,3 +105,24 @@ test('anonymous: opens a Tahti news post in its dialog', async ({ page }) => {
     page.getByRole('heading', { name: 'Platform news', level: 1 }),
   ).toBeVisible();
 });
+
+test('anonymous: Show queue opens the right rail after a track plays', async ({
+  page,
+}) => {
+  const errors = collectPageErrors(page);
+  await page.goto('/t/demo-archive-1');
+  await page
+    .getByRole('main')
+    .getByRole('button', { name: 'Play Midnight Broadcast', exact: true })
+    .first()
+    .click();
+  await expect(page.getByTestId('now-playing-title')).toHaveText(
+    'Midnight Broadcast',
+  );
+  await page.getByRole('button', { name: /Show queue/i }).click();
+  await expect(page.getByTestId('right-rail')).toHaveAttribute(
+    'data-right-rail-view',
+    'queue',
+  );
+  expect(errors).toEqual([]);
+});

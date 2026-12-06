@@ -1,3 +1,9 @@
+## 2026-12-06 — Next 30g: Studio URL filters, Trending Show more, venues search (0.0.535)
+
+Studio Sounds syncs search/genre to the URL. Trending can Show more past the
+first dozen. Venues directory filters locally. Deferred product DECISIONS
+recorded; anonymous queue e2e covers Show queue.
+
 ## 2026-12-06 — Simple Join: listener default + verify poll (0.0.531)
 
 Join is email + password + confirm only (listener by default). After Create
