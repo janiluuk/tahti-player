@@ -14,7 +14,7 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 | open    | [backup-audit-all-hosts.md](backup-audit-all-hosts.md) | Backups across all monitored hosts: vimage6 (monitoring + off-host target) down, tahti media never backed up, pi4/pi5/web have none; restic 3-2-1 plan |
 | open    | [cdn-tahti-local-migration.md](cdn-tahti-local-migration.md) | Production media lost (tahti bucket never backed up); recover, move MinIO + cache to tahti.local, replica on vimage, offsite DR |
 | partial | [beta-launch-findings.md](beta-launch-findings.md) | Channel blocks packing regression covered; left: beta content cleanup + live beta checks |
-| partial | [signup-to-first-upload-audit.md](signup-to-first-upload-audit.md) | Resend verification, clean /verify, Join confirmation + editable handle, first-run Studio card, upload progress/cancel, after-upload next steps shipped (2026-12-02); left: terms step, Listener/Artist choice, membership story, onboarding steps (product calls), production hCaptcha check |
+| partial | [signup-to-first-upload-audit.md](signup-to-first-upload-audit.md) | Resend/verify/first-run/upload path shipped; DECISIONS 2026-12-06 settle Terms sentence + listener-default Join (UI on #2278); left: membership story, onboarding steps, prod hCaptcha check, API channel-on-register follow-up |
 | partial | [invite-readiness.md](invite-readiness.md) | 2026-12-05 prod check: API healthy, captcha off on both sides, DKIM CNAMEs point at the apex so invite mail can be quarantined; mock e2e covers verify-then-publish |
 | open    | [final-season-hardening.md](final-season-hardening.md) | Batch A/B + CSP + SR code-audit; CSRF/CORS/host-only cookie built behind flags (tahti-org, off by default); left: CSRF rollout off → report → enforce, host-only cookie decision, real screen-reader run |
 | partial | [first-100-users-infra.md](first-100-users-infra.md) | Verified on vimage 2026-11-02: rate limits fail closed, disk fine; backup restore test + vimage6 push fixed in tahti-org#1042; left: leaked restore containers, MinIO mirror + DR alias |
@@ -102,10 +102,8 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open | [e2e-coverage-gap.md](e2e-coverage-gap.md) | Journeys for admin themes, Vendors, Map, artist Listen order and Radio slots (2026-12-02); left: collection player placement (product decision) |
 | open    | [navigation-flow-audit.md](navigation-flow-audit.md) | Back-link convention + checks; left: cross-section trail on phones (design call) |
 | partial | [auth-refresh-tokens.md](auth-refresh-tokens.md) | JWT access + refresh: org #880 + web + CLI `--device` shipped; prefer-tokens + drop-cookie-session build flags shipped (off); rollout beta→prod and raw `fetch` sites remain |
-| partial | [tahti-ops-cli.md](tahti-ops-cli.md) | Every tahti-org operator script wrapped with dry-run tests, scripts print tahti-ops hints (2026-12-02); left: tahti-ops vs tahti-admin decision |
 | partial | [listening-party.md](listening-party.md) | Digital-only v1 merged (tahti-org#1029, tahti-player#1704); chat slow mode built (tahti-org `feat/s30-slices`); left: real-API check after deploy, then playout, formats/pre-orders/physical |
 | partial | [listening-parties-discover.md](listening-parties-discover.md) | Discover → Parties tab, widget and row reminders shipped; left: non-artist hosting and Studio filter product calls |
-| partial | [full-player-living-backdrop.md](full-player-living-backdrop.md) | Living static backdrop, cover glow, ping-pong names and 4 title transitions built (0.0.488); listeners can pick it in Settings → Appearance (0.0.491); left: pick the default transition (stays `fade` until the user picks) |
 
 ## Blocked on a decision, credentials or manual testing
 
