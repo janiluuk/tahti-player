@@ -14,3 +14,7 @@ Party page in every state and a real late join.
 ## Done when
 
 Findings noted; bugs become slices.
+
+## Decision (user, 2026-12-05)
+
+The agent runs this check itself: desktop app on the Linux PC, live beta in Chrome with the e2e test accounts. Phone-only and screen-reader parts stay with the user.

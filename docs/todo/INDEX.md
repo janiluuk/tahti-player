@@ -48,7 +48,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | ------- | ---- | -------- |
 | blocked | [waveform-real-playback-check.md](waveform-real-playback-check.md) | Check played colour, bar width and contrast on a real playing track (needs a device) |
 | partial | [image-original-recrop.md](image-original-recrop.md) | Originals + Re-crop on every Studio image field incl. posts (#2246); nightly cleanup; left: staging CORS / browser Re-crop assert |
-| blocked | [image-renditions-deploy-watch.md](image-renditions-deploy-watch.md) | Merge and deploy the tahti-org branch, then watch `light-daily` drain `remaining` to 0 |
+| blocked | [image-renditions-deploy-watch.md](image-renditions-deploy-watch.md) | Merged (#1161, #1204); left: read `remaining` in the vimage worker log (needs server access) |
 | open    | [visualizer-new-presets-pick.md](visualizer-new-presets-pick.md) | Choose 3-4 presets that look clearly different |
 | blocked | [visualizer-first-new-preset.md](visualizer-first-new-preset.md) | One preset end to end: `index.ts` + `meta.ts` entry, reduced motion, test, story |
 | blocked | [visualizer-phone-frame-time.md](visualizer-phone-frame-time.md) | Measure before shipping any new preset |
@@ -60,7 +60,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | blocked | [pulseforge-licence-decision.md](pulseforge-licence-decision.md) | Waiting on the author's LICENSE and the owner's go-ahead |
 | blocked | [track-video-pixi-spike.md](track-video-pixi-spike.md) | One layer stack from a Tahti track, full screen, play/pause |
 | blocked | [release-player-tag-run.md](release-player-tag-run.md) | The root cause is fixed; a real tag push still needs the owner's go-ahead |
-| blocked | [android-apk-keystore-run.md](android-apk-keystore-run.md) | Blocked on the release keystore (owner) |
+| open    | [android-apk-keystore-run.md](android-apk-keystore-run.md) | Keystore secrets exist; CI run 2026-12-05 fails on 11 desktop-only Rust errors (needs `#[cfg(desktop)]` gates) |
 | blocked | [listening-party-real-api-verify.md](listening-party-real-api-verify.md) | Party page in every state and a real late join |
 | blocked | [screen-reader-pass.md](screen-reader-pass.md) | Code audit is done; a real run is not |
 | open    | [beta-content-cleanup.md](beta-content-cleanup.md) | Test releases show on the front page |
@@ -110,10 +110,10 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | Status  | File | One-line |
 | ------- | ---- | -------- |
 | blocked | [dead-end-leftovers.md](dead-end-leftovers.md) | OAuth app credentials (ops), Bandcamp API approval, Google Drive Picker, governance Retry |
-| blocked | [channel-page-redesign.md](channel-page-redesign.md) | Beta check + wider redesign product go-ahead |
+| blocked | [channel-page-redesign.md](channel-page-redesign.md) | 3 mockup directions published 2026-12-05, waiting on the user's pick; 5 live bugs listed |
 | blocked | [ui-nav-audit.md](ui-nav-audit.md) | Channel visual redesign open (design/product) |
 | partial | [wavesurfer-waveforms.md](wavesurfer-waveforms.md) | Only the desktop peaks-only embed is left (deferred, decision 6) |
-| blocked | [ai-dj-radio-dj-port.md](ai-dj-radio-dj-port.md) | POC not committed; no prod ship without go-ahead |
+| open    | [ai-dj-radio-dj-port.md](ai-dj-radio-dj-port.md) | Go-ahead + v1 feature checklist agreed 2026-12-05; LocalAI 192.168.2.101:8181 verified (qwen3.5-9b + Piper voices) |
 | blocked | [track-visualizer-video-editor.md](track-visualizer-video-editor.md) | PulseForge licence / port decision |
 | blocked | [admin-plugin-management-panel.md](admin-plugin-management-panel.md) | Multi-phase 13-category project not started |
 | blocked | [release-player-workflow-broken.md](release-player-workflow-broken.md) | User store secrets + first real release run |

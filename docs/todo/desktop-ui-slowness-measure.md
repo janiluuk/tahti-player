@@ -14,3 +14,7 @@ Release vs debug, active theme, other laggy views.
 ## Done when
 
 The four questions in the parent todo answered.
+
+## Decision (user, 2026-12-05)
+
+The agent runs this check itself: desktop app on the Linux PC, live beta in Chrome with the e2e test accounts. Phone-only and screen-reader parts stay with the user.

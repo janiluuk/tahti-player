@@ -42,3 +42,7 @@ Choose a multi-track hearthis.at or SoundCloud set, review it, download the elig
 
 - **SoundCloud: shipped (#180, 2026-09-26)** on tahti-org #563's playlist, resolve and signed-download endpoints; not yet tried against real SoundCloud data or the deployed API.
 - **Not yet run in the desktop app** against a real hearthis.at set (checked with Rust tests, web tests and Storybook). Also check then whether real hearthis.at download links answer HEAD with a `Content-Length`; if not, the disk-space line (#176) shows the sizes as unknown.
+
+## Decision (user, 2026-12-05)
+
+The agent runs this check itself: desktop app on the Linux PC, live beta in Chrome with the e2e test accounts. Phone-only and screen-reader parts stay with the user.

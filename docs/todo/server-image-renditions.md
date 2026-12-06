@@ -21,3 +21,7 @@ Since 0.0.501, tahti-web crops and scales every new image upload in the browser 
 
 - [ ] Push and PR the tahti-org branch; merge and deploy. Watch the first `light-daily` runs and check that `remaining` drains to 0.
 - [ ] Keep the original upload so the user can re-crop later: API and every Studio image field except post images done; post images, cleanup and the staging check in [image-original-recrop.md](image-original-recrop.md).
+
+## 2026-12-05 check
+
+Already merged: tahti-org#1161 (WebP renditions + nightly backfill, 2026-11-20) and #1204 (384 px copy). Nothing left to push. Keys are `<original>.w{256,384,640,1280}.webp`. The CDN answers 403 to direct requests (originals too), so the drain can't be confirmed from outside: read the worker log for `image-renditions-backfill` `remaining` on vimage (no prod ssh from this machine).

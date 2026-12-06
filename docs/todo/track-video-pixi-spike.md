@@ -14,3 +14,7 @@ One layer stack from a Tahti track, full screen, play/pause.
 ## Done when
 
 A throwaway page that plays one stack.
+
+## Decision (user, 2026-12-05)
+
+Write our own layers on PixiJS; do not port PulseForge. No licence needed. Start with the one-layer spike.

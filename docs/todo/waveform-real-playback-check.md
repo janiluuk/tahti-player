@@ -15,3 +15,7 @@ Check played colour, bar width and contrast on a real playing track (needs a dev
 ## Done when
 
 Findings noted; any bug becomes its own slice.
+
+## Decision (user, 2026-12-05)
+
+The agent runs this check itself: desktop app on the Linux PC, live beta in Chrome with the e2e test accounts. Phone-only and screen-reader parts stay with the user.

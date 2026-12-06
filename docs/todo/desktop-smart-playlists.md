@@ -37,3 +37,7 @@ User request (2026-10-15): "smart playlists where you can set easily conditions 
 
 - [ ] Check on a real library (10k+ tracks) in the desktop app that a rating edit updates the counts within a second and that cached reads are cheap. None of the six PRs was tried in the running app.
 - [ ] Web (optional): the same rules over Tahti favourites or history would need tahti-org.
+
+## Decision (user, 2026-12-05)
+
+The agent runs this check itself: desktop app on the Linux PC, live beta in Chrome with the e2e test accounts. Phone-only and screen-reader parts stay with the user.

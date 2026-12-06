@@ -1,8 +1,50 @@
 # AI DJ (POC): port radio-dj's talking-DJ features into Tahti's 24/7 rotation
 
-**Status:** blocked
+**Status:** open
 
-**Blocker:** POC/beta only, not committed; kill-switched — do not ship to production without explicit go-ahead.
+## Stage 1 sample (2026-12-05)
+
+Script `sample.py` (kept out of the repo) pulled real data from tahti.live (latest tracks, upcoming events, artist profiles), wrote 7 segments with `qwen3.5-9b` (1.5–9.4 s each) and voiced them with `voice-en_US-john-medium` / `voice-fi-harri-low` (3–6 s each), loudness-normalised and joined into one MP3 for the user to listen to. Go/no-go is the user's listen.
+
+## Backend (verified 2026-12-05)
+
+LocalAI at `http://192.168.2.101:8181` (OpenAI-compatible, no key). Ollama also on `:11434`.
+- Text: `qwen3.5-9b` with `response_format: json_object` returns clean JSON in ~1 s for a 2-sentence line; add `/no_think`.
+- Voice: `/v1/audio/speech` → WAV. Working: `voice-en_US-john-medium` (5.3 s), `voice-en-us-amy-low` (4.6 s), `tts-1` (12 s), `voice-fi-harri-low` (Finnish). Failing (HTTP 500): `kitten-tts`, `qwen3-tts-cpp-customvoice`.
+- Prod API runs on vimage, not the LAN: check vimage can reach 192.168.2.101:8181 before Stage 2; otherwise render in a LAN worker and upload.
+
+## Go-ahead and v1 checklist (user, 2026-12-05)
+
+The user wants the AI DJ to ship, built around features that help listeners and artists. Everything the DJ says comes from real Tahti data, never invented facts. Every clip is labelled AI, and an off switch (`AiDjSettings.enabled`, default off) is always included. Option A (pre-rendered clips spliced into the announcement pipeline) stands.
+
+Talk content:
+- [ ] Track intros and back-announces with where to find the artist on Tahti
+- [ ] Upcoming live shows and imported events (real dates, venues)
+- [ ] This week's new releases on Tahti
+- [ ] One-line artist facts taken only from the artist's bio and track notes
+- [ ] Station ID with the listener-supported / membership ask
+
+Listener features:
+- [ ] Song requests from the station library, played with a shoutout
+
+Controls and safety:
+- [ ] Admin review queue: approve or reject segments before they air
+- [ ] Artist opt-out in Studio settings
+- [ ] Per-station chattiness setting (admin)
+- [ ] Editable prompt templates and tone (admin, no deploy)
+- [ ] Off switch + AI label on every clip
+
+Not in v1: listening-party reminders, on-screen captions.
+
+Guards found necessary by the Stage 1 sample (2026-12-05):
+- [ ] Link guard: pass the allowed URLs in the facts and reject any segment that names another `tahti dot live slash …` path (sample invented /releases, /home, /tahtiradio).
+- [ ] Fact guard: reject claims not in the facts (sample said "both sold out" when only one title had LOPPUUNVARATTU). Second LLM pass "list every claim not supported by the facts" → empty or reject.
+- [ ] Skip the artist-fact segment when the bio is empty or generic ("Independent artist based in Finland"); never pad with station ID.
+- [ ] Clean track titles before the prompt ("Yani & Ho - Mute8 LP - 07 - Atmos" → "Atmos" from the release "Mute8 LP").
+- [ ] Event filter: imported events include non-music listings (playground programme); classify with the LLM and keep music only (worked in the sample).
+- [ ] Finnish: harri-low voice works; text grammar slips, so Finnish segments go through review until quality is proven.
+
+Build order: backend config (LLM + TTS address) → Director + segment text → TTS render job → `source: HUMAN | AI_DJ` clip field + kill switch → review queue → splice into rotation → settings (chattiness, opt-out, prompts) → requests.
 
 ## What
 
