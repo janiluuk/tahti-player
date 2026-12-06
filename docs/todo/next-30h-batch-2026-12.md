@@ -1,0 +1,37 @@
+# Next 30h batch (2026-12-06)
+
+**Status:** partial
+
+Slices from a sweep of the mock app (axe incl. WCAG 2.2, overflow, squashed
+text, unnamed controls, h1 count, console) at 360 / 390 / 768 / 1280 px,
+signed out and as the board artist, over every static route plus 70 detail
+pages reached by following links; then a keyboard Tab pass and an en/fi
+string diff. Other sessions own Next 30g and Next 50f: no overlap.
+
+## Shipped on `feat/next-30h-batch`
+
+1. [x] `groups-not-found` — 404 group shows an h1 Not found + Browse groups / Back to your groups; only load errors offer Retry
+2. [x] `a11y-discover-event-cards-h2` — event cards are h2 under the Events heading
+3. [x] `a11y-station-suggestions-h2` — orphan pages station suggestions
+4. [x] `a11y-coop-documents-h2` — `HelpLinkCard` `headingLevel`
+5. [x] `a11y-recordings-groups-h2`
+6. [x] `a11y-addons-group-headings` — add-on group toggles inside h2 (accordion pattern)
+7. [x] `a11y-profile-links-h2` — Social links + Auto-post
+8. [x] `a11y-track-sets-groups-h2` — `MaterialMetaPanel` `headingLevel`
+9. [x] `link-page-single-button-rows` — no nested play button; Studio preview has no second h1
+10. [x] `a11y-e2e-run-cards-h3`
+11. [x] `viewshell-actions-wrap` — header actions wrap on phones (Studio group page ran off-screen)
+12. [x] `radio-clips-toggle-phone-row` — Play clips toggle no longer squeezed to 89 px
+13. [x] `timeline-controls-28px` — track header controls keep 28 px; gain via dB popover at every width
+14. [x] `moderate-gate-h1`
+15. [x] `onboarding-signed-out` — Welcome + Log in instead of a blank page
+16. [x] `fi-last-english-strings` — chat title, genre/group placeholders, via provider
+
+## Checked, not bugs
+
+- Signed-out pages read ICY titles from radio streams (CORS errors in a fresh
+  browser): reads a few KB, cancels, and caches unreadable stations.
+- `/more` diagram zoom controls at 768 px and Listen card target-size at 390:
+  did not reproduce on a rerun.
+- Hidden duplicate cover links (`aria-hidden`, `tabindex=-1`) on playlists and
+  Discover are deliberate.
