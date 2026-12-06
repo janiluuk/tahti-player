@@ -2680,7 +2680,7 @@
     "trackOrderDescription": "Public tracks appear in this order on your artist page's Tracks tab. Pinned tracks still show first, and new uploads start at the top.",
     "trackOrderEmpty": "No public tracks yet.",
     "trackOrderTitle": "Track order on your profile",
-    "typeFilter": "Type",
+    "typeFilter": "Types",
     "unpinnedOnly": "Not pinned",
     "uploadFile": "Upload file",
     "uploadNewReleaseTrackDescription": "Adds a track to this release from an audio file on your device.",

@@ -8,11 +8,10 @@ import {
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
-  badgeVariants,
   Button,
-  cn,
   FilterBar,
   Input,
+  MultiSelectMenuButton,
   Select,
   SortMenuButton,
   Tooltip,
@@ -22,15 +21,11 @@ import {
   trackViewOptions,
   TrackViewPicker,
 } from '../../../components/TrackViewPicker';
-import {
-  contentTypeBadgeColor,
-  type ContentTypeId,
-} from '../../../content/contentTypes';
+import type { ContentTypeId } from '../../../content/contentTypes';
 import { useTrackListViewStore } from '../../../stores/trackListViewStore';
 import {
-  contentTypeFilters,
+  contentTypeMenuOptions,
   sortFields,
-  type ContentTypeFilter,
   type FallbackFilter,
   type PinnedFilter,
   type SortField,
@@ -38,18 +33,6 @@ import {
   type VisibilityFilter,
 } from './studioSoundsFilters';
 import type { StudioSoundsState } from './useStudioSoundsState';
-
-function typePillClass(id: ContentTypeFilter, selected: boolean): string {
-  const color =
-    id === 'ALL' ? 'secondary' : contentTypeBadgeColor(id as ContentTypeId);
-  return cn(
-    badgeVariants({ variant: 'pill', color }),
-    'cursor-pointer transition-[box-shadow,opacity]',
-    selected
-      ? 'ring-foreground/35 ring-offset-background ring-2 ring-offset-1'
-      : 'opacity-80 hover:opacity-100',
-  );
-}
 
 export function SoundFilters({ state }: { state: StudioSoundsState }) {
   const { t } = useTranslation(['web', 'studio']);
@@ -60,9 +43,8 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
     setFiltersOpen,
     clearFilters,
     filtersActive,
-    pinnedCount,
-    contentTypeFilter,
-    setContentTypeFilter,
+    contentTypeSelection,
+    setContentTypeSelection,
     sortField,
     setSortField,
     sortDescending,
@@ -125,40 +107,17 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
     count == null
       ? label
       : t('studio:library.facetOption', { value: label, count });
+  const typeOptions = contentTypeMenuOptions(t).map((option) => ({
+    id: option.id,
+    label: withCount(option.label, facetCount('contentType', option.id)),
+  }));
 
   return (
-    <>
-      <div
-        className="tahti-hide-scrollbar mb-3 flex w-fit max-w-full flex-wrap gap-1.5 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:[&>*]:shrink-0"
-        role="radiogroup"
-        aria-label={t('studio:library.typeFilter')}
-        data-testid="sound-type-tabs"
-      >
-        {contentTypeFilters(t).map((filterOption) => {
-          const selected = contentTypeFilter === filterOption.id;
-          const label =
-            filterOption.id === 'ALL'
-              ? t('studio:library.allTypesTab')
-              : withCount(
-                  filterOption.label,
-                  facetCount('contentType', filterOption.id),
-                );
-          return (
-            <button
-              key={filterOption.id}
-              type="button"
-              role="radio"
-              aria-checked={selected}
-              className={typePillClass(filterOption.id, selected)}
-              onClick={() => setContentTypeFilter(filterOption.id)}
-            >
-              {label}
-            </button>
-          );
-        })}
-      </div>
+    <div
+      className="border-border bg-background/40 flex flex-col gap-3 rounded-lg border p-3 sm:p-4"
+      data-testid="sound-filters"
+    >
       <FilterBar
-        className="mb-4"
         searchValue={query}
         onSearchChange={setQuery}
         searchLabel={t('studio:library.searchSounds')}
@@ -179,6 +138,14 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
         }
         searchEndAddonActive={queryActive}
       >
+        <MultiSelectMenuButton
+          label={t('studio:library.typeFilter')}
+          allLabel={t('studio:library.allTypesTab')}
+          options={typeOptions}
+          value={contentTypeSelection}
+          onChange={(next) => setContentTypeSelection(next as ContentTypeId[])}
+          data-testid="sound-type-menu"
+        />
         {filtersActive ? (
           <Button
             type="button"
@@ -255,12 +222,9 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
             onChange={setView}
           />
         </div>
-        <span className="text-foreground-secondary text-xs">
-          {t('studio:library.pinnedCount', { count: pinnedCount })}
-        </span>
       </FilterBar>
-      {filtersOpen && (
-        <div className="border-border mb-4 flex flex-wrap items-end gap-3 border-b pb-4">
+      {filtersOpen ? (
+        <div className="border-border flex flex-wrap items-end gap-3 border-t pt-3">
           <Select
             label={t('studio:library.genreFilter')}
             value={genreFilter || 'ALL'}
@@ -472,7 +436,7 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
             className="min-w-36"
           />
         </div>
-      )}
-    </>
+      ) : null}
+    </div>
   );
 }

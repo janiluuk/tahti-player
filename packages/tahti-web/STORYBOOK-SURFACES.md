@@ -512,6 +512,7 @@ Generated from story `title` fields by `pnpm storybook:surfaces` (scripts/genera
 | `Components/MediaArtwork` | `MediaArtwork.stories.tsx` |
 | `Components/Meter` | `Meter.stories.tsx` |
 | `Components/Mosaic` | `Mosaic.stories.tsx` |
+| `Components/MultiSelectMenuButton` | `MultiSelectMenuButton.stories.tsx` |
 | `Audio/MultitrackEditor` | `MultitrackEditor.stories.tsx` |
 | `Navigation/NavLinks` | `NavLinks.stories.tsx` |
 | `Components/OverflowMenu` | `OverflowMenu.stories.tsx` |

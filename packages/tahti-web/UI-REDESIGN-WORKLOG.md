@@ -1,3 +1,9 @@
+## 2026-12-06 — Studio Tracks filter bar + taller waveforms (0.0.531)
+
+Studio → Tracks: types move into a multiselect dropdown (default all), the
+pinned counter leaves the toolbar, filters sit in one bordered bar, and the
+large row density uses taller waveforms. MultiSelectMenuButton added to UI.
+
 ## 2026-12-04 — Next 30b (0.0.517)
 
 Charts hide the yaniho demo account (org ranking exclusion). Next 30 OpenAPI / TestContext / private-HLS leftovers fold with the org half of this batch.

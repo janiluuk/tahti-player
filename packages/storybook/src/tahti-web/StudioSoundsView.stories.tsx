@@ -22,7 +22,7 @@ const meta: Meta<typeof StudioSoundsView> = {
     docs: {
       description: {
         component:
-          'Artist tracks at Studio → Music → Tracks. Upload and Import sit in the header with the rest in a ⋯ menu; one list with a Type filter (Track, Clip, DJ Set, …).',
+          'Artist tracks at Studio → Music → Tracks. Upload and Import sit in the header with the rest in a ⋯ menu; one list with a Types multiselect (default: all).',
       },
     },
   },
@@ -91,8 +91,8 @@ export const EmbedsTab: Story = {
   },
 };
 
-/** Search, Type, Sort by, sort order and the Track size button share the
- * filter row; the size picked there drives the list below. */
+/** Search, Types multiselect, Sort by, sort order and Track size share the
+ * filter bar; the size picked there drives the list below. */
 export const FilterRow: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -102,19 +102,23 @@ export const FilterRow: Story = {
     await waitFor(() =>
       expect(canvas.getByTestId('ambient-track-list')).toBeVisible(),
     );
-    const row = search.closest('div.flex-wrap');
-    await expect(row).not.toBeNull();
-    const inRow = within(row as HTMLElement);
+    const filters = canvas.getByTestId('sound-filters');
+    const inFilters = within(filters);
     await expect(
-      canvas.getByRole('radiogroup', { name: 'Type' }),
+      search.closest('[data-testid="sound-filters"]'),
+    ).not.toBeNull();
+    await expect(
+      inFilters.getByRole('button', { name: /^Type/ }),
     ).toBeVisible();
-    await expect(inRow.queryByRole('button', { name: 'Type' })).toBeNull();
-    await expect(inRow.getByRole('button', { name: /^Sort by/ })).toBeVisible();
+    await expect(canvas.queryByTestId('sound-type-tabs')).toBeNull();
     await expect(
-      inRow.getByRole('button', { name: /^Sort order/ }),
+      inFilters.getByRole('button', { name: /^Sort by/ }),
     ).toBeVisible();
     await expect(
-      inRow.getByRole('button', { name: /^Track size/ }),
+      inFilters.getByRole('button', { name: /^Sort order/ }),
+    ).toBeVisible();
+    await expect(
+      inFilters.getByRole('button', { name: /^Track size/ }),
     ).toBeVisible();
     const sortSize = within(canvas.getByTestId('sound-sort-size'));
     const sortControls = [

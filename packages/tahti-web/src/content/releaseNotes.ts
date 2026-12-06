@@ -40,8 +40,15 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.530',
+    version: '0.0.532',
     sections: [
+      {
+        id: 'studio',
+        label: 'Studio',
+        highlights: [
+          'Studio → Tracks puts search, types, sort and size in one filter bar: types sit in a multiselect (all shown by default), waveforms are taller on the large size, and the pinned counter is gone so the toolbar stays calm.',
+        ],
+      },
       {
         id: 'listen',
         label: 'Listen',
