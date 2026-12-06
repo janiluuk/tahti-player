@@ -157,7 +157,7 @@ test('artist library starts with a searchable archive and track tools', async ({
   await expect(page.getByRole('heading', { name: 'Tracks' })).toBeVisible();
   await expect(page.getByText('Northern Lights — Live Set')).toBeVisible();
   await expect(page.getByText('Studio sketch A')).toBeVisible();
-  await expect(page.getByText(/Pinned \d+/)).toBeVisible();
+  await expect(page.getByTestId('sound-type-menu')).toBeVisible();
   await expect(page.getByRole('tab', { name: 'Messages' })).toHaveCount(0);
   await music.getByRole('link', { name: 'Collections' }).click();
   await expect(page).toHaveURL(/\/studio\/collections$/);

@@ -70,6 +70,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
+| partial | [studio-sounds-redesign.md](studio-sounds-redesign.md) | Studio Tracks: unified chrome, bigger waveforms, type multiselect, drop pinned count; audit other Studio filters |
 | partial | [selects-rotation-variety.md](selects-rotation-variety.md) | Variety branch merged as tahti-org#1160; left: confirm #1160/#1166 on production, run Fill rotation → Replace |
 | partial | [perf-ux-audit-2026-12.md](perf-ux-audit-2026-12.md) | Small default covers and radio logos, lazy track-table images, Library tabs lazy, lighter idle prefetch, one /auth/me, longer static cache (0.0.520); flagged: API and CDN cache headers, presigned covers, 99 KB profile JSON, missing now-playing parsers, unwired top-list ranks and admin languages, en catalog split, motion, hls prefetch, home DOM size |
 | partial | [ui-performance-audit.md](ui-performance-audit.md) | Screen-sized backdrops, still mode without GPU, no per-tick table re-render (0.0.475, 10-13 → 60 fps in software mode); shared matchMedia cache (0.0.485), event banner still path + live frame monitor (0.0.487); event page 60 fps without GPU; left: Firefox on a real software-WebGL machine |
