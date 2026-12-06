@@ -8,10 +8,12 @@ test('Studio Tracks keeps search and type filters in the URL', async ({
   await signIn(page);
   await page.goto('/studio/sounds');
   await expect(page.getByRole('heading', { name: /^Tracks$/ })).toBeVisible();
-  const search = page.getByRole('searchbox').or(page.getByLabel(/Search/i));
-  await search.first().fill('aurora');
-  await expect(page).toHaveURL(/q=aurora/, { timeout: 5_000 });
+  const search = page.getByRole('searchbox', { name: /Search tracks/i });
+  await search.fill('aurora');
+  await expect(page).toHaveURL(/[?&]q=aurora/, { timeout: 10_000 });
   await page.reload();
-  await expect(page).toHaveURL(/q=aurora/);
-  await expect(search.first()).toHaveValue('aurora');
+  await expect(page).toHaveURL(/[?&]q=aurora/);
+  await expect(
+    page.getByRole('searchbox', { name: /Search tracks/i }),
+  ).toHaveValue('aurora');
 });

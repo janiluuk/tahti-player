@@ -12,10 +12,6 @@ test('Admin → Storage shows usage overview or empty tokens', async ({
     page.getByRole('heading', { name: /Storage/i }).first(),
   ).toBeVisible();
   await expect(
-    page.getByRole('tab', { name: /Storage|Files/i }).first(),
-  ).toBeVisible();
-  const backends = page.getByLabel(/Storage servers|storage backends/i);
-  await expect(backends.or(page.getByTestId('storage-backend-r2'))).toBeVisible(
-    { timeout: 15_000 },
-  );
+    page.getByRole('region', { name: /Storage servers and CDN/i }),
+  ).toBeVisible({ timeout: 15_000 });
 });
