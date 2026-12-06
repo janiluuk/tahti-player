@@ -6407,10 +6407,6 @@
       "collections": "Collections",
       "timedCommentsOnWaveform": "Timed comments sit as bubbles on the waveform above. Leave a note here without a timestamp."
     },
-    "listenerLocations": {
-      "countries": "Countries",
-      "cities": "Cities"
-    },
     "soundCloudEmbedsPanel": {
       "soundcloudTracks": "SoundCloud tracks",
       "soundcloudTrackUrl": "SoundCloud track URL"
@@ -10512,11 +10508,6 @@
       "queuing": "Queuing…",
       "postTo": "Post to {{platform}}",
       "fetchFailed": "fetch failed"
-    },
-    "listenerLocationsBatch32": {
-      "countriesEmpty": "Countries show as people listen.",
-      "citiesEmpty_one": "Cities show once at least {{count}} listen shares one.",
-      "citiesEmpty_other": "Cities show once at least {{count}} listens share one."
     },
     "trackAnalysisSectionBatch32": {
       "notAnalyzedYet": "Not analyzed yet",

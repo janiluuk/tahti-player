@@ -6407,10 +6407,6 @@
       "collections": "Kokoelmat",
       "timedCommentsOnWaveform": "Aikaleimalliset kommentit näkyvät kuplina aaltomuodossa. Kirjoita tähän huomio ilman aikaleimaa."
     },
-    "listenerLocations": {
-      "countries": "Maat",
-      "cities": "Kaupungit"
-    },
     "soundCloudEmbedsPanel": {
       "soundcloudTracks": "SoundCloud-kappaleet",
       "soundcloudTrackUrl": "SoundCloud-kappaleen osoite"
@@ -10512,11 +10508,6 @@
       "queuing": "Lisätään jonoon…",
       "postTo": "Julkaise: {{platform}}",
       "fetchFailed": "haku epäonnistui"
-    },
-    "listenerLocationsBatch32": {
-      "countriesEmpty": "Maat näkyvät, kun ihmiset kuuntelevat.",
-      "citiesEmpty_one": "Kaupungit näkyvät, kun samasta kaupungista on vähintään {{count}} kuuntelukerta.",
-      "citiesEmpty_other": "Kaupungit näkyvät, kun samasta kaupungista on vähintään {{count}} kuuntelukertaa."
     },
     "trackAnalysisSectionBatch32": {
       "notAnalyzedYet": "Ei vielä analysoitu",

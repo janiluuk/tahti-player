@@ -2023,5 +2023,14 @@
     "listenerLoyalty": "Kuuntelijoiden sitoutuminen",
     "howFarIntoATrack": "Kuinka pitkälle kuuntelijat kuuntelivat kappaletta: kuuntelemassa olevien osuus jokaisella kymmenyksellä.",
     "shareStillListeningByOf": "Kuuntelemassa olevien osuus % kappaleesta"
+  },
+  "listenerLocations": {
+    "countries": "Maat",
+    "cities": "Kaupungit"
+  },
+  "listenerLocationsBatch32": {
+    "countriesEmpty": "Maat näkyvät, kun ihmiset kuuntelevat.",
+    "citiesEmpty_one": "Kaupungit näkyvät, kun samasta kaupungista on vähintään {{count}} kuuntelukerta.",
+    "citiesEmpty_other": "Kaupungit näkyvät, kun samasta kaupungista on vähintään {{count}} kuuntelukertaa."
   }
 }

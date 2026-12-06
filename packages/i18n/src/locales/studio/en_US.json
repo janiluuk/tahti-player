@@ -2023,5 +2023,14 @@
     "listenerLoyalty": "Listener loyalty",
     "howFarIntoATrack": "How far into a track listeners got: the share still listening at each tenth of it.",
     "shareStillListeningByOf": "Share still listening by % of track"
+  },
+  "listenerLocations": {
+    "countries": "Countries",
+    "cities": "Cities"
+  },
+  "listenerLocationsBatch32": {
+    "countriesEmpty": "Countries show as people listen.",
+    "citiesEmpty_one": "Cities show once at least {{count}} listen shares one.",
+    "citiesEmpty_other": "Cities show once at least {{count}} listens share one."
   }
 }
