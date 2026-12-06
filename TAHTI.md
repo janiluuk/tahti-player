@@ -29,7 +29,7 @@ Marketplace plugins and themes are both served from a single combined repo, [git
 - **`packages/tahti-web`** — listen/studio client on Nuclear UI → public Tahti API
 - Dev: `pnpm dev:tahti` (Node 24)
 - Offline: `VITE_FORCE_MOCK=1 pnpm dev:tahti`
-- Deploy: merging `master` redeploys the SPA (self-hosted runner, vimage `:15180`, container `tahti-beta-web`, which serves every public host); manual: `pnpm deploy:tahti-beta`
+- Deploy: merging `master` redeploys the SPA (`Deploy production` workflow, self-hosted runner on vimage `:15180`, container `tahti-beta-web`, which serves every public host); manual: `pnpm tahti-ops deploy web --ci` or `pnpm deploy:tahti-beta`
 - Docs: package [`README.md`](./packages/tahti-web/README.md), [`FEATURES.md`](./packages/tahti-web/FEATURES.md), [`MOCKS.md`](./packages/tahti-web/MOCKS.md), [`deploy/README.md`](./packages/tahti-web/deploy/README.md)
 - Screenshots: [`packages/tahti-web/docs/redesign-shots/`](./packages/tahti-web/docs/redesign-shots/)
 - Local planning (gitignored): `tahti-fit/`

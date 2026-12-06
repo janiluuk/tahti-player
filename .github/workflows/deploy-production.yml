@@ -1,15 +1,12 @@
-# Deploy @tahti-player/tahti-web (beta.tahti.live) to vimage via a
-# self-hosted runner that lives ON vimage itself.
+# Deploy @tahti-player/tahti-web (every public host: beta.tahti.live,
+# tahti.live, *.tahti.live, …) to vimage via a self-hosted runner that
+# lives ON vimage itself.
 #
-# Unlike deploy-tahti-web.yml (GitHub-hosted runner + jumphost SSH), this
-# workflow needs no external SSH exposure at all: the runner is registered
-# directly on vimage (as the unprivileged `gha-runner` user, in the
-# `docker` group, owning /srv/tahti-beta) and deploys locally. After CI it
-# ships the `tahti-web-dist` artifact that CI's web-dist job built from the
-# same commit; a manual dispatch builds on the runner instead.
-# Chosen over the jumphost path specifically to avoid exposing SSH to the
-# public internet on a public repo — see the runner setup notes in
-# packages/tahti-web/deploy/README.md.
+# The runner is registered directly on vimage (as the unprivileged
+# `gha-runner` user, in the `docker` group, owning /srv/tahti-beta) and
+# deploys locally — no jumphost SSH. After CI it ships the `tahti-web-dist`
+# artifact that CI's web-dist job built from the same commit; a manual
+# dispatch builds on the runner instead. See packages/tahti-web/deploy/README.md.
 #
 # Deliberately triggers ONLY on workflow_run (after CI succeeds on master)
 # and workflow_dispatch — never on pull_request/pull_request_target. This
@@ -17,7 +14,7 @@
 # arbitrary fork PR; scoping the trigger this way means only someone who
 # can already push to master (or a maintainer clicking "Run workflow")
 # can cause this job to execute.
-name: Deploy tahti-web (beta, self-hosted)
+name: Deploy production
 
 on:
   workflow_dispatch:
@@ -36,15 +33,12 @@ permissions:
   actions: read
 
 concurrency:
-  # Shared with deploy-tahti-web.yml's group name on purpose: only one of
-  # the two deploy paths (jumphost SSH vs. this self-hosted runner) should
-  # ever run at a time against the same vimage containers/directory.
   group: deploy-tahti-web
   cancel-in-progress: false
 
 jobs:
   deploy:
-    name: Build and deploy beta (self-hosted)
+    name: Deploy production
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
@@ -205,4 +199,4 @@ jobs:
       - name: Notify on failure
         if: failure()
         run: |
-          echo "::error::tahti-web self-hosted deploy failed for ${{ github.sha }}"
+          echo "::error::tahti-web production deploy failed for ${{ github.sha }}"

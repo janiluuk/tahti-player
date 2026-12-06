@@ -31,7 +31,7 @@ const LOCAL_TARGETS = {
   web: {
     script: 'packages/tahti-web/deploy/deploy-vimage.sh',
     label: 'deploy web (beta.tahti.live)',
-    workflow: 'deploy-tahti-web-selfhosted.yml',
+    workflow: 'deploy-production.yml',
   },
   storybook: {
     script: 'packages/storybook/deploy/deploy-vimage.sh',

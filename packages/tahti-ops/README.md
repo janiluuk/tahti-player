@@ -40,7 +40,7 @@ pnpm tahti-ops snapshots update surfaces    # STORYBOOK-SURFACES.md index
 
 # web app and Storybook
 pnpm tahti-ops deploy web         # build + ship beta.tahti.live over SSH (= pnpm deploy:web)
-pnpm tahti-ops deploy web --ci    # dispatch the self-hosted deploy workflow instead
+pnpm tahti-ops deploy web --ci    # dispatch Deploy production instead
 pnpm tahti-ops deploy storybook
 
 # stack.env on the deploy host

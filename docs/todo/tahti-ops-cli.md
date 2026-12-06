@@ -32,7 +32,7 @@ install the product CLI without deploy SSH tooling.
 | `tahti-ops snapshots list\|update` | `vitest run -u` per package, `generate-storybook-surfaces.mjs` | groups ui player hifi surfaces, or all; `--only <test>`; prints changed `.snap` files |
 | `tahti-ops storybook surfaces` | `scripts/generate-storybook-surfaces.mjs` | `--check` / `--report` / `--stage`; same as `pnpm storybook:surfaces` |
 | `tahti-ops github close-external-issue` | `scripts/close-external-issue.cjs` | Validates workflow hook; GitHub API runs in `close-external-issues.yml` only |
-| `tahti-ops deploy web\|storybook` | `deploy-vimage.sh` in each package | `--ci` dispatches `deploy-tahti-web-selfhosted.yml` |
+| `tahti-ops deploy web\|storybook` | `deploy-vimage.sh` in each package | `--ci` dispatches `deploy-production.yml` |
 | `tahti-ops release prepare <version>` | `scripts/deploy-production.sh` (deleted) | wraps `prepare-release.mjs`; `--build` adds `tauri build`; refuses an existing tag |
 | `tahti-ops check size` | `scripts/check-file-size.mjs` (deleted) | `--update` / `--prune`; baseline stays in `scripts/file-size-baseline.json`; CI via `pnpm check:file-size` |
 | `tahti-ops package aur <version>` | `scripts/update-aur.sh` (deleted) | `--no-push` = old script `--dry-run`; `--dry-run` prints steps only; `update-aur.yml` installs `nodejs` and calls it |
@@ -55,7 +55,7 @@ hand in a terminal (stderr TTY, no `TAHTI_OPS_QUIET`).
 - `scripts/deploy-production.sh` is misnamed: it doesn't deploy. It bumps the desktop version, commits, tags `player@X` and runs `tauri build` — the release-prep job `pnpm release:prepare` and the release workflow already cover. Now `tahti-ops release prepare`; script deleted.
 - `deploy-vimage.sh` (tahti-web, Storybook) tried `nvm use 22` before 24; this repo needs Node 24 — fixed to prefer 24.
 - `build:linux:run` and `player:build:run` were the same script (the Linux one only checks `uname`); both now point at `tahti-ops desktop run`.
-- Two web deploy paths exist: `deploy-vimage.sh` from a laptop over SSH, and the self-hosted CI workflow (fails when `/srv/tahti-beta/deploy` drifts to another owner; #1413 swaps the config in by rename). `tahti-ops deploy web [--ci]` exposes both.
+- Two web deploy paths exist: `deploy-vimage.sh` from a laptop over SSH, and `Deploy production` (`deploy-production.yml` on the self-hosted runner; #1413 swaps the config in by rename). `tahti-ops deploy web [--ci]` exposes both.
 
 ## Progress
 

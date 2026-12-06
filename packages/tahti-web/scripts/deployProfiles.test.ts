@@ -7,8 +7,7 @@ const root = join(process.cwd(), '../..');
 
 const workflows = [
   '.github/workflows/ci.yml',
-  '.github/workflows/deploy-tahti-web-selfhosted.yml',
-  '.github/workflows/deploy-tahti-web.yml',
+  '.github/workflows/deploy-production.yml',
 ];
 
 describe('tahti-web deployment profiles', () => {
