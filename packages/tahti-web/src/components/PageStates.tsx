@@ -61,10 +61,10 @@ export function CardsRowSkeleton({
           >
             <Skeleton className="aspect-square w-full rounded-md" />
             <div className="flex flex-col">
-              <div className="flex h-5 items-center">
+              <div className="flex h-6 items-center">
                 <Skeleton shape="line" className="h-3 w-4/5" />
               </div>
-              <div className="flex h-4 items-center">
+              <div className="flex h-6 items-center">
                 <Skeleton shape="line" className="h-2.5 w-3/5" />
               </div>
             </div>
