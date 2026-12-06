@@ -2350,5 +2350,9 @@
     "revelatorId": "· tunnus {{id}}",
     "status": "Tila:",
     "stripePayoutSchedule": "Express-hallintapaneelin maksut pankkitilillesi noudattavat Stripen aikataulua. Maksettu tilaus tässä tarkoittaa, että Tahti on kirjannut jakson."
+  },
+  "studioProfileView": {
+    "defaultArtworkStyleForNew": "Uusien julkaisujen oletuskansityyli.",
+    "releaseVisuals": "Julkaisujen visuaalit"
   }
 }

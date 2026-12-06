@@ -2350,5 +2350,9 @@
     "revelatorId": "· id {{id}}",
     "status": "Status:",
     "stripePayoutSchedule": "Express dashboard payouts to your bank follow Stripe’s schedule. A paid order here means Tahti booked the period."
+  },
+  "studioProfileView": {
+    "defaultArtworkStyleForNew": "Default artwork style for new releases.",
+    "releaseVisuals": "Release visuals"
   }
 }

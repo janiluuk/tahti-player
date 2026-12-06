@@ -11,7 +11,7 @@ import { StudioBrandingPanel } from './StudioBrandingView';
 import { StudioSectionPage } from './StudioSectionPage';
 
 function ProfileSectionBody({ section }: { section: StudioProfileSection }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   if (section === 'link-page') {
     return <LinkPageEditor />;
   }
@@ -25,8 +25,8 @@ function ProfileSectionBody({ section }: { section: StudioProfileSection }) {
         <StudioPanel
           id="release-visuals"
           className="scroll-mt-4"
-          title={t('studioProfileView.releaseVisuals')}
-          description={t('studioProfileView.defaultArtworkStyleForNew')}
+          title={t('studio:studioProfileView.releaseVisuals')}
+          description={t('studio:studioProfileView.defaultArtworkStyleForNew')}
         >
           <ReleaseVisualDefaultsPanel />
         </StudioPanel>
