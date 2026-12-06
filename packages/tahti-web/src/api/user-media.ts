@@ -4,34 +4,14 @@ import {
   imageUploadTypeError,
   resolveImageUploadContentType,
 } from '../lib/imageUploadContentType';
-import { apiBase } from './http';
 import {
   allowMockFallback,
   isForceMock,
   withMockFallback,
   type FetchMeta,
 } from './mode';
+import { requestJson as requestJsonWithStatus } from './request-json';
 import { putToStorage } from './storage-upload';
-
-async function readErrorMessage(
-  response: Response,
-  fallback: string,
-): Promise<string> {
-  try {
-    const body: unknown = await response.json();
-    if (
-      body &&
-      typeof body === 'object' &&
-      'error' in body &&
-      typeof (body as { error: unknown }).error === 'string'
-    ) {
-      return (body as { error: string }).error;
-    }
-  } catch {
-    /* ignore non-JSON error bodies */
-  }
-  return fallback;
-}
 
 export type UserMediaFile = {
   id: string;
@@ -45,21 +25,7 @@ export type UserMediaFile = {
 let mockMedia: UserMediaFile[] = [];
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${apiBase()}${path}`, {
-    credentials: 'include',
-    ...init,
-    headers: {
-      Accept: 'application/json',
-      ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
-      ...init?.headers,
-    },
-  });
-  if (!response.ok) {
-    throw new Error(
-      await readErrorMessage(response, `${path} → ${response.status}`),
-    );
-  }
-  return (await response.json()) as T;
+  return (await requestJsonWithStatus<T>(path, init)).data;
 }
 
 export async function fetchUserMedia(): Promise<{

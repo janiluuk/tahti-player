@@ -1,7 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { parseRssXml, type RssArticle } from '../lib/parseRss';
-import { apiBase } from './http';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -9,6 +8,7 @@ import {
   mockFallbackMeta,
   type FetchMeta,
 } from './mode';
+import { requestJson } from './request-json';
 
 export const MOCK_RSS_ARTICLES: RssArticle[] = [
   {
@@ -66,17 +66,9 @@ export async function fetchRssArticles(feedUrl: string): Promise<{
     };
   }
   try {
-    const res = await fetch(
-      `${apiBase()}/api/me/rss-feed?url=${encodeURIComponent(feedUrl)}`,
-      {
-        credentials: 'include',
-        headers: { Accept: 'application/json' },
-      },
+    const { data: body } = await requestJson<{ xml?: string; error?: string }>(
+      `/api/me/rss-feed?url=${encodeURIComponent(feedUrl)}`,
     );
-    if (!res.ok) {
-      throw new Error(`rss-feed → ${res.status}`);
-    }
-    const body = (await res.json()) as { xml?: string; error?: string };
     if (!body.xml) {
       throw new Error(body.error ?? i18n.t('web:batch56.emptyFeed'));
     }
