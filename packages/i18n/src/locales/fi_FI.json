@@ -1083,8 +1083,9 @@
       "readFull": "Lue koko päivitys",
       "readFullFor": "Lue koko päivitys: {{period}}",
       "moreCount": "+{{count}} lisää",
-      "aroundVersion": "Noin web-version v{{version}} aikoihin",
-      "fullUpdate": "Koko päivitys tältä jaksolta"
+      "fullUpdate": "Koko päivitys tältä jaksolta",
+      "webVersion": "Web-versio {{version}}",
+      "upTo": "{{date}} asti"
     },
     "channelShare": {
       "title": "Jaa kanava",
@@ -3851,7 +3852,14 @@
       "lastFmScrobbling": "Last.fm-scrobblaus",
       "whenATahtiTrackCounts": "Kun Tahti-kappale lasketaan kuunteluksi, lähetä se Last.fm-profiiliisi. Vain scrobblaus, ei listoja tai suosituksia.",
       "lastFmApiKey": "Last.fm-API-avain",
-      "sharedSecret": "Jaettu salaisuus"
+      "sharedSecret": "Jaettu salaisuus",
+      "dialogTitle": "Yhdistä omalla API-avaimella",
+      "dialogLead": "Käytä tätä, jos palvelimella ei ole Last.fm-avainta tai haluat scrobblet oman sovelluksesi kautta. Kolme vaihetta, noin minuutti.",
+      "stepCreate": "Luo Last.fm API -tili. Sovelluksen nimeksi käy mikä tahansa, paluuosoitteen voi jättää tyhjäksi.",
+      "stepCreateLink": "Avaa Last.fm API -tilin lomake",
+      "stepCopy": "Kopioi näytetty API-avain ja jaettu salaisuus.",
+      "stepCopyLink": "Omat Last.fm API -tilisi",
+      "stepConnect": "Liitä molemmat alle ja yhdistä. Last.fm pyytää sallimaan Tahdin ja palauttaa sinut tänne."
     },
     "socialOAuth": {
       "disconnect": "Katkaise yhteys",
@@ -8440,9 +8448,7 @@
       "inRotation": "Kierrossa"
     },
     "lastFmIntegrationRowBatch31": {
-      "noServerKey": "Tällä palvelimella ei ole Last.fm-API-avainta. Käytä omaasi alla.",
-      "ownKeyBefore": "Luo API-tili osoitteessa",
-      "ownKeyAfter": ", ja liitä sitten sen avain ja jaettu salaisuus. Niitä käytetään vain sinun tililläsi."
+      "noServerKey": "Tällä palvelimella ei ole Last.fm-API-avainta. Käytä omaasi alla."
     },
     "sharedBatch31": {
       "configureName": "Asetukset: {{name}}",

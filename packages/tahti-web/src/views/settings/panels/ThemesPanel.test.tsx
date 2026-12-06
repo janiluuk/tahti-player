@@ -56,4 +56,16 @@ describe('ThemesPanel selected theme', () => {
       first!.name,
     );
   });
+
+  it('greys out the light/dark switch while it follows the system', () => {
+    const before = useThemeStore.getState().colorMode;
+    useThemeStore.setState({ colorMode: 'system' });
+    render(<ThemesPanel />);
+    expect(screen.getByRole('switch', { name: 'Toggle theme' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('switch', { name: 'Match system' }));
+    expect(
+      screen.getByRole('switch', { name: 'Toggle theme' }),
+    ).not.toBeDisabled();
+    useThemeStore.setState({ colorMode: before });
+  });
 });

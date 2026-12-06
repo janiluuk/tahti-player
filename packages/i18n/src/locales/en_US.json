@@ -1083,8 +1083,9 @@
       "readFull": "Read full update",
       "readFullFor": "Read full update for {{period}}",
       "moreCount": "+{{count}} more",
-      "aroundVersion": "Around web v{{version}}",
-      "fullUpdate": "Full update for this cycle"
+      "fullUpdate": "Full update for this cycle",
+      "webVersion": "Web version {{version}}",
+      "upTo": "Up to {{date}}"
     },
     "channelShare": {
       "title": "Share channel",
@@ -3851,7 +3852,14 @@
       "lastFmScrobbling": "Last.fm scrobbling",
       "whenATahtiTrackCounts": "When a Tahti track counts as a listen, submit it to your Last.fm profile. Scrobbling only, no charts or recommendations.",
       "lastFmApiKey": "Last.fm API key",
-      "sharedSecret": "Shared secret"
+      "sharedSecret": "Shared secret",
+      "dialogTitle": "Connect with your own API key",
+      "dialogLead": "Use this when the server has no Last.fm key, or you want scrobbles to go through your own app. Three steps, about a minute.",
+      "stepCreate": "Create a Last.fm API account. Any app name works, the callback URL can stay empty.",
+      "stepCreateLink": "Open the Last.fm API account form",
+      "stepCopy": "Copy the API key and the shared secret it shows you.",
+      "stepCopyLink": "Your Last.fm API accounts",
+      "stepConnect": "Paste both below and connect. Last.fm asks you to allow Tahti, then sends you back here."
     },
     "socialOAuth": {
       "disconnect": "Disconnect",
@@ -8440,9 +8448,7 @@
       "inRotation": "In rotation"
     },
     "lastFmIntegrationRowBatch31": {
-      "noServerKey": "This server has no Last.fm API key. Use your own below.",
-      "ownKeyBefore": "Create an API account at",
-      "ownKeyAfter": ", then paste its key and shared secret. They're used for your account only."
+      "noServerKey": "This server has no Last.fm API key. Use your own below."
     },
     "sharedBatch31": {
       "configureName": "Configure {{name}}",

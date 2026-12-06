@@ -64,7 +64,14 @@ export const ThemeController: FC<ThemeControllerProps> = ({
 
   const activeIsDark = isDark ?? defaultIsDark;
   return (
-    <div className={cn('inline-flex items-center gap-2 text-sm', className)}>
+    <div
+      data-disabled={disabled ? '' : undefined}
+      className={cn(
+        'inline-flex items-center gap-2 text-sm',
+        disabled && 'opacity-50',
+        className,
+      )}
+    >
       <span
         className={cn(
           activeIsDark

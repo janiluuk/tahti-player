@@ -37,6 +37,30 @@ export function countHighlights(note: ReleaseNote): number {
  * what an artist or listener would notice — not every internal bump. */
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    id: '2026-12-20',
+    period: '7 – 20 Dec 2026',
+    date: '2026-12-20',
+    version: '0.0.567',
+    sections: [
+      {
+        id: 'studio',
+        label: 'Studio',
+        highlights: [
+          'When a notification mentions your channel, “your channel” is a link, so one tap takes you to your channel page.',
+        ],
+      },
+      {
+        id: 'settings',
+        label: 'Settings',
+        highlights: [
+          'Last.fm and ListenBrainz setup opens a clear step-by-step dialog with links straight to the right Last.fm and ListenBrainz pages, so connecting scrobbling takes a minute.',
+          'With Match system on, the Light / Dark switch greys out, so it is clear the app follows your device.',
+          'What’s new shows each cycle as written-out dates in your language and says which web version it shipped in.',
+        ],
+      },
+    ],
+  },
+  {
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',

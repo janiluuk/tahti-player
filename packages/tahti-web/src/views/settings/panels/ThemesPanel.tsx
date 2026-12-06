@@ -147,6 +147,7 @@ export function ThemesPanel() {
           </span>
           <ThemeController
             isDark={dark}
+            disabled={systemEnabled}
             onThemeChange={(nextDark) =>
               setColorMode(nextDark ? 'dark' : 'light')
             }

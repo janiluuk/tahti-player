@@ -104,6 +104,57 @@ describe('NotificationsView', () => {
     expect(await screen.findByText('All caught up')).toBeTruthy();
   });
 
+  it('links "your channel" to the artist channel, inside a linked row too', async () => {
+    useAuthStore.setState({
+      user: { ...signedIn, channel: { slug: 'demo-live', state: 'ACTIVE' } },
+      hydrated: true,
+      loading: false,
+    } as never);
+    vi.spyOn(api, 'fetchNotifications').mockResolvedValue({
+      data: [
+        note('w', {
+          title: 'Unusual downloads on your channel',
+          body: 'Your channel is back in rotation.',
+          url: '/studio/insights',
+        }),
+      ],
+      unreadCount: 1,
+      hasMore: false,
+      meta: { source: 'api' },
+    });
+    renderView();
+
+    const links = await screen.findAllByTestId('notification-your-channel');
+    expect(links.map((link) => link.textContent)).toEqual([
+      'your channel',
+      'Your channel',
+    ]);
+    for (const link of links) {
+      expect(link.getAttribute('href')).toBe('/channel/demo-live');
+      expect(link.closest('a')).toBe(link);
+    }
+    expect(
+      screen
+        .getByRole('link', { name: 'Unusual downloads on your channel' })
+        .getAttribute('href'),
+    ).toBe('/studio/insights');
+  });
+
+  it('leaves "your channel" as text when the user has no channel', async () => {
+    vi.spyOn(api, 'fetchNotifications').mockResolvedValue({
+      data: [note('n', { title: 'Someone commented on your channel' })],
+      unreadCount: 1,
+      hasMore: false,
+      meta: { source: 'api' },
+    });
+    renderView();
+
+    expect(
+      await screen.findByText('Someone commented on your channel'),
+    ).toBeTruthy();
+    expect(screen.queryByTestId('notification-your-channel')).toBeNull();
+  });
+
   it('labels each row with its translated kind', async () => {
     vi.spyOn(api, 'fetchNotifications').mockResolvedValue({
       data: [note('fan'), note('motion', { type: 'MOTION_OPENED' })],
