@@ -31,6 +31,7 @@ const SCRIPTS = [
   'peaks-gap-audit.mjs',
   'assert-minio-dr.sh',
   'assert-minio-cors.sh',
+  'assert-app-url-apex.sh',
   'trim-bullmq-backlog.sh',
   'redeploy-media-workers.sh',
 ];
@@ -84,6 +85,7 @@ const DRY_RUNS: [string[], string[]][] = [
   [['check', 'minio-dr'], ['dry-run: check minio-dr']],
   [['check', 'minio-dr', '--strict'], ['dry-run: check minio-dr --strict']],
   [['check', 'minio-cors'], ['dry-run: check minio-cors']],
+  [['check', 'app-url'], ['dry-run: check app-url']],
   [['recover', 'peaks'], ['dry-run: recover peaks']],
   [
     ['recover', 'peaks', '--slug', 'yaniho', '--enqueue'],

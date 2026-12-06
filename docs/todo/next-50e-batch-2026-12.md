@@ -6,6 +6,10 @@ Engineering batch after Next 50 / Next 40 / Next 30d. Prefer PR-sized
 follow-ups that are **not** already named open slices in INDEX (those stay
 on their leaf / older map). One map file; fold rows here when a slice ships.
 
+Next 50e (2026-12-06), shipped through this map: 5, 8, 9, 14–16, 19, 25, 26,
+28–36, 38, 39, 42, 44–48, 50. Skipped 24 (listen/discover en split needs
+namespace scaffolding; not a cheap studioFans-sized chunk).
+
 Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 `e2e-screenshot-atlas-html`, `i18n-studio-namespace-split` (#2269),
 `ci-journey-timings-refresh` (#2263), `vitest-isolate-false-leak-hunt`
@@ -20,7 +24,7 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 2. [ ] `signup-account-kind-decision` — Listener/Artist/Band on register; channel only for artists (`StudioGate` empty state)
 3. [ ] `radio-station-programming-decision` — schedule model for RADIO channels beyond `tahti-radio`
 4. [ ] `multitrack-render-scope-decision` — server ffmpeg vs client export for theDAW multitrack
-5. [ ] `theme-submit-registry-pr-prep` — GitHub App/PAT dry-run for theme → `tahti-registry` PR (secret left for owner)
+5. [x] `theme-submit-registry-pr-prep` — GitHub App/PAT dry-run for theme → `tahti-registry` PR (secret left for owner)
 6. [ ] `backdrop-replaced-originals-decision` — delete replaced backdrop-video originals or keep
 7. [ ] `download-grants-retention-design` — design for `Download` rows that feed grants (180-day window)
 8. [x] `signup-guided-steps-retire` — drop consolidated signup profile/broadcast lines from FEATURES docs
@@ -32,15 +36,15 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 11. [ ] `e2e-upload-progress-cancel-journey` — progress, cancel, after-upload public/private card
 12. [ ] `e2e-listen-playlist-pick-journey` — signed-out / empty / failed-connect + `listenConnectReturn`
 13. [ ] `e2e-auth-prefer-tokens-journey` — prefer-tokens + cookie 401 fallback + drop-cookie flag
-14. [ ] `e2e-events-city-filters-journey` — Discover → Events `hosted=`, calendar, city label
-15. [ ] `e2e-appeals-studio-admin-journey` — Studio `/studio/appeals` + Admin Inbox Appeals
-16. [ ] `e2e-party-late-join-mock` — party every state + late join (real-API check becomes a delta)
+14. [x] `e2e-events-city-filters-journey` — Discover → Events `hosted=`, calendar, city label
+15. [x] `e2e-appeals-studio-admin-journey` — Studio `/studio/appeals` + Admin Inbox Appeals
+16. [x] `e2e-party-late-join-mock` — party every state + late join (real-API check becomes a delta)
 
 ## C. Media
 
 17. [ ] `track-peaks-server-consume` — web waveform uses API peaks (`ui-requests` + `backfill:row-peaks`)
 18. [ ] `embed-track-api-fix` — embed track API fix (org; listed in `ui-requests-2026-11-03.md`)
-19. [ ] `radio-now-playing-parsers` — missing parsers flagged in `perf-ux-audit-2026-12.md` (or drop URLs)
+19. [x] `radio-now-playing-parsers` — missing parsers flagged in `perf-ux-audit-2026-12.md` (or drop URLs)
 20. [ ] `yaniho-hearthis-album-1to1-check` — dry-run compare album lists vs hearthis.at (no data change)
 
 ## D. Performance
@@ -49,23 +53,23 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 22. [ ] `presigned-cover-cache-stability` — public collection covers should not be per-response presigned URLs
 23. [ ] `profile-json-slimming` — shrink ~99 KB gz artist profile JSON
 24. [ ] `i18n-web-namespace-split-listen-admin` — split en `web` for Listen / Discover / Admin (after Studio Fans)
-25. [ ] `bundle-budget-ratchet-blocking` — ratchet `check-bundle-budget.mjs` toward current gzip; report LazyMotion size
-26. [ ] `home-dom-size-guard` — node-count guard on home DOM (New tracks / Trending)
+25. [x] `bundle-budget-ratchet-blocking` — ratchet `check-bundle-budget.mjs` toward current gzip; report LazyMotion size
+26. [x] `home-dom-size-guard` — node-count guard on home DOM (New tracks / Trending)
 27. [ ] `cdn-cache-control-immutable` — `cdn.tahti.live` Cache-Control for hashed originals / `.wNNN.webp`
 
 ## E. i18n / accessibility
 
 28. [x] `a11y-axe-public-pages` — axe for artist, track, release, event, party, embed
-29. [ ] `a11y-reduced-motion-sweep` — living backdrop, title transitions, visualizers, backdrop video
-30. [ ] `a11y-dialog-focus-return` — shared focus-return assert for Auth / crop / playlist-pick dialogs
+29. [x] `a11y-reduced-motion-sweep` — living backdrop, title transitions, visualizers, backdrop video
+30. [x] `a11y-dialog-focus-return` — shared focus-return assert for Auth / crop / playlist-pick dialogs
 31. [x] `screen-reader-runbook-prep` — per-route checklist so the human SR pass fits in ~1h
 32. [x] `i18n-fi-help-parity-test` — every Help / For artists key has Finnish (eases native review)
 
 ## F. Ops / DX
 
-33. [ ] `tahti-ops-check-prod-readiness` — one report: minio-cors/dr, hcaptcha, APP_URL apex, CSRF mode, DKIM
-34. [ ] `mail-dns-dkim-apex-prep` — `tahti-ops check mail-dns` + note for DKIM CNAMEs at apex
-35. [ ] `beta-content-cleanup-dry-run` — list test releases to unpublish before `--apply`
+33. [x] `tahti-ops-check-prod-readiness` — one report: minio-cors/dr, hcaptcha, APP_URL apex, CSRF mode, DKIM
+34. [x] `mail-dns-dkim-apex-prep` — `tahti-ops check mail-dns` + note for DKIM CNAMEs at apex
+35. [x] `beta-content-cleanup-dry-run` — list test releases to unpublish before `--apply`
 36. [x] `ci-master-runs-health-script` — summarize last 10 master CI runs (closes isolate:false watch)
 37. [ ] `api-csp-prod-path-trace` — find why `api.tahti.live` may skip the Caddy CSP on the prod path
 38. [x] `release-notes-lint` — `releaseNotes.ts` newest-first, section names, version matches package
@@ -75,19 +79,19 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 
 40. [ ] `radio-station-calendar-api` — per-station programme calendar (after programming decision)
 41. [ ] `listening-party-playout-spec` — playout spec + mock UI after digital-only v1
-42. [ ] `studio-first-run-checklist-steps` — first-run Studio card: profile, first track, go live
+42. [x] `studio-first-run-checklist-steps` — first-run Studio card: profile, first track, go live
 43. [ ] `listen-event-retention-sweep-dry-run` — 90-day ListenEvent/Session sweep (dry-run; Download later)
 
 ## H. Desktop
 
-44. [ ] `library-queue-perf-harness` — Playwright long-task / frame harness on a 5k queue
-45. [ ] `rekordbox-master-db-fixture-parser` — synthetic `master.db` fixture before real-export check
-46. [ ] `desktop-release-scroll-harness` — frame timing for virtualized release facets
-47. [ ] `auth-session-wake-offline-test` — `AuthSession.restore()` sleep/wake + offline cold start
+44. [x] `library-queue-perf-harness` — Playwright long-task / frame harness on a 5k queue
+45. [x] `rekordbox-master-db-fixture-parser` — synthetic `master.db` fixture before real-export check
+46. [x] `desktop-release-scroll-harness` — frame timing for virtualized release facets
+47. [x] `auth-session-wake-offline-test` — `AuthSession.restore()` sleep/wake + offline cold start
 
 ## I. Admin
 
-48. [ ] `admin-plugin-panel-phase1-spec` — read-only phase 1: registry list, installed, status
+48. [x] `admin-plugin-panel-phase1-spec` — read-only phase 1: registry list, installed, status
 49. [ ] `admin-grafana-embed-smoke` — live CSP `frame-src` check for the Grafana embed
 
 ## J. Auth / security

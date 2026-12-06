@@ -3,10 +3,21 @@ import { parseArgs } from 'node:util';
 
 import { runBackup } from './commands/backup-status.mjs';
 import {
+  DEFAULT_API_BASE as BETA_API_BASE,
+  DEFAULT_LIMIT as BETA_CLEANUP_LIMIT,
+  runBetaContentCleanup,
+} from './commands/beta-content-cleanup.mjs';
+import {
   DEFAULT_RUN_LIMIT,
   runCheckCiMaster,
 } from './commands/check-ci-master.mjs';
 import { runCheckCi } from './commands/check-ci.mjs';
+import {
+  DEFAULT_DOMAIN as MAIL_DNS_DOMAIN,
+  DEFAULT_SELECTORS as MAIL_DNS_SELECTORS,
+  runCheckMailDns,
+} from './commands/check-mail-dns.mjs';
+import { runCheckProdReadiness } from './commands/check-prod-readiness.mjs';
 import {
   BASELINE_FILE,
   LINE_LIMIT,
@@ -29,6 +40,7 @@ import {
   runFlathubUpdate,
   runFlatpakSources,
 } from './commands/package-flatpak.mjs';
+import { runRegistryThemePrPrep } from './commands/registry-theme-pr.mjs';
 import { runReleasePrepare } from './commands/release.mjs';
 import {
   listSnapshots,
@@ -477,8 +489,6 @@ This command checks the files exist; it does not call the GitHub API.`,
     summary: 'Summarize the last master CI runs and the jobs that failed',
     details: `Calls gh run list for ci.yml on master, then gh run view for each
 failed run and prints its failing jobs and steps. Needs gh (gh auth login).
-Use it to watch for flaky shards, for example after the vitest isolate:false
-change (docs/todo/ci-isolate-false-watch.md).
 
   --limit <n>   Runs to look at (default ${DEFAULT_RUN_LIMIT})
   --strict      Exit 1 when any of those runs failed
@@ -496,6 +506,100 @@ change (docs/todo/ci-isolate-false-watch.md).
       return runCheckCiMaster({
         limit,
         strict: Boolean(values.strict),
+        dryRun: Boolean(values['dry-run']),
+      });
+    },
+  },
+  {
+    path: ['check', 'prod-readiness'],
+    usage: 'tahti-ops check prod-readiness [--dry-run]',
+    summary:
+      'One report: MinIO CORS/DR, APP_URL apex, hCaptcha, CSRF mode, DKIM',
+    details: `Runs the production readiness checks and prints one OK/FAIL report:
+  minio-cors / minio-dr   org assert-minio-*.sh (needs mc on the host)
+  app-url                 org assert-app-url-apex.sh (STACK_ENV overrides)
+  hcaptcha                packages/tahti-web/scripts/check-hcaptcha-env.mjs
+  csrf                    CSRF_PROTECTION from env or stack.env (off|report|enforce)
+  mail-dns                same as \`tahti-ops check mail-dns\`
+
+Continues after a failed check so the full report still prints. Exit 1 when
+any check failed. Distinct from \`check prod\` (Mixcloud / backup crons).
+
+  --dry-run   Print the check list without running anything`,
+    options: {
+      'dry-run': { type: 'boolean', default: false },
+    },
+    run: ({ values }) =>
+      runCheckProdReadiness({ dryRun: Boolean(values['dry-run']) }),
+  },
+  {
+    path: ['check', 'mail-dns'],
+    usage: 'tahti-ops check mail-dns [--domain <name>] [--dry-run]',
+    summary: 'Report whether DKIM CNAMEs at the apex point at Mailgun',
+    details: `Resolves ${MAIL_DNS_SELECTORS.join(', ')}._domainkey.<domain> CNAMEs. A
+target of the apex (${MAIL_DNS_DOMAIN}) means the TXT is SPF, not a DKIM key
+(invite-readiness). DNS changes stay with the owner; this command only reports.
+
+  --domain <name>   Apex domain (default ${MAIL_DNS_DOMAIN})
+  --dry-run         Print the names that would be resolved`,
+    options: {
+      domain: { type: 'string', default: MAIL_DNS_DOMAIN },
+      'dry-run': { type: 'boolean', default: false },
+    },
+    run: ({ values }) =>
+      runCheckMailDns({
+        domain: String(values.domain || MAIL_DNS_DOMAIN),
+        dryRun: Boolean(values['dry-run']),
+      }),
+  },
+  {
+    path: ['registry', 'theme-pr'],
+    usage: 'tahti-ops registry theme-pr [--dry-run]',
+    summary:
+      'Dry-run plan for theme → tahti-registry PRs (no secrets, no API calls)',
+    details: `Prints the owner checklist for provisioning a GitHub App/PAT that can
+open community theme PRs on janiluuk/tahti-registry, and the local dry-run
+checks (sibling checkout, validators, REGISTRY.md shape). Never reads or
+prints a token.
+
+  --dry-run   Plan only (default behaviour)`,
+    options: {
+      'dry-run': { type: 'boolean', default: true },
+    },
+    run: ({ values }) => {
+      const result = runRegistryThemePrPrep({
+        dryRun: values['dry-run'] !== false,
+      });
+      console.log(result.output);
+      return result.exitCode;
+    },
+  },
+  {
+    path: ['content', 'beta-cleanup'],
+    usage:
+      'tahti-ops content beta-cleanup [--limit <n>] [--api-base <url>] [--dry-run]',
+    summary:
+      'List published test-release candidates to unpublish (dry-run only)',
+    details: `Fetches /api/releases/latest and lists titles that look like test
+content (test / asdada / asdf / demo… / untitled). Does not unpublish;
+--apply is out of scope (docs/todo/beta-content-cleanup.md).
+
+  --limit <n>         How many latest releases to scan (default ${BETA_CLEANUP_LIMIT})
+  --api-base <url>    API host (default ${BETA_API_BASE})
+  --dry-run           Print the GET without calling the API`,
+    options: {
+      limit: { type: 'string', default: String(BETA_CLEANUP_LIMIT) },
+      'api-base': { type: 'string', default: BETA_API_BASE },
+      'dry-run': { type: 'boolean', default: false },
+    },
+    run: ({ values }) => {
+      const limit = Number(values.limit);
+      if (!Number.isInteger(limit) || limit < 1) {
+        throw new OpsError('--limit must be a positive integer');
+      }
+      return runBetaContentCleanup({
+        limit,
+        apiBase: values['api-base'] || BETA_API_BASE,
         dryRun: Boolean(values['dry-run']),
       });
     },
