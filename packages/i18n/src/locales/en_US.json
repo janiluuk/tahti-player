@@ -6191,6 +6191,7 @@
     },
     "helpHub": {
       "hubHeading": "How can we help?",
+      "sendFeedback": "Send feedback",
       "guidesCount_one": "{{count}} guide",
       "guidesCount_other": "{{count}} guides",
       "noMatchDescription": "Try another search instead of “{{query}}”.",

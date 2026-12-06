@@ -9,8 +9,10 @@ test('help feedback form lands in the admin support inbox', async ({
   const subject = `Governing interest ${Date.now()}`;
 
   await signInAsBoard(page);
-  await page.goto('/help/support');
+  await page.goto('/help');
   await acknowledgeGuidelines(page);
+  await page.getByTestId('help-hub-feedback').click();
+  await expect(page).toHaveURL(/\/help\/support$/);
   const form = page.getByTestId('help-feedback-form');
   await expect(form).toBeVisible();
   await form.getByLabel('Subject').fill(subject);

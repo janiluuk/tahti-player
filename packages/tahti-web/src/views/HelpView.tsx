@@ -9,6 +9,7 @@ import {
   KeyboardIcon,
   LifeBuoyIcon,
   LightbulbIcon,
+  MessageSquareIcon,
   PlugIcon,
   RadioTowerIcon,
   Share2Icon,
@@ -248,6 +249,17 @@ export function HelpHubView() {
           </div>
           <div className="flex items-center gap-2">
             <ContentLanguageToggle />
+            <ButtonLink
+              to="/help/$slug"
+              params={{ slug: 'support' }}
+              size="sm"
+              variant="tertiary"
+              className="gap-1.5"
+              data-testid="help-hub-feedback"
+            >
+              <MessageSquareIcon size={16} aria-hidden />
+              {t('helpHub.sendFeedback')}
+            </ButtonLink>
             <Tooltip content={t('helpView.takeAGuidedTourOf')} side="bottom">
               <Button
                 size="icon-sm"
