@@ -19,7 +19,7 @@ shipped in #2314; the rest of the pool needs a person, a server or a decision.
 20. `studio-sounds-redesign` folded
 21. next-30d map: DJ set series item marked shipped
 22. Release-track waveforms backfilled on prod (240 rows incl. Minh Nguyen); [waveform-release-peaks-backfill.md](waveform-release-peaks-backfill.md) holds the API change left
-23. Android signing secrets set, signed APK build verified, `ANDROID_RELEASES_ENABLED=true` so player releases attach the APK
+23. Android signing secrets set, signed APK build verified; Android release is manual-only and attaches the APK to the release (first one on `player@1.47.464`)
 24. Studio i18n split: 103 Studio-only `web` groups → `studio` (`web` 120.3 → 112.3 KB gzip)
 
 ## Checked, nothing to fix

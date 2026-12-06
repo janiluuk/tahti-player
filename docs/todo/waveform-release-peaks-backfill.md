@@ -26,11 +26,9 @@ https://tahti.live/r/hollow-bell-minh-nguyen-vn-99dd25).
 
 ## Left
 
-1. tahti-org `apps/api/src/routes/releases/smartlink.ts`: select
-   `peaks` on tracks, return it for unlinked tracks, fall back to it when a
-   linked Sound has none. Until then `/api/v1/r/:slug` sends no peaks and the
-   release page stays flat even though the data is there. (tahti-web already
-   reads `SmartLinkTrack.peaks`.)
+1. tahti-org#1225 (merged 2026-12-07): `/api/v1/r/:slug` returns `ReleaseTrack.peaks`
+   (own peaks for unlinked tracks, fallback when a linked Sound has none).
+   Deploy, then check https://tahti.live/r/hollow-bell-minh-nguyen-vn-99dd25.
 2. Make new uploads safe: `transcode-release-track` already stores peaks, so
    only the ~240 old rows were affected; drop `recover release-peaks` from
    tahti-ops or land the script it wraps.
