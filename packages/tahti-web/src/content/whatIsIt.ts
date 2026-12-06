@@ -16,6 +16,14 @@ export type WhatIsItCopy = {
   joinCta: string;
   artistsCta: string;
   howCta: string;
+  whyEyebrow: string;
+  whyTitle: string;
+  whyLead: string;
+  whyElsewhereLabel: string;
+  whyTahtiLabel: string;
+  whyPoints: Array<{ title: string; elsewhere: string; tahti: string }>;
+  whySourceLabel: string;
+  whySourceTitle: string;
   audienceEyebrow: string;
   audienceTitle: string;
   audience: Record<WhatIsItAudienceId, { title: string; body: string }>;
@@ -60,6 +68,73 @@ export const WHAT_IS_IT_COPY: Record<ContentLocale, WhatIsItCopy> = {
     joinCta: 'Join Tahti',
     artistsCta: 'Tahti for artists',
     howCta: 'How it works',
+    whyEyebrow: 'Why Tahti exists',
+    whyTitle: 'It’s not just you: music streaming is broken.',
+    whyLead:
+      'Anyone can upload anything as anyone, a shared per-stream pot pays whoever fakes the most plays, and when something goes wrong there is no person to talk to. Independent artists pay for all of it. Tahti is built the other way round.',
+    whyElsewhereLabel: 'Elsewhere',
+    whyTahtiLabel: 'On Tahti',
+    whyPoints: [
+      {
+        title: 'Bought streams',
+        elsewhere:
+          'Every play draws from one shared royalty pot, so a few million bot plays shrink everyone else’s share.',
+        tahti:
+          'Plays never pay out. Fan money goes straight to the artist, and grants count only downloads and real card payments.',
+      },
+      {
+        title: 'Sabotage takedowns',
+        elsewhere:
+          'Someone puts your music on a botted playlist and reports it; your catalogue disappears and nobody shows you the evidence.',
+        tahti:
+          'Nothing a stranger does with your tracks can take them down. Flags only pause grant units, you see them, and the elected board answers your appeal.',
+      },
+      {
+        title: 'Claim traps',
+        elsewhere:
+          'Stock loops are stitched into a one-minute track, backdated and registered for automatic matching, which then claims everyone who used the same samples.',
+        tahti:
+          'There is no claim system to farm. Upload fingerprints only help you identify your own recording; they never redirect your money.',
+      },
+      {
+        title: 'Pay-to-playlist promoters',
+        elsewhere:
+          'Cold emails sell placements on playlists full of bots, which then get the paying artist banned.',
+        tahti:
+          'Placement is not for sale. Tahti Selects and the front page are picked by people, and there is no algorithmic feed to game.',
+      },
+      {
+        title: 'Fake features',
+        elsewhere:
+          'Type a famous name in the featured-artist field and the track lands in their fans’ release radar within hours, with no approval asked.',
+        tahti:
+          'A release lives on the channel of the person who uploaded it. Crediting someone links to them; it never puts anything on their page or in their followers’ feeds.',
+      },
+      {
+        title: 'Uploads to your profile',
+        elsewhere:
+          'A brand-new account with fake details can publish to your verified artist page the same day, and removal takes weeks or months.',
+        tahti:
+          'Only you, signed in, publish to your channel, with an authenticator code if you turn on two-step sign-in. No one else can add a track to your page.',
+      },
+      {
+        title: 'AI clones and slop',
+        elsewhere:
+          'Cloned voices and generated albums appear under real artists’ names, and the platforms aren’t looking.',
+        tahti:
+          'Tracks made with AI carry a visible label, and an impersonation report reaches people on the board, not an auto-reply.',
+      },
+      {
+        title: 'No human on the other end',
+        elsewhere:
+          'Support is a form and an algorithm; artists only get an answer by finding the CEO.',
+        tahti:
+          'Help → Feedback & support lands in the board’s inbox. The board is elected by the artist members, so it answers to you.',
+      },
+    ],
+    whySourceLabel: 'Further watching',
+    whySourceTitle:
+      'Venus Theory: It’s Not Just You: Music Streaming Is Broken Now',
     audienceEyebrow: 'Who it is for',
     audienceTitle: 'Built for people who make and share music.',
     audience: {
@@ -217,6 +292,73 @@ export const WHAT_IS_IT_COPY: Record<ContentLocale, WhatIsItCopy> = {
     joinCta: 'Liity Tahtiin',
     artistsCta: 'Tahti artisteille',
     howCta: 'Näin se toimii',
+    whyEyebrow: 'Miksi Tahti on olemassa',
+    whyTitle: 'Et ole ainoa: musiikin striimaus on rikki.',
+    whyLead:
+      'Kuka tahansa voi ladata mitä tahansa kenen tahansa nimissä, yhteinen per-toisto-potti palkitsee eniten toistoja feikanneen, ja kun jokin menee pieleen, kukaan ihminen ei vastaa. Itsenäiset artistit maksavat kaiken tämän. Tahti on rakennettu toisin päin.',
+    whyElsewhereLabel: 'Muualla',
+    whyTahtiLabel: 'Tahdissa',
+    whyPoints: [
+      {
+        title: 'Ostetut toistot',
+        elsewhere:
+          'Jokainen toisto ottaa samasta rojaltipotista, joten muutama miljoona bottitoistoa pienentää kaikkien muiden osuutta.',
+        tahti:
+          'Toistot eivät koskaan tuota rahaa. Faniraha menee suoraan artistille, ja apurahoihin lasketaan vain lataukset ja oikeat korttimaksut.',
+      },
+      {
+        title: 'Sabotaasipoistot',
+        elsewhere:
+          'Joku lisää musiikkisi bottisoittolistalle ja ilmiantaa sen; katalogisi katoaa, eikä kukaan näytä sinulle todisteita.',
+        tahti:
+          'Mikään, mitä vieras tekee kappaleillesi, ei voi poistaa niitä. Liputus vain pysäyttää apurahayksiköt, näet sen, ja valittu hallitus vastaa valitukseesi.',
+      },
+      {
+        title: 'Vaatimusansat',
+        elsewhere:
+          'Valmislooppeja kootaan minuutin kappaleeksi, päivätään taaksepäin ja rekisteröidään automaattiseen tunnistukseen, joka sitten vaatii kaikkia samoja sampleja käyttäneitä.',
+        tahti:
+          'Tahdissa ei ole vaatimusjärjestelmää, jota voisi lypsää. Latauksen sormenjälki vain auttaa tunnistamaan oman äänitteesi; se ei koskaan ohjaa rahojasi muualle.',
+      },
+      {
+        title: 'Maksulliset soittolistapromoottorit',
+        elsewhere:
+          'Kylmäsähköpostit myyvät paikkoja bottien täyttämille soittolistoille, minkä jälkeen maksanut artisti bannataan.',
+        tahti:
+          'Näkyvyys ei ole myytävänä. Tahti Selects ja etusivu ovat ihmisten valitsemia, eikä pelattavaa algoritmista syötettä ole.',
+      },
+      {
+        title: 'Feikkifeatit',
+        elsewhere:
+          'Kirjoita tunnettu nimi featuring-kenttään, niin kappale on hänen faniensa uutuuslistalla tunneissa ilman kenenkään lupaa.',
+        tahti:
+          'Julkaisu asuu lataajansa kanavalla. Krediitti linkittää toiseen artistiin, mutta ei koskaan lisää mitään hänen sivulleen tai seuraajiensa syötteeseen.',
+      },
+      {
+        title: 'Lataukset profiiliisi',
+        elsewhere:
+          'Upouusi tili valetiedoilla voi julkaista vahvistetulle artistisivullesi samana päivänä, ja poistaminen kestää viikkoja tai kuukausia.',
+        tahti:
+          'Vain sinä, kirjautuneena, julkaiset kanavallesi, ja kaksivaiheisella kirjautumisella myös todennuskoodilla. Kukaan muu ei voi lisätä kappaletta sivullesi.',
+      },
+      {
+        title: 'Tekoälykloonit ja -roska',
+        elsewhere:
+          'Kloonattuja ääniä ja generoituja albumeita ilmestyy oikeiden artistien nimissä, eivätkä alustat katso perään.',
+        tahti:
+          'Tekoälyllä tehdyissä kappaleissa on näkyvä merkintä, ja ilmoitus toisena esiintymisestä menee hallituksen ihmisille, ei automaattivastaukseen.',
+      },
+      {
+        title: 'Ei ihmistä toisessa päässä',
+        elsewhere:
+          'Tuki on lomake ja algoritmi; vastauksen saa vain tavoittamalla toimitusjohtajan.',
+        tahti:
+          'Ohjeet → Palaute ja tuki menee hallituksen postilaatikkoon. Artistijäsenet valitsevat hallituksen, joten se vastaa sinulle.',
+      },
+    ],
+    whySourceLabel: 'Katso lisää',
+    whySourceTitle:
+      'Venus Theory: It’s Not Just You: Music Streaming Is Broken Now (englanniksi)',
     audienceEyebrow: 'Kenelle',
     audienceTitle: 'Niille, jotka tekevät ja jakavat musiikkia.',
     audience: {

@@ -70,6 +70,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
+| open    | [artist-identity-protection.md](artist-identity-protection.md) | Gaps vs the streaming-broken video: Spotify link ownership proof, DSP delivery consent for featured artists, artistName impersonation, account-change emails, report turnaround (tahti-org) |
 | open    | [processing-status-i18n.md](processing-status-i18n.md) | Tracks table + sound editor TrackProcessing used English default; pass studio:library.processing |
 | open    | [home-hetzner-failover.md](home-hetzner-failover.md) | SPA keeps cdn.tahti.live URLs across home↔Hetzner DNS flip; blocked on org HEL1 + MinIO Phase 0–4 |
 | partial | [finnradio-now-playing.md](finnradio-now-playing.md) | Code in player+org; left: deploy org parser then player so prod titles update |

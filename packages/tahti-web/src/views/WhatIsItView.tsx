@@ -2,6 +2,7 @@ import {
   ArrowRightIcon,
   AudioLinesIcon,
   BookOpenIcon,
+  CheckIcon,
   CircleDollarSignIcon,
   CompassIcon,
   GitForkIcon,
@@ -10,11 +11,12 @@ import {
   ScaleIcon,
   UsersIcon,
   VoteIcon,
+  XIcon,
   type LucideIcon,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-import { ButtonLink, cn } from '@tahti-player/ui';
+import { ButtonLink, cn, ExternalLink } from '@tahti-player/ui';
 
 import { ContentLanguageToggle } from '../components/ContentLanguageToggle';
 import { LegalHubLinks } from '../components/LegalHubLinks';
@@ -82,6 +84,8 @@ function IconBadge({ icon: Icon, tone }: { icon: LucideIcon; tone: HelpTone }) {
   );
 }
 
+const WHY_SOURCE_URL = 'https://www.youtube.com/watch?v=plleJ0Zv0Ww';
+
 export function WhatIsItView() {
   const locale = useContentLocale();
   const copy = WHAT_IS_IT_COPY[locale];
@@ -126,6 +130,66 @@ export function WhatIsItView() {
       </section>
 
       <PlatformStatsStrip />
+
+      <section
+        aria-labelledby="what-is-it-why"
+        className="border-border bg-background-secondary/30 rounded-2xl border p-6 sm:p-8"
+      >
+        <Eyebrow>{copy.whyEyebrow}</Eyebrow>
+        <h2
+          id="what-is-it-why"
+          className="font-display mt-2 text-2xl font-bold tracking-tight sm:text-3xl"
+        >
+          {copy.whyTitle}
+        </h2>
+        <p className="text-foreground-secondary mt-3 max-w-3xl text-sm leading-relaxed sm:text-base">
+          {copy.whyLead}
+        </p>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {copy.whyPoints.map((point) => (
+            <article
+              key={point.title}
+              className="border-border bg-background flex flex-col gap-3 rounded-xl border p-4"
+            >
+              <h3 className="font-display text-base font-bold tracking-tight">
+                {point.title}
+              </h3>
+              <div className="flex gap-3">
+                <XIcon
+                  size={16}
+                  className="text-foreground-secondary mt-0.5 shrink-0"
+                  aria-hidden
+                />
+                <p className="text-foreground-secondary text-sm leading-relaxed">
+                  <span className="text-foreground font-semibold">
+                    {copy.whyElsewhereLabel}:{' '}
+                  </span>
+                  {point.elsewhere}
+                </p>
+              </div>
+              <div className="flex gap-3">
+                <CheckIcon
+                  size={16}
+                  className="text-primary-strong mt-0.5 shrink-0"
+                  aria-hidden
+                />
+                <p className="text-foreground text-sm leading-relaxed">
+                  <span className="text-primary-strong font-semibold">
+                    {copy.whyTahtiLabel}:{' '}
+                  </span>
+                  {point.tahti}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="text-foreground-secondary mt-5 text-xs">
+          {copy.whySourceLabel}:{' '}
+          <ExternalLink href={WHY_SOURCE_URL} showIcon>
+            {copy.whySourceTitle}
+          </ExternalLink>
+        </p>
+      </section>
 
       <section>
         <Eyebrow>{copy.audienceEyebrow}</Eyebrow>
