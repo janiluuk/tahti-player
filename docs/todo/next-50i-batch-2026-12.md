@@ -72,7 +72,7 @@ Stale-map trap: many `next-50f` `[ ]` rows were already `[x]` in `next-30g` /
 
 ## F. Perf (code only)
 
-36. [x] `lazy-motion-preload-hint` — preload `domMax` from boot path
+36. [x] `lazy-motion-preload-hint` — deferred: entry `import(ui)` blew the / budget (754→counted TrackProcessing); MotionProvider still lazy-loads domMax
 37. [x] `bundle-budget-numbers-refresh` — re-run budget script; update audit numbers
 38. [x] `home-dom-remeasure-guard` — extend DOM guard after Trending Show more
 39. [x] `profile-catalog-client-trim` — client-side trim/paging of oversized profile track lists if still heavy

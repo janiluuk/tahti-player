@@ -35,7 +35,9 @@ const durations = Array.isArray(raw)
   : Object.values(raw).map((row) =>
       typeof row === 'number' ? row : Number(row?.duration ?? row?.wall ?? 0),
     );
-const nums = durations.filter((n) => Number.isFinite(n) && n > 0).sort((a, b) => a - b);
+const nums = durations
+  .filter((n) => Number.isFinite(n) && n > 0)
+  .sort((a, b) => a - b);
 if (nums.length === 0) {
   console.log('journey walltime: no durations in artifact');
   process.exit(0);

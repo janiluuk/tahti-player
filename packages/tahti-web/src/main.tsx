@@ -18,11 +18,6 @@ const [{ mountTahtiApp }] = await Promise.all([
     module.applyStoredLanguage(),
   ),
 ]);
-void import('@tahti-player/ui').then((module) => {
-  if (typeof module.loadMotionFeatures === 'function') {
-    void module.loadMotionFeatures();
-  }
-});
 void mountTahtiApp(el);
 
 // Both conditions are build-time constants, so production builds drop the
