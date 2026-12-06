@@ -43,6 +43,8 @@ export const JOURNEY_SPEC_GLOBS = [
   'phone-*.spec.ts',
   'studio-dashboard-contrast.spec.ts',
   'narrow-desktop-overflow.spec.ts',
+  'top-nav-keep-playing.spec.ts',
+  'cycle-listen-radio-studio.spec.ts',
 ];
 
 /**
