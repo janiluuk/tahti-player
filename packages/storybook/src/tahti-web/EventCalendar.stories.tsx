@@ -22,11 +22,11 @@ const meta: Meta<typeof EventCalendar> = {
     docs: {
       description: {
         component:
-          'Discover → Feed → Calendar (`/discover?tab=feed&view=calendar`): every public event in a month from `GET /api/v1/events`. Month grid on desktop, list on phones; cancelled events are struck through; Subscribe is the site-wide .ics feed.',
+          'Discover → Events → Calendar (`/discover?tab=events&view=calendar`): every public event in a month from `GET /api/v1/events`. Month grid on desktop, list on phones; cancelled events are struck through; Subscribe is the site-wide .ics feed.',
       },
     },
   },
-  decorators: [withTahtiRouter('/discover?tab=feed&view=calendar')],
+  decorators: [withTahtiRouter('/discover?tab=events&view=calendar')],
   args: {
     initialMonth: new Date(2026, 8, 1),
     events: calendarEvents,
