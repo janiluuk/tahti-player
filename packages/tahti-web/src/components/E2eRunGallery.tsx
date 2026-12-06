@@ -136,7 +136,7 @@ function TestCard({
               {test.file}:{test.line} · {(test.durationMs / 1000).toFixed(1)}s
             </span>
           </div>
-          <h4 className="mt-1.5 text-sm font-semibold">{test.title}</h4>
+          <h3 className="mt-1.5 text-sm font-semibold">{test.title}</h3>
         </div>
         <Button
           size="sm"
