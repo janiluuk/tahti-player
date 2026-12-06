@@ -17,7 +17,7 @@ import {
 } from '../../../components/MulticastConfigureDialog';
 import { PageEmpty, PageError } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
-import { webT } from '../../../lib/webT';
+import { studioT } from '../../../lib/webT';
 import {
   multicastProviderLabel,
   multicastProviders,
@@ -42,7 +42,7 @@ export function MultistreamPanel({
   return (
     <>
       <StudioPanel
-        title={t('goLivePage.steps.destinations')}
+        title={t('studio:goLivePage.steps.destinations')}
         description={t('studio:multistreamPanel.destinationsForThisSessionAdd')}
         action={
           <div className="flex items-center gap-2">
@@ -145,7 +145,7 @@ export function MultistreamPanel({
                         size="icon-sm"
                         variant="text"
                         onClick={() => setPendingDeleteTarget(target)}
-                        aria-label={webT()('a11yNamed.remove', {
+                        aria-label={studioT()('a11yNamed.remove', {
                           name: target.label || target.provider,
                         })}
                       >

@@ -39,7 +39,7 @@ export function GoLiveStatusChip({
   liveSince: string | null;
   reconnectDeadline: string | null;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const now = useNow(status === 'live' && Boolean(liveSince));
   const elapsed =
     status === 'live' && liveSince
@@ -48,7 +48,7 @@ export function GoLiveStatusChip({
 
   let detail: string | null = null;
   if (status === 'reconnecting' && reconnectDeadline) {
-    detail = t('goLivePage.status.until', {
+    detail = t('studio:goLivePage.status.until', {
       time: formatClockTime(reconnectDeadline),
     });
   }
@@ -64,7 +64,7 @@ export function GoLiveStatusChip({
         aria-hidden
         className={cn('size-2.5 shrink-0 rounded-full', DOT_CLASS[status])}
       />
-      <span>{t(`goLivePage.status.${status}`)}</span>
+      <span>{t(`studio:goLivePage.status.${status}`)}</span>
       {elapsed ? (
         <span
           className="text-foreground-secondary font-normal tabular-nums"

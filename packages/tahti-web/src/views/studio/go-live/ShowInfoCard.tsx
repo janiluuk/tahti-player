@@ -36,7 +36,7 @@ function showTypeOptions(t: TFunction<['web', 'studio']>) {
 function visibilityOptions(t: TFunction<['web', 'studio']>) {
   return [
     { id: 'PUBLIC', label: t('studio:broadcastPreflightPanel.public') },
-    { id: 'FAN_ONLY', label: t('goLivePage.showInfo.fansOnly') },
+    { id: 'FAN_ONLY', label: t('studio:goLivePage.showInfo.fansOnly') },
     { id: 'PRIVATE', label: t('studio:broadcastPreflightPanel.private') },
   ];
 }
@@ -47,23 +47,23 @@ function fieldError(
   max: number,
 ): string | undefined {
   if (error === 'required') {
-    return t('goLivePage.showInfo.nameRequired');
+    return t('studio:goLivePage.showInfo.nameRequired');
   }
   if (error === 'tooLong') {
-    return t('goLivePage.showInfo.tooLong', { max });
+    return t('studio:goLivePage.showInfo.tooLong', { max });
   }
   return undefined;
 }
 
 function statusText(t: TFunction<['web', 'studio']>, status: AutosaveStatus) {
   if (status === 'saving') {
-    return t('goLivePage.autosave.saving');
+    return t('studio:goLivePage.autosave.saving');
   }
   if (status === 'saved') {
-    return t('goLivePage.autosave.saved');
+    return t('studio:goLivePage.autosave.saved');
   }
   if (status === 'error') {
-    return t('goLivePage.autosave.failed');
+    return t('studio:goLivePage.autosave.failed');
   }
   return '';
 }
@@ -105,8 +105,8 @@ function CoverSlot({
         size="flexible"
         aria-label={
           coverUrl
-            ? t('goLivePage.showInfo.changeCover')
-            : t('goLivePage.showInfo.addCover')
+            ? t('studio:goLivePage.showInfo.changeCover')
+            : t('studio:goLivePage.showInfo.addCover')
         }
         aria-describedby={error ? errorId : undefined}
         aria-busy={uploading || undefined}
@@ -119,8 +119,8 @@ function CoverSlot({
             <MediaArtwork src={coverUrl} alt="" size="fill" />
             <span className="bg-background/85 text-foreground absolute inset-x-0 bottom-0 py-1.5 text-center text-xs font-semibold">
               {uploading
-                ? t('goLivePage.showInfo.uploading')
-                : t('goLivePage.showInfo.change')}
+                ? t('studio:goLivePage.showInfo.uploading')
+                : t('studio:goLivePage.showInfo.change')}
             </span>
           </>
         ) : (
@@ -128,8 +128,8 @@ function CoverSlot({
             <ImagePlusIcon size={24} aria-hidden />
             <span className="px-2 text-center text-xs font-semibold">
               {uploading
-                ? t('goLivePage.showInfo.uploading')
-                : t('goLivePage.showInfo.cover')}
+                ? t('studio:goLivePage.showInfo.uploading')
+                : t('studio:goLivePage.showInfo.cover')}
             </span>
           </>
         )}
@@ -188,7 +188,7 @@ export function ShowInfoCard({
   }
 
   const lockedHint = isLive
-    ? t('goLivePage.showInfo.lockedWhileLive')
+    ? t('studio:goLivePage.showInfo.lockedWhileLive')
     : undefined;
   const episodeNumber =
     preflight.episodeNumber ?? preflight.plannedLiveShow?.episodeNumber ?? null;
@@ -207,12 +207,12 @@ export function ShowInfoCard({
       className="border-border-subtle bg-background-secondary @container rounded-xl border p-4 sm:p-6"
     >
       <h2 id={headingId} className="font-display text-lg font-bold">
-        {t('goLivePage.steps.show-info')}
+        {t('studio:goLivePage.steps.show-info')}
       </h2>
       <p id={helperId} className="text-foreground-secondary mt-1 text-sm">
         {preflight.session === 'NONE'
-          ? t('goLivePage.showInfo.helperDraft')
-          : t('goLivePage.showInfo.helper')}
+          ? t('studio:goLivePage.showInfo.helperDraft')
+          : t('studio:goLivePage.showInfo.helper')}
       </p>
 
       <div className="mt-5 flex flex-col gap-5 @min-[480px]:flex-row @min-[480px]:items-start">
@@ -227,7 +227,7 @@ export function ShowInfoCard({
             required
             aria-required
             maxLength={BROADCAST_TITLE_MAX}
-            description={t('goLivePage.showInfo.nameHint', {
+            description={t('studio:goLivePage.showInfo.nameHint', {
               max: BROADCAST_TITLE_MAX,
             })}
             error={titleError}
@@ -235,7 +235,7 @@ export function ShowInfoCard({
             onBlur={() => commit(['title'])}
           />
           <Input
-            label={t('goLivePage.showInfo.taglineOptional')}
+            label={t('studio:goLivePage.showInfo.taglineOptional')}
             value={values.tagline}
             maxLength={BROADCAST_TAGLINE_MAX}
             placeholder={t(
@@ -264,7 +264,7 @@ export function ShowInfoCard({
             description={
               lockedHint ??
               (values.visibility === 'PRIVATE'
-                ? t('goLivePage.showInfo.privateHideByUrlOnly')
+                ? t('studio:goLivePage.showInfo.privateHideByUrlOnly')
                 : undefined)
             }
             options={visibilityOptions(t)}
@@ -275,13 +275,15 @@ export function ShowInfoCard({
             }}
           />
           <Select
-            label={t('goLivePage.showInfo.series')}
+            label={t('studio:goLivePage.showInfo.series')}
             value={values.seriesId}
             disabled={isLive}
             description={
               lockedHint ??
               (values.seriesId && episodeNumber
-                ? t('goLivePage.showInfo.episode', { number: episodeNumber })
+                ? t('studio:goLivePage.showInfo.episode', {
+                    number: episodeNumber,
+                  })
                 : undefined)
             }
             options={[
@@ -297,10 +299,13 @@ export function ShowInfoCard({
               edit('seriesId', seriesId);
               const picked = series.find((show) => show.id === seriesId);
               if (picked && !values.title.trim()) {
-                const title = t('goLivePage.showInfo.seriesEpisodeTitle', {
-                  series: picked.title,
-                  number: picked.nextEpisodeNumber,
-                });
+                const title = t(
+                  'studio:goLivePage.showInfo.seriesEpisodeTitle',
+                  {
+                    series: picked.title,
+                    number: picked.nextEpisodeNumber,
+                  },
+                );
                 edit('title', title);
                 commit(['seriesId', 'title'], { seriesId, title });
                 return;
@@ -335,7 +340,7 @@ export function ShowInfoCard({
             className="min-h-11"
             onClick={autosave.retry}
           >
-            {t('goLivePage.autosave.retry')}
+            {t('studio:goLivePage.autosave.retry')}
           </Button>
         ) : null}
       </div>

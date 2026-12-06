@@ -256,7 +256,7 @@ export function useGoLiveState() {
       return;
     }
     patchLocalChannel('OFFLINE');
-    toast.success(i18n.t('web:goLivePage.toasts.ended'));
+    toast.success(i18n.t('studio:goLivePage.toasts.ended'));
     void reload();
     if (!isMock) {
       void refresh();

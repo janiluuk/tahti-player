@@ -2147,5 +2147,113 @@
     "confirmTitle": "Mennäänkö liveen?",
     "confirmDescription": "Lähetyksesi korvaa kanavan rotaation, ja kuulijat alkavat kuulla sen heti.",
     "confirmLabel": "Mene liveen"
+  },
+  "goLivePage": {
+    "loading": "Ladataan Lähetä live",
+    "status": {
+      "offline": "Offline",
+      "ready": "Valmis",
+      "live": "Livenä",
+      "reconnecting": "Yhdistetään uudelleen",
+      "until": "klo {{time}} asti"
+    },
+    "help": {
+      "open": "Miten lähettäminen toimii",
+      "connect": "Yhdistä OBS, Streamlabs, Traktor, Mixxx tai muu Icecast-yhteensopiva sovellus Lähetystunnukset-kohdan palvelimella ja striimiavaimella (tai mountilla ja salasanalla). Valitse sovelluksesi sieltä nähdäksesi sitä vastaavat kentät.",
+      "obs": "Käytätkö OBS:ää? Lähetystunnukset-kohdan \"Valmis OBS-asetus\" -lataus sisältää näkymäpohjan, johon tämän kanavan nykyiset tunnukset on jo täytetty.",
+      "multistream": "Kohteet peilaavat lähetyksen muille alustoille. Käytä tallennettuja kohteita Studiossa → Kanava, tai lisää vain tätä istuntoa varten."
+    },
+    "share": {
+      "copy": "Kopioi kanavan linkki",
+      "copied": "Kanavan linkki kopioitu.",
+      "failed": "Kanavan linkkiä ei voitu kopioida."
+    },
+    "start": {
+      "label": "Aloita lähetys",
+      "busy": "Aloitetaan…",
+      "missing": "Aloittaaksesi {{steps}}.",
+      "usageBlocked": "Tämän viikon lähetysaikasi on käytetty."
+    },
+    "missing": {
+      "show-info": "lisää ohjelman nimi",
+      "credentials": "lataa lähetystunnukset",
+      "encoder": "yhdistä enkooderi",
+      "recording": "määritä tallennus",
+      "destinations": "määritä kohteet",
+      "green-room": "määritä green room"
+    },
+    "end": {
+      "label": "Lopeta lähetys",
+      "confirmTitle": "Lopetetaanko lähetys?",
+      "confirmDescription": "Kuuntelijat eivät enää kuule sinua, ja kanava palaa kiertoonsa.",
+      "confirmLabel": "Lopeta lähetys"
+    },
+    "toasts": {
+      "ended": "Lähetys lopetettu."
+    },
+    "steps": {
+      "show-info": "Ohjelman tiedot",
+      "credentials": "Lähetystunnukset",
+      "encoder": "Enkooderin signaali",
+      "recording": "Tallennus",
+      "destinations": "Kohteet",
+      "green-room": "Green room"
+    },
+    "stepper": {
+      "label": "Lähetä live -vaiheet",
+      "done": "Valmis",
+      "current": "Nykyinen vaihe",
+      "upcoming": "Ei vielä tehty",
+      "error": "Vaatii huomiota",
+      "collapsed": "Vaihe {{position}}/{{total}}: {{title}}"
+    },
+    "caption": {
+      "required": "Pakollinen",
+      "connected": "Yhdistetty",
+      "reconnecting": "Signaali katkesi, yhdistetään",
+      "couldNotLoad": "Lataus epäonnistui",
+      "recordingOn": "Tallennus päällä",
+      "destinations_one": "{{count}} kohde",
+      "destinations_other": "{{count}} kohdetta"
+    },
+    "next": {
+      "label": "Seuraava: {{step}}",
+      "finalGuidance": "Siinä kaikki. Kun ohjelman nimi ja enkooderin signaali ovat valmiina, paina sivun yläreunan Aloita lähetys."
+    },
+    "autosave": {
+      "saving": "Tallennetaan…",
+      "saved": "Tallennettu",
+      "failed": "Tallennus epäonnistui.",
+      "retry": "Yritä uudelleen"
+    },
+    "showInfo": {
+      "helper": "Tämä näkyy kuuntelijoille kanavallasi lähetyksen aikana. Muutokset tallentuvat automaattisesti.",
+      "helperDraft": "Tämä näkyy kuuntelijoille kanavallasi lähetyksen aikana. Muutokset tallentuvat automaattisesti ja otetaan käyttöön, kun enkooderi yhdistää.",
+      "cover": "Lisää kansikuva",
+      "addCover": "Lisää kansikuva",
+      "changeCover": "Vaihda kansikuva",
+      "change": "Vaihda",
+      "uploading": "Ladataan…",
+      "nameHint": "Pakollinen, enintään {{max}} merkkiä.",
+      "nameRequired": "Lisää ohjelman nimi, jotta voit lähettää.",
+      "tooLong": "Enintään {{max}} merkkiä.",
+      "taglineOptional": "Iskulause (valinnainen)",
+      "fansOnly": "Vain faneille",
+      "privateHideByUrlOnly": "Yksityinen piilottaa sivun listoista ja hausta. Kuka tahansa URL:n saanut voi silti avata HLS-striimin — MinIO ei vaadi kirjautumista.",
+      "series": "Sarja",
+      "episode": "Jakso {{number}}",
+      "seriesEpisodeTitle": "{{series}} - Jakso {{number}}",
+      "lockedWhileLive": "Ei voi muuttaa lähetyksen aikana."
+    },
+    "encoder": {
+      "audio": "Ääni",
+      "startStreaming": "Aloita striimaus OBS:ssä, Traktorissa, Mixxxissä tai muussa Icecast-yhteensopivassa sovelluksessa.",
+      "onAirTitle": "Lähetyksesi on käynnissä",
+      "takeOverTitle": "Valmis ottamaan kierron haltuun",
+      "reconnectingTitle": "Enkooderin signaali katkesi",
+      "reconnectBy": "Enkooderi katkesi. Yhdistä se uudelleen klo {{time}} mennessä, jotta lähetys jatkuu.",
+      "reconnectSoon": "Enkooderi katkesi. Yhdistä se pian uudelleen, jotta lähetys jatkuu."
+    },
+    "moreActions": "Lisää Go live -toimintoja"
   }
 }

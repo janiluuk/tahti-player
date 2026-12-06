@@ -21,19 +21,19 @@ const ACTION_BUTTON =
 /** Why Start broadcast is unavailable, e.g. "Add a show name and connect
  * your encoder to start." */
 export function startBlockedReason(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'studio']>,
   missing: GoLiveStepId[],
   usageBlocked: boolean,
 ): string | null {
   if (missing.length > 0) {
-    const names = missing.map((step) => t(`goLivePage.missing.${step}`));
-    return t('goLivePage.start.missing', {
+    const names = missing.map((step) => t(`studio:goLivePage.missing.${step}`));
+    return t('studio:goLivePage.start.missing', {
       steps: new Intl.ListFormat(dateLocaleTag(), {
         type: 'conjunction',
       }).format(names),
     });
   }
-  return usageBlocked ? t('goLivePage.start.usageBlocked') : null;
+  return usageBlocked ? t('studio:goLivePage.start.usageBlocked') : null;
 }
 
 export async function copyChannelLink(slug: string): Promise<boolean> {
@@ -78,16 +78,16 @@ export function GoLiveHeader({
 
   const share = async () => {
     if (await copyChannelLink(slug)) {
-      toast.success(t('goLivePage.share.copied'));
+      toast.success(t('studio:goLivePage.share.copied'));
     } else {
-      toast.error(t('goLivePage.share.failed'));
+      toast.error(t('studio:goLivePage.share.failed'));
     }
   };
 
   const overflowItems = [
     {
       id: 'help',
-      label: t('goLivePage.help.open'),
+      label: t('studio:goLivePage.help.open'),
       icon: <CircleHelpIcon size={14} aria-hidden />,
       onSelect: onHelp,
     },
@@ -95,7 +95,7 @@ export function GoLiveHeader({
       ? [
           {
             id: 'share',
-            label: t('goLivePage.share.copy'),
+            label: t('studio:goLivePage.share.copy'),
             icon: <Share2Icon size={14} aria-hidden />,
             onSelect: () => {
               void share();
@@ -131,7 +131,7 @@ export function GoLiveHeader({
             onClick={onEnd}
           >
             <SquareIcon size={16} aria-hidden />
-            {t('goLivePage.end.label')}
+            {t('studio:goLivePage.end.label')}
           </Button>
         ) : (
           <Tooltip
@@ -157,7 +157,9 @@ export function GoLiveHeader({
               }}
             >
               <RadioIcon size={16} aria-hidden />
-              {busy ? t('goLivePage.start.busy') : t('goLivePage.start.label')}
+              {busy
+                ? t('studio:goLivePage.start.busy')
+                : t('studio:goLivePage.start.label')}
             </Button>
             {blockedReason ? (
               <span id={reasonId} className="sr-only">
@@ -167,7 +169,7 @@ export function GoLiveHeader({
           </Tooltip>
         )}
         <OverflowMenu
-          label={t('goLivePage.moreActions')}
+          label={t('studio:goLivePage.moreActions')}
           items={overflowItems}
           data-testid="go-live-more-actions"
         />

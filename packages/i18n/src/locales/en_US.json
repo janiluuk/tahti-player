@@ -9061,114 +9061,6 @@
       "delivered": "On your hearthis.at account.",
       "failed": "The last export failed. Try again."
     },
-    "goLivePage": {
-      "loading": "Loading Go live",
-      "status": {
-        "offline": "Offline",
-        "ready": "Ready",
-        "live": "Live",
-        "reconnecting": "Reconnecting",
-        "until": "until {{time}}"
-      },
-      "help": {
-        "open": "How broadcasting works",
-        "connect": "Connect OBS, Streamlabs, Traktor, Mixxx or another Icecast-compatible app with the server and stream key (or mount and password) under Stream credentials. Pick your app there to see the matching fields.",
-        "obs": "Using OBS? The \"Ready-made OBS setup\" download under Stream credentials bundles a scene preset with this channel's current credentials already filled in.",
-        "multistream": "Destinations mirror your broadcast to other platforms. Reuse saved destinations from Studio → Channel, or add one for this session only."
-      },
-      "share": {
-        "copy": "Copy channel link",
-        "copied": "Channel link copied.",
-        "failed": "Couldn't copy the channel link."
-      },
-      "start": {
-        "label": "Start broadcast",
-        "busy": "Starting…",
-        "missing": "To start, {{steps}}.",
-        "usageBlocked": "Your broadcast time for this week is used up."
-      },
-      "missing": {
-        "show-info": "add a show name",
-        "credentials": "load your stream credentials",
-        "encoder": "connect your encoder",
-        "recording": "set up recording",
-        "destinations": "set up destinations",
-        "green-room": "set up the green room"
-      },
-      "end": {
-        "label": "End broadcast",
-        "confirmTitle": "End the broadcast?",
-        "confirmDescription": "Listeners stop hearing you and the channel goes back to its rotation.",
-        "confirmLabel": "End broadcast"
-      },
-      "toasts": {
-        "ended": "Broadcast ended."
-      },
-      "steps": {
-        "show-info": "Show info",
-        "credentials": "Stream credentials",
-        "encoder": "Encoder signal",
-        "recording": "Recording",
-        "destinations": "Destinations",
-        "green-room": "Green room"
-      },
-      "stepper": {
-        "label": "Go live steps",
-        "done": "Done",
-        "current": "Current step",
-        "upcoming": "Not done yet",
-        "error": "Needs attention",
-        "collapsed": "Step {{position}} of {{total}}: {{title}}"
-      },
-      "caption": {
-        "required": "Required",
-        "connected": "Connected",
-        "reconnecting": "Signal lost, reconnecting",
-        "couldNotLoad": "Couldn't load",
-        "recordingOn": "Recording on",
-        "destinations_one": "{{count}} destination",
-        "destinations_other": "{{count}} destinations"
-      },
-      "next": {
-        "label": "Next: {{step}}",
-        "finalGuidance": "That's everything. Once the show name and encoder signal are done, use Start broadcast at the top of the page."
-      },
-      "autosave": {
-        "saving": "Saving…",
-        "saved": "Saved",
-        "failed": "Couldn't save.",
-        "retry": "Retry"
-      },
-      "showInfo": {
-        "helper": "What listeners see on your channel while you're live. Changes save automatically.",
-        "helperDraft": "What listeners see on your channel while you're live. Changes save automatically and apply when your encoder connects.",
-        "cover": "Add cover",
-        "addCover": "Add a cover image",
-        "changeCover": "Change cover image",
-        "change": "Change",
-        "uploading": "Uploading…",
-        "nameHint": "Required, up to {{max}} characters.",
-        "nameRequired": "Add a show name to go live.",
-        "tooLong": "Keep it to {{max}} characters.",
-        "taglineOptional": "Tagline (optional)",
-        "fansOnly": "Fans only",
-        "privateHideByUrlOnly": "Private only hides the page from lists and search. Anyone with the URL can still open the HLS stream — MinIO does not require a login.",
-        "series": "Series",
-        "episode": "Episode {{number}}",
-        "seriesEpisodeTitle": "{{series}} - Episode {{number}}",
-        "lockedWhileLive": "Can't be changed while you're live."
-      },
-      "encoder": {
-        "audio": "Audio",
-        "startStreaming": "Start streaming in OBS, Traktor, Mixxx or another Icecast-compatible app.",
-        "onAirTitle": "Your broadcast is on air",
-        "takeOverTitle": "Ready to take over the rotation",
-        "reconnectingTitle": "Encoder signal lost",
-        "reconnectBy": "Your encoder dropped. Reconnect it by {{time}} to keep the broadcast going.",
-        "reconnectSoon": "Your encoder dropped. Reconnect it soon to keep the broadcast going."
-      },
-      "moreActions": "More Go live actions"
-    },
     "batch51": {
       "mcpCouldNotStart": "The MCP server could not start",
       "uploadedToMixcloud": "Uploaded to Mixcloud.",
@@ -11122,7 +11014,8 @@
       "you": "you",
       "toBookASlot": "to book a slot.",
       "addShowDetails": "Add the show details for your {{date}} broadcast.",
-      "bookSlot": "Book {{hours}}h slot"
+      "bookSlot": "Book {{hours}}h slot",
+      "episode": "Episode {{number}}"
     },
     "queueConfirmDialogBatch35": {
       "title_one": "Queue {{count}} track?",
