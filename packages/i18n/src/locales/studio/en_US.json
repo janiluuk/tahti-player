@@ -2324,5 +2324,18 @@
     "removedNamed": "Removed {{title}}.",
     "createFailed": "Could not create the project.",
     "loading": "Loading…"
+  },
+  "studioChannelView": {
+    "backToChannelSettings": "Back to Channel settings",
+    "channelSetup": "Channel setup",
+    "createYourChannelFirstTo": "Create your channel first to manage its stream.",
+    "multistreamDestinations": "Live destinations",
+    "openGreenRoomChat": "Open Green Room chat",
+    "openSettings": "Open settings",
+    "overallStatistics": "Overall statistics",
+    "programmeInChannelSettings": "Your automatic program",
+    "programmeInChannelSettingsDescription": "Rotation, playlists and clips are managed in Channel settings.",
+    "sessionOnBroadcast": "Session on Broadcast",
+    "streamManager": "Stream manager"
   }
 }

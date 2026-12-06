@@ -53,7 +53,7 @@ function ChannelSetupPanel() {
   const host = `${user?.username ?? 'your-name'}.tahti.live`;
   return (
     <StudioPanel
-      title={t('studioChannelView.channelSetup')}
+      title={t('studio:studioChannelView.channelSetup')}
       description={t('studio:studioChannelText.createToUnlock', { host })}
     >
       <Button disabled={!user} onClick={openChannelSetup}>
@@ -69,8 +69,10 @@ function ChannelHomeLinks() {
   const username = useAuthStore((s) => s.user?.username);
   return (
     <StudioPanel
-      title={t('studioChannelView.programmeInChannelSettings')}
-      description={t('studioChannelView.programmeInChannelSettingsDescription')}
+      title={t('studio:studioChannelView.programmeInChannelSettings')}
+      description={t(
+        'studio:studioChannelView.programmeInChannelSettingsDescription',
+      )}
       action={
         <ButtonLink
           to="/studio/channel/$section"
@@ -79,14 +81,14 @@ function ChannelHomeLinks() {
           variant="secondary"
         >
           <ListMusicIcon size={14} aria-hidden className="mr-1.5" />
-          {t('studioChannelView.openSettings')}
+          {t('studio:studioChannelView.openSettings')}
         </ButtonLink>
       }
     >
       <div className="flex flex-wrap gap-1" data-testid="channel-home-links">
         <ButtonLink to="/studio/stats" size="sm" variant="text">
           <BarChart3Icon size={14} aria-hidden className="mr-1.5" />
-          {t('studioChannelView.overallStatistics')}
+          {t('studio:studioChannelView.overallStatistics')}
         </ButtonLink>
         <ButtonLink to="/studio/chat" size="sm" variant="text">
           <MessageSquareIcon size={14} aria-hidden className="mr-1.5" />
@@ -100,7 +102,7 @@ function ChannelHomeLinks() {
             variant="text"
           >
             <UsersIcon size={14} aria-hidden className="mr-1.5" />
-            {t('studioChannelView.openGreenRoomChat')}
+            {t('studio:studioChannelView.openGreenRoomChat')}
           </ButtonLink>
         ) : null}
         <ButtonLink
@@ -110,7 +112,7 @@ function ChannelHomeLinks() {
           variant="text"
         >
           <VideoIcon size={14} aria-hidden className="mr-1.5" />
-          {t('studioChannelView.sessionOnBroadcast')}
+          {t('studio:studioChannelView.sessionOnBroadcast')}
         </ButtonLink>
         <ButtonLink
           to="/studio/go-live"
@@ -119,7 +121,7 @@ function ChannelHomeLinks() {
           variant="text"
         >
           <WifiIcon size={14} aria-hidden className="mr-1.5" />
-          {t('studioChannelView.multistreamDestinations')}
+          {t('studio:studioChannelView.multistreamDestinations')}
         </ButtonLink>
       </div>
     </StudioPanel>
@@ -139,9 +141,9 @@ function RadioSection() {
       return channel?.slug ? (
         <StreamManagerPanel slug={channel.slug} channelState={channel.state} />
       ) : (
-        <StudioPanel title={t('studioChannelView.streamManager')}>
+        <StudioPanel title={t('studio:studioChannelView.streamManager')}>
           <p className="text-foreground-secondary text-sm">
-            {t('studioChannelView.createYourChannelFirstTo')}
+            {t('studio:studioChannelView.createYourChannelFirstTo')}
           </p>
         </StudioPanel>
       );

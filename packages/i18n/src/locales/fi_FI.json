@@ -5942,19 +5942,8 @@
       "playlists": "Soittolistat"
     },
     "studioChannelView": {
-      "createYourChannelFirstTo": "Luo ensin kanavasi hallitaksesi sen lähetystä.",
-      "openGreenRoomChat": "Avaa green roomin keskustelu",
-      "sessionOnBroadcast": "Istunto Lähetys-sivulla",
-      "overallStatistics": "Kokonaistilastot",
-      "channelSetup": "Kanavan asetukset",
-      "streamManager": "Lähetyksen hallinta",
       "settings": "Asetukset",
-      "settingsDescription": "Valitse, mitä kanavallasi soi automaattisesti silloin, kun et ole livessä.",
-      "programmeInChannelSettings": "Automaattiohjelmasi",
-      "programmeInChannelSettingsDescription": "Rotaatiota, soittolistoja ja klippejä hallitaan Kanavan asetuksissa.",
-      "openSettings": "Avaa asetukset",
-      "backToChannelSettings": "Takaisin Kanavan asetuksiin",
-      "multistreamDestinations": "Live-kohteet"
+      "settingsDescription": "Valitse, mitä kanavallasi soi automaattisesti silloin, kun et ole livessä."
     },
     "chatView": {
       "openChat": "Avaa keskustelu",

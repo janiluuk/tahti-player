@@ -5,7 +5,7 @@ import { ChannelAnnouncementsPanel } from '../../components/ChannelAnnouncements
 import { StudioGate } from '../../components/StudioGate';
 
 export function StudioChannelClipsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
 
   return (
     <StudioGate requireChannel>
@@ -17,7 +17,7 @@ export function StudioChannelClipsView() {
             <BackButtonLink
               to="/studio/channel/$section"
               params={{ section: 'settings' }}
-              aria-label={t('studioChannelView.backToChannelSettings')}
+              aria-label={t('studio:studioChannelView.backToChannelSettings')}
             />
           }
         >

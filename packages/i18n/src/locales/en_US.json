@@ -5942,19 +5942,8 @@
       "playlists": "Playlists"
     },
     "studioChannelView": {
-      "createYourChannelFirstTo": "Create your channel first to manage its stream.",
-      "openGreenRoomChat": "Open Green Room chat",
-      "sessionOnBroadcast": "Session on Broadcast",
-      "overallStatistics": "Overall statistics",
-      "channelSetup": "Channel setup",
-      "streamManager": "Stream manager",
       "settings": "Settings",
-      "settingsDescription": "Choose what your channel plays automatically when you are not live.",
-      "programmeInChannelSettings": "Your automatic program",
-      "programmeInChannelSettingsDescription": "Rotation, playlists and clips are managed in Channel settings.",
-      "openSettings": "Open settings",
-      "backToChannelSettings": "Back to Channel settings",
-      "multistreamDestinations": "Live destinations"
+      "settingsDescription": "Choose what your channel plays automatically when you are not live."
     },
     "chatView": {
       "openChat": "Open chat",

@@ -2324,5 +2324,18 @@
     "removedNamed": "Poistettu {{title}}.",
     "createFailed": "Projektia ei voitu luoda.",
     "loading": "Ladataan…"
+  },
+  "studioChannelView": {
+    "backToChannelSettings": "Takaisin Kanavan asetuksiin",
+    "channelSetup": "Kanavan asetukset",
+    "createYourChannelFirstTo": "Luo ensin kanavasi hallitaksesi sen lähetystä.",
+    "multistreamDestinations": "Live-kohteet",
+    "openGreenRoomChat": "Avaa green roomin keskustelu",
+    "openSettings": "Avaa asetukset",
+    "overallStatistics": "Kokonaistilastot",
+    "programmeInChannelSettings": "Automaattiohjelmasi",
+    "programmeInChannelSettingsDescription": "Rotaatiota, soittolistoja ja klippejä hallitaan Kanavan asetuksissa.",
+    "sessionOnBroadcast": "Istunto Lähetys-sivulla",
+    "streamManager": "Lähetyksen hallinta"
   }
 }
