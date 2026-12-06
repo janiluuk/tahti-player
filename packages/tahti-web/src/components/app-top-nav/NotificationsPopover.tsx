@@ -1,10 +1,48 @@
+import { useRouter } from '@tanstack/react-router';
+import type { ReactNode } from 'react';
+
 import { useTranslation } from '@tahti-player/i18n';
 import { Badge, Button, ButtonLink } from '@tahti-player/ui';
 
 import { cn } from '../../lib/cn';
+import { inAppPath, isPlainLeftClick } from '../../lib/inAppPath';
 import { PageEmpty, PageError } from '../PageStates';
 import { NotificationEventInvites } from './NotificationEventInvites';
 import { type TopNavState } from './useTopNavState';
+
+/** Same-origin / Tahti-host notification URLs go through the router so
+ * following them does not reload the document and stop playback. */
+function NotificationLink({
+  url,
+  onNavigate,
+  children,
+}: {
+  url: string;
+  onNavigate: () => void;
+  children: ReactNode;
+}) {
+  const router = useRouter();
+  const appPath =
+    typeof window === 'undefined'
+      ? null
+      : inAppPath(url, window.location.origin);
+  return (
+    <a
+      href={appPath ?? url}
+      className="block hover:underline"
+      onClick={(event) => {
+        onNavigate();
+        if (!appPath || event.defaultPrevented || !isPlainLeftClick(event)) {
+          return;
+        }
+        event.preventDefault();
+        router.history.push(appPath);
+      }}
+    >
+      {children}
+    </a>
+  );
+}
 
 /** The notifications quick view; the account menu's Notifications item
  * opens it. */
@@ -103,10 +141,9 @@ export function NotificationsPopover({ nav }: { nav: TopNavState }) {
                         </Badge>
                       ) : null}
                       {notification.url ? (
-                        <a
-                          href={notification.url}
-                          className="block hover:underline"
-                          onClick={() => {
+                        <NotificationLink
+                          url={notification.url}
+                          onNavigate={() => {
                             if (!notification.readAt && !notification.sticky) {
                               void acknowledgeNotification(notification.id);
                             }
@@ -120,7 +157,7 @@ export function NotificationsPopover({ nav }: { nav: TopNavState }) {
                               {notification.body}
                             </span>
                           ) : null}
-                        </a>
+                        </NotificationLink>
                       ) : (
                         <>
                           <span className="font-semibold">

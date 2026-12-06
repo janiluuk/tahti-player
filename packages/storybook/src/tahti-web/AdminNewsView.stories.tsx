@@ -28,6 +28,7 @@ export const Default: Story = {
         canvas.getByText('Tahti is open. Come find your next favourite.'),
       ).toBeVisible(),
     );
+    await expect(canvas.getByTestId('admin-news-cover')).toBeVisible();
     await expect(canvas.getByText('AGM date set for October')).toBeVisible();
     await expect(
       canvas.getAllByRole('img', { name: 'Includes image' }).length,

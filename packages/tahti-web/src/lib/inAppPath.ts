@@ -1,3 +1,5 @@
+import type { MouseEvent } from 'react';
+
 import { artistSubdomainLabel } from './channelSubdomain';
 
 /** Hosts that serve this same SPA with the same routes. */
@@ -7,6 +9,19 @@ const SHARED_HOSTS = new Set([
   'app.tahti.live',
   'beta.tahti.live',
 ]);
+
+/** True for a plain primary click (no modifier keys / other buttons). */
+export function isPlainLeftClick(
+  event: MouseEvent<HTMLAnchorElement>,
+): boolean {
+  return (
+    event.button === 0 &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey
+  );
+}
 
 /**
  * The in-app path for a link the SPA can open itself, or null when it points

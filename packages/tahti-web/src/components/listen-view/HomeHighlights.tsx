@@ -66,14 +66,18 @@ type TrackRowItem = {
 function TrackCard({
   track,
   rank,
+  row,
 }: {
   track: DiscoverTrackItem;
   rank?: number;
+  row?: DiscoverTrackItem[];
 }) {
   const { t } = useTranslation(['web', 'listen']);
   const navigate = useNavigate();
-  const { isPlaying, loading, togglePlay, queue } =
-    useDiscoverTrackPlayback(track);
+  const { isPlaying, loading, togglePlay, queue } = useDiscoverTrackPlayback(
+    track,
+    row ? { row } : undefined,
+  );
   const soundId = track.id.replace(/^sound:/, '');
   return (
     <Card
@@ -122,6 +126,12 @@ const renderTrack = ({ track, rank }: TrackRowItem) => (
   <TrackCard track={track} rank={rank} />
 );
 
+const renderSelectsTrack =
+  (row: DiscoverTrackItem[]) =>
+  ({ track, rank }: TrackRowItem) => (
+    <TrackCard track={track} rank={rank} row={row} />
+  );
+
 const loadSelects = () => fetchTahtiSelects();
 const loadTrending = () =>
   fetchTopTracks('week', 'desc', { genres: [], contentTypes: [] });
@@ -153,7 +163,7 @@ export function TahtiSelectsRow() {
         filterable={false}
         items={items}
         labels={rowLabels}
-        renderItem={renderTrack}
+        renderItem={renderSelectsTrack(selects.data)}
       />
     </ListenSection>
   );

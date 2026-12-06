@@ -46,6 +46,11 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'FinnRadio shows the track that is on, the same way Radio Helsinki does, so the player title is the song instead of only the station name.',
+          'Community chat has its own sidebar tab, so you can open the chat hub without hunting through Help or a channel page.',
+          'Playing a Tahti Selects pick with an empty queue lines up the rest of that row next, so Next keeps the curated run going.',
+          'The full track page has previous and next controls, so you can step through a queue or an artist’s other tracks without leaving the page chrome.',
+          'Notification links that stay on Tahti no longer reload the whole app, so the track you were hearing keeps playing.',
           'The Help hub has a Send feedback button at the top, so a question or idea for the board is one tap away instead of buried in a guide.',
           'Finnish news on Listen now says “Mitä täällä tapahtuu?”, and the open-doors post has a proper cover; a new post invites governing members.',
           'Coming-up event posters slide to the next one after twenty quiet seconds, so the banner keeps moving without you poking it.',

@@ -27,7 +27,7 @@ describe('stationNowPlayingSource', () => {
     }
   });
 
-  it('uses FinnRadio live metadata for the active programme or track', () => {
+  it('uses FinnRadio programme page and stream like Radio Helsinki', () => {
     const station = radioStation('finnradio')!;
     expect(station).toMatchObject({
       name: 'FinnRadio',
@@ -36,8 +36,9 @@ describe('stationNowPlayingSource', () => {
       logoUrl: '/radio-logos/finnradio.webp',
       programmingUrl: 'https://www.finnradio.live/ohjelmaopas',
     });
+    expect(station.nowPlayingIcyOnly).toBeUndefined();
     expect(stationNowPlayingSource(station)).toEqual({
-      programmingUrl: null,
+      programmingUrl: 'https://www.finnradio.live/ohjelmaopas',
       streamUrl: 'https://servidor39-5.brlogic.com:7076/live',
     });
   });

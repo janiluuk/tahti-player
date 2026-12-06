@@ -2,6 +2,7 @@ import {
   ExternalLinkIcon,
   EyeIcon,
   EyeOffIcon,
+  ImageIcon,
   PlusIcon,
   Trash2Icon,
 } from 'lucide-react';
@@ -218,46 +219,62 @@ export function AdminNewsView() {
                           key={post.id}
                           className="flex flex-wrap items-start justify-between gap-3 py-3 first:pt-0 last:pb-0"
                         >
-                          {post.imageUrl ? (
-                            <MediaArtwork
-                              src={post.imageUrl}
-                              alt={t('admin:adminNews.includesImage')}
-                              seed={post.id}
-                              size="sm"
-                              className="shrink-0"
-                            />
-                          ) : null}
-                          <div className="min-w-0 flex-1 basis-64">
-                            <div className="flex items-center gap-2 font-medium">
-                              {post.linkUrl ? (
-                                <>
-                                  <ExternalLinkIcon
-                                    size={14}
-                                    aria-hidden
-                                    className="text-primary-strong"
-                                  />
-                                  <span className="sr-only">
-                                    {t('admin:adminNews.includesLink')}
-                                  </span>
-                                </>
-                              ) : null}
-                              {post.headline}
+                          <div className="flex min-w-0 flex-1 basis-64 gap-3">
+                            {post.imageUrl ? (
+                              <div data-testid="admin-news-cover">
+                                <MediaArtwork
+                                  src={post.imageUrl}
+                                  alt=""
+                                  seed={post.id}
+                                  size="md"
+                                  className="size-14 min-w-14 shrink-0 rounded"
+                                />
+                              </div>
+                            ) : null}
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-2 font-medium">
+                                {post.imageUrl ? (
+                                  <>
+                                    <ImageIcon
+                                      size={14}
+                                      aria-hidden
+                                      className="text-primary-strong"
+                                    />
+                                    <span className="sr-only">
+                                      {t('admin:adminNews.includesImage')}
+                                    </span>
+                                  </>
+                                ) : null}
+                                {post.linkUrl ? (
+                                  <>
+                                    <ExternalLinkIcon
+                                      size={14}
+                                      aria-hidden
+                                      className="text-primary-strong"
+                                    />
+                                    <span className="sr-only">
+                                      {t('admin:adminNews.includesLink')}
+                                    </span>
+                                  </>
+                                ) : null}
+                                {post.headline}
+                              </div>
+                              <p className="text-foreground-secondary text-xs">
+                                {t('admin:adminBatch30j.by', {
+                                  name: post.authorName,
+                                })}{' '}
+                                ·{' '}
+                                {post.publishedAt ? (
+                                  <>
+                                    {t('admin:adminBatch30j.published')}{' '}
+                                    <ListingDate value={post.publishedAt} />
+                                  </>
+                                ) : (
+                                  t('admin:adminBatch30j.draft')
+                                )}
+                              </p>
+                              <p className="mt-1 text-sm">{post.summary}</p>
                             </div>
-                            <p className="text-foreground-secondary text-xs">
-                              {t('admin:adminBatch30j.by', {
-                                name: post.authorName,
-                              })}{' '}
-                              ·{' '}
-                              {post.publishedAt ? (
-                                <>
-                                  {t('admin:adminBatch30j.published')}{' '}
-                                  <ListingDate value={post.publishedAt} />
-                                </>
-                              ) : (
-                                t('admin:adminBatch30j.draft')
-                              )}
-                            </p>
-                            <p className="mt-1 text-sm">{post.summary}</p>
                           </div>
                           <div className="flex flex-wrap gap-2">
                             <EditIconButton

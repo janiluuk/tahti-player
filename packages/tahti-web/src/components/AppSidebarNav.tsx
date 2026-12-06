@@ -6,6 +6,7 @@ import {
   LayoutDashboardIcon,
   LibraryIcon,
   ListMusicIcon,
+  MessageCircleIcon,
   RadioIcon,
   SettingsIcon,
   ShieldIcon,
@@ -76,6 +77,14 @@ export function AppSidebarNav({ compact }: { compact: boolean }) {
               icon={<LibraryIcon size={16} />}
               label={t('nav.library')}
               isSelected={sidebarActive === 'library'}
+            />
+          </div>
+          <div data-tour-id="nav-chat">
+            <SidebarNavigationItem
+              to="/chat"
+              icon={<MessageCircleIcon size={16} />}
+              label={t('nav.chat')}
+              isSelected={sidebarActive === 'chat'}
             />
           </div>
           <div data-tour-id="nav-studio" className="flex flex-col gap-2">

@@ -78,7 +78,6 @@ export const RADIO_STATIONS: RadioStation[] = [
     streamUrl: 'https://servidor39-5.brlogic.com:7076/live',
     detailUrl: 'https://www.finnradio.live/',
     programmingUrl: 'https://www.finnradio.live/ohjelmaopas',
-    nowPlayingIcyOnly: true,
   },
 ];
 

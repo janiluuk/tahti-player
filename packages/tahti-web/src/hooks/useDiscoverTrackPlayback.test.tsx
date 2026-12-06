@@ -27,7 +27,7 @@ describe('useDiscoverTrackPlayback', () => {
       },
     });
     const play = vi.fn();
-    usePlayerStore.setState({ play, currentId: null });
+    usePlayerStore.setState({ play, currentId: null, queue: [] });
     const { result } = renderHook(() =>
       useDiscoverTrackPlayback({
         id: 'sound:s1',
@@ -39,6 +39,47 @@ describe('useDiscoverTrackPlayback', () => {
     await act(() => result.current.togglePlay());
     expect(play).toHaveBeenCalledWith(
       expect.objectContaining({ id: 'sound:s1', peaks: [7, 210, 64] }),
+    );
+  });
+
+  it('queues the rest of a Selects row when the queue is empty', async () => {
+    const play = vi.fn();
+    usePlayerStore.setState({ play, currentId: null, queue: [] });
+    const row = [
+      {
+        id: 'sound:a',
+        title: 'A',
+        artist: 'Aino',
+        channelSlug: 'aino',
+        audioUrl: 'https://cdn.example/a.mp3',
+      },
+      {
+        id: 'sound:b',
+        title: 'B',
+        artist: 'Aino',
+        channelSlug: 'aino',
+        audioUrl: 'https://cdn.example/b.mp3',
+      },
+      {
+        id: 'sound:c',
+        title: 'C',
+        artist: 'Aino',
+        channelSlug: 'aino',
+        audioUrl: 'https://cdn.example/c.mp3',
+      },
+    ];
+    const { result } = renderHook(() =>
+      useDiscoverTrackPlayback(row[0]!, { row }),
+    );
+    await act(() => result.current.togglePlay());
+    expect(play).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'sound:a' }),
+      {
+        enqueueRest: [
+          expect.objectContaining({ id: 'sound:b' }),
+          expect.objectContaining({ id: 'sound:c' }),
+        ],
+      },
     );
   });
 });
