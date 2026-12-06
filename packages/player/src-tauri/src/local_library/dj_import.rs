@@ -15,7 +15,9 @@ use super::itunes_import::{
     Planned, Status, PROGRESS_EVENT,
 };
 use super::itunes_xml::{parse_library, XmlLibrary};
-use super::{engine_dj, playlist_files, pool, rekordbox_xml, serato_crates, traktor_nml};
+use super::{
+    engine_dj, playlist_files, pool, rekordbox_db, rekordbox_xml, serato_crates, traktor_nml,
+};
 
 /// DJ software whose collection can be imported like an iTunes library.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize, specta::Type)]
@@ -63,7 +65,8 @@ pub(super) fn read_library(format: LibraryFormat, source: &Path) -> Result<XmlLi
     if format == LibraryFormat::Dj(DjFormat::Playlists) {
         return playlist_files::read_library(source);
     }
-    if format == LibraryFormat::Dj(DjFormat::Rekordbox) && rekordbox_db::looks_like_rekordbox_db(source)
+    if format == LibraryFormat::Dj(DjFormat::Rekordbox)
+        && rekordbox_db::looks_like_rekordbox_db(source)
     {
         return rekordbox_db::read_library(source);
     }
