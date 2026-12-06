@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Studio Releases keeps your search in the address bar, so a filtered release list comes back after a refresh.',
           'Discover → Events has a Map view: every town with events gets a pin sized by how much is on, and tapping one lists what is happening there, so you can see where things are at a glance.',
           'A Today choice in the events date filter shows just what is on today, for when you want to go out tonight.',
           'An event page now glows with its own artwork behind the whole page, the previous and next arrows sit on the banner where your eyes already are, and stepping between events eases in gently.',

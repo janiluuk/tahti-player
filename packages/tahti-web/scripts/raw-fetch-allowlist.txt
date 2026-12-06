@@ -1,5 +1,4 @@
 packages/tahti-web/src/api/admin/admin-registry-plugins.ts:154
-packages/tahti-web/src/api/admin/admin-status.ts:58
 packages/tahti-web/src/api/announcements.ts:249
 packages/tahti-web/src/api/announcements.ts:70
 packages/tahti-web/src/api/client-auth.ts:75

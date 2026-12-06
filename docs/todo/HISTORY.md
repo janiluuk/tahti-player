@@ -1,3 +1,9 @@
+## 2026-12-06 — Discover Events music/source filters (fold)
+
+From `events-music-source-filters.md` (#2301, 0.0.546): music-only default,
+calendar source filter, secondary filters behind Filters, per-city Vantaa/Espoo
+labels. Live post / gallery deploy leftovers stay on `discover-events-tab.md`.
+
 ## 2026-12-06 — Next 30f: storage usage, audio editor audit, playlist covers (fold)
 
 - Admin → Storage "Storage servers and CDN" (#2287, tahti-org#1213): space, objects, traffic and requests per MinIO (cdn.tahti.live, tahti.local via `MINIO_USAGE_TARGETS`) from MinIO metrics, Cloudflare R2 size, 30-day Class A/B requests and a list-price estimate (`R2_ACCOUNT_ID` + `R2_API_TOKEN`, Account Analytics Read; both in prod `stack.env`).

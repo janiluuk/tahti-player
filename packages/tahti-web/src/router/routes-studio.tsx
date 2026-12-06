@@ -192,10 +192,16 @@ export const studioMasteringRoute = createRoute({
 export const studioReleasesRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: '/studio/releases',
-  validateSearch: (search: Record<string, unknown>): { create?: boolean } => ({
-    create:
-      search.create === true || search.create === 'true' ? true : undefined,
-  }),
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { create?: boolean; q?: string } => {
+    const q = typeof search.q === 'string' ? search.q.trim() : '';
+    return {
+      create:
+        search.create === true || search.create === 'true' ? true : undefined,
+      q: q || undefined,
+    };
+  },
   component: StudioReleasesView,
 });
 

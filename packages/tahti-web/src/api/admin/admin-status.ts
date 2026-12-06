@@ -1,8 +1,7 @@
 import type { FetchMeta } from '../client';
-import { apiBase } from '../http';
+import { requestJson } from '../client-request';
 import { failMeta, isForceMock } from '../mode';
-
-// ── Status ──────────────────────────────────────────────────────────────────
+import { RequestJsonError } from '../request-json';
 
 export type AdminStatusCheck = {
   state: 'up' | 'down' | 'skipped';
@@ -55,18 +54,17 @@ export async function fetchAdminStatus(): Promise<{
     };
   }
   try {
-    const res = await fetch(`${apiBase()}/api/v1/status`, {
-      credentials: 'include',
-      headers: { Accept: 'application/json' },
-    });
-    // The API answers 503 with the full body whenever a check is down, which is
-    // exactly when this page needs to render it.
-    if (!res.ok && res.status !== 503) {
-      throw new Error(`/api/v1/status → ${res.status}`);
-    }
-    const data = (await res.json()) as AdminStatusData;
+    const { data } = await requestJson<AdminStatusData>('/api/v1/status');
     return { data, meta: { source: 'api' } };
   } catch (err) {
+    if (
+      err instanceof RequestJsonError &&
+      err.status === 503 &&
+      err.body &&
+      typeof err.body === 'object'
+    ) {
+      return { data: err.body as AdminStatusData, meta: { source: 'api' } };
+    }
     return { data: null, meta: failMeta(err) };
   }
 }

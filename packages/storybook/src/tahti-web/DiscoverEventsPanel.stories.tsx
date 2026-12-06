@@ -119,3 +119,24 @@ export const NoMatches: Story = {
     ).toBeVisible();
   },
 };
+
+export const MusicOnlySourceNoMatches: Story = {
+  decorators: [withMockAuth(null)],
+  render: () => (
+    <FilteredPanel
+      initial={{
+        ...DEFAULT_EVENTS_FILTERS,
+        musicOnly: true,
+        source: 'helsinki',
+        q: 'zzzz-no-such-gig',
+      }}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      await canvas.findByText('No events match these filters'),
+    ).toBeVisible();
+    await expect(canvas.getByTestId('discover-events-filters')).toBeVisible();
+  },
+};

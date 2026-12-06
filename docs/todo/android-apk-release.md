@@ -15,6 +15,8 @@
 - [ ] A real local signed build on a machine with the SDK, NDK and keystore.
 - [ ] Set `ANDROID_RELEASES_ENABLED=true` once the manual run works.
 
-## Unsigned CI vs keystore (next-50i)
+## Unsigned CI vs keystore (next-50i / 30k)
 
 Desktop-only Rust gates (`#[cfg(desktop)]`) keep the Android APK workflow compiling without a keystore. Unsigned/debug CI can stay green; the signed release path above still needs owner secrets + one real tag run.
+
+Next 30k: the Android APK workflow runs `keytool -list` right after decoding `ANDROID_KEYSTORE_BASE64`, so a password/keystore mismatch fails in seconds instead of after the full release build.
