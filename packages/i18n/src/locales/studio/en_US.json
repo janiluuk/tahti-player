@@ -1931,5 +1931,19 @@
     "jpegPngWebpOrGif": "JPEG, PNG, WebP, or GIF. An animated GIF shows its first frame and plays when someone hovers it. The original is kept for full-size use.",
     "theAvatarColourShowsOnly": "The avatar color shows only when there is no profile picture.",
     "profilePicture": "Profile picture"
+  },
+  "profileLogoSection": {
+    "removeLogo": "Remove logo",
+    "logo": "Logo",
+    "aTransparentLogoDrawnOver": "A transparent logo drawn over your avatar, your cover, or both.",
+    "logoPlacement": "Logo placement"
+  },
+  "profileLogoSectionMore": {
+    "onAvatar": "On avatar",
+    "onCover": "On cover",
+    "both": "Both"
+  },
+  "profileLogoSectionFields": {
+    "pngOrWebpWithA": "PNG or WebP with a transparent background"
   }
 }

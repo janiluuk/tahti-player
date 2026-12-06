@@ -24,9 +24,9 @@ import { StudioPanel } from '../../../components/StudioPanel';
 
 function placements(t: TFunction<'web'>) {
   return [
-    { id: 'AVATAR', label: t('profileLogoSectionMore.onAvatar') },
-    { id: 'COVER', label: t('profileLogoSectionMore.onCover') },
-    { id: 'BOTH', label: t('profileLogoSectionMore.both') },
+    { id: 'AVATAR', label: t('studio:profileLogoSectionMore.onAvatar') },
+    { id: 'COVER', label: t('studio:profileLogoSectionMore.onCover') },
+    { id: 'BOTH', label: t('studio:profileLogoSectionMore.both') },
   ] as const;
 }
 
@@ -42,7 +42,7 @@ export function ProfileLogoSection({
     logoPlacement: LogoPlacement | null;
   }) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [busy, setBusy] = useState(false);
   const { original, loading, crop, recrop, cropDialog } = useImageRecrop({
     imageUrl: logoUrl,
@@ -102,8 +102,8 @@ export function ProfileLogoSection({
 
   return (
     <StudioPanel
-      title={t('profileLogoSection.logo')}
-      help={t('profileLogoSection.aTransparentLogoDrawnOver')}
+      title={t('studio:profileLogoSection.logo')}
+      help={t('studio:profileLogoSection.aTransparentLogoDrawnOver')}
     >
       <div className="flex flex-col gap-3">
         {logoUrl ? (
@@ -114,7 +114,7 @@ export function ProfileLogoSection({
               className="bg-background-secondary size-24 rounded-lg object-contain p-2"
             />
             <SegmentedControl
-              aria-label={t('profileLogoSection.logoPlacement')}
+              aria-label={t('studio:profileLogoSection.logoPlacement')}
               options={placements(t)}
               value={logoPlacement ?? 'AVATAR'}
               onChange={(next) => void place(next)}
@@ -134,7 +134,7 @@ export function ProfileLogoSection({
                 disabled={busy}
                 onClick={() => void remove()}
               >
-                {t('profileLogoSection.removeLogo')}
+                {t('studio:profileLogoSection.removeLogo')}
               </Button>
             </div>
           </div>
@@ -144,7 +144,7 @@ export function ProfileLogoSection({
             title: logoUrl
               ? t('profileLogoSectionStates.replaceLogo')
               : t('profileLogoSectionStates.addALogo'),
-            description: t('profileLogoSectionFields.pngOrWebpWithA'),
+            description: t('studio:profileLogoSectionFields.pngOrWebpWithA'),
             browse: busy
               ? t('profileLogoSectionStates.uploading')
               : t('profileLogoSectionStates.chooseImage'),

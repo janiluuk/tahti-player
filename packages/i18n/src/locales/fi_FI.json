@@ -5291,12 +5291,6 @@
       "delete": "Poista",
       "more": "Lisää"
     },
-    "profileLogoSection": {
-      "removeLogo": "Poista logo",
-      "logo": "Logo",
-      "aTransparentLogoDrawnOver": "Läpinäkyvä logo avatarisi, kansikuvasi tai molempien päällä.",
-      "logoPlacement": "Logon sijainti"
-    },
     "signupPaymentView": {
       "membership": "Jäsenyys",
       "supportTheTahtiCooperativeAnd": "Tue Tahti-osuuskuntaa ja saat FLAC-suoratoiston, stash-tallennustilan ja äänioikeuden vuosikokouksessa.",
@@ -7025,11 +7019,6 @@
       "ended": "Päättynyt",
       "canceled": "Peruttu"
     },
-    "profileLogoSectionMore": {
-      "onAvatar": "Avatarissa",
-      "onCover": "Kannessa",
-      "both": "Molemmissa"
-    },
     "artistTabGroups": {
       "profile": "Profiili",
       "linksPress": "Some linkit, promokit",
@@ -7781,9 +7770,6 @@
     },
     "motionMeetingLinkControlFields": {
       "noMeeting": "Ei kokousta"
-    },
-    "profileLogoSectionFields": {
-      "pngOrWebpWithA": "PNG tai WebP läpinäkyvällä taustalla"
     },
     "recordedAtVenuePickerFields": {
       "noVenue": "Ei tapahtumapaikkaa"

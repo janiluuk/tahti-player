@@ -5291,12 +5291,6 @@
       "delete": "Delete",
       "more": "More"
     },
-    "profileLogoSection": {
-      "removeLogo": "Remove logo",
-      "logo": "Logo",
-      "aTransparentLogoDrawnOver": "A transparent logo drawn over your avatar, your cover, or both.",
-      "logoPlacement": "Logo placement"
-    },
     "signupPaymentView": {
       "membership": "Membership",
       "supportTheTahtiCooperativeAnd": "Support the Tahti cooperative and unlock FLAC streaming, stash storage, and a vote at the AGM.",
@@ -7025,11 +7019,6 @@
       "ended": "Ended",
       "canceled": "Canceled"
     },
-    "profileLogoSectionMore": {
-      "onAvatar": "On avatar",
-      "onCover": "On cover",
-      "both": "Both"
-    },
     "artistTabGroups": {
       "profile": "Profile",
       "linksPress": "Social links, press kit",
@@ -7781,9 +7770,6 @@
     },
     "motionMeetingLinkControlFields": {
       "noMeeting": "No meeting"
-    },
-    "profileLogoSectionFields": {
-      "pngOrWebpWithA": "PNG or WebP with a transparent background"
     },
     "recordedAtVenuePickerFields": {
       "noVenue": "No venue"

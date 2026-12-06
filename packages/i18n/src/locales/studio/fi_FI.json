@@ -1931,5 +1931,19 @@
     "jpegPngWebpOrGif": "JPEG, PNG, WebP tai GIF. Animoidusta GIFistä näkyy ensimmäinen kuva, ja se toistuu, kun osoitin viedään sen päälle. Alkuperäinen säilytetään täysikokoista käyttöä varten.",
     "theAvatarColourShowsOnly": "Avatarin väri näkyy vain, kun profiilikuvaa ei ole.",
     "profilePicture": "Profiilikuva"
+  },
+  "profileLogoSection": {
+    "removeLogo": "Poista logo",
+    "logo": "Logo",
+    "aTransparentLogoDrawnOver": "Läpinäkyvä logo avatarisi, kansikuvasi tai molempien päällä.",
+    "logoPlacement": "Logon sijainti"
+  },
+  "profileLogoSectionMore": {
+    "onAvatar": "Avatarissa",
+    "onCover": "Kannessa",
+    "both": "Molemmissa"
+  },
+  "profileLogoSectionFields": {
+    "pngOrWebpWithA": "PNG tai WebP läpinäkyvällä taustalla"
   }
 }
