@@ -2,7 +2,9 @@
 
 **Status:** partial
 
-User report 2026-11-11.
+User report 2026-11-11. CSP smoke 2026-12-06: beta `frame-src` includes
+`https://grafana.tahti.live`; `curl -sI https://grafana.tahti.live/` → **502**
+from openresty (embed still broken until the Grafana host is up).
 
 ## Still slow
 
