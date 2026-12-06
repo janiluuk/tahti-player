@@ -2604,7 +2604,9 @@
       "roleOwner": "Owner",
       "roleAdmin": "Admin",
       "roleMember": "Member",
-      "refreshError": "Could not refresh this group; showing the last loaded version."
+      "refreshError": "Could not refresh this group; showing the last loaded version.",
+      "loadFailed": "Group couldn't load",
+      "browseGroups": "Browse groups"
     },
     "soundShare": {
       "empty": "No share links yet.",

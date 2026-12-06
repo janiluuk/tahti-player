@@ -2604,7 +2604,9 @@
       "roleOwner": "Omistaja",
       "roleAdmin": "Ylläpitäjä",
       "roleMember": "Jäsen",
-      "refreshError": "Ryhmää ei voitu päivittää. Näytetään viimeksi ladattu versio."
+      "refreshError": "Ryhmää ei voitu päivittää. Näytetään viimeksi ladattu versio.",
+      "loadFailed": "Ryhmää ei voitu ladata",
+      "browseGroups": "Selaa ryhmiä"
     },
     "soundShare": {
       "empty": "Ei jakolinkkejä vielä.",

@@ -2392,7 +2392,7 @@
     "deleteGroup": "Poista ryhmä",
     "deleteTitle": "Poistetaanko {{name}}?",
     "deleteDescription": "Ryhmä ja sen yhteinen soittolista poistetaan kaikilta. Tätä ei voi perua.",
-    "backToGroups": "Takaisin ryhmiin",
+    "backToGroups": "Takaisin ryhmiisi",
     "groups": "Ryhmät",
     "publicPage": "Julkinen sivu",
     "collectivePlaylist": "Yhteinen soittolista",
@@ -2438,7 +2438,8 @@
     "handOverTitle": "Luovutetaanko ryhmä käyttäjälle {{name}}?",
     "handOverDescription": "Hänestä tulee omistaja, ja yhteinen soittolista siirtyy hänelle. Sinä jäät ryhmään ylläpitäjäksi. Vain hän voi luovuttaa sen takaisin.",
     "handedOver": "{{name}} omistaa nyt ryhmän",
-    "refreshError": "Ryhmää ei voitu päivittää. Näytetään viimeksi ladattu versio."
+    "refreshError": "Ryhmää ei voitu päivittää. Näytetään viimeksi ladattu versio.",
+    "loadFailed": "Ryhmää ei voitu ladata"
   },
   "library": {
     "activeFilters": "Aktiiviset suodattimet",

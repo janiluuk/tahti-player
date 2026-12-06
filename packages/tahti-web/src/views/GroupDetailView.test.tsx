@@ -71,9 +71,25 @@ describe('GroupDetailView', () => {
       meta: { source: 'api' },
     });
     await renderWithRouter(<GroupDetailView slug="hidden" />);
-    expect(await screen.findByText('Group not found')).toBeTruthy();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Group not found' }),
+    ).toBeTruthy();
     expect(
       screen.getByText('This group does not exist or is private.'),
     ).toBeTruthy();
+    expect(
+      screen.getByRole('link', { name: 'Browse groups' }).getAttribute('href'),
+    ).toBe('/groups');
+    expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull();
+  });
+
+  it('offers a retry when the group fails to load', async () => {
+    vi.spyOn(groups, 'fetchPublicGroup').mockResolvedValue({
+      data: null,
+      meta: { source: 'api', reason: 'Network down' },
+    });
+    await renderWithRouter(<GroupDetailView slug="broken" />);
+    expect(await screen.findByText("Group couldn't load")).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy();
   });
 });
