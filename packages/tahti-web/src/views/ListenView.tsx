@@ -1,6 +1,6 @@
 import { Link, useNavigate } from '@tanstack/react-router';
-import { ArrowUpDownIcon, CheckIcon, ListMusicIcon } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { ArrowUpDownIcon, CheckIcon } from 'lucide-react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
@@ -10,8 +10,6 @@ import {
   CardsRow,
   preloadSortableBlocks,
   SortableBlocks,
-  TabLabel,
-  Tabs,
   Tooltip,
   ViewShell,
   type SortableBlock,
@@ -28,9 +26,9 @@ import {
   TahtiSelectsRow,
   TrendingRow,
 } from '../components/listen-view/HomeHighlights';
+import { ListenRadioStations } from '../components/listen-view/ListenRadioStations';
 import { ListenSection } from '../components/listen-view/ListenSection';
 import { withoutFailedReplays } from '../components/listen-view/onAirChannels';
-import { RadioStationsRow } from '../components/listen-view/RadioStationsRow';
 import {
   latestTrackMeta,
   useListenSections,
@@ -58,6 +56,10 @@ import {
 } from '../stores/listenerWidgetsStore';
 import { usePlayerStore } from '../stores/playerStore';
 import { useStationHealthStore } from '../stores/stationHealthStore';
+
+const RadioView = lazy(() =>
+  import('./RadioView').then((m) => ({ default: m.RadioView })),
+);
 
 const NEW_TRACKS_INITIAL_ROWS = 12;
 
@@ -301,7 +303,7 @@ export function ListenView() {
       id: RADIO_BLOCK_ID,
       label: t('nav.radio'),
       content: (
-        <RadioStationsRow
+        <ListenRadioStations
           presets={sections.presets}
           setPresets={sections.setPresets}
           onRetry={() => sections.retry('presets')}
@@ -375,34 +377,21 @@ export function ListenView() {
   return (
     <div className="relative flex w-full min-w-0 flex-col gap-6">
       <DiscoverGatewayBackground />
-      <Tabs.Root selectedIndex={0}>
-        <div className="flex min-w-0 items-center gap-2">
-          <Tabs.List
-            aria-label={t('listen.sections')}
-            className="min-w-0 flex-1 overflow-x-auto"
-          >
-            <Tabs.Tab>
-              <TabLabel icon={<ListMusicIcon size={14} />}>
-                {t('nav.listen')}
-              </TabLabel>
-            </Tabs.Tab>
-          </Tabs.List>
-          {phone ? (
-            <div
-              className="flex shrink-0 items-center gap-2"
-              data-testid="listen-phone-actions"
-            >
-              {listenActions}
-            </div>
-          ) : null}
-        </div>
-      </Tabs.Root>
       <ViewShell
         title={t('nav.listen')}
-        // The Listen tab above already names the page.
-        classes={{ root: 'px-0 pt-0', title: 'sr-only' }}
-        actions={phone ? undefined : listenActions}
+        classes={{ root: 'px-0 pt-0', content: 'gap-6' }}
+        actions={
+          <div
+            className="flex shrink-0 flex-wrap items-center gap-2"
+            data-testid={phone ? 'listen-phone-actions' : undefined}
+          >
+            {listenActions}
+          </div>
+        }
       >
+        <Suspense fallback={<div className="min-h-[160px]" aria-hidden />}>
+          <RadioView />
+        </Suspense>
         <div className="flex flex-col gap-4" data-testid="listen-dashboard">
           {signedIn ? <GuidelinesBanner /> : null}
           {signedIn ? null : <WelcomeStrip />}

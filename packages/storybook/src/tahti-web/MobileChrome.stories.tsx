@@ -77,7 +77,7 @@ function seedPlayingBar() {
 }
 
 export const BottomNavListener: Story = {
-  name: 'MobileBottomNav (listener — Listen / Discover / Radio / More)',
+  name: 'MobileBottomNav (listener — Listen / Discover / More)',
   decorators: [withMockAuth(MOCK_USERS.listener)],
   render: (args) => (
     <div className="bg-background-secondary flex h-24 flex-col justify-end">
@@ -93,7 +93,7 @@ export const BottomNavListener: Story = {
       'page',
     );
     await expect(nav.getByRole('link', { name: 'Discover' })).toBeVisible();
-    await expect(nav.getByRole('link', { name: 'Radio' })).toBeVisible();
+    await expect(nav.queryByRole('link', { name: 'Radio' })).toBeNull();
     await expect(nav.queryByRole('link', { name: 'Studio' })).toBeNull();
     await userEvent.click(nav.getByRole('button', { name: 'More navigation' }));
     await expect(args.onOpenMore).toHaveBeenCalledOnce();

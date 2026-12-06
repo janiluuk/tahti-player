@@ -28,13 +28,14 @@ export const SignedIn: Story = {
   decorators: [withMockAuth(MOCK_USERS.listener), withTahtiRouter('/')],
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
-    const tabs = within(
-      await canvas.findByRole('tablist', { name: 'Listen sections' }),
-    );
-
-    await step('Listen is the only section tab', async () => {
-      await expect(tabs.getAllByRole('tab')).toHaveLength(1);
-      await expect(tabs.queryByRole('tab', { name: /History/ })).toBeNull();
+    await step('Listen opens with its title and Radio on top', async () => {
+      await expect(
+        await canvas.findByRole('heading', { level: 1, name: 'Listen' }),
+      ).toBeVisible();
+      await expect(
+        canvas.queryByRole('tablist', { name: 'Listen sections' }),
+      ).toBeNull();
+      await expect(await canvas.findByTestId('radio-view')).toBeVisible();
     });
 
     await step('Listen dashboard sections render', async () => {

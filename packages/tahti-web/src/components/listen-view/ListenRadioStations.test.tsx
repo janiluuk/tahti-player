@@ -1,0 +1,101 @@
+// @vitest-environment jsdom
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRouter,
+  RouterProvider,
+} from '@tanstack/react-router';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { useLibraryStore } from '../../stores/libraryStore';
+import { useSettingsModalStore } from '../../stores/settingsModalStore';
+import { ListenRadioStations } from './ListenRadioStations';
+import { useRadioPresets } from './useListenSections';
+
+function Harness() {
+  const radio = useRadioPresets();
+  return (
+    <ListenRadioStations
+      presets={radio.presets}
+      setPresets={radio.setPresets}
+      onRetry={radio.retry}
+      signedIn={false}
+    />
+  );
+}
+
+describe('ListenRadioStations', () => {
+  beforeEach(() => {
+    vi.stubEnv('VITE_FORCE_MOCK', '1');
+    useLibraryStore.setState({ favoriteTracks: [] });
+    useSettingsModalStore.setState({ isOpen: false });
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllEnvs();
+  });
+
+  const renderStations = async () => {
+    const router = createRouter({
+      routeTree: createRootRoute({ component: Harness }),
+      history: createMemoryHistory({ initialEntries: ['/'] }),
+    });
+    await act(async () => {
+      render(<RouterProvider router={router} />);
+    });
+  };
+
+  it('shows the station row and keeps favorites in their own row', async () => {
+    await renderStations();
+    expect(screen.queryByTestId('radio-favorites')).toBeNull();
+    const row = await screen.findByTestId('listen-radio');
+    const helsinki = (
+      await within(row).findByRole('link', { name: 'Radio Helsinki' })
+    ).closest('[data-testid="card"]') as HTMLElement;
+    await act(async () => {
+      fireEvent.click(
+        within(helsinki).getByRole('button', {
+          name: 'Favorite Radio Helsinki',
+        }),
+      );
+    });
+    const favorites = screen.getByTestId('radio-favorites');
+    expect(
+      within(favorites).getByRole('link', { name: 'Radio Helsinki' }),
+    ).toBeTruthy();
+  });
+
+  it('opens the Radio Browser configure dialog from the station row', async () => {
+    await renderStations();
+    const actions = await screen.findByTestId('radio-row-actions');
+    fireEvent.click(
+      within(actions).getByRole('button', { name: 'Browse stations' }),
+    );
+    expect(
+      await screen.findByRole('dialog', {
+        name: /Configure Radio Browser directory/,
+      }),
+    ).toBeTruthy();
+    expect(useSettingsModalStore.getState().isOpen).toBe(false);
+  });
+
+  it('adds stations from the row actions, not a separate area', async () => {
+    await renderStations();
+    expect(screen.queryByTestId('radio-add-stations')).toBeNull();
+    expect(
+      within(await screen.findByTestId('radio-row-actions')).getByRole(
+        'button',
+        { name: 'Add new' },
+      ),
+    ).toBeTruthy();
+  });
+});

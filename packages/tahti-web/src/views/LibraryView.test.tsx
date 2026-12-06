@@ -48,7 +48,12 @@ describe('LibraryView tabs', () => {
 
   it('shows Media and Stash as chips under Files, without Local on the web', async () => {
     await renderWithRouter(<LibraryView tab="files" kind="stash" />);
-    expect(await screen.findByRole('heading', { name: 'Files' })).toBeTruthy();
+    expect(
+      await screen.findByRole('heading', { name: 'Library' }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('tab', { name: /Files/, selected: true }),
+    ).toBeTruthy();
     const kinds = screen
       .getAllByRole('radio')
       .map((chip) => [chip.textContent, chip.getAttribute('aria-checked')]);
@@ -61,7 +66,7 @@ describe('LibraryView tabs', () => {
   it('opens on Favorites without an overview tab', async () => {
     await renderWithRouter(<LibraryView />);
     expect(
-      await screen.findByRole('heading', { name: 'Favorites' }),
+      await screen.findByRole('heading', { name: 'Library' }),
     ).toBeTruthy();
     expect(screen.queryByRole('tab', { name: /Overview/ })).toBeNull();
   });

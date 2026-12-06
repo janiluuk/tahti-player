@@ -91,7 +91,9 @@ export const Default: Story = {
     await waitFor(() =>
       expect(main.getByRole('heading', { name: 'Listen' })).toBeVisible(),
     );
-    await expect(main.getByRole('heading', { name: 'Radio' })).toBeVisible();
+    await expect(
+      await main.findByRole('heading', { name: 'Radio', level: 2 }),
+    ).toBeVisible();
     // ...inside the real chrome: top bar and the board's sidebar entries.
     const banner = within(canvas.getByRole('banner'));
     await expect(

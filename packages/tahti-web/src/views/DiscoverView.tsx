@@ -106,7 +106,7 @@ import {
   type DiscoverWidgetId,
 } from '../stores/discoverStore';
 import { usePlayerStore } from '../stores/playerStore';
-import { DISCOVER_TABS, discoverTabLabelKey } from './discoverViewTabs';
+import { DISCOVER_TABS } from './discoverViewTabs';
 
 const NO_ARTISTS: ChannelDirectoryItem[] = [];
 
@@ -439,45 +439,9 @@ export function DiscoverView() {
   return (
     <div className="relative flex w-full max-w-7xl flex-col gap-3 sm:gap-4">
       <DiscoverGatewayBackground />
-      <div ref={tabRowRef} className="min-w-0">
-        <Tabs.Root
-          variant="underline"
-          selectedIndex={Math.max(0, activeTabIndex)}
-          onChange={(index) => {
-            const next = DISCOVER_TABS[index];
-            if (!next) {
-              return;
-            }
-            void navigate({
-              to: '/discover',
-              search: next.id === 'discover' ? {} : { tab: next.id },
-            });
-          }}
-        >
-          <Tabs.List
-            aria-label={t('discover:discover.sections')}
-            className={`${PHONE_SCROLL_TAB_LIST} pb-0`}
-          >
-            {DISCOVER_TABS.map((item) => (
-              <Tabs.Tab key={item.id}>
-                <span data-testid={`discover-tab-${item.id}`}>
-                  <TabLabel icon={<item.icon size={14} />}>
-                    {t(item.labelKey)}
-                  </TabLabel>
-                </span>
-              </Tabs.Tab>
-            ))}
-          </Tabs.List>
-        </Tabs.Root>
-      </div>
       <ViewShell
-        title={
-          activeTab === 'discover'
-            ? t('nav.discover')
-            : t(discoverTabLabelKey(activeTab))
-        }
-        // The selected tab above already names the page.
-        classes={{ root: 'px-0 pt-0', title: 'sr-only', content: 'gap-4' }}
+        title={t('nav.discover')}
+        classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
         actions={
           activeTab === 'discover' ? (
             <>
@@ -518,6 +482,37 @@ export function DiscoverView() {
           ) : undefined
         }
       >
+        <div ref={tabRowRef} className="min-w-0">
+          <Tabs.Root
+            variant="underline"
+            selectedIndex={Math.max(0, activeTabIndex)}
+            onChange={(index) => {
+              const next = DISCOVER_TABS[index];
+              if (!next) {
+                return;
+              }
+              void navigate({
+                to: '/discover',
+                search: next.id === 'discover' ? {} : { tab: next.id },
+              });
+            }}
+          >
+            <Tabs.List
+              aria-label={t('discover:discover.sections')}
+              className={`${PHONE_SCROLL_TAB_LIST} pb-0`}
+            >
+              {DISCOVER_TABS.map((item) => (
+                <Tabs.Tab key={item.id}>
+                  <span data-testid={`discover-tab-${item.id}`}>
+                    <TabLabel icon={<item.icon size={14} />}>
+                      {t(item.labelKey)}
+                    </TabLabel>
+                  </span>
+                </Tabs.Tab>
+              ))}
+            </Tabs.List>
+          </Tabs.Root>
+        </div>
         {activeTab === 'venues' ? (
           <header className="mb-4 flex flex-wrap items-center gap-2">
             <ButtonLink to="/venues/register" size="sm" className="gap-1.5">

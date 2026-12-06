@@ -30,7 +30,7 @@ export function activeSidebarItem(
     return 'settings';
   }
   if (matchesSectionRoute(path, ['/radio'])) {
-    return 'radio';
+    return 'listen';
   }
   if (matchesSectionRoute(path, ['/discover'])) {
     return 'discover';
@@ -68,7 +68,7 @@ export function activeMobileItem(
 ): MobileItemId | null {
   const path = locationPathname(location);
   if (matchesSectionRoute(path, ['/radio'])) {
-    return 'radio';
+    return 'listen';
   }
   if (matchesSectionRoute(path, ['/discover'])) {
     return 'discover';

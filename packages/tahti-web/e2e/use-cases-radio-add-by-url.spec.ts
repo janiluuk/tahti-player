@@ -41,11 +41,12 @@ test('listener adds a station by URL and it shows inside the radio stations row'
   await page.setViewportSize({ width: 1440, height: 900 });
   await routeStation(page);
   await signInAsListener(page);
-  await page.goto('/radio');
+  await page.goto('/');
   await acknowledgeGuidelines(page);
 
   const stations = page.getByTestId('radio-stations');
-  const row = stations.getByTestId('radio-stations-row').first();
+  const row = stations.getByTestId('listen-radio').first();
+  await row.scrollIntoViewIfNeeded();
   await expect(
     row.getByRole('button', { name: `Play ${STATION}` }),
   ).toHaveCount(0);

@@ -221,20 +221,13 @@ export function LibraryView({
   kind?: LibraryFileKind;
 }) {
   const { t } = useTranslation('web');
-  const libraryTitle = t(
-    LIBRARY_SECTION_TABS.find((item) => item.id === tab)?.labelKey ??
-      'library.tabFavorites',
-  );
-
   return (
     <div className="studio-page-layout flex w-full flex-col gap-6">
-      <LibrarySectionTabs active={tab} />
-      {/* The active section tab already names the page; on phones the
-          repeated title only pushes the content down. */}
       <ViewShell
-        title={libraryTitle}
-        classes={{ root: 'px-0 pt-0', title: 'max-sm:sr-only' }}
+        title={t('nav.library')}
+        classes={{ root: 'px-0 pt-0', content: 'gap-6' }}
       >
+        <LibrarySectionTabs active={tab} />
         {tab === 'favorites' ? (
           <div className="mt-2">
             <FavoritesView embedded />

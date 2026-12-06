@@ -374,10 +374,6 @@ export const RadioStationView = lazyRouteComponent(
   () => import('../views/RadioStationView'),
   'RadioStationView',
 );
-export const RadioView = lazyRouteComponent(
-  () => import('../views/RadioView'),
-  'RadioView',
-);
 export const ArtistView = lazyRouteComponent(
   () => import('../views/ArtistView'),
   'ArtistView',

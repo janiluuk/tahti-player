@@ -591,10 +591,10 @@ test('listen chrome lights Listen on child tabs and Library on favorites', async
     'aria-current',
     'page',
   );
-  await expect(page.getByRole('tab', { name: 'Listen' })).toHaveAttribute(
-    'aria-selected',
-    'true',
-  );
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Listen' }),
+  ).toBeVisible();
+  await expect(page.getByTestId('radio-view')).toBeVisible();
 
   await page.goto('/listen/feed');
   await expect(page).toHaveURL(/\/discover\?tab=feed$/);
@@ -618,7 +618,7 @@ test('listen chrome lights Listen on child tabs and Library on favorites', async
     sidebar.getByRole('link', { name: 'Listen' }),
   ).not.toHaveAttribute('aria-current', 'page');
   await expect(
-    page.getByRole('heading', { name: 'Favorites', exact: true }),
+    page.getByRole('heading', { level: 1, name: 'Library', exact: true }),
   ).toBeVisible();
   await expect(page.getByRole('tab', { name: 'Favorites' })).toHaveAttribute(
     'aria-selected',
@@ -710,11 +710,12 @@ test('DSP landing page leads with artwork and essential release metadata', async
 test('keyboard navigation and review map work in the beta profile', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/library');
   await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
   await page.locator('body').click({ position: { x: 5, y: 400 } });
   await page.keyboard.press('Alt+Digit2');
-  await expect(page).toHaveURL(/\/radio$/);
+  await expect(page).toHaveURL(/:\d+\/$/);
+  await expect(page.getByTestId('radio-view')).toBeVisible();
   await page.keyboard.press('Alt+Digit3');
   await expect(page).toHaveURL(/\/discover/);
 

@@ -137,7 +137,7 @@ test('the Radio page and its visualizer log no console errors', async ({
 
   await page.goto('/radio');
   await expect(
-    page.getByRole('heading', { name: 'Radio', level: 1 }),
+    page.getByRole('heading', { name: 'Radio', level: 2 }),
   ).toBeVisible();
   await page.waitForTimeout(1500);
   expect(

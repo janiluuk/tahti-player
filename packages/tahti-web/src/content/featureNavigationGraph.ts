@@ -6,13 +6,13 @@ export const FEATURE_NAVIGATION_MERMAID = `flowchart LR
   Auth["Sign in /login · Join /join · Verify · Password reset · Onboarding"]
 
   subgraph listen["Listen /"]
-    L_Home["Home · radio row · Tahti Selects · new releases"]
+    L_Home["Home · Tahti Radio player on top · stations row · Tahti Selects · new releases"]
     L_Feed["Feed /listen/feed"]
     L_Search["Search /search · tracks by tag ?tag="]
   end
 
-  subgraph radio["Radio /radio"]
-    R_Live["Live channel · station grid · add stations"]
+  subgraph radio["Radio (on Listen; /radio redirects to /)"]
+    R_Live["Tahti Radio player · Up next · Just played · Shows · Featured"]
     R_Show["Radio show /radio/show/$channelSlug"]
     R_Station["Station /radio/station/$stationId"]
     R_Schedule["Programme /schedule"]

@@ -4,7 +4,6 @@ import {
   EllipsisIcon,
   LayoutDashboardIcon,
   ListMusicIcon,
-  RadioIcon,
   XIcon,
 } from 'lucide-react';
 import { AnimatePresence, m } from 'motion/react';
@@ -31,12 +30,6 @@ export const MOBILE_PRIMARY_TABS = [
     id: 'listen' as const satisfies MobileItemId,
     labelKey: 'nav.listen',
     icon: ListMusicIcon,
-  },
-  {
-    to: '/radio',
-    id: 'radio' as const satisfies MobileItemId,
-    labelKey: 'nav.radio',
-    icon: RadioIcon,
   },
   {
     to: '/discover',
