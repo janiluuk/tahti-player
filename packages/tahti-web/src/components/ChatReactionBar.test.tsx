@@ -75,6 +75,22 @@ describe('ChatReactionBar', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Sent 🔥');
   });
 
+  it('hides the picker chrome when closed', async () => {
+    await act(async () => {
+      render(
+        <ChatReactionBar
+          slug="night-drive"
+          pickerOpen={false}
+          onError={vi.fn()}
+        />,
+      );
+    });
+    expect(screen.queryByTestId('chat-reaction-bar')).toBeNull();
+    expect(
+      screen.queryByRole('button', { name: 'React with fire' }),
+    ).toBeNull();
+  });
+
   it('clears pending timers on unmount so later suites do not setState after teardown', async () => {
     vi.useFakeTimers();
     const { unmount } = await act(async () =>

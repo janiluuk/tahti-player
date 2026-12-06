@@ -13,7 +13,7 @@ const meta: Meta<typeof ChatView> = {
     docs: {
       description: {
         component:
-          'Full-screen community chat. `/chat` redirects to Tahti Selects; other active channel rooms appear as tabs with a subtle unread count.',
+          'Full-screen community chat. `/chat` redirects to Tahti - Yleinen; other active channel rooms appear as tabs with a subtle unread count.',
       },
     },
   },
@@ -34,6 +34,9 @@ export const TahtiSelects: Story = {
     await expect(
       canvas.getByTestId('chat-room-tab-tahti-selects'),
     ).toHaveAttribute('aria-selected', 'true');
+    await expect(
+      canvas.getByTestId('chat-room-tab-tahti-selects'),
+    ).toHaveTextContent('Tahti - Yleinen');
     await waitFor(() =>
       expect(canvas.getByRole('log', { name: 'Chat messages' })).toBeVisible(),
     );

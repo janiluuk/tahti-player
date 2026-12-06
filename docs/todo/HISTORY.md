@@ -1,3 +1,11 @@
+## 2026-12-07 — Community chat polish (fold)
+
+From `community-chat-polish.md` (0.0.567). Room label Tahti - Yleinen;
+empty “Aika hiljaista vielä” / “Still pretty quiet”; emoji picker behind
+smile icon; auth handle = safeDisplayName / username never email (org
+token route); guest hCaptcha before join when configured. Org seed
+renames tahti-selects displayName.
+
 ## 2026-12-06 — Waveform playhead + vivid bars (fold)
 
 From `waveform-playhead-vivid.md` (0.0.566). Library waveforms hide the

@@ -1,3 +1,11 @@
+## 2026-12-07 — Community chat polish (0.0.567)
+
+Yhteisökeskustelu room label Tahti - Yleinen; empty copy “Aika hiljaista
+vielä” / “Still pretty quiet”; emoji reactions behind a smile toggle next
+to the composer; signed-in posts use safe display name / username (never
+email); guests still need hCaptcha before join when the site key is set
+(org enforces official handle + rejects email nicks).
+
 ## 2026-12-06 — Waveform playhead + vivid (0.0.566)
 
 Hide start-of-track white cursor; counter-colour playhead while playing;

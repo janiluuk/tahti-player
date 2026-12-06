@@ -38,6 +38,15 @@ export const Default: Story = {
   },
 };
 
+export const PickerClosed: Story = {
+  name: 'Picker closed',
+  args: { pickerOpen: false },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByTestId('chat-reaction-bar')).toBeNull();
+  },
+};
+
 export const SendReaction: Story = {
   name: 'Send a reaction',
   play: async ({ canvasElement, args }) => {
