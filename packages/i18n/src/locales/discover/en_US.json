@@ -105,7 +105,9 @@
     "hosted": "Who posted it",
     "hostedAll": "All",
     "hostedArtists": "Tahti artists",
-    "hostedListings": "City listings"
+    "hostedListings": "City listings",
+    "region": "Region",
+    "allRegions": "All of Finland"
   },
   "discoverParties": {
     "startParty": "Start a party",
@@ -146,5 +148,26 @@
     "moveEarlier": "Move earlier",
     "moveLater": "Move later",
     "removeWidget": "Remove widget"
+  },
+  "finlandRegions": {
+    "uusimaa": "Uusimaa",
+    "varsinais-suomi": "Southwest Finland",
+    "satakunta": "Satakunta",
+    "kanta-hame": "Kanta-Häme",
+    "pirkanmaa": "Pirkanmaa",
+    "paijat-hame": "Päijät-Häme",
+    "kymenlaakso": "Kymenlaakso",
+    "etela-karjala": "South Karelia",
+    "etela-savo": "South Savo",
+    "pohjois-savo": "North Savo",
+    "pohjois-karjala": "North Karelia",
+    "keski-suomi": "Central Finland",
+    "etela-pohjanmaa": "South Ostrobothnia",
+    "pohjanmaa": "Ostrobothnia",
+    "keski-pohjanmaa": "Central Ostrobothnia",
+    "pohjois-pohjanmaa": "North Ostrobothnia",
+    "kainuu": "Kainuu",
+    "lappi": "Lapland",
+    "ahvenanmaa": "Åland"
   }
 }

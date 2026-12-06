@@ -12,9 +12,11 @@ import { currentLocale } from '../../lib/locale';
 import {
   cityOptions,
   DEFAULT_EVENTS_FILTERS,
+  eventCity,
   eventsWindow,
   filterEvents,
   hasActiveFilters,
+  regionOptions,
   venueOptions,
   type EventsFilters,
 } from './eventFilters';
@@ -108,8 +110,12 @@ export function useDiscoverEvents(
   }, [query, current.q]);
 
   const cities = useMemo(
-    () => cityOptions(loaded ?? [], locale, current.city),
-    [loaded, locale, current.city],
+    () => cityOptions(loaded ?? [], locale, current.city, current.region),
+    [loaded, locale, current.city, current.region],
+  );
+  const regions = useMemo(
+    () => regionOptions(loaded ?? [], current.region),
+    [loaded, current.region],
   );
   const venues = useMemo(
     () => venueOptions(loaded ?? [], locale, current.city, current.venue),
@@ -126,12 +132,30 @@ export function useDiscoverEvents(
     visible,
     error,
     cities,
+    regions,
     venues,
     query,
     setQuery,
     filtered: hasActiveFilters(current),
     retry: () => setReloadKey((key) => key + 1),
     set: (patch: Partial<EventsFilters>) => change({ ...current, ...patch }),
+    setRegion: (region: EventsFilters['region']) => {
+      const keepCity =
+        !region ||
+        !current.city ||
+        cityOptions(
+          (loaded ?? []).filter((event) => eventCity(event) === current.city),
+          locale,
+          '',
+          region,
+        ).length > 0;
+      change({
+        ...current,
+        region,
+        city: keepCity ? current.city : '',
+        venue: keepCity ? current.venue : '',
+      });
+    },
     setCity: (city: string) => {
       const keepVenue =
         !city ||
@@ -141,7 +165,14 @@ export function useDiscoverEvents(
     },
     clear: () => {
       setQuery('');
-      change({ ...current, city: '', venue: '', q: '', hosted: 'all' });
+      change({
+        ...current,
+        region: '',
+        city: '',
+        venue: '',
+        q: '',
+        hosted: 'all',
+      });
     },
   };
 }
