@@ -4871,16 +4871,6 @@
       "description": "Description",
       "releaseDate": "Release date"
     },
-    "brandingGallery": {
-      "uploadGalleryImages": "Upload gallery images",
-      "addImagesWithDragAnd": "Add images with drag and drop, or browse your device.",
-      "includeUploadedImagesInPress": "Include uploaded images in press kit",
-      "done": "Done",
-      "gallery": "Gallery",
-      "publicGallery": "Public gallery",
-      "uploadMoreGalleryImages": "Upload more gallery images",
-      "galleryUploadMode": "Gallery upload mode"
-    },
     "streamStats": {
       "liveStreamStatus": "Live stream status",
       "mode": "Mode",
@@ -6646,12 +6636,6 @@
       "clips": "Clips",
       "shuffle": "Shuffle",
       "inOrder": "In order"
-    },
-    "gallerySection": {
-      "append": "Append",
-      "replace": "Replace",
-      "dropGalleryImagesHere": "Drop gallery images here",
-      "jpegPngOrWebp": "JPEG, PNG, or WebP"
     },
     "radioShowViewMore": {
       "upcoming": "Upcoming",
@@ -10619,10 +10603,6 @@
       "sharedWithFans": "{{name}} shares this track with their fan subscribers.",
       "signInIfYouHaveAccess": "Sign in to listen if you already have access.",
       "moreFrom": "More from {{artist}}"
-    },
-    "gallerySectionBatch32": {
-      "chooseImages": "Choose images",
-      "readyToUpload": "Ready to upload"
     },
     "grantReportAttributionToggleBatch32": {
       "label": "Show my name in the annual grant report"

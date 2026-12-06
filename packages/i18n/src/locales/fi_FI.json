@@ -4871,16 +4871,6 @@
       "description": "Kuvaus",
       "releaseDate": "Julkaisupäivä"
     },
-    "brandingGallery": {
-      "uploadGalleryImages": "Lataa gallerian kuvia",
-      "addImagesWithDragAnd": "Lisää kuvia vetämällä ja pudottamalla tai selaa laitettasi.",
-      "includeUploadedImagesInPress": "Ota ladatut kuvat mukaan lehdistöpakettiin",
-      "done": "Valmis",
-      "gallery": "Galleria",
-      "publicGallery": "Julkinen galleria",
-      "uploadMoreGalleryImages": "Lataa lisää gallerian kuvia",
-      "galleryUploadMode": "Gallerian lataustila"
-    },
     "streamStats": {
       "liveStreamStatus": "Lähetyksen tila",
       "mode": "Tila",
@@ -6646,12 +6636,6 @@
       "clips": "Klipit",
       "shuffle": "Satunnainen",
       "inOrder": "Järjestyksessä"
-    },
-    "gallerySection": {
-      "append": "Lisää perään",
-      "replace": "Korvaa",
-      "dropGalleryImagesHere": "Pudota galleriakuvat tähän",
-      "jpegPngOrWebp": "JPEG, PNG tai WebP"
     },
     "radioShowViewMore": {
       "upcoming": "Tulossa",
@@ -10619,10 +10603,6 @@
       "sharedWithFans": "{{name}} jakaa tämän kappaleen fanitilaajilleen.",
       "signInIfYouHaveAccess": "Kirjaudu sisään, jos sinulla on jo pääsy.",
       "moreFrom": "Lisää artistilta {{artist}}"
-    },
-    "gallerySectionBatch32": {
-      "chooseImages": "Valitse kuvat",
-      "readyToUpload": "Valmiina ladattavaksi"
     },
     "grantReportAttributionToggleBatch32": {
       "label": "Näytä nimeni vuosittaisessa apurahaselvityksessä"

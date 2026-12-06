@@ -18,7 +18,7 @@ import { ACCEPTED_IMAGES } from './constants';
 import type { PressKitState } from './usePressKit';
 
 export function GallerySection({ kit }: { kit: PressKitState }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const { prepareImages, cropDialog } = useImageCrop();
   const {
     images,
@@ -39,11 +39,11 @@ export function GallerySection({ kit }: { kit: PressKitState }) {
   return (
     <>
       <StudioPanel
-        title={t('brandingGallery.gallery')}
+        title={t('studio:brandingGallery.gallery')}
         action={
           <div className="flex items-center gap-3">
             <Toggle
-              label={t('brandingGallery.publicGallery')}
+              label={t('studio:brandingGallery.publicGallery')}
               showLabel
               labelPosition="start"
               labelClassName="text-foreground-secondary text-xs"
@@ -51,13 +51,13 @@ export function GallerySection({ kit }: { kit: PressKitState }) {
               onChange={(checked) => void setVisibility(checked)}
             />
             <Tooltip
-              content={t('brandingGallery.uploadMoreGalleryImages')}
+              content={t('studio:brandingGallery.uploadMoreGalleryImages')}
               side="top"
             >
               <Button
                 size="icon-sm"
                 variant="secondary"
-                aria-label={t('brandingGallery.uploadMoreGalleryImages')}
+                aria-label={t('studio:brandingGallery.uploadMoreGalleryImages')}
                 onClick={() => setGalleryUploadOpen(true)}
               >
                 <ImagePlusIcon size={16} aria-hidden />
@@ -83,19 +83,21 @@ export function GallerySection({ kit }: { kit: PressKitState }) {
         }}
         className="max-w-lg"
       >
-        <Dialog.Title>{t('brandingGallery.uploadGalleryImages')}</Dialog.Title>
+        <Dialog.Title>
+          {t('studio:brandingGallery.uploadGalleryImages')}
+        </Dialog.Title>
         <Dialog.Description>
-          {t('brandingGallery.addImagesWithDragAnd')}
+          {t('studio:brandingGallery.addImagesWithDragAnd')}
         </Dialog.Description>
         <div className="flex flex-col gap-4">
           <FilterChips
             items={[
-              { id: 'append', label: t('gallerySection.append') },
-              { id: 'replace', label: t('gallerySection.replace') },
+              { id: 'append', label: t('studio:gallerySection.append') },
+              { id: 'replace', label: t('studio:gallerySection.replace') },
             ]}
             selected={uploadMode}
             onChange={(id) => setUploadMode(id as 'append' | 'replace')}
-            aria-label={t('brandingGallery.galleryUploadMode')}
+            aria-label={t('studio:brandingGallery.galleryUploadMode')}
           />
           <FilePicker
             accept={ACCEPTED_IMAGES}
@@ -103,10 +105,10 @@ export function GallerySection({ kit }: { kit: PressKitState }) {
             disabled={busy}
             selectedFiles={selectedGalleryFiles}
             labels={{
-              title: t('gallerySection.dropGalleryImagesHere'),
-              description: t('gallerySection.jpegPngOrWebp'),
-              browse: t('gallerySectionBatch32.chooseImages'),
-              selected: t('gallerySectionBatch32.readyToUpload'),
+              title: t('studio:gallerySection.dropGalleryImagesHere'),
+              description: t('studio:gallerySection.jpegPngOrWebp'),
+              browse: t('studio:gallerySectionBatch32.chooseImages'),
+              selected: t('studio:gallerySectionBatch32.readyToUpload'),
             }}
             onFiles={(files) => {
               void prepareImages(files, 'photo').then((prepared) => {
@@ -119,9 +121,11 @@ export function GallerySection({ kit }: { kit: PressKitState }) {
           />
           {cropDialog}
           <div className="flex items-center justify-between gap-3 text-sm">
-            <span>{t('brandingGallery.includeUploadedImagesInPress')}</span>
+            <span>
+              {t('studio:brandingGallery.includeUploadedImagesInPress')}
+            </span>
             <Toggle
-              label={t('brandingGallery.includeUploadedImagesInPress')}
+              label={t('studio:brandingGallery.includeUploadedImagesInPress')}
               checked={includeUploads}
               onChange={setIncludeUploads}
             />
@@ -133,7 +137,7 @@ export function GallerySection({ kit }: { kit: PressKitState }) {
             variant="secondary"
             onClick={() => setGalleryUploadOpen(false)}
           >
-            {t('brandingGallery.done')}
+            {t('studio:brandingGallery.done')}
           </Button>
         </Dialog.Actions>
       </Dialog.Root>

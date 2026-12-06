@@ -1898,5 +1898,25 @@
   },
   "pressKitPreviewText": {
     "addAtLeastOneIncluded": "Add at least one included image to complete the preview."
+  },
+  "brandingGallery": {
+    "uploadGalleryImages": "Upload gallery images",
+    "addImagesWithDragAnd": "Add images with drag and drop, or browse your device.",
+    "includeUploadedImagesInPress": "Include uploaded images in press kit",
+    "done": "Done",
+    "gallery": "Gallery",
+    "publicGallery": "Public gallery",
+    "uploadMoreGalleryImages": "Upload more gallery images",
+    "galleryUploadMode": "Gallery upload mode"
+  },
+  "gallerySection": {
+    "append": "Append",
+    "replace": "Replace",
+    "dropGalleryImagesHere": "Drop gallery images here",
+    "jpegPngOrWebp": "JPEG, PNG, or WebP"
+  },
+  "gallerySectionBatch32": {
+    "chooseImages": "Choose images",
+    "readyToUpload": "Ready to upload"
   }
 }
