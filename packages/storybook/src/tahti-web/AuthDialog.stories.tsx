@@ -208,7 +208,9 @@ export const RegistrationSuccess: Story = {
     await expect(
       success.getByRole('button', { name: 'Resend verification email' }),
     ).toBeEnabled();
-    await expect(success.getByRole('button', { name: 'Close' })).toBeVisible();
+    await expect(
+      success.getByRole('button', { name: 'Sign in' }),
+    ).toBeVisible();
   },
 };
 
