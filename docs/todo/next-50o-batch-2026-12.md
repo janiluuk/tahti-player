@@ -2,32 +2,29 @@
 
 **Status:** partial
 
-"continue with the 50 slices". The open Next 50 rows left on INDEX are live
-checks or product calls, so this batch takes code-only work. One PR, one
-commit per group.
+"continue with the 50 slices". Every open Next 50 row left on INDEX is a live
+check, an ops step or a product call, so this batch took the code-only work
+that was left plus the user's mid-run Studio Tracks request. 21 slices
+shipped in #2314; the rest of the pool needs a person, a server or a decision.
 
-## Map
+## Shipped (#2314)
 
-A. Leaves carried on this branch
-1. [x] `top-nav-keep-playing` — e2e regression, leaf folded
-2. [x] `processing-status-i18n` — leaf folded
+1. `top-nav-keep-playing` — e2e regression; leaf folded
+2. `processing-status-i18n` — leaf folded
+3-7. Own-API raw fetches use `fetchWithAuth` (desktop bearer sessions): distribution, editor stream, public downloads, listen heartbeat, smart-link clicks; raw-fetch allowlist 42 → 37
+8-11. Studio Tracks rows (user request): pill only for private/failed next to the upload date; processing only in the waveform bar; length under the genre pill; genre/length off the upload line, which joins the action row
+12-16. Journeys: `/radio?tab=` → Listen; Discover/Library title-then-tabs; widget → calendar + Only my shows; Studio Tracks rows; Studio track private pill
+17. `radio-cover.spec` duplicate "Add-ons" heading locator
+18-19. Finnish for the remaining English Live / Offline / Genre / BPM / Pro editor strings
+20. `studio-sounds-redesign` folded
+21. next-30d map: DJ set series item marked shipped
 
-B. Raw `fetch` → `requestJson` (auth-refresh-tokens leftover: sites that call our own API)
-3-8. one slice per site (listed in the PR as shipped)
+## Checked, nothing to fix
 
-C. Sweeps after Radio moved into Listen and the title-then-tabs headers
-9-38. crawler (390 / 768 / 1280 px, listener + board artist): text overflow,
-controls past the edge, one-word columns, heading order; axe on every route.
-One slice per fixed finding.
+- Layout crawler (390 / 768 / 1280, 70 pages each: page overflow, controls past the edge, one-word columns, h1 count) found nothing after the Listen + Radio merge.
+- Remaining raw `fetch` sites are external, presigned or blob/beacon calls that must stay raw.
 
-D. Studio filter audit (studio-sounds-redesign leftover)
-39-43. other Studio lists get the Tracks filter chrome where they diverge
+## Left (not code-only)
 
-E. Journeys for this cycle's features
-44-50. radio calendar Only my shows; Open channel → calendar; `/radio?tab=` → Listen;
-private pill only for private tracks; artwork-tinted header on a track page;
-Listen title + radio section; Library/Discover headers
-
-## Left
-
-Filled in at the end.
+- Studio title-then-tabs: [studio-unified-header.md](studio-unified-header.md) — needs the call on Studio subpage titles.
+- Live / ops rows already on INDEX (hearthis runs, listings opening post, Fans chat verify, world map, SEO curl, support mail, Android secrets, MinIO asserts, selects confirm).
