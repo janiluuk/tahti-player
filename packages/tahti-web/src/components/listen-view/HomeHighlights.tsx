@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Badge, Card, CardsRow } from '@tahti-player/ui';
+import { Badge, Button, Card, CardsRow } from '@tahti-player/ui';
 
 import { fetchSmartLink, type FetchMeta } from '../../api/client';
 import { fetchTahtiSelects, fetchTopTracks } from '../../api/discover';
@@ -167,11 +167,10 @@ export function TrendingRow() {
   const rowLabels = useRowLabels();
   const trending = useSection('listen:trending', loadTrending);
   const [expanded, setExpanded] = useState(false);
-  const limited =
-    !expanded &&
-    trending.data.length > TRENDING_INITIAL &&
-    trending.data.slice(0, TRENDING_INITIAL);
-  const visible = limited ?? trending.data;
+  const limited = !expanded && trending.data.length > TRENDING_INITIAL;
+  const visible = limited
+    ? trending.data.slice(0, TRENDING_INITIAL)
+    : trending.data;
   const items: TrackRowItem[] = visible.map((track, index) => ({
     id: track.id,
     title: track.title,
@@ -197,15 +196,16 @@ export function TrendingRow() {
         renderItem={renderTrack}
       />
       {limited ? (
-        <button
-          type="button"
-          className="text-foreground-secondary hover:text-foreground self-start text-sm underline"
+        <Button
+          variant="text"
+          size="sm"
+          className="self-start"
           onClick={() => setExpanded(true)}
         >
           {t('library.showMoreTracks', {
             count: trending.data.length - TRENDING_INITIAL,
           })}
-        </button>
+        </Button>
       ) : null}
     </ListenSection>
   );

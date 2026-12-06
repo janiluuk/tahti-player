@@ -22,10 +22,6 @@ import {
 } from '../../../lib/pinnedTracks';
 import {
   studioSoundsSearchFromFilters,
-  studioSoundsSearchFromFilters,
-  studioSoundsSearchFromFilters,
-  type StudioSoundsSearch,
-  type StudioSoundsSearch,
   type StudioSoundsSearch,
 } from '../../../lib/studioSoundsSearch';
 import { usePlayerStore } from '../../../stores/playerStore';
@@ -177,7 +173,7 @@ export function useStudioSoundsState() {
       return;
     }
     void navigate({
-      to: '/studio/sounds',
+      to: '.',
       search: next,
       replace: true,
     });
