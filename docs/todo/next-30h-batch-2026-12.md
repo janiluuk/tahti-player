@@ -15,7 +15,6 @@ same sweep, not fixed yet:
 
 - Signed-out pages read ICY titles from radio streams (CORS errors in a fresh
   browser): reads a few KB, cancels, and caches unreadable stations.
-- `/more` diagram zoom controls at 768 px: did not reproduce on a rerun.
 - Keyboard Tab pass over 244 routes: everything else shows a ring; the
   event/party form inputs flagged by the crawler do have `focus-visible` rings.
 - Decorative blurred avatar wash in `DirectoryArtistCardGrid` stays a plain
