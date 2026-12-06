@@ -48,6 +48,7 @@ export type StoryCardProps = {
   openLabel?: string;
   /** Position in a row; staggers the entrance so cards arrive in turn. */
   index?: number;
+  headingLevel?: 2 | 3;
   className?: string;
   'data-testid'?: string;
 };
@@ -74,9 +75,11 @@ export const StoryCard: FC<StoryCardProps> = ({
   onOpen,
   openLabel = 'Read story',
   index = 0,
+  headingLevel = 3,
   className,
   'data-testid': testId = 'story-card',
 }) => {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3';
   const avatarSrc = authorAvatarSrc ?? undefined;
   const initial = authorName.trim().charAt(0).toUpperCase();
   const authorRow = (
@@ -155,9 +158,9 @@ export const StoryCard: FC<StoryCardProps> = ({
           {!kind && !date && meta ? (
             <p className="text-sm text-white/85">{meta}</p>
           ) : null}
-          <h3 className="line-clamp-2 text-base leading-snug font-bold text-white sm:text-lg">
+          <Heading className="line-clamp-2 text-base leading-snug font-bold text-white sm:text-lg">
             {title}
-          </h3>
+          </Heading>
           {excerpt ? (
             <p
               data-testid="story-card-excerpt"

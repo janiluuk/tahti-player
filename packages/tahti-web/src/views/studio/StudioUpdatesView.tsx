@@ -224,6 +224,7 @@ export function StudioUpdatesView({
                         data-testid="studio-post-story"
                       >
                         <StoryCard
+                          headingLevel={2}
                           index={index}
                           imageSrc={story.imageUrl}
                           artworkSeed={story.id}
