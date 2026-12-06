@@ -1,6 +1,6 @@
 import { Link, useNavigate } from '@tanstack/react-router';
 import { AudioLinesIcon, FolderOpenIcon, Trash2Icon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, ButtonLink, InlineError, ViewShell } from '@tahti-player/ui';
@@ -23,7 +23,7 @@ import {
   normalizeTimeline,
 } from '../../components/MultitrackTimeline';
 import { PageBackLink } from '../../components/PageBackLink';
-import { PageEmpty, PageLoading } from '../../components/PageStates';
+import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
 import { StudioGate } from '../../components/StudioGate';
 import { StudioPanel } from '../../components/StudioPanel';
 
@@ -40,12 +40,18 @@ export function StudioEditorProjectView({ id }: { id: string }) {
   const [deleting, setDeleting] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const dirty = useRef(false);
+
   useEffect(() => {
     void fetchEditorProject(id).then(async (res) => {
-      setProject(res.data);
       if (res.meta.source === 'api' && res.meta.reason) {
-        setError(res.meta.reason);
+        setLoadError(res.meta.reason);
+        return;
       }
+      setLoadError(null);
+      setProject(res.data);
       let resolved: EditorSource[] = (res.data.sources ?? [])
         .filter(
           (source): source is { id: string; title: string; url: string } =>
@@ -68,10 +74,10 @@ export function StudioEditorProjectView({ id }: { id: string }) {
       setSources(resolved);
       setTimeline(normalizeTimeline(res.data.timeline, resolved[0]));
     });
-  }, [id]);
+  }, [id, loadAttempt]);
 
   useEffect(() => {
-    if (!timeline || !project) {
+    if (!timeline || !project || !dirty.current) {
       return;
     }
     setSaveState('saving');
@@ -105,7 +111,18 @@ export function StudioEditorProjectView({ id }: { id: string }) {
           to="/studio/editor"
           label={t('studio:studioEditorProjectView.editor')}
         />
-        {!project ? (
+        {loadError ? (
+          <StudioPanel>
+            <PageError
+              title={t('studio:loading.projectLoadFailed')}
+              description={loadError}
+              onRetry={() => {
+                setLoadError(null);
+                setLoadAttempt((n) => n + 1);
+              }}
+            />
+          </StudioPanel>
+        ) : !project ? (
           <StudioPanel>
             <PageLoading label={t('studio:loading.loadingProject')} />
           </StudioPanel>
@@ -113,6 +130,23 @@ export function StudioEditorProjectView({ id }: { id: string }) {
           <>
             <ViewShell title={project.title} classes={{ root: 'px-0 pt-0' }}>
               <div className="flex flex-wrap gap-2">
+                {project.soundId ? (
+                  <ButtonLink
+                    to="/studio/sounds/$id/editor"
+                    params={{ id: project.soundId }}
+                    size="sm"
+                    variant="secondary"
+                    aria-label={t(
+                      'studio:studioEditorProjectViewLabels.openTitle',
+                      {
+                        title: project.title,
+                      },
+                    )}
+                  >
+                    <AudioLinesIcon size={16} aria-hidden className="mr-1.5" />
+                    {t('studio:studioEditorProjectView.proEditor')}
+                  </ButtonLink>
+                ) : null}
                 <Button
                   size="sm"
                   variant="ghost"
@@ -132,23 +166,6 @@ export function StudioEditorProjectView({ id }: { id: string }) {
                   />
                   {t('studio:studioEditorProjectView.delete')}
                 </Button>
-                {project.soundId ? (
-                  <ButtonLink
-                    to="/studio/sounds/$id/editor"
-                    params={{ id: project.soundId }}
-                    size="sm"
-                    variant="secondary"
-                    aria-label={t(
-                      'studio:studioEditorProjectViewLabels.openTitle',
-                      {
-                        title: project.title,
-                      },
-                    )}
-                  >
-                    <AudioLinesIcon size={16} aria-hidden className="mr-1.5" />
-                    {t('studio:studioEditorProjectView.proEditor')}
-                  </ButtonLink>
-                ) : null}
               </div>
               {error && <InlineError>{error}</InlineError>}
               {timeline && (
@@ -163,7 +180,7 @@ export function StudioEditorProjectView({ id }: { id: string }) {
                       role="status"
                     >
                       {saveState === 'saving'
-                        ? 'Saving…'
+                        ? t('studio:studioEditorProjectViewStates.saving')
                         : saveState === 'error'
                           ? t('studio:studioEditorProjectViewStates.saveFailed')
                           : t('studio:studioEditorProjectViewStates.saved')}
@@ -173,7 +190,10 @@ export function StudioEditorProjectView({ id }: { id: string }) {
                   <MultitrackTimeline
                     value={timeline}
                     sources={sources}
-                    onChange={setTimeline}
+                    onChange={(next) => {
+                      dirty.current = true;
+                      setTimeline(next);
+                    }}
                     unavailableSourceIds={sources
                       .filter((source) => !source.url)
                       .map((source) => source.sourceKey ?? '')}
@@ -204,7 +224,7 @@ export function StudioEditorProjectView({ id }: { id: string }) {
                           {t('studio:studioEditorProjectView.openInLibrary')}
                         </Link>
                       ) : (
-                        'None'
+                        t('studio:studioEditorProjectView.noSound')
                       )}
                     </dd>
                   </div>

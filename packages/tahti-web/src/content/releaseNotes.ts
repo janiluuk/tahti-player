@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Joining is just email and password now: you start as a listener, confirm the link we send, and Tahti signs you in as soon as the address is verified — no account-type picker or duplicate password heading on the way in.',
           'Three new 3D visualizers: fly through a tunnel of rings that speeds up with the music, watch a planet’s rings pulse while its moons orbit, or see a field of cubes ripple out from the centre on every beat.',
           'Artist and track pages share clearer titles, descriptions and artwork with search engines and link previews, so finding someone or a track by name leads to the right page more often.',
           'Radio stations without a working programme feed no longer show a broken “what’s playing” link: YleX, Suomipop and Radio Rock stick to the live stream title instead.',
@@ -70,7 +71,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Demo beta artist pages each use a different layout, colour scheme and stage style, so browsing them no longer feels like the same page with a new name.',
           'The track page puts a larger cover on the left and keeps like, share, add and the other actions as matching icon buttons beside play, so the player reads as one row instead of a scatter of controls.',
           'Default and demo covers are a more varied set of artwork, so artist pages and track grids no longer look like the same abstract blob repeated.',
-          'Joining is clearer: after Create account the form turns into a Check your email note with a Resend button, the web address made from your name keeps Finnish letters readable (Äänitys becomes aanitys) and can be edited, and a sign-in blocked by an unverified email offers to send the link again.',
+          'Joining is email and passwords only: confirm the mail and you are signed in, Terms and Privacy sit under Create account, and a sign-in blocked by an unverified email offers to send the link again.',
           'The email verification link now just verifies, says so when it was already used, and offers a new link when it has expired.',
           'Tahti Selects has a richer set of distinct covers in the demo, so the row feels like a real selection instead of repeated placeholder art.',
           'FinnRadio, a station devoted to Finnish independent and alternative music, replaces Radio Nova in the radio row with its own logo, programme guide and live track information.',
@@ -138,6 +139,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'library',
         label: 'Library',
         highlights: [
+          'Clicking a playlist’s cover in Library → Playlists opens the playlist, the same as clicking its name.',
           'Stash files and media in your Library show their type, size, status and shares as small coloured pills that wrap neatly on a phone, instead of a plain line of text.',
           'Every channel you follow or favorite is in one place, Library → Following, so you no longer check two lists.',
           'Your listening history lives only in Library → History, and old History links still take you there.',
@@ -148,6 +150,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         label: 'Studio',
         highlights: [
           'Studio → Tracks puts search, types, sort and size in one filter bar: types sit in a multiselect (all shown by default), waveforms are taller on the large size, and the pinned counter is gone so the toolbar stays calm.',
+          'The audio editor keeps your work safe: if a project fails to open you get a Retry instead of an empty project that could overwrite your edits, and opening a project no longer saves it for nothing. Track buttons on the timeline are bigger and easier to hit, the pro editor explains its two modes in plain words, and a simpler waveform no longer shows up as an error. Playlist covers in Studio → Collections open the playlist editor. In Finnish the Studio editor is now called Editori.',
           'Studio’s Get started card now ticks off profile, first track and go live as you finish each one, and stays until all three are done so you always know the next step.',
           'When you start a group or edit its settings, you pick a cover with the same crop-and-upload tool as playlists, instead of pasting an image URL.',
           'If the download check flags your channel and you think it got it wrong, Studio → Fans → Appeal a download flag lets you tell the board what happened and follow their answer; you get a notification when they decide.',
@@ -221,6 +224,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'Admin → Storage shows how much space, traffic and requests each storage backend uses: our own media servers (cdn.tahti.live and tahti.local) and Cloudflare R2 with 30 days of requests and an estimated monthly bill, so the board can watch costs and disk room before they become a problem.',
           'Admin → Inbox opens on Mail: the board can read and reply to the shared support mailbox (hello@, support@ and the other contact aliases) without leaving Tahti.',
           'Appeals against download flags have their own Inbox queue: start a review, uphold or keep the flag, and the artist is told with your note. A new appeal notifies the board.',
           'The board can hide an imported city event that doesn’t belong on Tahti straight from its page (the nightly import won’t bring it back), and can run the import on demand from Discover → Events.',

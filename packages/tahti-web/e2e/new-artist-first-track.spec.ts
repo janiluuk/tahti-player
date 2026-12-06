@@ -1,6 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { acknowledgeGuidelines, verifiedEmailLogIn } from './helpers/auth';
+import {
+  acknowledgeGuidelines,
+  openRegistrationEmail,
+  waitForRegistrationSignIn,
+} from './helpers/auth';
 
 function tinyWav(): Buffer {
   const dataBytes = 800;
@@ -37,9 +41,8 @@ test('a new artist verifies email, then publishes a track', async ({
   const email = `new-artist-${Date.now()}@example.com`;
   const password = 'Secure-Passw0rd';
 
-  await page.goto('/join');
+  await page.goto('/join?as=artist');
   await page.getByLabel('Email').fill(email);
-  await page.getByLabel('Artist name').fill('First Night');
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByLabel('Confirm password').fill(password);
   await page.getByRole('button', { name: 'Create account' }).click();
@@ -48,38 +51,12 @@ test('a new artist verifies email, then publishes a track', async ({
     page.getByRole('heading', { name: 'Check your email' }),
   ).toBeVisible();
   await expect(page.getByText(email)).toBeVisible();
-  const confirmation = page.getByRole('link', {
-    name: 'Open the confirmation link',
-  });
-  await expect(confirmation).toHaveAttribute('href', /\/verify\?token=/);
-
-  await page.getByRole('button', { name: 'Sign in' }).click();
-  const blocked = page.getByRole('dialog', { name: /Log in|Sign in/i });
-  await blocked.getByLabel('Password', { exact: true }).fill(password);
-  await blocked.getByRole('button', { name: 'Sign in' }).click();
-  await expect(blocked.getByText(/not verified yet/)).toBeVisible();
-
-  const path = await page.evaluate((address) => {
-    return (
-      window as {
-        __tahtiE2e?: { verificationUrl?: (email: string) => string | null };
-      }
-    ).__tahtiE2e?.verificationUrl?.(address);
-  }, email);
-  expect(path).toMatch(/^\/verify\?token=/);
-  await page.goto(path!);
   await expect(
-    page.getByRole('heading', { name: 'Email verified' }),
-  ).toBeVisible();
+    page.getByRole('link', { name: 'Open the confirmation link' }),
+  ).toHaveAttribute('href', /\/verify\?token=/);
 
-  await verifiedEmailLogIn(page).click();
-  const logIn = page.getByRole('dialog', { name: /Log in|Sign in/i });
-  await logIn.getByLabel('Email').fill(email);
-  await logIn.getByLabel('Password', { exact: true }).fill(password);
-  await logIn.getByRole('button', { name: 'Sign in' }).click();
-  await expect(
-    page.getByRole('button', { name: /^Signed in as/ }),
-  ).toBeVisible();
+  await openRegistrationEmail(page, email);
+  await waitForRegistrationSignIn(page);
   await markOnboarded(page);
   await acknowledgeGuidelines(page);
 

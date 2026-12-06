@@ -409,7 +409,9 @@
     "snapToZero": "Snap to zero",
     "moveSelectionEdgesToThe": "Move selection edges to the nearest zero crossing so cuts don't click",
     "skipCuts": "Skip cuts",
-    "jumpOverCutRegionsDuring": "Jump over cut regions during playback"
+    "jumpOverCutRegionsDuring": "Jump over cut regions during playback",
+    "moreTools": "More tools",
+    "fewerTools": "Fewer tools"
   },
   "downloadGates": {
     "track": "Track",
@@ -516,7 +518,6 @@
     "yourEditsToThisTrack": "Your edits to this track haven't been saved as a draft. They will be lost if you leave now.",
     "stay": "Stay",
     "leaveWithoutSaving2": "Leave without saving",
-    "studioEditor": "Studio editor",
     "editorMode": "Editor mode",
     "export": "Export",
     "versionLabel": "Version label",
@@ -691,7 +692,7 @@
   },
   "waveformEditor": {
     "effectsArenTHeardIn": "Effects aren’t heard in this preview yet: the file’s host doesn’t allow the browser to process it. You’re hearing it unprocessed until the editor has its own copy; renders still apply every effect.",
-    "wavesurferFailed": "Couldn’t start the detailed waveform in this browser. Try reloading the editor."
+    "wavesurferFailed": "Showing the simple waveform: the detailed one couldn’t start in this browser. Editing works the same."
   },
   "scheduleAnalytics": {
     "broadcastAnalytics": "Broadcast analytics",
@@ -725,7 +726,8 @@
     "editor": "Editor",
     "timeline": "Timeline",
     "arrangeNativeArchiveClipsInto": "Arrange native archive clips into a non-destructive multitrack session.",
-    "session": "Session"
+    "session": "Session",
+    "noSound": "None"
   },
   "playsTab": {
     "anonymizedCountriesFromChannelListening": "Anonymized countries from channel listening and downloads.",
@@ -1275,7 +1277,8 @@
   },
   "studioEditorProjectViewStates": {
     "saveFailed": "Save failed",
-    "saved": "Saved"
+    "saved": "Saved",
+    "saving": "Saving…"
   },
   "studioMasteringViewStates": {
     "chooseAnotherFile": "Choose another file",
@@ -1596,7 +1599,7 @@
     "renderStartedLive": "Render started — version {{versionId}} will go live, {{status}}.",
     "savedAsNewRevision": "Saved as a new revision — version {{versionId}}, {{status}}. The current live version is untouched; activate it from Revision history when you're ready.",
     "proEditor": "Pro editor",
-    "capabilityNotice": "Trim mode keeps the draft/render pipeline. Multitrack mode ports theDAW's browser rack + live mixer; bounce downloads a WAV you can attach as a version after render.",
+    "capabilityNotice": "Trim / effects edits this track and renders a new version; the live version stays until the new one is ready. Multitrack layers stems and clips and exports a WAV you can add as a version.",
     "bounceUploaded": "Bounce uploaded as revision {{number}}.",
     "bounceUploadedStatus": "Bounce uploaded as revision {{number}} ({{status}}).",
     "sessionSynced": "Session synced to editor projects (arrange metadata). FX and audio stay in this browser (OPFS).",
@@ -1617,7 +1620,8 @@
     "selectionAnnouncement": "Selection {{start}} to {{end}}",
     "noSelection": "No selection",
     "zoomHelp": "Ctrl/⌘ + scroll or pinch to zoom, Shift + scroll to pan. Focus the waveform for keyboard shortcuts.",
-    "removeCutDescription": "The audio in it will be kept on render. You can undo this."
+    "removeCutDescription": "The audio in it will be kept on render. You can undo this.",
+    "aboutThisPreview": "About this preview: waveform detail and shortcuts"
   },
   "postDialogBatch30": {
     "linkError": "Enter a full web address starting with https://",
@@ -2927,7 +2931,8 @@
     "loadingSources": "Loading sources…",
     "loadingStreamSettings": "Loading stream settings…",
     "loadingStripe": "Loading Stripe…",
-    "openingChannelSetup": "Opening channel setup…"
+    "openingChannelSetup": "Opening channel setup…",
+    "projectLoadFailed": "Couldn’t open this project"
   },
   "studioStringsBatch38": {
     "archiveUnavailable": "The archive source is unavailable.",

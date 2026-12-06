@@ -76,3 +76,7 @@ With that, we can fix code or file a tahti-org Centrifugo/proxy bug.
 - `GET /api/chat/:slug/fan-history`
 - Client: `packages/tahti-web/src/api/fan-chat.ts`, `FanChatRoom.tsx`
 - WS: `wss://chat.tahti.live/connection/websocket` (`centrifugoWsUrl.ts`)
+
+## Decision (user, 2026-12-05)
+
+The agent runs this check itself: desktop app on the Linux PC, live beta in Chrome with the e2e test accounts. Phone-only and screen-reader parts stay with the user.

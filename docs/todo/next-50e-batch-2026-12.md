@@ -6,8 +6,8 @@ Engineering batch after Next 50 / Next 40 / Next 30d. Prefer PR-sized
 follow-ups that are **not** already named open slices in INDEX (those stay
 on their leaf / older map). One map file; fold rows here when a slice ships.
 
-Next 50e (2026-12-06), shipped through this map: 5, 7–9, 14–17, 19–21, 23, 25,
-26, 28–39, 42, 44–48, 50. Skipped 24 (listen/discover en split needs
+Next 50e (2026-12-06), shipped through this map: 1–2, 5, 7–9, 14–17, 19–21, 23,
+25, 26, 28–39, 42, 44–48, 50. Skipped 24 (listen/discover en split needs
 namespace scaffolding; not a cheap studioFans-sized chunk).
 
 Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
@@ -20,8 +20,8 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 
 ## A. Decisions / hygiene
 
-1. [ ] `signup-terms-consent-decision` — checkbox vs linked sentence in `AuthDialog` / `RegisterSchema` (unblocks signup audit P0)
-2. [ ] `signup-account-kind-decision` — Listener/Artist/Band on register; channel only for artists (`StudioGate` empty state)
+1. [x] `signup-terms-consent-decision` — linked Terms + Privacy sentence (no checkbox); DECISIONS 2026-12-06
+2. [x] `signup-account-kind-decision` — Join is listener-default email+password; artist channel later (DECISIONS 2026-12-06; API channel-on-register follow-up remains)
 3. [ ] `radio-station-programming-decision` — schedule model for RADIO channels beyond `tahti-radio`
 4. [ ] `multitrack-render-scope-decision` — server ffmpeg vs client export for theDAW multitrack
 5. [x] `theme-submit-registry-pr-prep` — GitHub App/PAT dry-run for theme → `tahti-registry` PR (secret left for owner)

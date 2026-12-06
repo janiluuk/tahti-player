@@ -25,6 +25,7 @@ import {
 } from '../../../lib/storageFormat';
 import { useSnapshotFetch } from '../../../lib/useSnapshotFetch';
 import { DiskSpaceCard, QuotaEditor, STORAGE_TYPE_COLORS } from './shared';
+import { StorageBackendsPanel } from './StorageBackendsPanel';
 
 function TopUsersChart({ users }: { users: AdminStorageUserRow[] }) {
   const { t } = useTranslation(['web', 'admin']);
@@ -191,6 +192,8 @@ export function StorageOverviewTab() {
           space={overview.objectStorage}
         />
       </div>
+
+      <StorageBackendsPanel />
 
       <StorageTypeBreakdown files={files} />
 

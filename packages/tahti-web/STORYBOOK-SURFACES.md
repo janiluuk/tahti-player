@@ -380,6 +380,7 @@ Generated from story `title` fields by `pnpm storybook:surfaces` (scripts/genera
 | `Tahti/Radio/StationUnavailableNotice` | `tahti-web/StationUnavailableNotice.stories.tsx` |
 | `Tahti/Misc/StatusView` | `tahti-web/StatusView.stories.tsx` |
 | `Tahti/Player/StemMixer` | `tahti-web/StemMixer.stories.tsx` |
+| `Tahti/Admin/StorageBackendsPanel` | `tahti-web/StorageBackendsPanel.stories.tsx` |
 | `Tahti/Studio/StreamManagerPanel` | `tahti-web/StreamManagerPanel.stories.tsx` |
 | `Tahti/Studio/StudioChannelClipsView` | `tahti-web/StudioChannelClipsView.stories.tsx` |
 | `Tahti/Studio/StudioChannelView` | `tahti-web/StudioChannelView.stories.tsx` |

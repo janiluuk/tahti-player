@@ -34,7 +34,6 @@ import {
 } from '../../api/studio';
 import type { EditList } from '../../api/studio-types';
 import { createDefaultEditList } from '../../api/studio-types';
-import { ClientCapabilityNotice } from '../../components/ClientCapabilityNotice';
 import { PageBackLink } from '../../components/PageBackLink';
 import { PageError, PageLoading } from '../../components/PageStates';
 import { StudioGate } from '../../components/StudioGate';
@@ -403,12 +402,9 @@ function ProEditor({ soundId }: { soundId: string }) {
           title={title || t('studio:studioProEditorViewBatch30.proEditor')}
           classes={{ root: 'px-0 pt-0' }}
         >
-          <ClientCapabilityNotice
-            kind="partial"
-            title={t('studio:proEditor.studioEditor')}
-          >
+          <p className="text-foreground-secondary max-w-prose text-sm">
             {t('studio:studioProEditorViewBatch30.capabilityNotice')}
-          </ClientCapabilityNotice>
+          </p>
 
           <SegmentedControl
             aria-label={t('studio:proEditor.editorMode')}

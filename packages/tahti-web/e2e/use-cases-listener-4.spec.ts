@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import {
   openRegistrationEmail,
   signIn,
-  verifiedEmailLogIn,
+  waitForRegistrationSignIn,
 } from './helpers/auth';
 
 test('a new listener signs up, signs in and has no Studio or channel prompt', async ({
@@ -14,20 +14,13 @@ test('a new listener signs up, signs in and has no Studio or channel prompt', as
   await page.goto('/join');
   const join = page.getByRole('dialog', { name: 'Join' });
   await join.getByLabel('Email').fill(email);
-  await join.getByRole('radio', { name: 'Listener' }).click();
   await expect(join.getByLabel('Artist name')).toHaveCount(0);
-  await join.getByLabel('Display name').fill('Night Owl');
+  await expect(join.getByLabel('Display name')).toHaveCount(0);
   await join.getByLabel('Password', { exact: true }).fill(password);
   await join.getByLabel('Confirm password').fill(password);
   await join.getByRole('button', { name: 'Create account' }).click();
-  await openRegistrationEmail(page);
-  await verifiedEmailLogIn(page).click();
-  const logIn = page.getByRole('dialog', { name: /Log in|Sign in/i });
-  await logIn.getByLabel('Email').fill(email);
-  await logIn.getByLabel('Password', { exact: true }).fill(password);
-  await logIn.getByRole('button', { name: 'Sign in' }).click();
-  const signedIn = page.getByRole('button', { name: /^Signed in as/ });
-  await expect(signedIn).toBeVisible();
+  await openRegistrationEmail(page, email);
+  await waitForRegistrationSignIn(page);
 
   await page.goto('/');
   const main = page.getByRole('navigation', { name: 'Main' });

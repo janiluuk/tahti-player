@@ -14,3 +14,7 @@ Waiting on the author's LICENSE and the owner's go-ahead.
 ## Done when
 
 Licence file or a decision to write the layers from scratch.
+
+## Decision (user, 2026-12-05)
+
+Write our own layers on PixiJS; do not port PulseForge. No licence needed. Start with the one-layer spike.

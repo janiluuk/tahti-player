@@ -4,6 +4,13 @@ Studio → Tracks: types move into a multiselect dropdown (default all), the
 pinned counter leaves the toolbar, filters sit in one bordered bar, and the
 large row density uses taller waveforms. MultiSelectMenuButton added to UI.
 
+## 2026-12-06 — Simple Join: listener default + verify poll (0.0.531)
+
+Join is email + password + confirm only (listener by default). After Create
+account the dialog waits for email confirmation and signs the user in. The
+duplicate Password section heading is gone. `/join?as=artist` still records
+an artist hint for later setup.
+
 ## 2026-12-04 — Next 30b (0.0.517)
 
 Charts hide the yaniho demo account (org ranking exclusion). Next 30 OpenAPI / TestContext / private-HLS leftovers fold with the org half of this batch.

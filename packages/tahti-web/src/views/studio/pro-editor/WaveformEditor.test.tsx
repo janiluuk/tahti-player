@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { WaveformEditor } from './WaveformEditor';
@@ -30,7 +30,7 @@ vi.mock('./waveform/EditorWaveSurfer', () => ({
 }));
 
 describe('WaveformEditor', () => {
-  it('keeps wavesurfer mounted and toasts when initialisation fails', async () => {
+  it('keeps wavesurfer mounted and notes the simple waveform when initialisation fails', async () => {
     render(
       <WaveformEditor
         sourceUrl={null}
@@ -47,6 +47,9 @@ describe('WaveformEditor', () => {
 
     expect(screen.getByTestId('editor-wavesurfer')).toBeInTheDocument();
     expect(screen.queryByTestId('editor-basic-waveform')).toBeNull();
-    await waitFor(() => expect(toastError).toHaveBeenCalled());
+    expect(
+      await screen.findByTestId('waveform-simple-note'),
+    ).toBeInTheDocument();
+    expect(toastError).not.toHaveBeenCalled();
   });
 });

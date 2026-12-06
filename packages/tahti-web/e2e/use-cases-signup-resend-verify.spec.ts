@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { verifiedEmailLogIn } from './helpers/auth';
+import { verifiedEmailLogIn, waitForRegistrationSignIn } from './helpers/auth';
 import { waitForE2eHooks } from './helpers/e2eHooks';
 
 const PASSWORD = 'Secure-Passw0rd';
@@ -22,13 +22,22 @@ async function verificationPath(page: Page, email: string): Promise<string> {
 async function joinWithoutVerifying(page: Page, email: string): Promise<void> {
   await page.goto('/join');
   await page.getByLabel('Email').fill(email);
-  await page.getByLabel('Artist name').fill('Resend Night');
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByLabel('Confirm password').fill(PASSWORD);
   await page.getByRole('button', { name: 'Create account' }).click();
   await expect(
     page.getByRole('heading', { name: 'Check your email' }),
   ).toBeVisible();
+}
+
+/** Leaves the check-your-email wait so a later /verify visit stays manual. */
+async function abandonAutoSignIn(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    sessionStorage.removeItem('tahti.pendingSignupLogin');
+  });
+  const dialog = page.getByRole('dialog', { name: /Check your email/i });
+  await dialog.getByTestId('dialog-x-close').click();
+  await expect(dialog).toBeHidden();
 }
 
 async function signInUntilBlocked(page: Page, email: string) {
@@ -85,6 +94,7 @@ test('the verify page takes a code typed by hand', async ({ page }) => {
     await verificationPath(page, email),
     'http://localhost',
   ).searchParams.get('token') as string;
+  await abandonAutoSignIn(page);
 
   await page.goto('/verify');
   await expect(
@@ -164,4 +174,14 @@ test('an expired link on the verify page leads to a Resend that works', async ({
   await expect(
     page.getByRole('heading', { name: 'Email verified' }),
   ).toBeVisible();
+});
+
+test('confirming the emailed link signs a pending join in', async ({
+  page,
+}) => {
+  const email = uniqueEmail('auto-signin');
+  await joinWithoutVerifying(page, email);
+  const path = await verificationPath(page, email);
+  await page.goto(path);
+  await waitForRegistrationSignIn(page);
 });
