@@ -58,11 +58,13 @@ export const MultiSelectMenuButton = <T extends string = string>({
           size="sm"
           variant={active ? 'secondary' : 'text'}
           aria-pressed={active || undefined}
-          aria-label={`${label} (${summary})`}
+          aria-label={`${label}: ${summary}`}
           data-testid={testId}
         >
           <ListFilterIcon size={15} aria-hidden />
-          <span className="max-w-28 truncate">{summary}</span>
+          <span className="max-w-28 truncate" aria-hidden>
+            {summary}
+          </span>
         </Button>
       }
       panelClassName="min-w-48 px-0 py-1"

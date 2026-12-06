@@ -23,7 +23,7 @@ describe('MultiSelectMenuButton', () => {
         onChange={onChange}
       />,
     );
-    const trigger = screen.getByRole('button', { name: 'Types (All types)' });
+    const trigger = screen.getByRole('button', { name: 'Types: All types' });
     expect(trigger).not.toHaveAttribute('aria-pressed');
     await user.click(trigger);
     await user.click(screen.getByRole('menuitemcheckbox', { name: 'Track' }));
@@ -42,7 +42,7 @@ describe('MultiSelectMenuButton', () => {
       />,
     );
     expect(
-      screen.getByRole('button', { name: 'Types (Track)' }),
+      screen.getByRole('button', { name: 'Types: Track' }),
     ).toHaveAttribute('aria-pressed', 'true');
   });
 });

@@ -50,7 +50,7 @@ export const AllSelected: Story = {
   render: () => <Controlled />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const trigger = canvas.getByRole('button', { name: /Types \(All types\)/ });
+    const trigger = canvas.getByRole('button', { name: /Types: All types/ });
     await expect(trigger.getAttribute('aria-pressed')).toBeNull();
     await userEvent.click(trigger);
     const body = withinBody(canvasElement);
@@ -65,7 +65,7 @@ export const SomeSelected: Story = {
   render: () => <Controlled initial={['DJ_SET']} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const trigger = canvas.getByRole('button', { name: /Types \(DJ set\)/ });
+    const trigger = canvas.getByRole('button', { name: /Types: DJ set/ });
     await expect(trigger).toHaveAttribute('aria-pressed', 'true');
     await userEvent.click(trigger);
     const body = withinBody(canvasElement);
