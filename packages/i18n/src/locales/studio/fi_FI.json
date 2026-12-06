@@ -2018,5 +2018,10 @@
   },
   "audienceBreakdownLabels": {
     "sharesOfListensInThis": "Kuunteluiden osuudet tällä jaksolla. Nimet, joilla on alle {{minBucket}} kuuntelua, ryhmitellään kohtaan Muut."
+  },
+  "listenerLoyalty": {
+    "listenerLoyalty": "Kuuntelijoiden sitoutuminen",
+    "howFarIntoATrack": "Kuinka pitkälle kuuntelijat kuuntelivat kappaletta: kuuntelemassa olevien osuus jokaisella kymmenyksellä.",
+    "shareStillListeningByOf": "Kuuntelemassa olevien osuus % kappaleesta"
   }
 }

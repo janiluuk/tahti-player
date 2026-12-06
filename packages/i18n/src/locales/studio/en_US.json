@@ -2018,5 +2018,10 @@
   },
   "audienceBreakdownLabels": {
     "sharesOfListensInThis": "Shares of listens in this period. Names with fewer than {{minBucket}} listens are grouped as Other."
+  },
+  "listenerLoyalty": {
+    "listenerLoyalty": "Listener loyalty",
+    "howFarIntoATrack": "How far into a track listeners got: the share still listening at each tenth of it.",
+    "shareStillListeningByOf": "Share still listening by % of track"
   }
 }

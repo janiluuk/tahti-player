@@ -48,8 +48,8 @@ export function ListenerLoyalty({
 
   return (
     <StudioPanel
-      title={t('listenerLoyalty.listenerLoyalty')}
-      description={t('listenerLoyalty.howFarIntoATrack')}
+      title={t('studio:listenerLoyalty.listenerLoyalty')}
+      description={t('studio:listenerLoyalty.howFarIntoATrack')}
     >
       {failed ? (
         <PageError
@@ -87,7 +87,7 @@ export function ListenerLoyalty({
           <div
             className="h-44 w-full"
             role="img"
-            aria-label={t('listenerLoyalty.shareStillListeningByOf')}
+            aria-label={t('studio:listenerLoyalty.shareStillListeningByOf')}
           >
             <DayOfWeekChart
               values={loyalty.points.map((point) => point.share * 100)}

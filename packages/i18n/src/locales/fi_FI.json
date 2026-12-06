@@ -6331,11 +6331,6 @@
       "uploadAudio": "Lataa ääni",
       "recordVoice": "Nauhoita spiikki"
     },
-    "listenerLoyalty": {
-      "listenerLoyalty": "Kuuntelijoiden sitoutuminen",
-      "howFarIntoATrack": "Kuinka pitkälle kuuntelijat kuuntelivat kappaletta: kuuntelemassa olevien osuus jokaisella kymmenyksellä.",
-      "shareStillListeningByOf": "Kuuntelemassa olevien osuus % kappaleesta"
-    },
     "myRadioStations": {
       "stationName": "Aseman nimi",
       "streamUrl": "Striimin osoite",

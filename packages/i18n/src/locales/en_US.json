@@ -6331,11 +6331,6 @@
       "uploadAudio": "Upload audio",
       "recordVoice": "Record voice"
     },
-    "listenerLoyalty": {
-      "listenerLoyalty": "Listener loyalty",
-      "howFarIntoATrack": "How far into a track listeners got: the share still listening at each tenth of it.",
-      "shareStillListeningByOf": "Share still listening by % of track"
-    },
     "myRadioStations": {
       "stationName": "Station name",
       "streamUrl": "Stream URL",
