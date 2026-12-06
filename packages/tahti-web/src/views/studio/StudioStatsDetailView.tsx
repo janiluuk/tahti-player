@@ -33,7 +33,7 @@ function statsRanges(
   t: TFunction<'web'>,
 ): Array<{ id: StatsPlaysRange; label: string }> {
   return [
-    { id: '1', label: t('studioStatsText.rangeToday') },
+    { id: '1', label: t('studio:studioStatsText.rangeToday') },
     { id: '7', label: t('library.days7') },
     { id: '30', label: t('library.days30') },
     { id: 'all', label: t('library.allTime') },
@@ -61,7 +61,7 @@ export function StudioStatsDetailView() {
 
   const label =
     range === '1'
-      ? t('studioStatsText.rangeToday').toLowerCase()
+      ? t('studio:studioStatsText.rangeToday').toLowerCase()
       : range === '7'
         ? t('library.days7').toLowerCase()
         : range === '30'
@@ -127,16 +127,16 @@ export function StudioStatsDetailView() {
                 )}
               >
                 <Eyebrow tone="muted">
-                  {t('studioStatsText.plays')} — {label}
+                  {t('studio:studioStatsText.plays')} — {label}
                 </Eyebrow>
                 <StatNumber className="mt-1 block text-4xl sm:text-5xl">
                   {data.totalPlays.toLocaleString(dateLocaleTag())}
                 </StatNumber>
                 <p className="text-foreground-secondary mt-2 text-sm">
                   {data.totalDownloads.toLocaleString(dateLocaleTag())}{' '}
-                  {t('studioStatsText.downloads').toLowerCase()}
+                  {t('studio:studioStatsText.downloads').toLowerCase()}
                   {data.totalSmartLinkClicks != null
-                    ? ` · ${data.totalSmartLinkClicks.toLocaleString(dateLocaleTag())} ${t('studioStatsText.smartLinkClicks').toLowerCase()}`
+                    ? ` · ${data.totalSmartLinkClicks.toLocaleString(dateLocaleTag())} ${t('studio:studioStatsText.smartLinkClicks').toLowerCase()}`
                     : ''}
                 </p>
               </StudioPanel>

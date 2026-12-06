@@ -302,19 +302,19 @@ export function useStatsData() {
   const engagementEntries = [
     {
       id: 'free-downloads',
-      label: i18n.t('web:studioStatsText.freeDownloads'),
+      label: i18n.t('studio:studioStatsText.freeDownloads'),
       sublabel: `${grant?.freeDownloads ?? 0} × 1`,
       value: grant?.freeDownloads ?? 0,
     },
     {
       id: 'paid-downloads',
-      label: i18n.t('web:studioStatsText.paidDownloads'),
+      label: i18n.t('studio:studioStatsText.paidDownloads'),
       sublabel: `${grant?.paidDownloads ?? 0} × 5`,
       value: (grant?.paidDownloads ?? 0) * 5,
     },
     {
       id: 'fan-subs',
-      label: i18n.t('web:studioStatsText.fanSubscriptions'),
+      label: i18n.t('studio:studioStatsText.fanSubscriptions'),
       sublabel: `€${grant?.fanSubEuros ?? 0} × 1`,
       value: grant?.fanSubEuros ?? 0,
     },
@@ -322,42 +322,42 @@ export function useStatsData() {
 
   const keyMetrics = [
     {
-      label: i18n.t('web:studioStatsText.plays'),
+      label: i18n.t('studio:studioStatsText.plays'),
       value: plays.totalPlays,
-      note: i18n.t('web:studioStatsText.today', {
+      note: i18n.t('studio:studioStatsText.today', {
         value: summary.playsToday.toLocaleString(dateLocaleTag()),
       }),
       icon: AudioLinesIcon,
       tone: STUDIO_METRIC_TONES.plays,
     },
     {
-      label: i18n.t('web:studioStatsText.downloads'),
+      label: i18n.t('studio:studioStatsText.downloads'),
       value: plays.totalDownloads,
-      note: i18n.t('web:studioStatsText.today', {
+      note: i18n.t('studio:studioStatsText.today', {
         value: summary.downloadsToday.toLocaleString(dateLocaleTag()),
       }),
       icon: DownloadIcon,
       tone: STUDIO_METRIC_TONES.downloads,
     },
     {
-      label: i18n.t('web:studioStatsText.smartLinkClicks'),
+      label: i18n.t('studio:studioStatsText.smartLinkClicks'),
       value: plays.totalSmartLinkClicks ?? 0,
-      note: i18n.t('web:studioStatsText.selectedPeriod'),
+      note: i18n.t('studio:studioStatsText.selectedPeriod'),
       icon: ExternalLinkIcon,
       tone: STUDIO_METRIC_TONES.smartLinkClicks,
     },
     {
-      label: i18n.t('web:studioStatsText.followers'),
+      label: i18n.t('studio:studioStatsText.followers'),
       value: summary.followerCount,
-      note: i18n.t('web:studioStatsText.currentAudience'),
+      note: i18n.t('studio:studioStatsText.currentAudience'),
       icon: UsersIcon,
       tone: STUDIO_METRIC_TONES.followers,
     },
     listening
       ? {
-          label: i18n.t('web:studioStatsText.minutesListened'),
+          label: i18n.t('studio:studioStatsText.minutesListened'),
           value: listening.minutes,
-          note: i18n.t('web:studioStatsText.listensAverage', {
+          note: i18n.t('studio:studioStatsText.listensAverage', {
             listens: listening.listens.toLocaleString(dateLocaleTag()),
             minutes: listening.averageMinutes.toLocaleString(dateLocaleTag()),
           }),
@@ -365,18 +365,18 @@ export function useStatsData() {
           tone: STUDIO_METRIC_TONES.minutesListened,
         }
       : {
-          label: i18n.t('web:studioStatsText.minutesListened'),
+          label: i18n.t('studio:studioStatsText.minutesListened'),
           value: minutesListened,
-          note: i18n.t('web:studioStatsText.estimatedDelivery', {
+          note: i18n.t('studio:studioStatsText.estimatedDelivery', {
             days: egress.windowDays,
           }),
           icon: UsersIcon,
           tone: STUDIO_METRIC_TONES.minutesListened,
         },
     {
-      label: i18n.t('web:studioStatsText.minutesStreamed'),
+      label: i18n.t('studio:studioStatsText.minutesStreamed'),
       value: minutesStreamed,
-      note: i18n.t('web:studioStatsText.broadcastsIn', {
+      note: i18n.t('studio:studioStatsText.broadcastsIn', {
         count: live.totalBroadcasts,
         days: live.windowDays,
       }),

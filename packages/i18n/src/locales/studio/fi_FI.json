@@ -1964,5 +1964,32 @@
     "avatarColour": "Avatarin väri",
     "fillsYourAvatarWhileYou": "Täyttää avatarisi, kun sinulla ei ole profiilikuvaa.",
     "default": "Oletus"
+  },
+  "studioStatsText": {
+    "freeDownloads": "Ilmaiset lataukset",
+    "paidDownloads": "Maksulliset lataukset",
+    "fanSubscriptions": "Fanitilaukset",
+    "plays": "Kuuntelukerrat",
+    "downloads": "Lataukset",
+    "smartLinkClicks": "Älylinkkien klikkaukset",
+    "followers": "Seuraajat",
+    "minutesListened": "Kuunnellut minuutit",
+    "minutesStreamed": "Lähetetyt minuutit",
+    "today": "{{value}} tänään",
+    "selectedPeriod": "Valittu jakso",
+    "currentAudience": "Nykyinen yleisö",
+    "listensAverage": "{{listens}} kuuntelua · keskimäärin {{minutes}} min",
+    "estimatedDelivery": "Arvio {{days}} päivän toimituksista (192 kbps)",
+    "broadcastsIn_one": "{{count}} lähetys {{days}} päivässä",
+    "broadcastsIn_other": "{{count}} lähetystä {{days}} päivässä",
+    "loyaltyWaiting_one": "Käyrä näkyy, kun vähintään {{count}} kappaleidesi kuuntelu kertoo, kuinka pitkälle se eteni.",
+    "loyaltyWaiting_other": "Käyrä näkyy, kun vähintään {{count}} kappaleidesi kuuntelua kertoo, kuinka pitkälle ne etenivät.",
+    "gotHalfway": "{{percent}} pääsi puoliväliin",
+    "listenedToEnd": "{{percent}} kuunteli loppuun",
+    "listensTotal_one": "({{formatted}} kuuntelu)",
+    "listensTotal_other": "({{formatted}} kuuntelua)",
+    "stillListening": "{{percent}} % kuuntelee yhä",
+    "percentOfTrack": "% kappaleesta",
+    "rangeToday": "Tänään"
   }
 }
