@@ -1,3 +1,11 @@
+## 2026-12-07 — Community chat polish (fold)
+
+From `community-chat-polish.md` (0.0.572). Room label Tahti - Yleinen;
+empty “Aika hiljaista vielä” / “Still pretty quiet”; emoji picker behind
+smile icon; auth handle = safeDisplayName / username never email (org
+token route); guest hCaptcha before join when configured. Org seed
+renames tahti-selects displayName (tahti-org #1224).
+
 ## 2026-12-07 — Notification track cover thumbs (fold)
 
 From `notification-track-cover-thumbs.md` (web 0.0.571). Inbox, account-menu
