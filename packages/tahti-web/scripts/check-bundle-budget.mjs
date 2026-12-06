@@ -78,8 +78,10 @@ export function listenLocaleChunkKey(manifest) {
     const file = chunk.file ?? '';
     if (
       /locales\/listen/i.test(src) ||
+      /locales\/listen/i.test(file) ||
       /locales\/listen/i.test(key) ||
-      (/listen/i.test(name) && /locale|i18n|en_US|fi_FI/i.test(`${src}${key}`))
+      (/listen/i.test(name) &&
+        /locale|i18n|en_US|fi_FI/i.test(`${src}${file}${key}`))
     ) {
       return key;
     }
