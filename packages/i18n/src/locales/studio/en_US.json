@@ -2337,5 +2337,18 @@
     "programmeInChannelSettingsDescription": "Rotation, playlists and clips are managed in Channel settings.",
     "sessionOnBroadcast": "Session on Broadcast",
     "streamManager": "Stream manager"
+  },
+  "studioMoneyText": {
+    "distributionFee": "Distribution fee: {{fee}}",
+    "episodeAfterBroadcast": "After the broadcast ends, open Studio → Recordings to edit and attach the saved capture, then return here to approve.",
+    "feePaid": "Distribution fee paid",
+    "feeWaived": "Fee waived (Studio included)",
+    "includedSlot_one": "Studio included slot ({{count}} left this year)",
+    "includedSlot_other": "Studio included slot ({{count}} left this year)",
+    "masteringSource": "This is the track that will be matched to your reference.",
+    "platformStubMode": "Platform stub mode: {{platforms}}. DSP submit is refused in production until keys are configured.",
+    "revelatorId": "· id {{id}}",
+    "status": "Status:",
+    "stripePayoutSchedule": "Express dashboard payouts to your bank follow Stripe’s schedule. A paid order here means Tahti booked the period."
   }
 }

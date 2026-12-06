@@ -2337,5 +2337,18 @@
     "programmeInChannelSettingsDescription": "Rotaatiota, soittolistoja ja klippejä hallitaan Kanavan asetuksissa.",
     "sessionOnBroadcast": "Istunto Lähetys-sivulla",
     "streamManager": "Lähetyksen hallinta"
+  },
+  "studioMoneyText": {
+    "distributionFee": "Jakelumaksu: {{fee}}",
+    "episodeAfterBroadcast": "Kun lähetys päättyy, avaa Studio → Tallenteet, muokkaa ja liitä tallennettu taltiointi ja palaa sitten tänne hyväksymään.",
+    "feePaid": "Jakelumaksu maksettu",
+    "feeWaived": "Maksu poistettu (sisältyy Studioon)",
+    "includedSlot_one": "Studion sisältämä paikka ({{count}} jäljellä tänä vuonna)",
+    "includedSlot_other": "Studion sisältämä paikka ({{count}} jäljellä tänä vuonna)",
+    "masteringSource": "Tämä kappale sovitetaan referenssiisi.",
+    "platformStubMode": "Alustojen testitila: {{platforms}}. Palveluihin lähetys estetään tuotannossa, kunnes avaimet on määritetty.",
+    "revelatorId": "· tunnus {{id}}",
+    "status": "Tila:",
+    "stripePayoutSchedule": "Express-hallintapaneelin maksut pankkitilillesi noudattavat Stripen aikataulua. Maksettu tilaus tässä tarkoittaa, että Tahti on kirjannut jakson."
   }
 }

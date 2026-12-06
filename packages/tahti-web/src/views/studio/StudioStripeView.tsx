@@ -197,7 +197,7 @@ export function StudioStripeView() {
               ) : null}
 
               <p className="text-foreground-secondary text-xs">
-                {t('studioMoneyText.stripePayoutSchedule')}{' '}
+                {t('studio:studioMoneyText.stripePayoutSchedule')}{' '}
                 <Link
                   to="/studio/audience"
                   className="text-foreground underline underline-offset-2"

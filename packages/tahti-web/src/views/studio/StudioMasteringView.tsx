@@ -141,7 +141,7 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
                         seconds: Math.round(source.durationSec),
                       })
                     : ''}
-                  {t('studioMoneyText.masteringSource')}
+                  {t('studio:studioMoneyText.masteringSource')}
                 </p>
               </StudioPanel>
 

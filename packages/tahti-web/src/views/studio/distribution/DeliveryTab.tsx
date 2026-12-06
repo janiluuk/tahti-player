@@ -93,7 +93,7 @@ export function DeliveryTab({
           role="status"
           className="border-accent-amber bg-accent-amber/10 text-foreground rounded-md border px-3 py-2 text-xs"
         >
-          {t('studioMoneyText.platformStubMode', {
+          {t('studio:studioMoneyText.platformStubMode', {
             platforms: stubPlatforms
               .map((row) => `${row.label} (${row.detail})`)
               .join('; '),
@@ -105,11 +105,12 @@ export function DeliveryTab({
       </p>
       {revelatorStatus && (
         <p className="text-xs">
-          {t('studioMoneyText.status')} <strong>{revelatorStatus}</strong>
+          {t('studio:studioMoneyText.status')}{' '}
+          <strong>{revelatorStatus}</strong>
           {revelatorId && (
             <span className="text-foreground-secondary">
               {' '}
-              {t('studioMoneyText.revelatorId', { id: revelatorId })}
+              {t('studio:studioMoneyText.revelatorId', { id: revelatorId })}
             </span>
           )}
         </p>
@@ -117,10 +118,10 @@ export function DeliveryTab({
       {billing && !billing.paid && (
         <p className="text-foreground-secondary text-xs">
           {billing.feeCents === 0 && billing.studioIncludedRemaining != null
-            ? t('studioMoneyText.includedSlot', {
+            ? t('studio:studioMoneyText.includedSlot', {
                 count: billing.studioIncludedRemaining,
               })
-            : t('studioMoneyText.distributionFee', {
+            : t('studio:studioMoneyText.distributionFee', {
                 fee: euros(billing.feeCents),
               })}
         </p>
@@ -128,10 +129,10 @@ export function DeliveryTab({
       {billing?.paid && (
         <p className="text-foreground-secondary text-xs">
           {billing.waived ? (
-            t('studioMoneyText.feeWaived')
+            t('studio:studioMoneyText.feeWaived')
           ) : (
             <>
-              {t('studioMoneyText.feePaid')}
+              {t('studio:studioMoneyText.feePaid')}
               {billing.distributionPaidAt ? (
                 <>
                   {' '}

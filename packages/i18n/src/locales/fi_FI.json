@@ -9622,18 +9622,7 @@
       "movedAudience": "Yleisö",
       "movedMoney": "Raha",
       "movedFanSubs": "Fanitilaukset",
-      "movedFanTiers": "Fanitasot",
-      "stripePayoutSchedule": "Express-hallintapaneelin maksut pankkitilillesi noudattavat Stripen aikataulua. Maksettu tilaus tässä tarkoittaa, että Tahti on kirjannut jakson.",
-      "masteringSource": "Tämä kappale sovitetaan referenssiisi.",
-      "platformStubMode": "Alustojen testitila: {{platforms}}. Palveluihin lähetys estetään tuotannossa, kunnes avaimet on määritetty.",
-      "status": "Tila:",
-      "revelatorId": "· tunnus {{id}}",
-      "includedSlot_one": "Studion sisältämä paikka ({{count}} jäljellä tänä vuonna)",
-      "includedSlot_other": "Studion sisältämä paikka ({{count}} jäljellä tänä vuonna)",
-      "distributionFee": "Jakelumaksu: {{fee}}",
-      "feeWaived": "Maksu poistettu (sisältyy Studioon)",
-      "feePaid": "Jakelumaksu maksettu",
-      "episodeAfterBroadcast": "Kun lähetys päättyy, avaa Studio → Tallenteet, muokkaa ja liitä tallennettu taltiointi ja palaa sitten tänne hyväksymään."
+      "movedFanTiers": "Fanitasot"
     },
     "adminCoopText": {
       "radioStationSuggestions": "Radioasemaehdotukset",
