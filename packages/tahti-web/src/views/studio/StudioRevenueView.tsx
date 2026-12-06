@@ -25,6 +25,7 @@ import { PurchaseOrdersList } from '../../components/PurchaseOrdersList';
 import { StudioGate } from '../../components/StudioGate';
 import { StudioPanel } from '../../components/StudioPanel';
 import { StatNumber } from '../../components/tahti/StatNumber';
+import { grantStateLabel } from '../../lib/grantState';
 import { mergeRevenueOrders } from '../../lib/revenueOrders';
 import { useTourStore } from '../../stores/tourStore';
 
@@ -249,7 +250,7 @@ export function StudioRevenueView() {
                         className="flex items-center justify-between py-2.5 text-sm first:pt-0 last:pb-0"
                       >
                         <span>
-                          {g.forYear} — {g.state}
+                          {g.forYear} — {grantStateLabel(g.state)}
                         </span>
                         <span className="font-medium">
                           {euros(g.amountCents)}

@@ -53,7 +53,7 @@ export function NewsSourcesDialog({
   const addCustom = () => {
     const trimmed = url.trim();
     if (!isHttpUrl(trimmed)) {
-      setError('Paste an http(s) RSS or Atom feed URL.');
+      setError(t('formErrors30i.feedUrl'));
       return;
     }
     if (addedUrls.has(trimmed)) {

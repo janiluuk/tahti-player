@@ -10,12 +10,9 @@ import { useSettingsModalStore } from '../stores/settingsModalStore';
 import { ListingDate } from './ListingDate';
 
 function formatEur(cents: number) {
-  return `€${(cents / 100).toFixed(cents % 100 === 0 ? 0 : 2)}/mo`;
+  return `€${(cents / 100).toFixed(cents % 100 === 0 ? 0 : 2)}`;
 }
 
-/** The viewer's active subscription to an artist, shown on the subscribe
- * page in place of the tier buttons (the API answers 409 to a second
- * checkout while one is ACTIVE). */
 export function CurrentFanSubscriptionCard({
   subscription,
 }: {
@@ -30,16 +27,21 @@ export function CurrentFanSubscriptionCard({
     >
       <div>
         <div className="font-display text-lg font-bold">
-          You're subscribed: {subscription.tierName}
+          {t('currentFanSubscriptionCardText.subscribedTo', {
+            tier: subscription.tierName,
+          })}
         </div>
         <div className="text-foreground-secondary text-sm">
-          {formatEur(subscription.amountCents)}
+          {t('currentFanSubscriptionCardText.perMonth', {
+            amount: formatEur(subscription.amountCents),
+          })}
           {periodEnd ? (
             isCanceledAtPeriodEnd(subscription) ? (
               `, ${fanSubscriptionStatusLabel(subscription)}`
             ) : (
               <>
-                , renews <ListingDate value={periodEnd} />
+                , {t('currentFanSubscriptionCardText.renews')}{' '}
+                <ListingDate value={periodEnd} />
               </>
             )
           ) : null}

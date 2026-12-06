@@ -39,7 +39,7 @@ export function VenueDetailsForm({
       capacityValue !== null &&
       (!Number.isInteger(capacityValue) || capacityValue < 1)
     ) {
-      setError('Capacity must be a whole number of people.');
+      setError(t('formErrors30i.capacity'));
       return;
     }
     if (!name.trim() || !address.trim() || !city.trim()) {

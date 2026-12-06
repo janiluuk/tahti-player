@@ -1,6 +1,6 @@
 import 'react';
 
-import { useTranslation } from '@tahti-player/i18n';
+import { useTranslation, type TFunction } from '@tahti-player/i18n';
 import {
   DataTable,
   DataTableBody,
@@ -26,6 +26,23 @@ function stateClass(state: string): string {
     return 'text-foreground';
   }
   return 'text-accent-red-strong';
+}
+
+function stateLabel(state: string, t: TFunction<'web'>): string {
+  switch (state) {
+    case 'ok':
+      return t('statusPage.states.ok');
+    case 'healthy':
+      return t('statusPage.states.healthy');
+    case 'degraded':
+      return t('statusPage.states.degraded');
+    case 'down':
+      return t('statusPage.states.down');
+    case 'error':
+      return t('statusPage.states.error');
+    default:
+      return state;
+  }
 }
 
 export function StatusView() {
@@ -63,7 +80,7 @@ export function StatusView() {
           <p
             className={`font-display text-2xl font-bold ${stateClass(data.status)}`}
           >
-            {data.status.toUpperCase()}
+            {stateLabel(data.status, t)}
           </p>
           <dl className="text-foreground-secondary grid gap-2 text-sm sm:grid-cols-2">
             {data.version && (
@@ -124,7 +141,7 @@ export function StatusView() {
                       <DataTableCell
                         className={`py-2 pr-3 ${stateClass(check.state)}`}
                       >
-                        {check.state}
+                        {stateLabel(check.state, t)}
                       </DataTableCell>
                       <DataTableCell className="text-foreground-secondary">
                         {typeof check.latencyMs === 'number'

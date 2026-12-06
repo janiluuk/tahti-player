@@ -231,8 +231,10 @@ export function DiscordBotAddonCard() {
               label={t('discordBotCard.botToken')}
               description={
                 settings?.tokenConfigured
-                  ? `Stored token ${settings.tokenHint ?? ''} — leave blank to keep it.`
-                  : 'From Discord Developer Portal → Bot → Reset Token.'
+                  ? t('discordBotCard.storedToken', {
+                      hint: settings.tokenHint ?? '',
+                    })
+                  : t('discordBotCard.tokenSource')
               }
               value={token}
               onChange={(e) => setToken(e.target.value)}

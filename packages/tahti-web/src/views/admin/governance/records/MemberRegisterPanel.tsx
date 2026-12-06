@@ -66,7 +66,11 @@ export function MemberRegisterPanel() {
 
   return (
     <CollapsibleRecord
-      label={`Member register${rows ? ` (${rows.length})` : ''}`}
+      label={
+        rows
+          ? t('admin:adminBatch30i.memberRegisterCount', { count: rows.length })
+          : t('admin:adminBatch30i.memberRegister')
+      }
       open={open}
       onToggle={() => setOpen((value) => !value)}
     >

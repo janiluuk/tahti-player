@@ -191,7 +191,7 @@ export function TrackHero({
             {t('trackHero.privateViewingViaShareLink')}
           </Badge>
         ) : null}
-        <div className="flex items-start gap-5 pl-14 sm:gap-7">
+        <div className="flex flex-col items-start gap-5 pl-14 sm:flex-row sm:gap-7">
           <div
             className="relative aspect-square w-36 shrink-0 overflow-hidden rounded-md shadow-2xl sm:w-52 md:w-60 lg:w-72"
             data-testid="track-hero-artwork"
@@ -199,7 +199,7 @@ export function TrackHero({
             <MediaArtwork src={cover} alt="" />
           </div>
 
-          <div className="min-w-0 flex-1">
+          <div className="w-full min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               {accessGate ? null : embedSrc ? (
                 <span className="border-border/40 flex size-14 shrink-0 items-center justify-center rounded-full border bg-white/10">

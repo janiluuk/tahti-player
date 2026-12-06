@@ -16,16 +16,18 @@ import {
 } from '../../api/governance-drafts';
 import type { GovernanceMotion } from '../../api/types';
 import { isMotionProposer } from '../../lib/motionProposer';
+import { webT } from '../../lib/webT';
 import { useAuthStore } from '../../stores/authStore';
 import { ConfirmDialog } from '../ConfirmDialog';
 
 function savedMessage(secondsCleared: number): string {
+  const t = webT();
   if (secondsCleared === 0) {
-    return 'Draft saved.';
+    return t('motionDraftSaved.saved');
   }
   return secondsCleared === 1
-    ? 'Draft saved. Its one second was cleared, because it backed the old text.'
-    : `Draft saved. Its ${secondsCleared} seconds were cleared, because they backed the old text.`;
+    ? t('motionDraftSaved.clearedOne')
+    : t('motionDraftSaved.clearedMany', { count: secondsCleared });
 }
 
 export function MotionProposerActions({
@@ -34,7 +36,6 @@ export function MotionProposerActions({
   onChanged,
 }: {
   motion: GovernanceMotion;
-  /** Only the motion page passes this; editing needs the full text. */
   description?: string;
   onChanged: () => void;
 }) {

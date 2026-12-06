@@ -8,6 +8,7 @@ import {
   BOARD_ROLE_LABEL_KEYS,
   type GovernanceBoardRole,
 } from '../../../../api/governance-board';
+import { adminT } from '../../../../lib/webT';
 import { MemberPicker, type PickedMember } from './MemberPicker';
 
 export function boardRoleOptions(t: TFunction<['web', 'admin']>) {
@@ -38,7 +39,7 @@ export function AddBoardTermForm({
       onSubmit={(e) => {
         e.preventDefault();
         if (!member || !termStart) {
-          setError('Choose the member and the day the term starts.');
+          setError(adminT()('admin:governanceErrors30i.memberAndStart'));
           return;
         }
         setBusy(true);

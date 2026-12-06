@@ -104,25 +104,29 @@ export function RegionList({
       )}
       {fades.length > 0 && (
         <Row title={t('studio:regionList.fades')}>
-          {fades.map((fade, index) => (
-            <Chip
-              key={`${fade.type}-${fade.at}-${fade.duration}`}
-              label={
-                fade.type === 'in'
-                  ? t('studio:regionListStates.fadeIn', {
-                      range: range(fade.at, fade.at + fade.duration),
-                    })
-                  : t('studio:regionListStates.fadeOut', {
-                      range: range(fade.at, fade.at + fade.duration),
-                    })
-              }
-              onOpen={() =>
-                onShowRange({ start: fade.at, end: fade.at + fade.duration })
-              }
-              onRemove={() => onRemoveFade(index)}
-              removeLabel={`Remove fade ${fade.type} at ${formatClock(fade.at, PRECISION)}`}
-            />
-          ))}
+          {fades.map((fade, index) => {
+            const label =
+              fade.type === 'in'
+                ? t('studio:regionListStates.fadeIn', {
+                    range: range(fade.at, fade.at + fade.duration),
+                  })
+                : t('studio:regionListStates.fadeOut', {
+                    range: range(fade.at, fade.at + fade.duration),
+                  });
+            return (
+              <Chip
+                key={`${fade.type}-${fade.at}-${fade.duration}`}
+                label={label}
+                onOpen={() =>
+                  onShowRange({ start: fade.at, end: fade.at + fade.duration })
+                }
+                onRemove={() => onRemoveFade(index)}
+                removeLabel={t('studio:studioBatch30i.removeFade', {
+                  fade: label,
+                })}
+              />
+            );
+          })}
         </Row>
       )}
       {markers.length > 0 && (

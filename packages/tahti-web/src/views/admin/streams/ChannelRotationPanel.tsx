@@ -98,7 +98,7 @@ export function ChannelRotationPanel() {
         return;
       }
       apply(result.data);
-      setNotice(`Added to ${slug}'s rotation.`);
+      setNotice(t('admin:adminBatch30i.addedToRotation', { slug }));
     });
   };
 

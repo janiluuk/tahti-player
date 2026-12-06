@@ -3085,5 +3085,32 @@
   },
   "releaseTrackStems": {
     "playRole": "Play {{role}}"
+  },
+  "studioBatch30i": {
+    "splittingStems": "Splitting into {{set}}… We notify you when the stems are ready.",
+    "episodeFailedReleased": "Episode setup failed, so the slot was released: {{error}}",
+    "episodeFailedBooked": "Episode setup failed: {{error}} The slot is booked but has no episode yet — try creating it again.",
+    "submitting": "Submitting…",
+    "providerUnavailable": "{{provider}} unavailable",
+    "providerStub": "{{provider}} stub — configure keys",
+    "payAndSubmit": "Pay {{fee}} & submit",
+    "submitTo": "Submit to {{provider}}",
+    "selectAtMost": "Select at most {{max}} sounds, or use “Select all matching” with a filter.",
+    "removeFade": "Remove fade: {{fade}}"
+  },
+  "statusLabels30i": {
+    "stem": {
+      "PENDING": "Queued",
+      "PROCESSING": "Processing",
+      "READY": "Ready",
+      "ERROR": "Failed"
+    },
+    "episode": {
+      "DRAFT": "Draft",
+      "PENDING_APPROVAL": "Waiting for approval",
+      "APPROVED": "Approved",
+      "SCHEDULED": "Scheduled",
+      "LIVE": "Live"
+    }
   }
 }

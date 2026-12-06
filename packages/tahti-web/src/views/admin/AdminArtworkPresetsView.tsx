@@ -192,7 +192,9 @@ export function AdminArtworkPresetsView() {
                     </div>
                     <div className="flex items-center justify-between gap-2 px-2 py-1.5">
                       <Toggle
-                        label={`Enable artwork ${index + 1}`}
+                        label={t('admin:adminBatch30i.enableArtwork', {
+                          n: index + 1,
+                        })}
                         checked={preset.enabled}
                         onChange={(checked) => void toggle(preset, checked)}
                       />

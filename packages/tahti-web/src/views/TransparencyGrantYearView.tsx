@@ -15,6 +15,7 @@ import { fetchTransparencyGrants } from '../api/client';
 import type { TransparencyGrantReport } from '../api/types';
 import { PageBackLink } from '../components/PageBackLink';
 import { PageEmpty, PageError, PageLoading } from '../components/PageStates';
+import { grantStateLabel } from '../lib/grantState';
 import { useSnapshotFetch } from '../lib/useSnapshotFetch';
 
 function centsLabel(raw: string | number) {
@@ -98,7 +99,7 @@ export function TransparencyGrantYearView({ year }: { year: number }) {
                       {centsLabel(grant.amountCents)}
                     </DataTableCell>
                     <DataTableCell className="text-foreground-secondary text-xs">
-                      {grant.state}
+                      {grantStateLabel(grant.state)}
                     </DataTableCell>
                   </DataTableRow>
                 ))}

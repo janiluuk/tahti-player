@@ -16,6 +16,7 @@ import { PageEmpty, PageError } from '../../../components/PageStates';
 import { StemMixer } from '../../../components/StemMixer';
 import { StudioPanel } from '../../../components/StudioPanel';
 import { usePolling } from '../../../hooks/usePolling';
+import { stemStatusLabel } from '../studioStatusLabels';
 
 const isRunning = (job: StemJob | undefined) =>
   job?.status === 'PENDING' || job?.status === 'PROCESSING';
@@ -101,7 +102,9 @@ export function StemsPanel({
   const requestSplit = async () => {
     setRequesting(true);
     toast.info(
-      `Splitting into ${setLabel.toLowerCase()}… We notify you when the stems are ready.`,
+      t('studio:studioBatch30i.splittingStems', {
+        set: setLabel.toLowerCase(),
+      }),
     );
     try {
       const result = await requestSoundStems(soundId, activeStemSet);
@@ -196,8 +199,8 @@ export function StemsPanel({
                 <span className="font-medium">
                   {STEM_SET_LABELS[job.stemSet as StemSet] ?? job.stemSet}
                 </span>
-                <span className="text-foreground-secondary font-mono text-xs uppercase">
-                  {job.status}
+                <span className="text-foreground-secondary text-xs">
+                  {stemStatusLabel(job.status)}
                 </span>
               </div>
               {job.status === 'ERROR' && job.errorMessage && (

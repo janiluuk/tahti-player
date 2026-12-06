@@ -12,6 +12,7 @@ import {
   type TahtiNativeLibrary,
 } from '../lib/nativeLibrary';
 import { formatDuration } from '../lib/playableToTrack';
+import { webT } from '../lib/webT';
 import { prepareTracks } from './desktop-library/prepareTracks';
 import { MixableTracksSection } from './MixableTracksSection';
 import { TrackAnalysisSection } from './TrackAnalysisSection';
@@ -19,7 +20,6 @@ import { TrackAnalysisSection } from './TrackAnalysisSection';
 const blank = (value: string | number | null | undefined) =>
   value === null || value === undefined || value === '' ? '—' : String(value);
 
-/** Label/value rows shown in the inspector, in reading order. */
 export function inspectorRows(
   track: NativeLibraryTrack,
 ): Array<{ section: 'Tags' | 'File'; label: string; value: string }> {
@@ -59,8 +59,11 @@ export function inspectorRows(
     file(
       'Status',
       track.available
-        ? 'Available'
-        : `Missing since ${track.unavailableSince ?? 'unknown'}`,
+        ? webT()('trackInspectorText.available')
+        : webT()('trackInspectorText.missingSince', {
+            date:
+              track.unavailableSince ?? webT()('trackInspectorText.unknown'),
+          }),
     ),
   ];
 }
@@ -138,20 +141,28 @@ export function TrackInspectorDialog({
         {track ? (
           <MediaArtwork
             src={nativeArtworkSrc(library, track)}
-            alt={`Cover of ${track.album || track.title}`}
+            alt={t('trackInspectorText.coverOf', {
+              name: track.album || track.title,
+            })}
             size="lg"
             className="shrink-0 rounded-md"
           />
         ) : null}
         {sections.map((section) => (
           <section key={section}>
-            <h3 className="mb-1 text-sm font-semibold">{section}</h3>
+            <h3 className="mb-1 text-sm font-semibold">
+              {t(`trackInspectorRows.${section}`)}
+            </h3>
             <dl className="grid grid-cols-[8rem_1fr] gap-x-3 gap-y-1 text-sm">
               {rows
                 .filter((row) => row.section === section)
                 .map((row) => (
                   <div key={row.label} className="contents">
-                    <dt className="text-foreground-secondary">{row.label}</dt>
+                    <dt className="text-foreground-secondary">
+                      {t(`trackInspectorRows.${row.label}`, {
+                        defaultValue: row.label,
+                      })}
+                    </dt>
                     <dd className="min-w-0 break-words">
                       {row.value}
                       {row.section === 'Tags' && ROW_FIELD[row.label]
@@ -159,7 +170,11 @@ export function TrackInspectorDialog({
                             const item = edited.get(ROW_FIELD[row.label]!);
                             return item ? (
                               <span className="text-foreground-secondary ml-2 text-xs">
-                                Edited · file says {item.fileValue || '(empty)'}
+                                {t('trackInspectorText.editedFileSays', {
+                                  value:
+                                    item.fileValue ||
+                                    t('trackInspectorText.empty'),
+                                })}
                               </span>
                             ) : null;
                           })()

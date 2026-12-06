@@ -3180,7 +3180,14 @@
       "activeSubscribers": "Aktiiviset tilaajat",
       "thisMonth": "Tämä kuukausi",
       "paidOutYtd": "Maksettu vuoden alusta",
-      "pendingPayouts": "Odottavat tilitykset"
+      "pendingPayouts": "Odottavat tilitykset",
+      "states": {
+        "PAID": "Maksettu",
+        "COMPLETED": "Valmis",
+        "FAILED": "Epäonnistui",
+        "PENDING": "Odottaa",
+        "PROCESSING": "Käsittelyssä"
+      }
     },
     "discussionTopic": {
       "cancel": "Peruuta",
@@ -3250,7 +3257,14 @@
       "tagged": "Merkitty",
       "deployed": "Julkaistu",
       "status": "Tila",
-      "helpCenter": "Ohjekeskus"
+      "helpCenter": "Ohjekeskus",
+      "states": {
+        "ok": "OK",
+        "healthy": "Kunnossa",
+        "degraded": "Heikentynyt",
+        "down": "Poissa käytöstä",
+        "error": "Virhe"
+      }
     },
     "messagesPage": {
       "signInToReadDms": "Kirjaudu lukeaksesi yksityisviestejä.",
@@ -3812,7 +3826,9 @@
       "fromDiscordDeveloperPortalGeneral": "Discord Developer Portalista → General Information.",
       "botToken": "Botin tunniste",
       "restartTheDiscordBot": "Käynnistetäänkö Discord-botti uudelleen?",
-      "theBotDropsOutOf": "Botti katoaa Discordista muutamaksi sekunniksi ja yhdistää uudelleen. Tahti Radion kuuntelijoihin tämä ei vaikuta."
+      "theBotDropsOutOf": "Botti katoaa Discordista muutamaksi sekunniksi ja yhdistää uudelleen. Tahti Radion kuuntelijoihin tämä ei vaikuta.",
+      "storedToken": "Tallennettu tunnus {{hint}} — jätä tyhjäksi säilyttääksesi sen.",
+      "tokenSource": "Discord Developer Portal → Bot → Reset Token."
     },
     "channelLayersMenu": {
       "oneClickLayoutsDragHide": "Asettelut yhdellä napsautuksella. Raahaa, piilota ja lisää käytön jälkeen.",
@@ -5654,7 +5670,8 @@
     },
     "overlayConfigDialog": {
       "configureTextOverlay": "Määritä tekstin peitekuva",
-      "fineTuneTheNowPlaying": "Hienosäädä kanavallasi käytettävää Nyt soi -nimen ja artistin peitekuvaa."
+      "fineTuneTheNowPlaying": "Hienosäädä kanavallasi käytettävää Nyt soi -nimen ja artistin peitekuvaa.",
+      "textSize": "Tekstin koko: {{percent}} %"
     },
     "deletePresetDialog": {
       "thisPresetWillBeGone": "Tämä esiasetus poistuu pysyvästi. Nykyinen, julkaistu ulkoasusi ei muutu.",
@@ -6640,7 +6657,9 @@
     },
     "purchaseAccessSectionFields": {
       "everyone": "Kaikki",
-      "fanSubscribersOnly": "Vain fanitilaajat"
+      "fanSubscribersOnly": "Vain fanitilaajat",
+      "tierPrice": "{{name}} — {{price}}",
+      "tierPayWhatYouWant": "{{name}} — maksa mitä haluat, ehdotus {{price}}"
     },
     "playlistExportDialogFields": {
       "relativeToTheSavedFile": "Suhteessa tallennettuun tiedostoon",
@@ -6715,7 +6734,8 @@
       "recordedHere": "Tallennettu täällä"
     },
     "trackViewPickerText": {
-      "trackSize": "Kappaleen koko"
+      "trackSize": "Kappaleen koko",
+      "trackSizeCurrent": "Kappaleen koko: {{size}}"
     },
     "subgenreTagInputText": {
       "subGenres": "Alalajit"
@@ -7092,7 +7112,10 @@
       "secondedBy": "Kannattajat"
     },
     "currentFanSubscriptionCardText": {
-      "manageSubscription": "Hallitse tilausta"
+      "manageSubscription": "Hallitse tilausta",
+      "subscribedTo": "Olet tilaaja: {{tier}}",
+      "perMonth": "{{amount}}/kk",
+      "renews": "uusiutuu"
     },
     "mermaidDiagramText": {
       "renderFailed": "Kaavion piirtäminen epäonnistui",
@@ -10849,6 +10872,70 @@
       "members_other": "{{count}} jäsentä",
       "sounds_one": "{{count}} ääni",
       "sounds_other": "{{count}} ääntä"
+    },
+    "embedSurface": {
+      "playerTitle": "{{title}} — {{provider}}-soitin"
+    },
+    "trackInspectorRows": {
+      "Tags": "Tagit",
+      "File": "Tiedosto",
+      "Title": "Nimi",
+      "Artist": "Artisti",
+      "Album artist": "Albumin artisti",
+      "Album": "Albumi",
+      "Track": "Kappale",
+      "Disc": "Levy",
+      "Year": "Vuosi",
+      "Genre": "Tyylilaji",
+      "Composer": "Säveltäjä",
+      "Comment": "Kommentti",
+      "Path": "Polku",
+      "Format": "Muoto",
+      "Duration": "Kesto",
+      "Sample rate": "Näytteenottotaajuus",
+      "Channels": "Kanavat",
+      "Bit depth": "Bittisyvyys",
+      "Bitrate": "Bittinopeus",
+      "Size": "Koko",
+      "Added": "Lisätty",
+      "Status": "Tila"
+    },
+    "trackInspectorText": {
+      "available": "Saatavilla",
+      "missingSince": "Puuttunut {{date}} alkaen",
+      "unknown": "tuntematon",
+      "coverOf": "Kansikuva: {{name}}",
+      "editedFileSays": "Muokattu · tiedostossa {{value}}",
+      "empty": "(tyhjä)"
+    },
+    "motionDraftSaved": {
+      "saved": "Luonnos tallennettu.",
+      "clearedOne": "Luonnos tallennettu. Sen yksi kannatus poistettiin, koska se tuki vanhaa tekstiä.",
+      "clearedMany": "Luonnos tallennettu. Sen {{count}} kannatusta poistettiin, koska ne tukivat vanhaa tekstiä."
+    },
+    "trackAnalysisErrors": {
+      "bpmWhole": "BPM:n on oltava kokonaisluku.",
+      "bpmRange": "BPM:n on oltava välillä {{min}}–{{max}}.",
+      "keyLength": "Sävellaji voi olla enintään {{max}} merkkiä.",
+      "versionLength": "Versio voi olla enintään {{max}} merkkiä."
+    },
+    "socialCallbackToast": {
+      "connected": "{{name}} yhdistetty.",
+      "failed": "Palvelua {{name}} ei voitu yhdistää. Yritä uudelleen."
+    },
+    "formErrors30i": {
+      "noChannel": "Tällä artistilla ei ole kanavaa.",
+      "feedUrl": "Liitä http(s)-alkuinen RSS- tai Atom-syötteen osoite.",
+      "imagesNotRemoved": "Joitakin kuvia ei voitu poistaa.",
+      "wholeCounts": "Määrien on oltava kokonaislukuja alkaen nollasta.",
+      "capacity": "Kapasiteetin on oltava kokonainen henkilömäärä.",
+      "setNoTracks": "Tässä setissä ei ole kappaleita."
+    },
+    "grantStates": {
+      "PENDING": "Odottaa",
+      "CONFIRMED": "Vahvistettu",
+      "PAID": "Maksettu",
+      "UNCLAIMED": "Lunastamatta"
     }
   },
   "studioEditor": {

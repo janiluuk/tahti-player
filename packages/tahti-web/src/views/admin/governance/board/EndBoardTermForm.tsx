@@ -7,6 +7,7 @@ import {
   endAdminBoardTerm,
   type AdminBoardTerm,
 } from '../../../../api/admin/admin-governance-board';
+import { adminT } from '../../../../lib/webT';
 
 /** End a serving or future term early (resignation, removal, …). */
 export function EndBoardTermForm({
@@ -45,7 +46,7 @@ export function EndBoardTermForm({
       onSubmit={(e) => {
         e.preventDefault();
         if (!termEnd) {
-          setError('Choose the day the term ends.');
+          setError(adminT()('admin:governanceErrors30i.termEndDay'));
           return;
         }
         setBusy(true);

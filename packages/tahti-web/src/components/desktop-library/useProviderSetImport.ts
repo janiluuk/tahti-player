@@ -8,6 +8,7 @@ import type {
   NativeProviderImportResult,
   NativeProviderImportSpace,
 } from '../../lib/nativeLibrary';
+import { webT } from '../../lib/webT';
 import type {
   SetImportSource,
   SetImportSummary,
@@ -220,7 +221,7 @@ export function useProviderSetImport({
           return;
         }
         if (tracks.length === 0) {
-          setError('That set has no tracks.');
+          setError(webT()('formErrors30i.setNoTracks'));
           setPhase('pick');
           return;
         }

@@ -158,7 +158,9 @@ export function BulkEditBar({
             });
           }}
         >
-          {pending ? 'Applying…' : `Apply to ${count}`}
+          {pending
+            ? t('admin:adminBatch30i.applying')
+            : t('admin:adminBatch30i.applyTo', { count })}
         </Button>
         <Button
           size="sm"

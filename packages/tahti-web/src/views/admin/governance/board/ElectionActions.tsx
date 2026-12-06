@@ -9,6 +9,7 @@ import {
   updateAdminElection,
   type AdminElection,
 } from '../../../../api/admin/admin-governance-elections';
+import { adminT } from '../../../../lib/webT';
 
 type Mode = 'idle' | 'edit' | 'cancel';
 
@@ -78,7 +79,7 @@ export function ElectionActions({
             e.preventDefault();
             const seatCount = Number(seats);
             if (!title.trim()) {
-              setError('Give the election a title.');
+              setError(adminT()('admin:governanceErrors30i.electionTitle'));
               return;
             }
             if (
@@ -86,7 +87,7 @@ export function ElectionActions({
               seatCount < 1 ||
               seatCount > 20
             ) {
-              setError('Seats must be a whole number from 1 to 20.');
+              setError(adminT()('admin:governanceErrors30i.seats'));
               return;
             }
             run(() =>
@@ -137,7 +138,7 @@ export function ElectionActions({
           onSubmit={(e) => {
             e.preventDefault();
             if (!reason.trim()) {
-              setError('Members see why it was cancelled; give the reason.');
+              setError(adminT()('admin:governanceErrors30i.cancelReason'));
               return;
             }
             run(() => cancelAdminElection(election.id, reason));

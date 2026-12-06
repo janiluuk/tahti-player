@@ -27,6 +27,7 @@ import type {
 } from '../api/types';
 import { PageBackLink } from '../components/PageBackLink';
 import { PageEmpty, PageError, PageLoading } from '../components/PageStates';
+import { grantStateLabel } from '../lib/grantState';
 import { formatEuroCents, ledgerCategoryLabel } from '../lib/ledgerCategory';
 
 function rejectedReason(result: PromiseRejectedResult): string {
@@ -99,22 +100,22 @@ export function TransparencyView() {
       }}
     >
       <PageBackLink to="/governance" label={t('transparencyPage.governance')} />
-      <div className="mb-6 flex flex-col gap-1">
+      <div className="mb-6 flex flex-col">
         <Link
           to="/transparency/methodology"
-          className="text-foreground-secondary w-fit text-xs underline-offset-2 hover:underline"
+          className="text-foreground-secondary inline-flex min-h-6 w-fit items-center text-xs underline-offset-2 hover:underline"
         >
           {t('transparencyPage.methodologyLink')}
         </Link>
         <Link
           to="/governance/history"
-          className="text-foreground-secondary w-fit text-xs underline-offset-2 hover:underline"
+          className="text-foreground-secondary inline-flex min-h-6 w-fit items-center text-xs underline-offset-2 hover:underline"
         >
           {t('transparencyPage.historyLink')}
         </Link>
         <Link
           to="/transparency/resolutions"
-          className="text-foreground-secondary w-fit text-xs underline-offset-2 hover:underline"
+          className="text-foreground-secondary inline-flex min-h-6 w-fit items-center text-xs underline-offset-2 hover:underline"
         >
           {t('transparencyPage.resolutionsLink')}
         </Link>
@@ -249,7 +250,7 @@ export function TransparencyView() {
                           {centsLabel(g.amountCents)}
                         </DataTableCell>
                         <DataTableCell className="text-foreground-secondary text-xs">
-                          {g.state}
+                          {grantStateLabel(g.state)}
                         </DataTableCell>
                       </DataTableRow>
                     ))}

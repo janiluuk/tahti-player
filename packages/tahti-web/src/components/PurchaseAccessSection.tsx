@@ -88,9 +88,14 @@ export function PurchaseAccessSection({
               id: SUBSCRIBERS_OPTION,
               label: t('purchaseAccessSectionFields.fanSubscribersOnly'),
             },
-            ...activeTiers.map((t) => ({
-              id: t.id,
-              label: `${t.name} — ${t.priceOptional ? `pay what you want, suggested ${euros(t.priceCents)}` : euros(t.priceCents)}`,
+            ...activeTiers.map((tier) => ({
+              id: tier.id,
+              label: t(
+                tier.priceOptional
+                  ? 'purchaseAccessSectionFields.tierPayWhatYouWant'
+                  : 'purchaseAccessSectionFields.tierPrice',
+                { name: tier.name, price: euros(tier.priceCents) },
+              ),
             })),
           ]}
           value={optionFromAccess(access)}

@@ -7,6 +7,7 @@ import {
   setAnnualReportFiling,
   type AdminAnnualReport,
 } from '../../../../api/admin/admin-annual-reports';
+import { adminT } from '../../../../lib/webT';
 
 /** When an approved report was filed with the register, and its reference. */
 export function AnnualReportFilingForm({
@@ -29,7 +30,7 @@ export function AnnualReportFilingForm({
 
   const save = (clear: boolean) => {
     if (!clear && !filedAt) {
-      setError('Choose the day it was filed.');
+      setError(adminT()('admin:governanceErrors30i.filedDay'));
       return;
     }
     setBusy(true);

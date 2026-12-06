@@ -8,6 +8,7 @@ import {
   type AdminElection,
   type AdminElectionCandidate,
 } from '../../../../api/admin/admin-governance-elections';
+import { adminT } from '../../../../lib/webT';
 
 /** Mark who the meeting elected and the term they start. */
 export function ElectionResultForm({
@@ -55,7 +56,7 @@ export function ElectionResultForm({
           return;
         }
         if (!termStart) {
-          setError('Choose the day the terms start.');
+          setError(adminT()('admin:governanceErrors30i.termsStartDay'));
           return;
         }
         setBusy(true);
