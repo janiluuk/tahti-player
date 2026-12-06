@@ -180,6 +180,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'A track’s Studio page no longer shows a Public pill among its buttons; only a private track gets a Private pill, next to its type under the title, where you notice it.',
           'A playlist named like a set (“Sets”, “2026 sets”) gets a Mark as DJ set series choice in its ⋮ menu, so your recorded gigs move to the DJ sets tab in one click.',
           'Studio money and play counts follow your language (12,50 € in Finnish), and collection, stem, schedule and press-kit messages are translated.',
           'Studio speaks Finnish in more places: stem splitting, episode setup errors, distribution submit buttons, BPM and key limits, and stem and episode states (Ready, Waiting for approval) instead of raw codes; the income table no longer squeezes the description on a phone.',

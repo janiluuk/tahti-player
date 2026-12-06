@@ -76,7 +76,22 @@ export function SoundHeader({
       imageUrl={item.bannerUrl}
       imageAlt=""
       backdropUrl={item.backgroundUrl ?? item.bannerUrl}
-      subtitle={contentTypeLabel}
+      subtitle={
+        item.isPublic === false ? (
+          <span className="inline-flex flex-wrap items-center gap-2">
+            {contentTypeLabel}
+            <Badge
+              variant="pill"
+              color="secondary"
+              data-testid="sound-visibility-chip"
+            >
+              {t('library.uploadVisibilityPrivate')}
+            </Badge>
+          </span>
+        ) : (
+          contentTypeLabel
+        )
+      }
       description={description.trim() || undefined}
       actions={
         <>
@@ -171,15 +186,6 @@ export function SoundHeader({
               <AudioLinesIcon size={16} aria-hidden />
             </ButtonLink>
           </Tooltip>
-          <Badge
-            variant="pill"
-            color={item.isPublic === false ? 'secondary' : 'green'}
-            data-testid="sound-visibility-chip"
-          >
-            {item.isPublic === false
-              ? t('library.uploadVisibilityPrivate')
-              : t('library.uploadVisibilityPublic')}
-          </Badge>
           {editing ? (
             <SaveButton
               saving={saving}

@@ -148,9 +148,7 @@ export const JustUploadedPublic: Story = {
     await expect(
       within(card).getByRole('button', { name: 'Copy track link' }),
     ).toBeVisible();
-    await expect(canvas.getByTestId('sound-visibility-chip')).toHaveTextContent(
-      'Public',
-    );
+    await expect(canvas.queryByTestId('sound-visibility-chip')).toBeNull();
     await userEvent.click(
       within(card).getByRole('button', { name: 'Dismiss' }),
     );
@@ -174,8 +172,10 @@ export const JustUploadedPrivate: Story = {
     await expect(
       within(card).queryByRole('button', { name: 'Copy track link' }),
     ).toBeNull();
-    await expect(canvas.getByTestId('sound-visibility-chip')).toHaveTextContent(
-      'Private',
-    );
+    const chip = canvas.getByTestId('sound-visibility-chip');
+    await expect(chip).toHaveTextContent('Private');
+    await expect(
+      canvas.getByTestId('entity-social-header-subtitle'),
+    ).toContainElement(chip);
   },
 };
