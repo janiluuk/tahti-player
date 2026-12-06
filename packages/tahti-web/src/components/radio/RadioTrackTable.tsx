@@ -46,10 +46,11 @@ export function RadioTrackTable({ rows }: { rows: RadioTrackRow[] }) {
       classes={{
         root: [
           'border-x-0 border-t-0 text-sm leading-tight',
-          '[&_th]:py-1.5 [&_th]:text-xs [&_th]:font-medium',
-          '[&_th:first-child]:w-12 [&_td.w-16]:w-12',
-          '[&_td]:py-0 [&_td_button]:text-sm [&_td_button]:leading-snug',
-          '[&_[data-testid=media-artwork]]:scale-90',
+          '[&_th]:py-1 [&_th]:text-xs [&_th]:font-medium',
+          '[&_th:first-child]:w-12 [&_td.w-16]:!w-12',
+          '[&_td]:!py-0 [&_td_button]:text-sm [&_td_button]:leading-snug',
+          '[&_tr]:!h-12 [&_tr]:max-h-12 [&_tr]:overflow-hidden',
+          '[&_[data-testid=media-artwork]]:!h-12 [&_[data-testid=media-artwork]]:!w-12',
         ].join(' '),
         header: 'bg-background-secondary text-foreground',
       }}
