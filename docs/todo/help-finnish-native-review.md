@@ -11,3 +11,29 @@ Native review of the redesigned Help and For artists pages.
 ## Done when
 
 A Finnish reader checks the redesigned pages and the corrections land in fi_FI.
+
+## Checklist (one pass, ~45 min)
+
+Open `VITE_FORCE_MOCK=1 pnpm dev:tahti`, switch language to Suomi, walk each
+row. Mark OK or note the wrong string (English key path if known).
+
+### Help (`/help`, `/help/$slug`)
+
+- [ ] Help home heading and intro sound natural (not calqued English)
+- [ ] Sidebar / TOC section titles match the article headings
+- [ ] Search empty and “no results” copy
+- [ ] One long article (e.g. listening / account) reads fluently end to end
+- [ ] Links to For artists / Terms / Privacy use Finnish labels
+
+### For artists (`/for-artists`)
+
+- [ ] Hero and section headings
+- [ ] Studio / upload / go-live blurbs
+- [ ] Membership / co-op wording (no “sign up for free” that contradicts €40)
+- [ ] CTAs (“Open Studio”, “Join”) match the buttons elsewhere in the app
+
+### Cross-checks
+
+- [ ] Interpolation placeholders still present (`{{name}}`, counts)
+- [ ] No email addresses used as display names in examples
+- [ ] File findings under this todo; land fixes in `packages/i18n/src/locales/fi_FI.json` (and `studio` / help keys as needed)

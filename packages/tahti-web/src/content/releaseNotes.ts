@@ -47,6 +47,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         label: 'Listen',
         highlights: [
           'Listeners without a channel can become an artist from Settings → Account: one button opens channel setup so uploading and going live are not buried under Studio.',
+          'Channel pages skip blocks with nothing in them: no “No releases yet”, no empty playlists and no “No upcoming shows booked” for visitors, and the Tahti ry member badge says Member instead of showing an empty-looking pill.',
+          'When channel items have no playable audio, the page falls back to the artist’s profile tracks so a channel with music no longer looks empty.',
           'Joining is just email and password now: you start as a listener, confirm the link we send, and Tahti signs you in as soon as the address is verified — no account-type picker or duplicate password heading on the way in.',
           'Three new 3D visualizers: fly through a tunnel of rings that speeds up with the music, watch a planet’s rings pulse while its moons orbit, or see a field of cubes ripple out from the centre on every beat.',
           'Artist and track pages share clearer titles, descriptions and artwork with search engines and link previews, so finding someone or a track by name leads to the right page more often.',
@@ -150,6 +152,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Studio → Tracks puts search, types, sort and size in one filter bar: types sit in a multiselect (all shown by default), waveforms are taller on the large size, and the pinned counter is gone so the toolbar stays calm.',
           'The audio editor keeps your work safe: if a project fails to open you get a Retry instead of an empty project that could overwrite your edits, and opening a project no longer saves it for nothing. Track buttons on the timeline are bigger and easier to hit, the pro editor explains its two modes in plain words, and a simpler waveform no longer shows up as an error. Playlist covers in Studio → Collections open the playlist editor. In Finnish the Studio editor is now called Editori.',
           'Studio’s Get started card now ticks off profile, first track and go live as you finish each one, and stays until all three are done so you always know the next step.',
           'When you start a group or edit its settings, you pick a cover with the same crop-and-upload tool as playlists, instead of pasting an image URL.',

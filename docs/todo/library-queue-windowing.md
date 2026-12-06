@@ -15,3 +15,10 @@ Slice 22 of [next-40.md](next-40.md). Kind: build. Parent: [desktop-pro-library.
 ## Left
 
 - [ ] A DevTools performance trace of scrolling and reordering a 5k queue in the desktop app (the numbers above are rAF intervals in headless Chromium, not a trace).
+
+### How to capture the DevTools trace
+
+1. Build and launch the desktop app (`pnpm desktop` or `pnpm tahti-ops desktop run`) on a machine with a large library, or seed the queue to ~5k tracks (Storybook `LongQueue5000` is headless-only — use the real Queue panel).
+2. Open Chromium DevTools for the webview (Tauri: right-click → Inspect, or the debug build’s DevTools shortcut).
+3. Performance panel → record → scroll the queue from top to bottom, then drag a row near the top to force auto-scroll. Stop recording.
+4. Save the profile (JSON) next to this todo or attach it to the PR that closes the leftover. Note median/p95 long tasks and whether the row count in the Elements panel stays under ~100 while scrolling.

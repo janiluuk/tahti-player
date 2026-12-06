@@ -3,7 +3,7 @@ packages/tahti-web/src/api/announcements.ts:69
 packages/tahti-web/src/api/announcements.ts:245
 packages/tahti-web/src/api/channel-provision.ts:25
 packages/tahti-web/src/api/client-auth.ts:75
-packages/tahti-web/src/api/client-request.ts:53
+packages/tahti-web/src/api/client-request.ts:55
 packages/tahti-web/src/api/client.ts:505
 packages/tahti-web/src/api/discord-bot.ts:29
 packages/tahti-web/src/api/discord-bot.ts:40

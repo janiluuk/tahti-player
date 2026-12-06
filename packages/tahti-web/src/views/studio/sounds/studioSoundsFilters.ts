@@ -12,6 +12,8 @@ import { studioT } from '../../../lib/webT';
 export type EmbedFilter = 'ALL' | 'NATIVE' | EmbedProvider;
 export type SortField = 'title' | 'uploaded' | 'duration';
 export type ContentTypeFilter = 'ALL' | ContentTypeId;
+/** Empty means every type (show all). */
+export type ContentTypeSelection = ContentTypeId[];
 export type StatusFilter = 'ALL' | 'PENDING' | 'PROCESSING' | 'READY' | 'ERROR';
 export type VisibilityFilter = 'ALL' | 'public' | 'private';
 export type PinnedFilter = 'ALL' | 'pinned' | 'unpinned';
@@ -54,17 +56,46 @@ export function contentTypeFilters(t: TFunction<['web', 'studio']>): Array<{
   ];
 }
 
+export function contentTypeMenuOptions(t: TFunction<['web', 'studio']>): Array<{
+  id: ContentTypeId;
+  label: string;
+}> {
+  return selectableContentTypes(t).map((type) => ({
+    id: type.id,
+    label: type.label,
+  }));
+}
+
 export function parseContentTypeFilter(
   value: string | undefined,
 ): ContentTypeFilter {
-  const resolved = resolveContentTypeId(value);
-  if (!resolved) {
-    return 'ALL';
+  const selection = parseContentTypeSelection(value);
+  return selection.length === 1 ? selection[0]! : 'ALL';
+}
+
+export function parseContentTypeSelection(
+  value: string | undefined,
+): ContentTypeSelection {
+  if (!value?.trim()) {
+    return [];
   }
-  if (selectableContentTypes(studioT()).some((type) => type.id === resolved)) {
-    return resolved;
+  const allowed = new Set(
+    selectableContentTypes(studioT()).map((type) => type.id),
+  );
+  const selected: ContentTypeId[] = [];
+  for (const part of value.split(',')) {
+    const resolved = resolveContentTypeId(part.trim());
+    if (resolved && allowed.has(resolved) && !selected.includes(resolved)) {
+      selected.push(resolved);
+    }
   }
-  return 'ALL';
+  return selected;
+}
+
+export function contentTypeSelectionParam(
+  selected: ContentTypeSelection,
+): string | undefined {
+  return selected.length > 0 ? selected.join(',') : undefined;
 }
 
 export function apiSort(
@@ -82,7 +113,8 @@ export function apiSort(
 
 export function toServerFilter(input: {
   query: string;
-  contentTypeFilter: ContentTypeFilter;
+  contentTypeFilter?: ContentTypeFilter;
+  contentTypeSelection?: ContentTypeSelection;
   embedFilter: EmbedFilter;
   uploadedFrom: string;
   uploadedTo: string;
@@ -100,11 +132,14 @@ export function toServerFilter(input: {
   const bpmMin = input.bpmMin?.trim() ? Number(input.bpmMin) : undefined;
   const bpmMax = input.bpmMax?.trim() ? Number(input.bpmMax) : undefined;
   const tags = (input.tags ?? []).map((tag) => tag.trim()).filter(Boolean);
+  const selection =
+    input.contentTypeSelection ??
+    (input.contentTypeFilter && input.contentTypeFilter !== 'ALL'
+      ? [input.contentTypeFilter]
+      : []);
   return {
     ...(input.query.trim() ? { q: input.query.trim() } : {}),
-    ...(input.contentTypeFilter !== 'ALL'
-      ? { contentType: input.contentTypeFilter }
-      : {}),
+    ...(selection.length === 1 ? { contentType: selection[0] } : {}),
     ...(input.embedFilter === 'NATIVE'
       ? { source: 'native' }
       : input.embedFilter !== 'ALL'

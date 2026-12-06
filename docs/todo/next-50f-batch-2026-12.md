@@ -15,9 +15,9 @@ hardware-only checks, OAuth provider secrets.
 
 ## A. Channel / Listen polish
 
-1. [ ] `channel-hide-empty-blocks` — hide empty releases/playlists/upcoming; Member pill label (open on #2288)
-2. [ ] `channel-catalog-tracks-parity` — fall back to profile tracks when channel items are not playable (open on #2288)
-3. [ ] `channel-empty-playlist-filter-api` — client filter itemCount > 0 (open on #2288)
+1. [x] `channel-hide-empty-blocks` — hide empty releases/playlists/upcoming; Member pill label (`fix/channel-page-empty-blocks`, 0.0.532)
+2. [x] `channel-catalog-tracks-parity` — fall back to profile tracks when channel items are not playable; hide empty release/playlist grids
+3. [x] `channel-empty-playlist-filter-api` — client filter: only list collections with `itemCount > 0` (org API filter remains optional)
 4. [ ] `channel-redesign-direction-pick` — DECISIONS row once user picks A/B/C mockup
 5. [ ] `listen-playlist-pick-seamless-spotify` — one-tap Spotify playlist pick (leaf `listen-playlist-pick-seamless`)
 6. [ ] `collection-player-placement-decision` — DECISIONS: where `CollectionPlayerWidget` mounts
@@ -29,7 +29,7 @@ hardware-only checks, OAuth provider secrets.
 9. [x] `listener-become-artist-cta` — Settings → Account “Become an artist” opens channel setup for listeners
 10. [ ] `signup-membership-story-decision` — DECISIONS: membership pitch after Join (signup-to-first-upload leftover)
 11. [x] `auth-prefer-tokens-beta-flag` — deploy-vimage forwards prefer-tokens / drop-cookie when set; flip still owner go-ahead
-12. [ ] `auth-drop-cookie-session-flag-doc` — AUTH-COOKIE-CUTOVER.md (open on #2288)
+12. [x] `auth-drop-cookie-session-flag-doc` — document cookie cutover flag + rollback
 13. [ ] `e2e-join-auto-signin-journey` — assert verify poll → signed-in landing (extends #2278)
 14. [x] `raw-fetch-allowlist-shrink` — 7 API modules use shared `requestJson` (mentions, tokens, gallery, insights, integrations, sound-versions, export-plugins)
 
@@ -57,10 +57,10 @@ hardware-only checks, OAuth provider secrets.
 
 29. [ ] `i18n-web-namespace-split-listen` — split en `web` Listen keys (after Studio Fans)
 30. [ ] `i18n-web-namespace-split-discover-admin` — Discover + Admin split follow-up
-31. [ ] `i18n-fi-channel-empty-parity` — memberShort + empty copy (open on #2288)
-32. [ ] `help-finnish-review-checklist` — printable checklist (open on #2288)
+31. [x] `i18n-fi-channel-empty-parity` — `memberShort` + empty copy already in en/fi (`fix/channel-page-empty-blocks`)
+32. [x] `help-finnish-review-checklist` — printable checklist so native review fits in one pass
 33. [x] `a11y-skip-link-sweep` — AppShell already mounts SkipToContent for Listen/Studio/Admin; test locks it
-34. [ ] `screen-reader-runbook-route-batch` — SR route batch (open on #2288)
+34. [x] `screen-reader-runbook-route-batch` — fill next 5 routes on the SR checklist
 
 ## F. Studio / editor / media
 
@@ -83,7 +83,7 @@ hardware-only checks, OAuth provider secrets.
 
 46. [x] `android-desktop-only-gates-verify` — #2283 on master; folder-picker copy in slice 47
 47. [x] `android-folder-picker-copy` — mobile folder pick returns `FOLDER_PICKER_DESKTOP_ONLY`; Library toast uses i18n copy
-48. [ ] `library-queue-devtools-harness-doc` — DevTools harness doc (open on #2288)
+48. [x] `library-queue-devtools-harness-doc` — how to capture the desktop DevTools trace (leaf leftover)
 49. [ ] `rekordbox-master-db-import-path` — wire fixture parser into import UI (after 50e parser)
 
 ## I. Visualizers / appearance

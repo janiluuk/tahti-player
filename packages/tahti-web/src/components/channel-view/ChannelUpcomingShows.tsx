@@ -8,7 +8,7 @@ import {
   type PublicChannelSchedule,
 } from '../../api/channel-schedule';
 import { dateLocaleTag } from '../../lib/locale';
-import { PageEmpty, PageError } from '../PageStates';
+import { PageError } from '../PageStates';
 import { Eyebrow } from '../tahti/Eyebrow';
 
 const MAX_VISIBLE = 10;
@@ -64,11 +64,7 @@ export function ChannelUpcomingShows({ slug }: { slug: string }) {
     );
   }
   if (schedule.shows.length === 0) {
-    return (
-      <div role="status">
-        <PageEmpty title={t('channelPage.upcomingEmpty')} />
-      </div>
-    );
+    return null;
   }
 
   const notes = schedule.series.filter((series) => series.scheduleNote);

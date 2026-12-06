@@ -6,7 +6,7 @@ import { AmbientTrackRow } from './AmbientTrackRow';
 describe('AmbientTrackRow', () => {
   it('keeps the artwork beside the title and waveform at every density', () => {
     const thumbs = {
-      comfortable: 'size-32',
+      comfortable: 'size-36',
       compact: 'size-28',
       dense: 'size-24',
     } as const;

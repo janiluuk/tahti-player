@@ -111,6 +111,7 @@
     "Northern Lights",
     "Top 3 IP hashes are 78% of 42 counted downloads (pattern detection)"
   ],
+  "api/admin/admin-i18n.ts": ["Unknown language \"${code}\"."],
   "api/admin/admin-listening.ts": [
     "Artist profiles",
     "Aurora Drift",
