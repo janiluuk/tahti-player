@@ -6,7 +6,7 @@ Engineering batch after Next 50 / Next 40 / Next 30d. Prefer PR-sized
 follow-ups that are **not** already named open slices in INDEX (those stay
 on their leaf / older map). One map file; fold rows here when a slice ships.
 
-Next 50e (2026-12-06), shipped through this map: 5, 7–9, 14–17, 19, 21, 23, 25,
+Next 50e (2026-12-06), shipped through this map: 5, 7–9, 14–17, 19–21, 23, 25,
 26, 28–39, 42, 44–48, 50. Skipped 24 (listen/discover en split needs
 namespace scaffolding; not a cheap studioFans-sized chunk).
 
@@ -45,17 +45,17 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 17. [x] `track-peaks-server-consume` — list/detail surfaces use stored peaks; prod backfill remains ops (`backfill:row-peaks`)
 18. [x] `embed-track-api-fix` — embed track API ships `embedProvider`/`embedUri` (tahti-org#1052; live Mixcloud/hearthis verify remains in ui-requests)
 19. [x] `radio-now-playing-parsers` — missing parsers flagged in `perf-ux-audit-2026-12.md` (or drop URLs)
-20. [ ] `yaniho-hearthis-album-1to1-check` — dry-run compare album lists vs hearthis.at (no data change)
+20. [x] `yaniho-hearthis-album-1to1-check` — dry-run 2026-12-06: 20 hearthis playlists vs 10 Tahti collections; 12 missing (see yaniho-hearthis-albums)
 
 ## D. Performance
 
 21. [x] `api-cache-headers-audit` — Cache-Control on remaining public GETs (channels, profile, track; tahti-org#1208)
-22. [ ] `presigned-cover-cache-stability` — public collection covers should not be per-response presigned URLs
+22. [~] `presigned-cover-cache-stability` — code behind `MINIO_PUBLIC_COLLECTION_COVERS=1` (org `public-collection-cover-urls`); left: enable on prod + migrate legacy keys
 23. [x] `profile-json-slimming` — omit peaks on profile tracks (tahti-org#1210; ~60% of yaniho JSON)
 24. [ ] `i18n-web-namespace-split-listen-admin` — split en `web` for Listen / Discover / Admin (after Studio Fans)
 25. [x] `bundle-budget-ratchet-blocking` — ratchet `check-bundle-budget.mjs` toward current gzip; report LazyMotion size
 26. [x] `home-dom-size-guard` — node-count guard on home DOM (New tracks / Trending)
-27. [ ] `cdn-cache-control-immutable` — `cdn.tahti.live` Cache-Control for hashed originals / `.wNNN.webp`
+27. [~] `cdn-cache-control-immutable` — Caddyfile + `ops/cdn-cache-control.md` ready; live edge is openresty (apply snippet + `assert-cdn-cache-control.sh`)
 
 ## E. i18n / accessibility
 
@@ -92,7 +92,7 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 ## I. Admin
 
 48. [x] `admin-plugin-panel-phase1-spec` — read-only phase 1: registry list, installed, status
-49. [ ] `admin-grafana-embed-smoke` — live CSP `frame-src` check for the Grafana embed
+49. [~] `admin-grafana-embed-smoke` — beta CSP includes `https://grafana.tahti.live` in `frame-src` (2026-12-06); host itself returns 502 (openresty) so the iframe still cannot load
 
 ## J. Auth / security
 
