@@ -22,12 +22,9 @@ function channelName(channel: ChannelDirectoryItem): string {
   return channel.displayName.trim() || channel.username;
 }
 
-function roomLabel(
-  channel: ChannelDirectoryItem,
-  t: (key: string) => string,
-): string {
+function roomLabel(channel: ChannelDirectoryItem, generalRoom: string): string {
   if (channel.slug === TAHTI_SELECTS_SLUG) {
-    return t('chatView.generalRoom');
+    return generalRoom;
   }
   return channelName(channel);
 }
@@ -171,13 +168,14 @@ export function ChatView({ slug }: { slug: string }) {
   const selectsUnread =
     rows?.find((row) => row.channel.slug === TAHTI_SELECTS_SLUG)?.unread ?? 0;
 
+  const generalRoom = t('chatView.generalRoom');
   const activeLabel =
     slug === TAHTI_SELECTS_SLUG
-      ? t('chatView.generalRoom')
+      ? generalRoom
       : channels?.find((channel) => channel.slug === slug)
         ? roomLabel(
             channels.find((channel) => channel.slug === slug)!,
-            t,
+            generalRoom,
           )
         : slug;
 
@@ -216,7 +214,7 @@ export function ChatView({ slug }: { slug: string }) {
       >
         <ChatRoomTab
           slug={TAHTI_SELECTS_SLUG}
-          label={roomLabel(selectsChannel, t)}
+          label={roomLabel(selectsChannel, generalRoom)}
           active={slug === TAHTI_SELECTS_SLUG}
           unread={selectsUnread}
           onSelect={openRoom}
@@ -225,7 +223,7 @@ export function ChatView({ slug }: { slug: string }) {
           <ChatRoomTab
             key={channel.slug}
             slug={channel.slug}
-            label={roomLabel(channel, t)}
+            label={roomLabel(channel, generalRoom)}
             active={slug === channel.slug}
             unread={unread}
             onSelect={openRoom}
