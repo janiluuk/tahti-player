@@ -25,7 +25,11 @@ export function GovernanceDocumentsView() {
       >
         {governanceDocuments(t).map((item) => (
           <Link key={item.title} to={item.to as never} className="min-w-0">
-            <HelpLinkCard title={item.title} description={item.description} />
+            <HelpLinkCard
+              headingLevel={2}
+              title={item.title}
+              description={item.description}
+            />
           </Link>
         ))}
       </div>
