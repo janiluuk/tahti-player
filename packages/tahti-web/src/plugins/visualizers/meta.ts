@@ -1,5 +1,6 @@
 import {
   AudioLines,
+  Boxes,
   CircleDot,
   Cloud,
   Droplets,
@@ -7,12 +8,14 @@ import {
   Grid3x3,
   Grip,
   Layers,
+  Orbit,
   ScanEye,
   Slash,
   Sparkles,
   Spline,
   Square,
   Sun,
+  Target,
   Waves,
   Waypoints,
   type LucideIcon,
@@ -106,6 +109,21 @@ export const VISUALIZER_METADATA: Record<VisualPreset, VisualizerMetadata> = {
   COLOR_INSTANCES: {
     description: 'Instanced particles on flowing paths, tuned to your palette.',
     Icon: CircleDot,
+    audioReactive: true,
+  },
+  TUNNEL_FLYTHROUGH: {
+    description: 'Fly through a glowing tunnel that speeds up with the music.',
+    Icon: Target,
+    audioReactive: true,
+  },
+  ORBITING_RINGS: {
+    description: 'A planet with rings that pulse and tilt with the bass.',
+    Icon: Orbit,
+    audioReactive: true,
+  },
+  CUBE_FIELD: {
+    description: 'A field of cubes that jump on every beat.',
+    Icon: Boxes,
     audioReactive: true,
   },
 };
