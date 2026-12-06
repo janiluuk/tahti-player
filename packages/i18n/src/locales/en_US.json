@@ -3043,16 +3043,7 @@
       "greenRoom": "Green room"
     },
     "episodeEditor": {
-      "statistics": "Statistics",
-      "status": "Status",
-      "source": "Source",
-      "audio": "Audio",
-      "created": "Created",
-      "scheduled": "Scheduled",
-      "listenerPlayAndDownloadTotals": "Listener play and download totals will appear here when episode-level analytics are available.",
-      "episodeTitle": "Episode title",
-      "description": "Description",
-      "saveEpisode": "Save episode"
+      "audio": "Audio"
     },
     "themesCategory": {
       "noAnimatedBackground": "No animated background",
@@ -10475,13 +10466,6 @@
       "chooseTrackAria": "Choose {{title}} by {{artistName}}"
     },
     "uxFollowupsStudio": {
-      "homeMusicSubtitle": "Tracks, releases and collections",
-      "homeBroadcastSubtitle": "Go live, schedule and shows",
-      "homeChannelSubtitle": "Design, 24/7 radio and address",
-      "homeFansSubtitle": "Posts, chat, memberships and store",
-      "homeStatsSubtitle": "Plays, listeners and downloads",
-      "homeProfileSubtitle": "Name, bio and links",
-      "scheduleBroadcast": "Schedule broadcast",
       "designMoreOptions": "Save as preset or reset"
     },
     "uxFollowupsAdmin": {

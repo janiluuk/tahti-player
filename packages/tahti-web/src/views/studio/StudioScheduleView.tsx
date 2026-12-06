@@ -78,7 +78,7 @@ export function StudioScheduleView() {
                 onClick={() => form.setEditorOpen(true)}
               >
                 <CreateActionLabel
-                  label={t('uxFollowupsStudio.scheduleBroadcast')}
+                  label={t('studio:uxFollowupsStudio.scheduleBroadcast')}
                 />
               </Button>
             ) : (

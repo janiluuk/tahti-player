@@ -22,42 +22,42 @@ export function MusicAudienceGrids() {
           to="/studio/sounds"
           icon={Music2Icon}
           label={t('studio.music')}
-          subtitle={t('uxFollowupsStudio.homeMusicSubtitle')}
+          subtitle={t('studio:uxFollowupsStudio.homeMusicSubtitle')}
           color="bg-primary"
         />
         <StudioActionTile
           to="/studio/broadcast"
           icon={RadioIcon}
           label={t('studio.goLive')}
-          subtitle={t('uxFollowupsStudio.homeBroadcastSubtitle')}
+          subtitle={t('studio:uxFollowupsStudio.homeBroadcastSubtitle')}
           color="bg-accent-red"
         />
         <StudioActionTile
           to="/studio/channel"
           icon={PaletteIcon}
           label={t('studio.channel')}
-          subtitle={t('uxFollowupsStudio.homeChannelSubtitle')}
+          subtitle={t('studio:uxFollowupsStudio.homeChannelSubtitle')}
           color="bg-accent-orange"
         />
         <StudioActionTile
           to="/studio/fans"
           icon={UsersIcon}
           label={t('studio.fans')}
-          subtitle={t('uxFollowupsStudio.homeFansSubtitle')}
+          subtitle={t('studio:uxFollowupsStudio.homeFansSubtitle')}
           color="bg-accent-blue"
         />
         <StudioActionTile
           to="/studio/stats"
           icon={BarChart3Icon}
           label={t('studio.stats')}
-          subtitle={t('uxFollowupsStudio.homeStatsSubtitle')}
+          subtitle={t('studio:uxFollowupsStudio.homeStatsSubtitle')}
           color="bg-accent-cyan"
         />
         <StudioActionTile
           to="/studio/profile"
           icon={UserRoundIcon}
           label={t('studio.profile')}
-          subtitle={t('uxFollowupsStudio.homeProfileSubtitle')}
+          subtitle={t('studio:uxFollowupsStudio.homeProfileSubtitle')}
           color="bg-accent-purple"
         />
       </div>

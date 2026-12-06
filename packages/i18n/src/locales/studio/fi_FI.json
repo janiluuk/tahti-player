@@ -2998,5 +2998,25 @@
   "studioEventCreateViewStates": {
     "addEvent": "Lisää tapahtuma",
     "editEvent": "Muokkaa tapahtumaa"
+  },
+  "episodeEditor": {
+    "created": "Luotu",
+    "description": "Kuvaus",
+    "episodeTitle": "Jakson otsikko",
+    "listenerPlayAndDownloadTotals": "Kuuntelu- ja latausmäärät näkyvät tässä, kun jaksokohtainen analytiikka on saatavilla.",
+    "saveEpisode": "Tallenna jakso",
+    "scheduled": "Ajoitettu",
+    "source": "Lähde",
+    "statistics": "Tilastot",
+    "status": "Tila"
+  },
+  "uxFollowupsStudio": {
+    "homeBroadcastSubtitle": "Suora lähetys, aikataulu ja ohjelmat",
+    "homeChannelSubtitle": "Ulkoasu, 24/7-radio ja osoite",
+    "homeFansSubtitle": "Julkaisut, chat, jäsenyydet ja kauppa",
+    "homeMusicSubtitle": "Kappaleet, julkaisut ja kokoelmat",
+    "homeProfileSubtitle": "Nimi, esittely ja linkit",
+    "homeStatsSubtitle": "Kuuntelut, kuulijat ja lataukset",
+    "scheduleBroadcast": "Ajasta lähetys"
   }
 }

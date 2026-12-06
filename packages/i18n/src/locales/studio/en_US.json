@@ -2998,5 +2998,25 @@
   "studioEventCreateViewStates": {
     "addEvent": "Add event",
     "editEvent": "Edit event"
+  },
+  "episodeEditor": {
+    "created": "Created",
+    "description": "Description",
+    "episodeTitle": "Episode title",
+    "listenerPlayAndDownloadTotals": "Listener play and download totals will appear here when episode-level analytics are available.",
+    "saveEpisode": "Save episode",
+    "scheduled": "Scheduled",
+    "source": "Source",
+    "statistics": "Statistics",
+    "status": "Status"
+  },
+  "uxFollowupsStudio": {
+    "homeBroadcastSubtitle": "Go live, schedule and shows",
+    "homeChannelSubtitle": "Design, 24/7 radio and address",
+    "homeFansSubtitle": "Posts, chat, memberships and store",
+    "homeMusicSubtitle": "Tracks, releases and collections",
+    "homeProfileSubtitle": "Name, bio and links",
+    "homeStatsSubtitle": "Plays, listeners and downloads",
+    "scheduleBroadcast": "Schedule broadcast"
   }
 }

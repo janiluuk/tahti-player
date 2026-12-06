@@ -3043,16 +3043,7 @@
       "greenRoom": "Odotushuone"
     },
     "episodeEditor": {
-      "statistics": "Tilastot",
-      "status": "Tila",
-      "source": "Lähde",
-      "audio": "Ääni",
-      "created": "Luotu",
-      "scheduled": "Ajoitettu",
-      "listenerPlayAndDownloadTotals": "Kuuntelu- ja latausmäärät näkyvät tässä, kun jaksokohtainen analytiikka on saatavilla.",
-      "episodeTitle": "Jakson otsikko",
-      "description": "Kuvaus",
-      "saveEpisode": "Tallenna jakso"
+      "audio": "Ääni"
     },
     "themesCategory": {
       "noAnimatedBackground": "Ei animoitua taustaa",
@@ -10475,13 +10466,6 @@
       "chooseTrackAria": "Valitse {{title}} ({{artistName}})"
     },
     "uxFollowupsStudio": {
-      "homeMusicSubtitle": "Kappaleet, julkaisut ja kokoelmat",
-      "homeBroadcastSubtitle": "Suora lähetys, aikataulu ja ohjelmat",
-      "homeChannelSubtitle": "Ulkoasu, 24/7-radio ja osoite",
-      "homeFansSubtitle": "Julkaisut, chat, jäsenyydet ja kauppa",
-      "homeStatsSubtitle": "Kuuntelut, kuulijat ja lataukset",
-      "homeProfileSubtitle": "Nimi, esittely ja linkit",
-      "scheduleBroadcast": "Ajasta lähetys",
       "designMoreOptions": "Tallenna esiasetukseksi tai palauta"
     },
     "uxFollowupsAdmin": {
