@@ -18,11 +18,11 @@ export function reportReleaseTrackUpload(
   result: ReleaseTrackUploadResult,
 ): result is Extract<ReleaseTrackUploadResult, { ok: true }> {
   if (result.ok) {
-    toast.success(i18n.t('web:toasts.audioUploadedProcessing'));
+    toast.success(i18n.t('studio:toasts.audioUploadedProcessing'));
     return true;
   }
   if (result.cancelled) {
-    toast.info(i18n.t('web:toasts.uploadCancelled'));
+    toast.info(i18n.t('studio:toasts.uploadCancelled'));
   } else {
     toast.error(result.error);
   }

@@ -120,15 +120,19 @@ export function MultistreamPanel({
                               multicastProviderLabel(target.provider);
                             toast.success(
                               nextEnabled
-                                ? t('toasts.multistreamEnabledNamed', { name })
-                                : t('toasts.multistreamDisabledNamed', {
+                                ? t('studio:toasts.multistreamEnabledNamed', {
+                                    name,
+                                  })
+                                : t('studio:toasts.multistreamDisabledNamed', {
                                     name,
                                   }),
                             );
                             void reload();
                           })
                           .catch(() => {
-                            toast.error(t('toasts.multistreamCouldNotUpdate'));
+                            toast.error(
+                              t('studio:toasts.multistreamCouldNotUpdate'),
+                            );
                           });
                       }}
                     >
@@ -239,11 +243,11 @@ export function MultistreamPanel({
                 toast.error(result.error);
                 return;
               }
-              toast.success(t('toasts.multistreamDestinationRemoved'));
+              toast.success(t('studio:toasts.multistreamDestinationRemoved'));
               reload();
             })
             .catch(() => {
-              toast.error(t('toasts.multistreamCouldNotRemove'));
+              toast.error(t('studio:toasts.multistreamCouldNotRemove'));
             });
         }}
       />

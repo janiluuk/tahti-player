@@ -192,7 +192,7 @@ export function PostDialog({
       onSaved();
       onClose();
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotSavePost'));
+      toast.error(i18n.t('studio:toasts.couldNotSavePost'));
     } finally {
       setBusy(false);
     }

@@ -191,7 +191,7 @@ export function useMultitrackSession({
       setSessionSync('synced');
     } catch {
       setSessionSync('local');
-      toast.error(i18n.t('web:toasts.couldNotLoadMultitrackAudio'));
+      toast.error(i18n.t('studio:toasts.couldNotLoadMultitrackAudio'));
       try {
         useEditorStore.getState().loadProject({ tracks: [], clips: [] });
         const blob = await fetchEditorStreamBlob(soundId);
@@ -206,7 +206,7 @@ export function useMultitrackSession({
   const sendStemsToMultitrack = useCallback(
     async (job: StemJob) => {
       if (!job.files?.length) {
-        toast.error(i18n.t('web:toasts.stemJobNoFiles'));
+        toast.error(i18n.t('studio:toasts.stemJobNoFiles'));
         return;
       }
       preferInternalEngine();
@@ -258,7 +258,7 @@ export function useMultitrackSession({
         setSessionSync('synced');
       } catch {
         setSessionSync('local');
-        toast.error(i18n.t('web:toasts.couldNotSendStemsToMultitrack'));
+        toast.error(i18n.t('studio:toasts.couldNotSendStemsToMultitrack'));
       } finally {
         setBusy(false);
       }

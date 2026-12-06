@@ -171,7 +171,7 @@ export function ReleaseSmartLinksPanel({
       return;
     }
     onTargetsSaved(cleaned);
-    toast.success(i18n.t('web:toasts.smartLinksSaved'));
+    toast.success(i18n.t('studio:toasts.smartLinksSaved'));
   };
 
   const moveTrack = async (trackId: string, targetId: string) => {
@@ -197,7 +197,7 @@ export function ReleaseSmartLinksPanel({
         next.map((track) => track.id),
       );
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotReorderTracks'));
+      toast.error(i18n.t('studio:toasts.couldNotReorderTracks'));
       return;
     } finally {
       setReordering(false);
@@ -225,7 +225,7 @@ export function ReleaseSmartLinksPanel({
       ...release,
       tracks: next.map((track, index) => ({ ...track, position: index + 1 })),
     });
-    toast.success(i18n.t('web:toasts.trackRemovedFromRelease'));
+    toast.success(i18n.t('studio:toasts.trackRemovedFromRelease'));
   };
 
   const addSound = async (item: StudioSound) => {

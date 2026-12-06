@@ -138,7 +138,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
       setMsg(text);
       toast.success(text);
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotApproveEpisode'));
+      toast.error(i18n.t('studio:toasts.couldNotApproveEpisode'));
     } finally {
       setBusy(false);
     }
@@ -171,7 +171,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
       setMsg(text);
       (r.ok ? toast.success : toast.error)(text);
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotQueueRender'));
+      toast.error(i18n.t('studio:toasts.couldNotQueueRender'));
     } finally {
       setBusy(false);
     }

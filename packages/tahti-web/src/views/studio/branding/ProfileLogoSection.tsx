@@ -68,7 +68,7 @@ export function ProfileLogoSection({
       logoUrl: result.data.logoUrl,
       logoPlacement: logoPlacement ?? 'AVATAR',
     });
-    toast.success(i18n.t('web:toasts.logoSaved'));
+    toast.success(i18n.t('studio:toasts.logoSaved'));
   };
 
   const upload = async (files: readonly File[]) => {

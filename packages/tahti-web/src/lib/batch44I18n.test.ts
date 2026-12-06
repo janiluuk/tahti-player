@@ -23,7 +23,9 @@ describe('batch 44 i18n leftovers', () => {
       expect(t('toasts.radio247SettingsSaved').length).toBeGreaterThan(0);
       expect(t('toasts.rotationSourceSaved').length).toBeGreaterThan(0);
       expect(t('toasts.channelCreated').length).toBeGreaterThan(0);
-      expect(t('toasts.creditsSavedNamed', { title: 'Nova' })).toMatch(/Nova/);
+      expect(t('studio:toasts.creditsSavedNamed', { title: 'Nova' })).toMatch(
+        /Nova/,
+      );
       expect(
         t('studio:studioPlaylistEditor.removeCoverTitle').length,
       ).toBeGreaterThan(0);

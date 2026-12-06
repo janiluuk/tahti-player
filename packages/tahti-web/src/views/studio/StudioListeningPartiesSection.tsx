@@ -290,7 +290,7 @@ export function StudioListeningPartiesSection() {
               return;
             }
             toast.success(
-              t('toasts.partyCanceled', { title: party.release.title }),
+              t('studio:toasts.partyCanceled', { title: party.release.title }),
             );
             reload();
           });

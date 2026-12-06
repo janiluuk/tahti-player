@@ -67,7 +67,7 @@ export function StudioListeningPartyFormView({
         }
         if (!data) {
           if (notFound) {
-            toast.error(i18n.t('web:toasts.listeningPartyNotFound'));
+            toast.error(i18n.t('studio:toasts.listeningPartyNotFound'));
             void navigate({
               to: '/studio/schedule',
               search: { show: 'parties' },

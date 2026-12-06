@@ -97,7 +97,7 @@ function TrackStems({
     onChanged(next);
     setAdding(false);
     toast.success(
-      t('toasts.stemUploaded', {
+      t('studio:toasts.stemUploaded', {
         role: RELEASE_TRACK_STEM_ROLE_LABELS[result.data.role],
       }),
     );
@@ -115,7 +115,7 @@ function TrackStems({
     setStems(next);
     onChanged(next);
     toast.success(
-      t('toasts.stemRemoved', {
+      t('studio:toasts.stemRemoved', {
         role: RELEASE_TRACK_STEM_ROLE_LABELS[stem.role as ReleaseTrackStemRole],
       }),
     );

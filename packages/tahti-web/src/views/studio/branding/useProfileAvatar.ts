@@ -25,7 +25,7 @@ export function useProfileAvatar(
       current ? { ...current, avatarUrl: null } : current,
     );
     await refreshAuth();
-    toast.success(i18n.t('web:toasts.profilePictureRemoved'));
+    toast.success(i18n.t('studio:toasts.profilePictureRemoved'));
     return true;
   };
 

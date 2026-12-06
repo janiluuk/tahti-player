@@ -132,8 +132,8 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
         toast.error(
           t(
             isDjSet
-              ? 'toasts.couldNotLoadDjSet'
-              : 'toasts.couldNotLoadPlaylist',
+              ? 'studio:toasts.couldNotLoadDjSet'
+              : 'studio:toasts.couldNotLoadPlaylist',
           ),
         ),
       );
@@ -149,14 +149,14 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
     try {
       const fresh = await fetchStudioCollection(slug);
       if (fresh.meta.source === 'api' && fresh.meta.reason) {
-        toast.error(t('toasts.couldNotRefreshTracklist'));
+        toast.error(t('studio:toasts.couldNotRefreshTracklist'));
         return;
       }
       setCol((current) =>
         current ? { ...current, items: fresh.data.items } : fresh.data,
       );
     } catch {
-      toast.error(t('toasts.couldNotRefreshTracklist'));
+      toast.error(t('studio:toasts.couldNotRefreshTracklist'));
     }
   };
 
@@ -206,7 +206,7 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
       await refreshItems();
       return true;
     } catch {
-      toast.error(t('toasts.couldNotAddItem'));
+      toast.error(t('studio:toasts.couldNotAddItem'));
       return false;
     }
   };
@@ -232,12 +232,12 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
       toast.success(
         t(
           isDjSet
-            ? 'toasts.djSetSettingsSaved'
-            : 'toasts.playlistSettingsSaved',
+            ? 'studio:toasts.djSetSettingsSaved'
+            : 'studio:toasts.playlistSettingsSaved',
         ),
       );
     } catch {
-      toast.error(t('toasts.couldNotSaveSettings'));
+      toast.error(t('studio:toasts.couldNotSaveSettings'));
     } finally {
       setSaving(false);
     }
@@ -262,7 +262,7 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
       current ? { ...current, coverUrl: result.coverUrl } : current,
     );
     setUploadOpen(false);
-    toast.success(t('toasts.coverUploaded'));
+    toast.success(t('studio:toasts.coverUploaded'));
   };
 
   const pickCover = async (files: readonly File[]) => {
@@ -280,7 +280,7 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
     }
     setCoverUrl(null);
     setCol((current) => (current ? { ...current, coverUrl: null } : current));
-    toast.success(t('toasts.coverRemoved'));
+    toast.success(t('studio:toasts.coverRemoved'));
   };
 
   const playSound = async (sound: {
@@ -359,7 +359,7 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
         }
       })
       .catch(() => {
-        toast.error(t('toasts.couldNotSaveOrder'));
+        toast.error(t('studio:toasts.couldNotSaveOrder'));
         void refreshItems();
       });
   };
@@ -749,10 +749,10 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
                     toast.error(r.error);
                     return;
                   }
-                  toast.success(t('toasts.playlistItemRemoved'));
+                  toast.success(t('studio:toasts.playlistItemRemoved'));
                   await refreshItems();
                 } catch {
-                  toast.error(t('toasts.playlistItemRemoveFailed'));
+                  toast.error(t('studio:toasts.playlistItemRemoveFailed'));
                 }
               })();
             }}

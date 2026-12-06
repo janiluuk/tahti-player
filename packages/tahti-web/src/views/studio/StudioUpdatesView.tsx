@@ -95,16 +95,16 @@ export function StudioUpdatesView({
         setDrafts(n.data);
         setLoadError(reasons[0] ?? null);
         if (reasons[0]) {
-          toast.error(i18n.t('web:toasts.couldNotLoadPosts'));
+          toast.error(i18n.t('studio:toasts.couldNotLoadPosts'));
         }
       })
       .catch((err) => {
         setLoadError(
           err instanceof Error
             ? err.message
-            : i18n.t('web:toasts.couldNotLoadPosts'),
+            : i18n.t('studio:toasts.couldNotLoadPosts'),
         );
-        toast.error(i18n.t('web:toasts.couldNotLoadPosts'));
+        toast.error(i18n.t('studio:toasts.couldNotLoadPosts'));
       })
       .finally(() => setLoaded(true));
   };
@@ -131,7 +131,7 @@ export function StudioUpdatesView({
       );
       reload();
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotSendNewsletter'));
+      toast.error(i18n.t('studio:toasts.couldNotSendNewsletter'));
     } finally {
       setSendingId(null);
     }
@@ -502,10 +502,10 @@ export function StudioUpdatesView({
                 setPosts((current) =>
                   current.filter((entry) => entry.id !== post.id),
                 );
-                toast.success(i18n.t('web:toasts.postDeleted'));
+                toast.success(i18n.t('studio:toasts.postDeleted'));
               })
               .catch(() =>
-                toast.error(i18n.t('web:toasts.couldNotDeletePost')),
+                toast.error(i18n.t('studio:toasts.couldNotDeletePost')),
               );
           }}
         />
@@ -539,10 +539,10 @@ export function StudioUpdatesView({
                 setDrafts((current) =>
                   current.filter((entry) => entry.id !== draft.id),
                 );
-                toast.success(i18n.t('web:toasts.newsletterRemoved'));
+                toast.success(i18n.t('studio:toasts.newsletterRemoved'));
               })
               .catch(() =>
-                toast.error(i18n.t('web:toasts.couldNotRemoveNewsletter')),
+                toast.error(i18n.t('studio:toasts.couldNotRemoveNewsletter')),
               );
           }}
         />

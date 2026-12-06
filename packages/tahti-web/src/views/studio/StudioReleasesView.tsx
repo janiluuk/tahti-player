@@ -157,7 +157,7 @@ export function StudioReleasesView() {
       resolveNewReleaseVisualizer(),
     );
     if (!visualResult.ok) {
-      toast.error(i18n.t('web:toasts.releaseCreatedVisualizerFailed'));
+      toast.error(i18n.t('studio:toasts.releaseCreatedVisualizerFailed'));
     }
     const created = r.data;
     toastWithUndo(

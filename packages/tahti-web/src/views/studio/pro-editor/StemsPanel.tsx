@@ -111,7 +111,7 @@ export function StemsPanel({
       }
       setStems((await fetchSoundStems(soundId)).data);
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotRequestSplit'));
+      toast.error(i18n.t('studio:toasts.couldNotRequestSplit'));
     } finally {
       setRequesting(false);
     }

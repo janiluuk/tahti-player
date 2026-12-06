@@ -91,7 +91,7 @@ function TrackVersions({
       return;
     }
     setVersions(result.data);
-    toast.success(t('toasts.versionSwitched'));
+    toast.success(t('studio:toasts.versionSwitched'));
   };
 
   return (

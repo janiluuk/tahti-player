@@ -47,7 +47,7 @@ export function TextLayerPanel({ slug }: { slug: string }) {
 
   const save = async () => {
     if (draft.mode !== 'NONE' && draft.text.trim().length === 0) {
-      toast.error(i18n.t('web:toasts.addTextOrNoneEffect'));
+      toast.error(i18n.t('studio:toasts.addTextOrNoneEffect'));
       return;
     }
     setSaving(true);
@@ -61,7 +61,7 @@ export function TextLayerPanel({ slug }: { slug: string }) {
       toast.error(res.error);
       return;
     }
-    toast.success(i18n.t('web:toasts.textLayerSaved'));
+    toast.success(i18n.t('studio:toasts.textLayerSaved'));
   };
 
   return (

@@ -223,7 +223,7 @@ export function TakeMetamorphDialog({
       const buffer = await render();
       const name = metamorphClipName(host, donor, settings);
       await onAddClip(encodeWav(buffer), name);
-      toast.success(i18n.t('web:toasts.addedNamedToMultitrack', { name }));
+      toast.success(i18n.t('studio:toasts.addedNamedToMultitrack', { name }));
       onClose();
     });
 

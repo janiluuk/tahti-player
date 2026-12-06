@@ -236,7 +236,7 @@ export function useStatsData() {
       })
       .catch(() => {
         if (!cancelled) {
-          toast.error(i18n.t('web:toasts.couldNotLoadTopLists'));
+          toast.error(i18n.t('studio:toasts.couldNotLoadTopLists'));
         }
       });
     return () => {
@@ -259,7 +259,7 @@ export function useStatsData() {
       })
       .catch(() => {
         if (!cancelled) {
-          toast.error(i18n.t('web:toasts.couldNotLoadHourlyBreakdown'));
+          toast.error(i18n.t('studio:toasts.couldNotLoadHourlyBreakdown'));
         }
       })
       .finally(() => {

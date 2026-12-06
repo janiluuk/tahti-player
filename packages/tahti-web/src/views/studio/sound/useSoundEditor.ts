@@ -143,7 +143,7 @@ export function useSoundEditor(id: string) {
       toast.success(success);
       return true;
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotUpdateTrack'));
+      toast.error(i18n.t('studio:toasts.couldNotUpdateTrack'));
       return false;
     }
   };
@@ -260,7 +260,7 @@ export function useSoundEditor(id: string) {
         seekTo(startAt);
       }
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotLoadAudio'));
+      toast.error(i18n.t('studio:toasts.couldNotLoadAudio'));
     } finally {
       setPlayBusy(false);
     }

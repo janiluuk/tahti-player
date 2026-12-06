@@ -163,9 +163,9 @@ export function useReleaseDetail(id: string) {
         return;
       }
       setRelease(result.data);
-      toast.success(i18n.t('web:toasts.releaseSaved'));
+      toast.success(i18n.t('studio:toasts.releaseSaved'));
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotSaveRelease'));
+      toast.error(i18n.t('studio:toasts.couldNotSaveRelease'));
     } finally {
       setSaving(false);
     }
@@ -186,7 +186,7 @@ export function useReleaseDetail(id: string) {
         onUndone: (result) => setRelease(result.data),
       });
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotPublishRelease'));
+      toast.error(i18n.t('studio:toasts.couldNotPublishRelease'));
     } finally {
       setPublishing(false);
     }
@@ -239,7 +239,7 @@ export function useReleaseDetail(id: string) {
       return;
     }
     setArtworkPreview(result.artworkUrl);
-    toast.success(i18n.t('web:toasts.artworkUploaded'));
+    toast.success(i18n.t('studio:toasts.artworkUploaded'));
     setArtworkPickerOpen(false);
   };
 
@@ -252,7 +252,7 @@ export function useReleaseDetail(id: string) {
       return false;
     }
     setArtworkPreview(result.url);
-    toast.success(i18n.t('web:toasts.artworkSaved'));
+    toast.success(i18n.t('studio:toasts.artworkSaved'));
     setArtworkPickerOpen(false);
     return true;
   };
@@ -260,12 +260,12 @@ export function useReleaseDetail(id: string) {
   const playFirstTrack = async () => {
     const firstTrack = release?.tracks?.[0];
     if (!firstTrack?.soundId) {
-      toast.info(i18n.t('web:toasts.firstTrackNotPlayable'));
+      toast.info(i18n.t('studio:toasts.firstTrackNotPlayable'));
       return;
     }
     const source = await fetchEditorSource(firstTrack.soundId);
     if (!source.data.url) {
-      toast.info(i18n.t('web:toasts.firstTrackStillPreparing'));
+      toast.info(i18n.t('studio:toasts.firstTrackStillPreparing'));
       return;
     }
     play({

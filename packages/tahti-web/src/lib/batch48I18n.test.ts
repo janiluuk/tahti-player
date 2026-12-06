@@ -11,13 +11,15 @@ describe('batch 48 i18n leftovers', () => {
     for (const lng of ['en_US', 'fi_FI'] as const) {
       await i18n.changeLanguage(lng);
       const t = i18n.getFixedT(lng, 'web');
-      expect(t('toasts.nextBroadcastSaved').length).toBeGreaterThan(0);
-      expect(t('toasts.pressKitBioSaved').length).toBeGreaterThan(0);
-      expect(t('toasts.logoSaved').length).toBeGreaterThan(0);
-      expect(t('toasts.audioUploadedProcessing').length).toBeGreaterThan(0);
-      expect(t('toasts.addedNamedToMultitrack', { name: 'Take' })).toMatch(
-        /Take/,
+      expect(t('studio:toasts.nextBroadcastSaved').length).toBeGreaterThan(0);
+      expect(t('studio:toasts.pressKitBioSaved').length).toBeGreaterThan(0);
+      expect(t('studio:toasts.logoSaved').length).toBeGreaterThan(0);
+      expect(t('studio:toasts.audioUploadedProcessing').length).toBeGreaterThan(
+        0,
       );
+      expect(
+        t('studio:toasts.addedNamedToMultitrack', { name: 'Take' }),
+      ).toMatch(/Take/);
     }
     await i18n.changeLanguage('en_US');
   });

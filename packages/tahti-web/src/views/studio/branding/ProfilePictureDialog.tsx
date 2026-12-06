@@ -68,7 +68,7 @@ export function ProfilePictureDialog({
       return;
     }
     onAvatarChange(result.data.url);
-    toast.success(i18n.t('web:toasts.profilePictureSaved'));
+    toast.success(i18n.t('studio:toasts.profilePictureSaved'));
     close();
   };
 
@@ -123,7 +123,7 @@ export function ProfilePictureDialog({
               onSubmit={async (url) => {
                 const saved = await storeImageUrl(url);
                 if (saved) {
-                  toast.success(i18n.t('web:toasts.profilePictureSaved'));
+                  toast.success(i18n.t('studio:toasts.profilePictureSaved'));
                   close();
                 }
                 return saved;

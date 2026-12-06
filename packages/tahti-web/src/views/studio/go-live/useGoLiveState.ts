@@ -223,7 +223,7 @@ export function useGoLiveState() {
     try {
       result = await postGoLive();
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotGoLive'));
+      toast.error(i18n.t('studio:toasts.couldNotGoLive'));
       return;
     } finally {
       setBusy(false);
@@ -238,7 +238,7 @@ export function useGoLiveState() {
       tone: 'success',
       text: i18n.t('studio:goLiveStates.liveHandover'),
     });
-    toast.success(i18n.t('web:toasts.youreLive'));
+    toast.success(i18n.t('studio:toasts.youreLive'));
     playStream();
     if (!isMock) {
       void refresh();

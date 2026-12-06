@@ -11,8 +11,8 @@ describe('batch 46 i18n leftovers', () => {
     for (const lng of ['en_US', 'fi_FI'] as const) {
       await i18n.changeLanguage(lng);
       const t = i18n.getFixedT(lng, 'web');
-      expect(t('toasts.catalogSaved').length).toBeGreaterThan(0);
-      expect(t('toasts.textLayerSaved').length).toBeGreaterThan(0);
+      expect(t('studio:toasts.catalogSaved').length).toBeGreaterThan(0);
+      expect(t('studio:toasts.textLayerSaved').length).toBeGreaterThan(0);
       expect(t('toasts.jamCouldNotRemoveMember').length).toBeGreaterThan(0);
       expect(t('toasts.hearthisUsernameSaved').length).toBeGreaterThan(0);
       expect(t('toasts.radioBrowserSearchFailed').length).toBeGreaterThan(0);

@@ -203,7 +203,7 @@ function GroupDetail({ slug }: Props) {
     setGroup(() => saved);
     setSeeded(saved);
     setUploadOpen(false);
-    toast.success(t('toasts.coverUploaded'));
+    toast.success(t('studio:toasts.coverUploaded'));
   };
 
   const removeCover = async () => {
@@ -219,7 +219,7 @@ function GroupDetail({ slug }: Props) {
     const saved = { ...group, coverUrl: null };
     setGroup(() => saved);
     setSeeded(saved);
-    toast.success(t('toasts.coverRemoved'));
+    toast.success(t('studio:toasts.coverRemoved'));
   };
 
   const resolveRequest = async (

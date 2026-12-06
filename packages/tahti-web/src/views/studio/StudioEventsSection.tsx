@@ -239,7 +239,9 @@ export function StudioEventsSection() {
               toast.error(result.error);
               return;
             }
-            toast.success(t('toasts.eventRemoved', { title: event.title }));
+            toast.success(
+              t('studio:toasts.eventRemoved', { title: event.title }),
+            );
             reload();
           });
         }}

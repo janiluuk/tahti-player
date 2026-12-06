@@ -55,7 +55,7 @@ export function ProfileBackdropDialog({
       return;
     }
     onChange(result.data.backdropUrl);
-    toast.success(i18n.t('web:toasts.backdropSaved'));
+    toast.success(i18n.t('studio:toasts.backdropSaved'));
     close();
   };
 

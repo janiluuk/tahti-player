@@ -123,7 +123,7 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
       toast.error(result.error);
       return;
     }
-    toast.success(i18n.t('web:toasts.releaseDeleted'));
+    toast.success(i18n.t('studio:toasts.releaseDeleted'));
     void navigate({ to: '/studio/releases' });
   };
 

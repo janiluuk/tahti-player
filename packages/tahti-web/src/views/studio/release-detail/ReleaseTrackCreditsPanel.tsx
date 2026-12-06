@@ -12,7 +12,7 @@ import {
   type TrackCredit,
 } from '../../../api/studio-types';
 import { PageEmpty } from '../../../components/PageStates';
-import { webT } from '../../../lib/webT';
+import { studioT } from '../../../lib/webT';
 
 function TrackCreditsRow({
   releaseId,
@@ -47,7 +47,7 @@ function TrackCreditsRow({
     }
     setCredits(result.credits ?? []);
     onSaved(result.credits);
-    toast.success(t('toasts.creditsSavedNamed', { title: track.title }));
+    toast.success(t('studio:toasts.creditsSavedNamed', { title: track.title }));
   };
 
   const roleOptions = Array.from(
@@ -129,14 +129,14 @@ function TrackCreditsRow({
               }}
             />
             <Tooltip
-              content={webT()('a11yNamed.removeCredit', { name: index + 1 })}
+              content={studioT()('a11yNamed.removeCredit', { name: index + 1 })}
               side="top"
             >
               <Button
                 size="icon-sm"
                 variant="text"
                 disabled={saving}
-                aria-label={webT()('a11yNamed.removeCreditOn', {
+                aria-label={studioT()('a11yNamed.removeCreditOn', {
                   n: index + 1,
                   name: track.title,
                 })}

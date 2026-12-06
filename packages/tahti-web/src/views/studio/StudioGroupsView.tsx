@@ -98,7 +98,9 @@ export function StudioGroupsView() {
           toast.error(cover.error);
         }
       }
-      toast.success(t('toasts.groupCreated', { name: result.data.name }));
+      toast.success(
+        t('studio:toasts.groupCreated', { name: result.data.name }),
+      );
       void navigate({
         to: '/studio/groups/$slug',
         params: { slug: result.data.slug },

@@ -269,7 +269,7 @@ export function StudioCollectionsView() {
       })
       .catch(() => {
         setBusy(false);
-        toast.error(t('toasts.couldNotCreateCollection'));
+        toast.error(t('studio:toasts.couldNotCreateCollection'));
       });
   };
 
