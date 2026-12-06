@@ -1,4 +1,9 @@
-import { Link, useNavigate, useRouter } from '@tanstack/react-router';
+import {
+  Link,
+  useNavigate,
+  useRouter,
+  useSearch,
+} from '@tanstack/react-router';
 import {
   Disc3Icon,
   DiscAlbumIcon,
@@ -183,8 +188,18 @@ export function StudioCollectionsView() {
   const [orderOpen, setOrderOpen] = useState(false);
   const [name, setName] = useState('');
   const [style, setStyle] = useState<CreateStyle>('ALBUM');
-  const [filter, setFilter] = useState<CollectionFilter>('ALL');
-  const [query, setQuery] = useState('');
+  const search = useSearch({ strict: false }) as {
+    q?: string;
+    type?: string;
+  };
+  const [filter, setFilter] = useState<CollectionFilter>(() => {
+    const type = search.type?.toUpperCase();
+    if (type && CREATE_STYLES.some((option) => option.id === type)) {
+      return type as CreateStyle;
+    }
+    return 'ALL';
+  });
+  const [query, setQuery] = useState(() => search.q ?? '');
   const [visibility, setVisibility] = useState<
     'PUBLIC' | 'UNLISTED' | 'PRIVATE'
   >('PRIVATE');
@@ -192,6 +207,26 @@ export function StudioCollectionsView() {
   const [genres, setGenres] = useState('');
   const [collaborative, setCollaborative] = useState(false);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const nextQ = query.trim() || undefined;
+    const nextType = filter === 'ALL' ? undefined : filter;
+    if (
+      (search.q ?? undefined) === nextQ &&
+      (search.type ?? undefined) === nextType
+    ) {
+      return;
+    }
+    void navigate({
+      to: '/studio/collections',
+      search: (prev) => ({
+        ...prev,
+        q: nextQ,
+        type: nextType,
+      }),
+      replace: true,
+    });
+  }, [filter, navigate, query, search.q, search.type]);
 
   const reload = () => {
     void fetchStudioCollections().then((res) => {

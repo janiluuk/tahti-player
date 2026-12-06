@@ -194,5 +194,18 @@
     "offAir": "Off air",
     "streamPending": "Stream pending",
     "yourStation": "Your station"
+  },
+  "listenAddonsTabEmptyText": {
+    "everythingHereIsInstalled": "Everything here is installed."
+  },
+  "listenAddonsPanelLabels": {
+    "addALink": "Add a {{name}} link"
+  },
+  "listenBrainzIntegrationRowStates": {
+    "updateToken": "Update token",
+    "saveAndEnable": "Save and enable"
+  },
+  "newsFeeds30j": {
+    "added": "{{name}} added"
   }
 }

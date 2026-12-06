@@ -6,8 +6,8 @@ import { useState } from 'react';
  * Player → Visualizer chrome. Tuning slot is optional; picker dialog stays
  * in ChannelDesigner.
  *
- * Missing states: every VISUAL_PRESETS icon (picker dialog). Docked tuning
- * with a live sliders slot is covered by `WithTuning`.
+ * Missing states: full VISUAL_PRESETS icon grid (picker dialog). `Bars` covers
+ * a second preset beside Aurora; docked tuning is `WithTuning`.
  */
 const meta: Meta<typeof PlayerVisualizerControls> = {
   title: 'Tahti/Channel/Designer/PlayerVisualizerControls',
@@ -22,16 +22,18 @@ type Story = StoryObj<typeof meta>;
 function Demo({
   enabled = true,
   withTuning = false,
+  activeVisualizer = 'AURORA',
 }: {
   enabled?: boolean;
   withTuning?: boolean;
+  activeVisualizer?: 'AURORA' | 'WAVEFORM_BARS';
 }) {
   const [visualizerEnabled, setVisualizerEnabled] = useState(enabled);
   const [showSettings, setShowSettings] = useState(withTuning);
   return (
     <div className="max-w-lg">
       <PlayerVisualizerControls
-        activeVisualizer="AURORA"
+        activeVisualizer={activeVisualizer}
         visualizerEnabled={visualizerEnabled}
         showSettings={showSettings}
         tuningSlot={
@@ -53,6 +55,11 @@ function Demo({
 
 export const Enabled: Story = {
   render: () => <Demo />,
+};
+
+export const WaveformBars: Story = {
+  name: 'Waveform bars preset',
+  render: () => <Demo activeVisualizer="WAVEFORM_BARS" />,
 };
 
 export const Disabled: Story = {

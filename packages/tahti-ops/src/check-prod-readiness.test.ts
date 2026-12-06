@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { main } from './cli.mjs';
 import {
   PROD_READINESS_CHECKS,
+  PROD_READINESS_RELATED,
   reportCsrfMode,
   reportHcaptchaParity,
   runCheckProdReadiness,
@@ -55,7 +56,7 @@ describe('check prod-readiness', () => {
   it('dry-runs without calling host scripts', async () => {
     expect(await main(['check', 'prod-readiness', '--dry-run'])).toBe(0);
     expect(String(logSpy.mock.calls[0][0])).toBe(
-      `dry-run: check prod-readiness — ${PROD_READINESS_CHECKS.join(', ')}`,
+      `dry-run: check prod-readiness — ${PROD_READINESS_CHECKS.join(', ')}; also ${PROD_READINESS_RELATED.join('; ')}`,
     );
   });
 

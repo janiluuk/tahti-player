@@ -77,6 +77,7 @@ export function ArtistLikes({ username }: { username: string }) {
         items={items}
         playAll={false}
         compactActions
+        initialLimit={24}
         getTrackMeta={likedTrackMeta}
         emptyMessage={t('artistLikes.noLikedTracks')}
       />

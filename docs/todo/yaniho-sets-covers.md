@@ -2,7 +2,7 @@
 
 **Status:** partial
 
-Studio create dialog includes `DJ_SET_SERIES` with a short hint (next-50i). Left: public-read covers + ops artwork re-fetch.
+Studio create dialog includes `DJ_SET_SERIES` with a short hint (next-50i). Org next-50j/#1214: `MINIO_PUBLIC_COLLECTION_COVERS` + dry migrate script (`migrate:public-collection-covers`); next-50k adds arg/unit tests. Left: live flag + migrate apply + ops artwork re-fetch.
 
 Report (2026-11-26): Yaniho's imported DJ sets have no cover art and cannot be found. tahti-web part shipped earlier (see HISTORY); content-type tagging + bulk import shipped 2026-12-04 (tahti-org `feat/yaniho-dj-set-content-type`).
 

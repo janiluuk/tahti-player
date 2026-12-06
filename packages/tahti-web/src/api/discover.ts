@@ -2,7 +2,6 @@ import { i18n } from '@tahti-player/i18n';
 
 import { isExcludedFromTahtiSelects } from '../lib/tahtiSelectsTracks';
 import { fetchDirectory, fetchProfile } from './client';
-import { apiBase } from './http';
 import { mockLatestTracks, mockNewToYou, mockTopTracks } from './mock';
 import {
   allowMockFallback,
@@ -12,17 +11,12 @@ import {
   mockFallbackMeta,
   type FetchMeta,
 } from './mode';
+import { requestJson } from './request-json';
 import type { DiscoverCollection, DiscoverTrackItem } from './types';
 
 async function getJson<T>(path: string): Promise<T> {
-  const res = await fetch(`${apiBase()}${path}`, {
-    credentials: 'include',
-    headers: { Accept: 'application/json' },
-  });
-  if (!res.ok) {
-    throw new Error(`${path} → ${res.status}`);
-  }
-  return (await res.json()) as T;
+  const { data } = await requestJson<T>(path);
+  return data;
 }
 
 export type TopTracksPeriod = 'week' | 'month' | 'half_year' | 'all_time';

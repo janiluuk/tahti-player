@@ -55,7 +55,7 @@ const meta: Meta<typeof ChannelBlocksSection> = {
     docs: {
       description: {
         component:
-          'The channel layout from `/api/v1/channels/:slug/blocks`: logo and add-on blocks in rows of Full, Half and Third widths, packed like the legacy dashboard. Narrow columns stack every block. Artists set widths in the add-on manager (Studio add-ons). Add-on iframes point at a placeholder here, so they render blank. Empty and logo-without-image are covered (`Empty`, `EmptyLogoSlotSkipped`). Missing states: logo-block editor (lives in Studio add-ons, not this section).',
+          'The channel layout from `/api/v1/channels/:slug/blocks`: logo and add-on blocks in rows of Full, Half and Third widths, packed like the legacy dashboard. Narrow columns stack every block. Artists set widths in the add-on manager (Studio add-ons). Add-on iframes point at a placeholder here, so they render blank. Empty and logo-without-image are covered (`Empty`, `EmptyLogoSlotSkipped`). Logo-block editor stays in Studio add-ons (not this section) — documented Missing states only.',
       },
     },
   },

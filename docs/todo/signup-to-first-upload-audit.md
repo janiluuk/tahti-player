@@ -20,8 +20,9 @@ artist gets stuck or misled), **P2** polish / inconsistency.
 
 1. `/join` redirects to `/` and opens the Join dialog (`AuthDialog`). Fields:
    email, account type (Listener / Artist / Band), name, password, confirm.
-2. `POST /api/auth/register` creates user, **a channel**, membership
-   `PENDING_EMAIL`, and mails `…/verify?token=`.
+2. `POST /api/auth/register` creates user **without a channel** (next-50j
+   org / #1214), membership `PENDING_EMAIL`, and mails `…/verify?token=`.
+   Channel is provisioned later from Studio.
 3. `/verify` verifies; membership becomes `PENDING_PAYMENT`; message says to
    log in and pay the €40 annual membership.
 4. Login (`403 Please verify your email` until verified). Lands on `/`

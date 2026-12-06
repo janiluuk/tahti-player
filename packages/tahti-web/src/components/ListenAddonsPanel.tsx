@@ -537,7 +537,7 @@ export function ListenAddonsPanel({
                     }}
                   >
                     <Input
-                      label={t('listenAddonsPanelLabels.addALink', {
+                      label={t('listen:listenAddonsPanelLabels.addALink', {
                         name: type.name,
                       })}
                       value={

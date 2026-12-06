@@ -14,6 +14,7 @@ import {
 } from './commands/check-ci-master.mjs';
 import { runCheckCi } from './commands/check-ci.mjs';
 import { checkCsrfMode } from './commands/check-csrf-mode.mjs';
+import { checkEventsImport } from './commands/check-events-import.mjs';
 import { checkGrafanaHost } from './commands/check-grafana-host.mjs';
 import { checkListenEventRetention } from './commands/check-listen-event-retention.mjs';
 import {
@@ -574,6 +575,14 @@ on cdn.tahti.live without needing a browser session.`,
     allowEmpty: true,
     passthrough: true,
     run: (_parsed, argv) => checkPublicCoverMigrate(argv),
+  },
+  {
+    path: ['check', 'events-import'],
+    usage: 'tahti-ops check events-import [--dry-run|--apply]',
+    summary: 'Dry hint for city-events leftover fill (no prod import)',
+    allowEmpty: true,
+    passthrough: true,
+    run: (_parsed, argv) => checkEventsImport(argv),
   },
   {
     path: ['check', 'peaks-backfill'],

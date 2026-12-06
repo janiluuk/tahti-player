@@ -4,7 +4,6 @@ packages/tahti-web/src/api/announcements.ts:70
 packages/tahti-web/src/api/client-auth.ts:75
 packages/tahti-web/src/api/client-request.ts:55
 packages/tahti-web/src/api/client.ts:506
-packages/tahti-web/src/api/discover.ts:18
 packages/tahti-web/src/api/distribution.ts:30
 packages/tahti-web/src/api/distribution.ts:57
 packages/tahti-web/src/api/http.ts:18

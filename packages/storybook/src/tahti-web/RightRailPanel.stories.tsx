@@ -92,7 +92,7 @@ const meta: Meta<typeof QueueBar> = {
     docs: {
       description: {
         component:
-          'tahti-web right rail as a Nuclear-style queue bar: the queue only. The header holds clear-queue and a "more" menu (save as playlist, save locally on desktop, randomize order). Collapsed it shows queue artwork. Chat and notifications are top-bar controls, never rail views (docs/DECISIONS.md, 2026-09-28). Missing states: queue item loading/error rows (covered in QueuePanel stories), channel-designer rail override.',
+          'tahti-web right rail as a Nuclear-style queue bar: the queue only. The header holds clear-queue and a "more" menu (save as playlist, save locally on desktop, randomize order). Collapsed it shows queue artwork. Chat and notifications are top-bar controls, never rail views (docs/DECISIONS.md, 2026-09-28). Queue item loading/error rows live in QueuePanel (`Default` / `WithError`); Missing states: channel-designer rail override only.',
       },
     },
   },

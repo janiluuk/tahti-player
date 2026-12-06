@@ -10,7 +10,7 @@ const meta: Meta<typeof StorageBackendsPanel> = {
     docs: {
       description: {
         component:
-          'Admin → Storage: space, objects and traffic for each self-hosted MinIO (cdn.tahti.live on vimage, tahti.local) and Cloudflare R2 with 30 days of requests and a list-price estimate. Data from `GET /api/admin/storage/usage`.',
+          'Admin → Storage: space, objects and traffic for each self-hosted MinIO (cdn.tahti.live on vimage, tahti.local) and Cloudflare R2 with 30 days of requests and a list-price estimate. Data from `GET /api/admin/storage/usage`. Tokens-missing / empty backends are covered in `StorageBackendsPanel.test.tsx` (`Usage isn’t available yet`).',
       },
     },
   },
