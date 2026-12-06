@@ -22,7 +22,7 @@ import {
 } from '../../../components/imageSlot/useImageRecrop';
 import { StudioPanel } from '../../../components/StudioPanel';
 
-function placements(t: TFunction<'web'>) {
+function placements(t: TFunction<['web', 'studio']>) {
   return [
     { id: 'AVATAR', label: t('studio:profileLogoSectionMore.onAvatar') },
     { id: 'COVER', label: t('studio:profileLogoSectionMore.onCover') },

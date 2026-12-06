@@ -30,7 +30,7 @@ import { useThemeStore } from '../../plugins/themes';
 import { STUDIO_METRIC_TONES } from './stats/metricTones';
 
 function statsRanges(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'studio']>,
 ): Array<{ id: StatsPlaysRange; label: string }> {
   return [
     { id: '1', label: t('studio:studioStatsText.rangeToday') },

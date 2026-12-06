@@ -20,7 +20,7 @@ import { PageError, PageLoading } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
 
 function dimensions(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'studio']>,
 ): { id: StatsAudienceDimension; title: string }[] {
   return [
     { id: 'browser', title: t('studio:audienceBreakdownMore.browser') },
@@ -34,7 +34,9 @@ function dimensions(
   ];
 }
 
-function surfaceLabels(t: TFunction<'web'>): Record<string, string> {
+function surfaceLabels(
+  t: TFunction<['web', 'studio']>,
+): Record<string, string> {
   return {
     CHANNEL_PAGE: t('studioStringsBatch37.surfaceChannelPage'),
     TAHTI_RADIO: 'Tahti Radio',
