@@ -14,3 +14,7 @@ Choose 3-4 presets that look clearly different.
 ## Done when
 
 A list of 3-4 named presets in the parent todo.
+
+## Decision (user, 2026-12-05)
+
+Presets: tunnel flythrough, orbiting rings (planet), instanced cube field. Wireframe terrain dropped.

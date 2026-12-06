@@ -21,3 +21,22 @@ The artist channel page (`/channel/:slug`, `packages/tahti-web/src/views/Channel
 
 - [ ] Check the four fixes on beta at desktop and phone widths once merged.
 - [ ] The rest of the redesign: the page still reads as stacked blocks (hero, stage, tracks, comments). Decide what "professional" should look like beyond the fixes above, ideally with a reference.
+
+## Decision (user, 2026-12-05)
+
+Agent drafts 2-3 layout directions as a published page for the user to pick from.
+
+## Mockups (2026-12-05)
+
+Three directions on a canvas for the user to pick: https://claude.ai/artifact/UVVPEbhkgmixaNbvyntzPh
+- A · Record sleeve: big artwork + name + Play/Follow/Support, slim now-playing bar, releases grid beside popular tracks, sets.
+- B · Stage first: full-width stage with the now-playing track, sticky channel bar with tabs + Follow, track table, side column (about, shows, sets).
+- C · Artist column + feed: sticky artist card on the left; latest release feature, popular, discography, sets on the right.
+All three hide empty sections and empty playlists.
+
+Live bugs seen on https://tahti.live/channel/yaniho (desktop, 2026-12-05):
+- [ ] Empty pill badge next to the channel name.
+- [ ] "No tracks hosted on Tahti" and "No releases yet" while the artist has tracks (latest-tracks API lists them) and albums (Mute8 LP).
+- [ ] Player bar: "Station unavailable · Server error (HTTP 403)".
+- [ ] Public playlists include empty ("0 items") ones and a numeric name ("249276-9675121").
+- [ ] "No upcoming shows booked." empty block at the bottom.

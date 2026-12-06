@@ -6203,7 +6203,8 @@
       "moveNameUp": "Move {{name}} up",
       "moveNameDown": "Move {{name}} down",
       "lowerGainForName": "Lower gain for {{name}}",
-      "raiseGainForName": "Raise gain for {{name}}"
+      "raiseGainForName": "Raise gain for {{name}}",
+      "gainForName": "Gain for {{name}}: {{gain}} dB"
     },
     "duplicatesDialogLabels": {
       "keepTitleAtPathAnd": "Keep {{title}} at {{path}} and merge the others into it",

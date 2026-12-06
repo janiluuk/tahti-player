@@ -12,7 +12,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { i18n, useTranslation } from '@tahti-player/i18n';
-import { Button, Slider } from '@tahti-player/ui';
+import { Button, Popover, Slider } from '@tahti-player/ui';
 
 import type {
   EditorSource,
@@ -319,7 +319,7 @@ export const MultitrackTimeline = ({
                 <Button
                   variant="plain"
                   size="flexible"
-                  className="inline-block rounded-none whitespace-normal active:scale-100"
+                  className="inline-flex size-7 items-center justify-center rounded-md whitespace-normal active:scale-100"
                   aria-label={t('multitrackTimelineLabels.removeName', {
                     name: track.name,
                   })}
@@ -339,7 +339,7 @@ export const MultitrackTimeline = ({
                 <Button
                   variant="plain"
                   size="flexible"
-                  className="inline-block rounded-none whitespace-normal active:scale-100"
+                  className="inline-flex size-7 items-center justify-center rounded-md whitespace-normal active:scale-100"
                   aria-label={t('multitrackTimelineLabels.moveNameUp', {
                     name: track.name,
                   })}
@@ -353,7 +353,7 @@ export const MultitrackTimeline = ({
                 <Button
                   variant="plain"
                   size="flexible"
-                  className="inline-block rounded-none whitespace-normal active:scale-100"
+                  className="inline-flex size-7 items-center justify-center rounded-md whitespace-normal active:scale-100"
                   aria-label={t('multitrackTimelineLabels.moveNameDown', {
                     name: track.name,
                   })}
@@ -367,7 +367,7 @@ export const MultitrackTimeline = ({
                 <Button
                   variant="plain"
                   size="flexible"
-                  className="inline-block rounded-none whitespace-normal active:scale-100"
+                  className="inline-flex size-7 items-center justify-center rounded-md whitespace-normal active:scale-100"
                   aria-label={
                     track.muted
                       ? t('multitrackTimelineStates.unmuteItem', {
@@ -401,8 +401,8 @@ export const MultitrackTimeline = ({
                   }
                   className={
                     track.solo
-                      ? 'text-accent-yellow-strong inline-block rounded-none font-bold whitespace-normal active:scale-100'
-                      : ''
+                      ? 'text-accent-yellow-strong inline-flex size-7 items-center justify-center rounded-md font-bold whitespace-normal active:scale-100'
+                      : 'inline-flex size-7 items-center justify-center rounded-md whitespace-normal active:scale-100'
                   }
                   onClick={() =>
                     onChange(toggleTimelineTrack(value, track.id, 'solo'))
@@ -410,47 +410,120 @@ export const MultitrackTimeline = ({
                 >
                   S
                 </Button>
-                <Button
-                  variant="plain"
-                  size="flexible"
-                  className="inline-block rounded-none whitespace-normal active:scale-100"
-                  aria-label={t('multitrackTimelineLabels.lowerGainForName', {
-                    name: track.name,
-                  })}
-                  onClick={() =>
-                    onChange({
-                      ...value,
-                      tracks: value.tracks.map((item) =>
-                        item.id === track.id
-                          ? { ...item, gainDb: Math.max(-24, item.gainDb - 1) }
-                          : item,
-                      ),
-                    })
+                <div className="flex flex-1 items-center gap-1 max-sm:hidden">
+                  <Button
+                    variant="plain"
+                    size="flexible"
+                    className="inline-flex size-7 items-center justify-center rounded-md whitespace-normal active:scale-100"
+                    aria-label={t('multitrackTimelineLabels.lowerGainForName', {
+                      name: track.name,
+                    })}
+                    onClick={() =>
+                      onChange({
+                        ...value,
+                        tracks: value.tracks.map((item) =>
+                          item.id === track.id
+                            ? {
+                                ...item,
+                                gainDb: Math.max(-24, item.gainDb - 1),
+                              }
+                            : item,
+                        ),
+                      })
+                    }
+                  >
+                    −
+                  </Button>
+                  <Button
+                    variant="plain"
+                    size="flexible"
+                    className="inline-flex size-7 items-center justify-center rounded-md whitespace-normal active:scale-100"
+                    aria-label={t('multitrackTimelineLabels.raiseGainForName', {
+                      name: track.name,
+                    })}
+                    onClick={() =>
+                      onChange({
+                        ...value,
+                        tracks: value.tracks.map((item) =>
+                          item.id === track.id
+                            ? { ...item, gainDb: Math.min(12, item.gainDb + 1) }
+                            : item,
+                        ),
+                      })
+                    }
+                  >
+                    +
+                  </Button>
+                  <span className="ml-auto tabular-nums">
+                    {track.gainDb} dB
+                  </span>
+                </div>
+                <Popover
+                  className="ml-auto sm:hidden"
+                  anchor="bottom end"
+                  panelClassName="flex items-center gap-1 p-1"
+                  trigger={
+                    <Button
+                      variant="plain"
+                      size="flexible"
+                      className="inline-flex h-7 items-center rounded-md px-1.5 text-xs tabular-nums active:scale-100"
+                      aria-label={t('multitrackTimelineLabels.gainForName', {
+                        name: track.name,
+                        gain: track.gainDb,
+                      })}
+                      data-testid="timeline-gain-popover"
+                    >
+                      {track.gainDb} dB
+                    </Button>
                   }
                 >
-                  −
-                </Button>
-                <Button
-                  variant="plain"
-                  size="flexible"
-                  className="inline-block rounded-none whitespace-normal active:scale-100"
-                  aria-label={t('multitrackTimelineLabels.raiseGainForName', {
-                    name: track.name,
-                  })}
-                  onClick={() =>
-                    onChange({
-                      ...value,
-                      tracks: value.tracks.map((item) =>
-                        item.id === track.id
-                          ? { ...item, gainDb: Math.min(12, item.gainDb + 1) }
-                          : item,
-                      ),
-                    })
-                  }
-                >
-                  +
-                </Button>
-                <span className="ml-auto">{track.gainDb} dB</span>
+                  <Button
+                    variant="plain"
+                    size="flexible"
+                    className="inline-flex size-7 items-center justify-center rounded-md whitespace-normal active:scale-100"
+                    aria-label={t('multitrackTimelineLabels.lowerGainForName', {
+                      name: track.name,
+                    })}
+                    onClick={() =>
+                      onChange({
+                        ...value,
+                        tracks: value.tracks.map((item) =>
+                          item.id === track.id
+                            ? {
+                                ...item,
+                                gainDb: Math.max(-24, item.gainDb - 1),
+                              }
+                            : item,
+                        ),
+                      })
+                    }
+                  >
+                    −
+                  </Button>
+                  <Button
+                    variant="plain"
+                    size="flexible"
+                    className="inline-flex size-7 items-center justify-center rounded-md whitespace-normal active:scale-100"
+                    aria-label={t('multitrackTimelineLabels.raiseGainForName', {
+                      name: track.name,
+                    })}
+                    onClick={() =>
+                      onChange({
+                        ...value,
+                        tracks: value.tracks.map((item) =>
+                          item.id === track.id
+                            ? { ...item, gainDb: Math.min(12, item.gainDb + 1) }
+                            : item,
+                        ),
+                      })
+                    }
+                  >
+                    +
+                  </Button>
+                  <span className="ml-auto tabular-nums">
+                    {track.gainDb} dB
+                  </span>
+                </Popover>
               </div>
             </div>
           ))}

@@ -219,7 +219,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         heading: 'Studion sivut',
         body: [
           'Koti näyttää tilin tilan, pikapainikkeet Lataa, Luo julkaisu ja Mene liveen sekä viimeaikaiset tapahtumat.',
-          'Musiikki: Kappaleet, Julkaisut, Kokoelmat, Jakelu, Muokkain, Ryhmät. Lähetys: Mene liveen, Aikataulu, Ohjelmat sekä tapahtumat, kuuntelubileet ja tallenteet. Kanava: Ulkoasu, Radio, Asetukset, Näkyvyys, Osoite. Profiili: Identiteetti, Linkit, Linkkisivu, Brändi, Galleria ja pressikitti.',
+          'Musiikki: Kappaleet, Julkaisut, Kokoelmat, Jakelu, Editori, Ryhmät. Lähetys: Mene liveen, Aikataulu, Ohjelmat sekä tapahtumat, kuuntelubileet ja tallenteet. Kanava: Ulkoasu, Radio, Asetukset, Näkyvyys, Osoite. Profiili: Identiteetti, Linkit, Linkkisivu, Brändi, Galleria ja pressikitti.',
           'Fanit kokoaa julkaisut, uutiskirjeen, chatin, jäsenyydet, kaupan ja tulot. Tilastoissa ovat Yleiskatsaus, Soitot, Yleisö ja Kärkilistat sekä kappalekohtaiset katsaukset.',
           'Ylläpidon moderointijonot (tuki, beta, radio, ilmoitukset) toimivat samalla tavalla Ylläpidon valikossa.',
         ],

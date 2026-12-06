@@ -4,6 +4,7 @@ import {
   CropIcon,
   MapPinIcon,
   Maximize2Icon,
+  MoreHorizontalIcon,
   PauseIcon,
   PlayIcon,
   Redo2Icon,
@@ -20,12 +21,14 @@ import {
   ZoomOutIcon,
   type LucideIcon,
 } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, Toggle, Tooltip } from '@tahti-player/ui';
 
-const Divider = () => <div className="bg-border mx-1 h-6 w-px" aria-hidden />;
+const Divider = () => (
+  <div className="bg-border mx-1 h-6 w-px max-sm:hidden" aria-hidden />
+);
 
 function ToolButton({
   label,
@@ -62,9 +65,21 @@ function ToolButton({
   );
 }
 
-function Group({ label, children }: { label: string; children: ReactNode }) {
+function Group({
+  label,
+  children,
+  className,
+}: {
+  label: string;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <div className="flex items-center gap-1" role="group" aria-label={label}>
+    <div
+      className={`flex items-center gap-1 ${className ?? ''}`}
+      role="group"
+      aria-label={label}
+    >
       {children}
     </div>
   );
@@ -126,6 +141,8 @@ export type ToolbarProps = {
  * waveform. Each button names its keyboard shortcut in its tooltip. */
 export function WaveformToolbar(props: ToolbarProps) {
   const { t } = useTranslation(['web', 'studio']);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const extra = moreOpen ? '' : 'max-sm:hidden';
   return (
     <div
       role="toolbar"
@@ -177,7 +194,7 @@ export function WaveformToolbar(props: ToolbarProps) {
 
       <Divider />
 
-      <Group label={t('studio:waveformToolbar.selection')}>
+      <Group label={t('studio:waveformToolbar.selection')} className={extra}>
         <ToolButton
           label={t('studio:waveformToolbar.startSelectionAtPlayhead')}
           shortcut="["
@@ -232,7 +249,7 @@ export function WaveformToolbar(props: ToolbarProps) {
 
       <Divider />
 
-      <Group label={t('studio:waveformToolbar.fades')}>
+      <Group label={t('studio:waveformToolbar.fades')} className={extra}>
         <ToolButton
           label={t('studio:waveformToolbar.fadeInOverSelection')}
           shortcut="I"
@@ -251,12 +268,28 @@ export function WaveformToolbar(props: ToolbarProps) {
 
       <Divider />
 
-      <ToolButton
-        label={t('studio:waveformToolbar.addMarkerAtPlayhead')}
-        shortcut="M"
-        icon={MapPinIcon}
-        onClick={props.onAddMarker}
-      />
+      <div className={extra}>
+        <ToolButton
+          label={t('studio:waveformToolbar.addMarkerAtPlayhead')}
+          shortcut="M"
+          icon={MapPinIcon}
+          onClick={props.onAddMarker}
+        />
+      </div>
+
+      <Button
+        size="sm"
+        variant="secondary"
+        className="sm:hidden"
+        aria-expanded={moreOpen}
+        onClick={() => setMoreOpen((open) => !open)}
+        data-testid="waveform-toolbar-more"
+      >
+        <MoreHorizontalIcon size={16} aria-hidden />
+        {moreOpen
+          ? t('studio:waveformToolbar.fewerTools')
+          : t('studio:waveformToolbar.moreTools')}
+      </Button>
 
       <Divider />
 

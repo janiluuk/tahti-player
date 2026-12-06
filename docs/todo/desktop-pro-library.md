@@ -211,3 +211,7 @@ Each phase is a reviewable slice with its exit demo; no calendar estimate until 
 Before UI implementation inspect Storybook surfaces and applicable component/native/testing instructions. Update VIEW-CATALOG for real route/story/nav changes. Add behavioral tests for migration/restart, file identity, query pagination, local playlist round-trips and job cancellation; run package/native checks appropriate to each slice. No commits/push/deploy without user instruction.
 
 Track open steps here; fold completed phase summaries into HISTORY and remove completed task bullets. When the core plan is complete, move any remaining optional work to explicit follow-up todos, then close this file and its INDEX/WORKPLAN entries.
+
+## Decision (user, 2026-12-05)
+
+The agent runs this check itself: desktop app on the Linux PC, live beta in Chrome with the e2e test accounts. Phone-only and screen-reader parts stay with the user.

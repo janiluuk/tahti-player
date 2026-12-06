@@ -101,9 +101,10 @@ export function WaveformEditor({
     audioRef.current = element;
     setAudioEl(element);
   }, []);
+  const [simpleWaveform, setSimpleWaveform] = useState(false);
   const onWaveSurferFallback = useCallback(() => {
-    toast.error(t('studio:waveformEditor.wavesurferFailed'));
-  }, [t]);
+    setSimpleWaveform(true);
+  }, []);
 
   const { effectsBlocked } = useAudioPreviewGraph(audioRef, editList);
   const duration = editList.sourceDuration;
@@ -521,6 +522,14 @@ export function WaveformEditor({
             onFallback={onWaveSurferFallback}
           />
 
+          {simpleWaveform ? (
+            <p
+              className="text-foreground-secondary mt-2 text-xs"
+              data-testid="waveform-simple-note"
+            >
+              {t('studio:waveformEditor.wavesurferFailed')}
+            </p>
+          ) : null}
           <div className="text-foreground-secondary mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs">
             <span>
               <span ref={clockRef}>{formatClock(pausedAt, MS)}</span> /{' '}
@@ -574,10 +583,18 @@ export function WaveformEditor({
               {t('studio:waveformEditor.effectsArenTHeardIn')}
             </Alert>
           ) : null}
-          <p className="text-foreground-secondary mt-1 text-xs">
-            {note ? `${note} ` : ''}
-            {t('studio:waveformEditorBatch30.zoomHelp')}
-          </p>
+          <details
+            className="text-foreground-secondary mt-1 text-xs"
+            data-testid="waveform-preview-notes"
+          >
+            <summary className="hover:text-foreground w-fit cursor-pointer">
+              {t('studio:waveformEditorBatch30.aboutThisPreview')}
+            </summary>
+            <div className="mt-1 flex max-w-prose flex-col gap-1">
+              {note ? <p>{note}</p> : null}
+              <p>{t('studio:waveformEditorBatch30.zoomHelp')}</p>
+            </div>
+          </details>
 
           <RegionList
             cuts={editList.cuts}

@@ -70,3 +70,7 @@ Done outside the app (a throwaway page plus a Playwright runner; no code in the 
 
 - The existing player visualizers live in `packages/tahti-web/src/components/ChannelVisualizer.tsx` and `AudioEngine.tsx`.
 - [`audio-editor-waveform-screenshot.md`](audio-editor-waveform-screenshot.md) covers the audio editor, which is a separate feature.
+
+## Decision (user, 2026-12-05)
+
+Write our own layers on PixiJS; do not port PulseForge. No licence needed. Start with the one-layer spike.

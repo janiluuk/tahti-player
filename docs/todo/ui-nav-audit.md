@@ -61,3 +61,7 @@ All six rows from the first audit are resolved (checked 2026-10-15): `isListenSi
 ## Out of scope
 
 atlas-navigation-structure-widget (draft only).
+
+## Decision (user, 2026-12-05)
+
+Agent drafts 2-3 layout directions as a published page for the user to pick from.

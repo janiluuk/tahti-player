@@ -574,14 +574,23 @@ export function StudioCollectionsView() {
                     key={c.slug}
                     className="flex items-center gap-3 py-3 text-sm first:pt-0 last:pb-0"
                   >
-                    <MediaArtwork
-                      src={c.coverUrl}
-                      thumbSrc={c.coverThumbUrl}
-                      alt=""
-                      seed={c.slug}
-                      size="thumb"
-                      className="border-border rounded-lg border shadow-sm"
-                    />
+                    <Link
+                      to={editorRouteFor(c)}
+                      params={{ slug: c.slug }}
+                      tabIndex={-1}
+                      aria-hidden
+                      className="shrink-0"
+                      data-testid="studio-collection-cover-link"
+                    >
+                      <MediaArtwork
+                        src={c.coverUrl}
+                        thumbSrc={c.coverThumbUrl}
+                        alt=""
+                        seed={c.slug}
+                        size="thumb"
+                        className="border-border rounded-lg border shadow-sm"
+                      />
+                    </Link>
                     <div className="min-w-0 flex-1">
                       <Link
                         to={editorRouteFor(c)}
