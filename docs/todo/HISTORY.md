@@ -1,3 +1,11 @@
+## 2026-12-06 — Simple Join: listener default + verify poll (fold)
+
+From `register-listener-simple.md`. Join is email + password + confirm;
+username/display name come from the email local part; after Create account
+the dialog polls until the address is verified and signs the user in.
+`/join?as=artist|band` still stores a pending artist hint. Duplicate
+Password section heading removed. tahti-web 0.0.531.
+
 ## 2026-12-06 — Fold settled partials (ops CLI + full-player default)
 
 - `tahti-ops-cli.md`: every inventory row shipped; DECISIONS 2026-12-03 — operator scripts live only in `tahti-ops` (no `tahti-admin`).

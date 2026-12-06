@@ -6,7 +6,7 @@ import {
   E2E_PASSWORD,
   openRegistrationEmail,
   signIn,
-  verifiedEmailLogIn,
+  waitForRegistrationSignIn,
 } from './helpers/auth';
 
 // Covers the real, UI-complete journeys behind the "signup + governance
@@ -35,34 +35,25 @@ test('a new account can complete registration and immediately log in with it', a
   const email = `new-artist-${Date.now()}@example.com`;
 
   await page.goto('/join');
-  await expect(page.getByLabel('Artist name')).toBeVisible();
+  await expect(page.getByLabel('Email')).toBeVisible();
+  await expect(page.getByLabel('Artist name')).toHaveCount(0);
   await page.getByLabel('Email').fill(email);
-  await page.getByLabel('Artist name').fill('New Test Artist');
   await page.getByLabel('Password', { exact: true }).fill('Secure-Passw0rd');
   await page.getByLabel('Confirm password').fill('Secure-Passw0rd');
   await page.getByRole('button', { name: 'Create account' }).click();
 
-  await openRegistrationEmail(page);
-  await verifiedEmailLogIn(page).click();
-  const logIn = page.getByRole('dialog', { name: /Log in|Sign in/i });
-  await logIn.getByLabel('Email').fill(email);
-  await logIn.getByLabel('Password', { exact: true }).fill('Secure-Passw0rd');
-  await logIn.getByRole('button', { name: 'Sign in' }).click();
-
-  await expect(
-    page.getByRole('button', { name: /^Signed in as/ }),
-  ).toBeVisible();
+  await openRegistrationEmail(page, email);
+  await waitForRegistrationSignIn(page);
 });
 
-test('registration edge case: an empty artist name keeps the submit button disabled', async ({
+test('registration edge case: mismatched passwords keep the submit button disabled', async ({
   page,
 }) => {
   await page.goto('/join');
   await page.getByLabel('Email').fill('edge-case@example.com');
-  await page.getByLabel('Password', { exact: true }).fill('secure-password');
-  await page.getByLabel('Confirm password').fill('secure-password');
+  await page.getByLabel('Password', { exact: true }).fill('Secure-Passw0rd');
+  await page.getByLabel('Confirm password').fill('Other-Passw0rd');
 
-  await expect(page.getByLabel('Artist name')).toHaveValue('');
   await expect(
     page.getByRole('button', { name: 'Create account' }),
   ).toBeDisabled();

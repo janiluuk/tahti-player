@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.530',
+    version: '0.0.531',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Joining is just email and password now: you start as a listener, confirm the link we send, and Tahti signs you in as soon as the address is verified — no account-type picker or duplicate password heading on the way in.',
           'Three new 3D visualizers: fly through a tunnel of rings that speeds up with the music, watch a planet’s rings pulse while its moons orbit, or see a field of cubes ripple out from the centre on every beat.',
           'Artist and track pages share clearer titles, descriptions and artwork with search engines and link previews, so finding someone or a track by name leads to the right page more often.',
           'Radio stations without a working programme feed no longer show a broken “what’s playing” link: YleX, Suomipop and Radio Rock stick to the live stream title instead.',
@@ -70,7 +71,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Demo beta artist pages each use a different layout, colour scheme and stage style, so browsing them no longer feels like the same page with a new name.',
           'The track page puts a larger cover on the left and keeps like, share, add and the other actions as matching icon buttons beside play, so the player reads as one row instead of a scatter of controls.',
           'Default and demo covers are a more varied set of artwork, so artist pages and track grids no longer look like the same abstract blob repeated.',
-          'Joining is clearer: after Create account the form turns into a Check your email note with a Resend button, the web address made from your name keeps Finnish letters readable (Äänitys becomes aanitys) and can be edited, and a sign-in blocked by an unverified email offers to send the link again.',
+          'Joining is email and passwords only: confirm the mail and you are signed in, Terms and Privacy sit under Create account, and a sign-in blocked by an unverified email offers to send the link again.',
           'The email verification link now just verifies, says so when it was already used, and offers a new link when it has expired.',
           'Tahti Selects has a richer set of distinct covers in the demo, so the row feels like a real selection instead of repeated placeholder art.',
           'FinnRadio, a station devoted to Finnish independent and alternative music, replaces Radio Nova in the radio row with its own logo, programme guide and live track information.',

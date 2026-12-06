@@ -1,4 +1,10 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -6,7 +12,6 @@ import { expectFocusReturns } from '@tahti-player/ui/test';
 
 import { resendVerificationEmail } from '../api/membership';
 import { fetchOAuthProviders, type OAuthProvider } from '../api/oauth';
-import { useThemeStore } from '../plugins/themes';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
 import { AuthDialog } from './AuthDialog';
@@ -23,21 +28,17 @@ vi.mock('../api/membership', async (importOriginal) => ({
 }));
 
 vi.mock('../api/username-available', () => ({
-  fetchUsernameAvailability: vi.fn(async () => null),
+  fetchUsernameAvailability: vi.fn(async () => ({ available: true })),
 }));
 
 function fillJoin({
   email = 'new@example.com',
-  name = 'Nova',
   password = 'Password-A1',
-}: { email?: string; name?: string; password?: string } = {}) {
+}: { email?: string; password?: string } = {}) {
   fireEvent.change(screen.getByLabelText('Email'), {
     target: { value: email },
   });
-  fireEvent.change(screen.getByLabelText('Artist name'), {
-    target: { value: name },
-  });
-  fireEvent.change(screen.getByLabelText('Password'), {
+  fireEvent.change(screen.getByLabelText('Password', { exact: true }), {
     target: { value: password },
   });
   fireEvent.change(screen.getByLabelText('Confirm password'), {
@@ -70,6 +71,7 @@ vi.mock('@tanstack/react-router', async (importOriginal) => ({
 
 describe('AuthDialog', () => {
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
     vi.unstubAllEnvs();
     delete window.hcaptcha;
@@ -82,6 +84,7 @@ describe('AuthDialog', () => {
       isOpen: true,
       mode: 'login',
       oauthError: null,
+      joinKind: null,
     });
     useAuthStore.setState({
       loading: false,
@@ -93,6 +96,7 @@ describe('AuthDialog', () => {
       clearError: vi.fn(),
       login: vi.fn(),
       register: vi.fn(),
+      tryLoginAfterVerification: vi.fn(async () => ({ status: 'waiting' })),
       completeTotp: vi.fn(),
       cancelTotp: vi.fn(),
     });
@@ -184,23 +188,59 @@ describe('AuthDialog', () => {
     fillJoin();
     fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
 
-    expect(register).toHaveBeenCalledWith({
-      email: 'new@example.com',
-      password: 'Password-A1',
-      username: 'nova',
-      displayName: 'Nova',
-    });
     expect(
       await screen.findByRole('heading', { name: /Check your email/i }),
     ).toBeVisible();
+    expect(register).toHaveBeenCalledWith({
+      email: 'new@example.com',
+      password: 'Password-A1',
+      username: 'new',
+      displayName: 'New',
+    });
     expect(
       screen.getByText(/We sent a verification link to new@example.com/),
+    ).toBeVisible();
+    expect(
+      screen.getByText(/Waiting for you to confirm your email/),
     ).toBeVisible();
     expect(screen.getByText('Close', { selector: 'button' })).toBeVisible();
     expect(
       screen.getByRole('button', { name: 'Resend verification email' }),
     ).toBeVisible();
     expect(screen.queryByRole('button', { name: 'Create account' })).toBeNull();
+  });
+
+  it('signs the user in once email verification succeeds', async () => {
+    const register = vi.fn(async () => 'ok');
+    const tryLoginAfterVerification = vi
+      .fn()
+      .mockResolvedValueOnce({ status: 'waiting' })
+      .mockResolvedValueOnce({ status: 'signed_in' });
+    useAuthModalStore.setState({ mode: 'join', isOpen: true });
+    useAuthStore.setState({
+      error: null,
+      register,
+      tryLoginAfterVerification,
+    });
+    vi.useFakeTimers();
+    render(<AuthDialog />);
+    fillJoin();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(
+      screen.getByRole('heading', { name: /Check your email/i }),
+    ).toBeVisible();
+    expect(tryLoginAfterVerification).toHaveBeenCalledTimes(1);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2500);
+    });
+    expect(tryLoginAfterVerification).toHaveBeenCalledTimes(2);
+    expect(useAuthModalStore.getState().isOpen).toBe(false);
   });
 
   it('resends the verification mail from the confirmation', async () => {
@@ -213,8 +253,9 @@ describe('AuthDialog', () => {
     render(<AuthDialog />);
     fillJoin();
     fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    await screen.findByRole('heading', { name: /Check your email/i });
     fireEvent.click(
-      await screen.findByRole('button', { name: 'Resend verification email' }),
+      screen.getByRole('button', { name: 'Resend verification email' }),
     );
     expect(resendVerificationEmail).toHaveBeenCalledWith(
       'new@example.com',
@@ -224,6 +265,35 @@ describe('AuthDialog', () => {
       await screen.findByText(
         'If new@example.com still needs verifying, a new link is on its way.',
       ),
+    ).toBeVisible();
+  });
+
+  it('links Terms and Privacy under the Join form', async () => {
+    useAuthModalStore.setState({ mode: 'join' });
+    render(<AuthDialog />);
+    expect(
+      screen.getByRole('link', { name: 'Terms of service' }),
+    ).toHaveAttribute('href', '/terms');
+    expect(
+      screen.getByRole('link', { name: 'Privacy policy' }),
+    ).toHaveAttribute('href', '/privacy');
+  });
+
+  it('clears the pending auto-login when the user chooses Sign in', async () => {
+    const { clearPendingSignupLogin, readPendingSignupLogin } =
+      await import('../lib/pendingSignupLogin');
+    clearPendingSignupLogin();
+    useAuthModalStore.setState({ mode: 'join' });
+    useAuthStore.setState({ error: null, register: vi.fn(async () => 'ok') });
+    render(<AuthDialog />);
+    fillJoin();
+    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    await screen.findByRole('heading', { name: /Check your email/i });
+    expect(readPendingSignupLogin()?.email).toBe('new@example.com');
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(readPendingSignupLogin()).toBeNull();
+    expect(
+      screen.getByRole('dialog', { name: /Log in|Sign in/i }),
     ).toBeVisible();
   });
 
@@ -258,46 +328,22 @@ describe('AuthDialog', () => {
     ).toBeVisible();
   });
 
-  it('folds Finnish letters into the suggested handle', () => {
+  it('keeps join to email and passwords only', () => {
     useAuthModalStore.setState({ mode: 'join' });
     useAuthStore.setState({ error: null });
     render(<AuthDialog />);
-    fireEvent.change(screen.getByLabelText('Artist name'), {
-      target: { value: 'Äänitys' },
-    });
-    expect(screen.getByLabelText('Handle')).toHaveValue('aanitys');
+
+    expect(screen.getByLabelText('Email')).toBeVisible();
+    expect(screen.getByLabelText('Password')).toBeVisible();
+    expect(screen.getByLabelText('Confirm password')).toBeVisible();
+    expect(screen.queryByLabelText('Artist name')).toBeNull();
+    expect(screen.queryByLabelText('Display name')).toBeNull();
+    expect(screen.queryByLabelText('Handle')).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Password' })).toBeNull();
     expect(
-      screen.getByText(/Your public address becomes aanitys\.tahti\.live/),
-    ).toBeVisible();
-  });
-
-  it('keeps an edited handle when the name changes', () => {
-    useAuthModalStore.setState({ mode: 'join' });
-    useAuthStore.setState({ error: null });
-    render(<AuthDialog />);
-    fireEvent.change(screen.getByLabelText('Artist name'), {
-      target: { value: 'Nova' },
-    });
-    fireEvent.change(screen.getByLabelText('Handle'), {
-      target: { value: 'Nova Sound' },
-    });
-    fireEvent.change(screen.getByLabelText('Artist name'), {
-      target: { value: 'Nova Band' },
-    });
-    expect(screen.getByLabelText('Handle')).toHaveValue('nova-sound');
-  });
-
-  it('explains why Create account is disabled for an emoji-only name', () => {
-    useAuthModalStore.setState({ mode: 'join' });
-    useAuthStore.setState({ error: null });
-    render(<AuthDialog />);
-    fillJoin({ name: '🎵🎶' });
-    const create = screen.getByRole('button', { name: 'Create account' });
-    expect(create).toBeDisabled();
-    expect(screen.getByLabelText('Handle')).toHaveValue('');
-    expect(create).toHaveAccessibleDescription(
-      'Before you can create the account: Choose a handle: 2–32 lowercase letters, numbers, - or _.',
-    );
+      screen.queryByRole('radiogroup', { name: 'Account type' }),
+    ).toBeNull();
+    expect(screen.queryByRole('radiogroup', { name: 'Appearance' })).toBeNull();
   });
 
   it('shows API field errors on the matching join fields', () => {
@@ -308,15 +354,11 @@ describe('AuthDialog', () => {
       useAuthStore.setState({
         fieldErrors: {
           email: 'email is already taken',
-          displayName: 'Display name too long',
         },
       });
     });
     expect(screen.getByLabelText('Email')).toHaveAccessibleErrorMessage(
       'An account with this email already exists. Log in instead, or use Forgot password.',
-    );
-    expect(screen.getByLabelText('Artist name')).toHaveAccessibleErrorMessage(
-      'Display name too long',
     );
     fireEvent.change(screen.getByLabelText('Email'), {
       target: { value: 'other@example.com' },
@@ -324,7 +366,7 @@ describe('AuthDialog', () => {
     expect(screen.getByLabelText('Email')).not.toHaveAccessibleErrorMessage();
   });
 
-  it('sends the hCaptcha token when a site key is configured', () => {
+  it('sends the hCaptcha token when a site key is configured', async () => {
     vi.stubEnv('VITE_HCAPTCHA_SITEKEY', 'site-key');
     window.hcaptcha = {
       render: vi.fn(() => 'widget-1'),
@@ -338,9 +380,12 @@ describe('AuthDialog', () => {
     expect(window.hcaptcha.render).toHaveBeenCalled();
     fillJoin();
     fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
-    expect(register).toHaveBeenCalledWith(
-      expect.objectContaining({ hcaptchaToken: 'captcha-token' }),
-    );
+    await screen.findByRole('heading', { name: /Check your email/i });
+    await waitFor(() => {
+      expect(register).toHaveBeenCalledWith(
+        expect.objectContaining({ hcaptchaToken: 'captcha-token' }),
+      );
+    });
   });
 
   it('asks for the captcha before registering without a token', () => {
@@ -359,21 +404,6 @@ describe('AuthDialog', () => {
     expect(register).not.toHaveBeenCalled();
     expect(screen.getByRole('alert')).toHaveTextContent(
       'Complete the captcha check first.',
-    );
-  });
-
-  it('groups join fields under account and password sections', () => {
-    useAuthModalStore.setState({ mode: 'join' });
-    useAuthStore.setState({ error: null });
-    render(<AuthDialog />);
-
-    expect(screen.getByRole('heading', { name: 'Your account' })).toBeVisible();
-    expect(screen.getByRole('heading', { name: 'Password' })).toBeVisible();
-    fireEvent.change(screen.getByLabelText('Password'), {
-      target: { value: 'password-a' },
-    });
-    expect(screen.getByRole('alert')).toHaveTextContent(
-      'Add an uppercase letter.',
     );
   });
 
@@ -432,20 +462,5 @@ describe('AuthDialog', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(
       'An account with this email already exists. Sign in with your password, then link Google/Facebook in Settings → Security.',
     );
-  });
-
-  it('lets a new account pick system, light or dark appearance', () => {
-    useAuthModalStore.setState({ mode: 'join' });
-    useAuthStore.setState({ error: null });
-    useThemeStore.getState().setColorMode('system');
-    render(<AuthDialog />);
-    const group = screen.getByRole('radiogroup', { name: 'Appearance' });
-    expect(group).toBeVisible();
-    expect(screen.getByRole('radio', { name: 'System' })).toBeChecked();
-    fireEvent.click(screen.getByRole('radio', { name: 'Dark' }));
-    expect(useThemeStore.getState().colorMode).toBe('dark');
-    expect(useThemeStore.getState().dark).toBe(true);
-    fireEvent.click(screen.getByRole('radio', { name: 'System' }));
-    expect(useThemeStore.getState().colorMode).toBe('system');
   });
 });

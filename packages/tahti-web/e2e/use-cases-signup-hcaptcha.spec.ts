@@ -48,7 +48,6 @@ test('Join sends the hCaptcha token when a site key stub is configured', async (
   await expect(page.getByTestId('hcaptcha-widget-stub')).toBeAttached();
 
   await page.getByLabel('Email').fill(email);
-  await page.getByLabel('Artist name').fill('Captcha Night');
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByLabel('Confirm password').fill(PASSWORD);
   await page.getByRole('button', { name: 'Create account' }).click();
@@ -77,7 +76,6 @@ test('Join asks for the captcha when the stub returns no token', async ({
   ).toBeVisible();
   await expect(page.getByTestId('hcaptcha-widget-stub')).toBeAttached();
   await page.getByLabel('Email').fill(uniqueEmail('hcaptcha-missing'));
-  await page.getByLabel('Artist name').fill('Captcha Missing');
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByLabel('Confirm password').fill(PASSWORD);
   await page.getByRole('button', { name: 'Create account' }).click();

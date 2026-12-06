@@ -58,6 +58,13 @@ flowchart LR
 | 2026-10-28 | **Co-op is its own sidebar item** for members: governance (motions, topics, documents, guide) moves out of Studio. Supersedes the "artist `/studio/governance`" part of the governance split above. | - | [`todo/navigation-simplification.md`](todo/navigation-simplification.md) |
 | 2026-10-30 | **Do not push a login screen.** Show what a visitor can already do. Menus that need an account stay visible and grayed out; they do not navigate and do not open sign-in. Favourites is a Library tab (`/library/favorites`); `/favorites` and `/listen/favorites` redirect there. Opening Library or Favourites never opens the sign-in dialog. | Ask for an account only when the action needs one. | `AppShell.tsx`, `LibraryView.tsx`, `anonymousRoutes.ts`, `TAHTI.md` |
 
+## Auth and signup
+
+| Date | Decision | Why | Link |
+| --- | --- | --- | --- |
+| 2026-12-06 | **Join is email + passwords only; every new account starts as a listener.** No Listener/Artist/Band picker on register. Username/display name come from the email local-part; artists open a channel later from Studio. API may still create a channel today — product follow-up to stop that. | Dead-simple signup; artist tooling is opt-in after listening. | `AuthDialog.tsx`, `signupIdentityFromEmail.ts`, [`todo/next-50e-batch-2026-12.md`](todo/next-50e-batch-2026-12.md) |
+| 2026-12-06 | **Join shows a linked Terms + Privacy sentence, not a checkbox.** Creating an account implies agreement; links open `/terms` and `/privacy`. No `RegisterSchema` boolean field. | GDPR notice without another required control on an already short form. | `AuthDialog.tsx`, [`todo/signup-to-first-upload-audit.md`](todo/signup-to-first-upload-audit.md) |
+
 ## Media and UI
 
 | Date | Decision | Why | Link |
