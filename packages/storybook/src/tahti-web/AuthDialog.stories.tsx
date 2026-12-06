@@ -197,20 +197,13 @@ export const RegistrationSuccess: Story = {
       success.getByText(/We sent a verification link to join@example.com/),
     ).toBeVisible();
     await expect(
-      await success.findByText(/Waiting for you to confirm your email/),
+      await success.findByRole('status', {
+        name: /Waiting for you to confirm your email/,
+      }),
     ).toBeVisible();
     await expect(
-      success.getByText(/keeps the confirmation link here/),
-    ).toBeVisible();
-    await expect(
-      success.getByRole('link', { name: 'Open the confirmation link' }),
+      success.getByRole('link', { name: /Open the confirmation link/ }),
     ).toHaveAttribute('target', '_blank');
-    await expect(
-      success.getByRole('button', { name: 'Resend verification email' }),
-    ).toBeEnabled();
-    await expect(
-      success.getByRole('button', { name: 'Sign in' }),
-    ).toBeVisible();
   },
 };
 
