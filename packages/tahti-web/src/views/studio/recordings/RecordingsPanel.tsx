@@ -113,11 +113,11 @@ export function RecordingsPanel({
           <div className="flex flex-col gap-6">
             {drafts.length > 0 ? (
               <div className="flex flex-col gap-2">
-                <h3 className="text-primary-strong text-xs font-semibold tracking-wide uppercase">
+                <h2 className="text-primary-strong text-xs font-semibold tracking-wide uppercase">
                   {t('studio:studioRecordings.draftsHeading', {
                     count: drafts.length,
                   })}
-                </h3>
+                </h2>
                 <ul className="border-border divide-border divide-y overflow-hidden rounded-xl border">
                   {drafts.map((show, index) => (
                     <RecordingRow
@@ -133,7 +133,7 @@ export function RecordingsPanel({
 
             {groups.map((group) => (
               <div key={group.key} className="flex flex-col gap-2">
-                <h3 className="text-sm font-semibold">
+                <h2 className="text-sm font-semibold">
                   {group.showId ? (
                     <Link
                       to="/studio/shows/$id"
@@ -148,7 +148,7 @@ export function RecordingsPanel({
                   <span className="text-foreground-secondary font-normal">
                     ({group.items.length})
                   </span>
-                </h3>
+                </h2>
                 <ul className="border-border divide-border divide-y overflow-hidden rounded-xl border">
                   {group.items.map((show, index) => (
                     <RecordingRow
