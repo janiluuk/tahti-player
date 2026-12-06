@@ -15,7 +15,8 @@ Requested 2026-11-22. Account: the Yaniho channel (`/channel/yaniho`).
 
 - tahti-org#1128 (deployed): every collection item has a dense 1..n `position` and a `trackNumber` in the owner, public and admin DTOs; removing or inserting renumbers; owner `PUT /api/me/collections/:slug/reorder`; board `GET /api/admin/collections/:slug` + `PUT /api/admin/collections/:slug/reorder` (audit `COLLECTION_ADMIN_REORDER`). New uploads get clean titles from file names (`@tahti/shared` track-title cleanup).
 - Web: album rows show the track number before the title (`collectionTrackMeta` → `AmbientTrackRow` `trackNumber`); a board member gets "Sort tracks (board)" on any album page (`BoardCollectionSortSounds`, the same `SortSoundsDialog` the owner uses).
-- Titles cleaned on production (tahti-org `clean-album-track-titles.ts yaniho`, HISTORY 2026-11-23). Left on purpose: older Hysterizer / Sisufuzz uploads still in Sets/Tracks. Left: 1:1 check against hearthis.at for covers/art.
+- Titles cleaned on production (tahti-org `clean-album-track-titles.ts yaniho`, HISTORY 2026-11-23). Left on purpose: older Hysterizer / Sisufuzz uploads still in Sets/Tracks.
+- **1:1 dry-run 2026-12-06** (public APIs only, no writes): hearthis.at has **20** playlists for yaniho; Tahti profile has **10** collections. Fuzzy name match ≈8. Missing on Tahti (12): My Trax/remixes/mashups, Euphorizer LP, Tech Noir LP, Trancephobia LP, Reviolate LP, Regenerate LP, XPRMNT LP, Descension LP, Rehabitate LP, Inevitable End LP, FeelX LP, Revaporize LP. Extra on Tahti: Trance Music, `249276-9675121`. Import leftover = those 12 hearthis playlists (not a code bug).
 
 ## Where to look
 
