@@ -3690,15 +3690,9 @@
       "added": "{{name}} lisätty Kuuntele-sivulle",
       "connect": "Yhdistä {{service}}",
       "connectHint": "Yhdistä {{service}} kerran, niin voit valita soittolistan tästä.",
-      "notConfigured": "{{service}}-soittolistojen valinta ei ole juuri nyt käytössä. Liitä linkki alle.",
+      "notConfigured": "{{service}} ei ole vielä käytössä tällä palvelimella.",
       "orPaste": "Tai liitä linkki",
-      "filterPlaylists": "Suodata soittolistoja",
-      "signInHint": "Liitä {{service}}-linkki alle tai kirjaudu sisään, niin voit valita omista soittolistoistasi.",
-      "signIn": "Kirjaudu sisään",
-      "loadingPlaylists": "Ladataan {{service}}-soittolistojasi…",
-      "noPlaylists": "{{service}}-tililtäsi ei löytynyt soittolistoja. Liitä linkki alle.",
-      "connectFailed": "Palvelun {{service}} yhdistäminen epäonnistui. Yritä uudelleen tai liitä linkki alle.",
-      "connectLogin": "Kirjaudu ensin sisään ja yhdistä sitten {{service}}. Voit myös liittää linkin alle."
+      "filterPlaylists": "Suodata soittolistoja"
     },
     "tooltips": {
       "undoCtrlZ": "Kumoa (Ctrl+Z)",

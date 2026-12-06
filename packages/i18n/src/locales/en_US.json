@@ -3690,15 +3690,9 @@
       "added": "Added {{name}} to Listen",
       "connect": "Connect {{service}}",
       "connectHint": "Connect {{service}} once to pick from your playlists here.",
-      "notConfigured": "Picking from your {{service}} playlists isn't available right now. Paste a link below instead.",
+      "notConfigured": "{{service}} is not set up on this server yet.",
       "orPaste": "Or paste a link",
-      "filterPlaylists": "Filter playlists",
-      "signInHint": "Paste a {{service}} link below, or sign in to pick from your own playlists.",
-      "signIn": "Sign in",
-      "loadingPlaylists": "Loading your {{service}} playlists…",
-      "noPlaylists": "No playlists found on your {{service}} account. Paste a link below instead.",
-      "connectFailed": "Couldn't connect {{service}}. Try again, or paste a link below.",
-      "connectLogin": "Sign in first, then connect {{service}}. You can also paste a link below."
+      "filterPlaylists": "Filter playlists"
     },
     "tooltips": {
       "undoCtrlZ": "Undo (Ctrl+Z)",

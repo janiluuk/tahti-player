@@ -111,6 +111,7 @@
     "Northern Lights",
     "Top 3 IP hashes are 78% of 42 counted downloads (pattern detection)"
   ],
+  "api/admin/admin-i18n.ts": ["Unknown language \"${code}\"."],
   "api/admin/admin-listening.ts": [
     "Artist profiles",
     "Aurora Drift",
@@ -657,12 +658,12 @@
     "Mock SoundCloud track",
     "Mock SoundCloud track ${n}"
   ],
+  "api/sources/spotify-listen.ts": ["Mock Spotify playlist"],
   "api/sources/spotify-collection.ts": [
     "Mock Artist",
     "Mock EP",
     "Night Drive"
   ],
-  "api/sources/spotify-listen.ts": ["Mock Spotify playlist"],
   "api/studio-extras/download-gates.ts": ["Night Drive (Extended Mix)"],
   "api/studio-extras/posts.ts": [
     "Archive just dropped — listen on the channel.",

@@ -16,10 +16,6 @@ import { useListenerWidgetsStore } from '../stores/listenerWidgetsStore';
 import { AddListenWidgetDialog } from './AddListenWidgetDialog';
 
 vi.mock('./ListenAddonsPanel', () => ({ ListenAddonsPanel: () => null }));
-vi.mock('@tanstack/react-router', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@tanstack/react-router')>()),
-  Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
-}));
 
 async function openService(id: string) {
   await act(async () => {
@@ -72,6 +68,9 @@ describe('AddListenWidgetDialog', () => {
     });
     render(<AddListenWidgetDialog />);
     await openService('spotify');
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('add-listen-widget-paste-toggle'));
+    });
     fireEvent.change(screen.getByLabelText('Playlist or artist link'), {
       target: { value: 'https://example.com/not-spotify' },
     });
@@ -94,6 +93,9 @@ describe('AddListenWidgetDialog', () => {
         name: 'Add a playlist or artist from Spotify',
       }),
     ).toBeTruthy();
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('add-listen-widget-paste-toggle'));
+    });
     const link = screen.getByLabelText('Playlist or artist link');
     fireEvent.change(link, {
       target: {
@@ -219,78 +221,5 @@ describe('AddListenWidgetDialog', () => {
       label: 'Aino',
       input: 'https://open.spotify.com/artist/abc123',
     });
-  });
-
-  it('lets a signed-out listener paste right away and offers sign-in', async () => {
-    render(<AddListenWidgetDialog />);
-    await openService('soundcloud');
-    expect(screen.getByTestId('add-listen-widget-signin').textContent).toBe(
-      'Paste a SoundCloud link below, or sign in to pick from your own playlists. Sign in',
-    );
-    expect(screen.queryByTestId('add-listen-widget-paste-toggle')).toBeNull();
-    fireEvent.change(screen.getByLabelText('Playlist link'), {
-      target: { value: 'https://soundcloud.com/aino/sets/night-drive' },
-    });
-    await act(async () => {
-      fireEvent.click(screen.getByTestId('add-listen-widget-submit'));
-    });
-    expect(useListenerWidgetsStore.getState().instances[0]).toMatchObject({
-      typeId: 'soundcloud',
-      input: 'https://soundcloud.com/aino/sets/night-drive',
-    });
-  });
-
-  it('says when a connected account has no playlists and opens paste', async () => {
-    useAuthStore.setState({ user: { username: 'aino' } as AuthUser });
-    vi.spyOn(catalog, 'fetchConnectionStatus').mockResolvedValue({
-      data: { connected: true, configured: true },
-      meta: { source: 'api' },
-    });
-    vi.spyOn(soundcloud, 'fetchSoundcloudPlaylists').mockResolvedValue([]);
-    render(<AddListenWidgetDialog />);
-    await openService('soundcloud');
-    expect(
-      (await screen.findByTestId('add-listen-widget-empty')).textContent,
-    ).toBe(
-      'No playlists found on your SoundCloud account. Paste a link below instead.',
-    );
-    expect(screen.getByLabelText('Playlist link')).toBeTruthy();
-  });
-
-  it('shows the paste field next to Connect when not linked', async () => {
-    useAuthStore.setState({ user: { username: 'aino' } as AuthUser });
-    vi.spyOn(catalog, 'fetchConnectionStatus').mockResolvedValue({
-      data: { connected: false, configured: true },
-      meta: { source: 'api' },
-    });
-    render(<AddListenWidgetDialog />);
-    await openService('soundcloud');
-    fireEvent.click(
-      await screen.findByTestId('add-listen-widget-connect-link'),
-    );
-    expect(sessionStorage.getItem('tahti-web-listen-connect-return')).toBe(
-      'soundcloud',
-    );
-    expect(screen.getByLabelText('Playlist link')).toBeTruthy();
-  });
-
-  it('reopens on the service with the reason when connecting failed', async () => {
-    window.history.replaceState({}, '', '/?spotify=error');
-    vi.spyOn(spotifyListen, 'fetchSpotifyListenConnection').mockResolvedValue({
-      connected: false,
-      configured: true,
-    });
-    await act(async () => {
-      render(<AddListenWidgetDialog />);
-    });
-    expect(
-      screen.getByRole('heading', {
-        name: 'Add a playlist or artist from Spotify',
-      }),
-    ).toBeTruthy();
-    expect(screen.getByRole('alert').textContent).toBe(
-      "Couldn't connect Spotify. Try again, or paste a link below.",
-    );
-    expect(window.location.search).toBe('');
   });
 });
