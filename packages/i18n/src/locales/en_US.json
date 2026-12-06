@@ -871,7 +871,8 @@
       "unlike": "Unlike",
       "liked": "Liked",
       "likeItem": "Like {{title}}",
-      "unlikeItem": "Unlike {{title}}"
+      "unlikeItem": "Unlike {{title}}",
+      "saving": "Saving…"
     },
     "empties": {
       "noModerators": "No moderators yet",
@@ -4178,7 +4179,8 @@
       "noMembersListed": "No members listed.",
       "name": "Name",
       "role": "Role",
-      "vocalsProduction": "Vocals, production…"
+      "vocalsProduction": "Vocals, production…",
+      "addPerson": "Add person"
     },
     "streamPanelHeader": {
       "currentTrack": "Current track",
@@ -5577,7 +5579,8 @@
     },
     "libraryEmbedsView": {
       "filterEmbedsByProvider": "Filter embeds by provider",
-      "sortEmbeds": "Sort embeds"
+      "sortEmbeds": "Sort embeds",
+      "searchEmbeds": "Search embeds"
     },
     "tagSearchView": {
       "discover": "Discover",

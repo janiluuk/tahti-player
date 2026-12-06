@@ -871,7 +871,8 @@
       "unlike": "Poista tykkäys",
       "liked": "Tykätty",
       "likeItem": "Tykkää: {{title}}",
-      "unlikeItem": "Poista tykkäys: {{title}}"
+      "unlikeItem": "Poista tykkäys: {{title}}",
+      "saving": "Tallennetaan…"
     },
     "empties": {
       "noModerators": "Ei vielä moderaattoreita",
@@ -4178,7 +4179,8 @@
       "noMembersListed": "Jäseniä ei ole lueteltu.",
       "name": "Nimi",
       "role": "Rooli",
-      "vocalsProduction": "Laulu, tuotanto…"
+      "vocalsProduction": "Laulu, tuotanto…",
+      "addPerson": "Lisää henkilö"
     },
     "streamPanelHeader": {
       "currentTrack": "Nykyinen kappale",
@@ -5577,7 +5579,8 @@
     },
     "libraryEmbedsView": {
       "filterEmbedsByProvider": "Suodata upotukset palvelun mukaan",
-      "sortEmbeds": "Järjestä upotukset"
+      "sortEmbeds": "Järjestä upotukset",
+      "searchEmbeds": "Hae upotuksia"
     },
     "tagSearchView": {
       "discover": "Löydä",

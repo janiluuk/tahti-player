@@ -119,7 +119,7 @@ export function LibraryEmbedsView() {
           query={query}
           onQueryChange={setQuery}
           searchPlaceholder="Search embeds…"
-          searchLabel="Search embeds"
+          searchLabel={t('libraryEmbedsView.searchEmbeds')}
         >
           {providerChips.length > 2 ? (
             <FilterChips
