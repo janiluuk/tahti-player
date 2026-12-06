@@ -2003,5 +2003,20 @@
   "referrerSourcesLabels": {
     "theSiteAListenerWas": "Sivusto, jolla kuuntelija oli ennen Tahden avaamista, kuunteluiden mukaan tällä jaksolla. Suora tarkoittaa, ettei viittaavaa sivustoa ole: kirjoitettu osoite, kirjanmerkki, sovellus tai chatista avattu jaettu linkki. Sivustot, joilla on alle {{minBucket}} kuuntelua, ryhmitellään kohtaan Muut sivustot.",
     "thePageAListenerWas": "Sivu, jolla kuuntelija oli ennen Tahden avaamista, kuunteluiden mukaan tällä jaksolla. Suora tarkoittaa, ettei viittaavaa sivua ole. Sivut, joilla on alle {{minBucket}} kuuntelua, ryhmitellään kohtaan Muut sivut."
+  },
+  "audienceBreakdown": {
+    "theBreakdownFillsInAs": "Erittely täydentyy, kun ihmiset kuuntelevat.",
+    "audience": "Yleisö",
+    "ignoreBotTraffic": "Ohita bottiliikenne"
+  },
+  "audienceBreakdownMore": {
+    "browser": "Selain",
+    "osVersions": "Käyttöjärjestelmäversiot",
+    "deviceType": "Laitetyyppi",
+    "deviceCompany": "Laitevalmistaja",
+    "listenedOn": "Kuunneltu palvelussa"
+  },
+  "audienceBreakdownLabels": {
+    "sharesOfListensInThis": "Kuunteluiden osuudet tällä jaksolla. Nimet, joilla on alle {{minBucket}} kuuntelua, ryhmitellään kohtaan Muut."
   }
 }

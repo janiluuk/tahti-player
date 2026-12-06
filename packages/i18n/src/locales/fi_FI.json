@@ -6336,11 +6336,6 @@
       "howFarIntoATrack": "Kuinka pitkälle kuuntelijat kuuntelivat kappaletta: kuuntelemassa olevien osuus jokaisella kymmenyksellä.",
       "shareStillListeningByOf": "Kuuntelemassa olevien osuus % kappaleesta"
     },
-    "audienceBreakdown": {
-      "theBreakdownFillsInAs": "Erittely täydentyy, kun ihmiset kuuntelevat.",
-      "audience": "Yleisö",
-      "ignoreBotTraffic": "Ohita bottiliikenne"
-    },
     "myRadioStations": {
       "stationName": "Aseman nimi",
       "streamUrl": "Striimin osoite",
@@ -6929,13 +6924,6 @@
       "djSet": "DJ-setti",
       "showSeries": "Ohjelmasarja"
     },
-    "audienceBreakdownMore": {
-      "browser": "Selain",
-      "osVersions": "Käyttöjärjestelmäversiot",
-      "deviceType": "Laitetyyppi",
-      "deviceCompany": "Laitevalmistaja",
-      "listenedOn": "Kuunneltu palvelussa"
-    },
     "governanceView": {
       "discussions": "Keskustelut",
       "featureRequests": "Ominaisuustoiveet",
@@ -7229,9 +7217,6 @@
     },
     "studioStashViewLabels": {
       "editTitle": "Muokkaa: {{title}}"
-    },
-    "audienceBreakdownLabels": {
-      "sharesOfListensInThis": "Kuunteluiden osuudet tällä jaksolla. Nimet, joilla on alle {{minBucket}} kuuntelua, ryhmitellään kohtaan Muut."
     },
     "socialOAuthPlatformLabels": {
       "disconnectName": "Katkaistaanko yhteys: {{name}}?"

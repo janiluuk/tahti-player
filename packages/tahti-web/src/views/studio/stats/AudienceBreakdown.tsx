@@ -23,11 +23,14 @@ function dimensions(
   t: TFunction<'web'>,
 ): { id: StatsAudienceDimension; title: string }[] {
   return [
-    { id: 'browser', title: t('audienceBreakdownMore.browser') },
-    { id: 'os', title: t('audienceBreakdownMore.osVersions') },
-    { id: 'deviceType', title: t('audienceBreakdownMore.deviceType') },
-    { id: 'deviceVendor', title: t('audienceBreakdownMore.deviceCompany') },
-    { id: 'surface', title: t('audienceBreakdownMore.listenedOn') },
+    { id: 'browser', title: t('studio:audienceBreakdownMore.browser') },
+    { id: 'os', title: t('studio:audienceBreakdownMore.osVersions') },
+    { id: 'deviceType', title: t('studio:audienceBreakdownMore.deviceType') },
+    {
+      id: 'deviceVendor',
+      title: t('studio:audienceBreakdownMore.deviceCompany'),
+    },
+    { id: 'surface', title: t('studio:audienceBreakdownMore.listenedOn') },
   ];
 }
 
@@ -56,7 +59,7 @@ export function AudienceBreakdown({
 }: {
   window: Omit<StatsAudienceWindow, 'includeBots'>;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [ignoreBots, setIgnoreBots] = useState(true);
   const [audience, setAudience] = useState<
     Partial<Record<StatsAudienceDimension, StatsAudience>>
@@ -102,13 +105,13 @@ export function AudienceBreakdown({
 
   return (
     <StudioPanel
-      title={t('audienceBreakdown.audience')}
-      description={t('audienceBreakdownLabels.sharesOfListensInThis', {
+      title={t('studio:audienceBreakdown.audience')}
+      description={t('studio:audienceBreakdownLabels.sharesOfListensInThis', {
         minBucket,
       })}
       action={
         <Toggle
-          label={t('audienceBreakdown.ignoreBotTraffic')}
+          label={t('studio:audienceBreakdown.ignoreBotTraffic')}
           showLabel
           checked={ignoreBots}
           onChange={setIgnoreBots}
@@ -124,7 +127,7 @@ export function AudienceBreakdown({
         />
       ) : total === 0 ? (
         <p className="text-foreground-secondary text-sm">
-          {t('audienceBreakdown.theBreakdownFillsInAs')}
+          {t('studio:audienceBreakdown.theBreakdownFillsInAs')}
         </p>
       ) : (
         <div

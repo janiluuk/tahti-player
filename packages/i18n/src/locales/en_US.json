@@ -6336,11 +6336,6 @@
       "howFarIntoATrack": "How far into a track listeners got: the share still listening at each tenth of it.",
       "shareStillListeningByOf": "Share still listening by % of track"
     },
-    "audienceBreakdown": {
-      "theBreakdownFillsInAs": "The breakdown fills in as people listen.",
-      "audience": "Audience",
-      "ignoreBotTraffic": "Ignore bot traffic"
-    },
     "myRadioStations": {
       "stationName": "Station name",
       "streamUrl": "Stream URL",
@@ -6929,13 +6924,6 @@
       "djSet": "DJ set",
       "showSeries": "Show series"
     },
-    "audienceBreakdownMore": {
-      "browser": "Browser",
-      "osVersions": "OS versions",
-      "deviceType": "Device type",
-      "deviceCompany": "Device company",
-      "listenedOn": "Listened on"
-    },
     "governanceView": {
       "discussions": "Discussions",
       "featureRequests": "Feature requests",
@@ -7229,9 +7217,6 @@
     },
     "studioStashViewLabels": {
       "editTitle": "Edit {{title}}"
-    },
-    "audienceBreakdownLabels": {
-      "sharesOfListensInThis": "Shares of listens in this period. Names with fewer than {{minBucket}} listens are grouped as Other."
     },
     "socialOAuthPlatformLabels": {
       "disconnectName": "Disconnect {{name}}?"
