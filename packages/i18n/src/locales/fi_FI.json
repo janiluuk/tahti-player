@@ -3428,14 +3428,6 @@
       "removeTitle": "Poistetaanko kohde?",
       "removeDescription": "Tämä poistaa tallennetun stream-avaimen."
     },
-    "studioBranding": {
-      "replaceGalleryTitle": "Korvataanko kaikki {{count}} nykyistä galleriakuvaa?",
-      "replaceGalleryDescription": "Tämä lataus korvaa jokaisen nykyisen galleriakuvan.",
-      "replaceConfirm": "Korvaa",
-      "removeImageTitle": "Poistetaanko tämä kuva galleriasta?",
-      "removeImageDescription": "Se ei enää näy julkisessa press kitissäsi eikä ladattavassa zipissä.",
-      "removeImageConfirm": "Poista kuva"
-    },
     "loadErrors": {
       "couldNotLoadYourSubmissions": "Ehdotuksiasi ei voitu ladata",
       "couldNotLoadYourLibrary": "Kirjastoasi ei voitu ladata",
@@ -6391,13 +6383,6 @@
       "managerDescription": "Lisää kanavatunnuksia, lyhyitä spiikkejä ja tiedotteita ja valitse, milloin ne soivat automaattiohjelmassa.",
       "uploadAudio": "Lataa ääni",
       "recordVoice": "Nauhoita spiikki"
-    },
-    "studioBrandingView": {
-      "signInToDesignYour": "Kirjaudu sisään suunnitellaksesi julkista kanavaasi.",
-      "channelDesigner": "Kanavan suunnittelu",
-      "programmeTitle": "Kanavan ohjelma",
-      "programmeHint": "Mitä kanavallasi soi automaattisesti silloin, kun et ole livessä, asetetaan Kanavan asetuksissa.",
-      "openProgramme": "Avaa kanavan ohjelma"
     },
     "listenerLoyalty": {
       "listenerLoyalty": "Kuuntelijoiden sitoutuminen",

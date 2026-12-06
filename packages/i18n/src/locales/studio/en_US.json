@@ -1851,5 +1851,20 @@
     "earningsDescription": "Subscribers, orders, payouts, grants and the Stripe account.",
     "grantAppealTitle": "Appeal a download flag",
     "grantAppealDescription": "Answer a flag on your downloads and follow the board's decision."
+  },
+  "studioBranding": {
+    "replaceGalleryTitle": "Replace all {{count}} existing gallery images?",
+    "replaceGalleryDescription": "This upload replaces every current gallery photo.",
+    "replaceConfirm": "Replace",
+    "removeImageTitle": "Remove this image from your gallery?",
+    "removeImageDescription": "It will no longer appear in your public press kit or the downloadable zip.",
+    "removeImageConfirm": "Remove image"
+  },
+  "studioBrandingView": {
+    "signInToDesignYour": "Sign in to design your public channel.",
+    "channelDesigner": "Channel Designer",
+    "programmeTitle": "Channel program",
+    "programmeHint": "What your channel plays automatically when you are not live is set in Channel settings.",
+    "openProgramme": "Open the channel program"
   }
 }

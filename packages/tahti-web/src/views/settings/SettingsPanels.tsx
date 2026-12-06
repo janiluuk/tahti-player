@@ -1,6 +1,6 @@
 import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
 
-import { useTranslation } from '@tahti-player/i18n';
+import { loadStudioNamespace, useTranslation } from '@tahti-player/i18n';
 import { Loader } from '@tahti-player/ui';
 
 import { getNativeLibrary } from '../../lib/nativeLibrary';
@@ -25,7 +25,10 @@ const SettingsNotificationsPanel = lazyNamed(
   'SettingsNotificationsPanel',
 );
 const ArtistPanel = lazyNamed(
-  () => import('./panels/ArtistPanel'),
+  () =>
+    Promise.all([import('./panels/ArtistPanel'), loadStudioNamespace()]).then(
+      ([module]) => module,
+    ),
   'ArtistPanel',
 );
 const PlaybackSettingsPanel = lazyNamed(

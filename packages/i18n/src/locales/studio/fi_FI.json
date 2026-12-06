@@ -1851,5 +1851,20 @@
     "earningsDescription": "Tilaajat, tilaukset, maksut, apurahat ja Stripe-tili.",
     "grantAppealTitle": "Valita latausmerkinnästä",
     "grantAppealDescription": "Vastaa latauksiasi koskevaan merkintään ja seuraa hallituksen päätöstä."
+  },
+  "studioBranding": {
+    "replaceGalleryTitle": "Korvataanko kaikki {{count}} nykyistä galleriakuvaa?",
+    "replaceGalleryDescription": "Tämä lataus korvaa jokaisen nykyisen galleriakuvan.",
+    "replaceConfirm": "Korvaa",
+    "removeImageTitle": "Poistetaanko tämä kuva galleriasta?",
+    "removeImageDescription": "Se ei enää näy julkisessa press kitissäsi eikä ladattavassa zipissä.",
+    "removeImageConfirm": "Poista kuva"
+  },
+  "studioBrandingView": {
+    "signInToDesignYour": "Kirjaudu sisään suunnitellaksesi julkista kanavaasi.",
+    "channelDesigner": "Kanavan suunnittelu",
+    "programmeTitle": "Kanavan ohjelma",
+    "programmeHint": "Mitä kanavallasi soi automaattisesti silloin, kun et ole livessä, asetetaan Kanavan asetuksissa.",
+    "openProgramme": "Avaa kanavan ohjelma"
   }
 }
