@@ -28,7 +28,7 @@ function StatusPill({ ok, label }: { ok: boolean; label: string }) {
 }
 
 export function StudioStripeView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [connect, setConnect] = useState<FanConnectStatus | null>(null);
   const [payouts, setPayouts] = useState<FanPayoutStats | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -50,7 +50,7 @@ export function StudioStripeView() {
     <StudioGate requireChannel={false}>
       <div className="studio-page-layout mx-auto flex max-w-3xl flex-col gap-4 px-1 py-2">
         <ViewShell
-          title={t('studioStripe.stripe')}
+          title={t('studio:studioStripe.stripe')}
           classes={{ root: 'px-0 pt-0' }}
         >
           {message ? (
@@ -60,14 +60,14 @@ export function StudioStripeView() {
           ) : null}
 
           {!ready ? (
-            <PageLoading label={t('loading.loadingStripe')} />
+            <PageLoading label={t('studio:loading.loadingStripe')} />
           ) : !enabled ? (
             <StudioPanel
-              title={t('studioStripe.stripeIsNotEnabled')}
-              description={t('studioStripe.thisDashboardIsOnlyAdded')}
+              title={t('studio:studioStripe.stripeIsNotEnabled')}
+              description={t('studio:studioStripe.thisDashboardIsOnlyAdded')}
             >
               <p className="text-foreground-secondary text-sm">
-                {t('studioStripe.fanSubOrdersStillAppear')}
+                {t('studio:studioStripe.fanSubOrdersStillAppear')}
               </p>
               <ButtonLink
                 to="/studio/audience"
@@ -75,15 +75,17 @@ export function StudioStripeView() {
                 variant="secondary"
                 className="mt-3"
               >
-                {t('studioStripe.backToAudience')}
+                {t('studio:studioStripe.backToAudience')}
               </ButtonLink>
             </StudioPanel>
           ) : (
             <>
               {connect ? (
                 <StudioPanel
-                  title={t('studioStripe.payoutAccount')}
-                  description={t('studioStripe.stripeConnectMustBePayments')}
+                  title={t('studio:studioStripe.payoutAccount')}
+                  description={t(
+                    'studio:studioStripe.stripeConnectMustBePayments',
+                  )}
                 >
                   <div
                     data-tour-id="stripe-status"
@@ -92,23 +94,23 @@ export function StudioStripeView() {
                   >
                     <StatusPill
                       ok={connect.stripeConfigured}
-                      label={t('studioStripe.stripeOn')}
+                      label={t('studio:studioStripe.stripeOn')}
                     />
                     <StatusPill
                       ok={Boolean(connect.accountId)}
-                      label={t('studioStripe.accountConnected')}
+                      label={t('studio:studioStripe.accountConnected')}
                     />
                     <StatusPill
                       ok={connect.detailsSubmitted}
-                      label={t('studioStripe.detailsSubmitted')}
+                      label={t('studio:studioStripe.detailsSubmitted')}
                     />
                     <StatusPill
                       ok={connect.chargesEnabled}
-                      label={t('studioStripe.chargesEnabled')}
+                      label={t('studio:studioStripe.chargesEnabled')}
                     />
                     <StatusPill
                       ok={connect.paymentsReady}
-                      label={t('studioStripe.paymentsReady')}
+                      label={t('studio:studioStripe.paymentsReady')}
                     />
                   </div>
 
@@ -146,7 +148,7 @@ export function StudioStripeView() {
                           aria-hidden
                           className="mr-1.5 shrink-0"
                         />
-                        {t('studioStripe.startResumeOnboarding')}
+                        {t('studio:studioStripe.startResumeOnboarding')}
                       </Button>
                     ) : null}
                     {connect.accountId ? (
@@ -173,7 +175,7 @@ export function StudioStripeView() {
                           });
                         }}
                       >
-                        {t('studioStripe.openStripeExpressDashboard')}
+                        {t('studio:studioStripe.openStripeExpressDashboard')}
                       </Button>
                     ) : null}
                   </div>
@@ -182,8 +184,8 @@ export function StudioStripeView() {
 
               {payouts ? (
                 <StudioPanel
-                  title={t('studioStripe.chargesThroughStripe')}
-                  description={t('studioStripe.theSameFanSubOrders')}
+                  title={t('studio:studioStripe.chargesThroughStripe')}
+                  description={t('studio:studioStripe.theSameFanSubOrders')}
                 >
                   <div data-tour-id="stripe-charges">
                     <FanSubscriptionStats
@@ -195,12 +197,12 @@ export function StudioStripeView() {
               ) : null}
 
               <p className="text-foreground-secondary text-xs">
-                {t('studioMoneyText.stripePayoutSchedule')}{' '}
+                {t('studio:studioMoneyText.stripePayoutSchedule')}{' '}
                 <Link
                   to="/studio/audience"
                   className="text-foreground underline underline-offset-2"
                 >
-                  {t('studioStripe.orderFlowAndGrantsLive')}
+                  {t('studio:studioStripe.orderFlowAndGrantsLive')}
                 </Link>
                 .
               </p>

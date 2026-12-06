@@ -31,7 +31,7 @@ export function NewReleaseTrackUploadDialog({
     patch: Pick<StudioReleaseTrack, 'sourceKey' | 'status'>,
   ) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [title, setTitle] = useState('');
   const [file, setFile] = useState<File | null>(null);
   const [creating, setCreating] = useState(false);
@@ -79,9 +79,11 @@ export function NewReleaseTrackUploadDialog({
 
   return (
     <Dialog.Root isOpen={isOpen} onClose={close}>
-      <Dialog.Title>{t('library.uploadNewReleaseTrackTitle')}</Dialog.Title>
+      <Dialog.Title>
+        {t('studio:library.uploadNewReleaseTrackTitle')}
+      </Dialog.Title>
       <Dialog.Description>
-        {t('library.uploadNewReleaseTrackDescription')}
+        {t('studio:library.uploadNewReleaseTrackDescription')}
       </Dialog.Description>
       <form
         onSubmit={(event) => {
@@ -93,8 +95,8 @@ export function NewReleaseTrackUploadDialog({
           <FilePicker
             labels={{
               title: t('library.audioFile'),
-              description: t('library.releaseAudioFormats'),
-              browse: t('library.chooseAudioFileBrowse'),
+              description: t('studio:library.releaseAudioFormats'),
+              browse: t('studio:library.chooseAudioFileBrowse'),
             }}
             accept={RELEASE_TRACK_AUDIO_TYPES.join(',')}
             disabled={busy}
@@ -111,7 +113,7 @@ export function NewReleaseTrackUploadDialog({
             }}
           />
           <Input
-            label={t('library.releaseTrackTitle')}
+            label={t('studio:library.releaseTrackTitle')}
             value={title}
             disabled={busy}
             onChange={(event) => setTitle(event.target.value)}

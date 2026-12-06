@@ -50,7 +50,7 @@ function stashTracks(sounds: StudioSound[]): StudioSound[] {
 
 function stashTrackPills(
   item: StudioSound,
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'studio']>,
 ): LibraryMetaPill[] {
   const status = libraryStatusPill(item.status, t);
   return [
@@ -64,26 +64,26 @@ function stashTrackPills(
 }
 
 function ListenerStash({ embedded }: { embedded: boolean }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   return (
     <div className="studio-page-layout mx-auto flex max-w-4xl flex-col gap-6 px-1 py-2">
       {!embedded ? <LibrarySectionTabs active="stash" /> : null}
       {!embedded ? (
         <ViewShell
-          title={t('studioStash.title')}
+          title={t('studio:studioStash.title')}
           classes={{ root: 'px-0 pt-0' }}
         >
           <StudioPanel
-            title={t('studioStash.filesTitle')}
-            description={t('studioStash.filesDescription')}
+            title={t('studio:studioStash.filesTitle')}
+            description={t('studio:studioStash.filesDescription')}
           >
             <StashFilesPanel filesOnly />
           </StudioPanel>
         </ViewShell>
       ) : (
         <StudioPanel
-          title={t('studioStash.filesTitle')}
-          description={t('studioStash.filesDescription')}
+          title={t('studio:studioStash.filesTitle')}
+          description={t('studio:studioStash.filesDescription')}
         >
           <StashFilesPanel filesOnly />
         </StudioPanel>
@@ -93,7 +93,7 @@ function ListenerStash({ embedded }: { embedded: boolean }) {
 }
 
 export function StudioStashView({ embedded = false }: { embedded?: boolean }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const user = useAuthStore((s) => s.user);
   const hydrated = useAuthStore((s) => s.hydrated);
   const profileLoaded = useAuthStore((s) => s.profileLoaded);
@@ -115,16 +115,16 @@ export function StudioStashView({ embedded = false }: { embedded?: boolean }) {
   const items = data ?? NO_SOUNDS;
 
   if (!hydrated) {
-    return <PageLoading label={t('studioStash.loadingSession')} />;
+    return <PageLoading label={t('studio:studioStash.loadingSession')} />;
   }
 
   if (!user) {
     return (
       <PageGate
-        page={embedded ? null : t('studioStash.title')}
+        page={embedded ? null : t('studio:studioStash.title')}
         icon={<Lock size={40} className="opacity-40" />}
-        title={t('studioStash.title')}
-        description={t('studioStash.gateDescription')}
+        title={t('studio:studioStash.title')}
+        description={t('studio:studioStash.gateDescription')}
         action={
           <Button onClick={() => openAuth('login')}>
             {t('actions.signIn')}
@@ -135,7 +135,7 @@ export function StudioStashView({ embedded = false }: { embedded?: boolean }) {
   }
 
   if (!profileLoaded) {
-    return <PageLoading label={t('studioStash.loadingAccount')} />;
+    return <PageLoading label={t('studio:studioStash.loadingAccount')} />;
   }
 
   if (!hasStudioAccess(user)) {
@@ -147,15 +147,15 @@ export function StudioStashView({ embedded = false }: { embedded?: boolean }) {
       selectedIndex={tab === 'files' ? 1 : 0}
       onChange={(index) => setTab(index === 1 ? 'files' : 'all')}
     >
-      <Tabs.List aria-label={t('studioStash.sectionsAria')}>
+      <Tabs.List aria-label={t('studio:studioStash.sectionsAria')}>
         <Tabs.Tab>
           <TabLabel icon={<ArchiveIcon size={14} />}>
-            {t('studioStash.allStash')}
+            {t('studio:studioStash.allStash')}
           </TabLabel>
         </Tabs.Tab>
         <Tabs.Tab>
           <TabLabel icon={<FolderInputIcon size={14} />}>
-            {t('studioStash.moveToStash')}
+            {t('studio:studioStash.moveToStash')}
           </TabLabel>
         </Tabs.Tab>
       </Tabs.List>
@@ -167,25 +167,25 @@ export function StudioStashView({ embedded = false }: { embedded?: boolean }) {
       <StashFilesPanel />
     ) : (
       <StudioPanel
-        title={t('studioStash.tracksTitle')}
-        description={t('studioStash.tracksDescription')}
+        title={t('studio:studioStash.tracksTitle')}
+        description={t('studio:studioStash.tracksDescription')}
       >
         {itemsLoading ? (
-          <PageLoading label={t('studioStash.loading')} />
+          <PageLoading label={t('studio:studioStash.loading')} />
         ) : loadError && items.length === 0 ? (
           <PageError
-            title={t('studioStash.loadError')}
+            title={t('studio:studioStash.loadError')}
             description={loadError}
             onRetry={retry}
           />
         ) : items.length === 0 ? (
           <PageEmpty
-            title={t('studioStash.emptyTitle')}
-            description={t('studioStash.emptyDescription')}
+            title={t('studio:studioStash.emptyTitle')}
+            description={t('studio:studioStash.emptyDescription')}
             className="mt-4"
             action={
               <ButtonLink to="/studio/upload" variant="secondary">
-                {t('studioStash.uploadTrack')}
+                {t('studio:studioStash.uploadTrack')}
               </ButtonLink>
             }
           />
@@ -215,7 +215,7 @@ export function StudioStashView({ embedded = false }: { embedded?: boolean }) {
                   </div>
                   <EditIconButton
                     variant="text"
-                    label={t('studioStashViewLabels.editTitle', {
+                    label={t('studio:studioStashViewLabels.editTitle', {
                       title: item.title,
                     })}
                     onClick={() => setEditingId(item.id)}
@@ -236,7 +236,7 @@ export function StudioStashView({ embedded = false }: { embedded?: boolean }) {
           <>
             {tabs}
             <ViewShell
-              title={t('studioStash.title')}
+              title={t('studio:studioStash.title')}
               classes={{ root: 'px-0 pt-0' }}
             >
               {content}

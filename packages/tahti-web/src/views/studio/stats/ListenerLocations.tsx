@@ -23,7 +23,7 @@ export function ListenerLocations({
 }: {
   window: Omit<StatsAudienceWindow, 'includeBots'>;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [locations, setLocations] = useState<StatsLocations | null>(null);
   const [failed, setFailed] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
@@ -50,7 +50,7 @@ export function ListenerLocations({
   if (failed) {
     return (
       <PageError
-        title={t('loadErrors.couldNotLoadListenerLocations')}
+        title={t('studio:loadErrors.couldNotLoadListenerLocations')}
         onRetry={() => setReloadKey((key) => key + 1)}
       />
     );
@@ -66,7 +66,7 @@ export function ListenerLocations({
       data-testid="stats-locations"
     >
       <ShareList
-        title={t('listenerLocations.countries')}
+        title={t('studio:listenerLocations.countries')}
         items={locations.countries.map((location) => ({
           id: location.name,
           label: countryLabel(location),
@@ -75,10 +75,10 @@ export function ListenerLocations({
             <span>{flagEmoji(location.countryCode)}</span>
           ) : undefined,
         }))}
-        emptyLabel={t('listenerLocationsBatch32.countriesEmpty')}
+        emptyLabel={t('studio:listenerLocationsBatch32.countriesEmpty')}
       />
       <ShareList
-        title={t('listenerLocations.cities')}
+        title={t('studio:listenerLocations.cities')}
         items={locations.cities.map((location) => ({
           id: `${location.countryCode ?? ''}-${location.name}`,
           label: location.name,
@@ -87,7 +87,7 @@ export function ListenerLocations({
             <span>{flagEmoji(location.countryCode)}</span>
           ) : undefined,
         }))}
-        emptyLabel={t('listenerLocationsBatch32.citiesEmpty', {
+        emptyLabel={t('studio:listenerLocationsBatch32.citiesEmpty', {
           count: minBucket,
         })}
       />

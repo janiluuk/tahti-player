@@ -35,7 +35,7 @@ export function NewsletterSubscriberStats() {
     return (
       <StudioPanel title={t('studio:newsletterSubscriberStats.subscribers')}>
         <PageError
-          title={t('loadErrors.couldnTLoadSubscriberStats')}
+          title={t('studio:loadErrors.couldnTLoadSubscriberStats')}
           description={error}
           onRetry={() => setAttempt((n) => n + 1)}
         />

@@ -171,9 +171,9 @@ export function StudioRevenueView() {
                 <StudioPanel title={t('studio:studioRevenue2.payments')}>
                   <PageEmpty
                     data-testid="revenue-stripe-disconnected"
-                    title={t('empties.stripeIsNotConnected')}
+                    title={t('studio:empties.stripeIsNotConnected')}
                     description={t(
-                      'empties.connectStripeBeforeFanSubscriptionsTrack',
+                      'studio:empties.connectStripeBeforeFanSubscriptionsTrack',
                     )}
                     action={
                       <ButtonLink to="/studio/stripe">

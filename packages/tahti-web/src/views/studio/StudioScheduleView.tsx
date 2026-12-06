@@ -78,7 +78,7 @@ export function StudioScheduleView() {
                 onClick={() => form.setEditorOpen(true)}
               >
                 <CreateActionLabel
-                  label={t('uxFollowupsStudio.scheduleBroadcast')}
+                  label={t('studio:uxFollowupsStudio.scheduleBroadcast')}
                 />
               </Button>
             ) : (
@@ -178,9 +178,12 @@ function ScheduleBroadcasts({
                       <p className="truncate text-sm font-semibold">
                         {show.title}
                         {show.episodeNumber != null
-                          ? t('studioStringsBatch37.episodeNumberSuffix', {
-                              number: show.episodeNumber,
-                            })
+                          ? t(
+                              'studio:studioStringsBatch37.episodeNumberSuffix',
+                              {
+                                number: show.episodeNumber,
+                              },
+                            )
                           : ''}
                       </p>
                       <p className="text-foreground-secondary text-xs">

@@ -46,11 +46,11 @@ export function SignalPanel({ state }: { state: GoLiveState }) {
   } = state;
 
   const title = reconnecting
-    ? t('goLivePage.encoder.reconnectingTitle')
+    ? t('studio:goLivePage.encoder.reconnectingTitle')
     : isBroadcastLive
-      ? t('goLivePage.encoder.onAirTitle')
+      ? t('studio:goLivePage.encoder.onAirTitle')
       : rotationPlaying && signalOk
-        ? t('goLivePage.encoder.takeOverTitle')
+        ? t('studio:goLivePage.encoder.takeOverTitle')
         : signalOk
           ? t('studio:signalPanelStates.signalReady')
           : t('studio:signalPanelStates.startYourEncoder');
@@ -60,8 +60,8 @@ export function SignalPanel({ state }: { state: GoLiveState }) {
       title={title}
       description={
         signalOk && !reconnecting
-          ? `${signal?.codec ?? t('goLivePage.encoder.audio')}${signal?.bitrateKbps != null ? ` · ${signal.bitrateKbps} kbps` : ''}`
-          : t('goLivePage.encoder.startStreaming')
+          ? `${signal?.codec ?? t('studio:goLivePage.encoder.audio')}${signal?.bitrateKbps != null ? ` · ${signal.bitrateKbps} kbps` : ''}`
+          : t('studio:goLivePage.encoder.startStreaming')
       }
     >
       <p className="sr-only" role="status" data-testid="signal-announcement">
@@ -73,10 +73,10 @@ export function SignalPanel({ state }: { state: GoLiveState }) {
           className="border-accent-red text-foreground mb-4 rounded-lg border px-3 py-2 text-sm"
         >
           {reconnectDeadline
-            ? t('goLivePage.encoder.reconnectBy', {
+            ? t('studio:goLivePage.encoder.reconnectBy', {
                 time: formatClockTime(reconnectDeadline),
               })
-            : t('goLivePage.encoder.reconnectSoon')}
+            : t('studio:goLivePage.encoder.reconnectSoon')}
         </p>
       ) : null}
       {usage ? <BroadcastUsageMeter usage={usage} /> : null}

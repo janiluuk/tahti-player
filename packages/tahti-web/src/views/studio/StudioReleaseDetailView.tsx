@@ -123,7 +123,7 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
       toast.error(result.error);
       return;
     }
-    toast.success(i18n.t('web:toasts.releaseDeleted'));
+    toast.success(i18n.t('studio:toasts.releaseDeleted'));
     void navigate({ to: '/studio/releases' });
   };
 
@@ -251,7 +251,7 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
                     <SaveButton saving={saving} onClick={() => void save()} />
                   ) : null}
                   <EditIconButton
-                    label={i18n.t('web:actions.editDetails')}
+                    label={i18n.t('studio:actions.editDetails')}
                     editing={detailsExpanded}
                     onClick={() => setDetailsExpanded(!detailsExpanded)}
                   />
@@ -516,7 +516,7 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
                                   onClick={() => setTab('links')}
                                 >
                                   <ListPlusIcon size={16} aria-hidden />
-                                  {t('emptyActions.addTracks')}
+                                  {t('studio:emptyActions.addTracks')}
                                 </Button>
                               }
                             />

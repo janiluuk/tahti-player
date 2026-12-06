@@ -66,7 +66,7 @@ export function createStudioSoundsBulkActions(deps: BulkDeps) {
     }
     const ids = [...deps.selectedIds];
     if (ids.length === 0) {
-      return { error: i18n.t('web:studioStringsBatch37.noSoundsSelected') };
+      return { error: i18n.t('studio:studioStringsBatch37.noSoundsSelected') };
     }
     if (ids.length > STUDIO_SOUND_BULK_MAX_IDS) {
       return {
@@ -88,7 +88,7 @@ export function createStudioSoundsBulkActions(deps: BulkDeps) {
       }
       if (result.tooLarge) {
         deps.setSelectionNotice(
-          i18n.t('web:library.soundsSelectCap', {
+          i18n.t('studio:library.soundsSelectCap', {
             total: result.tooLarge.totalMatched,
           }),
         );
@@ -102,7 +102,7 @@ export function createStudioSoundsBulkActions(deps: BulkDeps) {
       deps.setSelectedIds(new Set(result.data.ids));
       deps.setAllMatchingSelected(true);
       toast.success(
-        i18n.t('web:toasts.soundsSelected', { count: result.data.total }),
+        i18n.t('studio:toasts.soundsSelected', { count: result.data.total }),
       );
     } finally {
       if (seq === deps.requestSeq.current) {
@@ -124,7 +124,9 @@ export function createStudioSoundsBulkActions(deps: BulkDeps) {
           toast.error(result.error);
           return;
         }
-        toast.success(i18n.t('web:toasts.deletedSound', { title: item.title }));
+        toast.success(
+          i18n.t('studio:toasts.deletedSound', { title: item.title }),
+        );
         deps.setSelectedIds((prev) => {
           if (!prev.has(item.id)) {
             return prev;
@@ -136,7 +138,7 @@ export function createStudioSoundsBulkActions(deps: BulkDeps) {
         deps.setAllMatchingSelected(false);
         deps.reload();
       } catch {
-        toast.error(i18n.t('web:toasts.couldNotDeleteTrack'));
+        toast.error(i18n.t('studio:toasts.couldNotDeleteTrack'));
       }
     })();
   };
@@ -163,14 +165,16 @@ export function createStudioSoundsBulkActions(deps: BulkDeps) {
         const failedCount = result.data.failed.length;
         if (failedCount > 0) {
           toast.warning(
-            i18n.t('web:toasts.deletedSoundsPartial', {
+            i18n.t('studio:toasts.deletedSoundsPartial', {
               deleted: result.data.deleted,
               failed: failedCount,
             }),
           );
         } else {
           toast.success(
-            i18n.t('web:toasts.deletedSounds', { count: result.data.deleted }),
+            i18n.t('studio:toasts.deletedSounds', {
+              count: result.data.deleted,
+            }),
           );
         }
         deps.clearSelection();
@@ -206,14 +210,16 @@ export function createStudioSoundsBulkActions(deps: BulkDeps) {
         const failedCount = result.data.failed.length;
         if (failedCount > 0) {
           toast.warning(
-            i18n.t('web:toasts.updatedSoundsPartial', {
+            i18n.t('studio:toasts.updatedSoundsPartial', {
               updated: result.data.updated,
               failed: failedCount,
             }),
           );
         } else {
           toast.success(
-            i18n.t('web:toasts.updatedSounds', { count: result.data.updated }),
+            i18n.t('studio:toasts.updatedSounds', {
+              count: result.data.updated,
+            }),
           );
         }
         deps.setBulkEditOpen(false);
@@ -307,21 +313,21 @@ export function createStudioSoundsBulkActions(deps: BulkDeps) {
         const result = await backfillStudioSoundCovers();
         if (!result.ok) {
           toast.error(
-            result.error || i18n.t('web:library.coversBackfillError'),
+            result.error || i18n.t('studio:library.coversBackfillError'),
           );
           return;
         }
         if (result.data.assigned === 0) {
-          toast.message(i18n.t('web:library.coversBackfillNone'));
+          toast.message(i18n.t('studio:library.coversBackfillNone'));
         } else {
           const { fromProvider, fromPresets } = result.data;
           toast.success(
-            i18n.t('web:library.coversBackfillDone', {
+            i18n.t('studio:library.coversBackfillDone', {
               count: result.data.assigned,
             }),
             fromProvider !== undefined && fromPresets !== undefined
               ? {
-                  description: i18n.t('web:library.coversBackfillSources', {
+                  description: i18n.t('studio:library.coversBackfillSources', {
                     provider: fromProvider,
                     presets: fromPresets,
                   }),

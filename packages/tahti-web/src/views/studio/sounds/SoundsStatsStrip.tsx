@@ -3,22 +3,25 @@ import { Button } from '@tahti-player/ui';
 
 import type { StudioSoundsState } from './useStudioSoundsState';
 
-function formatDuration(totalSec: number, t: TFunction<'web'>): string {
+function formatDuration(
+  totalSec: number,
+  t: TFunction<['web', 'studio']>,
+): string {
   if (totalSec <= 0) {
-    return t('library.soundsDurationMin', { minutes: 0 });
+    return t('studio:library.soundsDurationMin', { minutes: 0 });
   }
   const hours = Math.floor(totalSec / 3600);
   const minutes = Math.round((totalSec % 3600) / 60);
   if (hours <= 0) {
-    return t('library.soundsDurationMin', { minutes });
+    return t('studio:library.soundsDurationMin', { minutes });
   }
   return minutes > 0
-    ? t('library.soundsDurationHoursMin', { hours, minutes })
-    : t('library.soundsDurationHours', { hours });
+    ? t('studio:library.soundsDurationHoursMin', { hours, minutes })
+    : t('studio:library.soundsDurationHours', { hours });
 }
 
 export function SoundsStatsStrip({ state }: { state: StudioSoundsState }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     stats,
     total,
@@ -71,7 +74,7 @@ export function SoundsStatsStrip({ state }: { state: StudioSoundsState }) {
             className="h-auto min-h-0 px-0 py-0 text-sm"
             onClick={() => applyVisibility('public')}
           >
-            {t('library.soundsStripPublic', { count: row.publicCount })}
+            {t('studio:library.soundsStripPublic', { count: row.publicCount })}
           </Button>
           <span aria-hidden>·</span>
           <Button
@@ -81,7 +84,9 @@ export function SoundsStatsStrip({ state }: { state: StudioSoundsState }) {
             className="h-auto min-h-0 px-0 py-0 text-sm"
             onClick={() => applyVisibility('private')}
           >
-            {t('library.soundsStripPrivate', { count: row.privateCount })}
+            {t('studio:library.soundsStripPrivate', {
+              count: row.privateCount,
+            })}
           </Button>
         </>
       ) : null}
@@ -95,7 +100,7 @@ export function SoundsStatsStrip({ state }: { state: StudioSoundsState }) {
             className="h-auto min-h-0 px-0 py-0 text-sm"
             onClick={() => applyStatus('READY')}
           >
-            {t('library.soundsStripReady', { count: row.readyCount })}
+            {t('studio:library.soundsStripReady', { count: row.readyCount })}
           </Button>
         </>
       ) : null}
@@ -109,7 +114,9 @@ export function SoundsStatsStrip({ state }: { state: StudioSoundsState }) {
             className="h-auto min-h-0 px-0 py-0 text-sm"
             onClick={() => applyStatus('PROCESSING')}
           >
-            {t('library.soundsStripProcessing', { count: row.processingCount })}
+            {t('studio:library.soundsStripProcessing', {
+              count: row.processingCount,
+            })}
           </Button>
         </>
       ) : null}
@@ -123,7 +130,7 @@ export function SoundsStatsStrip({ state }: { state: StudioSoundsState }) {
             className="h-auto min-h-0 px-0 py-0 text-sm"
             onClick={() => applyStatus('ERROR')}
           >
-            {t('library.soundsStripFailed', { count: row.errorCount })}
+            {t('studio:library.soundsStripFailed', { count: row.errorCount })}
           </Button>
         </>
       ) : null}

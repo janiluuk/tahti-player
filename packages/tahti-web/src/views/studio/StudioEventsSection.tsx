@@ -128,7 +128,7 @@ export function StudioEventsSection() {
               <EditIconLink
                 to="/studio/events/$eventId/edit"
                 params={{ eventId: event.id }}
-                label={t('actions.editNamed', { name: event.title })}
+                label={t('studio:actions.editNamed', { name: event.title })}
                 variant="text"
               />
               <Button
@@ -202,12 +202,12 @@ export function StudioEventsSection() {
           },
           {
             id: 'invites',
-            label: t('events.invites'),
+            label: t('studio:events.invites'),
             icon: <MailIcon size={14} />,
             content: (
               <StudioPanel
-                title={t('events.invitesTitle')}
-                description={t('events.invitesDescription')}
+                title={t('studio:events.invitesTitle')}
+                description={t('studio:events.invitesDescription')}
               >
                 <EventInvitesPanel />
               </StudioPanel>
@@ -239,7 +239,9 @@ export function StudioEventsSection() {
               toast.error(result.error);
               return;
             }
-            toast.success(t('toasts.eventRemoved', { title: event.title }));
+            toast.success(
+              t('studio:toasts.eventRemoved', { title: event.title }),
+            );
             reload();
           });
         }}

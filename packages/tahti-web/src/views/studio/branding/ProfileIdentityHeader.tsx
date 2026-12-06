@@ -30,7 +30,7 @@ export function ProfileIdentityHeader({
   profile: ProfileFields;
   setProfile: Dispatch<SetStateAction<ProfileFields | null>>;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [backdropOpen, setBackdropOpen] = useState(false);
   const [avatarOpen, setAvatarOpen] = useState(false);
   const { handleAvatarChange, removeAvatar } = useProfileAvatar(setProfile);
@@ -41,12 +41,12 @@ export function ProfileIdentityHeader({
     avatarUrl,
     avatarTheme: profile.avatarTheme,
   });
-  const changeBackdrop = t('profileHeader.changeBackdrop');
-  const changeAvatar = t('profileHeader.changeProfilePicture');
+  const changeBackdrop = t('studio:profileHeader.changeBackdrop');
+  const changeAvatar = t('studio:profileHeader.changeProfilePicture');
 
   return (
     <section
-      aria-label={t('profileHeader.label')}
+      aria-label={t('studio:profileHeader.label')}
       data-testid="profile-identity-header"
       className="relative pb-14 sm:pb-18"
     >
@@ -57,7 +57,7 @@ export function ProfileIdentityHeader({
         {backdropUrl ? (
           <MediaArtwork
             src={backdropUrl}
-            alt={t('studioStringsBatch37.currentProfileBackdrop')}
+            alt={t('studio:studioStringsBatch37.currentProfileBackdrop')}
             seed={`${profile.username}-backdrop`}
           />
         ) : (
@@ -65,7 +65,7 @@ export function ProfileIdentityHeader({
             placeholder={
               <span className="text-foreground-secondary flex flex-col items-center gap-1 text-sm">
                 <ImageIcon size={28} aria-hidden />
-                {t('profileBackdropSectionStates.addABackdrop')}
+                {t('studio:profileBackdropSectionStates.addABackdrop')}
               </span>
             }
           />

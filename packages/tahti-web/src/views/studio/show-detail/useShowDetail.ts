@@ -99,7 +99,7 @@ export function useShowDetail(id: string) {
             ? err.message
             : i18n.t('studio:useShowDetailLeftovers.couldNotLoadShow'),
         );
-        toast.error(i18n.t('web:toasts.couldNotLoadShow'));
+        toast.error(i18n.t('studio:toasts.couldNotLoadShow'));
       })
       .finally(() => setLoaded(true));
     fetchEpisodesForShow(id)
@@ -114,7 +114,7 @@ export function useShowDetail(id: string) {
             ? err.message
             : i18n.t('studio:useShowDetailLeftovers.couldNotLoadEpisodes'),
         );
-        toast.error(i18n.t('web:toasts.couldNotLoadEpisodes'));
+        toast.error(i18n.t('studio:toasts.couldNotLoadEpisodes'));
       });
     const from = new Date().toISOString();
     const to = new Date(Date.now() + 14 * 24 * 3600_000).toISOString();
@@ -207,7 +207,7 @@ export function useShowDetail(id: string) {
       setNextEpisodeNumberDraft(r.data.nextEpisodeNumber);
       setThumbnailFile(null);
       setBackdropFile(null);
-      toast.success(i18n.t('web:toasts.showDetailsSaved'));
+      toast.success(i18n.t('studio:toasts.showDetailsSaved'));
     } catch (error) {
       toast.error(
         error instanceof Error
@@ -269,7 +269,7 @@ export function useShowDetail(id: string) {
       return;
     }
     if (source === 'upload' && !file) {
-      toast.error(i18n.t('web:toasts.chooseAudioFileToUpload'));
+      toast.error(i18n.t('studio:toasts.chooseAudioFileToUpload'));
       return;
     }
     setBusy(true);
@@ -311,7 +311,7 @@ export function useShowDetail(id: string) {
         params: { episodeId: ep.data.id },
       });
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotCreateEpisode'));
+      toast.error(i18n.t('studio:toasts.couldNotCreateEpisode'));
     } finally {
       setBusy(false);
     }

@@ -45,7 +45,7 @@ export function DownloadGatesPanel() {
   if (loading) {
     return (
       <StudioPanel title={t('studio:downloadGates.downloadGates')}>
-        <PageLoading label={t('loading.loadingDownloadGates')} />
+        <PageLoading label={t('studio:loading.loadingDownloadGates')} />
       </StudioPanel>
     );
   }
@@ -54,7 +54,7 @@ export function DownloadGatesPanel() {
     return error ? (
       <StudioPanel title={t('studio:downloadGates.downloadGates')}>
         <PageError
-          title={t('loadErrors.couldNotLoadDownloadGates')}
+          title={t('studio:loadErrors.couldNotLoadDownloadGates')}
           description={error}
           onRetry={retry}
         />
@@ -99,8 +99,8 @@ export function DownloadGatesPanel() {
       </div>
       {stats.items.length === 0 ? (
         <PageEmpty
-          title={t('empties.noGatedTracks')}
-          description={t('empties.turnOnAFollowOrRepost')}
+          title={t('studio:empties.noGatedTracks')}
+          description={t('studio:empties.turnOnAFollowOrRepost')}
         />
       ) : (
         <HorizontalScroll

@@ -18,7 +18,7 @@ export function UpcomingShowsSection({ state }: { state: StudioHomeState }) {
     return (
       <Group title={t('studio:upcomingShowsSection.upcomingShows')}>
         <PageError
-          title={t('loadErrors.couldNotLoadUpcomingShows')}
+          title={t('studio:loadErrors.couldNotLoadUpcomingShows')}
           description={scheduleError}
           onRetry={reloadOverview}
         />

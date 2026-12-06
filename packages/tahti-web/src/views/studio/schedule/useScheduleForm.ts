@@ -106,7 +106,7 @@ export function useScheduleForm() {
         }),
       )
       .catch(() => {
-        toast.error(i18n.t('web:toasts.couldNotLoadSchedule'));
+        toast.error(i18n.t('studio:toasts.couldNotLoadSchedule'));
         dispatch({ type: 'loadFailed' });
       });
   }, []);
@@ -125,7 +125,7 @@ export function useScheduleForm() {
   const saveRecurringSchedule = async () => {
     const selectedShow = shows.find((show) => show.id === selectedShowId);
     if (!selectedShow || !date || !time || frequencyDays.length === 0) {
-      toast.error(i18n.t('web:toasts.chooseShowDateTimeWeekday'));
+      toast.error(i18n.t('studio:toasts.chooseShowDateTimeWeekday'));
       return;
     }
     setBusy(true);
@@ -142,7 +142,7 @@ export function useScheduleForm() {
       return;
     }
     dispatch({ type: 'showUpdated', show: recurrence.data });
-    toast.success(i18n.t('web:studioStringsBatch37.recurringScheduleSaved'));
+    toast.success(i18n.t('studio:studioStringsBatch37.recurringScheduleSaved'));
   };
 
   const stopRecurringSchedule = async () => {
@@ -163,17 +163,19 @@ export function useScheduleForm() {
       return;
     }
     dispatch({ type: 'recurrenceStopped', show: result.data });
-    toast.success(i18n.t('web:studioStringsBatch37.recurringScheduleStopped'));
+    toast.success(
+      i18n.t('studio:studioStringsBatch37.recurringScheduleStopped'),
+    );
   };
 
   const scheduleEpisode = async () => {
     if (!selectedShowId || !date || !time) {
-      toast.error(i18n.t('web:toasts.chooseShowDateTime'));
+      toast.error(i18n.t('studio:toasts.chooseShowDateTime'));
       return;
     }
     const startAt = fromLocalParts(date, time);
     if (!startAt) {
-      toast.error(i18n.t('web:toasts.chooseValidDateTime'));
+      toast.error(i18n.t('studio:toasts.chooseValidDateTime'));
       return;
     }
     setBusy(true);
@@ -201,9 +203,9 @@ export function useScheduleForm() {
         return;
       }
       dispatch({ type: 'episodeCanceled', id });
-      toast.success(i18n.t('web:toasts.scheduledShowCanceled'));
+      toast.success(i18n.t('studio:toasts.scheduledShowCanceled'));
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotCancelScheduledShow'));
+      toast.error(i18n.t('studio:toasts.couldNotCancelScheduledShow'));
     }
   };
 
@@ -262,7 +264,7 @@ export function useScheduleForm() {
         ),
         title:
           schedule.nextBroadcastNote ??
-          i18n.t('web:studioStringsBatch37.nextLiveSession'),
+          i18n.t('studio:studioStringsBatch37.nextLiveSession'),
       });
     }
     return rows
@@ -281,7 +283,7 @@ export function useScheduleForm() {
   const saveSchedule = async () => {
     const nextBroadcastAt = fromLocalParts(date, time);
     if ((date || time) && !nextBroadcastAt) {
-      toast.error(i18n.t('web:toasts.chooseBothDateAndTime'));
+      toast.error(i18n.t('studio:toasts.chooseBothDateAndTime'));
       return;
     }
     setBusy(true);
@@ -289,7 +291,7 @@ export function useScheduleForm() {
     if (!selectedShow) {
       if (!note.trim()) {
         setBusy(false);
-        toast.error(i18n.t('web:toasts.enterShowNameToCreate'));
+        toast.error(i18n.t('studio:toasts.enterShowNameToCreate'));
         return;
       }
       const created = await createShowSeries({
@@ -329,7 +331,7 @@ export function useScheduleForm() {
       toast.error(result.error);
       return;
     }
-    toast.success(i18n.t('web:toasts.nextBroadcastSaved'));
+    toast.success(i18n.t('studio:toasts.nextBroadcastSaved'));
     dispatch({
       type: 'scheduleSaved',
       schedule: result.data,

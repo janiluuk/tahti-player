@@ -160,7 +160,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
       })
       .catch(() => {
         setCatalogError(t('studio:releaseOpsPanelBatch31.couldNotLoadDetails'));
-        toast.error(i18n.t('web:toasts.couldNotLoadDistributionDetails'));
+        toast.error(i18n.t('studio:toasts.couldNotLoadDistributionDetails'));
       })
       .finally(() => setLoading(false));
   };
@@ -224,9 +224,9 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
         setForm(catalogToForm(r.data));
         setCredits(parseCredits(r.data.credits));
         setChecklist(r.data.checklist);
-        toast.success(i18n.t('web:toasts.catalogSaved'));
+        toast.success(i18n.t('studio:toasts.catalogSaved'));
       })
-      .catch(() => toast.error(i18n.t('web:toasts.couldNotSaveCatalog')))
+      .catch(() => toast.error(i18n.t('studio:toasts.couldNotSaveCatalog')))
       .finally(() => setBusy(false));
   };
 
@@ -251,7 +251,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
       setBilling((prev) => (prev ? { ...prev, paid: true } : prev));
       loadOps();
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotSubmitRevelator'));
+      toast.error(i18n.t('studio:toasts.couldNotSubmitRevelator'));
     } finally {
       setBusy(false);
     }
@@ -265,7 +265,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
     try {
       res = await fetchReleaseExportJson(release.id);
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotExportRelease'));
+      toast.error(i18n.t('studio:toasts.couldNotExportRelease'));
       return;
     } finally {
       setBusy(false);
@@ -282,7 +282,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
       a.download = `release-${release.smartLinkSlug}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      toast.success(i18n.t('web:toasts.exportedJson'));
+      toast.success(i18n.t('studio:toasts.exportedJson'));
       return;
     }
     try {
@@ -293,7 +293,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
       const text =
         mode === 'musicbrainz' ? pack.musicbrainzPrefill : pack.discogsPrefill;
       if (!text) {
-        toast.error(i18n.t('web:toasts.exportMissingPrefill', { mode }));
+        toast.error(i18n.t('studio:toasts.exportMissingPrefill', { mode }));
         return;
       }
       await navigator.clipboard.writeText(text);
@@ -303,7 +303,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
           : t('studio:releaseOpsPanelStates.discogsPrefillCopied'),
       );
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotReadExportPack'));
+      toast.error(i18n.t('studio:toasts.couldNotReadExportPack'));
     }
   };
 
@@ -311,7 +311,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
     <div className="flex flex-col gap-4">
       {catalogError ? (
         <PageError
-          title={t('loadErrors.couldNotLoadTheCatalog')}
+          title={t('studio:loadErrors.couldNotLoadTheCatalog')}
           description={catalogError}
           onRetry={loadOps}
         />
@@ -491,7 +491,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
     <div className="flex flex-col gap-3">
       {billingError ? (
         <PageError
-          title={t('loadErrors.couldNotLoadBilling')}
+          title={t('studio:loadErrors.couldNotLoadBilling')}
           description={billingError}
           onRetry={loadOps}
         />
@@ -534,7 +534,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
             <p className="text-foreground-secondary text-xs">
               {releaseTypeLabel(release.type, t)} ·{' '}
               {releaseStateLabel(release.state, t)} ·{' '}
-              {t('studioReleases.tracksCount', {
+              {t('studio:studioReleases.tracksCount', {
                 count: release._count?.tracks ?? release.tracks?.length ?? 0,
               })}
               {release.upc ? ` · UPC ${release.upc}` : ''}
@@ -580,7 +580,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
         ) : !form ? (
           catalogError ? (
             <PageError
-              title={t('loadErrors.couldNotLoadTheCatalog')}
+              title={t('studio:loadErrors.couldNotLoadTheCatalog')}
               description={catalogError}
               onRetry={loadOps}
             />

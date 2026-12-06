@@ -14,7 +14,7 @@ import { toastWithUndo } from '../../lib/undoToast';
 
 /** Add a new event, or edit an existing one when `eventId` is given. */
 export function StudioEventCreateView({ eventId }: { eventId?: string } = {}) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const editing = eventId !== undefined;
 
@@ -23,7 +23,7 @@ export function StudioEventCreateView({ eventId }: { eventId?: string } = {}) {
     [navigate],
   );
   const onMissing = useCallback(() => {
-    toast.error(i18n.t('web:toasts.eventNotFound'));
+    toast.error(i18n.t('studio:toasts.eventNotFound'));
     void backToList();
   }, [backToList]);
 
@@ -46,8 +46,8 @@ export function StudioEventCreateView({ eventId }: { eventId?: string } = {}) {
         <ViewShell
           title={
             editing
-              ? t('studioEventCreateViewStates.editEvent')
-              : t('studioEventCreateViewStates.addEvent')
+              ? t('studio:studioEventCreateViewStates.editEvent')
+              : t('studio:studioEventCreateViewStates.addEvent')
           }
           classes={{ root: 'px-0 pt-0' }}
         >

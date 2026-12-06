@@ -4,7 +4,7 @@ import { useTranslation } from '@tahti-player/i18n';
 import { Button } from '@tahti-player/ui';
 
 import type { EditList } from '../../../api/studio-types';
-import { webT } from '../../../lib/webT';
+import { studioT } from '../../../lib/webT';
 import { formatClock } from './waveform/draw';
 
 type Range = { start: number; end: number };
@@ -95,7 +95,7 @@ export function RegionList({
               label={range(cut.start, cut.end)}
               onOpen={() => onShowRange(cut)}
               onRemove={() => onRemoveCut(index)}
-              removeLabel={webT()('a11yNamed.removeCut', {
+              removeLabel={studioT()('studio:a11yNamed.removeCut', {
                 range: range(cut.start, cut.end),
               })}
             />
@@ -133,7 +133,7 @@ export function RegionList({
               label={formatClock(marker, PRECISION)}
               onOpen={() => onSeek(marker)}
               onRemove={() => onRemoveMarker(index)}
-              removeLabel={webT()('a11yNamed.removeMarkerAt', {
+              removeLabel={studioT()('studio:a11yNamed.removeMarkerAt', {
                 at: formatClock(marker, PRECISION),
               })}
             />

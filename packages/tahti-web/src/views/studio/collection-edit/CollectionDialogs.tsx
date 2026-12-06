@@ -8,7 +8,7 @@ import { ConfirmDialog } from '../../../components/ConfirmDialog';
 import { CoverArtPickerDialog } from '../../../components/CoverArtPickerDialog';
 import { ImageSlotPreviewDialog } from '../../../components/imageSlot/ImageSlotPreviewDialog';
 import { useImageCrop } from '../../../components/imageSlot/useImageCrop';
-import { webT } from '../../../lib/webT';
+import { studioT } from '../../../lib/webT';
 import { AddTracksDialog } from './AddTracksDialog';
 import type { CollectionEditState } from './useCollectionEditState';
 
@@ -67,7 +67,7 @@ export function CollectionDialogs({
       <AddTracksDialog
         isOpen={addPickerOpen}
         onClose={() => setAddPickerOpen(false)}
-        title={webT()('a11yNamed.addContentTo', {
+        title={studioT()('studio:a11yNamed.addContentTo', {
           name: isAlbumLike ? 'album' : 'collection',
         })}
         sounds={sounds}
@@ -144,7 +144,7 @@ export function CollectionDialogs({
           setPendingRemove(null);
           void removeStudioCollectionItem(slug, id).then((result) => {
             if (result.ok) {
-              toast.success(i18n.t('web:toasts.trackRemoved'));
+              toast.success(i18n.t('studio:toasts.trackRemoved'));
               void refreshItems();
             } else {
               toast.error(result.error);

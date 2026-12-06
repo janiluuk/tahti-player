@@ -14,7 +14,7 @@ export function TrackOrderDialog({
   isOpen: boolean;
   onClose: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const username = useAuthStore((s) => s.user?.username);
 
   const load = useCallback(async () => {
@@ -35,9 +35,9 @@ export function TrackOrderDialog({
   return (
     <ProfileOrderDialog
       isOpen={isOpen}
-      title={t('library.trackOrderTitle')}
-      description={t('library.trackOrderDescription')}
-      empty={t('library.trackOrderEmpty')}
+      title={t('studio:library.trackOrderTitle')}
+      description={t('studio:library.trackOrderDescription')}
+      empty={t('studio:library.trackOrderEmpty')}
       load={load}
       save={reorderPublicTracks}
       onClose={onClose}

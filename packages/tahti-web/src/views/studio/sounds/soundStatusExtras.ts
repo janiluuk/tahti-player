@@ -6,31 +6,31 @@ import { isPinned } from '../../../lib/pinnedTracks';
 
 export function soundStatusExtras(
   item: StudioSound,
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'studio']>,
 ): string {
   const parts: string[] = [];
   if (isPinned(item)) {
-    parts.push(t('library.soundPinned'));
+    parts.push(t('studio:library.soundPinned'));
   }
   if (item.durationSec != null) {
     const totalMinutes = Math.round(item.durationSec / 60);
     parts.push(
       totalMinutes >= 60
-        ? t('library.soundDurationHours', {
+        ? t('studio:library.soundDurationHours', {
             hours: Math.floor(totalMinutes / 60),
             minutes: totalMinutes % 60,
           })
-        : t('library.soundDurationMin', { minutes: totalMinutes }),
+        : t('studio:library.soundDurationMin', { minutes: totalMinutes }),
     );
   }
   if (item.genre) {
     parts.push(`, ${item.genre}`);
   }
   if (item.isPublic === false) {
-    parts.push(t('library.soundPrivate'));
+    parts.push(t('studio:library.soundPrivate'));
   }
   if (item.downloadsEnabled === false) {
-    parts.push(t('library.soundDownloadsOff'));
+    parts.push(t('studio:library.soundDownloadsOff'));
   }
   const embedSrc =
     item.embedProvider && item.embedUri
@@ -38,7 +38,7 @@ export function soundStatusExtras(
       : null;
   if (embedSrc && item.embedProvider) {
     parts.push(
-      t('library.soundVia', {
+      t('studio:library.soundVia', {
         provider: EMBED_PROVIDER_LABEL[item.embedProvider],
       }),
     );

@@ -29,7 +29,7 @@ import { useStudioSoundsState } from './sounds/useStudioSoundsState';
 type SoundsPanelTab = 'sounds' | 'embeds';
 
 export function StudioSoundsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as {
     tab?: string;
@@ -85,7 +85,7 @@ export function StudioSoundsView() {
   const soundsBody =
     loadError && items.length > 0 ? (
       <PageErrorBanner
-        title={t('library.soundsRefreshError')}
+        title={t('studio:library.soundsRefreshError')}
         description={loadError}
         onRetry={reload}
       />
@@ -95,23 +95,23 @@ export function StudioSoundsView() {
     <PageLoading label={t('settingsBody.loading')} />
   ) : loadError && items.length === 0 ? (
     <PageError
-      title={t('library.soundsLoadError')}
+      title={t('studio:library.soundsLoadError')}
       description={loadError}
       onRetry={reload}
     />
   ) : filtersActive && total === 0 ? (
     <PageEmpty
-      title={t('library.soundsNoMatch')}
+      title={t('studio:library.soundsNoMatch')}
       action={
         <Button size="sm" variant="secondary" onClick={clearFilters}>
-          {t('library.clearFilters')}
+          {t('studio:library.clearFilters')}
         </Button>
       }
     />
   ) : filtered.length === 0 ? (
     <PageEmpty
-      title={t('library.soundsEmptyTitle')}
-      description={t('library.soundsEmptyDescription')}
+      title={t('studio:library.soundsEmptyTitle')}
+      description={t('studio:library.soundsEmptyDescription')}
       action={<AddToMusicActions align="center" uploadTo="/studio/upload" />}
     />
   ) : (
@@ -127,7 +127,9 @@ export function StudioSoundsView() {
             disabled={loadingMore}
             onClick={loadMore}
           >
-            {loadingMore ? t('settingsBody.loading') : t('actions.loadMore')}
+            {loadingMore
+              ? t('settingsBody.loading')
+              : t('studio:actions.loadMore')}
           </Button>
         </div>
       ) : null}
@@ -147,13 +149,13 @@ export function StudioSoundsView() {
             >
               <AddToMusicActions onUploaded={reload} />
               <OverflowMenu
-                label={t('library.moreTrackActions')}
+                label={t('studio:library.moreTrackActions')}
                 items={[
                   {
                     id: 'covers',
                     label: state.coversBusy
-                      ? t('library.coversBackfillBusy')
-                      : t('library.coversBackfill'),
+                      ? t('studio:library.coversBackfillBusy')
+                      : t('studio:library.coversBackfill'),
                     icon: <ImageIcon size={14} aria-hidden />,
                     disabled: state.coversBusy || state.bulkBusy,
                     onSelect: () => {
@@ -164,7 +166,7 @@ export function StudioSoundsView() {
                     ? [
                         {
                           id: 'order',
-                          label: t('library.trackOrderButton'),
+                          label: t('studio:library.trackOrderButton'),
                           icon: <ListOrderedIcon size={14} aria-hidden />,
                           onSelect: () => setTrackOrderOpen(true),
                         },
@@ -202,7 +204,7 @@ export function StudioSoundsView() {
                 },
                 {
                   id: 'embeds',
-                  label: t('library.soundsPanelEmbeds'),
+                  label: t('studio:library.soundsPanelEmbeds'),
                   icon: <LinkIcon size={14} />,
                   content: (
                     <div data-testid="sounds-panel-embeds">

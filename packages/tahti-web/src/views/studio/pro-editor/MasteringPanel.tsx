@@ -188,7 +188,7 @@ export function MasteringPanel({ editList, onChange }: Props) {
             <div className="flex flex-row items-start gap-3 overflow-x-auto pb-2">
               {visiblePluginChain.length === 0 ? (
                 <PageEmpty
-                  title={t('empties.noAudioAddonsInChain')}
+                  title={t('studio:empties.noAudioAddonsInChain')}
                   action={
                     addablePluginIds.length > 0 ? (
                       <Button
@@ -197,7 +197,7 @@ export function MasteringPanel({ editList, onChange }: Props) {
                         onClick={() => setPickerOpen(true)}
                       >
                         <PlusIcon size={16} aria-hidden />
-                        {t('emptyActions.addAudioAddon')}
+                        {t('studio:emptyActions.addAudioAddon')}
                       </Button>
                     ) : undefined
                   }
@@ -334,7 +334,7 @@ export function MasteringPanel({ editList, onChange }: Props) {
                   className="shrink-0 self-start"
                 >
                   <PlusIcon size={14} aria-hidden className="mr-1.5" />
-                  {t('emptyActions.addAudioAddon')}
+                  {t('studio:emptyActions.addAudioAddon')}
                 </Button>
               )}
             </div>

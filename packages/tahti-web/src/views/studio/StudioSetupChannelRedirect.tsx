@@ -8,7 +8,7 @@ import { useAuthStore } from '../../stores/authStore';
 import { useChannelSetupModalStore } from '../../stores/channelSetupModalStore';
 
 export function StudioSetupChannelRedirect() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
   const hydrated = useAuthStore((state) => state.hydrated);
@@ -26,5 +26,5 @@ export function StudioSetupChannelRedirect() {
     void navigate({ to: '/studio' });
   }, [hydrated, navigate, open, user]);
 
-  return <PageLoading label={t('loading.openingChannelSetup')} />;
+  return <PageLoading label={t('studio:loading.openingChannelSetup')} />;
 }

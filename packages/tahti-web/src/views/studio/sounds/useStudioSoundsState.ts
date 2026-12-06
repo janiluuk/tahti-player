@@ -263,7 +263,7 @@ export function useStudioSoundsState() {
         if (seq !== requestSeq.current) {
           return;
         }
-        toast.error(i18n.t('web:toasts.couldNotLoadMusic'));
+        toast.error(i18n.t('studio:toasts.couldNotLoadMusic'));
       })
       .finally(() => {
         if (seq !== requestSeq.current) {

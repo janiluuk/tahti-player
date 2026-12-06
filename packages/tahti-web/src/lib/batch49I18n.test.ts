@@ -15,7 +15,9 @@ describe('batch 49 i18n leftovers', () => {
         0,
       );
       expect(t('studio:studioUpdates.sendConfirm').length).toBeGreaterThan(0);
-      expect(t('studioBranding.removeImageConfirm').length).toBeGreaterThan(0);
+      expect(
+        t('studio:studioBranding.removeImageConfirm').length,
+      ).toBeGreaterThan(0);
       expect(
         t('studio:studioEditorProject.deleteDescription').length,
       ).toBeGreaterThan(0);

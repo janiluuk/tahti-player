@@ -99,7 +99,7 @@ export async function uploadReleaseTrackAudio(
         ? i18n.t('web:studioStringsBatch38.uploadCancelled')
         : err instanceof Error
           ? err.message
-          : i18n.t('web:studioStringsBatch38.couldNotUploadAudio'),
+          : i18n.t('studio:studioStringsBatch38.couldNotUploadAudio'),
     };
   }
 }

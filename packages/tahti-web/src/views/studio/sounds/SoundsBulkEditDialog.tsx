@@ -46,7 +46,7 @@ export function SoundsBulkEditDialog({ state }: { state: StudioSoundsState }) {
   const [fallback, setFallback] = useState<FallbackChoice>('');
   const [pinned, setPinned] = useState<PinnedChoice>('');
   const count = selectedIds.size;
-  const leaveUnchanged = t('library.soundsBulkLeaveUnchanged');
+  const leaveUnchanged = t('studio:library.soundsBulkLeaveUnchanged');
   const genreOptions = [
     ...facets.genre.map((facet) => facet.value),
     'Other',
@@ -146,15 +146,17 @@ export function SoundsBulkEditDialog({ state }: { state: StudioSoundsState }) {
 
   return (
     <Dialog.Root isOpen={bulkEditOpen} onClose={close} className="max-w-md">
-      <Dialog.Title>{t('library.soundsBulkEditTitle', { count })}</Dialog.Title>
+      <Dialog.Title>
+        {t('studio:library.soundsBulkEditTitle', { count })}
+      </Dialog.Title>
       <Dialog.Description>
-        {t('library.soundsBulkEditDescription')}
+        {t('studio:library.soundsBulkEditDescription')}
       </Dialog.Description>
       <div className="mt-4 flex max-h-[70vh] flex-col gap-4 overflow-y-auto">
         <div className="flex flex-col gap-1.5 text-sm">
           <Select
             id="bulk-genre"
-            label={t('library.soundsBulkGenre')}
+            label={t('studio:library.soundsBulkGenre')}
             value={genre}
             onValueChange={setGenre}
             options={[
@@ -174,13 +176,13 @@ export function SoundsBulkEditDialog({ state }: { state: StudioSoundsState }) {
             className="flex flex-col gap-1.5 text-sm"
             htmlFor="bulk-genre-custom"
           >
-            {t('library.soundsBulkGenreCustom')}
+            {t('studio:library.soundsBulkGenreCustom')}
             <Input
               id="bulk-genre-custom"
               name="bulk-genre-custom"
               value={genreCustom}
               onChange={(event) => setGenreCustom(event.target.value)}
-              placeholder={t('library.soundsBulkGenreCustomPlaceholder')}
+              placeholder={t('studio:library.soundsBulkGenreCustomPlaceholder')}
             />
           </label>
         ) : null}
@@ -188,50 +190,50 @@ export function SoundsBulkEditDialog({ state }: { state: StudioSoundsState }) {
           className="flex flex-col gap-1.5 text-sm"
           htmlFor="bulk-sub-genres"
         >
-          {t('library.soundsBulkSubGenres')}
+          {t('studio:library.soundsBulkSubGenres')}
           <Input
             id="bulk-sub-genres"
             name="bulk-sub-genres"
             value={subGenres}
             onChange={(event) => setSubGenres(event.target.value)}
-            placeholder={t('library.soundsBulkSubGenresPlaceholder')}
+            placeholder={t('studio:library.soundsBulkSubGenresPlaceholder')}
           />
           <span className="text-foreground-secondary text-xs">
-            {t('library.soundsBulkSubGenresHint')}
+            {t('studio:library.soundsBulkSubGenresHint')}
           </span>
         </label>
         <div className="flex flex-col gap-1.5 text-sm">
           <Select
             id="bulk-tags-choice"
-            label={t('library.soundsBulkTags')}
+            label={t('studio:library.soundsBulkTags')}
             value={tagsChoice}
             onValueChange={(value) => setTagsChoice(value as TagsChoice)}
             options={[
               { id: '', label: leaveUnchanged },
-              { id: 'set', label: t('library.soundsBulkTagsReplace') },
-              { id: 'clear', label: t('library.soundsBulkTagsClear') },
+              { id: 'set', label: t('studio:library.soundsBulkTagsReplace') },
+              { id: 'clear', label: t('studio:library.soundsBulkTagsClear') },
             ]}
           />
         </div>
         {tagsChoice === 'set' ? (
           <label className="flex flex-col gap-1.5 text-sm" htmlFor="bulk-tags">
-            {t('library.soundsBulkTagsValues')}
+            {t('studio:library.soundsBulkTagsValues')}
             <Input
               id="bulk-tags"
               name="bulk-tags"
               value={tags}
               onChange={(event) => setTags(event.target.value)}
-              placeholder={t('library.soundsBulkTagsPlaceholder')}
+              placeholder={t('studio:library.soundsBulkTagsPlaceholder')}
             />
             <span className="text-foreground-secondary text-xs">
-              {t('library.soundsBulkTagsHint')}
+              {t('studio:library.soundsBulkTagsHint')}
             </span>
           </label>
         ) : null}
         <div className="flex flex-col gap-1.5 text-sm">
           <Select
             id="bulk-content-type"
-            label={t('library.soundsBulkType')}
+            label={t('studio:library.soundsBulkType')}
             value={contentType}
             onValueChange={(value) =>
               setContentType(value as ContentTypeId | '')
@@ -248,33 +250,33 @@ export function SoundsBulkEditDialog({ state }: { state: StudioSoundsState }) {
         <div className="flex flex-col gap-1.5 text-sm">
           <Select
             id="bulk-visibility"
-            label={t('library.soundsBulkVisibility')}
+            label={t('studio:library.soundsBulkVisibility')}
             value={visibility}
             onValueChange={(value) => setVisibility(value as VisibilityChoice)}
             options={[
               { id: '', label: leaveUnchanged },
-              { id: 'public', label: t('library.soundsBulkPublic') },
-              { id: 'private', label: t('library.soundsBulkPrivate') },
+              { id: 'public', label: t('studio:library.soundsBulkPublic') },
+              { id: 'private', label: t('studio:library.soundsBulkPrivate') },
             ]}
           />
         </div>
         <div className="flex flex-col gap-1.5 text-sm">
           <Select
             id="bulk-pinned"
-            label={t('library.soundsBulkPinned')}
+            label={t('studio:library.soundsBulkPinned')}
             value={pinned}
             onValueChange={(value) => setPinned(value as PinnedChoice)}
             options={[
               { id: '', label: leaveUnchanged },
-              { id: 'on', label: t('library.soundsBulkPinnedOn') },
-              { id: 'off', label: t('library.soundsBulkPinnedOff') },
+              { id: 'on', label: t('studio:library.soundsBulkPinnedOn') },
+              { id: 'off', label: t('studio:library.soundsBulkPinnedOff') },
             ]}
           />
         </div>
         <div className="flex flex-col gap-1.5 text-sm">
           <Select
             id="bulk-license"
-            label={t('library.soundsBulkLicense')}
+            label={t('studio:library.soundsBulkLicense')}
             value={license}
             onValueChange={setLicense}
             options={[
@@ -286,41 +288,41 @@ export function SoundsBulkEditDialog({ state }: { state: StudioSoundsState }) {
         <div className="flex flex-col gap-1.5 text-sm">
           <Select
             id="bulk-downloads"
-            label={t('library.soundsBulkDownloads')}
+            label={t('studio:library.soundsBulkDownloads')}
             value={downloads}
             onValueChange={(value) => setDownloads(value as TriChoice)}
             options={[
               { id: '', label: leaveUnchanged },
-              { id: 'on', label: t('library.soundsBulkEnabled') },
-              { id: 'off', label: t('library.soundsBulkDisabled') },
+              { id: 'on', label: t('studio:library.soundsBulkEnabled') },
+              { id: 'off', label: t('studio:library.soundsBulkDisabled') },
             ]}
           />
         </div>
         <div className="flex flex-col gap-1.5 text-sm">
           <Select
             id="bulk-comments"
-            label={t('library.soundsBulkComments')}
+            label={t('studio:library.soundsBulkComments')}
             value={comments}
             onValueChange={(value) => setComments(value as TriChoice)}
             options={[
               { id: '', label: leaveUnchanged },
-              { id: 'on', label: t('library.soundsBulkEnabled') },
-              { id: 'off', label: t('library.soundsBulkDisabled') },
+              { id: 'on', label: t('studio:library.soundsBulkEnabled') },
+              { id: 'off', label: t('studio:library.soundsBulkDisabled') },
             ]}
           />
         </div>
         <div className="flex flex-col gap-1.5 text-sm">
           <Select
             id="bulk-released"
-            label={t('library.soundsBulkReleasedAt')}
+            label={t('studio:library.soundsBulkReleasedAt')}
             value={releasedChoice}
             onValueChange={(value) =>
               setReleasedChoice(value as ReleasedChoice)
             }
             options={[
               { id: '', label: leaveUnchanged },
-              { id: 'set', label: t('library.soundsBulkSetDate') },
-              { id: 'clear', label: t('library.soundsBulkClearDate') },
+              { id: 'set', label: t('studio:library.soundsBulkSetDate') },
+              { id: 'clear', label: t('studio:library.soundsBulkClearDate') },
             ]}
           />
         </div>
@@ -329,7 +331,7 @@ export function SoundsBulkEditDialog({ state }: { state: StudioSoundsState }) {
             className="flex flex-col gap-1.5 text-sm"
             htmlFor="bulk-released-at"
           >
-            {t('library.soundsBulkReleaseDate')}
+            {t('studio:library.soundsBulkReleaseDate')}
             <Input
               id="bulk-released-at"
               name="bulk-released-at"
@@ -342,17 +344,17 @@ export function SoundsBulkEditDialog({ state }: { state: StudioSoundsState }) {
         <div className="flex flex-col gap-1.5 text-sm">
           <Select
             id="bulk-fallback"
-            label={t('library.soundsBulkFallback')}
+            label={t('studio:library.soundsBulkFallback')}
             value={fallback}
             onValueChange={(value) => setFallback(value as FallbackChoice)}
             options={[
               { id: '', label: leaveUnchanged },
-              { id: 'on', label: t('library.soundsBulkFallbackOn') },
-              { id: 'off', label: t('library.soundsBulkFallbackOff') },
+              { id: 'on', label: t('studio:library.soundsBulkFallbackOn') },
+              { id: 'off', label: t('studio:library.soundsBulkFallbackOff') },
             ]}
           />
           <span className="text-foreground-secondary text-xs">
-            {t('library.soundsBulkFallbackHint')}
+            {t('studio:library.soundsBulkFallbackHint')}
           </span>
         </div>
       </div>
@@ -361,7 +363,7 @@ export function SoundsBulkEditDialog({ state }: { state: StudioSoundsState }) {
           {t('actions.cancel')}
         </Button>
         <Button type="button" onClick={apply}>
-          {t('actions.apply')}
+          {t('studio:actions.apply')}
         </Button>
       </Dialog.Actions>
     </Dialog.Root>

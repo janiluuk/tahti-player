@@ -306,7 +306,7 @@ export function WaveformEditor({
     }
     onChange({ ...editList, cuts: mergeCuts([...editList.cuts, selection]) });
     setSelection(null);
-    toast.info(i18n.t('web:toasts.cutMarked'));
+    toast.info(i18n.t('studio:toasts.cutMarked'));
   };
 
   const trimToSelection = () => {
@@ -322,17 +322,17 @@ export function WaveformEditor({
         selection.end,
       ),
     });
-    toast.info(i18n.t('web:toasts.trimmedToSelection'));
+    toast.info(i18n.t('studio:toasts.trimmedToSelection'));
   };
 
   const trimSilence = () => {
     if (!data || duration <= 0) {
-      toast.info(i18n.t('web:toasts.noWaveformLoaded'));
+      toast.info(i18n.t('studio:toasts.noWaveformLoaded'));
       return;
     }
     const range = audibleRange(data);
     if (!range) {
-      toast.info(i18n.t('web:toasts.wholeFileBelowSilence'));
+      toast.info(i18n.t('studio:toasts.wholeFileBelowSilence'));
       return;
     }
     const start = range.start / data.sampleRate;
@@ -342,11 +342,11 @@ export function WaveformEditor({
       ...(duration - end > 0.05 ? [{ start: end, end: duration }] : []),
     ];
     if (found.length === 0) {
-      toast.info(i18n.t('web:toasts.noLeadingTrailingSilence'));
+      toast.info(i18n.t('studio:toasts.noLeadingTrailingSilence'));
       return;
     }
     onChange({ ...editList, cuts: mergeCuts([...editList.cuts, ...found]) });
-    toast.success(i18n.t('web:toasts.trimmedSilence'));
+    toast.success(i18n.t('studio:toasts.trimmedSilence'));
   };
 
   const addFade = (type: 'in' | 'out') => {
@@ -358,7 +358,7 @@ export function WaveformEditor({
         (c) => selection.start >= c.start && selection.start < c.end,
       )
     ) {
-      toast.error(i18n.t('web:toasts.fadeCannotStartInCut'));
+      toast.error(i18n.t('studio:toasts.fadeCannotStartInCut'));
       return;
     }
     onChange({
@@ -373,7 +373,7 @@ export function WaveformEditor({
         },
       ].sort((a, b) => a.at - b.at),
     });
-    toast.info(i18n.t('web:toasts.fadeAdded', { type }));
+    toast.info(i18n.t('studio:toasts.fadeAdded', { type }));
   };
 
   const addMarker = () => {
@@ -484,7 +484,7 @@ export function WaveformEditor({
               confirmLabel: t('studio:waveformEditorMore.clearCuts'),
               run: () => {
                 onChange({ ...editList, cuts: [] });
-                toast.success(i18n.t('web:toasts.cutsCleared'));
+                toast.success(i18n.t('studio:toasts.cutsCleared'));
               },
             })
           }

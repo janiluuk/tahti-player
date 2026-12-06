@@ -157,31 +157,36 @@ export function StudioReleasesView() {
       resolveNewReleaseVisualizer(),
     );
     if (!visualResult.ok) {
-      toast.error(i18n.t('web:toasts.releaseCreatedVisualizerFailed'));
+      toast.error(i18n.t('studio:toasts.releaseCreatedVisualizerFailed'));
     }
     const created = r.data;
-    toastWithUndo(t('studioReleases.createdToast', { title: created.title }), {
-      undo: () => deleteStudioRelease(created.id),
-      undoneMessage: t('studioReleases.removedToast', { title: created.title }),
-      onUndone: () =>
-        setReleases((current) =>
-          current.filter((release) => release.id !== created.id),
-        ),
-    });
+    toastWithUndo(
+      t('studio:studioReleases.createdToast', { title: created.title }),
+      {
+        undo: () => deleteStudioRelease(created.id),
+        undoneMessage: t('studio:studioReleases.removedToast', {
+          title: created.title,
+        }),
+        onUndone: () =>
+          setReleases((current) =>
+            current.filter((release) => release.id !== created.id),
+          ),
+      },
+    );
     closeCreate();
     reload();
   };
 
   const secondaryActions = (r: (typeof filteredReleases)[number]) => (
     <>
-      <Tooltip content={t('studioReleases.stats')} side="top">
+      <Tooltip content={t('studio:studioReleases.stats')} side="top">
         <ButtonLink
           to="/studio/releases/$id"
           params={{ id: r.id }}
           search={{ tab: 'stats' }}
           size="icon-sm"
           variant="text"
-          aria-label={t('studioReleases.statsFor', {
+          aria-label={t('studio:studioReleases.statsFor', {
             title: r.title,
           })}
         >
@@ -192,16 +197,16 @@ export function StudioReleasesView() {
         text={`${window.location.origin}/r/${r.smartLinkSlug}`}
         size="icon-sm"
         variant="text"
-        aria-label={t('studioReleases.copySmartlink', {
+        aria-label={t('studio:studioReleases.copySmartlink', {
           title: r.title,
         })}
       />
       {r.smartLinkTargets?.bandcamp ? (
-        <Tooltip content={t('studioReleases.openBandcamp')} side="top">
+        <Tooltip content={t('studio:studioReleases.openBandcamp')} side="top">
           <ExternalLink
             href={r.smartLinkTargets.bandcamp}
             className="border-border size-8 justify-center overflow-hidden rounded border no-underline"
-            aria-label={t('studioReleases.openBandcampItem', {
+            aria-label={t('studio:studioReleases.openBandcampItem', {
               title: r.title,
             })}
           >
@@ -216,7 +221,7 @@ export function StudioReleasesView() {
     <StudioGate requireChannel={false}>
       <div className="studio-page-layout mx-auto flex max-w-5xl flex-col gap-6 px-1 py-2">
         <ViewShell
-          title={t('studioReleases.title')}
+          title={t('studio:studioReleases.title')}
           classes={{ root: 'px-0 pt-0' }}
           actions={
             <div
@@ -228,15 +233,17 @@ export function StudioReleasesView() {
                 className={CREATE_ACTION_CLASS}
                 onClick={() => setCreateOpen(true)}
               >
-                <CreateActionLabel label={t('studioReleases.newRelease')} />
+                <CreateActionLabel
+                  label={t('studio:studioReleases.newRelease')}
+                />
               </Button>
               <OverflowMenu
-                label={t('studioReleases.moreActions')}
+                label={t('studio:studioReleases.moreActions')}
                 data-testid="studio-releases-more"
                 items={[
                   {
                     id: 'smartlinks',
-                    label: t('library.tabSmartLinks'),
+                    label: t('studio:library.tabSmartLinks'),
                     icon: <Link2Icon size={14} aria-hidden />,
                     onSelect: () => {
                       void navigate({ to: '/studio/smartlinks' });
@@ -269,12 +276,12 @@ export function StudioReleasesView() {
               <Dialog.Title>
                 <span className="inline-flex items-center gap-2">
                   <PlusIcon size={18} aria-hidden />
-                  {t('studioReleases.newRelease')}
+                  {t('studio:studioReleases.newRelease')}
                 </span>
               </Dialog.Title>
               <div className="mt-4 flex flex-col gap-3">
                 <Input
-                  label={t('studioReleases.fieldTitle')}
+                  label={t('studio:studioReleases.fieldTitle')}
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   autoFocus
@@ -283,11 +290,11 @@ export function StudioReleasesView() {
                   items={releaseTypes}
                   selected={type}
                   onChange={setType}
-                  aria-label={t('studioReleases.releaseType')}
+                  aria-label={t('studio:studioReleases.releaseType')}
                 />
                 <Input
                   type="date"
-                  label={t('studioReleases.releaseDate')}
+                  label={t('studio:studioReleases.releaseDate')}
                   value={releaseDate}
                   onChange={(event) => setReleaseDate(event.target.value)}
                 />
@@ -300,8 +307,8 @@ export function StudioReleasesView() {
                 >
                   <PlusIcon size={16} aria-hidden className="mr-1.5" />
                   {creating
-                    ? t('studioReleases.creating')
-                    : t('studioReleases.create')}
+                    ? t('studio:studioReleases.creating')
+                    : t('studio:studioReleases.create')}
                 </Button>
               </Dialog.Actions>
             </form>
@@ -312,7 +319,7 @@ export function StudioReleasesView() {
               <PageLoading label={t('settingsBody.loading')} />
             ) : loadError && releases.length === 0 ? (
               <PageError
-                title={t('studioReleases.loadError')}
+                title={t('studio:studioReleases.loadError')}
                 description={loadError}
                 onRetry={() => {
                   setLoading(true);
@@ -321,8 +328,8 @@ export function StudioReleasesView() {
               />
             ) : releases.length === 0 ? (
               <PageEmpty
-                title={t('studioReleases.emptyTitle')}
-                description={t('studioReleases.emptyDescription')}
+                title={t('studio:studioReleases.emptyTitle')}
+                description={t('studio:studioReleases.emptyDescription')}
                 action={
                   <Button
                     size="sm"
@@ -331,7 +338,7 @@ export function StudioReleasesView() {
                     onClick={() => setCreateOpen(true)}
                   >
                     <PlusIcon size={16} aria-hidden />
-                    {t('studioReleases.newRelease')}
+                    {t('studio:studioReleases.newRelease')}
                   </Button>
                 }
               />
@@ -341,13 +348,15 @@ export function StudioReleasesView() {
                   className="mb-4 max-w-sm"
                   searchValue={query}
                   onSearchChange={setQuery}
-                  searchLabel={t('studioReleases.searchAria')}
-                  searchPlaceholder={t('studioReleases.searchPlaceholder')}
+                  searchLabel={t('studio:studioReleases.searchAria')}
+                  searchPlaceholder={t(
+                    'studio:studioReleases.searchPlaceholder',
+                  )}
                   searchTone="secondary"
                 />
                 {filteredReleases.length === 0 ? (
                   <PageEmpty
-                    title={t('studioReleases.noMatch', {
+                    title={t('studio:studioReleases.noMatch', {
                       query: query.trim(),
                     })}
                     action={
@@ -386,10 +395,10 @@ export function StudioReleasesView() {
                             {releaseTypeLabel(r.type, t)},{' '}
                             {releaseStateLabel(r.state, t)}
                             {typeof r._count?.tracks === 'number'
-                              ? `, ${t('studioReleases.tracksCount', { count: r._count.tracks })}`
+                              ? `, ${t('studio:studioReleases.tracksCount', { count: r._count.tracks })}`
                               : ''}
                             {r.pinnedAt
-                              ? `, ${t('studioReleases.pinnedToProfile')}`
+                              ? `, ${t('studio:studioReleases.pinnedToProfile')}`
                               : ''}
                             {' · '}
                             <code className="text-foreground-secondary">
@@ -402,7 +411,7 @@ export function StudioReleasesView() {
                           params={{ id: r.id }}
                           search={{ edit: true }}
                           variant="text"
-                          label={t('studioReleases.editItem', {
+                          label={t('studio:studioReleases.editItem', {
                             title: r.title,
                           })}
                         />
@@ -413,7 +422,7 @@ export function StudioReleasesView() {
                         <Tooltip
                           content={
                             openMoreId === r.id
-                              ? t('actions.less')
+                              ? t('studio:actions.less')
                               : t('actions.more')
                           }
                           side="top"
@@ -421,10 +430,10 @@ export function StudioReleasesView() {
                           <Button
                             size="icon-sm"
                             variant="text"
-                            aria-label={t('studioReleases.moreFor', {
+                            aria-label={t('studio:studioReleases.moreFor', {
                               action:
                                 openMoreId === r.id
-                                  ? t('actions.less')
+                                  ? t('studio:actions.less')
                                   : t('actions.more'),
                               title: r.title,
                             })}
@@ -451,7 +460,7 @@ export function StudioReleasesView() {
                               }
                             />
                             <Tooltip
-                              content={t('studioReleases.publicLink')}
+                              content={t('studio:studioReleases.publicLink')}
                               side="top"
                             >
                               <ButtonLink
@@ -459,13 +468,15 @@ export function StudioReleasesView() {
                                 params={{ slug: r.smartLinkSlug }}
                                 size="icon-sm"
                                 variant="text"
-                                aria-label={t('studioReleases.publicLinkAria')}
+                                aria-label={t(
+                                  'studio:studioReleases.publicLinkAria',
+                                )}
                               >
                                 <ExternalLinkIcon size={16} aria-hidden />
                               </ButtonLink>
                             </Tooltip>
                             <Tooltip
-                              content={t('studioReleases.distribution')}
+                              content={t('studio:studioReleases.distribution')}
                               side="top"
                             >
                               <ButtonLink
@@ -473,7 +484,7 @@ export function StudioReleasesView() {
                                 size="icon-sm"
                                 variant="text"
                                 aria-label={t(
-                                  'studioReleases.distributionAria',
+                                  'studio:studioReleases.distributionAria',
                                 )}
                               >
                                 <Share2Icon size={16} aria-hidden />

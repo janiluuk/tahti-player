@@ -119,7 +119,7 @@ export function useCollectionEditState(slug: string) {
     try {
       const fresh = await fetchStudioCollection(slug);
       if (fresh.meta.source === 'api' && fresh.meta.reason) {
-        toast.error(i18n.t('web:toasts.couldNotRefreshTracklist'));
+        toast.error(i18n.t('studio:toasts.couldNotRefreshTracklist'));
         return null;
       }
       setCol((current) =>
@@ -127,7 +127,7 @@ export function useCollectionEditState(slug: string) {
       );
       return fresh.data.items;
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotRefreshTracklist'));
+      toast.error(i18n.t('studio:toasts.couldNotRefreshTracklist'));
       return null;
     }
   };
@@ -172,7 +172,7 @@ export function useCollectionEditState(slug: string) {
     if (!item) {
       return {
         ok: false,
-        error: i18n.t('web:studioStringsBatch37.trackNoLongerInTracklist'),
+        error: i18n.t('studio:studioStringsBatch37.trackNoLongerInTracklist'),
       };
     }
     const result = await removeStudioCollectionItem(slug, item.id);
@@ -218,7 +218,7 @@ export function useCollectionEditState(slug: string) {
       next.map((i) => i.id),
     ).then((result) => {
       if (result.ok) {
-        toast.success(i18n.t('web:toasts.collectionTracklistReordered'));
+        toast.success(i18n.t('studio:toasts.collectionTracklistReordered'));
       } else {
         toast.error(result.error);
         void refreshItems();
@@ -242,7 +242,7 @@ export function useCollectionEditState(slug: string) {
         .map((genre) => genre.trim())
         .filter(Boolean);
       if (genreList.length > 5) {
-        toast.info(i18n.t('web:toasts.collectionGenresTrimmed'));
+        toast.info(i18n.t('studio:toasts.collectionGenresTrimmed'));
       }
       const result = await patchStudioCollection(slug, {
         name: name.trim() || slug,
@@ -278,9 +278,9 @@ export function useCollectionEditState(slug: string) {
             }
           : result.data,
       );
-      toast.success(i18n.t('web:toasts.collectionDetailsSaved'));
+      toast.success(i18n.t('studio:toasts.collectionDetailsSaved'));
     } catch {
-      toast.error(i18n.t('web:toasts.collectionDetailsSaveFailed'));
+      toast.error(i18n.t('studio:toasts.collectionDetailsSaveFailed'));
     } finally {
       setSaving(false);
     }

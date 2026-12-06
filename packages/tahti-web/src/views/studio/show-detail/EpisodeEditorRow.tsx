@@ -71,7 +71,7 @@ export function EpisodeEditorRow({
           aria-expanded={statsOpen}
         >
           <BarChart3Icon size={14} aria-hidden />
-          {t('episodeEditor.statistics')}
+          {t('studio:episodeEditor.statistics')}
         </Button>
         <EditIconButton
           label={t('studio:episodeEditorRowLabels.editTitle', {
@@ -99,13 +99,13 @@ export function EpisodeEditorRow({
           }}
         >
           <Input
-            label={t('episodeEditor.episodeTitle')}
+            label={t('studio:episodeEditor.episodeTitle')}
             value={title}
             onChange={(event) => setTitle(event.target.value)}
           />
           <Textarea
             submitOnModEnter
-            label={t('episodeEditor.description')}
+            label={t('studio:episodeEditor.description')}
             tone="secondary"
             value={description}
             onChange={(event) => setDescription(event.target.value)}
@@ -121,7 +121,7 @@ export function EpisodeEditorRow({
             )}
             <SaveButton
               saving={saving}
-              label={t('episodeEditor.saveEpisode')}
+              label={t('studio:episodeEditor.saveEpisode')}
               type="submit"
             />
           </div>
@@ -143,7 +143,7 @@ export function EpisodeEditorRow({
         <div className="border-border bg-background-secondary/40 mt-4 grid gap-3 rounded-lg border p-3 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="text-foreground-secondary text-xs uppercase">
-              {t('episodeEditor.status')}
+              {t('studio:episodeEditor.status')}
             </p>
             <p className="mt-1 text-sm font-medium">
               {episodeStatusLabel(episode)}
@@ -151,7 +151,7 @@ export function EpisodeEditorRow({
           </div>
           <div>
             <p className="text-foreground-secondary text-xs uppercase">
-              {t('episodeEditor.source')}
+              {t('studio:episodeEditor.source')}
             </p>
             <p className="mt-1 text-sm font-medium">
               {episode.source === 'broadcast'
@@ -171,7 +171,7 @@ export function EpisodeEditorRow({
           </div>
           <div>
             <p className="text-foreground-secondary text-xs uppercase">
-              {t('episodeEditor.created')}
+              {t('studio:episodeEditor.created')}
             </p>
             <p className="mt-1 text-sm font-medium">
               <ListingDate value={episode.createdAt} />
@@ -180,7 +180,7 @@ export function EpisodeEditorRow({
           {episode.slotStartAt ? (
             <div className="sm:col-span-2 lg:col-span-4">
               <p className="text-foreground-secondary text-xs uppercase">
-                {t('episodeEditor.scheduled')}
+                {t('studio:episodeEditor.scheduled')}
               </p>
               <p className="mt-1 text-sm font-medium">
                 {new Date(episode.slotStartAt).toLocaleString(
@@ -190,7 +190,7 @@ export function EpisodeEditorRow({
             </div>
           ) : null}
           <p className="text-foreground-secondary text-xs sm:col-span-2 lg:col-span-4">
-            {t('episodeEditor.listenerPlayAndDownloadTotals')}
+            {t('studio:episodeEditor.listenerPlayAndDownloadTotals')}
           </p>
         </div>
       ) : null}

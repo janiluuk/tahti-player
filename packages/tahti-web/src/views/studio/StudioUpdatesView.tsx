@@ -95,16 +95,16 @@ export function StudioUpdatesView({
         setDrafts(n.data);
         setLoadError(reasons[0] ?? null);
         if (reasons[0]) {
-          toast.error(i18n.t('web:toasts.couldNotLoadPosts'));
+          toast.error(i18n.t('studio:toasts.couldNotLoadPosts'));
         }
       })
       .catch((err) => {
         setLoadError(
           err instanceof Error
             ? err.message
-            : i18n.t('web:toasts.couldNotLoadPosts'),
+            : i18n.t('studio:toasts.couldNotLoadPosts'),
         );
-        toast.error(i18n.t('web:toasts.couldNotLoadPosts'));
+        toast.error(i18n.t('studio:toasts.couldNotLoadPosts'));
       })
       .finally(() => setLoaded(true));
   };
@@ -131,7 +131,7 @@ export function StudioUpdatesView({
       );
       reload();
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotSendNewsletter'));
+      toast.error(i18n.t('studio:toasts.couldNotSendNewsletter'));
     } finally {
       setSendingId(null);
     }
@@ -145,14 +145,14 @@ export function StudioUpdatesView({
       >
         {loaded && loadError && isEmpty ? (
           <PageError
-            title={t('loadErrors.couldNotLoadPostsAndNewsletters')}
+            title={t('studio:loadErrors.couldNotLoadPostsAndNewsletters')}
             description={loadError}
             onRetry={reload}
           />
         ) : null}
         {loaded && loadError && !isEmpty ? (
           <PageErrorBanner
-            title={t('loadErrors.couldNotRefreshPostsAndNewsletters')}
+            title={t('studio:loadErrors.couldNotRefreshPostsAndNewsletters')}
             description={loadError}
             onRetry={reload}
           />
@@ -202,7 +202,7 @@ export function StudioUpdatesView({
             <StudioPanel>
               {posts.length === 0 ? (
                 <PageEmpty
-                  title={t('empties.noPostsYet')}
+                  title={t('studio:empties.noPostsYet')}
                   description={t('studio:studioUpdates.postsEmptyDescription')}
                 />
               ) : (
@@ -212,9 +212,10 @@ export function StudioUpdatesView({
                 >
                   {posts.map((p, index) => {
                     const story = artistPostStory(p, storyAuthor);
-                    const postTitle = p.title || t('postLabels.untitled');
+                    const postTitle =
+                      p.title || t('studio:postLabels.untitled');
                     const kind = isScheduledPost(p)
-                      ? t('postLabels.scheduled')
+                      ? t('studio:postLabels.scheduled')
                       : postCategoryLabel(story.category, t);
                     return (
                       <li
@@ -304,7 +305,7 @@ export function StudioUpdatesView({
             <StudioPanel>
               {drafts.length === 0 ? (
                 <PageEmpty
-                  title={t('empties.noDraftsYet')}
+                  title={t('studio:empties.noDraftsYet')}
                   description={t('studio:studioUpdates.draftsEmptyDescription')}
                 />
               ) : (
@@ -502,10 +503,10 @@ export function StudioUpdatesView({
                 setPosts((current) =>
                   current.filter((entry) => entry.id !== post.id),
                 );
-                toast.success(i18n.t('web:toasts.postDeleted'));
+                toast.success(i18n.t('studio:toasts.postDeleted'));
               })
               .catch(() =>
-                toast.error(i18n.t('web:toasts.couldNotDeletePost')),
+                toast.error(i18n.t('studio:toasts.couldNotDeletePost')),
               );
           }}
         />
@@ -539,10 +540,10 @@ export function StudioUpdatesView({
                 setDrafts((current) =>
                   current.filter((entry) => entry.id !== draft.id),
                 );
-                toast.success(i18n.t('web:toasts.newsletterRemoved'));
+                toast.success(i18n.t('studio:toasts.newsletterRemoved'));
               })
               .catch(() =>
-                toast.error(i18n.t('web:toasts.couldNotRemoveNewsletter')),
+                toast.error(i18n.t('studio:toasts.couldNotRemoveNewsletter')),
               );
           }}
         />

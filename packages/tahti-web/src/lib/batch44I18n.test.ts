@@ -17,13 +17,15 @@ describe('batch 44 i18n leftovers', () => {
       expect(t('studio:studioDistribution.emptyTitle').length).toBeGreaterThan(
         0,
       );
-      expect(t('studioEditorList.title').length).toBeGreaterThan(0);
-      expect(t('studioEditorList.emptyTitle').length).toBeGreaterThan(0);
-      expect(t('studioGoLive.confirmTitle').length).toBeGreaterThan(0);
+      expect(t('studio:studioEditorList.title').length).toBeGreaterThan(0);
+      expect(t('studio:studioEditorList.emptyTitle').length).toBeGreaterThan(0);
+      expect(t('studio:studioGoLive.confirmTitle').length).toBeGreaterThan(0);
       expect(t('toasts.radio247SettingsSaved').length).toBeGreaterThan(0);
       expect(t('toasts.rotationSourceSaved').length).toBeGreaterThan(0);
       expect(t('toasts.channelCreated').length).toBeGreaterThan(0);
-      expect(t('toasts.creditsSavedNamed', { title: 'Nova' })).toMatch(/Nova/);
+      expect(t('studio:toasts.creditsSavedNamed', { title: 'Nova' })).toMatch(
+        /Nova/,
+      );
       expect(
         t('studio:studioPlaylistEditor.removeCoverTitle').length,
       ).toBeGreaterThan(0);

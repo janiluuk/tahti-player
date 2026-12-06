@@ -62,7 +62,7 @@ function moveItem<T>(items: T[], from: number, to: number): T[] {
 }
 
 export function LinkPageEditor() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [profile, setProfile] = useState<ProfileFields | null>(null);
   const [draft, setDraft] = useState<LinkPageConfig>(EMPTY_LINK_PAGE_CONFIG);
   const [sounds, setSounds] = useState<StudioSound[]>([]);
@@ -258,7 +258,7 @@ export function LinkPageEditor() {
     }
     setProfile(result.data);
     setDraft(parseLinkPageConfig(result.data.linkPage));
-    toast.success(t('linkPage.save'));
+    toast.success(t('studio:linkPage.save'));
   };
 
   return (
@@ -268,8 +268,8 @@ export function LinkPageEditor() {
     >
       <div className="flex flex-col gap-6">
         <StudioPanel
-          title={t('linkPage.yourLinkPage')}
-          help={t('linkPage.storiesHint')}
+          title={t('studio:linkPage.yourLinkPage')}
+          help={t('studio:linkPage.storiesHint')}
         >
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-2">
@@ -277,13 +277,13 @@ export function LinkPageEditor() {
                 <Input
                   readOnly
                   value={linkPageUrl}
-                  aria-label={t('linkPage.yourLinkPage')}
+                  aria-label={t('studio:linkPage.yourLinkPage')}
                 />
               </div>
               <Button
                 size="icon"
                 variant="secondary"
-                aria-label={t('linkPage.copyLink')}
+                aria-label={t('studio:linkPage.copyLink')}
                 onClick={() => {
                   void navigator.clipboard
                     .writeText(linkPageUrl)
@@ -302,13 +302,16 @@ export function LinkPageEditor() {
                 variant="secondary"
               >
                 <ExternalLinkIcon size={14} aria-hidden className="mr-1.5" />
-                {t('linkPage.openLinkPage')}
+                {t('studio:linkPage.openLinkPage')}
               </ButtonAnchor>
             </div>
           </div>
         </StudioPanel>
 
-        <StudioPanel title={t('linkPage.links')} help={t('linkPage.linksHint')}>
+        <StudioPanel
+          title={t('linkPage.links')}
+          help={t('studio:linkPage.linksHint')}
+        >
           <div className="flex flex-col gap-3">
             <ul className="flex flex-col gap-2">
               {socialLinksForPreview(profile.socialLinks).map((link) => (
@@ -338,7 +341,7 @@ export function LinkPageEditor() {
                         size="icon-sm"
                         variant="text"
                         disabled={index === 0}
-                        aria-label={t('actions.moveUp')}
+                        aria-label={t('studio:actions.moveUp')}
                         onClick={() =>
                           setDraft({
                             ...draft,
@@ -356,7 +359,7 @@ export function LinkPageEditor() {
                         size="icon-sm"
                         variant="text"
                         disabled={index === draft.ownLinks.length - 1}
-                        aria-label={t('actions.moveDown')}
+                        aria-label={t('studio:actions.moveDown')}
                         onClick={() =>
                           setDraft({
                             ...draft,
@@ -372,7 +375,7 @@ export function LinkPageEditor() {
                       </Button>
                     </div>
                     <Input
-                      label={t('linkPage.ownLinkLabel')}
+                      label={t('studio:linkPage.ownLinkLabel')}
                       value={link.label}
                       onChange={(e) => {
                         const next = [...draft.ownLinks];
@@ -397,7 +400,7 @@ export function LinkPageEditor() {
                     </Button>
                   </div>
                   <Input
-                    label={t('linkPage.ownLinkUrl')}
+                    label={t('studio:linkPage.ownLinkUrl')}
                     value={link.url}
                     onChange={(e) => {
                       const next = [...draft.ownLinks];
@@ -420,14 +423,14 @@ export function LinkPageEditor() {
               }
             >
               <PlusIcon size={14} aria-hidden className="mr-1.5" />
-              {t('linkPage.addOwnLink')}
+              {t('studio:linkPage.addOwnLink')}
             </Button>
           </div>
         </StudioPanel>
 
         <StudioPanel
           title={t('linkPage.sounds')}
-          help={`${t('linkPage.soundsHint')} ${t('linkPage.soundsDefault')}`}
+          help={`${t('studio:linkPage.soundsHint')} ${t('studio:linkPage.soundsDefault')}`}
         >
           <div className="flex flex-col gap-3">
             <ul className="flex flex-col gap-2">
@@ -443,7 +446,7 @@ export function LinkPageEditor() {
                         size="icon-sm"
                         variant="text"
                         disabled={index === 0}
-                        aria-label={t('actions.moveUp')}
+                        aria-label={t('studio:actions.moveUp')}
                         onClick={() =>
                           setDraft({
                             ...draft,
@@ -461,7 +464,7 @@ export function LinkPageEditor() {
                         size="icon-sm"
                         variant="text"
                         disabled={index === draft.soundIds.length - 1}
-                        aria-label={t('actions.moveDown')}
+                        aria-label={t('studio:actions.moveDown')}
                         onClick={() =>
                           setDraft({
                             ...draft,
@@ -538,14 +541,14 @@ export function LinkPageEditor() {
               onClick={() => setSoundPickerOpen((open) => !open)}
             >
               <PlusIcon size={14} aria-hidden className="mr-1.5" />
-              {t('linkPage.addSound')}
+              {t('studio:linkPage.addSound')}
             </Button>
           </div>
         </StudioPanel>
 
         <StudioPanel
           title={t('linkPage.sets')}
-          help={`${t('linkPage.setsHint')} ${t('linkPage.setsDefault')}`}
+          help={`${t('studio:linkPage.setsHint')} ${t('studio:linkPage.setsDefault')}`}
         >
           <div className="flex flex-col gap-3">
             <ul className="flex flex-col gap-2">
@@ -561,7 +564,7 @@ export function LinkPageEditor() {
                         size="icon-sm"
                         variant="text"
                         disabled={index === 0}
-                        aria-label={t('actions.moveUp')}
+                        aria-label={t('studio:actions.moveUp')}
                         onClick={() =>
                           setDraft({
                             ...draft,
@@ -575,7 +578,7 @@ export function LinkPageEditor() {
                         size="icon-sm"
                         variant="text"
                         disabled={index === draft.setIds.length - 1}
-                        aria-label={t('actions.moveDown')}
+                        aria-label={t('studio:actions.moveDown')}
                         onClick={() =>
                           setDraft({
                             ...draft,
@@ -649,25 +652,25 @@ export function LinkPageEditor() {
               onClick={() => setSetPickerOpen((open) => !open)}
             >
               <PlusIcon size={14} aria-hidden className="mr-1.5" />
-              {t('linkPage.addSet')}
+              {t('studio:linkPage.addSet')}
             </Button>
           </div>
         </StudioPanel>
 
-        <StudioPanel title={t('linkPage.playbackTitle')}>
+        <StudioPanel title={t('studio:linkPage.playbackTitle')}>
           <SelectableTiles
             className="sm:grid-cols-2"
-            aria-label={t('linkPage.playbackTitle')}
+            aria-label={t('studio:linkPage.playbackTitle')}
             items={[
               {
                 id: 'inline',
-                label: t('linkPage.playbackInline'),
-                description: t('linkPage.playbackInlineHint'),
+                label: t('studio:linkPage.playbackInline'),
+                description: t('studio:linkPage.playbackInlineHint'),
               },
               {
                 id: 'open',
-                label: t('linkPage.playbackOpen'),
-                description: t('linkPage.playbackOpenHint'),
+                label: t('studio:linkPage.playbackOpen'),
+                description: t('studio:linkPage.playbackOpenHint'),
               },
             ]}
             selected={draft.playMode}
@@ -680,7 +683,7 @@ export function LinkPageEditor() {
         <div className="sticky bottom-3 z-10 flex justify-end">
           <SaveButton
             saving={saving}
-            label={t('linkPage.save')}
+            label={t('studio:linkPage.save')}
             onClick={() => void save()}
           />
         </div>
@@ -691,8 +694,8 @@ export function LinkPageEditor() {
           <HelpTitle
             as="span"
             titleClassName="text-foreground text-sm font-bold"
-            title={t('linkPage.preview')}
-            help={t('linkPage.previewHint')}
+            title={t('studio:linkPage.preview')}
+            help={t('studio:linkPage.previewHint')}
           />
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto">

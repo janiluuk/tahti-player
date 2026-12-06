@@ -137,7 +137,7 @@ export function useGoLiveState() {
       preflightResult.data
         ? null
         : (preflightResult.meta.reason ??
-            i18n.t('web:studioStringsBatch37.showInfoUnavailable')),
+            i18n.t('studio:studioStringsBatch37.showInfoUnavailable')),
     );
     setLoaded(true);
     setRecordEnabled(recordingResult.data);
@@ -223,7 +223,7 @@ export function useGoLiveState() {
     try {
       result = await postGoLive();
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotGoLive'));
+      toast.error(i18n.t('studio:toasts.couldNotGoLive'));
       return;
     } finally {
       setBusy(false);
@@ -238,7 +238,7 @@ export function useGoLiveState() {
       tone: 'success',
       text: i18n.t('studio:goLiveStates.liveHandover'),
     });
-    toast.success(i18n.t('web:toasts.youreLive'));
+    toast.success(i18n.t('studio:toasts.youreLive'));
     playStream();
     if (!isMock) {
       void refresh();
@@ -256,7 +256,7 @@ export function useGoLiveState() {
       return;
     }
     patchLocalChannel('OFFLINE');
-    toast.success(i18n.t('web:goLivePage.toasts.ended'));
+    toast.success(i18n.t('studio:goLivePage.toasts.ended'));
     void reload();
     if (!isMock) {
       void refresh();

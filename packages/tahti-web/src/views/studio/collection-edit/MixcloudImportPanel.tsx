@@ -145,7 +145,7 @@ export function MixcloudImportPanel({
               placeholder={
                 mode === 'profile'
                   ? 'https://www.mixcloud.com/artist/'
-                  : t('studioStringsBatch37.searchCloudcasts')
+                  : t('studio:studioStringsBatch37.searchCloudcasts')
               }
             />
             <Button type="submit" disabled={busy || !query.trim()}>

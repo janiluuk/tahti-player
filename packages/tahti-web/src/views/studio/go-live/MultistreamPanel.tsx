@@ -17,7 +17,7 @@ import {
 } from '../../../components/MulticastConfigureDialog';
 import { PageEmpty, PageError } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
-import { webT } from '../../../lib/webT';
+import { studioT } from '../../../lib/webT';
 import {
   multicastProviderLabel,
   multicastProviders,
@@ -42,7 +42,7 @@ export function MultistreamPanel({
   return (
     <>
       <StudioPanel
-        title={t('goLivePage.steps.destinations')}
+        title={t('studio:goLivePage.steps.destinations')}
         description={t('studio:multistreamPanel.destinationsForThisSessionAdd')}
         action={
           <div className="flex items-center gap-2">
@@ -64,13 +64,13 @@ export function MultistreamPanel({
       >
         {loadError && targets.length === 0 ? (
           <PageError
-            title={t('loadErrors.couldNotLoadDestinations')}
+            title={t('studio:loadErrors.couldNotLoadDestinations')}
             description={loadError}
             onRetry={() => void reload()}
           />
         ) : targets.length === 0 ? (
           <PageEmpty
-            title={t('empties.noMultistreamDestinations')}
+            title={t('studio:empties.noMultistreamDestinations')}
             action={
               <Button
                 size="sm"
@@ -78,7 +78,7 @@ export function MultistreamPanel({
                 onClick={() => setShowAddDestination(true)}
               >
                 <PlusIcon size={16} aria-hidden />
-                {t('emptyActions.addDestination')}
+                {t('studio:emptyActions.addDestination')}
               </Button>
             }
           />
@@ -120,15 +120,19 @@ export function MultistreamPanel({
                               multicastProviderLabel(target.provider);
                             toast.success(
                               nextEnabled
-                                ? t('toasts.multistreamEnabledNamed', { name })
-                                : t('toasts.multistreamDisabledNamed', {
+                                ? t('studio:toasts.multistreamEnabledNamed', {
+                                    name,
+                                  })
+                                : t('studio:toasts.multistreamDisabledNamed', {
                                     name,
                                   }),
                             );
                             void reload();
                           })
                           .catch(() => {
-                            toast.error(t('toasts.multistreamCouldNotUpdate'));
+                            toast.error(
+                              t('studio:toasts.multistreamCouldNotUpdate'),
+                            );
                           });
                       }}
                     >
@@ -145,7 +149,7 @@ export function MultistreamPanel({
                         size="icon-sm"
                         variant="text"
                         onClick={() => setPendingDeleteTarget(target)}
-                        aria-label={webT()('a11yNamed.remove', {
+                        aria-label={studioT()('a11yNamed.remove', {
                           name: target.label || target.provider,
                         })}
                       >
@@ -219,12 +223,12 @@ export function MultistreamPanel({
         destructive
         title={
           pendingDeleteTarget
-            ? t('multistream.removeTitleNamed', {
+            ? t('studio:multistream.removeTitleNamed', {
                 name: pendingDeleteTarget.label || pendingDeleteTarget.provider,
               })
             : t('multistream.removeTitle')
         }
-        description={t('multistream.removeDescription')}
+        description={t('studio:multistream.removeDescription')}
         confirmLabel={t('actions.remove')}
         onCancel={() => setPendingDeleteTarget(null)}
         onConfirm={() => {
@@ -239,11 +243,11 @@ export function MultistreamPanel({
                 toast.error(result.error);
                 return;
               }
-              toast.success(t('toasts.multistreamDestinationRemoved'));
+              toast.success(t('studio:toasts.multistreamDestinationRemoved'));
               reload();
             })
             .catch(() => {
-              toast.error(t('toasts.multistreamCouldNotRemove'));
+              toast.error(t('studio:toasts.multistreamCouldNotRemove'));
             });
         }}
       />

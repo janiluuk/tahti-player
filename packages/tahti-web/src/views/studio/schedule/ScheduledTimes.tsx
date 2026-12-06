@@ -26,16 +26,16 @@ import {
 } from '../../../lib/scheduleTime';
 import { type ScheduleCard } from './schedule-helpers';
 
-function viewOptions(t: TFunction<'web'>) {
+function viewOptions(t: TFunction<['web', 'studio']>) {
   return [
     {
       id: 'cards',
-      label: t('studioStringsBatch37.cardView'),
+      label: t('studio:studioStringsBatch37.cardView'),
       icon: <CalendarDaysIcon size={14} aria-hidden />,
     },
     {
       id: 'list',
-      label: t('studioStringsBatch37.listView'),
+      label: t('studio:studioStringsBatch37.listView'),
       icon: <ListIcon size={14} aria-hidden />,
     },
   ] as const;
@@ -82,13 +82,13 @@ export function ScheduledTimes({
       {items.length === 0 ? (
         <div className="px-4 py-5">
           <PageEmpty
-            title={t('empties.nothingScheduledYet')}
-            description={t('empties.pickALocalDateAndTime')}
+            title={t('studio:empties.nothingScheduledYet')}
+            description={t('studio:empties.pickALocalDateAndTime')}
             action={
               onAdd ? (
                 <Button size="sm" variant="secondary" onClick={onAdd}>
                   <CalendarPlusIcon size={16} aria-hidden />
-                  {t('emptyActions.addBroadcast')}
+                  {t('studio:emptyActions.addBroadcast')}
                 </Button>
               ) : undefined
             }
@@ -130,8 +130,8 @@ export function ScheduledTimes({
                     <div className="flex min-w-0 items-center gap-2">
                       <span className="text-primary-strong shrink-0 text-xs font-bold tracking-wide uppercase">
                         {index === 0
-                          ? t('uiStringsBatch41.nextBroadcast')
-                          : t('uiStringsBatch41.upcomingBroadcast', {
+                          ? t('studio:uiStringsBatch41.nextBroadcast')
+                          : t('studio:uiStringsBatch41.upcomingBroadcast', {
                               position: index + 1,
                             })}
                       </span>
@@ -202,9 +202,9 @@ export function ScheduledTimes({
             <Dialog.Title>{selectedShow.title}</Dialog.Title>
             <Dialog.Description>
               {selectedShow.tagline ??
-                t('studioStringsBatch37.upcomingBroadcast')}
+                t('studio:studioStringsBatch37.upcomingBroadcast')}
               {selectedShow.episodeNumber != null
-                ? t('studioStringsBatch37.episodeNumberSuffix', {
+                ? t('studio:studioStringsBatch37.episodeNumberSuffix', {
                     number: selectedShow.episodeNumber,
                   })
                 : ''}

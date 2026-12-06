@@ -98,7 +98,7 @@ export function StudioSmartLinksView() {
     <StudioGate requireChannel={false}>
       <div className="studio-page-layout mx-auto flex max-w-5xl flex-col gap-6 px-1 py-2">
         <ViewShell
-          title={t('library.tabSmartLinks')}
+          title={t('studio:library.tabSmartLinks')}
           classes={{ root: 'px-0 pt-0' }}
           actions={
             <ButtonLink to="/studio/releases" size="sm">
@@ -108,10 +108,10 @@ export function StudioSmartLinksView() {
         >
           <StudioPanel>
             {loading ? (
-              <PageLoading label={t('loading.loadingSmartlinks')} />
+              <PageLoading label={t('studio:loading.loadingSmartlinks')} />
             ) : loadError && releases.length === 0 ? (
               <PageError
-                title={t('loadErrors.couldNotLoadYourSmartlinks')}
+                title={t('studio:loadErrors.couldNotLoadYourSmartlinks')}
                 description={loadError}
                 onRetry={() => {
                   retry();
@@ -120,7 +120,7 @@ export function StudioSmartLinksView() {
             ) : releases.length === 0 ? (
               <PageEmpty
                 title={t('empties.noReleasesYet')}
-                description={t('empties.createAReleaseToGetIts')}
+                description={t('studio:empties.createAReleaseToGetIts')}
                 action={
                   <ButtonLink
                     to="/studio/releases"
@@ -138,9 +138,11 @@ export function StudioSmartLinksView() {
                   query={query}
                   onQueryChange={setQuery}
                   searchPlaceholder={t(
-                    'studioStringsBatch37.searchSmartlinksPlaceholder',
+                    'studio:studioStringsBatch37.searchSmartlinksPlaceholder',
                   )}
-                  searchLabel={t('studioStringsBatch37.searchSmartlinks')}
+                  searchLabel={t(
+                    'studio:studioStringsBatch37.searchSmartlinks',
+                  )}
                 >
                   {dspChips.length > 2 ? (
                     <FilterChips

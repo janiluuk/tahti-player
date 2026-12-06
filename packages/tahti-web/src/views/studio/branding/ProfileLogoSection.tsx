@@ -22,11 +22,11 @@ import {
 } from '../../../components/imageSlot/useImageRecrop';
 import { StudioPanel } from '../../../components/StudioPanel';
 
-function placements(t: TFunction<'web'>) {
+function placements(t: TFunction<['web', 'studio']>) {
   return [
-    { id: 'AVATAR', label: t('profileLogoSectionMore.onAvatar') },
-    { id: 'COVER', label: t('profileLogoSectionMore.onCover') },
-    { id: 'BOTH', label: t('profileLogoSectionMore.both') },
+    { id: 'AVATAR', label: t('studio:profileLogoSectionMore.onAvatar') },
+    { id: 'COVER', label: t('studio:profileLogoSectionMore.onCover') },
+    { id: 'BOTH', label: t('studio:profileLogoSectionMore.both') },
   ] as const;
 }
 
@@ -42,7 +42,7 @@ export function ProfileLogoSection({
     logoPlacement: LogoPlacement | null;
   }) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [busy, setBusy] = useState(false);
   const { original, loading, crop, recrop, cropDialog } = useImageRecrop({
     imageUrl: logoUrl,
@@ -68,7 +68,7 @@ export function ProfileLogoSection({
       logoUrl: result.data.logoUrl,
       logoPlacement: logoPlacement ?? 'AVATAR',
     });
-    toast.success(i18n.t('web:toasts.logoSaved'));
+    toast.success(i18n.t('studio:toasts.logoSaved'));
   };
 
   const upload = async (files: readonly File[]) => {
@@ -102,19 +102,19 @@ export function ProfileLogoSection({
 
   return (
     <StudioPanel
-      title={t('profileLogoSection.logo')}
-      help={t('profileLogoSection.aTransparentLogoDrawnOver')}
+      title={t('studio:profileLogoSection.logo')}
+      help={t('studio:profileLogoSection.aTransparentLogoDrawnOver')}
     >
       <div className="flex flex-col gap-3">
         {logoUrl ? (
           <div className="flex flex-col gap-3" data-testid="profile-logo">
             <ImageReveal
               src={logoUrl}
-              alt={t('studioStringsBatch37.currentLogo')}
+              alt={t('studio:studioStringsBatch37.currentLogo')}
               className="bg-background-secondary size-24 rounded-lg object-contain p-2"
             />
             <SegmentedControl
-              aria-label={t('profileLogoSection.logoPlacement')}
+              aria-label={t('studio:profileLogoSection.logoPlacement')}
               options={placements(t)}
               value={logoPlacement ?? 'AVATAR'}
               onChange={(next) => void place(next)}
@@ -134,7 +134,7 @@ export function ProfileLogoSection({
                 disabled={busy}
                 onClick={() => void remove()}
               >
-                {t('profileLogoSection.removeLogo')}
+                {t('studio:profileLogoSection.removeLogo')}
               </Button>
             </div>
           </div>
@@ -142,11 +142,11 @@ export function ProfileLogoSection({
         <FilePicker
           labels={{
             title: logoUrl
-              ? t('profileLogoSectionStates.replaceLogo')
-              : t('profileLogoSectionStates.addALogo'),
-            description: t('profileLogoSectionFields.pngOrWebpWithA'),
+              ? t('studio:profileLogoSectionStates.replaceLogo')
+              : t('studio:profileLogoSectionStates.addALogo'),
+            description: t('studio:profileLogoSectionFields.pngOrWebpWithA'),
             browse: busy
-              ? t('profileLogoSectionStates.uploading')
+              ? t('studio:profileLogoSectionStates.uploading')
               : t('profileLogoSectionStates.chooseImage'),
           }}
           accept="image/png,image/webp"

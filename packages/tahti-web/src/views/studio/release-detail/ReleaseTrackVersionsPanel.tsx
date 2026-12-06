@@ -91,7 +91,7 @@ function TrackVersions({
       return;
     }
     setVersions(result.data);
-    toast.success(t('toasts.versionSwitched'));
+    toast.success(t('studio:toasts.versionSwitched'));
   };
 
   return (
@@ -146,7 +146,7 @@ function TrackVersions({
         <div className="flex flex-col gap-2">
           <Input
             label={t('studio:releaseTrackVersionsPanel.versionLabel')}
-            placeholder={t('batch56.versionPlaceholder')}
+            placeholder={t('studio:batch56.versionPlaceholder')}
             value={label}
             onChange={(event) => setLabel(event.target.value)}
           />

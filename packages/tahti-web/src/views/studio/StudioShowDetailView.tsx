@@ -45,7 +45,7 @@ export function StudioShowDetailView({ id }: { id: string }) {
               <PageLoading label={t('loading.loading')} />
             ) : showLoadError ? (
               <PageError
-                title={t('loadErrors.couldNotLoadThisShow')}
+                title={t('studio:loadErrors.couldNotLoadThisShow')}
                 description={showLoadError}
                 onRetry={reload}
               />

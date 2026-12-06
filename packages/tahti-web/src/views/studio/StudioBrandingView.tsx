@@ -21,7 +21,7 @@ export type StudioBrandingSection =
 export const StudioBrandingPanel: FC<{
   section: StudioBrandingSection;
 }> = ({ section }) => {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const kit = usePressKit();
   const {
     user,
@@ -64,8 +64,8 @@ export const StudioBrandingPanel: FC<{
               bio={profile.bio}
             />
             <StudioPanel
-              title={t('studioBrandingView.programmeTitle')}
-              help={t('studioBrandingView.programmeHint')}
+              title={t('studio:studioBrandingView.programmeTitle')}
+              help={t('studio:studioBrandingView.programmeHint')}
               action={
                 <ButtonLink
                   to="/studio/channel/$section"
@@ -74,15 +74,15 @@ export const StudioBrandingPanel: FC<{
                   variant="secondary"
                   data-testid="channel-designer-programme-link"
                 >
-                  {t('studioBrandingView.openProgramme')}
+                  {t('studio:studioBrandingView.openProgramme')}
                 </ButtonLink>
               }
             />
           </>
         ) : (
-          <StudioPanel title={t('studioBrandingView.channelDesigner')}>
+          <StudioPanel title={t('studio:studioBrandingView.channelDesigner')}>
             <p className="text-foreground-secondary text-sm">
-              {t('studioBrandingView.signInToDesignYour')}
+              {t('studio:studioBrandingView.signInToDesignYour')}
             </p>
           </StudioPanel>
         )
@@ -98,11 +98,11 @@ export const StudioBrandingPanel: FC<{
       <ConfirmDialog
         destructive
         isOpen={pendingReplaceUpload !== null}
-        title={t('studioBranding.replaceGalleryTitle', {
+        title={t('studio:studioBranding.replaceGalleryTitle', {
           count: images.length,
         })}
-        description={t('studioBranding.replaceGalleryDescription')}
-        confirmLabel={t('studioBranding.replaceConfirm')}
+        description={t('studio:studioBranding.replaceGalleryDescription')}
+        confirmLabel={t('studio:studioBranding.replaceConfirm')}
         onCancel={() => setPendingReplaceUpload(null)}
         onConfirm={() => {
           const pending = pendingReplaceUpload;
@@ -116,9 +116,9 @@ export const StudioBrandingPanel: FC<{
       <ConfirmDialog
         destructive
         isOpen={pendingImageDeleteId !== null}
-        title={t('studioBranding.removeImageTitle')}
-        description={t('studioBranding.removeImageDescription')}
-        confirmLabel={t('studioBranding.removeImageConfirm')}
+        title={t('studio:studioBranding.removeImageTitle')}
+        description={t('studio:studioBranding.removeImageDescription')}
+        confirmLabel={t('studio:studioBranding.removeImageConfirm')}
         onCancel={() => setPendingImageDeleteId(null)}
         onConfirm={() => {
           const id = pendingImageDeleteId;

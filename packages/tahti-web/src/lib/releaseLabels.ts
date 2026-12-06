@@ -1,17 +1,17 @@
 import type { TFunction } from '@tahti-player/i18n';
 
 export const RELEASE_TYPE_LABEL_KEYS = {
-  SINGLE: 'studioReleases.typeSingle',
-  EP: 'studioReleases.typeEp',
-  ALBUM: 'studioReleases.typeAlbum',
-  COMPILATION: 'studioReleases.typeCompilation',
-  REMIX: 'studioReleases.typeRemix',
+  SINGLE: 'releaseLabels.typeSingle',
+  EP: 'releaseLabels.typeEp',
+  ALBUM: 'releaseLabels.typeAlbum',
+  COMPILATION: 'releaseLabels.typeCompilation',
+  REMIX: 'releaseLabels.typeRemix',
 } as const;
 
 const RELEASE_STATE_KEYS = {
-  DRAFT: 'studioReleases.stateDraft',
-  SCHEDULED: 'studioReleases.stateScheduled',
-  PUBLISHED: 'studioReleases.statePublished',
+  DRAFT: 'releaseLabels.stateDraft',
+  SCHEDULED: 'releaseLabels.stateScheduled',
+  PUBLISHED: 'releaseLabels.statePublished',
 } as const;
 
 /** "Album", "EP" in the current language; an unknown type reads as sentence

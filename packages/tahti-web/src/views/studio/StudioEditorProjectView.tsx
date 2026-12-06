@@ -62,7 +62,7 @@ export function StudioEditorProjectView({ id }: { id: string }) {
         if (source.data.url) {
           resolved = [{ ...source.data, sourceKey: res.data.soundId }];
         } else {
-          setError(t('studioStringsBatch38.archiveUnavailable'));
+          setError(t('studio:studioStringsBatch38.archiveUnavailable'));
         }
       }
       setSources(resolved);
@@ -107,7 +107,7 @@ export function StudioEditorProjectView({ id }: { id: string }) {
         />
         {!project ? (
           <StudioPanel>
-            <PageLoading label={t('loading.loadingProject')} />
+            <PageLoading label={t('studio:loading.loadingProject')} />
           </StudioPanel>
         ) : (
           <>
@@ -212,8 +212,10 @@ export function StudioEditorProjectView({ id }: { id: string }) {
                 {!project.soundId && (
                   <PageEmpty
                     className="mt-4"
-                    title={t('empties.noArchiveSeed')}
-                    description={t('empties.createAProjectFromAnArchive')}
+                    title={t('studio:empties.noArchiveSeed')}
+                    description={t(
+                      'studio:empties.createAProjectFromAnArchive',
+                    )}
                     action={
                       <ButtonLink
                         to="/studio/editor"
@@ -221,7 +223,7 @@ export function StudioEditorProjectView({ id }: { id: string }) {
                         variant="secondary"
                       >
                         <FolderOpenIcon size={16} aria-hidden />
-                        {t('emptyActions.openLibrary')}
+                        {t('studio:emptyActions.openLibrary')}
                       </ButtonLink>
                     }
                   />

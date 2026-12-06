@@ -20,26 +20,31 @@ import { PageError, PageLoading } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
 
 function dimensions(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'studio']>,
 ): { id: StatsAudienceDimension; title: string }[] {
   return [
-    { id: 'browser', title: t('audienceBreakdownMore.browser') },
-    { id: 'os', title: t('audienceBreakdownMore.osVersions') },
-    { id: 'deviceType', title: t('audienceBreakdownMore.deviceType') },
-    { id: 'deviceVendor', title: t('audienceBreakdownMore.deviceCompany') },
-    { id: 'surface', title: t('audienceBreakdownMore.listenedOn') },
+    { id: 'browser', title: t('studio:audienceBreakdownMore.browser') },
+    { id: 'os', title: t('studio:audienceBreakdownMore.osVersions') },
+    { id: 'deviceType', title: t('studio:audienceBreakdownMore.deviceType') },
+    {
+      id: 'deviceVendor',
+      title: t('studio:audienceBreakdownMore.deviceCompany'),
+    },
+    { id: 'surface', title: t('studio:audienceBreakdownMore.listenedOn') },
   ];
 }
 
-function surfaceLabels(t: TFunction<'web'>): Record<string, string> {
+function surfaceLabels(
+  t: TFunction<['web', 'studio']>,
+): Record<string, string> {
   return {
-    CHANNEL_PAGE: t('studioStringsBatch37.surfaceChannelPage'),
+    CHANNEL_PAGE: t('studio:studioStringsBatch37.surfaceChannelPage'),
     TAHTI_RADIO: 'Tahti Radio',
-    ARTIST_PROFILE: t('studioStringsBatch37.surfaceArtistProfile'),
-    DISCOVER: t('studioStringsBatch37.surfaceDiscover'),
-    LIBRARY: t('studioStringsBatch37.surfaceLibrary'),
-    EMBED: t('studioStringsBatch37.surfaceEmbeds'),
-    OTHER: t('studioStringsBatch37.surfaceElsewhere'),
+    ARTIST_PROFILE: t('studio:studioStringsBatch37.surfaceArtistProfile'),
+    DISCOVER: t('studio:studioStringsBatch37.surfaceDiscover'),
+    LIBRARY: t('studio:studioStringsBatch37.surfaceLibrary'),
+    EMBED: t('studio:studioStringsBatch37.surfaceEmbeds'),
+    OTHER: t('studio:studioStringsBatch37.surfaceElsewhere'),
   };
 }
 
@@ -56,7 +61,7 @@ export function AudienceBreakdown({
 }: {
   window: Omit<StatsAudienceWindow, 'includeBots'>;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [ignoreBots, setIgnoreBots] = useState(true);
   const [audience, setAudience] = useState<
     Partial<Record<StatsAudienceDimension, StatsAudience>>
@@ -102,13 +107,13 @@ export function AudienceBreakdown({
 
   return (
     <StudioPanel
-      title={t('audienceBreakdown.audience')}
-      description={t('audienceBreakdownLabels.sharesOfListensInThis', {
+      title={t('studio:audienceBreakdown.audience')}
+      description={t('studio:audienceBreakdownLabels.sharesOfListensInThis', {
         minBucket,
       })}
       action={
         <Toggle
-          label={t('audienceBreakdown.ignoreBotTraffic')}
+          label={t('studio:audienceBreakdown.ignoreBotTraffic')}
           showLabel
           checked={ignoreBots}
           onChange={setIgnoreBots}
@@ -116,15 +121,15 @@ export function AudienceBreakdown({
       }
     >
       {status === 'loading' ? (
-        <PageLoading label={t('loading.loadingAudience')} />
+        <PageLoading label={t('studio:loading.loadingAudience')} />
       ) : status === 'error' ? (
         <PageError
-          title={t('loadErrors.couldNotLoadTheAudienceBreakdown')}
+          title={t('studio:loadErrors.couldNotLoadTheAudienceBreakdown')}
           onRetry={() => setReloadKey((key) => key + 1)}
         />
       ) : total === 0 ? (
         <p className="text-foreground-secondary text-sm">
-          {t('audienceBreakdown.theBreakdownFillsInAs')}
+          {t('studio:audienceBreakdown.theBreakdownFillsInAs')}
         </p>
       ) : (
         <div

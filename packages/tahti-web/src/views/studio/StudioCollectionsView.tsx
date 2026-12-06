@@ -269,7 +269,7 @@ export function StudioCollectionsView() {
       })
       .catch(() => {
         setBusy(false);
-        toast.error(t('toasts.couldNotCreateCollection'));
+        toast.error(t('studio:toasts.couldNotCreateCollection'));
       });
   };
 
@@ -308,7 +308,7 @@ export function StudioCollectionsView() {
     <StudioGate requireChannel={false}>
       <div className="studio-page-layout mx-auto flex max-w-5xl flex-col gap-6 px-1 py-2">
         <ViewShell
-          title={t('library.collectionsTitle')}
+          title={t('studio:library.collectionsTitle')}
           classes={{ root: 'px-0 pt-0' }}
           actions={
             canCreate ? (
@@ -316,24 +316,24 @@ export function StudioCollectionsView() {
                 className="flex items-center gap-2"
                 data-testid="studio-collections-actions"
               >
-                <Tooltip content={t('library.newCollection')} side="top">
+                <Tooltip content={t('studio:library.newCollection')} side="top">
                   <Button
                     size="icon-sm"
                     onClick={() => {
                       setCreateOpen(true);
                     }}
-                    aria-label={t('library.newCollection')}
+                    aria-label={t('studio:library.newCollection')}
                   >
                     <PlusIcon size={16} aria-hidden />
                   </Button>
                 </Tooltip>
                 <OverflowMenu
-                  label={t('library.moreCollectionActions')}
+                  label={t('studio:library.moreCollectionActions')}
                   data-testid="studio-collections-more"
                   items={[
                     {
                       id: 'order',
-                      label: t('library.collectionOrderAria'),
+                      label: t('studio:library.collectionOrderAria'),
                       icon: <ListOrderedIcon size={14} aria-hidden />,
                       onSelect: () => setOrderOpen(true),
                     },
@@ -358,11 +358,11 @@ export function StudioCollectionsView() {
               <Dialog.Title>
                 <span className="inline-flex items-center gap-2">
                   <PlusIcon size={18} aria-hidden />
-                  {t('library.newCollection')}
+                  {t('studio:library.newCollection')}
                 </span>
               </Dialog.Title>
               <Dialog.Description>
-                {t('library.collectionCreateDescription')}
+                {t('studio:library.collectionCreateDescription')}
               </Dialog.Description>
               <div className="mt-4 flex flex-col gap-3">
                 <Input
@@ -386,26 +386,28 @@ export function StudioCollectionsView() {
                       setCollaborative(false);
                     }
                   }}
-                  aria-label={t('library.collectionStyle')}
+                  aria-label={t('studio:library.collectionStyle')}
                 />
                 {style === 'ALBUM' || style === 'EP' ? (
                   <div className="grid gap-3 sm:grid-cols-2">
                     <Input
                       type="date"
-                      label={t('library.releaseDate')}
+                      label={t('studio:library.releaseDate')}
                       value={releaseDate}
                       onChange={(event) => setReleaseDate(event.target.value)}
                     />
                     <Input
-                      label={t('library.collectionGenres')}
+                      label={t('studio:library.collectionGenres')}
                       value={genres}
-                      placeholder={t('library.collectionGenresPlaceholder')}
+                      placeholder={t(
+                        'studio:library.collectionGenresPlaceholder',
+                      )}
                       onChange={(event) => setGenres(event.target.value)}
                     />
                   </div>
                 ) : null}
                 <Select
-                  label={t('library.visibility')}
+                  label={t('studio:library.visibility')}
                   value={visibility}
                   onValueChange={(value) => {
                     const nextVisibility = value as
@@ -416,16 +418,25 @@ export function StudioCollectionsView() {
                     }
                   }}
                   options={[
-                    { id: 'PUBLIC', label: t('library.visibilityPublic') },
-                    { id: 'UNLISTED', label: t('library.visibilityUnlisted') },
-                    { id: 'PRIVATE', label: t('library.visibilityPrivate') },
+                    {
+                      id: 'PUBLIC',
+                      label: t('studio:library.visibilityPublic'),
+                    },
+                    {
+                      id: 'UNLISTED',
+                      label: t('studio:library.visibilityUnlisted'),
+                    },
+                    {
+                      id: 'PRIVATE',
+                      label: t('studio:library.visibilityPrivate'),
+                    },
                   ]}
                 />
                 {style === 'PLAYLIST' ? (
                   <div className="flex items-center justify-between gap-3 text-sm">
-                    <span>{t('library.othersCanAdd')}</span>
+                    <span>{t('studio:library.othersCanAdd')}</span>
                     <Toggle
-                      label={t('library.othersCanAdd')}
+                      label={t('studio:library.othersCanAdd')}
                       checked={collaborative}
                       disabled={visibility !== 'PUBLIC'}
                       onChange={setCollaborative}
@@ -437,7 +448,9 @@ export function StudioCollectionsView() {
                 <Dialog.Close>{t('actions.cancel')}</Dialog.Close>
                 <Button type="submit" disabled={!name.trim() || busy}>
                   <PlusIcon size={16} aria-hidden className="mr-1.5" />
-                  {busy ? t('library.creating') : t('library.create')}
+                  {busy
+                    ? t('studio:library.creating')
+                    : t('studio:library.create')}
                 </Button>
               </Dialog.Actions>
             </form>
@@ -448,8 +461,10 @@ export function StudioCollectionsView() {
               <FilterBar
                 searchValue={query}
                 onSearchChange={setQuery}
-                searchPlaceholder={t('library.searchCollectionsPlaceholder')}
-                searchLabel={t('library.searchCollections')}
+                searchPlaceholder={t(
+                  'studio:library.searchCollectionsPlaceholder',
+                )}
+                searchLabel={t('studio:library.searchCollections')}
               />
               <Tabs.Root
                 selectedIndex={
@@ -471,7 +486,7 @@ export function StudioCollectionsView() {
                 }}
               >
                 <Tabs.List
-                  aria-label={t('library.collectionTypes')}
+                  aria-label={t('studio:library.collectionTypes')}
                   className="flex-wrap"
                 >
                   <Tabs.Tab>
@@ -479,7 +494,7 @@ export function StudioCollectionsView() {
                       icon={<LibraryIcon size={16} />}
                       count={rows.length}
                     >
-                      {t('library.collectionTabs.all')}
+                      {t('studio:library.collectionTabs.all')}
                     </TabLabel>
                   </Tabs.Tab>
                   {CREATE_STYLES.map((option) => (
@@ -496,7 +511,7 @@ export function StudioCollectionsView() {
               <PageLoading label={t('settingsBody.loading')} />
             ) : loadError && rows.length === 0 ? (
               <PageError
-                title={t('library.collectionsLoadError')}
+                title={t('studio:library.collectionsLoadError')}
                 description={loadError}
                 onRetry={() => {
                   setLoading(true);
@@ -507,36 +522,39 @@ export function StudioCollectionsView() {
               <PageEmpty
                 title={
                   canCreate
-                    ? t('library.collectionsEmptyTitle')
-                    : t('library.collectionsEmptySavedTitle')
+                    ? t('studio:library.collectionsEmptyTitle')
+                    : t('studio:library.collectionsEmptySavedTitle')
                 }
                 description={
                   canCreate
-                    ? t('library.collectionsEmptyDescription')
-                    : t('library.collectionsEmptySavedDescription')
+                    ? t('studio:library.collectionsEmptyDescription')
+                    : t('studio:library.collectionsEmptySavedDescription')
                 }
                 action={
                   canCreate ? (
-                    <Tooltip content={t('library.newCollection')} side="top">
+                    <Tooltip
+                      content={t('studio:library.newCollection')}
+                      side="top"
+                    >
                       <Button
                         size="icon-sm"
                         variant="secondary"
                         onClick={() => setCreateOpen(true)}
-                        aria-label={t('library.newCollection')}
+                        aria-label={t('studio:library.newCollection')}
                       >
                         <PlusIcon size={16} aria-hidden />
                       </Button>
                     </Tooltip>
                   ) : (
                     <ButtonLink to="/discover" size="sm" variant="secondary">
-                      {t('library.browseDiscover')}
+                      {t('studio:library.browseDiscover')}
                     </ButtonLink>
                   )
                 }
               />
             ) : filteredRows.length === 0 ? (
               <PageEmpty
-                title={t('library.collectionsNoMatch')}
+                title={t('studio:library.collectionsNoMatch')}
                 action={
                   <Button
                     variant="secondary"
@@ -545,7 +563,7 @@ export function StudioCollectionsView() {
                       setFilter('ALL');
                     }}
                   >
-                    {t('library.clearFilters')}
+                    {t('studio:library.clearFilters')}
                   </Button>
                 }
               />
@@ -587,7 +605,9 @@ export function StudioCollectionsView() {
                       <Button
                         size="icon-sm"
                         variant="text"
-                        aria-label={t('library.playNamed', { name: c.name })}
+                        aria-label={t('studio:library.playNamed', {
+                          name: c.name,
+                        })}
                         disabled={playingSlug === c.slug}
                         onClick={() => {
                           if (playingSlug) {
@@ -619,7 +639,7 @@ export function StudioCollectionsView() {
                                 (item): item is TahtiPlayable => item !== null,
                               );
                             if (playables.length === 0) {
-                              toast.error(t('library.nothingPlayable'));
+                              toast.error(t('studio:library.nothingPlayable'));
                               return;
                             }
                             const [head, ...rest] = playables;
@@ -637,7 +657,7 @@ export function StudioCollectionsView() {
                       params={{ slug: c.slug }}
                       search={{ edit: true }}
                       variant="text"
-                      label={t('library.editNamed', { name: c.name })}
+                      label={t('studio:library.editNamed', { name: c.name })}
                     />
                     <StudioCollectionMoreMenu
                       col={c}

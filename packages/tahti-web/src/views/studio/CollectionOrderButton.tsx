@@ -18,7 +18,7 @@ export function CollectionOrderButton({
   onOpenChange?: (open: boolean) => void;
   hideTrigger?: boolean;
 } = {}) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [internalOpen, setInternalOpen] = useState(false);
   const open = openProp ?? internalOpen;
   const setOpen = onOpenChange ?? setInternalOpen;
@@ -37,11 +37,14 @@ export function CollectionOrderButton({
   return (
     <>
       {hideTrigger ? null : (
-        <Tooltip content={t('library.collectionOrderTooltip')} side="top">
+        <Tooltip
+          content={t('studio:library.collectionOrderTooltip')}
+          side="top"
+        >
           <Button
             size="icon-sm"
             variant="secondary"
-            aria-label={t('library.collectionOrderAria')}
+            aria-label={t('studio:library.collectionOrderAria')}
             onClick={() => setOpen(true)}
           >
             <ListOrderedIcon size={16} aria-hidden />
@@ -50,9 +53,9 @@ export function CollectionOrderButton({
       )}
       <ProfileOrderDialog
         isOpen={open}
-        title={t('library.collectionOrderTitle')}
-        description={t('library.collectionOrderDescription')}
-        empty={t('library.collectionOrderEmpty')}
+        title={t('studio:library.collectionOrderTitle')}
+        description={t('studio:library.collectionOrderDescription')}
+        empty={t('studio:library.collectionOrderEmpty')}
         load={load}
         save={reorderProfileCollections}
         onClose={() => setOpen(false)}

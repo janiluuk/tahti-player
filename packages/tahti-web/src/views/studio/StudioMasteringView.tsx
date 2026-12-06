@@ -122,7 +122,7 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
             <PageLoading label={t('loading.loadingTrack')} />
           ) : loadError || !source ? (
             <PageError
-              title={t('loadErrors.couldNotLoadThisTrack')}
+              title={t('studio:loadErrors.couldNotLoadThisTrack')}
               description={
                 loadError ??
                 t('studio:studioMasteringViewBatch31.sourceUnavailable')
@@ -141,7 +141,7 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
                         seconds: Math.round(source.durationSec),
                       })
                     : ''}
-                  {t('studioMoneyText.masteringSource')}
+                  {t('studio:studioMoneyText.masteringSource')}
                 </p>
               </StudioPanel>
 

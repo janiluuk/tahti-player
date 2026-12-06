@@ -78,7 +78,7 @@ export function TracklistPanel({
             onAddTracks ? (
               <Button size="sm" variant="secondary" onClick={onAddTracks}>
                 <ListPlusIcon size={16} aria-hidden />
-                {t('emptyActions.addTracks')}
+                {t('studio:emptyActions.addTracks')}
               </Button>
             ) : undefined
           }

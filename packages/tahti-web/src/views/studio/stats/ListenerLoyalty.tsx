@@ -19,7 +19,7 @@ export function ListenerLoyalty({
 }: {
   window: Omit<StatsAudienceWindow, 'includeBots'>;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [loyalty, setLoyalty] = useState<StatsLoyalty | null>(null);
   const [failed, setFailed] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
@@ -48,35 +48,37 @@ export function ListenerLoyalty({
 
   return (
     <StudioPanel
-      title={t('listenerLoyalty.listenerLoyalty')}
-      description={t('listenerLoyalty.howFarIntoATrack')}
+      title={t('studio:listenerLoyalty.listenerLoyalty')}
+      description={t('studio:listenerLoyalty.howFarIntoATrack')}
     >
       {failed ? (
         <PageError
-          title={t('loadErrors.couldNotLoadListenerLoyalty')}
+          title={t('studio:loadErrors.couldNotLoadListenerLoyalty')}
           onRetry={() => setReloadKey((key) => key + 1)}
         />
       ) : !loyalty ? null : loyalty.points.length === 0 ? (
         <p className="text-foreground-secondary text-sm">
-          {t('studioStatsText.loyaltyWaiting', { count: loyalty.minBucket })}
+          {t('studio:studioStatsText.loyaltyWaiting', {
+            count: loyalty.minBucket,
+          })}
         </p>
       ) : (
         <div data-testid="stats-loyalty" className="flex flex-col gap-3">
           <p className="text-sm">
             {halfway
-              ? t('studioStatsText.gotHalfway', {
+              ? t('studio:studioStatsText.gotHalfway', {
                   percent: percent(halfway.share),
                 })
               : null}
             {halfway && end ? ' · ' : null}
             {end
-              ? t('studioStatsText.listenedToEnd', {
+              ? t('studio:studioStatsText.listenedToEnd', {
                   percent: percent(end.share),
                 })
               : null}
             <span className="text-foreground-secondary">
               {' '}
-              {t('studioStatsText.listensTotal', {
+              {t('studio:studioStatsText.listensTotal', {
                 count: loyalty.total,
                 formatted: loyalty.total.toLocaleString(dateLocaleTag()),
               })}
@@ -85,7 +87,7 @@ export function ListenerLoyalty({
           <div
             className="h-44 w-full"
             role="img"
-            aria-label={t('listenerLoyalty.shareStillListeningByOf')}
+            aria-label={t('studio:listenerLoyalty.shareStillListeningByOf')}
           >
             <DayOfWeekChart
               values={loyalty.points.map((point) => point.share * 100)}
@@ -93,14 +95,14 @@ export function ListenerLoyalty({
                 weekdays: loyalty.points.map((point) => String(point.percent)),
               }}
               formatValue={(value) =>
-                t('studioStatsText.stillListening', {
+                t('studio:studioStatsText.stillListening', {
                   percent: Math.round(value),
                 })
               }
             />
           </div>
           <p className="text-foreground-secondary text-xs">
-            {t('studioStatsText.percentOfTrack')}
+            {t('studio:studioStatsText.percentOfTrack')}
           </p>
         </div>
       )}

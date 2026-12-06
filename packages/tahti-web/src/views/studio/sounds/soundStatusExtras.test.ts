@@ -7,17 +7,17 @@ import { soundStatusExtras } from './soundStatusExtras';
 
 const t = ((key: string, options?: Record<string, unknown>) => {
   switch (key) {
-    case 'library.soundPinned':
+    case 'studio:library.soundPinned':
       return ', pinned';
-    case 'library.soundPrivate':
+    case 'studio:library.soundPrivate':
       return ', private';
-    case 'library.soundDownloadsOff':
+    case 'studio:library.soundDownloadsOff':
       return ', downloads off';
-    case 'library.soundVia':
+    case 'studio:library.soundVia':
       return `, via ${String(options?.provider ?? '')}`;
-    case 'library.soundDurationMin':
+    case 'studio:library.soundDurationMin':
       return `, ${String(options?.minutes ?? '')} min`;
-    case 'library.soundDurationHours':
+    case 'studio:library.soundDurationHours':
       return `, ${String(options?.hours ?? '')} h ${String(options?.minutes ?? '')} min`;
     default:
       return key;

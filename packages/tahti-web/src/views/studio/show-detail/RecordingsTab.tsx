@@ -23,13 +23,13 @@ export function RecordingsTab({ state }: { state: ShowDetailState }) {
     >
       {episodesLoadError ? (
         <PageError
-          title={t('loadErrors.couldNotLoadRecordings')}
+          title={t('studio:loadErrors.couldNotLoadRecordings')}
           description={episodesLoadError}
           onRetry={reload}
         />
       ) : recordings.length === 0 ? (
         <>
-          <PageEmpty title={t('empties.noShowRecordings')} />
+          <PageEmpty title={t('studio:empties.noShowRecordings')} />
           {bookingsLoadError ? (
             <p className="text-foreground-secondary mt-2 text-xs">
               Upcoming bookings could not be refreshed: {bookingsLoadError}
@@ -58,7 +58,7 @@ export function RecordingsTab({ state }: { state: ShowDetailState }) {
                   {episode.slotStartAt ? (
                     <ListingDate value={episode.slotStartAt} />
                   ) : (
-                    t('studioStringsBatch37.recordedEpisode')
+                    t('studio:studioStringsBatch37.recordedEpisode')
                   )}{' '}
                   · {episode.status}
                 </p>

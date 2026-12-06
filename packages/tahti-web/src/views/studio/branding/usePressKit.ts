@@ -73,7 +73,7 @@ export function usePressKit() {
 
   useEffect(() => {
     reload().catch(() =>
-      toast.error(i18n.t('web:toasts.couldNotLoadBranding')),
+      toast.error(i18n.t('studio:toasts.couldNotLoadBranding')),
     );
   }, []);
 
@@ -121,7 +121,7 @@ export function usePressKit() {
       if (uploaded.images.length === 0) {
         toast.error(
           uploaded.errors.join('; ') ||
-            i18n.t('web:studioStringsBatch37.noImagesUploaded'),
+            i18n.t('studio:studioStringsBatch37.noImagesUploaded'),
         );
         return;
       }
@@ -159,7 +159,7 @@ export function usePressKit() {
         );
       }
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotUpdatePhotoGallery'));
+      toast.error(i18n.t('studio:toasts.couldNotUpdatePhotoGallery'));
     } finally {
       setBusy(false);
     }
@@ -203,7 +203,7 @@ export function usePressKit() {
       );
     } catch {
       setImages(images);
-      toast.error(i18n.t('web:toasts.couldNotSavePhotoOrder'));
+      toast.error(i18n.t('studio:toasts.couldNotSavePhotoOrder'));
     }
   };
 
@@ -248,12 +248,12 @@ export function usePressKit() {
       const result = await patchPressKitBio(pressKit.bioShort);
       if (result.ok) {
         setPressKit(result.data);
-        toast.success(i18n.t('web:toasts.pressKitBioSaved'));
+        toast.success(i18n.t('studio:toasts.pressKitBioSaved'));
       } else {
         toast.error(result.error);
       }
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotSavePressKitBio'));
+      toast.error(i18n.t('studio:toasts.couldNotSavePressKitBio'));
     }
   };
 

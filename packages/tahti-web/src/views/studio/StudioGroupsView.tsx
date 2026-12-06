@@ -40,7 +40,7 @@ import {
 import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
 
 export function StudioGroupsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const [creating, setCreating] = useState(false);
   const [name, setName] = useState('');
@@ -98,7 +98,9 @@ export function StudioGroupsView() {
           toast.error(cover.error);
         }
       }
-      toast.success(t('toasts.groupCreated', { name: result.data.name }));
+      toast.success(
+        t('studio:toasts.groupCreated', { name: result.data.name }),
+      );
       void navigate({
         to: '/studio/groups/$slug',
         params: { slug: result.data.slug },
@@ -110,12 +112,12 @@ export function StudioGroupsView() {
 
   const renderList = () => {
     if (loading) {
-      return <PageLoading label={t('studioGroups.loading')} />;
+      return <PageLoading label={t('groupsDirectory.loading')} />;
     }
     if (error && groups.length === 0) {
       return (
         <PageError
-          title={t('studioGroups.loadError')}
+          title={t('groupsDirectory.loadError')}
           description={error}
           onRetry={reload}
         />
@@ -124,8 +126,8 @@ export function StudioGroupsView() {
     if (groups.length === 0) {
       return (
         <PageEmpty
-          title={t('studioGroups.emptyTitle')}
-          description={t('studioGroups.emptyDescription')}
+          title={t('groupsDirectory.emptyTitle')}
+          description={t('studio:studioGroups.emptyDescription')}
           action={
             creating ? undefined : (
               <Button
@@ -134,7 +136,7 @@ export function StudioGroupsView() {
                 onClick={() => setCreating(true)}
               >
                 <PlusIcon size={16} aria-hidden />
-                {t('studioGroups.newGroup')}
+                {t('studio:studioGroups.newGroup')}
               </Button>
             )
           }
@@ -166,12 +168,12 @@ export function StudioGroupsView() {
                     </Badge>
                     {group.isPublic ? null : (
                       <Badge variant="pill" color="secondary">
-                        {t('studioGroups.privateBadge')}
+                        {t('studio:studioGroups.privateBadge')}
                       </Badge>
                     )}
                     {pending > 0 ? (
                       <Badge variant="pill" color="orange">
-                        {t('studioGroups.toReview', { count: pending })}
+                        {t('studio:studioGroups.toReview', { count: pending })}
                       </Badge>
                     ) : null}
                   </div>
@@ -186,9 +188,9 @@ export function StudioGroupsView() {
                 params={{ slug: group.slug }}
                 size="sm"
                 variant="secondary"
-                aria-label={`${t('studioGroups.open')} ${group.name}`}
+                aria-label={`${t('studio:studioGroups.open')} ${group.name}`}
               >
-                {t('studioGroups.open')}
+                {t('studio:studioGroups.open')}
               </ButtonLink>
             </li>
           );
@@ -201,43 +203,43 @@ export function StudioGroupsView() {
     <StudioGate>
       <div className="studio-page-layout mx-auto flex max-w-3xl flex-col gap-6">
         <ViewShell
-          title={t('studioGroups.title')}
-          subtitle={t('studioGroups.subtitle')}
+          title={t('studio:studioGroups.title')}
+          subtitle={t('studio:studioGroups.subtitle')}
           classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
           actions={
             creating ? null : (
               <Button size="sm" onClick={() => setCreating(true)}>
                 <PlusIcon size={14} aria-hidden className="mr-1.5" />
-                {t('studioGroups.newGroup')}
+                {t('studio:studioGroups.newGroup')}
               </Button>
             )
           }
         >
           {creating ? (
             <StudioPanel
-              title={t('studioGroups.createPanelTitle')}
-              description={t('studioGroups.createPanelDescription')}
+              title={t('studio:studioGroups.createPanelTitle')}
+              description={t('studio:studioGroups.createPanelDescription')}
             >
               <form
                 className="flex flex-col gap-3"
                 onSubmit={(event) => void submit(event)}
               >
                 <Input
-                  label={t('studioGroups.name')}
+                  label={t('studio:studioGroups.name')}
                   value={name}
                   onChange={(event) => setName(event.target.value)}
-                  placeholder={t('studioGroups.namePlaceholder')}
+                  placeholder={t('studio:studioGroups.namePlaceholder')}
                   required
                 />
                 <Textarea
-                  label={t('studioGroups.description')}
+                  label={t('studio:studioGroups.description')}
                   value={description}
                   onChange={(event) => setDescription(event.target.value)}
                   rows={3}
                 />
                 <div className="flex flex-col gap-2">
                   <span className="text-sm font-medium">
-                    {t('studioGroups.coverImage')}
+                    {t('studio:studioGroups.coverImage')}
                   </span>
                   <div className="flex flex-wrap items-center gap-3">
                     <MediaArtwork
@@ -254,8 +256,8 @@ export function StudioGroupsView() {
                         onClick={() => setCoverPickerOpen(true)}
                       >
                         {pendingCover
-                          ? t('studioGroups.changeCover')
-                          : t('studioGroups.uploadCover')}
+                          ? t('studio:studioGroups.changeCover')
+                          : t('studio:studioGroups.uploadCover')}
                       </Button>
                       {pendingCover ? (
                         <Button
@@ -267,14 +269,14 @@ export function StudioGroupsView() {
                             setPendingCoverPreview(null);
                           }}
                         >
-                          {t('studioGroups.removeCover')}
+                          {t('studio:studioGroups.removeCover')}
                         </Button>
                       ) : null}
                     </div>
                   </div>
                 </div>
                 <Select
-                  label={t('studioGroups.whoCanJoin')}
+                  label={t('studio:studioGroups.whoCanJoin')}
                   value={joinPolicy}
                   onValueChange={(value) =>
                     setJoinPolicy(value as GroupJoinPolicy)
@@ -282,7 +284,7 @@ export function StudioGroupsView() {
                   options={joinPolicyOptions(t)}
                 />
                 <Select
-                  label={t('studioGroups.newSounds')}
+                  label={t('studio:studioGroups.newSounds')}
                   value={submitPolicy}
                   onValueChange={(value) =>
                     setSubmitPolicy(value as GroupSubmitPolicy)
@@ -290,15 +292,15 @@ export function StudioGroupsView() {
                   options={submitPolicyOptions(t)}
                 />
                 <Toggle
-                  label={t('studioGroups.public')}
+                  label={t('studio:studioGroups.public')}
                   showLabel
-                  description={t('studioGroups.publicDescription')}
+                  description={t('studio:studioGroups.publicDescription')}
                   checked={isPublic}
                   onChange={setIsPublic}
                 />
                 <div className="flex gap-2">
                   <Button type="submit" disabled={busy || !name.trim()}>
-                    {t('studioGroups.createGroup')}
+                    {t('studio:studioGroups.createGroup')}
                   </Button>
                   <Button
                     type="button"
@@ -313,16 +315,18 @@ export function StudioGroupsView() {
                 isOpen={coverPickerOpen}
                 onClose={() => setCoverPickerOpen(false)}
               >
-                <Dialog.Title>{t('studioGroups.uploadCover')}</Dialog.Title>
+                <Dialog.Title>
+                  {t('studio:studioGroups.uploadCover')}
+                </Dialog.Title>
                 <Dialog.Description>
-                  {t('studioGroups.uploadCoverDescription')}
+                  {t('studio:studioGroups.uploadCoverDescription')}
                 </Dialog.Description>
                 <div className="mt-4">
                   <FilePicker
                     labels={{
-                      title: t('studioGroups.coverImage'),
-                      description: t('studioGroups.coverImageTypes'),
-                      browse: t('studioGroups.chooseCoverImage'),
+                      title: t('studio:studioGroups.coverImage'),
+                      description: t('studio:studioGroups.coverImageTypes'),
+                      browse: t('studio:studioGroups.chooseCoverImage'),
                     }}
                     accept="image/jpeg,image/png,image/webp,image/gif"
                     onFiles={(files) => {
@@ -350,7 +354,7 @@ export function StudioGroupsView() {
               </Dialog.Root>
             </StudioPanel>
           ) : null}
-          <StudioPanel title={t('studioGroups.yourGroups')}>
+          <StudioPanel title={t('studio:studioGroups.yourGroups')}>
             {renderList()}
           </StudioPanel>
         </ViewShell>

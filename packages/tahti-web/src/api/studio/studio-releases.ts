@@ -199,7 +199,7 @@ export async function fetchStudioRelease(
       ? { ok: true, data: release }
       : {
           ok: false,
-          error: i18n.t('web:studioStringsBatch38.releaseNotFound'),
+          error: i18n.t('studio:studioStringsBatch38.releaseNotFound'),
         };
   }
   try {
@@ -213,7 +213,7 @@ export async function fetchStudioRelease(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:studioStringsBatch38.couldNotLoadRelease'),
+          : i18n.t('studio:studioStringsBatch38.couldNotLoadRelease'),
     };
   }
 }
@@ -283,7 +283,7 @@ export async function deleteStudioRelease(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:studioStringsBatch38.couldNotDeleteRelease'),
+          : i18n.t('studio:studioStringsBatch38.couldNotDeleteRelease'),
     };
   }
 }
@@ -313,7 +313,7 @@ export async function patchStudioReleaseVisual(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:studioStringsBatch38.visualSettingsFailed'),
+          : i18n.t('studio:studioStringsBatch38.visualSettingsFailed'),
     };
   }
 }
@@ -351,7 +351,7 @@ export async function addStudioReleaseTrack(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:studioStringsBatch38.trackAddFailed'),
+          : i18n.t('studio:studioStringsBatch38.trackAddFailed'),
     };
   }
 }
@@ -378,7 +378,7 @@ export async function reorderStudioReleaseTracks(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:studioStringsBatch38.trackOrderFailed'),
+          : i18n.t('studio:studioStringsBatch38.trackOrderFailed'),
     };
   }
 }
@@ -402,7 +402,7 @@ export async function removeStudioReleaseTrack(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:studioStringsBatch38.trackRemovalFailed'),
+          : i18n.t('studio:studioStringsBatch38.trackRemovalFailed'),
     };
   }
 }
@@ -482,7 +482,7 @@ export async function uploadReleaseArtwork(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:studioStringsBatch38.artworkUploadFailed'),
+          : i18n.t('studio:studioStringsBatch38.artworkUploadFailed'),
     };
   }
 }
@@ -507,7 +507,7 @@ export async function removeReleaseArtwork(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:studioStringsBatch38.artworkRemovalFailed'),
+          : i18n.t('studio:studioStringsBatch38.artworkRemovalFailed'),
     };
   }
 }
@@ -649,7 +649,7 @@ export async function requestSoundStems(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:studioStringsBatch38.stemRequestFailed'),
+          : i18n.t('studio:studioStringsBatch38.stemRequestFailed'),
     };
   }
 }
@@ -690,7 +690,7 @@ export async function patchReleaseTrackCredits(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:studioStringsBatch38.couldNotSaveCredits'),
+          : i18n.t('studio:studioStringsBatch38.couldNotSaveCredits'),
     };
   }
 }

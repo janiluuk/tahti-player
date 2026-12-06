@@ -67,7 +67,7 @@ export function StudioListeningPartyFormView({
         }
         if (!data) {
           if (notFound) {
-            toast.error(i18n.t('web:toasts.listeningPartyNotFound'));
+            toast.error(i18n.t('studio:toasts.listeningPartyNotFound'));
             void navigate({
               to: '/studio/schedule',
               search: { show: 'parties' },
@@ -184,7 +184,7 @@ export function StudioListeningPartyFormView({
               <PageLoading label={t('loading.loading')} />
             ) : loadError ? (
               <PageError
-                title={t('loadErrors.couldNotLoad')}
+                title={t('studio:loadErrors.couldNotLoad')}
                 description={loadError}
                 onRetry={() => setAttempt((n) => n + 1)}
               />

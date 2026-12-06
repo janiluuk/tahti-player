@@ -67,7 +67,7 @@ function NextStepFooter({
         className="border-border-subtle text-foreground-secondary mt-4 rounded-lg border px-4 py-3 text-sm"
         data-testid="go-live-final-guidance"
       >
-        {t('goLivePage.next.finalGuidance')}
+        {t('studio:goLivePage.next.finalGuidance')}
       </p>
     );
   }
@@ -79,8 +79,8 @@ function NextStepFooter({
         className="bg-foreground text-background focus-visible:outline-focus-ring min-h-11 rounded-md px-4 font-semibold not-disabled:hover:opacity-90 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2"
         onClick={() => onNext(next)}
       >
-        {t('goLivePage.next.label', {
-          step: t(`goLivePage.steps.${next}`),
+        {t('studio:goLivePage.next.label', {
+          step: t(`studio:goLivePage.steps.${next}`),
         })}
       </Button>
     </div>
@@ -104,7 +104,7 @@ function StepPanel({
       return (
         <div className="flex flex-col gap-4">
           <PageErrorBanner
-            title={t('loadErrors.couldNotLoadYourShowDetails')}
+            title={t('studio:loadErrors.couldNotLoadYourShowDetails')}
             description={state.preflightError ?? undefined}
             onRetry={() => void state.reload()}
           />
@@ -152,7 +152,7 @@ function GoLiveSkeleton() {
   return (
     <div
       aria-busy="true"
-      aria-label={t('goLivePage.loading')}
+      aria-label={t('studio:goLivePage.loading')}
       role="region"
       data-testid="go-live-loading"
       className="grid w-full gap-6 md:grid-cols-[16rem_minmax(0,1fr)]"
@@ -256,29 +256,31 @@ export function StudioGoLiveView() {
         if (progress.showNameSaved) {
           return isCurrent ? preflight?.title?.trim() || undefined : undefined;
         }
-        return t('goLivePage.caption.required');
+        return t('studio:goLivePage.caption.required');
       case 'credentials':
         return progress.settingsFailed
-          ? t('goLivePage.caption.couldNotLoad')
+          ? t('studio:goLivePage.caption.couldNotLoad')
           : undefined;
       case 'encoder':
         if (reconnecting) {
-          return t('goLivePage.caption.reconnecting');
+          return t('studio:goLivePage.caption.reconnecting');
         }
         if (progress.signalOk) {
-          return isCurrent ? t('goLivePage.caption.connected') : undefined;
+          return isCurrent
+            ? t('studio:goLivePage.caption.connected')
+            : undefined;
         }
-        return t('goLivePage.caption.required');
+        return t('studio:goLivePage.caption.required');
       case 'recording':
         if (!isCurrent || !state.recordEnabled) {
           return undefined;
         }
-        return t('goLivePage.caption.recordingOn');
+        return t('studio:goLivePage.caption.recordingOn');
       case 'destinations':
         if (!isCurrent || state.targets.length === 0) {
           return undefined;
         }
-        return t('goLivePage.caption.destinations', {
+        return t('studio:goLivePage.caption.destinations', {
           count: state.targets.length,
         });
       default:
@@ -296,10 +298,12 @@ export function StudioGoLiveView() {
     const caption = captionFor(step);
     return {
       id: step,
-      title: t(`goLivePage.steps.${step}`),
+      title: t(`studio:goLivePage.steps.${step}`),
       status: stepStatus,
       caption:
-        done && caption === undefined ? t('goLivePage.stepper.done') : caption,
+        done && caption === undefined
+          ? t('studio:goLivePage.stepper.done')
+          : caption,
     };
   });
 
@@ -341,16 +345,16 @@ export function StudioGoLiveView() {
               <div className="grid w-full gap-6 md:grid-cols-[12rem_minmax(0,1fr)]">
                 <Stepper
                   steps={steps}
-                  aria-label={t('goLivePage.stepper.label')}
+                  aria-label={t('studio:goLivePage.stepper.label')}
                   statusLabels={{
-                    complete: t('goLivePage.stepper.done'),
-                    current: t('goLivePage.stepper.current'),
-                    upcoming: t('goLivePage.stepper.upcoming'),
-                    error: t('goLivePage.stepper.error'),
+                    complete: t('studio:goLivePage.stepper.done'),
+                    current: t('studio:goLivePage.stepper.current'),
+                    upcoming: t('studio:goLivePage.stepper.upcoming'),
+                    error: t('studio:goLivePage.stepper.error'),
                   }}
                   collapse="mobile"
                   collapsedLabel={(position, total, title) =>
-                    t('goLivePage.stepper.collapsed', {
+                    t('studio:goLivePage.stepper.collapsed', {
                       position,
                       total,
                       title,
@@ -382,9 +386,9 @@ export function StudioGoLiveView() {
               {t('studio:goLive.howBroadcastingWorksHere')}
             </Dialog.Title>
             <div className="text-foreground-secondary mt-3 flex flex-col gap-3 text-sm leading-relaxed">
-              <p>{t('goLivePage.help.connect')}</p>
-              <p>{t('goLivePage.help.obs')}</p>
-              <p>{t('goLivePage.help.multistream')}</p>
+              <p>{t('studio:goLivePage.help.connect')}</p>
+              <p>{t('studio:goLivePage.help.obs')}</p>
+              <p>{t('studio:goLivePage.help.multistream')}</p>
             </div>
             <div className="mt-5 flex justify-end">
               <Button
@@ -399,9 +403,9 @@ export function StudioGoLiveView() {
 
           <ConfirmDialog
             isOpen={confirmGoLive}
-            title={t('studioGoLive.confirmTitle')}
-            description={t('studioGoLive.confirmDescription')}
-            confirmLabel={t('studioGoLive.confirmLabel')}
+            title={t('studio:studioGoLive.confirmTitle')}
+            description={t('studio:studioGoLive.confirmDescription')}
+            confirmLabel={t('studio:studioGoLive.confirmLabel')}
             onCancel={() => setConfirmGoLive(false)}
             onConfirm={() => {
               setConfirmGoLive(false);
@@ -410,9 +414,9 @@ export function StudioGoLiveView() {
           />
           <ConfirmDialog
             isOpen={confirmEnd}
-            title={t('goLivePage.end.confirmTitle')}
-            description={t('goLivePage.end.confirmDescription')}
-            confirmLabel={t('goLivePage.end.confirmLabel')}
+            title={t('studio:goLivePage.end.confirmTitle')}
+            description={t('studio:goLivePage.end.confirmDescription')}
+            confirmLabel={t('studio:goLivePage.end.confirmLabel')}
             destructive
             onCancel={() => setConfirmEnd(false)}
             onConfirm={() => {

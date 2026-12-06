@@ -47,12 +47,12 @@ export function GroupsDirectory() {
 
   const renderList = () => {
     if (loading) {
-      return <PageLoading label={t('studioGroups.loading')} />;
+      return <PageLoading label={t('groupsDirectory.loading')} />;
     }
     if (error && groups.length === 0) {
       return (
         <PageError
-          title={t('studioGroups.loadError')}
+          title={t('groupsDirectory.loadError')}
           description={error}
           onRetry={() => setAttempt((value) => value + 1)}
         />
@@ -63,10 +63,10 @@ export function GroupsDirectory() {
         <PageEmpty
           title={
             query.trim()
-              ? t('studioGroups.searchEmpty')
-              : t('studioGroups.emptyTitle')
+              ? t('groupsDirectory.searchEmpty')
+              : t('groupsDirectory.emptyTitle')
           }
-          description={t('studioGroups.directoryEmptyDescription')}
+          description={t('groupsDirectory.directoryEmptyDescription')}
         />
       );
     }
@@ -95,7 +95,7 @@ export function GroupsDirectory() {
             artworkOverlay={
               group.joinPolicy === 'REQUEST' ? (
                 <Badge variant="pill" color="secondary">
-                  {t('studioGroups.joinRequest')}
+                  {t('groupsDirectory.joinRequest')}
                 </Badge>
               ) : undefined
             }
@@ -122,7 +122,7 @@ export function GroupsDirectory() {
           data-testid="groups-directory-search"
           searchValue={query}
           onSearchChange={setQuery}
-          searchFieldLabel={t('studioGroups.searchLabel')}
+          searchFieldLabel={t('groupsDirectory.searchLabel')}
           searchPlaceholder={t('discover.groupsSearchPlaceholder')}
         />
       </div>

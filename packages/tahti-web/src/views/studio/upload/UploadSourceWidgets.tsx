@@ -52,27 +52,27 @@ const DIALOG_SOURCES: ImportSourcePlugin[] = [
 function sourceSubtitle(
   source: ImportSourcePlugin,
   status: ConnectionStatus | undefined,
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'studio']>,
 ): string {
   if (source.kind !== 'oauth') {
-    return t('library.uploadSourceReady');
+    return t('studio:library.uploadSourceReady');
   }
   if (!status) {
-    return t('library.uploadSourceChecking');
+    return t('studio:library.uploadSourceChecking');
   }
   if (status.unavailable) {
-    return t('library.uploadSourceUnavailable');
+    return t('studio:library.uploadSourceUnavailable');
   }
   if (status.connected) {
     return t('library.uploadSourceConnected');
   }
   return status.configured
-    ? t('library.uploadSourceNotConnected')
-    : t('library.uploadSourceNotAvailable');
+    ? t('studio:library.uploadSourceNotConnected')
+    : t('studio:library.uploadSourceNotAvailable');
 }
 
 export function UploadSourceWidgets() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const [statuses, setStatuses] = useState<
     Partial<Record<IntegrationId, ConnectionStatus>>
@@ -130,7 +130,7 @@ export function UploadSourceWidgets() {
         id="source-widgets-title"
         className="text-foreground-secondary mb-3 text-xs font-semibold tracking-wide uppercase"
       >
-        {t('library.uploadSourcesTitle')}
+        {t('studio:library.uploadSourcesTitle')}
       </h2>
       <Button
         variant="secondary"
@@ -139,14 +139,14 @@ export function UploadSourceWidgets() {
         onClick={() => setPickerOpen(true)}
       >
         <DownloadIcon size={16} aria-hidden />
-        {t('library.importButton')}
+        {t('studio:library.importButton')}
       </Button>
       {pickerOpen ? (
         <Dialog
           isOpen
           onClose={() => setPickerOpen(false)}
-          title={t('library.importPickerTitle')}
-          description={t('library.importPickerHint')}
+          title={t('studio:library.importPickerTitle')}
+          description={t('studio:library.importPickerHint')}
         >
           <ul
             className="mt-3 flex flex-col gap-2 sm:grid sm:grid-cols-2"

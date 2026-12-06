@@ -36,7 +36,7 @@ import { StudioGate } from '../../../components/StudioGate';
 import { StudioPanel } from '../../../components/StudioPanel';
 import { Eyebrow } from '../../../components/tahti/Eyebrow';
 import { useEditMode } from '../../../lib/useEditMode';
-import { webT } from '../../../lib/webT';
+import { studioT } from '../../../lib/webT';
 import { trimToCuts } from '../episodeTrim';
 import { episodeStatusLabel } from '../StudioShowsView';
 
@@ -107,12 +107,15 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
         <div className="studio-page-layout flex w-full flex-col">
           {loadError ? (
             <PageError
-              title={t('loadErrors.couldNotLoadThisEpisode')}
+              title={t('studio:loadErrors.couldNotLoadThisEpisode')}
               description={loadError}
               onRetry={() => setAttempt((n) => n + 1)}
             />
           ) : notFound ? (
-            <PageEmpty headingLevel={1} title={t('empties.episodeNotFound')} />
+            <PageEmpty
+              headingLevel={1}
+              title={t('studio:empties.episodeNotFound')}
+            />
           ) : (
             <PageLoading label={t('loading.loading')} />
           )}
@@ -138,7 +141,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
       setMsg(text);
       toast.success(text);
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotApproveEpisode'));
+      toast.error(i18n.t('studio:toasts.couldNotApproveEpisode'));
     } finally {
       setBusy(false);
     }
@@ -171,7 +174,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
       setMsg(text);
       (r.ok ? toast.success : toast.error)(text);
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotQueueRender'));
+      toast.error(i18n.t('studio:toasts.couldNotQueueRender'));
     } finally {
       setBusy(false);
     }
@@ -224,7 +227,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
           }
           corner={
             <Tooltip
-              content={webT()('templateText.backTo', {
+              content={studioT()('studio:templateText.backTo', {
                 name:
                   show?.title ??
                   t('studio:studioEpisodeReviewViewBatch32.showFallback'),
@@ -235,7 +238,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
               <BackButtonLink
                 to="/studio/shows/$id"
                 params={{ id: episode.showId }}
-                aria-label={webT()('templateText.backTo', {
+                aria-label={studioT()('studio:templateText.backTo', {
                   name:
                     show?.title ??
                     t('studio:studioEpisodeReviewViewBatch32.showFallback'),
@@ -360,7 +363,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
                     {t('studio:episodeReview.goLiveToRecord')}
                   </ButtonLink>
                   <p className="text-foreground-secondary w-full text-xs">
-                    {t('studioMoneyText.episodeAfterBroadcast')}
+                    {t('studio:studioMoneyText.episodeAfterBroadcast')}
                   </p>
                 </div>
               )}

@@ -77,7 +77,7 @@ const EMPTY_GROUP: GroupSnapshot = {
 };
 
 function GroupDetail({ slug }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const snapshot = useSnapshotFetch<GroupSnapshot>(
     `studio-group:${slug}`,
@@ -178,7 +178,7 @@ function GroupDetail({ slug }: Props) {
       const saved = { ...group, ...result.data };
       setGroup(() => saved);
       seedForm(saved);
-      toast.success(t('studioGroups.saved'));
+      toast.success(t('studio:studioGroups.saved'));
     } finally {
       setSaving(false);
     }
@@ -203,7 +203,7 @@ function GroupDetail({ slug }: Props) {
     setGroup(() => saved);
     setSeeded(saved);
     setUploadOpen(false);
-    toast.success(t('toasts.coverUploaded'));
+    toast.success(t('studio:toasts.coverUploaded'));
   };
 
   const removeCover = async () => {
@@ -219,7 +219,7 @@ function GroupDetail({ slug }: Props) {
     const saved = { ...group, coverUrl: null };
     setGroup(() => saved);
     setSeeded(saved);
-    toast.success(t('toasts.coverRemoved'));
+    toast.success(t('studio:toasts.coverRemoved'));
   };
 
   const resolveRequest = async (
@@ -238,10 +238,10 @@ function GroupDetail({ slug }: Props) {
       }));
       toast.success(
         action === 'APPROVE'
-          ? t('studioGroups.memberJoined', {
+          ? t('studio:studioGroups.memberJoined', {
               name: groupPersonName(request.user),
             })
-          : t('studioGroups.requestDeclined'),
+          : t('studio:studioGroups.requestDeclined'),
       );
     } finally {
       setBusyId(null);
@@ -269,8 +269,8 @@ function GroupDetail({ slug }: Props) {
       }));
       toast.success(
         action === 'approve'
-          ? t('studioGroups.submissionAdded')
-          : t('studioGroups.submissionDeclined'),
+          ? t('studio:studioGroups.submissionAdded')
+          : t('studio:studioGroups.submissionDeclined'),
       );
     } finally {
       setBusyId(null);
@@ -284,19 +284,19 @@ function GroupDetail({ slug }: Props) {
       toast.error(result.error);
       return;
     }
-    toast.success(t('studioGroups.deleted'));
+    toast.success(t('studio:studioGroups.deleted'));
     void navigate({ to: '/studio/groups' });
   };
 
   if (loading) {
-    return <PageLoading label={t('studioGroups.loadingGroup')} />;
+    return <PageLoading label={t('studio:studioGroups.loadingGroup')} />;
   }
 
   if (!group) {
     return (
       <PageError
-        title={t('studioGroups.notFound')}
-        description={error ?? t('studioGroups.notMember')}
+        title={t('studio:studioGroups.notFound')}
+        description={error ?? t('studio:studioGroups.notMember')}
         onRetry={reload}
       />
     );
@@ -314,10 +314,10 @@ function GroupDetail({ slug }: Props) {
               to="/studio/groups"
               size="sm"
               variant="text"
-              aria-label={t('studioGroups.backToGroups')}
+              aria-label={t('studio:studioGroups.backToGroups')}
             >
               <ArrowLeftIcon size={14} aria-hidden className="mr-1.5" />
-              {t('studioGroups.groups')}
+              {t('studio:studioGroups.groups')}
             </ButtonLink>
             <ButtonLink
               to="/groups/$slug"
@@ -326,7 +326,7 @@ function GroupDetail({ slug }: Props) {
               variant="secondary"
             >
               <ExternalLinkIcon size={14} aria-hidden className="mr-1.5" />
-              {t('studioGroups.publicPage')}
+              {t('studio:studioGroups.publicPage')}
             </ButtonLink>
             {founder ? (
               <ButtonLink
@@ -336,7 +336,7 @@ function GroupDetail({ slug }: Props) {
                 variant="secondary"
               >
                 <ListMusicIcon size={14} aria-hidden className="mr-1.5" />
-                {t('studioGroups.collectivePlaylist')}
+                {t('studio:studioGroups.collectivePlaylist')}
               </ButtonLink>
             ) : null}
           </div>
@@ -344,35 +344,35 @@ function GroupDetail({ slug }: Props) {
       >
         {error ? (
           <PageErrorBanner
-            title={t('studioGroups.refreshError')}
+            title={t('studio:studioGroups.refreshError')}
             description={error}
             onRetry={reload}
           />
         ) : null}
         {canManage ? (
           <StudioPanel
-            title={t('studioGroups.settingsTitle')}
-            description={t('studioGroups.settingsDescription')}
+            title={t('studio:studioGroups.settingsTitle')}
+            description={t('studio:studioGroups.settingsDescription')}
           >
             <form
               className="flex flex-col gap-3"
               onSubmit={(event) => void save(event)}
             >
               <Input
-                label={t('studioGroups.name')}
+                label={t('studio:studioGroups.name')}
                 value={name}
                 onChange={(event) => setName(event.target.value)}
                 required
               />
               <Textarea
-                label={t('studioGroups.description')}
+                label={t('studio:studioGroups.description')}
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 rows={3}
               />
               <div className="flex flex-col gap-2">
                 <span className="text-sm font-medium">
-                  {t('studioGroups.coverImage')}
+                  {t('studio:studioGroups.coverImage')}
                 </span>
                 <div className="flex flex-wrap items-center gap-3">
                   <MediaArtwork
@@ -389,8 +389,8 @@ function GroupDetail({ slug }: Props) {
                       onClick={() => setUploadOpen(true)}
                     >
                       {coverUrl
-                        ? t('studioGroups.changeCover')
-                        : t('studioGroups.uploadCover')}
+                        ? t('studio:studioGroups.changeCover')
+                        : t('studio:studioGroups.uploadCover')}
                     </Button>
                     {coverUrl ? (
                       <Button
@@ -399,14 +399,14 @@ function GroupDetail({ slug }: Props) {
                         variant="text"
                         onClick={() => void removeCover()}
                       >
-                        {t('studioGroups.removeCover')}
+                        {t('studio:studioGroups.removeCover')}
                       </Button>
                     ) : null}
                   </div>
                 </div>
               </div>
               <Select
-                label={t('studioGroups.whoCanJoin')}
+                label={t('studio:studioGroups.whoCanJoin')}
                 value={joinPolicy}
                 onValueChange={(value) =>
                   setJoinPolicy(value as GroupJoinPolicy)
@@ -414,7 +414,7 @@ function GroupDetail({ slug }: Props) {
                 options={joinPolicyOptions(t)}
               />
               <Select
-                label={t('studioGroups.newSounds')}
+                label={t('studio:studioGroups.newSounds')}
                 value={submitPolicy}
                 onValueChange={(value) =>
                   setSubmitPolicy(value as GroupSubmitPolicy)
@@ -422,15 +422,15 @@ function GroupDetail({ slug }: Props) {
                 options={submitPolicyOptions(t)}
               />
               <Toggle
-                label={t('studioGroups.public')}
+                label={t('studio:studioGroups.public')}
                 showLabel
-                description={t('studioGroups.publicDescription')}
+                description={t('studio:studioGroups.publicDescription')}
                 checked={isPublic}
                 onChange={setIsPublic}
               />
               <div className="flex flex-wrap gap-2">
                 <Button type="submit" disabled={saving || !name.trim()}>
-                  {t('studioGroups.saveSettings')}
+                  {t('studio:studioGroups.saveSettings')}
                 </Button>
                 {group.role === 'OWNER' ? (
                   <Button
@@ -438,16 +438,16 @@ function GroupDetail({ slug }: Props) {
                     variant="text"
                     onClick={() => setConfirmDelete(true)}
                   >
-                    {t('studioGroups.deleteGroup')}
+                    {t('studio:studioGroups.deleteGroup')}
                   </Button>
                 ) : null}
               </div>
             </form>
           </StudioPanel>
         ) : (
-          <StudioPanel title={t('studioGroups.membershipTitle')}>
+          <StudioPanel title={t('studio:studioGroups.membershipTitle')}>
             <p className="text-foreground-secondary text-sm">
-              {t('studioGroups.membershipDescription')}
+              {t('studio:studioGroups.membershipDescription')}
             </p>
           </StudioPanel>
         )}
@@ -468,8 +468,8 @@ function GroupDetail({ slug }: Props) {
 
         {canManage ? (
           <StudioPanel
-            title={t('studioGroups.joinRequestsTitle')}
-            description={t('studioGroups.joinRequestsDescription')}
+            title={t('studio:studioGroups.joinRequestsTitle')}
+            description={t('studio:studioGroups.joinRequestsDescription')}
             action={
               requests.length > 0 ? (
                 <Badge variant="pill" color="orange">
@@ -479,7 +479,7 @@ function GroupDetail({ slug }: Props) {
             }
           >
             {requests.length === 0 ? (
-              <PageEmpty title={t('studioGroups.joinRequestsEmpty')} />
+              <PageEmpty title={t('studio:studioGroups.joinRequestsEmpty')} />
             ) : (
               <ul className="flex flex-col gap-2">
                 {requests.map((request) => (
@@ -501,7 +501,7 @@ function GroupDetail({ slug }: Props) {
                         disabled={busyId === request.id}
                         onClick={() => void resolveRequest(request, 'APPROVE')}
                       >
-                        {t('studioGroups.approve')}
+                        {t('studio:studioGroups.approve')}
                       </Button>
                       <Button
                         size="sm"
@@ -509,7 +509,7 @@ function GroupDetail({ slug }: Props) {
                         disabled={busyId === request.id}
                         onClick={() => void resolveRequest(request, 'REJECT')}
                       >
-                        {t('studioGroups.decline')}
+                        {t('studio:studioGroups.decline')}
                       </Button>
                     </div>
                   </li>
@@ -521,8 +521,8 @@ function GroupDetail({ slug }: Props) {
 
         {canManage ? (
           <StudioPanel
-            title={t('studioGroups.submissionsTitle')}
-            description={t('studioGroups.submissionsDescription')}
+            title={t('studio:studioGroups.submissionsTitle')}
+            description={t('studio:studioGroups.submissionsDescription')}
             action={
               submissions.length > 0 ? (
                 <Badge variant="pill" color="orange">
@@ -532,7 +532,7 @@ function GroupDetail({ slug }: Props) {
             }
           >
             {submissions.length === 0 ? (
-              <PageEmpty title={t('studioGroups.submissionsEmpty')} />
+              <PageEmpty title={t('studio:studioGroups.submissionsEmpty')} />
             ) : (
               <ul className="flex flex-col gap-2">
                 {submissions.map((submission) => (
@@ -549,7 +549,7 @@ function GroupDetail({ slug }: Props) {
                         {submission.sound.title}
                       </Link>
                       <p className="text-foreground-secondary text-xs">
-                        {t('studioGroups.submittedBy', {
+                        {t('studio:studioGroups.submittedBy', {
                           name: groupPersonName(submission.submittedBy),
                         })}
                       </p>
@@ -568,7 +568,7 @@ function GroupDetail({ slug }: Props) {
                           void resolveSubmission(submission, 'approve')
                         }
                       >
-                        {t('studioGroups.approve')}
+                        {t('studio:studioGroups.approve')}
                       </Button>
                       <Button
                         size="sm"
@@ -578,7 +578,7 @@ function GroupDetail({ slug }: Props) {
                           void resolveSubmission(submission, 'reject')
                         }
                       >
-                        {t('studioGroups.reject')}
+                        {t('studio:studioGroups.reject')}
                       </Button>
                     </div>
                   </li>
@@ -590,9 +590,9 @@ function GroupDetail({ slug }: Props) {
       </ViewShell>
       <ConfirmDialog
         isOpen={confirmDelete}
-        title={t('studioGroups.deleteTitle', { name: group.name })}
-        description={t('studioGroups.deleteDescription')}
-        confirmLabel={t('studioGroups.deleteGroup')}
+        title={t('studio:studioGroups.deleteTitle', { name: group.name })}
+        description={t('studio:studioGroups.deleteDescription')}
+        confirmLabel={t('studio:studioGroups.deleteGroup')}
         destructive
         onCancel={() => setConfirmDelete(false)}
         onConfirm={() => void remove()}
@@ -605,18 +605,18 @@ function GroupDetail({ slug }: Props) {
           }
         }}
       >
-        <Dialog.Title>{t('studioGroups.uploadCover')}</Dialog.Title>
+        <Dialog.Title>{t('studio:studioGroups.uploadCover')}</Dialog.Title>
         <Dialog.Description>
-          {t('studioGroups.uploadCoverDescription')}
+          {t('studio:studioGroups.uploadCoverDescription')}
         </Dialog.Description>
         <div className="mt-4">
           <FilePicker
             labels={{
-              title: t('studioGroups.coverImage'),
-              description: t('studioGroups.coverImageTypes'),
+              title: t('studio:studioGroups.coverImage'),
+              description: t('studio:studioGroups.coverImageTypes'),
               browse: uploadingCover
-                ? t('studioGroups.uploadingCover')
-                : t('studioGroups.chooseCoverImage'),
+                ? t('studio:studioGroups.uploadingCover')
+                : t('studio:studioGroups.chooseCoverImage'),
             }}
             accept="image/jpeg,image/png,image/webp,image/gif"
             disabled={uploadingCover}

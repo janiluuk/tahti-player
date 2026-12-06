@@ -39,7 +39,7 @@ export function ReleaseSmartLinkStats({ releaseId }: { releaseId: string }) {
     return (
       <StudioPanel title={t('studio:releaseSmartLinkStats.smartLinkStats')}>
         <PageError
-          title={t('loadErrors.couldnTLoadSmartLinkStats')}
+          title={t('studio:loadErrors.couldnTLoadSmartLinkStats')}
           description={error}
           onRetry={() => setAttempt((n) => n + 1)}
         />

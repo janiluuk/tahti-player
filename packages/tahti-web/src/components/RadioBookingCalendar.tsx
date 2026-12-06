@@ -465,7 +465,7 @@ export function RadioBookingCalendar({
                   >
                     {b.showTitle ?? b.note ?? b.displayName}
                     {b.episodeNumber != null
-                      ? ` · ${t('goLivePage.showInfo.episode', { number: b.episodeNumber })}`
+                      ? ` · ${t('radioBookingCalendarBatch35.episode', { number: b.episodeNumber })}`
                       : ''}
                     {b.isMine
                       ? ` (${t('radioBookingCalendarBatch35.you')})`
@@ -539,7 +539,7 @@ export function RadioBookingCalendar({
             <Dialog.Description>
               {selectedBooking.displayName}
               {selectedBooking.episodeNumber != null
-                ? ` · ${t('goLivePage.showInfo.episode', { number: selectedBooking.episodeNumber })}`
+                ? ` · ${t('radioBookingCalendarBatch35.episode', { number: selectedBooking.episodeNumber })}`
                 : ''}
             </Dialog.Description>
             <div className="mt-4 flex flex-col gap-3 text-sm">

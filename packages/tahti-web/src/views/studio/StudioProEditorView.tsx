@@ -296,10 +296,10 @@ function ProEditor({ soundId }: { soundId: string }) {
       if (editRevisionRef.current === revisionAtSave) {
         setDirty(false);
       }
-      setMessage(t('toasts.draftSaved'));
-      toast.success(i18n.t('web:toasts.draftSaved'));
+      setMessage(t('studio:toasts.draftSaved'));
+      toast.success(i18n.t('studio:toasts.draftSaved'));
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotSaveDraft'));
+      toast.error(i18n.t('studio:toasts.couldNotSaveDraft'));
     } finally {
       setBusy(false);
     }
@@ -324,7 +324,9 @@ function ProEditor({ soundId }: { soundId: string }) {
         // The render still uses the edits on screen; just say the draft
         // itself was not stored.
         toast.warning(
-          i18n.t('web:toasts.draftNotSavedReason', { error: saveFirst.error }),
+          i18n.t('studio:toasts.draftNotSavedReason', {
+            error: saveFirst.error,
+          }),
         );
       }
       const result = await renderEditorDraft(
@@ -358,7 +360,7 @@ function ProEditor({ soundId }: { soundId: string }) {
       setMessage(text);
       toast.success(text);
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotStartRender'));
+      toast.error(i18n.t('studio:toasts.couldNotStartRender'));
     } finally {
       setBusy(false);
     }
@@ -431,12 +433,12 @@ function ProEditor({ soundId }: { soundId: string }) {
 
           {loading ? (
             <StudioPanel>
-              <PageLoading label={t('loading.loadingEditor')} />
+              <PageLoading label={t('studio:loading.loadingEditor')} />
             </StudioPanel>
           ) : loadFailed || !editList ? (
             <PageError
-              title={t('loadErrors.couldNotLoadTheEditor')}
-              description={t('loadErrors.checkYourConnection')}
+              title={t('studio:loadErrors.couldNotLoadTheEditor')}
+              description={t('studio:loadErrors.checkYourConnection')}
               onRetry={() => setLoadAttempt((n) => n + 1)}
             />
           ) : (
@@ -498,7 +500,9 @@ function ProEditor({ soundId }: { soundId: string }) {
                         a.download = file.name;
                         a.click();
                         URL.revokeObjectURL(url);
-                        toast.info(i18n.t('web:toasts.wavDownloadedFallback'));
+                        toast.info(
+                          i18n.t('studio:toasts.wavDownloadedFallback'),
+                        );
                       }
                     } finally {
                       setBusy(false);

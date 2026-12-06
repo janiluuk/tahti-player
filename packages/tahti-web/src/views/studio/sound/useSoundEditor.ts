@@ -143,7 +143,7 @@ export function useSoundEditor(id: string) {
       toast.success(success);
       return true;
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotUpdateTrack'));
+      toast.error(i18n.t('studio:toasts.couldNotUpdateTrack'));
       return false;
     }
   };
@@ -216,7 +216,7 @@ export function useSoundEditor(id: string) {
     try {
       await patchAndReport(
         { isPublic: false },
-        t('studioStringsBatch37.movedToPrivateStash'),
+        t('studio:studioStringsBatch37.movedToPrivateStash'),
         () => setVisibility('PRIVATE'),
       );
     } finally {
@@ -260,7 +260,7 @@ export function useSoundEditor(id: string) {
         seekTo(startAt);
       }
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotLoadAudio'));
+      toast.error(i18n.t('studio:toasts.couldNotLoadAudio'));
     } finally {
       setPlayBusy(false);
     }
@@ -306,7 +306,7 @@ export function useSoundEditor(id: string) {
         ),
     );
     if (cuts.length === 0) {
-      setQuickMsg(t('studioStringsBatch37.noNewSilenceToTrim'));
+      setQuickMsg(t('studio:studioStringsBatch37.noNewSilenceToTrim'));
       return;
     }
     void runQuickRender(

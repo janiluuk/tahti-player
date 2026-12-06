@@ -49,7 +49,7 @@ export function useCollectionImages(
         current ? { ...current, coverUrl: result.coverUrl } : current,
       );
       setUploadTarget(null);
-      toast.success(i18n.t('web:toasts.coverUploaded'));
+      toast.success(i18n.t('studio:toasts.coverUploaded'));
       return;
     }
 
@@ -72,10 +72,10 @@ export function useCollectionImages(
     setUploadTarget(null);
     toast.success(
       uploaded.length > 1
-        ? i18n.t('web:studioStringsBatch37.backdropsUploaded', {
+        ? i18n.t('studio:studioStringsBatch37.backdropsUploaded', {
             count: uploaded.length,
           })
-        : i18n.t('web:studioStringsBatch37.backdropUploaded'),
+        : i18n.t('studio:studioStringsBatch37.backdropUploaded'),
     );
   };
 
@@ -92,7 +92,7 @@ export function useCollectionImages(
       current ? { ...current, coverUrl: result.url } : current,
     );
     setUploadTarget(null);
-    toast.success(i18n.t('web:toasts.coverSaved'));
+    toast.success(i18n.t('studio:toasts.coverSaved'));
     return true;
   };
 
@@ -130,7 +130,7 @@ export function useCollectionImages(
     }
     setCoverUrl(null);
     setCol((current) => (current ? { ...current, coverUrl: null } : current));
-    toast.success(i18n.t('web:toasts.coverRemoved'));
+    toast.success(i18n.t('studio:toasts.coverRemoved'));
   };
 
   const removeBackdrop = async () => {
@@ -152,7 +152,7 @@ export function useCollectionImages(
     setCol((current) =>
       current ? { ...current, backdropUrl: null } : current,
     );
-    toast.success(i18n.t('web:toasts.backdropRemoved'));
+    toast.success(i18n.t('studio:toasts.backdropRemoved'));
   };
 
   /** Removing the last frame falls back to the empty placeholder (clears
@@ -174,7 +174,7 @@ export function useCollectionImages(
     }
     setSlideshowImages(next);
     setBackdropUrl(next[0] ?? null);
-    toast.success(i18n.t('web:toasts.backdropImageRemoved'));
+    toast.success(i18n.t('studio:toasts.backdropImageRemoved'));
   };
 
   return {

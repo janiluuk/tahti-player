@@ -18,11 +18,11 @@ export function reportReleaseTrackUpload(
   result: ReleaseTrackUploadResult,
 ): result is Extract<ReleaseTrackUploadResult, { ok: true }> {
   if (result.ok) {
-    toast.success(i18n.t('web:toasts.audioUploadedProcessing'));
+    toast.success(i18n.t('studio:toasts.audioUploadedProcessing'));
     return true;
   }
   if (result.cancelled) {
-    toast.info(i18n.t('web:toasts.uploadCancelled'));
+    toast.info(i18n.t('studio:toasts.uploadCancelled'));
   } else {
     toast.error(result.error);
   }
@@ -100,7 +100,7 @@ export function ReleaseTrackAudioUpload({
             description: t(
               'studio:releaseTrackAudioUploadFields.wavFlacMp3AacOr',
             ),
-            browse: t('library.chooseAudioFileBrowse'),
+            browse: t('studio:library.chooseAudioFileBrowse'),
           }}
           accept={RELEASE_TRACK_AUDIO_TYPES.join(',')}
           onFiles={(files) => void start(files)}

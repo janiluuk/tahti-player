@@ -148,7 +148,7 @@ export async function loadChoices(
         playlist(
           item.id,
           item.title,
-          i18n.t('web:library.importWizardTrackCount', {
+          i18n.t('studio:library.importWizardTrackCount', {
             count: item.trackCount,
           }),
           item.id,
@@ -188,7 +188,7 @@ export async function loadChoices(
           playlist(
             item.id,
             item.title,
-            i18n.t('web:library.importWizardTrackCount', {
+            i18n.t('studio:library.importWizardTrackCount', {
               count: item.trackCount,
             }),
             item.permalink,
@@ -211,7 +211,7 @@ export async function loadChoices(
         choices.push(
           playlist(
             profile,
-            i18n.t('web:library.importWizardPlaylist'),
+            i18n.t('studio:library.importWizardPlaylist'),
             'Spotify',
             profile,
           ),
@@ -307,7 +307,7 @@ export async function importOne(
   if (!collectionId) {
     return {
       ok: false,
-      error: i18n.t('web:library.importWizardNoCollection'),
+      error: i18n.t('studio:library.importWizardNoCollection'),
     };
   }
   if (unit.service === 'hearthis') {
@@ -321,7 +321,7 @@ export async function importOne(
       },
     ]);
     return result.failed > 0
-      ? { ok: false, error: i18n.t('web:library.importWizardImportFailed') }
+      ? { ok: false, error: i18n.t('studio:library.importWizardImportFailed') }
       : { ok: true };
   }
   if (unit.service === 'spotify') {

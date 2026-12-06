@@ -306,7 +306,7 @@ export async function backfillStudioSoundCovers(): Promise<
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:studioStringsBatch38.couldNotBackfillCovers'),
+          : i18n.t('studio:studioStringsBatch38.couldNotBackfillCovers'),
     };
   }
 }
@@ -384,7 +384,7 @@ export async function fetchStudioSoundIds(
             typeof body?.error === 'string'
               ? body.error
               : err.message ||
-                i18n.t('web:studioStringsBatch38.tooManyMatches'),
+                i18n.t('studio:studioStringsBatch38.tooManyMatches'),
         },
       };
     }
@@ -607,7 +607,7 @@ export async function bulkDeleteStudioSounds(
   } catch (err) {
     return bulkOpFailure(
       err,
-      i18n.t('web:studioStringsBatch38.bulkDeleteFailed'),
+      i18n.t('studio:studioStringsBatch38.bulkDeleteFailed'),
     );
   }
 }
@@ -660,7 +660,7 @@ export async function bulkPatchStudioSounds(
   } catch (err) {
     return bulkOpFailure(
       err,
-      i18n.t('web:studioStringsBatch38.bulkEditFailed'),
+      i18n.t('studio:studioStringsBatch38.bulkEditFailed'),
     );
   }
 }

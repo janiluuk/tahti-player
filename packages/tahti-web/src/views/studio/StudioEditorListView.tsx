@@ -40,7 +40,7 @@ import { toastWithUndo } from '../../lib/undoToast';
 import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
 
 export function StudioEditorListView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const projectsSnapshot = useSnapshotFetch(
     'studio-editor-projects',
     async () => apiResult(await fetchEditorProjects()),
@@ -87,7 +87,9 @@ export function StudioEditorListView() {
   }, [sounds, libraryQuery, libraryType]);
 
   const formatLibraryType = (type: string) =>
-    type === 'ALL' ? t('studioEditorList.allTypes') : contentTypeLabel(type);
+    type === 'ALL'
+      ? t('studio:studioEditorList.allTypes')
+      : contentTypeLabel(type);
 
   const reload = () => {
     projectsSnapshot.retry();
@@ -118,15 +120,17 @@ export function StudioEditorListView() {
         }
         const created = r.data;
         setMessage(
-          t('studioEditorList.createdNamed', { title: created.title }),
+          t('studio:studioEditorList.createdNamed', { title: created.title }),
         );
         closeCreate();
         reload();
         toastWithUndo(
-          t('studioEditorList.createdNamedPeriod', { title: created.title }),
+          t('studio:studioEditorList.createdNamedPeriod', {
+            title: created.title,
+          }),
           {
             undo: () => deleteEditorProject(created.id),
-            undoneMessage: t('studioEditorList.removedNamed', {
+            undoneMessage: t('studio:studioEditorList.removedNamed', {
               title: created.title,
             }),
             onUndone: () => {
@@ -140,7 +144,7 @@ export function StudioEditorListView() {
       })
       .catch(() => {
         setBusy(false);
-        setMessage(t('studioEditorList.createFailed'));
+        setMessage(t('studio:studioEditorList.createFailed'));
       });
   };
 
@@ -148,18 +152,21 @@ export function StudioEditorListView() {
     <StudioGate requireChannel={false}>
       <div className="studio-page-layout mx-auto flex w-full max-w-[1400px] flex-col gap-6 px-1 py-2">
         <ViewShell
-          title={t('studioEditorList.title')}
+          title={t('studio:studioEditorList.title')}
           classes={{ root: 'px-0 pt-0' }}
           actions={
             projects.length > 0 && (
-              <Tooltip content={t('studioEditorList.newSession')} side="top">
+              <Tooltip
+                content={t('studio:studioEditorList.newSession')}
+                side="top"
+              >
                 <Button
                   size="icon-sm"
                   onClick={() => {
                     setMessage(null);
                     setCreateOpen(true);
                   }}
-                  aria-label={t('studioEditorList.newSession')}
+                  aria-label={t('studio:studioEditorList.newSession')}
                 >
                   <PlusIcon size={16} aria-hidden />
                 </Button>
@@ -183,22 +190,22 @@ export function StudioEditorListView() {
               <Dialog.Title>
                 <span className="inline-flex items-center gap-2">
                   <AudioLinesIcon size={18} aria-hidden />
-                  {t('studioEditorList.newSession')}
+                  {t('studio:studioEditorList.newSession')}
                 </span>
               </Dialog.Title>
               <div className="mt-4 flex flex-col gap-3">
                 <Input
-                  label={t('studioEditorList.titleLabel')}
+                  label={t('studio:studioEditorList.titleLabel')}
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder={t('studioEditorList.titlePlaceholder')}
+                  placeholder={t('studio:studioEditorList.titlePlaceholder')}
                   autoFocus
                 />
                 <Select
-                  label={t('studioEditorList.seedLabel')}
+                  label={t('studio:studioEditorList.seedLabel')}
                   value={soundId}
                   onValueChange={setSoundItemId}
-                  placeholder={t('studioEditorList.seedNone')}
+                  placeholder={t('studio:studioEditorList.seedNone')}
                   options={sounds.map((item) => ({
                     id: item.id,
                     label: item.title,
@@ -210,42 +217,42 @@ export function StudioEditorListView() {
                 <Button type="submit" disabled={busy}>
                   <PlusIcon size={16} aria-hidden className="mr-1.5" />
                   {busy
-                    ? t('studioEditorList.creating')
-                    : t('studioEditorList.create')}
+                    ? t('studio:studioEditorList.creating')
+                    : t('studio:studioEditorList.create')}
                 </Button>
               </Dialog.Actions>
             </form>
           </Dialog.Root>
 
-          <StudioPanel title={t('studioEditorList.projectsTitle')}>
+          <StudioPanel title={t('studio:studioEditorList.projectsTitle')}>
             {loadError && projects.length > 0 ? (
               <PageErrorBanner
-                title={t('studioEditorList.refreshError')}
+                title={t('studio:studioEditorList.refreshError')}
                 description={loadError}
                 onRetry={reload}
               />
             ) : null}
             {loading ? (
-              <PageLoading label={t('studioEditorList.loading')} />
+              <PageLoading label={t('studio:studioEditorList.loading')} />
             ) : loadError && projects.length === 0 ? (
               <PageError
-                title={t('studioEditorList.loadError')}
+                title={t('studio:studioEditorList.loadError')}
                 description={loadError}
                 onRetry={reload}
               />
             ) : projects.length === 0 ? (
               <PageEmpty
-                title={t('studioEditorList.emptyTitle')}
+                title={t('studio:studioEditorList.emptyTitle')}
                 action={
                   <Tooltip
-                    content={t('studioEditorList.newSession')}
+                    content={t('studio:studioEditorList.newSession')}
                     side="top"
                   >
                     <Button
                       size="icon-sm"
                       variant="secondary"
                       onClick={() => setCreateOpen(true)}
-                      aria-label={t('studioEditorList.newSession')}
+                      aria-label={t('studio:studioEditorList.newSession')}
                     >
                       <PlusIcon size={16} aria-hidden />
                     </Button>
@@ -262,15 +269,17 @@ export function StudioEditorListView() {
                     <div className="min-w-0 flex-1">
                       <p className="font-medium">{p.title}</p>
                       <p className="text-foreground-secondary flex flex-wrap items-center gap-1 text-xs">
-                        <span>{t('studioEditorList.updated')}</span>
+                        <span>{t('studio:studioEditorList.updated')}</span>
                         <ListingDate value={p.updatedAt} />
                         {p.soundId ? (
-                          <span>{t('studioEditorList.linkedSound')}</span>
+                          <span>
+                            {t('studio:studioEditorList.linkedSound')}
+                          </span>
                         ) : null}
                       </p>
                     </div>
                     <Tooltip
-                      content={t('studioEditorList.openSession')}
+                      content={t('studio:studioEditorList.openSession')}
                       side="top"
                     >
                       <ButtonLink
@@ -278,7 +287,7 @@ export function StudioEditorListView() {
                         params={{ id: p.id }}
                         size="icon-sm"
                         variant="secondary"
-                        aria-label={t('studioEditorList.openNamed', {
+                        aria-label={t('studio:studioEditorList.openNamed', {
                           title: p.title,
                         })}
                       >
@@ -287,7 +296,7 @@ export function StudioEditorListView() {
                     </Tooltip>
                     {p.soundId && (
                       <Tooltip
-                        content={t('studioEditorList.proEditor')}
+                        content={t('studio:studioEditorList.proEditor')}
                         side="top"
                       >
                         <ButtonLink
@@ -295,7 +304,7 @@ export function StudioEditorListView() {
                           params={{ id: p.soundId }}
                           size="icon-sm"
                           variant="text"
-                          aria-label={t('studioEditorList.proEditor')}
+                          aria-label={t('studio:studioEditorList.proEditor')}
                         >
                           <AudioLinesIcon size={16} aria-hidden />
                         </ButtonLink>
@@ -308,8 +317,10 @@ export function StudioEditorListView() {
           </StudioPanel>
 
           <StudioPanel
-            title={t('studioEditorList.openFromLibrary')}
-            description={t('studioEditorList.openFromLibraryDescription')}
+            title={t('studio:studioEditorList.openFromLibrary')}
+            description={t(
+              'studio:studioEditorList.openFromLibraryDescription',
+            )}
           >
             <Button
               size="sm"
@@ -321,7 +332,7 @@ export function StudioEditorListView() {
               }}
             >
               <FolderOpenIcon size={16} aria-hidden className="mr-1.5" />
-              {t('studioEditorList.openFromLibrary')}
+              {t('studio:studioEditorList.openFromLibrary')}
             </Button>
           </StudioPanel>
 
@@ -330,9 +341,11 @@ export function StudioEditorListView() {
             onClose={() => setLibraryOpen(false)}
             className="max-w-4xl"
           >
-            <Dialog.Title>{t('studioEditorList.openFromLibrary')}</Dialog.Title>
+            <Dialog.Title>
+              {t('studio:studioEditorList.openFromLibrary')}
+            </Dialog.Title>
             <Dialog.Description>
-              {t('studioEditorList.libraryDialogDescription')}
+              {t('studio:studioEditorList.libraryDialogDescription')}
             </Dialog.Description>
             <div className="mt-4 grid min-h-[22rem] gap-4 md:grid-cols-[12rem_1fr]">
               <Tabs.Root
@@ -349,7 +362,7 @@ export function StudioEditorListView() {
                 tabClassName="shrink-0 justify-start px-3 py-2 text-left data-[selected]:bg-primary data-[selected]:text-primary-foreground"
               >
                 <Tabs.List
-                  aria-label={t('studioEditorList.libraryTypesAria')}
+                  aria-label={t('studio:studioEditorList.libraryTypesAria')}
                   className="w-auto"
                 >
                   {libraryTypes.map((type) => (
@@ -361,19 +374,19 @@ export function StudioEditorListView() {
                 <FilterBar
                   searchValue={libraryQuery}
                   onSearchChange={setLibraryQuery}
-                  searchPlaceholder={t('studioEditorList.searchLibrary')}
-                  searchLabel={t('studioEditorList.searchLibraryAria')}
+                  searchPlaceholder={t('studio:studioEditorList.searchLibrary')}
+                  searchLabel={t('studio:studioEditorList.searchLibraryAria')}
                 />
                 {soundsError && sounds.length > 0 ? (
                   <PageErrorBanner
-                    title={t('studioEditorList.libraryRefreshError')}
+                    title={t('studio:studioEditorList.libraryRefreshError')}
                     description={soundsError}
                     onRetry={reload}
                   />
                 ) : null}
                 {soundsError && sounds.length === 0 ? (
                   <PageError
-                    title={t('studioEditorList.libraryLoadError')}
+                    title={t('studio:studioEditorList.libraryLoadError')}
                     description={soundsError}
                     onRetry={reload}
                   />
@@ -381,8 +394,8 @@ export function StudioEditorListView() {
                   <PageEmpty
                     title={
                       sounds.length === 0
-                        ? t('studioEditorList.libraryEmptyUpload')
-                        : t('studioEditorList.libraryEmptyFilter')
+                        ? t('studio:studioEditorList.libraryEmptyUpload')
+                        : t('studio:studioEditorList.libraryEmptyFilter')
                     }
                     action={
                       sounds.length === 0 ? (
@@ -392,7 +405,7 @@ export function StudioEditorListView() {
                           variant="secondary"
                         >
                           <UploadIcon size={16} aria-hidden />
-                          {t('emptyActions.uploadTrack')}
+                          {t('studio:emptyActions.uploadTrack')}
                         </ButtonLink>
                       ) : undefined
                     }
@@ -410,7 +423,7 @@ export function StudioEditorListView() {
                           </p>
                           <p className="text-foreground-secondary truncate text-xs">
                             {item.artistName ||
-                              t('studioEditorList.unknownArtist')}
+                              t('studio:studioEditorList.unknownArtist')}
                             {item.genre ? ` · ${item.genre}` : ''}
                           </p>
                         </div>
@@ -426,7 +439,7 @@ export function StudioEditorListView() {
                             aria-hidden
                             className="mr-1.5"
                           />
-                          {t('studioEditorList.open')}
+                          {t('studio:studioEditorList.open')}
                         </ButtonLink>
                       </li>
                     ))}

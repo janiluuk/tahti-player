@@ -31,7 +31,7 @@ import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
 import { ShowImagePicker } from '../../components/ShowImagePicker';
 import { StudioGate } from '../../components/StudioGate';
 import { StudioPanel } from '../../components/StudioPanel';
-import { webT } from '../../lib/webT';
+import { studioT } from '../../lib/webT';
 
 export function StudioShowsView() {
   const { t } = useTranslation(['web', 'studio']);
@@ -127,14 +127,14 @@ export function StudioShowsView() {
     <StudioGate>
       <div className="studio-page-layout mx-auto flex max-w-5xl flex-col gap-6 px-1 py-2">
         <ViewShell
-          title={t('studioShows.title')}
+          title={t('studio:studioShows.title')}
           classes={{ root: 'px-0 pt-0' }}
           actions={
-            <Tooltip content={t('studioShows.newShow')} side="top">
+            <Tooltip content={t('studio:studioShows.newShow')} side="top">
               <Button
                 size="icon-sm"
                 onClick={() => setCreateOpen(true)}
-                aria-label={t('studioShows.newShow')}
+                aria-label={t('studio:studioShows.newShow')}
               >
                 <PlusIcon size={16} aria-hidden />
               </Button>
@@ -151,27 +151,27 @@ export function StudioShowsView() {
               <Dialog.Title>
                 <span className="inline-flex items-center gap-2">
                   <RadioIcon size={18} aria-hidden />
-                  {t('studioShows.createTitle')}
+                  {t('studio:studioShows.createTitle')}
                 </span>
               </Dialog.Title>
               <Dialog.Description>
-                {t('studioShows.createDescription')}
+                {t('studio:studioShows.createDescription')}
               </Dialog.Description>
               <div className="mt-4 flex flex-col gap-3">
                 <Input
-                  label={t('studioShows.showTitle')}
+                  label={t('studio:studioShows.showTitle')}
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   autoFocus
                 />
                 <Textarea
                   submitOnModEnter
-                  label={t('studioShows.description')}
+                  label={t('studio:studioShows.description')}
                   tone="secondary"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   rows={3}
-                  placeholder={t('studioShows.descriptionPlaceholder')}
+                  placeholder={t('studio:studioShows.descriptionPlaceholder')}
                 />
                 <ShowImagePicker
                   label={t('studio:studioShowsView.showThumbnail')}
@@ -199,36 +199,36 @@ export function StudioShowsView() {
                 <div className="border-border bg-background-secondary/30 flex items-center justify-between gap-3 rounded-md border p-3 text-sm">
                   <span>
                     <span className="block font-medium">
-                      {t('studioShows.recordDefault')}
+                      {t('studio:studioShows.recordDefault')}
                     </span>
                     <span className="text-foreground-secondary block text-xs">
-                      {t('studioShows.recordDefaultHint')}
+                      {t('studio:studioShows.recordDefaultHint')}
                     </span>
                   </span>
                   <Toggle
-                    label={t('studioShows.recordDefault')}
+                    label={t('studio:studioShows.recordDefault')}
                     checked={autoPublish}
                     onChange={setAutoPublish}
                   />
                 </div>
                 <FilterChips
                   items={[
-                    { id: 'SERIES', label: t('studioShows.modeSeries') },
-                    { id: 'SINGLE', label: t('studioShows.modeSingle') },
+                    { id: 'SERIES', label: t('studio:studioShows.modeSeries') },
+                    { id: 'SINGLE', label: t('studio:studioShows.modeSingle') },
                   ]}
                   selected={mode}
                   onChange={(id) => setMode(id as ShowMode)}
-                  aria-label={t('studioShows.modeAria')}
+                  aria-label={t('studio:studioShows.modeAria')}
                 />
                 {mode === 'SERIES' ? (
                   <FilterChips
                     items={[
-                      { id: '1', label: t('studioShows.oneHour') },
-                      { id: '2', label: t('studioShows.twoHours') },
+                      { id: '1', label: t('studio:studioShows.oneHour') },
+                      { id: '2', label: t('studio:studioShows.twoHours') },
                     ]}
                     selected={String(intervalHours)}
                     onChange={(id) => setIntervalHours(Number(id) as 1 | 2)}
-                    aria-label={t('studioShows.lengthAria')}
+                    aria-label={t('studio:studioShows.lengthAria')}
                   />
                 ) : null}
               </div>
@@ -236,8 +236,8 @@ export function StudioShowsView() {
                 <Dialog.Close>{t('actions.cancel')}</Dialog.Close>
                 <Button type="submit" disabled={busy || !title.trim()}>
                   {busy
-                    ? t('studioShows.creating')
-                    : t('studioShows.createShow')}
+                    ? t('studio:studioShows.creating')
+                    : t('studio:studioShows.createShow')}
                 </Button>
               </Dialog.Actions>
             </form>
@@ -245,24 +245,24 @@ export function StudioShowsView() {
 
           <StudioPanel>
             {loading ? (
-              <PageLoading label={t('studioShows.loading')} />
+              <PageLoading label={t('studio:studioShows.loading')} />
             ) : loadError && shows.length === 0 ? (
               <PageError
-                title={t('studioShows.loadError')}
+                title={t('studio:studioShows.loadError')}
                 description={loadError}
                 onRetry={reload}
               />
             ) : shows.length === 0 ? (
               <PageEmpty
-                title={t('studioShows.emptyTitle')}
-                description={t('studioShows.emptyDescription')}
+                title={t('studio:studioShows.emptyTitle')}
+                description={t('studio:studioShows.emptyDescription')}
                 action={
-                  <Tooltip content={t('studioShows.newShow')} side="top">
+                  <Tooltip content={t('studio:studioShows.newShow')} side="top">
                     <Button
                       size="icon-sm"
                       variant="secondary"
                       onClick={() => setCreateOpen(true)}
-                      aria-label={t('studioShows.newShow')}
+                      aria-label={t('studio:studioShows.newShow')}
                     >
                       <PlusIcon size={16} aria-hidden />
                     </Button>
@@ -275,13 +275,13 @@ export function StudioShowsView() {
                   className="mb-4 max-w-sm"
                   searchValue={query}
                   onSearchChange={setQuery}
-                  searchLabel={t('studioShows.searchPlaceholder')}
-                  searchPlaceholder={t('studioShows.searchPlaceholder')}
+                  searchLabel={t('studio:studioShows.searchPlaceholder')}
+                  searchPlaceholder={t('studio:studioShows.searchPlaceholder')}
                   searchTone="secondary"
                 />
                 {filteredShows.length === 0 ? (
                   <PageEmpty
-                    title={t('empties.noShowsMatchThisSearch')}
+                    title={t('studio:empties.noShowsMatchThisSearch')}
                     action={
                       <Button
                         size="sm"
@@ -365,15 +365,15 @@ function ShowRow({
 export function episodeStatusLabel(ep: StudioEpisode): string {
   switch (ep.status) {
     case 'PENDING_APPROVAL':
-      return webT()('studioStringsBatch37.episodeNeedsApproval');
+      return studioT()('studio:studioStringsBatch37.episodeNeedsApproval');
     case 'APPROVED':
-      return webT()('studioStringsBatch37.episodeApproved');
+      return studioT()('studio:studioStringsBatch37.episodeApproved');
     case 'SCHEDULED':
-      return webT()('studioStringsBatch37.episodeScheduled');
+      return studioT()('studio:studioStringsBatch37.episodeScheduled');
     case 'LIVE':
-      return webT()('studioStringsBatch37.episodeLive');
+      return studioT()('studio:studioStringsBatch37.episodeLive');
     default:
-      return webT()('studioStringsBatch37.episodeDraft');
+      return studioT()('studio:studioStringsBatch37.episodeDraft');
   }
 }
 

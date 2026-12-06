@@ -13,7 +13,7 @@ export async function retrySoundProcessing(
     if (!item || item.status !== 'ERROR') {
       return {
         ok: false,
-        error: i18n.t('web:studioStringsBatch38.onlyFailedRetry'),
+        error: i18n.t('studio:studioStringsBatch38.onlyFailedRetry'),
       };
     }
     item.status = 'PENDING';
@@ -32,7 +32,7 @@ export async function retrySoundProcessing(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:studioStringsBatch38.couldNotRetryProcessing'),
+          : i18n.t('studio:studioStringsBatch38.couldNotRetryProcessing'),
     };
   }
 }

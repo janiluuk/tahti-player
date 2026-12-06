@@ -68,7 +68,7 @@ export function StudioEventView({ eventId }: { eventId: string }) {
         {event === undefined ? (
           <PageLoading label={t('loading.loading')} />
         ) : event === null ? (
-          <PageEmpty title={t('empties.eventNotFound')} />
+          <PageEmpty title={t('studio:empties.eventNotFound')} />
         ) : (
           <ViewShell
             title={event.title}
@@ -95,7 +95,7 @@ export function StudioEventView({ eventId }: { eventId: string }) {
                       params={{ eventId: event.id }}
                       className="text-primary-strong text-xs hover:underline"
                     >
-                      {t('events.openPublicPage')}
+                      {t('studio:events.openPublicPage')}
                     </Link>
                   ) : null
                 }
@@ -128,14 +128,14 @@ export function StudioEventView({ eventId }: { eventId: string }) {
                       aria-hidden
                       className="text-accent-red-strong mr-1.5"
                     />
-                    {t('events.cancelEvent')}
+                    {t('studio:events.cancelEvent')}
                   </Button>
                 )}
               </div>
             </StudioPanel>
             <StudioPanel
-              title={t('events.taggedPeople')}
-              description={t('events.taggedPeopleDescription')}
+              title={t('studio:events.taggedPeople')}
+              description={t('studio:events.taggedPeopleDescription')}
               action={
                 tagging ? undefined : (
                   <Button
@@ -186,16 +186,20 @@ export function StudioEventView({ eventId }: { eventId: string }) {
                     return;
                   }
                   setEvent(result.data);
-                  toast.success(t('events.published', { title: event.title }));
+                  toast.success(
+                    t('studio:events.published', { title: event.title }),
+                  );
                 });
               }}
             />
             <ConfirmDialog
               isOpen={confirm === 'cancel'}
-              title={t('events.cancelConfirmTitle', { title: event.title })}
-              description={t('events.cancelConfirmDescription')}
-              confirmLabel={t('events.cancelEvent')}
-              cancelLabel={t('events.keepEvent')}
+              title={t('studio:events.cancelConfirmTitle', {
+                title: event.title,
+              })}
+              description={t('studio:events.cancelConfirmDescription')}
+              confirmLabel={t('studio:events.cancelEvent')}
+              cancelLabel={t('studio:events.keepEvent')}
               destructive
               onCancel={() => setConfirm(null)}
               onConfirm={() => {
@@ -206,7 +210,9 @@ export function StudioEventView({ eventId }: { eventId: string }) {
                     return;
                   }
                   setEvent(result.data);
-                  toast.success(t('events.cancelled', { title: event.title }));
+                  toast.success(
+                    t('studio:events.cancelled', { title: event.title }),
+                  );
                 });
               }}
             />

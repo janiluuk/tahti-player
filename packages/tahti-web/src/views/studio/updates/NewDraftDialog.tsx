@@ -36,11 +36,11 @@ export function NewDraftDialog({
         toast.error(r.error);
         return;
       }
-      toast.success(i18n.t('web:toasts.draftSaved'));
+      toast.success(i18n.t('studio:toasts.draftSaved'));
       onSaved();
       onClose();
     } catch {
-      toast.error(i18n.t('web:toasts.couldNotSaveDraft'));
+      toast.error(i18n.t('studio:toasts.couldNotSaveDraft'));
     } finally {
       setBusy(false);
     }

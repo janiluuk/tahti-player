@@ -93,7 +93,7 @@ export function useCollectionPlayback(items: StudioCollectionItem[]) {
       }
     }
     if (queued === 0) {
-      toast.info(i18n.t('web:toasts.noPlayableTracksToQueue'));
+      toast.info(i18n.t('studio:toasts.noPlayableTracksToQueue'));
     } else {
       toast.success(
         `Added ${queued} track${queued === 1 ? '' : 's'} to the queue.`,

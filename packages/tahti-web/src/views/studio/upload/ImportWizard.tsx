@@ -50,7 +50,7 @@ export function ImportWizard({
   start: WizardService | 'pick' | null;
   onClose: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [step, setStep] = useState<Step>('source');
   const [service, setService] = useState<WizardService | null>(null);
   const [choices, setChoices] = useState<ImportChoice[]>([]);
@@ -159,16 +159,16 @@ export function ImportWizard({
   const needsCollection = service !== null && service !== 'soundcloud';
   const title =
     step === 'progress' && total > 0 && done === total
-      ? t('library.importWizardDone')
+      ? t('studio:library.importWizardDone')
       : step === 'account'
-        ? t('library.importWizardConnect', { service: name })
+        ? t('studio:library.importWizardConnect', { service: name })
         : step === 'choose'
-          ? t('library.importWizardChoose')
+          ? t('studio:library.importWizardChoose')
           : step === 'review'
-            ? t('library.importWizardReview')
+            ? t('studio:library.importWizardReview')
             : step === 'progress'
-              ? t('library.importWizardProgress')
-              : t('library.importWizardTitle');
+              ? t('studio:library.importWizardProgress')
+              : t('studio:library.importWizardTitle');
 
   const saveProfile = async () => {
     if (!service) {
@@ -202,7 +202,7 @@ export function ImportWizard({
     const units = await expandChoices(service, chosen);
     setTotal(units.length);
     if (units.length === 0) {
-      setError(t('library.importWizardNothingToImport'));
+      setError(t('studio:library.importWizardNothingToImport'));
       return;
     }
     for (let index = 0; index < units.length; index += 1) {
@@ -230,7 +230,7 @@ export function ImportWizard({
       {items.length > 1 ? (
         <li>
           <Checkbox
-            label={t('library.importWizardSelectAll')}
+            label={t('studio:library.importWizardSelectAll')}
             checked={items.every((item) => selected.includes(item.id))}
             onChange={(checked) => {
               const ids = items.map((item) => item.id);
@@ -272,7 +272,9 @@ export function ImportWizard({
       onClose={onClose}
       title={title}
       description={
-        step === 'source' ? t('library.importWizardSourceHint') : undefined
+        step === 'source'
+          ? t('studio:library.importWizardSourceHint')
+          : undefined
       }
       actions={
         <div className="flex flex-wrap items-center gap-2">
@@ -289,7 +291,7 @@ export function ImportWizard({
                 )
               }
             >
-              {t('library.importWizardBack')}
+              {t('studio:library.importWizardBack')}
             </Button>
           ) : null}
           {step === 'choose' ? (
@@ -297,7 +299,7 @@ export function ImportWizard({
               disabled={selected.length === 0}
               onClick={() => void openReview()}
             >
-              {t('library.importWizardContinue')}
+              {t('studio:library.importWizardContinue')}
             </Button>
           ) : null}
           {step === 'review' ? (
@@ -305,7 +307,7 @@ export function ImportWizard({
               disabled={needsCollection && !collectionId}
               onClick={() => void accept()}
             >
-              {t('library.importWizardAccept')}
+              {t('studio:library.importWizardAccept')}
             </Button>
           ) : null}
           {step === 'progress' && (done === total || error) ? (
@@ -319,7 +321,7 @@ export function ImportWizard({
       <div className="flex flex-col gap-3" data-testid="import-wizard">
         {loading ? (
           <p className="text-foreground-secondary text-sm" role="status">
-            {t('library.uploadSourceChecking')}
+            {t('studio:library.uploadSourceChecking')}
           </p>
         ) : null}
         {error ? <InlineError>{error}</InlineError> : null}
@@ -339,7 +341,7 @@ export function ImportWizard({
                   <span className="font-semibold">{SERVICE_NAME[id]}</span>
                   {linked[id] ? (
                     <span className="text-foreground-secondary text-xs font-normal">
-                      {t('library.importWizardUsesLinked', {
+                      {t('studio:library.importWizardUsesLinked', {
                         profile: linked[id],
                       })}
                     </span>
@@ -361,13 +363,13 @@ export function ImportWizard({
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
-              label={t('library.importWizardProfile', { service: name })}
+              label={t('studio:library.importWizardProfile', { service: name })}
               value={profileDraft}
               onChange={(event) => setProfileDraft(event.target.value)}
               placeholder="https://"
             />
             <Button type="submit" disabled={!profileDraft.trim() || loading}>
-              {t('library.importWizardSaveProfile')}
+              {t('studio:library.importWizardSaveProfile')}
             </Button>
             {service === 'soundcloud' ? (
               <Button
@@ -377,7 +379,7 @@ export function ImportWizard({
                   window.location.href = soundcloudSourceAdapter.oauthUrl;
                 }}
               >
-                {t('library.importWizardConnect', { service: name })}
+                {t('studio:library.importWizardConnect', { service: name })}
               </Button>
             ) : null}
           </form>
@@ -390,12 +392,12 @@ export function ImportWizard({
                   window.location.href = soundcloudSourceAdapter.oauthUrl;
                 }}
               >
-                {t('library.importWizardConnect', { service: name })}
+                {t('studio:library.importWizardConnect', { service: name })}
               </Button>
             ) : null}
             {choices.length === 0 && !needsConnect ? (
               <p className="text-foreground-secondary text-sm">
-                {t('library.importWizardEmpty')}
+                {t('studio:library.importWizardEmpty')}
               </p>
             ) : null}
             {tracks.length > 0 && playlists.length > 0 ? (
@@ -403,12 +405,12 @@ export function ImportWizard({
                 items={[
                   {
                     id: 'track',
-                    label: t('library.importWizardTracks'),
+                    label: t('studio:library.importWizardTracks'),
                     content: list(tracks),
                   },
                   {
                     id: 'playlist',
-                    label: t('library.importWizardPlaylists'),
+                    label: t('studio:library.importWizardPlaylists'),
                     content: list(playlists),
                   },
                 ]}
@@ -428,8 +430,8 @@ export function ImportWizard({
                     {' '}
                     ·{' '}
                     {item.kind === 'playlist'
-                      ? t('library.importWizardPlaylist')
-                      : t('library.importWizardTrack')}
+                      ? t('studio:library.importWizardPlaylist')
+                      : t('studio:library.importWizardTrack')}
                   </span>
                 </li>
               ))}
@@ -437,7 +439,7 @@ export function ImportWizard({
             {needsCollection ? (
               collections.length > 0 ? (
                 <Select
-                  label={t('library.importWizardCollection')}
+                  label={t('studio:library.importWizardCollection')}
                   options={collections.map((item) => ({
                     id: item.id,
                     label: item.name,
@@ -447,9 +449,9 @@ export function ImportWizard({
                 />
               ) : (
                 <p className="text-foreground-secondary text-sm">
-                  {t('library.importWizardNoCollection')}{' '}
+                  {t('studio:library.importWizardNoCollection')}{' '}
                   <Link to="/studio/collections" className="underline">
-                    {t('library.importWizardCollections')}
+                    {t('studio:library.importWizardCollections')}
                   </Link>
                 </p>
               )
@@ -463,7 +465,7 @@ export function ImportWizard({
               aria-valuemin={0}
               aria-valuemax={Math.max(total, 1)}
               aria-valuenow={done}
-              aria-label={t('library.importWizardProgress')}
+              aria-label={t('studio:library.importWizardProgress')}
               className="bg-background-secondary h-2 w-full overflow-hidden rounded-full"
             >
               <div
@@ -474,13 +476,13 @@ export function ImportWizard({
               />
             </div>
             <p className="text-foreground-secondary text-sm" role="status">
-              {t('library.importWizardCount', { done, total })}
+              {t('studio:library.importWizardCount', { done, total })}
             </p>
           </div>
         ) : null}
         {step !== 'progress' ? (
           <Link to="/help" className="text-sm underline">
-            {t('library.importWizardHelp')}
+            {t('studio:library.importWizardHelp')}
           </Link>
         ) : null}
       </div>
