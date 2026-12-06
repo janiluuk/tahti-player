@@ -87,13 +87,8 @@
     "Opening of the meeting",
     "The board presents the yearly report for approval."
   ],
-  "api/admin/admin-governance-auditors.ts": [
-    "Anna Virtanen"
-  ],
-  "api/admin/admin-governance-board.ts": [
-    "Former Member",
-    "Mart Saar"
-  ],
+  "api/admin/admin-governance-auditors.ts": ["Anna Virtanen"],
+  "api/admin/admin-governance-board.ts": ["Former Member", "Mart Saar"],
   "api/admin/admin-governance-corrections.ts": [
     "Liis Kask",
     "My home municipality is Espoo, not Helsinki."
@@ -116,9 +111,7 @@
     "Northern Lights",
     "Top 3 IP hashes are 78% of 42 counted downloads (pattern detection)"
   ],
-  "api/admin/admin-i18n.ts": [
-    "Unknown language \"${code}\"."
-  ],
+  "api/admin/admin-i18n.ts": ["Unknown language \"${code}\"."],
   "api/admin/admin-listening.ts": [
     "Artist profiles",
     "Aurora Drift",
@@ -134,10 +127,7 @@
     "Press kit request",
     "Writing a piece on Finnish co-op platforms — could you send a short board quote?"
   ],
-  "api/admin/admin-member-register.ts": [
-    "Liis Kask",
-    "Mart Saar"
-  ],
+  "api/admin/admin-member-register.ts": ["Liis Kask", "Mart Saar"],
   "api/admin/admin-news.ts": [
     "AGM date set for October",
     "Demo Board",
@@ -181,9 +171,7 @@
     "Northern Lights",
     "Route 550"
   ],
-  "api/admin/admin-status.ts": [
-    "Postmark bounce webhook responsive"
-  ],
+  "api/admin/admin-status.ts": ["Postmark bounce webhook responsive"],
   "api/admin/admin-storage.ts": [
     "All rights reserved",
     "Aurora Drift (unmastered)",
@@ -246,49 +234,24 @@
     "Sound uploads connected",
     "Stub mode — API key not set"
   ],
-  "api/admin/admin-workers.ts": [
-    "Timed out after 30 s"
-  ],
-  "api/announcements.ts": [
-    "Station ident"
-  ],
-  "api/api-tokens.ts": [
-    "Local development"
-  ],
-  "api/artist-embeds.ts": [
-    "Night Drive"
-  ],
-  "api/artist-news.ts": [
-    "New EP out on Friday"
-  ],
-  "api/artist-settings/green-room.ts": [
-    "Northern Lights"
-  ],
-  "api/broadcast-recordings.ts": [
-    "Friday night set"
-  ],
-  "api/broadcast.ts": [
-    "Audio-only DJ apps (Mixxx, Traktor, butt) — not OBS."
-  ],
+  "api/admin/admin-workers.ts": ["Timed out after 30 s"],
+  "api/announcements.ts": ["Station ident"],
+  "api/api-tokens.ts": ["Local development"],
+  "api/artist-embeds.ts": ["Night Drive"],
+  "api/artist-news.ts": ["New EP out on Friday"],
+  "api/artist-settings/green-room.ts": ["Northern Lights"],
+  "api/broadcast-recordings.ts": ["Friday night set"],
+  "api/broadcast.ts": ["Audio-only DJ apps (Mixxx, Traktor, butt) — not OBS."],
   "api/catalog-search.ts": [
     "Demo Artist",
     "Frost Lines",
     "Midnight Ferry",
     "Northern Lights — Live Set"
   ],
-  "api/channel-blocks.ts": [
-    "Channel blocks are unavailable in mock mode"
-  ],
-  "api/channel-comments.ts": [
-    "Best Sunday stream around.",
-    "Listener One"
-  ],
-  "api/channel-design/colors.ts": [
-    "Rose night"
-  ],
-  "api/channel-design/header.ts": [
-    "Video upload failed"
-  ],
+  "api/channel-blocks.ts": ["Channel blocks are unavailable in mock mode"],
+  "api/channel-comments.ts": ["Best Sunday stream around.", "Listener One"],
+  "api/channel-design/colors.ts": ["Rose night"],
+  "api/channel-design/header.ts": ["Video upload failed"],
   "api/channel-design/presets.ts": [
     "Backdrop box",
     "Cosmic neon",
@@ -302,9 +265,7 @@
     "Water mirror",
     "Water pond"
   ],
-  "api/channel-embeds.ts": [
-    "Night Drive"
-  ],
+  "api/channel-embeds.ts": ["Night Drive"],
   "api/channel-schedule.ts": [
     "Every Friday night",
     "Night Drive Sessions",
@@ -331,9 +292,7 @@
     "Token already used",
     "Token expired"
   ],
-  "api/client.ts": [
-    "HTTP ${res.status}"
-  ],
+  "api/client.ts": ["HTTP ${res.status}"],
   "api/community-stories.ts": [
     "A name given under a tree, a laptop that overheated, and a love for music that refused to die.",
     "A name given under a tree, a laptop that overheated, and a love for music that refused to die.\\n\\nThe first mixes were recorded on a borrowed controller in a kitchen. Some of them are still on this page, rough edges and all.\\n\\nThank you for listening along the way.",
@@ -347,9 +306,7 @@
     "Resonant Crafts",
     "Thank you - 15000+ listens and 2000+ downloads"
   ],
-  "api/disco-widgets.ts": [
-    "Disco-widgets are unavailable in mock mode"
-  ],
+  "api/disco-widgets.ts": ["Disco-widgets are unavailable in mock mode"],
   "api/discover.ts": [
     "Favorites vault",
     "Hand-picked highlights from the archive.",
@@ -384,10 +341,7 @@
     "Six producers, one long night.",
     "Vanha Kutomo"
   ],
-  "api/event-comments.ts": [
-    "Listener One",
-    "See you on the dancefloor."
-  ],
+  "api/event-comments.ts": ["Listener One", "See you on the dancefloor."],
   "api/events.ts": [
     "A rare in-person edition of the Thursday show — recorded live in front of an audience, includes a Q&A on the tape-warp bass chain between sets. BYO headphones for the silent-disco closer.",
     "Album release show",
@@ -423,9 +377,7 @@
     "Mock subscribed to ${row.tierName} — ${row.artist.displayName}",
     "Subscribed to ${data.tierName ?? 'tier'} (dev activate)"
   ],
-  "api/fan-tiers.ts": [
-    "Mock fan tier"
-  ],
+  "api/fan-tiers.ts": ["Mock fan tier"],
   "api/feature-requests.ts": [
     "Bulk-tag tracks in the archive",
     "Crossfade between archive tracks",
@@ -440,20 +392,14 @@
     "We needed a place to find what we already played.",
     "Would love a short crossfade option on the archive player, same as the 24/7 rotation already has."
   ],
-  "api/follows.ts": [
-    "Follow failed"
-  ],
+  "api/follows.ts": ["Follow failed"],
   "api/governance-association.ts": [
     "Anna Virtanen",
     "PL 1, 00100 Helsinki",
     "Pekka Laine",
     "Tahti ry"
   ],
-  "api/governance-board.ts": [
-    "Former Member",
-    "Liis Kask",
-    "Mart Saar"
-  ],
+  "api/governance-board.ts": ["Former Member", "Liis Kask", "Mart Saar"],
   "api/governance-corrections.ts": [
     "Fixed in the register.",
     "My home municipality is Espoo, not Helsinki."
@@ -512,23 +458,11 @@
     "Uncapped overnight hours keep small stations off the grid.",
     "Would like to see explicit escalation steps before a ban."
   ],
-  "api/governance-motion-certificate.ts": [
-    "Mock motion"
-  ],
-  "api/governance-motion-detail.ts": [
-    "Kaiku Collective"
-  ],
-  "api/green-room-session.ts": [
-    "Listener One"
-  ],
-  "api/latest-releases.ts": [
-    "Night Drive"
-  ],
-  "api/live-tracklist.ts": [
-    "Borrowed Light",
-    "Night Drive",
-    "Opening drone"
-  ],
+  "api/governance-motion-certificate.ts": ["Mock motion"],
+  "api/governance-motion-detail.ts": ["Kaiku Collective"],
+  "api/green-room-session.ts": ["Listener One"],
+  "api/latest-releases.ts": ["Night Drive"],
+  "api/live-tracklist.ts": ["Borrowed Light", "Night Drive", "Opening drone"],
   "api/me-listening.ts": [
     "Aurora Drift",
     "Kaiku Collective",
@@ -538,22 +472,15 @@
     "Tundra Static",
     "Valo Radio"
   ],
-  "api/me-mentions.ts": [
-    "Northern Lights EP"
-  ],
-  "api/me-themes.ts": [
-    "Not accepted",
-    "Not submitted"
-  ],
+  "api/me-mentions.ts": ["Northern Lights EP"],
+  "api/me-themes.ts": ["Not accepted", "Not submitted"],
   "api/mentions.ts": [
     "Aurora Drift",
     "Midnight Cartography",
     "Northern Lights",
     "Northern Signals"
   ],
-  "api/message-contacts.ts": [
-    "Listener One"
-  ],
+  "api/message-contacts.ts": ["Listener One"],
   "api/messages.ts": [
     "DJ Moonlight",
     "Demo Artist",
@@ -561,23 +488,14 @@
     "Loved the set last night!",
     "Northern Lights"
   ],
-  "api/my-radio-stations.ts": [
-    "Yle Radio Suomi"
-  ],
-  "api/newsletter-links.ts": [
-    "Could not unsubscribe (${res.status})."
-  ],
+  "api/my-radio-stations.ts": ["Yle Radio Suomi"],
+  "api/newsletter-links.ts": ["Could not unsubscribe (${res.status})."],
   "api/pattern-fraud-appeals.ts": [
     "A radio show played the track and asked people to download it.",
     "Demo Artist"
   ],
-  "api/profile-order.ts": [
-    "Could not save the track order"
-  ],
-  "api/radio-public.ts": [
-    "DJ Moonlight",
-    "Northern Lights"
-  ],
+  "api/profile-order.ts": ["Could not save the track order"],
+  "api/radio-public.ts": ["DJ Moonlight", "Northern Lights"],
   "api/radio-sources.ts": [
     "Couldn't reach this stream from your browser — it may be offline, or its server may not allow cross-origin requests (this doesn't always mean the stream is actually down).",
     "Internet radio",
@@ -585,12 +503,8 @@
     "Stream responded (HTTP ${probe.status}).",
     "Stream returned HTTP ${probe.failure.status}."
   ],
-  "api/release-track-versions.ts": [
-    "New version"
-  ],
-  "api/revenue.ts": [
-    "Track purchase — ${order.title}"
-  ],
+  "api/release-track-versions.ts": ["New version"],
+  "api/revenue.ts": ["Track purchase — ${order.title}"],
   "api/rss-feed.ts": [
     "A look at the infrastructure work that cut stream startup latency in half, and what it means for artists going live.",
     "Applications close at the end of November.",
@@ -607,15 +521,9 @@
     "Their first broadcasts are on the schedule this weekend.",
     "Three collectives join the roster this month, from ambient to breakbeat."
   ],
-  "api/rtmp-status.ts": [
-    "Stream key rejected"
-  ],
-  "api/sessions.ts": [
-    "This browser"
-  ],
-  "api/shows/bookings.ts": [
-    "Demo Artist"
-  ],
+  "api/rtmp-status.ts": ["Stream key rejected"],
+  "api/sessions.ts": ["This browser"],
+  "api/shows/bookings.ts": ["Demo Artist"],
   "api/shows/public-show.ts": [
     "Archive Session 02",
     "Aurora Drift",
@@ -634,14 +542,8 @@
     "Night drives",
     "Northern Lights"
   ],
-  "api/sound-versions.ts": [
-    "New revision",
-    "Original upload"
-  ],
-  "api/sources/bandcamp.ts": [
-    "Mock Artist",
-    "Night Signals"
-  ],
+  "api/sound-versions.ts": ["New revision", "Original upload"],
+  "api/sources/bandcamp.ts": ["Mock Artist", "Night Signals"],
   "api/sources/catalog.ts": [
     "Add your own Mikseri tracks as official embeds without copying audio.",
     "Connect Bandcamp. Album listing and catalog import are not available yet (API approval pending).",
@@ -670,10 +572,7 @@
     "Mock hearthis.at collection",
     "Recorded sets"
   ],
-  "api/sources/mixcloud.ts": [
-    "Mock Artist",
-    "Sunday Selector"
-  ],
+  "api/sources/mixcloud.ts": ["Mock Artist", "Sunday Selector"],
   "api/sources/soundcloud.ts": [
     "Mock SoundCloud set",
     "Mock SoundCloud track",
@@ -684,12 +583,8 @@
     "Mock EP",
     "Night Drive"
   ],
-  "api/sources/spotify-listen.ts": [
-    "Mock Spotify playlist"
-  ],
-  "api/studio-extras/download-gates.ts": [
-    "Night Drive (Extended Mix)"
-  ],
+  "api/sources/spotify-listen.ts": ["Mock Spotify playlist"],
+  "api/studio-extras/download-gates.ts": ["Night Drive (Extended Mix)"],
   "api/studio-extras/posts.ts": [
     "Archive just dropped — listen on the channel.",
     "New set up",
@@ -714,9 +609,7 @@
     "Samsung Internet",
     "Windows 10"
   ],
-  "api/studio-extras/stats-plays.ts": [
-    "United States"
-  ],
+  "api/studio-extras/stats-plays.ts": ["United States"],
   "api/studio-extras/stats.ts": [
     "Northern Lights — Live Set",
     "Studio sketch A"
@@ -737,9 +630,7 @@
     "Northern Lights — edit",
     "Untitled session"
   ],
-  "api/studio/studio-recent.ts": [
-    "Midnight Broadcast"
-  ],
+  "api/studio/studio-recent.ts": ["Midnight Broadcast"],
   "api/studio/studio-releases.ts": [
     "A Different Artist",
     "After Hours",
@@ -768,23 +659,15 @@
     "Tahti support",
     "Thank you. It is the payout for March."
   ],
-  "api/track-insights.ts": [
-    "Mock track",
-    "United States"
-  ],
-  "api/user-reposts.ts": [
-    "Borrowed Light",
-    "Night Drive"
-  ],
+  "api/track-insights.ts": ["Mock track", "United States"],
+  "api/user-reposts.ts": ["Borrowed Light", "Night Drive"],
   "api/venues-manage.ts": [
     "Album release show",
     "Mannerheimintie 1",
     "Northern Lights Hall",
     "Small all-ages venue for live streamed sets."
   ],
-  "lib/audioMagic.ts": [
-    "SQLite format 3"
-  ],
+  "lib/audioMagic.ts": ["SQLite format 3"],
   "lib/buildPolicy.ts": [
     "Beta deploys must enable diagnostics",
     "Production bundle contains mock marker: ${marker}",
@@ -797,17 +680,9 @@
     "Signed in as @${state.user.username}",
     "Signed out"
   ],
-  "lib/clientLogs.ts": [
-    "Unhandled rejection: ${formatArg(event.reason)}"
-  ],
-  "lib/dspServices.ts": [
-    "Amazon Music",
-    "Apple Music",
-    "YouTube Music"
-  ],
-  "lib/editorTimelineAdapter.ts": [
-    "Track ${index + 1}"
-  ],
+  "lib/clientLogs.ts": ["Unhandled rejection: ${formatArg(event.reason)}"],
+  "lib/dspServices.ts": ["Amazon Music", "Apple Music", "YouTube Music"],
+  "lib/editorTimelineAdapter.ts": ["Track ${index + 1}"],
   "lib/jam/bridge.ts": [
     "No queue item has the id ${String(id)}.",
     "Only Tahti tracks from /api/search can be added.",
@@ -828,9 +703,7 @@
     "Tracks to skip, for the next page.",
     "Words to match; \"\" lists everything."
   ],
-  "lib/mcp/play.ts": [
-    "Nothing to play: no playable tracks were found."
-  ],
+  "lib/mcp/play.ts": ["Nothing to play: no playable tracks were found."],
   "lib/mcp/playback.ts": [
     "A live stream or radio station cannot seek.",
     "From 0 (silent) to 1 (full).",
@@ -887,12 +760,8 @@
     "No queue item at position ${String(index)}.",
     "Unknown MPD bridge method ${method}."
   ],
-  "lib/radioStationRing.ts": [
-    "Tahti Radio"
-  ],
-  "lib/revenueOrders.ts": [
-    "Track purchase"
-  ],
+  "lib/radioStationRing.ts": ["Tahti Radio"],
+  "lib/revenueOrders.ts": ["Track purchase"],
   "lib/takeMetamorph.ts": [
     "Metamorph ${shortLabel(host)} × ${shortLabel(donor)} (${pct}% ${shape})"
   ],
@@ -902,13 +771,8 @@
     "Track ${index + 1}",
     "Track Title"
   ],
-  "views/studio/StudioBroadcastView.tsx": [
-    "Tahti Radio"
-  ],
-  "views/studio/StudioSmartLinksView.tsx": [
-    "Apple Music",
-    "YouTube Music"
-  ],
+  "views/studio/StudioBroadcastView.tsx": ["Tahti Radio"],
+  "views/studio/StudioSmartLinksView.tsx": ["Apple Music", "YouTube Music"],
   "views/studio/collection-edit/SpotifyImportPanel.tsx": [
     "Link your Spotify artist profile in Add-ons → Spotify first."
   ],
@@ -929,9 +793,7 @@
     "HTTP ${res.status}",
     "No Web Audio"
   ],
-  "views/studio/recordings/helpers.ts": [
-    "Untitled recordings"
-  ],
+  "views/studio/recordings/helpers.ts": ["Untitled recordings"],
   "views/studio/release-detail/ReleaseTrackVersionsPanel.tsx": [
     "Version uploaded. It can be made active once it is processed; if it can't be, we notify you."
   ],
@@ -940,12 +802,8 @@
     "Quick auto-trim",
     "Quick normalize"
   ],
-  "views/studio/sounds/studioSoundsFilters.ts": [
-    "Tahti audio"
-  ],
-  "views/studio/stats/AudienceBreakdown.tsx": [
-    "Tahti Radio"
-  ],
+  "views/studio/sounds/studioSoundsFilters.ts": ["Tahti audio"],
+  "views/studio/stats/AudienceBreakdown.tsx": ["Tahti Radio"],
   "views/studio/useMultitrackSession.ts": [
     "Loaded ${result.trackIds.length} stem lanes into Multitrack.",
     "Multitrack session"
