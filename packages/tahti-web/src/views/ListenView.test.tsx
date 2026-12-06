@@ -291,17 +291,22 @@ describe('ListenView block order', () => {
     });
   };
 
-  it('starts a new listener on the radio channels', async () => {
+  it('pins Radio and stations above the sortable dashboard for a new listener', async () => {
     await renderListen();
-    expect(blockIds().slice(0, 2)).toEqual(['radio', 'selects']);
+    expect(screen.getByTestId('radio-view')).toBeTruthy();
+    expect(screen.getByTestId('radio-stations')).toBeTruthy();
+    expect(blockIds()).not.toContain('radio');
+    expect(blockIds()[0]).toBe('selects');
   });
 
-  it('starts a signed-in listener with no history on the radio channels', async () => {
+  it('keeps Radio pinned for a signed-in listener with no history', async () => {
     useAuthStore.setState({
       user: { id: 'listener-2', username: 'newcomer' } as AuthUser,
     });
     await renderListen();
-    expect(blockIds()[0]).toBe('radio');
+    expect(screen.getByTestId('radio-view')).toBeTruthy();
+    expect(blockIds()).not.toContain('radio');
+    expect(blockIds()[0]).toBe('selects');
   });
 
   it('leads with Tahti Selects once they have listened, with Recently played now under History', async () => {
@@ -309,6 +314,7 @@ describe('ListenView block order', () => {
     await renderListen();
     expect(blockIds()[0]).toBe('selects');
     expect(blockIds()).not.toContain('recently-played');
+    expect(blockIds()).not.toContain('radio');
     expect(blockIds()).not.toContain('tahti-radio');
     expect(blockIds()).not.toContain('news');
     expect(screen.queryByTestId('listen-recently-played')).toBeNull();
@@ -341,7 +347,7 @@ describe('ListenView block order', () => {
     expect(blockIds()[1]).toBe('selects');
   });
 
-  it('keeps the news widget above the radio row for a new listener', async () => {
+  it('keeps the news widget first in the dashboard under pinned Radio', async () => {
     useListenerWidgetsStore.setState({
       instances: [
         {
@@ -355,10 +361,11 @@ describe('ListenView block order', () => {
       listenOrder: [],
     });
     await renderListen();
-    expect(blockIds().slice(0, 2)).toEqual([LATEST_NEWS_BLOCK_ID, 'radio']);
+    expect(screen.getByTestId('radio-view')).toBeTruthy();
+    expect(blockIds().slice(0, 2)).toEqual([LATEST_NEWS_BLOCK_ID, 'selects']);
   });
 
-  it('lists a newly saved station in the radio row, not a block of its own', async () => {
+  it('lists a newly saved station under Radio, not a block of its own', async () => {
     returningListener();
     await renderListen();
     expect(blockIds()[0]).toBe('selects');
@@ -372,12 +379,12 @@ describe('ListenView block order', () => {
     });
 
     expect(blockIds()).not.toContain('widget:browser-stations');
+    expect(blockIds()).not.toContain('radio');
     expect(blockIds()[0]).toBe('selects');
-    const radioBlock = screen
-      .getByTestId('listen-dashboard')
-      .querySelector<HTMLElement>('[data-sortable-block="radio"]')!;
     expect(
-      within(radioBlock).getByRole('button', { name: 'Play KEXP' }),
+      within(screen.getByTestId('radio-stations')).getByRole('button', {
+        name: 'Play KEXP',
+      }),
     ).toBeInTheDocument();
   });
 
@@ -405,27 +412,34 @@ describe('ListenView block order', () => {
 
   it('shows drag handles only while the Order toggle is on', async () => {
     await renderListen();
-    expect(screen.queryByRole('button', { name: 'Move Radio' })).toBeNull();
+    expect(
+      screen.queryByRole('button', { name: 'Move Tahti Selects' }),
+    ).toBeNull();
 
     const toggle = screen.getByRole('button', { name: 'Order sections' });
     fireEvent.click(toggle);
 
     expect(toggle.getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByRole('button', { name: 'Move Radio' })).toBeTruthy();
+    expect(
+      screen.getByRole('button', { name: 'Move Tahti Selects' }),
+    ).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Move Radio' })).toBeNull();
 
     fireEvent.click(toggle);
-    expect(screen.queryByRole('button', { name: 'Move Radio' })).toBeNull();
+    expect(
+      screen.queryByRole('button', { name: 'Move Tahti Selects' }),
+    ).toBeNull();
   });
 
-  it('follows the stored order and keeps unknown sections by their neighbours', async () => {
+  it('follows the stored order and ignores a retired radio block id', async () => {
     returningListener();
     useListenerWidgetsStore.setState({
       listenOrder: ['radio', 'selects'],
     });
     await renderListen();
     const ids = blockIds();
-    expect(ids[0]).toBe('radio');
-    expect(ids[1]).toBe('disco-widgets');
+    expect(ids).not.toContain('radio');
+    expect(ids[0]).toBe('selects');
     expect(ids.indexOf('new-tracks')).toBeGreaterThan(ids.indexOf('selects'));
   });
 

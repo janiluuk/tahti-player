@@ -263,8 +263,7 @@
     "Shimmer lines",
     "Water glass",
     "Water mirror",
-    "Water pond",
-    "Water ripple"
+    "Water pond"
   ],
   "api/channel-embeds.ts": ["Night Drive"],
   "api/channel-schedule.ts": [
