@@ -115,17 +115,45 @@ function mockSupportTickets(): AdminSupportTicketDetail[] {
   ];
 }
 
+const MOCK_SUPPORT_STORAGE_KEY = 'tahti-web-mock-support-tickets';
+
 let mockSupportTicketsState: AdminSupportTicketDetail[] | null = null;
+
+function persistSupportTickets(tickets: AdminSupportTicketDetail[]): void {
+  if (typeof localStorage !== 'undefined') {
+    localStorage.setItem(MOCK_SUPPORT_STORAGE_KEY, JSON.stringify(tickets));
+  }
+}
+
+function storedSupportTickets(): AdminSupportTicketDetail[] | null {
+  if (typeof localStorage === 'undefined') {
+    return null;
+  }
+  const stored = localStorage.getItem(MOCK_SUPPORT_STORAGE_KEY);
+  if (!stored) {
+    return null;
+  }
+  try {
+    const parsed: unknown = JSON.parse(stored);
+    return Array.isArray(parsed)
+      ? (parsed as AdminSupportTicketDetail[])
+      : null;
+  } catch {
+    return null;
+  }
+}
 
 function getMockSupportTickets(): AdminSupportTicketDetail[] {
   if (!mockSupportTicketsState) {
-    mockSupportTicketsState = mockSupportTickets();
+    mockSupportTicketsState = storedSupportTickets() ?? mockSupportTickets();
   }
   return mockSupportTicketsState;
 }
 
 export function pushMockSupportTicket(ticket: AdminSupportTicketDetail): void {
-  getMockSupportTickets().unshift(ticket);
+  const tickets = getMockSupportTickets();
+  tickets.unshift(ticket);
+  persistSupportTickets(tickets);
 }
 
 function toSupportTicketRow(t: AdminSupportTicketDetail): AdminSupportTicket {
