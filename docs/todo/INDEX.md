@@ -58,7 +58,6 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | blocked | [track-video-pixi-spike.md](track-video-pixi-spike.md) | One layer stack from a Tahti track, full screen, play/pause |
 | blocked | [release-player-tag-run.md](release-player-tag-run.md) | The root cause is fixed; a real tag push still needs the owner's go-ahead |
 | blocked | [android-apk-keystore-run.md](android-apk-keystore-run.md) | Blocked on the release keystore (owner) |
-| partial | [ci-isolate-false-watch.md](ci-isolate-false-watch.md) | Shuffle hunt fixed five order-dependent tests, `pnpm test:shuffle` (2026-12-02); `pnpm tahti-ops check ci-master` lists the last master runs (2026-12-06: no vitest shard failures in ten); left: owner to confirm the watch is closed |
 | blocked | [listening-party-real-api-verify.md](listening-party-real-api-verify.md) | Party page in every state and a real late join |
 | blocked | [screen-reader-pass.md](screen-reader-pass.md) | Code audit is done; a real run is not |
 | open    | [beta-content-cleanup.md](beta-content-cleanup.md) | Test releases show on the front page |
@@ -67,7 +66,6 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
-| partial | [seo-canonical-host.md](seo-canonical-host.md) | Apex host, OG image, per-route canonical for crawlers (0.0.474); stack.env APP_URL verified apex 2026-12-03 |
 | partial | [selects-rotation-variety.md](selects-rotation-variety.md) | Variety branch merged as tahti-org#1160; left: confirm #1160/#1166 on production, run Fill rotation → Replace |
 | partial | [perf-ux-audit-2026-12.md](perf-ux-audit-2026-12.md) | Small default covers and radio logos, lazy track-table images, Library tabs lazy, lighter idle prefetch, one /auth/me, longer static cache (0.0.520); flagged: API and CDN cache headers, presigned covers, 99 KB profile JSON, missing now-playing parsers, unwired top-list ranks and admin languages, en catalog split, motion (LazyMotion + async domMax shipped, measure left), hls prefetch, home DOM size |
 | partial | [ui-performance-audit.md](ui-performance-audit.md) | Screen-sized backdrops, still mode without GPU, no per-tick table re-render (0.0.475, 10-13 → 60 fps in software mode); shared matchMedia cache (0.0.485), event banner still path + live frame monitor (0.0.487); event page 60 fps without GPU; left: Firefox on a real software-WebGL machine |

@@ -1,3 +1,16 @@
+## 2026-12-06 — CI isolate:false watch closed (fold)
+
+From `ci-isolate-false-watch.md`. Shuffle hunt fixed five order-dependent
+tests (`pnpm test:shuffle`); `tahti-ops check ci-master` on 2026-12-06 showed
+no tahti-web vitest shard leaks in the last ten master runs (failures were
+Storybook plays / player build). Done-when met.
+
+## 2026-12-06 — SEO canonical host closed (fold)
+
+From `seo-canonical-host.md`. Apex host, OG image, per-route canonical,
+twitter/robots hygiene, and org OG image fixes (tahti-org#1159) all shipped;
+`APP_URL` apex verified 2026-12-03. Nothing left open in the file.
+
 ## 2026-12-04 — Group cover crop/upload (fold)
 
 From `group-cover-uploader.md`. Studio group create + settings use
