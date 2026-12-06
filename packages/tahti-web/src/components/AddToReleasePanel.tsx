@@ -26,7 +26,7 @@ export function AddToReleasePanel({
   tracks: Track[];
   onClose: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [releases, setReleases] = useState<StudioRelease[] | null>(null);
   const [addingId, setAddingId] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -59,7 +59,7 @@ export function AddToReleasePanel({
           setLoadError(
             err instanceof Error
               ? err.message
-              : t('addToReleasePanelLeftovers.couldNotLoadReleases'),
+              : t('studio:addToReleasePanelLeftovers.couldNotLoadReleases'),
           );
         }
       });
@@ -87,13 +87,13 @@ export function AddToReleasePanel({
         toast.error(
           failed[0] && !failed[0].ok
             ? failed[0].error
-            : t('addToReleasePanelBatch35.couldNotAdd'),
+            : t('studio:addToReleasePanelBatch35.couldNotAdd'),
         );
         return;
       }
       if (failed.length > 0) {
         toast.error(
-          t('addToReleasePanelBatch35.addedPartial', {
+          t('studio:addToReleasePanelBatch35.addedPartial', {
             added: results.length - failed.length,
             total: results.length,
             name: release.title,
@@ -107,7 +107,7 @@ export function AddToReleasePanel({
       toastWithUndo(
         added.length === 1
           ? webT()('templateText.addedToDot', { name: release.title })
-          : t('addToReleasePanelBatch35.addedMany', {
+          : t('studio:addToReleasePanelBatch35.addedMany', {
               count: added.length,
               name: release.title,
             }),
@@ -126,8 +126,8 @@ export function AddToReleasePanel({
           },
           undoneMessage:
             added.length === 1
-              ? t('addToReleasePanelStates.removedFromTheRelease')
-              : t('addToReleasePanelStates.removedThoseTracksFromThe'),
+              ? t('studio:addToReleasePanelStates.removedFromTheRelease')
+              : t('studio:addToReleasePanelStates.removedThoseTracksFromThe'),
         },
       );
       onClose();
@@ -136,11 +136,13 @@ export function AddToReleasePanel({
 
   return (
     <Dialog.Root isOpen={isOpen} onClose={onClose}>
-      <Dialog.Title>{t('addToReleasePanelText.addToARelease')}</Dialog.Title>
+      <Dialog.Title>
+        {t('studio:addToReleasePanelText.addToARelease')}
+      </Dialog.Title>
       <Dialog.Description>
         {tracks.length === 1
           ? tracks[0]?.title
-          : t('addToReleasePanelBatch35.selectedTracks', {
+          : t('studio:addToReleasePanelBatch35.selectedTracks', {
               count: tracks.length,
             })}
       </Dialog.Description>

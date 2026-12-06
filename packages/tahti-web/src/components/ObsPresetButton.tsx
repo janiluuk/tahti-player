@@ -25,11 +25,11 @@ function downloadJson(value: unknown, filename: string) {
 
 export function recommendedSettingsRows(
   settings: ObsRecommendedSettings,
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'studio']>,
 ): { label: string; value: string }[] {
   return [
     {
-      label: t('episodeEditor.audio'),
+      label: t('studio:episodeEditor.audio'),
       value: `${settings.audioCodec} · ${settings.audioBitrateKbps} kbps · ${(settings.sampleRateHz / 1000).toLocaleString('en')} kHz · ${settings.channels}`,
     },
     {
@@ -48,7 +48,7 @@ export function recommendedSettingsRows(
 }
 
 export function ObsPresetButton() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [preset, setPreset] = useState<ObsPreset | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -84,7 +84,7 @@ export function ObsPresetButton() {
     <div className="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-3">
       {preset ? (
         <dl
-          aria-label={t('obsPresetButton.recommendedObsSettings')}
+          aria-label={t('studio:obsPresetButton.recommendedObsSettings')}
           className="text-foreground-secondary grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs"
         >
           {recommendedSettingsRows(preset.recommended, t).map((row) => (
@@ -96,20 +96,22 @@ export function ObsPresetButton() {
         </dl>
       ) : null}
       <Tooltip
-        content={t('obsPresetButton.downloadAnObsSceneCollection')}
+        content={t('studio:obsPresetButton.downloadAnObsSceneCollection')}
         side="bottom"
         wrapperClassName="inline-flex"
         multiline
       >
         <Button
-          aria-description={t('obsPresetButton.downloadAnObsSceneCollection')}
+          aria-description={t(
+            'studio:obsPresetButton.downloadAnObsSceneCollection',
+          )}
           size="sm"
           variant="secondary"
           disabled={loading}
           onClick={() => void downloadPreset()}
         >
           <DownloadIcon size={14} aria-hidden className="mr-1.5" />
-          {t('obsPresetButton.downloadObsPreset')}
+          {t('studio:obsPresetButton.downloadObsPreset')}
         </Button>
       </Tooltip>
     </div>

@@ -47,7 +47,7 @@ function SignalMeter({
   label: string;
   active: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const fillRef = useRef<HTMLDivElement>(null);
   const peakRef = useRef<HTMLDivElement>(null);
   const peakStateRef = useRef({ dbfs: METER_FLOOR_DBFS, heldAt: 0 });
@@ -77,8 +77,8 @@ function SignalMeter({
       if (peakRef.current) {
         peakRef.current.textContent =
           peak.dbfs <= METER_FLOOR_DBFS
-            ? t('signalCheckWidgetBatch35.peakSilent')
-            : t('signalCheckWidgetBatch35.peak', {
+            ? t('studio:signalCheckWidgetBatch35.peakSilent')
+            : t('studio:signalCheckWidgetBatch35.peak', {
                 value: peak.dbfs.toFixed(1),
               });
       }
@@ -105,7 +105,7 @@ function SignalMeter({
         ref={peakRef}
         className="text-foreground-secondary font-mono text-[0.65rem]"
       >
-        {t('signalCheckWidgetBatch35.peakSilent')}
+        {t('studio:signalCheckWidgetBatch35.peakSilent')}
       </div>
     </div>
   );
@@ -119,7 +119,7 @@ export const SignalCheckWidget = ({
   isMock,
   onTestConnection,
 }: SignalCheckWidgetProps) => {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const connected = Boolean(signal?.connected);
   const state = isChecking ? 'checking' : connected ? 'ready' : 'waiting';
 
@@ -142,27 +142,27 @@ export const SignalCheckWidget = ({
             {state === 'waiting'
               ? i18n.t('web:batch51.waitingForSignal')
               : state === 'checking'
-                ? t('signalCheckWidgetStates.listeningThatsReallyYou')
-                : t('signalCheckWidgetStates.youreConnected')}
+                ? t('studio:signalCheckWidgetStates.listeningThatsReallyYou')
+                : t('studio:signalCheckWidgetStates.youreConnected')}
           </p>
           <p className="text-foreground-secondary mt-1 text-xs">
             {state === 'waiting'
-              ? t('signalCheckWidgetBatch35.startStreaming')
+              ? t('studio:signalCheckWidgetBatch35.startStreaming')
               : state === 'checking'
-                ? t('signalCheckWidgetStates.talkOrPlaySomethingWatch')
-                : t('signalCheckWidgetStates.checkYourOwnAudioAnd')}
+                ? t('studio:signalCheckWidgetStates.talkOrPlaySomethingWatch')
+                : t('studio:signalCheckWidgetStates.checkYourOwnAudioAnd')}
           </p>
         </div>
         {connected && (
           <Button size="sm" variant="secondary" onClick={onCheckAudio}>
             {isChecking
-              ? t('signalCheckWidgetStates.stopListening')
-              : t('signalCheckWidgetStates.checkMyAudio')}
+              ? t('studio:signalCheckWidgetStates.stopListening')
+              : t('studio:signalCheckWidgetStates.checkMyAudio')}
           </Button>
         )}
         {isMock && !connected && (
           <Button size="sm" variant="secondary" onClick={onTestConnection}>
-            {t('signalCheckWidget.testConnection')}
+            {t('studio:signalCheckWidget.testConnection')}
           </Button>
         )}
       </div>
@@ -171,12 +171,12 @@ export const SignalCheckWidget = ({
         <div className="border-border/70 mt-4 flex gap-4 border-t pt-3">
           <SignalMeter
             analyser={analyser}
-            label={t('signalCheckWidget.inputLevelL')}
+            label={t('studio:signalCheckWidget.inputLevelL')}
             active
           />
           <SignalMeter
             analyser={analyser}
-            label={t('signalCheckWidget.inputLevelR')}
+            label={t('studio:signalCheckWidget.inputLevelR')}
             active
           />
         </div>
@@ -185,13 +185,13 @@ export const SignalCheckWidget = ({
       {!connected && !isMock && (
         <div className="text-foreground-secondary mt-3 flex items-center gap-2 text-xs">
           <ActivityIcon size={14} aria-hidden />
-          {t('signalCheckWidget.thisDashboardChecksYourSignal')}
+          {t('studio:signalCheckWidget.thisDashboardChecksYourSignal')}
         </div>
       )}
       {connected && !isChecking && (
         <div className="text-primary-strong mt-3 flex items-center gap-2 text-xs">
           <CheckCircle2Icon size={14} aria-hidden />
-          {signal?.codec ?? t('episodeEditor.audio')}
+          {signal?.codec ?? t('studio:episodeEditor.audio')}
           {signal?.bitrateKbps != null ? ` · ${signal.bitrateKbps} kbps` : ''}
         </div>
       )}

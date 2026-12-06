@@ -51,7 +51,7 @@ function euros(cents: number): string {
 }
 
 export function FanTiersEditor() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [tiers, setTiers] = useState<FanTierRow[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -92,20 +92,20 @@ export function FanTiersEditor() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-foreground-secondary text-xs">
-          {t('tiers.fanIntro')}
+          {t('studio:tiers.fanIntro')}
         </p>
         <Tooltip
-          content={t('tiers.newTier')}
+          content={t('studio:tiers.newTier')}
           side="bottom"
           wrapperClassName="inline-flex"
         >
           <Button
             size="sm"
             onClick={openCreate}
-            aria-label={t('tiers.newTier')}
+            aria-label={t('studio:tiers.newTier')}
           >
             <PlusIcon size={16} aria-hidden className="mr-1.5" />
-            {t('tiers.newTier')}
+            {t('studio:tiers.newTier')}
           </Button>
         </Tooltip>
       </div>
@@ -133,7 +133,7 @@ export function FanTiersEditor() {
           action={
             <Button size="sm" variant="secondary" onClick={openCreate}>
               <PlusIcon size={16} aria-hidden />
-              {t('tiers.newTier')}
+              {t('studio:tiers.newTier')}
             </Button>
           }
         />
@@ -184,8 +184,8 @@ export function FanTiersEditor() {
                 }}
               >
                 {tier.active === false
-                  ? t('fanTiersEditorStates.activate')
-                  : t('fanTiersEditorStates.deactivate')}
+                  ? t('studio:fanTiersEditorStates.activate')
+                  : t('studio:fanTiersEditorStates.deactivate')}
               </Button>
             </li>
           ))}
@@ -219,7 +219,7 @@ export function FanTiersEditor() {
                 setMsg(r.error);
                 return;
               }
-              setMsg(t('fanTiersEditorStates.tierCreated'));
+              setMsg(t('studio:fanTiersEditorStates.tierCreated'));
               closeCreate();
               reload();
             });
@@ -228,26 +228,26 @@ export function FanTiersEditor() {
           <Dialog.Title>
             <span className="inline-flex items-center gap-2">
               <CircleDollarSignIcon size={18} aria-hidden />
-              {t('fanTiersEditor.newTier')}
+              {t('studio:fanTiersEditor.newTier')}
             </span>
           </Dialog.Title>
           <div className="mt-4 flex flex-col gap-3">
             <Input
               autoComplete="off"
-              label={t('fanTiersEditor.name')}
+              label={t('studio:fanTiersEditor.name')}
               value={name}
               onChange={(e) => setName(e.target.value)}
               autoFocus
             />
             <Input
               inputMode="decimal"
-              label={t('fanTiersEditor.priceMonth')}
+              label={t('studio:fanTiersEditor.priceMonth')}
               value={eurosAmt}
               onChange={(e) => setEurosAmt(e.target.value)}
             />
             <Textarea
               submitOnModEnter
-              label={t('fanTiersEditor.description')}
+              label={t('studio:fanTiersEditor.description')}
               tone="secondary"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -262,16 +262,16 @@ export function FanTiersEditor() {
               }))}
               selected={perks}
               onChange={setPerks}
-              aria-label={t('fanTiersEditor.perks')}
+              aria-label={t('studio:fanTiersEditor.perks')}
             />
           </div>
           <Dialog.Actions>
-            <Dialog.Close>{t('fanTiersEditor.cancel')}</Dialog.Close>
+            <Dialog.Close>{t('studio:fanTiersEditor.cancel')}</Dialog.Close>
             <Button type="submit" disabled={busy || !name.trim()}>
               <PlusIcon size={16} aria-hidden className="mr-1.5" />
               {busy
-                ? t('fanTiersEditorStates.creating')
-                : t('fanTiersEditorStates.createTier')}
+                ? t('studio:fanTiersEditorStates.creating')
+                : t('studio:fanTiersEditorStates.createTier')}
             </Button>
           </Dialog.Actions>
         </form>

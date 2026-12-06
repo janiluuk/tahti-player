@@ -18,7 +18,7 @@ function euros(cents: number): string {
 }
 
 export function PurchaseOrdersList() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [orders, setOrders] = useState<PurchaseOrderRow[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [showAll, setShowAll] = useState(false);
@@ -70,7 +70,7 @@ export function PurchaseOrdersList() {
   return (
     <div className="flex flex-col gap-2">
       <p className="text-foreground-secondary text-xs">
-        {t('purchaseOrdersListBatch35.summary', {
+        {t('studio:purchaseOrdersListBatch35.summary', {
           count: orders.length,
           total: euros(total),
         })}

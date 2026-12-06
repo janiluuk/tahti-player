@@ -235,8 +235,8 @@ export async function startFanConnectOnboard(): Promise<
       ok: true,
       mockActivated: true,
       message: status.paymentsReady
-        ? i18n.t('web:revenueApi.onboardingComplete')
-        : i18n.t('web:revenueApi.onboardingUpdated'),
+        ? i18n.t('studio:revenueApi.onboardingComplete')
+        : i18n.t('studio:revenueApi.onboardingUpdated'),
     };
   }
   try {
@@ -248,7 +248,7 @@ export async function startFanConnectOnboard(): Promise<
     });
     const url = data.onboardingUrl ?? data.url;
     if (!url) {
-      return { ok: false, error: i18n.t('web:revenueApi.onboardFailed') };
+      return { ok: false, error: i18n.t('studio:revenueApi.onboardFailed') };
     }
     return { ok: true, url };
   } catch (err) {
@@ -257,7 +257,7 @@ export async function startFanConnectOnboard(): Promise<
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:revenueApi.onboardFailed'),
+          : i18n.t('studio:revenueApi.onboardFailed'),
     };
   }
 }
@@ -272,13 +272,13 @@ export async function fetchFanConnectPortal(): Promise<
     if (!status.accountId) {
       return {
         ok: false,
-        error: i18n.t('web:revenueApi.completeOnboardingFirst'),
+        error: i18n.t('studio:revenueApi.completeOnboardingFirst'),
       };
     }
     return {
       ok: true,
       mockActivated: true,
-      message: i18n.t('web:revenueApi.portalPreview', {
+      message: i18n.t('studio:revenueApi.portalPreview', {
         accountId: status.accountId,
       }),
     };
@@ -294,7 +294,7 @@ export async function fetchFanConnectPortal(): Promise<
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:revenueApi.portalFailed'),
+          : i18n.t('studio:revenueApi.portalFailed'),
     };
   }
 }

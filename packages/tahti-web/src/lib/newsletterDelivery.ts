@@ -18,21 +18,25 @@ export function newsletterDeliverySummary(
   }
   const n = (value: number) => value.toLocaleString(dateLocaleTag());
   const parts = [
-    i18n.t('web:newsletterDelivery.delivered', { count: n(delivery.sent) }),
+    i18n.t('studio:newsletterDelivery.delivered', { count: n(delivery.sent) }),
   ];
   if (delivery.failed > 0) {
     parts.push(
-      i18n.t('web:newsletterDelivery.failed', { count: n(delivery.failed) }),
+      i18n.t('studio:newsletterDelivery.failed', { count: n(delivery.failed) }),
     );
   }
   if (delivery.bounced > 0) {
     parts.push(
-      i18n.t('web:newsletterDelivery.bounced', { count: n(delivery.bounced) }),
+      i18n.t('studio:newsletterDelivery.bounced', {
+        count: n(delivery.bounced),
+      }),
     );
   }
   if (delivery.queued > 0) {
     parts.push(
-      i18n.t('web:newsletterDelivery.sending', { count: n(delivery.queued) }),
+      i18n.t('studio:newsletterDelivery.sending', {
+        count: n(delivery.queued),
+      }),
     );
   }
   return parts.join(' · ');

@@ -35,7 +35,7 @@ export function ReleaseTracksToRotation({
   disabled?: boolean;
   onAdded: (programme: ProgrammeView) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [addingId, setAddingId] = useState<string | null>(null);
   const [addedIds, setAddedIds] = useState<ReadonlySet<string>>(new Set());
 
@@ -97,15 +97,15 @@ export function ReleaseTracksToRotation({
 
   return (
     <section
-      aria-label={t('releaseTracksToRotation.addFromYourReleases')}
+      aria-label={t('studio:releaseTracksToRotation.addFromYourReleases')}
       className="border-border flex flex-col gap-3 border-t px-4 py-4 sm:px-5"
     >
       <div>
         <h3 className="text-sm font-semibold">
-          {t('releaseTracksToRotation.addFromYourReleases')}
+          {t('studio:releaseTracksToRotation.addFromYourReleases')}
         </h3>
         <p className="text-foreground-secondary text-xs">
-          {t('releaseTracksToRotation.putAReleasedTrackInto')}
+          {t('studio:releaseTracksToRotation.putAReleasedTrackInto')}
         </p>
       </div>
       {groups.map(({ release, tracks }) => (
@@ -128,7 +128,7 @@ export function ReleaseTracksToRotation({
                     variant="secondary"
                     disabled={disabled || added || addingId !== null}
                     aria-label={t(
-                      'releaseTracksToRotationLabels.addTitleFromTitle2To',
+                      'studio:releaseTracksToRotationLabels.addTitleFromTitle2To',
                       { title: track.title, title2: release.title },
                     )}
                     onClick={() => void add(release, track)}
@@ -137,8 +137,8 @@ export function ReleaseTracksToRotation({
                     {added
                       ? webT()('strings50n.added')
                       : addingId === track.id
-                        ? t('releaseTracksToRotationStates.adding')
-                        : t('releaseTracksToRotationStates.add')}
+                        ? t('studio:releaseTracksToRotationStates.adding')
+                        : t('studio:releaseTracksToRotationStates.add')}
                   </Button>
                 </li>
               );

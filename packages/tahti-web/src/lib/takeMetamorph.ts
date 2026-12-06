@@ -5,13 +5,13 @@ import type { SoundVersion } from '../api/sound-versions';
 
 export const MORPH_CURVE_LABELS: Record<MorphCurve, string> = {
   get linear() {
-    return i18n.t('web:takeMetamorphCurves.linear');
+    return i18n.t('studio:takeMetamorphCurves.linear');
   },
   get 'equal-power'() {
-    return i18n.t('web:takeMetamorphCurves.equalPower');
+    return i18n.t('studio:takeMetamorphCurves.equalPower');
   },
   get 's-curve'() {
-    return i18n.t('web:takeMetamorphCurves.sCurve');
+    return i18n.t('studio:takeMetamorphCurves.sCurve');
   },
 };
 
