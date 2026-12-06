@@ -74,7 +74,6 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open    | [studio-unified-header.md](studio-unified-header.md) | Studio still shows tabs above its page titles; Listen, Discover and Library use title-then-tabs |
 | open    | [home-hetzner-failover.md](home-hetzner-failover.md) | SPA keeps cdn.tahti.live URLs across home↔Hetzner DNS flip; blocked on org HEL1 + MinIO Phase 0–4 |
 | partial | [finnradio-now-playing.md](finnradio-now-playing.md) | Code in player+org; left: deploy org parser then player so prod titles update |
-| partial | [top-nav-keep-playing.md](top-nav-keep-playing.md) | Notification links keep playing via inAppPath; left: full top-nav audit + regression test |
 | blocked | [waveform-release-peaks-backfill.md](waveform-release-peaks-backfill.md) | Smart-link peaks API + release-track backfill in tree; enqueue on vimage when LAN is up (Hollow Bell empty) |
 | partial | [smartlink-fullwidth-layouts.md](smartlink-fullwidth-layouts.md) | /r full-width + beta layout rotation in tree (0.0.554); left: deploy + Hollow Bell check |
 | partial | [studio-sounds-redesign.md](studio-sounds-redesign.md) | Studio Tracks: unified chrome, bigger waveforms, type multiselect, drop pinned count; audit other Studio filters |

@@ -7353,3 +7353,8 @@ User request. Discover → Events gets a Region select (All of Finland + the 19 
 ### 2026-12-06 — What is Tahti: why it exists
 
 The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now* (YouTube `plleJ0Zv0Ww`) as a founding argument for Tahti. What is Tahti now opens with a **Why Tahti exists** section (`whyPoints` in `content/whatIsIt.ts`, en + fi): eight problems from the video (pro-rata pool bots, sabotage takedowns, Content ID loop traps, pay-to-playlist promoters, fake features, uploads to someone's verified profile, AI clones, no human support), each with what Tahti does instead, and a link to the video. Each claim was checked against `../tahti-org` (own-channel publishing, no claim system, TOTP, AI label, ContentReport, PatternFraudAppeal, support inbox). Gaps where Tahti does not yet deliver went to [`artist-identity-protection.md`](artist-identity-protection.md). What's new 0.0.554.
+
+### 2026-12-06 — Next 50o (in progress): top nav keeps playing, processing i18n fold
+
+- Top nav audit: every top-bar / account-menu destination (Notifications → See all, Messages → Open all, Studio, My artist profile, logo) is a router link; nothing on a route change stops or clears the player. Regression journey `e2e/top-nav-keep-playing.spec.ts` plays a track, walks those links and asserts the same document keeps playing.
+- `processing-status-i18n` shipped in #2307 (0.0.553); leaf folded.
