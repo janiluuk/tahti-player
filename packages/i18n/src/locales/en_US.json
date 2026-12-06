@@ -11509,7 +11509,11 @@
       "searchEmpty": "No groups match that search",
       "searchLabel": "Search groups",
       "submitApprove": "Admins approve first",
-      "submitOpen": "Members add right away"
+      "submitOpen": "Members add right away",
+      "members_one": "{{count}} member",
+      "members_other": "{{count}} members",
+      "sounds_one": "{{count}} sound",
+      "sounds_other": "{{count}} sounds"
     }
   },
   "studioEditor": {

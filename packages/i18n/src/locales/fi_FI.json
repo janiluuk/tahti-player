@@ -11509,7 +11509,11 @@
       "searchEmpty": "Mikään ryhmä ei vastaa hakua",
       "searchLabel": "Hae ryhmiä",
       "submitApprove": "Ylläpitäjät hyväksyvät ensin",
-      "submitOpen": "Jäsenet lisäävät heti"
+      "submitOpen": "Jäsenet lisäävät heti",
+      "members_one": "{{count}} jäsen",
+      "members_other": "{{count}} jäsentä",
+      "sounds_one": "{{count}} ääni",
+      "sounds_other": "{{count}} ääntä"
     }
   },
   "studioEditor": {
