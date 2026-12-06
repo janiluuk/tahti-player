@@ -20,8 +20,8 @@ const routes: RouteVisit[] = [
   },
   { path: '/studio/upload', heading: /^Upload$/ },
   { path: '/library/messages', heading: /^Messages$/, url: /\/messages$/ },
-  { path: '/library/following', heading: /^Following$/ },
-  { path: '/library/history', heading: /^History$/ },
+  { path: '/library/following', heading: /^Library$/ },
+  { path: '/library/history', heading: /^Library$/ },
   { path: '/governance/discussions', heading: /^Discussions$/ },
   {
     path: '/studio/governance?tab=documents',

@@ -131,7 +131,7 @@ test('venue register and a venue page lead back to All venues', async ({
 });
 
 test('a radio show leads back to Radio', async ({ page }) => {
-  await back(page, '/radio/show/northern-lights', 'Radio', /\/radio$/);
+  await back(page, '/radio/show/northern-lights', 'Radio', /\/$/);
 });
 
 test('mastering and the pro editor lead straight to Studio Tracks', async ({

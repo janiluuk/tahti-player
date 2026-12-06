@@ -92,7 +92,7 @@ const oldStudioBookmarks: RouteVisit[] = [
   { path: '/studio/upload', heading: /^Upload$/, url: /\/studio\/upload$/ },
   {
     path: '/studio/stash',
-    heading: /^Files$/,
+    heading: /^Library$/,
     url: /\/library\/files\?kind=stash$/,
   },
   { path: '/studio/venues', heading: 'My venues', url: /\/venues\/mine$/ },

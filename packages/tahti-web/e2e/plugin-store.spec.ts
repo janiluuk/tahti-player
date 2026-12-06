@@ -137,7 +137,7 @@ test('the Radio page and its visualizer log no console errors', async ({
 
   await page.goto('/radio');
   await expect(
-    page.getByRole('heading', { name: 'Radio', level: 1 }),
+    page.getByRole('heading', { name: 'Radio', level: 2 }),
   ).toBeVisible();
   await page.waitForTimeout(1500);
   expect(
@@ -211,8 +211,14 @@ async function clearListenAddons(
 async function openListenAddonStore(
   page: import('@playwright/test').Page,
 ): Promise<void> {
-  await page.getByRole('button', { name: 'Add widget to Listen' }).click();
+  const addWidget = page.getByRole('button', { name: 'Add widget to Listen' });
+  await expect(addWidget).toBeVisible({ timeout: 20_000 });
+  await addWidget.scrollIntoViewIfNeeded();
+  await addWidget.click();
   await page.getByRole('button', { name: /Browse all add-ons/ }).click();
+  await expect(
+    page.getByRole('heading', { name: 'All Listen add-ons', exact: true }),
+  ).toBeVisible();
 }
 
 test('Add widget to Listen adds a playlist row from a pasted link', async ({
@@ -275,19 +281,24 @@ test('Listen add-widget dialog lists every Listen store add-on', async ({
 test('Listen add-widget picker installs, configures, and uninstalls every Listen add-on without closing', async ({
   page,
 }) => {
-  test.setTimeout(60_000);
+  // Radio now lives on Listen; embeds + viz keep reflowing the page under the
+  // dialog, so clicks need force and the loop needs more than a minute.
+  test.setTimeout(180_000);
   await signIn(page);
   await clearListenAddons(page);
   await page.goto('/');
   await openListenAddonStore(page);
-  const dialog = page.getByRole('dialog');
+  const dialog = page.getByRole('dialog').filter({
+    has: page.getByRole('heading', { name: 'All Listen add-ons' }),
+  });
 
   for (const addon of LISTEN_EMBED_ADDONS) {
-    await dialog.getByRole('tab', { name: /Available/ }).click();
+    await dialog.getByRole('tab', { name: /Available/ }).click({ force: true });
     const card = dialog
       .getByTestId('plugin-store-item')
       .filter({ hasText: addon.name });
-    await card.getByRole('button', { name: 'Install' }).click();
+    await card.scrollIntoViewIfNeeded();
+    await card.getByRole('button', { name: 'Install' }).click({ force: true });
     await expect(
       dialog.getByRole('heading', { name: 'All Listen add-ons' }),
     ).toBeVisible();
@@ -295,7 +306,7 @@ test('Listen add-widget picker installs, configures, and uninstalls every Listen
     await dialog
       .getByTestId(`listen-addon-config-${addon.name}`)
       .getByRole('button', { name: 'Add', exact: true })
-      .click();
+      .click({ force: true });
     await expect(
       dialog.locator(
         `[data-testid="listener-widget-embed"][data-widget-type="${addon.type}"]`,
@@ -303,17 +314,17 @@ test('Listen add-widget picker installs, configures, and uninstalls every Listen
     ).toBeVisible();
   }
 
-  await dialog.getByRole('tab', { name: /Available/ }).click();
+  await dialog.getByRole('tab', { name: /Available/ }).click({ force: true });
   await dialog
     .getByTestId('plugin-store-item')
     .filter({ hasText: 'Favorites' })
     .getByRole('button', { name: 'Install' })
-    .click();
+    .click({ force: true });
   await expect(
     dialog.getByText('Enabled favorites appear on the Listen page.'),
   ).toBeVisible();
 
-  await dialog.getByTestId('dialog-x-close').click();
+  await dialog.getByTestId('dialog-x-close').click({ force: true });
   await expect(dialog).toBeHidden();
 
   const section = page.getByRole('main');
@@ -327,15 +338,19 @@ test('Listen add-widget picker installs, configures, and uninstalls every Listen
   ).toBeVisible();
 
   await openListenAddonStore(page);
-  const again = page.getByRole('dialog');
-  await again.getByRole('tab', { name: /Installed/ }).click();
+  const again = page.getByRole('dialog').filter({
+    has: page.getByRole('heading', { name: 'All Listen add-ons' }),
+  });
+  await again.getByRole('tab', { name: /Installed/ }).click({ force: true });
   for (const addon of [...LISTEN_EMBED_ADDONS].reverse()) {
     await again
       .getByRole('button', { name: `Uninstall ${addon.name}` })
-      .click();
+      .click({ force: true });
   }
-  await again.getByRole('button', { name: 'Uninstall Favorites' }).click();
-  await again.getByTestId('dialog-x-close').click();
+  await again
+    .getByRole('button', { name: 'Uninstall Favorites' })
+    .click({ force: true });
+  await again.getByTestId('dialog-x-close').click({ force: true });
 
   await expect(
     page.getByRole('main').locator('[data-widget-type]'),

@@ -14,7 +14,6 @@ import {
   Button,
   ButtonLink,
   Tooltip,
-  ViewShell,
   type TabsItem,
 } from '@tahti-player/ui';
 
@@ -25,10 +24,6 @@ import {
   fetchRadioStation,
   TAHTI_RADIO_SLUG,
 } from '../api/client';
-import {
-  fetchMyRadioStations,
-  type MyRadioStation,
-} from '../api/my-radio-stations';
 import type { RadioFeatureHistoryItem } from '../api/radio-public';
 import {
   fetchRadioCalendar,
@@ -42,17 +37,13 @@ import type {
   RadioRecentlyPlayedItem,
 } from '../api/types';
 import { useRotationNowPlaying } from '../components/channel-view/useRotationNowPlaying';
-import { RadioStationsRow } from '../components/listen-view/RadioStationsRow';
-import { useRadioPresets } from '../components/listen-view/useListenSections';
 import {
-  CardsRowSkeleton,
   ContentReveal,
   HeroSkeleton,
   PageEmpty,
   PageError,
   PageErrorBanner,
 } from '../components/PageStates';
-import { FavoriteStationsRow } from '../components/radio/FavoriteStationsRow';
 import { RadioBookedShowsPanel } from '../components/radio/RadioBookedShowsPanel';
 import { RadioFeaturedPanel } from '../components/radio/RadioFeaturedPanel';
 import { RadioStationActions } from '../components/radio/RadioHeroControls';
@@ -65,7 +56,6 @@ import {
   type RadioOverlayItem,
 } from '../components/radio/RadioNowPlayingOverlay';
 import { RadioPlayerWidget } from '../components/radio/RadioPlayerWidget';
-import { RadioStationRowActions } from '../components/radio/RadioStationRowActions';
 import { RadioBookingCalendar } from '../components/RadioBookingCalendar';
 import { RadioUpNextPanel } from '../components/RadioUpNextPanel';
 import { StationUnavailableNotice } from '../components/StationUnavailableNotice';
@@ -109,8 +99,6 @@ export function RadioView() {
   >({});
   const [infoTrack, setInfoTrack] = useState<TrackInfo | null>(null);
   const [calendarOpen, setCalendarOpen] = useState(false);
-  const [ownStations, setOwnStations] = useState<MyRadioStation[]>([]);
-  const radioPresets = useRadioPresets();
   const search = useSearch({ strict: false }) as { tab?: string };
   const activeTab = radioTabFromSearch(search.tab);
   const navigate = useNavigate();
@@ -120,7 +108,7 @@ export function RadioView() {
       return;
     }
     void navigate({
-      to: '/radio',
+      to: '/',
       search: next === 'up-next' ? {} : { tab: next },
       replace: true,
     });
@@ -217,22 +205,6 @@ export function RadioView() {
 
   useEffect(() => {
     reloadUpcoming();
-  }, [signedIn]);
-
-  useEffect(() => {
-    if (!signedIn) {
-      setOwnStations([]);
-      return;
-    }
-    let cancelled = false;
-    void fetchMyRadioStations().then((result) => {
-      if (!cancelled) {
-        setOwnStations(result.data ?? []);
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
   }, [signedIn]);
 
   usePolling(() => {
@@ -431,12 +403,16 @@ export function RadioView() {
   ];
 
   return (
-    <ViewShell
-      title={t('radio.title')}
+    <section
+      aria-labelledby="listen-radio-title"
       data-testid="radio-view"
-      classes={{ root: 'px-0 pt-0' }}
-      actions={
-        station ? (
+      className="flex min-w-0 flex-col gap-3"
+    >
+      <div className="flex min-w-0 items-center justify-between gap-3">
+        <h2 id="listen-radio-title" className="text-lg font-bold">
+          {t('radio.title')}
+        </h2>
+        {station ? (
           <div className="flex shrink-0 items-center gap-2">
             {online && memberLive ? (
               <OnAirBadge />
@@ -475,9 +451,8 @@ export function RadioView() {
               </Button>
             </Tooltip>
           </div>
-        ) : undefined
-      }
-    >
+        ) : null}
+      </div>
       {loading ? (
         <div
           role="status"
@@ -485,7 +460,6 @@ export function RadioView() {
           className="flex flex-col gap-8"
         >
           <HeroSkeleton />
-          <CardsRowSkeleton cards={4} />
         </div>
       ) : !station && stationError ? (
         <PageError
@@ -612,26 +586,6 @@ export function RadioView() {
         </ContentReveal>
       )}
 
-      <section
-        className="mt-6 flex flex-col gap-6"
-        data-testid="radio-stations"
-      >
-        <FavoriteStationsRow />
-        <RadioStationsRow
-          presets={radioPresets.presets}
-          setPresets={radioPresets.setPresets}
-          onRetry={radioPresets.retry}
-          ownStations={ownStations}
-          signedIn={signedIn}
-          title={t('radioBrowserDirectoryCardMore.stations')}
-          wrap
-          actions={
-            <RadioStationRowActions onOwnStationsChange={setOwnStations} />
-          }
-          data-testid="radio-stations-row"
-        />
-      </section>
-
       <TrackInfoDialog
         isOpen={Boolean(infoTrack)}
         onClose={() => setInfoTrack(null)}
@@ -643,6 +597,6 @@ export function RadioView() {
         onClose={() => setCalendarOpen(false)}
         onBooked={reloadUpcoming}
       />
-    </ViewShell>
+    </section>
   );
 }

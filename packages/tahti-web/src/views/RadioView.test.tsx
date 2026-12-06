@@ -21,7 +21,6 @@ import { parseRadioSearch } from '../lib/radioTabs';
 import { useAuthStore } from '../stores/authStore';
 import { useLibraryStore } from '../stores/libraryStore';
 import { usePlayerStore } from '../stores/playerStore';
-import { useSettingsModalStore } from '../stores/settingsModalStore';
 import { RadioView } from './RadioView';
 
 let recentFailure: string | null = null;
@@ -284,7 +283,10 @@ describe('RadioView visualizer hero', () => {
     const about = screen.getByTestId('radio-about');
     expect(about.getAttribute('aria-label')).toMatch(/^About /);
     expect(screen.queryByText('@tahti-radio')).toBeNull();
-    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Radio' }),
+    ).toBeTruthy();
   });
 });
 
@@ -397,11 +399,11 @@ describe('RadioView up next', () => {
     rotationFailure = null;
   });
 
-  const renderRadio = async (path = '/radio') => {
+  const renderRadio = async (path = '/') => {
     const rootRoute = createRootRoute();
     const radioRoute = createRoute({
       getParentRoute: () => rootRoute,
-      path: '/radio',
+      path: '/',
       validateSearch: parseRadioSearch,
       component: RadioView,
     });
@@ -458,7 +460,7 @@ describe('RadioView up next', () => {
         isMine: false,
       },
     ];
-    await renderRadio('/radio?tab=shows');
+    await renderRadio('/?tab=shows');
     const shows = await screen.findByTestId('radio-booked-shows');
     expect(within(shows).getByText(/Late night ambient/)).toBeTruthy();
     expect(calendarRequests).toEqual([{ signedIn: false }]);
@@ -566,79 +568,6 @@ describe('RadioView up next', () => {
     const rotation = await screen.findByTestId('radio-up-next-rotation');
     expect(
       within(rotation).getByText('Could not load the rotation'),
-    ).toBeTruthy();
-  });
-});
-
-describe('RadioView internet radio stations', () => {
-  beforeEach(() => {
-    vi.stubEnv('VITE_FORCE_MOCK', '1');
-    useLibraryStore.setState({ favoriteTracks: [] });
-    useSettingsModalStore.setState({ isOpen: false });
-  });
-
-  afterEach(() => {
-    cleanup();
-    vi.unstubAllEnvs();
-  });
-
-  const renderRadio = async () => {
-    const router = createRouter({
-      routeTree: createRootRoute({ component: RadioView }),
-      history: createMemoryHistory({ initialEntries: ['/'] }),
-    });
-    await act(async () => {
-      render(<RouterProvider router={router} />);
-    });
-  };
-
-  it('shows the station row and keeps favorites in their own row', async () => {
-    await renderRadio();
-    expect(screen.queryByTestId('radio-favorites')).toBeNull();
-    const row = screen.getByTestId('radio-stations-row');
-    expect(row).toHaveAttribute('data-layout', 'wrap');
-    expect(
-      within(row).getByRole('heading', { level: 2, name: 'Stations' }),
-    ).toBeTruthy();
-    expect(within(row).queryByTestId('cards-row-badge')).toBeNull();
-    expect(within(row).queryByTestId('cards-row-zoom')).toBeNull();
-    const helsinki = within(row)
-      .getByRole('link', { name: 'Radio Helsinki' })
-      .closest('[data-testid="card"]') as HTMLElement;
-    await act(async () => {
-      fireEvent.click(
-        within(helsinki).getByRole('button', {
-          name: 'Favorite Radio Helsinki',
-        }),
-      );
-    });
-    const favorites = screen.getByTestId('radio-favorites');
-    expect(
-      within(favorites).getByRole('link', { name: 'Radio Helsinki' }),
-    ).toBeTruthy();
-  });
-
-  it('opens the Radio Browser configure dialog from the station row', async () => {
-    await renderRadio();
-    const actions = screen.getByTestId('radio-row-actions');
-    fireEvent.click(
-      within(actions).getByRole('button', { name: 'Browse stations' }),
-    );
-    expect(
-      await screen.findByRole('dialog', {
-        name: /Configure Radio Browser directory/,
-      }),
-    ).toBeTruthy();
-    expect(useSettingsModalStore.getState().isOpen).toBe(false);
-  });
-
-  it('has no separate add stations area under the stations', async () => {
-    await renderRadio();
-    expect(screen.queryByTestId('radio-add-stations')).toBeNull();
-    expect(
-      within(screen.getByTestId('radio-row-actions')).getByRole('button', {
-        name: 'Add new',
-      }),
     ).toBeTruthy();
   });
 });

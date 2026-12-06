@@ -9,7 +9,7 @@ import {
 
 // Library catalog paths are bookmarks for Studio → Music pages and redirect there.
 const libraryRoutes: RouteVisit[] = [
-  { path: '/library', heading: /^Favorites$/, url: /\/library\/favorites$/ },
+  { path: '/library', heading: /^Library$/, url: /\/library\/favorites$/ },
   {
     path: '/library/sounds',
     heading: /^Tracks$/,
@@ -27,7 +27,7 @@ const libraryRoutes: RouteVisit[] = [
   },
   {
     path: '/library/stash',
-    heading: /^Files$/,
+    heading: /^Library$/,
     url: /\/library\/files\?kind=stash$/,
   },
   {
@@ -41,23 +41,23 @@ const libraryRoutes: RouteVisit[] = [
     url: /\/studio\/smartlinks$/,
   },
   { path: '/library/upload', heading: /^Upload$/, url: /\/studio\/upload$/ },
-  { path: '/library/media', heading: /^Files$/, url: /\/library\/files$/ },
-  { path: '/library/files', heading: /^Files$/ },
+  { path: '/library/media', heading: /^Library$/, url: /\/library\/files$/ },
+  { path: '/library/files', heading: /^Library$/ },
   {
     path: '/library/favorites',
-    heading: /^Favorites$/,
+    heading: /^Library$/,
   },
   {
     path: '/library/playlists',
-    heading: /^Playlists$/,
+    heading: /^Library$/,
   },
-  { path: '/library/history', heading: /^History$/ },
-  { path: '/library/following', heading: /^Following$/ },
+  { path: '/library/history', heading: /^Library$/ },
+  { path: '/library/following', heading: /^Library$/ },
   // The local-files tab exists only in the desktop app; on the web it
   // falls back to Favorites instead of an empty tab.
   {
     path: '/library/local',
-    heading: /^Favorites$/,
+    heading: /^Library$/,
     url: /\/library\/favorites$/,
   },
   {
@@ -67,15 +67,15 @@ const libraryRoutes: RouteVisit[] = [
   },
   {
     path: '/listen/favorites',
-    heading: /^Favorites$/,
+    heading: /^Library$/,
     url: /\/library\/favorites$/,
   },
   {
     path: '/listen/history',
-    heading: /^History$/,
+    heading: /^Library$/,
     url: /\/library\/history$/,
   },
-  { path: '/history', heading: /^History$/, url: /\/library\/history$/ },
+  { path: '/history', heading: /^Library$/, url: /\/library\/history$/ },
 ];
 
 test('library tabs and their aliases (including old /listen links) render for a signed-in artist', async ({

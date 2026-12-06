@@ -19,13 +19,13 @@ flowchart LR
   Auth["Sign in /login · Join /join · Verify · Password reset · Onboarding"]
 
   subgraph listen["Listen /"]
-    L_Home["Home · radio row · Tahti Selects · new releases"]
+    L_Home["Home · Tahti Radio player on top · stations row · Tahti Selects · new releases"]
     L_Feed["Feed /listen/feed"]
     L_Search["Search /search · tracks by tag ?tag="]
   end
 
-  subgraph radio["Radio /radio"]
-    R_Live["Live channel · station grid · add stations"]
+  subgraph radio["Radio (on Listen; /radio redirects to /)"]
+    R_Live["Tahti Radio player · Up next · Just played · Shows · Featured"]
     R_Show["Radio show /radio/show/$channelSlug"]
     R_Station["Station /radio/station/$stationId"]
     R_Schedule["Programme /schedule"]
@@ -171,8 +171,8 @@ flowchart LR
 
 | Section      | Who                                           | Where it starts                      | What's inside                                                                                              |
 | ------------ | --------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| Listen       | Everyone                                      | `/`                                  | Home with the radio row, Tahti Selects and new releases; Feed; search by tag                               |
-| Radio        | Everyone                                      | `/radio`                             | Live channel, station grid, radio show and station pages; the public programme at `/schedule`              |
+| Listen       | Everyone                                      | `/`                                  | Home with the Tahti Radio player on top, the stations row, Tahti Selects and new releases; Feed; search by tag                               |
+| Radio        | Everyone                                      | on Listen (`/radio` → `/`)           | Tahti Radio player on Listen; radio show and station pages; the public programme at `/schedule`              |
 | Discover     | Everyone                                      | `/discover`                          | Tabs: Discover · Feed · Events · Parties · Artists · Groups · Venues                                       |
 | Public pages | Everyone                                      | from cards, search and the player    | Artist, channel, release, track, smart link, subscribe, green room, chat, jam                              |
 | Library      | Everyone (Favorites); signed in for the rest  | `/library`                           | Favorites · Playlists · History · Following · Files (Media · Stash · Local files on desktop)               |

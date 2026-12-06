@@ -21,7 +21,6 @@ type NavigationStructureState = {
 // real tree, not just its top level.
 const DEFAULT_ITEMS: NavigationStructureItem[] = [
   { id: 'listen', label: 'Listen', path: '/' },
-  { id: 'radio', label: 'Radio', path: '/radio' },
   { id: 'discover', label: 'Discover', path: '/discover' },
   {
     id: 'library',

@@ -7,7 +7,6 @@ import {
   LibraryIcon,
   ListMusicIcon,
   MessageCircleIcon,
-  RadioIcon,
   SettingsIcon,
   ShieldIcon,
   SparklesIcon,
@@ -53,14 +52,6 @@ export function AppSidebarNav({ compact }: { compact: boolean }) {
               icon={<ListMusicIcon size={16} />}
               label={t('nav.listen')}
               isSelected={sidebarActive === 'listen'}
-            />
-          </div>
-          <div data-tour-id="nav-radio">
-            <SidebarNavigationItem
-              to="/radio"
-              icon={<RadioIcon size={16} />}
-              label={t('nav.radio')}
-              isSelected={sidebarActive === 'radio'}
             />
           </div>
           <div data-tour-id="nav-discover">

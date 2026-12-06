@@ -178,11 +178,15 @@ describe('DiscoverView', () => {
     expect(moveButtons().length).toBeGreaterThan(0);
   });
 
-  it('names the page with the selected tab instead of a repeated heading', async () => {
+  it('keeps a visible Discover title above the section tabs', async () => {
     const { container } = await renderDiscover('/discover?tab=events');
     const title = container.querySelector('h1[data-testid="title"]');
-    expect(title?.textContent).toBe('Events');
-    expect(title?.className).toContain('sr-only');
+    expect(title?.textContent).toBe('Discover');
+    expect(title?.className).not.toContain('sr-only');
+    const tab = container.querySelector('[data-testid="discover-tab-events"]');
+    expect(
+      title!.compareDocumentPosition(tab!) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 
   it('does not render the hero tile', async () => {
@@ -333,16 +337,14 @@ describe('DiscoverView', () => {
     });
   });
 
-  it.each([
-    ['/discover', 'Discover'],
-    ['/discover?tab=artists', 'Artists'],
-    ['/discover?tab=venues', 'Venues'],
-    ['/discover?tab=groups', 'Groups'],
-  ])('titles %s with its own heading', async (path, heading) => {
-    const { container } = await renderDiscover(path);
+  it.each(['/discover', '/discover?tab=artists', '/discover?tab=venues'])(
+    'titles %s Discover, like every section page',
+    async (path) => {
+      const { container } = await renderDiscover(path);
 
-    expect(container.querySelector('h1')?.textContent).toBe(heading);
-  });
+      expect(container.querySelector('h1')?.textContent).toBe('Discover');
+    },
+  );
 
   describe('allOrSpecific', () => {
     it('picking All clears every specific choice', () => {

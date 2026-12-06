@@ -11,7 +11,6 @@ import {
   RadioScheduleView,
   RadioShowView,
   RadioStationView,
-  RadioView,
   SearchResultsView,
   TagSearchView,
 } from './router-lazy-views';
@@ -19,6 +18,7 @@ import {
 export const listenRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: '/',
+  validateSearch: parseRadioSearch,
   component: ListenView,
 });
 
@@ -50,7 +50,9 @@ export const radioRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: '/radio',
   validateSearch: parseRadioSearch,
-  component: RadioView,
+  beforeLoad: ({ search }) => {
+    throw redirect({ to: '/', search, replace: true });
+  },
 });
 
 export const discoverRoute = createRoute({
