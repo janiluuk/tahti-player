@@ -163,7 +163,7 @@ export async function fetchStudioSoundDownload(id: string): Promise<
       error:
         error instanceof Error
           ? error.message
-          : i18n.t('web:studioStringsBatch38.downloadUnavailable'),
+          : i18n.t('studio:studioStringsBatch38.downloadUnavailable'),
     };
   }
 }
@@ -359,7 +359,7 @@ export async function createSoundShare(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:studioStringsBatch38.shareCreationFailed'),
+          : i18n.t('studio:studioStringsBatch38.shareCreationFailed'),
     };
   }
 }
@@ -497,7 +497,7 @@ export async function patchMetaStreamPreference(optOut: boolean): Promise<
       error:
         error instanceof Error
           ? error.message
-          : i18n.t('web:studioStringsBatch38.radioPreferenceFailed'),
+          : i18n.t('studio:studioStringsBatch38.radioPreferenceFailed'),
     };
   }
 }
@@ -537,7 +537,7 @@ export async function uploadSoundBanner(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:studioStringsBatch38.artworkUploadFailed'),
+          : i18n.t('studio:studioStringsBatch38.artworkUploadFailed'),
     };
   }
 }

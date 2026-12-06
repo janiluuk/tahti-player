@@ -2929,5 +2929,32 @@
     "loadingStreamSettings": "Ladataan lähetysasetuksia…",
     "loadingStripe": "Ladataan Stripeä…",
     "openingChannelSetup": "Avataan kanavan asetuksia…"
+  },
+  "studioStringsBatch38": {
+    "archiveUnavailable": "Arkiston lähde ei ole saatavilla.",
+    "artworkRemovalFailed": "Kansikuvaa ei voitu poistaa",
+    "artworkUploadFailed": "Kansikuvaa ei voitu ladata",
+    "bulkDeleteFailed": "Valittuja kappaleita ei voitu poistaa",
+    "bulkEditFailed": "Valittuja kappaleita ei voitu muokata",
+    "couldNotBackfillCovers": "Puuttuvia kansikuvia ei voitu täydentää",
+    "couldNotDeleteRelease": "Julkaisua ei voitu poistaa.",
+    "couldNotLoadRelease": "Julkaisua ei voitu ladata.",
+    "couldNotLoadStats": "Tilastojasi ei voitu ladata.",
+    "couldNotRetryProcessing": "Käsittelyä ei voitu käynnistää uudelleen.",
+    "couldNotSaveBackdrops": "Taustakuvia ei voitu tallentaa",
+    "couldNotSaveCredits": "Tekijätietoja ei voitu tallentaa",
+    "couldNotSuggestOrder": "Järjestystä ei voitu ehdottaa",
+    "couldNotUploadAudio": "Ääntä ei voitu ladata",
+    "downloadUnavailable": "Lataus ei ole saatavilla",
+    "onlyFailedRetry": "Uudelleen voi yrittää vain epäonnistunutta latausta.",
+    "radioPreferenceFailed": "Tahti Radio -asetusta ei voitu päivittää",
+    "releaseNotFound": "Julkaisua ei löytynyt",
+    "shareCreationFailed": "Jakolinkkiä ei voitu luoda",
+    "stemRequestFailed": "Stemmejä ei voitu pyytää",
+    "tooManyMatches": "Liian monta osumaa. Tarkenna suodatinta.",
+    "trackAddFailed": "Kappaletta ei voitu lisätä",
+    "trackOrderFailed": "Kappalejärjestystä ei voitu tallentaa",
+    "trackRemovalFailed": "Kappaletta ei voitu poistaa",
+    "visualSettingsFailed": "Visuaalisia asetuksia ei voitu tallentaa"
   }
 }

@@ -66,7 +66,7 @@ export async function suggestSoundMixOrder(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:studioStringsBatch38.couldNotSuggestOrder'),
+          : i18n.t('studio:studioStringsBatch38.couldNotSuggestOrder'),
     };
   }
 }

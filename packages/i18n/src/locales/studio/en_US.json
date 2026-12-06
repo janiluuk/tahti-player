@@ -2929,5 +2929,32 @@
     "loadingStreamSettings": "Loading stream settings…",
     "loadingStripe": "Loading Stripe…",
     "openingChannelSetup": "Opening channel setup…"
+  },
+  "studioStringsBatch38": {
+    "archiveUnavailable": "The archive source is unavailable.",
+    "artworkRemovalFailed": "Could not remove the artwork",
+    "artworkUploadFailed": "Could not upload the artwork",
+    "bulkDeleteFailed": "Could not delete the selected tracks",
+    "bulkEditFailed": "Could not edit the selected tracks",
+    "couldNotBackfillCovers": "Could not fill in the missing covers",
+    "couldNotDeleteRelease": "Could not delete the release.",
+    "couldNotLoadRelease": "Could not load the release.",
+    "couldNotLoadStats": "Could not load your stats.",
+    "couldNotRetryProcessing": "Could not retry processing.",
+    "couldNotSaveBackdrops": "Could not save the backdrop images",
+    "couldNotSaveCredits": "Could not save the credits",
+    "couldNotSuggestOrder": "Could not suggest an order",
+    "couldNotUploadAudio": "Could not upload the audio",
+    "downloadUnavailable": "Download is not available",
+    "onlyFailedRetry": "Only a failed upload can be retried.",
+    "radioPreferenceFailed": "Could not update the Tahti Radio preference",
+    "releaseNotFound": "Release not found",
+    "shareCreationFailed": "Could not create the share link",
+    "stemRequestFailed": "Could not request the stems",
+    "tooManyMatches": "Too many matches; refine the filter.",
+    "trackAddFailed": "Could not add the track",
+    "trackOrderFailed": "Could not save the track order",
+    "trackRemovalFailed": "Could not remove the track",
+    "visualSettingsFailed": "Could not save the visual settings"
   }
 }

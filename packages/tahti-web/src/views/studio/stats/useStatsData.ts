@@ -195,7 +195,7 @@ export function useStatsData() {
           if (failed) {
             setLoadError(
               failed.meta.reason ??
-                i18n.t('web:studioStringsBatch38.couldNotLoadStats'),
+                i18n.t('studio:studioStringsBatch38.couldNotLoadStats'),
             );
             return;
           }
@@ -212,7 +212,7 @@ export function useStatsData() {
       )
       .catch(() => {
         if (!cancelled) {
-          setLoadError(i18n.t('web:studioStringsBatch38.couldNotLoadStats'));
+          setLoadError(i18n.t('studio:studioStringsBatch38.couldNotLoadStats'));
         }
       })
       .finally(() => {

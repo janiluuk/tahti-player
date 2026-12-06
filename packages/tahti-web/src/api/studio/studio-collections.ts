@@ -553,7 +553,7 @@ export async function patchCollectionGallery(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:studioStringsBatch38.couldNotSaveBackdrops'),
+          : i18n.t('studio:studioStringsBatch38.couldNotSaveBackdrops'),
     };
   }
 }
