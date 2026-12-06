@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.566',
+    version: '0.0.567',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Community chat’s main room is labelled Tahti - Yleinen, the empty room says it’s still quiet, reactions sit behind a smile button next to the message box, and guests prove they’re human with hCaptcha before joining while signed-in people post under their artist name or username — never an email.',
           'Chat opens full screen on the Tahti Selects community room, with tabs for other active channel chats and a quiet count of new messages on each.',
           'Listen puts Independent music, live at the top until you open a link from it (closing only hides it for this visit), parks the other radio stations under the Tahti Radio player, and when another station with track names is on, Just played and Up next show that station’s history and programme instead of Tahti Radio’s Selects rotation.',
           'For artists opens with “Striimaa, julkaise, ansaitse suoraan faneiltasi, pysy yhteydessä” (and the same four beats in English), so the pitch matches streaming, publishing, earning and staying in touch.',

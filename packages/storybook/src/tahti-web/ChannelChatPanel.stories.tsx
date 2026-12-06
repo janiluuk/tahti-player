@@ -108,6 +108,19 @@ export const SignedOut: Story = {
       );
       await expect(compose).toHaveValue('');
     });
+
+    await step('emoji reactions stay behind the smile toggle', async () => {
+      await expect(canvas.queryByTestId('chat-reaction-bar')).toBeNull();
+      await userEvent.click(
+        canvas.getByRole('button', { name: 'Emoji reactions' }),
+      );
+      await expect(canvas.getByTestId('chat-reaction-bar')).toHaveAttribute(
+        'data-picker-open',
+      );
+      await expect(
+        canvas.getByRole('button', { name: 'React with sparkles' }),
+      ).toBeVisible();
+    });
   },
 };
 
@@ -115,11 +128,12 @@ export const SignedIn: Story = {
   decorators: [withMockAuth(MOCK_USERS.listener)],
   play: async ({ canvasElement }) => {
     const { canvas } = await findLog(canvasElement);
+    const name =
+      MOCK_USERS.listener.displayName?.trim() || MOCK_USERS.listener.username;
     await expect(
-      canvas.getByText(
-        `Signed in as @${MOCK_USERS.listener.username} - captcha not required.`,
-      ),
+      canvas.getByText(`You will post as ${name} — captcha not required.`),
     ).toBeVisible();
+    await expect(canvas.queryByLabelText('Handle')).toBeNull();
   },
 };
 
@@ -192,7 +206,6 @@ export const JoinRefused: Story = {
   parameters: { mockData: chatError('banned') },
   play: async ({ canvasElement }) => {
     const { canvas } = await findLog(canvasElement);
-    await userEvent.type(canvas.getByLabelText('Handle'), 'liina');
     await userEvent.click(canvas.getByRole('button', { name: 'Join chat' }));
     const notice = await canvas.findByRole('status');
     await expect(notice).toHaveTextContent(
@@ -209,7 +222,6 @@ export const JoinNeedsSubscription: Story = {
   parameters: { mockData: chatError('subscribers_only') },
   play: async ({ canvasElement }) => {
     const { canvas } = await findLog(canvasElement);
-    await userEvent.type(canvas.getByLabelText('Handle'), 'liina');
     await userEvent.click(canvas.getByRole('button', { name: 'Join chat' }));
     const notice = await canvas.findByRole('status');
     await expect(notice).toHaveTextContent(
@@ -226,12 +238,13 @@ export const JoinChatSwitchedOff: Story = {
   parameters: { mockData: chatError('chat_disabled') },
   play: async ({ canvasElement }) => {
     const { canvas } = await findLog(canvasElement);
-    await userEvent.type(canvas.getByLabelText('Handle'), 'liina');
     await userEvent.click(canvas.getByRole('button', { name: 'Join chat' }));
     await waitFor(() =>
       expect(canvas.getByText('The artist has turned chat off.')).toBeVisible(),
     );
-    await waitFor(() => expect(canvas.queryByLabelText('Handle')).toBeNull());
+    await waitFor(() =>
+      expect(canvas.queryByRole('button', { name: 'Join chat' })).toBeNull(),
+    );
   },
 };
 

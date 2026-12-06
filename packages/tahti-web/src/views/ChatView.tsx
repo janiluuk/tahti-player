@@ -22,6 +22,13 @@ function channelName(channel: ChannelDirectoryItem): string {
   return channel.displayName.trim() || channel.username;
 }
 
+function roomLabel(channel: ChannelDirectoryItem, generalRoom: string): string {
+  if (channel.slug === TAHTI_SELECTS_SLUG) {
+    return generalRoom;
+  }
+  return channelName(channel);
+}
+
 function useChatActivity(channels: ChannelDirectoryItem[] | null) {
   const [rows, setRows] = useState<ChannelActivity[] | null>(null);
   const [readVersion, setReadVersion] = useState(0);
@@ -140,7 +147,7 @@ export function ChatView({ slug }: { slug: string }) {
       fromDirectory ?? {
         slug: TAHTI_SELECTS_SLUG,
         username: TAHTI_SELECTS_SLUG,
-        displayName: t('listen.tahtiSelects'),
+        displayName: t('chatView.generalRoom'),
         avatarUrl: null,
         genres: [],
       }
@@ -161,11 +168,15 @@ export function ChatView({ slug }: { slug: string }) {
   const selectsUnread =
     rows?.find((row) => row.channel.slug === TAHTI_SELECTS_SLUG)?.unread ?? 0;
 
+  const generalRoom = t('chatView.generalRoom');
   const activeLabel =
     slug === TAHTI_SELECTS_SLUG
-      ? t('listen.tahtiSelects')
+      ? generalRoom
       : channels?.find((channel) => channel.slug === slug)
-        ? channelName(channels.find((channel) => channel.slug === slug)!)
+        ? roomLabel(
+            channels.find((channel) => channel.slug === slug)!,
+            generalRoom,
+          )
         : slug;
 
   const openRoom = (next: string) => {
@@ -203,7 +214,7 @@ export function ChatView({ slug }: { slug: string }) {
       >
         <ChatRoomTab
           slug={TAHTI_SELECTS_SLUG}
-          label={channelName(selectsChannel)}
+          label={roomLabel(selectsChannel, generalRoom)}
           active={slug === TAHTI_SELECTS_SLUG}
           unread={selectsUnread}
           onSelect={openRoom}
@@ -212,7 +223,7 @@ export function ChatView({ slug }: { slug: string }) {
           <ChatRoomTab
             key={channel.slug}
             slug={channel.slug}
-            label={channelName(channel)}
+            label={roomLabel(channel, generalRoom)}
             active={slug === channel.slug}
             unread={unread}
             onSelect={openRoom}

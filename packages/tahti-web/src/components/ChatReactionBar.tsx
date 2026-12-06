@@ -29,9 +29,11 @@ let incomingId = 0;
 export function ChatReactionBar({
   slug,
   onError,
+  pickerOpen = true,
 }: {
   slug: string;
   onError: (message: string) => void;
+  pickerOpen?: boolean;
 }) {
   const { t } = useTranslation('web');
   const [sent, setSent] = useState<(typeof REACTION_EMOJIS)[number] | null>(
@@ -73,34 +75,51 @@ export function ChatReactionBar({
 
   useChannelReactions(slug, showIncoming);
 
+  const hasIncoming = incoming.length > 0;
+  if (!pickerOpen && !hasIncoming && !sent) {
+    return null;
+  }
+
   return (
-    <div className="border-border flex flex-wrap items-center gap-1 border-b px-3 py-2">
-      <Eyebrow className="mr-1">{t('chatReactionBar.react')}</Eyebrow>
-      {REACTION_EMOJIS.map((emoji) => (
-        <Button
-          key={emoji}
-          size="xs"
-          variant="text"
-          disabled={busy}
-          aria-label={t('chatReactionBar.reactWith', {
-            label: t(REACTION_EMOJI_LABEL_KEYS[emoji]),
-          })}
-          onClick={() => {
-            setBusy(true);
-            void postChatReaction(slug, emoji).then((r) => {
-              setBusy(false);
-              if (r.ok) {
-                setSent(emoji);
-                schedule(() => setSent(null), 1200);
-              } else {
-                onError(r.error);
-              }
-            });
-          }}
-        >
-          {emoji}
-        </Button>
-      ))}
+    <div
+      className={
+        pickerOpen
+          ? 'border-border flex flex-wrap items-center gap-1 border-b px-3 py-2'
+          : 'flex flex-wrap items-center gap-1 px-3 py-1'
+      }
+      data-testid="chat-reaction-bar"
+      data-picker-open={pickerOpen || undefined}
+    >
+      {pickerOpen ? (
+        <>
+          <Eyebrow className="mr-1">{t('chatReactionBar.react')}</Eyebrow>
+          {REACTION_EMOJIS.map((emoji) => (
+            <Button
+              key={emoji}
+              size="xs"
+              variant="text"
+              disabled={busy}
+              aria-label={t('chatReactionBar.reactWith', {
+                label: t(REACTION_EMOJI_LABEL_KEYS[emoji]),
+              })}
+              onClick={() => {
+                setBusy(true);
+                void postChatReaction(slug, emoji).then((r) => {
+                  setBusy(false);
+                  if (r.ok) {
+                    setSent(emoji);
+                    schedule(() => setSent(null), 1200);
+                  } else {
+                    onError(r.error);
+                  }
+                });
+              }}
+            >
+              {emoji}
+            </Button>
+          ))}
+        </>
+      ) : null}
       {sent && (
         <span className="text-foreground-secondary text-xs" role="status">
           {webT()('strings50n.sentReaction', { emoji: sent })}
@@ -110,7 +129,7 @@ export function ChatReactionBar({
           </span>
         </span>
       )}
-      {incoming.length > 0 && (
+      {hasIncoming && (
         <span
           className="ml-auto flex gap-0.5 text-sm"
           role="group"

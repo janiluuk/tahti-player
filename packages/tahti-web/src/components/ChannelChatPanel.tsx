@@ -1,3 +1,4 @@
+import { SmileIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import { i18n, useTranslation } from '@tahti-player/i18n';
@@ -10,7 +11,7 @@ import {
   requestChatViewerToken,
 } from '../api/client';
 import { appendMockChatMessage } from '../api/mock-chat-store';
-import type { ChatMessage } from '../api/types';
+import type { AuthUser, ChatMessage } from '../api/types';
 import { centrifugoWsUrl } from '../lib/centrifugoWsUrl';
 import {
   chatErrorFor,
@@ -18,6 +19,7 @@ import {
   isKnownChatError,
   type ChatErrorAction,
 } from '../lib/chatErrors';
+import { safeCreditName } from '../lib/displayName';
 import { useHcaptcha } from '../lib/useHcaptcha';
 import { useAuthStore } from '../stores/authStore';
 import { ChatAvatar } from './ChatAvatar';
@@ -27,6 +29,13 @@ import { ChatNotice } from './ChatNotice';
 import { ChatReactionBar } from './ChatReactionBar';
 import { FanChatRoom } from './FanChatRoom';
 import { PageEmpty } from './PageStates';
+
+function chatDisplayName(user: AuthUser): string {
+  return (
+    safeCreditName(user.displayName, user.username)?.slice(0, 32) ||
+    user.username.slice(0, 32)
+  );
+}
 
 const HANDLE_KEY = 'tahti-web-chat-handle';
 const forceMock = () => import.meta.env.VITE_FORCE_MOCK === '1';
@@ -83,6 +92,7 @@ export function ChannelChatPanel({
   const [countryCode, setCountryCode] = useState<string | null>(null);
   const [cooldownUntil, setCooldownUntil] = useState(0);
   const [now, setNow] = useState(() => Date.now());
+  const [reactionsOpen, setReactionsOpen] = useState(false);
   const slowMode = slowModeSec > 0 && !channelRole;
   const waitSec = slowMode
     ? Math.max(0, Math.ceil((cooldownUntil - now) / 1000))
@@ -137,11 +147,15 @@ export function ChannelChatPanel({
   const [liveDisplay, setLiveDisplay] = useState(false);
 
   useEffect(() => {
+    if (user) {
+      setPendingHandle(chatDisplayName(user));
+      return;
+    }
     const saved = localStorage.getItem(HANDLE_KEY);
     if (saved) {
       setPendingHandle(saved);
     }
-  }, []);
+  }, [user]);
 
   useEffect(() => {
     let cancelled = false;
@@ -429,7 +443,10 @@ export function ChannelChatPanel({
   }
 
   async function join() {
-    const h = pendingHandle.trim().slice(0, 32);
+    const h = (user ? chatDisplayName(user) : pendingHandle.trim()).slice(
+      0,
+      32,
+    );
     if (!h) {
       showError(i18n.t('web:batch51.pickHandleToJoin'));
       return;
@@ -592,15 +609,6 @@ export function ChannelChatPanel({
         )}
       </div>
 
-      {!chatOff && (
-        <ChatReactionBar
-          slug={slug}
-          onError={(m) =>
-            showChatError(m, i18n.t('web:batch51.reactionNotSent'))
-          }
-        />
-      )}
-
       {error ? (
         <ChatNotice
           message={error}
@@ -629,7 +637,7 @@ export function ChannelChatPanel({
       >
         {messages.length === 0 && (
           <PageEmpty
-            title={t('empties.noMessages')}
+            title={t('empties.chatStillQuiet')}
             description={t('empties.sayHiToStartTheChat')}
           />
         )}
@@ -654,6 +662,16 @@ export function ChannelChatPanel({
         ))}
       </div>
 
+      {!chatOff && (
+        <ChatReactionBar
+          slug={slug}
+          pickerOpen={Boolean(handle) && reactionsOpen}
+          onError={(m) =>
+            showChatError(m, i18n.t('web:batch51.reactionNotSent'))
+          }
+        />
+      )}
+
       {chatOff ? (
         <p
           role="status"
@@ -669,25 +687,26 @@ export function ChannelChatPanel({
             void join();
           }}
         >
-          <Input
-            autoCapitalize="none"
-            autoCorrect="off"
-            spellCheck={false}
-            label={t('channelChatPanel.handle')}
-            value={pendingHandle}
-            onChange={(e) => setPendingHandle(e.target.value)}
-            placeholder={t('channelChatPanelBatch35.handlePlaceholder')}
-            size="sm"
-          />
-          {captchaNeeded && captchaConfigured && (
-            <div ref={captchaRef} className="min-h-[78px]" />
-          )}
-          {user && (
-            <p className="text-foreground-secondary text-[10px]">
+          {user ? (
+            <p className="text-foreground-secondary text-sm">
               {t('channelChatPanelBatch35.signedInAs', {
-                username: user.username,
+                name: chatDisplayName(user),
               })}
             </p>
+          ) : (
+            <Input
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              label={t('channelChatPanel.handle')}
+              value={pendingHandle}
+              onChange={(e) => setPendingHandle(e.target.value)}
+              placeholder={t('channelChatPanelBatch35.handlePlaceholder')}
+              size="sm"
+            />
+          )}
+          {captchaNeeded && captchaConfigured && (
+            <div ref={captchaRef} className="min-h-[78px]" />
           )}
           <Button size="sm" disabled={joining} type="submit">
             {joining
@@ -722,6 +741,17 @@ export function ChannelChatPanel({
                 size="sm"
               />
             )}
+            <Button
+              size="icon-sm"
+              type="button"
+              variant={reactionsOpen ? 'secondary' : 'text'}
+              aria-pressed={reactionsOpen}
+              aria-label={t('chatReactionBar.toggleReactions')}
+              data-testid="chat-emoji-toggle"
+              onClick={() => setReactionsOpen((open) => !open)}
+            >
+              <SmileIcon size={16} aria-hidden />
+            </Button>
             <Button
               size="sm"
               type="submit"
