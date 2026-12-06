@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { webT } from '../../lib/webT';
 import type { MasteringStage } from './match';
 import type {
   WorkerRequest,
@@ -68,13 +69,19 @@ export function useMasteringWorker() {
           cleanupWorker();
           return;
         }
-        setError(message.message);
+        setError(
+          message.message === 'Mastering failed.'
+            ? webT()('apiErrors.masteringFailed')
+            : message.message,
+        );
         setStatus('error');
         cleanupWorker();
       };
 
       worker.onerror = (event) => {
-        setError(event.message || 'Mastering failed unexpectedly.');
+        setError(
+          event.message || webT()('apiErrors.masteringFailedUnexpectedly'),
+        );
         setStatus('error');
         cleanupWorker();
       };

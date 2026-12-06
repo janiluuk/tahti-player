@@ -10858,7 +10858,8 @@
       "useJPEGPNGOrWebP": "Use JPEG, PNG, or WebP",
       "usePNGOrWebPSoTheLogoKeepsItsTransparency": "Use PNG or WebP so the logo keeps its transparency",
       "useAnMP4WebMVideoOrAJPEGPNGWebPGIFImage": "Use an MP4/WebM video or a JPEG/PNG/WebP/GIF image.",
-      "verifyFailed": "Verify failed"
+      "verifyFailed": "Verify failed",
+      "masteringFailedUnexpectedly": "Mastering failed unexpectedly."
     },
     "nativePlayback": {
       "missingSkipped_one": "1 file is missing and was skipped.",

@@ -10858,7 +10858,8 @@
       "useJPEGPNGOrWebP": "Käytä JPEG-, PNG- tai WebP-kuvaa",
       "usePNGOrWebPSoTheLogoKeepsItsTransparency": "Käytä PNG- tai WebP-kuvaa, jotta logon läpinäkyvyys säilyy",
       "useAnMP4WebMVideoOrAJPEGPNGWebPGIFImage": "Käytä MP4/WebM-videota tai JPEG/PNG/WebP/GIF-kuvaa.",
-      "verifyFailed": "Vahvistus epäonnistui"
+      "verifyFailed": "Vahvistus epäonnistui",
+      "masteringFailedUnexpectedly": "Masterointi epäonnistui odottamatta."
     },
     "nativePlayback": {
       "missingSkipped_one": "1 tiedosto puuttuu, ja se ohitettiin.",

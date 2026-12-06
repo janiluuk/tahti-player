@@ -1,5 +1,4 @@
 /// <reference lib="webworker" />
-import { webT } from '../../lib/webT';
 import { encodeWavPcm16 } from './dsp/wav';
 import { defaultMasteringConfig, matchTracks } from './match';
 import type { WorkerRequest, WorkerResponse } from './protocol';
@@ -39,10 +38,7 @@ self.onmessage = (event: MessageEvent<WorkerRequest>) => {
   } catch (err) {
     post({
       type: 'error',
-      message:
-        err instanceof Error
-          ? err.message
-          : webT()('apiErrors.masteringFailed'),
+      message: err instanceof Error ? err.message : 'Mastering failed.',
     });
   }
 };
