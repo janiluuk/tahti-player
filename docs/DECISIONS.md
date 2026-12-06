@@ -63,6 +63,7 @@ flowchart LR
 
 | Date | Decision | Why | Link |
 | --- | --- | --- | --- |
+| 2026-12-07 | **Join keeps email + passwords, with Listener / Artist tabs.** Both tabs stay short; username/display name still come from the email local-part. Artist tab only sets `persistPendingArtistKind` (channel / name / handle in Studio). Band/collective stays a `/join?as=band` preselect → Artist tab, not a third control. API register creates **no** channel (org #1214). | Dead-simple signup; restore “register as artist” without stuffing the form. Supersedes 2026-12-06 email-only / no picker. | `AuthDialog.tsx`, `pendingArtistKind.ts`, [`todo/signup-listener-artist-tabs.md`](todo/signup-listener-artist-tabs.md) |
 | 2026-12-06 | **Join is email + passwords only; every new account starts as a listener.** No Listener/Artist/Band picker on register. Username/display name come from the email local-part; artists open a channel later from Studio. API may still create a channel today — product follow-up to stop that. | Dead-simple signup; artist tooling is opt-in after listening. | `AuthDialog.tsx`, `signupIdentityFromEmail.ts`, [`todo/next-50e-batch-2026-12.md`](todo/next-50e-batch-2026-12.md) |
 | 2026-12-06 | **Join shows a linked Terms + Privacy sentence, not a checkbox.** Creating an account implies agreement; links open `/terms` and `/privacy`. No `RegisterSchema` boolean field. | GDPR notice without another required control on an already short form. | `AuthDialog.tsx`, [`todo/signup-to-first-upload-audit.md`](todo/signup-to-first-upload-audit.md) |
 

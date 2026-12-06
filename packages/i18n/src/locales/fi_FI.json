@@ -1430,6 +1430,11 @@
       "noTotpChallenge": "Ei kaksivaiheista haastetta – kirjaudu sisään uudelleen.",
       "loginDescription": "Kirjaudu sisään avataksesi kirjaston, studion ja chatin.",
       "joinDescription": "Luo tili sähköpostilla ja vahvista se.",
+      "joinListenerHint": "Kuuntele, seuraa artisteja ja rakenna kirjastoasi. Voit avata kanavan myöhemmin Studiosta.",
+      "joinArtistHint": "Sama nopea liittyminen — aseta artistinimi, tunnus ja kanava Studiossa kun olet vahvistanut sähköpostisi.",
+      "accountType": "Tilin tyyppi",
+      "listener": "Kuuntelija",
+      "artist": "Artisti",
       "joinTermsLead": "Luomalla tilin hyväksyt",
       "joinTermsAnd": "ja",
       "joinTermsTrail": ".",
@@ -7236,7 +7241,7 @@
     },
     "stationEditDialogStates": {
       "testing": "Testataan…",
-      "testStream": "Testaa virta"
+      "testStream": "Testaa toimivuus"
     },
     "stationRowsStates": {
       "saved": "Tallennettu",

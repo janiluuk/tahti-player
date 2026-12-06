@@ -37,6 +37,21 @@ export function countHighlights(note: ReleaseNote): number {
  * what an artist or listener would notice — not every internal bump. */
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    id: '2026-12-20',
+    period: '7–20 Dec 2026',
+    date: '2026-12-20',
+    version: '0.0.567',
+    sections: [
+      {
+        id: 'settings',
+        label: 'Settings',
+        highlights: [
+          'Join lets you pick Listener or Artist on the signup form, and any problem with an email or password shows next to that field in red — artist name and channel still wait for Studio after you confirm your email.',
+        ],
+      },
+    ],
+  },
+  {
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
