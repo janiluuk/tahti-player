@@ -1,3 +1,10 @@
+## 2026-12-07 — Notification track cover thumbs (fold)
+
+From `notification-track-cover-thumbs.md` (web 0.0.571). Inbox, account-menu
+popover and toasts show `MediaArtwork` for track/release notices via optional
+`TahtiNotification.imageUrl` (default artwork when missing). API field +
+populate/enrichment: tahti-org PR #1223 (`Notification.imageUrl`).
+
 ## 2026-12-07 — Listen radio widget viz + compact tracks (fold)
 
 From `listen-radio-widget-viz.md` (0.0.571). Radio hero reuses
