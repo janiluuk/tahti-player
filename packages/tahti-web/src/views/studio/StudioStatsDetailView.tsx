@@ -107,12 +107,12 @@ export function StudioStatsDetailView() {
 
           {loading ? (
             <StudioPanel>
-              <PageLoading label={t('loading.loadingPlays')} />
+              <PageLoading label={t('studio:loading.loadingPlays')} />
             </StudioPanel>
           ) : !data ? (
             <StudioPanel>
               <PageError
-                title={t('loadErrors.couldnTLoadPlays')}
+                title={t('studio:loadErrors.couldnTLoadPlays')}
                 description={error ?? undefined}
                 onRetry={retry}
               />

@@ -145,14 +145,14 @@ export function StudioUpdatesView({
       >
         {loaded && loadError && isEmpty ? (
           <PageError
-            title={t('loadErrors.couldNotLoadPostsAndNewsletters')}
+            title={t('studio:loadErrors.couldNotLoadPostsAndNewsletters')}
             description={loadError}
             onRetry={reload}
           />
         ) : null}
         {loaded && loadError && !isEmpty ? (
           <PageErrorBanner
-            title={t('loadErrors.couldNotRefreshPostsAndNewsletters')}
+            title={t('studio:loadErrors.couldNotRefreshPostsAndNewsletters')}
             description={loadError}
             onRetry={reload}
           />

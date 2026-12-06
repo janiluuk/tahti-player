@@ -108,10 +108,10 @@ export function StudioSmartLinksView() {
         >
           <StudioPanel>
             {loading ? (
-              <PageLoading label={t('loading.loadingSmartlinks')} />
+              <PageLoading label={t('studio:loading.loadingSmartlinks')} />
             ) : loadError && releases.length === 0 ? (
               <PageError
-                title={t('loadErrors.couldNotLoadYourSmartlinks')}
+                title={t('studio:loadErrors.couldNotLoadYourSmartlinks')}
                 description={loadError}
                 onRetry={() => {
                   retry();

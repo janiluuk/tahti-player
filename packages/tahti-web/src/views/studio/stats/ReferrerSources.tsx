@@ -82,10 +82,10 @@ export function ReferrerSources({
       }
     >
       {status === 'loading' ? (
-        <PageLoading label={t('loading.loadingSources')} />
+        <PageLoading label={t('studio:loading.loadingSources')} />
       ) : status === 'error' ? (
         <PageError
-          title={t('loadErrors.couldNotLoadWhereListenersCame')}
+          title={t('studio:loadErrors.couldNotLoadWhereListenersCame')}
           onRetry={() => setReloadKey((key) => key + 1)}
         />
       ) : (

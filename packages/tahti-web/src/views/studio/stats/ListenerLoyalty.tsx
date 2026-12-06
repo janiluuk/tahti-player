@@ -53,7 +53,7 @@ export function ListenerLoyalty({
     >
       {failed ? (
         <PageError
-          title={t('loadErrors.couldNotLoadListenerLoyalty')}
+          title={t('studio:loadErrors.couldNotLoadListenerLoyalty')}
           onRetry={() => setReloadKey((key) => key + 1)}
         />
       ) : !loyalty ? null : loyalty.points.length === 0 ? (

@@ -107,7 +107,7 @@ export function StudioEditorProjectView({ id }: { id: string }) {
         />
         {!project ? (
           <StudioPanel>
-            <PageLoading label={t('loading.loadingProject')} />
+            <PageLoading label={t('studio:loading.loadingProject')} />
           </StudioPanel>
         ) : (
           <>

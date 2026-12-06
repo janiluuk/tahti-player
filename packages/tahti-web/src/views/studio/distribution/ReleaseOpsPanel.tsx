@@ -311,7 +311,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
     <div className="flex flex-col gap-4">
       {catalogError ? (
         <PageError
-          title={t('loadErrors.couldNotLoadTheCatalog')}
+          title={t('studio:loadErrors.couldNotLoadTheCatalog')}
           description={catalogError}
           onRetry={loadOps}
         />
@@ -491,7 +491,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
     <div className="flex flex-col gap-3">
       {billingError ? (
         <PageError
-          title={t('loadErrors.couldNotLoadBilling')}
+          title={t('studio:loadErrors.couldNotLoadBilling')}
           description={billingError}
           onRetry={loadOps}
         />
@@ -580,7 +580,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
         ) : !form ? (
           catalogError ? (
             <PageError
-              title={t('loadErrors.couldNotLoadTheCatalog')}
+              title={t('studio:loadErrors.couldNotLoadTheCatalog')}
               description={catalogError}
               onRetry={loadOps}
             />

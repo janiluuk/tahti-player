@@ -104,14 +104,14 @@ export function BroadcastCredentialsPanel({ state }: { state: GoLiveState }) {
     if (!settings && settingsError) {
       return (
         <PageError
-          title={t('loadErrors.couldNotLoadYourStreamSettings')}
+          title={t('studio:loadErrors.couldNotLoadYourStreamSettings')}
           description={settingsError}
           onRetry={() => void reload()}
         />
       );
     }
     if (!settings) {
-      return <PageLoading label={t('loading.loadingStreamSettings')} />;
+      return <PageLoading label={t('studio:loading.loadingStreamSettings')} />;
     }
     if (ingest === 'obs') {
       return (

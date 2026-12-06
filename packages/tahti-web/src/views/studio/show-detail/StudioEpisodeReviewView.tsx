@@ -107,7 +107,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
         <div className="studio-page-layout flex w-full flex-col">
           {loadError ? (
             <PageError
-              title={t('loadErrors.couldNotLoadThisEpisode')}
+              title={t('studio:loadErrors.couldNotLoadThisEpisode')}
               description={loadError}
               onRetry={() => setAttempt((n) => n + 1)}
             />

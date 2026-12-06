@@ -104,7 +104,7 @@ function StepPanel({
       return (
         <div className="flex flex-col gap-4">
           <PageErrorBanner
-            title={t('loadErrors.couldNotLoadYourShowDetails')}
+            title={t('studio:loadErrors.couldNotLoadYourShowDetails')}
             description={state.preflightError ?? undefined}
             onRetry={() => void state.reload()}
           />

@@ -133,7 +133,7 @@ export function StudioCollectionEditView({ slug }: { slug: string }) {
           {!col && loadError ? (
             <StudioPanel>
               <PageError
-                title={t('loadErrors.couldNotLoadThisCollection')}
+                title={t('studio:loadErrors.couldNotLoadThisCollection')}
                 description={loadError}
                 onRetry={reload}
               />

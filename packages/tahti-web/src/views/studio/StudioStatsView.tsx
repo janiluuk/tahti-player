@@ -61,7 +61,7 @@ export const StudioStatsView: FC<{ tab?: StatsTab }> = ({
           <RangeControls state={state} />
           {state.loadError && !state.loading ? (
             <PageError
-              title={t('loadErrors.couldNotLoadYourStats')}
+              title={t('studio:loadErrors.couldNotLoadYourStats')}
               description={state.loadError}
               onRetry={state.reload}
             />

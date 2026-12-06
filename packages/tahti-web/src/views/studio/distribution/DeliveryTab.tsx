@@ -83,7 +83,7 @@ export function DeliveryTab({
     <div className="flex flex-col gap-3">
       {platformsError ? (
         <PageError
-          title={t('loadErrors.couldNotCheckPlatformStatus')}
+          title={t('studio:loadErrors.couldNotCheckPlatformStatus')}
           description={platformsError}
           onRetry={() => setPlatformsAttempt((n) => n + 1)}
         />
@@ -188,7 +188,7 @@ export function DeliveryTab({
             <PageLoading label={t('loading.loading')} />
           ) : royaltiesError && royalties.length === 0 ? (
             <PageError
-              title={t('loadErrors.couldNotLoadRoyaltyReports')}
+              title={t('studio:loadErrors.couldNotLoadRoyaltyReports')}
               description={royaltiesError}
               onRetry={onRetryRoyalties}
             />

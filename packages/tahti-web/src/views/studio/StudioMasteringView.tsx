@@ -122,7 +122,7 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
             <PageLoading label={t('loading.loadingTrack')} />
           ) : loadError || !source ? (
             <PageError
-              title={t('loadErrors.couldNotLoadThisTrack')}
+              title={t('studio:loadErrors.couldNotLoadThisTrack')}
               description={
                 loadError ??
                 t('studio:studioMasteringViewBatch31.sourceUnavailable')

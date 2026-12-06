@@ -121,10 +121,10 @@ export function AudienceBreakdown({
       }
     >
       {status === 'loading' ? (
-        <PageLoading label={t('loading.loadingAudience')} />
+        <PageLoading label={t('studio:loading.loadingAudience')} />
       ) : status === 'error' ? (
         <PageError
-          title={t('loadErrors.couldNotLoadTheAudienceBreakdown')}
+          title={t('studio:loadErrors.couldNotLoadTheAudienceBreakdown')}
           onRetry={() => setReloadKey((key) => key + 1)}
         />
       ) : total === 0 ? (

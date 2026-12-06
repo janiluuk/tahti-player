@@ -433,12 +433,12 @@ function ProEditor({ soundId }: { soundId: string }) {
 
           {loading ? (
             <StudioPanel>
-              <PageLoading label={t('loading.loadingEditor')} />
+              <PageLoading label={t('studio:loading.loadingEditor')} />
             </StudioPanel>
           ) : loadFailed || !editList ? (
             <PageError
-              title={t('loadErrors.couldNotLoadTheEditor')}
-              description={t('loadErrors.checkYourConnection')}
+              title={t('studio:loadErrors.couldNotLoadTheEditor')}
+              description={t('studio:loadErrors.checkYourConnection')}
               onRetry={() => setLoadAttempt((n) => n + 1)}
             />
           ) : (

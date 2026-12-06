@@ -50,7 +50,7 @@ export function ListenerLocations({
   if (failed) {
     return (
       <PageError
-        title={t('loadErrors.couldNotLoadListenerLocations')}
+        title={t('studio:loadErrors.couldNotLoadListenerLocations')}
         onRetry={() => setReloadKey((key) => key + 1)}
       />
     );

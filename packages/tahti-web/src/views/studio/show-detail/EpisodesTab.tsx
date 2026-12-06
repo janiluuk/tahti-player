@@ -20,7 +20,7 @@ export function EpisodesTab({ state }: { state: ShowDetailState }) {
     >
       {episodesLoadError ? (
         <PageError
-          title={t('loadErrors.couldNotLoadEpisodes')}
+          title={t('studio:loadErrors.couldNotLoadEpisodes')}
           description={episodesLoadError}
           onRetry={reload}
         />

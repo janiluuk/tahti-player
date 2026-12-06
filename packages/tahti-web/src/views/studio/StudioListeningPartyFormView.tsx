@@ -184,7 +184,7 @@ export function StudioListeningPartyFormView({
               <PageLoading label={t('loading.loading')} />
             ) : loadError ? (
               <PageError
-                title={t('loadErrors.couldNotLoad')}
+                title={t('studio:loadErrors.couldNotLoad')}
                 description={loadError}
                 onRetry={() => setAttempt((n) => n + 1)}
               />

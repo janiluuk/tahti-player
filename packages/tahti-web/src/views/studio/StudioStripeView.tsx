@@ -60,7 +60,7 @@ export function StudioStripeView() {
           ) : null}
 
           {!ready ? (
-            <PageLoading label={t('loading.loadingStripe')} />
+            <PageLoading label={t('studio:loading.loadingStripe')} />
           ) : !enabled ? (
             <StudioPanel
               title={t('studio:studioStripe.stripeIsNotEnabled')}

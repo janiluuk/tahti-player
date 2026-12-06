@@ -56,7 +56,7 @@ export function PressKitSection({ kit }: { kit: PressKitState }) {
       >
         {pressKitError ? (
           <PageError
-            title={t('loadErrors.couldNotLoadYourPressKit')}
+            title={t('studio:loadErrors.couldNotLoadYourPressKit')}
             description={pressKitError}
             onRetry={() => void reload()}
           />

@@ -176,7 +176,7 @@ export function StemsPanel({
 
       {loadError && stems.length === 0 ? (
         <PageError
-          title={t('loadErrors.couldNotLoadStemJobs')}
+          title={t('studio:loadErrors.couldNotLoadStemJobs')}
           description={loadError}
           onRetry={() => setLoadAttempt((n) => n + 1)}
         />

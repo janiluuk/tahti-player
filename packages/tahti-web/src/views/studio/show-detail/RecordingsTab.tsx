@@ -23,7 +23,7 @@ export function RecordingsTab({ state }: { state: ShowDetailState }) {
     >
       {episodesLoadError ? (
         <PageError
-          title={t('loadErrors.couldNotLoadRecordings')}
+          title={t('studio:loadErrors.couldNotLoadRecordings')}
           description={episodesLoadError}
           onRetry={reload}
         />

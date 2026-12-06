@@ -64,7 +64,7 @@ export function MultistreamPanel({
       >
         {loadError && targets.length === 0 ? (
           <PageError
-            title={t('loadErrors.couldNotLoadDestinations')}
+            title={t('studio:loadErrors.couldNotLoadDestinations')}
             description={loadError}
             onRetry={() => void reload()}
           />
