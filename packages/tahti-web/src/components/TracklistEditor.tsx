@@ -30,6 +30,7 @@ import { searchMentionUsers, type MentionUser } from '../api/mentions';
 import type { TracklistEntry } from '../api/studio-types';
 import { withInlineCode } from '../lib/inlineCode';
 import { parseTracklist, readTracklistFile } from '../lib/tracklistImport';
+import { webT } from '../lib/webT';
 import { ClientCapabilityNotice } from './ClientCapabilityNotice';
 import { PageEmpty } from './PageStates';
 import { WaveformCanvas } from './WaveformCanvas';
@@ -322,7 +323,10 @@ export const TracklistEditor: FC<Props> = ({
                           style={{
                             left: `${Math.min(100, Math.max(0, ((entry.startSec ?? 0) / Math.max(1, durationSec)) * 100))}%`,
                           }}
-                          aria-label={`Place ${entry.title} at ${formatTime(entry.startSec)}`}
+                          aria-label={webT()('strings50n.placeAt', {
+                            title: entry.title,
+                            time: formatTime(entry.startSec),
+                          })}
                           onClick={() => {
                             setSelectedId(entry.id);
                             setPlayhead(entry.startSec ?? 0);

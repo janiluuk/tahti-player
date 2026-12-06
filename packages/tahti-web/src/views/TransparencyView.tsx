@@ -29,6 +29,7 @@ import { PageBackLink } from '../components/PageBackLink';
 import { PageEmpty, PageError, PageLoading } from '../components/PageStates';
 import { grantStateLabel } from '../lib/grantState';
 import { formatEuroCents, ledgerCategoryLabel } from '../lib/ledgerCategory';
+import { webT } from '../lib/webT';
 
 function rejectedReason(result: PromiseRejectedResult): string {
   return result.reason instanceof Error
@@ -268,7 +269,7 @@ export function TransparencyView() {
                     params={{ year: String(year) }}
                     className="border-border hover:bg-background-secondary rounded border px-2 py-1"
                   >
-                    Grants {year}
+                    {webT()('strings50n.grantsYear', { year })}
                   </Link>
                 ))}
               </div>

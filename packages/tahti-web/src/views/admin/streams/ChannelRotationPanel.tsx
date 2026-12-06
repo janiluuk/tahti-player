@@ -25,7 +25,7 @@ import type {
 } from '../../../api/studio-extras/schedule';
 import { PageEmpty } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
-import { adminT } from '../../../lib/webT';
+import { adminT, webT } from '../../../lib/webT';
 import { RotationReleaseLibrary } from './RotationReleaseLibrary';
 
 function formatDuration(sec: number | null): string {
@@ -326,7 +326,7 @@ export function ChannelRotationPanel() {
                       return;
                     }
                     apply(result.data);
-                    setNotice(`Saved ${slug}'s rotation.`);
+                    setNotice(webT()('strings50n.savedRotation', { slug }));
                   },
                 );
               }}

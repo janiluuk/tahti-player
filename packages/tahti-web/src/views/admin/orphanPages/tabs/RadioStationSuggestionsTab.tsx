@@ -14,7 +14,7 @@ import {
 import { PageEmpty, PageLoading } from '../../../../components/PageStates';
 import { StudioPanel } from '../../../../components/StudioPanel';
 import { apiResult, useSnapshotFetch } from '../../../../lib/useSnapshotFetch';
-import { adminT } from '../../../../lib/webT';
+import { adminT, webT } from '../../../../lib/webT';
 
 function statusBadge(status: AdminRadioStationSuggestionStatus): {
   labelKey: ParseKeys<['web', 'admin']>;
@@ -127,7 +127,9 @@ export function RadioStationSuggestionsTab() {
                           setMsg(r.error);
                         } else {
                           setMsg(
-                            `Approved ${row.name}. It's added to the internet radio presets switched off — turn it on from Admin → Radio. The listener who suggested it is notified.`,
+                            webT()('strings50n.stationApproved', {
+                              name: row.name,
+                            }),
                           );
                           reload();
                         }
@@ -186,7 +188,9 @@ export function RadioStationSuggestionsTab() {
                               setMsg(r.error);
                             } else {
                               setMsg(
-                                `Rejected ${row.name}. The listener who suggested it is notified, with your note.`,
+                                webT()('strings50n.stationRejected', {
+                                  name: row.name,
+                                }),
                               );
                               reload();
                             }

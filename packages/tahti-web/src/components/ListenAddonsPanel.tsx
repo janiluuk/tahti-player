@@ -211,7 +211,9 @@ export function ListenAddonsPanel({
     const embedUrl = await resolveHearthisPageEmbedUrl(set.pageUrl);
     setAddingHearthisSetId(null);
     if (!embedUrl) {
-      setHearthisSetsError(`Couldn't resolve an embed for "${set.title}".`);
+      setHearthisSetsError(
+        webT()('strings50n.embedNotFound', { title: set.title }),
+      );
       return;
     }
     addInstance('hearthis', embedUrl, set.title);

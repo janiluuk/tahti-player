@@ -786,18 +786,7 @@
     "Track ${index + 1}",
     "Track Title"
   ],
-  "views/studio/ReleaseCsvImportButton.tsx": [
-    "Created ${res.data.created} release${res.data.created === 1 ? '' : 's'}."
-  ],
   "views/studio/StudioBroadcastView.tsx": ["Tahti Radio"],
-  "views/studio/StudioCollectionsView.tsx": [
-    "Created ${created.name}.",
-    "Removed ${created.name}."
-  ],
-  "views/studio/StudioEventCreateView.tsx": [
-    "Created ${created.title}.",
-    "Removed ${created.title}."
-  ],
   "views/studio/StudioSmartLinksView.tsx": ["Apple Music", "YouTube Music"],
   "views/studio/collection-edit/SpotifyImportPanel.tsx": [
     "Link your Spotify artist profile in Add-ons → Spotify first."
@@ -811,11 +800,6 @@
     "Spotify for Artists",
     "YouTube Official Artist Channel"
   ],
-  "views/studio/pro-editor/PluginControls.tsx": [
-    "Band ${i + 1} Q",
-    "Band ${i + 1} freq",
-    "Band ${i + 1} gain"
-  ],
   "views/studio/pro-editor/prompt-bridge/parseMidiPhrase.ts": [
     "No pitched notes found in this MIDI file.",
     "This file could not be read as MIDI."
@@ -827,9 +811,6 @@
   "views/studio/recordings/helpers.ts": ["Untitled recordings"],
   "views/studio/release-detail/ReleaseTrackVersionsPanel.tsx": [
     "Version uploaded. It can be made active once it is processed; if it can't be, we notify you."
-  ],
-  "views/studio/show-detail/StudioEpisodeReviewView.tsx": [
-    "Episode ${episode.episodeNumber} review"
   ],
   "views/studio/sound/useSoundEditor.ts": [
     "Queued as version — the previous version stays available below.",

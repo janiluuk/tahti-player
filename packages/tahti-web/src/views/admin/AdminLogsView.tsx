@@ -33,6 +33,7 @@ import {
   grafanaExploreLogsUrl,
 } from '../../lib/grafanaMonitoring';
 import { peekSnapshot } from '../../lib/useSnapshotFetch';
+import { webT } from '../../lib/webT';
 import { AdminActivityView } from './AdminActivityView';
 import { ClientLogsPanel } from './monitoring/ClientLogsPanel';
 import { ContainerLogsPanel } from './monitoring/ContainerLogsPanel';
@@ -47,7 +48,7 @@ function toAuditLogEntry(entry: AdminAuditRow): LogEntryData {
     level: 'info',
     target: 'audit',
     source: { type: 'core', scope: entry.action },
-    message: `Actor ${entry.actorId}`,
+    message: webT()('strings50n.actorId', { id: entry.actorId }),
   };
 }
 

@@ -18,6 +18,7 @@ import {
   type ChannelLayoutPresetId,
   type ChannelPageItem,
 } from '../lib/channelPageLayout';
+import { webT } from '../lib/webT';
 import { ChannelPlaylistPicker } from './ChannelPlaylistPicker';
 
 export const CHANNEL_BACKGROUND_LAYER_ID = 'header';
@@ -144,7 +145,9 @@ export function ChannelLayersMenu({
           {backgroundSelected
             ? 'Editing Background'
             : selectedItem
-              ? `Editing ${layerLabel(selectedItem)}`
+              ? webT()('strings50n.editingNamed', {
+                  name: layerLabel(selectedItem),
+                })
               : i18n.t('web:batch51.chooseSectionToEdit')}
         </p>
         <p className="text-foreground-secondary mt-1 text-xs">

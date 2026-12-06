@@ -14,6 +14,7 @@ import {
 } from '../../../api/radio-sources';
 import { flagEmoji } from '../../../lib/countries';
 import { toastWithUndo } from '../../../lib/undoToast';
+import { webT } from '../../../lib/webT';
 import {
   useListenerWidgetsStore,
   type SavedBrowserStation,
@@ -99,12 +100,12 @@ export function AddStationUrlDialog({
     if (alreadySaved) {
       toast.success(i18n.t('web:toasts.updatedStationNamed', { name }));
     } else {
-      toastWithUndo(`Added ${name} to your stations.`, {
+      toastWithUndo(webT()('strings50n.addedToStations', { name }), {
         undo: async () => {
           useListenerWidgetsStore.getState().removeSavedBrowserStation(id);
           return { ok: true as const };
         },
-        undoneMessage: `Removed ${name} from your stations.`,
+        undoneMessage: webT()('strings50n.removedFromStations', { name }),
       });
     }
     onClose();

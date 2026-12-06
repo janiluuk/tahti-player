@@ -12,6 +12,7 @@ import {
 } from '../../../api/admin';
 import { ConfirmDialog } from '../../../components/ConfirmDialog';
 import { contentTypeLabel } from '../../../content/contentTypes';
+import { webT } from '../../../lib/webT';
 
 const UNCHANGED = '';
 const CLEAR_GENRE = '__clear__';
@@ -168,7 +169,7 @@ export function BulkEditBar({
           disabled={pending || count === 0}
           onClick={() => setConfirmingDelete(true)}
         >
-          Delete {count}
+          {webT()('strings50n.deleteCount', { count })}
         </Button>
       </div>
       {error ? <InlineError>{error}</InlineError> : null}

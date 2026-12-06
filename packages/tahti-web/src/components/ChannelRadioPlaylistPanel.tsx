@@ -368,18 +368,23 @@ export const ChannelRadioPlaylistPanel: FC = () => {
     setNewName('');
     setPlaylists((current) => [created.data, ...current]);
     setSelectedSlug(created.data.slug);
-    toastWithUndo(`Created “${created.data.name}”.`, {
-      undo: () => deleteStudioCollection(created.data.slug),
-      undoneMessage: `Removed “${created.data.name}”.`,
-      onUndone: () => {
-        setPlaylists((current) =>
-          current.filter((playlist) => playlist.slug !== created.data.slug),
-        );
-        setSelectedSlug((current) =>
-          current === created.data.slug ? '' : current,
-        );
+    toastWithUndo(
+      webT()('strings50n.createdQuoted', { name: created.data.name }),
+      {
+        undo: () => deleteStudioCollection(created.data.slug),
+        undoneMessage: webT()('strings50n.removedQuoted', {
+          name: created.data.name,
+        }),
+        onUndone: () => {
+          setPlaylists((current) =>
+            current.filter((playlist) => playlist.slug !== created.data.slug),
+          );
+          setSelectedSlug((current) =>
+            current === created.data.slug ? '' : current,
+          );
+        },
       },
-    });
+    );
   };
 
   const playRotationItem = async (item: ProgrammeItem) => {

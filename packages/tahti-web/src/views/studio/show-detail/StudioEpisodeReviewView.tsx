@@ -36,7 +36,7 @@ import { StudioGate } from '../../../components/StudioGate';
 import { StudioPanel } from '../../../components/StudioPanel';
 import { Eyebrow } from '../../../components/tahti/Eyebrow';
 import { useEditMode } from '../../../lib/useEditMode';
-import { studioT } from '../../../lib/webT';
+import { studioT, webT } from '../../../lib/webT';
 import { trimToCuts } from '../episodeTrim';
 import { episodeStatusLabel } from '../StudioShowsView';
 
@@ -166,7 +166,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
       const r = await renderEditorDraft(
         soundId,
         editList,
-        `Episode ${episode.episodeNumber} review`,
+        webT()('strings50n.episodeReview', { n: episode.episodeNumber }),
       );
       const text = r.ok
         ? t('studio:studioEpisodeReviewViewBatch32.renderQueued')
