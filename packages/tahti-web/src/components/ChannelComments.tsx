@@ -1,9 +1,8 @@
-import { MessageSquarePlus } from 'lucide-react';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button, Textarea } from '@tahti-player/ui';
+import { Button } from '@tahti-player/ui';
 
 import {
   fetchChannelComments,
@@ -14,11 +13,9 @@ import type { TrackComment } from '../api/types';
 import { toastWithUndo } from '../lib/undoToast';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
+import { CommentComposer, type CommentComposerHandle } from './CommentComposer';
 import { CommentItem } from './CommentItem';
 import { ConfirmDialog } from './ConfirmDialog';
-import { PageEmpty } from './PageStates';
-
-const MAX_COMMENT_LENGTH = 2000;
 
 export function ChannelComments({
   slug,
@@ -36,7 +33,7 @@ export function ChannelComments({
   const [posting, setPosting] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
-  const composerRef = useRef<HTMLTextAreaElement>(null);
+  const composerRef = useRef<CommentComposerHandle>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -58,8 +55,7 @@ export function ChannelComments({
   const pendingComment =
     comments.find((comment) => comment.id === pendingDeleteId) ?? null;
 
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
+  const submit = async () => {
     const trimmed = body.trim();
     if (!trimmed) {
       return;
@@ -98,12 +94,6 @@ export function ChannelComments({
     );
   };
 
-  const emptyDescription = enabled
-    ? user
-      ? t('channelComments.emptyFirstSignedIn')
-      : t('channelComments.emptyFirstGuest')
-    : t('channelComments.emptyDisabled');
-
   return (
     <section
       className="flex flex-col gap-3"
@@ -113,31 +103,14 @@ export function ChannelComments({
         {t('channelComments.title')}
       </h2>
       {comments.length === 0 ? (
-        <PageEmpty
-          className="items-start p-0 text-left"
-          title={t('channelComments.emptyTitle')}
-          description={emptyDescription}
-          action={
-            !enabled ? undefined : user ? (
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => composerRef.current?.focus()}
-              >
-                <MessageSquarePlus size={16} aria-hidden />
-                {t('emptyActions.beFirstToComment')}
-              </Button>
-            ) : (
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => openAuth('login')}
-              >
-                {t('channelComments.logInToComment')}
-              </Button>
-            )
-          }
-        />
+        <p
+          className="text-foreground-secondary text-sm"
+          data-testid="channel-comments-empty"
+        >
+          {enabled
+            ? t('commentComposer.noComments')
+            : t('channelComments.emptyDisabled')}
+        </p>
       ) : (
         <ul className="flex flex-col gap-4" data-testid="channel-comments">
           {comments.map((comment) => (
@@ -161,40 +134,26 @@ export function ChannelComments({
           </p>
         ) : null
       ) : user ? (
-        <form
-          className="flex w-full min-w-0 flex-col gap-2 sm:flex-row sm:items-end"
-          onSubmit={(event) => void submit(event)}
+        <CommentComposer
+          ref={composerRef}
+          value={body}
+          onChange={setBody}
+          onSubmit={() => void submit()}
+          posting={posting}
+          ariaLabel={t('channelComments.writeAria')}
+          placeholder={t('channelComments.placeholder')}
           data-testid="channel-comments-composer"
-        >
-          <Textarea
-            ref={composerRef}
-            submitOnModEnter
-            aria-label={t('channelComments.writeAria')}
-            placeholder={t('channelComments.placeholder')}
-            value={body}
-            maxLength={MAX_COMMENT_LENGTH}
-            onChange={(event) => setBody(event.target.value)}
-            className="w-full min-w-0 flex-1"
-          />
-          <Button
-            type="submit"
-            size="sm"
-            className="w-full shrink-0 sm:w-auto sm:self-auto"
-            disabled={posting || !body.trim()}
-          >
-            {posting ? t('channelComments.posting') : t('channelComments.post')}
-          </Button>
-        </form>
-      ) : comments.length > 0 ? (
+        />
+      ) : (
         <Button
-          variant="secondary"
+          variant="text"
           size="sm"
           className="self-start"
           onClick={() => openAuth('login')}
         >
           {t('channelComments.logInToComment')}
         </Button>
-      ) : null}
+      )}
       <ConfirmDialog
         isOpen={pendingDeleteId !== null}
         destructive

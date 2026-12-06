@@ -10771,6 +10771,11 @@
       "keyRelative": "Soivan kappaleen rinnakkaissävellaji",
       "bpmMatch": "Tempo miksautuu soivan kappaleen kanssa",
       "bpmNear": "Tempo on lähellä soivaa kappaletta"
+    },
+    "commentComposer": {
+      "comment": "Kommentoi",
+      "cancel": "Peruuta",
+      "noComments": "Ei vielä kommentteja."
     }
   },
   "studioEditor": {

@@ -68,6 +68,9 @@ export const PostComment: Story = {
   decorators: [withMockAuth(MOCK_USERS.listener)],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    await userEvent.click(
+      await canvas.findByRole('button', { name: 'Comment' }),
+    );
     const box = await canvas.findByRole('textbox', {
       name: 'Write a comment',
     });
@@ -141,11 +144,12 @@ export const NoCommentsYet: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() =>
-      expect(canvas.getByText('No comments yet')).toBeVisible(),
+      expect(canvas.getByText('No comments yet.')).toBeVisible(),
     );
-    await userEvent.click(
-      canvas.getByRole('button', { name: 'Be the first to comment' }),
-    );
+    await expect(
+      canvas.queryByRole('textbox', { name: 'Write a comment' }),
+    ).toBeNull();
+    await userEvent.click(canvas.getByRole('button', { name: 'Comment' }));
     await expect(
       canvas.getByRole('textbox', { name: 'Write a comment' }),
     ).toHaveFocus();
@@ -185,6 +189,9 @@ export const PhoneComposer: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    await userEvent.click(
+      await canvas.findByRole('button', { name: 'Comment' }),
+    );
     const composer = await canvas.findByTestId('channel-comments-composer');
     await expect(composer).toBeVisible();
     const box = composer.getBoundingClientRect();

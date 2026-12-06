@@ -50,7 +50,7 @@ describe('TrackBody comments empty state', () => {
     useAuthModalStore.setState({ isOpen: false, mode: 'login' });
   });
 
-  it('Be the first to comment focuses the composer under the list', () => {
+  it('opens the composer from the Comment button', () => {
     render(
       <TrackBody
         page={pageWith({
@@ -59,9 +59,7 @@ describe('TrackBody comments empty state', () => {
       />,
     );
 
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Be the first to comment' }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: 'Comment' }));
 
     expect(screen.getByLabelText('Write a comment')).toHaveFocus();
   });
@@ -76,6 +74,7 @@ describe('TrackBody comments empty state', () => {
         })}
       />,
     );
+    fireEvent.click(screen.getByRole('button', { name: 'Comment' }));
     const field = screen.getByLabelText('Write a comment');
     fireEvent.change(field, { target: { value: 'Lovely mix' } });
     await act(async () => {

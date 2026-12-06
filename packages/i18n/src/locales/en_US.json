@@ -10771,6 +10771,11 @@
       "keyRelative": "Relative key of the playing track",
       "bpmMatch": "Tempo mixes with the playing track",
       "bpmNear": "Tempo is close to the playing track"
+    },
+    "commentComposer": {
+      "comment": "Comment",
+      "cancel": "Cancel",
+      "noComments": "No comments yet."
     }
   },
   "studioEditor": {
