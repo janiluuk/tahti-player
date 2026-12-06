@@ -97,6 +97,23 @@ test('Discover Events lists upcoming events and opens the event page', async ({
   await expect(page.getByTestId('event-banner-backdrop')).toBeAttached();
 });
 
+test('Discover Events music default and Filters update the URL', async ({
+  page,
+}) => {
+  await page.goto('/discover?tab=events');
+  const filters = page.getByTestId('discover-events-filters');
+  await expect(filters).toBeVisible();
+  await expect(page).not.toHaveURL(/allEvents=/);
+  await filters.getByTestId('discover-events-more-filters').click();
+  await expect(page.getByTestId('discover-events-extra-filters')).toBeVisible();
+  await page
+    .getByRole('checkbox', {
+      name: /Include non-music events|Näytä myös muut/i,
+    })
+    .check();
+  await expect(page).toHaveURL(/allEvents=true|allEvents=1/);
+});
+
 test('a signed-in user posts an event from Discover Events', async ({
   page,
 }) => {

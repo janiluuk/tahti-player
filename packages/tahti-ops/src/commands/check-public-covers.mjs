@@ -7,6 +7,9 @@ export async function checkPublicCovers(args = []) {
     'Dry check ideas:',
     '  curl -sS "$API/api/v1/u/yaniho/profile" | jq -r \'.collections[]?.coverUrl // empty\' | grep -c X-Amz || true',
     '  Prefer client helper preferPublicCoverUrl when the API already returns a public URL.',
+    'Migrate legacy keys (org, dry by default):',
+    '  pnpm --filter @tahti/api migrate:public-collection-covers -- --dry-run',
+    '  pnpm tahti-ops check public-cover-migrate',
     args.includes('--apply')
       ? 'apply is not implemented here; enable the org flag + migrate keys on the server.'
       : 'dry-run: guidance only.',

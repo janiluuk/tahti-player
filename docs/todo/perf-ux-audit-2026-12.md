@@ -36,9 +36,9 @@ Initial JS for `/`: 538 KB gz of a 560 KB budget (shell 371, en catalog 165).
 
 ## Flagged: tahti-org / infra
 
-- [x] **API GETs Cache-Control** for Listen anonymous reads (`discover/latest-tracks`, selects gallery, top-lists, releases/latest, radio presets, homepage addons, channels list/directory, channel page payloads, profile, track detail) via tahti-org#1199 + #1208 (`public, max-age=30, stale-while-revalidate=300` + `Vary`). Left: ETag.
+- [x] **API GETs Cache-Control** for Listen anonymous reads (`discover/latest-tracks`, selects gallery, top-lists, releases/latest, radio presets, homepage addons, channels list/directory, channel page payloads, profile, track detail) via tahti-org#1199 + #1208 (`public, max-age=30, stale-while-revalidate=300` + `Vary`). Weak ETag + If-None-Match on the same plugin (next-50j org).
 - [ ] **`cdn.tahti.live` sends no `Cache-Control`.** Originals and `.wNNN.webp` copies have content-hashed names, so `public, max-age=31536000, immutable` is safe (Caddy/openresty on vimage).
-- [ ] **Public collection covers are presigned** (`?X-Amz-…`): a new URL on every response, so the browser never reuses them and no small copy can be derived. Public covers should be plain public URLs like avatars and track art.
+- [~] **Public collection covers** — new uploads under `public-collection-covers/` when `MINIO_PUBLIC_COLLECTION_COVERS=1`; resolve paths pass `isPublic` (embed/smartlink/groups/subscriptions). Left: prod flag + migrate `--apply` for legacy `collections/` keys.
 - [x] **`/api/v1/u/:username/profile` was 98.6 KB gzipped** for yaniho — peaks on every track were ~60% of the JSON; tahti-org#1210 omits them. Left: page a very large catalog if still heavy after deploy.
 - [x] **Now-playing has no parser** for YleX (`areena.yle.fi`), Suomipop (`supla.fi`) and Radio Rock (`radiorock.fi`); dropped their `programmingUrl` (stream ICY only).
 - [x] **Top-list ranks on artist Popular tracks** — `TopListRankBadges` wired again (next-50h).
