@@ -74,6 +74,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open    | [studio-unified-header.md](studio-unified-header.md) | Studio still shows tabs above its page titles; Listen, Discover and Library use title-then-tabs |
 | open    | [home-hetzner-failover.md](home-hetzner-failover.md) | SPA keeps cdn.tahti.live URLs across home↔Hetzner DNS flip; blocked on org HEL1 + MinIO Phase 0–4 |
 | partial | [finnradio-now-playing.md](finnradio-now-playing.md) | Code in player+org; left: deploy org parser then player so prod titles update |
+| open | [artist-questions-inbox.md](artist-questions-inbox.md) | Studio tab for new comments and questions to the artist, answer in a thread (user ask 2026-12-07; needs tahti-org) |
 | partial | [waveform-release-peaks-backfill.md](waveform-release-peaks-backfill.md) | Release-track peaks backfilled on prod (240 rows, incl. Minh Nguyen); API fix tahti-org#1225 merged; left: deploy and check the release page |
 | partial | [smartlink-fullwidth-layouts.md](smartlink-fullwidth-layouts.md) | /r full-width + beta layout rotation in tree (0.0.554); left: deploy + Hollow Bell check |
 | partial | [selects-rotation-variety.md](selects-rotation-variety.md) | Variety branch merged as tahti-org#1160; left: confirm #1160/#1166 on production, run Fill rotation → Replace |

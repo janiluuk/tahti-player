@@ -4845,7 +4845,12 @@
       "pickAChannelToJoin": "Valitse kanava liittyäksesi sen keskusteluun.",
       "channel": "Kanava",
       "chatPicker": "Keskustelun valitsin",
-      "lastMessage": "Viimeisin viesti {{when}}"
+      "lastMessage": "Viimeisin viesti {{when}}",
+      "publicRooms": "Julkiset huoneet",
+      "myChats": "Omat chatit",
+      "myChatsEmpty": "Avaamasi huoneet näkyvät täällä, ja niiden perässä uusien viestien määrä viime käynnin jälkeen.",
+      "signInToChat": "Julkisia huoneita voi lukea ilman tiliä. Kirjaudu sisään, niin voit chatata ja huoneesi pysyvät Omissa chateissa.",
+      "signIn": "Kirjaudu sisään"
     },
     "chatMessagesPanel": {
       "fanRoom": "Fanihuone",

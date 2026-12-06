@@ -47,6 +47,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         label: 'Listen',
         highlights: [
           'The radio calendar and other signed-in pages keep loading after you have been away a while, and in the desktop app, instead of showing “Could not load bookings”.',
+          'Chat opens without a sign-in pop-up: anyone can read the public rooms, with a Sign in button on the page, and signed-in listeners get My chats with the rooms they have opened and how many new messages each has, in parentheses.',
         ],
       },
       {

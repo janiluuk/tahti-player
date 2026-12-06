@@ -4845,7 +4845,12 @@
       "pickAChannelToJoin": "Pick a channel to join its chat room.",
       "channel": "Channel",
       "chatPicker": "Chat picker",
-      "lastMessage": "Last message {{when}}"
+      "lastMessage": "Last message {{when}}",
+      "publicRooms": "Public rooms",
+      "myChats": "My chats",
+      "myChatsEmpty": "Rooms you open show up here, with how many new messages came in since you were last there.",
+      "signInToChat": "You can read the public rooms without an account. Sign in to chat and keep your rooms in My chats.",
+      "signIn": "Sign in"
     },
     "chatMessagesPanel": {
       "fanRoom": "Fan room",
