@@ -127,9 +127,6 @@ function LinkPageSoundRow({
           alt={sound.title}
           size="fill"
           isPlaying={isPlaying}
-          onPlay={playMode === 'inline' ? onPlay : openExternal}
-          playLabel={webT()('a11yNamed.play', { name: sound.title })}
-          pauseLabel={webT()('a11yNamed.pause', { name: sound.title })}
         />
       </div>
       <div className="min-w-0 flex-1">
@@ -158,13 +155,17 @@ export function LinkPageView({
   loading,
   error,
   onRetry,
+  preview = false,
 }: {
   profile: PublicProfile | null;
   loading: boolean;
   error: string | null;
   onRetry: () => void;
+  preview?: boolean;
 }) {
   const { t } = useTranslation('web');
+  const Title = preview ? 'h2' : 'h1';
+  const Section = preview ? 'h3' : 'h2';
   const play = usePlayerStore((s) => s.play);
   const currentId = usePlayerStore((s) => s.currentId);
   const status = usePlayerStore((s) => s.status);
@@ -224,9 +225,9 @@ export function LinkPageView({
           />
         </div>
         <div>
-          <h1 className="text-foreground text-2xl font-bold tracking-tight">
+          <Title className="text-foreground text-2xl font-bold tracking-tight">
             {artist.displayName}
-          </h1>
+          </Title>
           {location ? (
             <p className="text-foreground-secondary mt-1 text-sm">{location}</p>
           ) : null}
@@ -284,9 +285,9 @@ export function LinkPageView({
           className="flex flex-col gap-2"
           aria-label={t('linkPage.sounds')}
         >
-          <h2 className="text-foreground text-sm font-bold tracking-wide uppercase">
+          <Section className="text-foreground text-sm font-bold tracking-wide uppercase">
             {t('linkPage.sounds')}
-          </h2>
+          </Section>
           {sounds.map((sound) => {
             const playableId = `sound:${sound.id}`;
             const isPlaying =
@@ -316,9 +317,9 @@ export function LinkPageView({
           className="flex flex-col gap-2"
           aria-label={t('linkPage.sets')}
         >
-          <h2 className="text-foreground text-sm font-bold tracking-wide uppercase">
+          <Section className="text-foreground text-sm font-bold tracking-wide uppercase">
             {t('linkPage.sets')}
-          </h2>
+          </Section>
           {linkPage.sets.map((set) => (
             <LinkPageAnchor
               key={set.id}

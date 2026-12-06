@@ -700,6 +700,7 @@ export function LinkPageEditor() {
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto">
           <LinkPageView
+            preview
             profile={previewProfile}
             loading={false}
             error={null}
