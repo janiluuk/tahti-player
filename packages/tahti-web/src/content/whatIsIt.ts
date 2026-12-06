@@ -13,6 +13,7 @@ export type WhatIsItCopy = {
   heroEyebrow: string;
   heroHeading: string;
   heroBody: string;
+  goodiesCta: string;
   joinCta: string;
   artistsCta: string;
   howCta: string;
@@ -62,9 +63,9 @@ export const WHAT_IS_IT_COPY: Record<ContentLocale, WhatIsItCopy> = {
       'A nonprofit broadcasting platform owned and governed by its artist members.',
     backLabel: 'Listen',
     heroEyebrow: 'tahti.live',
-    heroHeading: 'Broadcasting for independent artists — not for corporate.',
-    heroBody:
-      'No shareholders, no advertising, no exit. Members pay €40 a year or use the free tier. Ninety percent of operating surplus returns to artists as grants. Fan subscriptions go to the artist minus a 2% ops fee. Everything is AGPL-3.0.',
+    heroHeading: 'Music for the sake of music, not content.',
+    heroBody: 'Use for free, become a member for €40 a year.',
+    goodiesCta: 'See all the goodies it covers here!',
     joinCta: 'Join Tahti',
     artistsCta: 'Tahti for artists',
     howCta: 'How it works',
@@ -286,9 +287,9 @@ export const WHAT_IS_IT_COPY: Record<ContentLocale, WhatIsItCopy> = {
       'Voittoa tavoittelematon lähetysalusta, jonka omistavat ja jota hallitsevat artistijäsenet.',
     backLabel: 'Kuuntele',
     heroEyebrow: 'tahti.live',
-    heroHeading: 'Lähettämistä itsenäisille artisteille — ei yrityksille.',
-    heroBody:
-      'Ei osakkeenomistajia, ei mainoksia, ei exit-tarinaa. Jäsenet maksavat 40 € vuodessa tai käyttävät ilmaistasoa. 90 % toimintaylijäämästä palaa artisteille apurahoina. Fanitilaukset menevät artistille 2 %:n toimintamaksulla. Kaikki on AGPL-3.0.',
+    heroHeading: 'Musiikkia musiikin vuoksi, ei sisältöä varten.',
+    heroBody: 'Käytä ilmaiseksi, jäseneksi 40 € vuodessa.',
+    goodiesCta: 'Katso kaikki edut täältä!',
     joinCta: 'Liity Tahtiin',
     artistsCta: 'Tahti artisteille',
     howCta: 'Näin se toimii',

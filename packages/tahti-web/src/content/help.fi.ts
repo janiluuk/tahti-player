@@ -199,9 +199,9 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         ],
       },
       {
-        heading: 'Lähetä ja julkaise',
+        heading: 'Striimaa ja julkaise',
         body: [
-          'Avaa Studio → Lähetys → Mene liveen, kopioi RTMP- tai Icecast-tunnukset ja lähetä OBS:llä, Mixxxillä tai Traktorilla.',
+          'Avaa Studio → Striimaus → Mene liveen, kopioi RTMP- tai Icecast-tunnukset ja striimaa OBS:llä, Mixxxillä tai Traktorilla.',
           'Lataa arkistosettejä ja julkaisuja kohdassa Studio → Musiikki; ne näkyvät kanavallasi ja profiilissasi.',
           'Jakelu on Studio → Musiikki -välilehti Julkaisujen vieressä: toimitusten tila ja rojaltit. Studion etusivu ja Julkaisut-sivu linkittävät sinne, kun sinulla on julkaisuja.',
         ],
@@ -313,7 +313,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
       {
         heading: 'OBS / Streamlabs (RTMP)',
         body: [
-          'Studio → Lähetys → Mene liveen → Lähetystunnukset: kopioi Palvelin ja Lähetysavain.',
+          'Studio → Striimaus → Mene liveen → Striimitunnukset: kopioi Palvelin ja Striimiavain.',
           'OBS → Asetukset → Lähetys: palveluksi Mukautettu, liitä palvelin ja avain.',
           'Äänen bittinopeus 128–192 kbps AAC. Aloita lähetys; kanava näyttää Live, kun yhteys syntyy.',
           'Lähetyssivulla on "Valmis OBS-asetus" -lataus, jossa on kohtausasetus ja tämän kanavan palvelin ja avain valmiiksi täytettyinä, jos haluat tuoda profiilin kirjoittamatta arvoja käsin.',
@@ -322,7 +322,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
       {
         heading: 'Traktor, Mixxx ja muut Icecast-yhteensopivat',
         body: [
-          'Studio → Lähetys → Mene liveen → Lähetystunnukset → valitse Traktor tai Icecast nähdäksesi ohjelmaan sopivat Palvelin-, Mount- ja Salasana-kentät.',
+          'Studio → Striimaus → Mene liveen → Striimitunnukset → valitse Traktor tai Icecast nähdäksesi ohjelmaan sopivat Palvelin-, Mount- ja Salasana-kentät.',
           'Liitä arvot ääniohjelmasi lähetysasetuksiin ja kytke sen On Air -lähetys päälle samaan tapaan kuin OBS:ssä.',
         ],
       },
@@ -335,7 +335,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
       {
         heading: 'Mene liveen vaihe vaiheelta',
         body: [
-          'Mene liveen etenee vaiheittain: Ohjelman tiedot (nimi, tyyppi, näkyvyys), Lähetystunnukset, Enkooderin signaali, Tallennus, Kohteet ja Green room. Ohjelman tiedot ja enkooderin signaali ovat pakollisia, muut vapaaehtoisia.',
+          'Mene liveen etenee vaiheittain: Ohjelman tiedot (nimi, tyyppi, näkyvyys), Striimitunnukset, Enkooderin signaali, Tallennus, Kohteet ja Green room. Ohjelman tiedot ja enkooderin signaali ovat pakollisia, muut vapaaehtoisia.',
           'Valitse Aloita lähetys, kun enkooderin signaali tulee perille, ja Lopeta lähetys, kun olet valmis. Studion valikko pysyy näkyvissä koko ajan.',
           'Kytke Tallenna lähetys päälle, niin ohjelma jää talteen kappaleeksi. Green roomissa kutsutut vieraat voivat kuunnella ennen kuin menet ilmaan.',
         ],
@@ -400,7 +400,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
       {
         heading: 'Miten se toimii',
         body: [
-          'Lähetä kerran Tahtiin. Lisää monilähetyksen kohteet kohdassa Studio → Lähetys → Mene liveen → Kohteet; älä ohjaa OBS:ää suoraan YouTube- tai Twitch-avaimiin, jos Tahti jo peilaa.',
+          'Lataa kerran Tahtiin. Lisää monistriimin kohteet kohdassa Studio → Striimaus → Mene liveen → Kohteet; älä ohjaa OBS:ää suoraan YouTube- tai Twitch-avaimiin, jos Tahti jo peilaa.',
           'Tuettuja kohteita ovat YouTube Live, Twitch, Facebook Live, Kick, Mixcloud ja muut, kun RTMP-avaimet ovat saatavilla.',
         ],
       },
@@ -765,7 +765,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         heading: 'Löydä tapahtumat',
         body: [
           'Avaa Löydä → Tapahtumat. Valitse aikaväli, hae tai suodata kaupungin tai paikan mukaan, ja vaihda Listan ja Kalenterin välillä. Menneet tapahtumat näyttää aiemmat.',
-          'Lisää tapahtuma lisää oman tapahtumasi. Artistit hallitsevat tapahtumiaan myös kohdassa Studio → Lähetys → Tapahtumat.',
+          'Lisää tapahtuma lisää oman tapahtumasi. Artistit hallitsevat tapahtumiaan myös kohdassa Studio → Striimaus → Tapahtumat.',
         ],
       },
       {
@@ -780,7 +780,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         body: [
           'Kuuntelubileissä julkaisu soi kaikille samaan aikaan. Löydä → Kuuntelubileet listaa käynnissä olevat ja tulevat bileet.',
           'Valitse bilesivulla muistutuskello ennen alkua ja sitten Liity juhlaan. Seuraa kappalelistaa ja juhlien chattia, lue esittelytekstit ja valitse Poistu, kun olet valmis. Bileiden jälkeen Avaa julkaisu soittaa sen omaan tahtiisi.',
-          'Artistit järjestävät bileet kohdasta Löydä → Kuuntelubileet (Järjestä bileet) tai Studio → Lähetys → Kuuntelubileet.',
+          'Artistit järjestävät bileet kohdasta Löydä → Kuuntelubileet (Järjestä bileet) tai Studio → Striimaus → Kuuntelubileet.',
         ],
       },
     ],

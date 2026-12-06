@@ -126,3 +126,90 @@ export function contentTypeLabel(
     contentType
   );
 }
+
+/** Discover filter chip ids — groups that expand to one or more backend
+ * contentType values. Clip and Embed are never offered here. */
+export type DiscoverContentTypeFilterId =
+  'TRACK' | 'DJ_SET' | 'PODCAST' | 'LIVE';
+
+const DISCOVER_CONTENT_TYPE_GROUPS: Record<
+  DiscoverContentTypeFilterId,
+  ContentTypeId[]
+> = {
+  TRACK: ['TRACK', 'REMIX'],
+  DJ_SET: ['DJ_SET'],
+  PODCAST: ['PODCAST', 'SHOW', 'EPISODE'],
+  LIVE: ['LIVE'],
+};
+
+const DISCOVER_FILTER_ORDER: DiscoverContentTypeFilterId[] = [
+  'TRACK',
+  'DJ_SET',
+  'PODCAST',
+  'LIVE',
+];
+
+/** Chips shown under Discover → Types. Track covers remixes; Podcast covers
+ * radio shows and episodes. */
+export function discoverContentTypeFilters(
+  t: TFunction<'web'>,
+): Array<{ id: DiscoverContentTypeFilterId; label: string }> {
+  return [
+    { id: 'TRACK', label: t('contentTypes.track') },
+    { id: 'DJ_SET', label: t('contentTypes.djSet') },
+    { id: 'PODCAST', label: t('contentTypes.podcast') },
+    { id: 'LIVE', label: t('contentTypes.liveBroadcast') },
+  ];
+}
+
+function groupForContentType(
+  contentType: string,
+): DiscoverContentTypeFilterId | null {
+  const resolved = resolveContentTypeId(contentType);
+  if (!resolved || resolved === 'CLIP' || resolved === 'EMBED') {
+    return null;
+  }
+  if (resolved === 'REMIX') {
+    return 'TRACK';
+  }
+  if (resolved === 'SHOW' || resolved === 'EPISODE') {
+    return 'PODCAST';
+  }
+  if (
+    resolved === 'TRACK' ||
+    resolved === 'DJ_SET' ||
+    resolved === 'PODCAST' ||
+    resolved === 'LIVE'
+  ) {
+    return resolved;
+  }
+  return null;
+}
+
+/** Collapse raw / legacy content-type ids into Discover chip ids. Drops Clip
+ * and Embed; maps Remix → Track and Show/Episode → Podcast. */
+export function normalizeDiscoverContentTypeFilter(
+  types: string[],
+): DiscoverContentTypeFilterId[] {
+  const selected = new Set<DiscoverContentTypeFilterId>();
+  for (const type of types) {
+    const group = groupForContentType(type);
+    if (group) {
+      selected.add(group);
+    }
+  }
+  return DISCOVER_FILTER_ORDER.filter((id) => selected.has(id));
+}
+
+/** Expand Discover chip ids to the backend contentTypes query values. */
+export function expandDiscoverContentTypes(types: string[]): ContentTypeId[] {
+  const expanded: ContentTypeId[] = [];
+  for (const group of normalizeDiscoverContentTypeFilter(types)) {
+    for (const id of DISCOVER_CONTENT_TYPE_GROUPS[group]) {
+      if (!expanded.includes(id)) {
+        expanded.push(id);
+      }
+    }
+  }
+  return expanded;
+}

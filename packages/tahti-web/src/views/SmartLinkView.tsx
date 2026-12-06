@@ -1,6 +1,13 @@
 import { Link } from '@tanstack/react-router';
 import { ExternalLinkIcon, MusicIcon, PlayIcon } from 'lucide-react';
-import { useEffect, useMemo, type FC, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  type FC,
+  type ReactNode,
+} from 'react';
+import { toast } from 'sonner';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
@@ -14,8 +21,12 @@ import {
 } from '@tahti-player/ui';
 
 import { fetchSmartLink } from '../api/client';
+import { downloadReleaseTrack } from '../api/release-download';
 import { recordSmartLinkClick } from '../api/smart-link-clicks';
-import type { SmartLinkView as SmartLinkData } from '../api/types';
+import type {
+  SmartLinkView as SmartLinkData,
+  TahtiPlayable,
+} from '../api/types';
 import { CollectionTrackList } from '../components/CollectionTrackList';
 import { EmbedButton } from '../components/EmbedButton';
 import {
@@ -24,7 +35,6 @@ import {
 } from '../components/EntitySocialHeader';
 import { PageBackLink } from '../components/PageBackLink';
 import { PageEmpty, PageError, PageLoading } from '../components/PageStates';
-import { ReleaseTrackDownloads } from '../components/ReleaseTrackDownloads';
 import { ReleaseTrackStemsList } from '../components/ReleaseTrackStemsList';
 import { ReportButton } from '../components/ReportButton';
 import { Eyebrow } from '../components/tahti/Eyebrow';
@@ -44,6 +54,7 @@ import {
 import {
   smartLinkLockedTracks,
   smartLinkPlayables,
+  smartLinkTrackIdForPlayable,
   smartLinkTrackMeta,
 } from './smart-link/smartLinkTracks';
 
@@ -146,6 +157,35 @@ export const SmartLinkView: FC<SmartLinkViewProps> = ({ slug }) => {
   const trackMeta = useMemo(
     () => (data ? smartLinkTrackMeta(data) : undefined),
     [data],
+  );
+  const downloadTrack = useCallback(
+    (item: TahtiPlayable) => {
+      if (!data) {
+        return;
+      }
+      const trackId = smartLinkTrackIdForPlayable(data, item);
+      if (!trackId) {
+        return;
+      }
+      void downloadReleaseTrack(slug, trackId).then((result) => {
+        if (!result.ok) {
+          const { unlockSoundId } = result;
+          if (unlockSoundId) {
+            toast.error(result.error, {
+              action: {
+                label: t('releaseTrackDownloadsFields.unlockOnTheTrackPage'),
+                onClick: () => window.location.assign(`/t/${unlockSoundId}`),
+              },
+            });
+          } else {
+            toast.error(result.error);
+          }
+          return;
+        }
+        window.location.assign(result.url);
+      });
+    },
+    [data, slug, t],
   );
   const pageLook = useMemo(
     () =>
@@ -307,6 +347,7 @@ export const SmartLinkView: FC<SmartLinkViewProps> = ({ slug }) => {
       <CollectionTrackList
         items={playables}
         getTrackMeta={trackMeta}
+        onDownload={downloadTrack}
         title={t('smartLink.tracks')}
         empty={
           smartLinkLockedTracks(data).length === 0
@@ -345,11 +386,6 @@ export const SmartLinkView: FC<SmartLinkViewProps> = ({ slug }) => {
       ) : null}
 
       <SmartLinkLockedTracks data={data} />
-
-      <ReleaseTrackDownloads
-        smartLinkSlug={slug}
-        tracks={data.release.tracks ?? []}
-      />
 
       <DspLinks data={data} slug={slug} grid={pageLook.dspGrid} />
     </>

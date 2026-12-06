@@ -29,6 +29,7 @@ const DATA = {
         title: 'Unlinked',
         position: 2,
         audioUrl: 'https://example.com/t2.mp3',
+        downloadsEnabled: true,
       },
     ],
   },
@@ -40,7 +41,7 @@ describe('smart link rows', () => {
     expect(smartLinkPlayables(DATA)[0]).toMatchObject({ peaks: [20, 140, 60] });
   });
 
-  it('gives linked tracks their genre and totals, and unlinked ones nothing', () => {
+  it('gives linked tracks their genre, totals and download icon, and unlinked playable ones a download icon', () => {
     const [linked, unlinked] = smartLinkPlayables(DATA);
     const meta = smartLinkTrackMeta(DATA);
     expect(meta(linked!)).toEqual({
@@ -51,7 +52,33 @@ describe('smart link rows', () => {
         plays: 57,
         downloads: 4,
       },
+      downloadable: true,
     });
-    expect(meta(unlinked!)).toBeUndefined();
+    expect(meta(unlinked!)).toEqual({ downloadable: true });
+  });
+
+  it('hides the download icon when downloads are disabled', () => {
+    const off = {
+      ...DATA,
+      release: {
+        ...DATA.release,
+        tracks: [
+          {
+            ...DATA.release.tracks[0],
+            downloadsEnabled: false,
+          },
+        ],
+      },
+    } as unknown as SmartLinkView;
+    const [linked] = smartLinkPlayables(off);
+    expect(smartLinkTrackMeta(off)(linked!)).toEqual({
+      genre: 'Ambient',
+      stats: {
+        releaseDate: '2026-10-03',
+        likes: 2,
+        plays: 57,
+        downloads: 4,
+      },
+    });
   });
 });

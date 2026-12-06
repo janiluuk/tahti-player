@@ -40,12 +40,17 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.554',
+    version: '0.0.558',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Finnish Studio go-live copy says Striimaa / Striimaus instead of Lähetä / Lähetys, so broadcasting reads as streaming rather than sending.',
+          'What is Tahti opens with “Music for the sake of music, not content,” then free use and €40/year membership, with a link to everything membership covers for artists.',
+          'Discover’s type filters are shorter: Track includes remixes, Podcast covers radio shows and episodes, and Clip and Embed are gone from the chips — while Add widget on Listen still lets you bring in playlists from Spotify, SoundCloud, hearthis.at and the other sources.',
+          'Changing the track list size (large / medium / small) eases the rows and waveforms into the new height instead of jumping.',
+          'Release pages put a download button on each track when the artist allows downloads, instead of a separate Download list under the tracklist.',
           'Radio now lives at the top of Listen, so the live station, your stations and the rest of your music are one page; Listen, Discover and Library open with the same title-then-tabs header.',
           'What is Tahti now opens with why it exists: each way streaming fails independent artists (bought plays, sabotage takedowns, claim traps, fake features, uploads to your profile, AI clones, no one to talk to) next to what Tahti does instead, so you can see in a minute why your music is safer here.',
           'Release pages use the full width of the screen on a laptop, and beta artists get a different layout per release (split, classic, immersive or editorial) so browsing their catalogue does not feel like the same page with a new cover.',

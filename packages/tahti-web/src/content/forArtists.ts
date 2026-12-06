@@ -167,9 +167,9 @@ export const FOR_ARTISTS_COPY: Record<ContentLocale, ForArtistsCopy> = {
     pillars: {
       live: {
         title: 'Mene liveen',
-        lead: 'Lähetä ohjelmalla, jota jo käytät.',
+        lead: 'Striimaa ohjelmalla, jota jo käytät.',
         points: [
-          'Lähetä OBS:llä, Mixxxillä, Traktorilla tai selaimella Studion RTMP- tai Icecast-tiedoilla.',
+          'Striimaa OBS:llä, Mixxxillä, Traktorilla tai selaimella Studion RTMP- tai Icecast-tiedoilla.',
           'Green room, automaattinen tallenne, ohjelmasarjat — ja monistriimi Twitchiin, YouTubeen tai Kickiin.',
           'Varaa aikoja Tahti Radiosta; Discord-äänibotti voi kantaa meta-striimin.',
         ],

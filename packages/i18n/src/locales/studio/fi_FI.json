@@ -235,7 +235,7 @@
     "removeDescription": "Poistaa sen mastering-ketjusta; asetukset säilyvät, jos lisäät sen uudelleen. Voit perua tämän."
   },
   "goLive": {
-    "howBroadcastingWorksHere": "Miten lähettäminen toimii täällä",
+    "howBroadcastingWorksHere": "Miten striimaaminen toimii täällä",
     "goLive": "Mene liveen"
   },
   "broadcastCredentials": {
@@ -358,7 +358,7 @@
     "recordedBroadcastsOfThisShow": "Ohjelman tallennetut lähetykset julkaistaan ilman erillistä hyväksyntää.",
     "numberEpisodesAutomatically": "Numeroi jaksot automaattisesti",
     "newEpisodesGetTheNext": "Uudet jaksot saavat otsikkoonsa seuraavan numeron.",
-    "streamLive": "Lähetä livenä",
+    "streamLive": "Striimaa livenä",
     "showDefaults": "Ohjelman oletukset",
     "manageTheShowIdentityAnd": "Hallitse ohjelman tunnistetta ja oletuksia, jotka uudet jaksot perivät.",
     "title": "Otsikko",
@@ -761,11 +761,11 @@
     "moveLater": "Siirrä myöhemmäksi"
   },
   "studioBroadcastView": {
-    "broadcast": "Lähetys",
+    "broadcast": "Striimaus",
     "comingUp": "Tulossa",
     "showsEventsAndListeningParties": "Ohjelmat, tapahtumat ja kuuntelujuhlat, lähimmät ensin.",
     "agendaFilter": "Ohjelman suodatin",
-    "broadcastTools": "Lähetystyökalut",
+    "broadcastTools": "Striimaustyökalut",
     "kindShow": "Ohjelma",
     "kindEvent": "Tapahtuma",
     "kindParty": "Kuuntelujuhla",
@@ -888,7 +888,7 @@
     "createYourChannel": "Luo kanavasi",
     "studio": "Studio",
     "accountStatus": "Tilin tila",
-    "createChannelToUnlock": "Luo kanavasi, niin Musiikki ja Lähetys avautuvat."
+    "createChannelToUnlock": "Luo kanavasi, niin Musiikki ja Striimaus avautuvat."
   },
   "topListsTab": {
     "contentRankings": "Sisällön sijoitukset",
@@ -1795,8 +1795,8 @@
     "profileTitle": "Viimeistele profiilisi",
     "profileDescription": "Nimi, kuva ja pari sanaa itsestäsi.",
     "profileAction": "Muokkaa profiilia",
-    "goLiveTitle": "Lähetä livenä",
-    "goLiveDescription": "Lähetä setti tai ohjelma suoraan selaimesta.",
+    "goLiveTitle": "Striimaa livenä",
+    "goLiveDescription": "Striimaa setti tai ohjelma suoraan selaimesta.",
     "goLiveAction": "Aloita lähetys",
     "done": "Valmis"
   },
@@ -2156,7 +2156,7 @@
     "confirmLabel": "Mene liveen"
   },
   "goLivePage": {
-    "loading": "Ladataan Lähetä live",
+    "loading": "Ladataan Striimaa-liveä",
     "status": {
       "offline": "Offline",
       "ready": "Valmis",
@@ -2165,9 +2165,9 @@
       "until": "klo {{time}} asti"
     },
     "help": {
-      "open": "Miten lähettäminen toimii",
-      "connect": "Yhdistä OBS, Streamlabs, Traktor, Mixxx tai muu Icecast-yhteensopiva sovellus Lähetystunnukset-kohdan palvelimella ja striimiavaimella (tai mountilla ja salasanalla). Valitse sovelluksesi sieltä nähdäksesi sitä vastaavat kentät.",
-      "obs": "Käytätkö OBS:ää? Lähetystunnukset-kohdan \"Valmis OBS-asetus\" -lataus sisältää näkymäpohjan, johon tämän kanavan nykyiset tunnukset on jo täytetty.",
+      "open": "Miten striimaaminen toimii",
+      "connect": "Yhdistä OBS, Streamlabs, Traktor, Mixxx tai muu Icecast-yhteensopiva sovellus Striimitunnukset-kohdan palvelimella ja striimiavaimella (tai mountilla ja salasanalla). Valitse sovelluksesi sieltä nähdäksesi sitä vastaavat kentät.",
+      "obs": "Käytätkö OBS:ää? Striimitunnukset-kohdan \"Valmis OBS-asetus\" -lataus sisältää näkymäpohjan, johon tämän kanavan nykyiset tunnukset on jo täytetty.",
       "multistream": "Kohteet peilaavat lähetyksen muille alustoille. Käytä tallennettuja kohteita Studiossa → Kanava, tai lisää vain tätä istuntoa varten."
     },
     "share": {
@@ -2183,7 +2183,7 @@
     },
     "missing": {
       "show-info": "lisää ohjelman nimi",
-      "credentials": "lataa lähetystunnukset",
+      "credentials": "lataa striimitunnukset",
       "encoder": "yhdistä enkooderi",
       "recording": "määritä tallennus",
       "destinations": "määritä kohteet",
@@ -2200,14 +2200,14 @@
     },
     "steps": {
       "show-info": "Ohjelman tiedot",
-      "credentials": "Lähetystunnukset",
+      "credentials": "Striimitunnukset",
       "encoder": "Enkooderin signaali",
       "recording": "Tallennus",
       "destinations": "Kohteet",
       "green-room": "Green room"
     },
     "stepper": {
-      "label": "Lähetä live -vaiheet",
+      "label": "Striimaa live -vaiheet",
       "done": "Valmis",
       "current": "Nykyinen vaihe",
       "upcoming": "Ei vielä tehty",

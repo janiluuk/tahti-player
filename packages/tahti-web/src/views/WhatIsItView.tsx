@@ -113,7 +113,14 @@ export function WhatIsItView() {
           {copy.heroHeading}
         </h2>
         <p className="text-foreground-secondary relative mt-4 max-w-2xl text-sm leading-relaxed sm:text-base">
-          {copy.heroBody}
+          {copy.heroBody}{' '}
+          <ButtonLink
+            to="/for-artists"
+            variant="text"
+            className="text-primary-strong inline h-auto p-0 font-semibold underline-offset-4 hover:underline"
+          >
+            {copy.goodiesCta}
+          </ButtonLink>
         </p>
         <div className="relative mt-6 flex flex-wrap gap-3">
           <ButtonLink to="/join">

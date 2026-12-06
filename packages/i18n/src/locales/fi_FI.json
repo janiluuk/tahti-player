@@ -712,7 +712,7 @@
       "upload": "Lähetä",
       "editor": "Editori",
       "groups": "Ryhmät",
-      "goLive": "Lähetys",
+      "goLive": "Striimaus",
       "onAir": "Mene liveen",
       "schedule": "Aikataulu",
       "events": "Tapahtumat",
@@ -3438,8 +3438,8 @@
           "description": "Katso, mitä Tahti Radiossa on tulossa seuraavaksi."
         },
         "topbarGolive": {
-          "label": "Lähetys",
-          "description": "Siirry suoraan aloittamaan lähetys kanavallasi."
+          "label": "Striimaus",
+          "description": "Siirry suoraan aloittamaan striimi kanavallasi."
         },
         "topbarUpload": {
           "label": "Lataa",
@@ -3512,8 +3512,8 @@
           "description": "Suunnittele tulevat lähetykset, muokkaa seuraavaa ohjelmaa ja hallitse kanavasi aikataulua."
         },
         "studioBroadcast": {
-          "label": "Lähetys",
-          "description": "Lähetyksessä tai ei, Mene liveen, kaikki tulossa oleva (ohjelmat, tapahtumat, kuuntelujuhlat) ja kortit kullekin lähetystyökalulle."
+          "label": "Striimaus",
+          "description": "Striimissä tai ei, Mene liveen, kaikki tulossa oleva (ohjelmat, tapahtumat, kuuntelujuhlat) ja kortit kullekin striimaustyökalulle."
         },
         "studioGoLive": {
           "label": "Mene liveen",
@@ -6406,7 +6406,7 @@
     },
     "studioNavText": {
       "musicPages": "Musiikkisivut",
-      "broadcastPages": "Lähetyssivut",
+      "broadcastPages": "Striimaussivut",
       "sectionPages": "{{section}}: sivut",
       "channelPages": "Kanavan sivut",
       "profilePages": "Profiilin sivut"
@@ -7689,8 +7689,8 @@
       "aboutNamed": "Tietoa: {{name}}"
     },
     "broadcastPanel": {
-      "defaultsHint": "Radion, vihreän huoneen ja monilähetyksen oletukset ovat täällä. Livelähetys hoidetaan kohdassa Studio › Lähetys.",
-      "openStudioBroadcast": "Avaa Studio › Lähetys"
+      "defaultsHint": "Radion, vihreän huoneen ja monistriimin oletukset ovat täällä. Livestriimi hoidetaan kohdassa Studio › Striimaus.",
+      "openStudioBroadcast": "Avaa Studio › Striimaus"
     },
     "messagesView": {
       "noMessagesYet": "Ei vielä viestejä"

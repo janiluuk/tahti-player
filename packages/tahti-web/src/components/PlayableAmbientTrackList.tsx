@@ -70,6 +70,7 @@ export function PlayableAmbientTrackList({
   selectable = false,
   onBulkRemove,
   getTrackMeta,
+  onDownload,
   defaultDensity = 'compact',
   toolbarStart,
   filterable = false,
@@ -105,6 +106,8 @@ export function PlayableAmbientTrackList({
         downloadable?: boolean;
       }
     | undefined;
+  /** When set with `downloadable`, calls this instead of the channel sound download. */
+  onDownload?: (item: TahtiPlayable) => void;
   defaultDensity?: AmbientTrackRowDensity;
   /** Leads the toolbar row beside sort and size, e.g. a filter box. */
   toolbarStart?: ReactNode;
@@ -294,7 +297,8 @@ export function PlayableAmbientTrackList({
                     : [],
                 )
                 .concat(
-                  meta?.downloadable && soundId && item.channelSlug
+                  meta?.downloadable &&
+                    (onDownload || (soundId && item.channelSlug))
                     ? [
                         {
                           id: 'download',
@@ -304,9 +308,13 @@ export function PlayableAmbientTrackList({
                           title: t('actions.download'),
                           icon: <DownloadIcon size={16} />,
                           onClick: () => {
+                            if (onDownload) {
+                              onDownload(item);
+                              return;
+                            }
                             void downloadTrackFromRow(
                               item.channelSlug!,
-                              soundId,
+                              soundId!,
                               item.title,
                             ).then((outcome) => {
                               if (outcome.kind === 'gated') {
@@ -317,7 +325,7 @@ export function PlayableAmbientTrackList({
                                 );
                                 void navigate({
                                   to: '/t/$id',
-                                  params: { id: soundId },
+                                  params: { id: soundId! },
                                 });
                               } else if (outcome.kind === 'failed') {
                                 toast.error(outcome.error);
@@ -375,6 +383,7 @@ export function PlayableAmbientTrackList({
       toggleTrackLike,
       getAnnotation,
       getTrackMeta,
+      onDownload,
       userId,
       likedIds,
       likeCounts,

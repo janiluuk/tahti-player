@@ -40,7 +40,12 @@ export const Default: Story = {
     );
     await expect(
       canvas.getByRole('heading', {
-        name: /Broadcasting for independent artists/,
+        name: 'Music for the sake of music, not content.',
+      }),
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole('link', {
+        name: 'See all the goodies it covers here!',
       }),
     ).toBeVisible();
     await expect(

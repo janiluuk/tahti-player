@@ -37,9 +37,17 @@ describe('WhatIsItView', () => {
     ).toBeVisible();
     expect(
       screen.getByRole('heading', {
-        name: /Broadcasting for independent artists/,
+        name: 'Music for the sake of music, not content.',
       }),
     ).toBeVisible();
+    expect(
+      screen.getByText(/Use for free, become a member for €40 a year/),
+    ).toBeVisible();
+    expect(
+      screen.getByRole('link', {
+        name: 'See all the goodies it covers here!',
+      }),
+    ).toHaveAttribute('href', '/for-artists');
     expect(screen.getByText('Artists & DJs')).toBeVisible();
     expect(
       screen.getByRole('heading', { name: /One platform instead of five/ }),
