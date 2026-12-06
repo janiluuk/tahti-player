@@ -637,7 +637,7 @@ export const MAP_CASE_GROUPS: MapCaseGroup[] = [
           'Play a past episode recording',
         ],
         goesTo: [
-          { label: 'Back to Radio', to: '/radio' },
+          { label: 'Back to Radio', to: '/' },
           { label: 'Open the host’s profile', to: '/u/$username' },
           { label: 'Open an episode recording', to: '/t/$id' },
           {

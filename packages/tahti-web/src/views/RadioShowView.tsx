@@ -231,7 +231,7 @@ export const RadioShowView = ({ channelSlug }: { channelSlug: string }) => {
 
   return (
     <PageFrame maxWidth="3xl">
-      <PageBackLink to="/radio" label={t('radioShowView.radio')} />
+      <PageBackLink to="/" label={t('radioShowView.radio')} />
       {loadError ? (
         <PageErrorBanner
           title={t('radioShowView.refreshError')}

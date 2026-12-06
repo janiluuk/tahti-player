@@ -99,8 +99,10 @@ export async function acknowledgeGuidelines(page: Page): Promise<void> {
       return;
     }
   });
-  const acknowledge = page.getByRole('button', { name: 'Acknowledge' });
-  if (await acknowledge.isVisible()) {
+  const acknowledge = page
+    .getByTestId('guidelines-banner')
+    .getByRole('button', { name: 'Acknowledge' });
+  if (await acknowledge.isVisible().catch(() => false)) {
     await acknowledge.click();
   }
 }

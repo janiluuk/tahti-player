@@ -211,8 +211,14 @@ async function clearListenAddons(
 async function openListenAddonStore(
   page: import('@playwright/test').Page,
 ): Promise<void> {
-  await page.getByRole('button', { name: 'Add widget to Listen' }).click();
+  const addWidget = page.getByRole('button', { name: 'Add widget to Listen' });
+  await expect(addWidget).toBeVisible({ timeout: 20_000 });
+  await addWidget.scrollIntoViewIfNeeded();
+  await addWidget.click();
   await page.getByRole('button', { name: /Browse all add-ons/ }).click();
+  await expect(
+    page.getByRole('heading', { name: 'All Listen add-ons', exact: true }),
+  ).toBeVisible();
 }
 
 test('Add widget to Listen adds a playlist row from a pasted link', async ({

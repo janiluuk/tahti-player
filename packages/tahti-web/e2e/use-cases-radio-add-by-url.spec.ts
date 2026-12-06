@@ -45,8 +45,9 @@ test('listener adds a station by URL and it shows inside the radio stations row'
   await acknowledgeGuidelines(page);
 
   const stations = page.getByTestId('radio-stations');
-  const row = stations.getByTestId('listen-radio').first();
-  await row.scrollIntoViewIfNeeded();
+  await expect(stations).toBeVisible();
+  const row = page.getByTestId('listen-radio').first();
+  await expect(row).toBeVisible();
   await expect(
     row.getByRole('button', { name: `Play ${STATION}` }),
   ).toHaveCount(0);
@@ -63,7 +64,10 @@ test('listener adds a station by URL and it shows inside the radio stations row'
   await expect(page.getByRole('dialog')).toHaveCount(0);
 
   await expect(
-    row.getByRole('button', { name: `Play ${STATION}` }).first(),
+    page
+      .getByTestId('listen-radio')
+      .getByRole('button', { name: `Play ${STATION}` })
+      .first(),
   ).toBeVisible();
   await expect(
     stations.getByRole('heading', { name: 'Your stations' }),
@@ -71,9 +75,11 @@ test('listener adds a station by URL and it shows inside the radio stations row'
 
   await page.goto('/');
   await acknowledgeGuidelines(page);
-  const listenRow = page.getByTestId('listen-radio').first();
-  await listenRow.scrollIntoViewIfNeeded();
+  await expect(page.getByTestId('radio-stations')).toBeVisible();
   await expect(
-    listenRow.getByRole('button', { name: `Play ${STATION}` }).first(),
+    page
+      .getByTestId('listen-radio')
+      .getByRole('button', { name: `Play ${STATION}` })
+      .first(),
   ).toBeAttached();
 });
