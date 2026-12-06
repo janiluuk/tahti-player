@@ -7,6 +7,8 @@ export type DeviceSession = {
   createdAt: string;
   lastUsedAt: string | null;
   current: boolean;
+  ipAddress?: string | null;
+  countryCode?: string | null;
 };
 
 export async function fetchDeviceSessions(): Promise<{
@@ -22,6 +24,17 @@ export async function fetchDeviceSessions(): Promise<{
           createdAt: new Date().toISOString(),
           lastUsedAt: new Date().toISOString(),
           current: true,
+          ipAddress: '192.0.2.24',
+          countryCode: 'FI',
+        },
+        {
+          id: 'mock-session-phone',
+          deviceLabel: 'iPhone',
+          createdAt: new Date(Date.now() - 9 * 86_400_000).toISOString(),
+          lastUsedAt: new Date(Date.now() - 2 * 86_400_000).toISOString(),
+          current: false,
+          ipAddress: '198.51.100.7',
+          countryCode: 'SE',
         },
       ],
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },

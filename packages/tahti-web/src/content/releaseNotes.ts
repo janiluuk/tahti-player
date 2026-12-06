@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.549',
+    version: '0.0.550',
     sections: [
       {
         id: 'listen',
@@ -235,6 +235,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'Settings → Security → Devices lists each sign-in in a compact row with the country and IP address it came from, and signing a device out is one small button, so a sign-in you do not recognise is quick to spot and cut off.',
+          'API tokens and the MCP address copy from a button inside the field, so a new token fits on one line next to Dismiss.',
           'Help → Feedback & support is the place to ask for more info or governing membership questions; messages show up in the board support inbox.',
           'Themes is colourful again: Dracula, Nord, Solarized, Everforest, Cotton Candy, YoRHa and the rest of the community palettes sit beside Tahti Blue and Gruvbox, so you can pick a look that matches your mood instead of a short dull list.',
           'Signing in on an artist page (yourname.tahti.live) stays on that site only, so a stolen cookie from one hostname cannot open your session on another. You may need to sign in once more on those pages after this update.',

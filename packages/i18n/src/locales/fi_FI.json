@@ -2116,7 +2116,9 @@
         "devicesRowNote": "Näe, missä olet kirjautuneena, ja kirjaa muut laitteet ulos.",
         "dataRowNote": "Lataa tietosi, hallitse estettyjä tilejä tai pyydä tilisi poistamista.",
         "twoFactorOnBadge": "Kaksivaiheinen käytössä",
-        "twoFactorOffBadge": "Kaksivaiheinen ei käytössä"
+        "twoFactorOffBadge": "Kaksivaiheinen ei käytössä",
+        "apiTokensMcpUrlAria": "MCP-palvelimen osoite",
+        "signOutDevice": "Kirjaa ulos {{device}}"
       },
       "channel": {
         "loadError": "Kanavaprofiilia ei voitu ladata",

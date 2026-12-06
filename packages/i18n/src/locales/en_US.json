@@ -2116,7 +2116,9 @@
         "devicesRowNote": "See where you're signed in and sign out other devices.",
         "dataRowNote": "Download your data, manage blocked accounts or ask to delete your account.",
         "twoFactorOnBadge": "Two-factor on",
-        "twoFactorOffBadge": "Two-factor off"
+        "twoFactorOffBadge": "Two-factor off",
+        "apiTokensMcpUrlAria": "MCP server address",
+        "signOutDevice": "Sign out {{device}}"
       },
       "channel": {
         "loadError": "Could not load your channel profile",
