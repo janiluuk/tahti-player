@@ -647,10 +647,11 @@ pub async fn library_organize_pick_destination(
     app: tauri::AppHandle,
 ) -> Result<Option<String>, String> {
     use tauri_plugin_dialog::DialogExt;
-    let picked =
-        tauri::async_runtime::spawn_blocking(move || super::folder_picker::blocking_pick_folder(app.dialog().file()))
-            .await
-            .map_err(|e| e.to_string())?;
+    let picked = tauri::async_runtime::spawn_blocking(move || {
+        super::folder_picker::blocking_pick_folder(app.dialog().file())
+    })
+    .await
+    .map_err(|e| e.to_string())?;
     Ok(picked
         .and_then(|p| p.into_path().ok())
         .map(|p| p.to_string_lossy().into_owned()))

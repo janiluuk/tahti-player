@@ -52,8 +52,14 @@ fn release_filename() -> &'static str {
     }
     #[cfg(not(any(
         target_os = "macos",
-        all(target_os = "linux", any(target_arch = "x86_64", target_arch = "aarch64")),
-        all(target_os = "windows", any(target_arch = "x86_64", target_arch = "aarch64"))
+        all(
+            target_os = "linux",
+            any(target_arch = "x86_64", target_arch = "aarch64")
+        ),
+        all(
+            target_os = "windows",
+            any(target_arch = "x86_64", target_arch = "aarch64")
+        )
     )))]
     {
         ""
@@ -83,8 +89,14 @@ fn binary_name() -> &'static str {
     }
     #[cfg(not(any(
         target_os = "macos",
-        all(target_os = "linux", any(target_arch = "x86_64", target_arch = "aarch64")),
-        all(target_os = "windows", any(target_arch = "x86_64", target_arch = "aarch64"))
+        all(
+            target_os = "linux",
+            any(target_arch = "x86_64", target_arch = "aarch64")
+        ),
+        all(
+            target_os = "windows",
+            any(target_arch = "x86_64", target_arch = "aarch64")
+        )
     )))]
     {
         ""
