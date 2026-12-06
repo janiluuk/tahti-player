@@ -223,6 +223,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'Admin → Storage shows how much space, traffic and requests each storage backend uses: our own media servers (cdn.tahti.live and tahti.local) and Cloudflare R2 with 30 days of requests and an estimated monthly bill, so the board can watch costs and disk room before they become a problem.',
           'Admin → Inbox opens on Mail: the board can read and reply to the shared support mailbox (hello@, support@ and the other contact aliases) without leaving Tahti.',
           'Appeals against download flags have their own Inbox queue: start a review, uphold or keep the flag, and the artist is told with your note. A new appeal notifies the board.',
           'The board can hide an imported city event that doesn’t belong on Tahti straight from its page (the nightly import won’t bring it back), and can run the import on demand from Discover → Events.',
