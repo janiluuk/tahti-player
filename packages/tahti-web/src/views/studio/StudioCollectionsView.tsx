@@ -388,6 +388,11 @@ export function StudioCollectionsView() {
                   }}
                   aria-label={t('studio:library.collectionStyle')}
                 />
+                {style === 'DJ_SET_SERIES' ? (
+                  <p className="text-foreground-secondary text-xs">
+                    {t('studio:library.djSetSeriesHint')}
+                  </p>
+                ) : null}
                 {style === 'ALBUM' || style === 'EP' ? (
                   <div className="grid gap-3 sm:grid-cols-2">
                     <Input
@@ -457,7 +462,10 @@ export function StudioCollectionsView() {
           </Dialog.Root>
 
           <StudioPanel>
-            <div className="mb-4 flex flex-col gap-3">
+            <div
+              className="border-border bg-background/40 mb-4 flex flex-col gap-3 rounded-lg border p-3 sm:p-4"
+              data-testid="collection-filters"
+            >
               <FilterBar
                 searchValue={query}
                 onSearchChange={setQuery}

@@ -11,6 +11,10 @@ export function TahtiMemberBadge({ isMember }: { isMember?: boolean | null }) {
     return null;
   }
   const label = t('artistProfile.tahtiMember');
+  const short = t('artistProfile.memberShort').trim();
+  if (!short) {
+    return null;
+  }
   return (
     <Tooltip content={label} side="top" wrapperClassName="inline-flex">
       <Badge
@@ -21,7 +25,7 @@ export function TahtiMemberBadge({ isMember }: { isMember?: boolean | null }) {
         data-testid="tahti-member-badge"
       >
         <CheckIcon size={12} strokeWidth={3} aria-hidden />
-        <span className="ml-1">{t('artistProfile.memberShort')}</span>
+        <span className="ml-1">{short}</span>
       </Badge>
     </Tooltip>
   );

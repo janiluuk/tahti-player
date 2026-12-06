@@ -178,8 +178,11 @@ Related coverage: `QueuePanel.virtual.test.tsx` (5k mount bound) and Storybook
 ### Storybook play tests (headless Chromium)
 
 The Storybook Vitest project can drop its browser connection after many story
-files in one session (~90s of reload churn). **Locally**, run at most **~60
-story files per invocation** and bisect when a chunk fails:
+files in one session (~90s of reload churn). Leaf notes:
+[`docs/todo/storybook-play-runner-disconnect.md`](../todo/storybook-play-runner-disconnect.md)
+— mitigation is chunked runs (below); do not chase a single-session fix.
+**Locally**, run at most **~60 story files per invocation** and bisect when a
+chunk fails:
 
 ```bash
 cd packages/storybook

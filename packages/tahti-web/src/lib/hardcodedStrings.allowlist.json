@@ -264,7 +264,6 @@
     "Waveform bars"
   ],
   "api/channel-embeds.ts": ["Night Drive"],
-  "api/channel-provision.ts": ["Provision failed (${res.status})"],
   "api/channel-schedule.ts": [
     "Every Friday night",
     "Night Drive Sessions",
@@ -306,7 +305,6 @@
     "Thank you - 15000+ listens and 2000+ downloads"
   ],
   "api/disco-widgets.ts": ["Disco-widgets are unavailable in mock mode"],
-  "api/discord-bot.ts": ["Restart failed (${res.status})"],
   "api/discover.ts": [
     "Favorites vault",
     "Hand-picked highlights from the archive.",

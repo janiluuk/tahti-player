@@ -80,3 +80,21 @@ export const Empty: Story = {
     ).not.toBeInTheDocument();
   },
 };
+
+/** Gallery API missing or not yet deployed — same as empty; client stays quiet. */
+export const MissingApi: Story = {
+  args: { images: null },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'When the event gallery API is absent the client passes null/undefined images; the section stays hidden (no broken empty chrome).',
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    await expect(
+      within(canvasElement).queryByTestId('event-gallery'),
+    ).not.toBeInTheDocument();
+  },
+};

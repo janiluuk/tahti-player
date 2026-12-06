@@ -1,7 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { webT } from '../lib/webT';
-import { apiBase } from './http';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -9,6 +8,7 @@ import {
   mockFallbackMeta,
   type FetchMeta,
 } from './mode';
+import { requestJson, RequestJsonError } from './request-json';
 
 export type DiscordBotSettings = {
   clientId: string;
@@ -27,39 +27,23 @@ function mockSettings(): DiscordBotSettings {
 }
 
 async function getJson<T>(path: string): Promise<T> {
-  const res = await fetch(`${apiBase()}${path}`, {
-    credentials: 'include',
-    headers: { Accept: 'application/json' },
-  });
-  if (!res.ok) {
-    throw new Error(`${path} → ${res.status}`);
-  }
-  return (await res.json()) as T;
+  const { data } = await requestJson<T>(path);
+  return data;
 }
 
 async function sendJson<T>(path: string, body: unknown): Promise<T> {
-  const res = await fetch(`${apiBase()}${path}`, {
-    method: 'PUT',
-    credentials: 'include',
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) {
-    let detail = `${path} → ${res.status}`;
-    try {
-      const errBody = (await res.json()) as { error?: string };
-      if (errBody.error) {
-        detail = errBody.error;
-      }
-    } catch {
-      // ignore
+  try {
+    const { data } = await requestJson<T>(path, {
+      method: 'PUT',
+      body: JSON.stringify(body),
+    });
+    return data;
+  } catch (err) {
+    if (err instanceof RequestJsonError) {
+      throw new Error(err.message, { cause: err });
     }
-    throw new Error(detail);
+    throw err;
   }
-  return (await res.json()) as T;
 }
 
 export async function fetchDiscordBotSettings(): Promise<{
@@ -134,25 +118,12 @@ export async function restartDiscordBot(): Promise<
     return { ok: true };
   }
   try {
-    const res = await fetch(`${apiBase()}/api/admin/discord-bot/restart`, {
-      method: 'POST',
-      credentials: 'include',
-      headers: { Accept: 'application/json' },
-    });
-    if (!res.ok) {
-      let detail = `Restart failed (${res.status})`;
-      try {
-        const body = (await res.json()) as { error?: string };
-        if (body.error) {
-          detail = body.error;
-        }
-      } catch {
-        // ignore
-      }
-      return { ok: false, error: detail };
-    }
+    await requestJson('/api/admin/discord-bot/restart', { method: 'POST' });
     return { ok: true };
   } catch (err) {
+    if (err instanceof RequestJsonError) {
+      return { ok: false, error: err.message };
+    }
     return {
       ok: false,
       error:

@@ -2639,8 +2639,6 @@
     "estimateNote": "Listahinnat ilmaisosuuden jälkeen"
   },
   "adminPlugins": {
-    "title": "Lisäosat (katalogi)",
-    "description": "Vain lukuoikeus: markkinapaikan katalogi ja mitkä discovery-lisäosat tässä asennuksessa jo on. Asennus, käyttöönotto ja asetukset ovat toistaiseksi muualla.",
     "openRegistry": "Avaa rekisteri",
     "refresh": "Päivitä",
     "loading": "Ladataan lisäosia…",

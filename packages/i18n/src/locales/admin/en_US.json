@@ -2639,8 +2639,6 @@
     "estimateNote": "List prices after the free tier"
   },
   "adminPlugins": {
-    "title": "Plugins",
-    "description": "Read-only marketplace catalog and which discovery add-ons this install already has. Install, enable and configure stay elsewhere for now.",
     "openRegistry": "Open registry",
     "refresh": "Refresh",
     "loading": "Loading plugins…",

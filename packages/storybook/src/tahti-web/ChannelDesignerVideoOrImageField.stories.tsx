@@ -11,7 +11,8 @@ import { expect, fn, userEvent, within } from 'storybook/test';
  * `disabled` while a save is in flight.
  *
  * Missing states: an actual video preview (needs a real object URL, not
- * mockable in Storybook), YouTube-URL preview.
+ * mockable in Storybook), YouTube-URL preview. Upload-in-flight:
+ * `Uploading` (disabled + pending file name).
  */
 const meta: Meta<typeof VideoOrImageField> = {
   title: 'Tahti/Channel/Designer/VideoOrImageField',
@@ -108,6 +109,20 @@ export const BackdropWithPreview: Story = {
 export const DisabledWhileSaving: Story = {
   name: 'Disabled (save in flight)',
   args: { variant: 'backdrop', disabled: true },
+  play: async ({ canvasElement }) => {
+    await expect(
+      within(canvasElement).getByLabelText('Choose a video or image'),
+    ).toBeDisabled();
+  },
+};
+
+export const Uploading: Story = {
+  name: 'Video-loop upload progress (disabled)',
+  args: {
+    variant: 'compact',
+    disabled: true,
+    pendingFile: new File(['x'], 'loop.mp4', { type: 'video/mp4' }),
+  },
   play: async ({ canvasElement }) => {
     await expect(
       within(canvasElement).getByLabelText('Choose a video or image'),

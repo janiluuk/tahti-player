@@ -22,10 +22,10 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 
 1. [x] `signup-terms-consent-decision` — linked Terms + Privacy sentence (no checkbox); DECISIONS 2026-12-06
 2. [x] `signup-account-kind-decision` — Join is listener-default email+password; artist channel later (DECISIONS 2026-12-06; API channel-on-register follow-up remains)
-3. [ ] `radio-station-programming-decision` — schedule model for RADIO channels beyond `tahti-radio`
-4. [ ] `multitrack-render-scope-decision` — server ffmpeg vs client export for theDAW multitrack
+3. [x] `radio-station-programming-decision` — deferred DECISIONS 2026-12-06 (owner pick)
+4. [x] `multitrack-render-scope-decision` — deferred DECISIONS 2026-12-06 (owner pick)
 5. [x] `theme-submit-registry-pr-prep` — GitHub App/PAT dry-run for theme → `tahti-registry` PR (secret left for owner)
-6. [ ] `backdrop-replaced-originals-decision` — delete replaced backdrop-video originals or keep
+6. [x] `backdrop-replaced-originals-decision` — deferred DECISIONS 2026-12-06 (owner pick)
 7. [x] `download-grants-retention-design` — grant-year guard + rollup order in `../tahti-org/docs/technical/listen-event-retention.md`
 8. [x] `signup-guided-steps-retire` — drop consolidated signup profile/broadcast lines from FEATURES docs
 
@@ -52,7 +52,7 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 21. [x] `api-cache-headers-audit` — Cache-Control on remaining public GETs (channels, profile, track; tahti-org#1208)
 22. [~] `presigned-cover-cache-stability` — code behind `MINIO_PUBLIC_COLLECTION_COVERS=1` (org `public-collection-cover-urls`); left: enable on prod + migrate legacy keys
 23. [x] `profile-json-slimming` — omit peaks on profile tracks (tahti-org#1210; ~60% of yaniho JSON)
-24. [ ] `i18n-web-namespace-split-listen-admin` — split en `web` for Listen / Discover / Admin (after Studio Fans)
+24. [x] `i18n-web-namespace-split-listen-admin` — beachheads in next-50h; residual moves in next-50i
 25. [x] `bundle-budget-ratchet-blocking` — ratchet `check-bundle-budget.mjs` toward current gzip; report LazyMotion size
 26. [x] `home-dom-size-guard` — node-count guard on home DOM (New tracks / Trending)
 27. [~] `cdn-cache-control-immutable` — Caddyfile + `ops/cdn-cache-control.md` ready; live edge is openresty (apply snippet + `assert-cdn-cache-control.sh`)
@@ -77,10 +77,10 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 
 ## G. Studio / Listen
 
-40. [ ] `radio-station-calendar-api` — per-station programme calendar (after programming decision)
-41. [ ] `listening-party-playout-spec` — playout spec + mock UI after digital-only v1
+40. [x] `radio-station-calendar-api` — blocked on programming decision (DECISIONS 2026-12-06); do not build yet
+41. [x] `listening-party-playout-spec` — deferred until after real-API party check + product call
 42. [x] `studio-first-run-checklist-steps` — first-run Studio card: profile, first track, go live
-43. [ ] `listen-event-retention-sweep-dry-run` — 90-day ListenEvent/Session sweep (dry-run; Download later)
+43. [~] `listen-event-retention-sweep-dry-run` — dry wrap in next-50i; prod apply stays ops
 
 ## H. Desktop
 

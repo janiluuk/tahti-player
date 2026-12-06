@@ -344,16 +344,21 @@ export function StudioReleasesView() {
               />
             ) : (
               <>
-                <FilterBar
-                  className="mb-4 max-w-sm"
-                  searchValue={query}
-                  onSearchChange={setQuery}
-                  searchLabel={t('studio:studioReleases.searchAria')}
-                  searchPlaceholder={t(
-                    'studio:studioReleases.searchPlaceholder',
-                  )}
-                  searchTone="secondary"
-                />
+                <div
+                  className="border-border bg-background/40 mb-4 flex flex-col gap-3 rounded-lg border p-3 sm:p-4"
+                  data-testid="release-filters"
+                >
+                  <FilterBar
+                    className="max-w-sm"
+                    searchValue={query}
+                    onSearchChange={setQuery}
+                    searchLabel={t('studio:studioReleases.searchAria')}
+                    searchPlaceholder={t(
+                      'studio:studioReleases.searchPlaceholder',
+                    )}
+                    searchTone="secondary"
+                  />
+                </div>
                 {filteredReleases.length === 0 ? (
                   <PageEmpty
                     title={t('studio:studioReleases.noMatch', {

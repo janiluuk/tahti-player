@@ -33,7 +33,7 @@ Org half: `../tahti-org` branch `feat/next-40-slices`, tracked in its `docs/todo
 
 ## D. Waveform
 
-15. [ ] `desktop-peaks-waveform-embed`
+15. [x] `desktop-peaks-waveform-embed` — deferred DECISIONS 2026-10-21 (wavesurfer desktop)
 
 ## E. Auth / CSRF / HLS
 
