@@ -35,8 +35,8 @@ Three directions on a canvas for the user to pick: https://claude.ai/artifact/UV
 All three hide empty sections and empty playlists.
 
 Live bugs seen on https://tahti.live/channel/yaniho (desktop, 2026-12-05):
-- [ ] Empty pill badge next to the channel name.
+- [x] Empty pill badge next to the channel name (Member short label guard; next-50i).
 - [ ] "No tracks hosted on Tahti" and "No releases yet" while the artist has tracks (latest-tracks API lists them) and albums (Mute8 LP).
-- [ ] Player bar: "Station unavailable · Server error (HTTP 403)".
+- [x] Player bar: "Station unavailable · Server error (HTTP 403)" → friendly forbidden copy (next-50i).
 - [ ] Public playlists include empty ("0 items") ones and a numeric name ("249276-9675121").
-- [ ] "No upcoming shows booked." empty block at the bottom.
+- [x] "No upcoming shows booked." empty block at the bottom (ChannelUpcomingShows returns null; next-50i).

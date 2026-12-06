@@ -2708,7 +2708,8 @@
     "visibilityPrivate": "Private — only you",
     "visibilityPublic": "Public",
     "visibilityUnlisted": "Unlisted — direct link only",
-    "yearFilter": "Upload year"
+    "yearFilter": "Upload year",
+    "djSetSeriesHint": "A DJ set series groups mix recordings. Tracks you add keep the DJ set type."
   },
   "toasts": {
     "addTextOrNoneEffect": "Add some text or pick \"None\" as the effect.",

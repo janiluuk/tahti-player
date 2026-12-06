@@ -16,7 +16,7 @@ Add more variations to the visualizations. The 3D ones work well, so make a few 
 
 ## To do
 
-- [ ] Pick 3-4 new 3D presets that look clearly different from the current ones (ideas: tunnel / wormhole flythrough, terrain or wireframe landscape driven by the spectrum, orbiting rings / planet, instanced cube field that pulses on beats). Confirm the list with the user before building all of them.
+- [x] Pick 3-4 new 3D presets that look clearly different from the current ones. Confirmed 2026-12-05: tunnel flythrough, orbiting rings (planet), instanced cube field (wireframe terrain dropped).
 - [ ] Each new preset: entry in `index.ts` + `meta.ts`, reduced-motion behaviour, a test like `waveformBars.test.ts` where logic is testable, and a Storybook story.
 - [ ] Check performance on a mid-range phone (frame time) before shipping.
 

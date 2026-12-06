@@ -33,6 +33,8 @@
     "lint": "turbo lint",
     "check:file-size": "pnpm tahti-ops check size",
     "check:i18n-unused": "node packages/i18n/scripts/report-unused-web-keys.mjs",
+    "check:hcaptcha-env": "node packages/tahti-web/scripts/check-hcaptcha-env.mjs",
+    "check:journey-walltime": "node packages/tahti-web/scripts/check-journey-walltime.mjs",
     "check:guards": "node scripts/generate-storybook-surfaces.mjs --check && pnpm check:file-size",
     "storybook:surfaces": "node scripts/generate-storybook-surfaces.mjs",
     "lint:fix": "turbo lint:fix",

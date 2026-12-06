@@ -19,6 +19,9 @@ const HTTP_ERROR_MIN = 400;
 export function streamFailureLabel(failure: StreamFailure): string {
   switch (failure.reason) {
     case 'http':
+      if (failure.status === 403) {
+        return i18n.t('web:streamFailure.forbiddenLabel');
+      }
       return failure.status
         ? i18n.t('web:streamFailure.httpLabelStatus', {
             status: failure.status,
@@ -37,6 +40,9 @@ export function streamFailureLabel(failure: StreamFailure): string {
 export function streamFailureDescription(failure: StreamFailure): string {
   switch (failure.reason) {
     case 'http':
+      if (failure.status === 403) {
+        return i18n.t('web:streamFailure.forbiddenDescription');
+      }
       return failure.status
         ? i18n.t('web:streamFailure.httpDescriptionStatus', {
             status: failure.status,

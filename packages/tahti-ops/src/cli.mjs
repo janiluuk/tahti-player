@@ -13,12 +13,16 @@ import {
   runCheckCiMaster,
 } from './commands/check-ci-master.mjs';
 import { runCheckCi } from './commands/check-ci.mjs';
+import { checkCsrfMode } from './commands/check-csrf-mode.mjs';
+import { checkGrafanaHost } from './commands/check-grafana-host.mjs';
+import { checkListenEventRetention } from './commands/check-listen-event-retention.mjs';
 import {
   DEFAULT_DOMAIN as MAIL_DNS_DOMAIN,
   DEFAULT_SELECTORS as MAIL_DNS_SELECTORS,
   runCheckMailDns,
 } from './commands/check-mail-dns.mjs';
 import { runCheckProdReadiness } from './commands/check-prod-readiness.mjs';
+import { checkPublicCovers } from './commands/check-public-covers.mjs';
 import {
   BASELINE_FILE,
   LINE_LIMIT,
@@ -533,6 +537,39 @@ on cdn.tahti.live without needing a browser session.`,
       args.push(...positionals);
       return checkCdnCors(args);
     },
+  },
+  {
+    path: ['check', 'listen-event-retention'],
+    usage: 'tahti-ops check listen-event-retention [--dry-run|--apply]',
+    summary:
+      'Dry report for ListenEvent/Session 90-day retention (no DB apply)',
+    allowEmpty: true,
+    passthrough: true,
+    run: (_parsed, argv) => checkListenEventRetention(argv),
+  },
+  {
+    path: ['check', 'csrf-mode'],
+    usage: 'tahti-ops check csrf-mode [--dry-run]',
+    summary: 'Report CSRF / cookie-session flags from env examples and docs',
+    allowEmpty: true,
+    passthrough: true,
+    run: (_parsed, argv) => checkCsrfMode(argv),
+  },
+  {
+    path: ['check', 'public-covers'],
+    usage: 'tahti-ops check public-covers [--dry-run|--apply]',
+    summary: 'Dry guidance for collections still on presigned cover URLs',
+    allowEmpty: true,
+    passthrough: true,
+    run: (_parsed, argv) => checkPublicCovers(argv),
+  },
+  {
+    path: ['check', 'grafana-host'],
+    usage: 'tahti-ops check grafana-host [--url=<url>] [--dry-run]',
+    summary: 'HTTP probe grafana.tahti.live (documents 502; does not fix host)',
+    allowEmpty: true,
+    passthrough: true,
+    run: (_parsed, argv) => checkGrafanaHost(argv),
   },
   {
     path: ['check', 'prod-readiness'],

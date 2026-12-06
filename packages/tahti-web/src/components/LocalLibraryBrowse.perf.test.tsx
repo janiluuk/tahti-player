@@ -106,6 +106,14 @@ describe('LocalLibraryBrowse release facet scroll harness', () => {
       .map((start, index) => start - frameStarts[index]!);
     expect(Math.max(0, ...intervals)).toBeLessThanOrEqual(MAX_FRAME_MS);
 
+    await act(async () => {
+      list.scrollTop = 12_000;
+      list.dispatchEvent(new Event('scroll'));
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    });
+    expect(mounted()).toBeLessThan(MAX_MOUNTED_ROWS);
+    expect(screen.queryByText('Artist 0')).toBeNull();
+
     raf.mockRestore();
     vi.mocked(performance.now).mockRestore();
   });

@@ -21,10 +21,10 @@
 
 | Surface | Finding |
 | --- | --- |
-| Studio → Releases | Type/status often as pill rows; same multiselect + bordered filter bar pattern. |
-| Studio → Clips / Radio | Filter chips and counts compete with primary actions; collapse secondary filters. |
-| Studio → Collections | Dense toolbars without a single containing surface; adopt `sound-filters` chrome. |
+| Studio → Releases | Done (next-50i): bordered `release-filters` FilterBar chrome. |
+| Studio → Clips / Radio | Clips (`StudioChannelClipsView`) has no secondary filter chip row — nothing to collapse (next-50i). |
+| Studio → Collections | Done (next-50i): bordered `collection-filters` FilterBar + DJ set series hint. |
 | Studio → Upload | Already focused; leave alone. |
 | Studio home | Stats strips + quick links feel separate cards; optional unify later. |
 
-Leftover: apply the same filter chrome to Releases (separate slice).
+Leftover: optional Studio home unify.

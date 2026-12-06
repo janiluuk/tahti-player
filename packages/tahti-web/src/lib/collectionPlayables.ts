@@ -5,14 +5,14 @@ import type {
 } from '../api/types';
 import { toEmbedPlaybackProvider } from './embedSrc';
 import { placeholderArtworkUrl } from './placeholderArt';
+import { preferPublicCoverUrl } from './preferPublicCoverUrl';
 
 function collectionSoundToPlayable(
   sound: NonNullable<PublicCollection['items'][number]['sound']>,
   col: PublicCollection,
 ): TahtiPlayable | null {
   const coverUrl =
-    sound.bannerUrl ??
-    col.coverUrl ??
+    preferPublicCoverUrl(sound.bannerUrl, col.coverUrl) ??
     placeholderArtworkUrl(`${col.slug}:${sound.id}`);
   if (sound.audioUrl) {
     return {

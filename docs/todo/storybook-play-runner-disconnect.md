@@ -2,6 +2,8 @@
 
 **Status:** partial
 
+Folded into [`docs/agent/TESTING.md`](../agent/TESTING.md) (chunked plays / census). Left: optional deeper census when someone has time; chunked runs stay the default.
+
 ## Problem
 
 A single `vitest --project storybook` browser session drops all its websockets about 70–97 seconds after Chromium starts, whatever story is running: "[vitest] Browser connection was closed while running tests". The run then stops. It reproduces locally on every run longer than that (`--no-file-parallelism`, or the full suite) and on master. On CI it shows up as the occasional "browser crashed" shard, when a shard runs longer than ~90s.
