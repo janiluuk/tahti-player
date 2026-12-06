@@ -23,6 +23,7 @@ import {
 import { useState } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
+import { withMotionAllowed } from '../_lib/motion';
 import { withTahtiRouter } from './_lib/decorators';
 import { selectTab } from './_lib/play';
 
@@ -74,7 +75,9 @@ function DemoWidget({
   playing = false,
   expanded = true,
   canEditPlaylist = false,
+  currentTitle = 'Aurora Drift',
 }: {
+  currentTitle?: string;
   online?: boolean;
   playing?: boolean;
   expanded?: boolean;
@@ -102,7 +105,7 @@ function DemoWidget({
           <RadioNowPlayingOverlay
             label="Now playing"
             current={{
-              title: 'Aurora Drift',
+              title: currentTitle,
               subtitle: 'Northern Lights',
               artworkUrl: 'https://picsum.photos/seed/polar/400/400',
             }}
@@ -229,6 +232,22 @@ export const OnAir: Story = {
     await waitFor(
       () => expect(canvas.getByTestId('radio-up-next-rotation')).toBeVisible(),
       { timeout: 5_000 },
+    );
+  },
+};
+
+export const LongTitleMarquee: Story = {
+  decorators: [withMotionAllowed],
+  render: () => (
+    <DemoWidget currentTitle="Aurora Drift (Extended Night Transit Mix for the Long Northern Winter)" />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() =>
+      expect(canvas.getByTestId('radio-now-playing-title')).toHaveAttribute(
+        'data-marquee',
+        'scrolling',
+      ),
     );
   },
 };

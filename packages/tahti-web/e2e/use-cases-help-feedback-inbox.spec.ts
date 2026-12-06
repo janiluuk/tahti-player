@@ -24,5 +24,5 @@ test('help feedback form lands in the admin support inbox', async ({
 
   await page.goto('/admin/moderation/support');
   await acknowledgeGuidelines(page);
-  await expect(page.getByRole('main').getByText(subject)).toBeVisible();
+  await expect(page.getByRole('main').getByText(subject).first()).toBeVisible();
 });

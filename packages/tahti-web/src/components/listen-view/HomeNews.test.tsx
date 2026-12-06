@@ -1,6 +1,8 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { i18n } from '@tahti-player/i18n';
 
 import * as client from '../../api/client';
 import { renderWithRouter } from '../../test/renderWithRouter';
@@ -15,6 +17,24 @@ const post = (id: string, headline: string, publishedAt: string) => ({
 });
 
 describe('HomeNews', () => {
+  afterEach(async () => {
+    await i18n.changeLanguage('en_US');
+  });
+
+  it('titles the row in Finnish when the app is in Finnish', async () => {
+    await i18n.changeLanguage('fi_FI');
+    vi.spyOn(client, 'fetchAnnouncements').mockResolvedValue({
+      data: [post('b', 'Beta is open', '2026-10-01T00:00:00.000Z')],
+      meta: { source: 'api' },
+    });
+
+    await renderWithRouter(<HomeNews />);
+
+    expect(
+      (await screen.findAllByText('Mitä täällä tapahtuu?')).length,
+    ).toBeGreaterThan(0);
+  });
+
   it('shows the newest posts first and links to all news', async () => {
     vi.spyOn(client, 'fetchAnnouncements').mockResolvedValue({
       data: [
