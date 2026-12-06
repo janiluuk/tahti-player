@@ -101,9 +101,10 @@ export function WaveformEditor({
     audioRef.current = element;
     setAudioEl(element);
   }, []);
+  const [simpleWaveform, setSimpleWaveform] = useState(false);
   const onWaveSurferFallback = useCallback(() => {
-    toast.error(t('studio:waveformEditor.wavesurferFailed'));
-  }, [t]);
+    setSimpleWaveform(true);
+  }, []);
 
   const { effectsBlocked } = useAudioPreviewGraph(audioRef, editList);
   const duration = editList.sourceDuration;
@@ -521,6 +522,14 @@ export function WaveformEditor({
             onFallback={onWaveSurferFallback}
           />
 
+          {simpleWaveform ? (
+            <p
+              className="text-foreground-secondary mt-2 text-xs"
+              data-testid="waveform-simple-note"
+            >
+              {t('studio:waveformEditor.wavesurferFailed')}
+            </p>
+          ) : null}
           <div className="text-foreground-secondary mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs">
             <span>
               <span ref={clockRef}>{formatClock(pausedAt, MS)}</span> /{' '}

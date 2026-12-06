@@ -319,7 +319,7 @@ export const MultitrackTimeline = ({
                 <Button
                   variant="plain"
                   size="flexible"
-                  className="inline-block rounded-none whitespace-normal active:scale-100"
+                  className="inline-flex size-7 items-center justify-center rounded-md whitespace-normal active:scale-100"
                   aria-label={t('multitrackTimelineLabels.removeName', {
                     name: track.name,
                   })}
@@ -339,7 +339,7 @@ export const MultitrackTimeline = ({
                 <Button
                   variant="plain"
                   size="flexible"
-                  className="inline-block rounded-none whitespace-normal active:scale-100"
+                  className="inline-flex size-7 items-center justify-center rounded-md whitespace-normal active:scale-100"
                   aria-label={t('multitrackTimelineLabels.moveNameUp', {
                     name: track.name,
                   })}
@@ -353,7 +353,7 @@ export const MultitrackTimeline = ({
                 <Button
                   variant="plain"
                   size="flexible"
-                  className="inline-block rounded-none whitespace-normal active:scale-100"
+                  className="inline-flex size-7 items-center justify-center rounded-md whitespace-normal active:scale-100"
                   aria-label={t('multitrackTimelineLabels.moveNameDown', {
                     name: track.name,
                   })}
@@ -367,7 +367,7 @@ export const MultitrackTimeline = ({
                 <Button
                   variant="plain"
                   size="flexible"
-                  className="inline-block rounded-none whitespace-normal active:scale-100"
+                  className="inline-flex size-7 items-center justify-center rounded-md whitespace-normal active:scale-100"
                   aria-label={
                     track.muted
                       ? t('multitrackTimelineStates.unmuteItem', {
@@ -401,8 +401,8 @@ export const MultitrackTimeline = ({
                   }
                   className={
                     track.solo
-                      ? 'text-accent-yellow-strong inline-block rounded-none font-bold whitespace-normal active:scale-100'
-                      : ''
+                      ? 'text-accent-yellow-strong inline-flex size-7 items-center justify-center rounded-md font-bold whitespace-normal active:scale-100'
+                      : 'inline-flex size-7 items-center justify-center rounded-md whitespace-normal active:scale-100'
                   }
                   onClick={() =>
                     onChange(toggleTimelineTrack(value, track.id, 'solo'))
@@ -413,7 +413,7 @@ export const MultitrackTimeline = ({
                 <Button
                   variant="plain"
                   size="flexible"
-                  className="inline-block rounded-none whitespace-normal active:scale-100"
+                  className="inline-flex size-7 items-center justify-center rounded-md whitespace-normal active:scale-100"
                   aria-label={t('multitrackTimelineLabels.lowerGainForName', {
                     name: track.name,
                   })}
@@ -433,7 +433,7 @@ export const MultitrackTimeline = ({
                 <Button
                   variant="plain"
                   size="flexible"
-                  className="inline-block rounded-none whitespace-normal active:scale-100"
+                  className="inline-flex size-7 items-center justify-center rounded-md whitespace-normal active:scale-100"
                   aria-label={t('multitrackTimelineLabels.raiseGainForName', {
                     name: track.name,
                   })}

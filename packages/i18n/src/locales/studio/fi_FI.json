@@ -691,7 +691,7 @@
   },
   "waveformEditor": {
     "effectsArenTHeardIn": "Efektit eivät vielä kuulu tässä esikuuntelussa: tiedoston palvelin ei salli selaimen käsitellä sitä. Kuulet sen käsittelemättömänä, kunnes editorilla on oma kopio; renderöinnit käyttävät silti kaikkia efektejä.",
-    "wavesurferFailed": "Yksityiskohtaista aaltomuotoa ei voitu käynnistää tässä selaimessa. Lataa editori uudelleen."
+    "wavesurferFailed": "Näytetään yksinkertainen aaltomuoto: tarkempaa ei saatu käyntiin tässä selaimessa. Muokkaus toimii samalla tavalla."
   },
   "scheduleAnalytics": {
     "broadcastAnalytics": "Lähetysten analytiikka",
@@ -725,7 +725,8 @@
     "editor": "Editori",
     "timeline": "Aikajana",
     "arrangeNativeArchiveClipsInto": "Järjestä arkiston leikkeet rikkomattomaksi moniraitaistunnoksi.",
-    "session": "Istunto"
+    "session": "Istunto",
+    "noSound": "Ei mitään"
   },
   "playsTab": {
     "anonymizedCountriesFromChannelListening": "Anonymisoidut maat kanavan kuuntelusta ja latauksista.",
@@ -1275,7 +1276,8 @@
   },
   "studioEditorProjectViewStates": {
     "saveFailed": "Tallennus epäonnistui",
-    "saved": "Tallennettu"
+    "saved": "Tallennettu",
+    "saving": "Tallennetaan…"
   },
   "studioMasteringViewStates": {
     "chooseAnotherFile": "Valitse toinen tiedosto",
@@ -1596,7 +1598,7 @@
     "renderStartedLive": "Renderöinti aloitettu. Versio {{versionId}} julkaistaan, {{status}}.",
     "savedAsNewRevision": "Tallennettu uutena versiona: {{versionId}}, {{status}}. Nykyiseen julkaistuun versioon ei kosketa; aktivoi uusi versio versiohistoriasta, kun olet valmis.",
     "proEditor": "Pro-editori",
-    "capabilityNotice": "Trimmaustila käyttää luonnos- ja renderöintiputkea. Moniraitatila tuo theDAW:n selainräkin ja live-mikserin; miksaus tiedostoksi lataa WAV-tiedoston, jonka voit liittää versioksi renderöinnin jälkeen.",
+    "capabilityNotice": "Trimmaus / efektit muokkaa tätä kappaletta ja renderöi uuden version; nykyinen versio pysyy kuultavana, kunnes uusi on valmis. Moniraita kerrostaa stemmejä ja klippejä ja vie WAV-tiedoston, jonka voit lisätä versioksi.",
     "bounceUploaded": "Miksaus ladattu versioksi {{number}}.",
     "bounceUploadedStatus": "Miksaus ladattu versioksi {{number}} ({{status}}).",
     "sessionSynced": "Istunto synkronoitu editoriprojekteihin (sovituksen metatiedot). Efektit ja ääni pysyvät tässä selaimessa (OPFS).",
@@ -2928,7 +2930,8 @@
     "loadingSources": "Ladataan lähteitä…",
     "loadingStreamSettings": "Ladataan lähetysasetuksia…",
     "loadingStripe": "Ladataan Stripeä…",
-    "openingChannelSetup": "Avataan kanavan asetuksia…"
+    "openingChannelSetup": "Avataan kanavan asetuksia…",
+    "projectLoadFailed": "Projektia ei voitu avata"
   },
   "studioStringsBatch38": {
     "archiveUnavailable": "Arkiston lähde ei ole saatavilla.",
