@@ -1,6 +1,6 @@
 # Android APK: keystore and first signed run
 
-**Status:** blocked
+**Status:** partial
 
 Slice 33 of [next-40.md](next-40.md). Kind: ops. Parent: [android-apk-release.md](android-apk-release.md).
 
@@ -44,3 +44,10 @@ Still red (user asked to fix it). A new password is in the local repo-root `.env
 - [ ] Replace all four secrets from that one source: `base64 -w0 tahti-release.jks | gh secret set ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` and `ANDROID_KEY_PASSWORD` (same value), `ANDROID_KEY_ALIAS=tahti`.
 Shipped in Next 30k: the workflow checks the keystore opens (`keytool -list`) right after decoding it, so a mismatch fails in seconds instead of after the 29-minute build.
 - [ ] `android-actions/setup-android@v3` runs on deprecated Node 20; bump when a Node 24 release exists.
+
+## 2026-12-06 next-50m (user: "make the android build work in CI")
+
+- New keystore generated from the `.env` password: `~/.tahti-android/tahti-release.p12` (PKCS12, alias `tahti`, RSA 4096, CN=Tahti, 10000 days) on the maintainer machine, outside git. **User keeps a backup.**
+- Replacing the four secrets was refused by the agent's permission guard; the user runs it once (see the next-50m map, slice 1).
+- **Android APK** can now be dispatched without a tag (newest `player@X.Y.Z`): `gh workflow run release-android.yml -R janiluuk/tahti-player -f publish=false`.
+- [ ] User: set the four secrets from `~/.tahti-android/tahti-release.p12`, rerun with `publish=false`, then set `ANDROID_RELEASES_ENABLED=true`.

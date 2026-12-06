@@ -7249,3 +7249,10 @@ User request. Discover → Events gets a Region select (All of Finland + the 19 
 - Event page: the blurred banner backdrop fills the top of the page and fades in per event, prev / next arrows sit on the banner edges with an "Event n of m" pill, and the switch eases over 0.45 s.
 - Discover → Events: a Today range and a Map view (Leaflet + OpenStreetMap tiles, lazy-loaded with the view). Pins are per town, from `lib/finlandPlaceCoords.json` (geocoded once from the region place list); events with no known town are counted under the map. Exact venue pins need event responses to carry venue latitude / longitude (tahti-org).
 - Audio editor audit closed: cdn.tahti.live answers CORS (GET, Range, preflight), so the effects preview and waveform work on real files.
+
+## 2026-12-06 — Next 50l + 50m: Help feedback, DJ set series, tagless releases (0.0.549 → 0.0.551)
+
+- 50l (#2306): Finnish "Mitä täällä tapahtuu?", news covers + governing-members post, Help Center feedback form into Admin Support, events idle advance, radio title marquee.
+- 50m: Help hub **Send feedback** button; Admin News cover thumbnails; Studio collection ⋮ **Mark as DJ set series** for playlists named like sets; `distribution`, `user-media`, `announcements`, `rss-feed` on shared `requestJson` (raw-fetch allowlist 46 → 42); `/help` + `/help/support` in the public axe suite; Finnish Home news test; long-title radio story.
+- Releases: Release Player and Android APK run on the newest `player@X.Y.Z` tag when dispatched without one; `tahti-ops release prepare` defaults to the next patch.
+- Android: new release keystore generated locally; the secrets swap is left to the user (map slice 1).
