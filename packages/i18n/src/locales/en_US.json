@@ -10492,6 +10492,9 @@
     "eventSource": {
       "helsinki": "City of Helsinki event calendar",
       "espoo": "City of Espoo event calendar",
+      "vantaa": "City of Vantaa event calendar",
+      "named": "{{name}} event calendar",
+      "artists": "Tahti artists",
       "other": "Imported listing",
       "note": "Listed from the {{source}}. Check times and tickets on the organiser's page.",
       "organiserPage": "Organiser's page",

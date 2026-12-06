@@ -11,7 +11,11 @@ test('Discover → Events filters by who posted it, city, and calendar view', as
   await expect(filters).toBeVisible();
   await expect(panel.getByTestId('discover-event-card').first()).toBeVisible();
 
-  const hosted = filters.getByRole('radiogroup', { name: 'Who posted it' });
+  await filters.getByTestId('discover-events-more-filters').click();
+  const extras = filters.getByTestId('discover-events-extra-filters');
+  await expect(extras).toBeVisible();
+
+  const hosted = extras.getByRole('radiogroup', { name: 'Who posted it' });
   await hosted.getByRole('radio', { name: 'Tahti artists' }).click();
   await expect(page).toHaveURL(/hosted=artists/);
   await expect(
@@ -29,7 +33,7 @@ test('Discover → Events filters by who posted it, city, and calendar view', as
   await hosted.getByRole('radio', { name: 'All', exact: true }).click();
   await expect(page).not.toHaveURL(/hosted=/);
 
-  await filters.getByRole('button', { name: 'City' }).click();
+  await extras.getByRole('button', { name: 'City' }).click();
   await page.getByRole('option', { name: 'Helsinki' }).click();
   await expect(page).toHaveURL(/city=Helsinki/);
   const cards = panel.getByTestId('discover-event-card');

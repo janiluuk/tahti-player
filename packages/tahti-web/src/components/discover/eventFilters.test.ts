@@ -135,21 +135,18 @@ describe('matchesQuery', () => {
 
 describe('filterEvents', () => {
   const events = [kaiku, garage, tavastia];
+  const allKinds = { ...DEFAULT_EVENTS_FILTERS, musicOnly: false };
 
   it('sorts soonest first, or newest first in the past view', () => {
     const ids = (past: boolean) =>
-      filterEvents(events, { ...DEFAULT_EVENTS_FILTERS, past }).map(
-        (row) => row.id,
-      );
+      filterEvents(events, { ...allKinds, past }).map((row) => row.id);
     expect(ids(false)).toEqual(['b', 'c', 'a']);
     expect(ids(true)).toEqual(['a', 'c', 'b']);
   });
 
   it('applies city, venue and text together', () => {
     const run = (patch: Partial<typeof DEFAULT_EVENTS_FILTERS>) =>
-      filterEvents(events, { ...DEFAULT_EVENTS_FILTERS, ...patch }).map(
-        (row) => row.id,
-      );
+      filterEvents(events, { ...allKinds, ...patch }).map((row) => row.id);
     expect(run({ city: 'helsinki' })).toEqual(['c', 'a']);
     expect(run({ city: 'Helsinki', venue: 'Kaiku' })).toEqual(['a']);
     expect(run({ q: 'club' })).toEqual(['c']);
@@ -163,14 +160,65 @@ describe('filterEvents', () => {
       event('y', { status: 'CANCELLED' }),
       event('z', { visibility: 'FANS' }),
     ];
+    expect(filterEvents(rows, allKinds).map((row) => row.id)).toEqual(['a']);
+  });
+
+  it('defaults to music-looking shows and keeps city listings', () => {
+    const lecture = event('lec', {
+      title: 'City planning workshop',
+      place: 'Library',
+      location: 'Helsinki',
+      startAt: '2030-06-04T18:00:00.000Z',
+    });
+    const listing = event('list', {
+      title: 'Open mic night',
+      importedFrom: 'linkedevents-helsinki',
+      startAt: '2030-06-05T18:00:00.000Z',
+    });
+    const rows = [kaiku, garage, tavastia, lecture, listing];
     expect(
       filterEvents(rows, DEFAULT_EVENTS_FILTERS).map((row) => row.id),
+    ).toEqual(['c', 'a', 'list']);
+    expect(
+      filterEvents(rows, { ...DEFAULT_EVENTS_FILTERS, musicOnly: false }).map(
+        (row) => row.id,
+      ),
+    ).toEqual(['b', 'c', 'a', 'lec', 'list']);
+  });
+
+  it('narrows to one calendar source', () => {
+    const listing = event('list', {
+      title: 'Club night',
+      importedFrom: 'linkedevents-vantaa',
+      startAt: '2030-06-05T18:00:00.000Z',
+    });
+    const rows = [kaiku, listing];
+    expect(
+      filterEvents(rows, {
+        ...DEFAULT_EVENTS_FILTERS,
+        musicOnly: false,
+        source: 'artists',
+      }).map((row) => row.id),
     ).toEqual(['a']);
+    expect(
+      filterEvents(rows, {
+        ...DEFAULT_EVENTS_FILTERS,
+        source: 'linkedevents-vantaa',
+      }).map((row) => row.id),
+    ).toEqual(['list']);
   });
 
   it('knows when a filter is active', () => {
     expect(hasActiveFilters(DEFAULT_EVENTS_FILTERS)).toBe(false);
     expect(hasActiveFilters({ city: '', venue: 'Kaiku', q: '' })).toBe(true);
+    expect(
+      hasActiveFilters({
+        city: '',
+        venue: '',
+        q: '',
+        musicOnly: false,
+      }),
+    ).toBe(true);
   });
 });
 
@@ -209,11 +257,15 @@ describe('URL search', () => {
       q: 'set',
       view: 'calendar' as const,
       hosted: 'listings' as const,
+      source: 'linkedevents-helsinki',
+      musicOnly: false,
     };
     expect(eventsFiltersFromSearch(eventsFiltersToSearch(filters))).toEqual(
       filters,
     );
     expect(eventsFiltersToSearch(filters).hosted).toBe('listings');
+    expect(eventsFiltersToSearch(filters).allEvents).toBe(true);
+    expect(eventsFiltersToSearch(filters).source).toBe('linkedevents-helsinki');
     expect(parseEventsSearch({ hosted: 'bots' })).toEqual({});
   });
 });

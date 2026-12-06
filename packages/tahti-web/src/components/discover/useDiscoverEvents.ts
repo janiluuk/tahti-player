@@ -8,6 +8,7 @@ import {
   type CalendarEvent,
 } from '../../api/event-calendar';
 import type { EventsHosted } from '../../lib/eventSource';
+import { sourceOptions } from '../../lib/eventSource';
 import { currentLocale } from '../../lib/locale';
 import {
   cityOptions,
@@ -16,6 +17,7 @@ import {
   eventsWindow,
   filterEvents,
   hasActiveFilters,
+  hasSecondaryFilters,
   regionOptions,
   venueOptions,
   type EventsFilters,
@@ -121,6 +123,10 @@ export function useDiscoverEvents(
     () => venueOptions(loaded ?? [], locale, current.city, current.venue),
     [loaded, locale, current.city, current.venue],
   );
+  const sources = useMemo(
+    () => sourceOptions(loaded ?? [], current.source),
+    [loaded, current.source],
+  );
   const visible = useMemo(
     () => filterEvents(loaded ?? [], current),
     [loaded, current],
@@ -134,9 +140,11 @@ export function useDiscoverEvents(
     cities,
     regions,
     venues,
+    sources,
     query,
     setQuery,
     filtered: hasActiveFilters(current),
+    secondaryOpen: hasSecondaryFilters(current),
     retry: () => setReloadKey((key) => key + 1),
     set: (patch: Partial<EventsFilters>) => change({ ...current, ...patch }),
     setRegion: (region: EventsFilters['region']) => {
@@ -172,6 +180,8 @@ export function useDiscoverEvents(
         venue: '',
         q: '',
         hosted: 'all',
+        source: '',
+        musicOnly: true,
       });
     },
   };

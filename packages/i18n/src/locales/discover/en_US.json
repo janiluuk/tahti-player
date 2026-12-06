@@ -98,7 +98,7 @@
     "viewList": "List",
     "viewCalendar": "Calendar",
     "noMatchTitle": "No events match these filters",
-    "noMatchDescription": "Try another city, venue or search.",
+    "noMatchDescription": "Try another city, venue, calendar or search — or include non-music events.",
     "clear": "Clear filters",
     "pastEmptyTitle": "No past events",
     "pastEmptyDescription": "Nothing happened in the last 92 days.",
@@ -107,7 +107,12 @@
     "hostedArtists": "Tahti artists",
     "hostedListings": "City listings",
     "region": "Region",
-    "allRegions": "All of Finland"
+    "allRegions": "All of Finland",
+    "source": "Calendar source",
+    "allSources": "All calendars",
+    "includeAllEvents": "Include non-music events",
+    "expandFilters": "More filters",
+    "collapseFilters": "Hide filters"
   },
   "discoverParties": {
     "startParty": "Start a party",
