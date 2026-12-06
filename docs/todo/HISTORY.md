@@ -1,3 +1,12 @@
+## 2026-12-06 — Next 30f: storage usage, audio editor audit, playlist covers (fold)
+
+- Admin → Storage "Storage servers and CDN" (#2287, tahti-org#1213): space, objects, traffic and requests per MinIO (cdn.tahti.live, tahti.local via `MINIO_USAGE_TARGETS`) from MinIO metrics, Cloudflare R2 size, 30-day Class A/B requests and a list-price estimate (`R2_ACCOUNT_ID` + `R2_API_TOKEN`, Account Analytics Read; both in prod `stack.env`).
+- tahti.local in monitoring (tahti-org#1211): Alloy log shipping and Dozzle agent on remote hosts, storage-mount panels and disk/probe alerts.
+- Channel items list hosted tracks even behind 50+ newer embeds (tahti-org#1212); channel empty blocks + Member pill landed via #2288 (#2284 superseded).
+- Audio editor audit (#2281): failed loads show Retry instead of a blank project that autosaved over the real one, no autosave on open, quiet simple-waveform note instead of an error toast, 28 px timeline controls, phone toolbar "More tools", timeline gain popover on phones, one "About this preview" disclosure. Finnish "Muokkain" → "Editori".
+- Library and Studio playlist covers open the playlist (#2281). Three 3D visualizer presets (#2282). Android build gates desktop-only plugins and folder pickers (#2283).
+- Fixed other open PRs on the way: #2285 had overwritten master's Listen connect / token-auth files with stale copies (restored; language import now uses `requestJson`), #2290 Trending Show more rendered nothing and Studio filter URL sync navigated away, #2280 unused i18n key.
+
 ## 2026-12-06 — Simple Join: listener default + verify poll (fold)
 
 From `register-listener-simple.md`. Join is email + password + confirm;
