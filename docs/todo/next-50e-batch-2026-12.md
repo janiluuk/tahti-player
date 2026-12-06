@@ -27,7 +27,7 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 
 ## B. E2E on the mock app
 
-9. [ ] `e2e-signup-resend-verify-journey` — login 403 → Resend, `/verify` manual code, expired-token Resend
+9. [x] `e2e-signup-resend-verify-journey` — login 403 → Resend, `/verify` manual code, expired-token Resend
 10. [ ] `e2e-signup-hcaptcha-stub-journey` — Join sends `hcaptchaToken` when sitekey set
 11. [ ] `e2e-upload-progress-cancel-journey` — progress, cancel, after-upload public/private card
 12. [ ] `e2e-listen-playlist-pick-journey` — signed-out / empty / failed-connect + `listenConnectReturn`
@@ -55,11 +55,11 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 
 ## E. i18n / accessibility
 
-28. [ ] `a11y-axe-public-pages` — axe for artist, track, release, event, party, embed
+28. [x] `a11y-axe-public-pages` — axe for artist, track, release, event, party, embed
 29. [ ] `a11y-reduced-motion-sweep` — living backdrop, title transitions, visualizers, backdrop video
 30. [ ] `a11y-dialog-focus-return` — shared focus-return assert for Auth / crop / playlist-pick dialogs
-31. [ ] `screen-reader-runbook-prep` — per-route checklist so the human SR pass fits in ~1h
-32. [ ] `i18n-fi-help-parity-test` — every Help / For artists key has Finnish (eases native review)
+31. [x] `screen-reader-runbook-prep` — per-route checklist so the human SR pass fits in ~1h
+32. [x] `i18n-fi-help-parity-test` — every Help / For artists key has Finnish (eases native review)
 
 ## F. Ops / DX
 
@@ -92,4 +92,4 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 
 ## J. Auth / security
 
-50. [ ] `raw-fetch-eslint-ban-new` — ban new API `fetch(`; allowlist existing (~200 cookie sites stop growing)
+50. [x] `raw-fetch-eslint-ban-new` — ban new API `fetch(`; allowlist existing (~200 cookie sites stop growing)

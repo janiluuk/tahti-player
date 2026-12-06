@@ -175,6 +175,10 @@ jobs:
         env:
           TAHTI_OPENAPI: ${{ runner.temp }}/openapi.json
 
+      - name: No new raw fetch call sites
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: node packages/tahti-web/scripts/check-raw-fetch-allowlist.mjs
+
       # Builds every workspace package the player depends on; with the next
       # step this job is also the "everything builds" check. Skipped on PRs
       # that do not touch the player or its shared UI deps.

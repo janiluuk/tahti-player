@@ -78,7 +78,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [mobile-bottom-nav-readability.md](mobile-bottom-nav-readability.md) | Taller bar that grows by the gesture-bar inset, bigger labels/icons; left: check on a real Android phone |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
 | open    | [next-50-batch-2026-12.md](next-50-batch-2026-12.md) | New Next 50 engineering batch (2026-12): decisions, appeal, CI/e2e, media, ops scripts, retention |
-| partial | [next-50e-batch-2026-12.md](next-50e-batch-2026-12.md) | Next 50e (2026-12-06), 4 of 50 shipped (8, 36, 38, 39): decisions, mock e2e, media/perf, a11y, ops readiness, Studio/desktop harnesses, raw-fetch ban |
+| partial | [next-50e-batch-2026-12.md](next-50e-batch-2026-12.md) | Next 50e (2026-12-06), 9 of 50 shipped (8, 9, 28, 31, 32, 36, 38, 39, 50): decisions, mock e2e, media/perf, a11y, ops readiness, Studio/desktop harnesses, raw-fetch ban |
 | open    | [next-30d-batch-2026-12.md](next-30d-batch-2026-12.md) | Next 30d: private HLS prototype, image re-crop leftovers, MinIO asserts, live checks |
 | partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Engine DJ + playlist files + virtualized facets (0.0.514); left: release scroll check, Rekordbox master.db |
 | partial | [next-40-batch-2026-12.md](next-40-batch-2026-12.md) | Next 40 engineering batch (2026-12): 16 of 40 slices shipped (docs, scripts, ops wraps, org defaults); left: SPA e2e ports, Studio i18n split, OpenAPI/TestContext, retention worker |

@@ -7166,3 +7166,8 @@ Slice 28: `e2e/a11y-axe-public.spec.ts` scans the artist page, track, release, e
 ## 2026-12-06 — Next 50e: signup steps retired, release-notes and view-catalog tests, master CI summary
 
 Four slices of `docs/todo/next-50e-batch-2026-12.md`, docs, tests and ops only. `signup-guided-steps-retire`: the open checklist lines for guided `/signup/profile` and `/signup/broadcast` steps left `FEATURES.md` and `FEATURES-REMAINING.md` (join and checkout already cover them, now listed under Consolidated on purpose). `release-notes-lint`: `releaseNotes.test.ts` checks entries newest first, known section ids, and that the newest `version` equals the tahti-web package version. `view-catalog-drift-test`: `router/viewCatalog.test.ts` fails when a route in `docs/VIEW-CATALOG.md` is not in the router, or a router path is neither catalogued nor named in its uncatalogued list. `ci-master-runs-health-script`: `tahti-ops check ci-master` summarizes the last master CI runs and each red run's failing jobs via `gh`; `ci-isolate-false-watch.md` points at it.
+
+## 2026-12-06 — Next 50e: raw-fetch allowlist
+
+`pnpm --filter @tahti-player/tahti-web check:raw-fetch` fails when a new `fetch(` appears outside `scripts/raw-fetch-allowlist.txt` (59 existing sites). CI runs the same check next to `check:api-routes`.
+
