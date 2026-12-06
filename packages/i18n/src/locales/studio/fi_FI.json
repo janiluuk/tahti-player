@@ -2980,5 +2980,23 @@
     "soundsHint": "Valitse julkaisut, jotka linkkisivu näyttää, enintään 20.",
     "storiesHint": "Tarinaasi ja tulevat tapahtumat näkyvät sillä itsestään.",
     "yourLinkPage": "Linkkisivusi"
+  },
+  "events": {
+    "cancelConfirmDescription": "Tapahtuma pysyy listalla Peruttu-merkinnällä, jotta tulijat näkevät sen. Voit julkaista sen myöhemmin uudelleen.",
+    "cancelConfirmTitle": "Perutaanko {{title}}?",
+    "cancelEvent": "Peru tapahtuma",
+    "cancelled": "Peruttu: {{title}}.",
+    "invites": "Kutsut",
+    "invitesDescription": "Tapahtumat, joihin muut artistit ovat merkinneet sinut. Hyväksy, niin tapahtuma näkyy myös kanavallasi.",
+    "invitesTitle": "Tapahtumakutsut",
+    "keepEvent": "Säilytä tapahtuma",
+    "openPublicPage": "Avaa julkinen sivu",
+    "published": "Julkaistu: {{title}}.",
+    "taggedPeople": "Merkityt henkilöt",
+    "taggedPeopleDescription": "Merkintä näkyy julkisesti, kun henkilö hyväksyy sen. Hyväksytyt tapahtumat näkyvät myös hänen kanavallaan."
+  },
+  "studioEventCreateViewStates": {
+    "addEvent": "Lisää tapahtuma",
+    "editEvent": "Muokkaa tapahtumaa"
   }
 }

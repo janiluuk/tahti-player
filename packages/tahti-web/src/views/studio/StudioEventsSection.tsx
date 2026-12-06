@@ -202,12 +202,12 @@ export function StudioEventsSection() {
           },
           {
             id: 'invites',
-            label: t('events.invites'),
+            label: t('studio:events.invites'),
             icon: <MailIcon size={14} />,
             content: (
               <StudioPanel
-                title={t('events.invitesTitle')}
-                description={t('events.invitesDescription')}
+                title={t('studio:events.invitesTitle')}
+                description={t('studio:events.invitesDescription')}
               >
                 <EventInvitesPanel />
               </StudioPanel>

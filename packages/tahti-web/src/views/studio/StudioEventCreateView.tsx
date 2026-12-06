@@ -46,8 +46,8 @@ export function StudioEventCreateView({ eventId }: { eventId?: string } = {}) {
         <ViewShell
           title={
             editing
-              ? t('studioEventCreateViewStates.editEvent')
-              : t('studioEventCreateViewStates.addEvent')
+              ? t('studio:studioEventCreateViewStates.editEvent')
+              : t('studio:studioEventCreateViewStates.addEvent')
           }
           classes={{ root: 'px-0 pt-0' }}
         >

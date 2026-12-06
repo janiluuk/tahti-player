@@ -2980,5 +2980,23 @@
     "soundsHint": "Pick the releases the link page shows, up to 20.",
     "storiesHint": "Your stories and upcoming events appear on it by themselves.",
     "yourLinkPage": "Your link page"
+  },
+  "events": {
+    "cancelConfirmDescription": "The event stays listed with a Cancelled badge so people who planned to come see it. You can publish it again later.",
+    "cancelConfirmTitle": "Cancel {{title}}?",
+    "cancelEvent": "Cancel event",
+    "cancelled": "Cancelled {{title}}.",
+    "invites": "Invites",
+    "invitesDescription": "Events other artists tagged you on. Accept to show the event on your channel too.",
+    "invitesTitle": "Event invites",
+    "keepEvent": "Keep event",
+    "openPublicPage": "Open public page",
+    "published": "Published {{title}}.",
+    "taggedPeople": "Tagged people",
+    "taggedPeopleDescription": "Tags show publicly once the person accepts. Accepted events also list on their channel."
+  },
+  "studioEventCreateViewStates": {
+    "addEvent": "Add event",
+    "editEvent": "Edit event"
   }
 }
