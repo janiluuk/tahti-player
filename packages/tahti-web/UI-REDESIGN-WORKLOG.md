@@ -1,3 +1,23 @@
+## 2026-12-06 — Next 30g batch 3 (0.0.537)
+
+Admin Plugins read-only panel, Rekordbox master.db import path, journey
+timings refresh, AGM motion assert, ChannelBlocks Empty play, tahti-ops
+check storage-usage dry-run. Screenshot SPA capture/atlas already present;
+desktop peaks embed stays deferred per wavesurfer decision.
+
+## 2026-12-06 — Next 30g batch 2 (0.0.536)
+
+Studio Tracks URL keeps status / visibility / pinned with search and genre.
+AuthDialog Storybook asserts Finnish Join copy. Admin Storage empty state when
+analytics tokens are missing. Editor open-without-edit regression test.
+Screen-reader runbook covers Join, Sounds filters, channel empty blocks and
+Storage. VIEW-CATALOG FilterChips sweep rows marked done.
+
+## 2026-12-06 — Next 30g: Studio URL filters, Trending Show more, venues search (0.0.535)
+
+Studio Sounds syncs search/genre to the URL. Trending can Show more past the
+first dozen. Venues directory filters locally. Deferred product DECISIONS
+recorded; anonymous queue e2e covers Show queue.
 ## 2026-12-06 — Next 50f batch 2: become-artist, raw-fetch, folder-picker (0.0.534)
 
 Settings → Account offers Become an artist for listeners. Seven API modules

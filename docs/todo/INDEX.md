@@ -83,6 +83,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open    | [next-50-batch-2026-12.md](next-50-batch-2026-12.md) | New Next 50 engineering batch (2026-12): decisions, appeal, CI/e2e, media, ops scripts, retention |
 | partial | [next-50e-batch-2026-12.md](next-50e-batch-2026-12.md) | Next 50e (2026-12-06), 41 of 50 shipped; live/ops leftovers (covers flag, CDN openresty, retention dry-run, grafana 502, programming/multitrack decisions) |
 | partial | [next-50e-batch-2026-12.md](next-50e-batch-2026-12.md) | Next 50e (2026-12-06), 39 of 50 shipped; decisions + live/ops leftovers (covers flag, CDN openresty, retention dry-run, grafana 502) |
+| partial | [next-30g-batch-2026-12.md](next-30g-batch-2026-12.md) | Next 30g (2026-12-06): 29/30 — listen i18n beachhead + census ranks; left: Discover/Admin i18n split |
 | partial | [next-50f-batch-2026-12.md](next-50f-batch-2026-12.md) | Next 50f (2026-12-06): catalog parity, empty blocks, auth/Help/SR/queue docs, become-artist CTA, raw-fetch shrink, folder-picker copy, release-notes CI |
 | partial | [next-50f-batch-2026-12.md](next-50f-batch-2026-12.md) | Next 50f (2026-12-06): catalog parity + empty blocks + auth/Help/SR/queue docs (partial) |
 | partial | [next-30h-batch-2026-12.md](next-30h-batch-2026-12.md) | Next 30h (2026-12-06): sweep-driven a11y/layout fixes (headings, not-found states, phone wraps, timeline targets, fi strings) |

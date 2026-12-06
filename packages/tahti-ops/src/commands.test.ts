@@ -126,6 +126,12 @@ describe('shortcut commands', () => {
     );
   });
 
+  it('dry-runs storage-usage', async () => {
+    expect(await main(['check', 'storage-usage', '--dry-run'])).toBe(0);
+    expect(output()).toContain('dry-run: check storage-usage');
+    expect(output()).toContain('/api/admin/storage/usage');
+  });
+
   it('dry-runs the e2e kinds', async () => {
     await main(['e2e', 'journeys', 'artist', '--dry-run']);
     await main(['e2e', 'tasks', 'listener', '--dry-run']);

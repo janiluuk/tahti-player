@@ -46,7 +46,7 @@ export function ListenAddonsPanel({
   initialTab?: 'installed' | 'available';
   compact?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const installedTypeIds = useListenerWidgetsStore((s) => s.installedTypeIds);
   const [installTab, setInstallTab] = useState<'installed' | 'available'>(
     initialTab === 'installed' && installedTypeIds.length === 0
@@ -66,7 +66,7 @@ export function ListenAddonsPanel({
     useState(true);
   const [savingSoundcloudProfile, setSavingSoundcloudProfile] = useState(false);
   const [newsTitle, setNewsTitle] = useState(() =>
-    t('listenAddonsPanelStates.news'),
+    t('listen:listenAddonsPanelStates.news'),
   );
   const [newsFeedUrl, setNewsFeedUrl] = useState('');
   const [newsThumbnailUrl, setNewsThumbnailUrl] = useState('');
@@ -160,7 +160,7 @@ export function ListenAddonsPanel({
       } catch {
         setErrorByType((prev) => ({
           ...prev,
-          soundcloud: t('listenAddonsPanelStates.soundcloudSaveFailed'),
+          soundcloud: t('listen:listenAddonsPanelStates.soundcloudSaveFailed'),
         }));
         return;
       } finally {
@@ -183,7 +183,9 @@ export function ListenAddonsPanel({
   const loadHearthisSets = async () => {
     const handle = hearthisUsername.trim();
     if (!handle) {
-      setHearthisSetsError(t('listenAddonsPanelStates.enterHearthisUsername'));
+      setHearthisSetsError(
+        t('listen:listenAddonsPanelStates.enterHearthisUsername'),
+      );
       return;
     }
     setHearthisSetsLoading(true);
@@ -222,13 +224,14 @@ export function ListenAddonsPanel({
     );
     const label =
       chart === 'top40'
-        ? t('listenAddonsPanelStates.mikseriTop40', {
-            genre: genre?.label ?? t('listenAddonsPanelStates.allGenres'),
+        ? t('listen:listenAddonsPanelStates.mikseriTop40', {
+            genre:
+              genre?.label ?? t('listen:listenAddonsPanelStates.allGenres'),
           })
         : chart === 'weekly'
-          ? t('listenAddonsPanelStates.mikseriWeekly')
+          ? t('listen:listenAddonsPanelStates.mikseriWeekly')
           : chart === 'promoted'
-            ? t('listenAddonsPanelStates.mikseriPromoted')
+            ? t('listen:listenAddonsPanelStates.mikseriPromoted')
             : 'Mikseri Listataivas';
     addInstance('mikseri', mikseriChartEmbedUrl(chart, mikseriGenreId), label);
   };
@@ -236,11 +239,11 @@ export function ListenAddonsPanel({
   const addNewsFeed = () => {
     const url = newsFeedUrl.trim();
     if (!isHttpUrl(url)) {
-      setNewsError(t('listenAddonsPanelStates.pasteFeedUrl'));
+      setNewsError(t('listen:listenAddonsPanelStates.pasteFeedUrl'));
       return;
     }
     if (!newsShowListen && !newsShowFeed) {
-      setNewsError(t('listenAddonsPanelStates.showFeedWhere'));
+      setNewsError(t('listen:listenAddonsPanelStates.showFeedWhere'));
       return;
     }
     const surfaces: ListenerWidgetSurface[] = [
@@ -250,7 +253,7 @@ export function ListenAddonsPanel({
     addInstance(
       NEWS_WIDGET_TYPE_ID,
       url,
-      newsTitle.trim() || t('listenAddonsPanelStates.news'),
+      newsTitle.trim() || t('listen:listenAddonsPanelStates.news'),
       {
         thumbnailUrl: newsThumbnailUrl.trim() || undefined,
         surfaces,
@@ -286,12 +289,12 @@ export function ListenAddonsPanel({
         <Tabs.List>
           <Tabs.Tab>
             <TabLabel count={installedCount}>
-              {t('listenAddonsPanelStates.installed')}
+              {t('listen:listenAddonsPanelStates.installed')}
             </TabLabel>
           </Tabs.Tab>
           <Tabs.Tab>
             <TabLabel count={availableCount}>
-              {t('listenAddonsPanelStates.available')}
+              {t('listen:listenAddonsPanelStates.available')}
             </TabLabel>
           </Tabs.Tab>
         </Tabs.List>
@@ -299,7 +302,7 @@ export function ListenAddonsPanel({
       <div className={listClassName}>
         {favoritesInstalled === (installTab === 'installed') && (
           <ConfigurableCard
-            title={t('listenAddonsPanelStates.favorites')}
+            title={t('listen:listenAddonsPanelStates.favorites')}
             open={configuringId === 'favorites'}
             onOpenChange={(open) => setConfiguringId(open ? 'favorites' : null)}
             header={(gear) => (
@@ -307,7 +310,9 @@ export function ListenAddonsPanel({
                 icon={listenAddonIcon('favorites')}
                 name="Favorites"
                 author="Tahti"
-                description={t('listenAddonsPanelStates.favoritesDescription')}
+                description={t(
+                  'listen:listenAddonsPanelStates.favoritesDescription',
+                )}
                 category="Listen"
                 isInstalled={favoritesInstalled}
                 onInstall={() => handleInstall('favorites')}
@@ -320,7 +325,7 @@ export function ListenAddonsPanel({
                         variant="text"
                         onClick={() => handleUninstall('favorites')}
                         aria-label={t(
-                          'listenAddonsPanelStates.uninstallFavorites',
+                          'listen:listenAddonsPanelStates.uninstallFavorites',
                         )}
                       >
                         Uninstall
@@ -333,13 +338,13 @@ export function ListenAddonsPanel({
             )}
           >
             <p className="text-foreground-secondary text-sm">
-              {t('listenAddonsPanelStates.favoritesEnabledHint')}
+              {t('listen:listenAddonsPanelStates.favoritesEnabledHint')}
             </p>
           </ConfigurableCard>
         )}
         {newsInstalled === (installTab === 'installed') && (
           <ConfigurableCard
-            title={t('listenAddonsPanelStates.news')}
+            title={t('listen:listenAddonsPanelStates.news')}
             open={configuringId === NEWS_WIDGET_TYPE_ID}
             onOpenChange={(open) =>
               setConfiguringId(open ? NEWS_WIDGET_TYPE_ID : null)
@@ -349,7 +354,9 @@ export function ListenAddonsPanel({
                 icon={listenAddonIcon(NEWS_WIDGET_TYPE_ID)}
                 name="News"
                 author="Tahti"
-                description={t('listenAddonsPanelStates.newsDescription')}
+                description={t(
+                  'listen:listenAddonsPanelStates.newsDescription',
+                )}
                 category="Listen"
                 isInstalled={newsInstalled}
                 onInstall={() => handleInstall(NEWS_WIDGET_TYPE_ID)}
@@ -361,7 +368,9 @@ export function ListenAddonsPanel({
                         size="sm"
                         variant="text"
                         onClick={() => handleUninstall(NEWS_WIDGET_TYPE_ID)}
-                        aria-label={t('listenAddonsPanelStates.uninstallNews')}
+                        aria-label={t(
+                          'listen:listenAddonsPanelStates.uninstallNews',
+                        )}
                       >
                         Uninstall
                       </Button>
@@ -397,17 +406,17 @@ export function ListenAddonsPanel({
                   }}
                 >
                   <Input
-                    label={t('listenAddonsPanelStates.title')}
+                    label={t('listen:listenAddonsPanelStates.title')}
                     value={newsTitle}
                     onChange={(event) => setNewsTitle(event.target.value)}
-                    placeholder={t('listenAddonsPanelStates.news')}
+                    placeholder={t('listen:listenAddonsPanelStates.news')}
                   />
                   <Input
                     inputMode="url"
                     autoCapitalize="none"
                     autoCorrect="off"
                     spellCheck={false}
-                    label={t('listenAddonsPanelStates.rssFeedUrl')}
+                    label={t('listen:listenAddonsPanelStates.rssFeedUrl')}
                     value={newsFeedUrl}
                     onChange={(event) => {
                       setNewsError(null);
@@ -417,9 +426,9 @@ export function ListenAddonsPanel({
                     required
                   />
                   <ImageUploadField
-                    label={t('listenAddonsPanelStates.thumbnail')}
+                    label={t('listen:listenAddonsPanelStates.thumbnail')}
                     description={t(
-                      'listenAddonsPanelStates.thumbnailDescription',
+                      'listen:listenAddonsPanelStates.thumbnailDescription',
                     )}
                     value={newsThumbnailUrl}
                     onChange={setNewsThumbnailUrl}
@@ -427,24 +436,28 @@ export function ListenAddonsPanel({
                   />
                   <div className="flex flex-wrap gap-6">
                     <div className="flex items-center justify-between gap-3 text-sm">
-                      <span>{t('listenAddonsPanelStates.showOnListen')}</span>
+                      <span>
+                        {t('listen:listenAddonsPanelStates.showOnListen')}
+                      </span>
                       <Toggle
-                        label={t('listenAddonsPanelStates.showOnListen')}
+                        label={t('listen:listenAddonsPanelStates.showOnListen')}
                         checked={newsShowListen}
                         onChange={setNewsShowListen}
                       />
                     </div>
                     <div className="flex items-center justify-between gap-3 text-sm">
-                      <span>{t('listenAddonsPanelStates.showInFeed')}</span>
+                      <span>
+                        {t('listen:listenAddonsPanelStates.showInFeed')}
+                      </span>
                       <Toggle
-                        label={t('listenAddonsPanelStates.showInFeed')}
+                        label={t('listen:listenAddonsPanelStates.showInFeed')}
                         checked={newsShowFeed}
                         onChange={setNewsShowFeed}
                       />
                     </div>
                   </div>
                   <Button size="sm" type="submit" className="self-start">
-                    {t('listenAddonsPanelStates.addFeed')}
+                    {t('listen:listenAddonsPanelStates.addFeed')}
                   </Button>
                 </form>
                 {newsError ? (
@@ -453,12 +466,12 @@ export function ListenAddonsPanel({
                   </p>
                 ) : null}
                 <p className="text-foreground-secondary text-xs">
-                  {t('listenAddonsPanelStates.feedHint')}
+                  {t('listen:listenAddonsPanelStates.feedHint')}
                 </p>
               </div>
             ) : (
               <p className="text-foreground-secondary text-sm">
-                {t('listenAddonsPanelStates.installForFeeds')}
+                {t('listen:listenAddonsPanelStates.installForFeeds')}
               </p>
             )}
           </ConfigurableCard>
@@ -493,11 +506,11 @@ export function ListenAddonsPanel({
                           variant="text"
                           onClick={() => handleUninstall(type.id)}
                           aria-label={t(
-                            'listenAddonsPanelStates.uninstallNamed',
+                            'listen:listenAddonsPanelStates.uninstallNamed',
                             { name: type.name },
                           )}
                         >
-                          {t('listenAddonsPanelStates.uninstall')}
+                          {t('listen:listenAddonsPanelStates.uninstall')}
                         </Button>
                       ) : null}
                       {gear}
@@ -564,10 +577,10 @@ export function ListenAddonsPanel({
                       }
                     >
                       {type.id === 'soundcloud' && savingSoundcloudProfile
-                        ? t('listenAddonsPanelStates.saving')
+                        ? t('listen:listenAddonsPanelStates.saving')
                         : type.id === 'hearthis' && resolvingHearthisUrl
-                          ? t('listenAddonsPanelStates.resolving')
-                          : t('listenAddonsPanelStates.add')}
+                          ? t('listen:listenAddonsPanelStates.resolving')
+                          : t('listen:listenAddonsPanelStates.add')}
                     </Button>
                   </form>
                   {errorByType[type.id] ? (
@@ -578,7 +591,7 @@ export function ListenAddonsPanel({
                   {type.id === 'hearthis' && (
                     <div className="border-border flex flex-col gap-2 border-t pt-3">
                       <p className="text-foreground-secondary text-xs">
-                        {t('listenAddonsPanelStates.browseOwnSets')}
+                        {t('listen:listenAddonsPanelStates.browseOwnSets')}
                       </p>
                       <form
                         className="flex flex-wrap items-end gap-2"
@@ -592,7 +605,7 @@ export function ListenAddonsPanel({
                           autoCorrect="off"
                           spellCheck={false}
                           label={t(
-                            'listenAddonsPanelStates.yourHearthisUsername',
+                            'listen:listenAddonsPanelStates.yourHearthisUsername',
                           )}
                           value={hearthisUsername}
                           onChange={(event) =>
@@ -608,8 +621,8 @@ export function ListenAddonsPanel({
                           disabled={hearthisSetsLoading}
                         >
                           {hearthisSetsLoading
-                            ? t('listenAddonsPanelStates.loading')
-                            : t('listenAddonsPanelStates.loadMySets')}
+                            ? t('listen:listenAddonsPanelStates.loading')
+                            : t('listen:listenAddonsPanelStates.loadMySets')}
                         </Button>
                       </form>
                       {hearthisSetsError ? (
@@ -647,8 +660,8 @@ export function ListenAddonsPanel({
                                 onClick={() => void addHearthisSet(set)}
                               >
                                 {addingHearthisSetId === set.id
-                                  ? t('listenAddonsPanelStates.adding')
-                                  : t('listenAddonsPanelStates.add')}
+                                  ? t('listen:listenAddonsPanelStates.adding')
+                                  : t('listen:listenAddonsPanelStates.add')}
                               </Button>
                             </li>
                           ))}
@@ -659,10 +672,10 @@ export function ListenAddonsPanel({
                   {type.id === 'mikseri' ? (
                     <div className="border-border flex flex-col gap-3 border-t pt-3">
                       <p className="text-foreground-secondary text-xs">
-                        {t('listenAddonsPanelStates.mikseriHint')}
+                        {t('listen:listenAddonsPanelStates.mikseriHint')}
                       </p>
                       <Select
-                        label={t('listenAddonsPanelStates.top40Genre')}
+                        label={t('listen:listenAddonsPanelStates.top40Genre')}
                         value={mikseriGenreId}
                         onValueChange={setMikseriGenreId}
                         options={[...mikseriMajorGenres(t)]}
@@ -673,28 +686,28 @@ export function ListenAddonsPanel({
                           variant="secondary"
                           onClick={() => addMikseriChart('top40')}
                         >
-                          {t('listenAddonsPanelStates.addTop40')}
+                          {t('listen:listenAddonsPanelStates.addTop40')}
                         </Button>
                         <Button
                           size="sm"
                           variant="secondary"
                           onClick={() => addMikseriChart('listataivas')}
                         >
-                          {t('listenAddonsPanelStates.addListataivas')}
+                          {t('listen:listenAddonsPanelStates.addListataivas')}
                         </Button>
                         <Button
                           size="sm"
                           variant="secondary"
                           onClick={() => addMikseriChart('weekly')}
                         >
-                          {t('listenAddonsPanelStates.addWeekly')}
+                          {t('listen:listenAddonsPanelStates.addWeekly')}
                         </Button>
                         <Button
                           size="sm"
                           variant="secondary"
                           onClick={() => addMikseriChart('promoted')}
                         >
-                          {t('listenAddonsPanelStates.addPromoted')}
+                          {t('listen:listenAddonsPanelStates.addPromoted')}
                         </Button>
                       </div>
                     </div>
@@ -705,7 +718,7 @@ export function ListenAddonsPanel({
                 </div>
               ) : (
                 <p className="text-foreground-secondary text-sm">
-                  {t('listenAddonsPanelStates.installForEmbeds')}
+                  {t('listen:listenAddonsPanelStates.installForEmbeds')}
                 </p>
               )}
             </ConfigurableCard>

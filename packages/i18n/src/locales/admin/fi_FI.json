@@ -2575,6 +2575,8 @@
     "description": "Omien mediapalvelimien ja Cloudflare R2:n tila ja liikenne, päivittyy 5 minuutin välein.",
     "loading": "Ladataan tallennustilan käyttöä…",
     "loadError": "Tallennustilan käyttöä ei saatu ladattua.",
+    "tokensMissingTitle": "Käyttötilastoja ei ole vielä",
+    "tokensMissingBody": "Omien MinIO-palvelimien ja Cloudflare R2:n tila ja liikenne näkyvät täällä, kun hallitus lisää analytiikkatunnukset API-palvelimelle. Siihen asti tämä paneeli pysyy tyhjänä eikä arvaa lukuja.",
     "ownServer": "Oma palvelin (MinIO)",
     "unreachable": "Palvelimeen ei saada yhteyttä: {{error}}",
     "used": "Käytössä",
@@ -2599,5 +2601,20 @@
     "classSplit": "{{classA}} kirjoitusta · {{classB}} lukua",
     "estimate": "Arvioitu lasku / kk",
     "estimateNote": "Listahinnat ilmaisosuuden jälkeen"
+  },
+  "adminPlugins": {
+    "title": "Lisäosat (katalogi)",
+    "description": "Vain lukuoikeus: markkinapaikan katalogi ja mitkä discovery-lisäosat tässä asennuksessa jo on. Asennus, käyttöönotto ja asetukset ovat toistaiseksi muualla.",
+    "openRegistry": "Avaa rekisteri",
+    "refresh": "Päivitä",
+    "loading": "Ladataan lisäosia…",
+    "loadError": "Lisäosia ei voitu ladata.",
+    "empty": "Katalogissa ei ole vielä lisäosia.",
+    "name": "Nimi",
+    "category": "Kategoria",
+    "catalogVersion": "Katalogi",
+    "status": "Tila",
+    "moderation": "Moderointi",
+    "installedVersion": "Asennettu {{version}}"
   }
 }

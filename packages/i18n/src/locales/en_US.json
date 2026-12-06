@@ -1181,7 +1181,9 @@
       "diagnosticsDescription": "Logs, orphan pages, the screen atlas, and a test notification sender.",
       "hubContentCardDescription": "News, announcements, Selects, top lists, radio, venues, artwork presets and the catalog.",
       "hubCoopCardDescription": "Board, AGM, grants, annual reports, records and finances.",
-      "hubPlatformCardDescription": "Add-ons, languages, vendors, storage, streams, the encoding queue and diagnostics."
+      "hubPlatformCardDescription": "Add-ons, languages, vendors, storage, streams, the encoding queue and diagnostics.",
+      "plugins": "Plugins",
+      "pluginsDescription": "Read-only marketplace catalog and which discovery add-ons this install has."
     },
     "channelShare": {
       "title": "Share channel",
@@ -2898,34 +2900,6 @@
       "programming": "Programming",
       "hint": "Features that are off stay faded on the page while you edit. Visitors don't see them."
     },
-    "addListenWidget": {
-      "open": "Add widget to Listen",
-      "title": "Add a listen widget",
-      "chooseService": "Choose the service to add a playlist from.",
-      "allAddons": "Browse all add-ons (news feeds, radio, charts)",
-      "allAddonsTitle": "All Listen add-ons",
-      "back": "Back",
-      "fromService": "Add a playlist from {{service}}",
-      "playlistUrl": "Playlist link",
-      "example": "Example: {{example}}",
-      "rowName": "Row name",
-      "yourPlaylists": "Your {{service}} playlists",
-      "trackCount_one": "{{count}} track",
-      "trackCount_other": "{{count}} tracks",
-      "add": "Add",
-      "added": "Added {{name}} to Listen",
-      "connect": "Connect {{service}}",
-      "connectHint": "Connect {{service}} once to pick from your playlists here.",
-      "notConfigured": "Picking from your {{service}} playlists isn't available right now. Paste a link below instead.",
-      "orPaste": "Or paste a link",
-      "filterPlaylists": "Filter playlists",
-      "signInHint": "Paste a {{service}} link below, or sign in to pick from your own playlists.",
-      "signIn": "Sign in",
-      "loadingPlaylists": "Loading your {{service}} playlists…",
-      "noPlaylists": "No playlists found on your {{service}} account. Paste a link below instead.",
-      "connectFailed": "Couldn't connect {{service}}. Try again, or paste a link below.",
-      "connectLogin": "Sign in first, then connect {{service}}. You can also paste a link below."
-    },
     "tooltips": {
       "undoCtrlZ": "Undo (Ctrl+Z)",
       "exportAsM3u8": "Export as M3U8",
@@ -4164,14 +4138,6 @@
       "theHeaderCardWithYour": "The header card with your avatar, name and stats on your channel page.",
       "rolePlaceholder": "e.g. Resident DJ"
     },
-    "welcomeStrip": {
-      "independentMusicLive": "Independent music, live.",
-      "tahtiIsNonprofitBroadcastingFor": "Tahti is nonprofit broadcasting for independent artists — built to support artists, not algorithms. Listen to live shows, the 24/7 Tahti Radio and new releases from the community, free.",
-      "joinFree": "Join free",
-      "tahtiForArtists": "Tahti for artists",
-      "whatIsTahti": "What is Tahti?",
-      "hideThisIntroduction": "Hide this introduction"
-    },
     "addStations": {
       "browseStations": "Browse stations",
       "yourStations": "Your stations",
@@ -4835,10 +4801,6 @@
       "emptyTitle": "Nothing on Listen",
       "emptyDescription": "Add a section back from Add widget, or reset widgets to restore the full dashboard."
     },
-    "listenSection": {
-      "loading": "Loading {{title}}…",
-      "couldNotLoad": "{{title}} couldn't load"
-    },
     "releaseTracksToRotation": {
       "addFromYourReleases": "Add from your releases",
       "putAReleasedTrackInto": "Put a released track into the 24/7 rotation without uploading it again."
@@ -4869,12 +4831,6 @@
     "localLibraryBrowse": {
       "browseLocalLibrary": "Browse local library",
       "addToPlaylist": "Add to playlist"
-    },
-    "homeNews": {
-      "showAllNews": "Show all news",
-      "fromTahti": "From Tahti",
-      "badge": "News",
-      "empty": "No news yet"
     },
     "listeningPartyTracklist": {
       "tracklist": "Tracklist",
@@ -8165,51 +8121,6 @@
       "portalPreview": "Payout portal preview for {{accountId}} — no live redirect in this demo.",
       "portalFailed": "Portal failed"
     },
-    "listenAddonsPanelStates": {
-      "news": "News",
-      "soundcloudSaveFailed": "Could not save your SoundCloud profile. Try again.",
-      "enterHearthisUsername": "Enter your hearthis.at username.",
-      "mikseriWeekly": "Mikseri weekly songs",
-      "mikseriPromoted": "Mikseri promoted songs",
-      "pasteFeedUrl": "Paste an http(s) RSS or Atom feed URL.",
-      "showFeedWhere": "Show this feed on Listen, Feed, or both.",
-      "installed": "Installed",
-      "available": "Available",
-      "favorites": "Favorites",
-      "favoritesDescription": "Show your favorite channels and tracks as a section on Listen.",
-      "uninstallFavorites": "Uninstall Favorites",
-      "newsDescription": "Show an RSS or Atom article slider on Listen and in your Feed. Configure a thumbnail and feed URL.",
-      "uninstallNews": "Uninstall News",
-      "title": "Title",
-      "rssFeedUrl": "RSS feed URL",
-      "thumbnail": "Thumbnail",
-      "thumbnailDescription": "Used next to the title and when an article has no image.",
-      "showOnListen": "Show on Listen",
-      "showInFeed": "Show in Feed",
-      "addFeed": "Add feed",
-      "feedHint": "Paste a public RSS 2.0 or Atom URL. Articles open in a reader, with the original one click away.",
-      "installForFeeds": "Install this add-on to add RSS feeds to Listen and your Feed.",
-      "uninstall": "Uninstall",
-      "saving": "Saving…",
-      "resolving": "Resolving…",
-      "add": "Add",
-      "browseOwnSets": "Or browse your own sets to embed one directly.",
-      "yourHearthisUsername": "Your hearthis.at username",
-      "loading": "Loading…",
-      "loadMySets": "Load my sets",
-      "adding": "Adding…",
-      "mikseriHint": "Add an official Mikseri chart. Top 40 can be limited to one major genre; add another widget for each additional genre you want to follow.",
-      "top40Genre": "Top 40 genre",
-      "addTop40": "Add Top 40",
-      "addListataivas": "Add Listataivas",
-      "addWeekly": "Add weekly songs",
-      "addPromoted": "Add promoted songs",
-      "installForEmbeds": "Install this add-on to add and manage embeds.",
-      "mikseriTop40": "Mikseri Top 40 · {{genre}}",
-      "allGenres": "All genres",
-      "uninstallNamed": "Uninstall {{name}}",
-      "favoritesEnabledHint": "Enabled favorites appear on the Listen page."
-    },
     "hearthisCardStates": {
       "libraryLoadFailed": "Could not load your hearthis.at library.",
       "saved": "Saved.",
@@ -8975,12 +8886,6 @@
     },
     "listenerWidgetsSectionText": {
       "internetRadio": "Internet radio"
-    },
-    "addListenWidgetSpotify": {
-      "title": "Add a playlist or artist from Spotify",
-      "link": "Playlist or artist link",
-      "yourArtist": "Your Spotify artist",
-      "yourPlaylists": "Your Spotify playlists"
     },
     "governanceGuide": {
       "documentsTitle": "Documents",
@@ -10590,8 +10495,8 @@
       "sectionTitle": "Import from DJ software",
       "sectionHint": "Brings in tracks, playlists (folders become “Folder / Playlist” names), ratings, play counts, BPM and hot cues (into empty pads A-H) from Rekordbox, Traktor, Serato, Engine DJ, or playlist files (M3U, PLS, Traktor, Rekordbox and VirtualDJ). You see what will happen before anything is written, and running it again on the same export changes nothing.",
       "rekordboxTitle": "Import Rekordbox collection",
-      "rekordboxDescription": "Reads a Rekordbox collection export (File → Export Collection in xml format). Your audio files are not changed, and tags already in a file are kept.",
-      "rekordboxChoose": "Choose Rekordbox XML…",
+      "rekordboxDescription": "Reads a Rekordbox collection export (File → Export Collection in XML) or an unencrypted master.db / Pioneer Library folder. Your audio files are not changed, and tags already in a file are kept.",
+      "rekordboxChoose": "Choose Rekordbox XML or master.db…",
       "traktorTitle": "Import Traktor collection",
       "traktorDescription": "Reads Traktor's collection.nml (in the Traktor folder under Documents/Native Instruments). Your audio files are not changed, and tags already in a file are kept.",
       "traktorChoose": "Choose collection.nml…",

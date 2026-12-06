@@ -630,7 +630,10 @@ export function ConnectedPlayerBar() {
               <div className="relative" ref={popoverRef}>
                 {queueButton}
                 {signedOutPopoverOpen ? (
-                  <div className="border-border bg-background absolute right-0 bottom-full z-50 mb-2 w-80 overflow-hidden rounded-md border shadow-lg">
+                  <div
+                    className="border-border bg-background absolute right-0 bottom-full z-50 mb-2 w-80 overflow-hidden rounded-md border shadow-lg"
+                    data-testid="signed-out-queue-popover"
+                  >
                     <SidebarQueuePanel compact />
                   </div>
                 ) : null}

@@ -79,3 +79,18 @@ flowchart LR
 | 2026-10-28 | **The apex `tahti.live` serves the SPA**, not tahti-org's marketing `website/`. **`beta.tahti.live` 301-redirects to `https://tahti.live`** (nginx in the tahti-web container) until a preprod copy of production exists. Production builds never enable `VITE_ENABLE_DIAGNOSTICS`; the Admin sidebar item depends only on the board role. | - | `packages/tahti-web/deploy/`, `AppShell.tsx` |
 | 2026-10-28 | **Board admin is the SPA admin** (`/admin/*` in `tahti-web`). Supersedes the 2026-08-17 "Next `/admin/*` stays canonical" decision. | tahti-org #1030 removed the Next `apps/web`; the SPA serves every public host, `admin` included. | `packages/tahti-web/CUTOVER.md`, `src/router/routes-admin.tsx` |
 | 2026-10-28 | **`tahti-web` is the only web client.** No custom-domain host routing (PLAT-051 removed); channel hosts are `<slug>.tahti.live` only. | No channel uses a custom domain. | `packages/tahti-web/CUTOVER.md` |
+
+## Deferred until the owner picks (Next 30g)
+
+These stay open on purpose. Do not invent the product answer in a PR; only
+fold the leaf when the pick is recorded here.
+
+| Date | Decision | Why | Link |
+| --- | --- | --- | --- |
+| 2026-12-06 | **Membership pitch after Join is deferred.** No membership story on the post-Join path until the owner chooses the pitch. | Signup leftovers stay product calls. | `signup-to-first-upload-audit.md`, next-30g |
+| 2026-12-06 | **`CollectionPlayerWidget` mount is deferred.** Do not place the widget until the owner picks the surface. | Avoid a second player chrome. | next-30g / next-50f |
+| 2026-12-06 | **RADIO channel schedule model beyond `tahti-radio` is deferred.** | Needs a product model for station programming. | next-30g / next-50f |
+| 2026-12-06 | **Replaced backdrop-video originals keep-or-delete is deferred.** | Storage vs recoverability trade-off. | `backdrop-video-renditions.md` |
+| 2026-12-06 | **How board members edit a track is deferred.** | Leaf `board-track-edit-product-call.md`. | that leaf |
+| 2026-12-06 | **Whether an embed offers downloads is deferred.** | Leaf `embed-downloads-product-call.md`. | that leaf |
+| 2026-12-06 | **Non-artist listening-party hosting is deferred.** | Studio filter + host rules need a product call. | listening-parties-discover leftovers |

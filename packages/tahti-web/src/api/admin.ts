@@ -37,6 +37,7 @@ export * from './admin/admin-grants';
 export * from './admin/admin-governance-meeting-records';
 
 export * from './admin/admin-addons';
+export * from './admin/admin-registry-plugins';
 
 export * from './admin/admin-themes';
 

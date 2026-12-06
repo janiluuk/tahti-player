@@ -45,9 +45,21 @@ const studioLoaders: Record<string, () => Promise<{ default: ResourceKey }>> = {
   fi_FI: () => import('./locales/studio/fi_FI.json'),
 };
 
+/**
+ * Listen home / widget strings follow the same pattern so the main `web`
+ * catalog stays smaller for Studio and Admin routes.
+ */
+export const LISTEN_NAMESPACE = 'listen';
+
+const listenLoaders: Record<string, () => Promise<{ default: ResourceKey }>> = {
+  en_US: () => import('./locales/listen/en_US.json'),
+  fi_FI: () => import('./locales/listen/fi_FI.json'),
+};
+
 const pending = new Map<string, Promise<Catalog>>();
 const pendingAdmin = new Map<string, Promise<ResourceKey>>();
 const pendingStudio = new Map<string, Promise<ResourceKey>>();
+const pendingListen = new Map<string, Promise<ResourceKey>>();
 
 function loadSeparateCatalog(
   loaders: Record<string, () => Promise<{ default: ResourceKey }>>,
@@ -75,6 +87,10 @@ function loadStudioCatalog(language: string): Promise<ResourceKey> {
   return loadSeparateCatalog(studioLoaders, pendingStudio, language);
 }
 
+function loadListenCatalog(language: string): Promise<ResourceKey> {
+  return loadSeparateCatalog(listenLoaders, pendingListen, language);
+}
+
 function loadNamespaceCatalog(
   language: string,
   namespace: string,
@@ -84,6 +100,9 @@ function loadNamespaceCatalog(
   }
   if (namespace === STUDIO_NAMESPACE) {
     return loadStudioCatalog(language);
+  }
+  if (namespace === LISTEN_NAMESPACE) {
+    return loadListenCatalog(language);
   }
   return loadLocaleCatalog(language).then((all) => all[namespace] ?? {});
 }
