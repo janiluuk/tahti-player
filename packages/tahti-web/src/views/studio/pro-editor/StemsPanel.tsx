@@ -182,8 +182,8 @@ export function StemsPanel({
         />
       ) : stems.length === 0 ? (
         <PageEmpty
-          title={t('empties.noStemJobsYetRequestA')}
-          description={t('empties.splitsAreCachedFor7Days')}
+          title={t('studio:empties.noStemJobsYetRequestA')}
+          description={t('studio:empties.splitsAreCachedFor7Days')}
         />
       ) : (
         <ul className="divide-border divide-y">

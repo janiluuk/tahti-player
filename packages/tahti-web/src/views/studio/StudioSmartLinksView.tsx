@@ -120,7 +120,7 @@ export function StudioSmartLinksView() {
             ) : releases.length === 0 ? (
               <PageEmpty
                 title={t('empties.noReleasesYet')}
-                description={t('empties.createAReleaseToGetIts')}
+                description={t('studio:empties.createAReleaseToGetIts')}
                 action={
                   <ButtonLink
                     to="/studio/releases"

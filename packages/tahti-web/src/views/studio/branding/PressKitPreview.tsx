@@ -39,12 +39,12 @@ export function PressKitPreview({
           <p className="text-foreground text-sm leading-relaxed">{bio}</p>
         ) : (
           <PageEmpty
-            title={t('empties.noBio')}
+            title={t('studio:empties.noBio')}
             action={
               onEditBio ? (
                 <Button size="sm" variant="secondary" onClick={onEditBio}>
                   <PencilIcon size={16} aria-hidden />
-                  {t('emptyActions.writeBio')}
+                  {t('studio:emptyActions.writeBio')}
                 </Button>
               ) : undefined
             }

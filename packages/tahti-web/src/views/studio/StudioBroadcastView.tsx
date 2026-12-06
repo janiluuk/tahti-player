@@ -107,12 +107,12 @@ const KIND_LABEL_KEYS = {
 } as const satisfies Record<AgendaKind, string>;
 
 const EMPTY_CREATE = {
-  event: { to: '/studio/events/new', label: 'emptyActions.addEvent' },
+  event: { to: '/studio/events/new', label: 'studio:emptyActions.addEvent' },
   party: {
     to: '/studio/listening-parties/new',
-    label: 'emptyActions.scheduleParty',
+    label: 'studio:emptyActions.scheduleParty',
   },
-  all: { to: '/studio/schedule', label: 'emptyActions.addBroadcast' },
+  all: { to: '/studio/schedule', label: 'studio:emptyActions.addBroadcast' },
 } as const;
 
 function filters(t: TFunction<['web', 'studio']>) {
@@ -266,8 +266,8 @@ export function StudioBroadcastView() {
                 <PageLoading />
               ) : shown.length === 0 ? (
                 <PageEmpty
-                  title={t('empties.nothingComingUp')}
-                  description={t('empties.scheduleAShowAddAnEvent')}
+                  title={t('studio:empties.nothingComingUp')}
+                  description={t('studio:empties.scheduleAShowAddAnEvent')}
                   action={
                     <ButtonLink
                       to={emptyCreate.to}

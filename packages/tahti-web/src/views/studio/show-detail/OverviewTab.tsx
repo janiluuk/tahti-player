@@ -79,7 +79,7 @@ export function OverviewTab({
       onClick={() => void bookNextInterval()}
     >
       <CalendarPlusIcon size={14} aria-hidden className="mr-1.5" />
-      {t('emptyActions.bookNextSlot', { hours: show.intervalHours })}
+      {t('studio:emptyActions.bookNextSlot', { hours: show.intervalHours })}
     </Button>
   );
 
@@ -235,8 +235,8 @@ export function OverviewTab({
           </p>
         ) : (
           <PageEmpty
-            title={t('empties.noUpcomingSlots')}
-            description={t('empties.bookAnIntervalForThisShow')}
+            title={t('studio:empties.noUpcomingSlots')}
+            description={t('studio:empties.bookAnIntervalForThisShow')}
             action={bookSlotButton}
           />
         )}
@@ -265,7 +265,7 @@ export function OverviewTab({
                   onClick={() => state.setCreateOpen(true)}
                 >
                   <PlusIcon size={16} aria-hidden />
-                  {t('emptyActions.newEpisode')}
+                  {t('studio:emptyActions.newEpisode')}
                 </Button>
               }
             />

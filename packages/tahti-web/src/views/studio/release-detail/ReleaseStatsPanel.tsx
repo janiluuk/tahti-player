@@ -24,7 +24,7 @@ import { formatPlayCount } from '../../../lib/topListEntries';
 import { STUDIO_METRIC_TONES } from '../stats/metricTones';
 
 function periodOptions(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'studio']>,
 ): SegmentedControlOption<InsightsPeriod>[] {
   return [
     { id: '7d', label: '7d' },
@@ -103,8 +103,8 @@ export function ReleaseStatsPanel({
   if (tracks.length === 0) {
     return (
       <PageEmpty
-        title={t('empties.noTracksYet')}
-        description={t('empties.addTracksToThisReleaseTo')}
+        title={t('studio:empties.noTracksYet')}
+        description={t('studio:empties.addTracksToThisReleaseTo')}
       />
     );
   }

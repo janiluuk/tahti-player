@@ -29,7 +29,7 @@ export function RecordingsTab({ state }: { state: ShowDetailState }) {
         />
       ) : recordings.length === 0 ? (
         <>
-          <PageEmpty title={t('empties.noShowRecordings')} />
+          <PageEmpty title={t('studio:empties.noShowRecordings')} />
           {bookingsLoadError ? (
             <p className="text-foreground-secondary mt-2 text-xs">
               Upcoming bookings could not be refreshed: {bookingsLoadError}

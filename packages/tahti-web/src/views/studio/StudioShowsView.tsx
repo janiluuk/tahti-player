@@ -281,7 +281,7 @@ export function StudioShowsView() {
                 />
                 {filteredShows.length === 0 ? (
                   <PageEmpty
-                    title={t('empties.noShowsMatchThisSearch')}
+                    title={t('studio:empties.noShowsMatchThisSearch')}
                     action={
                       <Button
                         size="sm"

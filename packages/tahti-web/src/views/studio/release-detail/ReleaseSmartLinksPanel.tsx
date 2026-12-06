@@ -441,8 +441,8 @@ export function ReleaseSmartLinksPanel({
       >
         {tracks.length === 0 ? (
           <PageEmpty
-            title={t('empties.noTracksYet')}
-            description={t('empties.addTracksFromYourLibraryOr')}
+            title={t('studio:empties.noTracksYet')}
+            description={t('studio:empties.addTracksFromYourLibraryOr')}
             action={addTrackButtons(true)}
           />
         ) : (

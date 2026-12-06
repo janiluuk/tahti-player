@@ -70,7 +70,7 @@ export function MultistreamPanel({
           />
         ) : targets.length === 0 ? (
           <PageEmpty
-            title={t('empties.noMultistreamDestinations')}
+            title={t('studio:empties.noMultistreamDestinations')}
             action={
               <Button
                 size="sm"
@@ -78,7 +78,7 @@ export function MultistreamPanel({
                 onClick={() => setShowAddDestination(true)}
               >
                 <PlusIcon size={16} aria-hidden />
-                {t('emptyActions.addDestination')}
+                {t('studio:emptyActions.addDestination')}
               </Button>
             }
           />

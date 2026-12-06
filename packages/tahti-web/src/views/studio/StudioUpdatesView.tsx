@@ -202,7 +202,7 @@ export function StudioUpdatesView({
             <StudioPanel>
               {posts.length === 0 ? (
                 <PageEmpty
-                  title={t('empties.noPostsYet')}
+                  title={t('studio:empties.noPostsYet')}
                   description={t('studio:studioUpdates.postsEmptyDescription')}
                 />
               ) : (
@@ -304,7 +304,7 @@ export function StudioUpdatesView({
             <StudioPanel>
               {drafts.length === 0 ? (
                 <PageEmpty
-                  title={t('empties.noDraftsYet')}
+                  title={t('studio:empties.noDraftsYet')}
                   description={t('studio:studioUpdates.draftsEmptyDescription')}
                 />
               ) : (

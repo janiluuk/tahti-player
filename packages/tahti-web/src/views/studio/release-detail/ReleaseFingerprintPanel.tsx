@@ -43,7 +43,7 @@ export function ReleaseFingerprintPanel({
           action={
             <Button size="sm" variant="secondary" onClick={onUploadAudio}>
               <UploadIcon size={16} aria-hidden />
-              {t('emptyActions.uploadAudio')}
+              {t('studio:emptyActions.uploadAudio')}
             </Button>
           }
         />

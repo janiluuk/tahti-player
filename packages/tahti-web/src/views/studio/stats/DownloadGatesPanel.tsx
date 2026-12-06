@@ -99,8 +99,8 @@ export function DownloadGatesPanel() {
       </div>
       {stats.items.length === 0 ? (
         <PageEmpty
-          title={t('empties.noGatedTracks')}
-          description={t('empties.turnOnAFollowOrRepost')}
+          title={t('studio:empties.noGatedTracks')}
+          description={t('studio:empties.turnOnAFollowOrRepost')}
         />
       ) : (
         <HorizontalScroll

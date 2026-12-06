@@ -405,7 +405,7 @@ export function StudioEditorListView() {
                           variant="secondary"
                         >
                           <UploadIcon size={16} aria-hidden />
-                          {t('emptyActions.uploadTrack')}
+                          {t('studio:emptyActions.uploadTrack')}
                         </ButtonLink>
                       ) : undefined
                     }

@@ -559,7 +559,7 @@ export function StudioPlaylistEditorView({ slug }: { slug: string }) {
                           onClick={() => setEditing(true)}
                         >
                           <ListPlusIcon size={16} aria-hidden />
-                          {t('emptyActions.addTracks')}
+                          {t('studio:emptyActions.addTracks')}
                         </Button>
                       )
                     }

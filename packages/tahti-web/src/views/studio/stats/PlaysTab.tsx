@@ -66,7 +66,7 @@ export function PlaysTab({ state }: { state: StatsData }) {
         </Button>
       </div>
       {plays.daily.length === 0 ? (
-        <PageEmpty title={t('empties.noPlaysPeriod')} />
+        <PageEmpty title={t('studio:empties.noPlaysPeriod')} />
       ) : useHeatmap ? (
         <HorizontalScroll label={t('studio:playsTab.dailyPlays')}>
           <CalendarHeatmap

@@ -112,7 +112,10 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
               onRetry={() => setAttempt((n) => n + 1)}
             />
           ) : notFound ? (
-            <PageEmpty headingLevel={1} title={t('empties.episodeNotFound')} />
+            <PageEmpty
+              headingLevel={1}
+              title={t('studio:empties.episodeNotFound')}
+            />
           ) : (
             <PageLoading label={t('loading.loading')} />
           )}

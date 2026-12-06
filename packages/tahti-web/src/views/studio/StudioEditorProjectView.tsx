@@ -212,8 +212,10 @@ export function StudioEditorProjectView({ id }: { id: string }) {
                 {!project.soundId && (
                   <PageEmpty
                     className="mt-4"
-                    title={t('empties.noArchiveSeed')}
-                    description={t('empties.createAProjectFromAnArchive')}
+                    title={t('studio:empties.noArchiveSeed')}
+                    description={t(
+                      'studio:empties.createAProjectFromAnArchive',
+                    )}
                     action={
                       <ButtonLink
                         to="/studio/editor"
@@ -221,7 +223,7 @@ export function StudioEditorProjectView({ id }: { id: string }) {
                         variant="secondary"
                       >
                         <FolderOpenIcon size={16} aria-hidden />
-                        {t('emptyActions.openLibrary')}
+                        {t('studio:emptyActions.openLibrary')}
                       </ButtonLink>
                     }
                   />

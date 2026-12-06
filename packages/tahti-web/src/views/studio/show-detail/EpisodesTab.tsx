@@ -26,7 +26,7 @@ export function EpisodesTab({ state }: { state: ShowDetailState }) {
         />
       ) : episodes.length === 0 ? (
         <PageEmpty
-          title={t('empties.noShowEpisodes')}
+          title={t('studio:empties.noShowEpisodes')}
           action={
             state.show?.mode === 'SINGLE' ? undefined : (
               <Button
@@ -35,7 +35,7 @@ export function EpisodesTab({ state }: { state: ShowDetailState }) {
                 onClick={() => setCreateOpen(true)}
               >
                 <PlusIcon size={16} aria-hidden />
-                {t('emptyActions.newEpisode')}
+                {t('studio:emptyActions.newEpisode')}
               </Button>
             )
           }

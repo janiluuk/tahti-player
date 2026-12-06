@@ -194,8 +194,8 @@ export function DeliveryTab({
             />
           ) : royalties.length === 0 ? (
             <PageEmpty
-              title={t('empties.noReportsYet')}
-              description={t('empties.syncedMonthlyAfterDspDelivery')}
+              title={t('studio:empties.noReportsYet')}
+              description={t('studio:empties.syncedMonthlyAfterDspDelivery')}
             />
           ) : (
             <ul className="divide-border divide-y text-xs">

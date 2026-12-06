@@ -250,8 +250,8 @@ export function TakeMetamorphDialog({
           <InlineLoader label={t('studio:takeMetamorph.loadingVersions')} />
         ) : versions.length < 2 ? (
           <PageEmpty
-            title={t('empties.twoVersionsNeeded')}
-            description={t('empties.uploadOrRenderAnotherRevisionOf')}
+            title={t('studio:empties.twoVersionsNeeded')}
+            description={t('studio:empties.uploadOrRenderAnotherRevisionOf')}
           />
         ) : (
           <>

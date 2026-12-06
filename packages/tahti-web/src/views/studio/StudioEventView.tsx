@@ -68,7 +68,7 @@ export function StudioEventView({ eventId }: { eventId: string }) {
         {event === undefined ? (
           <PageLoading label={t('loading.loading')} />
         ) : event === null ? (
-          <PageEmpty title={t('empties.eventNotFound')} />
+          <PageEmpty title={t('studio:empties.eventNotFound')} />
         ) : (
           <ViewShell
             title={event.title}

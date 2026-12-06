@@ -9,7 +9,7 @@ import type {
 } from '../../../api/studio-types';
 import { RELEASE_CREDIT_ROLES } from '../../../api/studio-types';
 import { PageEmpty } from '../../../components/PageStates';
-import { webT } from '../../../lib/webT';
+import { studioT } from '../../../lib/webT';
 
 export function CreditsEditor({
   credits,
@@ -30,7 +30,7 @@ export function CreditsEditor({
       </p>
       {credits.length === 0 && (
         <PageEmpty
-          title={t('empties.noDistributionCredits')}
+          title={t('studio:empties.noDistributionCredits')}
           action={
             <Button
               size="sm"
@@ -109,7 +109,7 @@ export function CreditsEditor({
                 size="icon-sm"
                 variant="text"
                 disabled={busy}
-                aria-label={webT()('a11yNamed.removeCredit', {
+                aria-label={studioT()('a11yNamed.removeCredit', {
                   name: credit.name || index + 1,
                 })}
                 onClick={() =>

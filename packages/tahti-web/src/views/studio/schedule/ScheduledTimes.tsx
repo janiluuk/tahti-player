@@ -82,13 +82,13 @@ export function ScheduledTimes({
       {items.length === 0 ? (
         <div className="px-4 py-5">
           <PageEmpty
-            title={t('empties.nothingScheduledYet')}
-            description={t('empties.pickALocalDateAndTime')}
+            title={t('studio:empties.nothingScheduledYet')}
+            description={t('studio:empties.pickALocalDateAndTime')}
             action={
               onAdd ? (
                 <Button size="sm" variant="secondary" onClick={onAdd}>
                   <CalendarPlusIcon size={16} aria-hidden />
-                  {t('emptyActions.addBroadcast')}
+                  {t('studio:emptyActions.addBroadcast')}
                 </Button>
               ) : undefined
             }

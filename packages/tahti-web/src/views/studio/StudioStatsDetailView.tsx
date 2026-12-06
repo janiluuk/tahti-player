@@ -145,7 +145,7 @@ export function StudioStatsDetailView() {
                 title={t('studio:studioStatsDetailView.dailyActivity')}
               >
                 {data.daily.length === 0 ? (
-                  <PageEmpty title={t('empties.noDailyActivity')} />
+                  <PageEmpty title={t('studio:empties.noDailyActivity')} />
                 ) : useHeatmap ? (
                   <HorizontalScroll
                     label={t('studio:studioStatsDetailView.dailyActivity')}
