@@ -11,6 +11,7 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
+| open    | [cdn-tahti-local-migration.md](cdn-tahti-local-migration.md) | Production media lost (tahti bucket never backed up); recover, move MinIO + cache to tahti.local, replica on vimage, offsite DR |
 | partial | [beta-launch-findings.md](beta-launch-findings.md) | Channel blocks packing regression covered; left: beta content cleanup + live beta checks |
 | partial | [signup-to-first-upload-audit.md](signup-to-first-upload-audit.md) | Resend verification, clean /verify, Join confirmation + editable handle, first-run Studio card, upload progress/cancel, after-upload next steps shipped (2026-12-02); left: terms step, Listener/Artist choice, membership story, onboarding steps (product calls), production hCaptcha check |
 | partial | [invite-readiness.md](invite-readiness.md) | 2026-12-05 prod check: API healthy, captcha off on both sides, DKIM CNAMEs point at the apex so invite mail can be quarantined; mock e2e covers verify-then-publish |
@@ -44,7 +45,6 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
-| partial | [i18n-studio-namespace-split.md](i18n-studio-namespace-split.md) | Studio strings out of `web`: `studioFans` moved (16 keys); left: ~460 `studio*` keys, one view per PR |
 | blocked | [waveform-real-playback-check.md](waveform-real-playback-check.md) | Check played colour, bar width and contrast on a real playing track (needs a device) |
 | partial | [image-original-recrop.md](image-original-recrop.md) | Originals + Re-crop on every Studio image field incl. posts (#2246); nightly cleanup; left: staging CORS / browser Re-crop assert |
 | blocked | [image-renditions-deploy-watch.md](image-renditions-deploy-watch.md) | Merge and deploy the tahti-org branch, then watch `light-daily` drain `remaining` to 0 |
@@ -81,7 +81,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [next-50e-batch-2026-12.md](next-50e-batch-2026-12.md) | Next 50e (2026-12-06), 38 of 50 shipped; decisions + live/ops leftovers (covers, CDN openresty, retention dry-run, grafana) |
 | open    | [next-30d-batch-2026-12.md](next-30d-batch-2026-12.md) | Next 30d: private HLS prototype, image re-crop leftovers, MinIO asserts, live checks |
 | partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Engine DJ + playlist files + virtualized facets (0.0.514); left: release scroll check, Rekordbox master.db |
-| partial | [next-40-batch-2026-12.md](next-40-batch-2026-12.md) | Next 40 engineering batch (2026-12): 16 of 40 slices shipped (docs, scripts, ops wraps, org defaults); left: SPA e2e ports, Studio i18n split, OpenAPI/TestContext, retention worker |
+| partial | [next-40-batch-2026-12.md](next-40-batch-2026-12.md) | Next 40 engineering batch (2026-12): 17 of 40 slices shipped (docs, scripts, ops wraps, org defaults, Studio i18n split); left: SPA e2e ports, OpenAPI/TestContext, retention worker |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
 | partial | [events-import-daily.md](events-import-daily.md) | Importer shipped; prod extract 12→521 published (2026-12-04); left: nightly leftover fill + spot-check |
 | partial | [waveform-bold-reflection-cover-color.md](waveform-bold-reflection-cover-color.md) | Waveforms: bold, reflection and cover colours done on all playback surfaces (0.0.505); left: one real-device check ([next-40 slice 6](waveform-real-playback-check.md)) |
