@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -48,7 +48,9 @@ describe('StudioCollectionMoreMenu', () => {
 
   it('does not offer it for ordinary playlists or existing DJ set series', async () => {
     await openMenu(collection({ name: 'Road trip' }));
-    expect(await screen.findByText('Make private')).toBeVisible();
+    await waitFor(() => {
+      expect(screen.getByText('Make private')).toBeVisible();
+    });
     expect(screen.queryByText('Mark as DJ set series')).toBeNull();
   });
 });
