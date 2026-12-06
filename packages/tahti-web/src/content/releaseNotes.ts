@@ -41,8 +41,6 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
     version: '0.0.533',
-    version: '0.0.532',
-    version: '0.0.531',
     sections: [
       {
         id: 'listen',
@@ -153,6 +151,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Studio → Tracks puts search, types, sort and size in one filter bar: types sit in a multiselect (all shown by default), waveforms are taller on the large size, and the pinned counter is gone so the toolbar stays calm.',
           'The audio editor keeps your work safe: if a project fails to open you get a Retry instead of an empty project that could overwrite your edits, and opening a project no longer saves it for nothing. Track buttons on the timeline are bigger and easier to hit, the pro editor explains its two modes in plain words, and a simpler waveform no longer shows up as an error. Playlist covers in Studio → Collections open the playlist editor. In Finnish the Studio editor is now called Editori.',
           'Studio’s Get started card now ticks off profile, first track and go live as you finish each one, and stays until all three are done so you always know the next step.',
           'When you start a group or edit its settings, you pick a cover with the same crop-and-upload tool as playlists, instead of pasting an image URL.',

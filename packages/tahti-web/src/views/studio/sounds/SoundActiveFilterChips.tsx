@@ -17,8 +17,8 @@ export function SoundActiveFilterChips({
     setQuery,
     embedFilter,
     setEmbedFilter,
-    contentTypeFilter,
-    setContentTypeFilter,
+    contentTypeSelection,
+    setContentTypeSelection,
     genreFilter,
     setGenreFilter,
     tagFilters,
@@ -58,13 +58,16 @@ export function SoundActiveFilterChips({
       onRemove: () => setQuery(''),
     });
   }
-  if (contentTypeFilter !== 'ALL') {
+  for (const typeId of contentTypeSelection) {
     chips.push({
-      id: 'type',
+      id: `type-${typeId}`,
       label: t('studio:library.filterChipType', {
-        value: contentTypeLabel(contentTypeFilter),
+        value: contentTypeLabel(typeId),
       }),
-      onRemove: () => setContentTypeFilter('ALL'),
+      onRemove: () =>
+        setContentTypeSelection(
+          contentTypeSelection.filter((entry) => entry !== typeId),
+        ),
     });
   }
   if (embedFilter !== 'NATIVE') {

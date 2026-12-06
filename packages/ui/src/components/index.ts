@@ -82,6 +82,7 @@ export * from './Skeleton';
 export * from './Slider';
 export * from './SoundAudience';
 export * from './SortMenuButton';
+export * from './MultiSelectMenuButton';
 export * from './SortableBlocks';
 export * from './StatChip';
 export * from './StatTile';
