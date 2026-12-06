@@ -26,12 +26,23 @@ string diff. Other sessions own Next 30g and Next 50f: no overlap.
 14. [x] `moderate-gate-h1`
 15. [x] `onboarding-signed-out` — Welcome + Log in instead of a blank page
 16. [x] `fi-last-english-strings` — chat title, genre/group placeholders, via provider
+17. [x] `channel-releases-i18n` — channel Releases loading/error/queue strings
+18. [x] `a11y-related-artist-focus-ring` — focus ring, not just a 10 % tint
+19. [x] `a11y-player-preview-focus-ring` — channel designer player preview
+20. [x] `jam-search-focus-and-button` — Jam search focus-within ring; Clear is a library `Button`
+21. [x] `card-24px-targets` — card title/artist rows 24 px (axe target-size on every Listen card at 360)
+22. [x] `i18n-hardcoded-labels` — Search embeds, Add person, Save, Saving…
+23. [x] `i18n-example-placeholders` — overlay schedule, top bar, preset, nameplate
+24. [x] `download-gates-error-i18n`
 
 ## Checked, not bugs
 
 - Signed-out pages read ICY titles from radio streams (CORS errors in a fresh
   browser): reads a few KB, cancels, and caches unreadable stations.
-- `/more` diagram zoom controls at 768 px and Listen card target-size at 390:
-  did not reproduce on a rerun.
+- `/more` diagram zoom controls at 768 px: did not reproduce on a rerun.
+- Keyboard Tab pass over 244 routes: everything else shows a ring; the
+  event/party form inputs flagged by the crawler do have `focus-visible` rings.
+- Decorative blurred avatar wash in `DirectoryArtistCardGrid` stays a plain
+  `aria-hidden` `<img>` (already falls back to placeholder art).
 - Hidden duplicate cover links (`aria-hidden`, `tabindex=-1`) on playlists and
   Discover are deliberate.
