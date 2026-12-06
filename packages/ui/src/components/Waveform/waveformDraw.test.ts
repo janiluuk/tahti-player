@@ -132,11 +132,16 @@ describe('coverWaveformColors', () => {
     expect(coverWaveformColors([128, 128, 130], true)).toBeNull();
   });
 
-  it('plays in the cover hue and unplayed in the opposite hue', () => {
+  it('plays in the cover hue and unplayed/cursor in the opposite hue', () => {
     const [hue] = rgbToHsl([200, 60, 40]);
     const colors = coverWaveformColors([200, 60, 40], true)!;
+    const opposite = Math.round((hue + 180) % 360);
     expect(colors.played).toContain(`hsl(${Math.round(hue)} `);
-    expect(colors.unplayed).toContain(`hsl(${Math.round((hue + 180) % 360)} `);
+    expect(colors.unplayed).toContain(`hsl(${opposite} `);
+    expect(colors.cursor).toContain(`hsl(${opposite} `);
+    expect(hslLightness(colors.cursor)).toBeGreaterThan(
+      hslLightness(colors.unplayed),
+    );
   });
 
   it.each([true, false])(

@@ -2,10 +2,10 @@ import { getJson } from './http';
 import { isForceMock } from './mode';
 import { readIcyStreamTitle } from './radio-sources';
 
-type StationProgramme = { title: string | null; artist: string | null };
+export type StationProgramme = { title: string | null; artist: string | null };
 
 const CACHE_MS = 20_000;
-const cache = new Map<string, { at: number; value: string | null }>();
+const cache = new Map<string, { at: number; value: StationProgramme | null }>();
 
 /** Programme pages the API has no parser for (it answers 404). That does
  * not change while the page is open, so they are not asked about again. */
@@ -31,12 +31,10 @@ export function formatStationProgramme(
   return parts.length > 0 ? parts.join(' · ') : null;
 }
 
-/** What a station's own programme page says is on, via the API. Null when
- * the API has no parser for that station or the page gave nothing. Results
- * are kept for 20 seconds, matching the API's own cache. */
-export async function fetchStationProgramme(
+/** Structured programme + track from a station's programme page. */
+export async function fetchStationProgrammeFields(
   programmingUrl: string,
-): Promise<string | null> {
+): Promise<StationProgramme | null> {
   if (isForceMock()) {
     return null;
   }
@@ -47,13 +45,14 @@ export async function fetchStationProgramme(
   if (cached && Date.now() - cached.at < CACHE_MS) {
     return cached.value;
   }
-  let value: string | null;
+  let value: StationProgramme | null;
   try {
-    value = formatStationProgramme(
-      await getJson<StationProgramme>(
-        `/api/v1/internet-radio/now-playing?url=${encodeURIComponent(programmingUrl)}`,
-      ),
+    value = await getJson<StationProgramme>(
+      `/api/v1/internet-radio/now-playing?url=${encodeURIComponent(programmingUrl)}`,
     );
+    if (!value?.title?.trim() && !value?.artist?.trim()) {
+      value = null;
+    }
   } catch (error) {
     if (error instanceof Error && error.message.endsWith('→ 404')) {
       unsupported.add(programmingUrl);
@@ -62,6 +61,17 @@ export async function fetchStationProgramme(
   }
   cache.set(programmingUrl, { at: Date.now(), value });
   return value;
+}
+
+/** What a station's own programme page says is on, via the API. Null when
+ * the API has no parser for that station or the page gave nothing. Results
+ * are kept for 20 seconds, matching the API's own cache. */
+export async function fetchStationProgramme(
+  programmingUrl: string,
+): Promise<string | null> {
+  return formatStationProgramme(
+    await fetchStationProgrammeFields(programmingUrl),
+  );
 }
 
 /** What is on a station right now: its programme page first (programme and

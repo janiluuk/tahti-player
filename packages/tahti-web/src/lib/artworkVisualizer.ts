@@ -1,8 +1,11 @@
 import type { VisualPreset } from '../api/channel-design';
 
+/** Calm water variants used when a track/release has no saved visualizer.
+ * Pond / mirror / glass — all reactive, all quiet. */
 const ARTWORK_VISUALIZER_PRESETS: readonly VisualPreset[] = [
   'WATER_RIPPLE',
-  'VIDEO_KINECT',
+  'WAVEFORM_BARS',
+  'PARTICLE_FIELD',
 ];
 
 function hashSeed(seed: string): number {

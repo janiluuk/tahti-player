@@ -1,3 +1,14 @@
+## 2026-12-06 — Waveform playhead + vivid (0.0.566)
+
+Hide start-of-track white cursor; counter-colour playhead while playing;
+more vivid cover-tinted waveform bars (`@tahti-player/ui` Waveform).
+
+
+## 2026-12-06 — What is Tahti simplified + why subpage (0.0.559)
+
+Monetize / fans highlights up front; short pillars; Why Tahti exists moved
+to `/what-is-it/why` with a link button from the main pitch.
+
 ## 2026-12-06 — FI Striimaa + session ships (0.0.558)
 
 Go-live Finnish: Striimaa / Striimaus. Also in this tree: release download

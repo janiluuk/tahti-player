@@ -1,5 +1,6 @@
-import { render } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 
 import '@tahti-player/tailwind-config';
 
@@ -87,6 +88,24 @@ describe('PlayerBar', () => {
       longArtist,
     );
     expect(asFragment()).toMatchSnapshot();
+  });
+
+  it('cover expand button calls onCoverClick', async () => {
+    const onCoverClick = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <PlayerBar.NowPlaying
+        title="Song Title"
+        artist="Artist Name"
+        coverUrl="https://picsum.photos/48"
+        onCoverClick={onCoverClick}
+        coverActionLabel="Open full-screen player"
+      />,
+    );
+    await user.click(
+      screen.getByRole('button', { name: 'Open full-screen player' }),
+    );
+    expect(onCoverClick).toHaveBeenCalledOnce();
   });
 
   it('(Snapshot) no artwork fallback', () => {

@@ -29,12 +29,14 @@ const labels = {
 };
 
 export const Default: Story = {
+  name: 'Full-width seek above bar',
   render: () => (
     <>
       <PlayerBar.SeekBar
         progress={35}
         elapsedSeconds={97}
         remainingSeconds={1297}
+        onSeek={noop}
       />
       <PlayerBar
         left={
@@ -42,6 +44,8 @@ export const Default: Story = {
             title="Song Title"
             artist="Artist Name"
             coverUrl={cover}
+            onCoverClick={noop}
+            coverActionLabel="Open full-screen player"
           />
         }
         center={

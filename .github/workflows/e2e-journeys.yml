@@ -125,7 +125,7 @@ jobs:
 
       - name: Upload per-test timings
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: e2e-mock-timings-${{ matrix.shard }}
           path: packages/tahti-web/e2e-timings.json
@@ -134,7 +134,7 @@ jobs:
 
       - name: Upload test results
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: e2e-mock-test-results-${{ matrix.shard }}
           path: packages/tahti-web/test-results/

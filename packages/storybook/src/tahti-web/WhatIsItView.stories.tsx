@@ -16,7 +16,7 @@ const meta: Meta<typeof WhatIsItView> = {
     docs: {
       description: {
         component:
-          'Public `/what-is-it` pitch: who it is for, what it does, and the feature set — reconstructed from the org README.',
+          'Public `/what-is-it` pitch: monetize and fans up front, short pillars, money glance, and a link to Why Tahti exists.',
       },
     },
   },
@@ -44,18 +44,12 @@ export const Default: Story = {
       }),
     ).toBeVisible();
     await expect(
-      canvas.getByRole('link', {
-        name: 'See all the goodies it covers here!',
+      canvas.getByRole('heading', {
+        name: 'Monetize all or some of your work',
       }),
     ).toBeVisible();
     await expect(
-      canvas.getByRole('heading', { name: /Built for people who make/ }),
-    ).toBeVisible();
-    await expect(
-      canvas.getByRole('heading', { name: /One platform instead of five/ }),
-    ).toBeVisible();
-    await expect(
-      canvas.getByRole('heading', { name: /The pieces that replace/ }),
+      canvas.getByRole('link', { name: 'Why Tahti exists' }),
     ).toBeVisible();
     await expect(
       canvas.getAllByRole('link', { name: 'Join Tahti' })[0],

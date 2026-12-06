@@ -12,25 +12,26 @@ const scheme: VisualizerScheme = {
   muted: '#64748B',
 };
 
-describe('waveformBarsPreset', () => {
-  it('adds one bar mesh per configured bar to the scene', () => {
+describe('waveformBarsPreset (water mirror)', () => {
+  it('adds a rippling water plane to the scene', () => {
     const scene = new THREE.Scene();
     waveformBarsPreset.build(scene, scheme);
 
-    const group = scene.children[0] as THREE.Group;
-    expect(group).toBeInstanceOf(THREE.Group);
-    expect(group.children).toHaveLength(48);
-    expect(group.children.every((bar) => bar instanceof THREE.Mesh)).toBe(true);
+    expect(waveformBarsPreset.id).toBe('WAVEFORM_BARS');
+    expect(scene.children).toHaveLength(1);
+    expect(scene.children[0]).toBeInstanceOf(THREE.Mesh);
   });
 
-  it('update() eases bar height toward the current audio level without throwing', () => {
+  it('update() displaces the surface with the audio level without throwing', () => {
     const scene = new THREE.Scene();
     const preset = waveformBarsPreset.build(scene, scheme);
-    const group = scene.children[0] as THREE.Group;
-    const firstBar = group.children[0] as THREE.Mesh;
-    const initialScaleY = firstBar.scale.y;
+    const mesh = scene.children[0] as THREE.Mesh;
+    const position = (mesh.geometry as THREE.PlaneGeometry).getAttribute(
+      'position',
+    ) as THREE.BufferAttribute;
+    const before = position.getZ(0);
 
-    expect(() => preset.update(0, 1)).not.toThrow();
-    expect(firstBar.scale.y).not.toBe(initialScaleY);
+    expect(() => preset.update(1.5, 0.8)).not.toThrow();
+    expect(position.getZ(0)).not.toBe(before);
   });
 });

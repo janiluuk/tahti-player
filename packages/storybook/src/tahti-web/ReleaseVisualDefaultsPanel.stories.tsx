@@ -18,4 +18,6 @@ const meta: Meta<typeof ReleaseVisualDefaultsPanel> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const ParticleFieldByDefault: Story = {};
+export const WaterPondByDefault: Story = {
+  name: 'Water pond by default',
+};

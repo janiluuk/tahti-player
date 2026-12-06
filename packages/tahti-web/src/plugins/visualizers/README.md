@@ -44,7 +44,7 @@ One module per preset under `presets/`. `shared.ts` has the two things
 multiple presets genuinely reuse: `createGlowTexture()` (a radial-gradient
 sprite texture, used by Particle Field / Cloudscape / Lens Flares) and the
 `TAU` constant. `index.ts` is the registry: `visualizerPresets` (array)
-and `visualizerPreset(id)` (lookup, **falls back to Aurora** for an
+and `visualizerPreset(id)` (lookup, **falls back to Water pond** for an
 unrecognized id — matches every caller's own `?? 'AURORA'` default in
 `ChannelView.tsx`/`ChannelDesigner.tsx`, so don't rely on this throwing
 for a typo'd id).

@@ -103,6 +103,7 @@ import {
   privacyRoute,
   termsRoute,
   whatIsItRoute,
+  whyTahtiExistsRoute,
 } from './router/routes-info';
 import {
   artistRoute,
@@ -391,6 +392,7 @@ const routeTree = rootRoute.addChildren([
     discussionTopicRoute,
     featureRequestsRoute,
     aboutRoute,
+    whyTahtiExistsRoute,
     whatIsItRoute,
     howItWorksRoute,
     forArtistsRoute,

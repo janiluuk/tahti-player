@@ -33,13 +33,22 @@ export const Aurora: Story = {
   },
 };
 
-export const WaveformBars: Story = {
+export const WaterPond: Story = {
+  name: 'Water pond',
+  args: {
+    preset: 'WATER_RIPPLE',
+  },
+};
+
+export const WaterMirror: Story = {
+  name: 'Water mirror',
   args: {
     preset: 'WAVEFORM_BARS',
   },
 };
 
-export const ParticleField: Story = {
+export const WaterGlass: Story = {
+  name: 'Water glass',
   args: {
     preset: 'PARTICLE_FIELD',
   },
@@ -106,7 +115,7 @@ const ARTWORK_TRACKS = [
  * the channel's. "Next track" swaps the cover the way a track change does. */
 export const FollowsArtworkColour: Story = {
   args: {
-    preset: 'PARTICLE_FIELD',
+    preset: 'WATER_RIPPLE',
     followArtworkColor: true,
   },
   render: function FollowsArtworkColourStory(args) {
@@ -135,7 +144,7 @@ export const FollowsArtworkColour: Story = {
 export const SavedSettingsJson: Story = {
   name: 'Saved look JSON (colorSchemeJson + visualSettingsJson)',
   args: {
-    preset: 'PARTICLE_FIELD',
+    preset: 'WATER_RIPPLE',
     colorSchemeJson: JSON.stringify({
       accent: '#A855F7',
       highlight: '#EC4899',
@@ -143,7 +152,7 @@ export const SavedSettingsJson: Story = {
       text: '#FAF5FF',
     }),
     visualSettingsJson: JSON.stringify({
-      PARTICLE_FIELD: { speed: 1.6, intensity: 1.4, audioReactive: false },
+      WATER_RIPPLE: { speed: 1.6, intensity: 1.4, audioReactive: false },
     }),
   },
 };

@@ -66,7 +66,13 @@ type ColorChoice = {
   progressColor?: string;
 };
 
-function themeColors(el: HTMLElement, choice: ColorChoice = {}) {
+const PLAYHEAD_HIDE_FRACTION = 0.004;
+
+function themeColors(
+  el: HTMLElement,
+  choice: ColorChoice = {},
+  progressFraction = 0,
+) {
   const tint = choice.tintRgb
     ? coverWaveformColors(
         choice.tintRgb,
@@ -75,6 +81,7 @@ function themeColors(el: HTMLElement, choice: ColorChoice = {}) {
           : isDarkSurface(el),
       )
     : null;
+  const showPlayhead = progressFraction > PLAYHEAD_HIDE_FRACTION;
   return {
     waveColor:
       choice.waveColor ??
@@ -84,7 +91,8 @@ function themeColors(el: HTMLElement, choice: ColorChoice = {}) {
       choice.progressColor ??
       tint?.played ??
       readCssVar(el, '--color-primary', '#6cf'),
-    cursorColor: readCssVar(el, '--color-foreground', '#fff'),
+    cursorColor: tint?.cursor ?? readCssVar(el, '--color-accent', '#f59e0b'),
+    cursorWidth: showPlayhead ? 2 : 0,
   };
 }
 
@@ -145,6 +153,19 @@ export const Waveform: FC<WaveformProps> = ({
   const seekable = Boolean(onSeek || media);
   const key = peaksKey(peaks);
 
+  const currentFraction = (): number => {
+    if (media && durationSec > 0) {
+      return clamp01(media.currentTime / durationSec);
+    }
+    if (progress != null && Number.isFinite(progress)) {
+      return clamp01(progress);
+    }
+    const ws = wsRef.current;
+    return ws && durationSec > 0
+      ? clamp01(ws.getCurrentTime() / durationSec)
+      : 0;
+  };
+
   useEffect(() => {
     const container = containerRef.current;
     if (!container || durationSec <= 0) {
@@ -170,11 +191,17 @@ export const Waveform: FC<WaveformProps> = ({
         // Peaks + duration must always be present: without them wavesurfer
         // fetches and decodes the media `src`, and a later `load('')` would
         // strip the global player's source. Peaks come from the server only.
+        const startFraction =
+          media && durationSec > 0
+            ? clamp01(media.currentTime / durationSec)
+            : progressRef.current != null &&
+                Number.isFinite(progressRef.current)
+              ? clamp01(progressRef.current)
+              : 0;
         const options: ConstructorParameters<typeof WaveSurferCtor>[0] = {
           container: root,
           height: heightRef.current,
-          ...themeColors(root, colorsRef.current),
-          cursorWidth: 1,
+          ...themeColors(root, colorsRef.current, startFraction),
           barWidth: 2,
           barGap: 1,
           barRadius: 2,
@@ -221,26 +248,45 @@ export const Waveform: FC<WaveformProps> = ({
         }
 
         const ws = WaveSurferCtor.create(options);
-        const startAt = progressRef.current;
-        if (!media && startAt != null && Number.isFinite(startAt)) {
-          ws.setTime(clamp01(startAt) * durationSec);
-          paintProgress(ws, startAt);
+        if (!media && startFraction > 0) {
+          ws.setTime(startFraction * durationSec);
+          paintProgress(ws, startFraction);
         }
         subscriptions.push(ws.on('error', () => setFailed(true)));
         wsRef.current = ws;
 
+        const syncPlayhead = (fraction: number) => {
+          if (!containerRef.current) {
+            return;
+          }
+          ws.setOptions(
+            themeColors(containerRef.current, colorsRef.current, fraction),
+          );
+        };
+
         subscriptions.push(
           ws.on('interaction', (time: number) => {
-            onSeekRef.current?.(
-              clamp01(time / (ws.getDuration() || durationSec)),
-            );
+            const fraction = clamp01(time / (ws.getDuration() || durationSec));
+            syncPlayhead(fraction);
+            onSeekRef.current?.(fraction);
+          }),
+        );
+        subscriptions.push(
+          ws.on('timeupdate', (time: number) => {
+            syncPlayhead(clamp01(time / (ws.getDuration() || durationSec)));
           }),
         );
         subscriptions.push(
           observeThemeChange(() => {
             if (containerRef.current) {
               ws.setOptions(
-                themeColors(containerRef.current, colorsRef.current),
+                themeColors(
+                  containerRef.current,
+                  colorsRef.current,
+                  clamp01(
+                    ws.getCurrentTime() / (ws.getDuration() || durationSec),
+                  ),
+                ),
               );
             }
           }),
@@ -265,7 +311,9 @@ export const Waveform: FC<WaveformProps> = ({
   useEffect(() => {
     const ws = wsRef.current;
     if (ws && containerRef.current) {
-      ws.setOptions(themeColors(containerRef.current, colorsRef.current));
+      ws.setOptions(
+        themeColors(containerRef.current, colorsRef.current, currentFraction()),
+      );
     }
   }, [tintKey, tintScheme, waveColor, progressColor]);
 
@@ -281,25 +329,18 @@ export const Waveform: FC<WaveformProps> = ({
     if (!ws || media || progress == null || !Number.isFinite(progress)) {
       return;
     }
-    const time = clamp01(progress) * durationSec;
+    const fraction = clamp01(progress);
+    const time = fraction * durationSec;
     if (Math.abs(ws.getCurrentTime() - time) > 0.05) {
       ws.setTime(time);
     }
-    paintProgress(ws, progress);
+    paintProgress(ws, fraction);
+    if (containerRef.current) {
+      ws.setOptions(
+        themeColors(containerRef.current, colorsRef.current, fraction),
+      );
+    }
   }, [progress, durationSec, media]);
-
-  const currentFraction = (): number => {
-    if (media && durationSec > 0) {
-      return clamp01(media.currentTime / durationSec);
-    }
-    if (progress != null && Number.isFinite(progress)) {
-      return clamp01(progress);
-    }
-    const ws = wsRef.current;
-    return ws && durationSec > 0
-      ? clamp01(ws.getCurrentTime() / durationSec)
-      : 0;
-  };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(event);

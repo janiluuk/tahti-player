@@ -4,31 +4,61 @@ import { useState } from 'react';
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, ButtonLink, Tooltip } from '@tahti-player/ui';
 
-const DISMISSED_KEY = 'tahti-web-welcome-dismissed';
+const READ_KEY = 'tahti-web-welcome-read';
+const SESSION_DISMISS_KEY = 'tahti-web-welcome-session-dismissed';
 
-function readDismissed(): boolean {
+function readFlag(storage: Storage, key: string): boolean {
   try {
-    return localStorage.getItem(DISMISSED_KEY) === '1';
+    return storage.getItem(key) === '1';
   } catch {
     return false;
   }
 }
 
-/** First-visit introduction on the front page for signed-out visitors:
- * what Tahti is, and where to go next. Can be hidden for good. */
+function writeFlag(storage: Storage, key: string) {
+  try {
+    storage.setItem(key, '1');
+  } catch {
+    // ignore
+  }
+}
+
+export function hasReadWelcomeStrip(): boolean {
+  if (typeof localStorage === 'undefined') {
+    return false;
+  }
+  return readFlag(localStorage, READ_KEY);
+}
+
+/** First-visit introduction on Listen for signed-out visitors. Stays at the
+ * top until a CTA is opened (“read”). Closing with X only hides it for this
+ * browser session, so it returns next visit if still unread. */
 export function WelcomeStrip() {
   const { t } = useTranslation(['web', 'listen']);
-  const [dismissed, setDismissed] = useState(readDismissed);
-  if (dismissed) {
+  const [hidden, setHidden] = useState(() => {
+    if (typeof localStorage === 'undefined') {
+      return true;
+    }
+    if (hasReadWelcomeStrip()) {
+      return true;
+    }
+    if (typeof sessionStorage !== 'undefined') {
+      return readFlag(sessionStorage, SESSION_DISMISS_KEY);
+    }
+    return false;
+  });
+  if (hidden) {
     return null;
   }
-  const dismiss = () => {
-    setDismissed(true);
-    try {
-      localStorage.setItem(DISMISSED_KEY, '1');
-    } catch {
-      // ignore
+  const markRead = () => {
+    writeFlag(localStorage, READ_KEY);
+    setHidden(true);
+  };
+  const dismissSession = () => {
+    if (typeof sessionStorage !== 'undefined') {
+      writeFlag(sessionStorage, SESSION_DISMISS_KEY);
     }
+    setHidden(true);
   };
   return (
     <section
@@ -45,7 +75,7 @@ export function WelcomeStrip() {
           variant="text"
           className="absolute top-3 right-3"
           aria-label={t('listen:welcomeStrip.hideThisIntroduction')}
-          onClick={dismiss}
+          onClick={dismissSession}
         >
           <XIcon size={16} aria-hidden />
         </Button>
@@ -60,14 +90,24 @@ export function WelcomeStrip() {
         {t('listen:welcomeStrip.tahtiIsNonprofitBroadcastingFor')}
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <ButtonLink to="/join" size="sm" className="gap-1.5">
+        <ButtonLink to="/join" size="sm" className="gap-1.5" onClick={markRead}>
           {t('listen:welcomeStrip.joinFree')}
           <ArrowRightIcon size={15} aria-hidden />
         </ButtonLink>
-        <ButtonLink to="/for-artists" size="sm" variant="secondary">
+        <ButtonLink
+          to="/for-artists"
+          size="sm"
+          variant="secondary"
+          onClick={markRead}
+        >
           {t('listen:welcomeStrip.tahtiForArtists')}
         </ButtonLink>
-        <ButtonLink to="/what-is-it" size="sm" variant="text">
+        <ButtonLink
+          to="/what-is-it"
+          size="sm"
+          variant="text"
+          onClick={markRead}
+        >
           {t('listen:welcomeStrip.whatIsTahti')}
         </ButtonLink>
       </div>

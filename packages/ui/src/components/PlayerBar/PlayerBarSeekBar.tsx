@@ -70,7 +70,7 @@ export const PlayerBarSeekBar: FC<PlayerSeekBarProps> = ({
         aria-valuetext={`${formatTimeSeconds(elapsedSeconds)} elapsed, ${formatTimeSeconds(Math.abs(remainingSeconds))} remaining`}
         tabIndex={isInteractive ? 0 : -1}
         className={cn(
-          'group relative h-5 min-w-0 flex-1 touch-none rounded-full',
+          'group relative h-6 min-w-0 flex-1 touch-none rounded-full',
           'focus-visible:ring-primary focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
           {
             'pointer-events-none cursor-not-allowed': isLoading,
@@ -85,7 +85,7 @@ export const PlayerBarSeekBar: FC<PlayerSeekBarProps> = ({
         onPointerCancel={handlePointerCancel}
         aria-disabled={isLoading}
       >
-        <div className="border-border bg-background-input pointer-events-none absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 overflow-hidden rounded-full border-(length:--border-width)">
+        <div className="border-border bg-background-input pointer-events-none absolute inset-x-0 top-1/2 h-2.5 -translate-y-1/2 overflow-hidden rounded-full border-(length:--border-width)">
           {isLoading ? (
             <div className="bg-stripes-diagonal absolute inset-0 opacity-80" />
           ) : (

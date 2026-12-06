@@ -77,7 +77,7 @@ export const TunedAurora: Story = {
 };
 
 export const Defaults: Story = {
-  name: 'Waveform bars (defaults)',
+  name: 'Water mirror (defaults)',
   args: { preset: 'WAVEFORM_BARS', visualSettings: {} },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

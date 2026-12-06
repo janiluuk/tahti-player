@@ -13,7 +13,7 @@ const meta: Meta<typeof ChatView> = {
     docs: {
       description: {
         component:
-          "The standalone chat page. `/chat` picks a channel from a dropdown and lists each room's activity in the last 24 hours; `/chat/$slug` shows that channel's chat panel with links back to the picker and the channel.",
+          'Full-screen community chat. `/chat` redirects to Tahti Selects; other active channel rooms appear as tabs with a subtle unread count.',
       },
     },
   },
@@ -23,17 +23,20 @@ const meta: Meta<typeof ChatView> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Picker: Story = {
-  decorators: [withTahtiRouter('/chat')],
+export const TahtiSelects: Story = {
+  args: { slug: 'tahti-selects' },
+  decorators: [withTahtiRouter('/chat/tahti-selects')],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      await canvas.findByRole('button', { name: 'Open chat' }),
-    ).toBeEnabled();
-    await expect(canvas.queryByLabelText('Channel slug')).toBeNull();
+      canvas.getByRole('heading', { name: 'Community chat' }),
+    ).toBeVisible();
     await expect(
-      canvas.getByRole('heading', { name: 'Activity in the last 24 hours' }),
-    ).toBeInTheDocument();
+      canvas.getByTestId('chat-room-tab-tahti-selects'),
+    ).toHaveAttribute('aria-selected', 'true');
+    await waitFor(() =>
+      expect(canvas.getByRole('log', { name: 'Chat messages' })).toBeVisible(),
+    );
   },
 };
 
@@ -42,9 +45,6 @@ export const ChannelChat: Story = {
   decorators: [withTahtiRouter(`/chat/${CHANNEL_SLUG}`)],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(
-      canvas.getByRole('link', { name: 'Chat picker' }),
-    ).toHaveAttribute('href', '/chat');
     await expect(
       canvas.getByRole('link', { name: 'Open channel' }),
     ).toHaveAttribute('href', `/channel/${CHANNEL_SLUG}`);

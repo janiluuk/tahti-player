@@ -146,13 +146,16 @@ export function drawBoldWaveform(
 }
 
 const MIN_TINT_SATURATION = 0.12;
-const PLAYED_SATURATION_MIN = 0.55;
-const PLAYED_SATURATION_MAX = 0.95;
-const PLAYED_LIGHTNESS_DARK = 0.64;
-const PLAYED_LIGHTNESS_LIGHT = 0.4;
-const UNPLAYED_SATURATION = 0.3;
-const UNPLAYED_LIGHTNESS_DARK = 0.34;
+const PLAYED_SATURATION_MIN = 0.72;
+const PLAYED_SATURATION_MAX = 1;
+const PLAYED_LIGHTNESS_DARK = 0.66;
+const PLAYED_LIGHTNESS_LIGHT = 0.38;
+const UNPLAYED_SATURATION = 0.58;
+const UNPLAYED_LIGHTNESS_DARK = 0.36;
 const UNPLAYED_LIGHTNESS_LIGHT = 0.68;
+const CURSOR_SATURATION = 0.9;
+const CURSOR_LIGHTNESS_DARK = 0.78;
+const CURSOR_LIGHTNESS_LIGHT = 0.32;
 
 export function rgbToHsl([r, g, b]: Rgb): [number, number, number] {
   const red = r / 255;
@@ -178,13 +181,14 @@ export function rgbToHsl([r, g, b]: Rgb): [number, number, number] {
 }
 
 /** Played bars use the cover's own hue; unplayed bars use the opposite hue,
- * muted, and sit on the other side of the played lightness so the two stay
- * apart for colour-blind viewers too. A grey cover returns `null`, which
- * keeps the theme colours. */
+ * both vivid, and sit on the other side of the played lightness so the two
+ * stay apart for colour-blind viewers too. The playhead uses the same
+ * opposite hue at a brighter/darker stop so it reads as a counter colour.
+ * A grey cover returns `null`, which keeps the theme colours. */
 export function coverWaveformColors(
   rgb: Rgb | null | undefined,
   dark: boolean,
-): { played: string; unplayed: string } | null {
+): { played: string; unplayed: string; cursor: string } | null {
   if (!rgb) {
     return null;
   }
@@ -206,6 +210,9 @@ export function coverWaveformColors(
     )}%)`,
     unplayed: `hsl(${opposite} ${percent(UNPLAYED_SATURATION)}% ${percent(
       dark ? UNPLAYED_LIGHTNESS_DARK : UNPLAYED_LIGHTNESS_LIGHT,
+    )}%)`,
+    cursor: `hsl(${opposite} ${percent(CURSOR_SATURATION)}% ${percent(
+      dark ? CURSOR_LIGHTNESS_DARK : CURSOR_LIGHTNESS_LIGHT,
     )}%)`,
   };
 }

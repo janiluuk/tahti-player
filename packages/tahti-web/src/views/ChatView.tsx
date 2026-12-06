@@ -1,71 +1,116 @@
 import { Link, useNavigate } from '@tanstack/react-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Badge, Button, Select, ViewShell } from '@tahti-player/ui';
+import { cn, ViewShell } from '@tahti-player/ui';
 
 import { fetchChatHistory, fetchDirectory } from '../api/client';
-import type { ChannelDirectoryItem } from '../api/types';
+import type { ChannelDirectoryItem, ChatMessage } from '../api/types';
 import { ChannelChatPanel } from '../components/ChannelChatPanel';
-import { PageBackLink } from '../components/PageBackLink';
-import { PageEmpty, PageLoading } from '../components/PageStates';
-import {
-  chatActivity,
-  chatActivityLabel,
-  type ChatActivity,
-} from '../lib/chatActivity';
-import { humanizePastDate } from '../lib/humanizeDate';
+import { chatActivity, type ChatActivity } from '../lib/chatActivity';
+import { chatLastReadAt, chatUnreadCount, markChatRead } from '../lib/chatRead';
+import { TAHTI_SELECTS_SLUG } from '../lib/tahtiSelectsTracks';
 
 type ChannelActivity = {
   channel: ChannelDirectoryItem;
   activity: ChatActivity;
+  messages: ChatMessage[];
+  unread: number;
 };
 
 function channelName(channel: ChannelDirectoryItem): string {
   return channel.displayName.trim() || channel.username;
 }
 
-/** Each directory channel's chat activity over the last 24 hours, busiest
- * first. `null` while the histories load. */
 function useChatActivity(channels: ChannelDirectoryItem[] | null) {
   const [rows, setRows] = useState<ChannelActivity[] | null>(null);
+  const [readVersion, setReadVersion] = useState(0);
+  const refreshRead = useCallback(() => {
+    setReadVersion((value) => value + 1);
+  }, []);
+
   useEffect(() => {
     if (!channels) {
       return;
     }
     let cancelled = false;
-    setRows(null);
     void Promise.all(
-      channels.map(async (channel) => ({
-        channel,
-        activity: chatActivity((await fetchChatHistory(channel.slug)).data),
-      })),
+      channels.map(async (channel) => {
+        const messages = (await fetchChatHistory(channel.slug)).data;
+        const activity = chatActivity(messages);
+        return {
+          channel,
+          activity,
+          messages,
+          unread: chatUnreadCount(messages, chatLastReadAt(channel.slug)),
+        };
+      }),
     ).then((all) => {
       if (!cancelled) {
         setRows(
-          all
-            .filter((row) => row.activity.count > 0)
-            .sort(
-              (a, b) =>
-                b.activity.count - a.activity.count ||
-                (b.activity.lastTs ?? 0) - (a.activity.lastTs ?? 0),
-            ),
+          all.sort(
+            (a, b) =>
+              b.activity.count - a.activity.count ||
+              (b.activity.lastTs ?? 0) - (a.activity.lastTs ?? 0),
+          ),
         );
       }
     });
     return () => {
       cancelled = true;
     };
-  }, [channels]);
-  return rows;
+  }, [channels, readVersion]);
+
+  return { rows, refreshRead };
 }
 
-function ChatPicker() {
+function ChatRoomTab({
+  slug,
+  label,
+  active,
+  unread,
+  onSelect,
+}: {
+  slug: string;
+  label: string;
+  active: boolean;
+  unread: number;
+  onSelect: (slug: string) => void;
+}) {
   const { t } = useTranslation('web');
+  return (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={active}
+      data-testid={`chat-room-tab-${slug}`}
+      data-unread={unread > 0 ? unread : undefined}
+      onClick={() => onSelect(slug)}
+      className={cn(
+        'inline-flex max-w-[12rem] shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition-colors',
+        active
+          ? 'bg-primary text-primary-foreground'
+          : 'text-foreground-secondary hover:bg-foreground/5 hover:text-foreground',
+      )}
+    >
+      <span className="truncate font-medium">{label}</span>
+      {unread > 0 && !active ? (
+        <span
+          className="bg-foreground/15 text-foreground-secondary min-w-4 rounded-full px-1 text-center text-[10px] leading-4 font-semibold tabular-nums"
+          aria-label={t('chatView.unreadMessages', { count: unread })}
+        >
+          {unread > 99 ? '99+' : unread}
+        </span>
+      ) : null}
+    </button>
+  );
+}
+
+export function ChatView({ slug }: { slug: string }) {
+  const { t } = useTranslation(['web', 'listen']);
   const navigate = useNavigate();
   const [channels, setChannels] = useState<ChannelDirectoryItem[] | null>(null);
-  const [selected, setSelected] = useState('');
-  const activity = useChatActivity(channels);
+  const { rows, refreshRead } = useChatActivity(channels);
 
   useEffect(() => {
     let cancelled = false;
@@ -79,115 +124,67 @@ function ChatPicker() {
     };
   }, []);
 
-  const options = useMemo(
-    () =>
-      [...(channels ?? [])]
-        .sort((a, b) => channelName(a).localeCompare(channelName(b)))
-        .map((channel) => ({ id: channel.slug, label: channelName(channel) })),
-    [channels],
-  );
-  const target = selected || activity?.[0]?.channel.slug || options[0]?.id;
+  useEffect(() => {
+    markChatRead(slug);
+    refreshRead();
+    return () => {
+      markChatRead(slug);
+    };
+  }, [slug, refreshRead]);
+
+  const selectsChannel = useMemo(() => {
+    const fromDirectory = channels?.find(
+      (channel) => channel.slug === TAHTI_SELECTS_SLUG,
+    );
+    return (
+      fromDirectory ?? {
+        slug: TAHTI_SELECTS_SLUG,
+        username: TAHTI_SELECTS_SLUG,
+        displayName: t('listen.tahtiSelects'),
+        avatarUrl: null,
+        genres: [],
+      }
+    );
+  }, [channels, t]);
+
+  const otherActive = useMemo(() => {
+    if (!rows) {
+      return [];
+    }
+    return rows.filter(
+      (row) =>
+        row.channel.slug !== TAHTI_SELECTS_SLUG &&
+        (row.activity.count > 0 || row.channel.slug === slug),
+    );
+  }, [rows, slug]);
+
+  const selectsUnread =
+    rows?.find((row) => row.channel.slug === TAHTI_SELECTS_SLUG)?.unread ?? 0;
+
+  const activeLabel =
+    slug === TAHTI_SELECTS_SLUG
+      ? t('listen.tahtiSelects')
+      : channels?.find((channel) => channel.slug === slug)
+        ? channelName(channels.find((channel) => channel.slug === slug)!)
+        : slug;
+
+  const openRoom = (next: string) => {
+    markChatRead(slug);
+    refreshRead();
+    void navigate({ to: '/chat/$slug', params: { slug: next } });
+  };
 
   return (
     <ViewShell
-      title={t('chatView.chat')}
-      subtitle={t('chatView.pickAChannelToJoin')}
+      title={t('chatView.communityChat')}
+      subtitle={activeLabel}
       classes={{
-        root: 'px-0 pt-0 mx-auto max-w-lg',
-        content: 'gap-6',
+        root: 'px-0 pt-0 h-full min-h-0',
+        content: 'gap-3 min-h-0 flex-1',
+        scrollableArea: 'min-h-0 flex-1',
       }}
-    >
-      {channels === null ? (
-        <PageLoading label={t('loading.loadingChannels')} />
-      ) : (
-        <form
-          className="flex items-end gap-2"
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (target) {
-              void navigate({ to: '/chat/$slug', params: { slug: target } });
-            }
-          }}
-        >
-          <div className="min-w-0 flex-1">
-            <Select
-              label={t('chatView.channel')}
-              options={options}
-              value={target}
-              onValueChange={setSelected}
-            />
-          </div>
-          <Button type="submit" disabled={!target}>
-            {t('chatView.openChat')}
-          </Button>
-        </form>
-      )}
-      <section
-        aria-labelledby="chat-activity-heading"
-        className="flex flex-col gap-3"
-        data-testid="chat-activity"
-      >
-        <h2 id="chat-activity-heading" className="text-sm font-bold">
-          {t('chatView.activityInTheLast24')}
-        </h2>
-        {channels === null || activity === null ? (
-          <PageLoading label={t('loading.checkingChatRooms')} />
-        ) : activity.length === 0 ? (
-          <PageEmpty title={t('empties.noChatActivity')} />
-        ) : (
-          <ul className="border-border divide-border divide-y overflow-hidden rounded-xl border">
-            {activity.map(({ channel, activity: row }) => (
-              <li key={channel.slug}>
-                <Link
-                  to="/chat/$slug"
-                  params={{ slug: channel.slug }}
-                  className="hover:bg-background-secondary flex items-center gap-3 px-3 py-2"
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold">
-                      {channelName(channel)}
-                    </span>
-                    {row.lastTs ? (
-                      <span className="text-foreground-secondary block text-xs">
-                        {t('chatView.lastMessage', {
-                          when: humanizePastDate(
-                            new Date(row.lastTs).toISOString(),
-                          ),
-                        })}
-                      </span>
-                    ) : null}
-                  </span>
-                  <Badge variant="pill" color="secondary">
-                    {chatActivityLabel(row)}
-                  </Badge>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-    </ViewShell>
-  );
-}
-
-export function ChatView({ slug }: { slug?: string }) {
-  const { t } = useTranslation('web');
-  if (!slug) {
-    return <ChatPicker />;
-  }
-
-  return (
-    <ViewShell
-      title={t('chatView.chat')}
-      subtitle={slug}
-      classes={{
-        root: 'px-0 pt-0 mx-auto max-w-lg',
-        content: 'gap-6',
-      }}
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <PageBackLink to="/chat" label={t('chatView.chatPicker')} />
-        <div className="flex flex-wrap items-center gap-2">
+      actions={
+        slug !== TAHTI_SELECTS_SLUG ? (
           <Link
             to="/channel/$slug"
             params={{ slug }}
@@ -195,9 +192,39 @@ export function ChatView({ slug }: { slug?: string }) {
           >
             {t('actions.openChannel')}
           </Link>
-        </div>
+        ) : null
+      }
+    >
+      <div
+        role="tablist"
+        aria-label={t('chatView.activeRooms')}
+        data-testid="chat-room-tabs"
+        className="flex min-w-0 flex-wrap items-center gap-1.5"
+      >
+        <ChatRoomTab
+          slug={TAHTI_SELECTS_SLUG}
+          label={channelName(selectsChannel)}
+          active={slug === TAHTI_SELECTS_SLUG}
+          unread={selectsUnread}
+          onSelect={openRoom}
+        />
+        {otherActive.map(({ channel, unread }) => (
+          <ChatRoomTab
+            key={channel.slug}
+            slug={channel.slug}
+            label={channelName(channel)}
+            active={slug === channel.slug}
+            unread={unread}
+            onSelect={openRoom}
+          />
+        ))}
       </div>
-      <ChannelChatPanel key={slug} slug={slug} />
+      <div
+        className="flex min-h-[min(70dvh,40rem)] flex-1 flex-col"
+        data-testid="chat-room-panel"
+      >
+        <ChannelChatPanel key={slug} slug={slug} rail />
+      </div>
     </ViewShell>
   );
 }

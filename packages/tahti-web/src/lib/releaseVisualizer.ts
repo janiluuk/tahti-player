@@ -11,7 +11,7 @@ const RELEASE_VISUALIZER_STORAGE_KEY = 'tahti-release-visualizer-default';
 
 const DEFAULT_PREFERENCE: ReleaseVisualizerPreference = {
   mode: 'specific',
-  preset: 'PARTICLE_FIELD',
+  preset: 'WATER_RIPPLE',
 };
 
 const selectablePresets = VISUAL_PRESETS.filter(
