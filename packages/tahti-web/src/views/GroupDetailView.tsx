@@ -26,6 +26,7 @@ import {
 } from '../api/groups';
 import { createJam } from '../api/jam';
 import {
+  PageEmpty,
   PageError,
   PageErrorBanner,
   PageLoading,
@@ -66,12 +67,27 @@ export function GroupDetailView({ slug }: { slug: string }) {
     return <PageLoading label={t('groupDetail.loading')} />;
   }
 
-  if (!group) {
+  if (!group && error) {
     return (
       <PageError
-        title={t('groupDetail.notFound')}
-        description={error ?? t('groupDetail.privateOrMissing')}
+        title={t('groupDetail.loadFailed')}
+        description={error}
         onRetry={reload}
+      />
+    );
+  }
+
+  if (!group) {
+    return (
+      <PageEmpty
+        headingLevel={1}
+        title={t('groupDetail.notFound')}
+        description={t('groupDetail.privateOrMissing')}
+        action={
+          <ButtonLink to="/groups" size="sm" variant="secondary">
+            {t('groupDetail.browseGroups')}
+          </ButtonLink>
+        }
       />
     );
   }
@@ -188,7 +204,7 @@ export function GroupDetailView({ slug }: { slug: string }) {
             size="lg"
             className="rounded-xl"
           />
-          <div className="flex min-w-0 flex-1 flex-col gap-3">
+          <div className="flex min-w-0 flex-1 basis-56 flex-col gap-3">
             {group.description ? (
               <p className="text-foreground-secondary text-sm whitespace-pre-wrap">
                 {group.description}

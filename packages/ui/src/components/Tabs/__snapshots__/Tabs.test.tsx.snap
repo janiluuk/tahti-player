@@ -163,7 +163,7 @@ exports[`Tabs > (Snapshot) renders correctly 1`] = `
                       class="min-w-0"
                     >
                       <div
-                        class="truncate text-sm font-bold text-primary-foreground"
+                        class="truncate text-sm leading-6 font-bold text-primary-foreground"
                         data-testid="card-title"
                       >
                         Frank Zappa
@@ -241,7 +241,7 @@ exports[`Tabs > (Snapshot) renders correctly 1`] = `
                       class="min-w-0"
                     >
                       <div
-                        class="truncate text-sm font-bold text-primary-foreground"
+                        class="truncate text-sm leading-6 font-bold text-primary-foreground"
                         data-testid="card-title"
                       >
                         Ozzy Osbourne
@@ -319,7 +319,7 @@ exports[`Tabs > (Snapshot) renders correctly 1`] = `
                       class="min-w-0"
                     >
                       <div
-                        class="truncate text-sm font-bold text-primary-foreground"
+                        class="truncate text-sm leading-6 font-bold text-primary-foreground"
                         data-testid="card-title"
                       >
                         David Bowie
@@ -397,7 +397,7 @@ exports[`Tabs > (Snapshot) renders correctly 1`] = `
                       class="min-w-0"
                     >
                       <div
-                        class="truncate text-sm font-bold text-primary-foreground"
+                        class="truncate text-sm leading-6 font-bold text-primary-foreground"
                         data-testid="card-title"
                       >
                         Kurt Cobain
@@ -475,7 +475,7 @@ exports[`Tabs > (Snapshot) renders correctly 1`] = `
                       class="min-w-0"
                     >
                       <div
-                        class="truncate text-sm font-bold text-primary-foreground"
+                        class="truncate text-sm leading-6 font-bold text-primary-foreground"
                         data-testid="card-title"
                       >
                         John Lennon

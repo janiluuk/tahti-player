@@ -152,7 +152,9 @@ export const Card: FC<CardProps> = ({
             className={cn(
               'block w-full text-left hover:underline',
               titleClip,
-              isRow ? rowTitleClass : ['text-sm font-bold', titleClass],
+              isRow
+                ? rowTitleClass
+                : ['text-sm leading-6 font-bold', titleClass],
             )}
           >
             {title}
@@ -162,14 +164,24 @@ export const Card: FC<CardProps> = ({
             data-testid="card-title"
             className={cn(
               titleClip,
-              isRow ? rowTitleClass : ['text-sm font-bold', titleClass],
+              isRow
+                ? rowTitleClass
+                : ['text-sm leading-6 font-bold', titleClass],
             )}
           >
             {title}
           </div>
         ))}
       {subtitle && (
-        <div className={cn('truncate text-xs', subtitleClass)}>{subtitle}</div>
+        <div
+          className={cn(
+            'truncate text-xs',
+            !isRow && 'leading-6',
+            subtitleClass,
+          )}
+        >
+          {subtitle}
+        </div>
       )}
     </div>
   );

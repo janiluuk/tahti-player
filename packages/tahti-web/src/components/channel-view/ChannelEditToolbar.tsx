@@ -62,7 +62,7 @@ export function ChannelEditToolbar({
           disabled={!dirty}
           saving={saving}
           label={t('channelEditToolbar.saveChanges')}
-          savingLabel="Saving…"
+          savingLabel={t('actions.saving')}
           onClick={onSave}
         />
         <Button

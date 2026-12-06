@@ -23,7 +23,7 @@ import {
   isForceMock,
   mockFallbackMeta,
 } from './mode';
-import { requestJson } from './request-json';
+import { requestJson, RequestJsonError } from './request-json';
 import { putToStorage } from './storage-upload';
 
 export type ArtistGroupRole = 'OWNER' | 'ADMIN' | 'MEMBER';
@@ -405,6 +405,9 @@ export async function fetchPublicGroup(
     );
     return { data, meta: { source: 'api' } };
   } catch (err) {
+    if (err instanceof RequestJsonError && err.status === 404) {
+      return { data: null, meta: { source: 'api' } };
+    }
     if (allowMockFallback()) {
       return { data: mockFetchPublicGroup(slug), meta: mockFallbackMeta(err) };
     }

@@ -37,7 +37,7 @@ export function DownloadGatesPanel() {
   } = useSnapshotFetch<DownloadGateStats>('download-gate-stats', async () => {
     const stats = apiResult(await fetchDownloadGateStats());
     if (!stats) {
-      throw new Error('No download gate stats');
+      throw new Error(t('studio:downloadGates.noStats'));
     }
     return stats;
   });

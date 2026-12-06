@@ -3,7 +3,7 @@
 exports[`TahtiJamSearchBar > (Snapshot) renders empty 1`] = `
 <div>
   <div
-    class="border-border flex min-w-0 flex-1 items-center gap-2 self-stretch border-t-(length:--border-width) px-3 py-3 sm:border-x-(length:--border-width) sm:border-t-0 sm:py-0"
+    class="border-border focus-within:ring-primary flex min-w-0 flex-1 items-center gap-2 self-stretch border-t-(length:--border-width) px-3 py-3 focus-within:ring-2 focus-within:ring-inset sm:border-x-(length:--border-width) sm:border-t-0 sm:py-0"
     data-testid="jam-search-bar"
   >
     <svg
@@ -47,7 +47,7 @@ exports[`TahtiJamSearchBar > (Snapshot) renders empty 1`] = `
 exports[`TahtiJamSearchBar > (Snapshot) renders with a value 1`] = `
 <div>
   <div
-    class="border-border flex min-w-0 flex-1 items-center gap-2 self-stretch border-t-(length:--border-width) px-3 py-3 sm:border-x-(length:--border-width) sm:border-t-0 sm:py-0"
+    class="border-border focus-within:ring-primary flex min-w-0 flex-1 items-center gap-2 self-stretch border-t-(length:--border-width) px-3 py-3 focus-within:ring-2 focus-within:ring-inset sm:border-x-(length:--border-width) sm:border-t-0 sm:py-0"
     data-testid="jam-search-bar"
   >
     <svg
@@ -86,7 +86,8 @@ exports[`TahtiJamSearchBar > (Snapshot) renders with a value 1`] = `
     />
     <button
       aria-label="Clear search"
-      class="text-foreground-secondary hover:text-foreground shrink-0 transition-colors"
+      class="focus-visible:ring-primary inline-flex cursor-pointer touch-manipulation items-center rounded-md whitespace-nowrap transition-all duration-100 ease-out outline-none focus-visible:ring-2 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 motion-reduce:transition-none not-disabled:hover:bg-foreground/5 not-disabled:active:bg-foreground/10 bg-transparent size-8 justify-center text-foreground-secondary hover:text-foreground shrink-0"
+      data-headlessui-state=""
       data-testid="jam-search-clear"
       type="button"
     >

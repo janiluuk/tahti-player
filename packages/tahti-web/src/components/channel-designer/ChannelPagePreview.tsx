@@ -173,7 +173,7 @@ export function ChannelPagePreview({
               onEditPlayer();
             }
           }}
-          className={`border-border cursor-pointer overflow-hidden border border-y-0 outline-none ${
+          className={`border-border focus-visible:ring-primary cursor-pointer overflow-hidden border border-y-0 outline-none focus-visible:ring-2 focus-visible:ring-inset ${
             highlightSection === 'visualizer'
               ? 'ring-primary ring-2 ring-inset'
               : ''

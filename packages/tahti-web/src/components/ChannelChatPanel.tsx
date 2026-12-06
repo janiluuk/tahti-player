@@ -621,6 +621,7 @@ export function ChannelChatPanel({
       <div
         ref={scrollRef}
         role="log"
+        tabIndex={0}
         aria-live="polite"
         aria-relevant="additions"
         aria-label={t('channelChatPanel.chatMessages')}

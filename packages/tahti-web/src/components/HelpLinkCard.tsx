@@ -9,12 +9,15 @@ export function HelpLinkCard({
   description,
   meta,
   icon,
+  headingLevel = 3,
 }: {
   title: string;
   description: string;
   meta?: ReactNode;
   icon?: ReactNode;
+  headingLevel?: 2 | 3;
 }) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
     <Box
       variant="tertiary"
@@ -29,9 +32,9 @@ export function HelpLinkCard({
         ) : null}
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-3">
-            <h3 className="font-display min-w-0 text-base font-bold tracking-tight">
+            <Heading className="font-display min-w-0 text-base font-bold tracking-tight">
               {title}
-            </h3>
+            </Heading>
             <ArrowRightIcon
               size={17}
               aria-hidden

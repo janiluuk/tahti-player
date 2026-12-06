@@ -428,7 +428,8 @@
     "toUnlockADownload": "To unlock a download",
     "followers": "Followers",
     "currentAudience": "Current audience",
-    "gatedDownloads": "Gated downloads"
+    "gatedDownloads": "Gated downloads",
+    "noStats": "No download gate stats yet."
   },
   "episodeReview": {
     "peakNormalizeLoudnessStreamTarget": "Peak normalize / loudness (stream target)",
@@ -2392,7 +2393,7 @@
     "deleteGroup": "Delete group",
     "deleteTitle": "Delete {{name}}?",
     "deleteDescription": "The group and its collective playlist are removed for everyone. This cannot be undone.",
-    "backToGroups": "Back to groups",
+    "backToGroups": "Back to your groups",
     "groups": "Groups",
     "publicPage": "Public page",
     "collectivePlaylist": "Collective playlist",
@@ -2438,7 +2439,8 @@
     "handOverTitle": "Hand the group over to {{name}}?",
     "handOverDescription": "They become the owner, along with the collective playlist. You stay in the group as an admin. Only they can hand it back.",
     "handedOver": "{{name}} now owns the group",
-    "refreshError": "Could not refresh this group; showing the last loaded version."
+    "refreshError": "Could not refresh this group; showing the last loaded version.",
+    "loadFailed": "Group couldn't load"
   },
   "library": {
     "activeFilters": "Active filters",

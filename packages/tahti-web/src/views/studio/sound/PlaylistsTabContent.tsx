@@ -31,8 +31,8 @@ export function PlaylistsTabContent({
   return (
     <div className="flex flex-col gap-5">
       <div className="grid gap-4 lg:grid-cols-2">
-        <MaterialSetsField soundId={item.id} />
-        <MaterialGroupsField soundId={item.id} />
+        <MaterialSetsField soundId={item.id} headingLevel={2} />
+        <MaterialGroupsField soundId={item.id} headingLevel={2} />
       </div>
       <div className="border-border grid gap-3 border-t pt-4 sm:grid-cols-2">
         {!isAudioClip ? (

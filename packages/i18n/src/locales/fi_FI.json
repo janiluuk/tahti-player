@@ -871,7 +871,8 @@
       "unlike": "Poista tykkäys",
       "liked": "Tykätty",
       "likeItem": "Tykkää: {{title}}",
-      "unlikeItem": "Poista tykkäys: {{title}}"
+      "unlikeItem": "Poista tykkäys: {{title}}",
+      "saving": "Tallennetaan…"
     },
     "empties": {
       "noModerators": "Ei vielä moderaattoreita",
@@ -2608,7 +2609,9 @@
       "roleOwner": "Omistaja",
       "roleAdmin": "Ylläpitäjä",
       "roleMember": "Jäsen",
-      "refreshError": "Ryhmää ei voitu päivittää. Näytetään viimeksi ladattu versio."
+      "refreshError": "Ryhmää ei voitu päivittää. Näytetään viimeksi ladattu versio.",
+      "loadFailed": "Ryhmää ei voitu ladata",
+      "browseGroups": "Selaa ryhmiä"
     },
     "soundShare": {
       "empty": "Ei jakolinkkejä vielä.",
@@ -3495,7 +3498,8 @@
       "overlaySubtitle": "Peittokuvan alaotsikko",
       "overlayTextColor": "Peittokuvan tekstin väri",
       "resetToDefaultColors": "Palauta oletusvärit",
-      "saveOverlay": "Tallenna peittokuva"
+      "saveOverlay": "Tallenna peittokuva",
+      "schedulePlaceholder": "esim. Joka perjantai klo 20 (CET)"
     },
     "radioSchedule": {
       "yourNextTwoWeeks": "Seuraavat kaksi viikkoasi",
@@ -3548,7 +3552,8 @@
       "cityLocation": "Kaupunki / sijainti",
       "optionalShownOnYourPublic": "Valinnainen — näkyy julkisessa profiilissasi",
       "yourTahtiDomain": "Tahti-verkkotunnuksesi",
-      "appearance": "Ulkoasu"
+      "appearance": "Ulkoasu",
+      "signInToSetUp": "Kirjaudu sisään, niin voit viimeistellä profiilisi ja kanavasi."
     },
     "discoWidgetManager": {
       "removeLogo": "Poista logo",
@@ -4130,7 +4135,8 @@
       "nameplateColor": "Nimikyltin väri",
       "useThePageAccent": "Käytä sivun korosteväriä",
       "showPageHero": "Näytä sivun yläkortti",
-      "theHeaderCardWithYour": "Otsakekortti, jossa on avatarisi, nimesi ja tilastosi kanavasivullasi."
+      "theHeaderCardWithYour": "Otsakekortti, jossa on avatarisi, nimesi ja tilastosi kanavasivullasi.",
+      "rolePlaceholder": "esim. Vakio-DJ"
     },
     "addStations": {
       "browseStations": "Selaa asemia",
@@ -4143,7 +4149,8 @@
       "noMembersListed": "Jäseniä ei ole lueteltu.",
       "name": "Nimi",
       "role": "Rooli",
-      "vocalsProduction": "Laulu, tuotanto…"
+      "vocalsProduction": "Laulu, tuotanto…",
+      "addPerson": "Lisää henkilö"
     },
     "streamPanelHeader": {
       "currentTrack": "Nykyinen kappale",
@@ -5528,11 +5535,13 @@
     "savePresetDialog": {
       "savePreset": "Tallenna esiasetus",
       "saveTheCurrentLookUnder": "Tallenna nykyinen ulkoasu nimellä, jotta voit palata siihen myöhemmin.",
-      "presetName": "Esiasetuksen nimi"
+      "presetName": "Esiasetuksen nimi",
+      "namePlaceholder": "esim. Neonyö"
     },
     "libraryEmbedsView": {
       "filterEmbedsByProvider": "Suodata upotukset palvelun mukaan",
-      "sortEmbeds": "Järjestä upotukset"
+      "sortEmbeds": "Järjestä upotukset",
+      "searchEmbeds": "Hae upotuksia"
     },
     "tagSearchView": {
       "discover": "Löydä",
@@ -5628,7 +5637,8 @@
       "artistWebsiteHint": "Valitse, mitkä sivuston palkit kävijät näkevät artist.tahti.live-sivullasi. Yläpalkki käyttää taustasi värejä. Linkki tahti.liveen pysyy aina saatavilla.",
       "showSiteSidebar": "Näytä vasen navigaatio",
       "showSiteBottomBar": "Näytä alapalkit",
-      "showSiteHeader": "Näytä yläpalkki"
+      "showSiteHeader": "Näytä yläpalkki",
+      "placeholder": "esim. Uusi albumi ulos perjantaina"
     },
     "savedLooksRow": {
       "savedLooks": "Tallennetut ulkoasut",
@@ -6918,7 +6928,11 @@
       "channelNavigation": "Kanavan navigointi"
     },
     "channelCatalogSectionsText": {
-      "releases": "Julkaisut"
+      "releases": "Julkaisut",
+      "loadingReleases": "Ladataan julkaisuja…",
+      "releasesLoadError": "Julkaisuja ei voitu ladata",
+      "tracksUnaffected": "Yllä olevat kappaleet toimivat normaalisti.",
+      "thisRelease": "tämä julkaisu"
     },
     "channelTextOverlayViewText": {
       "channelTextOverlay": "Kanavan tekstipeite"
@@ -9535,7 +9549,7 @@
     "moderateChannelViewBatch33": {
       "documentTitle": "{{name}}: chatin moderointi · Tahti",
       "notAModerator": "@{{username}} ei ole tämän kanavan chatin moderaattori. Kanavan omistaja lisää moderaattorit kohdassa Studio → Fanit.",
-      "chatTitle": "{{name}}: chat",
+      "chatTitle": "{{name}}: chatti",
       "youModerate": "Moderoit tätä chattia kanavalle {{name}}. Voit poistaa viestejä ja estää ihmisiä kirjoittamasta."
     },
     "chatViewBatch33": {

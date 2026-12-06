@@ -273,6 +273,7 @@ export function SocialAutoPost() {
   return (
     <div className="flex flex-col gap-3" data-testid="social-autopost">
       <HelpTitle
+        as="h2"
         title={t('socialAutoPost.autoPost')}
         help={t('socialAutoPost.postToYourOwnAccounts')}
       />

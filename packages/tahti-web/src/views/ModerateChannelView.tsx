@@ -75,6 +75,7 @@ export function ModerateChannelView({ slug }: { slug: string }) {
     return (
       <EmptyState
         icon={<Lock size={40} className="opacity-40" />}
+        headingLevel={1}
         title={t('empties.chatModeration')}
         description={t('empties.signInToLookAfterThe')}
         action={

@@ -213,7 +213,7 @@ export function ChannelMembersEditor({
                 <div className="flex flex-col gap-3">
                   <MemberForm
                     initial={member}
-                    submitLabel="Save"
+                    submitLabel={t('actions.save')}
                     onSubmit={(value) => save(member.id, value)}
                     onCancel={() => setEditingId(null)}
                   />
@@ -293,7 +293,7 @@ export function ChannelMembersEditor({
       )}
       <MemberForm
         initial={{ name: '', role: '' }}
-        submitLabel="Add person"
+        submitLabel={t('channelMembers.addPerson')}
         onSubmit={add}
       />
     </div>

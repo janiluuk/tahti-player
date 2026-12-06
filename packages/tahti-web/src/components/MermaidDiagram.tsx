@@ -111,7 +111,7 @@ export function MermaidDiagram({ chart, className, label = 'Diagram' }: Props) {
       className={`${className ?? ''} bg-background p-1 [&:fullscreen]:flex [&:fullscreen]:min-h-screen [&:fullscreen]:flex-col [&:fullscreen]:p-6`}
     >
       <div
-        className="mb-2 flex items-center justify-end gap-1"
+        className="mb-2 flex flex-wrap items-center justify-end gap-1"
         role="group"
         aria-label={t('mermaidDiagramText.diagramZoomControls')}
       >

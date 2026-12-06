@@ -120,3 +120,14 @@ describe('OnboardingView Finish', () => {
     expect(toast.success).toHaveBeenCalledWith('Profile set up.');
   });
 });
+
+describe('OnboardingView signed out', () => {
+  it('titles the page and offers Log in instead of rendering nothing', () => {
+    useAuthStore.setState({ user: null, hydrated: true, loading: false });
+    render(<OnboardingView />);
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Welcome to Tahti' }),
+    ).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Log in' })).toBeTruthy();
+  });
+});

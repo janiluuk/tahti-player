@@ -292,12 +292,27 @@ function GroupDetail({ slug }: Props) {
     return <PageLoading label={t('studio:studioGroups.loadingGroup')} />;
   }
 
-  if (!group) {
+  if (!group && error) {
     return (
       <PageError
-        title={t('studio:studioGroups.notFound')}
-        description={error ?? t('studio:studioGroups.notMember')}
+        title={t('studio:studioGroups.loadFailed')}
+        description={error}
         onRetry={reload}
+      />
+    );
+  }
+
+  if (!group) {
+    return (
+      <PageEmpty
+        headingLevel={1}
+        title={t('studio:studioGroups.notFound')}
+        description={t('studio:studioGroups.notMember')}
+        action={
+          <ButtonLink to="/studio/groups" size="sm" variant="secondary">
+            {t('studio:studioGroups.backToGroups')}
+          </ButtonLink>
+        }
       />
     );
   }

@@ -647,6 +647,7 @@ export const ChannelRadioPlaylistPanel: FC = () => {
                 showLabel
                 labelPosition="start"
                 labelClassName="min-w-0 flex-1"
+                className="min-w-0 basis-full sm:flex-1 sm:basis-auto"
                 checked={announcementsEnabled}
                 disabled={busy || !programme}
                 onChange={setAnnouncementsEnabled}

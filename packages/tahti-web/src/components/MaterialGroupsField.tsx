@@ -30,10 +30,11 @@ function soundsLabel(count: number): string {
 
 type Props = {
   soundId: string;
+  headingLevel?: 2 | 3;
 };
 
 /** Groups card — submit/remove this sound on collective group playlists. */
-export function MaterialGroupsField({ soundId }: Props) {
+export function MaterialGroupsField({ soundId, headingLevel }: Props) {
   const { t } = useTranslation('web');
   const [rows, setRows] = useState<GroupMembershipEntry[] | null>(null);
   const [search, setSearch] = useState('');
@@ -208,6 +209,7 @@ export function MaterialGroupsField({ soundId }: Props) {
   return (
     <MaterialMetaPanel
       icon={<UsersIcon size={14} strokeWidth={2.5} />}
+      headingLevel={headingLevel}
       title={t('materialGroupsField.groups')}
       description={t('materialGroupsField.groupsYouRunOrBelong')}
     >

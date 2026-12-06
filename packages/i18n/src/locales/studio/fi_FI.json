@@ -277,7 +277,7 @@
     "title": "Otsikko",
     "releaseDate": "Julkaisupäivä",
     "genres": "Tyylilajit",
-    "electronicAmbient": "Electronic, Ambient",
+    "electronicAmbient": "Elektroninen, ambient",
     "trackOrder": "Kappalejärjestys",
     "howTracksAreOrderedOn": "Miten kappaleet järjestetään julkisella sivulla.",
     "description": "Kuvaus",
@@ -428,7 +428,8 @@
     "toUnlockADownload": "Latauksen avaamiseksi",
     "followers": "Seuraajat",
     "currentAudience": "Nykyinen yleisö",
-    "gatedDownloads": "Ehdolliset lataukset"
+    "gatedDownloads": "Ehdolliset lataukset",
+    "noStats": "Latausporttien tilastoja ei vielä ole."
   },
   "episodeReview": {
     "peakNormalizeLoudnessStreamTarget": "Huippunormalisointi / äänekkyys (striimin tavoite)",
@@ -2369,7 +2370,7 @@
     "createPanelTitle": "Uusi ryhmä",
     "createPanelDescription": "Sinusta tulee omistaja. Yhteinen soittolista luodaan puolestasi.",
     "name": "Nimi",
-    "namePlaceholder": "Trance Mixes and DJ Sets",
+    "namePlaceholder": "Trance-miksaukset ja DJ-setit",
     "description": "Kuvaus",
     "whoCanJoin": "Kuka voi liittyä",
     "newSounds": "Uudet äänet",
@@ -2392,7 +2393,7 @@
     "deleteGroup": "Poista ryhmä",
     "deleteTitle": "Poistetaanko {{name}}?",
     "deleteDescription": "Ryhmä ja sen yhteinen soittolista poistetaan kaikilta. Tätä ei voi perua.",
-    "backToGroups": "Takaisin ryhmiin",
+    "backToGroups": "Takaisin ryhmiisi",
     "groups": "Ryhmät",
     "publicPage": "Julkinen sivu",
     "collectivePlaylist": "Yhteinen soittolista",
@@ -2438,7 +2439,8 @@
     "handOverTitle": "Luovutetaanko ryhmä käyttäjälle {{name}}?",
     "handOverDescription": "Hänestä tulee omistaja, ja yhteinen soittolista siirtyy hänelle. Sinä jäät ryhmään ylläpitäjäksi. Vain hän voi luovuttaa sen takaisin.",
     "handedOver": "{{name}} omistaa nyt ryhmän",
-    "refreshError": "Ryhmää ei voitu päivittää. Näytetään viimeksi ladattu versio."
+    "refreshError": "Ryhmää ei voitu päivittää. Näytetään viimeksi ladattu versio.",
+    "loadFailed": "Ryhmää ei voitu ladata"
   },
   "library": {
     "activeFilters": "Aktiiviset suodattimet",
@@ -2458,7 +2460,7 @@
     "collapseFilters": "Pienennä suodattimet",
     "collectionCreateDescription": "Valitse tyyppi ja anna otsikko.",
     "collectionGenres": "Genret",
-    "collectionGenresPlaceholder": "Electronic, Ambient",
+    "collectionGenresPlaceholder": "Elektroninen, ambient",
     "collectionOrderAria": "Järjestä kokoelmat profiililla",
     "collectionOrderDescription": "Julkiset kokoelmat näkyvät tässä järjestyksessä artistisivullasi. Nostetut kokoelmat pysyvät ensimmäisinä.",
     "collectionOrderEmpty": "Ei vielä julkisia kokoelmia.",
@@ -2602,7 +2604,7 @@
     "soundPrivate": ", yksityinen",
     "soundRetry": "Yritä uudelleen",
     "soundRetryAria": "Yritä käsitellä uudelleen: {{title}}",
-    "soundVia": ", via {{provider}}",
+    "soundVia": ", lähde: {{provider}}",
     "soundsAddToPlaylist": "Lisää soittolistaan",
     "soundsAddToRelease": "Lisää julkaisuun",
     "soundsAddToReleaseLoadError": "Valittuja kappaleita ei voitu ladata julkaisua varten.",

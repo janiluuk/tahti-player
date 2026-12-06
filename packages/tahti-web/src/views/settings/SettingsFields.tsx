@@ -67,21 +67,24 @@ export function SettingsRow({
   'data-testid'?: string;
 }) {
   return (
-    <li className="flex items-center gap-3 px-4 py-3" data-testid={testId}>
+    <li
+      className="flex flex-wrap items-center gap-3 px-4 py-3"
+      data-testid={testId}
+    >
       <span
         aria-hidden
         className="bg-background-secondary text-foreground flex size-9 shrink-0 items-center justify-center rounded-full"
       >
         {icon}
       </span>
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 basis-40 flex-col">
         <span className="text-sm font-semibold">{label}</span>
         {value ? <span className="truncate text-sm">{value}</span> : null}
         {note ? (
           <span className="text-foreground-secondary text-xs">{note}</span>
         ) : null}
       </div>
-      {action}
+      <div className="ml-auto max-w-full shrink-0">{action}</div>
     </li>
   );
 }

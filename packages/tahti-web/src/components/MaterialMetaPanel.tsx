@@ -8,19 +8,22 @@ export function MaterialMetaPanel({
   description,
   children,
   className = '',
+  headingLevel = 3,
 }: {
   icon: ReactNode;
   title: string;
   description?: string;
   children: ReactNode;
   className?: string;
+  headingLevel?: 2 | 3;
 }) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
     <section
       className={`border-border bg-background rounded-xl border p-4 sm:p-5 ${className}`}
     >
       <header className="mb-4">
-        <h3 className="text-foreground flex items-center gap-2.5 text-base font-bold tracking-tight">
+        <Heading className="text-foreground flex items-center gap-2.5 text-base font-bold tracking-tight">
           <span
             className="bg-accent-red flex size-6 shrink-0 items-center justify-center rounded-md text-white"
             aria-hidden
@@ -28,7 +31,7 @@ export function MaterialMetaPanel({
             {icon}
           </span>
           {title}
-        </h3>
+        </Heading>
         {description ? (
           <p className="text-foreground-secondary mt-1.5 text-sm leading-snug">
             {description}

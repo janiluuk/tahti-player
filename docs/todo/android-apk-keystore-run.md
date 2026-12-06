@@ -4,7 +4,7 @@
 
 Slice 33 of [next-40.md](next-40.md). Kind: ops. Parent: [android-apk-release.md](android-apk-release.md).
 
-Keystore secrets exist (set 2026-11-09). Now blocked on Rust code that does not compile for Android.
+Keystore secrets exist (set 2026-11-09). The APK builds since #2283; signing fails because the stored keystore password does not open the stored keystore.
 
 ## Scope
 
@@ -27,4 +27,11 @@ Ran **Android APK** on `player@1.47.439` with `publish=false` (run 47555374449).
 - `src/ytdlp_setup.rs:32, 55`: mismatched types
 - `src/lib.rs:238`: `tauri_plugin_process` not available on Android
 
-- [ ] Gate these behind `#[cfg(desktop)]` (and the plugin dependency behind a desktop target in Cargo.toml), check with `cargo check --target aarch64-linux-android`, then rerun the workflow.
+Fixed by #2283 (desktop-only code gated).
+
+## 2026-12-06 run
+
+**Android APK** on `player@1.47.446`, `publish=false` (run 47603814851): the universal release APK builds in 29 min and aligns, then `apksigner` fails: `keystore password was incorrect` (`UnrecoverableKeyException ... BadPaddingException`). The `ANDROID_KEYSTORE_PASSWORD` secret does not match the keystore in `ANDROID_KEYSTORE_BASE64`.
+
+- [ ] User: re-enter the matching keystore password secret (or, if the password is lost, replace all four secrets with a new keystore: that changes the signing key, fine before any public APK).
+- [ ] Rerun **Android APK** with `publish=false`.

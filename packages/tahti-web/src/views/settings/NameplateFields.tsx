@@ -33,7 +33,7 @@ export function NameplateFields({
       <Input
         label={t('nameplate.nameplate')}
         help={t('nameplate.aShortLabelShownAs')}
-        placeholder="e.g. Resident DJ"
+        placeholder={t('nameplate.rolePlaceholder')}
         maxLength={NAMEPLATE_MAX_LENGTH}
         value={profile.nameplateText ?? ''}
         onChange={(e) =>

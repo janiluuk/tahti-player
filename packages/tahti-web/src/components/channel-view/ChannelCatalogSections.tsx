@@ -98,7 +98,7 @@ export function ChannelCatalogSections({
       <ProfileSection
         title={t('channelCatalogSectionsText.releases')}
         status="loading"
-        loadingLabel="Loading releases…"
+        loadingLabel={t('channelCatalogSectionsText.loadingReleases')}
       />
     );
   }
@@ -108,8 +108,8 @@ export function ChannelCatalogSections({
       <ProfileSection
         title={t('channelCatalogSectionsText.releases')}
         status="error"
-        errorTitle="Releases couldn't load"
-        errorDescription="Tracks above are unaffected."
+        errorTitle={t('channelCatalogSectionsText.releasesLoadError')}
+        errorDescription={t('channelCatalogSectionsText.tracksUnaffected')}
         onRetry={() => setAttempt((n) => n + 1)}
       />
     );
@@ -172,7 +172,9 @@ export function ChannelCatalogSections({
       <QueueConfirmDialog
         isOpen={queuePrompt != null}
         count={queuePrompt?.playables.length ?? 0}
-        sourceLabel={queuePrompt?.title ?? 'this release'}
+        sourceLabel={
+          queuePrompt?.title ?? t('channelCatalogSectionsText.thisRelease')
+        }
         onCancel={() => setQueuePrompt(null)}
         onConfirm={() => {
           if (queuePrompt) {

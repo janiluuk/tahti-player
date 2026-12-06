@@ -39,10 +39,11 @@ function soundsLabel(count: number): string {
 
 type Props = {
   soundId: string;
+  headingLevel?: 2 | 3;
 };
 
 /** Sets card — toggle membership in the artist's collections for one sound. */
-export function MaterialSetsField({ soundId }: Props) {
+export function MaterialSetsField({ soundId, headingLevel }: Props) {
   const { t } = useTranslation('web');
   const [rows, setRows] = useState<SetMembershipEntry[] | null>(null);
   const [search, setSearch] = useState('');
@@ -204,6 +205,7 @@ export function MaterialSetsField({ soundId }: Props) {
   return (
     <MaterialMetaPanel
       icon={<ListMusicIcon size={14} strokeWidth={2.5} />}
+      headingLevel={headingLevel}
       title={t('materialSetsField.sets')}
       description={t('materialSetsField.clickASetToAdd')}
     >

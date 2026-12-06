@@ -871,7 +871,8 @@
       "unlike": "Unlike",
       "liked": "Liked",
       "likeItem": "Like {{title}}",
-      "unlikeItem": "Unlike {{title}}"
+      "unlikeItem": "Unlike {{title}}",
+      "saving": "Saving…"
     },
     "empties": {
       "noModerators": "No moderators yet",
@@ -2608,7 +2609,9 @@
       "roleOwner": "Owner",
       "roleAdmin": "Admin",
       "roleMember": "Member",
-      "refreshError": "Could not refresh this group; showing the last loaded version."
+      "refreshError": "Could not refresh this group; showing the last loaded version.",
+      "loadFailed": "Group couldn't load",
+      "browseGroups": "Browse groups"
     },
     "soundShare": {
       "empty": "No share links yet.",
@@ -3495,7 +3498,8 @@
       "overlaySubtitle": "Overlay subtitle",
       "overlayTextColor": "Overlay text color",
       "resetToDefaultColors": "Reset to default colors",
-      "saveOverlay": "Save overlay"
+      "saveOverlay": "Save overlay",
+      "schedulePlaceholder": "e.g. Every Friday, 8pm CET"
     },
     "radioSchedule": {
       "yourNextTwoWeeks": "Your next two weeks",
@@ -3548,7 +3552,8 @@
       "cityLocation": "City / location",
       "optionalShownOnYourPublic": "Optional — shown on your public profile",
       "yourTahtiDomain": "Your Tahti domain",
-      "appearance": "Appearance"
+      "appearance": "Appearance",
+      "signInToSetUp": "Sign in to set up your profile and channel."
     },
     "discoWidgetManager": {
       "removeLogo": "Remove logo",
@@ -4130,7 +4135,8 @@
       "nameplateColor": "Nameplate color",
       "useThePageAccent": "Use the page accent",
       "showPageHero": "Show page hero",
-      "theHeaderCardWithYour": "The header card with your avatar, name and stats on your channel page."
+      "theHeaderCardWithYour": "The header card with your avatar, name and stats on your channel page.",
+      "rolePlaceholder": "e.g. Resident DJ"
     },
     "addStations": {
       "browseStations": "Browse stations",
@@ -4143,7 +4149,8 @@
       "noMembersListed": "No members listed.",
       "name": "Name",
       "role": "Role",
-      "vocalsProduction": "Vocals, production…"
+      "vocalsProduction": "Vocals, production…",
+      "addPerson": "Add person"
     },
     "streamPanelHeader": {
       "currentTrack": "Current track",
@@ -5528,11 +5535,13 @@
     "savePresetDialog": {
       "savePreset": "Save preset",
       "saveTheCurrentLookUnder": "Save the current look under a name so you can switch back to it later.",
-      "presetName": "Preset name"
+      "presetName": "Preset name",
+      "namePlaceholder": "e.g. Neon night"
     },
     "libraryEmbedsView": {
       "filterEmbedsByProvider": "Filter embeds by provider",
-      "sortEmbeds": "Sort embeds"
+      "sortEmbeds": "Sort embeds",
+      "searchEmbeds": "Search embeds"
     },
     "tagSearchView": {
       "discover": "Discover",
@@ -5628,7 +5637,8 @@
       "artistWebsiteHint": "On your artist.tahti.live page, choose which site bars visitors see. The top bar uses your backdrop colors. A tahti.live link stays available.",
       "showSiteSidebar": "Show left navigation",
       "showSiteBottomBar": "Show bottom bars",
-      "showSiteHeader": "Show top bar"
+      "showSiteHeader": "Show top bar",
+      "placeholder": "e.g. New album out Friday"
     },
     "savedLooksRow": {
       "savedLooks": "Saved looks",
@@ -6918,7 +6928,11 @@
       "channelNavigation": "Channel navigation"
     },
     "channelCatalogSectionsText": {
-      "releases": "Releases"
+      "releases": "Releases",
+      "loadingReleases": "Loading releases…",
+      "releasesLoadError": "Releases couldn't load",
+      "tracksUnaffected": "Tracks above are unaffected.",
+      "thisRelease": "this release"
     },
     "channelTextOverlayViewText": {
       "channelTextOverlay": "Channel text overlay"

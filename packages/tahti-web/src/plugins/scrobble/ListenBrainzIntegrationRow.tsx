@@ -149,7 +149,7 @@ export function ListenBrainzIntegrationRow() {
                   ? t('listenBrainzIntegrationRowStates.updateToken')
                   : t('listenBrainzIntegrationRowStates.saveAndEnable')
               }
-              savingLabel="Saving…"
+              savingLabel={t('actions.saving')}
             />
           </Dialog.Actions>
         </form>
