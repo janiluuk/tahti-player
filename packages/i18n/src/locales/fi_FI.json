@@ -5457,11 +5457,6 @@
       "somethingWentWrong": "Jokin meni vikaan",
       "thisPageHitAnUnexpected": "Sivulla tapahtui odottamaton virhe. Yritä uudelleen tai palaa Kuuntele-sivulle."
     },
-    "avatarThemePicker": {
-      "avatarColour": "Avatarin väri",
-      "fillsYourAvatarWhileYou": "Täyttää avatarisi, kun sinulla ei ole profiilikuvaa.",
-      "default": "Oletus"
-    },
     "trackEditorDialog": {
       "changesAreKeptInYour": "Muutokset säilyvät kirjastossasi ja uudelleenskannauksissa; äänitiedostoja ei muuteta. Jätä kenttä koskematta säilyttääksesi kunkin kappaleen oman arvon.",
       "cancel": "Peruuta",

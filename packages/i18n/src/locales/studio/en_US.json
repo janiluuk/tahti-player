@@ -1959,5 +1959,10 @@
   },
   "profileBackdropSectionFields": {
     "jpegPngOrWebpWide": "JPEG, PNG or WebP, wide (about 4:1) works best"
+  },
+  "avatarThemePicker": {
+    "avatarColour": "Avatar color",
+    "fillsYourAvatarWhileYou": "Fills your avatar while you have no profile picture.",
+    "default": "Default"
   }
 }

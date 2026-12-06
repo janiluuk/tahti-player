@@ -1959,5 +1959,10 @@
   },
   "profileBackdropSectionFields": {
     "jpegPngOrWebpWide": "JPEG, PNG tai WebP, leveä (noin 4:1) toimii parhaiten"
+  },
+  "avatarThemePicker": {
+    "avatarColour": "Avatarin väri",
+    "fillsYourAvatarWhileYou": "Täyttää avatarisi, kun sinulla ei ole profiilikuvaa.",
+    "default": "Oletus"
   }
 }

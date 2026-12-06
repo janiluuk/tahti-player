@@ -14,7 +14,7 @@ import {
   type AvatarTheme,
 } from '../../../lib/avatarTheme';
 import { cn } from '../../../lib/cn';
-import { webT } from '../../../lib/webT';
+import { studioT } from '../../../lib/webT';
 
 /** Swatches for the fill drawn in place of a missing profile picture. Each
  * pick saves straight away; "Default" clears it back to the generated art. */
@@ -25,7 +25,7 @@ export function AvatarThemePicker({
   value: AvatarTheme | null;
   onChange: (next: AvatarTheme | null) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [busy, setBusy] = useState(false);
 
   const save = async (next: AvatarTheme | null) => {
@@ -44,11 +44,13 @@ export function AvatarThemePicker({
 
   return (
     <fieldset className="flex flex-col gap-2" data-testid="avatar-theme-picker">
-      <legend className="sr-only">{t('avatarThemePicker.avatarColour')}</legend>
+      <legend className="sr-only">
+        {t('studio:avatarThemePicker.avatarColour')}
+      </legend>
       <HelpTitle
         as="span"
-        title={t('avatarThemePicker.avatarColour')}
-        help={t('avatarThemePicker.fillsYourAvatarWhileYou')}
+        title={t('studio:avatarThemePicker.avatarColour')}
+        help={t('studio:avatarThemePicker.fillsYourAvatarWhileYou')}
       />
       <div className="flex flex-wrap items-center gap-2">
         {AVATAR_THEME_PRESETS.map((preset, index) => {
@@ -56,7 +58,9 @@ export function AvatarThemePicker({
           return (
             <Tooltip
               key={avatarThemeCss(preset)}
-              content={webT()('templateText.avatarColour', { name: index + 1 })}
+              content={studioT()('templateText.avatarColour', {
+                name: index + 1,
+              })}
               side="top"
             >
               <Button
@@ -64,7 +68,7 @@ export function AvatarThemePicker({
                 size="icon-sm"
                 variant="text"
                 disabled={busy}
-                aria-label={webT()('templateText.avatarColour', {
+                aria-label={studioT()('templateText.avatarColour', {
                   name: index + 1,
                 })}
                 aria-pressed={selected}
@@ -88,7 +92,7 @@ export function AvatarThemePicker({
           aria-pressed={value === null}
           onClick={() => void save(null)}
         >
-          {t('avatarThemePicker.default')}
+          {t('studio:avatarThemePicker.default')}
         </Button>
       </div>
     </fieldset>

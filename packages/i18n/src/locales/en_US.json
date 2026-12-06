@@ -5457,11 +5457,6 @@
       "somethingWentWrong": "Something went wrong",
       "thisPageHitAnUnexpected": "This page hit an unexpected error. Try again, or go back to Listen."
     },
-    "avatarThemePicker": {
-      "avatarColour": "Avatar color",
-      "fillsYourAvatarWhileYou": "Fills your avatar while you have no profile picture.",
-      "default": "Default"
-    },
     "trackEditorDialog": {
       "changesAreKeptInYour": "Changes are kept in your library and survive rescans; the audio files are not modified. Leave a field alone to keep each track’s own value.",
       "cancel": "Cancel",
