@@ -32,13 +32,12 @@ async function joinWithoutVerifying(page: Page, email: string): Promise<void> {
 
 /** Leaves the check-your-email wait so a later /verify visit stays manual. */
 async function abandonAutoSignIn(page: Page): Promise<void> {
-  await page
-    .getByRole('dialog', { name: /Check your email/i })
-    .getByRole('button', { name: 'Sign in' })
-    .click();
-  await expect(
-    page.getByRole('dialog', { name: /Log in|Sign in/i }),
-  ).toBeVisible();
+  await page.evaluate(() => {
+    sessionStorage.removeItem('tahti.pendingSignupLogin');
+  });
+  const dialog = page.getByRole('dialog', { name: /Check your email/i });
+  await dialog.getByTestId('dialog-x-close').click();
+  await expect(dialog).toBeHidden();
 }
 
 async function signInUntilBlocked(page: Page, email: string) {
@@ -96,7 +95,6 @@ test('the verify page takes a code typed by hand', async ({ page }) => {
     'http://localhost',
   ).searchParams.get('token') as string;
   await abandonAutoSignIn(page);
-  await page.getByTestId('dialog-x-close').click();
 
   await page.goto('/verify');
   await expect(

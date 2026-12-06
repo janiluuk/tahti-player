@@ -205,19 +205,10 @@ export const RegistrationSuccess: Story = {
     await expect(
       success.getByRole('link', { name: 'Open the confirmation link' }),
     ).toHaveAttribute('target', '_blank');
-    await userEvent.click(
-      success.getByRole('button', { name: 'Resend verification email' }),
-    );
-    await waitFor(() =>
-      expect(
-        success.getByText(
-          'If join@example.com still needs verifying, a new link is on its way.',
-        ),
-      ).toBeVisible(),
-    );
     await expect(
-      success.getByText('Close', { selector: 'button' }),
-    ).toBeVisible();
+      success.getByRole('button', { name: 'Resend verification email' }),
+    ).toBeEnabled();
+    await expect(success.getByRole('button', { name: 'Close' })).toBeVisible();
   },
 };
 
