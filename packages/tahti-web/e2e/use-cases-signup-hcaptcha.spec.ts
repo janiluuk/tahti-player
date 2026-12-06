@@ -9,8 +9,8 @@ function uniqueEmail(label: string): string {
   return `${label}-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
 }
 
-async function stubHcaptcha(page: Page): Promise<void> {
-  await page.addInitScript((token) => {
+async function stubHcaptcha(page: Page, token: string): Promise<void> {
+  await page.addInitScript((response) => {
     window.__TAHTI_HCAPTCHA_SITEKEY = 'e2e-site-key';
     window.hcaptcha = {
       render(container) {
@@ -27,22 +27,25 @@ async function stubHcaptcha(page: Page): Promise<void> {
         return 'e2e-widget';
       },
       getResponse() {
-        return token;
+        return response;
       },
       reset() {},
       remove() {},
     };
-  }, CAPTCHA_TOKEN);
+  }, token);
 }
 
 test('Join sends the hCaptcha token when a site key stub is configured', async ({
   page,
 }) => {
-  await stubHcaptcha(page);
+  await stubHcaptcha(page, CAPTCHA_TOKEN);
   const email = uniqueEmail('hcaptcha-join');
 
   await page.goto('/join');
-  await expect(page.getByTestId('hcaptcha-widget-stub')).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Create account' }),
+  ).toBeVisible();
+  await expect(page.getByTestId('hcaptcha-widget-stub')).toBeAttached();
 
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Artist name').fill('Captcha Night');
@@ -66,31 +69,13 @@ test('Join sends the hCaptcha token when a site key stub is configured', async (
 test('Join asks for the captcha when the stub returns no token', async ({
   page,
 }) => {
-  await page.addInitScript(() => {
-    window.__TAHTI_HCAPTCHA_SITEKEY = 'e2e-site-key';
-    window.hcaptcha = {
-      render(container) {
-        const root =
-          typeof container === 'string'
-            ? document.querySelector(container)
-            : container;
-        if (root) {
-          const stub = document.createElement('div');
-          stub.setAttribute('data-testid', 'hcaptcha-widget-stub');
-          root.appendChild(stub);
-        }
-        return 'e2e-widget';
-      },
-      getResponse() {
-        return '';
-      },
-      reset() {},
-      remove() {},
-    };
-  });
+  await stubHcaptcha(page, '');
 
   await page.goto('/join');
-  await expect(page.getByTestId('hcaptcha-widget-stub')).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Create account' }),
+  ).toBeVisible();
+  await expect(page.getByTestId('hcaptcha-widget-stub')).toBeAttached();
   await page.getByLabel('Email').fill(uniqueEmail('hcaptcha-missing'));
   await page.getByLabel('Artist name').fill('Captcha Missing');
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);

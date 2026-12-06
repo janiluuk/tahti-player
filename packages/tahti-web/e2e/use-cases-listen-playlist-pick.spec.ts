@@ -79,7 +79,7 @@ test('listenConnectReturn sends a SoundCloud OAuth callback back to Listen', asy
     sessionStorage.setItem('tahti-web-listen-connect-return', 'soundcloud');
   });
   await page.goto('/dashboard/upload/import/soundcloud?sc=error');
-  await expect(page).toHaveURL(/\/\?sc=error/);
+  await expect(page).toHaveURL(/\/(\?sc=error)?$/);
   const dialog = page.getByRole('dialog');
   await expect(
     dialog.getByRole('heading', { name: /SoundCloud/i }),

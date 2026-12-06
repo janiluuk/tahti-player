@@ -31,7 +31,10 @@ async function probeWithCredentials(
     const credentials: string[] = [];
     const original = window.fetch.bind(window);
     window.fetch = async (input, init) => {
-      credentials.push(String(init?.credentials ?? 'same-origin'));
+      const url = String(input);
+      if (url.includes(probePath)) {
+        credentials.push(String(init?.credentials ?? 'same-origin'));
+      }
       return original(input, init);
     };
     try {
