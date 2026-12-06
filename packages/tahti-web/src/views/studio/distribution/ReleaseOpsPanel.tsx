@@ -534,7 +534,7 @@ export function ReleaseOpsPanel({ release }: { release: StudioRelease }) {
             <p className="text-foreground-secondary text-xs">
               {releaseTypeLabel(release.type, t)} ·{' '}
               {releaseStateLabel(release.state, t)} ·{' '}
-              {t('studioReleases.tracksCount', {
+              {t('studio:studioReleases.tracksCount', {
                 count: release._count?.tracks ?? release.tracks?.length ?? 0,
               })}
               {release.upc ? ` · UPC ${release.upc}` : ''}

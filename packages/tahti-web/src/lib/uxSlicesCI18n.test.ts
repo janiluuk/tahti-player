@@ -11,7 +11,9 @@ describe('UX slices C1-C12 strings', () => {
     const t = i18n.getFixedT('fi_FI', 'web');
     expect(t('entityStats.playlists', { count: 1 })).toBe('Soittolista');
     expect(t('entityStats.playlists', { count: 3 })).toBe('Soittolistaa');
-    expect(t('studioReleases.tracksCount', { count: 1 })).toBe('1 kappale');
+    expect(t('studio:studioReleases.tracksCount', { count: 1 })).toBe(
+      '1 kappale',
+    );
     expect(t('library.collectionItems', { count: 2 })).toBe('2 kohdetta');
     expect(t('library.collectionTabs.albums')).toBe('Albumit');
   });
@@ -19,7 +21,9 @@ describe('UX slices C1-C12 strings', () => {
   it('pluralizes the same labels in English', () => {
     const t = i18n.getFixedT('en_US', 'web');
     expect(t('entityStats.playlists', { count: 1 })).toBe('Playlist');
-    expect(t('studioReleases.tracksCount', { count: 1 })).toBe('1 track');
+    expect(t('studio:studioReleases.tracksCount', { count: 1 })).toBe(
+      '1 track',
+    );
     expect(t('library.collectionItems', { count: 1 })).toBe('1 item');
   });
 });

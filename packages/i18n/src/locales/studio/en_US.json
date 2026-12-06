@@ -2255,5 +2255,37 @@
       "reconnectSoon": "Your encoder dropped. Reconnect it soon to keep the broadcast going."
     },
     "moreActions": "More Go live actions"
+  },
+  "studioReleases": {
+    "title": "Releases",
+    "distribution": "Distribution",
+    "newRelease": "New release",
+    "moreActions": "More release actions",
+    "releaseType": "Release type",
+    "releaseDate": "Release date",
+    "creating": "Creating…",
+    "create": "Create",
+    "loadError": "Could not load your releases",
+    "emptyTitle": "No releases yet",
+    "emptyDescription": "Create one to share a public link.",
+    "searchAria": "Search releases",
+    "searchPlaceholder": "Search by title…",
+    "noMatch": "No releases match “{{query}}”",
+    "fieldTitle": "Title",
+    "publicLinkAria": "Public link",
+    "distributionAria": "Distribution",
+    "stats": "Stats",
+    "statsFor": "Stats for {{title}}",
+    "editItem": "Edit {{title}}",
+    "copySmartlink": "Copy smartlink for {{title}}",
+    "openBandcamp": "Open on Bandcamp",
+    "openBandcampItem": "Open {{title}} on Bandcamp",
+    "moreFor": "{{action}} for {{title}}",
+    "pinnedToProfile": "pinned to profile",
+    "createdToast": "Created {{title}}.",
+    "removedToast": "Removed {{title}}.",
+    "publicLink": "Public link",
+    "tracksCount_one": "{{count}} track",
+    "tracksCount_other": "{{count}} tracks"
   }
 }
