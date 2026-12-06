@@ -2136,5 +2136,11 @@
     "paymentsReady": "Maksut valmiina",
     "chargesThroughStripe": "Veloitukset Stripen kautta",
     "theSameFanSubOrders": "Samat fanitilaukset kuin Yleisö-kohdassa, rajattuna tähän tilitystiliin."
+  },
+  "broadcastPreflight": {
+    "showName": "Ohjelman nimi",
+    "whatIsThisBroadcastAbout": "Mistä tämä lähetys kertoo?",
+    "showType": "Ohjelman tyyppi",
+    "visibility": "Näkyvyys"
   }
 }

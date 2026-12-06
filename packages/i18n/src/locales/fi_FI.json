@@ -4181,12 +4181,6 @@
       "unsavedTitleAndPlacementChanges": "Tallentamattomat nimen ja sijoittelun muutokset menetetään. Luotu esikuuntelu säilyy seuraavaa kertaa varten; lähetyksessä oleva klippi pysyy ennallaan.",
       "leaveEditor": "Poistu editorista"
     },
-    "broadcastPreflight": {
-      "showName": "Ohjelman nimi",
-      "whatIsThisBroadcastAbout": "Mistä tämä lähetys kertoo?",
-      "showType": "Ohjelman tyyppi",
-      "visibility": "Näkyvyys"
-    },
     "themeVisualization": {
       "someThemesCanShowA": "Jotkin teemat voivat näyttää hillityn taustan, joka liikkuu musiikin mukana.",
       "backgroundVisualizationSettingsAreNot": "Taustavisualisoinnin asetuksia ei vielä ole tälle teemalle.",

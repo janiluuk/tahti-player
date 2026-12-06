@@ -2136,5 +2136,11 @@
     "paymentsReady": "Payments ready",
     "chargesThroughStripe": "Charges through Stripe",
     "theSameFanSubOrders": "The same fan-sub orders as Audience, limited to this payout account."
+  },
+  "broadcastPreflight": {
+    "showName": "Show name",
+    "whatIsThisBroadcastAbout": "What is this broadcast about?",
+    "showType": "Show type",
+    "visibility": "Visibility"
   }
 }

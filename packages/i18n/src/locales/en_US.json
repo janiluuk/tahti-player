@@ -4181,12 +4181,6 @@
       "unsavedTitleAndPlacementChanges": "Unsaved title and placement changes will be lost. A generated preview is retained for your next visit; your on-air clip stays unchanged.",
       "leaveEditor": "Leave editor"
     },
-    "broadcastPreflight": {
-      "showName": "Show name",
-      "whatIsThisBroadcastAbout": "What is this broadcast about?",
-      "showType": "Show type",
-      "visibility": "Visibility"
-    },
     "themeVisualization": {
       "someThemesCanShowA": "Some themes can show a quiet background that moves with the music.",
       "backgroundVisualizationSettingsAreNot": "Background visualization settings are not available for this theme yet.",

@@ -222,7 +222,7 @@ export function ShowInfoCard({
         />
         <div className="grid min-w-0 flex-1 gap-4 @min-[720px]:grid-cols-2">
           <Input
-            label={t('broadcastPreflight.showName')}
+            label={t('studio:broadcastPreflight.showName')}
             value={values.title}
             required
             aria-required
@@ -238,13 +238,15 @@ export function ShowInfoCard({
             label={t('goLivePage.showInfo.taglineOptional')}
             value={values.tagline}
             maxLength={BROADCAST_TAGLINE_MAX}
-            placeholder={t('broadcastPreflight.whatIsThisBroadcastAbout')}
+            placeholder={t(
+              'studio:broadcastPreflight.whatIsThisBroadcastAbout',
+            )}
             error={taglineError}
             onChange={(event) => edit('tagline', event.target.value)}
             onBlur={() => commit(['tagline'])}
           />
           <Select
-            label={t('broadcastPreflight.showType')}
+            label={t('studio:broadcastPreflight.showType')}
             value={values.showType}
             disabled={isLive}
             description={lockedHint}
@@ -256,7 +258,7 @@ export function ShowInfoCard({
             }}
           />
           <Select
-            label={t('broadcastPreflight.visibility')}
+            label={t('studio:broadcastPreflight.visibility')}
             value={values.visibility}
             disabled={isLive}
             description={
