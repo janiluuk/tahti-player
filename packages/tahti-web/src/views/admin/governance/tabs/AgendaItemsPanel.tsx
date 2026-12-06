@@ -67,7 +67,11 @@ export function AgendaItemsPanel({ meetingId }: { meetingId: string }) {
 
   return (
     <CollapsibleRecord
-      label={`Agenda items${items ? ` (${items.length})` : ''}`}
+      label={
+        items
+          ? t('admin:adminBatch30i.agendaItemsCount', { count: items.length })
+          : t('admin:adminBatch30i.agendaItems')
+      }
       open={open}
       onToggle={() => setOpen((value) => !value)}
     >

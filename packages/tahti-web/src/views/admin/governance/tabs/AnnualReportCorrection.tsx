@@ -11,6 +11,7 @@ import {
 } from '../../../../api/admin/admin-annual-reports';
 import { PageEmpty } from '../../../../components/PageStates';
 import { relativeDate } from '../../../../lib/relativeDate';
+import { adminT } from '../../../../lib/webT';
 
 /** Correct an approved report and list the versions corrections replaced. */
 export function AnnualReportCorrection({
@@ -63,7 +64,7 @@ export function AnnualReportCorrection({
           onSubmit={(e) => {
             e.preventDefault();
             if (!note.trim()) {
-              setError('Say what the correction changes.');
+              setError(adminT()('admin:governanceErrors30i.correctionChange'));
               return;
             }
             setBusy(true);

@@ -151,14 +151,22 @@ export function DeliveryTab({
       >
         {!busy && <SendIcon size={14} aria-hidden className="mr-1.5" />}
         {busy
-          ? 'Submitting…'
+          ? t('studio:studioBatch30i.submitting')
           : !exportSubmitEnabled
-            ? `${exportProviderName} unavailable`
+            ? t('studio:studioBatch30i.providerUnavailable', {
+                provider: exportProviderName,
+              })
             : revelatorStub
-              ? `${exportProviderName} stub — configure keys`
+              ? t('studio:studioBatch30i.providerStub', {
+                  provider: exportProviderName,
+                })
               : billing && !billing.paid && billing.feeCents > 0
-                ? `Pay ${euros(billing.feeCents)} & submit`
-                : `Submit to ${exportProviderName}`}
+                ? t('studio:studioBatch30i.payAndSubmit', {
+                    fee: euros(billing.feeCents),
+                  })
+                : t('studio:studioBatch30i.submitTo', {
+                    provider: exportProviderName,
+                  })}
       </Button>
 
       <ConfirmDialog

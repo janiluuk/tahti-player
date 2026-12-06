@@ -70,7 +70,9 @@ export function createStudioSoundsBulkActions(deps: BulkDeps) {
     }
     if (ids.length > STUDIO_SOUND_BULK_MAX_IDS) {
       return {
-        error: `Select at most ${STUDIO_SOUND_BULK_MAX_IDS} sounds, or use “Select all matching” with a filter.`,
+        error: i18n.t('studio:studioBatch30i.selectAtMost', {
+          max: STUDIO_SOUND_BULK_MAX_IDS,
+        }),
       };
     }
     return { ids };

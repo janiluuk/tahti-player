@@ -9,6 +9,7 @@ import {
   type AdminElection,
   type AdminElectionCandidate,
 } from '../../../../api/admin/admin-governance-elections';
+import { adminT } from '../../../../lib/webT';
 import { ElectionResultForm } from './ElectionResultForm';
 import { MemberPicker, type PickedMember } from './MemberPicker';
 
@@ -118,7 +119,7 @@ export function ElectionCandidates({
           onSubmit={(e) => {
             e.preventDefault();
             if (!member) {
-              setError('Choose the member to nominate.');
+              setError(adminT()('admin:governanceErrors30i.chooseNominee'));
               return;
             }
             setBusy(true);

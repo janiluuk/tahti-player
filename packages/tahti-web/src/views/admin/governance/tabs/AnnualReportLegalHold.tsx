@@ -7,6 +7,7 @@ import {
   setAnnualReportLegalHold,
   type AdminAnnualReport,
 } from '../../../../api/admin/admin-annual-reports';
+import { adminT } from '../../../../lib/webT';
 
 /** Put a report on legal hold (with a reason) or release it. */
 export function AnnualReportLegalHold({
@@ -59,7 +60,7 @@ export function AnnualReportLegalHold({
           onSubmit={(e) => {
             e.preventDefault();
             if (!reason.trim()) {
-              setError('Give the reason for the hold.');
+              setError(adminT()('admin:governanceErrors30i.holdReason'));
               return;
             }
             apply(reason);

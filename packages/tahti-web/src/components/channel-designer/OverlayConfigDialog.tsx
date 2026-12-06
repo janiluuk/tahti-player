@@ -33,7 +33,9 @@ export function OverlayConfigDialog({
       </Dialog.Description>
       <div className="flex flex-col gap-4">
         <Slider
-          label={`Text size: ${Math.round(overlaySettings.textScale * 100)}%`}
+          label={t('overlayConfigDialog.textSize', {
+            percent: Math.round(overlaySettings.textScale * 100),
+          })}
           min={0.6}
           max={1.6}
           step={0.05}

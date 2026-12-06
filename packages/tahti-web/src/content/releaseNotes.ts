@@ -40,12 +40,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.539',
+    version: '0.0.540',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Finnish reaches more corners: fan subscription and purchase prices, the track inspector, grant states on Transparency, the status page and a dozen form messages now read in your language, and payout and grant states say Paid or Pending instead of a code.',
+          'On a phone, a track page puts the artwork above the title so the play, like and react buttons fit, and Transparency’s History and Resolutions links are big enough to tap.',
           'Cards on Listen and Discover give the title and the artist name a full finger-sized row each, so tapping one on a phone no longer opens the other.',
           'Long Finnish labels stay on screen on phones: Account settings, finishing setup, group pages and diagram controls wrap instead of running off the edge.',
           'A missing group says Not found with a way back to browsing, instead of a Retry button that could never work; signed-out Setup shows Welcome and Log in instead of a blank page.',
@@ -155,6 +157,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Studio speaks Finnish in more places: stem splitting, episode setup errors, distribution submit buttons, BPM and key limits, and stem and episode states (Ready, Waiting for approval) instead of raw codes; the income table no longer squeezes the description on a phone.',
           'The multitrack editor keeps mute and solo at full size; track gain opens from the dB value, so the controls are easy to hit on any screen.',
           'Studio group and channel radio settings fit a phone: header buttons wrap and the Play clips switch gets its own row instead of a squeezed column.',
           'More of Studio speaks Finnish: channel releases, download gate stats, overlay and nameplate examples, Add person and Saving… all follow your language.',
@@ -234,6 +237,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'Admin forms for elections, board terms, auditors and annual reports explain what is missing in Finnish too, and cron history, bulk edit and rotation notices are translated; the monitoring dashboard link wraps on a phone.',
           'Admin → Platform → Plugins shows the marketplace catalog next to discovery add-ons as a read-only list, so the board can see what is listed, installed or due an update without touching install controls.',
           'Admin → Storage shows a clear empty state when MinIO and R2 analytics tokens are not set yet, instead of a blank grid that looks broken.',
           'Admin → Storage shows how much space, traffic and requests each storage backend uses: our own media servers (cdn.tahti.live and tahti.local) and Cloudflare R2 with 30 days of requests and an estimated monthly bill, so the board can watch costs and disk room before they become a problem.',

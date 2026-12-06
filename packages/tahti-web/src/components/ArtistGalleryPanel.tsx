@@ -162,7 +162,7 @@ export function ArtistGalleryPanel({
     const results = await Promise.all(ids.map((id) => deletePressKitImage(id)));
     if (results.some((r) => !r.ok)) {
       onChange(prev);
-      setError('Some images could not be removed.');
+      setError(t('formErrors30i.imagesNotRemoved'));
       toast.error(i18n.t('web:toasts.someImagesCouldNotBeRemoved'));
     }
   }

@@ -60,7 +60,7 @@ export function MotionResultCorrectionForm({
         if (withCount) {
           const values = FIELDS.map(({ key }) => Number(tally[key]));
           if (values.some((v) => !Number.isInteger(v) || v < 0)) {
-            setError('Counts are whole numbers from 0.');
+            setError(t('formErrors30i.wholeCounts'));
             return;
           }
           corrected = { YES: values[0]!, NO: values[1]!, ABSTAIN: values[2]! };

@@ -3180,7 +3180,14 @@
       "activeSubscribers": "Active subscribers",
       "thisMonth": "This month",
       "paidOutYtd": "Paid out YTD",
-      "pendingPayouts": "Pending payouts"
+      "pendingPayouts": "Pending payouts",
+      "states": {
+        "PAID": "Paid",
+        "COMPLETED": "Completed",
+        "FAILED": "Failed",
+        "PENDING": "Pending",
+        "PROCESSING": "Processing"
+      }
     },
     "discussionTopic": {
       "cancel": "Cancel",
@@ -3250,7 +3257,14 @@
       "tagged": "Tagged",
       "deployed": "Deployed",
       "status": "Status",
-      "helpCenter": "Help center"
+      "helpCenter": "Help center",
+      "states": {
+        "ok": "OK",
+        "healthy": "Healthy",
+        "degraded": "Degraded",
+        "down": "Down",
+        "error": "Error"
+      }
     },
     "messagesPage": {
       "signInToReadDms": "Sign in to read DMs.",
@@ -3812,7 +3826,9 @@
       "fromDiscordDeveloperPortalGeneral": "From Discord Developer Portal → General Information.",
       "botToken": "Bot token",
       "restartTheDiscordBot": "Restart the Discord bot?",
-      "theBotDropsOutOf": "The bot drops out of Discord for a few seconds and reconnects. Listeners on Tahti Radio aren't affected."
+      "theBotDropsOutOf": "The bot drops out of Discord for a few seconds and reconnects. Listeners on Tahti Radio aren't affected.",
+      "storedToken": "Stored token {{hint}} — leave blank to keep it.",
+      "tokenSource": "From Discord Developer Portal → Bot → Reset Token."
     },
     "channelLayersMenu": {
       "oneClickLayoutsDragHide": "One-click layouts. Drag, hide, and add after applying.",
@@ -5654,7 +5670,8 @@
     },
     "overlayConfigDialog": {
       "configureTextOverlay": "Configure text overlay",
-      "fineTuneTheNowPlaying": "Fine-tune the now-playing title and artist overlay used on your channel."
+      "fineTuneTheNowPlaying": "Fine-tune the now-playing title and artist overlay used on your channel.",
+      "textSize": "Text size: {{percent}}%"
     },
     "deletePresetDialog": {
       "thisPresetWillBeGone": "This preset will be gone for good. Your current, live look is not affected.",
@@ -6640,7 +6657,9 @@
     },
     "purchaseAccessSectionFields": {
       "everyone": "Everyone",
-      "fanSubscribersOnly": "Fan subscribers only"
+      "fanSubscribersOnly": "Fan subscribers only",
+      "tierPrice": "{{name}} — {{price}}",
+      "tierPayWhatYouWant": "{{name}} — pay what you want, suggested {{price}}"
     },
     "playlistExportDialogFields": {
       "relativeToTheSavedFile": "Relative to the saved file",
@@ -6715,7 +6734,8 @@
       "recordedHere": "Recorded here"
     },
     "trackViewPickerText": {
-      "trackSize": "Track size"
+      "trackSize": "Track size",
+      "trackSizeCurrent": "Track size: {{size}}"
     },
     "subgenreTagInputText": {
       "subGenres": "Sub-Genres"
@@ -7092,7 +7112,10 @@
       "secondedBy": "Seconded by"
     },
     "currentFanSubscriptionCardText": {
-      "manageSubscription": "Manage subscription"
+      "manageSubscription": "Manage subscription",
+      "subscribedTo": "You're subscribed: {{tier}}",
+      "perMonth": "{{amount}}/mo",
+      "renews": "renews"
     },
     "mermaidDiagramText": {
       "renderFailed": "Mermaid render failed",
@@ -10849,6 +10872,70 @@
       "members_other": "{{count}} members",
       "sounds_one": "{{count}} sound",
       "sounds_other": "{{count}} sounds"
+    },
+    "embedSurface": {
+      "playerTitle": "{{title}} — {{provider}} player"
+    },
+    "trackInspectorRows": {
+      "Tags": "Tags",
+      "File": "File",
+      "Title": "Title",
+      "Artist": "Artist",
+      "Album artist": "Album artist",
+      "Album": "Album",
+      "Track": "Track",
+      "Disc": "Disc",
+      "Year": "Year",
+      "Genre": "Genre",
+      "Composer": "Composer",
+      "Comment": "Comment",
+      "Path": "Path",
+      "Format": "Format",
+      "Duration": "Duration",
+      "Sample rate": "Sample rate",
+      "Channels": "Channels",
+      "Bit depth": "Bit depth",
+      "Bitrate": "Bitrate",
+      "Size": "Size",
+      "Added": "Added",
+      "Status": "Status"
+    },
+    "trackInspectorText": {
+      "available": "Available",
+      "missingSince": "Missing since {{date}}",
+      "unknown": "unknown",
+      "coverOf": "Cover of {{name}}",
+      "editedFileSays": "Edited · file says {{value}}",
+      "empty": "(empty)"
+    },
+    "motionDraftSaved": {
+      "saved": "Draft saved.",
+      "clearedOne": "Draft saved. Its one second was cleared, because it backed the old text.",
+      "clearedMany": "Draft saved. Its {{count}} seconds were cleared, because they backed the old text."
+    },
+    "trackAnalysisErrors": {
+      "bpmWhole": "BPM must be a whole number.",
+      "bpmRange": "BPM must be between {{min}} and {{max}}.",
+      "keyLength": "Key can be at most {{max}} characters.",
+      "versionLength": "Version can be at most {{max}} characters."
+    },
+    "socialCallbackToast": {
+      "connected": "{{name}} connected.",
+      "failed": "Could not connect {{name}}. Try again."
+    },
+    "formErrors30i": {
+      "noChannel": "This artist has no channel.",
+      "feedUrl": "Paste an http(s) RSS or Atom feed URL.",
+      "imagesNotRemoved": "Some images could not be removed.",
+      "wholeCounts": "Counts are whole numbers from 0.",
+      "capacity": "Capacity must be a whole number of people.",
+      "setNoTracks": "That set has no tracks."
+    },
+    "grantStates": {
+      "PENDING": "Pending",
+      "CONFIRMED": "Confirmed",
+      "PAID": "Paid",
+      "UNCLAIMED": "Unclaimed"
     }
   },
   "studioEditor": {

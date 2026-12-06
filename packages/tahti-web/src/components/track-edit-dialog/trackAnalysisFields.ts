@@ -1,13 +1,11 @@
 import type { StudioSound, StudioSoundPatch } from '../../api/studio-types';
+import { webT } from '../../lib/webT';
 
-/** Limits mirror `SoundMetadataFieldsSchema` in `@tahti/shared`. */
 export const BPM_MIN = 40;
 export const BPM_MAX = 300;
 export const MUSICAL_KEY_MAX_LENGTH = 12;
 export const MIX_VERSION_MAX_LENGTH = 120;
 
-/** Editor-side state for BPM, key, version and the AI label. BPM stays a
- * string so a half-typed value doesn't get coerced while editing. */
 export type TrackAnalysisForm = {
   bpm: string;
   musicalKey: string;
@@ -40,24 +38,29 @@ export function bpmError(raw: string): string | null {
     return null;
   }
   if (!/^\d+$/.test(value)) {
-    return 'BPM must be a whole number.';
+    return webT()('trackAnalysisErrors.bpmWhole');
   }
   const bpm = Number(value);
   if (bpm < BPM_MIN || bpm > BPM_MAX) {
-    return `BPM must be between ${BPM_MIN} and ${BPM_MAX}.`;
+    return webT()('trackAnalysisErrors.bpmRange', {
+      min: BPM_MIN,
+      max: BPM_MAX,
+    });
   }
   return null;
 }
 
 export function musicalKeyError(raw: string): string | null {
   return raw.trim().length > MUSICAL_KEY_MAX_LENGTH
-    ? `Key can be at most ${MUSICAL_KEY_MAX_LENGTH} characters.`
+    ? webT()('trackAnalysisErrors.keyLength', { max: MUSICAL_KEY_MAX_LENGTH })
     : null;
 }
 
 export function mixVersionError(raw: string): string | null {
   return raw.trim().length > MIX_VERSION_MAX_LENGTH
-    ? `Version can be at most ${MIX_VERSION_MAX_LENGTH} characters.`
+    ? webT()('trackAnalysisErrors.versionLength', {
+        max: MIX_VERSION_MAX_LENGTH,
+      })
     : null;
 }
 

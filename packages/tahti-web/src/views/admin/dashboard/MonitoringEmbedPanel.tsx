@@ -280,7 +280,7 @@ export function MonitoringEmbedPanel() {
               rel="noreferrer"
               size="sm"
               variant="text"
-              className="mt-2 !px-0"
+              className="mt-2 h-auto max-w-full !px-0 py-1 text-left whitespace-normal"
             >
               {t('admin:adminMonitoring.openFullVitalServicesDashboard')}
               <ExternalLinkIcon size={12} aria-hidden className="ml-1" />

@@ -137,7 +137,7 @@ export const FanSubscriptionStats: FC<FanSubscriptionStatsProps> = ({
           {t('fanSubStats.payoutHistory')}
         </h3>
         <HorizontalScroll label={t('fanSubStats.payoutHistory')}>
-          <DataTable className="min-w-[430px]">
+          <DataTable className="min-w-[520px]">
             <DataTableHead>
               <DataTableRow>
                 <DataTableHeaderCell>
@@ -170,7 +170,7 @@ export const FanSubscriptionStats: FC<FanSubscriptionStatsProps> = ({
                     <DataTableCell className="text-foreground-secondary">
                       <ListingDate value={order.date.toISOString()} />
                     </DataTableCell>
-                    <DataTableCell className="font-medium">
+                    <DataTableCell className="min-w-44 font-medium">
                       {order.description}
                     </DataTableCell>
                     <DataTableCell className="tabular-nums">
@@ -184,7 +184,9 @@ export const FanSubscriptionStats: FC<FanSubscriptionStatsProps> = ({
                         variant="pill"
                         color={payoutStateColor(order.state)}
                       >
-                        {order.state}
+                        {t(`fanSubStats.states.${order.state}`, {
+                          defaultValue: order.state,
+                        })}
                       </Badge>
                     </DataTableCell>
                   </DataTableRow>

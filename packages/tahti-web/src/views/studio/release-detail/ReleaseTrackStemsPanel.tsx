@@ -19,6 +19,7 @@ import { RELEASE_TRACK_AUDIO_TYPES } from '../../../api/studio/release-track-upl
 import { PageEmpty } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
 import { usePlayerStore } from '../../../stores/playerStore';
+import { stemStatusLabel } from '../studioStatusLabels';
 
 type ReleaseTrack = NonNullable<StudioRelease['tracks']>[number];
 
@@ -156,7 +157,7 @@ function TrackStems({
               >
                 <span className="min-w-0 flex-1 font-medium">{label}</span>
                 <Badge variant="pill" color="secondary">
-                  {stem.status}
+                  {stemStatusLabel(stem.status)}
                 </Badge>
                 {stem.audioUrl ? (
                   <Tooltip

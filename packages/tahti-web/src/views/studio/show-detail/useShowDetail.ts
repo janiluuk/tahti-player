@@ -252,8 +252,12 @@ export function useShowDetail(id: string) {
       const cancel = await cancelShowBooking(r.data.id);
       setMsg(
         cancel.ok
-          ? `Episode setup failed, so the slot was released: ${episode.error}`
-          : `Episode setup failed: ${episode.error} The slot is booked but has no episode yet — try creating it again.`,
+          ? i18n.t('studio:studioBatch30i.episodeFailedReleased', {
+              error: episode.error,
+            })
+          : i18n.t('studio:studioBatch30i.episodeFailedBooked', {
+              error: episode.error,
+            }),
       );
       reload();
       return;

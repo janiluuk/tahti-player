@@ -2616,5 +2616,33 @@
     "status": "Status",
     "moderation": "Moderation",
     "installedVersion": "Installed {{version}}"
+  },
+  "adminBatch30i": {
+    "agendaItems": "Agenda items",
+    "agendaItemsCount": "Agenda items ({{count}})",
+    "memberRegister": "Member register",
+    "memberRegisterCount": "Member register ({{count}})",
+    "jobRuns": "{{job}} runs",
+    "latestRuns": "The latest {{shown}} of {{total}} runs",
+    "runCount_one": "{{count}} run",
+    "runCount_other": "{{count}} runs",
+    "failedCount": ", {{count}} failed",
+    "applying": "Applying…",
+    "applyTo": "Apply to {{count}}",
+    "addedToRotation": "Added to {{slug}}'s rotation.",
+    "enableArtwork": "Enable artwork {{n}}"
+  },
+  "governanceErrors30i": {
+    "chooseNominee": "Choose the member to nominate.",
+    "electionTitle": "Give the election a title.",
+    "seats": "Seats must be a whole number from 1 to 20.",
+    "cancelReason": "Members see why it was cancelled; give the reason.",
+    "termsStartDay": "Choose the day the terms start.",
+    "termEndDay": "Choose the day the term ends.",
+    "holdReason": "Give the reason for the hold.",
+    "correctionChange": "Say what the correction changes.",
+    "filedDay": "Choose the day it was filed.",
+    "memberAndStart": "Choose the member and the day the term starts.",
+    "nameAndStart": "Give the name and the day the term starts."
   }
 }

@@ -904,10 +904,6 @@
   "views/studio/collection-edit/useCollectionPlayback.ts": [
     "Added ${queued} track${queued === 1 ? '' : 's'} to the queue."
   ],
-  "views/studio/distribution/DeliveryTab.tsx": [
-    "Pay ${euros(billing.feeCents)} & submit",
-    "Submit to ${exportProviderName}"
-  ],
   "views/studio/distribution/distribution-content.tsx": [
     "Apple Music for Artists",
     "PRS for Music",
@@ -918,12 +914,6 @@
     "Band ${i + 1} Q",
     "Band ${i + 1} freq",
     "Band ${i + 1} gain"
-  ],
-  "views/studio/pro-editor/RegionList.tsx": [
-    "Remove fade ${fade.type} at ${formatClock(fade.at, PRECISION)}"
-  ],
-  "views/studio/pro-editor/StemsPanel.tsx": [
-    "Splitting into ${setLabel.toLowerCase()}… We notify you when the stems are ready."
   ],
   "views/studio/pro-editor/prompt-bridge/parseMidiPhrase.ts": [
     "No pitched notes found in this MIDI file.",
@@ -940,17 +930,10 @@
   "views/studio/show-detail/StudioEpisodeReviewView.tsx": [
     "Episode ${episode.episodeNumber} review"
   ],
-  "views/studio/show-detail/useShowDetail.ts": [
-    "Episode setup failed, so the slot was released: ${episode.error}",
-    "Episode setup failed: ${episode.error} The slot is booked but has no episode yet — try creating it again."
-  ],
   "views/studio/sound/useSoundEditor.ts": [
     "Queued as version — the previous version stays available below.",
     "Quick auto-trim",
     "Quick normalize"
-  ],
-  "views/studio/sounds/studioSoundsBulkActions.ts": [
-    "Select at most ${STUDIO_SOUND_BULK_MAX_IDS} sounds, or use “Select all matching” with a filter."
   ],
   "views/studio/sounds/studioSoundsFilters.ts": ["Tahti audio"],
   "views/studio/stats/AudienceBreakdown.tsx": ["Tahti Radio"],

@@ -57,13 +57,21 @@ export function CronHistoryDialog({
       onClose={onClose}
       className="max-w-lg"
     >
-      <Dialog.Title>{jobName} runs</Dialog.Title>
+      <Dialog.Title>
+        {t('admin:adminBatch30i.jobRuns', { job: jobName })}
+      </Dialog.Title>
       {runs && runs.length > 0 ? (
         <Dialog.Description>
           {total > runs.length
-            ? `The latest ${runs.length} of ${total} runs`
-            : `${runs.length} ${runs.length === 1 ? 'run' : 'runs'}`}
-          {failures ? `, ${failures} failed` : ''}.
+            ? t('admin:adminBatch30i.latestRuns', {
+                shown: runs.length,
+                total,
+              })
+            : t('admin:adminBatch30i.runCount', { count: runs.length })}
+          {failures
+            ? t('admin:adminBatch30i.failedCount', { count: failures })
+            : ''}
+          .
         </Dialog.Description>
       ) : null}
       {error ? (

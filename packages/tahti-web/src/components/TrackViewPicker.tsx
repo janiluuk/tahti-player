@@ -96,7 +96,9 @@ export function TrackViewPicker({
         <Button
           variant="secondary"
           size="icon-sm"
-          aria-label={`Track size: ${current?.label ?? ''}`}
+          aria-label={t('trackViewPickerText.trackSizeCurrent', {
+            size: current?.label ?? '',
+          })}
           data-testid="track-view-picker"
         >
           {current?.icon}

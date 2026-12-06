@@ -2616,5 +2616,33 @@
     "status": "Tila",
     "moderation": "Moderointi",
     "installedVersion": "Asennettu {{version}}"
+  },
+  "adminBatch30i": {
+    "agendaItems": "Esityslistan kohdat",
+    "agendaItemsCount": "Esityslistan kohdat ({{count}})",
+    "memberRegister": "Jäsenluettelo",
+    "memberRegisterCount": "Jäsenluettelo ({{count}})",
+    "jobRuns": "{{job}}: ajot",
+    "latestRuns": "Viimeisimmät {{shown}}/{{total}} ajoa",
+    "runCount_one": "{{count}} ajo",
+    "runCount_other": "{{count}} ajoa",
+    "failedCount": ", {{count}} epäonnistui",
+    "applying": "Käytetään…",
+    "applyTo": "Käytä {{count}} kohteeseen",
+    "addedToRotation": "Lisätty kanavan {{slug}} kiertoon.",
+    "enableArtwork": "Ota käyttöön kuvitus {{n}}"
+  },
+  "governanceErrors30i": {
+    "chooseNominee": "Valitse ehdolle asetettava jäsen.",
+    "electionTitle": "Anna vaaleille nimi.",
+    "seats": "Paikkojen määrän on oltava kokonaisluku väliltä 1–20.",
+    "cancelReason": "Jäsenet näkevät peruutuksen syyn; kirjoita syy.",
+    "termsStartDay": "Valitse kausien alkamispäivä.",
+    "termEndDay": "Valitse kauden päättymispäivä.",
+    "holdReason": "Kirjoita säilytyksen syy.",
+    "correctionChange": "Kerro, mitä korjaus muuttaa.",
+    "filedDay": "Valitse jättöpäivä.",
+    "memberAndStart": "Valitse jäsen ja kauden alkamispäivä.",
+    "nameAndStart": "Anna nimi ja kauden alkamispäivä."
   }
 }

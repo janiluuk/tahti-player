@@ -1,3 +1,5 @@
+import { webT } from '../../lib/webT';
+
 const PLATFORM_NAMES: Record<string, string> = {
   twitter: 'X / Twitter',
   instagram: 'Instagram',
@@ -8,8 +10,6 @@ export type SocialCallbackToast = {
   message: string;
 };
 
-/** Maps the `?social=<platform>_<connected|error>` value the API OAuth
- * callbacks redirect with to a toast. Unknown values return null. */
 export function socialCallbackToast(
   value: string | null,
 ): SocialCallbackToast | null {
@@ -19,6 +19,12 @@ export function socialCallbackToast(
     return null;
   }
   return match[2] === 'connected'
-    ? { kind: 'success', message: `${name} connected.` }
-    : { kind: 'error', message: `Could not connect ${name}. Try again.` };
+    ? {
+        kind: 'success',
+        message: webT()('socialCallbackToast.connected', { name }),
+      }
+    : {
+        kind: 'error',
+        message: webT()('socialCallbackToast.failed', { name }),
+      };
 }

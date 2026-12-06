@@ -3085,5 +3085,32 @@
   },
   "releaseTrackStems": {
     "playRole": "Soita {{role}}"
+  },
+  "studioBatch30i": {
+    "splittingStems": "Jaetaan osiin: {{set}}… Ilmoitamme, kun raidat ovat valmiita.",
+    "episodeFailedReleased": "Jakson luonti epäonnistui, joten aikaväli vapautettiin: {{error}}",
+    "episodeFailedBooked": "Jakson luonti epäonnistui: {{error}} Aikaväli on varattu, mutta siinä ei ole vielä jaksoa — yritä luoda se uudelleen.",
+    "submitting": "Lähetetään…",
+    "providerUnavailable": "{{provider}} ei ole käytettävissä",
+    "providerStub": "{{provider}} on testitilassa — määritä avaimet",
+    "payAndSubmit": "Maksa {{fee}} ja lähetä",
+    "submitTo": "Lähetä palveluun {{provider}}",
+    "selectAtMost": "Valitse enintään {{max}} ääntä tai käytä suodattimen kanssa ”Valitse kaikki osumat”.",
+    "removeFade": "Poista häivytys: {{fade}}"
+  },
+  "statusLabels30i": {
+    "stem": {
+      "PENDING": "Jonossa",
+      "PROCESSING": "Käsittelyssä",
+      "READY": "Valmis",
+      "ERROR": "Epäonnistui"
+    },
+    "episode": {
+      "DRAFT": "Luonnos",
+      "PENDING_APPROVAL": "Odottaa hyväksyntää",
+      "APPROVED": "Hyväksytty",
+      "SCHEDULED": "Ajastettu",
+      "LIVE": "Suorana"
+    }
   }
 }

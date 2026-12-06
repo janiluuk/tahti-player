@@ -44,7 +44,7 @@ export function GreenRoomView({ username }: { username: string }) {
         return;
       }
       if (!slug) {
-        setError('This artist has no channel.');
+        setError(t('formErrors30i.noChannel'));
         setLoading(false);
         return;
       }

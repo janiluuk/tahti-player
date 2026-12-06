@@ -32,6 +32,7 @@ import { AdminGate } from '../../components/AdminGate';
 import { AdminPageLayout } from '../../components/AdminNav';
 import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
 import { StudioPanel } from '../../components/StudioPanel';
+import { grantStateLabel } from '../../lib/grantState';
 import { dateLocaleTag } from '../../lib/locale';
 import { useSnapshotFetch } from '../../lib/useSnapshotFetch';
 
@@ -328,7 +329,7 @@ export function AdminGrantCycleView() {
                             </span>
                             <span>
                               {formatEurString(grant.amountCents)} ·{' '}
-                              {grant.state}
+                              {grantStateLabel(grant.state)}
                             </span>
                           </li>
                         ))}

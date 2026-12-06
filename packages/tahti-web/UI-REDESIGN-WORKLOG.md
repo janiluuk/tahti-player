@@ -1,3 +1,7 @@
+## 2026-12-06 — Next 30i: leftovers, last English strings, state labels (0.0.540)
+
+Sweeps at 768/1024 px (en, fi) and 360 px signed out were nearly clean after Next 30h. Fixed the three 30h leftovers and the track hero squeeze on phones, then translated strings that were built in code (template literals, `setError('…')`) and gave raw API states (payout, grant, stem, episode, status checks) labels. See HISTORY.
+
 ## 2026-12-06 — Next 30h: sweep-driven a11y, phone layout, Finnish (0.0.539)
 
 30 slices from an axe/overflow/keyboard/Finnish-locale sweep: not-found

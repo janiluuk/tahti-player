@@ -7,6 +7,7 @@ import { ButtonLink } from '@tahti-player/ui';
 import { ListingDate } from '../../../components/ListingDate';
 import { PageEmpty, PageError } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
+import { episodeStatusLabel } from '../studioStatusLabels';
 import type { ShowDetailState } from './useShowDetail';
 
 export function RecordingsTab({ state }: { state: ShowDetailState }) {
@@ -60,7 +61,7 @@ export function RecordingsTab({ state }: { state: ShowDetailState }) {
                   ) : (
                     t('studio:studioStringsBatch37.recordedEpisode')
                   )}{' '}
-                  · {episode.status}
+                  · {episodeStatusLabel(episode.status)}
                 </p>
               </div>
               {episode.soundId ? (

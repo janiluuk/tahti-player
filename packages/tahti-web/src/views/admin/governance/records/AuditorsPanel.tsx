@@ -85,7 +85,7 @@ function AddAuditorForm({ onAdded }: { onAdded: () => void }) {
       onSubmit={(e) => {
         e.preventDefault();
         if (!name.trim() || !termStart) {
-          setError('Give the name and the day the term starts.');
+          setError(adminT()('admin:governanceErrors30i.nameAndStart'));
           return;
         }
         setBusy(true);
