@@ -38,7 +38,9 @@ async function requestJsonUncached<T>(
   const { headers: initHeaders, ...rest } = init ?? {};
   const headers = {
     Accept: 'application/json',
-    ...(rest.body ? { 'Content-Type': 'application/json' } : {}),
+    ...(rest.body && !(rest.body instanceof FormData)
+      ? { 'Content-Type': 'application/json' }
+      : {}),
     ...initHeaders,
   };
   const url = `${apiBase()}${path}`;

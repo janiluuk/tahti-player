@@ -1,8 +1,8 @@
 import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from '../client';
-import { clearGetCache } from '../getCache';
-import { apiBase, getJson, sendJson } from '../http';
+import { requestJson } from '../client-request';
+import { getJson, sendJson } from '../http';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -161,15 +161,10 @@ export async function importAdminLanguageCsv(
   try {
     const form = new FormData();
     form.append('file', file);
-    const res = await fetch(
-      `${apiBase()}/api/admin/i18n/languages/${encodeURIComponent(code)}/import`,
-      { method: 'POST', credentials: 'include', body: form },
+    const { data } = await requestJson<AdminLanguageImportResult>(
+      `/api/admin/i18n/languages/${encodeURIComponent(code)}/import`,
+      { method: 'POST', body: form },
     );
-    clearGetCache();
-    if (!res.ok) {
-      throw new Error(`import → ${res.status}`);
-    }
-    const data = (await res.json()) as AdminLanguageImportResult;
     return { ok: true, data };
   } catch (err) {
     return {
