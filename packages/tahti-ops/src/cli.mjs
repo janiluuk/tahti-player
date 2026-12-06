@@ -40,7 +40,6 @@ import {
   runFlathubUpdate,
   runFlatpakSources,
 } from './commands/package-flatpak.mjs';
-import { runRegistryThemePrPrep } from './commands/registry-theme-pr.mjs';
 import { runReleasePrepare } from './commands/release.mjs';
 import {
   listSnapshots,
@@ -551,28 +550,6 @@ target of the apex (${MAIL_DNS_DOMAIN}) means the TXT is SPF, not a DKIM key
         domain: String(values.domain || MAIL_DNS_DOMAIN),
         dryRun: Boolean(values['dry-run']),
       }),
-  },
-  {
-    path: ['registry', 'theme-pr'],
-    usage: 'tahti-ops registry theme-pr [--dry-run]',
-    summary:
-      'Dry-run plan for theme → tahti-registry PRs (no secrets, no API calls)',
-    details: `Prints the owner checklist for provisioning a GitHub App/PAT that can
-open community theme PRs on janiluuk/tahti-registry, and the local dry-run
-checks (sibling checkout, validators, REGISTRY.md shape). Never reads or
-prints a token.
-
-  --dry-run   Plan only (default behaviour)`,
-    options: {
-      'dry-run': { type: 'boolean', default: true },
-    },
-    run: ({ values }) => {
-      const result = runRegistryThemePrPrep({
-        dryRun: values['dry-run'] !== false,
-      });
-      console.log(result.output);
-      return result.exitCode;
-    },
   },
   {
     path: ['content', 'beta-cleanup'],
