@@ -47,12 +47,14 @@ export function RadioBrowserStationRow({
       >
         <span className="w-full truncate text-sm">{station.name}</span>
         <span className="text-foreground-secondary w-full truncate text-xs">
-          {station.country ?? station.tags?.[0] ?? 'Unknown'}
+          {station.country ?? station.tags?.[0] ?? webT()('strings50n.unknown')}
         </span>
       </Button>
       <Tooltip
         content={
-          isPlaying ? 'Pause' : webT()('a11yNamed.play', { name: station.name })
+          isPlaying
+            ? webT()('a11yNamed.pause', { name: station.name })
+            : webT()('a11yNamed.play', { name: station.name })
         }
         side="top"
       >

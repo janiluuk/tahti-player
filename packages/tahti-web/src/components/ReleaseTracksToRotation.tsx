@@ -135,7 +135,7 @@ export function ReleaseTracksToRotation({
                   >
                     <PlusIcon size={14} aria-hidden className="mr-1.5" />
                     {added
-                      ? 'Added'
+                      ? webT()('strings50n.added')
                       : addingId === track.id
                         ? t('releaseTracksToRotationStates.adding')
                         : t('releaseTracksToRotationStates.add')}

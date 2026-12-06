@@ -194,8 +194,8 @@ export function ArtistReleasesGrid({
               0,
             );
             const subtitle = [
-              isPinned(release) ? 'Pinned' : null,
-              release.type ?? 'Release',
+              isPinned(release) ? webT()('strings50n.pinned') : null,
+              release.type ?? webT()('strings50n.release'),
               release.tracks?.length ? `${release.tracks.length} tracks` : null,
               totalSec > 0 ? formatDuration(totalSec) : null,
             ]
@@ -271,7 +271,7 @@ export function ArtistPlaylistsGrid({
                 collection.type
                   ? `${collection.type.charAt(0)}${collection.type.slice(1).toLowerCase()}`
                   : null,
-                collection.isFeatured ? 'Featured' : null,
+                collection.isFeatured ? webT()('strings50n.featured') : null,
               ]
                 .filter(Boolean)
                 .join(' · ')}

@@ -45,6 +45,7 @@ import {
 import { numericDay } from '../../../../lib/relativeDate';
 import { isSafeHref } from '../../../../lib/safeHref';
 import { formatScheduleWindow } from '../../../../lib/scheduleTime';
+import { webT } from '../../../../lib/webT';
 import { GovernanceDocumentRow } from '../records/GovernanceDocumentRow';
 import { LegalHoldControl } from '../records/LegalHoldControl';
 import { MemberRegisterPanel } from '../records/MemberRegisterPanel';
@@ -393,9 +394,9 @@ export function AgmTab() {
                 ) : null}
                 <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
                   <span className="text-foreground-secondary">
-                    Minutes:{' '}
+                    {webT()('strings50n.minutesLabel')}{' '}
                     {meeting.minutesApprovedAt
-                      ? 'Approved'
+                      ? webT()('strings50n.approved')
                       : meeting.minutesKey
                         ? t('admin:agmTabStates.uploadedPendingApproval')
                         : t('admin:agmTabStates.notUploaded')}
@@ -411,7 +412,7 @@ export function AgmTab() {
                   <MinutesUploadButton
                     label={
                       minutesUploading === meeting.id
-                        ? 'Uploading…'
+                        ? webT()('strings50n.uploading')
                         : meeting.minutesKey
                           ? t('admin:agmTabStates.replaceFile')
                           : t('admin:agmTabStates.uploadFile')

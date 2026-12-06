@@ -108,7 +108,11 @@ export function ChannelLayersMenu({
               label: t('channelLayersMenuMore.layers'),
               icon: LayersIcon,
             },
-            { id: 'add' as const, label: 'Add', icon: PlusIcon },
+            {
+              id: 'add' as const,
+              label: webT()('strings50n.add'),
+              icon: PlusIcon,
+            },
             {
               id: 'look' as const,
               label: t('channelLayersMenuMore.settings'),
@@ -143,7 +147,7 @@ export function ChannelLayersMenu({
       <div className="border-border border-b px-3 py-2">
         <p className="text-sm font-semibold">
           {backgroundSelected
-            ? 'Editing Background'
+            ? webT()('strings50n.editingBackground')
             : selectedItem
               ? webT()('strings50n.editingNamed', {
                   name: layerLabel(selectedItem),
