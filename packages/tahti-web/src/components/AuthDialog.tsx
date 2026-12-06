@@ -571,6 +571,25 @@ export const AuthDialog: FC = () => {
             </div>
           ) : null}
           {error ? <AuthDialogError message={error} /> : null}
+          <p className="text-foreground-secondary text-xs">
+            {t('auth.joinTermsLead')}{' '}
+            <Link
+              to="/terms"
+              onClick={handleClose}
+              className="underline-offset-2 hover:underline"
+            >
+              {t('auth.termsOfService')}
+            </Link>{' '}
+            {t('auth.joinTermsAnd')}{' '}
+            <Link
+              to="/privacy"
+              onClick={handleClose}
+              className="underline-offset-2 hover:underline"
+            >
+              {t('auth.privacyPolicy')}
+            </Link>
+            {t('auth.joinTermsTrail')}
+          </p>
           <div className="flex flex-col gap-1">
             {joinBlocker ? (
               <p

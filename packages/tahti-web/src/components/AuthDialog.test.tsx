@@ -268,6 +268,17 @@ describe('AuthDialog', () => {
     ).toBeVisible();
   });
 
+  it('links Terms and Privacy under the Join form', async () => {
+    useAuthModalStore.setState({ mode: 'join' });
+    render(<AuthDialog />);
+    expect(
+      screen.getByRole('link', { name: 'Terms of service' }),
+    ).toHaveAttribute('href', '/terms');
+    expect(
+      screen.getByRole('link', { name: 'Privacy policy' }),
+    ).toHaveAttribute('href', '/privacy');
+  });
+
   it('clears the pending auto-login when the user chooses Sign in', async () => {
     const { clearPendingSignupLogin, readPendingSignupLogin } =
       await import('../lib/pendingSignupLogin');

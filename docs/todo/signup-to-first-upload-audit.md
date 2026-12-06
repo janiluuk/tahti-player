@@ -55,11 +55,11 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   (and whether it plays in the rotation) or "Your track is private", and the
   header chip shows the saved visibility; untitled uploads are named by
   `titleFromFilename` (`final_mix_v3.wav` → "Final mix v3").
-- [ ] **No consent / terms step on Join.** The dialog has no terms, privacy
-  or community-guidelines acceptance; guidelines show up later as a banner on
-  Listen. Association/legal call for a public launch (GDPR basis for the
-  account, rules for uploaded content). If a checkbox or linked sentence is
-  needed it belongs in `AuthDialog` and `RegisterSchema`.
+- [x] **No consent / terms step on Join.** Done 2026-12-06: linked sentence
+  under the Join form (“By creating an account you agree to the Terms of
+  service and Privacy policy”) — no checkbox / `RegisterSchema` field
+  (DECISIONS 2026-12-06). Guidelines banner on Listen stays as the soft
+  community reminder.
 - [~] **hCaptcha vs signup (verify).** `registerRequest` never sends
   `hcaptchaToken`. If the API runs with a real `HCAPTCHA_SECRET`,
   `/api/auth/register` answers 400 "hCaptcha verification failed" for every
