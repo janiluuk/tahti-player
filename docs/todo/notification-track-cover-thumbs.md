@@ -2,7 +2,7 @@
 
 **Status:** blocked
 
-Web side shipped in 0.0.568: inbox (`NotificationsView`), account-menu
+Web side shipped in 0.0.571: inbox (`NotificationsView`), account-menu
 `NotificationsPopover`, and `showNotificationToast` show `MediaArtwork` for
 track / release notification types. Optional `imageUrl` on
 `TahtiNotification` is used when present; otherwise default artwork via

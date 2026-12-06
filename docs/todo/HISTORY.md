@@ -1,3 +1,11 @@
+## 2026-12-07 — Listen radio widget viz + compact tracks (fold)
+
+From `listen-radio-widget-viz.md` (0.0.571). Radio hero reuses
+`VisualizerModeMenu` + `loadChannelVizMode`/`saveChannelVizMode` (same
+waveform icon; ambient-glow = off). Compact `RadioTrackTable` (48px /
+`text-sm`). Arrow-key grid nav in the viz menu. Stories: Compact track
+list, Visualizer menu, Arrow keys.
+
 ## 2026-12-07 — Import wizard logos + Google Drive (fold)
 
 From `import-wizard-source-logos.md` (0.0.571). ImportWizard source step
