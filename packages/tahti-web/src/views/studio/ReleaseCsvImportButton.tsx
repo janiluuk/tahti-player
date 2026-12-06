@@ -16,6 +16,7 @@ import {
   RELEASE_CSV_COLUMNS,
   type ReleaseImportResult,
 } from '../../api/release-import';
+import { webT } from '../../lib/webT';
 
 export function ReleaseCsvImportButton({
   onImported,
@@ -61,7 +62,7 @@ export function ReleaseCsvImportButton({
     setResult(res.data);
     if (res.data.created > 0) {
       toast.success(
-        `Created ${res.data.created} release${res.data.created === 1 ? '' : 's'}.`,
+        webT()('strings50n.createdReleases', { count: res.data.created }),
       );
       onImported();
     }

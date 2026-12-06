@@ -10,6 +10,7 @@ import { type ReactNode } from 'react';
 import { Box, Button, Tooltip } from '@tahti-player/ui';
 
 import { cn } from '../../lib/cn';
+import { webT } from '../../lib/webT';
 import { NEWS_WIDGET_TYPE_ID } from '../../stores/listenerWidgetsStore';
 import { ColorfulAddonIcon } from '../plugin-store/ColorfulAddonIcon';
 import { SourceServiceIcon } from '../SourceServiceIcon';
@@ -25,14 +26,22 @@ export function ConfigureGear({
 }) {
   return (
     <Tooltip
-      content={open ? `Hide ${title} configuration` : `Configure ${title}`}
+      content={
+        open
+          ? webT()('a11yNamed.hideConfiguration', { name: title })
+          : webT()('strings50n.configureNamed', { name: title })
+      }
       side="top"
     >
       <Button
         size="icon-sm"
         variant="secondary"
         onClick={onToggle}
-        aria-label={open ? `Hide ${title} configuration` : `Configure ${title}`}
+        aria-label={
+          open
+            ? webT()('a11yNamed.hideConfiguration', { name: title })
+            : webT()('strings50n.configureNamed', { name: title })
+        }
       >
         <SettingsIcon size={15} aria-hidden />
       </Button>

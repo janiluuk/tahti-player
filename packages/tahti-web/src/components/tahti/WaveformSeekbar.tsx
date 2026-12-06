@@ -10,6 +10,7 @@ import {
 
 import { cn } from '../../lib/cn';
 import { formatDuration } from '../../lib/playableToTrack';
+import { webT } from '../../lib/webT';
 import { PlayerLiveIndicator } from '../PlayerSeekBar';
 
 /** Flat dim bars for tracks with no decoded peaks — reads as "no waveform
@@ -257,7 +258,13 @@ export function WaveformSeekbar({
       ref={ref}
       role={seekEnabled ? 'slider' : undefined}
       tabIndex={seekEnabled ? 0 : undefined}
-      aria-label={seekEnabled ? (label ? `Seek ${label}` : 'Seek') : undefined}
+      aria-label={
+        seekEnabled
+          ? label
+            ? webT()('strings50n.seekNamed', { name: label })
+            : webT()('strings50n.seek')
+          : undefined
+      }
       aria-valuemin={seekEnabled ? 0 : undefined}
       aria-valuemax={seekEnabled ? 100 : undefined}
       aria-valuenow={seekEnabled ? Math.round(clamped * 100) : undefined}

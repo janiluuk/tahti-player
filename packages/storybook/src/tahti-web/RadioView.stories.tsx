@@ -151,7 +151,8 @@ export const UpNextRotation: Story = {
     const widget = canvas
       .getByTestId('radio-player-widget')
       .getBoundingClientRect();
-    await expect(Math.abs(artwork.left - widget.left)).toBeLessThanOrEqual(4);
+    await expect(artwork.left - widget.left).toBeGreaterThanOrEqual(8);
+    await expect(artwork.left - widget.left).toBeLessThanOrEqual(24);
     await expect(Math.abs(artwork.height - row.height)).toBeLessThanOrEqual(4);
     await expect(within(rotation).getAllByTestId('track-row')).toHaveLength(2);
     const overlay = canvas.getByTestId('radio-now-playing-overlay');

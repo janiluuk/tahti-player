@@ -75,9 +75,9 @@ export function MyRadioStations({
     setName('');
     setStreamUrl('');
     setGenre('');
-    toastWithUndo(`Added ${created.name}.`, {
+    toastWithUndo(webT()('strings50n.addedNamed', { name: created.name }), {
       undo: () => removeMyRadioStation(created.id),
-      undoneMessage: `Removed ${created.name}.`,
+      undoneMessage: webT()('strings50n.removedNamed', { name: created.name }),
       onUndone: () =>
         setStations((current) =>
           (current ?? []).filter((station) => station.id !== created.id),

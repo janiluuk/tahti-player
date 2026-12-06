@@ -5,6 +5,7 @@ import { Button, InlineError, Input, Tooltip } from '@tahti-player/ui';
 
 import type { ChannelLink } from '../api/channel-design';
 import { isSafeChannelLinkUrl } from '../lib/safeHref';
+import { webT } from '../lib/webT';
 import { SocialLinkIcon } from './SocialLinkIcon';
 
 /** Add/edit/remove outbound links for the channel page's Links block —
@@ -56,7 +57,7 @@ export function ChannelLinksEditor({
                 <SocialLinkIcon label={link.label} url={link.url} />
               </span>
               <Input
-                aria-label={`Link ${i + 1} label`}
+                aria-label={webT()('strings50n.linkLabelN', { n: i + 1 })}
                 size="sm"
                 placeholder={t('channelLinksEditor.labelEGBandcamp')}
                 value={link.label}
@@ -65,7 +66,7 @@ export function ChannelLinksEditor({
                 className="min-w-0 flex-[0.8]"
               />
               <Input
-                aria-label={`Link ${i + 1} URL`}
+                aria-label={webT()('strings50n.linkUrlN', { n: i + 1 })}
                 size="sm"
                 type="text"
                 inputMode="url"

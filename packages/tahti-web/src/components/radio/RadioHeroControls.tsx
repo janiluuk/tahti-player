@@ -69,7 +69,11 @@ export function RadioStationActions({
         <ButtonLink
           to="/channel/$slug"
           params={{ slug: channelSlug }}
-          search={{ view: 'channel' }}
+          search={
+            channelSlug === 'tahti-radio'
+              ? { view: 'channel', calendar: true }
+              : { view: 'channel' }
+          }
           size="icon"
           variant="ghost"
           className={overlayIconButtonClass}

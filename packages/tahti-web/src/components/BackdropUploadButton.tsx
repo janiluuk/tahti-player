@@ -108,13 +108,17 @@ export function BackdropUploadButton({
           onClick={() => (value ? chrome.openPreview() : setOpen(true))}
           aria-label={
             value
-              ? `Preview ${label.toLowerCase()}`
-              : `Change ${label.toLowerCase()}`
+              ? webT()('strings50n.previewLabel', {
+                  label: label.toLowerCase(),
+                })
+              : webT()('strings50n.changeLabel', { label: label.toLowerCase() })
           }
           title={
             value
-              ? `Preview ${label.toLowerCase()}`
-              : `Change ${label.toLowerCase()}`
+              ? webT()('strings50n.previewLabel', {
+                  label: label.toLowerCase(),
+                })
+              : webT()('strings50n.changeLabel', { label: label.toLowerCase() })
           }
           className="border-border bg-background-secondary flex size-full items-center justify-center overflow-hidden rounded-none border whitespace-normal active:scale-100"
         >

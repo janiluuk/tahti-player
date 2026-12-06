@@ -6,6 +6,7 @@ import { useTranslation } from '@tahti-player/i18n';
 import { Button, Tooltip } from '@tahti-player/ui';
 
 import { blockUser, fetchBlockedUsers, unblockUser } from '../../api/blocks';
+import { webT } from '../../lib/webT';
 import { useAuthStore } from '../../stores/authStore';
 import { ConfirmDialog } from '../ConfirmDialog';
 
@@ -44,7 +45,9 @@ export function useArtistBlock(username: string, displayName: string) {
       }
       setBlocked(next);
       toast.success(
-        next ? `Blocked ${displayName}.` : `Unblocked ${displayName}.`,
+        next
+          ? webT()('strings50n.blockedNamed', { name: displayName })
+          : webT()('strings50n.unblockedNamed', { name: displayName }),
       );
     });
   };
@@ -53,7 +56,9 @@ export function useArtistBlock(username: string, displayName: string) {
     available: signedIn && blocked !== null,
     blocked: blocked === true,
     busy,
-    label: blocked ? `Unblock ${displayName}` : `Block ${displayName}`,
+    label: blocked
+      ? webT()('strings50n.unblockNamed', { name: displayName })
+      : webT()('strings50n.blockNamed', { name: displayName }),
     toggle: () => (blocked ? change(false) : setConfirming(true)),
     dialog: (
       <ConfirmDialog

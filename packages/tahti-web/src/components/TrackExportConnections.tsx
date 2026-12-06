@@ -11,6 +11,7 @@ import {
   type ConnectionStatus,
   type IntegrationId,
 } from '../api/sources';
+import { webT } from '../lib/webT';
 
 // Export targets that actually have a connect/disconnect lifecycle to test
 // and enable — the rest of EXPORT_TARGETS (Spotify, Apple Music,
@@ -158,8 +159,10 @@ export function TrackExportConnections() {
               author="Export"
               description={
                 active
-                  ? `Active${status?.username ? ` · ${status.username}` : ''}`
-                  : 'Inactive — needs configuring'
+                  ? status?.username
+                    ? webT()('strings50n.activeAs', { name: status.username })
+                    : webT()('strings50n.active')
+                  : webT()('strings50n.inactiveNeedsConfig')
               }
               onViewDetails={() => setConfiguring(source.id)}
             />

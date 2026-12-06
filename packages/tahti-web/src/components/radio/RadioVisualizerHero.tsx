@@ -56,7 +56,9 @@ export function RadioVisualizerHero({
     'bg-surface-secondary rounded-xl shadow-lg ring-1 ring-white/15';
   const compactThumbClass =
     'bg-surface-secondary rounded-lg text-2xl sm:rounded-none';
-  const expandedSizeClass = 'size-28 text-3xl sm:size-44 sm:text-5xl';
+  const expandedSizeClass = embedded
+    ? 'size-24 text-3xl sm:size-32 sm:text-4xl'
+    : 'size-28 text-3xl sm:size-44 sm:text-5xl';
   const artworkClass = compact ? compactThumbClass : thumbClass;
   const coverKey = artworkUrl || logoUrl || 'station';
   const mode = radioVisualizerRotation(station.slug, coverKey);
@@ -126,7 +128,9 @@ export function RadioVisualizerHero({
           'relative z-10 flex flex-1 p-4',
           compact
             ? 'items-center gap-3 p-3 sm:items-end sm:gap-6 sm:p-4'
-            : 'flex-col justify-end gap-5 sm:p-6',
+            : embedded
+              ? 'flex-col justify-end gap-3 sm:p-5'
+              : 'flex-col justify-end gap-5 sm:p-6',
         )}
       >
         <div
@@ -203,7 +207,11 @@ export function RadioVisualizerHero({
 
   const shellClass = cn(
     'relative flex flex-col overflow-hidden p-0 transition-[min-height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
-    compact ? 'min-h-[160px]' : 'min-h-[340px] sm:min-h-[440px]',
+    compact
+      ? 'min-h-[160px]'
+      : embedded
+        ? 'min-h-[240px] sm:min-h-[280px]'
+        : 'min-h-[340px] sm:min-h-[440px]',
   );
 
   if (embedded) {

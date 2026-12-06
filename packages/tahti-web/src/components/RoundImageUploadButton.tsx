@@ -130,13 +130,13 @@ export function RoundImageUploadButton({
         disabled={busy}
         aria-label={
           value && !gallery
-            ? `Preview ${label.toLowerCase()}`
-            : `Change ${label.toLowerCase()}`
+            ? webT()('strings50n.previewLabel', { label: label.toLowerCase() })
+            : webT()('strings50n.changeLabel', { label: label.toLowerCase() })
         }
         title={
           value && !gallery
-            ? `Preview ${label.toLowerCase()}`
-            : `Change ${label.toLowerCase()}`
+            ? webT()('strings50n.previewLabel', { label: label.toLowerCase() })
+            : webT()('strings50n.changeLabel', { label: label.toLowerCase() })
         }
         className={cn(
           'border-border bg-background-secondary hover:bg-background-secondary relative justify-center overflow-hidden rounded-full border-2 p-0',

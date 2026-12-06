@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { i18n } from '@tahti-player/i18n';
+
 import type { NativeLibraryTrack } from '../lib/nativeLibrary';
 import { NATIVE_TRACK_COLUMNS, toNativeSort } from './nativeTrackColumns';
 
@@ -53,5 +55,19 @@ describe('Composer column', () => {
       column: 'composer',
       descending: false,
     });
+  });
+});
+
+describe('column headers', () => {
+  it('follow the app language', async () => {
+    const title = NATIVE_TRACK_COLUMNS.find((column) => column.id === 'title');
+    await i18n.changeLanguage('fi_FI');
+    try {
+      expect(title?.header).toBe('Nimi');
+      expect(skips?.header).toBe('Ohitukset');
+    } finally {
+      await i18n.changeLanguage('en_US');
+    }
+    expect(title?.header).toBe('Title');
   });
 });

@@ -5,6 +5,7 @@ import { Button } from '@tahti-player/ui';
 
 import { postChatReaction } from '../api/studio-extras';
 import { useChannelReactions } from '../lib/useChannelReactions';
+import { webT } from '../lib/webT';
 import { Eyebrow } from './tahti/Eyebrow';
 
 const REACTION_EMOJIS = ['💜', '🔥', '🎶', '🎵', '🌟', '👏', '✨'] as const;
@@ -102,7 +103,7 @@ export function ChatReactionBar({
       ))}
       {sent && (
         <span className="text-foreground-secondary text-xs" role="status">
-          Sent {sent}
+          {webT()('strings50n.sentReaction', { emoji: sent })}
           <span className="sr-only">
             {' '}
             ({t(REACTION_EMOJI_LABEL_KEYS[sent])})

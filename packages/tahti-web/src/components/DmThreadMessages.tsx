@@ -4,6 +4,7 @@ import { useTranslation } from '@tahti-player/i18n';
 import { Button, InlineError } from '@tahti-player/ui';
 
 import type { ChatDm } from '../api/messages';
+import { webT } from '../lib/webT';
 import { DmRoleBadge } from './DmRoleBadge';
 import { PageEmpty } from './PageStates';
 
@@ -64,7 +65,7 @@ export function DmThreadMessages({
             onClick={loadOlder}
           >
             {loadingOlder
-              ? 'Loading…'
+              ? webT()('strings50n.loading')
               : olderError
                 ? t('dmThreadMessagesStates.tryAgain')
                 : t('dmThreadMessagesStates.loadOlderMessages')}

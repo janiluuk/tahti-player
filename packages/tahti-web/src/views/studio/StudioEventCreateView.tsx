@@ -11,6 +11,7 @@ import { EventForm } from '../../components/events/EventForm';
 import { StudioGate } from '../../components/StudioGate';
 import { StudioPanel } from '../../components/StudioPanel';
 import { toastWithUndo } from '../../lib/undoToast';
+import { webT } from '../../lib/webT';
 
 /** Add a new event, or edit an existing one when `eventId` is given. */
 export function StudioEventCreateView({ eventId }: { eventId?: string } = {}) {
@@ -29,13 +30,18 @@ export function StudioEventCreateView({ eventId }: { eventId?: string } = {}) {
 
   const onSaved = (created: ArtistEvent, isNew: boolean) => {
     if (isNew) {
-      toastWithUndo(`Created ${created.title}.`, {
-        undo: () => deleteEvent(created.id),
-        undoneMessage: `Removed ${created.title}.`,
-        onUndone: () => {
-          window.dispatchEvent(new Event('tahti-studio-events'));
+      toastWithUndo(
+        webT()('strings50n.createdNamed', { name: created.title }),
+        {
+          undo: () => deleteEvent(created.id),
+          undoneMessage: webT()('strings50n.removedNamed', {
+            name: created.title,
+          }),
+          onUndone: () => {
+            window.dispatchEvent(new Event('tahti-studio-events'));
+          },
         },
-      });
+      );
     }
     void backToList();
   };

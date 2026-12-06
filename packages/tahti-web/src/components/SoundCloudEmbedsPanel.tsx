@@ -55,9 +55,9 @@ export function SoundCloudEmbedsPanel() {
     const created = result.data;
     setEmbeds((current) => [created, ...(current ?? [])]);
     setUrl('');
-    toastWithUndo(`Added ${created.title}.`, {
+    toastWithUndo(webT()('strings50n.addedNamed', { name: created.title }), {
       undo: () => removeArtistEmbed(created.id),
-      undoneMessage: `Removed ${created.title}.`,
+      undoneMessage: webT()('strings50n.removedNamed', { name: created.title }),
       onUndone: () =>
         setEmbeds((current) =>
           (current ?? []).filter((embed) => embed.id !== created.id),

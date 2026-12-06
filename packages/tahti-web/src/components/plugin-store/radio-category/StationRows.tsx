@@ -47,12 +47,14 @@ export function RadioBrowserStationRow({
       >
         <span className="w-full truncate text-sm">{station.name}</span>
         <span className="text-foreground-secondary w-full truncate text-xs">
-          {station.country ?? station.tags?.[0] ?? 'Unknown'}
+          {station.country ?? station.tags?.[0] ?? webT()('strings50n.unknown')}
         </span>
       </Button>
       <Tooltip
         content={
-          isPlaying ? 'Pause' : webT()('a11yNamed.play', { name: station.name })
+          isPlaying
+            ? webT()('a11yNamed.pause', { name: station.name })
+            : webT()('a11yNamed.play', { name: station.name })
         }
         side="top"
       >
@@ -102,7 +104,7 @@ export function RadioBrowserStationRow({
         aria-label={
           isSaved
             ? webT()('a11yNamed.removeFromListen', { name: station.name })
-            : `Save ${station.name} to Listen`
+            : webT()('strings50n.saveToListen', { name: station.name })
         }
       />
     </li>
@@ -158,7 +160,7 @@ export function CuratedFinnishStationRow({
             aria-label={
               isPlaying
                 ? webT()('a11yNamed.pause', { name: station.name })
-                : `Preview ${station.name}`
+                : webT()('strings50n.previewNamed', { name: station.name })
             }
             aria-pressed={isPlaying}
             onClick={onPlay}
@@ -185,7 +187,11 @@ export function CuratedFinnishStationRow({
         </Button>
       </Tooltip>
       <Tooltip
-        content={enabled ? `Disable ${station.name}` : `Enable ${station.name}`}
+        content={
+          enabled
+            ? webT()('strings50n.disableNamed', { name: station.name })
+            : webT()('strings50n.enableNamed', { name: station.name })
+        }
         side="top"
       >
         <Button
@@ -193,7 +199,9 @@ export function CuratedFinnishStationRow({
           size="icon-sm"
           variant={enabled ? 'default' : 'secondary'}
           aria-label={
-            enabled ? `Disable ${station.name}` : `Enable ${station.name}`
+            enabled
+              ? webT()('strings50n.disableNamed', { name: station.name })
+              : webT()('strings50n.enableNamed', { name: station.name })
           }
           aria-pressed={enabled}
           onClick={onToggleEnable}

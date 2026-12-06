@@ -63,6 +63,7 @@ import { collectionKind, type CollectionKind } from '../../lib/collectionKind';
 import { toEmbedPlaybackProvider } from '../../lib/embedSrc';
 import { placeholderArtworkUrl } from '../../lib/placeholderArt';
 import { toastWithUndo } from '../../lib/undoToast';
+import { webT } from '../../lib/webT';
 import { useAuthStore } from '../../stores/authStore';
 import { usePlayerStore } from '../../stores/playerStore';
 import { CollectionOrderButton } from './CollectionOrderButton';
@@ -285,18 +286,23 @@ export function StudioCollectionsView() {
         );
         closeCreate();
         reload();
-        toastWithUndo(`Created ${created.name}.`, {
-          undo: () => deleteStudioCollection(created.slug),
-          undoneMessage: `Removed ${created.name}.`,
-          onUndone: () => {
-            setRows((current) =>
-              current.filter((row) => row.slug !== created.slug),
-            );
-            if (router.state.location.pathname === editorPath) {
-              void navigate({ to: '/studio/collections' });
-            }
+        toastWithUndo(
+          webT()('strings50n.createdNamed', { name: created.name }),
+          {
+            undo: () => deleteStudioCollection(created.slug),
+            undoneMessage: webT()('strings50n.removedNamed', {
+              name: created.name,
+            }),
+            onUndone: () => {
+              setRows((current) =>
+                current.filter((row) => row.slug !== created.slug),
+              );
+              if (router.state.location.pathname === editorPath) {
+                void navigate({ to: '/studio/collections' });
+              }
+            },
           },
-        });
+        );
         void navigate({
           to: editorRouteFor(created),
           params: { slug: created.slug },

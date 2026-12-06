@@ -12,6 +12,7 @@ import { Button, ButtonLink, Tooltip } from '@tahti-player/ui';
 
 import type { StudioSound } from '../../api/studio-types';
 import { soundStatusLabel } from '../../lib/soundStatusLabel';
+import { webT } from '../../lib/webT';
 import { AudioRevisionList } from '../AudioRevisionList';
 import { PlayerWaveform } from '../PlayerWaveform';
 import { StationIdClipForm } from './StationIdClipForm';
@@ -104,11 +105,13 @@ export function AudioTab({
               </span>
               <span className="font-medium">
                 {item.sourceChannels === 1
-                  ? 'Mono'
+                  ? webT()('strings50n.mono')
                   : item.sourceChannels === 2
-                    ? 'Stereo'
+                    ? webT()('strings50n.stereo')
                     : item.sourceChannels
-                      ? `${item.sourceChannels} channels`
+                      ? webT()('strings50n.channelsCount', {
+                          count: item.sourceChannels,
+                        })
                       : '—'}
               </span>
             </div>
@@ -120,7 +123,7 @@ export function AudioTab({
                 {item.sourceBitrateKbps
                   ? `${item.sourceBitrateKbps} kbps`
                   : item.sourceFormat?.toUpperCase() === 'FLAC'
-                    ? 'Lossless'
+                    ? webT()('strings50n.lossless')
                     : '—'}
               </span>
             </div>

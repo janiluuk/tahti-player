@@ -18,6 +18,7 @@ import { setChannelMemberPictureFromUrl } from '../../api/image-from-url';
 import { ImageUrlForm } from '../../components/ImageUrlForm';
 import { RoundImageUploadButton } from '../../components/RoundImageUploadButton';
 import { toastWithUndo } from '../../lib/undoToast';
+import { webT } from '../../lib/webT';
 import { SettingsHint } from './SettingsFields';
 
 function MemberForm({
@@ -115,9 +116,9 @@ export function ChannelMembersEditor({
     }
     const created = result.data;
     onChange([...members, created]);
-    toastWithUndo(`${created.name} added to your lineup.`, {
+    toastWithUndo(webT()('strings50n.addedToLineup', { name: created.name }), {
       undo: () => removeChannelMember(created.id),
-      undoneMessage: `Removed ${created.name}.`,
+      undoneMessage: webT()('strings50n.removedNamed', { name: created.name }),
       onUndone: () => onChange(members),
     });
     return true;

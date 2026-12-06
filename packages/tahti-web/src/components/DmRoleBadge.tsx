@@ -2,13 +2,24 @@ import { Badge } from '@tahti-player/ui';
 
 import type { ChannelStaffRole } from '../api/messages';
 import { cn } from '../lib/cn';
+import { webT } from '../lib/webT';
 
 const LABELS: Record<
   ChannelStaffRole,
   { text: string; color: 'purple' | 'blue' }
 > = {
-  owner: { text: 'Artist', color: 'purple' },
-  moderator: { text: 'Moderator', color: 'blue' },
+  owner: {
+    get text() {
+      return webT()('strings50n.roleArtist');
+    },
+    color: 'purple',
+  },
+  moderator: {
+    get text() {
+      return webT()('strings50n.roleModerator');
+    },
+    color: 'blue',
+  },
 };
 
 /** Marks a DM participant who owns or moderates a channel. */

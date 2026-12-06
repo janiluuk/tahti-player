@@ -6,6 +6,7 @@ import { Button, Dialog, MediaArtwork } from '@tahti-player/ui';
 
 import type { FollowListUser } from '../api/types';
 import { placeholderArtworkUrl } from '../lib/placeholderArt';
+import { webT } from '../lib/webT';
 import { PageEmpty, PageError, PageLoading } from './PageStates';
 
 export function FollowListRows({
@@ -87,7 +88,9 @@ export function FollowListDialog({
         {loading ? <PageLoading /> : null}
         {!loading && error ? (
           <PageError
-            title={`Couldn't load ${title.toLowerCase()}`}
+            title={webT()('strings50n.couldNotLoadNamed', {
+              name: title.toLowerCase(),
+            })}
             onRetry={onLoadMore}
           />
         ) : null}

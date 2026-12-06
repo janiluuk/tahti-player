@@ -12,6 +12,7 @@ import {
 } from '../api/studio-extras';
 import type { StudioRelease } from '../api/studio-types';
 import { toastWithUndo } from '../lib/undoToast';
+import { webT } from '../lib/webT';
 
 function withoutFromRotation(programme: ProgrammeView, soundId: string) {
   return patchProgramme({
@@ -68,7 +69,9 @@ export function ReleaseTracksToRotation({
     }
     setAddedIds((current) => new Set(current).add(track.id));
     onAdded(result.data);
-    const message = `Added “${track.title}” to the rotation.`;
+    const message = webT()('strings50n.addedToRotation', {
+      title: track.title,
+    });
     const soundId = result.data.library?.find(
       (entry) => entry.releaseTrackId === track.id,
     )?.soundId;
@@ -78,7 +81,9 @@ export function ReleaseTracksToRotation({
     }
     toastWithUndo(message, {
       undo: () => withoutFromRotation(result.data, soundId),
-      undoneMessage: `Removed “${track.title}” from the rotation.`,
+      undoneMessage: webT()('strings50n.removedFromRotation', {
+        title: track.title,
+      }),
       onUndone: (undone) => {
         setAddedIds((current) => {
           const next = new Set(current);
@@ -130,7 +135,7 @@ export function ReleaseTracksToRotation({
                   >
                     <PlusIcon size={14} aria-hidden className="mr-1.5" />
                     {added
-                      ? 'Added'
+                      ? webT()('strings50n.added')
                       : addingId === track.id
                         ? t('releaseTracksToRotationStates.adding')
                         : t('releaseTracksToRotationStates.add')}

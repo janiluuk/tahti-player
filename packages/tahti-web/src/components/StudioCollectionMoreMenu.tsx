@@ -77,8 +77,8 @@ export function StudioCollectionMoreMenu({
       onChanged?.(result.data);
       toast.success(
         visibility === 'PUBLIC'
-          ? `“${col.name}” is public.`
-          : `“${col.name}” is private.`,
+          ? webT()('strings50n.collectionPublic', { name: col.name })
+          : webT()('strings50n.collectionPrivate', { name: col.name }),
       );
     });
   };
@@ -189,7 +189,7 @@ export function StudioCollectionMoreMenu({
             icon={<Trash2Icon className="text-accent-red-strong" size={16} />}
             onClick={() => setConfirmOpen(true)}
           >
-            Delete {kindLabel}
+            {webT()('strings50n.deleteKind', { kind: kindLabel })}
           </Popover.Item>
         </Popover.Menu>
       </Popover>
