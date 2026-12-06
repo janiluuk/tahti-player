@@ -30,7 +30,9 @@ export const ThumbnailCell = <T extends Track>({
     <td className={`${cellWidth} p-0 text-center`}>
       <div className="flex w-full justify-center">
         <MediaArtwork
-          size={thumbSize}
+          size={
+            thumbSize === 'sm' ? 'sm' : thumbSize === 'thumb' ? 'thumb' : 'md'
+          }
           src={artwork?.url}
           alt={track.title}
           imageReveal={false}
