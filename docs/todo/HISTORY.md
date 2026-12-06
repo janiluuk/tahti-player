@@ -7256,3 +7256,10 @@ User request. Discover → Events gets a Region select (All of Finland + the 19 
 - 50m: Help hub **Send feedback** button; Admin News cover thumbnails; Studio collection ⋮ **Mark as DJ set series** for playlists named like sets; `distribution`, `user-media`, `announcements`, `rss-feed` on shared `requestJson` (raw-fetch allowlist 46 → 42); `/help` + `/help/support` in the public axe suite; Finnish Home news test; long-title radio story.
 - Releases: Release Player and Android APK run on the newest `player@X.Y.Z` tag when dispatched without one; `tahti-ops release prepare` defaults to the next patch.
 - Android: new release keystore generated locally; the secrets swap is left to the user (map slice 1).
+
+## 2026-12-06 — Next 50n: Finnish for the last English strings in 50 files (0.0.552)
+
+"Continue with next 50" after 50m (#2308, merged). One slice per file:
+- 36 files whose toasts, aria labels and buttons were English template literals (`Created ${name}.`, `Preview ${label}`, `Block ${name}`, `Install ${version}`, …) now call `webT()('strings50n.*')`; created/removed/added toasts share keys.
+- 14 files with English literals inside ternaries the hardcoded-string scanner does not see: desktop library column headers (`nativeColumns.*`, getters so they follow a language switch; test in `nativeTrackColumns.test.tsx`), stream stats, DM role badges, motion vote labels, AGM minutes, audio tab, transparency outcomes, station rows.
+- English text unchanged (tests still match); 5 hardcoded-allowlist entries pruned. Left for a later sweep: brand/data strings (EventShareTargets, AssociationPanel role) and dev tools (ScreenAtlas, SavedMapComments).

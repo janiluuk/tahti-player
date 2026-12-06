@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.551',
+    version: '0.0.552',
     sections: [
       {
         id: 'listen',
@@ -237,6 +237,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'Tahti in Finnish now reaches the last corners: confirmations, button names, desktop library columns, live stream stats, update messages and screen-reader labels no longer drop back to English.',
           'Settings → Security → Devices lists each sign-in in a compact row with the country and IP address it came from, and signing a device out is one small button, so a sign-in you do not recognise is quick to spot and cut off.',
           'API tokens and the MCP address copy from a button inside the field, so a new token fits on one line next to Dismiss.',
           'Help → Feedback & support is the place to ask for more info or governing membership questions; messages show up in the board support inbox.',
