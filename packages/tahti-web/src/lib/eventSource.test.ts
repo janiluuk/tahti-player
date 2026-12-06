@@ -8,7 +8,10 @@ describe('eventSource', () => {
       'City of Helsinki event calendar',
     );
     expect(eventSourceLabel('linkedevents-vantaa')).toBe(
-      'City of Helsinki event calendar',
+      'City of Vantaa event calendar',
+    );
+    expect(eventSourceLabel('linkedevents-espoo')).toBe(
+      'City of Espoo event calendar',
     );
     expect(eventSourceLabel('linkedevents-espooevents')).toBe(
       'City of Espoo event calendar',
@@ -26,7 +29,7 @@ describe('eventSource', () => {
         importedFrom: 'linkedevents-espoo',
         artistDisplayName: 'Tahti',
       }),
-    ).toBe('City of Helsinki event calendar');
+    ).toBe('City of Espoo event calendar');
   });
 
   it('splits artists from listings', () => {
