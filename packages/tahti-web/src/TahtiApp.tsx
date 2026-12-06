@@ -3,6 +3,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import {
+  loadMotionFeatures,
   MediaArtworkDefaultProvider,
   MediaArtworkRenditionProvider,
   MotionProvider,
@@ -26,6 +27,8 @@ import { startTruncatedTextTitles } from './lib/truncatedTextTitles';
 import { useThemeStore } from './plugins/themes';
 import { router } from './router';
 import { usePlayerStore } from './stores/playerStore';
+
+void loadMotionFeatures();
 
 export function TahtiApp() {
   return (
