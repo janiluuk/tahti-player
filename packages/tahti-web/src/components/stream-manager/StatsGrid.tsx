@@ -12,6 +12,7 @@ import {
 import { useTranslation } from '@tahti-player/i18n';
 import { StatChip } from '@tahti-player/ui';
 
+import { webT } from '../../lib/webT';
 import {
   formatRemaining,
   type StreamManagerState,
@@ -64,9 +65,9 @@ export function StatsGrid({ state }: { state: StreamManagerState }) {
           signal == null && stats == null
             ? '—'
             : signalConnected
-              ? 'Connected'
+              ? webT()('strings50n.connected')
               : signalError
-                ? 'Unavailable'
+                ? webT()('strings50n.unavailable')
                 : rotationPlaying
                   ? t('streamManagerStatsGridStates.offline')
                   : t('streamManagerStatsGridStates.noEncoder')
@@ -79,9 +80,9 @@ export function StatsGrid({ state }: { state: StreamManagerState }) {
           bitrate != null
             ? `${bitrate} kbps`
             : rotationPlaying
-              ? 'N/A — rotation'
+              ? webT()('strings50n.naRotation')
               : liveActive
-                ? 'Detecting…'
+                ? webT()('strings50n.detecting')
                 : '—'
         }
       />
@@ -114,7 +115,7 @@ export function StatsGrid({ state }: { state: StreamManagerState }) {
           liveDurationSec != null
             ? formatRemaining(liveDurationSec)
             : liveActive
-              ? 'Starting…'
+              ? webT()('strings50n.starting')
               : '—'
         }
       />

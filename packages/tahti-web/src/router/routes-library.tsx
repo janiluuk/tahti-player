@@ -354,13 +354,17 @@ export const channelRoute = createRoute({
   path: '/channel/$slug',
   validateSearch: (
     search: Record<string, unknown>,
-  ): { edit?: boolean; view?: 'channel' } => {
+  ): { edit?: boolean; view?: 'channel'; calendar?: boolean } => {
     const raw = search.edit;
     const view = search.view === 'channel' ? { view: 'channel' as const } : {};
+    const calendar =
+      search.calendar === true || search.calendar === 'true'
+        ? { calendar: true }
+        : {};
     if (raw === true || raw === 1 || raw === '1' || raw === 'true') {
-      return { edit: true, ...view };
+      return { edit: true, ...view, ...calendar };
     }
-    return view;
+    return { ...view, ...calendar };
   },
   beforeLoad: ({ params, search }) => {
     if (

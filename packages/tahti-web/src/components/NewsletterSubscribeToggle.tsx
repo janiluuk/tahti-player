@@ -95,7 +95,7 @@ function SignedInToggle({
         <MailIcon size={14} aria-hidden className={iconOnly ? '' : 'mr-1.5'} />
         {!iconOnly &&
           (subscribed === null
-            ? 'Subscribe'
+            ? t('newsletterSubscribeToggleStates.subscribe')
             : subscribed
               ? t('newsletterSubscribeToggleStates.subscribed')
               : t('newsletterSubscribeToggleStates.subscribe'))}

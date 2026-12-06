@@ -5,6 +5,7 @@ import { cn } from '../lib/cn';
 import { commentAuthorAccent } from '../lib/commentMarkers';
 import { formatDuration } from '../lib/playableToTrack';
 import { useDominantColor } from '../lib/useDominantColor';
+import { webT } from '../lib/webT';
 import { usePlayerStore } from '../stores/playerStore';
 
 export type PlayerWaveformProps = {
@@ -87,7 +88,11 @@ export function PlayerWaveform({
         tintRgb={tintRgb}
         tintScheme={tintScheme}
         className={className}
-        aria-label={label ? `Waveform: ${label}` : 'Waveform'}
+        aria-label={
+          label
+            ? webT()('strings50n.waveformNamed', { label })
+            : webT()('strings50n.waveform')
+        }
         aria-valuetext={valueText}
       />
       {markers?.map((marker, index) => {

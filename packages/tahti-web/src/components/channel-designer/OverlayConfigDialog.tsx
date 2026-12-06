@@ -2,6 +2,7 @@ import { useTranslation } from '@tahti-player/i18n';
 import { Dialog, Slider } from '@tahti-player/ui';
 
 import type { NowPlayingOverlaySettings } from '../../content/nowPlayingOverlayPresets';
+import { webT } from '../../lib/webT';
 
 type Props = {
   isOpen: boolean;
@@ -63,7 +64,9 @@ export function OverlayConfigDialog({
           onValueChange={(value) => onSettingChange('offsetY', value)}
         />
         <Slider
-          label={`Opacity: ${Math.round(overlaySettings.opacity * 100)}%`}
+          label={webT()('strings50n.opacityPercent', {
+            percent: Math.round(overlaySettings.opacity * 100),
+          })}
           min={0.2}
           max={1}
           step={0.05}

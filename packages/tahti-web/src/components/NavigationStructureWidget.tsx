@@ -232,7 +232,9 @@ function NavigationItem({
         {children.length > 0 ? (
           <Tooltip
             content={
-              expanded ? `Collapse ${item.label}` : `Expand ${item.label}`
+              expanded
+                ? webT()('strings50n.collapseNamed', { name: item.label })
+                : webT()('strings50n.expandNamed', { name: item.label })
             }
             side="top"
             wrapperClassName="shrink-0"
@@ -241,7 +243,9 @@ function NavigationItem({
               size="icon-sm"
               variant="text"
               aria-label={
-                expanded ? `Collapse ${item.label}` : `Expand ${item.label}`
+                expanded
+                  ? webT()('strings50n.collapseNamed', { name: item.label })
+                  : webT()('strings50n.expandNamed', { name: item.label })
               }
               onClick={() => setExpanded((value) => !value)}
             >

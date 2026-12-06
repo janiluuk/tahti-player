@@ -112,13 +112,8 @@ export function RadioPlayerWidget({
               }}
             >
               <Tabs
-                listClassName="border-border border-b px-3 pt-1 sm:px-4"
-                panelClassName={
-                  tabs[selectedTabIndex]?.id === 'up-next' ||
-                  tabs[selectedTabIndex]?.id === 'just-played'
-                    ? 'pt-0'
-                    : 'p-3 sm:p-4'
-                }
+                listClassName="border-border border-b px-3 pt-2 sm:px-4"
+                panelClassName="max-h-[min(22rem,36dvh)] overflow-y-auto p-3 sm:p-4"
                 selectedIndex={selectedTabIndex}
                 onChange={onTabChange}
                 items={tabs}

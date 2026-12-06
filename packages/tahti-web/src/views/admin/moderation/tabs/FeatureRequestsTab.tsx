@@ -24,7 +24,7 @@ import {
 import type { GovernanceQuarterlyReport } from '../../../../api/types';
 import { PageEmpty, PageLoading } from '../../../../components/PageStates';
 import { StudioPanel } from '../../../../components/StudioPanel';
-import { adminT } from '../../../../lib/webT';
+import { adminT, webT } from '../../../../lib/webT';
 import { ModerationTabs } from '../ModerationTabs';
 
 function currentQuarterLabel(): string {
@@ -75,7 +75,11 @@ function QuarterlyReportsPanel() {
           }}
         >
           <FileTextIcon size={14} aria-hidden />
-          {generating ? 'Generating…' : `Generate ${currentQuarterLabel()}`}
+          {generating
+            ? webT()('strings50n.generating')
+            : webT()('strings50n.generateQuarter', {
+                quarter: currentQuarterLabel(),
+              })}
         </Button>
       </div>
       {error && (

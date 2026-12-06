@@ -7,11 +7,27 @@ import {
   correctMotionResult,
   type MotionTally,
 } from '../../api/governance-motion-certificate';
+import { webT } from '../../lib/webT';
 
 const FIELDS: Array<{ key: keyof MotionTally; label: string }> = [
-  { key: 'YES', label: 'Yes' },
-  { key: 'NO', label: 'No' },
-  { key: 'ABSTAIN', label: 'Abstain' },
+  {
+    key: 'YES',
+    get label() {
+      return webT()('strings50n.voteYes');
+    },
+  },
+  {
+    key: 'NO',
+    get label() {
+      return webT()('strings50n.voteNo');
+    },
+  },
+  {
+    key: 'ABSTAIN',
+    get label() {
+      return webT()('strings50n.voteAbstain');
+    },
+  },
 ];
 
 /** Board only: append a correction to the result (a note, and optionally a

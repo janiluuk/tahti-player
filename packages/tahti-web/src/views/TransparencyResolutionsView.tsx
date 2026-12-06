@@ -9,6 +9,7 @@ import { ListingDate } from '../components/ListingDate';
 import { PageBackLink } from '../components/PageBackLink';
 import { PageEmpty, PageError, PageLoading } from '../components/PageStates';
 import { apiResult, useSnapshotFetch } from '../lib/useSnapshotFetch';
+import { webT } from '../lib/webT';
 
 const CURRENT_YEAR = new Date().getFullYear();
 const YEAR_OPTIONS = Array.from({ length: 5 }, (_, i) => CURRENT_YEAR - i);
@@ -18,10 +19,10 @@ function outcomeBadge(outcome: string): {
   label: string;
 } {
   if (outcome === 'PASSED') {
-    return { color: 'green', label: 'Passed' };
+    return { color: 'green', label: webT()('strings50n.passed') };
   }
   if (outcome === 'FAILED') {
-    return { color: 'red', label: 'Failed' };
+    return { color: 'red', label: webT()('strings50n.failed') };
   }
   return { color: 'secondary', label: outcome };
 }

@@ -74,7 +74,7 @@ export function ArtistBackgroundMusicButton({
   };
 
   const label = playing
-    ? `Mute ${artistName}'s background music`
+    ? webT()('strings50n.muteBackgroundMusic', { name: artistName })
     : webT()('a11yNamed.playBackgroundMusic', { name: artistName });
 
   return (

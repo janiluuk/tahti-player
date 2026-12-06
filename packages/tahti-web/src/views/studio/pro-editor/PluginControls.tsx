@@ -2,6 +2,7 @@ import { useTranslation } from '@tahti-player/i18n';
 import { Button, FilterChips, Slider } from '@tahti-player/ui';
 
 import type { EditList, ProEditorPluginId } from '../../../api/studio-types';
+import { webT } from '../../../lib/webT';
 import {
   FilterCurve,
   filterModes,
@@ -66,12 +67,12 @@ export function PluginControls({ id, editList, onChange }: Props) {
         {editList.eq.bands.map((band, i) => (
           <div key={i} className="flex flex-col gap-2">
             <FrequencySlider
-              label={`Band ${i + 1} freq`}
+              label={webT()('strings50n.bandFreq', { n: i + 1 })}
               value={band.freq}
               onChange={(freq) => setBand(i, { freq })}
             />
             <Slider
-              label={`Band ${i + 1} gain`}
+              label={webT()('strings50n.bandGain', { n: i + 1 })}
               value={band.gainDb}
               min={-24}
               max={24}
@@ -81,7 +82,7 @@ export function PluginControls({ id, editList, onChange }: Props) {
               onValueChange={(gainDb) => setBand(i, { gainDb })}
             />
             <Slider
-              label={`Band ${i + 1} Q`}
+              label={webT()('strings50n.bandQ', { n: i + 1 })}
               value={band.q}
               min={0.1}
               max={10}

@@ -4,6 +4,7 @@ import { i18n, useTranslation } from '@tahti-player/i18n';
 import { Button, InlineError, Meter } from '@tahti-player/ui';
 
 import { useDesktopUpdateStore } from '../lib/updates/desktopUpdates';
+import { webT } from '../lib/webT';
 import { SettingsToggle } from '../views/settings/SettingsFields';
 
 /** Settings → Integrations in the desktop app: the installed version, a manual check and installing a newer release. */
@@ -46,7 +47,7 @@ export function DesktopUpdatesRow() {
       <div className="flex flex-wrap items-center gap-3">
         {status === 'available' && update ? (
           <Button size="sm" onClick={() => void install()}>
-            Install {update.version}
+            {webT()('strings50n.installVersion', { version: update.version })}
           </Button>
         ) : status === 'ready' ? (
           <Button size="sm" onClick={() => void relaunch()}>
@@ -64,13 +65,15 @@ export function DesktopUpdatesRow() {
         )}
         <p className="text-foreground-secondary text-sm" role="status">
           {status === 'checking'
-            ? 'Checking…'
+            ? webT()('strings50n.checking')
             : status === 'up-to-date'
               ? i18n.t('web:batch51.latestVersion')
               : status === 'available' && update
-                ? `Tahti Player ${update.version} is available.`
+                ? webT()('strings50n.updateAvailable', {
+                    version: update.version,
+                  })
                 : status === 'installing'
-                  ? `Installing… ${progress}%`
+                  ? webT()('strings50n.installingProgress', { progress })
                   : status === 'ready'
                     ? i18n.t('web:batch51.restartToUse')
                     : null}

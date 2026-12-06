@@ -46,13 +46,14 @@ const SORTABLE = new Set<string>([
   'energy',
 ]);
 
-const BPM_SOURCE_HINT =
-  "Your correction, else the file's tag, else an estimate";
+const bpmSourceHint = () => webT()('nativeColumns.bpmSourceHint');
 
 export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
   {
     id: 'title',
-    header: 'Title',
+    get header() {
+      return webT()('nativeColumns.title');
+    },
     width: 260,
     sortable: true,
     required: true,
@@ -88,28 +89,36 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
   },
   {
     id: 'artist',
-    header: 'Artist',
+    get header() {
+      return webT()('nativeColumns.artist');
+    },
     width: 180,
     sortable: true,
     render: (track) => track.artist || 'Unknown artist',
   },
   {
     id: 'album',
-    header: 'Album',
+    get header() {
+      return webT()('nativeColumns.album');
+    },
     width: 180,
     sortable: true,
     render: (track) => dash(track.album),
   },
   {
     id: 'albumArtist',
-    header: 'Album artist',
+    get header() {
+      return webT()('nativeColumns.albumArtist');
+    },
     width: 160,
     hiddenByDefault: true,
     render: (track) => dash(track.albumArtist),
   },
   {
     id: 'year',
-    header: 'Year',
+    get header() {
+      return webT()('nativeColumns.year');
+    },
     width: 70,
     sortable: true,
     align: 'right',
@@ -117,14 +126,18 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
   },
   {
     id: 'genre',
-    header: 'Genre',
+    get header() {
+      return webT()('nativeColumns.genre');
+    },
     width: 130,
     sortable: true,
     render: (track) => dash(track.genre),
   },
   {
     id: 'composer',
-    header: 'Composer',
+    get header() {
+      return webT()('nativeColumns.composer');
+    },
     width: 150,
     sortable: true,
     hiddenByDefault: true,
@@ -132,7 +145,9 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
   },
   {
     id: 'trackNo',
-    header: 'Track #',
+    get header() {
+      return webT()('nativeColumns.trackNo');
+    },
     width: 80,
     sortable: true,
     align: 'right',
@@ -141,7 +156,9 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
   },
   {
     id: 'duration',
-    header: 'Time',
+    get header() {
+      return webT()('nativeColumns.time');
+    },
     width: 80,
     sortable: true,
     align: 'right',
@@ -149,14 +166,18 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
   },
   {
     id: 'format',
-    header: 'Format',
+    get header() {
+      return webT()('nativeColumns.format');
+    },
     width: 80,
     sortable: true,
     render: (track) => track.format.toUpperCase(),
   },
   {
     id: 'bitrate',
-    header: 'Bitrate',
+    get header() {
+      return webT()('nativeColumns.bitrate');
+    },
     width: 100,
     sortable: true,
     align: 'right',
@@ -165,7 +186,9 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
   },
   {
     id: 'size',
-    header: 'Size',
+    get header() {
+      return webT()('nativeColumns.size');
+    },
     width: 90,
     sortable: true,
     align: 'right',
@@ -173,7 +196,9 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
   },
   {
     id: 'rating',
-    header: 'Rating',
+    get header() {
+      return webT()('nativeColumns.rating');
+    },
     width: 100,
     sortable: true,
     render: (track) =>
@@ -203,7 +228,9 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
   },
   {
     id: 'color',
-    header: 'Label',
+    get header() {
+      return webT()('nativeColumns.label');
+    },
     width: 90,
     hiddenByDefault: true,
     render: (track) =>
@@ -222,19 +249,21 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
   },
   {
     id: 'bpm',
-    header: 'BPM',
+    get header() {
+      return webT()('nativeColumns.bpm');
+    },
     width: 70,
     sortable: true,
     align: 'right',
     render: (track) =>
       track.bpm ? (
         <Tooltip
-          content={BPM_SOURCE_HINT}
+          content={bpmSourceHint()}
           side="top"
           wrapperClassName="inline-flex"
           multiline
         >
-          <BpmCell value={track.bpm} hint={BPM_SOURCE_HINT} />
+          <BpmCell value={track.bpm} hint={bpmSourceHint()} />
         </Tooltip>
       ) : (
         '—'
@@ -242,14 +271,18 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
   },
   {
     id: 'key',
-    header: 'Key',
+    get header() {
+      return webT()('nativeColumns.key');
+    },
     width: 70,
     sortable: true,
     render: (track) => <KeyCell value={track.musicalKey} />,
   },
   {
     id: 'loudness',
-    header: 'Loudness',
+    get header() {
+      return webT()('nativeColumns.loudness');
+    },
     width: 100,
     sortable: true,
     align: 'right',
@@ -261,7 +294,9 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
   },
   {
     id: 'energy',
-    header: 'Energy',
+    get header() {
+      return webT()('nativeColumns.energy');
+    },
     width: 70,
     sortable: true,
     align: 'right',
@@ -270,7 +305,9 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
   },
   {
     id: 'plays',
-    header: 'Plays',
+    get header() {
+      return webT()('nativeColumns.plays');
+    },
     width: 70,
     sortable: true,
     align: 'right',
@@ -279,7 +316,9 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
   },
   {
     id: 'skips',
-    header: 'Skips',
+    get header() {
+      return webT()('nativeColumns.skips');
+    },
     width: 70,
     sortable: true,
     align: 'right',
@@ -288,7 +327,9 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
   },
   {
     id: 'lastPlayed',
-    header: 'Last played',
+    get header() {
+      return webT()('nativeColumns.lastPlayed');
+    },
     width: 120,
     sortable: true,
     hiddenByDefault: true,
@@ -296,7 +337,9 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
   },
   {
     id: 'added',
-    header: 'Date added',
+    get header() {
+      return webT()('nativeColumns.added');
+    },
     width: 120,
     sortable: true,
     hiddenByDefault: true,

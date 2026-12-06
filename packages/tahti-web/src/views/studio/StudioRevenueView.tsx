@@ -27,6 +27,7 @@ import { StudioPanel } from '../../components/StudioPanel';
 import { StatNumber } from '../../components/tahti/StatNumber';
 import { grantStateLabel } from '../../lib/grantState';
 import { mergeRevenueOrders } from '../../lib/revenueOrders';
+import { webT } from '../../lib/webT';
 import { useTourStore } from '../../stores/tourStore';
 
 function euros(cents: number | string): string {
@@ -47,7 +48,7 @@ export function StudioRevenueView() {
   const showTiers = search.tab === 'tiers';
   const showStore = search.tab === 'store';
   const pageTitle = showTiers
-    ? 'Memberships'
+    ? webT()('strings50n.memberships')
     : showStore
       ? t('studio:studioRevenueViewStates.store')
       : t('studio:studioRevenueViewStates.earnings');

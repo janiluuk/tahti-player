@@ -65,12 +65,21 @@ export function groupSlotsByDay(
   return [...days.values()];
 }
 
+/** The Radio widget's Open channel link adds `?calendar=true`, so the
+ * channel page opens on the schedule calendar. */
+function openedFromRadioWidget(): boolean {
+  if (typeof window === 'undefined') {
+    return false;
+  }
+  return new URLSearchParams(window.location.search).get('calendar') === 'true';
+}
+
 /** The week ahead of booked live shows on Tahti Radio, for its channel
  * page's Programming block. Signed-in listeners can book a show from the
  * empty week in the same calendar Radio uses. */
 export function RadioProgrammingGrid({ nowMs }: { nowMs?: number }) {
   const user = useAuthStore((s) => s.user);
-  const [calendarOpen, setCalendarOpen] = useState(false);
+  const [calendarOpen, setCalendarOpen] = useState(openedFromRadioWidget);
   const calendarOpened = useOpenedOnce(calendarOpen);
   const [reloadKey, setReloadKey] = useState(0);
 
