@@ -516,7 +516,7 @@ export function OnboardingView() {
             ]}
           />
 
-          <div className="border-border flex items-center justify-between border-t pt-4">
+          <div className="border-border flex flex-wrap items-center justify-between gap-2 border-t pt-4">
             <Button
               variant="text"
               size="sm"
