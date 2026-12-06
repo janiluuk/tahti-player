@@ -125,8 +125,8 @@ export function isInternetRadioPlayableId(id: string): boolean {
  * by station name, which the player keeps as the title or the artist line. */
 export function radioStationIdForPlayable(playable: {
   id: string;
-  title: string;
-  artist: string;
+  title?: string | null;
+  artist?: string | null;
 }): string | undefined {
   if (playable.id.startsWith(CATALOG_PLAYABLE_PREFIX)) {
     const id = playable.id.slice(CATALOG_PLAYABLE_PREFIX.length);
