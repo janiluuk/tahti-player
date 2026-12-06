@@ -3574,7 +3574,8 @@
       "cityLocation": "City / location",
       "optionalShownOnYourPublic": "Optional — shown on your public profile",
       "yourTahtiDomain": "Your Tahti domain",
-      "appearance": "Appearance"
+      "appearance": "Appearance",
+      "signInToSetUp": "Sign in to set up your profile and channel."
     },
     "discoWidgetManager": {
       "removeLogo": "Remove logo",

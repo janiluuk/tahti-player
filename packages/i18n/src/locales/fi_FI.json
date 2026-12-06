@@ -3574,7 +3574,8 @@
       "cityLocation": "Kaupunki / sijainti",
       "optionalShownOnYourPublic": "Valinnainen — näkyy julkisessa profiilissasi",
       "yourTahtiDomain": "Tahti-verkkotunnuksesi",
-      "appearance": "Ulkoasu"
+      "appearance": "Ulkoasu",
+      "signInToSetUp": "Kirjaudu sisään, niin voit viimeistellä profiilisi ja kanavasi."
     },
     "discoWidgetManager": {
       "removeLogo": "Poista logo",

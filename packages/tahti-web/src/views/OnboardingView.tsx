@@ -35,7 +35,7 @@ import { provisionChannel } from '../api/channel-provision';
 import { isForceMock } from '../api/mode';
 import { fetchMeProfile, patchMeProfile } from '../api/studio-extras';
 import { GenrePicker } from '../components/GenrePicker';
-import { PageLoading } from '../components/PageStates';
+import { PageEmpty, PageLoading } from '../components/PageStates';
 import { RoundImageUploadButton } from '../components/RoundImageUploadButton';
 import { COUNTRIES, flagEmoji } from '../lib/countries';
 import {
@@ -47,6 +47,7 @@ import {
 import { markOnboardingSeen } from '../lib/onboardingPrompt';
 import { takePendingArtistKind } from '../lib/pendingArtistKind';
 import { useThemeStore, type ColorMode } from '../plugins/themes';
+import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
 
 function appearanceOptions(t: TFunction<'web'>): SelectableTile[] {
@@ -93,6 +94,7 @@ export function OnboardingView() {
   const { t } = useTranslation('web');
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
+  const openAuth = useAuthModalStore((s) => s.open);
   const refresh = useAuthStore((s) => s.refresh);
   const colorMode = useThemeStore((s) => s.colorMode);
   const setColorMode = useThemeStore((s) => s.setColorMode);
@@ -260,7 +262,18 @@ export function OnboardingView() {
   }, [slug, user?.username]);
 
   if (!user) {
-    return null;
+    return (
+      <PageEmpty
+        headingLevel={1}
+        title={t('onboarding.welcomeToTahti')}
+        description={t('onboarding.signInToSetUp')}
+        action={
+          <Button onClick={() => openAuth('login')}>
+            {t('moderateChannelView.logIn')}
+          </Button>
+        }
+      />
+    );
   }
 
   return (
