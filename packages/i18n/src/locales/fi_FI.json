@@ -658,6 +658,7 @@
       "discover": "Löydä",
       "studio": "Studio",
       "library": "Kirjasto",
+      "chat": "Chat",
       "admin": "Hallinta",
       "help": "Ohjekeskus",
       "settings": "Asetukset",
@@ -5053,7 +5054,8 @@
       "chat": "Keskustelu",
       "pickAChannelToJoin": "Valitse kanava liittyäksesi sen keskusteluun.",
       "channel": "Kanava",
-      "chatPicker": "Keskustelun valitsin"
+      "chatPicker": "Keskustelun valitsin",
+      "lastMessage": "Viimeisin viesti {{when}}"
     },
     "chatMessagesPanel": {
       "fanRoom": "Fanihuone",
@@ -5742,8 +5744,8 @@
       "iWantToBroadcast": "Haluan lähettää",
       "createAChannelAndConnect": "Luo kanava ja yhdistä lähetysohjelmistosi.",
       "keyboardNavigation": "Näppäimistöllä liikkuminen",
-      "iNeedSupport": "Tarvitsen tukea",
-      "sendTheTeamAQuestion": "Lähetä tiimille kysymys tilistäsi tai ongelmasta."
+      "iNeedSupport": "Palaute ja tuki",
+      "sendTheTeamAQuestion": "Pyydä lisätietoja, lähetä ohjekeskuksen palaute tai ota yhteyttä hallitukseen tiliäsi koskevassa asiassa."
     },
     "channelPageLayout": {
       "releases": "Julkaisut",
@@ -9242,9 +9244,6 @@
       "notAModerator": "@{{username}} ei ole tämän kanavan chatin moderaattori. Kanavan omistaja lisää moderaattorit kohdassa Studio → Fanit.",
       "chatTitle": "{{name}}: chatti",
       "youModerate": "Moderoit tätä chattia kanavalle {{name}}. Voit poistaa viestejä ja estää ihmisiä kirjoittamasta."
-    },
-    "chatViewBatch33": {
-      "lastMessage": "Viimeisin viesti {{when}}"
     },
     "emailChangeViewBatch33": {
       "noToken": "Linkistä puuttuu tunniste. Avaa linkki sähköpostista uudelleen.",

@@ -57,7 +57,7 @@ describe('usePlayerStationNowPlaying', () => {
       artist: 'FinnRadio',
     });
     expect(fetchMock).toHaveBeenCalledWith({
-      programmingUrl: null,
+      programmingUrl: 'https://www.finnradio.live/ohjelmaopas',
       streamUrl: 'https://example.test/finnradio',
     });
   });

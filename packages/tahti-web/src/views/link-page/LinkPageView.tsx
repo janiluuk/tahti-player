@@ -1,6 +1,6 @@
 import { useRouter } from '@tanstack/react-router';
 import { ExternalLinkIcon, LinkIcon, Share2Icon } from 'lucide-react';
-import { useMemo, type ComponentProps, type MouseEvent } from 'react';
+import { useMemo, type ComponentProps } from 'react';
 import { toast } from 'sonner';
 
 import { useTranslation } from '@tahti-player/i18n';
@@ -14,7 +14,7 @@ import {
   PageError,
   ProfileSkeleton,
 } from '../../components/PageStates';
-import { inAppPath } from '../../lib/inAppPath';
+import { inAppPath, isPlainLeftClick } from '../../lib/inAppPath';
 import { formatDuration } from '../../lib/playableToTrack';
 import { webT } from '../../lib/webT';
 import { usePlayerStore } from '../../stores/playerStore';
@@ -27,16 +27,6 @@ function shareLinkPage(url: string, title: string) {
   void navigator.clipboard.writeText(url).then(
     () => toast.success(webT()('toasts.linkCopied')),
     () => toast.error(webT()('toasts.linkCopied')),
-  );
-}
-
-function isPlainLeftClick(event: MouseEvent<HTMLAnchorElement>): boolean {
-  return (
-    event.button === 0 &&
-    !event.metaKey &&
-    !event.ctrlKey &&
-    !event.shiftKey &&
-    !event.altKey
   );
 }
 

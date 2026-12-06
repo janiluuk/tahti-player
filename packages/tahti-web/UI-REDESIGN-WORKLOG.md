@@ -1,3 +1,15 @@
+## 2026-12-06 — FinnRadio now-playing like Helsinki (0.0.551)
+
+Drop icyOnly so FinnRadio hits the programme API; org parser reads citrus3
+then BR Logic ICY into the Helsinki-style song line. Todo:
+`docs/todo/finnradio-now-playing.md`.
+
+## 2026-12-06 — Chat tab, Selects queue, track prev/next (0.0.550)
+
+Sidebar Chat → `/chat`; empty-queue Selects play enqueues the rest of the row;
+track page previous/next; notification links stay in-app; admin news covers;
+Help hub Feedback & support copy. Map: `docs/todo/next-50l-batch-2026-12.md`.
+
 ## 2026-12-06 — Discover Events music + source filters (0.0.546)
 
 Music-only default (toggle for all events), calendar source Select, secondary

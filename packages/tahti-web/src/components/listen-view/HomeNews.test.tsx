@@ -2,9 +2,8 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { i18n } from '@tahti-player/i18n';
-
 import * as client from '../../api/client';
+import { applyLocale } from '../../lib/locale';
 import { renderWithRouter } from '../../test/renderWithRouter';
 import { HomeNews } from './HomeNews';
 
@@ -18,21 +17,19 @@ const post = (id: string, headline: string, publishedAt: string) => ({
 
 describe('HomeNews', () => {
   afterEach(async () => {
-    await i18n.changeLanguage('en_US');
+    await applyLocale('en_US');
   });
 
-  it('titles the row in Finnish when the app is in Finnish', async () => {
-    await i18n.changeLanguage('fi_FI');
+  it('shows the Finnish From Tahti heading when the locale is fi', async () => {
     vi.spyOn(client, 'fetchAnnouncements').mockResolvedValue({
       data: [post('b', 'Beta is open', '2026-10-01T00:00:00.000Z')],
       meta: { source: 'api' },
     });
-
+    await applyLocale('fi_FI');
     await renderWithRouter(<HomeNews />);
-
     expect(
-      (await screen.findAllByText('Mitä täällä tapahtuu?')).length,
-    ).toBeGreaterThan(0);
+      await screen.findByRole('heading', { name: 'Mitä täällä tapahtuu?' }),
+    ).toBeVisible();
   });
 
   it('shows the newest posts first and links to all news', async () => {

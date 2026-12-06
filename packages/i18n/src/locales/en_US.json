@@ -658,6 +658,7 @@
       "discover": "Discover",
       "studio": "Studio",
       "library": "Library",
+      "chat": "Chat",
       "admin": "Admin",
       "help": "Help center",
       "settings": "Settings",
@@ -5053,7 +5054,8 @@
       "chat": "Chat",
       "pickAChannelToJoin": "Pick a channel to join its chat room.",
       "channel": "Channel",
-      "chatPicker": "Chat picker"
+      "chatPicker": "Chat picker",
+      "lastMessage": "Last message {{when}}"
     },
     "chatMessagesPanel": {
       "fanRoom": "Fan room",
@@ -5742,8 +5744,8 @@
       "iWantToBroadcast": "I want to broadcast",
       "createAChannelAndConnect": "Create a channel and connect your broadcast software.",
       "keyboardNavigation": "Keyboard navigation",
-      "iNeedSupport": "I need support",
-      "sendTheTeamAQuestion": "Send the team a question about your account or a problem."
+      "iNeedSupport": "Feedback & support",
+      "sendTheTeamAQuestion": "Ask for more info, send Help Center feedback, or reach the board about an account issue."
     },
     "channelPageLayout": {
       "releases": "Releases",
@@ -9242,9 +9244,6 @@
       "notAModerator": "@{{username}} is not a moderator of this channel's chat. Its owner adds moderators under Studio → Fans.",
       "chatTitle": "{{name}}: chat",
       "youModerate": "You moderate this chat for {{name}}. You can remove messages and ban people from posting."
-    },
-    "chatViewBatch33": {
-      "lastMessage": "Last message {{when}}"
     },
     "emailChangeViewBatch33": {
       "noToken": "This link has no token. Open the link from the email again.",

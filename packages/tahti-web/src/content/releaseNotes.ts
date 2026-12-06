@@ -40,12 +40,17 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.552',
+    version: '0.0.553',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'FinnRadio shows the track that is on, the same way Radio Helsinki does, so the player title is the song instead of only the station name.',
+          'Community chat has its own sidebar tab, so you can open the chat hub without hunting through Help or a channel page.',
+          'Playing a Tahti Selects pick with an empty queue lines up the rest of that row next, so Next keeps the curated run going.',
+          'The full track page has previous and next controls, so you can step through a queue or an artist’s other tracks without leaving the page chrome.',
+          'Notification links that stay on Tahti no longer reload the whole app, so the track you were hearing keeps playing.',
           'The opened Tahti Radio player now fits on one screen, its tabs line up with the card, and the Open channel button lands straight on the show calendar, where Only my shows picks out your own bookings.',
           'Track, release, show, venue and playlist pages no longer sit on a loud flat colour block: the header blends into the page with a soft tint taken from the artwork, a bigger cover and easier-to-read text, in every theme including dark Tahti.',
           'The Help hub has a Send feedback button at the top, so a question or idea for the board is one tap away instead of buried in a guide.',
@@ -182,6 +187,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'While a track is still processing, Studio says it in your language (Käsitellään in Finnish) on the Tracks list and the sound page, instead of leaving English Processing.',
           'A track’s Studio page no longer shows a Public pill among its buttons; only a private track gets a Private pill, next to its type under the title, where you notice it.',
           'A playlist named like a set (“Sets”, “2026 sets”) gets a Mark as DJ set series choice in its ⋮ menu, so your recorded gigs move to the DJ sets tab in one click.',
           'Studio money and play counts follow your language (12,50 € in Finnish), and collection, stem, schedule and press-kit messages are translated.',

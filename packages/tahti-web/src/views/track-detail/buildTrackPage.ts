@@ -14,6 +14,7 @@ import { buildCommentMarkers } from '../../lib/commentMarkers';
 import { EMBED_PROVIDER_LABEL, embedSrcFor } from '../../lib/embedSrc';
 import { placeholderArtworkUrl } from '../../lib/placeholderArt';
 import { formatDuration } from '../../lib/playableToTrack';
+import { soundIdFromPlayableId } from '../../lib/soundId';
 import { assignStripeRedirectUrl } from '../../lib/stripeRedirect';
 import { formatTimedCommentBody } from '../../lib/timedComment';
 import { toastWithUndo } from '../../lib/undoToast';
@@ -48,6 +49,9 @@ export function buildTrackPage(t: TrackDetailState, playable: TahtiPlayable) {
     play,
     setStatus,
     seekTo,
+    playQueueIndex,
+    queue,
+    router,
     currentId,
     status,
     currentTime,
@@ -109,10 +113,53 @@ export function buildTrackPage(t: TrackDetailState, playable: TahtiPlayable) {
   // there is no admin sound-edit route, so only the owner gets the button.
   const canEdit = isOwner;
   const artistLive = channel?.state === 'LIVE';
-  const relatedTracks = (profile?.tracks ?? [])
+  const artistTracks = profile?.tracks ?? [];
+  const relatedTracks = artistTracks
     .filter((track) => track.id !== id)
     .slice(0, 6);
   const relatedCollections = (profile?.collections ?? []).slice(0, 4);
+  const artistIndex = artistTracks.findIndex((track) => track.id === id);
+  const artistPrev =
+    artistIndex > 0 ? artistTracks[artistIndex - 1] : undefined;
+  const artistNext =
+    artistIndex >= 0 && artistIndex < artistTracks.length - 1
+      ? artistTracks[artistIndex + 1]
+      : undefined;
+  const queueIndex = queue.findIndex((item) => item.id === playableId);
+  const queuePrevId =
+    queueIndex > 0 ? soundIdFromPlayableId(queue[queueIndex - 1]?.id) : null;
+  const queueNextId =
+    queueIndex >= 0 && queueIndex < queue.length - 1
+      ? soundIdFromPlayableId(queue[queueIndex + 1]?.id)
+      : null;
+  const canGoPrevious = Boolean(queuePrevId || artistPrev);
+  const canGoNext = Boolean(queueNextId || artistNext);
+
+  const openTrack = (trackId: string) => {
+    void router.navigate({ to: '/t/$id', params: { id: trackId } });
+  };
+
+  const goPreviousTrack = () => {
+    if (isCurrent && queuePrevId) {
+      playQueueIndex(`sound:${queuePrevId}`);
+      openTrack(queuePrevId);
+      return;
+    }
+    if (artistPrev) {
+      openTrack(artistPrev.id);
+    }
+  };
+
+  const goNextTrack = () => {
+    if (isCurrent && queueNextId) {
+      playQueueIndex(`sound:${queueNextId}`);
+      openTrack(queueNextId);
+      return;
+    }
+    if (artistNext) {
+      openTrack(artistNext.id);
+    }
+  };
 
   const togglePlayback = () => {
     if (!canPlay) {
@@ -335,6 +382,10 @@ export function buildTrackPage(t: TrackDetailState, playable: TahtiPlayable) {
     artistLive,
     relatedTracks,
     relatedCollections,
+    canGoPrevious,
+    canGoNext,
+    goPreviousTrack,
+    goNextTrack,
     togglePlayback,
     seekFraction,
     jumpTo,

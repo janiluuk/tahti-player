@@ -21,6 +21,10 @@ describe('AppSidebarNav', () => {
     await renderWithRouter(<AppSidebarNav compact={false} />);
 
     expect(screen.getByRole('link', { name: 'Listen' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Chat' })).toHaveAttribute(
+      'href',
+      '/chat',
+    );
     expect(screen.queryByRole('link', { name: 'Admin' })).toBeNull();
     expect(screen.queryByText('Admin')).toBeNull();
     expect(screen.queryByRole('link', { name: 'Studio' })).toBeNull();

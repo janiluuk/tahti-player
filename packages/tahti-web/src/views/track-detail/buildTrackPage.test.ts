@@ -43,6 +43,9 @@ const state = (overrides: Partial<TrackDetailState> = {}) =>
     play: vi.fn(),
     setStatus: vi.fn(),
     seekTo: vi.fn(),
+    playQueueIndex: vi.fn(),
+    queue: [],
+    router: { navigate: vi.fn() },
     ...overrides,
   }) as unknown as TrackDetailState;
 

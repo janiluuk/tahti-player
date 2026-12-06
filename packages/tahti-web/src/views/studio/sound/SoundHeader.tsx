@@ -237,7 +237,10 @@ export function SoundHeader({
         </Tooltip>
         {notReady ? (
           <div className="min-w-0 flex-1">
-            <TrackProcessing variant="waveform" />
+            <TrackProcessing
+              variant="waveform"
+              label={t('studio:library.processing')}
+            />
           </div>
         ) : (
           <div className="min-w-0 flex-1">

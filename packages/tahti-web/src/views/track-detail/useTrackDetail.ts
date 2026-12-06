@@ -250,6 +250,8 @@ export function useTrackDetail(id: string, shareKey?: string) {
   const play = usePlayerStore((s) => s.play);
   const setStatus = usePlayerStore((s) => s.setStatus);
   const seekTo = usePlayerStore((s) => s.seekTo);
+  const playQueueIndex = usePlayerStore((s) => s.playQueueIndex);
+  const queue = usePlayerStore((s) => s.queue);
   const currentId = usePlayerStore((s) => s.currentId);
   const status = usePlayerStore((s) => s.status);
   const currentTime = usePlayerStore((s) => s.currentTime);
@@ -349,6 +351,8 @@ export function useTrackDetail(id: string, shareKey?: string) {
     play,
     setStatus,
     seekTo,
+    playQueueIndex,
+    queue,
     currentId,
     status,
     currentTime,

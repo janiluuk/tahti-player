@@ -149,7 +149,7 @@ function ChatPicker() {
                     </span>
                     {row.lastTs ? (
                       <span className="text-foreground-secondary block text-xs">
-                        {t('chatViewBatch33.lastMessage', {
+                        {t('chatView.lastMessage', {
                           when: humanizePastDate(
                             new Date(row.lastTs).toISOString(),
                           ),

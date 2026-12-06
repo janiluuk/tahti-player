@@ -11,6 +11,8 @@ import {
   Repeat2Icon,
   Share2Icon,
   ShoppingBagIcon,
+  SkipBackIcon,
+  SkipForwardIcon,
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -94,6 +96,10 @@ export function TrackHero({
     canEdit,
     artistLive,
     togglePlayback,
+    canGoPrevious,
+    canGoNext,
+    goPreviousTrack,
+    goNextTrack,
     seekFraction,
     submitComment,
     shareTrack,
@@ -201,6 +207,18 @@ export function TrackHero({
 
           <div className="w-full min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+              {accessGate || embedSrc ? null : (
+                <Button
+                  variant="text"
+                  size="icon-sm"
+                  disabled={!canGoPrevious}
+                  onClick={goPreviousTrack}
+                  aria-label={t('player.previous')}
+                  className="size-10 shrink-0 justify-center rounded-full bg-white/15 p-0 text-white hover:bg-white/25 disabled:opacity-30"
+                >
+                  <SkipBackIcon size={18} aria-hidden />
+                </Button>
+              )}
               {accessGate ? null : embedSrc ? (
                 <span className="border-border/40 flex size-14 shrink-0 items-center justify-center rounded-full border bg-white/10">
                   <PlayIcon
@@ -232,6 +250,18 @@ export function TrackHero({
                       aria-hidden
                     />
                   )}
+                </Button>
+              )}
+              {accessGate || embedSrc ? null : (
+                <Button
+                  variant="text"
+                  size="icon-sm"
+                  disabled={!canGoNext}
+                  onClick={goNextTrack}
+                  aria-label={t('player.next')}
+                  className="size-10 shrink-0 justify-center rounded-full bg-white/15 p-0 text-white hover:bg-white/25 disabled:opacity-30"
+                >
+                  <SkipForwardIcon size={18} aria-hidden />
                 </Button>
               )}
               <h1 className="font-display min-w-0 text-2xl font-semibold tracking-tight sm:text-3xl">
