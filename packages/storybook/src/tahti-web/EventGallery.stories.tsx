@@ -98,13 +98,3 @@ export const MissingApi: Story = {
     ).not.toBeInTheDocument();
   },
 };
-
-/** Missing states: gallery API absent (null payload). */
-export const MissingApi: Story = {
-  args: { images: null },
-  play: async ({ canvasElement }) => {
-    await expect(
-      within(canvasElement).queryByTestId('event-gallery'),
-    ).not.toBeInTheDocument();
-  },
-};
