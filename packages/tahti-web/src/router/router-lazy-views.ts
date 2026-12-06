@@ -248,6 +248,10 @@ export const AdminAddonsView = lazyRouteComponent(
   () => withAdminStrings(import('../views/admin/AdminAddonsView')),
   'AdminAddonsView',
 );
+export const AdminPluginsView = lazyRouteComponent(
+  () => withAdminStrings(import('../views/admin/AdminPluginsView')),
+  'AdminPluginsView',
+);
 export const StudioEventCreateView = lazyRouteComponent(
   () => withStudioStrings(import('../views/studio/StudioEventCreateView')),
   'StudioEventCreateView',

@@ -96,7 +96,7 @@ async function loadConnectState(typeId: string): Promise<ConnectState | null> {
 
 async function loadOwnPlaylists(
   typeId: string,
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'listen']>,
 ): Promise<OwnPlaylist[]> {
   if (typeId === 'spotify') {
     const rows: OwnPlaylist[] = [];
@@ -122,7 +122,7 @@ async function loadOwnPlaylists(
       if (profile?.artistId) {
         rows.unshift({
           id: `artist-${profile.artistId}`,
-          title: profile.name || t('addListenWidgetSpotify.yourArtist'),
+          title: profile.name || t('listen:addListenWidgetSpotify.yourArtist'),
           url: `https://open.spotify.com/artist/${encodeURIComponent(profile.artistId)}`,
         });
       }
@@ -202,14 +202,14 @@ function readOauthReturn(): OauthReturn | null {
 function oauthReturnError(
   status: string,
   service: string,
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'listen']>,
 ): string | null {
   if (status === 'connected') {
     return null;
   }
   return status === 'login'
-    ? t('addListenWidget.connectLogin', { service })
-    : t('addListenWidget.connectFailed', { service });
+    ? t('listen:addListenWidget.connectLogin', { service })
+    : t('listen:addListenWidget.connectFailed', { service });
 }
 
 function clearOauthReturnParams() {
@@ -233,7 +233,7 @@ function clearOauthReturnParams() {
  * row. For Spotify and SoundCloud, connect once then tap a playlist to add
  * it; paste stays as a fallback with auto-filled row names. */
 export function AddListenWidgetDialog() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const signedIn = useAuthStore((s) => Boolean(s.user));
   const addInstance = useListenerWidgetsStore((s) => s.addInstance);
   const hiddenListenBlockIds = useListenerWidgetsStore(
@@ -363,7 +363,7 @@ export function AddListenWidgetDialog() {
       }
       name = name || type.name;
       addInstance(type.id, resolved.input, name);
-      toast.success(t('addListenWidget.added', { name }));
+      toast.success(t('listen:addListenWidget.added', { name }));
       close();
       return true;
     } finally {
@@ -392,12 +392,12 @@ export function AddListenWidgetDialog() {
 
   return (
     <>
-      <Tooltip content={t('addListenWidget.open')} side="top">
+      <Tooltip content={t('listen:addListenWidget.open')} side="top">
         <Button
           size="icon"
           variant="secondary"
           onClick={() => setIsOpen(true)}
-          aria-label={t('addListenWidget.open')}
+          aria-label={t('listen:addListenWidget.open')}
           data-testid="add-listen-widget"
           className="md:w-auto md:gap-2 md:px-4"
         >
@@ -410,9 +410,9 @@ export function AddListenWidgetDialog() {
       <Dialog.Root isOpen={isOpen} onClose={close} className="max-w-xl">
         {view === 'services' ? (
           <>
-            <Dialog.Title>{t('addListenWidget.title')}</Dialog.Title>
+            <Dialog.Title>{t('listen:addListenWidget.title')}</Dialog.Title>
             <Dialog.Description>
-              {t('addListenWidget.chooseService')}
+              {t('listen:addListenWidget.chooseService')}
             </Dialog.Description>
             {hiddenListenBlockIds.length > 0 ? (
               <section
@@ -467,13 +467,15 @@ export function AddListenWidgetDialog() {
                 className="mt-3"
                 onClick={() => setView('addons')}
               >
-                {t('addListenWidget.allAddons')}
+                {t('listen:addListenWidget.allAddons')}
               </Button>
             ) : null}
           </>
         ) : view === 'addons' ? (
           <>
-            <Dialog.Title>{t('addListenWidget.allAddonsTitle')}</Dialog.Title>
+            <Dialog.Title>
+              {t('listen:addListenWidget.allAddonsTitle')}
+            </Dialog.Title>
             <Button
               variant="text"
               size="sm"
@@ -481,7 +483,7 @@ export function AddListenWidgetDialog() {
               onClick={() => setView('services')}
             >
               <ArrowLeftIcon size={14} aria-hidden />
-              {t('addListenWidget.back')}
+              {t('listen:addListenWidget.back')}
             </Button>
             <div className="mt-2 flex flex-col gap-3">
               <Suspense fallback={null}>
@@ -493,8 +495,10 @@ export function AddListenWidgetDialog() {
           <>
             <Dialog.Title>
               {type.id === 'spotify'
-                ? t('addListenWidgetSpotify.title')
-                : t('addListenWidget.fromService', { service: type.name })}
+                ? t('listen:addListenWidgetSpotify.title')
+                : t('listen:addListenWidget.fromService', {
+                    service: type.name,
+                  })}
             </Dialog.Title>
             <Button
               variant="text"
@@ -503,7 +507,7 @@ export function AddListenWidgetDialog() {
               onClick={() => setView('services')}
             >
               <ArrowLeftIcon size={14} aria-hidden />
-              {t('addListenWidget.back')}
+              {t('listen:addListenWidget.back')}
             </Button>
             <div className="mt-2 flex flex-col gap-3">
               {listFirst && !signedIn ? (
@@ -511,9 +515,11 @@ export function AddListenWidgetDialog() {
                   className="text-foreground-secondary text-sm"
                   data-testid="add-listen-widget-signin"
                 >
-                  {t('addListenWidget.signInHint', { service: type.name })}{' '}
+                  {t('listen:addListenWidget.signInHint', {
+                    service: type.name,
+                  })}{' '}
                   <Link to="/login" className="underline" onClick={close}>
-                    {t('addListenWidget.signIn')}
+                    {t('listen:addListenWidget.signIn')}
                   </Link>
                 </p>
               ) : null}
@@ -523,7 +529,7 @@ export function AddListenWidgetDialog() {
                   className="text-foreground-secondary text-sm"
                   data-testid="add-listen-widget-loading"
                 >
-                  {t('addListenWidget.loadingPlaylists', {
+                  {t('listen:addListenWidget.loadingPlaylists', {
                     service: type.name,
                   })}
                 </p>
@@ -533,7 +539,9 @@ export function AddListenWidgetDialog() {
                   className="text-foreground-secondary text-sm"
                   data-testid="add-listen-widget-empty"
                 >
-                  {t('addListenWidget.noPlaylists', { service: type.name })}
+                  {t('listen:addListenWidget.noPlaylists', {
+                    service: type.name,
+                  })}
                 </p>
               ) : null}
               {listFirst && signedIn && connect && !connect.connected ? (
@@ -542,7 +550,7 @@ export function AddListenWidgetDialog() {
                   data-testid="add-listen-widget-connect"
                 >
                   <p className="text-foreground-secondary text-sm">
-                    {t('addListenWidget.connectHint', {
+                    {t('listen:addListenWidget.connectHint', {
                       service: type.name,
                     })}
                   </p>
@@ -552,13 +560,13 @@ export function AddListenWidgetDialog() {
                       onClick={() => markListenConnectReturn(type.id)}
                       data-testid="add-listen-widget-connect-link"
                     >
-                      {t('addListenWidget.connect', {
+                      {t('listen:addListenWidget.connect', {
                         service: type.name,
                       })}
                     </ButtonAnchor>
                   ) : (
                     <p className="text-foreground-secondary text-sm">
-                      {t('addListenWidget.notConfigured', {
+                      {t('listen:addListenWidget.notConfigured', {
                         service: type.name,
                       })}
                     </p>
@@ -570,14 +578,14 @@ export function AddListenWidgetDialog() {
                 <section className="flex flex-col gap-1">
                   <h3 className="text-foreground-secondary text-xs font-semibold tracking-wide uppercase">
                     {type.id === 'spotify'
-                      ? t('addListenWidgetSpotify.yourPlaylists')
-                      : t('addListenWidget.yourPlaylists', {
+                      ? t('listen:addListenWidgetSpotify.yourPlaylists')
+                      : t('listen:addListenWidget.yourPlaylists', {
                           service: type.name,
                         })}
                   </h3>
                   {ownList.length > 6 ? (
                     <Input
-                      label={t('addListenWidget.filterPlaylists')}
+                      label={t('listen:addListenWidget.filterPlaylists')}
                       value={filter}
                       onChange={(event) => setFilter(event.target.value)}
                       data-testid="add-listen-widget-filter"
@@ -602,7 +610,7 @@ export function AddListenWidgetDialog() {
                           </span>
                           {playlist.count !== undefined ? (
                             <span className="text-foreground-secondary text-xs">
-                              {t('addListenWidget.trackCount', {
+                              {t('listen:addListenWidget.trackCount', {
                                 count: playlist.count,
                               })}
                             </span>
@@ -628,7 +636,7 @@ export function AddListenWidgetDialog() {
                     aria-hidden
                     className={pasteOpen ? 'rotate-180' : undefined}
                   />
-                  {t('addListenWidget.orPaste')}
+                  {t('listen:addListenWidget.orPaste')}
                 </Button>
               ) : null}
 
@@ -637,8 +645,8 @@ export function AddListenWidgetDialog() {
                   <Input
                     label={
                       type.id === 'spotify'
-                        ? t('addListenWidgetSpotify.link')
-                        : t('addListenWidget.playlistUrl')
+                        ? t('listen:addListenWidgetSpotify.link')
+                        : t('listen:addListenWidget.playlistUrl')
                     }
                     placeholder={type.placeholder}
                     value={url}
@@ -649,12 +657,12 @@ export function AddListenWidgetDialog() {
                     data-testid="add-listen-widget-url"
                   />
                   <p className="text-foreground-secondary text-xs">
-                    {t('addListenWidget.example', {
+                    {t('listen:addListenWidget.example', {
                       example: type.placeholder,
                     })}
                   </p>
                   <Input
-                    label={t('addListenWidget.rowName')}
+                    label={t('listen:addListenWidget.rowName')}
                     placeholder={type.name}
                     value={label}
                     onChange={(event) => setLabel(event.target.value)}
@@ -667,7 +675,7 @@ export function AddListenWidgetDialog() {
                   {!listFirst && own && own.length > 0 ? (
                     <section className="flex flex-col gap-1">
                       <h3 className="text-foreground-secondary text-xs font-semibold tracking-wide uppercase">
-                        {t('addListenWidget.yourPlaylists', {
+                        {t('listen:addListenWidget.yourPlaylists', {
                           service: type.name,
                         })}
                       </h3>
@@ -690,7 +698,7 @@ export function AddListenWidgetDialog() {
                               </span>
                               {playlist.count !== undefined ? (
                                 <span className="text-foreground-secondary text-xs">
-                                  {t('addListenWidget.trackCount', {
+                                  {t('listen:addListenWidget.trackCount', {
                                     count: playlist.count,
                                   })}
                                 </span>
@@ -711,7 +719,7 @@ export function AddListenWidgetDialog() {
                       data-testid="add-listen-widget-submit"
                     >
                       <PlusIcon size={16} aria-hidden />
-                      {t('addListenWidget.add')}
+                      {t('listen:addListenWidget.add')}
                     </Button>
                   </div>
                 </>

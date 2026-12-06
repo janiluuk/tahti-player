@@ -41,6 +41,7 @@ Generated from story `title` fields by `pnpm storybook:surfaces` (scripts/genera
 | `Tahti/Admin/AdminNav` | `tahti-web/AdminNav.stories.tsx` |
 | `Tahti/Admin/AdminNewsView` | `tahti-web/AdminNewsView.stories.tsx` |
 | `Tahti/Admin/AdminOrphanPagesView` | `tahti-web/AdminOrphanPagesView.stories.tsx` |
+| `Tahti/Admin/AdminPluginsView` | `tahti-web/AdminPluginsView.stories.tsx` |
 | `Tahti/Admin/AdminRadioView` | `tahti-web/AdminRadioView.stories.tsx` |
 | `Tahti/Admin/AdminSelectsGenerateDialog` | `tahti-web/AdminSelectsGenerateDialog.stories.tsx` |
 | `Tahti/Admin/AdminSelectsView` | `tahti-web/AdminSelectsView.stories.tsx` |

@@ -12,6 +12,8 @@ import admin_fi_FI from './locales/admin/fi_FI.json';
 import de_DE from './locales/de_DE.json';
 import en_US from './locales/en_US.json';
 import fi_FI from './locales/fi_FI.json';
+import listen_en_US from './locales/listen/en_US.json';
+import listen_fi_FI from './locales/listen/fi_FI.json';
 import studio_en_US from './locales/studio/en_US.json';
 import studio_fi_FI from './locales/studio/fi_FI.json';
 
@@ -84,6 +86,41 @@ describe('studio namespace', () => {
     expect(Object.keys(en_US.web)).not.toContain('studioFans');
     expect(Object.keys(fi_FI.web)).not.toContain('studioFans');
     expect(collectKeys(studio_fi_FI.studioFans)).toEqual(fansKeys);
+  });
+});
+
+describe('listen namespace', () => {
+  it('shares no key with the web, admin or studio namespaces', () => {
+    const taken = new Set([
+      ...collectKeys(en_US.web),
+      ...collectKeys(admin_en_US),
+      ...collectKeys(studio_en_US),
+    ]);
+    expect(collectKeys(listen_en_US).filter((key) => taken.has(key))).toEqual(
+      [],
+    );
+  });
+
+  it('is not part of any bundled locale catalog file', () => {
+    expect(Object.keys(en_US)).not.toContain('listen');
+    expect(Object.keys(fi_FI)).not.toContain('listen');
+  });
+
+  it('owns the first Listen home groups moved out of web', () => {
+    for (const group of [
+      'welcomeStrip',
+      'homeNews',
+      'listenSection',
+      'listenAddonsPanelStates',
+      'addListenWidget',
+      'addListenWidgetSpotify',
+    ] as const) {
+      expect(Object.keys(en_US.web)).not.toContain(group);
+      expect(Object.keys(fi_FI.web)).not.toContain(group);
+      expect(collectKeys(listen_fi_FI[group])).toEqual(
+        collectKeys(listen_en_US[group]),
+      );
+    }
   });
 });
 

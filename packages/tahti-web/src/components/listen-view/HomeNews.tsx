@@ -21,7 +21,7 @@ const PlatformNewsDialog = lazy(() =>
 
 /** The latest Tahti news posts on Discover, linking to /news. */
 export function HomeNews({ limit = 3 }: { limit?: number }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const [selected, setSelected] = useState<Announcement | null>(null);
   const [posts, setPosts] = useState<Announcement[]>([]);
   const [status, setStatus] = useState<ListenSectionStatus>('loading');
@@ -51,12 +51,12 @@ export function HomeNews({ limit = 3 }: { limit?: number }) {
   return (
     <ListenSection
       data-testid="home-news"
-      title={t('homeNews.fromTahti')}
-      badge={t('homeNews.badge')}
+      title={t('listen:homeNews.fromTahti')}
+      badge={t('listen:homeNews.badge')}
       badgeColor="yellow"
       status={status}
       empty={items.length === 0}
-      emptyTitle={t('homeNews.empty')}
+      emptyTitle={t('listen:homeNews.empty')}
       onRetry={retry}
     >
       {selected ? (
@@ -81,7 +81,7 @@ export function HomeNews({ limit = 3 }: { limit?: number }) {
         </Suspense>
       ) : null}
       <StoryRow
-        title={t('homeNews.fromTahti')}
+        title={t('listen:homeNews.fromTahti')}
         data-testid="home-news"
         className="pr-1"
         actions={
@@ -91,7 +91,7 @@ export function HomeNews({ limit = 3 }: { limit?: number }) {
             variant="secondary"
             className="gap-1.5"
           >
-            {t('homeNews.showAllNews')}
+            {t('listen:homeNews.showAllNews')}
             <ArrowRightIcon size={14} aria-hidden />
           </ButtonLink>
         }

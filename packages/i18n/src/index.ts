@@ -3,6 +3,7 @@ import './types';
 export {
   default as i18n,
   loadAdminNamespace,
+  loadListenNamespace,
   loadStudioNamespace,
 } from './i18n';
 export { useTranslation } from 'react-i18next';

@@ -62,4 +62,26 @@ describe('StorageBackendsPanel', () => {
     ).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy();
   });
+
+  it('shows an empty panel when no MinIO hosts and R2 tokens are missing', async () => {
+    mockUsage({
+      generatedAt: '2026-12-06T12:00:00Z',
+      minio: [],
+      r2: {
+        configured: false,
+        error: null,
+        usedBytes: null,
+        objects: null,
+        buckets: [],
+        days: [],
+        estimatedMonthlyUsd: null,
+      },
+    });
+    render(<StorageBackendsPanel />);
+    expect(await screen.findByText('Usage isn’t available yet')).toBeTruthy();
+    expect(
+      screen.getByText(/adds the analytics tokens on the API host/),
+    ).toBeTruthy();
+    expect(screen.queryByTestId('storage-backend-r2')).toBeNull();
+  });
 });

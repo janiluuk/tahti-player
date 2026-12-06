@@ -199,7 +199,8 @@ the flags win over the env. Invalid values fail fast with exit code 2. To
 compare heap/socket growth in one session, `pnpm --filter @tahti-player/storybook
 test:plays:census src/tahti-web/S` (CDP census, writes `census.csv`); the
 manual **Storybook census** workflow (`storybook-census.yml`, workflow_dispatch
-only, non-blocking) runs it on Linux CI and uploads the CSV.
+only, non-blocking) runs it on Linux CI, ranks the slowest/failed plays with
+`rank-play-flakes.mjs`, and uploads the CSV plus ranks.
 
 CI shards (~50 files) plus one retry; Chromium launches with
 `--disable-dev-shm-usage` (see `packages/storybook/vitest.config.ts`) so small

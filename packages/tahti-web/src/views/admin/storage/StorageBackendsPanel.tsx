@@ -9,7 +9,11 @@ import {
   type R2Usage,
   type StorageBucketUsage,
 } from '../../../api/admin/admin-storage-usage';
-import { PageError, PageLoading } from '../../../components/PageStates';
+import {
+  PageEmpty,
+  PageError,
+  PageLoading,
+} from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
 import { dateLocaleTag } from '../../../lib/locale';
 import { formatBytes } from '../../../lib/storageFormat';
@@ -292,6 +296,13 @@ export function StorageBackendsPanel() {
           <PageError
             description={t('admin:storageBackends.loadError')}
             onRetry={snapshot.retry}
+          />
+        </StudioPanel>
+      ) : snapshot.data.minio.length === 0 && !snapshot.data.r2.configured ? (
+        <StudioPanel>
+          <PageEmpty
+            title={t('admin:storageBackends.tokensMissingTitle')}
+            description={t('admin:storageBackends.tokensMissingBody')}
           />
         </StudioPanel>
       ) : (

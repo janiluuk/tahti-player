@@ -16,6 +16,10 @@ import {
 import type { StudioSound } from '../../../api/studio-types';
 import { playableFromStudioHearthis } from '../../../lib/embedPlayback';
 import { isPinned, sortPinnedFirst } from '../../../lib/pinnedTracks';
+import {
+  studioSoundsSearchFromFilters,
+  type StudioSoundsSearch,
+} from '../../../lib/studioSoundsSearch';
 import { usePlayerStore } from '../../../stores/playerStore';
 import { useTrackListViewStore } from '../../../stores/trackListViewStore';
 import {
@@ -59,15 +63,13 @@ const SEARCH_DEBOUNCE_MS = 200;
 /** Loading, filtering, sorting and row actions for the Sounds list. */
 export function useStudioSoundsState() {
   const navigate = useNavigate();
-  const search = useSearch({ strict: false }) as {
-    contentType?: string;
-  };
+  const search = useSearch({ strict: false }) as StudioSoundsSearch;
 
   const [items, setItems] = useState<StudioSound[]>([]);
   const [total, setTotal] = useState(0);
   const [stats, setStats] = useState<StudioSoundStats | null>(null);
-  const [query, setQuery] = useState('');
-  const [debouncedQuery, setDebouncedQuery] = useState('');
+  const [query, setQuery] = useState(() => search.q ?? '');
+  const [debouncedQuery, setDebouncedQuery] = useState(() => search.q ?? '');
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -82,16 +84,21 @@ export function useStudioSoundsState() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [uploadedFrom, setUploadedFrom] = useState('');
   const [uploadedTo, setUploadedTo] = useState('');
-  const [genreFilter, setGenreFilter] = useState('');
+  const [genreFilter, setGenreFilter] = useState(() => search.genre ?? '');
   const [tagFilters, setTagFilters] = useState<string[]>([]);
   const [bpmMin, setBpmMin] = useState('');
   const [bpmMax, setBpmMax] = useState('');
   const [keyFilter, setKeyFilter] = useState('');
   const [yearFilter, setYearFilter] = useState('');
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
-  const [visibilityFilter, setVisibilityFilter] =
-    useState<VisibilityFilter>('ALL');
-  const [pinnedFilter, setPinnedFilter] = useState<PinnedFilter>('ALL');
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>(
+    () => search.status ?? 'ALL',
+  );
+  const [visibilityFilter, setVisibilityFilter] = useState<VisibilityFilter>(
+    () => search.visibility ?? 'ALL',
+  );
+  const [pinnedFilter, setPinnedFilter] = useState<PinnedFilter>(
+    () => search.pinned ?? 'ALL',
+  );
   const [fallbackFilter, setFallbackFilter] = useState<FallbackFilter>('ALL');
   const [facets, setFacets] = useState<{
     genre: Array<{ value: string; count: number }>;
@@ -137,20 +144,81 @@ export function useStudioSoundsState() {
   }, [search.contentType]);
 
   useEffect(() => {
+    setQuery(search.q ?? '');
+    setDebouncedQuery(search.q ?? '');
+  }, [search.q]);
+
+  useEffect(() => {
+    setGenreFilter(search.genre ?? '');
+  }, [search.genre]);
+
+  useEffect(() => {
+    setStatusFilter(search.status ?? 'ALL');
+  }, [search.status]);
+
+  useEffect(() => {
+    setVisibilityFilter(search.visibility ?? 'ALL');
+  }, [search.visibility]);
+
+  useEffect(() => {
+    setPinnedFilter(search.pinned ?? 'ALL');
+  }, [search.pinned]);
+
+  useEffect(() => {
     const timer = window.setTimeout(() => {
       setDebouncedQuery(query);
     }, SEARCH_DEBOUNCE_MS);
     return () => window.clearTimeout(timer);
   }, [query]);
 
-  const setContentTypeSelectionAndUrl = (next: ContentTypeSelection) => {
-    setContentTypeSelection(next);
-    const param = contentTypeSelectionParam(next);
+  const contentTypeParam = contentTypeSelectionParam(contentTypeSelection);
+
+  useEffect(() => {
+    const next = studioSoundsSearchFromFilters({
+      contentType: contentTypeParam,
+      q: debouncedQuery,
+      genre: genreFilter,
+      status: statusFilter,
+      visibility: visibilityFilter,
+      pinned: pinnedFilter,
+      folder: search.folder,
+      tab: search.tab,
+    });
+    if (
+      next.q === search.q &&
+      next.genre === search.genre &&
+      next.contentType === search.contentType &&
+      next.status === search.status &&
+      next.visibility === search.visibility &&
+      next.pinned === search.pinned
+    ) {
+      return;
+    }
     void navigate({
-      to: '/studio/sounds',
-      search: param ? { contentType: param } : {},
+      to: '.',
+      search: next,
       replace: true,
     });
+  }, [
+    contentTypeParam,
+    debouncedQuery,
+    genreFilter,
+    statusFilter,
+    visibilityFilter,
+    pinnedFilter,
+    navigate,
+    search.contentType,
+    search.folder,
+    search.genre,
+    search.pinned,
+    search.q,
+    search.status,
+    search.tab,
+    search.visibility,
+  ]);
+
+  const setContentTypeSelectionAndUrl = (next: ContentTypeSelection) => {
+    setContentTypeSelection(next);
   };
 
   const serverFilter = useMemo(
@@ -329,6 +397,7 @@ export function useStudioSoundsState() {
 
   const clearFilters = () => {
     setQuery('');
+    setDebouncedQuery('');
     setEmbedFilter('NATIVE');
     if (contentTypeSelection.length > 0) {
       setContentTypeSelectionAndUrl([]);
