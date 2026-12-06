@@ -359,6 +359,46 @@ Counts only unless --enqueue is given.
     },
   },
   {
+    path: ['recover', 'release-peaks'],
+    usage:
+      'tahti-ops recover release-peaks [--slug <user|channel>] [--smart-link <slug>] [--enqueue] [--dry-run]',
+    summary:
+      'Count READY release tracks missing waveform peaks; optionally re-queue',
+    details: `Wraps release-track-peaks-gap-audit.mjs (needs DATABASE_URL and REDIS_URL).
+Counts only unless --enqueue is given.
+  --slug <user|channel>  Limit to one artist
+  --smart-link <slug>    Limit to one /r/<slug> release
+  --enqueue              Queue backfill-release-track-peaks for up to 48 tracks`,
+    allowEmpty: true,
+    steps: (args) => {
+      const passed = [];
+      for (let index = 0; index < args.length; index += 1) {
+        const arg = args[index];
+        if (arg === '--enqueue') {
+          passed.push(arg);
+        } else if (arg === '--slug' || arg === '--smart-link') {
+          const value = args[index + 1];
+          if (!value || value.startsWith('-')) {
+            throw new OpsError(`Missing value after ${arg}`);
+          }
+          passed.push(arg, value);
+          index += 1;
+        } else {
+          throw new OpsError(`Unknown option: ${arg}`);
+        }
+      }
+      return [
+        {
+          script: 'release-track-peaks-gap-audit.mjs',
+          args: passed,
+          label: passed.length
+            ? `recover release-peaks ${passed.join(' ')}`
+            : 'recover release-peaks',
+        },
+      ];
+    },
+  },
+  {
     path: ['recover', 'bullmq'],
     usage: 'tahti-ops recover bullmq [--yes] [--dry-run]',
     summary: 'Batch-delete finished BullMQ job records from the media queue',

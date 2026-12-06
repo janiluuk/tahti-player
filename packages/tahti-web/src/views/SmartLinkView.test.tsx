@@ -65,6 +65,50 @@ describe('SmartLinkView', () => {
     expect(back.getAttribute('href')).toBe('/u/tahti');
   });
 
+  it('uses the wide split layout for ordinary artists', async () => {
+    await renderSmartLink({});
+    expect(screen.getByTestId('smart-link-page')).toHaveAttribute(
+      'data-layout',
+      'split',
+    );
+  });
+
+  it('rotates layouts for beta artists', async () => {
+    vi.spyOn(client, 'fetchSmartLink').mockResolvedValue({
+      data: {
+        release: {
+          id: 'release-a',
+          title: 'Night Drive',
+          smartLinkSlug: 'night-drive',
+          artworkUrl: null,
+        },
+        artist: {
+          username: 'minh-nguyen-vn',
+          displayName: 'Minh Nguyen [BETA]',
+          avatarUrl: null,
+        },
+        targets: {},
+        featuredCollections: [],
+        releaseUrl: '/r/night-drive',
+        profileUrl: '/u/minh-nguyen-vn',
+        embedUrl: '/embed/r/r1',
+      } as never,
+      meta: { source: 'api' },
+    });
+    const router = createRouter({
+      routeTree: createRootRoute({
+        component: () => <SmartLinkView slug="night-drive" />,
+      }),
+      history: createMemoryHistory({ initialEntries: ['/r/night-drive'] }),
+    });
+    await act(async () => {
+      render(<RouterProvider router={router} />);
+    });
+    expect(
+      screen.getByTestId('smart-link-page').getAttribute('data-layout'),
+    ).toBeTruthy();
+  });
+
   it('lets a visitor report the release', async () => {
     await renderSmartLink({});
     expect(

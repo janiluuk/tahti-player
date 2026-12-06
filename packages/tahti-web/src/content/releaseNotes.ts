@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.553',
+    version: '0.0.554',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Release pages use the full width of the screen on a laptop, and beta artists get a different layout per release (split, classic, immersive or editorial) so browsing their catalogue does not feel like the same page with a new cover.',
           'FinnRadio shows the track that is on, the same way Radio Helsinki does, so the player title is the song instead of only the station name.',
           'Community chat has its own sidebar tab, so you can open the chat hub without hunting through Help or a channel page.',
           'Playing a Tahti Selects pick with an empty queue lines up the rest of that row next, so Next keeps the curated run going.',

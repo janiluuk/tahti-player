@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { ExternalLinkIcon, MusicIcon, PlayIcon } from 'lucide-react';
-import { useEffect, useMemo, type FC } from 'react';
+import { useEffect, useMemo, type FC, type ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
@@ -10,6 +10,7 @@ import {
   ClampedText,
   EditIconLink,
   ExternalLink,
+  MediaArtwork,
 } from '@tahti-player/ui';
 
 import { fetchSmartLink } from '../api/client';
@@ -32,6 +33,7 @@ import { resolveArtworkVisualizerPreset } from '../lib/artworkVisualizer';
 import { dspServiceLabel } from '../lib/dspServices';
 import { releaseTypeLabel } from '../lib/releaseLabels';
 import { syncDocumentMetadata } from '../lib/seo';
+import { smartLinkPageLookFor } from '../lib/smartLinkPageLayout';
 import { useSnapshotFetch } from '../lib/useSnapshotFetch';
 import { useAuthStore } from '../stores/authStore';
 import { usePlayerStore } from '../stores/playerStore';
@@ -46,6 +48,65 @@ import {
 } from './smart-link/smartLinkTracks';
 
 type SmartLinkViewProps = { slug: string };
+
+function DspLinks({
+  data,
+  slug,
+  grid,
+}: {
+  data: SmartLinkData;
+  slug: string;
+  grid: boolean;
+}) {
+  const { t } = useTranslation('web');
+  const targets = Object.entries(data.targets).filter(([, url]) => url?.trim());
+  const linkClass = grid
+    ? 'border-border hover:bg-background-secondary flex items-center justify-between rounded-lg border px-3 py-2.5 text-sm font-semibold no-underline transition-colors'
+    : 'border-border hover:bg-background-secondary flex items-center justify-between rounded-lg border px-4 py-3 font-semibold no-underline transition-colors';
+
+  return (
+    <section
+      className="flex flex-col gap-2"
+      aria-label={t('smartLink.listenOn')}
+    >
+      <Eyebrow>{t('smartLinkView.listenOn')}</Eyebrow>
+      <div
+        className={
+          grid ? 'grid grid-cols-1 gap-2 sm:grid-cols-2' : 'flex flex-col gap-2'
+        }
+      >
+        {targets.length === 0 ? (
+          <ButtonAnchor
+            href={data.releaseUrl}
+            variant="text"
+            size="flexible"
+            className={`${linkClass} active:scale-100`}
+          >
+            Tahti
+            <ExternalLinkIcon size={16} aria-hidden />
+          </ButtonAnchor>
+        ) : (
+          targets.map(([name, url]) => (
+            <ExternalLink
+              key={name}
+              href={url}
+              onClick={() =>
+                recordSmartLinkClick(data.release.smartLinkSlug ?? slug, name)
+              }
+              className={linkClass}
+            >
+              <span>{dspServiceLabel(name)}</span>
+              <span className="text-foreground-secondary flex items-center gap-2 text-xs font-normal">
+                {t('smartLinkView.listen')}
+                <ExternalLinkIcon size={15} aria-hidden />
+              </span>
+            </ExternalLink>
+          ))
+        )}
+      </div>
+    </section>
+  );
+}
 
 export const SmartLinkView: FC<SmartLinkViewProps> = ({ slug }) => {
   const { t } = useTranslation('web');
@@ -86,6 +147,17 @@ export const SmartLinkView: FC<SmartLinkViewProps> = ({ slug }) => {
     () => (data ? smartLinkTrackMeta(data) : undefined),
     [data],
   );
+  const pageLook = useMemo(
+    () =>
+      data
+        ? smartLinkPageLookFor({
+            releaseId: data.release.id,
+            artistDisplayName: data.artist.displayName,
+            layoutId: data.release.pageLayout,
+          })
+        : null,
+    [data],
+  );
 
   if (loading) {
     return <PageLoading label={t('smartLink.loading')} />;
@@ -101,7 +173,7 @@ export const SmartLinkView: FC<SmartLinkViewProps> = ({ slug }) => {
     );
   }
 
-  if (!data) {
+  if (!data || !pageLook) {
     return (
       <PageEmpty
         headingLevel={1}
@@ -113,7 +185,6 @@ export const SmartLinkView: FC<SmartLinkViewProps> = ({ slug }) => {
 
   const isOwner = Boolean(me && me.username === data.artist.username);
   const canEdit = isOwner || hasAccountRole(me, 'BOARD');
-  const targets = Object.entries(data.targets).filter(([, url]) => url?.trim());
   const releaseYear = data.release.releaseDate
     ? new Date(data.release.releaseDate).getFullYear()
     : null;
@@ -143,91 +214,96 @@ export const SmartLinkView: FC<SmartLinkViewProps> = ({ slug }) => {
           },
         ]
       : [];
+  const colorScheme = data.release.colorScheme ?? pageLook.colorScheme;
+  const split = pageLook.id === 'split';
 
-  return (
-    <div className="relative isolate mx-auto flex w-full max-w-xl flex-col gap-6 pb-10">
-      <PageBackLink
-        to="/u/$username"
-        params={{ username: data.artist.username }}
-        label={data.artist.displayName || data.artist.username}
-      />
+  const backLink = (
+    <PageBackLink
+      to="/u/$username"
+      params={{ username: data.artist.username }}
+      label={data.artist.displayName || data.artist.username}
+    />
+  );
 
-      <EntitySocialHeader
-        title={data.release.title}
-        imageUrl={data.release.artworkUrl}
-        imageAlt={t('smartLinkViewBatch33.coverAlt', {
-          title: data.release.title,
-        })}
-        subtitle={
-          <Link
-            to="/u/$username"
-            params={{ username: data.artist.username }}
-            className="hover:text-foreground font-semibold underline-offset-2 hover:underline"
-          >
-            {data.artist.displayName}
-          </Link>
-        }
-        description={
-          <>
-            {metadata ? <p className="capitalize">{metadata}</p> : null}
-            {data.release.description ? (
-              <ClampedText
-                lines={3}
-                wrapperClassName="mt-1"
-                className="whitespace-pre-wrap"
-              >
-                {data.release.description}
-              </ClampedText>
-            ) : null}
-          </>
-        }
-        backdropUrl={backdropUrl}
-        visualizerPreset={artworkVisualizer}
-        artworkUrlForVisualizer={
-          data.release.artworkUrl ?? data.artist.avatarUrl
-        }
-        stats={headerStats}
-        actions={
-          <>
-            {canEdit ? (
-              <EditIconLink
-                to="/studio/releases/$id"
-                params={{ id: data.release.id }}
-                search={{ edit: true }}
-                label={t('actions.editInStudio')}
-                className="bg-background border-border rounded-md border-(length:--border-width)"
-              />
-            ) : null}
-            <EmbedButton target={{ kind: 'release', id: data.release.id }} />
-            {isOwner ? null : (
-              <ReportButton
-                targetType="RELEASE"
-                targetId={data.release.id}
-                label={data.release.title}
-              />
-            )}
-          </>
-        }
-        data-testid="release-social-header"
-      >
-        {playables.length > 0 ? (
-          <Button
-            size="sm"
-            variant="secondary"
-            className="bg-background border-border rounded-md border-(length:--border-width)"
-            onClick={() => {
-              const [head, ...rest] = playables;
-              if (head) {
-                play(head, { enqueueRest: rest });
-              }
-            }}
-          >
-            <PlayIcon size={15} aria-hidden className="mr-1.5" />
-            {t('smartLinkView.playAll')}
-          </Button>
-        ) : null}
-      </EntitySocialHeader>
+  const header = (
+    <EntitySocialHeader
+      title={data.release.title}
+      imageUrl={data.release.artworkUrl}
+      imageAlt={t('smartLinkViewBatch33.coverAlt', {
+        title: data.release.title,
+      })}
+      subtitle={
+        <Link
+          to="/u/$username"
+          params={{ username: data.artist.username }}
+          className="hover:text-foreground font-semibold underline-offset-2 hover:underline"
+        >
+          {data.artist.displayName}
+        </Link>
+      }
+      description={
+        <>
+          {metadata ? <p className="capitalize">{metadata}</p> : null}
+          {data.release.description ? (
+            <ClampedText
+              lines={3}
+              wrapperClassName="mt-1"
+              className="whitespace-pre-wrap"
+            >
+              {data.release.description}
+            </ClampedText>
+          ) : null}
+        </>
+      }
+      backdropUrl={backdropUrl}
+      visualizerPreset={artworkVisualizer}
+      artworkUrlForVisualizer={data.release.artworkUrl ?? data.artist.avatarUrl}
+      colorScheme={colorScheme}
+      stats={headerStats}
+      actions={
+        <>
+          {canEdit ? (
+            <EditIconLink
+              to="/studio/releases/$id"
+              params={{ id: data.release.id }}
+              search={{ edit: true }}
+              label={t('actions.editInStudio')}
+              className="bg-background border-border rounded-md border-(length:--border-width)"
+            />
+          ) : null}
+          <EmbedButton target={{ kind: 'release', id: data.release.id }} />
+          {isOwner ? null : (
+            <ReportButton
+              targetType="RELEASE"
+              targetId={data.release.id}
+              label={data.release.title}
+            />
+          )}
+        </>
+      }
+      data-testid="release-social-header"
+    >
+      {playables.length > 0 ? (
+        <Button
+          size="sm"
+          variant="secondary"
+          className="bg-background border-border rounded-md border-(length:--border-width)"
+          onClick={() => {
+            const [head, ...rest] = playables;
+            if (head) {
+              play(head, { enqueueRest: rest });
+            }
+          }}
+        >
+          <PlayIcon size={15} aria-hidden className="mr-1.5" />
+          {t('smartLinkView.playAll')}
+        </Button>
+      ) : null}
+    </EntitySocialHeader>
+  );
 
+  const trackSections = (
+    <>
       <CollectionTrackList
         items={playables}
         getTrackMeta={trackMeta}
@@ -275,41 +351,12 @@ export const SmartLinkView: FC<SmartLinkViewProps> = ({ slug }) => {
         tracks={data.release.tracks ?? []}
       />
 
-      <section
-        className="flex flex-col gap-2"
-        aria-label={t('smartLink.listenOn')}
-      >
-        <Eyebrow>{t('smartLinkView.listenOn')}</Eyebrow>
-        {targets.length === 0 ? (
-          <ButtonAnchor
-            href={data.releaseUrl}
-            variant="text"
-            size="flexible"
-            className="border-border hover:bg-background-secondary flex items-center justify-between rounded-lg border px-4 py-3 font-semibold transition-colors active:scale-100"
-          >
-            Tahti
-            <ExternalLinkIcon size={16} aria-hidden />
-          </ButtonAnchor>
-        ) : (
-          targets.map(([name, url]) => (
-            <ExternalLink
-              key={name}
-              href={url}
-              onClick={() =>
-                recordSmartLinkClick(data.release.smartLinkSlug ?? slug, name)
-              }
-              className="border-border hover:bg-background-secondary flex items-center justify-between rounded-lg border px-4 py-3 font-semibold no-underline transition-colors"
-            >
-              <span>{dspServiceLabel(name)}</span>
-              <span className="text-foreground-secondary flex items-center gap-2 text-xs font-normal">
-                {t('smartLinkView.listen')}
-                <ExternalLinkIcon size={15} aria-hidden />
-              </span>
-            </ExternalLink>
-          ))
-        )}
-      </section>
+      <DspLinks data={data} slug={slug} grid={pageLook.dspGrid} />
+    </>
+  );
 
+  const sideSections = (
+    <>
       <SmartLinkReleaseCredits data={data} />
 
       {data.featuredCollections.length > 0 ? (
@@ -352,6 +399,53 @@ export const SmartLinkView: FC<SmartLinkViewProps> = ({ slug }) => {
           </ButtonLink>
         </footer>
       ) : null}
+    </>
+  );
+
+  let body: ReactNode;
+  if (split) {
+    body = (
+      <>
+        <div className="lg:col-span-2">{backLink}</div>
+        <aside className="flex flex-col gap-6 lg:sticky lg:top-4">
+          {header}
+          {sideSections}
+        </aside>
+        <div className="flex min-w-0 flex-col gap-6">{trackSections}</div>
+      </>
+    );
+  } else {
+    body = (
+      <>
+        {backLink}
+        {header}
+        {trackSections}
+        {sideSections}
+      </>
+    );
+  }
+
+  return (
+    <div
+      className={pageLook.shellClassName}
+      data-testid="smart-link-page"
+      data-layout={pageLook.id}
+    >
+      {pageLook.immersiveCover && data.release.artworkUrl ? (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-72 overflow-hidden sm:h-96"
+        >
+          <MediaArtwork
+            src={data.release.artworkUrl}
+            alt=""
+            seed={data.release.id}
+            className="size-full rounded-none opacity-40 blur-md [&_img]:size-full [&_img]:object-cover"
+          />
+          <div className="from-background via-background/80 absolute inset-0 bg-linear-to-b to-transparent" />
+        </div>
+      ) : null}
+      {body}
     </div>
   );
 };

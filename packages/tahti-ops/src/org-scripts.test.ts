@@ -29,6 +29,7 @@ const SCRIPTS = [
   'recover-tahti-radio.sh',
   'recover-stuck-sound-transcodes.sh',
   'peaks-gap-audit.mjs',
+  'release-track-peaks-gap-audit.mjs',
   'assert-minio-dr.sh',
   'assert-minio-cors.sh',
   'assert-app-url-apex.sh',
@@ -90,6 +91,19 @@ const DRY_RUNS: [string[], string[]][] = [
   [
     ['recover', 'peaks', '--slug', 'yaniho', '--enqueue'],
     ['dry-run: recover peaks --slug yaniho --enqueue'],
+  ],
+  [['recover', 'release-peaks'], ['dry-run: recover release-peaks']],
+  [
+    [
+      'recover',
+      'release-peaks',
+      '--smart-link',
+      'hollow-bell-minh-nguyen-vn-99dd25',
+      '--enqueue',
+    ],
+    [
+      'dry-run: recover release-peaks --smart-link hollow-bell-minh-nguyen-vn-99dd25 --enqueue',
+    ],
   ],
   [['recover', 'bullmq'], ['dry-run: recover bullmq']],
   [

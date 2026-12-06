@@ -1,4 +1,9 @@
+import type { LooseColorScheme } from '../lib/colorScheme';
 import type { SmartLinkTrack } from './release-download';
+
+/** Composition of the public `/r/$slug` page. */
+export type SmartLinkPageLayoutId =
+  'classic' | 'split' | 'immersive' | 'editorial';
 
 export type SmartLinkView = {
   release: {
@@ -14,6 +19,10 @@ export type SmartLinkView = {
     description?: string | null;
     smartLinkSlug?: string;
     showPoweredByFooter?: boolean;
+    /** Resolved from colorSchemeJson / paletteJson on the API. */
+    colorScheme?: LooseColorScheme | null;
+    /** Optional Studio layout override when the picker ships. */
+    pageLayout?: SmartLinkPageLayoutId | null;
     tracks?: SmartLinkTrack[];
     pLine?: string | null;
     cLine?: string | null;

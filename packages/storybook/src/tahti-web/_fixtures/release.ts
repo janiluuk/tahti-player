@@ -117,3 +117,5 @@ export const smartLinkNoFooterData: MockOverrides = {
 export const smartLinkNoTargetsData: MockOverrides = {
   smartLink: (base) => ({ ...richSmartLink(base), targets: {} }),
 };
+
+export { richSmartLink };
