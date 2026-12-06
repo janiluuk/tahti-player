@@ -136,7 +136,9 @@ pub async fn library_dj_pick(
             DjFormat::Traktor => dialog
                 .add_filter("Traktor collection", &["nml"])
                 .blocking_pick_file(),
-            DjFormat::Serato | DjFormat::Engine => dialog.blocking_pick_folder(),
+            DjFormat::Serato | DjFormat::Engine => {
+                super::folder_picker::blocking_pick_folder(dialog)
+            }
             DjFormat::Playlists => dialog
                 .add_filter(
                     "Playlist",

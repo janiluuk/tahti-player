@@ -86,21 +86,11 @@ artist gets stuck or misled), **P2** polish / inconsistency.
 
 ## P1 — must ship with the launch
 
-- [~] **"Listener / Artist / Band" on Join is cosmetic.** Join no longer shows
-  the picker (2026-12-06): everyone registers as a listener by default;
-  `/join?as=artist|band` only stores a pending artist hint. The API still
-  creates a channel for every account, so
-  `getAccountRole` returns ARTIST for everyone (channel present) and
-  `StudioGate`'s "Studio is for artists / create your channel" state cannot
-  appear for a web signup. A listener signup still gets Studio, a
-  channel and an `@slug.tahti.live` address. Decide: create the channel only
-  for artist kinds (API) or drop the choice from Join. Related UI facts:
-  Artist is preselected while the front-page CTA says "Join free" (listener
-  wording); the pending kind is kept in `sessionStorage`, so opening the
-  verification mail on another tab or device loses it (Band silently becomes
-  Solo); the Listener flag in `localStorage` is tied to the registering
-  email/username since 2026-12-02, so another account signing in first no
-  longer consumes it.
+- [x] **"Listener / Artist / Band" on Join.** DECISIONS 2026-12-06: Join is
+  email + passwords only; every new account starts as a listener (no kind
+  picker). Username/display name from the email local-part; artists open a
+  channel later from Studio. UI on `#2278`. Left: API may still create a
+  channel on register — product follow-up to stop that.
 - [x] **Join form can be submitted twice.** After a successful register the
   dialog only appends the "check your email" message; fields stay filled and
   Create account stays enabled. A second click answers "email is already
