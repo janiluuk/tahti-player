@@ -6963,7 +6963,11 @@
       "channelNavigation": "Kanavan navigointi"
     },
     "channelCatalogSectionsText": {
-      "releases": "Julkaisut"
+      "releases": "Julkaisut",
+      "loadingReleases": "Ladataan julkaisuja…",
+      "releasesLoadError": "Julkaisuja ei voitu ladata",
+      "tracksUnaffected": "Yllä olevat kappaleet toimivat normaalisti.",
+      "thisRelease": "tämä julkaisu"
     },
     "channelTextOverlayViewText": {
       "channelTextOverlay": "Kanavan tekstipeite"

@@ -6963,7 +6963,11 @@
       "channelNavigation": "Channel navigation"
     },
     "channelCatalogSectionsText": {
-      "releases": "Releases"
+      "releases": "Releases",
+      "loadingReleases": "Loading releases…",
+      "releasesLoadError": "Releases couldn't load",
+      "tracksUnaffected": "Tracks above are unaffected.",
+      "thisRelease": "this release"
     },
     "channelTextOverlayViewText": {
       "channelTextOverlay": "Channel text overlay"
