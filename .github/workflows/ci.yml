@@ -414,7 +414,7 @@ jobs:
   # tests. Journeys still run on master push and on web PRs.
 
   # The production bundle for this commit, built while the tests run.
-  # deploy-tahti-web-selfhosted.yml downloads it from this run instead of
+  # deploy-production.yml downloads it from this run instead of
   # rebuilding on the deploy host, so a deploy only ships what this run
   # built and the whole run passed.
   web-dist:

@@ -77,7 +77,7 @@ const commitHash = (() => {
 
 // Commit date of the checked-out HEAD -- the release each deploy is built
 // from is tagged `tahti-web@<version>` against this same commit (see
-// .github/workflows/deploy-tahti-web-selfhosted.yml), so this doubles as
+// .github/workflows/deploy-production.yml), so this doubles as
 // "when this release was tagged" without needing to fetch tag metadata.
 const releaseTagDate = (() => {
   try {

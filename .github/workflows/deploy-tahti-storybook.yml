@@ -1,6 +1,7 @@
 # Deploy @tahti-player/storybook (storybook.tahti.live) to vimage via jumphost.
 #
-# Same pattern as deploy-tahti-web.yml: build on the runner, SSH in through a
+# Same jumphost-SSH pattern as the retired beta jumphost deploy: build on the
+# runner, SSH in through a
 # jumphost (vimage sits on a private LAN, not reachable directly from
 # GitHub-hosted runners), rsync the built storybook-static/, then rebuild +
 # restart the container on the host. See packages/storybook/deploy/ for the

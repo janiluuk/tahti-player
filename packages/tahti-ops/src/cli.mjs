@@ -192,7 +192,7 @@ Example:
   migrate  apply sibling Prisma migrations — flag: --image (needs DATABASE_URL; with --image also TAG)
   all      stack, then worker, then minio
   web      build tahti-web and ship it to beta.tahti.live (deploy-vimage.sh over SSH);
-           --ci dispatches the self-hosted GitHub deploy workflow instead
+           --ci dispatches the Deploy production GitHub workflow instead
   storybook  build Storybook and ship it to the Storybook host
 
   --dry-run   Print each step without running it`,

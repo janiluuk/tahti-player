@@ -24,7 +24,7 @@ remain below.
 - Custom-domain host routing (PLAT-051) is gone; no channel uses a custom
   domain. Channel subdomains open their channel (#1456, #1702).
 - **Deploys:** merging tahti-player `master` rebuilds and redeploys the SPA
-  (`.github/workflows/deploy-tahti-web-selfhosted.yml`, self-hosted runner on
+  (`.github/workflows/deploy-production.yml`, self-hosted runner on
   vimage, see [`deploy/README.md`](../../packages/tahti-web/deploy/README.md)). Merging tahti-org
   `main` deploys the API/worker stack to production (`deploy-production.yml`
   → `scripts/deploy_prod.sh`, compose up on vimage). The `v*`-tag Swarm

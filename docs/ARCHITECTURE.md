@@ -111,7 +111,7 @@ admin Status page and exported as the Prometheus gauge
 
 ## Deploy
 
-- **tahti-player `master`** → CI → `deploy-tahti-web-selfhosted.yml` builds
+- **tahti-player `master`** → CI → `deploy-production.yml` builds
   `tahti-web` on vimage and restarts the `tahti-beta-web` container, which
   serves every public web host. Details: [`packages/tahti-web/deploy/README.md`](../packages/tahti-web/deploy/README.md).
 - **tahti-org `main`** → green CI → `deploy-production.yml` runs

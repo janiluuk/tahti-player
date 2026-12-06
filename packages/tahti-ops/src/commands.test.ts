@@ -161,7 +161,7 @@ describe('shortcut commands', () => {
   it('dispatches the web deploy workflow with --ci', async () => {
     await main(['deploy', 'web', '--ci', '--dry-run']);
     expect(output()).toContain(
-      'gh workflow run deploy-tahti-web-selfhosted.yml --ref master',
+      'gh workflow run deploy-production.yml --ref master',
     );
   });
 

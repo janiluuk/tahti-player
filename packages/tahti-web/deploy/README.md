@@ -78,33 +78,29 @@ Ops note in the Tahti repo: `ops/beta-tahti-live.md`.
 
 ## CI deploy (GitHub Actions)
 
-Two workflows can deploy this package after a push to `master`; both are
-gated so a public-repo fork PR can never trigger them (`workflow_run`
-after `CI` succeeds, or manual `workflow_dispatch` — never
-`pull_request`/`pull_request_target`), and they share one concurrency
-group (`deploy-tahti-web`) so only one can run at a time.
+**`.github/workflows/deploy-production.yml`** (`Deploy production`) ships
+this package after a push to `master`. It is gated so a public-repo fork
+PR can never trigger it (`workflow_run` after `CI` succeeds, or manual
+`workflow_dispatch` — never `pull_request`/`pull_request_target`).
 
-- **`.github/workflows/deploy-tahti-web.yml`** — GitHub-hosted runner,
-  SSHes in through a jumphost (`vimage` sits on a private LAN). Needs the
-  `DEPLOY_SSH_PRIVATE_KEY` repo secret; the job no-ops safely if it's
-  unset. Requires exposing SSH externally (jumphost + port-forward) —
-  dormant/unused as of 2026-09-02, kept as a documented alternative.
-- **`.github/workflows/deploy-tahti-web-selfhosted.yml`** — a
-  self-hosted GitHub Actions runner registered directly on `vimage`
-  (label `tahti-deploy`) deploys locally, no SSH/external exposure
-  needed at all. After CI it ships the `tahti-web-dist` artifact that
-  CI's `web-dist` job built from the same commit (no rebuild on vimage);
-  a manual dispatch builds on the runner. **This is the active path.** Set up
-  2026-09-02:
-  - Runner runs as an unprivileged `gha-runner` user (member of the
-    `docker` group), not root — `/srv/tahti-beta` is owned by
-    `gha-runner` so the workflow can rsync/build/compose there directly.
-  - Installed as a systemd service
-    (`actions.runner.janiluuk-tahti-player.vimage-beta.service`), enabled
-    at boot; check with `systemctl status
-    actions.runner.janiluuk-tahti-player.vimage-beta` on vimage, or
-    `~/actions-runner/svc.sh status` as `gha-runner`.
-  - To re-register (e.g. token rotation, new runner): as `gha-runner`,
-    `cd ~/actions-runner && ./config.sh remove --token <token>` then
-    reconfigure with a fresh registration token from
-    `gh api -X POST repos/janiluuk/tahti-player/actions/runners/registration-token`.
+A self-hosted GitHub Actions runner registered directly on `vimage`
+(label `tahti-deploy`) deploys locally — no jumphost SSH. After CI it
+ships the `tahti-web-dist` artifact that CI's `web-dist` job built from
+the same commit (no rebuild on vimage); a manual dispatch builds on the
+runner. Set up 2026-09-02:
+
+- Runner runs as an unprivileged `gha-runner` user (member of the
+  `docker` group), not root — `/srv/tahti-beta` is owned by
+  `gha-runner` so the workflow can rsync/build/compose there directly.
+- Installed as a systemd service
+  (`actions.runner.janiluuk-tahti-player.vimage-beta.service`), enabled
+  at boot; check with `systemctl status
+  actions.runner.janiluuk-tahti-player.vimage-beta` on vimage, or
+  `~/actions-runner/svc.sh status` as `gha-runner`.
+- To re-register (e.g. token rotation, new runner): as `gha-runner`,
+  `cd ~/actions-runner && ./config.sh remove --token <token>` then
+  reconfigure with a fresh registration token from
+  `gh api -X POST repos/janiluuk/tahti-player/actions/runners/registration-token`.
+
+Manual CI dispatch: `pnpm tahti-ops deploy web --ci` (or
+`gh workflow run deploy-production.yml --ref master`).
