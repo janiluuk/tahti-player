@@ -409,7 +409,9 @@
     "snapToZero": "Kohdista nollakohtaan",
     "moveSelectionEdgesToThe": "Siirrä valinnan reunat lähimpään nollakohtaan, jotta leikkaukset eivät naksu",
     "skipCuts": "Ohita leikkaukset",
-    "jumpOverCutRegionsDuring": "Hyppää leikattujen kohtien yli toiston aikana"
+    "jumpOverCutRegionsDuring": "Hyppää leikattujen kohtien yli toiston aikana",
+    "moreTools": "Lisää työkaluja",
+    "fewerTools": "Vähemmän työkaluja"
   },
   "downloadGates": {
     "track": "Kappale",
@@ -1618,7 +1620,8 @@
     "selectionAnnouncement": "Valinta {{start}}–{{end}}",
     "noSelection": "Ei valintaa",
     "zoomHelp": "Zoomaa Ctrl/⌘ + vierityksellä tai nipistämällä, panoroi Shift + vierityksellä. Kohdista aaltomuotoon käyttääksesi pikanäppäimiä.",
-    "removeCutDescription": "Sen ääni säilytetään renderöinnissä. Voit perua tämän."
+    "removeCutDescription": "Sen ääni säilytetään renderöinnissä. Voit perua tämän.",
+    "aboutThisPreview": "Tietoa esikatselusta: aaltomuodon tarkkuus ja pikanäppäimet"
   },
   "postDialogBatch30": {
     "linkError": "Anna koko verkko-osoite, joka alkaa https://",

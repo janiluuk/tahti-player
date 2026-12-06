@@ -409,7 +409,9 @@
     "snapToZero": "Snap to zero",
     "moveSelectionEdgesToThe": "Move selection edges to the nearest zero crossing so cuts don't click",
     "skipCuts": "Skip cuts",
-    "jumpOverCutRegionsDuring": "Jump over cut regions during playback"
+    "jumpOverCutRegionsDuring": "Jump over cut regions during playback",
+    "moreTools": "More tools",
+    "fewerTools": "Fewer tools"
   },
   "downloadGates": {
     "track": "Track",
@@ -1618,7 +1620,8 @@
     "selectionAnnouncement": "Selection {{start}} to {{end}}",
     "noSelection": "No selection",
     "zoomHelp": "Ctrl/⌘ + scroll or pinch to zoom, Shift + scroll to pan. Focus the waveform for keyboard shortcuts.",
-    "removeCutDescription": "The audio in it will be kept on render. You can undo this."
+    "removeCutDescription": "The audio in it will be kept on render. You can undo this.",
+    "aboutThisPreview": "About this preview: waveform detail and shortcuts"
   },
   "postDialogBatch30": {
     "linkError": "Enter a full web address starting with https://",

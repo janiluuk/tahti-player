@@ -6196,7 +6196,8 @@
       "moveNameUp": "Siirrä ylös: {{name}}",
       "moveNameDown": "Siirrä alas: {{name}}",
       "lowerGainForName": "Laske vahvistusta: {{name}}",
-      "raiseGainForName": "Nosta vahvistusta: {{name}}"
+      "raiseGainForName": "Nosta vahvistusta: {{name}}",
+      "gainForName": "Raidan {{name}} vahvistus: {{gain}} dB"
     },
     "duplicatesDialogLabels": {
       "keepTitleAtPathAnd": "Säilytä {{title}} sijainnissa {{path}} ja yhdistä muut siihen",

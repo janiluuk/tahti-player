@@ -583,10 +583,18 @@ export function WaveformEditor({
               {t('studio:waveformEditor.effectsArenTHeardIn')}
             </Alert>
           ) : null}
-          <p className="text-foreground-secondary mt-1 text-xs">
-            {note ? `${note} ` : ''}
-            {t('studio:waveformEditorBatch30.zoomHelp')}
-          </p>
+          <details
+            className="text-foreground-secondary mt-1 text-xs"
+            data-testid="waveform-preview-notes"
+          >
+            <summary className="hover:text-foreground w-fit cursor-pointer">
+              {t('studio:waveformEditorBatch30.aboutThisPreview')}
+            </summary>
+            <div className="mt-1 flex max-w-prose flex-col gap-1">
+              {note ? <p>{note}</p> : null}
+              <p>{t('studio:waveformEditorBatch30.zoomHelp')}</p>
+            </div>
+          </details>
 
           <RegionList
             cuts={editList.cuts}

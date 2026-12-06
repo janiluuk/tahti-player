@@ -22,15 +22,13 @@ on the mock app at 1280 and 390 wide, and read the code.
 - Multitrack timeline: track controls (move, mute, solo, gain, remove) were
   under 24 px; they are 28 px targets.
 - Finnish: "Muokkain" is "Editori".
+- Phone: selection, fade and marker tools sit behind a "More tools" button
+  under 640 px, so the toolbar fits on about one row.
+- Phone: timeline track gain lives in a popover on the dB value.
+- The overview-only note and the zoom/shortcut line are one collapsed
+  "About this preview" line; the effects warning stays visible.
 
 ## Left
 
-- [ ] Phone: the pro editor toolbar wraps into three rows; group the
-      selection/fade/marker tools into an overflow menu under 640 px.
-- [ ] Phone: the timeline track header crowds six controls into one row;
-      fold gain into a popover.
-- [ ] The pro editor shows two stacked notices (effects not audible in
-      preview, overview peaks only) plus a shortcut line; merge them into one
-      collapsible "About this preview" line.
 - [ ] Check on beta that cdn.tahti.live sends CORS headers for the editor's
       fetch, so the effects preview and detailed waveform work for real files.
