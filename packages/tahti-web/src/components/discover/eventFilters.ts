@@ -1,11 +1,17 @@
 import type { CalendarEvent } from '../../api/event-calendar';
-import { matchesHosted, type EventsHosted } from '../../lib/eventSource';
+import {
+  matchesHosted,
+  matchesSource,
+  type EventsCalendarSource,
+  type EventsHosted,
+} from '../../lib/eventSource';
 import {
   FINLAND_REGIONS,
   isFinlandRegion,
   regionForPlace,
   type FinlandRegion,
 } from '../../lib/finlandRegions';
+import { looksLikeMusicEvent } from '../../lib/musicEvent';
 
 export type EventsRange =
   'upcoming' | 'today' | 'week' | 'month' | 'next3months';
@@ -20,6 +26,10 @@ export type EventsFilters = {
   q: string;
   view: EventsView;
   hosted: EventsHosted;
+  /** Empty = every calendar; `artists` or a Linked Events tag narrows it. */
+  source: EventsCalendarSource;
+  /** Default true: imported listings + artist posts that look like shows. */
+  musicOnly: boolean;
 };
 
 /** URL form of `EventsFilters` under `/discover?tab=events`; defaults are
@@ -33,6 +43,9 @@ export type EventsSearch = {
   q?: string;
   view?: 'calendar' | 'map';
   hosted?: Exclude<EventsHosted, 'all'>;
+  source?: Exclude<EventsCalendarSource, ''>;
+  /** Present when the listener opts into every kind of event. */
+  allEvents?: true;
 };
 
 export const DEFAULT_EVENTS_FILTERS: EventsFilters = {
@@ -44,6 +57,8 @@ export const DEFAULT_EVENTS_FILTERS: EventsFilters = {
   q: '',
   view: 'list',
   hosted: 'all',
+  source: '',
+  musicOnly: true,
 };
 
 const DAY = 86_400_000;
@@ -90,6 +105,19 @@ export function parseEventsSearch(search: Record<string, unknown>) {
   if (search.hosted === 'artists' || search.hosted === 'listings') {
     out.hosted = search.hosted;
   }
+  const source = text(search.source);
+  if (source) {
+    out.source = source;
+  }
+  if (
+    search.allEvents === true ||
+    search.allEvents === 'true' ||
+    search.allEvents === '1' ||
+    search.music === '0' ||
+    search.music === false
+  ) {
+    out.allEvents = true;
+  }
   return out;
 }
 
@@ -103,6 +131,8 @@ export function eventsFiltersFromSearch(search: EventsSearch): EventsFilters {
     q: search.q ?? '',
     view: search.view ?? 'list',
     hosted: search.hosted ?? 'all',
+    source: search.source ?? '',
+    musicOnly: search.allEvents !== true,
   };
 }
 
@@ -116,6 +146,8 @@ export function eventsFiltersToSearch(filters: EventsFilters): EventsSearch {
     q: filters.q,
     view: filters.view,
     hosted: filters.hosted,
+    source: filters.source || undefined,
+    allEvents: filters.musicOnly ? undefined : true,
   });
 }
 
@@ -262,13 +294,33 @@ export function matchesQuery(event: CalendarEvent, q: string): boolean {
 
 export function hasActiveFilters(
   filters: Pick<EventsFilters, 'city' | 'venue' | 'q'> &
-    Partial<Pick<EventsFilters, 'hosted' | 'region'>>,
+    Partial<Pick<EventsFilters, 'hosted' | 'region' | 'source' | 'musicOnly'>>,
 ) {
   return Boolean(
     filters.region ||
     filters.city ||
     filters.venue ||
     filters.q.trim() ||
+    filters.source ||
+    filters.musicOnly === false ||
+    (filters.hosted && filters.hosted !== 'all'),
+  );
+}
+
+/** Filters tucked behind the Filters button (not the search field alone). */
+export function hasSecondaryFilters(
+  filters: Pick<
+    EventsFilters,
+    'region' | 'city' | 'venue' | 'hosted' | 'source' | 'musicOnly' | 'past'
+  >,
+) {
+  return Boolean(
+    filters.region ||
+    filters.city ||
+    filters.venue ||
+    filters.source ||
+    filters.past ||
+    filters.musicOnly === false ||
     (filters.hosted && filters.hosted !== 'all'),
   );
 }
@@ -278,18 +330,22 @@ export function hasActiveFilters(
 export function filterEvents(
   events: CalendarEvent[],
   filters: Pick<EventsFilters, 'city' | 'venue' | 'q' | 'past'> &
-    Partial<Pick<EventsFilters, 'hosted' | 'region'>>,
+    Partial<Pick<EventsFilters, 'hosted' | 'region' | 'source' | 'musicOnly'>>,
 ): CalendarEvent[] {
+  const musicOnly = filters.musicOnly !== false;
+  const searching = Boolean(filters.q.trim());
   return events
     .filter(
       (event) =>
         event.status === 'PUBLISHED' &&
         event.visibility === 'PUBLIC' &&
         matchesHosted(event, filters.hosted ?? 'all') &&
+        matchesSource(event, filters.source ?? '') &&
         inRegion(event, filters.region ?? '') &&
         (!filters.city || same(eventCity(event), filters.city)) &&
         (!filters.venue || same(eventVenueName(event), filters.venue)) &&
-        matchesQuery(event, filters.q),
+        matchesQuery(event, filters.q) &&
+        (!musicOnly || searching || looksLikeMusicEvent(event)),
     )
     .sort((a, b) =>
       filters.past

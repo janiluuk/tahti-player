@@ -10494,6 +10494,9 @@
     "eventSource": {
       "helsinki": "Helsingin kaupungin tapahtumakalenteri",
       "espoo": "Espoon kaupungin tapahtumakalenteri",
+      "vantaa": "Vantaan kaupungin tapahtumakalenteri",
+      "named": "{{name}}-tapahtumakalenteri",
+      "artists": "Tahti-artistit",
       "other": "Tuotu tapahtuma",
       "note": "Tapahtuma on haettu: {{source}}. Tarkista ajat ja liput järjestäjän sivulta.",
       "organiserPage": "Järjestäjän sivu",

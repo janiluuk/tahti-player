@@ -115,7 +115,7 @@ export function EventMap<T extends CalendarEvent>({
             <Button
               key={group.key}
               size="sm"
-              variant={group.key === selected?.key ? 'primary' : 'secondary'}
+              variant={group.key === selected?.key ? 'default' : 'secondary'}
               aria-pressed={group.key === selected?.key}
               data-testid="event-map-place"
               onClick={() => {

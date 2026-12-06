@@ -193,6 +193,7 @@ Generated from story `title` fields by `pnpm storybook:surfaces` (scripts/genera
 | `Tahti/Events/EventCard` | `tahti-web/EventCard.stories.tsx` |
 | `Tahti/Events/EventGallery` | `tahti-web/EventGallery.stories.tsx` |
 | `Tahti/Events/EventInvitesPanel` | `tahti-web/EventInvitesPanel.stories.tsx` |
+| `Tahti/Events/EventMap` | `tahti-web/EventMap.stories.tsx` |
 | `Tahti/Events/EventParticipantsEditor` | `tahti-web/EventParticipantsEditor.stories.tsx` |
 | `Tahti/Events/EventPostView` | `tahti-web/EventPostView.stories.tsx` |
 | `Tahti/Events/EventView` | `tahti-web/EventView.stories.tsx` |

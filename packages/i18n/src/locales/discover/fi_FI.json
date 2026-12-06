@@ -98,7 +98,7 @@
     "viewList": "Lista",
     "viewCalendar": "Kalenteri",
     "noMatchTitle": "Yksikään tapahtuma ei vastaa suodattimia",
-    "noMatchDescription": "Kokeile toista kaupunkia, tapahtumapaikkaa tai hakua.",
+    "noMatchDescription": "Kokeile toista kaupunkia, tapahtumapaikkaa, kalenteria tai hakua — tai näytä myös muut kuin musiikkitapahtumat.",
     "clear": "Tyhjennä suodattimet",
     "pastEmptyTitle": "Ei menneitä tapahtumia",
     "pastEmptyDescription": "Viimeisen 92 päivän aikana ei ollut tapahtumia.",
@@ -109,7 +109,12 @@
     "region": "Maakunta",
     "allRegions": "Koko Suomi",
     "rangeToday": "Tänään",
-    "viewMap": "Kartta"
+    "viewMap": "Kartta",
+    "source": "Kalenterilähde",
+    "allSources": "Kaikki kalenterit",
+    "includeAllEvents": "Näytä myös muut kuin musiikkitapahtumat",
+    "expandFilters": "Lisää suodattimia",
+    "collapseFilters": "Piilota suodattimet"
   },
   "discoverParties": {
     "startParty": "Järjestä bileet",

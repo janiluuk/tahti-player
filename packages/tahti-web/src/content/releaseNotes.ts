@@ -40,12 +40,17 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.545',
+    version: '0.0.547',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Discover → Events has a Map view: every town with events gets a pin sized by how much is on, and tapping one lists what is happening there, so you can see where things are at a glance.',
+          'A Today choice in the events date filter shows just what is on today, for when you want to go out tonight.',
+          'An event page now glows with its own artwork behind the whole page, the previous and next arrows sit on the banner where your eyes already are, and stepping between events eases in gently.',
+          'Comments stay out of the way until you want them: a quiet "No comments yet" and a Comment button replace the big empty box and always-open form on tracks, events, channels, co-op motions and feature requests.',
+          'Discover → Events opens on music shows by default, lets you pick a city calendar (Helsinki, Espoo, Vantaa…), and tucks the extra filters behind a More filters button so search stays easy to scan.',
           'Discover → Events can be narrowed to a Finnish region, from Uusimaa to Lapland, so you only see gigs you can get to; the choice stays in the link you share.',
           'Event photos show a soft loading shimmer instead of popping in empty, so Discover, the Coming up row and event pages feel steadier while covers load.',
           'When a live stream answers “forbidden”, the player says the stream is private or blocked instead of a raw HTTP 403, so it is clearer what to try next.',
@@ -240,6 +245,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'desktop',
         label: 'Desktop',
         highlights: [
+          'The desktop library can colour-code keys on the Camelot wheel and tempos by how close they are to the playing track (DJ settings → Colour code by key and tempo), so harmonic and tempo matches stand out while you dig for the next record.',
           'Library Settings can import an unencrypted Rekordbox master.db (or a Pioneer Library folder that contains one), not only the XML collection export.',
           'Settings → Library can import an Engine DJ library (the Engine Library folder), alongside playlist files from Native Instruments through Pioneer. Artist, album and folder browse lists stay light when you have hundreds of groups, and saved loops wrap more tightly to the playhead.',
           'Settings → Library can import playlist files from Native Instruments through Pioneer: M3U, PLS, a Traktor collection, a Rekordbox XML export, and VirtualDJ playlists, including a whole folder with its subfolders. The desktop library list also asks for the next page and the total at the same time, so a large library stays responsive while you scroll.',

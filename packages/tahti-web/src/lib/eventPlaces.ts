@@ -3,11 +3,23 @@ import coords from './finlandPlaceCoords.json';
 
 type Coords = [number, number];
 
+const ENTRIES = Object.entries(coords as Record<string, number[]>).filter(
+  (entry): entry is [string, Coords] => entry[1].length === 2,
+);
+
+const CANONICAL_NAME = new Map<string, string>();
+for (const [name, at] of ENTRIES) {
+  const key = at.join(',');
+  if (!CANONICAL_NAME.has(key)) {
+    CANONICAL_NAME.set(key, name.replace(/_/g, ' '));
+  }
+}
+
 const COORDS_BY_PLACE = new Map<string, { name: string; at: Coords }>(
-  Object.entries(coords as Record<string, Coords | null>).flatMap(
-    ([name, at]) =>
-      at ? [[normalize(name), { name: name.replace(/_/g, ' '), at }]] : [],
-  ),
+  ENTRIES.map(([name, at]) => [
+    normalize(name),
+    { name: CANONICAL_NAME.get(at.join(',')) ?? name, at },
+  ]),
 );
 
 function normalize(value: string): string {
