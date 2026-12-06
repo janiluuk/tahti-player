@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { mockSmartLink } from '@tahti-web/api/mock';
 import type { SearchTrackResult } from '@tahti-web/api/search-types';
 import type { RadioShowUpcomingTrack } from '@tahti-web/api/shows/public-show';
 import type { PublicRadioShowEpisode } from '@tahti-web/api/shows/types';
@@ -7,7 +6,6 @@ import type { VenueRecording } from '@tahti-web/api/types';
 import { ImportJobsPanel } from '@tahti-web/components/ImportJobsPanel';
 import { MultistreamStatusPanel } from '@tahti-web/components/MultistreamStatusPanel';
 import { RadioUpNextPanel } from '@tahti-web/components/RadioUpNextPanel';
-import { ReleaseTrackDownloads } from '@tahti-web/components/ReleaseTrackDownloads';
 import { SearchTrackResults } from '@tahti-web/components/SearchTrackResults';
 import { ShowEpisodeList } from '@tahti-web/components/ShowEpisodeList';
 import { UsernameAvailabilityHint } from '@tahti-web/components/UsernameAvailabilityHint';
@@ -82,7 +80,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          'Search track results, show episodes, radio up next, venue recordings, release downloads, the username hint, import jobs and multistream status.',
+          'Search track results, show episodes, radio up next, venue recordings, the username hint, import jobs and multistream status.',
       },
     },
   },
@@ -119,18 +117,6 @@ export const RadioUpNext: Story = {
 
 export const Recordings: Story = {
   render: () => <VenueRecordings recordings={RECORDINGS} />,
-};
-
-export const ReleaseDownloads: Story = {
-  render: () => {
-    const link = mockSmartLink('northern-lights-release-1');
-    return (
-      <ReleaseTrackDownloads
-        smartLinkSlug="northern-lights-release-1"
-        tracks={link.release.tracks}
-      />
-    );
-  },
 };
 
 export const UsernameTaken: Story = {
