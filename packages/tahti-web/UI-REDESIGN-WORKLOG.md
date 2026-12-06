@@ -1,3 +1,10 @@
+## 2026-12-06 — Next 30h: sweep-driven a11y, phone layout, Finnish (0.0.539)
+
+30 slices from an axe/overflow/keyboard/Finnish-locale sweep: not-found
+groups, heading order across a dozen surfaces, wrapping headers and settings
+rows on phones, 24 px card rows, timeline control sizes, focus rings, and the
+last English-only Finnish strings. Leftovers in `docs/todo/next-30h-batch-2026-12.md`.
+
 ## 2026-12-06 — Next 30g batch 3 (0.0.537)
 
 Admin Plugins read-only panel, Rekordbox master.db import path, journey

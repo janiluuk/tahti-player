@@ -40,12 +40,16 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.538',
+    version: '0.0.539',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Cards on Listen and Discover give the title and the artist name a full finger-sized row each, so tapping one on a phone no longer opens the other.',
+          'Long Finnish labels stay on screen on phones: Account settings, finishing setup, group pages and diagram controls wrap instead of running off the edge.',
+          'A missing group says Not found with a way back to browsing, instead of a Retry button that could never work; signed-out Setup shows Welcome and Log in instead of a blank page.',
+          'Screen readers and keyboards get a tidier page: headings follow in order across Discover events, Co-op documents, Add-ons and more, related artists and the Jam search show where focus is, and the live chat can be scrolled from the keyboard.',
           'Studio Tracks keeps status, visibility and pinned filters in the address bar with search and genre, so a carefully filtered library comes back after a refresh.',
           'Studio Tracks remembers your search and genre in the address bar, so a filtered list survives a refresh, and Listen’s Trending row can Show more when the week has more than a dozen plays.',
           'Joining is just email and password now: you start as a listener, confirm the link we send, and Tahti signs you in as soon as the address is verified — no account-type picker or duplicate password heading on the way in.',
@@ -151,6 +155,9 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'The multitrack editor keeps mute and solo at full size; track gain opens from the dB value, so the controls are easy to hit on any screen.',
+          'Studio group and channel radio settings fit a phone: header buttons wrap and the Play clips switch gets its own row instead of a squeezed column.',
+          'More of Studio speaks Finnish: channel releases, download gate stats, overlay and nameplate examples, Add person and Saving… all follow your language.',
           'Studio → Tracks puts search, types, sort and size in one filter bar: types sit in a multiselect (all shown by default), waveforms are taller on the large size, and the pinned counter is gone so the toolbar stays calm.',
           'The audio editor keeps your work safe: if a project fails to open you get a Retry instead of an empty project that could overwrite your edits, and opening a project no longer saves it for nothing. Track buttons on the timeline are bigger and easier to hit, the pro editor explains its two modes in plain words, and a simpler waveform no longer shows up as an error. Playlist covers in Studio → Collections open the playlist editor. In Finnish the Studio editor is now called Editori.',
           'Studio’s Get started card now ticks off profile, first track and go live as you finish each one, and stays until all three are done so you always know the next step.',
