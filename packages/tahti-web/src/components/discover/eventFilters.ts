@@ -1,5 +1,11 @@
 import type { CalendarEvent } from '../../api/event-calendar';
 import { matchesHosted, type EventsHosted } from '../../lib/eventSource';
+import {
+  FINLAND_REGIONS,
+  isFinlandRegion,
+  regionForPlace,
+  type FinlandRegion,
+} from '../../lib/finlandRegions';
 
 export type EventsRange = 'upcoming' | 'week' | 'month' | 'next3months';
 export type EventsView = 'list' | 'calendar';
@@ -7,6 +13,7 @@ export type EventsView = 'list' | 'calendar';
 export type EventsFilters = {
   range: EventsRange;
   past: boolean;
+  region: FinlandRegion | '';
   city: string;
   venue: string;
   q: string;
@@ -19,6 +26,7 @@ export type EventsFilters = {
 export type EventsSearch = {
   range?: Exclude<EventsRange, 'upcoming'>;
   past?: true;
+  region?: FinlandRegion;
   city?: string;
   venue?: string;
   q?: string;
@@ -29,6 +37,7 @@ export type EventsSearch = {
 export const DEFAULT_EVENTS_FILTERS: EventsFilters = {
   range: 'upcoming',
   past: false,
+  region: '',
   city: '',
   venue: '',
   q: '',
@@ -53,6 +62,9 @@ export function parseEventsSearch(search: Record<string, unknown>) {
   }
   if (search.past === true || search.past === 'true' || search.past === '1') {
     out.past = true;
+  }
+  if (isFinlandRegion(search.region)) {
+    out.region = search.region;
   }
   const city = text(search.city);
   const venue = text(search.venue);
@@ -79,6 +91,7 @@ export function eventsFiltersFromSearch(search: EventsSearch): EventsFilters {
   return {
     range: search.range ?? 'upcoming',
     past: search.past === true,
+    region: search.region ?? '',
     city: search.city ?? '',
     venue: search.venue ?? '',
     q: search.q ?? '',
@@ -91,6 +104,7 @@ export function eventsFiltersToSearch(filters: EventsFilters): EventsSearch {
   return parseEventsSearch({
     range: filters.range,
     past: filters.past || undefined,
+    region: filters.region || undefined,
     city: filters.city,
     venue: filters.venue,
     q: filters.q,
@@ -150,6 +164,32 @@ export function eventCity(event: CalendarEvent): string {
   );
 }
 
+/** Finnish region of an event, from the venue's city or any part of the
+ * typed location; null when the place is not a known Finnish town. */
+export function eventRegion(event: CalendarEvent): FinlandRegion | null {
+  return (
+    regionForPlace(event.venue?.city) ??
+    regionForPlace(event.location) ??
+    regionForPlace(event.place)
+  );
+}
+
+function inRegion(event: CalendarEvent, region: FinlandRegion | '') {
+  return !region || eventRegion(event) === region;
+}
+
+/** Regions that have at least one loaded event, in the order of
+ * `FINLAND_REGIONS`, plus the chosen one. */
+export function regionOptions(
+  events: CalendarEvent[],
+  selected: FinlandRegion | '' = '',
+): FinlandRegion[] {
+  const present = new Set(events.map(eventRegion));
+  return FINLAND_REGIONS.filter(
+    (region) => present.has(region) || region === selected,
+  );
+}
+
 export function eventVenueName(event: CalendarEvent): string {
   return event.venue?.name?.trim() || (event.place ?? '').trim();
 }
@@ -172,8 +212,13 @@ export function cityOptions(
   events: CalendarEvent[],
   locale: string,
   selected = '',
+  region: FinlandRegion | '' = '',
 ): string[] {
-  return uniqueSorted(events.map(eventCity), locale, selected);
+  return uniqueSorted(
+    events.filter((event) => inRegion(event, region)).map(eventCity),
+    locale,
+    selected,
+  );
 }
 
 /** Venues of the loaded events, only those in `city` when one is chosen. */
@@ -208,9 +253,10 @@ export function matchesQuery(event: CalendarEvent, q: string): boolean {
 
 export function hasActiveFilters(
   filters: Pick<EventsFilters, 'city' | 'venue' | 'q'> &
-    Partial<Pick<EventsFilters, 'hosted'>>,
+    Partial<Pick<EventsFilters, 'hosted' | 'region'>>,
 ) {
   return Boolean(
+    filters.region ||
     filters.city ||
     filters.venue ||
     filters.q.trim() ||
@@ -223,7 +269,7 @@ export function hasActiveFilters(
 export function filterEvents(
   events: CalendarEvent[],
   filters: Pick<EventsFilters, 'city' | 'venue' | 'q' | 'past'> &
-    Partial<Pick<EventsFilters, 'hosted'>>,
+    Partial<Pick<EventsFilters, 'hosted' | 'region'>>,
 ): CalendarEvent[] {
   return events
     .filter(
@@ -231,6 +277,7 @@ export function filterEvents(
         event.status === 'PUBLISHED' &&
         event.visibility === 'PUBLIC' &&
         matchesHosted(event, filters.hosted ?? 'all') &&
+        inRegion(event, filters.region ?? '') &&
         (!filters.city || same(eventCity(event), filters.city)) &&
         (!filters.venue || same(eventVenueName(event), filters.venue)) &&
         matchesQuery(event, filters.q),

@@ -6,6 +6,7 @@ import {
   cityOptions,
   DEFAULT_EVENTS_FILTERS,
   eventCity,
+  eventRegion,
   eventsFiltersFromSearch,
   eventsFiltersToSearch,
   eventsWindow,
@@ -14,6 +15,7 @@ import {
   hasActiveFilters,
   matchesQuery,
   parseEventsSearch,
+  regionOptions,
   venueOptions,
 } from './eventFilters';
 
@@ -201,6 +203,7 @@ describe('URL search', () => {
     const filters = {
       range: 'week' as const,
       past: true,
+      region: 'uusimaa' as const,
       city: 'Helsinki',
       venue: 'Kaiku',
       q: 'set',
@@ -212,5 +215,55 @@ describe('URL search', () => {
     );
     expect(eventsFiltersToSearch(filters).hosted).toBe('listings');
     expect(parseEventsSearch({ hosted: 'bots' })).toEqual({});
+  });
+});
+
+describe('Finnish region filter', () => {
+  const turku = event('e', { place: 'Logomo', location: 'Åbo' });
+
+  it('finds the region from the venue city or the typed location', () => {
+    expect(eventRegion(kaiku)).toBe('uusimaa');
+    expect(eventRegion(garage)).toBe('pirkanmaa');
+    expect(eventRegion(turku)).toBe('varsinais-suomi');
+    expect(eventRegion(oulu)).toBeNull();
+  });
+
+  it('offers only regions that have events', () => {
+    expect(regionOptions([kaiku, garage, oulu])).toEqual([
+      'uusimaa',
+      'pirkanmaa',
+    ]);
+    expect(regionOptions([kaiku], 'lappi')).toEqual(['uusimaa', 'lappi']);
+  });
+
+  it('narrows events and cities to the chosen region', () => {
+    const all = [kaiku, garage, tavastia, turku];
+    expect(
+      filterEvents(all, {
+        region: 'uusimaa',
+        city: '',
+        venue: '',
+        q: '',
+        past: false,
+      }).map((item) => item.id),
+    ).toEqual(expect.arrayContaining(['a', 'c']));
+    expect(
+      filterEvents(all, {
+        region: 'uusimaa',
+        city: '',
+        venue: '',
+        q: '',
+        past: false,
+      }),
+    ).toHaveLength(2);
+    expect(cityOptions(all, 'fi-FI', '', 'pirkanmaa')).toEqual(['Tampere']);
+  });
+
+  it('keeps the region in the URL', () => {
+    expect(parseEventsSearch({ region: 'lappi' })).toEqual({ region: 'lappi' });
+    expect(parseEventsSearch({ region: 'atlantis' })).toEqual({});
+    expect(
+      eventsFiltersToSearch({ ...DEFAULT_EVENTS_FILTERS, region: 'kainuu' }),
+    ).toEqual({ region: 'kainuu' });
   });
 });

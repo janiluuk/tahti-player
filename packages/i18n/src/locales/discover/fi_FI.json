@@ -105,7 +105,9 @@
     "hosted": "Kuka julkaisi",
     "hostedAll": "Kaikki",
     "hostedArtists": "Tahti-artistit",
-    "hostedListings": "Kaupunkien tapahtumat"
+    "hostedListings": "Kaupunkien tapahtumat",
+    "region": "Maakunta",
+    "allRegions": "Koko Suomi"
   },
   "discoverParties": {
     "startParty": "Järjestä bileet",
@@ -146,5 +148,26 @@
     "moveEarlier": "Siirrä aiemmaksi",
     "moveLater": "Siirrä myöhemmäksi",
     "removeWidget": "Poista pienoisohjelma"
+  },
+  "finlandRegions": {
+    "uusimaa": "Uusimaa",
+    "varsinais-suomi": "Varsinais-Suomi",
+    "satakunta": "Satakunta",
+    "kanta-hame": "Kanta-Häme",
+    "pirkanmaa": "Pirkanmaa",
+    "paijat-hame": "Päijät-Häme",
+    "kymenlaakso": "Kymenlaakso",
+    "etela-karjala": "Etelä-Karjala",
+    "etela-savo": "Etelä-Savo",
+    "pohjois-savo": "Pohjois-Savo",
+    "pohjois-karjala": "Pohjois-Karjala",
+    "keski-suomi": "Keski-Suomi",
+    "etela-pohjanmaa": "Etelä-Pohjanmaa",
+    "pohjanmaa": "Pohjanmaa",
+    "keski-pohjanmaa": "Keski-Pohjanmaa",
+    "pohjois-pohjanmaa": "Pohjois-Pohjanmaa",
+    "kainuu": "Kainuu",
+    "lappi": "Lappi",
+    "ahvenanmaa": "Ahvenanmaa"
   }
 }
