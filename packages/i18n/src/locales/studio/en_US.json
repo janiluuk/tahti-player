@@ -428,7 +428,8 @@
     "toUnlockADownload": "To unlock a download",
     "followers": "Followers",
     "currentAudience": "Current audience",
-    "gatedDownloads": "Gated downloads"
+    "gatedDownloads": "Gated downloads",
+    "noStats": "No download gate stats yet."
   },
   "episodeReview": {
     "peakNormalizeLoudnessStreamTarget": "Peak normalize / loudness (stream target)",

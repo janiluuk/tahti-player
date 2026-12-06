@@ -428,7 +428,8 @@
     "toUnlockADownload": "Latauksen avaamiseksi",
     "followers": "Seuraajat",
     "currentAudience": "Nykyinen yleisö",
-    "gatedDownloads": "Ehdolliset lataukset"
+    "gatedDownloads": "Ehdolliset lataukset",
+    "noStats": "Latausporttien tilastoja ei vielä ole."
   },
   "episodeReview": {
     "peakNormalizeLoudnessStreamTarget": "Huippunormalisointi / äänekkyys (striimin tavoite)",
