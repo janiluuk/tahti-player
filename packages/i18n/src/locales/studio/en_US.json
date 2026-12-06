@@ -2032,5 +2032,26 @@
     "countriesEmpty": "Countries show as people listen.",
     "citiesEmpty_one": "Cities show once at least {{count}} listen shares one.",
     "citiesEmpty_other": "Cities show once at least {{count}} listens share one."
+  },
+  "studioStash": {
+    "title": "Stash",
+    "sectionsAria": "Stash sections",
+    "allStash": "All stash",
+    "moveToStash": "Move to stash",
+    "tracksTitle": "Stash tracks",
+    "tracksDescription": "Edit these items like any other track. They stay out of public listings.",
+    "loading": "Loading your stash…",
+    "loadError": "Could not load your stash",
+    "emptyTitle": "No tracks in your stash yet",
+    "emptyDescription": "Upload a private track, then move it here when you are ready to edit or share by link.",
+    "uploadTrack": "Upload a track",
+    "filesTitle": "Your files",
+    "filesDescription": "Private uploads you can share by link. Publishing tracks needs an artist channel.",
+    "gateDescription": "Sign in to upload private files and share them by link.",
+    "loadingSession": "Loading session…",
+    "loadingAccount": "Loading your account…"
+  },
+  "studioStashViewLabels": {
+    "editTitle": "Edit {{title}}"
   }
 }

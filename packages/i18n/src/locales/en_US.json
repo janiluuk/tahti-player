@@ -3313,24 +3313,6 @@
       "createShow": "Create show",
       "searchPlaceholder": "Search shows"
     },
-    "studioStash": {
-      "title": "Stash",
-      "sectionsAria": "Stash sections",
-      "allStash": "All stash",
-      "moveToStash": "Move to stash",
-      "tracksTitle": "Stash tracks",
-      "tracksDescription": "Edit these items like any other track. They stay out of public listings.",
-      "loading": "Loading your stash…",
-      "loadError": "Could not load your stash",
-      "emptyTitle": "No tracks in your stash yet",
-      "emptyDescription": "Upload a private track, then move it here when you are ready to edit or share by link.",
-      "uploadTrack": "Upload a track",
-      "filesTitle": "Your files",
-      "filesDescription": "Private uploads you can share by link. Publishing tracks needs an artist channel.",
-      "gateDescription": "Sign in to upload private files and share them by link.",
-      "loadingSession": "Loading session…",
-      "loadingAccount": "Loading your account…"
-    },
     "trackInfo": {
       "title": "Track info",
       "artistPage": "Artist page"
@@ -7205,9 +7187,6 @@
     },
     "venueDetailViewLabels": {
       "noVerifiedVenueMatchesSlug": "No verified venue matches \"{{slug}}\"."
-    },
-    "studioStashViewLabels": {
-      "editTitle": "Edit {{title}}"
     },
     "socialOAuthPlatformLabels": {
       "disconnectName": "Disconnect {{name}}?"

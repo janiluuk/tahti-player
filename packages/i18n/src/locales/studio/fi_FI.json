@@ -2032,5 +2032,26 @@
     "countriesEmpty": "Maat näkyvät, kun ihmiset kuuntelevat.",
     "citiesEmpty_one": "Kaupungit näkyvät, kun samasta kaupungista on vähintään {{count}} kuuntelukerta.",
     "citiesEmpty_other": "Kaupungit näkyvät, kun samasta kaupungista on vähintään {{count}} kuuntelukertaa."
+  },
+  "studioStash": {
+    "title": "Stash",
+    "sectionsAria": "Stash-osiot",
+    "allStash": "Koko stash",
+    "moveToStash": "Siirrä stashiin",
+    "tracksTitle": "Stash-kappaleet",
+    "tracksDescription": "Muokkaa näitä kuten mitä tahansa kappaletta. Ne pysyvät poissa julkisista listauksista.",
+    "loading": "Ladataan stashiasi…",
+    "loadError": "Stashia ei voitu ladata",
+    "emptyTitle": "Ei vielä kappaleita stashissa",
+    "emptyDescription": "Lataa yksityinen kappale ja siirrä se tänne, kun olet valmis muokkaamaan tai jakamaan linkillä.",
+    "uploadTrack": "Lataa kappale",
+    "filesTitle": "Tiedostosi",
+    "filesDescription": "Yksityisiä latauksia, joita voit jakaa linkillä. Kappaleiden julkaisu vaatii artistikanavan.",
+    "gateDescription": "Kirjaudu sisään ladataksesi yksityisiä tiedostoja ja jakaaksesi niitä linkillä.",
+    "loadingSession": "Ladataan istuntoa…",
+    "loadingAccount": "Ladataan tiliäsi…"
+  },
+  "studioStashViewLabels": {
+    "editTitle": "Muokkaa: {{title}}"
   }
 }

@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { lazy, Suspense, type ReactNode } from 'react';
 
-import { useTranslation } from '@tahti-player/i18n';
+import { loadStudioNamespace, useTranslation } from '@tahti-player/i18n';
 import { FilterChips, TabLabel, Tabs, ViewShell } from '@tahti-player/ui';
 
 import { PageLoading } from '../components/PageStates';
@@ -36,7 +36,12 @@ const LibraryMediaView = lazy(async () => ({
   default: (await import('./LibraryMediaView')).LibraryMediaView,
 }));
 const StudioStashView = lazy(async () => ({
-  default: (await import('./studio/StudioStashView')).StudioStashView,
+  default: (
+    await Promise.all([
+      import('./studio/StudioStashView'),
+      loadStudioNamespace(),
+    ])
+  )[0].StudioStashView,
 }));
 const DesktopLibraryPanel = lazy(async () => ({
   default: (await import('../components/DesktopLibraryPanel'))
