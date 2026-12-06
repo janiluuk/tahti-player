@@ -12,23 +12,23 @@ export function groupPersonName(person: {
 }
 
 export function groupMembersLabel(count: number, t: TFunction<'web'>): string {
-  return t('studioGroups.members', { count });
+  return t('groupsDirectory.members', { count });
 }
 
 export function groupSoundsLabel(count: number, t: TFunction<'web'>): string {
-  return t('studioGroups.sounds', { count });
+  return t('groupsDirectory.sounds', { count });
 }
 
 export function joinPolicyOptions(t: TFunction<'web'>) {
   return [
-    { id: 'OPEN' as const, label: t('studioGroups.joinOpen') },
-    { id: 'REQUEST' as const, label: t('studioGroups.joinRequest') },
+    { id: 'OPEN' as const, label: t('groupsDirectory.joinOpen') },
+    { id: 'REQUEST' as const, label: t('groupsDirectory.joinRequest') },
   ];
 }
 
 export function submitPolicyOptions(t: TFunction<'web'>) {
   return [
-    { id: 'OPEN' as const, label: t('studioGroups.submitOpen') },
-    { id: 'APPROVE' as const, label: t('studioGroups.submitApprove') },
+    { id: 'OPEN' as const, label: t('groupsDirectory.submitOpen') },
+    { id: 'APPROVE' as const, label: t('groupsDirectory.submitApprove') },
   ];
 }

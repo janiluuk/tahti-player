@@ -52,7 +52,7 @@ export function GroupMembersPanel({
   onMembersChanged,
   onTransferred,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const viewerUsername = useAuthStore((s) => s.user?.username);
   const [members, setMembers] = useState<GroupMember[]>([]);
   const [total, setTotal] = useState(0);
@@ -98,7 +98,9 @@ export function GroupMembersPanel({
       return;
     }
     toast.success(
-      t('studioGroups.memberRemoved', { name: groupPersonName(removing) }),
+      t('studio:studioGroups.memberRemoved', {
+        name: groupPersonName(removing),
+      }),
     );
     setMembers((rows) => rows.filter((m) => m.username !== removing.username));
     setTotal((count) => Math.max(0, count - 1));
@@ -117,7 +119,9 @@ export function GroupMembersPanel({
     }
     toast.success(
       t(
-        role === 'ADMIN' ? 'studioGroups.madeAdmin' : 'studioGroups.madeMember',
+        role === 'ADMIN'
+          ? 'studio:studioGroups.madeAdmin'
+          : 'studio:studioGroups.madeMember',
         {
           name: groupPersonName(member),
         },
@@ -140,7 +144,7 @@ export function GroupMembersPanel({
       return;
     }
     toast.success(
-      t('studioGroups.handedOver', { name: groupPersonName(handingTo) }),
+      t('studio:studioGroups.handedOver', { name: groupPersonName(handingTo) }),
     );
     setHandingTo(null);
     await load();
@@ -149,8 +153,8 @@ export function GroupMembersPanel({
 
   return (
     <StudioPanel
-      title={t('studioGroups.membersTitle')}
-      description={t('studioGroups.membersDescription')}
+      title={t('studio:studioGroups.membersTitle')}
+      description={t('studio:studioGroups.membersDescription')}
       action={
         total > 0 ? (
           <Badge variant="pill" color="secondary">
@@ -160,18 +164,18 @@ export function GroupMembersPanel({
       }
     >
       {loading ? (
-        <PageLoading label={t('studioGroups.membersLoading')} />
+        <PageLoading label={t('studio:studioGroups.membersLoading')} />
       ) : error ? (
         <PageError
-          title={t('studioGroups.membersLoadError')}
+          title={t('studio:studioGroups.membersLoadError')}
           onRetry={() => void load()}
         />
       ) : members.length === 0 ? (
-        <PageEmpty title={t('studioGroups.membersEmpty')} />
+        <PageEmpty title={t('studio:studioGroups.membersEmpty')} />
       ) : (
         <ul
           className="flex flex-col gap-2"
-          aria-label={t('studioGroups.membersTitle')}
+          aria-label={t('studio:studioGroups.membersTitle')}
         >
           {members.map((member) => (
             <li
@@ -206,27 +210,27 @@ export function GroupMembersPanel({
                       disabled={roleBusy === member.username}
                       aria-label={t(
                         member.role === 'ADMIN'
-                          ? 'studioGroups.makeMemberNamed'
-                          : 'studioGroups.makeAdminNamed',
+                          ? 'studio:studioGroups.makeMemberNamed'
+                          : 'studio:studioGroups.makeAdminNamed',
                         { name: groupPersonName(member) },
                       )}
                       onClick={() => void changeRole(member)}
                     >
                       {t(
                         member.role === 'ADMIN'
-                          ? 'studioGroups.makeMember'
-                          : 'studioGroups.makeAdmin',
+                          ? 'studio:studioGroups.makeMember'
+                          : 'studio:studioGroups.makeAdmin',
                       )}
                     </Button>
                     <Button
                       size="sm"
                       variant="text"
-                      aria-label={t('studioGroups.handOverNamed', {
+                      aria-label={t('studio:studioGroups.handOverNamed', {
                         name: groupPersonName(member),
                       })}
                       onClick={() => setHandingTo(member)}
                     >
-                      {t('studioGroups.handOver')}
+                      {t('studio:studioGroups.handOver')}
                     </Button>
                   </>
                 ) : null}
@@ -234,12 +238,12 @@ export function GroupMembersPanel({
                   <Button
                     size="sm"
                     variant="text"
-                    aria-label={t('studioGroups.removeMemberNamed', {
+                    aria-label={t('studio:studioGroups.removeMemberNamed', {
                       name: groupPersonName(member),
                     })}
                     onClick={() => setRemoving(member)}
                   >
-                    {t('studioGroups.removeMember')}
+                    {t('studio:studioGroups.removeMember')}
                   </Button>
                 ) : null}
               </div>
@@ -249,11 +253,11 @@ export function GroupMembersPanel({
       )}
       <ConfirmDialog
         isOpen={removing !== null}
-        title={t('studioGroups.removeMemberTitle', {
+        title={t('studio:studioGroups.removeMemberTitle', {
           name: removing ? groupPersonName(removing) : '',
         })}
-        description={t('studioGroups.removeMemberDescription')}
-        confirmLabel={t('studioGroups.removeMember')}
+        description={t('studio:studioGroups.removeMemberDescription')}
+        confirmLabel={t('studio:studioGroups.removeMember')}
         destructive
         onCancel={() => setRemoving(null)}
         onConfirm={() => {
@@ -264,11 +268,11 @@ export function GroupMembersPanel({
       />
       <ConfirmDialog
         isOpen={handingTo !== null}
-        title={t('studioGroups.handOverTitle', {
+        title={t('studio:studioGroups.handOverTitle', {
           name: handingTo ? groupPersonName(handingTo) : '',
         })}
-        description={t('studioGroups.handOverDescription')}
-        confirmLabel={t('studioGroups.handOver')}
+        description={t('studio:studioGroups.handOverDescription')}
+        confirmLabel={t('studio:studioGroups.handOver')}
         onCancel={() => setHandingTo(null)}
         onConfirm={() => {
           if (!busy) {
