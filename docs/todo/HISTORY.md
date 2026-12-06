@@ -1,3 +1,8 @@
+## 2026-12-06 — Fold settled partials (ops CLI + full-player default)
+
+- `tahti-ops-cli.md`: every inventory row shipped; DECISIONS 2026-12-03 — operator scripts live only in `tahti-ops` (no `tahti-admin`).
+- `full-player-living-backdrop.md`: living backdrop + transitions shipped (0.0.488/0.0.491); DECISIONS 2026-12-03 — default title transition stays `fade`.
+
 ## 2026-12-06 — Next 50e shippable A slices (partial fold)
 
 Mock e2e 10–16, reduced-motion + dialog focus-return, radio URL cleanup,
