@@ -27,15 +27,15 @@ export function RemoveWidgetDialog({
   return (
     <Dialog.Root isOpen={isOpen} onClose={onCancel}>
       <Dialog.Title>
-        {title ?? t('removeWidgetDialog.title', { label })}
+        {title ?? t('listen:removeWidgetDialog.title', { label })}
       </Dialog.Title>
       <Dialog.Description>
-        {detail ?? t('removeWidgetDialog.detail', { label })}
+        {detail ?? t('listen:removeWidgetDialog.detail', { label })}
       </Dialog.Description>
       <Dialog.Actions>
-        <Dialog.Close>{t('removeWidgetDialog.cancel')}</Dialog.Close>
+        <Dialog.Close>{t('listen:removeWidgetDialog.cancel')}</Dialog.Close>
         <Button variant="secondary" intent="danger" onClick={onConfirm}>
-          {confirmLabel ?? t('removeWidgetDialog.remove')}
+          {confirmLabel ?? t('listen:removeWidgetDialog.remove')}
         </Button>
       </Dialog.Actions>
     </Dialog.Root>

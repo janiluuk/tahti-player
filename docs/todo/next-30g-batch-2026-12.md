@@ -44,7 +44,7 @@ folder-picker / release-notes CI (#2289), Join auto-signin e2e (#2278).
 ## E. i18n / a11y / docs
 
 20. [x] `i18n-web-namespace-split-listen` — beachhead: lazy `listen` catalog (welcomeStrip, homeNews, listenSection, addons/widget dialogs)
-21. [ ] `i18n-web-namespace-split-discover-admin` — Discover + Admin split
+21. [~] `i18n-web-namespace-split-discover-admin` — moved to next-50h discover beachhead — Discover + Admin split
 22. [x] `storybook-play-census-ci` — `rank-play-flakes.mjs` + Storybook census workflow ranks
 23. [x] `screen-reader-runbook-extend` — next routes after #2288 batch
 

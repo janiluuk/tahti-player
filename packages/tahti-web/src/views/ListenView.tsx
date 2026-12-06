@@ -366,7 +366,7 @@ export function ListenView() {
           onClick={() => setResetOpen(true)}
           data-testid="listen-reset-widgets"
         >
-          {t('listenLayout.reset')}
+          {t('listen:listenLayout.reset')}
         </Button>
       ) : null}
     </>
@@ -408,8 +408,8 @@ export function ListenView() {
           {signedIn ? null : <WelcomeStrip />}
           {orderedBlocks.length === 0 ? (
             <PageEmpty
-              title={t('listenLayout.emptyTitle')}
-              description={t('listenLayout.emptyDescription')}
+              title={t('listen:listenLayout.emptyTitle')}
+              description={t('listen:listenLayout.emptyDescription')}
             />
           ) : (
             <SortableBlocks
@@ -420,14 +420,16 @@ export function ListenView() {
                 const block = orderedBlocks.find((item) => item.id === id);
                 setPendingRemove({ id, label: block?.label ?? id });
               }}
-              removeLabel={(label) => t('listenLayout.remove', { label })}
+              removeLabel={(label) =>
+                t('listen:listenLayout.remove', { label })
+              }
             />
           )}
           {widgetBlocks.dialog}
           <RemoveWidgetDialog
             isOpen={pendingRemove != null}
             label={pendingRemove?.label ?? ''}
-            detail={t('listenLayout.removeDetail', {
+            detail={t('listen:listenLayout.removeDetail', {
               label: pendingRemove?.label ?? '',
             })}
             onCancel={() => setPendingRemove(null)}
@@ -440,10 +442,10 @@ export function ListenView() {
           />
           <RemoveWidgetDialog
             isOpen={resetOpen}
-            label={t('listenLayout.reset')}
-            title={t('listenLayout.resetTitle')}
-            detail={t('listenLayout.resetDetail')}
-            confirmLabel={t('listenLayout.reset')}
+            label={t('listen:listenLayout.reset')}
+            title={t('listen:listenLayout.resetTitle')}
+            detail={t('listen:listenLayout.resetDetail')}
+            confirmLabel={t('listen:listenLayout.reset')}
             onCancel={() => setResetOpen(false)}
             onConfirm={() => {
               resetListenLayout();

@@ -47,6 +47,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         label: 'Listen',
         highlights: [
           'When something fails without a reason from the server, the message now reads in your language too, and the green room, blocked accounts, queue restore, star ratings and image descriptions are in Finnish.',
+          "An artist's Popular tracks show which songs are in Tahti's top lists again, so a charting track is obvious on their page.",
           'Finnish reaches more corners: fan subscription and purchase prices, the track inspector, grant states on Transparency, the status page and a dozen form messages now read in your language, and payout and grant states say Paid or Pending instead of a code.',
           'On a phone, a track page puts the artwork above the title so the play, like and react buttons fit, and Transparency’s History and Resolutions links are big enough to tap.',
           'Cards on Listen and Discover give the title and the artist name a full finger-sized row each, so tapping one on a phone no longer opens the other.',

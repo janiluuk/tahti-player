@@ -1,6 +1,6 @@
 import type { TFunction } from '@tahti-player/i18n';
 
-import { webT } from '../lib/webT';
+import { listenT, webT } from '../lib/webT';
 
 /** Listener widgets — pluggable, app-store-style embeds that play content
  * from an external platform inline on the Listen page, using that
@@ -84,16 +84,16 @@ const MIKSERI_EMBED_TYPES = new Set([
 
 export function mikseriMajorGenres(t: TFunction<'web'>) {
   return [
-    { id: '0', label: t('listenerWidgets.allGenres') },
-    { id: '2', label: t('listenerWidgets.bluesJazz') },
-    { id: '3', label: t('listenerWidgets.funk') },
-    { id: '4', label: t('listenerWidgets.hipHopRap') },
-    { id: '5', label: t('listenerWidgets.metal') },
-    { id: '6', label: t('listenerWidgets.popRock') },
-    { id: '9', label: t('listenerWidgets.soulRB') },
-    { id: '8', label: t('listenerWidgets.electronic') },
-    { id: '10', label: t('listenerWidgets.alternative') },
-    { id: '11', label: t('listenerWidgets.other') },
+    { id: '0', label: t('listen:listenerWidgets.allGenres') },
+    { id: '2', label: t('listen:listenerWidgets.bluesJazz') },
+    { id: '3', label: t('listen:listenerWidgets.funk') },
+    { id: '4', label: t('listen:listenerWidgets.hipHopRap') },
+    { id: '5', label: t('listen:listenerWidgets.metal') },
+    { id: '6', label: t('listen:listenerWidgets.popRock') },
+    { id: '9', label: t('listen:listenerWidgets.soulRB') },
+    { id: '8', label: t('listen:listenerWidgets.electronic') },
+    { id: '10', label: t('listen:listenerWidgets.alternative') },
+    { id: '11', label: t('listen:listenerWidgets.other') },
   ] as const;
 }
 
@@ -433,15 +433,15 @@ function withLocalizedCopy(base: ListenerWidgetTypeBase): ListenerWidgetType {
   return Object.defineProperties(base, {
     description: {
       enumerable: true,
-      get: () => webT()(`listenerWidgetTypes.${base.id}.description`),
+      get: () => listenT()(`listenerWidgetTypes.${base.id}.description`),
     },
     helpText: {
       enumerable: true,
-      get: () => webT()(`listenerWidgetTypes.${base.id}.helpText`),
+      get: () => listenT()(`listenerWidgetTypes.${base.id}.helpText`),
     },
     category: {
       enumerable: true,
-      get: () => webT()('listenerWidgetTypes.streaming'),
+      get: () => listenT()('listenerWidgetTypes.streaming'),
     },
   }) as ListenerWidgetType;
 }

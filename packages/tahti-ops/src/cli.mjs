@@ -7,6 +7,7 @@ import {
   DEFAULT_LIMIT as BETA_CLEANUP_LIMIT,
   runBetaContentCleanup,
 } from './commands/beta-content-cleanup.mjs';
+import { checkCdnCors } from './commands/check-cdn-cors.mjs';
 import {
   DEFAULT_RUN_LIMIT,
   runCheckCiMaster,
@@ -509,6 +510,28 @@ failed run and prints its failing jobs and steps. Needs gh (gh auth login).
         strict: Boolean(values.strict),
         dryRun: Boolean(values['dry-run']),
       });
+    },
+  },
+  {
+    path: ['check', 'cdn-cors'],
+    usage: 'tahti-ops check cdn-cors [--url=<url>] [--dry-run]',
+    summary: 'OPTIONS a CDN URL and report Access-Control-Allow-Origin',
+    details: `Dry by default with --dry-run. Useful for the audio-editor CORS leftover
+on cdn.tahti.live without needing a browser session.`,
+    options: {
+      url: { type: 'string' },
+      'dry-run': { type: 'boolean', default: false },
+    },
+    run: ({ values, positionals }) => {
+      const args = [];
+      if (values.url) {
+        args.push(`--url=${values.url}`);
+      }
+      if (values['dry-run']) {
+        args.push('--dry-run');
+      }
+      args.push(...positionals);
+      return checkCdnCors(args);
     },
   },
   {

@@ -41,7 +41,7 @@ Initial JS for `/`: 538 KB gz of a 560 KB budget (shell 371, en catalog 165).
 - [ ] **Public collection covers are presigned** (`?X-Amz-…`): a new URL on every response, so the browser never reuses them and no small copy can be derived. Public covers should be plain public URLs like avatars and track art.
 - [x] **`/api/v1/u/:username/profile` was 98.6 KB gzipped** for yaniho — peaks on every track were ~60% of the JSON; tahti-org#1210 omits them. Left: page a very large catalog if still heavy after deploy.
 - [x] **Now-playing has no parser** for YleX (`areena.yle.fi`), Suomipop (`supla.fi`) and Radio Rock (`radiorock.fi`); dropped their `programmingUrl` (stream ICY only).
-- [~] **Unwired ranks:** web `fetchTopListRanks` restored; still no UI since #1789 — bring badges back or delete both.
+- [x] **Top-list ranks on artist Popular tracks** — `TopListRankBadges` wired again (next-50h).
 - [~] **Unwired admin languages:** web clients restored; Languages page still not built (DECISIONS 2026-08-17) — build or delete.
 
 ## Flagged: tahti-web, left

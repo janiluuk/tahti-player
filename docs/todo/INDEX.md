@@ -34,8 +34,8 @@ Split out of [next-50.md](next-50.md). One file per slice. The parent file stays
 | open    | [hearthis-release-live-run.md](hearthis-release-live-run.md) | One live tahti hearthis release run |
 | open    | [hearthis-collection-live-run.md](hearthis-collection-live-run.md) | One live tahti hearthis collection run |
 | open    | [listings-news-opening-post.md](listings-news-opening-post.md) | Update the listings news opening post once an admin is signed in |
-| open    | [board-track-edit-product-call.md](board-track-edit-product-call.md) | Decide how board members edit a track |
-| open    | [embed-downloads-product-call.md](embed-downloads-product-call.md) | Decide whether an embed offers downloads |
+| blocked | [board-track-edit-product-call.md](board-track-edit-product-call.md) | Decide how board members edit a track |
+| blocked | [embed-downloads-product-call.md](embed-downloads-product-call.md) | Decide whether an embed offers downloads |
 | open    | [fans-chat-live-verify.md](fans-chat-live-verify.md) | Verify Fans Chat on the hub after merge |
 | partial | [listener-world-map-compact.md](listener-world-map-compact.md) | Compact choropleth listener map; left: live Studio visual check |
 | partial | [seo-artist-track-search.md](seo-artist-track-search.md) | Client JSON-LD + track descriptions + nginx Googlebot; left: deploy tahti-org OG WebP/Twitter/JSON-LD + live curl QA |
@@ -81,6 +81,8 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [mobile-bottom-nav-readability.md](mobile-bottom-nav-readability.md) | Taller bar that grows by the gesture-bar inset, bigger labels/icons; left: check on a real Android phone |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
 | open    | [next-50-batch-2026-12.md](next-50-batch-2026-12.md) | New Next 50 engineering batch (2026-12): decisions, appeal, CI/e2e, media, ops scripts, retention |
+| open    | [seo-live-curl-checklist.md](seo-live-curl-checklist.md) | Post-deploy curl checklist for OG/JSON-LD on artist and track pages |
+| partial | [next-50h-batch-2026-12.md](next-50h-batch-2026-12.md) | Next 50h (2026-12-06): finish partial leftovers — decisions folds, listen/discover i18n, ranks UI, e2e, android gates |
 | partial | [next-50e-batch-2026-12.md](next-50e-batch-2026-12.md) | Next 50e (2026-12-06), 41 of 50 shipped; live/ops leftovers (covers flag, CDN openresty, retention dry-run, grafana 502, programming/multitrack decisions) |
 | partial | [next-50e-batch-2026-12.md](next-50e-batch-2026-12.md) | Next 50e (2026-12-06), 39 of 50 shipped; decisions + live/ops leftovers (covers flag, CDN openresty, retention dry-run, grafana 502) |
 | partial | [next-30g-batch-2026-12.md](next-30g-batch-2026-12.md) | Next 30g (2026-12-06): 29/30 — listen i18n beachhead + census ranks; left: Discover/Admin i18n split |

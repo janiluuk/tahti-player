@@ -3569,25 +3569,6 @@
       "appearance": "Appearance",
       "signInToSetUp": "Sign in to set up your profile and channel."
     },
-    "discoWidgetManager": {
-      "removeLogo": "Remove logo",
-      "remove": "Remove",
-      "browseTheStore": "Browse the store",
-      "clearSearch": "Clear search",
-      "configureWidget": "Configure widget",
-      "chooseWhetherThisWidgetIs": "Choose whether this widget is visible and adjust its order on the Listen page.",
-      "showThisWidgetOnListen": "Show this widget on Listen",
-      "moveEarlier": "Move earlier",
-      "moveLater": "Move later",
-      "done": "Done",
-      "widthOfThisLogoOn": "Width of this logo on your channel",
-      "moveUp": "Move up",
-      "moveDown": "Move down",
-      "enabled": "Enabled",
-      "searchWidgets": "Search widgets…",
-      "searchDiscoWidgets": "Search Disco-widgets",
-      "itLeavesThisPageYou": "It leaves this page. You can install it again from the list."
-    },
     "artistProfileSections": {
       "downloadPressKit": "Download press kit",
       "copyRssFeed": "Copy RSS feed",
@@ -3900,17 +3881,6 @@
       "rateAndLabel": "Rate and label",
       "addToPlaylist": "Add to playlist",
       "remove": "Remove"
-    },
-    "listenBrainzRow": {
-      "updateToken": "Update token",
-      "configureListenbrainz": "Configure ListenBrainz",
-      "pasteTheUserTokenFrom": "Paste the user token from listenbrainz.org settings. Tahti validates it, stores it encrypted, and never shows it again. Eligible Tahti listens are submitted as ListenBrainz listens — not charts.",
-      "alreadyConnectedSavingANew": "Already connected. Saving a new token replaces the stored one.",
-      "cancel": "Cancel",
-      "listenbrainzScrobbling": "ListenBrainz scrobbling",
-      "whenATahtiTrackCounts": "When a Tahti track counts as a listen, submit it to your ListenBrainz profile. Submit-listens only, no charts.",
-      "userToken": "User token",
-      "fromListenbrainzOrgSettingsMusic": "From listenbrainz.org → Settings → Music / User token."
     },
     "soulseekCard": {
       "configureSoulseek": "Configure Soulseek",
@@ -4800,23 +4770,6 @@
       "activeRotation": "Active rotation",
       "streamStats": "Stream stats"
     },
-    "removeWidgetDialog": {
-      "cancel": "Cancel",
-      "remove": "Remove",
-      "title": "Remove {{label}}?",
-      "detail": "This takes {{label}} off your Listen dashboard. You can add it back later from Manage widgets."
-    },
-    "listenLayout": {
-      "remove": "Remove {{label}}",
-      "removeDetail": "This takes {{label}} off your Listen dashboard. Add it back from Add widget, or choose Reset widgets to restore every section. Only its place goes away — its settings stay.",
-      "reset": "Reset widgets",
-      "resetTitle": "Reset widgets?",
-      "resetDetail": "Restores every Listen section and the default order. Widget settings stay.",
-      "addBack": "Add {{label}} back",
-      "hiddenSections": "Hidden sections",
-      "emptyTitle": "Nothing on Listen",
-      "emptyDescription": "Add a section back from Add widget, or reset widgets to restore the full dashboard."
-    },
     "releaseTracksToRotation": {
       "addFromYourReleases": "Add from your releases",
       "putAReleasedTrackInto": "Put a released track into the 24/7 rotation without uploading it again."
@@ -5307,7 +5260,8 @@
       "noEmbedsOnThisProfile": "No embeds on this profile.",
       "relatedArtists": "Related artists",
       "releases": "Releases",
-      "playlists": "Playlists"
+      "playlists": "Playlists",
+      "inTopLists": "In the top lists"
     },
     "studioChannelView": {
       "settings": "Settings",
@@ -5591,12 +5545,6 @@
     "membershipInvoices": {
       "invoices": "Invoices",
       "loading": "Loading…"
-    },
-    "listenerWorldMap": {
-      "updatingMap": "Updating map…",
-      "listenerWorldMap": "Listener world map",
-      "fewer": "Fewer",
-      "more": "More"
     },
     "currentBoardPanel": {
       "board": "Board",
@@ -5965,18 +5913,6 @@
       "ferrofluidTerrainAndCymaticsFor": "Ferrofluid terrain and cymatics for heavy low end.",
       "signalLab": "Signal lab",
       "oscilloscopeAndSpectrumOnlyNo": "Oscilloscope and spectrum only, no rotation surprises."
-    },
-    "listenerWidgets": {
-      "allGenres": "All genres",
-      "bluesJazz": "Blues / Jazz",
-      "funk": "Funk",
-      "hipHopRap": "Hip Hop / Rap",
-      "metal": "Metal",
-      "popRock": "Pop / Rock",
-      "soulRB": "Soul / R&B",
-      "electronic": "Electronic",
-      "alternative": "Alternative",
-      "other": "Other"
     },
     "trackEditorDialogMore": {
       "title": "Title",
@@ -8863,33 +8799,6 @@
       "minutesAndStatus": "{{minutes}} min · {{status}}",
       "detailsAfterProcessing": "Source details are available after processing.",
       "now": "Now"
-    },
-    "listenerWidgetTypes": {
-      "streaming": "Streaming",
-      "soundcloud": {
-        "description": "Play a SoundCloud track, set, playlist, or an artist's public profile (their recent public tracks) inline using SoundCloud's own embedded player.",
-        "helpText": "Paste a SoundCloud track, set, or playlist URL, or an artist profile URL for a rolling feed of their public tracks."
-      },
-      "youtube": {
-        "description": "Play a YouTube video or playlist inline using YouTube's own embedded player.",
-        "helpText": "Paste a YouTube video or playlist URL."
-      },
-      "spotify": {
-        "description": "Show a public Spotify playlist or an artist's tracks as a normal track list (plays via Spotify's embed in the player bar).",
-        "helpText": "Paste a public Spotify playlist or artist URL. Tracks appear in the usual table; private playlists will not load."
-      },
-      "hearthis": {
-        "description": "Play a hearthis.at track or set inline using hearthis.at's official embedded player.",
-        "helpText": "Paste any hearthis.at track or set link (or a numeric track ID) and the embed resolves automatically. Or browse your own sets below."
-      },
-      "bandcamp": {
-        "description": "Play a Bandcamp track or album inline using Bandcamp's own embedded player.",
-        "helpText": "On the Bandcamp track or album page, use Share / Embed and paste the generated bandcamp.com/EmbeddedPlayer/… link here (a plain bandcamp.com page URL doesn't carry the id Bandcamp's embed needs)."
-      },
-      "mikseri": {
-        "description": "Play your own Mikseri playlist or track, Top 40 by genre, Listataivas, and other official charts.",
-        "helpText": "Paste an official Mikseri embed URL, a Mikseri track page, or a numeric track ID."
-      }
     },
     "listenerWidgetInput": {
       "unknownAddon": "Unknown add-on.",

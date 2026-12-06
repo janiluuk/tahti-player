@@ -94,3 +94,8 @@ fold the leaf when the pick is recorded here.
 | 2026-12-06 | **How board members edit a track is deferred.** | Leaf `board-track-edit-product-call.md`. | that leaf |
 | 2026-12-06 | **Whether an embed offers downloads is deferred.** | Leaf `embed-downloads-product-call.md`. | that leaf |
 | 2026-12-06 | **Non-artist listening-party hosting is deferred.** | Studio filter + host rules need a product call. | listening-parties-discover leftovers |
+| 2026-12-06 | **Multitrack render scope is deferred.** Server ffmpeg vs client export for theDAW stays undecided. | Avoid half a render pipeline. | next-50e / next-50h |
+| 2026-12-06 | **Living backdrop default transition stays `fade` until the owner picks.** Settings already let listeners choose. | Do not invent a new default. | `full-player-living-backdrop.md` |
+| 2026-12-06 | **Guided onboarding steps after Join are deferred.** No membership/onboarding wizard until the owner picks the pitch. | Signup leftovers stay product calls. | `signup-to-first-upload-audit.md` |
+| 2026-12-06 | **Channel page redesign direction is deferred** until the owner picks mockup A/B/C. | Live bugs can still ship separately. | `channel-page-redesign.md` |
+| 2026-12-06 | **Cross-section phone navigation trail is deferred.** Back-link convention stays; phone trail needs a design call. | | `navigation-flow-audit.md` |

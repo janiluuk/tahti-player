@@ -114,6 +114,13 @@ describe('listen namespace', () => {
       'listenAddonsPanelStates',
       'addListenWidget',
       'addListenWidgetSpotify',
+      'listenLayout',
+      'listenerWorldMap',
+      'listenBrainzRow',
+      'removeWidgetDialog',
+      'discoWidgetManager',
+      'listenerWidgets',
+      'listenerWidgetTypes',
     ] as const) {
       expect(Object.keys(en_US.web)).not.toContain(group);
       expect(Object.keys(fi_FI.web)).not.toContain(group);

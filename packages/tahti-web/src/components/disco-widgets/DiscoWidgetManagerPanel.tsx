@@ -291,7 +291,9 @@ export function DiscoWidgetManagerPanel({
                         />
                       ) : null}
                       <SegmentedControl
-                        aria-label={t('discoWidgetManager.widthOfThisLogoOn')}
+                        aria-label={t(
+                          'listen:discoWidgetManager.widthOfThisLogoOn',
+                        )}
                         value={block.width}
                         onChange={(width) =>
                           void handleLogoWidth(block.id, width)
@@ -303,7 +305,7 @@ export function DiscoWidgetManagerPanel({
                         variant="secondary"
                         onClick={() => void handleRemoveLogo(block.id)}
                       >
-                        {t('discoWidgetManager.removeLogo')}
+                        {t('listen:discoWidgetManager.removeLogo')}
                       </Button>
                     </div>
                   );
@@ -363,7 +365,7 @@ export function DiscoWidgetManagerPanel({
                     accessory={
                       <div className="flex flex-wrap items-center gap-2">
                         <Tooltip
-                          content={t('discoWidgetManager.moveUp')}
+                          content={t('listen:discoWidgetManager.moveUp')}
                           side="top"
                         >
                           <Button
@@ -371,13 +373,13 @@ export function DiscoWidgetManagerPanel({
                             variant="secondary"
                             disabled={isPending || index === 0}
                             onClick={() => void handleMove(install.id, 'up')}
-                            aria-label={t('discoWidgetManager.moveUp')}
+                            aria-label={t('listen:discoWidgetManager.moveUp')}
                           >
                             <ArrowUp size={15} aria-hidden />
                           </Button>
                         </Tooltip>
                         <Tooltip
-                          content={t('discoWidgetManager.moveDown')}
+                          content={t('listen:discoWidgetManager.moveDown')}
                           side="top"
                         >
                           <Button
@@ -387,14 +389,16 @@ export function DiscoWidgetManagerPanel({
                               isPending || index === installs.length - 1
                             }
                             onClick={() => void handleMove(install.id, 'down')}
-                            aria-label={t('discoWidgetManager.moveDown')}
+                            aria-label={t('listen:discoWidgetManager.moveDown')}
                           >
                             <ArrowDown size={15} aria-hidden />
                           </Button>
                         </Tooltip>
                         {compact ? null : (
                           <Tooltip
-                            content={t('discoWidgetManager.configureWidget')}
+                            content={t(
+                              'listen:discoWidgetManager.configureWidget',
+                            )}
                             side="top"
                           >
                             <Button
@@ -425,7 +429,7 @@ export function DiscoWidgetManagerPanel({
                           />
                         ) : null}
                         <Toggle
-                          label={t('discoWidgetManager.enabled')}
+                          label={t('listen:discoWidgetManager.enabled')}
                           checked={install.enabled}
                           disabled={isPending}
                           onChange={(checked) =>
@@ -438,7 +442,7 @@ export function DiscoWidgetManagerPanel({
                           disabled={isPending}
                           onClick={() => setPendingRemoveId(install.id)}
                         >
-                          {t('discoWidgetManager.remove')}
+                          {t('listen:discoWidgetManager.remove')}
                         </Button>
                       </div>
                     }
@@ -450,16 +454,16 @@ export function DiscoWidgetManagerPanel({
 
           <div className="flex flex-col gap-3">
             <h3 className="text-sm font-semibold tracking-wide uppercase">
-              {t('discoWidgetManager.browseTheStore')}
+              {t('listen:discoWidgetManager.browseTheStore')}
             </h3>
             <Input
               ref={storeSearchRef}
               enterKeyHint="search"
               type="search"
-              placeholder={t('discoWidgetManager.searchWidgets')}
+              placeholder={t('listen:discoWidgetManager.searchWidgets')}
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              aria-label={t('discoWidgetManager.searchDiscoWidgets')}
+              aria-label={t('listen:discoWidgetManager.searchDiscoWidgets')}
             />
             <p className="text-foreground-secondary text-xs">
               Don&apos;t see what you need? Anyone can build a widget —{' '}
@@ -491,7 +495,7 @@ export function DiscoWidgetManagerPanel({
                       variant="secondary"
                       onClick={() => setSearch('')}
                     >
-                      {t('discoWidgetManager.clearSearch')}
+                      {t('listen:discoWidgetManager.clearSearch')}
                     </Button>
                   ) : undefined
                 }
@@ -534,9 +538,11 @@ export function DiscoWidgetManagerPanel({
         isOpen={configuringId !== null}
         onClose={() => setConfiguringId(null)}
       >
-        <Dialog.Title>{t('discoWidgetManager.configureWidget')}</Dialog.Title>
+        <Dialog.Title>
+          {t('listen:discoWidgetManager.configureWidget')}
+        </Dialog.Title>
         <Dialog.Description>
-          {t('discoWidgetManager.chooseWhetherThisWidgetIs')}
+          {t('listen:discoWidgetManager.chooseWhetherThisWidgetIs')}
         </Dialog.Description>
         {configuringId
           ? (() => {
@@ -553,10 +559,12 @@ export function DiscoWidgetManagerPanel({
                   <p className="font-semibold">{install.widget.name}</p>
                   <div className="flex items-center justify-between gap-3 text-sm">
                     <span className="text-foreground-secondary">
-                      {t('discoWidgetManager.showThisWidgetOnListen')}
+                      {t('listen:discoWidgetManager.showThisWidgetOnListen')}
                     </span>
                     <Toggle
-                      label={t('discoWidgetManager.showThisWidgetOnListen')}
+                      label={t(
+                        'listen:discoWidgetManager.showThisWidgetOnListen',
+                      )}
                       checked={install.enabled}
                       disabled={isPending}
                       onChange={(checked) =>
@@ -572,7 +580,7 @@ export function DiscoWidgetManagerPanel({
                       onClick={() => void handleMove(install.id, 'up')}
                     >
                       <ArrowUp size={15} aria-hidden />
-                      {t('discoWidgetManager.moveEarlier')}
+                      {t('listen:discoWidgetManager.moveEarlier')}
                     </Button>
                     <Button
                       size="sm"
@@ -583,7 +591,7 @@ export function DiscoWidgetManagerPanel({
                       onClick={() => void handleMove(install.id, 'down')}
                     >
                       <ArrowDown size={15} aria-hidden />
-                      {t('discoWidgetManager.moveLater')}
+                      {t('listen:discoWidgetManager.moveLater')}
                     </Button>
                   </div>
                 </div>
@@ -591,7 +599,7 @@ export function DiscoWidgetManagerPanel({
             })()
           : null}
         <Dialog.Actions>
-          <Dialog.Close>{t('discoWidgetManager.done')}</Dialog.Close>
+          <Dialog.Close>{t('listen:discoWidgetManager.done')}</Dialog.Close>
         </Dialog.Actions>
       </Dialog.Root>
       <ConfirmDialog
@@ -606,8 +614,8 @@ export function DiscoWidgetManagerPanel({
               })
             : 'Remove widget?'
         }
-        description={t('discoWidgetManager.itLeavesThisPageYou')}
-        confirmLabel={t('discoWidgetManager.remove')}
+        description={t('listen:discoWidgetManager.itLeavesThisPageYou')}
+        confirmLabel={t('listen:discoWidgetManager.remove')}
         onCancel={() => setPendingRemoveId(null)}
         onConfirm={() => {
           const id = pendingRemoveId;

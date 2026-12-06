@@ -21,6 +21,7 @@ import { PageEmpty } from '../PageStates';
 import { PlayableAmbientTrackList } from '../PlayableAmbientTrackList';
 import { ProfileSection } from '../ProfileSection';
 import { releasePlayables } from '../ReleaseTracklistDialog';
+import { TopListRankBadges } from './TopListRankBadges';
 
 export type RelatedArtist = {
   username: string;
@@ -75,6 +76,7 @@ export function ArtistPopularTracks({
           title={t('artistReferenceSections.tracks')}
           data-testid="artist-popular"
         >
+          <TopListRankBadges items={split.tracks} />
           <PlayableAmbientTrackList
             items={split.tracks}
             playAll

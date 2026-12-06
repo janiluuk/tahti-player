@@ -95,5 +95,97 @@
     "link": "Soittolistan tai artistin linkki",
     "yourArtist": "Spotify-artistisi",
     "yourPlaylists": "Omat Spotify-soittolistasi"
+  },
+  "listenLayout": {
+    "remove": "Poista {{label}}",
+    "removeDetail": "Tämä ottaa {{label}} pois Kuuntele-näkymästä. Lisää se takaisin Lisää widget -painikkeesta, tai palauta kaikki osiot Palauta widgetit -painikkeella. Vain paikka poistuu — asetukset säilyvät.",
+    "reset": "Palauta widgetit",
+    "resetTitle": "Palautetaanko widgetit?",
+    "resetDetail": "Palauttaa kaikki Kuuntele-osiot ja oletusjärjestyksen. Widgettien asetukset säilyvät.",
+    "addBack": "Lisää {{label}} takaisin",
+    "hiddenSections": "Piilotetut osiot",
+    "emptyTitle": "Kuuntele on tyhjä",
+    "emptyDescription": "Lisää osio takaisin Lisää widget -painikkeesta, tai palauta widgetit, niin koko näkymä palaa."
+  },
+  "listenerWorldMap": {
+    "updatingMap": "Päivitetään karttaa…",
+    "listenerWorldMap": "Kuuntelijoiden maailmankartta",
+    "fewer": "Vähemmän",
+    "more": "Enemmän"
+  },
+  "listenBrainzRow": {
+    "updateToken": "Päivitä tunniste",
+    "configureListenbrainz": "Määritä ListenBrainz",
+    "pasteTheUserTokenFrom": "Liitä käyttäjätunniste listenbrainz.org-asetuksista. Tahti tarkistaa sen, tallentaa sen salattuna eikä näytä sitä enää. Kelvolliset Tahti-kuuntelut lähetetään ListenBrainz-kuunteluina, ei listoille.",
+    "alreadyConnectedSavingANew": "Jo yhdistetty. Uuden tunnisteen tallentaminen korvaa vanhan.",
+    "cancel": "Peruuta",
+    "listenbrainzScrobbling": "ListenBrainz-scrobblaus",
+    "whenATahtiTrackCounts": "Kun Tahti-kappale lasketaan kuunteluksi, lähetä se ListenBrainz-profiiliisi. Vain kuuntelut, ei listoja.",
+    "userToken": "Käyttäjätunniste",
+    "fromListenbrainzOrgSettingsMusic": "listenbrainz.org → Settings → Music / User token."
+  },
+  "removeWidgetDialog": {
+    "cancel": "Peruuta",
+    "remove": "Poista",
+    "title": "Poistetaanko {{label}}?",
+    "detail": "Tämä ottaa {{label}} pois Kuuntele-näkymästä. Voit lisätä sen myöhemmin takaisin kohdasta Hallitse widgettejä."
+  },
+  "discoWidgetManager": {
+    "removeLogo": "Poista logo",
+    "remove": "Poista",
+    "browseTheStore": "Selaa kauppaa",
+    "clearSearch": "Tyhjennä haku",
+    "configureWidget": "Määritä widget",
+    "chooseWhetherThisWidgetIs": "Valitse, näkyykö tämä widget, ja säädä sen järjestystä Kuuntele-sivulla.",
+    "showThisWidgetOnListen": "Näytä tämä widget Kuuntele-sivulla",
+    "moveEarlier": "Siirrä aiemmaksi",
+    "moveLater": "Siirrä myöhemmäksi",
+    "done": "Valmis",
+    "widthOfThisLogoOn": "Tämän logon leveys kanavallasi",
+    "moveUp": "Siirrä ylös",
+    "moveDown": "Siirrä alas",
+    "enabled": "Käytössä",
+    "searchWidgets": "Hae widgettejä…",
+    "searchDiscoWidgets": "Hae Disco-widgettejä",
+    "itLeavesThisPageYou": "Se poistuu tältä sivulta. Voit asentaa sen uudelleen listasta."
+  },
+  "listenerWidgets": {
+    "allGenres": "Kaikki tyylilajit",
+    "bluesJazz": "Blues / jazz",
+    "funk": "Funk",
+    "hipHopRap": "Hip hop / rap",
+    "metal": "Metalli",
+    "popRock": "Pop / rock",
+    "soulRB": "Soul / R&B",
+    "electronic": "Elektroninen",
+    "alternative": "Vaihtoehtoinen",
+    "other": "Muu"
+  },
+  "listenerWidgetTypes": {
+    "streaming": "Suoratoisto",
+    "soundcloud": {
+      "description": "Soita SoundCloud-kappale, -setti, -soittolista tai artistin julkinen profiili (uusimmat julkiset kappaleet) suoraan SoundCloudin omalla upotetulla soittimella.",
+      "helpText": "Liitä SoundCloud-kappaleen, -setin tai -soittolistan osoite, tai artistin profiilin osoite, niin näet hänen uusimmat julkiset kappaleensa."
+    },
+    "youtube": {
+      "description": "Soita YouTube-video tai -soittolista suoraan YouTuben omalla upotetulla soittimella.",
+      "helpText": "Liitä YouTube-videon tai -soittolistan osoite."
+    },
+    "spotify": {
+      "description": "Näytä julkinen Spotify-soittolista tai artistin kappaleet tavallisena kappalelistana (soi Spotifyn upotuksella soitinpalkissa).",
+      "helpText": "Liitä julkisen Spotify-soittolistan tai artistin osoite. Kappaleet näkyvät tavallisessa taulukossa; yksityiset soittolistat eivät lataudu."
+    },
+    "hearthis": {
+      "description": "Soita hearthis.at-kappale tai -setti suoraan hearthis.at:n virallisella upotetulla soittimella.",
+      "helpText": "Liitä mikä tahansa hearthis.at-kappaleen tai -setin linkki (tai kappaleen numerotunnus), niin upotus selvitetään automaattisesti. Voit myös selata omia settejäsi alla."
+    },
+    "bandcamp": {
+      "description": "Soita Bandcamp-kappale tai -albumi suoraan Bandcampin omalla upotetulla soittimella.",
+      "helpText": "Valitse Bandcampin kappale- tai albumisivulla Share / Embed ja liitä luotu bandcamp.com/EmbeddedPlayer/…-linkki tähän (tavallisessa bandcamp.com-sivun osoitteessa ei ole tunnusta, jota Bandcampin upotus tarvitsee)."
+    },
+    "mikseri": {
+      "description": "Soita oma Mikseri-soittolistasi tai -kappaleesi, Top 40 tyylilajeittain, Listataivas ja muut viralliset listat.",
+      "helpText": "Liitä virallinen Mikserin upotusosoite, Mikserin kappalesivu tai kappaleen numerotunnus."
+    }
   }
 }
