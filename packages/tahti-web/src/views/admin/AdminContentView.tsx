@@ -182,7 +182,7 @@ export function AdminContentView() {
                                 <p className="text-foreground-secondary text-xs">
                                   {broadcast.artistName ??
                                     i18n.t(
-                                      'web:studioEditorList.unknownArtist',
+                                      'web:localLibraryBrowseBatch35.unknownArtist',
                                     )}{' '}
                                   · {formatDuration(broadcast.durationSec)}
                                 </p>

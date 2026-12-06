@@ -20,7 +20,7 @@ function entryMs(entry: HistoryEntry): number {
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
-export function rangePresets(t: TFunction<'web'>) {
+export function rangePresets(t: TFunction<['web', 'studio']>) {
   return [
     { id: 'last7Days', label: t('historyStats.last7Days'), days: 7 },
     { id: 'last30Days', label: t('historyStats.last30Days'), days: 30 },
@@ -177,7 +177,8 @@ export function topArtists(
   const byArtist = new Map<string, HistoryTopListEntry>();
   for (const e of entries) {
     const p = e.playable;
-    const key = p.artist || i18n.t('web:studioEditorList.unknownArtist');
+    const key =
+      p.artist || i18n.t('web:localLibraryBrowseBatch35.unknownArtist');
     const existing = byArtist.get(key);
     if (existing) {
       existing.value += entryMs(e);

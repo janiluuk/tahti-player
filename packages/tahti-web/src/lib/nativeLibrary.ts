@@ -29,7 +29,8 @@ export function playableFromNativeTrack(
     id: `local:${track.id}`,
     kind: 'sound',
     title: track.title,
-    artist: track.artist || i18n.t('web:studioEditorList.unknownArtist'),
+    artist:
+      track.artist || i18n.t('web:localLibraryBrowseBatch35.unknownArtist'),
     streamUrl,
     protocol: 'https',
     sourceProvider: 'local',
