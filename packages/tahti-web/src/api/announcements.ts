@@ -11,7 +11,6 @@ import {
   registerMockClipSource,
   removeMockClipSource,
 } from './clip-editor-mock';
-import { apiBase } from './http';
 import { mockFixture, onMockOverridesReset } from './mock-overrides';
 import {
   allowMockFallback,
@@ -19,6 +18,7 @@ import {
   isForceMock,
   mockFallbackMeta,
 } from './mode';
+import { requestJson as requestJsonWithStatus } from './request-json';
 
 export type AnnouncementClip = {
   id: string;
@@ -67,22 +67,7 @@ onMockOverridesReset(() => {
 const mockPinnedAnnouncements: PinnedAnnouncement[] = [];
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${apiBase()}${path}`, {
-    credentials: 'include',
-    ...init,
-    headers: {
-      Accept: 'application/json',
-      ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
-      ...init?.headers,
-    },
-  });
-  if (!response.ok) {
-    throw new Error(`${path} → ${response.status}`);
-  }
-  if (response.status === 204) {
-    return undefined as T;
-  }
-  return (await response.json()) as T;
+  return (await requestJsonWithStatus<T>(path, init)).data;
 }
 
 export async function fetchPinnedAnnouncementsWithMeta(slug: string): Promise<{

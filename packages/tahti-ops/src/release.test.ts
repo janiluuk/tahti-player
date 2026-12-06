@@ -1,11 +1,15 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { main } from './cli.mjs';
-import { runReleasePrepare } from './commands/release.mjs';
+import {
+  bumpVersion,
+  resolveReleaseVersion,
+  runReleasePrepare,
+} from './commands/release.mjs';
 
 describe('release prepare', () => {
   let logSpy: ReturnType<typeof vi.spyOn>;
@@ -23,7 +27,9 @@ describe('release prepare', () => {
 
   it('is listed in help', async () => {
     await main(['--help']);
-    expect(output()).toContain('tahti-ops release prepare <version>');
+    expect(output()).toContain(
+      'tahti-ops release prepare [<version>|patch|minor|major]',
+    );
   });
 
   it('shows command help', async () => {
@@ -49,10 +55,27 @@ describe('release prepare', () => {
     );
   });
 
-  it('rejects a missing or malformed version', async () => {
-    await expect(main(['release', 'prepare', '--dry-run'])).rejects.toThrow(
-      /Missing version/,
+  it('releases the next patch when no version is given', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'tahti-ops-release-'));
+    mkdirSync(join(root, 'packages/player'), { recursive: true });
+    writeFileSync(
+      join(root, 'packages/player/package.json'),
+      JSON.stringify({ version: '1.47.460' }),
     );
+    expect(resolveReleaseVersion(undefined, root)).toBe('1.47.461');
+    expect(resolveReleaseVersion('minor', root)).toBe('1.48.0');
+    expect(resolveReleaseVersion('major', root)).toBe('2.0.0');
+    expect(resolveReleaseVersion('1.50.0', root)).toBe('1.50.0');
+  });
+
+  it('bumps each part of the version', () => {
+    expect(bumpVersion('1.2.3')).toBe('1.2.4');
+    expect(bumpVersion('1.2.3', 'minor')).toBe('1.3.0');
+    expect(bumpVersion('1.2.3', 'major')).toBe('2.0.0');
+    expect(() => bumpVersion('x')).toThrow(/not semver/);
+  });
+
+  it('rejects a malformed version', async () => {
     await expect(
       main(['release', 'prepare', 'v1.2', '--dry-run']),
     ).rejects.toThrow(/Not a semver version: v1.2/);

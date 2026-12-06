@@ -116,7 +116,6 @@ const UNCATALOGUED = new Set<string>([
   '/chat/$slug',
   '/embed/u/$username/c/$slug',
   '/events',
-  '/help/$slug',
   '/help/governance',
   '/listen',
   '/listen/feed',

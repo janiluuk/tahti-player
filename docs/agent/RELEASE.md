@@ -22,7 +22,11 @@ pnpm release:prepare X.Y.Z
 git push origin player@X.Y.Z
 ```
 
-`pnpm tahti-ops release prepare X.Y.Z` does the same and checks that the tag is new first; `--dry-run` shows the steps, `--build` also builds the Tauri bundle locally.
+`pnpm tahti-ops release prepare ` does the same and checks that the tag is new first; `--dry-run` shows the steps, `--build` also builds the Tauri bundle locally.
+
+`pnpm tahti-ops release prepare` with no version releases the next patch after `packages/player/package.json`; `minor` or `major` pick the bump, an explicit `X.Y.Z` still works.
+
+Re-running a release in GitHub Actions never needs a typed tag: **Release Player** and **Android APK** run on the newest `player@X.Y.Z` tag when the `tag` field is left empty (`gh workflow run release-android.yml -R janiluuk/tahti-player -f publish=false`).
 
 `release:prepare` does everything that's needed for a release. Do not bump versions or edit any files by hand when preparing a release.
 

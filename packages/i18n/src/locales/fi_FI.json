@@ -6191,6 +6191,7 @@
     },
     "helpHub": {
       "hubHeading": "Miten voimme auttaa?",
+      "sendFeedback": "Lähetä palautetta",
       "guidesCount_one": "{{count}} opas",
       "guidesCount_other": "{{count}} opasta",
       "noMatchDescription": "Kokeile toista hakua hakusanan ”{{query}}” sijaan.",
@@ -7053,6 +7054,8 @@
       "add": "Lisää"
     },
     "studioCollectionMoreMenuStates": {
+      "markAsDjSet": "Merkitse DJ-settisarjaksi",
+      "markedAsDjSet": "“{{name}}” on nyt DJ-settisarja.",
       "makePublic": "Tee julkiseksi",
       "makePrivate": "Tee yksityiseksi",
       "deleting": "Poistetaan…",

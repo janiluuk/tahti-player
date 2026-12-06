@@ -2,7 +2,6 @@ import {
   ExternalLinkIcon,
   EyeIcon,
   EyeOffIcon,
-  ImageIcon,
   PlusIcon,
   Trash2Icon,
 } from 'lucide-react';
@@ -14,6 +13,7 @@ import {
   Dialog,
   EditIconButton,
   Input,
+  MediaArtwork,
   SaveButton,
   Textarea,
   ViewShell,
@@ -218,20 +218,17 @@ export function AdminNewsView() {
                           key={post.id}
                           className="flex flex-wrap items-start justify-between gap-3 py-3 first:pt-0 last:pb-0"
                         >
+                          {post.imageUrl ? (
+                            <MediaArtwork
+                              src={post.imageUrl}
+                              alt={t('admin:adminNews.includesImage')}
+                              seed={post.id}
+                              size="sm"
+                              className="shrink-0"
+                            />
+                          ) : null}
                           <div className="min-w-0 flex-1 basis-64">
                             <div className="flex items-center gap-2 font-medium">
-                              {post.imageUrl ? (
-                                <>
-                                  <ImageIcon
-                                    size={14}
-                                    aria-hidden
-                                    className="text-primary-strong"
-                                  />
-                                  <span className="sr-only">
-                                    {t('admin:adminNews.includesImage')}
-                                  </span>
-                                </>
-                              ) : null}
                               {post.linkUrl ? (
                                 <>
                                   <ExternalLinkIcon

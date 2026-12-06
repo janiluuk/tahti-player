@@ -167,15 +167,20 @@ Examples:
   },
   {
     path: ['release', 'prepare'],
-    usage: 'tahti-ops release prepare <version> [--build] [--dry-run]',
+    usage:
+      'tahti-ops release prepare [<version>|patch|minor|major] [--build] [--dry-run]',
     summary:
       'Bump the desktop version, update the metainfo, commit and tag player@<version>',
     details: `Runs packages/tools/src/prepare-release.mjs (same as pnpm release:prepare),
 then prints the push command. Pushing the tag starts release-player.yml.
+With no version it releases the next patch after packages/player/package.json;
+patch, minor or major pick the bump instead of a typed version.
   --build     Also build the Tauri bundle locally afterwards
   --dry-run   Print each step without running it
 
-Example:
+Examples:
+  tahti-ops release prepare --dry-run
+  tahti-ops release prepare minor
   tahti-ops release prepare 1.48.0 --dry-run`,
     passthrough: true,
     run: (_parsed, argv) => {

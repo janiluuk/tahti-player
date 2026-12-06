@@ -30,6 +30,9 @@ export const Default: Story = {
     );
     await expect(canvas.getByText('AGM date set for October')).toBeVisible();
     await expect(
+      canvas.getAllByRole('img', { name: 'Includes image' }).length,
+    ).toBeGreaterThan(0);
+    await expect(
       canvas.getAllByRole('button', { name: 'Unpublish' })[0],
     ).toBeVisible();
     await expect(

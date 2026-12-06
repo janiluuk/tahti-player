@@ -8,6 +8,7 @@ import {
   isForceMock,
   mockFallbackMeta,
 } from './mode';
+import { requestJson } from './request-json';
 import type {
   ReleaseCatalog,
   ReleaseCatalogPatch,
@@ -21,35 +22,6 @@ import type {
   SpotifyArtistProfile,
   SpotifyProfileStatus,
 } from './studio-types';
-
-async function requestJson<T>(
-  path: string,
-  init?: RequestInit,
-): Promise<{ data: T; status: number }> {
-  const { headers: initHeaders, ...rest } = init ?? {};
-  const res = await fetch(`${apiBase()}${path}`, {
-    credentials: 'include',
-    ...rest,
-    headers: {
-      Accept: 'application/json',
-      ...(rest.body ? { 'Content-Type': 'application/json' } : {}),
-      ...initHeaders,
-    },
-  });
-  if (!res.ok) {
-    let detail = `${path} → ${res.status}`;
-    try {
-      const body = (await res.json()) as { error?: string; message?: string };
-      if (body.error || body.message) {
-        detail = body.error ?? body.message ?? detail;
-      }
-    } catch {
-      // ignore
-    }
-    throw new Error(detail);
-  }
-  return { data: (await res.json()) as T, status: res.status };
-}
 
 async function requestText(
   path: string,

@@ -41,6 +41,14 @@ describe('HelpView', () => {
     );
   });
 
+  it('links the hub to the feedback form', async () => {
+    await renderWith(() => <HelpHubView />);
+    expect(screen.getByRole('link', { name: 'Send feedback' })).toHaveAttribute(
+      'href',
+      '/help/support',
+    );
+  });
+
   it('filters guides by search', async () => {
     await renderWith(() => <HelpHubView />);
     await userEvent.type(

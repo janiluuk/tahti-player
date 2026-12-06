@@ -123,7 +123,8 @@ repo. Needs the user's go-ahead before tahti-org work starts.
   held, and on a 401 retry once with the cookie session (`credentials:
   'include'`, no bearer). No refresh cookie (legacy session) falls through to
   the cookie path unchanged. Raw `fetch` allowlist shrink continues (next-50k
-  converted `api/discover.ts` to `requestJson`). Left: roll the flag on in
+  converted `api/discover.ts` to `requestJson`; next-50m moved `distribution`,
+  `user-media`, `announcements` and `rss-feed` onto it, allowlist 46 → 42 sites). Left: roll the flag on in
   beta, watch 401 rates, keep shrinking allowlisted cookie `fetch` sites,
   then default it on and remove the cookie path (see the drop flag below).
 

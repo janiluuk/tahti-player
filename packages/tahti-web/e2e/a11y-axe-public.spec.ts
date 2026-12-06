@@ -19,6 +19,8 @@ const PUBLIC_PAGES = {
   event: '/events/evt-mock-1',
   party: '/party/lp-mock-scheduled',
   embed: '/embed/r/dj-moonlight-release-2',
+  'help hub': '/help',
+  'help feedback': '/help/support',
 } as const;
 
 const THIRD_PARTY_EMBEDS = ['iframe[title="SoundCloud profile"]'];

@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.550',
+    version: '0.0.551',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'The Help hub has a Send feedback button at the top, so a question or idea for the board is one tap away instead of buried in a guide.',
           'Finnish news on Listen now says “Mitä täällä tapahtuu?”, and the open-doors post has a proper cover; a new post invites governing members.',
           'Coming-up event posters slide to the next one after twenty quiet seconds, so the banner keeps moving without you poking it.',
           'Tahti Radio shows the full track title when it fits, and gently scrolls long ones instead of chopping them off.',
@@ -179,6 +180,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'A playlist named like a set (“Sets”, “2026 sets”) gets a Mark as DJ set series choice in its ⋮ menu, so your recorded gigs move to the DJ sets tab in one click.',
           'Studio money and play counts follow your language (12,50 € in Finnish), and collection, stem, schedule and press-kit messages are translated.',
           'Studio speaks Finnish in more places: stem splitting, episode setup errors, distribution submit buttons, BPM and key limits, and stem and episode states (Ready, Waiting for approval) instead of raw codes; the income table no longer squeezes the description on a phone.',
           'The multitrack editor keeps mute and solo at full size; track gain opens from the dB value, so the controls are easy to hit on any screen.',
@@ -264,6 +266,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'Admin News shows each post’s cover as a small thumbnail, so you can see at a glance which posts still need a picture.',
           'Admin forms for elections, board terms, auditors and annual reports explain what is missing in Finnish too, and cron history, bulk edit and rotation notices are translated; the monitoring dashboard link wraps on a phone.',
           'Admin → Platform → Plugins shows the marketplace catalog next to discovery add-ons as a read-only list, so the board can see what is listed, installed or due an update without touching install controls.',
           'Admin → Storage shows a clear empty state when MinIO and R2 analytics tokens are not set yet, instead of a blank grid that looks broken.',

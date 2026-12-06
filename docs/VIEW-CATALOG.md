@@ -211,7 +211,8 @@ Every extracted Studio panel now has a story: the branding sections under `Tahti
 
 | View                          | Route                                     | File                         | Storybook | Candidate For              |
 | ----------------------------- | ----------------------------------------- | ---------------------------- | --------- | -------------------------- |
-| [Help Hub](#help-hub)         | `/help`                                   | `src/views/HelpView.tsx`     | Has Story | LegalDocShell, Card layout |
+| [Help Hub](#help-hub)         | `/help`                                   | `src/views/HelpView.tsx`     | Has Story | LegalDocShell, Card layout; header **Send feedback** opens `/help/support` |
+| Help article                  | `/help/$slug`                             | `src/views/HelpView.tsx` (`HelpArticleView`) | Has Story | `/help/support` hosts the feedback form (`SupportCenter`, admin Support inbox) |
 | [Legal / About](#legal-about) | `/about`, `/how-it-works`                 | `src/views/LegalView.tsx`    | Has Story (`LegalView.stories.tsx`) | PageHeader, LegalHubLinks |
 | For Artists                   | `/for-artists`                            | `src/views/ForArtistsView.tsx` | Has Story (`ForArtistsView.stories.tsx`) | PageHeader, LegalHubLinks |
 | [What Is It](#what-is-it)     | `/what-is-it`                             | `src/views/WhatIsItView.tsx` | Has Story | Marketing / For Artists    |

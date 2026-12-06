@@ -75,7 +75,8 @@ pnpm tahti-ops backup status --dry-run
 pnpm tahti-ops backup status
 
 # desktop release: bump, metainfo, commit, tag player@X (= pnpm release:prepare)
-pnpm tahti-ops release prepare 1.48.0 --dry-run
+pnpm tahti-ops release prepare --dry-run         # next patch after packages/player/package.json
+pnpm tahti-ops release prepare minor             # or major, or an explicit 1.48.0
 pnpm tahti-ops release prepare 1.48.0 --build   # also build the Tauri bundle locally
 
 # source file size guard (CI: pnpm check:file-size)

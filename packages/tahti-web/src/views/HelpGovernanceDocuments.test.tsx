@@ -13,6 +13,14 @@ import { HelpHubView } from './HelpView';
 vi.mock('@tanstack/react-router', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@tanstack/react-router')>()),
   Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
+  createLink:
+    (Component: React.ComponentType<Record<string, unknown>>) =>
+    (props: Record<string, unknown>) => {
+      const rest = { ...props };
+      delete rest.to;
+      delete rest.params;
+      return <Component {...rest} />;
+    },
   useNavigate: () => vi.fn(),
   useRouterState: () => '/governance/documents',
 }));

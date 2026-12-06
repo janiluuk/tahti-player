@@ -6191,6 +6191,7 @@
     },
     "helpHub": {
       "hubHeading": "How can we help?",
+      "sendFeedback": "Send feedback",
       "guidesCount_one": "{{count}} guide",
       "guidesCount_other": "{{count}} guides",
       "noMatchDescription": "Try another search instead of “{{query}}”.",
@@ -7053,6 +7054,8 @@
       "add": "Add"
     },
     "studioCollectionMoreMenuStates": {
+      "markAsDjSet": "Mark as DJ set series",
+      "markedAsDjSet": "“{{name}}” is now a DJ set series.",
       "makePublic": "Make public",
       "makePrivate": "Make private",
       "deleting": "Deleting…",
