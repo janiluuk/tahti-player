@@ -1179,7 +1179,9 @@
       "hubCoopCardDescription": "Hallitus, yhtiökokous, apurahat, vuosikertomukset, asiakirjat ja talous.",
       "hubPlatformCardDescription": "Lisäosat, kielet, toimittajat, tallennustila, streamit, koodausjono ja diagnostiikka.",
       "community": "Yhteisö",
-      "communityDescription": "Chatin määrä ja postin toimitus viimeisen vuorokauden ajalta."
+      "communityDescription": "Chatin määrä ja postin toimitus viimeisen vuorokauden ajalta.",
+      "plugins": "Lisäosakatalogi",
+      "pluginsDescription": "Vain lukuoikeus: markkinapaikan katalogi ja mitkä discovery-lisäosat tässä asennuksessa jo on."
     },
     "channelShare": {
       "title": "Jaa kanava",
@@ -10572,8 +10574,8 @@
       "sectionTitle": "Tuo DJ-ohjelmistosta",
       "sectionHint": "Tuo kappaleet, soittolistat (kansioista tulee ”Kansio / Soittolista” -nimiä), arviot, soittokerrat, BPM:t ja pikamerkit (tyhjiin paikkoihin A-H) Rekordboxista, Traktorista, Seratosta, Engine DJ:stä tai soittolistatiedostoista (M3U, PLS, Traktor, Rekordbox ja VirtualDJ). Näet, mitä tapahtuu, ennen kuin mitään kirjoitetaan, eikä saman viennin tuominen uudelleen muuta mitään.",
       "rekordboxTitle": "Tuo Rekordbox-kokoelma",
-      "rekordboxDescription": "Lukee Rekordbox-kokoelman viennin (File → Export Collection in xml format). Äänitiedostojasi ei muuteta, ja tiedostossa jo olevat tagit säilyvät.",
-      "rekordboxChoose": "Valitse Rekordbox-XML…",
+      "rekordboxDescription": "Lukee Rekordbox-kokoelman (Tiedosto → Vie kokoelma XML-muodossa) tai salaamattoman master.db / Pioneer Library -kansion. Äänitiedostoja ei muuteta, ja tiedostossa jo olevat tagit säilyvät.",
+      "rekordboxChoose": "Valitse Rekordbox XML tai master.db…",
       "traktorTitle": "Tuo Traktor-kokoelma",
       "traktorDescription": "Lukee Traktorin collection.nml-tiedoston (Documents/Native Instruments -kansion Traktor-kansiosta). Äänitiedostojasi ei muuteta, ja tiedostossa jo olevat tagit säilyvät.",
       "traktorChoose": "Valitse collection.nml…",

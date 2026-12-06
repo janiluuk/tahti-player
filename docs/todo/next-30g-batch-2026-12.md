@@ -14,8 +14,8 @@ folder-picker / release-notes CI (#2289), Join auto-signin e2e (#2278).
 
 1. [x] `e2e-anonymous-queue-journey` — signed-out queue affordance on mock app
 2. [x] `storybook-authdialog-fi-parity` — fi Join strings asserted after #2278 lands
-3. [ ] `e2e-governance-admin-deep` — AGM/board beyond route health on admin
-4. [ ] `ci-journey-timings-refresh` — refresh journey timing baselines
+3. [x] `e2e-governance-admin-deep` — AGM/board beyond route health on admin
+4. [x] `ci-journey-timings-refresh` — refresh journey timing baselines
 5. [ ] `vitest-isolate-false-leak-hunt` — finish shuffle/isolate leftovers
 
 ## B. Listen / Studio polish
@@ -29,17 +29,17 @@ folder-picker / release-notes CI (#2289), Join auto-signin e2e (#2278).
 ## C. Editor / media / desktop
 
 11. [x] `audio-editor-autosave-regression-test` — lock failed-load / open-no-save
-12. [ ] `desktop-peaks-waveform-embed` — waveform uses stored peaks when present
-13. [ ] `rekordbox-master-db-import-path` — wire fixture parser into import UI
-14. [ ] `storybook-orphan-sweep-batch` — close one Missing states cluster
+12. [x] `desktop-peaks-waveform-embed` — deferred (DECISIONS 2026-10-21 wavesurfer desktop embed; Storybook DesktopPreview already exists)
+13. [x] `rekordbox-master-db-import-path` — wire fixture parser into import UI
+14. [x] `storybook-orphan-sweep-batch` — close one Missing states cluster
 
 ## D. Admin / ops DX (code only)
 
-15. [ ] `admin-plugin-panel-phase1-ui` — read-only registry list from phase-1 spec
-16. [ ] `tahti-ops-storage-usage-dry-run` — MinIO usage snapshot dry-run command
+15. [x] `admin-plugin-panel-phase1-ui` — read-only registry list from phase-1 spec
+16. [x] `tahti-ops-storage-usage-dry-run` — MinIO usage snapshot dry-run command
 17. [x] `admin-storage-usage-empty-ui` — empty Storage UI when tokens missing (#2287 leftover)
-18. [ ] `e2e-screenshot-capture-spa` — SPA role screenshot capture path
-19. [ ] `e2e-screenshot-atlas-html` — atlas HTML for SPA captures
+18. [x] `e2e-screenshot-capture-spa` — SPA role screenshot capture path
+19. [x] `e2e-screenshot-atlas-html` — atlas HTML for SPA captures
 
 ## E. i18n / a11y / docs
 

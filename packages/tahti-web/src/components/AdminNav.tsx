@@ -90,6 +90,7 @@ const ADMIN_PAGE_KEYS = {
   '/admin/financial': 'adminPages.financial',
   '/admin/governance': 'adminPages.governance',
   '/admin/addons': 'adminPages.addons',
+  '/admin/plugins': 'adminPages.plugins',
   '/admin/status': 'adminPages.status',
   '/admin/vendors': 'adminPages.vendors',
   '/admin/encoding-queue': 'adminPages.encodingQueue',
@@ -136,6 +137,7 @@ export const ADMIN_PAGE_DESCRIPTION_KEYS = {
   '/admin/financial': 'adminPages.financialDescription',
   '/admin/governance': 'adminPages.governanceDescription',
   '/admin/addons': 'adminPages.addonsDescription',
+  '/admin/plugins': 'adminPages.pluginsDescription',
   '/admin/vendors': 'adminPages.vendorsDescription',
   '/admin/encoding-queue': 'adminPages.encodingQueueDescription',
   '/admin/i18n': 'adminPages.i18nDescription',
@@ -299,6 +301,14 @@ export const PRIMARY = [
       'Register and manage available listener, artist, and admin add-ons.',
   },
   {
+    to: '/admin/plugins',
+    label: 'Plugins',
+    Icon: BlocksIcon,
+    icon: <BlocksIcon size={16} aria-hidden />,
+    description:
+      'Read-only marketplace catalog and which discovery add-ons this install has.',
+  },
+  {
     to: '/admin/diagnostics',
     label: 'Diagnostics',
     Icon: StethoscopeIcon,
@@ -432,6 +442,7 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
     items: pages([
       '/admin/hubs/platform',
       '/admin/addons',
+      '/admin/plugins',
       '/admin/i18n',
       '/admin/vendors',
       '/admin/storage',

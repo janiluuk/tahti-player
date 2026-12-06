@@ -28,6 +28,7 @@ import {
   AdminModerationView,
   AdminNewsView,
   AdminOrphanPagesView,
+  AdminPluginsView,
   AdminRadioView,
   AdminSelectsView,
   AdminStorageUserView,
@@ -405,6 +406,12 @@ export const adminAddonsRoute = createRoute({
     ...(search.tab === 'review' ? { tab: 'review' as const } : {}),
   }),
   component: AdminAddonsView,
+});
+
+export const adminPluginsRoute = createRoute({
+  getParentRoute: () => appLayoutRoute,
+  path: '/admin/plugins',
+  component: AdminPluginsView,
 });
 
 /** Old path — disco widgets are now called add-ons. */

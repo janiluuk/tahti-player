@@ -1179,7 +1179,9 @@
       "diagnosticsDescription": "Logs, orphan pages, the screen atlas, and a test notification sender.",
       "hubContentCardDescription": "News, announcements, Selects, top lists, radio, venues, artwork presets and the catalog.",
       "hubCoopCardDescription": "Board, AGM, grants, annual reports, records and finances.",
-      "hubPlatformCardDescription": "Add-ons, languages, vendors, storage, streams, the encoding queue and diagnostics."
+      "hubPlatformCardDescription": "Add-ons, languages, vendors, storage, streams, the encoding queue and diagnostics.",
+      "plugins": "Plugins",
+      "pluginsDescription": "Read-only marketplace catalog and which discovery add-ons this install has."
     },
     "channelShare": {
       "title": "Share channel",
@@ -10572,8 +10574,8 @@
       "sectionTitle": "Import from DJ software",
       "sectionHint": "Brings in tracks, playlists (folders become “Folder / Playlist” names), ratings, play counts, BPM and hot cues (into empty pads A-H) from Rekordbox, Traktor, Serato, Engine DJ, or playlist files (M3U, PLS, Traktor, Rekordbox and VirtualDJ). You see what will happen before anything is written, and running it again on the same export changes nothing.",
       "rekordboxTitle": "Import Rekordbox collection",
-      "rekordboxDescription": "Reads a Rekordbox collection export (File → Export Collection in xml format). Your audio files are not changed, and tags already in a file are kept.",
-      "rekordboxChoose": "Choose Rekordbox XML…",
+      "rekordboxDescription": "Reads a Rekordbox collection export (File → Export Collection in XML) or an unencrypted master.db / Pioneer Library folder. Your audio files are not changed, and tags already in a file are kept.",
+      "rekordboxChoose": "Choose Rekordbox XML or master.db…",
       "traktorTitle": "Import Traktor collection",
       "traktorDescription": "Reads Traktor's collection.nml (in the Traktor folder under Documents/Native Instruments). Your audio files are not changed, and tags already in a file are kept.",
       "traktorChoose": "Choose collection.nml…",

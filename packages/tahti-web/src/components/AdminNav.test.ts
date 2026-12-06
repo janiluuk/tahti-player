@@ -73,6 +73,7 @@ describe('AdminNav section coverage', () => {
       (item) => item.to,
     );
     expect(platform).toContain('/admin/addons');
+    expect(platform).toContain('/admin/plugins');
     expect(platform).toContain('/admin/diagnostics');
     expect(platform).not.toContain('/admin/logs');
     expect(platform).not.toContain('/admin/map');

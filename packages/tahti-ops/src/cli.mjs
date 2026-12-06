@@ -23,6 +23,7 @@ import {
   LINE_LIMIT,
   runCheckSize,
 } from './commands/check-size.mjs';
+import { runCheckStorageUsage } from './commands/check-storage-usage.mjs';
 import { runCiDigest } from './commands/ci-digest.mjs';
 import { deployTargets, runDeploy } from './commands/deploy.mjs';
 import { desktopModes, runDesktop } from './commands/desktop.mjs';
@@ -531,6 +532,21 @@ any check failed. Distinct from \`check prod\` (Mixcloud / backup crons).
     },
     run: ({ values }) =>
       runCheckProdReadiness({ dryRun: Boolean(values['dry-run']) }),
+  },
+  {
+    path: ['check', 'storage-usage'],
+    usage: 'tahti-ops check storage-usage [--dry-run]',
+    summary:
+      'Plan or fetch Admin Storage usage (MinIO + R2) for the board Storage page',
+    details: `Dry-run prints the GET /api/admin/storage/usage plan. A live run needs
+board auth via TAHTI_API_TOKEN (Bearer) and optional TAHTI_API_BASE.
+
+  --dry-run   Print the request plan without calling the API`,
+    options: {
+      'dry-run': { type: 'boolean', default: false },
+    },
+    run: ({ values }) =>
+      runCheckStorageUsage([], { dryRun: Boolean(values['dry-run']) }),
   },
   {
     path: ['check', 'mail-dns'],

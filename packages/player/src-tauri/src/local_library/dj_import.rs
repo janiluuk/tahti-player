@@ -63,6 +63,10 @@ pub(super) fn read_library(format: LibraryFormat, source: &Path) -> Result<XmlLi
     if format == LibraryFormat::Dj(DjFormat::Playlists) {
         return playlist_files::read_library(source);
     }
+    if format == LibraryFormat::Dj(DjFormat::Rekordbox) && rekordbox_db::looks_like_rekordbox_db(source)
+    {
+        return rekordbox_db::read_library(source);
+    }
     let file = std::fs::File::open(source).map_err(|e| format!("Could not read the file: {e}"))?;
     let reader = std::io::BufReader::with_capacity(1 << 16, file);
     match format {
@@ -131,7 +135,7 @@ pub async fn library_dj_pick(
         let dialog = dialog_app.dialog().file();
         let picked = match format {
             DjFormat::Rekordbox => dialog
-                .add_filter("Rekordbox collection", &["xml"])
+                .add_filter("Rekordbox collection", &["xml", "db"])
                 .blocking_pick_file(),
             DjFormat::Traktor => dialog
                 .add_filter("Traktor collection", &["nml"])

@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.536',
+    version: '0.0.537',
     sections: [
       {
         id: 'listen',
@@ -217,6 +217,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'desktop',
         label: 'Desktop',
         highlights: [
+          'Library Settings can import an unencrypted Rekordbox master.db (or a Pioneer Library folder that contains one), not only the XML collection export.',
           'Settings → Library can import an Engine DJ library (the Engine Library folder), alongside playlist files from Native Instruments through Pioneer. Artist, album and folder browse lists stay light when you have hundreds of groups, and saved loops wrap more tightly to the playhead.',
           'Settings → Library can import playlist files from Native Instruments through Pioneer: M3U, PLS, a Traktor collection, a Rekordbox XML export, and VirtualDJ playlists, including a whole folder with its subfolders. The desktop library list also asks for the next page and the total at the same time, so a large library stays responsive while you scroll.',
         ],
@@ -225,6 +226,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'Admin → Platform → Plugins shows the marketplace catalog next to discovery add-ons as a read-only list, so the board can see what is listed, installed or due an update without touching install controls.',
           'Admin → Storage shows a clear empty state when MinIO and R2 analytics tokens are not set yet, instead of a blank grid that looks broken.',
           'Admin → Storage shows how much space, traffic and requests each storage backend uses: our own media servers (cdn.tahti.live and tahti.local) and Cloudflare R2 with 30 days of requests and an estimated monthly bill, so the board can watch costs and disk room before they become a problem.',
           'Admin → Inbox opens on Mail: the board can read and reply to the shared support mailbox (hello@, support@ and the other contact aliases) without leaving Tahti.',

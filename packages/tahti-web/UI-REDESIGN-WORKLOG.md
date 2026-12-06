@@ -1,3 +1,10 @@
+## 2026-12-06 — Next 30g batch 3 (0.0.537)
+
+Admin Plugins read-only panel, Rekordbox master.db import path, journey
+timings refresh, AGM motion assert, ChannelBlocks Empty play, tahti-ops
+check storage-usage dry-run. Screenshot SPA capture/atlas already present;
+desktop peaks embed stays deferred per wavesurfer decision.
+
 ## 2026-12-06 — Next 30g batch 2 (0.0.536)
 
 Studio Tracks URL keeps status / visibility / pinned with search and genre.

@@ -18,6 +18,14 @@ test('board: AGM agenda gets a new item and a meeting record is created', async 
   await open(page, '/admin/governance/agm');
   const main = page.getByRole('main');
 
+  await expect(
+    main.getByRole('heading', { level: 1, name: 'AGM' }),
+  ).toBeVisible();
+  await expect(main.getByText('Adopt updated code of conduct')).toBeVisible();
+  await expect(
+    main.getByText('Raise fan-sub artist payout share to 92%'),
+  ).toBeVisible();
+
   await main.getByRole('button', { name: 'Add agenda item' }).click();
   const field = main.getByLabel('Agenda item 11');
   await field.fill('Membership fee for 2027');
