@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { i18n, useTranslation, type ParseKeys } from '@tahti-player/i18n';
 import { Button, Dialog, Input, Loader, Tooltip } from '@tahti-player/ui';
 
+import { formatNumber } from '../lib/locale';
 import {
   TRACK_COLORS,
   type NativeUserDataSnapshot,
@@ -139,7 +140,7 @@ export function TrackOrganizeDialog({
     void run(
       t('trackOrganizeDialogBatch30.taggedTracks', {
         count: ids.length,
-        n: ids.length.toLocaleString('en-US'),
+        n: formatNumber(ids.length),
         tag: trimmed,
       }),
       () => library.catalog.addTag(ids, trimmed),
@@ -159,7 +160,7 @@ export function TrackOrganizeDialog({
       <Dialog.Description>
         {t('trackOrganizeDialogBatch30.description', {
           count: ids.length,
-          n: ids.length.toLocaleString('en-US'),
+          n: formatNumber(ids.length),
         })}
       </Dialog.Description>
       {!data ? (
@@ -199,7 +200,7 @@ export function TrackOrganizeDialog({
                       void run(
                         t('trackOrganizeDialogBatch30.ratedTracks', {
                           count: ids.length,
-                          n: ids.length.toLocaleString('en-US'),
+                          n: formatNumber(ids.length),
                           stars,
                         }),
                         () => library.catalog.setRating(ids, stars),
@@ -226,7 +227,7 @@ export function TrackOrganizeDialog({
                   void run(
                     t('trackOrganizeDialogBatch30.clearedRating', {
                       count: ids.length,
-                      n: ids.length.toLocaleString('en-US'),
+                      n: formatNumber(ids.length),
                     }),
                     () => library.catalog.setRating(ids, 0),
                   )
@@ -257,7 +258,7 @@ export function TrackOrganizeDialog({
                     void run(
                       t('trackOrganizeDialogBatch30.labeledTracks', {
                         count: ids.length,
-                        n: ids.length.toLocaleString('en-US'),
+                        n: formatNumber(ids.length),
                         color: t(COLOR_NAME[color]),
                       }),
                       () => library.catalog.setColor(ids, color),
@@ -280,7 +281,7 @@ export function TrackOrganizeDialog({
                   void run(
                     t('trackOrganizeDialogBatch30.removedLabel', {
                       count: ids.length,
-                      n: ids.length.toLocaleString('en-US'),
+                      n: formatNumber(ids.length),
                     }),
                     () => library.catalog.setColor(ids, ''),
                   )
@@ -316,7 +317,7 @@ export function TrackOrganizeDialog({
                     void run(
                       t('trackOrganizeDialogBatch30.removedTag', {
                         count: ids.length,
-                        n: ids.length.toLocaleString('en-US'),
+                        n: formatNumber(ids.length),
                         tag: name,
                       }),
                       () => library.catalog.removeTag(ids, name),

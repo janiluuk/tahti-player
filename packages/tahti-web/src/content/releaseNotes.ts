@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.542',
+    version: '0.0.544',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Event photos show a soft loading shimmer instead of popping in empty, so Discover, the Coming up row and event pages feel steadier while covers load.',
           'When something fails without a reason from the server, the message now reads in your language too, and the green room, blocked accounts, queue restore, star ratings and image descriptions are in Finnish.',
           'Discover’s own language pack loads with Discover, so Listen and Studio first paint stay lighter while Finnish stays in step.',
           "An artist's Popular tracks show which songs are in Tahti's top lists again, so a charting track is obvious on their page.",

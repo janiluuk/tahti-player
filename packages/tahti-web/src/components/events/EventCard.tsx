@@ -11,6 +11,7 @@ import {
   formatScheduleWindow,
 } from '../../lib/scheduleTime';
 import { useRememberEventRow } from './EventBrowseRow';
+import { EventImageLoading } from './EventImageLoading';
 import { EventParticipantChips } from './EventParticipantChips';
 import { EventStatusBadge } from './EventStatusBadge';
 
@@ -72,6 +73,7 @@ export function EventCard({
         seed={event.id}
         size="thumb"
         className="size-20 shrink-0 rounded-md"
+        loadingPlaceholder={<EventImageLoading />}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <div className="flex flex-wrap items-center gap-2">

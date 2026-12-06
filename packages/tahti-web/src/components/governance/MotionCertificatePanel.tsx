@@ -9,6 +9,7 @@ import {
   type MotionCertificate,
   type MotionTally,
 } from '../../api/governance-motion-certificate';
+import { webT } from '../../lib/webT';
 import { ListingDate } from '../ListingDate';
 import { GovernancePanel } from './GovernancePanel';
 import { MotionResultCorrectionForm } from './MotionResultCorrectionForm';
@@ -90,7 +91,9 @@ export function MotionCertificatePanel({
                 <ListingDate value={correction.createdAt} />
               </span>
               {correction.tally ? ` · ${tallyText(correction.tally)}` : ''}
-              {correction.matchesRecord ? '' : ' · does not chain'}
+              {correction.matchesRecord
+                ? ''
+                : ` · ${webT()('jsxText30k.doesNotChain')}`}
               <p className="text-foreground-secondary">{correction.note}</p>
             </li>
           ))}

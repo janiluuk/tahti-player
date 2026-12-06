@@ -1,3 +1,9 @@
+## 2026-12-06 — Next 30k: event image shimmer, contrast, android keystore check (0.0.544)
+
+MediaArtwork `loadingPlaceholder` + event Skeleton shimmer; light-mode LogViewer /
+social-icon contrast; Android release workflow fails fast when the keystore
+secrets do not open. Finland region filter deferred.
+
 ## 2026-12-06 — Next 30j: API errors, smart playlists, locale numbers (0.0.541)
 
 Code-scan batch: API fallback errors, smart playlist vocabulary, `formatNumber`/`formatEuros`, and the remaining English built in JSX text or variable-first templates now read from en/fi keys. See HISTORY.

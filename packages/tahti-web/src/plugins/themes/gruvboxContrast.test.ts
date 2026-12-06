@@ -48,4 +48,30 @@ describe('Gruvbox contrast', () => {
       contrast(light['primary-foreground'], light.primary),
     ).toBeGreaterThanOrEqual(4.5);
   });
+
+  it('keeps secondary text at AA on the dark page and raised panels', () => {
+    for (const surface of [dark.background, dark['background-secondary']]) {
+      expect(
+        contrast(dark['foreground-secondary'], surface),
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it.each(['green', 'yellow', 'purple', 'blue', 'orange', 'cyan', 'red'])(
+    'keeps the %s accent readable as text on dark raised panels',
+    (accent) => {
+      expect(
+        contrast(dark[`accent-${accent}`], dark['background-secondary']),
+      ).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+
+  it('keeps light secondary text at AA on raised panels', () => {
+    const light = GRUVBOX_THEME.vars;
+    for (const surface of [light.background, light['background-secondary']]) {
+      expect(
+        contrast(light['foreground-secondary'], surface),
+      ).toBeGreaterThanOrEqual(5);
+    }
+  });
 });

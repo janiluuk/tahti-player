@@ -1,5 +1,6 @@
 import { stationNowPlayingSource } from '../../content/radioStations';
 import { useStationNowPlaying } from '../../hooks/useStationNowPlaying';
+import { webT } from '../../lib/webT';
 
 export function StationCardSubtitle({
   source,
@@ -16,7 +17,7 @@ export function StationCardSubtitle({
     return (
       <span className="flex flex-col gap-0.5">
         <span className="text-accent-green-strong text-[0.65rem] font-semibold tracking-wide uppercase sm:hidden">
-          Now
+          {webT()('jsxText30k.now')}
         </span>
         <span className="text-foreground-secondary line-clamp-2 sm:line-clamp-1">
           {nowPlaying}

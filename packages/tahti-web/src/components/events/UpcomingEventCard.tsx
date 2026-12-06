@@ -7,6 +7,7 @@ import type { UpcomingEvent } from '../../api/upcoming-events';
 import { eventHostLabel } from '../../lib/eventSource';
 import { formatScheduleWindow } from '../../lib/scheduleTime';
 import { useRememberEventRow } from './EventBrowseRow';
+import { EventImageLoading } from './EventImageLoading';
 
 export function upcomingEventPlace(event: UpcomingEvent): string {
   const name = event.venue?.name ?? event.place;
@@ -33,6 +34,7 @@ export function UpcomingEventCard({ event }: { event: UpcomingEvent }) {
           src={event.imageUrl ?? event.avatarUrl ?? undefined}
           alt=""
           seed={event.id}
+          loadingPlaceholder={<EventImageLoading />}
         />
       }
       itemName={event.title}

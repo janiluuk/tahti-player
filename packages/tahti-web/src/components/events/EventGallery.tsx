@@ -5,6 +5,7 @@ import { Button, MediaArtwork } from '@tahti-player/ui';
 
 import type { ArtistEventGalleryImage } from '../../api/events';
 import { ImageLightbox } from '../ImageLightbox';
+import { EventImageLoading } from './EventImageLoading';
 
 /** Event page photo grid; a thumbnail opens the full-screen slideshow. */
 export function EventGallery({
@@ -66,7 +67,7 @@ export function EventGallery({
                   }
                   seed={`${seed}-gallery-${index}`}
                   size="fill"
-                  imageReveal={false}
+                  loadingPlaceholder={<EventImageLoading />}
                 />
               </Button>
               {image.caption ? (

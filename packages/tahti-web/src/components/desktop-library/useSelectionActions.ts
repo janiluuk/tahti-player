@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { i18n } from '@tahti-player/i18n';
 
 import type { TahtiPlayable } from '../../api/types';
+import { formatNumber } from '../../lib/locale';
 import type {
   NativeFacetFilter,
   NativeFacetGroup,
@@ -12,6 +13,7 @@ import type {
   TahtiNativeLibrary,
 } from '../../lib/nativeLibrary';
 import { preparePlayables } from '../../lib/nativePlayback';
+import { webT } from '../../lib/webT';
 import { usePlayerStore } from '../../stores/playerStore';
 import { runAnalysis } from '../LocalLibraryAnalysis';
 import { facetTitle, type BrowseKind } from '../LocalLibraryBrowse';
@@ -148,9 +150,10 @@ export function useSelectionActions({
     runSelectionAction((playables) => {
       playNextMany(playables);
       toast.success(
-        playables.length === 1
-          ? 'Playing 1 track next.'
-          : `Playing ${playables.length.toLocaleString('en-US')} tracks next.`,
+        webT()('desktopLib30k.playingNext', {
+          count: playables.length,
+          n: formatNumber(playables.length),
+        }),
       );
     });
   const queueSelection = () =>
@@ -162,15 +165,15 @@ export function useSelectionActions({
     (await orderedIds(scope)) ?? [];
   const addSelectionToPlaylist = () =>
     setAddToPlaylist({
-      summary:
-        selectedIds.size === 1
-          ? '1 selected track'
-          : `${selectedIds.size.toLocaleString('en-US')} selected tracks`,
+      summary: webT()('desktopLib30k.selectedTracks', {
+        count: selectedIds.size,
+        n: formatNumber(selectedIds.size),
+      }),
       resolve: idsFor('selected'),
     });
   const addAllToPlaylist = () =>
     setAddToPlaylist({
-      summary: `All ${total.toLocaleString('en-US')} tracks matching the current view`,
+      summary: webT()('desktopLib30k.allMatching', { n: formatNumber(total) }),
       resolve: idsFor('all'),
     });
   const addGroupToPlaylist = (group: NativeFacetGroup) => {
@@ -179,7 +182,11 @@ export function useSelectionActions({
     }
     const kind = browseKind;
     setAddToPlaylist({
-      summary: `${group.trackCount.toLocaleString('en-US')} tracks from “${facetTitle(kind, group)}”`,
+      summary: webT()('desktopLib30k.groupTracks', {
+        count: group.trackCount,
+        n: formatNumber(group.trackCount),
+        name: facetTitle(kind, group),
+      }),
       resolve: () =>
         library.matchingIds(
           '',

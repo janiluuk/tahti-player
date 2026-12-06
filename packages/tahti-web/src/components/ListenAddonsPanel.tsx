@@ -24,6 +24,7 @@ import {
   type HearthisSet,
 } from '../content/listenerWidgets';
 import { isHttpUrl } from '../lib/parseRss';
+import { webT } from '../lib/webT';
 import {
   NEWS_WIDGET_TYPE_ID,
   useListenerWidgetsStore,
@@ -328,7 +329,7 @@ export function ListenAddonsPanel({
                           'listen:listenAddonsPanelStates.uninstallFavorites',
                         )}
                       >
-                        Uninstall
+                        {webT()('jsxText30k.uninstall')}
                       </Button>
                     ) : null}
                     {gear}
@@ -372,7 +373,7 @@ export function ListenAddonsPanel({
                           'listen:listenAddonsPanelStates.uninstallNews',
                         )}
                       >
-                        Uninstall
+                        {webT()('jsxText30k.uninstall')}
                       </Button>
                     ) : null}
                     {gear}

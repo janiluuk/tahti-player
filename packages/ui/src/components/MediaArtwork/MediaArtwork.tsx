@@ -113,6 +113,7 @@ export type MediaArtworkProps = {
   className?: string;
   imageReveal?: boolean;
   placeholder?: ReactNode;
+  loadingPlaceholder?: ReactNode;
   /** CSS `background` for the no-image state, e.g. an artist's avatar
    * theme (`#22D3EE` or a `linear-gradient(...)`). */
   fallbackBackground?: string | null;
@@ -213,6 +214,7 @@ export const MediaArtwork: FC<MediaArtworkProps> = ({
   fit = 'cover',
   className,
   imageReveal = true,
+  loadingPlaceholder,
   placeholder,
   fallbackBackground,
   onPlay,
@@ -427,6 +429,7 @@ export const MediaArtwork: FC<MediaArtworkProps> = ({
               fit === 'contain' ? 'object-contain' : 'object-cover',
             )}
             placeholder={
+              loadingPlaceholder ??
               placeholder ?? (
                 <CassetteTape
                   size={48}

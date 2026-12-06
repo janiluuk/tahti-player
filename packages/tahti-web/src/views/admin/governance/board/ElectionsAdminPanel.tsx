@@ -229,7 +229,7 @@ export function ElectionsAdminPanel() {
                     count: election.seats,
                   })}
                   {election.nominationsCloseAt
-                    ? ` · nominations close ${numericDay(election.nominationsCloseAt)}`
+                    ? ` · ${adminT()('admin:adminBatch30k.nominationsClose', { date: numericDay(election.nominationsCloseAt) })}`
                     : ''}
                   {election.cancelReason ? ` · ${election.cancelReason}` : ''}
                 </p>

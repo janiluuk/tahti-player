@@ -573,7 +573,7 @@ export function RadioScheduleView() {
                             'border-border inline-block h-8 rounded-none border-r border-b px-1.5 text-left text-[11px] whitespace-normal transition-colors active:scale-100 disabled:opacity-100',
                             booking
                               ? booking.isMine
-                                ? 'bg-primary/25 text-primary-strong hover:bg-primary/35 font-semibold'
+                                ? 'bg-primary/25 text-foreground hover:bg-primary/35 font-semibold'
                                 : booking.showType === 'TALK'
                                   ? 'bg-accent-blue/20 text-accent-blue-strong cursor-default'
                                   : 'bg-accent-purple/20 text-accent-purple-strong cursor-default'

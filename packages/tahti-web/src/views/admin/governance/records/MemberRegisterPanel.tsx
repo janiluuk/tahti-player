@@ -9,6 +9,7 @@ import {
 } from '../../../../api/admin/admin-member-register';
 import { ListingDate } from '../../../../components/ListingDate';
 import { PageEmpty, PageError } from '../../../../components/PageStates';
+import { adminT } from '../../../../lib/webT';
 import { CollapsibleRecord } from '../tabs/MeetingRecordPanels';
 
 const STATUS_COLORS: Record<string, 'green' | 'yellow' | 'red' | 'secondary'> =
@@ -126,7 +127,7 @@ export function MemberRegisterPanel() {
                       @{row.username}
                       {row.memberSince ? (
                         <>
-                          {' · since '}
+                          {` · ${adminT()('admin:adminBatch30k.memberSince')} `}
                           <ListingDate value={row.memberSince} />
                         </>
                       ) : null}

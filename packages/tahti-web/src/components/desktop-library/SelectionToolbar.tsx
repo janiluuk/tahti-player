@@ -12,6 +12,8 @@ import {
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, Loader } from '@tahti-player/ui';
 
+import { webT } from '../../lib/webT';
+
 type Props = {
   /** Number of selected rows; the toolbar acts on the whole view when 0. */
   selectedCount: number;
@@ -93,7 +95,7 @@ export function SelectionToolbar({
         ) : (
           <PlayIcon size={14} aria-hidden />
         )}
-        Play
+        {webT()('jsxText30k.play')}
       </Button>
       <Button
         size="sm"
@@ -153,7 +155,7 @@ export function SelectionToolbar({
         ) : (
           <ActivityIcon size={14} aria-hidden />
         )}
-        Analyze
+        {webT()('jsxText30k.analyze')}
       </Button>
       <Button
         className="gap-1.5"

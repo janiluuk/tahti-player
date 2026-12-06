@@ -35,3 +35,12 @@ Fixed by #2283 (desktop-only code gated).
 
 - [ ] User: re-enter the matching keystore password secret (or, if the password is lost, replace all four secrets with a new keystore: that changes the signing key, fine before any public APK).
 - [ ] Rerun **Android APK** with `publish=false`.
+
+## 2026-12-06 follow-up
+
+Still red (user asked to fix it). A new password is in the local repo-root `.env` (`ANDROID_KEYSTORE_PASSWORD`, kept out of git via `.git/info/exclude`) but no keystore was made with it yet. Path to green, per the 2026-12-05 decision:
+
+- [ ] `keytool -genkeypair -v -storetype PKCS12 -keystore tahti-release.jks -alias tahti -keyalg RSA -keysize 4096 -validity 10000 -storepass "$ANDROID_KEYSTORE_PASSWORD" -keypass "$ANDROID_KEYSTORE_PASSWORD" -dname "CN=Tahti"`; user keeps a backup of the `.jks`.
+- [ ] Replace all four secrets from that one source: `base64 -w0 tahti-release.jks | gh secret set ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` and `ANDROID_KEY_PASSWORD` (same value), `ANDROID_KEY_ALIAS=tahti`.
+Shipped in Next 30k: the workflow checks the keystore opens (`keytool -list`) right after decoding it, so a mismatch fails in seconds instead of after the 29-minute build.
+- [ ] `android-actions/setup-android@v3` runs on deprecated Node 20; bump when a Node 24 release exists.

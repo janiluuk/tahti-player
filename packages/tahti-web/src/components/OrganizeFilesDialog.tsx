@@ -13,6 +13,7 @@ import {
   Tooltip,
 } from '@tahti-player/ui';
 
+import { formatNumber } from '../lib/locale';
 import type {
   NativeOrganizeOptions,
   NativeOrganizePlan,
@@ -22,7 +23,7 @@ import type {
 } from '../lib/nativeLibrary';
 import { ConfirmDialog } from './ConfirmDialog';
 
-const n = (value: number) => value.toLocaleString('en-US');
+const n = (value: number) => formatNumber(value);
 
 const TEMPLATE_TOKENS =
   '{artist}, {albumArtist}, {album}, {title}, {track}, {disc}, {year}, {genre}';

@@ -53,7 +53,7 @@ export function NewsFeedSuggestions({
                     ) : (
                       <>
                         <PlusIcon size={14} aria-hidden className="mr-1" />
-                        Add
+                        {webT()('jsxText30k.add')}
                       </>
                     )}
                   </Button>

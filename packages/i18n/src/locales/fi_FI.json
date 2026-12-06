@@ -10676,9 +10676,9 @@
     "greenRoom30j": {
       "preShowPreview": "{{name}}: esikatselu ennen lähetystä",
       "inviteOnly": "Vain kutsutuille: esikatselu ennen lähetystä",
-      "notOpened": "{{name}} ei ole vielä avannut tämän lähetyksen odotushuonetta.",
+      "notOpened": "{{name}} ei ole vielä avannut tämän lähetyksen green roomia.",
       "nowLive": "{{name}} on nyt suorana — lähetys on siirtynyt julkiselle kanavalle.",
-      "previewTitle": "{{name}} — odotushuoneen esikatselu"
+      "previewTitle": "{{name}} — green roomin esikatselu"
     },
     "imageAlts30j": {
       "thumbnail": "{{name}}: pikkukuva",
@@ -10749,6 +10749,37 @@
       "couldNotRefreshList": "Listaa ei voitu päivittää: {{message}}",
       "featureRequestsGated": "Ominaisuustoiveet ovat Tahti ry:n aktiivisille jäsenille. Kirjautunut käyttäjänä @{{username}}.",
       "radioStationSuggestions": "Radioasemaehdotukset"
+    },
+    "jsxText30k": {
+      "and": "ja",
+      "save": "Tallenna",
+      "overlayCover": "peittokuvan kansi",
+      "uninstall": "Poista asennus",
+      "add": "Lisää",
+      "onPage": "sivulla",
+      "play": "Toista",
+      "analyze": "Analysoi",
+      "now": "Nyt",
+      "doesNotChain": "ei ketjuunnu"
+    },
+    "desktopLib30k": {
+      "tracks_one": "{{n}} kappale",
+      "tracks_other": "{{n}} kappaletta",
+      "noEmbeddedPicture": "{{tracks}}: ei upotettua kuvaa.",
+      "cacheFull": "{{tracks}} ohitettiin, koska kansikuvavälimuisti on täynnä.",
+      "cancel": "Peruuta",
+      "couldNotFindArtwork": "Puuttuvien kansikuvien haku epäonnistui.",
+      "couldNotLoadSet": "Setin lataus epäonnistui: {{reason}}",
+      "removedTitle": "“{{title}}” poistettiin kirjastosta.",
+      "removedTracks_one": "{{n}} kappale poistettiin kirjastosta.",
+      "removedTracks_other": "{{n}} kappaletta poistettiin kirjastosta.",
+      "playingNext_one": "{{n}} kappale soi seuraavaksi.",
+      "playingNext_other": "{{n}} kappaletta soi seuraavaksi.",
+      "selectedTracks_one": "{{n}} valittu kappale",
+      "selectedTracks_other": "{{n}} valittua kappaletta",
+      "allMatching": "Kaikki {{n}} nykyiseen näkymään sopivaa kappaletta",
+      "groupTracks_one": "{{n}} kappale: “{{name}}”",
+      "groupTracks_other": "{{n}} kappaletta: “{{name}}”"
     }
   },
   "studioEditor": {

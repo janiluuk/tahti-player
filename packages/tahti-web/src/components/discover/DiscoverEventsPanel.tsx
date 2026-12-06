@@ -12,6 +12,7 @@ import { useAuthModalStore } from '../../stores/authModalStore';
 import { useAuthStore } from '../../stores/authStore';
 import { EventBrowseRow, useRememberEventRow } from '../events/EventBrowseRow';
 import { EventCalendar } from '../events/EventCalendar';
+import { EventImageLoading } from '../events/EventImageLoading';
 import { upcomingEventPlace } from '../events/UpcomingEventCard';
 import { PageEmpty, PageError, PageLoading } from '../PageStates';
 import { DiscoverEventsFilterBar } from './DiscoverEventsFilterBar';
@@ -43,7 +44,7 @@ export function DiscoverEventCard({
           src={event.imageUrl}
           alt=""
           seed={event.id}
-          imageReveal={false}
+          loadingPlaceholder={<EventImageLoading />}
         />
         {past ? (
           <Badge

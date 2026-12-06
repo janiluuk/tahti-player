@@ -108,6 +108,16 @@ jobs:
           node -e 'const fs = require("node:fs"); const path = require("node:path"); fs.writeFileSync(path.join(process.env.RUNNER_TEMP, "tahti-android-release.jks"), Buffer.from(process.env.ANDROID_KEYSTORE_BASE64, "base64"), { mode: 0o600 })'
           echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/tahti-android-release.jks" >> "$GITHUB_ENV"
 
+      - name: Check the keystore opens
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if ! keytool -list -keystore "$ANDROID_KEYSTORE_PATH" -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" > /dev/null; then
+            echo "::error::ANDROID_KEYSTORE_PASSWORD or ANDROID_KEY_ALIAS does not open the keystore in ANDROID_KEYSTORE_BASE64. Set all four secrets from the same keystore (docs/todo/android-apk-keystore-run.md)."
+            exit 1
+          fi
+
       - name: Build, sign and verify APK
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}

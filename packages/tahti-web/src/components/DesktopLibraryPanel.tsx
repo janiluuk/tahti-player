@@ -6,6 +6,7 @@ import { i18n, useTranslation } from '@tahti-player/i18n';
 import { EmptyState } from '@tahti-player/ui';
 
 import { usePersistedCatalogTable } from '../hooks/usePersistedCatalogTable';
+import { formatNumber } from '../lib/locale';
 import {
   flushViewState,
   loadViewState,
@@ -25,6 +26,7 @@ import {
   type NativeLibraryTrack,
   type NativeTrackFilters,
 } from '../lib/nativeLibrary';
+import { webT } from '../lib/webT';
 import { DesktopLibraryContent } from './desktop-library/DesktopLibraryContent';
 import { DesktopLibraryDialogs } from './desktop-library/DesktopLibraryDialogs';
 import { ItunesImportDialog } from './desktop-library/ItunesImportDialog';
@@ -353,10 +355,11 @@ export function DesktopLibraryPanel() {
       const removed = await nativeLibrary.removeMany(ids);
       toast.success(
         removed === 1 && title
-          ? `Removed “${title}” from the library.`
-          : removed === 1
-            ? 'Removed 1 track from the library.'
-            : `Removed ${removed.toLocaleString('en-US')} tracks from the library.`,
+          ? webT()('desktopLib30k.removedTitle', { title })
+          : webT()('desktopLib30k.removedTracks', {
+              count: removed,
+              n: formatNumber(removed),
+            }),
       );
       setSelectedIds(new Set());
     } catch (error) {
