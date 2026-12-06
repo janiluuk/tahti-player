@@ -204,7 +204,7 @@ export function GroupDetailView({ slug }: { slug: string }) {
             size="lg"
             className="rounded-xl"
           />
-          <div className="flex min-w-0 flex-1 flex-col gap-3">
+          <div className="flex min-w-0 flex-1 basis-56 flex-col gap-3">
             {group.description ? (
               <p className="text-foreground-secondary text-sm whitespace-pre-wrap">
                 {group.description}
