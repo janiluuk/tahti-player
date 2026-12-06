@@ -40,12 +40,15 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.548',
+    version: '0.0.549',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Finnish news on Listen now says “Mitä täällä tapahtuu?”, and the open-doors post has a proper cover; a new post invites governing members.',
+          'Coming-up event posters slide to the next one after twenty quiet seconds, so the banner keeps moving without you poking it.',
+          'Tahti Radio shows the full track title when it fits, and gently scrolls long ones instead of chopping them off.',
           'Studio Collections remembers search and type in the address bar, the same way Tracks and Releases already do.',
           'Liked tracks and embeds on an artist page also start with two dozen rows and Show more, so huge profiles stay lighter.',
           'Studio Releases keeps your search in the address bar, so a filtered release list comes back after a refresh.',
@@ -232,6 +235,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'Help → Feedback & support is the place to ask for more info or governing membership questions; messages show up in the board support inbox.',
           'Themes is colourful again: Dracula, Nord, Solarized, Everforest, Cotton Candy, YoRHa and the rest of the community palettes sit beside Tahti Blue and Gruvbox, so you can pick a look that matches your mood instead of a short dull list.',
           'Signing in on an artist page (yourname.tahti.live) stays on that site only, so a stolen cookie from one hostname cannot open your session on another. You may need to sign in once more on those pages after this update.',
           'Settings → Playback is split into tabs: Output, Queue, Player and Radio, so volume, shuffle, the full-screen title animation and your radio stations each have their own place instead of one long page.',

@@ -790,16 +790,16 @@ export const HELP_ARTICLES: HelpArticle[] = [
   },
   {
     slug: 'support',
-    title: 'Contact support',
+    title: 'Feedback & support',
     description:
-      'Reach the Tahti team about your account, billing, or a technical issue.',
+      'Ask for more info, send feedback, or reach the board about membership, billing, or a technical issue.',
     productionPath: '/help/support',
     sections: [
       {
-        heading: 'Get help',
+        heading: 'Help Center feedback',
         body: [
-          'Use the form below for account, billing, engagement, or technical issues.',
-          'Include a short description so the team can help quickly. Signed-in requests use your account email automatically.',
+          'This is the Help Center place to ask for more info, join governing membership questions, or send other feedback — not only break-fix tickets.',
+          'Pick a topic, write a short subject and message. Signed-in requests use your account email automatically; otherwise leave an email so we can reply.',
           'Your earlier requests are listed with the replies. Mark resolved closes one once you are sorted; replying to a resolved request reopens it.',
         ],
       },

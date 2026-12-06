@@ -1,5 +1,5 @@
 import { useTranslation } from '@tahti-player/i18n';
-import { Button } from '@tahti-player/ui';
+import { Button, MarqueeText } from '@tahti-player/ui';
 
 import { useFadeGhost } from '../../lib/useFadeGhost';
 
@@ -12,7 +12,8 @@ export type RadioOverlayItem = {
 /** What is on Tahti Radio right now, as white type on a soft translucent
  * panel so it stays readable over any visualizer frame. When the track
  * changes the old title and artist float away while the new ones rise in. Adds a
- * "Next:" line when the next track or show is known. */
+ * "Next:" line when the next track or show is known. Titles that do not fit
+ * scroll sideways (MarqueeText); short titles stay static. */
 export function RadioNowPlayingOverlay({
   label,
   current,
@@ -27,6 +28,8 @@ export function RadioNowPlayingOverlay({
   const { t } = useTranslation('web');
   const ghostCurrent = useFadeGhost(current, 480);
   const ghostNext = useFadeGhost(next, 480);
+  const title = current?.title ?? t('broadcastControls.rotation247');
+  const subtitle = current?.subtitle ?? 'Tahti Radio';
   return (
     <div
       className="flex w-[min(32rem,100%)] min-w-0 flex-col gap-1.5 rounded-lg bg-black/30 px-3 py-2 text-white backdrop-blur-sm [text-shadow:0_1px_3px_rgb(0_0_0/0.7)]"
@@ -68,18 +71,27 @@ export function RadioNowPlayingOverlay({
                   variant="text"
                   size="flexible"
                   onClick={onCurrentInfo}
-                  className="font-display block max-w-full truncate p-0 text-xl font-semibold tracking-tight text-white underline-offset-4 hover:underline sm:text-2xl"
+                  className="font-display block max-w-full p-0 text-left text-xl font-semibold tracking-tight text-white underline-offset-4 hover:underline sm:text-2xl"
+                  aria-label={title}
                 >
-                  {current.title}
+                  <MarqueeText
+                    className="font-display text-xl font-semibold tracking-tight text-white sm:text-2xl"
+                    data-testid="radio-now-playing-title"
+                  >
+                    {title}
+                  </MarqueeText>
                 </Button>
               ) : (
-                <div className="font-display truncate text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                  {current?.title ?? t('broadcastControls.rotation247')}
-                </div>
+                <MarqueeText
+                  className="font-display text-xl font-semibold tracking-tight text-white sm:text-2xl"
+                  data-testid="radio-now-playing-title"
+                >
+                  {title}
+                </MarqueeText>
               )}
-              <div className="truncate text-sm text-white/80">
-                {current?.subtitle ?? 'Tahti Radio'}
-              </div>
+              <MarqueeText className="text-sm text-white/80">
+                {subtitle}
+              </MarqueeText>
             </div>
           </div>
         </div>
@@ -93,16 +105,18 @@ export function RadioNowPlayingOverlay({
           />
         ) : null}
         {next ? (
-          <p
+          <div
             key={`${next.title}\u0000${next.subtitle}`}
-            className="tahti-radio-now-playing-change truncate text-xs text-white/80"
+            className="tahti-radio-now-playing-change flex min-w-0 items-baseline gap-1 text-xs text-white/80"
             data-testid="radio-now-playing-next"
           >
-            <span className="font-semibold text-white">
-              {t('radio.nextLine')}
-            </span>{' '}
-            {next.title} - {next.subtitle}
-          </p>
+            <span className="shrink-0 font-semibold text-white">
+              {t('radio.nextLine')}{' '}
+            </span>
+            <MarqueeText className="min-w-0 flex-1 text-xs text-white/80">
+              {`${next.title} - ${next.subtitle}`}
+            </MarqueeText>
+          </div>
         ) : null}
       </div>
     </div>

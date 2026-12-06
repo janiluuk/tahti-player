@@ -40,7 +40,21 @@ export async function submitSupportTicket(
   input: SupportTicketInput,
 ): Promise<{ ok: true; ticketId: string } | { ok: false; error: string }> {
   if (isForceMock()) {
-    return { ok: true, ticketId: `mock-ticket-${Date.now()}` };
+    const ticketId = `mock-ticket-${Date.now()}`;
+    const { pushMockSupportTicket } = await import('./admin/admin-support');
+    pushMockSupportTicket({
+      id: ticketId,
+      subject: input.subject,
+      category: input.category,
+      status: 'OPEN',
+      artistUsername: null,
+      artistDisplayName: null,
+      contactEmail: input.contactEmail ?? null,
+      createdAt: new Date().toISOString(),
+      message: input.message,
+      notes: [],
+    });
+    return { ok: true, ticketId };
   }
   try {
     const { data } = await requestJson<{ ok: true; ticketId: string }>(

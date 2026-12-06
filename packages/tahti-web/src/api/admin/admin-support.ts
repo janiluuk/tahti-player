@@ -124,6 +124,10 @@ function getMockSupportTickets(): AdminSupportTicketDetail[] {
   return mockSupportTicketsState;
 }
 
+export function pushMockSupportTicket(ticket: AdminSupportTicketDetail): void {
+  getMockSupportTickets().unshift(ticket);
+}
+
 function toSupportTicketRow(t: AdminSupportTicketDetail): AdminSupportTicket {
   return {
     id: t.id,
