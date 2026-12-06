@@ -228,7 +228,7 @@ export function EntitySocialHeader({
   const activeStats = stats.filter((stat) => stat.value > 0);
   const imageSize = themed
     ? compactOnPhone
-      ? 'size-32 min-w-32 sm:size-40 sm:min-w-40 max-sm:size-24 max-sm:min-w-24'
+      ? 'size-32 min-w-32 sm:size-40 sm:min-w-40 max-sm:size-16 max-sm:min-w-16'
       : 'size-32 min-w-32 sm:size-40 sm:min-w-40'
     : compactOnPhone
       ? 'size-24 min-w-24 max-sm:size-16 max-sm:min-w-16'
