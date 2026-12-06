@@ -91,7 +91,7 @@ export function RadioStationSuggestionsTab() {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-base font-bold">{row.name}</h3>
+                    <h2 className="text-base font-bold">{row.name}</h2>
                     <p className="text-foreground-secondary text-sm">
                       {row.language}
                       {row.bitrateKbps != null
