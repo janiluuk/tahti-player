@@ -954,7 +954,6 @@
   ],
   "views/studio/sounds/studioSoundsFilters.ts": ["Tahti audio"],
   "views/studio/stats/AudienceBreakdown.tsx": ["Tahti Radio"],
-  "views/studio/stats/DownloadGatesPanel.tsx": ["No download gate stats"],
   "views/studio/useMultitrackSession.ts": [
     "Loaded ${result.trackIds.length} stem lanes into Multitrack.",
     "Multitrack session"
