@@ -781,7 +781,7 @@ pub async fn playlist_import_preview(
 pub async fn playlist_pick_relink_folder(app: tauri::AppHandle) -> Result<Option<String>, String> {
     let dialog_app = app.clone();
     let picked = tauri::async_runtime::spawn_blocking(move || {
-        dialog_app.dialog().file().blocking_pick_folder()
+        super::folder_picker::blocking_pick_folder(dialog_app.dialog().file())
     })
     .await
     .map_err(|err| err.to_string())?;
