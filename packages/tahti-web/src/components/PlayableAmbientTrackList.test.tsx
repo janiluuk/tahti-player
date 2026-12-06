@@ -152,7 +152,7 @@ describe('PlayableAmbientTrackList initialLimit', () => {
     const many = Array.from({ length: 80 }, (_, index) => ({
       ...items[0]!,
       id: `sound:home-${index}`,
-      title: `Home Track ${index}`,
+      title: `Track ${index}`,
       streamUrl: `https://cdn.example/home-${index}.mp3`,
     }));
     const { container } = await renderWithRouter(

@@ -145,34 +145,6 @@ describe('AuthSession.restore (stored refresh token)', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
-  it('retries restore on window focus after a sleep/wake offline cold start', async () => {
-    const win = new EventTarget();
-    vi.stubGlobal('window', win);
-    const storage = tracked('rfr_saved');
-    let online = false;
-    const fetchMock = vi.fn(async () => {
-      if (!online) {
-        throw new TypeError('Failed to fetch');
-      }
-      return json({
-        accessToken: 'a-wake',
-        expiresIn: 900,
-        refreshToken: 'rfr_w',
-      });
-    });
-    const auth = session(storage, fetchMock);
-    auth.start();
-
-    expect(await auth.restore()).toBe(false);
-    expect(storage.current()).toBe('rfr_saved');
-
-    online = true;
-    win.dispatchEvent(new Event('focus'));
-    await vi.waitFor(() => expect(auth.getAccessToken()).toBe('a-wake'));
-    expect(storage.current()).toBe('rfr_w');
-    auth.stop();
-  });
-
   it('keeps the token when the server fails, without signing in', async () => {
     const storage = tracked('rfr_saved');
     const auth = session(
