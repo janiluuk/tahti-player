@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.528',
+    version: '0.0.529',
     sections: [
       {
         id: 'listen',
@@ -218,6 +218,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'Admin → Inbox opens on Mail: the board can read and reply to the shared support mailbox (hello@, support@ and the other contact aliases) without leaving Tahti.',
           'Appeals against download flags have their own Inbox queue: start a review, uphold or keep the flag, and the artist is told with your note. A new appeal notifies the board.',
           'The board can hide an imported city event that doesn’t belong on Tahti straight from its page (the nightly import won’t bring it back), and can run the import on demand from Discover → Events.',
           'Admin → Top lists names the accounts kept off every public chart and Tahti Selects.',

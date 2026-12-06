@@ -2515,6 +2515,7 @@
       "movedSavedTracksToLikes_other": "Moved {{count}} saved tracks to your likes"
     },
     "adminModeration": {
+      "mail": "Mail",
       "support": "Support",
       "beta": "Beta applications",
       "radioSubmissions": "Radio submissions",

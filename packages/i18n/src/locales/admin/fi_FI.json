@@ -600,6 +600,27 @@
     "filterAll": "Kaikki",
     "statusAria": "Tukitiketin tila"
   },
+  "mailTab": {
+    "loading": "Ladataan postilaatikkoa…",
+    "loadError": "Tuen postilaatikkoa ei voitu ladata",
+    "notConfiguredTitle": "Postilaatikkoa ei ole vielä kytketty",
+    "notConfiguredDescription": "Aseta API:lle SUPPORT_IMAP_HOST, SUPPORT_IMAP_USER ja SUPPORT_IMAP_PASS, jotta hallitus voi lukea hello@-, support@- ja muut yhteysaliakset täällä.",
+    "sharedBox": "Yhteinen tuen postilaatikko",
+    "replyAs": "Vastaukset lähtevät osoitteesta {{address}}",
+    "unseenCount": "{{count}} lukematonta",
+    "totalCount": "{{count}} yhteensä",
+    "aliasesLabel": "Osoitteet jotka ohjautuvat tänne",
+    "emptyTitle": "Ei vielä postia",
+    "emptyDescription": "Kun joku kirjoittaa hello@-, support@- tai muuhun yhteysaliakseen, viesti näkyy täällä.",
+    "selectAMessage": "Valitse viesti.",
+    "loadingMessage": "Ladataan viestiä…",
+    "noPlainText": "(ei tekstimuotoista sisältöä)",
+    "replyLabel": "Vastaa",
+    "replyPlaceholder": "Kirjoita vastaus…",
+    "sendReply": "Lähetä vastaus",
+    "replySent": "Vastaus lähetetty.",
+    "unread": "Lukematon"
+  },
   "adminDiscussions": {
     "everyMemberGetsANotification": "Jokainen jäsen saa ilmoituksen, kun aihe avataan.",
     "cancel": "Peruuta",

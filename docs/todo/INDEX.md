@@ -36,6 +36,7 @@ Split out of [next-50.md](next-50.md). One file per slice. The parent file stays
 | open    | [fans-chat-live-verify.md](fans-chat-live-verify.md) | Verify Fans Chat on the hub after merge |
 | partial | [listener-world-map-compact.md](listener-world-map-compact.md) | Compact choropleth listener map; left: live Studio visual check |
 | partial | [seo-artist-track-search.md](seo-artist-track-search.md) | Client JSON-LD + track descriptions + nginx Googlebot; left: deploy tahti-org OG WebP/Twitter/JSON-LD + live curl QA |
+| partial | [admin-support-mail-inbox.md](admin-support-mail-inbox.md) | Mail tab + IMAP API + aliases in tree; left: vimage6 aliases, SUPPORT_IMAP_* deploy, live reply check |
 
 ## Next 40 slices
 

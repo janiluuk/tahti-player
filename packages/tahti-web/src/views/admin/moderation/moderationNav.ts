@@ -3,6 +3,7 @@ import type { ParseKeys } from '@tahti-player/i18n';
 type WebKey = ParseKeys<'web'>;
 
 export type AdminModerationTabId =
+  | 'mail'
   | 'support'
   | 'beta'
   | 'radio-submissions'
@@ -20,6 +21,7 @@ export type AdminModerationTabItem = {
 /** One admin page, one tab per review queue — see AdminModerationView. Order
  * mirrors how often the board actually triages these day to day. */
 export const ADMIN_MODERATION_TABS: AdminModerationTabItem[] = [
+  { id: 'mail', labelKey: 'adminModeration.mail' },
   { id: 'support', labelKey: 'adminModeration.support' },
   { id: 'beta', labelKey: 'adminModeration.beta' },
   { id: 'radio-submissions', labelKey: 'adminModeration.radioSubmissions' },
@@ -30,7 +32,7 @@ export const ADMIN_MODERATION_TABS: AdminModerationTabItem[] = [
   { id: 'appeals', labelKey: 'adminModeration.appeals' },
 ];
 
-export const DEFAULT_ADMIN_MODERATION_TAB: AdminModerationTabId = 'support';
+export const DEFAULT_ADMIN_MODERATION_TAB: AdminModerationTabId = 'mail';
 
 /** The default queue stays an idle chip until the board picks another queue. */
 export function inboxChipSelected(active: AdminModerationTabId): string {
