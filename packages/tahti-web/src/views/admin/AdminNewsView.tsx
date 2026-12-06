@@ -247,14 +247,17 @@ export function AdminNewsView() {
                               {post.headline}
                             </div>
                             <p className="text-foreground-secondary text-xs">
-                              By {post.authorName} ·{' '}
+                              {t('admin:adminBatch30j.by', {
+                                name: post.authorName,
+                              })}{' '}
+                              ·{' '}
                               {post.publishedAt ? (
                                 <>
-                                  Published{' '}
+                                  {t('admin:adminBatch30j.published')}{' '}
                                   <ListingDate value={post.publishedAt} />
                                 </>
                               ) : (
-                                'Draft'
+                                t('admin:adminBatch30j.draft')
                               )}
                             </p>
                             <p className="mt-1 text-sm">{post.summary}</p>

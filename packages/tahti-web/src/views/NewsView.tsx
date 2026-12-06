@@ -19,6 +19,7 @@ import { PlatformNewsDialog } from '../components/PlatformNewsDialog';
 import { humanizePastDate } from '../lib/humanizeDate';
 import { dateLocaleTag } from '../lib/locale';
 import { apiResult, useSnapshotFetch } from '../lib/useSnapshotFetch';
+import { webT } from '../lib/webT';
 
 function NewsEntry({
   entry,
@@ -83,7 +84,7 @@ function NewsEntry({
           <ImageReveal
             key={imageUrl}
             src={imageUrl}
-            alt={`${entry.headline} thumbnail`}
+            alt={webT()('imageAlts30j.thumbnail', { name: entry.headline })}
             className="aspect-[16/7] w-full"
             onError={imageFailed ? undefined : () => setImageFailed(true)}
           />

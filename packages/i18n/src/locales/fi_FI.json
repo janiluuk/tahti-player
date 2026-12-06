@@ -5951,7 +5951,8 @@
       "year": "Vuosi",
       "length": "Kesto",
       "loudness": "Äänekkyys",
-      "energy": "Energia"
+      "energy": "Energia",
+      "key": "Sävellaji"
     },
     "channelVizPacks": {
       "clubNight": "Klubi-ilta",
@@ -7465,7 +7466,9 @@
       "resume": "Jatka",
       "pause": "Tauko",
       "pausedProgress": "Keskeytetty {{done}}/{{total}}",
-      "analyzingProgress": "Analysoidaan {{done}}/{{total}}"
+      "analyzingProgress": "Analysoidaan {{done}}/{{total}}",
+      "analyzedSummary": "{{done}}/{{total}} kappaletta analysoitu (aaltomuoto, äänekkyys, BPM, sävellaji)",
+      "idleSummary": "Aaltomuoto, äänekkyys, BPM ja sävellaji"
     },
     "organizeFilesDialogStates": {
       "moveFiles": "Siirrä tiedostot",
@@ -8201,7 +8204,8 @@
     },
     "localLibraryToolsText": {
       "findMissingArtwork": "Etsi puuttuvat kansikuvat",
-      "backUpCatalog": "Varmuuskopioi luettelo"
+      "backUpCatalog": "Varmuuskopioi luettelo",
+      "backupSummary": "{{tracks}} kappaletta, {{playlists}} soittolistaa ja {{edits}} muokattua tagia tallennettu. Musiikkitiedostot eivät sisälly."
     },
     "playlistImportText": {
       "findMissingInFolder": "Etsi puuttuvat tiedostot kansiosta…",
@@ -10792,7 +10796,69 @@
       "couldNotRemoveTheGuest": "Vierasta ei voitu poistaa",
       "couldNotInviteThatPerson": "Henkilöä ei voitu kutsua",
       "pressKitImageLimit": "Lehdistöpakettiin mahtuu enintään {{count}} kuvaa",
-      "queuedThenFailed": "{{count}} jonossa, sitten: {{reason}}"
+      "queuedThenFailed": "{{count}} jonossa, sitten: {{reason}}",
+      "addFailed": "Lisääminen epäonnistui",
+      "bookingFailed": "Varaus epäonnistui",
+      "bookingNotFound": "Varausta ei löytynyt",
+      "cancelFailed": "Peruminen epäonnistui",
+      "chooseAnAudioFileBetween1ByteAnd50MB": "Valitse äänitiedosto, jonka koko on 1 tavusta 50 Mt:hen.",
+      "clipsCanBeUpTo10MinutesLong": "Klipit voivat olla enintään 10 minuuttia pitkiä.",
+      "confirmFailed": "Vahvistus epäonnistui",
+      "connectFirst": "Yhdistä ensin",
+      "couldNotAddTheArtwork": "Kuvitusta ei voitu lisätä",
+      "couldNotAddToTheRotation": "Kiertoon lisääminen epäonnistui",
+      "couldNotBan": "Estäminen epäonnistui",
+      "couldNotConnectBluesky": "Blueskyta ei voitu yhdistää",
+      "couldNotQueueThePost": "Julkaisua ei voitu lisätä jonoon",
+      "couldNotRecordTheShare": "Jakoa ei voitu tallentaa",
+      "couldNotSave": "Tallentaminen epäonnistui",
+      "couldNotUseThatImage": "Kuvaa ei voitu käyttää",
+      "disableFailed": "Poistaminen käytöstä epäonnistui",
+      "downloadFailed": "Lataus epäonnistui",
+      "failed": "Epäonnistui",
+      "failedToRemove": "Poistaminen epäonnistui",
+      "failedToUpdate": "Päivittäminen epäonnistui",
+      "fileMustBe10MBOrSmaller": "Tiedoston on oltava enintään 10 Mt.",
+      "fingerprintingFailed": "Tunnistus epäonnistui",
+      "ingestRejectedTheStreamKey": "Vastaanottopalvelin hylkäsi lähetysavaimen.",
+      "installFailed": "Asennus epäonnistui",
+      "invalidThemeJSON": "Virheellinen teeman JSON",
+      "linkFailed": "Linkittäminen epäonnistui",
+      "listenbrainzTokenIsInvalid": "ListenBrainz-tunnus on virheellinen.",
+      "logInFirstToActivateAFanSub": "Kirjaudu ensin sisään aktivoidaksesi fanitilauksen.",
+      "logInFirstToCreateAChannel": "Kirjaudu ensin sisään luodaksesi kanavan.",
+      "masteringFailed": "Masterointi epäonnistui.",
+      "memberNotFound": "Jäsentä ei löytynyt",
+      "patchFailed": "Päivittäminen epäonnistui",
+      "playlistHasNoArchiveTracksToRotate": "Soittolistalla ei ole arkistokappaleita kiertoon",
+      "projectNotFound": "Projektia ei löytynyt",
+      "provisionFailed": "Käyttöönotto epäonnistui",
+      "removeFailed": "Poistaminen epäonnistui",
+      "renameFailed": "Uudelleennimeäminen epäonnistui",
+      "renderFailed": "Renderöinti epäonnistui",
+      "reorderFailed": "Järjestäminen epäonnistui",
+      "restartFailed": "Uudelleenkäynnistys epäonnistui",
+      "searchFailed": "Haku epäonnistui",
+      "setDomainFailed": "Verkkotunnuksen asettaminen epäonnistui",
+      "setupFailed": "Määritys epäonnistui",
+      "statusFailed": "Tilan haku epäonnistui",
+      "submissionFailed": "Lähetys epäonnistui",
+      "submitFailed": "Lähetys epäonnistui",
+      "subscribeFailed": "Tilaaminen epäonnistui",
+      "subscriptionFailed": "Tilaus epäonnistui",
+      "testFailed": "Testi epäonnistui",
+      "themeNameCannotBeEmpty": "Teeman nimi ei voi olla tyhjä.",
+      "themeWasNotFound": "Teemaa ei löytynyt.",
+      "trackLoadFailed": "Kappaleen lataus epäonnistui",
+      "unexpectedCheckoutResponse": "Odottamaton vastaus maksupalvelusta",
+      "unexpectedProvisionResponse": "Odottamaton vastaus käyttöönotosta",
+      "unexpectedSubscribeResponse": "Odottamaton vastaus tilauksesta",
+      "uninstallFailed": "Poisto epäonnistui",
+      "unlinkFailed": "Linkityksen poisto epäonnistui",
+      "useJPEGPNGOrWebP": "Käytä JPEG-, PNG- tai WebP-kuvaa",
+      "usePNGOrWebPSoTheLogoKeepsItsTransparency": "Käytä PNG- tai WebP-kuvaa, jotta logon läpinäkyvyys säilyy",
+      "useAnMP4WebMVideoOrAJPEGPNGWebPGIFImage": "Käytä MP4/WebM-videota tai JPEG/PNG/WebP/GIF-kuvaa.",
+      "verifyFailed": "Vahvistus epäonnistui"
     },
     "nativePlayback": {
       "missingSkipped_one": "1 tiedosto puuttuu, ja se ohitettiin.",
@@ -10936,6 +11002,131 @@
       "CONFIRMED": "Vahvistettu",
       "PAID": "Maksettu",
       "UNCLAIMED": "Lunastamatta"
+    },
+    "smartRuleFields": {
+      "genre": "Tyylilaji",
+      "artist": "Artisti",
+      "album": "Albumi",
+      "composer": "Säveltäjä",
+      "title": "Nimi",
+      "format": "Muoto",
+      "tag": "Tagi",
+      "rating": "Arvio (tähdet)",
+      "playCount": "Soittokerrat",
+      "lastPlayed": "Viimeksi soitettu",
+      "added": "Lisäyspäivä",
+      "year": "Vuosi",
+      "duration": "Kesto (sekuntia)",
+      "bpm": "BPM",
+      "key": "Sävellaji",
+      "loudness": "Äänekkyys (LUFS)",
+      "energy": "Energia (1–10)",
+      "analyzed": "Analyysi"
+    },
+    "smartRuleOps": {
+      "is": "on",
+      "isNot": "ei ole",
+      "contains": "sisältää",
+      "notContains": "ei sisällä",
+      "atLeast": "on vähintään",
+      "atMost": "on enintään",
+      "above": "on enemmän kuin",
+      "below": "on vähemmän kuin",
+      "startsWith": "alkaa",
+      "between": "on välillä",
+      "inLastDays": "on viimeisten … päivän aikana",
+      "notInLastDays": "ei ole viimeisten … päivän aikana",
+      "before": "on ennen",
+      "after": "on jälkeen",
+      "isSet": "on arvo",
+      "isNotSet": "ei arvoa",
+      "analyzed": "on analysoitu",
+      "notAnalyzed": "ei ole analysoitu"
+    },
+    "smartRuleSummary": {
+      "everyTrack": "Kaikki kappaleet",
+      "and": " ja ",
+      "or": " tai ",
+      "range": "{{from}} ja {{to}}",
+      "matches_one": "{{n}} kappale vastaa nyt",
+      "matches_other": "{{n}} kappaletta vastaa nyt",
+      "checking": "Tarkistetaan…"
+    },
+    "jsxText30j": {
+      "fullPageOn": "Koko sivu osoitteessa tahti.live{{path}}",
+      "latestPublicVersion": "Etsitkö uusinta julkista versiota?",
+      "discordPrivacy": "Discord-sovelluksen tietosuojaseloste ja käyttöehdot:",
+      "blockedExplainer": "Sinä ja estämäsi ihmiset ette voi lähettää toisillenne viestejä, kommentoida, tykätä tai jakaa toistenne kappaleita, @mainita toisianne tai liittyä toistenne jameihin ja yhteisiin soittolistoihin, eivätkä he voi kirjoittaa tai reagoida kanavasi chatissa. Seuraaminen loppuu molempiin suuntiin. Heille ei kerrota. Voit estää jonkun hänen artistisivultaan tai Viestien keskustelusta.",
+      "ingestServer": "Vastaanottopalvelin:",
+      "platformChoosesIngest": "palvelu valitsee vastaanottopalvelimen",
+      "extraCredits": "Lisätekijät ja roolit",
+      "fanTiersList": "Fanitasot: {{tiers}}",
+      "activeRotation": "Aktiivinen kierto · {{count}}"
+    },
+    "greenRoom30j": {
+      "preShowPreview": "{{name}}: esikatselu ennen lähetystä",
+      "inviteOnly": "Vain kutsutuille: esikatselu ennen lähetystä",
+      "notOpened": "{{name}} ei ole vielä avannut tämän lähetyksen odotushuonetta.",
+      "nowLive": "{{name}} on nyt suorana — lähetys on siirtynyt julkiselle kanavalle.",
+      "previewTitle": "{{name}} — odotushuoneen esikatselu"
+    },
+    "imageAlts30j": {
+      "thumbnail": "{{name}}: pikkukuva",
+      "preview": "{{name}}: esikatselu",
+      "cover": "{{name}}: kansikuva",
+      "artwork": "{{name}}: kuvitus",
+      "logo": "{{name}}: logo"
+    },
+    "queueRestore30j": {
+      "removedMany": "{{count}} tallennetun jonon kappaletta ei ole enää saatavilla, ja ne poistettiin.",
+      "removedOne": "1 tallennetun jonon kappale ei ole enää saatavilla, ja se poistettiin."
+    },
+    "commentMarkers30j": {
+      "many": "{{clock}} · {{count}} kommenttia"
+    },
+    "stemMixer30j": {
+      "level": "{{name}}: taso"
+    },
+    "uploadToasts30j": {
+      "updated": "{{name}} päivitetty."
+    },
+    "radioPlaylist30j": {
+      "option": "{{name}} · {{count}} kappaletta",
+      "contains_one": "{{name}} sisältää {{count}} kappaleen. Valitse, miten lisäät sen.",
+      "contains_other": "{{name}} sisältää {{count}} kappaletta. Valitse, miten lisäät sen."
+    },
+    "trackInsights30j": {
+      "listeners": "{{n}} kuulijaa"
+    },
+    "materialCounts30j": {
+      "sounds_one": "{{count}} ääni",
+      "sounds_other": "{{count}} ääntä"
+    },
+    "analysisResult30j": {
+      "analyzed": "{{count}} analysoitu",
+      "reused": "{{count}} jo valmiina",
+      "failed": "{{count}} ei voitu lukea"
+    },
+    "buildAge30j": {
+      "justNow": "juuri nyt",
+      "minutes_one": "{{count}} minuutti sitten",
+      "minutes_other": "{{count}} minuuttia sitten",
+      "hours_one": "{{count}} tunti sitten",
+      "hours_other": "{{count}} tuntia sitten",
+      "days_one": "{{count}} päivä sitten",
+      "days_other": "{{count}} päivää sitten"
+    },
+    "starRating30j": {
+      "label": "{{stars}}/{{max}} tähteä"
+    },
+    "newsFeeds30j": {
+      "added": "{{name}} lisätty"
+    },
+    "navStructure30j": {
+      "submenu": "{{name}}: alivalikko"
+    },
+    "collectionMenu30j": {
+      "deleted": "{{kind}} poistettu."
     }
   },
   "studioEditor": {

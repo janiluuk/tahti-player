@@ -1,3 +1,4 @@
+import { webT } from '../../lib/webT';
 import type { FetchMeta } from '../client';
 import { getJson, mutate, sendJson } from '../http';
 import { failMeta, isForceMock } from '../mode';
@@ -113,7 +114,10 @@ export async function approveBetaApplication(
     );
     return { ok: true, setupUrl: res.setupUrl };
   } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : 'Failed' };
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : webT()('apiErrors.failed'),
+    };
   }
 }
 
@@ -145,6 +149,9 @@ export async function resendBetaSetupLink(
     );
     return { ok: true, setupUrl: res.setupUrl };
   } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : 'Failed' };
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : webT()('apiErrors.failed'),
+    };
   }
 }

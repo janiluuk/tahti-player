@@ -11,6 +11,7 @@ import { toast } from 'sonner';
 import { i18n, useTranslation } from '@tahti-player/i18n';
 import { Button, Loader } from '@tahti-player/ui';
 
+import { formatNumber } from '../lib/locale';
 import type { TahtiNativeLibrary } from '../lib/nativeLibrary';
 import { BackupRestoreDialog } from './BackupRestoreDialog';
 import { useArtworkBackfill } from './desktop-library/useArtworkBackfill';
@@ -39,7 +40,11 @@ export function LocalLibraryTools({ library, onChanged }: Props) {
       const summary = await library.catalog.exportBackup();
       if (summary) {
         toast.success(i18n.t('web:toasts.catalogBackedUp'), {
-          description: `${summary.tracks.toLocaleString('en-US')} tracks, ${summary.playlists.toLocaleString('en-US')} playlists and ${summary.edits.toLocaleString('en-US')} edited tags saved. Your music files are not included.`,
+          description: i18n.t('web:localLibraryToolsText.backupSummary', {
+            tracks: formatNumber(summary.tracks),
+            playlists: formatNumber(summary.playlists),
+            edits: formatNumber(summary.edits),
+          }),
         });
       }
     } catch (failure) {

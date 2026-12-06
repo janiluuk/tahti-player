@@ -225,7 +225,9 @@ export function ElectionsAdminPanel() {
                 </div>
                 <p className="text-foreground-secondary text-xs">
                   {t(BOARD_ROLE_LABEL_KEYS[election.role])} ·{' '}
-                  {election.seats === 1 ? '1 seat' : `${election.seats} seats`}
+                  {adminT()('admin:governanceErrors30i.seatCount', {
+                    count: election.seats,
+                  })}
                   {election.nominationsCloseAt
                     ? ` · nominations close ${numericDay(election.nominationsCloseAt)}`
                     : ''}

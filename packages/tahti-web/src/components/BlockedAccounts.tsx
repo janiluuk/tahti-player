@@ -61,12 +61,7 @@ export function BlockedAccounts() {
         {t('blockedAccounts.blockedAccounts')}
       </h2>
       <p className="text-foreground-secondary text-sm">
-        You and the people you block can&apos;t message each other, comment on,
-        love or repost each other&apos;s tracks, @mention each other, or join
-        each other&apos;s jams and collaborative playlists, and they can&apos;t
-        post or react in your channel&apos;s chat. Following stops both ways.
-        They aren&apos;t told. Block someone from their artist page or from a
-        conversation in Messages.
+        {t('jsxText30j.blockedExplainer')}
       </p>
       {blocked === null ? (
         <PageLoading label={t('loading.loadingBlockedAccounts')} />

@@ -40,7 +40,7 @@ export function TrackCreditsEditor({ value, onChange, disabled }: Props) {
       >
         <span>
           <span className="block font-medium">
-            Extra credits &amp; roles
+            {t('jsxText30j.extraCredits')}
             {value.length > 0 ? ` (${value.length})` : ''}
           </span>
           <span className="text-foreground-secondary block text-xs">

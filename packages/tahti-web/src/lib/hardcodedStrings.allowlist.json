@@ -233,48 +233,23 @@
     "Stub mode — API key not set"
   ],
   "api/admin/admin-workers.ts": ["Timed out after 30 s"],
-  "api/announcements.ts": [
-    "Choose an audio file between 1 byte and 50 MB.",
-    "Clips can be up to 10 minutes long.",
-    "Station ident"
-  ],
+  "api/announcements.ts": ["Station ident"],
   "api/api-tokens.ts": ["Local development"],
   "api/artist-embeds.ts": ["Night Drive"],
   "api/artist-news.ts": ["New EP out on Friday"],
   "api/artist-settings/green-room.ts": ["Northern Lights"],
-  "api/artwork-presets.ts": ["Could not add the artwork", "Update failed"],
-  "api/broadcast-overlay.ts": ["Save failed"],
   "api/broadcast-recordings.ts": ["Friday night set"],
-  "api/broadcast-rtmp.ts": [
-    "Create failed",
-    "Delete failed",
-    "Ingest rejected the stream key.",
-    "Test failed",
-    "Update failed"
-  ],
   "api/broadcast.ts": ["Audio-only DJ apps (Mixxx, Traktor, butt) — not OBS."],
   "api/catalog-search.ts": [
     "Demo Artist",
     "Frost Lines",
     "Midnight Ferry",
-    "Northern Lights — Live Set",
-    "Search failed"
+    "Northern Lights — Live Set"
   ],
   "api/channel-blocks.ts": ["Channel blocks are unavailable in mock mode"],
   "api/channel-comments.ts": ["Best Sunday stream around.", "Listener One"],
   "api/channel-design/colors.ts": ["Rose night"],
-  "api/channel-design/domain.ts": [
-    "Rename failed",
-    "Set domain failed",
-    "Slug too short",
-    "Verify failed"
-  ],
-  "api/channel-design/header.ts": [
-    "File must be 10 MB or smaller.",
-    "Use an MP4/WebM video or a JPEG/PNG/WebP/GIF image.",
-    "Video upload failed"
-  ],
-  "api/channel-design/patch.ts": ["Save failed"],
+  "api/channel-design/header.ts": ["Video upload failed"],
   "api/channel-design/presets.ts": [
     "Backdrop box",
     "Cosmic neon",
@@ -288,15 +263,8 @@
     "Water ripple",
     "Waveform bars"
   ],
-  "api/channel-design/saved-presets.ts": ["Delete failed", "Save failed"],
   "api/channel-embeds.ts": ["Night Drive"],
-  "api/channel-members.ts": ["Member not found", "Use JPEG, PNG, or WebP"],
-  "api/channel-provision.ts": [
-    "Log in first to create a channel.",
-    "Provision failed",
-    "Provision failed (${res.status})",
-    "Unexpected provision response"
-  ],
+  "api/channel-provision.ts": ["Provision failed (${res.status})"],
   "api/channel-schedule.ts": [
     "Every Friday night",
     "Night Drive Sessions",
@@ -305,7 +273,6 @@
   ],
   "api/chat-moderation.ts": [
     "Cheap followers, link in my profile",
-    "Could not ban",
     "Demo Artist",
     "Night Drive",
     "Promo Bot",
@@ -324,7 +291,7 @@
     "Token already used",
     "Token expired"
   ],
-  "api/client.ts": ["HTTP ${res.status}", "Subscription failed"],
+  "api/client.ts": ["HTTP ${res.status}"],
   "api/community-stories.ts": [
     "A name given under a tree, a laptop that overheated, and a love for music that refused to die.",
     "A name given under a tree, a laptop that overheated, and a love for music that refused to die.\\n\\nThe first mixes were recorded on a borrowed controller in a kitchen. Some of them are still on this page, rough edges and all.\\n\\nThank you for listening along the way.",
@@ -338,20 +305,14 @@
     "Resonant Crafts",
     "Thank you - 15000+ listens and 2000+ downloads"
   ],
-  "api/disco-widgets.ts": [
-    "Disco-widgets are unavailable in mock mode",
-    "Failed to remove",
-    "Failed to update"
-  ],
-  "api/discord-bot.ts": ["Restart failed", "Restart failed (${res.status})"],
+  "api/disco-widgets.ts": ["Disco-widgets are unavailable in mock mode"],
+  "api/discord-bot.ts": ["Restart failed (${res.status})"],
   "api/discover.ts": [
     "Favorites vault",
     "Hand-picked highlights from the archive.",
     "Northern Lights"
   ],
   "api/distribution.ts": [
-    "Export failed",
-    "Link failed",
     "Mock Artist",
     "Mock EP",
     "Mock distribution release",
@@ -359,9 +320,7 @@
     "Published on profile",
     "Release metadata",
     "Release state is PUBLISHED",
-    "Submit failed",
-    "Track one",
-    "Unlink failed"
+    "Track one"
   ],
   "api/embeds.ts": [
     "Mock release",
@@ -415,13 +374,10 @@
     "DSP delivery via Revelator (submit / status / webhook)."
   ],
   "api/fan-subscribe.ts": [
-    "Log in first to activate a fan sub.",
     "Mock subscribed to ${row.tierName} — ${row.artist.displayName}",
-    "Subscribe failed",
-    "Subscribed to ${data.tierName ?? 'tier'} (dev activate)",
-    "Unexpected subscribe response"
+    "Subscribed to ${data.tierName ?? 'tier'} (dev activate)"
   ],
-  "api/fan-tiers.ts": ["Create failed", "Mock fan tier", "Update failed"],
+  "api/fan-tiers.ts": ["Mock fan tier"],
   "api/feature-requests.ts": [
     "Bulk-tag tracks in the archive",
     "Crossfade between archive tracks",
@@ -505,14 +461,7 @@
   "api/governance-motion-certificate.ts": ["Mock motion"],
   "api/governance-motion-detail.ts": ["Kaiku Collective"],
   "api/green-room-session.ts": ["Listener One"],
-  "api/image-from-url.ts": ["Could not use that image"],
-  "api/integrations.ts": [
-    "Install failed",
-    "ListenBrainz token is invalid.",
-    "Uninstall failed"
-  ],
   "api/latest-releases.ts": ["Night Drive"],
-  "api/listen.ts": ["Search failed"],
   "api/live-tracklist.ts": ["Borrowed Light", "Night Drive", "Opening drone"],
   "api/me-listening.ts": [
     "Aurora Drift",
@@ -539,7 +488,6 @@
     "Loved the set last night!",
     "Northern Lights"
   ],
-  "api/musicbrainz-default.ts": ["Could not save"],
   "api/my-radio-stations.ts": ["Yle Radio Suomi"],
   "api/newsletter-links.ts": ["Could not unsubscribe (${res.status})."],
   "api/notifications.ts": [
@@ -561,10 +509,7 @@
     "A radio show played the track and asked people to download it.",
     "Demo Artist"
   ],
-  "api/profile-backdrop.ts": ["Use JPEG, PNG, or WebP"],
-  "api/profile-logo.ts": ["Use PNG or WebP so the logo keeps its transparency"],
   "api/profile-order.ts": ["Could not save the track order"],
-  "api/purchase-tiers.ts": ["Unexpected checkout response", "Update failed"],
   "api/radio-public.ts": ["DJ Moonlight", "Northern Lights"],
   "api/radio-sources.ts": [
     "Couldn't reach this stream from your browser — it may be offline, or its server may not allow cross-origin requests (this doesn't always mean the stream is actually down).",
@@ -573,8 +518,6 @@
     "Stream responded (HTTP ${probe.status}).",
     "Stream returned HTTP ${probe.failure.status}."
   ],
-  "api/release-download.ts": ["Download failed"],
-  "api/release-import.ts": ["Import failed"],
   "api/release-track-versions.ts": ["New version"],
   "api/revenue.ts": ["Track purchase — ${order.title}"],
   "api/rss-feed.ts": [
@@ -594,20 +537,8 @@
     "Three collectives join the roster this month, from ambient to breakbeat."
   ],
   "api/rtmp-status.ts": ["Stream key rejected"],
-  "api/security.ts": [
-    "Confirm failed",
-    "Disable failed",
-    "Invalid code",
-    "Setup failed"
-  ],
   "api/sessions.ts": ["This browser"],
-  "api/shows/bookings.ts": [
-    "Booking failed",
-    "Booking not found",
-    "Cancel failed",
-    "Demo Artist",
-    "Update failed"
-  ],
+  "api/shows/bookings.ts": ["Demo Artist"],
   "api/shows/public-show.ts": [
     "Archive Session 02",
     "Aurora Drift",
@@ -618,9 +549,6 @@
     "Northern Lights"
   ],
   "api/social-autopost.ts": [
-    "Connect first",
-    "Could not connect Bluesky",
-    "Could not queue the post",
     "New release: {release} by {artist} — {smart_link}"
   ],
   "api/sound-audience.ts": [
@@ -629,7 +557,6 @@
     "Night drives",
     "Northern Lights"
   ],
-  "api/sound-download-gates.ts": ["Could not record the share"],
   "api/sound-versions.ts": ["New revision", "Original upload"],
   "api/sources/bandcamp.ts": ["Mock Artist", "Night Signals"],
   "api/sources/catalog.ts": [
@@ -681,19 +608,15 @@
   ],
   "api/studio-extras/profile.ts": [
     "Demo Artist",
-    "Mock bio for Nuclear studio channel settings.",
-    "Save failed"
+    "Mock bio for Nuclear studio channel settings."
   ],
   "api/studio-extras/schedule.ts": [
     "A two-hour northern lights session.",
-    "Could not add to the rotation",
     "Mock Friday set",
     "Next live session",
     "Northern Lights — Live Set",
     "Northern Signals #5",
-    "Playlist has no archive tracks to rotate",
-    "Rotation ${idx + 1}",
-    "Save failed"
+    "Rotation ${idx + 1}"
   ],
   "api/studio-extras/stats-audience.ts": [
     "Android 15",
@@ -706,32 +629,20 @@
     "Northern Lights — Live Set",
     "Studio sketch A"
   ],
-  "api/studio/release-track-download.ts": ["Download failed"],
   "api/studio/studio-collections.ts": [
     "A continuous club mix arranged for radio.",
     "A full-length collection of late-night sessions.",
-    "Add failed",
-    "Create failed",
-    "Delete failed",
     "Favorites mix",
     "Four connected pieces from the same session.",
     "Midnight Archive",
     "Northern Lights DJ set",
-    "Remove failed",
-    "Reorder failed",
-    "Save failed",
     "Short Signals",
     "Tracks saved for later listening."
   ],
   "api/studio/studio-editor.ts": [
-    "Create failed",
-    "Delete failed",
     "Mock project",
     "Mock source",
     "Northern Lights — edit",
-    "Project not found",
-    "Render failed",
-    "Save failed",
     "Untitled session"
   ],
   "api/studio/studio-recent.ts": ["Midnight Broadcast"],
@@ -739,27 +650,20 @@
     "A Different Artist",
     "After Hours",
     "Blue Hour",
-    "Create failed",
-    "Fingerprinting failed",
     "Mock EP",
     "Moonlight Drive",
     "Neon Tide",
     "Northern Lights",
-    "Patch failed",
     "Session One",
     "Similar Sounding Track",
     "Studio Sessions Vol. 1"
   ],
   "api/studio/studio-sounds.ts": [
-    "Delete failed",
     "Editor stream failed (${res.status})",
     "Fallback demo audio",
     "Mock ${id}",
     "Mock editor stream failed (${res.status})",
-    "Mock source",
-    "Patch failed",
-    "Revoke failed",
-    "Submission failed"
+    "Mock source"
   ],
   "api/studio/studio-upload.ts": [
     "This file is not an audio file. Upload MP3, WAV, FLAC, AAC/M4A, OGG or AIFF."
@@ -774,11 +678,8 @@
   "api/user-reposts.ts": ["Borrowed Light", "Night Drive"],
   "api/venues-manage.ts": [
     "Album release show",
-    "Booking failed",
-    "Cancel failed",
     "Mannerheimintie 1",
     "Northern Lights Hall",
-    "Save failed",
     "Small all-ages venue for live streamed sets."
   ],
   "lib/audioMagic.ts": ["SQLite format 3"],

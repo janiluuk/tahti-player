@@ -16,6 +16,7 @@ import { PageEmpty, PageError } from '../../../components/PageStates';
 import { StemMixer } from '../../../components/StemMixer';
 import { StudioPanel } from '../../../components/StudioPanel';
 import { usePolling } from '../../../hooks/usePolling';
+import { studioT } from '../../../lib/webT';
 import { stemStatusLabel } from '../studioStatusLabels';
 
 const isRunning = (job: StemJob | undefined) =>
@@ -69,9 +70,16 @@ export function StemsPanel({
             const label =
               STEM_SET_LABELS[next.stemSet as StemSet] ?? next.stemSet;
             if (isRunning(prev) && next.status === 'READY') {
-              toast.success(`${label} split ready.`);
+              toast.success(
+                studioT()('studio:studioBatch30i.splitReady', { name: label }),
+              );
             } else if (isRunning(prev) && next.status === 'ERROR') {
-              toast.error(next.errorMessage || `${label} split failed.`);
+              toast.error(
+                next.errorMessage ||
+                  studioT()('studio:studioBatch30i.splitFailed', {
+                    name: label,
+                  }),
+              );
             }
           }
           setStems(r.data);

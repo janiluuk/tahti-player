@@ -1,6 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { profileTrackToPlayable } from '../lib/artistProfile';
+import { webT } from '../lib/webT';
 import { withSelectsGalleryTracks } from './channel-selects';
 import { errorOr, getJson, requestJson } from './client-request';
 import { apiBase } from './http';
@@ -636,7 +637,10 @@ export async function subscribeNewsletterByEmail(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Subscription failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : webT()('apiErrors.subscriptionFailed'),
     };
   }
 }

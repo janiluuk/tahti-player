@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { webT } from '../lib/webT';
 import { apiBase } from './http';
 import {
   allowMockFallback,
@@ -154,7 +155,8 @@ export async function restartDiscordBot(): Promise<
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Restart failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.restartFailed'),
     };
   }
 }

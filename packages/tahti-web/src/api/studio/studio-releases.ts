@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { webT } from '../../lib/webT';
 import type { FetchMeta } from '../client';
 import { DEMO_MP3, mockProfile } from '../mock';
 import { mockFixture } from '../mock-overrides';
@@ -259,7 +260,8 @@ export async function patchStudioRelease(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Patch failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.patchFailed'),
     };
   }
 }
@@ -437,7 +439,8 @@ export async function createStudioRelease(input: {
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Create failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.createFailed'),
     };
   }
 }
@@ -552,7 +555,10 @@ async function runTrackFingerprint(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Fingerprinting failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : webT()('apiErrors.fingerprintingFailed'),
     };
   }
 }

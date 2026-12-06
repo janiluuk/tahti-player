@@ -162,9 +162,9 @@ export function MulticastConfigureDialog({
                 </div>
               ) : (
                 <p className="text-foreground-secondary text-xs">
-                  Ingest server:{' '}
+                  {t('jsxText30j.ingestServer')}{' '}
                   {multicastProviders.find((item) => item.id === provider)
-                    ?.rtmpUrlHint ?? 'the platform chooses the ingest server'}
+                    ?.rtmpUrlHint ?? t('jsxText30j.platformChoosesIngest')}
                 </p>
               )}
               <Input

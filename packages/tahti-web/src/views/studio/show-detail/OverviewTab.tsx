@@ -228,7 +228,7 @@ export function OverviewTab({
       >
         {nextSlotHint ? (
           <p className="text-sm">
-            Next slot:{' '}
+            {t('studio:showOverview.nextSlot')}{' '}
             <strong>
               {new Date(nextSlotHint.startAt).toLocaleString(dateLocaleTag())}
             </strong>

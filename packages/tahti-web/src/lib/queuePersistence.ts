@@ -9,6 +9,7 @@ import {
   usePlayerStore,
 } from '../stores/playerStore';
 import { getNativeLibrary } from './nativeLibrary';
+import { webT } from './webT';
 
 const KEY = 'tahti-queue-v1';
 const POSITION_KEY = 'tahti-queue-position-v1';
@@ -224,8 +225,8 @@ async function resolveRestoredLocalSources() {
     }
     toast.info(
       gone.length === 1
-        ? '1 track from your saved queue is no longer available and was removed.'
-        : `${gone.length} tracks from your saved queue are no longer available and were removed.`,
+        ? webT()('queueRestore30j.removedOne')
+        : webT()('queueRestore30j.removedMany', { count: gone.length }),
     );
   }
 }

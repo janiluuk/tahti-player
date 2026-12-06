@@ -1,3 +1,4 @@
+import { webT } from '../../lib/webT';
 import type { FetchMeta } from '../client';
 import { getJson, mutate, sendJson } from '../http';
 import { failMeta, isForceMock } from '../mode';
@@ -140,7 +141,7 @@ export async function pauseAdminMediaQueue(): Promise<
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Failed',
+      error: err instanceof Error ? err.message : webT()('apiErrors.failed'),
     };
   }
 }
@@ -160,7 +161,7 @@ export async function resumeAdminMediaQueue(): Promise<
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Failed',
+      error: err instanceof Error ? err.message : webT()('apiErrors.failed'),
     };
   }
 }
@@ -244,7 +245,7 @@ export async function requeueAdminStuckPending(input: {
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Failed',
+      error: err instanceof Error ? err.message : webT()('apiErrors.failed'),
     };
   }
 }

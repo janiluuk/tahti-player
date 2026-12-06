@@ -9,6 +9,7 @@ import {
 } from '../../../api/studio-extras';
 import { PageError } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
+import { studioT } from '../../../lib/webT';
 
 export function NewsletterSubscriberStats() {
   const { t } = useTranslation(['web', 'studio']);
@@ -58,7 +59,9 @@ export function NewsletterSubscriberStats() {
           label={t('studio:newsletterSubscriberStats.confirmed')}
           sublabel={
             stats.total > stats.confirmed
-              ? `${stats.total - stats.confirmed} unconfirmed or unsubscribed`
+              ? studioT()('studio:statsCounts30j.unconfirmed', {
+                  count: stats.total - stats.confirmed,
+                })
               : undefined
           }
         />

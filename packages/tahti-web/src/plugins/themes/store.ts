@@ -12,6 +12,7 @@ import {
   type BasicThemeMeta,
 } from '@tahti-player/themes';
 
+import { webT } from '../../lib/webT';
 import {
   CLAUDE_THEME,
   CLAUDE_THEME_ID,
@@ -350,7 +351,10 @@ export const useThemeStore = create<ThemeState>()(
         } catch (err) {
           return {
             ok: false,
-            error: err instanceof Error ? err.message : 'Invalid theme JSON',
+            error:
+              err instanceof Error
+                ? err.message
+                : webT()('apiErrors.invalidThemeJSON'),
           };
         }
         const id = `${CUSTOM_THEME_PREFIX}${slugify(theme.name)}-${Date.now().toString(36)}`;
@@ -362,7 +366,7 @@ export const useThemeStore = create<ThemeState>()(
 
       updateCustomTheme: (id, theme) => {
         if (!get().customThemes[id]) {
-          return { ok: false, error: 'Theme was not found.' };
+          return { ok: false, error: webT()('apiErrors.themeWasNotFound') };
         }
         const customThemes = { ...get().customThemes, [id]: theme };
         if (get().themeId === id) {
@@ -375,11 +379,14 @@ export const useThemeStore = create<ThemeState>()(
       renameCustomTheme: (id, name) => {
         const trimmedName = name.trim();
         if (!trimmedName) {
-          return { ok: false, error: 'Theme name cannot be empty.' };
+          return {
+            ok: false,
+            error: webT()('apiErrors.themeNameCannotBeEmpty'),
+          };
         }
         const existing = get().customThemes[id];
         if (!existing) {
-          return { ok: false, error: 'Theme was not found.' };
+          return { ok: false, error: webT()('apiErrors.themeWasNotFound') };
         }
         const customThemes = {
           ...get().customThemes,

@@ -21,6 +21,7 @@ import {
 import { PageEmpty } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
 import { toastWithUndo } from '../../../lib/undoToast';
+import { studioT } from '../../../lib/webT';
 
 type Mode = 'search' | 'mine' | 'artist';
 
@@ -95,16 +96,21 @@ export function SpotifyImportPanel({
     }
     setAdded((current) => new Set(current).add(track.uri));
     onAdded();
-    toastWithUndo(`${track.title} added.`, {
-      undo: () => onUndoAdd(res.data.soundId),
-      undoneMessage: `${track.title} removed.`,
-      onUndone: () =>
-        setAdded((current) => {
-          const next = new Set(current);
-          next.delete(track.uri);
-          return next;
+    toastWithUndo(
+      studioT()('studio:collectionEdit30j.added', { name: track.title }),
+      {
+        undo: () => onUndoAdd(res.data.soundId),
+        undoneMessage: studioT()('studio:collectionEdit30j.removed', {
+          name: track.title,
         }),
-    });
+        onUndone: () =>
+          setAdded((current) => {
+            const next = new Set(current);
+            next.delete(track.uri);
+            return next;
+          }),
+      },
+    );
   };
 
   return (

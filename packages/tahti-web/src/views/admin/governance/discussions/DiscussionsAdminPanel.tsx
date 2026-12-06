@@ -27,6 +27,7 @@ import {
   PageLoading,
 } from '../../../../components/PageStates';
 import { StudioPanel } from '../../../../components/StudioPanel';
+import { adminT } from '../../../../lib/webT';
 
 function NewTopicForm({
   onClose,
@@ -240,7 +241,9 @@ function TopicRow({
           {topic.title}
         </Link>
         <span className="text-foreground-secondary flex flex-wrap items-center gap-2 text-xs">
-          {topic.postCount === 1 ? '1 reply' : `${topic.postCount} replies`}
+          {adminT()('admin:governanceErrors30i.replyCount', {
+            count: topic.postCount,
+          })}
           {topic.pinned ? (
             <Badge variant="pill" color="yellow">
               {t('admin:adminDiscussions.pinned')}

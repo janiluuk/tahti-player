@@ -4,6 +4,7 @@ import {
   announcementDurationSec,
   readAudioFileDuration,
 } from '../lib/audioFileDuration';
+import { webT } from '../lib/webT';
 import type { FetchMeta } from './client';
 import {
   mockClipSource,
@@ -205,7 +206,7 @@ export async function uploadAnnouncementClip(file: File): Promise<
   if (file.size > 50 * 1024 * 1024 || file.size === 0) {
     return {
       ok: false,
-      error: 'Choose an audio file between 1 byte and 50 MB.',
+      error: webT()('apiErrors.chooseAnAudioFileBetween1ByteAnd50MB'),
     };
   }
   const title = file.name.replace(/\.[^.]+$/, '').trim() || 'Announcement';
@@ -227,7 +228,10 @@ export async function uploadAnnouncementClip(file: File): Promise<
   try {
     const duration = await readAudioFileDuration(file);
     if (duration !== undefined && duration > 600) {
-      return { ok: false, error: 'Clips can be up to 10 minutes long.' };
+      return {
+        ok: false,
+        error: webT()('apiErrors.clipsCanBeUpTo10MinutesLong'),
+      };
     }
     const durationSec = announcementDurationSec(duration);
     const prepared = await requestJson<{ uploadId: string; uploadUrl: string }>(

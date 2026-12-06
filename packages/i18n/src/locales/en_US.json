@@ -5951,7 +5951,8 @@
       "year": "Year",
       "length": "Length",
       "loudness": "Loudness",
-      "energy": "Energy"
+      "energy": "Energy",
+      "key": "Key"
     },
     "channelVizPacks": {
       "clubNight": "Club night",
@@ -7465,7 +7466,9 @@
       "resume": "Resume",
       "pause": "Pause",
       "pausedProgress": "Paused {{done}} of {{total}}",
-      "analyzingProgress": "Analyzing {{done}} of {{total}}"
+      "analyzingProgress": "Analyzing {{done}} of {{total}}",
+      "analyzedSummary": "{{done}} of {{total}} tracks analyzed (waveform, loudness, BPM, key)",
+      "idleSummary": "Waveform, loudness, BPM and key"
     },
     "organizeFilesDialogStates": {
       "moveFiles": "Move files",
@@ -8201,7 +8204,8 @@
     },
     "localLibraryToolsText": {
       "findMissingArtwork": "Find missing artwork",
-      "backUpCatalog": "Back up catalog"
+      "backUpCatalog": "Back up catalog",
+      "backupSummary": "{{tracks}} tracks, {{playlists}} playlists and {{edits}} edited tags saved. Your music files are not included."
     },
     "playlistImportText": {
       "findMissingInFolder": "Find missing files in a folder…",
@@ -10792,7 +10796,69 @@
       "couldNotRemoveTheGuest": "Could not remove the guest",
       "couldNotInviteThatPerson": "Could not invite that person",
       "pressKitImageLimit": "Press kit is limited to {{count}} images",
-      "queuedThenFailed": "Queued {{count}}, then: {{reason}}"
+      "queuedThenFailed": "Queued {{count}}, then: {{reason}}",
+      "addFailed": "Add failed",
+      "bookingFailed": "Booking failed",
+      "bookingNotFound": "Booking not found",
+      "cancelFailed": "Cancel failed",
+      "chooseAnAudioFileBetween1ByteAnd50MB": "Choose an audio file between 1 byte and 50 MB.",
+      "clipsCanBeUpTo10MinutesLong": "Clips can be up to 10 minutes long.",
+      "confirmFailed": "Confirm failed",
+      "connectFirst": "Connect first",
+      "couldNotAddTheArtwork": "Could not add the artwork",
+      "couldNotAddToTheRotation": "Could not add to the rotation",
+      "couldNotBan": "Could not ban",
+      "couldNotConnectBluesky": "Could not connect Bluesky",
+      "couldNotQueueThePost": "Could not queue the post",
+      "couldNotRecordTheShare": "Could not record the share",
+      "couldNotSave": "Could not save",
+      "couldNotUseThatImage": "Could not use that image",
+      "disableFailed": "Disable failed",
+      "downloadFailed": "Download failed",
+      "failed": "Failed",
+      "failedToRemove": "Failed to remove",
+      "failedToUpdate": "Failed to update",
+      "fileMustBe10MBOrSmaller": "File must be 10 MB or smaller.",
+      "fingerprintingFailed": "Fingerprinting failed",
+      "ingestRejectedTheStreamKey": "Ingest rejected the stream key.",
+      "installFailed": "Install failed",
+      "invalidThemeJSON": "Invalid theme JSON",
+      "linkFailed": "Link failed",
+      "listenbrainzTokenIsInvalid": "ListenBrainz token is invalid.",
+      "logInFirstToActivateAFanSub": "Log in first to activate a fan sub.",
+      "logInFirstToCreateAChannel": "Log in first to create a channel.",
+      "masteringFailed": "Mastering failed.",
+      "memberNotFound": "Member not found",
+      "patchFailed": "Patch failed",
+      "playlistHasNoArchiveTracksToRotate": "Playlist has no archive tracks to rotate",
+      "projectNotFound": "Project not found",
+      "provisionFailed": "Provision failed",
+      "removeFailed": "Remove failed",
+      "renameFailed": "Rename failed",
+      "renderFailed": "Render failed",
+      "reorderFailed": "Reorder failed",
+      "restartFailed": "Restart failed",
+      "searchFailed": "Search failed",
+      "setDomainFailed": "Set domain failed",
+      "setupFailed": "Setup failed",
+      "statusFailed": "Status failed",
+      "submissionFailed": "Submission failed",
+      "submitFailed": "Submit failed",
+      "subscribeFailed": "Subscribe failed",
+      "subscriptionFailed": "Subscription failed",
+      "testFailed": "Test failed",
+      "themeNameCannotBeEmpty": "Theme name cannot be empty.",
+      "themeWasNotFound": "Theme was not found.",
+      "trackLoadFailed": "Track load failed",
+      "unexpectedCheckoutResponse": "Unexpected checkout response",
+      "unexpectedProvisionResponse": "Unexpected provision response",
+      "unexpectedSubscribeResponse": "Unexpected subscribe response",
+      "uninstallFailed": "Uninstall failed",
+      "unlinkFailed": "Unlink failed",
+      "useJPEGPNGOrWebP": "Use JPEG, PNG, or WebP",
+      "usePNGOrWebPSoTheLogoKeepsItsTransparency": "Use PNG or WebP so the logo keeps its transparency",
+      "useAnMP4WebMVideoOrAJPEGPNGWebPGIFImage": "Use an MP4/WebM video or a JPEG/PNG/WebP/GIF image.",
+      "verifyFailed": "Verify failed"
     },
     "nativePlayback": {
       "missingSkipped_one": "1 file is missing and was skipped.",
@@ -10936,6 +11002,131 @@
       "CONFIRMED": "Confirmed",
       "PAID": "Paid",
       "UNCLAIMED": "Unclaimed"
+    },
+    "smartRuleFields": {
+      "genre": "Genre",
+      "artist": "Artist",
+      "album": "Album",
+      "composer": "Composer",
+      "title": "Title",
+      "format": "Format",
+      "tag": "Tag",
+      "rating": "Rating (stars)",
+      "playCount": "Play count",
+      "lastPlayed": "Last played",
+      "added": "Date added",
+      "year": "Year",
+      "duration": "Length (seconds)",
+      "bpm": "BPM",
+      "key": "Key",
+      "loudness": "Loudness (LUFS)",
+      "energy": "Energy (1-10)",
+      "analyzed": "Analysis"
+    },
+    "smartRuleOps": {
+      "is": "is",
+      "isNot": "is not",
+      "contains": "contains",
+      "notContains": "does not contain",
+      "atLeast": "is at least",
+      "atMost": "is at most",
+      "above": "is more than",
+      "below": "is less than",
+      "startsWith": "starts with",
+      "between": "is between",
+      "inLastDays": "is within the last … days",
+      "notInLastDays": "is not within the last … days",
+      "before": "is before",
+      "after": "is after",
+      "isSet": "has a value",
+      "isNotSet": "has no value",
+      "analyzed": "has been analyzed",
+      "notAnalyzed": "has not been analyzed"
+    },
+    "smartRuleSummary": {
+      "everyTrack": "Every track",
+      "and": " and ",
+      "or": " or ",
+      "range": "{{from}} and {{to}}",
+      "matches_one": "{{n}} track matches right now",
+      "matches_other": "{{n}} tracks match right now",
+      "checking": "Checking…"
+    },
+    "jsxText30j": {
+      "fullPageOn": "Full page on tahti.live{{path}}",
+      "latestPublicVersion": "Looking for the latest public version?",
+      "discordPrivacy": "Privacy policy and terms for the Discord app:",
+      "blockedExplainer": "You and the people you block can't message each other, comment on, love or repost each other's tracks, @mention each other, or join each other's jams and collaborative playlists, and they can't post or react in your channel's chat. Following stops both ways. They aren't told. Block someone from their artist page or from a conversation in Messages.",
+      "ingestServer": "Ingest server:",
+      "platformChoosesIngest": "the platform chooses the ingest server",
+      "extraCredits": "Extra credits & roles",
+      "fanTiersList": "Fan tiers: {{tiers}}",
+      "activeRotation": "Active rotation · {{count}}"
+    },
+    "greenRoom30j": {
+      "preShowPreview": "{{name}}'s pre-show preview",
+      "inviteOnly": "Invite-only pre-show preview",
+      "notOpened": "{{name}} has not opened the green room for this broadcast yet.",
+      "nowLive": "{{name}} is now live — the show has moved to the public channel.",
+      "previewTitle": "{{name}} — green room preview"
+    },
+    "imageAlts30j": {
+      "thumbnail": "{{name}} thumbnail",
+      "preview": "{{name}} preview",
+      "cover": "{{name}} cover",
+      "artwork": "{{name}} artwork",
+      "logo": "{{name}} logo"
+    },
+    "queueRestore30j": {
+      "removedMany": "{{count}} tracks from your saved queue are no longer available and were removed.",
+      "removedOne": "1 track from your saved queue is no longer available and was removed."
+    },
+    "commentMarkers30j": {
+      "many": "{{clock}} · {{count}} comments"
+    },
+    "stemMixer30j": {
+      "level": "{{name}} level"
+    },
+    "uploadToasts30j": {
+      "updated": "{{name}} updated."
+    },
+    "radioPlaylist30j": {
+      "option": "{{name}} · {{count}} tracks",
+      "contains_one": "{{name}} contains {{count}} track. Choose how to add it.",
+      "contains_other": "{{name}} contains {{count}} tracks. Choose how to add it."
+    },
+    "trackInsights30j": {
+      "listeners": "{{n}} listeners"
+    },
+    "materialCounts30j": {
+      "sounds_one": "{{count}} sound",
+      "sounds_other": "{{count}} sounds"
+    },
+    "analysisResult30j": {
+      "analyzed": "{{count}} analyzed",
+      "reused": "{{count}} already done",
+      "failed": "{{count}} could not be read"
+    },
+    "buildAge30j": {
+      "justNow": "just now",
+      "minutes_one": "{{count}} minute ago",
+      "minutes_other": "{{count}} minutes ago",
+      "hours_one": "{{count}} hour ago",
+      "hours_other": "{{count}} hours ago",
+      "days_one": "{{count}} day ago",
+      "days_other": "{{count}} days ago"
+    },
+    "starRating30j": {
+      "label": "{{stars}} of {{max}} stars"
+    },
+    "newsFeeds30j": {
+      "added": "{{name}} added"
+    },
+    "navStructure30j": {
+      "submenu": "{{name}} submenu"
+    },
+    "collectionMenu30j": {
+      "deleted": "{{kind}} deleted."
     }
   },
   "studioEditor": {

@@ -9,6 +9,7 @@ import { uploadUserMediaFile } from '../api/user-media';
 import { cn } from '../lib/cn';
 import type { ImageSlot } from '../lib/imageSlots';
 import { IMAGE_UPLOAD_ACCEPT_ATTR } from '../lib/imageUploadContentType';
+import { webT } from '../lib/webT';
 import { ImageSlotDeleteBadge } from './imageSlot/ImageSlotDeleteBadge';
 import { ImageSlotPreviewDialog } from './imageSlot/ImageSlotPreviewDialog';
 import { useImageRecrop, type RecropFile } from './imageSlot/useImageRecrop';
@@ -73,7 +74,7 @@ export function BackdropUploadButton({
       return;
     }
     onChange(result.data.url);
-    toast.success(`${label} updated.`);
+    toast.success(webT()('uploadToasts30j.updated', { name: label }));
     setOpen(false);
   };
 

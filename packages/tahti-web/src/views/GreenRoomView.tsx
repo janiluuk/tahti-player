@@ -11,6 +11,7 @@ import {
 import { fetchProfile } from '../api/client';
 import { PageBackLink } from '../components/PageBackLink';
 import { PageEmpty, PageLoading } from '../components/PageStates';
+import { webT } from '../lib/webT';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { usePlayerStore } from '../stores/playerStore';
 
@@ -98,8 +99,8 @@ export function GreenRoomView({ username }: { username: string }) {
     />
   );
   const subtitle = access
-    ? `${access.artistDisplayName}'s pre-show preview`
-    : 'Invite-only pre-show preview';
+    ? webT()('greenRoom30j.preShowPreview', { name: access.artistDisplayName })
+    : webT()('greenRoom30j.inviteOnly');
 
   if (loading) {
     return (
@@ -163,7 +164,9 @@ export function GreenRoomView({ username }: { username: string }) {
         {backLink}
         <PageEmpty
           title={t('empties.notOpenYet')}
-          description={`${access.artistDisplayName} has not opened the green room for this broadcast yet.`}
+          description={webT()('greenRoom30j.notOpened', {
+            name: access.artistDisplayName,
+          })}
           action={checkAgain}
         />
       </ViewShell>
@@ -199,7 +202,9 @@ export function GreenRoomView({ username }: { username: string }) {
         <PageEmpty
           icon="radio"
           title={t('empties.onAir')}
-          description={`${access.artistDisplayName} is now live — the show has moved to the public channel.`}
+          description={webT()('greenRoom30j.nowLive', {
+            name: access.artistDisplayName,
+          })}
           action={
             channelSlug ? (
               <ButtonLink
@@ -252,7 +257,9 @@ export function GreenRoomView({ username }: { username: string }) {
             play({
               id: `green-room:${channelSlug}`,
               kind: 'live',
-              title: `${access.artistDisplayName} — green room preview`,
+              title: webT()('greenRoom30j.previewTitle', {
+                name: access.artistDisplayName,
+              }),
               artist: access.artistDisplayName,
               streamUrl: access.hlsUrl!,
               protocol: 'hls',

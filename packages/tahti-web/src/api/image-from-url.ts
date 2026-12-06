@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { webT } from '../lib/webT';
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
 
@@ -7,7 +8,10 @@ type ImageResult = { ok: true; url: string } | { ok: false; error: string };
 
 const failed = (err: unknown): ImageResult => ({
   ok: false,
-  error: err instanceof Error ? err.message : 'Could not use that image',
+  error:
+    err instanceof Error
+      ? err.message
+      : webT()('apiErrors.couldNotUseThatImage'),
 });
 
 /** The API downloads the image itself, so it has to be publicly reachable;

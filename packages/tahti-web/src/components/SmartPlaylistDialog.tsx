@@ -13,6 +13,7 @@ import {
   Tooltip,
 } from '@tahti-player/ui';
 
+import { formatNumber } from '../lib/locale';
 import type {
   NativeSmartDefinition,
   NativeSmartRule,
@@ -26,6 +27,7 @@ import {
   newRule,
   opsFor,
   RULE_FIELDS,
+  ruleFieldLabel,
   smartSorts,
   withField,
 } from './smartPlaylistRules';
@@ -181,7 +183,7 @@ export function SmartPlaylistDialog({
                   }
                   options={RULE_FIELDS.map((f) => ({
                     id: f.id,
-                    label: f.label,
+                    label: ruleFieldLabel(f.id),
                   }))}
                 />
                 <Select
@@ -296,9 +298,12 @@ export function SmartPlaylistDialog({
             {problem ? (
               <span className="text-accent-red-strong">{problem}</span>
             ) : matches === null ? (
-              'Checking…'
+              webT()('smartRuleSummary.checking')
             ) : (
-              `${matches.toLocaleString('en-US')} ${matches === 1 ? 'track matches' : 'tracks match'} right now`
+              webT()('smartRuleSummary.matches', {
+                count: matches,
+                n: formatNumber(matches),
+              })
             )}
           </p>
         </div>

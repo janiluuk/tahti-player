@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { webT } from '../lib/webT';
 import { mockChatBans } from './artist-settings/mock';
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
@@ -137,7 +138,8 @@ export async function banChatMessageSender(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not ban',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.couldNotBan'),
     };
   }
 }

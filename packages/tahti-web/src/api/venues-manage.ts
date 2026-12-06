@@ -1,3 +1,4 @@
+import { webT } from '../lib/webT';
 import type { FetchMeta } from './client';
 import { failMeta, isForceMock } from './mode';
 import { requestJson } from './request-json';
@@ -103,7 +104,8 @@ export async function patchVenue(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Save failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.saveFailed'),
     };
   }
 }
@@ -140,7 +142,8 @@ export async function createVenueBroadcast(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Booking failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.bookingFailed'),
     };
   }
 }
@@ -164,7 +167,8 @@ export async function cancelVenueBroadcast(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Cancel failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.cancelFailed'),
     };
   }
 }

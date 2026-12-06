@@ -1,3 +1,4 @@
+import { webT } from '../lib/webT';
 import { clearGetCache } from './getCache';
 import { apiBase } from './http';
 import { getMockSessionUser, setMockSessionUser } from './mock-session';
@@ -9,7 +10,10 @@ export async function provisionChannel(): Promise<
   if (isForceMock()) {
     const user = getMockSessionUser();
     if (!user) {
-      return { ok: false, error: 'Log in first to create a channel.' };
+      return {
+        ok: false,
+        error: webT()('apiErrors.logInFirstToCreateAChannel'),
+      };
     }
     const slug = user.username || 'demo';
     setMockSessionUser({
@@ -42,13 +46,19 @@ export async function provisionChannel(): Promise<
     }
     const data = (await res.json()) as { slug?: string };
     if (!data.slug) {
-      return { ok: false, error: 'Unexpected provision response' };
+      return {
+        ok: false,
+        error: webT()('apiErrors.unexpectedProvisionResponse'),
+      };
     }
     return { ok: true, slug: data.slug };
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Provision failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : webT()('apiErrors.provisionFailed'),
     };
   }
 }

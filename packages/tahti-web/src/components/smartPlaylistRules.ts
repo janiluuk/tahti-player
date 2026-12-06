@@ -7,6 +7,7 @@ import type {
   NativeSmartRule,
   NativeSortColumn,
 } from '../lib/nativeLibrary';
+import { webT } from '../lib/webT';
 
 type FieldKind = 'text' | 'number' | 'days' | 'tag' | 'key' | 'flag';
 
@@ -36,24 +37,85 @@ export const RULE_FIELDS: Array<{
   { id: 'analyzed', label: 'Analysis', kind: 'flag' },
 ];
 
-const OP_LABELS: Record<NativeRuleOp, string> = {
-  is: 'is',
-  isNot: 'is not',
-  contains: 'contains',
-  notContains: 'does not contain',
-  atLeast: 'is at least',
-  atMost: 'is at most',
-  above: 'is more than',
-  below: 'is less than',
-  startsWith: 'starts with',
-  between: 'is between',
-  inLastDays: 'is within the last … days',
-  notInLastDays: 'is not within the last … days',
-  before: 'is before',
-  after: 'is after',
-  isSet: 'has a value',
-  isNotSet: 'has no value',
-};
+function opLabel(op: NativeRuleOp): string {
+  const t = webT();
+  switch (op) {
+    case 'is':
+      return t('smartRuleOps.is');
+    case 'isNot':
+      return t('smartRuleOps.isNot');
+    case 'contains':
+      return t('smartRuleOps.contains');
+    case 'notContains':
+      return t('smartRuleOps.notContains');
+    case 'atLeast':
+      return t('smartRuleOps.atLeast');
+    case 'atMost':
+      return t('smartRuleOps.atMost');
+    case 'above':
+      return t('smartRuleOps.above');
+    case 'below':
+      return t('smartRuleOps.below');
+    case 'startsWith':
+      return t('smartRuleOps.startsWith');
+    case 'between':
+      return t('smartRuleOps.between');
+    case 'inLastDays':
+      return t('smartRuleOps.inLastDays');
+    case 'notInLastDays':
+      return t('smartRuleOps.notInLastDays');
+    case 'before':
+      return t('smartRuleOps.before');
+    case 'after':
+      return t('smartRuleOps.after');
+    case 'isSet':
+      return t('smartRuleOps.isSet');
+    default:
+      return t('smartRuleOps.isNotSet');
+  }
+}
+
+export function ruleFieldLabel(field: NativeRuleField): string {
+  const t = webT();
+  switch (field) {
+    case 'genre':
+      return t('smartRuleFields.genre');
+    case 'artist':
+      return t('smartRuleFields.artist');
+    case 'album':
+      return t('smartRuleFields.album');
+    case 'composer':
+      return t('smartRuleFields.composer');
+    case 'title':
+      return t('smartRuleFields.title');
+    case 'format':
+      return t('smartRuleFields.format');
+    case 'tag':
+      return t('smartRuleFields.tag');
+    case 'rating':
+      return t('smartRuleFields.rating');
+    case 'playCount':
+      return t('smartRuleFields.playCount');
+    case 'lastPlayed':
+      return t('smartRuleFields.lastPlayed');
+    case 'added':
+      return t('smartRuleFields.added');
+    case 'year':
+      return t('smartRuleFields.year');
+    case 'duration':
+      return t('smartRuleFields.duration');
+    case 'bpm':
+      return t('smartRuleFields.bpm');
+    case 'key':
+      return t('smartRuleFields.key');
+    case 'loudness':
+      return t('smartRuleFields.loudness');
+    case 'energy':
+      return t('smartRuleFields.energy');
+    default:
+      return t('smartRuleFields.analyzed');
+  }
+}
 
 const OPS_BY_KIND: Record<FieldKind, NativeRuleOp[]> = {
   text: [
@@ -96,13 +158,12 @@ const fieldOf = (field: NativeRuleField) =>
 export function opsFor(field: NativeRuleField) {
   return OPS_BY_KIND[fieldOf(field).kind].map((id) => ({
     id,
-    // "has a value" reads oddly for the analysis flag.
     label:
       field === 'analyzed'
         ? id === 'isSet'
-          ? 'has been analyzed'
-          : 'has not been analyzed'
-        : OP_LABELS[id],
+          ? webT()('smartRuleOps.analyzed')
+          : webT()('smartRuleOps.notAnalyzed')
+        : opLabel(id),
   }));
 }
 
@@ -118,7 +179,6 @@ export function fieldKind(field: NativeRuleField): FieldKind {
   return fieldOf(field).kind;
 }
 
-/** The value a picker-only field starts with, so the rule is valid as shown. */
 function defaultValue(field: NativeRuleField): string {
   if (field === 'rating') {
     return '4';
@@ -129,7 +189,6 @@ function defaultValue(field: NativeRuleField): string {
   return '';
 }
 
-/** A rule with sensible defaults for `field`. */
 export function newRule(field: NativeRuleField = 'genre'): NativeSmartRule {
   return {
     field,
@@ -139,7 +198,6 @@ export function newRule(field: NativeRuleField = 'genre'): NativeSmartRule {
   };
 }
 
-/** Keeps a rule valid when its field changes (operators differ per field). */
 export function withField(
   rule: NativeSmartRule,
   field: NativeRuleField,
@@ -165,7 +223,7 @@ export function smartSorts(
     { id: 'album', label: t('smartPlaylistRules.album') },
     { id: 'composer', label: t('smartPlaylistRules.composer') },
     { id: 'bpm', label: 'BPM' },
-    { id: 'key', label: 'Key' },
+    { id: 'key', label: t('smartPlaylistRules.key') },
     { id: 'rating', label: t('smartPlaylistRules.rating') },
     { id: 'plays', label: t('smartPlaylistRules.playCount') },
     { id: 'lastPlayed', label: t('smartPlaylistRules.lastPlayed') },
@@ -186,15 +244,16 @@ export const EMPTY_SMART: NativeSmartDefinition = {
   limit: null,
 };
 
-/** One-line description of a rule set, for the list. */
 export function describeRules(definition: NativeSmartDefinition): string {
   if (definition.rules.length === 0) {
-    return 'Every track';
+    return webT()('smartRuleSummary.everyTrack');
   }
-  const joiner = definition.matchAll ? ' and ' : ' or ';
+  const joiner = definition.matchAll
+    ? webT()('smartRuleSummary.and')
+    : webT()('smartRuleSummary.or');
   return definition.rules
     .map((rule) => {
-      const label = fieldOf(rule.field).label.replace(/ \(.*\)$/, '');
+      const label = ruleFieldLabel(rule.field).replace(/ \(.*\)$/, '');
       const op =
         opsFor(rule.field).find((item) => item.id === rule.op)?.label ??
         rule.op;
@@ -202,7 +261,10 @@ export function describeRules(definition: NativeSmartDefinition): string {
         return `${label} ${op}`;
       }
       const value = needsSecondValue(rule.op)
-        ? `${rule.value ?? ''} and ${rule.value2 ?? ''}`
+        ? webT()('smartRuleSummary.range', {
+            from: rule.value ?? '',
+            to: rule.value2 ?? '',
+          })
         : (rule.value ?? '');
       return `${label} ${op.replace('…', String(rule.value ?? ''))}${rule.op.includes('LastDays') ? '' : ` ${value}`}`;
     })

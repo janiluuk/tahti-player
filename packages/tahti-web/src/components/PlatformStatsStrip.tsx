@@ -4,9 +4,8 @@ import { useTranslation } from '@tahti-player/i18n';
 import { StatTile } from '@tahti-player/ui';
 
 import { fetchPlatformStats, type PlatformStats } from '../api/platform-stats';
+import { formatNumber } from '../lib/locale';
 import { formatBytes } from '../lib/storageFormat';
-
-const numberFormat = new Intl.NumberFormat('en-US');
 
 function storageLabel(bytes: number): string {
   return bytes >= 1024 ** 4
@@ -41,15 +40,15 @@ export function PlatformStatsStrip() {
     >
       <StatTile
         label={t('platformStats.broadcastingArtists')}
-        value={numberFormat.format(stats.activeArtists)}
+        value={formatNumber(stats.activeArtists)}
       />
       <StatTile
         label={t('platformStats.broadcastsThisMonth')}
-        value={numberFormat.format(stats.broadcastsThisMonth)}
+        value={formatNumber(stats.broadcastsThisMonth)}
       />
       <StatTile
         label={t('platformStats.hoursOnAir')}
-        value={numberFormat.format(stats.totalHours)}
+        value={formatNumber(stats.totalHours)}
       />
       <StatTile
         label={t('platformStats.musicStored')}

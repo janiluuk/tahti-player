@@ -6,6 +6,7 @@ import { i18n, useTranslation } from '@tahti-player/i18n';
 import { Button, Dialog, InlineError, Loader, Tooltip } from '@tahti-player/ui';
 
 import { formatLibrarySize } from '../lib/libraryFormat';
+import { formatNumber } from '../lib/locale';
 import type {
   NativeDuplicateGroup,
   NativeLibraryTrack,
@@ -100,12 +101,12 @@ export function DuplicatesDialog({
           : result.alreadyCurrent
             ? t('duplicatesDialogBatch30.comparedFilesUpToDate', {
                 count: result.hashed,
-                n: result.hashed.toLocaleString('en-US'),
-                current: result.alreadyCurrent.toLocaleString('en-US'),
+                n: formatNumber(result.hashed),
+                current: formatNumber(result.alreadyCurrent),
               })
             : t('duplicatesDialogBatch30.comparedFiles', {
                 count: result.hashed,
-                n: result.hashed.toLocaleString('en-US'),
+                n: formatNumber(result.hashed),
               }),
         result.failed
           ? {
@@ -141,7 +142,7 @@ export function DuplicatesDialog({
         t('duplicatesDialogBatch30.keptAndMerged', {
           title: keep.title,
           count: result.removed,
-          n: result.removed.toLocaleString('en-US'),
+          n: formatNumber(result.removed),
         }),
         {
           description: t('duplicatesDialogBatch30.mergeCarriedOver'),
@@ -206,8 +207,8 @@ export function DuplicatesDialog({
               <span className="text-foreground-secondary text-xs" role="status">
                 {hashing.total > 0
                   ? t('duplicatesDialogBatch30.comparingProgress', {
-                      done: hashing.done.toLocaleString('en-US'),
-                      total: hashing.total.toLocaleString('en-US'),
+                      done: formatNumber(hashing.done),
+                      total: formatNumber(hashing.total),
                     })
                   : t('duplicatesDialogBatch30.starting')}
               </span>

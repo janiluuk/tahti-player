@@ -1,3 +1,4 @@
+import { webT } from '../../lib/webT';
 import { isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
 import { mockVisual, setMockVisual } from './mock';
@@ -168,7 +169,8 @@ export async function patchChannelVisual(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Save failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.saveFailed'),
     };
   }
 }

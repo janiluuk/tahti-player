@@ -2,6 +2,7 @@
  * `admin.ts` and available for other domain clients to adopt without
  * duplicating fetch helpers. */
 
+import { webT } from '../lib/webT';
 import { cachedGet, clearGetCache } from './getCache';
 
 export const apiBase = () => {
@@ -83,7 +84,7 @@ export async function mutate(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Failed',
+      error: err instanceof Error ? err.message : webT()('apiErrors.failed'),
     };
   }
 }

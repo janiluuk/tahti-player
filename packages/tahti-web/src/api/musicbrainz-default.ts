@@ -1,3 +1,4 @@
+import { webT } from '../lib/webT';
 import type { FetchMeta } from './client';
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
@@ -54,7 +55,8 @@ export async function saveMusicbrainzDefault(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Could not save',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.couldNotSave'),
     };
   }
 }

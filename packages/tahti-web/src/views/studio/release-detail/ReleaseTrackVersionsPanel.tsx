@@ -16,6 +16,7 @@ import { PageEmpty } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
 import { usePolling } from '../../../hooks/usePolling';
 import { formatDuration } from '../../../lib/playableToTrack';
+import { studioT } from '../../../lib/webT';
 
 type ReleaseTrack = NonNullable<StudioRelease['tracks']>[number];
 
@@ -102,7 +103,9 @@ function TrackVersions({
       {versions === null ? null : (
         <ul
           className="flex flex-col gap-1.5"
-          aria-label={`${track.title} versions`}
+          aria-label={studioT()('studio:collectionEdit30j.versions', {
+            name: track.title,
+          })}
         >
           {versions.map((version) => (
             <li

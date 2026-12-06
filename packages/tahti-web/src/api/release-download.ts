@@ -1,6 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { listenerFingerprint } from '../lib/listenerFingerprint';
+import { webT } from '../lib/webT';
 import { apiBase } from './http';
 import { isForceMock } from './mode';
 import type { TrackAccessGate } from './track-detail-types';
@@ -72,7 +73,8 @@ export async function downloadReleaseTrack(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Download failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.downloadFailed'),
     };
   }
 }

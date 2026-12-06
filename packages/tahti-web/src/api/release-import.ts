@@ -1,3 +1,4 @@
+import { webT } from '../lib/webT';
 import { isForceMock } from './mode';
 import { requestJson } from './request-json';
 
@@ -47,7 +48,8 @@ export async function importReleasesCsv(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Import failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.importFailed'),
     };
   }
 }

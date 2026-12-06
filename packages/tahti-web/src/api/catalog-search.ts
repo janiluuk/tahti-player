@@ -1,3 +1,4 @@
+import { webT } from '../lib/webT';
 import { getJson, sendJson } from './http';
 import { isForceMock } from './mode';
 
@@ -67,7 +68,8 @@ export async function searchCatalogTracks(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Search failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.searchFailed'),
     };
   }
 }
@@ -89,7 +91,10 @@ export async function addTrackToCollaborativePlaylist(
     );
     return { ok: true, itemId: item?.id ?? null };
   } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : 'Failed' };
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : webT()('apiErrors.failed'),
+    };
   }
 }
 
@@ -108,6 +113,9 @@ export async function removeOwnCollaborativeAdd(
     );
     return { ok: true };
   } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : 'Failed' };
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : webT()('apiErrors.failed'),
+    };
   }
 }

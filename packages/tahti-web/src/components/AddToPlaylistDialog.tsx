@@ -6,6 +6,7 @@ import { useTranslation } from '@tahti-player/i18n';
 import { Button, Dialog, InlineLoader, Input, Loader } from '@tahti-player/ui';
 
 import { formatTotalDuration, pluralTracks } from '../lib/libraryFormat';
+import { formatNumber } from '../lib/locale';
 import type {
   NativePlaylistSummary,
   TahtiNativeLibrary,
@@ -83,7 +84,7 @@ export function AddToPlaylistDialog({
       toast.success(
         t('addToPlaylistDialogBatch35.added', {
           count: added,
-          value: added.toLocaleString('en-US'),
+          value: formatNumber(added),
           name: playlist.name,
         }),
         added < ids.length

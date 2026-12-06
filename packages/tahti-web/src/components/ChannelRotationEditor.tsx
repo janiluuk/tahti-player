@@ -49,7 +49,7 @@ export const ChannelRotationEditor: FC<ChannelRotationEditorProps> = ({
       <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h3 className="text-sm font-bold">
-            Active rotation · {items.length}
+            {t('jsxText30j.activeRotation', { count: items.length })}
           </h3>
           <p className="text-foreground-secondary text-xs">
             {t('channelRotationEditor.reorderingSwitchesPlaybackToIn')}

@@ -128,9 +128,10 @@ export function AdminMissedShowsPanel() {
                     {flag.channel.displayName} · @{flag.channel.username}
                   </div>
                   <div className="text-foreground-secondary mt-1 text-xs">
-                    Scheduled{' '}
-                    <ListingDate value={flag.scheduledLiveShow.startAt} /> ·
-                    detected <ListingDate value={flag.detectedAt} />
+                    {t('admin:adminBatch30j.scheduledDetected')}{' '}
+                    <ListingDate value={flag.scheduledLiveShow.startAt} /> ·{' '}
+                    {t('admin:adminBatch30j.detected')}{' '}
+                    <ListingDate value={flag.detectedAt} />
                   </div>
                 </div>
                 <div className="flex shrink-0 flex-wrap gap-1.5">

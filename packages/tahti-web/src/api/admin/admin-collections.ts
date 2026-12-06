@@ -1,3 +1,4 @@
+import { webT } from '../../lib/webT';
 import { getJson, mutate } from '../http';
 import { isForceMock } from '../mode';
 import type { StudioCollection } from '../studio-types';
@@ -23,7 +24,7 @@ export async function fetchAdminCollection(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Failed',
+      error: err instanceof Error ? err.message : webT()('apiErrors.failed'),
     };
   }
 }

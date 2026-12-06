@@ -18,6 +18,7 @@ import {
 } from '../../../api/artist-settings';
 import { subscribePressKitGalleryReload } from '../../../api/artist-settings/press-kit-gallery-sync';
 import { fetchMeProfile, type ProfileFields } from '../../../api/studio-extras';
+import { studioT } from '../../../lib/webT';
 import { useAuthStore } from '../../../stores/authStore';
 
 export type UploadMode = 'append' | 'replace';
@@ -155,7 +156,9 @@ export function usePressKit() {
         toast.error(uploaded.errors.join('; '));
       } else {
         toast.success(
-          `${uploaded.images.length} image${uploaded.images.length === 1 ? '' : 's'} added.`,
+          studioT()('studio:pressKit30j.imagesAdded', {
+            count: uploaded.images.length,
+          }),
         );
       }
     } catch {

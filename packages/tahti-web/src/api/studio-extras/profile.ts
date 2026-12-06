@@ -1,4 +1,5 @@
 import type { AvatarTheme } from '../../lib/avatarTheme';
+import { webT } from '../../lib/webT';
 import type { FetchMeta } from '.././client';
 import { setMockFreeSubscriptionsEnabled } from '.././mock-profile-preferences';
 import { getMockSessionUser } from '.././mock-session';
@@ -212,7 +213,8 @@ export async function patchMeProfile(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Save failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.saveFailed'),
     };
   }
 }

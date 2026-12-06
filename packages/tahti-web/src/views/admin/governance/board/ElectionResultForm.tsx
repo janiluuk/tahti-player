@@ -51,7 +51,9 @@ export function ElectionResultForm({
         e.preventDefault();
         if (elected.length > election.seats) {
           setError(
-            `Only ${election.seats === 1 ? 'one seat is' : `${election.seats} seats are`} open.`,
+            adminT()('admin:governanceErrors30i.onlySeats', {
+              count: election.seats,
+            }),
           );
           return;
         }

@@ -1,3 +1,4 @@
+import { webT } from '../../lib/webT';
 import type { FetchMeta } from '.././client';
 import { mockFixture } from '.././mock-overrides';
 import {
@@ -82,7 +83,8 @@ export async function createShowBooking(input: {
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Booking failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.bookingFailed'),
     };
   }
 }
@@ -109,7 +111,7 @@ export async function updateShowBooking(
       }),
     );
     if (!updated) {
-      return { ok: false, error: 'Booking not found' };
+      return { ok: false, error: webT()('apiErrors.bookingNotFound') };
     }
     return { ok: true, data: updated };
   }
@@ -125,7 +127,8 @@ export async function updateShowBooking(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Update failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.updateFailed'),
     };
   }
 }
@@ -145,7 +148,8 @@ export async function cancelShowBooking(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Cancel failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.cancelFailed'),
     };
   }
 }

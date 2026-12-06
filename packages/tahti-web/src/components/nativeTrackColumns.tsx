@@ -178,11 +178,20 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
     render: (track) =>
       track.rating > 0 ? (
         <Tooltip
-          content={`${track.rating} of 5 stars`}
+          content={webT()('starRating30j.label', {
+            stars: track.rating,
+            max: 5,
+          })}
           side="top"
           wrapperClassName="inline-flex"
         >
-          <span role="img" aria-label={`${track.rating} of 5 stars`}>
+          <span
+            role="img"
+            aria-label={webT()('starRating30j.label', {
+              stars: track.rating,
+              max: 5,
+            })}
+          >
             {'★'.repeat(track.rating)}
             <span className="opacity-30">{'★'.repeat(5 - track.rating)}</span>
           </span>

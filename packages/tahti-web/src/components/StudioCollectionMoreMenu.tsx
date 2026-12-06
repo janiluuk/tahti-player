@@ -98,7 +98,9 @@ export function StudioCollectionMoreMenu({
       }
       setConfirmOpen(false);
       toast.success(
-        `${kindLabel.charAt(0).toUpperCase()}${kindLabel.slice(1)} deleted.`,
+        webT()('collectionMenu30j.deleted', {
+          kind: `${kindLabel.charAt(0).toUpperCase()}${kindLabel.slice(1)}`,
+        }),
       );
       if (onDeleted) {
         onDeleted();

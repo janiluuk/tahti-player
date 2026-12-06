@@ -395,7 +395,7 @@ export function HelpHubView() {
       </SectionShell>
 
       <p className="text-foreground-secondary border-border border-t pt-5 text-xs">
-        Looking for the latest public version?{' '}
+        {t('jsxText30j.latestPublicVersion')}{' '}
         <ExternalLink
           href={`${PRODUCTION}/help`}
           className="no-underline underline-offset-2 hover:underline"

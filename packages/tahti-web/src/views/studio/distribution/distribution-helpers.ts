@@ -1,13 +1,12 @@
 import type { TFunction } from '@tahti-player/i18n';
 
 import type { ReleaseCatalog } from '../../../api/studio-types';
+import { formatEuros } from '../../../lib/locale';
 
 export function euros(cents: number): string {
-  return new Intl.NumberFormat(undefined, {
-    style: 'currency',
-    currency: 'EUR',
+  return formatEuros(cents, {
     minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
-  }).format(cents / 100);
+  });
 }
 
 export function statusColor(

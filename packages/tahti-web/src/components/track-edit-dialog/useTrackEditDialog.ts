@@ -29,6 +29,7 @@ import {
   releaseDateFromReleasedAt,
   releasedAtFromReleaseDate,
 } from '../../lib/releasedAt';
+import { webT } from '../../lib/webT';
 import { useMasteringFeatureStore } from '../../plugins/mastering/store';
 import { useAuthStore } from '../../stores/authStore';
 import { usePlayerStore } from '../../stores/playerStore';
@@ -174,7 +175,9 @@ export function useTrackEditDialog(
       .catch((err: unknown) => {
         if (!cancelled) {
           setLoadError(
-            err instanceof Error ? err.message : 'Track load failed',
+            err instanceof Error
+              ? err.message
+              : webT()('apiErrors.trackLoadFailed'),
           );
         }
       })

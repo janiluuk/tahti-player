@@ -1,3 +1,4 @@
+import { webT } from '../../lib/webT';
 import { isForceMock } from '../mode';
 import { requestJson } from '../request-json';
 
@@ -18,7 +19,8 @@ export async function downloadStudioReleaseTrack(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Download failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.downloadFailed'),
     };
   }
 }

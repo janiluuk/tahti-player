@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { i18n, useTranslation } from '@tahti-player/i18n';
 import { Button, Loader } from '@tahti-player/ui';
 
+import { formatNumber } from '../lib/locale';
 import type {
   NativeAnalysisProgress,
   NativeAnalysisResult,
@@ -15,12 +16,14 @@ import { webT } from '../lib/webT';
 
 /** Toast text for a finished (or cancelled) analysis run. */
 export function analysisResultMessage(result: NativeAnalysisResult): string {
-  const parts = [`${result.analyzed} analyzed`];
+  const parts = [
+    webT()('analysisResult30j.analyzed', { count: result.analyzed }),
+  ];
   if (result.reused > 0) {
-    parts.push(`${result.reused} already done`);
+    parts.push(webT()('analysisResult30j.reused', { count: result.reused }));
   }
   if (result.failed > 0) {
-    parts.push(`${result.failed} could not be read`);
+    parts.push(webT()('analysisResult30j.failed', { count: result.failed }));
   }
   return parts.join(', ');
 }
@@ -149,8 +152,11 @@ export function LocalLibraryAnalysis({ library, onChanged }: Props) {
           {running && progress
             ? `${t(paused ? 'localLibraryAnalysisStates.pausedProgress' : 'localLibraryAnalysisStates.analyzingProgress', { done: Math.min(progress.done + 1, progress.total), total: progress.total })}${progress.currentTitle ? ` - ${progress.currentTitle}` : ''}`
             : summary
-              ? `${summary.analyzed.toLocaleString('en-US')} of ${summary.total.toLocaleString('en-US')} tracks analyzed (waveform, loudness, BPM, key)`
-              : 'Waveform, loudness, BPM and key'}
+              ? t('localLibraryAnalysisStates.analyzedSummary', {
+                  done: formatNumber(summary.analyzed),
+                  total: formatNumber(summary.total),
+                })
+              : t('localLibraryAnalysisStates.idleSummary')}
         </p>
       </div>
       {running ? (
@@ -191,7 +197,7 @@ export function LocalLibraryAnalysis({ library, onChanged }: Props) {
           <ActivityIcon size={14} aria-hidden />
           {summary && summary.analyzed > 0 && remaining > 0
             ? t('localLibraryAnalysisStates.analyzeRemaining', {
-                remaining: remaining.toLocaleString('en-US'),
+                remaining: formatNumber(remaining),
               })
             : t('localLibraryAnalysisStates.analyzeLibrary')}
         </Button>

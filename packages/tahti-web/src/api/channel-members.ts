@@ -1,5 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
+import { webT } from '../lib/webT';
 import { mockMembers } from './artist-settings/mock';
 import type { ChannelMember } from './artist-settings/moderation';
 import { isForceMock } from './mode';
@@ -48,7 +49,7 @@ export async function updateChannelMember(
   if (isForceMock()) {
     const member = mockMembers.find((item) => item.id === id);
     if (!member) {
-      return { ok: false, error: 'Member not found' };
+      return { ok: false, error: webT()('apiErrors.memberNotFound') };
     }
     Object.assign(member, patch);
     return { ok: true, data: { ...member } };
@@ -107,7 +108,7 @@ export async function uploadChannelMemberPicture(
 > {
   const contentType = file.type || 'image/jpeg';
   if (!MEMBER_PICTURE_TYPES.includes(contentType)) {
-    return { ok: false, error: 'Use JPEG, PNG, or WebP' };
+    return { ok: false, error: webT()('apiErrors.useJPEGPNGOrWebP') };
   }
   if (isForceMock()) {
     const url = URL.createObjectURL(file);
@@ -150,7 +151,7 @@ export async function clearChannelMemberPicture(
   if (isForceMock()) {
     const member = mockMembers.find((item) => item.id === id);
     if (!member) {
-      return { ok: false, error: 'Member not found' };
+      return { ok: false, error: webT()('apiErrors.memberNotFound') };
     }
     member.pictureUrl = null;
     return { ok: true, data: { ...member } };

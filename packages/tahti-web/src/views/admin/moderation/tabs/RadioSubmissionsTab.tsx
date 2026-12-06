@@ -21,6 +21,7 @@ import {
 } from '../../../../components/PageStates';
 import { StudioPanel } from '../../../../components/StudioPanel';
 import { apiResult, useSnapshotFetch } from '../../../../lib/useSnapshotFetch';
+import { adminT } from '../../../../lib/webT';
 import { usePlayerStore } from '../../../../stores/playerStore';
 
 function statusBadge(status: AdminRadioSubmissionStatus): {
@@ -79,8 +80,12 @@ export function RadioSubmissionsTab() {
     );
     toast.success(
       status === 'APPROVED'
-        ? `${row.sound.title} is approved for Tahti Radio.`
-        : `${row.sound.title} was rejected.`,
+        ? adminT()('admin:adminBatch30j.radioApproved', {
+            name: row.sound.title,
+          })
+        : adminT()('admin:adminBatch30j.radioRejected', {
+            name: row.sound.title,
+          }),
     );
   };
 

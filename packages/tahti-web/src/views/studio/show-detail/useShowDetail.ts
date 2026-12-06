@@ -18,6 +18,7 @@ import {
 } from '../../../api/shows';
 import { uploadSoundFile } from '../../../api/studio';
 import { uploadUserMediaFile } from '../../../api/user-media';
+import { studioT } from '../../../lib/webT';
 
 /** Loading, editing, booking and episode creation for one show series. */
 export function useShowDetail(id: string) {
@@ -303,7 +304,9 @@ export function useShowDetail(id: string) {
       if (!ep.ok) {
         toast.error(
           soundId
-            ? `${ep.error} The audio was uploaded to your library; add it to an episode later.`
+            ? studioT()('studio:studioBatch30i.audioUploadedLater', {
+                error: ep.error,
+              })
             : ep.error,
         );
         return;

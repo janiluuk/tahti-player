@@ -1,3 +1,4 @@
+import { webT } from '../lib/webT';
 import { requestJson } from './client-request';
 import {
   DEMO_HLS,
@@ -166,7 +167,8 @@ export async function fetchTracksByTag(
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Search failed',
+      error:
+        err instanceof Error ? err.message : webT()('apiErrors.searchFailed'),
     };
   }
 }

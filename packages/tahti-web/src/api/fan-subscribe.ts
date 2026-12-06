@@ -1,3 +1,4 @@
+import { webT } from '../lib/webT';
 import { getJson, requestJson } from './client-request';
 import { mockFanTiers } from './mock';
 import { getMockSessionUser, mockActivateSubscription } from './mock-session';
@@ -53,7 +54,10 @@ export async function startFanSubscribe(
 > {
   if (isForceMock()) {
     if (!getMockSessionUser()) {
-      return { ok: false, error: 'Log in first to activate a fan sub.' };
+      return {
+        ok: false,
+        error: webT()('apiErrors.logInFirstToActivateAFanSub'),
+      };
     }
     const row = mockActivateSubscription(username, tierId);
     return {
@@ -82,11 +86,17 @@ export async function startFanSubscribe(
     if (data.checkoutUrl) {
       return { ok: true, checkoutUrl: data.checkoutUrl };
     }
-    return { ok: false, error: 'Unexpected subscribe response' };
+    return {
+      ok: false,
+      error: webT()('apiErrors.unexpectedSubscribeResponse'),
+    };
   } catch (err) {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : 'Subscribe failed',
+      error:
+        err instanceof Error
+          ? err.message
+          : webT()('apiErrors.subscribeFailed'),
     };
   }
 }

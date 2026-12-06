@@ -44,7 +44,7 @@ export function NewsFeedSuggestions({
                     onClick={() => onAdd(feed)}
                     aria-label={
                       added
-                        ? `${feed.title} added`
+                        ? webT()('newsFeeds30j.added', { name: feed.title })
                         : webT()('a11yNamed.add', { name: feed.title })
                     }
                   >

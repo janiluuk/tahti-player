@@ -376,7 +376,8 @@
     "nextEpisodeNumber": "Seuraavan jakson numero",
     "saveDefaults": "Tallenna oletukset",
     "schedule": "Aikataulu",
-    "episodes": "Jaksot"
+    "episodes": "Jaksot",
+    "nextSlot": "Seuraava aikaväli:"
   },
   "studioHomeGrid": {
     "upload": "Lataa"
@@ -925,7 +926,8 @@
   },
   "recentActivitySection": {
     "recentUploads": "Viimeisimmät lataukset",
-    "fanSubscriptions": "Fanitilaukset"
+    "fanSubscriptions": "Fanitilaukset",
+    "paidOutThisMonth": "Maksettu sinulle tässä kuussa · Fanit ja tulot"
   },
   "deliveryTab": {
     "submitsCatalogMetadataToRevelator": "Lähettää luettelon tiedot Revelatoriin (Spotify, Apple ym.). Jokaisella kappaleella on oltava UPC tai ISRC.",
@@ -3096,7 +3098,12 @@
     "payAndSubmit": "Maksa {{fee}} ja lähetä",
     "submitTo": "Lähetä palveluun {{provider}}",
     "selectAtMost": "Valitse enintään {{max}} ääntä tai käytä suodattimen kanssa ”Valitse kaikki osumat”.",
-    "removeFade": "Poista häivytys: {{fade}}"
+    "removeFade": "Poista häivytys: {{fade}}",
+    "audioUploadedLater": "{{error}} Ääni ladattiin kirjastoosi; lisää se jaksoon myöhemmin.",
+    "splitReady": "{{name}}: jako valmis.",
+    "splitFailed": "{{name}}: jako epäonnistui.",
+    "scheduled": "{{name}} ajastettu.",
+    "copied": "{{name}} kopioitu."
   },
   "statusLabels30i": {
     "stem": {
@@ -3112,5 +3119,21 @@
       "SCHEDULED": "Ajastettu",
       "LIVE": "Suorana"
     }
+  },
+  "statsCounts30j": {
+    "plays": "{{n}} soittoa",
+    "streams": "{{n}} kuuntelua · ",
+    "unconfirmed": "{{count}} vahvistamatta tai perunut tilauksen"
+  },
+  "pressKit30j": {
+    "imagesAdded_one": "{{count}} kuva lisätty.",
+    "imagesAdded_other": "{{count}} kuvaa lisätty."
+  },
+  "collectionEdit30j": {
+    "trackCount_one": "{{count}} kappale",
+    "trackCount_other": "{{count}} kappaletta",
+    "versions": "{{name}}: versiot",
+    "added": "{{name}} lisätty.",
+    "removed": "{{name}} poistettu."
   }
 }

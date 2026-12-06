@@ -1,3 +1,4 @@
+import { webT } from '../../lib/webT';
 import { isForceMock } from '.././mode';
 import { requestJson } from '.././request-json';
 import { putToStorage } from '../storage-upload';
@@ -87,12 +88,12 @@ export async function uploadChannelHeaderVideo(
   { ok: true; videoBackgroundUrl: string } | { ok: false; error: string }
 > {
   if (file.size > MAX_HEADER_VIDEO_BYTES) {
-    return { ok: false, error: 'File must be 10 MB or smaller.' };
+    return { ok: false, error: webT()('apiErrors.fileMustBe10MBOrSmaller') };
   }
   if (!HEADER_BACKDROP_UPLOAD_TYPES.includes(file.type)) {
     return {
       ok: false,
-      error: 'Use an MP4/WebM video or a JPEG/PNG/WebP/GIF image.',
+      error: webT()('apiErrors.useAnMP4WebMVideoOrAJPEGPNGWebPGIFImage'),
     };
   }
   if (isForceMock()) {

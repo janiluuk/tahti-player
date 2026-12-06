@@ -1,5 +1,6 @@
 import { apiBase } from '../../api/http';
 import { isForceMock } from '../../api/mode';
+import { webT } from '../../lib/webT';
 import type {
   ExportProvider,
   ExportStatusResult,
@@ -54,7 +55,8 @@ export const revelatorExportProvider: ExportProvider = {
     } catch (err) {
       return {
         ok: false,
-        error: err instanceof Error ? err.message : 'Submit failed',
+        error:
+          err instanceof Error ? err.message : webT()('apiErrors.submitFailed'),
       };
     }
   },
@@ -82,7 +84,8 @@ export const revelatorExportProvider: ExportProvider = {
     } catch (err) {
       return {
         ok: false,
-        error: err instanceof Error ? err.message : 'Status failed',
+        error:
+          err instanceof Error ? err.message : webT()('apiErrors.statusFailed'),
       };
     }
   },
