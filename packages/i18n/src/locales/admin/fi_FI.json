@@ -2788,5 +2788,6 @@
     "community": "Yhteisö",
     "communityDescription": "Chatin määrä ja postin toimitus viimeisen vuorokauden ajalta.",
     "plugins": "Lisäosakatalogi",
-    "pluginsDescription": "Vain lukuoikeus: markkinapaikan katalogi ja mitkä discovery-lisäosat tässä asennuksessa jo on."  }
+    "pluginsDescription": "Vain lukuoikeus: markkinapaikan katalogi ja mitkä discovery-lisäosat tässä asennuksessa jo on."
+  }
 }

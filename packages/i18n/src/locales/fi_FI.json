@@ -10748,7 +10748,8 @@
     "adminCoopText": {
       "couldNotRefreshList": "Listaa ei voitu päivittää: {{message}}",
       "featureRequestsGated": "Ominaisuustoiveet ovat Tahti ry:n aktiivisille jäsenille. Kirjautunut käyttäjänä @{{username}}.",
-      "radioStationSuggestions": "Radioasemaehdotukset"    }
+      "radioStationSuggestions": "Radioasemaehdotukset"
+    }
   },
   "studioEditor": {
     "editorModeTrim": "Trimmaus / efektit",

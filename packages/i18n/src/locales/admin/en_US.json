@@ -2788,5 +2788,6 @@
     "hubCoopCardDescription": "Board, AGM, grants, annual reports, records and finances.",
     "hubPlatformCardDescription": "Add-ons, languages, vendors, storage, streams, the encoding queue and diagnostics.",
     "plugins": "Plugins",
-    "pluginsDescription": "Read-only marketplace catalog and which discovery add-ons this install has."  }
+    "pluginsDescription": "Read-only marketplace catalog and which discovery add-ons this install has."
+  }
 }

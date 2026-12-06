@@ -10748,7 +10748,8 @@
     "adminCoopText": {
       "couldNotRefreshList": "Could not refresh this list: {{message}}",
       "featureRequestsGated": "Feature requests are open to active Tahti ry members. Signed in as @{{username}}.",
-      "radioStationSuggestions": "Radio station suggestions"    }
+      "radioStationSuggestions": "Radio station suggestions"
+    }
   },
   "studioEditor": {
     "editorModeTrim": "Trim / effects",
