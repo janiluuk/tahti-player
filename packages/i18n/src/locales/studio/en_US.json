@@ -3018,5 +3018,66 @@
     "homeProfileSubtitle": "Name, bio and links",
     "homeStatsSubtitle": "Plays, listeners and downloads",
     "scheduleBroadcast": "Schedule broadcast"
+  },
+  "actions": {
+    "apply": "Apply",
+    "editDetails": "Edit details",
+    "editNamed": "Edit {{name}}",
+    "less": "Less",
+    "loadMore": "Load more",
+    "moveDown": "Move down",
+    "moveUp": "Move up"
+  },
+  "a11yNamed": {
+    "addContentTo": "Add content to {{name}}",
+    "addWhenProcessed": "Add {{name}} (available once processing finishes)",
+    "removeCreditOn": "Remove credit {{n}} on {{name}}",
+    "removeCut": "Remove cut {{range}}",
+    "removeMarkerAt": "Remove marker at {{at}}"
+  },
+  "batch56": {
+    "backToDraft": "Back to draft.",
+    "published": "Published.",
+    "trackFetchFailed": "Track fetch failed",
+    "versionPlaceholder": "Remaster 2026"
+  },
+  "templateText": {
+    "avatarColour": "Avatar color {{name}}",
+    "backTo": "Back to {{name}}",
+    "titleForImage": "Title for image {{name}}",
+    "viewImageFull": "View image {{name}} full size"
+  },
+  "uploadErrors": {
+    "cancelled": "Upload cancelled.",
+    "generic": "Upload failed. Try again.",
+    "server": "Tahti could not take the upload right now. Try again in a moment.",
+    "signedOut": "Your session has ended. Sign in again and retry the upload."
+  },
+  "profileLogoSectionStates": {
+    "addALogo": "Add a logo",
+    "replaceLogo": "Replace logo",
+    "uploading": "Uploading…"
+  },
+  "uiStringsBatch41": {
+    "nextBroadcast": "Next",
+    "upcomingBroadcast": "Upcoming {{position}}"
+  },
+  "postLabels": {
+    "scheduled": "Scheduled",
+    "untitled": "Untitled"
+  },
+  "takeMetamorphCurves": {
+    "firstTake": "First take",
+    "secondTake": "Second take"
+  },
+  "multistream": {
+    "removeDescription": "This deletes the saved stream key.",
+    "removeTitleNamed": "Remove {{name}}?"
+  },
+  "channelAnnouncementsPanel": {
+    "clipsBetweenPrograms": "Clips between programs"
+  },
+  "releaseTrackStems": {
+    "playRole": "Play {{role}}"
   }
 }

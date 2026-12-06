@@ -128,7 +128,7 @@ export function StudioEventsSection() {
               <EditIconLink
                 to="/studio/events/$eventId/edit"
                 params={{ eventId: event.id }}
-                label={t('actions.editNamed', { name: event.title })}
+                label={t('studio:actions.editNamed', { name: event.title })}
                 variant="text"
               />
               <Button

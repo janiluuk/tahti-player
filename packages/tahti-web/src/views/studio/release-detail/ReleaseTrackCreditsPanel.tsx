@@ -136,7 +136,7 @@ function TrackCreditsRow({
                 size="icon-sm"
                 variant="text"
                 disabled={saving}
-                aria-label={studioT()('a11yNamed.removeCreditOn', {
+                aria-label={studioT()('studio:a11yNamed.removeCreditOn', {
                   n: index + 1,
                   name: track.title,
                 })}

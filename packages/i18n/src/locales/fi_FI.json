@@ -842,23 +842,16 @@
       "downloadInvoice": "Lataa lasku PDF-tiedostona",
       "downloadInvoiceNamed": "Lataa lasku {{number}} PDF-tiedostona",
       "downloadStem": "Lataa {{label}}",
-      "editDetails": "Muokkaa tietoja",
       "editFullBio": "Muokkaa koko biografiaa",
       "editInStudio": "Muokkaa Studiossa",
-      "loadMore": "Lataa lisää",
       "refresh": "Päivitä",
       "clearSearch": "Tyhjennä haku",
-      "editNamed": "Muokkaa {{name}}",
       "editMotion": "Muokkaa esitystä",
       "shareWith": "Jaa kanssa",
       "remove": "Poista",
-      "moveUp": "Siirrä ylös",
-      "moveDown": "Siirrä alas",
       "clear": "Tyhjennä",
-      "apply": "Käytä",
       "reset": "Nollaa",
       "more": "Lisää",
-      "less": "Vähemmän",
       "manage": "Hallitse",
       "queueItem": "Lisää jonoon {{title}}",
       "addToPlaylist": "Lisää soittolistalle",
@@ -2559,7 +2552,6 @@
     },
     "releaseTrackStems": {
       "heading": "Stemmit",
-      "playRole": "Soita {{role}}",
       "listAria": "Stemmit kappaleelle {{title}}"
     },
     "releaseStems": {
@@ -2711,9 +2703,7 @@
       "removeDescription": "Ilmoitus irrotetaan kanavaltasi."
     },
     "multistream": {
-      "removeTitleNamed": "Poistetaanko {{name}}?",
-      "removeTitle": "Poistetaanko kohde?",
-      "removeDescription": "Tämä poistaa tallennetun stream-avaimen."
+      "removeTitle": "Poistetaanko kohde?"
     },
     "loadErrors": {
       "couldNotLoadYourSubmissions": "Ehdotuksiasi ei voitu ladata",
@@ -5514,7 +5504,6 @@
       "pageMusic": "Sivun musiikki",
       "loadingPreview": "Ladataan esikatselua…",
       "cancel": "Peruuta",
-      "clipsBetweenPrograms": "Klipit ohjelmien välissä",
       "managerTitle": "Anna kanavallesi oma ääni",
       "managerDescription": "Lisää kanavatunnuksia, lyhyitä spiikkejä ja tiedotteita ja valitse, milloin ne soivat automaattiohjelmassa.",
       "uploadAudio": "Lataa ääni",
@@ -7368,9 +7357,6 @@
       "adding": "Lisätään…"
     },
     "profileLogoSectionStates": {
-      "replaceLogo": "Vaihda logo",
-      "addALogo": "Lisää logo",
-      "uploading": "Ladataan…",
       "chooseImage": "Valitse kuva"
     },
     "adminPageCommentsPanelStates": {
@@ -8026,16 +8012,11 @@
       "add": "Lisää: {{name}}",
       "addToQueue": "Lisää jonoon: {{name}}",
       "hideConfiguration": "Piilota asetukset: {{name}}",
-      "addContentTo": "Lisää sisältöä: {{name}}",
       "editCover": "Muokkaa kansikuvaa: {{name}}",
       "removeCredit": "Poista tekijätieto: {{name}}",
       "thisGuest": "tämä vieras",
       "aMember": "jäsen",
       "removeFromJam": "Poistetaanko {{name}} Jamista?",
-      "addWhenProcessed": "Lisää {{name}} (käytettävissä, kun käsittely valmistuu)",
-      "removeCut": "Poista leikkaus {{range}}",
-      "removeMarkerAt": "Poista merkki kohdasta {{at}}",
-      "removeCreditOn": "Poista tekijätieto {{n}} kappaleesta {{name}}",
       "addToPlaylist": "Lisää soittolistaan: {{name}}",
       "removeRuleN": "Poista sääntö {{n}}",
       "pauseVersion": "Tauko: v{{n}}",
@@ -8063,10 +8044,6 @@
       "subscribeFanTiers": "Tilaa fanitasot: {{name}}",
       "stopWatching": "Lopeta seuraaminen: {{name}}",
       "connectedAs": "Yhdistetty käyttäjänä {{name}}",
-      "avatarColour": "Avatarin väri {{name}}",
-      "titleForImage": "Kuvan {{name}} otsikko",
-      "backTo": "Takaisin: {{name}}",
-      "viewImageFull": "Näytä kuva {{name}} täysikokoisena",
       "writeCommentAt": "Kirjoita kommentti kohtaan {{name}}"
     },
     "streamManagerStates": {
@@ -8823,8 +8800,6 @@
       "logoRemoved": "Logo poistettu.",
       "replyPosted": "Vastaus julkaistu. Seuraat nyt tätä aihetta.",
       "replyRemoved": "Vastaus poistettu.",
-      "published": "Julkaistu.",
-      "backToDraft": "Palautettu luonnokseksi.",
       "audioUploadFailed": "Äänen lataus epäonnistui",
       "channelFetchFailed": "Kanavan lataus epäonnistui",
       "profileFetchFailed": "Profiilin lataus epäonnistui",
@@ -8840,9 +8815,7 @@
       "backdropNoUrl": "Taustakuva tallennettiin, mutta sillä ei ole vielä osoitetta",
       "logoNoUrl": "Logo tallennettiin, mutta sillä ei ole vielä osoitetta",
       "downloadFailed": "Lataus epäonnistui",
-      "emptyFeed": "Syöte on tyhjä",
-      "trackFetchFailed": "Kappaleen lataus epäonnistui",
-      "versionPlaceholder": "Remasterointi 2026"
+      "emptyFeed": "Syöte on tyhjä"
     },
     "batch57": {
       "viewPhoto": "Näytä kuva",
@@ -8915,8 +8888,6 @@
       "releasedTrack": "julkaisi kappaleen",
       "kindTrack": "Kappale",
       "authorsStory": "Tarina: {{name}}",
-      "untitled": "Nimetön",
-      "scheduled": "Ajastettu",
       "stories": "Tarinat",
       "readStory": "Lue tarina"
     },
@@ -10452,9 +10423,7 @@
       "mention": "Maininta",
       "requestFailed": "Pyyntö epäonnistui",
       "filterAll": "Kaikki",
-      "filterAny": "Mikä tahansa",
-      "nextBroadcast": "Seuraava",
-      "upcomingBroadcast": "Tuleva {{position}}"
+      "filterAny": "Mikä tahansa"
     },
     "uxFollowupsListen": {
       "editLayout": "Muokkaa asettelua"
@@ -10523,14 +10492,10 @@
       "needAccount": "Eikö sinulla ole tiliä?"
     },
     "uploadErrors": {
-      "cancelled": "Lataus peruttu.",
       "network": "Lataus katkesi. Tarkista yhteys ja yritä uudelleen.",
       "linkExpired": "Latauslinkki vanheni ennen kuin tiedosto ehti perille. Yritä uudelleen.",
       "tooLarge": "Tiedosto on liian suuri ladattavaksi.",
-      "storage": "Tiedostoa ei voitu tallentaa. Yritä hetken päästä uudelleen.",
-      "server": "Tahti ei juuri nyt voinut ottaa latausta vastaan. Yritä hetken päästä uudelleen.",
-      "signedOut": "Istuntosi on päättynyt. Kirjaudu uudelleen sisään ja yritä latausta uudelleen.",
-      "generic": "Lataus epäonnistui. Yritä uudelleen."
+      "storage": "Tiedostoa ei voitu tallentaa. Yritä hetken päästä uudelleen."
     },
     "uploadProgress": {
       "sending": "Ladataan… {{percent}} %",
@@ -10739,9 +10704,7 @@
     "takeMetamorphCurves": {
       "linear": "Lineaarinen",
       "equalPower": "Tasateho",
-      "sCurve": "S-käyrä",
-      "firstTake": "Ensimmäinen otto",
-      "secondTake": "Toinen otto"
+      "sCurve": "S-käyrä"
     },
     "librarySort": {
       "sort": "Järjestä",

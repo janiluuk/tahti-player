@@ -227,7 +227,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
           }
           corner={
             <Tooltip
-              content={studioT()('templateText.backTo', {
+              content={studioT()('studio:templateText.backTo', {
                 name:
                   show?.title ??
                   t('studio:studioEpisodeReviewViewBatch32.showFallback'),
@@ -238,7 +238,7 @@ export function StudioEpisodeReviewView({ episodeId }: { episodeId: string }) {
               <BackButtonLink
                 to="/studio/shows/$id"
                 params={{ id: episode.showId }}
-                aria-label={studioT()('templateText.backTo', {
+                aria-label={studioT()('studio:templateText.backTo', {
                   name:
                     show?.title ??
                     t('studio:studioEpisodeReviewViewBatch32.showFallback'),

@@ -160,13 +160,15 @@ function TrackStems({
                 </Badge>
                 {stem.audioUrl ? (
                   <Tooltip
-                    content={t('releaseTrackStems.playRole', { role: label })}
+                    content={t('studio:releaseTrackStems.playRole', {
+                      role: label,
+                    })}
                     side="top"
                   >
                     <Button
                       size="icon-sm"
                       variant={isPlaying ? 'default' : 'secondary'}
-                      aria-label={t('releaseTrackStems.playRole', {
+                      aria-label={t('studio:releaseTrackStems.playRole', {
                         role: label,
                       })}
                       onClick={() =>

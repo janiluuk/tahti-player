@@ -130,8 +130,8 @@ export function ScheduledTimes({
                     <div className="flex min-w-0 items-center gap-2">
                       <span className="text-primary-strong shrink-0 text-xs font-bold tracking-wide uppercase">
                         {index === 0
-                          ? t('uiStringsBatch41.nextBroadcast')
-                          : t('uiStringsBatch41.upcomingBroadcast', {
+                          ? t('studio:uiStringsBatch41.nextBroadcast')
+                          : t('studio:uiStringsBatch41.upcomingBroadcast', {
                               position: index + 1,
                             })}
                       </span>

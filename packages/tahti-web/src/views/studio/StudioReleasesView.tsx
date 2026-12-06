@@ -422,7 +422,7 @@ export function StudioReleasesView() {
                         <Tooltip
                           content={
                             openMoreId === r.id
-                              ? t('actions.less')
+                              ? t('studio:actions.less')
                               : t('actions.more')
                           }
                           side="top"
@@ -433,7 +433,7 @@ export function StudioReleasesView() {
                             aria-label={t('studio:studioReleases.moreFor', {
                               action:
                                 openMoreId === r.id
-                                  ? t('actions.less')
+                                  ? t('studio:actions.less')
                                   : t('actions.more'),
                               title: r.title,
                             })}

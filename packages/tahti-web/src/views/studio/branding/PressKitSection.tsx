@@ -173,9 +173,12 @@ export function PressKitSection({ kit }: { kit: PressKitState }) {
                   />
                   <div className="flex flex-col gap-2 p-3">
                     <Input
-                      aria-label={studioT()('templateText.titleForImage', {
-                        name: image.position + 1,
-                      })}
+                      aria-label={studioT()(
+                        'studio:templateText.titleForImage',
+                        {
+                          name: image.position + 1,
+                        },
+                      )}
                       value={image.title ?? ''}
                       placeholder={t('studio:pressKit.photoTitleOrCredit')}
                       onChange={(event) => {

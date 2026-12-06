@@ -251,7 +251,7 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
                     <SaveButton saving={saving} onClick={() => void save()} />
                   ) : null}
                   <EditIconButton
-                    label={i18n.t('web:actions.editDetails')}
+                    label={i18n.t('studio:actions.editDetails')}
                     editing={detailsExpanded}
                     onClick={() => setDetailsExpanded(!detailsExpanded)}
                   />

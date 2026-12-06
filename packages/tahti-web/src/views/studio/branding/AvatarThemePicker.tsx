@@ -58,7 +58,7 @@ export function AvatarThemePicker({
           return (
             <Tooltip
               key={avatarThemeCss(preset)}
-              content={studioT()('templateText.avatarColour', {
+              content={studioT()('studio:templateText.avatarColour', {
                 name: index + 1,
               })}
               side="top"
@@ -68,7 +68,7 @@ export function AvatarThemePicker({
                 size="icon-sm"
                 variant="text"
                 disabled={busy}
-                aria-label={studioT()('templateText.avatarColour', {
+                aria-label={studioT()('studio:templateText.avatarColour', {
                   name: index + 1,
                 })}
                 aria-pressed={selected}

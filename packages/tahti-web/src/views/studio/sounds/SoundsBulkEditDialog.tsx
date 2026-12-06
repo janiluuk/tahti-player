@@ -363,7 +363,7 @@ export function SoundsBulkEditDialog({ state }: { state: StudioSoundsState }) {
           {t('actions.cancel')}
         </Button>
         <Button type="button" onClick={apply}>
-          {t('actions.apply')}
+          {t('studio:actions.apply')}
         </Button>
       </Dialog.Actions>
     </Dialog.Root>

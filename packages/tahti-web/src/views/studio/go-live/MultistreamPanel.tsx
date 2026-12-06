@@ -223,12 +223,12 @@ export function MultistreamPanel({
         destructive
         title={
           pendingDeleteTarget
-            ? t('multistream.removeTitleNamed', {
+            ? t('studio:multistream.removeTitleNamed', {
                 name: pendingDeleteTarget.label || pendingDeleteTarget.provider,
               })
             : t('multistream.removeTitle')
         }
-        description={t('multistream.removeDescription')}
+        description={t('studio:multistream.removeDescription')}
         confirmLabel={t('actions.remove')}
         onCancel={() => setPendingDeleteTarget(null)}
         onConfirm={() => {

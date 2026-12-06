@@ -11,7 +11,7 @@ export function StudioChannelClipsView() {
     <StudioGate requireChannel>
       <div className="studio-page-layout mx-auto flex w-full max-w-6xl flex-col gap-4 px-1 py-2">
         <ViewShell
-          title={t('channelAnnouncementsPanel.clipsBetweenPrograms')}
+          title={t('studio:channelAnnouncementsPanel.clipsBetweenPrograms')}
           classes={{ root: 'px-0 pt-0', content: 'gap-5' }}
           corner={
             <BackButtonLink

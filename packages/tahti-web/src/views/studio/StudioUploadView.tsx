@@ -118,7 +118,7 @@ function RecordedBroadcastCard({
             params={{ id: broadcast.soundId }}
             search={{ edit: true }}
             variant="text"
-            label={t('actions.editNamed', { name: title })}
+            label={t('studio:actions.editNamed', { name: title })}
           />
         ) : null}
       </div>

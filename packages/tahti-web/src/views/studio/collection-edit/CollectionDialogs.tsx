@@ -67,7 +67,7 @@ export function CollectionDialogs({
       <AddTracksDialog
         isOpen={addPickerOpen}
         onClose={() => setAddPickerOpen(false)}
-        title={studioT()('a11yNamed.addContentTo', {
+        title={studioT()('studio:a11yNamed.addContentTo', {
           name: isAlbumLike ? 'album' : 'collection',
         })}
         sounds={sounds}

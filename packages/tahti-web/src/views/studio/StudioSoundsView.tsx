@@ -127,7 +127,9 @@ export function StudioSoundsView() {
             disabled={loadingMore}
             onClick={loadMore}
           >
-            {loadingMore ? t('settingsBody.loading') : t('actions.loadMore')}
+            {loadingMore
+              ? t('settingsBody.loading')
+              : t('studio:actions.loadMore')}
           </Button>
         </div>
       ) : null}

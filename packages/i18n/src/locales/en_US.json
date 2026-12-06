@@ -842,23 +842,16 @@
       "downloadInvoice": "Download invoice as PDF",
       "downloadInvoiceNamed": "Download invoice {{number}} as PDF",
       "downloadStem": "Download {{label}}",
-      "editDetails": "Edit details",
       "editFullBio": "Edit full bio",
       "editInStudio": "Edit in Studio",
-      "loadMore": "Load more",
       "refresh": "Refresh",
       "clearSearch": "Clear search",
-      "editNamed": "Edit {{name}}",
       "editMotion": "Edit motion",
       "shareWith": "Share with",
       "remove": "Remove",
-      "moveUp": "Move up",
-      "moveDown": "Move down",
       "clear": "Clear",
-      "apply": "Apply",
       "reset": "Reset",
       "more": "More",
-      "less": "Less",
       "manage": "Manage",
       "queueItem": "Queue {{title}}",
       "addToPlaylist": "Add to playlist",
@@ -2559,7 +2552,6 @@
     },
     "releaseTrackStems": {
       "heading": "Stems",
-      "playRole": "Play {{role}}",
       "listAria": "Stems for {{title}}"
     },
     "releaseStems": {
@@ -2711,9 +2703,7 @@
       "removeDescription": "The announcement is unpinned from your channel."
     },
     "multistream": {
-      "removeTitleNamed": "Remove {{name}}?",
-      "removeTitle": "Remove destination?",
-      "removeDescription": "This deletes the saved stream key."
+      "removeTitle": "Remove destination?"
     },
     "loadErrors": {
       "couldNotLoadYourSubmissions": "Could not load your submissions",
@@ -5514,7 +5504,6 @@
       "pageMusic": "Page music",
       "loadingPreview": "Loading preview…",
       "cancel": "Cancel",
-      "clipsBetweenPrograms": "Clips between programs",
       "managerTitle": "Give your channel a voice",
       "managerDescription": "Add station IDs, short links and announcements, then choose when each one joins your automatic program.",
       "uploadAudio": "Upload audio",
@@ -7368,9 +7357,6 @@
       "adding": "Adding…"
     },
     "profileLogoSectionStates": {
-      "replaceLogo": "Replace logo",
-      "addALogo": "Add a logo",
-      "uploading": "Uploading…",
       "chooseImage": "Choose image"
     },
     "adminPageCommentsPanelStates": {
@@ -8026,16 +8012,11 @@
       "add": "Add {{name}}",
       "addToQueue": "Add {{name}} to queue",
       "hideConfiguration": "Hide {{name}} configuration",
-      "addContentTo": "Add content to {{name}}",
       "editCover": "Edit {{name}} cover",
       "removeCredit": "Remove credit {{name}}",
       "thisGuest": "this guest",
       "aMember": "a member",
       "removeFromJam": "Remove {{name}} from the Jam?",
-      "addWhenProcessed": "Add {{name}} (available once processing finishes)",
-      "removeCut": "Remove cut {{range}}",
-      "removeMarkerAt": "Remove marker at {{at}}",
-      "removeCreditOn": "Remove credit {{n}} on {{name}}",
       "addToPlaylist": "Add {{name}} to playlist",
       "removeRuleN": "Remove rule {{n}}",
       "pauseVersion": "Pause v{{n}}",
@@ -8063,10 +8044,6 @@
       "subscribeFanTiers": "Subscribe to {{name}}'s fan tiers",
       "stopWatching": "Stop watching {{name}}",
       "connectedAs": "Connected as {{name}}",
-      "avatarColour": "Avatar color {{name}}",
-      "titleForImage": "Title for image {{name}}",
-      "backTo": "Back to {{name}}",
-      "viewImageFull": "View image {{name}} full size",
       "writeCommentAt": "Write a comment at {{name}}"
     },
     "streamManagerStates": {
@@ -8823,8 +8800,6 @@
       "logoRemoved": "Logo removed.",
       "replyPosted": "Reply posted. You follow this topic now.",
       "replyRemoved": "Reply removed.",
-      "published": "Published.",
-      "backToDraft": "Back to draft.",
       "audioUploadFailed": "Audio upload failed",
       "channelFetchFailed": "Channel fetch failed",
       "profileFetchFailed": "Profile fetch failed",
@@ -8840,9 +8815,7 @@
       "backdropNoUrl": "The backdrop was saved but has no URL yet",
       "logoNoUrl": "The logo was saved but has no URL yet",
       "downloadFailed": "Download failed",
-      "emptyFeed": "Empty feed",
-      "trackFetchFailed": "Track fetch failed",
-      "versionPlaceholder": "Remaster 2026"
+      "emptyFeed": "Empty feed"
     },
     "batch57": {
       "viewPhoto": "View photo",
@@ -8915,8 +8888,6 @@
       "releasedTrack": "released a track",
       "kindTrack": "Track",
       "authorsStory": "{{name}}’s story",
-      "untitled": "Untitled",
-      "scheduled": "Scheduled",
       "stories": "Stories",
       "readStory": "Read story"
     },
@@ -10452,9 +10423,7 @@
       "mention": "Mention",
       "requestFailed": "Request failed",
       "filterAll": "All",
-      "filterAny": "Any",
-      "nextBroadcast": "Next",
-      "upcomingBroadcast": "Upcoming {{position}}"
+      "filterAny": "Any"
     },
     "uxFollowupsListen": {
       "editLayout": "Edit layout"
@@ -10523,14 +10492,10 @@
       "needAccount": "Need an account?"
     },
     "uploadErrors": {
-      "cancelled": "Upload cancelled.",
       "network": "The upload was interrupted. Check your connection and try again.",
       "linkExpired": "The upload link expired before the file was sent. Try again.",
       "tooLarge": "This file is too large to upload.",
-      "storage": "The file could not be stored. Try again in a moment.",
-      "server": "Tahti could not take the upload right now. Try again in a moment.",
-      "signedOut": "Your session has ended. Sign in again and retry the upload.",
-      "generic": "Upload failed. Try again."
+      "storage": "The file could not be stored. Try again in a moment."
     },
     "uploadProgress": {
       "sending": "Uploading… {{percent}}%",
@@ -10739,9 +10704,7 @@
     "takeMetamorphCurves": {
       "linear": "Linear",
       "equalPower": "Equal power",
-      "sCurve": "S-curve",
-      "firstTake": "First take",
-      "secondTake": "Second take"
+      "sCurve": "S-curve"
     },
     "librarySort": {
       "sort": "Sort",

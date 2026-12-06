@@ -249,7 +249,7 @@ function SoundRowActions({
       ) : null}
       <EditIconButton
         variant="text"
-        label={t('actions.editNamed', { name: item.title })}
+        label={t('studio:actions.editNamed', { name: item.title })}
         onClick={() => setEditingId(item.id)}
       />
       <Tooltip content={t('studio:soundsAmbientList.stats')} side="top">

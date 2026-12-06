@@ -164,7 +164,7 @@ export const NOT_AUDIO_MESSAGE =
 function cancelledResult(): UploadSoundResult {
   return {
     ok: false,
-    error: i18n.t('web:uploadErrors.cancelled'),
+    error: i18n.t('studio:uploadErrors.cancelled'),
     cancelled: true,
   };
 }
@@ -220,18 +220,18 @@ function uploadErrorMessage(err: unknown): string {
         : NOT_AUDIO_MESSAGE;
     }
     if (err.status === 401) {
-      return i18n.t('web:uploadErrors.signedOut');
+      return i18n.t('studio:uploadErrors.signedOut');
     }
     if (err.status === 413) {
       return i18n.t('web:uploadErrors.tooLarge');
     }
     if (err.status >= 500 || err.body === undefined) {
-      return i18n.t('web:uploadErrors.server');
+      return i18n.t('studio:uploadErrors.server');
     }
     return err.message;
   }
   if (err instanceof TypeError) {
     return i18n.t('web:uploadErrors.network');
   }
-  return i18n.t('web:uploadErrors.generic');
+  return i18n.t('studio:uploadErrors.generic');
 }

@@ -180,9 +180,9 @@ export function useReleaseDetail(id: string) {
         return;
       }
       setRelease(r.data);
-      toastWithUndo(i18n.t('web:batch56.published'), {
+      toastWithUndo(i18n.t('studio:batch56.published'), {
         undo: () => patchStudioRelease(id, { state: 'DRAFT' }),
-        undoneMessage: i18n.t('web:batch56.backToDraft'),
+        undoneMessage: i18n.t('studio:batch56.backToDraft'),
         onUndone: (result) => setRelease(result.data),
       });
     } catch {

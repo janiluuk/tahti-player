@@ -23,7 +23,7 @@ import {
 import { ImageSlotDeleteBadge } from '../../../components/imageSlot/ImageSlotDeleteBadge';
 import { StudioCollectionMoreMenu } from '../../../components/StudioCollectionMoreMenu';
 import { collectionStyles } from '../../../content/collectionStyles';
-import { webT } from '../../../lib/webT';
+import { studioT } from '../../../lib/webT';
 import type { CollectionEditState } from './useCollectionEditState';
 
 export function CollectionHeader({
@@ -171,7 +171,7 @@ export function CollectionHeader({
         </Tooltip>
         {editing ? (
           <Tooltip
-            content={webT()('a11yNamed.addContentTo', {
+            content={studioT()('studio:a11yNamed.addContentTo', {
               name: isAlbumLike ? 'album' : 'collection',
             })}
             side="top"
@@ -179,7 +179,7 @@ export function CollectionHeader({
             <Button
               variant="secondary"
               size="icon"
-              aria-label={webT()('a11yNamed.addContentTo', {
+              aria-label={studioT()('studio:a11yNamed.addContentTo', {
                 name: isAlbumLike ? 'album' : 'collection',
               })}
               onClick={() => setAddPickerOpen(true)}

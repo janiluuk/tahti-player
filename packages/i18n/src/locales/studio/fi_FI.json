@@ -3018,5 +3018,66 @@
     "homeProfileSubtitle": "Nimi, esittely ja linkit",
     "homeStatsSubtitle": "Kuuntelut, kuulijat ja lataukset",
     "scheduleBroadcast": "Ajasta lähetys"
+  },
+  "actions": {
+    "apply": "Käytä",
+    "editDetails": "Muokkaa tietoja",
+    "editNamed": "Muokkaa {{name}}",
+    "less": "Vähemmän",
+    "loadMore": "Lataa lisää",
+    "moveDown": "Siirrä alas",
+    "moveUp": "Siirrä ylös"
+  },
+  "a11yNamed": {
+    "addContentTo": "Lisää sisältöä: {{name}}",
+    "addWhenProcessed": "Lisää {{name}} (käytettävissä, kun käsittely valmistuu)",
+    "removeCreditOn": "Poista tekijätieto {{n}} kappaleesta {{name}}",
+    "removeCut": "Poista leikkaus {{range}}",
+    "removeMarkerAt": "Poista merkki kohdasta {{at}}"
+  },
+  "batch56": {
+    "backToDraft": "Palautettu luonnokseksi.",
+    "published": "Julkaistu.",
+    "trackFetchFailed": "Kappaleen lataus epäonnistui",
+    "versionPlaceholder": "Remasterointi 2026"
+  },
+  "templateText": {
+    "avatarColour": "Avatarin väri {{name}}",
+    "backTo": "Takaisin: {{name}}",
+    "titleForImage": "Kuvan {{name}} otsikko",
+    "viewImageFull": "Näytä kuva {{name}} täysikokoisena"
+  },
+  "uploadErrors": {
+    "cancelled": "Lataus peruttu.",
+    "generic": "Lataus epäonnistui. Yritä uudelleen.",
+    "server": "Tahti ei juuri nyt voinut ottaa latausta vastaan. Yritä hetken päästä uudelleen.",
+    "signedOut": "Istuntosi on päättynyt. Kirjaudu uudelleen sisään ja yritä latausta uudelleen."
+  },
+  "profileLogoSectionStates": {
+    "addALogo": "Lisää logo",
+    "replaceLogo": "Vaihda logo",
+    "uploading": "Ladataan…"
+  },
+  "uiStringsBatch41": {
+    "nextBroadcast": "Seuraava",
+    "upcomingBroadcast": "Tuleva {{position}}"
+  },
+  "postLabels": {
+    "scheduled": "Ajastettu",
+    "untitled": "Nimetön"
+  },
+  "takeMetamorphCurves": {
+    "firstTake": "Ensimmäinen otto",
+    "secondTake": "Toinen otto"
+  },
+  "multistream": {
+    "removeDescription": "Tämä poistaa tallennetun stream-avaimen.",
+    "removeTitleNamed": "Poistetaanko {{name}}?"
+  },
+  "channelAnnouncementsPanel": {
+    "clipsBetweenPrograms": "Klipit ohjelmien välissä"
+  },
+  "releaseTrackStems": {
+    "playRole": "Soita {{role}}"
   }
 }

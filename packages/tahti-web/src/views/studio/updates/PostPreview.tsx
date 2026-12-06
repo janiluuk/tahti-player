@@ -2,7 +2,7 @@ import { Button, ImageReveal } from '@tahti-player/ui';
 
 import { PostLink } from '../../../components/PostLink';
 import { dateLocaleTag } from '../../../lib/locale';
-import { webT } from '../../../lib/webT';
+import { studioT } from '../../../lib/webT';
 
 export function PostPreview({
   title,
@@ -46,7 +46,7 @@ export function PostPreview({
               variant="text"
               className="bg-background-secondary aspect-video h-auto overflow-hidden rounded-lg p-0"
               onClick={() => onImageClick?.(index)}
-              aria-label={webT()('templateText.viewImageFull', {
+              aria-label={studioT()('studio:templateText.viewImageFull', {
                 name: index + 1,
               })}
             >

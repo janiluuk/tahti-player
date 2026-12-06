@@ -133,7 +133,7 @@ export async function fetchStudioSound(id: string): Promise<{
     }
     throw err instanceof Error
       ? err
-      : new Error(i18n.t('web:batch56.trackFetchFailed'));
+      : new Error(i18n.t('studio:batch56.trackFetchFailed'));
   }
 }
 

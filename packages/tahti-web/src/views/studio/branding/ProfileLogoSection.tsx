@@ -142,11 +142,11 @@ export function ProfileLogoSection({
         <FilePicker
           labels={{
             title: logoUrl
-              ? t('profileLogoSectionStates.replaceLogo')
-              : t('profileLogoSectionStates.addALogo'),
+              ? t('studio:profileLogoSectionStates.replaceLogo')
+              : t('studio:profileLogoSectionStates.addALogo'),
             description: t('studio:profileLogoSectionFields.pngOrWebpWithA'),
             browse: busy
-              ? t('profileLogoSectionStates.uploading')
+              ? t('studio:profileLogoSectionStates.uploading')
               : t('profileLogoSectionStates.chooseImage'),
           }}
           accept="image/png,image/webp"

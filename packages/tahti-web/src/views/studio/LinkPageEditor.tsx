@@ -341,7 +341,7 @@ export function LinkPageEditor() {
                         size="icon-sm"
                         variant="text"
                         disabled={index === 0}
-                        aria-label={t('actions.moveUp')}
+                        aria-label={t('studio:actions.moveUp')}
                         onClick={() =>
                           setDraft({
                             ...draft,
@@ -359,7 +359,7 @@ export function LinkPageEditor() {
                         size="icon-sm"
                         variant="text"
                         disabled={index === draft.ownLinks.length - 1}
-                        aria-label={t('actions.moveDown')}
+                        aria-label={t('studio:actions.moveDown')}
                         onClick={() =>
                           setDraft({
                             ...draft,
@@ -446,7 +446,7 @@ export function LinkPageEditor() {
                         size="icon-sm"
                         variant="text"
                         disabled={index === 0}
-                        aria-label={t('actions.moveUp')}
+                        aria-label={t('studio:actions.moveUp')}
                         onClick={() =>
                           setDraft({
                             ...draft,
@@ -464,7 +464,7 @@ export function LinkPageEditor() {
                         size="icon-sm"
                         variant="text"
                         disabled={index === draft.soundIds.length - 1}
-                        aria-label={t('actions.moveDown')}
+                        aria-label={t('studio:actions.moveDown')}
                         onClick={() =>
                           setDraft({
                             ...draft,
@@ -564,7 +564,7 @@ export function LinkPageEditor() {
                         size="icon-sm"
                         variant="text"
                         disabled={index === 0}
-                        aria-label={t('actions.moveUp')}
+                        aria-label={t('studio:actions.moveUp')}
                         onClick={() =>
                           setDraft({
                             ...draft,
@@ -578,7 +578,7 @@ export function LinkPageEditor() {
                         size="icon-sm"
                         variant="text"
                         disabled={index === draft.setIds.length - 1}
-                        aria-label={t('actions.moveDown')}
+                        aria-label={t('studio:actions.moveDown')}
                         onClick={() =>
                           setDraft({
                             ...draft,

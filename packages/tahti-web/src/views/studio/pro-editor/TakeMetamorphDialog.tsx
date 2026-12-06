@@ -289,8 +289,8 @@ export function TakeMetamorphDialog({
               value={amountPct}
               onValueChange={setAmountPct}
               showValue
-              startLabel={t('takeMetamorphCurves.firstTake')}
-              endLabel={t('takeMetamorphCurves.secondTake')}
+              startLabel={t('studio:takeMetamorphCurves.firstTake')}
+              endLabel={t('studio:takeMetamorphCurves.secondTake')}
             />
             <div className="grid items-end gap-3 sm:grid-cols-2">
               <Select

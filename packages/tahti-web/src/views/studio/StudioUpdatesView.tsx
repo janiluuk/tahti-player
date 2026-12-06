@@ -212,9 +212,10 @@ export function StudioUpdatesView({
                 >
                   {posts.map((p, index) => {
                     const story = artistPostStory(p, storyAuthor);
-                    const postTitle = p.title || t('postLabels.untitled');
+                    const postTitle =
+                      p.title || t('studio:postLabels.untitled');
                     const kind = isScheduledPost(p)
-                      ? t('postLabels.scheduled')
+                      ? t('studio:postLabels.scheduled')
                       : postCategoryLabel(story.category, t);
                     return (
                       <li

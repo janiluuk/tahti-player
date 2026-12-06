@@ -167,7 +167,7 @@ export function AddTracksDialog({
                       disabled={Boolean(notReady) || addBusyId === sound.id}
                       aria-label={
                         notReady
-                          ? studioT()('a11yNamed.addWhenProcessed', {
+                          ? studioT()('studio:a11yNamed.addWhenProcessed', {
                               name: sound.title,
                             })
                           : undefined
