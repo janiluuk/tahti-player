@@ -21,7 +21,10 @@ import {
   DEFAULT_SELECTORS as MAIL_DNS_SELECTORS,
   runCheckMailDns,
 } from './commands/check-mail-dns.mjs';
+import { checkOpenapiGaps } from './commands/check-openapi-gaps.mjs';
+import { checkPeaksBackfill } from './commands/check-peaks-backfill.mjs';
 import { runCheckProdReadiness } from './commands/check-prod-readiness.mjs';
+import { checkPublicCoverMigrate } from './commands/check-public-cover-migrate.mjs';
 import { checkPublicCovers } from './commands/check-public-covers.mjs';
 import {
   BASELINE_FILE,
@@ -562,6 +565,31 @@ on cdn.tahti.live without needing a browser session.`,
     allowEmpty: true,
     passthrough: true,
     run: (_parsed, argv) => checkPublicCovers(argv),
+  },
+  {
+    path: ['check', 'public-cover-migrate'],
+    usage: 'tahti-ops check public-cover-migrate [--dry-run|--apply]',
+    summary:
+      'Dry guidance for org migrate-public-collection-covers (no MinIO apply)',
+    allowEmpty: true,
+    passthrough: true,
+    run: (_parsed, argv) => checkPublicCoverMigrate(argv),
+  },
+  {
+    path: ['check', 'peaks-backfill'],
+    usage: 'tahti-ops check peaks-backfill [--dry-run]',
+    summary: 'Dry guidance for worker backfill:row-peaks (no enqueue)',
+    allowEmpty: true,
+    passthrough: true,
+    run: (_parsed, argv) => checkPeaksBackfill(argv),
+  },
+  {
+    path: ['check', 'openapi-gaps'],
+    usage: 'tahti-ops check openapi-gaps [--dry-run]',
+    summary: 'Point at org openapi:gap-audit + triage note',
+    allowEmpty: true,
+    passthrough: true,
+    run: (_parsed, argv) => checkOpenapiGaps(argv),
   },
   {
     path: ['check', 'grafana-host'],

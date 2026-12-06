@@ -99,14 +99,33 @@ export function StudioReleasesView() {
     new Date().toISOString().slice(0, 10),
   );
   const [creating, setCreating] = useState(false);
-  const [query, setQuery] = useState('');
-  const search = useSearch({ strict: false }) as { create?: boolean };
+  const search = useSearch({ strict: false }) as {
+    create?: boolean;
+    q?: string;
+  };
+  const [query, setQuery] = useState(() => search.q ?? '');
 
   useEffect(() => {
     if (search.create) {
       setCreateOpen(true);
     }
   }, [search.create]);
+
+  useEffect(() => {
+    const nextQ = query.trim() || undefined;
+    if ((search.q ?? undefined) === nextQ) {
+      return;
+    }
+    void navigate({
+      to: '/studio/releases',
+      search: (prev) => ({
+        ...prev,
+        q: nextQ,
+        create: search.create || undefined,
+      }),
+      replace: true,
+    });
+  }, [navigate, query, search.create, search.q]);
 
   const reload = () => {
     void fetchStudioReleases().then((res) => {

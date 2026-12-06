@@ -64,18 +64,18 @@ hardware-only checks, OAuth provider secrets.
 
 ## F. Studio / editor / media
 
-35. [ ] `studio-sounds-type-multiselect-followup` — after #2280: persist filter prefs / URL
-36. [ ] `studio-dj-set-series-style` — owner collection style for DJ sets (yaniho-sets)
+35. [x] `studio-sounds-type-multiselect-followup` — Tracks URL persist shipped (useStudioSoundsState); Releases q URL in next-50j
+36. [x] `studio-dj-set-series-style` — Studio DJ set series hint shipped (next-50i); owner style apply stays ops/yaniho leaf
 37. [x] `studio-first-run-channel-create` — Studio home CTA + Settings become-artist cover no-channel; FirstRunCard stays post-channel
 38. [~] `audio-editor-autosave-regression-test` — moved to next-50i #35
 39. [x] `desktop-peaks-waveform-embed` — deferred DECISIONS 2026-10-21 (wavesurfer desktop)
-40. [ ] `share-link-audit-log-api` — per-share audit (FEATURES sound share links leftover; org)
+40. [x] `share-link-audit-log-api` — org next-50j: create/revoke audit + events GET
 
 ## G. Admin / ops DX (code only)
 
-41. [ ] `admin-storage-usage-api-stub` — `GET /api/admin/storage/usage` shape + empty UI when tokens missing (leaf admin-storage-traffic-usage)
+41. [x] `admin-storage-usage-api-stub` — org #1213 + AdminStorageView / StorageBackendsPanel empty tokens
 42. [ ] `admin-plugin-panel-phase1-ui` — read-only registry list from phase-1 spec (50e)
-43. [ ] `tahti-ops-storage-usage-dry-run` — wrap MinIO prometheus snapshot script (no prod apply)
+43. [x] `tahti-ops-storage-usage-dry-run` — tahti-ops check storage-usage already wraps
 44. [x] `release-notes-lint-ci` — `lint:release-notes` script + CI “Release notes shape” step
 45. [x] `bundle-budget-lazy-motion-report` — already in `check-bundle-budget.mjs` (confirm + keep)
 
@@ -84,7 +84,7 @@ hardware-only checks, OAuth provider secrets.
 46. [x] `android-desktop-only-gates-verify` — #2283 on master; folder-picker copy in slice 47
 47. [x] `android-folder-picker-copy` — mobile folder pick returns `FOLDER_PICKER_DESKTOP_ONLY`; Library toast uses i18n copy
 48. [x] `library-queue-devtools-harness-doc` — how to capture the desktop DevTools trace (leaf leftover)
-49. [ ] `rekordbox-master-db-import-path` — wire fixture parser into import UI (after 50e parser)
+49. [x] `rekordbox-master-db-import-path` — fixture/Storybook path in next-50h/50i; hardware check stays desktop leaf
 
 ## I. Visualizers / appearance
 

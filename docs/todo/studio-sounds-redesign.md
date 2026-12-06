@@ -27,4 +27,4 @@
 | Studio → Upload | Already focused; leave alone. |
 | Studio home | Stats strips + quick links feel separate cards; optional unify later. |
 
-Leftover: optional Studio home unify.
+Leftover: optional Studio home unify — **deferred** (next-50j); not a product call, skip until someone wants one composition for the hub stats strip.
