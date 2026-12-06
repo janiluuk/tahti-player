@@ -322,7 +322,7 @@ const DISCOVER_WIDGET_DETAIL_KEYS = {
 } as const satisfies Record<DiscoverWidgetId, ParseKeys<'web'>>;
 
 function DiscoverWidgetPlugins() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const enabledWidgets = useDiscoverStore((state) => state.enabledWidgets);
   const addWidget = useDiscoverStore((state) => state.addWidget);
   const [showInfo, setShowInfo] = useState(false);

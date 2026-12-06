@@ -100,7 +100,7 @@ export async function fetchAdminThemes(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:adminStringsBatch40.couldNotLoadThemes'),
+          : i18n.t('admin:adminStringsBatch40.couldNotLoadThemes'),
     };
   }
 }
@@ -127,7 +127,7 @@ export async function approveAdminTheme(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:adminStringsBatch40.couldNotApproveTheme'),
+          : i18n.t('admin:adminStringsBatch40.couldNotApproveTheme'),
     };
   }
 }
@@ -140,7 +140,7 @@ export async function rejectAdminTheme(
   if (!note) {
     return {
       ok: false,
-      error: i18n.t('web:adminStringsBatch40.rejectReasonRequired'),
+      error: i18n.t('admin:adminStringsBatch40.rejectReasonRequired'),
     };
   }
   if (isForceMock()) {
@@ -166,7 +166,7 @@ export async function rejectAdminTheme(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:adminStringsBatch40.couldNotRejectTheme'),
+          : i18n.t('admin:adminStringsBatch40.couldNotRejectTheme'),
     };
   }
 }

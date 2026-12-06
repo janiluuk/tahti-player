@@ -187,5 +187,12 @@
       "description": "Soita oma Mikseri-soittolistasi tai -kappaleesi, Top 40 tyylilajeittain, Listataivas ja muut viralliset listat.",
       "helpText": "Liitä virallinen Mikserin upotusosoite, Mikserin kappalesivu tai kappaleen numerotunnus."
     }
+  },
+  "listenAdminStringsBatch37": {
+    "allGenres": "Kaikki tyylilajit",
+    "internetRadio": "Nettiradio",
+    "offAir": "Ei lähetyksessä",
+    "streamPending": "Striimi odottaa",
+    "yourStation": "Oma asemasi"
   }
 }

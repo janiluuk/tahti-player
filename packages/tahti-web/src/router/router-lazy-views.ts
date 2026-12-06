@@ -1,6 +1,10 @@
 import { lazyRouteComponent } from '@tanstack/react-router';
 
-import { loadAdminNamespace, loadStudioNamespace } from '@tahti-player/i18n';
+import {
+  loadAdminNamespace,
+  loadDiscoverNamespace,
+  loadStudioNamespace,
+} from '@tahti-player/i18n';
 
 /**
  * Admin views read the `admin` namespace, which the shell does not ship:
@@ -16,6 +20,16 @@ function withAdminStrings<T>(view: Promise<T>): Promise<T> {
  */
 function withStudioStrings<T>(view: Promise<T>): Promise<T> {
   return Promise.all([view, loadStudioNamespace()]).then(([module]) => module);
+}
+
+/**
+ * Discover views read the `discover` namespace, which the shell does not ship:
+ * the view chunk and its strings load together.
+ */
+function withDiscoverStrings<T>(view: Promise<T>): Promise<T> {
+  return Promise.all([view, loadDiscoverNamespace()]).then(
+    ([module]) => module,
+  );
 }
 
 export const StudioSoundView = lazyRouteComponent(
@@ -345,7 +359,7 @@ export const TermsView = lazyRouteComponent(
   'TermsView',
 );
 export const DiscoverView = lazyRouteComponent(
-  () => import('../views/DiscoverView'),
+  () => withDiscoverStrings(import('../views/DiscoverView')),
   'DiscoverView',
 );
 export const RadioScheduleView = lazyRouteComponent(

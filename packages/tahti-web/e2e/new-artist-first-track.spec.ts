@@ -42,6 +42,8 @@ test('a new artist verifies email, then publishes a track', async ({
   const password = 'Secure-Passw0rd';
 
   await page.goto('/join?as=artist');
+  // Captcha stays off in the mock app (invite-readiness); Join must not block on a widget.
+  await expect(page.getByTestId('hcaptcha-widget-stub')).toHaveCount(0);
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByLabel('Confirm password').fill(password);

@@ -29,7 +29,7 @@ export async function linkMotionMeeting(
       ok: false,
       error: errorText(
         err,
-        i18n.t('web:adminStringsBatch40.couldNotChangeMeeting'),
+        i18n.t('admin:adminStringsBatch40.couldNotChangeMeeting'),
       ),
     };
   }

@@ -10,6 +10,8 @@ import {
 import admin_en_US from './locales/admin/en_US.json';
 import admin_fi_FI from './locales/admin/fi_FI.json';
 import de_DE from './locales/de_DE.json';
+import discover_en_US from './locales/discover/en_US.json';
+import discover_fi_FI from './locales/discover/fi_FI.json';
 import en_US from './locales/en_US.json';
 import fi_FI from './locales/fi_FI.json';
 import listen_en_US from './locales/listen/en_US.json';
@@ -121,11 +123,52 @@ describe('listen namespace', () => {
       'discoWidgetManager',
       'listenerWidgets',
       'listenerWidgetTypes',
+      'listenAdminStringsBatch37',
     ] as const) {
       expect(Object.keys(en_US.web)).not.toContain(group);
       expect(Object.keys(fi_FI.web)).not.toContain(group);
       expect(collectKeys(listen_fi_FI[group])).toEqual(
         collectKeys(listen_en_US[group]),
+      );
+    }
+  });
+});
+
+describe('discover namespace', () => {
+  it('shares no key with the web, admin, studio or listen namespaces', () => {
+    const taken = new Set([
+      ...collectKeys(en_US.web),
+      ...collectKeys(admin_en_US),
+      ...collectKeys(studio_en_US),
+      ...collectKeys(listen_en_US),
+    ]);
+    expect(collectKeys(discover_en_US).filter((key) => taken.has(key))).toEqual(
+      [],
+    );
+  });
+
+  it('is not part of any bundled locale catalog file', () => {
+    expect(Object.keys(en_US)).not.toContain('discover');
+    expect(Object.keys(fi_FI)).not.toContain('discover');
+  });
+
+  it('owns the Discover beachhead groups moved out of web', () => {
+    for (const group of [
+      'discover',
+      'discoverEvents',
+      'discoverEventsFilters',
+      'discoverParties',
+      'discoverViewBatch33',
+      'discoverViewFields',
+      'discoverViewText',
+      'discoverWaveformPlayer',
+      'discoverWaveformPlayerStates',
+      'discoverWidgetCard',
+    ] as const) {
+      expect(Object.keys(en_US.web)).not.toContain(group);
+      expect(Object.keys(fi_FI.web)).not.toContain(group);
+      expect(collectKeys(discover_fi_FI[group])).toEqual(
+        collectKeys(discover_en_US[group]),
       );
     }
   });
@@ -170,6 +213,28 @@ describe('Finnish catalog', () => {
       [],
     );
     expect(finnishStudio.filter((key) => !englishStudio.includes(key))).toEqual(
+      [],
+    );
+  });
+
+  it('has the same discover keys as English', () => {
+    const englishDiscover = collectKeys(discover_en_US);
+    const finnishDiscover = collectKeys(discover_fi_FI);
+    expect(
+      englishDiscover.filter((key) => !finnishDiscover.includes(key)),
+    ).toEqual([]);
+    expect(
+      finnishDiscover.filter((key) => !englishDiscover.includes(key)),
+    ).toEqual([]);
+  });
+
+  it('has the same listen keys as English', () => {
+    const englishListen = collectKeys(listen_en_US);
+    const finnishListen = collectKeys(listen_fi_FI);
+    expect(englishListen.filter((key) => !finnishListen.includes(key))).toEqual(
+      [],
+    );
+    expect(finnishListen.filter((key) => !englishListen.includes(key))).toEqual(
       [],
     );
   });

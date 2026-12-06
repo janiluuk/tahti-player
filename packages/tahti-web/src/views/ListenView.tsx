@@ -92,7 +92,7 @@ function blockFirst(blocks: SortableBlock[], id: string): SortableBlock[] {
 }
 
 export function ListenView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const rowLabels = {
     filterPlaceholder: t('listen.filterPlaceholder'),
     nothingFound: t('listen.nothingFound'),

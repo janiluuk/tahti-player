@@ -23,7 +23,7 @@ import { ListenSection } from './ListenSection';
 import type { ListenSectionStatus } from './useListenSections';
 
 function useRowLabels() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   return {
     filterPlaceholder: t('listen.filterPlaceholder'),
     nothingFound: t('listen.nothingFound'),
@@ -70,7 +70,7 @@ function TrackCard({
   track: DiscoverTrackItem;
   rank?: number;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const navigate = useNavigate();
   const { isPlaying, loading, togglePlay, queue } =
     useDiscoverTrackPlayback(track);
@@ -129,7 +129,7 @@ const loadReleases = () => fetchLatestReleases(12);
 
 /** Curated Tahti Selects picks, with their artwork. */
 export function TahtiSelectsRow() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const rowLabels = useRowLabels();
   const selects = useSection('listen:selects', loadSelects);
   const items: TrackRowItem[] = selects.data.map((track) => ({
@@ -163,7 +163,7 @@ const TRENDING_INITIAL = 12;
 
 /** The most played tracks of the past week, ranked. */
 export function TrendingRow() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const rowLabels = useRowLabels();
   const trending = useSection('listen:trending', loadTrending);
   const [expanded, setExpanded] = useState(false);
@@ -221,7 +221,7 @@ function releaseTypeLabel(type: string): string {
 type ReleaseRowItem = { id: string; title: string; release: LatestRelease };
 
 function ReleaseCard({ release }: { release: LatestRelease }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const navigate = useNavigate();
   const type = releaseTypeLabel(release.type);
   const [playables, setPlayables] = useState<TahtiPlayable[]>([]);
@@ -309,7 +309,7 @@ function ReleaseCard({ release }: { release: LatestRelease }) {
 
 /** Newest published releases from Tahti artists. */
 export function NewReleasesRow() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const rowLabels = useRowLabels();
   const releases = useSection('listen:new-releases', loadReleases);
   const items: ReleaseRowItem[] = releases.data

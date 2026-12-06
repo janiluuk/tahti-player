@@ -187,5 +187,12 @@
       "description": "Play your own Mikseri playlist or track, Top 40 by genre, Listataivas, and other official charts.",
       "helpText": "Paste an official Mikseri embed URL, a Mikseri track page, or a numeric track ID."
     }
+  },
+  "listenAdminStringsBatch37": {
+    "allGenres": "All genres",
+    "internetRadio": "Internet radio",
+    "offAir": "Off air",
+    "streamPending": "Stream pending",
+    "yourStation": "Your station"
   }
 }

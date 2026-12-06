@@ -177,6 +177,46 @@ export const Default: Story = {
   },
 };
 
+/** Rekordbox unencrypted `master.db` / Pioneer Library folder import path. */
+export const RekordboxMasterDb: Story = {
+  name: 'Rekordbox master.db',
+  args: {
+    copy: {
+      title: 'Import Rekordbox collection',
+      description:
+        'Reads a Rekordbox collection export (File → Export Collection in XML) or an unencrypted master.db / Pioneer Library folder. Your audio files are not changed, and tags already in a file are kept.',
+      choose: 'Choose Rekordbox XML or master.db…',
+      chooseAnother: 'Choose another',
+    },
+    itunesImport: {
+      pick: async () => '/Users/you/PioneerDJ/rekordbox/master.db',
+      preview: async (_path, mappings) => {
+        await wait(400);
+        return previewFor(mappings);
+      },
+      commit: async () => {
+        await wait(1200);
+        return RESULT;
+      },
+    },
+  },
+  play: async () => {
+    await expect(
+      await screen.findByRole('heading', {
+        name: 'Import Rekordbox collection',
+      }),
+    ).toBeInTheDocument();
+    await expect(
+      screen.getByRole('button', {
+        name: /Choose Rekordbox XML or master\.db/i,
+      }),
+    ).toBeInTheDocument();
+    await expect(
+      screen.getByText(/unencrypted master\.db/i),
+    ).toBeInTheDocument();
+  },
+};
+
 /** The export's music folder is on a drive this computer does not have. */
 export const MusicFolderMissing: Story = {
   play: async () => {

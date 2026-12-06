@@ -68,13 +68,16 @@ export type AdminActivityEntry = {
  * `GOVERNANCE_AUDIT_TOPIC_IDS` in `../tahti-org` `@tahti/shared`. Kept local
  * so this package does not import the sibling. */
 export const ADMIN_AUDIT_TOPICS = [
-  { id: 'finance', labelKey: 'adminAuditTopicsBatch34.finance' },
-  { id: 'subscriptions', labelKey: 'adminAuditTopicsBatch34.subscriptions' },
-  { id: 'membership', labelKey: 'adminAuditTopicsBatch34.membership' },
-  { id: 'decisions', labelKey: 'adminAuditTopicsBatch34.decisions' },
-  { id: 'officers', labelKey: 'adminAuditTopicsBatch34.officers' },
-  { id: 'meetings', labelKey: 'adminAuditTopicsBatch34.meetings' },
-  { id: 'radio', labelKey: 'adminAuditTopicsBatch34.radio' },
+  { id: 'finance', labelKey: 'admin:adminAuditTopicsBatch34.finance' },
+  {
+    id: 'subscriptions',
+    labelKey: 'admin:adminAuditTopicsBatch34.subscriptions',
+  },
+  { id: 'membership', labelKey: 'admin:adminAuditTopicsBatch34.membership' },
+  { id: 'decisions', labelKey: 'admin:adminAuditTopicsBatch34.decisions' },
+  { id: 'officers', labelKey: 'admin:adminAuditTopicsBatch34.officers' },
+  { id: 'meetings', labelKey: 'admin:adminAuditTopicsBatch34.meetings' },
+  { id: 'radio', labelKey: 'admin:adminAuditTopicsBatch34.radio' },
 ] as const;
 
 export type AdminAuditTopicId = (typeof ADMIN_AUDIT_TOPICS)[number]['id'];

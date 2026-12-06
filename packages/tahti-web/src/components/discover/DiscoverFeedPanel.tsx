@@ -20,7 +20,7 @@ export function DiscoverFeedPanel({
   calendar: boolean;
   onCalendarChange: (calendar: boolean) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   return (
     <div className="flex flex-col gap-6" data-testid="discover-feed">
       <SegmentedControl
@@ -47,7 +47,9 @@ export function DiscoverFeedPanel({
         <>
           <CommunityStoriesWidget />
           <Suspense
-            fallback={<PageLoading label={t('discover.loadingFeed')} />}
+            fallback={
+              <PageLoading label={t('discover:discover.loadingFeed')} />
+            }
           >
             <FeedView embedded />
           </Suspense>

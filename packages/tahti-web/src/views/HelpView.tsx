@@ -210,7 +210,7 @@ function ArticleLinkRow({
 }
 
 export function HelpHubView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const locale = useContentLocale();
   const [query, setQuery] = useState('');
   const startTour = useTourStore((state) => state.start);
@@ -409,7 +409,7 @@ export function HelpHubView() {
 }
 
 export function HelpArticleView({ slug }: { slug: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const locale = useContentLocale();
   const article = getLocalizedHelpArticle(slug, locale);
 

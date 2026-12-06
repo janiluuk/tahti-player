@@ -222,7 +222,7 @@ export function AdminModerationView({ tab }: { tab?: AdminModerationTabId }) {
             />
             <ViewShell
               title={t('admin:adminModeration.inbox')}
-              subtitle={t('adminPages.moderationDescription')}
+              subtitle={t('admin:adminPages.moderationDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
               {tabContent(active)}

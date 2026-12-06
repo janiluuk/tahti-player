@@ -614,34 +614,6 @@
     }
   },
   "web": {
-    "adminStringsBatch40": {
-      "enterChannelSlug": "Enter a channel slug.",
-      "couldNotLoadRotation": "Could not load the rotation",
-      "couldNotSaveRotation": "Could not save the rotation",
-      "openRotationFirst": "Open the rotation first.",
-      "couldNotAddToRotation": "Could not add to the rotation",
-      "couldNotLoadTracks": "Could not load the tracks",
-      "soundNotFound": "Sound not found",
-      "couldNotDeleteTrack": "Could not delete the track",
-      "couldNotSaveTrack": "Could not save the track",
-      "couldNotLoadThemes": "Could not load the themes",
-      "couldNotApproveTheme": "Could not approve the theme",
-      "rejectReasonRequired": "Tell the author why the theme was rejected.",
-      "couldNotRejectTheme": "Could not reject the theme",
-      "topicNotFound": "Topic not found",
-      "postNotFound": "Post not found",
-      "topicClosedToReplies": "This topic is closed to replies",
-      "topicClosedRepliesKept": "This topic is closed; its replies are kept",
-      "couldNotPostReply": "Could not post your reply",
-      "couldNotMarkRead": "Could not mark them read",
-      "couldNotSaveReply": "Could not save your reply",
-      "couldNotOpenTopic": "Could not open the topic",
-      "correctionReasonRequired": "Say what the correction is about",
-      "tallyExceedsEligible": "The corrected tally has more votes than eligible members",
-      "couldNotSaveCorrection": "Could not save the correction",
-      "nominationsClosed": "Nominations for this election are closed",
-      "couldNotChangeMeeting": "Could not change the meeting"
-    },
     "accountStringsBatch39": {
       "passwordSetNoSession": "Password set, but the session did not start. Sign in with your new password.",
       "forgotPasswordSent": "If an account exists for that email, we sent a link to reset your password.",
@@ -674,13 +646,6 @@
     "studioStringsBatch38": {
       "coverUploadFailed": "Could not upload the cover",
       "uploadCancelled": "Upload cancelled"
-    },
-    "listenAdminStringsBatch37": {
-      "yourStation": "Your station",
-      "streamPending": "Stream pending",
-      "offAir": "Off air",
-      "internetRadio": "Internet radio",
-      "allGenres": "All genres"
     },
     "visualizerModeMenu": {
       "ambience": "Ambience",
@@ -1124,67 +1089,6 @@
       "aroundVersion": "Around web v{{version}}",
       "fullUpdate": "Full update for this cycle"
     },
-    "adminPages": {
-      "dashboard": "Dashboard",
-      "logs": "Logs",
-      "monitoring": "Monitoring",
-      "moderation": "Inbox",
-      "users": "Users",
-      "community": "Community",
-      "content": "Catalog",
-      "radio": "Radio",
-      "news": "News",
-      "streams": "Streams",
-      "venues": "Venues",
-      "topLists": "Top lists",
-      "announcements": "Announcements",
-      "storage": "Storage",
-      "artworkPresets": "Artwork presets",
-      "financial": "Financial",
-      "governance": "Governance",
-      "addons": "Add-ons",
-      "status": "Status",
-      "vendors": "Vendors",
-      "i18n": "Languages",
-      "tahtiSelects": "Tahti Selects",
-      "orphanPages": "Orphan pages",
-      "map": "Map",
-      "diagnostics": "Diagnostics",
-      "missedShowsEmpty": "No missed shows in this view",
-      "venuesEmpty": "No venues found",
-      "venuesLoadError": "Could not load venues",
-      "venuesTitle": "Venues",
-      "dashboardDescription": "Platform health and the work that needs a board eye.",
-      "logsDescription": "Live container logs from every service in the production stack.",
-      "moderationDescription": "Support, beta applications, radio submissions, Selects, content reports, and feature requests — one tabbed queue.",
-      "usersDescription": "Search accounts and edit role, membership, and suspension.",
-      "communityDescription": "Chat volume and mail delivery for the last day.",
-      "contentDescription": "System content overview — catalog totals, latest uploads, and recordings.",
-      "radioDescription": "Tahti Radio and Tahti Selects rotation, live from the station.",
-      "newsDescription": "Publish platform-wide news posts.",
-      "streamsDescription": "Monitor live ingest and stream health across channels.",
-      "venuesDescription": "Verify and manage registered venue listings.",
-      "topListsDescription": "Editorial top-track and top-artist lists.",
-      "announcementsDescription": "Site-wide banners and announcement messages.",
-      "storageDescription": "Disk/object storage space, quotas, and every uploaded file across the platform.",
-      "artworkPresetsDescription": "Choose and replace the abstract artwork defaults for uploads.",
-      "financialDescription": "Membership revenue, payouts, and financial records.",
-      "governanceDescription": "Member votes, annual reports, grants, and AGM — hub of area cards.",
-      "addonsDescription": "Register and manage available listener, artist, and admin add-ons.",
-      "vendorsDescription": "Track vendors, integrations, launch checks, and DPAs.",
-      "encodingQueue": "Encoding queue",
-      "encodingQueueDescription": "Upload transcode jobs by state, updated live: retry, remove, pause the queue and re-queue stuck uploads.",
-      "i18nDescription": "Add languages and import translation CSVs.",
-      "tahtiSelectsDescription": "Manage the Tahti Selects editorial stream and rotation.",
-      "orphanPagesDescription": "Real pages that shipped without a menu entry or an in-app link, gathered here as tabs.",
-      "mapDescription": "Screen atlas of listener, studio, and admin surfaces.",
-      "diagnosticsDescription": "Logs, orphan pages, the screen atlas, and a test notification sender.",
-      "hubContentCardDescription": "News, announcements, Selects, top lists, radio, venues, artwork presets and the catalog.",
-      "hubCoopCardDescription": "Board, AGM, grants, annual reports, records and finances.",
-      "hubPlatformCardDescription": "Add-ons, languages, vendors, storage, streams, the encoding queue and diagnostics.",
-      "plugins": "Plugins",
-      "pluginsDescription": "Read-only marketplace catalog and which discovery add-ons this install has."
-    },
     "channelShare": {
       "title": "Share channel",
       "shareOrEmbed": "Share or embed channel",
@@ -1330,83 +1234,6 @@
       "addStationsFromStore": "Add stations from the widget store.",
       "curatedStationsError": "Curated stations couldn't load",
       "liveAndReplays": "Live & replays"
-    },
-    "discover": {
-      "tabDiscover": "Discover",
-      "tabFeed": "Feed",
-      "tabArtists": "Artists",
-      "tabGroups": "Groups",
-      "tabVenues": "Venues",
-      "tabParties": "Parties",
-      "sections": "Discover sections",
-      "genres": "Genres",
-      "contentTypes": "Content types",
-      "all": "All",
-      "registerVenue": "Register a venue",
-      "myVenues": "My venues",
-      "venueCapacity": "cap. {{capacity}}",
-      "loadingFeed": "Loading feed…",
-      "artistDirectoryError": "Could not load the artist directory",
-      "addWidget": "Add widget to Discover",
-      "types": "Types",
-      "emptyLoved": "No community-loved tracks yet.",
-      "emptyPlaylists": "No public playlists match these filters yet.",
-      "emptySelects": "No tracks in the Tahti Selects rotation right now.",
-      "emptyReleases": "No releases published yet.",
-      "emptyGenres": "No tracks in these genres yet.",
-      "emptyDefault": "Nothing here yet.",
-      "communityStories": "Community stories",
-      "emptyStories": "No stories yet. Artists' posts will show up here.",
-      "storiesLoading": "Loading stories…",
-      "storiesLoadError": "Could not load community stories",
-      "widgets": {
-        "thisWeekMostPlayed": "This week: most played",
-        "thisWeekLeastPlayed": "This week: least played",
-        "newToYou": "New to you",
-        "latestTracks": "Latest tracks",
-        "mostPlayed": "Most played",
-        "loved": "Loved by the community",
-        "artistOfTheWeek": "Artist of the week",
-        "randomArtist": "Rotating artist pick",
-        "publicPlaylists": "Public playlists",
-        "tahtiSelects": "Tahti Selects",
-        "latestReleases": "Latest releases",
-        "randomTrack": "Random track",
-        "upcomingEvents": "Upcoming events"
-      },
-      "moreGenres": "+{{count}} more",
-      "fewerGenres": "Fewer genres",
-      "groupsSearchPlaceholder": "Group name, genre…",
-      "widgetDescriptions": {
-        "thisWeekMostPlayed": "The week’s most played tracks",
-        "thisWeekLeastPlayed": "Overlooked tracks from this week",
-        "newToYou": "Tracks you have not played yet",
-        "latestTracks": "Fresh uploads",
-        "mostPlayed": "All-time favourites",
-        "loved": "What listeners love most",
-        "artistOfTheWeek": "One artist in the spotlight",
-        "randomArtist": "Meet someone new",
-        "publicPlaylists": "Playlists shared by listeners",
-        "tahtiSelects": "Hand-picked by Tahti",
-        "latestReleases": "New albums and EPs",
-        "randomTrack": "One track at random from the genres you pick",
-        "upcomingEvents": "Gigs, release shows and streams coming up"
-      },
-      "emptyEvents": "No upcoming events yet.",
-      "emptyChartWeek": "Nothing has been played this week yet.",
-      "emptyChartWeekFiltered": "Nothing in these genres or types was played this week. Try clearing the filters.",
-      "emptyChartAllTime": "No plays counted yet.",
-      "emptyChartAllTimeFiltered": "No tracks in these genres or types have plays yet. Try clearing the filters."
-    },
-    "discoverParties": {
-      "startParty": "Start a party",
-      "loading": "Loading listening parties…",
-      "loadFailed": "Could not load listening parties",
-      "emptyTitle": "No listening parties right now",
-      "emptyDescription": "Artists schedule parties for their releases. Live and upcoming ones show up here.",
-      "rowTitle": "Listening parties",
-      "seeAll": "See all",
-      "openNamed": "Open the listening party for {{title}}"
     },
     "library": {
       "sections": "Library sections",
@@ -2023,17 +1850,6 @@
       "artistBlocksSaveFailed": "Could not save which sections your artist page shows. The change is kept on this device.",
       "movedSavedTracksToLikes_one": "Moved {{count}} saved track to your likes",
       "movedSavedTracksToLikes_other": "Moved {{count}} saved tracks to your likes"
-    },
-    "adminModeration": {
-      "mail": "Mail",
-      "support": "Support",
-      "beta": "Beta applications",
-      "radioSubmissions": "Radio submissions",
-      "contentReports": "Content reports",
-      "featureRequests": "Feature requests",
-      "missedShows": "Missed shows",
-      "themes": "Themes",
-      "appeals": "Appeals"
     },
     "radioStation": {
       "notFoundTitle": "Station not found",
@@ -3973,16 +3789,6 @@
       "done": "Done",
       "addATag": "Add a tag"
     },
-    "discoverWidgetCard": {
-      "listenToTheirMusic": "Listen to their music",
-      "adjustHowThisWidgetBehaves": "Adjust how this widget behaves on the Discover page.",
-      "thisWidgetUsesTheDiscover": "This widget uses the Discover filters above. There are no additional settings available yet.",
-      "done": "Done",
-      "configureWidget": "Configure widget",
-      "moveEarlier": "Move earlier",
-      "moveLater": "Move later",
-      "removeWidget": "Remove widget"
-    },
     "coverArtGenerator": {
       "drawOnTheCanvasTo": "Draw on the canvas to create a symmetric generative cover, then use it as this release's artwork.",
       "style": "Style",
@@ -4959,18 +4765,6 @@
       "noteOptional": "Note (optional)",
       "tellTheReviewersAboutThis": "Tell the reviewers about this submission"
     },
-    "adminPageCommentsPanel": {
-      "save": "Save",
-      "cancel": "Cancel",
-      "reopen": "Reopen",
-      "resolve": "Resolve",
-      "exportAllCsv": "Export all CSV",
-      "editPageComment": "Edit page comment",
-      "editComment": "Edit comment",
-      "closePageComments": "Close page comments",
-      "newComment": "New comment",
-      "whatNeedsFixingOnThis": "What needs fixing on this page…"
-    },
     "newsSourcesDialog": {
       "done": "Done",
       "yourSources": "Your sources",
@@ -5557,10 +5351,6 @@
     "downloadsSwitch": {
       "allowDownloads": "Allow downloads",
       "listenersCanDownloadTheAudio": "Listeners can download the audio file. Turning this off keeps the track playable."
-    },
-    "discoverWaveformPlayer": {
-      "waveformPlayer": "Waveform player",
-      "closeWaveformPlayer": "Close waveform player"
     },
     "discordIntegrationRow": {
       "discordRichPresence": "Discord Rich Presence",
@@ -6564,12 +6354,6 @@
       "channelAppearanceControls": "Channel appearance controls",
       "openMyChannel": "Open my channel →"
     },
-    "discoverViewText": {
-      "keepTheSamePickFor": "Keep the same pick for"
-    },
-    "discoverViewFields": {
-      "pickedForTheTahtiSelects": "Picked for the Tahti Selects rotation"
-    },
     "trackOrganizeDialogFields": {
       "undo": "Undo"
     },
@@ -7300,10 +7084,6 @@
     "profileLogoSectionStates": {
       "chooseImage": "Choose image"
     },
-    "adminPageCommentsPanelStates": {
-      "resolved": "Resolved",
-      "open": "Open"
-    },
     "membershipInvoicesStates": {
       "pay": "Pay",
       "view": "View"
@@ -7777,10 +7557,6 @@
       "noMatchingWidgets": "No matching widgets",
       "nothingInThisStoreYet": "Nothing in this store yet.",
       "tryADifferentSearch": "Try a different search."
-    },
-    "discoverWaveformPlayerStates": {
-      "pauseSelectedTrack": "Pause selected track",
-      "playSelectedTrack": "Play selected track"
     },
     "dmThreadMessagesStates": {
       "tryAgain": "Try again",
@@ -8835,11 +8611,6 @@
       "movedFanSubs": "Fan subscriptions",
       "movedFanTiers": "Fan tiers"
     },
-    "adminCoopText": {
-      "radioStationSuggestions": "Radio station suggestions",
-      "featureRequestsGated": "Feature requests are open to active Tahti ry members. Signed in as @{{username}}.",
-      "couldNotRefreshList": "Could not refresh this list: {{message}}"
-    },
     "discussionsViewBatch30": {
       "newReplyCount_one": "{{count}} new reply",
       "newReplyCount_other": "{{count}} new replies",
@@ -9516,12 +9287,6 @@
       "live": "LIVE",
       "offline": "offline"
     },
-    "discoverViewBatch33": {
-      "basedOnGenres": "Based on {{genres}}",
-      "signInForPicks": "Sign in for picks based on your taste",
-      "days_one": "{{count}} day",
-      "days_other": "{{count}} days"
-    },
     "collectionViewBatch33": {
       "documentTitle": "{{name}} by {{artist}} on Tahti",
       "documentDescription": "Listen to {{name}}, a collection by {{artist}} on Tahti.",
@@ -9585,20 +9350,6 @@
     },
     "myVenuesViewBatch33": {
       "noMatch": "No venues match “{{query}}”"
-    },
-    "discoverEvents": {
-      "previousEvent": "Previous event",
-      "nextEvent": "Next event",
-      "eventPosition": "Event {{current}} of {{total}}",
-      "carouselLabel": "Upcoming events, use the arrow keys to browse",
-      "tab": "Events",
-      "post": "Post event",
-      "signInToPost": "Sign in to post an event.",
-      "loading": "Loading events…",
-      "loadFailed": "Could not load events",
-      "emptyTitle": "No upcoming events",
-      "emptyDescription": "Nothing is on the calendar yet. Post the first one.",
-      "seeAll": "See all events"
     },
     "eventForm": {
       "postTitle": "Post an event",
@@ -9766,15 +9517,6 @@
       "subjectMemberRegister": "My member register details",
       "subjectGovernanceRecord": "A governance record"
     },
-    "adminAuditTopicsBatch34": {
-      "finance": "Finance & grants",
-      "subscriptions": "Fan subscriptions",
-      "membership": "Membership & register",
-      "decisions": "Motions, votes & resolutions",
-      "officers": "Board & roles",
-      "meetings": "Meetings & documents",
-      "radio": "Radio bookings"
-    },
     "messagesApiBatch34": {
       "recipientUnavailable": "This account is no longer available"
     },
@@ -9787,13 +9529,6 @@
       "glitchWipe": "Glitch wipe",
       "cubeFlip": "Cube flip",
       "liquidDistortion": "Liquid distortion"
-    },
-    "adminAnnouncementsBatch34": {
-      "timesNotNegative": "Times must be zero or more seconds.",
-      "endAfterStart": "End must be after start.",
-      "endPastClip": "End can't be past the clip's length ({{duration}} s).",
-      "fadesTooLong": "Fades can be at most 30 seconds.",
-      "fadesLongerThanClip": "The fades are longer than the trimmed clip."
     },
     "previewTracksPlaceholderBatch34": {
       "latestRelease": "Latest release",
@@ -10150,33 +9885,6 @@
       "alreadyQueued": "“{{title}}” is already in the queue.",
       "addedNamed": "Added “{{title}}” to the queue."
     },
-    "discoverEventsFilters": {
-      "range": "Date range",
-      "rangeUpcoming": "Upcoming",
-      "rangeWeek": "This week",
-      "rangeMonth": "This month",
-      "rangeNext3Months": "Next 3 months",
-      "past": "Past events",
-      "pastBadge": "Past",
-      "city": "City",
-      "allCities": "All cities",
-      "venue": "Venue",
-      "allVenues": "All venues",
-      "search": "Search events",
-      "searchPlaceholder": "Search title, place, venue or host",
-      "view": "Events view",
-      "viewList": "List",
-      "viewCalendar": "Calendar",
-      "noMatchTitle": "No events match these filters",
-      "noMatchDescription": "Try another city, venue or search.",
-      "clear": "Clear filters",
-      "pastEmptyTitle": "No past events",
-      "pastEmptyDescription": "Nothing happened in the last 92 days.",
-      "hosted": "Who posted it",
-      "hostedAll": "All",
-      "hostedArtists": "Tahti artists",
-      "hostedListings": "City listings"
-    },
     "oauthLogin": {
       "continueWithGoogle": "Continue with Google",
       "continueWithFacebook": "Continue with Facebook",
@@ -10303,14 +10011,6 @@
     },
     "uxFollowupsStudio": {
       "designMoreOptions": "Save as preset or reset"
-    },
-    "uxFollowupsAdmin": {
-      "accountChangeEmailOrPassword": "Change email or password",
-      "accountTurnOnTwoFactor": "Turn on two-factor",
-      "accountReviewSignIn": "Review sign-in",
-      "accountSeeDevices": "See your devices",
-      "accountChangeLanguage": "Change language",
-      "accountDownloadOrDeleteData": "Download or delete your data"
     },
     "imageCropStringsBatch42": {
       "title": "Crop image",
@@ -11037,7 +10737,18 @@
     },
     "collectionMenu30j": {
       "deleted": "{{kind}} deleted."
-    }
+    },
+    "uxFollowupsAdmin": {
+      "accountChangeEmailOrPassword": "Change email or password",
+      "accountChangeLanguage": "Change language",
+      "accountDownloadOrDeleteData": "Download or delete your data",
+      "accountReviewSignIn": "Review sign-in",
+      "accountSeeDevices": "See your devices"
+    },
+    "adminCoopText": {
+      "couldNotRefreshList": "Could not refresh this list: {{message}}",
+      "featureRequestsGated": "Feature requests are open to active Tahti ry members. Signed in as @{{username}}.",
+      "radioStationSuggestions": "Radio station suggestions"    }
   },
   "studioEditor": {
     "editorModeTrim": "Trim / effects",

@@ -614,34 +614,6 @@
     }
   },
   "web": {
-    "adminStringsBatch40": {
-      "enterChannelSlug": "Anna kanavan tunniste.",
-      "couldNotLoadRotation": "Rotaatiota ei voitu ladata",
-      "couldNotSaveRotation": "Rotaatiota ei voitu tallentaa",
-      "openRotationFirst": "Avaa rotaatio ensin.",
-      "couldNotAddToRotation": "Rotaatioon ei voitu lisätä",
-      "couldNotLoadTracks": "Kappaleita ei voitu ladata",
-      "soundNotFound": "Ääntä ei löytynyt",
-      "couldNotDeleteTrack": "Kappaletta ei voitu poistaa",
-      "couldNotSaveTrack": "Kappaletta ei voitu tallentaa",
-      "couldNotLoadThemes": "Teemoja ei voitu ladata",
-      "couldNotApproveTheme": "Teemaa ei voitu hyväksyä",
-      "rejectReasonRequired": "Kerro tekijälle, miksi teema hylättiin.",
-      "couldNotRejectTheme": "Teemaa ei voitu hylätä",
-      "topicNotFound": "Aihetta ei löytynyt",
-      "postNotFound": "Viestiä ei löytynyt",
-      "topicClosedToReplies": "Tähän aiheeseen ei voi enää vastata",
-      "topicClosedRepliesKept": "Aihe on suljettu; sen vastaukset säilytetään",
-      "couldNotPostReply": "Vastaustasi ei voitu lähettää",
-      "couldNotMarkRead": "Niitä ei voitu merkitä luetuiksi",
-      "couldNotSaveReply": "Vastaustasi ei voitu tallentaa",
-      "couldNotOpenTopic": "Aihetta ei voitu avata",
-      "correctionReasonRequired": "Kerro, mitä korjaus koskee",
-      "tallyExceedsEligible": "Korjatussa ääntenlaskussa on enemmän ääniä kuin äänioikeutettuja jäseniä",
-      "couldNotSaveCorrection": "Korjausta ei voitu tallentaa",
-      "nominationsClosed": "Tämän vaalin ehdokasasettelu on päättynyt",
-      "couldNotChangeMeeting": "Kokousta ei voitu vaihtaa"
-    },
     "accountStringsBatch39": {
       "passwordSetNoSession": "Salasana asetettiin, mutta istunto ei alkanut. Kirjaudu sisään uudella salasanalla.",
       "forgotPasswordSent": "Jos sähköpostiosoitteella on tili, lähetimme siihen linkin salasanan vaihtamiseen.",
@@ -674,13 +646,6 @@
     "studioStringsBatch38": {
       "coverUploadFailed": "Kantta ei voitu ladata",
       "uploadCancelled": "Lataus peruttu"
-    },
-    "listenAdminStringsBatch37": {
-      "yourStation": "Oma asemasi",
-      "streamPending": "Striimi odottaa",
-      "offAir": "Ei lähetyksessä",
-      "internetRadio": "Nettiradio",
-      "allGenres": "Kaikki tyylilajit"
     },
     "visualizerModeMenu": {
       "ambience": "Tunnelma",
@@ -1124,67 +1089,6 @@
       "aroundVersion": "Noin web-version v{{version}} aikoihin",
       "fullUpdate": "Koko päivitys tältä jaksolta"
     },
-    "adminPages": {
-      "dashboard": "Koontinäyttö",
-      "logs": "Lokit",
-      "monitoring": "Seuranta",
-      "moderation": "Saapuneet",
-      "users": "Käyttäjät",
-      "content": "Katalogi",
-      "radio": "Radio",
-      "news": "Uutiset",
-      "streams": "Streamit",
-      "venues": "Tapahtumapaikat",
-      "topLists": "Huippulistat",
-      "announcements": "Tiedotteet",
-      "storage": "Tallennustila",
-      "artworkPresets": "Kansikuvien esiasetukset",
-      "financial": "Talous",
-      "governance": "Hallinto",
-      "addons": "Lisäosat",
-      "status": "Tila",
-      "vendors": "Toimittajat",
-      "i18n": "Kielet",
-      "tahtiSelects": "Tahti Selects",
-      "orphanPages": "Orvot sivut",
-      "map": "Kartta",
-      "diagnostics": "Diagnostiikka",
-      "missedShowsEmpty": "Ei myöhästyneitä show'ta tässä näkymässä",
-      "venuesEmpty": "Ei tapahtumapaikkoja",
-      "venuesLoadError": "Tapahtumapaikkoja ei voitu ladata",
-      "venuesTitle": "Tapahtumapaikat",
-      "dashboardDescription": "Alustan yleiskatsaus — toiminta, terveys ja oikotiet.",
-      "logsDescription": "Live-lokit kaikista tuotannon palveluista.",
-      "moderationDescription": "Tuki, beta-hakemukset, radioehdotukset, Selects, sisältöilmoitukset ja ominaisuuspyynnöt — yksi välilehtijono.",
-      "usersDescription": "Etsi tilejä ja muokkaa roolia, jäsenyyttä ja jäädytystä.",
-      "contentDescription": "Järjestelmän sisällön yleiskatsaus — katalogin määrät, uusimmat lataukset ja tallenteet.",
-      "radioDescription": "Tahti Radio ja Tahti Selects -rotaatio, live-asemalta.",
-      "newsDescription": "Julkaise alustanlaajuisia uutisia.",
-      "streamsDescription": "Seuraa live-ingestointia ja streamin terveyttä kaikilla kanavilla.",
-      "venuesDescription": "Vahvista ja hallinnoi rekisteröityjä tapahtumapaikkoja.",
-      "topListsDescription": "Toimitukselliset huippukappale- ja huippuartistilistat.",
-      "announcementsDescription": "Sivustonlaajuiset bannerit ja tiedotteet.",
-      "storageDescription": "Levy-/objektitallennustila, kiintiöt ja jokainen alustalle ladattu tiedosto.",
-      "artworkPresetsDescription": "Valitse ja vaihda latausten abstraktit kansikuvien oletukset.",
-      "financialDescription": "Jäsenyystulot, maksut ja talouskirjanpito.",
-      "governanceDescription": "Jäsenten äänestykset, vuosikertomukset, apurahat ja vuosikokous — aluekorttien hubi.",
-      "addonsDescription": "Rekisteröi ja hallinnoi kuuntelijan, artistin ja adminin lisäosia.",
-      "vendorsDescription": "Seuraa toimittajia, integraatioita, julkaisutarkistuksia ja tietosuojasopimuksia.",
-      "encodingQueue": "Koodausjono",
-      "encodingQueueDescription": "Latausten koodaustyöt tiloittain, päivittyy jatkuvasti: yritä uudelleen, poista, keskeytä jono ja laita jumiin jääneet lataukset uudelleen jonoon.",
-      "i18nDescription": "Lisää kieliä ja tuo käännös-CSV:itä.",
-      "tahtiSelectsDescription": "Hallinnoi Tahti Selects -toimituksellista streamia ja rotaatiota.",
-      "orphanPagesDescription": "Oikeat sivut ilman valikkokohtaa tai sovelluslinkkiä, kerätty tähän välilehdiksi.",
-      "mapDescription": "Kuuntelijan, studion ja hallinnan näyttöjen atlas.",
-      "diagnosticsDescription": "Lokit, orvot sivut, näyttöatlas ja testi-ilmoitusten lähetys.",
-      "hubContentCardDescription": "Uutiset, tiedotteet, Selects, huippulistat, radio, tapahtumapaikat, kansikuvien esiasetukset ja katalogi.",
-      "hubCoopCardDescription": "Hallitus, yhtiökokous, apurahat, vuosikertomukset, asiakirjat ja talous.",
-      "hubPlatformCardDescription": "Lisäosat, kielet, toimittajat, tallennustila, streamit, koodausjono ja diagnostiikka.",
-      "community": "Yhteisö",
-      "communityDescription": "Chatin määrä ja postin toimitus viimeisen vuorokauden ajalta.",
-      "plugins": "Lisäosakatalogi",
-      "pluginsDescription": "Vain lukuoikeus: markkinapaikan katalogi ja mitkä discovery-lisäosat tässä asennuksessa jo on."
-    },
     "channelShare": {
       "title": "Jaa kanava",
       "shareOrEmbed": "Jaa tai upota kanava",
@@ -1330,83 +1234,6 @@
       "addStationsFromStore": "Lisää asemia widgetkaupasta.",
       "curatedStationsError": "Valikoituja asemia ei voitu ladata",
       "liveAndReplays": "Livenä ja uusinnat"
-    },
-    "discover": {
-      "tabDiscover": "Löydä",
-      "tabFeed": "Syöte",
-      "tabArtists": "Artistit",
-      "tabGroups": "Ryhmät",
-      "tabVenues": "Tapahtumapaikat",
-      "tabParties": "Kuuntelubileet",
-      "sections": "Löydä-osiot",
-      "genres": "Tyylilajit",
-      "contentTypes": "Sisältötyypit",
-      "all": "Kaikki",
-      "registerVenue": "Rekisteröi tapahtumapaikka",
-      "myVenues": "Omat tapahtumapaikat",
-      "venueCapacity": "{{capacity}} hlö",
-      "loadingFeed": "Ladataan syötettä…",
-      "artistDirectoryError": "Artistihakemiston lataus epäonnistui",
-      "addWidget": "Lisää widget",
-      "types": "Tyypit",
-      "emptyLoved": "Yhteisön suosikkikappaleita ei vielä ole.",
-      "emptyPlaylists": "Näihin suodattimiin sopivia julkisia soittolistoja ei vielä ole.",
-      "emptySelects": "Tahti Selects -kierrossa ei ole nyt kappaleita.",
-      "emptyReleases": "Julkaisuja ei ole vielä julkaistu.",
-      "emptyGenres": "Näissä tyylilajeissa ei vielä ole kappaleita.",
-      "emptyDefault": "Täällä ei ole vielä mitään.",
-      "communityStories": "Yhteisön tarinat",
-      "emptyStories": "Ei tarinoita vielä. Artistien julkaisut näkyvät täällä.",
-      "storiesLoading": "Ladataan tarinoita…",
-      "storiesLoadError": "Yhteisön tarinoita ei voitu ladata",
-      "widgets": {
-        "thisWeekMostPlayed": "Tällä viikolla: eniten soitetut",
-        "thisWeekLeastPlayed": "Tällä viikolla: vähiten soitetut",
-        "newToYou": "Uutta sinulle",
-        "latestTracks": "Uusimmat kappaleet",
-        "mostPlayed": "Eniten soitetut",
-        "loved": "Yhteisön suosikit",
-        "artistOfTheWeek": "Viikon artisti",
-        "randomArtist": "Vaihtuva artistipoiminta",
-        "publicPlaylists": "Julkiset soittolistat",
-        "tahtiSelects": "Tahti Selects",
-        "latestReleases": "Uusimmat julkaisut",
-        "randomTrack": "Satunnainen kappale",
-        "upcomingEvents": "Tulevat tapahtumat"
-      },
-      "moreGenres": "+{{count}} lisää",
-      "fewerGenres": "Vähemmän tyylilajeja",
-      "groupsSearchPlaceholder": "Ryhmän nimi, tyylilaji…",
-      "widgetDescriptions": {
-        "thisWeekMostPlayed": "Viikon soitetuimmat kappaleet",
-        "thisWeekLeastPlayed": "Tämän viikon huomiotta jääneet kappaleet",
-        "newToYou": "Kappaleet, joita et ole vielä soittanut",
-        "latestTracks": "Tuoreet lataukset",
-        "mostPlayed": "Kaikkien aikojen suosikit",
-        "loved": "Mistä kuuntelijat pitävät eniten",
-        "artistOfTheWeek": "Yksi artisti valokeilassa",
-        "randomArtist": "Tutustu johonkuhun uuteen",
-        "publicPlaylists": "Kuuntelijoiden jakamat soittolistat",
-        "tahtiSelects": "Tahtin valitsemat",
-        "latestReleases": "Uudet albumit ja EP:t",
-        "randomTrack": "Yksi satunnainen kappale valitsemistasi genreistä",
-        "upcomingEvents": "Tulevat keikat, julkaisukeikat ja striimit"
-      },
-      "emptyEvents": "Tulevia tapahtumia ei vielä ole.",
-      "emptyChartWeek": "Tällä viikolla ei ole vielä kuunneltu mitään.",
-      "emptyChartWeekFiltered": "Näistä tyylilajeista tai tyypeistä ei kuunneltu mitään tällä viikolla. Kokeile poistaa suodattimet.",
-      "emptyChartAllTime": "Kuuntelukertoja ei ole vielä laskettu.",
-      "emptyChartAllTimeFiltered": "Näiden tyylilajien tai tyyppien kappaleilla ei ole vielä kuuntelukertoja. Kokeile poistaa suodattimet."
-    },
-    "discoverParties": {
-      "startParty": "Järjestä bileet",
-      "loading": "Ladataan kuuntelubileitä…",
-      "loadFailed": "Kuuntelubileitä ei voitu ladata",
-      "emptyTitle": "Ei kuuntelubileitä juuri nyt",
-      "emptyDescription": "Artistit järjestävät bileitä julkaisuilleen. Käynnissä olevat ja tulevat näkyvät tässä.",
-      "rowTitle": "Kuuntelubileet",
-      "seeAll": "Näytä kaikki",
-      "openNamed": "Avaa julkaisun {{title}} kuuntelubileet"
     },
     "library": {
       "sections": "Kirjaston osiot",
@@ -2023,17 +1850,6 @@
       "artistBlocksSaveFailed": "Artistisivun osioiden näkyvyyttä ei voitu tallentaa. Muutos säilyy tällä laitteella.",
       "movedSavedTracksToLikes_one": "{{count}} tallennettu kappale siirrettiin tykkäyksiisi",
       "movedSavedTracksToLikes_other": "{{count}} tallennettua kappaletta siirrettiin tykkäyksiisi"
-    },
-    "adminModeration": {
-      "mail": "Sähköposti",
-      "support": "Tuki",
-      "beta": "Beta-hakemukset",
-      "radioSubmissions": "Radiolähetykset",
-      "contentReports": "Sisältöilmoitukset",
-      "featureRequests": "Ominaisuustoiveet",
-      "missedShows": "Myöhästyneet ohjelmat",
-      "themes": "Teemat",
-      "appeals": "Valitukset"
     },
     "radioStation": {
       "notFoundTitle": "Asemaa ei löytynyt",
@@ -3973,16 +3789,6 @@
       "done": "Valmis",
       "addATag": "Lisää tunniste"
     },
-    "discoverWidgetCard": {
-      "listenToTheirMusic": "Kuuntele heidän musiikkiaan",
-      "adjustHowThisWidgetBehaves": "Säädä, miten tämä pienoisohjelma toimii Löydä-sivulla.",
-      "thisWidgetUsesTheDiscover": "Tämä pienoisohjelma käyttää yllä olevia Löydä-suodattimia. Lisäasetuksia ei vielä ole.",
-      "done": "Valmis",
-      "configureWidget": "Määritä pienoisohjelma",
-      "moveEarlier": "Siirrä aiemmaksi",
-      "moveLater": "Siirrä myöhemmäksi",
-      "removeWidget": "Poista pienoisohjelma"
-    },
     "coverArtGenerator": {
       "drawOnTheCanvasTo": "Piirrä kankaalle luodaksesi symmetrisen generatiivisen kannen ja käytä sitä tämän julkaisun kansikuvana.",
       "style": "Tyyli",
@@ -4959,18 +4765,6 @@
       "noteOptional": "Viesti (valinnainen)",
       "tellTheReviewersAboutThis": "Kerro arvioijille tästä lähetyksestä"
     },
-    "adminPageCommentsPanel": {
-      "save": "Tallenna",
-      "cancel": "Peruuta",
-      "reopen": "Avaa uudelleen",
-      "resolve": "Ratkaise",
-      "exportAllCsv": "Vie kaikki CSV:nä",
-      "editPageComment": "Muokkaa sivukommenttia",
-      "editComment": "Muokkaa kommenttia",
-      "closePageComments": "Sulje sivun kommentit",
-      "newComment": "Uusi kommentti",
-      "whatNeedsFixingOnThis": "Mitä tällä sivulla pitää korjata…"
-    },
     "newsSourcesDialog": {
       "done": "Valmis",
       "yourSources": "Omat lähteesi",
@@ -5557,10 +5351,6 @@
     "downloadsSwitch": {
       "allowDownloads": "Salli lataukset",
       "listenersCanDownloadTheAudio": "Kuuntelijat voivat ladata äänitiedoston. Jos tämä on pois, kappaletta voi silti soittaa."
-    },
-    "discoverWaveformPlayer": {
-      "waveformPlayer": "Aaltomuotosoitin",
-      "closeWaveformPlayer": "Sulje aaltomuotosoitin"
     },
     "discordIntegrationRow": {
       "discordRichPresence": "Discord Rich Presence",
@@ -6564,12 +6354,6 @@
       "channelAppearanceControls": "Kanavan ulkoasun säätimet",
       "openMyChannel": "Avaa kanavani →"
     },
-    "discoverViewText": {
-      "keepTheSamePickFor": "Pidä sama valinta ajalle"
-    },
-    "discoverViewFields": {
-      "pickedForTheTahtiSelects": "Valittu Tahti Selects -kiertoon"
-    },
     "trackOrganizeDialogFields": {
       "undo": "Kumoa"
     },
@@ -7300,10 +7084,6 @@
     "profileLogoSectionStates": {
       "chooseImage": "Valitse kuva"
     },
-    "adminPageCommentsPanelStates": {
-      "resolved": "Ratkaistu",
-      "open": "Avoin"
-    },
     "membershipInvoicesStates": {
       "pay": "Maksa",
       "view": "Näytä"
@@ -7777,10 +7557,6 @@
       "noMatchingWidgets": "Ei vastaavia widgettejä",
       "nothingInThisStoreYet": "Tässä kaupassa ei ole vielä mitään.",
       "tryADifferentSearch": "Kokeile toista hakua."
-    },
-    "discoverWaveformPlayerStates": {
-      "pauseSelectedTrack": "Keskeytä valittu kappale",
-      "playSelectedTrack": "Toista valittu kappale"
     },
     "dmThreadMessagesStates": {
       "tryAgain": "Yritä uudelleen",
@@ -8835,11 +8611,6 @@
       "movedFanSubs": "Fanitilaukset",
       "movedFanTiers": "Fanitasot"
     },
-    "adminCoopText": {
-      "radioStationSuggestions": "Radioasemaehdotukset",
-      "featureRequestsGated": "Ominaisuustoiveet ovat Tahti ry:n aktiivisille jäsenille. Kirjautunut käyttäjänä @{{username}}.",
-      "couldNotRefreshList": "Listaa ei voitu päivittää: {{message}}"
-    },
     "discussionsViewBatch30": {
       "newReplyCount_one": "{{count}} uusi vastaus",
       "newReplyCount_other": "{{count}} uutta vastausta",
@@ -9516,12 +9287,6 @@
       "live": "LIVE",
       "offline": "offline"
     },
-    "discoverViewBatch33": {
-      "basedOnGenres": "Perustuu tyylilajeihin {{genres}}",
-      "signInForPicks": "Kirjaudu sisään, niin saat makuusi sopivia poimintoja",
-      "days_one": "{{count}} päivä",
-      "days_other": "{{count}} päivää"
-    },
     "collectionViewBatch33": {
       "documentTitle": "{{name}} – {{artist}} Tahdissa",
       "documentDescription": "Kuuntele kokoelmaa {{name}} ({{artist}}) Tahdissa.",
@@ -9585,20 +9350,6 @@
     },
     "myVenuesViewBatch33": {
       "noMatch": "Mikään tapahtumapaikka ei vastaa hakua ”{{query}}”"
-    },
-    "discoverEvents": {
-      "previousEvent": "Edellinen tapahtuma",
-      "nextEvent": "Seuraava tapahtuma",
-      "eventPosition": "Tapahtuma {{current}}/{{total}}",
-      "carouselLabel": "Tulevat tapahtumat, selaa nuolinäppäimillä",
-      "tab": "Tapahtumat",
-      "post": "Lisää tapahtuma",
-      "signInToPost": "Kirjaudu sisään lisätäksesi tapahtuman.",
-      "loading": "Ladataan tapahtumia…",
-      "loadFailed": "Tapahtumia ei voitu ladata",
-      "emptyTitle": "Ei tulevia tapahtumia",
-      "emptyDescription": "Kalenterissa ei ole vielä mitään. Lisää ensimmäinen.",
-      "seeAll": "Näytä kaikki tapahtumat"
     },
     "eventForm": {
       "postTitle": "Lisää tapahtuma",
@@ -9766,15 +9517,6 @@
       "subjectMemberRegister": "Omat jäsenrekisteritietoni",
       "subjectGovernanceRecord": "Hallinnon asiakirja"
     },
-    "adminAuditTopicsBatch34": {
-      "finance": "Talous ja apurahat",
-      "subscriptions": "Fanitilaukset",
-      "membership": "Jäsenyys ja rekisteri",
-      "decisions": "Esitykset, äänestykset ja päätökset",
-      "officers": "Hallitus ja roolit",
-      "meetings": "Kokoukset ja asiakirjat",
-      "radio": "Radiovaraukset"
-    },
     "messagesApiBatch34": {
       "recipientUnavailable": "Tämä tili ei ole enää käytettävissä"
     },
@@ -9787,13 +9529,6 @@
       "glitchWipe": "Häiriöpyyhkäisy",
       "cubeFlip": "Kuutiokäännös",
       "liquidDistortion": "Nestemäinen vääristymä"
-    },
-    "adminAnnouncementsBatch34": {
-      "timesNotNegative": "Aikojen pitää olla vähintään nolla sekuntia.",
-      "endAfterStart": "Lopun pitää olla alun jälkeen.",
-      "endPastClip": "Loppu ei voi olla leikkeen pituuden ({{duration}} s) jälkeen.",
-      "fadesTooLong": "Häivytykset voivat olla enintään 30 sekuntia.",
-      "fadesLongerThanClip": "Häivytykset ovat pidempiä kuin rajattu leike."
     },
     "previewTracksPlaceholderBatch34": {
       "latestRelease": "Uusin julkaisu",
@@ -10150,33 +9885,6 @@
       "alreadyQueued": "“{{title}}” on jo jonossa.",
       "addedNamed": "“{{title}}” lisättiin jonoon."
     },
-    "discoverEventsFilters": {
-      "range": "Aikaväli",
-      "rangeUpcoming": "Tulevat",
-      "rangeWeek": "Tällä viikolla",
-      "rangeMonth": "Tässä kuussa",
-      "rangeNext3Months": "Seuraavat 3 kuukautta",
-      "past": "Menneet tapahtumat",
-      "pastBadge": "Mennyt",
-      "city": "Kaupunki",
-      "allCities": "Kaikki kaupungit",
-      "venue": "Tapahtumapaikka",
-      "allVenues": "Kaikki tapahtumapaikat",
-      "search": "Hae tapahtumia",
-      "searchPlaceholder": "Hae nimellä, paikalla, tapahtumapaikalla tai järjestäjällä",
-      "view": "Tapahtumanäkymä",
-      "viewList": "Lista",
-      "viewCalendar": "Kalenteri",
-      "noMatchTitle": "Yksikään tapahtuma ei vastaa suodattimia",
-      "noMatchDescription": "Kokeile toista kaupunkia, tapahtumapaikkaa tai hakua.",
-      "clear": "Tyhjennä suodattimet",
-      "pastEmptyTitle": "Ei menneitä tapahtumia",
-      "pastEmptyDescription": "Viimeisen 92 päivän aikana ei ollut tapahtumia.",
-      "hosted": "Kuka julkaisi",
-      "hostedAll": "Kaikki",
-      "hostedArtists": "Tahti-artistit",
-      "hostedListings": "Kaupunkien tapahtumat"
-    },
     "oauthLogin": {
       "continueWithGoogle": "Jatka Google-tilillä",
       "continueWithFacebook": "Jatka Facebook-tilillä",
@@ -10303,14 +10011,6 @@
     },
     "uxFollowupsStudio": {
       "designMoreOptions": "Tallenna esiasetukseksi tai palauta"
-    },
-    "uxFollowupsAdmin": {
-      "accountChangeEmailOrPassword": "Vaihda sähköposti tai salasana",
-      "accountTurnOnTwoFactor": "Ota kaksivaiheinen tunnistus käyttöön",
-      "accountReviewSignIn": "Tarkista kirjautuminen",
-      "accountSeeDevices": "Näytä laitteesi",
-      "accountChangeLanguage": "Vaihda kieli",
-      "accountDownloadOrDeleteData": "Lataa tai poista tietosi"
     },
     "imageCropStringsBatch42": {
       "title": "Rajaa kuva",
@@ -11037,7 +10737,18 @@
     },
     "collectionMenu30j": {
       "deleted": "{{kind}} poistettu."
-    }
+    },
+    "uxFollowupsAdmin": {
+      "accountChangeEmailOrPassword": "Vaihda sähköposti tai salasana",
+      "accountChangeLanguage": "Vaihda kieli",
+      "accountDownloadOrDeleteData": "Lataa tai poista tietosi",
+      "accountReviewSignIn": "Tarkista kirjautuminen",
+      "accountSeeDevices": "Näytä laitteesi"
+    },
+    "adminCoopText": {
+      "couldNotRefreshList": "Listaa ei voitu päivittää: {{message}}",
+      "featureRequestsGated": "Ominaisuustoiveet ovat Tahti ry:n aktiivisille jäsenille. Kirjautunut käyttäjänä @{{username}}.",
+      "radioStationSuggestions": "Radioasemaehdotukset"    }
   },
   "studioEditor": {
     "editorModeTrim": "Trimmaus / efektit",

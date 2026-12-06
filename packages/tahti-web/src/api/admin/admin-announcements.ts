@@ -228,21 +228,21 @@ export function validateAnnouncementTrim(
 ): string | null {
   const values = [trim.startSec, trim.endSec, trim.fadeInSec, trim.fadeOutSec];
   if (values.some((value) => !Number.isFinite(value) || value < 0)) {
-    return i18n.t('web:adminAnnouncementsBatch34.timesNotNegative');
+    return i18n.t('admin:adminAnnouncementsBatch34.timesNotNegative');
   }
   if (trim.endSec <= trim.startSec) {
-    return i18n.t('web:adminAnnouncementsBatch34.endAfterStart');
+    return i18n.t('admin:adminAnnouncementsBatch34.endAfterStart');
   }
   if (durationSec != null && trim.endSec > durationSec) {
-    return i18n.t('web:adminAnnouncementsBatch34.endPastClip', {
+    return i18n.t('admin:adminAnnouncementsBatch34.endPastClip', {
       duration: durationSec,
     });
   }
   if (trim.fadeInSec > 30 || trim.fadeOutSec > 30) {
-    return i18n.t('web:adminAnnouncementsBatch34.fadesTooLong');
+    return i18n.t('admin:adminAnnouncementsBatch34.fadesTooLong');
   }
   if (trim.fadeInSec + trim.fadeOutSec > trim.endSec - trim.startSec) {
-    return i18n.t('web:adminAnnouncementsBatch34.fadesLongerThanClip');
+    return i18n.t('admin:adminAnnouncementsBatch34.fadesLongerThanClip');
   }
   return null;
 }

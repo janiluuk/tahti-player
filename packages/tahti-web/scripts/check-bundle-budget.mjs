@@ -65,6 +65,28 @@ export function lazyMotionChunkKey(manifest) {
   return null;
 }
 
+/**
+ * Lazy `listen` locale catalog chunk (off the critical path; loads with Listen).
+ *
+ * @param {Record<string, {file: string, name?: string, src?: string}>} manifest
+ * @returns {string | null} manifest key
+ */
+export function listenLocaleChunkKey(manifest) {
+  for (const [key, chunk] of Object.entries(manifest)) {
+    const name = chunk.name ?? '';
+    const src = chunk.src ?? '';
+    const file = chunk.file ?? '';
+    if (
+      /locales\/listen/i.test(src) ||
+      /locales\/listen/i.test(key) ||
+      (/listen/i.test(name) && /locale|i18n|en_US|fi_FI/i.test(`${src}${key}`))
+    ) {
+      return key;
+    }
+  }
+  return null;
+}
+
 export function gzipSize(buffer) {
   return zlib.gzipSync(buffer, { level: 6 }).length;
 }
@@ -115,6 +137,11 @@ function main() {
     lazyKey && manifest[lazyKey]?.file?.endsWith('.js')
       ? measureFile(dist, manifest[lazyKey].file)
       : null;
+  const listenKey = listenLocaleChunkKey(manifest);
+  const listenRow =
+    listenKey && manifest[listenKey]?.file?.endsWith('.js')
+      ? measureFile(dist, manifest[listenKey].file)
+      : null;
 
   const lines = [
     `Initial JS for /: ${rows.length} chunks, ${kb(raw)} KB raw, ${kb(gzip)} KB gzip (budget ${budgetKb} KB gzip).`,
@@ -129,6 +156,13 @@ function main() {
   } else {
     lines.push('LazyMotion domMax: not found in manifest');
   }
+  if (listenRow) {
+    lines.push(
+      `Listen locale (async, not in initial): ${listenRow.file}  ${kb(listenRow.raw)} KB / ${kb(listenRow.gzip)} KB gzip`,
+    );
+  } else {
+    lines.push('Listen locale chunk: not found in manifest (ok if unsplit)');
+  }
   console.log(lines.join('\n'));
 
   if (process.env.GITHUB_STEP_SUMMARY) {
@@ -141,6 +175,9 @@ function main() {
         lazyRow
           ? `LazyMotion domMax (async): ${kb(lazyRow.gzip)} KB gzip.`
           : 'LazyMotion domMax: not found in manifest.',
+        listenRow
+          ? `Listen locale (async): ${kb(listenRow.gzip)} KB gzip.`
+          : 'Listen locale chunk: not found in manifest.',
         '',
         '| Chunk | Raw KB | Gzip KB |',
         '| ----- | ------ | ------- |',
@@ -149,6 +186,9 @@ function main() {
         ),
         lazyRow
           ? `| ${lazyRow.file} (LazyMotion async) | ${kb(lazyRow.raw)} | ${kb(lazyRow.gzip)} |`
+          : '',
+        listenRow
+          ? `| ${listenRow.file} (listen locale async) | ${kb(listenRow.raw)} | ${kb(listenRow.gzip)} |`
           : '',
         '',
       ]

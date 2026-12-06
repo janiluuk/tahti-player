@@ -82,7 +82,7 @@ const MIKSERI_EMBED_TYPES = new Set([
   '15',
 ]);
 
-export function mikseriMajorGenres(t: TFunction<'web'>) {
+export function mikseriMajorGenres(t: TFunction<['web', 'listen']>) {
   return [
     { id: '0', label: t('listen:listenerWidgets.allGenres') },
     { id: '2', label: t('listen:listenerWidgets.bluesJazz') },

@@ -79,7 +79,7 @@ export const ListenerWorldMap: FC<ListenerWorldMapProps> = ({
   countLabel = 'listeners',
   compact = false,
 }) => {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const maxCount = Math.max(1, ...data.map((point) => point.count));
   const countsByCode = useMemo(() => {
     const map = new Map<string, ListenerGeoPoint>();

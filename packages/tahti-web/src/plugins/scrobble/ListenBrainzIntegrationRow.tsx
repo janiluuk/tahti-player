@@ -13,7 +13,7 @@ import { SettingsToggle } from '../../views/settings/SettingsFields';
 
 /** Settings → Integrations row: toggle on opens the token dialog, off disconnects. */
 export function ListenBrainzIntegrationRow() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const [open, setOpen] = useState(false);
   const [installed, setInstalled] = useState(false);
   const [token, setToken] = useState('');

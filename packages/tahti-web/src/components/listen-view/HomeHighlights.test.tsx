@@ -1,4 +1,4 @@
-import { cleanup, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -158,5 +158,22 @@ describe('HomeHighlights', () => {
     await waitFor(() => expect(fetch).toHaveBeenCalledTimes(3));
     expect(screen.getByRole('link', { name: 'Acoustic Set' })).toBeVisible();
     expect(screen.queryByRole('button', { name: /Retry/ })).toBeNull();
+  });
+
+  it('limits Trending to 12 rows then reveals the rest on Show more', async () => {
+    vi.spyOn(discover, 'fetchTopTracks').mockResolvedValue({
+      data: Array.from({ length: 20 }, (_, i) => track(`t${i}`, `Trend ${i}`)),
+      meta: { source: 'api' },
+    });
+
+    await renderWithRouter(<TrendingRow />);
+    expect(await screen.findByRole('link', { name: 'Trend 0' })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Trend 11' })).toBeVisible();
+    expect(screen.queryByRole('link', { name: 'Trend 12' })).toBeNull();
+    fireEvent.click(
+      screen.getByRole('button', { name: /Show 8 more tracks/i }),
+    );
+    expect(screen.getByRole('link', { name: 'Trend 12' })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Trend 19' })).toBeVisible();
   });
 });

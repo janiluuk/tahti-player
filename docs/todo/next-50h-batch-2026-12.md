@@ -29,60 +29,60 @@ pulseforge / pixi spikes, desktop hardware-only checks.
 ## B. i18n / catalog split (finish partials)
 
 13. [x] `i18n-listen-more-groups` — move more Listen-only `web` groups into `listen` (after beachhead)
-14. [ ] `i18n-discover-namespace-beachhead` — lazy `discover` catalog for Discover-only groups
-15. [ ] `i18n-admin-web-leftover-sweep` — move remaining Admin-only `web` keys into `admin`
-16. [ ] `i18n-fi-parity-listen-discover` — fi catalogs cover every new listen/discover key
-17. [ ] `hardcoded-strings-allowlist-trim` — clear resolved allowlist entries after 30i
+14. [x] `i18n-discover-namespace-beachhead` — lazy `discover` catalog for Discover-only groups
+15. [x] `i18n-admin-web-leftover-sweep` — move remaining Admin-only `web` keys into `admin`
+16. [x] `i18n-fi-parity-listen-discover` — fi catalogs cover every new listen/discover key
+17. [x] `hardcoded-strings-allowlist-trim` — clear resolved allowlist entries after 30i
 
 ## C. Auth / signup / security
 
 18. [x] `e2e-join-auto-signin-journey` — verify poll → signed-in landing on mock app
 19. [x] `signup-audit-index-refresh` — INDEX one-liner matches DECISIONS folds
-20. [ ] `auth-prefer-tokens-rollback-note` — short What’s-new-safe note in auth-refresh-tokens leftover
-21. [ ] `invite-readiness-mock-assert` — assert captcha-off path still covered by mock e2e
+20. [x] `auth-prefer-tokens-rollback-note` — short What’s-new-safe note in auth-refresh-tokens leftover
+21. [x] `invite-readiness-mock-assert` — assert captcha-off path still covered by mock e2e
 
 ## D. Listen / Studio / Discover polish
 
 22. [x] `top-list-ranks-wire-ui` — wire `fetchTopListRanks` where charts still omit ranks
 23. [x] `admin-i18n-not-available-polish` — Languages UI stays honest on 404 (no fake Add)
-24. [ ] `listen-home-show-more-parity` — New tracks + Trending share Show-more pattern tests
-25. [ ] `discover-events-gallery-client-guard` — graceful empty when gallery API missing
-26. [ ] `studio-sounds-filter-chip-a11y` — FilterChips pressed + names on Studio Tracks
-27. [ ] `venues-directory-empty-story` — Storybook empty/error for VenuesDirectory
-28. [ ] `channel-blocks-empty-play-regression` — lock empty PlayableAmbientTrackList empty CTA
+24. [x] `listen-home-show-more-parity` — New tracks + Trending share Show-more pattern tests
+25. [x] `discover-events-gallery-client-guard` — graceful empty when gallery API missing
+26. [x] `studio-sounds-filter-chip-a11y` — FilterChips pressed + names on Studio Tracks
+27. [x] `venues-directory-empty-story` — Storybook empty/error for VenuesDirectory
+28. [x] `channel-blocks-empty-play-regression` — lock empty PlayableAmbientTrackList empty CTA
 
 ## E. E2E / Storybook / CI
 
 29. [x] `e2e-admin-i18n-languages-journey` — Admin → Languages shows not-available
 30. [x] `e2e-become-artist-settings-journey` — Settings → Account Become an artist
-31. [ ] `storybook-missing-states-batch` — close one Missing states cluster (designer/rail)
+31. [x] `storybook-missing-states-batch` — close one Missing states cluster (designer/rail)
 32. [x] `ci-isolate-false-watch-fold` — fold leaf if `check ci-master` already covers it
-33. [ ] `ci-journey-timings-drift-note` — document when to refresh timings.json
-34. [ ] `view-catalog-candidate-flag-sweep` — clear one stale VIEW-CATALOG candidate
+33. [x] `ci-journey-timings-drift-note` — document when to refresh timings.json
+34. [x] `view-catalog-candidate-flag-sweep` — clear one stale VIEW-CATALOG candidate
 
 ## F. Perf / media leftovers (code only)
 
-35. [ ] `hls-prefetch-on-intent-test` — unit/e2e lock for hover-to-prefetch
-36. [ ] `home-dom-show-more-guard-extend` — extend node-count guard after Show more
-37. [ ] `bundle-budget-listen-namespace` — note listen chunk in budget report
-38. [ ] `peaks-ambient-row-fallback-test` — ambient rows without peaks still render
+35. [x] `hls-prefetch-on-intent-test` — unit/e2e lock for hover-to-prefetch
+36. [x] `home-dom-show-more-guard-extend` — extend node-count guard after Show more
+37. [x] `bundle-budget-listen-namespace` — note listen chunk in budget report
+38. [x] `peaks-ambient-row-fallback-test` — ambient rows without peaks still render
 
 ## G. Desktop / Android (code gates only)
 
 39. [x] `android-cfg-desktop-gates` — `#[cfg(desktop)]` on desktop-only Rust so APK CI compiles
-40. [ ] `rekordbox-master-db-story` — Storybook/fixture path for master.db import UI
-41. [ ] `desktop-snappy-map-refresh` — INDEX/desktop-snappy leftovers match shipped Rekordbox path
+40. [x] `rekordbox-master-db-story` — Storybook/fixture path for master.db import UI
+41. [x] `desktop-snappy-map-refresh` — INDEX/desktop-snappy leftovers match shipped Rekordbox path
 
 ## H. Ops DX / scripts (no live apply)
 
 42. [x] `tahti-ops-cdn-assert-dry` — wrap assert-cdn-cache-control as tahti-ops check (dry)
-43. [ ] `beta-content-cleanup-list-test` — unit test the dry-run list parser
+43. [x] `beta-content-cleanup-list-test` — unit test the dry-run list parser
 44. [x] `audio-editor-cors-check-script` — script that GETs a CDN media URL and reports CORS headers
 45. [x] `seo-live-curl-checklist` — checklist file for post-deploy OG/JSON-LD curls (no live run)
 
 ## I. Partial leaf hygiene
 
-46. [ ] `fold-ci-isolate-false-watch` — HISTORY + delete leaf if closed
+46. [x] `fold-ci-isolate-false-watch` — HISTORY + delete leaf if closed
 47. [x] `fold-next-30g-discover-leftover` — move Discover/Admin i18n leftover into this map only
 48. [x] `perf-ux-audit-checkbox-sync` — mark shipped radio parsers / home DOM / ranks progress
 49. [x] `ci-performance-audit-checkbox-sync` — mark isolate watch / timings / listen split progress

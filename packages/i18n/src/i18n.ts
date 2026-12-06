@@ -3,16 +3,22 @@ import { initReactI18next } from 'react-i18next';
 
 import {
   ADMIN_NAMESPACE,
+  DISCOVER_NAMESPACE,
   lazyLocaleBackend,
   LISTEN_NAMESPACE,
   STUDIO_NAMESPACE,
 } from './lazyLocales';
 import { DEFAULT_LOCALE } from './locales';
+import discover_en_US from './locales/discover/en_US.json';
 import en_US from './locales/en_US.json';
 import listen_en_US from './locales/listen/en_US.json';
 
 export const resources = {
-  en_US: { ...en_US, [LISTEN_NAMESPACE]: listen_en_US },
+  en_US: {
+    ...en_US,
+    [LISTEN_NAMESPACE]: listen_en_US,
+    [DISCOVER_NAMESPACE]: discover_en_US,
+  },
 } as const;
 
 // Re-evaluating this module (HMR, vitest resetModules) must not re-init the
@@ -57,6 +63,11 @@ export function loadStudioNamespace(): Promise<void> {
 /** Resolves once the listen strings for the current language (and English) are loaded. */
 export function loadListenNamespace(): Promise<void> {
   return i18n.loadNamespaces(LISTEN_NAMESPACE);
+}
+
+/** Resolves once the discover strings for the current language (and English) are loaded. */
+export function loadDiscoverNamespace(): Promise<void> {
+  return i18n.loadNamespaces(DISCOVER_NAMESPACE);
 }
 
 export default i18n;

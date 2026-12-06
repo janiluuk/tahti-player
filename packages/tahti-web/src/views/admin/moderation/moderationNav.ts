@@ -1,6 +1,6 @@
 import type { ParseKeys } from '@tahti-player/i18n';
 
-type WebKey = ParseKeys<'web'>;
+type WebKey = ParseKeys<['web', 'admin']>;
 
 export type AdminModerationTabId =
   | 'mail'
@@ -21,15 +21,18 @@ export type AdminModerationTabItem = {
 /** One admin page, one tab per review queue — see AdminModerationView. Order
  * mirrors how often the board actually triages these day to day. */
 export const ADMIN_MODERATION_TABS: AdminModerationTabItem[] = [
-  { id: 'mail', labelKey: 'adminModeration.mail' },
-  { id: 'support', labelKey: 'adminModeration.support' },
-  { id: 'beta', labelKey: 'adminModeration.beta' },
-  { id: 'radio-submissions', labelKey: 'adminModeration.radioSubmissions' },
-  { id: 'content-reports', labelKey: 'adminModeration.contentReports' },
-  { id: 'feature-requests', labelKey: 'adminModeration.featureRequests' },
-  { id: 'missed-shows', labelKey: 'adminModeration.missedShows' },
-  { id: 'themes', labelKey: 'adminModeration.themes' },
-  { id: 'appeals', labelKey: 'adminModeration.appeals' },
+  { id: 'mail', labelKey: 'admin:adminModeration.mail' },
+  { id: 'support', labelKey: 'admin:adminModeration.support' },
+  { id: 'beta', labelKey: 'admin:adminModeration.beta' },
+  {
+    id: 'radio-submissions',
+    labelKey: 'admin:adminModeration.radioSubmissions',
+  },
+  { id: 'content-reports', labelKey: 'admin:adminModeration.contentReports' },
+  { id: 'feature-requests', labelKey: 'admin:adminModeration.featureRequests' },
+  { id: 'missed-shows', labelKey: 'admin:adminModeration.missedShows' },
+  { id: 'themes', labelKey: 'admin:adminModeration.themes' },
+  { id: 'appeals', labelKey: 'admin:adminModeration.appeals' },
 ];
 
 export const DEFAULT_ADMIN_MODERATION_TAB: AdminModerationTabId = 'mail';

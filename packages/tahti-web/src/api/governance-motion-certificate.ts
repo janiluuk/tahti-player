@@ -94,7 +94,7 @@ export async function correctMotionResult(
   if (!note) {
     return {
       ok: false,
-      error: i18n.t('web:adminStringsBatch40.correctionReasonRequired'),
+      error: i18n.t('admin:adminStringsBatch40.correctionReasonRequired'),
     };
   }
   if (isForceMock()) {
@@ -109,7 +109,7 @@ export async function correctMotionResult(
     ) {
       return {
         ok: false,
-        error: i18n.t('web:adminStringsBatch40.tallyExceedsEligible'),
+        error: i18n.t('admin:adminStringsBatch40.tallyExceedsEligible'),
       };
     }
     setMockMotionCertificate({
@@ -147,7 +147,7 @@ export async function correctMotionResult(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:adminStringsBatch40.couldNotSaveCorrection'),
+          : i18n.t('admin:adminStringsBatch40.couldNotSaveCorrection'),
     };
   }
 }

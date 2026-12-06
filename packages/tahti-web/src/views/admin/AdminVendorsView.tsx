@@ -312,7 +312,7 @@ export function AdminVendorsContent() {
     <div className="flex flex-col gap-6">
       <ViewShell
         title={t('admin:adminVendors.vendors')}
-        subtitle={t('adminPages.vendorsDescription')}
+        subtitle={t('admin:adminPages.vendorsDescription')}
         classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
       >
         <StudioPanel

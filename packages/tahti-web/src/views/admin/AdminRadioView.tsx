@@ -127,7 +127,7 @@ export function AdminRadioView() {
           <div className="flex max-w-4xl flex-col gap-6">
             <ViewShell
               title={t('admin:adminRadioView.radio')}
-              subtitle={t('adminPages.radioDescription')}
+              subtitle={t('admin:adminPages.radioDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
               {msg && (

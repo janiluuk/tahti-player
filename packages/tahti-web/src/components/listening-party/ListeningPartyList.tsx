@@ -16,7 +16,7 @@ export function ListeningPartyList({
   parties: ListeningPartySummaryDto[];
   'data-testid'?: string;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   return (
     <ul className="divide-border flex flex-col divide-y" data-testid={testId}>
       {parties.map((party) => {
@@ -66,7 +66,7 @@ export function ListeningPartyList({
                 params={{ id: party.id }}
                 size="sm"
                 variant={live ? 'default' : 'secondary'}
-                aria-label={t('discoverParties.openNamed', {
+                aria-label={t('discover:discoverParties.openNamed', {
                   title: party.release.title,
                 })}
               >

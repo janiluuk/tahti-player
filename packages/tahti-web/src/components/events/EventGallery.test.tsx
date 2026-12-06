@@ -19,6 +19,17 @@ describe('EventGallery', () => {
     expect(container.innerHTML).toBe('');
   });
 
+  it('treats a missing gallery payload as empty', () => {
+    const { container } = render(
+      <EventGallery images={undefined} title="Show" seed="evt-1" />,
+    );
+    expect(container.innerHTML).toBe('');
+    const again = render(
+      <EventGallery images={null} title="Show" seed="evt-2" />,
+    );
+    expect(again.container.innerHTML).toBe('');
+  });
+
   it('shows thumbnails with captions as visible text and alt text', () => {
     render(<EventGallery images={images} title="Show" seed="evt-1" />);
     expect(screen.getByRole('heading', { name: 'Photo gallery' })).toBeTruthy();

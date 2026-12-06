@@ -17,22 +17,22 @@ export function AdminDiagnosticsView() {
       id: 'logs',
       href: '/admin/logs',
       icon: FileTextIcon,
-      title: t('adminPages.logs'),
-      description: t('adminPages.logsDescription'),
+      title: t('admin:adminPages.logs'),
+      description: t('admin:adminPages.logsDescription'),
     },
     {
       id: 'orphan-pages',
       href: '/admin/orphan-pages',
       icon: PuzzleIcon,
-      title: t('adminPages.orphanPages'),
-      description: t('adminPages.orphanPagesDescription'),
+      title: t('admin:adminPages.orphanPages'),
+      description: t('admin:adminPages.orphanPagesDescription'),
     },
     {
       id: 'map',
       href: '/admin/map',
       icon: MapIcon,
-      title: t('adminPages.map'),
-      description: t('adminPages.mapDescription'),
+      title: t('admin:adminPages.map'),
+      description: t('admin:adminPages.mapDescription'),
     },
   ];
 
@@ -42,8 +42,8 @@ export function AdminDiagnosticsView() {
         <AdminPageLayout current="/admin/diagnostics">
           <div className="flex max-w-5xl flex-col gap-4">
             <ViewShell
-              title={t('adminPages.diagnostics')}
-              subtitle={t('adminPages.diagnosticsDescription')}
+              title={t('admin:adminPages.diagnostics')}
+              subtitle={t('admin:adminPages.diagnosticsDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
               <HubCards

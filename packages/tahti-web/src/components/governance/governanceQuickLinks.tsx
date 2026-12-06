@@ -17,7 +17,7 @@ export function LoadErrorCaption({
   message: string;
   onRetry: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   return (
     <p className="text-foreground-secondary mb-2 text-xs" role="status">
       {t('adminCoopText.couldNotRefreshList', { message })}{' '}

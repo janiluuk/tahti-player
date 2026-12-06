@@ -42,7 +42,7 @@ function RemoveStationButton({
   name: string;
   onRemove: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const label = t('radioRowCardLabels.removeName', { name });
   return (
     <Tooltip content={label} side="top">
@@ -79,7 +79,7 @@ export function RadioRowCard({
   favorited?: boolean;
   onFavorite?: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const warmRadioRoute = () => prefetchListenCardIntent('radio');
   const catalogStation =
     item.kind === 'preset'
@@ -119,8 +119,8 @@ export function RadioRowCard({
               fallback={
                 station.streamUrl
                   ? (station.genre ??
-                    t('listenAdminStringsBatch37.yourStation'))
-                  : t('listenAdminStringsBatch37.streamPending')
+                    t('listen:listenAdminStringsBatch37.yourStation'))
+                  : t('listen:listenAdminStringsBatch37.streamPending')
               }
             />
           )
@@ -198,10 +198,10 @@ export function RadioRowCard({
           subtitle={
             unavailable ??
             (!preset.streamUrl
-              ? t('listenAdminStringsBatch37.offAir')
+              ? t('listen:listenAdminStringsBatch37.offAir')
               : (nowPlaying ??
                 preset.genre ??
-                t('listenAdminStringsBatch37.internetRadio')))
+                t('listen:listenAdminStringsBatch37.internetRadio')))
           }
           playLabel={failedPlayLabel}
           itemName={preset.name}
@@ -248,7 +248,7 @@ export function RadioRowCard({
               fallback={
                 streamUrl
                   ? `${station.language} · ${station.bitrateKbps}kbps`
-                  : t('listenAdminStringsBatch37.offAir')
+                  : t('listen:listenAdminStringsBatch37.offAir')
               }
             />
           )
@@ -258,7 +258,9 @@ export function RadioRowCard({
         isPlaying={isPlaying}
         playLabel={
           failedPlayLabel ??
-          (streamUrl ? undefined : t('listenAdminStringsBatch37.streamPending'))
+          (streamUrl
+            ? undefined
+            : t('listen:listenAdminStringsBatch37.streamPending'))
         }
         playDisabled={!streamUrl}
         onPlay={streamUrl ? onPlay : undefined}

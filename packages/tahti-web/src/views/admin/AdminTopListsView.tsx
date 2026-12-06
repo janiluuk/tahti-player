@@ -98,7 +98,7 @@ export function AdminTopListsView() {
         <AdminPageLayout current="/admin/top-lists">
           <ViewShell
             title={t('admin:adminTopListsView.topLists')}
-            subtitle={t('adminPages.topListsDescription')}
+            subtitle={t('admin:adminPages.topListsDescription')}
             classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
           >
             <div className="flex flex-col gap-3">

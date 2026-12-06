@@ -166,6 +166,25 @@ describe('PlayableAmbientTrackList initialLimit', () => {
     ).toBeTruthy();
     expect(container.querySelectorAll('*').length).toBeLessThan(900);
   });
+
+  it('keeps a sane DOM ceiling after Show more expands the list', async () => {
+    const many = Array.from({ length: 80 }, (_, index) => ({
+      ...items[0]!,
+      id: `sound:home-expand-${index}`,
+      title: `Track ${index}`,
+      streamUrl: `https://cdn.example/home-expand-${index}.mp3`,
+    }));
+    const { container } = await renderWithRouter(
+      <div data-testid="listen-new-tracks-expanded">
+        <PlayableAmbientTrackList items={many} filterable initialLimit={12} />
+      </div>,
+    );
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Show 68 more tracks' }),
+    );
+    expect(rowCount()).toBe(80);
+    expect(container.querySelectorAll('*').length).toBeLessThan(4500);
+  });
 });
 
 describe('PlayableAmbientTrackList row actions', () => {
@@ -238,5 +257,14 @@ describe('PlayableAmbientTrackList row actions', () => {
     expect(screen.getByText('Acoustic Set')).toBeTruthy();
     expect(screen.getByText('Minh Nguyen')).toBeTruthy();
     expect(screen.queryByText('Minh Nguyen — Acoustic Set')).toBeNull();
+  });
+});
+
+describe('PlayableAmbientTrackList empty', () => {
+  it('shows the empty CTA when there are no tracks', async () => {
+    await renderWithRouter(
+      <PlayableAmbientTrackList items={[]} emptyMessage="No blocks yet" />,
+    );
+    expect(screen.getByText('No blocks yet')).toBeTruthy();
   });
 });

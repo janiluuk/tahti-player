@@ -2,7 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { main } from './cli.mjs';
 import {
+  defaultFetchLatest,
   isBetaCleanupCandidate,
+  parseLatestReleasesBody,
   planBetaContentCleanup,
   runBetaContentCleanup,
 } from './commands/beta-content-cleanup.mjs';
@@ -23,6 +25,40 @@ describe('content beta-cleanup', () => {
     expect(isBetaCleanupCandidate('asdada')).toBe(true);
     expect(isBetaCleanupCandidate('demo set')).toBe(true);
     expect(isBetaCleanupCandidate('Aurora Drift')).toBe(false);
+  });
+
+  it('parses the latest-releases JSON shape', () => {
+    expect(
+      parseLatestReleasesBody({
+        releases: [{ id: '1', title: 'test' }],
+      }),
+    ).toEqual([{ id: '1', title: 'test' }]);
+    expect(parseLatestReleasesBody([{ id: '2', title: 'asdf' }])).toEqual([
+      { id: '2', title: 'asdf' },
+    ]);
+    expect(parseLatestReleasesBody({})).toEqual([]);
+    expect(parseLatestReleasesBody(null)).toEqual([]);
+  });
+
+  it('fetches and lists through the dry-run parser', async () => {
+    const releases = await defaultFetchLatest(
+      'https://api.example.test',
+      10,
+      async () =>
+        ({
+          ok: true,
+          json: async () => ({
+            releases: [
+              { id: '1', title: 'test', artistUsername: 'demo' },
+              { id: '2', title: 'Real', artistUsername: 'demo' },
+            ],
+          }),
+        }) as Response,
+    );
+    expect(releases).toHaveLength(2);
+    const result = await runBetaContentCleanup({ releases });
+    expect(result.output).toContain('test');
+    expect(result.output).not.toContain('Real');
   });
 
   it('lists candidates from a release dump', async () => {

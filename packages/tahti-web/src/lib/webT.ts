@@ -18,3 +18,8 @@ export function studioT(): TFunction<['web', 'studio']> {
 export function listenT(): TFunction<'listen'> {
   return i18n.getFixedT(null, 'listen');
 }
+
+/** Discover catalog strings (`discover` namespace). */
+export function discoverT(): TFunction<'discover'> {
+  return i18n.getFixedT(null, 'discover');
+}

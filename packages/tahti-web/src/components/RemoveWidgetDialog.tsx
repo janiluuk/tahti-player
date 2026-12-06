@@ -23,7 +23,7 @@ export function RemoveWidgetDialog({
   onCancel,
   onConfirm,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   return (
     <Dialog.Root isOpen={isOpen} onClose={onCancel}>
       <Dialog.Title>

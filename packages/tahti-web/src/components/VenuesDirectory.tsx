@@ -21,16 +21,31 @@ import {
   PageLoading,
 } from './PageStates';
 
-export function VenuesDirectory() {
-  const { t } = useTranslation('web');
+export type VenuesDirectoryProps = {
+  /** Storybook / tests: skip fetch and render this state immediately. */
+  demo?: {
+    venues: VenueDirectoryItem[];
+    loadError?: string | null;
+  };
+};
+
+export function VenuesDirectory({ demo }: VenuesDirectoryProps = {}) {
+  const { t } = useTranslation(['web', 'discover']);
   const navigate = useNavigate();
-  const [venues, setVenues] = useState<VenueDirectoryItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [venues, setVenues] = useState<VenueDirectoryItem[]>(
+    demo?.venues ?? [],
+  );
+  const [loading, setLoading] = useState(!demo);
+  const [loadError, setLoadError] = useState<string | null>(
+    demo?.loadError ?? null,
+  );
   const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState('');
 
   useEffect(() => {
+    if (demo) {
+      return;
+    }
     let cancelled = false;
     setLoading(true);
     void fetchVenues().then((res) => {
@@ -46,7 +61,7 @@ export function VenuesDirectory() {
     return () => {
       cancelled = true;
     };
-  }, [attempt]);
+  }, [attempt, demo]);
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -83,7 +98,7 @@ export function VenuesDirectory() {
         description={t('empties.noVerifiedVenuesAreAvailableRight')}
         action={
           <ButtonLink to="/venues/register" size="sm">
-            {t('discover.registerVenue')}
+            {t('discover:discover.registerVenue')}
           </ButtonLink>
         }
       />
@@ -123,7 +138,9 @@ export function VenuesDirectory() {
             .join(', ');
           const capacity =
             venue.capacity != null
-              ? t('discover.venueCapacity', { capacity: venue.capacity })
+              ? t('discover:discover.venueCapacity', {
+                  capacity: venue.capacity,
+                })
               : null;
           return (
             <Card

@@ -203,7 +203,7 @@ export function AdminLogsView() {
           <div className="flex max-w-6xl flex-col gap-6">
             <ViewShell
               title={t('admin:adminLogsView.logs')}
-              subtitle={t('adminPages.logsDescription')}
+              subtitle={t('admin:adminPages.logsDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
               <Tabs

@@ -283,3 +283,18 @@ it('shows the album track number before the title', () => {
     '2.Particular particle',
   );
 });
+
+it('renders title and artwork when peaks are missing', () => {
+  render(
+    <AmbientTrackRow
+      trackId="sound:no-peaks"
+      title="Bare Track"
+      artist="Someone"
+      onPlay={vi.fn()}
+      ambientRgb={null}
+    />,
+  );
+  expect(screen.getByText('Bare Track')).toBeTruthy();
+  expect(screen.getByText('Someone')).toBeTruthy();
+  expect(screen.getByRole('button', { name: /Play Bare Track/ })).toBeTruthy();
+});

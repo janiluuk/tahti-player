@@ -27,7 +27,7 @@ export function DiscoverWaveformPlayer({
   selection: DiscoverSelection;
   onClose: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const currentId = usePlayerStore((state) => state.currentId);
   const status = usePlayerStore((state) => state.status);
   const currentTime = usePlayerStore((state) => state.currentTime);
@@ -59,7 +59,7 @@ export function DiscoverWaveformPlayer({
     <section
       ref={sectionRef}
       className="border-border bg-background-secondary rounded-md border p-4 shadow-sm"
-      aria-label={t('discoverWaveformPlayer.waveformPlayer')}
+      aria-label={t('discover:discoverWaveformPlayer.waveformPlayer')}
     >
       <div className="flex items-start gap-3">
         <Button
@@ -76,8 +76,8 @@ export function DiscoverWaveformPlayer({
           }}
           aria-label={
             isPlaying
-              ? t('discoverWaveformPlayerStates.pauseSelectedTrack')
-              : t('discoverWaveformPlayerStates.playSelectedTrack')
+              ? t('discover:discoverWaveformPlayerStates.pauseSelectedTrack')
+              : t('discover:discoverWaveformPlayerStates.playSelectedTrack')
           }
         >
           {isPlaying ? <PauseIcon size={17} /> : <PlayIcon size={17} />}
@@ -106,7 +106,7 @@ export function DiscoverWaveformPlayer({
           />
         </div>
         <Tooltip
-          content={t('discoverWaveformPlayer.closeWaveformPlayer')}
+          content={t('discover:discoverWaveformPlayer.closeWaveformPlayer')}
           side="top"
           wrapperClassName="shrink-0"
         >
@@ -116,7 +116,9 @@ export function DiscoverWaveformPlayer({
             size="icon-sm"
             className="text-foreground-secondary hover:text-foreground shrink-0"
             onClick={onClose}
-            aria-label={t('discoverWaveformPlayer.closeWaveformPlayer')}
+            aria-label={t(
+              'discover:discoverWaveformPlayer.closeWaveformPlayer',
+            )}
           >
             <XIcon size={16} />
           </Button>

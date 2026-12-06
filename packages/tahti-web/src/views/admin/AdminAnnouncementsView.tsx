@@ -96,7 +96,7 @@ export function AdminAnnouncementsView() {
           <div className="flex flex-col gap-6">
             <ViewShell
               title={t('admin:adminAnnouncements.announcements')}
-              subtitle={t('adminPages.announcementsDescription')}
+              subtitle={t('admin:adminPages.announcementsDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
               {msg && (

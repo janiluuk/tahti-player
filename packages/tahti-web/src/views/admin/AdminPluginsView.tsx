@@ -51,8 +51,8 @@ export function AdminPluginsView() {
         <AdminPageLayout current="/admin/plugins">
           <div className="flex max-w-5xl flex-col gap-6">
             <ViewShell
-              title={t('adminPages.plugins')}
-              subtitle={t('adminPages.pluginsDescription')}
+              title={t('admin:adminPages.plugins')}
+              subtitle={t('admin:adminPages.pluginsDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
               actions={
                 <div className="flex flex-wrap gap-2">

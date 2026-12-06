@@ -128,7 +128,7 @@ function mockCandidacy(
   if (standing && !election.nominationsOpen) {
     return {
       ok: false,
-      error: i18n.t('web:adminStringsBatch40.nominationsClosed'),
+      error: i18n.t('admin:adminStringsBatch40.nominationsClosed'),
     };
   }
   updateMockElection(id, (e) => {

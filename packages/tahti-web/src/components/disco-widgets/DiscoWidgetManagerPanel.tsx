@@ -57,7 +57,7 @@ export function DiscoWidgetManagerPanel({
   description?: string;
   compact?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const [widgets, setWidgets] = useState<DiscoWidgetStoreItem[]>([]);
   const { cropImage, cropDialog } = useImageCrop();
   const [installs, setInstalls] = useState<DiscoWidgetInstallView[]>([]);

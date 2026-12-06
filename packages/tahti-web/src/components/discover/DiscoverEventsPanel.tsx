@@ -26,7 +26,7 @@ export function DiscoverEventCard({
   event: UpcomingEvent;
   past?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const place = upcomingEventPlace(event);
   const rememberRow = useRememberEventRow();
   return (
@@ -51,7 +51,7 @@ export function DiscoverEventCard({
             color="secondary"
             className="absolute top-2 left-2"
           >
-            {t('discoverEventsFilters.pastBadge')}
+            {t('discover:discoverEventsFilters.pastBadge')}
           </Badge>
         ) : null}
       </div>
@@ -105,7 +105,7 @@ export function DiscoverEventsPanel({
     options?: { replace?: boolean },
   ) => void;
 } = {}) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const user = useAuthStore((state) => state.user);
   const openAuth = useAuthModalStore((state) => state.open);
   const state = useDiscoverEvents(filters, onFiltersChange);
@@ -117,7 +117,7 @@ export function DiscoverEventsPanel({
         {user ? (
           <ButtonLink to="/events/new" size="sm" className="gap-1.5">
             <PlusIcon size={15} aria-hidden />
-            {t('discoverEvents.post')}
+            {t('discover:discoverEvents.post')}
           </ButtonLink>
         ) : (
           <Button
@@ -126,32 +126,32 @@ export function DiscoverEventsPanel({
             onClick={() => openAuth('login')}
           >
             <PlusIcon size={15} aria-hidden />
-            {t('discoverEvents.post')}
+            {t('discover:discoverEvents.post')}
           </Button>
         )}
         {user ? null : (
           <p className="text-foreground-secondary text-xs">
-            {t('discoverEvents.signInToPost')}
+            {t('discover:discoverEvents.signInToPost')}
           </p>
         )}
         {user?.isBoard ? <ImportCityEventsButton /> : null}
       </header>
       <DiscoverEventsFilterBar state={state} />
       {loaded === null ? (
-        <PageLoading label={t('discoverEvents.loading')} />
+        <PageLoading label={t('discover:discoverEvents.loading')} />
       ) : error && loaded.length === 0 ? (
         <PageError
-          title={t('discoverEvents.loadFailed')}
+          title={t('discover:discoverEvents.loadFailed')}
           description={error}
           onRetry={state.retry}
         />
       ) : visible.length === 0 && filtered ? (
         <PageEmpty
-          title={t('discoverEventsFilters.noMatchTitle')}
-          description={t('discoverEventsFilters.noMatchDescription')}
+          title={t('discover:discoverEventsFilters.noMatchTitle')}
+          description={t('discover:discoverEventsFilters.noMatchDescription')}
           action={
             <Button size="sm" variant="secondary" onClick={state.clear}>
-              {t('discoverEventsFilters.clear')}
+              {t('discover:discoverEventsFilters.clear')}
             </Button>
           }
         />
@@ -160,13 +160,15 @@ export function DiscoverEventsPanel({
       ) : visible.length === 0 ? (
         current.past ? (
           <PageEmpty
-            title={t('discoverEventsFilters.pastEmptyTitle')}
-            description={t('discoverEventsFilters.pastEmptyDescription')}
+            title={t('discover:discoverEventsFilters.pastEmptyTitle')}
+            description={t(
+              'discover:discoverEventsFilters.pastEmptyDescription',
+            )}
           />
         ) : (
           <PageEmpty
-            title={t('discoverEvents.emptyTitle')}
-            description={t('discoverEvents.emptyDescription')}
+            title={t('discover:discoverEvents.emptyTitle')}
+            description={t('discover:discoverEvents.emptyDescription')}
           />
         )
       ) : (
