@@ -70,7 +70,6 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
-| partial | [seo-canonical-host.md](seo-canonical-host.md) | Apex host, OG image, per-route canonical for crawlers (0.0.474); stack.env APP_URL verified apex 2026-12-03 |
 | partial | [selects-rotation-variety.md](selects-rotation-variety.md) | Variety branch merged as tahti-org#1160; left: confirm #1160/#1166 on production, run Fill rotation → Replace |
 | partial | [perf-ux-audit-2026-12.md](perf-ux-audit-2026-12.md) | Small default covers and radio logos, lazy track-table images, Library tabs lazy, lighter idle prefetch, one /auth/me, longer static cache (0.0.520); flagged: API and CDN cache headers, presigned covers, 99 KB profile JSON, missing now-playing parsers, unwired top-list ranks and admin languages, en catalog split, motion, hls prefetch, home DOM size |
 | partial | [ui-performance-audit.md](ui-performance-audit.md) | Screen-sized backdrops, still mode without GPU, no per-tick table re-render (0.0.475, 10-13 → 60 fps in software mode); shared matchMedia cache (0.0.485), event banner still path + live frame monitor (0.0.487); event page 60 fps without GPU; left: Firefox on a real software-WebGL machine |
@@ -94,7 +93,6 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open    | [ui-requests-2026-11-03.md](ui-requests-2026-11-03.md) | Open queue from the 2026-11-03 session: board track-edit product call, embed track API fix (tahti-org), server-side peaks. Track page like and recently played search shipped. |
 | partial | [listen-artist-channel-cleanup.md](listen-artist-channel-cleanup.md) | Shipped 0.0.296; stage embed stays one widget (0.0.376); left: embed downloads (product call) |
 | partial | [artist-groups.md](artist-groups.md) | Groups Phases 0–4, org side on main, mock e2e journey (2026-12-02); left: live check |
-| open    | [listen-playlist-pick-seamless.md](listen-playlist-pick-seamless.md) | Listen Add widget: one-tap Spotify/SoundCloud playlist pick (Spotify user OAuth + paste auto-name) |
 | partial | [studio-fans-chat.md](studio-fans-chat.md) | Fans Chat on hub + Settings/Profile pointers; left: live verify after merge |
 | partial | [admin-overview-stats-and-grafana.md](admin-overview-stats-and-grafana.md) | Stats on top, slow calls cached (tahti-org#1128), Grafana embed unblocked in tahti-web CSP (0.0.442); Grafana `root_url` set on vimage6 (2026-11-23); left: live check of the embed after the 0.0.442 deploy |
 | partial | [google-facebook-login.md](google-facebook-login.md) | Google/Facebook sign-in built (web + tahti-org#1124, #1125); left: provider apps, server secrets, deploy, live check |
