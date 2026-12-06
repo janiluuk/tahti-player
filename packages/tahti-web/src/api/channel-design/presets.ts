@@ -15,6 +15,9 @@ export const VISUAL_PRESETS = [
   'VIDEO_KINECT',
   'BACKDROP_AREA',
   'COLOR_INSTANCES',
+  'TUNNEL_FLYTHROUGH',
+  'ORBITING_RINGS',
+  'CUBE_FIELD',
 ] as const;
 
 export type VisualPreset = (typeof VISUAL_PRESETS)[number];

@@ -229,14 +229,21 @@ pub fn run() {
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_store::Builder::new().build())
         .plugin(tauri_plugin_upload::init())
-        .plugin(tauri_plugin_window_state::Builder::default().build())
         .plugin(setup::log_plugin());
 
+    #[cfg(any(target_os = "macos", windows, target_os = "linux"))]
+    {
+        builder = builder.plugin(tauri_plugin_window_state::Builder::default().build());
+    }
+
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
     if !is_flatpak {
         builder = builder
             .plugin(tauri_plugin_updater::Builder::new().build())
             .plugin(tauri_plugin_process::init());
     }
+    #[cfg(any(target_os = "android", target_os = "ios"))]
+    let _ = is_flatpak;
 
     builder
         .invoke_handler(specta_builder.invoke_handler())

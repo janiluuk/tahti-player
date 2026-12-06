@@ -55,11 +55,9 @@ artist gets stuck or misled), **P2** polish / inconsistency.
   (and whether it plays in the rotation) or "Your track is private", and the
   header chip shows the saved visibility; untitled uploads are named by
   `titleFromFilename` (`final_mix_v3.wav` → "Final mix v3").
-- [ ] **No consent / terms step on Join.** The dialog has no terms, privacy
-  or community-guidelines acceptance; guidelines show up later as a banner on
-  Listen. Association/legal call for a public launch (GDPR basis for the
-  account, rules for uploaded content). If a checkbox or linked sentence is
-  needed it belongs in `AuthDialog` and `RegisterSchema`.
+- [x] **No consent / terms step on Join.** DECISIONS 2026-12-06: linked Terms +
+  Privacy sentence (no checkbox); Create account implies agreement. UI lands
+  with `#2278` / `feat/register-listener-simple`.
 - [~] **hCaptcha vs signup (verify).** `registerRequest` never sends
   `hcaptchaToken`. If the API runs with a real `HCAPTCHA_SECRET`,
   `/api/auth/register` answers 400 "hCaptcha verification failed" for every
@@ -86,19 +84,11 @@ artist gets stuck or misled), **P2** polish / inconsistency.
 
 ## P1 — must ship with the launch
 
-- [ ] **"Listener / Artist / Band" on Join is cosmetic.** `register` does not
-  send the kind and the API creates a channel for every account, so
-  `getAccountRole` returns ARTIST for everyone (channel present) and
-  `StudioGate`'s "Studio is for artists / create your channel" state cannot
-  appear for a web signup. A user who picked Listener still gets Studio, a
-  channel and an `@slug.tahti.live` address. Decide: create the channel only
-  for artist kinds (API) or drop the choice from Join. Related UI facts:
-  Artist is preselected while the front-page CTA says "Join free" (listener
-  wording); the pending kind is kept in `sessionStorage`, so opening the
-  verification mail on another tab or device loses it (Band silently becomes
-  Solo); the Listener flag in `localStorage` is tied to the registering
-  email/username since 2026-12-02, so another account signing in first no
-  longer consumes it.
+- [x] **"Listener / Artist / Band" on Join.** DECISIONS 2026-12-06: Join is
+  email + passwords only; every new account starts as a listener (no kind
+  picker). Username/display name from the email local-part; artists open a
+  channel later from Studio. UI on `#2278`. Left: API may still create a
+  channel on register — product follow-up to stop that.
 - [x] **Join form can be submitted twice.** After a successful register the
   dialog only appends the "check your email" message; fields stay filled and
   Create account stays enabled. A second click answers "email is already
