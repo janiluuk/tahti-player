@@ -1216,7 +1216,7 @@
       "nothingFound": "Suodattimella ei löytynyt mitään.",
       "filterTracks": "Suodata kappaleita…",
       "filterChannels": "Suodata kanavia…",
-      "liveBadge": "Live",
+      "liveBadge": "Suora",
       "replayBadge": "Uusinta",
       "playingNow": "Soi nyt",
       "rank": "Sija {{rank}}",
@@ -1625,7 +1625,7 @@
       "loadErrorTitle": "Tahti Radioa ei voitu ladata",
       "unavailableTitle": "Radio ei ole käytettävissä",
       "unavailableDescription": "Tahti Radio -asemaa ei voitu ladata. Yritä hetken kuluttua uudelleen.",
-      "offline": "Offline",
+      "offline": "Ei lähetystä",
       "offAirTitle": "Ei lähetyksessä",
       "offAirDescription": "Selaa live-kanavia tai palaa pian.",
       "memberRelayError": "Jäsenvälitystä ei voitu tarkistaa.",
@@ -2309,7 +2309,7 @@
       "processing": "Käsitellään. Soitin ilmestyy tähän, kun kappale on valmis.",
       "commentsEmptyTitle": "Ei vielä kommentteja.",
       "commentsEmptyDescription": "Ole ensimmäinen kommentoija.",
-      "genre": "Genre",
+      "genre": "Tyylilaji",
       "genres": "Genret",
       "tag": "Tagi",
       "tags": "Tagit",
@@ -6491,7 +6491,7 @@
       "configureStation": "Määritä asema"
     },
     "playerSeekBarText": {
-      "live": "Live"
+      "live": "Suora"
     },
     "messageContactsText": {
       "yourContacts": "Yhteystietosi"
@@ -6659,7 +6659,7 @@
       "embed": "Upotus"
     },
     "directoryArtistCardGridText": {
-      "live": "Live"
+      "live": "Suora"
     },
     "channelPageBackdropText": {
       "channelVideoBackdrop": "Kanavan videotausta"
@@ -6963,7 +6963,7 @@
       "stopStream": "Pysäytä virta"
     },
     "streamManagerStatsGridStates": {
-      "offline": "Offline",
+      "offline": "Ei lähetystä",
       "noEncoder": "Ei enkooderia",
       "on": "Päällä",
       "off": "Pois"
@@ -7762,7 +7762,7 @@
       "trackRotation": "Kappalekierto",
       "liveOutput": "Livelähtö",
       "offline": "Ei lähetystä",
-      "live": "Live",
+      "live": "Suora",
       "playing": "Soi",
       "paused": "Tauolla",
       "stopped": "Pysäytetty",
@@ -9010,7 +9010,7 @@
       "invalidLink": "Tämä Jam-linkki on virheellinen tai Jam on päättynyt.",
       "notOpenJam": "Koodilla ei löydy avointa Jamia. Tarkista linkki tai palaa Kuuntele-sivulle.",
       "documentTitle": "Jam: {{name}} · Tahti",
-      "live": "Live"
+      "live": "Suora"
     },
     "playlistViewBatch31": {
       "noLongerExists": "Tätä soittolistaa ei ole enää olemassa.",
@@ -9273,8 +9273,8 @@
     },
     "embedViewsBatch33": {
       "couldNotLoad": "Upotusta ei voitu ladata.",
-      "live": "LIVE",
-      "offline": "offline"
+      "live": "SUORA",
+      "offline": "ei lähetystä"
     },
     "collectionViewBatch33": {
       "documentTitle": "{{name}} – {{artist}} Tahdissa",
