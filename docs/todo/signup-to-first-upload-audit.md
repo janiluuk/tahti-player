@@ -89,8 +89,8 @@ artist gets stuck or misled), **P2** polish / inconsistency.
 - [x] **"Listener / Artist / Band" on Join.** DECISIONS 2026-12-06: Join is
   email + passwords only; every new account starts as a listener (no kind
   picker). Username/display name from the email local-part; artists open a
-  channel later from Studio. UI on `#2278`. Left: API may still create a
-  channel on register — product follow-up to stop that.
+  channel later from Studio. UI on `#2278`. API register no longer creates a
+  channel (next-50j org); provision via `/api/me/channel/provision`.
 - [x] **Join form can be submitted twice.** After a successful register the
   dialog only appends the "check your email" message; fields stay filled and
   Create account stays enabled. A second click answers "email is already

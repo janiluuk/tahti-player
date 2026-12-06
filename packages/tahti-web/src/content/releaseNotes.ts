@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.546',
+    version: '0.0.547',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Studio Releases keeps your search in the address bar, so a filtered release list comes back after a refresh.',
           'Discover → Events opens on music shows by default, lets you pick a city calendar (Helsinki, Espoo, Vantaa…), and tucks the extra filters behind a More filters button so search stays easy to scan.',
           'Discover → Events can be narrowed to a Finnish region, from Uusimaa to Lapland, so you only see gigs you can get to; the choice stays in the link you share.',
           'Event photos show a soft loading shimmer instead of popping in empty, so Discover, the Coming up row and event pages feel steadier while covers load.',
