@@ -70,7 +70,6 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
-| blocked | [notification-track-cover-thumbs.md](notification-track-cover-thumbs.md) | Web thumbs shipped (0.0.571); API must return `imageUrl` (tahti-org) |
 | open    | [artist-identity-protection.md](artist-identity-protection.md) | Gaps vs the streaming-broken video: Spotify link ownership proof, DSP delivery consent for featured artists, artistName impersonation, account-change emails, report turnaround (tahti-org) |
 | open    | [studio-unified-header.md](studio-unified-header.md) | Studio still shows tabs above its page titles; Listen, Discover and Library use title-then-tabs |
 | open    | [home-hetzner-failover.md](home-hetzner-failover.md) | SPA keeps cdn.tahti.live URLs across home↔Hetzner DNS flip; blocked on org HEL1 + MinIO Phase 0–4 |
