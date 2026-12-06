@@ -40,12 +40,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.548',
+    version: '0.0.549',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Studio Collections remembers search and type in the address bar, the same way Tracks and Releases already do.',
+          'Liked tracks and embeds on an artist page also start with two dozen rows and Show more, so huge profiles stay lighter.',
           'Studio Releases keeps your search in the address bar, so a filtered release list comes back after a refresh.',
           'Discover → Events has a Map view: every town with events gets a pin sized by how much is on, and tapping one lists what is happening there, so you can see where things are at a glance.',
           'A Today choice in the events date filter shows just what is on today, for when you want to go out tonight.',

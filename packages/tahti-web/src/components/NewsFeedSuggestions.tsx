@@ -6,7 +6,7 @@ import {
   NEWS_FEED_PRESET_GROUPS,
   type NewsFeedPreset,
 } from '../content/newsFeedPresets';
-import { webT } from '../lib/webT';
+import { listenT, webT } from '../lib/webT';
 
 /** One-click DJ and production feeds for the News add-on. */
 export function NewsFeedSuggestions({
@@ -44,7 +44,7 @@ export function NewsFeedSuggestions({
                     onClick={() => onAdd(feed)}
                     aria-label={
                       added
-                        ? webT()('newsFeeds30j.added', { name: feed.title })
+                        ? listenT()('newsFeeds30j.added', { name: feed.title })
                         : webT()('a11yNamed.add', { name: feed.title })
                     }
                   >

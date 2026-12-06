@@ -59,3 +59,5 @@ image has a caption. Go-ahead given to change tahti-org.
   caller now (artist gallery, admin user too).
 - [ ] Deploy the API (migration) to production; until then saving an event
       with gallery images fails, events without images save as before.
+- Music-default + calendar source / region filters shipped (#2301 / next-50j–k);
+  leftover is live post check after gallery deploy, not more filter UI.

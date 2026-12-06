@@ -172,4 +172,13 @@ describe('real DJ software exports (tracklister fixtures)', () => {
       expect(entry.startSec!).toBeGreaterThanOrEqual(0);
     }
   });
+
+  it('returns an empty list for a playlist NML with no entries', async () => {
+    const empty = `<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<NML VERSION="19">
+<COLLECTION ENTRIES="0"></COLLECTION>
+<PLAYLISTS><NODE TYPE="FOLDER" NAME="$ROOT"><SUBNODES COUNT="1"><NODE TYPE="PLAYLIST" NAME="empty"><PLAYLIST ENTRIES="0" TYPE="LIST" UUID="empty"></PLAYLIST></NODE></SUBNODES></NODE></PLAYLISTS>
+</NML>`;
+    expect(parseTracklist(empty, 'empty.nml')).toEqual([]);
+  });
 });

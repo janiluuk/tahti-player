@@ -6850,9 +6850,6 @@
     "playerPanelText": {
       "useALoopingVideoOr": "Käytä kanavan ylätunnisteen taustalla silmukkavideota tai still-kuvaa."
     },
-    "listenAddonsTabEmptyText": {
-      "everythingHereIsInstalled": "Kaikki täällä on jo asennettu."
-    },
     "searchResults": {
       "resultsFor": "Tulokset haulle ”{{query}}”",
       "title": "Haku"
@@ -7256,10 +7253,6 @@
       "couldNotConnectLastFm": "Last.fm-yhteys epäonnistui. Yritä uudelleen.",
       "openingLastFm": "Avataan Last.fm…",
       "connectWithMyKey": "Yhdistä omalla avaimellani"
-    },
-    "listenBrainzIntegrationRowStates": {
-      "updateToken": "Päivitä tunniste",
-      "saveAndEnable": "Tallenna ja ota käyttöön"
     },
     "myRadioStationsStates": {
       "adding": "Lisätään…",
@@ -7730,9 +7723,6 @@
       "removeFromListen": "Poista {{name}} Kuuntele-sivulta",
       "playOnSoundCloud": "Toista {{name}} SoundCloudissa",
       "playBackgroundMusic": "Toista taustamusiikki: {{name}}"
-    },
-    "listenAddonsPanelLabels": {
-      "addALink": "Lisää {{name}}-linkki"
     },
     "templateText": {
       "removedFrom": "Poistettu kohteesta {{name}}.",
@@ -10493,24 +10483,6 @@
       "remove": "Poista {{name}}",
       "looping": "Luupataan {{range}}"
     },
-    "eventSource": {
-      "helsinki": "Helsingin kaupungin tapahtumakalenteri",
-      "espoo": "Espoon kaupungin tapahtumakalenteri",
-      "vantaa": "Vantaan kaupungin tapahtumakalenteri",
-      "named": "{{name}}-tapahtumakalenteri",
-      "artists": "Tahti-artistit",
-      "other": "Tuotu tapahtuma",
-      "note": "Tapahtuma on haettu: {{source}}. Tarkista ajat ja liput järjestäjän sivulta.",
-      "organiserPage": "Järjestäjän sivu",
-      "hideListing": "Piilota tapahtuma",
-      "showListing": "Näytä uudelleen",
-      "boardHint": "Hallitus: piilota tuotu tapahtuma, joka ei kuulu Tahtiin. Päivittäinen haku ei tuo sitä takaisin.",
-      "hiddenNote": "Piilotettu kaikilta julkisilta listoilta. Vain hallitus voi vielä avata tämän sivun.",
-      "hiddenToast": "Tapahtuma piilotettu",
-      "shownToast": "Tapahtuma näytetään taas",
-      "importNow": "Hae kaupunkien tapahtumat nyt",
-      "importQueued": "Haku aloitettu. Uudet tapahtumat näkyvät minuutin parin päästä."
-    },
     "releaseLabels": {
       "typeSingle": "Single",
       "typeEp": "EP",
@@ -10717,9 +10689,6 @@
     "starRating30j": {
       "label": "{{stars}}/{{max}} tähteä"
     },
-    "newsFeeds30j": {
-      "added": "{{name}} lisätty"
-    },
     "navStructure30j": {
       "submenu": "{{name}}: alivalikko"
     },
@@ -10781,6 +10750,24 @@
       "comment": "Kommentoi",
       "cancel": "Peruuta",
       "noComments": "Ei vielä kommentteja."
+    },
+    "eventSource": {
+      "helsinki": "Helsingin kaupungin tapahtumakalenteri",
+      "espoo": "Espoon kaupungin tapahtumakalenteri",
+      "vantaa": "Vantaan kaupungin tapahtumakalenteri",
+      "named": "{{name}}-tapahtumakalenteri",
+      "artists": "Tahti-artistit",
+      "other": "Tuotu tapahtuma",
+      "note": "Tapahtuma on haettu: {{source}}. Tarkista ajat ja liput järjestäjän sivulta.",
+      "organiserPage": "Järjestäjän sivu",
+      "hideListing": "Piilota tapahtuma",
+      "showListing": "Näytä uudelleen",
+      "boardHint": "Hallitus: piilota tuotu tapahtuma, joka ei kuulu Tahtiin. Päivittäinen haku ei tuo sitä takaisin.",
+      "hiddenNote": "Piilotettu kaikilta julkisilta listoilta. Vain hallitus voi vielä avata tämän sivun.",
+      "hiddenToast": "Tapahtuma piilotettu",
+      "shownToast": "Tapahtuma näytetään taas",
+      "importNow": "Hae kaupunkien tapahtumat nyt",
+      "importQueued": "Haku aloitettu. Uudet tapahtumat näkyvät minuutin parin päästä."
     }
   },
   "studioEditor": {

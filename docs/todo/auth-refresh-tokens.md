@@ -122,8 +122,9 @@ repo. Needs the user's go-ahead before tahti-org work starts.
   `requestJson` send the bearer with `credentials: 'omit'` once a token is
   held, and on a 401 retry once with the cookie session (`credentials:
   'include'`, no bearer). No refresh cookie (legacy session) falls through to
-  the cookie path unchanged. Not covered: the ~200 call sites that use raw
-  `fetch` still send cookies. Left: roll the flag on in beta, watch 401 rates,
+  the cookie path unchanged. Raw `fetch` allowlist shrink continues (next-50k
+  converted `api/discover.ts` to `requestJson`). Left: roll the flag on in
+  beta, watch 401 rates, keep shrinking allowlisted cookie `fetch` sites,
   then default it on and remove the cookie path (see the drop flag below).
 
 - 2026-12-05 (next-40 #18): second flag `VITE_AUTH_DROP_COOKIE_SESSION=1`

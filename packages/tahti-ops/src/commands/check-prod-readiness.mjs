@@ -19,6 +19,11 @@ export const PROD_READINESS_CHECKS = [
   'mail-dns',
 ];
 
+/** Related dry checks not in the single prod-readiness report (run separately). */
+export const PROD_READINESS_RELATED = [
+  'public-cover-migrate (pnpm tahti-ops check public-cover-migrate --dry-run)',
+];
+
 function readEnvValue(filePath, key) {
   if (!filePath || !existsSync(filePath)) {
     return null;
@@ -152,7 +157,7 @@ export async function runCheckProdReadiness({
   if (dryRun) {
     return {
       exitCode: 0,
-      output: `dry-run: check prod-readiness — ${PROD_READINESS_CHECKS.join(', ')}`,
+      output: `dry-run: check prod-readiness — ${PROD_READINESS_CHECKS.join(', ')}; also ${PROD_READINESS_RELATED.join('; ')}`,
     };
   }
 

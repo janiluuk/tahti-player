@@ -32,4 +32,5 @@ published artist events 12 → 521.
 
 - [ ] Spot-check Discover → Events after a few nightly runs that the leftover
   queue keeps filling; only then raise cap / widen keywords if still thin.
+  Dry hint (no prod): `pnpm tahti-ops check events-import --dry-run`.
 - [ ] Optional follow-on sources (other city APIs, promoter feeds) — new slice.

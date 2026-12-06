@@ -70,7 +70,7 @@ const meta: Meta<typeof JamRemote> = {
     docs: {
       description: {
         component:
-          'The Tahti Jam phone remote, served by the desktop app at `/remote` on the local network. A phone pairs by scanning the QR code in Settings → Integrations. Not the same as the shared listening sessions at `/jam/$code`. Missing states: search results (needs a live Tahti search).',
+          'The Tahti Jam phone remote, served by the desktop app at `/remote` on the local network. A phone pairs by scanning the QR code in Settings → Integrations. Not the same as the shared listening sessions at `/jam/$code`. Search results stay live-API only (no mock catalog); Playing covers the connected remote.',
       },
     },
   },

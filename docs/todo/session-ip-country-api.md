@@ -2,7 +2,7 @@
 
 **Status:** blocked
 
-Web side shipped in 0.0.548: Settings → Security → Devices shows `countryCode` (as a localised country name) and `ipAddress` on each row when `/api/me/sessions` returns them. The API does not store or return them yet, so live rows show no location. Blocked on approval to edit `../tahti-org`.
+Web side shipped in 0.0.549: Settings → Security → Devices shows `countryCode` (as a localised country name) and `ipAddress` on each row when `/api/me/sessions` returns them. The API does not store or return them yet, so live rows show no location. Blocked on approval to edit `../tahti-org`.
 
 ## Plan (tahti-org)
 

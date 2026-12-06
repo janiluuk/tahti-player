@@ -146,8 +146,8 @@ export function ListenBrainzIntegrationRow() {
               type="submit"
               label={
                 installed
-                  ? t('listenBrainzIntegrationRowStates.updateToken')
-                  : t('listenBrainzIntegrationRowStates.saveAndEnable')
+                  ? t('listen:listenBrainzIntegrationRowStates.updateToken')
+                  : t('listen:listenBrainzIntegrationRowStates.saveAndEnable')
               }
               savingLabel={t('actions.saving')}
             />
