@@ -184,6 +184,14 @@
     "Northern Lights",
     "Release track"
   ],
+  "api/admin/admin-mail.ts": [
+    "Aino Journalist <aino@example.fi>",
+    "DJ Moonlight <moon@example.com>",
+    "Message not found",
+    "OBS keeps dropping on multistream",
+    "Press kit request",
+    "Writing a piece on Finnish co-op platforms — could you send a short board quote?"
+  ],
   "api/admin/admin-support.ts": [
     "Cannot connect OBS to multistream target",
     "Checking with Stripe on the transfer — will update within a day.",

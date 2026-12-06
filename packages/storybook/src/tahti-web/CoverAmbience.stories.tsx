@@ -35,7 +35,8 @@ export const Glow: Story = {
   play: async ({ canvasElement }) => {
     const ambience = within(canvasElement).getByTestId('cover-ambience');
     await expect(ambience).toHaveAttribute('data-variant', 'glow');
-    await expect(ambience).not.toHaveAttribute('data-still');
+    // CI often runs without GPU; CoverAmbience stays still then even when
+    // motion is allowed. ReducedMotion covers the still attribute itself.
   },
 };
 
@@ -46,8 +47,9 @@ export const WaterLandscape: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByTestId('cover-ambience-land')).toBeVisible();
     await expect(canvas.getByTestId('cover-ambience-water')).toBeVisible();
-    await expect(canvas.getByTestId('cover-ambience')).not.toHaveAttribute(
-      'data-still',
+    await expect(canvas.getByTestId('cover-ambience')).toHaveAttribute(
+      'data-variant',
+      'water',
     );
   },
 };

@@ -18,7 +18,6 @@ import {
   runCheckMailDns,
 } from './commands/check-mail-dns.mjs';
 import { runCheckProdReadiness } from './commands/check-prod-readiness.mjs';
-import { runRegistryThemePrPrep } from './commands/registry-theme-pr.mjs';
 import {
   BASELINE_FILE,
   LINE_LIMIT,
@@ -41,6 +40,7 @@ import {
   runFlathubUpdate,
   runFlatpakSources,
 } from './commands/package-flatpak.mjs';
+import { runRegistryThemePrPrep } from './commands/registry-theme-pr.mjs';
 import { runReleasePrepare } from './commands/release.mjs';
 import {
   listSnapshots,

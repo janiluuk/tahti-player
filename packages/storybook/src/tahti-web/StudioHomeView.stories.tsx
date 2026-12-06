@@ -50,7 +50,9 @@ export const Default: Story = {
 
 /** A new artist with no tracks yet: the first-run card leads the page. */
 export const FirstRun: Story = {
-  parameters: { mockData: mockData({ studioSoundCount: 0 }) },
+  parameters: {
+    mockData: mockData({ studioSoundCount: 0, recentBroadcasts: [] }),
+  },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const card = await canvas.findByTestId('studio-first-run');
