@@ -52,7 +52,7 @@ function typePillClass(id: ContentTypeFilter, selected: boolean): string {
 }
 
 export function SoundFilters({ state }: { state: StudioSoundsState }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     query,
     setQuery,
@@ -99,9 +99,9 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
   const view =
     storedView === null || storedView === 'grid' ? 'comfortable' : storedView;
   const sortLabel = sortDescending
-    ? t('library.sortDescending')
-    : t('library.sortAscending');
-  const leaveAll = t('library.allFilter');
+    ? t('studio:library.sortDescending')
+    : t('studio:library.sortAscending');
+  const leaveAll = t('studio:library.allFilter');
   const filtersModified =
     Boolean(genreFilter) ||
     tagFilters.length > 0 ||
@@ -122,21 +122,23 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
   ): number | undefined =>
     facets[field].find((facet) => facet.value === value)?.count;
   const withCount = (label: string, count: number | undefined) =>
-    count == null ? label : t('library.facetOption', { value: label, count });
+    count == null
+      ? label
+      : t('studio:library.facetOption', { value: label, count });
 
   return (
     <>
       <div
         className="tahti-hide-scrollbar mb-3 flex w-fit max-w-full flex-wrap gap-1.5 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:[&>*]:shrink-0"
         role="radiogroup"
-        aria-label={t('library.typeFilter')}
+        aria-label={t('studio:library.typeFilter')}
         data-testid="sound-type-tabs"
       >
         {contentTypeFilters(t).map((filterOption) => {
           const selected = contentTypeFilter === filterOption.id;
           const label =
             filterOption.id === 'ALL'
-              ? t('library.allTypesTab')
+              ? t('studio:library.allTypesTab')
               : withCount(
                   filterOption.label,
                   facetCount('contentType', filterOption.id),
@@ -159,8 +161,8 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
         className="mb-4"
         searchValue={query}
         onSearchChange={setQuery}
-        searchLabel={t('library.searchSounds')}
-        searchPlaceholder={t('library.searchPlaceholder')}
+        searchLabel={t('studio:library.searchSounds')}
+        searchPlaceholder={t('studio:library.searchPlaceholder')}
         searchClassName="max-w-md"
         searchEndAddon={
           queryActive ? (
@@ -168,7 +170,7 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
               variant="plain"
               size="flexible"
               className="justify-center"
-              aria-label={t('library.clearSearch')}
+              aria-label={t('studio:library.clearSearch')}
               onClick={() => setQuery('')}
             >
               <XIcon size={14} aria-hidden />
@@ -182,17 +184,17 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
             type="button"
             size="sm"
             variant="text"
-            aria-label={t('library.clearFilters')}
+            aria-label={t('studio:library.clearFilters')}
             onClick={clearFilters}
           >
-            {t('library.clearFilters')}
+            {t('studio:library.clearFilters')}
           </Button>
         ) : null}
         <Tooltip
           content={
             filtersOpen
-              ? t('library.collapseFilters')
-              : t('library.expandFilters')
+              ? t('studio:library.collapseFilters')
+              : t('studio:library.expandFilters')
           }
           side="top"
         >
@@ -204,8 +206,8 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
             aria-pressed={filtersModified || undefined}
             aria-label={
               filtersOpen
-                ? t('library.collapseFilters')
-                : t('library.expandFilters')
+                ? t('studio:library.collapseFilters')
+                : t('studio:library.expandFilters')
             }
             onClick={() => setFiltersOpen((current) => !current)}
           >
@@ -222,12 +224,12 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
           data-testid="sound-sort-size"
         >
           <SortMenuButton
-            label={t('library.sortBy')}
+            label={t('studio:library.sortBy')}
             value={sortField}
             onChange={(value) => setSortField(value as SortField)}
             options={sortFields(t).map((sortOption) => ({
               id: sortOption.id,
-              label: t('library.sortByField', {
+              label: t('studio:library.sortByField', {
                 field: sortOption.label.toLowerCase(),
               }),
             }))}
@@ -237,7 +239,7 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
               type="button"
               size="icon-sm"
               variant="secondary"
-              aria-label={t('library.sortOrder', { order: sortLabel })}
+              aria-label={t('studio:library.sortOrder', { order: sortLabel })}
               onClick={() => setSortDescending((current) => !current)}
             >
               {sortDescending ? (
@@ -254,22 +256,22 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
           />
         </div>
         <span className="text-foreground-secondary text-xs">
-          {t('library.pinnedCount', { count: pinnedCount })}
+          {t('studio:library.pinnedCount', { count: pinnedCount })}
         </span>
       </FilterBar>
       {filtersOpen && (
         <div className="border-border mb-4 flex flex-wrap items-end gap-3 border-b pb-4">
           <Select
-            label={t('library.genreFilter')}
+            label={t('studio:library.genreFilter')}
             value={genreFilter || 'ALL'}
             onValueChange={(value) =>
               setGenreFilter(value === 'ALL' ? '' : value)
             }
             options={[
-              { id: 'ALL', label: t('library.allGenres') },
+              { id: 'ALL', label: t('studio:library.allGenres') },
               ...facets.genre.map((facet) => ({
                 id: facet.value,
-                label: t('library.facetOption', {
+                label: t('studio:library.facetOption', {
                   value: facet.value,
                   count: facet.count,
                 }),
@@ -278,7 +280,7 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
             className="min-w-40"
           />
           <Select
-            label={t('library.tagFilter')}
+            label={t('studio:library.tagFilter')}
             value="ALL"
             onValueChange={(value) => {
               if (value !== 'ALL') {
@@ -290,14 +292,14 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
                 id: 'ALL',
                 label:
                   tagFilters.length > 0
-                    ? t('library.addTagFilter')
-                    : t('library.allTags'),
+                    ? t('studio:library.addTagFilter')
+                    : t('studio:library.allTags'),
               },
               ...facets.tag
                 .filter((facet) => !tagFilters.includes(facet.value))
                 .map((facet) => ({
                   id: facet.value,
-                  label: t('library.facetOption', {
+                  label: t('studio:library.facetOption', {
                     value: facet.value,
                     count: facet.count,
                   }),
@@ -306,16 +308,16 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
             className="min-w-40"
           />
           <Select
-            label={t('library.yearFilter')}
+            label={t('studio:library.yearFilter')}
             value={yearFilter || 'ALL'}
             onValueChange={(value) =>
               setUploadedYearFilter(value === 'ALL' ? '' : value)
             }
             options={[
-              { id: 'ALL', label: t('library.allYears') },
+              { id: 'ALL', label: t('studio:library.allYears') },
               ...facets.uploadedYear.map((facet) => ({
                 id: facet.value,
-                label: t('library.facetOption', {
+                label: t('studio:library.facetOption', {
                   value: facet.value,
                   count: facet.count,
                 }),
@@ -324,7 +326,7 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
             className="min-w-36"
           />
           <Select
-            label={t('library.statusFilter')}
+            label={t('studio:library.statusFilter')}
             value={statusFilter}
             onValueChange={(value) => setStatusFilter(value as StatusFilter)}
             options={[
@@ -361,39 +363,42 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
             className="min-w-36"
           />
           <Select
-            label={t('library.visibilityFilter')}
+            label={t('studio:library.visibilityFilter')}
             value={visibilityFilter}
             onValueChange={(value) =>
               setVisibilityFilter(value as VisibilityFilter)
             }
             options={[
               { id: 'ALL', label: leaveAll },
-              { id: 'public', label: t('library.soundsBulkPublic') },
-              { id: 'private', label: t('library.soundsBulkPrivate') },
+              { id: 'public', label: t('studio:library.soundsBulkPublic') },
+              { id: 'private', label: t('studio:library.soundsBulkPrivate') },
             ]}
             className="min-w-36"
           />
           <Select
-            label={t('library.pinnedFilter')}
+            label={t('studio:library.pinnedFilter')}
             value={pinnedFilter}
             onValueChange={(value) => setPinnedFilter(value as PinnedFilter)}
             options={[
               { id: 'ALL', label: leaveAll },
-              { id: 'pinned', label: t('library.pinnedOnly') },
-              { id: 'unpinned', label: t('library.unpinnedOnly') },
+              { id: 'pinned', label: t('studio:library.pinnedOnly') },
+              { id: 'unpinned', label: t('studio:library.unpinnedOnly') },
             ]}
             className="min-w-36"
           />
           <Select
-            label={t('library.fallbackFilter')}
+            label={t('studio:library.fallbackFilter')}
             value={fallbackFilter}
             onValueChange={(value) =>
               setFallbackFilter(value as FallbackFilter)
             }
             options={[
               { id: 'ALL', label: leaveAll },
-              { id: 'fallback', label: t('library.fallbackOnly') },
-              { id: 'not-fallback', label: t('library.notFallbackOnly') },
+              { id: 'fallback', label: t('studio:library.fallbackOnly') },
+              {
+                id: 'not-fallback',
+                label: t('studio:library.notFallbackOnly'),
+              },
             ]}
             className="min-w-40"
           />
@@ -402,7 +407,7 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
             inputMode="numeric"
             min={40}
             max={300}
-            label={t('library.bpmMin')}
+            label={t('studio:library.bpmMin')}
             value={bpmMin}
             onChange={(event) => setBpmMin(event.target.value)}
             className="min-w-24"
@@ -412,14 +417,14 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
             inputMode="numeric"
             min={40}
             max={300}
-            label={t('library.bpmMax')}
+            label={t('studio:library.bpmMax')}
             value={bpmMax}
             onChange={(event) => setBpmMax(event.target.value)}
             className="min-w-24"
           />
           {facets.musicalKey.length > 0 ? (
             <Select
-              label={t('library.keyFilter')}
+              label={t('studio:library.keyFilter')}
               value={keyFilter || 'ALL'}
               onValueChange={(value) =>
                 setKeyFilter(value === 'ALL' ? '' : value)
@@ -428,7 +433,7 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
                 { id: 'ALL', label: leaveAll },
                 ...facets.musicalKey.map((facet) => ({
                   id: facet.value,
-                  label: t('library.facetOption', {
+                  label: t('studio:library.facetOption', {
                     value: facet.value,
                     count: facet.count,
                   }),
@@ -439,16 +444,16 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
           ) : (
             <Input
               type="text"
-              label={t('library.keyFilter')}
+              label={t('studio:library.keyFilter')}
               value={keyFilter}
               onChange={(event) => setKeyFilter(event.target.value)}
-              placeholder={t('library.keyFilterPlaceholder')}
+              placeholder={t('studio:library.keyFilterPlaceholder')}
               className="min-w-28"
             />
           )}
           <Input
             type="date"
-            label={t('library.uploadedFrom')}
+            label={t('studio:library.uploadedFrom')}
             value={uploadedFrom}
             onChange={(event) => {
               setUploadedFrom(event.target.value);
@@ -458,7 +463,7 @@ export function SoundFilters({ state }: { state: StudioSoundsState }) {
           />
           <Input
             type="date"
-            label={t('library.uploadedTo')}
+            label={t('studio:library.uploadedTo')}
             value={uploadedTo}
             onChange={(event) => {
               setUploadedTo(event.target.value);

@@ -88,7 +88,7 @@ export function createStudioSoundsBulkActions(deps: BulkDeps) {
       }
       if (result.tooLarge) {
         deps.setSelectionNotice(
-          i18n.t('web:library.soundsSelectCap', {
+          i18n.t('studio:library.soundsSelectCap', {
             total: result.tooLarge.totalMatched,
           }),
         );
@@ -307,21 +307,21 @@ export function createStudioSoundsBulkActions(deps: BulkDeps) {
         const result = await backfillStudioSoundCovers();
         if (!result.ok) {
           toast.error(
-            result.error || i18n.t('web:library.coversBackfillError'),
+            result.error || i18n.t('studio:library.coversBackfillError'),
           );
           return;
         }
         if (result.data.assigned === 0) {
-          toast.message(i18n.t('web:library.coversBackfillNone'));
+          toast.message(i18n.t('studio:library.coversBackfillNone'));
         } else {
           const { fromProvider, fromPresets } = result.data;
           toast.success(
-            i18n.t('web:library.coversBackfillDone', {
+            i18n.t('studio:library.coversBackfillDone', {
               count: result.data.assigned,
             }),
             fromProvider !== undefined && fromPresets !== undefined
               ? {
-                  description: i18n.t('web:library.coversBackfillSources', {
+                  description: i18n.t('studio:library.coversBackfillSources', {
                     provider: fromProvider,
                     presets: fromPresets,
                   }),

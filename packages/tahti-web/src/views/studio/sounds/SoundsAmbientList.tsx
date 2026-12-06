@@ -103,7 +103,7 @@ export function SoundStatusPill({ item }: { item: StudioSound }) {
         data-testid="sound-status-pill"
         data-status="processing"
       >
-        {t('library.processing')}
+        {t('studio:library.processing')}
       </Badge>
     );
   }
@@ -115,7 +115,7 @@ export function SoundStatusPill({ item }: { item: StudioSound }) {
         data-testid="sound-status-pill"
         data-status="failed"
       >
-        {t('library.processingFailed')}
+        {t('studio:library.processingFailed')}
       </Badge>
     );
   }
@@ -127,7 +127,9 @@ export function SoundStatusPill({ item }: { item: StudioSound }) {
       data-testid="sound-status-pill"
       data-status={isPublic ? 'public' : 'private'}
     >
-      {isPublic ? t('library.visibilityPublic') : t('library.statusPrivate')}
+      {isPublic
+        ? t('studio:library.visibilityPublic')
+        : t('studio:library.statusPrivate')}
     </Badge>
   );
 }
@@ -145,17 +147,17 @@ export function SoundStatusLine({
   const uploaded = showUploaded ? formatUploadDate(item.createdAt) : null;
   // A ready track needs no status word; only the exceptions are spelled out.
   const status = isProcessingSound(item)
-    ? t('library.processing')
+    ? t('studio:library.processing')
     : failed
-      ? t('library.processingFailed')
+      ? t('studio:library.processingFailed')
       : '';
   const line = leadingCapital(
     [
       status,
       uploaded
         ? status
-          ? t('library.uploadedOn', { date: uploaded })
-          : t('library.uploadedOnLead', { date: uploaded })
+          ? t('studio:library.uploadedOn', { date: uploaded })
+          : t('studio:library.uploadedOnLead', { date: uploaded })
         : '',
       soundStatusExtras(item, t),
     ].join(''),
@@ -194,11 +196,11 @@ function SoundStatusWithRetry({
           variant="secondary"
           disabled={retry.retryingId === item.id}
           onClick={() => void retry.retry(item)}
-          aria-label={t('library.soundRetryAria', { title: item.title })}
+          aria-label={t('studio:library.soundRetryAria', { title: item.title })}
           className="mt-1"
         >
           <RotateCcwIcon size={14} aria-hidden className="mr-1" />
-          {t('library.soundRetry')}
+          {t('studio:library.soundRetry')}
         </Button>
       ) : null}
     </>

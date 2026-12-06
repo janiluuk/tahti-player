@@ -15,7 +15,7 @@ describe('UX slices C1-C12 strings', () => {
       '1 kappale',
     );
     expect(t('library.collectionItems', { count: 2 })).toBe('2 kohdetta');
-    expect(t('library.collectionTabs.albums')).toBe('Albumit');
+    expect(t('studio:library.collectionTabs.albums')).toBe('Albumit');
   });
 
   it('pluralizes the same labels in English', () => {

@@ -25,7 +25,7 @@ export function SoundsMixOrderDialog({
   onClose,
   onUseOrder,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [order, setOrder] = useState<MixOrder | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -58,7 +58,7 @@ export function SoundsMixOrderDialog({
     [
       track.camelot,
       track.bpm
-        ? t('library.mixOrderBpm', { bpm: Math.round(track.bpm) })
+        ? t('studio:library.mixOrderBpm', { bpm: Math.round(track.bpm) })
         : null,
     ]
       .filter(Boolean)
@@ -66,25 +66,25 @@ export function SoundsMixOrderDialog({
 
   return (
     <Dialog.Root isOpen={isOpen} onClose={onClose}>
-      <Dialog.Title>{t('library.mixOrderTitle')}</Dialog.Title>
+      <Dialog.Title>{t('studio:library.mixOrderTitle')}</Dialog.Title>
       <Dialog.Description>
-        {t('library.mixOrderDescription')}
+        {t('studio:library.mixOrderDescription')}
       </Dialog.Description>
       <div className="mt-3 flex max-h-80 flex-col gap-3 overflow-y-auto">
         {error ? (
           <PageError
-            title={t('library.mixOrderError')}
+            title={t('studio:library.mixOrderError')}
             description={error}
             onRetry={() => setAttempt((n) => n + 1)}
           />
         ) : order === null ? (
-          <PageLoading label={t('library.mixOrderLoading')} />
+          <PageLoading label={t('studio:library.mixOrderLoading')} />
         ) : (
           <>
             {order.items.length > 0 ? (
               <ol
                 className="flex flex-col gap-1 text-sm"
-                aria-label={t('library.mixOrderTitle')}
+                aria-label={t('studio:library.mixOrderTitle')}
               >
                 {order.items.map((track, index) => (
                   <li
@@ -105,13 +105,13 @@ export function SoundsMixOrderDialog({
               </ol>
             ) : (
               <p className="text-foreground-secondary text-sm">
-                {t('library.mixOrderNoKeys')}
+                {t('studio:library.mixOrderNoKeys')}
               </p>
             )}
             {order.unplaced.length > 0 ? (
               <div className="text-sm">
                 <p className="text-foreground-secondary mb-1">
-                  {t('library.mixOrderUnplaced', {
+                  {t('studio:library.mixOrderUnplaced', {
                     count: order.unplaced.length,
                   })}
                 </p>
@@ -142,7 +142,7 @@ export function SoundsMixOrderDialog({
             }
           }}
         >
-          {t('library.mixOrderUse')}
+          {t('studio:library.mixOrderUse')}
         </Button>
       </div>
     </Dialog.Root>

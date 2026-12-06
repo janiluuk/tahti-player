@@ -19,7 +19,7 @@ import { SoundsMixOrderDialog } from './SoundsMixOrderDialog';
 import type { StudioSoundsState } from './useStudioSoundsState';
 
 export function SoundsSelectionBar({ state }: { state: StudioSoundsState }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     items,
     filtered,
@@ -70,7 +70,7 @@ export function SoundsSelectionBar({ state }: { state: StudioSoundsState }) {
   return (
     <div
       role="toolbar"
-      aria-label={t('library.soundsSelectedAria')}
+      aria-label={t('studio:library.soundsSelectedAria')}
       aria-busy={selectingAll || bulkBusy || releaseBusy || undefined}
       className="border-border bg-background-secondary mb-3 flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2 text-sm"
     >
@@ -80,8 +80,8 @@ export function SoundsSelectionBar({ state }: { state: StudioSoundsState }) {
         </p>
       ) : null}
       <span className="font-medium">
-        {t('library.soundsSelectedCount', { count: selectionCount })}
-        {matching ? ` ${t('library.soundsSelectedAll', { total })}` : ''}
+        {t('studio:library.soundsSelectedCount', { count: selectionCount })}
+        {matching ? ` ${t('studio:library.soundsSelectedAll', { total })}` : ''}
       </span>
       {!matching ? (
         <Button
@@ -91,10 +91,12 @@ export function SoundsSelectionBar({ state }: { state: StudioSoundsState }) {
           onClick={() => void selectAllMatching()}
         >
           {selectingAll
-            ? t('library.soundsSelecting')
+            ? t('studio:library.soundsSelecting')
             : allShownSelected && total > filtered.length
-              ? t('library.soundsSelectAllMatching', { total })
-              : t('library.soundsSelectAllShown', { count: filtered.length })}
+              ? t('studio:library.soundsSelectAllMatching', { total })
+              : t('studio:library.soundsSelectAllShown', {
+                  count: filtered.length,
+                })}
         </Button>
       ) : null}
       <div className="ml-auto flex flex-wrap items-center gap-2">
@@ -121,7 +123,7 @@ export function SoundsSelectionBar({ state }: { state: StudioSoundsState }) {
                 setReleaseOpen(true);
               })
               .catch(() => {
-                toast.error(t('library.soundsAddToReleaseLoadError'));
+                toast.error(t('studio:library.soundsAddToReleaseLoadError'));
               })
               .finally(() => {
                 setReleaseBusy(false);
@@ -129,7 +131,7 @@ export function SoundsSelectionBar({ state }: { state: StudioSoundsState }) {
           }}
         >
           <Disc3Icon size={15} aria-hidden />
-          {t('library.soundsAddToRelease')}
+          {t('studio:library.soundsAddToRelease')}
         </Button>
         <Button
           size="sm"
@@ -139,7 +141,7 @@ export function SoundsSelectionBar({ state }: { state: StudioSoundsState }) {
           onClick={() => {
             if (selectionCount > STUDIO_SOUND_MIX_ORDER_MAX_IDS) {
               toast.error(
-                t('library.mixOrderTooMany', {
+                t('studio:library.mixOrderTooMany', {
                   max: STUDIO_SOUND_MIX_ORDER_MAX_IDS,
                 }),
               );
@@ -150,7 +152,7 @@ export function SoundsSelectionBar({ state }: { state: StudioSoundsState }) {
           }}
         >
           <ListOrderedIcon size={15} aria-hidden />
-          {t('library.mixOrder')}
+          {t('studio:library.mixOrder')}
         </Button>
         <Button
           size="sm"
@@ -162,7 +164,7 @@ export function SoundsSelectionBar({ state }: { state: StudioSoundsState }) {
           }}
         >
           <ListPlusIcon size={15} aria-hidden />
-          {t('library.soundsAddToPlaylist')}
+          {t('studio:library.soundsAddToPlaylist')}
         </Button>
         <Button
           size="sm"

@@ -8,7 +8,7 @@ import { SoundsBulkEditDialog } from './SoundsBulkEditDialog';
 import type { StudioSoundsState } from './useStudioSoundsState';
 
 export function SoundsDialogs({ state }: { state: StudioSoundsState }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     editingId,
     setEditingId,
@@ -44,10 +44,10 @@ export function SoundsDialogs({ state }: { state: StudioSoundsState }) {
         className="max-w-3xl"
       >
         <Dialog.Title>
-          {statsItem?.title ?? t('library.soundsStatsTitle')}
+          {statsItem?.title ?? t('studio:library.soundsStatsTitle')}
         </Dialog.Title>
         <Dialog.Description>
-          {t('library.soundsStatsDescription')}
+          {t('studio:library.soundsStatsDescription')}
         </Dialog.Description>
         {statsItem ? (
           <TrackInsightsPanel kind="sound" id={statsItem.id} />
@@ -61,10 +61,12 @@ export function SoundsDialogs({ state }: { state: StudioSoundsState }) {
         isOpen={pendingDeleteItem !== null}
         title={
           pendingDeleteItem
-            ? t('library.soundsDeleteNamed', { title: pendingDeleteItem.title })
-            : t('library.soundsDeleteTrack')
+            ? t('studio:library.soundsDeleteNamed', {
+                title: pendingDeleteItem.title,
+              })
+            : t('studio:library.soundsDeleteTrack')
         }
-        description={t('library.soundsCannotUndo')}
+        description={t('studio:library.soundsCannotUndo')}
         confirmLabel={t('actions.delete')}
         onCancel={() => setPendingDeleteItem(null)}
         onConfirm={confirmDelete}
@@ -74,23 +76,23 @@ export function SoundsDialogs({ state }: { state: StudioSoundsState }) {
         isOpen={pendingBulkDelete}
         title={
           selectedIds.size === 1
-            ? t('library.soundsDeleteSelectedOne')
-            : t('library.soundsDeleteSelectedOther', {
+            ? t('studio:library.soundsDeleteSelectedOne')
+            : t('studio:library.soundsDeleteSelectedOther', {
                 count: selectedIds.size,
               })
         }
-        description={t('library.soundsCannotUndo')}
+        description={t('studio:library.soundsCannotUndo')}
         confirmLabel={t('actions.delete')}
         onCancel={() => setPendingBulkDelete(false)}
         onConfirm={confirmBulkDelete}
       />
       <ConfirmDialog
         isOpen={bulkConfirmMismatch !== null}
-        title={t('library.soundsConfirmTotalTitle')}
-        description={t('library.soundsConfirmTotalDescription', {
+        title={t('studio:library.soundsConfirmTotalTitle')}
+        description={t('studio:library.soundsConfirmTotalDescription', {
           count: bulkConfirmMismatch?.totalMatched ?? 0,
         })}
-        confirmLabel={t('library.soundsConfirmTotalContinue')}
+        confirmLabel={t('studio:library.soundsConfirmTotalContinue')}
         onCancel={() => setBulkConfirmMismatch(null)}
         onConfirm={confirmBulkMismatch}
       />

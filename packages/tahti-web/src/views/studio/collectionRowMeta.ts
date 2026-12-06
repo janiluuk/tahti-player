@@ -6,31 +6,31 @@ import type { StudioCollection } from '../../api/studio-types';
  * the plural can't be built from the singular in Finnish ("Albumit", not
  * "Albumis"). */
 export const COLLECTION_TAB_KEYS = {
-  ALBUM: 'library.collectionTabs.albums',
-  EP: 'library.collectionTabs.eps',
-  PLAYLIST: 'library.collectionTabs.playlists',
-  DJ_SET_SERIES: 'library.collectionTabs.djSets',
-  PODCAST: 'library.collectionTabs.podcasts',
-  SERIES: 'library.collectionTabs.showSeries',
+  ALBUM: 'studio:library.collectionTabs.albums',
+  EP: 'studio:library.collectionTabs.eps',
+  PLAYLIST: 'studio:library.collectionTabs.playlists',
+  DJ_SET_SERIES: 'studio:library.collectionTabs.djSets',
+  PODCAST: 'studio:library.collectionTabs.podcasts',
+  SERIES: 'studio:library.collectionTabs.showSeries',
 } as const;
 
 const VISIBILITY_KEYS = {
-  PUBLIC: 'library.collectionVisibility.public',
-  UNLISTED: 'library.collectionVisibility.unlisted',
-  PRIVATE: 'library.collectionVisibility.private',
-  STASH: 'library.collectionVisibility.stash',
+  PUBLIC: 'studio:library.collectionVisibility.public',
+  UNLISTED: 'studio:library.collectionVisibility.unlisted',
+  PRIVATE: 'studio:library.collectionVisibility.private',
+  STASH: 'studio:library.collectionVisibility.stash',
 } as const;
 
 /** "/short-signals, EP, 2 items, public" under a collection row. */
 export function collectionRowMeta(
   collection: StudioCollection,
   styleLabel: string,
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'studio']>,
 ): string {
   const parts = [`/${collection.slug}`, styleLabel];
   if (collection.releaseDate) {
     parts.push(
-      t('library.collectionReleases', { date: collection.releaseDate }),
+      t('studio:library.collectionReleases', { date: collection.releaseDate }),
     );
   }
   if (collection.genres?.length) {

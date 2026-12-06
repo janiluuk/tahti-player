@@ -243,7 +243,7 @@ export function StudioReleasesView() {
                 items={[
                   {
                     id: 'smartlinks',
-                    label: t('library.tabSmartLinks'),
+                    label: t('studio:library.tabSmartLinks'),
                     icon: <Link2Icon size={14} aria-hidden />,
                     onSelect: () => {
                       void navigate({ to: '/studio/smartlinks' });

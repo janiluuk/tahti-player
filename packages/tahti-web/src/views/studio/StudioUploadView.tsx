@@ -36,7 +36,7 @@ import { UploadSourceWidgets } from './upload/UploadSourceWidgets';
 
 function formatRecordingDuration(seconds?: number | null): string {
   if (!seconds) {
-    return i18n.t('web:library.durationUnavailable');
+    return i18n.t('studio:library.durationUnavailable');
   }
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
@@ -69,14 +69,18 @@ function RecordedBroadcastCard({
   const progressDuration =
     isCurrent && duration > 0 ? duration : (broadcast.durationSec ?? 0);
   const title =
-    broadcast.title || broadcast.soundTitle || t('library.recordedBroadcast');
+    broadcast.title ||
+    broadcast.soundTitle ||
+    t('studio:library.recordedBroadcast');
 
   return (
     <li className="border-border bg-background-secondary rounded-lg border p-3">
       <div className="flex items-start gap-3">
         <Tooltip
           content={
-            isPlaying ? t('library.pauseRecording') : t('library.playRecording')
+            isPlaying
+              ? t('studio:library.pauseRecording')
+              : t('studio:library.playRecording')
           }
           side="top"
         >
@@ -87,8 +91,8 @@ function RecordedBroadcastCard({
             onClick={onPlay}
             aria-label={
               isPlaying
-                ? t('library.pauseRecordingNamed', { title })
-                : t('library.playRecordingNamed', { title })
+                ? t('studio:library.pauseRecordingNamed', { title })
+                : t('studio:library.playRecordingNamed', { title })
             }
           >
             {isPlaying ? (
@@ -103,7 +107,9 @@ function RecordedBroadcastCard({
           <div className="text-foreground-secondary truncate text-xs">
             <ListingDate value={broadcast.startedAt} /> ·{' '}
             {formatRecordingDuration(broadcast.durationSec)}
-            {broadcast.soundId ? '' : ` · ${t('library.stillProcessing')}`}
+            {broadcast.soundId
+              ? ''
+              : ` · ${t('studio:library.stillProcessing')}`}
           </div>
         </div>
         {broadcast.soundId ? (
@@ -187,8 +193,8 @@ export function StudioUploadView() {
       title:
         recording.title ||
         recording.soundTitle ||
-        t('library.recordedBroadcast'),
-      artist: t('library.recordedBroadcast'),
+        t('studio:library.recordedBroadcast'),
+      artist: t('studio:library.recordedBroadcast'),
       streamUrl: source.data.url,
       protocol: source.data.url.includes('.m3u8') ? 'hls' : 'https',
       durationSec: recording.durationSec,
@@ -217,7 +223,7 @@ export function StudioUploadView() {
         search: { edit: true, uploaded: true },
       });
     } catch {
-      setMessage(t('library.couldNotUpload'));
+      setMessage(t('studio:library.couldNotUpload'));
     }
   };
 
@@ -228,7 +234,7 @@ export function StudioUploadView() {
     <StudioGate>
       <div className="studio-page-layout mx-auto flex max-w-5xl flex-col gap-6">
         <ViewShell
-          title={t('library.uploadTitle')}
+          title={t('studio:library.uploadTitle')}
           classes={{ root: 'px-0 pt-0' }}
         >
           <div
@@ -247,7 +253,7 @@ export function StudioUploadView() {
                 <FilePicker
                   disabled={upload.busy}
                   labels={{
-                    title: t('library.chooseAudioFileTitle'),
+                    title: t('studio:library.chooseAudioFileTitle'),
                     description: UPLOAD_AUDIO_FORMATS_LABEL,
                     browse: file
                       ? t('library.chooseAnotherFile')
@@ -279,7 +285,7 @@ export function StudioUploadView() {
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Button
                       size="lg"
-                      aria-label={t('library.uploadFile')}
+                      aria-label={t('studio:library.uploadFile')}
                       onClick={() => void submit()}
                     >
                       <UploadIcon size={16} aria-hidden className="mr-1.5" />
@@ -297,7 +303,7 @@ export function StudioUploadView() {
                   </div>
                   {recordings.length === 0 ? (
                     <PageError
-                      title={t('library.recordingsLoadError')}
+                      title={t('studio:library.recordingsLoadError')}
                       description={recordingsError ?? undefined}
                       onRetry={() => {
                         setRecordingsLoading(true);

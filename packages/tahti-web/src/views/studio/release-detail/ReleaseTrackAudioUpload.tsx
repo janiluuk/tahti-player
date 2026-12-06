@@ -100,7 +100,7 @@ export function ReleaseTrackAudioUpload({
             description: t(
               'studio:releaseTrackAudioUploadFields.wavFlacMp3AacOr',
             ),
-            browse: t('library.chooseAudioFileBrowse'),
+            browse: t('studio:library.chooseAudioFileBrowse'),
           }}
           accept={RELEASE_TRACK_AUDIO_TYPES.join(',')}
           onFiles={(files) => void start(files)}
