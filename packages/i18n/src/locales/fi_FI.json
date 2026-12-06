@@ -4455,7 +4455,11 @@
       "searchHelpGuides": "Hae ohjeoppaista",
       "policiesAndService": "Käytännöt ja palvelu",
       "articleSections": "Artikkelin osiot",
-      "relatedGuides": "Aiheeseen liittyvät oppaat"
+      "relatedGuides": "Aiheeseen liittyvät oppaat",
+      "seeItInTahti": "Katso Tahdissa",
+      "screensCaptured": "Kuvakaappaukset {{date}}",
+      "screenshotOf": "Kuvakaappaus sivusta {{path}}",
+      "openPage": "Avaa sivu"
     },
     "playlistView": {
       "backToPlaylists": "Takaisin soittolistoihin",

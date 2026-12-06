@@ -61,6 +61,26 @@ describe('HelpView', () => {
     expect(screen.queryByRole('link', { name: /Artist guide/ })).toBeNull();
   });
 
+  it('shows recent screenshots that open the pages a guide covers', async () => {
+    await renderWith(() => <HelpArticleView slug="broadcast" />);
+    const links = screen.getAllByTestId('help-screen-link');
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/studio/broadcast',
+      '/studio/go-live',
+    ]);
+    expect(
+      screen.getByRole('img', { name: 'Screenshot of /studio/broadcast' }),
+    ).toHaveAttribute('src', '/help-screens/broadcast-1.jpg');
+  });
+
+  it('turns page paths in a guide into links', async () => {
+    await renderWith(() => <HelpArticleView slug="getting-around" />);
+    const links = screen.getAllByTestId('help-line-link');
+    expect(links.map((link) => link.getAttribute('href'))).toContain(
+      '/what-is-it',
+    );
+  });
+
   it('switches an article to Finnish from the language toggle', async () => {
     await renderWith(() => <HelpArticleView slug="for-artists" />);
     expect(

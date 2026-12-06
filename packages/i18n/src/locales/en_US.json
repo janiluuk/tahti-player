@@ -4455,7 +4455,11 @@
       "searchHelpGuides": "Search help guides",
       "policiesAndService": "Policies and service",
       "articleSections": "Article sections",
-      "relatedGuides": "Related guides"
+      "relatedGuides": "Related guides",
+      "seeItInTahti": "See it in Tahti",
+      "screensCaptured": "Screenshots from {{date}}",
+      "screenshotOf": "Screenshot of {{path}}",
+      "openPage": "Open page"
     },
     "playlistView": {
       "backToPlaylists": "Back to playlists",

@@ -65,6 +65,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'What’s new shows each cycle as written-out dates in your language and says which web version it shipped in.',
         ],
       },
+      {
+        id: 'platform',
+        label: 'Platform',
+        highlights: [
+          'Help center guides show a recent screenshot of each page they cover, with a link that opens that page, and page addresses in the guide text are links too.',
+        ],
+      },
     ],
   },
   {
