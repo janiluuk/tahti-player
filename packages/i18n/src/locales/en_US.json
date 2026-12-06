@@ -4130,25 +4130,6 @@
       "unlinkCollection": "Unlink and play this rotation",
       "linkedCollectionCleared": "Unlinked. Your 24/7 radio plays the rotation below."
     },
-    "studioStripe": {
-      "fanSubOrdersStillAppear": "Fan-sub orders still appear under Audience. Turn Stripe on to connect a payout account and open the Express dashboard.",
-      "backToAudience": "Back to Audience",
-      "startResumeOnboarding": "Start / resume onboarding",
-      "openStripeExpressDashboard": "Open Stripe Express dashboard",
-      "orderFlowAndGrantsLive": "Order flow and grants live on Audience",
-      "stripe": "Stripe",
-      "stripeIsNotEnabled": "Stripe is not enabled",
-      "thisDashboardIsOnlyAdded": "This dashboard is only added to Studio when Stripe is configured on the instance.",
-      "payoutAccount": "Payout account",
-      "stripeConnectMustBePayments": "Stripe Connect must be payments-ready before fan-sub orders can reach your bank.",
-      "stripeOn": "Stripe on",
-      "accountConnected": "Account connected",
-      "detailsSubmitted": "Details submitted",
-      "chargesEnabled": "Charges enabled",
-      "paymentsReady": "Payments ready",
-      "chargesThroughStripe": "Charges through Stripe",
-      "theSameFanSubOrders": "The same fan-sub orders as Audience, limited to this payout account."
-    },
     "localLibraryFilters": {
       "filterTracks": "Filter tracks",
       "narrowTheListByYear": "Narrow the list by year, length, format and more. Filters combine with search and the group you are browsing.",

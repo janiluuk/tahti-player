@@ -2117,5 +2117,24 @@
     "creating": "Luodaan…",
     "createShow": "Luo ohjelma",
     "searchPlaceholder": "Hae ohjelmia"
+  },
+  "studioStripe": {
+    "fanSubOrdersStillAppear": "Fanitilaukset näkyvät edelleen Yleisö-kohdassa. Ota Stripe käyttöön yhdistääksesi tilitystilin ja avataksesi Express-hallintapaneelin.",
+    "backToAudience": "Takaisin Yleisöön",
+    "startResumeOnboarding": "Aloita tai jatka käyttöönottoa",
+    "openStripeExpressDashboard": "Avaa Stripe Express -hallintapaneeli",
+    "orderFlowAndGrantsLive": "Tilausten kulku ja apurahat ovat Yleisö-kohdassa",
+    "stripe": "Stripe",
+    "stripeIsNotEnabled": "Stripe ei ole käytössä",
+    "thisDashboardIsOnlyAdded": "Tämä näkymä lisätään Studioon vain, kun Stripe on määritetty palvelimelle.",
+    "payoutAccount": "Tilitystili",
+    "stripeConnectMustBePayments": "Stripe Connectin on oltava valmis maksuille, ennen kuin fanitilausten rahat voivat siirtyä pankkiisi.",
+    "stripeOn": "Stripe käytössä",
+    "accountConnected": "Tili yhdistetty",
+    "detailsSubmitted": "Tiedot lähetetty",
+    "chargesEnabled": "Veloitukset käytössä",
+    "paymentsReady": "Maksut valmiina",
+    "chargesThroughStripe": "Veloitukset Stripen kautta",
+    "theSameFanSubOrders": "Samat fanitilaukset kuin Yleisö-kohdassa, rajattuna tähän tilitystiliin."
   }
 }
