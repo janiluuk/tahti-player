@@ -67,6 +67,16 @@ describe('eventsWindow', () => {
     expect(to.getTime()).toBe(today + 92 * DAY);
   });
 
+  it('keeps today to the rest of today', () => {
+    const { from, to } = eventsWindow({ range: 'today', past: false }, now);
+    expect(from.getTime()).toBe(today);
+    expect(to).toEqual(new Date(2030, 5, 13));
+  });
+
+  it('reads today from the address', () => {
+    expect(parseEventsSearch({ range: 'today' })).toEqual({ range: 'today' });
+  });
+
   it('ends this week at the coming Monday', () => {
     const { to } = eventsWindow({ range: 'week', past: false }, now);
     expect(to).toEqual(new Date(2030, 5, 17));

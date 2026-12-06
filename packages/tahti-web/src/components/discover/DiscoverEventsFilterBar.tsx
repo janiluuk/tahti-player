@@ -10,6 +10,7 @@ import type { DiscoverEventsState } from './useDiscoverEvents';
 
 const RANGE_LABEL_KEYS = {
   upcoming: 'discover:discoverEventsFilters.rangeUpcoming',
+  today: 'discover:discoverEventsFilters.rangeToday',
   week: 'discover:discoverEventsFilters.rangeWeek',
   month: 'discover:discoverEventsFilters.rangeMonth',
   next3months: 'discover:discoverEventsFilters.rangeNext3Months',

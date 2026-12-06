@@ -107,7 +107,8 @@
     "hostedArtists": "Tahti-artistit",
     "hostedListings": "Kaupunkien tapahtumat",
     "region": "Maakunta",
-    "allRegions": "Koko Suomi"
+    "allRegions": "Koko Suomi",
+    "rangeToday": "Tänään"
   },
   "discoverParties": {
     "startParty": "Järjestä bileet",

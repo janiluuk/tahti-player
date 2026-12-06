@@ -7,7 +7,8 @@ import {
   type FinlandRegion,
 } from '../../lib/finlandRegions';
 
-export type EventsRange = 'upcoming' | 'week' | 'month' | 'next3months';
+export type EventsRange =
+  'upcoming' | 'today' | 'week' | 'month' | 'next3months';
 export type EventsView = 'list' | 'calendar';
 
 export type EventsFilters = {
@@ -57,7 +58,12 @@ function text(value: unknown): string | undefined {
 export function parseEventsSearch(search: Record<string, unknown>) {
   const range = search.range;
   const out: EventsSearch = {};
-  if (range === 'week' || range === 'month' || range === 'next3months') {
+  if (
+    range === 'today' ||
+    range === 'week' ||
+    range === 'month' ||
+    range === 'next3months'
+  ) {
     out.range = range;
   }
   if (search.past === true || search.past === 'true' || search.past === '1') {
@@ -130,6 +136,9 @@ export function eventsWindow(
   }
   let to: Date;
   switch (filters.range) {
+    case 'today':
+      to = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+      break;
     case 'week': {
       const daysToMonday = 7 - ((today.getDay() + 6) % 7);
       to = new Date(

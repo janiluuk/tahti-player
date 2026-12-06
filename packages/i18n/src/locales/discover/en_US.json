@@ -107,7 +107,8 @@
     "hostedArtists": "Tahti artists",
     "hostedListings": "City listings",
     "region": "Region",
-    "allRegions": "All of Finland"
+    "allRegions": "All of Finland",
+    "rangeToday": "Today"
   },
   "discoverParties": {
     "startParty": "Start a party",
