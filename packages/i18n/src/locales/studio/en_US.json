@@ -2569,7 +2569,6 @@
     "othersCanAdd": "Others can add tracks",
     "pauseRecording": "Pause recording",
     "pauseRecordingNamed": "Pause {{title}}",
-    "pinnedCount": "Pinned {{count}}",
     "pinnedFilter": "Pinned",
     "pinnedOnly": "Pinned only",
     "playNamed": "Play {{name}}",
