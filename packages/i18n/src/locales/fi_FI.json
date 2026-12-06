@@ -7054,6 +7054,8 @@
       "add": "Lisää"
     },
     "studioCollectionMoreMenuStates": {
+      "markAsDjSet": "Merkitse DJ-settisarjaksi",
+      "markedAsDjSet": "“{{name}}” on nyt DJ-settisarja.",
       "makePublic": "Tee julkiseksi",
       "makePrivate": "Tee yksityiseksi",
       "deleting": "Poistetaan…",

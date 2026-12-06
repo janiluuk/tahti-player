@@ -1,6 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
 import {
   GlobeIcon,
+  HeadphonesIcon,
   LockIcon,
   MoreVerticalIcon,
   Share2Icon,
@@ -14,6 +15,8 @@ import { Button, Popover } from '@tahti-player/ui';
 
 import { deleteStudioCollection, patchStudioCollection } from '../api/studio';
 import type { StudioCollection } from '../api/studio-types';
+import { normalizeCollectionStyle } from '../content/collectionStyles';
+import { collectionKind } from '../lib/collectionKind';
 import { webT } from '../lib/webT';
 import { ConfirmDialog } from './ConfirmDialog';
 
@@ -42,6 +45,24 @@ export function StudioCollectionMoreMenu({
   const isPrivate =
     (col.visibility ?? (col.isPublic === false ? 'PRIVATE' : 'PUBLIC')) ===
     'PRIVATE';
+  const looksLikeUnmarkedSet =
+    normalizeCollectionStyle(col.style ?? col.type) === 'PLAYLIST' &&
+    collectionKind({ type: col.type, name: col.name }) === 'dj-set';
+
+  const markAsDjSet = () => {
+    void patchStudioCollection(col.slug, { style: 'DJ_SET_SERIES' }).then(
+      (result) => {
+        if (!result.ok) {
+          toast.error(result.error);
+          return;
+        }
+        onChanged?.(result.data);
+        toast.success(
+          t('studioCollectionMoreMenuStates.markedAsDjSet', { name: col.name }),
+        );
+      },
+    );
+  };
 
   const toggleVisibility = () => {
     const visibility = isPrivate ? 'PUBLIC' : 'PRIVATE';
@@ -142,6 +163,15 @@ export function StudioCollectionMoreMenu({
               {isPrivate
                 ? t('studioCollectionMoreMenuStates.makePublic')
                 : t('studioCollectionMoreMenuStates.makePrivate')}
+            </Popover.Item>
+          ) : null}
+          {onChanged && looksLikeUnmarkedSet ? (
+            <Popover.Item
+              closeOnClick
+              icon={<HeadphonesIcon size={16} />}
+              onClick={markAsDjSet}
+            >
+              {t('studioCollectionMoreMenuStates.markAsDjSet')}
             </Popover.Item>
           ) : null}
           {col.items ? (

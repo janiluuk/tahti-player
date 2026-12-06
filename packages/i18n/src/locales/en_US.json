@@ -7054,6 +7054,8 @@
       "add": "Add"
     },
     "studioCollectionMoreMenuStates": {
+      "markAsDjSet": "Mark as DJ set series",
+      "markedAsDjSet": "“{{name}}” is now a DJ set series.",
       "makePublic": "Make public",
       "makePrivate": "Make private",
       "deleting": "Deleting…",

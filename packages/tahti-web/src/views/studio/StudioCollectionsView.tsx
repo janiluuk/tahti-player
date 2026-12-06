@@ -727,6 +727,7 @@ export function StudioCollectionsView() {
                                   ...row,
                                   visibility: next.visibility,
                                   isPublic: next.isPublic,
+                                  style: next.style ?? row.style,
                                 }
                               : row,
                           ),
