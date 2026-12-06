@@ -43,6 +43,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     version: '0.0.567',
     sections: [
       {
+        id: 'listen',
+        label: 'Listen',
+        highlights: [
+          'The radio calendar and other signed-in pages keep loading after you have been away a while, and in the desktop app, instead of showing “Could not load bookings”.',
+        ],
+      },
+      {
         id: 'studio',
         label: 'Studio',
         highlights: [
