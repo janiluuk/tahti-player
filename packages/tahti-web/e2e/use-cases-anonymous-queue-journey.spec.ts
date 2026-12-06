@@ -8,20 +8,21 @@ test('anonymous: queues without playing then opens Show queue', async ({
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/u/northern-lights');
   await acknowledgeGuidelines(page);
-  const row = page
+  const queued = page
     .getByRole('listitem')
     .filter({ has: page.getByRole('heading', { name: 'Archive Session 02' }) })
     .first();
-  await expect(row).toBeVisible();
-  await row.getByRole('button', { name: /^Queue / }).click();
-  await expect(row.getByRole('button', { name: /^In queue/ })).toBeDisabled();
+  await expect(queued).toBeVisible();
+  await queued.getByRole('button', { name: /^Queue / }).click();
+  await expect(
+    queued.getByRole('button', { name: /^In queue/ }),
+  ).toBeDisabled();
 
-  await page.goto('/t/demo-archive-1');
-  await page
-    .getByRole('main')
-    .getByRole('button', { name: 'Play Midnight Broadcast', exact: true })
-    .first()
-    .click();
+  const other = page
+    .getByRole('listitem')
+    .filter({ has: page.getByRole('heading', { name: 'Archive Session 01' }) })
+    .first();
+  await other.getByRole('button', { name: /^Play / }).click();
   await expect(page.getByTestId('now-playing-title')).toBeVisible();
   await page.getByRole('button', { name: /Show queue/i }).click();
   await expect(page.getByTestId('signed-out-queue-popover')).toBeVisible();
