@@ -35,5 +35,8 @@ export const MAIN_SCROLLPORT_SHADOW_ROOM = '-mr-3 pr-3';
  * scrollport clips what the margins pull out.
  */
 export function isFullBleedRoute(pathname: string): boolean {
-  return /^\/(channel|t)\/[^/]+\/?$/.test(pathname);
+  return (
+    /^\/(channel|t)\/[^/]+\/?$/.test(pathname) ||
+    /^\/u\/[^/]+(?:\/c\/[^/]+)?\/?$/.test(pathname)
+  );
 }

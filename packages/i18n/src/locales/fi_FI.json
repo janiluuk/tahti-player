@@ -1159,6 +1159,7 @@
       "empty": "Ei ilmoituksia vielä",
       "needsAcknowledgement": "Vaatii kuittauksen",
       "acknowledge": "Kuittaa",
+      "discardAria": "Hylkää: {{title}}",
       "showOlder": "Näytä vanhemmat",
       "loading": "Ladataan…",
       "eventInvites": "Tapahtumakutsut",

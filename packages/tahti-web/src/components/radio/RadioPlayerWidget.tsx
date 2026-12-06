@@ -112,8 +112,8 @@ export function RadioPlayerWidget({
               }}
             >
               <Tabs
-                listClassName="border-border border-b px-3 pt-2 sm:px-4"
-                panelClassName="max-h-[min(22rem,36dvh)] overflow-y-auto p-3 sm:p-4"
+                listClassName="border-border border-b px-2.5 pt-1.5 sm:px-3"
+                panelClassName="max-h-[min(22rem,36dvh)] overflow-y-auto p-2 sm:p-3"
                 selectedIndex={selectedTabIndex}
                 onChange={onTabChange}
                 items={tabs}

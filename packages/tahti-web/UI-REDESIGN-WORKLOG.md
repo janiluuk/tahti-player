@@ -1,3 +1,10 @@
+## 2026-12-07 — Studio polish batch (0.0.571)
+
+ImportWizard source logos + Google Drive; Tracks stats pills; link page
+full-width + CoverAmbience; notifications menu time + discard X; toast
+close X; notification cover thumbs (imageUrl when API sends it); radio
+widget compact tracks + fullscreen-parity viz menu. Storybook 4×/chunk 45.
+
 ## 2026-12-06 — Waveform playhead + vivid (0.0.566)
 
 Hide start-of-track white cursor; counter-colour playhead while playing;

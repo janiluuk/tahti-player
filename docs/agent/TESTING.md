@@ -205,7 +205,7 @@ manual **Storybook census** workflow (`storybook-census.yml`, workflow_dispatch
 only, non-blocking) runs it on Linux CI, ranks the slowest/failed plays with
 `rank-play-flakes.mjs`, and uploads the CSV plus ranks.
 
-CI shards (~50 files) plus one retry; Chromium launches with
+CI shards (~45 files, four groups) plus one retry; Chromium launches with
 `--disable-dev-shm-usage` (see `packages/storybook/vitest.config.ts`) so small
 `/dev/shm` runners do not kill the renderer mid-run.
 
@@ -215,7 +215,7 @@ CI shards (~50 files) plus one retry; Chromium launches with
 - **`build-player`** ("Build + lint"): size guard, lint, and the API-routes check (tahti-web's API paths against the latest tahti-org OpenAPI export) on every code change; the player / plugin-sdk / hifi builds run only when `player` paths (or Rust) changed. Each step runs even when an earlier one failed, so one run reports them all.
 - Lint and **`test-core`** run only the packages a PR affects and their dependents (`turbo --affected` against the PR base); pushes to master run every package.
 - **`test-web`**: tahti-web's Vitest suite in four shards (`--shard=N/4`), only when `web` paths changed. Workspace packages export their sources, so no build is needed.
-- **`storybook`**: story plays as ten Vitest shards (one Chromium page per shard; past ~100 story files the renderer crashes), run three or four at a time on three runners ("plays 1/3" … "plays 3/3"), only when `storybook` paths changed.
+- **`storybook`**: story plays on four runners ("plays 1/4" … "plays 4/4"), each partitioning the suite with `run-plays.mjs --group n/4 --chunk 45` (fresh Chromium per chunk; past ~100 files in one session the renderer crashes), only when `storybook` paths changed.
 - **`e2e-journeys.yml`**: role / use-case journeys against the built mock bundle (`vite build --mode e2e-mock`, served by `vite preview`) on master push and on pull requests that touch web code, in six Playwright shards ("mock app 1/6" … "6/6"). Separate from the required `CI` gate so beta and Storybook deploys wait only on build + unit tests (a deploy can ship before journeys finish). Which specs run is `JOURNEY_SPEC_GLOBS` in `packages/tahti-web/scripts/e2e-journeys/specs.mjs`; a spec kept out on purpose goes in `MANUAL_SPECS` with its reason, and `split.test.mjs` (normal tahti-web Vitest) fails on a spec in neither. `split.mjs --shard n/6` splits the tests by the per-test durations in the checked-in `timings.json`; refresh it with `node scripts/e2e-journeys/refresh-timings.mjs` (needs `gh`; latest green master run of the journeys workflow) when shards drift apart by more than a minute, and commit it. Each shard uploads its run as `e2e-mock-timings-<n>`, which the refresh reads. On master pushes `web-dist` (in `ci.yml`) builds the production bundle in parallel and the self-hosted beta deploy ships that artifact instead of rebuilding. Playwright Chromium is cached like the Storybook job.
 - **Coverage** (`coverage.yml`) runs on master pushes and by hand only.
 - Shared setup (Node 24, pnpm store cache, frozen install, optional turbo cache) is the composite action `.github/actions/setup`.

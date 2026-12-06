@@ -72,3 +72,28 @@ export const PickAMode: Story = {
     ).toHaveAttribute('aria-checked', 'true');
   },
 };
+
+export const ArrowKeyGrid: Story = {
+  name: 'Arrow keys move across the grid',
+  render: () => <Demo initial="spectrum" />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByTestId('visualizer-mode-trigger'));
+    const menu = await body.findByTestId('visualizer-mode-menu');
+    const ambientGlow = within(menu).getByTestId(
+      'visualizer-scene-ambient-glow',
+    );
+    ambientGlow.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(
+      within(menu).getByTestId('visualizer-scene-ambient-water'),
+    ).toHaveFocus();
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(ambientGlow).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(
+      within(menu).getByRole('menuitemradio', { name: 'Oscilloscope' }),
+    ).toHaveFocus();
+  },
+};

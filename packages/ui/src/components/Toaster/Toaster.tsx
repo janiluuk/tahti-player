@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, type ReactNode } from 'react';
 import { Toaster as SonnerToaster, toast, type ExternalToast } from 'sonner';
 
 import { ButtonAnchor } from '../Button/ButtonLink';
@@ -28,10 +28,8 @@ type NotificationToastOptions = {
   sticky?: boolean;
   actionLabel?: string;
   onAction?: () => void;
-  /** Extra class on the Sonner toast root (tests / sticky layout). */
   className?: string;
-  /** A link beside the action (e.g. the document to read before
-   * acknowledging). Following it leaves the toast up. */
+  icon?: ReactNode;
   link?: { label: string; href: string };
 };
 
@@ -44,6 +42,7 @@ export function showNotificationToast(
     actionLabel,
     onAction,
     className,
+    icon,
     link,
   }: NotificationToastOptions = {},
 ) {
@@ -51,16 +50,13 @@ export function showNotificationToast(
     id,
     description,
     className,
+    icon,
     duration: sticky ? STICKY_TOAST_DURATION : undefined,
-    closeButton: sticky,
-    // Sticky policy toasts sit top-center so they do not cover the queue
-    // pane or Settings modal in the bottom-right.
+    closeButton: true,
     position: sticky ? 'top-center' : undefined,
     ...(actionLabel && onAction
       ? { action: { label: actionLabel, onClick: onAction } }
       : {}),
-    // Sonner renders an element passed as `cancel` as-is, without the
-    // dismiss-on-click its own cancel button has.
     ...(link
       ? {
           cancel: (

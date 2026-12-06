@@ -1,3 +1,36 @@
+## 2026-12-07 — Import wizard logos + Google Drive (fold)
+
+From `import-wizard-source-logos.md` (0.0.571). ImportWizard source step
+shows SourceServiceIcon brand tiles and includes Google Drive (opens the
+existing OAuth/Picker card via ConfigureDialogHost).
+
+## 2026-12-07 — Studio Tracks stats pills (fold)
+
+From `studio-tracks-stats-pills.md` (0.0.570). Library stats on Studio →
+Tracks are Badge pills (`sounds-stats-pills`) in the panel top-right; filter
+clicks (public/private/status) kept.
+
+## 2026-12-07 — Link page full width + ambience (fold)
+
+From `link-page-fullwidth-ambience.md` (0.0.569). Apex `/u/$username` link
+page drops the narrow `max-w-md` column (content up to `max-w-3xl`), paints
+full-bleed, and shows a subtle CoverAmbience glow + coverWash from the
+avatar. Studio preview stays narrow with no wash. `/u/` (+ collection)
+join `isFullBleedRoute`.
+
+## 2026-12-07 — Notifications menu time + discard X (fold)
+
+From `notifications-menu-time-x.md` (0.0.568). Top-nav notifications menu
+shows ListingDate (humanized relative time) on each row and a small discard X
+that removes the notice (sticky unread is acknowledged first so the API
+allows DELETE).
+
+## 2026-12-07 — Toast close X (fold)
+
+From `toast-close-x.md` (0.0.567). Web notification toasts always show a
+small corner close control (styled for unstyled Sonner), including ordinary
+inbox toasts that previously hid the X.
+
 ## 2026-12-06 — Waveform playhead + vivid bars (fold)
 
 From `waveform-playhead-vivid.md` (0.0.566). Library waveforms hide the

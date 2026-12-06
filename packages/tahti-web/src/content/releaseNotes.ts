@@ -40,12 +40,16 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.566',
+    version: '0.0.571',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'The Tahti Radio player lists upcoming and recent tracks more tightly, and the same waveform button as the full-screen player lets you turn the backdrop off or pick another look — remembered for that station.',
+          'Track and release notices in the inbox, account menu and toast pop-ups show the cover art beside the text, so you can recognise the music at a glance.',
+          'The notifications menu shows when each notice arrived and a small X to clear it, and toast pop-ups always offer a corner close control so you can dismiss them without waiting.',
+          'An artist’s short link page uses the full screen width with a soft glow from their avatar, so the page feels like a proper profile instead of a narrow card.',
           'Chat opens full screen on the Tahti Selects community room, with tabs for other active channel chats and a quiet count of new messages on each.',
           'Listen puts Independent music, live at the top until you open a link from it (closing only hides it for this visit), parks the other radio stations under the Tahti Radio player, and when another station with track names is on, Just played and Up next show that station’s history and programme instead of Tahti Radio’s Selects rotation.',
           'For artists opens with “Striimaa, julkaise, ansaitse suoraan faneiltasi, pysy yhteydessä” (and the same four beats in English), so the pitch matches streaming, publishing, earning and staying in touch.',
@@ -202,6 +206,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Import from Tracks or Upload shows each source with its official logo, and Google Drive sits alongside SoundCloud, hearthis.at, Spotify and Mixcloud so you can pick audio files from Drive without hunting Settings.',
+          'Studio → Tracks shows your library totals as small pills in the top-right of the panel — how many tracks, how long they run, and how many are public, private, ready or still processing — so you can skim the catalogue without scrolling the list.',
           'Your Tracks list is calmer: the length sits under the genre, a pill shows only for private or failed tracks, next to the upload date, and a track still processing just says so in its waveform, so each row takes less space.',
           'While a track is still processing, Studio says it in your language (Käsitellään in Finnish) on the Tracks list and the sound page, instead of leaving English Processing.',
           'A track’s Studio page no longer shows a Public pill among its buttons; only a private track gets a Private pill, next to its type under the title, where you notice it.',

@@ -94,4 +94,30 @@ describe('notificationInboxStore', () => {
     expect(state.unreadCount).toBe(4);
     expect(state.hasMore).toBe(false);
   });
+
+  it('discards a notification and drops the unread count', async () => {
+    vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(
+        respond({
+          notifications: [
+            notification('a', 1),
+            { ...notification('sticky', 2), sticky: true },
+          ],
+          unreadCount: 2,
+          hasMore: false,
+        }),
+      )
+      .mockImplementation(() => new Response(null, { status: 204 }));
+
+    await useNotificationInboxStore.getState().load({ toastNew: false });
+    await useNotificationInboxStore.getState().discard('a');
+    expect(useNotificationInboxStore.getState().items.map((n) => n.id)).toEqual(
+      ['sticky'],
+    );
+    expect(useNotificationInboxStore.getState().unreadCount).toBe(1);
+
+    await useNotificationInboxStore.getState().discard('sticky');
+    expect(useNotificationInboxStore.getState().items).toEqual([]);
+    expect(useNotificationInboxStore.getState().unreadCount).toBe(0);
+  });
 });

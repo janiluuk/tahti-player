@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { PublicProfile } from '@tahti-web/api/types';
 import { LinkPageView } from '@tahti-web/views/link-page/LinkPageView';
+import { expect, within } from 'storybook/test';
 
+import { AVATAR_GIF } from './_fixtures/artist';
 import { withTahtiRouter } from './_lib/decorators';
 
 const profile: PublicProfile = {
@@ -10,7 +12,7 @@ const profile: PublicProfile = {
     displayName: 'Yaniho',
     bio: 'Hobbyist DJ, Producer & Organizer from Helsinki.',
     fullBio: null,
-    avatarUrl: null,
+    avatarUrl: AVATAR_GIF,
     defaultLocation: 'Helsinki, Finland',
     countryCode: 'FI',
     socialLinks: {
@@ -77,7 +79,7 @@ const meta = {
   title: 'Tahti/Artist/LinkPageView',
   component: LinkPageView,
   decorators: [withTahtiRouter('/u/yaniho')],
-  parameters: { layout: 'padded' },
+  parameters: { layout: 'fullscreen' },
   args: {
     profile,
     loading: false,
@@ -89,8 +91,26 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Ready: Story = {};
+/** Full-width apex link page with a soft wash from the avatar. */
+export const Ready: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const page = await canvas.findByTestId('link-page');
+    await expect(page.className).not.toContain('max-w-md');
+    await expect(canvas.getByTestId('cover-ambience')).toBeVisible();
+  },
+};
 
 export const Loading: Story = {
   args: { profile: null, loading: true },
+};
+
+export const StudioPreview: Story = {
+  args: { preview: true },
+  parameters: { layout: 'padded' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await canvas.findByTestId('link-page');
+    await expect(canvas.queryByTestId('cover-ambience')).toBeNull();
+  },
 };

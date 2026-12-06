@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   GuidelinesBanner,
+  resetGuidelinesFirstPaint,
   STICKY_NOTICE_KEY,
 } from '@tahti-web/components/GuidelinesBanner';
 import { useNotificationInboxStore } from '@tahti-web/stores/notificationInboxStore';
@@ -44,6 +45,7 @@ function ResetInbox({ children }: { children: ReactNode }) {
     () => () => {
       useNotificationInboxStore.setState({ items: [], loaded: false });
       localStorage.removeItem(STICKY_NOTICE_KEY);
+      resetGuidelinesFirstPaint(MOCK_USERS.listener.id);
       toast.dismiss(NOTICE.id);
     },
     [],
@@ -53,6 +55,7 @@ function ResetInbox({ children }: { children: ReactNode }) {
 
 export const RememberedAtFirstPaint: Story = {
   render: () => {
+    resetGuidelinesFirstPaint(MOCK_USERS.listener.id);
     useNotificationInboxStore.setState({ items: [], loaded: false });
     localStorage.setItem(
       STICKY_NOTICE_KEY,
@@ -82,6 +85,7 @@ export const RememberedAtFirstPaint: Story = {
 
 export const ArrivesAfterFirstPaint: Story = {
   render: () => {
+    resetGuidelinesFirstPaint(MOCK_USERS.listener.id);
     useNotificationInboxStore.setState({ items: [], loaded: false });
     localStorage.removeItem(STICKY_NOTICE_KEY);
     return (
@@ -100,7 +104,9 @@ export const ArrivesAfterFirstPaint: Story = {
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
     const doc = canvasElement.ownerDocument;
-    const sections = await canvas.findByTestId('listen-sections-stand-in');
+    const sections = await canvas.findByTestId('listen-sections-stand-in', {
+      timeout: 10_000,
+    });
     const topBefore = sections.getBoundingClientRect().top;
 
     // Sonner's list outlives a story; clear leftovers before asserting this one.
@@ -115,9 +121,9 @@ export const ArrivesAfterFirstPaint: Story = {
     });
 
     await step('it shows as a toast and the content stays put', async () => {
-      // Sonner does not put toast.id on the DOM. Use the class from
-      // GuidelinesBanner and wait for data-mounted (opacity 1) instead of
-      // matching body text among leftover toasts from earlier stories.
+      // Sonner portals to document.body. Use the class from GuidelinesBanner
+      // and wait for data-mounted (opacity 1) instead of matching body text
+      // among leftover toasts from earlier stories.
       const toastElement = await waitFor(
         () => {
           const element = doc.querySelector<HTMLElement>(
