@@ -50,4 +50,21 @@ describe('WhatIsItView', () => {
       screen.getAllByRole('link', { name: 'Join Tahti' })[0],
     ).toBeVisible();
   });
+  it('maps each broken-streaming problem to what Tahti does instead', async () => {
+    await renderView();
+
+    expect(
+      screen.getByRole('heading', {
+        name: 'It’s not just you: music streaming is broken.',
+        level: 2,
+      }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole('heading', { name: 'Fake features', level: 3 }),
+    ).toBeVisible();
+    expect(screen.getByText(/Crediting someone links to them/)).toBeVisible();
+    expect(
+      screen.getByRole('link', { name: /Music Streaming Is Broken Now/ }),
+    ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=plleJ0Zv0Ww');
+  });
 });

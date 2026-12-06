@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'What is Tahti now opens with why it exists: each way streaming fails independent artists (bought plays, sabotage takedowns, claim traps, fake features, uploads to your profile, AI clones, no one to talk to) next to what Tahti does instead, so you can see in a minute why your music is safer here.',
           'Release pages use the full width of the screen on a laptop, and beta artists get a different layout per release (split, classic, immersive or editorial) so browsing their catalogue does not feel like the same page with a new cover.',
           'FinnRadio shows the track that is on, the same way Radio Helsinki does, so the player title is the song instead of only the station name.',
           'Community chat has its own sidebar tab, so you can open the chat hub without hunting through Help or a channel page.',
