@@ -5,7 +5,7 @@ test('an event opened from a row steps to the next and previous event of that ro
 }) => {
   await page.goto('/discover?tab=events');
   const row = page.getByTestId('discover-events-list');
-  const headings = row.getByRole('heading', { level: 3 });
+  const headings = row.getByRole('heading', { level: 2 });
   await expect(headings.first()).toBeVisible();
   const titles = (await headings.allTextContents()).map((title) =>
     title.trim(),

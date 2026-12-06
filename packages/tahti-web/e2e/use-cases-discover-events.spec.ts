@@ -40,7 +40,7 @@ test('Discover → Events lists the events once, soonest first', async ({
   expect(times.every((time) => !Number.isNaN(time))).toBe(true);
   expect(times).toEqual([...times].sort((a, b) => a - b));
 
-  const first = list.getByRole('heading', { level: 3 }).first();
+  const first = list.getByRole('heading', { level: 2 }).first();
   const name = (await first.textContent())!.trim();
   await first.getByRole('link').click();
   await expect(page).toHaveURL(/\/events\/[^/?]+/);

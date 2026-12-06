@@ -56,7 +56,7 @@ export function DiscoverEventCard({
         ) : null}
       </div>
       <div className="flex min-w-0 flex-col gap-1 p-3 text-sm">
-        <h3 className="line-clamp-2 text-base font-semibold">
+        <h2 className="line-clamp-2 text-base font-semibold">
           <Link
             to="/events/$eventId"
             params={{ eventId: event.id }}
@@ -65,7 +65,7 @@ export function DiscoverEventCard({
           >
             {event.title}
           </Link>
-        </h3>
+        </h2>
         <p className="text-foreground-secondary truncate text-xs">
           {eventHostLabel(event)}
         </p>

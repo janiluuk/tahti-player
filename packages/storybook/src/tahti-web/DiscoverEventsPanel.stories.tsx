@@ -69,7 +69,7 @@ export const EventsListedOnce: Story = {
     const list = await canvas.findByTestId('discover-events-list');
     await expect(canvas.queryByTestId('discover-next-events')).toBeNull();
     const titles = within(list)
-      .getAllByRole('heading', { level: 3 })
+      .getAllByRole('heading', { level: 2 })
       .map((node) => node.textContent);
     await expect(titles[0]).toBe('Album release show');
     await expect(titles[1]).toBe('Aurora Drift b2b Northern Lights');
