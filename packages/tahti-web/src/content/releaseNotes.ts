@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.525',
+    version: '0.0.526',
     sections: [
       {
         id: 'listen',
@@ -190,11 +190,12 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'Themes is colourful again: Dracula, Nord, Solarized, Everforest, Cotton Candy, YoRHa and the rest of the community palettes sit beside Tahti Blue and Gruvbox, so you can pick a look that matches your mood instead of a short dull list.',
           'Signing in on an artist page (yourname.tahti.live) stays on that site only, so a stolen cookie from one hostname cannot open your session on another. You may need to sign in once more on those pages after this update.',
           'Settings → Playback is split into tabs: Output, Queue, Player and Radio, so volume, shuffle, the full-screen title animation and your radio stations each have their own place instead of one long page.',
           'Status pills (Verified, Scheduled, Live and the rest) are easy to read in every theme, including Gruvbox light: a soft tint of the colour with darker text and a matching outline, instead of dark text on a strong colour.',
           'Buttons are easier to read on the default Gruvbox theme: light-cream text on a deeper orange instead of black on orange. Only the main action on a screen stands out in orange; everyday actions like copy, play in a feed, approve in a list or close use the calmer secondary style. Buttons on artist and channel headers now take their colours from the header itself, so they stay readable on any backdrop.',
-          'App preferences are easier to scan: General holds language and the full-screen title animation, Themes offers light or dark with a shorter palette list, and Add-ons opens straight on available choices when nothing is installed. Web Playback no longer lists desktop-only controls.',
+          'App preferences are easier to scan: General holds language and the full-screen title animation, Themes offers light or dark plus the community palettes, and Add-ons opens straight on available choices when nothing is installed. Web Playback no longer lists desktop-only controls.',
           'Settings → Security is one page: change your password or email from a small edit button that opens the form in a window, with clear messages when an address looks wrong or the new password matches the old one. Two-factor authentication sits on the same page, and while it is off a friendly note suggests turning it on.',
           'Settings → Appearance is quieter: explanations sit behind a small question-mark icon. What visitors see on your profile (counts, connections, top lists, comments) moved to Studio → Profile → Visibility, and sub-pages have a round back arrow instead of a text link.',
           'Settings → Account is easier to read at a glance: your subscriptions and purchases share one tab with totals on top, each subscription shows a coloured status, and Storage shows used and free space as a ring chart.',
