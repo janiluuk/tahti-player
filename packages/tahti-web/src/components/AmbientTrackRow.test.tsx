@@ -122,6 +122,24 @@ describe('AmbientTrackRow', () => {
     ).toHaveAttribute('aria-valuetext', '0:50 of 1:40');
   });
 
+  it('can show the length under the genre pill instead of on the cover', () => {
+    render(
+      <AmbientTrackRow
+        trackId="t-meta"
+        title="Studio sketch"
+        artist="You"
+        genreLabel="ambient"
+        durationLabel="3:34"
+        durationInMeta
+        ambientRgb={null}
+      />,
+    );
+    expect(screen.getByTestId('ambient-track-meta-duration')).toHaveTextContent(
+      '3:34',
+    );
+    expect(screen.getAllByText('3:34')).toHaveLength(1);
+  });
+
   it('shows the genre pill, duration and public totals', () => {
     render(
       <AmbientTrackRow

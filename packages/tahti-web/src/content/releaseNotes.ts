@@ -202,6 +202,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Your Tracks list is calmer: the length sits under the genre, a pill shows only for private or failed tracks, next to the upload date, and a track still processing just says so in its waveform, so each row takes less space.',
           'While a track is still processing, Studio says it in your language (Käsitellään in Finnish) on the Tracks list and the sound page, instead of leaving English Processing.',
           'A track’s Studio page no longer shows a Public pill among its buttons; only a private track gets a Private pill, next to its type under the title, where you notice it.',
           'A playlist named like a set (“Sets”, “2026 sets”) gets a Mark as DJ set series choice in its ⋮ menu, so your recorded gigs move to the DJ sets tab in one click.',

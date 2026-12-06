@@ -91,7 +91,8 @@ function isProcessingSound(item: StudioSound): boolean {
   );
 }
 
-/** Coloured pill for a track's state: processing, failed, or its visibility. */
+/** Pill for a track that needs a second look: still processing, failed or
+ * private. A public, ready track gets none. */
 export function SoundStatusPill({ item }: { item: StudioSound }) {
   const { t } = useTranslation(['web', 'studio']);
   if (isProcessingSound(item)) {
@@ -120,16 +121,17 @@ export function SoundStatusPill({ item }: { item: StudioSound }) {
     );
   }
   const isPublic = item.isPublic ?? item.visibility === 'PUBLIC';
+  if (isPublic) {
+    return null;
+  }
   return (
     <Badge
       variant="pill"
-      color={isPublic ? 'green' : 'secondary'}
+      color="secondary"
       data-testid="sound-status-pill"
-      data-status={isPublic ? 'public' : 'private'}
+      data-status="private"
     >
-      {isPublic
-        ? t('studio:library.visibilityPublic')
-        : t('studio:library.statusPrivate')}
+      {t('studio:library.statusPrivate')}
     </Badge>
   );
 }
@@ -145,26 +147,18 @@ export function SoundStatusLine({
   const { t } = useTranslation(['web', 'studio']);
   const failed = item.status === 'ERROR';
   const uploaded = showUploaded ? formatUploadDate(item.createdAt) : null;
-  // A ready track needs no status word; only the exceptions are spelled out.
-  const status = isProcessingSound(item)
-    ? t('studio:library.processing')
-    : failed
-      ? t('studio:library.processingFailed')
-      : '';
   const line = leadingCapital(
     [
-      status,
-      uploaded
-        ? status
-          ? t('studio:library.uploadedOn', { date: uploaded })
-          : t('studio:library.uploadedOnLead', { date: uploaded })
-        : '',
+      uploaded ? t('studio:library.uploadedOnLead', { date: uploaded }) : '',
       soundStatusExtras(item, t),
     ].join(''),
   );
   return (
     <>
-      <p className="text-foreground-secondary text-xs">{line}</p>
+      <div className="flex flex-wrap items-center gap-2">
+        <p className="text-foreground-secondary text-xs">{line}</p>
+        {isProcessingSound(item) ? null : <SoundStatusPill item={item} />}
+      </div>
       {failed && item.processingError ? (
         <InlineError textSize="xs" announce={false}>
           {item.processingError}
@@ -302,7 +296,7 @@ function toHostedListItem(
 
   const titleNode: ReactNode = <SoundTitle item={item} />;
   const stats = soundRowStats(item);
-  const belowTitle: ReactNode = (
+  const statusLine: ReactNode = (
     <SoundStatusWithRetry
       item={item}
       retry={retry}
@@ -316,13 +310,12 @@ function toHostedListItem(
     trackId: playerId,
     title: item.title,
     titleNode,
-    belowTitle,
-    statusBadge: <SoundStatusPill item={item} />,
     artist: item.artistName?.trim() || 'You',
     coverUrl: item.bannerUrl,
     genreLabel: item.genre ?? undefined,
     durationLabel:
       item.durationSec != null ? formatDuration(item.durationSec) : undefined,
+    durationInMeta: true,
     durationSec: item.durationSec ?? null,
     stats,
     statsVariant: 'pills',
@@ -340,7 +333,12 @@ function toHostedListItem(
           }
           togglePlayItem(item.id, item.title);
         },
-    actions: <SoundRowActions item={item} state={state} />,
+    actions: (
+      <div className="flex w-full min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
+        <SoundRowActions item={item} state={state} />
+        <div className="min-w-0">{statusLine}</div>
+      </div>
+    ),
   };
 }
 

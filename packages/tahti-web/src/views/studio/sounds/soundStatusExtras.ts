@@ -12,23 +12,6 @@ export function soundStatusExtras(
   if (isPinned(item)) {
     parts.push(t('studio:library.soundPinned'));
   }
-  if (item.durationSec != null) {
-    const totalMinutes = Math.round(item.durationSec / 60);
-    parts.push(
-      totalMinutes >= 60
-        ? t('studio:library.soundDurationHours', {
-            hours: Math.floor(totalMinutes / 60),
-            minutes: totalMinutes % 60,
-          })
-        : t('studio:library.soundDurationMin', { minutes: totalMinutes }),
-    );
-  }
-  if (item.genre) {
-    parts.push(`, ${item.genre}`);
-  }
-  if (item.isPublic === false) {
-    parts.push(t('studio:library.soundPrivate'));
-  }
   if (item.downloadsEnabled === false) {
     parts.push(t('studio:library.soundDownloadsOff'));
   }
