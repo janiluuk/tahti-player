@@ -1991,5 +1991,17 @@
     "stillListening": "{{percent}} % still listening",
     "percentOfTrack": "% of the track",
     "rangeToday": "Today"
+  },
+  "referrerSources": {
+    "whereListenersCameFrom": "Where listeners came from",
+    "referringSites": "Referring sites",
+    "referringPages": "Referring pages",
+    "groupBy": "Group referring sources",
+    "sites": "Sites",
+    "pages": "Pages"
+  },
+  "referrerSourcesLabels": {
+    "theSiteAListenerWas": "The site a listener was on before they opened Tahti, by listens in this period. Direct means no referring site: a typed address, a bookmark, an app or a shared link opened from a chat. Sites with fewer than {{minBucket}} listens are grouped as Other sites.",
+    "thePageAListenerWas": "The page a listener was on before they opened Tahti, by listens in this period. Direct means no referring page. Pages with fewer than {{minBucket}} listens are grouped as Other pages."
   }
 }

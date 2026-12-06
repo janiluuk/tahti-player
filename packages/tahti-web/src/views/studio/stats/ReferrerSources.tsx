@@ -26,7 +26,7 @@ export function ReferrerSources({
 }: {
   window: Omit<StatsAudienceWindow, 'includeBots'>;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [mode, setMode] = useState<ReferrerMode>('host');
   const [sources, setSources] = useState<StatsAudience | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(
@@ -63,18 +63,18 @@ export function ReferrerSources({
 
   return (
     <StudioPanel
-      title={t('referrerSources.whereListenersCameFrom')}
+      title={t('studio:referrerSources.whereListenersCameFrom')}
       description={
         mode === 'url'
-          ? t('referrerSourcesLabels.thePageAListenerWas', { minBucket })
-          : t('referrerSourcesLabels.theSiteAListenerWas', { minBucket })
+          ? t('studio:referrerSourcesLabels.thePageAListenerWas', { minBucket })
+          : t('studio:referrerSourcesLabels.theSiteAListenerWas', { minBucket })
       }
       action={
         <SegmentedControl
-          aria-label={t('referrerSources.groupBy')}
+          aria-label={t('studio:referrerSources.groupBy')}
           options={[
-            { id: 'host', label: t('referrerSources.sites') },
-            { id: 'url', label: t('referrerSources.pages') },
+            { id: 'host', label: t('studio:referrerSources.sites') },
+            { id: 'url', label: t('studio:referrerSources.pages') },
           ]}
           value={mode}
           onChange={setMode}
@@ -93,8 +93,8 @@ export function ReferrerSources({
           data-testid="stats-referrers"
           aria-label={
             mode === 'url'
-              ? t('referrerSources.referringPages')
-              : t('referrerSources.referringSites')
+              ? t('studio:referrerSources.referringPages')
+              : t('studio:referrerSources.referringSites')
           }
           emptyLabel={t('studioStringsBatch37.sourcesFillIn')}
           items={items.map((item) => {
