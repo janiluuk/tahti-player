@@ -10,6 +10,7 @@ export * from './admin/admin-community-stats';
 export * from './admin/admin-content-reports';
 export * from './admin/admin-dashboard';
 export * from './admin/admin-financial';
+export * from './admin/admin-i18n';
 export * from './admin/admin-news';
 export * from './admin/admin-radio';
 export * from './admin/admin-radio-submissions';

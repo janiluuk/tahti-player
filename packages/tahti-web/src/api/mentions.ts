@@ -1,20 +1,10 @@
-import { apiBase } from './http';
 import {
   allowMockFallback,
   isForceMock,
   mockFallbackMeta,
   type FetchMeta,
 } from './mode';
-
-async function requestJson<T>(path: string): Promise<T> {
-  const response = await fetch(`${apiBase()}${path}`, {
-    credentials: 'include',
-  });
-  if (!response.ok) {
-    throw new Error(`${path} → ${response.status}`);
-  }
-  return (await response.json()) as T;
-}
+import { requestJson } from './request-json';
 
 export type MentionUser = {
   username: string;
@@ -49,7 +39,7 @@ export async function searchMentionUsers(query: string): Promise<{
     return { data: users, meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' } };
   }
   try {
-    const data = await requestJson<MentionUser[]>(
+    const { data } = await requestJson<MentionUser[]>(
       `/api/me/users/search?q=${encodeURIComponent(normalized)}`,
     );
     return { data, meta: { source: 'api' } };
@@ -90,7 +80,7 @@ export async function fetchPublicMentions(username: string): Promise<{
     };
   }
   try {
-    const data = await requestJson<PublicMention[]>(
+    const { data } = await requestJson<PublicMention[]>(
       `/api/v1/u/${encodeURIComponent(username)}/mentions`,
     );
     return { data, meta: { source: 'api' } };

@@ -192,13 +192,15 @@ export function StudioSoundsView() {
                   icon: <Music2Icon size={14} />,
                   content: (
                     <div
-                      className="flex flex-col gap-3"
+                      className="flex flex-col gap-4"
                       data-testid="sounds-panel-sounds"
                     >
                       <SoundFilters state={state} />
                       <SoundActiveFilterChips state={state} />
-                      {soundsBody}
-                      {soundsList}
+                      <div className="flex flex-col gap-3">
+                        {soundsBody}
+                        {soundsList}
+                      </div>
                     </div>
                   ),
                 },

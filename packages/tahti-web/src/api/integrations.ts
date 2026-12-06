@@ -3,37 +3,7 @@ import { i18n } from '@tahti-player/i18n';
 import { apiBase } from './http';
 import { mockFixture } from './mock-overrides';
 import { isForceMock } from './mode';
-
-async function requestJson<T>(
-  path: string,
-  init?: RequestInit,
-): Promise<{ data: T; status: number }> {
-  const res = await fetch(`${apiBase()}${path}`, {
-    credentials: 'include',
-    ...init,
-    headers: {
-      Accept: 'application/json',
-      ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
-      ...init?.headers,
-    },
-  });
-  if (!res.ok) {
-    let detail = `${path} → ${res.status}`;
-    try {
-      const body = (await res.json()) as { error?: string; message?: string };
-      if (body.error || body.message) {
-        detail = body.error ?? body.message ?? detail;
-      }
-    } catch {
-      // ignore
-    }
-    throw new Error(detail);
-  }
-  if (res.status === 204) {
-    return { data: undefined as T, status: res.status };
-  }
-  return { data: (await res.json()) as T, status: res.status };
-}
+import { requestJson } from './request-json';
 
 export type IntegrationScope = 'IMPORT' | 'EXPORT' | 'FINGERPRINT' | 'SCROBBLE';
 

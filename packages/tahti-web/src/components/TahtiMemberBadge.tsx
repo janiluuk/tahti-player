@@ -3,7 +3,7 @@ import { CheckIcon } from 'lucide-react';
 import { useTranslation } from '@tahti-player/i18n';
 import { Badge, Tooltip } from '@tahti-player/ui';
 
-/** Check-mark pill beside an artist's name when they are a Tahti ry member;
+/** "Member" pill beside an artist's name when they are a Tahti ry member;
  * the tooltip and accessible name spell it out. */
 export function TahtiMemberBadge({ isMember }: { isMember?: boolean | null }) {
   const { t } = useTranslation('web');
@@ -21,6 +21,7 @@ export function TahtiMemberBadge({ isMember }: { isMember?: boolean | null }) {
         data-testid="tahti-member-badge"
       >
         <CheckIcon size={12} strokeWidth={3} aria-hidden />
+        <span className="ml-1">{t('artistProfile.memberShort')}</span>
       </Badge>
     </Tooltip>
   );

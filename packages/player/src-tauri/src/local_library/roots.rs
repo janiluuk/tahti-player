@@ -364,6 +364,7 @@ pub async fn library_list_roots(app: tauri::AppHandle) -> Result<Vec<LibraryRoot
 #[tauri::command]
 #[specta::specta]
 pub async fn library_add_root(app: tauri::AppHandle) -> Result<Option<RootScanResult>, String> {
+    super::folder_picker::require_desktop_folder_picker()?;
     let dialog_app = app.clone();
     let selected = tauri::async_runtime::spawn_blocking(move || {
         super::folder_picker::blocking_pick_folder(dialog_app.dialog().file())
@@ -422,6 +423,7 @@ pub async fn library_relink_root(
     app: tauri::AppHandle,
     id: String,
 ) -> Result<Option<RelinkRootResult>, String> {
+    super::folder_picker::require_desktop_folder_picker()?;
     let dialog_app = app.clone();
     let selected = tauri::async_runtime::spawn_blocking(move || {
         super::folder_picker::blocking_pick_folder(dialog_app.dialog().file())

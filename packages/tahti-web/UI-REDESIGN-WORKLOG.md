@@ -18,6 +18,28 @@ Storage. VIEW-CATALOG FilterChips sweep rows marked done.
 Studio Sounds syncs search/genre to the URL. Trending can Show more past the
 first dozen. Venues directory filters locally. Deferred product DECISIONS
 recorded; anonymous queue e2e covers Show queue.
+## 2026-12-06 — Next 50f batch 2: become-artist, raw-fetch, folder-picker (0.0.534)
+
+Settings → Account offers Become an artist for listeners. Seven API modules
+share `requestJson` (allowlist shrink). Android/iOS folder pick surfaces an
+i18n toast. Release-notes lint is a required CI step; deploy-vimage can pass
+prefer-tokens flags without flipping them.
+
+## 2026-12-06 — Channel catalog parity + Next 50f docs (0.0.533)
+
+Profile-track fallback when channel items are not playable; empty release /
+playlist / upcoming blocks stay hidden; Member badge text. Auth cookie cutover
+doc + Help / SR / queue checklists. Next 50f map updated.
+
+## 2026-12-06 — Channel empty blocks + Member pill (0.0.532)
+
+Hide empty Releases / playlists / upcoming shows on public channel pages; Member badge shows “Member” / “Jäsen”. Next 50f batch map opened.
+
+## 2026-12-06 — Studio Tracks filter bar + taller waveforms (0.0.531)
+
+Studio → Tracks: types move into a multiselect dropdown (default all), the
+pinned counter leaves the toolbar, filters sit in one bordered bar, and the
+large row density uses taller waveforms. MultiSelectMenuButton added to UI.
 
 ## 2026-12-06 — Simple Join: listener default + verify poll (0.0.531)
 

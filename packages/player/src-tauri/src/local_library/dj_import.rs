@@ -130,6 +130,9 @@ pub async fn library_dj_pick(
     app: tauri::AppHandle,
     format: DjFormat,
 ) -> Result<Option<String>, String> {
+    if matches!(format, DjFormat::Serato | DjFormat::Engine) {
+        super::folder_picker::require_desktop_folder_picker()?;
+    }
     let dialog_app = app.clone();
     let picked = tauri::async_runtime::spawn_blocking(move || {
         let dialog = dialog_app.dialog().file();

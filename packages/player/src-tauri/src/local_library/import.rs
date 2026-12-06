@@ -368,6 +368,7 @@ pub async fn library_import(app: tauri::AppHandle) -> Result<ImportResult, Strin
 #[tauri::command]
 #[specta::specta]
 pub async fn library_import_folder(app: tauri::AppHandle) -> Result<ImportResult, String> {
+    super::folder_picker::require_desktop_folder_picker()?;
     let dialog_app = app.clone();
     let selected = tauri::async_runtime::spawn_blocking(move || {
         super::folder_picker::blocking_pick_folder(dialog_app.dialog().file())
