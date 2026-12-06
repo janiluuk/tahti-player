@@ -62,7 +62,7 @@ async function openRadioBrowserStations(page: Page): Promise<{
     has: page.getByRole('heading', { name: 'Add-ons' }),
   });
   await expect(
-    settings.getByRole('heading', { name: 'Add-ons' }),
+    settings.getByRole('heading', { name: 'Add-ons', exact: true }).first(),
   ).toBeVisible();
   await expect(
     settings.getByRole('heading', { name: /^Radio Browser directory/ }),
