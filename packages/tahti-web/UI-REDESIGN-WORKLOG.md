@@ -1,3 +1,8 @@
+## 2026-12-06 — Discover Events music + source filters (0.0.546)
+
+Music-only default (toggle for all events), calendar source Select, secondary
+filters behind More filters. Search still finds non-music matches.
+
 ## 2026-12-06 — Next 30k: event image shimmer, contrast, android keystore check (0.0.544)
 
 MediaArtwork `loadingPlaceholder` + event Skeleton shimmer; light-mode LogViewer /

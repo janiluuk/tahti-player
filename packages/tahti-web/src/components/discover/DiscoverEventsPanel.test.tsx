@@ -121,7 +121,15 @@ const renderPanel = (props: Parameters<typeof DiscoverEventsPanel>[0] = {}) =>
     { paths: ['/events/$eventId', '/events/new'] },
   );
 
+async function openMoreFilters() {
+  const button = screen.getByTestId('discover-events-more-filters');
+  if (button.getAttribute('aria-expanded') !== 'true') {
+    await userEvent.click(button);
+  }
+}
+
 async function choose(select: string, option: string) {
+  await openMoreFilters();
   await userEvent.click(screen.getByRole('button', { name: select }));
   await userEvent.click(await screen.findByRole('option', { name: option }));
 }
@@ -145,21 +153,16 @@ describe('DiscoverEventsPanel', () => {
     const { container } = await renderPanel();
     expect(await screen.findByText('Rooftop closing set')).toBeTruthy();
     expect(lastWindow()).toEqual({ from: TODAY, to: TODAY + 92 * DAY });
-    expect(cardTitles()).toEqual([
-      'Garage jam',
-      'Club night',
-      'Rooftop closing set',
-    ]);
+    expect(cardTitles()).toEqual(['Club night', 'Rooftop closing set']);
+    expect(screen.queryByText('Garage jam')).toBeNull();
     expect(
       screen.getByRole('link', { name: 'Rooftop closing set' }),
     ).toHaveAttribute('href', '/events/evt-a');
     expect(screen.getByText('Kaiku, Helsinki')).toBeTruthy();
-    expect(screen.getByText('Garage, Tampere')).toBeTruthy();
     const images = [...container.querySelectorAll('img')].map((img) =>
       img.getAttribute('src'),
     );
     expect(images).toEqual([
-      '/artwork/evt-b.webp',
       '/artwork/evt-c.webp',
       'https://media.example/banner.jpg',
     ]);
@@ -190,13 +193,17 @@ describe('DiscoverEventsPanel', () => {
     serve([rooftop]);
     await renderPanel();
     await screen.findByText('Rooftop closing set');
-    serve([row('old-1', 'Spring rave', 2), row('old-2', 'Summer opener', 8)]);
+    serve([
+      row('old-1', 'Spring rave', 2),
+      row('old-2', 'Summer club opener', 8),
+    ]);
+    await openMoreFilters();
     await act(async () => {
       fireEvent.click(screen.getByRole('switch', { name: 'Past events' }));
     });
-    expect(await screen.findByText('Summer opener')).toBeTruthy();
+    expect(await screen.findByText('Summer club opener')).toBeTruthy();
     expect(lastWindow()).toEqual({ from: TODAY - 92 * DAY, to: TODAY });
-    expect(cardTitles()).toEqual(['Summer opener', 'Spring rave']);
+    expect(cardTitles()).toEqual(['Summer club opener', 'Spring rave']);
     for (const card of screen.getAllByTestId('discover-event-card')) {
       expect(card).toHaveAttribute('data-past', 'true');
       expect(within(card).getByText('Past')).toBeTruthy();
@@ -208,6 +215,7 @@ describe('DiscoverEventsPanel', () => {
     serve([rooftop, garage, club]);
     await renderPanel();
     await screen.findByText('Rooftop closing set');
+    await openMoreFilters();
     await userEvent.click(screen.getByRole('button', { name: 'Venue' }));
     expect(optionLabels()).toEqual([
       'All venues',
@@ -232,7 +240,7 @@ describe('DiscoverEventsPanel', () => {
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search events' }), {
       target: { value: 'basement' },
     });
-    expect(cardTitles()).toHaveLength(3);
+    expect(cardTitles()).toHaveLength(2);
     await waitFor(() => expect(cardTitles()).toEqual(['Garage jam']));
   });
 
@@ -259,7 +267,7 @@ describe('DiscoverEventsPanel', () => {
       await screen.findByText('No events match these filters'),
     ).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
-    expect(cardTitles()).toEqual(['Garage jam', 'Rooftop closing set']);
+    expect(cardTitles()).toEqual(['Rooftop closing set']);
     expect(
       screen.getByRole('searchbox', { name: 'Search events' }),
     ).toHaveValue('');
@@ -321,6 +329,7 @@ describe('DiscoverEventsPanel', () => {
     expect(
       vi.mocked(fetchEventCalendar).mock.calls.map(([params]) => params.hosted),
     ).toEqual(['artists', 'listings']);
+    await openMoreFilters();
     await act(async () => {
       fireEvent.click(screen.getByRole('radio', { name: 'Tahti artists' }));
     });
