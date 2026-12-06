@@ -17,7 +17,7 @@ export function PressKitPreview({
   images: PressKitImageItem[];
   onEditBio?: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   return (
     <div className="border-border bg-background overflow-hidden rounded-xl border shadow-lg">
       <div className="via-primary/30 relative min-h-48 overflow-hidden bg-gradient-to-br from-black/80 to-black/80 p-5 text-white sm:min-h-56">
@@ -65,7 +65,7 @@ export function PressKitPreview({
         ) : null}
         {images.length === 0 ? (
           <p className="text-foreground-secondary text-xs">
-            {t('pressKitPreviewText.addAtLeastOneIncluded')}
+            {t('studio:pressKitPreviewText.addAtLeastOneIncluded')}
           </p>
         ) : null}
       </div>

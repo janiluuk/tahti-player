@@ -1866,5 +1866,37 @@
     "programmeTitle": "Channel program",
     "programmeHint": "What your channel plays automatically when you are not live is set in Channel settings.",
     "openProgramme": "Open the channel program"
+  },
+  "pressKit": {
+    "downloadZip": "Download ZIP",
+    "yourPressKitIsEmpty": "Your press kit is empty. Add a bio and at least one photo to enable the download.",
+    "includeInPressKit": "Include in press kit",
+    "pressKitStory": "Press kit story",
+    "aConciseIntroductionForPromoters": "A concise introduction for promoters, venues, and journalists.",
+    "shortBio": "Short bio",
+    "saveBio": "Save bio",
+    "photos": "Photos",
+    "dropInHighResolutionPromotional": "Drop in high-resolution promotional photos. Drag to reorder them; the first included photo leads the preview and download.",
+    "photoTitleOrCredit": "Photo title or credit",
+    "pressKitPreview": "Press kit preview",
+    "whatAPromoterSeesWhen": "What a promoter sees when opening your press kit."
+  },
+  "pressKitSectionBatch32": {
+    "choosePhotos": "Choose photos",
+    "readyToUpload": "Ready to upload",
+    "photosInKit": "{{selected}} of {{max}} photos in the press kit · choosing another drops the oldest choice",
+    "imageFallback": "image {{position}}",
+    "includeImage": "Include {{name}} in press kit",
+    "artistFallback": "Artist"
+  },
+  "pressKitSectionLabels": {
+    "jpegPngOrWebpUp": "JPEG, PNG, or WebP · up to {{MAX_PRESS_KIT_IMAGES}} photos",
+    "removeImagelabel": "Remove {{imageLabel}}"
+  },
+  "pressKitSectionFields": {
+    "dropPressKitPhotosHere": "Drop press-kit photos here"
+  },
+  "pressKitPreviewText": {
+    "addAtLeastOneIncluded": "Add at least one included image to complete the preview."
   }
 }

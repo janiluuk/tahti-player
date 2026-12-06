@@ -20,13 +20,13 @@ import {
 } from '../../../api/artist-settings';
 import { PageError } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
-import { webT } from '../../../lib/webT';
+import { studioT } from '../../../lib/webT';
 import { ACCEPTED_IMAGES } from './constants';
 import { PressKitPreview } from './PressKitPreview';
 import type { PressKitState } from './usePressKit';
 
 export function PressKitSection({ kit }: { kit: PressKitState }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const bioRef = useRef<HTMLTextAreaElement>(null);
   const {
     user,
@@ -51,8 +51,8 @@ export function PressKitSection({ kit }: { kit: PressKitState }) {
   return (
     <>
       <StudioPanel
-        title={t('pressKit.pressKitStory')}
-        help={t('pressKit.aConciseIntroductionForPromoters')}
+        title={t('studio:pressKit.pressKitStory')}
+        help={t('studio:pressKit.aConciseIntroductionForPromoters')}
       >
         {pressKitError ? (
           <PageError
@@ -71,7 +71,7 @@ export function PressKitSection({ kit }: { kit: PressKitState }) {
           <Textarea
             ref={bioRef}
             submitOnModEnter
-            label={t('pressKit.shortBio')}
+            label={t('studio:pressKit.shortBio')}
             fieldClassName={pressKitError ? 'hidden' : undefined}
             tone="secondary"
             rows={5}
@@ -94,32 +94,32 @@ export function PressKitSection({ kit }: { kit: PressKitState }) {
                 }
               >
                 <DownloadIcon size={14} aria-hidden className="mr-1.5" />
-                {t('pressKit.downloadZip')}
+                {t('studio:pressKit.downloadZip')}
               </Button>
             ) : null}
             <SaveButton
               disabled={!pressKit}
-              label={t('pressKit.saveBio')}
+              label={t('studio:pressKit.saveBio')}
               type="submit"
             />
           </div>
         </form>
       </StudioPanel>
       <StudioPanel
-        title={t('pressKit.photos')}
-        help={t('pressKit.dropInHighResolutionPromotional')}
+        title={t('studio:pressKit.photos')}
+        help={t('studio:pressKit.dropInHighResolutionPromotional')}
       >
         <FilePicker
           accept={ACCEPTED_IMAGES}
           multiple
           disabled={busy}
           labels={{
-            title: t('pressKitSectionFields.dropPressKitPhotosHere'),
-            description: t('pressKitSectionLabels.jpegPngOrWebpUp', {
+            title: t('studio:pressKitSectionFields.dropPressKitPhotosHere'),
+            description: t('studio:pressKitSectionLabels.jpegPngOrWebpUp', {
               MAX_PRESS_KIT_IMAGES,
             }),
-            browse: t('pressKitSectionBatch32.choosePhotos'),
-            selected: t('pressKitSectionBatch32.readyToUpload'),
+            browse: t('studio:pressKitSectionBatch32.choosePhotos'),
+            selected: t('studio:pressKitSectionBatch32.readyToUpload'),
           }}
           onFiles={(files) => {
             setSelectedGalleryFiles(Array.from(files));
@@ -128,11 +128,11 @@ export function PressKitSection({ kit }: { kit: PressKitState }) {
         />
         {images.length === 0 ? (
           <p className="text-foreground-secondary mt-3 text-sm">
-            {t('pressKit.yourPressKitIsEmpty')}
+            {t('studio:pressKit.yourPressKitIsEmpty')}
           </p>
         ) : (
           <p className="text-foreground-secondary mt-4 mb-3 text-sm">
-            {t('pressKitSectionBatch32.photosInKit', {
+            {t('studio:pressKitSectionBatch32.photosInKit', {
               selected: pressImages.length,
               max: MAX_PRESS_KIT_SELECTED_IMAGES,
             })}
@@ -143,7 +143,7 @@ export function PressKitSection({ kit }: { kit: PressKitState }) {
             {images.map((image) => {
               const imageLabel =
                 image.title?.trim() ||
-                t('pressKitSectionBatch32.imageFallback', {
+                t('studio:pressKitSectionBatch32.imageFallback', {
                   position: image.position + 1,
                 });
               return (
@@ -173,11 +173,11 @@ export function PressKitSection({ kit }: { kit: PressKitState }) {
                   />
                   <div className="flex flex-col gap-2 p-3">
                     <Input
-                      aria-label={webT()('templateText.titleForImage', {
+                      aria-label={studioT()('templateText.titleForImage', {
                         name: image.position + 1,
                       })}
                       value={image.title ?? ''}
-                      placeholder={t('pressKit.photoTitleOrCredit')}
+                      placeholder={t('studio:pressKit.photoTitleOrCredit')}
                       onChange={(event) => {
                         const title = event.target.value;
                         setImages((current) =>
@@ -196,31 +196,40 @@ export function PressKitSection({ kit }: { kit: PressKitState }) {
                     />
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs">
-                        {t('pressKit.includeInPressKit')}
+                        {t('studio:pressKit.includeInPressKit')}
                       </span>
                       <div className="flex items-center gap-2">
                         <Toggle
-                          label={t('pressKitSectionBatch32.includeImage', {
-                            name:
-                              image.title ||
-                              t('pressKitSectionBatch32.imageFallback', {
-                                position: image.position + 1,
-                              }),
-                          })}
+                          label={t(
+                            'studio:pressKitSectionBatch32.includeImage',
+                            {
+                              name:
+                                image.title ||
+                                t(
+                                  'studio:pressKitSectionBatch32.imageFallback',
+                                  {
+                                    position: image.position + 1,
+                                  },
+                                ),
+                            },
+                          )}
                           checked={image.includeInZip}
                           onChange={() => void togglePressKitImage(image)}
                         />
                         <Tooltip
-                          content={t('pressKitSectionLabels.removeImagelabel', {
-                            imageLabel,
-                          })}
+                          content={t(
+                            'studio:pressKitSectionLabels.removeImagelabel',
+                            {
+                              imageLabel,
+                            },
+                          )}
                           side="top"
                         >
                           <Button
                             size="icon-sm"
                             variant="text"
                             aria-label={t(
-                              'pressKitSectionLabels.removeImagelabel',
+                              'studio:pressKitSectionLabels.removeImagelabel',
                               { imageLabel },
                             )}
                             onClick={() => setPendingImageDeleteId(image.id)}
@@ -242,14 +251,14 @@ export function PressKitSection({ kit }: { kit: PressKitState }) {
         )}
       </StudioPanel>
       <StudioPanel
-        title={t('pressKit.pressKitPreview')}
-        help={t('pressKit.whatAPromoterSeesWhen')}
+        title={t('studio:pressKit.pressKitPreview')}
+        help={t('studio:pressKit.whatAPromoterSeesWhen')}
       >
         <PressKitPreview
           displayName={
             profile?.displayName ??
             user?.displayName ??
-            t('pressKitSectionBatch32.artistFallback')
+            t('studio:pressKitSectionBatch32.artistFallback')
           }
           bio={pressKit?.bioShort ?? null}
           images={pressImages}

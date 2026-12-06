@@ -1866,5 +1866,37 @@
     "programmeTitle": "Kanavan ohjelma",
     "programmeHint": "Mitä kanavallasi soi automaattisesti silloin, kun et ole livessä, asetetaan Kanavan asetuksissa.",
     "openProgramme": "Avaa kanavan ohjelma"
+  },
+  "pressKit": {
+    "downloadZip": "Lataa ZIP",
+    "yourPressKitIsEmpty": "Lehdistöpakettisi on tyhjä. Lisää esittely ja vähintään yksi kuva, niin lataus tulee käyttöön.",
+    "includeInPressKit": "Mukaan lehdistöpakettiin",
+    "pressKitStory": "Lehdistöpaketin tarina",
+    "aConciseIntroductionForPromoters": "Tiivis esittely promoottoreille, tapahtumapaikoille ja toimittajille.",
+    "shortBio": "Lyhyt esittely",
+    "saveBio": "Tallenna esittely",
+    "photos": "Kuvat",
+    "dropInHighResolutionPromotional": "Pudota tähän korkearesoluutioisia promokuvia. Järjestä vetämällä; ensimmäinen mukana oleva kuva näkyy esikatselun ja latauksen kärjessä.",
+    "photoTitleOrCredit": "Kuvan nimi tai kuvaaja",
+    "pressKitPreview": "Lehdistöpaketin esikatselu",
+    "whatAPromoterSeesWhen": "Mitä promoottori näkee avatessaan lehdistöpakettisi."
+  },
+  "pressKitSectionBatch32": {
+    "choosePhotos": "Valitse kuvat",
+    "readyToUpload": "Valmiina ladattavaksi",
+    "photosInKit": "{{selected}}/{{max}} kuvaa lehdistöpaketissa · uusi valinta pudottaa vanhimman pois",
+    "imageFallback": "kuva {{position}}",
+    "includeImage": "Ota {{name}} mukaan lehdistöpakettiin",
+    "artistFallback": "Artisti"
+  },
+  "pressKitSectionLabels": {
+    "jpegPngOrWebpUp": "JPEG, PNG tai WebP · enintään {{MAX_PRESS_KIT_IMAGES}} kuvaa",
+    "removeImagelabel": "Poista: {{imageLabel}}"
+  },
+  "pressKitSectionFields": {
+    "dropPressKitPhotosHere": "Pudota pressikitin kuvat tähän"
+  },
+  "pressKitPreviewText": {
+    "addAtLeastOneIncluded": "Lisää vähintään yksi mukaan otettava kuva, jotta esikatselu on valmis."
   }
 }

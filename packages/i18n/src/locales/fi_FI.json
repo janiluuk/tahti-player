@@ -4288,20 +4288,6 @@
       "showType": "Ohjelman tyyppi",
       "visibility": "Näkyvyys"
     },
-    "pressKit": {
-      "downloadZip": "Lataa ZIP",
-      "yourPressKitIsEmpty": "Lehdistöpakettisi on tyhjä. Lisää esittely ja vähintään yksi kuva, niin lataus tulee käyttöön.",
-      "includeInPressKit": "Mukaan lehdistöpakettiin",
-      "pressKitStory": "Lehdistöpaketin tarina",
-      "aConciseIntroductionForPromoters": "Tiivis esittely promoottoreille, tapahtumapaikoille ja toimittajille.",
-      "shortBio": "Lyhyt esittely",
-      "saveBio": "Tallenna esittely",
-      "photos": "Kuvat",
-      "dropInHighResolutionPromotional": "Pudota tähän korkearesoluutioisia promokuvia. Järjestä vetämällä; ensimmäinen mukana oleva kuva näkyy esikatselun ja latauksen kärjessä.",
-      "photoTitleOrCredit": "Kuvan nimi tai kuvaaja",
-      "pressKitPreview": "Lehdistöpaketin esikatselu",
-      "whatAPromoterSeesWhen": "Mitä promoottori näkee avatessaan lehdistöpakettisi."
-    },
     "themeVisualization": {
       "someThemesCanShowA": "Jotkin teemat voivat näyttää hillityn taustan, joka liikkuu musiikin mukana.",
       "backgroundVisualizationSettingsAreNot": "Taustavisualisoinnin asetuksia ei vielä ole tälle teemalle.",
@@ -7161,10 +7147,6 @@
       "couldNotLoadTheYear": "Vuoden {{year}} avustusraporttia ei voitu ladata",
       "noGrantReportIsAvailable": "Vuodelle {{year}} ei ole avustusraporttia."
     },
-    "pressKitSectionLabels": {
-      "jpegPngOrWebpUp": "JPEG, PNG tai WebP · enintään {{MAX_PRESS_KIT_IMAGES}} kuvaa",
-      "removeImagelabel": "Poista: {{imageLabel}}"
-    },
     "tracklistEditorLabels": {
       "removeTitle": "Poista: {{title}}",
       "artistForTitle": "Artisti: ”{{title}}”"
@@ -7826,9 +7808,6 @@
     "artistRepostsText": {
       "reposts": "Uudelleenjaot"
     },
-    "pressKitSectionFields": {
-      "dropPressKitPhotosHere": "Pudota pressikitin kuvat tähän"
-    },
     "motionMeetingLinkControlFields": {
       "noMeeting": "Ei kokousta"
     },
@@ -8082,9 +8061,6 @@
     },
     "legalViewText": {
       "whatIsTahti": "Mikä Tahti on"
-    },
-    "pressKitPreviewText": {
-      "addAtLeastOneIncluded": "Lisää vähintään yksi mukaan otettava kuva, jotta esikatselu on valmis."
     },
     "featureCompareCardText": {
       "legacy": "Vanha",
@@ -10643,14 +10619,6 @@
       "sharedWithFans": "{{name}} jakaa tämän kappaleen fanitilaajilleen.",
       "signInIfYouHaveAccess": "Kirjaudu sisään, jos sinulla on jo pääsy.",
       "moreFrom": "Lisää artistilta {{artist}}"
-    },
-    "pressKitSectionBatch32": {
-      "choosePhotos": "Valitse kuvat",
-      "readyToUpload": "Valmiina ladattavaksi",
-      "photosInKit": "{{selected}}/{{max}} kuvaa lehdistöpaketissa · uusi valinta pudottaa vanhimman pois",
-      "imageFallback": "kuva {{position}}",
-      "includeImage": "Ota {{name}} mukaan lehdistöpakettiin",
-      "artistFallback": "Artisti"
     },
     "gallerySectionBatch32": {
       "chooseImages": "Valitse kuvat",

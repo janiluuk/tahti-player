@@ -4288,20 +4288,6 @@
       "showType": "Show type",
       "visibility": "Visibility"
     },
-    "pressKit": {
-      "downloadZip": "Download ZIP",
-      "yourPressKitIsEmpty": "Your press kit is empty. Add a bio and at least one photo to enable the download.",
-      "includeInPressKit": "Include in press kit",
-      "pressKitStory": "Press kit story",
-      "aConciseIntroductionForPromoters": "A concise introduction for promoters, venues, and journalists.",
-      "shortBio": "Short bio",
-      "saveBio": "Save bio",
-      "photos": "Photos",
-      "dropInHighResolutionPromotional": "Drop in high-resolution promotional photos. Drag to reorder them; the first included photo leads the preview and download.",
-      "photoTitleOrCredit": "Photo title or credit",
-      "pressKitPreview": "Press kit preview",
-      "whatAPromoterSeesWhen": "What a promoter sees when opening your press kit."
-    },
     "themeVisualization": {
       "someThemesCanShowA": "Some themes can show a quiet background that moves with the music.",
       "backgroundVisualizationSettingsAreNot": "Background visualization settings are not available for this theme yet.",
@@ -7161,10 +7147,6 @@
       "couldNotLoadTheYear": "Could not load the {{year}} grant report",
       "noGrantReportIsAvailable": "No grant report is available for {{year}}."
     },
-    "pressKitSectionLabels": {
-      "jpegPngOrWebpUp": "JPEG, PNG, or WebP · up to {{MAX_PRESS_KIT_IMAGES}} photos",
-      "removeImagelabel": "Remove {{imageLabel}}"
-    },
     "tracklistEditorLabels": {
       "removeTitle": "Remove {{title}}",
       "artistForTitle": "Artist for “{{title}}”"
@@ -7826,9 +7808,6 @@
     "artistRepostsText": {
       "reposts": "Reposts"
     },
-    "pressKitSectionFields": {
-      "dropPressKitPhotosHere": "Drop press-kit photos here"
-    },
     "motionMeetingLinkControlFields": {
       "noMeeting": "No meeting"
     },
@@ -8082,9 +8061,6 @@
     },
     "legalViewText": {
       "whatIsTahti": "What is Tahti"
-    },
-    "pressKitPreviewText": {
-      "addAtLeastOneIncluded": "Add at least one included image to complete the preview."
     },
     "featureCompareCardText": {
       "legacy": "Legacy",
@@ -10643,14 +10619,6 @@
       "sharedWithFans": "{{name}} shares this track with their fan subscribers.",
       "signInIfYouHaveAccess": "Sign in to listen if you already have access.",
       "moreFrom": "More from {{artist}}"
-    },
-    "pressKitSectionBatch32": {
-      "choosePhotos": "Choose photos",
-      "readyToUpload": "Ready to upload",
-      "photosInKit": "{{selected}} of {{max}} photos in the press kit · choosing another drops the oldest choice",
-      "imageFallback": "image {{position}}",
-      "includeImage": "Include {{name}} in press kit",
-      "artistFallback": "Artist"
     },
     "gallerySectionBatch32": {
       "chooseImages": "Choose images",
