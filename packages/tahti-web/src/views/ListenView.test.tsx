@@ -293,8 +293,8 @@ describe('ListenView block order', () => {
 
   it('pins Radio and stations above the sortable dashboard for a new listener', async () => {
     await renderListen();
-    expect(screen.getByTestId('radio-view')).toBeTruthy();
-    expect(screen.getByTestId('radio-stations')).toBeTruthy();
+    expect(await screen.findByTestId('radio-view')).toBeTruthy();
+    expect(await screen.findByTestId('radio-stations')).toBeTruthy();
     expect(blockIds()).not.toContain('radio');
     expect(blockIds()[0]).toBe('selects');
   });
@@ -304,7 +304,7 @@ describe('ListenView block order', () => {
       user: { id: 'listener-2', username: 'newcomer' } as AuthUser,
     });
     await renderListen();
-    expect(screen.getByTestId('radio-view')).toBeTruthy();
+    expect(await screen.findByTestId('radio-view')).toBeTruthy();
     expect(blockIds()).not.toContain('radio');
     expect(blockIds()[0]).toBe('selects');
   });
@@ -361,7 +361,7 @@ describe('ListenView block order', () => {
       listenOrder: [],
     });
     await renderListen();
-    expect(screen.getByTestId('radio-view')).toBeTruthy();
+    expect(await screen.findByTestId('radio-view')).toBeTruthy();
     expect(blockIds().slice(0, 2)).toEqual([LATEST_NEWS_BLOCK_ID, 'selects']);
   });
 
