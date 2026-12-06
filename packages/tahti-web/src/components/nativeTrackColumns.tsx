@@ -16,6 +16,7 @@ import {
 import { formatDuration } from '../lib/playableToTrack';
 import { TRACK_COLOR_CSS } from '../lib/trackColors';
 import { webT } from '../lib/webT';
+import { BpmCell } from './desktop-library/BpmCell';
 import { KeyCell } from './desktop-library/KeyCell';
 
 const dash = (value: string | number | null | undefined) =>
@@ -233,9 +234,7 @@ export const NATIVE_TRACK_COLUMNS: CatalogColumn<NativeLibraryTrack>[] = [
           wrapperClassName="inline-flex"
           multiline
         >
-          <span aria-description={BPM_SOURCE_HINT}>
-            {Math.round(track.bpm * 10) / 10}
-          </span>
+          <BpmCell value={track.bpm} hint={BPM_SOURCE_HINT} />
         </Tooltip>
       ) : (
         '—'

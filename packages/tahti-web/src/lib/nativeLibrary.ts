@@ -1,6 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import type { TahtiPlayable } from '../api/types';
+import { useMixReferenceStore } from '../stores/mixReferenceStore';
 import type {
   NativeFacetGroup,
   NativeFacetKind,
@@ -25,6 +26,10 @@ export function playableFromNativeTrack(
   track: NativeLibraryTrack,
   streamUrl: string,
 ): TahtiPlayable {
+  useMixReferenceStore.getState().remember(`local:${track.id}`, {
+    bpm: track.bpm,
+    musicalKey: track.musicalKey,
+  });
   return {
     id: `local:${track.id}`,
     kind: 'sound',
