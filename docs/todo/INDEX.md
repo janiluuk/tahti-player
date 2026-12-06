@@ -20,6 +20,7 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 | partial | [first-100-users-infra.md](first-100-users-infra.md) | Verified on vimage 2026-11-02: rate limits fail closed, disk fine; backup restore test + vimage6 push fixed in tahti-org#1042; left: leaked restore containers, MinIO mirror + DR alias |
 | partial | [yaniho-sets-covers.md](yaniho-sets-covers.md) | 183 DJ_SET on yaniho; Studio DJ set series create hint (next-50i); left: public-read covers, ops artwork re-fetch |
 | partial | [hearthis-import-embeds-originals.md](hearthis-import-embeds-originals.md) | yaniho dry-run done, embeds importing; left: CLI silent-exit bug, re-login, resumable Sets run |
+| blocked | [session-ip-country-api.md](session-ip-country-api.md) | Devices list shows IP + country (web 0.0.548); API must store/return them (tahti-org, needs approval) |
 | blocked | [fan-live-chat-discoverable.md](fan-live-chat-discoverable.md) | Live verify Centrifugo Send on brand-new channel — playbook ready |
 
 ## Next 50 slices
