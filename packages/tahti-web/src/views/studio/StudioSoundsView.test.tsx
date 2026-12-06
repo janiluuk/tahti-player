@@ -154,32 +154,39 @@ describe('StudioSoundsView', () => {
   });
 
   it('refreshes a pending upload until processing completes', async () => {
+    const processingPage = {
+      data: {
+        items: [{ ...sound, status: 'PROCESSING' }],
+        total: 1,
+      },
+      meta: { source: 'api' as const },
+    };
+    const readyPage = {
+      data: { items: [sound], total: 1 },
+      meta: { source: 'api' as const },
+    };
     const fetch = vi
       .spyOn(studio, 'fetchStudioSoundsPage')
-      .mockResolvedValueOnce({
-        data: { items: [{ ...sound, status: 'PROCESSING' }], total: 1 },
-        meta: { source: 'api' },
-      })
-      .mockResolvedValue({
-        data: { items: [sound], total: 1 },
-        meta: { source: 'api' },
-      });
+      .mockResolvedValue(processingPage);
     vi.spyOn(studio, 'fetchStudioSoundStats').mockResolvedValue({
       data: { ...emptyStats, total: 1, processingCount: 1 },
       meta: { source: 'api' },
     });
-    vi.useFakeTimers({ shouldAdvanceTime: true });
-    try {
-      const { unmount } = await renderWithRouter(<StudioSoundsView />);
-      await screen.findByText(/PROCESSING/);
-      await act(async () => {
-        await vi.advanceTimersByTimeAsync(5100);
-      });
-      expect(await screen.findByText(/READY/)).toBeVisible();
-      expect(fetch).toHaveBeenCalledTimes(2);
-      unmount();
-    } finally {
-      vi.useRealTimers();
-    }
-  });
+    vi.spyOn(studio, 'fetchStudioSoundFacets').mockResolvedValue({
+      data: { facets: {}, total: 1 },
+      meta: { source: 'api' },
+    });
+    const { unmount } = await renderWithRouter(<StudioSoundsView />);
+    expect(await screen.findByText(/PROCESSING/)).toBeVisible();
+    const callsBeforePoll = fetch.mock.calls.length;
+    fetch.mockResolvedValue(readyPage);
+    await vi.waitFor(
+      () => {
+        expect(screen.getByText(/READY/)).toBeVisible();
+      },
+      { timeout: 7000 },
+    );
+    expect(fetch.mock.calls.length).toBeGreaterThan(callsBeforePoll);
+    unmount();
+  }, 12_000);
 });

@@ -2573,7 +2573,6 @@
     "othersCanAdd": "Muut voivat lisätä kappaleita",
     "pauseRecording": "Keskeytä tallenne",
     "pauseRecordingNamed": "Tauota {{title}}",
-    "pinnedCount": "Kiinnitetty {{count}}",
     "pinnedFilter": "Kiinnitys",
     "pinnedOnly": "Vain kiinnitetyt",
     "playNamed": "Toista {{name}}",

@@ -400,8 +400,8 @@ export const ProcessingUpload: Story = {
   },
 };
 
-/** Large rows lead with the artwork: 224px square at desktop width, with
- * play / pause and the duration overlaid on it instead of a separate play
+/** Large rows lead with the artwork: 240px square at desktop width (`lg:size-60`),
+ * with play / pause and the duration overlaid on it instead of a separate play
  * column. */
 export const ArtworkFirst: Story = {
   args: {
@@ -421,8 +421,8 @@ export const ArtworkFirst: Story = {
       'ambient-track-row-artwork',
     );
     const box = artwork!.getBoundingClientRect();
-    await expect(Math.round(box.width)).toBe(224);
-    await expect(Math.round(box.height)).toBe(224);
+    await expect(Math.round(box.width)).toBe(240);
+    await expect(Math.round(box.height)).toBe(240);
     await expect(
       within(artwork!).getByTestId('media-artwork-play'),
     ).toHaveAttribute('aria-label', 'Play Moody Electronica vol. 40');

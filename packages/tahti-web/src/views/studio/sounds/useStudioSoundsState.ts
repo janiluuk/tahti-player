@@ -15,11 +15,7 @@ import {
 } from '../../../api/studio';
 import type { StudioSound } from '../../../api/studio-types';
 import { playableFromStudioHearthis } from '../../../lib/embedPlayback';
-import {
-  countPinnedTracks,
-  isPinned,
-  sortPinnedFirst,
-} from '../../../lib/pinnedTracks';
+import { isPinned, sortPinnedFirst } from '../../../lib/pinnedTracks';
 import { usePlayerStore } from '../../../stores/playerStore';
 import { useTrackListViewStore } from '../../../stores/trackListViewStore';
 import {
@@ -28,10 +24,11 @@ import {
 } from './studioSoundsBulkActions';
 import {
   apiSort,
-  parseContentTypeFilter,
+  contentTypeSelectionParam,
+  parseContentTypeSelection,
   toServerFilter,
   yearBounds,
-  type ContentTypeFilter,
+  type ContentTypeSelection,
   type EmbedFilter,
   type FallbackFilter,
   type PinnedFilter,
@@ -42,7 +39,7 @@ import {
 import { toggleSoundPlayback } from './toggleSoundPlayback';
 
 export type {
-  ContentTypeFilter,
+  ContentTypeSelection,
   EmbedFilter,
   FallbackFilter,
   PinnedFilter,
@@ -51,7 +48,7 @@ export type {
   VisibilityFilter,
 } from './studioSoundsFilters';
 export {
-  contentTypeFilters,
+  contentTypeMenuOptions,
   embedFilters,
   sortFields,
 } from './studioSoundsFilters';
@@ -76,9 +73,10 @@ export function useStudioSoundsState() {
   const [loadError, setLoadError] = useState<string | null>(null);
   // Embeds live under the Sounds panel Embeds tab; this list stays native.
   const [embedFilter, setEmbedFilter] = useState<EmbedFilter>('NATIVE');
-  const [contentTypeFilter, setContentTypeFilter] = useState<ContentTypeFilter>(
-    () => parseContentTypeFilter(search.contentType),
-  );
+  const [contentTypeSelection, setContentTypeSelection] =
+    useState<ContentTypeSelection>(() =>
+      parseContentTypeSelection(search.contentType),
+    );
   const [sortField, setSortField] = useState<SortField>('uploaded');
   const [sortDescending, setSortDescending] = useState(true);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -135,7 +133,7 @@ export function useStudioSoundsState() {
   const listView = useTrackListViewStore((store) => store.view);
 
   useEffect(() => {
-    setContentTypeFilter(parseContentTypeFilter(search.contentType));
+    setContentTypeSelection(parseContentTypeSelection(search.contentType));
   }, [search.contentType]);
 
   useEffect(() => {
@@ -145,11 +143,12 @@ export function useStudioSoundsState() {
     return () => window.clearTimeout(timer);
   }, [query]);
 
-  const setContentTypeFilterAndUrl = (next: ContentTypeFilter) => {
-    setContentTypeFilter(next);
+  const setContentTypeSelectionAndUrl = (next: ContentTypeSelection) => {
+    setContentTypeSelection(next);
+    const param = contentTypeSelectionParam(next);
     void navigate({
       to: '/studio/sounds',
-      search: next === 'ALL' ? {} : { contentType: next },
+      search: param ? { contentType: param } : {},
       replace: true,
     });
   };
@@ -158,7 +157,7 @@ export function useStudioSoundsState() {
     () =>
       toServerFilter({
         query: debouncedQuery,
-        contentTypeFilter,
+        contentTypeSelection,
         embedFilter,
         uploadedFrom,
         uploadedTo,
@@ -173,7 +172,7 @@ export function useStudioSoundsState() {
         fallbackFilter,
       }),
     [
-      contentTypeFilter,
+      contentTypeSelection,
       debouncedQuery,
       embedFilter,
       uploadedFrom,
@@ -331,8 +330,8 @@ export function useStudioSoundsState() {
   const clearFilters = () => {
     setQuery('');
     setEmbedFilter('NATIVE');
-    if (contentTypeFilter !== 'ALL') {
-      setContentTypeFilterAndUrl('ALL');
+    if (contentTypeSelection.length > 0) {
+      setContentTypeSelectionAndUrl([]);
     }
     setUploadedFrom('');
     setUploadedTo('');
@@ -383,7 +382,7 @@ export function useStudioSoundsState() {
   const filtersActive =
     Boolean(debouncedQuery.trim()) ||
     embedFilter !== 'NATIVE' ||
-    contentTypeFilter !== 'ALL' ||
+    contentTypeSelection.length > 0 ||
     Boolean(uploadedFrom) ||
     Boolean(uploadedTo) ||
     Boolean(yearFilter) ||
@@ -398,7 +397,13 @@ export function useStudioSoundsState() {
     fallbackFilter !== 'ALL';
 
   const filtered = useMemo(() => {
-    const ordered = sortPinnedFirst(items);
+    let ordered = sortPinnedFirst(items);
+    if (contentTypeSelection.length > 1) {
+      const allowed = new Set<string>(contentTypeSelection);
+      ordered = ordered.filter(
+        (item) => item.contentType != null && allowed.has(item.contentType),
+      );
+    }
     if (sortField === 'title' && sortDescending) {
       return [...ordered].reverse();
     }
@@ -406,9 +411,8 @@ export function useStudioSoundsState() {
       return [...ordered].reverse();
     }
     return ordered;
-  }, [items, sortDescending, sortField]);
+  }, [contentTypeSelection, items, sortDescending, sortField]);
 
-  const pinnedCount = countPinnedTracks(items);
   const hasMore = items.length < total;
 
   const loadMore = () => {
@@ -594,8 +598,8 @@ export function useStudioSoundsState() {
     filtersActive,
     embedFilter,
     setEmbedFilter,
-    contentTypeFilter,
-    setContentTypeFilter: setContentTypeFilterAndUrl,
+    contentTypeSelection,
+    setContentTypeSelection: setContentTypeSelectionAndUrl,
     sortField,
     setSortField,
     sortDescending,
@@ -647,7 +651,6 @@ export function useStudioSoundsState() {
     setBulkEditOpen,
     reload: () => reload(),
     filtered,
-    pinnedCount,
     playItem,
     togglePlayItem,
     playEmbedItem,
