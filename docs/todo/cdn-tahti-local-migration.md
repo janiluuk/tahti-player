@@ -11,12 +11,19 @@ there is done).
 
 ## Why now (2026-12-06 incident)
 
-- Every cover, banner, avatar and FLAC on production fails. On 2026-12-06 the
-  `tahti` bucket first answered `NoSuchBucket`; later the bucket was recreated
-  (public-read prefixes back) but every object answers `NoSuchKey`. Cause, as
-  far as can be seen from outside: tahti-org#1188 (2026-12-04) moved MinIO's
-  data to `MINIO_DATA_DIR=/share/disk2/tahti-minio` and MinIO started on an
-  empty directory.
+- Every cover, banner, avatar and FLAC on production fails (`NoSuchBucket`,
+  later `NoSuchKey`). Root cause, confirmed 2026-12-06: vimage rebooted
+  2026-12-05 20:35; `tahti-stack-minio-1` started at 20:36, **before** the
+  `nofail` mount of `/share/disk2` was in place, so its bind mount
+  (`MINIO_DATA_DIR=/share/disk2/tahti-minio`, tahti-org#1188) points at the
+  empty directory under the mountpoint. MinIO logged "Formatting 1st pool" and
+  `minio-init` recreated the buckets there. The real data is intact on the
+  disk (13.1 GB `tahti`, identical to the old `tahti-stack_stack_minio`
+  volume, which also still exists). **Fix: `docker restart
+  tahti-stack-minio-1`** (rebinds to the mounted disk). Prevent: systemd
+  drop-in on vimage `docker.service` → `RequiresMountsFor=/share/disk1
+  /share/disk2` (same on every host with `nofail` data mounts, see
+  `backup-audit-all-hosts.md`).
 - **The `tahti` bucket has never been backed up.** `scripts/backup.sh minio`
   mirrors `MIRROR_BUCKETS=(audio covers recordings)` only; the app stores
   everything (sound banners, `flac/`, `avatars/`, `archive/`, posts, press
@@ -62,29 +69,21 @@ presigned URLs keep working through the cutover.
 - Reaches vimage MinIO `:19000` (health 200). vimage exports `/share` over NFS
   to `*`.
 
-## Phase 0 — find the data (blocks everything else; root on vimage)
+## Phase 0 — restore service and confirm the data (2026-12-06 findings)
 
-Run on vimage, read-only:
+Data on disk, read-only check 2026-12-06: `/share/disk2/tahti-minio` and the
+old `tahti-stack_stack_minio` volume both hold `tahti` 13.1 GB (`raw` 7.9 GB,
+`flac` 3.0 GB, `mp3` 1.8 GB, `release` 206 MB, `sound` 124 MB, avatars, posts,
+press kits, collections), `backups` 1.6 GB, `hls-live`. `audio`, `covers`,
+`recordings` are empty, which is why the MinIO backup mirror is 4 KB.
 
-```
-docker volume ls | grep -i minio
-sudo du -sh /var/lib/docker/volumes/*minio*/_data /share/disk2/tahti-minio
-sudo ls /share/disk2/tahti-backups/minio-mirror
-ssh vimage6 'du -sh /path/to/tahti-backups/minio-mirror'
-```
-
-- [ ] If the old named volume (`tahti-stack_stack_minio` or similar) still
-      holds `tahti/`, that is the source of truth. **Do not `docker volume
-      prune` or recreate the stack until Phase 2 has copied it.**
-- [ ] Copy it straight into tahti.local, not back into vimage: start a
-      throwaway read-only MinIO on vimage over the old volume
-      (`docker run --rm -p 19500:9000 -v <old-volume>:/data:ro quay.io/minio/minio server /data`)
-      and `mc mirror --preserve` from it to tahti.local (Phase 2).
-- [ ] If the volume is gone: what survives is `audio`/`covers`/`recordings`
-      in the local mirror, yaniho's catalogue on hearthis.at (re-import with
-      `tahti hearthis release|collection`, see `hearthis-*` todos), and
-      Postgres rows pointing at missing keys. Write the list of affected
-      artists before deciding on re-upload asks.
+- [ ] `docker restart tahti-stack-minio-1` on vimage, then check a banner,
+      avatar and presigned FLAC from the incident (all 404 before).
+- [ ] Docker waits for data mounts (systemd drop-in above).
+- [ ] Keep the old `tahti-stack_stack_minio` volume until the tahti.local seed
+      and the DR copy are verified; it is the only second copy today.
+- [ ] Seed tahti.local from the live store (Phase 2), not the old volume (it
+      lacks writes after 2026-12-04).
 - [ ] Hotfix independent of the migration (tahti-org): `MIRROR_BUCKETS` must
       include `tahti` and `hls-live` excluded on purpose; add an assert in
       `assert-minio-dr.sh` that fails when a bucket the app writes is not
