@@ -2956,5 +2956,29 @@
     "trackOrderFailed": "Kappalejärjestystä ei voitu tallentaa",
     "trackRemovalFailed": "Kappaletta ei voitu poistaa",
     "visualSettingsFailed": "Visuaalisia asetuksia ei voitu tallentaa"
+  },
+  "linkPage": {
+    "addOwnLink": "Lisää linkki",
+    "addSet": "Lisää setti",
+    "addSound": "Lisää julkaisu",
+    "copyLink": "Kopioi linkki",
+    "linksHint": "Profiililinkit tulevat Linkit-välilehdeltä. Omat linkkisi näkyvät vain linkkisivulla; järjestä ne nuolilla.",
+    "openLinkPage": "Avaa linkkisivu",
+    "ownLinkLabel": "Nimi",
+    "ownLinkUrl": "URL",
+    "playbackInline": "Toista linkkisivulla",
+    "playbackInlineHint": "Julkaisu soi siinä — vierailija pysyy linkkisivulla.",
+    "playbackOpen": "Avaa Tahtissa",
+    "playbackOpenHint": "Julkaisu aukeaa uudessa välilehdessä täydellä soittimella.",
+    "playbackTitle": "Kun vierailija napauttaa julkaisua",
+    "preview": "Esikatselu",
+    "previewHint": "Näyttää muutokset ennen tallennusta.",
+    "save": "Tallenna",
+    "setsDefault": "Ilman valintaa viisi uusinta julkista settiä näkyy.",
+    "setsHint": "Valitse setit, jotka linkkisivu näyttää, enintään 20.",
+    "soundsDefault": "Ilman valintaa viisi uusinta julkista julkaisua näkyy.",
+    "soundsHint": "Valitse julkaisut, jotka linkkisivu näyttää, enintään 20.",
+    "storiesHint": "Tarinaasi ja tulevat tapahtumat näkyvät sillä itsestään.",
+    "yourLinkPage": "Linkkisivusi"
   }
 }

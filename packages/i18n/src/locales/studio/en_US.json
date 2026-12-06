@@ -2956,5 +2956,29 @@
     "trackOrderFailed": "Could not save the track order",
     "trackRemovalFailed": "Could not remove the track",
     "visualSettingsFailed": "Could not save the visual settings"
+  },
+  "linkPage": {
+    "addOwnLink": "Add a link",
+    "addSet": "Add a set",
+    "addSound": "Add a release",
+    "copyLink": "Copy link",
+    "linksHint": "Profile links come from the Links tab. Your own links appear only on the link page; use the arrows to sort them.",
+    "openLinkPage": "Open link page",
+    "ownLinkLabel": "Label",
+    "ownLinkUrl": "URL",
+    "playbackInline": "Play on the link page",
+    "playbackInlineHint": "The release plays right there — visitors stay on your link page.",
+    "playbackOpen": "Open on Tahti",
+    "playbackOpenHint": "The release opens in a new tab with the full player.",
+    "playbackTitle": "When a visitor taps a release",
+    "preview": "Preview",
+    "previewHint": "Shows your changes before you save.",
+    "save": "Save",
+    "setsDefault": "Without a choice, your five newest public sets appear.",
+    "setsHint": "Pick the sets the link page shows, up to 20.",
+    "soundsDefault": "Without a choice, your five newest public releases appear.",
+    "soundsHint": "Pick the releases the link page shows, up to 20.",
+    "storiesHint": "Your stories and upcoming events appear on it by themselves.",
+    "yourLinkPage": "Your link page"
   }
 }
