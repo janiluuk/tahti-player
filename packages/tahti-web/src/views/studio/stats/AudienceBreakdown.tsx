@@ -38,13 +38,13 @@ function surfaceLabels(
   t: TFunction<['web', 'studio']>,
 ): Record<string, string> {
   return {
-    CHANNEL_PAGE: t('studioStringsBatch37.surfaceChannelPage'),
+    CHANNEL_PAGE: t('studio:studioStringsBatch37.surfaceChannelPage'),
     TAHTI_RADIO: 'Tahti Radio',
-    ARTIST_PROFILE: t('studioStringsBatch37.surfaceArtistProfile'),
-    DISCOVER: t('studioStringsBatch37.surfaceDiscover'),
-    LIBRARY: t('studioStringsBatch37.surfaceLibrary'),
-    EMBED: t('studioStringsBatch37.surfaceEmbeds'),
-    OTHER: t('studioStringsBatch37.surfaceElsewhere'),
+    ARTIST_PROFILE: t('studio:studioStringsBatch37.surfaceArtistProfile'),
+    DISCOVER: t('studio:studioStringsBatch37.surfaceDiscover'),
+    LIBRARY: t('studio:studioStringsBatch37.surfaceLibrary'),
+    EMBED: t('studio:studioStringsBatch37.surfaceEmbeds'),
+    OTHER: t('studio:studioStringsBatch37.surfaceElsewhere'),
   };
 }
 

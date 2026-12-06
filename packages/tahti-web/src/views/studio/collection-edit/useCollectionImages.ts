@@ -72,10 +72,10 @@ export function useCollectionImages(
     setUploadTarget(null);
     toast.success(
       uploaded.length > 1
-        ? i18n.t('web:studioStringsBatch37.backdropsUploaded', {
+        ? i18n.t('studio:studioStringsBatch37.backdropsUploaded', {
             count: uploaded.length,
           })
-        : i18n.t('web:studioStringsBatch37.backdropUploaded'),
+        : i18n.t('studio:studioStringsBatch37.backdropUploaded'),
     );
   };
 

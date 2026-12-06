@@ -121,7 +121,7 @@ export function usePressKit() {
       if (uploaded.images.length === 0) {
         toast.error(
           uploaded.errors.join('; ') ||
-            i18n.t('web:studioStringsBatch37.noImagesUploaded'),
+            i18n.t('studio:studioStringsBatch37.noImagesUploaded'),
         );
         return;
       }

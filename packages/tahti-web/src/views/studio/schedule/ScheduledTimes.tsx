@@ -26,16 +26,16 @@ import {
 } from '../../../lib/scheduleTime';
 import { type ScheduleCard } from './schedule-helpers';
 
-function viewOptions(t: TFunction<'web'>) {
+function viewOptions(t: TFunction<['web', 'studio']>) {
   return [
     {
       id: 'cards',
-      label: t('studioStringsBatch37.cardView'),
+      label: t('studio:studioStringsBatch37.cardView'),
       icon: <CalendarDaysIcon size={14} aria-hidden />,
     },
     {
       id: 'list',
-      label: t('studioStringsBatch37.listView'),
+      label: t('studio:studioStringsBatch37.listView'),
       icon: <ListIcon size={14} aria-hidden />,
     },
   ] as const;
@@ -202,9 +202,9 @@ export function ScheduledTimes({
             <Dialog.Title>{selectedShow.title}</Dialog.Title>
             <Dialog.Description>
               {selectedShow.tagline ??
-                t('studioStringsBatch37.upcomingBroadcast')}
+                t('studio:studioStringsBatch37.upcomingBroadcast')}
               {selectedShow.episodeNumber != null
-                ? t('studioStringsBatch37.episodeNumberSuffix', {
+                ? t('studio:studioStringsBatch37.episodeNumberSuffix', {
                     number: selectedShow.episodeNumber,
                   })
                 : ''}

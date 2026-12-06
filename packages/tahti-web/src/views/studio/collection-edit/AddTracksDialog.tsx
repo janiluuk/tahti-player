@@ -6,15 +6,15 @@ import { Button, Dialog, FilterBar, Tooltip } from '@tahti-player/ui';
 
 import type { StudioSound } from '../../../api/studio-types';
 import { PageEmpty } from '../../../components/PageStates';
-import { webT } from '../../../lib/webT';
+import { studioT } from '../../../lib/webT';
 
 function notReadyLabel(status: string): string | null {
   const s = status.toUpperCase();
   if (s === 'PENDING' || s === 'PROCESSING') {
-    return webT()('studioStringsBatch37.processing');
+    return studioT()('studio:studioStringsBatch37.processing');
   }
   if (s === 'ERROR') {
-    return webT()('studioStringsBatch37.processingFailed');
+    return studioT()('studio:studioStringsBatch37.processingFailed');
   }
   return null;
 }
@@ -167,7 +167,7 @@ export function AddTracksDialog({
                       disabled={Boolean(notReady) || addBusyId === sound.id}
                       aria-label={
                         notReady
-                          ? webT()('a11yNamed.addWhenProcessed', {
+                          ? studioT()('a11yNamed.addWhenProcessed', {
                               name: sound.title,
                             })
                           : undefined

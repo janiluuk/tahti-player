@@ -137,7 +137,7 @@ export function useGoLiveState() {
       preflightResult.data
         ? null
         : (preflightResult.meta.reason ??
-            i18n.t('web:studioStringsBatch37.showInfoUnavailable')),
+            i18n.t('studio:studioStringsBatch37.showInfoUnavailable')),
     );
     setLoaded(true);
     setRecordEnabled(recordingResult.data);

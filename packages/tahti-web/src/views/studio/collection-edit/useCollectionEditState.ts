@@ -172,7 +172,7 @@ export function useCollectionEditState(slug: string) {
     if (!item) {
       return {
         ok: false,
-        error: i18n.t('web:studioStringsBatch37.trackNoLongerInTracklist'),
+        error: i18n.t('studio:studioStringsBatch37.trackNoLongerInTracklist'),
       };
     }
     const result = await removeStudioCollectionItem(slug, item.id);

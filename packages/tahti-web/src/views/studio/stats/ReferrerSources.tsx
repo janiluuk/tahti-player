@@ -96,7 +96,7 @@ export function ReferrerSources({
               ? t('studio:referrerSources.referringPages')
               : t('studio:referrerSources.referringSites')
           }
-          emptyLabel={t('studioStringsBatch37.sourcesFillIn')}
+          emptyLabel={t('studio:studioStringsBatch37.sourcesFillIn')}
           items={items.map((item) => {
             const label = referrerSourceLabel(
               item.name,

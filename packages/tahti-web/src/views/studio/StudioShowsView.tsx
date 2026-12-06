@@ -31,7 +31,7 @@ import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
 import { ShowImagePicker } from '../../components/ShowImagePicker';
 import { StudioGate } from '../../components/StudioGate';
 import { StudioPanel } from '../../components/StudioPanel';
-import { webT } from '../../lib/webT';
+import { studioT } from '../../lib/webT';
 
 export function StudioShowsView() {
   const { t } = useTranslation(['web', 'studio']);
@@ -365,15 +365,15 @@ function ShowRow({
 export function episodeStatusLabel(ep: StudioEpisode): string {
   switch (ep.status) {
     case 'PENDING_APPROVAL':
-      return webT()('studioStringsBatch37.episodeNeedsApproval');
+      return studioT()('studio:studioStringsBatch37.episodeNeedsApproval');
     case 'APPROVED':
-      return webT()('studioStringsBatch37.episodeApproved');
+      return studioT()('studio:studioStringsBatch37.episodeApproved');
     case 'SCHEDULED':
-      return webT()('studioStringsBatch37.episodeScheduled');
+      return studioT()('studio:studioStringsBatch37.episodeScheduled');
     case 'LIVE':
-      return webT()('studioStringsBatch37.episodeLive');
+      return studioT()('studio:studioStringsBatch37.episodeLive');
     default:
-      return webT()('studioStringsBatch37.episodeDraft');
+      return studioT()('studio:studioStringsBatch37.episodeDraft');
   }
 }
 

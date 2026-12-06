@@ -46,7 +46,7 @@ export function contentTypeFilters(t: TFunction<['web', 'studio']>): Array<{
   label: string;
 }> {
   return [
-    { id: 'ALL', label: t('studioStringsBatch37.allTypes') },
+    { id: 'ALL', label: t('studio:studioStringsBatch37.allTypes') },
     ...selectableContentTypes(t).map((type) => ({
       id: type.id,
       label: type.label,

@@ -57,7 +57,7 @@ export function ProfileIdentityHeader({
         {backdropUrl ? (
           <MediaArtwork
             src={backdropUrl}
-            alt={t('studioStringsBatch37.currentProfileBackdrop')}
+            alt={t('studio:studioStringsBatch37.currentProfileBackdrop')}
             seed={`${profile.username}-backdrop`}
           />
         ) : (

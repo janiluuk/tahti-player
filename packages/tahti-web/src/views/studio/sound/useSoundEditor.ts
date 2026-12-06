@@ -216,7 +216,7 @@ export function useSoundEditor(id: string) {
     try {
       await patchAndReport(
         { isPublic: false },
-        t('studioStringsBatch37.movedToPrivateStash'),
+        t('studio:studioStringsBatch37.movedToPrivateStash'),
         () => setVisibility('PRIVATE'),
       );
     } finally {
@@ -306,7 +306,7 @@ export function useSoundEditor(id: string) {
         ),
     );
     if (cuts.length === 0) {
-      setQuickMsg(t('studioStringsBatch37.noNewSilenceToTrim'));
+      setQuickMsg(t('studio:studioStringsBatch37.noNewSilenceToTrim'));
       return;
     }
     void runQuickRender(

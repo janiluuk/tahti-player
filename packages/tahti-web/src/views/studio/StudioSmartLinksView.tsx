@@ -138,9 +138,11 @@ export function StudioSmartLinksView() {
                   query={query}
                   onQueryChange={setQuery}
                   searchPlaceholder={t(
-                    'studioStringsBatch37.searchSmartlinksPlaceholder',
+                    'studio:studioStringsBatch37.searchSmartlinksPlaceholder',
                   )}
-                  searchLabel={t('studioStringsBatch37.searchSmartlinks')}
+                  searchLabel={t(
+                    'studio:studioStringsBatch37.searchSmartlinks',
+                  )}
                 >
                   {dspChips.length > 2 ? (
                     <FilterChips

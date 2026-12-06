@@ -142,7 +142,7 @@ export function useScheduleForm() {
       return;
     }
     dispatch({ type: 'showUpdated', show: recurrence.data });
-    toast.success(i18n.t('web:studioStringsBatch37.recurringScheduleSaved'));
+    toast.success(i18n.t('studio:studioStringsBatch37.recurringScheduleSaved'));
   };
 
   const stopRecurringSchedule = async () => {
@@ -163,7 +163,9 @@ export function useScheduleForm() {
       return;
     }
     dispatch({ type: 'recurrenceStopped', show: result.data });
-    toast.success(i18n.t('web:studioStringsBatch37.recurringScheduleStopped'));
+    toast.success(
+      i18n.t('studio:studioStringsBatch37.recurringScheduleStopped'),
+    );
   };
 
   const scheduleEpisode = async () => {
@@ -262,7 +264,7 @@ export function useScheduleForm() {
         ),
         title:
           schedule.nextBroadcastNote ??
-          i18n.t('web:studioStringsBatch37.nextLiveSession'),
+          i18n.t('studio:studioStringsBatch37.nextLiveSession'),
       });
     }
     return rows

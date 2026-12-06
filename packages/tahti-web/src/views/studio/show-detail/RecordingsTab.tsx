@@ -58,7 +58,7 @@ export function RecordingsTab({ state }: { state: ShowDetailState }) {
                   {episode.slotStartAt ? (
                     <ListingDate value={episode.slotStartAt} />
                   ) : (
-                    t('studioStringsBatch37.recordedEpisode')
+                    t('studio:studioStringsBatch37.recordedEpisode')
                   )}{' '}
                   · {episode.status}
                 </p>

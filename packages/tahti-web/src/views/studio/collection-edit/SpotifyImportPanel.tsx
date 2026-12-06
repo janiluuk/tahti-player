@@ -145,7 +145,7 @@ export function SpotifyImportPanel({
               placeholder={
                 mode === 'artist'
                   ? 'https://open.spotify.com/artist/…'
-                  : t('studioStringsBatch37.searchTracks')
+                  : t('studio:studioStringsBatch37.searchTracks')
               }
             />
             <Button type="submit" disabled={busy || !query.trim()}>
