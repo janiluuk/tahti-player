@@ -121,4 +121,26 @@ describe('UpcomingEventsCarousel', () => {
       screen.getByTestId('upcoming-events-glow').style.backgroundImage,
     ).toContain('https://media.example/e1.jpg');
   });
+
+  it('advances after 20 seconds of inactivity', async () => {
+    vi.useFakeTimers();
+    await renderCarousel();
+    expect(title()).toBe('First show');
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(title()).toBe('Second show');
+    vi.useRealTimers();
+  });
+
+  it('resets the idle timer when the user browses', async () => {
+    vi.useFakeTimers();
+    await renderCarousel();
+    await vi.advanceTimersByTimeAsync(15_000);
+    fireEvent.click(screen.getByRole('button', { name: 'Next event' }));
+    expect(title()).toBe('Second show');
+    await vi.advanceTimersByTimeAsync(15_000);
+    expect(title()).toBe('Second show');
+    await vi.advanceTimersByTimeAsync(5_000);
+    expect(title()).toBe('Third show');
+    vi.useRealTimers();
+  });
 });

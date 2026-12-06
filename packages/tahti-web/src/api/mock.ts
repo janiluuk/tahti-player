@@ -965,6 +965,9 @@ function buildMockTrackDetail(id: string): PublicTrackDetail | null {
 const MOCK_ARTIST_AVATARS: Record<string, string> = {
   'northern-lights': '/mock/northern-lights/cover-first-light.svg',
   'dj-moonlight': '/mock/dj-moonlight/avatar.svg',
+  'midnight-cartography': '/artwork-presets/artwork-03.webp',
+  demo: '/artwork-presets/artwork-08.webp',
+  selects: '/artwork-presets/artwork-15.webp',
 };
 
 function soundItemToDiscoverTrack(
@@ -1667,10 +1670,20 @@ function buildMockAnnouncements(): Announcement[] {
       publishedAt: '2026-07-22T14:30:00.000Z',
     },
     {
+      id: 'governing',
+      headline: 'Looking for governing members',
+      summary:
+        'Tahti ry needs board and association members who care about independent music infrastructure. Help steer grants, studio tools and community radio — not as a brand, as a cooperative.\n\nAsk for more info from Help → Contact support, or write the board if you already know you want in.',
+      imageUrl: '/artwork-presets/artwork-12.webp',
+      authorName: 'Tahti team',
+      publishedAt: '2026-12-01T10:00:00.000Z',
+    },
+    {
       id: '1',
       headline: 'Tahti is open. Come find your next favourite.',
       summary:
         'The doors are open! Discover independent music, tune into community radio and build a collection that sounds like you.\n\nArtists, this is your stage: share your music, tell your story and bring listeners along. No ads. No tracking. Just music and the people who make it.\n\nPress play, explore a new channel and help shape what comes next.',
+      imageUrl: '/artwork-presets/artwork-07.webp',
       authorName: 'Tahti team',
       publishedAt: '2026-07-01T08:00:00.000Z',
     },

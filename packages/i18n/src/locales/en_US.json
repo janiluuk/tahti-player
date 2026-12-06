@@ -4072,8 +4072,11 @@
     "supportContact": {
       "weReceivedYourMessage": "We received your message.",
       "contactSupport": "Contact support",
+      "feedbackTitle": "Feedback & questions",
+      "feedbackBlurb": "Ask for more info, membership, governing roles, or anything else — the board reads these in the admin inbox.",
       "yourEmail": "Your email",
       "category": "Category",
+      "topic": "What is this about?",
       "subject": "Subject",
       "message": "Message"
     },
@@ -5851,7 +5854,11 @@
       "engagementUnits": "Engagement units",
       "technical": "Technical",
       "billingPayouts": "Billing / payouts",
-      "other": "Other"
+      "other": "Other",
+      "askMoreInfo": "Ask for more info",
+      "askMoreInfoSubject": "Looking for more info about Tahti",
+      "membershipGoverning": "Membership & governing",
+      "membershipGoverningSubject": "Interested in governing membership"
     },
     "listeningPartyHeroMore": {
       "listeningParty": "Listening party",

@@ -6,7 +6,13 @@ import {
   MapPinIcon,
   UserIcon,
 } from 'lucide-react';
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent,
+} from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
@@ -14,6 +20,7 @@ import {
   MediaArtwork,
   useDominantColor,
   useMediaArtworkDefaultSrc,
+  usePrefersReducedMotion,
 } from '@tahti-player/ui';
 
 import type { UpcomingEvent } from '../../api/upcoming-events';
@@ -27,12 +34,14 @@ import { EventImageLoading } from './EventImageLoading';
 import { upcomingEventPlace } from './UpcomingEventCard';
 
 const SWIPE_THRESHOLD_PX = 40;
+const IDLE_ADVANCE_MS = 20_000;
 
 type Direction = 'next' | 'previous';
 
 /** Upcoming events as one poster at a time with an ambient glow sampled from
  * its image. Browse with the arrow buttons, a mouse drag or touch swipe, or
- * the arrow keys; both ends wrap around. */
+ * the arrow keys; both ends wrap around. After 20s without interaction the
+ * carousel advances (skipped when the viewer prefers reduced motion). */
 export function UpcomingEventsCarousel({
   events,
 }: {
@@ -41,8 +50,10 @@ export function UpcomingEventsCarousel({
   const { t } = useTranslation(['web', 'discover']);
   const navigate = useNavigate();
   const rememberRow = useEventBrowseStore((state) => state.remember);
+  const reducedMotion = usePrefersReducedMotion();
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<Direction | null>(null);
+  const [idleToken, setIdleToken] = useState(0);
   const dragStart = useRef<{ x: number; y: number } | null>(null);
   const suppressClick = useRef(false);
 
@@ -56,13 +67,28 @@ export function UpcomingEventsCarousel({
   const place = upcomingEventPlace(current);
   const browsable = count > 1;
 
+  const bumpIdle = () => setIdleToken((n) => n + 1);
+
   const go = (step: 1 | -1) => {
     if (!browsable) {
       return;
     }
     setDirection(step === 1 ? 'next' : 'previous');
-    setIndex(position + step);
+    setIndex((currentIndex) => currentIndex + step);
+    bumpIdle();
   };
+
+  useEffect(() => {
+    if (!browsable || reducedMotion) {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setDirection('next');
+      setIndex((currentIndex) => currentIndex + 1);
+      setIdleToken((n) => n + 1);
+    }, IDLE_ADVANCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [browsable, reducedMotion, idleToken]);
 
   const open = () => {
     rememberRow(toEventBrowseItems(events));
@@ -89,6 +115,7 @@ export function UpcomingEventsCarousel({
     if (e.button !== 0) {
       return;
     }
+    bumpIdle();
     dragStart.current = { x: e.clientX, y: e.clientY };
     suppressClick.current = false;
   };

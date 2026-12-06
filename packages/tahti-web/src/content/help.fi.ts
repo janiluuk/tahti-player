@@ -726,15 +726,15 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
     ],
   },
   support: {
-    title: 'Ota yhteyttä tukeen',
+    title: 'Palaute ja tuki',
     description:
-      'Tavoita Tahdin tiimi tiliin, laskutukseen tai tekniseen ongelmaan liittyen.',
+      'Kysy lisätietoja, lähetä palautetta tai tavoita hallitus jäsenyydestä, laskutuksesta tai teknisestä ongelmasta.',
     sections: [
       {
-        heading: 'Hae apua',
+        heading: 'Ohjekeskuksen palaute',
         body: [
-          'Käytä alla olevaa lomaketta tiliin, laskutukseen, osallistumiseen tai tekniikkaan liittyvissä asioissa.',
-          'Kirjoita lyhyt kuvaus, jotta tiimi voi auttaa nopeasti. Kirjautuneena pyynnöt käyttävät tilisi sähköpostia automaattisesti.',
+          'Tämä on ohjekeskuksen paikka kysyä lisätietoja, hallitusjäsenyydestä tai lähettää muuta palautetta — ei vain vikatikettejä.',
+          'Valitse aihe, kirjoita lyhyt otsikko ja viesti. Kirjautuneena pyynnöt käyttävät tilisi sähköpostia automaattisesti; muuten jätä sähköposti vastausta varten.',
           'Aiemmat pyyntösi näkyvät vastauksineen. Merkitse ratkaistuksi sulkee pyynnön, kun asia on hoidettu; ratkaistuun pyyntöön vastaaminen avaa sen uudelleen.',
         ],
       },

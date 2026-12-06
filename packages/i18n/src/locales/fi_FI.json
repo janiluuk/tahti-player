@@ -4072,8 +4072,11 @@
     "supportContact": {
       "weReceivedYourMessage": "Saimme viestisi.",
       "contactSupport": "Ota yhteyttä tukeen",
+      "feedbackTitle": "Palaute ja kysymykset",
+      "feedbackBlurb": "Kysy lisätietoja, jäsenyydestä, hallituksesta tai muusta — hallitus lukee nämä admin-postilaatikosta.",
       "yourEmail": "Sähköpostisi",
       "category": "Luokka",
+      "topic": "Mistä on kyse?",
       "subject": "Aihe",
       "message": "Viesti"
     },
@@ -4755,7 +4758,7 @@
       "addSource": "Lisää lähde",
       "suggestedFeeds": "Ehdotetut syötteet",
       "newsSources": "Uutislähteet",
-      "latestNewsMergesTheseFeeds": "Mitä tapahtuu? on aina mukana. Lisää musiikkiblogien valmiita syötteitä tai oma RSS/Atom; Uusimmat uutiset yhdistää ne, uusimmat ensin.",
+      "latestNewsMergesTheseFeeds": "Mitä täällä tapahtuu? on aina mukana. Lisää musiikkiblogien valmiita syötteitä tai oma RSS/Atom; Uusimmat uutiset yhdistää ne, uusimmat ensin.",
       "alwaysIncluded": "Aina mukana — samat jutut kuin Discoverissa ja /news-sivulla",
       "name": "Nimi",
       "rssOrAtomUrl": "RSS- tai Atom-osoite"
@@ -5851,7 +5854,11 @@
       "engagementUnits": "Sitoutumisyksiköt",
       "technical": "Tekninen",
       "billingPayouts": "Laskutus / maksut",
-      "other": "Muu"
+      "other": "Muu",
+      "askMoreInfo": "Kysy lisätietoja",
+      "askMoreInfoSubject": "Haluaisin lisätietoja Tahdista",
+      "membershipGoverning": "Jäsenyys ja hallinto",
+      "membershipGoverningSubject": "Kiinnostus hallitusjäsenyyteen"
     },
     "listeningPartyHeroMore": {
       "listeningParty": "Kuuntelujuhlat",
@@ -6243,7 +6250,7 @@
       "moreNews": "lisää uutisia",
       "latestNews": "Uusimmat uutiset",
       "allNews": "Kaikki uutiset",
-      "fromTahti": "Mitä tapahtuu?",
+      "fromTahti": "Mitä täällä tapahtuu?",
       "loadingNews": "Ladataan uutisia…",
       "noArticles": "Lähteissäsi ei ole juuri nyt artikkeleita.",
       "couldNotLoadSources": "Ei voitu ladata: {{names}}.",
