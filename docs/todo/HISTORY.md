@@ -7358,3 +7358,4 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 
 - Top nav audit: every top-bar / account-menu destination (Notifications → See all, Messages → Open all, Studio, My artist profile, logo) is a router link; nothing on a route change stops or clears the player. Regression journey `e2e/top-nav-keep-playing.spec.ts` plays a track, walks those links and asserts the same document keeps playing.
 - `processing-status-i18n` shipped in #2307 (0.0.553); leaf folded.
+- 2026-12-06 · Next 50o: Studio Tracks redesign folded — filters, waveforms, type multiselect and the Studio filter audit were done in 50i/50j; the user's row request (pill only for private/failed next to the upload date, processing only in the waveform bar, length under the genre pill, upload line in the action row) shipped here. The optional Studio home stats unify stays dropped.
