@@ -1,4 +1,4 @@
-import { preferTokenAuth } from '../lib/authTokenPreference';
+import { dropCookieSession, preferTokenAuth } from '../lib/authTokenPreference';
 import { apiErrorDetail, type ApiErrorBody } from './api-error-detail';
 import { getAuthSession } from './auth-session-client';
 import { cachedGet, clearGetCache } from './getCache';
@@ -58,9 +58,9 @@ async function requestJsonUncached<T>(
     !skipAuthRefresh &&
     !rest.credentials &&
     preferTokenAuth() &&
-    session.getAccessToken() !== null;
+    (session.getAccessToken() !== null || dropCookieSession());
   let res = await send(bearerOnly ? 'omit' : 'include');
-  if (bearerOnly && res.status === 401) {
+  if (bearerOnly && res.status === 401 && !dropCookieSession()) {
     res = await send('include');
   }
   if (!res.ok) {

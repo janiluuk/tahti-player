@@ -17,6 +17,8 @@ interface ImportMetaEnv {
   readonly VITE_HCAPTCHA_SITEKEY?: string;
   /** `1` prefers the JWT access token + refresh cookie over the cookie session (cookie stays the fallback). */
   readonly VITE_AUTH_PREFER_TOKENS?: string;
+  /** `1` (with VITE_AUTH_PREFER_TOKENS) drops the legacy session cookie: bearer token only, no cookie retry. */
+  readonly VITE_AUTH_DROP_COOKIE_SESSION?: string;
 }
 
 interface ImportMeta {

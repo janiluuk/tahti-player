@@ -124,7 +124,21 @@ repo. Needs the user's go-ahead before tahti-org work starts.
   'include'`, no bearer). No refresh cookie (legacy session) falls through to
   the cookie path unchanged. Not covered: the ~200 call sites that use raw
   `fetch` still send cookies. Left: roll the flag on in beta, watch 401 rates,
-  then default it on and remove the cookie path.
+  then default it on and remove the cookie path (see the drop flag below).
+
+- 2026-12-05 (next-40 #18): second flag `VITE_AUTH_DROP_COOKIE_SESSION=1`
+  (build) or `localStorage['tahti.auth.dropCookieSession']` `'1'`/`'0'`
+  (`lib/authTokenPreference.ts` `dropCookieSession()`); only takes effect while
+  `VITE_AUTH_PREFER_TOKENS` is on, off by default. On: `requestJson` and
+  `/api/auth/me` send `credentials: 'omit'` always, a 401 is final (no cookie
+  retry), and `/me` is not asked at all without an access token, so a visitor
+  with only a legacy cookie session is signed out once and signs in again to
+  get the refresh cookie. Login / refresh / logout keep credentials so the
+  refresh cookie is still set and cleared. Tests in
+  `auth-session-client.test.ts`. Still not covered: raw `fetch` call sites send
+  cookies. Next: flip prefer-tokens on in beta, watch 401 rates, then the drop
+  flag, then default both on and delete the cookie path (owner go-ahead for
+  each rollout step; both are build flags, nothing is enabled by this change).
 
 ### Phase 4 (this slice)
 
