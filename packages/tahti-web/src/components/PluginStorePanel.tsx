@@ -247,30 +247,32 @@ function AddonGroup({
 
   return (
     <section className="border-border rounded-md border">
-      <Button
-        variant="text"
-        size="flexible"
-        className="w-full gap-3 rounded-none p-3 text-left whitespace-normal active:scale-100"
-        aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
-      >
-        <span className="size-9 shrink-0 overflow-hidden rounded-md">
-          <ColorfulAddonIcon tone={tone}>
-            <Icon size={18} />
-          </ColorfulAddonIcon>
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-sm font-semibold">{title}</span>
-          <span className="text-foreground-secondary block text-xs">
-            {description}
+      <h2 className="m-0">
+        <Button
+          variant="text"
+          size="flexible"
+          className="w-full gap-3 rounded-none p-3 text-left whitespace-normal active:scale-100"
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span className="size-9 shrink-0 overflow-hidden rounded-md">
+            <ColorfulAddonIcon tone={tone}>
+              <Icon size={18} />
+            </ColorfulAddonIcon>
           </span>
-        </span>
-        <ChevronDownIcon
-          size={16}
-          aria-hidden
-          className={open ? 'rotate-180' : undefined}
-        />
-      </Button>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold">{title}</span>
+            <span className="text-foreground-secondary block text-xs">
+              {description}
+            </span>
+          </span>
+          <ChevronDownIcon
+            size={16}
+            aria-hidden
+            className={open ? 'rotate-180' : undefined}
+          />
+        </Button>
+      </h2>
       {open ? (
         <Suspense
           fallback={
