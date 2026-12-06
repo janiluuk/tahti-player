@@ -16,7 +16,7 @@ folder-picker / release-notes CI (#2289), Join auto-signin e2e (#2278).
 2. [x] `storybook-authdialog-fi-parity` — fi Join strings asserted after #2278 lands
 3. [x] `e2e-governance-admin-deep` — AGM/board beyond route health on admin
 4. [x] `ci-journey-timings-refresh` — refresh journey timing baselines
-5. [ ] `vitest-isolate-false-leak-hunt` — finish shuffle/isolate leftovers
+5. [x] `vitest-isolate-false-leak-hunt` — ChatReactionBar + shuffle + `check ci-master` already folded (next-40 / HISTORY 2026-12-06)
 
 ## B. Listen / Studio polish
 
@@ -43,9 +43,9 @@ folder-picker / release-notes CI (#2289), Join auto-signin e2e (#2278).
 
 ## E. i18n / a11y / docs
 
-20. [ ] `i18n-web-namespace-split-listen` — split en `web` Listen keys
+20. [x] `i18n-web-namespace-split-listen` — beachhead: lazy `listen` catalog (welcomeStrip, homeNews, listenSection, addons/widget dialogs)
 21. [ ] `i18n-web-namespace-split-discover-admin` — Discover + Admin split
-22. [ ] `storybook-play-census-ci` — census flake ranking job
+22. [x] `storybook-play-census-ci` — `rank-play-flakes.mjs` + Storybook census workflow ranks
 23. [x] `screen-reader-runbook-extend` — next routes after #2288 batch
 
 ## F. Decisions (deferred rows only — no inventing the pick)

@@ -2894,34 +2894,6 @@
       "programming": "Ohjelmisto",
       "hint": "Pois päältä olevat ominaisuudet näkyvät sivulla himmeinä muokatessa. Vierailijat eivät näe niitä."
     },
-    "addListenWidget": {
-      "open": "Lisää widget Kuuntele-sivulle",
-      "title": "Lisää kuuntelu-widget",
-      "chooseService": "Valitse palvelu, josta soittolista lisätään.",
-      "allAddons": "Selaa kaikkia lisäosia (uutissyötteet, radio, listat)",
-      "allAddonsTitle": "Kaikki Kuuntele-lisäosat",
-      "back": "Takaisin",
-      "fromService": "Lisää soittolista palvelusta {{service}}",
-      "playlistUrl": "Soittolistan linkki",
-      "example": "Esimerkki: {{example}}",
-      "rowName": "Rivin nimi",
-      "yourPlaylists": "Omat {{service}}-soittolistasi",
-      "trackCount_one": "{{count}} kappale",
-      "trackCount_other": "{{count}} kappaletta",
-      "add": "Lisää",
-      "added": "{{name}} lisätty Kuuntele-sivulle",
-      "connect": "Yhdistä {{service}}",
-      "connectHint": "Yhdistä {{service}} kerran, niin voit valita soittolistan tästä.",
-      "notConfigured": "{{service}}-soittolistojen valinta ei ole juuri nyt käytössä. Liitä linkki alle.",
-      "orPaste": "Tai liitä linkki",
-      "filterPlaylists": "Suodata soittolistoja",
-      "signInHint": "Liitä {{service}}-linkki alle tai kirjaudu sisään, niin voit valita omista soittolistoistasi.",
-      "signIn": "Kirjaudu sisään",
-      "loadingPlaylists": "Ladataan {{service}}-soittolistojasi…",
-      "noPlaylists": "{{service}}-tililtäsi ei löytynyt soittolistoja. Liitä linkki alle.",
-      "connectFailed": "Palvelun {{service}} yhdistäminen epäonnistui. Yritä uudelleen tai liitä linkki alle.",
-      "connectLogin": "Kirjaudu ensin sisään ja yhdistä sitten {{service}}. Voit myös liittää linkin alle."
-    },
     "tooltips": {
       "undoCtrlZ": "Kumoa (Ctrl+Z)",
       "exportAsM3u8": "Vie M3U8-tiedostona",
@@ -4157,14 +4129,6 @@
       "showPageHero": "Näytä sivun yläkortti",
       "theHeaderCardWithYour": "Otsakekortti, jossa on avatarisi, nimesi ja tilastosi kanavasivullasi."
     },
-    "welcomeStrip": {
-      "independentMusicLive": "Itsenäistä musiikkia, livenä.",
-      "tahtiIsNonprofitBroadcastingFor": "Tahti on voittoa tavoittelematonta lähetystoimintaa itsenäisille artisteille, tehty tukemaan artisteja eikä algoritmeja. Kuuntele liveshow’ita, ympärivuorokautista Tahti Radiota ja yhteisön uusia julkaisuja ilmaiseksi.",
-      "joinFree": "Liity ilmaiseksi",
-      "tahtiForArtists": "Tahti artisteille",
-      "whatIsTahti": "Mikä on Tahti?",
-      "hideThisIntroduction": "Piilota tämä esittely"
-    },
     "addStations": {
       "browseStations": "Selaa asemia",
       "yourStations": "Omat asemasi",
@@ -4827,10 +4791,6 @@
       "emptyTitle": "Kuuntele on tyhjä",
       "emptyDescription": "Lisää osio takaisin Lisää widget -painikkeesta, tai palauta widgetit, niin koko näkymä palaa."
     },
-    "listenSection": {
-      "loading": "Ladataan: {{title}}…",
-      "couldNotLoad": "{{title}} ei latautunut"
-    },
     "releaseTracksToRotation": {
       "addFromYourReleases": "Lisää julkaisuistasi",
       "putAReleasedTrackInto": "Lisää julkaistu kappale 24/7-rotaatioon lataamatta sitä uudelleen."
@@ -4861,12 +4821,6 @@
     "localLibraryBrowse": {
       "browseLocalLibrary": "Selaa paikallista kirjastoa",
       "addToPlaylist": "Lisää soittolistaan"
-    },
-    "homeNews": {
-      "showAllNews": "Näytä kaikki uutiset",
-      "fromTahti": "Mitä tapahtuu?",
-      "badge": "Uutiset",
-      "empty": "Ei vielä uutisia"
     },
     "listeningPartyTracklist": {
       "tracklist": "Kappalelista",
@@ -8149,51 +8103,6 @@
       "portalPreview": "Maksuportaalin esikatselu tilille {{accountId}} - tässä demossa ei ohjata oikeaan portaaliin.",
       "portalFailed": "Portaalin avaaminen epäonnistui"
     },
-    "listenAddonsPanelStates": {
-      "news": "Uutiset",
-      "soundcloudSaveFailed": "SoundCloud-profiilin tallennus epäonnistui. Yritä uudelleen.",
-      "enterHearthisUsername": "Anna hearthis.at-käyttäjänimesi.",
-      "mikseriWeekly": "Mikserin viikon biisit",
-      "mikseriPromoted": "Mikserin nostetut biisit",
-      "pasteFeedUrl": "Liitä http(s)-alkuinen RSS- tai Atom-syötteen osoite.",
-      "showFeedWhere": "Näytä syöte Kuuntele-sivulla, Syötteessä tai molemmissa.",
-      "installed": "Asennetut",
-      "available": "Saatavilla",
-      "favorites": "Suosikit",
-      "favoritesDescription": "Näytä suosikkikanavasi ja -kappaleesi omana osionaan Kuuntele-sivulla.",
-      "uninstallFavorites": "Poista Suosikit",
-      "newsDescription": "Näytä RSS- tai Atom-artikkelikaruselli Kuuntele-sivulla ja Syötteessäsi. Määritä pikkukuva ja syötteen osoite.",
-      "uninstallNews": "Poista Uutiset",
-      "title": "Otsikko",
-      "rssFeedUrl": "RSS-syötteen osoite",
-      "thumbnail": "Pikkukuva",
-      "thumbnailDescription": "Näytetään otsikon vieressä ja kun artikkelilla ei ole kuvaa.",
-      "showOnListen": "Näytä Kuuntele-sivulla",
-      "showInFeed": "Näytä Syötteessä",
-      "addFeed": "Lisää syöte",
-      "feedHint": "Liitä julkinen RSS 2.0- tai Atom-osoite. Artikkelit avautuvat lukijaan, ja alkuperäinen on yhden klikkauksen päässä.",
-      "installForFeeds": "Asenna tämä lisäosa lisätäksesi RSS-syötteitä Kuuntele-sivulle ja Syötteeseesi.",
-      "uninstall": "Poista",
-      "saving": "Tallennetaan…",
-      "resolving": "Selvitetään…",
-      "add": "Lisää",
-      "browseOwnSets": "Tai selaa omia settejäsi ja upota yksi suoraan.",
-      "yourHearthisUsername": "hearthis.at-käyttäjänimesi",
-      "loading": "Ladataan…",
-      "loadMySets": "Lataa setit",
-      "adding": "Lisätään…",
-      "mikseriHint": "Lisää virallinen Mikseri-lista. Top 40 voidaan rajata yhteen päätyylilajiin; lisää oma widget jokaiselle muulle seurattavalle tyylilajille.",
-      "top40Genre": "Top 40 -tyylilaji",
-      "addTop40": "Lisää Top 40",
-      "addListataivas": "Lisää Listataivas",
-      "addWeekly": "Lisää viikon biisit",
-      "addPromoted": "Lisää nostetut biisit",
-      "installForEmbeds": "Asenna tämä lisäosa lisätäksesi ja hallitaksesi upotuksia.",
-      "mikseriTop40": "Mikseri Top 40 · {{genre}}",
-      "allGenres": "Kaikki tyylilajit",
-      "uninstallNamed": "Poista: {{name}}",
-      "favoritesEnabledHint": "Käyttöön otetut suosikit näkyvät Kuuntele-sivulla."
-    },
     "hearthisCardStates": {
       "libraryLoadFailed": "hearthis.at-kirjastosi lataus epäonnistui.",
       "saved": "Tallennettu.",
@@ -8959,12 +8868,6 @@
     },
     "listenerWidgetsSectionText": {
       "internetRadio": "Nettiradio"
-    },
-    "addListenWidgetSpotify": {
-      "title": "Lisää soittolista tai artisti Spotifysta",
-      "link": "Soittolistan tai artistin linkki",
-      "yourArtist": "Spotify-artistisi",
-      "yourPlaylists": "Omat Spotify-soittolistasi"
     },
     "governanceGuide": {
       "documentsTitle": "Asiakirjat",

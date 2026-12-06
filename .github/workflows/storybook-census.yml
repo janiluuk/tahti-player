@@ -45,6 +45,18 @@ jobs:
           CENSUS_FILTER: ${{ inputs.filter }}
         run: node scripts/census-plays.mjs --out "$RUNNER_TEMP/census.csv" "$CENSUS_FILTER" | tee "$RUNNER_TEMP/census.summary.txt"
 
+      - name: Rank play flakes
+        if: always()
+        working-directory: packages/storybook
+        run: |
+          if [ -f "$RUNNER_TEMP/census.vitest.log" ]; then
+            node scripts/rank-play-flakes.mjs "$RUNNER_TEMP/census.vitest.log" \
+              --out "$RUNNER_TEMP/census.ranks.csv" --top 40 \
+              | tee "$RUNNER_TEMP/census.ranks.txt"
+          else
+            echo 'no vitest log to rank' | tee "$RUNNER_TEMP/census.ranks.txt"
+          fi
+
       - name: Summarise
         if: always()
         run: |
@@ -52,6 +64,11 @@ jobs:
             echo '### Storybook census'
             echo '```'
             tail -n 12 "$RUNNER_TEMP/census.summary.txt" 2>/dev/null || echo 'no summary'
+            echo '```'
+            echo
+            echo '### Slowest / failed plays'
+            echo '```'
+            head -n 25 "$RUNNER_TEMP/census.ranks.txt" 2>/dev/null || echo 'no ranks'
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -64,4 +81,6 @@ jobs:
             ${{ runner.temp }}/census.csv
             ${{ runner.temp }}/census.vitest.log
             ${{ runner.temp }}/census.summary.txt
+            ${{ runner.temp }}/census.ranks.csv
+            ${{ runner.temp }}/census.ranks.txt
           if-no-files-found: ignore

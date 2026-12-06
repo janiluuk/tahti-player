@@ -4,12 +4,16 @@ import { initReactI18next } from 'react-i18next';
 import {
   ADMIN_NAMESPACE,
   lazyLocaleBackend,
+  LISTEN_NAMESPACE,
   STUDIO_NAMESPACE,
 } from './lazyLocales';
 import { DEFAULT_LOCALE } from './locales';
 import en_US from './locales/en_US.json';
+import listen_en_US from './locales/listen/en_US.json';
 
-export const resources = { en_US } as const;
+export const resources = {
+  en_US: { ...en_US, [LISTEN_NAMESPACE]: listen_en_US },
+} as const;
 
 // Re-evaluating this module (HMR, vitest resetModules) must not re-init the
 // shared i18next singleton: init replaces the resource store while the
@@ -30,7 +34,7 @@ if (!i18n.isInitialized) {
       defaultNS: 'common',
       // Every catalog namespace, so a lazily loaded locale fetches all of them
       // on changeLanguage instead of only the ones a component has requested.
-      ns: Object.keys(en_US),
+      ns: Object.keys(resources.en_US),
       interpolation: {
         escapeValue: false,
       },
@@ -48,6 +52,11 @@ export function loadAdminNamespace(): Promise<void> {
 /** Resolves once the studio strings for the current language (and English) are loaded. */
 export function loadStudioNamespace(): Promise<void> {
   return i18n.loadNamespaces(STUDIO_NAMESPACE);
+}
+
+/** Resolves once the listen strings for the current language (and English) are loaded. */
+export function loadListenNamespace(): Promise<void> {
+  return i18n.loadNamespaces(LISTEN_NAMESPACE);
 }
 
 export default i18n;

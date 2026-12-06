@@ -118,6 +118,7 @@ Documented in `docs/agent/TESTING.md`.
 
 - [ ] Record Chrome's own log at the drop (`--enable-logging=stderr --v=1`
       via `STORYBOOK_CHROMIUM_ARGS`) to see which side closes the sockets.
-- [ ] Try a run on Linux CI with the census to compare the heap curve with the
+- [x] Try a run on Linux CI with the census to compare the heap curve with the
       Mac: run the manual **Storybook census** workflow
-      (`.github/workflows/storybook-census.yml`, workflow_dispatch, uploads the CSV).
+      (`.github/workflows/storybook-census.yml`, workflow_dispatch, uploads the CSV
+      and `rank-play-flakes.mjs` ranks). Owner still needs to dispatch a run.

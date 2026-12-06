@@ -76,7 +76,7 @@ export function ListenSection({
       aria-busy={status === 'loading'}
       aria-label={
         status === 'loading'
-          ? t('listenSection.loading', { title: title.toLowerCase() })
+          ? t('listen:listenSection.loading', { title: title.toLowerCase() })
           : undefined
       }
     >
@@ -102,7 +102,7 @@ export function ListenSection({
         )
       ) : status === 'error' ? (
         <PageError
-          title={t('listenSection.couldNotLoad', { title })}
+          title={t('listen:listenSection.couldNotLoad', { title })}
           description={t('loadErrors.theRestOfListenStillWorks')}
           onRetry={onRetry}
         />
