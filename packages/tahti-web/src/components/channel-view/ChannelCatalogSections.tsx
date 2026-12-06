@@ -76,6 +76,10 @@ export function ChannelCatalogSections({
     };
   }, [attempt, username]);
 
+  const listedCollections = (profile?.collections ?? []).filter(
+    (collection) => collection.itemCount > 0,
+  );
+
   const playAlbum = (playables: TahtiPlayable[]) => {
     const [head, ...rest] = playables;
     if (head) {
@@ -113,34 +117,42 @@ export function ChannelCatalogSections({
 
   return (
     <>
-      <ArtistReleasesGrid
-        releases={releaseTiles}
-        artistName={displayName}
-        channelSlug={channelSlug}
-        onPlayRelease={(release) => {
-          const playables = releasePlayables(release, displayName, channelSlug);
-          if (playables.length === 0) {
-            return;
-          }
-          if (queueLength > 0) {
-            setAlbumPrompt({ title: release.title, playables });
-            return;
-          }
-          playAlbum(playables);
-        }}
-        onQueueRelease={(release, playables) => {
-          if (playables.length > 1) {
-            setQueuePrompt({ title: release.title, playables });
-            return;
-          }
-          queueAlbum(playables);
-        }}
-        onTitleClick={setTracklistRelease}
-      />
-      <ArtistPlaylistsGrid
-        collections={profile?.collections ?? []}
-        username={username}
-      />
+      {releaseTiles.length > 0 ? (
+        <ArtistReleasesGrid
+          releases={releaseTiles}
+          artistName={displayName}
+          channelSlug={channelSlug}
+          onPlayRelease={(release) => {
+            const playables = releasePlayables(
+              release,
+              displayName,
+              channelSlug,
+            );
+            if (playables.length === 0) {
+              return;
+            }
+            if (queueLength > 0) {
+              setAlbumPrompt({ title: release.title, playables });
+              return;
+            }
+            playAlbum(playables);
+          }}
+          onQueueRelease={(release, playables) => {
+            if (playables.length > 1) {
+              setQueuePrompt({ title: release.title, playables });
+              return;
+            }
+            queueAlbum(playables);
+          }}
+          onTitleClick={setTracklistRelease}
+        />
+      ) : null}
+      {listedCollections.length > 0 ? (
+        <ArtistPlaylistsGrid
+          collections={listedCollections}
+          username={username}
+        />
+      ) : null}
       <AlbumPlayPromptDialog
         title={albumPrompt?.title ?? null}
         onClose={() => setAlbumPrompt(null)}

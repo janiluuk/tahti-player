@@ -193,6 +193,7 @@ export function useChannelData(slug: string, refreshKey: number) {
   return {
     channel,
     sounds: sounds.data,
+    profileTracks: artist?.tracks ?? [],
     discoWidgets: widgets.data,
     channelBlocks: blocks.data,
     liveShows: shows.data,

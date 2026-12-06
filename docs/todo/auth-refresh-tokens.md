@@ -139,6 +139,7 @@ repo. Needs the user's go-ahead before tahti-org work starts.
   cookies. Next: flip prefer-tokens on in beta, watch 401 rates, then the drop
   flag, then default both on and delete the cookie path (owner go-ahead for
   each rollout step; both are build flags, nothing is enabled by this change).
+  Operator playbook: [`packages/tahti-web/docs/AUTH-COOKIE-CUTOVER.md`](../../packages/tahti-web/docs/AUTH-COOKIE-CUTOVER.md).
 
 ### Phase 4 (this slice)
 

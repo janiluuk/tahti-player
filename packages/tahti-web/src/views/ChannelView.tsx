@@ -106,6 +106,7 @@ export function ChannelView({ slug }: { slug: string }) {
   const {
     channel,
     sounds,
+    profileTracks,
     discoWidgets,
     channelBlocks,
     liveShows,
@@ -183,7 +184,12 @@ export function ChannelView({ slug }: { slug: string }) {
   }, [search.edit, isOwner]);
 
   const { pinnedPlayables, catalogPlayables, channelTrackIds } =
-    useChannelPlayables(sounds, slug);
+    useChannelPlayables(
+      sounds,
+      slug,
+      profileTracks,
+      channel?.user.displayName ?? '',
+    );
 
   const getTrackMeta = useMemo(() => channelTrackMeta(sounds), [sounds]);
   const channelPlayables = useMemo(

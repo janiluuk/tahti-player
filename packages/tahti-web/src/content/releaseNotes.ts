@@ -40,12 +40,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.532',
+    version: '0.0.533',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Channel pages skip blocks with nothing in them: no “No releases yet”, no empty playlists and no “No upcoming shows booked” for visitors, and the Tahti ry member badge says Member instead of showing an empty-looking pill.',
+          'When channel items have no playable audio, the page falls back to the artist’s profile tracks so a channel with music no longer looks empty.',
           'Joining is just email and password now: you start as a listener, confirm the link we send, and Tahti signs you in as soon as the address is verified — no account-type picker or duplicate password heading on the way in.',
           'Three new 3D visualizers: fly through a tunnel of rings that speeds up with the music, watch a planet’s rings pulse while its moons orbit, or see a field of cubes ripple out from the centre on every beat.',
           'Artist and track pages share clearer titles, descriptions and artwork with search engines and link previews, so finding someone or a track by name leads to the right page more often.',
