@@ -527,6 +527,7 @@ export function ArtistPanel({
             }}
           >
             <HelpTitle
+              as="h2"
               title={t('settingsBody.artist.socialLinksTitle')}
               help={t('settingsBody.artist.connectionsHint')}
             />
