@@ -5457,11 +5457,6 @@
       "somethingWentWrong": "Something went wrong",
       "thisPageHitAnUnexpected": "This page hit an unexpected error. Try again, or go back to Listen."
     },
-    "profileBackdropSection": {
-      "removeBackdrop": "Remove backdrop",
-      "profileBackdrop": "Profile backdrop",
-      "aWideImageBehindYour": "A wide image behind your artist page header. Your channel's slideshow, when set, is shown instead."
-    },
     "avatarThemePicker": {
       "avatarColour": "Avatar color",
       "fillsYourAvatarWhileYou": "Fills your avatar while you have no profile picture.",
@@ -7789,9 +7784,6 @@
     "artistCreditsText": {
       "credits": "Credits"
     },
-    "profileBackdropSectionFields": {
-      "jpegPngOrWebpWide": "JPEG, PNG or WebP, wide (about 4:1) works best"
-    },
     "publishToReleaseSectionFields": {
       "currentAudio": "Current audio"
     },
@@ -8245,12 +8237,6 @@
       "saving": "Saving…",
       "saveChanges": "Save changes",
       "adding": "Adding…"
-    },
-    "profileBackdropSectionStates": {
-      "replaceBackdrop": "Replace backdrop",
-      "addABackdrop": "Add a backdrop",
-      "uploading": "Uploading…",
-      "chooseImage": "Choose image"
     },
     "profileLogoSectionStates": {
       "replaceLogo": "Replace logo",

@@ -31,7 +31,7 @@ export function ProfileBackdropDialog({
   backdropUrl: string | null;
   onChange: (url: string | null) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [busy, setBusy] = useState(false);
   const [uploadOpen, setUploadOpen] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
@@ -107,7 +107,7 @@ export function ProfileBackdropDialog({
       <ConfirmDialog
         destructive
         isOpen={isOpen && confirmRemove}
-        title={t('profileBackdropSection.removeBackdrop')}
+        title={t('studio:profileBackdropSection.removeBackdrop')}
         description={t('imageSlotPreviewDialog.thisCanTBeUndone')}
         confirmLabel={
           busy
@@ -123,21 +123,23 @@ export function ProfileBackdropDialog({
         className="max-w-xl"
       >
         <Dialog.Title>
-          {t('profileBackdropSection.profileBackdrop')}
+          {t('studio:profileBackdropSection.profileBackdrop')}
         </Dialog.Title>
         <Dialog.Description>
-          {t('profileBackdropSection.aWideImageBehindYour')}
+          {t('studio:profileBackdropSection.aWideImageBehindYour')}
         </Dialog.Description>
         <div className="mt-4 flex flex-col gap-3">
           <FilePicker
             labels={{
               title: backdropUrl
-                ? t('profileBackdropSectionStates.replaceBackdrop')
-                : t('profileBackdropSectionStates.addABackdrop'),
-              description: t('profileBackdropSectionFields.jpegPngOrWebpWide'),
+                ? t('studio:profileBackdropSectionStates.replaceBackdrop')
+                : t('studio:profileBackdropSectionStates.addABackdrop'),
+              description: t(
+                'studio:profileBackdropSectionFields.jpegPngOrWebpWide',
+              ),
               browse: busy
-                ? t('profileBackdropSectionStates.uploading')
-                : t('profileBackdropSectionStates.chooseImage'),
+                ? t('studio:profileBackdropSectionStates.uploading')
+                : t('studio:profileBackdropSectionStates.chooseImage'),
             }}
             accept={IMAGE_UPLOAD_ACCEPT_ATTR}
             disabled={busy}

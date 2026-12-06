@@ -65,7 +65,7 @@ export function ProfileIdentityHeader({
             placeholder={
               <span className="text-foreground-secondary flex flex-col items-center gap-1 text-sm">
                 <ImageIcon size={28} aria-hidden />
-                {t('profileBackdropSectionStates.addABackdrop')}
+                {t('studio:profileBackdropSectionStates.addABackdrop')}
               </span>
             }
           />

@@ -5457,11 +5457,6 @@
       "somethingWentWrong": "Jokin meni vikaan",
       "thisPageHitAnUnexpected": "Sivulla tapahtui odottamaton virhe. Yritä uudelleen tai palaa Kuuntele-sivulle."
     },
-    "profileBackdropSection": {
-      "removeBackdrop": "Poista taustakuva",
-      "profileBackdrop": "Profiilin taustakuva",
-      "aWideImageBehindYour": "Leveä kuva artistisivusi otsakkeen takana. Kanavasi diaesitys näytetään sen sijaan, jos se on asetettu."
-    },
     "avatarThemePicker": {
       "avatarColour": "Avatarin väri",
       "fillsYourAvatarWhileYou": "Täyttää avatarisi, kun sinulla ei ole profiilikuvaa.",
@@ -7789,9 +7784,6 @@
     "artistCreditsText": {
       "credits": "Tekijät"
     },
-    "profileBackdropSectionFields": {
-      "jpegPngOrWebpWide": "JPEG, PNG tai WebP, leveä (noin 4:1) toimii parhaiten"
-    },
     "publishToReleaseSectionFields": {
       "currentAudio": "Nykyinen ääni"
     },
@@ -8245,12 +8237,6 @@
       "saving": "Tallennetaan…",
       "saveChanges": "Tallenna muutokset",
       "adding": "Lisätään…"
-    },
-    "profileBackdropSectionStates": {
-      "replaceBackdrop": "Vaihda taustakuva",
-      "addABackdrop": "Lisää taustakuva",
-      "uploading": "Ladataan…",
-      "chooseImage": "Valitse kuva"
     },
     "profileLogoSectionStates": {
       "replaceLogo": "Vaihda logo",

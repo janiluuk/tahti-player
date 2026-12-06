@@ -1945,5 +1945,19 @@
   },
   "profileLogoSectionFields": {
     "pngOrWebpWithA": "PNG tai WebP läpinäkyvällä taustalla"
+  },
+  "profileBackdropSection": {
+    "removeBackdrop": "Poista taustakuva",
+    "profileBackdrop": "Profiilin taustakuva",
+    "aWideImageBehindYour": "Leveä kuva artistisivusi otsakkeen takana. Kanavasi diaesitys näytetään sen sijaan, jos se on asetettu."
+  },
+  "profileBackdropSectionStates": {
+    "replaceBackdrop": "Vaihda taustakuva",
+    "addABackdrop": "Lisää taustakuva",
+    "uploading": "Ladataan…",
+    "chooseImage": "Valitse kuva"
+  },
+  "profileBackdropSectionFields": {
+    "jpegPngOrWebpWide": "JPEG, PNG tai WebP, leveä (noin 4:1) toimii parhaiten"
   }
 }

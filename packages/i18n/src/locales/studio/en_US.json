@@ -1945,5 +1945,19 @@
   },
   "profileLogoSectionFields": {
     "pngOrWebpWithA": "PNG or WebP with a transparent background"
+  },
+  "profileBackdropSection": {
+    "removeBackdrop": "Remove backdrop",
+    "profileBackdrop": "Profile backdrop",
+    "aWideImageBehindYour": "A wide image behind your artist page header. Your channel's slideshow, when set, is shown instead."
+  },
+  "profileBackdropSectionStates": {
+    "replaceBackdrop": "Replace backdrop",
+    "addABackdrop": "Add a backdrop",
+    "uploading": "Uploading…",
+    "chooseImage": "Choose image"
+  },
+  "profileBackdropSectionFields": {
+    "jpegPngOrWebpWide": "JPEG, PNG or WebP, wide (about 4:1) works best"
   }
 }
