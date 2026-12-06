@@ -3,13 +3,16 @@ import { backdropAreaPreset } from './presets/backdropArea';
 import { backdropBoxPreset } from './presets/backdropBox';
 import { cloudscapePreset } from './presets/cloudscape';
 import { colorInstancesPreset } from './presets/colorInstances';
+import { cubeFieldPreset } from './presets/cubeField';
 import { fatLinesPreset } from './presets/fatLines';
 import { iesSpotlightPreset } from './presets/iesSpotlight';
 import { interactivePointsPreset } from './presets/interactivePoints';
 import { lensFlaresPreset } from './presets/lensFlares';
 import { lineTanglePreset } from './presets/lineTangle';
+import { orbitingRingsPreset } from './presets/orbitingRings';
 import { particleFieldPreset } from './presets/particleField';
 import { reactiveGridPreset } from './presets/reactiveGrid';
+import { tunnelFlythroughPreset } from './presets/tunnelFlythrough';
 import { videoKinectPreset } from './presets/videoKinect';
 import { waterRipplePreset } from './presets/waterRipple';
 import { waveformBarsPreset } from './presets/waveformBars';
@@ -42,6 +45,9 @@ export const visualizerPresets: VisualizerPreset[] = [
   videoKinectPreset,
   backdropAreaPreset,
   colorInstancesPreset,
+  tunnelFlythroughPreset,
+  orbitingRingsPreset,
+  cubeFieldPreset,
 ];
 
 const presetById = new Map(visualizerPresets.map((p) => [p.id, p]));

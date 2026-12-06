@@ -51,6 +51,24 @@ export const ReactiveGrid: Story = {
   },
 };
 
+export const TunnelFlythrough: Story = {
+  args: {
+    preset: 'TUNNEL_FLYTHROUGH',
+  },
+};
+
+export const OrbitingRings: Story = {
+  args: {
+    preset: 'ORBITING_RINGS',
+  },
+};
+
+export const CubeField: Story = {
+  args: {
+    preset: 'CUBE_FIELD',
+  },
+};
+
 export const Minimal: Story = {
   name: 'Minimal (CSS gradient fallback)',
   args: {
