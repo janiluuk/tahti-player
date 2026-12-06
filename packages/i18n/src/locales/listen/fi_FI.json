@@ -194,5 +194,18 @@
     "offAir": "Ei lähetyksessä",
     "streamPending": "Striimi odottaa",
     "yourStation": "Oma asemasi"
+  },
+  "listenAddonsTabEmptyText": {
+    "everythingHereIsInstalled": "Kaikki täällä on jo asennettu."
+  },
+  "listenAddonsPanelLabels": {
+    "addALink": "Lisää {{name}}-linkki"
+  },
+  "listenBrainzIntegrationRowStates": {
+    "updateToken": "Päivitä tunniste",
+    "saveAndEnable": "Tallenna ja ota käyttöön"
+  },
+  "newsFeeds30j": {
+    "added": "{{name}} lisätty"
   }
 }

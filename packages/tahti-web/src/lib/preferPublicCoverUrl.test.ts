@@ -21,4 +21,13 @@ describe('preferPublicCoverUrl', () => {
   it('returns null when nothing is provided', () => {
     expect(preferPublicCoverUrl(null, undefined)).toBeNull();
   });
+
+  it('keeps the primary when both candidates are already public', () => {
+    expect(
+      preferPublicCoverUrl(
+        'https://cdn.example/a.jpg',
+        'https://cdn.example/b.jpg',
+      ),
+    ).toBe('https://cdn.example/a.jpg');
+  });
 });

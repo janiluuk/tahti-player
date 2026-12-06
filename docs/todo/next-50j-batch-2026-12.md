@@ -2,12 +2,14 @@
 
 **Status:** partial
 
-Engineering batch after Next 50i / Events music-source filters (#2301). Prefer
-finishing **partial** INDEX leaves with PR-sized code, DECISIONS/hygiene folds,
-dry scripts, and tests. **Cross-repo OK** (player `feat/next-50j-partials` +
-org `feat/next-50j-org`). Skip pure ops / live-only / hardware checks unless
-the slice is a dry-run script or a “deferred until owner picks” row. One map
-file; fold rows when a slice ships.
+~40/50 + CI fixes on #2302. Landable leftovers carried to
+[`next-50k-batch-2026-12.md`](next-50k-batch-2026-12.md). Engineering batch
+after Next 50i / Events music-source filters (#2301). Prefer finishing
+**partial** INDEX leaves with PR-sized code, DECISIONS/hygiene folds, dry
+scripts, and tests. **Cross-repo OK** (player `feat/next-50j-partials` + org
+`feat/next-50j-org`). Skip pure ops / live-only / hardware checks unless the
+slice is a dry-run script or a “deferred until owner picks” row. One map file;
+fold rows when a slice ships.
 
 Do not re-open here: Grafana host 502 live fix, CDN openresty live apply,
 retention prod apply, OAuth provider secrets, pulseforge / pixi spikes,

@@ -19,8 +19,8 @@ Live audit 2026-12-06 (after `seo-canonical-host` fold).
 
 ## Left
 
-- Deploy tahti-org OG changes + tahti-web nginx.
-- Live curl QA: Facebook/Twitterbot/Googlebot HTML for `/u/:user` and `/t/:id` show real title, description, non-default image when artwork exists, plus JSON-LD.
+- Deploy tahti-org OG changes + tahti-web nginx (WebP fallback, Twitter tags, JSON-LD).
+- Live curl QA checklist: Facebook / Twitterbot / Googlebot HTML for `/u/:user` and `/t/:id` — real title, description, non-default `og:image` / `twitter:image` when artwork exists, plus JSON-LD.
 
 ## Done when
 

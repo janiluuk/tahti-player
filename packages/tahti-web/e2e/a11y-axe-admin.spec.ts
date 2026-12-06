@@ -12,6 +12,7 @@ const ROUTES = [
   '/admin/users',
   '/admin/moderation',
   '/admin/governance',
+  '/admin/storage',
 ] as const;
 
 for (const [viewportName, viewport] of Object.entries(AXE_VIEWPORTS)) {

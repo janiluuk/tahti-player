@@ -17,7 +17,7 @@ export function ListenAddonsTabEmpty({
   availableCount: number;
   onBrowse: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   if (tab === 'installed' && installedCount === 0) {
     return (
       <PageEmpty
@@ -36,7 +36,7 @@ export function ListenAddonsTabEmpty({
   if (tab === 'available' && availableCount === 0) {
     return (
       <p className="text-foreground-secondary text-sm">
-        {t('listenAddonsTabEmptyText.everythingHereIsInstalled')}
+        {t('listen:listenAddonsTabEmptyText.everythingHereIsInstalled')}
       </p>
     );
   }

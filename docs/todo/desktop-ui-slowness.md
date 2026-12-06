@@ -2,7 +2,7 @@
 
 **Status:** partial
 
-2026-11-03: the user reported sluggish scrolling again on the release build. `main.rs` no longer sets `WEBKIT_DISABLE_COMPOSITING_MODE=1` by default (only on SteamOS or with `TAHTI_SAFE_RENDERING=1`), so WebKitGTK composites on the GPU. A release build launched with `WEBKIT_DISABLE_COMPOSITING_MODE=0` on this NVIDIA 580 / Wayland machine started without new errors; waiting on the user's scroll check.
+2026-11-03: the user reported sluggish scrolling again on the release build. `main.rs` no longer sets `WEBKIT_DISABLE_COMPOSITING_MODE=1` by default (only on SteamOS or with `TAHTI_SAFE_RENDERING=1`), so WebKitGTK composites on the GPU. A release build launched with `WEBKIT_DISABLE_COMPOSITING_MODE=0` on this NVIDIA 580 / Wayland machine started without new errors; waiting on the user's scroll check. Measure harness: `docs/todo/desktop-ui-slowness-measure.md` (no invent — report back from hardware).
 **Reported:** 2026-09-21 by the user after running `pnpm dev` (debug build) on Linux/NVIDIA (Wayland session). Radio thumbnails were also missing — fixed separately (`e0914956e`, `packages/player/vite.config.ts` now serves/bundles `tahti-web/public/{radio-logos,artwork-presets,mock,assets}`).
 
 ## Shipped (2026-11-19)

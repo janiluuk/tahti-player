@@ -101,6 +101,7 @@ export function ArtistPopularTracks({
             items={split.embeds}
             playAll
             filterable
+            initialLimit={24}
             allowGrid={false}
             surfaceClassName="bg-background-secondary"
             flushOnPhone

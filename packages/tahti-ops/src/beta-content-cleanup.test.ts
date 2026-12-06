@@ -33,6 +33,11 @@ describe('content beta-cleanup', () => {
         releases: [{ id: '1', title: 'test' }],
       }),
     ).toEqual([{ id: '1', title: 'test' }]);
+    expect(
+      parseLatestReleasesBody({
+        data: { releases: [{ id: '3', title: 'demo' }] },
+      }),
+    ).toEqual([{ id: '3', title: 'demo' }]);
     expect(parseLatestReleasesBody([{ id: '2', title: 'asdf' }])).toEqual([
       { id: '2', title: 'asdf' },
     ]);

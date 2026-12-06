@@ -51,6 +51,12 @@ export function parseLatestReleasesBody(body) {
   if (Array.isArray(body?.releases)) {
     return body.releases;
   }
+  if (Array.isArray(body?.data?.releases)) {
+    return body.data.releases;
+  }
+  if (Array.isArray(body?.data)) {
+    return body.data;
+  }
   if (Array.isArray(body)) {
     return body;
   }

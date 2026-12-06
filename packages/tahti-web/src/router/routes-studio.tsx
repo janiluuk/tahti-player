@@ -223,6 +223,16 @@ export const studioReleaseDetailRoute = createRoute({
 export const studioCollectionsRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: '/studio/collections',
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { q?: string; type?: string } => {
+    const q = typeof search.q === 'string' ? search.q.trim() : '';
+    const type = typeof search.type === 'string' ? search.type.trim() : '';
+    return {
+      q: q || undefined,
+      type: type || undefined,
+    };
+  },
   component: StudioCollectionsView,
 });
 
