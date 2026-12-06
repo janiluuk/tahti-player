@@ -2142,5 +2142,10 @@
     "whatIsThisBroadcastAbout": "Mistä tämä lähetys kertoo?",
     "showType": "Ohjelman tyyppi",
     "visibility": "Näkyvyys"
+  },
+  "studioGoLive": {
+    "confirmTitle": "Mennäänkö liveen?",
+    "confirmDescription": "Lähetyksesi korvaa kanavan rotaation, ja kuulijat alkavat kuulla sen heti.",
+    "confirmLabel": "Mene liveen"
   }
 }

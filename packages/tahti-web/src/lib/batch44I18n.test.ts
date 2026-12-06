@@ -19,7 +19,7 @@ describe('batch 44 i18n leftovers', () => {
       );
       expect(t('studioEditorList.title').length).toBeGreaterThan(0);
       expect(t('studioEditorList.emptyTitle').length).toBeGreaterThan(0);
-      expect(t('studioGoLive.confirmTitle').length).toBeGreaterThan(0);
+      expect(t('studio:studioGoLive.confirmTitle').length).toBeGreaterThan(0);
       expect(t('toasts.radio247SettingsSaved').length).toBeGreaterThan(0);
       expect(t('toasts.rotationSourceSaved').length).toBeGreaterThan(0);
       expect(t('toasts.channelCreated').length).toBeGreaterThan(0);

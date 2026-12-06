@@ -399,9 +399,9 @@ export function StudioGoLiveView() {
 
           <ConfirmDialog
             isOpen={confirmGoLive}
-            title={t('studioGoLive.confirmTitle')}
-            description={t('studioGoLive.confirmDescription')}
-            confirmLabel={t('studioGoLive.confirmLabel')}
+            title={t('studio:studioGoLive.confirmTitle')}
+            description={t('studio:studioGoLive.confirmDescription')}
+            confirmLabel={t('studio:studioGoLive.confirmLabel')}
             onCancel={() => setConfirmGoLive(false)}
             onConfirm={() => {
               setConfirmGoLive(false);

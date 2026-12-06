@@ -3336,11 +3336,6 @@
       "createFailed": "Projektia ei voitu luoda.",
       "loading": "Ladataan…"
     },
-    "studioGoLive": {
-      "confirmTitle": "Mennäänkö liveen?",
-      "confirmDescription": "Lähetyksesi korvaa kanavan rotaation, ja kuulijat alkavat kuulla sen heti.",
-      "confirmLabel": "Mene liveen"
-    },
     "multistream": {
       "removeTitleNamed": "Poistetaanko {{name}}?",
       "removeTitle": "Poistetaanko kohde?",

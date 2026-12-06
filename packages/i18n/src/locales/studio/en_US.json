@@ -2142,5 +2142,10 @@
     "whatIsThisBroadcastAbout": "What is this broadcast about?",
     "showType": "Show type",
     "visibility": "Visibility"
+  },
+  "studioGoLive": {
+    "confirmTitle": "Go live now?",
+    "confirmDescription": "Your broadcast replaces the channel rotation and listeners start hearing it immediately.",
+    "confirmLabel": "Go live"
   }
 }

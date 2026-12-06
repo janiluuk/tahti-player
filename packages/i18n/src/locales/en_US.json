@@ -3336,11 +3336,6 @@
       "createFailed": "Could not create the project.",
       "loading": "Loading…"
     },
-    "studioGoLive": {
-      "confirmTitle": "Go live now?",
-      "confirmDescription": "Your broadcast replaces the channel rotation and listeners start hearing it immediately.",
-      "confirmLabel": "Go live"
-    },
     "multistream": {
       "removeTitleNamed": "Remove {{name}}?",
       "removeTitle": "Remove destination?",
