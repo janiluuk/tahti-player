@@ -77,14 +77,12 @@ describe('ChannelUpcomingShows', () => {
     );
   });
 
-  it('says so when nothing is booked', async () => {
-    await renderShows({ shows: [], series: [] });
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'No upcoming shows booked.',
-    );
+  it('shows nothing to visitors when nothing is booked', async () => {
+    const { container } = await renderShows({ shows: [], series: [] });
+    expect(container).toBeEmptyDOMElement();
   });
 
-  it('says so when a series exists but nothing is booked', async () => {
+  it('shows nothing when a series exists but nothing is booked', async () => {
     await renderShows({
       shows: [],
       series: [
@@ -95,9 +93,7 @@ describe('ChannelUpcomingShows', () => {
         },
       ],
     });
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'No upcoming shows booked.',
-    );
+    expect(screen.queryByText('No upcoming shows booked.')).toBeNull();
   });
 });
 

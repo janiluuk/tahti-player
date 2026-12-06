@@ -1,3 +1,7 @@
+## 2026-12-06 — Channel empty blocks + Member pill (0.0.532)
+
+Hide empty Releases / playlists / upcoming shows on public channel pages; Member badge shows “Member” / “Jäsen”. Next 50f batch map opened.
+
 ## 2026-12-06 — Simple Join: listener default + verify poll (0.0.531)
 
 Join is email + password + confirm only (listener by default). After Create

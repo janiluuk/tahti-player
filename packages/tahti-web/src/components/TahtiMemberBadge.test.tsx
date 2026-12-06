@@ -16,11 +16,11 @@ vi.mock('./ChannelVisualizer', () => ({ ChannelVisualizer: () => null }));
 describe('TahtiMemberBadge', () => {
   afterEach(cleanup);
 
-  it('shows a check-mark pill named Tahti ry member for members', () => {
+  it('shows a Member pill named Tahti ry member for members', () => {
     render(<TahtiMemberBadge isMember />);
     const badge = screen.getByTestId('tahti-member-badge');
     expect(badge.getAttribute('aria-label')).toBe('Tahti ry member');
-    expect(badge.textContent).toBe('');
+    expect(badge.textContent).toBe('Member');
     expect(badge.querySelector('svg')).toBeTruthy();
     act(() => {
       fireEvent.focus(badge);
