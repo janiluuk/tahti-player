@@ -17,6 +17,7 @@ import { Badge, Button, ButtonLink, MediaArtwork } from '@tahti-player/ui';
 import { fetchTotpStatus } from '../../../api/security';
 import { browserLocale, WEB_LOCALES } from '../../../lib/locale';
 import { useAuthStore } from '../../../stores/authStore';
+import { useChannelSetupModalStore } from '../../../stores/channelSetupModalStore';
 import { useLanguageStore } from '../../../stores/languageStore';
 import { useSettingsModalStore } from '../../../stores/settingsModalStore';
 import { SettingsRow } from '../SettingsFields';
@@ -57,6 +58,7 @@ export function AccountOverview() {
   const logout = useAuthStore((s) => s.logout);
   const open = useSettingsModalStore((s) => s.open);
   const closeSettings = useSettingsModalStore((s) => s.close);
+  const openChannelSetup = useChannelSetupModalStore((s) => s.open);
   const twoFactorOn = useTwoFactorEnabled();
   const languageName = useLanguageName();
 
@@ -109,17 +111,35 @@ export function AccountOverview() {
             {t('settingsBody.account.editArtistProfile')}
           </ButtonLink>
         ) : (
-          <Button
-            size="sm"
-            variant="secondary"
-            data-testid="account-edit-profile"
-            onClick={() => open('artist')}
-          >
-            <UserCircle2 size={15} aria-hidden className="mr-1.5" />
-            {t('settingsBody.account.editProfile')}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              size="sm"
+              variant="secondary"
+              data-testid="account-edit-profile"
+              onClick={() => open('artist')}
+            >
+              <UserCircle2 size={15} aria-hidden className="mr-1.5" />
+              {t('settingsBody.account.editProfile')}
+            </Button>
+            <Button
+              size="sm"
+              data-testid="account-become-artist"
+              onClick={() => {
+                closeSettings();
+                openChannelSetup();
+              }}
+            >
+              {t('settingsBody.account.becomeArtist')}
+            </Button>
+          </div>
         )}
       </div>
+
+      {!hasChannel ? (
+        <p className="text-foreground-secondary -mt-3 text-sm">
+          {t('settingsBody.account.becomeArtistNote')}
+        </p>
+      ) : null}
 
       <ul
         className="border-border divide-border divide-y rounded-lg border"

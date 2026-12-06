@@ -1,29 +1,13 @@
 import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from './client';
-import { apiBase } from './http';
 import {
   allowMockFallback,
   apiErrorMeta,
   isForceMock,
   mockFallbackMeta,
 } from './mode';
-
-async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${apiBase()}${path}`, {
-    credentials: 'include',
-    ...init,
-    headers: {
-      Accept: 'application/json',
-      ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
-      ...init?.headers,
-    },
-  });
-  if (!response.ok) {
-    throw new Error(`${path} → ${response.status}`);
-  }
-  return (await response.json()) as T;
-}
+import { requestJson } from './request-json';
 
 export type ChannelGalleryMode =
   | 'NONE'
@@ -70,7 +54,9 @@ export async function fetchChannelGallery(): Promise<{
     };
   }
   try {
-    const data = await requestJson<ChannelGallery>('/api/me/channel/gallery');
+    const { data } = await requestJson<ChannelGallery>(
+      '/api/me/channel/gallery',
+    );
     return { data, meta: { source: 'api' } };
   } catch (error) {
     if (allowMockFallback()) {
@@ -93,10 +79,13 @@ export async function patchChannelGallery(
     return { ok: true, data };
   }
   try {
-    const data = await requestJson<ChannelGallery>('/api/me/channel/gallery', {
-      method: 'PATCH',
-      body: JSON.stringify(patch),
-    });
+    const { data } = await requestJson<ChannelGallery>(
+      '/api/me/channel/gallery',
+      {
+        method: 'PATCH',
+        body: JSON.stringify(patch),
+      },
+    );
     return { ok: true, data };
   } catch (error) {
     return {

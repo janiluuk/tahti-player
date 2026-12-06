@@ -1,5 +1,5 @@
-import { apiBase } from './http';
 import { allowMockFallback, isForceMock } from './mode';
+import { requestJson } from './request-json';
 
 export type ExportPluginProviderRow = {
   contractVersion: 1;
@@ -33,16 +33,9 @@ export async function fetchExportPlugins(): Promise<{
     return { data: MOCK_EXPORT_PLUGINS, source: 'mock' };
   }
   try {
-    const res = await fetch(`${apiBase()}/api/me/export-plugins`, {
-      credentials: 'include',
-      headers: { Accept: 'application/json' },
-    });
-    if (!res.ok) {
-      throw new Error(`export-plugins → ${res.status}`);
-    }
-    const json = (await res.json()) as {
+    const { data: json } = await requestJson<{
       providers?: ExportPluginProviderRow[];
-    };
+    }>('/api/me/export-plugins');
     return {
       data: Array.isArray(json.providers) ? json.providers : [],
       source: 'api',

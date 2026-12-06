@@ -1,3 +1,10 @@
+## 2026-12-06 — Next 50f batch 2: become-artist, raw-fetch, folder-picker (0.0.534)
+
+Settings → Account offers Become an artist for listeners. Seven API modules
+share `requestJson` (allowlist shrink). Android/iOS folder pick surfaces an
+i18n toast. Release-notes lint is a required CI step; deploy-vimage can pass
+prefer-tokens flags without flipping them.
+
 ## 2026-12-06 — Simple Join: listener default + verify poll (0.0.531)
 
 Join is email + password + confirm only (listener by default). After Create
