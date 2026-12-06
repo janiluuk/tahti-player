@@ -37,8 +37,8 @@ Run these on each route below; the route rows only list what is specific.
 | Route | Specific checks |
 | --- | --- |
 | `/login` | Email and Password announce as required fields; a wrong password is read out; the 403 "verify your email" state offers a readable Resend control |
-| `/join`, `/signup` | Each field and its hint read together; password rules are read; submit errors are announced |
-| `/verify` | The result (verified, expired, resend) is announced without moving focus away |
+| `/join`, `/signup` | Each field and its hint read together; password rules are read; submit errors are announced; after Create account the “Check your email” dialog and waiting status are announced |
+| `/verify` | The result (verified, expired, resend) is announced without moving focus away; auto sign-in after verify (when pending) is announced before navigation |
 | `/forgot-password`, `/reset-password` | Confirmation message after submit is read |
 | `/onboarding` | Step changes are announced; the progress position ("step 2 of 4") is readable |
 
@@ -50,6 +50,7 @@ Run these on each route below; the route rows only list what is specific.
 | `/discover` | Tabs (Discover, Feed, Events, Parties, Artists, Groups, Venues) read as a tablist with the selected tab; arrow keys move between tabs |
 | `/search`, `/search?tag=ambient` | The search field is labelled; result count or "no results" is announced after typing |
 | `/radio`, `/radio/show/$channelSlug` | Live badge reads "on air"; station add/remove state is announced |
+| `/radio/station/$stationId` | Station name is the `h1`; play/pause and favourite announce state; programme list is reachable by heading or list |
 | `/schedule` | The programme reads as a table or list with day and time per show |
 
 ### Public pages (10 min)
@@ -80,6 +81,7 @@ Start a track from any page above, then:
 | --- | --- |
 | `/library/favorites`, `/library/playlists` | Tabs read as a tablist; a like or add-to-playlist action announces success |
 | `/library/files` | Chips (Media, Stash) read selected state; bulk selection announces the count |
+| `/messages` | Thread list and open conversation; sending a message announces success; unread state on the list |
 
 ### Studio (10 min)
 
@@ -88,6 +90,7 @@ Start a track from any page above, then:
 | `/studio` | Section tiles are links with readable names; stats read label before value |
 | `/studio/upload` | The drop zone is a real button with a name; file progress and completion are announced; per-file errors are read |
 | `/studio/sounds`, `/studio/releases/$id` | Table or list headers read with each cell; row actions say which row they act on |
+| `/studio/fans` | Fans hub cards and chat entry are named; empty and loading states are announced |
 | `/studio/go-live` | Start and stop state, and the live indicator, are announced |
 | `/studio/events/new`, `/studio/listening-parties/new` | Date and time pickers are operable by keyboard and read their value |
 | `/settings` (opens as a modal) | Dialog is announced with its title; focus is trapped inside; closing returns focus |
@@ -98,6 +101,7 @@ Start a track from any page above, then:
 | --- | --- |
 | `/admin` | Hub cards read their counts; every tab group reads as a tablist |
 | `/admin/moderation` | Report rows read reporter, target and the action buttons per row |
+| `/admin/storage` | Usage figures and missing-token empty copy are readable; no bare “0” when the backend said “not configured” |
 
 ### Help and info (2 min)
 

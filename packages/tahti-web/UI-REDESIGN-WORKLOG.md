@@ -1,3 +1,9 @@
+## 2026-12-06 — Channel catalog parity + Next 50f docs (0.0.533)
+
+Profile-track fallback when channel items are not playable; empty release /
+playlist / upcoming blocks stay hidden; Member badge text. Auth cookie cutover
+doc + Help / SR / queue checklists. Next 50f map updated.
+
 ## 2026-12-06 — Channel empty blocks + Member pill (0.0.532)
 
 Hide empty Releases / playlists / upcoming shows on public channel pages; Member badge shows “Member” / “Jäsen”. Next 50f batch map opened.

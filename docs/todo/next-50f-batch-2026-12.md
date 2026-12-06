@@ -1,6 +1,6 @@
 # Next 50f batch (2026-12-06)
 
-**Status:** open
+**Status:** partial
 
 Engineering batch after Next 50e. Prefer PR-sized slices that are **not**
 already named open leaves in INDEX (those stay on their leaf / older map). One
@@ -16,8 +16,8 @@ hardware-only checks, OAuth provider secrets.
 ## A. Channel / Listen polish
 
 1. [x] `channel-hide-empty-blocks` — hide empty releases/playlists/upcoming; Member pill label (`fix/channel-page-empty-blocks`, 0.0.532)
-2. [ ] `channel-catalog-tracks-parity` — channel page tracks/releases match latest-tracks API (yaniho false empties)
-3. [ ] `channel-empty-playlist-filter-api` — stop listing 0-item public playlists from the profile API (org) or harden client filter
+2. [x] `channel-catalog-tracks-parity` — fall back to profile tracks when channel items are not playable; hide empty release/playlist grids
+3. [x] `channel-empty-playlist-filter-api` — client filter: only list collections with `itemCount > 0` (org API filter remains optional)
 4. [ ] `channel-redesign-direction-pick` — DECISIONS row once user picks A/B/C mockup
 5. [ ] `listen-playlist-pick-seamless-spotify` — one-tap Spotify playlist pick (leaf `listen-playlist-pick-seamless`)
 6. [ ] `collection-player-placement-decision` — DECISIONS: where `CollectionPlayerWidget` mounts
@@ -29,7 +29,7 @@ hardware-only checks, OAuth provider secrets.
 9. [ ] `listener-become-artist-cta` — post-Join / Settings path to create a channel (API channel-on-register follow-up)
 10. [ ] `signup-membership-story-decision` — DECISIONS: membership pitch after Join (signup-to-first-upload leftover)
 11. [ ] `auth-prefer-tokens-beta-flag` — wire prefer-tokens build flag for beta smoke (auth-refresh-tokens)
-12. [ ] `auth-drop-cookie-session-flag-doc` — document cookie cutover flag + rollback
+12. [x] `auth-drop-cookie-session-flag-doc` — document cookie cutover flag + rollback
 13. [ ] `e2e-join-auto-signin-journey` — assert verify poll → signed-in landing (extends #2278)
 14. [ ] `raw-fetch-allowlist-shrink` — convert 5–10 allowlisted `fetch(` call sites to api client
 
@@ -57,10 +57,10 @@ hardware-only checks, OAuth provider secrets.
 
 29. [ ] `i18n-web-namespace-split-listen` — split en `web` Listen keys (after Studio Fans)
 30. [ ] `i18n-web-namespace-split-discover-admin` — Discover + Admin split follow-up
-31. [ ] `i18n-fi-channel-empty-parity` — fi keys for channel empty / member short
-32. [ ] `help-finnish-review-checklist` — printable checklist so native review fits in one pass
+31. [x] `i18n-fi-channel-empty-parity` — `memberShort` + empty copy already in en/fi (`fix/channel-page-empty-blocks`)
+32. [x] `help-finnish-review-checklist` — printable checklist so native review fits in one pass
 33. [ ] `a11y-skip-link-sweep` — skip-to-content on Listen / Studio / Admin shells
-34. [ ] `screen-reader-runbook-route-batch` — fill next 5 routes on the SR checklist
+34. [x] `screen-reader-runbook-route-batch` — fill next 5 routes on the SR checklist
 
 ## F. Studio / editor / media
 
@@ -77,13 +77,13 @@ hardware-only checks, OAuth provider secrets.
 42. [ ] `admin-plugin-panel-phase1-ui` — read-only registry list from phase-1 spec (50e)
 43. [ ] `tahti-ops-storage-usage-dry-run` — wrap MinIO prometheus snapshot script (no prod apply)
 44. [ ] `release-notes-lint-ci` — run releaseNotes lint in CI (50e script → required)
-45. [ ] `bundle-budget-lazy-motion-report` — report LazyMotion / motion chunk in budget output
+45. [x] `bundle-budget-lazy-motion-report` — report LazyMotion / motion chunk in budget output
 
 ## H. Desktop / Android
 
-46. [ ] `android-desktop-only-gates-verify` — after #2283: green APK CI / document remaining
+46. [x] `android-desktop-only-gates-verify` — #2283 gates folder pickers / desktop-only cmds behind `cfg(not(android|ios))`; remaining: release keystore (`android-apk-keystore-run`), user-facing folder-picker copy (slice 47)
 47. [ ] `android-folder-picker-copy` — user-facing copy when a desktop-only picker is gated
-48. [ ] `library-queue-devtools-harness-doc` — how to capture the desktop DevTools trace (leaf leftover)
+48. [x] `library-queue-devtools-harness-doc` — how to capture the desktop DevTools trace (leaf leftover)
 49. [ ] `rekordbox-master-db-import-path` — wire fixture parser into import UI (after 50e parser)
 
 ## I. Visualizers / appearance

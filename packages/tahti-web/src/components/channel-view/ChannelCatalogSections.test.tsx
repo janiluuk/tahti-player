@@ -83,6 +83,7 @@ describe('ChannelCatalogSections', () => {
     );
     expect(screen.queryByText('No releases yet.')).toBeNull();
     expect(screen.queryByText('No playlists yet.')).toBeNull();
+    expect(screen.queryByTestId('artist-releases')).toBeNull();
   });
 
   it('hides empty playlists from visitors', async () => {
@@ -109,6 +110,7 @@ describe('ChannelCatalogSections', () => {
     );
     expect(screen.queryByText('249276-9675121')).toBeNull();
     expect(screen.queryByTestId('artist-playlists')).toBeNull();
+    expect(screen.queryByTestId('artist-releases')).toBeNull();
   });
 
   it('lists the profile releases and playlists', async () => {
