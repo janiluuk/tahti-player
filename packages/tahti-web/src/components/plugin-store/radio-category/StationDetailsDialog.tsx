@@ -11,7 +11,7 @@ export function StationDetailsDialog({
   station: SavedBrowserStation | null;
   onClose: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   return (
     <Dialog.Root
       isOpen={station !== null}
@@ -24,7 +24,8 @@ export function StationDetailsDialog({
             {flagEmoji(station.countryCode)} {station.name}
           </Dialog.Title>
           <Dialog.Description>
-            {station.country ?? t('listenAdminStringsBatch37.internetRadio')}
+            {station.country ??
+              t('listen:listenAdminStringsBatch37.internetRadio')}
           </Dialog.Description>
           <div className="mt-4 flex flex-col gap-3 text-sm">
             {station.description && (

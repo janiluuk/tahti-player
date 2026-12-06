@@ -201,6 +201,7 @@ export function SoundActiveFilterChips({
             type="button"
             size="sm"
             variant="secondary"
+            aria-pressed
             aria-label={t('studio:library.removeFilter', { label: chip.label })}
             onClick={chip.onRemove}
           >

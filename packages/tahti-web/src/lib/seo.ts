@@ -147,8 +147,8 @@ function camelSlug(value: string): string {
 function childTitle(child: string, keyFor: (camel: string) => string): string {
   const camel = camelSlug(child);
   const key = keyFor(camel);
-  return camel && i18n.exists(`web:${key}`)
-    ? i18n.t(`web:${key}` as 'web:nav.library')
+  return camel && i18n.exists(key)
+    ? i18n.t(key as 'web:nav.library')
     : sentenceCase(child);
 }
 
@@ -170,7 +170,7 @@ function pageTitleForPath(pathname: string): string | null {
       .filter(Boolean)[0];
     const section = librarySectionTitle();
     return child
-      ? `${childTitle(child, (camel) => `library.tab${camel.charAt(0).toUpperCase()}${camel.slice(1)}`)} · ${section} · Tahti`
+      ? `${childTitle(child, (camel) => `web:library.tab${camel.charAt(0).toUpperCase()}${camel.slice(1)}`)} · ${section} · Tahti`
       : `${section} · Tahti`;
   }
   const page = PAGE_TITLE_KEYS.find(([prefix]) =>
@@ -190,7 +190,8 @@ function pageTitleForPath(pathname: string): string | null {
     .slice(sectionEntry[0].length)
     .split('/')
     .filter(Boolean)[0];
-  const childNamespace = sectionEntry[0] === '/admin' ? 'adminPages' : 'studio';
+  const childNamespace =
+    sectionEntry[0] === '/admin' ? 'admin:adminPages' : 'web:studio';
   return child
     ? `${childTitle(child, (camel) => `${childNamespace}.${camel}`)} · ${section} · Tahti`
     : `${section} · Tahti`;

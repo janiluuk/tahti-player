@@ -3,6 +3,7 @@ import './types';
 export {
   default as i18n,
   loadAdminNamespace,
+  loadDiscoverNamespace,
   loadListenNamespace,
   loadStudioNamespace,
 } from './i18n';

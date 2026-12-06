@@ -183,13 +183,13 @@ export async function replyToDiscussion(
     if (!topic) {
       return {
         ok: false,
-        error: i18n.t('web:adminStringsBatch40.topicNotFound'),
+        error: i18n.t('admin:adminStringsBatch40.topicNotFound'),
       };
     }
     if (topic.status === 'CLOSED') {
       return {
         ok: false,
-        error: i18n.t('web:adminStringsBatch40.topicClosedToReplies'),
+        error: i18n.t('admin:adminStringsBatch40.topicClosedToReplies'),
       };
     }
     const post: DiscussionPost = {
@@ -219,7 +219,7 @@ export async function replyToDiscussion(
       ok: false,
       error: errorMessage(
         err,
-        i18n.t('web:adminStringsBatch40.couldNotPostReply'),
+        i18n.t('admin:adminStringsBatch40.couldNotPostReply'),
       ),
     };
   }
@@ -237,7 +237,7 @@ export async function setDiscussionFollow(
     }));
     return topic
       ? { ok: true, data: { following: topic.following, muted: topic.muted } }
-      : { ok: false, error: i18n.t('web:adminStringsBatch40.topicNotFound') };
+      : { ok: false, error: i18n.t('admin:adminStringsBatch40.topicNotFound') };
   }
   try {
     const { data } = await requestJson<DiscussionParticipation>(
@@ -265,7 +265,7 @@ export async function setDiscussionMute(
     }));
     return topic
       ? { ok: true, data: { following: true, muted } }
-      : { ok: false, error: i18n.t('web:adminStringsBatch40.topicNotFound') };
+      : { ok: false, error: i18n.t('admin:adminStringsBatch40.topicNotFound') };
   }
   try {
     const { data } = await requestJson<DiscussionParticipation>(
@@ -290,7 +290,7 @@ export async function removeDiscussionPost(
     if (!topic?.posts.some((p) => p.id === postId)) {
       return {
         ok: false,
-        error: i18n.t('web:adminStringsBatch40.postNotFound'),
+        error: i18n.t('admin:adminStringsBatch40.postNotFound'),
       };
     }
     updateMockTopic(id, (t) => ({
@@ -368,7 +368,7 @@ export async function markAllDiscussionsRead(): Promise<
       ok: false,
       error: errorMessage(
         err,
-        i18n.t('web:adminStringsBatch40.couldNotMarkRead'),
+        i18n.t('admin:adminStringsBatch40.couldNotMarkRead'),
       ),
     };
   }
@@ -386,13 +386,13 @@ export async function editDiscussionPost(
     if (!topic || !post) {
       return {
         ok: false,
-        error: i18n.t('web:adminStringsBatch40.postNotFound'),
+        error: i18n.t('admin:adminStringsBatch40.postNotFound'),
       };
     }
     if (topic.status === 'CLOSED') {
       return {
         ok: false,
-        error: i18n.t('web:adminStringsBatch40.topicClosedRepliesKept'),
+        error: i18n.t('admin:adminStringsBatch40.topicClosedRepliesKept'),
       };
     }
     const edited = {
@@ -417,7 +417,7 @@ export async function editDiscussionPost(
       ok: false,
       error: errorMessage(
         err,
-        i18n.t('web:adminStringsBatch40.couldNotSaveReply'),
+        i18n.t('admin:adminStringsBatch40.couldNotSaveReply'),
       ),
     };
   }
@@ -466,7 +466,7 @@ export async function createDiscussionTopic(
       ok: false,
       error: errorMessage(
         err,
-        i18n.t('web:adminStringsBatch40.couldNotOpenTopic'),
+        i18n.t('admin:adminStringsBatch40.couldNotOpenTopic'),
       ),
     };
   }
@@ -480,7 +480,7 @@ export async function updateDiscussionTopic(
     const topic = updateMockTopic(id, (t) => ({ ...t, ...input }));
     return topic
       ? { ok: true, data: summary(topic) }
-      : { ok: false, error: i18n.t('web:adminStringsBatch40.topicNotFound') };
+      : { ok: false, error: i18n.t('admin:adminStringsBatch40.topicNotFound') };
   }
   try {
     const { data } = await requestJson<DiscussionTopic>(

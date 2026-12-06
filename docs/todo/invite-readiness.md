@@ -46,3 +46,9 @@ Terms on Join, the Listener/Artist choice (every signup still gets a
 channel), and the membership story. Those are product calls in
 `signup-to-first-upload-audit.md`. They do not stop a small invited group
 if the people know they are joining as artists.
+
+## Mock captcha-off assert (next-50h)
+
+`e2e/new-artist-first-track.spec.ts` asserts the Join form has no
+`hcaptcha-widget-stub` before Create account, so the captcha-off mock path
+stays covered when someone re-enables the widget stub by mistake.

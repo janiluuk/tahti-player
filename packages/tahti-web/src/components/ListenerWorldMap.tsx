@@ -79,7 +79,7 @@ export const ListenerWorldMap: FC<ListenerWorldMapProps> = ({
   countLabel = 'listeners',
   compact = false,
 }) => {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const maxCount = Math.max(1, ...data.map((point) => point.count));
   const countsByCode = useMemo(() => {
     const map = new Map<string, ListenerGeoPoint>();
@@ -107,7 +107,7 @@ export const ListenerWorldMap: FC<ListenerWorldMapProps> = ({
         <div
           className="border-border bg-background relative overflow-hidden rounded-xl border"
           role="img"
-          aria-label={t('listenerWorldMap.listenerWorldMap')}
+          aria-label={t('listen:listenerWorldMap.listenerWorldMap')}
         >
           <svg
             viewBox={`0 ${VIEW_Y} ${MAP_WIDTH} ${VIEW_HEIGHT}`}
@@ -180,7 +180,7 @@ export const ListenerWorldMap: FC<ListenerWorldMapProps> = ({
           </svg>
           {loading ? (
             <div className="bg-background/70 absolute inset-0 flex items-center justify-center text-sm font-medium">
-              {t('listenerWorldMap.updatingMap')}
+              {t('listen:listenerWorldMap.updatingMap')}
             </div>
           ) : null}
         </div>
@@ -188,7 +188,7 @@ export const ListenerWorldMap: FC<ListenerWorldMapProps> = ({
           className="text-foreground-secondary flex items-center gap-2 text-xs"
           aria-hidden={topCountries.length === 0}
         >
-          <span>{t('listenerWorldMap.fewer')}</span>
+          <span>{t('listen:listenerWorldMap.fewer')}</span>
           <div className="flex items-center gap-1">
             {[...HEAT_TIERS].reverse().map((tier) => (
               <span
@@ -197,7 +197,7 @@ export const ListenerWorldMap: FC<ListenerWorldMapProps> = ({
               />
             ))}
           </div>
-          <span>{t('listenerWorldMap.more')}</span>
+          <span>{t('listen:listenerWorldMap.more')}</span>
         </div>
       </div>
 

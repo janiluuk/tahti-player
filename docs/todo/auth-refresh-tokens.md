@@ -187,3 +187,10 @@ them out, and a stolen refresh token is detected and revoked.
   `api-client` (plain Node; does not import the TS package).
 - **Cookie session:** remains valid during transition; do not remove until
   web + desktop + optional CLI JWT path have run in production.
+
+## Prefer-tokens rollback
+
+If `prefer-tokens` (or drop-cookie) is rolled back on beta, listeners keep the
+cookie session path and stay signed in the same way as before the flag —
+no separate client toggle. Re-enable only after the access/refresh path is
+green on beta again.

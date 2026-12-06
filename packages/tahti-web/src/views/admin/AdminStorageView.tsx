@@ -22,7 +22,7 @@ export function AdminStorageView() {
           <div className="flex max-w-6xl flex-col gap-6">
             <ViewShell
               title={t('admin:adminStorageView.storage')}
-              subtitle={t('adminPages.storageDescription')}
+              subtitle={t('admin:adminPages.storageDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
               <Tabs

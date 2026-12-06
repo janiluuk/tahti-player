@@ -13,3 +13,13 @@ export function adminT(): TFunction<['web', 'admin']> {
 export function studioT(): TFunction<['web', 'studio']> {
   return i18n.getFixedT(null, ['web', 'studio']);
 }
+
+/** Listen catalog strings (`listen` namespace). */
+export function listenT(): TFunction<'listen'> {
+  return i18n.getFixedT(null, 'listen');
+}
+
+/** Discover catalog strings (`discover` namespace). */
+export function discoverT(): TFunction<'discover'> {
+  return i18n.getFixedT(null, 'discover');
+}

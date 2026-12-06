@@ -7,9 +7,12 @@ import { Badge, Button, Dialog, FilterChips } from '@tahti-player/ui';
 import { ALL_FILTER_ID, allOrSpecific } from '../../lib/allOrSpecific';
 import { PRESET_GENRES } from '../../lib/genres';
 
-function genreItems(t: TFunction<'web'>) {
+function genreItems(t: TFunction<['web', 'listen']>) {
   return [
-    { id: ALL_FILTER_ID, label: t('listenAdminStringsBatch37.allGenres') },
+    {
+      id: ALL_FILTER_ID,
+      label: t('listen:listenAdminStringsBatch37.allGenres'),
+    },
     ...PRESET_GENRES.map((genre) => ({ id: genre, label: genre })),
   ];
 }
@@ -26,7 +29,7 @@ export function RandomTrackGenres({
   onShuffle: () => void;
   shuffleDisabled?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const [open, setOpen] = useState(false);
   return (
     <div className="flex items-start justify-between gap-2">
@@ -36,7 +39,7 @@ export function RandomTrackGenres({
       >
         {(genres.length > 0
           ? genres
-          : [t('listenAdminStringsBatch37.allGenres')]
+          : [t('listen:listenAdminStringsBatch37.allGenres')]
         ).map((genre) => (
           <li key={genre} className="list-none">
             <Badge variant="pill">{genre}</Badge>

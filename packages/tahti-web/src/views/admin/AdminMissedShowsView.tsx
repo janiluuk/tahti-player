@@ -107,7 +107,7 @@ export function AdminMissedShowsPanel() {
         ) : error ? (
           <PageError description={error} />
         ) : flags.length === 0 ? (
-          <PageEmpty title={t('adminPages.missedShowsEmpty')} />
+          <PageEmpty title={t('admin:adminPages.missedShowsEmpty')} />
         ) : (
           <ul className="divide-border divide-y">
             {flags.map((flag) => (

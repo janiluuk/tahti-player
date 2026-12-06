@@ -22,7 +22,7 @@ import { MapCommentForm } from './MapCommentForm';
 import { PageEmpty } from './PageStates';
 
 function PageCommentRow({ comment }: { comment: MapComment }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const updateComment = useMapNotesStore((s) => s.updateComment);
   const resolveComment = useMapNotesStore((s) => s.resolveComment);
   const unresolveComment = useMapNotesStore((s) => s.unresolveComment);
@@ -39,8 +39,8 @@ function PageCommentRow({ comment }: { comment: MapComment }) {
       <div className="mb-1 flex flex-wrap items-center gap-1.5">
         <Badge variant="pill" color={resolved ? 'green' : 'orange'}>
           {resolved
-            ? t('adminPageCommentsPanelStates.resolved')
-            : t('adminPageCommentsPanelStates.open')}
+            ? t('admin:adminPageCommentsPanelStates.resolved')
+            : t('admin:adminPageCommentsPanelStates.open')}
         </Badge>
         <ListingDate
           value={comment.submittedAt}
@@ -63,13 +63,13 @@ function PageCommentRow({ comment }: { comment: MapComment }) {
             rows={3}
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
-            aria-label={t('adminPageCommentsPanel.editPageComment')}
+            aria-label={t('admin:adminPageCommentsPanel.editPageComment')}
             className="min-h-[4rem] text-sm"
             submitOnModEnter
           />
           <div className="flex flex-wrap gap-1">
             <Button size="sm" type="submit" disabled={!draft.trim()}>
-              {t('adminPageCommentsPanel.save')}
+              {t('admin:adminPageCommentsPanel.save')}
             </Button>
             <Button
               size="sm"
@@ -79,7 +79,7 @@ function PageCommentRow({ comment }: { comment: MapComment }) {
                 setEditing(false);
               }}
             >
-              {t('adminPageCommentsPanel.cancel')}
+              {t('admin:adminPageCommentsPanel.cancel')}
             </Button>
           </div>
         </form>
@@ -89,7 +89,7 @@ function PageCommentRow({ comment }: { comment: MapComment }) {
       {!editing ? (
         <div className="mt-2 flex flex-wrap gap-1">
           <EditIconButton
-            label={t('adminPageCommentsPanel.editComment')}
+            label={t('admin:adminPageCommentsPanel.editComment')}
             variant="text"
             onClick={() => {
               setDraft(comment.text);
@@ -102,7 +102,7 @@ function PageCommentRow({ comment }: { comment: MapComment }) {
               variant="text"
               onClick={() => unresolveComment(comment.id)}
             >
-              {t('adminPageCommentsPanel.reopen')}
+              {t('admin:adminPageCommentsPanel.reopen')}
             </Button>
           ) : (
             <Button
@@ -114,7 +114,7 @@ function PageCommentRow({ comment }: { comment: MapComment }) {
               }}
             >
               <CheckIcon size={12} aria-hidden className="mr-1" />
-              {t('adminPageCommentsPanel.resolve')}
+              {t('admin:adminPageCommentsPanel.resolve')}
             </Button>
           )}
         </div>
@@ -125,7 +125,7 @@ function PageCommentRow({ comment }: { comment: MapComment }) {
 
 /** Board-only right-rail panel: same map-notes store as the Tahti atlas. */
 export function AdminPageCommentsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const target = useMemo(() => mapPageTargetForPath(pathname), [pathname]);
   const comments = useMapNotesStore((s) => s.comments);
@@ -159,13 +159,13 @@ export function AdminPageCommentsPanel() {
           </p>
         </div>
         <Tooltip
-          content={t('adminPageCommentsPanel.closePageComments')}
+          content={t('admin:adminPageCommentsPanel.closePageComments')}
           side="top"
         >
           <Button
             size="icon-sm"
             variant="text"
-            aria-label={t('adminPageCommentsPanel.closePageComments')}
+            aria-label={t('admin:adminPageCommentsPanel.closePageComments')}
             onClick={() => {
               closePanel();
               setRightCollapsed(false);
@@ -180,8 +180,8 @@ export function AdminPageCommentsPanel() {
         kind={target.kind}
         targetId={target.targetId}
         title={target.title}
-        label={t('adminPageCommentsPanel.newComment')}
-        placeholder={t('adminPageCommentsPanel.whatNeedsFixingOnThis')}
+        label={t('admin:adminPageCommentsPanel.newComment')}
+        placeholder={t('admin:adminPageCommentsPanel.whatNeedsFixingOnThis')}
         className="flex flex-col gap-2"
       />
 
@@ -192,7 +192,7 @@ export function AdminPageCommentsPanel() {
           disabled={comments.length === 0}
           onClick={() => downloadMapCommentsCsv(comments)}
         >
-          {t('adminPageCommentsPanel.exportAllCsv')}
+          {t('admin:adminPageCommentsPanel.exportAllCsv')}
         </Button>
       </div>
 

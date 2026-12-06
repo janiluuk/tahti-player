@@ -12,15 +12,16 @@ export function EventGallery({
   title,
   seed,
 }: {
-  images: ArtistEventGalleryImage[];
+  images?: ArtistEventGalleryImage[] | null;
   title: string;
   seed: string;
 }) {
   const { t } = useTranslation('web');
   const [open, setOpen] = useState<number | null>(null);
   const headingId = useId();
+  const gallery = images ?? [];
 
-  if (images.length === 0) {
+  if (gallery.length === 0) {
     return null;
   }
 
@@ -34,7 +35,7 @@ export function EventGallery({
         {t('eventGallery.heading')}
       </h2>
       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        {images.map((image, index) => {
+        {gallery.map((image, index) => {
           const position = index + 1;
           return (
             <li key={`${image.url}-${index}`} className="flex min-w-0 flex-col">
@@ -48,11 +49,11 @@ export function EventGallery({
                     ? t('eventGallery.openImageNamed', {
                         caption: image.caption,
                         position,
-                        total: images.length,
+                        total: gallery.length,
                       })
                     : t('eventGallery.openImage', {
                         position,
-                        total: images.length,
+                        total: gallery.length,
                       })
                 }
                 onClick={() => setOpen(index)}
@@ -82,7 +83,7 @@ export function EventGallery({
       </ul>
       {open !== null ? (
         <ImageLightbox
-          images={images.map((image) => ({
+          images={gallery.map((image) => ({
             imageUrl: image.url,
             caption: image.caption,
           }))}

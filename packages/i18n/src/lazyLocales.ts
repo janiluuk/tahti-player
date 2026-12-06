@@ -56,10 +56,23 @@ const listenLoaders: Record<string, () => Promise<{ default: ResourceKey }>> = {
   fi_FI: () => import('./locales/listen/fi_FI.json'),
 };
 
+/**
+ * Discover feed / events / parties strings follow the same pattern so Listen
+ * and Studio routes do not download them until Discover is opened.
+ */
+export const DISCOVER_NAMESPACE = 'discover';
+
+const discoverLoaders: Record<string, () => Promise<{ default: ResourceKey }>> =
+  {
+    en_US: () => import('./locales/discover/en_US.json'),
+    fi_FI: () => import('./locales/discover/fi_FI.json'),
+  };
+
 const pending = new Map<string, Promise<Catalog>>();
 const pendingAdmin = new Map<string, Promise<ResourceKey>>();
 const pendingStudio = new Map<string, Promise<ResourceKey>>();
 const pendingListen = new Map<string, Promise<ResourceKey>>();
+const pendingDiscover = new Map<string, Promise<ResourceKey>>();
 
 function loadSeparateCatalog(
   loaders: Record<string, () => Promise<{ default: ResourceKey }>>,
@@ -91,6 +104,10 @@ function loadListenCatalog(language: string): Promise<ResourceKey> {
   return loadSeparateCatalog(listenLoaders, pendingListen, language);
 }
 
+function loadDiscoverCatalog(language: string): Promise<ResourceKey> {
+  return loadSeparateCatalog(discoverLoaders, pendingDiscover, language);
+}
+
 function loadNamespaceCatalog(
   language: string,
   namespace: string,
@@ -103,6 +120,9 @@ function loadNamespaceCatalog(
   }
   if (namespace === LISTEN_NAMESPACE) {
     return loadListenCatalog(language);
+  }
+  if (namespace === DISCOVER_NAMESPACE) {
+    return loadDiscoverCatalog(language);
   }
   return loadLocaleCatalog(language).then((all) => all[namespace] ?? {});
 }

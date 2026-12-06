@@ -149,7 +149,7 @@ export function AdminAddonsView() {
           <div className="flex max-w-5xl flex-col gap-6">
             <ViewShell
               title={t('admin:adminAddonsView.addOns')}
-              subtitle={t('adminPages.addonsDescription')}
+              subtitle={t('admin:adminPages.addonsDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
               actions={
                 <Tooltip

@@ -91,7 +91,7 @@ export function AdminNewsView() {
           <div className="flex flex-col gap-6">
             <ViewShell
               title={t('admin:adminNews.news')}
-              subtitle={t('adminPages.newsDescription')}
+              subtitle={t('admin:adminPages.newsDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
               actions={
                 <Button

@@ -32,7 +32,7 @@ export const DirectoryArtistsBrowser: FC<DirectoryArtistsBrowserProps> = ({
   loading = false,
   liveIndicator = 'badge',
 }) => {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const [query, setQuery] = useState('');
   const [genre, setGenre] = useState('all');
   const [artistType, setArtistType] = useState('all');
@@ -131,11 +131,11 @@ export const DirectoryArtistsBrowser: FC<DirectoryArtistsBrowserProps> = ({
         ? [
             {
               id: MORE_GENRES,
-              label: t('discover.moreGenres', { count: hidden }),
+              label: t('discover:discover.moreGenres', { count: hidden }),
             },
           ]
         : allGenres && genres.length > GENRE_CHIP_LIMIT
-          ? [{ id: MORE_GENRES, label: t('discover.fewerGenres') }]
+          ? [{ id: MORE_GENRES, label: t('discover:discover.fewerGenres') }]
           : []),
     ];
   }, [genres, artists.length, allGenres, genre, t]);

@@ -13,7 +13,7 @@ import { SettingsToggle } from '../../views/settings/SettingsFields';
 
 /** Settings → Integrations row: toggle on opens the token dialog, off disconnects. */
 export function ListenBrainzIntegrationRow() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'listen']);
   const [open, setOpen] = useState(false);
   const [installed, setInstalled] = useState(false);
   const [token, setToken] = useState('');
@@ -75,8 +75,8 @@ export function ListenBrainzIntegrationRow() {
         data-testid="integration-listenbrainz"
       >
         <SettingsToggle
-          label={t('listenBrainzRow.listenbrainzScrobbling')}
-          description={t('listenBrainzRow.whenATahtiTrackCounts')}
+          label={t('listen:listenBrainzRow.listenbrainzScrobbling')}
+          description={t('listen:listenBrainzRow.whenATahtiTrackCounts')}
           value={installed}
           onChange={(next) => {
             if (busy) {
@@ -96,7 +96,7 @@ export function ListenBrainzIntegrationRow() {
             className="self-start"
             onClick={() => setOpen(true)}
           >
-            {t('listenBrainzRow.updateToken')}
+            {t('listen:listenBrainzRow.updateToken')}
           </Button>
         ) : null}
       </div>
@@ -106,10 +106,10 @@ export function ListenBrainzIntegrationRow() {
         className="max-w-lg"
       >
         <Dialog.Title>
-          {t('listenBrainzRow.configureListenbrainz')}
+          {t('listen:listenBrainzRow.configureListenbrainz')}
         </Dialog.Title>
         <Dialog.Description>
-          {t('listenBrainzRow.pasteTheUserTokenFrom')}
+          {t('listen:listenBrainzRow.pasteTheUserTokenFrom')}
         </Dialog.Description>
         <form
           onSubmit={(event) => {
@@ -122,23 +122,23 @@ export function ListenBrainzIntegrationRow() {
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
-              label={t('listenBrainzRow.userToken')}
+              label={t('listen:listenBrainzRow.userToken')}
               type="password"
               autoComplete="off"
               description={t(
-                'listenBrainzRow.fromListenbrainzOrgSettingsMusic',
+                'listen:listenBrainzRow.fromListenbrainzOrgSettingsMusic',
               )}
               value={token}
               onChange={(event) => setToken(event.target.value)}
             />
             {installed ? (
               <p className="text-foreground-secondary text-sm">
-                {t('listenBrainzRow.alreadyConnectedSavingANew')}
+                {t('listen:listenBrainzRow.alreadyConnectedSavingANew')}
               </p>
             ) : null}
           </div>
           <Dialog.Actions>
-            <Dialog.Close>{t('listenBrainzRow.cancel')}</Dialog.Close>
+            <Dialog.Close>{t('listen:listenBrainzRow.cancel')}</Dialog.Close>
             <SaveButton
               size="sm"
               saving={busy}

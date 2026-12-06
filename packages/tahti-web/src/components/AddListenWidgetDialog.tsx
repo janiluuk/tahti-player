@@ -420,7 +420,7 @@ export function AddListenWidgetDialog() {
                 data-testid="add-listen-widget-hidden"
               >
                 <h3 className="text-foreground-secondary text-xs font-semibold tracking-wide uppercase">
-                  {t('listenLayout.hiddenSections')}
+                  {t('listen:listenLayout.hiddenSections')}
                 </h3>
                 <ul className="flex flex-col gap-1">
                   {hiddenListenBlockIds.map((id) => {
@@ -432,7 +432,7 @@ export function AddListenWidgetDialog() {
                           size="sm"
                           onClick={() => showListenBlock(id)}
                         >
-                          {t('listenLayout.addBack', { label: name })}
+                          {t('listen:listenLayout.addBack', { label: name })}
                         </Button>
                       </li>
                     );

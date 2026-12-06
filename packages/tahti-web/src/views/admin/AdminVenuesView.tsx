@@ -82,7 +82,7 @@ export function AdminVenuesView() {
           <div className="flex max-w-4xl flex-col gap-6">
             <ViewShell
               title={t('admin:adminVenuesView.venues')}
-              subtitle={t('adminPages.venuesDescription')}
+              subtitle={t('admin:adminPages.venuesDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
               <StudioPanel>

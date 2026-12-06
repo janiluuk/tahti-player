@@ -16,7 +16,7 @@ import { groupMembersLabel, groupSoundsLabel } from '../lib/groupPeople';
 import { PageEmpty, PageError, PageLoading } from './PageStates';
 
 export function GroupsDirectory() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [groups, setGroups] = useState<ArtistGroupSummary[]>([]);
@@ -123,7 +123,7 @@ export function GroupsDirectory() {
           searchValue={query}
           onSearchChange={setQuery}
           searchFieldLabel={t('groupsDirectory.searchLabel')}
-          searchPlaceholder={t('discover.groupsSearchPlaceholder')}
+          searchPlaceholder={t('discover:discover.groupsSearchPlaceholder')}
         />
       </div>
       {renderList()}

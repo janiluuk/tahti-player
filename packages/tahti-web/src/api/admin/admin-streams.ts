@@ -141,7 +141,7 @@ export async function fetchAdminChannelProgramme(
   if (!key) {
     return {
       ok: false,
-      error: i18n.t('web:adminStringsBatch40.enterChannelSlug'),
+      error: i18n.t('admin:adminStringsBatch40.enterChannelSlug'),
     };
   }
   if (isForceMock()) {
@@ -201,7 +201,7 @@ export async function fetchAdminChannelProgramme(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:adminStringsBatch40.couldNotLoadRotation'),
+          : i18n.t('admin:adminStringsBatch40.couldNotLoadRotation'),
     };
   }
 }
@@ -238,7 +238,7 @@ export async function saveAdminChannelProgramme(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:adminStringsBatch40.couldNotSaveRotation'),
+          : i18n.t('admin:adminStringsBatch40.couldNotSaveRotation'),
     };
   }
 }
@@ -254,7 +254,7 @@ export async function addAdminReleaseTrackToRotation(
     if (!existing) {
       return {
         ok: false,
-        error: i18n.t('web:adminStringsBatch40.openRotationFirst'),
+        error: i18n.t('admin:adminStringsBatch40.openRotationFirst'),
       };
     }
     const track = existing.library?.find(
@@ -294,7 +294,7 @@ export async function addAdminReleaseTrackToRotation(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:adminStringsBatch40.couldNotAddToRotation'),
+          : i18n.t('admin:adminStringsBatch40.couldNotAddToRotation'),
     };
   }
 }
@@ -387,7 +387,7 @@ export async function fetchAdminChannelSounds(
   if (!key) {
     return {
       ok: false,
-      error: i18n.t('web:adminStringsBatch40.enterChannelSlug'),
+      error: i18n.t('admin:adminStringsBatch40.enterChannelSlug'),
     };
   }
   const limit = query.limit ?? 50;
@@ -435,7 +435,7 @@ export async function fetchAdminChannelSounds(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:adminStringsBatch40.couldNotLoadTracks'),
+          : i18n.t('admin:adminStringsBatch40.couldNotLoadTracks'),
     };
   }
 }
@@ -451,7 +451,7 @@ export async function deleteAdminChannelSound(
     if (index < 0) {
       return {
         ok: false,
-        error: i18n.t('web:adminStringsBatch40.soundNotFound'),
+        error: i18n.t('admin:adminStringsBatch40.soundNotFound'),
       };
     }
     rows.splice(index, 1);
@@ -469,7 +469,7 @@ export async function deleteAdminChannelSound(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:adminStringsBatch40.couldNotDeleteTrack'),
+          : i18n.t('admin:adminStringsBatch40.couldNotDeleteTrack'),
     };
   }
 }
@@ -488,7 +488,7 @@ export async function patchAdminChannelSound(
     if (index < 0) {
       return {
         ok: false,
-        error: i18n.t('web:adminStringsBatch40.soundNotFound'),
+        error: i18n.t('admin:adminStringsBatch40.soundNotFound'),
       };
     }
     const updated: AdminChannelSound = {
@@ -520,7 +520,7 @@ export async function patchAdminChannelSound(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:adminStringsBatch40.couldNotSaveTrack'),
+          : i18n.t('admin:adminStringsBatch40.couldNotSaveTrack'),
     };
   }
 }

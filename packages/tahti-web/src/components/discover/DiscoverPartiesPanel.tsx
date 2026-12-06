@@ -45,7 +45,7 @@ function usePublicParties(limit: number, reloadKey = 0) {
 }
 
 export function DiscoverPartiesPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const user = useAuthStore((state) => state.user);
   const [reloadKey, setReloadKey] = useState(0);
   const { parties, error } = usePublicParties(50, reloadKey);
@@ -60,22 +60,22 @@ export function DiscoverPartiesPanel() {
             className="gap-1.5"
           >
             <PlusIcon size={15} aria-hidden />
-            {t('discoverParties.startParty')}
+            {t('discover:discoverParties.startParty')}
           </ButtonLink>
         </header>
       ) : null}
       {parties === null ? (
-        <PageLoading label={t('discoverParties.loading')} />
+        <PageLoading label={t('discover:discoverParties.loading')} />
       ) : error && parties.length === 0 ? (
         <PageError
-          title={t('discoverParties.loadFailed')}
+          title={t('discover:discoverParties.loadFailed')}
           description={error}
           onRetry={() => setReloadKey((key) => key + 1)}
         />
       ) : parties.length === 0 ? (
         <PageEmpty
-          title={t('discoverParties.emptyTitle')}
-          description={t('discoverParties.emptyDescription')}
+          title={t('discover:discoverParties.emptyTitle')}
+          description={t('discover:discoverParties.emptyDescription')}
         />
       ) : (
         <ListeningPartyList parties={parties} />
@@ -85,13 +85,13 @@ export function DiscoverPartiesPanel() {
 }
 
 function PartyWidgetRow({ party }: { party: ListeningPartySummaryDto }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const live = party.state === 'LIVE';
   return (
     <Link
       to="/party/$id"
       params={{ id: party.id }}
-      aria-label={t('discoverParties.openNamed', {
+      aria-label={t('discover:discoverParties.openNamed', {
         title: party.release.title,
       })}
       data-testid="listening-party-row"
@@ -129,7 +129,7 @@ function PartyWidgetRow({ party }: { party: ListeningPartySummaryDto }) {
 }
 
 export function DiscoverPartiesRow() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const { parties } = usePublicParties(MAX_WIDGET_PARTIES);
   if (!parties || parties.length === 0) {
     return null;
@@ -142,7 +142,7 @@ export function DiscoverPartiesRow() {
     >
       <header className="flex items-start justify-between gap-2">
         <h2 className="text-foreground line-clamp-2 min-w-0 text-lg leading-tight font-bold break-words">
-          {t('discoverParties.rowTitle')}
+          {t('discover:discoverParties.rowTitle')}
         </h2>
         <ButtonLink
           to="/discover"
@@ -151,7 +151,7 @@ export function DiscoverPartiesRow() {
           variant="text"
           className="shrink-0 gap-1.5"
         >
-          {t('discoverParties.seeAll')}
+          {t('discover:discoverParties.seeAll')}
           <ArrowRightIcon size={14} aria-hidden />
         </ButtonLink>
       </header>

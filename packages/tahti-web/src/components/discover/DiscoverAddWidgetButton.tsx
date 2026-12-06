@@ -13,7 +13,7 @@ export function DiscoverAddWidgetButton({
   availableToAdd: DiscoverWidgetId[];
   onAdd: (id: DiscoverWidgetId) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   if (availableToAdd.length === 0) {
     return null;
   }
@@ -21,12 +21,12 @@ export function DiscoverAddWidgetButton({
   return (
     <Popover
       anchor="bottom end"
-      tooltip={{ content: t('discover.addWidget'), side: 'top' }}
+      tooltip={{ content: t('discover:discover.addWidget'), side: 'top' }}
       trigger={
         <Button
           size="icon"
           variant="secondary"
-          aria-label={t('discover.addWidget')}
+          aria-label={t('discover:discover.addWidget')}
           data-testid="discover-add-widget"
           className="md:w-auto md:gap-2 md:px-4"
         >

@@ -83,7 +83,7 @@ export function WidgetCard({
   /** Controls shown under the title for every listener, e.g. a filter. */
   toolbar?: ReactNode;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const [configureOpen, setConfigureOpen] = useState(false);
 
   return (
@@ -105,7 +105,7 @@ export function WidgetCard({
         <div className="flex shrink-0 items-center gap-1">
           {isAdmin && (
             <Tooltip
-              content={t('discoverWidgetCard.configureWidget')}
+              content={t('discover:discoverWidgetCard.configureWidget')}
               side="top"
             >
               <Button
@@ -121,37 +121,43 @@ export function WidgetCard({
           )}
           {editing ? (
             <>
-              <Tooltip content={t('discoverWidgetCard.moveEarlier')} side="top">
+              <Tooltip
+                content={t('discover:discoverWidgetCard.moveEarlier')}
+                side="top"
+              >
                 <Button
                   size="icon-sm"
                   variant="text"
                   disabled={!canMoveUp}
                   onClick={() => onMove(id, 'up')}
-                  aria-label={t('discoverWidgetCard.moveEarlier')}
+                  aria-label={t('discover:discoverWidgetCard.moveEarlier')}
                 >
                   <ChevronUpIcon size={14} />
                 </Button>
               </Tooltip>
-              <Tooltip content={t('discoverWidgetCard.moveLater')} side="top">
+              <Tooltip
+                content={t('discover:discoverWidgetCard.moveLater')}
+                side="top"
+              >
                 <Button
                   size="icon-sm"
                   variant="text"
                   disabled={!canMoveDown}
                   onClick={() => onMove(id, 'down')}
-                  aria-label={t('discoverWidgetCard.moveLater')}
+                  aria-label={t('discover:discoverWidgetCard.moveLater')}
                 >
                   <ChevronDownIcon size={14} />
                 </Button>
               </Tooltip>
               <Tooltip
-                content={t('discoverWidgetCard.removeWidget')}
+                content={t('discover:discoverWidgetCard.removeWidget')}
                 side="top"
               >
                 <Button
                   size="icon-sm"
                   variant="text"
                   onClick={() => onRemove(id)}
-                  aria-label={t('discoverWidgetCard.removeWidget')}
+                  aria-label={t('discover:discoverWidgetCard.removeWidget')}
                   className="text-foreground-secondary hover:text-accent-red-strong"
                 >
                   <XIcon size={14} />
@@ -200,7 +206,7 @@ export function WidgetCard({
             size="sm"
             className="mt-4"
           >
-            {t('discoverWidgetCard.listenToTheirMusic')}
+            {t('discover:discoverWidgetCard.listenToTheirMusic')}
           </ButtonLink>
         </div>
       ) : events.length > 0 ? (
@@ -314,15 +320,15 @@ export function WidgetCard({
           {t('widgetCardLabels.configureTitle', { title })}
         </Dialog.Title>
         <Dialog.Description>
-          {t('discoverWidgetCard.adjustHowThisWidgetBehaves')}
+          {t('discover:discoverWidgetCard.adjustHowThisWidgetBehaves')}
         </Dialog.Description>
         {settings ?? (
           <p className="text-foreground-secondary mt-4 text-sm">
-            {t('discoverWidgetCard.thisWidgetUsesTheDiscover')}
+            {t('discover:discoverWidgetCard.thisWidgetUsesTheDiscover')}
           </p>
         )}
         <Dialog.Actions>
-          <Dialog.Close>{t('discoverWidgetCard.done')}</Dialog.Close>
+          <Dialog.Close>{t('discover:discoverWidgetCard.done')}</Dialog.Close>
         </Dialog.Actions>
       </Dialog.Root>
     </section>

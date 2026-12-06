@@ -7,7 +7,7 @@ import { UpcomingEventsCarousel } from '../events/UpcomingEventsCarousel';
 /** The `upcoming-events` Discover widget body: upcoming events as a
  * browsable poster carousel, soonest first, with a way to the Events tab. */
 export function UpcomingEventsStrip({ events }: { events: UpcomingEvent[] }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   return (
     <div className="flex min-w-0 flex-col gap-3">
       <UpcomingEventsCarousel events={events} />
@@ -18,7 +18,7 @@ export function UpcomingEventsStrip({ events }: { events: UpcomingEvent[] }) {
         variant="secondary"
         className="self-start"
       >
-        {t('discoverEvents.seeAll')}
+        {t('discover:discoverEvents.seeAll')}
       </ButtonLink>
     </div>
   );

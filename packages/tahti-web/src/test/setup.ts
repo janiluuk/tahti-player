@@ -10,6 +10,7 @@ import {
   DEFAULT_LOCALE,
   i18n,
   loadAdminNamespace,
+  loadDiscoverNamespace,
   loadStudioNamespace,
 } from '@tahti-player/i18n';
 import { setupDomMocks } from '@tahti-player/ui/test';
@@ -67,10 +68,11 @@ vi.mock('motion/react', async (importOriginal) => {
   return { ...mod, m: mod.motion };
 });
 
-// The app loads admin and studio strings with their route chunks; tests render
-// those views directly.
+// The app loads admin, studio and discover strings with their route chunks;
+// tests render those views directly.
 await loadAdminNamespace();
 await loadStudioNamespace();
+await loadDiscoverNamespace();
 
 // Captured once per worker: with `isolate: false` a later file would
 // otherwise read whatever URL an earlier file left behind.

@@ -1,22 +1,15 @@
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import {
-  CalendarDaysIcon,
   CheckIcon,
   ChevronDownIcon,
-  CompassIcon,
-  MapPinIcon,
-  NewspaperIcon,
-  PartyPopperIcon,
   PencilRulerIcon,
   PlusIcon,
   SlidersHorizontalIcon,
-  UsersIcon,
-  UsersRoundIcon,
 } from 'lucide-react';
 import { m } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import { useTranslation, type ParseKeys } from '@tahti-player/i18n';
+import { useTranslation } from '@tahti-player/i18n';
 import {
   Button,
   ButtonLink,
@@ -98,7 +91,6 @@ import { ALL_FILTER_ID, allOrSpecific } from '../lib/allOrSpecific';
 import {
   discoverTabFromSearch,
   type DiscoverSearch,
-  type DiscoverTab,
 } from '../lib/discoverTabs';
 import { PRESET_GENRES } from '../lib/genres';
 import {
@@ -114,6 +106,7 @@ import {
   type DiscoverWidgetId,
 } from '../stores/discoverStore';
 import { usePlayerStore } from '../stores/playerStore';
+import { DISCOVER_TABS, discoverTabLabelKey } from './discoverViewTabs';
 
 const NO_ARTISTS: ChannelDirectoryItem[] = [];
 
@@ -133,29 +126,8 @@ type WidgetData = {
   artist?: DiscoverArtistOfWeek;
 };
 
-const DISCOVER_TABS: Array<{
-  id: DiscoverTab;
-  labelKey: ParseKeys<'web'>;
-  icon: typeof CompassIcon;
-}> = [
-  { id: 'discover', labelKey: 'discover.tabDiscover', icon: CompassIcon },
-  { id: 'feed', labelKey: 'discover.tabFeed', icon: NewspaperIcon },
-  { id: 'events', labelKey: 'discoverEvents.tab', icon: CalendarDaysIcon },
-  { id: 'parties', labelKey: 'discover.tabParties', icon: PartyPopperIcon },
-  { id: 'artists', labelKey: 'discover.tabArtists', icon: UsersIcon },
-  { id: 'groups', labelKey: 'discover.tabGroups', icon: UsersRoundIcon },
-  { id: 'venues', labelKey: 'discover.tabVenues', icon: MapPinIcon },
-];
-
-function discoverTabLabelKey(tab: DiscoverTab): ParseKeys<'web'> {
-  return (
-    DISCOVER_TABS.find((item) => item.id === tab)?.labelKey ??
-    'discover.tabDiscover'
-  );
-}
-
 export function DiscoverView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const enabledWidgets = useDiscoverStore((s) => s.enabledWidgets);
   const columnWidgets = enabledWidgets;
   const genreFilter = useDiscoverStore((s) => s.genreFilter);
@@ -313,11 +285,11 @@ export function DiscoverView() {
               items: res.data,
               subtitle: res.authenticated
                 ? res.preferenceGenres.length > 0
-                  ? t('discoverViewBatch33.basedOnGenres', {
+                  ? t('discover:discoverViewBatch33.basedOnGenres', {
                       genres: res.preferenceGenres.join(', '),
                     })
                   : undefined
-                : t('discoverViewBatch33.signInForPicks'),
+                : t('discover:discoverViewBatch33.signInForPicks'),
             };
           }
           case 'loved': {
@@ -379,7 +351,9 @@ export function DiscoverView() {
               loading: false,
               error: apiReason(meta),
               items,
-              subtitle: t('discoverViewFields.pickedForTheTahtiSelects'),
+              subtitle: t(
+                'discover:discoverViewFields.pickedForTheTahtiSelects',
+              ),
             };
           }
         }
@@ -481,7 +455,7 @@ export function DiscoverView() {
           }}
         >
           <Tabs.List
-            aria-label={t('discover.sections')}
+            aria-label={t('discover:discover.sections')}
             className={`${PHONE_SCROLL_TAB_LIST} pb-0`}
           >
             {DISCOVER_TABS.map((item) => (
@@ -510,7 +484,7 @@ export function DiscoverView() {
               <Tooltip
                 content={
                   editingLayout
-                    ? t('discoverWidgetCard.done')
+                    ? t('discover:discoverWidgetCard.done')
                     : t('uxFollowupsListen.editLayout')
                 }
                 side="top"
@@ -531,7 +505,7 @@ export function DiscoverView() {
                   )}
                   <span aria-hidden className="hidden md:inline">
                     {editingLayout
-                      ? t('discoverWidgetCard.done')
+                      ? t('discover:discoverWidgetCard.done')
                       : t('uxFollowupsListen.editLayout')}
                   </span>
                 </Button>
@@ -548,11 +522,11 @@ export function DiscoverView() {
           <header className="mb-4 flex flex-wrap items-center gap-2">
             <ButtonLink to="/venues/register" size="sm" className="gap-1.5">
               <PlusIcon size={15} aria-hidden />
-              {t('discover.registerVenue')}
+              {t('discover:discover.registerVenue')}
             </ButtonLink>
             {user ? (
               <ButtonLink to="/venues/mine" size="sm" variant="secondary">
-                {t('discover.myVenues')}
+                {t('discover:discover.myVenues')}
               </ButtonLink>
             ) : null}
           </header>
@@ -608,7 +582,7 @@ export function DiscoverView() {
                   className="mr-1.5"
                   aria-hidden
                 />
-                {t('discover.genres')}
+                {t('discover:discover.genres')}
                 {genreFilter.length > 0 ? ` (${genreFilter.length})` : ''}
                 <ChevronDownIcon
                   size={15}
@@ -627,7 +601,7 @@ export function DiscoverView() {
                   className="mr-1.5"
                   aria-hidden
                 />
-                {t('discover.types')}
+                {t('discover:discover.types')}
                 {contentTypeFilter.length > 0
                   ? ` (${contentTypeFilter.length})`
                   : ''}
@@ -640,10 +614,10 @@ export function DiscoverView() {
             </div>
             {genresOpen ? (
               <FilterChips
-                aria-label={t('discover.genres')}
+                aria-label={t('discover:discover.genres')}
                 multiple
                 items={[
-                  { id: ALL_FILTER_ID, label: t('discover.all') },
+                  { id: ALL_FILTER_ID, label: t('discover:discover.all') },
                   ...PRESET_GENRES.map((g) => ({ id: g, label: g })),
                 ]}
                 selected={
@@ -656,10 +630,10 @@ export function DiscoverView() {
             ) : null}
             {contentTypesOpen ? (
               <FilterChips
-                aria-label={t('discover.contentTypes')}
+                aria-label={t('discover:discover.contentTypes')}
                 multiple
                 items={[
-                  { id: ALL_FILTER_ID, label: t('discover.all') },
+                  { id: ALL_FILTER_ID, label: t('discover:discover.all') },
                   ...contentTypes(t),
                 ]}
                 selected={
@@ -740,14 +714,18 @@ export function DiscoverView() {
                     settings={
                       id === 'random-artist' ? (
                         <Select
-                          label={t('discoverViewText.keepTheSamePickFor')}
+                          label={t(
+                            'discover:discoverViewText.keepTheSamePickFor',
+                          )}
                           value={String(randomArtistRotationDays)}
                           onValueChange={(value) =>
                             setRandomArtistRotationDays(Number(value))
                           }
                           options={[1, 3, 7, 14, 30].map((count) => ({
                             id: String(count),
-                            label: t('discoverViewBatch33.days', { count }),
+                            label: t('discover:discoverViewBatch33.days', {
+                              count,
+                            }),
                           }))}
                         />
                       ) : undefined
@@ -762,7 +740,7 @@ export function DiscoverView() {
 
         {activeTab === 'artists' && artistsError && artists.length === 0 ? (
           <PageError
-            title={t('discover.artistDirectoryError')}
+            title={t('discover:discover.artistDirectoryError')}
             description={artistsError}
             onRetry={directory.retry}
           />

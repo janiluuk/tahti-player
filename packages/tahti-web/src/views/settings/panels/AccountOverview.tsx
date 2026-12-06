@@ -41,7 +41,7 @@ function useTwoFactorEnabled(): boolean | null {
 }
 
 function useLanguageName(): string {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const choice = useLanguageStore((s) => s.choice);
   if (choice === 'auto') {
     const browser = WEB_LOCALES.find((item) => item.code === browserLocale());
@@ -53,7 +53,7 @@ function useLanguageName(): string {
 }
 
 export function AccountOverview() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
   const open = useSettingsModalStore((s) => s.open);
@@ -182,7 +182,7 @@ export function AccountOverview() {
           note={t('settingsBody.account.signInAndSecurityNote')}
           action={go(
             twoFactorOn === false
-              ? t('uxFollowupsAdmin.accountTurnOnTwoFactor')
+              ? t('admin:uxFollowupsAdmin.accountTurnOnTwoFactor')
               : t('uxFollowupsAdmin.accountReviewSignIn'),
             () =>
               open(

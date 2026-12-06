@@ -39,7 +39,7 @@ const STATUS_BADGE: Record<
 };
 
 export function FeatureRequestsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'admin']);
   const user = useAuthStore((s) => s.user);
   const [requests, setRequests] = useState<FeatureRequest[]>([]);
   const [forbidden, setForbidden] = useState(false);

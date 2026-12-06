@@ -46,7 +46,7 @@ export function AdminFinancialView() {
           <div className="flex max-w-4xl flex-col gap-6">
             <ViewShell
               title={t('admin:adminFinancialView.financial')}
-              subtitle={t('adminPages.financialDescription')}
+              subtitle={t('admin:adminPages.financialDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
               {loading ? (

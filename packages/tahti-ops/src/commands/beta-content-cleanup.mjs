@@ -46,14 +46,25 @@ export function planBetaContentCleanup(releases = [], { apiBase, limit } = {}) {
   };
 }
 
-async function defaultFetchLatest(apiBase, limit, fetchImpl = fetch) {
+/** Parse `/api/releases/latest` JSON into a release list (empty when shape is wrong). */
+export function parseLatestReleasesBody(body) {
+  if (Array.isArray(body?.releases)) {
+    return body.releases;
+  }
+  if (Array.isArray(body)) {
+    return body;
+  }
+  return [];
+}
+
+export async function defaultFetchLatest(apiBase, limit, fetchImpl = fetch) {
   const url = `${apiBase.replace(/\/$/, '')}/api/releases/latest?limit=${limit}`;
   const response = await fetchImpl(url);
   if (!response.ok) {
     throw new Error(`GET ${url} → ${response.status}`);
   }
   const body = await response.json();
-  return Array.isArray(body?.releases) ? body.releases : [];
+  return parseLatestReleasesBody(body);
 }
 
 /** List published test-release candidates (dry-run only; no --apply). */

@@ -21,7 +21,7 @@ type Load =
 /** The newest posts from every artist as wide story cards, at the top of
  * Discover's Feed tab. */
 export function CommunityStoriesWidget() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const [load, setLoad] = useState<Load>({ state: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -48,21 +48,23 @@ export function CommunityStoriesWidget() {
   if (load.state !== 'ready' || load.stories.length === 0) {
     return (
       <section
-        aria-label={t('discover.communityStories')}
+        aria-label={t('discover:discover.communityStories')}
         data-testid="community-stories"
         className="flex flex-col gap-3"
       >
-        <h2 className="text-xl font-bold">{t('discover.communityStories')}</h2>
+        <h2 className="text-xl font-bold">
+          {t('discover:discover.communityStories')}
+        </h2>
         {load.state === 'loading' ? (
-          <PageLoading label={t('discover.storiesLoading')} />
+          <PageLoading label={t('discover:discover.storiesLoading')} />
         ) : load.state === 'error' ? (
           <PageError
-            title={t('discover.storiesLoadError')}
+            title={t('discover:discover.storiesLoadError')}
             description={load.reason}
             onRetry={() => setAttempt((n) => n + 1)}
           />
         ) : (
-          <PageEmpty title={t('discover.emptyStories')} />
+          <PageEmpty title={t('discover:discover.emptyStories')} />
         )}
       </section>
     );
@@ -71,7 +73,7 @@ export function CommunityStoriesWidget() {
   return (
     <>
       <StoryRow
-        title={t('discover.communityStories')}
+        title={t('discover:discover.communityStories')}
         data-testid="community-stories"
       >
         {load.stories.map((story, index) => (

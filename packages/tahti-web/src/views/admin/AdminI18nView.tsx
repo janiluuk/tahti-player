@@ -15,7 +15,7 @@ export function AdminI18nView() {
           <div className="flex max-w-4xl flex-col gap-6">
             <ViewShell
               title={t('admin:adminI18nView.languages')}
-              subtitle={t('adminPages.i18nDescription')}
+              subtitle={t('admin:adminPages.i18nDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
               <StudioPanel>

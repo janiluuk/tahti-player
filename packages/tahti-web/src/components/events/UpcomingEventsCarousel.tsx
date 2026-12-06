@@ -37,7 +37,7 @@ export function UpcomingEventsCarousel({
 }: {
   events: UpcomingEvent[];
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'discover']);
   const navigate = useNavigate();
   const rememberRow = useEventBrowseStore((state) => state.remember);
   const [index, setIndex] = useState(0);
@@ -125,7 +125,7 @@ export function UpcomingEventsCarousel({
     <section
       data-testid="upcoming-events"
       aria-roledescription="carousel"
-      aria-label={t('discoverEvents.carouselLabel')}
+      aria-label={t('discover:discoverEvents.carouselLabel')}
       tabIndex={0}
       onKeyDown={onKeyDown}
       className="focus-visible:ring-primary relative flex min-w-0 flex-col gap-3 rounded-xl outline-none focus-visible:ring-2"
@@ -157,7 +157,7 @@ export function UpcomingEventsCarousel({
             key={`${current.id}-${position}`}
             data-testid="upcoming-events-slide"
             aria-roledescription="slide"
-            aria-label={t('discoverEvents.eventPosition', {
+            aria-label={t('discover:discoverEvents.eventPosition', {
               current: position + 1,
               total: count,
             })}
@@ -221,7 +221,7 @@ export function UpcomingEventsCarousel({
               <Button
                 variant="plain"
                 size="icon-sm"
-                aria-label={t('discoverEvents.previousEvent')}
+                aria-label={t('discover:discoverEvents.previousEvent')}
                 className="absolute top-1/2 left-2 -translate-y-1/2 rounded-full bg-black/45 text-white backdrop-blur-sm hover:bg-black/65"
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => go(-1)}
@@ -231,7 +231,7 @@ export function UpcomingEventsCarousel({
               <Button
                 variant="plain"
                 size="icon-sm"
-                aria-label={t('discoverEvents.nextEvent')}
+                aria-label={t('discover:discoverEvents.nextEvent')}
                 className="absolute top-1/2 right-2 -translate-y-1/2 rounded-full bg-black/45 text-white backdrop-blur-sm hover:bg-black/65"
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => go(1)}

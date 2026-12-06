@@ -30,78 +30,81 @@ export function pickRandomTrack(
   return pick ? [pick] : [];
 }
 
-export const WIDGET_LABEL_KEYS: Record<DiscoverWidgetId, ParseKeys<'web'>> = {
-  'this-week-most-played': 'discover.widgets.thisWeekMostPlayed',
-  'this-week-least-played': 'discover.widgets.thisWeekLeastPlayed',
-  'new-to-you': 'discover.widgets.newToYou',
-  'latest-tracks': 'discover.widgets.latestTracks',
-  'most-played': 'discover.widgets.mostPlayed',
-  loved: 'discover.widgets.loved',
-  'artist-of-the-week': 'discover.widgets.artistOfTheWeek',
-  'random-artist': 'discover.widgets.randomArtist',
-  'public-playlists': 'discover.widgets.publicPlaylists',
-  'tahti-selects': 'discover.widgets.tahtiSelects',
-  'latest-releases': 'discover.widgets.latestReleases',
-  'random-track': 'discover.widgets.randomTrack',
-  'upcoming-events': 'discover.widgets.upcomingEvents',
+export const WIDGET_LABEL_KEYS: Record<
+  DiscoverWidgetId,
+  ParseKeys<['web', 'discover']>
+> = {
+  'this-week-most-played': 'discover:discover.widgets.thisWeekMostPlayed',
+  'this-week-least-played': 'discover:discover.widgets.thisWeekLeastPlayed',
+  'new-to-you': 'discover:discover.widgets.newToYou',
+  'latest-tracks': 'discover:discover.widgets.latestTracks',
+  'most-played': 'discover:discover.widgets.mostPlayed',
+  loved: 'discover:discover.widgets.loved',
+  'artist-of-the-week': 'discover:discover.widgets.artistOfTheWeek',
+  'random-artist': 'discover:discover.widgets.randomArtist',
+  'public-playlists': 'discover:discover.widgets.publicPlaylists',
+  'tahti-selects': 'discover:discover.widgets.tahtiSelects',
+  'latest-releases': 'discover:discover.widgets.latestReleases',
+  'random-track': 'discover:discover.widgets.randomTrack',
+  'upcoming-events': 'discover:discover.widgets.upcomingEvents',
 };
 
 /** What each widget shows, for the Add widget menu. */
 export const WIDGET_MENU: Record<
   DiscoverWidgetId,
-  { icon: typeof CompassIcon; descriptionKey: ParseKeys<'web'> }
+  { icon: typeof CompassIcon; descriptionKey: ParseKeys<['web', 'discover']> }
 > = {
   'this-week-most-played': {
     icon: TrendingUpIcon,
-    descriptionKey: 'discover.widgetDescriptions.thisWeekMostPlayed',
+    descriptionKey: 'discover:discover.widgetDescriptions.thisWeekMostPlayed',
   },
   'this-week-least-played': {
     icon: TrendingDownIcon,
-    descriptionKey: 'discover.widgetDescriptions.thisWeekLeastPlayed',
+    descriptionKey: 'discover:discover.widgetDescriptions.thisWeekLeastPlayed',
   },
   'new-to-you': {
     icon: SparklesIcon,
-    descriptionKey: 'discover.widgetDescriptions.newToYou',
+    descriptionKey: 'discover:discover.widgetDescriptions.newToYou',
   },
   'latest-tracks': {
     icon: ClockIcon,
-    descriptionKey: 'discover.widgetDescriptions.latestTracks',
+    descriptionKey: 'discover:discover.widgetDescriptions.latestTracks',
   },
   'most-played': {
     icon: FlameIcon,
-    descriptionKey: 'discover.widgetDescriptions.mostPlayed',
+    descriptionKey: 'discover:discover.widgetDescriptions.mostPlayed',
   },
   loved: {
     icon: HeartIcon,
-    descriptionKey: 'discover.widgetDescriptions.loved',
+    descriptionKey: 'discover:discover.widgetDescriptions.loved',
   },
   'artist-of-the-week': {
     icon: StarIcon,
-    descriptionKey: 'discover.widgetDescriptions.artistOfTheWeek',
+    descriptionKey: 'discover:discover.widgetDescriptions.artistOfTheWeek',
   },
   'random-artist': {
     icon: ShuffleIcon,
-    descriptionKey: 'discover.widgetDescriptions.randomArtist',
+    descriptionKey: 'discover:discover.widgetDescriptions.randomArtist',
   },
   'public-playlists': {
     icon: ListMusicIcon,
-    descriptionKey: 'discover.widgetDescriptions.publicPlaylists',
+    descriptionKey: 'discover:discover.widgetDescriptions.publicPlaylists',
   },
   'tahti-selects': {
     icon: AwardIcon,
-    descriptionKey: 'discover.widgetDescriptions.tahtiSelects',
+    descriptionKey: 'discover:discover.widgetDescriptions.tahtiSelects',
   },
   'latest-releases': {
     icon: Disc3Icon,
-    descriptionKey: 'discover.widgetDescriptions.latestReleases',
+    descriptionKey: 'discover:discover.widgetDescriptions.latestReleases',
   },
   'random-track': {
     icon: DicesIcon,
-    descriptionKey: 'discover.widgetDescriptions.randomTrack',
+    descriptionKey: 'discover:discover.widgetDescriptions.randomTrack',
   },
   'upcoming-events': {
     icon: CalendarDaysIcon,
-    descriptionKey: 'discover.widgetDescriptions.upcomingEvents',
+    descriptionKey: 'discover:discover.widgetDescriptions.upcomingEvents',
   },
 };
 
@@ -112,17 +115,17 @@ export const TOP_LIST_WIDGET_IDS = new Set<DiscoverWidgetId>([
 ]);
 
 type EmptyKey =
-  | 'discover.emptyLoved'
-  | 'discover.emptyPlaylists'
-  | 'discover.emptySelects'
-  | 'discover.emptyReleases'
-  | 'discover.emptyGenres'
-  | 'discover.emptyEvents'
-  | 'discover.emptyDefault'
-  | 'discover.emptyChartWeek'
-  | 'discover.emptyChartWeekFiltered'
-  | 'discover.emptyChartAllTime'
-  | 'discover.emptyChartAllTimeFiltered';
+  | 'discover:discover.emptyLoved'
+  | 'discover:discover.emptyPlaylists'
+  | 'discover:discover.emptySelects'
+  | 'discover:discover.emptyReleases'
+  | 'discover:discover.emptyGenres'
+  | 'discover:discover.emptyEvents'
+  | 'discover:discover.emptyDefault'
+  | 'discover:discover.emptyChartWeek'
+  | 'discover:discover.emptyChartWeekFiltered'
+  | 'discover:discover.emptyChartAllTime'
+  | 'discover:discover.emptyChartAllTimeFiltered';
 
 /** What an empty widget says: charts tell a quiet week from filters that
  * match nothing, so an empty chart never reads as broken. */
@@ -134,25 +137,25 @@ export function widgetEmptyKey(
     case 'this-week-most-played':
     case 'this-week-least-played':
       return filtered
-        ? 'discover.emptyChartWeekFiltered'
-        : 'discover.emptyChartWeek';
+        ? 'discover:discover.emptyChartWeekFiltered'
+        : 'discover:discover.emptyChartWeek';
     case 'most-played':
       return filtered
-        ? 'discover.emptyChartAllTimeFiltered'
-        : 'discover.emptyChartAllTime';
+        ? 'discover:discover.emptyChartAllTimeFiltered'
+        : 'discover:discover.emptyChartAllTime';
     case 'loved':
-      return 'discover.emptyLoved';
+      return 'discover:discover.emptyLoved';
     case 'public-playlists':
-      return 'discover.emptyPlaylists';
+      return 'discover:discover.emptyPlaylists';
     case 'tahti-selects':
-      return 'discover.emptySelects';
+      return 'discover:discover.emptySelects';
     case 'latest-releases':
-      return 'discover.emptyReleases';
+      return 'discover:discover.emptyReleases';
     case 'random-track':
-      return 'discover.emptyGenres';
+      return 'discover:discover.emptyGenres';
     case 'upcoming-events':
-      return 'discover.emptyEvents';
+      return 'discover:discover.emptyEvents';
     default:
-      return 'discover.emptyDefault';
+      return 'discover:discover.emptyDefault';
   }
 }

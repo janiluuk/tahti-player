@@ -14,7 +14,7 @@ export function AdminSelectsView() {
           <div className="flex flex-col gap-6">
             <ViewShell
               title={t('admin:adminSelectsView.tahtiSelects')}
-              subtitle={t('adminPages.tahtiSelectsDescription')}
+              subtitle={t('admin:adminPages.tahtiSelectsDescription')}
               classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
             >
               <SelectsTab />
