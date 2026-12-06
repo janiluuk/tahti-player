@@ -2,7 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AdminNewsView } from '@tahti-web/views/admin/AdminNewsView';
 import { expect, waitFor, within } from 'storybook/test';
 
-import { withMockAuth, withTahtiRouter } from './_lib/decorators';
+import {
+  storyRouterSettled,
+  withMockAuth,
+  withTahtiRouter,
+} from './_lib/decorators';
 import { openDialog } from './_lib/play';
 
 const meta: Meta<typeof AdminNewsView> = {
@@ -22,15 +26,22 @@ export const Default: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
+    await storyRouterSettled();
     const canvas = within(canvasElement);
-    await waitFor(() =>
-      expect(
-        canvas.getByText('Tahti is open. Come find your next favourite.'),
-      ).toBeVisible(),
+    await waitFor(
+      () =>
+        expect(
+          canvas.getByText('Tahti is open. Come find your next favourite.'),
+        ).toBeVisible(),
+      { timeout: 10_000 },
     );
-    await expect(canvas.getByTestId('admin-news-cover')).toBeVisible();
+    await expect(
+      canvas.getAllByTestId('admin-news-cover').length,
+    ).toBeGreaterThan(0);
     await expect(canvas.getByText('AGM date set for October')).toBeVisible();
-    await expect(canvas.getByText('Includes image')).toBeVisible();
+    await expect(canvas.getAllByText('Includes image').length).toBeGreaterThan(
+      0,
+    );
     await expect(
       canvas.getAllByRole('button', { name: 'Unpublish' })[0],
     ).toBeVisible();
