@@ -11,6 +11,22 @@ import {
 } from './radioStations';
 
 describe('stationNowPlayingSource', () => {
+  it('keeps programme pages only where a parser exists', () => {
+    expect(radioStation('radio-helsinki')?.programmingUrl).toBe(
+      'https://www.radiohelsinki.fi/ohjelmakartta/',
+    );
+    expect(radioStation('finnradio')?.programmingUrl).toBe(
+      'https://www.finnradio.live/ohjelmaopas',
+    );
+    for (const id of ['ylex', 'radio-rock', 'suomipop'] as const) {
+      expect(radioStation(id)?.programmingUrl ?? null).toBeNull();
+      expect(stationNowPlayingSource(radioStation(id)!)).toEqual({
+        programmingUrl: null,
+        streamUrl: radioStation(id)!.streamUrl,
+      });
+    }
+  });
+
   it('uses FinnRadio live metadata for the active programme or track', () => {
     const station = radioStation('finnradio')!;
     expect(station).toMatchObject({

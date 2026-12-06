@@ -1,9 +1,13 @@
-import { RadioIcon, UploadCloudIcon, UserIcon } from 'lucide-react';
+import { CheckIcon, RadioIcon, UploadCloudIcon, UserIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { ButtonLink } from '@tahti-player/ui';
 
+import {
+  firstRunChecklist,
+  showFirstRunCard,
+} from '../../../lib/firstRunLanding';
 import type { StudioHomeState } from './useStudioHome';
 
 function Step({
@@ -12,20 +16,31 @@ function Step({
   title,
   description,
   action,
+  complete,
+  doneLabel,
 }: {
   index: number;
   icon: ReactNode;
   title: string;
   description: string;
   action: ReactNode;
+  complete: boolean;
+  doneLabel: string;
 }) {
   return (
-    <li className="flex flex-wrap items-center gap-3">
+    <li
+      className="flex flex-wrap items-center gap-3"
+      data-complete={complete || undefined}
+    >
       <span
         aria-hidden
-        className="bg-background-secondary text-foreground-secondary flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold"
+        className={
+          complete
+            ? 'bg-primary text-primary-foreground flex size-8 shrink-0 items-center justify-center rounded-full'
+            : 'bg-background-secondary text-foreground-secondary flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold'
+        }
       >
-        {index}
+        {complete ? <CheckIcon size={16} /> : index}
       </span>
       <span className="text-foreground-secondary shrink-0" aria-hidden>
         {icon}
@@ -34,18 +49,32 @@ function Step({
         <div className="text-sm font-semibold">{title}</div>
         <div className="text-foreground-secondary text-xs">{description}</div>
       </div>
-      {action}
+      {complete ? (
+        <span
+          className="text-foreground-secondary text-xs font-medium"
+          data-testid="first-run-step-done"
+        >
+          {doneLabel}
+        </span>
+      ) : (
+        action
+      )}
     </li>
   );
 }
 
-/** Top of Studio home until the artist has a first track: upload, then
- * profile, then go live. */
 export function FirstRunCard({ state }: { state: StudioHomeState }) {
   const { t } = useTranslation(['web', 'studio']);
-  if (!state.hasNoTracks) {
+  const checklist = firstRunChecklist({
+    avatarUrl: state.user?.avatarUrl,
+    soundCount: state.counts.sounds,
+    goneLiveAt: state.channel?.goneLiveAt,
+    recentBroadcastCount: state.recentBroadcasts.length,
+  });
+  if (!showFirstRunCard(checklist, state.discographyLoaded)) {
     return null;
   }
+  const doneLabel = t('studio:studioFirstRun.done');
   return (
     <section
       aria-labelledby="studio-first-run-title"
@@ -63,23 +92,31 @@ export function FirstRunCard({ state }: { state: StudioHomeState }) {
       <ol className="flex flex-col gap-3">
         <Step
           index={1}
-          icon={<UploadCloudIcon size={18} />}
-          title={t('studio:studioFirstRun.uploadTitle')}
-          description={t('studio:studioFirstRun.uploadDescription')}
+          icon={<UserIcon size={18} />}
+          title={t('studio:studioFirstRun.profileTitle')}
+          description={t('studio:studioFirstRun.profileDescription')}
+          complete={checklist.hasProfile}
+          doneLabel={doneLabel}
           action={
-            <ButtonLink to="/studio/upload" size="sm">
-              {t('studio:studioFirstRun.uploadAction')}
+            <ButtonLink to="/studio/profile" size="sm">
+              {t('studio:studioFirstRun.profileAction')}
             </ButtonLink>
           }
         />
         <Step
           index={2}
-          icon={<UserIcon size={18} />}
-          title={t('studio:studioFirstRun.profileTitle')}
-          description={t('studio:studioFirstRun.profileDescription')}
+          icon={<UploadCloudIcon size={18} />}
+          title={t('studio:studioFirstRun.uploadTitle')}
+          description={t('studio:studioFirstRun.uploadDescription')}
+          complete={checklist.hasFirstTrack}
+          doneLabel={doneLabel}
           action={
-            <ButtonLink to="/studio/profile" size="sm" variant="tertiary">
-              {t('studio:studioFirstRun.profileAction')}
+            <ButtonLink
+              to="/studio/upload"
+              size="sm"
+              variant={checklist.hasProfile ? undefined : 'tertiary'}
+            >
+              {t('studio:studioFirstRun.uploadAction')}
             </ButtonLink>
           }
         />
@@ -88,6 +125,8 @@ export function FirstRunCard({ state }: { state: StudioHomeState }) {
           icon={<RadioIcon size={18} />}
           title={t('studio:studioFirstRun.goLiveTitle')}
           description={t('studio:studioFirstRun.goLiveDescription')}
+          complete={checklist.hasGoneLive}
+          doneLabel={doneLabel}
           action={
             <ButtonLink to="/studio/go-live" size="sm" variant="tertiary">
               {t('studio:studioFirstRun.goLiveAction')}

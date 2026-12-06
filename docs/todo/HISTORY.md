@@ -1,3 +1,12 @@
+## 2026-12-06 — Next 50e shippable A slices (partial fold)
+
+Mock e2e 10–16, reduced-motion + dialog focus-return, radio URL cleanup,
+FirstRun checklist, bundle/DOM guards, queue + release scroll harnesses,
+Rekordbox master.db fixture, AuthSession wake/offline, tahti-ops
+prod-readiness / mail-dns / beta-cleanup / registry theme-pr dry-run, admin
+plugin phase-1 spec. Batch map stays partial for decisions/org/live leftovers.
+CI isolate:false watch and SEO canonical host folded earlier the same day.
+
 ## 2026-12-06 — CI isolate:false watch closed (fold)
 
 From `ci-isolate-false-watch.md`. Shuffle hunt fixed five order-dependent

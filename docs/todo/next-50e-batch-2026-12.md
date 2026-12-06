@@ -32,10 +32,10 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 ## B. E2E on the mock app
 
 9. [x] `e2e-signup-resend-verify-journey` — login 403 → Resend, `/verify` manual code, expired-token Resend
-10. [ ] `e2e-signup-hcaptcha-stub-journey` — Join sends `hcaptchaToken` when sitekey set
-11. [ ] `e2e-upload-progress-cancel-journey` — progress, cancel, after-upload public/private card
-12. [ ] `e2e-listen-playlist-pick-journey` — signed-out / empty / failed-connect + `listenConnectReturn`
-13. [ ] `e2e-auth-prefer-tokens-journey` — prefer-tokens + cookie 401 fallback + drop-cookie flag
+10. [x] `e2e-signup-hcaptcha-stub-journey` — Join sends `hcaptchaToken` when sitekey set
+11. [x] `e2e-upload-progress-cancel-journey` — progress, cancel, after-upload public/private card
+12. [x] `e2e-listen-playlist-pick-journey` — signed-out / empty / failed-connect + `listenConnectReturn`
+13. [x] `e2e-auth-prefer-tokens-journey` — prefer-tokens + cookie 401 fallback + drop-cookie flag
 14. [x] `e2e-events-city-filters-journey` — Discover → Events `hosted=`, calendar, city label
 15. [x] `e2e-appeals-studio-admin-journey` — Studio `/studio/appeals` + Admin Inbox Appeals
 16. [x] `e2e-party-late-join-mock` — party every state + late join (real-API check becomes a delta)

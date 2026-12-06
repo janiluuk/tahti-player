@@ -1,3 +1,4 @@
+import { isMockEmptyListenPlaylists } from '../mock-session';
 import { isForceMock } from '../mode';
 import { requestJson } from '../request-json';
 import { oauthStartUrl } from './catalog';
@@ -47,7 +48,7 @@ export async function fetchSpotifyListenPlaylists(): Promise<
   SpotifyListenPlaylist[]
 > {
   if (isForceMock()) {
-    return [MOCK_PLAYLIST];
+    return isMockEmptyListenPlaylists() ? [] : [MOCK_PLAYLIST];
   }
   const { data } = await requestJson<{ playlists: SpotifyListenPlaylist[] }>(
     '/api/me/spotify/playlists',

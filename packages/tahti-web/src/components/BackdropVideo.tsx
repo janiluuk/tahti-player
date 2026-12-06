@@ -65,10 +65,17 @@ export function BackdropVideo({
     if (!video) {
       return;
     }
+    if (reducedMotion) {
+      video.pause();
+      return;
+    }
     let onScreen = true;
     const sync = () => {
       if (onScreen && document.visibilityState === 'visible') {
-        void video.play().catch(() => undefined);
+        const playing = video.play();
+        if (playing && typeof playing.catch === 'function') {
+          void playing.catch(() => undefined);
+        }
       } else {
         video.pause();
       }
@@ -86,10 +93,14 @@ export function BackdropVideo({
       observer?.disconnect();
       document.removeEventListener('visibilitychange', sync);
     };
-  }, [video]);
+  }, [video, reducedMotion]);
 
   return (
-    <div className={cn('overflow-hidden', className)} data-testid={testId}>
+    <div
+      className={cn('overflow-hidden', className)}
+      data-testid={testId}
+      data-reduced-motion={reducedMotion || undefined}
+    >
       <video
         key={src}
         ref={setVideo}
@@ -98,11 +109,11 @@ export function BackdropVideo({
           showEffect && 'opacity-0',
         )}
         poster={poster}
-        autoPlay
-        loop
+        autoPlay={!reducedMotion}
+        loop={!reducedMotion}
         muted={muted}
         playsInline
-        preload="auto"
+        preload={reducedMotion ? 'metadata' : 'auto'}
         crossOrigin={showEffect ? 'anonymous' : undefined}
         aria-hidden="true"
       >

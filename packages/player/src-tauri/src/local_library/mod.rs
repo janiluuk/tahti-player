@@ -32,6 +32,7 @@ pub mod provider_import;
 pub mod provider_space;
 pub mod query;
 pub mod reconcile;
+pub mod rekordbox_db;
 pub mod rekordbox_xml;
 pub mod roots;
 pub mod serato_crates;

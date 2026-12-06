@@ -221,10 +221,11 @@ export function DiscoverView() {
   );
   const tabRowRef = useSelectedTabInView(activeTabIndex);
   const navigate = useNavigate();
-  const { range, past, city, venue, q, view } = search;
+  const { range, past, city, venue, q, view, hosted } = search;
   const eventsFilters = useMemo(
-    () => eventsFiltersFromSearch({ range, past, city, venue, q, view }),
-    [range, past, city, venue, q, view],
+    () =>
+      eventsFiltersFromSearch({ range, past, city, venue, q, view, hosted }),
+    [range, past, city, venue, q, view, hosted],
   );
 
   const filters = useMemo(

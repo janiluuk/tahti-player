@@ -1,6 +1,15 @@
+import { getAuthSession } from '../api/auth-session-client';
 import { fetchTrackDetail } from '../api/client';
+import { getLastMockRegisterInput } from '../api/client-auth';
+import { getJson } from '../api/client-request';
 import { mockVerificationPath } from '../api/mock-mailbox';
-import { getMockSessionUser, setMockSessionUser } from '../api/mock-session';
+import {
+  getMockSessionUser,
+  setMockEmptyListenPlaylists,
+  setMockOauthConnected,
+  setMockSessionUser,
+  type MockOauthId,
+} from '../api/mock-session';
 import { fetchPublicSoundDownload } from '../api/public-sound-download';
 import { createPurchaseTier, setSoundAccess } from '../api/purchase-tiers';
 import { fetchMeProfile } from '../api/studio-extras';
@@ -20,6 +29,27 @@ export const tahtiE2eHooks = {
   getMockSessionUser,
   setMockSessionUser,
   verificationUrl: mockVerificationPath,
+  lastRegisterInput: getLastMockRegisterInput,
+  setMockOauthConnected: (id: MockOauthId, connected: boolean) =>
+    setMockOauthConnected(id, connected),
+  setMockEmptyListenPlaylists,
+  setAuthAccessToken: async (accessToken: string) => {
+    await getAuthSession().setFromLogin({
+      accessToken,
+      expiresIn: 900,
+    });
+  },
+  probeGetJson: async (path: string) => {
+    try {
+      const data = await getJson(path);
+      return { ok: true as const, data };
+    } catch (err) {
+      return {
+        ok: false as const,
+        error: err instanceof Error ? err.message : String(err),
+      };
+    }
+  },
   setTheme: (theme: string, mode: 'light' | 'dark') => {
     useThemeStore.getState().setTheme(theme);
     useThemeStore.getState().setColorMode(mode);

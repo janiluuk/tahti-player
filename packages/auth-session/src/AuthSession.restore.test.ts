@@ -102,6 +102,77 @@ describe('AuthSession.restore (stored refresh token)', () => {
     auth.stop();
   });
 
+  it('retries restore on focus after an offline cold start (sleep/wake)', async () => {
+    const win = new EventTarget();
+    vi.stubGlobal('window', win);
+    const storage = tracked('rfr_saved');
+    let online = false;
+    const fetchMock = vi.fn(async () => {
+      if (!online) {
+        throw new TypeError('Failed to fetch');
+      }
+      return json({
+        accessToken: 'a-wake',
+        expiresIn: 900,
+        refreshToken: 'rfr_wake',
+      });
+    });
+    const auth = session(storage, fetchMock);
+    auth.start();
+
+    expect(await auth.restore()).toBe(false);
+    expect(storage.current()).toBe('rfr_saved');
+    expect(auth.getAccessToken()).toBeNull();
+
+    online = true;
+    win.dispatchEvent(new Event('focus'));
+    await vi.waitFor(() => expect(auth.getAccessToken()).toBe('a-wake'));
+    expect(storage.current()).toBe('rfr_wake');
+    auth.stop();
+  });
+
+  it('offline cold start keeps the refresh token and stays signed out', async () => {
+    const storage = tracked('rfr_cold');
+    const fetchMock = vi.fn(async () => {
+      throw new TypeError('Network request failed');
+    });
+    const auth = session(storage, fetchMock);
+
+    expect(await auth.restore()).toBe(false);
+    expect(storage.current()).toBe('rfr_cold');
+    expect(auth.getState()).toEqual({ status: 'signed-out' });
+    expect(auth.getAccessToken()).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('retries restore on window focus after a sleep/wake offline cold start', async () => {
+    const win = new EventTarget();
+    vi.stubGlobal('window', win);
+    const storage = tracked('rfr_saved');
+    let online = false;
+    const fetchMock = vi.fn(async () => {
+      if (!online) {
+        throw new TypeError('Failed to fetch');
+      }
+      return json({
+        accessToken: 'a-wake',
+        expiresIn: 900,
+        refreshToken: 'rfr_w',
+      });
+    });
+    const auth = session(storage, fetchMock);
+    auth.start();
+
+    expect(await auth.restore()).toBe(false);
+    expect(storage.current()).toBe('rfr_saved');
+
+    online = true;
+    win.dispatchEvent(new Event('focus'));
+    await vi.waitFor(() => expect(auth.getAccessToken()).toBe('a-wake'));
+    expect(storage.current()).toBe('rfr_w');
+    auth.stop();
+  });
+
   it('keeps the token when the server fails, without signing in', async () => {
     const storage = tracked('rfr_saved');
     const auth = session(

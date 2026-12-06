@@ -18,7 +18,7 @@ const INITIAL_PRESETS: MockInternetRadioPreset[] = [
     genre: 'Pop / Hits',
     description: 'Finnish youth-focused pop and hits station.',
     iconUrl: '/radio-logos/ylex.webp',
-    programmingUrl: 'https://areena.yle.fi/audio/ohjelmat/yle-x',
+    programmingUrl: null,
     streamUrl: 'https://icecast.live.yle.fi/radio/YleX/icecast.audio',
     enabled: true,
   },
@@ -38,7 +38,7 @@ const INITIAL_PRESETS: MockInternetRadioPreset[] = [
     genre: 'Rock',
     description: 'Finnish rock radio station.',
     iconUrl: '/radio-logos/radio-rock.webp',
-    programmingUrl: 'https://www.radiorock.fi/',
+    programmingUrl: null,
     streamUrl:
       'https://aud-stream-radiorock.nm-elemental.nelonenmedia.fi/playlist.m3u8',
     enabled: true,
@@ -49,7 +49,7 @@ const INITIAL_PRESETS: MockInternetRadioPreset[] = [
     genre: 'Pop',
     description: 'Finnish contemporary pop station.',
     iconUrl: '/radio-logos/suomipop.webp',
-    programmingUrl: 'https://www.supla.fi/suomipop',
+    programmingUrl: null,
     streamUrl:
       'https://aud-stream-suomipop.nm-elemental.nelonenmedia.fi/playlist.m3u8',
     enabled: true,

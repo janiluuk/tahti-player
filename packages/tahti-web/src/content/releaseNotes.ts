@@ -40,12 +40,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.526',
+    version: '0.0.527',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Radio stations without a working programme feed no longer show a broken “what’s playing” link: YleX, Suomipop and Radio Rock stick to the live stream title instead.',
+          'Backdrop video, living cover glow, title changes and visualizers stay still when you ask the system to reduce motion, so full-screen listening stays calm.',
           'Cover cards on Listen and Library load a smaller copy of each cover, about half the data for the same sharp-looking tile, so grids fill in faster on a slow connection.',
           'New tracks on Listen starts with a dozen fresh tracks and a Show more button for the rest, so the home page opens and scrolls lighter on phones and older laptops.',
           'After you connect Spotify or SoundCloud from Add widget, Tahti brings you straight back to Listen with your playlists ready to pick, instead of dropping you in Settings.',
@@ -142,6 +144,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Studio’s Get started card now ticks off profile, first track and go live as you finish each one, and stays until all three are done so you always know the next step.',
           'When you start a group or edit its settings, you pick a cover with the same crop-and-upload tool as playlists, instead of pasting an image URL.',
           'If the download check flags your channel and you think it got it wrong, Studio → Fans → Appeal a download flag lets you tell the board what happened and follow their answer; you get a notification when they decide.',
           'In Studio → Sounds each track’s date, plays, likes, downloads and comments sit in their own pills next to its status, so you can scan a long list for what is doing well.',
@@ -156,7 +159,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Uploading a track shows how far it has got, can be cancelled, and explains a failure in plain words. Leaving the page while the file is still being sent asks first.',
           'An untitled upload gets a readable name from its file name, so final_mix_v3.wav becomes Final mix v3.',
           'After an upload the track page says whether the track is public or private and offers the next step: copy its link, add it to a release or playlist, or go live.',
-          'A new artist lands in Studio after their first sign-in, with a short Get started card (upload, profile, go live) until the first track is up.',
+          'A new artist lands in Studio after their first sign-in, with a short Get started card (profile, upload, go live) that ticks each step off until all three are done.',
           'In Studio → Sounds, pressing pause on a track’s cover now pauses it for good, instead of pausing for a moment and playing on.',
           'The Upload page on a phone is tidy: one Import button opens a clear list of services, each with a sensible-sized icon and its connection status, instead of a wall of huge tiles.',
           'My venues uses the whole page: venues sit side by side as cards with a cover picture (default artwork until you add a photo), verification and show status as coloured pills, and Book a show, Edit and Public page on one row.',

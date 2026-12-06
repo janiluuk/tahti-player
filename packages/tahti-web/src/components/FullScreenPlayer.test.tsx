@@ -121,6 +121,30 @@ describe('FullScreenPlayer living artwork', () => {
     },
   );
 
+  it('keeps title transition class under reduced motion for CSS to still it', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query.includes('prefers-reduced-motion'),
+      media: query,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+      dispatchEvent() {
+        return false;
+      },
+    }));
+    usePlayerStore.getState().play(TRACK);
+    usePlayerStore.setState({ status: 'playing' });
+    useLayoutStore.setState({ fullScreenPlayerOpen: true });
+    await act(async () => {
+      render(<FullScreenPlayer titleTransition="slide-up" />);
+    });
+    const title = screen.getByTestId('full-screen-player-title');
+    expect(title).toHaveAttribute('data-transition', 'slide-up');
+    expect(title.className).toContain('tahti-full-player-title-change');
+    vi.unstubAllGlobals();
+  });
+
   it('uses the default artwork for the panel, backdrop and colour sample', async () => {
     usePlayerStore.getState().play(TRACK);
     usePlayerStore.setState({ status: 'playing' });

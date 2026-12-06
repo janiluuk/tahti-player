@@ -13,7 +13,7 @@ import zlib from 'node:zlib';
 
 const scriptDirectory = path.dirname(new URL(import.meta.url).pathname);
 
-export const DEFAULT_BUDGET_KB = 560;
+export const DEFAULT_BUDGET_KB = 535;
 
 /**
  * Chunks loaded before the first paint of `/`: the HTML entry, the modules
@@ -42,6 +42,29 @@ export function initialChunkKeys(manifest) {
   return [...seen];
 }
 
+/**
+ * Async LazyMotion / domMax feature chunk (off the critical path).
+ *
+ * @param {Record<string, {file: string, name?: string, src?: string}>} manifest
+ * @returns {string | null} manifest key
+ */
+export function lazyMotionChunkKey(manifest) {
+  for (const [key, chunk] of Object.entries(manifest)) {
+    const name = chunk.name ?? '';
+    const src = chunk.src ?? '';
+    const file = chunk.file ?? '';
+    if (
+      name === 'domMaxFeatures' ||
+      /domMaxFeatures/i.test(src) ||
+      /domMaxFeatures/i.test(file) ||
+      /domMaxFeatures/i.test(key)
+    ) {
+      return key;
+    }
+  }
+  return null;
+}
+
 export function gzipSize(buffer) {
   return zlib.gzipSync(buffer, { level: 6 }).length;
 }
@@ -63,6 +86,11 @@ function kb(bytes) {
   return (bytes / 1024).toFixed(1);
 }
 
+function measureFile(dist, file) {
+  const buffer = fs.readFileSync(path.join(dist, file));
+  return { file, raw: buffer.length, gzip: gzipSize(buffer) };
+}
+
 function main() {
   const { dist, budgetKb } = parseArgs(process.argv.slice(2));
   const manifestPath = path.join(dist, '.vite', 'manifest.json');
@@ -76,14 +104,17 @@ function main() {
   const rows = initialChunkKeys(manifest)
     .map((key) => manifest[key].file)
     .filter((file) => file.endsWith('.js'))
-    .map((file) => {
-      const buffer = fs.readFileSync(path.join(dist, file));
-      return { file, raw: buffer.length, gzip: gzipSize(buffer) };
-    })
+    .map((file) => measureFile(dist, file))
     .sort((a, b) => b.gzip - a.gzip);
   const raw = rows.reduce((sum, row) => sum + row.raw, 0);
   const gzip = rows.reduce((sum, row) => sum + row.gzip, 0);
   const over = gzip > budgetKb * 1024;
+
+  const lazyKey = lazyMotionChunkKey(manifest);
+  const lazyRow =
+    lazyKey && manifest[lazyKey]?.file?.endsWith('.js')
+      ? measureFile(dist, manifest[lazyKey].file)
+      : null;
 
   const lines = [
     `Initial JS for /: ${rows.length} chunks, ${kb(raw)} KB raw, ${kb(gzip)} KB gzip (budget ${budgetKb} KB gzip).`,
@@ -91,6 +122,13 @@ function main() {
       (row) => `  ${row.file}  ${kb(row.raw)} KB / ${kb(row.gzip)} KB gzip`,
     ),
   ];
+  if (lazyRow) {
+    lines.push(
+      `LazyMotion domMax (async, not in initial): ${lazyRow.file}  ${kb(lazyRow.raw)} KB / ${kb(lazyRow.gzip)} KB gzip`,
+    );
+  } else {
+    lines.push('LazyMotion domMax: not found in manifest');
+  }
   console.log(lines.join('\n'));
 
   if (process.env.GITHUB_STEP_SUMMARY) {
@@ -100,14 +138,22 @@ function main() {
         '### tahti-web initial JS for /',
         '',
         `${kb(gzip)} KB gzip (${kb(raw)} KB raw) in ${rows.length} chunks; budget ${budgetKb} KB gzip.`,
+        lazyRow
+          ? `LazyMotion domMax (async): ${kb(lazyRow.gzip)} KB gzip.`
+          : 'LazyMotion domMax: not found in manifest.',
         '',
         '| Chunk | Raw KB | Gzip KB |',
         '| ----- | ------ | ------- |',
         ...rows.map(
           (row) => `| ${row.file} | ${kb(row.raw)} | ${kb(row.gzip)} |`,
         ),
+        lazyRow
+          ? `| ${lazyRow.file} (LazyMotion async) | ${kb(lazyRow.raw)} | ${kb(lazyRow.gzip)} |`
+          : '',
         '',
-      ].join('\n'),
+      ]
+        .filter(Boolean)
+        .join('\n'),
     );
   }
   if (over) {

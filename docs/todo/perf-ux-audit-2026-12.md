@@ -40,7 +40,7 @@ Initial JS for `/`: 538 KB gz of a 560 KB budget (shell 371, en catalog 165).
 - [ ] **`cdn.tahti.live` sends no `Cache-Control`.** Originals and `.wNNN.webp` copies have content-hashed names, so `public, max-age=31536000, immutable` is safe (Caddy/openresty on vimage).
 - [ ] **Public collection covers are presigned** (`?X-Amz-…`): a new URL on every response, so the browser never reuses them and no small copy can be derived. Public covers should be plain public URLs like avatars and track art.
 - [ ] **`/api/v1/u/:username/profile` is 98.6 KB gzipped** for yaniho on the channel page. Find what it inlines (whole catalog?) and page it.
-- [ ] **Now-playing has no parser** for YleX (`areena.yle.fi`), Suomipop (`supla.fi`) and Radio Rock (`radiorock.fi`); add parsers or drop their `programmingUrl`.
+- [x] **Now-playing has no parser** for YleX (`areena.yle.fi`), Suomipop (`supla.fi`) and Radio Rock (`radiorock.fi`); dropped their `programmingUrl` (stream ICY only).
 - [x] **Unwired ranks:** deleted web `fetchTopListRanks` (no UI since #1789); org route removed in matching PR.
 - [x] **Unwired admin languages:** deleted web client helpers (Languages page not built, DECISIONS 2026-08-17).
 

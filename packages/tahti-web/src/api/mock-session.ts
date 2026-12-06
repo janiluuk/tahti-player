@@ -90,6 +90,16 @@ const oauthConnected = new Map<MockOauthId, boolean>([
   ['musicbrainz', false],
 ]);
 
+let emptyListenPlaylists = false;
+
+export function setMockEmptyListenPlaylists(empty: boolean): void {
+  emptyListenPlaylists = empty;
+}
+
+export function isMockEmptyListenPlaylists(): boolean {
+  return emptyListenPlaylists;
+}
+
 export function getMockSessionUser(): AuthUser | null {
   return sessionUser;
 }

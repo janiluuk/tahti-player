@@ -2,6 +2,7 @@ import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from '.././client';
 import { DEMO_MP3 } from '.././mock';
+import { isMockEmptyListenPlaylists } from '.././mock-session';
 import { isForceMock } from '.././mode';
 import { requestJson, RequestJsonError } from '.././request-json';
 import type { TahtiPlayable } from '.././types';
@@ -191,7 +192,7 @@ export async function fetchSoundcloudPlaylists(): Promise<
   SoundcloudPlaylist[]
 > {
   if (isForceMock()) {
-    return [MOCK_PLAYLIST];
+    return isMockEmptyListenPlaylists() ? [] : [MOCK_PLAYLIST];
   }
   const { data } = await requestJson<{ playlists: SoundcloudPlaylist[] }>(
     '/api/me/soundcloud/playlists',

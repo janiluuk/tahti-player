@@ -12,10 +12,16 @@ declare global {
       remove?(widgetId: string): void;
     };
     onHcaptchaLoad?: () => void;
+    __TAHTI_HCAPTCHA_SITEKEY?: string;
   }
 }
 
-const SITE_KEY = () => import.meta.env.VITE_HCAPTCHA_SITEKEY ?? '';
+const SITE_KEY = () =>
+  (typeof window !== 'undefined'
+    ? window.__TAHTI_HCAPTCHA_SITEKEY
+    : undefined) ||
+  import.meta.env.VITE_HCAPTCHA_SITEKEY ||
+  '';
 
 /** Load/render hCaptcha when a site key is configured. */
 export function useHcaptcha(enabled: boolean) {

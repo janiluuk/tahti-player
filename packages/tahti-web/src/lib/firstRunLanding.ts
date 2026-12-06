@@ -44,3 +44,42 @@ export function landingAfterSignIn({
   }
   return null;
 }
+
+export type FirstRunChecklist = {
+  hasProfile: boolean;
+  hasFirstTrack: boolean;
+  hasGoneLive: boolean;
+};
+
+/** Profile / first track / go-live progress for the Studio first-run card. */
+export function firstRunChecklist({
+  avatarUrl,
+  soundCount,
+  goneLiveAt,
+  recentBroadcastCount = 0,
+}: {
+  avatarUrl?: string | null;
+  soundCount: number;
+  goneLiveAt?: string | null;
+  recentBroadcastCount?: number;
+}): FirstRunChecklist {
+  return {
+    hasProfile: Boolean(avatarUrl?.trim()),
+    hasFirstTrack: soundCount > 0,
+    hasGoneLive: Boolean(goneLiveAt) || recentBroadcastCount > 0,
+  };
+}
+
+export function isFirstRunComplete(checklist: FirstRunChecklist): boolean {
+  return (
+    checklist.hasProfile && checklist.hasFirstTrack && checklist.hasGoneLive
+  );
+}
+
+/** Show the card once discography has loaded and any step is still open. */
+export function showFirstRunCard(
+  checklist: FirstRunChecklist,
+  discographyLoaded: boolean,
+): boolean {
+  return discographyLoaded && !isFirstRunComplete(checklist);
+}

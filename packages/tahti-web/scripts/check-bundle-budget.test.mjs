@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { initialChunkKeys } from './check-bundle-budget.mjs';
+import {
+  DEFAULT_BUDGET_KB,
+  initialChunkKeys,
+  lazyMotionChunkKey,
+} from './check-bundle-budget.mjs';
 
 describe('check-bundle-budget', () => {
   it('counts the entry, its boot-time dynamic imports and their static imports', () => {
@@ -30,5 +34,25 @@ describe('check-bundle-budget', () => {
 
   it('refuses a manifest without the HTML entry', () => {
     expect(() => initialChunkKeys({})).toThrow(/index.html/);
+  });
+
+  it('finds the async LazyMotion domMax chunk by name or path', () => {
+    expect(
+      lazyMotionChunkKey({
+        '../ui/src/components/MotionProvider/domMaxFeatures.ts': {
+          file: 'assets/domMaxFeatures-abc.js',
+          name: 'domMaxFeatures',
+          src: '../ui/src/components/MotionProvider/domMaxFeatures.ts',
+        },
+      }),
+    ).toBe('../ui/src/components/MotionProvider/domMaxFeatures.ts');
+    expect(lazyMotionChunkKey({ 'src/TahtiApp.tsx': { file: 'a.js' } })).toBe(
+      null,
+    );
+  });
+
+  it('keeps the gzip budget slightly above the measured initial total', () => {
+    expect(DEFAULT_BUDGET_KB).toBeGreaterThan(520);
+    expect(DEFAULT_BUDGET_KB).toBeLessThanOrEqual(540);
   });
 });

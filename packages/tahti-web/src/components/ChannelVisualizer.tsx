@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 
+import { usePrefersReducedMotion } from '@tahti-player/ui';
 import {
   isAdvancedMode,
   isCymaticsMode,
@@ -209,9 +210,9 @@ export const ChannelVisualizer = ({
   backdrop = false,
   stillWhenFramesDrop = true,
 }: Props) => {
-  const [canAnimate, setCanAnimate] = useState(false);
   const [offscreen, setOffscreen] = useState(false);
   const hostRef = useRef<HTMLDivElement | null>(null);
+  const reducedMotion = usePrefersReducedMotion();
   const mode = (preset ?? 'AURORA').toUpperCase();
   const pack = useMemo(
     () => (engineMode ? null : channelVizPackFromJson(visualSettingsJson)),
@@ -241,6 +242,11 @@ export const ChannelVisualizer = ({
     () => parseSettings(visualSettingsJson, mode),
     [mode, visualSettingsJson],
   );
+  const canAnimate =
+    !reducedMotion &&
+    mode !== 'MINIMAL' &&
+    supportsWebGL() &&
+    !(backdrop && hasSoftwareWebGL());
   const adaptive = backdrop && stillWhenFramesDrop;
   const framesSlow = useBackdropFramesSlow();
   const heldStill = adaptive && framesSlow;
@@ -251,21 +257,6 @@ export const ChannelVisualizer = ({
   // persisted toggle, defaulting on.
   const resolvedAudioReactive =
     audioReactive ?? parseStoredAudioReactive(visualSettingsJson, mode);
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-    setCanAnimate(
-      !reducedMotion &&
-        mode !== 'MINIMAL' &&
-        supportsWebGL() &&
-        // A backdrop sits under the whole page; on a CPU-rendered context it
-        // costs more than everything in front of it, so it stays a still
-        // gradient. Stages and the full-screen player keep animating.
-        !(backdrop && hasSoftwareWebGL()),
-    );
-  }, [mode, backdrop]);
 
   useEffect(() => {
     const el = hostRef.current;

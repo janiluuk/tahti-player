@@ -58,11 +58,11 @@ export const FirstRun: Story = {
       within(card).getByRole('heading', { name: 'Get started' }),
     ).toBeVisible();
     await expect(
-      within(card).getByRole('link', { name: 'Upload' }),
-    ).toHaveAttribute('href', '/studio/upload');
-    await expect(
       within(card).getByRole('link', { name: 'Edit profile' }),
     ).toHaveAttribute('href', '/studio/profile');
+    await expect(
+      within(card).getByRole('link', { name: 'Upload' }),
+    ).toHaveAttribute('href', '/studio/upload');
     await expect(
       within(card).getByRole('link', { name: 'Go live' }),
     ).toHaveAttribute('href', '/studio/go-live');
