@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Open channel on the Tahti Radio player goes to the radio channel page itself, and an old calendar=true link opens the schedule once instead of looping the modal and stalling playback.',
           'Community chat’s main room is labelled Tahti - Yleinen, the empty room says it’s still quiet, reactions sit behind a smile button next to the message box, and guests prove they’re human with hCaptcha before joining while signed-in people post under their artist name or username — never an email.',
           'The Tahti Radio player lists upcoming and recent tracks more tightly, and the same waveform button as the full-screen player lets you turn the backdrop off or pick another look — remembered for that station.',
           'Track and release notices in the inbox, account menu and toast pop-ups show the cover art beside the text, so you can recognise the music at a glance.',
@@ -71,7 +72,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Playing a Tahti Selects pick with an empty queue lines up the rest of that row next, so Next keeps the curated run going.',
           'The full track page has previous and next controls, so you can step through a queue or an artist’s other tracks without leaving the page chrome.',
           'Notification links that stay on Tahti no longer reload the whole app, so the track you were hearing keeps playing.',
-          'The opened Tahti Radio player now fits on one screen, its tabs line up with the card, and the Open channel button lands straight on the show calendar, where Only my shows picks out your own bookings.',
+          'The opened Tahti Radio player now fits on one screen, its tabs line up with the card, and Only my shows on the booking calendar picks out your own bookings.',
           'Track, release, show, venue and playlist pages no longer sit on a loud flat colour block: the header blends into the page with a soft tint taken from the artwork, a bigger cover and easier-to-read text, in every theme including dark Tahti.',
           'The Help hub has a Send feedback button at the top, so a question or idea for the board is one tap away instead of buried in a guide.',
           'Finnish news on Listen now says “Mitä täällä tapahtuu?”, and the open-doors post has a proper cover; a new post invites governing members.',

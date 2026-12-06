@@ -1,3 +1,10 @@
+## 2026-12-07 — Radio channel calendar loop (fold)
+
+From `radio-channel-calendar-loop.md` (0.0.567). Open channel on the radio
+widget goes to `/channel/<slug>?view=channel` (no `calendar=true`). An old
+`calendar=true` deep link still opens the schedule once, then clears that
+query so Programming remounts cannot reopen the modal and stall the page.
+
 ## 2026-12-07 — Community chat polish (fold)
 
 From `community-chat-polish.md` (0.0.572). Room label Tahti - Yleinen;
