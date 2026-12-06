@@ -20,6 +20,7 @@ const PlayerBarImpl: FC<PlayerBarProps> = ({
   center,
   right,
   className = '',
+  asFooter = true,
 }) => {
   return (
     <PlayerBarRoot
@@ -27,6 +28,7 @@ const PlayerBarImpl: FC<PlayerBarProps> = ({
       left={left}
       center={center}
       right={right}
+      asFooter={asFooter}
     />
   );
 };

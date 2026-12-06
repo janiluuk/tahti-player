@@ -554,7 +554,7 @@ export function ConnectedPlayerBar() {
   }
 
   return (
-    <div
+    <footer
       className={cn(
         barShellClass,
         'bg-background/95 border-border border-t-(length:--border-width) shadow-[0_-10px_30px_rgba(0,0,0,0.16)] backdrop-blur-sm',
@@ -569,6 +569,7 @@ export function ConnectedPlayerBar() {
         </div>
       ) : null}
       <PlayerBar
+        asFooter={false}
         className="border-0 bg-transparent shadow-none"
         left={
           <div className="flex min-w-0 items-center gap-5">
@@ -642,7 +643,7 @@ export function ConnectedPlayerBar() {
           </div>
         }
       />
-    </div>
+    </footer>
   );
 }
 
