@@ -46,7 +46,6 @@ import { scheduleIdleRoutePrefetch } from '../lib/idleRoutePrefetch';
 import { prefetchListenCardIntent } from '../lib/intentRoutePrefetch';
 import { placeholderArtworkUrl } from '../lib/placeholderArt';
 import { useAuthStore } from '../stores/authStore';
-import { useLibraryStore } from '../stores/libraryStore';
 import {
   isWidgetBlockId,
   LATEST_NEWS_BLOCK_ID,
@@ -82,12 +81,6 @@ function orderListenBlocks(
   return ids.map((id) => byId.get(id)!);
 }
 
-/** Someone new to Listen (signed out, or nothing played yet) starts on the
- * radio channels; a saved section order still wins in `orderListenBlocks`. */
-function radioRowFirst(blocks: SortableBlock[]): SortableBlock[] {
-  return blockFirst(blocks, RADIO_BLOCK_ID);
-}
-
 function blockFirst(blocks: SortableBlock[], id: string): SortableBlock[] {
   const first = blocks.find((block) => block.id === id);
   return first ? [first, ...blocks.filter((block) => block !== first)] : blocks;
@@ -105,7 +98,6 @@ export function ListenView() {
   const currentId = usePlayerStore((s) => s.currentId);
   const playbackStatus = usePlayerStore((s) => s.status);
   const setPlaybackStatus = usePlayerStore((s) => s.setStatus);
-  const history = useLibraryStore((s) => s.history);
   const user = useAuthStore((s) => s.user);
   const signedIn = Boolean(user);
   const sections = useListenSections(signedIn, user?.id ?? '');
@@ -299,18 +291,6 @@ export function ListenView() {
         </ListenSection>
       ),
     },
-    {
-      id: RADIO_BLOCK_ID,
-      label: t('nav.radio'),
-      content: (
-        <ListenRadioStations
-          presets={sections.presets}
-          setPresets={sections.setPresets}
-          onRetry={() => sections.retry('presets')}
-          signedIn={signedIn}
-        />
-      ),
-    },
     ...widgetBlocks.blocks,
     {
       id: 'disco-widgets',
@@ -324,11 +304,13 @@ export function ListenView() {
       ),
     },
   ];
-  const newListener = !signedIn || history.length === 0;
   const visibleBlocks = blockFirst(
-    newListener ? radioRowFirst(dashboardBlocks) : dashboardBlocks,
+    dashboardBlocks,
     LATEST_NEWS_BLOCK_ID,
-  ).filter((block) => !hiddenListenBlockIds.includes(block.id));
+  ).filter(
+    (block) =>
+      !hiddenListenBlockIds.includes(block.id) && block.id !== RADIO_BLOCK_ID,
+  );
   const orderedBlocks = orderListenBlocks(visibleBlocks, listenOrder);
 
   const listenActions = (
@@ -389,12 +371,18 @@ export function ListenView() {
           </div>
         }
       >
+        {signedIn ? null : <WelcomeStrip />}
         <Suspense fallback={<div className="min-h-[160px]" aria-hidden />}>
           <RadioView />
         </Suspense>
+        <ListenRadioStations
+          presets={sections.presets}
+          setPresets={sections.setPresets}
+          onRetry={() => sections.retry('presets')}
+          signedIn={signedIn}
+        />
         <div className="flex flex-col gap-4" data-testid="listen-dashboard">
           {signedIn ? <GuidelinesBanner /> : null}
-          {signedIn ? null : <WelcomeStrip />}
           {orderedBlocks.length === 0 ? (
             <PageEmpty
               title={t('listen:listenLayout.emptyTitle')}

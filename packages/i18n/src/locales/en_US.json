@@ -1578,6 +1578,7 @@
       "tahtiMap": "Tahti map",
       "about": "About",
       "whatIsIt": "What is Tahti",
+      "whyTahtiExists": "Why Tahti exists",
       "howItWorks": "How it works",
       "forArtists": "For artists",
       "termsOfService": "Terms of service",
@@ -1658,7 +1659,9 @@
       "editPlaylist": "Edit playlist",
       "nextLine": "Next:",
       "backToRadio": "Back to radio",
-      "onOtherStation": "On another station"
+      "onOtherStation": "On another station",
+      "stationProgrammeEmpty": "No programme listed right now",
+      "stationProgrammeEmptyDescription": "{{name}} is not publishing a show name for this slot."
     },
     "messagesPopover": {
       "title": "Messages",
@@ -5052,6 +5055,9 @@
       "openChat": "Open chat",
       "activityInTheLast24": "Activity in the last 24 hours",
       "chat": "Chat",
+      "communityChat": "Community chat",
+      "activeRooms": "Active chat rooms",
+      "unreadMessages": "{{count}} new",
       "pickAChannelToJoin": "Pick a channel to join its chat room.",
       "channel": "Channel",
       "chatPicker": "Chat picker",
@@ -6436,7 +6442,7 @@
       "listeningParty": "Listening party"
     },
     "artistPanelText": {
-      "particleFieldIsSelectedBy": "Particle field is selected by default: a soft, audio-reactive cloud that keeps cover art readable."
+      "particleFieldIsSelectedBy": "Water pond is selected by default: calm ripples that react gently to the music and keep cover art readable."
     },
     "channelViewText": {
       "backToListen": "Back to Listen"

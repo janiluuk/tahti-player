@@ -8,6 +8,7 @@ import {
   PrivacyView,
   TermsView,
   WhatIsItView,
+  WhyTahtiExistsView,
 } from './router-lazy-views';
 
 export const aboutRoute = createRoute({
@@ -20,6 +21,12 @@ export const whatIsItRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: '/what-is-it',
   component: WhatIsItView,
+});
+
+export const whyTahtiExistsRoute = createRoute({
+  getParentRoute: () => appLayoutRoute,
+  path: '/what-is-it/why',
+  component: WhyTahtiExistsView,
 });
 
 export const howItWorksRoute = createRoute({

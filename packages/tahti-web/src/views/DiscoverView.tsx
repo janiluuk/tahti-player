@@ -85,7 +85,11 @@ import {
   useSelectedTabInView,
 } from '../components/SectionTabs';
 import { VenuesDirectory } from '../components/VenuesDirectory';
-import { contentTypes } from '../content/contentTypes';
+import {
+  discoverContentTypeFilters,
+  expandDiscoverContentTypes,
+  normalizeDiscoverContentTypeFilter,
+} from '../content/contentTypes';
 import { hasAccountRole } from '../lib/accountRoles';
 import { ALL_FILTER_ID, allOrSpecific } from '../lib/allOrSpecific';
 import {
@@ -200,8 +204,15 @@ export function DiscoverView() {
     [range, past, city, venue, q, view, hosted],
   );
 
+  const discoverTypeChips = useMemo(
+    () => normalizeDiscoverContentTypeFilter(contentTypeFilter),
+    [contentTypeFilter],
+  );
   const filters = useMemo(
-    () => ({ genres: genreFilter, contentTypes: contentTypeFilter }),
+    () => ({
+      genres: genreFilter,
+      contentTypes: expandDiscoverContentTypes(contentTypeFilter),
+    }),
     [genreFilter, contentTypeFilter],
   );
 
@@ -597,8 +608,8 @@ export function DiscoverView() {
                   aria-hidden
                 />
                 {t('discover:discover.types')}
-                {contentTypeFilter.length > 0
-                  ? ` (${contentTypeFilter.length})`
+                {discoverTypeChips.length > 0
+                  ? ` (${discoverTypeChips.length})`
                   : ''}
                 <ChevronDownIcon
                   size={15}
@@ -629,16 +640,18 @@ export function DiscoverView() {
                 multiple
                 items={[
                   { id: ALL_FILTER_ID, label: t('discover:discover.all') },
-                  ...contentTypes(t),
+                  ...discoverContentTypeFilters(t),
                 ]}
                 selected={
-                  contentTypeFilter.length > 0
-                    ? contentTypeFilter
+                  discoverTypeChips.length > 0
+                    ? discoverTypeChips
                     : [ALL_FILTER_ID]
                 }
                 onChange={(selected) =>
                   setContentTypeFilter(
-                    allOrSpecific(selected, contentTypeFilter),
+                    normalizeDiscoverContentTypeFilter(
+                      allOrSpecific(selected, discoverTypeChips),
+                    ),
                   )
                 }
               />
@@ -683,7 +696,7 @@ export function DiscoverView() {
                     emptyMessage={t(
                       widgetEmptyKey(
                         id,
-                        genreFilter.length > 0 || contentTypeFilter.length > 0,
+                        genreFilter.length > 0 || discoverTypeChips.length > 0,
                       ),
                     )}
                     canMoveUp={index > 0}

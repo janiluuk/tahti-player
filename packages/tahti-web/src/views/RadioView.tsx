@@ -56,11 +56,13 @@ import {
   type RadioOverlayItem,
 } from '../components/radio/RadioNowPlayingOverlay';
 import { RadioPlayerWidget } from '../components/radio/RadioPlayerWidget';
+import { RadioTrackTable } from '../components/radio/RadioTrackTable';
 import { RadioBookingCalendar } from '../components/RadioBookingCalendar';
 import { RadioUpNextPanel } from '../components/RadioUpNextPanel';
 import { StationUnavailableNotice } from '../components/StationUnavailableNotice';
 import { OnAirBadge } from '../components/tahti/OnAirBadge';
 import { TrackInfoDialog, type TrackInfo } from '../components/TrackInfoDialog';
+import { useInternetRadioSession } from '../hooks/useInternetRadioSession';
 import { usePolling } from '../hooks/usePolling';
 import { usePlayerStationNowPlaying } from '../hooks/useStationNowPlaying';
 import { hasAccountRole } from '../lib/accountRoles';
@@ -288,13 +290,65 @@ export function RadioView() {
     : null;
   const otherStationNow = usePlayerStationNowPlaying(otherPlayable);
   const otherIsStation = otherPlayable?.kind === 'radio';
+  const internetSession = useInternetRadioSession(
+    otherIsStation ? otherPlayable : null,
+    otherIsStation &&
+      (playerStatus === 'playing' || playerStatus === 'loading'),
+  );
+  const stationHasTracks = Boolean(
+    internetSession &&
+    (internetSession.track || internetSession.history.length > 0),
+  );
+  const stationJustPlayed = (() => {
+    if (!internetSession || !stationHasTracks) {
+      return null;
+    }
+    if (!internetSession.track) {
+      return internetSession.history;
+    }
+    const parts = internetSession.track.split(/\s+[—–-]\s+/);
+    const title =
+      parts.length > 1 ? parts.slice(1).join(' — ') : internetSession.track;
+    const artistName =
+      parts.length > 1 ? parts[0]! : internetSession.station.name;
+    return [
+      {
+        id: `live:${internetSession.station.id}`,
+        title,
+        artistName,
+        artistUsername: null as string | null,
+        artworkUrl: internetSession.station.logoUrl,
+        playedAt: new Date().toISOString(),
+      },
+      ...internetSession.history,
+    ];
+  })();
   const otherCurrent: RadioOverlayItem | null = otherPlayable
     ? {
-        title: otherStationNow?.title ?? otherPlayable.title,
-        subtitle: otherStationNow?.artist ?? otherPlayable.artist,
+        title:
+          internetSession?.track ??
+          otherStationNow?.title ??
+          otherPlayable.title,
+        subtitle: internetSession
+          ? internetSession.program
+            ? `${internetSession.program} · ${internetSession.station.name}`
+            : internetSession.station.name
+          : (otherStationNow?.artist ?? otherPlayable.artist),
         artworkUrl: otherPlayable.coverUrl ?? null,
       }
     : null;
+  const otherNext: RadioOverlayItem | null =
+    internetSession?.program && !internetSession.track
+      ? {
+          title: internetSession.program,
+          subtitle: internetSession.station.name,
+        }
+      : internetSession?.program
+        ? {
+            title: internetSession.program,
+            subtitle: t('radio.liveNow'),
+          }
+        : null;
 
   const playStation = () => {
     if (isRadioCurrent) {
@@ -325,11 +379,39 @@ export function RadioView() {
       id: 'up-next',
       label: t('radio.tabUpNext'),
       icon: <ListOrderedIcon size={14} />,
-      count:
-        !memberLive && upNextRotation.length > 0
+      count: internetSession
+        ? internetSession.program
+          ? 1
+          : undefined
+        : !memberLive && upNextRotation.length > 0
           ? upNextRotation.length
           : undefined,
-      content: (
+      content: internetSession ? (
+        internetSession.program ? (
+          <div data-testid="radio-station-epg">
+            <RadioTrackTable
+              rows={[
+                {
+                  id: `epg:${internetSession.station.id}`,
+                  title: internetSession.program,
+                  artistName: internetSession.station.name,
+                  artworkUrl: internetSession.station.logoUrl,
+                  current: true,
+                  playing: true,
+                  annotation: t('radio.liveNow'),
+                },
+              ]}
+            />
+          </div>
+        ) : (
+          <PageEmpty
+            title={t('radio.stationProgrammeEmpty')}
+            description={t('radio.stationProgrammeEmptyDescription', {
+              name: internetSession.station.name,
+            })}
+          />
+        )
+      ) : (
         <RadioUpNextPanel
           onRotation={!memberLive}
           rotation={upNextRotation}
@@ -356,11 +438,16 @@ export function RadioView() {
       id: 'just-played',
       label: t('radio.tabJustPlayed'),
       icon: <HistoryIcon size={14} />,
-      count: recent.length > 0 ? recent.length : undefined,
+      count:
+        stationJustPlayed && stationJustPlayed.length > 0
+          ? stationJustPlayed.length
+          : !stationJustPlayed && recent.length > 0
+            ? recent.length
+            : undefined,
       content: (
         <RadioJustPlayedPanel
-          items={recent}
-          error={sectionErrors.recent}
+          items={stationJustPlayed ?? recent}
+          error={stationJustPlayed ? undefined : sectionErrors.recent}
           onRetry={reload}
           handlers={{
             currentId,
@@ -527,7 +614,7 @@ export function RadioView() {
                       : t('radio.nowPlaying')
                 }
                 current={otherCurrent ?? overlayCurrent}
-                next={otherCurrent ? null : overlayNext}
+                next={otherCurrent ? otherNext : overlayNext}
                 onCurrentInfo={
                   !otherCurrent && !memberLive && nowPlaying
                     ? () =>

@@ -142,8 +142,39 @@ describe('Waveform', () => {
     await vi.waitFor(() => expect(instances).toHaveLength(1));
     expect(instances[0]!.options.progressColor).toMatch(/^hsl\(/);
     expect(instances[0]!.options.waveColor).toMatch(/^hsl\(/);
+    expect(instances[0]!.options.cursorColor).toMatch(/^hsl\(/);
     expect(instances[0]!.options.progressColor).not.toBe(
       instances[0]!.options.waveColor,
+    );
+    expect(instances[0]!.options.cursorWidth).toBe(0);
+  });
+
+  it('hides the playhead at the start and shows a counter-colour one while playing', async () => {
+    const { rerender } = render(
+      <Waveform
+        peaks={[10, 200, 40]}
+        durationSec={12}
+        progress={0}
+        tintRgb={[200, 60, 40]}
+      />,
+    );
+    await vi.waitFor(() => expect(instances).toHaveLength(1));
+    expect(instances[0]!.options.cursorWidth).toBe(0);
+    rerender(
+      <Waveform
+        peaks={[10, 200, 40]}
+        durationSec={12}
+        progress={0.4}
+        tintRgb={[200, 60, 40]}
+      />,
+    );
+    await vi.waitFor(() =>
+      expect(instances[0]!.setOptions).toHaveBeenCalledWith(
+        expect.objectContaining({
+          cursorWidth: 2,
+          cursorColor: expect.stringMatching(/^hsl\(/),
+        }),
+      ),
     );
   });
 

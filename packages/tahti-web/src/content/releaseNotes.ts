@@ -40,12 +40,23 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.554',
+    version: '0.0.566',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Chat opens full screen on the Tahti Selects community room, with tabs for other active channel chats and a quiet count of new messages on each.',
+          'Listen puts Independent music, live at the top until you open a link from it (closing only hides it for this visit), parks the other radio stations under the Tahti Radio player, and when another station with track names is on, Just played and Up next show that station’s history and programme instead of Tahti Radio’s Selects rotation.',
+          'For artists opens with “Striimaa, julkaise, ansaitse suoraan faneiltasi, pysy yhteydessä” (and the same four beats in English), so the pitch matches streaming, publishing, earning and staying in touch.',
+          'The bottom player opens full screen from the cover (hover shows an expand icon), drops the separate maximize button, gives Add to playlist a bit more room from the title, and puts a wide seek bar across the top of the bar so scrubbing with the mouse is easier.',
+          'Track pages use calm water visuals by default — pond, mirror or glass ripples that still move with the music — and those three quiet water looks replace the old bars and particle field at the top of the visualizer list.',
+          'What is Tahti leads with earning from your music, staying close to fans, and a fully customizable artist page — MySpace on steroids — keeps the pitch short, and moves “why streaming is broken” to its own page you open when you want the full story.',
+          'Finnish Studio go-live copy says Striimaa / Striimaus instead of Lähetä / Lähetys, so broadcasting reads as streaming rather than sending.',
+          'What is Tahti opens with “Music for the sake of music, not content,” then free use and €40/year membership, with a link to everything membership covers for artists.',
+          'Discover’s type filters are shorter: Track includes remixes, Podcast covers radio shows and episodes, and Clip and Embed are gone from the chips — while Add widget on Listen still lets you bring in playlists from Spotify, SoundCloud, hearthis.at and the other sources.',
+          'Changing the track list size (large / medium / small) eases the rows and waveforms into the new height instead of jumping.',
+          'Release pages put a download button on each track when the artist allows downloads, instead of a separate Download list under the tracklist.',
           'Radio now lives at the top of Listen, so the live station, your stations and the rest of your music are one page; Listen, Discover and Library open with the same title-then-tabs header.',
           'What is Tahti now opens with why it exists: each way streaming fails independent artists (bought plays, sabotage takedowns, claim traps, fake features, uploads to your profile, AI clones, no one to talk to) next to what Tahti does instead, so you can see in a minute why your music is safer here.',
           'Release pages use the full width of the screen on a laptop, and beta artists get a different layout per release (split, classic, immersive or editorial) so browsing their catalogue does not feel like the same page with a new cover.',
@@ -179,6 +190,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'library',
         label: 'Library',
         highlights: [
+          'Library waveforms no longer show a white line at the start of a track: the playhead appears only while you are into the song, in a colour opposite the cover, and the bars themselves are a bit more vivid.',
           'Smart playlists speak Finnish: rule fields, conditions and the one-line summary, and track counts in library tools use your language’s number format.',
           'Clicking a playlist’s cover in Library → Playlists opens the playlist, the same as clicking its name.',
           'Stash files and media in your Library show their type, size, status and shares as small coloured pills that wrap neatly on a phone, instead of a plain line of text.',

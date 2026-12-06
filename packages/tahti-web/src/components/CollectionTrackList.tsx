@@ -21,6 +21,8 @@ type CollectionTrackListProps = {
         trackNumber?: number;
       }
     | undefined;
+  /** When set, downloadable rows call this instead of the channel sound download. */
+  onDownload?: (item: TahtiPlayable) => void;
   /** Starting view for this list only, e.g. `list` on collection pages. */
   initialView?: AmbientTrackListView;
 };
@@ -35,6 +37,7 @@ export function CollectionTrackList({
   compactActions,
   getAnnotation,
   getTrackMeta,
+  onDownload,
   initialView,
 }: CollectionTrackListProps) {
   const headingId = useId();
@@ -60,6 +63,7 @@ export function CollectionTrackList({
           compactActions={compactActions}
           getAnnotation={getAnnotation}
           getTrackMeta={getTrackMeta}
+          onDownload={onDownload}
           initialView={initialView}
         />
       </div>

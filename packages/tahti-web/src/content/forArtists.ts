@@ -41,7 +41,7 @@ export const FOR_ARTISTS_COPY: Record<ContentLocale, ForArtistsCopy> = {
     backLabel: 'What is Tahti',
     heroEyebrow: 'For independent artists',
     heroHeading:
-      'Go live, publish your music and earn directly from your fans.',
+      'Stream, publish, earn directly from your fans, stay connected.',
     heroBody:
       'Tahti is a Finnish nonprofit broadcasting platform owned by its members. You run your own channel. Your listeners tune in without ads or tracking. The community runs the platform together.',
     startCta: 'Start your channel',
@@ -157,7 +157,7 @@ export const FOR_ARTISTS_COPY: Record<ContentLocale, ForArtistsCopy> = {
     backLabel: 'Mikä Tahti on',
     heroEyebrow: 'Itsenäisille artisteille',
     heroHeading:
-      'Mene liveen, julkaise musiikkisi ja ansaitse suoraan faneiltasi.',
+      'Striimaa, julkaise, ansaitse suoraan faneiltasi, pysy yhteydessä.',
     heroBody:
       'Tahti on suomalainen, voittoa tavoittelematon lähetysalusta, jonka omistavat sen jäsenet. Sinä pyörität omaa kanavaasi. Kuuntelijasi kuuntelevat ilman mainoksia ja seurantaa. Yhteisö pyörittää alustaa yhdessä.',
     startCta: 'Perusta kanavasi',
@@ -167,9 +167,9 @@ export const FOR_ARTISTS_COPY: Record<ContentLocale, ForArtistsCopy> = {
     pillars: {
       live: {
         title: 'Mene liveen',
-        lead: 'Lähetä ohjelmalla, jota jo käytät.',
+        lead: 'Striimaa ohjelmalla, jota jo käytät.',
         points: [
-          'Lähetä OBS:llä, Mixxxillä, Traktorilla tai selaimella Studion RTMP- tai Icecast-tiedoilla.',
+          'Striimaa OBS:llä, Mixxxillä, Traktorilla tai selaimella Studion RTMP- tai Icecast-tiedoilla.',
           'Green room, automaattinen tallenne, ohjelmasarjat — ja monistriimi Twitchiin, YouTubeen tai Kickiin.',
           'Varaa aikoja Tahti Radiosta; Discord-äänibotti voi kantaa meta-striimin.',
         ],

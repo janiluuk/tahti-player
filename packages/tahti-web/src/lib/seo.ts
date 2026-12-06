@@ -102,6 +102,7 @@ const PAGE_TITLE_KEYS: [string, ParseKeys<'web'>][] = [
   ['/status', 'seo.status'],
   ['/more', 'seo.tahtiMap'],
   ['/about', 'seo.about'],
+  ['/what-is-it/why', 'seo.whyTahtiExists'],
   ['/what-is-it', 'seo.whatIsIt'],
   ['/how-it-works', 'seo.howItWorks'],
   ['/for-artists', 'seo.forArtists'],

@@ -1,3 +1,77 @@
+## 2026-12-06 — Waveform playhead + vivid bars (fold)
+
+From `waveform-playhead-vivid.md` (0.0.566). Library waveforms hide the
+playhead at the start of a track (no white line), show a counter-colour
+cursor while playing, and use more vivid cover-tinted bars.
+
+## 2026-12-06 — Chat Selects full screen + tabs (fold)
+
+From `chat-selects-fullscreen-tabs.md` (0.0.565). `/chat` opens the Tahti
+Selects community room full screen; other active channel chats appear as
+tabs with a quiet unread count.
+
+## 2026-12-06 — Listen welcome top + station history/EPG (fold)
+
+From `listen-radio-welcome-history.md` (0.0.564). Independent music, live
+stays at the top until a CTA is opened; X only hides it for the session.
+Other radio stations sit under the Tahti Radio widget. While another station
+with track names plays, Just played and Up next show that station’s history
+and programme instead of Tahti Radio’s Selects rotation.
+
+## 2026-12-06 — Player bar cover expand + full-width seek (fold)
+
+From `player-bar-cover-seek.md` (0.0.561). Desktop cover hover shows expand
+and opens the full-screen player; separate maximize control removed. Add to
+playlist sits further from the title. Seek bar spans the top of the player
+bar (Storybook Layout/PlayerBar pattern) with a taller hit target.
+
+## 2026-12-06 — Water ripples default + calm variants (fold)
+
+From `water-ripple-default-variants.md` (0.0.560). Track artwork defaults
+to pond / mirror / glass water (API ids WATER_RIPPLE, WAVEFORM_BARS,
+PARTICLE_FIELD). New releases default to Water pond; unknown presets fall
+back to pond. Labels and Storybook names match the calm water look.
+
+## 2026-12-06 — What is Tahti simplify + why subpage (fold)
+
+From `what-is-it-simplify.md` (0.0.559). Main `/what-is-it` highlights
+monetize (all or some of your work) and staying connected to fans, short
+pillars + money glance; “Why Tahti exists” lives at `/what-is-it/why` with
+a link button from the main page.
+
+## 2026-12-06 — FI Lähetä → Striimaa (broadcast) (fold)
+
+From `fi-laheta-to-striimaa.md` (0.0.558). Go-live verb and Studio
+Broadcast nav/labels use Striimaa / Striimaus; send/upload/submit “Lähetä”
+unchanged.
+
+## 2026-12-06 — Processing status i18n (fold)
+
+From `processing-status-i18n.md`. Tracks table + sound editor already pass
+`studio:library.processing` into `TrackProcessing` (Käsitellään).
+
+## 2026-12-06 — What is Tahti tagline (fold)
+
+From `what-is-it-tagline.md` (0.0.557). Hero: “Music for the sake of
+music, not content.” Free use + €40/year membership, with “See all the
+goodies…” linking to `/for-artists` (FI copy too).
+
+## 2026-12-06 — Discover type filters + list size animation (fold)
+
+From `discover-filters-list-size.md` (0.0.556). Discover Types: Track =
+TRACK+REMIX, Podcast = PODCAST+SHOW+EPISODE, hide Clip and Embed. Ambient
+track rows ease padding/artwork/waveform when density changes. Listen Add
+widget lists own hearthis sets first alongside Spotify/SoundCloud; paste
+remains for every source.
+
+## 2026-12-06 — Release download icon on track rows (fold)
+
+From `release-download-icon-button.md` (0.0.555). Smart-link / release
+pages show a download icon on each playable track when downloads are
+allowed (`downloadsEnabled` not false); `onDownload` on the ambient /
+collection track lists calls `downloadReleaseTrack`. Removed the separate
+`ReleaseTrackDownloads` section under the tracklist.
+
 ## 2026-12-06 — README screenshots, FEATURES and Discover docs (fold)
 
 From `readme-screenshots-features-docs.md`. Regenerated root README shots

@@ -2,21 +2,16 @@ import {
   ArrowRightIcon,
   AudioLinesIcon,
   BookOpenIcon,
-  CheckIcon,
   CircleDollarSignIcon,
-  CompassIcon,
-  GitForkIcon,
-  MicIcon,
+  HeartHandshakeIcon,
+  LayoutTemplateIcon,
   RadioIcon,
   ScaleIcon,
-  UsersIcon,
-  VoteIcon,
-  XIcon,
   type LucideIcon,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-import { ButtonLink, cn, ExternalLink } from '@tahti-player/ui';
+import { ButtonLink, cn } from '@tahti-player/ui';
 
 import { ContentLanguageToggle } from '../components/ContentLanguageToggle';
 import { LegalHubLinks } from '../components/LegalHubLinks';
@@ -24,35 +19,30 @@ import { PageBackLink } from '../components/PageBackLink';
 import { PageFrame, PageHeader } from '../components/PageHeader';
 import { PlatformStatsStrip } from '../components/PlatformStatsStrip';
 import { TONE_CLASSES, type HelpTone } from '../content/helpUi';
-import {
-  WHAT_IS_IT_COPY,
-  type WhatIsItAudienceId,
-  type WhatIsItFeatureId,
-} from '../content/whatIsIt';
+import { WHAT_IS_IT_COPY, type WhatIsItPillarId } from '../content/whatIsIt';
 import { useContentLocale } from '../lib/contentLocale';
 
-const AUDIENCE: Array<{
-  id: WhatIsItAudienceId;
+const HIGHLIGHTS: Array<{
+  id: 'monetize' | 'fans' | 'page';
   icon: LucideIcon;
   tone: HelpTone;
 }> = [
-  { id: 'artists', icon: MicIcon, tone: 'red' },
-  { id: 'collectives', icon: UsersIcon, tone: 'purple' },
-  { id: 'listeners', icon: RadioIcon, tone: 'cyan' },
-  { id: 'members', icon: VoteIcon, tone: 'green' },
+  { id: 'monetize', icon: CircleDollarSignIcon, tone: 'green' },
+  { id: 'fans', icon: HeartHandshakeIcon, tone: 'cyan' },
+  { id: 'page', icon: LayoutTemplateIcon, tone: 'purple' },
 ];
 
-const FEATURES: Array<{
-  id: WhatIsItFeatureId;
+const PILLARS: Array<{
+  id: WhatIsItPillarId;
   icon: LucideIcon;
   tone: HelpTone;
 }> = [
+  { id: 'monetize', icon: CircleDollarSignIcon, tone: 'green' },
+  { id: 'fans', icon: HeartHandshakeIcon, tone: 'cyan' },
   { id: 'broadcast', icon: AudioLinesIcon, tone: 'red' },
   { id: 'catalog', icon: BookOpenIcon, tone: 'blue' },
-  { id: 'earn', icon: CircleDollarSignIcon, tone: 'green' },
-  { id: 'discover', icon: CompassIcon, tone: 'cyan' },
-  { id: 'govern', icon: ScaleIcon, tone: 'orange' },
-  { id: 'open', icon: GitForkIcon, tone: 'purple' },
+  { id: 'listen', icon: RadioIcon, tone: 'purple' },
+  { id: 'coop', icon: ScaleIcon, tone: 'orange' },
 ];
 
 function Eyebrow({ children }: { children: ReactNode }) {
@@ -84,8 +74,6 @@ function IconBadge({ icon: Icon, tone }: { icon: LucideIcon; tone: HelpTone }) {
   );
 }
 
-const WHY_SOURCE_URL = 'https://www.youtube.com/watch?v=plleJ0Zv0Ww';
-
 export function WhatIsItView() {
   const locale = useContentLocale();
   const copy = WHAT_IS_IT_COPY[locale];
@@ -113,7 +101,14 @@ export function WhatIsItView() {
           {copy.heroHeading}
         </h2>
         <p className="text-foreground-secondary relative mt-4 max-w-2xl text-sm leading-relaxed sm:text-base">
-          {copy.heroBody}
+          {copy.heroBody}{' '}
+          <ButtonLink
+            to="/for-artists"
+            variant="text"
+            className="text-primary-strong inline h-auto p-0 font-semibold underline-offset-4 hover:underline"
+          >
+            {copy.goodiesCta}
+          </ButtonLink>
         </p>
         <div className="relative mt-6 flex flex-wrap gap-3">
           <ButtonLink to="/join">
@@ -131,90 +126,35 @@ export function WhatIsItView() {
 
       <PlatformStatsStrip />
 
-      <section
-        aria-labelledby="what-is-it-why"
-        className="border-border bg-background-secondary/30 rounded-2xl border p-6 sm:p-8"
-      >
-        <Eyebrow>{copy.whyEyebrow}</Eyebrow>
+      <section aria-labelledby="what-is-it-highlights">
+        <Eyebrow>{copy.highlightEyebrow}</Eyebrow>
         <h2
-          id="what-is-it-why"
+          id="what-is-it-highlights"
           className="font-display mt-2 text-2xl font-bold tracking-tight sm:text-3xl"
         >
-          {copy.whyTitle}
+          {copy.highlightTitle}
         </h2>
-        <p className="text-foreground-secondary mt-3 max-w-3xl text-sm leading-relaxed sm:text-base">
-          {copy.whyLead}
-        </p>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {copy.whyPoints.map((point) => (
-            <article
-              key={point.title}
-              className="border-border bg-background flex flex-col gap-3 rounded-xl border p-4"
-            >
-              <h3 className="font-display text-base font-bold tracking-tight">
-                {point.title}
-              </h3>
-              <div className="flex gap-3">
-                <XIcon
-                  size={16}
-                  className="text-foreground-secondary mt-0.5 shrink-0"
-                  aria-hidden
-                />
-                <p className="text-foreground-secondary text-sm leading-relaxed">
-                  <span className="text-foreground font-semibold">
-                    {copy.whyElsewhereLabel}:{' '}
-                  </span>
-                  {point.elsewhere}
-                </p>
-              </div>
-              <div className="flex gap-3">
-                <CheckIcon
-                  size={16}
-                  className="text-primary-strong mt-0.5 shrink-0"
-                  aria-hidden
-                />
-                <p className="text-foreground text-sm leading-relaxed">
-                  <span className="text-primary-strong font-semibold">
-                    {copy.whyTahtiLabel}:{' '}
-                  </span>
-                  {point.tahti}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <p className="text-foreground-secondary mt-5 text-xs">
-          {copy.whySourceLabel}:{' '}
-          <ExternalLink href={WHY_SOURCE_URL} showIcon>
-            {copy.whySourceTitle}
-          </ExternalLink>
-        </p>
-      </section>
-
-      <section>
-        <Eyebrow>{copy.audienceEyebrow}</Eyebrow>
-        <SectionTitle>{copy.audienceTitle}</SectionTitle>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          {AUDIENCE.map((item) => {
-            const text = copy.audience[item.id];
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          {HIGHLIGHTS.map((item) => {
+            const text = copy.highlights[item.id];
             const tone = TONE_CLASSES[item.tone];
             return (
               <article
                 key={item.id}
                 className={cn(
-                  'border-border bg-background-secondary/50 flex gap-4 rounded-xl border border-l-4 p-5',
+                  'border-border bg-background-secondary/50 flex flex-col gap-3 rounded-2xl border border-l-4 p-6',
                   tone.border,
                 )}
               >
-                <IconBadge icon={item.icon} tone={item.tone} />
-                <div className="min-w-0">
+                <div className="flex items-center gap-3">
+                  <IconBadge icon={item.icon} tone={item.tone} />
                   <h3 className="font-display text-lg font-bold tracking-tight">
                     {text.title}
                   </h3>
-                  <p className="text-foreground-secondary mt-1 text-sm leading-relaxed">
-                    {text.body}
-                  </p>
                 </div>
+                <p className="text-foreground-secondary text-sm leading-relaxed sm:text-base">
+                  {text.body}
+                </p>
               </article>
             );
           })}
@@ -222,69 +162,28 @@ export function WhatIsItView() {
       </section>
 
       <section className="border-border bg-background-secondary/30 rounded-2xl border p-6 sm:p-8">
-        <Eyebrow>{copy.doesEyebrow}</Eyebrow>
-        <SectionTitle>{copy.doesTitle}</SectionTitle>
+        <Eyebrow>{copy.pillarsEyebrow}</Eyebrow>
+        <SectionTitle>{copy.pillarsTitle}</SectionTitle>
         <p className="text-foreground-secondary mt-3 max-w-3xl text-sm leading-relaxed sm:text-base">
-          {copy.doesLead}
+          {copy.pillarsLead}
         </p>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {copy.doesPoints.map((point, index) => (
-            <div
-              key={point.title}
-              className="border-border bg-background flex flex-col gap-2 rounded-xl border p-4"
-            >
-              <span className="text-primary-strong font-mono text-xs font-semibold tracking-[0.18em] uppercase">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <h3 className="font-display text-base font-bold tracking-tight">
-                {point.title}
-              </h3>
-              <p className="text-foreground-secondary text-sm leading-relaxed">
-                {point.body}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <Eyebrow>{copy.featuresEyebrow}</Eyebrow>
-        <SectionTitle>{copy.featuresTitle}</SectionTitle>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((feature) => {
-            const text = copy.features[feature.id];
-            const tone = TONE_CLASSES[feature.tone];
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {PILLARS.map((pillar) => {
+            const text = copy.pillars[pillar.id];
             return (
               <article
-                key={feature.id}
-                className={cn(
-                  'border-border bg-background-secondary/50 flex flex-col gap-3 rounded-xl border border-t-4 p-5',
-                  tone.border,
-                )}
+                key={pillar.id}
+                className="border-border bg-background flex flex-col gap-3 rounded-xl border p-4"
               >
                 <div className="flex items-center gap-3">
-                  <IconBadge icon={feature.icon} tone={feature.tone} />
-                  <h3 className="font-display text-lg font-bold tracking-tight">
+                  <IconBadge icon={pillar.icon} tone={pillar.tone} />
+                  <h3 className="font-display text-base font-bold tracking-tight">
                     {text.title}
                   </h3>
                 </div>
-                <p className={cn('text-sm font-semibold', tone.text)}>
-                  {text.lead}
+                <p className="text-foreground-secondary text-sm leading-relaxed">
+                  {text.body}
                 </p>
-                <ul className="text-foreground-secondary flex flex-col gap-2 text-sm leading-relaxed">
-                  {text.points.map((point) => (
-                    <li key={point} className="flex gap-2">
-                      <span
-                        className={cn(
-                          'mt-1.5 size-1.5 shrink-0 rounded-full bg-current',
-                          tone.text,
-                        )}
-                        aria-hidden
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
               </article>
             );
           })}
@@ -314,26 +213,17 @@ export function WhatIsItView() {
         </p>
       </section>
 
-      <section className="border-border bg-background-secondary/30 rounded-2xl border p-6 sm:p-8">
-        <Eyebrow>{copy.honestEyebrow}</Eyebrow>
-        <SectionTitle>{copy.honestTitle}</SectionTitle>
-        <p className="text-foreground-secondary mt-3 max-w-3xl text-sm leading-relaxed sm:text-base">
-          {copy.honestLead}
+      <section className="border-border from-accent-purple/10 to-accent-cyan/10 rounded-2xl border bg-gradient-to-br p-6 sm:p-8">
+        <Eyebrow>{copy.whyLinkEyebrow}</Eyebrow>
+        <SectionTitle>{copy.whyLinkTitle}</SectionTitle>
+        <p className="text-foreground-secondary mt-3 max-w-2xl text-sm leading-relaxed sm:text-base">
+          {copy.whyLinkBody}
         </p>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {copy.honestPoints.map((point) => (
-            <article
-              key={point.title}
-              className="border-border bg-background flex flex-col gap-2 rounded-xl border p-4"
-            >
-              <h3 className="font-display text-base font-bold tracking-tight">
-                {point.title}
-              </h3>
-              <p className="text-foreground-secondary text-sm leading-relaxed">
-                {point.body}
-              </p>
-            </article>
-          ))}
+        <div className="mt-5">
+          <ButtonLink to="/what-is-it/why" variant="secondary">
+            {copy.whyLinkCta}
+            <ArrowRightIcon size={15} aria-hidden />
+          </ButtonLink>
         </div>
       </section>
 

@@ -259,11 +259,11 @@
     "Gradient shimmer",
     "Lens flares",
     "Line tangle",
-    "Particle field",
     "Reactive grid",
     "Shimmer lines",
-    "Water ripple",
-    "Waveform bars"
+    "Water glass",
+    "Water mirror",
+    "Water pond"
   ],
   "api/channel-embeds.ts": ["Night Drive"],
   "api/channel-schedule.ts": [

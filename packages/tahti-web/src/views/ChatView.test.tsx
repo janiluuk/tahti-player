@@ -10,7 +10,6 @@ import {
   fireEvent,
   render,
   screen,
-  within,
 } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -18,6 +17,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ChatView } from './ChatView';
 
 const directory = [
+  {
+    slug: 'tahti-selects',
+    username: 'tahti-selects',
+    displayName: 'Tahti Selects',
+  },
   { slug: 'quiet-room', username: 'quiet', displayName: 'Quiet Room' },
   { slug: 'night-drive', username: 'night', displayName: 'Night Drive' },
 ].map((item) => ({ ...item, avatarUrl: null, genres: [] }));
@@ -31,7 +35,16 @@ vi.mock('../api/client', () => ({
             { id: 'a', handle: 'fan', text: 'hi', ts: Date.now() - 60_000 },
             { id: 'b', handle: 'fan', text: 'yo', ts: Date.now() - 120_000 },
           ]
-        : [],
+        : slug === 'tahti-selects'
+          ? [
+              {
+                id: 's',
+                handle: 'host',
+                text: 'welcome',
+                ts: Date.now() - 30_000,
+              },
+            ]
+          : [],
   })),
 }));
 vi.mock('../components/ChannelChatPanel', () => ({
@@ -46,7 +59,10 @@ vi.mock('../components/ChannelChatPanel', () => ({
 }));
 
 describe('ChatView', () => {
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    localStorage.clear();
+  });
 
   it('starts the next channel’s chat from scratch instead of keeping the joined state', async () => {
     function Host() {
@@ -78,20 +94,49 @@ describe('ChatView', () => {
     expect(screen.getByRole('button', { name: 'join aurora-fm' })).toBeTruthy();
   });
 
-  it('picks a channel from a dropdown and lists the last 24 hours of chat activity', async () => {
+  it('opens Tahti Selects full screen with tabs for other active rooms', async () => {
     const router = createRouter({
-      routeTree: createRootRoute({ component: () => <ChatView /> }),
+      routeTree: createRootRoute({
+        component: () => <ChatView slug="tahti-selects" />,
+      }),
       history: createMemoryHistory({ initialEntries: ['/'] }),
     });
     await act(async () => {
       render(<RouterProvider router={router} />);
     });
 
-    const activity = await screen.findByTestId('chat-activity');
-    expect(await within(activity).findByText('Night Drive')).toBeTruthy();
-    expect(within(activity).getByText('2 messages')).toBeTruthy();
-    expect(within(activity).queryByText('Quiet Room')).toBeNull();
-    expect(screen.queryByText('night-drive')).toBeNull();
-    expect(screen.getByRole('button', { name: 'Open chat' })).toBeTruthy();
+    expect(
+      await screen.findByRole('heading', { name: 'Community chat' }),
+    ).toBeTruthy();
+    expect(screen.getByTestId('chat-room-tabs')).toBeTruthy();
+    expect(screen.getByTestId('chat-room-tab-tahti-selects')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(await screen.findByTestId('chat-room-tab-night-drive')).toBeTruthy();
+    expect(screen.queryByTestId('chat-room-tab-quiet-room')).toBeNull();
+    expect(
+      screen.getByRole('button', { name: 'join tahti-selects' }),
+    ).toBeTruthy();
+  });
+
+  it('shows a subtle unread count on inactive rooms with new messages', async () => {
+    localStorage.setItem(
+      'tahti-web-chat-last-read',
+      JSON.stringify({ 'night-drive': 1 }),
+    );
+    const router = createRouter({
+      routeTree: createRootRoute({
+        component: () => <ChatView slug="tahti-selects" />,
+      }),
+      history: createMemoryHistory({ initialEntries: ['/'] }),
+    });
+    await act(async () => {
+      render(<RouterProvider router={router} />);
+    });
+
+    const tab = await screen.findByTestId('chat-room-tab-night-drive');
+    expect(tab).toHaveAttribute('data-unread', '2');
+    expect(tab).toHaveTextContent('2');
   });
 });

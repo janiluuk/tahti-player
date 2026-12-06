@@ -162,8 +162,8 @@ export const OrderSections: Story = {
   },
 };
 
-/** Someone who hasn't played anything yet (or is signed out) starts on the
- * radio channels; once they have history, Tahti Radio leads again. */
+/** Radio and stations stay pinned above the sortable dashboard; a new
+ * listener's first reorderable block is Tahti Selects. */
 export const NewListenerRadioFirst: Story = {
   name: 'New listener starts on radio',
   decorators: [withMockAuth(MOCK_USERS.listener), withTahtiRouter('/')],
@@ -176,10 +176,15 @@ export const NewListenerRadioFirst: Story = {
     };
   },
   play: async ({ canvasElement }) => {
-    await within(canvasElement).findByTestId('listen-dashboard');
-    await waitFor(() =>
-      expect(dashboardBlockIds(canvasElement)[0]).toBe('radio'),
-    );
+    const canvas = within(canvasElement);
+    await canvas.findByTestId('radio-view');
+    await canvas.findByTestId('radio-stations');
+    await canvas.findByTestId('listen-dashboard');
+    await waitFor(() => {
+      const ids = dashboardBlockIds(canvasElement);
+      expect(ids).not.toContain('radio');
+      expect(ids[0]).toBe('selects');
+    });
   },
 };
 
@@ -202,12 +207,10 @@ export const SavedStationInRadioRow: Story = {
     await expect(dashboardBlockIds(canvasElement)).not.toContain(
       'widget:browser-stations',
     );
-    const radioBlock = canvasElement.querySelector<HTMLElement>(
-      '[data-sortable-block="radio"]',
-    );
-    await expect(radioBlock).not.toBeNull();
+    await expect(dashboardBlockIds(canvasElement)).not.toContain('radio');
+    const stations = await canvas.findByTestId('radio-stations');
     await waitFor(() =>
-      expect(within(radioBlock!).getByText('KEXP')).toBeVisible(),
+      expect(within(stations).getByText('KEXP')).toBeVisible(),
     );
   },
 };

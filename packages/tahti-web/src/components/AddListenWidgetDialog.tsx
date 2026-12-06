@@ -69,7 +69,9 @@ const ICON_ID: Record<string, IntegrationId> = {
   youtube: 'url',
 };
 
-const PICK_FIRST = new Set(['spotify', 'soundcloud']);
+/** Sources that can list the listener's own playlists / sets — show those
+ * first; paste URL stays as a fallback. Other sources open on paste. */
+const PICK_FIRST = new Set(['spotify', 'soundcloud', 'hearthis']);
 
 async function loadConnectState(typeId: string): Promise<ConnectState | null> {
   if (typeId === 'spotify') {
@@ -230,8 +232,10 @@ function clearOauthReturnParams() {
 }
 
 /** Listen header: add a playlist from an outside service as its own Listen
- * row. For Spotify and SoundCloud, connect once then tap a playlist to add
- * it; paste stays as a fallback with auto-filled row names. */
+ * row. For Spotify, SoundCloud and hearthis.at, connect (or link a handle)
+ * once then tap a playlist/set to add it; paste stays as a fallback for
+ * every source, with auto-filled row names where the service can resolve
+ * them. */
 export function AddListenWidgetDialog() {
   const { t } = useTranslation(['web', 'listen']);
   const signedIn = useAuthStore((s) => Boolean(s.user));

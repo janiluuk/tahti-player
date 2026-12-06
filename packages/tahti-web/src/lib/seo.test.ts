@@ -40,6 +40,7 @@ describe('metadataForPath', () => {
     ['/settings', 'Settings · Tahti'],
     ['/about', 'About · Tahti'],
     ['/what-is-it', 'What is Tahti · Tahti'],
+    ['/what-is-it/why', 'Why Tahti exists · Tahti'],
     ['/how-it-works', 'How it works · Tahti'],
     ['/for-artists', 'For artists · Tahti'],
     ['/terms', 'Terms of service · Tahti'],
@@ -61,7 +62,7 @@ describe('metadataForPath', () => {
       expect(metadataForPath('/discover').title).toBe('Löydä · Tahti');
       expect(metadataForPath('/terms').title).toBe('Käyttöehdot · Tahti');
       expect(metadataForPath('/studio/go-live').title).toBe(
-        'Lähetys · Studio · Tahti',
+        'Striimaus · Studio · Tahti',
       );
       expect(metadataForPath('/studio/releases/abc/edit').title).toBe(
         'Julkaisut · Studio · Tahti',

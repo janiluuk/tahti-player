@@ -110,6 +110,14 @@ export const PlayingArchive: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getAllByText('Midnight Drift')[0]).toBeVisible();
     await expect(canvas.queryByTestId('hearthis-player-embed')).toBeNull();
+    await expect(canvas.getByTestId('player-bar-seek-top')).toBeVisible();
+    await expect(
+      canvas.queryAllByRole('button', { name: 'Open full-screen player' }),
+    ).toHaveLength(1);
+
+    await userEvent.click(canvas.getByTestId('expand-full-screen-player'));
+    await expect(useLayoutStore.getState().fullScreenPlayerOpen).toBe(true);
+    useLayoutStore.getState().setFullScreenPlayerOpen(false);
 
     await userEvent.click(canvas.getByTestId('player-pause-button'));
     await expect(usePlayerStore.getState().status).toBe('paused');
@@ -124,15 +132,23 @@ export const PlayingArchive: Story = {
   },
 };
 
-/** Clicking the seek bar seeks to that point; the volume slider and mute
- * button drive the store. */
+/** Full-width seek sits above the bar; clicking it seeks. Volume and mute
+ * drive the store. */
 export const SeekAndVolume: Story = {
   decorators: [withSeededPlayerBar({})],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
-    const seek = canvas.getByRole('slider', { name: /^Seek/ });
+    const topSeek = canvas.getByTestId('player-bar-seek-top');
+    const seek = within(topSeek).getByRole('slider', { name: /^Seek/ });
     await expect(seek).toHaveAttribute('aria-valuenow', '25');
+    const topRect = topSeek.getBoundingClientRect();
+    const pauseRect = canvas
+      .getByTestId('player-pause-button')
+      .getBoundingClientRect();
+    await expect(topRect.bottom).toBeLessThanOrEqual(pauseRect.top + 1);
+    await expect(topRect.width).toBeGreaterThan(pauseRect.width);
+
     const rect = seek.getBoundingClientRect();
     const midpoint = { clientX: rect.left + rect.width * 0.5, pointerId: 1 };
     fireEvent.pointerDown(seek, midpoint);

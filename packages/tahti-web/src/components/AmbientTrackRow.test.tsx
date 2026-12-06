@@ -25,8 +25,10 @@ describe('AmbientTrackRow', () => {
       expect(row.className).toContain('flex-nowrap');
       expect(row.className).toContain('max-md:grid-cols-[auto_minmax(0,1fr)]');
       expect(row.className).not.toContain(' flex-wrap');
+      expect(row.className).toContain('motion-safe:duration-200');
       const artwork = screen.getByTestId('ambient-track-row-artwork');
       expect(artwork.className).toContain(thumbs[density]);
+      expect(artwork.className).toContain('motion-safe:duration-200');
       expect(artwork.className).toContain('max-md:row-span-2');
       expect(
         screen.getByTestId('ambient-track-row-actions').className,

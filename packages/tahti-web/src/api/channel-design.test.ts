@@ -76,10 +76,10 @@ describe('shouldDockVisualizerTuning', () => {
 });
 
 describe('resolvePublicVisualizerPreset', () => {
-  it('uses a lively fallback when a channel has no public visual preset', () => {
-    expect(resolvePublicVisualizerPreset(undefined)).toBe('AURORA');
-    expect(resolvePublicVisualizerPreset(null)).toBe('AURORA');
-    expect(resolvePublicVisualizerPreset('MINIMAL')).toBe('AURORA');
+  it('uses a calm water fallback when a channel has no public visual preset', () => {
+    expect(resolvePublicVisualizerPreset(undefined)).toBe('WATER_RIPPLE');
+    expect(resolvePublicVisualizerPreset(null)).toBe('WATER_RIPPLE');
+    expect(resolvePublicVisualizerPreset('MINIMAL')).toBe('WATER_RIPPLE');
   });
 
   it('preserves an explicitly selected lively preset', () => {

@@ -815,7 +815,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         heading: 'The tabs',
         body: [
           'Discover (/discover) has seven tabs: Discover, Feed, Events, Parties, Artists, Groups, and Venues.',
-          'The Discover tab is a page of widgets you choose, such as Latest releases, Artist of the week, or Upcoming events. Add widget to Discover adds one; each widget can be moved, configured, or removed. Filter by Genres and Content types.',
+          'The Discover tab is a page of widgets you choose, such as Latest releases, Artist of the week, or Upcoming events. Add widget to Discover adds one; each widget can be moved, configured, or removed. Filter by Genres and Types (Track includes remixes; Podcast covers radio shows and episodes).',
           'Feed shows posts from artists you follow, as Stories or as a Calendar.',
           'Artists is the directory with search and filters. Groups are artist collectives with a shared playlist. Venues lists verified venues; Register a venue and My venues are there too.',
         ],

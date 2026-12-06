@@ -1,5 +1,4 @@
 import {
-  AudioLines,
   Boxes,
   CircleDot,
   Cloud,
@@ -37,23 +36,23 @@ export const VISUALIZER_METADATA: Record<VisualPreset, VisualizerMetadata> = {
     audioReactive: false,
   },
   WATER_RIPPLE: {
-    description: 'Concentric ripples reacting to the beat.',
+    description: 'Calm pond ripples that breathe gently with the music.',
     Icon: Droplets,
     audioReactive: true,
   },
   WAVEFORM_BARS: {
-    description: 'Classic frequency bars across the bottom.',
-    Icon: AudioLines,
+    description: 'A quiet mirror of water with soft horizontal swells.',
+    Icon: Waves,
     audioReactive: true,
   },
   PARTICLE_FIELD: {
-    description: 'Drifting particles that pulse with the beat.',
-    Icon: Sparkles,
+    description: 'Fine glass water that shimmers lightly with the beat.',
+    Icon: CircleDot,
     audioReactive: true,
   },
   AURORA: {
     description: 'Flowing aurora-style color bands.',
-    Icon: Waves,
+    Icon: Sparkles,
     audioReactive: true,
   },
   REACTIVE_GRID: {
@@ -129,7 +128,9 @@ export const VISUALIZER_METADATA: Record<VisualPreset, VisualizerMetadata> = {
 };
 
 export function visualizerMetadata(id: string): VisualizerMetadata {
-  return VISUALIZER_METADATA[id as VisualPreset] ?? VISUALIZER_METADATA.AURORA;
+  return (
+    VISUALIZER_METADATA[id as VisualPreset] ?? VISUALIZER_METADATA.WATER_RIPPLE
+  );
 }
 
 export function visualizerSupportsAudioReactive(id: string): boolean {

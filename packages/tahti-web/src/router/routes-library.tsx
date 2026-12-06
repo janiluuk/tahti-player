@@ -471,7 +471,13 @@ export const smartLinkRoute = createRoute({
 export const chatIndexRoute = createRoute({
   getParentRoute: () => appLayoutRoute,
   path: '/chat',
-  component: () => <ChatView />,
+  beforeLoad: () => {
+    throw redirect({
+      to: '/chat/$slug',
+      params: { slug: 'tahti-selects' },
+    });
+  },
+  component: () => null,
 });
 
 export const chatSlugRoute = createRoute({

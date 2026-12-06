@@ -1,3 +1,32 @@
+## 2026-12-06 — Waveform playhead + vivid (0.0.566)
+
+Hide start-of-track white cursor; counter-colour playhead while playing;
+more vivid cover-tinted waveform bars (`@tahti-player/ui` Waveform).
+
+
+## 2026-12-06 — What is Tahti simplified + why subpage (0.0.559)
+
+Monetize / fans highlights up front; short pillars; Why Tahti exists moved
+to `/what-is-it/why` with a link button from the main pitch.
+
+## 2026-12-06 — FI Striimaa + session ships (0.0.558)
+
+Go-live Finnish: Striimaa / Striimaus. Also in this tree: release download
+row icon, Discover type chip groups, list-size density motion, What is Tahti
+tagline.
+
+## 2026-12-06 — What is Tahti tagline (0.0.557)
+
+Hero: “Music for the sake of music, not content.” Free + €40/year member
+line links “See all the goodies it covers here!” to `/for-artists`.
+
+## 2026-12-06 — Discover type filters + list size motion (0.0.556)
+
+Discover Types chips: Track (incl. remix), DJ Set, Podcast (incl. radio show
++ episode), Live — Clip and Embed removed from the filter. Track list size
+changes animate row padding, artwork and waveform height (`motion-safe`).
+Listen Add widget picks own hearthis sets first like Spotify/SoundCloud.
+
 ## 2026-12-06 — FinnRadio now-playing like Helsinki (0.0.551)
 
 Drop icyOnly so FinnRadio hits the programme API; org parser reads citrus3

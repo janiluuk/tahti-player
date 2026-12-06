@@ -47,9 +47,9 @@ export type StoredVisualPreset = (typeof STORED_VISUAL_PRESETS)[number];
 
 export const STORED_VISUAL_PRESET_LABELS: Record<StoredVisualPreset, string> = {
   MINIMAL: 'None',
-  WATER_RIPPLE: 'Water ripple',
-  WAVEFORM_BARS: 'Waveform bars',
-  PARTICLE_FIELD: 'Particle field',
+  WATER_RIPPLE: 'Water pond',
+  WAVEFORM_BARS: 'Water mirror',
+  PARTICLE_FIELD: 'Water glass',
   AURORA: 'Aurora',
   REACTIVE_GRID: 'Reactive grid',
   CLOUDSCAPE: 'Cloudscape',
@@ -59,7 +59,7 @@ export const STORED_VISUAL_PRESET_LABELS: Record<StoredVisualPreset, string> = {
   IES_SPOTLIGHT: 'Spotlight',
 };
 
-export const PUBLIC_FALLBACK_VISUAL_PRESET: VisualPreset = 'AURORA';
+export const PUBLIC_FALLBACK_VISUAL_PRESET: VisualPreset = 'WATER_RIPPLE';
 
 export function resolvePublicVisualizerPreset(
   preset: string | null | undefined,

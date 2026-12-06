@@ -10,12 +10,14 @@ import { interactivePointsPreset } from './presets/interactivePoints';
 import { lensFlaresPreset } from './presets/lensFlares';
 import { lineTanglePreset } from './presets/lineTangle';
 import { orbitingRingsPreset } from './presets/orbitingRings';
-import { particleFieldPreset } from './presets/particleField';
 import { reactiveGridPreset } from './presets/reactiveGrid';
 import { tunnelFlythroughPreset } from './presets/tunnelFlythrough';
 import { videoKinectPreset } from './presets/videoKinect';
-import { waterRipplePreset } from './presets/waterRipple';
-import { waveformBarsPreset } from './presets/waveformBars';
+import {
+  waterGlassPreset,
+  waterMirrorPreset,
+  waterRipplePreset,
+} from './presets/waterRipple';
 import type { VisualizerPreset } from './types';
 
 export type { PresetScene, VisualizerPreset, VisualizerScheme } from './types';
@@ -28,11 +30,12 @@ export type { VisualizerMetadata } from './meta';
 
 /** Every WebGL-backed preset. `MINIMAL` (see `api/channel-design.ts`'s
  * `VISUAL_PRESETS`) isn't here — it's a CSS-only fallback with no Three.js
- * scene, handled directly in `ChannelVisualizer.tsx`. */
+ * scene, handled directly in `ChannelVisualizer.tsx`. The first three after
+ * Minimal are calm water variants (pond / mirror / glass). */
 export const visualizerPresets: VisualizerPreset[] = [
   waterRipplePreset,
-  waveformBarsPreset,
-  particleFieldPreset,
+  waterMirrorPreset,
+  waterGlassPreset,
   auroraPreset,
   reactiveGridPreset,
   cloudscapePreset,
@@ -52,9 +55,7 @@ export const visualizerPresets: VisualizerPreset[] = [
 
 const presetById = new Map(visualizerPresets.map((p) => [p.id, p]));
 
-/** Falls back to Aurora for an unrecognized preset id, matching every
- * caller's own `?? 'AURORA'` default (`ChannelView.tsx`,
- * `ChannelDesigner.tsx`). */
+/** Falls back to water ripples for an unrecognized preset id. */
 export function visualizerPreset(id: string): VisualizerPreset {
-  return presetById.get(id) ?? auroraPreset;
+  return presetById.get(id) ?? waterRipplePreset;
 }

@@ -38,6 +38,9 @@ function ambientStyle(
 
 export type AmbientTrackRowDensity = 'comfortable' | 'compact' | 'dense';
 
+const DENSITY_MOTION =
+  'motion-safe:transition-[padding,gap,width,height,font-size] motion-safe:duration-200 motion-safe:ease-out';
+
 const DENSITY_LAYOUT: Record<
   AmbientTrackRowDensity,
   {
@@ -51,6 +54,7 @@ const DENSITY_LAYOUT: Record<
     meta: string;
     bars: number;
     wave: string;
+    waveHeight: number;
   }
 > = {
   comfortable: {
@@ -62,7 +66,8 @@ const DENSITY_LAYOUT: Record<
     title: 'text-lg sm:text-xl',
     meta: 'text-sm',
     bars: 160,
-    wave: 'h-36',
+    wave: 'h-24',
+    waveHeight: 96,
   },
   compact: {
     pad: 'gap-3 p-2.5',
@@ -73,7 +78,8 @@ const DENSITY_LAYOUT: Record<
     title: 'text-sm sm:text-base',
     meta: 'text-sm',
     bars: 96,
-    wave: 'h-20',
+    wave: 'h-16',
+    waveHeight: 64,
   },
   dense: {
     pad: 'gap-3 px-2 py-2',
@@ -85,6 +91,7 @@ const DENSITY_LAYOUT: Record<
     meta: 'text-xs',
     bars: 48,
     wave: 'h-9',
+    waveHeight: 36,
   },
 };
 
@@ -360,6 +367,7 @@ function AmbientTrackRowView({
         // Phones: the artwork sits beside the title and waveform only; the
         // actions and stats take the full width under both.
         'max-md:grid max-md:grid-cols-[auto_minmax(0,1fr)] max-md:grid-rows-[auto_1fr] max-md:items-start',
+        DENSITY_MOTION,
         layout.pad,
         layout.phoneGap,
         className,
@@ -369,6 +377,7 @@ function AmbientTrackRowView({
       <div
         className={cn(
           'relative shrink-0 self-start overflow-hidden rounded-md max-md:row-span-2',
+          DENSITY_MOTION,
           layout.art,
         )}
         data-testid="ambient-track-row-artwork"
@@ -470,28 +479,30 @@ function AmbientTrackRowView({
             data-track-id={trackId}
           >
             {visible ? (
-              <Waveform
-                progress={progress}
-                peaks={peaks}
-                durationSec={durationSec ?? 1}
-                onSeek={onSeek}
-                aria-label={t('ambientTrackRowLabels.seekTitle', { title })}
-                aria-valuetext={
-                  durationSec
-                    ? `${formatDuration(progress * durationSec)} of ${formatDuration(durationSec)}`
-                    : undefined
-                }
-                tintRgb={rgb}
-                height={
-                  density === 'comfortable'
-                    ? 96
-                    : density === 'compact'
-                      ? 64
-                      : 36
-                }
-              />
+              <div
+                className={cn(
+                  'w-full overflow-hidden',
+                  DENSITY_MOTION,
+                  layout.wave,
+                )}
+              >
+                <Waveform
+                  progress={progress}
+                  peaks={peaks}
+                  durationSec={durationSec ?? 1}
+                  onSeek={onSeek}
+                  aria-label={t('ambientTrackRowLabels.seekTitle', { title })}
+                  aria-valuetext={
+                    durationSec
+                      ? `${formatDuration(progress * durationSec)} of ${formatDuration(durationSec)}`
+                      : undefined
+                  }
+                  tintRgb={rgb}
+                  height={layout.waveHeight}
+                />
+              </div>
             ) : (
-              <div className={layout.wave} />
+              <div className={cn(DENSITY_MOTION, layout.wave)} />
             )}
           </div>
         )}

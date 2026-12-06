@@ -7,6 +7,7 @@ import { WelcomeStrip } from './WelcomeStrip';
 describe('WelcomeStrip', () => {
   beforeEach(() => {
     localStorage.clear();
+    sessionStorage.clear();
   });
 
   it('introduces Tahti with links onward', async () => {
@@ -24,12 +25,26 @@ describe('WelcomeStrip', () => {
     ).toHaveAttribute('href', '/for-artists');
   });
 
-  it('stays hidden after it is dismissed', async () => {
+  it('hides for the session when closed without reading, then returns next session', async () => {
     const first = await renderWithRouter(<WelcomeStrip />);
     fireEvent.click(
       screen.getByRole('button', { name: 'Hide this introduction' }),
     );
     expect(screen.queryByTestId('listen-welcome')).toBeNull();
+    first.unmount();
+
+    await renderWithRouter(<WelcomeStrip />);
+    expect(screen.queryByTestId('listen-welcome')).toBeNull();
+
+    sessionStorage.clear();
+    await renderWithRouter(<WelcomeStrip />);
+    expect(screen.getByTestId('listen-welcome')).toBeVisible();
+  });
+
+  it('stays hidden after a CTA is opened (read)', async () => {
+    const first = await renderWithRouter(<WelcomeStrip />);
+    fireEvent.click(screen.getByRole('link', { name: /What is Tahti/ }));
+    expect(localStorage.getItem('tahti-web-welcome-read')).toBe('1');
     first.unmount();
 
     await renderWithRouter(<WelcomeStrip />);

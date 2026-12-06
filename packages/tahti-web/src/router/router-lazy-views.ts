@@ -128,6 +128,11 @@ export const WhatIsItView = lazyRouteComponent(
   () => import('../views/WhatIsItView'),
   'WhatIsItView',
 );
+
+export const WhyTahtiExistsView = lazyRouteComponent(
+  () => import('../views/WhyTahtiExistsView'),
+  'WhyTahtiExistsView',
+);
 export const StatusView = lazyRouteComponent(
   () => import('../views/StatusView'),
   'StatusView',

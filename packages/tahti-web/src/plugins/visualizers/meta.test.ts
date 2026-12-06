@@ -19,9 +19,9 @@ describe('visualizer metadata registry', () => {
     });
   });
 
-  it('falls back to Aurora for an unknown preset id', () => {
+  it('falls back to Water pond for an unknown preset id', () => {
     expect(visualizerMetadata('unknown').description).toBe(
-      VISUALIZER_METADATA.AURORA.description,
+      VISUALIZER_METADATA.WATER_RIPPLE.description,
     );
   });
 

@@ -216,6 +216,7 @@ Every extracted Studio panel now has a story: the branding sections under `Tahti
 | [Legal / About](#legal-about) | `/about`, `/how-it-works`                 | `src/views/LegalView.tsx`    | Has Story (`LegalView.stories.tsx`) | PageHeader, LegalHubLinks |
 | For Artists                   | `/for-artists`                            | `src/views/ForArtistsView.tsx` | Has Story (`ForArtistsView.stories.tsx`) | PageHeader, LegalHubLinks |
 | [What Is It](#what-is-it)     | `/what-is-it`                             | `src/views/WhatIsItView.tsx` | Has Story | Marketing / For Artists    |
+| Why Tahti exists              | `/what-is-it/why`                         | `src/views/WhyTahtiExistsView.tsx` | Has Story (`WhyTahtiExistsView.stories.tsx`) | Marketing / What Is It     |
 | [Terms](#terms)               | `/terms`                                  | `src/views/TermsView.tsx`    | Has Story (`TermsView.stories.tsx`) | LegalDocShell              |
 | [Privacy](#privacy)           | `/privacy`                                | `src/views/PrivacyView.tsx`  | Has Story (`PrivacyView.stories.tsx`) | LegalDocShell              |
 | [AGPL](#agpl)                 | `/agpl`                                   | `src/views/AgplView.tsx`     | Has Story (`AgplView.stories.tsx`) | LegalDocShell              |

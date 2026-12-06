@@ -554,19 +554,35 @@ export function ConnectedPlayerBar() {
   }
 
   return (
-    <div className={barShellClass}>
+    <footer
+      className={cn(
+        barShellClass,
+        'bg-background/95 border-border border-t-(length:--border-width) shadow-[0_-10px_30px_rgba(0,0,0,0.16)] backdrop-blur-sm',
+      )}
+    >
+      {seekBar ? (
+        <div
+          className="w-full px-5 pt-2.5 pb-0.5"
+          data-testid="player-bar-seek-top"
+        >
+          {seekBar}
+        </div>
+      ) : null}
       <PlayerBar
+        asFooter={false}
+        className="border-0 bg-transparent shadow-none"
         left={
-          <div className="flex min-w-0 items-center gap-2">
+          <div className="flex min-w-0 items-center gap-5">
             <PlayerBar.NowPlaying
               title={title}
               artist={artist}
               coverUrl={coverUrl}
               artworkSeed={playable.id}
               action={isRealLive ? <PlayerLiveBadge /> : undefined}
-              onTitleClick={
+              onCoverClick={
                 playable ? () => setFullScreenPlayerOpen(true) : undefined
               }
+              coverActionLabel={t('player.openFullScreen')}
               onArtistClick={
                 openRadioStation ??
                 (playable?.kind === 'radio'
@@ -594,26 +610,9 @@ export function ConnectedPlayerBar() {
             )}
           </div>
         }
-        center={
-          <div className="flex w-full max-w-xl flex-col items-center gap-1">
-            {controls}
-            {seekBar}
-          </div>
-        }
+        center={controls}
         right={
           <div className="flex items-center gap-2">
-            <Tooltip content={t('player.openFullScreen')} side="top">
-              <Button
-                size="icon-sm"
-                variant="text"
-                disabled={!playable}
-                onClick={() => setFullScreenPlayerOpen(true)}
-                aria-label={t('player.openFullScreen')}
-                data-testid="expand-full-screen-player"
-              >
-                <Maximize2Icon size={16} />
-              </Button>
-            </Tooltip>
             <PlayerBar.Volume
               value={muted ? 0 : Math.round(volume * 100)}
               onValueChange={(v) => setVolume(v / 100)}
@@ -644,7 +643,7 @@ export function ConnectedPlayerBar() {
           </div>
         }
       />
-    </div>
+    </footer>
   );
 }
 

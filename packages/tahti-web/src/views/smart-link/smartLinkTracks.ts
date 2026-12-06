@@ -89,31 +89,63 @@ export function smartLinkPlayables(data: SmartLinkView): TahtiPlayable[] {
   });
 }
 
-/** Genre and public totals for a smart-link row, for tracks linked to a
- * Tahti sound. Downloads stay on the release's own download flow, so rows
- * offer no separate download action. */
+/** Genre, public totals, and downloadability for a smart-link row. A row is
+ * downloadable when the track has an id + stream and downloads are not off. */
 export function smartLinkTrackMeta(data: SmartLinkView) {
-  const bySoundId = new Map(
-    tracksOf(data).flatMap((track) =>
-      track.soundId ? [[track.soundId, track] as const] : [],
-    ),
+  const byPlayableId = new Map(
+    tracksOf(data).flatMap((track) => {
+      if (!text(track.audioUrl)) {
+        return [];
+      }
+      const id = `sound:${track.soundId ?? trackKey(data.release.id, track)}`;
+      return [[id, track] as const];
+    }),
   );
   return (playable: TahtiPlayable) => {
-    const track = bySoundId.get(playable.id.replace(/^sound:/, ''));
-    if (!track || track.likeCount == null) {
+    const track = byPlayableId.get(playable.id);
+    if (!track) {
+      return undefined;
+    }
+    const downloadable =
+      Boolean(track.id) &&
+      Boolean(text(track.audioUrl)) &&
+      track.downloadsEnabled !== false;
+    const hasStats = track.likeCount != null;
+    if (!hasStats && !downloadable) {
       return undefined;
     }
     return {
-      genre: track.genre ?? null,
-      stats: {
-        releaseDate: data.release.releaseDate ?? null,
-        likes: track.likeCount,
-        plays: track.playCount,
-        downloads: track.downloadCount,
-        comments: track.commentCount,
-      },
+      ...(hasStats
+        ? {
+            genre: track.genre ?? null,
+            stats: {
+              releaseDate: data.release.releaseDate ?? null,
+              likes: track.likeCount,
+              plays: track.playCount,
+              downloads: track.downloadCount,
+              comments: track.commentCount,
+            },
+          }
+        : {}),
+      ...(downloadable ? { downloadable: true as const } : {}),
     };
   };
+}
+
+/** Release-track id for a smart-link playable, when the track can download. */
+export function smartLinkTrackIdForPlayable(
+  data: SmartLinkView,
+  playable: TahtiPlayable,
+): string | null {
+  const track = tracksOf(data).find((row) => {
+    if (!text(row.audioUrl)) {
+      return false;
+    }
+    return (
+      playable.id === `sound:${row.soundId ?? trackKey(data.release.id, row)}`
+    );
+  });
+  return track?.id ?? null;
 }
 
 export function smartLinkLockedTracks(

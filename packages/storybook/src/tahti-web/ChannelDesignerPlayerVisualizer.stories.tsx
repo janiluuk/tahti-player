@@ -6,8 +6,8 @@ import { useState } from 'react';
  * Player → Visualizer chrome. Tuning slot is optional; picker dialog stays
  * in ChannelDesigner.
  *
- * Missing states: full VISUAL_PRESETS icon grid (picker dialog). `Bars` covers
- * a second preset beside Aurora; docked tuning is `WithTuning`.
+ * Missing states: full VISUAL_PRESETS icon grid (picker dialog). `WaterMirror`
+ * covers a second preset beside Aurora; docked tuning is `WithTuning`.
  */
 const meta: Meta<typeof PlayerVisualizerControls> = {
   title: 'Tahti/Channel/Designer/PlayerVisualizerControls',
@@ -57,8 +57,8 @@ export const Enabled: Story = {
   render: () => <Demo />,
 };
 
-export const WaveformBars: Story = {
-  name: 'Waveform bars preset',
+export const WaterMirror: Story = {
+  name: 'Water mirror preset',
   render: () => <Demo activeVisualizer="WAVEFORM_BARS" />,
 };
 
