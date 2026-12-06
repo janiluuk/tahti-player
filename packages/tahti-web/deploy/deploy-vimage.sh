@@ -22,6 +22,9 @@
 #   VITE_CENTRIFUGO_WS     chat websocket (default: wss://chat.tahti.live/...)
 #   VITE_HCAPTCHA_SITEKEY  optional; passed through to the Vite build when set
 #                          (required for chat join when the API has HCAPTCHA_SECRET)
+#   VITE_AUTH_PREFER_TOKENS  optional; set to 1 only after owner go-ahead for beta
+#                            JWT smoke (see docs/todo/auth-refresh-tokens.md). Off by default.
+#   VITE_AUTH_DROP_COOKIE_SESSION  optional; only with prefer-tokens; off by default.
 #   TAHTI_WEB_DEPLOY_PROFILE  beta|prod (default: prod)
 set -euo pipefail
 
@@ -93,6 +96,15 @@ fi
 
 if [[ -n "${VITE_HCAPTCHA_SITEKEY:-}" ]]; then
   BUILD_ENV+=("VITE_HCAPTCHA_SITEKEY=${VITE_HCAPTCHA_SITEKEY}")
+fi
+
+if [[ -n "${VITE_AUTH_PREFER_TOKENS:-}" ]]; then
+  BUILD_ENV+=("VITE_AUTH_PREFER_TOKENS=${VITE_AUTH_PREFER_TOKENS}")
+  echo "    auth prefer-tokens: ${VITE_AUTH_PREFER_TOKENS}"
+fi
+if [[ -n "${VITE_AUTH_DROP_COOKIE_SESSION:-}" ]]; then
+  BUILD_ENV+=("VITE_AUTH_DROP_COOKIE_SESSION=${VITE_AUTH_DROP_COOKIE_SESSION}")
+  echo "    auth drop-cookie-session: ${VITE_AUTH_DROP_COOKIE_SESSION}"
 fi
 
 "${BUILD_ENV[@]}" pnpm --filter @tahti-player/tahti-web build

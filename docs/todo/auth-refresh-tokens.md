@@ -141,6 +141,10 @@ repo. Needs the user's go-ahead before tahti-org work starts.
   each rollout step; both are build flags, nothing is enabled by this change).
   Operator playbook: [`packages/tahti-web/docs/AUTH-COOKIE-CUTOVER.md`](../../packages/tahti-web/docs/AUTH-COOKIE-CUTOVER.md).
 
+- 2026-12-06: `deploy-vimage.sh` forwards `VITE_AUTH_PREFER_TOKENS` and
+  `VITE_AUTH_DROP_COOKIE_SESSION` when set in the shell (still off unless
+  the deployer exports them). Flip remains owner go-ahead + 401 watch.
+
 ### Phase 4 (this slice)
 
 - `createNodeConfigFileStorage` + `createInjectedStorage` in

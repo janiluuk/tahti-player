@@ -779,15 +779,12 @@ pub async fn playlist_import_preview(
 #[tauri::command]
 #[specta::specta]
 pub async fn playlist_pick_relink_folder(app: tauri::AppHandle) -> Result<Option<String>, String> {
+    super::folder_picker::require_desktop_folder_picker()?;
     let dialog_app = app.clone();
     let picked = tauri::async_runtime::spawn_blocking(move || {
         super::folder_picker::blocking_pick_folder(dialog_app.dialog().file())
-    })
-    .await
-    .map_err(|err| err.to_string())?;
-    Ok(picked
-        .and_then(|folder| folder.into_path().ok())
-        .map(|path| path.to_string_lossy().into_owned()))
+    }).await.map_err(|err| err.to_string())?;
+    Ok(picked.and_then(|folder| folder.into_path().ok()).map(|path| path.to_string_lossy().into_owned()))
 }
 
 #[tauri::command]

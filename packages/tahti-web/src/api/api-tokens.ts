@@ -8,32 +8,7 @@ import {
   isForceMock,
   mockFallbackMeta,
 } from './mode';
-
-async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${apiBase()}${path}`, {
-    credentials: 'include',
-    ...init,
-    headers: {
-      Accept: 'application/json',
-      ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
-      ...init?.headers,
-    },
-  });
-  if (!response.ok) {
-    let detail = `${path} → ${response.status}`;
-    try {
-      const body = (await response.json()) as { error?: string };
-      detail = body.error ?? detail;
-    } catch {
-      // The status is enough when the server did not return JSON.
-    }
-    throw new Error(detail);
-  }
-  if (response.status === 204) {
-    return undefined as T;
-  }
-  return (await response.json()) as T;
-}
+import { requestJson } from './request-json';
 
 export type ApiToken = {
   id: string;
@@ -70,7 +45,7 @@ export async function fetchApiTokens(): Promise<{
     };
   }
   try {
-    const data = await requestJson<ApiToken[]>('/api/me/api-tokens');
+    const { data } = await requestJson<ApiToken[]>('/api/me/api-tokens');
     return { data, meta: { source: 'api' } };
   } catch (error) {
     if (allowMockFallback()) {
@@ -111,7 +86,7 @@ export async function createApiToken(
     return { ok: true, data: token };
   }
   try {
-    const data = await requestJson<CreatedApiToken>('/api/me/api-tokens', {
+    const { data } = await requestJson<CreatedApiToken>('/api/me/api-tokens', {
       method: 'POST',
       body: JSON.stringify({
         name,

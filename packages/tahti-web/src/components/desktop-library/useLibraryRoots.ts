@@ -112,7 +112,12 @@ export function useLibraryRoots(
       await action(library);
       await refresh();
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : failure);
+      const message = error instanceof Error ? error.message : failure;
+      toast.error(
+        message.includes('FOLDER_PICKER_DESKTOP_ONLY')
+          ? i18n.t('web:libraryRootsStates.folderPickerDesktopOnly')
+          : message,
+      );
     } finally {
       setRootBusy(null);
       onBusyStart();

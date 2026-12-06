@@ -1,6 +1,6 @@
 {
   "name": "@tahti-player/tahti-web",
-  "version": "0.0.533",
+  "version": "0.0.534",
   "private": true,
   "type": "module",
   "description": "Tahti listening, artist, and governance web client",
@@ -25,6 +25,7 @@
     "check:api-docs": "node scripts/check-api-docs.mjs",
     "check:api-routes": "node scripts/check-api-routes.mjs",
     "check:raw-fetch": "node scripts/check-raw-fetch-allowlist.mjs",
+    "lint:release-notes": "vitest run src/content/releaseNotes.test.ts",
     "lint": "eslint . --ignore-pattern test-results --ignore-pattern playwright-report",
     "clean": "rm -rf dist .turbo node_modules/.vite",
     "deploy:vimage": "./deploy/deploy-vimage.sh"
