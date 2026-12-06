@@ -8,8 +8,17 @@ import { useAuthModalStore } from '@tahti-web/stores/authModalStore';
 import { useAuthStore } from '@tahti-web/stores/authStore';
 import { expect, userEvent, waitFor } from 'storybook/test';
 
+import { i18n } from '@tahti-player/i18n';
+
 import { withTahtiRouter } from './_lib/decorators';
 import { findDialog } from './_lib/play';
+
+function withLocale(locale: 'en_US' | 'fi_FI'): Decorator {
+  return (Story) => {
+    void i18n.changeLanguage(locale);
+    return <Story />;
+  };
+}
 
 /** Seeds the auth modal store to a given open/mode state before render —
  * mirrors withMockAuth's pattern, but for the modal-visibility store this
@@ -109,7 +118,7 @@ export const OAuthEmailInUse: Story = {
 
 /** Join is email + passwords; mismatched confirm stays disabled. */
 export const Join: Story = {
-  decorators: [withAuthModal('join')],
+  decorators: [withLocale('en_US'), withAuthModal('join')],
   play: async ({ canvasElement }) => {
     const dialog = await findDialog(canvasElement, /Join/);
     await expect(
@@ -134,6 +143,37 @@ export const Join: Story = {
       'Secret-pass1',
     );
     await waitFor(() => expect(create).toBeEnabled());
+  },
+};
+
+/** Finnish Join copy matches the listener-default flow after #2278. */
+export const JoinFinnish: Story = {
+  decorators: [withLocale('fi_FI'), withAuthModal('join')],
+  play: async ({ canvasElement }) => {
+    const dialog = await findDialog(canvasElement, /Liity/);
+    await expect(
+      dialog.getByText('Luo tili sähköpostilla ja vahvista se.'),
+    ).toBeVisible();
+    const create = dialog.getByRole('button', { name: 'Luo tili' });
+    await expect(create).toBeDisabled();
+    await expect(dialog.queryByLabelText('Artistinimi')).toBeNull();
+
+    await userEvent.type(
+      dialog.getByLabelText('Sähköposti'),
+      'band@example.com',
+    );
+    await userEvent.type(dialog.getByLabelText('Salasana'), 'Secret-pass1');
+    await userEvent.type(dialog.getByLabelText('Vahvista salasana'), 'other');
+    await expect(dialog.getByText('Salasanat eivät täsmää.')).toBeVisible();
+    await expect(create).toBeDisabled();
+
+    await userEvent.clear(dialog.getByLabelText('Vahvista salasana'));
+    await userEvent.type(
+      dialog.getByLabelText('Vahvista salasana'),
+      'Secret-pass1',
+    );
+    await waitFor(() => expect(create).toBeEnabled());
+    await i18n.changeLanguage('en_US');
   },
 };
 

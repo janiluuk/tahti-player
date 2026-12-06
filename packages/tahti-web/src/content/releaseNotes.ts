@@ -40,13 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.535',
-    version: '0.0.531',
+    version: '0.0.536',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Studio Tracks keeps status, visibility and pinned filters in the address bar with search and genre, so a carefully filtered library comes back after a refresh.',
           'Studio Tracks remembers your search and genre in the address bar, so a filtered list survives a refresh, and Listen’s Trending row can Show more when the week has more than a dozen plays.',
           'Joining is just email and password now: you start as a listener, confirm the link we send, and Tahti signs you in as soon as the address is verified — no account-type picker or duplicate password heading on the way in.',
           'Three new 3D visualizers: fly through a tunnel of rings that speeds up with the music, watch a planet’s rings pulse while its moons orbit, or see a field of cubes ripple out from the centre on every beat.',
@@ -225,6 +225,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'Admin → Storage shows a clear empty state when MinIO and R2 analytics tokens are not set yet, instead of a blank grid that looks broken.',
           'Admin → Storage shows how much space, traffic and requests each storage backend uses: our own media servers (cdn.tahti.live and tahti.local) and Cloudflare R2 with 30 days of requests and an estimated monthly bill, so the board can watch costs and disk room before they become a problem.',
           'Admin → Inbox opens on Mail: the board can read and reply to the shared support mailbox (hello@, support@ and the other contact aliases) without leaving Tahti.',
           'Appeals against download flags have their own Inbox queue: start a review, uphold or keep the flag, and the artist is told with your note. A new appeal notifies the board.',

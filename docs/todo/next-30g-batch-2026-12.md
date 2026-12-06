@@ -13,7 +13,7 @@ folder-picker / release-notes CI (#2289), Join auto-signin e2e (#2278).
 ## A. Auth / e2e / Storybook
 
 1. [x] `e2e-anonymous-queue-journey` — signed-out queue affordance on mock app
-2. [ ] `storybook-authdialog-fi-parity` — fi Join strings asserted after #2278 lands
+2. [x] `storybook-authdialog-fi-parity` — fi Join strings asserted after #2278 lands
 3. [ ] `e2e-governance-admin-deep` — AGM/board beyond route health on admin
 4. [ ] `ci-journey-timings-refresh` — refresh journey timing baselines
 5. [ ] `vitest-isolate-false-leak-hunt` — finish shuffle/isolate leftovers
@@ -22,13 +22,13 @@ folder-picker / release-notes CI (#2289), Join auto-signin e2e (#2278).
 
 6. [x] `home-trending-show-more` — Trending row Show more when API returns >12
 7. [x] `studio-sounds-url-query-genre` — persist search query + genre in URL
-8. [ ] `studio-sounds-url-status-visibility` — persist status/visibility/pinned in URL
+8. [x] `studio-sounds-url-status-visibility` — persist status/visibility/pinned in URL
 9. [x] `venues-list-depth` — search/empty/error polish on VenuesDirectory
-10. [ ] `view-catalog-studio-toggle-chip` — one VIEW-CATALOG FilterChips/toggle gap
+10. [x] `view-catalog-studio-toggle-chip` — one VIEW-CATALOG FilterChips/toggle gap
 
 ## C. Editor / media / desktop
 
-11. [ ] `audio-editor-autosave-regression-test` — lock failed-load / open-no-save
+11. [x] `audio-editor-autosave-regression-test` — lock failed-load / open-no-save
 12. [ ] `desktop-peaks-waveform-embed` — waveform uses stored peaks when present
 13. [ ] `rekordbox-master-db-import-path` — wire fixture parser into import UI
 14. [ ] `storybook-orphan-sweep-batch` — close one Missing states cluster
@@ -37,7 +37,7 @@ folder-picker / release-notes CI (#2289), Join auto-signin e2e (#2278).
 
 15. [ ] `admin-plugin-panel-phase1-ui` — read-only registry list from phase-1 spec
 16. [ ] `tahti-ops-storage-usage-dry-run` — MinIO usage snapshot dry-run command
-17. [ ] `admin-storage-usage-empty-ui` — empty Storage UI when tokens missing (#2287 leftover)
+17. [x] `admin-storage-usage-empty-ui` — empty Storage UI when tokens missing (#2287 leftover)
 18. [ ] `e2e-screenshot-capture-spa` — SPA role screenshot capture path
 19. [ ] `e2e-screenshot-atlas-html` — atlas HTML for SPA captures
 
@@ -46,7 +46,7 @@ folder-picker / release-notes CI (#2289), Join auto-signin e2e (#2278).
 20. [ ] `i18n-web-namespace-split-listen` — split en `web` Listen keys
 21. [ ] `i18n-web-namespace-split-discover-admin` — Discover + Admin split
 22. [ ] `storybook-play-census-ci` — census flake ranking job
-23. [ ] `screen-reader-runbook-extend` — next routes after #2288 batch
+23. [x] `screen-reader-runbook-extend` — next routes after #2288 batch
 
 ## F. Decisions (deferred rows only — no inventing the pick)
 

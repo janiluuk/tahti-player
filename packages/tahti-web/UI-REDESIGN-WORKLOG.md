@@ -1,3 +1,11 @@
+## 2026-12-06 — Next 30g batch 2 (0.0.536)
+
+Studio Tracks URL keeps status / visibility / pinned with search and genre.
+AuthDialog Storybook asserts Finnish Join copy. Admin Storage empty state when
+analytics tokens are missing. Editor open-without-edit regression test.
+Screen-reader runbook covers Join, Sounds filters, channel empty blocks and
+Storage. VIEW-CATALOG FilterChips sweep rows marked done.
+
 ## 2026-12-06 — Next 30g: Studio URL filters, Trending Show more, venues search (0.0.535)
 
 Studio Sounds syncs search/genre to the URL. Trending can Show more past the

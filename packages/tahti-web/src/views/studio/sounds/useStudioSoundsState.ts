@@ -93,10 +93,15 @@ export function useStudioSoundsState() {
   const [bpmMax, setBpmMax] = useState('');
   const [keyFilter, setKeyFilter] = useState('');
   const [yearFilter, setYearFilter] = useState('');
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
-  const [visibilityFilter, setVisibilityFilter] =
-    useState<VisibilityFilter>('ALL');
-  const [pinnedFilter, setPinnedFilter] = useState<PinnedFilter>('ALL');
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>(
+    () => search.status ?? 'ALL',
+  );
+  const [visibilityFilter, setVisibilityFilter] = useState<VisibilityFilter>(
+    () => search.visibility ?? 'ALL',
+  );
+  const [pinnedFilter, setPinnedFilter] = useState<PinnedFilter>(
+    () => search.pinned ?? 'ALL',
+  );
   const [fallbackFilter, setFallbackFilter] = useState<FallbackFilter>('ALL');
   const [facets, setFacets] = useState<{
     genre: Array<{ value: string; count: number }>;
@@ -151,6 +156,18 @@ export function useStudioSoundsState() {
   }, [search.genre]);
 
   useEffect(() => {
+    setStatusFilter(search.status ?? 'ALL');
+  }, [search.status]);
+
+  useEffect(() => {
+    setVisibilityFilter(search.visibility ?? 'ALL');
+  }, [search.visibility]);
+
+  useEffect(() => {
+    setPinnedFilter(search.pinned ?? 'ALL');
+  }, [search.pinned]);
+
+  useEffect(() => {
     const timer = window.setTimeout(() => {
       setDebouncedQuery(query);
     }, SEARCH_DEBOUNCE_MS);
@@ -162,13 +179,19 @@ export function useStudioSoundsState() {
       contentType: contentTypeFilter,
       q: debouncedQuery,
       genre: genreFilter,
+      status: statusFilter,
+      visibility: visibilityFilter,
+      pinned: pinnedFilter,
       folder: search.folder,
       tab: search.tab,
     });
     if (
       next.q === search.q &&
       next.genre === search.genre &&
-      next.contentType === search.contentType
+      next.contentType === search.contentType &&
+      next.status === search.status &&
+      next.visibility === search.visibility &&
+      next.pinned === search.pinned
     ) {
       return;
     }
@@ -181,12 +204,18 @@ export function useStudioSoundsState() {
     contentTypeFilter,
     debouncedQuery,
     genreFilter,
+    statusFilter,
+    visibilityFilter,
+    pinnedFilter,
     navigate,
     search.contentType,
     search.folder,
     search.genre,
+    search.pinned,
     search.q,
+    search.status,
     search.tab,
+    search.visibility,
   ]);
 
   const setContentTypeFilterAndUrl = (next: ContentTypeFilter) => {

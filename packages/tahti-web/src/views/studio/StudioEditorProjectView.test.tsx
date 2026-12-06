@@ -59,4 +59,31 @@ describe('StudioEditorProjectView', () => {
     await new Promise((resolve) => setTimeout(resolve, 700));
     expect(save).not.toHaveBeenCalled();
   });
+
+  it('does not save when a project opens without edits', async () => {
+    useAuthStore.setState({ user: artist, hydrated: true });
+    vi.spyOn(studio, 'fetchEditorProject').mockResolvedValue({
+      data: {
+        id: 'p2',
+        title: 'Quiet open',
+        updatedAt: '2026-12-06',
+        timeline: { version: 1, durationSec: 30, tracks: [] },
+        sources: [],
+      },
+      meta: { source: 'api' },
+    } as unknown as Awaited<ReturnType<typeof studio.fetchEditorProject>>);
+    const save = vi
+      .spyOn(studio, 'updateEditorProject')
+      .mockResolvedValue({ ok: true } as Awaited<
+        ReturnType<typeof studio.updateEditorProject>
+      >);
+    await renderWithRouter(<StudioEditorProjectView id="p2" />, {
+      paths: ['/studio/editor'],
+    });
+    expect(
+      await screen.findByRole('heading', { name: 'Quiet open' }),
+    ).toBeTruthy();
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    expect(save).not.toHaveBeenCalled();
+  });
 });

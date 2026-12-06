@@ -2574,6 +2574,8 @@
     "description": "Space and traffic for our own media servers and Cloudflare R2, refreshed every 5 minutes.",
     "loading": "Loading storage usage…",
     "loadError": "Storage usage couldn’t load.",
+    "tokensMissingTitle": "Usage isn’t available yet",
+    "tokensMissingBody": "Space and traffic for our MinIO servers and Cloudflare R2 show here once the board adds the analytics tokens on the API host. Until then this panel stays empty instead of guessing numbers.",
     "ownServer": "Own server (MinIO)",
     "unreachable": "Can’t reach this server: {{error}}",
     "used": "Used",
