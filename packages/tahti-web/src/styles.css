@@ -342,7 +342,7 @@ body,
 @keyframes tahti-poster-enter-next {
   from {
     opacity: 0;
-    transform: translateX(8%) scale(0.98);
+    transform: translateX(3%) scale(0.99);
   }
   to {
     opacity: 1;
@@ -353,7 +353,7 @@ body,
 @keyframes tahti-poster-enter-previous {
   from {
     opacity: 0;
-    transform: translateX(-8%) scale(0.98);
+    transform: translateX(-3%) scale(0.99);
   }
   to {
     opacity: 1;
@@ -371,11 +371,11 @@ body,
 }
 
 .tahti-poster-enter-next {
-  animation: tahti-poster-enter-next 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: tahti-poster-enter-next 0.45s cubic-bezier(0.25, 0.8, 0.25, 1) both;
 }
 
 .tahti-poster-enter-previous {
-  animation: tahti-poster-enter-previous 0.28s cubic-bezier(0.22, 1, 0.36, 1)
+  animation: tahti-poster-enter-previous 0.45s cubic-bezier(0.25, 0.8, 0.25, 1)
     both;
 }
 
@@ -383,10 +383,24 @@ body,
   animation: tahti-poster-glow-in 0.45s ease-out both;
 }
 
+@keyframes tahti-backdrop-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.tahti-backdrop-fade-in {
+  animation: tahti-backdrop-fade-in 0.7s ease-in-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tahti-poster-enter-next,
   .tahti-poster-enter-previous,
-  .tahti-poster-glow {
+  .tahti-poster-glow,
+  .tahti-backdrop-fade-in {
     animation: none;
   }
 }
