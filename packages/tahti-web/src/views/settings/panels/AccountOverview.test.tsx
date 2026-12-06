@@ -68,6 +68,10 @@ describe('AccountOverview', () => {
       expect(screen.getByRole('button', { name })).toBeTruthy();
     }
     expect(screen.queryByTestId('account-edit-artist-profile')).toBeNull();
+    expect(screen.getByTestId('account-become-artist')).toBeTruthy();
+    expect(
+      screen.getByText('Create a channel to upload and go live.'),
+    ).toBeTruthy();
   });
 
   it('opens the section where a setting is changed', async () => {

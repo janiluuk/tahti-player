@@ -1,28 +1,6 @@
 import type { FetchMeta } from './client';
-import { apiBase } from './http';
 import { failMeta, isForceMock } from './mode';
-
-async function requestJson<T>(
-  path: string,
-): Promise<{ data: T; status: number }> {
-  const res = await fetch(`${apiBase()}${path}`, {
-    credentials: 'include',
-    headers: { Accept: 'application/json' },
-  });
-  if (!res.ok) {
-    let detail = `${path} → ${res.status}`;
-    try {
-      const body = (await res.json()) as { error?: string; message?: string };
-      if (body.error || body.message) {
-        detail = body.error ?? body.message ?? detail;
-      }
-    } catch {
-      // ignore
-    }
-    throw new Error(detail);
-  }
-  return { data: (await res.json()) as T, status: res.status };
-}
+import { requestJson } from './request-json';
 
 export type InsightsPeriod = '7d' | '30d' | 'all';
 

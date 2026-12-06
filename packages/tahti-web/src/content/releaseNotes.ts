@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.533',
+    version: '0.0.534',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Listeners without a channel can become an artist from Settings → Account: one button opens channel setup so uploading and going live are not buried under Studio.',
           'Channel pages skip blocks with nothing in them: no “No releases yet”, no empty playlists and no “No upcoming shows booked” for visitors, and the Tahti ry member badge says Member instead of showing an empty-looking pill.',
           'When channel items have no playable audio, the page falls back to the artist’s profile tracks so a channel with music no longer looks empty.',
           'Joining is just email and password now: you start as a listener, confirm the link we send, and Tahti signs you in as soon as the address is verified — no account-type picker or duplicate password heading on the way in.',

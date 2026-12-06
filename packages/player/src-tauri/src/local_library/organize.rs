@@ -646,6 +646,7 @@ pub async fn undo(pool: &SqlitePool, undo: &OrganizeUndo) -> Result<OrganizeResu
 pub async fn library_organize_pick_destination(
     app: tauri::AppHandle,
 ) -> Result<Option<String>, String> {
+    super::folder_picker::require_desktop_folder_picker()?;
     use tauri_plugin_dialog::DialogExt;
     let picked = tauri::async_runtime::spawn_blocking(move || {
         super::folder_picker::blocking_pick_folder(app.dialog().file())

@@ -26,12 +26,12 @@ hardware-only checks, OAuth provider secrets.
 
 ## B. Auth / signup follow-through
 
-9. [ ] `listener-become-artist-cta` — post-Join / Settings path to create a channel (API channel-on-register follow-up)
+9. [x] `listener-become-artist-cta` — Settings → Account “Become an artist” opens channel setup for listeners
 10. [ ] `signup-membership-story-decision` — DECISIONS: membership pitch after Join (signup-to-first-upload leftover)
-11. [ ] `auth-prefer-tokens-beta-flag` — wire prefer-tokens build flag for beta smoke (auth-refresh-tokens)
+11. [x] `auth-prefer-tokens-beta-flag` — deploy-vimage forwards prefer-tokens / drop-cookie when set; flip still owner go-ahead
 12. [x] `auth-drop-cookie-session-flag-doc` — document cookie cutover flag + rollback
 13. [ ] `e2e-join-auto-signin-journey` — assert verify poll → signed-in landing (extends #2278)
-14. [ ] `raw-fetch-allowlist-shrink` — convert 5–10 allowlisted `fetch(` call sites to api client
+14. [x] `raw-fetch-allowlist-shrink` — 7 API modules use shared `requestJson` (mentions, tokens, gallery, insights, integrations, sound-versions, export-plugins)
 
 ## C. Decisions (write DECISIONS, no product invent)
 
@@ -59,14 +59,14 @@ hardware-only checks, OAuth provider secrets.
 30. [ ] `i18n-web-namespace-split-discover-admin` — Discover + Admin split follow-up
 31. [x] `i18n-fi-channel-empty-parity` — `memberShort` + empty copy already in en/fi (`fix/channel-page-empty-blocks`)
 32. [x] `help-finnish-review-checklist` — printable checklist so native review fits in one pass
-33. [ ] `a11y-skip-link-sweep` — skip-to-content on Listen / Studio / Admin shells
+33. [x] `a11y-skip-link-sweep` — AppShell already mounts SkipToContent for Listen/Studio/Admin; test locks it
 34. [x] `screen-reader-runbook-route-batch` — fill next 5 routes on the SR checklist
 
 ## F. Studio / editor / media
 
 35. [ ] `studio-sounds-type-multiselect-followup` — after #2280: persist filter prefs / URL
 36. [ ] `studio-dj-set-series-style` — owner collection style for DJ sets (yaniho-sets)
-37. [ ] `studio-first-run-channel-create` — first-run card links become-artist when no channel
+37. [x] `studio-first-run-channel-create` — Studio home CTA + Settings become-artist cover no-channel; FirstRunCard stays post-channel
 38. [ ] `audio-editor-autosave-regression-test` — lock #2281 failed-load / open-no-save behaviour
 39. [ ] `desktop-peaks-waveform-embed` — embed stored peaks in desktop waveform (next-40)
 40. [ ] `share-link-audit-log-api` — per-share audit (FEATURES sound share links leftover; org)
@@ -76,13 +76,13 @@ hardware-only checks, OAuth provider secrets.
 41. [ ] `admin-storage-usage-api-stub` — `GET /api/admin/storage/usage` shape + empty UI when tokens missing (leaf admin-storage-traffic-usage)
 42. [ ] `admin-plugin-panel-phase1-ui` — read-only registry list from phase-1 spec (50e)
 43. [ ] `tahti-ops-storage-usage-dry-run` — wrap MinIO prometheus snapshot script (no prod apply)
-44. [ ] `release-notes-lint-ci` — run releaseNotes lint in CI (50e script → required)
-45. [x] `bundle-budget-lazy-motion-report` — report LazyMotion / motion chunk in budget output
+44. [x] `release-notes-lint-ci` — `lint:release-notes` script + CI “Release notes shape” step
+45. [x] `bundle-budget-lazy-motion-report` — already in `check-bundle-budget.mjs` (confirm + keep)
 
 ## H. Desktop / Android
 
-46. [x] `android-desktop-only-gates-verify` — #2283 gates folder pickers / desktop-only cmds behind `cfg(not(android|ios))`; remaining: release keystore (`android-apk-keystore-run`), user-facing folder-picker copy (slice 47)
-47. [ ] `android-folder-picker-copy` — user-facing copy when a desktop-only picker is gated
+46. [x] `android-desktop-only-gates-verify` — #2283 on master; folder-picker copy in slice 47
+47. [x] `android-folder-picker-copy` — mobile folder pick returns `FOLDER_PICKER_DESKTOP_ONLY`; Library toast uses i18n copy
 48. [x] `library-queue-devtools-harness-doc` — how to capture the desktop DevTools trace (leaf leftover)
 49. [ ] `rekordbox-master-db-import-path` — wire fixture parser into import UI (after 50e parser)
 
