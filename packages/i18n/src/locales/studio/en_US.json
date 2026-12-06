@@ -2093,5 +2093,29 @@
     "episodeScheduled": "Scheduled",
     "episodeLive": "Live",
     "episodeDraft": "Draft"
+  },
+  "studioShows": {
+    "title": "Shows",
+    "newShow": "New show",
+    "loading": "Loading…",
+    "loadError": "Could not load your shows",
+    "emptyTitle": "No shows yet",
+    "emptyDescription": "Create one to start numbering episodes.",
+    "createTitle": "New show",
+    "createDescription": "Episodes inherit description, cover, and the next episode number.",
+    "showTitle": "Show title",
+    "description": "Description",
+    "descriptionPlaceholder": "Copied to every new episode",
+    "recordDefault": "Record broadcasts by default",
+    "recordDefaultHint": "New broadcasts for this show will start with recording enabled.",
+    "modeAria": "Show mode",
+    "modeSeries": "Continuing series",
+    "modeSingle": "Single show",
+    "lengthAria": "Episode length",
+    "oneHour": "1 hour",
+    "twoHours": "2 hours",
+    "creating": "Creating…",
+    "createShow": "Create show",
+    "searchPlaceholder": "Search shows"
   }
 }

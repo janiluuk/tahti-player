@@ -2093,5 +2093,29 @@
     "episodeScheduled": "Ajastettu",
     "episodeLive": "Livenä",
     "episodeDraft": "Luonnos"
+  },
+  "studioShows": {
+    "title": "Ohjelmat",
+    "newShow": "Uusi ohjelma",
+    "loading": "Ladataan…",
+    "loadError": "Ohjelmia ei voitu ladata",
+    "emptyTitle": "Ei ohjelmia vielä",
+    "emptyDescription": "Luo yksi aloittaaksesi jaksojen numeroinnin.",
+    "createTitle": "Uusi ohjelma",
+    "createDescription": "Jaksot perivät kuvauksen, kannen ja seuraavan jaksonumeron.",
+    "showTitle": "Ohjelman nimi",
+    "description": "Kuvaus",
+    "descriptionPlaceholder": "Kopioidaan jokaiseen uuteen jaksoon",
+    "recordDefault": "Tallenna lähetykset oletuksena",
+    "recordDefaultHint": "Tämän ohjelman uudet lähetykset alkavat tallennus päällä.",
+    "modeAria": "Ohjelman tyyppi",
+    "modeSeries": "Jatkuva sarja",
+    "modeSingle": "Yksittäinen ohjelma",
+    "lengthAria": "Jakson pituus",
+    "oneHour": "1 tunti",
+    "twoHours": "2 tuntia",
+    "creating": "Luodaan…",
+    "createShow": "Luo ohjelma",
+    "searchPlaceholder": "Hae ohjelmia"
   }
 }
