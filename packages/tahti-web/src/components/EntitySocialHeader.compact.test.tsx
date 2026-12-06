@@ -33,7 +33,31 @@ describe('EntitySocialHeader compactOnPhone', () => {
     );
     expect(
       screen.getByRole('heading', { level: 1, name: 'Aurora' }),
-    ).toHaveClass('max-sm:text-2xl');
+    ).toHaveClass('text-xl');
+  });
+
+  it('puts a header with artwork on the theme surface with a larger cover and smaller title', () => {
+    render(
+      <EntitySocialHeader
+        title="Aurora"
+        imageUrl="https://example.com/a.png"
+      />,
+    );
+
+    const header = screen.getByTestId('entity-social-header');
+    expect(header).toHaveClass('bg-background-secondary', 'text-foreground');
+    expect(header).not.toHaveClass('bg-primary');
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Aurora' }),
+    ).toHaveClass('text-xl', 'sm:text-2xl');
+  });
+
+  it('keeps the primary fill when there is no artwork', () => {
+    render(<EntitySocialHeader title="Aurora" />);
+
+    expect(screen.getByTestId('entity-social-header')).toHaveClass(
+      'bg-primary',
+    );
   });
 
   it('leaves the phone layout alone by default', () => {

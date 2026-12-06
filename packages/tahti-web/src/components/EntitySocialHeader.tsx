@@ -28,6 +28,7 @@ import {
   schemeControlCssVars,
   type LooseColorScheme,
 } from '../lib/colorScheme';
+import { useDominantColor } from '../lib/useDominantColor';
 import { videoEffectFromJson } from '../lib/videoEffects';
 import { BackdropVideo } from './BackdropVideo';
 import { ChannelVisualizer } from './ChannelVisualizer';
@@ -116,7 +117,8 @@ export type EntitySocialHeaderProps = {
   colorScheme?: LooseColorScheme;
   /** Keeps the card on the theme surface with theme text (ignores
    * `colorScheme`); `rgb`, e.g. the cover's dominant colour, only adds a
-   * soft low-alpha wash, never a solid fill. */
+   * soft low-alpha wash, never a solid fill. Without it, a header with no
+   * colour scheme or designed backdrop derives the wash from `imageUrl`. */
   ambient?: { rgb: Rgb | null };
   onImageClick?: () => void;
   /** When set alongside `imageUrl`, a hover-reveal X badge clears the image. */
@@ -146,7 +148,9 @@ const primaryFillControls =
 
 /**
  * Entity header for artist / channel / collection pages. Uses the channel
- * color scheme when provided; otherwise falls back to theme `bg-primary`.
+ * color scheme when provided; otherwise sits on the theme surface with a soft
+ * wash of the artwork's colour and a larger cover (theme `bg-primary` only
+ * when there is no artwork at all).
  * Channel Designer header styles (gradient / solid / video) paint the card
  * backdrop the same way the channel hero does.
  */
@@ -185,12 +189,26 @@ export function EntitySocialHeader({
 }: EntitySocialHeaderProps) {
   const { t } = useTranslation('web');
   const [imageFocused, setImageFocused] = useState(false);
-  const themed = Boolean(ambient);
-  const scheme =
-    colorScheme && !themed ? normalizeColorScheme(colorScheme) : null;
   const mediaUrl = videoBackgroundUrl ?? backdropUrl;
   const showVideo =
     headerStyle === 'VIDEO_LOOP' && isValidHeaderBackdropUrl(mediaUrl);
+  const designedScheme =
+    !ambient && colorScheme ? normalizeColorScheme(colorScheme) : null;
+  const designedBackdrop =
+    showVideo ||
+    (headerStyle === 'SOLID' && Boolean(designedScheme)) ||
+    headerStyle === 'GRADIENT';
+  const artworkAmbient = !ambient && !designedScheme && !designedBackdrop;
+  const artworkRgb = useDominantColor(
+    artworkAmbient ? (imageUrl ?? backdropUrl ?? null) : null,
+  );
+  const effectiveAmbient =
+    ambient ??
+    (artworkAmbient && (imageUrl || backdropUrl)
+      ? { rgb: artworkRgb }
+      : undefined);
+  const themed = Boolean(effectiveAmbient);
+  const scheme = themed ? null : designedScheme;
   const mediaIsImage =
     isHeaderImageUrl(mediaUrl) || isImageBackdropUrl(mediaUrl);
   const youtubeSrc = showVideo ? youtubeEmbedUrl(mediaUrl, true) : null;
@@ -208,9 +226,13 @@ export function EntitySocialHeader({
   const showVisualizer =
     !hasDesignedBackdrop && !imageBackdrop && Boolean(visualizerPreset);
   const activeStats = stats.filter((stat) => stat.value > 0);
-  const imageSize = compactOnPhone
-    ? 'size-24 min-w-24 max-sm:size-16 max-sm:min-w-16'
-    : 'size-24 min-w-24';
+  const imageSize = themed
+    ? compactOnPhone
+      ? 'size-32 min-w-32 sm:size-40 sm:min-w-40 max-sm:size-24 max-sm:min-w-24'
+      : 'size-32 min-w-32 sm:size-40 sm:min-w-40'
+    : compactOnPhone
+      ? 'size-24 min-w-24 max-sm:size-16 max-sm:min-w-16'
+      : 'size-24 min-w-24';
   const schemeStyle: CSSProperties | undefined = scheme
     ? ({
         ...colorSchemeCssVars(scheme),
@@ -318,11 +340,11 @@ export function EntitySocialHeader({
         )}
         style={scrimStyle}
       />
-      {ambient?.rgb ? (
+      {effectiveAmbient?.rgb ? (
         <div
           data-testid="entity-social-header-wash"
           className="pointer-events-none absolute inset-0 -z-10"
-          style={{ backgroundImage: coverWash(ambient.rgb) }}
+          style={{ backgroundImage: coverWash(effectiveAmbient.rgb) }}
           aria-hidden
         />
       ) : null}
@@ -492,8 +514,9 @@ export function EntitySocialHeader({
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <h1
               className={cn(
-                'font-heading text-3xl font-extrabold tracking-tight',
-                compactOnPhone && 'max-sm:text-2xl',
+                'font-heading font-extrabold tracking-tight',
+                themed ? 'text-xl sm:text-2xl' : 'text-3xl',
+                compactOnPhone && !themed && 'max-sm:text-2xl',
               )}
             >
               {title}

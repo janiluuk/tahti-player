@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Track, release, show, venue and playlist pages no longer sit on a loud flat colour block: the header blends into the page with a soft tint taken from the artwork, a bigger cover and easier-to-read text, in every theme including dark Tahti.',
           'The Help hub has a Send feedback button at the top, so a question or idea for the board is one tap away instead of buried in a guide.',
           'Finnish news on Listen now says “Mitä täällä tapahtuu?”, and the open-doors post has a proper cover; a new post invites governing members.',
           'Coming-up event posters slide to the next one after twenty quiet seconds, so the banner keeps moving without you poking it.',
