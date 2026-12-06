@@ -423,3 +423,15 @@ body,
     animation: none;
   }
 }
+
+.tahti-event-map-pin {
+  stroke: var(--primary);
+  stroke-width: 2;
+  fill: var(--primary);
+  fill-opacity: 0.45;
+}
+
+.tahti-event-map-pin-selected {
+  stroke-width: 4;
+  fill-opacity: 0.8;
+}

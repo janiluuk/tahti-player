@@ -1,0 +1,160 @@
+import 'leaflet/dist/leaflet.css';
+
+import L from 'leaflet';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+
+import { useTranslation } from '@tahti-player/i18n';
+import { Button } from '@tahti-player/ui';
+
+import type { CalendarEvent } from '../../api/event-calendar';
+import {
+  groupEventsByPlace,
+  type EventPlaceGroup,
+} from '../../lib/eventPlaces';
+import { EventBrowseRow } from './EventBrowseRow';
+
+const FINLAND_BOUNDS: L.LatLngBoundsExpression = [
+  [59.7, 19.5],
+  [70.1, 31.6],
+];
+
+function markerRadius(count: number) {
+  return Math.min(26, 9 + Math.sqrt(count) * 4);
+}
+
+/** Events on a street map, one pin per town sized by its event count;
+ * picking a pin lists that town's events under the map. Tiles come from
+ * OpenStreetMap, so the map only loads when this view is opened. */
+export function EventMap<T extends CalendarEvent>({
+  events,
+  renderEvent,
+}: {
+  events: T[];
+  renderEvent: (event: T) => ReactNode;
+}) {
+  const { t } = useTranslation(['web', 'discover']);
+  const container = useRef<HTMLDivElement>(null);
+  const map = useRef<L.Map | null>(null);
+  const layer = useRef<L.LayerGroup | null>(null);
+  const { groups, unplaced } = useMemo(
+    () => groupEventsByPlace(events),
+    [events],
+  );
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const selected =
+    groups.find((group) => group.key === selectedKey) ?? groups[0] ?? null;
+
+  useEffect(() => {
+    if (!container.current) {
+      return;
+    }
+    const created = L.map(container.current, {
+      scrollWheelZoom: false,
+      attributionControl: true,
+    });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(created);
+    created.fitBounds(FINLAND_BOUNDS);
+    layer.current = L.layerGroup().addTo(created);
+    map.current = created;
+    return () => {
+      created.remove();
+      map.current = null;
+      layer.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const target = layer.current;
+    const current = map.current;
+    if (!target || !current) {
+      return;
+    }
+    target.clearLayers();
+    for (const group of groups) {
+      const marker = L.circleMarker(group.at, {
+        radius: markerRadius(group.events.length),
+        className:
+          group.key === selected?.key
+            ? 'tahti-event-map-pin tahti-event-map-pin-selected'
+            : 'tahti-event-map-pin',
+      })
+        .bindTooltip(
+          t('discover:eventMap.pin', {
+            place: group.name,
+            count: group.events.length,
+          }),
+        )
+        .on('click', () => setSelectedKey(group.key));
+      marker.addTo(target);
+    }
+    if (groups.length > 0 && !selectedKey) {
+      const bounds = L.latLngBounds(groups.map((group) => group.at));
+      current.fitBounds(bounds.pad(0.3), { maxZoom: 11 });
+    }
+  }, [groups, selected?.key, selectedKey, t]);
+
+  return (
+    <section className="flex flex-col gap-4" data-testid="event-map">
+      <div
+        ref={container}
+        role="region"
+        aria-label={t('discover:eventMap.label')}
+        className="border-border z-0 h-[min(60vh,30rem)] w-full overflow-hidden rounded-xl border"
+      />
+      {groups.length > 0 ? (
+        <div
+          className="flex flex-wrap gap-2"
+          role="group"
+          aria-label={t('discover:eventMap.places')}
+        >
+          {groups.map((group: EventPlaceGroup) => (
+            <Button
+              key={group.key}
+              size="sm"
+              variant={group.key === selected?.key ? 'primary' : 'secondary'}
+              aria-pressed={group.key === selected?.key}
+              data-testid="event-map-place"
+              onClick={() => {
+                setSelectedKey(group.key);
+                map.current?.flyTo(group.at, 12, { duration: 0.6 });
+              }}
+            >
+              {t('discover:eventMap.pin', {
+                place: group.name,
+                count: group.events.length,
+              })}
+            </Button>
+          ))}
+        </div>
+      ) : null}
+      {unplaced > 0 ? (
+        <p
+          className="text-foreground-secondary text-xs"
+          data-testid="event-map-unplaced"
+        >
+          {t('discover:eventMap.unplaced', { count: unplaced })}
+        </p>
+      ) : null}
+      {selected ? (
+        <EventBrowseRow events={selected.events}>
+          <ul
+            data-testid="event-map-list"
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {(selected.events as T[]).map((event) => (
+              <li key={event.id} className="min-w-0">
+                {renderEvent(event)}
+              </li>
+            ))}
+          </ul>
+        </EventBrowseRow>
+      ) : null}
+    </section>
+  );
+}
+
+export default EventMap;

@@ -1,4 +1,9 @@
-import { CalendarDaysIcon, LayoutGridIcon, SearchIcon } from 'lucide-react';
+import {
+  CalendarDaysIcon,
+  LayoutGridIcon,
+  MapIcon,
+  SearchIcon,
+} from 'lucide-react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Input, SegmentedControl, Select, Toggle } from '@tahti-player/ui';
@@ -85,6 +90,11 @@ export function DiscoverEventsFilterBar({
               id: 'calendar',
               label: t('discover:discoverEventsFilters.viewCalendar'),
               icon: <CalendarDaysIcon size={15} />,
+            },
+            {
+              id: 'map',
+              label: t('discover:discoverEventsFilters.viewMap'),
+              icon: <MapIcon size={15} />,
             },
           ]}
         />

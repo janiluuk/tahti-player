@@ -108,7 +108,8 @@
     "hostedListings": "Kaupunkien tapahtumat",
     "region": "Maakunta",
     "allRegions": "Koko Suomi",
-    "rangeToday": "Tänään"
+    "rangeToday": "Tänään",
+    "viewMap": "Kartta"
   },
   "discoverParties": {
     "startParty": "Järjestä bileet",
@@ -170,5 +171,14 @@
     "kainuu": "Kainuu",
     "lappi": "Lappi",
     "ahvenanmaa": "Ahvenanmaa"
+  },
+  "eventMap": {
+    "label": "Tapahtumakartta",
+    "places": "Paikkakunnat, joilla on tapahtumia",
+    "pin_one": "{{place}}: {{count}} tapahtuma",
+    "pin_other": "{{place}}: {{count}} tapahtumaa",
+    "unplaced_one": "{{count}} tapahtumalla ei ole tunnettua paikkakuntaa, joten se ei näy kartalla.",
+    "unplaced_other": "{{count}} tapahtumalla ei ole tunnettua paikkakuntaa, joten ne eivät näy kartalla.",
+    "loading": "Ladataan karttaa…"
   }
 }

@@ -9,7 +9,7 @@ import {
 
 export type EventsRange =
   'upcoming' | 'today' | 'week' | 'month' | 'next3months';
-export type EventsView = 'list' | 'calendar';
+export type EventsView = 'list' | 'calendar' | 'map';
 
 export type EventsFilters = {
   range: EventsRange;
@@ -31,7 +31,7 @@ export type EventsSearch = {
   city?: string;
   venue?: string;
   q?: string;
-  view?: 'calendar';
+  view?: 'calendar' | 'map';
   hosted?: Exclude<EventsHosted, 'all'>;
 };
 
@@ -84,8 +84,8 @@ export function parseEventsSearch(search: Record<string, unknown>) {
   if (q) {
     out.q = q;
   }
-  if (search.view === 'calendar') {
-    out.view = 'calendar';
+  if (search.view === 'calendar' || search.view === 'map') {
+    out.view = search.view;
   }
   if (search.hosted === 'artists' || search.hosted === 'listings') {
     out.hosted = search.hosted;
