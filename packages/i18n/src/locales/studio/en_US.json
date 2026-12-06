@@ -1918,5 +1918,18 @@
   "gallerySectionBatch32": {
     "chooseImages": "Choose images",
     "readyToUpload": "Ready to upload"
+  },
+  "profileHeader": {
+    "label": "Profile picture and backdrop",
+    "changeBackdrop": "Change backdrop",
+    "changeProfilePicture": "Change profile picture",
+    "removeProfilePicture": "Remove profile picture",
+    "removeProfilePictureDescription": "Your avatar color or the default artwork shows instead.",
+    "remove": "Remove"
+  },
+  "profilePicture": {
+    "jpegPngWebpOrGif": "JPEG, PNG, WebP, or GIF. An animated GIF shows its first frame and plays when someone hovers it. The original is kept for full-size use.",
+    "theAvatarColourShowsOnly": "The avatar color shows only when there is no profile picture.",
+    "profilePicture": "Profile picture"
   }
 }

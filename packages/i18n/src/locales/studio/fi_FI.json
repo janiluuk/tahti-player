@@ -1918,5 +1918,18 @@
   "gallerySectionBatch32": {
     "chooseImages": "Valitse kuvat",
     "readyToUpload": "Valmiina ladattavaksi"
+  },
+  "profileHeader": {
+    "label": "Profiilikuva ja taustakuva",
+    "changeBackdrop": "Vaihda taustakuva",
+    "changeProfilePicture": "Vaihda profiilikuva",
+    "removeProfilePicture": "Poista profiilikuva",
+    "removeProfilePictureDescription": "Tilalla näkyy avatarin väri tai oletuskuva.",
+    "remove": "Poista"
+  },
+  "profilePicture": {
+    "jpegPngWebpOrGif": "JPEG, PNG, WebP tai GIF. Animoidusta GIFistä näkyy ensimmäinen kuva, ja se toistuu, kun osoitin viedään sen päälle. Alkuperäinen säilytetään täysikokoista käyttöä varten.",
+    "theAvatarColourShowsOnly": "Avatarin väri näkyy vain, kun profiilikuvaa ei ole.",
+    "profilePicture": "Profiilikuva"
   }
 }

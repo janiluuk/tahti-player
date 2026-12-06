@@ -5264,11 +5264,6 @@
       "whatIsBeingCorrected": "What is being corrected",
       "correctTheCountToo": "Correct the count too"
     },
-    "profilePicture": {
-      "jpegPngWebpOrGif": "JPEG, PNG, WebP, or GIF. An animated GIF shows its first frame and plays when someone hovers it. The original is kept for full-size use.",
-      "theAvatarColourShowsOnly": "The avatar color shows only when there is no profile picture.",
-      "profilePicture": "Profile picture"
-    },
     "channelSetup": {
       "designYourChannel": "Design your channel",
       "chooseTheLookForYour": "Choose the look for your new channel. You can fine-tune it later from the public channel page.",
@@ -5467,14 +5462,6 @@
       "backToListen": "Back to Listen",
       "somethingWentWrong": "Something went wrong",
       "thisPageHitAnUnexpected": "This page hit an unexpected error. Try again, or go back to Listen."
-    },
-    "profileHeader": {
-      "label": "Profile picture and backdrop",
-      "changeBackdrop": "Change backdrop",
-      "changeProfilePicture": "Change profile picture",
-      "removeProfilePicture": "Remove profile picture",
-      "removeProfilePictureDescription": "Your avatar color or the default artwork shows instead.",
-      "remove": "Remove"
     },
     "profileBackdropSection": {
       "removeBackdrop": "Remove backdrop",

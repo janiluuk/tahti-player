@@ -5264,11 +5264,6 @@
       "whatIsBeingCorrected": "Mitä korjataan",
       "correctTheCountToo": "Korjaa myös ääniluku"
     },
-    "profilePicture": {
-      "jpegPngWebpOrGif": "JPEG, PNG, WebP tai GIF. Animoidusta GIFistä näkyy ensimmäinen kuva, ja se toistuu, kun osoitin viedään sen päälle. Alkuperäinen säilytetään täysikokoista käyttöä varten.",
-      "theAvatarColourShowsOnly": "Avatarin väri näkyy vain, kun profiilikuvaa ei ole.",
-      "profilePicture": "Profiilikuva"
-    },
     "channelSetup": {
       "designYourChannel": "Suunnittele kanavasi",
       "chooseTheLookForYour": "Valitse uuden kanavasi ulkoasu. Voit hioa sitä myöhemmin julkiselta kanavasivulta.",
@@ -5467,14 +5462,6 @@
       "backToListen": "Takaisin Kuuntele-sivulle",
       "somethingWentWrong": "Jokin meni vikaan",
       "thisPageHitAnUnexpected": "Sivulla tapahtui odottamaton virhe. Yritä uudelleen tai palaa Kuuntele-sivulle."
-    },
-    "profileHeader": {
-      "label": "Profiilikuva ja taustakuva",
-      "changeBackdrop": "Vaihda taustakuva",
-      "changeProfilePicture": "Vaihda profiilikuva",
-      "removeProfilePicture": "Poista profiilikuva",
-      "removeProfilePictureDescription": "Tilalla näkyy avatarin väri tai oletuskuva.",
-      "remove": "Poista"
     },
     "profileBackdropSection": {
       "removeBackdrop": "Poista taustakuva",

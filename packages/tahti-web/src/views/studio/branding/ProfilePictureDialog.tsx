@@ -44,7 +44,7 @@ export function ProfilePictureDialog({
   onAvatarThemeChange: (theme: AvatarTheme | null) => void;
   onRemove: () => Promise<boolean>;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [fetching, setFetching] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [removing, setRemoving] = useState(false);
@@ -105,7 +105,7 @@ export function ProfilePictureDialog({
       <CoverArtPickerDialog
         isOpen={showPicker}
         onClose={close}
-        label={t('profilePicture.profilePicture')}
+        label={t('studio:profilePicture.profilePicture')}
         value={avatarUrl}
         upload={uploadAvatar}
         accept={AVATAR_UPLOAD_ACCEPT}
@@ -116,7 +116,7 @@ export function ProfilePictureDialog({
         extra={
           <div className="border-border flex flex-col gap-4 border-t pt-4">
             <p className="text-foreground-secondary text-xs">
-              {t('profilePicture.jpegPngWebpOrGif')}
+              {t('studio:profilePicture.jpegPngWebpOrGif')}
             </p>
             <ImageUrlForm
               busy={fetching}
@@ -135,7 +135,7 @@ export function ProfilePictureDialog({
                   className="text-foreground-secondary text-xs"
                   data-testid="avatar-theme-hint"
                 >
-                  {t('profilePicture.theAvatarColourShowsOnly')}
+                  {t('studio:profilePicture.theAvatarColourShowsOnly')}
                 </p>
                 <Button
                   variant="secondary"
@@ -146,7 +146,7 @@ export function ProfilePictureDialog({
                     setConfirmRemove(true);
                   }}
                 >
-                  {t('profileHeader.removeProfilePicture')}
+                  {t('studio:profileHeader.removeProfilePicture')}
                 </Button>
               </>
             ) : (
@@ -161,9 +161,9 @@ export function ProfilePictureDialog({
       <ConfirmDialog
         destructive
         isOpen={confirmRemove}
-        title={t('profileHeader.removeProfilePicture')}
-        description={t('profileHeader.removeProfilePictureDescription')}
-        confirmLabel={t('profileHeader.remove')}
+        title={t('studio:profileHeader.removeProfilePicture')}
+        description={t('studio:profileHeader.removeProfilePictureDescription')}
+        confirmLabel={t('studio:profileHeader.remove')}
         onCancel={() => setConfirmRemove(false)}
         onConfirm={() => {
           if (removing) {
