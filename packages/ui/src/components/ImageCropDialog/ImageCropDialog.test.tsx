@@ -1,7 +1,9 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { expectFocusReturns } from '../../test/focusReturn';
 import {
   applyGesture,
   clampRect,
@@ -155,6 +157,41 @@ describe('ImageCropDialog behaviour', () => {
   beforeEach(() => {
     URL.createObjectURL = vi.fn(() => 'blob:banner');
     URL.revokeObjectURL = vi.fn();
+  });
+
+  it('returns focus to the opener on close', async () => {
+    const user = userEvent.setup();
+    const onCancel = vi.fn();
+    function Harness() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>
+            Open crop
+          </button>
+          <ImageCropDialog
+            isOpen={open}
+            file={file}
+            aspect={3}
+            maxOutputSize={1800}
+            labels={labels}
+            onCancel={() => {
+              onCancel();
+              setOpen(false);
+            }}
+            onCrop={vi.fn()}
+          />
+        </>
+      );
+    }
+    render(<Harness />);
+    const opener = screen.getByRole('button', { name: 'Open crop' });
+    await user.click(opener);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    await expectFocusReturns(opener, async () => {
+      await user.keyboard('{Escape}');
+    });
+    expect(onCancel).toHaveBeenCalled();
   });
 
   it('dims the corners for a round crop once the image loads', () => {

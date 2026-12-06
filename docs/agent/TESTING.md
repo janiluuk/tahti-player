@@ -159,6 +159,22 @@ waits on a `lazy()` chunk needs a longer `timeout` than the default second:
 after the per-file `vi.resetModules()` the chunk is evaluated again, which can
 take longer on a loaded machine.
 
+### Library / desktop perf harnesses (Vitest)
+
+These are unit harnesses (not Playwright journeys) so they stay out of the
+e2e use-case shard set:
+
+```bash
+# 5k virtualized queue: mounted-row bound + synthetic frame intervals
+pnpm --filter @tahti-player/ui test -- src/components/QueuePanel/QueuePanel.perf.test.tsx
+
+# Virtualized LocalLibraryBrowse facet scroll (release-style lists)
+pnpm --filter @tahti-player/tahti-web test -- src/components/LocalLibraryBrowse.perf.test.tsx
+```
+
+Related coverage: `QueuePanel.virtual.test.tsx` (5k mount bound) and Storybook
+`QueuePanel` → `LongQueue5000` (manual scroll / drag play).
+
 ### Storybook play tests (headless Chromium)
 
 The Storybook Vitest project can drop its browser connection after many story

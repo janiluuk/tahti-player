@@ -1,3 +1,25 @@
+## 2026-12-06 — Next 50e shippable A slices (partial fold)
+
+Mock e2e 10–16, reduced-motion + dialog focus-return, radio URL cleanup,
+FirstRun checklist, bundle/DOM guards, queue + release scroll harnesses,
+Rekordbox master.db fixture, AuthSession wake/offline, tahti-ops
+prod-readiness / mail-dns / beta-cleanup / registry theme-pr dry-run, admin
+plugin phase-1 spec. Batch map stays partial for decisions/org/live leftovers.
+CI isolate:false watch and SEO canonical host folded earlier the same day.
+
+## 2026-12-06 — CI isolate:false watch closed (fold)
+
+From `ci-isolate-false-watch.md`. Shuffle hunt fixed five order-dependent
+tests (`pnpm test:shuffle`); `tahti-ops check ci-master` on 2026-12-06 showed
+no tahti-web vitest shard leaks in the last ten master runs (failures were
+Storybook plays / player build). Done-when met.
+
+## 2026-12-06 — SEO canonical host closed (fold)
+
+From `seo-canonical-host.md`. Apex host, OG image, per-route canonical,
+twitter/robots hygiene, and org OG image fixes (tahti-org#1159) all shipped;
+`APP_URL` apex verified 2026-12-03. Nothing left open in the file.
+
 ## 2026-12-04 — Group cover crop/upload (fold)
 
 From `group-cover-uploader.md`. Studio group create + settings use
@@ -7158,3 +7180,16 @@ Cross-repo batch (tahti-org#1180 + #1181, tahti-player#2244; map in `docs/todo/n
 ## 2026-12-05 — Listen playlist pick: no dead ends (0.0.521)
 
 Follow-up to #2252 after the user reported that adding the widget led to a form going nowhere. Found in the mock app and by reading the OAuth returns: signed out, still loading, a connected account with no playlists, or connect unavailable all left only a collapsed "Or paste a link" and Cancel; `/listen` redirected to `/` and dropped `?spotify=connected`, so the Spotify connect never reopened the dialog; the SoundCloud callback lands on the Studio import page (`/dashboard/upload/import/soundcloud` → plugin store); `?spotify=error|login` and `?sc=error` were ignored. Now the paste field opens whenever there is no list to tap (with a sign-in link, a loading line or a "no playlists" line), `/listen` keeps its query, a connect started from Listen marks sessionStorage (`lib/listenConnectReturn.ts`) so the SoundCloud callback returns to Listen, and a failed connect reopens the dialog with the reason. `listen-playlist-pick-seamless` folded here.
+
+## 2026-12-06 — Next 50e: public-page axe, Help Finnish parity, screen-reader runbook, resend-verify journey
+
+Slice 28: `e2e/a11y-axe-public.spec.ts` scans the artist page, track, release, event, party and release embed at desktop and phone, signed out and as a listener, excluding only the SoundCloud profile iframe the app cannot change. It found three label-in-name mismatches, fixed in place: icon-only tab names no longer wrap the count in brackets (`Tabs`), the followed artist button reads "Following {name}" (`actions.followingArtist`, en and fi), and the track row like button reads "Like {title}, {count} likes" (`ambientTrackRow.likeTrack*`/`unlikeTrack*`, en and fi). Slice 32: `packages/i18n/src/helpParity.test.ts` fails when a `web.help*`, `web.routes-help*` or `forArtists` key in English has no Finnish value or loses an interpolation placeholder. Slice 31: `packages/tahti-web/docs/SCREEN-READER-RUNBOOK.md`, a per-route VoiceOver/NVDA checklist for a one-hour pass, linked from `screen-reader-pass.md` (still blocked on a human run). Slice 9: `e2e/use-cases-signup-resend-verify.spec.ts` covers the blocked login (403) Resend, a code typed by hand on `/verify` (expired then valid), and an expired link leading to the Resend form and a working new link.
+
+## 2026-12-06 — Next 50e: signup steps retired, release-notes and view-catalog tests, master CI summary
+
+Four slices of `docs/todo/next-50e-batch-2026-12.md`, docs, tests and ops only. `signup-guided-steps-retire`: the open checklist lines for guided `/signup/profile` and `/signup/broadcast` steps left `FEATURES.md` and `FEATURES-REMAINING.md` (join and checkout already cover them, now listed under Consolidated on purpose). `release-notes-lint`: `releaseNotes.test.ts` checks entries newest first, known section ids, and that the newest `version` equals the tahti-web package version. `view-catalog-drift-test`: `router/viewCatalog.test.ts` fails when a route in `docs/VIEW-CATALOG.md` is not in the router, or a router path is neither catalogued nor named in its uncatalogued list. `ci-master-runs-health-script`: `tahti-ops check ci-master` summarizes the last master CI runs and each red run's failing jobs via `gh`; `ci-isolate-false-watch.md` points at it.
+
+## 2026-12-06 — Next 50e: raw-fetch allowlist
+
+`pnpm --filter @tahti-player/tahti-web check:raw-fetch` fails when a new `fetch(` appears outside `scripts/raw-fetch-allowlist.txt` (59 existing sites). CI runs the same check next to `check:api-routes`.
+

@@ -57,6 +57,10 @@ pnpm tahti-ops stack smoke
 
 # local CI gate
 pnpm tahti-ops check ci --dry-run
+pnpm tahti-ops check ci-master              # last 10 master CI runs, failing jobs (needs gh auth; --limit, --strict)
+pnpm tahti-ops check prod-readiness         # one report: minio-cors/dr, APP_URL apex, hCaptcha, CSRF, DKIM
+pnpm tahti-ops check mail-dns               # DKIM CNAME targets (Mailgun vs apex SPF); DNS fix is owner
+pnpm tahti-ops content beta-cleanup         # list test-release candidates to unpublish (dry-run only)
 
 # one-time production initialization
 pnpm tahti-ops init secrets
@@ -105,10 +109,14 @@ pnpm tahti-ops release meta [github]
 
 # production checks (read-only, Swarm manager) and repo guards
 pnpm tahti-ops check prod|mixcloud|revelator|distribution
+pnpm tahti-ops check prod-readiness
+pnpm tahti-ops check mail-dns [--domain tahti.live]
 pnpm tahti-ops check tor [--sync]
 pnpm tahti-ops check minio-dr [--strict]
 pnpm tahti-ops check minio-cors
+pnpm tahti-ops check app-url [<stack.env>]
 pnpm tahti-ops check design [routes]
+pnpm tahti-ops content beta-cleanup [--limit 50] [--api-base https://api.tahti.live]
 
 # load tests, Docker disk, first-time setup
 pnpm tahti-ops load channel <manifest-url> 25 4
@@ -150,8 +158,12 @@ Progress lines go to stderr (`→` / `✓` / `✗`); script stdout is unchanged.
 | `pre-destructive-db-snapshot.sh` | `pnpm tahti-ops backup snapshot` |
 | `next-release-tag.sh` / `release-changelog.sh` / `release-meta.sh` | `pnpm tahti-ops release tag` / `changelog` / `meta` |
 | `check-prod-readiness.sh`, `check-{mixcloud,revelator,distribution}-prod.sh` | `pnpm tahti-ops check prod\|mixcloud\|revelator\|distribution` |
+| (minio + app-url + hCaptcha + CSRF + mail-dns report) | `pnpm tahti-ops check prod-readiness` |
+| (DKIM CNAME resolve for apex selectors) | `pnpm tahti-ops check mail-dns` |
+| (latest releases title filter; no unpublish) | `pnpm tahti-ops content beta-cleanup` |
 | `node scripts/check-tor-exit-list-fresh.mjs` / `sync-tor-exit-list.mjs` | `pnpm tahti-ops check tor [--sync]` |
 | `assert-minio-dr.sh` / `assert-minio-cors.sh` | `pnpm tahti-ops check minio-dr` / `check minio-cors` |
+| `assert-app-url-apex.sh` | `pnpm tahti-ops check app-url` |
 | `design-conformance-routes.sh` | `pnpm tahti-ops check design [routes]` |
 | `channel-load-test.sh` / `editor-load-test.sh` | `pnpm tahti-ops load channel` / `load editor` |
 | `docker-disk-cleanup.sh` / `ci-docker-cleanup.sh` | `pnpm tahti-ops docker cleanup [--ci]` |

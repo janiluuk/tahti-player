@@ -1790,7 +1790,8 @@
     "profileAction": "Muokkaa profiilia",
     "goLiveTitle": "Lähetä livenä",
     "goLiveDescription": "Lähetä setti tai ohjelma suoraan selaimesta.",
-    "goLiveAction": "Aloita lähetys"
+    "goLiveAction": "Aloita lähetys",
+    "done": "Valmis"
   },
   "uploadedNextSteps": {
     "publicTitle": "Kappaleesi on julkinen",

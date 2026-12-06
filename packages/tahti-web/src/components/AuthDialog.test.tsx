@@ -1,5 +1,8 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { expectFocusReturns } from '@tahti-player/ui/test';
 
 import { resendVerificationEmail } from '../api/membership';
 import { fetchOAuthProviders, type OAuthProvider } from '../api/oauth';
@@ -100,6 +103,29 @@ describe('AuthDialog', () => {
     const alert = screen.getByRole('alert');
     expect(alert).toHaveAttribute('aria-live', 'polite');
     expect(alert).toHaveTextContent('Invalid credentials');
+  });
+
+  it('returns focus to the opener on close', async () => {
+    const user = userEvent.setup();
+    useAuthModalStore.setState({ isOpen: false, mode: 'login' });
+    useAuthStore.setState({ error: null });
+    render(
+      <>
+        <button
+          type="button"
+          onClick={() => useAuthModalStore.getState().open('login')}
+        >
+          Open auth
+        </button>
+        <AuthDialog />
+      </>,
+    );
+    const opener = screen.getByRole('button', { name: 'Open auth' });
+    await user.click(opener);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    await expectFocusReturns(opener, async () => {
+      await user.keyboard('{Escape}');
+    });
   });
 
   it('exposes password mismatch on join with aria-live', () => {

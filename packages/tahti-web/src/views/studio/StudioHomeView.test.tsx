@@ -43,6 +43,17 @@ vi.mock('../../api/studio', async (importOriginal) => {
   };
 });
 
+vi.mock('../../api/broadcast', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../api/broadcast')>();
+  return {
+    ...actual,
+    fetchRecentBroadcasts: async () => ({
+      data: [],
+      meta: { source: 'mock' as const },
+    }),
+  };
+});
+
 function createStudioRouter() {
   const rootRoute = createRootRoute({ component: () => <Outlet /> });
   const studioRoute = createRoute({
@@ -80,7 +91,13 @@ afterEach(() => {
   useAuthStore.setState({ user: null, hydrated: true, loading: false });
 });
 
-async function renderAsArtist() {
+async function renderAsArtist({
+  avatarUrl = null,
+  goneLiveAt = null,
+}: {
+  avatarUrl?: string | null;
+  goneLiveAt?: string | null;
+} = {}) {
   useAuthStore.setState({
     user: {
       id: 'user-1',
@@ -90,7 +107,8 @@ async function renderAsArtist() {
       role: 'ARTIST',
       isBoard: false,
       isMember: true,
-      channel: { slug: 'artist', state: 'OFFLINE' },
+      avatarUrl,
+      channel: { slug: 'artist', state: 'OFFLINE', goneLiveAt },
     },
     hydrated: true,
     loading: false,
@@ -103,20 +121,39 @@ async function renderAsArtist() {
 }
 
 describe('StudioHomeView first-run card', () => {
-  it('shows upload, profile and go-live steps before the first track', async () => {
+  it('shows profile, upload and go-live steps before anything is done', async () => {
     mockSoundsCount = 0;
     mockReleasesCount = 0;
     await renderAsArtist();
     const card = container.querySelector('[data-testid="studio-first-run"]');
+    expect(card?.textContent).toContain('Set up your profile');
     expect(card?.textContent).toContain('Upload your first track');
     const hrefs = Array.from(card?.querySelectorAll('a') ?? []).map((a) =>
       a.getAttribute('href'),
     );
     expect(hrefs).toEqual([
-      '/studio/upload',
       '/studio/profile',
+      '/studio/upload',
       '/studio/go-live',
     ]);
+  });
+
+  it('marks finished steps and keeps open ones actionable', async () => {
+    mockSoundsCount = 2;
+    mockReleasesCount = 0;
+    await renderAsArtist({ avatarUrl: '/avatar.jpg' });
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    });
+    const card = container.querySelector('[data-testid="studio-first-run"]');
+    expect(card).not.toBeNull();
+    const completed = card?.querySelectorAll('[data-complete="true"]') ?? [];
+    expect(completed).toHaveLength(2);
+    expect(card?.textContent).toContain('Done');
+    const hrefs = Array.from(card?.querySelectorAll('a') ?? []).map((a) =>
+      a.getAttribute('href'),
+    );
+    expect(hrefs).toEqual(['/studio/go-live']);
   });
 
   it('stays while only releases exist', async () => {
@@ -128,10 +165,16 @@ describe('StudioHomeView first-run card', () => {
     ).not.toBeNull();
   });
 
-  it('goes away once a track exists', async () => {
+  it('goes away once profile, a track and a go-live are done', async () => {
     mockSoundsCount = 2;
     mockReleasesCount = 0;
-    await renderAsArtist();
+    await renderAsArtist({
+      avatarUrl: '/avatar.jpg',
+      goneLiveAt: '2026-12-01T00:00:00Z',
+    });
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    });
     expect(
       container.querySelector('[data-testid="studio-first-run"]'),
     ).toBeNull();

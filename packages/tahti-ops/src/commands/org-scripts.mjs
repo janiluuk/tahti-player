@@ -202,6 +202,17 @@ Read-only; MINIO_TARGET overrides tahti/tahti.`,
     steps: single('assert-minio-cors.sh', 'check minio-cors'),
   },
   {
+    path: ['check', 'app-url'],
+    usage: 'tahti-ops check app-url [<stack.env>] [--dry-run]',
+    summary: 'Is APP_URL the apex https://tahti.live (SEO / OG hosts)?',
+    details: `Wraps assert-app-url-apex.sh. Pass a stack.env path, or leave blank for
+the checkout's infra/stack.env. Read-only.`,
+    allowEmpty: true,
+    steps: single('assert-app-url-apex.sh', 'check app-url', {
+      positionals: ['<stack.env>'],
+    }),
+  },
+  {
     path: ['check', 'tor'],
     usage: 'tahti-ops check tor [--sync] [--dry-run]',
     summary: 'Fail when the bundled Tor exit list is empty or stale',

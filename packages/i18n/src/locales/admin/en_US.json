@@ -600,6 +600,27 @@
     "filterAll": "All",
     "statusAria": "Support ticket status"
   },
+  "mailTab": {
+    "loading": "Loading mailbox…",
+    "loadError": "Could not load the support mailbox",
+    "notConfiguredTitle": "Mailbox not connected yet",
+    "notConfiguredDescription": "Set SUPPORT_IMAP_HOST, SUPPORT_IMAP_USER and SUPPORT_IMAP_PASS on the API so the board can read hello@, support@ and the other contact aliases here.",
+    "sharedBox": "Shared support mailbox",
+    "replyAs": "Replies send as {{address}}",
+    "unseenCount": "{{count}} unread",
+    "totalCount": "{{count}} total",
+    "aliasesLabel": "Addresses that land here",
+    "emptyTitle": "No mail yet",
+    "emptyDescription": "When someone writes to hello@, support@ or another contact alias, it shows up here.",
+    "selectAMessage": "Select a message.",
+    "loadingMessage": "Loading message…",
+    "noPlainText": "(no plain-text body)",
+    "replyLabel": "Reply",
+    "replyPlaceholder": "Write a reply…",
+    "sendReply": "Send reply",
+    "replySent": "Reply sent.",
+    "unread": "Unread"
+  },
   "adminDiscussions": {
     "everyMemberGetsANotification": "Every member gets a notification when the topic opens.",
     "cancel": "Cancel",

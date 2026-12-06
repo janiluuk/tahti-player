@@ -1,4 +1,6 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useState } from 'react';
+
+import { usePrefersReducedMotion } from '@tahti-player/ui';
 
 import { useThemeStore } from '../plugins/themes';
 import { useAmbientStore } from '../stores/ambientStore';
@@ -12,28 +14,6 @@ export const AMBIENT_SCHEME = {
   text: '#F8FAFC',
   muted: '#64748B',
 };
-
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-
-function reducedMotionQuery(): MediaQueryList | null {
-  if (typeof window === 'undefined' || !window.matchMedia) {
-    return null;
-  }
-  return window.matchMedia(REDUCED_MOTION_QUERY);
-}
-
-function subscribeReducedMotion(onChange: () => void): () => void {
-  const mql = reducedMotionQuery();
-  if (!mql) {
-    return () => undefined;
-  }
-  mql.addEventListener('change', onChange);
-  return () => mql.removeEventListener('change', onChange);
-}
-
-function prefersReducedMotion(): boolean {
-  return reducedMotionQuery()?.matches ?? false;
-}
 
 function useDocumentHidden(): boolean {
   const [hidden, setHidden] = useState(
@@ -58,11 +38,7 @@ export function AmbientBackground() {
   const audioReactive = useAmbientStore((state) => state.audioReactive);
   const themeId = useThemeStore((state) => state.themeId);
   const pageHidden = useDocumentHidden();
-  const reducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    prefersReducedMotion,
-    () => false,
-  );
+  const reducedMotion = usePrefersReducedMotion();
 
   if (!enabled || !isThemeVisualizationEnabled(themeId)) {
     return null;

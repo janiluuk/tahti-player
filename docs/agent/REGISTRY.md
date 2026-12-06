@@ -44,6 +44,36 @@ In-app Tahti page add-ons (Settings → Add-ons widgets that are not marketplace
 zips) stay owned here, but if they also have a public store listing, that
 listing still lives in `tahti-registry`.
 
+### Theme submit → registry PR (dry-run; secret is owner-side)
+
+Approved community themes are meant to open a pull request on
+`janiluuk/tahti-registry` (Admin → Moderation → Themes → approve). The API
+worker needs a GitHub App install or fine-grained PAT with PR write on that
+repo. **The secret is never committed and is not provisioned by agents.**
+
+Dry-run without the secret:
+
+```bash
+pnpm tahti-ops registry theme-pr --dry-run
+```
+
+That command prints whether sibling `../tahti-org` and `../tahti-registry`
+checkouts exist, owner steps to create/store `TAHTI_REGISTRY_THEME_TOKEN` (or
+the worker secret the approve path already documents) on the Swarm/CI host
+only, and local checks: `themes/` present, run that repo’s theme validators,
+PR shape is `themes/<slug>/` plus regenerated `themes.json` on a short-lived
+branch against `tahti-registry` `master`.
+
+Manual rehearsal (still no secret in this repo):
+
+1. Export / validate the theme JSON against the same shape as
+   `../tahti-registry/themes/` (name, id, tokens).
+2. In a sibling checkout: add or update the theme file, run that repo's
+   `pnpm validate` / theme checkers, and open a draft PR by hand
+   (`gh pr create` from the registry repo).
+3. Until the owner stores the token, approve stays a no-op for the PR. Do not
+   paste tokens into chat, logs, or this repo.
+
 ### Runtime registry invariants
 
 The runtime registry lives in `@tahti-player/plugin-registry`

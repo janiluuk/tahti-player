@@ -12,10 +12,16 @@ declare global {
       remove?(widgetId: string): void;
     };
     onHcaptchaLoad?: () => void;
+    __TAHTI_HCAPTCHA_SITEKEY?: string;
   }
 }
 
-const SITE_KEY = () => import.meta.env.VITE_HCAPTCHA_SITEKEY ?? '';
+const SITE_KEY = () =>
+  (typeof window !== 'undefined'
+    ? window.__TAHTI_HCAPTCHA_SITEKEY
+    : undefined) ||
+  import.meta.env.VITE_HCAPTCHA_SITEKEY ||
+  '';
 
 /** Load/render hCaptcha when a site key is configured. */
 export function useHcaptcha(enabled: boolean) {
@@ -29,23 +35,29 @@ export function useHcaptcha(enabled: boolean) {
       return;
     }
 
+    let cancelled = false;
+    let frame = 0;
+
     const render = () => {
-      if (!captchaRef.current || !window.hcaptcha) {
-        return;
+      if (cancelled || !captchaRef.current || !window.hcaptcha) {
+        return false;
       }
       if (widgetIdRef.current != null) {
-        return;
+        return true;
       }
       widgetIdRef.current = window.hcaptcha.render(captchaRef.current, {
         sitekey: siteKey,
         theme: 'dark',
         size: 'compact',
       });
+      return true;
     };
 
-    // The widget lives in this hook's container; when the container goes
-    // away (dialog switches form) the next enable must render a fresh one.
     const forgetWidget = () => {
+      cancelled = true;
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+      }
       const id = widgetIdRef.current;
       widgetIdRef.current = undefined;
       if (id != null) {
@@ -53,12 +65,19 @@ export function useHcaptcha(enabled: boolean) {
       }
     };
 
+    const tryRender = () => {
+      if (render()) {
+        return;
+      }
+      frame = window.requestAnimationFrame(tryRender);
+    };
+
     if (window.hcaptcha) {
-      render();
+      tryRender();
       return forgetWidget;
     }
 
-    window.onHcaptchaLoad = render;
+    window.onHcaptchaLoad = tryRender;
     if (!document.querySelector('script[data-tahti-hcaptcha]')) {
       const script = document.createElement('script');
       script.src =

@@ -303,6 +303,18 @@ export function registerErrorFields(err: RequestJsonError): {
   };
 }
 
+let lastMockRegisterInput: {
+  email: string;
+  password: string;
+  username: string;
+  displayName: string;
+  hcaptchaToken?: string;
+} | null = null;
+
+export function getLastMockRegisterInput() {
+  return lastMockRegisterInput;
+}
+
 export async function registerRequest(input: {
   email: string;
   password: string;
@@ -321,6 +333,7 @@ export async function registerRequest(input: {
     }
 > {
   if (isForceMock()) {
+    lastMockRegisterInput = input;
     issueMockVerification(input.email);
     return {
       ok: true,

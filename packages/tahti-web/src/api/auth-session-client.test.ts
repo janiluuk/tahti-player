@@ -134,6 +134,36 @@ describe('auth session client', () => {
       expect(storage.current()).toBe('rfr_login');
       expect(getAuthSession().getAccessToken()).toBe('access-1');
     });
+
+    it('keeps the keychain token on an offline cold start and signs in after wake', async () => {
+      const storage = keychain('rfr_saved');
+      globalThis.__TAHTI_NATIVE_AUTH_STORAGE__ = storage;
+      let online = false;
+      stubFetch((url) => {
+        if (url.endsWith('/api/auth/token/refresh')) {
+          if (!online) {
+            throw new TypeError('Failed to fetch');
+          }
+          return json({
+            accessToken: 'access-wake',
+            expiresIn: 900,
+            refreshToken: 'rfr_wake',
+          });
+        }
+        return json(user);
+      });
+
+      expect(await startAuthSession()).toBe(false);
+      expect(storage.current()).toBe('rfr_saved');
+      expect(getAuthSession().getAccessToken()).toBeNull();
+
+      online = true;
+      window.dispatchEvent(new Event('focus'));
+      await vi.waitFor(() =>
+        expect(getAuthSession().getAccessToken()).toBe('access-wake'),
+      );
+      expect(storage.current()).toBe('rfr_wake');
+    });
   });
 
   describe('in the browser (HttpOnly cookie)', () => {

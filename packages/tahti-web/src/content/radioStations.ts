@@ -27,7 +27,6 @@ export const RADIO_STATIONS: RadioStation[] = [
     genre: 'Pop / Hits',
     streamUrl: 'https://icecast.live.yle.fi/radio/YleX/icecast.audio',
     detailUrl: 'https://areena.yle.fi/podcastit/ohjelmat/57-3BdQK6a2a',
-    programmingUrl: 'https://areena.yle.fi/audio/ohjelmat/yle-x',
     nowPlayingIcyOnly: true,
   },
   {
@@ -53,7 +52,6 @@ export const RADIO_STATIONS: RadioStation[] = [
     streamUrl:
       'https://aud-stream-radiorock.nm-elemental.nelonenmedia.fi/playlist.m3u8',
     detailUrl: 'https://www.radiorock.fi/',
-    programmingUrl: 'https://www.radiorock.fi/',
     nowPlayingIcyOnly: true,
   },
   {
@@ -67,7 +65,6 @@ export const RADIO_STATIONS: RadioStation[] = [
     streamUrl:
       'https://aud-stream-suomipop.nm-elemental.nelonenmedia.fi/playlist.m3u8',
     detailUrl: 'https://www.supla.fi/suomipop',
-    programmingUrl: 'https://www.supla.fi/suomipop',
     nowPlayingIcyOnly: true,
   },
   {

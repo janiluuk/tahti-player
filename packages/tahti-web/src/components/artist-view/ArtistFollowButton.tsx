@@ -32,7 +32,9 @@ export function ArtistFollowButton({
       aria-pressed={signedIn ? pressed : undefined}
       aria-label={
         signedIn
-          ? t('actions.followArtist', { name: displayName })
+          ? t(pressed ? 'actions.followingArtist' : 'actions.followArtist', {
+              name: displayName,
+            })
           : t('actions.logInToFollow', { name: displayName })
       }
       onClick={() =>

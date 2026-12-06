@@ -3,6 +3,7 @@ import {
   FileWarningIcon,
   FlagIcon,
   LightbulbIcon,
+  MailIcon,
   PaletteIcon,
   RadioIcon,
   ScaleIcon,
@@ -39,12 +40,15 @@ import { AppealsTab } from './tabs/AppealsTab';
 import { BetaTab } from './tabs/BetaTab';
 import { ContentReportsTab } from './tabs/ContentReportsTab';
 import { FeatureRequestsTab } from './tabs/FeatureRequestsTab';
+import { MailTab } from './tabs/MailTab';
 import { RadioSubmissionsTab } from './tabs/RadioSubmissionsTab';
 import { SupportTab } from './tabs/SupportTab';
 import { ThemesTab } from './tabs/ThemesTab';
 
 function tabContent(id: AdminModerationTabId) {
   switch (id) {
+    case 'mail':
+      return <MailTab />;
     case 'support':
       return <SupportTab />;
     case 'beta':
@@ -65,6 +69,7 @@ function tabContent(id: AdminModerationTabId) {
 }
 
 const MODERATION_TAB_ICONS: Record<AdminModerationTabId, typeof UsersIcon> = {
+  mail: MailIcon,
   support: TicketIcon,
   beta: UsersIcon,
   'radio-submissions': RadioIcon,

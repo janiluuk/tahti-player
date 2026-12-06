@@ -1790,7 +1790,8 @@
     "profileAction": "Edit profile",
     "goLiveTitle": "Go live",
     "goLiveDescription": "Broadcast a set or a show from your browser.",
-    "goLiveAction": "Go live"
+    "goLiveAction": "Go live",
+    "done": "Done"
   },
   "uploadedNextSteps": {
     "publicTitle": "Your track is public",

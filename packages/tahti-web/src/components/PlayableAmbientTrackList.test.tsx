@@ -147,6 +147,25 @@ describe('PlayableAmbientTrackList initialLimit', () => {
     expect(screen.getByRole('button', { name: 'Seek Track 19' })).toBeTruthy();
     expect(screen.queryByTestId('track-list-show-more')).toBeNull();
   });
+
+  it('keeps the initial DOM under the home New-tracks node budget', async () => {
+    const many = Array.from({ length: 80 }, (_, index) => ({
+      ...items[0]!,
+      id: `sound:home-${index}`,
+      title: `Track ${index}`,
+      streamUrl: `https://cdn.example/home-${index}.mp3`,
+    }));
+    const { container } = await renderWithRouter(
+      <div data-testid="listen-new-tracks">
+        <PlayableAmbientTrackList items={many} filterable initialLimit={12} />
+      </div>,
+    );
+    expect(rowCount()).toBe(12);
+    expect(
+      screen.getByRole('button', { name: 'Show 68 more tracks' }),
+    ).toBeTruthy();
+    expect(container.querySelectorAll('*').length).toBeLessThan(900);
+  });
 });
 
 describe('PlayableAmbientTrackList row actions', () => {

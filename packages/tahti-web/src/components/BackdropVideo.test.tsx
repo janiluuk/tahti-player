@@ -59,4 +59,19 @@ describe('BackdropVideo', () => {
     rerender(<BackdropVideo src={UPLOAD} effect={EFFECT} />);
     expect(screen.queryByTestId('video-effect')).toBeNull();
   });
+
+  it('holds on the poster under reduced motion', () => {
+    motion.reduced = true;
+    const { container } = render(
+      <BackdropVideo src={UPLOAD} effect={EFFECT} data-testid="backdrop" />,
+    );
+    expect(screen.getByTestId('backdrop')).toHaveAttribute(
+      'data-reduced-motion',
+      'true',
+    );
+    const video = container.querySelector('video')!;
+    expect(video.autoplay).toBe(false);
+    expect(video.loop).toBe(false);
+    expect(video).toHaveAttribute('preload', 'metadata');
+  });
 });

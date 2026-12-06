@@ -4,7 +4,7 @@
 
 Slice 39 of [next-40.md](next-40.md). Kind: verify. Parent: [final-season-hardening.md](final-season-hardening.md).
 
-Code audit is done; a real run is not.
+Code audit is done; a real run is not. The per-route checklist for the run is [`SCREEN-READER-RUNBOOK.md`](../../packages/tahti-web/docs/SCREEN-READER-RUNBOOK.md) (about one hour).
 
 ## Scope
 

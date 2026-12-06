@@ -36,6 +36,7 @@ describe('discover search', () => {
         venue: 'Kaiku',
         q: 'jam',
         view: 'calendar',
+        hosted: 'artists',
       }),
     ).toEqual({
       tab: 'events',
@@ -45,6 +46,7 @@ describe('discover search', () => {
       venue: 'Kaiku',
       q: 'jam',
       view: 'calendar',
+      hosted: 'artists',
     });
     expect(
       parseDiscoverSearch({ tab: 'feed', city: 'Helsinki', view: 'calendar' }),

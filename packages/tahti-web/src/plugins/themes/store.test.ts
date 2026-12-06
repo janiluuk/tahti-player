@@ -9,7 +9,32 @@ describe('first-run theme', () => {
     const state = useThemeStore.getState();
     expect(state.themeId).toBe('custom:gruvbox');
     expect(state.colorMode).toBe('system');
-    expect(Object.keys(state.customThemes)).toEqual(['custom:gruvbox']);
+    expect(Object.keys(state.customThemes).sort()).toEqual(
+      [
+        'custom:claude',
+        'custom:cotton-candy',
+        'custom:daydream',
+        'custom:deep-black',
+        'custom:dracula',
+        'custom:everforest',
+        'custom:green-machine',
+        'custom:gruvbox',
+        'custom:neon-violet-pink-duo',
+        'custom:nord',
+        'custom:nuclear-green',
+        'custom:ocean-glow',
+        'custom:one-dark',
+        'custom:one-dark-blue',
+        'custom:pixel',
+        'custom:purple-void',
+        'custom:ros-pine',
+        'custom:ruby-glow',
+        'custom:solarized',
+        'custom:spotify-dark-theme',
+        'custom:tahti-blue',
+        'custom:yorha',
+      ].sort(),
+    );
     expect(state.themes.map((theme) => theme.name)).toEqual([
       'Default',
       'Aurora',

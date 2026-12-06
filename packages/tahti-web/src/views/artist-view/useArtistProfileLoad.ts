@@ -8,7 +8,7 @@ import {
 import { fetchProfile } from '../../api/client';
 import { fetchPublicMentions, type PublicMention } from '../../api/mentions';
 import type { PublicProfile } from '../../api/types';
-import { syncDocumentMetadata } from '../../lib/seo';
+import { musicGroupJsonLd, syncDocumentMetadata } from '../../lib/seo';
 import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
 
 export function useArtistProfileLoad(username: string, isOwner: boolean) {
@@ -34,12 +34,22 @@ export function useArtistProfileLoad(username: string, isOwner: boolean) {
       return;
     }
     const { displayName, bio, avatarUrl } = artist;
-    syncDocumentMetadata(window.location.pathname, {
+    const pathname = window.location.pathname;
+    const url = new URL(pathname, window.location.origin).toString();
+    const description =
+      bio ??
+      `Explore ${displayName}'s music, releases, collections, and live channel on Tahti.`;
+    const image = avatarUrl ?? undefined;
+    syncDocumentMetadata(pathname, {
       title: `${displayName} on Tahti`,
-      description:
-        bio ??
-        `Explore ${displayName}'s music, releases, collections, and live channel on Tahti.`,
-      image: avatarUrl ?? undefined,
+      description,
+      image,
+      jsonLd: musicGroupJsonLd({
+        name: displayName,
+        url,
+        description,
+        image,
+      }),
     });
   }, [artist?.displayName, artist?.bio, artist?.avatarUrl]);
 

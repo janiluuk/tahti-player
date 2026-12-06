@@ -178,7 +178,6 @@ Update this file when a row moves from `partial` → `live-api` or a demock wave
 
 The 2026-08-23 and 2026-08-25 route sweeps are done except the items below. Checked 2026-10-15 and no longer open: buying a single track ("Buy this track" on the track page, the artist's store section); upload processing state (the top bar follows `/api/me/sound/processing` across navigation and refresh, and a failed job can be retried); admin announcement detail, bulk file operations and legacy-member subscriptions (all wired in `api/admin/`); multitrack editing (theDAW's multitrack editor, #598); the Disco-widgets page tour (#787).
 
-- [ ] Signup profile and broadcaster-intake steps (`/signup/profile`, `/signup/broadcast`) are consolidated into join and checkout rather than kept as guided steps.
 - [ ] Multitrack + viz (theDAW port) runs beside trim mode; server-side multitrack render is still open.
 - [ ] Theme submit → `tahti-registry` pull request: the API worker's GitHub token is not provisioned, so approved themes don't open a PR yet.
 
@@ -188,4 +187,5 @@ The 2026-08-23 and 2026-08-25 route sweeps are done except the items below. Chec
 - Channel edit, gallery, text, and rotation settings live together in `/studio/channel`.
 - Fan tiers, subscriber payout statistics, Stripe state, grants, and subscriptions live under Studio → Audience (`/studio/audience`); listener Your subs stay under Settings → Account.
 - Radio slots, series, and episodes are handled by `/studio/shows`.
+- Signup profile and broadcaster-intake steps (`/signup/profile`, `/signup/broadcast`) live inside join and checkout, not as guided steps.
 - Settings has five sections: Account, Artist, Channel, Broadcast, and Connections (Audience lives under Studio).

@@ -1,4 +1,5 @@
 import type { FetchMeta } from './client';
+import { mockFixture } from './mock-overrides';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -47,7 +48,7 @@ export async function fetchRecentBroadcasts(
 ): Promise<{ data: RecentBroadcast[]; meta: FetchMeta }> {
   if (isForceMock()) {
     return {
-      data: mockRecordings,
+      data: mockFixture('recentBroadcasts', mockRecordings, limit),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }
@@ -58,7 +59,10 @@ export async function fetchRecentBroadcasts(
     return { data: data.broadcasts ?? [], meta: { source: 'api' } };
   } catch (err) {
     if (allowMockFallback()) {
-      return { data: mockRecordings, meta: mockFallbackMeta(err) };
+      return {
+        data: mockFixture('recentBroadcasts', mockRecordings, limit),
+        meta: mockFallbackMeta(err),
+      };
     }
     return { data: [], meta: apiErrorMeta(err) };
   }

@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  firstRunChecklist,
+  isFirstRunComplete,
   landingAfterSignIn,
   markInteractiveSignIn,
   needsTrackCount,
+  showFirstRunCard,
   takeInteractiveSignIn,
 } from './firstRunLanding';
 
@@ -56,5 +59,57 @@ describe('interactive sign-in flag', () => {
     markInteractiveSignIn();
     expect(takeInteractiveSignIn()).toBe(true);
     expect(takeInteractiveSignIn()).toBe(false);
+  });
+});
+
+describe('firstRunChecklist', () => {
+  it('marks profile, track and go-live from session signals', () => {
+    expect(
+      firstRunChecklist({
+        avatarUrl: null,
+        soundCount: 0,
+        goneLiveAt: null,
+      }),
+    ).toEqual({
+      hasProfile: false,
+      hasFirstTrack: false,
+      hasGoneLive: false,
+    });
+    expect(
+      firstRunChecklist({
+        avatarUrl: '/avatar.jpg',
+        soundCount: 2,
+        goneLiveAt: '2026-12-01T00:00:00Z',
+      }),
+    ).toEqual({
+      hasProfile: true,
+      hasFirstTrack: true,
+      hasGoneLive: true,
+    });
+    expect(
+      firstRunChecklist({
+        avatarUrl: null,
+        soundCount: 0,
+        recentBroadcastCount: 1,
+      }),
+    ).toMatchObject({ hasGoneLive: true });
+  });
+
+  it('hides the card only when every step is done', () => {
+    const open = firstRunChecklist({
+      avatarUrl: '/a.jpg',
+      soundCount: 1,
+      goneLiveAt: null,
+    });
+    expect(isFirstRunComplete(open)).toBe(false);
+    expect(showFirstRunCard(open, true)).toBe(true);
+    const done = firstRunChecklist({
+      avatarUrl: '/a.jpg',
+      soundCount: 1,
+      goneLiveAt: '2026-12-01T00:00:00Z',
+    });
+    expect(isFirstRunComplete(done)).toBe(true);
+    expect(showFirstRunCard(done, true)).toBe(false);
+    expect(showFirstRunCard(open, false)).toBe(false);
   });
 });

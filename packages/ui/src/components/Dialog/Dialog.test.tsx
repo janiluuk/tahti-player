@@ -4,6 +4,7 @@ import { useState } from 'react';
 
 import { Dialog } from '.';
 import { DialogWrapper } from '../../test/DialogWrapper';
+import { expectFocusReturns } from '../../test/focusReturn';
 
 const StatefulDialog = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
   const [isOpen, setIsOpen] = useState(defaultOpen);
@@ -99,5 +100,16 @@ describe('Dialog', () => {
     expect(DialogWrapper.isOpen()).toBe(false);
     await user.click(screen.getByText('Open'));
     expect(DialogWrapper.isOpen()).toBe(true);
+  });
+
+  it('returns focus to the opener on close', async () => {
+    const user = userEvent.setup();
+    render(<StatefulDialog />);
+    const opener = screen.getByText('Open');
+    await user.click(opener);
+    expect(DialogWrapper.isOpen()).toBe(true);
+    await expectFocusReturns(opener, async () => {
+      await DialogWrapper.cancelButton.click();
+    });
   });
 });

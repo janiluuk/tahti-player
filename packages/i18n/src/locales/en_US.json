@@ -888,6 +888,7 @@
       "upload": "Upload",
       "confirm": "Confirm",
       "followArtist": "Follow {{name}}",
+      "followingArtist": "Following {{name}}",
       "logInToFollow": "Log in to follow {{name}}",
       "favorited": "Favorited",
       "favoriteItem": "Favorite {{title}}",
@@ -2157,6 +2158,7 @@
       "releaseDescription": "Listen to {{name}} and find its official links on Tahti.",
       "trackTitle": "Track on Tahti",
       "trackDescription": "Listen to this track on Tahti - independent music, live.",
+      "trackNamedDescription": "Listen to {{title}} by {{artist}} on Tahti.",
       "subscribeTitle": "Subscribe to {{name}} · Tahti",
       "subscribeDescription": "Support {{name}} with a fan subscription on Tahti.",
       "moderateTitle": "{{name}}: chat moderation · Tahti",
@@ -2513,6 +2515,7 @@
       "movedSavedTracksToLikes_other": "Moved {{count}} saved tracks to your likes"
     },
     "adminModeration": {
+      "mail": "Mail",
       "support": "Support",
       "beta": "Beta applications",
       "radioSubmissions": "Radio submissions",
@@ -7489,10 +7492,10 @@
       "readTitle": "Read {{title}}"
     },
     "ambientTrackRow": {
-      "likeTrack_one": "Like {{title}} ({{count}} like)",
-      "likeTrack_other": "Like {{title}} ({{count}} likes)",
-      "unlikeTrack_one": "Unlike {{title}} ({{count}} like)",
-      "unlikeTrack_other": "Unlike {{title}} ({{count}} likes)",
+      "likeTrack_one": "Like {{title}}, {{count}} like",
+      "likeTrack_other": "Like {{title}}, {{count}} likes",
+      "unlikeTrack_one": "Unlike {{title}}, {{count}} like",
+      "unlikeTrack_other": "Unlike {{title}}, {{count}} likes",
       "likes_one": "{{count}} like",
       "likes_other": "{{count}} likes",
       "plays_one": "{{count}} play",

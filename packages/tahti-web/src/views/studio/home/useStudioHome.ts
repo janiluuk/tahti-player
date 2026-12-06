@@ -212,6 +212,7 @@ export function useStudioHome() {
     upcomingShows,
     recentBroadcasts,
     channel,
+    discographyLoaded,
     hasEmptyDiscography,
     hasNoTracks,
     governanceVotes,

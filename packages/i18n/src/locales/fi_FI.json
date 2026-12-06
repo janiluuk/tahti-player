@@ -888,6 +888,7 @@
       "upload": "Lähetä",
       "confirm": "Vahvista",
       "followArtist": "Seuraa: {{name}}",
+      "followingArtist": "Seurataan: {{name}}",
       "logInToFollow": "Kirjaudu sisään seurataksesi: {{name}}",
       "favorited": "Suosikeissa",
       "favoriteItem": "Lisää suosikkeihin: {{title}}",
@@ -2157,6 +2158,7 @@
       "releaseDescription": "Kuuntele julkaisua {{name}} ja löydä sen viralliset linkit Tahdissa.",
       "trackTitle": "Kappale Tahdissa",
       "trackDescription": "Kuuntele tätä kappaletta Tahdissa - itsenäistä musiikkia, livenä.",
+      "trackNamedDescription": "Kuuntele kappaletta {{title}} artistilta {{artist}} Tahdissa.",
       "subscribeTitle": "Tilaa {{name}} · Tahti",
       "subscribeDescription": "Tue artistia {{name}} fanitilauksella Tahdissa.",
       "moderateTitle": "{{name}}: chatin moderointi · Tahti",
@@ -2513,6 +2515,7 @@
       "movedSavedTracksToLikes_other": "{{count}} tallennettua kappaletta siirrettiin tykkäyksiisi"
     },
     "adminModeration": {
+      "mail": "Sähköposti",
       "support": "Tuki",
       "beta": "Beta-hakemukset",
       "radioSubmissions": "Radiolähetykset",
@@ -7489,10 +7492,10 @@
       "readTitle": "Lue {{title}}"
     },
     "ambientTrackRow": {
-      "likeTrack_one": "Tykkää: {{title}} ({{count}} tykkäys)",
-      "likeTrack_other": "Tykkää: {{title}} ({{count}} tykkäystä)",
-      "unlikeTrack_one": "Poista tykkäys: {{title}} ({{count}} tykkäys)",
-      "unlikeTrack_other": "Poista tykkäys: {{title}} ({{count}} tykkäystä)",
+      "likeTrack_one": "Tykkää: {{title}}, {{count}} tykkäys",
+      "likeTrack_other": "Tykkää: {{title}}, {{count}} tykkäystä",
+      "unlikeTrack_one": "Poista tykkäys: {{title}}, {{count}} tykkäys",
+      "unlikeTrack_other": "Poista tykkäys: {{title}}, {{count}} tykkäystä",
       "likes_one": "{{count}} tykkäys",
       "likes_other": "{{count}} tykkäystä",
       "plays_one": "{{count}} kuuntelu",

@@ -45,7 +45,34 @@ export async function uploadSoundFile(input: {
     if (input.signal?.aborted) {
       return cancelledResult();
     }
-    input.onProgress?.(input.file.size, input.file.size);
+    const delayMs =
+      typeof window !== 'undefined' &&
+      typeof window.__TAHTI_MOCK_UPLOAD_MS === 'number'
+        ? window.__TAHTI_MOCK_UPLOAD_MS
+        : 0;
+    const total = Math.max(1, input.file.size);
+    if (delayMs > 0) {
+      const steps = 4;
+      for (let step = 1; step <= steps; step += 1) {
+        if (input.signal?.aborted) {
+          return cancelledResult();
+        }
+        input.onProgress?.(Math.floor((total * step) / steps), total);
+        await new Promise<void>((resolve) => {
+          const timer = window.setTimeout(resolve, delayMs / steps);
+          const onAbort = () => {
+            window.clearTimeout(timer);
+            resolve();
+          };
+          input.signal?.addEventListener('abort', onAbort, { once: true });
+        });
+      }
+      if (input.signal?.aborted) {
+        return cancelledResult();
+      }
+    } else {
+      input.onProgress?.(total, total);
+    }
     input.onStored?.();
     mockSoundStore.unshift({
       id,

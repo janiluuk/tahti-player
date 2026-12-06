@@ -83,6 +83,26 @@ describe('ChannelVisualizer', () => {
     act(() => setBackdropFrameVerdict('pending'));
   });
 
+  it('stays still under prefers-reduced-motion', async () => {
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn((query: string) => ({
+        matches: query.includes('reduce'),
+        media: query,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      })),
+    );
+    const { container } = render(
+      <ChannelVisualizer preset="AURORA" colorScheme={CHANNEL_SCHEME} />,
+    );
+    expect(screen.queryByTestId('three-visualizer')).not.toBeInTheDocument();
+    expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
+  });
+
   it('takes accent and highlight from the track artwork when asked', async () => {
     render(
       <ChannelVisualizer

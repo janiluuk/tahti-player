@@ -10,6 +10,7 @@
 import type { AnnouncementClip } from './announcements';
 import type { PublicPressKitImage } from './artist-settings/press-kit-images';
 import type { BroadcastPreflight } from './broadcast';
+import type { RecentBroadcast } from './broadcast-recordings';
 import type { ChannelVisual, ChannelVisualPreset } from './channel-design';
 import type { PublicChannelSchedule } from './channel-schedule';
 import type { ClipEditorSource } from './clip-editor';
@@ -79,6 +80,8 @@ export interface MockFixtures {
   programme: { data: ProgrammeView; args: [] };
   /** A function override that throws surfaces the Go live load error. */
   broadcastPreflight: { data: BroadcastPreflight; args: [] };
+  /** Recent Studio broadcasts; empty for first-run stories. */
+  recentBroadcasts: { data: RecentBroadcast[]; args: [limit: number] };
   channel: { data: PublicChannel; args: [slug: string] };
   channelComments: {
     data: { comments: TrackComment[]; commentsEnabled: boolean };
