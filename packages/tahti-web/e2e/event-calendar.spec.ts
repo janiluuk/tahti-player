@@ -107,10 +107,10 @@ test('Discover Events music default and Filters update the URL', async ({
   await filters.getByTestId('discover-events-more-filters').click();
   await expect(page.getByTestId('discover-events-extra-filters')).toBeVisible();
   await page
-    .getByRole('checkbox', {
+    .getByRole('switch', {
       name: /Include non-music events|Näytä myös muut/i,
     })
-    .check();
+    .click();
   await expect(page).toHaveURL(/allEvents=true|allEvents=1/);
 });
 
