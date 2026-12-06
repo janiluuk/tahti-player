@@ -5,6 +5,8 @@ import { applyLocale } from './locale';
 import {
   DEFAULT_OG_IMAGE,
   metadataForPath,
+  musicGroupJsonLd,
+  musicRecordingJsonLd,
   playbackDocumentTitle,
   setPlaybackDocumentTitle,
   syncDocumentMetadata,
@@ -190,6 +192,43 @@ describe('syncDocumentMetadata / setPlaybackDocumentTitle', () => {
     expect(ogImage()).toBe('https://cdn.tahti.live/avatar.jpg');
     setPlaybackDocumentTitle(null);
     expect(document.title).toBe('Real Channel Name live on Tahti');
+  });
+
+  it('writes MusicRecording JSON-LD and clears it on the next sync without one', () => {
+    syncDocumentMetadata('/t/track-1', {
+      title: 'Aurora by Yaniho on Tahti',
+      description: 'Listen to Aurora by Yaniho on Tahti.',
+      image: 'https://cdn.tahti.live/banner.jpg',
+      jsonLd: musicRecordingJsonLd({
+        name: 'Aurora',
+        url: 'https://app.tahti.live/t/track-1',
+        description: 'Listen to Aurora by Yaniho on Tahti.',
+        artistName: 'Yaniho',
+        artistUrl: 'https://yaniho.tahti.live',
+        image: 'https://cdn.tahti.live/banner.jpg',
+      }),
+    });
+    const script = document.getElementById('tahti-json-ld');
+    expect(script?.getAttribute('type')).toBe('application/ld+json');
+    expect(script?.textContent).toContain('"@type":"MusicRecording"');
+    expect(script?.textContent).toContain('"name":"Aurora"');
+    syncDocumentMetadata('/discover');
+    expect(document.getElementById('tahti-json-ld')).toBeNull();
+  });
+
+  it('builds MusicGroup JSON-LD for artist pages', () => {
+    expect(
+      musicGroupJsonLd({
+        name: 'Yaniho',
+        url: 'https://yaniho.tahti.live',
+        description: 'Explore Yaniho on Tahti.',
+        image: 'https://cdn.tahti.live/avatar.webp',
+      }),
+    ).toMatchObject({
+      '@type': 'MusicGroup',
+      name: 'Yaniho',
+      image: 'https://cdn.tahti.live/avatar.webp',
+    });
   });
 });
 

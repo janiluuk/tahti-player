@@ -35,6 +35,7 @@ Split out of [next-50.md](next-50.md). One file per slice. The parent file stays
 | open    | [embed-downloads-product-call.md](embed-downloads-product-call.md) | Decide whether an embed offers downloads |
 | open    | [fans-chat-live-verify.md](fans-chat-live-verify.md) | Verify Fans Chat on the hub after merge |
 | partial | [listener-world-map-compact.md](listener-world-map-compact.md) | Compact choropleth listener map; left: live Studio visual check |
+| partial | [seo-artist-track-search.md](seo-artist-track-search.md) | Client JSON-LD + track descriptions + nginx Googlebot; left: deploy tahti-org OG WebP/Twitter/JSON-LD + live curl QA |
 
 ## Next 40 slices
 

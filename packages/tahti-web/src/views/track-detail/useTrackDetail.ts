@@ -1,6 +1,8 @@
 import { useRouter } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+import { i18n } from '@tahti-player/i18n';
+
 import {
   fetchChannel,
   fetchProfile,
@@ -22,7 +24,7 @@ import {
   type TrackComment,
 } from '../../api/types';
 import { parsePublicTracklist } from '../../lib/publicTracklist';
-import { syncDocumentMetadata } from '../../lib/seo';
+import { musicRecordingJsonLd, syncDocumentMetadata } from '../../lib/seo';
 import { useDominantColor } from '../../lib/useDominantColor';
 import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
 import { useAuthStore } from '../../stores/authStore';
@@ -162,11 +164,41 @@ export function useTrackDetail(id: string, shareKey?: string) {
     if (!detail) {
       return;
     }
-    syncDocumentMetadata(window.location.pathname, {
-      title: `${detail.title} by ${detail.artistName} on Tahti`,
-      image: detail.bannerUrl ?? undefined,
+    const pathname = window.location.pathname;
+    const url = new URL(pathname, window.location.origin).toString();
+    const title = `${detail.title} by ${detail.artistName} on Tahti`;
+    const description =
+      detail.description?.trim() ||
+      i18n.t('web:seo.trackNamedDescription', {
+        title: detail.title,
+        artist: detail.artistName,
+      });
+    const image = detail.bannerUrl ?? undefined;
+    const artistPath = detail.channel.username
+      ? `/u/${detail.channel.username}`
+      : null;
+    syncDocumentMetadata(pathname, {
+      title,
+      description,
+      image,
+      jsonLd: musicRecordingJsonLd({
+        name: detail.title,
+        url,
+        description,
+        artistName: detail.artistName,
+        artistUrl: artistPath
+          ? new URL(artistPath, window.location.origin).toString()
+          : null,
+        image,
+      }),
     });
-  }, [detail?.title, detail?.artistName, detail?.bannerUrl]);
+  }, [
+    detail?.title,
+    detail?.artistName,
+    detail?.bannerUrl,
+    detail?.description,
+    detail?.channel.username,
+  ]);
 
   useEffect(() => {
     if (!channelSlug) {

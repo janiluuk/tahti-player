@@ -6,7 +6,49 @@ export type RouteMetadata = {
   title: string;
   description: string;
   image?: string;
+  jsonLd?: Record<string, unknown> | null;
 };
+
+const JSON_LD_SCRIPT_ID = 'tahti-json-ld';
+
+export function musicGroupJsonLd(opts: {
+  name: string;
+  url: string;
+  description: string;
+  image?: string | null;
+}): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'MusicGroup',
+    name: opts.name,
+    url: opts.url,
+    description: opts.description,
+    ...(opts.image ? { image: opts.image } : {}),
+  };
+}
+
+export function musicRecordingJsonLd(opts: {
+  name: string;
+  url: string;
+  description: string;
+  artistName: string;
+  artistUrl?: string | null;
+  image?: string | null;
+}): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'MusicRecording',
+    name: opts.name,
+    url: opts.url,
+    description: opts.description,
+    ...(opts.image ? { image: opts.image } : {}),
+    byArtist: {
+      '@type': 'MusicGroup',
+      name: opts.artistName,
+      ...(opts.artistUrl ? { url: opts.artistUrl } : {}),
+    },
+  };
+}
 
 const NOINDEX_PREFIXES = [
   '/admin',
@@ -276,6 +318,24 @@ function shouldNoIndex(pathname: string): boolean {
 let lastApplied: (RouteMetadata & { pathname: string }) | null = null;
 let playbackTitle: string | null = null;
 
+function setJsonLd(data: Record<string, unknown> | null | undefined): void {
+  const existing = document.getElementById(JSON_LD_SCRIPT_ID);
+  if (!data) {
+    existing?.remove();
+    return;
+  }
+  const script =
+    existing instanceof HTMLScriptElement
+      ? existing
+      : document.createElement('script');
+  script.id = JSON_LD_SCRIPT_ID;
+  script.type = 'application/ld+json';
+  script.textContent = JSON.stringify(data);
+  if (!existing) {
+    document.head.appendChild(script);
+  }
+}
+
 function applyMetadata(pathname: string, metadata: RouteMetadata): void {
   const canonicalUrl = new URL(pathname, window.location.origin).toString();
   const image = metadata.image ?? DEFAULT_OG_IMAGE;
@@ -297,6 +357,7 @@ function applyMetadata(pathname: string, metadata: RouteMetadata): void {
   document.head
     .querySelector<HTMLLinkElement>('link[rel="canonical"]')
     ?.setAttribute('href', canonicalUrl);
+  setJsonLd(metadata.jsonLd);
   lastApplied = { ...metadata, pathname };
 }
 

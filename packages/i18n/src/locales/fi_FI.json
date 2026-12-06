@@ -2158,6 +2158,7 @@
       "releaseDescription": "Kuuntele julkaisua {{name}} ja löydä sen viralliset linkit Tahdissa.",
       "trackTitle": "Kappale Tahdissa",
       "trackDescription": "Kuuntele tätä kappaletta Tahdissa - itsenäistä musiikkia, livenä.",
+      "trackNamedDescription": "Kuuntele kappaletta {{title}} artistilta {{artist}} Tahdissa.",
       "subscribeTitle": "Tilaa {{name}} · Tahti",
       "subscribeDescription": "Tue artistia {{name}} fanitilauksella Tahdissa.",
       "moderateTitle": "{{name}}: chatin moderointi · Tahti",

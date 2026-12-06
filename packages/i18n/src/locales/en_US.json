@@ -2158,6 +2158,7 @@
       "releaseDescription": "Listen to {{name}} and find its official links on Tahti.",
       "trackTitle": "Track on Tahti",
       "trackDescription": "Listen to this track on Tahti - independent music, live.",
+      "trackNamedDescription": "Listen to {{title}} by {{artist}} on Tahti.",
       "subscribeTitle": "Subscribe to {{name}} · Tahti",
       "subscribeDescription": "Support {{name}} with a fan subscription on Tahti.",
       "moderateTitle": "{{name}}: chat moderation · Tahti",

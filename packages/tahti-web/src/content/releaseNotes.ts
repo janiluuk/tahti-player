@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.527',
+    version: '0.0.528',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Artist and track pages share clearer titles, descriptions and artwork with search engines and link previews, so finding someone or a track by name leads to the right page more often.',
           'Radio stations without a working programme feed no longer show a broken “what’s playing” link: YleX, Suomipop and Radio Rock stick to the live stream title instead.',
           'Backdrop video, living cover glow, title changes and visualizers stay still when you ask the system to reduce motion, so full-screen listening stays calm.',
           'Cover cards on Listen and Library load a smaller copy of each cover, about half the data for the same sharp-looking tile, so grids fill in faster on a slow connection.',
