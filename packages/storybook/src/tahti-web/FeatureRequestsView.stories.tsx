@@ -79,6 +79,8 @@ export const ProposeAndDiscuss: Story = {
         'Mock comment — agreed, this would help a lot during transitions.',
       ),
     ).toBeVisible();
+    await expect(canvas.queryByRole('textbox', { name: 'Comment' })).toBeNull();
+    await userEvent.click(canvas.getByRole('button', { name: 'Comment' }));
     await expect(
       canvas.getByRole('textbox', { name: 'Comment' }),
     ).toBeVisible();
