@@ -2,6 +2,7 @@ import { Search, X } from 'lucide-react';
 import { ChangeEvent, FC } from 'react';
 
 import { cn } from '../../utils';
+import { Button } from '../Button';
 
 export type TahtiJamSearchBarLabels = {
   placeholder: string;
@@ -33,7 +34,7 @@ export const TahtiJamSearchBar: FC<TahtiJamSearchBarProps> = ({
   return (
     <div
       className={cn(
-        'border-border flex min-w-0 flex-1 items-center gap-2 self-stretch border-t-(length:--border-width) px-3 py-3 sm:border-x-(length:--border-width) sm:border-t-0 sm:py-0',
+        'border-border focus-within:ring-primary flex min-w-0 flex-1 items-center gap-2 self-stretch border-t-(length:--border-width) px-3 py-3 focus-within:ring-2 focus-within:ring-inset sm:border-x-(length:--border-width) sm:border-t-0 sm:py-0',
         className,
       )}
       data-testid="jam-search-bar"
@@ -53,15 +54,16 @@ export const TahtiJamSearchBar: FC<TahtiJamSearchBarProps> = ({
         data-testid="jam-search-input"
       />
       {value.length > 0 && (
-        <button
-          type="button"
+        <Button
+          variant="text"
+          size="icon-sm"
           onClick={handleClear}
           aria-label={labels.clear ?? 'Clear search'}
-          className="text-foreground-secondary hover:text-foreground shrink-0 transition-colors"
+          className="text-foreground-secondary hover:text-foreground shrink-0"
           data-testid="jam-search-clear"
         >
           <X className="size-5" aria-hidden />
-        </button>
+        </Button>
       )}
     </div>
   );
