@@ -1,3 +1,4 @@
+import { getAuthSession } from './auth-session-client';
 import { apiBase } from './http';
 import { isForceMock } from './mode';
 
@@ -15,15 +16,17 @@ export function recordSmartLinkClick(
     typeof document !== 'undefined' && document.referrer
       ? document.referrer.slice(0, 2000)
       : undefined;
-  void fetch(`${apiBase()}/api/smartlink/click`, {
-    method: 'POST',
-    credentials: 'include',
-    keepalive: true,
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      smartLinkSlug,
-      platform: platform.toLowerCase().slice(0, 32),
-      ...(referer ? { referer } : {}),
-    }),
-  }).catch(() => undefined);
+  void getAuthSession()
+    .fetchWithAuth(`${apiBase()}/api/smartlink/click`, {
+      method: 'POST',
+      credentials: 'include',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        smartLinkSlug,
+        platform: platform.toLowerCase().slice(0, 32),
+        ...(referer ? { referer } : {}),
+      }),
+    })
+    .catch(() => undefined);
 }

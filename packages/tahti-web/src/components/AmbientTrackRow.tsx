@@ -259,6 +259,7 @@ export type AmbientTrackRowProps = {
   artist: string;
   coverUrl?: string | null;
   durationLabel?: string;
+  durationInMeta?: boolean;
   /** Track length; lets the seekbar step 5 s, read out "1:05 of 3:20" and
    * preview hover times. */
   durationSec?: number | null;
@@ -311,6 +312,7 @@ function AmbientTrackRowView({
   artist,
   coverUrl,
   durationLabel,
+  durationInMeta = false,
   durationSec,
   genreLabel,
   stats,
@@ -397,7 +399,7 @@ function AmbientTrackRowView({
           pauseLabel={webT()('a11yNamed.pause', { name: title })}
           queueLabel={webT()('a11yNamed.queue', { name: title })}
         />
-        {durationLabel && density !== 'dense' ? (
+        {durationLabel && density !== 'dense' && !durationInMeta ? (
           <span className="pointer-events-none absolute right-1.5 bottom-1.5 rounded bg-black/65 px-1.5 py-0.5 text-xs text-white tabular-nums">
             {durationLabel}
           </span>
@@ -441,7 +443,8 @@ function AmbientTrackRowView({
               <div className="mt-1 flex flex-wrap gap-1">{statusBadge}</div>
             ) : null}
           </div>
-          {genreLabel || (durationLabel && density === 'dense') ? (
+          {genreLabel ||
+          (durationLabel && (density === 'dense' || durationInMeta)) ? (
             <div
               className={cn(
                 'text-foreground-secondary hidden shrink-0 flex-col items-end gap-1 text-right tabular-nums sm:flex',
@@ -453,7 +456,14 @@ function AmbientTrackRowView({
                   {genreLabel}
                 </Badge>
               ) : null}
-              {durationLabel && density === 'dense' ? (
+              {durationLabel && durationInMeta && density !== 'dense' ? (
+                <span
+                  className="font-mono text-[11px] tracking-wider uppercase"
+                  data-testid="ambient-track-meta-duration"
+                >
+                  {durationLabel}
+                </span>
+              ) : durationLabel && density === 'dense' ? (
                 <span>{durationLabel}</span>
               ) : null}
             </div>

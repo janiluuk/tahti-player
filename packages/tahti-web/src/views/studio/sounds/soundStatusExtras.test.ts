@@ -37,7 +37,7 @@ function sound(overrides: Partial<StudioSound> = {}): StudioSound {
 }
 
 describe('soundStatusExtras', () => {
-  it('notes pinned, private, downloads off, duration and provider', () => {
+  it('notes pinned, downloads off and provider; length, genre and privacy live elsewhere on the row', () => {
     expect(
       soundStatusExtras(
         sound({
@@ -51,13 +51,7 @@ describe('soundStatusExtras', () => {
         }),
         t,
       ),
-    ).toBe(', pinned, 3 min, Ambient, private, downloads off, via Spotify');
-  });
-
-  it('writes an hour-long track in hours and minutes, not "62 min"', () => {
-    expect(soundStatusExtras(sound({ durationSec: 3720 }), t)).toBe(
-      ', 1 h 2 min',
-    );
+    ).toBe(', pinned, downloads off, via Spotify');
   });
 
   it('returns empty when there are no extras', () => {

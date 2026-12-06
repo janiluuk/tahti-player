@@ -40,7 +40,7 @@ INDEX. Org half: branch `feat/next-30d-slices` when API work starts.
 
 ## F. Product / Studio polish
 
-18. [ ] `yaniho-dj-set-series-style` — owner collection style for DJ sets
+18. [x] `yaniho-dj-set-series-style` — shipped in 50m (Studio collection ⋮ Mark as DJ set series)
 19. [ ] `yaniho-sets-public-covers` — public-read covers for set embeds (blocked on product decision)
 20. [x] `pattern-detection-grants-notify` (org) — PatternFraudAppeal API + Studio/Admin appeals + board/artist notices (folded `pattern-detection-grants-ui.md`)
 21. [ ] `selects-rotation-prod-confirm` — confirm #1160/#1166 on production; Fill rotation → Replace

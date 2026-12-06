@@ -1,6 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { webT } from '../../lib/webT';
+import { getAuthSession } from '../auth-session-client';
 import type { FetchMeta } from '../client';
 import { apiBase } from '../http';
 import { DEMO_MP3 } from '../mock';
@@ -613,7 +614,7 @@ export async function fetchEditorStreamBlob(soundId: string): Promise<Blob> {
     }
     return res.blob();
   }
-  const res = await fetch(
+  const res = await getAuthSession().fetchWithAuth(
     `${apiBase()}/api/me/sound/${encodeURIComponent(soundId)}/editor/stream`,
     { credentials: 'include', headers: { Accept: 'audio/*,*/*' } },
   );

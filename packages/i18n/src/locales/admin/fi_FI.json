@@ -1911,7 +1911,7 @@
     "noListensRecordedForThis": "Tältä jaksolta ei ole vielä kuunteluja."
   },
   "adminVendorsViewStates": {
-    "live": "Live",
+    "live": "Käytössä",
     "blockingLaunch": "Estää julkaisun"
   },
   "adminVenuesViewStates": {
@@ -1970,7 +1970,7 @@
   },
   "workersPanelStates": {
     "online": "Verkossa",
-    "offline": "Offline"
+    "offline": "Poissa"
   },
   "filesBrowserTabStates": {
     "public": "Julkinen",

@@ -100,7 +100,7 @@
     "cancel": "Peruuta",
     "cancelAria": "Peruuta {{title}}",
     "stateScheduled": "Aikataulutettu",
-    "stateLive": "Live",
+    "stateLive": "Käynnissä",
     "stateEnded": "Päättynyt",
     "stateCanceled": "Peruttu",
     "cancelTitle": "Peruutetaanko kuuntelujuhla {{title}}?",
@@ -721,7 +721,7 @@
   },
   "studioEditorProjectView": {
     "delete": "Poista",
-    "proEditor": "Pro editor",
+    "proEditor": "Pro-editori",
     "updated": "Päivitetty",
     "soundLink": "Äänen linkki",
     "openInLibrary": "Avaa kirjastossa",
@@ -1554,7 +1554,7 @@
   "takeMetamorphDialogLeftovers": {
     "couldNotDownloadVersion": "Versiota ei voitu ladata ({{status}})",
     "morphFailed": "Muunnos epäonnistui.",
-    "live": " (live)",
+    "live": " (suora)",
     "pickTwoDifferent": "Valitse kaksi eri versiota."
   },
   "studioProEditorViewLeftovers": {
@@ -2158,7 +2158,7 @@
   "goLivePage": {
     "loading": "Ladataan Striimaa-liveä",
     "status": {
-      "offline": "Offline",
+      "offline": "Ei lähetystä",
       "ready": "Valmis",
       "live": "Livenä",
       "reconnecting": "Yhdistetään uudelleen",
@@ -2452,8 +2452,8 @@
     "allTags": "Kaikki tagit",
     "allTypesTab": "Kaikki",
     "allYears": "Kaikki vuodet",
-    "bpmMax": "BPM max",
-    "bpmMin": "BPM min",
+    "bpmMax": "BPM enintään",
+    "bpmMin": "BPM vähintään",
     "browseDiscover": "Selaa Discoveria",
     "chooseAudioFileBrowse": "Valitse äänitiedosto",
     "chooseAudioFileTitle": "Valitse äänitiedosto",
@@ -2622,7 +2622,7 @@
     "soundsBulkFallbackHint": "Rotaatiolla on yläraja. Ylimääräiset epäonnistuvat eivätkä syrjäytä muita.",
     "soundsBulkFallbackOff": "Poista rotaatiosta",
     "soundsBulkFallbackOn": "Lisää rotaatioon",
-    "soundsBulkGenre": "Genre",
+    "soundsBulkGenre": "Tyylilaji",
     "soundsBulkGenreCustom": "Oma genre",
     "soundsBulkGenreCustomPlaceholder": "esim. IDM",
     "soundsBulkLeaveUnchanged": "Älä muuta",
@@ -2700,7 +2700,6 @@
     "uploadSourcesTitle": "Tuontilähteet",
     "uploadTitle": "Lataa",
     "uploadedFrom": "Ladattu alkaen",
-    "uploadedOn": ", ladattu {{date}}",
     "uploadedOnLead": "Ladattu {{date}}",
     "uploadedTo": "Ladattu asti",
     "visibility": "Näkyvyys",

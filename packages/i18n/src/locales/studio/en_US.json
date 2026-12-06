@@ -2700,7 +2700,6 @@
     "uploadSourcesTitle": "Import sources",
     "uploadTitle": "Upload",
     "uploadedFrom": "Uploaded from",
-    "uploadedOn": ", uploaded {{date}}",
     "uploadedOnLead": "Uploaded {{date}}",
     "uploadedTo": "Uploaded to",
     "visibility": "Visibility",
