@@ -5,8 +5,8 @@
 Slices from a sweep of the mock app (axe incl. WCAG 2.2, overflow, squashed
 text, unnamed controls, h1 count, console) at 360 / 390 / 768 / 1280 px,
 signed out and as the board artist, over every static route plus 70 detail
-pages reached by following links; then a keyboard Tab pass and an en/fi
-string diff. Other sessions own Next 30g and Next 50f: no overlap.
+pages reached by following links; then a keyboard Tab pass, an en/fi
+string diff and a Finnish-locale sweep at 360 px. Other sessions own Next 30g and Next 50f: no overlap.
 
 ## Shipped on `feat/next-30h-batch`
 
@@ -34,6 +34,20 @@ string diff. Other sessions own Next 30g and Next 50f: no overlap.
 22. [x] `i18n-hardcoded-labels` — Search embeds, Add person, Save, Saving…
 23. [x] `i18n-example-placeholders` — overlay schedule, top bar, preset, nameplate
 24. [x] `download-gates-error-i18n`
+25. [x] `settings-row-wrap` — Account rows wrap their action (Finnish labels ran off at 360 px)
+26. [x] `onboarding-footer-wrap`
+27. [x] `group-header-wrap` — public group title column wraps under the cover on phones
+28. [x] `diagram-controls-wrap` — `/more` and `/admin/map` zoom controls
+29. [x] `a11y-story-card-heading-level` — `StoryCard` `headingLevel`; Studio Updates cards h2
+30. [x] `a11y-chat-log-focusable` — chat log keyboard-scrollable
+
+## Left for a later batch
+
+- `/transparency` at 360 px: History and Resolutions links fail axe target-size.
+- `/studio/audience`, `/studio/revenue`, `/studio/stripe` at 360 px (Finnish):
+  income table squashes the “Fanitilaus — Supporter” source cell.
+- `/admin/monitoring` at 360 px (Finnish): the “open full dashboard” link is
+  clipped.
 
 ## Checked, not bugs
 
