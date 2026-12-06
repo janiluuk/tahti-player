@@ -6,8 +6,8 @@ Engineering batch after Next 50 / Next 40 / Next 30d. Prefer PR-sized
 follow-ups that are **not** already named open slices in INDEX (those stay
 on their leaf / older map). One map file; fold rows here when a slice ships.
 
-Next 50e (2026-12-06), shipped through this map: 5, 8, 9, 14–16, 19, 25, 26,
-28–36, 38, 39, 42, 44–48, 50. Skipped 24 (listen/discover en split needs
+Next 50e (2026-12-06), shipped through this map: 5, 8, 9, 14–16, 19, 21, 25, 26,
+28–37, 38, 39, 42, 44–48, 50. Skipped 24 (listen/discover en split needs
 namespace scaffolding; not a cheap studioFans-sized chunk).
 
 Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
@@ -43,13 +43,13 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 ## C. Media
 
 17. [ ] `track-peaks-server-consume` — web waveform uses API peaks (`ui-requests` + `backfill:row-peaks`)
-18. [ ] `embed-track-api-fix` — embed track API fix (org; listed in `ui-requests-2026-11-03.md`)
+18. [x] `embed-track-api-fix` — embed track API ships `embedProvider`/`embedUri` (tahti-org#1052; live Mixcloud/hearthis verify remains in ui-requests)
 19. [x] `radio-now-playing-parsers` — missing parsers flagged in `perf-ux-audit-2026-12.md` (or drop URLs)
 20. [ ] `yaniho-hearthis-album-1to1-check` — dry-run compare album lists vs hearthis.at (no data change)
 
 ## D. Performance
 
-21. [ ] `api-cache-headers-audit` — Cache-Control on remaining public GETs (channels, profile, …)
+21. [x] `api-cache-headers-audit` — Cache-Control on remaining public GETs (channels, profile, track; tahti-org#1208)
 22. [ ] `presigned-cover-cache-stability` — public collection covers should not be per-response presigned URLs
 23. [ ] `profile-json-slimming` — shrink ~99 KB gz artist profile JSON
 24. [ ] `i18n-web-namespace-split-listen-admin` — split en `web` for Listen / Discover / Admin (after Studio Fans)
@@ -71,7 +71,7 @@ Already covered elsewhere (do not re-open here): `e2e-screenshot-capture-spa`,
 34. [x] `mail-dns-dkim-apex-prep` — `tahti-ops check mail-dns` + note for DKIM CNAMEs at apex
 35. [x] `beta-content-cleanup-dry-run` — list test releases to unpublish before `--apply`
 36. [x] `ci-master-runs-health-script` — summarize last 10 master CI runs (closes isolate:false watch)
-37. [ ] `api-csp-prod-path-trace` — find why `api.tahti.live` may skip the Caddy CSP on the prod path
+37. [x] `api-csp-prod-path-trace` — openresty terminates TLS (not Caddy); write-up `../tahti-org/ops/api-csp-prod-path.md`
 38. [x] `release-notes-lint` — `releaseNotes.ts` newest-first, section names, version matches package
 39. [x] `view-catalog-drift-test` — every VIEW-CATALOG route exists in the router and reverse
 
