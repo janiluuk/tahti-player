@@ -844,6 +844,7 @@
       "noModerators": "Ei vielä moderaattoreita",
       "nobodyBanned": "Kukaan ei ole estetty",
       "noMessages": "Ei vielä viestejä",
+      "chatStillQuiet": "Aika hiljaista vielä",
       "noPlaylistsCreate": "Ei vielä soittolistoja — luo yksi alla.",
       "noTracksAdded": "Ei vielä kappaleita.",
       "noExtraCredits": "Ei vielä lisäkrediittejä.",
@@ -5057,6 +5058,7 @@
       "activityInTheLast24": "Aktiivisuus viimeisen 24 tunnin aikana",
       "chat": "Keskustelu",
       "communityChat": "Yhteisökeskustelu",
+      "generalRoom": "Tahti - Yleinen",
       "activeRooms": "Aktiiviset keskustelut",
       "unreadMessages": "{{count}} uutta",
       "pickAChannelToJoin": "Valitse kanava liittyäksesi sen keskusteluun.",
@@ -5361,6 +5363,7 @@
     },
     "chatReactionBar": {
       "react": "Reagoi",
+      "toggleReactions": "Emoji-reaktiot",
       "listenersReactions": "Kuuntelijoiden reaktiot",
       "reactWith": "Reagoi: {{label}}",
       "emojiPurpleHeart": "violetti sydän",
@@ -9726,7 +9729,7 @@
       "subscribersOnlyNote": "Vain fanitilaajat voivat kirjoittaa täällä. Voit silti seurata keskustelua.",
       "completeCaptcha": "Suorita hCaptcha ennen liittymistä.",
       "handlePlaceholder": "anonyymi nimimerkki",
-      "signedInAs": "Kirjautuneena @{{username}} - captchaa ei tarvita.",
+      "signedInAs": "Kirjoitat nimellä {{name}} — captchaa ei tarvita.",
       "messageAs": "Viesti nimellä {{handle}}"
     },
     "catalogTrackSearchBatch35": {

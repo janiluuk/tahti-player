@@ -844,6 +844,7 @@
       "noModerators": "No moderators yet",
       "nobodyBanned": "Nobody is banned",
       "noMessages": "No messages yet",
+      "chatStillQuiet": "Still pretty quiet",
       "noPlaylistsCreate": "No playlists yet — create one below.",
       "noTracksAdded": "No tracks added yet.",
       "noExtraCredits": "No extra credits yet.",
@@ -5057,6 +5058,7 @@
       "activityInTheLast24": "Activity in the last 24 hours",
       "chat": "Chat",
       "communityChat": "Community chat",
+      "generalRoom": "Tahti - Yleinen",
       "activeRooms": "Active chat rooms",
       "unreadMessages": "{{count}} new",
       "pickAChannelToJoin": "Pick a channel to join its chat room.",
@@ -5361,6 +5363,7 @@
     },
     "chatReactionBar": {
       "react": "React",
+      "toggleReactions": "Emoji reactions",
       "listenersReactions": "Listeners' reactions",
       "reactWith": "React with {{label}}",
       "emojiPurpleHeart": "purple heart",
@@ -9726,7 +9729,7 @@
       "subscribersOnlyNote": "Only fan subscribers can post here. You can still read along.",
       "completeCaptcha": "Complete hCaptcha before joining.",
       "handlePlaceholder": "anonymous nick",
-      "signedInAs": "Signed in as @{{username}} - captcha not required.",
+      "signedInAs": "You will post as {{name}} — captcha not required.",
       "messageAs": "Message as {{handle}}"
     },
     "catalogTrackSearchBatch35": {

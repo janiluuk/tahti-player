@@ -94,7 +94,7 @@ describe('ChatView', () => {
     expect(screen.getByRole('button', { name: 'join aurora-fm' })).toBeTruthy();
   });
 
-  it('opens Tahti Selects full screen with tabs for other active rooms', async () => {
+  it('opens Tahti - Yleinen full screen with tabs for other active rooms', async () => {
     const router = createRouter({
       routeTree: createRootRoute({
         component: () => <ChatView slug="tahti-selects" />,
@@ -112,6 +112,9 @@ describe('ChatView', () => {
     expect(screen.getByTestId('chat-room-tab-tahti-selects')).toHaveAttribute(
       'aria-selected',
       'true',
+    );
+    expect(screen.getByTestId('chat-room-tab-tahti-selects')).toHaveTextContent(
+      'Tahti - Yleinen',
     );
     expect(await screen.findByTestId('chat-room-tab-night-drive')).toBeTruthy();
     expect(screen.queryByTestId('chat-room-tab-quiet-room')).toBeNull();
