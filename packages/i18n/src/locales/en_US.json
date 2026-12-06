@@ -1052,7 +1052,8 @@
     },
     "artistProfile": {
       "joined": "Joined {{month}}",
-      "tahtiMember": "Tahti ry member"
+      "tahtiMember": "Tahti ry member",
+      "memberShort": "Member"
     },
     "channelRename": {
       "renamed": "Renamed to {{slug}}.",

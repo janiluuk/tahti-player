@@ -1,3 +1,7 @@
+## 2026-12-06 — Channel empty blocks + Member pill (0.0.532)
+
+Hide empty Releases / playlists / upcoming shows on public channel pages; Member badge shows “Member” / “Jäsen”. Next 50f batch map opened.
+
 ## 2026-12-04 — Next 30b (0.0.517)
 
 Charts hide the yaniho demo account (org ranking exclusion). Next 30 OpenAPI / TestContext / private-HLS leftovers fold with the org half of this batch.

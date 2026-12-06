@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ChannelUpcomingShows } from '@tahti-web/components/channel-view';
-import { expect, waitFor, within } from 'storybook/test';
+import { expect, within } from 'storybook/test';
 
 import { CHANNEL_SLUG, isoFromNow } from './_fixtures/channel';
 import { mockData } from './_lib/mock-data';
@@ -100,12 +100,11 @@ export const NothingBooked: Story = {
     mockData: mockData({ channelSchedule: () => ({ shows: [], series: [] }) }),
   },
   play: async ({ canvasElement }) => {
-    await waitFor(() =>
-      expect(within(canvasElement).getByRole('status')).toHaveTextContent(
-        'No upcoming shows booked.',
-      ),
-    );
-    expect(
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    await expect(
+      within(canvasElement).queryByText('No upcoming shows booked.'),
+    ).toBeNull();
+    await expect(
       within(canvasElement).queryByRole('region', { name: 'Upcoming shows' }),
     ).toBeNull();
   },

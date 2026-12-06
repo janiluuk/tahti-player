@@ -40,12 +40,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.530',
+    version: '0.0.532',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Channel pages skip blocks with nothing in them: no “No releases yet”, no empty playlists and no “No upcoming shows booked” for visitors, and the Tahti ry member badge says Member instead of showing an empty-looking pill.',
+          'Artist pages hide empty Releases, playlists and upcoming-shows blocks, and the Tahti member mark says Member instead of a blank pill, so a channel with music no longer looks unfinished.',
           'Artist and track pages share clearer titles, descriptions and artwork with search engines and link previews, so finding someone or a track by name leads to the right page more often.',
           'Radio stations without a working programme feed no longer show a broken “what’s playing” link: YleX, Suomipop and Radio Rock stick to the live stream title instead.',
           'Backdrop video, living cover glow, title changes and visualizers stay still when you ask the system to reduce motion, so full-screen listening stays calm.',

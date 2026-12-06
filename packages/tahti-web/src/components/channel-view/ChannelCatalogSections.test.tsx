@@ -4,7 +4,7 @@ import {
   createRouter,
   RouterProvider,
 } from '@tanstack/react-router';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { fetchProfile } from '../../api/client';
@@ -78,8 +78,37 @@ describe('ChannelCatalogSections', () => {
       meta: { source: 'mock' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
-    expect(await screen.findByText('No releases yet.')).toBeInTheDocument();
-    expect(screen.getByText('No playlists yet.')).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.queryByText("Releases couldn't load")).toBeNull(),
+    );
+    expect(screen.queryByText('No releases yet.')).toBeNull();
+    expect(screen.queryByText('No playlists yet.')).toBeNull();
+  });
+
+  it('hides empty playlists from visitors', async () => {
+    vi.mocked(fetchProfile).mockResolvedValue({
+      data: profile([], [
+        {
+          slug: 'old-import',
+          name: '249276-9675121',
+          type: 'PLAYLIST',
+          style: 'ambient',
+          description: null,
+          coverUrl: null,
+          isFeatured: false,
+          itemCount: 0,
+          url: '/u/northern-lights/c/old-import',
+          rssUrl: '/feed',
+        },
+      ] as never),
+      meta: { source: 'api' },
+    });
+    renderSections();
+    await waitFor(() =>
+      expect(screen.queryByText('Loading releases…')).toBeNull(),
+    );
+    expect(screen.queryByText('249276-9675121')).toBeNull();
+    expect(screen.queryByTestId('artist-playlists')).toBeNull();
   });
 
   it('lists the profile releases and playlists', async () => {

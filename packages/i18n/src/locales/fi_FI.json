@@ -1052,7 +1052,8 @@
     },
     "artistProfile": {
       "joined": "Liittynyt {{month}}",
-      "tahtiMember": "Tahti ry:n jäsen"
+      "tahtiMember": "Tahti ry:n jäsen",
+      "memberShort": "Jäsen"
     },
     "channelRename": {
       "renamed": "Uusi nimi: {{slug}}.",
