@@ -86,6 +86,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [discover-events-tab.md](discover-events-tab.md) | Events tab with range / past / city / venue / search filters and calendar view, posting, banner crop, event page backdrop built; left: live post check, event gallery API deploy (tahti-org#1122 merged) |
 | partial | [mobile-bottom-nav-readability.md](mobile-bottom-nav-readability.md) | Taller bar that grows by the gesture-bar inset, bigger labels/icons; left: check on a real Android phone |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
+| partial | [next-50o-batch-2026-12.md](next-50o-batch-2026-12.md) | Next 50o (2026-12-06): code-only leftovers — raw fetch, post-combine sweeps, Studio filters, journeys |
 | open    | [next-50-batch-2026-12.md](next-50-batch-2026-12.md) | New Next 50 engineering batch (2026-12): decisions, appeal, CI/e2e, media, ops scripts, retention |
 | open    | [seo-live-curl-checklist.md](seo-live-curl-checklist.md) | Post-deploy curl checklist for OG/JSON-LD on artist and track pages |
 | partial | [next-50h-batch-2026-12.md](next-50h-batch-2026-12.md) | Next 50h (2026-12-06): finish partial leftovers — decisions folds, listen/discover i18n, ranks UI, e2e, android gates |

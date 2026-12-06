@@ -1,6 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
+  getAuthSession,
+  resetAuthSessionForTests,
+} from './auth-session-client';
+import {
   listenSourceForPath,
   referrerHostOf,
   referrerUrlOf,
@@ -10,6 +14,21 @@ import {
 describe('listen heartbeat', () => {
   afterEach(() => {
     vi.restoreAllMocks();
+    resetAuthSessionForTests();
+  });
+
+  it('sends the access token, so the desktop app credits the listen to the signed-in listener', async () => {
+    await getAuthSession().setFromLogin({
+      accessToken: 'tok-1',
+      expiresIn: 600,
+    });
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValue(new Response(null, { status: 204 }));
+    sendListenHeartbeat({ soundId: 's1' }, 'ARTIST_PROFILE');
+    const init = fetchSpy.mock.calls[0]![1]!;
+    expect(new Headers(init.headers).get('Authorization')).toBe('Bearer tok-1');
+    expect(init.keepalive).toBe(true);
   });
 
   it('pings the API without waiting', () => {
