@@ -19,10 +19,21 @@ export type AdminNewsPost = {
 function mockNewsPosts(): AdminNewsPost[] {
   return [
     {
+      id: 'news-governing',
+      headline: 'Looking for governing members',
+      summary:
+        'Tahti ry needs board and association members who care about independent music infrastructure. Help steer grants, studio tools and community radio — not as a brand, as a cooperative.\n\nAsk for more info from Help → Contact support, or write the board if you already know you want in.',
+      imageUrl: '/artwork-presets/artwork-12.webp',
+      authorName: 'Board',
+      publishedAt: '2026-12-01T10:00:00.000Z',
+      createdAt: '2026-12-01T09:30:00.000Z',
+    },
+    {
       id: 'news-1',
       headline: 'Tahti is open. Come find your next favourite.',
       summary:
         'The doors are open! Discover independent music, tune into community radio and build a collection that sounds like you.\n\nArtists, this is your stage: share your music, tell your story and bring listeners along. No ads. No tracking. Just music and the people who make it.\n\nPress play, explore a new channel and help shape what comes next.',
+      imageUrl: '/artwork-presets/artwork-07.webp',
       authorName: 'Board',
       publishedAt: '2026-08-10T09:00:00.000Z',
       createdAt: '2026-08-10T08:30:00.000Z',

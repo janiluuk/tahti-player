@@ -13,17 +13,46 @@ import {
 import { submitSupportTicket, type SupportTicketCategory } from '../api/client';
 import { useAuthStore } from '../stores/authStore';
 
-function categories(
-  t: TFunction<'web'>,
-): Array<{ value: SupportTicketCategory; label: string }> {
+type FeedbackTopic =
+  'MORE_INFO' | 'MEMBERSHIP' | 'TECHNICAL' | 'FINANCIAL' | 'OTHER';
+
+function topics(t: TFunction<'web'>): Array<{
+  value: FeedbackTopic;
+  label: string;
+  category: SupportTicketCategory;
+  subjectHint: string;
+}> {
   return [
     {
-      value: 'ENGAGEMENT_DISPUTE',
-      label: t('supportContactForm.engagementUnits'),
+      value: 'MORE_INFO',
+      label: t('supportContactForm.askMoreInfo'),
+      category: 'OTHER',
+      subjectHint: t('supportContactForm.askMoreInfoSubject'),
     },
-    { value: 'TECHNICAL', label: t('supportContactForm.technical') },
-    { value: 'FINANCIAL', label: t('supportContactForm.billingPayouts') },
-    { value: 'OTHER', label: t('supportContactForm.other') },
+    {
+      value: 'MEMBERSHIP',
+      label: t('supportContactForm.membershipGoverning'),
+      category: 'OTHER',
+      subjectHint: t('supportContactForm.membershipGoverningSubject'),
+    },
+    {
+      value: 'TECHNICAL',
+      label: t('supportContactForm.technical'),
+      category: 'TECHNICAL',
+      subjectHint: '',
+    },
+    {
+      value: 'FINANCIAL',
+      label: t('supportContactForm.billingPayouts'),
+      category: 'FINANCIAL',
+      subjectHint: '',
+    },
+    {
+      value: 'OTHER',
+      label: t('supportContactForm.other'),
+      category: 'OTHER',
+      subjectHint: '',
+    },
   ];
 }
 
@@ -36,13 +65,19 @@ export function SupportContactForm({
 } = {}) {
   const { t } = useTranslation('web');
   const email = useAuthStore((s) => s.user?.email);
+  const topicOptions = topics(t);
   const [contactEmail, setContactEmail] = useState('');
-  const [category, setCategory] = useState<SupportTicketCategory>('OTHER');
-  const [subject, setSubject] = useState('');
+  const [topic, setTopic] = useState<FeedbackTopic>('MORE_INFO');
+  const [subject, setSubject] = useState(
+    () => topicOptions.find((o) => o.value === 'MORE_INFO')?.subjectHint ?? '',
+  );
   const [message, setMessage] = useState('');
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [ticketId, setTicketId] = useState<string | null>(null);
+
+  const active =
+    topicOptions.find((o) => o.value === topic) ?? topicOptions[0]!;
 
   if (ticketId) {
     return (
@@ -63,6 +98,7 @@ export function SupportContactForm({
     <form
       id={SUPPORT_CONTACT_FORM_ID}
       className="border-border flex flex-col gap-3 rounded-lg border p-4"
+      data-testid="help-feedback-form"
       onSubmit={(e) => {
         e.preventDefault();
         setPending(true);
@@ -70,7 +106,7 @@ export function SupportContactForm({
         void submitSupportTicket({
           subject: subject.trim(),
           message: message.trim(),
-          category,
+          category: active.category,
           ...(email ? {} : { contactEmail: contactEmail.trim() }),
         }).then((result) => {
           setPending(false);
@@ -84,10 +120,13 @@ export function SupportContactForm({
       }}
     >
       <SectionTitle
-        title={t('supportContact.contactSupport')}
+        title={t('supportContact.feedbackTitle')}
         wrap
         className="font-display"
       />
+      <p className="text-foreground-secondary -mt-1 text-sm">
+        {t('supportContact.feedbackBlurb')}
+      </p>
       {!email && (
         <Input
           inputMode="email"
@@ -102,13 +141,20 @@ export function SupportContactForm({
         />
       )}
       <Select
-        label={t('supportContact.category')}
-        options={categories(t).map((option) => ({
+        label={t('supportContact.topic')}
+        options={topicOptions.map((option) => ({
           id: option.value,
           label: option.label,
         }))}
-        value={category}
-        onValueChange={(value) => setCategory(value as SupportTicketCategory)}
+        value={topic}
+        onValueChange={(value) => {
+          const next = value as FeedbackTopic;
+          const option = topicOptions.find((o) => o.value === next);
+          setTopic(next);
+          if (option?.subjectHint) {
+            setSubject((prev) => (prev.trim() ? prev : option.subjectHint));
+          }
+        }}
       />
       <Input
         label={t('supportContact.subject')}
