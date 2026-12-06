@@ -9630,7 +9630,7 @@
     "moderateChannelViewBatch33": {
       "documentTitle": "{{name}}: chatin moderointi · Tahti",
       "notAModerator": "@{{username}} ei ole tämän kanavan chatin moderaattori. Kanavan omistaja lisää moderaattorit kohdassa Studio → Fanit.",
-      "chatTitle": "{{name}}: chat",
+      "chatTitle": "{{name}}: chatti",
       "youModerate": "Moderoit tätä chattia kanavalle {{name}}. Voit poistaa viestejä ja estää ihmisiä kirjoittamasta."
     },
     "chatViewBatch33": {
