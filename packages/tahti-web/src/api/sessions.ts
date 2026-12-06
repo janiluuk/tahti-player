@@ -29,7 +29,7 @@ export async function fetchDeviceSessions(): Promise<{
         },
         {
           id: 'mock-session-phone',
-          deviceLabel: 'Safari on iPhone',
+          deviceLabel: 'iPhone',
           createdAt: new Date(Date.now() - 9 * 86_400_000).toISOString(),
           lastUsedAt: new Date(Date.now() - 2 * 86_400_000).toISOString(),
           current: false,
