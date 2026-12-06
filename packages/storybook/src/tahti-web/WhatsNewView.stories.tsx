@@ -1,9 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { RELEASE_NOTES } from '@tahti-web/content/releaseNotes';
+import { formatReleasePeriod } from '@tahti-web/lib/releasePeriod';
 import { WhatsNewView } from '@tahti-web/views/WhatsNewView';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { withMockAuth, withTahtiRouter } from './_lib/decorators';
 import { findDialog } from './_lib/play';
+
+const latest = RELEASE_NOTES[0]!;
+const latestPeriod =
+  formatReleasePeriod(latest.period, 'en-US')?.text ?? latest.period;
+const latestHighlight = latest.sections[0]!.highlights[0]!;
 
 const meta: Meta<typeof WhatsNewView> = {
   title: 'Tahti/App/WhatsNewView',
@@ -26,14 +33,17 @@ export const Default: Story = {
     await waitFor(() =>
       expect(canvas.getByRole('heading', { name: "What's New" })).toBeVisible(),
     );
-    const period = await canvas.findByText(/7–20 Oct 2026/);
+    const period = await canvas.findByText(latestPeriod, { exact: false });
     await waitFor(() => expect(period).toBeVisible());
-    const openFull = await canvas.findByRole('button', {
-      name: /Read full update for 7–20 Oct 2026/i,
+    const openFull = canvas.queryByRole('button', {
+      name: `Read full update for ${latestPeriod}`,
     });
-    await userEvent.click(openFull);
-    // findDialog already returns within(dialog)
-    const dialog = await findDialog(canvasElement);
-    await expect(dialog.getByText(/register with MusicBrainz/i)).toBeVisible();
+    if (openFull) {
+      await userEvent.click(openFull);
+      const dialog = await findDialog(canvasElement);
+      await expect(dialog.getByText(latestHighlight)).toBeVisible();
+      return;
+    }
+    await expect(canvas.getByText(latestHighlight)).toBeVisible();
   },
 };

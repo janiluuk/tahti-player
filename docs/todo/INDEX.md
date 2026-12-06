@@ -29,6 +29,7 @@ Split out of [next-50.md](next-50.md). One file per slice. The parent file stays
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
+| open    | [whatsnew-storybook-play-ci.md](whatsnew-storybook-play-ci.md) | PR #2318 Storybook plays 3/3: WhatsNewView play still asserted raw Oct 2026 period after humanized dates |
 | open    | [help-finnish-native-review.md](help-finnish-native-review.md) | Native review of the redesigned Help and For artists pages |
 | open    | [hearthis-release-product-defaults.md](hearthis-release-product-defaults.md) | Confirm the product defaults for tahti hearthis release |
 | open    | [hearthis-release-live-run.md](hearthis-release-live-run.md) | One live tahti hearthis release run |
