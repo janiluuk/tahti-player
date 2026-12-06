@@ -53,7 +53,7 @@ export function TopBarTextField({
         label={t('topBarTextField.topBarText')}
         value={value}
         maxLength={TOP_BAR_TEXT_MAX_LENGTH}
-        placeholder="e.g. New album out Friday"
+        placeholder={t('topBarTextField.placeholder')}
         onChange={(event) => onChange(event.target.value)}
       />
     </section>

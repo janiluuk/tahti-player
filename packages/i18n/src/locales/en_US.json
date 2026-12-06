@@ -3522,7 +3522,8 @@
       "overlaySubtitle": "Overlay subtitle",
       "overlayTextColor": "Overlay text color",
       "resetToDefaultColors": "Reset to default colors",
-      "saveOverlay": "Save overlay"
+      "saveOverlay": "Save overlay",
+      "schedulePlaceholder": "e.g. Every Friday, 8pm CET"
     },
     "radioSchedule": {
       "yourNextTwoWeeks": "Your next two weeks",
@@ -4158,7 +4159,8 @@
       "nameplateColor": "Nameplate color",
       "useThePageAccent": "Use the page accent",
       "showPageHero": "Show page hero",
-      "theHeaderCardWithYour": "The header card with your avatar, name and stats on your channel page."
+      "theHeaderCardWithYour": "The header card with your avatar, name and stats on your channel page.",
+      "rolePlaceholder": "e.g. Resident DJ"
     },
     "welcomeStrip": {
       "independentMusicLive": "Independent music, live.",
@@ -5575,7 +5577,8 @@
     "savePresetDialog": {
       "savePreset": "Save preset",
       "saveTheCurrentLookUnder": "Save the current look under a name so you can switch back to it later.",
-      "presetName": "Preset name"
+      "presetName": "Preset name",
+      "namePlaceholder": "e.g. Neon night"
     },
     "libraryEmbedsView": {
       "filterEmbedsByProvider": "Filter embeds by provider",
@@ -5676,7 +5679,8 @@
       "artistWebsiteHint": "On your artist.tahti.live page, choose which site bars visitors see. The top bar uses your backdrop colors. A tahti.live link stays available.",
       "showSiteSidebar": "Show left navigation",
       "showSiteBottomBar": "Show bottom bars",
-      "showSiteHeader": "Show top bar"
+      "showSiteHeader": "Show top bar",
+      "placeholder": "e.g. New album out Friday"
     },
     "savedLooksRow": {
       "savedLooks": "Saved looks",

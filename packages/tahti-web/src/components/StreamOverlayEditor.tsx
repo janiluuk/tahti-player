@@ -433,7 +433,7 @@ export function StreamOverlayEditor({ onSaved }: { onSaved?: () => void }) {
           />
           <Input
             label={t('streamOverlay.overlaySubtitle')}
-            placeholder="e.g. Every Friday, 8pm CET"
+            placeholder={t('streamOverlay.schedulePlaceholder')}
             maxLength={120}
             value={overlay.streamOverlaySubtitle}
             onChange={(event) =>

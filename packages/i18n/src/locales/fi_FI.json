@@ -3522,7 +3522,8 @@
       "overlaySubtitle": "Peittokuvan alaotsikko",
       "overlayTextColor": "Peittokuvan tekstin väri",
       "resetToDefaultColors": "Palauta oletusvärit",
-      "saveOverlay": "Tallenna peittokuva"
+      "saveOverlay": "Tallenna peittokuva",
+      "schedulePlaceholder": "esim. Joka perjantai klo 20 (CET)"
     },
     "radioSchedule": {
       "yourNextTwoWeeks": "Seuraavat kaksi viikkoasi",
@@ -4158,7 +4159,8 @@
       "nameplateColor": "Nimikyltin väri",
       "useThePageAccent": "Käytä sivun korosteväriä",
       "showPageHero": "Näytä sivun yläkortti",
-      "theHeaderCardWithYour": "Otsakekortti, jossa on avatarisi, nimesi ja tilastosi kanavasivullasi."
+      "theHeaderCardWithYour": "Otsakekortti, jossa on avatarisi, nimesi ja tilastosi kanavasivullasi.",
+      "rolePlaceholder": "esim. Vakio-DJ"
     },
     "welcomeStrip": {
       "independentMusicLive": "Itsenäistä musiikkia, livenä.",
@@ -5575,7 +5577,8 @@
     "savePresetDialog": {
       "savePreset": "Tallenna esiasetus",
       "saveTheCurrentLookUnder": "Tallenna nykyinen ulkoasu nimellä, jotta voit palata siihen myöhemmin.",
-      "presetName": "Esiasetuksen nimi"
+      "presetName": "Esiasetuksen nimi",
+      "namePlaceholder": "esim. Neonyö"
     },
     "libraryEmbedsView": {
       "filterEmbedsByProvider": "Suodata upotukset palvelun mukaan",
@@ -5676,7 +5679,8 @@
       "artistWebsiteHint": "Valitse, mitkä sivuston palkit kävijät näkevät artist.tahti.live-sivullasi. Yläpalkki käyttää taustasi värejä. Linkki tahti.liveen pysyy aina saatavilla.",
       "showSiteSidebar": "Näytä vasen navigaatio",
       "showSiteBottomBar": "Näytä alapalkit",
-      "showSiteHeader": "Näytä yläpalkki"
+      "showSiteHeader": "Näytä yläpalkki",
+      "placeholder": "esim. Uusi albumi ulos perjantaina"
     },
     "savedLooksRow": {
       "savedLooks": "Tallennetut ulkoasut",

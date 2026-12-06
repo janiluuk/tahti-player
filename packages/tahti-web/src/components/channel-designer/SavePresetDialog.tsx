@@ -42,7 +42,7 @@ export function SavePresetDialog({
           label={t('savePresetDialog.presetName')}
           value={presetNameInput}
           onChange={(event) => onNameChange(event.target.value)}
-          placeholder="e.g. Neon night"
+          placeholder={t('savePresetDialog.namePlaceholder')}
           autoFocus
         />
         <Dialog.Actions>
