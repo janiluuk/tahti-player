@@ -13,9 +13,11 @@ import {
   type MotionComment,
 } from '../api/client';
 import type { FeatureRequest, FeatureRequestStatus } from '../api/types';
+import { CommentComposer } from '../components/CommentComposer';
 import { ListingDate } from '../components/ListingDate';
 import { PageBackLink } from '../components/PageBackLink';
 import { PageEmpty, PageError, PageLoading } from '../components/PageStates';
+import { webT } from '../lib/webT';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
 import { useSettingsModalStore } from '../stores/settingsModalStore';
@@ -333,10 +335,9 @@ export function FeatureRequestsView() {
                         onRetry={() => openThread(r.id)}
                       />
                     ) : comments.length === 0 ? (
-                      <PageEmpty
-                        title={t('empties.noComments')}
-                        description={t('empties.beTheFirstToComment')}
-                      />
+                      <p className="text-foreground-secondary text-sm">
+                        {webT()('commentComposer.noComments')}
+                      </p>
                     ) : (
                       <ul className="border-border divide-border divide-y overflow-hidden rounded-md border text-sm">
                         {comments.map((c) => (
@@ -356,44 +357,36 @@ export function FeatureRequestsView() {
                         ))}
                       </ul>
                     )}
-                    <div className="flex flex-wrap gap-2">
-                      <Input
-                        aria-label={t('featureRequestsView.comment')}
-                        className="min-w-[200px] flex-1"
-                        value={commentBody}
-                        onChange={(e) => setCommentBody(e.target.value)}
-                        placeholder={t('featureRequestsView.addAComment')}
-                      />
-                      <Button
-                        size="sm"
-                        disabled={!commentBody.trim()}
-                        onClick={() => {
-                          void postFeatureRequestComment(
-                            r.id,
-                            commentBody.trim(),
-                          ).then((res) => {
-                            if (!res.ok) {
-                              setActionMsg(res.error);
-                              return;
-                            }
-                            setComments((prev) => [...prev, res.data]);
-                            setCommentBody('');
-                            setRequests((prev) =>
-                              prev.map((row) =>
-                                row.id === r.id
-                                  ? {
-                                      ...row,
-                                      commentCount: row.commentCount + 1,
-                                    }
-                                  : row,
-                              ),
-                            );
-                          });
-                        }}
-                      >
-                        {t('featureRequestsView.post')}
-                      </Button>
-                    </div>
+                    <CommentComposer
+                      value={commentBody}
+                      onChange={setCommentBody}
+                      posting={false}
+                      ariaLabel={t('featureRequestsView.comment')}
+                      placeholder={t('featureRequestsView.addAComment')}
+                      onSubmit={() => {
+                        void postFeatureRequestComment(
+                          r.id,
+                          commentBody.trim(),
+                        ).then((res) => {
+                          if (!res.ok) {
+                            setActionMsg(res.error);
+                            return;
+                          }
+                          setComments((prev) => [...prev, res.data]);
+                          setCommentBody('');
+                          setRequests((prev) =>
+                            prev.map((row) =>
+                              row.id === r.id
+                                ? {
+                                    ...row,
+                                    commentCount: row.commentCount + 1,
+                                  }
+                                : row,
+                            ),
+                          );
+                        });
+                      }}
+                    />
                   </div>
                 )}
               </li>

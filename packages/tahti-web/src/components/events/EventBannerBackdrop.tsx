@@ -6,6 +6,7 @@ import {
   useBackdropFrameMonitor,
   useBackdropFramesSlow,
 } from '../../lib/backdropMotion';
+import { cn } from '../../lib/cn';
 import { hasSoftwareWebGL } from '../../lib/webgl';
 
 /** The event banner (or default artwork) blurred and slowly drifting behind
@@ -15,9 +16,11 @@ import { hasSoftwareWebGL } from '../../lib/webgl';
 export function EventBannerBackdrop({
   src,
   seed,
+  className,
 }: {
   src: string | null;
   seed: string;
+  className?: string;
 }) {
   const reducedMotion = usePrefersReducedMotion();
   const [softwareRendering] = useState(hasSoftwareWebGL);
@@ -29,9 +32,12 @@ export function EventBannerBackdrop({
       aria-hidden
       data-testid="event-banner-backdrop"
       data-still={still || undefined}
-      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      className={cn(
+        'pointer-events-none absolute inset-0 -z-10 overflow-hidden',
+        className,
+      )}
     >
-      <div className="tahti-event-backdrop-drift absolute -inset-[15%] opacity-60 blur-3xl saturate-150">
+      <div className="tahti-event-backdrop-drift absolute -inset-[15%] opacity-80 blur-2xl saturate-150">
         <MediaArtwork
           src={src}
           renditionWidth={1280}
@@ -40,7 +46,7 @@ export function EventBannerBackdrop({
           imageReveal={false}
         />
       </div>
-      <div className="from-background/30 via-background/60 to-background absolute inset-0 bg-linear-to-b" />
+      <div className="from-background/25 via-background/55 to-background absolute inset-0 bg-linear-to-b" />
     </div>
   );
 }

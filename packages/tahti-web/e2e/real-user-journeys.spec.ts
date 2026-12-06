@@ -264,6 +264,9 @@ test('governance: motion discussion supports reading existing comments and posti
     openMotion.getByText('Mock comment — looks good.'),
   ).toBeVisible();
 
+  await openMotion
+    .getByRole('button', { name: 'Comment', exact: true })
+    .click();
   await openMotion.getByPlaceholder('Add a comment…').fill('Sounds good.');
   await openMotion.getByRole('button', { name: 'Post' }).click();
 
@@ -277,6 +280,9 @@ test('governance: motion discussion supports reading existing comments and posti
     .filter({ hasText: 'Confirm annual report' });
   await closedMotion.getByRole('button', { name: 'Discussion' }).click();
   await expect(closedMotion.getByPlaceholder('Add a comment…')).toHaveCount(0);
+  await expect(
+    closedMotion.getByRole('button', { name: 'Comment', exact: true }),
+  ).toHaveCount(0);
 });
 
 test('governance: a member can submit an advisory motion draft', async ({

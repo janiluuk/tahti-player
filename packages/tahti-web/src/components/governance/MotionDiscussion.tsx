@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button, InlineLoader, Input } from '@tahti-player/ui';
+import { Button, InlineLoader } from '@tahti-player/ui';
 
 import {
   fetchMotionComments,
@@ -13,9 +13,10 @@ import type { GovernanceMotion } from '../../api/types';
 import { hasAccountRole } from '../../lib/accountRoles';
 import { webT } from '../../lib/webT';
 import { useAuthStore } from '../../stores/authStore';
+import { CommentComposer } from '../CommentComposer';
 import { ConfirmDialog } from '../ConfirmDialog';
 import { ListingDate } from '../ListingDate';
-import { PageEmpty, PageError } from '../PageStates';
+import { PageError } from '../PageStates';
 
 export function MotionDiscussion({
   motion,
@@ -128,7 +129,9 @@ export function MotionDiscussion({
           ) : !commentsLoaded ? (
             <InlineLoader label={t('motionDiscussion.loading')} textSize="xs" />
           ) : comments.length === 0 ? (
-            <PageEmpty title={t('empties.noComments')} />
+            <p className="text-foreground-secondary text-sm">
+              {webT()('commentComposer.noComments')}
+            </p>
           ) : (
             <ul className="border-border divide-border divide-y overflow-hidden rounded-md border text-sm">
               {comments.map((c) => (
@@ -170,10 +173,13 @@ export function MotionDiscussion({
             </ul>
           )}
           {canPost && (
-            <form
-              className="flex flex-wrap gap-2"
-              onSubmit={(event) => {
-                event.preventDefault();
+            <CommentComposer
+              value={commentBody}
+              onChange={setCommentBody}
+              posting={false}
+              ariaLabel={t('motionDiscussion.addAComment')}
+              placeholder={t('motionDiscussion.addAComment2')}
+              onSubmit={() => {
                 void postMotionComment(motion.id, commentBody.trim()).then(
                   (r) => {
                     if (!r.ok) {
@@ -187,18 +193,7 @@ export function MotionDiscussion({
                   },
                 );
               }}
-            >
-              <Input
-                className="min-w-[200px] flex-1"
-                value={commentBody}
-                onChange={(e) => setCommentBody(e.target.value)}
-                aria-label={t('motionDiscussion.addAComment')}
-                placeholder={t('motionDiscussion.addAComment2')}
-              />
-              <Button size="sm" disabled={!commentBody.trim()} type="submit">
-                {t('motionDiscussion.post')}
-              </Button>
-            </form>
+            />
           )}
         </div>
       )}

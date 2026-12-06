@@ -3847,7 +3847,9 @@
       "tempoRangeForMixableTracks": "Tempo range for mixable tracks",
       "howFarATrackS": "How far a track's BPM may be from the one you're playing.",
       "countHalfAndDoubleTempo": "Count half and double tempo",
-      "a70BpmTrackThen": "A 70 BPM track then matches a 140 BPM one."
+      "a70BpmTrackThen": "A 70 BPM track then matches a 140 BPM one.",
+      "colorCoding": "Colour code by key and tempo",
+      "colorCodingHint": "Tints each key by its place on the Camelot wheel, and marks keys and tempos that mix with the track playing now."
     },
     "channelLayersPanel": {
       "chooseWhichPlaylistThisBlock": "Choose which playlist this block shows.",
@@ -10764,6 +10766,19 @@
       "allMatching": "All {{n}} tracks matching the current view",
       "groupTracks_one": "{{n}} track from “{{name}}”",
       "groupTracks_other": "{{n}} tracks from “{{name}}”"
+    },
+    "mixColor": {
+      "keySame": "Same key as the playing track",
+      "keyUp": "One step up the Camelot wheel from the playing track",
+      "keyDown": "One step down the Camelot wheel from the playing track",
+      "keyRelative": "Relative key of the playing track",
+      "bpmMatch": "Tempo mixes with the playing track",
+      "bpmNear": "Tempo is close to the playing track"
+    },
+    "commentComposer": {
+      "comment": "Comment",
+      "cancel": "Cancel",
+      "noComments": "No comments yet."
     }
   },
   "studioEditor": {

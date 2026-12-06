@@ -1,4 +1,3 @@
-import { MessageSquarePlus } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
@@ -11,10 +10,9 @@ import type { TrackComment } from '../api/types';
 import { toastWithUndo } from '../lib/undoToast';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
-import { CommentComposer } from './CommentComposer';
+import { CommentComposer, type CommentComposerHandle } from './CommentComposer';
 import { CommentItem } from './CommentItem';
 import { ConfirmDialog } from './ConfirmDialog';
-import { PageEmpty } from './PageStates';
 
 export function EventComments({
   eventId,
@@ -32,7 +30,7 @@ export function EventComments({
   const [posting, setPosting] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
-  const composerRef = useRef<HTMLTextAreaElement>(null);
+  const composerRef = useRef<CommentComposerHandle>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -93,12 +91,6 @@ export function EventComments({
     );
   };
 
-  const emptyDescription = enabled
-    ? user
-      ? t('eventComments.emptyFirstSignedIn')
-      : t('eventComments.emptyFirstGuest')
-    : t('eventComments.emptyDisabled');
-
   return (
     <section
       className="flex flex-col gap-3"
@@ -109,31 +101,14 @@ export function EventComments({
         {t('eventComments.title')}
       </h2>
       {comments.length === 0 ? (
-        <PageEmpty
-          className="items-start p-0 text-left"
-          title={t('eventComments.emptyTitle')}
-          description={emptyDescription}
-          action={
-            !enabled ? undefined : user ? (
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => composerRef.current?.focus()}
-              >
-                <MessageSquarePlus size={16} aria-hidden />
-                {t('emptyActions.beFirstToComment')}
-              </Button>
-            ) : (
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => openAuth('login')}
-              >
-                {t('eventComments.logInToComment')}
-              </Button>
-            )
-          }
-        />
+        <p
+          className="text-foreground-secondary text-sm"
+          data-testid="event-comments-empty"
+        >
+          {enabled
+            ? t('commentComposer.noComments')
+            : t('eventComments.emptyDisabled')}
+        </p>
       ) : (
         <ul className="flex flex-col gap-4" data-testid="event-comments-list">
           {comments.map((comment) => (
@@ -167,16 +142,16 @@ export function EventComments({
           placeholder={t('eventComments.placeholder')}
           data-testid="event-comments-composer"
         />
-      ) : comments.length > 0 ? (
+      ) : (
         <Button
-          variant="secondary"
+          variant="text"
           size="sm"
           className="self-start"
           onClick={() => openAuth('login')}
         >
           {t('eventComments.logInToComment')}
         </Button>
-      ) : null}
+      )}
       <ConfirmDialog
         isOpen={pendingDeleteId !== null}
         destructive

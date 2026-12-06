@@ -3847,7 +3847,9 @@
       "tempoRangeForMixableTracks": "Miksattavien kappaleiden tempoalue",
       "howFarATrackS": "Kuinka kaukana kappaleen BPM saa olla soivasta kappaleesta.",
       "countHalfAndDoubleTempo": "Huomioi puoli- ja kaksinkertainen tempo",
-      "a70BpmTrackThen": "Silloin 70 BPM:n kappale sopii 140 BPM:n kappaleeseen."
+      "a70BpmTrackThen": "Silloin 70 BPM:n kappale sopii 140 BPM:n kappaleeseen.",
+      "colorCoding": "Värikoodaa sävellajin ja tempon mukaan",
+      "colorCodingHint": "Sävyttää sävellajit Camelot-kehän mukaan ja merkitsee sävellajit ja tempot, jotka miksautuvat nyt soivan kappaleen kanssa."
     },
     "channelLayersPanel": {
       "chooseWhichPlaylistThisBlock": "Valitse, minkä soittolistan tämä lohko näyttää.",
@@ -10764,6 +10766,19 @@
       "allMatching": "Kaikki {{n}} nykyiseen näkymään sopivaa kappaletta",
       "groupTracks_one": "{{n}} kappale: “{{name}}”",
       "groupTracks_other": "{{n}} kappaletta: “{{name}}”"
+    },
+    "mixColor": {
+      "keySame": "Sama sävellaji kuin soivassa kappaleessa",
+      "keyUp": "Yksi askel ylös Camelot-kehällä soivasta kappaleesta",
+      "keyDown": "Yksi askel alas Camelot-kehällä soivasta kappaleesta",
+      "keyRelative": "Soivan kappaleen rinnakkaissävellaji",
+      "bpmMatch": "Tempo miksautuu soivan kappaleen kanssa",
+      "bpmNear": "Tempo on lähellä soivaa kappaletta"
+    },
+    "commentComposer": {
+      "comment": "Kommentoi",
+      "cancel": "Peruuta",
+      "noComments": "Ei vielä kommentteja."
     }
   },
   "studioEditor": {

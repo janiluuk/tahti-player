@@ -10,7 +10,7 @@ export type FeedView = 'stories' | 'calendar';
 
 export type DiscoverSearch = EventsSearch & {
   tab?: Exclude<DiscoverTab, 'discover'>;
-  view?: 'calendar';
+  view?: 'calendar' | 'map';
 };
 
 const SEARCH_TABS = new Set<Exclude<DiscoverTab, 'discover'>>([

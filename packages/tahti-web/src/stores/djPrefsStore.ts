@@ -15,6 +15,8 @@ type DjPrefsState = {
   setBpmTolerance: (value: BpmTolerance) => void;
   halfDouble: boolean;
   setHalfDouble: (value: boolean) => void;
+  colorCoding: boolean;
+  setColorCoding: (value: boolean) => void;
 };
 
 export const useDjPrefsStore = create<DjPrefsState>()(
@@ -26,6 +28,8 @@ export const useDjPrefsStore = create<DjPrefsState>()(
       setBpmTolerance: (bpmTolerance) => set({ bpmTolerance }),
       halfDouble: true,
       setHalfDouble: (halfDouble) => set({ halfDouble }),
+      colorCoding: false,
+      setColorCoding: (colorCoding) => set({ colorCoding }),
     }),
     { name: 'tahti-dj-prefs' },
   ),

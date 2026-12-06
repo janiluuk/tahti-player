@@ -108,6 +108,8 @@
     "hostedListings": "City listings",
     "region": "Region",
     "allRegions": "All of Finland",
+    "rangeToday": "Today",
+    "viewMap": "Map",
     "source": "Calendar source",
     "allSources": "All calendars",
     "includeAllEvents": "Include non-music events",
@@ -174,5 +176,14 @@
     "kainuu": "Kainuu",
     "lappi": "Lapland",
     "ahvenanmaa": "Åland"
+  },
+  "eventMap": {
+    "label": "Map of events",
+    "places": "Towns with events",
+    "pin_one": "{{place}}: {{count}} event",
+    "pin_other": "{{place}}: {{count}} events",
+    "unplaced_one": "{{count}} event has no known town and is not on the map.",
+    "unplaced_other": "{{count}} events have no known town and are not on the map.",
+    "loading": "Loading the map…"
   }
 }

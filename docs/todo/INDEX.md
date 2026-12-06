@@ -11,7 +11,6 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
-| partial | [audio-editor-ux-audit.md](audio-editor-ux-audit.md) | Audio editor audit 2026-12-06 shipped (#2281); left: check on beta that cdn.tahti.live sends CORS headers for the editor fetch |
 | open    | [backup-audit-all-hosts.md](backup-audit-all-hosts.md) | Backups across all monitored hosts: vimage6 (monitoring + off-host target) down, tahti media never backed up, pi4/pi5/web have none; restic 3-2-1 plan |
 | open    | [cdn-tahti-local-migration.md](cdn-tahti-local-migration.md) | Production media lost (tahti bucket never backed up); recover, move MinIO + cache to tahti.local, replica on vimage, offsite DR |
 | partial | [beta-launch-findings.md](beta-launch-findings.md) | Channel blocks packing regression covered; left: beta content cleanup + live beta checks |
@@ -20,7 +19,7 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 | open    | [final-season-hardening.md](final-season-hardening.md) | Batch A/B + CSP + SR code-audit; CSRF/CORS/host-only cookie built behind flags (tahti-org, off by default); left: CSRF rollout off → report → enforce, host-only cookie decision, real screen-reader run |
 | partial | [first-100-users-infra.md](first-100-users-infra.md) | Verified on vimage 2026-11-02: rate limits fail closed, disk fine; backup restore test + vimage6 push fixed in tahti-org#1042; left: leaked restore containers, MinIO mirror + DR alias |
 | partial | [yaniho-sets-covers.md](yaniho-sets-covers.md) | 183 DJ_SET on yaniho; Studio DJ set series create hint (next-50i); left: public-read covers, ops artwork re-fetch |
-| partial | [hearthis-import-embeds-originals.md](hearthis-import-embeds-originals.md) | CLI + org DJ_SET-preserve localize on main; left: live yaniho dry-run → apply |
+| partial | [hearthis-import-embeds-originals.md](hearthis-import-embeds-originals.md) | yaniho dry-run done, embeds importing; left: CLI silent-exit bug, re-login, resumable Sets run |
 | blocked | [fan-live-chat-discoverable.md](fan-live-chat-discoverable.md) | Live verify Centrifugo Send on brand-new channel — playbook ready |
 
 ## Next 50 slices
