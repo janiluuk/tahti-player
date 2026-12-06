@@ -1,3 +1,12 @@
+## 2026-12-07 — Community chat polish (0.0.572)
+
+Yhteisökeskustelu room label Tahti - Yleinen; empty copy “Aika hiljaista
+vielä” / “Still pretty quiet”; emoji reactions behind a smile toggle next
+to the composer; signed-in posts use safe display name / username (never
+email); guests still need hCaptcha before join when the site key is set
+(org enforces official handle + rejects email nicks). Companion: tahti-org
+#1224.
+
 ## 2026-12-07 — Studio polish batch (0.0.571)
 
 ImportWizard source logos + Google Drive; Tracks stats pills; link page

@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
-    version: '0.0.571',
+    version: '0.0.572',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Community chat’s main room is labelled Tahti - Yleinen, the empty room says it’s still quiet, reactions sit behind a smile button next to the message box, and guests prove they’re human with hCaptcha before joining while signed-in people post under their artist name or username — never an email.',
           'The Tahti Radio player lists upcoming and recent tracks more tightly, and the same waveform button as the full-screen player lets you turn the backdrop off or pick another look — remembered for that station.',
           'Track and release notices in the inbox, account menu and toast pop-ups show the cover art beside the text, so you can recognise the music at a glance.',
           'The notifications menu shows when each notice arrived and a small X to clear it, and toast pop-ups always offer a corner close control so you can dismiss them without waiting.',
