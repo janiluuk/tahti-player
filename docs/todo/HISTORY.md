@@ -1,3 +1,26 @@
+## 2026-12-07 — SEO artist/track search live QA (fold)
+
+From `seo-artist-track-search.md` + `seo-live-curl-checklist.md`. Org #1205
+(OG WebP fallback, Twitter tags, MusicGroup/MusicRecording JSON-LD) and
+tahti-web nginx `$og_bot` (incl. Googlebot) already on production. Live curl
+2026-12-07: Facebook/Twitterbot/Googlebot on `/u/yaniho` and a sitemap track
+return title, description, non-default `og:image`/`twitter:image`, and JSON-LD;
+normal browsers still get the SPA shell.
+
+## 2026-12-07 — Next 50i + 50k batch maps (fold)
+
+From `next-50i-batch-2026-12.md` and `next-50k-batch-2026-12.md`. Both maps
+were 50/50 shipped; live/ops leftovers stay on their INDEX leaves. Batch-map
+hygiene also marks next-50-batch e2e SPA screenshot/atlas,
+`i18n-studio-namespace-split`, OpenAPI/TestContext done (already in next-30g /
+org next-30b / #2269).
+
+## 2026-12-07 — Next 50j + 50f batch maps (fold)
+
+From `next-50j-batch-2026-12.md` and `next-50f-batch-2026-12.md`. Every map
+row was shipped or carried (50j → 50k, then 50k folded; 50f leftovers were
+DECISIONS / next-30g ships). Live/ops leftovers stay on INDEX leaves.
+
 ## 2026-12-07 — Community chat polish (fold)
 
 From `community-chat-polish.md` (0.0.572). Room label Tahti - Yleinen;
