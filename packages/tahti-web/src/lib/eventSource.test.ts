@@ -41,4 +41,8 @@ describe('eventSource', () => {
     expect(matchesHosted(own, 'listings')).toBe(false);
     expect(matchesHosted(listing, 'all')).toBe(true);
   });
+
+  it('names Facebook as the source of a Facebook import', () => {
+    expect(eventSourceLabel('facebook')).toBe("organiser's Facebook page");
+  });
 });

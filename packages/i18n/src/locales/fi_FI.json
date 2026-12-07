@@ -10117,7 +10117,8 @@
       "hiddenToast": "Tapahtuma piilotettu",
       "shownToast": "Tapahtuma näytetään taas",
       "importNow": "Hae kaupunkien tapahtumat nyt",
-      "importQueued": "Haku aloitettu. Uudet tapahtumat näkyvät minuutin parin päästä."
+      "importQueued": "Haku aloitettu. Uudet tapahtumat näkyvät minuutin parin päästä.",
+      "facebook": "järjestäjän Facebook-sivu"
     },
     "strings50n": {
       "placeAt": "Sijoita {{title}} kohtaan {{time}}",

@@ -38,6 +38,8 @@ export function eventSourceLabel(
       return i18n.t('web:eventSource.espoo');
     case 'linkedevents-vantaa':
       return i18n.t('web:eventSource.vantaa');
+    case 'facebook':
+      return i18n.t('web:eventSource.facebook');
     default:
       if (importedFrom.startsWith('linkedevents-')) {
         const place = importedFrom.slice('linkedevents-'.length).trim();
