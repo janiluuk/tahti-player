@@ -6446,7 +6446,8 @@
       "sharePENDING": "Sending",
       "shareSENT": "Posted",
       "shareFAILED": "Failed",
-      "retryShare": "Retry"
+      "retryShare": "Retry",
+      "facebookEvent": "Facebook event"
     },
     "routes-helpText": {
       "backToListen": "Back to Listen"

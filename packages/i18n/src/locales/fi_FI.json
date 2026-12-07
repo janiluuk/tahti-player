@@ -6446,7 +6446,8 @@
       "sharePENDING": "Lähetetään",
       "shareSENT": "Julkaistu",
       "shareFAILED": "Epäonnistui",
-      "retryShare": "Yritä uudelleen"
+      "retryShare": "Yritä uudelleen",
+      "facebookEvent": "Facebook-tapahtuma"
     },
     "routes-helpText": {
       "backToListen": "Takaisin Kuuntele-sivulle"
