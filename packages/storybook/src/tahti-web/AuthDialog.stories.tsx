@@ -195,36 +195,20 @@ export const JoinAsArtist: Story = {
   },
 };
 
-/** API field errors land on the matching control in red, not a footer dump. */
+/** API field errors land on the matching control in red, not a footer dump.
+ * Seed after open — AuthDialog clears store errors when the modal mounts. */
 export const JoinFieldErrors: Story = {
-  decorators: [
-    withLocale('en_US'),
-    (Story) => {
-      useAuthStore.setState({
-        user: null,
-        hydrated: true,
-        loading: false,
-        error: null,
-        errorCode: null,
-        fieldErrors: {
-          email: 'email is already taken',
-        },
-        totpChallengeId: null,
-      });
-      useAuthModalStore.setState({
-        isOpen: true,
-        mode: 'join',
-        oauthError: null,
-        joinKind: null,
-      });
-      return <Story />;
-    },
-  ],
+  decorators: [withLocale('en_US'), withAuthModal('join')],
   play: async ({ canvasElement }) => {
     const dialog = await findDialog(canvasElement, /Join/);
+    useAuthStore.setState({
+      fieldErrors: {
+        email: 'email is already taken',
+      },
+    });
     await expect(
-      await dialog.findByText(/An account with this email already exists/),
-    ).toBeVisible();
+      await dialog.findByLabelText('Email'),
+    ).toHaveAccessibleErrorMessage(/An account with this email already exists/);
     await expect(
       dialog.queryByText(/Before you can create the account/),
     ).toBeNull();
