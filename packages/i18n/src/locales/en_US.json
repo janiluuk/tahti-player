@@ -10239,7 +10239,11 @@
     "commentThreads": {
       "question": "Question",
       "replies": "Replies",
-      "askArtist": "Question for the artist"
+      "askArtist": "Question for the artist",
+      "reply": "Reply",
+      "replyTo": "Reply to {{name}}",
+      "sendReply": "Send reply",
+      "cancelReply": "Cancel"
     },
     "aiDj": {
       "tab": "AI DJ",

@@ -10239,7 +10239,11 @@
     "commentThreads": {
       "question": "Kysymys",
       "replies": "Vastaukset",
-      "askArtist": "Kysymys artistille"
+      "askArtist": "Kysymys artistille",
+      "reply": "Vastaa",
+      "replyTo": "Vastaa käyttäjälle {{name}}",
+      "sendReply": "Lähetä vastaus",
+      "cancelReply": "Peruuta"
     },
     "aiDj": {
       "tab": "AI-DJ",

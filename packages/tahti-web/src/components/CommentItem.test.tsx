@@ -78,4 +78,26 @@ describe('CommentItem', () => {
     );
     expect(screen.queryByRole('button')).toBeNull();
   });
+
+  it('lets the artist answer under a comment', async () => {
+    const onReply = vi.fn(async () => true);
+    render(
+      <ul>
+        <CommentItem comment={COMMENT} onReply={onReply} />
+      </ul>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Reply' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'Reply to Fan' }), {
+      target: { value: 'Thanks for listening' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Send reply' }));
+    await vi.waitFor(() =>
+      expect(onReply).toHaveBeenCalledWith('Thanks for listening'),
+    );
+    await vi.waitFor(() =>
+      expect(
+        screen.queryByRole('textbox', { name: 'Reply to Fan' }),
+      ).toBeNull(),
+    );
+  });
 });

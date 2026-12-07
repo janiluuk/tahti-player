@@ -1,8 +1,8 @@
-import { Trash2Icon } from 'lucide-react';
-import type { CSSProperties, ReactNode } from 'react';
+import { ReplyIcon, Trash2Icon } from 'lucide-react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Badge, Button, MediaArtwork } from '@tahti-player/ui';
+import { Badge, Button, MediaArtwork, Textarea } from '@tahti-player/ui';
 
 import type { TrackComment } from '../api/types';
 import { cn } from '../lib/cn';
@@ -24,6 +24,7 @@ export function CommentItem({
   style,
   accentColor,
   replies,
+  onReply,
 }: {
   comment: TrackComment;
   /** Body to show when the caller has stripped markup (e.g. a timestamp). */
@@ -38,8 +39,14 @@ export function CommentItem({
   accentColor?: string;
   /** Answers under this comment, shown indented. */
   replies?: TrackComment[];
+  /** Lets the viewer answer under this comment (the artist on their own
+   * track). Resolves to whether the reply was posted. */
+  onReply?: (text: string) => Promise<boolean>;
 }) {
   const { t } = useTranslation('web');
+  const [replying, setReplying] = useState(false);
+  const [replyDraft, setReplyDraft] = useState('');
+  const [sendingReply, setSendingReply] = useState(false);
   const viewerUsername = useAuthStore((s) => s.user?.username);
   const isOwn = viewerUsername === comment.authorUsername;
   return (
@@ -84,6 +91,66 @@ export function CommentItem({
           />
         </div>
         <p className="mt-1 text-sm">{text ?? comment.body}</p>
+        {onReply && !replying ? (
+          <Button
+            variant="text"
+            size="sm"
+            className="mt-1 h-auto px-0"
+            onClick={() => setReplying(true)}
+          >
+            <ReplyIcon size={14} aria-hidden className="mr-1.5" />
+            {t('commentThreads.reply')}
+          </Button>
+        ) : null}
+        {onReply && replying ? (
+          <form
+            className="mt-2 flex flex-col gap-2"
+            onSubmit={async (event) => {
+              event.preventDefault();
+              const body = replyDraft.trim();
+              if (!body) {
+                return;
+              }
+              setSendingReply(true);
+              const posted = await onReply(body);
+              setSendingReply(false);
+              if (posted) {
+                setReplyDraft('');
+                setReplying(false);
+              }
+            }}
+          >
+            <Textarea
+              aria-label={t('commentThreads.replyTo', {
+                name: comment.authorDisplayName,
+              })}
+              value={replyDraft}
+              rows={2}
+              maxLength={2000}
+              onChange={(e) => setReplyDraft(e.target.value)}
+            />
+            <div className="flex gap-2">
+              <Button
+                type="submit"
+                size="sm"
+                disabled={sendingReply || !replyDraft.trim()}
+              >
+                {t('commentThreads.sendReply')}
+              </Button>
+              <Button
+                type="button"
+                variant="text"
+                size="sm"
+                onClick={() => {
+                  setReplying(false);
+                  setReplyDraft('');
+                }}
+              >
+                {t('commentThreads.cancelReply')}
+              </Button>
+            </div>
+          </form>
+        ) : null}
         {replies && replies.length > 0 ? (
           <ul
             className="border-border/60 mt-3 flex flex-col gap-3 border-l-2 pl-3"
