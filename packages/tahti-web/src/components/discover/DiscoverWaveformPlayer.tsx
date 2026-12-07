@@ -1,5 +1,5 @@
 import { PauseIcon, PlayIcon, XIcon } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
@@ -11,6 +11,7 @@ import {
 } from '@tahti-player/ui';
 
 import type { DiscoverTrackItem, TahtiPlayable } from '../../api/types';
+import { useRowPeaks } from '../../hooks/useRowPeaks';
 import { useDominantColor } from '../../lib/useDominantColor';
 import { usePlayerStore } from '../../stores/playerStore';
 import { WaveformSeekbar } from '../tahti/WaveformSeekbar';
@@ -39,7 +40,15 @@ export function DiscoverWaveformPlayer({
   const isCurrent = currentId === selection.playable.id;
   const isPlaying = isCurrent && (status === 'playing' || status === 'loading');
   const progress = isCurrent && duration > 0 ? currentTime / duration : 0;
-  const peaks = (isCurrent ? currentPeaks : null) ?? selection.playable.peaks;
+  const ownPeaks =
+    (isCurrent && currentPeaks?.length ? currentPeaks : null) ??
+    (selection.playable.peaks?.length ? selection.playable.peaks : null);
+  const fillItems = useMemo(
+    () => (ownPeaks ? [] : [{ id: selection.playable.id, peaks: null }]),
+    [ownPeaks, selection.playable.id],
+  );
+  const filled = useRowPeaks(fillItems);
+  const peaks = ownPeaks ?? filled[selection.playable.id] ?? null;
   const sectionRef = useRef<HTMLElement>(null);
   const [dark, setDark] = useState(false);
   const coverRgb = useDominantColor(selection.item.coverUrl);

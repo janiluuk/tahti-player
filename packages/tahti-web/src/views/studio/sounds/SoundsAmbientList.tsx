@@ -28,6 +28,7 @@ import { dateLocaleTag } from '../../../lib/locale';
 import { persistSoftCover } from '../../../lib/persistSoftCover';
 import { formatDuration } from '../../../lib/playableToTrack';
 import { usePlayerStore } from '../../../stores/playerStore';
+import { isProcessingSound } from './soundProcessing';
 import { SoundsListTable } from './SoundsListTable';
 import { soundStatusExtras } from './soundStatusExtras';
 import type { StudioSoundsState } from './useStudioSoundsState';
@@ -81,13 +82,6 @@ export function SoundTitle({ item }: { item: StudioSound }) {
     <Link to="/t/$id" params={{ id: item.id }} className="hover:underline">
       {item.title}
     </Link>
-  );
-}
-
-function isProcessingSound(item: StudioSound): boolean {
-  return (
-    !item.embedProvider &&
-    (item.status === 'PENDING' || item.status === 'PROCESSING')
   );
 }
 
