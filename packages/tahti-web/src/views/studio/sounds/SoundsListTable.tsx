@@ -18,18 +18,12 @@ import { EMBED_PROVIDER_LABEL, embedSrcFor } from '../../../lib/embedSrc';
 import { formatDuration } from '../../../lib/playableToTrack';
 import { studioT } from '../../../lib/webT';
 import { usePlayerStore } from '../../../stores/playerStore';
+import { isProcessingSound } from './soundProcessing';
 import { formatUploadDate, SoundTitle } from './SoundsAmbientList';
 import type { StudioSoundsState } from './useStudioSoundsState';
 
 const dash = (value: string | number | null | undefined) =>
   value === null || value === undefined || value === '' ? '—' : String(value);
-
-function isProcessingSound(sound: StudioSound): boolean {
-  return (
-    !sound.embedProvider &&
-    (sound.status === 'PENDING' || sound.status === 'PROCESSING')
-  );
-}
 
 function visibilityLabel(sound: StudioSound): string {
   if (sound.visibility === 'UNLISTED') {
