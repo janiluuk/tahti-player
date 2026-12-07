@@ -11,6 +11,7 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
+| open    | [sign-in-notice-new-location.md](sign-in-notice-new-location.md) | New-sign-in email only when a new device also signs in from a new city or country (org `sign-in-notice.ts` + geoip) |
 | open    | [backup-audit-all-hosts.md](backup-audit-all-hosts.md) | Backups across all monitored hosts: vimage6 (monitoring + off-host target) down, tahti media never backed up, pi4/pi5/web have none; restic 3-2-1 plan |
 | open    | [cdn-tahti-local-migration.md](cdn-tahti-local-migration.md) | Production media lost (tahti bucket never backed up); recover, move MinIO + cache to tahti.local, replica on vimage, offsite DR |
 | partial | [beta-launch-findings.md](beta-launch-findings.md) | Channel blocks packing regression covered; left: beta content cleanup + live beta checks |
