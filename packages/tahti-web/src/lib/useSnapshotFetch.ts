@@ -4,12 +4,22 @@ const STORAGE_PREFIX = 'tahti-web:snapshot:';
 
 type Snapshot<T> = { at: number; value: T };
 
+/** Presigned image links in API answers expire after an hour; a snapshot
+ * older than this would show covers that answer 403, so it is not shown. */
+export const SNAPSHOT_MAX_AGE_MS = 45 * 60 * 1000;
+
+function fresh<T>(snapshot: Snapshot<T> | null): Snapshot<T> | null {
+  return snapshot && Date.now() - snapshot.at < SNAPSHOT_MAX_AGE_MS
+    ? snapshot
+    : null;
+}
+
 const memory = new Map<string, Snapshot<unknown>>();
 
 function readSnapshot<T>(key: string): Snapshot<T> | null {
   const hit = memory.get(key);
   if (hit) {
-    return hit as Snapshot<T>;
+    return fresh(hit as Snapshot<T>);
   }
   try {
     const raw = sessionStorage.getItem(STORAGE_PREFIX + key);
@@ -18,7 +28,7 @@ function readSnapshot<T>(key: string): Snapshot<T> | null {
     }
     const parsed = JSON.parse(raw) as Snapshot<T>;
     memory.set(key, parsed);
-    return parsed;
+    return fresh(parsed);
   } catch {
     return null;
   }
