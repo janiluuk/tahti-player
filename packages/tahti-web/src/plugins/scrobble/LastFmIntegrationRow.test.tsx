@@ -69,4 +69,26 @@ describe('LastFmIntegrationRow own API key', () => {
       'https://www.last.fm/api/auth/?token=t',
     );
   });
+
+  it('opens a setup dialog that links straight to the Last.fm API pages', async () => {
+    await act(async () => {
+      render(<LastFmIntegrationRow />);
+    });
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Use your own Last.fm API key' }),
+    );
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog).toHaveTextContent('Connect with your own API key');
+    expect(
+      screen
+        .getByRole('link', { name: /Open the Last.fm API account form/ })
+        .getAttribute('href'),
+    ).toBe('https://www.last.fm/api/account/create');
+    expect(
+      screen
+        .getByRole('link', { name: /Your Last.fm API accounts/ })
+        .getAttribute('href'),
+    ).toBe('https://www.last.fm/api/accounts');
+    expect(screen.getByLabelText('Last.fm API key')).toBeInTheDocument();
+  });
 });

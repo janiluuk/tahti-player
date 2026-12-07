@@ -26,7 +26,7 @@ function euros(cents: number): string {
 }
 
 export function PurchaseTiersEditor({ onChanged }: { onChanged?: () => void }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [tiers, setTiers] = useState<PurchaseTierRow[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -106,14 +106,14 @@ export function PurchaseTiersEditor({ onChanged }: { onChanged?: () => void }) {
         <div className="border-border flex items-center justify-between gap-3 rounded-lg border px-3 py-2">
           <div>
             <p className="text-sm font-medium">
-              {t('purchaseTiersEditor.showTheStore')}
+              {t('studio:purchaseTiersEditor.showTheStore')}
             </p>
             <p className="text-foreground-secondary text-xs">
-              {t('purchaseTiersEditor.turnThisOnAndThe')}
+              {t('studio:purchaseTiersEditor.turnThisOnAndThe')}
             </p>
           </div>
           <Toggle
-            label={t('purchaseTiersEditor.showTheStoreOnYour')}
+            label={t('studio:purchaseTiersEditor.showTheStoreOnYour')}
             checked={storeEnabled}
             disabled={savingStore}
             onChange={(next) => void toggleStore(next)}
@@ -122,20 +122,20 @@ export function PurchaseTiersEditor({ onChanged }: { onChanged?: () => void }) {
       )}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-foreground-secondary text-xs">
-          {t('tiers.purchaseIntro')}
+          {t('studio:tiers.purchaseIntro')}
         </p>
         <Tooltip
-          content={t('tiers.newPurchaseTier')}
+          content={t('studio:tiers.newPurchaseTier')}
           side="bottom"
           wrapperClassName="inline-flex"
         >
           <Button
             size="sm"
             onClick={openCreate}
-            aria-label={t('tiers.newPurchaseTier')}
+            aria-label={t('studio:tiers.newPurchaseTier')}
           >
             <PlusIcon size={16} aria-hidden className="mr-1.5" />
-            {t('tiers.newTier')}
+            {t('studio:tiers.newTier')}
           </Button>
         </Tooltip>
       </div>
@@ -155,7 +155,7 @@ export function PurchaseTiersEditor({ onChanged }: { onChanged?: () => void }) {
           action={
             <Button size="sm" variant="secondary" onClick={openCreate}>
               <PlusIcon size={16} aria-hidden />
-              {t('tiers.newTier')}
+              {t('studio:tiers.newTier')}
             </Button>
           }
         />
@@ -204,8 +204,8 @@ export function PurchaseTiersEditor({ onChanged }: { onChanged?: () => void }) {
                 }}
               >
                 {tier.active === false
-                  ? t('purchaseTiersEditorStates.activate')
-                  : t('purchaseTiersEditorStates.deactivate')}
+                  ? t('studio:purchaseTiersEditorStates.activate')
+                  : t('studio:purchaseTiersEditorStates.deactivate')}
               </Button>
             </li>
           ))}
@@ -239,7 +239,7 @@ export function PurchaseTiersEditor({ onChanged }: { onChanged?: () => void }) {
                 setMsg(r.error);
                 return;
               }
-              setMsg(t('purchaseTiersEditorStates.tierCreated'));
+              setMsg(t('studio:purchaseTiersEditorStates.tierCreated'));
               closeCreate();
               reload();
             });
@@ -248,13 +248,13 @@ export function PurchaseTiersEditor({ onChanged }: { onChanged?: () => void }) {
           <Dialog.Title>
             <span className="inline-flex items-center gap-2">
               <CircleDollarSignIcon size={18} aria-hidden />
-              {t('purchaseTiersEditor.newPurchaseTier')}
+              {t('studio:purchaseTiersEditor.newPurchaseTier')}
             </span>
           </Dialog.Title>
           <div className="mt-4 flex flex-col gap-3">
             <Input
               autoComplete="off"
-              label={t('purchaseTiersEditor.name')}
+              label={t('studio:purchaseTiersEditor.name')}
               value={name}
               onChange={(e) => setName(e.target.value)}
               autoFocus
@@ -262,15 +262,15 @@ export function PurchaseTiersEditor({ onChanged }: { onChanged?: () => void }) {
             <Input
               label={
                 priceOptional
-                  ? t('purchaseTiersEditorStates.suggestedPrice')
-                  : t('purchaseTiersEditorStates.price')
+                  ? t('studio:purchaseTiersEditorStates.suggestedPrice')
+                  : t('studio:purchaseTiersEditorStates.price')
               }
               value={eurosAmt}
               onChange={(e) => setEurosAmt(e.target.value)}
             />
             <Textarea
               submitOnModEnter
-              label={t('purchaseTiersEditor.description')}
+              label={t('studio:purchaseTiersEditor.description')}
               tone="secondary"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -278,22 +278,24 @@ export function PurchaseTiersEditor({ onChanged }: { onChanged?: () => void }) {
             />
             <div className="border-border bg-background-secondary/30 flex items-center justify-between gap-3 rounded-lg border p-3 text-sm">
               <span className="font-medium">
-                {t('purchaseTiersEditor.payWhatYouWantBuyer')}
+                {t('studio:purchaseTiersEditor.payWhatYouWantBuyer')}
               </span>
               <Toggle
-                label={t('purchaseTiersEditor.payWhatYouWant')}
+                label={t('studio:purchaseTiersEditor.payWhatYouWant')}
                 checked={priceOptional}
                 onChange={setPriceOptional}
               />
             </div>
           </div>
           <Dialog.Actions>
-            <Dialog.Close>{t('purchaseTiersEditor.cancel')}</Dialog.Close>
+            <Dialog.Close>
+              {t('studio:purchaseTiersEditor.cancel')}
+            </Dialog.Close>
             <Button type="submit" disabled={busy || !name.trim()}>
               <PlusIcon size={16} aria-hidden className="mr-1.5" />
               {busy
-                ? t('purchaseTiersEditorStates.creating')
-                : t('purchaseTiersEditorStates.createTier')}
+                ? t('studio:purchaseTiersEditorStates.creating')
+                : t('studio:purchaseTiersEditorStates.createTier')}
             </Button>
           </Dialog.Actions>
         </form>

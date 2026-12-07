@@ -1,37 +1,34 @@
-# Waveform backfill (release tracks + Hollow Bell)
+# Waveform backfill (release tracks)
 
-**Status:** blocked
+**Status:** partial
 
 ## Goal
 
 Fill empty waveforms on smart-link / release pages (e.g.
-https://tahti.live/r/hollow-bell-minh-nguyen-vn-99dd25) and related Sound rows.
+https://tahti.live/r/hollow-bell-minh-nguyen-vn-99dd25).
 
-## Done in tree
+## Found (2026-12-06)
 
-1. Smart link API returns `ReleaseTrack.peaks` (and falls back to them when a
-   linked Sound has no peaks) — tahti-org `apps/api/.../smartlink.ts`.
-2. Worker job `backfill-release-track-peaks` +
-   `scripts/release-track-peaks-gap-audit.mjs`.
-3. `pnpm tahti-ops recover release-peaks` wrap + recover-peaks.md playbook.
+- The earlier "done in tree" items (smart-link peaks fallback, a
+  `backfill-release-track-peaks` worker job, `release-track-peaks-gap-audit.mjs`)
+  never landed on any tahti-org branch. `tahti-ops recover release-peaks`
+  wraps a script that does not exist.
+- Every READY Sound already has peaks (`peaks-gap-audit.mjs` site-wide: 0).
+- 240 of 282 ReleaseTracks had no `peaks`; all 240 have audio. Minh Nguyen:
+  15 tracks over Departure, Hollow Bell, Loose Ends, Slow Fade, Threshold.
 
-## Left (needs LAN → vimage)
+## Done
 
-Hosts `192.168.2.100` / `vimage` were unreachable from this machine
-(2026-12-06 evening: no route / incomplete ARP). When the lab is up:
+- One-off peaks-only backfill in the worker container (download the track's
+  flac/source/stream key → `extractWaveformPeaks` → update `ReleaseTrack.peaks`
+  only; no re-transcode, no artist notices). Minh Nguyen's 15 written and
+  checked, then the other 225 site-wide (240 filled, 0 failed).
 
-```bash
-# Deploy API + worker that include the new job / smartlink fix first.
+## Left
 
-pnpm tahti-ops recover release-peaks \
-  --smart-link hollow-bell-minh-nguyen-vn-99dd25
-pnpm tahti-ops recover release-peaks \
-  --smart-link hollow-bell-minh-nguyen-vn-99dd25 --enqueue
-# repeat until missingReleaseTrackPeaks is 0
-
-pnpm tahti-ops recover peaks --slug minh-nguyen-vn
-pnpm tahti-ops recover peaks --slug minh-nguyen-vn --enqueue
-# profile / catalog sounds on that channel
-```
-
-Verify: reload `/r/hollow-bell-minh-nguyen-vn-99dd25` — track rows show bars.
+1. tahti-org#1225 (merged 2026-12-07): `/api/v1/r/:slug` returns `ReleaseTrack.peaks`
+   (own peaks for unlinked tracks, fallback when a linked Sound has none).
+   Deploy, then check https://tahti.live/r/hollow-bell-minh-nguyen-vn-99dd25.
+2. Make new uploads safe: `transcode-release-track` already stores peaks, so
+   only the ~240 old rows were affected; drop `recover release-peaks` from
+   tahti-ops or land the script it wraps.

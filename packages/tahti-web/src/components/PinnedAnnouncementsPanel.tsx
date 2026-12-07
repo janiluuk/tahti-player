@@ -17,7 +17,7 @@ import { PageEmpty, PageError } from './PageStates';
 import { StudioPanel } from './StudioPanel';
 
 export function PinnedAnnouncementsPanel({ slug }: { slug: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [items, setItems] = useState<PinnedAnnouncement[]>([]);
   const [body, setBody] = useState('');
   const [loading, setLoading] = useState(true);
@@ -81,8 +81,10 @@ export function PinnedAnnouncementsPanel({ slug }: { slug: string }) {
 
   return (
     <StudioPanel
-      title={t('pinnedAnnouncementsPanel.pinnedAnnouncements')}
-      description={t('pinnedAnnouncementsPanel.shortMessagesShownAboveChat')}
+      title={t('studio:pinnedAnnouncementsPanel.pinnedAnnouncements')}
+      description={t(
+        'studio:pinnedAnnouncementsPanel.shortMessagesShownAboveChat',
+      )}
     >
       <div className="flex flex-col gap-3">
         <form
@@ -96,16 +98,18 @@ export function PinnedAnnouncementsPanel({ slug }: { slug: string }) {
             label=""
             value={body}
             onChange={(event) => setBody(event.target.value)}
-            placeholder={t('pinnedAnnouncementsPanel.writeAnAnnouncement')}
+            placeholder={t(
+              'studio:pinnedAnnouncementsPanel.writeAnAnnouncement',
+            )}
           />
           <Tooltip
-            content={t('pinnedAnnouncementsPanel.pinAnnouncement')}
+            content={t('studio:pinnedAnnouncementsPanel.pinAnnouncement')}
             side="top"
           >
             <Button
               size="icon-sm"
               variant="secondary"
-              aria-label={t('pinnedAnnouncementsPanel.pinAnnouncement')}
+              aria-label={t('studio:pinnedAnnouncementsPanel.pinAnnouncement')}
               disabled={busy || !body.trim()}
               type="submit"
             >
@@ -115,7 +119,7 @@ export function PinnedAnnouncementsPanel({ slug }: { slug: string }) {
         </form>
         {loading ? (
           <InlineLoader
-            label={t('pinnedAnnouncementsPanel.loadingAnnouncements')}
+            label={t('studio:pinnedAnnouncementsPanel.loadingAnnouncements')}
           />
         ) : loadError ? (
           <PageError
@@ -136,17 +140,23 @@ export function PinnedAnnouncementsPanel({ slug }: { slug: string }) {
                 />
                 <p className="min-w-0 flex-1 text-sm">{item.body}</p>
                 <Tooltip
-                  content={t('pinnedAnnouncementsPanelLabels.deleteBody', {
-                    body: item.body,
-                  })}
+                  content={t(
+                    'studio:pinnedAnnouncementsPanelLabels.deleteBody',
+                    {
+                      body: item.body,
+                    },
+                  )}
                   side="top"
                 >
                   <Button
                     size="icon-sm"
                     variant="text"
-                    aria-label={t('pinnedAnnouncementsPanelLabels.deleteBody', {
-                      body: item.body,
-                    })}
+                    aria-label={t(
+                      'studio:pinnedAnnouncementsPanelLabels.deleteBody',
+                      {
+                        body: item.body,
+                      },
+                    )}
                     onClick={() => setPendingRemove(item)}
                   >
                     <Trash2Icon
@@ -166,12 +176,12 @@ export function PinnedAnnouncementsPanel({ slug }: { slug: string }) {
         destructive
         title={
           pendingRemove
-            ? t('pinnedAnnouncements.removeNamed', {
+            ? t('studio:pinnedAnnouncements.removeNamed', {
                 body: pendingRemove.body,
               })
-            : t('pinnedAnnouncements.removeTitle')
+            : t('studio:pinnedAnnouncements.removeTitle')
         }
-        description={t('pinnedAnnouncements.removeDescription')}
+        description={t('studio:pinnedAnnouncements.removeDescription')}
         confirmLabel={t('actions.remove')}
         onCancel={() => setPendingRemove(null)}
         onConfirm={() => {

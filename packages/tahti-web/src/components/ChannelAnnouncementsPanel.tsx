@@ -37,7 +37,7 @@ import { VoiceRecorder } from './channel-clips/VoiceRecorder';
 import { PageEmpty, PageError, PageLoading } from './PageStates';
 
 export function ChannelAnnouncementsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [clips, setClips] = useState<AnnouncementClip[]>([]);
   const [programs, setPrograms] = useState<ProgrammeItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -207,17 +207,17 @@ export function ChannelAnnouncementsPanel() {
           </span>
           <div className="min-w-0">
             <SectionTitle
-              title={t('channelAnnouncementsPanel.managerTitle')}
+              title={t('studio:channelAnnouncementsPanel.managerTitle')}
               wrap
             />
             <p className="text-foreground-secondary mt-1 max-w-2xl text-sm">
-              {t('channelAnnouncementsPanel.managerDescription')}
+              {t('studio:channelAnnouncementsPanel.managerDescription')}
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <Tooltip
-            content={t('channelAnnouncementsPanel.uploadAudio')}
+            content={t('studio:channelAnnouncementsPanel.uploadAudio')}
             side="top"
           >
             <Button
@@ -225,20 +225,20 @@ export function ChannelAnnouncementsPanel() {
               variant="secondary"
               disabled={uploading}
               onClick={() => setActionModal('upload')}
-              aria-label={t('channelAnnouncementsPanel.uploadAudio')}
+              aria-label={t('studio:channelAnnouncementsPanel.uploadAudio')}
             >
               <UploadIcon size={18} aria-hidden />
             </Button>
           </Tooltip>
           <Tooltip
-            content={t('channelAnnouncementsPanel.recordVoice')}
+            content={t('studio:channelAnnouncementsPanel.recordVoice')}
             side="top"
           >
             <Button
               size="icon"
               disabled={uploading}
               onClick={() => setActionModal('record')}
-              aria-label={t('channelAnnouncementsPanel.recordVoice')}
+              aria-label={t('studio:channelAnnouncementsPanel.recordVoice')}
             >
               <MicIcon size={18} aria-hidden />
             </Button>
@@ -276,25 +276,32 @@ export function ChannelAnnouncementsPanel() {
                 <div className="font-semibold">{clip.title}</div>
                 <p className="text-foreground-secondary text-xs">
                   {clip.durationSec == null
-                    ? t('channelAnnouncementsPanelBatch30.durationPending')
-                    : t('channelAnnouncementsPanelBatch30.durationSeconds', {
-                        seconds: clip.durationSec,
-                      })}{' '}
+                    ? t(
+                        'studio:channelAnnouncementsPanelBatch30.durationPending',
+                      )
+                    : t(
+                        'studio:channelAnnouncementsPanelBatch30.durationSeconds',
+                        {
+                          seconds: clip.durationSec,
+                        },
+                      )}{' '}
                   ·{' '}
                   {clip.renderStatus === 'PROCESSING'
-                    ? t('channelAnnouncementsPanelStates.processing')
+                    ? t('studio:channelAnnouncementsPanelStates.processing')
                     : clip.renderStatus === 'ERROR'
-                      ? t('channelAnnouncementsPanelStates.renderFailed')
+                      ? t('studio:channelAnnouncementsPanelStates.renderFailed')
                       : !clip.isEnabled
-                        ? t('channelAnnouncementsPanelStates.inactive')
+                        ? t('studio:channelAnnouncementsPanelStates.inactive')
                         : clipsOn === false
-                          ? t('channelAnnouncementsPanelStates.pausedClipsOff')
+                          ? t(
+                              'studio:channelAnnouncementsPanelStates.pausedClipsOff',
+                            )
                           : t(
-                              'channelAnnouncementsPanelStates.enabledInRotation',
+                              'studio:channelAnnouncementsPanelStates.enabledInRotation',
                             )}
                   {clip.draftStatus
                     ? ` · ${t(
-                        'channelAnnouncementsPanelBatch30.previewStatus',
+                        'studio:channelAnnouncementsPanelBatch30.previewStatus',
                         {
                           status: clip.draftStatus.toLowerCase(),
                         },
@@ -303,22 +310,36 @@ export function ChannelAnnouncementsPanel() {
                 </p>
                 <p className="text-foreground-secondary text-xs">
                   {clip.placement === 'BEFORE'
-                    ? t('channelAnnouncementsPanelBatch30.beforeSelected')
+                    ? t(
+                        'studio:channelAnnouncementsPanelBatch30.beforeSelected',
+                      )
                     : clip.placement === 'AFTER'
-                      ? t('channelAnnouncementsPanelBatch30.afterSelected')
+                      ? t(
+                          'studio:channelAnnouncementsPanelBatch30.afterSelected',
+                        )
                       : clip.scheduleMode === 'AFTER_EVERY'
-                        ? t('channelAnnouncementsPanelBatch30.afterEvery')
+                        ? t(
+                            'studio:channelAnnouncementsPanelBatch30.afterEvery',
+                          )
                         : clip.scheduleMode === 'EVERY_NTH'
-                          ? t('channelAnnouncementsPanelBatch30.everyNth', {
-                              count: clip.everyNth ?? 0,
-                            })
-                          : t('channelAnnouncementsPanelBatch30.occasionally')}
+                          ? t(
+                              'studio:channelAnnouncementsPanelBatch30.everyNth',
+                              {
+                                count: clip.everyNth ?? 0,
+                              },
+                            )
+                          : t(
+                              'studio:channelAnnouncementsPanelBatch30.occasionally',
+                            )}
                 </p>
               </div>
               <Toggle
-                aria-label={t('channelAnnouncementsPanelLabels.enableTitle', {
-                  title: clip.title,
-                })}
+                aria-label={t(
+                  'studio:channelAnnouncementsPanelLabels.enableTitle',
+                  {
+                    title: clip.title,
+                  },
+                )}
                 checked={clip.isEnabled}
                 disabled={busyId !== null || clip.renderStatus !== 'READY'}
                 onChange={() => void toggle(clip)}
@@ -326,16 +347,19 @@ export function ChannelAnnouncementsPanel() {
               <Button
                 size="icon-sm"
                 variant="text"
-                aria-label={t('channelAnnouncementsPanelLabels.previewTitle', {
-                  title: clip.title,
-                })}
+                aria-label={t(
+                  'studio:channelAnnouncementsPanelLabels.previewTitle',
+                  {
+                    title: clip.title,
+                  },
+                )}
                 onClick={() => void preview(clip)}
               >
                 <PlayIcon size={16} />
               </Button>
               <EditIconButton
                 variant="text"
-                label={t('channelAnnouncementsPanelLabels.editTitle', {
+                label={t('studio:channelAnnouncementsPanelLabels.editTitle', {
                   title: clip.title,
                 })}
                 disabled={clip.renderStatus === 'PROCESSING'}
@@ -344,9 +368,12 @@ export function ChannelAnnouncementsPanel() {
               <Button
                 size="icon-sm"
                 variant="text"
-                aria-label={t('channelAnnouncementsPanelLabels.deleteTitle', {
-                  title: clip.title,
-                })}
+                aria-label={t(
+                  'studio:channelAnnouncementsPanelLabels.deleteTitle',
+                  {
+                    title: clip.title,
+                  },
+                )}
                 onClick={() => {
                   setDeleteError('');
                   setPendingDelete(clip);
@@ -356,7 +383,7 @@ export function ChannelAnnouncementsPanel() {
               </Button>
               <details className="basis-full text-xs">
                 <summary className="cursor-pointer">
-                  {t('channelAnnouncementsPanel.pageMusic')}
+                  {t('studio:channelAnnouncementsPanel.pageMusic')}
                 </summary>
                 <Button
                   size="sm"
@@ -365,8 +392,12 @@ export function ChannelAnnouncementsPanel() {
                   onClick={() => void pageMusic(clip)}
                 >
                   {clip.isProfileBackground
-                    ? t('channelAnnouncementsPanelStates.removePageMusic')
-                    : t('channelAnnouncementsPanelStates.useAsPageMusic')}
+                    ? t(
+                        'studio:channelAnnouncementsPanelStates.removePageMusic',
+                      )
+                    : t(
+                        'studio:channelAnnouncementsPanelStates.useAsPageMusic',
+                      )}
                 </Button>
               </details>
               {previewId === clip.id &&
@@ -374,7 +405,7 @@ export function ChannelAnnouncementsPanel() {
                   <audio
                     src={previewUrl}
                     aria-label={t(
-                      'channelAnnouncementsPanelLabels.previewTitle',
+                      'studio:channelAnnouncementsPanelLabels.previewTitle',
                       { title: clip.title },
                     )}
                     controls
@@ -383,7 +414,7 @@ export function ChannelAnnouncementsPanel() {
                   />
                 ) : (
                   <p role="status">
-                    {t('channelAnnouncementsPanel.loadingPreview')}
+                    {t('studio:channelAnnouncementsPanel.loadingPreview')}
                   </p>
                 ))}
             </li>
@@ -396,7 +427,7 @@ export function ChannelAnnouncementsPanel() {
         className="max-w-lg"
       >
         <Dialog.Title>
-          {t('channelAnnouncementsPanel.uploadAudio')}
+          {t('studio:channelAnnouncementsPanel.uploadAudio')}
         </Dialog.Title>
         <Dialog.Description>
           {i18n.t('web:batch52.clipAudioHint')}
@@ -407,12 +438,12 @@ export function ChannelAnnouncementsPanel() {
             disabled={uploading}
             labels={{
               title: uploading
-                ? t('channelAnnouncementsPanelStates.uploadingClip')
-                : t('channelAnnouncementsPanelStates.uploadAudio'),
+                ? t('studio:channelAnnouncementsPanelStates.uploadingClip')
+                : t('studio:channelAnnouncementsPanelStates.uploadAudio'),
               description: i18n.t('web:batch52.clipAudioHint'),
               browse: uploading
-                ? t('channelAnnouncementsPanelStates.uploading')
-                : t('channelAnnouncementsPanelStates.chooseAudio'),
+                ? t('studio:channelAnnouncementsPanelStates.uploading')
+                : t('studio:channelAnnouncementsPanelStates.chooseAudio'),
             }}
             onFiles={(files) => {
               if (files[0]) {
@@ -428,7 +459,7 @@ export function ChannelAnnouncementsPanel() {
         className="max-w-xl"
       >
         <Dialog.Title>
-          {t('channelAnnouncementsPanel.recordVoice')}
+          {t('studio:channelAnnouncementsPanel.recordVoice')}
         </Dialog.Title>
         <div className="mt-4">
           <VoiceRecorder
@@ -462,14 +493,14 @@ export function ChannelAnnouncementsPanel() {
         }}
       >
         <Dialog.Title>
-          {t('channelAnnouncementsPanelText.deleteTitle', {
+          {t('studio:channelAnnouncementsPanelText.deleteTitle', {
             title: pendingDelete?.title ?? '',
           })}
         </Dialog.Title>
         <Dialog.Description>
           {pendingDelete?.isProfileBackground
-            ? t('channelAnnouncementsPanelText.deleteBodyWithBackground')
-            : t('channelAnnouncementsPanelText.deleteBody')}
+            ? t('studio:channelAnnouncementsPanelText.deleteBodyWithBackground')
+            : t('studio:channelAnnouncementsPanelText.deleteBody')}
         </Dialog.Description>
         {deleteError && <InlineError>{deleteError}</InlineError>}
         <Dialog.Actions>
@@ -478,7 +509,7 @@ export function ChannelAnnouncementsPanel() {
             disabled={busyId !== null}
             onClick={() => setPendingDelete(null)}
           >
-            {t('channelAnnouncementsPanel.cancel')}
+            {t('studio:channelAnnouncementsPanel.cancel')}
           </Button>
           <Button
             intent="danger"
@@ -486,8 +517,8 @@ export function ChannelAnnouncementsPanel() {
             onClick={() => void remove()}
           >
             {busyId
-              ? t('channelAnnouncementsPanelStates.deleting')
-              : t('channelAnnouncementsPanelStates.delete')}
+              ? t('studio:channelAnnouncementsPanelStates.deleting')
+              : t('studio:channelAnnouncementsPanelStates.delete')}
           </Button>
         </Dialog.Actions>
       </Dialog.Root>

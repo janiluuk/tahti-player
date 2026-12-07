@@ -69,15 +69,12 @@ export function RadioStationActions({
         <ButtonLink
           to="/channel/$slug"
           params={{ slug: channelSlug }}
-          search={
-            channelSlug === 'tahti-radio'
-              ? { view: 'channel', calendar: true }
-              : { view: 'channel' }
-          }
+          search={{ view: 'channel' }}
           size="icon"
           variant="ghost"
           className={overlayIconButtonClass}
           aria-label={openChannelLabel}
+          data-testid="radio-open-channel"
         >
           <RadioTowerIcon size={18} aria-hidden />
         </ButtonLink>

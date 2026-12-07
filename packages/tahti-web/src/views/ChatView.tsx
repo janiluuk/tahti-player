@@ -2,14 +2,20 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { cn, ViewShell } from '@tahti-player/ui';
+import { Box, Button, ButtonLink, cn, Tabs, ViewShell } from '@tahti-player/ui';
 
 import { fetchChatHistory, fetchDirectory } from '../api/client';
 import type { ChannelDirectoryItem, ChatMessage } from '../api/types';
 import { ChannelChatPanel } from '../components/ChannelChatPanel';
 import { chatActivity, type ChatActivity } from '../lib/chatActivity';
-import { chatLastReadAt, chatUnreadCount, markChatRead } from '../lib/chatRead';
+import {
+  chatLastReadAt,
+  chatReadRooms,
+  chatUnreadCount,
+  markChatRead,
+} from '../lib/chatRead';
 import { TAHTI_SELECTS_SLUG } from '../lib/tahtiSelectsTracks';
+import { useAuthStore } from '../stores/authStore';
 
 type ChannelActivity = {
   channel: ChannelDirectoryItem;
@@ -113,11 +119,59 @@ function ChatRoomTab({
   );
 }
 
+function MyChatsList({
+  rows,
+  activeSlug,
+  onSelect,
+  selectsLabel,
+}: {
+  rows: ChannelActivity[];
+  activeSlug: string;
+  onSelect: (slug: string) => void;
+  selectsLabel: string;
+}) {
+  const { t } = useTranslation('web');
+  if (rows.length === 0) {
+    return (
+      <p className="text-foreground-secondary text-sm">
+        {t('chatView.myChatsEmpty')}
+      </p>
+    );
+  }
+  return (
+    <ul className="flex flex-wrap gap-1.5" data-testid="my-chats">
+      {rows.map(({ channel, unread }) => {
+        const name =
+          channel.slug === TAHTI_SELECTS_SLUG
+            ? selectsLabel
+            : channelName(channel);
+        return (
+          <li key={channel.slug}>
+            <Button
+              size="sm"
+              variant={channel.slug === activeSlug ? 'default' : 'secondary'}
+              data-testid={`my-chat-${channel.slug}`}
+              aria-current={channel.slug === activeSlug ? 'true' : undefined}
+              onClick={() => onSelect(channel.slug)}
+            >
+              {unread > 0 && channel.slug !== activeSlug
+                ? `${name} (${unread})`
+                : name}
+            </Button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function ChatView({ slug }: { slug: string }) {
   const { t } = useTranslation(['web', 'listen']);
   const navigate = useNavigate();
   const [channels, setChannels] = useState<ChannelDirectoryItem[] | null>(null);
   const { rows, refreshRead } = useChatActivity(channels);
+  const isLoggedIn = useAuthStore((s) => Boolean(s.user));
+  const [section, setSection] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -165,6 +219,18 @@ export function ChatView({ slug }: { slug: string }) {
     );
   }, [rows, slug]);
 
+  const myChats = useMemo(() => {
+    if (!rows) {
+      return [];
+    }
+    const bySlug = new Map(rows.map((row) => [row.channel.slug, row]));
+    return chatReadRooms().flatMap(({ slug: roomSlug }) => {
+      const row = bySlug.get(roomSlug);
+      return row ? [row] : [];
+    });
+  }, [rows]);
+  const myChatsUnread = myChats.reduce((sum, row) => sum + row.unread, 0);
+
   const selectsUnread =
     rows?.find((row) => row.channel.slug === TAHTI_SELECTS_SLUG)?.unread ?? 0;
 
@@ -184,6 +250,33 @@ export function ChatView({ slug }: { slug: string }) {
     refreshRead();
     void navigate({ to: '/chat/$slug', params: { slug: next } });
   };
+
+  const roomTabs = (
+    <div
+      role="tablist"
+      aria-label={t('chatView.activeRooms')}
+      data-testid="chat-room-tabs"
+      className="flex min-w-0 flex-wrap items-center gap-1.5"
+    >
+      <ChatRoomTab
+        slug={TAHTI_SELECTS_SLUG}
+        label={roomLabel(selectsChannel, generalRoom)}
+        active={slug === TAHTI_SELECTS_SLUG}
+        unread={selectsUnread}
+        onSelect={openRoom}
+      />
+      {otherActive.map(({ channel, unread }) => (
+        <ChatRoomTab
+          key={channel.slug}
+          slug={channel.slug}
+          label={roomLabel(channel, generalRoom)}
+          active={slug === channel.slug}
+          unread={unread}
+          onSelect={openRoom}
+        />
+      ))}
+    </div>
+  );
 
   return (
     <ViewShell
@@ -206,30 +299,51 @@ export function ChatView({ slug }: { slug: string }) {
         ) : null
       }
     >
-      <div
-        role="tablist"
-        aria-label={t('chatView.activeRooms')}
-        data-testid="chat-room-tabs"
-        className="flex min-w-0 flex-wrap items-center gap-1.5"
-      >
-        <ChatRoomTab
-          slug={TAHTI_SELECTS_SLUG}
-          label={roomLabel(selectsChannel, generalRoom)}
-          active={slug === TAHTI_SELECTS_SLUG}
-          unread={selectsUnread}
-          onSelect={openRoom}
+      {isLoggedIn ? (
+        <Tabs
+          variant="pill"
+          selectedIndex={section}
+          onChange={setSection}
+          items={[
+            {
+              id: 'rooms',
+              label: t('chatView.publicRooms'),
+              content: roomTabs,
+            },
+            {
+              id: 'mine',
+              label:
+                myChatsUnread > 0
+                  ? `${t('chatView.myChats')} (${myChatsUnread})`
+                  : t('chatView.myChats'),
+              content: (
+                <MyChatsList
+                  rows={myChats}
+                  activeSlug={slug}
+                  onSelect={openRoom}
+                  selectsLabel={generalRoom}
+                />
+              ),
+            },
+          ]}
         />
-        {otherActive.map(({ channel, unread }) => (
-          <ChatRoomTab
-            key={channel.slug}
-            slug={channel.slug}
-            label={roomLabel(channel, generalRoom)}
-            active={slug === channel.slug}
-            unread={unread}
-            onSelect={openRoom}
-          />
-        ))}
-      </div>
+      ) : (
+        <>
+          {roomTabs}
+          <Box
+            variant="tertiary"
+            data-testid="chat-sign-in"
+            className="flex-wrap items-center justify-between gap-3"
+          >
+            <p className="text-foreground-secondary text-sm">
+              {t('chatView.signInToChat')}
+            </p>
+            <ButtonLink to="/login" size="sm">
+              {t('chatView.signIn')}
+            </ButtonLink>
+          </Box>
+        </>
+      )}
       <div
         className="flex min-h-[min(70dvh,40rem)] flex-1 flex-col"
         data-testid="chat-room-panel"

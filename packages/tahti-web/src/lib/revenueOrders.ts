@@ -25,7 +25,7 @@ export function mergeRevenueOrders(
       date: new Date(payout.paidAt ?? payout.createdAt),
       description: payout.tierName.startsWith('Track purchase')
         ? payout.tierName
-        : i18n.t('web:revenueOrders.fanSub', { tier: payout.tierName }),
+        : i18n.t('studio:revenueOrders.fanSub', { tier: payout.tierName }),
       grossCents: payout.grossCents,
       netCents: payout.netToArtistCents,
       state: payout.state,
@@ -33,7 +33,7 @@ export function mergeRevenueOrders(
     ...royalties.map((royalty) => ({
       id: royalty.id,
       date: new Date(royalty.periodEnd),
-      description: i18n.t('web:revenueOrders.royalties', {
+      description: i18n.t('studio:revenueOrders.royalties', {
         release: royalty.releaseTitle,
       }),
       grossCents: null,

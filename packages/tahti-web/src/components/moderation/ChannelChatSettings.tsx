@@ -39,7 +39,7 @@ export function ChannelChatSettings({
   onTabChange?: (tab: ChatTab) => void;
   hideHeading?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [profile, setProfile] = useState<ProfileFields | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -97,14 +97,19 @@ export function ChannelChatSettings({
       id="chat"
       className="flex flex-col gap-4"
       aria-labelledby={hideHeading ? undefined : headingId}
-      aria-label={hideHeading ? t('channelChatSettings.chat') : undefined}
+      aria-label={
+        hideHeading ? t('studio:channelChatSettings.chat') : undefined
+      }
       data-testid="fans-chat-settings"
     >
       {hideHeading ? null : (
         <>
-          <SectionTitle id={headingId} title={t('channelChatSettings.chat')} />
+          <SectionTitle
+            id={headingId}
+            title={t('studio:channelChatSettings.chat')}
+          />
           <p className="text-foreground-secondary -mt-2 text-sm">
-            {t('channelChatSettings.turnChatOnForYour')}
+            {t('studio:channelChatSettings.turnChatOnForYour')}
           </p>
         </>
       )}
@@ -117,31 +122,33 @@ export function ChannelChatSettings({
             onRetry={() => setAttempt((n) => n + 1)}
           />
         ) : (
-          <InlineLoader label={t('channelChatSettings.loading')} />
+          <InlineLoader label={t('studio:channelChatSettings.loading')} />
         )
       ) : (
         <div className="flex flex-col gap-5">
           <SettingsToggle
-            label={t('channelChatSettings.enableLiveChatOnMy')}
-            description={t('channelChatSettings.whenThisIsOffListeners')}
+            label={t('studio:channelChatSettings.enableLiveChatOnMy')}
+            description={t('studio:channelChatSettings.whenThisIsOffListeners')}
             value={profile.chatEnabled}
             onChange={(value) =>
               saveSwitch(
                 'chatEnabled',
                 value,
-                t('channelChatSettingsBatch34.chatSettingSaved'),
+                t('studio:channelChatSettingsBatch34.chatSettingSaved'),
               )
             }
           />
           <SettingsToggle
-            label={t('channelChatSettings.showTodaySListenerCount')}
-            description={t('channelChatSettings.listenersSeeHowManyPeople')}
+            label={t('studio:channelChatSettings.showTodaySListenerCount')}
+            description={t(
+              'studio:channelChatSettings.listenersSeeHowManyPeople',
+            )}
             value={profile.showDailyListeners ?? true}
             onChange={(value) =>
               saveSwitch(
                 'showDailyListeners',
                 value,
-                t('channelChatSettingsBatch34.chatSettingSaved'),
+                t('studio:channelChatSettingsBatch34.chatSettingSaved'),
               )
             }
           />
@@ -162,13 +169,13 @@ export function ChannelChatSettings({
           items={[
             {
               id: 'access',
-              label: t('channelChatSettings.tabAccess'),
+              label: t('studio:channelChatSettings.tabAccess'),
               icon: <UsersIcon size={14} />,
               content: <ChatAccessPanel />,
             },
             {
               id: 'messages',
-              label: t('channelChatSettings.tabMessages'),
+              label: t('studio:channelChatSettings.tabMessages'),
               icon: <MessageSquareIcon size={14} />,
               content: (
                 <ChatMessagesPanel
@@ -178,13 +185,13 @@ export function ChannelChatSettings({
             },
             {
               id: 'moderators',
-              label: t('channelChatSettings.tabModerators'),
+              label: t('studio:channelChatSettings.tabModerators'),
               icon: <UserRoundCogIcon size={14} />,
               content: <ChannelModeratorsPanel />,
             },
             {
               id: 'bans',
-              label: t('channelChatSettings.tabBans'),
+              label: t('studio:channelChatSettings.tabBans'),
               icon: <ShieldBanIcon size={14} />,
               content: <ChatBansPanel key={bansVersion} />,
             },
@@ -192,7 +199,7 @@ export function ChannelChatSettings({
         />
       ) : profile ? (
         <p className="text-foreground-secondary text-sm">
-          {t('channelChatSettings.turnChatOnAboveTo')}
+          {t('studio:channelChatSettings.turnChatOnAboveTo')}
         </p>
       ) : null}
     </section>

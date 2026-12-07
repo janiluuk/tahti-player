@@ -26,7 +26,7 @@ export function ProfileOrderDialog({
   save: (ids: string[]) => Promise<{ ok: true } | { ok: false; error: string }>;
   onClose: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [items, setItems] = useState<OrderItem[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -111,7 +111,7 @@ export function ProfileOrderDialog({
                 <Button
                   variant="text"
                   size="sm"
-                  aria-label={t('profileOrderDialogLabels.moveTitleUp', {
+                  aria-label={t('studio:profileOrderDialogLabels.moveTitleUp', {
                     title: item.title,
                   })}
                   disabled={index === 0}
@@ -122,9 +122,12 @@ export function ProfileOrderDialog({
                 <Button
                   variant="text"
                   size="sm"
-                  aria-label={t('profileOrderDialogLabels.moveTitleDown', {
-                    title: item.title,
-                  })}
+                  aria-label={t(
+                    'studio:profileOrderDialogLabels.moveTitleDown',
+                    {
+                      title: item.title,
+                    },
+                  )}
                   disabled={index === items.length - 1}
                   onClick={() => move(index, 1)}
                 >
@@ -136,9 +139,9 @@ export function ProfileOrderDialog({
         )}
       </div>
       <Dialog.Actions>
-        <Dialog.Close>{t('profileOrderDialog.cancel')}</Dialog.Close>
+        <Dialog.Close>{t('studio:profileOrderDialog.cancel')}</Dialog.Close>
         <SaveButton
-          label={t('profileOrderDialog.saveOrder')}
+          label={t('studio:profileOrderDialog.saveOrder')}
           saving={saving}
           disabled={!items || items.length === 0}
           onClick={() => void submit()}

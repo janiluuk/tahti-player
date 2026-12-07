@@ -21,7 +21,7 @@ import {
   toggleStemSolo,
   type StemMix,
 } from '../lib/stemMix';
-import { webT } from '../lib/webT';
+import { studioT } from '../lib/webT';
 
 type StemFile = { label: string; url: string };
 
@@ -42,7 +42,7 @@ export function StemMixer({
   files: StemFile[];
   defaultMix?: StemMix;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const audioRefs = useRef<Record<string, HTMLAudioElement | null>>({});
   const [playing, setPlaying] = useState(false);
   const [mix, setMix] = useState<StemMix>(defaultMix);
@@ -128,8 +128,8 @@ export function StemMixer({
           variant="secondary"
           aria-label={
             playing
-              ? t('stemMixerStates.pauseAllStems')
-              : t('stemMixerStates.playAllStems')
+              ? t('studio:stemMixerStates.pauseAllStems')
+              : t('studio:stemMixerStates.playAllStems')
           }
           aria-pressed={playing}
           onClick={togglePlay}
@@ -141,23 +141,23 @@ export function StemMixer({
           )}
         </Button>
         <span className="text-foreground-secondary min-w-0 flex-1 text-xs">
-          {t('stemMixer.muteSoloOrTurnDown')}
+          {t('studio:stemMixer.muteSoloOrTurnDown')}
         </span>
         {touched ? (
           <Button
             size="xs"
             variant="text"
-            aria-label={t('stemMixer.resetStemMix')}
+            aria-label={t('studio:stemMixer.resetStemMix')}
             onClick={() => setMix({})}
           >
             <RotateCcwIcon size={14} aria-hidden className="mr-1" />
-            {t('stemMixer.reset')}
+            {t('studio:stemMixer.reset')}
           </Button>
         ) : null}
       </div>
       <ul
         className="divide-border @container divide-y"
-        aria-label={t('stemMixer.stemMix')}
+        aria-label={t('studio:stemMixer.stemMix')}
       >
         {files.map((f) => {
           const channel = channelFor(mix, f.label);
@@ -191,7 +191,9 @@ export function StemMixer({
                 >
                   <div className="sr-only">
                     <Slider.Header
-                      label={webT()('stemMixer30j.level', { name: f.label })}
+                      label={studioT()('studio:stemMixer30j.level', {
+                        name: f.label,
+                      })}
                     />
                   </div>
                   <Slider.Surface>
@@ -202,13 +204,15 @@ export function StemMixer({
               </div>
               <div className="flex shrink-0 items-center gap-1">
                 <Tooltip
-                  content={t('stemMixerLabels.muteLabel', { label: f.label })}
+                  content={t('studio:stemMixerLabels.muteLabel', {
+                    label: f.label,
+                  })}
                   side="top"
                 >
                   <Button
                     size="icon-sm"
                     variant={channel.muted ? 'tertiary' : 'text'}
-                    aria-label={t('stemMixerLabels.muteLabel', {
+                    aria-label={t('studio:stemMixerLabels.muteLabel', {
                       label: f.label,
                     })}
                     aria-pressed={channel.muted}
@@ -224,13 +228,15 @@ export function StemMixer({
                   </Button>
                 </Tooltip>
                 <Tooltip
-                  content={t('stemMixerLabels.soloLabel', { label: f.label })}
+                  content={t('studio:stemMixerLabels.soloLabel', {
+                    label: f.label,
+                  })}
                   side="top"
                 >
                   <Button
                     size="icon-sm"
                     variant={channel.solo ? 'tertiary' : 'text'}
-                    aria-label={t('stemMixerLabels.soloLabel', {
+                    aria-label={t('studio:stemMixerLabels.soloLabel', {
                       label: f.label,
                     })}
                     aria-pressed={channel.solo}

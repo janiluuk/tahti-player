@@ -19,7 +19,7 @@ function chatSectionFromSearch(value: unknown): StudioChatSection {
 
 /** Studio → Fans → Chat home (`/studio/chat`). */
 export function StudioChatView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as { section?: string };
   const section = chatSectionFromSearch(search.section);
@@ -28,8 +28,8 @@ export function StudioChatView() {
     <StudioGate requireChannel={false}>
       <div className="studio-page-layout mx-auto flex max-w-4xl flex-col gap-4 px-1 py-2">
         <ViewShell
-          title={t('channelChatSettings.chat')}
-          subtitle={t('channelChatSettings.turnChatOnForYour')}
+          title={t('studio:channelChatSettings.chat')}
+          subtitle={t('studio:channelChatSettings.turnChatOnForYour')}
           classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
         >
           <ChannelChatSettings

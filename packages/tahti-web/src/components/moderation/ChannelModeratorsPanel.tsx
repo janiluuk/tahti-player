@@ -19,7 +19,7 @@ import { StudioPanel } from '../StudioPanel';
 /** The people the channel owner trusts to moderate the channel's chat:
  * the list, adding one by username, and removing one after a confirm. */
 export function ChannelModeratorsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [mods, setMods] = useState<ModeratorRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [username, setUsername] = useState('');
@@ -52,10 +52,10 @@ export function ChannelModeratorsPanel() {
       setUsername('');
       const created = result.data;
       toastWithUndo(
-        t('channelModerators.added', { name: created.displayName }),
+        t('studio:channelModerators.added', { name: created.displayName }),
         {
           undo: () => removeModerator(created.id),
-          undoneMessage: t('channelModerators.undone', {
+          undoneMessage: t('studio:channelModerators.undone', {
             name: created.displayName,
           }),
           onUndone: () => reload(),
@@ -67,8 +67,8 @@ export function ChannelModeratorsPanel() {
 
   return (
     <StudioPanel
-      title={t('channelModerators.title')}
-      description={t('channelModerators.description')}
+      title={t('studio:channelModerators.title')}
+      description={t('studio:channelModerators.description')}
     >
       <div className="flex flex-col gap-4">
         {loading ? (
@@ -100,16 +100,19 @@ export function ChannelModeratorsPanel() {
                   </span>
                   {moderator.isOwner ? (
                     <span className="text-foreground-secondary text-xs">
-                      {t('channelModerators.ownerBadge')}
+                      {t('studio:channelModerators.ownerBadge')}
                     </span>
                   ) : null}
                 </span>
                 {moderator.isOwner ? null : (
-                  <Tooltip content={t('channelModerators.remove')} side="top">
+                  <Tooltip
+                    content={t('studio:channelModerators.remove')}
+                    side="top"
+                  >
                     <Button
                       size="icon-sm"
                       variant="text"
-                      aria-label={t('channelModerators.removeNamed', {
+                      aria-label={t('studio:channelModerators.removeNamed', {
                         name: moderator.displayName,
                       })}
                       onClick={() => setPendingRemove(moderator)}
@@ -139,17 +142,17 @@ export function ChannelModeratorsPanel() {
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
-            label={t('channelModerators.username')}
+            label={t('studio:channelModerators.username')}
             value={username}
             onChange={(event) => setUsername(event.target.value)}
-            placeholder={t('channelModerators.usernamePlaceholder')}
+            placeholder={t('studio:channelModerators.usernamePlaceholder')}
             className="min-w-0 sm:min-w-48"
           />
-          <Tooltip content={t('channelModerators.add')} side="top">
+          <Tooltip content={t('studio:channelModerators.add')} side="top">
             <Button
               size="icon-sm"
               disabled={!handle}
-              aria-label={t('channelModerators.add')}
+              aria-label={t('studio:channelModerators.add')}
               type="submit"
             >
               <UserRoundPlusIcon size={15} aria-hidden />
@@ -162,12 +165,12 @@ export function ChannelModeratorsPanel() {
         destructive
         title={
           pendingRemove
-            ? t('channelModerators.removeConfirmNamed', {
+            ? t('studio:channelModerators.removeConfirmNamed', {
                 name: pendingRemove.displayName,
               })
-            : t('channelModerators.removeConfirm')
+            : t('studio:channelModerators.removeConfirm')
         }
-        description={t('channelModerators.removeConfirmDescription')}
+        description={t('studio:channelModerators.removeConfirmDescription')}
         confirmLabel={t('actions.remove')}
         onCancel={() => setPendingRemove(null)}
         onConfirm={() => {

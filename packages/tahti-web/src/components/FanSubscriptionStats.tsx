@@ -75,10 +75,10 @@ export const FanSubscriptionStats: FC<FanSubscriptionStatsProps> = ({
   exportUrl,
   footnote,
 }) => {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   return (
     <section
-      aria-label={t('fanSubStats.fanSubscriptionSummary')}
+      aria-label={t('studio:fanSubStats.fanSubscriptionSummary')}
       className="@container flex max-w-full min-w-0 flex-col gap-4"
     >
       <div
@@ -87,22 +87,22 @@ export const FanSubscriptionStats: FC<FanSubscriptionStatsProps> = ({
         className="grid min-w-0 grid-cols-1 gap-2 @[16rem]:grid-cols-2 @xl:grid-cols-[repeat(4,minmax(0,1fr))]"
       >
         <FanStat
-          label={t('fanSubStats.activeSubscribers')}
+          label={t('studio:fanSubStats.activeSubscribers')}
           value={stats.activeSubscribers.toLocaleString(dateLocaleTag())}
           icon={UsersIcon}
         />
         <FanStat
-          label={t('fanSubStats.thisMonth')}
+          label={t('studio:fanSubStats.thisMonth')}
           value={euros(stats.thisMonthNetCents)}
           icon={CircleDollarSignIcon}
         />
         <FanStat
-          label={t('fanSubStats.paidOutYtd')}
+          label={t('studio:fanSubStats.paidOutYtd')}
           value={euros(stats.paidYtdNetCents)}
           icon={CalendarCheckIcon}
         />
         <FanStat
-          label={t('fanSubStats.pendingPayouts')}
+          label={t('studio:fanSubStats.pendingPayouts')}
           value={stats.pending.toLocaleString(dateLocaleTag())}
           icon={Clock3Icon}
         />
@@ -127,33 +127,33 @@ export const FanSubscriptionStats: FC<FanSubscriptionStatsProps> = ({
             className="text-foreground inline-flex items-center gap-1.5 font-semibold underline-offset-2 hover:underline"
           >
             <DownloadIcon size={14} aria-hidden />
-            {t('fanSubStats.exportSubscribers')}
+            {t('studio:fanSubStats.exportSubscribers')}
           </a>
         ) : null}
       </div>
 
       <div data-tour-id="revenue-orders" data-testid="fan-order-list">
         <h3 className="mb-2 text-sm font-bold">
-          {t('fanSubStats.payoutHistory')}
+          {t('studio:fanSubStats.payoutHistory')}
         </h3>
-        <HorizontalScroll label={t('fanSubStats.payoutHistory')}>
+        <HorizontalScroll label={t('studio:fanSubStats.payoutHistory')}>
           <DataTable className="min-w-[520px]">
             <DataTableHead>
               <DataTableRow>
                 <DataTableHeaderCell>
-                  {t('fanSubStats.date')}
+                  {t('studio:fanSubStats.date')}
                 </DataTableHeaderCell>
                 <DataTableHeaderCell>
-                  {t('fanSubStats.description')}
+                  {t('studio:fanSubStats.description')}
                 </DataTableHeaderCell>
                 <DataTableHeaderCell>
-                  {t('fanSubStats.gross')}
+                  {t('studio:fanSubStats.gross')}
                 </DataTableHeaderCell>
                 <DataTableHeaderCell>
-                  {t('fanSubStats.netToYou')}
+                  {t('studio:fanSubStats.netToYou')}
                 </DataTableHeaderCell>
                 <DataTableHeaderCell>
-                  {t('fanSubStats.state')}
+                  {t('studio:fanSubStats.state')}
                 </DataTableHeaderCell>
               </DataTableRow>
             </DataTableHead>
@@ -184,7 +184,7 @@ export const FanSubscriptionStats: FC<FanSubscriptionStatsProps> = ({
                         variant="pill"
                         color={payoutStateColor(order.state)}
                       >
-                        {t(`fanSubStats.states.${order.state}`, {
+                        {t(`studio:fanSubStats.states.${order.state}`, {
                           defaultValue: order.state,
                         })}
                       </Badge>

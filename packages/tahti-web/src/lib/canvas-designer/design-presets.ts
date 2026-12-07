@@ -25,10 +25,10 @@ function preset(
     id,
     ...config,
     get label() {
-      return i18n.t(`web:coverArtStyles.${id}.label`);
+      return i18n.t(`studio:coverArtStyles.${id}.label`);
     },
     get description() {
-      return i18n.t(`web:coverArtStyles.${id}.description`);
+      return i18n.t(`studio:coverArtStyles.${id}.description`);
     },
   };
 }

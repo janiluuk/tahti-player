@@ -1,6 +1,6 @@
 {
   "name": "@tahti-player/tahti-web",
-  "version": "0.0.573",
+  "version": "0.0.575",
   "private": true,
   "type": "module",
   "description": "Tahti listening, artist, and governance web client",
@@ -28,7 +28,8 @@
     "lint:release-notes": "vitest run src/content/releaseNotes.test.ts",
     "lint": "eslint . --ignore-pattern test-results --ignore-pattern playwright-report",
     "clean": "rm -rf dist .turbo node_modules/.vite",
-    "deploy:vimage": "./deploy/deploy-vimage.sh"
+    "deploy:vimage": "./deploy/deploy-vimage.sh",
+    "help:screens": "node scripts/capture-help-screens.mjs"
   },
   "dependencies": {
     "@tahti-player/audio-core": "workspace:*",

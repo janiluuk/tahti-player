@@ -24,7 +24,7 @@ export function AddToMusicActions({
   onUploaded,
   uploadTo,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [uploadOpen, setUploadOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
 
@@ -37,20 +37,20 @@ export function AddToMusicActions({
           <ButtonLink
             to={uploadTo}
             size={size}
-            aria-label={t('addToMusicActions.upload')}
+            aria-label={t('studio:addToMusicActions.upload')}
           >
             <UploadIcon size={16} aria-hidden className="mr-1.5" />
-            {t('addToMusicActions.upload')}
+            {t('studio:addToMusicActions.upload')}
           </ButtonLink>
         ) : (
           <Tooltip content={t('batch51.quickUploadHint')} side="top">
             <Button
               size={size}
               onClick={() => setUploadOpen(true)}
-              aria-label={t('addToMusicActions.upload')}
+              aria-label={t('studio:addToMusicActions.upload')}
             >
               <UploadIcon size={16} aria-hidden className="mr-1.5" />
-              {t('addToMusicActions.upload')}
+              {t('studio:addToMusicActions.upload')}
             </Button>
           </Tooltip>
         )}
@@ -60,7 +60,7 @@ export function AddToMusicActions({
           onClick={() => setImportOpen(true)}
         >
           <BlocksIcon size={16} aria-hidden className="mr-1.5" />
-          {t('addToMusicActions.import')}
+          {t('studio:addToMusicActions.import')}
         </Button>
       </div>
       <ImportWizard

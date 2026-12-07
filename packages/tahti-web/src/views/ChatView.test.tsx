@@ -14,6 +14,7 @@ import {
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { useAuthStore } from '../stores/authStore';
 import { ChatView } from './ChatView';
 
 const directory = [
@@ -62,6 +63,56 @@ describe('ChatView', () => {
   afterEach(() => {
     cleanup();
     localStorage.clear();
+    useAuthStore.setState({ user: null, hydrated: true, loading: false });
+  });
+
+  async function renderChat(slug: string) {
+    const router = createRouter({
+      routeTree: createRootRoute({ component: () => <ChatView slug={slug} /> }),
+      history: createMemoryHistory({ initialEntries: ['/'] }),
+    });
+    await act(async () => {
+      render(<RouterProvider router={router} />);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+  }
+
+  it('shows signed-out visitors the public rooms and a sign-in button, not My chats', async () => {
+    await renderChat('tahti-selects');
+    expect(screen.getByTestId('chat-room-tabs')).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Sign in' }).getAttribute('href'),
+    ).toBe('/login');
+    expect(screen.queryByRole('tab', { name: /My chats/ })).toBeNull();
+  });
+
+  it('lists rooms you opened under My chats with new messages in parentheses', async () => {
+    useAuthStore.setState({
+      user: {
+        id: 'u1',
+        email: 'demo@tahti.live',
+        username: 'demo',
+        displayName: 'Demo',
+        role: 'LISTENER',
+        isBoard: false,
+        isMember: true,
+      },
+      hydrated: true,
+      loading: false,
+    } as never);
+    localStorage.setItem(
+      'tahti-web-chat-last-read',
+      JSON.stringify({ 'night-drive': Date.now() - 600_000 }),
+    );
+    await renderChat('tahti-selects');
+    fireEvent.click(await screen.findByRole('tab', { name: /My chats \(2\)/ }));
+    expect((await screen.findByTestId('my-chat-night-drive')).textContent).toBe(
+      'Night Drive (2)',
+    );
+    expect(screen.getByTestId('my-chat-tahti-selects').textContent).toBe(
+      'Tahti - Yleinen',
+    );
+    expect(screen.queryByTestId('chat-sign-in')).toBeNull();
   });
 
   it('starts the next channel’s chat from scratch instead of keeping the joined state', async () => {

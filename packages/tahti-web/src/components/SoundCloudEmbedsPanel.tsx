@@ -22,7 +22,7 @@ const MAX_EMBEDS = 20;
 
 /** SoundCloud tracks shown on the artist's channel, added by public URL. */
 export function SoundCloudEmbedsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [embeds, setEmbeds] = useState<ArtistEmbed[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [url, setUrl] = useState('');
@@ -80,9 +80,9 @@ export function SoundCloudEmbedsPanel() {
 
   return (
     <StudioPanel
-      title={t('soundCloudEmbedsPanel.soundcloudTracks')}
+      title={t('studio:soundCloudEmbedsPanel.soundcloudTracks')}
       description={t(
-        'soundCloudEmbedsPanelLabels.publicSoundcloudTracksShownOn',
+        'studio:soundCloudEmbedsPanelLabels.publicSoundcloudTracksShownOn',
         { MAX_EMBEDS },
       )}
     >
@@ -103,7 +103,7 @@ export function SoundCloudEmbedsPanel() {
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
-                label={t('soundCloudEmbedsPanel.soundcloudTrackUrl')}
+                label={t('studio:soundCloudEmbedsPanel.soundcloudTrackUrl')}
                 value={url}
                 placeholder="https://soundcloud.com/artist/track"
                 disabled={full}
@@ -112,8 +112,8 @@ export function SoundCloudEmbedsPanel() {
             </div>
             <Button type="submit" disabled={adding || full || !url.trim()}>
               {adding
-                ? t('soundCloudEmbedsPanelStates.adding')
-                : t('soundCloudEmbedsPanelStates.addTrack')}
+                ? t('studio:soundCloudEmbedsPanelStates.adding')
+                : t('studio:soundCloudEmbedsPanelStates.addTrack')}
             </Button>
           </form>
           {embeds && embeds.length > 0 ? (

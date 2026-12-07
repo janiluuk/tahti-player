@@ -69,12 +69,14 @@ or edge-side rendering piece anywhere in the SPA.**
   §4). This is the "API-fed" half of the checklist item, and it already
   works end-to-end.
 
-**Net effect (updated 2026-12-06):** nginx `$og_bot` rewrites Facebook,
+**Net effect (updated 2026-12-07):** nginx `$og_bot` rewrites Facebook,
 Twitter, Slack, Discord, LinkedIn, WhatsApp, Applebot, Googlebot, bingbot
 and DuckDuckBot to `GET /api/og/*` on tahti-org. Those documents carry
 title, description, Twitter tags, MusicGroup/MusicRecording JSON-LD, and
 `og:image` (JPEG/PNG preferred; WebP when that is the only artwork). The
-SPA still syncs tab/share meta after data loads for real browsers.
+SPA still syncs tab/share meta after data loads for real browsers. Live curl
+QA on production (artist `/u/yaniho` + a sitemap track) passed 2026-12-07 —
+todo leaves folded.
 
 ## 2. Route structure (why "sync after data loads" isn't wired up either)
 

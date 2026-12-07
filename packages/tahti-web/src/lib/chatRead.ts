@@ -52,3 +52,11 @@ export function chatUnreadCount(
     (message) => !message.system && message.ts > lastReadAt,
   ).length;
 }
+
+/** Rooms the listener has opened, most recently read first. */
+export function chatReadRooms(): Array<{ slug: string; lastReadAt: number }> {
+  return Object.entries(readMap())
+    .filter(([, at]) => typeof at === 'number' && at > 0)
+    .map(([slug, lastReadAt]) => ({ slug, lastReadAt }))
+    .sort((a, b) => b.lastReadAt - a.lastReadAt);
+}

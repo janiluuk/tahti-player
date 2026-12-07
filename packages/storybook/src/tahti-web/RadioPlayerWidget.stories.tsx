@@ -301,9 +301,16 @@ export const FavoriteToggle: Story = {
     await expect(favorite).toBeEnabled();
     await userEvent.click(favorite);
     await expect(favorite).toHaveAttribute('aria-pressed', 'false');
-    await expect(
-      canvas.getByRole('link', { name: 'Open channel' }),
-    ).toHaveAttribute('href', expect.stringContaining('view=channel'));
+    const openChannel = canvas.getByRole('link', { name: 'Open channel' });
+    await expect(openChannel).toHaveAttribute(
+      'href',
+      expect.stringContaining('/channel/tahti-radio'),
+    );
+    await expect(openChannel).toHaveAttribute(
+      'href',
+      expect.stringContaining('view=channel'),
+    );
+    await expect(openChannel.getAttribute('href')).not.toContain('calendar');
   },
 };
 

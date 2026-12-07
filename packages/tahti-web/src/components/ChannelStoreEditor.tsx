@@ -64,7 +64,7 @@ function inCatalog(sound: StudioSound): boolean {
 }
 
 function StoreTrackAssigner({ revision }: { revision: number }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [sounds, setSounds] = useState<StudioSound[]>([]);
   const [tiers, setTiers] = useState<PurchaseTierRow[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -130,10 +130,10 @@ function StoreTrackAssigner({ revision }: { revision: number }) {
     <div className="flex flex-col gap-3">
       <div>
         <p className="text-sm font-medium">
-          {t('channelStoreEditorText.putTracksInStore')}
+          {t('studio:channelStoreEditorText.putTracksInStore')}
         </p>
         <p className="text-foreground-secondary text-xs">
-          {t('channelStoreEditorText.putTracksHint')}
+          {t('studio:channelStoreEditorText.putTracksHint')}
         </p>
       </div>
       {!loaded ? (
@@ -146,7 +146,7 @@ function StoreTrackAssigner({ revision }: { revision: number }) {
         />
       ) : activeTiers.length === 0 ? (
         <p className="text-foreground-secondary text-xs">
-          {t('channelStoreEditor.yourTracksAreListedHere')}
+          {t('studio:channelStoreEditor.yourTracksAreListedHere')}
         </p>
       ) : (
         <>
@@ -162,7 +162,7 @@ function StoreTrackAssigner({ revision }: { revision: number }) {
             </p>
           )}
           <Input
-            label={t('channelStoreEditor.searchTracks')}
+            label={t('studio:channelStoreEditor.searchTracks')}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -181,19 +181,26 @@ function StoreTrackAssigner({ revision }: { revision: number }) {
                   <p className="min-w-0 text-sm font-medium">{sound.title}</p>
                   <div className="w-full sm:w-72">
                     <Select
-                      label={t('channelStoreEditorLabels.storePriceForTitle', {
-                        title: sound.title,
-                      })}
+                      label={t(
+                        'studio:channelStoreEditorLabels.storePriceForTitle',
+                        {
+                          title: sound.title,
+                        },
+                      )}
                       options={[
                         {
                           id: '',
-                          label: t('channelStoreEditorFields.notInTheStore'),
+                          label: t(
+                            'studio:channelStoreEditorFields.notInTheStore',
+                          ),
                         },
                         ...(sound.accessMode === 'SUBSCRIBERS_ONLY'
                           ? [
                               {
                                 id: FANS_ONLY,
-                                label: t('channelStoreEditorFields.fansOnly'),
+                                label: t(
+                                  'studio:channelStoreEditorFields.fansOnly',
+                                ),
                               },
                             ]
                           : []),
@@ -223,15 +230,15 @@ function StoreTrackAssigner({ revision }: { revision: number }) {
 }
 
 export function ChannelStoreEditor() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [revision, setRevision] = useState(0);
 
   return (
     <div className="flex flex-col gap-4">
       <ol className="text-foreground-secondary flex list-decimal flex-col gap-1 pl-5 text-sm">
-        <li>{t('channelStoreEditor.turnTheStoreOnIt')}</li>
-        <li>{t('channelStoreEditor.addAPriceThatIs')}</li>
-        <li>{t('channelStoreEditor.putTracksInTheStore')}</li>
+        <li>{t('studio:channelStoreEditor.turnTheStoreOnIt')}</li>
+        <li>{t('studio:channelStoreEditor.addAPriceThatIs')}</li>
+        <li>{t('studio:channelStoreEditor.putTracksInTheStore')}</li>
       </ol>
       <PurchaseTiersEditor onChanged={() => setRevision((n) => n + 1)} />
       <StoreTrackAssigner revision={revision} />

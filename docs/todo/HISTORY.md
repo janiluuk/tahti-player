@@ -7,6 +7,36 @@ to Studio). Field-level validation and API errors use Input error /
 change — register still creates no channel; artist tab uses
 `persistPendingArtistKind`. DECISIONS 2026-12-07 supersedes email-only Join.
 
+## 2026-12-07 — Radio channel calendar loop (fold)
+
+From `radio-channel-calendar-loop.md` (0.0.567). Open channel on the radio
+widget goes to `/channel/<slug>?view=channel` (no `calendar=true`). An old
+`calendar=true` deep link still opens the schedule once, then clears that
+query so Programming remounts cannot reopen the modal and stall the page.
+
+## 2026-12-07 — SEO artist/track search live QA (fold)
+
+From `seo-artist-track-search.md` + `seo-live-curl-checklist.md`. Org #1205
+(OG WebP fallback, Twitter tags, MusicGroup/MusicRecording JSON-LD) and
+tahti-web nginx `$og_bot` (incl. Googlebot) already on production. Live curl
+2026-12-07: Facebook/Twitterbot/Googlebot on `/u/yaniho` and a sitemap track
+return title, description, non-default `og:image`/`twitter:image`, and JSON-LD;
+normal browsers still get the SPA shell.
+
+## 2026-12-07 — Next 50i + 50k batch maps (fold)
+
+From `next-50i-batch-2026-12.md` and `next-50k-batch-2026-12.md`. Both maps
+were 50/50 shipped; live/ops leftovers stay on their INDEX leaves. Batch-map
+hygiene also marks next-50-batch e2e SPA screenshot/atlas,
+`i18n-studio-namespace-split`, OpenAPI/TestContext done (already in next-30g /
+org next-30b / #2269).
+
+## 2026-12-07 — Next 50j + 50f batch maps (fold)
+
+From `next-50j-batch-2026-12.md` and `next-50f-batch-2026-12.md`. Every map
+row was shipped or carried (50j → 50k, then 50k folded; 50f leftovers were
+DECISIONS / next-30g ships). Live/ops leftovers stay on INDEX leaves.
+
 ## 2026-12-07 — Community chat polish (fold)
 
 From `community-chat-polish.md` (0.0.572). Room label Tahti - Yleinen;
@@ -7433,3 +7463,4 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 - `processing-status-i18n` shipped in #2307 (0.0.553); leaf folded.
 - 2026-12-06 · Next 50o: Studio Tracks redesign folded — filters, waveforms, type multiselect and the Studio filter audit were done in 50i/50j; the user's row request (pill only for private/failed next to the upload date, processing only in the waveform bar, length under the genre pill, upload line in the action row) shipped here. The optional Studio home stats unify stays dropped.
 - 2026-12-06 · Next 50o (#2314, 0.0.555): 21 code slices — Studio Tracks rows (user request), own-API raw fetches with the access token (allowlist 42 → 37), journeys for the Listen + Radio merge / section headers / radio calendar / Studio rows / private pill, radio-cover locator, Finnish status words, two leaves folded. Crawler found no layout regressions after the merge. Map: `next-50o-batch-2026-12.md`.
+- 2026-12-07 · Android APK release done: signing secrets set, signed build verified, the APK workflow is manual-only (about 31 min, off the player release path) and attaches with `gh release upload --clobber` (softprops failed with "Resource not accessible by integration"); first APK + sha256 attached to `player@1.47.464`. `android-apk-keystore-run` and `android-apk-release` leaves folded.
