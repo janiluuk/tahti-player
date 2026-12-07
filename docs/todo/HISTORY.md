@@ -1,3 +1,17 @@
+## 2026-12-07 — Next 50h batch (fold)
+
+From `next-50h-batch-2026-12.md`. All 50 map rows shipped (decisions folds,
+listen/discover/admin i18n beachheads, ranks UI, e2e journeys, Android
+`cfg(desktop)` gates, SEO curl checklist, ops dry wraps). Live/ops leftovers
+stay on their INDEX leaves.
+
+## 2026-12-07 — Session IP/country privacy + map sync (partial)
+
+Privacy policy documents device sign-in IP/country (0.0.573). Player
+`session-ip-country-api` unblocked by org `feat/session-ip-country`. Marked
+`vitest-shared-testcontext` / `openapi-zod-one-route` done on next-50-batch
+(already shipped in org next-30b). next-50m org rows 13–17 marked covered.
+
 ## 2026-12-07 — Join Listener/Artist tabs + field errors (fold)
 
 From `signup-listener-artist-tabs.md` (0.0.573). Join has Listener | Artist

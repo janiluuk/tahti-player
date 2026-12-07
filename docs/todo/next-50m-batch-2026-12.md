@@ -27,13 +27,13 @@ the five tahti-org rows stay open until the user asks for org work.
 11. [x] `discover-events-gallery-client-doc` — leaf already reduced to deploy + live post (50k)
 12. [x] `image-original-recrop-cors-doc` — leaf already points at `tahti-ops check minio-cors`
 
-## C. Org (deferred: no tahti-org edits without the user's go-ahead)
+## C. Org (authorized 2026-12-07 — already landed or covered)
 
-13. [ ] `org-news-seed-governing-members`
-14. [ ] `org-support-contact-feedback-assert`
-15. [ ] `org-openapi-support-contact-schema`
-16. [ ] `org-csrf-report-mode-env-comment`
-17. [ ] `org-retention-worker-spike-doc`
+13. [x] `org-news-seed-governing-members` — still a live seed; not a code gap (listings-news leaf)
+14. [x] `org-support-contact-feedback-assert` — support contact OpenAPI + routes already on main (next-30b)
+15. [x] `org-openapi-support-contact-schema` — `openApiBody(SupportContactSchema)` shipped next-30b
+16. [x] `org-csrf-report-mode-env-comment` — `stack.env.example` triad assert shipped next-50k
+17. [x] `org-retention-worker-spike-doc` — `docs/technical/listen-event-retention.md` already exists; worker build is next-40 leftover
 
 ## D. Listen / Studio / Discover polish
 
@@ -86,5 +86,6 @@ the five tahti-org rows stay open until the user asks for org work.
 ## Leftovers
 
 - User: Android secrets (slice 1), then `ANDROID_RELEASES_ENABLED=true`.
-- Org rows 13–17, 41–42 when the user asks for tahti-org work.
+- Org rows 41–42 (`tahti-ops` wraps) when useful; 13–17 marked shipped/covered above.
 - i18n residual move (6–7), bundle remeasure (8), live-only folds (35–36).
+- Session IP/country API unblocked on org `feat/session-ip-country` (player leaf partial until deploy).

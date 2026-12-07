@@ -1,17 +1,18 @@
 # Devices: IP address and country from the API
 
-**Status:** blocked
+**Status:** partial
 
-Web side shipped in 0.0.550: Settings → Security → Devices shows `countryCode` (as a localised country name) and `ipAddress` on each row when `/api/me/sessions` returns them. The API does not store or return them yet, so live rows show no location. Blocked on approval to edit `../tahti-org`.
+Web side shipped in 0.0.550: Settings → Security → Devices shows `countryCode` (as a localised country name) and `ipAddress` on each row when `/api/me/sessions` returns them. Privacy policy (0.0.573) documents that sign-in IP and country stay with the session and are deleted when it ends.
 
-## Plan (tahti-org)
+## Done (tahti-org `feat/session-ip-country`)
 
-- [ ] `Session`: add `ipAddress String?`, `countryCode String?` plus a migration (`core."Session"`).
-- [ ] `createSession(prisma, userId, { deviceLabel, ip })` stores `ip` and `countryFromIp(ip)` (`apps/api/src/lib/geoip.ts`, already used by listen stats). Pass `request.ip` from `startLoginSession`, setup-password and reset-password.
-- [ ] `GET /api/me/sessions` returns `ipAddress` and `countryCode`; for the current session with no stored IP (older sessions), fall back to `request.ip`.
-- [ ] `AuthSessionListItemSchema` in `@tahti/shared`: optional nullable `ipAddress`, `countryCode` (length 2).
-- [ ] Privacy page: mention that sign-in IP and country are kept with the session, for the account owner's device list, and deleted when the session ends.
+- [x] `Session`: `ipAddress` / `countryCode` + migration
+- [x] `createSession` stores IP + `countryFromIp` from login, TOTP, OAuth, setup-password, reset-password
+- [x] `GET /api/me/sessions` returns both; current session without stored IP falls back to `request.ip`
+- [x] `AuthSessionListItemSchema` optional nullable fields
+- [x] Privacy page mentions device sign-in IP/country
 
-## Done when
+## Left
 
-A real sign-in on tahti.live shows its country and IP under Devices.
+- Merge + deploy tahti-org
+- Live sign-in on tahti.live shows country and IP under Devices

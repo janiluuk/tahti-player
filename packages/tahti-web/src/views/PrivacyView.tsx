@@ -30,6 +30,10 @@ export function PrivacyView() {
               body: 'Email address, username, display name, optional avatar and bio. Collected when you register. Used to operate your account, authenticate you, and let listeners find you.',
             },
             {
+              term: 'Signed-in devices',
+              body: 'When you sign in we keep the IP address and country of that sign-in with the session, so you can review them under Settings → Security → Devices. They are deleted when that session ends (you sign out, revoke the device, or the session expires).',
+            },
+            {
               term: 'Payment data',
               body: 'Stripe processes all card payments. We receive a Stripe customer ID and subscription status. We do not store card numbers or bank details.',
             },

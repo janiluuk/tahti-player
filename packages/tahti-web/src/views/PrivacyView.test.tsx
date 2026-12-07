@@ -29,6 +29,20 @@ describe('PrivacyView', () => {
     expect(body.textContent).toContain('at least five listens');
   });
 
+  it('says sign-in IP and country stay with the device session', async () => {
+    const router = createRouter({
+      routeTree: createRootRoute({ component: PrivacyView }),
+      history: createMemoryHistory({ initialEntries: ['/'] }),
+    });
+    await act(async () => {
+      render(<RouterProvider router={router} />);
+    });
+    expect(screen.getByText('Signed-in devices')).toBeTruthy();
+    const body = screen.getByText(/When you sign in we keep the IP address/);
+    expect(body.textContent).toContain('Settings → Security → Devices');
+    expect(body.textContent).toContain('deleted when that session ends');
+  });
+
   it('says where to download your data and what the export holds', async () => {
     const router = createRouter({
       routeTree: createRootRoute({ component: PrivacyView }),
