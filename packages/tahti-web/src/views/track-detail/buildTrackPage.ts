@@ -200,7 +200,10 @@ export function buildTrackPage(t: TrackDetailState, playable: TahtiPlayable) {
    * comment was posted. */
   const submitComment = async (
     bodyOverride?: string,
-    { timed = true }: { timed?: boolean } = {},
+    {
+      timed = true,
+      isQuestion = false,
+    }: { timed?: boolean; isQuestion?: boolean } = {},
   ): Promise<boolean> => {
     const body = (bodyOverride ?? commentBody).trim();
     if (!body || !commentsEnabled || !user) {
@@ -215,7 +218,9 @@ export function buildTrackPage(t: TrackDetailState, playable: TahtiPlayable) {
     // every comment would be misleading, so those go in untimed.
     const stamped =
       embedSrc || !timed ? body : formatTimedCommentBody(clock, body);
-    const result = await postTrackComment(id, stamped, shareKey);
+    const result = await postTrackComment(id, stamped, shareKey, {
+      isQuestion,
+    });
     setCommentBusy(false);
     if (!result.ok) {
       if (timed) {

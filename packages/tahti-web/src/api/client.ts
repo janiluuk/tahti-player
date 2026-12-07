@@ -287,6 +287,7 @@ export async function postTrackComment(
   id: string,
   body: string,
   shareKey?: string,
+  options: { isQuestion?: boolean } = {},
 ): Promise<{ ok: true; data: TrackComment } | { ok: false; error: string }> {
   if (isForceMock()) {
     return {
@@ -298,13 +299,17 @@ export async function postTrackComment(
         authorDisplayName: 'You',
         authorAvatarUrl: null,
         createdAt: new Date().toISOString(),
+        isQuestion: options.isQuestion ?? false,
       },
     };
   }
   try {
     const { data } = await requestJson<TrackComment>(
       withShareKey(`/api/comments/track/${encodeURIComponent(id)}`, shareKey),
-      { method: 'POST', body: JSON.stringify({ body }) },
+      {
+        method: 'POST',
+        body: JSON.stringify({ body, isQuestion: options.isQuestion }),
+      },
     );
     return { ok: true, data };
   } catch (err) {

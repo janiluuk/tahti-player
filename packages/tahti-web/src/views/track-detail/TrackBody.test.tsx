@@ -81,7 +81,10 @@ describe('TrackBody comments empty state', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Post comment' }));
     });
 
-    expect(submitComment).toHaveBeenCalledWith('Lovely mix', { timed: false });
+    expect(submitComment).toHaveBeenCalledWith('Lovely mix', {
+      timed: false,
+      isQuestion: false,
+    });
     expect(field).toHaveProperty('value', '');
   });
 

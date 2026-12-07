@@ -52,6 +52,7 @@ export async function fetchEventComments(eventId: string): Promise<{
 export async function postEventComment(
   eventId: string,
   body: string,
+  options: { isQuestion?: boolean } = {},
 ): Promise<{ ok: true; data: TrackComment } | { ok: false; error: string }> {
   if (isForceMock()) {
     const comment: TrackComment = {
@@ -61,6 +62,7 @@ export async function postEventComment(
       authorDisplayName: 'You',
       authorAvatarUrl: null,
       createdAt: new Date().toISOString(),
+      isQuestion: options.isQuestion ?? false,
     };
     mockComments = [...mockComments, comment];
     return { ok: true, data: comment };
@@ -68,7 +70,10 @@ export async function postEventComment(
   try {
     const { data } = await requestJson<TrackComment>(
       `/api/comments/event/${encodeURIComponent(eventId)}`,
-      { method: 'POST', body: JSON.stringify({ body }) },
+      {
+        method: 'POST',
+        body: JSON.stringify({ body, isQuestion: options.isQuestion }),
+      },
     );
     return { ok: true, data };
   } catch (err) {

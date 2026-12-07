@@ -75,7 +75,9 @@ describe('ChannelComments', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Post comment' }));
     });
-    expect(post).toHaveBeenCalledWith('night-drive', 'Great show');
+    expect(post).toHaveBeenCalledWith('night-drive', 'Great show', {
+      isQuestion: false,
+    });
     expect(within(list).getAllByRole('listitem')).toHaveLength(3);
 
     const del = vi
@@ -134,5 +136,35 @@ describe('ChannelComments', () => {
     );
     expect(screen.getByText('Comments are off for this channel.')).toBeTruthy();
     expect(screen.queryByLabelText('Write a comment')).toBeNull();
+  });
+
+  it('sends a question for the artist and shows the answer under it', async () => {
+    await renderComments({
+      commentsEnabled: true,
+      comments: [
+        {
+          id: 'q1',
+          body: 'When is the next live set?',
+          authorUsername: 'fan',
+          authorDisplayName: 'Curious Fan',
+          authorAvatarUrl: null,
+          createdAt: '2026-12-06T10:00:00.000Z',
+          isQuestion: true,
+        },
+        {
+          id: 'a1',
+          body: 'Friday at nine!',
+          authorUsername: 'night-drive',
+          authorDisplayName: 'Night Drive',
+          authorAvatarUrl: null,
+          createdAt: '2026-12-06T11:00:00.000Z',
+          parentId: 'q1',
+        },
+      ],
+    });
+    const replies = await screen.findByTestId('comment-replies');
+    expect(replies).toHaveTextContent('Friday at nine!');
+    expect(screen.getByText('Question')).toBeInTheDocument();
+    expect(screen.getAllByTestId('comment-replies')).toHaveLength(1);
   });
 });

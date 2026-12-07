@@ -191,6 +191,10 @@ export type TrackComment = {
   authorDisplayName: string;
   authorAvatarUrl: string | null;
   createdAt: string;
+  /** Set on a reply: the top-level comment it answers. */
+  parentId?: string | null;
+  /** The commenter asked the artist something. */
+  isQuestion?: boolean;
 };
 
 export type { PublicProfileArtist } from './public-profile-artist';

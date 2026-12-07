@@ -3825,5 +3825,28 @@
   },
   "embedTrackRowText": {
     "embed": "Upotus"
+  },
+  "studioComments": {
+    "title": "Kommentit ja kysymykset",
+    "subtitle": "Mitä kuulijat kirjoittivat kappaleisiisi, kanavallesi ja tapahtumiisi. Vastaamattomat kysymykset ensin.",
+    "cardDescription": "Lue uudet kommentit ja vastaa kysymyksiin ketjussa.",
+    "unreadBadge": "{{count}} uutta",
+    "question": "Kysymys",
+    "new": "Uusi",
+    "on": "kohteessa",
+    "reply": "Vastaa",
+    "replyLabel": "Vastaa: {{name}}",
+    "replyPlaceholder": "Kirjoita vastauksesi – se näkyy kommentin alla",
+    "sendReply": "Lähetä vastaus",
+    "cancel": "Peruuta",
+    "filterLabel": "Näytä",
+    "filters": {
+      "all": "Kaikki",
+      "questions": "Kysymykset",
+      "unanswered": "Vastaamatta"
+    },
+    "loadError": "Kommentteja ei voitu ladata",
+    "emptyTitle": "Ei vielä mitään",
+    "emptyDescription": "Kun joku kommentoi musiikkiasi tai kysyy sinulta jotain, se näkyy tässä."
   }
 }

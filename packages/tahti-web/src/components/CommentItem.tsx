@@ -2,7 +2,7 @@ import { Trash2Icon } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button, MediaArtwork } from '@tahti-player/ui';
+import { Badge, Button, MediaArtwork } from '@tahti-player/ui';
 
 import type { TrackComment } from '../api/types';
 import { cn } from '../lib/cn';
@@ -23,6 +23,7 @@ export function CommentItem({
   className,
   style,
   accentColor,
+  replies,
 }: {
   comment: TrackComment;
   /** Body to show when the caller has stripped markup (e.g. a timestamp). */
@@ -35,6 +36,8 @@ export function CommentItem({
   style?: CSSProperties;
   /** Coloured left edge for side-panel comments. */
   accentColor?: string;
+  /** Answers under this comment, shown indented. */
+  replies?: TrackComment[];
 }) {
   const { t } = useTranslation('web');
   const viewerUsername = useAuthStore((s) => s.user?.username);
@@ -72,12 +75,26 @@ export function CommentItem({
             {comment.authorDisplayName}
           </span>
           {meta}
+          {comment.isQuestion ? (
+            <Badge color="yellow">{t('commentThreads.question')}</Badge>
+          ) : null}
           <ListingDate
             value={comment.createdAt}
             className="text-foreground-secondary text-xs"
           />
         </div>
         <p className="mt-1 text-sm">{text ?? comment.body}</p>
+        {replies && replies.length > 0 ? (
+          <ul
+            className="border-border/60 mt-3 flex flex-col gap-3 border-l-2 pl-3"
+            aria-label={t('commentThreads.replies')}
+            data-testid="comment-replies"
+          >
+            {replies.map((reply) => (
+              <CommentItem key={reply.id} comment={reply} />
+            ))}
+          </ul>
+        ) : null}
       </div>
       {isOwn ? null : (
         <ReportButton

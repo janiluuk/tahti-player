@@ -10,6 +10,7 @@ import {
 } from '../api/channel-comments';
 import { deleteComment } from '../api/comments';
 import type { TrackComment } from '../api/types';
+import { threadComments } from '../lib/commentThreads';
 import { toastWithUndo } from '../lib/undoToast';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
@@ -31,6 +32,7 @@ export function ChannelComments({
   const [enabled, setEnabled] = useState(false);
   const [body, setBody] = useState('');
   const [posting, setPosting] = useState(false);
+  const [asking, setAsking] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
   const composerRef = useRef<CommentComposerHandle>(null);
@@ -61,7 +63,9 @@ export function ChannelComments({
       return;
     }
     setPosting(true);
-    const result = await postChannelComment(slug, trimmed);
+    const result = await postChannelComment(slug, trimmed, {
+      isQuestion: asking,
+    });
     setPosting(false);
     if (!result.ok) {
       toast.error(result.error);
@@ -70,6 +74,7 @@ export function ChannelComments({
     const created = result.data;
     setComments((current) => [...(current ?? []), created]);
     setBody('');
+    setAsking(false);
     toastWithUndo(t('channelComments.commentPosted'), {
       undo: () => deleteComment(created.id),
       undoneMessage: t('channelComments.commentRemoved'),
@@ -113,10 +118,11 @@ export function ChannelComments({
         </p>
       ) : (
         <ul className="flex flex-col gap-4" data-testid="channel-comments">
-          {comments.map((comment) => (
+          {threadComments(comments).map(({ comment, replies }) => (
             <CommentItem
               key={comment.id}
               comment={comment}
+              replies={replies}
               onDelete={
                 user && (isOwner || comment.authorUsername === user.username)
                   ? () => setPendingDeleteId(comment.id)
@@ -140,6 +146,9 @@ export function ChannelComments({
           onChange={setBody}
           onSubmit={() => void submit()}
           posting={posting}
+          question={
+            isOwner ? undefined : { checked: asking, onChange: setAsking }
+          }
           ariaLabel={t('channelComments.writeAria')}
           placeholder={t('channelComments.placeholder')}
           data-testid="channel-comments-composer"
