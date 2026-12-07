@@ -232,7 +232,10 @@ export function ArtistProfilePage({ username }: { username: string }) {
     );
   }
 
-  const { artist, channel, collections, fanTiers } = profile;
+  const { artist, channel, fanTiers } = profile;
+  const collections = isOwner
+    ? profile.collections
+    : profile.collections.filter((collection) => collection.itemCount > 0);
   const albumCollections = collectionsOfKind(collections, 'album');
   const djSetCollections = collectionsOfKind(collections, 'dj-set');
   const otherCollections = collectionsOfKind(collections, 'other');
@@ -502,7 +505,7 @@ export function ArtistProfilePage({ username }: { username: string }) {
         />
       ) : null}
 
-      {mentionsError && taggedIn.length === 0 ? (
+      {isOwner && mentionsError && taggedIn.length === 0 ? (
         <p className="text-foreground-secondary text-xs" role="status">
           {t('artistProfilePageBatch30.couldNotLoadMentions', {
             error: mentionsError,
