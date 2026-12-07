@@ -1,8 +1,10 @@
-/** Shared browser → Tahti API transport (credentials + JSON). Used by
+/** Shared browser → Tahti API transport (cookie credentials plus the bearer
+ * token when one is held, JSON). Used by
  * `admin.ts` and available for other domain clients to adopt without
  * duplicating fetch helpers. */
 
 import { webT } from '../lib/webT';
+import { getAuthSession } from './auth-session-client';
 import { cachedGet, clearGetCache } from './getCache';
 
 export const apiBase = () => {
@@ -15,7 +17,7 @@ export const apiBase = () => {
 export function getJson<T>(path: string): Promise<T> {
   const url = `${apiBase()}${path}`;
   return cachedGet(url, async () => {
-    const res = await fetch(url, {
+    const res = await getAuthSession().fetchWithAuth(url, {
       credentials: 'include',
       headers: { Accept: 'application/json' },
     });
@@ -31,7 +33,7 @@ async function sendJsonUncached<T>(
   method: 'POST' | 'PATCH' | 'PUT' | 'DELETE',
   body?: unknown,
 ): Promise<T> {
-  const res = await fetch(`${apiBase()}${path}`, {
+  const res = await getAuthSession().fetchWithAuth(`${apiBase()}${path}`, {
     method,
     credentials: 'include',
     headers: {
