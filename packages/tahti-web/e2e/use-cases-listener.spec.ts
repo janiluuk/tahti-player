@@ -141,7 +141,12 @@ test('listener: the light / dark switch in Settings sticks after a reload', asyn
         `${document.documentElement.className}|${JSON.stringify(document.documentElement.dataset)}`,
     );
   await open(page, '/settings/themes');
+  const matchSystem = page.getByRole('switch', { name: 'Match system' });
+  if (await matchSystem.isChecked()) {
+    await matchSystem.click();
+  }
   const toggle = page.getByRole('switch', { name: 'Toggle theme' });
+  await expect(toggle).toBeEnabled();
   const before = await look();
   await toggle.click();
   await expect.poll(look).not.toBe(before);
