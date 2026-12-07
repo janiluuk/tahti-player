@@ -52,6 +52,7 @@ const ACCOUNT_SECTIONS: readonly AccountSettingsSection[] = [
   'subscriptions',
   'purchases',
   'privacy',
+  'reports',
 ];
 
 function isAccountSettingsSection(

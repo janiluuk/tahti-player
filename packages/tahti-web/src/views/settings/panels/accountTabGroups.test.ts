@@ -8,13 +8,14 @@ import {
 } from './accountTabGroups';
 
 describe('account tabs', () => {
-  it('is one row of five tabs, subscriptions and purchases together', () => {
+  it('is one row of six tabs, subscriptions and purchases together', () => {
     expect(ACCOUNT_TAB_IDS).toEqual([
       'session',
       'membership',
       'subscriptions',
       'storage',
       'privacy',
+      'reports',
     ]);
   });
 

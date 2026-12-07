@@ -17,6 +17,7 @@ import {
   type TabsItem,
 } from '@tahti-player/ui';
 
+import { isAiDjTitle } from '../api/ai-dj';
 import {
   fetchRadio,
   fetchRadioFeatureHistory,
@@ -57,6 +58,7 @@ import {
 } from '../components/radio/RadioNowPlayingOverlay';
 import { RadioPlayerWidget } from '../components/radio/RadioPlayerWidget';
 import { RadioTrackTable } from '../components/radio/RadioTrackTable';
+import { SongRequestButton } from '../components/radio/SongRequestButton';
 import { RadioBookingCalendar } from '../components/RadioBookingCalendar';
 import { RadioUpNextPanel } from '../components/RadioUpNextPanel';
 import { StationUnavailableNotice } from '../components/StationUnavailableNotice';
@@ -251,7 +253,9 @@ export function RadioView() {
     : nowPlaying
       ? {
           title: nowPlaying.title,
-          subtitle: nowPlaying.artistName,
+          subtitle: isAiDjTitle(nowPlaying.title)
+            ? t('aiDj.nowPlayingLabel')
+            : nowPlaying.artistName,
           artworkUrl: nowPlaying.artworkUrl,
         }
       : null;
@@ -634,26 +638,29 @@ export function RadioView() {
             playLabel={t('radio.playRadio')}
             pauseLabel={t('radio.pauseRadio')}
             actions={
-              <RadioStationActions
-                favorited={favorited}
-                favoriteLabel={t('actions.addToFavorites')}
-                unfavoriteLabel={t('actions.removeFromFavorites')}
-                onToggleFavorite={() =>
-                  void toggleFavoriteChannel({
-                    slug: TAHTI_RADIO_SLUG,
-                    username: station.user.username,
-                    displayName: station.user.displayName,
-                    avatarUrl: station.user.avatarUrl,
-                  })
-                }
-                channelSlug={TAHTI_RADIO_SLUG}
-                openChannelLabel={t('actions.openChannel')}
-                editPlaylistLabel={
-                  canEditPlaylist ? t('radio.editPlaylist') : undefined
-                }
-                onBackToRadio={offRotation ? playStation : undefined}
-                backToRadioLabel={t('radio.backToRadio')}
-              />
+              <>
+                <RadioStationActions
+                  favorited={favorited}
+                  favoriteLabel={t('actions.addToFavorites')}
+                  unfavoriteLabel={t('actions.removeFromFavorites')}
+                  onToggleFavorite={() =>
+                    void toggleFavoriteChannel({
+                      slug: TAHTI_RADIO_SLUG,
+                      username: station.user.username,
+                      displayName: station.user.displayName,
+                      avatarUrl: station.user.avatarUrl,
+                    })
+                  }
+                  channelSlug={TAHTI_RADIO_SLUG}
+                  openChannelLabel={t('actions.openChannel')}
+                  editPlaylistLabel={
+                    canEditPlaylist ? t('radio.editPlaylist') : undefined
+                  }
+                  onBackToRadio={offRotation ? playStation : undefined}
+                  backToRadioLabel={t('radio.backToRadio')}
+                />
+                <SongRequestButton slug={TAHTI_RADIO_SLUG} />
+              </>
             }
             notice={
               <StationUnavailableNotice

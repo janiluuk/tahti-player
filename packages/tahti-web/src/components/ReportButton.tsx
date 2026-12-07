@@ -16,6 +16,7 @@ function reasons(
 ): Array<{ id: ContentReportReason; label: string }> {
   return [
     { id: 'COPYRIGHT', label: t('reportButtonMore.copyrightInfringement') },
+    { id: 'IMPERSONATION', label: t('reportButtonMore.impersonation') },
     { id: 'HARASSMENT', label: t('reportButtonMore.harassmentOrAbuse') },
     { id: 'SPAM', label: t('reportButtonMore.spam') },
     { id: 'ILLEGAL_CONTENT', label: t('reportButtonMore.illegalContent') },

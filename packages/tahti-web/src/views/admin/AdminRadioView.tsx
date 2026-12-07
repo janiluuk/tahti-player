@@ -2,6 +2,7 @@ import { useNavigate, useRouterState } from '@tanstack/react-router';
 import {
   ArrowLeftToLineIcon,
   BanIcon,
+  BotIcon,
   CheckCircle2Icon,
   HistoryIcon,
   ListMusicIcon,
@@ -39,6 +40,7 @@ import {
   adminRadioTabFromSearch,
   type AdminRadioTabId,
 } from './adminRadioTabs';
+import { AiDjPanel } from './AiDjPanel';
 import { InternetRadioPresetsPanel } from './InternetRadioPresetsPanel';
 import { TahtiRadioPlaylistPanel } from './TahtiRadioPlaylistPanel';
 
@@ -516,6 +518,12 @@ export function AdminRadioView() {
                           )}
                         </StudioPanel>
                       ),
+                    },
+                    {
+                      id: 'ai-dj',
+                      label: t('aiDj.tab'),
+                      icon: <BotIcon size={14} aria-hidden />,
+                      content: <AiDjPanel />,
                     },
                   ]}
                 />

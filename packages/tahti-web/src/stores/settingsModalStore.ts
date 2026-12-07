@@ -21,7 +21,8 @@ export type AccountSettingsSection =
   | 'storage'
   | 'subscriptions'
   | 'purchases'
-  | 'privacy';
+  | 'privacy'
+  | 'reports';
 
 export type SecuritySettingsSection =
   'password-email' | 'devices' | 'two-factor' | 'api-tokens';

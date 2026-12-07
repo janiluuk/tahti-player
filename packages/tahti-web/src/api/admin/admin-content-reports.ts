@@ -23,7 +23,13 @@ export type AdminContentReportRow = {
   targetUrl?: string | null;
   /** The reported comment's text. */
   targetExcerpt?: string | null;
-  reason: 'COPYRIGHT' | 'HARASSMENT' | 'SPAM' | 'ILLEGAL_CONTENT' | 'OTHER';
+  reason:
+    | 'COPYRIGHT'
+    | 'IMPERSONATION'
+    | 'HARASSMENT'
+    | 'SPAM'
+    | 'ILLEGAL_CONTENT'
+    | 'OTHER';
   details: string | null;
   status: AdminContentReportStatus;
   resolvedByDisplayName: string | null;
