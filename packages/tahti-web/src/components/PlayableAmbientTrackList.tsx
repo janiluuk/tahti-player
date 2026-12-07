@@ -7,6 +7,7 @@ import { i18n, useTranslation } from '@tahti-player/i18n';
 import { Button, FilterBar } from '@tahti-player/ui';
 
 import type { TahtiPlayable } from '../api/types';
+import { useRowPeaks } from '../hooks/useRowPeaks';
 import { useTrackLikes } from '../hooks/useTrackLikes';
 import { formatDuration } from '../lib/playableToTrack';
 import { soundIdFromPlayableId } from '../lib/soundId';
@@ -176,6 +177,7 @@ export function PlayableAmbientTrackList({
     () => (limited ? sorted.slice(0, initialLimit) : sorted),
     [limited, sorted, initialLimit],
   );
+  const rowPeaks = useRowPeaks(shown);
   const filterBox =
     filterable && items.length > 1 ? (
       <FilterBar
@@ -248,7 +250,7 @@ export function PlayableAmbientTrackList({
           stats: meta?.stats,
           trackNumber: meta?.trackNumber,
           like,
-          peaks: item.peaks ?? null,
+          peaks: item.peaks ?? rowPeaks[item.id] ?? null,
           progress: 0,
           isPlaying,
           isCurrent,
@@ -375,6 +377,7 @@ export function PlayableAmbientTrackList({
     [
       sorted,
       shown,
+      rowPeaks,
       currentId,
       status,
       queue,

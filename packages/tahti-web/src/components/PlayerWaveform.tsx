@@ -1,6 +1,9 @@
+import { useMemo } from 'react';
+
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, MediaArtwork, Tooltip, Waveform } from '@tahti-player/ui';
 
+import { useRowPeaks } from '../hooks/useRowPeaks';
 import { cn } from '../lib/cn';
 import { commentAuthorAccent } from '../lib/commentMarkers';
 import { formatDuration } from '../lib/playableToTrack';
@@ -54,9 +57,16 @@ export function PlayerWaveform({
 
   const isCurrent = trackId == null || currentId === trackId;
   const totalDuration = durationSec ?? (isCurrent ? duration : 0);
-  const resolvedPeaks =
+  const ownPeaks =
     (peaks?.length ? peaks : null) ??
     (isCurrent && currentPeaks?.length ? currentPeaks : null);
+  const fillId = ownPeaks ? null : (trackId ?? currentId);
+  const fillItems = useMemo(
+    () => (fillId ? [{ id: fillId, peaks: null }] : []),
+    [fillId],
+  );
+  const filled = useRowPeaks(fillItems);
+  const resolvedPeaks = ownPeaks ?? (fillId ? (filled[fillId] ?? null) : null);
   const media = isCurrent ? audioElement : null;
   const progress =
     isCurrent && totalDuration > 0 ? currentTime / totalDuration : 0;
