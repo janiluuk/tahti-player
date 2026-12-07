@@ -6,7 +6,11 @@ import { showNotificationToast, toast } from '@tahti-player/ui';
 
 import { useAuthStore } from '../stores/authStore';
 import { useNotificationInboxStore } from '../stores/notificationInboxStore';
-import { GuidelinesBanner, STICKY_NOTICE_KEY } from './GuidelinesBanner';
+import {
+  GuidelinesBanner,
+  resetGuidelinesFirstPaint,
+  STICKY_NOTICE_KEY,
+} from './GuidelinesBanner';
 
 vi.mock('@tahti-player/ui', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@tahti-player/ui')>();
@@ -56,6 +60,7 @@ describe('GuidelinesBanner', () => {
   afterEach(() => {
     cleanup();
     localStorage.clear();
+    resetGuidelinesFirstPaint();
     useAuthStore.setState({ user: null });
     useNotificationInboxStore.setState({
       items: [],
@@ -121,6 +126,27 @@ describe('GuidelinesBanner', () => {
     ).toMatchObject({ userId: 'u1', id: 'n1' });
     unmount();
     expect(toast.dismiss).toHaveBeenCalledWith('n1');
+  });
+
+  it('still toasts a late notice after a Strict Mode-style remount once loaded', () => {
+    signIn('u1');
+    const { unmount } = render(<GuidelinesBanner />);
+    act(() => {
+      useNotificationInboxStore.setState({ items: [guidelines], loaded: true });
+    });
+    expect(showNotificationToast).toHaveBeenCalled();
+    vi.mocked(showNotificationToast).mockClear();
+    unmount();
+    render(<GuidelinesBanner />);
+    expect(screen.queryByTestId('guidelines-banner')).toBeNull();
+    expect(showNotificationToast).toHaveBeenCalledWith(
+      'Community guidelines updated',
+      expect.objectContaining({
+        id: 'n1',
+        sticky: true,
+        className: 'guidelines-sticky-toast',
+      }),
+    );
   });
 
   it('acknowledges from the late toast and forgets the notice', () => {

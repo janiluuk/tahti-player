@@ -21,13 +21,16 @@ function state(
     },
     total,
     items: [{ id: 'a' }, { id: 'b' }] as StudioSoundsState['items'],
-  } as StudioSoundsState;
+    setVisibilityFilter: () => undefined,
+    setStatusFilter: () => undefined,
+    setFiltersOpen: () => undefined,
+  } as unknown as StudioSoundsState;
 }
 
 describe('SoundsStatsStrip', () => {
   afterEach(cleanup);
 
-  it('renders counts and duration in the app language', () => {
+  it('renders library stats as pills', () => {
     render(
       <SoundsStatsStrip
         state={state({
@@ -40,12 +43,13 @@ describe('SoundsStatsStrip', () => {
         })}
       />,
     );
+    expect(screen.getByTestId('sounds-stats-pills')).toBeTruthy();
     expect(screen.getByText(/2 tracks/)).toBeTruthy();
     expect(screen.getByText(/1 h 1 min/)).toBeTruthy();
-    expect(screen.getByText(/1 public/)).toBeTruthy();
-    expect(screen.getByText(/1 private/)).toBeTruthy();
-    expect(screen.getByText(/1 processing/)).toBeTruthy();
-    expect(screen.getByText(/1 failed/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: /1 public/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /1 private/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /1 processing/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /1 failed/ })).toBeTruthy();
   });
 
   it('hides when there is nothing to show', () => {

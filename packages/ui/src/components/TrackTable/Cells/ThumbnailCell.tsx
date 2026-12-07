@@ -18,16 +18,21 @@ export const ThumbnailCell = <T extends Track>({
         isTrackPlaying?: (candidate: T) => boolean;
         canPlayTrack?: (track: T) => boolean;
         isCurrentTrack?: (candidate: T) => boolean;
+        thumbnailSize?: 'sm' | 'thumb' | 'md';
       }
     | undefined;
   const isPlaying = meta?.isTrackPlaying?.(track) ?? false;
   const isCurrent = meta?.isCurrentTrack?.(track) ?? isPlaying;
+  const thumbSize = meta?.thumbnailSize ?? 'md';
+  const cellWidth = thumbSize === 'md' ? 'w-16' : 'w-12';
 
   return (
-    <td className="w-16 p-0 text-center">
+    <td className={`${cellWidth} p-0 text-center`}>
       <div className="flex w-full justify-center">
         <MediaArtwork
-          size="md"
+          size={
+            thumbSize === 'sm' ? 'sm' : thumbSize === 'thumb' ? 'thumb' : 'md'
+          }
           src={artwork?.url}
           alt={track.title}
           imageReveal={false}

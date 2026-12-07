@@ -26,7 +26,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: () => (
     <div className="flex flex-col items-start gap-3">
-      <Toaster richColors />
+      <Toaster richColors closeButton />
       <div className="flex gap-2">
         <Button
           onClick={() =>

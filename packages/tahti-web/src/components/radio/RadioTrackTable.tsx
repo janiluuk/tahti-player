@@ -20,6 +20,8 @@ export type RadioTrackRow = {
 
 type RadioTrack = Track & { radio: RadioTrackRow };
 
+const COMPACT_ROW_HEIGHT = 48;
+
 export function RadioTrackTable({ rows }: { rows: RadioTrackRow[] }) {
   const tracks: RadioTrack[] = rows.map((row) => ({
     title: row.title,
@@ -39,10 +41,15 @@ export function RadioTrackTable({ rows }: { rows: RadioTrackRow[] }) {
   return (
     <TrackTable
       tracks={tracks}
-      rowHeight={66}
+      rowHeight={COMPACT_ROW_HEIGHT}
       labels={trackTableLabels}
       classes={{
-        root: 'border-x-0 border-t-0 [&_th:first-child]:w-16',
+        root: [
+          'border-x-0 border-t-0 text-sm leading-tight',
+          '[&_th]:py-1 [&_th]:text-xs [&_th]:font-medium',
+          '[&_th:first-child]:w-12',
+          '[&_td]:!py-0 [&_td_button]:text-sm [&_td_button]:leading-snug',
+        ].join(' '),
         header: 'bg-background-secondary text-foreground',
       }}
       features={{
@@ -54,6 +61,7 @@ export function RadioTrackTable({ rows }: { rows: RadioTrackRow[] }) {
       }}
       display={{
         displayThumbnail: true,
+        thumbnailSize: 'sm',
         displayArtist: true,
         displayDuration: false,
         displayQueueControls: rows.some((row) =>

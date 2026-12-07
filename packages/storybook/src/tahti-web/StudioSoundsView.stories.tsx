@@ -47,8 +47,9 @@ export const Sounds: Story = {
     await expect(canvas.getByRole('tab', { name: 'Tracks' })).toBeVisible();
     await expect(canvas.getByRole('tab', { name: 'Embeds' })).toBeVisible();
     await waitFor(() =>
-      expect(canvas.getAllByText(/^\d+ tracks?$/)).toHaveLength(1),
+      expect(canvas.getByTestId('sounds-stats-pills')).toBeVisible(),
     );
+    await expect(canvas.getAllByText(/^\d+ tracks?$/)).toHaveLength(1);
   },
 };
 

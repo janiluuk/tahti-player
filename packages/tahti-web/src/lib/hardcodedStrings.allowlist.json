@@ -490,21 +490,6 @@
   ],
   "api/my-radio-stations.ts": ["Yle Radio Suomi"],
   "api/newsletter-links.ts": ["Could not unsubscribe (${res.status})."],
-  "api/notifications.ts": [
-    "Acknowledge once you have read the summary — it stays out of the way after that.",
-    "Album release show starts tomorrow at 18:00.",
-    "Kaiku Collective night · Vanha Kutomo, Turku, Finland",
-    "Kaiku Collective tagged you on an event",
-    "Midnight Cartography",
-    "Midnight Cartography started following your channel.",
-    "New fan",
-    "New request to join your group",
-    "Northern Lights",
-    "Northern Lights scheduled a listening party",
-    "Review the updated community guidelines",
-    "Someone asked to join Trance Mixes and DJ Sets.",
-    "Your event is coming up"
-  ],
   "api/pattern-fraud-appeals.ts": [
     "A radio show played the track and asked people to download it.",
     "Demo Artist"

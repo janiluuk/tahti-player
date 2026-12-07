@@ -116,7 +116,6 @@ export function StudioSoundsView() {
     />
   ) : (
     <>
-      <SoundsStatsStrip state={state} />
       <SoundsSelectionBar state={state} />
       <SoundsAmbientList items={filtered} state={state} />
       {hasMore ? (
@@ -177,10 +176,15 @@ export function StudioSoundsView() {
             </div>
           }
         >
-          <StudioPanel className="max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:p-0 max-sm:shadow-none">
+          <StudioPanel className="relative max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:p-0 max-sm:shadow-none">
+            {panelTab === 'sounds' ? (
+              <div className="absolute top-3 right-3 z-10 max-w-[min(100%,28rem)] max-sm:static max-sm:mb-2 max-sm:max-w-none">
+                <SoundsStatsStrip state={state} />
+              </div>
+            ) : null}
             <Tabs
               className="min-w-0"
-              listClassName="border-border mb-4 flex-wrap gap-1 border-b pb-2"
+              listClassName="border-border mb-4 flex-wrap gap-1 border-b pb-2 sm:pr-[min(100%,28rem)]"
               selectedIndex={panelTab === 'embeds' ? 1 : 0}
               onChange={(index) =>
                 setPanelTab(index === 1 ? 'embeds' : 'sounds')

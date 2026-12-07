@@ -56,6 +56,7 @@ export function useTopNavState() {
   const acknowledgeNotification = useNotificationInboxStore(
     (s) => s.acknowledge,
   );
+  const discardNotification = useNotificationInboxStore((s) => s.discard);
   const markNonStickyRead = useNotificationInboxStore(
     (s) => s.markNonStickyRead,
   );
@@ -241,6 +242,7 @@ export function useTopNavState() {
     setConversations,
     notifications,
     acknowledgeNotification,
+    discardNotification,
     markNonStickyRead,
     localProcessingJobs,
     settleProcessingJobs,

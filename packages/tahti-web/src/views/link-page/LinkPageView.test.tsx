@@ -55,11 +55,52 @@ describe('LinkPageView', () => {
         onRetry={vi.fn()}
       />,
     );
-    expect(screen.getByTestId('link-page')).toBeTruthy();
+    const page = screen.getByTestId('link-page');
+    expect(page).toBeTruthy();
+    expect(page.className).not.toContain('max-w-md');
     expect(screen.getByText('Yaniho')).toBeTruthy();
     expect(screen.getByText('Helsinki, Finland')).toBeTruthy();
     expect(screen.getByTestId('link-page-link')).toBeTruthy();
     expect(screen.getByText('Open profile')).toBeTruthy();
+  });
+
+  it('washes the page from the avatar when one is set', async () => {
+    const withAvatar: PublicProfile = {
+      ...profile,
+      artist: {
+        ...profile.artist,
+        avatarUrl: '/mock/yaniho/avatar.jpg',
+      },
+    };
+    await renderWithRouter(
+      <LinkPageView
+        profile={withAvatar}
+        loading={false}
+        error={null}
+        onRetry={vi.fn()}
+      />,
+    );
+    expect(screen.getByTestId('cover-ambience')).toBeTruthy();
+  });
+
+  it('keeps the studio preview narrow without ambience', async () => {
+    await renderWithRouter(
+      <LinkPageView
+        preview
+        profile={{
+          ...profile,
+          artist: {
+            ...profile.artist,
+            avatarUrl: '/mock/yaniho/avatar.jpg',
+          },
+        }}
+        loading={false}
+        error={null}
+        onRetry={vi.fn()}
+      />,
+    );
+    expect(screen.queryByTestId('cover-ambience')).toBeNull();
+    expect(screen.getByTestId('link-page').className).not.toMatch(/-mx-/);
   });
 
   it('keeps the avatar inside its round frame', async () => {

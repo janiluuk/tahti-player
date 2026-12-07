@@ -1,5 +1,5 @@
 import { ScrollTextIcon } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import { i18n, useTranslation } from '@tahti-player/i18n';
 import {
@@ -19,6 +19,33 @@ export const STICKY_NOTICE_KEY = 'tahti-web-sticky-notice';
 type StickyNotice = Pick<TahtiNotification, 'id' | 'title' | 'body' | 'url'>;
 
 type StoredStickyNotice = StickyNotice & { userId: string };
+
+/** Whether the first paint before the inbox loaded had no sticky notice.
+ * Module-scoped so React Strict Mode remounts (and Storybook play updates
+ * that remount the tree after `loaded` flips) still treat a late arrival as
+ * a toast instead of an inline banner. */
+const firstPaintEmptyByUser = new Map<string, boolean>();
+
+function paintKey(userId: string | undefined): string {
+  return userId ?? 'anonymous';
+}
+
+function noteFirstPaintEmpty(userId: string | undefined, empty: boolean): void {
+  const key = paintKey(userId);
+  if (!firstPaintEmptyByUser.has(key)) {
+    firstPaintEmptyByUser.set(key, empty);
+  }
+}
+
+/** Clears first-paint memory (tests / Storybook ResetInbox). */
+export function resetGuidelinesFirstPaint(userId?: string): void {
+  if (userId) {
+    firstPaintEmptyByUser.delete(userId);
+    firstPaintEmptyByUser.delete('anonymous');
+    return;
+  }
+  firstPaintEmptyByUser.clear();
+}
 
 function readStickyNotice(userId: string | undefined): StickyNotice | null {
   if (!userId) {
@@ -77,8 +104,13 @@ function UserGuidelinesBanner({ userId }: { userId: string | undefined }) {
   }, [userId, loaded, live]);
 
   const sticky = live ?? (loaded ? null : remembered);
-  const shownAtMount = useRef(sticky != null);
-  const late = sticky != null && !shownAtMount.current ? sticky : null;
+  if (!loaded) {
+    noteFirstPaintEmpty(userId, sticky == null);
+  }
+  const late =
+    sticky != null && firstPaintEmptyByUser.get(paintKey(userId)) === true
+      ? sticky
+      : null;
 
   const onAcknowledge = useCallback(
     (id: string) => {
@@ -86,6 +118,7 @@ function UserGuidelinesBanner({ userId }: { userId: string | undefined }) {
       if (userId) {
         writeStickyNotice(userId, null);
       }
+      resetGuidelinesFirstPaint(userId);
       void acknowledge(id);
     },
     [userId, acknowledge],

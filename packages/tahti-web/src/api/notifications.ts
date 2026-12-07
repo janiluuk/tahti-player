@@ -9,6 +9,7 @@ import {
   mockFallbackMeta,
   type FetchMeta,
 } from './mode';
+import { buildMockNotifications } from './notifications.mock';
 import { requestJson } from './request-json';
 
 const MOCK_DISMISSED_KEY = 'tahti-web-mock-notifications-dismissed';
@@ -56,6 +57,7 @@ export type TahtiNotification = {
   readAt: string | null;
   sticky: boolean;
   createdAt: string;
+  imageUrl?: string | null;
 };
 
 function emptyMeta(err: unknown): FetchMeta {
@@ -65,106 +67,9 @@ function emptyMeta(err: unknown): FetchMeta {
 function mockNotifications(includeInboxExtras: boolean): TahtiNotification[] {
   return mockFixture(
     'notifications',
-    buildMockNotifications(includeInboxExtras),
+    buildMockNotifications(includeInboxExtras, readMockDismissedIds()),
     includeInboxExtras,
   );
-}
-
-const MOCK_STICKY_NOTIFICATION_ID = 'notification-mock-sticky-policy';
-
-function buildMockNotifications(
-  includeInboxExtras: boolean,
-): TahtiNotification[] {
-  const dismissed = readMockDismissedIds();
-  const items: TahtiNotification[] = [];
-  const sticky: TahtiNotification = {
-    id: MOCK_STICKY_NOTIFICATION_ID,
-    type: 'POLICY',
-    actor: null,
-    title: 'Review the updated community guidelines',
-    body: 'Acknowledge once you have read the summary — it stays out of the way after that.',
-    url: '/help/community',
-    readAt: null,
-    sticky: true,
-    createdAt: new Date(Date.now() - 86400_000).toISOString(),
-  };
-  if (!dismissed.has(sticky.id)) {
-    items.push(sticky);
-  }
-  if (!includeInboxExtras) {
-    return items;
-  }
-  const extras: TahtiNotification[] = [
-    {
-      id: 'notification-mock-1',
-      type: 'NEW_FOLLOWER',
-      actor: {
-        username: 'midnight-cartography',
-        displayName: 'Midnight Cartography',
-        avatarUrl: null,
-      },
-      title: 'New fan',
-      body: 'Midnight Cartography started following your channel.',
-      url: '/u/midnight-cartography',
-      readAt: null,
-      sticky: false,
-      createdAt: new Date(Date.now() - 15 * 60_000).toISOString(),
-    },
-    {
-      id: 'notification-mock-2',
-      type: 'NEW_EVENT',
-      actor: null,
-      title: 'Your event is coming up',
-      body: 'Album release show starts tomorrow at 18:00.',
-      url: '/studio/schedule?show=events',
-      readAt: null,
-      sticky: false,
-      createdAt: new Date(Date.now() - 2 * 3600_000).toISOString(),
-    },
-    {
-      id: 'notification-mock-event-tag',
-      type: 'EVENT_TAGGED',
-      actor: null,
-      title: 'Kaiku Collective tagged you on an event',
-      body: 'Kaiku Collective night · Vanha Kutomo, Turku, Finland',
-      url: '/studio/schedule?show=events&tab=invites',
-      readAt: null,
-      sticky: false,
-      createdAt: new Date(Date.now() - 3 * 3600_000).toISOString(),
-    },
-    {
-      id: 'notification-mock-group-request',
-      type: 'GROUP_JOIN_REQUESTED',
-      actor: { username: 'needle', displayName: 'Needle', avatarUrl: null },
-      title: 'New request to join your group',
-      body: 'Someone asked to join Trance Mixes and DJ Sets.',
-      url: '/studio/groups/trance-mixes',
-      readAt: null,
-      sticky: false,
-      createdAt: new Date(Date.now() - 3 * 3600_000).toISOString(),
-    },
-    {
-      id: 'notification-mock-party',
-      type: 'LISTENING_PARTY_SCHEDULED',
-      actor: {
-        username: 'northern-lights',
-        displayName: 'Northern Lights',
-        avatarUrl: null,
-      },
-      title: 'Northern Lights scheduled a listening party',
-      body: '"Polar Static" · in two days',
-      url: '/party/lp-mock-scheduled',
-      readAt: null,
-      sticky: false,
-      createdAt: new Date(Date.now() - 5 * 3600_000).toISOString(),
-    },
-  ];
-  for (const item of extras) {
-    if (!dismissed.has(item.id)) {
-      items.push(item);
-    }
-  }
-  return items;
 }
 
 export const NOTIFICATION_PAGE_SIZE = 20;

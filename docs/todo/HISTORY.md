@@ -1,5 +1,61 @@
 ## 2026-12-07 — Community chat polish (fold)
 
+From `community-chat-polish.md` (0.0.572). Room label Tahti - Yleinen;
+empty “Aika hiljaista vielä” / “Still pretty quiet”; emoji picker behind
+smile icon; auth handle = safeDisplayName / username never email (org
+token route); guest hCaptcha before join when configured. Org seed
+renames tahti-selects displayName (tahti-org #1224).
+
+## 2026-12-07 — Notification track cover thumbs (fold)
+
+From `notification-track-cover-thumbs.md` (web 0.0.571). Inbox, account-menu
+popover and toasts show `MediaArtwork` for track/release notices via optional
+`TahtiNotification.imageUrl` (default artwork when missing). API field +
+populate/enrichment: tahti-org PR #1223 (`Notification.imageUrl`).
+
+## 2026-12-07 — Listen radio widget viz + compact tracks (fold)
+
+From `listen-radio-widget-viz.md` (0.0.571). Radio hero reuses
+`VisualizerModeMenu` + `loadChannelVizMode`/`saveChannelVizMode` (same
+waveform icon; ambient-glow = off). Compact `RadioTrackTable` (48px /
+`text-sm`). Arrow-key grid nav in the viz menu. Stories: Compact track
+list, Visualizer menu, Arrow keys.
+
+## 2026-12-07 — Import wizard logos + Google Drive (fold)
+
+From `import-wizard-source-logos.md` (0.0.571). ImportWizard source step
+shows SourceServiceIcon brand tiles and includes Google Drive (opens the
+existing OAuth/Picker card via ConfigureDialogHost).
+
+## 2026-12-07 — Studio Tracks stats pills (fold)
+
+From `studio-tracks-stats-pills.md` (0.0.570). Library stats on Studio →
+Tracks are Badge pills (`sounds-stats-pills`) in the panel top-right; filter
+clicks (public/private/status) kept.
+
+## 2026-12-07 — Link page full width + ambience (fold)
+
+From `link-page-fullwidth-ambience.md` (0.0.569). Apex `/u/$username` link
+page drops the narrow `max-w-md` column (content up to `max-w-3xl`), paints
+full-bleed, and shows a subtle CoverAmbience glow + coverWash from the
+avatar. Studio preview stays narrow with no wash. `/u/` (+ collection)
+join `isFullBleedRoute`.
+
+## 2026-12-07 — Notifications menu time + discard X (fold)
+
+From `notifications-menu-time-x.md` (0.0.568). Top-nav notifications menu
+shows ListingDate (humanized relative time) on each row and a small discard X
+that removes the notice (sticky unread is acknowledged first so the API
+allows DELETE).
+
+## 2026-12-07 — Toast close X (fold)
+
+From `toast-close-x.md` (0.0.567). Web notification toasts always show a
+small corner close control (styled for unstyled Sonner), including ordinary
+inbox toasts that previously hid the X.
+
+## 2026-12-07 — Community chat polish (fold)
+
 From `community-chat-polish.md` (0.0.567). Room label Tahti - Yleinen;
 empty “Aika hiljaista vielä” / “Still pretty quiet”; emoji picker behind
 smile icon; auth handle = safeDisplayName / username never email (org

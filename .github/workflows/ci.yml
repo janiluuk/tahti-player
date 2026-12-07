@@ -370,7 +370,7 @@ jobs:
   # Storybook stories as browser tests (render smoke + `play` assertions)
   # via @storybook/addon-vitest.
   storybook:
-    name: Storybook (plays ${{ matrix.group }}/3)
+    name: Storybook (plays ${{ matrix.group }}/4)
     runs-on: ubuntu-latest
     needs: changes
     if: needs.changes.outputs.code == 'true' && needs.changes.outputs.storybook == 'true'
@@ -379,10 +379,10 @@ jobs:
       matrix:
         # One Chromium page serves a whole Vitest run, and its renderer gets
         # killed ("Browser connection was closed") during many-file runs.
-        # The shared play runner partitions the suite into three groups and
-        # starts a fresh browser for every chunk of at most 50 files. Three
-        # jobs amortize checkout, install and Playwright setup costs.
-        group: [1, 2, 3]
+        # The shared play runner partitions the suite into four groups and
+        # starts a fresh browser for every chunk of at most 45 files. Four
+        # jobs cut the slowest-group wall time (was ~4 min on 3/3).
+        group: [1, 2, 3, 4]
 
     steps:
       - name: Checkout code
@@ -411,7 +411,7 @@ jobs:
         run: pnpm --filter @tahti-player/storybook exec playwright install-deps chromium
 
       - name: Run stories as tests
-        run: pnpm --filter @tahti-player/storybook test:plays --group "${{ matrix.group }}/3" --chunk 50 --jobs 1
+        run: pnpm --filter @tahti-player/storybook test:plays --group "${{ matrix.group }}/4" --chunk 45 --jobs 1
 
   # Role journeys live in `.github/workflows/e2e-journeys.yml` so beta and
   # Storybook deploys (triggered by this workflow) wait only on build + unit

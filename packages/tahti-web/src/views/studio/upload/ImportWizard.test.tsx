@@ -126,6 +126,25 @@ describe('ImportWizard', () => {
     expect(hearthis).toBeTruthy();
   });
 
+  it('shows brand logos and Google Drive on the source step', async () => {
+    vi.spyOn(socialApi, 'fetchSocialConnections').mockResolvedValue({
+      data: social,
+      meta: { source: 'mock' },
+    });
+
+    await renderWithRouter(
+      <ImportWizard start="pick" onClose={() => undefined} />,
+    );
+
+    const soundcloud = await screen.findByTestId(
+      'import-wizard-source-soundcloud',
+    );
+    expect(soundcloud.querySelector('[aria-hidden]')).toBeTruthy();
+    expect(
+      await screen.findByTestId('import-wizard-source-google-drive'),
+    ).toBeTruthy();
+  });
+
   it('loads yani-ho SoundCloud tracks after saving that profile name', async () => {
     vi.spyOn(socialApi, 'fetchSocialConnections').mockResolvedValue({
       data: social,

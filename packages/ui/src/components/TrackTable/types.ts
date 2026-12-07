@@ -92,6 +92,8 @@ export type TrackTableProps<T extends Track = Track> = {
     displayDeleteButton?: boolean;
     displayPosition?: boolean;
     displayThumbnail?: boolean;
+    /** Thumbnail face size; default `md` (64px). Use `sm` for dense lists. */
+    thumbnailSize?: 'sm' | 'thumb' | 'md';
     displayFavorite?: boolean;
     displayArtist?: boolean;
     displayAlbum?: boolean;

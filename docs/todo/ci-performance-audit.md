@@ -108,6 +108,17 @@ Pruning (2026-12-02): `setup` only restores turbo caches now and sets `TURBO_RUN
 
 `build:frontend` misses (2026-12-02): task hashes covered every git file in the package, so a README edit in `themes` (a `^build` dependency) or a Rust/test/snapshot change re-ran the player frontend build. `turbo.json` now gives `build` and `build:frontend` inputs without `*.md`, `*.test.ts(x)`, `__snapshots__` and `*.stories.tsx`, and the player's `build:frontend` leaves out `src-tauri/**`. It also adds what that build really compiles and was missing from its hash: `../tahti-web/src` (and the four `public/` folders it copies), plus `audio-core`, `audio-editor`, `audio-rack`, `auth-session` and `visualizer` sources, which tahti-web imports but the player does not declare; before, a tahti-web-only change still hit a stale player cache. Proof with `turbo run build:frontend --filter=@tahti-player/player --dry=json`: editing `docs/todo/*.md`, `packages/themes/README.md`, `packages/tahti-web/WORKPLAN.md` and a ui `*.test.tsx`, or adding `packages/ui/README.md`, left every task hash unchanged (before the change, the same edits changed `themes#build` and `player#build:frontend`); editing `tahti-web/src/lib/channelSubdomain.ts` or `visualizer/src/index.ts` changes the player hash (before: unchanged). Release commits still miss the player build legitimately: they bump `packages/player/package.json` (baked in as `__APP_VERSION__`) and `changelog.json`.
 
+## Storybook shard balance + GuidelinesBanner flake (2026-12-07)
+
+On PR #2313, Storybook `plays 3/3` was the slow wall (~4 min) and flaked on
+`GuidelinesBanner` Arrives After First Paint when Strict Mode remounted after
+the inbox was already `loaded` (ref reset → late toast skipped). Fix: module
+`firstPaintEmptyByUser` map in `GuidelinesBanner` (survives remounts); CI now
+runs four play groups with `--chunk 45` so each job does less work.
+
+Also fixed earlier in the same PR: ListenView lazy `RadioView` tests use
+`findByTestId`; ListingPieces story no longer imports a deleted component.
+
 ## Left
 
 
@@ -115,6 +126,8 @@ Pruning (2026-12-02): `setup` only restores turbo caches now and sets `TURBO_RUN
 - [x] E2e journeys run in their own workflow (`.github/workflows/e2e-journeys.yml`).
 - [ ] Turbo remote cache for tahti-player needs a `TURBO_TOKEN` secret (ops).
 - [~] Further `web` → `listen`/`discover`/`admin` splits (next-50k moved listenAddons / ListenBrainz / newsFeeds30j); re-read `web-dist` budget on the next master push.
+- [ ] Confirm Storybook four-group wall time on the next green CI (expect slowest &lt; ~3 min of plays).
+- [ ] Refresh e2e `timings.json` when a journey shard's Playwright step is &gt;1 min off the median.
 
 ## Journey shards by duration (2026-12-02)
 
