@@ -9,6 +9,9 @@ type ThemeControllerProps = {
   defaultIsDark?: boolean;
   onThemeChange?: (isDark: boolean) => void;
   disabled?: boolean;
+  /** Dim the switch to show the theme follows something else (the system
+   * setting); it stays usable and picking a side takes over. */
+  following?: boolean;
   className?: string;
   /** Show "Light" / "Dark" text either side of the switch — for a
    * settings-page appearance row with room to spare. Off by default so
@@ -23,6 +26,7 @@ export const ThemeController: FC<ThemeControllerProps> = ({
   defaultIsDark = false,
   onThemeChange,
   disabled,
+  following = false,
   className,
   showLabels = false,
 }) => {
@@ -51,7 +55,10 @@ export const ThemeController: FC<ThemeControllerProps> = ({
       defaultChecked={defaultIsDark}
       onChange={handleThemeChange}
       disabled={disabled}
-      className={showLabels ? undefined : className}
+      className={cn(
+        following && 'opacity-50',
+        showLabels ? undefined : className,
+      )}
       label="Toggle theme"
       thumbIcon={<Sun size={ICON_SIZE} className="text-foreground" />}
       checkedThumbIcon={<Moon size={ICON_SIZE} className="text-foreground" />}
@@ -63,34 +70,18 @@ export const ThemeController: FC<ThemeControllerProps> = ({
   }
 
   const activeIsDark = isDark ?? defaultIsDark;
+  const emphasis = (active: boolean) =>
+    active && !following
+      ? 'text-foreground font-medium'
+      : 'text-foreground-secondary';
   return (
     <div
-      data-disabled={disabled ? '' : undefined}
-      className={cn(
-        'inline-flex items-center gap-2 text-sm',
-        disabled && 'opacity-50',
-        className,
-      )}
+      data-following={following ? '' : undefined}
+      className={cn('inline-flex items-center gap-2 text-sm', className)}
     >
-      <span
-        className={cn(
-          activeIsDark
-            ? 'text-foreground-secondary'
-            : 'text-foreground font-medium',
-        )}
-      >
-        Light
-      </span>
+      <span className={emphasis(!activeIsDark)}>Light</span>
       {toggle}
-      <span
-        className={cn(
-          activeIsDark
-            ? 'text-foreground font-medium'
-            : 'text-foreground-secondary',
-        )}
-      >
-        Dark
-      </span>
+      <span className={emphasis(activeIsDark)}>Dark</span>
     </div>
   );
 };
