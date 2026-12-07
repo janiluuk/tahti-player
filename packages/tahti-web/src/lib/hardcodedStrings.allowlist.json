@@ -235,6 +235,7 @@
     "Stub mode — API key not set"
   ],
   "api/admin/admin-workers.ts": ["Timed out after 30 s"],
+  "api/ai-dj.ts": ["AI DJ · "],
   "api/announcements.ts": ["Station ident"],
   "api/api-tokens.ts": ["Local development"],
   "api/artist-embeds.ts": ["Night Drive"],

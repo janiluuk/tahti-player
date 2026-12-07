@@ -1,3 +1,10 @@
+import { i18n } from '@tahti-player/i18n';
+
+import {
+  AI_DJ_MOCK_LIBRARY,
+  AI_DJ_MOCK_TEMPLATE,
+  aiDjMock,
+} from './ai-dj.mock';
 import type { FetchMeta } from './client';
 import { getJson, mutate, sendJson } from './http';
 import { failMeta, isForceMock } from './mode';
@@ -95,117 +102,6 @@ export type SongRequest = {
 
 const MOCK_META: FetchMeta = { source: 'mock', reason: 'VITE_FORCE_MOCK' };
 
-let mockSettings: AiDjSettings = {
-  enabled: false,
-  chattiness: 1,
-  stationSlugs: ['tahti-radio'],
-  languages: ['en'],
-  requireReview: true,
-  requestsOpen: false,
-  availableStations: [
-    { slug: 'tahti-radio', name: 'Tahti Radio' },
-    { slug: 'tahti-selects', name: 'Tahti Selects' },
-  ],
-  backendConfigured: true,
-  updatedAt: null,
-};
-
-function mockSegment(
-  id: string,
-  kind: AiDjSegmentKind,
-  status: AiDjSegmentStatus,
-  text: string,
-  extra: Partial<AiDjSegment> = {},
-): AiDjSegment {
-  return {
-    id,
-    channelSlug: 'tahti-radio',
-    kind,
-    language: 'en',
-    text,
-    facts: {},
-    status,
-    rejectReason: null,
-    targetSoundTitle: null,
-    renderStatus: status === 'APPROVED' ? 'READY' : null,
-    audioUrl: null,
-    durationSec: status === 'APPROVED' ? 7 : null,
-    expiresAt: '2026-12-14T12:00:00.000Z',
-    createdAt: '2026-12-07T12:00:00.000Z',
-    reviewedAt: null,
-    ...extra,
-  };
-}
-
-let mockSegments: AiDjSegment[] = [
-  mockSegment(
-    'seg-1',
-    'TRACK_INTRO',
-    'PENDING_REVIEW',
-    'Next up, Atmos by Yani & Ho. Find more of their music at tahti dot live slash u slash yaniho.',
-    {
-      targetSoundTitle: 'Atmos',
-      facts: { title: 'Atmos', artist: 'Yani & Ho' },
-    },
-  ),
-  mockSegment(
-    'seg-2',
-    'EVENTS',
-    'PENDING_REVIEW',
-    'Coming up: Kaiku Collective plays Kuudes Linja in Helsinki on December 12th.',
-    {
-      facts: {
-        shows: [
-          {
-            title: 'Kaiku Collective',
-            venue: 'Kuudes Linja',
-            date: '2026-12-12',
-          },
-        ],
-      },
-    },
-  ),
-  mockSegment(
-    'seg-3',
-    'STATION_ID',
-    'APPROVED',
-    'You are listening to Tahti Radio: listener-supported, no ads. Join us at tahti dot live slash join.',
-  ),
-  mockSegment(
-    'seg-4',
-    'NEW_RELEASES',
-    'FAILED',
-    'Hear every new release at tahti dot live slash releases.',
-    { rejectReason: 'Names a link that is not in the facts: releases' },
-  ),
-];
-
-const DEFAULT_TEMPLATE =
-  'Introduce the next track in one or two sentences. Facts: {facts}';
-
-let mockTemplates: AiDjPromptTemplate[] = (
-  [
-    'TRACK_INTRO',
-    'NEW_RELEASES',
-    'EVENTS',
-    'ARTIST_FACT',
-    'STATION_ID',
-    'REQUEST',
-  ] as const
-).flatMap((kind) =>
-  (['en', 'fi'] as const).map((language) => ({
-    kind,
-    language,
-    body: DEFAULT_TEMPLATE,
-    tone:
-      language === 'fi'
-        ? 'Lämmin, lyhyt ja selkeä.'
-        : 'Warm, brief and plain-spoken.',
-    isDefault: true,
-    updatedAt: null,
-  })),
-);
-
 function countSegments(): AiDjSegmentCounts {
   const counts: AiDjSegmentCounts = {
     PENDING_REVIEW: 0,
@@ -213,7 +109,7 @@ function countSegments(): AiDjSegmentCounts {
     REJECTED: 0,
     FAILED: 0,
   };
-  for (const s of mockSegments) {
+  for (const s of aiDjMock.segments) {
     counts[s.status]++;
   }
   return counts;
@@ -224,7 +120,7 @@ export async function fetchAiDjSettings(): Promise<{
   meta: FetchMeta;
 }> {
   if (isForceMock()) {
-    return { data: { ...mockSettings }, meta: MOCK_META };
+    return { data: { ...aiDjMock.settings }, meta: MOCK_META };
   }
   try {
     return {
@@ -240,12 +136,12 @@ export async function updateAiDjSettings(
   patch: AiDjSettingsPatch,
 ): Promise<{ ok: true; data: AiDjSettings } | { ok: false; error: string }> {
   if (isForceMock()) {
-    mockSettings = {
-      ...mockSettings,
+    aiDjMock.settings = {
+      ...aiDjMock.settings,
       ...patch,
       updatedAt: new Date().toISOString(),
     };
-    return { ok: true, data: { ...mockSettings } };
+    return { ok: true, data: { ...aiDjMock.settings } };
   }
   try {
     const data = await sendJson<AiDjSettings>(
@@ -269,7 +165,9 @@ export async function fetchAiDjSegments(status?: AiDjSegmentStatus): Promise<{
   if (isForceMock()) {
     return {
       data: {
-        segments: mockSegments.filter((s) => !status || s.status === status),
+        segments: aiDjMock.segments.filter(
+          (s) => !status || s.status === status,
+        ),
         counts: countSegments(),
       },
       meta: MOCK_META,
@@ -292,7 +190,7 @@ export async function reviewAiDjSegment(
   reason?: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   if (isForceMock()) {
-    mockSegments = mockSegments.map((s) =>
+    aiDjMock.segments = aiDjMock.segments.map((s) =>
       s.id === id
         ? {
             ...s,
@@ -316,7 +214,7 @@ export async function fetchAiDjTemplates(): Promise<{
   meta: FetchMeta;
 }> {
   if (isForceMock()) {
-    return { data: mockTemplates, meta: MOCK_META };
+    return { data: aiDjMock.templates, meta: MOCK_META };
   }
   try {
     const res = await getJson<{ templates: AiDjPromptTemplate[] }>(
@@ -335,7 +233,7 @@ export async function saveAiDjTemplate(
   tone: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   if (isForceMock()) {
-    mockTemplates = mockTemplates.map((t) =>
+    aiDjMock.templates = aiDjMock.templates.map((t) =>
       t.kind === kind && t.language === language
         ? {
             ...t,
@@ -359,9 +257,9 @@ export async function resetAiDjTemplate(
   language: AiDjLanguage,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   if (isForceMock()) {
-    mockTemplates = mockTemplates.map((t) =>
+    aiDjMock.templates = aiDjMock.templates.map((t) =>
       t.kind === kind && t.language === language
-        ? { ...t, body: DEFAULT_TEMPLATE, isDefault: true, updatedAt: null }
+        ? { ...t, body: AI_DJ_MOCK_TEMPLATE, isDefault: true, updatedAt: null }
         : t,
     );
     return { ok: true };
@@ -369,14 +267,12 @@ export async function resetAiDjTemplate(
   return mutate(`/api/admin/ai-dj/templates/${kind}/${language}`, 'DELETE');
 }
 
-let mockOptOut = false;
-
 export async function fetchAiDjOptOut(): Promise<{
   data: boolean | null;
   meta: FetchMeta;
 }> {
   if (isForceMock()) {
-    return { data: mockOptOut, meta: MOCK_META };
+    return { data: aiDjMock.optOut, meta: MOCK_META };
   }
   try {
     const res = await getJson<{ optOut: boolean }>('/api/me/channel/ai-dj');
@@ -390,34 +286,11 @@ export async function setAiDjOptOut(
   optOut: boolean,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   if (isForceMock()) {
-    mockOptOut = optOut;
+    aiDjMock.optOut = optOut;
     return { ok: true };
   }
   return mutate('/api/me/channel/ai-dj', 'PATCH', { optOut });
 }
-
-const MOCK_LIBRARY: StationLibraryTrack[] = [
-  {
-    id: 'arch-sub-1',
-    title: 'Night Drive',
-    artistName: 'Aurora Static',
-    durationSec: 214,
-  },
-  {
-    id: 'arch-sub-2',
-    title: 'Atmos',
-    artistName: 'Yani & Ho',
-    durationSec: 302,
-  },
-  {
-    id: 'arch-sub-3',
-    title: 'Harbour Lights',
-    artistName: 'Kaiku Collective',
-    durationSec: 251,
-  },
-];
-
-let mockRequests: SongRequest[] = [];
 
 export async function fetchStationLibrary(
   slug: string,
@@ -431,7 +304,7 @@ export async function fetchStationLibrary(
     return {
       data: {
         requestsOpen: true,
-        tracks: MOCK_LIBRARY.filter(
+        tracks: AI_DJ_MOCK_LIBRARY.filter(
           (t) =>
             !needle ||
             t.title.toLowerCase().includes(needle) ||
@@ -460,12 +333,12 @@ export async function requestSong(
   message?: string,
 ): Promise<{ ok: true; data: SongRequest } | { ok: false; error: string }> {
   if (isForceMock()) {
-    const track = MOCK_LIBRARY.find((t) => t.id === soundId);
-    if (mockRequests.some((r) => r.status === 'PENDING')) {
-      return { ok: false, error: 'Your last request has not played yet' };
+    const track = AI_DJ_MOCK_LIBRARY.find((t) => t.id === soundId);
+    if (aiDjMock.requests.some((r) => r.status === 'PENDING')) {
+      return { ok: false, error: i18n.t('web:songRequest.alreadyPending') };
     }
     const data: SongRequest = {
-      id: `req-${mockRequests.length + 1}`,
+      id: `req-${aiDjMock.requests.length + 1}`,
       soundId,
       soundTitle: track?.title ?? 'Track',
       artistName: track?.artistName ?? null,
@@ -474,7 +347,7 @@ export async function requestSong(
       status: 'PENDING',
       createdAt: new Date().toISOString(),
     };
-    mockRequests = [data, ...mockRequests];
+    aiDjMock.requests = [data, ...aiDjMock.requests];
     return { ok: true, data };
   }
   try {
@@ -497,7 +370,7 @@ export async function fetchMySongRequests(): Promise<{
   meta: FetchMeta;
 }> {
   if (isForceMock()) {
-    return { data: mockRequests, meta: MOCK_META };
+    return { data: aiDjMock.requests, meta: MOCK_META };
   }
   try {
     const res = await getJson<{ requests: SongRequest[] }>(

@@ -10333,7 +10333,8 @@
       "messageHelp": "The DJ may read it out. Keep it short and kind.",
       "cancel": "Cancel",
       "send": "Send request",
-      "sent": "Requested {{title}}"
+      "sent": "Requested {{title}}",
+      "alreadyPending": "Your last request has not played yet"
     },
     "myReports": {
       "tab": "Reports",

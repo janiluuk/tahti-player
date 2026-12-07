@@ -10333,7 +10333,8 @@
       "messageHelp": "DJ voi lukea sen ääneen. Pidä se lyhyenä ja ystävällisenä.",
       "cancel": "Peruuta",
       "send": "Lähetä toive",
-      "sent": "Toivottu: {{title}}"
+      "sent": "Toivottu: {{title}}",
+      "alreadyPending": "Edellinen toiveesi ei ole vielä soinut"
     },
     "myReports": {
       "tab": "Ilmoitukset",
