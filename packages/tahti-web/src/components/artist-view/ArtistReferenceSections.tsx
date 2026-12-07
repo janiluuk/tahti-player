@@ -11,6 +11,7 @@ import type {
   TahtiPlayable,
 } from '../../api/types';
 import { useTrackLikes } from '../../hooks/useTrackLikes';
+import { splitDjSets } from '../../lib/contentKind';
 import { isPinned } from '../../lib/pinnedTracks';
 import { placeholderArtworkUrl } from '../../lib/placeholderArt';
 import { formatDuration } from '../../lib/playableToTrack';
@@ -65,7 +66,13 @@ export function ArtistPopularTracks({
 }) {
   const { t } = useTranslation('web');
   const getTrackMeta = useMemo(() => profileTrackMeta(tracks), [tracks]);
-  const split = useMemo(() => splitEmbedPlayables(items), [items]);
+  const { djSets, split } = useMemo(() => {
+    const byKind = splitDjSets(items, (item) => item.contentType);
+    return {
+      djSets: byKind.djSets,
+      split: splitEmbedPlayables(byKind.tracks),
+    };
+  }, [items]);
   const onEdit = isOwner
     ? (item: TahtiPlayable) => onEditTrack(soundIdFromPlayableId(item.id))
     : undefined;
@@ -88,6 +95,25 @@ export function ArtistPopularTracks({
             hideArtist
             getTrackMeta={getTrackMeta}
             emptyMessage={t('artistReferenceSections.noPlayableTracksOnThis')}
+            onEdit={onEdit}
+          />
+        </ProfileSection>
+      ) : null}
+      {djSets.length > 0 ? (
+        <ProfileSection
+          title={t('artistReferenceSections.djSets')}
+          data-testid="artist-dj-sets"
+        >
+          <PlayableAmbientTrackList
+            items={djSets}
+            playAll
+            filterable
+            initialLimit={12}
+            allowGrid={false}
+            surfaceClassName="bg-background-secondary"
+            flushOnPhone
+            hideArtist
+            getTrackMeta={getTrackMeta}
             onEdit={onEdit}
           />
         </ProfileSection>

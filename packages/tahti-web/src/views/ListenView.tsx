@@ -291,6 +291,34 @@ export function ListenView() {
         </ListenSection>
       ),
     },
+    {
+      id: 'new-dj-sets',
+      label: t('listen.newDjSets'),
+      content: (
+        <ListenSection
+          data-testid="listen-new-dj-sets"
+          title={t('listen.newDjSets')}
+          status={sections.latestDjSets.status}
+          empty={sections.latestDjSets.data.length === 0}
+          emptyTitle={t('listen.noNewDjSets')}
+          onRetry={() => sections.retry('latestDjSets')}
+          skeleton="list"
+        >
+          <div data-testid="listen-new-dj-sets">
+            <PlayableAmbientTrackList
+              items={sections.latestDjSets.data}
+              heading={t('listen.newDjSets')}
+              initialView="list"
+              filterable
+              initialLimit={NEW_TRACKS_INITIAL_ROWS}
+              className="sm:border-border/40 sm:bg-background-secondary/40 sm:rounded-[var(--radius-card)] sm:border sm:p-3"
+              playAll
+              getTrackMeta={latestTrackMeta}
+            />
+          </div>
+        </ListenSection>
+      ),
+    },
     ...widgetBlocks.blocks,
     {
       id: 'disco-widgets',

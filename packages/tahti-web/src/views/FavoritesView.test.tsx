@@ -144,6 +144,31 @@ describe('FavoritesView', () => {
     expect(screen.queryByText('No liked tracks')).not.toBeInTheDocument();
   });
 
+  it('lists liked DJ sets in their own section', async () => {
+    vi.spyOn(likes, 'fetchMyLikes').mockResolvedValue({
+      data: [
+        LIKED,
+        {
+          ...LIKED,
+          id: 'liked-mix',
+          title: 'Sunday Mix',
+          url: '/t/liked-mix',
+          contentType: 'DJ_SET',
+        },
+      ],
+      meta: { source: 'api' },
+    });
+    renderFavorites();
+
+    const djSets = await screen.findByTestId('liked-dj-sets');
+    expect(
+      screen.getByRole('heading', { name: 'Liked DJ sets' }),
+    ).toBeInTheDocument();
+    expect(djSets).toHaveTextContent('Sunday Mix');
+    expect(djSets).not.toHaveTextContent('Morning Fog');
+    expect(screen.getByText('Morning Fog')).toBeInTheDocument();
+  });
+
   it('says the likes failed to load and retries', async () => {
     const fetch = vi.spyOn(likes, 'fetchMyLikes').mockResolvedValue({
       data: [],

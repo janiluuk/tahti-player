@@ -142,6 +142,58 @@ export function reportUnusedWebKeys(repoRoot) {
 const STUDIO_SOURCE =
   /^packages\/tahti-web\/src\/(views\/studio\/|api\/studio\/)/;
 
+/** Shared components and helpers that only Studio routes render (checked
+ * 2026-12-07 after the Studio i18n split), so their `studio:` keys load. */
+export const STUDIO_SURFACE_FILES = new Set([
+  'packages/tahti-web/src/api/revenue.ts',
+  'packages/tahti-web/src/components/AddToMusicActions.tsx',
+  'packages/tahti-web/src/components/AddToReleasePanel.tsx',
+  'packages/tahti-web/src/components/ChannelAnnouncementsPanel.tsx',
+  'packages/tahti-web/src/components/ChannelRadioPlaylistPanel.tsx',
+  'packages/tahti-web/src/components/ChannelStoreEditor.tsx',
+  'packages/tahti-web/src/components/CoverArtGenerator.tsx',
+  'packages/tahti-web/src/components/EmbedTrackRow.tsx',
+  'packages/tahti-web/src/components/FanSubscriptionStats.tsx',
+  'packages/tahti-web/src/components/FanTiersEditor.tsx',
+  'packages/tahti-web/src/components/FingerprintTrackPanel.tsx',
+  'packages/tahti-web/src/components/ImportJobsPanel.tsx',
+  'packages/tahti-web/src/components/MultitrackTimeline.tsx',
+  'packages/tahti-web/src/components/MusicBrainzRegisterPrompt.tsx',
+  'packages/tahti-web/src/components/ObsPresetButton.tsx',
+  'packages/tahti-web/src/components/PinnedAnnouncementsPanel.tsx',
+  'packages/tahti-web/src/components/ProfileOrderDialog.tsx',
+  'packages/tahti-web/src/components/PurchaseOrdersList.tsx',
+  'packages/tahti-web/src/components/PurchaseTiersEditor.tsx',
+  'packages/tahti-web/src/components/ReleaseTracksToRotation.tsx',
+  'packages/tahti-web/src/components/SignalCheckWidget.tsx',
+  'packages/tahti-web/src/components/SoundCloudEmbedsPanel.tsx',
+  'packages/tahti-web/src/components/SoundUploadLeaveGuard.tsx',
+  'packages/tahti-web/src/components/SoundUploadProgress.tsx',
+  'packages/tahti-web/src/components/StemMixer.tsx',
+  'packages/tahti-web/src/components/StudioCollectionMoreMenu.tsx',
+  'packages/tahti-web/src/components/StudioRadioSubmissionPanel.tsx',
+  'packages/tahti-web/src/components/StudioSoundRowMenu.tsx',
+  'packages/tahti-web/src/components/TrackInsightsPanel.tsx',
+  'packages/tahti-web/src/components/channel-clips/ClipEditorDialog.tsx',
+  'packages/tahti-web/src/components/channel-clips/VoiceRecorder.tsx',
+  'packages/tahti-web/src/components/library/SubscribedCollections.tsx',
+  'packages/tahti-web/src/components/moderation/ChannelChatSettings.tsx',
+  'packages/tahti-web/src/components/moderation/ChannelModeratorsPanel.tsx',
+  'packages/tahti-web/src/components/moderation/ChatAccessPanel.tsx',
+  'packages/tahti-web/src/content/collectionStyles.ts',
+  'packages/tahti-web/src/lib/canvas-designer/design-presets.ts',
+  'packages/tahti-web/src/lib/canvas-designer/palette.ts',
+  'packages/tahti-web/src/lib/newsletterDelivery.ts',
+  'packages/tahti-web/src/lib/referrerSourceLabel.ts',
+  'packages/tahti-web/src/lib/revenueOrders.ts',
+  'packages/tahti-web/src/lib/stemsToMultitrack.ts',
+  'packages/tahti-web/src/lib/takeMetamorph.ts',
+  'packages/tahti-web/src/views/LibraryEmbedsView.tsx',
+  'packages/tahti-web/src/views/settings/panels/BroadcastPanel.tsx',
+  'packages/tahti-web/src/views/settings/panels/GrantReportAttributionToggle.tsx',
+  'packages/tahti-web/src/views/settings/panels/channelRenameNote.ts',
+]);
+
 /**
  * `studio:` keys a source file under `files` mentions. A key used outside
  * the Studio source dirs only works if that surface loads the namespace
@@ -155,6 +207,7 @@ export function findStudioKeyUsesOutsideStudio(files) {
     .filter(
       ([path, source]) =>
         !STUDIO_SOURCE.test(path) &&
+        !STUDIO_SURFACE_FILES.has(path) &&
         !/\.(test|spec|stories)\.(ts|tsx)$/.test(path) &&
         /['"`]studio:[A-Za-z0-9_]+\./.test(source),
     )

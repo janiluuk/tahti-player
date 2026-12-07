@@ -1205,6 +1205,7 @@
       "newReleases": "Uudet julkaisut",
       "trending": "Nousussa",
       "newTracks": "Uudet kappaleet",
+      "newDjSets": "Uudet DJ-setit",
       "radio": "Radio",
       "communityWidgets": "Yhteisön widgetit",
       "addWidget": "Lisää widget",
@@ -1221,6 +1222,7 @@
       "nobodyLive": "Kukaan ei ole nyt livenä",
       "liveChannelsAppear": "Livekanavat näkyvät täällä, kun artisti aloittaa lähetyksen.",
       "noNewTracks": "Ei vielä uusia kappaleita",
+      "noNewDjSets": "Ei vielä uusia DJ-settejä",
       "tahtiSelects": "Tahti Selects",
       "noSelectsPicks": "Ei Selects-valintoja vielä",
       "trendingThisWeek": "Nousussa tällä viikolla",
@@ -2336,6 +2338,7 @@
       "removeCommentConfirm": "Poista"
     },
     "channelBlocks": {
+      "djSets": "DJ-setit",
       "embeds": "Upotukset",
       "embedsEmpty": "Ei upotuksia tällä kanavalla.",
       "tracks": "Kappaleet",
@@ -4805,7 +4808,8 @@
     "favoritesView": {
       "findMusic": "Löydä musiikkia",
       "favorites": "Suosikit",
-      "likedTracks": "Tykätyt kappaleet"
+      "likedTracks": "Tykätyt kappaleet",
+      "likedDjSets": "Tykätyt DJ-setit"
     },
     "motionDiscussion": {
       "remove": "Poista",
@@ -4828,6 +4832,7 @@
     "artistReferenceSections": {
       "tracks": "Kappaleet",
       "noPlayableTracksOnThis": "Tässä profiilissa ei ole soitettavia kappaleita.",
+      "djSets": "DJ-setit",
       "embeds": "Upotukset",
       "noEmbedsOnThisProfile": "Tässä profiilissa ei ole upotuksia.",
       "relatedArtists": "Samankaltaiset artistit",

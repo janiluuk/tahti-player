@@ -1021,7 +1021,10 @@ function buildMockLatestTracks(): DiscoverTrackItem[] {
       })),
     )
     .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
-    .map(({ item, slug }) => soundItemToDiscoverTrack(item, slug));
+    .map(({ item, slug }) => ({
+      ...soundItemToDiscoverTrack(item, slug),
+      contentType: item.id.endsWith('-archive-1') ? 'DJ_SET' : 'TRACK',
+    }));
 }
 
 export function mockNewToYou(): {
@@ -1478,6 +1481,7 @@ export function soundItemToPlayable(
         sourceProvider: toEmbedPlaybackProvider(item.embedProvider),
         durationSec: item.durationSec,
         releaseDate: item.createdAt ?? null,
+        contentType: item.contentType ?? null,
         embed: {
           provider: toEmbedPlaybackProvider(item.embedProvider),
           embedUri: item.embedUri,
@@ -1494,6 +1498,7 @@ export function soundItemToPlayable(
     artist: item.artistName ?? slug ?? 'Unknown',
     coverUrl: item.bannerUrl ?? undefined,
     streamUrl: item.audioUrl,
+    contentType: item.contentType ?? null,
     protocol: isHls ? 'hls' : 'https',
     channelSlug: slug,
     sourceProvider: item.sourceProvider ?? 'tahti',

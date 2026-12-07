@@ -21,6 +21,10 @@ import {
   type EnabledInternetRadioPreset,
 } from '../../api/radio-public';
 import type { DiscoverTrackItem, TahtiPlayable } from '../../api/types';
+import {
+  DJ_SET_CONTENT_TYPES,
+  TRACK_CONTENT_TYPES,
+} from '../../lib/contentKind';
 import { discoverTrackPlayable } from '../../lib/discoverTrackPlayable';
 import { peekSnapshot, saveSnapshot } from '../../lib/useSnapshotFetch';
 import { onAirListing } from './onAirChannels';
@@ -28,7 +32,7 @@ import { onAirListing } from './onAirChannels';
 export type ListenSectionStatus = 'loading' | 'ready' | 'error';
 
 export type ListenSectionName =
-  'onAir' | 'presets' | 'latestTracks' | 'discoWidgets';
+  'onAir' | 'presets' | 'latestTracks' | 'latestDjSets' | 'discoWidgets';
 
 export type ListenSectionState<T> = { data: T; status: ListenSectionStatus };
 
@@ -78,7 +82,15 @@ export function latestTrackMeta(playable: TahtiPlayable) {
 }
 
 async function loadLatestTracks(): Promise<DiscoverTrackItem[]> {
-  return unwrap(await fetchLatestTracks({ genres: [], contentTypes: [] }));
+  return unwrap(
+    await fetchLatestTracks({ genres: [], contentTypes: TRACK_CONTENT_TYPES }),
+  );
+}
+
+async function loadLatestDjSets(): Promise<DiscoverTrackItem[]> {
+  return unwrap(
+    await fetchLatestTracks({ genres: [], contentTypes: DJ_SET_CONTENT_TYPES }),
+  );
 }
 
 /** The playable "New tracks" rows for `tracks`, each remembering the API
@@ -222,7 +234,13 @@ const NO_WIDGETS: DiscoWidgetRenderItem[] = [];
 export function useListenSections(signedIn: boolean, viewerId = '') {
   const [reloadKeys, setReloadKeys] = useState<
     Record<ListenSectionName, number>
-  >({ onAir: 0, presets: 0, latestTracks: 0, discoWidgets: 0 });
+  >({
+    onAir: 0,
+    presets: 0,
+    latestTracks: 0,
+    latestDjSets: 0,
+    discoWidgets: 0,
+  });
 
   const loadWidgets = useCallback(() => loadDiscoWidgets(signedIn), [signedIn]);
 
@@ -242,7 +260,7 @@ export function useListenSections(signedIn: boolean, viewerId = '') {
     loadLatestTracks,
     NO_TRACKS,
     reloadKeys.latestTracks,
-    'latestTracks',
+    'latestTracks:tracks',
   );
   const latestTracks = useMemo<ListenSectionState<TahtiPlayable[]>>(
     () => ({
@@ -250,6 +268,19 @@ export function useListenSections(signedIn: boolean, viewerId = '') {
       data: latestTrackPlayables(latestTrackItems.data),
     }),
     [latestTrackItems],
+  );
+  const [latestDjSetItems] = useListenSection(
+    loadLatestDjSets,
+    NO_TRACKS,
+    reloadKeys.latestDjSets,
+    'latestTracks:djSets',
+  );
+  const latestDjSets = useMemo<ListenSectionState<TahtiPlayable[]>>(
+    () => ({
+      status: latestDjSetItems.status,
+      data: latestTrackPlayables(latestDjSetItems.data),
+    }),
+    [latestDjSetItems],
   );
   const [discoWidgets] = useListenSection(
     loadWidgets,
@@ -266,6 +297,7 @@ export function useListenSections(signedIn: boolean, viewerId = '') {
     onAir,
     presets,
     latestTracks,
+    latestDjSets,
     discoWidgets,
     setPresets,
     retry,

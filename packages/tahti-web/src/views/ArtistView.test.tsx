@@ -99,6 +99,37 @@ describe('ArtistView', () => {
     expect(stats?.textContent).not.toContain('Likes');
   });
 
+  it('lists DJ sets apart from tracks', async () => {
+    const original = client.fetchProfile;
+    vi.spyOn(client, 'fetchProfile').mockImplementation(async (name) => {
+      const result = await original(name);
+      const [first, ...rest] = result.data.tracks;
+      return {
+        ...result,
+        data: {
+          ...result.data,
+          tracks: [
+            {
+              ...first!,
+              id: 'mix-1',
+              title: 'Sunday Warehouse Mix',
+              contentType: 'DJ_SET',
+              pinned: false,
+              pinnedAt: null,
+            },
+            ...rest.map((track) => ({ ...track, contentType: 'TRACK' })),
+          ],
+        },
+      };
+    });
+    const { container } = await renderArtist('northern-lights');
+    const djSets = container.querySelector('[data-testid="artist-dj-sets"]');
+    expect(djSets?.textContent).toContain('Sunday Warehouse Mix');
+    expect(
+      container.querySelector('[data-testid="artist-popular"]')?.textContent,
+    ).not.toContain('Sunday Warehouse Mix');
+  });
+
   it('groups album and DJ set collections into their own tabs', async () => {
     const original = client.fetchProfile;
     vi.spyOn(client, 'fetchProfile').mockImplementation(async (name) => {
