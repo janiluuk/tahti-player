@@ -42,6 +42,7 @@ export const Fans: Story = {
       canvas.getByRole('list', { name: /^Fans tools$|^Fanityökalut$/ }),
     ).getAllByRole('link');
     await expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/studio/comments',
       '/studio/updates',
       '/studio/updates?tab=newsletter',
       '/studio/chat',
