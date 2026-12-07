@@ -20,7 +20,7 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 | partial | [first-100-users-infra.md](first-100-users-infra.md) | Verified on vimage 2026-11-02: rate limits fail closed, disk fine; backup restore test + vimage6 push fixed in tahti-org#1042; left: leaked restore containers, MinIO mirror + DR alias |
 | partial | [yaniho-sets-covers.md](yaniho-sets-covers.md) | 183 DJ_SET on yaniho; Studio DJ set series create hint; org public-cover flag + dry migrate (#1214); left: live apply + ops artwork re-fetch |
 | partial | [hearthis-import-embeds-originals.md](hearthis-import-embeds-originals.md) | Encoder unstuck via temp transcode on vimage (vimage7 down); yaniho import-sets resumed in logs-run2; left: vimage7 back, CLI silent-exit, finish Sets/embeds |
-| blocked | [session-ip-country-api.md](session-ip-country-api.md) | Devices list shows IP + country (web 0.0.550); API must store/return them (tahti-org, needs approval) |
+| partial | [session-ip-country-api.md](session-ip-country-api.md) | Devices IP/country UI + privacy copy (0.0.573); API stores fields on `feat/session-ip-country`; left: merge/deploy + live Devices check |
 | blocked | [fan-live-chat-discoverable.md](fan-live-chat-discoverable.md) | Live verify Centrifugo Send on brand-new channel — playbook ready |
 
 ## Next 50 slices
@@ -88,7 +88,6 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [next-50o-batch-2026-12.md](next-50o-batch-2026-12.md) | Next 50o (2026-12-06): code-only leftovers — raw fetch, post-combine sweeps, Studio filters, journeys |
 | open    | [next-50-batch-2026-12.md](next-50-batch-2026-12.md) | New Next 50 engineering batch (2026-12): decisions, appeal, CI/e2e, media, ops scripts, retention |
 | open    | [seo-live-curl-checklist.md](seo-live-curl-checklist.md) | Post-deploy curl checklist for OG/JSON-LD on artist and track pages |
-| partial | [next-50h-batch-2026-12.md](next-50h-batch-2026-12.md) | Next 50h (2026-12-06): finish partial leftovers — decisions folds, listen/discover i18n, ranks UI, e2e, android gates |
 | partial | [next-50k-batch-2026-12.md](next-50k-batch-2026-12.md) | Next 50k (2026-12-06): 50/50 map shipped (0.0.548); live/ops leftovers stay on INDEX leaves |
 | partial | [next-50m-batch-2026-12.md](next-50m-batch-2026-12.md) | Next 50m (2026-12-06): 50l carry + Android CI / tagless release; left: Android secrets (user), org rows, i18n residual move |
 | partial | [next-50j-batch-2026-12.md](next-50j-batch-2026-12.md) | Next 50j (2026-12-06): ~40/50 + CI fixes on #2302; leftovers carried to next-50k |

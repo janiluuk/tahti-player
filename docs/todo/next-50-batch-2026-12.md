@@ -58,6 +58,6 @@ Settled for this batch (see `docs/DECISIONS.md`): party heartbeats stay ignored 
 45. [x] `seo-app-url-assert` — verified + `assert-app-url-apex.sh`
 46. [x] `leaked-restore-containers-guard` — cleaned prod leftovers; backup.sh + cleanup script
 47. [x] `discord-radio-audio-env-example`
-48. [ ] `vitest-shared-testcontext` — follow-up
-49. [ ] `openapi-zod-one-route` — follow-up
+48. [x] `vitest-shared-testcontext` — shipped in tahti-org next-30b (`withArtistApi`)
+49. [x] `openapi-zod-one-route` — shipped in tahti-org next-30b (`openApiBody` on posts + more)
 50. [x] `selects-rotation-replace-script` — dry-run script (1 curated / 5 ready)
