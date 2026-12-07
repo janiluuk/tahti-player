@@ -719,8 +719,16 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
       {
         heading: 'Tiliäsi koskevat sähköpostit',
         body: [
-          'Lähetämme sähköpostia tilisi osoitteeseen, kun: salasanasi vaihdetaan tai palautetaan; sähköpostin vaihtoa pyydetään ja kun se on tehty (vanhaan osoitteeseen); kaksivaiheinen kirjautuminen kytketään päälle tai pois; uusi laite kirjautuu ensimmäistä kertaa; uusi API-tunniste luodaan; hallitus jäädyttää tilin tai palauttaa sen.',
+          'Lähetämme sähköpostia tilisi osoitteeseen, kun: salasanasi vaihdetaan tai palautetaan; sähköpostin vaihtoa pyydetään ja kun se on tehty (vanhaan osoitteeseen); kaksivaiheinen kirjautuminen kytketään päälle tai pois; uusi laite kirjautuu kaupungista tai maasta, jota tilillä ei ole ennen käytetty (viesti kertoo paikan); uusi API-tunniste luodaan; maksutilisi perustetaan, hyväksytään tai keskeytetään tai sille vaihdetaan pankkitili; hallitus jäädyttää tilin tai palauttaa sen.',
           'Jos joku näistä ei ollut sinä, vaihda salasanasi heti ja kirjoita osoitteeseen support@tahti.live.',
+        ],
+      },
+      {
+        heading: 'Artistinimesi suojaaminen',
+        body: [
+          'Vain sinä, kirjautuneena, julkaiset kanavallesi. Kukaan muu ei voi lisätä kappaletta sivullesi tai seuraajiesi syötteisiin.',
+          'Kappaleen artistiksi ei voi merkitä toisen Tahti-artistin nimeä. Jos haluat featuroida jotakuta, kreditoi hänet profiilillaan kohdassa Kreditit: krediitti linkittää häneen eikä lisää mitään hänen sivulleen.',
+          'Jos joku esiintyy sinuna tai äänesi tekoälyklooni ilmestyy, ilmoita siitä kappaleen ⋮-valikosta tai kirjoita osoitteeseen support@tahti.live. Valittu hallitus lukee jokaisen ilmoituksen; algoritmi ei päätä mitään.',
         ],
       },
     ],

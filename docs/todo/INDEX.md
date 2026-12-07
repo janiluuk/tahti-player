@@ -68,7 +68,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
-| open    | [artist-identity-protection.md](artist-identity-protection.md) | Gaps vs the streaming-broken video: Spotify link ownership proof, DSP delivery consent for featured artists, artistName impersonation, account-change emails, report turnaround (tahti-org) |
+| partial | [artist-identity-protection.md](artist-identity-protection.md) | Gaps vs the streaming-broken video: Spotify link ownership proof, DSP delivery consent for featured artists, artistName impersonation, account-change emails, report turnaround (tahti-org) |
 | blocked | [studio-unified-header.md](studio-unified-header.md) | Studio still shows tabs above its page titles; Listen, Discover and Library use title-then-tabs; needs a design call (see leaf) |
 | open    | [home-hetzner-failover.md](home-hetzner-failover.md) | SPA keeps cdn.tahti.live URLs across home↔Hetzner DNS flip; blocked on org HEL1 + MinIO Phase 0–4 |
 | partial | [waveform-release-peaks-backfill.md](waveform-release-peaks-backfill.md) | Release-track peaks backfilled on prod (240 rows, incl. Minh Nguyen); API fix tahti-org#1225 merged; left: deploy and check the release page |
@@ -85,6 +85,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [next-50h-batch-2026-12.md](next-50h-batch-2026-12.md) | Next 50h (2026-12-06): finish partial leftovers — decisions folds, listen/discover i18n, ranks UI, e2e, android gates |
 | open    | [next-30d-batch-2026-12.md](next-30d-batch-2026-12.md) | Next 30d: private HLS prototype, image re-crop leftovers, MinIO asserts, live checks |
 | partial | [next-50r-batch-2026-12.md](next-50r-batch-2026-12.md) | Next 50r (2026-12-07): sign-in place check, org route tests, CSV safety, comments + questions inbox; ops leftovers listed |
+| partial | [next-50s-batch-2026-12.md](next-50s-batch-2026-12.md) | Next 50s (2026-12-07): payout emails, artist-name claim, Facebook Page events, artist protection in Help + READMEs |
 | partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Playlist imports incl. Rekordbox master.db + virtualized facets shipped; left: release scroll check on hardware |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
 | partial | [events-import-daily.md](events-import-daily.md) | Importer shipped; prod extract 12→521 published (2026-12-04); left: nightly leftover fill + spot-check |

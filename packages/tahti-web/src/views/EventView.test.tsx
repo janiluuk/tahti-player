@@ -74,6 +74,22 @@ describe('EventView', () => {
     expect(screen.getByTestId('event-page')).toBeTruthy();
   });
 
+  it('links the Facebook event when the event page is on Facebook', async () => {
+    const event = {
+      ...(await mockEvent()),
+      eventUrl: 'https://m.facebook.com/events/1234567890123/?ref=share',
+    };
+    vi.spyOn(calendar, 'fetchPublicEvent').mockResolvedValue({
+      data: event,
+      meta: { source: 'api' },
+    });
+    await renderWithRouter(<EventView eventId={event.id} />);
+    expect(await screen.findByTestId('event-facebook-link')).toHaveAttribute(
+      'href',
+      'https://www.facebook.com/events/1234567890123/',
+    );
+  });
+
   it('names the city calendar of an imported listing and lets the board hide it', async () => {
     const event = {
       ...(await mockEvent()),

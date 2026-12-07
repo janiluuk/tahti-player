@@ -6446,7 +6446,8 @@
       "sharePENDING": "Sending",
       "shareSENT": "Posted",
       "shareFAILED": "Failed",
-      "retryShare": "Retry"
+      "retryShare": "Retry",
+      "facebookEvent": "Facebook event"
     },
     "routes-helpText": {
       "backToListen": "Back to Listen"
@@ -10116,7 +10117,8 @@
       "hiddenToast": "Listing hidden",
       "shownToast": "Listing shown again",
       "importNow": "Import city events now",
-      "importQueued": "Import started. New listings show up in a minute or two."
+      "importQueued": "Import started. New listings show up in a minute or two.",
+      "facebook": "organiser's Facebook page"
     },
     "strings50n": {
       "placeAt": "Place {{title}} at {{time}}",

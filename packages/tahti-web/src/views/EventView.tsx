@@ -4,6 +4,7 @@ import {
   CalendarPlusIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  ExternalLinkIcon,
   MapPinIcon,
   PencilIcon,
   RssIcon,
@@ -46,6 +47,7 @@ import {
 } from '../components/PageStates';
 import { cn } from '../lib/cn';
 import { eventSourceLabel } from '../lib/eventSource';
+import { facebookEventUrl } from '../lib/facebookEvent';
 import { formatScheduleWindow } from '../lib/scheduleTime';
 import { apiResult, useSnapshotFetch } from '../lib/useSnapshotFetch';
 import { useAuthStore } from '../stores/authStore';
@@ -260,6 +262,7 @@ export function EventView({ eventId }: { eventId: string }) {
   }
 
   const sourceLabel = eventSourceLabel(event.importedFrom);
+  const facebookLink = facebookEventUrl(event.eventUrl);
   const backdrop = (
     <EventBannerBackdrop
       key={event.id}
@@ -413,6 +416,16 @@ export function EventView({ eventId }: { eventId: string }) {
                 {t('events.downloadIcs')}
               </ExternalLink>
             )}
+            {facebookLink ? (
+              <ExternalLink
+                href={facebookLink}
+                className="text-primary-strong inline-flex items-center gap-1.5"
+                data-testid="event-facebook-link"
+              >
+                <ExternalLinkIcon size={15} aria-hidden />
+                {t('events.facebookEvent')}
+              </ExternalLink>
+            ) : null}
             <CopyButton text={window.location.href} label={t('events.share')} />
           </div>
           {sourceLabel && viewer?.isBoard && event.status !== 'CANCELLED' ? (

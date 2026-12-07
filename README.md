@@ -122,6 +122,17 @@ Your channel, your music, your income. Everything lives in **Studio**.
   </tr>
 </table>
 
+## Artist protection
+
+Your name and your money stay yours:
+
+- Only you, signed in, publish to your channel. Crediting another artist links to their profile and never puts anything on their page or in their followers' feeds.
+- A track can't carry another Tahti artist's name as its artist. To feature someone, credit them by profile.
+- You get an email when your account signs in from a new device in a new city or country, and when your email, password, two-step sign-in, payout account or payout bank account changes.
+- Plays never pay out, so bought streams and sabotage takedowns have nothing to aim at. Reports of impersonation or AI clones go to the elected board, not an algorithm.
+
+More in Help → [Keeping your account safe](https://tahti.live/help/account-security) and in [Why Tahti exists](https://tahti.live/what-is-it/why).
+
 ## On your phone
 
 The phone layout puts Listen, Radio, Discover, Studio and More in a bottom bar, and every Studio tool works on a small screen.
