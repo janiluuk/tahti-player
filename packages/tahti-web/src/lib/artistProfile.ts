@@ -169,7 +169,12 @@ export function profileTrackToPlayable(
       artistName: track.artistName ?? artist,
     });
     return embed
-      ? { ...embed, channelSlug, releaseDate: track.createdAt ?? null }
+      ? {
+          ...embed,
+          channelSlug,
+          releaseDate: track.createdAt ?? null,
+          contentType: track.contentType ?? null,
+        }
       : null;
   }
   const isHls = track.playUrl.includes('.m3u8');
@@ -185,5 +190,6 @@ export function profileTrackToPlayable(
     durationSec: track.durationSec ?? undefined,
     releaseDate: track.createdAt ?? null,
     peaks: track.peaks ?? null,
+    contentType: track.contentType ?? null,
   };
 }

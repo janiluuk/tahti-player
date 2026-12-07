@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.578',
+    version: '0.0.579',
     sections: [
       {
         id: 'listen',
@@ -50,6 +50,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Chat opens without a sign-in pop-up: anyone can read the public rooms, with a Sign in button on the page, and signed-in listeners get My chats with the rooms they have opened and how many new messages each has, in parentheses.',
           'Track lists on artist pages and elsewhere show each track’s waveform again, and so do the player bar and the Discover player, so you can see where a track builds before you press play.',
           'Covers load reliably when you come back to a page after a while, instead of falling back to the default artwork until you reload.',
+          'New tracks on Listen is just tracks now: DJ sets and long mixes have their own New DJ sets section, and artist pages, channel pages and your liked list in Library show DJ sets apart from tracks too.',
         ],
       },
       {

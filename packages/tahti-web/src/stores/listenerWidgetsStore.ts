@@ -35,6 +35,7 @@ const LISTEN_BLOCK_LABEL_KEYS: Record<string, string> = {
   'on-air': 'listen.liveAndReplays',
   trending: 'listen.trending',
   'new-tracks': 'listen.newTracks',
+  'new-dj-sets': 'listen.newDjSets',
   [RADIO_BLOCK_ID]: 'nav.radio',
   'disco-widgets': 'listen.communityWidgets',
   [FAVORITES_BLOCK_ID]: 'listenerWidgetsSectionMore.favorites',

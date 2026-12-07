@@ -1205,6 +1205,7 @@
       "newReleases": "New releases",
       "trending": "Trending",
       "newTracks": "New tracks",
+      "newDjSets": "New DJ sets",
       "radio": "Radio",
       "communityWidgets": "Community widgets",
       "addWidget": "Add widget",
@@ -1221,6 +1222,7 @@
       "nobodyLive": "Nobody is live right now",
       "liveChannelsAppear": "Live channels show up here when an artist goes on air.",
       "noNewTracks": "No new tracks yet",
+      "noNewDjSets": "No new DJ sets yet",
       "tahtiSelects": "Tahti Selects",
       "noSelectsPicks": "No Selects picks yet",
       "trendingThisWeek": "Trending this week",
@@ -2336,6 +2338,7 @@
       "removeCommentConfirm": "Remove"
     },
     "channelBlocks": {
+      "djSets": "DJ sets",
       "embeds": "Embeds",
       "embedsEmpty": "No embeds on this channel.",
       "tracks": "Tracks",
@@ -4805,7 +4808,8 @@
     "favoritesView": {
       "findMusic": "Find music",
       "favorites": "Favorites",
-      "likedTracks": "Liked tracks"
+      "likedTracks": "Liked tracks",
+      "likedDjSets": "Liked DJ sets"
     },
     "motionDiscussion": {
       "remove": "Remove",
@@ -4828,6 +4832,7 @@
     "artistReferenceSections": {
       "tracks": "Tracks",
       "noPlayableTracksOnThis": "No playable tracks on this profile.",
+      "djSets": "DJ sets",
       "embeds": "Embeds",
       "noEmbedsOnThisProfile": "No embeds on this profile.",
       "relatedArtists": "Related artists",

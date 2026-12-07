@@ -320,7 +320,11 @@ export async function fetchLatestTracks(
 ): Promise<{ data: DiscoverTrackItem[]; meta: FetchMeta }> {
   if (isForceMock()) {
     return {
-      data: mockLatestTracks(),
+      data: mockLatestTracks().filter(
+        (track) =>
+          filters.contentTypes.length === 0 ||
+          filters.contentTypes.includes(track.contentType ?? 'TRACK'),
+      ),
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }

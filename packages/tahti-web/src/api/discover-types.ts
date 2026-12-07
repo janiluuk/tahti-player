@@ -25,6 +25,8 @@ export type DiscoverTrackItem = {
   playCount?: number;
   downloadCount?: number;
   commentCount?: number;
+  /** Sound content type (`TRACK`, `DJ_SET`, …) when the source carries it. */
+  contentType?: string | null;
 };
 
 export type DiscoverCollection = {

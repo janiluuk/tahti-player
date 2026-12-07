@@ -9,6 +9,7 @@ import type { ChannelLink } from '../../api/channel-design';
 import type { PublicRadioShow } from '../../api/shows';
 import type { PublicChannel, TahtiPlayable } from '../../api/types';
 import type { ChannelPageItem } from '../../lib/channelPageLayout';
+import { splitDjSets } from '../../lib/contentKind';
 import { dateLocaleTag } from '../../lib/locale';
 import { isSafeChannelLinkUrl } from '../../lib/safeHref';
 import { splitEmbedPlayables } from '../../lib/splitEmbedPlayables';
@@ -119,46 +120,70 @@ export function ChannelEmbedsSection({
 }
 
 function ChannelSoundSections({ ctx }: { ctx: ChannelBlockRenderContext }) {
-  const { tracks, embeds } = useMemo(
-    () =>
-      splitEmbedPlayables([...ctx.pinnedPlayables, ...ctx.catalogPlayables]),
-    [ctx.pinnedPlayables, ctx.catalogPlayables],
-  );
+  const { tracks, embeds, djSets } = useMemo(() => {
+    const byKind = splitDjSets(
+      [...ctx.pinnedPlayables, ...ctx.catalogPlayables],
+      (item) => item.contentType,
+    );
+    return {
+      ...splitEmbedPlayables(byKind.tracks),
+      djSets: byKind.djSets.filter((item) => !item.embed),
+    };
+  }, [ctx.pinnedPlayables, ctx.catalogPlayables]);
   return (
-    <ProfileSection
-      id="channel-block-sound"
-      className="gap-3"
-      title={ctx.editing ? undefined : i18n.t('web:channelBlocks.tracks')}
-      status={ctx.sectionStatus.sounds}
-      loadingLabel={i18n.t('web:channelBlocks.loadingTracks')}
-      errorTitle={i18n.t('web:channelBlocks.tracksErrorTitle')}
-      errorDescription={i18n.t('web:channelBlocks.tracksErrorDescription')}
-      onRetry={() => ctx.onRetrySection('sounds')}
-      empty={
-        tracks.length > 0
-          ? null
-          : embeds.length > 0
-            ? {
-                title: i18n.t('web:channelBlocks.noTracksHosted'),
-                description: i18n.t(
-                  'web:channelBlocks.noTracksHostedDescription',
-                ),
-              }
-            : {
-                title: i18n.t('web:channelBlocks.noPublicTracks'),
-                description: i18n.t(
-                  'web:channelBlocks.noPublicTracksDescription',
-                ),
-              }
-      }
-    >
-      <ChannelTrackRows
-        items={tracks}
-        pinnedPlayables={ctx.pinnedPlayables}
-        getTrackMeta={ctx.getTrackMeta}
-        emptyMessage={i18n.t('web:channelBlocks.noPublicTracksEmpty')}
-      />
-    </ProfileSection>
+    <>
+      <ProfileSection
+        id="channel-block-sound"
+        className="gap-3"
+        title={ctx.editing ? undefined : i18n.t('web:channelBlocks.tracks')}
+        status={ctx.sectionStatus.sounds}
+        loadingLabel={i18n.t('web:channelBlocks.loadingTracks')}
+        errorTitle={i18n.t('web:channelBlocks.tracksErrorTitle')}
+        errorDescription={i18n.t('web:channelBlocks.tracksErrorDescription')}
+        onRetry={() => ctx.onRetrySection('sounds')}
+        empty={
+          tracks.length > 0
+            ? null
+            : djSets.length > 0
+              ? null
+              : embeds.length > 0
+                ? {
+                    title: i18n.t('web:channelBlocks.noTracksHosted'),
+                    description: i18n.t(
+                      'web:channelBlocks.noTracksHostedDescription',
+                    ),
+                  }
+                : {
+                    title: i18n.t('web:channelBlocks.noPublicTracks'),
+                    description: i18n.t(
+                      'web:channelBlocks.noPublicTracksDescription',
+                    ),
+                  }
+        }
+      >
+        <ChannelTrackRows
+          items={tracks}
+          pinnedPlayables={ctx.pinnedPlayables}
+          getTrackMeta={ctx.getTrackMeta}
+          emptyMessage={i18n.t('web:channelBlocks.noPublicTracksEmpty')}
+        />
+      </ProfileSection>
+      {djSets.length > 0 ? (
+        <ProfileSection
+          id="channel-block-dj-sets"
+          className="gap-3"
+          title={i18n.t('web:channelBlocks.djSets')}
+          data-testid="channel-dj-sets"
+        >
+          <ChannelTrackRows
+            items={djSets}
+            pinnedPlayables={ctx.pinnedPlayables}
+            getTrackMeta={ctx.getTrackMeta}
+            emptyMessage={i18n.t('web:channelBlocks.noPublicTracksEmpty')}
+          />
+        </ProfileSection>
+      ) : null}
+    </>
   );
 }
 

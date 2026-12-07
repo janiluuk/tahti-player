@@ -22,6 +22,7 @@ import {
   PageErrorBanner,
 } from '../components/PageStates';
 import { PlayableAmbientTrackList } from '../components/PlayableAmbientTrackList';
+import { splitDjSets } from '../lib/contentKind';
 import { placeholderArtworkUrl } from '../lib/placeholderArt';
 import { apiResult, useSnapshotFetch } from '../lib/useSnapshotFetch';
 import { webT } from '../lib/webT';
@@ -53,14 +54,18 @@ export function FavoritesView({ embedded = false }: { embedded?: boolean }) {
     userId ? apiResult(await fetchMyLikes()) : [],
   );
   const likesLoaded = likedRows !== null;
-  const likedTracks = useMemo(
-    () =>
-      (likedRows ?? []).flatMap((track) => {
+  const { likedTracks, likedDjSets } = useMemo(() => {
+    const { tracks, djSets } = splitDjSets(
+      likedRows ?? [],
+      (track) => track.contentType,
+    );
+    const playables = (rows: LikedTrack[]) =>
+      rows.flatMap((track) => {
         const playable = likedTrackToPlayable(track);
         return playable ? [playable] : [];
-      }),
-    [likedRows],
-  );
+      });
+    return { likedTracks: playables(tracks), likedDjSets: playables(djSets) };
+  }, [likedRows]);
   const shownImport = useRef(likesImported);
   useEffect(() => {
     if (shownImport.current !== likesImported) {
@@ -136,7 +141,9 @@ export function FavoritesView({ embedded = false }: { embedded?: boolean }) {
             description={likesError}
             onRetry={retryLikes}
           />
-        ) : likesLoaded && likedTracks.length === 0 ? (
+        ) : likesLoaded &&
+          likedTracks.length === 0 &&
+          likedDjSets.length === 0 ? (
           <PageEmpty
             title={t('empties.noLikedTracks')}
             description={t('empties.heartATrackOnItsPage')}
@@ -160,13 +167,26 @@ export function FavoritesView({ embedded = false }: { embedded?: boolean }) {
                 onRetry={retryLikes}
               />
             ) : null}
-            <PlayableAmbientTrackList
-              items={likedTracks}
-              getTrackMeta={likedTrackMeta}
-            />
+            {likedTracks.length > 0 ? (
+              <PlayableAmbientTrackList
+                items={likedTracks}
+                getTrackMeta={likedTrackMeta}
+              />
+            ) : null}
           </>
         ) : null}
       </SectionShell>
+
+      {likesLoaded && likedDjSets.length > 0 ? (
+        <SectionShell title={t('favoritesView.likedDjSets')}>
+          <div data-testid="liked-dj-sets">
+            <PlayableAmbientTrackList
+              items={likedDjSets}
+              getTrackMeta={likedTrackMeta}
+            />
+          </div>
+        </SectionShell>
+      ) : null}
     </div>
   );
 

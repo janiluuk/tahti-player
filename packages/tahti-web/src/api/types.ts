@@ -155,6 +155,7 @@ export type { RadioRecentlyPlayedItem } from './radio-public';
 export type ChannelSoundItem = {
   id: string;
   title: string;
+  contentType?: string | null;
   artistName?: string | null;
   durationSec?: number | null;
   bannerUrl?: string | null;
@@ -209,6 +210,8 @@ export type PublicProfileTrack = {
   /** Same field as ChannelSoundItem.createdAt -- carried onto the profile track
    * DTO so the catalog table can show a release date. */
   createdAt?: string;
+  /** `TRACK`, `DJ_SET`, … — DJ sets are listed in their own section. */
+  contentType?: string | null;
   /** Stage pin — GET /api/v1/u/:username/profile */
   pinned?: boolean;
   pinnedAt?: string | null;
@@ -425,6 +428,8 @@ export type TahtiPlayable = {
    * the bottom player bar / Discover overlay waveform instead of synthetic
    * noise. Lost across queue rebuilds unless `currentPeaks` is also set. */
   peaks?: number[] | null;
+  /** `TRACK`, `DJ_SET`, … when the source row carries it. */
+  contentType?: string | null;
 };
 
 export type ChatMessage = {

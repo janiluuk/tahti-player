@@ -18,6 +18,8 @@ export type LikedTrack = {
   artistDisplayName: string;
   likedAt: string;
   url: string;
+  /** `TRACK`, `DJ_SET`, …; absent on older APIs. */
+  contentType?: string;
   /** Track-row extras (tahti-org #1017); absent on older APIs. */
   durationSec?: number | null;
   genre?: string | null;

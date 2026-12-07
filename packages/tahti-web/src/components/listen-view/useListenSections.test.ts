@@ -89,8 +89,43 @@ describe('useListenSections', () => {
     act(() => result.current.retry('onAir'));
     await waitFor(() => expect(result.current.onAir.status).toBe('loading'));
     expect(onAirSpy).toHaveBeenCalledTimes(2);
-    expect(tracksSpy).toHaveBeenCalledTimes(1);
+    expect(tracksSpy).toHaveBeenCalledTimes(2);
     expect(result.current.latestTracks.status).toBe('ready');
+  });
+
+  it('asks for tracks and DJ sets apart, so New tracks has no mixes', async () => {
+    const tracksSpy = vi
+      .spyOn(discover, 'fetchLatestTracks')
+      .mockImplementation(async (filters) => ({
+        data: [
+          {
+            id: filters.contentTypes.includes('DJ_SET')
+              ? 'sound:mix'
+              : 'sound:song',
+            title: 'x',
+            artist: 'a',
+            channelSlug: 'c',
+            audioUrl: 'https://cdn.example/a.mp3',
+          },
+        ],
+        meta: { source: 'api' },
+      }));
+    const { result } = renderHook(() => useListenSections(false));
+    await waitFor(() =>
+      expect(result.current.latestDjSets.status).toBe('ready'),
+    );
+    await waitFor(() =>
+      expect(result.current.latestTracks.status).toBe('ready'),
+    );
+    expect(
+      tracksSpy.mock.calls.map(([filters]) => filters.contentTypes),
+    ).toEqual(expect.arrayContaining([['TRACK', 'REMIX'], ['DJ_SET']]));
+    expect(result.current.latestTracks.data.map((p) => p.id)).toEqual([
+      'sound:song',
+    ]);
+    expect(result.current.latestDjSets.data.map((p) => p.id)).toEqual([
+      'sound:mix',
+    ]);
   });
 
   it('shows signed-in widgets when the homepage request fails', async () => {
