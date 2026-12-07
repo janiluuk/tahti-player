@@ -11,6 +11,7 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
+| open    | [sign-in-notice-new-location.md](sign-in-notice-new-location.md) | New-sign-in email only when a new device also signs in from a new city or country (org `sign-in-notice.ts` + geoip) |
 | open    | [backup-audit-all-hosts.md](backup-audit-all-hosts.md) | Backups across all monitored hosts: vimage6 (monitoring + off-host target) down, tahti media never backed up, pi4/pi5/web have none; restic 3-2-1 plan |
 | open    | [cdn-tahti-local-migration.md](cdn-tahti-local-migration.md) | Production media lost (tahti bucket never backed up); recover, move MinIO + cache to tahti.local, replica on vimage, offsite DR |
 | partial | [beta-launch-findings.md](beta-launch-findings.md) | Channel blocks packing regression covered; left: beta content cleanup + live beta checks |
@@ -72,11 +73,11 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open    | [artist-identity-protection.md](artist-identity-protection.md) | Gaps vs the streaming-broken video: Spotify link ownership proof, DSP delivery consent for featured artists, artistName impersonation, account-change emails, report turnaround (tahti-org) |
 | open    | [studio-unified-header.md](studio-unified-header.md) | Studio still shows tabs above its page titles; Listen, Discover and Library use title-then-tabs |
 | open    | [home-hetzner-failover.md](home-hetzner-failover.md) | SPA keeps cdn.tahti.live URLs across home↔Hetzner DNS flip; blocked on org HEL1 + MinIO Phase 0–4 |
-| partial | [finnradio-now-playing.md](finnradio-now-playing.md) | Code in player+org; left: deploy org parser then player so prod titles update |
 | open | [artist-questions-inbox.md](artist-questions-inbox.md) | Studio tab for new comments and questions to the artist, answer in a thread (user ask 2026-12-07; needs tahti-org) |
 | partial | [waveform-release-peaks-backfill.md](waveform-release-peaks-backfill.md) | Release-track peaks backfilled on prod (240 rows, incl. Minh Nguyen); API fix tahti-org#1225 merged; left: deploy and check the release page |
 | partial | [smartlink-fullwidth-layouts.md](smartlink-fullwidth-layouts.md) | /r full-width + beta layout rotation in tree (0.0.554); left: deploy + Hollow Bell check |
-| partial | [selects-rotation-variety.md](selects-rotation-variety.md) | Variety branch merged as tahti-org#1160; left: confirm #1160/#1166 on production, run Fill rotation → Replace |
+| partial | [next-50q-batch-2026-12.md](next-50q-batch-2026-12.md) | Next 50q (2026-12-07): org route tests, CSV formula safety, event retention, waveform + image fixes; leftovers listed |
+| partial | [selects-rotation-variety.md](selects-rotation-variety.md) | #1160/#1166 live on prod (2026-12-07); left: admin "Fill rotation → Replace" |
 | partial | [perf-ux-audit-2026-12.md](perf-ux-audit-2026-12.md) | Small default covers and radio logos, lazy track-table images, Library tabs lazy, lighter idle prefetch, one /auth/me, longer static cache (0.0.520); dropped broken radio programmingUrl (0.0.527); flagged: API and CDN cache headers, presigned covers, 99 KB profile JSON, unwired top-list ranks and admin languages, en catalog split, motion measure, hls prefetch, home DOM size |
 | partial | [ui-performance-audit.md](ui-performance-audit.md) | Screen-sized backdrops, still mode without GPU, no per-tick table re-render (0.0.475, 10-13 → 60 fps in software mode); shared matchMedia cache (0.0.485), event banner still path + live frame monitor (0.0.487); event page 60 fps without GPU; left: Firefox on a real software-WebGL machine |
 | partial | [ci-performance-audit.md](ci-performance-audit.md) | Journeys sharded; Storybook 4 groups/chunk 45 + GuidelinesBanner remount fix (2026-12-07); left: watch four-group wall, isolate:false, turbo token, e2e timings refresh when skewed |
@@ -85,15 +86,9 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [discover-events-tab.md](discover-events-tab.md) | Events tab with range / past / city / venue / search filters and calendar view, posting, banner crop, event page backdrop built; left: live post check, event gallery API deploy (tahti-org#1122 merged) |
 | partial | [mobile-bottom-nav-readability.md](mobile-bottom-nav-readability.md) | Taller bar that grows by the gesture-bar inset, bigger labels/icons; left: check on a real Android phone |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
-| partial | [next-50o-batch-2026-12.md](next-50o-batch-2026-12.md) | Next 50o (2026-12-06): code-only leftovers — raw fetch, post-combine sweeps, Studio filters, journeys |
-| open    | [next-50-batch-2026-12.md](next-50-batch-2026-12.md) | New Next 50 engineering batch (2026-12): most map rows shipped; left: backdrop device checks |
 | partial | [next-50h-batch-2026-12.md](next-50h-batch-2026-12.md) | Next 50h (2026-12-06): finish partial leftovers — decisions folds, listen/discover i18n, ranks UI, e2e, android gates |
-| partial | [next-50m-batch-2026-12.md](next-50m-batch-2026-12.md) | Next 50m (2026-12-06): 50l carry + Android CI / tagless release; left: Android secrets (user), org rows, i18n residual move |
-| partial | [next-50e-batch-2026-12.md](next-50e-batch-2026-12.md) | Next 50e (2026-12-06), 41 of 50 shipped; live/ops leftovers (covers flag, CDN openresty, retention dry-run, grafana 502); decisions deferred in DECISIONS |
-| partial | [next-30g-batch-2026-12.md](next-30g-batch-2026-12.md) | Next 30g (2026-12-06): 29/30 — listen i18n beachhead + census ranks; left: Discover/Admin i18n split |
 | open    | [next-30d-batch-2026-12.md](next-30d-batch-2026-12.md) | Next 30d: private HLS prototype, image re-crop leftovers, MinIO asserts, live checks |
 | partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Playlist imports incl. Rekordbox master.db + virtualized facets shipped; left: release scroll check on hardware |
-| partial | [next-40-batch-2026-12.md](next-40-batch-2026-12.md) | Next 40 engineering batch (2026-12): 17 of 40 slices shipped (docs, scripts, ops wraps, org defaults, Studio i18n split); left: SPA e2e ports, OpenAPI/TestContext, retention worker |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
 | partial | [events-import-daily.md](events-import-daily.md) | Importer shipped; prod extract 12→521 published (2026-12-04); left: nightly leftover fill + spot-check |
 | partial | [waveform-bold-reflection-cover-color.md](waveform-bold-reflection-cover-color.md) | Waveforms: bold, reflection and cover colours done on all playback surfaces (0.0.505); left: one real-device check ([next-40 slice 6](waveform-real-playback-check.md)) |

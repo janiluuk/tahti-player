@@ -399,6 +399,19 @@ Counts only unless --enqueue is given.
     },
   },
   {
+    path: ['content', 'vary-beta-pages'],
+    usage: 'tahti-ops content vary-beta-pages [--apply] [--dry-run]',
+    summary:
+      'Give beta artists distinct page layouts, preset covers and avatars',
+    details: `Wraps vary-beta-artist-pages.sh (needs DATABASE_URL for the target database).
+Lists the changes per @beta.tahti.live artist unless --apply is given.
+  --apply   Write the layouts, covers and avatars`,
+    allowEmpty: true,
+    steps: single('vary-beta-artist-pages.sh', 'content vary-beta-pages', {
+      flags: ['--apply'],
+    }),
+  },
+  {
     path: ['recover', 'bullmq'],
     usage: 'tahti-ops recover bullmq [--yes] [--dry-run]',
     summary: 'Batch-delete finished BullMQ job records from the media queue',
