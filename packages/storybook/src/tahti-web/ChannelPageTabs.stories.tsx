@@ -97,13 +97,13 @@ export const WithEmbeds: Story = {
     const canvas = within(canvasElement);
     await expect(
       canvas.getAllByRole('tab').map((tab) => tab.textContent),
-    ).toEqual(['Music', 'Embeds', 'Comments', 'Chat']);
+    ).toEqual(['Music', 'On other sites', 'Comments', 'Chat']);
     await expect(canvas.queryByTestId('channel-embeds')).toBeNull();
 
-    await userEvent.click(canvas.getByRole('tab', { name: 'Embeds' }));
+    await userEvent.click(canvas.getByRole('tab', { name: 'On other sites' }));
     const embeds = await canvas.findByTestId('channel-embeds');
     await expect(
-      within(embeds).getByRole('heading', { name: 'Embeds' }),
+      within(embeds).getByRole('heading', { name: 'On other sites' }),
     ).toBeVisible();
     await expect(
       within(embeds).getByText('Nightriders vol. 46 (hearthis.at)'),

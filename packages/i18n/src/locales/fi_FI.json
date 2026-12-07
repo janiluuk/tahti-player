@@ -1118,7 +1118,7 @@
       "report": "Ilmoita",
       "rssFeedOf": "Kanavan {{name}} RSS-syöte",
       "tabMusic": "Musiikki",
-      "tabEmbeds": "Upotukset",
+      "tabEmbeds": "Muilla sivustoilla",
       "tabComments": "Kommentit",
       "tabChat": "Chat",
       "scheduleLoadError": "Aikataulua ei voitu ladata"
@@ -2339,7 +2339,7 @@
     },
     "channelBlocks": {
       "djSets": "DJ-setit",
-      "embeds": "Upotukset",
+      "embeds": "Muilla sivustoilla",
       "embedsEmpty": "Ei upotuksia tällä kanavalla.",
       "tracks": "Kappaleet",
       "loadingTracks": "Ladataan kappaleita…",
@@ -4833,7 +4833,7 @@
       "tracks": "Kappaleet",
       "noPlayableTracksOnThis": "Tässä profiilissa ei ole soitettavia kappaleita.",
       "djSets": "DJ-setit",
-      "embeds": "Upotukset",
+      "embeds": "Muilla sivustoilla",
       "noEmbedsOnThisProfile": "Tässä profiilissa ei ole upotuksia.",
       "relatedArtists": "Samankaltaiset artistit",
       "releases": "Julkaisut",

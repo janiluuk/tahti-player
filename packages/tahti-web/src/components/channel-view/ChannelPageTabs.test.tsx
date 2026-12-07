@@ -42,15 +42,15 @@ const tabNames = () =>
 describe('ChannelPageSections', () => {
   afterEach(cleanup);
 
-  it('shows Embeds between Music and Comments only when there are embeds', () => {
+  it('shows On other sites between Music and Comments only when there are embeds', () => {
     renderSections();
     expect(tabNames()).toEqual(['Music', 'Comments', 'Chat']);
     cleanup();
 
     const onTabChange = renderSections({ embeds: <p>Embed rows</p> });
-    expect(tabNames()).toEqual(['Music', 'Embeds', 'Comments', 'Chat']);
+    expect(tabNames()).toEqual(['Music', 'On other sites', 'Comments', 'Chat']);
     act(() => {
-      fireEvent.click(screen.getByRole('tab', { name: 'Embeds' }));
+      fireEvent.click(screen.getByRole('tab', { name: 'On other sites' }));
     });
     expect(onTabChange).toHaveBeenCalledWith('embeds');
   });

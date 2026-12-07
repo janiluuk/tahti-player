@@ -108,3 +108,20 @@ export function countryFlagAndName(code: string | null | undefined): string {
   }
   return `${flagEmoji(code)} ${countryName(code)}`.trim();
 }
+
+/** One place label for an artist everywhere: "Helsinki, Finland", the city
+ * alone when it already names the country, or the country alone. */
+export function artistPlaceLabel(place: {
+  defaultLocation?: string | null;
+  countryCode?: string | null;
+}): string | null {
+  const city = place.defaultLocation?.trim() ?? '';
+  const country = countryName(place.countryCode);
+  if (!city) {
+    return country || null;
+  }
+  if (!country || city.toLowerCase().includes(country.toLowerCase())) {
+    return city;
+  }
+  return `${city}, ${country}`;
+}

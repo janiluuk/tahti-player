@@ -67,7 +67,7 @@ import { artistHeroImage } from '../../lib/avatarTheme';
 import { resolveStorefront } from '../../lib/channelStore';
 import { collectionsOfKind } from '../../lib/collectionKind';
 import { colorSchemeCssVars } from '../../lib/colorScheme';
-import { countryName } from '../../lib/countries';
+import { artistPlaceLabel } from '../../lib/countries';
 import { useArtistFollow } from '../../lib/useArtistFollow';
 import { useAuthStore } from '../../stores/authStore';
 import {
@@ -370,7 +370,7 @@ export function ArtistProfilePage({ username }: { username: string }) {
         isMember={artist.isMember}
         {...artistHeroImage(artist)}
         roundImage
-        location={countryName(artist.countryCode) || null}
+        location={artistPlaceLabel(artist)}
         colorScheme={headerScheme}
         headerStyle={channelVisual?.headerStyle}
         videoBackgroundUrl={channelVisual?.videoBackgroundUrl}

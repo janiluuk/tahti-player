@@ -18,6 +18,7 @@ import { CoverAmbience } from '../../components/visuals/CoverAmbience';
 import { FULL_BLEED_TOP_CANCEL } from '../../layout/contentPadding';
 import { cn } from '../../lib/cn';
 import { coverWash } from '../../lib/collectionTint';
+import { artistPlaceLabel } from '../../lib/countries';
 import { inAppPath, isPlainLeftClick } from '../../lib/inAppPath';
 import { formatDuration } from '../../lib/playableToTrack';
 import { useDominantColor } from '../../lib/useDominantColor';
@@ -199,9 +200,7 @@ export function LinkPageView({
     );
   }
 
-  const location =
-    artist.defaultLocation?.trim() ||
-    (artist.countryCode ? artist.countryCode : null);
+  const location = artistPlaceLabel(artist);
 
   return (
     <ContentReveal

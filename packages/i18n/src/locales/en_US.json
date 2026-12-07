@@ -1118,7 +1118,7 @@
       "report": "Report",
       "rssFeedOf": "RSS feed of {{name}}'s channel",
       "tabMusic": "Music",
-      "tabEmbeds": "Embeds",
+      "tabEmbeds": "On other sites",
       "tabComments": "Comments",
       "tabChat": "Chat",
       "scheduleLoadError": "Could not load the schedule"
@@ -2339,7 +2339,7 @@
     },
     "channelBlocks": {
       "djSets": "DJ sets",
-      "embeds": "Embeds",
+      "embeds": "On other sites",
       "embedsEmpty": "No embeds on this channel.",
       "tracks": "Tracks",
       "loadingTracks": "Loading tracks…",
@@ -4833,7 +4833,7 @@
       "tracks": "Tracks",
       "noPlayableTracksOnThis": "No playable tracks on this profile.",
       "djSets": "DJ sets",
-      "embeds": "Embeds",
+      "embeds": "On other sites",
       "noEmbedsOnThisProfile": "No embeds on this profile.",
       "relatedArtists": "Related artists",
       "releases": "Releases",
