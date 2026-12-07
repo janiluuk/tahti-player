@@ -2,7 +2,12 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { clearSnapshots, useSnapshotFetch } from './useSnapshotFetch';
+import {
+  clearSnapshots,
+  peekSnapshot,
+  SNAPSHOT_MAX_AGE_MS,
+  useSnapshotFetch,
+} from './useSnapshotFetch';
 
 describe('useSnapshotFetch', () => {
   afterEach(() => clearSnapshots());
@@ -102,5 +107,27 @@ describe('useSnapshotFetch', () => {
       useSnapshotFetch('a', () => new Promise<string>(() => undefined)),
     );
     expect(again.result.current.data).toBe('loaded a edited');
+  });
+
+  it('does not show a snapshot old enough for its image links to have expired', async () => {
+    sessionStorage.setItem(
+      'tahti-web:snapshot:old',
+      JSON.stringify({
+        at: Date.now() - SNAPSHOT_MAX_AGE_MS - 1000,
+        value: { cover: 'https://cdn.example/x.jpg?X-Amz-Signature=old' },
+      }),
+    );
+    expect(peekSnapshot('old')).toBeNull();
+    const view = renderHook(() =>
+      useSnapshotFetch('old', () => new Promise<{ cover: string }>(() => {})),
+    );
+    expect(view.result.current.data).toBeNull();
+    expect(view.result.current.loading).toBe(true);
+
+    sessionStorage.setItem(
+      'tahti-web:snapshot:recent',
+      JSON.stringify({ at: Date.now() - 60_000, value: { n: 1 } }),
+    );
+    expect(peekSnapshot('recent')).toEqual({ n: 1 });
   });
 });
