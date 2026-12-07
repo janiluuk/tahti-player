@@ -13,7 +13,7 @@ import { StudioPanel } from '../StudioPanel';
 /** Who may post in the channel chat. Renders nothing until the setting has
  * loaded, or when the API has no chat settings for this account. */
 export function ChatAccessPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [subscribersOnly, setSubscribersOnly] = useState<boolean | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -40,8 +40,8 @@ export function ChatAccessPanel() {
       setSubscribersOnly(result.subscribersOnly);
       toast.success(
         result.subscribersOnly
-          ? t('chatAccessPanel.subscribersOnlySaved')
-          : t('chatAccessPanel.everyoneCanPostSaved'),
+          ? t('studio:chatAccessPanel.subscribersOnlySaved')
+          : t('studio:chatAccessPanel.everyoneCanPostSaved'),
       );
     });
   };
@@ -52,11 +52,11 @@ export function ChatAccessPanel() {
 
   return (
     <StudioPanel
-      title={t('chatAccessPanel.chatAccess')}
-      description={t('chatAccessPanel.turnThisOnToLet')}
+      title={t('studio:chatAccessPanel.chatAccess')}
+      description={t('studio:chatAccessPanel.turnThisOnToLet')}
     >
       <SettingsToggle
-        label={t('chatAccessPanel.onlyFanSubscribersCanPost')}
+        label={t('studio:chatAccessPanel.onlyFanSubscribersCanPost')}
         value={subscribersOnly}
         disabled={saving}
         onChange={change}

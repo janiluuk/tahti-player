@@ -11,7 +11,7 @@ const ANONYMOUS_ALLOWED_ROUTES = [
   /^\/(about|privacy|terms|agpl|help|what-is-it|how-it-works|for-artists)(?:\/|$)/,
   /^\/(status|whats-new|news)(?:\/|$)/,
   /^\/newsletter(?:\/|$)/,
-  /^\/(radio|discover|search|schedule)(?:\/|$)/,
+  /^\/(radio|discover|search|schedule|chat)(?:\/|$)/,
   /^\/library$/,
   /^\/(channel|c|u|r|t|v|venues|events|subscribe)(?:\/|$)/,
   /^\/(listen\/favorites|library\/favorites|favorites)(?:\/|$)/,

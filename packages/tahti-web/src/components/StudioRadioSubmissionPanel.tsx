@@ -19,7 +19,7 @@ import {
   type RadioSubmission,
 } from '../api/studio';
 import type { StudioSound } from '../api/studio-types';
-import { webT } from '../lib/webT';
+import { studioT } from '../lib/webT';
 import { PageEmpty, PageError, PageLoading } from './PageStates';
 import { StudioPanel } from './StudioPanel';
 
@@ -31,7 +31,7 @@ const isSingleTrack = (item: StudioSound) =>
   item.contentType !== 'CLIP';
 
 export function StudioRadioSubmissionPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [sounds, setSounds] = useState<StudioSound[]>([]);
   const [submissions, setSubmissions] = useState<RadioSubmission[]>([]);
   const [selected, setSelected] = useState<string[]>([]);
@@ -95,12 +95,16 @@ export function StudioRadioSubmissionPanel() {
   return (
     <>
       <StudioPanel
-        title={t('studioRadioSubmissionPanel.tahtiRadio')}
-        description={t('studioRadioSubmissionPanel.submitUpToFiveSingle')}
+        title={t('studio:studioRadioSubmissionPanel.tahtiRadio')}
+        description={t(
+          'studio:studioRadioSubmissionPanel.submitUpToFiveSingle',
+        )}
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Toggle
-            label={t('studioRadioSubmissionPanel.includeMyChannelInTahti')}
+            label={t(
+              'studio:studioRadioSubmissionPanel.includeMyChannelInTahti',
+            )}
             showLabel
             checked={!optedOut}
             onChange={() => void toggleOptOut()}
@@ -111,13 +115,15 @@ export function StudioRadioSubmissionPanel() {
             onClick={() => setOpen(true)}
           >
             <SendIcon size={16} aria-hidden />
-            {t('studioRadioSubmissionPanel.selectTracks')}
+            {t('studio:studioRadioSubmissionPanel.selectTracks')}
           </Button>
         </div>
       </StudioPanel>
       <StudioPanel
-        title={t('studioRadioSubmissionPanel.submissionStatus')}
-        description={t('studioRadioSubmissionPanel.trackReviewDecisionsAndAny')}
+        title={t('studio:studioRadioSubmissionPanel.submissionStatus')}
+        description={t(
+          'studio:studioRadioSubmissionPanel.trackReviewDecisionsAndAny',
+        )}
       >
         {loading ? (
           <PageLoading label={t('loading.loadingSubmissions')} />
@@ -167,10 +173,10 @@ export function StudioRadioSubmissionPanel() {
       </StudioPanel>
       <Dialog.Root isOpen={open} onClose={() => setOpen(false)}>
         <Dialog.Title>
-          {t('studioRadioSubmissionPanel.submitTracksToTahtiRadio')}
+          {t('studio:studioRadioSubmissionPanel.submitTracksToTahtiRadio')}
         </Dialog.Title>
         <Dialog.Description>
-          {t('studioRadioSubmissionPanelBatch35.selectUpTo', {
+          {t('studio:studioRadioSubmissionPanelBatch35.selectUpTo', {
             count: MAX_TRACKS,
           })}
         </Dialog.Description>
@@ -196,9 +202,12 @@ export function StudioRadioSubmissionPanel() {
                       : t('library.statusReady')}
                   </span>
                   <Toggle
-                    label={t('studioRadioSubmissionPanelLabels.selectTitle', {
-                      title: item.title,
-                    })}
+                    label={t(
+                      'studio:studioRadioSubmissionPanelLabels.selectTitle',
+                      {
+                        title: item.title,
+                      },
+                    )}
                     checked={checked}
                     disabled={
                       Boolean(existing) ||
@@ -217,20 +226,20 @@ export function StudioRadioSubmissionPanel() {
             })}
           </div>
           <Input
-            label={t('studioRadioSubmissionPanel.noteOptional')}
+            label={t('studio:studioRadioSubmissionPanel.noteOptional')}
             value={note}
             onChange={(event) => setNote(event.target.value)}
             placeholder={t(
-              'studioRadioSubmissionPanel.tellTheReviewersAboutThis',
+              'studio:studioRadioSubmissionPanel.tellTheReviewersAboutThis',
             )}
           />
           <Dialog.Actions>
             <Dialog.Close>
-              {t('studioRadioSubmissionPanel.cancel')}
+              {t('studio:studioRadioSubmissionPanel.cancel')}
             </Dialog.Close>
             <Button disabled={busy || selected.length === 0} type="submit">
               {selected.length
-                ? t('studioRadioSubmissionPanelBatch35.submitCount', {
+                ? t('studio:studioRadioSubmissionPanelBatch35.submitCount', {
                     count: selected.length,
                   })
                 : t('sharingTabStates.submit')}
@@ -244,10 +253,10 @@ export function StudioRadioSubmissionPanel() {
 
 const statusLabel = (status: RadioSubmission['status']) =>
   status === 'APPROVED'
-    ? webT()('studioRadioSubmissionPanelStates.inRotation')
+    ? studioT()('studio:studioRadioSubmissionPanelStates.inRotation')
     : status === 'REJECTED'
-      ? webT()('studioRadioSubmissionPanelStates.rejected')
-      : webT()('studioRadioSubmissionPanelStates.pendingReview');
+      ? studioT()('studio:studioRadioSubmissionPanelStates.rejected')
+      : studioT()('studio:studioRadioSubmissionPanelStates.pendingReview');
 
 const StatusIcon = ({ status }: { status: RadioSubmission['status'] }) =>
   status === 'APPROVED' ? (

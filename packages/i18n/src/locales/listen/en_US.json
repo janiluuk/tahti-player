@@ -122,7 +122,11 @@
     "listenbrainzScrobbling": "ListenBrainz scrobbling",
     "whenATahtiTrackCounts": "When a Tahti track counts as a listen, submit it to your ListenBrainz profile. Submit-listens only, no charts.",
     "userToken": "User token",
-    "fromListenbrainzOrgSettingsMusic": "From listenbrainz.org → Settings → Music / User token."
+    "stepSignIn": "Sign in to ListenBrainz (a free MusicBrainz account).",
+    "stepSignInLink": "Sign in on listenbrainz.org",
+    "stepCopy": "Open your settings and copy the user token.",
+    "stepCopyLink": "Your ListenBrainz settings",
+    "stepPaste": "Paste it below and save."
   },
   "removeWidgetDialog": {
     "cancel": "Cancel",

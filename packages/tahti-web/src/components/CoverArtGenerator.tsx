@@ -41,7 +41,7 @@ type Props = {
  * exported at 3000x3000 (standard album art size) for release artwork.
  */
 export function CoverArtGenerator({ onGenerate, generating }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [presetId, setPresetId] = useState(DEFAULT_PRESET_ID);
   const [paletteId, setPaletteId] = useState(COLOR_PALETTES[0]!.id);
   const [bgColor, setBgColor] = useState(DEFAULT_BG);
@@ -75,7 +75,7 @@ export function CoverArtGenerator({ onGenerate, generating }: Props) {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-foreground-secondary text-xs">
-        {t('coverArtGenerator.drawOnTheCanvasTo')}
+        {t('studio:coverArtGenerator.drawOnTheCanvasTo')}
       </p>
 
       <div
@@ -95,10 +95,10 @@ export function CoverArtGenerator({ onGenerate, generating }: Props) {
 
       <div className="flex flex-col gap-1.5">
         <span className="text-foreground-secondary text-xs uppercase">
-          {t('coverArtGenerator.style')}
+          {t('studio:coverArtGenerator.style')}
         </span>
         <SelectableTiles
-          aria-label={t('coverArtGenerator.style')}
+          aria-label={t('studio:coverArtGenerator.style')}
           items={styleOptions()}
           selected={presetId}
           onChange={setPresetId}
@@ -108,7 +108,7 @@ export function CoverArtGenerator({ onGenerate, generating }: Props) {
 
       <div className="flex flex-col gap-1.5">
         <span className="text-foreground-secondary text-xs uppercase">
-          {t('coverArtGenerator.palette')}
+          {t('studio:coverArtGenerator.palette')}
         </span>
         <div className="flex flex-wrap gap-2">
           {COLOR_PALETTES.map((palette) => (
@@ -142,7 +142,7 @@ export function CoverArtGenerator({ onGenerate, generating }: Props) {
 
       <div className="flex flex-col gap-1.5">
         <span className="text-foreground-secondary text-xs uppercase">
-          {t('coverArtGenerator.background')}
+          {t('studio:coverArtGenerator.background')}
         </span>
         <div className="flex flex-wrap gap-2">
           {BACKGROUND_COLORS.map((bg) => (
@@ -172,7 +172,7 @@ export function CoverArtGenerator({ onGenerate, generating }: Props) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Slider
-          label={t('coverArtGenerator.brushSize')}
+          label={t('studio:coverArtGenerator.brushSize')}
           value={brushSize}
           min={1}
           max={10}
@@ -181,7 +181,7 @@ export function CoverArtGenerator({ onGenerate, generating }: Props) {
           onValueChange={setBrushSize}
         />
         <Slider
-          label={t('coverArtGenerator.glow')}
+          label={t('studio:coverArtGenerator.glow')}
           value={glowIntensity}
           min={0}
           max={10}
@@ -194,13 +194,13 @@ export function CoverArtGenerator({ onGenerate, generating }: Props) {
       <div className="flex items-center justify-between gap-2">
         <Button variant="text" size="flexible" onClick={handleClear}>
           <RotateCcwIcon size={14} aria-hidden className="mr-1.5" />
-          {t('coverArtGenerator.clear')}
+          {t('studio:coverArtGenerator.clear')}
         </Button>
         <Button
           onClick={() => void handleUse()}
           disabled={!hasDrawn || generating}
         >
-          {t('coverArtGenerator.useThisArtwork')}
+          {t('studio:coverArtGenerator.useThisArtwork')}
         </Button>
       </div>
     </div>

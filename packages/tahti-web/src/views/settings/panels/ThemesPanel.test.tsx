@@ -56,4 +56,15 @@ describe('ThemesPanel selected theme', () => {
       first!.name,
     );
   });
+
+  it('greys out the light/dark switch while it follows the system, and picking a side takes over', () => {
+    const before = useThemeStore.getState().colorMode;
+    useThemeStore.setState({ colorMode: 'system' });
+    const { container } = render(<ThemesPanel />);
+    expect(container.querySelector('[data-following]')).not.toBeNull();
+    fireEvent.click(screen.getByRole('switch', { name: 'Toggle theme' }));
+    expect(useThemeStore.getState().colorMode).not.toBe('system');
+    expect(container.querySelector('[data-following]')).toBeNull();
+    useThemeStore.setState({ colorMode: before });
+  });
 });

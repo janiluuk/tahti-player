@@ -45,7 +45,7 @@ const isEmbedItem = (item: StudioSound): item is EmbedItem =>
  * provider's own embedded widget (EmbedTrackRow) — never mixed in with
  * Tahti-hosted audio in the regular Tracks list. */
 export function LibraryEmbedsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const {
     data: items,
     loading,
@@ -119,20 +119,20 @@ export function LibraryEmbedsView() {
           query={query}
           onQueryChange={setQuery}
           searchPlaceholder="Search embeds…"
-          searchLabel={t('libraryEmbedsView.searchEmbeds')}
+          searchLabel={t('studio:libraryEmbedsView.searchEmbeds')}
         >
           {providerChips.length > 2 ? (
             <FilterChips
               items={providerChips}
               selected={providerFilter}
               onChange={setProviderFilter}
-              aria-label={t('libraryEmbedsView.filterEmbedsByProvider')}
+              aria-label={t('studio:libraryEmbedsView.filterEmbedsByProvider')}
             />
           ) : null}
           <LibrarySortSelect
             value={sort}
             onChange={setSort}
-            label={t('libraryEmbedsView.sortEmbeds')}
+            label={t('studio:libraryEmbedsView.sortEmbeds')}
           />
         </LibrarySectionToolbar>
       ) : null}

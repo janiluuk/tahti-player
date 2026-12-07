@@ -10,6 +10,7 @@ import {
   uninstallMeIntegration,
 } from '../../api/integrations';
 import { SettingsToggle } from '../../views/settings/SettingsFields';
+import { ScrobbleSetupDialog } from './ScrobbleSetupDialog';
 
 /** Settings → Integrations row: toggle on opens the token dialog, off disconnects. */
 export function ListenBrainzIntegrationRow() {
@@ -100,24 +101,38 @@ export function ListenBrainzIntegrationRow() {
           </Button>
         ) : null}
       </div>
-      <Dialog.Root
+      <ScrobbleSetupDialog
         isOpen={open}
         onClose={() => setOpen(false)}
-        className="max-w-lg"
+        service="ListenBrainz"
+        brandClassName="bg-[#353070]"
+        title={t('listen:listenBrainzRow.configureListenbrainz')}
+        lead={t('listen:listenBrainzRow.pasteTheUserTokenFrom')}
+        steps={[
+          {
+            text: t('listen:listenBrainzRow.stepSignIn'),
+            link: {
+              href: 'https://listenbrainz.org/login/',
+              label: t('listen:listenBrainzRow.stepSignInLink'),
+            },
+          },
+          {
+            text: t('listen:listenBrainzRow.stepCopy'),
+            link: {
+              href: 'https://listenbrainz.org/settings/',
+              label: t('listen:listenBrainzRow.stepCopyLink'),
+            },
+          },
+          { text: t('listen:listenBrainzRow.stepPaste') },
+        ]}
       >
-        <Dialog.Title>
-          {t('listen:listenBrainzRow.configureListenbrainz')}
-        </Dialog.Title>
-        <Dialog.Description>
-          {t('listen:listenBrainzRow.pasteTheUserTokenFrom')}
-        </Dialog.Description>
         <form
           onSubmit={(event) => {
             event.preventDefault();
             void saveAndEnable();
           }}
         >
-          <div className="mt-4 flex flex-col gap-3">
+          <div className="flex flex-col gap-3">
             <Input
               autoCapitalize="none"
               autoCorrect="off"
@@ -125,9 +140,6 @@ export function ListenBrainzIntegrationRow() {
               label={t('listen:listenBrainzRow.userToken')}
               type="password"
               autoComplete="off"
-              description={t(
-                'listen:listenBrainzRow.fromListenbrainzOrgSettingsMusic',
-              )}
               value={token}
               onChange={(event) => setToken(event.target.value)}
             />
@@ -153,7 +165,7 @@ export function ListenBrainzIntegrationRow() {
             />
           </Dialog.Actions>
         </form>
-      </Dialog.Root>
+      </ScrobbleSetupDialog>
     </>
   );
 }

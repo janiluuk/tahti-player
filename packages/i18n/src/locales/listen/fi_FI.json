@@ -122,7 +122,11 @@
     "listenbrainzScrobbling": "ListenBrainz-scrobblaus",
     "whenATahtiTrackCounts": "Kun Tahti-kappale lasketaan kuunteluksi, lähetä se ListenBrainz-profiiliisi. Vain kuuntelut, ei listoja.",
     "userToken": "Käyttäjätunniste",
-    "fromListenbrainzOrgSettingsMusic": "listenbrainz.org → Settings → Music / User token."
+    "stepSignIn": "Kirjaudu ListenBrainziin (ilmainen MusicBrainz-tili).",
+    "stepSignInLink": "Kirjaudu listenbrainz.orgiin",
+    "stepCopy": "Avaa asetukset ja kopioi käyttäjätunnus (user token).",
+    "stepCopyLink": "ListenBrainz-asetuksesi",
+    "stepPaste": "Liitä se alle ja tallenna."
   },
   "removeWidgetDialog": {
     "cancel": "Peruuta",

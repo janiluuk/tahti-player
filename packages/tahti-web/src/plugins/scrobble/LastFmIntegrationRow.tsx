@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 
 import { i18n, useTranslation } from '@tahti-player/i18n';
-import { Button, ExternalLink, Input } from '@tahti-player/ui';
+import { Button, Dialog, Input } from '@tahti-player/ui';
 
 import {
   fetchMeIntegrations,
@@ -13,6 +13,7 @@ import {
 } from '../../api/integrations';
 import { isForceMock } from '../../api/mode';
 import { SettingsToggle } from '../../views/settings/SettingsFields';
+import { ScrobbleSetupDialog } from './ScrobbleSetupDialog';
 
 /** Settings → Integrations row: toggle on starts the Last.fm OAuth redirect,
  * off disconnects. The OAuth callback lands back here with `?lastfm=`. */
@@ -129,68 +130,78 @@ export function LastFmIntegrationRow() {
         }}
       />
       {!connected && !isForceMock() ? (
-        ownKeyOpen ? (
-          <form
-            className="mt-3 flex flex-col gap-3"
-            onSubmit={(event) => void connectWithOwnKey(event)}
-          >
-            <p className="text-foreground-secondary text-xs">
-              {t('lastFmIntegrationRowBatch31.ownKeyBefore')}{' '}
-              <ExternalLink href="https://www.last.fm/api/account/create">
-                last.fm/api
-              </ExternalLink>
-              {t('lastFmIntegrationRowBatch31.ownKeyAfter')}
-            </p>
-            <Input
-              autoCapitalize="none"
-              autoCorrect="off"
-              spellCheck={false}
-              label={t('lastFmRow.lastFmApiKey')}
-              autoComplete="off"
-              value={apiKey}
-              onChange={(event) => setApiKey(event.target.value)}
-            />
-            <Input
-              autoCapitalize="none"
-              autoCorrect="off"
-              spellCheck={false}
-              label={t('lastFmRow.sharedSecret')}
-              type="password"
-              variant="password"
-              autoComplete="off"
-              value={apiSecret}
-              onChange={(event) => setApiSecret(event.target.value)}
-            />
-            <div className="flex gap-2">
-              <Button
-                type="submit"
-                size="sm"
-                disabled={busy || !apiKey.trim() || !apiSecret.trim()}
-              >
-                {busy
-                  ? t('lastFmIntegrationRowStates.openingLastFm')
-                  : t('lastFmIntegrationRowStates.connectWithMyKey')}
-              </Button>
-              <Button
-                variant="text"
-                size="sm"
-                onClick={() => setOwnKeyOpen(false)}
-              >
-                {t('lastFmRow.cancel')}
-              </Button>
-            </div>
-          </form>
-        ) : (
-          <Button
-            variant="secondary"
-            size="sm"
-            className="mt-2 self-start"
-            onClick={() => setOwnKeyOpen(true)}
-          >
-            {t('lastFmRow.useYourOwnLastFm')}
-          </Button>
-        )
+        <Button
+          variant="secondary"
+          size="sm"
+          className="mt-2 self-start"
+          onClick={() => setOwnKeyOpen(true)}
+        >
+          {t('lastFmRow.useYourOwnLastFm')}
+        </Button>
       ) : null}
+      <ScrobbleSetupDialog
+        isOpen={ownKeyOpen}
+        onClose={() => setOwnKeyOpen(false)}
+        service="Last.fm"
+        brandClassName="bg-[#d51007]"
+        title={t('lastFmRow.dialogTitle')}
+        lead={t('lastFmRow.dialogLead')}
+        steps={[
+          {
+            text: t('lastFmRow.stepCreate'),
+            link: {
+              href: 'https://www.last.fm/api/account/create',
+              label: t('lastFmRow.stepCreateLink'),
+            },
+          },
+          {
+            text: t('lastFmRow.stepCopy'),
+            link: {
+              href: 'https://www.last.fm/api/accounts',
+              label: t('lastFmRow.stepCopyLink'),
+            },
+          },
+          { text: t('lastFmRow.stepConnect') },
+        ]}
+      >
+        <form
+          className="flex flex-col gap-3"
+          onSubmit={(event) => void connectWithOwnKey(event)}
+        >
+          <Input
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            label={t('lastFmRow.lastFmApiKey')}
+            autoComplete="off"
+            value={apiKey}
+            onChange={(event) => setApiKey(event.target.value)}
+          />
+          <Input
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            label={t('lastFmRow.sharedSecret')}
+            type="password"
+            variant="password"
+            autoComplete="off"
+            value={apiSecret}
+            onChange={(event) => setApiSecret(event.target.value)}
+          />
+          <Dialog.Actions>
+            <Dialog.Close>{t('lastFmRow.cancel')}</Dialog.Close>
+            <Button
+              type="submit"
+              size="sm"
+              disabled={busy || !apiKey.trim() || !apiSecret.trim()}
+            >
+              {busy
+                ? t('lastFmIntegrationRowStates.openingLastFm')
+                : t('lastFmIntegrationRowStates.connectWithMyKey')}
+            </Button>
+          </Dialog.Actions>
+        </form>
+      </ScrobbleSetupDialog>
     </div>
   );
 }

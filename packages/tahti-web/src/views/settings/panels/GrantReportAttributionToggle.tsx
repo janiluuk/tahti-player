@@ -13,7 +13,7 @@ export function GrantReportAttributionToggle({
   profile: ProfileFields;
   onSaved: (profile: ProfileFields) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [value, setValue] = useState(profile.publicAttribution);
 
   if (typeof value !== 'boolean') {
@@ -22,9 +22,9 @@ export function GrantReportAttributionToggle({
 
   return (
     <SettingsToggle
-      label={t('grantReportAttributionToggleBatch32.label')}
+      label={t('studio:grantReportAttributionToggleBatch32.label')}
       help={t(
-        'grantReportAttributionToggleText.tahtiPublishesWhoReceivedArtist',
+        'studio:grantReportAttributionToggleText.tahtiPublishesWhoReceivedArtist',
       )}
       value={value}
       onChange={(next) => {

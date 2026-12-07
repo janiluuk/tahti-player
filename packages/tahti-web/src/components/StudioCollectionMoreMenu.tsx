@@ -17,7 +17,7 @@ import { deleteStudioCollection, patchStudioCollection } from '../api/studio';
 import type { StudioCollection } from '../api/studio-types';
 import { normalizeCollectionStyle } from '../content/collectionStyles';
 import { collectionKind } from '../lib/collectionKind';
-import { webT } from '../lib/webT';
+import { studioT, webT } from '../lib/webT';
 import { ConfirmDialog } from './ConfirmDialog';
 
 /** "⋮" more-options menu shared by the Collection and Playlist editors —
@@ -38,7 +38,7 @@ export function StudioCollectionMoreMenu({
   /** Shows a public/private switch and receives the saved collection. */
   onChanged?: (col: StudioCollection) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -58,7 +58,9 @@ export function StudioCollectionMoreMenu({
         }
         onChanged?.(result.data);
         toast.success(
-          t('studioCollectionMoreMenuStates.markedAsDjSet', { name: col.name }),
+          t('studio:studioCollectionMoreMenuStates.markedAsDjSet', {
+            name: col.name,
+          }),
         );
       },
     );
@@ -119,7 +121,7 @@ export function StudioCollectionMoreMenu({
       }
       setConfirmOpen(false);
       toast.success(
-        webT()('collectionMenu30j.deleted', {
+        studioT()('studio:collectionMenu30j.deleted', {
           kind: `${kindLabel.charAt(0).toUpperCase()}${kindLabel.slice(1)}`,
         }),
       );
@@ -161,8 +163,8 @@ export function StudioCollectionMoreMenu({
               onClick={toggleVisibility}
             >
               {isPrivate
-                ? t('studioCollectionMoreMenuStates.makePublic')
-                : t('studioCollectionMoreMenuStates.makePrivate')}
+                ? t('studio:studioCollectionMoreMenuStates.makePublic')
+                : t('studio:studioCollectionMoreMenuStates.makePrivate')}
             </Popover.Item>
           ) : null}
           {onChanged && looksLikeUnmarkedSet ? (
@@ -171,7 +173,7 @@ export function StudioCollectionMoreMenu({
               icon={<HeadphonesIcon size={16} />}
               onClick={markAsDjSet}
             >
-              {t('studioCollectionMoreMenuStates.markAsDjSet')}
+              {t('studio:studioCollectionMoreMenuStates.markAsDjSet')}
             </Popover.Item>
           ) : null}
           {col.items ? (
@@ -180,7 +182,7 @@ export function StudioCollectionMoreMenu({
               icon={<Share2Icon size={16} />}
               onClick={exportAsJson}
             >
-              {t('studioCollectionMoreMenuText.exportAsJson')}
+              {t('studio:studioCollectionMoreMenuText.exportAsJson')}
             </Popover.Item>
           ) : null}
           <Popover.Item
@@ -195,17 +197,17 @@ export function StudioCollectionMoreMenu({
       </Popover>
       <ConfirmDialog
         isOpen={confirmOpen}
-        title={t('studioCollectionMoreMenuLabels.deleteName', {
+        title={t('studio:studioCollectionMoreMenuLabels.deleteName', {
           name: col.name,
         })}
         description={t(
-          'studioCollectionMoreMenuLabels.thisPermanentlyDeletesTheKindlabel',
+          'studio:studioCollectionMoreMenuLabels.thisPermanentlyDeletesTheKindlabel',
           { kindLabel },
         )}
         confirmLabel={
           deleting
-            ? t('studioCollectionMoreMenuStates.deleting')
-            : t('studioCollectionMoreMenuStates.delete')
+            ? t('studio:studioCollectionMoreMenuStates.deleting')
+            : t('studio:studioCollectionMoreMenuStates.delete')
         }
         destructive
         onCancel={() => setConfirmOpen(false)}

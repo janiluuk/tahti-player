@@ -205,15 +205,6 @@ jobs:
     secrets:
       WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
 
-  release-android:
-    if: vars.ANDROID_RELEASES_ENABLED == 'true'
-    needs: [resolve-tag, release-desktop]
-    uses: ./.github/workflows/release-android.yml
-    with:
-      tag: ${{ needs.resolve-tag.outputs.tag }}
-      publish: true
-    secrets: inherit
-
   # Best-effort buildability check only: a distributable/signed iOS build needs
   # an Apple Developer certificate and provisioning profile, which aren't
   # configured here. This job never uploads a release artifact and never
