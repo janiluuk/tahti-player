@@ -1,11 +1,24 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as shows from '../../api/shows';
 import type { PublicRadioSlot } from '../../api/shows';
 import { useAuthStore } from '../../stores/authStore';
 import { groupSlotsByDay, RadioProgrammingGrid } from './RadioProgrammingGrid';
+
+const navigate = vi.fn();
+let routeSearch: {
+  edit?: boolean;
+  view?: 'channel';
+  calendar?: boolean;
+} = {};
 
 vi.mock('@tanstack/react-router', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@tanstack/react-router')>()),
@@ -16,6 +29,9 @@ vi.mock('@tanstack/react-router', async (importOriginal) => ({
     children: React.ReactNode;
     params: { channelSlug: string };
   }) => <a href={`/radio/show/${params.channelSlug}`}>{children}</a>,
+  useNavigate: () => navigate,
+  useParams: () => ({ slug: 'tahti-radio' }),
+  useSearch: () => routeSearch,
 }));
 
 vi.mock('../RadioBookingCalendar', () => ({
@@ -78,6 +94,11 @@ describe('groupSlotsByDay', () => {
 });
 
 describe('RadioProgrammingGrid', () => {
+  beforeEach(() => {
+    navigate.mockClear();
+    routeSearch = {};
+  });
+
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
@@ -119,24 +140,39 @@ describe('RadioProgrammingGrid', () => {
     ).toBeTruthy();
   });
 
-  it('opens the schedule calendar when reached from the Radio widget', async () => {
+  it('opens the schedule once from calendar=true and clears that query', async () => {
     vi.spyOn(shows, 'fetchPublicRadioSlots').mockResolvedValue({
       data: [],
       meta: { source: 'api' },
     });
-    window.history.replaceState(
-      null,
-      '',
-      '/channel/tahti-radio?view=channel&calendar=true',
-    );
-    try {
-      render(<RadioProgrammingGrid nowMs={now.getTime()} />);
-      expect(
-        await screen.findByRole('dialog', { name: 'Tahti Radio schedule' }),
-      ).toBeTruthy();
-    } finally {
-      window.history.replaceState(null, '', '/');
-    }
+    routeSearch = { view: 'channel', calendar: true };
+    render(<RadioProgrammingGrid nowMs={now.getTime()} />);
+    expect(
+      await screen.findByRole('dialog', { name: 'Tahti Radio schedule' }),
+    ).toBeTruthy();
+    await waitFor(() => expect(navigate).toHaveBeenCalled());
+    expect(navigate.mock.calls[0]![0]).toMatchObject({
+      to: '/channel/$slug',
+      params: { slug: 'tahti-radio' },
+      search: { view: 'channel' },
+      replace: true,
+    });
+  });
+
+  it('does not reopen the calendar after the deep-link flag is gone', async () => {
+    vi.spyOn(shows, 'fetchPublicRadioSlots').mockResolvedValue({
+      data: [],
+      meta: { source: 'api' },
+    });
+    routeSearch = {};
+    render(<RadioProgrammingGrid nowMs={now.getTime()} />);
+    expect(
+      await screen.findByText('No live shows booked in the next 7 days.'),
+    ).toBeTruthy();
+    expect(
+      screen.queryByRole('dialog', { name: 'Tahti Radio schedule' }),
+    ).toBeNull();
+    expect(navigate).not.toHaveBeenCalled();
   });
 
   it('offers no booking to a signed-out visitor', async () => {

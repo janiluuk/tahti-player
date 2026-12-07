@@ -13,6 +13,13 @@ full-width + CoverAmbience; notifications menu time + discard X; toast
 close X; notification cover thumbs (imageUrl when API sends it); radio
 widget compact tracks + fullscreen-parity viz menu. Storybook 4×/chunk 45.
 
+## 2026-12-07 — Radio channel calendar loop (0.0.567)
+
+Open channel on the radio widget goes to `/channel/<slug>?view=channel`
+(no `calendar=true`). Landing with `calendar=true` still opens the schedule
+once, then clears that query so Programming remounts cannot reopen the modal
+and stall the channel page / playback.
+
 ## 2026-12-07 — Community chat polish (0.0.567)
 
 Yhteisökeskustelu room label Tahti - Yleinen; empty copy “Aika hiljaista
