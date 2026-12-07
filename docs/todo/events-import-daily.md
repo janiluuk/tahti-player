@@ -33,4 +33,5 @@ published artist events 12 → 521.
 - [ ] Spot-check Discover → Events after a few nightly runs that the leftover
   queue keeps filling; only then raise cap / widen keywords if still thin.
   Dry hint (no prod): `pnpm tahti-ops check events-import --dry-run`.
+- [~] Facebook (next-50s): `import-facebook-page-events` runs with the city import and reads upcoming events of the Pages in `FACEBOOK_EVENT_PAGES` via the Graph API (`FACEBOOK_GRAPH_TOKEN`, a Page token from someone who manages them); off until both are set. Event pages link the Facebook event. Facebook **groups** (e.g. "Techno tapahtumat Suomessa") have no API and refuse anonymous fetches; reading them would need a personal login, which is out. Left: the user's list of Pages, a Page token, then a dry run.
 - [ ] Optional follow-on sources (other city APIs, promoter feeds) — new slice.

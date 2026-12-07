@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.580',
+    version: '0.0.581',
     sections: [
       {
         id: 'listen',
@@ -52,6 +52,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Covers load reliably when you come back to a page after a while, instead of falling back to the default artwork until you reload.',
           'New tracks on Listen is just tracks now: DJ sets and long mixes have their own New DJ sets section, and artist pages, channel pages and your liked list in Library show DJ sets apart from tracks too.',
           'Ask an artist something straight from a track, channel or event: tick Question for the artist, and their answer shows right under your comment.',
+          'Events listed on Facebook link straight to the Facebook event from their Tahti page, so you can see who else is going.',
           'Artist pages no longer show empty playlists or a technical error about mentions, and their top tracks carry chart badges again.',
         ],
       },
@@ -62,6 +63,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'When a notification mentions your channel, “your channel” is a link, so one tap takes you to your channel page.',
           'A new upload shows as processing until its waveform is ready, so a track never appears finished with a blank waveform.',
           'Studio → Fans → Comments & questions gathers what listeners wrote on your tracks, channel and events, unanswered questions first, and you can reply in the thread from there.',
+          'Nobody can put your artist name on their own track: a release can only carry another Tahti artist’s name when it credits them by profile.',
         ],
       },
       {
@@ -69,6 +71,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         label: 'Settings',
         highlights: [
           'The new sign-in email only arrives when a new device also signs in from a city or country you have not used, and it says where, so it stays rare and worth reading.',
+          'You get an email whenever your payout account is set up, approved, paused or given a new bank account, so nobody can quietly redirect your earnings.',
+          'Help → Keeping your account safe and Why Tahti exists now spell out how Tahti protects your artist name and your money.',
           'Join lets you pick Listener or Artist on the signup form, and any problem with an email or password shows next to that field in red — artist name and channel still wait for Studio after you confirm your email.',
           'Last.fm and ListenBrainz setup opens a clear step-by-step dialog with links straight to the right Last.fm and ListenBrainz pages, so connecting scrobbling takes a minute.',
           'With Match system on, the Light / Dark switch greys out, so it is clear the app follows your device.',

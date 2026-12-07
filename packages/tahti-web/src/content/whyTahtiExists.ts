@@ -77,6 +77,20 @@ export const WHY_TAHTI_EXISTS_COPY: Record<ContentLocale, WhyTahtiExistsCopy> =
             'Only you, signed in, publish to your channel, with an authenticator code if you turn on two-step sign-in. No one else can add a track to your page.',
         },
         {
+          title: 'Your name on someone else’s track',
+          elsewhere:
+            'Any uploader can type your artist name on their release, and it shows up as yours in search and on your page.',
+          tahti:
+            'A track can’t be credited to another Tahti artist’s name. To feature someone, credit them by their profile, which links to them and nothing more.',
+        },
+        {
+          title: 'Account takeovers',
+          elsewhere:
+            'Someone gets into an artist account, changes the payout details and the money is gone before anyone notices.',
+          tahti:
+            'You get an email when your account is signed in from a new device in a new place, and when the email address, password, two-step sign-in or payout account or bank details change.',
+        },
+        {
           title: 'AI clones',
           elsewhere:
             'Voice models and cover generators put “you” on other people’s tracks with no consent or label.',
@@ -170,6 +184,20 @@ export const WHY_TAHTI_EXISTS_COPY: Record<ContentLocale, WhyTahtiExistsCopy> =
             'Brand-new-tili väärennetyillä tiedoilla voi julkaista verifioidulle artistisivullesi samana päivänä, ja poisto kestää viikkoja tai kuukausia.',
           tahti:
             'Vain sinä, kirjautuneena, julkaiset kanavallesi — authenticator-koodilla, jos kytket kaksivaiheisen. Kukaan muu ei voi lisätä kappaletta sivullesi.',
+        },
+        {
+          title: 'Nimesi jonkun toisen kappaleessa',
+          elsewhere:
+            'Kuka tahansa voi kirjoittaa artistinimesi omaan julkaisuunsa, ja se näkyy sinun nimissäsi haussa ja sivullasi.',
+          tahti:
+            'Kappaletta ei voi merkitä toisen Tahti-artistin nimiin. Jos haluat featuroida jotakuta, kreditoi hänet profiilillaan: se vain linkittää häneen.',
+        },
+        {
+          title: 'Tilikaappaukset',
+          elsewhere:
+            'Joku pääsee artistin tilille, vaihtaa maksutiedot, ja rahat ovat poissa ennen kuin kukaan huomaa.',
+          tahti:
+            'Saat sähköpostin, kun tilillesi kirjaudutaan uudelta laitteelta uudesta paikasta ja kun sähköpostiosoite, salasana, kaksivaiheinen tunnistus tai maksutili tai sen pankkitili muuttuu.',
         },
         {
           title: 'Tekoälykloonit',

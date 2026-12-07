@@ -782,8 +782,16 @@ export const HELP_ARTICLES: HelpArticle[] = [
       {
         heading: 'Emails we send about your account',
         body: [
-          'We email your account address when: your password is changed or reset; your email change is requested, and when it is done (to the old address); two-step sign-in is turned on or off; a device that has not signed in before signs in; a new API token is created; the board suspends or reinstates the account.',
+          'We email your account address when: your password is changed or reset; your email change is requested, and when it is done (to the old address); two-step sign-in is turned on or off; a device that has not signed in before signs in from a city or country the account has not used (the email names the place); a new API token is created; your payout account is set up, approved, paused or gets a new bank account; the board suspends or reinstates the account.',
           'If one of these was not you, reset your password straight away and write to support@tahti.live.',
+        ],
+      },
+      {
+        heading: 'Protecting your artist name',
+        body: [
+          'Only you, signed in, publish to your channel. Nobody else can add a track to your page or into your followers’ feeds.',
+          'A track cannot carry another Tahti artist’s name as its artist. To feature someone, credit them by their profile in Credits: the credit links to them and puts nothing on their page.',
+          'If someone appears as you, or an AI clone of your voice turns up, report it from the track’s ⋮ menu or write to support@tahti.live. The elected board reads every report; nothing is decided by an algorithm.',
         ],
       },
     ],
