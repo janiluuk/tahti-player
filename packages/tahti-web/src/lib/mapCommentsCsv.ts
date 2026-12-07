@@ -1,8 +1,17 @@
 import { MAP_CASE_GROUPS } from '../content/mapScreens';
 import type { MapComment } from '../stores/mapNotesStore';
 
-function csvCell(value: string): string {
-  return `"${value.replace(/"/g, '""')}"`;
+const FORMULA_START = /^[=+\-@\t\r]/;
+const PLAIN_NUMBER = /^-?\d+(\.\d+)?$/;
+
+/** A quoted cell; text a spreadsheet would run as a formula gets a `'` in
+ * front (same rule as the tahti-org exports). */
+export function csvCell(value: string): string {
+  const safe =
+    FORMULA_START.test(value) && !PLAIN_NUMBER.test(value)
+      ? `'${value}`
+      : value;
+  return `"${safe.replace(/"/g, '""')}"`;
 }
 
 function caseLookup(): Record<
