@@ -328,7 +328,7 @@ describe('AuthDialog', () => {
     ).toBeVisible();
   });
 
-  it('keeps join to email and passwords only', () => {
+  it('keeps join to email and passwords with Listener/Artist tabs', () => {
     useAuthModalStore.setState({ mode: 'join' });
     useAuthStore.setState({ error: null });
     render(<AuthDialog />);
@@ -336,14 +336,31 @@ describe('AuthDialog', () => {
     expect(screen.getByLabelText('Email')).toBeVisible();
     expect(screen.getByLabelText('Password')).toBeVisible();
     expect(screen.getByLabelText('Confirm password')).toBeVisible();
+    expect(screen.getByRole('tablist', { name: 'Account type' })).toBeVisible();
+    expect(screen.getByRole('tab', { name: 'Listener' })).toBeVisible();
+    expect(screen.getByRole('tab', { name: 'Artist' })).toBeVisible();
     expect(screen.queryByLabelText('Artist name')).toBeNull();
     expect(screen.queryByLabelText('Display name')).toBeNull();
     expect(screen.queryByLabelText('Handle')).toBeNull();
     expect(screen.queryByRole('heading', { name: 'Password' })).toBeNull();
-    expect(
-      screen.queryByRole('radiogroup', { name: 'Account type' }),
-    ).toBeNull();
     expect(screen.queryByRole('radiogroup', { name: 'Appearance' })).toBeNull();
+  });
+
+  it('shows client validation errors next to the join fields on submit', () => {
+    useAuthModalStore.setState({ mode: 'join' });
+    useAuthStore.setState({ error: null });
+    render(<AuthDialog />);
+    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    expect(screen.getByLabelText('Email')).toHaveAccessibleErrorMessage(
+      'Enter your email.',
+    );
+    expect(
+      screen.getByLabelText('Password', { exact: true }),
+    ).toHaveAccessibleErrorMessage('Enter a password.');
+    expect(
+      screen.getByLabelText('Confirm password'),
+    ).toHaveAccessibleErrorMessage('Confirm your password.');
+    expect(screen.queryByText(/Before you can create the account/)).toBeNull();
   });
 
   it('shows API field errors on the matching join fields', () => {

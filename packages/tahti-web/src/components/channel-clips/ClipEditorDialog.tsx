@@ -29,19 +29,19 @@ import { ConfirmDialog } from '../ConfirmDialog';
 import { WaveformSeekbar } from '../tahti/WaveformSeekbar';
 
 const effects = [
-  ['removeRumble', 'clipEditorDialogBatch31.removeRumble'],
-  ['compress', 'clipEditorDialogBatch31.evenOutVoice'],
-  ['deEss', 'clipEditorDialogBatch31.softenS'],
-  ['warmth', 'clipEditorDialogBatch31.warmth'],
-  ['clarity', 'clipEditorDialogBatch31.clarity'],
-  ['normalize', 'clipEditorDialogBatch31.matchChannelVolume'],
+  ['removeRumble', 'studio:clipEditorDialogBatch31.removeRumble'],
+  ['compress', 'studio:clipEditorDialogBatch31.evenOutVoice'],
+  ['deEss', 'studio:clipEditorDialogBatch31.softenS'],
+  ['warmth', 'studio:clipEditorDialogBatch31.warmth'],
+  ['clarity', 'studio:clipEditorDialogBatch31.clarity'],
+  ['normalize', 'studio:clipEditorDialogBatch31.matchChannelVolume'],
 ] as const;
 
 const presets = [
-  ['original', 'clipEditorDialogBatch31.presetOriginal'],
-  ['natural', 'clipEditorDialogBatch31.presetNatural'],
-  ['warm', 'clipEditorDialogBatch31.presetWarm'],
-  ['radio', 'clipEditorDialogBatch31.presetRadio'],
+  ['original', 'studio:clipEditorDialogBatch31.presetOriginal'],
+  ['natural', 'studio:clipEditorDialogBatch31.presetNatural'],
+  ['warm', 'studio:clipEditorDialogBatch31.presetWarm'],
+  ['radio', 'studio:clipEditorDialogBatch31.presetRadio'],
 ] as const;
 
 export function ClipEditorDialog({
@@ -55,7 +55,7 @@ export function ClipEditorDialog({
   onClose: () => void;
   onSaved: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [source, setSource] = useState<ClipEditorSource | null>(null);
   const [settings, setSettings] = useState<ClipVoiceSettings>({
     ...ORIGINAL_VOICE,
@@ -118,7 +118,7 @@ export function ClipEditorDialog({
         setError(
           err instanceof Error
             ? err.message
-            : t('clipEditorDialogLeftovers.couldNotLoadAudio'),
+            : t('studio:clipEditorDialogLeftovers.couldNotLoadAudio'),
         );
       }
     } finally {
@@ -149,11 +149,13 @@ export function ClipEditorDialog({
           return;
         }
         if (next.renderToken !== pending) {
-          throw new Error(t('clipEditorDialogBatch31.editedElsewhere'));
+          throw new Error(t('studio:clipEditorDialogBatch31.editedElsewhere'));
         }
         setSource(next);
         if (next.draftStatus === 'ERROR') {
-          throw new Error(t('clipEditorDialogBatch31.previewRenderFailed'));
+          throw new Error(
+            t('studio:clipEditorDialogBatch31.previewRenderFailed'),
+          );
         }
         if (next.draftStatus === 'READY') {
           setPending(null);
@@ -168,7 +170,7 @@ export function ClipEditorDialog({
           setError(
             err instanceof Error
               ? err.message
-              : t('clipEditorDialogLeftovers.couldNotCheckPreview'),
+              : t('studio:clipEditorDialogLeftovers.couldNotCheckPreview'),
           );
         }
       }
@@ -271,7 +273,7 @@ export function ClipEditorDialog({
       setError(
         err instanceof Error
           ? err.message
-          : t('clipEditorDialogLeftovers.couldNotGeneratePreview'),
+          : t('studio:clipEditorDialogLeftovers.couldNotGeneratePreview'),
       );
     } finally {
       setBusy(false);
@@ -296,7 +298,7 @@ export function ClipEditorDialog({
       setError(
         err instanceof Error
           ? err.message
-          : t('clipEditorDialogLeftovers.couldNotSaveClip'),
+          : t('studio:clipEditorDialogLeftovers.couldNotSaveClip'),
       );
     } finally {
       if (alive.current) {
@@ -324,32 +326,32 @@ export function ClipEditorDialog({
         }}
         className="max-w-3xl"
       >
-        <Dialog.Title>{t('clipEditor.editClip')}</Dialog.Title>
+        <Dialog.Title>{t('studio:clipEditor.editClip')}</Dialog.Title>
         {isForceMock() && (
           <p role="status" className="text-sm">
-            {t('clipEditor.offlineDemoProcessingIsSimulated')}
+            {t('studio:clipEditor.offlineDemoProcessingIsSimulated')}
           </p>
         )}
         <Dialog.Description>
-          {t('clipEditor.trimPolishYourVoiceAnd')}
+          {t('studio:clipEditor.trimPolishYourVoiceAnd')}
         </Dialog.Description>
         {loading ? (
-          <p role="status">{t('clipEditor.loadingAudio')}</p>
+          <p role="status">{t('studio:clipEditor.loadingAudio')}</p>
         ) : !source ? (
           <Button variant="secondary" onClick={() => void load()}>
-            {t('clipEditor.retry')}
+            {t('studio:clipEditor.retry')}
           </Button>
         ) : (
           <div className="mt-4 flex flex-col gap-5">
             <section
               className="flex flex-col gap-3"
-              aria-label={t('clipEditor.audio')}
+              aria-label={t('studio:clipEditor.audio')}
             >
               <h3 className="font-bold">
-                {t('clipEditorDialogBatch31.stepAudio')}
+                {t('studio:clipEditorDialogBatch31.stepAudio')}
               </h3>
               <Input
-                label={t('clipEditor.clipTitle')}
+                label={t('studio:clipEditor.clipTitle')}
                 value={title}
                 maxLength={120}
                 onChange={(e) => {
@@ -362,7 +364,7 @@ export function ClipEditorDialog({
                 peaks={peaks}
                 progress={duration ? position / duration : 0}
                 durationSec={duration}
-                label={t('clipEditor.clipWaveform')}
+                label={t('studio:clipEditor.clipWaveform')}
                 markers={
                   duration
                     ? [
@@ -388,7 +390,7 @@ export function ClipEditorDialog({
                     switchMode('original');
                   }}
                 >
-                  {t('clipEditor.original')}
+                  {t('studio:clipEditor.original')}
                 </Button>
                 <Button
                   size="sm"
@@ -398,10 +400,10 @@ export function ClipEditorDialog({
                     switchMode('processed');
                   }}
                 >
-                  {t('clipEditor.processed')}
+                  {t('studio:clipEditor.processed')}
                 </Button>
                 <Toggle
-                  label={t('clipEditor.loopSelection')}
+                  label={t('studio:clipEditor.loopSelection')}
                   showLabel
                   checked={loop}
                   onChange={setLoop}
@@ -414,8 +416,8 @@ export function ClipEditorDialog({
                 controls
                 aria-label={
                   mode === 'original'
-                    ? t('clipEditorDialogStates.originalPreview')
-                    : t('clipEditorDialogStates.processedPreview')
+                    ? t('studio:clipEditorDialogStates.originalPreview')
+                    : t('studio:clipEditorDialogStates.processedPreview')
                 }
                 className="w-full"
                 onLoadedMetadata={(e) => {
@@ -477,10 +479,19 @@ export function ClipEditorDialog({
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {(
                   [
-                    ['startSec', t('clipEditorDialogBatch31.startSeconds')],
-                    ['endSec', t('clipEditorDialogBatch31.endSeconds')],
-                    ['fadeInSec', t('clipEditorDialogBatch31.fadeInSeconds')],
-                    ['fadeOutSec', t('clipEditorDialogBatch31.fadeOutSeconds')],
+                    [
+                      'startSec',
+                      t('studio:clipEditorDialogBatch31.startSeconds'),
+                    ],
+                    ['endSec', t('studio:clipEditorDialogBatch31.endSeconds')],
+                    [
+                      'fadeInSec',
+                      t('studio:clipEditorDialogBatch31.fadeInSeconds'),
+                    ],
+                    [
+                      'fadeOutSec',
+                      t('studio:clipEditorDialogBatch31.fadeOutSeconds'),
+                    ],
                   ] as const
                 ).map(([key, label]) => (
                   <Input
@@ -508,8 +519,8 @@ export function ClipEditorDialog({
                       key={key}
                       label={
                         key === 'startSec'
-                          ? t('clipEditorDialogStates.trimStart')
-                          : t('clipEditorDialogStates.trimEnd')
+                          ? t('studio:clipEditorDialogStates.trimStart')
+                          : t('studio:clipEditorDialogStates.trimEnd')
                       }
                       min={0}
                       max={duration}
@@ -523,7 +534,7 @@ export function ClipEditorDialog({
                 </div>
               )}
               <p className="text-foreground-secondary text-xs">
-                {t('clipEditor.yourOriginalStaysUnchangedProcessed')}
+                {t('studio:clipEditor.yourOriginalStaysUnchangedProcessed')}
               </p>
               <a
                 href={source.originalUrl}
@@ -531,15 +542,15 @@ export function ClipEditorDialog({
                 rel="noreferrer"
                 className="text-sm underline"
               >
-                {t('clipEditor.openOriginalAudio')}
+                {t('studio:clipEditor.openOriginalAudio')}
               </a>
             </section>
             <section
               className="flex flex-col gap-3"
-              aria-label={t('clipEditor.voiceSound')}
+              aria-label={t('studio:clipEditor.voiceSound')}
             >
               <h3 className="font-bold">
-                {t('clipEditorDialogBatch31.stepVoice')}
+                {t('studio:clipEditorDialogBatch31.stepVoice')}
               </h3>
               <div className="flex flex-wrap gap-2">
                 {presets.map(([preset, labelKey]) => (
@@ -579,11 +590,11 @@ export function ClipEditorDialog({
                 ))}
               </div>
               <p className="text-foreground-secondary text-xs">
-                {t('clipEditorDialogBatch31.matchVolumeHint')}
+                {t('studio:clipEditorDialogBatch31.matchVolumeHint')}
               </p>
               {!valid && (
                 <InlineError>
-                  {t('clipEditor.chooseAValidStartAnd')}
+                  {t('studio:clipEditor.chooseAValidStartAnd')}
                 </InlineError>
               )}
               <Button
@@ -592,36 +603,44 @@ export function ClipEditorDialog({
                 onClick={() => void renderPreview()}
               >
                 {pending
-                  ? t('clipEditorDialogBatch31.renderingPreview')
+                  ? t('studio:clipEditorDialogBatch31.renderingPreview')
                   : busy
-                    ? t('clipEditorDialogStates.working')
-                    : t('clipEditorDialogStates.generatePreview')}
+                    ? t('studio:clipEditorDialogStates.working')
+                    : t('studio:clipEditorDialogStates.generatePreview')}
               </Button>
               <p role="status" className="text-sm">
                 {pending
-                  ? t('clipEditorDialogBatch31.onAirUnchanged')
+                  ? t('studio:clipEditorDialogBatch31.onAirUnchanged')
                   : previewReady
-                    ? t('clipEditorDialogStates.previewReadyListenToProcessed')
-                    : t('clipEditorDialogStates.generateAPreviewToHear')}
+                    ? t(
+                        'studio:clipEditorDialogStates.previewReadyListenToProcessed',
+                      )
+                    : t('studio:clipEditorDialogStates.generateAPreviewToHear')}
               </p>
             </section>
             <section
               className="flex flex-col gap-3"
-              aria-label={t('clipEditor.placement')}
+              aria-label={t('studio:clipEditor.placement')}
             >
               <h3 className="font-bold">
-                {t('clipEditorDialogBatch31.stepWhen')}
+                {t('studio:clipEditorDialogBatch31.stepWhen')}
               </h3>
               <Select
-                label={t('clipEditor.placement')}
+                label={t('studio:clipEditor.placement')}
                 value={placement.placement}
                 options={[
                   {
                     id: 'BETWEEN',
-                    label: t('clipEditorDialog.betweenPrograms'),
+                    label: t('studio:clipEditorDialog.betweenPrograms'),
                   },
-                  { id: 'BEFORE', label: t('clipEditorDialog.beforeAProgram') },
-                  { id: 'AFTER', label: t('clipEditorDialog.afterAProgram') },
+                  {
+                    id: 'BEFORE',
+                    label: t('studio:clipEditorDialog.beforeAProgram'),
+                  },
+                  {
+                    id: 'AFTER',
+                    label: t('studio:clipEditorDialog.afterAProgram'),
+                  },
                 ]}
                 onValueChange={(value) => {
                   setPlacement((p) => ({
@@ -634,20 +653,20 @@ export function ClipEditorDialog({
               {placement.placement === 'BETWEEN' ? (
                 <>
                   <Select
-                    label={t('clipEditor.frequency')}
+                    label={t('studio:clipEditor.frequency')}
                     value={placement.scheduleMode}
                     options={[
                       {
                         id: 'AFTER_EVERY',
-                        label: t('clipEditorDialog.afterEveryProgram'),
+                        label: t('studio:clipEditorDialog.afterEveryProgram'),
                       },
                       {
                         id: 'EVERY_NTH',
-                        label: t('clipEditorDialog.everyNPrograms'),
+                        label: t('studio:clipEditorDialog.everyNPrograms'),
                       },
                       {
                         id: 'RANDOM',
-                        label: t('clipEditorDialog.occasionallyRandom'),
+                        label: t('studio:clipEditorDialog.occasionallyRandom'),
                       },
                     ]}
                     onValueChange={(value) => {
@@ -670,9 +689,9 @@ export function ClipEditorDialog({
                 </>
               ) : (
                 <Select
-                  label={t('clipEditor.program')}
+                  label={t('studio:clipEditor.program')}
                   value={placement.targetSoundId ?? ''}
-                  placeholder={t('clipEditor.chooseAProgram')}
+                  placeholder={t('studio:clipEditor.chooseAProgram')}
                   options={programs.map((p) => ({ id: p.id, label: p.title }))}
                   onValueChange={(value) => {
                     setPlacement((p) => ({ ...p, targetSoundId: value }));
@@ -682,11 +701,11 @@ export function ClipEditorDialog({
               )}
               {missingTarget && (
                 <InlineError>
-                  {t('clipEditor.chooseAProgramCurrentlyIn')}
+                  {t('studio:clipEditor.chooseAProgramCurrentlyIn')}
                 </InlineError>
               )}
               <p className="text-foreground-secondary text-xs">
-                {t('clipEditorDialogText.programsHint')}
+                {t('studio:clipEditorDialogText.programsHint')}
               </p>
             </section>
           </div>
@@ -698,28 +717,28 @@ export function ClipEditorDialog({
             disabled={busy}
             onClick={() => (dirty ? setDiscard(true) : onClose())}
           >
-            {t('clipEditor.close')}
+            {t('studio:clipEditor.close')}
           </Button>
           <Button
             variant="secondary"
             disabled={busy || !previewReady || missingTarget || !title.trim()}
             onClick={() => void save(false)}
           >
-            {t('clipEditor.saveInactive')}
+            {t('studio:clipEditor.saveInactive')}
           </Button>
           <Button
             disabled={busy || !previewReady || missingTarget || !title.trim()}
             onClick={() => void save(true)}
           >
-            {t('clipEditor.saveAmpActivate')}
+            {t('studio:clipEditor.saveAmpActivate')}
           </Button>
         </Dialog.Actions>
       </Dialog.Root>
       <ConfirmDialog
         isOpen={discard}
-        title={t('clipEditor.leaveTheClipEditor')}
-        description={t('clipEditor.unsavedTitleAndPlacementChanges')}
-        confirmLabel={t('clipEditor.leaveEditor')}
+        title={t('studio:clipEditor.leaveTheClipEditor')}
+        description={t('studio:clipEditor.unsavedTitleAndPlacementChanges')}
+        confirmLabel={t('studio:clipEditor.leaveEditor')}
         destructive
         onCancel={() => setDiscard(false)}
         onConfirm={onClose}

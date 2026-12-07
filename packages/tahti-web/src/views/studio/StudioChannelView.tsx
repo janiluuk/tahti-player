@@ -92,7 +92,7 @@ function ChannelHomeLinks() {
         </ButtonLink>
         <ButtonLink to="/studio/chat" size="sm" variant="text">
           <MessageSquareIcon size={14} aria-hidden className="mr-1.5" />
-          {t('channelChatSettings.chat')}
+          {t('studio:channelChatSettings.chat')}
         </ButtonLink>
         {username ? (
           <ButtonLink

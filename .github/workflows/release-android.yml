@@ -10,7 +10,7 @@ on:
         type: string
       publish:
         description: 'Attach the verified APK to the GitHub Release'
-        default: false
+        default: true
         type: boolean
   workflow_call:
     inputs:
@@ -164,13 +164,10 @@ jobs:
 
       - name: Publish APK to GitHub Release
         if: inputs.publish
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ needs.resolve-tag.outputs.tag }}
-          fail_on_unmatched_files: true
-          files: |
-            artifacts/android/*.apk
-            artifacts/android/*.apk.sha256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: gh release upload "$RELEASE_TAG" artifacts/android/*.apk artifacts/android/*.apk.sha256 --clobber -R "$GITHUB_REPOSITORY"
 
       - name: Remove temporary signing key
         if: always()

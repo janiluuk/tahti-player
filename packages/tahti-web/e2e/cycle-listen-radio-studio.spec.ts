@@ -41,27 +41,21 @@ test('Discover and Library open with their section title above the tabs', async 
   );
 });
 
-test('the radio widget opens the Tahti Radio calendar, where Only my shows filters the bookings', async ({
+test('the radio widget opens the Tahti Radio channel page, not the calendar deep-link', async ({
   page,
 }) => {
   await signIn(page);
   await page.goto('/');
   await page
     .getByTestId('radio-view')
-    .getByRole('link', { name: /Open channel/ })
+    .getByTestId('radio-open-channel')
     .first()
     .click();
-  await expect(page).toHaveURL(/calendar=true/);
+  await expect(page).toHaveURL(/\/channel\/tahti-radio\?view=channel$/);
+  await expect(page).not.toHaveURL(/calendar=/);
   await expect(
     page.getByRole('heading', { name: 'Tahti Radio schedule' }),
-  ).toBeVisible();
-  const mine = page.getByTestId('radio-calendar-only-mine');
-  await expect(mine).toHaveAttribute('aria-pressed', 'false');
-  await mine.click();
-  await expect(mine).toHaveAttribute('aria-pressed', 'true');
-  await expect(
-    page.getByRole('heading', { name: 'My channel schedule' }),
-  ).toBeVisible();
+  ).toHaveCount(0);
 });
 
 test('Studio Tracks rows: no pill on a public track, Private next to the upload date, length under the genre', async ({

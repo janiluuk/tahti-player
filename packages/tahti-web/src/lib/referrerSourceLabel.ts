@@ -26,18 +26,18 @@ export function referrerSourceLabel(
   mode: 'host' | 'url',
   locale: string,
 ): string {
-  const listens = i18n.t('web:referrerSource.listens', {
+  const listens = i18n.t('studio:referrerSource.listens', {
     count,
     formatted: count.toLocaleString(locale),
   });
   if (name === DIRECT) {
-    return `${i18n.t('web:referrerSource.direct')} · ${listens}`;
+    return `${i18n.t('studio:referrerSource.direct')} · ${listens}`;
   }
   if (name === OTHER) {
     return `${
       mode === 'url'
-        ? i18n.t('web:referrerSource.otherPages')
-        : i18n.t('web:referrerSource.otherSites')
+        ? i18n.t('studio:referrerSource.otherPages')
+        : i18n.t('studio:referrerSource.otherSites')
     } · ${listens}`;
   }
   const shown = mode === 'url' ? truncateReferrerLabel(name) : name;

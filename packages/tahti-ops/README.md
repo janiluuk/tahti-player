@@ -223,9 +223,9 @@ The command stops with a message naming what is missing before it builds.
 
 In GitHub, **Actions → Android APK → Run workflow** builds an existing
 `player@X.Y.Z` tag, checks the tag matches `tauri.conf.json`, and uploads the
-signed APK and checksum as a workflow artifact. Tick **publish** to also attach
+signed APK and checksum as a workflow artifact. **publish** attaches
 them to the GitHub Release. The workflow reads the repository secrets
 `ANDROID_KEYSTORE_BASE64` (the keystore, base64-encoded), `ANDROID_KEYSTORE_PASSWORD`,
-`ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. **Release Player** calls it
-after the desktop release only when the repository variable
-`ANDROID_RELEASES_ENABLED` is `true`.
+`ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. It is manual only (about 30
+minutes, so **Release Player** does not wait on it): run it after a player
+release and **publish** (on by default) attaches the APK to that release.

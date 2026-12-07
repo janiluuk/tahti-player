@@ -1,6 +1,11 @@
-import { Link } from '@tanstack/react-router';
+import {
+  Link,
+  useNavigate,
+  useParams,
+  useSearch,
+} from '@tanstack/react-router';
 import { CalendarPlusIcon } from 'lucide-react';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Badge, Button } from '@tahti-player/ui';
@@ -21,6 +26,12 @@ const RadioBookingCalendar = lazy(() =>
 export const PROGRAMMING_DAYS = 7;
 
 type Day = { key: string; label: string; slots: PublicRadioSlot[] };
+
+type ChannelSearch = {
+  edit?: boolean;
+  view?: 'channel';
+  calendar?: boolean | string;
+};
 
 function dayKey(date: Date): string {
   return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
@@ -65,13 +76,41 @@ export function groupSlotsByDay(
   return [...days.values()];
 }
 
-/** The Radio widget's Open channel link adds `?calendar=true`, so the
- * channel page opens on the schedule calendar. */
-function openedFromRadioWidget(): boolean {
-  if (typeof window === 'undefined') {
-    return false;
-  }
-  return new URLSearchParams(window.location.search).get('calendar') === 'true';
+function calendarFlagSet(calendar: ChannelSearch['calendar']): boolean {
+  return calendar === true || calendar === 'true';
+}
+
+/** Opens the schedule once from `?calendar=true`, then drops that flag so
+ * later remounts of the Programming block (layout / nav settle) do not keep
+ * reopening the modal and stalling the channel page. */
+function useCalendarDeepLink(): [boolean, (open: boolean) => void] {
+  const navigate = useNavigate();
+  const { slug } = useParams({ strict: false }) as { slug?: string };
+  const search = useSearch({ strict: false }) as ChannelSearch;
+  const [calendarOpen, setCalendarOpen] = useState(() =>
+    calendarFlagSet(search.calendar),
+  );
+
+  useLayoutEffect(() => {
+    if (!calendarFlagSet(search.calendar)) {
+      return;
+    }
+    const nextSearch: { edit?: boolean; view?: 'channel' } = {};
+    if (search.edit) {
+      nextSearch.edit = true;
+    }
+    if (search.view === 'channel') {
+      nextSearch.view = 'channel';
+    }
+    void navigate({
+      to: '/channel/$slug',
+      params: { slug: slug ?? 'tahti-radio' },
+      search: nextSearch,
+      replace: true,
+    });
+  }, [navigate, search.calendar, search.edit, search.view, slug]);
+
+  return [calendarOpen, setCalendarOpen];
 }
 
 /** The week ahead of booked live shows on Tahti Radio, for its channel
@@ -79,7 +118,7 @@ function openedFromRadioWidget(): boolean {
  * empty week in the same calendar Radio uses. */
 export function RadioProgrammingGrid({ nowMs }: { nowMs?: number }) {
   const user = useAuthStore((s) => s.user);
-  const [calendarOpen, setCalendarOpen] = useState(openedFromRadioWidget);
+  const [calendarOpen, setCalendarOpen] = useCalendarDeepLink();
   const calendarOpened = useOpenedOnce(calendarOpen);
   const [reloadKey, setReloadKey] = useState(0);
 

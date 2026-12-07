@@ -25,7 +25,7 @@ export type BroadcastSection = 'green-room' | 'multistream';
 /** Green room and multistream defaults; the green room section sits on
  * Studio → Channel → Settings. */
 export function BroadcastPanel({ section }: { section: BroadcastSection }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const greenRoomPoolOptions: SelectableTile[] = [
     {
       id: 'MODERATORS_AND_SUBS',
@@ -155,14 +155,14 @@ export function BroadcastPanel({ section }: { section: BroadcastSection }) {
 
   const studioBroadcastLink = (
     <div className="flex flex-col gap-2">
-      <SettingsHint>{t('broadcastPanel.defaultsHint')}</SettingsHint>
+      <SettingsHint>{t('studio:broadcastPanel.defaultsHint')}</SettingsHint>
       <ButtonLink
         className="h-auto min-h-9 w-fit max-w-full py-1.5 whitespace-normal"
         to="/studio/go-live"
         size="sm"
         variant="secondary"
       >
-        {t('broadcastPanel.openStudioBroadcast')}
+        {t('studio:broadcastPanel.openStudioBroadcast')}
       </ButtonLink>
     </div>
   );

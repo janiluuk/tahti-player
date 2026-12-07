@@ -37,6 +37,46 @@ export function countHighlights(note: ReleaseNote): number {
  * what an artist or listener would notice — not every internal bump. */
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    id: '2026-12-20',
+    period: '7 – 20 Dec 2026',
+    date: '2026-12-20',
+    version: '0.0.576',
+    sections: [
+      {
+        id: 'listen',
+        label: 'Listen',
+        highlights: [
+          'The radio calendar and other signed-in pages keep loading after you have been away a while, and in the desktop app, instead of showing “Could not load bookings”.',
+          'Chat opens without a sign-in pop-up: anyone can read the public rooms, with a Sign in button on the page, and signed-in listeners get My chats with the rooms they have opened and how many new messages each has, in parentheses.',
+        ],
+      },
+      {
+        id: 'studio',
+        label: 'Studio',
+        highlights: [
+          'When a notification mentions your channel, “your channel” is a link, so one tap takes you to your channel page.',
+        ],
+      },
+      {
+        id: 'settings',
+        label: 'Settings',
+        highlights: [
+          'Join lets you pick Listener or Artist on the signup form, and any problem with an email or password shows next to that field in red — artist name and channel still wait for Studio after you confirm your email.',
+          'Last.fm and ListenBrainz setup opens a clear step-by-step dialog with links straight to the right Last.fm and ListenBrainz pages, so connecting scrobbling takes a minute.',
+          'With Match system on, the Light / Dark switch greys out, so it is clear the app follows your device.',
+          'What’s new shows each cycle as written-out dates in your language and says which web version it shipped in.',
+        ],
+      },
+      {
+        id: 'platform',
+        label: 'Platform',
+        highlights: [
+          'Help center guides show a recent screenshot of each page they cover, with a link that opens that page, and page addresses in the guide text are links too.',
+        ],
+      },
+    ],
+  },
+  {
     id: '2026-12-06',
     period: '23 Nov – 6 Dec 2026',
     date: '2026-12-06',
@@ -46,6 +86,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Open channel on the Tahti Radio player goes to the radio channel page itself, and an old calendar=true link opens the schedule once instead of looping the modal and stalling playback.',
           'Community chat’s main room is labelled Tahti - Yleinen, the empty room says it’s still quiet, reactions sit behind a smile button next to the message box, and guests prove they’re human with hCaptcha before joining while signed-in people post under their artist name or username — never an email.',
           'The Tahti Radio player lists upcoming and recent tracks more tightly, and the same waveform button as the full-screen player lets you turn the backdrop off or pick another look — remembered for that station.',
           'Track and release notices in the inbox, account menu and toast pop-ups show the cover art beside the text, so you can recognise the music at a glance.',
@@ -71,7 +112,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Playing a Tahti Selects pick with an empty queue lines up the rest of that row next, so Next keeps the curated run going.',
           'The full track page has previous and next controls, so you can step through a queue or an artist’s other tracks without leaving the page chrome.',
           'Notification links that stay on Tahti no longer reload the whole app, so the track you were hearing keeps playing.',
-          'The opened Tahti Radio player now fits on one screen, its tabs line up with the card, and the Open channel button lands straight on the show calendar, where Only my shows picks out your own bookings.',
+          'The opened Tahti Radio player now fits on one screen, its tabs line up with the card, and Only my shows on the booking calendar picks out your own bookings.',
           'Track, release, show, venue and playlist pages no longer sit on a loud flat colour block: the header blends into the page with a soft tint taken from the artwork, a bigger cover and easier-to-read text, in every theme including dark Tahti.',
           'The Help hub has a Send feedback button at the top, so a question or idea for the board is one tap away instead of buried in a guide.',
           'Finnish news on Listen now says “Mitä täällä tapahtuu?”, and the open-doors post has a proper cover; a new post invites governing members.',

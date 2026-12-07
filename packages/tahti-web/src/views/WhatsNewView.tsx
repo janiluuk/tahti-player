@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { SparklesIcon } from 'lucide-react';
 import { useState } from 'react';
 
-import { useTranslation } from '@tahti-player/i18n';
+import { toBcp47, useTranslation, type TFunction } from '@tahti-player/i18n';
 import { Button, cn, Dialog, ViewShell } from '@tahti-player/ui';
 
 import { ListingDate } from '../components/ListingDate';
@@ -13,6 +13,22 @@ import {
   type ReleaseNote,
   type ReleaseNoteSection,
 } from '../content/releaseNotes';
+import { currentLocale } from '../lib/locale';
+import { formatReleasePeriod } from '../lib/releasePeriod';
+
+function periodLabel(note: ReleaseNote, t: TFunction<'web'>): string {
+  const period = formatReleasePeriod(note.period, toBcp47(currentLocale()));
+  if (!period) {
+    return note.period;
+  }
+  return period.kind === 'upTo'
+    ? t('settingsWhatsNew.upTo', { date: period.text })
+    : period.text;
+}
+
+function isPast(date: string): boolean {
+  return new Date(`${date}T00:00:00`).getTime() <= Date.now();
+}
 
 /** How many highlight bullets to show on the timeline before “Read full update”. */
 const PREVIEW_HIGHLIGHT_LIMIT = 4;
@@ -107,13 +123,15 @@ function ReleaseEntry({
       <div className="my-4 flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <span className="text-foreground-secondary text-xs font-medium">
-            {note.period}
+            {periodLabel(note, t)}
             {note.version ? ` · v${note.version}` : ''}
           </span>
-          <ListingDate
-            value={note.date}
-            className="text-foreground-secondary text-xs"
-          />
+          {isPast(note.date) ? (
+            <ListingDate
+              value={note.date}
+              className="text-foreground-secondary text-xs"
+            />
+          ) : null}
         </div>
         <div className="border-border bg-background-secondary shadow-shadow flex-1 overflow-hidden rounded-md border-(length:--border-width)">
           {truncated ? (
@@ -123,7 +141,7 @@ function ReleaseEntry({
               className="hover:bg-background-secondary/80 block w-full rounded-none p-3 text-left whitespace-normal active:scale-100 sm:p-4"
               onClick={() => onOpenFull(note)}
               aria-label={t('settingsWhatsNew.readFullFor', {
-                period: note.period,
+                period: periodLabel(note, t),
               })}
             >
               <SectionList
@@ -185,10 +203,10 @@ export function WhatsNewPanel() {
       >
         {fullNote ? (
           <>
-            <Dialog.Title>{fullNote.period}</Dialog.Title>
+            <Dialog.Title>{periodLabel(fullNote, t)}</Dialog.Title>
             <Dialog.Description>
               {fullNote.version
-                ? t('settingsWhatsNew.aroundVersion', {
+                ? t('settingsWhatsNew.webVersion', {
                     version: fullNote.version,
                   })
                 : t('settingsWhatsNew.fullUpdate')}

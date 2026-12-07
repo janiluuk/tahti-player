@@ -133,3 +133,16 @@ export const NothingBookedBookAShow: Story = {
     await findDialog(canvasElement, 'Tahti Radio schedule');
   },
 };
+
+/** Old radio-widget deep link still opens the schedule once (the flag is
+ * then cleared in-app so Programming remounts cannot loop the modal). */
+export const CalendarDeepLinkOnce: Story = {
+  name: 'calendar=true opens the schedule once',
+  decorators: [
+    withTahtiRouter('/channel/tahti-radio?view=channel&calendar=true'),
+  ],
+  parameters: { mockData: mockData({ radioSlots: () => [] }) },
+  play: async ({ canvasElement }) => {
+    await findDialog(canvasElement, 'Tahti Radio schedule');
+  },
+};

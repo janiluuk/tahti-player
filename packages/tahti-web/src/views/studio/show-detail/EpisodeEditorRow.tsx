@@ -161,7 +161,7 @@ export function EpisodeEditorRow({
           </div>
           <div>
             <p className="text-foreground-secondary text-xs uppercase">
-              {t('episodeEditor.audio')}
+              {t('studio:episodeEditor.audio')}
             </p>
             <p className="mt-1 text-sm font-medium">
               {episode.soundId

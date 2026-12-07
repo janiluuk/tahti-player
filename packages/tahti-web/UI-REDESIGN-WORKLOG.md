@@ -1,3 +1,11 @@
+## 2026-12-07 — Join Listener/Artist tabs + field errors (0.0.573)
+
+Join again offers Listener and Artist as segmented tabs (same short email +
+passwords form; artist name/handle/channel stay in Studio). Validation and API
+field errors sit on the field in `text-accent-red-strong` / Input error chrome;
+the secondary “before you can create…” dump is gone. No API shape change —
+register still creates no channel; artist tab uses `persistPendingArtistKind`.
+
 ## 2026-12-07 — Community chat polish (0.0.572)
 
 Yhteisökeskustelu room label Tahti - Yleinen; empty copy “Aika hiljaista
@@ -12,6 +20,13 @@ ImportWizard source logos + Google Drive; Tracks stats pills; link page
 full-width + CoverAmbience; notifications menu time + discard X; toast
 close X; notification cover thumbs (imageUrl when API sends it); radio
 widget compact tracks + fullscreen-parity viz menu. Storybook 4×/chunk 45.
+
+## 2026-12-07 — Radio channel calendar loop (0.0.567)
+
+Open channel on the radio widget goes to `/channel/<slug>?view=channel`
+(no `calendar=true`). Landing with `calendar=true` still opens the schedule
+once, then clears that query so Programming remounts cannot reopen the modal
+and stall the channel page / playback.
 
 ## 2026-12-07 — Community chat polish (0.0.567)
 
