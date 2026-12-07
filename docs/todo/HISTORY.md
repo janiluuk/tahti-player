@@ -1,3 +1,12 @@
+## 2026-12-07 — Join Listener/Artist tabs + field errors (fold)
+
+From `signup-listener-artist-tabs.md` (0.0.573). Join has Listener | Artist
+segmented tabs (same email + passwords; artist name/handle/channel deferred
+to Studio). Field-level validation and API errors use Input error /
+`text-accent-red-strong`; the secondary create-account dump is gone. No API
+change — register still creates no channel; artist tab uses
+`persistPendingArtistKind`. DECISIONS 2026-12-07 supersedes email-only Join.
+
 ## 2026-12-07 — Radio channel calendar loop (fold)
 
 From `radio-channel-calendar-loop.md` (0.0.567). Open channel on the radio

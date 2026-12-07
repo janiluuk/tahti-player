@@ -116,7 +116,7 @@ export const OAuthEmailInUse: Story = {
   },
 };
 
-/** Join is email + passwords; mismatched confirm stays disabled. */
+/** Join is Listener/Artist tabs + email/passwords; field errors sit on the field. */
 export const Join: Story = {
   decorators: [withLocale('en_US'), withAuthModal('join')],
   play: async ({ canvasElement }) => {
@@ -124,29 +124,98 @@ export const Join: Story = {
     await expect(
       dialog.getByText('Create an account with your email, then confirm it.'),
     ).toBeVisible();
+    await expect(
+      dialog.getByRole('tablist', { name: 'Account type' }),
+    ).toBeVisible();
+    await expect(dialog.getByRole('tab', { name: 'Listener' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
     const create = dialog.getByRole('button', { name: 'Create account' });
-    await expect(create).toBeDisabled();
+    await expect(create).toBeEnabled();
     await expect(dialog.queryByLabelText('Artist name')).toBeNull();
     await expect(
       dialog.queryByRole('heading', { name: 'Password' }),
     ).toBeNull();
 
+    await userEvent.click(create);
+    await expect(dialog.getByText('Enter your email.')).toBeVisible();
+    await expect(dialog.getByText('Enter a password.')).toBeVisible();
+
     await userEvent.type(dialog.getByLabelText('Email'), 'band@example.com');
     await userEvent.type(dialog.getByLabelText('Password'), 'Secret-pass1');
     await userEvent.type(dialog.getByLabelText('Confirm password'), 'other');
     await expect(dialog.getByText('Passwords do not match.')).toBeVisible();
-    await expect(create).toBeDisabled();
 
     await userEvent.clear(dialog.getByLabelText('Confirm password'));
     await userEvent.type(
       dialog.getByLabelText('Confirm password'),
       'Secret-pass1',
     );
-    await waitFor(() => expect(create).toBeEnabled());
+    await waitFor(() =>
+      expect(dialog.queryByText('Passwords do not match.')).toBeNull(),
+    );
   },
 };
 
-/** Finnish Join copy matches the listener-default flow after #2278. */
+/** Artist tab stays short — channel and name wait for Studio. */
+export const JoinAsArtist: Story = {
+  decorators: [
+    withLocale('en_US'),
+    (Story) => {
+      useAuthStore.setState({
+        user: null,
+        hydrated: true,
+        loading: false,
+        error: null,
+        errorCode: null,
+        fieldErrors: null,
+        totpChallengeId: null,
+      });
+      useAuthModalStore.setState({
+        isOpen: true,
+        mode: 'join',
+        oauthError: null,
+        joinKind: 'SINGLE',
+      });
+      return <Story />;
+    },
+  ],
+  play: async ({ canvasElement }) => {
+    const dialog = await findDialog(canvasElement, /Join/);
+    await expect(dialog.getByRole('tab', { name: 'Artist' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await expect(
+      dialog.getByText(/set your artist name, handle and channel in Studio/i),
+    ).toBeVisible();
+    await expect(dialog.queryByLabelText('Artist name')).toBeNull();
+    await expect(dialog.queryByLabelText('Handle')).toBeNull();
+  },
+};
+
+/** API field errors land on the matching control in red, not a footer dump.
+ * Seed after open — AuthDialog clears store errors when the modal mounts. */
+export const JoinFieldErrors: Story = {
+  decorators: [withLocale('en_US'), withAuthModal('join')],
+  play: async ({ canvasElement }) => {
+    const dialog = await findDialog(canvasElement, /Join/);
+    useAuthStore.setState({
+      fieldErrors: {
+        email: 'email is already taken',
+      },
+    });
+    await expect(
+      await dialog.findByLabelText('Email'),
+    ).toHaveAccessibleErrorMessage(/An account with this email already exists/);
+    await expect(
+      dialog.queryByText(/Before you can create the account/),
+    ).toBeNull();
+  },
+};
+
+/** Finnish Join copy matches the Listener/Artist tab flow. */
 export const JoinFinnish: Story = {
   decorators: [withLocale('fi_FI'), withAuthModal('join')],
   play: async ({ canvasElement }) => {
@@ -154,8 +223,10 @@ export const JoinFinnish: Story = {
     await expect(
       dialog.getByText('Luo tili sähköpostilla ja vahvista se.'),
     ).toBeVisible();
+    await expect(dialog.getByRole('tab', { name: 'Kuuntelija' })).toBeVisible();
+    await expect(dialog.getByRole('tab', { name: 'Artisti' })).toBeVisible();
     const create = dialog.getByRole('button', { name: 'Luo tili' });
-    await expect(create).toBeDisabled();
+    await expect(create).toBeEnabled();
     await expect(dialog.queryByLabelText('Artistinimi')).toBeNull();
 
     await userEvent.type(
@@ -165,14 +236,15 @@ export const JoinFinnish: Story = {
     await userEvent.type(dialog.getByLabelText('Salasana'), 'Secret-pass1');
     await userEvent.type(dialog.getByLabelText('Vahvista salasana'), 'other');
     await expect(dialog.getByText('Salasanat eivät täsmää.')).toBeVisible();
-    await expect(create).toBeDisabled();
 
     await userEvent.clear(dialog.getByLabelText('Vahvista salasana'));
     await userEvent.type(
       dialog.getByLabelText('Vahvista salasana'),
       'Secret-pass1',
     );
-    await waitFor(() => expect(create).toBeEnabled());
+    await waitFor(() =>
+      expect(dialog.queryByText('Salasanat eivät täsmää.')).toBeNull(),
+    );
     await i18n.changeLanguage('en_US');
   },
 };

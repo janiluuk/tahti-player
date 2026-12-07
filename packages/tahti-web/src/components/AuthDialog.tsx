@@ -14,6 +14,7 @@ import {
   Dialog,
   InlineError,
   Input,
+  Tabs,
 } from '@tahti-player/ui';
 
 import type { RegisterField } from '../api/client';
@@ -23,6 +24,7 @@ import { passwordProblem, passwordRulesHint } from '../lib/passwordRules';
 import {
   persistListenerSignup,
   persistPendingArtistKind,
+  type ArtistKind,
 } from '../lib/pendingArtistKind';
 import {
   clearPendingSignupLogin,
@@ -30,15 +32,16 @@ import {
 } from '../lib/pendingSignupLogin';
 import { signupIdentityFromEmail } from '../lib/signupIdentityFromEmail';
 import { useHcaptcha } from '../lib/useHcaptcha';
-import { useAuthModalStore } from '../stores/authModalStore';
+import {
+  useAuthModalStore,
+  type JoinAccountKind,
+} from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
 import { OAuthSignInButtons } from './OAuthSignInButtons';
 import { ResendVerification } from './ResendVerification';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const VERIFY_POLL_MS = 2500;
-
-const JOIN_BLOCKER_ID = 'auth-dialog-join-blocker';
 
 function dropFieldError(field: RegisterField) {
   useAuthStore.setState((s) =>
@@ -50,6 +53,16 @@ function dropFieldError(field: RegisterField) {
 
 function AuthDialogError({ message }: { message: string }) {
   return <InlineError aria-live="polite">{message}</InlineError>;
+}
+
+function accountKindFromJoin(
+  joinKind: JoinAccountKind | null,
+): JoinAccountKind {
+  return joinKind ?? 'LISTENER';
+}
+
+function joinTabIndex(kind: JoinAccountKind): number {
+  return kind === 'LISTENER' ? 0 : 1;
 }
 
 export const AuthDialog: FC = () => {
@@ -79,6 +92,7 @@ export const AuthDialog: FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [accountKind, setAccountKind] = useState<JoinAccountKind>('LISTENER');
   const [captchaMissing, setCaptchaMissing] = useState(false);
   const [totpCode, setTotpCode] = useState('');
   const [registrationSuccessEmail, setRegistrationSuccessEmail] = useState<
@@ -115,7 +129,8 @@ export const AuthDialog: FC = () => {
     setConfirmPassword('');
     setAttempted(false);
     setCaptchaMissing(false);
-  }, [isOpen, mode, clearError]);
+    setAccountKind(accountKindFromJoin(joinKind));
+  }, [isOpen, mode, clearError, joinKind]);
 
   useEffect(() => {
     if (user && isOpen && !totpChallengeId && !registrationSuccessEmail) {
@@ -229,6 +244,11 @@ export const AuthDialog: FC = () => {
         ? t('auth.join')
         : t('auth.logIn');
 
+  const joinKindOptions: { id: 'LISTENER' | 'ARTIST'; label: string }[] = [
+    { id: 'LISTENER', label: t('auth.listener') },
+    { id: 'ARTIST', label: t('auth.artist') },
+  ];
+
   const apiFieldMessage = (field: RegisterField): string | null => {
     const message = fieldErrors?.[field];
     if (!message) {
@@ -254,10 +274,6 @@ export const AuthDialog: FC = () => {
       : t('auth.emailInvalid');
   const emailApiIssue = apiFieldMessage('email');
   const passwordApiIssue = apiFieldMessage('password');
-  const passwordIssue =
-    password.length > 0
-      ? passwordProblem(password)
-      : t('auth.passwordRequired');
   const confirmIssue = !confirmPassword
     ? t('auth.confirmPasswordRequired')
     : password !== confirmPassword
@@ -266,13 +282,34 @@ export const AuthDialog: FC = () => {
   const firstJoinIssue =
     emailIssue ??
     emailApiIssue ??
-    passwordProblem(password) ??
+    (password.length > 0
+      ? passwordProblem(password)
+      : t('auth.passwordRequired')) ??
     passwordApiIssue ??
     confirmIssue;
   const joinReady = !firstJoinIssue;
-  const joinTouched = Boolean(email || password || confirmPassword);
-  const joinBlocker =
-    joinTouched && !loading && firstJoinIssue ? firstJoinIssue : null;
+  const emailFieldError =
+    emailApiIssue ??
+    (trimmedEmail ? emailIssue : attempted ? t('auth.emailRequired') : null);
+  const passwordFieldError =
+    passwordApiIssue ??
+    (password.length > 0
+      ? passwordProblem(password)
+      : attempted
+        ? t('auth.passwordRequired')
+        : null);
+  const confirmFieldError =
+    (attempted || confirmPassword.length > 0) && confirmIssue
+      ? confirmIssue
+      : null;
+
+  const selectJoinTab = (index: number) => {
+    if (index === 0) {
+      setAccountKind('LISTENER');
+      return;
+    }
+    setAccountKind(accountKind === 'COLLECTIVE' ? 'COLLECTIVE' : 'SINGLE');
+  };
 
   if (registrationSuccessEmail) {
     return (
@@ -491,13 +528,13 @@ export const AuthDialog: FC = () => {
                 displayName: identity.displayName,
                 ...(hcaptchaToken ? { hcaptchaToken } : {}),
               });
-              if (joinKind === 'SINGLE' || joinKind === 'COLLECTIVE') {
-                persistPendingArtistKind(joinKind);
-              } else {
+              if (accountKind === 'LISTENER') {
                 persistListenerSignup({
                   email: trimmedEmail,
                   username: identity.username,
                 });
+              } else {
+                persistPendingArtistKind(accountKind as ArtistKind);
               }
               persistPendingSignupLogin({
                 email: trimmedEmail,
@@ -512,6 +549,26 @@ export const AuthDialog: FC = () => {
             });
           }}
         >
+          <div className="flex flex-col gap-1.5">
+            <Tabs.Root
+              variant="segmented"
+              selectedIndex={joinTabIndex(accountKind)}
+              onChange={selectJoinTab}
+              listClassName="w-full"
+              tabClassName="flex-1 justify-center"
+            >
+              <Tabs.List aria-label={t('auth.accountType')} className="w-full">
+                {joinKindOptions.map((option) => (
+                  <Tabs.Tab key={option.id}>{option.label}</Tabs.Tab>
+                ))}
+              </Tabs.List>
+            </Tabs.Root>
+            <p className="text-foreground-secondary text-xs">
+              {accountKind === 'LISTENER'
+                ? t('auth.joinListenerHint')
+                : t('auth.joinArtistHint')}
+            </p>
+          </div>
           <Input
             inputMode="email"
             autoCapitalize="none"
@@ -524,10 +581,7 @@ export const AuthDialog: FC = () => {
               dropFieldError('email');
             }}
             autoComplete="email"
-            error={
-              (attempted && emailIssue ? emailIssue : emailApiIssue) ??
-              undefined
-            }
+            error={emailFieldError ?? undefined}
           />
           <Input
             label={t('auth.password')}
@@ -537,16 +591,8 @@ export const AuthDialog: FC = () => {
               setPassword(e.target.value);
               dropFieldError('password');
             }}
-            description={
-              attempted && passwordIssue ? undefined : passwordRulesHint()
-            }
-            error={
-              attempted && passwordIssue
-                ? passwordIssue
-                : password.length > 0 && passwordProblem(password)
-                  ? passwordProblem(password)!
-                  : (passwordApiIssue ?? undefined)
-            }
+            description={passwordFieldError ? undefined : passwordRulesHint()}
+            error={passwordFieldError ?? undefined}
             autoComplete="new-password"
           />
           <Input
@@ -554,11 +600,7 @@ export const AuthDialog: FC = () => {
             variant="password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            error={
-              (attempted || confirmPassword.length > 0) && confirmIssue
-                ? confirmIssue
-                : undefined
-            }
+            error={confirmFieldError ?? undefined}
             autoComplete="new-password"
           />
 
@@ -590,28 +632,14 @@ export const AuthDialog: FC = () => {
             </Link>
             {t('auth.joinTermsTrail')}
           </p>
-          <div className="flex flex-col gap-1">
-            {joinBlocker ? (
-              <p
-                id={JOIN_BLOCKER_ID}
-                className="text-foreground-secondary self-end text-right text-xs"
-              >
-                {t('auth.createAccountNeeds', { reason: joinBlocker })}
-              </p>
-            ) : null}
-            <Dialog.Actions>
-              <Button variant="text" size="sm" onClick={() => setMode('login')}>
-                {t('auth.logIn')}
-              </Button>
-              <Button
-                type="submit"
-                disabled={loading || !joinReady}
-                aria-describedby={joinBlocker ? JOIN_BLOCKER_ID : undefined}
-              >
-                {loading ? t('auth.creating') : t('auth.createAccount')}
-              </Button>
-            </Dialog.Actions>
-          </div>
+          <Dialog.Actions>
+            <Button variant="text" size="sm" onClick={() => setMode('login')}>
+              {t('auth.logIn')}
+            </Button>
+            <Button type="submit" disabled={loading}>
+              {loading ? t('auth.creating') : t('auth.createAccount')}
+            </Button>
+          </Dialog.Actions>
         </form>
       )}
     </Dialog.Root>

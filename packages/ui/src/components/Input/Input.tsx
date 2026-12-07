@@ -283,7 +283,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           id={errorId}
           role="alert"
           aria-live="polite"
-          className="text-accent-red-strong text-xs select-none"
+          className="text-accent-red-strong text-sm select-none"
         >
           {error}
         </p>

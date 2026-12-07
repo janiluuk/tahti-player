@@ -27,8 +27,10 @@ test('registration asks for email and matching passwords', async ({ page }) => {
   await expect(page.getByLabel('Email')).toBeVisible();
   await expect(page.getByLabel('Artist name')).toHaveCount(0);
   await expect(
-    page.getByRole('radiogroup', { name: 'Account type' }),
-  ).toHaveCount(0);
+    page.getByRole('tablist', { name: 'Account type' }),
+  ).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Listener' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Artist' })).toBeVisible();
   await expect(page.getByLabel('Verification token')).toHaveCount(0);
   await page.getByLabel('Email').fill('new-artist@tahti.live');
   await page.getByLabel('Password', { exact: true }).fill('Secure-Passw0rd');
@@ -38,7 +40,7 @@ test('registration asks for email and matching passwords', async ({ page }) => {
   ).toBeVisible();
   await expect(
     page.getByRole('button', { name: 'Create account' }),
-  ).toBeDisabled();
+  ).toBeEnabled();
 
   await page.getByLabel('Confirm password').fill('Secure-Passw0rd');
   await expect(

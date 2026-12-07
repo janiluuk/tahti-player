@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.574',
+    version: '0.0.575',
     sections: [
       {
         id: 'listen',
@@ -61,6 +61,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'Join lets you pick Listener or Artist on the signup form, and any problem with an email or password shows next to that field in red — artist name and channel still wait for Studio after you confirm your email.',
           'Last.fm and ListenBrainz setup opens a clear step-by-step dialog with links straight to the right Last.fm and ListenBrainz pages, so connecting scrobbling takes a minute.',
           'With Match system on, the Light / Dark switch greys out, so it is clear the app follows your device.',
           'What’s new shows each cycle as written-out dates in your language and says which web version it shipped in.',

@@ -98,7 +98,7 @@ exports[`Input > (Snapshot) renders with error and no description 1`] = `
   />
   <p
     aria-live="polite"
-    class="text-accent-red-strong text-xs select-none"
+    class="text-accent-red-strong text-sm select-none"
     id="input-username-error-error"
     role="alert"
   >

@@ -46,7 +46,7 @@ test('a new account can complete registration and immediately log in with it', a
   await waitForRegistrationSignIn(page);
 });
 
-test('registration edge case: mismatched passwords keep the submit button disabled', async ({
+test('registration edge case: mismatched passwords show an error on the confirm field', async ({
   page,
 }) => {
   await page.goto('/join');
@@ -55,8 +55,11 @@ test('registration edge case: mismatched passwords keep the submit button disabl
   await page.getByLabel('Confirm password').fill('Other-Passw0rd');
 
   await expect(
+    page.getByText('Passwords do not match.', { exact: true }),
+  ).toBeVisible();
+  await expect(
     page.getByRole('button', { name: 'Create account' }),
-  ).toBeDisabled();
+  ).toBeEnabled();
 });
 
 test('governance: a signed-out visitor is prompted to log in, not shown motions', async ({
