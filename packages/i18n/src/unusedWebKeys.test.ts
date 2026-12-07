@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -8,6 +9,7 @@ import {
   findUnusedWebKeys,
   listStudioKeyUsesOutsideStudio,
   reportUnusedWebKeys,
+  STUDIO_SURFACE_FILES,
 } from '../scripts/unusedWebKeys.mjs';
 
 describe('findUnusedWebKeys', () => {
@@ -103,6 +105,20 @@ describe('studio namespace guards', () => {
   it('keeps studio: keys inside the Studio source dirs, whose routes load the namespace', () => {
     const repoRoot = join(__dirname, '../../..');
     expect(listStudioKeyUsesOutsideStudio(repoRoot)).toEqual([]);
+  });
+
+  it('lists only files that exist and still use studio: keys', () => {
+    const repoRoot = join(__dirname, '../../..');
+    const stale = [...STUDIO_SURFACE_FILES].filter((path) => {
+      try {
+        return !/['"`]studio:[A-Za-z0-9_]+\./.test(
+          readFileSync(join(repoRoot, path), 'utf8'),
+        );
+      } catch {
+        return true;
+      }
+    });
+    expect(stale).toEqual([]);
   });
 
   it('leaves no studio.* key without a reference', () => {
