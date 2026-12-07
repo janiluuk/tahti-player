@@ -61,6 +61,7 @@ pnpm tahti-ops check ci-master              # last 10 master CI runs, failing jo
 pnpm tahti-ops check prod-readiness         # one report: minio-cors/dr, APP_URL apex, hCaptcha, CSRF, DKIM
 pnpm tahti-ops check mail-dns               # DKIM CNAME targets (Mailgun vs apex SPF); DNS fix is owner
 pnpm tahti-ops content beta-cleanup         # list test-release candidates to unpublish (dry-run only)
+pnpm tahti-ops content vary-beta-pages     # distinct layouts, preset covers + avatars for beta artists (--apply writes)
 
 # one-time production initialization
 pnpm tahti-ops init secrets
@@ -174,6 +175,7 @@ Progress lines go to stderr (`→` / `✓` / `✗`); script stdout is unchanged.
 | `recover-stuck-sound-transcodes.sh` | `pnpm tahti-ops recover transcodes` |
 | `peaks-gap-audit.mjs` | `pnpm tahti-ops recover peaks` |
 | `trim-bullmq-backlog.sh` | `pnpm tahti-ops recover bullmq` |
+| `vary-beta-artist-pages.sh` | `pnpm tahti-ops content vary-beta-pages` |
 | `redeploy-media-workers.sh` | `pnpm tahti-ops recover media` |
 | (all three deploys) | `pnpm tahti-ops deploy all` (= `pnpm deploy:prod`) |
 | `scripts/build-and-run-player.sh`, `pnpm player:build:run`, `pnpm build:linux:run` | `pnpm tahti-ops desktop run` (= `pnpm desktop`) |

@@ -35,6 +35,7 @@ const SCRIPTS = [
   'assert-app-url-apex.sh',
   'trim-bullmq-backlog.sh',
   'redeploy-media-workers.sh',
+  'vary-beta-artist-pages.sh',
 ];
 
 /** Every wrapper, its dry-run line(s), and the script it must resolve. */
@@ -106,6 +107,11 @@ const DRY_RUNS: [string[], string[]][] = [
     ],
   ],
   [['recover', 'bullmq'], ['dry-run: recover bullmq']],
+  [['content', 'vary-beta-pages'], ['dry-run: content vary-beta-pages']],
+  [
+    ['content', 'vary-beta-pages', '--apply'],
+    ['dry-run: content vary-beta-pages --apply'],
+  ],
   [
     ['recover', 'media', '--skip-transcode'],
     ['dry-run: recover media --skip-transcode'],
