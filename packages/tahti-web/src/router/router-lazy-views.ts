@@ -287,6 +287,10 @@ export const StudioFansView = lazyRouteComponent(
   () => withStudioStrings(import('../views/studio/StudioFansView')),
   'StudioFansView',
 );
+export const StudioCommentsView = lazyRouteComponent(
+  () => withStudioStrings(import('../views/studio/StudioCommentsView')),
+  'StudioCommentsView',
+);
 export const StudioAppealsView = lazyRouteComponent(
   () => withStudioStrings(import('../views/studio/StudioAppealsView')),
   'StudioAppealsView',

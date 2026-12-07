@@ -1,6 +1,6 @@
 # Studio: unified section header
 
-**Status:** open
+**Status:** blocked
 
 Listen, Discover and Library now open with the same header: a visible page
 title (with actions on the right), then the section tabs, then content.

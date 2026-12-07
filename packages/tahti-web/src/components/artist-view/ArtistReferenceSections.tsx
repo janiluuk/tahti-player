@@ -293,10 +293,7 @@ export function ArtistPlaylistsGrid({
               className="w-full"
               title={collection.name}
               subtitle={[
-                `${collection.itemCount} item${collection.itemCount === 1 ? '' : 's'}`,
-                collection.type
-                  ? `${collection.type.charAt(0)}${collection.type.slice(1).toLowerCase()}`
-                  : null,
+                t('library.collectionItems', { count: collection.itemCount }),
                 collection.isFeatured ? webT()('strings50n.featured') : null,
               ]
                 .filter(Boolean)

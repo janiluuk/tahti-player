@@ -9,7 +9,7 @@ import {
 } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button, Textarea } from '@tahti-player/ui';
+import { Button, Textarea, Toggle } from '@tahti-player/ui';
 
 export const MAX_COMMENT_LENGTH = 2000;
 
@@ -26,6 +26,9 @@ export const CommentComposer = forwardRef<
     ariaLabel: string;
     placeholder: string;
     'data-testid'?: string;
+    /** Offers "Question for the artist"; the comment then shows first in
+     * the artist's Studio inbox. */
+    question?: { checked: boolean; onChange: (checked: boolean) => void };
   }
 >(function CommentComposer(
   {
@@ -36,6 +39,7 @@ export const CommentComposer = forwardRef<
     ariaLabel,
     placeholder,
     'data-testid': testId,
+    question,
   },
   ref,
 ) {
@@ -104,7 +108,16 @@ export const CommentComposer = forwardRef<
         onChange={(event) => onChange(event.target.value)}
         className="w-full min-w-0"
       />
-      <div className="flex justify-end gap-2">
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        {question ? (
+          <Toggle
+            className="mr-auto"
+            checked={question.checked}
+            onChange={question.onChange}
+            label={t('commentThreads.askArtist')}
+            showLabel
+          />
+        ) : null}
         <Button
           type="button"
           size="sm"

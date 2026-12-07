@@ -3825,5 +3825,28 @@
   },
   "embedTrackRowText": {
     "embed": "Embed"
+  },
+  "studioComments": {
+    "title": "Comments & questions",
+    "subtitle": "What listeners wrote on your tracks, channel and events. Questions you have not answered come first.",
+    "cardDescription": "Read new comments and answer questions in a thread.",
+    "unreadBadge": "{{count}} new",
+    "question": "Question",
+    "new": "New",
+    "on": "on",
+    "reply": "Reply",
+    "replyLabel": "Reply to {{name}}",
+    "replyPlaceholder": "Write your answer — it shows under their comment",
+    "sendReply": "Send reply",
+    "cancel": "Cancel",
+    "filterLabel": "Show",
+    "filters": {
+      "all": "All",
+      "questions": "Questions",
+      "unanswered": "Not answered"
+    },
+    "loadError": "Could not load comments",
+    "emptyTitle": "Nothing here yet",
+    "emptyDescription": "When someone comments on your music or asks you something, it shows up here."
   }
 }

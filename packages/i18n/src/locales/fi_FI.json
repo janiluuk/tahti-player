@@ -10232,6 +10232,11 @@
       "lastPlayed": "Viimeksi soitettu",
       "added": "Lisätty",
       "bpmSourceHint": "Oma korjauksesi, muuten tiedoston tagi, muuten arvio"
+    },
+    "commentThreads": {
+      "question": "Kysymys",
+      "replies": "Vastaukset",
+      "askArtist": "Kysymys artistille"
     }
   },
   "studioEditor": {

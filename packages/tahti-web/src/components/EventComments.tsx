@@ -7,6 +7,7 @@ import { Button } from '@tahti-player/ui';
 import { deleteComment } from '../api/comments';
 import { fetchEventComments, postEventComment } from '../api/event-comments';
 import type { TrackComment } from '../api/types';
+import { threadComments } from '../lib/commentThreads';
 import { toastWithUndo } from '../lib/undoToast';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
@@ -28,6 +29,7 @@ export function EventComments({
   const [enabled, setEnabled] = useState(false);
   const [body, setBody] = useState('');
   const [posting, setPosting] = useState(false);
+  const [asking, setAsking] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
   const composerRef = useRef<CommentComposerHandle>(null);
@@ -58,7 +60,9 @@ export function EventComments({
       return;
     }
     setPosting(true);
-    const result = await postEventComment(eventId, trimmed);
+    const result = await postEventComment(eventId, trimmed, {
+      isQuestion: asking,
+    });
     setPosting(false);
     if (!result.ok) {
       toast.error(result.error);
@@ -67,6 +71,7 @@ export function EventComments({
     const created = result.data;
     setComments((current) => [...(current ?? []), created]);
     setBody('');
+    setAsking(false);
     toastWithUndo(t('eventComments.commentPosted'), {
       undo: () => deleteComment(created.id),
       undoneMessage: t('eventComments.commentRemoved'),
@@ -111,10 +116,11 @@ export function EventComments({
         </p>
       ) : (
         <ul className="flex flex-col gap-4" data-testid="event-comments-list">
-          {comments.map((comment) => (
+          {threadComments(comments).map(({ comment, replies }) => (
             <CommentItem
               key={comment.id}
               comment={comment}
+              replies={replies}
               onDelete={
                 user && (isHost || comment.authorUsername === user.username)
                   ? () => setPendingDeleteId(comment.id)
@@ -138,6 +144,9 @@ export function EventComments({
           onChange={setBody}
           onSubmit={() => void submit()}
           posting={posting}
+          question={
+            isHost ? undefined : { checked: asking, onChange: setAsking }
+          }
           ariaLabel={t('eventComments.writeAria')}
           placeholder={t('eventComments.placeholder')}
           data-testid="event-comments-composer"

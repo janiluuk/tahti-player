@@ -330,6 +330,7 @@ export function isStudioFansGroup(current: string | undefined): boolean {
   return (
     pathname === '/studio/fans' ||
     pathname === '/studio/appeals' ||
+    pathname === '/studio/comments' ||
     pathname === '/studio/updates' ||
     pathname === '/studio/audience' ||
     pathname === '/studio/revenue' ||

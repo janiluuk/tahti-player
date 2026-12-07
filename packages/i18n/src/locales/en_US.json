@@ -10232,6 +10232,11 @@
       "lastPlayed": "Last played",
       "added": "Date added",
       "bpmSourceHint": "Your correction, else the file's tag, else an estimate"
+    },
+    "commentThreads": {
+      "question": "Question",
+      "replies": "Replies",
+      "askArtist": "Question for the artist"
     }
   },
   "studioEditor": {

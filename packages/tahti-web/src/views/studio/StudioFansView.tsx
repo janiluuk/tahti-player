@@ -2,6 +2,7 @@ import {
   BanknoteIcon,
   CircleHelpIcon,
   HeartIcon,
+  MessageCircleQuestionIcon,
   MessageSquareIcon,
   NewspaperIcon,
   SendIcon,
@@ -11,14 +12,32 @@ import {
 import { useTranslation } from '@tahti-player/i18n';
 import { HubCards, ViewShell, type HubCardItem } from '@tahti-player/ui';
 
+import { fetchCommentInbox } from '../../api/comment-inbox';
 import { renderHubLink } from '../../components/HubLink';
 import { StudioGate } from '../../components/StudioGate';
+import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
 
 export function StudioFansView() {
   const { t } = useTranslation('studio');
   const { t: tWeb } = useTranslation(['web', 'studio']);
+  const { data: inbox } = useSnapshotFetch(
+    'studio-comment-inbox:all',
+    async () => apiResult(await fetchCommentInbox('all')),
+  );
+  const unread = inbox?.unreadCount ?? 0;
 
   const items: HubCardItem[] = [
+    {
+      id: 'comments',
+      href: '/studio/comments',
+      icon: MessageCircleQuestionIcon,
+      title: t('studioComments.title'),
+      description: t('studioComments.cardDescription'),
+      badge:
+        unread > 0
+          ? t('studioComments.unreadBadge', { count: unread })
+          : undefined,
+    },
     {
       id: 'posts',
       href: '/studio/updates',

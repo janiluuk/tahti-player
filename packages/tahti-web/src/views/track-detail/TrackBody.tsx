@@ -15,6 +15,7 @@ import { ReleaseTrackStemsList } from '../../components/ReleaseTrackStemsList';
 import { TrackAudience } from '../../components/TrackAudience';
 import { cn } from '../../lib/cn';
 import { commentAuthorAccent } from '../../lib/commentMarkers';
+import { threadComments } from '../../lib/commentThreads';
 import { placeholderArtworkUrl } from '../../lib/placeholderArt';
 import { formatDuration } from '../../lib/playableToTrack';
 import { soundIdFromPlayableId } from '../../lib/soundId';
@@ -49,13 +50,16 @@ export function TrackBody({
     commentsEnabled,
     commentBusy,
     submitComment,
+    isOwner,
   } = page;
   const openAuth = useAuthModalStore((s) => s.open);
   const composerRef = useRef<CommentComposerHandle>(null);
   const [draft, setDraft] = useState('');
+  const [asking, setAsking] = useState(false);
   const postDraft = async () => {
-    if (await submitComment(draft, { timed: false })) {
+    if (await submitComment(draft, { timed: false, isQuestion: asking })) {
       setDraft('');
+      setAsking(false);
     }
   };
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
@@ -145,8 +149,10 @@ export function TrackBody({
               {t('trackBody.comments')}
             </h2>
             {(() => {
-              const sideComments = comments.filter(
-                (comment) => parseTimedComment(comment.body).seconds == null,
+              const sideComments = threadComments(
+                comments.filter(
+                  (comment) => parseTimedComment(comment.body).seconds == null,
+                ),
               );
               if (sideComments.length === 0) {
                 return (
@@ -162,10 +168,11 @@ export function TrackBody({
               }
               return (
                 <ul className="flex flex-col gap-4">
-                  {sideComments.map((comment) => (
+                  {sideComments.map(({ comment, replies }) => (
                     <CommentItem
                       key={comment.id}
                       comment={comment}
+                      replies={replies}
                       text={parseTimedComment(comment.body).text}
                       accentColor={commentAuthorAccent(comment.authorUsername)}
                       onDelete={
@@ -187,6 +194,11 @@ export function TrackBody({
                   onChange={setDraft}
                   onSubmit={() => void postDraft()}
                   posting={commentBusy}
+                  question={
+                    isOwner
+                      ? undefined
+                      : { checked: asking, onChange: setAsking }
+                  }
                   ariaLabel={t('trackHeroStates.writeAComment')}
                   placeholder={t('uxFollowupsPages.trackCommentPlaceholder')}
                   data-testid="track-comments-composer"

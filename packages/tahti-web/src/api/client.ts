@@ -28,6 +28,7 @@ import {
   type FetchMeta,
 } from './mode';
 import { findMockPurchaseTier } from './purchase-tiers';
+import { RequestJsonError } from './request-json';
 import { withShareKey } from './share-key';
 import type {
   Announcement,
@@ -287,6 +288,7 @@ export async function postTrackComment(
   id: string,
   body: string,
   shareKey?: string,
+  options: { isQuestion?: boolean } = {},
 ): Promise<{ ok: true; data: TrackComment } | { ok: false; error: string }> {
   if (isForceMock()) {
     return {
@@ -298,13 +300,17 @@ export async function postTrackComment(
         authorDisplayName: 'You',
         authorAvatarUrl: null,
         createdAt: new Date().toISOString(),
+        isQuestion: options.isQuestion ?? false,
       },
     };
   }
   try {
     const { data } = await requestJson<TrackComment>(
       withShareKey(`/api/comments/track/${encodeURIComponent(id)}`, shareKey),
-      { method: 'POST', body: JSON.stringify({ body }) },
+      {
+        method: 'POST',
+        body: JSON.stringify({ body, isQuestion: options.isQuestion }),
+      },
     );
     return { ok: true, data };
   } catch (err) {
@@ -501,21 +507,28 @@ export async function fetchPlatformStatus(): Promise<{
     const data = await getJson<PlatformStatus>('/api/v1/status');
     return { data, meta: { source: 'api' } };
   } catch (err) {
-    // 503 still returns a body — try to parse via raw fetch if getJson threw
     try {
-      const res = await fetch(`${apiBase()}/api/v1/status`, {
-        credentials: 'include',
-        headers: { Accept: 'application/json' },
-      });
-      const data = (await res.json()) as PlatformStatus;
+      const { data, status } =
+        await requestJson<PlatformStatus>('/api/v1/status');
       return {
         data,
         meta: {
           source: 'api',
-          reason: res.ok ? undefined : `HTTP ${res.status}`,
+          reason: status === 200 ? undefined : `HTTP ${status}`,
         },
       };
-    } catch {
+    } catch (statusErr) {
+      if (
+        statusErr instanceof RequestJsonError &&
+        statusErr.body &&
+        typeof statusErr.body === 'object' &&
+        'status' in statusErr.body
+      ) {
+        return {
+          data: statusErr.body as PlatformStatus,
+          meta: { source: 'api', reason: `HTTP ${statusErr.status}` },
+        };
+      }
       return {
         data: {
           status: 'down',
