@@ -26,7 +26,7 @@ tahti hearthis import-embeds --content-type DJ_SET --wait 3600 --json
 
 - [x] Org localize preserve on main (`c72b09c1` keep DJ_SET when localizing)
 - [x] Live dry-run for yaniho (2026-12-06): 190 embeds would import; 37 Sets, 29 new, 8 already exist as collections (rerun with `--slug`)
-- [ ] Apply: embeds kicked off 2026-12-06 (183 importing, 1 not downloadable, 6 missing source url); Sets import stopped twice
+- [ ] Apply: 2026-12-07 check: 179 of 183 sets and 4 tracks are local audio now; 7 embeds left (4 DJ_SET, 3 TRACK incl. private Mute8 05), dry run says all 7 "would import". Apply failed: the token in `~/.config/tahti-import` is read-only ("This API token does not have write access"). Needs a yaniho write token, then `tahti hearthis import-embeds --wait 3600 --json`.
 - [ ] CLI: a collection run can exit 0 with no output mid-download (seen on `import-sets` and `collection`); find the unsettled promise
 - [x] CLI: long imports use `XDG_CONFIG_HOME=$HOME/.config/tahti-import` (token isolation)
 - [~] Rerun `/home/jani/workspace/hearthis-yaniho` `logs-run2` (2026-12-06 ~20:47): import-sets resumed after API/redis restore; temp `tahti-temp-transcode` on vimage draining localize/transcode while vimage7 is down (no route to 192.168.2.106)
