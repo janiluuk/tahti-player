@@ -27,8 +27,8 @@ Settled for this batch (see `docs/DECISIONS.md`): party heartbeats stay ignored 
 14. [x] `e2e-spa-listener-journey` — spa-roles e2e
 15. [x] `e2e-spa-artist-journey` — spa-roles e2e
 16. [x] `e2e-spa-admin-journey` — spa-roles e2e
-17. [ ] `e2e-screenshot-capture-spa` — follow-up
-18. [ ] `e2e-screenshot-atlas-html` — follow-up
+17. [x] `e2e-screenshot-capture-spa` — shipped next-30g
+18. [x] `e2e-screenshot-atlas-html` — shipped next-30g
 19. [x] `go-live-private-hls-tooltip`
 20. [ ] `backdrop-video-org-ship` — already largely shipped prior; leftover device check only
 21. [ ] `backdrop-video-player-ship` — same
@@ -50,7 +50,7 @@ Settled for this batch (see `docs/DECISIONS.md`): party heartbeats stay ignored 
 37. [x] `library-following-missing-stories`
 38. [x] `inpage-nav-orphan-retire`
 39. [x] `i18n-unused-keys-purge` — report clean
-40. [ ] `i18n-studio-namespace-split` — follow-up (M)
+40. [x] `i18n-studio-namespace-split` — shipped #2269 / next-40 / HISTORY
 41. [x] `ci-journey-timings-refresh` — refreshed 2026-12-05 (run 47464068929), see `next-40-batch-2026-12.md` item 1
 42. [x] `ci-isolate-false-shuffle-job` — `.github/workflows/vitest-shuffle.yml`
 43. [x] `snap-build-ci-green` — PR builds without store secrets
@@ -58,6 +58,6 @@ Settled for this batch (see `docs/DECISIONS.md`): party heartbeats stay ignored 
 45. [x] `seo-app-url-assert` — verified + `assert-app-url-apex.sh`
 46. [x] `leaked-restore-containers-guard` — cleaned prod leftovers; backup.sh + cleanup script
 47. [x] `discord-radio-audio-env-example`
-48. [ ] `vitest-shared-testcontext` — follow-up
-49. [ ] `openapi-zod-one-route` — follow-up
+48. [x] `vitest-shared-testcontext` — shipped in tahti-org next-30b (`withArtistApi`)
+49. [x] `openapi-zod-one-route` — shipped in tahti-org next-30b (`openApiBody` on posts + more)
 50. [x] `selects-rotation-replace-script` — dry-run script (1 curated / 5 ready)

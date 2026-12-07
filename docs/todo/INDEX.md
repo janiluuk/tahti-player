@@ -38,7 +38,6 @@ Split out of [next-50.md](next-50.md). One file per slice. The parent file stays
 | blocked | [embed-downloads-product-call.md](embed-downloads-product-call.md) | Decide whether an embed offers downloads |
 | open    | [fans-chat-live-verify.md](fans-chat-live-verify.md) | Verify Fans Chat on the hub after merge |
 | partial | [listener-world-map-compact.md](listener-world-map-compact.md) | Compact choropleth listener map; left: live Studio visual check |
-| partial | [seo-artist-track-search.md](seo-artist-track-search.md) | Client JSON-LD + track descriptions + nginx Googlebot; code shipped — left: deploy OG WebP/Twitter/JSON-LD + live curl QA |
 | partial | [admin-support-mail-inbox.md](admin-support-mail-inbox.md) | Mail tab + IMAP API + aliases in tree (code done); left: vimage6 aliases, SUPPORT_IMAP_* deploy, live reply check |
 
 ## Next 40 slices
@@ -86,16 +85,11 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [mobile-bottom-nav-readability.md](mobile-bottom-nav-readability.md) | Taller bar that grows by the gesture-bar inset, bigger labels/icons; left: check on a real Android phone |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
 | partial | [next-50o-batch-2026-12.md](next-50o-batch-2026-12.md) | Next 50o (2026-12-06): code-only leftovers — raw fetch, post-combine sweeps, Studio filters, journeys |
-| open    | [next-50-batch-2026-12.md](next-50-batch-2026-12.md) | New Next 50 engineering batch (2026-12): decisions, appeal, CI/e2e, media, ops scripts, retention |
-| open    | [seo-live-curl-checklist.md](seo-live-curl-checklist.md) | Post-deploy curl checklist for OG/JSON-LD on artist and track pages |
+| open    | [next-50-batch-2026-12.md](next-50-batch-2026-12.md) | New Next 50 engineering batch (2026-12): most map rows shipped; left: backdrop device checks |
 | partial | [next-50h-batch-2026-12.md](next-50h-batch-2026-12.md) | Next 50h (2026-12-06): finish partial leftovers — decisions folds, listen/discover i18n, ranks UI, e2e, android gates |
-| partial | [next-50k-batch-2026-12.md](next-50k-batch-2026-12.md) | Next 50k (2026-12-06): 50/50 map shipped (0.0.548); live/ops leftovers stay on INDEX leaves |
 | partial | [next-50m-batch-2026-12.md](next-50m-batch-2026-12.md) | Next 50m (2026-12-06): 50l carry + Android CI / tagless release; left: Android secrets (user), org rows, i18n residual move |
-| partial | [next-50j-batch-2026-12.md](next-50j-batch-2026-12.md) | Next 50j (2026-12-06): ~40/50 + CI fixes on #2302; leftovers carried to next-50k |
-| partial | [next-50i-batch-2026-12.md](next-50i-batch-2026-12.md) | Next 50i (2026-12-06): 50/50 map shipped (0.0.543); live/ops leftovers stay on INDEX leaves |
 | partial | [next-50e-batch-2026-12.md](next-50e-batch-2026-12.md) | Next 50e (2026-12-06), 41 of 50 shipped; live/ops leftovers (covers flag, CDN openresty, retention dry-run, grafana 502); decisions deferred in DECISIONS |
 | partial | [next-30g-batch-2026-12.md](next-30g-batch-2026-12.md) | Next 30g (2026-12-06): 29/30 — listen i18n beachhead + census ranks; left: Discover/Admin i18n split |
-| partial | [next-50f-batch-2026-12.md](next-50f-batch-2026-12.md) | Next 50f (2026-12-06): catalog/auth ships done; leftover decision rows deferred in DECISIONS / next-50i hygiene |
 | open    | [next-30d-batch-2026-12.md](next-30d-batch-2026-12.md) | Next 30d: private HLS prototype, image re-crop leftovers, MinIO asserts, live checks |
 | partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Playlist imports incl. Rekordbox master.db + virtualized facets shipped; left: release scroll check on hardware |
 | partial | [next-40-batch-2026-12.md](next-40-batch-2026-12.md) | Next 40 engineering batch (2026-12): 17 of 40 slices shipped (docs, scripts, ops wraps, org defaults, Studio i18n split); left: SPA e2e ports, OpenAPI/TestContext, retention worker |
