@@ -33,21 +33,24 @@ export function StudioSoundRowMenu({
   onTogglePin,
   onDelete,
 }: StudioSoundRowMenuProps) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const navigate = useNavigate();
   const masteringEnabled = useMasteringFeatureStore((state) => state.enabled);
   const pinned = isPinned(item);
 
   return (
     <TrackContextMenu>
-      <Tooltip content={t('studioSoundRowMenu.more')} side="top">
+      <Tooltip content={t('studio:studioSoundRowMenu.more')} side="top">
         <TrackContextMenu.Trigger>
           <Button
             size="icon-sm"
             variant="text"
-            aria-label={t('studioSoundRowMenuLabels.moreActionsForTitle', {
-              title: item.title,
-            })}
+            aria-label={t(
+              'studio:studioSoundRowMenuLabels.moreActionsForTitle',
+              {
+                title: item.title,
+              },
+            )}
           >
             <MoreHorizontalIcon size={16} aria-hidden />
           </Button>
@@ -68,13 +71,13 @@ export function StudioSoundRowMenu({
           }}
         >
           {pinned
-            ? t('studioSoundRowMenuStates.unpinFromPage')
-            : t('studioSoundRowMenuStates.pinToPage')}
+            ? t('studio:studioSoundRowMenuStates.unpinFromPage')
+            : t('studio:studioSoundRowMenuStates.pinToPage')}
         </TrackContextMenu.Action>
         {!hasEmbed ? (
           <TrackContextMenu.Submenu>
             <TrackContextMenu.Submenu.Trigger icon={<WrenchIcon size={16} />}>
-              {t('studioSoundRowMenu.audioTools')}
+              {t('studio:studioSoundRowMenu.audioTools')}
             </TrackContextMenu.Submenu.Trigger>
             <TrackContextMenu.Submenu.Content>
               <TrackContextMenu.Action
@@ -86,7 +89,7 @@ export function StudioSoundRowMenu({
                   })
                 }
               >
-                {t('studioSoundRowMenu.openInProEditor')}
+                {t('studio:studioSoundRowMenu.openInProEditor')}
               </TrackContextMenu.Action>
               {masteringEnabled ? (
                 <TrackContextMenu.Action
@@ -98,7 +101,7 @@ export function StudioSoundRowMenu({
                     })
                   }
                 >
-                  {t('studioSoundRowMenu.referenceMastering')}
+                  {t('studio:studioSoundRowMenu.referenceMastering')}
                 </TrackContextMenu.Action>
               ) : null}
             </TrackContextMenu.Submenu.Content>
@@ -108,7 +111,7 @@ export function StudioSoundRowMenu({
           icon={<Trash2Icon className="text-accent-red-strong" size={16} />}
           onClick={onDelete}
         >
-          {t('studioSoundRowMenu.delete')}
+          {t('studio:studioSoundRowMenu.delete')}
         </TrackContextMenu.Action>
       </TrackContextMenu.Content>
     </TrackContextMenu>

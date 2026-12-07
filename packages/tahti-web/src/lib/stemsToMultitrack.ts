@@ -7,7 +7,7 @@ async function fetchStemBlob(url: string): Promise<Blob> {
   const res = await fetch(url, { credentials: 'include' });
   if (!res.ok) {
     throw new Error(
-      i18n.t('web:stemsToMultitrack.downloadFailed', { status: res.status }),
+      i18n.t('studio:stemsToMultitrack.downloadFailed', { status: res.status }),
     );
   }
   return res.blob();
@@ -18,7 +18,7 @@ export async function sendStemFilesToMultitrack(
   files: StemFileRef[],
 ): Promise<{ ok: true; trackIds: string[] } | { ok: false; error: string }> {
   if (files.length === 0) {
-    return { ok: false, error: i18n.t('web:stemsToMultitrack.noFiles') };
+    return { ok: false, error: i18n.t('studio:stemsToMultitrack.noFiles') };
   }
   try {
     const loaded: Array<{ label: string; blob: Blob }> = [];
@@ -34,7 +34,7 @@ export async function sendStemFilesToMultitrack(
       error:
         err instanceof Error
           ? err.message
-          : i18n.t('web:stemsToMultitrack.loadFailed'),
+          : i18n.t('studio:stemsToMultitrack.loadFailed'),
     };
   }
 }

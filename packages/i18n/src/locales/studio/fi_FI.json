@@ -3016,7 +3016,8 @@
     "scheduled": "Ajoitettu",
     "source": "Lähde",
     "statistics": "Tilastot",
-    "status": "Tila"
+    "status": "Tila",
+    "audio": "Ääni"
   },
   "uxFollowupsStudio": {
     "homeBroadcastSubtitle": "Suora lähetys, aikataulu ja ohjelmat",
@@ -3076,14 +3077,24 @@
   },
   "takeMetamorphCurves": {
     "firstTake": "Ensimmäinen otto",
-    "secondTake": "Toinen otto"
+    "secondTake": "Toinen otto",
+    "linear": "Lineaarinen",
+    "equalPower": "Tasateho",
+    "sCurve": "S-käyrä"
   },
   "multistream": {
     "removeDescription": "Tämä poistaa tallennetun stream-avaimen.",
     "removeTitleNamed": "Poistetaanko {{name}}?"
   },
   "channelAnnouncementsPanel": {
-    "clipsBetweenPrograms": "Klipit ohjelmien välissä"
+    "clipsBetweenPrograms": "Klipit ohjelmien välissä",
+    "pageMusic": "Sivun musiikki",
+    "loadingPreview": "Ladataan esikatselua…",
+    "cancel": "Peruuta",
+    "managerTitle": "Anna kanavallesi oma ääni",
+    "managerDescription": "Lisää kanavatunnuksia, lyhyitä spiikkejä ja tiedotteita ja valitse, milloin ne soivat automaattiohjelmassa.",
+    "uploadAudio": "Lataa ääni",
+    "recordVoice": "Nauhoita spiikki"
   },
   "releaseTrackStems": {
     "playRole": "Soita {{role}}"
@@ -3135,5 +3146,684 @@
     "versions": "{{name}}: versiot",
     "added": "{{name}} lisätty.",
     "removed": "{{name}} poistettu."
+  },
+  "radioPlaylist": {
+    "automaticProgramme": "24/7-automaattiohjelma",
+    "onePlaceForEverythingThat": "Valitse, mitä kanavallasi soi silloin, kun et ole livessä.",
+    "programme": "Ohjelmisto",
+    "activeRotation": "Aktiivinen kierto",
+    "playlistSource": "Soittolistan lähde",
+    "chooseAPlaylistThenPublish": "Valitse soittolista ja julkaise sen arkistokappaleet kiertoon.",
+    "usePlaylist": "Käytä soittolistaa",
+    "create": "Luo",
+    "offlineProgrammeSettings": "Automaattiohjelman asetukset",
+    "keepTheRotationPredictableOr": "Valitse soitetaanko kappaleet järjestyksessä vai sekoitettuna ja mitä Tahti saa lisätä automaattisesti.",
+    "addTracksToActiveRotation": "Lisää kappaleita aktiiviseen kiertoon",
+    "appendKeepsTheCurrentRotation": "Lisää loppuun säilyttää nykyisen kierron ja lisää valitut kappaleet.",
+    "overwriteReplacesTheActiveRotation": "Korvaa vaihtaa aktiivisen kierron tähän valintaan.",
+    "cancel": "Peruuta",
+    "appendTracks": "Lisää loppuun",
+    "overwriteRotation": "Korvaa kierto",
+    "playlist": "Soittolista",
+    "editTracks": "Muokkaa kappaleita",
+    "createPlaylist": "Luo soittolista",
+    "playlistName": "Soittolistan nimi",
+    "rotationMode": "Kiertotila",
+    "autoAddUploads": "Lisää lataukset automaattisesti",
+    "addNewReadyUploadsTo": "Lisää uudet valmiit lataukset kiertoon automaattisesti",
+    "playClipsBetweenPrograms": "Soita klippejä ohjelmien välissä",
+    "includeActiveClipsFromThe": "Lisää käytössä olevat kanavatunnukset, spiikit ja tiedotteet ohjelmien väliin.",
+    "manageClips": "Hallitse klippejä",
+    "saveSettings": "Tallenna asetukset",
+    "linkedCollection": "24/7-radiosi soittaa aiemmin linkitettyä kokoelmaa ”{{name}}” ({{tracks}} kappaletta). Alla oleva kierto soi vasta, kun poistat linkin.",
+    "unlinkCollection": "Poista linkki ja soita tämä kierto",
+    "linkedCollectionCleared": "Linkki poistettu. 24/7-radiosi soittaa alla olevaa kiertoa."
+  },
+  "clipEditor": {
+    "editClip": "Muokkaa klippiä",
+    "offlineDemoProcessingIsSimulated": "Offline-demo: käsittely on simuloitu. Esikuuntelu soittaa alkuperäisen äänen.",
+    "trimPolishYourVoiceAnd": "Rajaa, viimeistele äänesi ja valitse, missä kohtaa 24/7-kiertoa se soi.",
+    "loadingAudio": "Ladataan ääntä…",
+    "retry": "Yritä uudelleen",
+    "original": "Alkuperäinen",
+    "processed": "Käsitelty",
+    "yourOriginalStaysUnchangedProcessed": "Alkuperäinen pysyy ennallaan. Käsitellyt klipit tallennetaan häviöttömänä WAV-tiedostona. Häviöllinen alkuperäinen ei parane muokkaamalla.",
+    "openOriginalAudio": "Avaa alkuperäinen ääni",
+    "chooseAValidStartAnd": "Valitse kelvollinen alku ja loppu alkuperäisen sisältä ja häivytykset, jotka mahtuvat valintaan (enintään 30 sekuntia kumpikin).",
+    "chooseAProgramCurrentlyIn": "Valitse ohjelma, joka on nyt kierrossasi.",
+    "close": "Sulje",
+    "saveInactive": "Tallenna ei-aktiivisena",
+    "saveAmpActivate": "Tallenna ja aktivoi",
+    "audio": "Ääni",
+    "clipTitle": "Klipin nimi",
+    "clipWaveform": "Klipin aaltomuoto",
+    "loopSelection": "Toista valinta silmukkana",
+    "voiceSound": "Äänen sävy",
+    "placement": "Sijoittelu",
+    "frequency": "Toistuvuus",
+    "program": "Ohjelma",
+    "chooseAProgram": "Valitse ohjelma",
+    "leaveTheClipEditor": "Poistutaanko klippieditorista?",
+    "unsavedTitleAndPlacementChanges": "Tallentamattomat nimen ja sijoittelun muutokset menetetään. Luotu esikuuntelu säilyy seuraavaa kertaa varten; lähetyksessä oleva klippi pysyy ennallaan.",
+    "leaveEditor": "Poistu editorista"
+  },
+  "clipEditorDialogBatch31": {
+    "removeRumble": "Poista jyminä",
+    "evenOutVoice": "Tasoita ääntä",
+    "softenS": "Pehmennä s-äänteitä",
+    "warmth": "Lämpö",
+    "clarity": "Selkeys",
+    "matchChannelVolume": "Sovita kanavan äänenvoimakkuuteen",
+    "presetOriginal": "Alkuperäinen ääni",
+    "presetNatural": "Luonnollinen ääni",
+    "presetWarm": "Lämmin ääni",
+    "presetRadio": "Radioääni",
+    "editedElsewhere": "Tätä klippiä muokattiin muualla. Luo uusi esikuuntelu.",
+    "previewRenderFailed": "Esikuuntelua ei voitu luoda. Tarkista rajaus ja yritä uudelleen.",
+    "stepAudio": "1. Ääni",
+    "stepVoice": "2. Äänen sävy",
+    "stepWhen": "3. Milloin soi",
+    "startSeconds": "Alku (s)",
+    "endSeconds": "Loppu (s)",
+    "fadeInSeconds": "Häivytys sisään (s)",
+    "fadeOutSeconds": "Häivytys ulos (s)",
+    "matchVolumeHint": "Kanavan äänenvoimakkuuteen sovitus käyttää tasoa −14 LUFS ja −1,5 dB:n true peak -kattoa. Esikuuntelu soi lopullisella lähetystasolla.",
+    "renderingPreview": "Luodaan esikuuntelua…",
+    "onAirUnchanged": "Nykyinen lähetyksessä oleva klippisi pysyy ennallaan, kun esikuuntelua luodaan."
+  },
+  "channelModerators": {
+    "title": "Kanavan moderaattorit",
+    "description": "Ihmiset, joihin luotat kanavasi chatin hoidossa: he voivat poistaa viestejä ja estää ihmisiä kirjoittamasta. He eivät voi muuttaa kanavaasi tai sen asetuksia. Tahti kertoo heille, kun lisäät heidät.",
+    "ownerBadge": "Sinä · omistaja",
+    "remove": "Poista moderaattori",
+    "removeNamed": "Poista {{name}} moderaattoreista",
+    "username": "Käyttäjänimi",
+    "usernamePlaceholder": "kuuntelijan-nimi",
+    "add": "Lisää moderaattori",
+    "added": "{{name}} lisättiin moderaattoriksi. Hänelle on ilmoitettu.",
+    "undone": "{{name}} poistettiin.",
+    "removeConfirmNamed": "Poistetaanko {{name}} moderaattoreista?",
+    "removeConfirm": "Poistetaanko moderaattori?",
+    "removeConfirmDescription": "Hän menettää chatin moderointioikeudet tällä kanavalla."
+  },
+  "voiceRecorderBatch31": {
+    "unsupportedBrowser": "Äänitys vaatii tuetun selaimen ja HTTPS-yhteyden. Voit sen sijaan ladata äänitiedoston.",
+    "stoppedUnexpectedly": "Äänitys pysähtyi odottamatta. Yritä uudelleen.",
+    "noVoiceCaptured": "Ääntä ei tallentunut. Tarkista mikrofoni ja yritä uudelleen.",
+    "couldNotStart": "Äänitystä ei voitu aloittaa",
+    "microphoneN": "Mikrofoni {{n}}",
+    "stopRecording": "Lopeta äänitys",
+    "openingMicrophone": "Avataan mikrofonia…",
+    "finishing": "Viimeistellään…",
+    "recordingSeconds": "{{seconds}} s · äänitetään WAV",
+    "limitsHint": "Häviötön WAV · enintään 10 minuuttia / 50 Mt. Mikrofoni sammuu, kun lopetat tai poistut sivulta.",
+    "timeLeft": "{{time}} jäljellä"
+  },
+  "channelChatSettings": {
+    "turnChatOnForYour": "Ota keskustelu käyttöön kanavallasi ja hallitse sitten, kuka voi kirjoittaa, viimeaikaisia viestejä, porttikieltoja ja moderaattoreita.",
+    "turnChatOnAboveTo": "Ota keskustelu käyttöön yllä hallitaksesi kirjoittajia, viestejä, porttikieltoja ja moderaattoreita.",
+    "chat": "Keskustelu",
+    "loading": "Ladataan…",
+    "enableLiveChatOnMy": "Ota livekeskustelu käyttöön kanavallani",
+    "whenThisIsOffListeners": "Kun tämä on pois, kuuntelijat eivät näe keskustelua kanavasivullasi.",
+    "showTodaySListenerCount": "Näytä tämän päivän kuuntelijamäärä keskustelussani",
+    "listenersSeeHowManyPeople": "Kuuntelijat näkevät, kuinka moni on kuunnellut tänään.",
+    "tabAccess": "Pääsy",
+    "tabMessages": "Viestit",
+    "tabModerators": "Moderaattorit",
+    "tabBans": "Porttikiellot"
+  },
+  "studioRadioSubmissionPanel": {
+    "selectTracks": "Valitse kappaleet",
+    "submitTracksToTahtiRadio": "Lähetä kappaleita Tahti Radioon",
+    "cancel": "Peruuta",
+    "tahtiRadio": "Tahti Radio",
+    "submitUpToFiveSingle": "Lähetä arvioitavaksi enintään viisi yksittäistä kappaletta. Hyväksytyt kappaleet voidaan lisätä yhteiseen Tahti Radion rotaatioon.",
+    "includeMyChannelInTahti": "Ota kanavani mukaan Tahti Radioon",
+    "submissionStatus": "Lähetysten tila",
+    "trackReviewDecisionsAndAny": "Seuraa arviointipäätöksiä ja Tahti Radio -tiimin palautetta.",
+    "noteOptional": "Viesti (valinnainen)",
+    "tellTheReviewersAboutThis": "Kerro arvioijille tästä lähetyksestä"
+  },
+  "coverArtStyles": {
+    "weave-silk": {
+      "label": "Silkkikudos",
+      "description": "Symmetrisiä elämänkukka-fraktaaleja hehkuvin jäljin"
+    },
+    "kaleidoscope": {
+      "label": "Kaleidoskooppi",
+      "description": "Teräviä peilattuja kuvioita, selkeitä viivoja ja kirkkaita värejä"
+    },
+    "mandala": {
+      "label": "Mandala",
+      "description": "Pehmeitä samankeskisiä ympyröitä, jotka kukkivat keskipisteestä"
+    },
+    "spirograph": {
+      "label": "Spirografi",
+      "description": "Hammasrataskäyriä matemaattisella tarkkuudella"
+    },
+    "nebula": {
+      "label": "Tähtisumu",
+      "description": "Utuisia pilvimäisiä pyörteitä, vahva hehku ja pehmeä sumennus"
+    }
+  },
+  "fanSubStats": {
+    "exportSubscribers": "Vie tilaajat",
+    "payoutHistory": "Tilityshistoria",
+    "date": "Päivämäärä",
+    "description": "Kuvaus",
+    "gross": "Brutto",
+    "netToYou": "Netto sinulle",
+    "state": "Tila",
+    "fanSubscriptionSummary": "Fanitilausten yhteenveto",
+    "activeSubscribers": "Aktiiviset tilaajat",
+    "thisMonth": "Tämä kuukausi",
+    "paidOutYtd": "Maksettu vuoden alusta",
+    "pendingPayouts": "Odottavat tilitykset",
+    "states": {
+      "PAID": "Maksettu",
+      "COMPLETED": "Valmis",
+      "FAILED": "Epäonnistui",
+      "PENDING": "Odottaa",
+      "PROCESSING": "Käsittelyssä"
+    }
+  },
+  "channelAnnouncementsPanelStates": {
+    "uploadingClip": "Ladataan klippiä…",
+    "uploadAudio": "Lataa ääni",
+    "uploading": "Ladataan…",
+    "chooseAudio": "Valitse ääni",
+    "enabledInRotation": "Käytössä rotaatiossa",
+    "inactive": "Ei käytössä",
+    "removePageMusic": "Poista sivun musiikki",
+    "useAsPageMusic": "Käytä sivun musiikkina",
+    "deleting": "Poistetaan…",
+    "delete": "Poista",
+    "processing": "Käsitellään",
+    "renderFailed": "Käsittely epäonnistui. Avaa editori ja yritä uudelleen.",
+    "pausedClipsOff": "Tauolla - kanavan klipit ovat pois päältä"
+  },
+  "purchaseTiersEditor": {
+    "showTheStore": "Näytä kauppa",
+    "turnThisOnAndThe": "Kun tämä on päällä, Kauppa-osio näkyy kanavasivullasi. Jos se on pois, fanit eivät koskaan näe sitä.",
+    "newPurchaseTier": "Uusi ostotaso",
+    "payWhatYouWantBuyer": "Maksa mitä haluat (ostaja voi antaa minkä tahansa summan, myös ilmaiseksi)",
+    "cancel": "Peruuta",
+    "showTheStoreOnYour": "Näytä kauppa kanavasivullasi",
+    "name": "Nimi",
+    "description": "Kuvaus",
+    "payWhatYouWant": "Maksa mitä haluat"
+  },
+  "channelStoreEditor": {
+    "yourTracksAreListedHere": "Kappaleesi näkyvät tässä, kun olet lisännyt hinnan yllä.",
+    "turnTheStoreOnIt": "Ota kauppa käyttöön. Se pysyy piilossa kanavasivullasi, kunnes teet niin.",
+    "addAPriceThatIs": "Lisää hinta. Sen fani maksaa kappaleesta.",
+    "putTracksInTheStore": "Lisää kappaleita kauppaan. Jokainen hinnoittelemasi kappale näkyy osiossa. Kun poistat kappaleen, se poistuu kaupasta.",
+    "searchTracks": "Hae kappaleita"
+  },
+  "uploadProgress": {
+    "sending": "Ladataan… {{percent}} %",
+    "finishing": "Viimeistellään latausta…",
+    "label": "Latauksen eteneminen",
+    "cancel": "Peru lataus",
+    "keepOpen": "Pidä sivu auki, kunnes lataus on valmis. Sen jälkeen voit poistua käsittelyn ajaksi.",
+    "leaveTitle": "Poistutaanko ja perutaan lataus?",
+    "leaveDescription": "Tiedoston lataus on kesken. Sivulta poistuminen keskeyttää latauksen.",
+    "stay": "Pysy sivulla",
+    "leave": "Poistu ja peru"
+  },
+  "channelAnnouncementsPanelBatch30": {
+    "durationPending": "Kesto selviää pian",
+    "durationSeconds": "{{seconds}} s",
+    "previewStatus": "Esikuuntelu: {{status}}",
+    "beforeSelected": "Ennen valittua ohjelmaa",
+    "afterSelected": "Valitun ohjelman jälkeen",
+    "afterEvery": "Jokaisen ohjelman jälkeen",
+    "everyNth_one": "Joka {{count}}. ohjelman jälkeen",
+    "everyNth_other": "Joka {{count}}. ohjelman jälkeen",
+    "occasionally": "Silloin tällöin ohjelmien välissä"
+  },
+  "clipEditorDialogStates": {
+    "trimStart": "Leikkaa alku",
+    "trimEnd": "Leikkaa loppu",
+    "working": "Käsitellään…",
+    "generatePreview": "Luo esikuuntelu",
+    "previewReadyListenToProcessed": "Esikuuntelu valmis. Kuuntele käsitelty versio ja tallenna.",
+    "generateAPreviewToHear": "Luo esikuuntelu kuullaksesi ja tallentaaksesi nämä muutokset.",
+    "originalPreview": "Alkuperäisen klipin esikuuntelu",
+    "processedPreview": "Käsitellyn klipin esikuuntelu"
+  },
+  "revenueApi": {
+    "onboardingComplete": "Käyttöönotto valmis - maksut käytössä.",
+    "onboardingUpdated": "Käyttöönotto päivitetty.",
+    "onboardFailed": "Käyttöönotto epäonnistui",
+    "completeOnboardingFirst": "Viimeistele käyttöönotto ensin - maksutiliä ei ole vielä yhdistetty.",
+    "portalPreview": "Maksuportaalin esikatselu tilille {{accountId}} - tässä demossa ei ohjata oikeaan portaaliin.",
+    "portalFailed": "Portaalin avaaminen epäonnistui"
+  },
+  "chatAccessPanel": {
+    "onlyFanSubscribersCanPost": "Vain fanitilaajat voivat kirjoittaa",
+    "chatAccess": "Keskustelun käyttöoikeus",
+    "turnThisOnToLet": "Kytke tämä päälle, jos haluat, että vain aktiiviset fanitilaajasi voivat kirjoittaa kanavasi keskusteluun.",
+    "subscribersOnlySaved": "Nyt vain fanitilaajat voivat kirjoittaa keskusteluun.",
+    "everyoneCanPostSaved": "Nyt kaikki kirjautuneet voivat kirjoittaa keskusteluun."
+  },
+  "trackInsightsPanel": {
+    "timeOfDay": "Kellonaika",
+    "dayOfWeek": "Viikonpäivä",
+    "listeningCalendar": "Kuuntelukalenteri",
+    "anonymizedCountriesForThisTrack": "Anonymisoidut maat tämän kappaleen lasketuille soitoille ja latauksille.",
+    "period": "Ajanjakso",
+    "plays": "Soitot",
+    "downloads": "Lataukset",
+    "listenerMap": "Kuuntelijakartta",
+    "downloadsByDay": "Lataukset päivittäin"
+  },
+  "signalCheckWidgetStates": {
+    "listeningThatsReallyYou": "Kuunnellaan - se olet tosiaan sinä!",
+    "youreConnected": "Yhteys on muodostettu!",
+    "talkOrPlaySomethingWatch": "Puhu tai soita jotain - palkit liikkuvat alla.",
+    "checkYourOwnAudioAnd": "Tarkista oma äänesi ja tasot ennen kuin menet liveen.",
+    "stopListening": "Lopeta kuuntelu",
+    "checkMyAudio": "Tarkista ääneni"
+  },
+  "addToReleasePanelBatch35": {
+    "couldNotAdd": "Kappaleita ei voitu lisätä.",
+    "addedPartial": "Lisättiin {{added}}/{{total}} julkaisuun {{name}}.",
+    "addedMany_one": "Lisättiin {{count}} kappale julkaisuun {{name}}.",
+    "addedMany_other": "Lisättiin {{count}} kappaletta julkaisuun {{name}}.",
+    "selectedTracks_one": "{{count}} valittu kappale",
+    "selectedTracks_other": "{{count}} valittua kappaletta"
+  },
+  "pinnedAnnouncementsPanel": {
+    "pinnedAnnouncements": "Kiinnitetyt tiedotteet",
+    "shortMessagesShownAboveChat": "Lyhyitä viestejä kanavasi keskustelun yläpuolella. Pidä enintään kolme ajankohtaista tiedotetta.",
+    "writeAnAnnouncement": "Kirjoita tiedote…",
+    "pinAnnouncement": "Kiinnitä tiedote",
+    "loadingAnnouncements": "Ladataan tiedotteita…"
+  },
+  "musicBrainzRegister": {
+    "musicbrainzIsTheOpenMusic": "MusicBrainz on avoin musiikkitietokanta, jolla soittimet ja kaupat tunnistavat julkaisuja.",
+    "alwaysOfferThis": "Tarjoa tätä aina",
+    "donTAskAgain": "Älä kysy uudelleen",
+    "stopOffering": "Lopeta tarjoaminen",
+    "registerThisReleaseOnMusicbrainz": "Rekisteröi tämä julkaisu MusicBrainziin"
+  },
+  "coverArtGenerator": {
+    "drawOnTheCanvasTo": "Piirrä kankaalle luodaksesi symmetrisen generatiivisen kannen ja käytä sitä tämän julkaisun kansikuvana.",
+    "style": "Tyyli",
+    "palette": "Paletti",
+    "background": "Tausta",
+    "clear": "Tyhjennä",
+    "useThisArtwork": "Käytä tätä kansikuvaa",
+    "brushSize": "Siveltimen koko",
+    "glow": "Hehku"
+  },
+  "channelStoreEditorText": {
+    "putTracksInStore": "3. Lisää kappaleita kauppaan",
+    "putTracksHint": "Valitse kappaleelle hinta, niin se näkyy kanavasivusi kaupassa. Valitse “Ei kaupassa” poistaaksesi sen - silloin kuka tahansa voi taas soittaa sen. Ennen kuin lisäät kappaleen, fanit näkevät vain hinnat."
+  },
+  "importJobs": {
+    "importedOpenTrack": "Tuotu, avaa kappale",
+    "imported": "Tuotu",
+    "importProgress": "Tuonnin edistyminen",
+    "ifAnImportFailsWe": "Jos tuonti epäonnistuu, ilmoitamme sinulle.",
+    "queued": "Jonossa",
+    "importing": "Tuodaan",
+    "failed": "Epäonnistui",
+    "failedWithError": "Epäonnistui: {{error}}"
+  },
+  "multitrackTimelineLabels": {
+    "removeName": "Poista: {{name}}",
+    "moveNameUp": "Siirrä ylös: {{name}}",
+    "moveNameDown": "Siirrä alas: {{name}}",
+    "lowerGainForName": "Laske vahvistusta: {{name}}",
+    "raiseGainForName": "Nosta vahvistusta: {{name}}",
+    "gainForName": "Raidan {{name}} vahvistus: {{gain}} dB"
+  },
+  "clipEditorDialog": {
+    "betweenPrograms": "Ohjelmien välissä",
+    "beforeAProgram": "Ennen ohjelmaa",
+    "afterAProgram": "Ohjelman jälkeen",
+    "afterEveryProgram": "Jokaisen ohjelman jälkeen",
+    "everyNPrograms": "Joka N:nnen ohjelman jälkeen",
+    "occasionallyRandom": "Satunnaisesti"
+  },
+  "clipEditorDialogText": {
+    "programsHint": "Ohjelmat ovat kokonaisia kierron kohteita. Klipit eivät keskeytä livelähetyksiä. Ota käyttöön “Soita klippejä ohjelmien välissä” 24/7-asetuksissa kuullaksesi aktiiviset klipit. Muutokset tulevat voimaan, kun asema päivittää kiertonsa."
+  },
+  "channelRename": {
+    "renamed": "Uusi nimi: {{slug}}.",
+    "streamKeyChanged": "Stream-avaimesi vaihtui — kopioi uusi avain Mene liveen -näkymästä OBS:iin tai enkooderiin ennen seuraavaa lähetystä.",
+    "redirectUntil": "Vanha osoitteesi ohjaa tänne {{date}} asti."
+  },
+  "channelAnnouncementsPanelText": {
+    "deleteBodyWithBackground": "Tämä poistaa klipin ja sen paikan kierrossa. Samalla poistuu sivusi taustamusiikki.",
+    "deleteBody": "Tämä poistaa klipin ja sen paikan kierrossa.",
+    "deleteTitle": "Poistetaanko “{{title}}”?"
+  },
+  "musicBrainzRegisterPromptStates": {
+    "musicbrainzRegistrationWillBeOffered": "MusicBrainz-rekisteröintiä tarjotaan jokaiselle julkaisulle.",
+    "musicbrainzRegistrationWontBeOffered": "MusicBrainz-rekisteröintiä ei tarjota uudelleen. Se löytyy edelleen Vienti-välilehdeltä."
+  },
+  "tiers": {
+    "newTier": "Uusi taso",
+    "newPurchaseTier": "Uusi hintataso",
+    "fanIntro": "Fanitilausten tasot, edut ja hinnat.",
+    "purchaseIntro": "Hinta on se, minkä fani maksaa. Lisää hinta ja liitä sitten kappaleet siihen alla."
+  },
+  "obsPresetButton": {
+    "downloadObsPreset": "Lataa OBS-esiasetus",
+    "recommendedObsSettings": "Suositellut OBS-asetukset",
+    "downloadAnObsSceneCollection": "Lataa OBS-kohdekokoelma (Scene Collection → Import OBS:ssä)"
+  },
+  "studioRadioSubmissionPanelBatch35": {
+    "selectUpTo_one": "Valitse kirjastostasi enintään {{count}} yksittäinen äänitiedosto.",
+    "selectUpTo_other": "Valitse kirjastostasi enintään {{count}} yksittäistä äänitiedostoa.",
+    "submitCount": "Lähetä {{count}}"
+  },
+  "radioPlaylist30j": {
+    "option": "{{name}} · {{count}} kappaletta",
+    "contains_one": "{{name}} sisältää {{count}} kappaleen. Valitse, miten lisäät sen.",
+    "contains_other": "{{name}} sisältää {{count}} kappaletta. Valitse, miten lisäät sen."
+  },
+  "studioCollectionMoreMenuStates": {
+    "markAsDjSet": "Merkitse DJ-settisarjaksi",
+    "markedAsDjSet": "“{{name}}” on nyt DJ-settisarja.",
+    "makePublic": "Tee julkiseksi",
+    "makePrivate": "Tee yksityiseksi",
+    "deleting": "Poistetaan…",
+    "delete": "Poista"
+  },
+  "clipEditorDialogLeftovers": {
+    "couldNotLoadAudio": "Ääntä ei voitu ladata",
+    "couldNotCheckPreview": "Esikuuntelua ei voitu tarkistaa",
+    "couldNotGeneratePreview": "Esikuuntelua ei voitu luoda",
+    "couldNotSaveClip": "Klippiä ei voitu tallentaa"
+  },
+  "signalCheckWidget": {
+    "testConnection": "Testaa yhteys",
+    "thisDashboardChecksYourSignal": "Tämä näkymä tarkistaa signaalisi neljän sekunnin välein.",
+    "inputLevelL": "Tulotaso · V",
+    "inputLevelR": "Tulotaso · O"
+  },
+  "purchaseTiersEditorStates": {
+    "tierCreated": "Taso luotu.",
+    "activate": "Aktivoi",
+    "deactivate": "Poista käytöstä",
+    "suggestedPrice": "Ehdotettu hinta (€)",
+    "price": "Hinta (€)",
+    "creating": "Luodaan…",
+    "createTier": "Luo taso"
+  },
+  "stemMixer": {
+    "muteSoloOrTurnDown": "Mykistä, soolaa tai hiljennä stemmi toiston aikana. Vaihto-napsautus sooloon kuuntelee vain sen stemmin.",
+    "reset": "Palauta",
+    "resetStemMix": "Palauta stemmimiksaus",
+    "stemMix": "Stemmimiksaus"
+  },
+  "multitrackTimelineStates": {
+    "pausePreview": "Keskeytä esikuuntelu",
+    "playPreview": "Toista esikuuntelu",
+    "unmuteItem": "Poista mykistys: {{name}}",
+    "muteItem": "Mykistä: {{name}}",
+    "unsoloItem": "Poista soolo: {{name}}",
+    "soloItem": "Soolo: {{name}}"
+  },
+  "broadcastPanel": {
+    "defaultsHint": "Radion, vihreän huoneen ja monistriimin oletukset ovat täällä. Livestriimi hoidetaan kohdassa Studio › Striimaus.",
+    "openStudioBroadcast": "Avaa Studio › Striimaus"
+  },
+  "studioCollectionMoreMenuLabels": {
+    "deleteName": "Poistetaanko ”{{name}}”?",
+    "thisPermanentlyDeletesTheKindlabel": "Tämä poistaa pysyvästi kohteen ({{kindLabel}}) ja sen kappalelistan. Toimintoa ei voi perua."
+  },
+  "grantReportAttributionToggleText": {
+    "tahtiPublishesWhoReceivedArtist": "Tahti julkaisee vuosittain artistiavustusten saajat. Poista tämä käytöstä, niin sinut listataan jäsennumerolla nimen sijaan."
+  },
+  "referrerSource": {
+    "listens_one": "{{formatted}} kuuntelu",
+    "listens_other": "{{formatted}} kuuntelua",
+    "direct": "Suora tai tuntematon",
+    "otherPages": "Muut sivut",
+    "otherSites": "Muut sivustot"
+  },
+  "signalCheckWidgetBatch35": {
+    "peakSilent": "huippu - hiljaista",
+    "peak": "huippu {{value}} dBFS",
+    "startStreaming": "Aloita lähetys OBS:ssä, Mixxxissä tai Traktorissa - tunnistamme sen automaattisesti."
+  },
+  "releaseTracksToRotation": {
+    "addFromYourReleases": "Lisää julkaisuistasi",
+    "putAReleasedTrackInto": "Lisää julkaistu kappale 24/7-rotaatioon lataamatta sitä uudelleen."
+  },
+  "pinnedAnnouncements": {
+    "removeNamed": "Poistetaanko “{{body}}”?",
+    "removeTitle": "Poistetaanko ilmoitus?",
+    "removeDescription": "Ilmoitus irrotetaan kanavaltasi."
+  },
+  "voiceRecorder": {
+    "useRecording": "Käytä äänitystä",
+    "microphone": "Mikrofoni",
+    "microphoneLevel": "Mikrofonin taso",
+    "recordedVoicePreview": "Äänitetyn puheen esikuuntelu"
+  },
+  "studioSoundRowMenu": {
+    "audioTools": "Äänityökalut",
+    "openInProEditor": "Avaa Pro Editorissa",
+    "referenceMastering": "Referenssimasterointi",
+    "delete": "Poista",
+    "more": "Lisää"
+  },
+  "multitrackTimeline": {
+    "addANativeArchiveSource": "Lisää arkistolähde aloittaaksesi istunnon.",
+    "zoomOut": "Loitonna",
+    "zoomIn": "Lähennä",
+    "playhead": "Toistokohta"
+  },
+  "newsletterDelivery": {
+    "delivered": "Toimitettu {{count}} vastaanottajalle",
+    "failed": "{{count}} epäonnistui",
+    "bounced": "{{count}} palautui",
+    "sending": "{{count}} lähettämättä vielä"
+  },
+  "fanTiersEditor": {
+    "newTier": "Uusi taso",
+    "cancel": "Peruuta",
+    "name": "Nimi",
+    "priceMonth": "Hinta (€ / kk)",
+    "description": "Kuvaus",
+    "perks": "Edut"
+  },
+  "channelAnnouncementsPanelLabels": {
+    "enableTitle": "Ota käyttöön: {{title}}",
+    "previewTitle": "Esikatsele: {{title}}",
+    "editTitle": "Muokkaa: {{title}}",
+    "deleteTitle": "Poista: {{title}}"
+  },
+  "fingerprintTrackPanelStates": {
+    "fingerprinting": "Tunnistetaan…",
+    "reFingerprint": "Tunnista uudelleen",
+    "checking": "Tarkistetaan…",
+    "checkForAMatch": "Etsi vastaavuutta"
+  },
+  "fanTiersEditorStates": {
+    "tierCreated": "Taso luotu.",
+    "activate": "Aktivoi",
+    "deactivate": "Poista käytöstä",
+    "creating": "Luodaan…",
+    "createTier": "Luo taso"
+  },
+  "stemsToMultitrack": {
+    "downloadFailed": "Raitaa ei voitu ladata ({{status}})",
+    "noFiles": "Ei ladattavia raitatiedostoja.",
+    "loadFailed": "Raitoja ei voitu ladata."
+  },
+  "addToReleasePanelStates": {
+    "removedFromTheRelease": "Poistettu julkaisusta.",
+    "removedThoseTracksFromThe": "Kappaleet poistettu julkaisusta."
+  },
+  "collectionStyles": {
+    "album": "Albumi",
+    "single": "Single",
+    "playlist": "Soittolista",
+    "podcast": "Podcast",
+    "djSet": "DJ-setti",
+    "showSeries": "Ohjelmasarja"
+  },
+  "fingerprintTrackPanel": {
+    "matchOnFile": "Vastaavuus löytyi",
+    "noMatchOnFile": "Ei vastaavuutta",
+    "previewOnlyNotSaved": "Vain esikatselu, ei tallennettu"
+  },
+  "purchaseOrdersListBatch35": {
+    "summary_one": "{{count}} myynti, {{total}} ennen maksuja.",
+    "summary_other": "{{count}} myyntiä, {{total}} ennen maksuja."
+  },
+  "libraryEmbedsView": {
+    "filterEmbedsByProvider": "Suodata upotukset palvelun mukaan",
+    "sortEmbeds": "Järjestä upotukset",
+    "searchEmbeds": "Hae upotuksia"
+  },
+  "coverArtPalettes": {
+    "aurora": "Revontulet",
+    "coral": "Koralliriutta",
+    "deep": "Syvä avaruus",
+    "amber": "Meripihkan hehku",
+    "violet": "Violetit unet"
+  },
+  "soundCloudEmbedsPanelLabels": {
+    "publicSoundcloudTracksShownOn": "Kanavallasi näytettävät julkiset SoundCloud-kappaleet, enintään {{MAX_EMBEDS}}."
+  },
+  "channelRadioPlaylistPanelStates": {
+    "on": "Päällä",
+    "off": "Pois",
+    "noPlaylistsYet": "Ei vielä soittolistoja",
+    "chooseAPlaylist": "Valitse soittolista"
+  },
+  "channelRadioPlaylistPanel": {
+    "tracks": "Kappaleet",
+    "djSets": "DJ-setit",
+    "clips": "Klipit",
+    "shuffle": "Satunnainen",
+    "inOrder": "Järjestyksessä"
+  },
+  "soundCloudEmbedsPanel": {
+    "soundcloudTracks": "SoundCloud-kappaleet",
+    "soundcloudTrackUrl": "SoundCloud-kappaleen osoite"
+  },
+  "studioRadioSubmissionPanelStates": {
+    "rejected": "Hylätty",
+    "pendingReview": "Odottaa tarkistusta",
+    "inRotation": "Rotaatiossa"
+  },
+  "revenueOrders": {
+    "fanSub": "Fanitilaus — {{tier}}",
+    "royalties": "Jakelun rojaltit — {{release}}"
+  },
+  "embedTrackRowStates": {
+    "pauseOn": "Keskeytä {{title}} ({{label}})",
+    "playOn": "Toista {{title}} ({{label}})"
+  },
+  "channelRadioPlaylistPanelLabels": {
+    "releaseTitle": "Julkaisu · {{title}}",
+    "playlistName": "Soittolista · {{name}}"
+  },
+  "profileOrderDialogLabels": {
+    "moveTitleUp": "Siirrä ylös: {{title}}",
+    "moveTitleDown": "Siirrä alas: {{title}}"
+  },
+  "releaseTracksToRotationLabels": {
+    "addTitleFromTitle2To": "Lisää kiertoon: {{title}} ({{title2}})"
+  },
+  "voiceRecorderStates": {
+    "recordAnotherTake": "Äänitä uusi otto",
+    "recordVoice": "Äänitä puhe"
+  },
+  "stemMixerStates": {
+    "pauseAllStems": "Keskeytä kaikki raidat",
+    "playAllStems": "Toista kaikki raidat"
+  },
+  "studioSoundRowMenuStates": {
+    "unpinFromPage": "Irrota sivulta",
+    "pinToPage": "Kiinnitä sivulle"
+  },
+  "stemMixerLabels": {
+    "muteLabel": "Mykistä: {{label}}",
+    "soloLabel": "Soolo: {{label}}"
+  },
+  "channelStoreEditorFields": {
+    "notInTheStore": "Ei kaupassa",
+    "fansOnly": "Vain faneille"
+  },
+  "studioSoundRowMenuLabels": {
+    "moreActionsForTitle": "Lisää toimintoja: {{title}}"
+  },
+  "voiceRecorderLeftovers": {
+    "tooLoud": "Liian kovalla — laske mikrofonin vahvistusta"
+  },
+  "addToReleasePanelLeftovers": {
+    "couldNotLoadReleases": "Julkaisuja ei voitu ladata."
+  },
+  "grantReportAttributionToggleBatch32": {
+    "label": "Näytä nimeni vuosittaisessa apurahaselvityksessä"
+  },
+  "fingerprintTrackPanelLabels": {
+    "fingerprintingTitle": "Tunnistetaan sormenjälki: {{title}}"
+  },
+  "channelStoreEditorLabels": {
+    "storePriceForTitle": "Kauppahinta: {{title}}"
+  },
+  "profileOrderDialog": {
+    "cancel": "Peruuta",
+    "saveOrder": "Tallenna järjestys"
+  },
+  "soundCloudEmbedsPanelStates": {
+    "adding": "Lisätään…",
+    "addTrack": "Lisää kappale"
+  },
+  "voiceRecorderFields": {
+    "defaultMicrophone": "Oletusmikrofoni"
+  },
+  "channelChatSettingsBatch34": {
+    "chatSettingSaved": "Keskusteluasetus tallennettu."
+  },
+  "embedTrackRowLabels": {
+    "listenOnLabel": "Kuuntele palvelussa: {{label}}"
+  },
+  "addToMusicActions": {
+    "upload": "Lataa",
+    "import": "Tuo"
+  },
+  "addToReleasePanelText": {
+    "addToARelease": "Lisää julkaisuun"
+  },
+  "studioRadioSubmissionPanelLabels": {
+    "selectTitle": "Valitse: {{title}}"
+  },
+  "studioCollectionMoreMenuText": {
+    "exportAsJson": "Vie JSON-muodossa"
+  },
+  "pinnedAnnouncementsPanelLabels": {
+    "deleteBody": "Poista: {{body}}"
+  },
+  "releaseTracksToRotationStates": {
+    "adding": "Lisätään…",
+    "add": "Lisää"
+  },
+  "trackInsights30j": {
+    "listeners": "{{n}} kuulijaa"
+  },
+  "collectionMenu30j": {
+    "deleted": "{{kind}} poistettu."
+  },
+  "subscribedCollectionsText": {
+    "subscribed": "Tilatut"
+  },
+  "stemMixer30j": {
+    "level": "{{name}}: taso"
+  },
+  "embedTrackRowText": {
+    "embed": "Upotus"
   }
 }

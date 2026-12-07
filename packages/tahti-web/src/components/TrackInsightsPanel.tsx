@@ -25,7 +25,7 @@ import {
   weekdayLabelsShort,
 } from '../lib/historyStats';
 import { dateLocaleTag } from '../lib/locale';
-import { webT } from '../lib/webT';
+import { studioT } from '../lib/webT';
 import { useThemeStore } from '../plugins/themes';
 import { AudienceBreakdown } from '../views/studio/stats/AudienceBreakdown';
 import { ListenerLocations } from '../views/studio/stats/ListenerLocations';
@@ -49,7 +49,7 @@ function formatListeners(count: number): string {
   if (count === 1) {
     return '1 listener';
   }
-  return webT()('trackInsights30j.listeners', {
+  return studioT()('studio:trackInsights30j.listeners', {
     n: count.toLocaleString(dateLocaleTag()),
   });
 }
@@ -69,7 +69,7 @@ export function TrackInsightsPanel({
   kind: InsightsKind;
   id: string;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const isDark = useThemeStore((s) => s.dark);
   const [period, setPeriod] = useState<InsightsPeriod>('30d');
   const [insights, setInsights] = useState<TrackInsights | null>(null);
@@ -128,7 +128,7 @@ export function TrackInsightsPanel({
     <div className="flex flex-col gap-4">
       <div className="flex justify-end">
         <SegmentedControl
-          aria-label={t('trackInsightsPanel.period')}
+          aria-label={t('studio:trackInsightsPanel.period')}
           options={PERIOD_OPTIONS.map((option) =>
             option.id === 'all'
               ? { ...option, label: t('library.allTime') }
@@ -153,7 +153,7 @@ export function TrackInsightsPanel({
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <StatTile
-              label={t('trackInsightsPanel.plays')}
+              label={t('studio:trackInsightsPanel.plays')}
               value={
                 <StatNumber className="text-2xl">
                   {insights.totalPlays.toLocaleString(dateLocaleTag())}
@@ -161,7 +161,7 @@ export function TrackInsightsPanel({
               }
             />
             <StatTile
-              label={t('trackInsightsPanel.downloads')}
+              label={t('studio:trackInsightsPanel.downloads')}
               value={
                 <StatNumber className="text-2xl">
                   {insights.totalDownloads.toLocaleString(dateLocaleTag())}
@@ -181,7 +181,7 @@ export function TrackInsightsPanel({
                   className="h-auto w-auto flex-col gap-3"
                 >
                   <h3 className="font-heading text-xl">
-                    {t('trackInsightsPanel.timeOfDay')}
+                    {t('studio:trackInsightsPanel.timeOfDay')}
                   </h3>
                   <ListeningClock
                     values={hourlyUsers}
@@ -198,7 +198,7 @@ export function TrackInsightsPanel({
                   className="h-auto min-w-0 flex-1 flex-col gap-3"
                 >
                   <h3 className="font-heading text-xl">
-                    {t('trackInsightsPanel.dayOfWeek')}
+                    {t('studio:trackInsightsPanel.dayOfWeek')}
                   </h3>
                   <div className="relative min-h-48 w-full flex-1">
                     <div className="absolute inset-0">
@@ -214,10 +214,10 @@ export function TrackInsightsPanel({
 
               <Box variant="tertiary" className="min-w-0 flex-col gap-3">
                 <h3 className="font-heading text-xl">
-                  {t('trackInsightsPanel.listeningCalendar')}
+                  {t('studio:trackInsightsPanel.listeningCalendar')}
                 </h3>
                 <HorizontalScroll
-                  label={t('trackInsightsPanel.listeningCalendar')}
+                  label={t('studio:trackInsightsPanel.listeningCalendar')}
                   className="[direction:rtl]"
                 >
                   <CalendarHeatmap
@@ -249,15 +249,15 @@ export function TrackInsightsPanel({
             />
           )}
 
-          <StudioPanel title={t('trackInsightsPanel.listenerMap')}>
+          <StudioPanel title={t('studio:trackInsightsPanel.listenerMap')}>
             <p className="text-foreground-secondary mb-4 text-sm">
-              {t('trackInsightsPanel.anonymizedCountriesForThisTrack')}
+              {t('studio:trackInsightsPanel.anonymizedCountriesForThisTrack')}
             </p>
             <ListenerWorldMap data={insights.countries} countLabel="plays" />
             {listenWindow ? <ListenerLocations window={listenWindow} /> : null}
           </StudioPanel>
 
-          <StudioPanel title={t('trackInsightsPanel.downloadsByDay')}>
+          <StudioPanel title={t('studio:trackInsightsPanel.downloadsByDay')}>
             {insights.daily.length === 0 ? (
               <PageEmpty title={t('empties.noDownloadsPeriod')} />
             ) : (

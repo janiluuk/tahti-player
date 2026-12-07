@@ -25,10 +25,12 @@ function sourceLabel(source: string): string {
 }
 
 function JobStatus({ job }: { job: CloudImportJob }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   if (job.status === 'QUEUED' || job.status === 'DOWNLOADING') {
     const label = t(
-      job.status === 'QUEUED' ? 'importJobs.queued' : 'importJobs.importing',
+      job.status === 'QUEUED'
+        ? 'studio:importJobs.queued'
+        : 'studio:importJobs.importing',
     );
     return (
       <>
@@ -44,19 +46,19 @@ function JobStatus({ job }: { job: CloudImportJob }) {
         params={{ id: job.soundId }}
         className="text-accent-green-strong text-xs font-semibold hover:underline"
       >
-        {t('importJobs.importedOpenTrack')}
+        {t('studio:importJobs.importedOpenTrack')}
       </Link>
     ) : (
       <span className="text-accent-green-strong text-xs font-semibold">
-        {t('importJobs.imported')}
+        {t('studio:importJobs.imported')}
       </span>
     );
   }
   return (
     <span className="text-accent-red-strong text-xs">
       {job.error
-        ? t('importJobs.failedWithError', { error: job.error })
-        : t('importJobs.failed')}
+        ? t('studio:importJobs.failedWithError', { error: job.error })
+        : t('studio:importJobs.failed')}
     </span>
   );
 }
@@ -65,7 +67,7 @@ function JobStatus({ job }: { job: CloudImportJob }) {
  * while any import is still queued or downloading; hidden when there are
  * none. */
 export function ImportJobsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [jobs, setJobs] = useState<CloudImportJob[]>([]);
   const load = useCallback(() => {
     void fetchCloudImportJobs().then(({ data }) => setJobs(data));
@@ -86,10 +88,10 @@ export function ImportJobsPanel() {
         id="import-jobs-title"
         className="text-foreground-secondary text-xs font-semibold tracking-wide uppercase"
       >
-        {t('importJobs.importProgress')}
+        {t('studio:importJobs.importProgress')}
       </h2>
       <p className="text-foreground-secondary text-xs">
-        {t('importJobs.ifAnImportFailsWe')}
+        {t('studio:importJobs.ifAnImportFailsWe')}
       </p>
       <ul className="flex flex-col gap-2 text-sm">
         {jobs.map((job) => (

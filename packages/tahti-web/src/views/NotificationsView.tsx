@@ -25,6 +25,11 @@ import {
 } from '../api/notifications';
 import { ListingDate } from '../components/ListingDate';
 import { NotificationCoverThumb } from '../components/NotificationCoverThumb';
+import {
+  mentionsYourChannel,
+  NotificationChannelText,
+  useOwnChannelSlug,
+} from '../components/notifications/NotificationChannelText';
 import { PageEmpty, PageError } from '../components/PageStates';
 import { cn } from '../lib/cn';
 import { useAuthModalStore } from '../stores/authModalStore';
@@ -32,10 +37,14 @@ import { useAuthStore } from '../stores/authStore';
 
 function NotificationText({
   notification,
+  linkChannel = true,
 }: {
   notification: TahtiNotification;
+  linkChannel?: boolean;
 }) {
   const { t } = useTranslation('web');
+  const text = (value: string) =>
+    linkChannel ? <NotificationChannelText text={value} /> : value;
   return (
     <>
       {notification.type === 'BACKGROUND_JOB_FAILED' ? (
@@ -43,10 +52,10 @@ function NotificationText({
           {t('notificationsPage.failedBadge')}
         </Badge>
       ) : null}
-      <span className="font-semibold">{notification.title}</span>
+      <span className="font-semibold">{text(notification.title)}</span>
       {notification.body ? (
         <span className="text-foreground-secondary mt-0.5 block">
-          {notification.body}
+          {text(notification.body)}
         </span>
       ) : null}
     </>
@@ -55,6 +64,7 @@ function NotificationText({
 
 export function NotificationsView() {
   const { t } = useTranslation('web');
+  const ownChannelSlug = useOwnChannelSlug();
   const kindLabels: Record<NotificationKind, string> = {
     social: t('notificationsPage.kindSocial'),
     music: t('notificationsPage.kindMusic'),
@@ -293,7 +303,7 @@ export function NotificationsView() {
                   )}
                 >
                   <NotificationCoverThumb notification={notification} />
-                  <div className="min-w-0 flex-1">
+                  <div className="relative min-w-0 flex-1">
                     {unread ? (
                       <span className="sr-only">
                         {t('notificationsPopover.unread')}{' '}
@@ -304,7 +314,22 @@ export function NotificationsView() {
                         {t('notificationsPage.needsAck')}
                       </Badge>
                     ) : null}
-                    {notification.url ? (
+                    {notification.url &&
+                    mentionsYourChannel(notification, ownChannelSlug) ? (
+                      <>
+                        <Link
+                          to={notification.url}
+                          aria-label={notification.title}
+                          className="absolute inset-0 rounded-lg"
+                          onClick={() => {
+                            if (unread && !notification.sticky) {
+                              void markRead(notification.id);
+                            }
+                          }}
+                        />
+                        <NotificationText notification={notification} />
+                      </>
+                    ) : notification.url ? (
                       <Link
                         to={notification.url}
                         className="block hover:underline"
@@ -314,7 +339,10 @@ export function NotificationsView() {
                           }
                         }}
                       >
-                        <NotificationText notification={notification} />
+                        <NotificationText
+                          notification={notification}
+                          linkChannel={false}
+                        />
                       </Link>
                     ) : (
                       <NotificationText notification={notification} />

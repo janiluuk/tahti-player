@@ -20,7 +20,7 @@ export function VoiceRecorder({
   onUse: (file: File) => void;
   disabled?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
   const [deviceId, setDeviceId] = useState('default');
   const [state, setState] = useState<
@@ -58,12 +58,12 @@ export function VoiceRecorder({
   const message = (err: unknown) => {
     if (err instanceof ClipRecorderError) {
       return err.code === 'unsupported'
-        ? t('voiceRecorderBatch31.unsupportedBrowser')
-        : t('voiceRecorderBatch31.stoppedUnexpectedly');
+        ? t('studio:voiceRecorderBatch31.unsupportedBrowser')
+        : t('studio:voiceRecorderBatch31.stoppedUnexpectedly');
     }
     return err instanceof Error || err instanceof DOMException
       ? err.message
-      : t('voiceRecorderBatch31.couldNotStart');
+      : t('studio:voiceRecorderBatch31.couldNotStart');
   };
 
   const finish = async () => {
@@ -80,7 +80,7 @@ export function VoiceRecorder({
       if (file) {
         setTake(file);
       } else {
-        setError(t('voiceRecorderBatch31.noVoiceCaptured'));
+        setError(t('studio:voiceRecorderBatch31.noVoiceCaptured'));
       }
     } catch (err) {
       if (mounted.current) {
@@ -146,13 +146,13 @@ export function VoiceRecorder({
       <div className="flex flex-wrap items-end gap-3">
         <div className="min-w-48 flex-1">
           <Select
-            label={t('voiceRecorder.microphone')}
+            label={t('studio:voiceRecorder.microphone')}
             value={deviceId}
             disabled={state !== 'idle' || disabled}
             options={[
               {
                 id: 'default',
-                label: t('voiceRecorderFields.defaultMicrophone'),
+                label: t('studio:voiceRecorderFields.defaultMicrophone'),
               },
               ...devices
                 .filter((d) => d.deviceId && d.deviceId !== 'default')
@@ -160,7 +160,7 @@ export function VoiceRecorder({
                   id: d.deviceId,
                   label:
                     d.label ||
-                    t('voiceRecorderBatch31.microphoneN', { n: i + 1 }),
+                    t('studio:voiceRecorderBatch31.microphoneN', { n: i + 1 }),
                 })),
             ]}
             onValueChange={setDeviceId}
@@ -173,44 +173,46 @@ export function VoiceRecorder({
           }
         >
           {state === 'recording'
-            ? t('voiceRecorderBatch31.stopRecording')
+            ? t('studio:voiceRecorderBatch31.stopRecording')
             : state === 'starting'
-              ? t('voiceRecorderBatch31.openingMicrophone')
+              ? t('studio:voiceRecorderBatch31.openingMicrophone')
               : state === 'stopping'
-                ? t('voiceRecorderBatch31.finishing')
+                ? t('studio:voiceRecorderBatch31.finishing')
                 : take
-                  ? t('voiceRecorderStates.recordAnotherTake')
-                  : t('voiceRecorderStates.recordVoice')}
+                  ? t('studio:voiceRecorderStates.recordAnotherTake')
+                  : t('studio:voiceRecorderStates.recordVoice')}
         </Button>
       </div>
       {state === 'recording' && (
         <div role="status" className="flex items-center gap-3 text-sm">
           <span>
-            {t('voiceRecorderBatch31.recordingSeconds', {
+            {t('studio:voiceRecorderBatch31.recordingSeconds', {
               seconds: Math.floor(seconds),
             })}
           </span>
           <span>
-            {t('voiceRecorderBatch31.timeLeft', { time: clock(remaining) })}
+            {t('studio:voiceRecorderBatch31.timeLeft', {
+              time: clock(remaining),
+            })}
           </span>
           <meter
-            aria-label={t('voiceRecorder.microphoneLevel')}
+            aria-label={t('studio:voiceRecorder.microphoneLevel')}
             min={0}
             max={1}
             value={level}
           />
           <span>
-            {level >= 0.98 ? t('voiceRecorderLeftovers.tooLoud') : ''}
+            {level >= 0.98 ? t('studio:voiceRecorderLeftovers.tooLoud') : ''}
           </span>
         </div>
       )}
       <p className="text-foreground-secondary text-xs">
-        {t('voiceRecorderBatch31.limitsHint')}
+        {t('studio:voiceRecorderBatch31.limitsHint')}
       </p>
       {url && (
         <>
           <audio
-            aria-label={t('voiceRecorder.recordedVoicePreview')}
+            aria-label={t('studio:voiceRecorder.recordedVoicePreview')}
             src={url}
             controls
           />
@@ -222,7 +224,7 @@ export function VoiceRecorder({
               }
             }}
           >
-            {t('voiceRecorder.useRecording')}
+            {t('studio:voiceRecorder.useRecording')}
           </Button>
         </>
       )}

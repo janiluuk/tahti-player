@@ -22,15 +22,17 @@ export type CollectionStyleOption = {
   label: string;
 };
 
-export function collectionStyles(t: TFunction<'web'>): CollectionStyleOption[] {
+export function collectionStyles(
+  t: TFunction<['web', 'studio']>,
+): CollectionStyleOption[] {
   return [
-    { id: 'ALBUM', label: t('collectionStyles.album') },
+    { id: 'ALBUM', label: t('studio:collectionStyles.album') },
     { id: 'EP', label: 'EP' },
-    { id: 'SINGLE', label: t('collectionStyles.single') },
-    { id: 'PLAYLIST', label: t('collectionStyles.playlist') },
-    { id: 'PODCAST', label: t('collectionStyles.podcast') },
-    { id: 'DJ_SET_SERIES', label: t('collectionStyles.djSet') },
-    { id: 'SERIES', label: t('collectionStyles.showSeries') },
+    { id: 'SINGLE', label: t('studio:collectionStyles.single') },
+    { id: 'PLAYLIST', label: t('studio:collectionStyles.playlist') },
+    { id: 'PODCAST', label: t('studio:collectionStyles.podcast') },
+    { id: 'DJ_SET_SERIES', label: t('studio:collectionStyles.djSet') },
+    { id: 'SERIES', label: t('studio:collectionStyles.showSeries') },
   ];
 }
 

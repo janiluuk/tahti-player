@@ -27,7 +27,7 @@ export function FingerprintTrackPanel({
   track: StudioReleaseTrack;
   onUpdated: (match: FingerprintMatch | null) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [busy, setBusy] = useState<'refingerprint' | 'check' | null>(null);
   const [checkResult, setCheckResult] = useState<
     FingerprintMatch | 'none' | null
@@ -62,7 +62,7 @@ export function FingerprintTrackPanel({
   return (
     <div
       role="group"
-      aria-label={t('fingerprintTrackPanelLabels.fingerprintingTitle', {
+      aria-label={t('studio:fingerprintTrackPanelLabels.fingerprintingTitle', {
         title: track.title,
       })}
       className="border-border flex flex-col gap-3 rounded-md border-(length:--border-width) p-4"
@@ -72,12 +72,12 @@ export function FingerprintTrackPanel({
         {track.fingerprintMatch ? (
           <span className="text-accent-yellow-strong flex items-center gap-1.5 text-xs">
             <FingerprintIcon size={14} aria-hidden />
-            {t('fingerprintTrackPanel.matchOnFile')}
+            {t('studio:fingerprintTrackPanel.matchOnFile')}
           </span>
         ) : (
           <span className="text-foreground-secondary flex items-center gap-1.5 text-xs">
             <CheckCircle2Icon size={14} aria-hidden />
-            {t('fingerprintTrackPanel.noMatchOnFile')}
+            {t('studio:fingerprintTrackPanel.noMatchOnFile')}
           </span>
         )}
       </div>
@@ -95,8 +95,8 @@ export function FingerprintTrackPanel({
         >
           <FingerprintIcon size={14} aria-hidden className="mr-1.5" />
           {busy === 'refingerprint'
-            ? t('fingerprintTrackPanelStates.fingerprinting')
-            : t('fingerprintTrackPanelStates.reFingerprint')}
+            ? t('studio:fingerprintTrackPanelStates.fingerprinting')
+            : t('studio:fingerprintTrackPanelStates.reFingerprint')}
         </Button>
         <Button
           size="sm"
@@ -106,8 +106,8 @@ export function FingerprintTrackPanel({
         >
           <SearchIcon size={14} aria-hidden className="mr-1.5" />
           {busy === 'check'
-            ? t('fingerprintTrackPanelStates.checking')
-            : t('fingerprintTrackPanelStates.checkForAMatch')}
+            ? t('studio:fingerprintTrackPanelStates.checking')
+            : t('studio:fingerprintTrackPanelStates.checkForAMatch')}
         </Button>
       </div>
 
@@ -117,7 +117,7 @@ export function FingerprintTrackPanel({
       {checkResult && checkResult !== 'none' && (
         <div className="border-border bg-background rounded-md border-(length:--border-width) p-3">
           <p className="text-foreground-secondary mb-1 text-xs uppercase">
-            {t('fingerprintTrackPanel.previewOnlyNotSaved')}
+            {t('studio:fingerprintTrackPanel.previewOnlyNotSaved')}
           </p>
           <MatchSummary match={checkResult} />
         </div>

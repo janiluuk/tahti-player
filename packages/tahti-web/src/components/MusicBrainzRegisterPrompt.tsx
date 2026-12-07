@@ -20,7 +20,7 @@ type AssistantProps = Omit<
  * remembering "always offer" / "don't ask again" for the next release
  * (`/api/me/musicbrainz/default`, as the legacy release page did). */
 export function MusicBrainzRegisterPrompt(props: AssistantProps) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [pref, setPref] = useState<MusicbrainzDefault | undefined>(undefined);
   const [saving, setSaving] = useState(false);
 
@@ -52,10 +52,10 @@ export function MusicBrainzRegisterPrompt(props: AssistantProps) {
     toast.success(
       value
         ? t(
-            'musicBrainzRegisterPromptStates.musicbrainzRegistrationWillBeOffered',
+            'studio:musicBrainzRegisterPromptStates.musicbrainzRegistrationWillBeOffered',
           )
         : t(
-            'musicBrainzRegisterPromptStates.musicbrainzRegistrationWontBeOffered',
+            'studio:musicBrainzRegisterPromptStates.musicbrainzRegistrationWontBeOffered',
           ),
     );
   };
@@ -63,10 +63,10 @@ export function MusicBrainzRegisterPrompt(props: AssistantProps) {
   return (
     <Alert
       tone="neutral"
-      title={t('musicBrainzRegister.registerThisReleaseOnMusicbrainz')}
+      title={t('studio:musicBrainzRegister.registerThisReleaseOnMusicbrainz')}
     >
       <div className="flex flex-col gap-2">
-        <span>{t('musicBrainzRegister.musicbrainzIsTheOpenMusic')}</span>
+        <span>{t('studio:musicBrainzRegister.musicbrainzIsTheOpenMusic')}</span>
         <div className="flex flex-wrap items-center gap-2">
           <MusicBrainzSubmissionAssistant mode="release" {...props} />
           {pref === null ? (
@@ -77,7 +77,7 @@ export function MusicBrainzRegisterPrompt(props: AssistantProps) {
                 disabled={saving}
                 onClick={() => void save(true)}
               >
-                {t('musicBrainzRegister.alwaysOfferThis')}
+                {t('studio:musicBrainzRegister.alwaysOfferThis')}
               </Button>
               <Button
                 size="sm"
@@ -85,7 +85,7 @@ export function MusicBrainzRegisterPrompt(props: AssistantProps) {
                 disabled={saving}
                 onClick={() => void save(false)}
               >
-                {t('musicBrainzRegister.donTAskAgain')}
+                {t('studio:musicBrainzRegister.donTAskAgain')}
               </Button>
             </>
           ) : (
@@ -95,7 +95,7 @@ export function MusicBrainzRegisterPrompt(props: AssistantProps) {
               disabled={saving}
               onClick={() => void save(false)}
             >
-              {t('musicBrainzRegister.stopOffering')}
+              {t('studio:musicBrainzRegister.stopOffering')}
             </Button>
           )}
         </div>

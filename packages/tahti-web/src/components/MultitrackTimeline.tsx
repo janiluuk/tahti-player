@@ -150,7 +150,7 @@ export const MultitrackTimeline = ({
   onChange,
   unavailableSourceIds = [],
 }: Props) => {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [zoom, setZoom] = useState(1);
   const [currentTime, setCurrentTime] = useState(0);
   const [selectedClipId, setSelectedClipId] = useState<string | null>(null);
@@ -245,7 +245,7 @@ export const MultitrackTimeline = ({
         data-testid="multitrack-empty"
         className="border-border text-foreground-secondary rounded-lg border border-dashed p-10 text-center"
       >
-        {t('multitrackTimeline.addANativeArchiveSource')}
+        {t('studio:multitrackTimeline.addANativeArchiveSource')}
       </div>
     );
   }
@@ -260,8 +260,8 @@ export const MultitrackTimeline = ({
           onClick={togglePlay}
           aria-label={
             playing
-              ? t('multitrackTimelineStates.pausePreview')
-              : t('multitrackTimelineStates.playPreview')
+              ? t('studio:multitrackTimelineStates.pausePreview')
+              : t('studio:multitrackTimelineStates.playPreview')
           }
         >
           {playing ? <PauseIcon size={15} /> : <PlayIcon size={15} />}
@@ -273,7 +273,7 @@ export const MultitrackTimeline = ({
           size="sm"
           variant="ghost"
           onClick={() => setZoom(Math.max(0.5, zoom - 0.25))}
-          aria-label={t('multitrackTimeline.zoomOut')}
+          aria-label={t('studio:multitrackTimeline.zoomOut')}
         >
           <MinusIcon size={15} />
         </Button>
@@ -282,7 +282,7 @@ export const MultitrackTimeline = ({
           size="sm"
           variant="ghost"
           onClick={() => setZoom(Math.min(4, zoom + 0.25))}
-          aria-label={t('multitrackTimeline.zoomIn')}
+          aria-label={t('studio:multitrackTimeline.zoomIn')}
         >
           <PlusIcon size={15} />
         </Button>
@@ -295,7 +295,7 @@ export const MultitrackTimeline = ({
             onValueChange={setTime}
           >
             <div className="sr-only">
-              <Slider.Header label={t('multitrackTimeline.playhead')} />
+              <Slider.Header label={t('studio:multitrackTimeline.playhead')} />
             </div>
             <Slider.Surface>
               <Slider.Track />
@@ -320,7 +320,7 @@ export const MultitrackTimeline = ({
                   variant="plain"
                   size="flexible"
                   className="inline-flex size-7 shrink-0 items-center justify-center rounded-md whitespace-normal active:scale-100"
-                  aria-label={t('multitrackTimelineLabels.removeName', {
+                  aria-label={t('studio:multitrackTimelineLabels.removeName', {
                     name: track.name,
                   })}
                   onClick={() =>
@@ -340,7 +340,7 @@ export const MultitrackTimeline = ({
                   variant="plain"
                   size="flexible"
                   className="inline-flex size-7 shrink-0 items-center justify-center rounded-md whitespace-normal active:scale-100"
-                  aria-label={t('multitrackTimelineLabels.moveNameUp', {
+                  aria-label={t('studio:multitrackTimelineLabels.moveNameUp', {
                     name: track.name,
                   })}
                   disabled={!index}
@@ -354,9 +354,12 @@ export const MultitrackTimeline = ({
                   variant="plain"
                   size="flexible"
                   className="inline-flex size-7 shrink-0 items-center justify-center rounded-md whitespace-normal active:scale-100"
-                  aria-label={t('multitrackTimelineLabels.moveNameDown', {
-                    name: track.name,
-                  })}
+                  aria-label={t(
+                    'studio:multitrackTimelineLabels.moveNameDown',
+                    {
+                      name: track.name,
+                    },
+                  )}
                   disabled={index === value.tracks.length - 1}
                   onClick={() =>
                     onChange(reorderTimelineTracks(value, track.id, 'down'))
@@ -370,10 +373,10 @@ export const MultitrackTimeline = ({
                   className="inline-flex size-7 shrink-0 items-center justify-center rounded-md whitespace-normal active:scale-100"
                   aria-label={
                     track.muted
-                      ? t('multitrackTimelineStates.unmuteItem', {
+                      ? t('studio:multitrackTimelineStates.unmuteItem', {
                           name: track.name,
                         })
-                      : t('multitrackTimelineStates.muteItem', {
+                      : t('studio:multitrackTimelineStates.muteItem', {
                           name: track.name,
                         })
                   }
@@ -392,10 +395,10 @@ export const MultitrackTimeline = ({
                   size="flexible"
                   aria-label={
                     track.solo
-                      ? t('multitrackTimelineStates.unsoloItem', {
+                      ? t('studio:multitrackTimelineStates.unsoloItem', {
                           name: track.name,
                         })
-                      : t('multitrackTimelineStates.soloItem', {
+                      : t('studio:multitrackTimelineStates.soloItem', {
                           name: track.name,
                         })
                   }
@@ -419,10 +422,13 @@ export const MultitrackTimeline = ({
                       variant="plain"
                       size="flexible"
                       className="inline-flex h-7 items-center rounded-md px-1.5 text-xs tabular-nums active:scale-100"
-                      aria-label={t('multitrackTimelineLabels.gainForName', {
-                        name: track.name,
-                        gain: track.gainDb,
-                      })}
+                      aria-label={t(
+                        'studio:multitrackTimelineLabels.gainForName',
+                        {
+                          name: track.name,
+                          gain: track.gainDb,
+                        },
+                      )}
                       data-testid="timeline-gain-popover"
                     >
                       {track.gainDb} dB
@@ -433,9 +439,12 @@ export const MultitrackTimeline = ({
                     variant="plain"
                     size="flexible"
                     className="inline-flex size-7 shrink-0 items-center justify-center rounded-md whitespace-normal active:scale-100"
-                    aria-label={t('multitrackTimelineLabels.lowerGainForName', {
-                      name: track.name,
-                    })}
+                    aria-label={t(
+                      'studio:multitrackTimelineLabels.lowerGainForName',
+                      {
+                        name: track.name,
+                      },
+                    )}
                     onClick={() =>
                       onChange({
                         ...value,
@@ -456,9 +465,12 @@ export const MultitrackTimeline = ({
                     variant="plain"
                     size="flexible"
                     className="inline-flex size-7 shrink-0 items-center justify-center rounded-md whitespace-normal active:scale-100"
-                    aria-label={t('multitrackTimelineLabels.raiseGainForName', {
-                      name: track.name,
-                    })}
+                    aria-label={t(
+                      'studio:multitrackTimelineLabels.raiseGainForName',
+                      {
+                        name: track.name,
+                      },
+                    )}
                     onClick={() =>
                       onChange({
                         ...value,

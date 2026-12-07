@@ -14,7 +14,7 @@ import { PageError } from '../PageStates';
 /** Collections you subscribed to on other people's pages. Hidden until
  * there is at least one. */
 export function SubscribedCollections() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [items, setItems] = useState<SubscribedCollection[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -35,7 +35,7 @@ export function SubscribedCollections() {
 
   if (loadError) {
     return (
-      <SectionShell title={t('subscribedCollectionsText.subscribed')}>
+      <SectionShell title={t('studio:subscribedCollectionsText.subscribed')}>
         <PageError
           title={t('loadErrors.couldNotLoadSubscribedCollections')}
           description={loadError}
@@ -50,7 +50,7 @@ export function SubscribedCollections() {
   }
 
   return (
-    <SectionShell title={t('subscribedCollectionsText.subscribed')}>
+    <SectionShell title={t('studio:subscribedCollectionsText.subscribed')}>
       <CardGrid>
         {items.map((collection) => (
           <Link

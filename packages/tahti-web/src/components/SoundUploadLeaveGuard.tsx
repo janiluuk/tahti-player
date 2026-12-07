@@ -10,7 +10,7 @@ export function SoundUploadLeaveGuard({
 }: {
   isSending: () => boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const guard = useBlocker({
     shouldBlockFn: isSending,
     enableBeforeUnload: isSending,
@@ -22,14 +22,14 @@ export function SoundUploadLeaveGuard({
       isOpen={guard.status === 'blocked'}
       onClose={() => guard.reset?.()}
     >
-      <Dialog.Title>{t('uploadProgress.leaveTitle')}</Dialog.Title>
+      <Dialog.Title>{t('studio:uploadProgress.leaveTitle')}</Dialog.Title>
       <Dialog.Description>
-        {t('uploadProgress.leaveDescription')}
+        {t('studio:uploadProgress.leaveDescription')}
       </Dialog.Description>
       <Dialog.Actions>
-        <Dialog.Close>{t('uploadProgress.stay')}</Dialog.Close>
+        <Dialog.Close>{t('studio:uploadProgress.stay')}</Dialog.Close>
         <Button intent="danger" onClick={() => guard.proceed?.()}>
-          {t('uploadProgress.leave')}
+          {t('studio:uploadProgress.leave')}
         </Button>
       </Dialog.Actions>
     </Dialog.Root>

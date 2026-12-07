@@ -15,7 +15,7 @@ export function SoundUploadProgress({
   sending: boolean;
   onCancel: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const percent = uploadPercent(progress);
 
   return (
@@ -23,23 +23,23 @@ export function SoundUploadProgress({
       <div className="flex items-center justify-between gap-3 text-sm">
         <span aria-live="polite" className="tabular-nums">
           {sending
-            ? t('uploadProgress.sending', { percent })
-            : t('uploadProgress.finishing')}
+            ? t('studio:uploadProgress.sending', { percent })
+            : t('studio:uploadProgress.finishing')}
         </span>
         {sending ? (
           <Button variant="text" size="xs" onClick={onCancel}>
-            {t('uploadProgress.cancel')}
+            {t('studio:uploadProgress.cancel')}
           </Button>
         ) : null}
       </div>
       <Meter
         role="progressbar"
-        aria-label={t('uploadProgress.label')}
+        aria-label={t('studio:uploadProgress.label')}
         value={sending ? percent : 100}
       />
       {sending ? (
         <p className="text-foreground-secondary text-xs">
-          {t('uploadProgress.keepOpen')}
+          {t('studio:uploadProgress.keepOpen')}
         </p>
       ) : null}
     </div>

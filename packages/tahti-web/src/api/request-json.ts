@@ -1,4 +1,5 @@
 import { apiErrorDetail, type ApiErrorBody } from './api-error-detail';
+import { getAuthSession } from './auth-session-client';
 import { apiBase } from './http';
 
 /** Thrown by `requestJson` for a non-2xx response; carries the API's
@@ -16,14 +17,15 @@ export class RequestJsonError extends Error {
   }
 }
 
-/** The standard JSON request helper: credentials included, JSON in/out,
- * API validation `issues`, `error` or `message` become the thrown message. */
+/** The standard JSON request helper: credentials included plus the bearer
+ * token (refreshed once on a 401), JSON in/out, API validation `issues`,
+ * `error` or `message` become the thrown message. */
 export async function requestJson<T>(
   path: string,
   init?: RequestInit,
 ): Promise<{ data: T; status: number }> {
   const { headers: initHeaders, ...rest } = init ?? {};
-  const res = await fetch(`${apiBase()}${path}`, {
+  const res = await getAuthSession().fetchWithAuth(`${apiBase()}${path}`, {
     credentials: 'include',
     ...rest,
     headers: {

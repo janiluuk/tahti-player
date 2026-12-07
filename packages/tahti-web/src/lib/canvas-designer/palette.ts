@@ -4,35 +4,35 @@ export const COLOR_PALETTES: Palette[] = [
   {
     id: 'aurora',
     get label() {
-      return i18n.t('web:coverArtPalettes.aurora');
+      return i18n.t('studio:coverArtPalettes.aurora');
     },
     colors: ['#6C5CE7', '#00CEC9', '#FD79A8', '#FDCB6E', '#00B894'],
   },
   {
     id: 'coral',
     get label() {
-      return i18n.t('web:coverArtPalettes.coral');
+      return i18n.t('studio:coverArtPalettes.coral');
     },
     colors: ['#FF6B6B', '#FFE66D', '#4ECDC4', '#A29BFE', '#2D3436'],
   },
   {
     id: 'deep',
     get label() {
-      return i18n.t('web:coverArtPalettes.deep');
+      return i18n.t('studio:coverArtPalettes.deep');
     },
     colors: ['#0F0C29', '#302B63', '#24243E', '#E8B4F3', '#FF6B6B'],
   },
   {
     id: 'amber',
     get label() {
-      return i18n.t('web:coverArtPalettes.amber');
+      return i18n.t('studio:coverArtPalettes.amber');
     },
     colors: ['#FF6348', '#FF9F43', '#FECA57', '#FF6B6B', '#C8D6E5'],
   },
   {
     id: 'violet',
     get label() {
-      return i18n.t('web:coverArtPalettes.violet');
+      return i18n.t('studio:coverArtPalettes.violet');
     },
     colors: ['#6F1E51', '#AB83A1', '#E1B1C7', '#F19066', '#FDCAE3'],
   },

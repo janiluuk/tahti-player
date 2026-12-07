@@ -9,6 +9,11 @@ import { cn } from '../../lib/cn';
 import { inAppPath, isPlainLeftClick } from '../../lib/inAppPath';
 import { ListingDate } from '../ListingDate';
 import { NotificationCoverThumb } from '../NotificationCoverThumb';
+import {
+  mentionsYourChannel,
+  NotificationChannelText,
+  useOwnChannelSlug,
+} from '../notifications/NotificationChannelText';
 import { PageEmpty, PageError } from '../PageStates';
 import { NotificationEventInvites } from './NotificationEventInvites';
 import { type TopNavState } from './useTopNavState';
@@ -18,11 +23,13 @@ import { type TopNavState } from './useTopNavState';
 function NotificationLink({
   url,
   onNavigate,
+  overlayLabel,
   children,
 }: {
   url: string;
   onNavigate: () => void;
-  children: ReactNode;
+  overlayLabel?: string;
+  children?: ReactNode;
 }) {
   const router = useRouter();
   const appPath =
@@ -32,7 +39,10 @@ function NotificationLink({
   return (
     <a
       href={appPath ?? url}
-      className="block hover:underline"
+      aria-label={overlayLabel}
+      className={
+        overlayLabel ? 'absolute inset-0 rounded-md' : 'block hover:underline'
+      }
       onClick={(event) => {
         onNavigate();
         if (!appPath || event.defaultPrevented || !isPlainLeftClick(event)) {
@@ -51,6 +61,7 @@ function NotificationLink({
  * opens it. */
 export function NotificationsPopover({ nav }: { nav: TopNavState }) {
   const { t } = useTranslation('web');
+  const ownChannelSlug = useOwnChannelSlug();
   const {
     notificationsOpen,
     setNotificationsOpen,
@@ -134,7 +145,7 @@ export function NotificationsPopover({ nav }: { nav: TopNavState }) {
                 >
                   <div className="flex items-start gap-2">
                     <NotificationCoverThumb notification={notification} />
-                    <div className="min-w-0 flex-1">
+                    <div className="relative min-w-0 flex-1">
                       {notification.readAt ? null : (
                         <span className="sr-only">
                           {t('notificationsPopover.unread')}{' '}
@@ -145,7 +156,35 @@ export function NotificationsPopover({ nav }: { nav: TopNavState }) {
                           {t('notificationsPopover.needsAcknowledgement')}
                         </Badge>
                       ) : null}
-                      {notification.url ? (
+                      {notification.url &&
+                      mentionsYourChannel(notification, ownChannelSlug) ? (
+                        <>
+                          <NotificationLink
+                            url={notification.url}
+                            overlayLabel={notification.title}
+                            onNavigate={() => {
+                              if (
+                                !notification.readAt &&
+                                !notification.sticky
+                              ) {
+                                void acknowledgeNotification(notification.id);
+                              }
+                            }}
+                          />
+                          <span className="font-semibold">
+                            <NotificationChannelText
+                              text={notification.title}
+                            />
+                          </span>
+                          {notification.body ? (
+                            <span className="mt-0.5 block">
+                              <NotificationChannelText
+                                text={notification.body}
+                              />
+                            </span>
+                          ) : null}
+                        </>
+                      ) : notification.url ? (
                         <NotificationLink
                           url={notification.url}
                           onNavigate={() => {
@@ -166,11 +205,15 @@ export function NotificationsPopover({ nav }: { nav: TopNavState }) {
                       ) : (
                         <>
                           <span className="font-semibold">
-                            {notification.title}
+                            <NotificationChannelText
+                              text={notification.title}
+                            />
                           </span>
                           {notification.body ? (
                             <span className="mt-0.5 block">
-                              {notification.body}
+                              <NotificationChannelText
+                                text={notification.body}
+                              />
                             </span>
                           ) : null}
                         </>

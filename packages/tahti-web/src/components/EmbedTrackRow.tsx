@@ -51,7 +51,7 @@ export function EmbedTrackRow({
   actions,
   onSoftArtwork,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [embedOpen, setEmbedOpen] = useState(false);
   const [softArtworkUrl, setSoftArtworkUrl] = useState<string | null>(null);
   const onSoftArtworkRef = useRef(onSoftArtwork);
@@ -135,8 +135,8 @@ export function EmbedTrackRow({
             onClick={() => void start()}
             aria-label={
               isPlaying
-                ? t('embedTrackRowStates.pauseOn', { title, label })
-                : t('embedTrackRowStates.playOn', { title, label })
+                ? t('studio:embedTrackRowStates.pauseOn', { title, label })
+                : t('studio:embedTrackRowStates.playOn', { title, label })
             }
           >
             <LibraryItemRow
@@ -156,10 +156,12 @@ export function EmbedTrackRow({
                 </span>
               }
               title={<span className="block truncate">{title}</span>}
-              subtitle={t('embedTrackRowLabels.listenOnLabel', { label })}
+              subtitle={t('studio:embedTrackRowLabels.listenOnLabel', {
+                label,
+              })}
               actions={
                 <span className="text-foreground-secondary font-mono text-[10px] tracking-wide uppercase">
-                  {t('embedTrackRowText.embed')}
+                  {t('studio:embedTrackRowText.embed')}
                 </span>
               }
             />

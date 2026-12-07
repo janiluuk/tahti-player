@@ -42,7 +42,7 @@ import {
 } from '../api/studio-extras';
 import type { StudioCollection, StudioRelease } from '../api/studio-types';
 import { toastWithUndo } from '../lib/undoToast';
-import { webT } from '../lib/webT';
+import { studioT, webT } from '../lib/webT';
 import { useAuthStore } from '../stores/authStore';
 import { usePlayerStore } from '../stores/playerStore';
 import { ChannelRotationEditor } from './ChannelRotationEditor';
@@ -55,7 +55,7 @@ const isPlaylist = (collection: StudioCollection) =>
   collection.style === 'CUSTOM';
 
 export const ChannelRadioPlaylistPanel: FC = () => {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'studio']);
   const [programme, setProgramme] = useState<ProgrammeView | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [playlists, setPlaylists] = useState<StudioCollection[]>([]);
@@ -205,7 +205,7 @@ export const ChannelRadioPlaylistPanel: FC = () => {
     );
     const releaseGroups = releases.map((release) => ({
       id: `release-${release.id}`,
-      label: t('channelRadioPlaylistPanelLabels.releaseTitle', {
+      label: t('studio:channelRadioPlaylistPanelLabels.releaseTitle', {
         title: release.title,
       }),
       items: (release.tracks ?? [])
@@ -214,7 +214,7 @@ export const ChannelRadioPlaylistPanel: FC = () => {
     }));
     const playlistGroups = playlists.map((playlist) => ({
       id: `playlist-${playlist.slug}`,
-      label: t('channelRadioPlaylistPanelLabels.playlistName', {
+      label: t('studio:channelRadioPlaylistPanelLabels.playlistName', {
         name: playlist.name,
       }),
       items: (playlist.items ?? [])
@@ -226,17 +226,17 @@ export const ChannelRadioPlaylistPanel: FC = () => {
     return [
       {
         id: 'tracks',
-        label: t('channelRadioPlaylistPanel.tracks'),
+        label: t('studio:channelRadioPlaylistPanel.tracks'),
         items: tracks,
       },
       {
         id: 'dj-sets',
-        label: t('channelRadioPlaylistPanel.djSets'),
+        label: t('studio:channelRadioPlaylistPanel.djSets'),
         items: djSets,
       },
       {
         id: 'clips',
-        label: t('channelRadioPlaylistPanel.clips'),
+        label: t('studio:channelRadioPlaylistPanel.clips'),
         items: clips,
       },
       ...releaseGroups,
@@ -439,12 +439,12 @@ export const ChannelRadioPlaylistPanel: FC = () => {
           </span>
           <div className="min-w-0">
             <SectionTitle
-              title={t('radioPlaylist.automaticProgramme')}
+              title={t('studio:radioPlaylist.automaticProgramme')}
               wrap
               className="font-display tracking-tight"
             />
             <p className="text-foreground-secondary text-xs">
-              {t('radioPlaylist.onePlaceForEverythingThat')}
+              {t('studio:radioPlaylist.onePlaceForEverythingThat')}
             </p>
           </div>
         </div>
@@ -457,8 +457,8 @@ export const ChannelRadioPlaylistPanel: FC = () => {
             }`}
           >
             {fallbackEnabled
-              ? t('channelRadioPlaylistPanelStates.on')
-              : t('channelRadioPlaylistPanelStates.off')}
+              ? t('studio:channelRadioPlaylistPanelStates.on')
+              : t('studio:channelRadioPlaylistPanelStates.off')}
           </span>
           <Toggle
             checked={fallbackEnabled}
@@ -476,7 +476,7 @@ export const ChannelRadioPlaylistPanel: FC = () => {
           className="border-border bg-accent-orange/10 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 text-sm sm:px-5"
         >
           <p className="min-w-0">
-            {t('radioPlaylist.linkedCollection', {
+            {t('studio:radioPlaylist.linkedCollection', {
               name: linked.name,
               tracks: linked.trackCount,
             })}
@@ -490,12 +490,14 @@ export const ChannelRadioPlaylistPanel: FC = () => {
               void unlink().then((ok) => {
                 setBusy(false);
                 if (ok) {
-                  toast.success(t('radioPlaylist.linkedCollectionCleared'));
+                  toast.success(
+                    t('studio:radioPlaylist.linkedCollectionCleared'),
+                  );
                 }
               });
             }}
           >
-            {t('radioPlaylist.unlinkCollection')}
+            {t('studio:radioPlaylist.unlinkCollection')}
           </Button>
         </div>
       ) : null}
@@ -512,7 +514,7 @@ export const ChannelRadioPlaylistPanel: FC = () => {
         >
           <Tabs.Tab>
             <TabLabel icon={<RadioIcon size={14} />}>
-              {t('radioPlaylist.programme')}
+              {t('studio:radioPlaylist.programme')}
             </TabLabel>
           </Tabs.Tab>
           <Tabs.Tab>
@@ -520,7 +522,7 @@ export const ChannelRadioPlaylistPanel: FC = () => {
               icon={<ListMusicIcon size={14} />}
               count={rotation.length}
             >
-              {t('radioPlaylist.activeRotation')}
+              {t('studio:radioPlaylist.activeRotation')}
             </TabLabel>
           </Tabs.Tab>
         </Tabs.List>
@@ -531,25 +533,25 @@ export const ChannelRadioPlaylistPanel: FC = () => {
           <div className="border-border bg-background flex flex-col gap-4 rounded-lg border p-4">
             <div>
               <h3 className="text-sm font-bold">
-                {t('radioPlaylist.playlistSource')}
+                {t('studio:radioPlaylist.playlistSource')}
               </h3>
               <p className="text-foreground-secondary mt-0.5 text-xs">
-                {t('radioPlaylist.chooseAPlaylistThenPublish')}
+                {t('studio:radioPlaylist.chooseAPlaylistThenPublish')}
               </p>
             </div>
 
             <Select
-              label={t('radioPlaylist.playlist')}
+              label={t('studio:radioPlaylist.playlist')}
               value={selectedSlug}
               onValueChange={setSelectedSlug}
               placeholder={
                 playlists.length === 0
-                  ? t('channelRadioPlaylistPanelStates.noPlaylistsYet')
-                  : t('channelRadioPlaylistPanelStates.chooseAPlaylist')
+                  ? t('studio:channelRadioPlaylistPanelStates.noPlaylistsYet')
+                  : t('studio:channelRadioPlaylistPanelStates.chooseAPlaylist')
               }
               options={playlists.map((playlist) => ({
                 id: playlist.slug,
-                label: webT()('radioPlaylist30j.option', {
+                label: studioT()('studio:radioPlaylist30j.option', {
                   name: playlist.name,
                   count: playlist.itemCount ?? playlist.items?.length ?? 0,
                 }),
@@ -562,23 +564,26 @@ export const ChannelRadioPlaylistPanel: FC = () => {
                 disabled={busy || !selectedSlug || selectedPlaylistActive}
                 onClick={() => void applySelected()}
               >
-                {t('radioPlaylist.usePlaylist')}
+                {t('studio:radioPlaylist.usePlaylist')}
               </Button>
               {selectedPlaylist ? (
                 <EditIconLink
                   variant="text"
-                  label={t('radioPlaylist.editTracks')}
+                  label={t('studio:radioPlaylist.editTracks')}
                   search={{ edit: true }}
                   to="/studio/collections/$slug"
                   params={{ slug: selectedPlaylist.slug }}
                 />
               ) : null}
-              <Tooltip content={t('radioPlaylist.createPlaylist')} side="top">
+              <Tooltip
+                content={t('studio:radioPlaylist.createPlaylist')}
+                side="top"
+              >
                 <Button
                   size="icon-sm"
                   variant="text"
                   onClick={() => setCreating((current) => !current)}
-                  aria-label={t('radioPlaylist.createPlaylist')}
+                  aria-label={t('studio:radioPlaylist.createPlaylist')}
                   aria-pressed={creating}
                 >
                   <PlusIcon size={16} aria-hidden />
@@ -595,7 +600,7 @@ export const ChannelRadioPlaylistPanel: FC = () => {
                 }}
               >
                 <Input
-                  label={t('radioPlaylist.playlistName')}
+                  label={t('studio:radioPlaylist.playlistName')}
                   value={newName}
                   onChange={(event) => setNewName(event.target.value)}
                   autoFocus
@@ -606,7 +611,7 @@ export const ChannelRadioPlaylistPanel: FC = () => {
                     disabled={busy || !newName.trim()}
                     type="submit"
                   >
-                    {t('radioPlaylist.create')}
+                    {t('studio:radioPlaylist.create')}
                   </Button>
                 </div>
               </form>
@@ -616,10 +621,10 @@ export const ChannelRadioPlaylistPanel: FC = () => {
           <div className="border-border bg-background flex flex-col gap-4 rounded-lg border p-4">
             <div>
               <h3 className="text-sm font-bold">
-                {t('radioPlaylist.offlineProgrammeSettings')}
+                {t('studio:radioPlaylist.offlineProgrammeSettings')}
               </h3>
               <p className="text-foreground-secondary mt-0.5 text-xs">
-                {t('radioPlaylist.keepTheRotationPredictableOr')}
+                {t('studio:radioPlaylist.keepTheRotationPredictableOr')}
               </p>
             </div>
 
@@ -627,21 +632,21 @@ export const ChannelRadioPlaylistPanel: FC = () => {
               items={[
                 {
                   id: 'shuffle',
-                  label: t('channelRadioPlaylistPanel.shuffle'),
+                  label: t('studio:channelRadioPlaylistPanel.shuffle'),
                 },
                 {
                   id: 'ordered',
-                  label: t('channelRadioPlaylistPanel.inOrder'),
+                  label: t('studio:channelRadioPlaylistPanel.inOrder'),
                 },
               ]}
               selected={fallbackMode}
               onChange={(id) => setFallbackMode(id as 'shuffle' | 'ordered')}
-              aria-label={t('radioPlaylist.rotationMode')}
+              aria-label={t('studio:radioPlaylist.rotationMode')}
             />
 
             <Toggle
-              label={t('radioPlaylist.autoAddUploads')}
-              description={t('radioPlaylist.addNewReadyUploadsTo')}
+              label={t('studio:radioPlaylist.autoAddUploads')}
+              description={t('studio:radioPlaylist.addNewReadyUploadsTo')}
               showLabel
               labelPosition="start"
               checked={fallbackAutoEnroll}
@@ -651,8 +656,10 @@ export const ChannelRadioPlaylistPanel: FC = () => {
 
             <div className="flex flex-wrap items-center gap-3">
               <Toggle
-                label={t('radioPlaylist.playClipsBetweenPrograms')}
-                description={t('radioPlaylist.includeActiveClipsFromThe')}
+                label={t('studio:radioPlaylist.playClipsBetweenPrograms')}
+                description={t(
+                  'studio:radioPlaylist.includeActiveClipsFromThe',
+                )}
                 showLabel
                 labelPosition="start"
                 labelClassName="min-w-0 flex-1"
@@ -667,7 +674,7 @@ export const ChannelRadioPlaylistPanel: FC = () => {
                 variant="secondary"
                 disabled={busy || !programme || !announcementsEnabled}
               >
-                {t('radioPlaylist.manageClips')}
+                {t('studio:radioPlaylist.manageClips')}
               </ButtonLink>
             </div>
 
@@ -675,7 +682,7 @@ export const ChannelRadioPlaylistPanel: FC = () => {
               <SaveButton
                 disabled={!programme || !settingsDirty}
                 saving={busy}
-                label={t('radioPlaylist.saveSettings')}
+                label={t('studio:radioPlaylist.saveSettings')}
                 onClick={() => void saveSettings()}
               />
             </div>
@@ -719,31 +726,31 @@ export const ChannelRadioPlaylistPanel: FC = () => {
         className="max-w-md"
       >
         <Dialog.Title>
-          {t('radioPlaylist.addTracksToActiveRotation')}
+          {t('studio:radioPlaylist.addTracksToActiveRotation')}
         </Dialog.Title>
         <Dialog.Description>
           {pendingAdd
-            ? webT()('radioPlaylist30j.contains', {
+            ? studioT()('studio:radioPlaylist30j.contains', {
                 name: pendingAdd.label,
                 count: pendingAdd.items.length,
               })
             : ''}
         </Dialog.Description>
         <div className="border-border bg-background-secondary/40 rounded-lg border p-3 text-sm">
-          <p>{t('radioPlaylist.appendKeepsTheCurrentRotation')}</p>
+          <p>{t('studio:radioPlaylist.appendKeepsTheCurrentRotation')}</p>
           <p className="mt-2">
-            {t('radioPlaylist.overwriteReplacesTheActiveRotation')}
+            {t('studio:radioPlaylist.overwriteReplacesTheActiveRotation')}
           </p>
         </div>
         <Dialog.Actions>
           <Button variant="secondary" onClick={() => setPendingAdd(null)}>
-            {t('radioPlaylist.cancel')}
+            {t('studio:radioPlaylist.cancel')}
           </Button>
           <Button variant="secondary" onClick={() => void confirmAdd('append')}>
-            {t('radioPlaylist.appendTracks')}
+            {t('studio:radioPlaylist.appendTracks')}
           </Button>
           <Button intent="danger" onClick={() => void confirmAdd('overwrite')}>
-            {t('radioPlaylist.overwriteRotation')}
+            {t('studio:radioPlaylist.overwriteRotation')}
           </Button>
         </Dialog.Actions>
       </Dialog.Root>
