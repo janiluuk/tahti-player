@@ -3861,7 +3861,6 @@
     "quickAutoTrim": "Pika-automaattileikkaus",
     "multitrackSession": "Multitrack-istunto",
     "untitledRecordings": "Nimettömät tallenteet",
-    "trackNumbered": "Kappale {{number}}",
     "midiUnreadable": "Tiedostoa ei voitu lukea MIDI-tiedostona.",
     "midiNoNotes": "Tästä MIDI-tiedostosta ei löytynyt sävelkorkeuksia sisältäviä nuotteja."
   }

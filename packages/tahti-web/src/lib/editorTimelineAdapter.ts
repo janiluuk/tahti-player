@@ -64,7 +64,7 @@ export function toEditorTimeline(
       id: track.id,
       name:
         track.name ||
-        i18n.t('studio:studioFallbacks.trackNumbered', { number: index + 1 }),
+        i18n.t('web:trackFallbacks.numbered', { number: index + 1 }),
       color: track.color || '#3b82f6',
       gainDb: volumeToGainDb(track.volume ?? 0.8),
       muted: Boolean(track.mute),

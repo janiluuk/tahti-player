@@ -101,7 +101,7 @@ function resolvePlaylistEntry(
     title:
       track?.title ||
       fileName ||
-      i18n.t('studio:studioFallbacks.trackNumbered', {
+      i18n.t('web:trackFallbacks.numbered', {
         number: fallbackIndex + 1,
       }),
     artist: track?.artist ?? null,
@@ -193,7 +193,7 @@ function parseRekordboxText(text: string): TracklistEntry[] {
     const columns = line.split('\t');
     const title =
       columns[titleIndex]?.trim() ||
-      i18n.t('studio:studioFallbacks.trackNumbered', { number: index + 1 });
+      i18n.t('web:trackFallbacks.numbered', { number: index + 1 });
     const artist =
       artistIndex >= 0 ? columns[artistIndex]?.trim() || null : null;
     const durationSec =

@@ -3861,7 +3861,6 @@
     "quickAutoTrim": "Quick auto-trim",
     "multitrackSession": "Multitrack session",
     "untitledRecordings": "Untitled recordings",
-    "trackNumbered": "Track {{number}}",
     "midiUnreadable": "This file could not be read as MIDI.",
     "midiNoNotes": "No pitched notes found in this MIDI file."
   }
