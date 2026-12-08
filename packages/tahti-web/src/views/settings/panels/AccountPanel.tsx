@@ -3,6 +3,7 @@ import {
   CreditCardIcon,
   Database,
   Download,
+  FlagIcon,
   Landmark,
   LogInIcon,
   Shield,
@@ -41,6 +42,7 @@ import { AccountBillingPanel } from './AccountBillingPanel';
 import { AccountOverview } from './AccountOverview';
 import { AccountStoragePanel } from './AccountStoragePanel';
 import { ACCOUNT_TAB_IDS, accountTabIndex } from './accountTabGroups';
+import { ReportsPanel } from './ReportsPanel';
 
 export function AccountPanel() {
   const { t } = useTranslation('web');
@@ -153,6 +155,12 @@ export function AccountPanel() {
       label: t('settingsBody.account.tabPrivacy'),
       icon: <Shield size={14} />,
       content: <PrivacyDataPanel username={user.username} />,
+    },
+    {
+      id: 'reports',
+      label: t('myReports.tab'),
+      icon: <FlagIcon size={14} />,
+      content: <ReportsPanel />,
     },
   ];
 

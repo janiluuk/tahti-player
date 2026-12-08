@@ -40,12 +40,15 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.581',
+    version: '0.0.582',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Tahti’s own stations can have an AI DJ between tracks. It talks only about what Tahti knows, the track, the artist, new releases and shows, and the radio card always says AI DJ when it is speaking.',
+          'While a station takes requests, Request a song lets you pick a track from its playlist with a short message, and the DJ gives you a shoutout before it plays.',
+          'Artist pages say On other sites instead of Embeds, and the profile, link page and Studio preview all show the same place, like Helsinki, Finland.',
           'The radio calendar and other signed-in pages keep loading after you have been away a while, and in the desktop app, instead of showing “Could not load bookings”.',
           'Chat opens without a sign-in pop-up: anyone can read the public rooms, with a Sign in button on the page, and signed-in listeners get My chats with the rooms they have opened and how many new messages each has, in parentheses.',
           'Track lists on artist pages and elsewhere show each track’s waveform again, and so do the player bar and the Discover player, so you can see where a track builds before you press play.',
@@ -60,6 +63,9 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Reply under a listener’s comment right on your track page, without going through Studio.',
+          'Settings → Channel lets you keep the AI DJ from ever talking about your music; nobody can request your tracks then either.',
+          'A Spotify artist profile can only be linked to one Tahti account, so nobody else can claim yours.',
           'When a notification mentions your channel, “your channel” is a link, so one tap takes you to your channel page.',
           'A new upload shows as processing until its waveform is ready, so a track never appears finished with a blank waveform.',
           'Studio → Fans → Comments & questions gathers what listeners wrote on your tracks, channel and events, unanswered questions first, and you can reply in the thread from there.',
@@ -70,6 +76,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'Settings → Account → Reports shows where each report you sent stands and tells you when the board closes it, and artists see reports about their own work without the sender’s name.',
+          'You can report a page for pretending to be you or another artist.',
           'The new sign-in email only arrives when a new device also signs in from a city or country you have not used, and it says where, so it stays rare and worth reading.',
           'You get an email whenever your payout account is set up, approved, paused or given a new bank account, so nobody can quietly redirect your earnings.',
           'Help → Keeping your account safe and Why Tahti exists now spell out how Tahti protects your artist name and your money.',
@@ -77,6 +85,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Last.fm and ListenBrainz setup opens a clear step-by-step dialog with links straight to the right Last.fm and ListenBrainz pages, so connecting scrobbling takes a minute.',
           'With Match system on, the Light / Dark switch greys out, so it is clear the app follows your device.',
           'What’s new shows each cycle as written-out dates in your language and says which web version it shipped in.',
+        ],
+      },
+      {
+        id: 'admin',
+        label: 'Admin',
+        highlights: [
+          'Admin → Radio → AI DJ turns the DJ on per station, sets how often it talks and in which languages, edits what it is asked to say, and holds every new line for approval. Talk that names a link or a claim not in its facts can only be rejected.',
         ],
       },
       {

@@ -28,6 +28,7 @@ import {
 import { useAuthStore } from '../../../stores/authStore';
 import { StudioBrandingPanel } from '../../studio/StudioBrandingView';
 import { SettingsHint, SettingsToggle } from '../SettingsFields';
+import { AiDjOptOutToggle } from './AiDjOptOutToggle';
 import { ChannelAutoplayToggle } from './ChannelAutoplayToggle';
 import { channelRenameNote } from './channelRenameNote';
 
@@ -139,6 +140,7 @@ export function ChannelPanel({
                 }
               />
               <ChannelAutoplayToggle />
+              <AiDjOptOutToggle />
             </div>
           </StudioPanel>
           <StudioPanel

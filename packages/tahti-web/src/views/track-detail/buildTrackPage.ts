@@ -203,7 +203,8 @@ export function buildTrackPage(t: TrackDetailState, playable: TahtiPlayable) {
     {
       timed = true,
       isQuestion = false,
-    }: { timed?: boolean; isQuestion?: boolean } = {},
+      parentId,
+    }: { timed?: boolean; isQuestion?: boolean; parentId?: string } = {},
   ): Promise<boolean> => {
     const body = (bodyOverride ?? commentBody).trim();
     if (!body || !commentsEnabled || !user) {
@@ -217,9 +218,12 @@ export function buildTrackPage(t: TrackDetailState, playable: TahtiPlayable) {
     // observes a real playback position for them — stamping "[0:00]" on
     // every comment would be misleading, so those go in untimed.
     const stamped =
-      embedSrc || !timed ? body : formatTimedCommentBody(clock, body);
+      embedSrc || !timed || parentId
+        ? body
+        : formatTimedCommentBody(clock, body);
     const result = await postTrackComment(id, stamped, shareKey, {
       isQuestion,
+      parentId,
     });
     setCommentBusy(false);
     if (!result.ok) {

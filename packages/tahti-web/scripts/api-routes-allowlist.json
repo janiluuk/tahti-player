@@ -1,4 +1,15 @@
 {
   "/api/admin/i18n/languages": "The API has no translation routes. Admin → Languages shows \"Not available yet\" on a 404 instead of offering Add/Import.",
-  "/api/admin/i18n/languages/:param/import": "Same as /api/admin/i18n/languages — import stays client-mocked until the API ships translation routes."
+  "/api/admin/i18n/languages/:param/import": "Same as /api/admin/i18n/languages — import stays client-mocked until the API ships translation routes.",
+  "/api/admin/ai-dj/settings": "Next 50t AI DJ (tahti-org#1235); remove once a tahti-org release includes it.",
+  "/api/admin/ai-dj/segments": "Same as /api/admin/ai-dj/settings.",
+  "/api/admin/ai-dj/segments/:param/review": "Same as /api/admin/ai-dj/settings.",
+  "/api/admin/ai-dj/templates": "Same as /api/admin/ai-dj/settings.",
+  "/api/admin/ai-dj/templates/:param/:param": "Same as /api/admin/ai-dj/settings.",
+  "/api/me/channel/ai-dj": "Same as /api/admin/ai-dj/settings.",
+  "/api/channels/:param/request-library": "Same as /api/admin/ai-dj/settings.",
+  "/api/channels/:param/song-requests": "Same as /api/admin/ai-dj/settings.",
+  "/api/me/song-requests": "Same as /api/admin/ai-dj/settings.",
+  "/api/me/reports": "Reports the signed-in user filed (tahti-org#1235); remove once a tahti-org release includes it.",
+  "/api/me/reports/about-me": "Same as /api/me/reports."
 }

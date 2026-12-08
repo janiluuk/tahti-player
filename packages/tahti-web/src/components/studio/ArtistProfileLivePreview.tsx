@@ -3,7 +3,7 @@ import { MediaArtwork } from '@tahti-player/ui';
 
 import type { ProfileFields } from '../../api/studio-extras';
 import { artistHeroImage } from '../../lib/avatarTheme';
-import { countryName } from '../../lib/countries';
+import { artistPlaceLabel } from '../../lib/countries';
 import { HelpTitle } from '../HelpTitle';
 import { Nameplate } from '../Nameplate';
 
@@ -16,9 +16,7 @@ export function ArtistProfileLivePreview({
   roleLabels: string[];
 }) {
   const { t } = useTranslation('web');
-  const location = [profile.defaultLocation, countryName(profile.countryCode)]
-    .filter(Boolean)
-    .join(', ');
+  const location = artistPlaceLabel(profile) ?? '';
   const bio = (profile.bio ?? '').trim();
   const hero = artistHeroImage({
     username: profile.username,

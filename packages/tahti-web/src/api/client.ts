@@ -288,7 +288,7 @@ export async function postTrackComment(
   id: string,
   body: string,
   shareKey?: string,
-  options: { isQuestion?: boolean } = {},
+  options: { isQuestion?: boolean; parentId?: string } = {},
 ): Promise<{ ok: true; data: TrackComment } | { ok: false; error: string }> {
   if (isForceMock()) {
     return {
@@ -300,7 +300,8 @@ export async function postTrackComment(
         authorDisplayName: 'You',
         authorAvatarUrl: null,
         createdAt: new Date().toISOString(),
-        isQuestion: options.isQuestion ?? false,
+        isQuestion: options.parentId ? false : (options.isQuestion ?? false),
+        parentId: options.parentId ?? null,
       },
     };
   }
@@ -309,7 +310,12 @@ export async function postTrackComment(
       withShareKey(`/api/comments/track/${encodeURIComponent(id)}`, shareKey),
       {
         method: 'POST',
-        body: JSON.stringify({ body, isQuestion: options.isQuestion }),
+        body: JSON.stringify({
+          body,
+          ...(options.parentId
+            ? { parentId: options.parentId }
+            : { isQuestion: options.isQuestion }),
+        }),
       },
     );
     return { ok: true, data };

@@ -1,10 +1,11 @@
-/** Admin → Radio page sections (Feature · Playlist · Stations · Opt-outs · History); `presets` stays the URL id. */
+/** Admin → Radio page sections (Feature · Playlist · Stations · Opt-outs · History · AI DJ); `presets` stays the URL id. */
 export const ADMIN_RADIO_TABS = [
   'feature',
   'playlist',
   'presets',
   'opt-outs',
   'history',
+  'ai-dj',
 ] as const;
 
 export type AdminRadioTabId = (typeof ADMIN_RADIO_TABS)[number];

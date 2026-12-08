@@ -1,6 +1,6 @@
 # AI DJ (POC): port radio-dj's talking-DJ features into Tahti's 24/7 rotation
 
-**Status:** open
+**Status:** partial
 
 ## Stage 1 sample (2026-12-05)
 
@@ -18,33 +18,40 @@ LocalAI at `http://192.168.2.101:8181` (OpenAI-compatible, no key). Ollama also 
 The user wants the AI DJ to ship, built around features that help listeners and artists. Everything the DJ says comes from real Tahti data, never invented facts. Every clip is labelled AI, and an off switch (`AiDjSettings.enabled`, default off) is always included. Option A (pre-rendered clips spliced into the announcement pipeline) stands.
 
 Talk content:
-- [ ] Track intros and back-announces with where to find the artist on Tahti
-- [ ] Upcoming live shows and imported events (real dates, venues)
-- [ ] This week's new releases on Tahti
-- [ ] One-line artist facts taken only from the artist's bio and track notes
-- [ ] Station ID with the listener-supported / membership ask
+- [x] (next-50t, tahti-org#1235) Track intros and back-announces with where to find the artist on Tahti
+- [x] (next-50t, tahti-org#1235) Upcoming live shows and imported events (real dates, venues)
+- [x] (next-50t, tahti-org#1235) This week's new releases on Tahti
+- [x] (next-50t, tahti-org#1235) One-line artist facts taken only from the artist's bio and track notes
+- [x] (next-50t, tahti-org#1235) Station ID with the listener-supported / membership ask
 
 Listener features:
-- [ ] Song requests from the station library, played with a shoutout
+- [x] (next-50t, tahti-org#1235) Song requests from the station library, played with a shoutout
 
 Controls and safety:
-- [ ] Admin review queue: approve or reject segments before they air
-- [ ] Artist opt-out in Studio settings
-- [ ] Per-station chattiness setting (admin)
-- [ ] Editable prompt templates and tone (admin, no deploy)
-- [ ] Off switch + AI label on every clip
+- [x] (next-50t, tahti-org#1235) Admin review queue: approve or reject segments before they air
+- [x] (next-50t, tahti-org#1235) Artist opt-out in Studio settings
+- [x] (next-50t, tahti-org#1235) Per-station chattiness setting (admin)
+- [x] (next-50t, tahti-org#1235) Editable prompt templates and tone (admin, no deploy)
+- [x] (next-50t, tahti-org#1235) Off switch + AI label on every clip
 
 Not in v1: listening-party reminders, on-screen captions.
 
 Guards found necessary by the Stage 1 sample (2026-12-05):
-- [ ] Link guard: pass the allowed URLs in the facts and reject any segment that names another `tahti dot live slash …` path (sample invented /releases, /home, /tahtiradio).
-- [ ] Fact guard: reject claims not in the facts (sample said "both sold out" when only one title had LOPPUUNVARATTU). Second LLM pass "list every claim not supported by the facts" → empty or reject.
-- [ ] Skip the artist-fact segment when the bio is empty or generic ("Independent artist based in Finland"); never pad with station ID.
-- [ ] Clean track titles before the prompt ("Yani & Ho - Mute8 LP - 07 - Atmos" → "Atmos" from the release "Mute8 LP").
-- [ ] Event filter: imported events include non-music listings (playground programme); classify with the LLM and keep music only (worked in the sample).
-- [ ] Finnish: harri-low voice works; text grammar slips, so Finnish segments go through review until quality is proven.
+- [x] (next-50t, tahti-org#1235) Link guard: pass the allowed URLs in the facts and reject any segment that names another `tahti dot live slash …` path (sample invented /releases, /home, /tahtiradio).
+- [x] (next-50t, tahti-org#1235) Fact guard: reject claims not in the facts (sample said "both sold out" when only one title had LOPPUUNVARATTU). Second LLM pass "list every claim not supported by the facts" → empty or reject.
+- [x] (next-50t, tahti-org#1235) Skip the artist-fact segment when the bio is empty or generic ("Independent artist based in Finland"); never pad with station ID.
+- [x] (next-50t, tahti-org#1235) Clean track titles before the prompt ("Yani & Ho - Mute8 LP - 07 - Atmos" → "Atmos" from the release "Mute8 LP").
+- [ ] (next-50t uses a keyword filter `guessMusicEvent`, not the LLM) Event filter: imported events include non-music listings (playground programme); classify with the LLM and keep music only (worked in the sample).
+- [x] (next-50t, tahti-org#1235) Finnish: harri-low voice works; text grammar slips, so Finnish segments go through review until quality is proven.
 
 Build order: backend config (LLM + TTS address) → Director + segment text → TTS render job → `source: HUMAN | AI_DJ` clip field + kill switch → review queue → splice into rotation → settings (chattiness, opt-out, prompts) → requests.
+
+## Left after next-50t
+
+- [ ] Deploy tahti-org#1235 + the web PR, then check vimage can reach `192.168.2.101:8181` (`AI_DJ_LOCALAI_HOSTS`). If not, run `worker-transcode` with the AI DJ env on a LAN host.
+- [ ] Turn it on for tahti-radio with review on, listen to the first approved clips, then decide on Finnish.
+- [ ] Requests only play when the track next comes round in the rotation; jumping the queue needs an orchestrator queue.
+- [ ] LLM event classification instead of the keyword filter if non-music listings slip through.
 
 ## What
 

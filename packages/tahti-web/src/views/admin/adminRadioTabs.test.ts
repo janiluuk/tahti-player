@@ -7,13 +7,14 @@ import {
 } from './adminRadioTabs';
 
 describe('adminRadioTabs', () => {
-  it('lists Feature · Playlist · Presets · Opt-outs · History', () => {
+  it('lists Feature · Playlist · Presets · Opt-outs · History · AI DJ', () => {
     expect(ADMIN_RADIO_TABS).toEqual([
       'feature',
       'playlist',
       'presets',
       'opt-outs',
       'history',
+      'ai-dj',
     ]);
   });
 

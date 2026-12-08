@@ -181,6 +181,15 @@ export function TrackBody({
                           : undefined
                       }
                       deleting={deletingCommentId === comment.id}
+                      onReply={
+                        isOwner && commentsEnabled
+                          ? (text) =>
+                              submitComment(text, {
+                                timed: false,
+                                parentId: comment.id,
+                              })
+                          : undefined
+                      }
                     />
                   ))}
                 </ul>

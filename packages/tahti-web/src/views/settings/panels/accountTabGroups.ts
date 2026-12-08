@@ -6,6 +6,7 @@ export const ACCOUNT_TAB_IDS = [
   'subscriptions',
   'storage',
   'privacy',
+  'reports',
 ] as const;
 
 /** The tab a deep link to Account opens. Purchases share the

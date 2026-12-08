@@ -182,6 +182,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'Open a full track view and pause or seek to the moment you want to discuss. The reaction row below the timeline shows emoticons and the comment action.',
           'Choose an emoticon to react at that timestamp. Choose the comment icon to open the comment field; your comment is prefixed with the current time so others know exactly where to listen.',
           'You must be signed in to post. Artists can disable comments on an individual track from its Studio settings.',
+          'On your own track, Reply under a comment answers it right there, threaded under theirs.',
         ],
       },
     ],
@@ -792,6 +793,8 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'Only you, signed in, publish to your channel. Nobody else can add a track to your page or into your followers’ feeds.',
           'A track cannot carry another Tahti artist’s name as its artist. To feature someone, credit them by their profile in Credits: the credit links to them and puts nothing on their page.',
           'If someone appears as you, or an AI clone of your voice turns up, report it from the track’s ⋮ menu or write to support@tahti.live. The elected board reads every report; nothing is decided by an algorithm.',
+          'Choose Pretending to be me or another artist as the reason. Settings → Account → Reports shows where each report you sent stands, and you get a notification when the board closes it. Reports about your own work are listed there too, without the sender’s name.',
+          'A Spotify artist profile can only be linked to one Tahti account. If yours is already taken, write to support@tahti.live and the board checks who it belongs to.',
         ],
       },
     ],
@@ -878,6 +881,15 @@ export const HELP_ARTICLES: HelpArticle[] = [
         body: [
           'The Schedule (/schedule) is a week view; move with Previous week and Next week.',
           'Signed in, you can book a slot from the schedule.',
+        ],
+      },
+      {
+        heading: 'The AI DJ',
+        body: [
+          'On Tahti’s own stations, short talk between tracks may come from the AI DJ. It is always labelled AI DJ on the radio card, so you know it is not a person.',
+          'It only says what Tahti already knows: the track, the artist’s public profile, new releases and upcoming shows. It never names a link Tahti did not give it, and the board can review every line before it airs.',
+          'While the station takes requests, Request a song on the radio card lets you pick a track from its playlist with a short message. The DJ gives you a shoutout before it plays the next time it comes round.',
+          'Artists can keep the AI DJ from ever naming them in Settings → Channel; their tracks then cannot be requested either.',
         ],
       },
     ],

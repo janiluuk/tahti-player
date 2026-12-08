@@ -161,6 +161,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
           'Avaa kappaleen koko näkymä ja pysäytä tai siirry kohtaan, josta haluat puhua. Aikajanan alla olevassa reaktiorivissä ovat hymiöt ja kommentointi.',
           'Valitse hymiö reagoidaksesi siihen kohtaan. Kommentti-ikoni avaa kommenttikentän; kommentin alkuun lisätään nykyinen aika, jotta muut tietävät, mistä kohtaa kuunnella.',
           'Kommentointi vaatii kirjautumisen. Artisti voi kytkeä kommentit pois yksittäiseltä kappaleelta Studion asetuksista.',
+          'Omalla kappaleellasi kommentin alla oleva Vastaa vastaa siihen suoraan, ketjuna kuulijan kommentin alle.',
         ],
       },
     ],
@@ -729,6 +730,8 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
           'Vain sinä, kirjautuneena, julkaiset kanavallesi. Kukaan muu ei voi lisätä kappaletta sivullesi tai seuraajiesi syötteisiin.',
           'Kappaleen artistiksi ei voi merkitä toisen Tahti-artistin nimeä. Jos haluat featuroida jotakuta, kreditoi hänet profiilillaan kohdassa Kreditit: krediitti linkittää häneen eikä lisää mitään hänen sivulleen.',
           'Jos joku esiintyy sinuna tai äänesi tekoälyklooni ilmestyy, ilmoita siitä kappaleen ⋮-valikosta tai kirjoita osoitteeseen support@tahti.live. Valittu hallitus lukee jokaisen ilmoituksen; algoritmi ei päätä mitään.',
+          'Valitse syyksi Esiintyy minuna tai toisena artistina. Asetukset → Tili → Ilmoitukset näyttää, missä vaiheessa kukin lähettämäsi ilmoitus on, ja saat ilmoituksen, kun hallitus sulkee sen. Sisällöstäsi tehdyt ilmoitukset näkyvät siellä myös, ilman lähettäjän nimeä.',
+          'Spotify-artistiprofiilin voi liittää vain yhteen Tahti-tiliin. Jos omasi on jo varattu, kirjoita osoitteeseen support@tahti.live, niin hallitus selvittää, kenelle se kuuluu.',
         ],
       },
     ],
@@ -810,6 +813,15 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         body: [
           'Aikataulu (/schedule) on viikkonäkymä; siirry Edellinen viikko- ja Seuraava viikko -painikkeilla.',
           'Kirjautuneena voit varata lähetysvuoron aikataulusta.',
+        ],
+      },
+      {
+        heading: 'AI-DJ',
+        body: [
+          'Tahdin omilla asemilla lyhyet juonnot kappaleiden välissä voivat tulla AI-DJ:ltä. Ne on aina merkitty radiokorttiin AI-DJ:ksi, joten tiedät, ettei puhuja ole ihminen.',
+          'Se kertoo vain sen, minkä Tahti jo tietää: kappaleen, artistin julkisen profiilin, uudet julkaisut ja tulevat keikat. Se ei koskaan mainitse linkkiä, jota Tahti ei sille antanut, ja hallitus voi tarkistaa jokaisen juonnon ennen lähetystä.',
+          'Kun asema ottaa vastaan toiveita, radiokortin Toivo kappaletta -painikkeella voit valita kappaleen sen soittolistalta ja kirjoittaa lyhyen viestin. DJ tervehtii sinua ennen kappaletta, kun se seuraavan kerran tulee vuoroon.',
+          'Artisti voi kieltää AI-DJ:tä mainitsemasta itseään kohdassa Asetukset → Kanava; silloin hänen kappaleitaan ei myöskään voi toivoa.',
         ],
       },
     ],

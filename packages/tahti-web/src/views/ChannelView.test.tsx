@@ -379,13 +379,17 @@ describe('ChannelView', () => {
 
     const tabs = await screen.findByTestId('channel-page-tabs');
     await waitFor(() =>
-      expect(within(tabs).getByRole('tab', { name: 'Embeds' })).toBeTruthy(),
+      expect(
+        within(tabs).getByRole('tab', { name: 'On other sites' }),
+      ).toBeTruthy(),
     );
     expect(screen.queryByTestId('channel-embeds')).toBeNull();
     expect(screen.queryByText('Hearthis night mix')).toBeNull();
 
     await act(async () => {
-      fireEvent.click(within(tabs).getByRole('tab', { name: 'Embeds' }));
+      fireEvent.click(
+        within(tabs).getByRole('tab', { name: 'On other sites' }),
+      );
     });
     const embeds = screen.getByTestId('channel-embeds');
     expect(within(embeds).getByText('Hearthis night mix')).toBeTruthy();

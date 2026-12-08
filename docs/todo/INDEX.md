@@ -85,6 +85,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [next-50h-batch-2026-12.md](next-50h-batch-2026-12.md) | Next 50h (2026-12-06): finish partial leftovers — decisions folds, listen/discover i18n, ranks UI, e2e, android gates |
 | open    | [next-30d-batch-2026-12.md](next-30d-batch-2026-12.md) | Next 30d: private HLS prototype, image re-crop leftovers, MinIO asserts, live checks |
 | partial | [next-50r-batch-2026-12.md](next-50r-batch-2026-12.md) | Next 50r (2026-12-07): sign-in place check, org route tests, CSV safety, comments + questions inbox; ops leftovers listed |
+| partial | [next-50t-batch-2026-12.md](next-50t-batch-2026-12.md) | Next 50t (2026-12-07): AI DJ v1, reports status + impersonation, Spotify link ownership, artist replies on track pages; left: org release + allowlist cleanup, LocalAI from vimage |
 | partial | [next-50s-batch-2026-12.md](next-50s-batch-2026-12.md) | Next 50s (2026-12-07): payout emails, artist-name claim, Facebook Page events, artist protection in Help + READMEs |
 | partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Playlist imports incl. Rekordbox master.db + virtualized facets shipped; left: release scroll check on hardware |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
@@ -117,7 +118,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | blocked | [channel-page-redesign.md](channel-page-redesign.md) | 3 mockup directions published 2026-12-05, waiting on the user's pick; 5 live bugs listed |
 | blocked | [ui-nav-audit.md](ui-nav-audit.md) | Channel visual redesign open (design/product) |
 | partial | [wavesurfer-waveforms.md](wavesurfer-waveforms.md) | Only the desktop peaks-only embed is left (deferred, decision 6) |
-| open    | [ai-dj-radio-dj-port.md](ai-dj-radio-dj-port.md) | Go-ahead + v1 feature checklist agreed 2026-12-05; LocalAI 192.168.2.101:8181 verified (qwen3.5-9b + Piper voices) |
+| partial | [ai-dj-radio-dj-port.md](ai-dj-radio-dj-port.md) | v1 built in next-50t (tahti-org#1235); left: deploy, LocalAI reachability from vimage, first listen, Finnish call |
 | blocked | [track-visualizer-video-editor.md](track-visualizer-video-editor.md) | PulseForge licence / port decision |
 | blocked | [admin-plugin-management-panel.md](admin-plugin-management-panel.md) | Multi-phase 13-category project not started |
 | blocked | [release-player-workflow-broken.md](release-player-workflow-broken.md) | User store secrets + first real release run |
