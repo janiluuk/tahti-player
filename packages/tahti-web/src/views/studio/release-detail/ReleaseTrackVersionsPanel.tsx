@@ -74,9 +74,7 @@ function TrackVersions({
     setVersions((current) => [...(current ?? []), result.data]);
     setLabel('');
     setAdding(false);
-    toast.success(
-      "Version uploaded. It can be made active once it is processed; if it can't be, we notify you.",
-    );
+    toast.success(studioT()('studio:toasts.versionUploadedProcessing'));
   };
 
   const activate = async (versionId: string) => {

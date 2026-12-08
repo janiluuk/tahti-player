@@ -166,7 +166,7 @@ export function SpotifyImportPanel({
             title={t('studio:empties.noTracksFound')}
             description={
               mode === 'mine'
-                ? 'Link your Spotify artist profile in Add-ons → Spotify first.'
+                ? t('studio:empties.linkSpotifyProfileFirst')
                 : undefined
             }
           />

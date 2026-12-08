@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.582',
+    version: '0.0.583',
     sections: [
       {
         id: 'listen',
@@ -57,6 +57,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Ask an artist something straight from a track, channel or event: tick Question for the artist, and their answer shows right under your comment.',
           'Events listed on Facebook link straight to the Facebook event from their Tahti page, so you can see who else is going.',
           'Artist pages no longer show empty playlists or a technical error about mentions, and their top tracks carry chart badges again.',
+          'Discover → Events lists gigs and concerts again: baby and children’s sessions, playpark programme, care-home sing-alongs and courses from the city calendars are gone, and listings imported earlier are cleared out.',
+          'Music that lives on other sites, like hearthis or SoundCloud, sits under On other sites on artist and channel pages, a name that says what it is instead of calling it embeds.',
         ],
       },
       {

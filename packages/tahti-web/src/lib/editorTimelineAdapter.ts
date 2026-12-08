@@ -5,6 +5,7 @@ import {
   type AutomationLane,
   type EditorTrack,
 } from '@tahti-player/audio-editor';
+import { i18n } from '@tahti-player/i18n';
 
 import type {
   EditorTimeline,
@@ -61,7 +62,9 @@ export function toEditorTimeline(
       });
     return {
       id: track.id,
-      name: track.name || `Track ${index + 1}`,
+      name:
+        track.name ||
+        i18n.t('studio:studioFallbacks.trackNumbered', { number: index + 1 }),
       color: track.color || '#3b82f6',
       gainDb: volumeToGainDb(track.volume ?? 0.8),
       muted: Boolean(track.mute),

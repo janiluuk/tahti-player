@@ -98,7 +98,12 @@ function resolvePlaylistEntry(
     .pop()
     ?.replace(/\.[a-z0-9]+$/i, '');
   return {
-    title: track?.title || fileName || `Track ${fallbackIndex + 1}`,
+    title:
+      track?.title ||
+      fileName ||
+      i18n.t('studio:studioFallbacks.trackNumbered', {
+        number: fallbackIndex + 1,
+      }),
     artist: track?.artist ?? null,
   };
 }
@@ -186,7 +191,9 @@ function parseRekordboxText(text: string): TracklistEntry[] {
   let cursorSec = 0;
   return lines.slice(1).map((line, index) => {
     const columns = line.split('\t');
-    const title = columns[titleIndex]?.trim() || `Track ${index + 1}`;
+    const title =
+      columns[titleIndex]?.trim() ||
+      i18n.t('studio:studioFallbacks.trackNumbered', { number: index + 1 });
     const artist =
       artistIndex >= 0 ? columns[artistIndex]?.trim() || null : null;
     const durationSec =

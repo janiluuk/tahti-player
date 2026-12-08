@@ -45,7 +45,7 @@ const meta: Meta<typeof ChannelPageSections> = {
     docs: {
       description: {
         component:
-          "The channel page's tabs under the stage: Music, Embeds (tracks hosted on hearthis.at, SoundCloud and other sites, only when the channel has some), Comments and Chat (only while chat is on).",
+          "The channel page's tabs under the stage: Music, On other sites (tracks hosted on hearthis.at, SoundCloud and other sites, only when the channel has some), Comments and Chat (only while chat is on).",
       },
     },
   },

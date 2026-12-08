@@ -2838,7 +2838,13 @@
     "versionSwitched": "Versio vaihdettu.",
     "wavDownloadedFallback": "WAV ladattu varavaihtoehtona.",
     "wholeFileBelowSilence": "Koko tiedosto on hiljaisuuskynnyksen alla.",
-    "youreLive": "Olet livenä."
+    "youreLive": "Olet livenä.",
+    "addedTracksToQueue_one": "Lisättiin 1 kappale jonoon.",
+    "addedTracksToQueue_other": "Lisättiin {{count}} kappaletta jonoon.",
+    "versionUploadedProcessing": "Versio ladattu. Sen voi ottaa käyttöön, kun käsittely on valmis; jos se ei onnistu, ilmoitamme siitä.",
+    "quickRenderQueued": "Jonossa uutena versiona — edellinen versio pysyy alla saatavilla.",
+    "stemLanesLoaded_one": "1 stemmi-raita ladattu Multitrackiin.",
+    "stemLanesLoaded_other": "{{count}} stemmi-raitaa ladattu Multitrackiin."
   },
   "empties": {
     "addTracksFromYourLibraryOr": "Lisää kappaleita kirjastostasi tai lataa äänitiedostoja koostaaksesi tämän julkaisun.",
@@ -2876,7 +2882,8 @@
     "syncedMonthlyAfterDspDelivery": "Synkronoidaan kuukausittain toimituksen jälkeen.",
     "turnOnAFollowOrRepost": "Ota seuraamis- tai uudelleenjakoehto käyttöön kappaleen latausasetuksissa.",
     "twoVersionsNeeded": "Tarvitaan kaksi versiota",
-    "uploadOrRenderAnotherRevisionOf": "Lataa tai renderöi ensin tästä äänestä toinen versio ja tee sitten muunnos niiden välillä."
+    "uploadOrRenderAnotherRevisionOf": "Lataa tai renderöi ensin tästä äänestä toinen versio ja tee sitten muunnos niiden välillä.",
+    "linkSpotifyProfileFirst": "Yhdistä Spotify-artistiprofiilisi ensin kohdassa Lisäosat → Spotify."
   },
   "emptyActions": {
     "addAudioAddon": "Lisää äänilisäosa",
@@ -3848,5 +3855,14 @@
     "loadError": "Kommentteja ei voitu ladata",
     "emptyTitle": "Ei vielä mitään",
     "emptyDescription": "Kun joku kommentoi musiikkiasi tai kysyy sinulta jotain, se näkyy tässä."
+  },
+  "studioFallbacks": {
+    "quickNormalize": "Pikanormalisointi",
+    "quickAutoTrim": "Pika-automaattileikkaus",
+    "multitrackSession": "Multitrack-istunto",
+    "untitledRecordings": "Nimettömät tallenteet",
+    "trackNumbered": "Kappale {{number}}",
+    "midiUnreadable": "Tiedostoa ei voitu lukea MIDI-tiedostona.",
+    "midiNoNotes": "Tästä MIDI-tiedostosta ei löytynyt sävelkorkeuksia sisältäviä nuotteja."
   }
 }

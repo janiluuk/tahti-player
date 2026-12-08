@@ -167,4 +167,34 @@ describe('ChannelComments', () => {
     expect(screen.getByText('Question')).toBeInTheDocument();
     expect(screen.getAllByTestId('comment-replies')).toHaveLength(1);
   });
+  it('lets the channel owner reply under a comment', async () => {
+    const post = vi.spyOn(api, 'postChannelComment').mockResolvedValue({
+      ok: true,
+      data: { ...comment('r1', 'owner'), parentId: 'c1' },
+    });
+    await renderComments(
+      { comments: [comment('c1', 'fan')], commentsEnabled: true },
+      { username: 'owner', isOwner: true },
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Reply' }));
+    fireEvent.change(screen.getByLabelText('Reply to fan'), {
+      target: { value: 'Thank you!' },
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Send reply' }));
+    });
+    expect(post).toHaveBeenCalledWith('night-drive', 'Thank you!', {
+      parentId: 'c1',
+    });
+    const replies = await screen.findByTestId('comment-replies');
+    expect(within(replies).getByText('Comment r1')).toBeTruthy();
+  });
+
+  it('gives other signed-in listeners no reply button', async () => {
+    await renderComments(
+      { comments: [comment('c1', 'fan')], commentsEnabled: true },
+      { username: 'other' },
+    );
+    expect(screen.queryByRole('button', { name: 'Reply' })).toBeNull();
+  });
 });

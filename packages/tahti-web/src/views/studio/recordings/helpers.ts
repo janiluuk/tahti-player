@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { RecentBroadcast } from '../../../api/broadcast';
 import type { ShowRefBySoundItemId } from '../../../api/shows';
 
@@ -17,7 +19,11 @@ export const isPublished = (show: RecentBroadcast) =>
  * ad-hoc "Go Live" session never tied to a scheduled show) — the closest
  * thing to a show name without a real reference. */
 const untitledGroupKey = (show: RecentBroadcast) =>
-  (show.title || show.soundTitle || 'Untitled recordings').trim();
+  (
+    show.title ||
+    show.soundTitle ||
+    i18n.t('studio:studioFallbacks.untitledRecordings')
+  ).trim();
 
 export type SortKey = 'newest' | 'oldest' | 'title';
 

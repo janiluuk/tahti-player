@@ -2838,7 +2838,13 @@
     "versionSwitched": "Version switched.",
     "wavDownloadedFallback": "WAV downloaded as a fallback.",
     "wholeFileBelowSilence": "The whole file is below the silence threshold.",
-    "youreLive": "You’re live."
+    "youreLive": "You’re live.",
+    "addedTracksToQueue_one": "Added 1 track to the queue.",
+    "addedTracksToQueue_other": "Added {{count}} tracks to the queue.",
+    "versionUploadedProcessing": "Version uploaded. It can be made active once it is processed; if it can't be, we notify you.",
+    "quickRenderQueued": "Queued as version — the previous version stays available below.",
+    "stemLanesLoaded_one": "Loaded 1 stem lane into Multitrack.",
+    "stemLanesLoaded_other": "Loaded {{count}} stem lanes into Multitrack."
   },
   "empties": {
     "addTracksFromYourLibraryOr": "Add tracks from your library or upload audio files to build this release.",
@@ -2876,7 +2882,8 @@
     "syncedMonthlyAfterDspDelivery": "Synced monthly after DSP delivery.",
     "turnOnAFollowOrRepost": "Turn on a follow or repost gate in a track's download settings.",
     "twoVersionsNeeded": "Two versions needed",
-    "uploadOrRenderAnotherRevisionOf": "Upload or render another revision of this sound first, then morph between them."
+    "uploadOrRenderAnotherRevisionOf": "Upload or render another revision of this sound first, then morph between them.",
+    "linkSpotifyProfileFirst": "Link your Spotify artist profile in Add-ons → Spotify first."
   },
   "emptyActions": {
     "addAudioAddon": "Add audio add-on",
@@ -3848,5 +3855,14 @@
     "loadError": "Could not load comments",
     "emptyTitle": "Nothing here yet",
     "emptyDescription": "When someone comments on your music or asks you something, it shows up here."
+  },
+  "studioFallbacks": {
+    "quickNormalize": "Quick normalize",
+    "quickAutoTrim": "Quick auto-trim",
+    "multitrackSession": "Multitrack session",
+    "untitledRecordings": "Untitled recordings",
+    "trackNumbered": "Track {{number}}",
+    "midiUnreadable": "This file could not be read as MIDI.",
+    "midiNoNotes": "No pitched notes found in this MIDI file."
   }
 }

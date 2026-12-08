@@ -691,7 +691,6 @@
   ],
   "lib/clientLogs.ts": ["Unhandled rejection: ${formatArg(event.reason)}"],
   "lib/dspServices.ts": ["Amazon Music", "Apple Music", "YouTube Music"],
-  "lib/editorTimelineAdapter.ts": ["Track ${index + 1}"],
   "lib/jam/bridge.ts": [
     "No queue item has the id ${String(id)}.",
     "Only Tahti tracks from /api/search can be added.",
@@ -774,47 +773,19 @@
   "lib/takeMetamorph.ts": [
     "Metamorph ${shortLabel(host)} × ${shortLabel(donor)} (${pct}% ${shape})"
   ],
-  "lib/tracklistImport.ts": [
-    "PLAYLISTS PLAYLIST",
-    "Track ${fallbackIndex + 1}",
-    "Track ${index + 1}",
-    "Track Title"
-  ],
+  "lib/tracklistImport.ts": ["PLAYLISTS PLAYLIST", "Track Title"],
   "views/studio/StudioBroadcastView.tsx": ["Tahti Radio"],
   "views/studio/StudioSmartLinksView.tsx": ["Apple Music", "YouTube Music"],
-  "views/studio/collection-edit/SpotifyImportPanel.tsx": [
-    "Link your Spotify artist profile in Add-ons → Spotify first."
-  ],
-  "views/studio/collection-edit/useCollectionPlayback.ts": [
-    "Added ${queued} track${queued === 1 ? '' : 's'} to the queue."
-  ],
   "views/studio/distribution/distribution-content.tsx": [
     "Apple Music for Artists",
     "PRS for Music",
     "Spotify for Artists",
     "YouTube Official Artist Channel"
   ],
-  "views/studio/pro-editor/prompt-bridge/parseMidiPhrase.ts": [
-    "No pitched notes found in this MIDI file.",
-    "This file could not be read as MIDI."
-  ],
   "views/studio/pro-editor/waveform/useWaveformData.ts": [
     "HTTP ${res.status}",
     "No Web Audio"
   ],
-  "views/studio/recordings/helpers.ts": ["Untitled recordings"],
-  "views/studio/release-detail/ReleaseTrackVersionsPanel.tsx": [
-    "Version uploaded. It can be made active once it is processed; if it can't be, we notify you."
-  ],
-  "views/studio/sound/useSoundEditor.ts": [
-    "Queued as version — the previous version stays available below.",
-    "Quick auto-trim",
-    "Quick normalize"
-  ],
   "views/studio/sounds/studioSoundsFilters.ts": ["Tahti audio"],
-  "views/studio/stats/AudienceBreakdown.tsx": ["Tahti Radio"],
-  "views/studio/useMultitrackSession.ts": [
-    "Loaded ${result.trackIds.length} stem lanes into Multitrack.",
-    "Multitrack session"
-  ]
+  "views/studio/stats/AudienceBreakdown.tsx": ["Tahti Radio"]
 }
