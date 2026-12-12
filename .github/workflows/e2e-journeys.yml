@@ -82,11 +82,11 @@ jobs:
 
       - name: Install Playwright Chromium
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm --filter @tahti-player/tahti-web exec playwright install chromium --with-deps
+        run: sudo find /etc/apt/sources.list.d -name 'microsoft*' -delete && pnpm --filter @tahti-player/tahti-web exec playwright install chromium --with-deps
 
       - name: Install Playwright OS dependencies only
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm --filter @tahti-player/tahti-web exec playwright install-deps chromium
+        run: sudo find /etc/apt/sources.list.d -name 'microsoft*' -delete && pnpm --filter @tahti-player/tahti-web exec playwright install-deps chromium
 
       - name: Resolve Playwright Chromium path
         run: |

@@ -126,9 +126,10 @@ export const ArrivesAfterFirstPaint: Story = {
       // among leftover toasts from earlier stories.
       const toastElement = await waitFor(
         () => {
-          const element = doc.querySelector<HTMLElement>(
-            '.guidelines-sticky-toast[data-sonner-toast][data-mounted="true"]',
+          const live = doc.querySelectorAll<HTMLElement>(
+            '.guidelines-sticky-toast[data-sonner-toast][data-mounted="true"]:not([data-removed="true"])',
           );
+          const element = live[live.length - 1] ?? null;
           expect(element).not.toBeNull();
           return element!;
         },
