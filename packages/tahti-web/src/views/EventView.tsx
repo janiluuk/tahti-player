@@ -36,6 +36,7 @@ import { EventBannerBackdrop } from '../components/events/EventBannerBackdrop';
 import { eventLocalTime } from '../components/events/EventCard';
 import { EventGallery } from '../components/events/EventGallery';
 import { EventImageLoading } from '../components/events/EventImageLoading';
+import { EventLineup } from '../components/events/EventLineup';
 import { EventParticipantChips } from '../components/events/EventParticipantChips';
 import { EventStatusBadge } from '../components/events/EventStatusBadge';
 import { HideListingButton } from '../components/events/HideListingButton';
@@ -196,6 +197,7 @@ function EventFacts({ event }: { event: CalendarEvent }) {
         </p>
       ) : null}
       <EventParticipantChips participants={participants} showStatus={false} />
+      <EventLineup lineup={event.lineup} />
       {ticketUrl && !cancelled ? (
         <ExternalLink
           href={ticketUrl}

@@ -68,7 +68,38 @@ export type ArtistEvent = {
   /** Where the event happens: its own point from the source, else its
    * venue's. Null when only the town is known. */
   position?: { lat: number; lng: number } | null;
+  /** Who plays; `username` is set when the name is one Tahti artist. */
+  lineup?: ArtistEventLineupEntry[];
 };
+
+export type ArtistEventLineupEntry = {
+  name: string;
+  url: string | null;
+  username: string | null;
+};
+
+function normalizeLineup(raw: unknown): ArtistEventLineupEntry[] {
+  if (!Array.isArray(raw)) {
+    return [];
+  }
+  return raw.flatMap((item) => {
+    const entry = item as Partial<ArtistEventLineupEntry> | null;
+    const name = typeof entry?.name === 'string' ? entry.name.trim() : '';
+    if (!name) {
+      return [];
+    }
+    return [
+      {
+        name,
+        url: typeof entry?.url === 'string' && entry.url ? entry.url : null,
+        username:
+          typeof entry?.username === 'string' && entry.username
+            ? entry.username
+            : null,
+      },
+    ];
+  });
+}
 
 export function normalizeEvent(
   raw: Partial<ArtistEvent> &
@@ -88,6 +119,7 @@ export function normalizeEvent(
     publishedAt: raw.publishedAt ?? null,
     participants: Array.isArray(raw.participants) ? raw.participants : [],
     gallery: normalizeEventGallery(raw.gallery),
+    lineup: normalizeLineup(raw.lineup),
   };
 }
 
@@ -285,6 +317,8 @@ export type CreateArtistEventInput = {
   shareTo?: Array<'MASTODON' | 'BLUESKY'>;
   /** On update, replaces the whole gallery. */
   gallery?: ArtistEventGalleryImage[];
+  /** On update, replaces the whole lineup; the API links Tahti artists. */
+  lineup?: Array<{ name: string; url?: string | null }>;
 };
 
 function mockEventVenue(
@@ -324,6 +358,11 @@ export async function createEvent(
       publishedAt: status === 'PUBLISHED' ? new Date().toISOString() : null,
       participants: [],
       gallery: input.gallery ?? [],
+      lineup: (input.lineup ?? []).map((entry) => ({
+        name: entry.name,
+        url: entry.url ?? null,
+        username: null,
+      })),
     };
     mockEvents.push(row);
     mockEvents.sort((a, b) => a.startAt.localeCompare(b.startAt));

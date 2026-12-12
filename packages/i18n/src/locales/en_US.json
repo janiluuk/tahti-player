@@ -2778,6 +2778,12 @@
       "beFirstToComment": "Be the first to comment"
     },
     "eventCreate": {
+      "lineup": "Lineup",
+      "lineupHint": "Who plays. A name that matches a Tahti artist links to their page; for others, add a link to their own site, Bandcamp or SoundCloud.",
+      "lineupName": "Name",
+      "lineupLink": "Link (optional)",
+      "lineupAdd": "Add to lineup",
+      "lineupRemove": "Remove {{name}}",
       "couldNotLoadTheVenue": "Could not load the venue directory. Type the place above, or",
       "retry": "Retry",
       "registerANewVenue": "Register a new venue",
@@ -6394,6 +6400,7 @@
       "openLivePanelLabel": "Open live panel — {{label}}"
     },
     "events": {
+      "lineup": "Lineup",
       "statusDraft": "Draft",
       "statusCancelled": "Cancelled",
       "statusPublished": "Published",
