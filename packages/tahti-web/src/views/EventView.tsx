@@ -39,6 +39,7 @@ import { EventImageLoading } from '../components/events/EventImageLoading';
 import { EventLineup } from '../components/events/EventLineup';
 import { EventParticipantChips } from '../components/events/EventParticipantChips';
 import { EventStatusBadge } from '../components/events/EventStatusBadge';
+import { EventTicketBadge } from '../components/events/EventTicketBadge';
 import { HideListingButton } from '../components/events/HideListingButton';
 import { useEventBrowse } from '../components/events/useEventBrowse';
 import {
@@ -152,6 +153,7 @@ function EventFacts({ event }: { event: CalendarEvent }) {
       {cancelled || event.visibility === 'FANS' ? (
         <div className="flex flex-wrap items-center gap-2">
           <EventStatusBadge status={event.status} />
+          <EventTicketBadge event={event} />
           {event.visibility === 'FANS' ? (
             <Badge variant="pill" color="purple">
               {t('events.fansOnly')}

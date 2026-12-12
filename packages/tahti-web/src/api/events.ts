@@ -70,7 +70,23 @@ export type ArtistEvent = {
   position?: { lat: number; lng: number } | null;
   /** Who plays; `username` is set when the name is one Tahti artist. */
   lineup?: ArtistEventLineupEntry[];
+  /** Ticket sale state from the ticket seller, for imported listings. */
+  ticketStatus?: ArtistEventTicketStatus | null;
+  /** When ticket sales open, for NOT_YET. */
+  ticketSaleStartsAt?: string | null;
 };
+
+export type ArtistEventTicketStatus = 'ON_SALE' | 'SOLD_OUT' | 'NOT_YET';
+
+const TICKET_STATUSES: readonly ArtistEventTicketStatus[] = [
+  'ON_SALE',
+  'SOLD_OUT',
+  'NOT_YET',
+];
+
+function normalizeTicketStatus(raw: unknown): ArtistEventTicketStatus | null {
+  return TICKET_STATUSES.find((status) => status === raw) ?? null;
+}
 
 export type ArtistEventLineupEntry = {
   name: string;
@@ -120,6 +136,8 @@ export function normalizeEvent(
     participants: Array.isArray(raw.participants) ? raw.participants : [],
     gallery: normalizeEventGallery(raw.gallery),
     lineup: normalizeLineup(raw.lineup),
+    ticketStatus: normalizeTicketStatus(raw.ticketStatus),
+    ticketSaleStartsAt: raw.ticketSaleStartsAt ?? null,
   };
 }
 
