@@ -183,6 +183,8 @@
   "eventMap": {
     "showVenues": "Show venues",
     "hideVenues": "Hide venues",
+    "sideList": "Events at {{place}}",
+    "closeSide": "Close the list",
     "previewMore_one": "+{{count}} more event",
     "previewMore_other": "+{{count}} more events",
     "label": "Map of events",

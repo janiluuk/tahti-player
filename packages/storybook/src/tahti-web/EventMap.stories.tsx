@@ -95,6 +95,30 @@ export const VenuesWithPositions: Story = {
   },
 };
 
+/** On a wide screen a clicked spot's events open beside the map; on a
+ * narrower one they list under it. */
+export const ClickedSpotList: Story = {
+  args: VenuesWithPositions.args,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(await canvas.findByTestId('event-map-show-venues'));
+    const [, kaiku] = await canvas.findAllByTestId('event-map-place');
+    await userEvent.click(kaiku!);
+    const list = await canvas.findByTestId('event-map-list');
+    await expect(within(list).getByText('Kaiku club night')).toBeVisible();
+    const side = canvas.queryByTestId('event-map-side');
+    if (window.matchMedia('(min-width: 1280px)').matches) {
+      await expect(side).toContainElement(list);
+      await userEvent.click(canvas.getByTestId('event-map-side-close'));
+      await waitFor(() =>
+        expect(canvas.queryByTestId('event-map-side')).toBeNull(),
+      );
+    } else {
+      await expect(side).toBeNull();
+    }
+  },
+};
+
 /** Hovering a pin previews that place's events, grouped by day. */
 export const HoverPreview: Story = {
   args: {

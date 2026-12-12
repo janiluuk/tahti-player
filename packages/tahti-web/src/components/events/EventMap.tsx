@@ -1,6 +1,7 @@
 import 'leaflet/dist/leaflet.css';
 
 import L from 'leaflet';
+import { XIcon } from 'lucide-react';
 import {
   useCallback,
   useEffect,
@@ -14,6 +15,7 @@ import { useTranslation } from '@tahti-player/i18n';
 import { Button } from '@tahti-player/ui';
 
 import type { CalendarEvent } from '../../api/event-calendar';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import {
   groupEventsByPlace,
   type EventPlaceGroup,
@@ -21,6 +23,8 @@ import {
 import { EventBrowseRow } from './EventBrowseRow';
 import { EventMapPreview } from './EventMapPreview';
 
+/** Room for the events of a clicked spot beside the map. */
+const SIDE_LIST_QUERY = '(min-width: 1280px)';
 const FINLAND_BOUNDS: L.LatLngBoundsExpression = [
   [59.7, 19.5],
   [70.1, 31.6],
@@ -74,6 +78,11 @@ export function EventMap<T extends CalendarEvent>({
     : null;
   const selected =
     groups.find((group) => group.key === selectedKey) ?? groups[0] ?? null;
+  const wide = useMediaQuery(SIDE_LIST_QUERY);
+  const beside = wide && selectedKey !== null && selected !== null;
+  useEffect(() => {
+    map.current?.invalidateSize();
+  }, [beside]);
   const buttons = useMemo(() => {
     const top = groups.slice(0, PLACE_BUTTONS);
     return selected && !top.includes(selected) ? [...top, selected] : top;
@@ -132,27 +141,82 @@ export function EventMap<T extends CalendarEvent>({
     }
   }, [groups, selected?.key, selectedKey, keepPreview, closePreviewSoon]);
 
+  const list = selected ? (
+    <EventBrowseRow events={selected.events}>
+      <ul
+        data-testid="event-map-list"
+        className={
+          beside
+            ? 'flex flex-col gap-4'
+            : 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'
+        }
+      >
+        {(selected.events as T[]).map((event) => (
+          <li key={event.id} className="min-w-0">
+            {renderEvent(event)}
+          </li>
+        ))}
+      </ul>
+    </EventBrowseRow>
+  ) : null;
+
   return (
     <section className="flex flex-col gap-4" data-testid="event-map">
-      <div className="relative">
-        <div
-          ref={container}
-          role="region"
-          aria-label={t('discover:eventMap.label')}
-          className="border-border z-0 h-[min(60vh,30rem)] w-full overflow-hidden rounded-xl border"
-        />
-        {hovered && hoveredGroup ? (
-          <EventMapPreview
-            group={hoveredGroup}
-            x={hovered.x}
-            y={hovered.y}
-            onPointerEnter={keepPreview}
-            onPointerLeave={closePreviewSoon}
-            onShowAll={() => {
-              setSelectedKey(hoveredGroup.key);
-              setHovered(null);
-            }}
+      <div
+        className={
+          beside
+            ? 'grid grid-cols-[minmax(0,1fr)_24rem] items-start gap-4'
+            : undefined
+        }
+      >
+        <div className="relative">
+          <div
+            ref={container}
+            role="region"
+            aria-label={t('discover:eventMap.label')}
+            className="border-border z-0 h-[min(60vh,30rem)] w-full overflow-hidden rounded-xl border"
           />
+          {hovered && hoveredGroup ? (
+            <EventMapPreview
+              group={hoveredGroup}
+              x={hovered.x}
+              y={hovered.y}
+              onPointerEnter={keepPreview}
+              onPointerLeave={closePreviewSoon}
+              onShowAll={() => {
+                setSelectedKey(hoveredGroup.key);
+                setHovered(null);
+              }}
+            />
+          ) : null}
+        </div>
+        {beside && selected ? (
+          <aside
+            data-testid="event-map-side"
+            aria-label={t('discover:eventMap.sideList', {
+              place: selected.name,
+            })}
+            className="flex h-[min(60vh,30rem)] min-w-0 flex-col gap-3"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="min-w-0 truncate text-sm font-semibold">
+                {t('discover:eventMap.pin', {
+                  place: selected.name,
+                  count: selected.events.length,
+                })}
+              </h3>
+              <Button
+                size="icon-sm"
+                variant="text"
+                aria-label={t('discover:eventMap.closeSide')}
+                data-testid="event-map-side-close"
+                onClick={() => setSelectedKey(null)}
+              >
+                <XIcon size={16} aria-hidden />
+              </Button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto pr-1">{list}</div>
+          </aside>
         ) : null}
       </div>
       {groups.length > 0 ? (
@@ -208,20 +272,7 @@ export function EventMap<T extends CalendarEvent>({
           {t('discover:eventMap.unplaced', { count: unplaced })}
         </p>
       ) : null}
-      {selected ? (
-        <EventBrowseRow events={selected.events}>
-          <ul
-            data-testid="event-map-list"
-            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {(selected.events as T[]).map((event) => (
-              <li key={event.id} className="min-w-0">
-                {renderEvent(event)}
-              </li>
-            ))}
-          </ul>
-        </EventBrowseRow>
-      ) : null}
+      {beside ? null : list}
     </section>
   );
 }
