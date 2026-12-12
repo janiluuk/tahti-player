@@ -57,7 +57,7 @@ image has a caption. Go-ahead given to change tahti-org.
   and full-screen `ImageLightbox` (wheel / PageUp / PageDown / swipe,
   captions) on `feat/web-event-gallery`. The lightbox is full screen for every
   caller now (artist gallery, admin user too).
-- [ ] Deploy the API (migration) to production; until then saving an event
+- [x] (2026-12-12: the released OpenAPI has `gallery` on `/api/me/events` and public events return it) Deploy the API (migration) to production; until then saving an event
       with gallery images fails, events without images save as before.
 - Music-default + calendar source / region filters shipped (#2301 / next-50j–k);
   leftover is live post check after gallery deploy, not more filter UI.

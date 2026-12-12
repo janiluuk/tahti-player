@@ -2,7 +2,7 @@
 
 **Status:** partial
 
-Slice 14 of [next-40.md](next-40.md). Kind: build. Parent: [server-image-renditions.md](server-image-renditions.md).
+Slice 14 of [next-40.md](next-40.md). Kind: build. Parent: server-image-renditions (folded 2026-12-12, see HISTORY).
 
 Store the capped original and crop rectangle; Re-crop opens the editor on it.
 

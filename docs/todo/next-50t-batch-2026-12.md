@@ -11,6 +11,6 @@ Code in tahti-org#1235 (branch `feat/next-50t`) and one tahti-player PR (branch 
 
 ## Left
 
-1. [ ] Merge tahti-org#1235, wait for its release, then remove the 11 AI DJ / reports entries from `packages/tahti-web/scripts/api-routes-allowlist.json`.
+1. [x] (next-50u: release 2026-12-08-2 serves them; entries removed) Merge tahti-org#1235, wait for its release, then remove the 11 AI DJ / reports entries from `packages/tahti-web/scripts/api-routes-allowlist.json`.
 2. [ ] Deploy and check LocalAI reachability from vimage (ai-dj todo).
 3. [ ] Board: impersonation report turnaround target for Help.
