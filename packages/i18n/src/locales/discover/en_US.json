@@ -181,6 +181,10 @@
     "ahvenanmaa": "Åland"
   },
   "eventMap": {
+    "showVenues": "Show venues",
+    "hideVenues": "Hide venues",
+    "previewMore_one": "+{{count}} more event",
+    "previewMore_other": "+{{count}} more events",
     "label": "Map of events",
     "places": "Towns with events",
     "pin_one": "{{place}}: {{count}} event",

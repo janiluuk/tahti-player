@@ -7515,3 +7515,10 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 - Discover widget `latest-dj-sets` (fetchLatestTracks with `DJ_SET`), opt-in; user request.
 - tahti-org#1243: `klubitusLineup` parses performer paragraphs from Klubitus descriptions; names linked through the shared lineup upsert.
 - Prod null peaks rechecked: no audio behind any of them, no backfill needed.
+
+## 2026-12-12 — Next 50y: pause/resume fade, map hover preview, radio titles
+
+- `usePauseFade` in AudioEngine: equal-power dip before `pause()`, rise after `play()`; crossfade between tracks filed as player-crossfade.
+- EventMap: React hover preview per pin grouped by day (`previewDays`), Show venues toggle (aria-expanded) hides the place buttons by default; event-map-hover-preview folded.
+- Radio now-playing entity decode + ICY apostrophes/UTF-8 (tahti-org#1244, #2343).
+- New todo visualizer-cover-palette (full cover palette for visualizers).

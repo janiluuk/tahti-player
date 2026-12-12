@@ -48,6 +48,8 @@ type Story = StoryObj<typeof meta>;
 export const TownsWithEvents: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    await expect(canvas.queryByTestId('event-map-place')).toBeNull();
+    await userEvent.click(await canvas.findByTestId('event-map-show-venues'));
     const places = await canvas.findAllByTestId('event-map-place');
     await expect(places[0]).toHaveTextContent('Helsinki: 2 events');
     await expect(canvas.getByTestId('event-map-unplaced')).toHaveTextContent(
@@ -83,11 +85,45 @@ export const VenuesWithPositions: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    await userEvent.click(await canvas.findByTestId('event-map-show-venues'));
     const places = await canvas.findAllByTestId('event-map-place');
     await expect(places.map((place) => place.textContent)).toEqual([
       'Tavastia: 2 events',
       'Kaiku: 1 event',
       'Tampere: 1 event',
     ]);
+  },
+};
+
+/** Hovering a pin previews that place's events, grouped by day. */
+export const HoverPreview: Story = {
+  args: {
+    events: [
+      {
+        ...event('evt-9', 'Tavastia gig', 'Helsinki'),
+        place: 'Tavastia',
+        position: { lat: 60.16862, lng: 24.93136 },
+      } as CalendarEvent,
+      {
+        ...event('evt-10', 'Tavastia late show', 'Helsinki'),
+        place: 'Tavastia',
+        startAt: '2030-06-13T20:00:00.000Z',
+        position: { lat: 60.16862, lng: 24.93136 },
+      } as CalendarEvent,
+    ],
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    let pin: Element | null = null;
+    await waitFor(() => {
+      pin = canvasElement.querySelector('.tahti-event-map-pin');
+      expect(pin).not.toBeNull();
+    });
+    await userEvent.hover(pin!);
+    const preview = await canvas.findByTestId('event-map-preview');
+    await expect(
+      within(preview).getByRole('link', { name: 'Tavastia gig' }),
+    ).toHaveAttribute('href', '/events/evt-9');
+    await expect(preview.querySelectorAll(':scope > ul > li')).toHaveLength(2);
   },
 };

@@ -1,7 +1,14 @@
 import 'leaflet/dist/leaflet.css';
 
 import L from 'leaflet';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Button } from '@tahti-player/ui';
@@ -12,6 +19,7 @@ import {
   type EventPlaceGroup,
 } from '../../lib/eventPlaces';
 import { EventBrowseRow } from './EventBrowseRow';
+import { EventMapPreview } from './EventMapPreview';
 
 const FINLAND_BOUNDS: L.LatLngBoundsExpression = [
   [59.7, 19.5],
@@ -19,6 +27,9 @@ const FINLAND_BOUNDS: L.LatLngBoundsExpression = [
 ];
 
 const PLACE_BUTTONS = 12;
+const PREVIEW_CLOSE_MS = 250;
+
+type Hovered = { key: string; x: number; y: number };
 
 function markerRadius(count: number) {
   return Math.min(26, 9 + Math.sqrt(count) * 4);
@@ -44,6 +55,23 @@ export function EventMap<T extends CalendarEvent>({
     [events],
   );
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [venuesOpen, setVenuesOpen] = useState(false);
+  const [hovered, setHovered] = useState<Hovered | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const keepPreview = useCallback(() => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  }, []);
+  const closePreviewSoon = useCallback(() => {
+    keepPreview();
+    closeTimer.current = setTimeout(() => setHovered(null), PREVIEW_CLOSE_MS);
+  }, [keepPreview]);
+  useEffect(() => keepPreview, [keepPreview]);
+  const hoveredGroup = hovered
+    ? (groups.find((group) => group.key === hovered.key) ?? null)
+    : null;
   const selected =
     groups.find((group) => group.key === selectedKey) ?? groups[0] ?? null;
   const buttons = useMemo(() => {
@@ -89,31 +117,63 @@ export function EventMap<T extends CalendarEvent>({
             ? 'tahti-event-map-pin tahti-event-map-pin-selected'
             : 'tahti-event-map-pin',
       })
-        .bindTooltip(
-          t('discover:eventMap.pin', {
-            place: group.name,
-            count: group.events.length,
-          }),
-        )
+        .on('mouseover', () => {
+          keepPreview();
+          const point = current.latLngToContainerPoint(group.at);
+          setHovered({ key: group.key, x: point.x, y: point.y });
+        })
+        .on('mouseout', closePreviewSoon)
         .on('click', () => setSelectedKey(group.key));
       marker.addTo(target);
     }
     if (groups.length > 0 && !selectedKey) {
       const bounds = L.latLngBounds(groups.map((group) => group.at));
-      current.fitBounds(bounds.pad(0.3), { maxZoom: 11 });
+      current.fitBounds(bounds.pad(0.3), { maxZoom: 11, animate: false });
     }
-  }, [groups, selected?.key, selectedKey, t]);
+  }, [groups, selected?.key, selectedKey, keepPreview, closePreviewSoon]);
 
   return (
     <section className="flex flex-col gap-4" data-testid="event-map">
-      <div
-        ref={container}
-        role="region"
-        aria-label={t('discover:eventMap.label')}
-        className="border-border z-0 h-[min(60vh,30rem)] w-full overflow-hidden rounded-xl border"
-      />
-      {groups.length > 0 ? (
+      <div className="relative">
         <div
+          ref={container}
+          role="region"
+          aria-label={t('discover:eventMap.label')}
+          className="border-border z-0 h-[min(60vh,30rem)] w-full overflow-hidden rounded-xl border"
+        />
+        {hovered && hoveredGroup ? (
+          <EventMapPreview
+            group={hoveredGroup}
+            x={hovered.x}
+            y={hovered.y}
+            onPointerEnter={keepPreview}
+            onPointerLeave={closePreviewSoon}
+            onShowAll={() => {
+              setSelectedKey(hoveredGroup.key);
+              setHovered(null);
+            }}
+          />
+        ) : null}
+      </div>
+      {groups.length > 0 ? (
+        <Button
+          type="button"
+          size="sm"
+          variant="secondary"
+          className="self-start"
+          aria-expanded={venuesOpen}
+          aria-controls="event-map-venues"
+          data-testid="event-map-show-venues"
+          onClick={() => setVenuesOpen((open) => !open)}
+        >
+          {venuesOpen
+            ? t('discover:eventMap.hideVenues')
+            : t('discover:eventMap.showVenues')}
+        </Button>
+      ) : null}
+      {groups.length > 0 && venuesOpen ? (
+        <div
+          id="event-map-venues"
           className="flex flex-wrap gap-2"
           role="group"
           aria-label={t('discover:eventMap.places')}
