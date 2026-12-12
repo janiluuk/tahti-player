@@ -157,3 +157,16 @@ describe('station now playing', () => {
     expect(icy).not.toHaveBeenCalled();
   });
 });
+
+describe('formatStationProgramme entities', () => {
+  it('shows apostrophes instead of HTML codes', () => {
+    expect(
+      formatStationProgramme({
+        title: 'Mit\u00e4 t\u00e4\u00e4ll\u00e4 tapahtuu',
+        artist: 'Star&#039;s Revenge \u2014 Don&rsquo;t Worry',
+      }),
+    ).toBe(
+      "Mit\u00e4 t\u00e4\u00e4ll\u00e4 tapahtuu \u00b7 Star's Revenge \u2014 Don\u2019t Worry",
+    );
+  });
+});

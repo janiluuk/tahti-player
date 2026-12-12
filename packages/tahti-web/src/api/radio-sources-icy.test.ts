@@ -29,6 +29,18 @@ describe('readIcyStreamTitle', () => {
     );
   });
 
+  it('keeps apostrophes and decodes entities in the title', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockResolvedValue(icyResponse("Star&#039;s Revenge — Don't Worry")),
+    );
+    expect(await readIcyStreamTitle('https://example.test/b')).toBe(
+      "Star's Revenge — Don't Worry",
+    );
+  });
+
   it('stops asking a stream the browser cannot read', async () => {
     const fetchMock = vi.fn().mockRejectedValue(new TypeError('CORS'));
     vi.stubGlobal('fetch', fetchMock);
