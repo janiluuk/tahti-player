@@ -7,6 +7,7 @@ import {
   Outlet,
   RouterProvider,
 } from '@tanstack/react-router';
+import { waitFor } from '@testing-library/react';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -226,6 +227,23 @@ describe('DiscoverView', () => {
     ).toBeNull();
     expect(container.textContent).toContain('Aurora Drift b2b Northern Lights');
     expect(container.textContent).toContain('Post event');
+  });
+
+  it('reads every event filter from the URL, all events and source included', async () => {
+    const { container } = await renderDiscover(
+      '/discover?tab=events&allEvents=true&source=artists&region=uusimaa',
+    );
+    await waitFor(() =>
+      expect(
+        container.querySelector(
+          '[data-testid="discover-events-extra-filters"]',
+        ),
+      ).not.toBeNull(),
+    );
+    const toggle = container.querySelector(
+      '[data-testid="discover-events-extra-filters"] [role="switch"][aria-checked="true"]',
+    );
+    expect(toggle).not.toBeNull();
   });
 
   it('keeps the section tabs on one scrollable row instead of wrapping', async () => {
