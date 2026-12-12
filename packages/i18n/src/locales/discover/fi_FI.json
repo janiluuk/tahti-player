@@ -181,6 +181,10 @@
     "ahvenanmaa": "Ahvenanmaa"
   },
   "eventMap": {
+    "showVenues": "Näytä tapahtumapaikat",
+    "hideVenues": "Piilota tapahtumapaikat",
+    "previewMore_one": "+{{count}} tapahtuma lisää",
+    "previewMore_other": "+{{count}} tapahtumaa lisää",
     "label": "Tapahtumakartta",
     "places": "Paikkakunnat, joilla on tapahtumia",
     "pin_one": "{{place}}: {{count}} tapahtuma",
