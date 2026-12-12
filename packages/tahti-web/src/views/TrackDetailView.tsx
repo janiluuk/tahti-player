@@ -11,6 +11,7 @@ import {
   PageLoading,
 } from '../components/PageStates';
 import { TrackEditDialog } from '../components/TrackEditDialog';
+import { useEscapeBack } from '../hooks/useEscapeBack';
 import { FULL_BLEED_TOP_CANCEL_FLUSH } from '../layout/contentPadding';
 import { buildTrackPage } from './track-detail/buildTrackPage';
 import { DownloadGateDialog } from './track-detail/DownloadGateDialog';
@@ -27,6 +28,7 @@ export function TrackDetailView({
   shareKey?: string;
 }) {
   const { t: translate } = useTranslation('web');
+  useEscapeBack();
   const track = useTrackDetail(id, shareKey);
   const { playable, loading, loadError, retryLoad } = track;
   const engagement = useTrackEngagement({
