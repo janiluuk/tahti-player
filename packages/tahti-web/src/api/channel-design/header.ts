@@ -123,7 +123,10 @@ export async function uploadChannelHeaderVideo(
   } catch (error) {
     return {
       ok: false,
-      error: error instanceof Error ? error.message : 'Video upload failed',
+      error:
+        error instanceof Error
+          ? error.message
+          : webT()('apiErrors.videoUploadFailed'),
     };
   }
 }

@@ -52,8 +52,23 @@ describe('EventBanner', () => {
     );
     const hero = screen.getByTestId('event-hero');
     expect(hero).toHaveAttribute('data-shape', 'portrait');
-    expect((hero.firstElementChild as HTMLElement).style.aspectRatio).toBe(
-      '800 / 1200',
+    expect(
+      (hero.firstElementChild as HTMLElement).style.getPropertyValue(
+        '--banner-ratio',
+      ),
+    ).toBe('800 / 1200');
+  });
+
+  it('places the event facts over the banner on wide pictures', () => {
+    render(
+      <EventBanner
+        event={event}
+        shape={{ width: 1600, height: 900, portrait: false }}
+        footer={<p>Event facts</p>}
+      />,
+    );
+    expect(screen.getByTestId('event-hero-footer')).toHaveTextContent(
+      'Event facts',
     );
   });
 

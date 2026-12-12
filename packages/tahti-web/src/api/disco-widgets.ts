@@ -95,7 +95,7 @@ export async function createDiscoWidgetInstall(
   widgetId: string,
 ): Promise<ActionResult<DiscoWidgetInstallView>> {
   if (isForceMock()) {
-    return { error: 'Disco-widgets are unavailable in mock mode' };
+    return { error: webT()('apiErrors.discoWidgetsUnavailableMock') };
   }
   const path =
     scope === 'ARTIST'
@@ -123,7 +123,7 @@ export async function patchDiscoWidgetInstall(
   patch: { enabled?: boolean; position?: number },
 ): Promise<ActionResult<DiscoWidgetInstallView>> {
   if (isForceMock()) {
-    return { error: 'Disco-widgets are unavailable in mock mode' };
+    return { error: webT()('apiErrors.discoWidgetsUnavailableMock') };
   }
   const path =
     scope === 'ARTIST'
@@ -148,7 +148,7 @@ export async function removeDiscoWidgetInstall(
   id: string,
 ): Promise<ActionResult> {
   if (isForceMock()) {
-    return { error: 'Disco-widgets are unavailable in mock mode' };
+    return { error: webT()('apiErrors.discoWidgetsUnavailableMock') };
   }
   const path =
     scope === 'ARTIST'

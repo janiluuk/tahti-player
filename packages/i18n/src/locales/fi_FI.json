@@ -1669,7 +1669,6 @@
       "about": "Tietoa: {{name}}",
       "editPlaylist": "Muokkaa soittolistaa",
       "nextLine": "Seuraavaksi:",
-      "backToRadio": "Takaisin radioon",
       "onOtherStation": "Toisella asemalla",
       "stationProgrammeEmpty": "Ohjelmaa ei ole juuri nyt listattu",
       "stationProgrammeEmptyDescription": "{{name}} ei julkaise ohjelmanimeä tälle ajalle",
@@ -9850,7 +9849,13 @@
       "usePNGOrWebPSoTheLogoKeepsItsTransparency": "Käytä PNG- tai WebP-kuvaa, jotta logon läpinäkyvyys säilyy",
       "useAnMP4WebMVideoOrAJPEGPNGWebPGIFImage": "Käytä MP4/WebM-videota tai JPEG/PNG/WebP/GIF-kuvaa.",
       "verifyFailed": "Vahvistus epäonnistui",
-      "masteringFailedUnexpectedly": "Masterointi epäonnistui odottamatta."
+      "masteringFailedUnexpectedly": "Masterointi epäonnistui odottamatta.",
+      "followFailed": "Seuraaminen epäonnistui",
+      "couldNotSaveTrackOrder": "Kappalejärjestystä ei voitu tallentaa",
+      "couldNotUnsubscribeStatus": "Tilauksen peruutus epäonnistui ({{status}}).",
+      "videoUploadFailed": "Videon lataus epäonnistui",
+      "channelBlocksUnavailableMock": "Kanavalohkot eivät ole käytettävissä esikatselutilassa",
+      "discoWidgetsUnavailableMock": "Disco-widgetit eivät ole käytettävissä esikatselutilassa"
     },
     "nativePlayback": {
       "missingSkipped_one": "1 tiedosto puuttuu, ja se ohitettiin.",
@@ -10156,7 +10161,6 @@
       "named": "{{name}}-tapahtumakalenteri",
       "artists": "Tahti-artistit",
       "other": "Tuotu tapahtuma",
-      "note": "Tapahtuma on haettu: {{source}}. Tarkista ajat ja liput järjestäjän sivulta.",
       "organiserPage": "Järjestäjän sivu",
       "hideListing": "Piilota tapahtuma",
       "hideListingHelp": "Tietoa tapahtuman piilottamisesta",
@@ -10414,6 +10418,33 @@
     },
     "trackFallbacks": {
       "numbered": "Kappale {{number}}"
+    },
+    "themeSubmission": {
+      "notAccepted": "Ei hyväksytty",
+      "approved": "Hyväksytty",
+      "notSubmitted": "Ei lähetetty"
+    },
+    "releaseTrackVersions": {
+      "newVersion": "Uusi versio"
+    },
+    "soundVersions": {
+      "newRevision": "Uusi versio",
+      "originalUpload": "Alkuperäinen lataus"
+    },
+    "radioSources": {
+      "streamResponded": "Striimi vastasi (HTTP {{status}}).",
+      "streamReturnedHttp": "Striimi palautti HTTP {{status}}.",
+      "noResponseWithin": "Ei vastausta {{seconds}} s kuluessa.",
+      "couldNotReachStream": "Striimiin ei saatu yhteyttä selaimesta — se voi olla poissa päältä tai sen palvelin ei salli verkkotunnusten välisiä pyyntöjä (tämä ei aina tarkoita, että striimi olisi oikeasti alhaalla).",
+      "internetRadio": "Nettiradio"
+    },
+    "clientLogs": {
+      "nowPlaying": "Nyt soi: {{title}}",
+      "nowPlayingWithArtist": "Nyt soi: {{title}} - {{artist}}",
+      "queueChanged": "Jono muuttui: {{previous}} → {{next}} kohdetta",
+      "signedInAs": "Kirjauduttu käyttäjänä @{{username}}",
+      "signedOut": "Kirjauduttu ulos",
+      "unhandledRejection": "Käsittelemätön lupausvirhe: {{reason}}"
     }
   },
   "studioEditor": {

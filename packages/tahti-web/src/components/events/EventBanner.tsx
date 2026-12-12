@@ -1,5 +1,5 @@
 import { MapPinIcon } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, MediaArtwork } from '@tahti-player/ui';
@@ -38,21 +38,23 @@ export function EventBannerOverlay({ event }: { event: CalendarEvent }) {
 }
 
 /**
- * The event's banner: wide across the top of the page, or at its own
- * height when it stands taller than wide (`shape.portrait`), so a poster
- * shows whole. With a banner set, pressing it opens it full screen with
- * the event's essentials laid over it.
+ * The event's banner at the picture's own proportions, never cropped: a
+ * wide picture spans the page, a poster (`shape.portrait`) stands beside
+ * the event details on large screens. With a banner set, pressing it opens
+ * it full screen with the event's essentials laid over it.
  */
 export function EventBanner({
   event,
   shape,
   className,
   children,
+  footer,
 }: {
   event: CalendarEvent;
   shape: ImageShape | null;
   className?: string;
   children?: ReactNode;
+  footer?: ReactNode;
 }) {
   const { t } = useTranslation('web');
   const [open, setOpen] = useState(false);
@@ -63,7 +65,7 @@ export function EventBanner({
       renditionWidth={1280}
       alt={t('eventPage.bannerAlt', { title: event.title })}
       seed={event.id}
-      fit={portrait ? 'contain' : 'cover'}
+      fit="contain"
       loadingPlaceholder={<EventImageLoading />}
     />
   );
@@ -73,20 +75,23 @@ export function EventBanner({
       data-shape={portrait ? 'portrait' : 'wide'}
       className={cn(
         'relative overflow-hidden rounded-xl shadow-2xl',
+        !portrait && 'sm:h-[min(calc(100dvh-11rem),44rem)]',
         className,
       )}
     >
       <div
         className={cn(
-          'relative w-full overflow-hidden',
+          'relative aspect-(--banner-ratio) w-full overflow-hidden',
           portrait
-            ? 'max-h-[80vh]'
-            : 'aspect-[16/9] sm:aspect-[2/1] lg:aspect-[21/9]',
+            ? 'max-h-[min(80dvh,56rem)]'
+            : 'max-h-[60dvh] sm:aspect-auto sm:h-full sm:max-h-none',
         )}
         style={
-          portrait && shape
-            ? { aspectRatio: `${shape.width} / ${shape.height}` }
-            : undefined
+          {
+            '--banner-ratio': shape
+              ? `${shape.width} / ${shape.height}`
+              : '16 / 9',
+          } as CSSProperties
         }
       >
         {event.imageUrl ? (
@@ -105,6 +110,14 @@ export function EventBanner({
         )}
       </div>
       {children}
+      {footer ? (
+        <div
+          data-testid="event-hero-footer"
+          className="sm:from-background sm:via-background/85 relative px-4 pt-3 pb-4 sm:absolute sm:inset-x-0 sm:bottom-0 sm:bg-linear-to-t sm:to-transparent sm:px-6 sm:pt-20 sm:pb-5"
+        >
+          {footer}
+        </div>
+      ) : null}
       {open && event.imageUrl ? (
         <ImageLightbox
           images={[{ imageUrl: event.imageUrl, title: event.title }]}

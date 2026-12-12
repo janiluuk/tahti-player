@@ -93,7 +93,7 @@ async function sendFollow(
 }
 
 export function followArtist(username: string): Promise<FollowResult> {
-  return sendFollow(username, 'POST', 'Follow failed');
+  return sendFollow(username, 'POST', i18n.t('web:apiErrors.followFailed'));
 }
 
 export function unfollowArtist(username: string): Promise<FollowResult> {

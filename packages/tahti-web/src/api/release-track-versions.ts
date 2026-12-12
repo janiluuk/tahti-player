@@ -112,7 +112,10 @@ export async function uploadReleaseTrackVersion(
 ): Promise<
   { ok: true; data: ReleaseTrackVersion } | { ok: false; error: string }
 > {
-  const label = versionLabel.trim() || file.name || 'New version';
+  const label =
+    versionLabel.trim() ||
+    file.name ||
+    i18n.t('web:releaseTrackVersions.newVersion');
   const contentType = file.type || 'audio/mpeg';
   if (!RELEASE_TRACK_VERSION_TYPES.includes(contentType)) {
     return { ok: false, error: i18n.t('web:batch53.useAudioFormats') };

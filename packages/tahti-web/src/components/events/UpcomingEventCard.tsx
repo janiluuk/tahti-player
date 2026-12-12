@@ -1,13 +1,13 @@
 import { useNavigate } from '@tanstack/react-router';
 import { CalendarDaysIcon, MapPinIcon, UserIcon } from 'lucide-react';
 
-import { Card, MediaArtwork } from '@tahti-player/ui';
+import { Card } from '@tahti-player/ui';
 
 import type { UpcomingEvent } from '../../api/upcoming-events';
 import { eventHostLabel } from '../../lib/eventSource';
 import { formatScheduleWindow } from '../../lib/scheduleTime';
+import { EventArtwork } from './EventArtwork';
 import { useRememberEventRow } from './EventBrowseRow';
-import { EventImageLoading } from './EventImageLoading';
 
 export function upcomingEventPlace(event: UpcomingEvent): string {
   const name = event.venue?.name ?? event.place;
@@ -29,12 +29,10 @@ export function UpcomingEventCard({ event }: { event: UpcomingEvent }) {
     <Card
       surface="neutral"
       image={
-        <MediaArtwork
-          size="fill"
+        <EventArtwork
           src={event.imageUrl ?? event.avatarUrl ?? undefined}
-          alt=""
           seed={event.id}
-          loadingPlaceholder={<EventImageLoading />}
+          className="absolute inset-0"
         />
       }
       itemName={event.title}

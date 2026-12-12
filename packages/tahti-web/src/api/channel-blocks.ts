@@ -37,7 +37,7 @@ export type PublicChannelBlock = {
 type ActionResult<T = void> =
   { error: null; data: T } | { error: string; data?: undefined };
 
-const MOCK_ERROR = 'Channel blocks are unavailable in mock mode';
+const mockError = () => i18n.t('web:apiErrors.channelBlocksUnavailableMock');
 
 function failure(err: unknown, fallback: string): { error: string } {
   return { error: err instanceof Error ? err.message : fallback };
@@ -98,7 +98,7 @@ export async function createAddonBlock(
   width: ChannelBlockWidth,
 ): Promise<ActionResult<ChannelBlockView>> {
   if (isForceMock()) {
-    return { error: MOCK_ERROR };
+    return { error: mockError() };
   }
   try {
     const { data } = await requestJson<ChannelBlockView>(
@@ -157,7 +157,7 @@ export async function patchChannelBlockWidth(
   width: ChannelBlockWidth,
 ): Promise<ActionResult<ChannelBlockView>> {
   if (isForceMock()) {
-    return { error: MOCK_ERROR };
+    return { error: mockError() };
   }
   try {
     const { data } = await requestJson<ChannelBlockView>(
@@ -174,7 +174,7 @@ export async function reorderChannelBlocks(
   ids: string[],
 ): Promise<ActionResult> {
   if (isForceMock()) {
-    return { error: MOCK_ERROR };
+    return { error: mockError() };
   }
   try {
     await requestJson<void>('/api/me/channel/blocks/reorder', {
@@ -189,7 +189,7 @@ export async function reorderChannelBlocks(
 
 export async function deleteChannelBlock(id: string): Promise<ActionResult> {
   if (isForceMock()) {
-    return { error: MOCK_ERROR };
+    return { error: mockError() };
   }
   try {
     await requestJson<void>(

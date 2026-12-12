@@ -40,12 +40,15 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.597',
+    version: '0.0.598',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Every 3D visualizer — including water ripples, interactive points, line tangle, reactive grid and both backdrop presets — now draws from the full cover art palette.',
+          'Events from other calendars link to their original page right under the ticket link, and the note at the bottom of the event is gone, so the page reads cleaner.',
+          'The radio screen no longer shows a Back to radio button over the player, since everything you play there is radio.',
           'When the next track’s cover comes up, the visualizer fades over to its colours instead of jumping, and dark, quiet covers make it move slower while bright ones liven it up.',
           'On a wide screen, clicking a spot on the events map lists its events right beside the map, so you can keep looking around.',
           'Visualizers pick up every colour of the cover art, not just one, and the scene’s background takes a dark tint of the cover, so the picture and the art feel like one thing.',
@@ -54,6 +57,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Event pages show whether tickets are on sale or sold out for every event, not just some.',
           'Tracks blend into each other: the next one starts a few seconds before the current one ends and the two overlap, and skipping fades over for a moment instead of cutting. Set how long, or turn it off, in Settings → Playback → Queue.',
           'Event pages lead with a big banner above the details, so you see what the night looks like first.',
+          'On a wide screen an event’s picture and its details fit on one screen, with the details over the picture, and event pictures show whole on a soft backdrop instead of being cropped.',
           'Comments on an event page are a discussion about the event, for anyone going or thinking about it.',
           'Latest tracks on Discover is just tracks; DJ sets stay in their own Latest DJ sets widget.',
           'Gigs and club nights sold on Biletti.fi now show up in Events, and every event says whether tickets are on sale, sold out or when sales open, so you know before you click through.',

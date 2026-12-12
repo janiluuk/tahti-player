@@ -57,6 +57,15 @@ export function metamorphClipName(
   settings: { amount: number; curve: MorphCurve; sweep: MorphSweep },
 ): string {
   const pct = Math.round(Math.max(0, Math.min(1, settings.amount)) * 100);
-  const shape = `${MORPH_CURVE_LABELS[settings.curve].toLowerCase()}${settings.sweep === 'rise' ? ', rising' : ''}`;
-  return `Metamorph ${shortLabel(host)} × ${shortLabel(donor)} (${pct}% ${shape})`;
+  const curve = MORPH_CURVE_LABELS[settings.curve].toLowerCase();
+  const shape =
+    settings.sweep === 'rise'
+      ? i18n.t('studio:takeMetamorphCurves.shapeRising', { curve })
+      : curve;
+  return i18n.t('studio:takeMetamorphCurves.clipName', {
+    host: shortLabel(host),
+    donor: shortLabel(donor),
+    pct,
+    shape,
+  });
 }

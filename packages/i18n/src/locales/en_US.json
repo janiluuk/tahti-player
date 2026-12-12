@@ -1669,7 +1669,6 @@
       "about": "About {{name}}",
       "editPlaylist": "Edit playlist",
       "nextLine": "Next:",
-      "backToRadio": "Back to radio",
       "onOtherStation": "On another station",
       "stationProgrammeEmpty": "No programme listed right now",
       "stationProgrammeEmptyDescription": "{{name}} is not publishing a show name for this slot.",
@@ -9850,7 +9849,13 @@
       "usePNGOrWebPSoTheLogoKeepsItsTransparency": "Use PNG or WebP so the logo keeps its transparency",
       "useAnMP4WebMVideoOrAJPEGPNGWebPGIFImage": "Use an MP4/WebM video or a JPEG/PNG/WebP/GIF image.",
       "verifyFailed": "Verify failed",
-      "masteringFailedUnexpectedly": "Mastering failed unexpectedly."
+      "masteringFailedUnexpectedly": "Mastering failed unexpectedly.",
+      "followFailed": "Follow failed",
+      "couldNotSaveTrackOrder": "Could not save the track order",
+      "couldNotUnsubscribeStatus": "Could not unsubscribe ({{status}}).",
+      "videoUploadFailed": "Video upload failed",
+      "channelBlocksUnavailableMock": "Channel blocks are unavailable in mock mode",
+      "discoWidgetsUnavailableMock": "Disco-widgets are unavailable in mock mode"
     },
     "nativePlayback": {
       "missingSkipped_one": "1 file is missing and was skipped.",
@@ -10156,7 +10161,6 @@
       "named": "{{name}} event calendar",
       "artists": "Tahti artists",
       "other": "Imported listing",
-      "note": "Listed from the {{source}}. Check times and tickets on the organiser's page.",
       "organiserPage": "Organiser's page",
       "hideListing": "Hide this listing",
       "hideListingHelp": "About hiding this listing",
@@ -10414,6 +10418,33 @@
     },
     "trackFallbacks": {
       "numbered": "Track {{number}}"
+    },
+    "themeSubmission": {
+      "notAccepted": "Not accepted",
+      "approved": "Approved",
+      "notSubmitted": "Not submitted"
+    },
+    "releaseTrackVersions": {
+      "newVersion": "New version"
+    },
+    "soundVersions": {
+      "newRevision": "New revision",
+      "originalUpload": "Original upload"
+    },
+    "radioSources": {
+      "streamResponded": "Stream responded (HTTP {{status}}).",
+      "streamReturnedHttp": "Stream returned HTTP {{status}}.",
+      "noResponseWithin": "No response within {{seconds}}s.",
+      "couldNotReachStream": "Couldn't reach this stream from your browser — it may be offline, or its server may not allow cross-origin requests (this doesn't always mean the stream is actually down).",
+      "internetRadio": "Internet radio"
+    },
+    "clientLogs": {
+      "nowPlaying": "Now playing: {{title}}",
+      "nowPlayingWithArtist": "Now playing: {{title}} - {{artist}}",
+      "queueChanged": "Queue changed: {{previous}} → {{next}} items",
+      "signedInAs": "Signed in as @{{username}}",
+      "signedOut": "Signed out",
+      "unhandledRejection": "Unhandled rejection: {{reason}}"
     }
   },
   "studioEditor": {

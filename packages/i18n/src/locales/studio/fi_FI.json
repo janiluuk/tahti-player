@@ -1063,7 +1063,8 @@
     "allSources": "Kaikki lähteet",
     "title": "Nimi",
     "uploadDate": "Latauspäivä",
-    "duration": "Kesto"
+    "duration": "Kesto",
+    "tahtiAudio": "Tahti-ääni"
   },
   "studioChannelViewMore": {
     "stream": "Striimi",
@@ -3067,7 +3068,8 @@
     "cancelled": "Lataus peruttu.",
     "generic": "Lataus epäonnistui. Yritä uudelleen.",
     "server": "Tahti ei juuri nyt voinut ottaa latausta vastaan. Yritä hetken päästä uudelleen.",
-    "signedOut": "Istuntosi on päättynyt. Kirjaudu uudelleen sisään ja yritä latausta uudelleen."
+    "signedOut": "Istuntosi on päättynyt. Kirjaudu uudelleen sisään ja yritä latausta uudelleen.",
+    "notAudio": "Tämä tiedosto ei ole äänitiedosto. Lataa MP3-, WAV-, FLAC-, AAC/M4A-, OGG- tai AIFF-tiedosto."
   },
   "profileLogoSectionStates": {
     "addALogo": "Lisää logo",
@@ -3087,7 +3089,9 @@
     "secondTake": "Toinen otto",
     "linear": "Lineaarinen",
     "equalPower": "Tasateho",
-    "sCurve": "S-käyrä"
+    "sCurve": "S-käyrä",
+    "clipName": "Metamorfi {{host}} × {{donor}} ({{pct}} % {{shape}})",
+    "shapeRising": "{{curve}}, nouseva"
   },
   "multistream": {
     "removeDescription": "Tämä poistaa tallennetun stream-avaimen.",

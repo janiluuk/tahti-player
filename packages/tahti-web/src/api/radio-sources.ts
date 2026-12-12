@@ -1,3 +1,5 @@
+import { i18n } from '@tahti-player/i18n';
+
 import type { StreamFailure } from '../lib/streamFailure';
 import type { TahtiPlayable } from './types';
 
@@ -353,26 +355,31 @@ export async function testRadioStream(
     return {
       ok: true,
       status: probe.status,
-      message: `Stream responded (HTTP ${probe.status}).`,
+      message: i18n.t('web:radioSources.streamResponded', {
+        status: probe.status,
+      }),
     };
   }
   if (probe.state === 'failed' && probe.failure.reason === 'http') {
     return {
       ok: false,
       status: probe.failure.status,
-      message: `Stream returned HTTP ${probe.failure.status}.`,
+      message: i18n.t('web:radioSources.streamReturnedHttp', {
+        status: probe.failure.status,
+      }),
     };
   }
   if (probe.state === 'failed') {
     return {
       ok: false,
-      message: `No response within ${Math.round(timeoutMs / 1000)}s.`,
+      message: i18n.t('web:radioSources.noResponseWithin', {
+        seconds: Math.round(timeoutMs / 1000),
+      }),
     };
   }
   return {
     ok: false,
-    message:
-      "Couldn't reach this stream from your browser — it may be offline, or its server may not allow cross-origin requests (this doesn't always mean the stream is actually down).",
+    message: i18n.t('web:radioSources.couldNotReachStream'),
   };
 }
 
@@ -565,7 +572,9 @@ export function playableFromRadioStation(
     id: `radio:${station.id}`,
     kind: 'radio',
     title: nowPlaying || station.name,
-    artist: nowPlaying ? station.name : 'Internet radio',
+    artist: nowPlaying
+      ? station.name
+      : i18n.t('web:radioSources.internetRadio'),
     coverUrl: station.favicon,
     streamUrl: station.streamUrl,
     protocol: 'https',

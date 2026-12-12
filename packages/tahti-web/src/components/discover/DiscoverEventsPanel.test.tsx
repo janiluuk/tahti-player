@@ -159,9 +159,13 @@ describe('DiscoverEventsPanel', () => {
       screen.getByRole('link', { name: 'Rooftop closing set' }),
     ).toHaveAttribute('href', '/events/evt-a');
     expect(screen.getByText('Kaiku, Helsinki')).toBeTruthy();
-    const images = [...container.querySelectorAll('img')].map((img) =>
-      img.getAttribute('src'),
-    );
+    const images = [
+      ...new Set(
+        [...container.querySelectorAll('img')].map((img) =>
+          img.getAttribute('src'),
+        ),
+      ),
+    ];
     expect(images).toEqual([
       '/artwork/evt-c.webp',
       'https://media.example/banner.jpg',

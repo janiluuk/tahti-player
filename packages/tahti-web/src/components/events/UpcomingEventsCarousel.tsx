@@ -17,7 +17,6 @@ import {
 import { useTranslation } from '@tahti-player/i18n';
 import {
   Button,
-  MediaArtwork,
   useDominantColor,
   useMediaArtworkDefaultSrc,
   usePrefersReducedMotion,
@@ -30,7 +29,7 @@ import {
   toEventBrowseItems,
   useEventBrowseStore,
 } from '../../stores/eventBrowseStore';
-import { EventImageLoading } from './EventImageLoading';
+import { EventArtwork } from './EventArtwork';
 import { upcomingEventPlace } from './UpcomingEventCard';
 
 const SWIPE_THRESHOLD_PX = 40;
@@ -193,15 +192,11 @@ export function UpcomingEventsCarousel({
             onClick={onPosterClick}
             onDragStart={(e) => e.preventDefault()}
           >
-            <div className="relative aspect-video w-full">
-              <MediaArtwork
-                size="fill"
-                src={imageUrl}
-                alt=""
-                seed={current.id}
-                loadingPlaceholder={<EventImageLoading />}
-              />
-            </div>
+            <EventArtwork
+              src={imageUrl}
+              seed={current.id}
+              className="aspect-video w-full"
+            />
             <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-4 pt-10 pb-3 text-white">
               <h3
                 data-testid="event-card-title"

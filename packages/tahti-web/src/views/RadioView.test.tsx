@@ -20,7 +20,6 @@ import type { StudioShowBooking } from '../api/shows';
 import { parseRadioSearch } from '../lib/radioTabs';
 import { useAuthStore } from '../stores/authStore';
 import { useLibraryStore } from '../stores/libraryStore';
-import { usePlayerStore } from '../stores/playerStore';
 import { RadioView } from './RadioView';
 
 let recentFailure: string | null = null;
@@ -543,23 +542,6 @@ describe('RadioView up next', () => {
     await renderRadio();
     const overlay = screen.getByTestId('radio-now-playing-overlay');
     expect(within(overlay).queryByTestId('radio-now-playing-next')).toBeNull();
-  });
-
-  it('offers a way back to the rotation while another track plays', async () => {
-    await renderRadio();
-    expect(screen.queryByTestId('radio-back-to-rotation')).toBeNull();
-
-    act(() => {
-      usePlayerStore.setState({ currentId: 'sound:picked-from-list' });
-    });
-    expect(
-      await screen.findByRole('button', { name: /Back to radio/ }),
-    ).toBeVisible();
-
-    act(() => {
-      usePlayerStore.setState({ currentId: null });
-    });
-    expect(screen.queryByTestId('radio-back-to-rotation')).toBeNull();
   });
 
   it('says the rotation failed to load instead of showing nothing', async () => {

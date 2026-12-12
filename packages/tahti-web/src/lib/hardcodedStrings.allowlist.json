@@ -249,10 +249,8 @@
     "Midnight Ferry",
     "Northern Lights — Live Set"
   ],
-  "api/channel-blocks.ts": ["Channel blocks are unavailable in mock mode"],
   "api/channel-comments.ts": ["Best Sunday stream around.", "Listener One"],
   "api/channel-design/colors.ts": ["Rose night"],
-  "api/channel-design/header.ts": ["Video upload failed"],
   "api/channel-design/presets.ts": [
     "Backdrop box",
     "Cosmic neon",
@@ -315,7 +313,6 @@
     "Resonant Crafts",
     "Thank you - 15000+ listens and 2000+ downloads"
   ],
-  "api/disco-widgets.ts": ["Disco-widgets are unavailable in mock mode"],
   "api/discover.ts": [
     "Favorites vault",
     "Hand-picked highlights from the archive.",
@@ -401,7 +398,6 @@
     "We needed a place to find what we already played.",
     "Would love a short crossfade option on the archive player, same as the 24/7 rotation already has."
   ],
-  "api/follows.ts": ["Follow failed"],
   "api/governance-association.ts": [
     "Anna Virtanen",
     "PL 1, 00100 Helsinki",
@@ -482,7 +478,6 @@
     "Valo Radio"
   ],
   "api/me-mentions.ts": ["Northern Lights EP"],
-  "api/me-themes.ts": ["Not accepted", "Not submitted"],
   "api/mentions.ts": [
     "Aurora Drift",
     "Midnight Cartography",
@@ -498,21 +493,11 @@
     "Northern Lights"
   ],
   "api/my-radio-stations.ts": ["Yle Radio Suomi"],
-  "api/newsletter-links.ts": ["Could not unsubscribe (${res.status})."],
   "api/pattern-fraud-appeals.ts": [
     "A radio show played the track and asked people to download it.",
     "Demo Artist"
   ],
-  "api/profile-order.ts": ["Could not save the track order"],
   "api/radio-public.ts": ["DJ Moonlight", "Northern Lights"],
-  "api/radio-sources.ts": [
-    "Couldn't reach this stream from your browser — it may be offline, or its server may not allow cross-origin requests (this doesn't always mean the stream is actually down).",
-    "Internet radio",
-    "No response within ${Math.round(timeoutMs / 1000)}s.",
-    "Stream responded (HTTP ${probe.status}).",
-    "Stream returned HTTP ${probe.failure.status}."
-  ],
-  "api/release-track-versions.ts": ["New version"],
   "api/revenue.ts": ["Track purchase — ${order.title}"],
   "api/rss-feed.ts": [
     "A look at the infrastructure work that cut stream startup latency in half, and what it means for artists going live.",
@@ -551,7 +536,6 @@
     "Night drives",
     "Northern Lights"
   ],
-  "api/sound-versions.ts": ["New revision", "Original upload"],
   "api/sources/bandcamp.ts": ["Mock Artist", "Night Signals"],
   "api/sources/catalog.ts": [
     "Add your own Mikseri tracks as official embeds without copying audio.",
@@ -659,9 +643,6 @@
     "Mock editor stream failed (${res.status})",
     "Mock source"
   ],
-  "api/studio/studio-upload.ts": [
-    "This file is not an audio file. Upload MP3, WAV, FLAC, AAC/M4A, OGG or AIFF."
-  ],
   "api/support.ts": [
     "My March payout is still pending.",
     "Payout did not arrive",
@@ -682,14 +663,6 @@
     "Production bundle contains mock marker: ${marker}",
     "Production deploys cannot enable diagnostics"
   ],
-  "lib/clientLogEvents.ts": [
-    "Now playing: ${title}",
-    "Now playing: ${title} - ${artist}",
-    "Queue changed: ${prev.queue.length} → ${state.queue.length} items",
-    "Signed in as @${state.user.username}",
-    "Signed out"
-  ],
-  "lib/clientLogs.ts": ["Unhandled rejection: ${formatArg(event.reason)}"],
   "lib/dspServices.ts": ["Amazon Music", "Apple Music", "YouTube Music"],
   "lib/jam/bridge.ts": [
     "No queue item has the id ${String(id)}.",
@@ -770,9 +743,6 @@
   ],
   "lib/radioStationRing.ts": ["Tahti Radio"],
   "lib/revenueOrders.ts": ["Track purchase"],
-  "lib/takeMetamorph.ts": [
-    "Metamorph ${shortLabel(host)} × ${shortLabel(donor)} (${pct}% ${shape})"
-  ],
   "lib/tracklistImport.ts": ["PLAYLISTS PLAYLIST", "Track Title"],
   "views/studio/StudioBroadcastView.tsx": ["Tahti Radio"],
   "views/studio/StudioSmartLinksView.tsx": ["Apple Music", "YouTube Music"],
@@ -786,6 +756,5 @@
     "HTTP ${res.status}",
     "No Web Audio"
   ],
-  "views/studio/sounds/studioSoundsFilters.ts": ["Tahti audio"],
   "views/studio/stats/AudienceBreakdown.tsx": ["Tahti Radio"]
 }

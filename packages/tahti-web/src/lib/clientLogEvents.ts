@@ -17,7 +17,9 @@ export function startClientLogEvents(): () => void {
       logClientEvent(
         'info',
         'playback',
-        artist ? `Now playing: ${title} - ${artist}` : `Now playing: ${title}`,
+        artist
+          ? i18n.t('web:clientLogs.nowPlayingWithArtist', { title, artist })
+          : i18n.t('web:clientLogs.nowPlaying', { title }),
       );
     }
     if (state.status !== prev.status && state.status === 'error') {
@@ -31,7 +33,10 @@ export function startClientLogEvents(): () => void {
       logClientEvent(
         'debug',
         'queue',
-        `Queue changed: ${prev.queue.length} → ${state.queue.length} items`,
+        i18n.t('web:clientLogs.queueChanged', {
+          previous: prev.queue.length,
+          next: state.queue.length,
+        }),
       );
     }
   });
@@ -46,7 +51,11 @@ export function startClientLogEvents(): () => void {
     logClientEvent(
       'info',
       'auth',
-      state.user ? `Signed in as @${state.user.username}` : 'Signed out',
+      state.user
+        ? i18n.t('web:clientLogs.signedInAs', {
+            username: state.user.username,
+          })
+        : i18n.t('web:clientLogs.signedOut'),
     );
   });
 

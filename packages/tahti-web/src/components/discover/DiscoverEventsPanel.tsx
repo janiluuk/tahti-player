@@ -3,7 +3,7 @@ import { CalendarDaysIcon, MapPinIcon, PlusIcon } from 'lucide-react';
 import { lazy, Suspense } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Badge, Button, ButtonLink, MediaArtwork } from '@tahti-player/ui';
+import { Badge, Button, ButtonLink } from '@tahti-player/ui';
 
 import type { UpcomingEvent } from '../../api/upcoming-events';
 import { cn } from '../../lib/cn';
@@ -11,9 +11,9 @@ import { eventHostLabel } from '../../lib/eventSource';
 import { formatScheduleWindow } from '../../lib/scheduleTime';
 import { useAuthModalStore } from '../../stores/authModalStore';
 import { useAuthStore } from '../../stores/authStore';
+import { EventArtwork } from '../events/EventArtwork';
 import { EventBrowseRow, useRememberEventRow } from '../events/EventBrowseRow';
 import { EventCalendar } from '../events/EventCalendar';
-import { EventImageLoading } from '../events/EventImageLoading';
 import { upcomingEventPlace } from '../events/UpcomingEventCard';
 import { PageEmpty, PageError, PageLoading } from '../PageStates';
 import { DiscoverEventsFilterBar } from './DiscoverEventsFilterBar';
@@ -42,13 +42,11 @@ export function DiscoverEventCard({
         past && 'opacity-75 grayscale-[40%]',
       )}
     >
-      <div className="relative aspect-[3/1] w-full">
-        <MediaArtwork
-          src={event.imageUrl}
-          alt=""
-          seed={event.id}
-          loadingPlaceholder={<EventImageLoading />}
-        />
+      <EventArtwork
+        src={event.imageUrl}
+        seed={event.id}
+        className="aspect-[3/1] w-full"
+      >
         {past ? (
           <Badge
             variant="pill"
@@ -58,7 +56,7 @@ export function DiscoverEventCard({
             {t('discover:discoverEventsFilters.pastBadge')}
           </Badge>
         ) : null}
-      </div>
+      </EventArtwork>
       <div className="flex min-w-0 flex-col gap-1 p-3 text-sm">
         <h2 className="line-clamp-2 text-base font-semibold">
           <Link
