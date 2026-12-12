@@ -13,7 +13,7 @@ Partial leftovers after 50u plus the user's queue of 2026-12-12. Player
 4. Production (ssh vimage): `20261212150000_artist_event_position` applied; one manual import run updated 186 city + 6 club listings; 191 of 195 upcoming events have a map position; no children's titles left.
 5. Beta content: no test releases or tracks on production (only real "test pressing" titles); todo folded.
 6. 50u left #2 (events import worker log): runs at 10:41 and 12:17 on 2026-12-12 imported, cleaned and refreshed; ticked.
-7. New todo: [event-artist-links.md](event-artist-links.md).
+7. New todo: event-artist-links (done in 50w).
 
 ## Left
 

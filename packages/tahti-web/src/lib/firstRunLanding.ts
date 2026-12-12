@@ -70,13 +70,14 @@ export function firstRunChecklist({
   };
 }
 
+/** Profile and first track are the setup; going live is optional and lives
+ * on in the channel manager, so it never keeps the card up. */
 export function isFirstRunComplete(checklist: FirstRunChecklist): boolean {
-  return (
-    checklist.hasProfile && checklist.hasFirstTrack && checklist.hasGoneLive
-  );
+  return checklist.hasProfile && checklist.hasFirstTrack;
 }
 
-/** Show the card once discography has loaded and any step is still open. */
+/** Show the card once discography has loaded and profile or first track is
+ * still open. */
 export function showFirstRunCard(
   checklist: FirstRunChecklist,
   discographyLoaded: boolean,

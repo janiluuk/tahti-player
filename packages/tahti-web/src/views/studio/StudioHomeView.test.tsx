@@ -139,7 +139,7 @@ describe('StudioHomeView first-run card', () => {
   });
 
   it('marks finished steps and keeps open ones actionable', async () => {
-    mockSoundsCount = 2;
+    mockSoundsCount = 0;
     mockReleasesCount = 0;
     await renderAsArtist({ avatarUrl: '/avatar.jpg' });
     await act(async () => {
@@ -148,12 +148,12 @@ describe('StudioHomeView first-run card', () => {
     const card = container.querySelector('[data-testid="studio-first-run"]');
     expect(card).not.toBeNull();
     const completed = card?.querySelectorAll('[data-complete="true"]') ?? [];
-    expect(completed).toHaveLength(2);
+    expect(completed).toHaveLength(1);
     expect(card?.textContent).toContain('Done');
     const hrefs = Array.from(card?.querySelectorAll('a') ?? []).map((a) =>
       a.getAttribute('href'),
     );
-    expect(hrefs).toEqual(['/studio/go-live']);
+    expect(hrefs).toEqual(['/studio/upload', '/studio/go-live']);
   });
 
   it('stays while only releases exist', async () => {
@@ -165,13 +165,10 @@ describe('StudioHomeView first-run card', () => {
     ).not.toBeNull();
   });
 
-  it('goes away once profile, a track and a go-live are done', async () => {
+  it('goes away once profile and a track are done, without going live', async () => {
     mockSoundsCount = 2;
     mockReleasesCount = 0;
-    await renderAsArtist({
-      avatarUrl: '/avatar.jpg',
-      goneLiveAt: '2026-12-01T00:00:00Z',
-    });
+    await renderAsArtist({ avatarUrl: '/avatar.jpg' });
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 20));
     });

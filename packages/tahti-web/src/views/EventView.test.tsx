@@ -90,6 +90,30 @@ describe('EventView', () => {
     );
   });
 
+  it('lists the lineup with Tahti artists and outside links', async () => {
+    const event = {
+      ...(await mockEvent()),
+      lineup: [
+        { name: 'Aurora Drift', url: null, username: 'aurora-drift' },
+        { name: 'Guest Band', url: 'https://guest.example', username: null },
+        { name: 'Mystery Act', url: null, username: null },
+      ],
+    };
+    vi.spyOn(calendar, 'fetchPublicEvent').mockResolvedValue({
+      data: event,
+      meta: { source: 'api' },
+    });
+    await renderWithRouter(<EventView eventId={event.id} />);
+    const lineup = await screen.findByTestId('event-lineup');
+    expect(
+      within(lineup).getByRole('link', { name: 'Aurora Drift' }),
+    ).toHaveAttribute('href', '/u/aurora-drift');
+    expect(
+      within(lineup).getByRole('link', { name: /Guest Band/ }),
+    ).toHaveAttribute('href', 'https://guest.example');
+    expect(within(lineup).getByText('Mystery Act').closest('a')).toBeNull();
+  });
+
   it('links a club listing back to its page on the club site', async () => {
     const event = {
       ...(await mockEvent()),

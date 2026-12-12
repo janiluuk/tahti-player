@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.588',
+    version: '0.0.589',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Event pages show who plays: Tahti artists link to their profile, others to their own site when the organiser added one.',
           'Tahti’s own stations can have an AI DJ between tracks. It talks only about what Tahti knows, the track, the artist, new releases and shows, and the radio card always says AI DJ when it is speaking.',
           'While a station takes requests, Request a song lets you pick a track from its playlist with a short message, and the DJ gives you a shoutout before it plays.',
           'Artist pages say On other sites instead of Embeds, and the profile, link page and Studio preview all show the same place, like Helsinki, Finland.',
@@ -73,6 +74,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Add a lineup to your event, with a link for anyone not on Tahti, and Tahti artists named in it get linked to their page.',
+          'The setup checklist on Studio home steps aside once your profile and first track are done; Go live is still one tap away at the top.',
           'Reply under a listener’s comment right on your track page, without going through Studio.',
           'Settings → Channel lets you keep the AI DJ from ever talking about your music; nobody can request your tracks then either.',
           'A Spotify artist profile can only be linked to one Tahti account, so nobody else can claim yours.',

@@ -2778,6 +2778,12 @@
       "beFirstToComment": "Kommentoi ensimmäisenä"
     },
     "eventCreate": {
+      "lineup": "Esiintyjät",
+      "lineupHint": "Ketkä esiintyvät. Tahti-artistin nimi linkittyy hänen sivulleen; muille voit lisätä linkin omalle sivulle, Bandcampiin tai SoundCloudiin.",
+      "lineupName": "Nimi",
+      "lineupLink": "Linkki (valinnainen)",
+      "lineupAdd": "Lisää esiintyjä",
+      "lineupRemove": "Poista {{name}}",
       "couldNotLoadTheVenue": "Tapahtumapaikkahakemistoa ei voitu ladata. Kirjoita paikka yllä tai",
       "retry": "Yritä uudelleen",
       "registerANewVenue": "Rekisteröi uusi tapahtumapaikka",
@@ -6394,6 +6400,7 @@
       "openLivePanelLabel": "Avaa livepaneeli — {{label}}"
     },
     "events": {
+      "lineup": "Esiintyjät",
       "statusDraft": "Luonnos",
       "statusCancelled": "Peruttu",
       "statusPublished": "Julkaistu",

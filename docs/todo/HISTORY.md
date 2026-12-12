@@ -7501,3 +7501,10 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 - Sign-up confirmation: `SignupThemeGuide` (light/dark, then Gruvbox, Tahti Blue, Nuclear Green, Dracula, Nord, Cotton Candy applied live); colour tiles shared via `lib/appearanceOptions.tsx`.
 - tahti-org: event-import settings were never passed to containers (`x-app-env`); now are, plus `FACEBOOK_PAGE_TOKENS` per Page.
 - Production: positions migration live, manual import filled 191/195 upcoming event positions; no test content on the front page (beta-content-cleanup folded).
+
+## 2026-12-12 — Next 50w: event lineups, Studio checklist
+
+- Events: `ArtistEvent.lineup` (tahti-org#1242) links a performer to their Tahti profile when exactly one artist matches, else to the organiser's outside link, else plain name; Konekellari imports carry lineups. Event page Lineup block + event form lineup rows (event-artist-links folded).
+- Studio home: setup checklist hides once profile and first track are done; go-live is optional.
+- Discover → Events: all-events / region / calendar filters now read back from the URL (#2340).
+- tahti-org#1241: event `position` added to the response schema (Fastify was stripping it).

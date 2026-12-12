@@ -244,6 +244,9 @@ describe('DiscoverView', () => {
       '[data-testid="discover-events-extra-filters"] [role="switch"][aria-checked="true"]',
     );
     expect(toggle).not.toBeNull();
+    expect(
+      container.querySelector('[data-testid="discover-events-clear-filters"]'),
+    ).not.toBeNull();
   });
 
   it('keeps the section tabs on one scrollable row instead of wrapping', async () => {

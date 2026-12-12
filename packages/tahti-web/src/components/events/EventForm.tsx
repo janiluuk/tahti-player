@@ -33,6 +33,11 @@ import { toDatetimeLocalValue } from '../../lib/datetimeLocal';
 import { PageLoading } from '../PageStates';
 import { EventBannerField } from './EventBannerField';
 import { EventGalleryField } from './EventGalleryField';
+import {
+  EventLineupField,
+  lineupForApi,
+  type EventLineupDraft,
+} from './EventLineupField';
 import { EventPreviewDialog } from './EventPreviewDialog';
 import { EventShareTargets } from './EventShareTargets';
 
@@ -82,6 +87,8 @@ export function EventForm({
   const [ticketUrl, setTicketUrl] = useState('');
   const [imageUrl, setImageUrl] = useState('');
   const [gallery, setGallery] = useState<ArtistEventGalleryImage[]>([]);
+  const [lineup, setLineup] = useState<EventLineupDraft[]>([]);
+  const [savedLineup, setSavedLineup] = useState<EventLineupDraft[]>([]);
   const [galleryUploading, setGalleryUploading] = useState(false);
   const [savedGallery, setSavedGallery] = useState<ArtistEventGalleryImage[]>(
     [],
@@ -139,6 +146,12 @@ export function EventForm({
     setTicketUrl(event.ticketUrl ?? '');
     setImageUrl(event.imageUrl ?? '');
     setGallery(event.gallery ?? []);
+    const rows = (event.lineup ?? []).map((entry) => ({
+      name: entry.name,
+      url: entry.url ?? '',
+    }));
+    setLineup(rows);
+    setSavedLineup(rows);
     setSavedGallery(event.gallery ?? []);
     setStartAt(toDatetimeLocalValue(event.startAt));
     setEndAt(event.endAt ? toDatetimeLocalValue(event.endAt) : '');
@@ -170,10 +183,16 @@ export function EventForm({
       JSON.stringify(nextGallery) !== JSON.stringify(savedGallery)
         ? { gallery: nextGallery }
         : {};
+    const nextLineup = lineupForApi(lineup);
+    const lineupField =
+      JSON.stringify(nextLineup) !== JSON.stringify(lineupForApi(savedLineup))
+        ? { lineup: nextLineup }
+        : {};
     return eventId === undefined
       ? createEvent({
           ...fields,
           ...galleryField,
+          ...lineupField,
           eventUrl: eventUrl.trim() || undefined,
           ticketUrl: ticketUrl.trim() || undefined,
           imageUrl: imageUrl.trim() || undefined,
@@ -183,6 +202,7 @@ export function EventForm({
       : updateEvent(eventId, {
           ...fields,
           ...galleryField,
+          ...lineupField,
           eventUrl: eventUrl.trim(),
           ticketUrl: ticketUrl.trim(),
           imageUrl: imageUrl.trim(),
@@ -367,6 +387,7 @@ export function EventForm({
           rows={3}
           placeholder={t('eventCreate.whatShouldPeopleExpectSet')}
         />
+        <EventLineupField value={lineup} onChange={setLineup} />
         <EventGalleryField
           value={gallery}
           onChange={setGallery}
