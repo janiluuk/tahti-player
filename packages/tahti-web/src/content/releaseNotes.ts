@@ -40,12 +40,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.591',
+    version: '0.0.592',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Pausing fades the music out gently and resuming fades it back in, instead of cutting off mid-note.',
+          'On the events map, point at a pin to see what is on there, day by day, and jump straight to an event. The list of venue buttons stays out of the way until you press Show venues.',
           'Radio stations show song and artist names with their apostrophes and accents, instead of codes like &#039; or a title cut off at the first apostrophe.',
           'Press Esc on an event or track page to go straight back to the list you opened it from, with your filters still set.',
           'Add a Latest DJ sets widget to Discover to see the newest mixes and DJ sets artists have uploaded.',
