@@ -56,8 +56,11 @@ export const SignedIn: Story = {
       await expect(await releases.findByText('EP')).toBeInTheDocument();
       await expect(releases.getByTestId('media-artwork-play')).toHaveAttribute(
         'aria-label',
-        'Play Night Drive',
+        'Play Night Drive · Shift+click to queue',
       );
+      await expect(
+        releases.getByTestId('listen-new-releases-play-all'),
+      ).toHaveAccessibleName('Play all new releases');
     });
   },
 };
