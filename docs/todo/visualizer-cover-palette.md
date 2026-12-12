@@ -1,31 +1,21 @@
 # Visualizers: the cover art's whole colour scheme
 
-**Status:** open
+**Status:** partial
 
-Requested 2026-12-12: make track visualizations take the cover art's colour
-scheme so they feel tied to the art.
+Requested 2026-12-12. Shipped in Next 51c: `lib/artworkPalette.ts` (median
+cut + k-means, up to 5 colours by area), `useArtworkPalette` (cached per
+URL), `artworkVisualizerScheme` sets accent (largest colourful area),
+highlight (most different hue), `palette` and a near-black `bg` tint;
+colour instances, cube field, aurora, fat lines and orbiting rings spread
+across the palette (`schemePalette` / `paletteColor` / `paletteGradient`
+in `plugins/visualizers/shared.ts`); the scene background eases over 1 s.
 
-## What exists
+## Left
 
-- `lib/artworkVisualizerScheme.ts` derives two colours (accent, highlight)
-  from the cover; `ChannelVisualizer` `followArtworkColor` is on in the
-  full-screen player, Jam, the track page and the artist/channel stage.
-  Presets get them through `scheme` in `VisualizerPreset.build`
-  (`plugins/visualizers/types.ts`).
-
-## To do
-
-- [ ] Extract a palette of 4-6 colours from the cover (median cut or k-means
-      on a downscaled canvas, off the main thread), ordered by area, plus the
-      cover's overall brightness and saturation; cache per cover URL.
-- [ ] Extend the scheme with `palette`, `background` (darkened dominant) and
-      `mood` (bright/dark, vivid/muted) without breaking presets that read only
-      `accent`/`highlight`.
-- [ ] Use it in every preset: gradients and particle colours sampled across
-      the palette, background tint, muted covers giving calmer motion.
-      Audit presets that ignore `scheme` today.
-- [ ] Ease from the old palette to the new one (~1 s) when the track changes.
-- [ ] Keep contrast: lift colours too close to the background; respect the
-      theme's light/dark mode for overlays.
-- [ ] Tests for palette extraction (fixture images) and a Storybook story
-      that cycles covers across presets.
+- [ ] Ease the scene's own colours between tracks (today the scene is
+      rebuilt with the new scheme; only the background eases).
+- [ ] Mood: calmer motion for muted, dark covers (brightness/saturation
+      are available from the palette).
+- [ ] Remaining presets that read only accent/highlight (lens flares,
+      cloudscape, tunnel, water ripple, interactive points) could sample
+      the palette too.
