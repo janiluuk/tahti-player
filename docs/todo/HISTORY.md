@@ -7508,6 +7508,7 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 - Studio home: setup checklist hides once profile and first track are done; go-live is optional.
 - Discover → Events: all-events / region / calendar filters now read back from the URL (#2340).
 - tahti-org#1241: event `position` added to the response schema (Fastify was stripping it).
+
 ## 2026-12-12 — Next 50x: Esc back, Latest DJ sets widget, Klubitus lineups
 
 - `useEscapeBack` on EventView and TrackDetailView: Esc returns to the listing (history back) when opened in-app; ignored in fields, with dialogs/menus/popups open, or on a direct link (full-view-esc-back folded).
