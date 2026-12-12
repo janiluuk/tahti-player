@@ -130,3 +130,8 @@ Documented in `docs/agent/TESTING.md`.
       Mac: run the manual **Storybook census** workflow
       (`.github/workflows/storybook-census.yml`, workflow_dispatch, uploads the CSV
       and `rank-play-flakes.mjs` ranks). Owner still needs to dispatch a run.
+
+## GuidelinesBanner on master (2026-12-12)
+
+Master CI failed plays 3/4 on `GuidelinesBanner` › Arrives After First Paint three times in four runs (48959189207, 48966704736, 48968017889; 48965483675 passed), at different points (stand-in not found, toast text not visible) with Storybook's "No Preview" page in the dump each time. Fixed what was wrong in the play (newest non-removed toast #2334, expanded toaster #2336) but the chunk passes locally warm and with a cold `node_modules/.vite`, so the trigger is CI-only: two files run at once on CI (`maxWorkers: 2`, same-origin iframes share `localStorage`) and the file order differs. Stopgap: the storybook project retries a failed story once on CI (`retry: 1`); a real failure still fails twice. Left: find the story that disturbs it (run group 3 with `--sequence.shuffle.files` and full output instead of `run-plays.mjs`'s summary).
+

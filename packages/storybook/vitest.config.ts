@@ -29,6 +29,7 @@ export default defineConfig({
           // was closed"). Use regular memory for shared buffers and cap the
           // number of story files running at once there.
           maxWorkers: process.env.CI ? 2 : undefined,
+          retry: process.env.CI ? 1 : 0,
           browser: {
             enabled: true,
             headless: true,
