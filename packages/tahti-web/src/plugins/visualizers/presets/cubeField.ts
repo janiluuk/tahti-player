@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 
+import { paletteGradient } from '../shared';
 import type { PresetScene, VisualizerPreset } from '../types';
 
 export const CUBE_GRID = 14;
@@ -40,8 +41,6 @@ export const cubeFieldPreset: VisualizerPreset = {
       material,
       count,
     );
-    const accent = new THREE.Color(scheme.accent);
-    const highlight = new THREE.Color(scheme.highlight);
     const tint = new THREE.Color();
     const heights = new Float32Array(count);
     const distances = new Float32Array(count);
@@ -53,7 +52,7 @@ export const cubeFieldPreset: VisualizerPreset = {
       distances[index] = Math.hypot(x, z);
       mesh.setColorAt(
         index,
-        tint.copy(accent).lerp(highlight, distances[index]! / (half * 1.42)),
+        paletteGradient(scheme, distances[index]! / (half * 1.42), tint),
       );
     }
     if (mesh.instanceColor) {

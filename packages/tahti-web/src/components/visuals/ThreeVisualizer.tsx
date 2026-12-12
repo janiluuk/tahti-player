@@ -159,7 +159,8 @@ export const ThreeVisualizer: FC<ThreeVisualizerProps> = ({
       data-visualizer-preset={preset}
       aria-hidden
       style={{
-        background: scheme.bg,
+        backgroundColor: scheme.bg,
+        transition: 'background-color 1s ease',
       }}
     >
       <canvas ref={canvasRef} className="block h-full w-full" />

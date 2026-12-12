@@ -29,14 +29,47 @@ describe('artworkVisualizerScheme', () => {
       ...CHANNEL_SCHEME,
       accent: '#0000FF',
       highlight: '#CF70FF',
+      palette: ['#0000FF', '#CF70FF'],
+      bg: '#09091B',
     });
   });
 
   it('brightens and saturates dark, muddy artwork', () => {
-    expect(artworkVisualizerScheme(CHANNEL_SCHEME, [60, 30, 20])).toEqual({
-      ...CHANNEL_SCHEME,
-      accent: '#C65C39',
-      highlight: '#DFD890',
-    });
+    expect(artworkVisualizerScheme(CHANNEL_SCHEME, [60, 30, 20])).toMatchObject(
+      {
+        accent: '#C65C39',
+        highlight: '#DFD890',
+      },
+    );
+  });
+
+  it('takes the highlight from the cover’s most different colour and keeps every colourful one', () => {
+    const scheme = artworkVisualizerScheme(
+      CHANNEL_SCHEME,
+      [90, 60, 90],
+      [
+        [20, 30, 140],
+        [40, 50, 170],
+        [128, 128, 128],
+        [240, 200, 30],
+      ],
+    );
+    expect(scheme.accent).toBe('#2030DF');
+    expect(scheme.highlight).toBe('#F0C81E');
+    expect(scheme.palette).toHaveLength(3);
+    expect(scheme.bg).toMatch(/^#0/);
+  });
+
+  it('uses a grey-averaged cover when it still has colourful areas', () => {
+    expect(
+      artworkVisualizerScheme(
+        CHANNEL_SCHEME,
+        [128, 128, 128],
+        [
+          [128, 128, 128],
+          [200, 30, 30],
+        ],
+      ).accent,
+    ).not.toBe(CHANNEL_SCHEME.accent);
   });
 });

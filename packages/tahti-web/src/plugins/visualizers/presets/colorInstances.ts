@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-import { TAU } from '../shared';
+import { paletteGradient, TAU } from '../shared';
 import type { PresetScene, VisualizerPreset } from '../types';
 
 const INSTANCE_COUNT = 500;
@@ -8,11 +8,9 @@ const INSTANCE_COUNT = 500;
 /** Instanced particles drifting along orbital paths, in the spirit of the
  * WebGPU "instance path" demo (built on the classic WebGLRenderer this app
  * already runs, not true WebGPU). Per-instance color tone is a gradient
- * across the channel's own accent/highlight palette, set once at build —
- * changing the gradient colors changes the tones here. The material's
- * overall tint then tracks the audio level's brightness (lightness) and
- * vividness (saturation) every frame, uniformly lighting up every instance
- * on a hit. */
+ * through the scheme's palette (the cover's colours when following the
+ * artwork), set once at build. The material brightens with the audio
+ * level every frame, lighting up every instance on a hit. */
 export const colorInstancesPreset: VisualizerPreset = {
   id: 'COLOR_INSTANCES',
   description: 'Instanced particles on flowing paths, tuned to your palette.',
@@ -22,15 +20,11 @@ export const colorInstancesPreset: VisualizerPreset = {
     const mesh = new THREE.InstancedMesh(geometry, material, INSTANCE_COUNT);
     const dummy = new THREE.Object3D();
     const seeds = new Float32Array(INSTANCE_COUNT);
-    const baseColor = new THREE.Color(scheme.accent);
-    const altColor = new THREE.Color(scheme.highlight);
     const instanceColor = new THREE.Color();
-    const baseHsl = { h: 0, s: 0, l: 0 };
-    baseColor.getHSL(baseHsl);
 
     for (let index = 0; index < INSTANCE_COUNT; index += 1) {
       seeds[index] = Math.random() * TAU;
-      instanceColor.copy(baseColor).lerp(altColor, index / INSTANCE_COUNT);
+      paletteGradient(scheme, index / INSTANCE_COUNT, instanceColor);
       mesh.setColorAt(index, instanceColor);
     }
     if (mesh.instanceColor) {
@@ -54,11 +48,7 @@ export const colorInstancesPreset: VisualizerPreset = {
           mesh.setMatrixAt(index, dummy.matrix);
         }
         mesh.instanceMatrix.needsUpdate = true;
-        material.color.setHSL(
-          baseHsl.h,
-          Math.min(1, baseHsl.s + level * 0.4),
-          Math.min(0.9, baseHsl.l + level * 0.35),
-        );
+        material.color.setScalar(Math.min(1, 0.65 + level * 0.35));
       },
     };
   },
