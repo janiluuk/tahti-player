@@ -322,133 +322,138 @@ export function EventView({ eventId }: { eventId: string }) {
         data-testid="event-browse-surface"
         data-arrival={arrival ?? undefined}
         className={cn(
-          'flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-6',
+          'flex flex-col gap-4 lg:gap-6',
           arrival === 'next' && 'tahti-poster-enter-next',
           arrival === 'previous' && 'tahti-poster-enter-previous',
         )}
         {...swipeHandlers}
       >
-        <div
-          data-testid="event-main"
-          className="flex min-w-0 flex-1 flex-col gap-4"
+        <section
+          data-testid="event-hero"
+          className="relative overflow-hidden rounded-xl shadow-2xl"
         >
-          {error ? (
-            <PageErrorBanner
-              title={t('pageStates.refreshFailed')}
-              description={error}
-              onRetry={retry}
+          <div className="relative aspect-[16/9] w-full overflow-hidden sm:aspect-[2/1] lg:aspect-[21/9]">
+            <MediaArtwork
+              src={event.imageUrl}
+              renditionWidth={1280}
+              alt={t('eventPage.bannerAlt', { title: event.title })}
+              seed={event.id}
+              loadingPlaceholder={<EventImageLoading />}
             />
+          </div>
+          {neighbours ? (
+            <EventBrowseNav neighbours={neighbours} onGo={go} overlay />
           ) : null}
-          <EventFacts event={event} />
-          <section
-            data-testid="event-hero"
-            className="relative overflow-hidden rounded-xl shadow-2xl"
+        </section>
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-6">
+          <div
+            data-testid="event-main"
+            className="flex min-w-0 flex-1 flex-col gap-4"
           >
-            <div className="relative aspect-[3/1] w-full overflow-hidden">
-              <MediaArtwork
-                src={event.imageUrl}
-                renditionWidth={1280}
-                alt={t('eventPage.bannerAlt', { title: event.title })}
-                seed={event.id}
-                loadingPlaceholder={<EventImageLoading />}
+            {error ? (
+              <PageErrorBanner
+                title={t('pageStates.refreshFailed')}
+                description={error}
+                onRetry={retry}
+              />
+            ) : null}
+            <EventFacts event={event} />
+            {viewer && viewer.username === event.artistUsername ? (
+              <div className="flex justify-end">
+                <ButtonLink
+                  to="/events/$eventId/edit"
+                  params={{ eventId: event.id }}
+                  size="sm"
+                  variant="secondary"
+                  className="gap-1.5"
+                >
+                  <PencilIcon size={14} aria-hidden />
+                  {t('eventPage.edit')}
+                </ButtonLink>
+              </div>
+            ) : null}
+            {event.description ? (
+              <p className="text-sm whitespace-pre-wrap">{event.description}</p>
+            ) : null}
+            {sourceLabel ? (
+              <p
+                className="text-foreground-secondary text-xs"
+                data-testid="event-source-note"
+              >
+                {t('eventSource.note', { source: sourceLabel })}
+                {event.eventUrl ? (
+                  <>
+                    {' '}
+                    <ExternalLink
+                      href={event.eventUrl}
+                      className="text-primary-strong"
+                    >
+                      {sourceSite
+                        ? t('eventSource.openOn', { site: sourceSite })
+                        : t('eventSource.organiserPage')}
+                    </ExternalLink>
+                  </>
+                ) : null}
+              </p>
+            ) : null}
+            <EventGallery
+              images={event.gallery}
+              title={event.title}
+              seed={event.id}
+            />
+          </div>
+          <aside
+            aria-label={t('eventPage.sidePanel')}
+            data-testid="event-side-panel"
+            className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-0 lg:w-80 lg:shrink-0"
+          >
+            <div className="flex flex-wrap items-center gap-3 text-sm">
+              {event.status !== 'CANCELLED' ? (
+                <ExternalLink
+                  href={googleCalendarUrl(event)}
+                  className="text-primary-strong inline-flex items-center gap-1.5"
+                >
+                  <CalendarPlusIcon size={15} aria-hidden />
+                  {t('events.addToCalendar')}
+                </ExternalLink>
+              ) : null}
+              {sourceLabel ? null : (
+                <ExternalLink
+                  href={eventsIcsUrl(event.artistUsername)}
+                  className="text-primary-strong inline-flex items-center gap-1.5"
+                >
+                  <RssIcon size={15} aria-hidden />
+                  {t('events.downloadIcs')}
+                </ExternalLink>
+              )}
+              {facebookLink ? (
+                <ExternalLink
+                  href={facebookLink}
+                  className="text-primary-strong inline-flex items-center gap-1.5"
+                  data-testid="event-facebook-link"
+                >
+                  <ExternalLinkIcon size={15} aria-hidden />
+                  {t('events.facebookEvent')}
+                </ExternalLink>
+              ) : null}
+              <CopyButton
+                text={window.location.href}
+                label={t('events.share')}
               />
             </div>
-            {neighbours ? (
-              <EventBrowseNav neighbours={neighbours} onGo={go} overlay />
+            {sourceLabel && viewer?.isBoard && event.status !== 'CANCELLED' ? (
+              <HideListingButton eventId={event.id} />
             ) : null}
-          </section>
-          {viewer && viewer.username === event.artistUsername ? (
-            <div className="flex justify-end">
-              <ButtonLink
-                to="/events/$eventId/edit"
-                params={{ eventId: event.id }}
-                size="sm"
-                variant="secondary"
-                className="gap-1.5"
-              >
-                <PencilIcon size={14} aria-hidden />
-                {t('eventPage.edit')}
-              </ButtonLink>
-            </div>
-          ) : null}
-          {event.description ? (
-            <p className="text-sm whitespace-pre-wrap">{event.description}</p>
-          ) : null}
-          {sourceLabel ? (
-            <p
-              className="text-foreground-secondary text-xs"
-              data-testid="event-source-note"
-            >
-              {t('eventSource.note', { source: sourceLabel })}
-              {event.eventUrl ? (
-                <>
-                  {' '}
-                  <ExternalLink
-                    href={event.eventUrl}
-                    className="text-primary-strong"
-                  >
-                    {sourceSite
-                      ? t('eventSource.openOn', { site: sourceSite })
-                      : t('eventSource.organiserPage')}
-                  </ExternalLink>
-                </>
-              ) : null}
-            </p>
-          ) : null}
-          <EventGallery
-            images={event.gallery}
-            title={event.title}
-            seed={event.id}
-          />
-        </div>
-        <aside
-          aria-label={t('eventPage.sidePanel')}
-          data-testid="event-side-panel"
-          className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-0 lg:w-80 lg:shrink-0"
-        >
-          <div className="flex flex-wrap items-center gap-3 text-sm">
             {event.status !== 'CANCELLED' ? (
-              <ExternalLink
-                href={googleCalendarUrl(event)}
-                className="text-primary-strong inline-flex items-center gap-1.5"
-              >
-                <CalendarPlusIcon size={15} aria-hidden />
-                {t('events.addToCalendar')}
-              </ExternalLink>
+              <EventComments
+                eventId={event.id}
+                isHost={Boolean(
+                  viewer && viewer.username === event.artistUsername,
+                )}
+              />
             ) : null}
-            {sourceLabel ? null : (
-              <ExternalLink
-                href={eventsIcsUrl(event.artistUsername)}
-                className="text-primary-strong inline-flex items-center gap-1.5"
-              >
-                <RssIcon size={15} aria-hidden />
-                {t('events.downloadIcs')}
-              </ExternalLink>
-            )}
-            {facebookLink ? (
-              <ExternalLink
-                href={facebookLink}
-                className="text-primary-strong inline-flex items-center gap-1.5"
-                data-testid="event-facebook-link"
-              >
-                <ExternalLinkIcon size={15} aria-hidden />
-                {t('events.facebookEvent')}
-              </ExternalLink>
-            ) : null}
-            <CopyButton text={window.location.href} label={t('events.share')} />
-          </div>
-          {sourceLabel && viewer?.isBoard && event.status !== 'CANCELLED' ? (
-            <HideListingButton eventId={event.id} />
-          ) : null}
-          {event.status !== 'CANCELLED' ? (
-            <EventComments
-              eventId={event.id}
-              isHost={Boolean(
-                viewer && viewer.username === event.artistUsername,
-              )}
-            />
-          ) : null}
-        </aside>
+          </aside>
+        </div>
       </div>
     </ViewShell>
   );

@@ -8851,7 +8851,7 @@
       "sidePanel": "Event actions and comments"
     },
     "eventComments": {
-      "title": "Comments",
+      "title": "Discussion",
       "emptyTitle": "No comments yet",
       "emptyFirstSignedIn": "Be the first to leave a note for this event.",
       "emptyFirstGuest": "Log in to be the first to leave a note.",
