@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-import { TAU } from '../shared';
+import { paletteGradient, TAU } from '../shared';
 import type { PresetScene, VisualizerPreset } from '../types';
 
 const TANGLE_POINT_COUNT = 260;
@@ -21,10 +21,21 @@ export const lineTanglePreset: VisualizerPreset = {
         ),
       );
     }
+    const geometry = new THREE.BufferGeometry().setFromPoints(points);
+    const colors = new Float32Array(TANGLE_POINT_COUNT * 3);
+    const tmp = new THREE.Color();
+    for (let index = 0; index < TANGLE_POINT_COUNT; index += 1) {
+      paletteGradient(scheme, index / (TANGLE_POINT_COUNT - 1), tmp);
+      colors[index * 3] = tmp.r;
+      colors[index * 3 + 1] = tmp.g;
+      colors[index * 3 + 2] = tmp.b;
+    }
+    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     const line = new THREE.Line(
-      new THREE.BufferGeometry().setFromPoints(points),
+      geometry,
       new THREE.LineBasicMaterial({
-        color: scheme.highlight,
+        color: '#ffffff',
+        vertexColors: true,
         transparent: true,
         opacity: 0.8,
         blending: THREE.AdditiveBlending,

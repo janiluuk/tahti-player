@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-import { createGlowTexture } from '../shared';
+import { createGlowTexture, paletteColor, paletteGradient } from '../shared';
 import type { PresetScene, VisualizerPreset } from '../types';
 
 const GRID_SIZE = 44;
@@ -33,9 +33,23 @@ export const interactivePointsPreset: VisualizerPreset = {
 
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const maxRadius = Math.hypot(
+      (GRID_SIZE / 2) * SPACING,
+      (GRID_SIZE / 2) * SPACING,
+    );
+    const colors = new Float32Array(count * 3);
+    const tmp = new THREE.Color();
+    for (let i = 0; i < count; i += 1) {
+      paletteGradient(scheme, (radialDistance[i] ?? 0) / maxRadius, tmp);
+      colors[i * 3] = tmp.r;
+      colors[i * 3 + 1] = tmp.g;
+      colors[i * 3 + 2] = tmp.b;
+    }
+    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     const material = new THREE.PointsMaterial({
-      color: scheme.highlight,
-      map: createGlowTexture(scheme.accent),
+      color: '#ffffff',
+      vertexColors: true,
+      map: createGlowTexture(paletteColor(scheme, 0)),
       size: 0.09,
       transparent: true,
       depthWrite: false,

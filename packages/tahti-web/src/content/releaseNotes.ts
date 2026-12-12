@@ -40,12 +40,15 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.597',
+    version: '0.0.598',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Every 3D visualizer — including water ripples, interactive points, line tangle, reactive grid and both backdrop presets — now draws from the full cover art palette.',
+          'Events from other calendars link to their original page right under the ticket link, and the note at the bottom of the event is gone, so the page reads cleaner.',
+          'The radio screen no longer shows a Back to radio button over the player, since everything you play there is radio.',
           'When the next track’s cover comes up, the visualizer fades over to its colours instead of jumping, and dark, quiet covers make it move slower while bright ones liven it up.',
           'On a wide screen, clicking a spot on the events map lists its events right beside the map, so you can keep looking around.',
           'Visualizers pick up every colour of the cover art, not just one, and the scene’s background takes a dark tint of the cover, so the picture and the art feel like one thing.',

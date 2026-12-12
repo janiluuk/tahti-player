@@ -28,7 +28,7 @@ export async function uploadSoundFile(input: {
   const filename = input.file.name || 'upload.wav';
   const title = input.title?.trim() || titleFromFilename(filename);
   if ((await sniffAudioFile(input.file)) === 'not-audio') {
-    return { ok: false, error: NOT_AUDIO_MESSAGE };
+    return { ok: false, error: i18n.t('studio:uploadErrors.notAudio') };
   }
   const isPublic = input.isPublic ?? true;
   if (isForceMock()) {
@@ -158,8 +158,7 @@ export async function uploadSoundFile(input: {
   }
 }
 
-export const NOT_AUDIO_MESSAGE =
-  'This file is not an audio file. Upload MP3, WAV, FLAC, AAC/M4A, OGG or AIFF.';
+export const NOT_AUDIO_MESSAGE = i18n.t('studio:uploadErrors.notAudio');
 
 function cancelledResult(): UploadSoundResult {
   return {
@@ -217,7 +216,7 @@ function uploadErrorMessage(err: unknown): string {
       const body = err.body as { message?: unknown } | undefined;
       return typeof body?.message === 'string'
         ? body.message
-        : NOT_AUDIO_MESSAGE;
+        : i18n.t('studio:uploadErrors.notAudio');
     }
     if (err.status === 401) {
       return i18n.t('studio:uploadErrors.signedOut');

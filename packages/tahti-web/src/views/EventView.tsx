@@ -145,6 +145,11 @@ function EventFacts({ event }: { event: CalendarEvent }) {
     (participant) => participant.status === 'ACCEPTED',
   );
   const ticketUrl = event.ticketUrl ?? event.eventUrl;
+  const sourceSite = eventSourceSite(event.importedFrom);
+  const sourceLink =
+    eventSourceLabel(event.importedFrom) && event.eventUrl
+      ? event.eventUrl
+      : null;
   return (
     <section
       data-testid="event-facts"
@@ -210,6 +215,17 @@ function EventFacts({ event }: { event: CalendarEvent }) {
           {event.ticketUrl ? t('events.tickets') : t('events.eventLink')}
         </ExternalLink>
       ) : null}
+      {sourceLink ? (
+        <ExternalLink
+          href={sourceLink}
+          className="text-primary-strong w-fit"
+          data-testid="event-source-link"
+        >
+          {sourceSite
+            ? t('eventSource.openOn', { site: sourceSite })
+            : t('eventSource.organiserPage')}
+        </ExternalLink>
+      ) : null}
     </section>
   );
 }
@@ -270,7 +286,6 @@ export function EventView({ eventId }: { eventId: string }) {
 
   const portrait = Boolean(bannerShape?.portrait);
   const sourceLabel = eventSourceLabel(event.importedFrom);
-  const sourceSite = eventSourceSite(event.importedFrom);
   const facebookLink = facebookEventUrl(event.eventUrl);
   const backdrop = (
     <EventBannerBackdrop
@@ -379,27 +394,6 @@ export function EventView({ eventId }: { eventId: string }) {
             ) : null}
             {event.description ? (
               <p className="text-sm whitespace-pre-wrap">{event.description}</p>
-            ) : null}
-            {sourceLabel ? (
-              <p
-                className="text-foreground-secondary text-xs"
-                data-testid="event-source-note"
-              >
-                {t('eventSource.note', { source: sourceLabel })}
-                {event.eventUrl ? (
-                  <>
-                    {' '}
-                    <ExternalLink
-                      href={event.eventUrl}
-                      className="text-primary-strong"
-                    >
-                      {sourceSite
-                        ? t('eventSource.openOn', { site: sourceSite })
-                        : t('eventSource.organiserPage')}
-                    </ExternalLink>
-                  </>
-                ) : null}
-              </p>
             ) : null}
             <EventGallery
               images={event.gallery}

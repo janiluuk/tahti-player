@@ -101,7 +101,7 @@ function mockVersions(soundId: string): SoundVersion[] {
     {
       id: `ver-mock-${soundId}-1`,
       versionNumber: 1,
-      versionLabel: 'Original upload',
+      versionLabel: i18n.t('web:soundVersions.originalUpload'),
       status: 'READY',
       isActive: true,
       durationSec: 180,
@@ -121,7 +121,7 @@ function mockVersions(soundId: string): SoundVersion[] {
   });
   if (original) {
     initial[0]!.sourceFormat = sourceFormatFromName(original.filename);
-    initial[0]!.versionLabel = 'Original upload';
+    initial[0]!.versionLabel = i18n.t('web:soundVersions.originalUpload');
   }
   return initial;
 }
@@ -207,7 +207,8 @@ export async function uploadSoundVersion(
   | { ok: true; versionId: string; versionNumber: number; status: string }
   | { ok: false; error: string }
 > {
-  const label = versionLabel.trim() || file.name || 'New revision';
+  const label =
+    versionLabel.trim() || file.name || i18n.t('web:soundVersions.newRevision');
   if (isForceMock()) {
     const row = addMockSoundVersion(soundId, {
       versionLabel: label,

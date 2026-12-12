@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
+import { i18n } from '@tahti-player/i18n';
 import type { LogEntryData, LogLevel } from '@tahti-player/ui';
 
 export const CLIENT_LOG_LIMIT = 1000;
@@ -130,7 +131,9 @@ export function installClientLogCapture(): () => void {
     logClientEvent(
       'error',
       'window',
-      `Unhandled rejection: ${formatArg(event.reason)}`,
+      i18n.t('web:clientLogs.unhandledRejection', {
+        reason: formatArg(event.reason),
+      }),
     );
   };
   window.addEventListener('error', onError);

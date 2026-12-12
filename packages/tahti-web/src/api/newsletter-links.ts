@@ -25,7 +25,9 @@ export async function unsubscribeFromNewsletter(
       error:
         res.status === 404
           ? i18n.t('web:batch54.unsubscribeInvalid')
-          : `Could not unsubscribe (${res.status}).`,
+          : i18n.t('web:apiErrors.couldNotUnsubscribeStatus', {
+              status: res.status,
+            }),
     };
   } catch {
     return { ok: false, error: i18n.t('web:batch54.couldNotReachTahti') };

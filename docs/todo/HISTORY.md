@@ -7549,3 +7549,5 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 
 - `ThreeVisualizer` fades the canvas out (350 ms), rebuilds with the new scheme and fades in (700 ms) when the cover changes; uses the shared `VisualizerScheme` type. `coverMotion` speed from the cover's lightness/saturation. Tunnel, lens flares, spotlights, clouds take the palette (visualizer-cover-palette still partial: a few presets left).
 - Events map: on ≥1280 px a clicked spot's events list beside the map with a close button (`useMediaQuery`, story `ClickedSpotList`) — user request.
+
+- 2026-12-13 · Next 51e: remaining 3D visualizers (water ripples, interactive points, line tangle, reactive grid, backdrop area & backdrop box) adopt the full cover art palette (0.0.598); `visualizer-cover-palette.md` folded.

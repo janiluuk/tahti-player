@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 
+import { paletteColor, paletteGradient } from '../shared';
 import type { PresetScene, VisualizerPreset, VisualizerScheme } from '../types';
 
 export type WaterRippleVariant = 'pond' | 'mirror' | 'glass';
@@ -82,9 +83,24 @@ function buildWaterRipple(
     tune.segments,
     tune.segments,
   );
+  const position = geometry.getAttribute('position') as THREE.BufferAttribute;
+  if (!artworkUrl) {
+    const colors = new Float32Array(position.count * 3);
+    const tmp = new THREE.Color();
+    for (let index = 0; index < position.count; index += 1) {
+      const u = position.getX(index) / tune.width + 0.5;
+      const v = position.getY(index) / tune.height + 0.5;
+      paletteGradient(scheme, (u + v) * 0.5, tmp);
+      colors[index * 3] = tmp.r;
+      colors[index * 3 + 1] = tmp.g;
+      colors[index * 3 + 2] = tmp.b;
+    }
+    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  }
   const material = new THREE.MeshStandardMaterial({
-    color: artworkUrl ? '#ffffff' : scheme.accent,
-    emissive: scheme.highlight,
+    color: '#ffffff',
+    vertexColors: !artworkUrl,
+    emissive: paletteColor(scheme, 2),
     emissiveIntensity: tune.emissive,
     roughness: tune.roughness,
     metalness: tune.metalness,
@@ -100,7 +116,6 @@ function buildWaterRipple(
   const plane = new THREE.Mesh(geometry, material);
   plane.rotation.x = tune.tilt;
   scene.add(plane);
-  const position = geometry.getAttribute('position') as THREE.BufferAttribute;
 
   return {
     update: (elapsed, level) => {

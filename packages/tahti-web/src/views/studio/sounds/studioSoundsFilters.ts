@@ -24,7 +24,7 @@ export function embedFilters(
 ): Array<{ id: EmbedFilter; label: string }> {
   return [
     { id: 'ALL', label: t('studio:useStudioSoundsState.allSources') },
-    { id: 'NATIVE', label: 'Tahti audio' },
+    { id: 'NATIVE', label: t('studio:useStudioSoundsState.tahtiAudio') },
     { id: 'HEARTHIS', label: 'hearthis.at' },
     { id: 'MIXCLOUD', label: 'Mixcloud' },
     { id: 'SPOTIFY', label: 'Spotify' },

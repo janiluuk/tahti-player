@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-import { createGlowTexture } from '../shared';
+import { createGlowTexture, paletteColor } from '../shared';
 import type { PresetScene, VisualizerPreset } from '../types';
 
 const BASE_CAMERA_POSITION = new THREE.Vector3(0, 0, 8);
@@ -18,7 +18,7 @@ export const backdropAreaPreset: VisualizerPreset = {
   description: 'A glowing backdrop with camera kicks on the beat.',
   build(scene, scheme, _artworkUrl, camera): PresetScene {
     const glowMaterial = new THREE.MeshBasicMaterial({
-      color: scheme.highlight,
+      color: paletteColor(scheme, 1),
       transparent: true,
       opacity: 0.3,
       side: THREE.DoubleSide,
@@ -34,7 +34,7 @@ export const backdropAreaPreset: VisualizerPreset = {
       color: scheme.bg,
       metalness: 0.6,
       roughness: 0.25,
-      emissive: scheme.accent,
+      emissive: paletteColor(scheme, 2),
       emissiveIntensity: 0.06,
     });
     const floor = new THREE.Mesh(
@@ -47,7 +47,8 @@ export const backdropAreaPreset: VisualizerPreset = {
 
     const sprite = new THREE.Sprite(
       new THREE.SpriteMaterial({
-        map: createGlowTexture(scheme.accent),
+        color: paletteColor(scheme, 3),
+        map: createGlowTexture(paletteColor(scheme, 0)),
         transparent: true,
         blending: THREE.AdditiveBlending,
         depthWrite: false,

@@ -661,8 +661,6 @@ export function RadioView() {
                   editPlaylistLabel={
                     canEditPlaylist ? t('radio.editPlaylist') : undefined
                   }
-                  onBackToRadio={offRotation ? playStation : undefined}
-                  backToRadioLabel={t('radio.backToRadio')}
                 />
                 <SongRequestButton slug={TAHTI_RADIO_SLUG} />
               </>

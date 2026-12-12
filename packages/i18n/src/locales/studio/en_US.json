@@ -1063,7 +1063,8 @@
     "allSources": "All sources",
     "title": "Title",
     "uploadDate": "Upload date",
-    "duration": "Duration"
+    "duration": "Duration",
+    "tahtiAudio": "Tahti audio"
   },
   "studioChannelViewMore": {
     "stream": "Stream",
@@ -3067,7 +3068,8 @@
     "cancelled": "Upload cancelled.",
     "generic": "Upload failed. Try again.",
     "server": "Tahti could not take the upload right now. Try again in a moment.",
-    "signedOut": "Your session has ended. Sign in again and retry the upload."
+    "signedOut": "Your session has ended. Sign in again and retry the upload.",
+    "notAudio": "This file is not an audio file. Upload MP3, WAV, FLAC, AAC/M4A, OGG or AIFF."
   },
   "profileLogoSectionStates": {
     "addALogo": "Add a logo",
@@ -3087,7 +3089,9 @@
     "secondTake": "Second take",
     "linear": "Linear",
     "equalPower": "Equal power",
-    "sCurve": "S-curve"
+    "sCurve": "S-curve",
+    "clipName": "Metamorph {{host}} × {{donor}} ({{pct}}% {{shape}})",
+    "shapeRising": "{{curve}}, rising"
   },
   "multistream": {
     "removeDescription": "This deletes the saved stream key.",

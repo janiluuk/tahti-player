@@ -1,4 +1,4 @@
-import { HeartIcon, RadioIcon, RadioTowerIcon } from 'lucide-react';
+import { HeartIcon, RadioTowerIcon } from 'lucide-react';
 
 import { Button, ButtonLink, EditIconLink, Tooltip } from '@tahti-player/ui';
 
@@ -15,8 +15,6 @@ export function RadioStationActions({
   channelSlug,
   openChannelLabel,
   editPlaylistLabel,
-  onBackToRadio,
-  backToRadioLabel,
 }: {
   favorited: boolean;
   favoriteLabel: string;
@@ -25,27 +23,9 @@ export function RadioStationActions({
   channelSlug: string;
   openChannelLabel: string;
   editPlaylistLabel?: string;
-  /** Only passed while something other than the official programming
-   * plays; the button does not exist otherwise. */
-  onBackToRadio?: () => void;
-  backToRadioLabel?: string;
 }) {
   return (
     <div className="flex items-center gap-2.5">
-      {onBackToRadio && backToRadioLabel ? (
-        <Tooltip content={backToRadioLabel} side="top">
-          <Button
-            size="icon"
-            variant="ghost"
-            className={overlayIconButtonClass}
-            aria-label={backToRadioLabel}
-            data-testid="radio-back-to-rotation"
-            onClick={onBackToRadio}
-          >
-            <RadioIcon size={18} aria-hidden />
-          </Button>
-        </Tooltip>
-      ) : null}
       <Tooltip content={favorited ? unfavoriteLabel : favoriteLabel} side="top">
         <Button
           size="icon"
