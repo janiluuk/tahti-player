@@ -5454,6 +5454,20 @@
       "clip": "Clip",
       "embed": "Embed"
     },
+    "signupThemeGuide": {
+      "title": "Make Tahti yours",
+      "intro": "While you wait for the email, pick how Tahti looks. It takes a few seconds and you can change it any time.",
+      "start": "Choose a look",
+      "modeStep": "Light or dark? System follows your device.",
+      "modeLabel": "Light or dark",
+      "themeStep": "Pick a theme. You see it straight away behind this window.",
+      "themeLabel": "Theme",
+      "skip": "Skip",
+      "next": "Next",
+      "back": "Back",
+      "done": "Done",
+      "saved": "Saved. Settings → Themes has many more."
+    },
     "onboardingViewMore": {
       "system": "System",
       "followsYourDevice": "Light or dark, following your device setting.",

@@ -39,6 +39,7 @@ import {
 import { useAuthStore } from '../stores/authStore';
 import { OAuthSignInButtons } from './OAuthSignInButtons';
 import { ResendVerification } from './ResendVerification';
+import { SignupThemeGuide } from './SignupThemeGuide';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const VERIFY_POLL_MS = 2500;
@@ -347,6 +348,9 @@ export const AuthDialog: FC = () => {
               {t('auth.registrationSuccessOpenLink')}
             </ButtonAnchor>
           ) : null}
+        </div>
+        <div className="mt-4">
+          <SignupThemeGuide />
         </div>
         <div className="mt-4 flex flex-col gap-2">
           <p className="text-foreground-secondary text-sm">

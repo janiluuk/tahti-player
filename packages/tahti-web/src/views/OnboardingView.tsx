@@ -1,12 +1,9 @@
 import { useNavigate } from '@tanstack/react-router';
 import {
   MapPinIcon,
-  MonitorIcon,
-  MoonIcon,
   MusicIcon,
   PaletteIcon,
   Settings2Icon,
-  SunIcon,
   UserIcon,
   UsersIcon,
 } from 'lucide-react';
@@ -37,6 +34,7 @@ import { fetchMeProfile, patchMeProfile } from '../api/studio-extras';
 import { GenrePicker } from '../components/GenrePicker';
 import { PageEmpty, PageLoading } from '../components/PageStates';
 import { RoundImageUploadButton } from '../components/RoundImageUploadButton';
+import { appearanceOptions } from '../lib/appearanceOptions';
 import { COUNTRIES, flagEmoji } from '../lib/countries';
 import {
   formatGenreTags,
@@ -49,29 +47,6 @@ import { takePendingArtistKind } from '../lib/pendingArtistKind';
 import { useThemeStore, type ColorMode } from '../plugins/themes';
 import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
-
-function appearanceOptions(t: TFunction<'web'>): SelectableTile[] {
-  return [
-    {
-      id: 'system',
-      label: t('onboardingViewMore.system'),
-      description: t('onboardingViewMore.followsYourDevice'),
-      icon: <MonitorIcon size={18} aria-hidden />,
-    },
-    {
-      id: 'light',
-      label: t('onboardingViewMore.light'),
-      description: t('onboardingViewMore.brightBackgroundAlwaysOn'),
-      icon: <SunIcon size={18} aria-hidden />,
-    },
-    {
-      id: 'dark',
-      label: t('onboardingViewMore.dark'),
-      description: t('onboardingViewMore.dimBackgroundAlwaysOn'),
-      icon: <MoonIcon size={18} aria-hidden />,
-    },
-  ];
-}
 
 function artistKindOptions(t: TFunction<'web'>): SelectableTile[] {
   return [
