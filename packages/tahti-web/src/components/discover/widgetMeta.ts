@@ -5,6 +5,7 @@ import {
   DicesIcon,
   Disc3Icon,
   FlameIcon,
+  HeadphonesIcon,
   HeartIcon,
   ListMusicIcon,
   ShuffleIcon,
@@ -38,6 +39,7 @@ export const WIDGET_LABEL_KEYS: Record<
   'this-week-least-played': 'discover:discover.widgets.thisWeekLeastPlayed',
   'new-to-you': 'discover:discover.widgets.newToYou',
   'latest-tracks': 'discover:discover.widgets.latestTracks',
+  'latest-dj-sets': 'discover:discover.widgets.latestDjSets',
   'most-played': 'discover:discover.widgets.mostPlayed',
   loved: 'discover:discover.widgets.loved',
   'artist-of-the-week': 'discover:discover.widgets.artistOfTheWeek',
@@ -69,6 +71,10 @@ export const WIDGET_MENU: Record<
   'latest-tracks': {
     icon: ClockIcon,
     descriptionKey: 'discover:discover.widgetDescriptions.latestTracks',
+  },
+  'latest-dj-sets': {
+    icon: HeadphonesIcon,
+    descriptionKey: 'discover:discover.widgetDescriptions.latestDjSets',
   },
   'most-played': {
     icon: FlameIcon,
@@ -119,6 +125,7 @@ type EmptyKey =
   | 'discover:discover.emptyPlaylists'
   | 'discover:discover.emptySelects'
   | 'discover:discover.emptyReleases'
+  | 'discover:discover.emptyDjSets'
   | 'discover:discover.emptyGenres'
   | 'discover:discover.emptyEvents'
   | 'discover:discover.emptyDefault'
@@ -151,6 +158,8 @@ export function widgetEmptyKey(
       return 'discover:discover.emptySelects';
     case 'latest-releases':
       return 'discover:discover.emptyReleases';
+    case 'latest-dj-sets':
+      return 'discover:discover.emptyDjSets';
     case 'random-track':
       return 'discover:discover.emptyGenres';
     case 'upcoming-events':

@@ -92,6 +92,7 @@ import {
 } from '../content/contentTypes';
 import { hasAccountRole } from '../lib/accountRoles';
 import { ALL_FILTER_ID, allOrSpecific } from '../lib/allOrSpecific';
+import { DJ_SET_CONTENT_TYPES } from '../lib/contentKind';
 import {
   discoverTabFromSearch,
   type DiscoverSearch,
@@ -308,6 +309,13 @@ export function DiscoverView() {
           }
           case 'latest-tracks': {
             const { data: items, meta } = await fetchLatestTracks(filters);
+            return { loading: false, error: apiReason(meta), items };
+          }
+          case 'latest-dj-sets': {
+            const { data: items, meta } = await fetchLatestTracks({
+              ...filters,
+              contentTypes: DJ_SET_CONTENT_TYPES,
+            });
             return { loading: false, error: apiReason(meta), items };
           }
           case 'new-to-you': {
