@@ -10,6 +10,9 @@ export type VisualizerScheme = {
    * (accent and highlight lead it). Set only when a visualizer follows the
    * artwork; read it through `schemePalette`. */
   palette?: string[];
+  /** Speed multiplier from the cover's mood: below 1 for a dark, muted
+   * cover, above 1 for a bright, vivid one. */
+  motion?: number;
 };
 
 /** One running Three.js scene's per-frame hook. `elapsed` is seconds

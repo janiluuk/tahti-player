@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-import { createGlowTexture } from '../shared';
+import { createGlowTexture, paletteColor } from '../shared';
 import type { PresetScene, VisualizerPreset } from '../types';
 
 const CLOUD_COUNT = 32;
@@ -15,7 +15,7 @@ export const cloudscapePreset: VisualizerPreset = {
       const sprite = new THREE.Sprite(
         new THREE.SpriteMaterial({
           map: texture,
-          color: index % 2 === 0 ? scheme.accent : scheme.highlight,
+          color: paletteColor(scheme, index),
           transparent: true,
           opacity: 0.2,
           depthWrite: false,
