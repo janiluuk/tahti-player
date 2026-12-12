@@ -1666,7 +1666,9 @@
       "backToRadio": "Back to radio",
       "onOtherStation": "On another station",
       "stationProgrammeEmpty": "No programme listed right now",
-      "stationProgrammeEmptyDescription": "{{name}} is not publishing a show name for this slot."
+      "stationProgrammeEmptyDescription": "{{name}} is not publishing a show name for this slot.",
+      "stationName": "Tahti Radio",
+      "stationCardSubtitle": "Community radio, 24/7"
     },
     "messagesPopover": {
       "title": "Messages",
@@ -3808,7 +3810,8 @@
       "browseStations": "Browse stations",
       "yourStations": "Your stations",
       "addAStationByIts": "Add a station by its stream URL. It plays straight from the station.",
-      "addNew": "Add new"
+      "addNew": "Add new",
+      "addStation": "Add station"
     },
     "channelMembers": {
       "cancel": "Cancel",

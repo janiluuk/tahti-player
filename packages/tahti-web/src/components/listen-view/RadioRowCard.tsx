@@ -6,6 +6,7 @@ import { Button, Card, InlineError, Tooltip } from '@tahti-player/ui';
 
 import type { EnabledInternetRadioPreset } from '../../api/client';
 import type { MyRadioStation } from '../../api/my-radio-stations';
+import type { TahtiPlayable } from '../../api/types';
 import {
   RADIO_STATIONS,
   stationNowPlayingSource,
@@ -26,6 +27,7 @@ export type RadioRowItem =
       kind: 'preset';
       preset: EnabledInternetRadioPreset;
     }
+  | { id: string; title: string; kind: 'tahti'; playable: TahtiPlayable }
   | { id: string; title: string; kind: 'catalog'; station: RadioStation }
   | { id: string; title: string; kind: 'mine'; station: MyRadioStation }
   | {
@@ -91,7 +93,11 @@ export function RadioRowCard({
   );
   const failure = useStationFailure(
     item.id,
-    item.kind === 'preset' ? item.preset.streamUrl : item.station.streamUrl,
+    item.kind === 'preset'
+      ? item.preset.streamUrl
+      : item.kind === 'tahti'
+        ? item.playable.streamUrl
+        : item.station.streamUrl,
   );
   const unavailable = failure ? (
     <InlineError textSize="xs" announce={false}>
@@ -103,6 +109,26 @@ export function RadioRowCard({
   const failedPlayLabel = failure
     ? t('radioRowCardLeftovers.tryAgain')
     : undefined;
+  if (item.kind === 'tahti') {
+    return (
+      <Card
+        surface="neutral"
+        title={
+          <Link to="/radio" className="hover:underline">
+            {item.title}
+          </Link>
+        }
+        subtitle={unavailable ?? nowPlaying ?? t('radio.stationCardSubtitle')}
+        playLabel={failedPlayLabel}
+        itemName={item.title}
+        src={item.playable.coverUrl ?? placeholderArtworkUrl(item.id)}
+        isPlaying={isPlaying}
+        onPlay={onPlay}
+        favorited={favorited}
+        onFavorite={onFavorite}
+      />
+    );
+  }
   if (item.kind === 'mine') {
     const { station } = item;
     return (

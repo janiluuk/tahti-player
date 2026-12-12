@@ -1666,7 +1666,9 @@
       "backToRadio": "Takaisin radioon",
       "onOtherStation": "Toisella asemalla",
       "stationProgrammeEmpty": "Ohjelmaa ei ole juuri nyt listattu",
-      "stationProgrammeEmptyDescription": "{{name}} ei julkaise ohjelmanimeä tälle ajalle"
+      "stationProgrammeEmptyDescription": "{{name}} ei julkaise ohjelmanimeä tälle ajalle",
+      "stationName": "Tahti Radio",
+      "stationCardSubtitle": "Yhteisöradio 24/7"
     },
     "messagesPopover": {
       "title": "Viestit",
@@ -3808,7 +3810,8 @@
       "browseStations": "Selaa asemia",
       "yourStations": "Omat asemasi",
       "addAStationByIts": "Lisää asema sen striimin osoitteella. Se soi suoraan asemalta.",
-      "addNew": "Lisää uusi"
+      "addNew": "Lisää uusi",
+      "addStation": "Lisää asema"
     },
     "channelMembers": {
       "cancel": "Peruuta",

@@ -78,7 +78,7 @@ describe('ListenRadioStations', () => {
     await renderStations();
     const actions = await screen.findByTestId('radio-row-actions');
     fireEvent.click(
-      within(actions).getByRole('button', { name: 'Browse stations' }),
+      within(actions).getByRole('button', { name: 'Add station' }),
     );
     expect(
       await screen.findByRole('dialog', {
@@ -88,14 +88,21 @@ describe('ListenRadioStations', () => {
     expect(useSettingsModalStore.getState().isOpen).toBe(false);
   });
 
-  it('adds stations from the row actions, not a separate area', async () => {
+  it('has one Add station button and no separate Add new', async () => {
     await renderStations();
     expect(screen.queryByTestId('radio-add-stations')).toBeNull();
+    const actions = await screen.findByTestId('radio-row-actions');
+    expect(within(actions).getAllByRole('button')).toHaveLength(1);
     expect(
-      within(await screen.findByTestId('radio-row-actions')).getByRole(
-        'button',
-        { name: 'Add new' },
-      ),
-    ).toBeTruthy();
+      within(actions).queryByRole('button', { name: 'Add new' }),
+    ).toBeNull();
+  });
+
+  it('lists Tahti Radio first among the stations', async () => {
+    await renderStations();
+    const link = await screen.findByRole('link', { name: 'Tahti Radio' });
+    const row = screen.getAllByTestId('listen-radio')[0]!;
+    const first = within(row).getAllByRole('link')[0];
+    expect(first).toBe(link);
   });
 });

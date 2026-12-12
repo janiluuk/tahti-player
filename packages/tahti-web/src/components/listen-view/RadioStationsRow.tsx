@@ -15,6 +15,7 @@ import { CARDS_ROW_FILTER_MIN_ITEMS, CardsRow } from '@tahti-player/ui';
 import type { EnabledInternetRadioPreset } from '../../api/client';
 import type { MyRadioStation } from '../../api/my-radio-stations';
 import { fetchStationNowPlaying } from '../../api/radio-now-playing';
+import { fetchRadioStation } from '../../api/radio-public';
 import type { TahtiPlayable } from '../../api/types';
 import {
   radioStation,
@@ -36,6 +37,9 @@ function radioItemPlayable(
   item: RadioRowItem,
   nowPlaying?: string,
 ): TahtiPlayable | null {
+  if (item.kind === 'tahti') {
+    return item.playable;
+  }
   if (item.kind === 'catalog') {
     const streamUrl = item.station.streamUrl;
     return streamUrl
@@ -121,7 +125,23 @@ export function RadioStationsRow({
   const [presetNowPlaying, setPresetNowPlaying] = useState<
     Record<string, string>
   >({});
+  const { t } = useTranslation('web');
+  const [tahtiRadio, setTahtiRadio] = useState<TahtiPlayable | null>(null);
   const refreshInFlight = useRef(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetchRadioStation()
+      .then(({ playable }) => {
+        if (!cancelled && playable?.streamUrl) {
+          setTahtiRadio(playable);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const radioPresets = presets.data;
 
   const refreshPresetNowPlaying = useCallback(async () => {
@@ -178,6 +198,16 @@ export function RadioStationsRow({
       .filter((station) => station != null)
       .filter((station) => !presetNames.has(station.name));
     return [
+      ...(tahtiRadio
+        ? [
+            {
+              id: tahtiRadio.id,
+              title: t('radio.stationName'),
+              kind: 'tahti' as const,
+              playable: tahtiRadio,
+            },
+          ]
+        : []),
       ...radioPresets.map((preset) => ({
         id: `radio-preset:${preset.id}`,
         title: preset.name,
@@ -204,6 +234,8 @@ export function RadioStationsRow({
       })),
     ];
   }, [
+    tahtiRadio,
+    t,
     radioPresets,
     presetsSettled,
     enabledStationIds,
@@ -246,7 +278,6 @@ export function RadioStationsRow({
   };
 
   const favoriteIds = new Set(favoriteTracks.map((track) => track.id));
-  const { t } = useTranslation('web');
   const rowLabels = {
     filterPlaceholder: t('listen.filterStations'),
     nothingFound: t('listen.nothingFound'),
@@ -258,7 +289,7 @@ export function RadioStationsRow({
       <ListenSection
         data-testid={testId}
         title={heading}
-        status={items.length > 0 ? 'ready' : presets.status}
+        status={items.length > (tahtiRadio ? 1 : 0) ? 'ready' : presets.status}
         empty={items.length === 0}
         emptyTitle={t('listen.noRadioStations')}
         emptyDescription={
@@ -269,7 +300,8 @@ export function RadioStationsRow({
         expectFilter={
           // While the curated presets load, count on at least one: the board
           // keeps some enabled, and production has never served none.
-          enabledStationIds.length +
+          1 +
+            enabledStationIds.length +
             ownStations.length +
             savedStations.length +
             Math.max(radioPresets.length, 1) >=
