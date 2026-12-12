@@ -15,6 +15,7 @@ import type { NormalizationMode } from '../../../lib/replayGain';
 import { useAuthStore } from '../../../stores/authStore';
 import {
   clampSkipSeconds,
+  CROSSFADE_SECONDS_MAX,
   SKIP_SECONDS_MAX,
   SKIP_SECONDS_MIN,
   usePlaybackPrefsStore,
@@ -136,6 +137,29 @@ function OutputTab() {
   );
 }
 
+function CrossfadeField() {
+  const { t } = useTranslation('web');
+  const seconds = usePlaybackPrefsStore((s) => s.crossfadeSeconds);
+  const setSeconds = usePlaybackPrefsStore((s) => s.setCrossfadeSeconds);
+  return (
+    <div className="px-2" data-testid="settings-crossfade">
+      <Slider
+        label={t('settingsPlayback.crossfade')}
+        description={t('settingsPlayback.crossfadeDescription')}
+        showFooter
+        unit=" s"
+        min={0}
+        max={CROSSFADE_SECONDS_MAX}
+        step={1}
+        startLabel={t('settingsPlayback.crossfadeOff')}
+        endLabel={`${CROSSFADE_SECONDS_MAX} s`}
+        value={seconds}
+        onValueChange={setSeconds}
+      />
+    </div>
+  );
+}
+
 function QueueTab() {
   const { t } = useTranslation('web');
   const repeatOptions = [
@@ -178,7 +202,10 @@ function QueueTab() {
         title={t('settingsPlayback.skipping')}
         className={SECTION_DIVIDER}
       >
-        <SkipDurationField />
+        <div className="flex flex-col gap-6">
+          <SkipDurationField />
+          <CrossfadeField />
+        </div>
       </SectionShell>
     </div>
   );
