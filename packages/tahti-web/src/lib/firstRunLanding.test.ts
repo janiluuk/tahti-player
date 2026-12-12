@@ -95,10 +95,10 @@ describe('firstRunChecklist', () => {
     ).toMatchObject({ hasGoneLive: true });
   });
 
-  it('hides the card only when every step is done', () => {
+  it('hides the card when profile and first track are done', () => {
     const open = firstRunChecklist({
       avatarUrl: '/a.jpg',
-      soundCount: 1,
+      soundCount: 0,
       goneLiveAt: null,
     });
     expect(isFirstRunComplete(open)).toBe(false);
@@ -111,5 +111,11 @@ describe('firstRunChecklist', () => {
     expect(isFirstRunComplete(done)).toBe(true);
     expect(showFirstRunCard(done, true)).toBe(false);
     expect(showFirstRunCard(open, false)).toBe(false);
+  });
+
+  it('hides the card once profile and first track are done, live or not', () => {
+    const setUp = firstRunChecklist({ avatarUrl: '/a.jpg', soundCount: 3 });
+    expect(setUp.hasGoneLive).toBe(false);
+    expect(showFirstRunCard(setUp, true)).toBe(false);
   });
 });
