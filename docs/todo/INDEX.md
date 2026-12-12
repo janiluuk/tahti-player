@@ -88,6 +88,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [next-50x-batch-2026-12.md](next-50x-batch-2026-12.md) | Next 50x: Esc back from full views, Latest DJ sets widget, Klubitus lineups; left scroll restore + carried items |
 | open | [event-map-hover-preview.md](event-map-hover-preview.md) | Events map: hover preview of a place's events grouped by date; venue buttons behind Show venues |
 | open | [player-crossfade.md](player-crossfade.md) | Player: overlapping crossfade between tracks (pause/resume fades done) |
+| open | [visualizer-cover-palette.md](visualizer-cover-palette.md) | Visualizers use the cover art's full palette, mood and background, easing between tracks |
 | partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Playlist imports incl. Rekordbox master.db + virtualized facets shipped; left: release scroll check on hardware |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
 | partial | [events-import-daily.md](events-import-daily.md) | 15+ filter + Konekellari/Klubitus (tahti-org#1238), venue positions (#1239, prod filled 191/195); importer shipped; prod extract 12→521 published (2026-12-04); clutter filter (baby / kids / care-home / community) shipped 2026-12-08; left: nightly leftover fill + spot-check of clutter removal |
