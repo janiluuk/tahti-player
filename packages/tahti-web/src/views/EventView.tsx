@@ -20,7 +20,6 @@ import {
   ButtonLink,
   CopyButton,
   ExternalLink,
-  MediaArtwork,
   Tooltip,
   ViewShell,
 } from '@tahti-player/ui';
@@ -32,10 +31,10 @@ import {
   type CalendarEvent,
 } from '../api/event-calendar';
 import { EventComments } from '../components/EventComments';
+import { EventBanner } from '../components/events/EventBanner';
 import { EventBannerBackdrop } from '../components/events/EventBannerBackdrop';
 import { eventLocalTime } from '../components/events/EventCard';
 import { EventGallery } from '../components/events/EventGallery';
-import { EventImageLoading } from '../components/events/EventImageLoading';
 import { EventLineup } from '../components/events/EventLineup';
 import { EventParticipantChips } from '../components/events/EventParticipantChips';
 import { EventStatusBadge } from '../components/events/EventStatusBadge';
@@ -48,6 +47,7 @@ import {
   PageLoading,
 } from '../components/PageStates';
 import { useEscapeBack } from '../hooks/useEscapeBack';
+import { useImageShape } from '../hooks/useImageShape';
 import { cn } from '../lib/cn';
 import { eventSourceLabel, eventSourceSite } from '../lib/eventSource';
 import { facebookEventUrl } from '../lib/facebookEvent';
@@ -150,7 +150,7 @@ function EventFacts({ event }: { event: CalendarEvent }) {
       data-testid="event-facts"
       className="text-foreground-secondary flex flex-col gap-1.5 text-sm"
     >
-      {cancelled || event.visibility === 'FANS' ? (
+      {cancelled || event.visibility === 'FANS' || event.ticketStatus ? (
         <div className="flex flex-wrap items-center gap-2">
           <EventStatusBadge status={event.status} />
           <EventTicketBadge event={event} />
@@ -228,6 +228,7 @@ export function EventView({ eventId }: { eventId: string }) {
     apiResult(await fetchPublicEvent(eventId)),
   );
   const { neighbours, go, swipeHandlers } = useEventBrowse(eventId);
+  const bannerShape = useImageShape(event?.imageUrl);
   const arrival = useEventBrowseStore((state) =>
     state.arrival?.eventId === eventId ? state.arrival.direction : null,
   );
@@ -267,6 +268,7 @@ export function EventView({ eventId }: { eventId: string }) {
     );
   }
 
+  const portrait = Boolean(bannerShape?.portrait);
   const sourceLabel = eventSourceLabel(event.importedFrom);
   const sourceSite = eventSourceSite(event.importedFrom);
   const facebookLink = facebookEventUrl(event.eventUrl);
@@ -322,33 +324,36 @@ export function EventView({ eventId }: { eventId: string }) {
         data-testid="event-browse-surface"
         data-arrival={arrival ?? undefined}
         className={cn(
-          'flex flex-col gap-4 lg:gap-6',
+          portrait
+            ? 'grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-6'
+            : 'flex flex-col gap-4 lg:gap-6',
           arrival === 'next' && 'tahti-poster-enter-next',
           arrival === 'previous' && 'tahti-poster-enter-previous',
         )}
         {...swipeHandlers}
       >
-        <section
-          data-testid="event-hero"
-          className="relative overflow-hidden rounded-xl shadow-2xl"
+        <EventBanner
+          event={event}
+          shape={bannerShape}
+          className={portrait ? 'lg:col-start-2 lg:row-start-1' : undefined}
         >
-          <div className="relative aspect-[16/9] w-full overflow-hidden sm:aspect-[2/1] lg:aspect-[21/9]">
-            <MediaArtwork
-              src={event.imageUrl}
-              renditionWidth={1280}
-              alt={t('eventPage.bannerAlt', { title: event.title })}
-              seed={event.id}
-              loadingPlaceholder={<EventImageLoading />}
-            />
-          </div>
           {neighbours ? (
             <EventBrowseNav neighbours={neighbours} onGo={go} overlay />
           ) : null}
-        </section>
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-6">
+        </EventBanner>
+        <div
+          className={
+            portrait
+              ? 'contents'
+              : 'flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-6'
+          }
+        >
           <div
             data-testid="event-main"
-            className="flex min-w-0 flex-1 flex-col gap-4"
+            className={cn(
+              'flex min-w-0 flex-1 flex-col gap-4',
+              portrait && 'lg:col-start-1 lg:row-span-2 lg:row-start-1',
+            )}
           >
             {error ? (
               <PageErrorBanner
@@ -405,7 +410,12 @@ export function EventView({ eventId }: { eventId: string }) {
           <aside
             aria-label={t('eventPage.sidePanel')}
             data-testid="event-side-panel"
-            className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-0 lg:w-80 lg:shrink-0"
+            className={cn(
+              'flex min-w-0 flex-col gap-4',
+              portrait
+                ? 'lg:col-start-2 lg:row-start-2'
+                : 'lg:sticky lg:top-0 lg:w-80 lg:shrink-0',
+            )}
           >
             <div className="flex flex-wrap items-center gap-3 text-sm">
               {event.status !== 'CANCELLED' ? (
@@ -440,10 +450,12 @@ export function EventView({ eventId }: { eventId: string }) {
                 text={window.location.href}
                 label={t('events.share')}
               />
+              {sourceLabel &&
+              viewer?.isBoard &&
+              event.status !== 'CANCELLED' ? (
+                <HideListingButton eventId={event.id} />
+              ) : null}
             </div>
-            {sourceLabel && viewer?.isBoard && event.status !== 'CANCELLED' ? (
-              <HideListingButton eventId={event.id} />
-            ) : null}
             {event.status !== 'CANCELLED' ? (
               <EventComments
                 eventId={event.id}
