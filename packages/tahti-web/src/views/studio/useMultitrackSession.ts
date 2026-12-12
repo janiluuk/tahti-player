@@ -150,7 +150,7 @@ export function useMultitrackSession({
       if (!project) {
         const created = await createEditorProject({
           soundId,
-          title: title || 'Multitrack session',
+          title: title || i18n.t('studio:studioFallbacks.multitrackSession'),
         });
         if (!created.ok) {
           throw new Error(created.error);
@@ -221,7 +221,8 @@ export function useMultitrackSession({
           if (!project) {
             const created = await createEditorProject({
               soundId,
-              title: title || 'Multitrack session',
+              title:
+                title || i18n.t('studio:studioFallbacks.multitrackSession'),
             });
             if (!created.ok) {
               toast.error(created.error);
@@ -240,7 +241,9 @@ export function useMultitrackSession({
         }
         setMultitrackReady(true);
         toast.success(
-          `Loaded ${result.trackIds.length} stem lanes into Multitrack.`,
+          i18n.t('studio:toasts.stemLanesLoaded', {
+            count: result.trackIds.length,
+          }),
         );
         const st = useEditorStore.getState();
         await updateEditorProject(

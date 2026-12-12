@@ -28,7 +28,22 @@ Prod run 2026-12-04 (folded `events-import-prod-run.md`): 109 imported
 (Helsinki 85, Espoo 17, Vantaa 4, Espoo events API 3), 70 folded, 423 skipped;
 published artist events 12 → 521.
 
+## Clutter filter (2026-12-08, tahti-org#1236)
+
+Helsinki listings were full of baby, children and community programme. The
+importer now drops them (`apps/worker/src/lib/event-import-filter.ts`): family
+keywords (baby, kids, family, school, play), family titles / descriptions /
+places (family cafes, playgrounds), care-home visits, and community programme
+(seniors, clubs, language cafes). Each nightly run also removes already
+imported clutter that has no comments (`clutter removed N` in the log line).
+Music events with a family word in the title still import when a music keyword
+is present.
+
 ## Left
+
+- [ ] After the first nightly run on the new filter, read `clutter removed N`
+  and spot-check Discover → Events that no kids' or care-home listings remain;
+  add keywords to the filter if some slipped through.
 
 - [ ] Spot-check Discover → Events after a few nightly runs that the leftover
   queue keeps filling; only then raise cap / widen keywords if still thin.

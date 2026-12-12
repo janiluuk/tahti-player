@@ -1,5 +1,7 @@
 import { Midi } from '@tonejs/midi';
 
+import { i18n } from '@tahti-player/i18n';
+
 import type { KeySignatureHint, Phrase, PhraseNote } from './phraseAnalysis';
 
 const PITCH_CLASS: Record<string, number> = {
@@ -77,7 +79,7 @@ export function parseMidiPhrase(data: ArrayBuffer | Uint8Array): Phrase {
   try {
     midi = new Midi(data);
   } catch {
-    throw new MidiPhraseError('This file could not be read as MIDI.');
+    throw new MidiPhraseError(i18n.t('studio:studioFallbacks.midiUnreadable'));
   }
   const ppq = midi.header.ppq || 480;
   const notes: PhraseNote[] = [];
@@ -95,7 +97,7 @@ export function parseMidiPhrase(data: ArrayBuffer | Uint8Array): Phrase {
     }
   }
   if (notes.length === 0) {
-    throw new MidiPhraseError('No pitched notes found in this MIDI file.');
+    throw new MidiPhraseError(i18n.t('studio:studioFallbacks.midiNoNotes'));
   }
   notes.sort((a, b) => a.startBeat - b.startBeat || a.midi - b.midi);
 

@@ -280,9 +280,7 @@ export function useSoundEditor(id: string) {
       return;
     }
     setEditList(next);
-    setQuickMsg(
-      `Queued as version — the previous version stays available below.`,
-    );
+    setQuickMsg(i18n.t('studio:toasts.quickRenderQueued'));
     setRevisionTick((tick) => tick + 1);
   };
 
@@ -291,7 +289,7 @@ export function useSoundEditor(id: string) {
     void runQuickRender(
       'normalize',
       { ...base, loudnorm: { ...base.loudnorm, enabled: true } },
-      'Quick normalize',
+      i18n.t('studio:studioFallbacks.quickNormalize'),
     );
   };
 
@@ -312,7 +310,7 @@ export function useSoundEditor(id: string) {
     void runQuickRender(
       'trim',
       { ...base, cuts: [...base.cuts, ...cuts] },
-      'Quick auto-trim',
+      i18n.t('studio:studioFallbacks.quickAutoTrim'),
     );
   };
 

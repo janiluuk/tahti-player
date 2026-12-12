@@ -2340,13 +2340,13 @@
     "channelBlocks": {
       "djSets": "DJ-setit",
       "embeds": "Muilla sivustoilla",
-      "embedsEmpty": "Ei upotuksia tällä kanavalla.",
+      "embedsEmpty": "Tällä kanavalla ei ole mitään muilta sivustoilta.",
       "tracks": "Kappaleet",
       "loadingTracks": "Ladataan kappaleita…",
       "tracksErrorTitle": "Kappaleita ei voitu ladata",
       "tracksErrorDescription": "Kanavan muu sisältö toimii silti.",
       "noTracksHosted": "Ei Tahteen tallennettuja kappaleita",
-      "noTracksHostedDescription": "Tämän kanavan musiikki on Upotukset-välilehdellä.",
+      "noTracksHostedDescription": "Tämän kanavan musiikki on muilla sivustoilla. Kuuntele Muilla sivustoilla -välilehdeltä.",
       "noPublicTracks": "Ei vielä julkisia kappaleita",
       "noPublicTracksDescription": "Kun tämä kanava julkaisee kappaleita, ne näkyvät täällä. Offline-kuuntelu toimii edelleen Discoverista ja Radiosta.",
       "noPublicTracksEmpty": "Ei vielä julkisia kappaleita tälle kanavalle.",
@@ -4838,7 +4838,7 @@
       "noPlayableTracksOnThis": "Tässä profiilissa ei ole soitettavia kappaleita.",
       "djSets": "DJ-setit",
       "embeds": "Muilla sivustoilla",
-      "noEmbedsOnThisProfile": "Tässä profiilissa ei ole upotuksia.",
+      "noEmbedsOnThisProfile": "Tässä profiilissa ei ole mitään muilta sivustoilta.",
       "relatedArtists": "Samankaltaiset artistit",
       "releases": "Julkaisut",
       "playlists": "Soittolistat",
@@ -10370,6 +10370,9 @@
         "ACTIONED": "Toimenpiteet tehty",
         "DISMISSED": "Ei toimenpiteitä"
       }
+    },
+    "trackFallbacks": {
+      "numbered": "Kappale {{number}}"
     }
   },
   "studioEditor": {

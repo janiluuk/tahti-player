@@ -52,7 +52,7 @@ export async function fetchChannelComments(slug: string): Promise<{
 export async function postChannelComment(
   slug: string,
   body: string,
-  options: { isQuestion?: boolean } = {},
+  options: { isQuestion?: boolean; parentId?: string } = {},
 ): Promise<{ ok: true; data: TrackComment } | { ok: false; error: string }> {
   if (isForceMock()) {
     const comment: TrackComment = {
@@ -63,6 +63,7 @@ export async function postChannelComment(
       authorAvatarUrl: null,
       createdAt: new Date().toISOString(),
       isQuestion: options.isQuestion ?? false,
+      parentId: options.parentId ?? null,
     };
     mockComments = [...mockComments, comment];
     return { ok: true, data: comment };
@@ -72,7 +73,11 @@ export async function postChannelComment(
       `/api/comments/channel/${encodeURIComponent(slug)}`,
       {
         method: 'POST',
-        body: JSON.stringify({ body, isQuestion: options.isQuestion }),
+        body: JSON.stringify({
+          body,
+          isQuestion: options.isQuestion,
+          parentId: options.parentId,
+        }),
       },
     );
     return { ok: true, data };

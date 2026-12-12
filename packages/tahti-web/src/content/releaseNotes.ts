@@ -57,6 +57,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Ask an artist something straight from a track, channel or event: tick Question for the artist, and their answer shows right under your comment.',
           'Events listed on Facebook link straight to the Facebook event from their Tahti page, so you can see who else is going.',
           'Artist pages no longer show empty playlists or a technical error about mentions, and their top tracks carry chart badges again.',
+          'Discover → Events lists gigs and concerts again: baby and children’s sessions, playpark programme, care-home sing-alongs and courses from the city calendars are gone, and listings imported earlier are cleared out.',
+          'Music that lives on other sites, like hearthis or SoundCloud, sits under On other sites on artist and channel pages, a name that says what it is instead of calling it embeds.',
           'An artist’s music, albums, DJ sets and gallery come right after their releases, so you no longer scroll past the bio, shows and news to reach the track list.',
           'Long comment threads show the first two replies with Show more, so one busy conversation doesn’t push everything else down the page.',
           'More of the app speaks Finnish: report dialogs, station editing, the visualizer controls and a few other labels that stayed in English.',

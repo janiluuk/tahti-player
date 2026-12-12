@@ -57,24 +57,17 @@ export function ChannelComments({
   const pendingComment =
     comments.find((comment) => comment.id === pendingDeleteId) ?? null;
 
-  const submit = async () => {
-    const trimmed = body.trim();
-    if (!trimmed) {
-      return;
-    }
-    setPosting(true);
-    const result = await postChannelComment(slug, trimmed, {
-      isQuestion: asking,
-    });
-    setPosting(false);
+  const post = async (
+    text: string,
+    options: { isQuestion?: boolean; parentId?: string },
+  ): Promise<boolean> => {
+    const result = await postChannelComment(slug, text, options);
     if (!result.ok) {
       toast.error(result.error);
-      return;
+      return false;
     }
     const created = result.data;
     setComments((current) => [...(current ?? []), created]);
-    setBody('');
-    setAsking(false);
     toastWithUndo(t('channelComments.commentPosted'), {
       undo: () => deleteComment(created.id),
       undoneMessage: t('channelComments.commentRemoved'),
@@ -84,6 +77,21 @@ export function ChannelComments({
         );
       },
     });
+    return true;
+  };
+
+  const submit = async () => {
+    const trimmed = body.trim();
+    if (!trimmed) {
+      return;
+    }
+    setPosting(true);
+    const posted = await post(trimmed, { isQuestion: asking });
+    setPosting(false);
+    if (posted) {
+      setBody('');
+      setAsking(false);
+    }
   };
 
   const remove = async (id: string) => {
@@ -129,6 +137,11 @@ export function ChannelComments({
                   : undefined
               }
               deleting={deletingId === comment.id}
+              onReply={
+                isOwner && enabled
+                  ? (text) => post(text, { parentId: comment.id })
+                  : undefined
+              }
             />
           ))}
         </ul>
