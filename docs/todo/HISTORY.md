@@ -7527,3 +7527,8 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 - HomeHighlights: release cards pass `onQueue` (whole release via `enqueueMany`, cached `loadReleaseTracks`); `PlayAllReleasesButton` in the New releases `CardsRow` actions (play all, Shift → queue all, icon follows `useShiftHeld`).
 - `useStudioShellScrollRestore` keyed by `pathname + searchStr`, retries up to 120 frames while the page is too short, stops on wheel/touch/key, skips same-path query changes.
 - New todo events-biletti-import.
+## 2026-12-12 — Next 51a: Biletti.fi events with ticket state
+
+- tahti-org#1245: `jobs/biletti-events.ts` imports music events (Live, Klubi, Festivaali; under-15 left out) from the Nuxt page data embedded in biletti.fi category pages; the JSON API host `extra.biletti.fi` is robots-closed and not used. Each page embeds only its next 8 events, so coverage is about a week ahead per daily run.
+- `ArtistEvent.ticketStatus` (`ON_SALE` / `SOLD_OUT` / `NOT_YET`) + `ticketSaleStartsAt`. `upsertExternalEvents` matches the same show across sources (`sameShow`: same night and same title, or same place with one title inside the other); a ticket seller's duplicate updates the existing import's ticket state and missing ticket link (`merged`), never an artist's own event.
+- Web: `EventTicketBadge` on event cards and the event page; story `Tahti/Events/EventTicketBadge` (events-biletti-import folded).

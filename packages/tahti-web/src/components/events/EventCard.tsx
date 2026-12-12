@@ -14,6 +14,7 @@ import { useRememberEventRow } from './EventBrowseRow';
 import { EventImageLoading } from './EventImageLoading';
 import { EventParticipantChips } from './EventParticipantChips';
 import { EventStatusBadge } from './EventStatusBadge';
+import { EventTicketBadge } from './EventTicketBadge';
 
 /** The start on the event's own clock, when that zone is not the viewer's. */
 export function eventLocalTime(startAt: string, timezone: string | null) {
@@ -94,6 +95,7 @@ export function EventCard({
             )}
           </h3>
           <EventStatusBadge status={event.status} />
+          <EventTicketBadge event={event} />
           {event.visibility === 'FANS' ? (
             <Badge variant="pill" color="purple">
               {t('events.fansOnly')}

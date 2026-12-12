@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.593',
+    version: '0.0.594',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Gigs and club nights sold on Biletti.fi now show up in Events, and every event says whether tickets are on sale, sold out or when sales open, so you know before you click through.',
           'Hold Shift over a release on Listen to add the whole thing to your queue, or press Play all next to New releases to hear every new release in a row.',
           'Going back to a list, such as the events on Discover, puts you where you were instead of at the top.',
           'Pausing fades the music out gently and resuming fades it back in, instead of cutting off mid-note.',
