@@ -197,11 +197,33 @@ export function DiscoverView() {
   );
   const tabRowRef = useSelectedTabInView(activeTabIndex);
   const navigate = useNavigate();
-  const { range, past, city, venue, q, view, hosted } = search;
+  const {
+    range,
+    past,
+    region,
+    city,
+    venue,
+    q,
+    view,
+    hosted,
+    source,
+    allEvents,
+  } = search;
   const eventsFilters = useMemo(
     () =>
-      eventsFiltersFromSearch({ range, past, city, venue, q, view, hosted }),
-    [range, past, city, venue, q, view, hosted],
+      eventsFiltersFromSearch({
+        range,
+        past,
+        region,
+        city,
+        venue,
+        q,
+        view,
+        hosted,
+        source,
+        allEvents,
+      }),
+    [range, past, region, city, venue, q, view, hosted, source, allEvents],
   );
 
   const discoverTypeChips = useMemo(
