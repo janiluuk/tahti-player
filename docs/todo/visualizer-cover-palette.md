@@ -10,12 +10,13 @@ colour instances, cube field, aurora, fat lines and orbiting rings spread
 across the palette (`schemePalette` / `paletteColor` / `paletteGradient`
 in `plugins/visualizers/shared.ts`); the scene background eases over 1 s.
 
+Next 51d: the scene fades out and back in with the new colours when the
+cover changes (`SCHEME_FADE_OUT_MS` / `SCHEME_FADE_IN_MS` in
+`ThreeVisualizer`), `coverMotion` speeds (0.7 dark/muted, 1.15
+bright/vivid), and tunnel, lens flares, spotlights and clouds use the
+palette.
+
 ## Left
 
-- [ ] Ease the scene's own colours between tracks (today the scene is
-      rebuilt with the new scheme; only the background eases).
-- [ ] Mood: calmer motion for muted, dark covers (brightness/saturation
-      are available from the palette).
-- [ ] Remaining presets that read only accent/highlight (lens flares,
-      cloudscape, tunnel, water ripple, interactive points) could sample
-      the palette too.
+- [ ] Water ripple, interactive points, line tangle, reactive grid and the
+      backdrop presets still use accent/highlight only.
