@@ -115,7 +115,7 @@ export const NoMatches: Story = {
       await canvas.findByText('No events match these filters'),
     ).toBeVisible();
     await expect(
-      canvas.getByRole('button', { name: 'Clear filters' }),
+      canvas.getAllByRole('button', { name: 'Clear filters' }).at(-1)!,
     ).toBeVisible();
   },
 };
