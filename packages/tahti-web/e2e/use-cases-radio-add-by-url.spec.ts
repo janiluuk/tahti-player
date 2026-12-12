@@ -52,7 +52,7 @@ test('listener adds a station by URL and it shows inside the radio stations row'
     row.getByRole('button', { name: `Play ${STATION}` }),
   ).toHaveCount(0);
 
-  await row.getByRole('button', { name: 'Browse stations' }).click();
+  await row.getByRole('button', { name: 'Add station' }).click();
   await page.getByRole('button', { name: 'Add URL' }).click();
   const dialog = page.getByRole('dialog', { name: 'Add a station by URL' });
   await dialog.getByRole('textbox', { name: 'Stream URL' }).fill(PLAYLIST_URL);

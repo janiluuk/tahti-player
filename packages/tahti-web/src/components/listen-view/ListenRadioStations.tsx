@@ -12,8 +12,8 @@ import { RadioStationRowActions } from '../radio/RadioStationRowActions';
 import { RadioStationsRow } from './RadioStationsRow';
 import type { ListenSectionState } from './useListenSections';
 
-/** Listen's Radio block: favourite stations, then the curated, community
- * and the listener's own stations, with the add-station actions. */
+/** Listen's Radio block: favourite stations, then Tahti Radio with the
+ * curated, community and the listener's own stations, and Add station. */
 export function ListenRadioStations({
   presets,
   setPresets,
@@ -54,9 +54,7 @@ export function ListenRadioStations({
         ownStations={ownStations}
         signedIn={signedIn}
         title={t('radioBrowserDirectoryCardMore.stations')}
-        actions={
-          <RadioStationRowActions onOwnStationsChange={setOwnStations} />
-        }
+        actions={<RadioStationRowActions />}
       />
     </div>
   );

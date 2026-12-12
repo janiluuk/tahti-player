@@ -69,6 +69,7 @@ import { usePolling } from '../hooks/usePolling';
 import { usePlayerStationNowPlaying } from '../hooks/useStationNowPlaying';
 import { hasAccountRole } from '../lib/accountRoles';
 import { dateLocaleTag } from '../lib/locale';
+import { radioStationName } from '../lib/radioStationName';
 import { RADIO_TABS, radioTabFromSearch } from '../lib/radioTabs';
 import { useAuthStore } from '../stores/authStore';
 import { useLibraryStore } from '../stores/libraryStore';
@@ -611,7 +612,11 @@ export function RadioView() {
                 label={
                   otherCurrent
                     ? otherIsStation
-                      ? t('radio.onOtherStation')
+                      ? (internetSession?.station.name ??
+                        (otherPlayable
+                          ? radioStationName(otherPlayable)
+                          : null) ??
+                        t('radio.onOtherStation'))
                       : t('radio.nowPlaying')
                     : memberLive
                       ? t('radio.liveNow')
