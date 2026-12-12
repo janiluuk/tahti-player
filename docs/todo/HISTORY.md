@@ -7522,3 +7522,8 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 - EventMap: React hover preview per pin grouped by day (`previewDays`), Show venues toggle (aria-expanded) hides the place buttons by default; event-map-hover-preview folded.
 - Radio now-playing entity decode + ICY apostrophes/UTF-8 (tahti-org#1244, #2343).
 - New todo visualizer-cover-palette (full cover palette for visualizers).
+## 2026-12-12 — Next 50z: New releases queue + Play all, back keeps scroll
+
+- HomeHighlights: release cards pass `onQueue` (whole release via `enqueueMany`, cached `loadReleaseTracks`); `PlayAllReleasesButton` in the New releases `CardsRow` actions (play all, Shift → queue all, icon follows `useShiftHeld`).
+- `useStudioShellScrollRestore` keyed by `pathname + searchStr`, retries up to 120 frames while the page is too short, stops on wheel/touch/key, skips same-path query changes.
+- New todo events-biletti-import.

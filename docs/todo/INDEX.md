@@ -85,6 +85,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [next-50s-batch-2026-12.md](next-50s-batch-2026-12.md) | Next 50s (2026-12-07): payout emails, artist-name claim, Facebook Page events, artist protection in Help + READMEs |
 | partial | [next-50u-batch-2026-12.md](next-50u-batch-2026-12.md) | Next 50u (2026-12-12): allowlist cleanup, live checks folded 4 leaves, thread folding, artist tabs up, Finnish labels, distribution name guard; left: ops list |
 | partial | [next-50v-batch-2026-12.md](next-50v-batch-2026-12.md) | Next 50v (2026-12-12): events clear-filters, guided look at sign-up, Facebook per-Page tokens + import env pass-through, prod events positions filled; left: Facebook Pages + tokens |
+| partial | [next-50z-batch-2026-12.md](next-50z-batch-2026-12.md) | Next 50z: New releases Shift-queue + Play all, back keeps scroll; biletti todo |
 | partial | [next-50x-batch-2026-12.md](next-50x-batch-2026-12.md) | Next 50x: Esc back from full views, Latest DJ sets widget, Klubitus lineups; left scroll restore + carried items |
 | partial | [next-50y-batch-2026-12.md](next-50y-batch-2026-12.md) | Next 50y: pause/resume fade, map hover preview + Show venues, radio title entities |
 | open | [player-crossfade.md](player-crossfade.md) | Player: overlapping crossfade between tracks (pause/resume fades done) |
