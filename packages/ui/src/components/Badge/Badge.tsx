@@ -143,9 +143,13 @@ export const Badge: FC<BadgeProps> = ({
     throw new Error('Badge variant "dot" does not support children');
   }
 
+  const resolvedVariant = variant ?? (children == null ? 'dot' : 'pill');
+
   return (
     <span
-      className={cn(badgeVariants({ variant, color, animated, className }))}
+      className={cn(
+        badgeVariants({ variant: resolvedVariant, color, animated, className }),
+      )}
       {...props}
     >
       {children}

@@ -13,7 +13,7 @@ const ANONYMOUS_ALLOWED_ROUTES = [
   /^\/newsletter(?:\/|$)/,
   /^\/(radio|discover|search|schedule|chat)(?:\/|$)/,
   /^\/library$/,
-  /^\/(channel|c|u|r|t|v|venues|events|subscribe)(?:\/|$)/,
+  /^\/(channel|c|u|r|t|v|venues|events|groups|subscribe)(?:\/|$)/,
   /^\/(listen\/favorites|library\/favorites|favorites)(?:\/|$)/,
   /^\/library\/local(?:\/|$)/,
   /^\/studio(?:\/|$)/,

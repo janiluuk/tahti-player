@@ -16,7 +16,7 @@ const OPTIONS: Array<{ id: ContentLocale; label: string }> = [
 export function ContentLanguageToggle({ className }: { className?: string }) {
   const locale = useContentLocale();
   return (
-    <div className={`flex items-center gap-2 ${className ?? ''}`}>
+    <div className={`flex shrink-0 items-center gap-2 ${className ?? ''}`}>
       <LanguagesIcon
         size={16}
         aria-hidden

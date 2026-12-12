@@ -91,12 +91,17 @@ function InboxRow({
             {item.authorDisplayName}
           </Link>
           {item.isQuestion ? (
-            <Badge color={item.answered ? 'secondary' : 'yellow'}>
+            <Badge
+              variant="pill"
+              color={item.answered ? 'secondary' : 'yellow'}
+            >
               {t('studioComments.question')}
             </Badge>
           ) : null}
           {item.unread ? (
-            <Badge color="cyan">{t('studioComments.new')}</Badge>
+            <Badge variant="pill" color="cyan">
+              {t('studioComments.new')}
+            </Badge>
           ) : null}
           <span className="text-foreground-secondary">
             {t('studioComments.on')}{' '}

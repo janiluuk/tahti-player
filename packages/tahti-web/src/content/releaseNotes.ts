@@ -49,6 +49,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Every 3D visualizer — including water ripples, interactive points, line tangle, reactive grid and both backdrop presets — now draws from the full cover art palette.',
           'Events from other calendars link to their original page right under the ticket link, and the note at the bottom of the event is gone, so the page reads cleaner.',
           'The radio screen no longer shows a Back to radio button over the player, since everything you play there is radio.',
+          'Visitors can browse Groups and open a group page without signing in; the sign-in prompt waits until they press Join or Listen together.',
+          'The Help page keeps its English / Suomi switch on one line on a phone, so it reads as a switch instead of a stacked list.',
           'When the next track’s cover comes up, the visualizer fades over to its colours instead of jumping, and dark, quiet covers make it move slower while bright ones liven it up.',
           'On a wide screen, clicking a spot on the events map lists its events right beside the map, so you can keep looking around.',
           'Visualizers pick up every colour of the cover art, not just one, and the scene’s background takes a dark tint of the cover, so the picture and the art feel like one thing.',
@@ -97,6 +99,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'In Comments & questions, the Question and New labels sit beside the listener’s name instead of printing over it, so every name is readable on a phone.',
           'Add a lineup to your event, with a link for anyone not on Tahti, and Tahti artists named in it get linked to their page.',
           'The setup checklist on Studio home steps aside once your profile and first track are done; Go live is still one tap away at the top.',
           'Reply under a listener’s comment right on your track page, without going through Studio.',
@@ -113,6 +116,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'A link to Settings → About opens What’s new straight away instead of landing on Account.',
           'While you wait for your sign-up email, a short guided step lets you pick light or dark and a starter theme, and you see it straight away behind the window.',
           'Settings → Account → Reports shows where each report you sent stands and tells you when the board closes it, and artists see reports about their own work without the sender’s name.',
           'You can report a page for pretending to be you or another artist.',

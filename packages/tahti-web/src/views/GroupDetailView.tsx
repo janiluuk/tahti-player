@@ -92,7 +92,7 @@ export function GroupDetailView({ slug }: { slug: string }) {
     );
   }
 
-  const role = group.viewer.role;
+  const role = me ? group.viewer.role : null;
   const isMember = role !== null;
   const canManage = role === 'OWNER' || role === 'ADMIN';
 
@@ -165,7 +165,7 @@ export function GroupDetailView({ slug }: { slug: string }) {
         </Button>
       );
     }
-    if (group.viewer.joinRequestPending) {
+    if (me && group.viewer.joinRequestPending) {
       return (
         <Badge variant="pill" color="secondary">
           {t('groupDetail.requestPending')}

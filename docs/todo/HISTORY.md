@@ -7551,3 +7551,10 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 - Events map: on ≥1280 px a clicked spot's events list beside the map with a close button (`useMediaQuery`, story `ClickedSpotList`) — user request.
 
 - 2026-12-13 · Next 51e: remaining 3D visualizers (water ripples, interactive points, line tangle, reactive grid, backdrop area & backdrop box) adopt the full cover art palette (0.0.598); `visualizer-cover-palette.md` folded.
+## 2026-12-13 — Next 51f: label overlap in the inbox, public Groups, Settings → About link
+
+- Phone/desktop sweep of the mock app (signed in and out). `Badge` with text but no `variant` fell back to the 10 px `dot` and the text spilled over the name (Studio → Comments & questions, track comment threads); `Badge` now picks `pill` when it has children and the three call sites pass `variant="pill"`.
+- `/groups` and `/groups/$slug` join the anonymous routes (public `/api/v1/groups` already existed); `GroupDetailView` ignores the viewer role and pending request while signed out.
+- `/settings/about` opens What's new (`resolveSettingsSectionAlias` in `settingsNav.ts` with the old `language` / `integrations` aliases).
+- `ContentLanguageToggle` no longer shrinks; Help's hero action row wraps, so English / Suomi stays on one line at 390 px.
+- `i18n-fi-parity` verified (0 missing keys); dropped from the next-50r carried list.
