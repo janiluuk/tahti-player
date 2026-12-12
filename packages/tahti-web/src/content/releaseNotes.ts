@@ -63,6 +63,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'An artist’s music, albums, DJ sets and gallery come right after their releases, so you no longer scroll past the bio, shows and news to reach the track list.',
           'Long comment threads show the first two replies with Show more, so one busy conversation doesn’t push everything else down the page.',
           'More of the app speaks Finnish: report dialogs, station editing, the visualizer controls and a few other labels that stayed in English.',
+          'Include non-music events, the region filter and the calendar filter on Discover → Events work again; they used to switch themselves back off as soon as you picked them.',
           'Once you have narrowed down the event listings, a clear button next to Filters puts everything back in one tap.',
           'The events map puts each show at its own venue instead of one pin in the middle of Helsinki, Espoo or Vantaa, so you can see what is on near you and zoom straight to a club.',
           'Discover → Events now lists club nights from Konekellari and Klubitus.org all over Finland, each with a link to its page there, and the city calendars only bring in shows for listeners 15 and over, so children’s concerts and family sing-alongs stay out.',
