@@ -8,7 +8,7 @@ const RELATIVE_TIME_UPDATE_MS = 60_000;
 function relativeBuildTime(now: number): string {
   const buildTime = new Date(__BUILD_TIME__).getTime();
   if (Number.isNaN(buildTime)) {
-    return 'recently';
+    return webT()('buildAge30j.recently');
   }
 
   const elapsedSeconds = Math.max(0, Math.floor((now - buildTime) / 1000));
@@ -34,7 +34,7 @@ export function SidebarBuildInfo() {
 
   return (
     <div className="text-foreground-secondary px-2 py-1 text-[11px] leading-tight select-text">
-      Updated {relativeBuildTime(now)}
+      {webT()('buildAge30j.updatedWhen', { when: relativeBuildTime(now) })}
     </div>
   );
 }

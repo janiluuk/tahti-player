@@ -70,7 +70,9 @@ export function StationEditDialog({
           onClose();
         }}
       >
-        <Dialog.Title>Edit {station.name}</Dialog.Title>
+        <Dialog.Title>
+          {t('stationEdit.editStation', { name: station.name })}
+        </Dialog.Title>
         <Dialog.Description>
           {t('stationEdit.updateTheStationMetadataCover')}
         </Dialog.Description>

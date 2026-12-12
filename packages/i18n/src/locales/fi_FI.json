@@ -3077,7 +3077,8 @@
       "codec": "Koodekki",
       "programmingSourceStreamUrl": "Ohjelmatietojen lähde / striimin osoite",
       "stationDetailsUrl": "Aseman tietosivun osoite",
-      "saveStation": "Tallenna asema"
+      "saveStation": "Tallenna asema",
+      "editStation": "Muokkaa: {{name}}"
     },
     "localPlaylists": {
       "localPlaylistsLiveOnThis": "Paikalliset soittolistat ovat tällä laitteella ja toimivat ilman verkkoa. Ne ovat erillään Tahdin pilvikokoelmistasi.",
@@ -4231,13 +4232,15 @@
       "channelLookEditor": "Kanavan ulkoasueditori",
       "section": "Osio",
       "previousSection": "Edellinen osio",
-      "nextSection": "Seuraava osio"
+      "nextSection": "Seuraava osio",
+      "editingLabel": "Muokataan: {{label}}"
     },
     "playerVisualizerControls": {
       "audioReactive": "Reagoi ääneen",
       "chooseVisualizer": "Valitse visualisointi",
       "previousVisualizer": "Edellinen visualisointi",
-      "nextVisualizer": "Seuraava visualisointi"
+      "nextVisualizer": "Seuraava visualisointi",
+      "tuneLabel": "Säädä: {{label}}"
     },
     "playerGradientControls": {
       "useASeparateGradientFor": "Käytä soittimelle omaa liukuväriä",
@@ -4494,7 +4497,8 @@
       "artistNameOrUsernameTo": "Artistin nimi tai @käyttäjänimi Tahti-artistin merkitsemiseksi",
       "tracklistTagSuggestions": "Kappalelistan merkintäehdotukset",
       "pasteOneTrackPerLine": "Liitä yksi kappale riville",
-      "tracklistOverlay": "Kappalelistan peitekuva"
+      "tracklistOverlay": "Kappalelistan peitekuva",
+      "placeSelectedAt": "Siirrä valitut kohtaan {{time}}"
     },
     "oAuthServiceCard": {
       "yourBandcampDiscography": "Bandcamp-diskografiasi",
@@ -10039,7 +10043,9 @@
       "hours_one": "{{count}} tunti sitten",
       "hours_other": "{{count}} tuntia sitten",
       "days_one": "{{count}} päivä sitten",
-      "days_other": "{{count}} päivää sitten"
+      "days_other": "{{count}} päivää sitten",
+      "updatedWhen": "Päivitetty {{when}}",
+      "recently": "äskettäin"
     },
     "starRating30j": {
       "label": "{{stars}}/{{max}} tähteä"

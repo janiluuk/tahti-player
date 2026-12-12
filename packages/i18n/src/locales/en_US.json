@@ -3077,7 +3077,8 @@
       "codec": "Codec",
       "programmingSourceStreamUrl": "Programming source / stream URL",
       "stationDetailsUrl": "Station details URL",
-      "saveStation": "Save station"
+      "saveStation": "Save station",
+      "editStation": "Edit {{name}}"
     },
     "localPlaylists": {
       "localPlaylistsLiveOnThis": "Local playlists live on this device and work offline. They are separate from your Tahti cloud collections.",
@@ -4231,13 +4232,15 @@
       "channelLookEditor": "Channel look editor",
       "section": "Section",
       "previousSection": "Previous section",
-      "nextSection": "Next section"
+      "nextSection": "Next section",
+      "editingLabel": "Editing {{label}}"
     },
     "playerVisualizerControls": {
       "audioReactive": "Audio reactive",
       "chooseVisualizer": "Choose visualizer",
       "previousVisualizer": "Previous visualizer",
-      "nextVisualizer": "Next visualizer"
+      "nextVisualizer": "Next visualizer",
+      "tuneLabel": "Tune {{label}}"
     },
     "playerGradientControls": {
       "useASeparateGradientFor": "Use a separate gradient for the player",
@@ -4494,7 +4497,8 @@
       "artistNameOrUsernameTo": "Artist name, or @username to tag a Tahti artist",
       "tracklistTagSuggestions": "Tracklist tag suggestions",
       "pasteOneTrackPerLine": "Paste one track per line",
-      "tracklistOverlay": "Tracklist overlay"
+      "tracklistOverlay": "Tracklist overlay",
+      "placeSelectedAt": "Place selected at {{time}}"
     },
     "oAuthServiceCard": {
       "yourBandcampDiscography": "Your Bandcamp discography",
@@ -10039,7 +10043,9 @@
       "hours_one": "{{count}} hour ago",
       "hours_other": "{{count}} hours ago",
       "days_one": "{{count}} day ago",
-      "days_other": "{{count}} days ago"
+      "days_other": "{{count}} days ago",
+      "updatedWhen": "Updated {{when}}",
+      "recently": "recently"
     },
     "starRating30j": {
       "label": "{{stars}} of {{max}} stars"

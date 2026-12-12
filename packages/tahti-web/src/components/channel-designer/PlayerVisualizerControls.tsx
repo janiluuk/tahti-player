@@ -162,7 +162,9 @@ export function PlayerVisualizerControls({
       />
       {tuningSlot ? (
         <div className="border-border flex flex-col gap-4 rounded-lg border p-3">
-          <Eyebrow>Tune {label}</Eyebrow>
+          <Eyebrow>
+            {t('playerVisualizerControls.tuneLabel', { label })}
+          </Eyebrow>
           {tuningSlot}
         </div>
       ) : null}

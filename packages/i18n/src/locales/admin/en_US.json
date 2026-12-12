@@ -1090,7 +1090,8 @@
     "cancel": "Cancel",
     "download": "Download",
     "whatDoesTheCorrectionChange": "What does the correction change?",
-    "theReportIsRegeneratedFrom": "The report is regenerated from today's records. The replaced version is kept with this note."
+    "theReportIsRegeneratedFrom": "The report is regenerated from today's records. The replaced version is kept with this note.",
+    "replacedWhen": "Replaced {{when}}"
   },
   "electionsAdminPanel": {
     "callElection": "Call election",
