@@ -7532,3 +7532,9 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 - tahti-org#1245: `jobs/biletti-events.ts` imports music events (Live, Klubi, Festivaali; under-15 left out) from the Nuxt page data embedded in biletti.fi category pages; the JSON API host `extra.biletti.fi` is robots-closed and not used. Each page embeds only its next 8 events, so coverage is about a week ahead per daily run.
 - `ArtistEvent.ticketStatus` (`ON_SALE` / `SOLD_OUT` / `NOT_YET`) + `ticketSaleStartsAt`. `upsertExternalEvents` matches the same show across sources (`sameShow`: same night and same title, or same place with one title inside the other); a ticket seller's duplicate updates the existing import's ticket state and missing ticket link (`merged`), never an artist's own event.
 - Web: `EventTicketBadge` on event cards and the event page; story `Tahti/Events/EventTicketBadge` (events-biletti-import folded).
+
+## 2026-12-12 — Next 51b: crossfade, event banner + discussion, Latest tracks without sets
+
+- Crossfade (`hooks/useCrossfade.ts`, `lib/crossfadeTail.ts`): near the end of a track the next starts early; on any switch while playing the outgoing track continues on a spare element (preloaded ~5 s ahead) fading out while the main element fades in. Setting `crossfadeSeconds` (0–12, default 4) in Settings → Playback → Queue; skips blend ≤ 1.5 s. Skipped for stations, live, HLS, embeds, ≥ 20 min, iOS. Tests in `AudioEngine.crossfade.test.tsx` (player-crossfade folded).
+- Event page: banner full width above the info (16:9 → 21:9); comments titled Discussion without the question option (event-page-large-banner, event-comments-no-question folded).
+- Discover Latest tracks excludes DJ_SET via `latestWidgetFilters` (discover-latest-tracks-no-sets folded).

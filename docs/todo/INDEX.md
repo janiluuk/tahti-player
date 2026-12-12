@@ -11,9 +11,6 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
-| open | [event-comments-no-question.md](event-comments-no-question.md) | Event page comments are a discussion: no Question for the artist option |
-| open | [event-page-large-banner.md](event-page-large-banner.md) | Event page banner much larger, above the event info |
-| open | [discover-latest-tracks-no-sets.md](discover-latest-tracks-no-sets.md) | Discover Latest tracks widget lists tracks only, no DJ sets |
 | open    | [backup-audit-all-hosts.md](backup-audit-all-hosts.md) | Backups across all monitored hosts: vimage6 (monitoring + off-host target) down, tahti media never backed up, pi4/pi5/web have none; restic 3-2-1 plan |
 | open    | [cdn-tahti-local-migration.md](cdn-tahti-local-migration.md) | Production media lost (tahti bucket never backed up); recover, move MinIO + cache to tahti.local, replica on vimage, offsite DR |
 | partial | [beta-launch-findings.md](beta-launch-findings.md) | Channel blocks packing regression covered; left: beta content cleanup + live beta checks |
@@ -91,7 +88,6 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [next-50z-batch-2026-12.md](next-50z-batch-2026-12.md) | Next 50z: New releases Shift-queue + Play all, back keeps scroll; biletti todo |
 | partial | [next-50x-batch-2026-12.md](next-50x-batch-2026-12.md) | Next 50x: Esc back from full views, Latest DJ sets widget, Klubitus lineups; left scroll restore + carried items |
 | partial | [next-50y-batch-2026-12.md](next-50y-batch-2026-12.md) | Next 50y: pause/resume fade, map hover preview + Show venues, radio title entities |
-| open | [player-crossfade.md](player-crossfade.md) | Player: overlapping crossfade between tracks (pause/resume fades done) |
 | open | [visualizer-cover-palette.md](visualizer-cover-palette.md) | Visualizers use the cover art's full palette, mood and background, easing between tracks |
 | partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Playlist imports incl. Rekordbox master.db + virtualized facets shipped; left: release scroll check on hardware |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
