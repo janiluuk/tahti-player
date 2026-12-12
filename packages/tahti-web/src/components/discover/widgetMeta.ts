@@ -18,7 +18,9 @@ import {
 
 import type { ParseKeys } from '@tahti-player/i18n';
 
+import type { DiscoverFilters } from '../../api/discover';
 import type { DiscoverTrackItem } from '../../api/types';
+import { DJ_SET_CONTENT_TYPES } from '../../lib/contentKind';
 import type { DiscoverWidgetId } from '../../stores/discoverStore';
 
 export function pickRandomTrack(
@@ -167,4 +169,15 @@ export function widgetEmptyKey(
     default:
       return 'discover:discover.emptyDefault';
   }
+}
+
+/** Filters for the latest-uploads widgets: Latest DJ sets keeps the genre
+ * filter but only asks for DJ sets. */
+export function latestWidgetFilters(
+  id: DiscoverWidgetId,
+  filters: DiscoverFilters,
+): DiscoverFilters {
+  return id === 'latest-dj-sets'
+    ? { ...filters, contentTypes: DJ_SET_CONTENT_TYPES }
+    : filters;
 }
