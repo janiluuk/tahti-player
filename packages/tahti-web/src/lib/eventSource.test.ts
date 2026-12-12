@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { eventHostLabel, eventSourceLabel, matchesHosted } from './eventSource';
+import {
+  eventHostLabel,
+  eventSourceLabel,
+  eventSourceSite,
+  matchesHosted,
+} from './eventSource';
 
 describe('eventSource', () => {
   it('names the calendar an imported listing came from', () => {
@@ -16,8 +21,17 @@ describe('eventSource', () => {
     expect(eventSourceLabel('linkedevents-espooevents')).toBe(
       'City of Espoo event calendar',
     );
+    expect(eventSourceLabel('konekellari')).toBe('Konekellari club calendar');
+    expect(eventSourceLabel('klubitus')).toBe('Klubitus.org club calendar');
+    expect(eventSourceLabel('facebook')).toBe("organiser's Facebook page");
     expect(eventSourceLabel('somewhere-else')).toBe('Imported listing');
     expect(eventSourceLabel(null)).toBeNull();
+  });
+
+  it('names the site a club listing links back to', () => {
+    expect(eventSourceSite('klubitus')).toBe('Klubitus');
+    expect(eventSourceSite('linkedevents-helsinki')).toBeNull();
+    expect(eventSourceSite(null)).toBeNull();
   });
 
   it("names the artist on an artist's own event", () => {

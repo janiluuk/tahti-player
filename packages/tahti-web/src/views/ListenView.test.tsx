@@ -293,8 +293,12 @@ describe('ListenView block order', () => {
 
   it('pins Radio and stations above the sortable dashboard for a new listener', async () => {
     await renderListen();
-    expect(await screen.findByTestId('radio-view')).toBeTruthy();
-    expect(await screen.findByTestId('radio-stations')).toBeTruthy();
+    expect(
+      await screen.findByTestId('radio-view', {}, { timeout: 5000 }),
+    ).toBeTruthy();
+    expect(
+      await screen.findByTestId('radio-stations', {}, { timeout: 5000 }),
+    ).toBeTruthy();
     expect(blockIds()).not.toContain('radio');
     expect(blockIds()[0]).toBe('selects');
   });

@@ -7489,3 +7489,8 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 - 2026-12-12 · Smart-link full-width layouts live: Hollow Bell's main column is 1220 of 1440 px with the beta layout. Leaf `smartlink-fullwidth-layouts` folded.
 - 2026-12-12 · Server image renditions nearly drained: all 92 of yaniho's CDN covers have their `.w384.webp` copy (41 of 94 were missing on 2026-12-07); the vimage worker log's last `image-renditions-backfill` run rendered 200 with `remaining` 101, so one more nightly run (200 per run) clears it. Leaves `server-image-renditions` and `image-renditions-deploy-watch` folded; re-crop work continues in `image-original-recrop`.
 
+
+## 2026-12-12 — Events map pins at the venue
+
+- tahti-org#1239: `ArtistEvent.latitude/longitude`; Linked Events `location.position`, Klubitus page map point, Konekellari geocoded via Nominatim (reuses earlier listings at the same place, 20 lookups a run). DTO `position` = event point, else venue point. Live run placed 193 of 194 imports.
+- tahti-player#2338: `groupEventsByPlace` groups by venue (4-decimal point) when `position` is set, town otherwise; map buttons limited to the 12 busiest places (+ the picked one), venue buttons zoom to 15. Story `VenuesWithPositions`.

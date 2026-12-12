@@ -18,12 +18,15 @@ const FINLAND_BOUNDS: L.LatLngBoundsExpression = [
   [70.1, 31.6],
 ];
 
+const PLACE_BUTTONS = 12;
+
 function markerRadius(count: number) {
   return Math.min(26, 9 + Math.sqrt(count) * 4);
 }
 
-/** Events on a street map, one pin per town sized by its event count;
- * picking a pin lists that town's events under the map. Tiles come from
+/** Events on a street map, one pin per venue (or per town when only the
+ * town is known) sized by its event count; picking a pin lists its events
+ * under the map. The busiest places also get buttons. Tiles come from
  * OpenStreetMap, so the map only loads when this view is opened. */
 export function EventMap<T extends CalendarEvent>({
   events,
@@ -43,6 +46,10 @@ export function EventMap<T extends CalendarEvent>({
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const selected =
     groups.find((group) => group.key === selectedKey) ?? groups[0] ?? null;
+  const buttons = useMemo(() => {
+    const top = groups.slice(0, PLACE_BUTTONS);
+    return selected && !top.includes(selected) ? [...top, selected] : top;
+  }, [groups, selected]);
 
   useEffect(() => {
     if (!container.current) {
@@ -111,7 +118,7 @@ export function EventMap<T extends CalendarEvent>({
           role="group"
           aria-label={t('discover:eventMap.places')}
         >
-          {groups.map((group: EventPlaceGroup) => (
+          {buttons.map((group: EventPlaceGroup) => (
             <Button
               key={group.key}
               size="sm"
@@ -120,7 +127,9 @@ export function EventMap<T extends CalendarEvent>({
               data-testid="event-map-place"
               onClick={() => {
                 setSelectedKey(group.key);
-                map.current?.flyTo(group.at, 12, { duration: 0.6 });
+                map.current?.flyTo(group.at, group.exact ? 15 : 12, {
+                  duration: 0.6,
+                });
               }}
             >
               {t('discover:eventMap.pin', {

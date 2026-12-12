@@ -90,6 +90,26 @@ describe('EventView', () => {
     );
   });
 
+  it('links a club listing back to its page on the club site', async () => {
+    const event = {
+      ...(await mockEvent()),
+      importedFrom: 'klubitus',
+      eventUrl: 'https://klubitus.org/event/39866-alkucore',
+      artistDisplayName: 'Tahti',
+    };
+    vi.spyOn(calendar, 'fetchPublicEvent').mockResolvedValue({
+      data: event,
+      meta: { source: 'api' },
+    });
+    await renderWithRouter(<EventView eventId={event.id} />);
+    expect(await screen.findByTestId('event-source')).toHaveTextContent(
+      'Klubitus.org club calendar',
+    );
+    expect(
+      screen.getByRole('link', { name: /See it on Klubitus/ }),
+    ).toHaveAttribute('href', 'https://klubitus.org/event/39866-alkucore');
+  });
+
   it('names the city calendar of an imported listing and lets the board hide it', async () => {
     const event = {
       ...(await mockEvent()),

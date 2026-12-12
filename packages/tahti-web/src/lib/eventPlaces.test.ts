@@ -33,4 +33,32 @@ describe('eventPlaces', () => {
     expect(groups[0]?.name).toBe('Helsinki');
     expect(unplaced).toBe(1);
   });
+
+  it('pins events at their venue when the position is known', () => {
+    const { groups } = groupEventsByPlace([
+      event('a', {
+        place: 'Tavastia',
+        location: 'Helsinki',
+        position: { lat: 60.16862, lng: 24.93136 },
+      }),
+      event('b', {
+        place: 'Tavastia',
+        location: 'Helsinki',
+        position: { lat: 60.168621, lng: 24.931361 },
+      }),
+      event('c', {
+        place: 'On the Rocks',
+        location: 'Helsinki',
+        position: { lat: 60.1652, lng: 24.9384 },
+      }),
+      event('d', { place: 'Somewhere', location: 'Helsinki' }),
+    ]);
+    expect(
+      groups.map((group) => [group.name, group.exact, group.events.length]),
+    ).toEqual([
+      ['Tavastia', true, 2],
+      ['On the Rocks', true, 1],
+      ['Helsinki', false, 1],
+    ]);
+  });
 });

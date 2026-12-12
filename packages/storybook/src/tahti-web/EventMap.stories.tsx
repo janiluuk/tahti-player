@@ -31,7 +31,7 @@ const meta: Meta<typeof EventMap> = {
     docs: {
       description: {
         component:
-          'Discover → Events → Map: OpenStreetMap tiles, one pin per town sized by its event count, town buttons under the map and the picked town’s events below. Events in no known town are counted, not pinned.',
+          'Discover → Events → Map: OpenStreetMap tiles, one pin per venue when the event knows where it happens (else per town) sized by its event count, buttons for the busiest places under the map and the picked place’s events below. Events with no known place are counted, not pinned.',
       },
     },
   },
@@ -57,5 +57,37 @@ export const TownsWithEvents: Story = {
     await waitFor(() =>
       expect(canvas.getByText('Tampere techno')).toBeVisible(),
     );
+  },
+};
+
+export const VenuesWithPositions: Story = {
+  args: {
+    events: [
+      {
+        ...event('evt-5', 'Tavastia gig', 'Helsinki'),
+        place: 'Tavastia',
+        position: { lat: 60.16862, lng: 24.93136 },
+      } as CalendarEvent,
+      {
+        ...event('evt-6', 'Tavastia late show', 'Helsinki'),
+        place: 'Tavastia',
+        position: { lat: 60.16862, lng: 24.93136 },
+      } as CalendarEvent,
+      {
+        ...event('evt-7', 'Kaiku club night', 'Helsinki'),
+        place: 'Kaiku',
+        position: { lat: 60.18338, lng: 24.95886 },
+      } as CalendarEvent,
+      event('evt-8', 'Tampere techno', 'Tampere'),
+    ],
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const places = await canvas.findAllByTestId('event-map-place');
+    await expect(places.map((place) => place.textContent)).toEqual([
+      'Tavastia: 2 events',
+      'Kaiku: 1 event',
+      'Tampere: 1 event',
+    ]);
   },
 };

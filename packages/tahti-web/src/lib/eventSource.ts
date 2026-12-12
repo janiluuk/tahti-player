@@ -40,6 +40,10 @@ export function eventSourceLabel(
       return i18n.t('web:eventSource.vantaa');
     case 'facebook':
       return i18n.t('web:eventSource.facebook');
+    case 'konekellari':
+      return i18n.t('web:eventSource.konekellari');
+    case 'klubitus':
+      return i18n.t('web:eventSource.klubitus');
     default:
       if (importedFrom.startsWith('linkedevents-')) {
         const place = importedFrom.slice('linkedevents-'.length).trim();
@@ -51,6 +55,20 @@ export function eventSourceLabel(
       }
       return i18n.t('web:eventSource.other');
   }
+}
+
+const SOURCE_SITES: Record<string, string> = {
+  facebook: 'Facebook',
+  konekellari: 'Konekellari',
+  klubitus: 'Klubitus',
+};
+
+/** Site name for a listing whose link opens its page on that site rather
+ * than an organiser's own page, or null. */
+export function eventSourceSite(
+  importedFrom: string | null | undefined,
+): string | null {
+  return (importedFrom && SOURCE_SITES[importedFrom]) || null;
 }
 
 /** Label for a source filter option, including artist-posted. */
