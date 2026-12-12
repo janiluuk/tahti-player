@@ -6354,7 +6354,8 @@
       "removeTitle": "Poista: {{title}}"
     },
     "commentItemLabels": {
-      "deleteCommentByAuthordisplayname": "Poista kommentti: {{authorDisplayName}}"
+      "deleteCommentByAuthordisplayname": "Poista kommentti: {{authorDisplayName}}",
+      "reportTarget": "kommentti käyttäjältä {{authorDisplayName}}"
     },
     "channelStageTrackMetaLabels": {
       "trackProgressRemainingLeft": "Kappaleen edistyminen, {{remaining}} jäljellä"
@@ -10243,7 +10244,10 @@
       "reply": "Vastaa",
       "replyTo": "Vastaa käyttäjälle {{name}}",
       "sendReply": "Lähetä vastaus",
-      "cancelReply": "Peruuta"
+      "cancelReply": "Peruuta",
+      "showMoreReplies_one": "Näytä {{count}} vastaus lisää",
+      "showMoreReplies_other": "Näytä {{count}} vastausta lisää",
+      "showFewerReplies": "Näytä vähemmän vastauksia"
     },
     "aiDj": {
       "tab": "AI-DJ",

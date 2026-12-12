@@ -6354,7 +6354,8 @@
       "removeTitle": "Remove {{title}}"
     },
     "commentItemLabels": {
-      "deleteCommentByAuthordisplayname": "Delete comment by {{authorDisplayName}}"
+      "deleteCommentByAuthordisplayname": "Delete comment by {{authorDisplayName}}",
+      "reportTarget": "comment by {{authorDisplayName}}"
     },
     "channelStageTrackMetaLabels": {
       "trackProgressRemainingLeft": "Track progress, {{remaining}} left"
@@ -10243,7 +10244,10 @@
       "reply": "Reply",
       "replyTo": "Reply to {{name}}",
       "sendReply": "Send reply",
-      "cancelReply": "Cancel"
+      "cancelReply": "Cancel",
+      "showMoreReplies_one": "Show {{count}} more reply",
+      "showMoreReplies_other": "Show {{count}} more replies",
+      "showFewerReplies": "Show fewer replies"
     },
     "aiDj": {
       "tab": "AI DJ",
