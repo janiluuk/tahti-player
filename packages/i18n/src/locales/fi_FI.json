@@ -5454,6 +5454,20 @@
       "clip": "Klippi",
       "embed": "Upotus"
     },
+    "signupThemeGuide": {
+      "title": "Tee Tahdista omasi",
+      "intro": "Sillä aikaa kun odotat sähköpostia, valitse miltä Tahti näyttää. Se vie hetken, ja voit vaihtaa sen milloin tahansa.",
+      "start": "Valitse ulkoasu",
+      "modeStep": "Vaalea vai tumma? Järjestelmä seuraa laitettasi.",
+      "modeLabel": "Vaalea vai tumma",
+      "themeStep": "Valitse teema. Näet sen heti tämän ikkunan takana.",
+      "themeLabel": "Teema",
+      "skip": "Ohita",
+      "next": "Seuraava",
+      "back": "Takaisin",
+      "done": "Valmis",
+      "saved": "Tallennettu. Asetukset → Teemat sisältää paljon lisää."
+    },
     "onboardingViewMore": {
       "system": "Järjestelmä",
       "followsYourDevice": "Vaalea tai tumma laitteesi asetuksen mukaan.",

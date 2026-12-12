@@ -371,6 +371,7 @@ Generated from story `title` fields by `pnpm storybook:surfaces` (scripts/genera
 | `Tahti/Radio/ShowEpisodeWhen` | `tahti-web/ShowEpisodeWhen.stories.tsx` |
 | `Tahti/Misc/SidebarBuildInfo` | `tahti-web/SidebarBuildInfo.stories.tsx` |
 | `Tahti/Auth/SignupPaymentView` | `tahti-web/SignupPaymentView.stories.tsx` |
+| `Tahti/Auth/SignupThemeGuide` | `tahti-web/SignupThemeGuide.stories.tsx` |
 | `Tahti/Components/Small forms and cards` | `tahti-web/SmallForms.stories.tsx` |
 | `Tahti/Components/Small indicators` | `tahti-web/SmallIndicators.stories.tsx` |
 | `Tahti/Release/SmartLinkView` | `tahti-web/SmartLinkView.stories.tsx` |

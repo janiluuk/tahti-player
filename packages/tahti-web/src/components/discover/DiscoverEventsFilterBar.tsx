@@ -5,6 +5,7 @@ import {
   LayoutGridIcon,
   MapIcon,
   SearchIcon,
+  XIcon,
 } from 'lucide-react';
 import { useState } from 'react';
 
@@ -21,7 +22,11 @@ import {
 import type { EventsHosted } from '../../lib/eventSource';
 import { eventSourceFilterLabel } from '../../lib/eventSource';
 import { isFinlandRegion } from '../../lib/finlandRegions';
-import { hasSecondaryFilters, type EventsRange } from './eventFilters';
+import {
+  hasActiveFilters,
+  hasSecondaryFilters,
+  type EventsRange,
+} from './eventFilters';
 import type { DiscoverEventsState } from './useDiscoverEvents';
 
 const RANGE_LABEL_KEYS = {
@@ -56,8 +61,11 @@ export function DiscoverEventsFilterBar({
     set,
     setCity,
     setRegion,
+    clear,
   } = state;
   const secondaryActive = hasSecondaryFilters(current);
+  const customised =
+    secondaryActive || hasActiveFilters({ ...current, q: query });
   const [filtersOpen, setFiltersOpen] = useState(secondaryActive);
 
   return (
@@ -139,6 +147,23 @@ export function DiscoverEventsFilterBar({
             />
           </Button>
         </Tooltip>
+        {customised ? (
+          <Tooltip
+            content={t('discover:discoverEventsFilters.clear')}
+            side="top"
+          >
+            <Button
+              type="button"
+              size="icon-sm"
+              variant="text"
+              aria-label={t('discover:discoverEventsFilters.clear')}
+              data-testid="discover-events-clear-filters"
+              onClick={() => clear()}
+            >
+              <XIcon size={15} aria-hidden />
+            </Button>
+          </Tooltip>
+        ) : null}
       </div>
       {filtersOpen ? (
         <div

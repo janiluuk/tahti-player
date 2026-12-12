@@ -23,6 +23,6 @@ Partial leftovers after 50r/50s/50t, both repos. Player `feat/next-50u`, org `fe
 ## Left
 
 1. [x] (applied 2026-12-12 with the user's go-ahead; images answer `public, max-age=31536000, immutable`) Ops: CDN `Cache-Control` on the production edge: `cdn.tahti.live` is Nginx Proxy Manager host 51 on pi4 (`/data/nginx/proxy_host/51.conf`, one `location /`, no Cache-Control). Add the `ops/cdn-cache-control.md` image rule as the host's advanced config; needs the user's go-ahead.
-2. [ ] Ops: worker log for the daily events import (newest publish 2026-12-06).
+2. [x] (2026-12-12, prod DB over ssh: runs at 10:41 and 12:17 imported and cleaned; see next-50v) Ops: worker log for the daily events import (newest publish 2026-12-06).
 3. [ ] Signed-in live checks (Devices place, listener world map, Fans chat, event post with banner): the agent doesn't sign in with passwords on production.
 4. [ ] Carried: Facebook Pages list + token, yaniho write token, board impersonation turnaround target, `ops` list in next-50r.
