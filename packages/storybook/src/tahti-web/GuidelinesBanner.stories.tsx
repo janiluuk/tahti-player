@@ -90,7 +90,7 @@ export const ArrivesAfterFirstPaint: Story = {
     localStorage.removeItem(STICKY_NOTICE_KEY);
     return (
       <ResetInbox>
-        <Toaster />
+        <Toaster expand />
         <GuidelinesBanner />
         <p
           className="text-foreground-secondary text-sm"
