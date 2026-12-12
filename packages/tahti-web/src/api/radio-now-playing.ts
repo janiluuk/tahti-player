@@ -1,6 +1,6 @@
 import { getJson } from './http';
 import { isForceMock } from './mode';
-import { readIcyStreamTitle } from './radio-sources';
+import { decodeHtmlEntities, readIcyStreamTitle } from './radio-sources';
 
 export type StationProgramme = { title: string | null; artist: string | null };
 
@@ -26,7 +26,7 @@ export function formatStationProgramme(
   programme: StationProgramme | null,
 ): string | null {
   const parts = [programme?.title, programme?.artist]
-    .map((part) => part?.trim())
+    .map((part) => (part ? decodeHtmlEntities(part).trim() : part))
     .filter((part): part is string => Boolean(part));
   return parts.length > 0 ? parts.join(' · ') : null;
 }

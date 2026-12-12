@@ -426,6 +426,53 @@ export function clearUnreadableIcyStreams() {
   }
 }
 
+const NAMED_ENTITIES: Record<string, string> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  rsquo: '\u2019',
+  lsquo: '\u2018',
+  hellip: '\u2026',
+};
+
+/** HTML entities some stream servers put in titles, as characters. */
+export function decodeHtmlEntities(text: string): string {
+  return text.replace(
+    /&(#x[\da-f]+|#\d+|[a-z]+);/gi,
+    (entity, body: string) => {
+      if (body[0] === '#') {
+        const code = /^#x/i.test(body)
+          ? parseInt(body.slice(2), 16)
+          : Number(body.slice(1));
+        return Number.isFinite(code) && code > 0 && code <= 0x10ffff
+          ? String.fromCodePoint(code)
+          : entity;
+      }
+      return NAMED_ENTITIES[body.toLowerCase()] ?? entity;
+    },
+  );
+}
+
+/** ICY metadata as UTF-8, or Latin-1 from older servers. */
+export function decodeIcyMetadata(bytes: Uint8Array): string {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    return new TextDecoder('latin1').decode(bytes);
+  }
+}
+
+/** The StreamTitle value, apostrophes inside the title kept. */
+export function icyStreamTitle(metaText: string): string | null {
+  const match =
+    /StreamTitle='(.*?)';/s.exec(metaText) ??
+    /StreamTitle='(.*)'/s.exec(metaText);
+  return match?.[1] ? decodeHtmlEntities(match[1]).trim() || null : null;
+}
+
 export async function readIcyStreamTitle(
   streamUrl: string,
   timeoutMs = 4000,
@@ -501,12 +548,8 @@ export async function readIcyStreamTitle(
     }
 
     const metaBytes = buffered.slice(1, 1 + metaLength);
-    const metaText = new TextDecoder('utf-8', { fatal: false }).decode(
-      metaBytes,
-    );
-    const match = /StreamTitle='([^']*)'/.exec(metaText);
     void reader.cancel().catch(() => {});
-    return match ? match[1] : null;
+    return icyStreamTitle(decodeIcyMetadata(metaBytes));
   } catch {
     return null;
   } finally {
