@@ -310,6 +310,7 @@ const DISCOVER_WIDGET_DETAIL_KEYS = {
     'remainingCategoriesBatch31.widgetThisWeekLeastPlayed',
   'new-to-you': 'remainingCategoriesBatch31.widgetNewToYou',
   'latest-tracks': 'remainingCategoriesBatch31.widgetLatestTracks',
+  'latest-dj-sets': 'remainingCategoriesBatch31.widgetLatestDjSets',
   'most-played': 'remainingCategoriesBatch31.widgetMostPlayed',
   loved: 'remainingCategoriesBatch31.widgetLoved',
   'artist-of-the-week': 'remainingCategoriesBatch31.widgetArtistOfTheWeek',

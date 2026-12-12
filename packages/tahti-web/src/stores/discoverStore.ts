@@ -6,6 +6,7 @@ export type DiscoverWidgetId =
   | 'this-week-least-played'
   | 'new-to-you'
   | 'latest-tracks'
+  | 'latest-dj-sets'
   | 'most-played'
   | 'loved'
   | 'artist-of-the-week'
@@ -21,6 +22,7 @@ export const ALL_WIDGET_IDS: DiscoverWidgetId[] = [
   'this-week-least-played',
   'new-to-you',
   'latest-tracks',
+  'latest-dj-sets',
   'most-played',
   'loved',
   'artist-of-the-week',

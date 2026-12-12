@@ -249,6 +249,20 @@ describe('DiscoverView', () => {
     ).not.toBeNull();
   });
 
+  it('has a Latest DJ sets widget that lists only DJ sets', async () => {
+    useDiscoverStore.setState({ enabledWidgets: ['latest-dj-sets'] });
+    const spy = vi.spyOn(discoverApi, 'fetchLatestTracks');
+    const { container } = await renderDiscover('/discover');
+    await waitFor(() =>
+      expect(spy).toHaveBeenCalledWith(
+        expect.objectContaining({ contentTypes: ['DJ_SET'] }),
+      ),
+    );
+    expect(
+      container.querySelector('[data-widget-id="latest-dj-sets"]')?.textContent,
+    ).toContain('Latest DJ sets');
+  });
+
   it('keeps the section tabs on one scrollable row instead of wrapping', async () => {
     const { container } = await renderDiscover('/discover?tab=venues');
     const tablist = container.querySelector('[role="tablist"]');

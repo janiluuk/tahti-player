@@ -71,6 +71,7 @@ import {
 import { RandomTrackGenres } from '../components/discover/RandomTrackGenres';
 import { WidgetCard } from '../components/discover/WidgetCard';
 import {
+  latestWidgetFilters,
   pickRandomTrack,
   TOP_LIST_WIDGET_IDS,
   WIDGET_LABEL_KEYS,
@@ -197,33 +198,9 @@ export function DiscoverView() {
   );
   const tabRowRef = useSelectedTabInView(activeTabIndex);
   const navigate = useNavigate();
-  const {
-    range,
-    past,
-    region,
-    city,
-    venue,
-    q,
-    view,
-    hosted,
-    source,
-    allEvents,
-  } = search;
   const eventsFilters = useMemo(
-    () =>
-      eventsFiltersFromSearch({
-        range,
-        past,
-        region,
-        city,
-        venue,
-        q,
-        view,
-        hosted,
-        source,
-        allEvents,
-      }),
-    [range, past, region, city, venue, q, view, hosted, source, allEvents],
+    () => eventsFiltersFromSearch(search),
+    [search],
   );
 
   const discoverTypeChips = useMemo(
@@ -306,8 +283,11 @@ export function DiscoverView() {
             );
             return { loading: false, error: apiReason(meta), items };
           }
-          case 'latest-tracks': {
-            const { data: items, meta } = await fetchLatestTracks(filters);
+          case 'latest-tracks':
+          case 'latest-dj-sets': {
+            const { data: items, meta } = await fetchLatestTracks(
+              latestWidgetFilters(id, filters),
+            );
             return { loading: false, error: apiReason(meta), items };
           }
           case 'new-to-you': {

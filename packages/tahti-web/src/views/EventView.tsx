@@ -46,6 +46,7 @@ import {
   PageErrorBanner,
   PageLoading,
 } from '../components/PageStates';
+import { useEscapeBack } from '../hooks/useEscapeBack';
 import { cn } from '../lib/cn';
 import { eventSourceLabel, eventSourceSite } from '../lib/eventSource';
 import { facebookEventUrl } from '../lib/facebookEvent';
@@ -214,6 +215,7 @@ function EventFacts({ event }: { event: CalendarEvent }) {
 /** Public page for one published or cancelled event (`/events/$eventId`). */
 export function EventView({ eventId }: { eventId: string }) {
   const { t } = useTranslation('web');
+  useEscapeBack();
   const viewer = useAuthStore((state) => state.user);
   const {
     data: event,

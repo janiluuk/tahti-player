@@ -40,12 +40,15 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.589',
+    version: '0.0.590',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Press Esc on an event or track page to go straight back to the list you opened it from, with your filters still set.',
+          'Add a Latest DJ sets widget to Discover to see the newest mixes and DJ sets artists have uploaded.',
+          'Club nights from Klubitus.org show who plays, and performers on Tahti link to their page.',
           'Event pages show who plays: Tahti artists link to their profile, others to their own site when the organiser added one.',
           'Tahti’s own stations can have an AI DJ between tracks. It talks only about what Tahti knows, the track, the artist, new releases and shows, and the radio card always says AI DJ when it is speaking.',
           'While a station takes requests, Request a song lets you pick a track from its playlist with a short message, and the DJ gives you a shoutout before it plays.',
