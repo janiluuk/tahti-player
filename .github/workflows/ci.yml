@@ -284,11 +284,11 @@ jobs:
 
       - name: Install Playwright Chromium
         if: steps.test.outcome == 'failure' && steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm --filter @tahti-player/tahti-web exec playwright install chromium --with-deps
+        run: sudo find /etc/apt/sources.list.d -name 'microsoft*' -delete && pnpm --filter @tahti-player/tahti-web exec playwright install chromium --with-deps
 
       - name: Install Playwright OS dependencies only
         if: steps.test.outcome == 'failure' && steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm --filter @tahti-player/tahti-web exec playwright install-deps chromium
+        run: sudo find /etc/apt/sources.list.d -name 'microsoft*' -delete && pnpm --filter @tahti-player/tahti-web exec playwright install-deps chromium
 
       # On a pull request the digest lists only what the PR changed: it first
       # fetches the latest finished master run's digest as the baseline
@@ -404,11 +404,11 @@ jobs:
 
       - name: Install Playwright Chromium
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm --filter @tahti-player/storybook exec playwright install chromium --with-deps
+        run: sudo find /etc/apt/sources.list.d -name 'microsoft*' -delete && pnpm --filter @tahti-player/storybook exec playwright install chromium --with-deps
 
       - name: Install Playwright OS dependencies only
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm --filter @tahti-player/storybook exec playwright install-deps chromium
+        run: sudo find /etc/apt/sources.list.d -name 'microsoft*' -delete && pnpm --filter @tahti-player/storybook exec playwright install-deps chromium
 
       - name: Run stories as tests
         run: pnpm --filter @tahti-player/storybook test:plays --group "${{ matrix.group }}/4" --chunk 45 --jobs 1
@@ -496,7 +496,7 @@ jobs:
         uses: ./.github/actions/setup
 
       - name: Install Playwright Chromium
-        run: pnpm --filter @tahti-player/tahti-web exec playwright install chromium --with-deps
+        run: sudo find /etc/apt/sources.list.d -name 'microsoft*' -delete && pnpm --filter @tahti-player/tahti-web exec playwright install chromium --with-deps
 
       - name: Resolve Playwright Chromium path
         run: |
