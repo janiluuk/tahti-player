@@ -17,6 +17,16 @@ export function clampSkipSeconds(value: number): number {
   );
 }
 
+export const CROSSFADE_SECONDS_MAX = 12;
+export const DEFAULT_CROSSFADE_SECONDS = 4;
+
+export function clampCrossfadeSeconds(value: unknown): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return DEFAULT_CROSSFADE_SECONDS;
+  }
+  return Math.min(CROSSFADE_SECONDS_MAX, Math.max(0, Math.round(value)));
+}
+
 export const FULL_PLAYER_TITLE_TRANSITIONS = [
   'fade',
   'slide-up',
@@ -56,6 +66,10 @@ type PlaybackPrefsState = {
   /** How the full-screen player's title animates when the track changes. */
   fullPlayerTitleTransition: FullPlayerTitleTransition;
   setFullPlayerTitleTransition: (value: FullPlayerTitleTransition) => void;
+  /** Seconds two tracks overlap when one ends and the next begins; 0 turns
+   * crossfading off. Skips blend for at most 1.5 s. */
+  crossfadeSeconds: number;
+  setCrossfadeSeconds: (value: number) => void;
 };
 
 export const usePlaybackPrefsStore = create<PlaybackPrefsState>()(
@@ -72,6 +86,9 @@ export const usePlaybackPrefsStore = create<PlaybackPrefsState>()(
       fullPlayerTitleTransition: DEFAULT_FULL_PLAYER_TITLE_TRANSITION,
       setFullPlayerTitleTransition: (value) =>
         set({ fullPlayerTitleTransition: toFullPlayerTitleTransition(value) }),
+      crossfadeSeconds: DEFAULT_CROSSFADE_SECONDS,
+      setCrossfadeSeconds: (value) =>
+        set({ crossfadeSeconds: clampCrossfadeSeconds(value) }),
     }),
     {
       name: 'tahti-playback-prefs',
@@ -82,6 +99,9 @@ export const usePlaybackPrefsStore = create<PlaybackPrefsState>()(
           ...saved,
           fullPlayerTitleTransition: toFullPlayerTitleTransition(
             saved.fullPlayerTitleTransition,
+          ),
+          crossfadeSeconds: clampCrossfadeSeconds(
+            saved.crossfadeSeconds ?? DEFAULT_CROSSFADE_SECONDS,
           ),
         };
       },

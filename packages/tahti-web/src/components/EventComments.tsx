@@ -29,7 +29,6 @@ export function EventComments({
   const [enabled, setEnabled] = useState(false);
   const [body, setBody] = useState('');
   const [posting, setPosting] = useState(false);
-  const [asking, setAsking] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
   const composerRef = useRef<CommentComposerHandle>(null);
@@ -60,9 +59,7 @@ export function EventComments({
       return;
     }
     setPosting(true);
-    const result = await postEventComment(eventId, trimmed, {
-      isQuestion: asking,
-    });
+    const result = await postEventComment(eventId, trimmed);
     setPosting(false);
     if (!result.ok) {
       toast.error(result.error);
@@ -71,7 +68,6 @@ export function EventComments({
     const created = result.data;
     setComments((current) => [...(current ?? []), created]);
     setBody('');
-    setAsking(false);
     toastWithUndo(t('eventComments.commentPosted'), {
       undo: () => deleteComment(created.id),
       undoneMessage: t('eventComments.commentRemoved'),
@@ -144,9 +140,6 @@ export function EventComments({
           onChange={setBody}
           onSubmit={() => void submit()}
           posting={posting}
-          question={
-            isHost ? undefined : { checked: asking, onChange: setAsking }
-          }
           ariaLabel={t('eventComments.writeAria')}
           placeholder={t('eventComments.placeholder')}
           data-testid="event-comments-composer"

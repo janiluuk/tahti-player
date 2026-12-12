@@ -6,6 +6,7 @@ import type { QueueItem } from '@tahti-player/model';
 import { postListenEvent } from '../api/client';
 import { probeRadioStream } from '../api/radio-sources';
 import type { TahtiPlayable } from '../api/types';
+import { useCrossfade } from '../hooks/useCrossfade';
 import { usePauseFade } from '../hooks/usePauseFade';
 import { usePlayerStationNowPlaying } from '../hooks/useStationNowPlaying';
 import { ensureAudioCoreBridge } from '../lib/audioCoreBridge';
@@ -104,6 +105,13 @@ export function AudioEngine() {
     [current],
   );
 
+  const crossfadeLevel = useCrossfade(
+    audioRef,
+    playable,
+    status,
+    elementGeneration,
+  );
+
   useEffect(() => {
     setAudioElement(audioRef.current);
     return () => setAudioElement(null);
@@ -125,10 +133,10 @@ export function AudioEngine() {
     }
     const audio = audioRef.current;
     if (audio) {
-      const level = volume * fadeLevel * pauseFade;
+      const level = volume * fadeLevel * pauseFade * crossfadeLevel;
       audio.volume = gainRef.current ? level : level * Math.min(factor, 1);
     }
-  }, [volume, fadeLevel, pauseFade]);
+  }, [volume, fadeLevel, pauseFade, crossfadeLevel]);
 
   useEffect(() => {
     const audio = audioRef.current;

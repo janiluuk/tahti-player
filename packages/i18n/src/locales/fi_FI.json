@@ -1514,6 +1514,9 @@
       "normalizationDescription": "Tasaa paikallisen kirjaston tiedostojen äänenvoimakkuutta niiden ReplayGain-tunnisteiden tai äänianalyysin mittaaman voimakkuuden perusteella. Albumi säilyttää albumin sisäiset tasoerot. Ei koskaan nosta kappaletta huippunsa yli. Striimejä ja radiota ei muuteta.",
       "skipDuration": "Ohituksen pituus",
       "skipDurationDescription": "Sekuntimäärä, jonka verran siirrytään eteen- tai taaksepäin Shift+←/→ -näppäimillä ja mediapainikkeilla ({{min}}–{{max}}).",
+      "crossfade": "Ristihäivytys",
+      "crossfadeDescription": "Montako sekuntia kappaleen loppu soi päällekkäin seuraavan alun kanssa. Myös ohitus häivyttää hetken. Ei käytössä radiossa, livelähetyksissä eikä pitkissä miksauksissa.",
+      "crossfadeOff": "Pois",
       "output": "Ulostulo",
       "volume": "Äänenvoimakkuus",
       "volumeDescription": "Kappaleiden, radion ja livelähetysten äänenvoimakkuus.",
@@ -8848,7 +8851,7 @@
       "sidePanel": "Tapahtuman toiminnot ja kommentit"
     },
     "eventComments": {
-      "title": "Kommentit",
+      "title": "Keskustelu",
       "emptyTitle": "Ei kommentteja vielä",
       "emptyFirstSignedIn": "Ole ensimmäinen, joka jättää viestin tähän tapahtumaan.",
       "emptyFirstGuest": "Kirjaudu sisään jättääksesi ensimmäisen viestin.",
