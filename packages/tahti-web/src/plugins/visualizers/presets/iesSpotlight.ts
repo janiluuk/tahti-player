@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 
+import { paletteColor } from '../shared';
 import type { PresetScene, VisualizerPreset } from '../types';
 
 const BEAM_COUNT = 5;
@@ -13,7 +14,7 @@ export const iesSpotlightPreset: VisualizerPreset = {
       const beam = new THREE.Mesh(
         new THREE.ConeGeometry(1.2, 6, 48, 1, true),
         new THREE.MeshBasicMaterial({
-          color: index % 2 === 0 ? scheme.accent : scheme.highlight,
+          color: paletteColor(scheme, index),
           transparent: true,
           opacity: 0.12,
           blending: THREE.AdditiveBlending,

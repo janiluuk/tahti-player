@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-import { TAU } from '../shared';
+import { paletteGradient, TAU } from '../shared';
 import type { PresetScene, VisualizerPreset } from '../types';
 
 export const TUNNEL_RING_COUNT = 36;
@@ -20,8 +20,6 @@ export const tunnelFlythroughPreset: VisualizerPreset = {
   description: 'Fly through a glowing tunnel that speeds up with the music.',
   build(scene, scheme): PresetScene {
     const group = new THREE.Group();
-    const accent = new THREE.Color(scheme.accent);
-    const highlight = new THREE.Color(scheme.highlight);
     const geometry = new THREE.TorusGeometry(
       RING_RADIUS,
       0.018,
@@ -30,7 +28,7 @@ export const tunnelFlythroughPreset: VisualizerPreset = {
     );
     const rings = Array.from({ length: TUNNEL_RING_COUNT }, (_, index) => {
       const material = new THREE.MeshBasicMaterial({
-        color: accent.clone().lerp(highlight, (index % 6) / 5),
+        color: paletteGradient(scheme, (index % 6) / 5, new THREE.Color()),
         transparent: true,
         toneMapped: false,
       });

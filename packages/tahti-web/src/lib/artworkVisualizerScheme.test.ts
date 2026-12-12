@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { artworkVisualizerScheme } from './artworkVisualizerScheme';
+import {
+  artworkVisualizerScheme,
+  coverMotion,
+} from './artworkVisualizerScheme';
 
 const CHANNEL_SCHEME = {
   accent: '#22D3EE',
@@ -31,6 +34,7 @@ describe('artworkVisualizerScheme', () => {
       highlight: '#CF70FF',
       palette: ['#0000FF', '#CF70FF'],
       bg: '#09091B',
+      motion: 1.15,
     });
   });
 
@@ -71,5 +75,15 @@ describe('artworkVisualizerScheme', () => {
         ],
       ).accent,
     ).not.toBe(CHANNEL_SCHEME.accent);
+  });
+});
+
+describe('coverMotion', () => {
+  it('slows for dark, muted covers and quickens for bright, vivid ones', () => {
+    expect(coverMotion({ hue: 0, saturation: 0.2, lightness: 0.15 })).toBe(0.7);
+    expect(coverMotion({ hue: 0, saturation: 0.9, lightness: 0.55 })).toBe(
+      1.15,
+    );
+    expect(coverMotion({ hue: 0, saturation: 0.5, lightness: 0.4 })).toBe(1);
   });
 });

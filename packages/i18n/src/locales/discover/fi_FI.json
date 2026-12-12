@@ -183,6 +183,8 @@
   "eventMap": {
     "showVenues": "Näytä tapahtumapaikat",
     "hideVenues": "Piilota tapahtumapaikat",
+    "sideList": "Tapahtumat: {{place}}",
+    "closeSide": "Sulje lista",
     "previewMore_one": "+{{count}} tapahtuma lisää",
     "previewMore_other": "+{{count}} tapahtumaa lisää",
     "label": "Tapahtumakartta",

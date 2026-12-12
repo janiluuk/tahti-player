@@ -5,6 +5,7 @@ type AccentScheme = {
   highlight: string;
   bg?: string;
   palette?: string[];
+  motion?: number;
 };
 
 /** Below this HSL saturation the artwork reads as grey, and a grey accent
@@ -20,8 +21,21 @@ const CHANNEL_MAX = 255;
 const DISTINCT_HUE_DEGREES = 25;
 const BACKGROUND_LIGHTNESS = 0.07;
 const BACKGROUND_SATURATION_MAX = 0.5;
+const CALM_MOTION = 0.7;
+const LIVELY_MOTION = 1.15;
 
-type Hsl = { hue: number; saturation: number; lightness: number };
+/** Dark, muted covers move slower; bright, vivid ones a little faster. */
+export function coverMotion({ saturation, lightness }: Hsl): number {
+  if (lightness < 0.3 && saturation < 0.35) {
+    return CALM_MOTION;
+  }
+  if (lightness > 0.45 && saturation > 0.6) {
+    return LIVELY_MOTION;
+  }
+  return 1;
+}
+
+export type Hsl = { hue: number; saturation: number; lightness: number };
 
 function rgbToHsl([red, green, blue]: Rgb): Hsl {
   const r = red / CHANNEL_MAX;
@@ -144,6 +158,7 @@ export function artworkVisualizerScheme<Scheme extends AccentScheme>(
     accent: accentHex,
     highlight: highlightHex,
     palette,
+    motion: coverMotion(average),
     ...(scheme.bg === undefined
       ? {}
       : {

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-import { createGlowTexture, TAU } from '../shared';
+import { createGlowTexture, schemePalette, TAU } from '../shared';
 import type { PresetScene, VisualizerPreset } from '../types';
 
 const FLARE_COUNT = 18;
@@ -9,13 +9,14 @@ export const lensFlaresPreset: VisualizerPreset = {
   id: 'LENS_FLARES',
   description: 'Cinematic flares timed to peaks.',
   build(scene, scheme): PresetScene {
-    const accentTexture = createGlowTexture(scheme.accent);
-    const highlightTexture = createGlowTexture(scheme.highlight);
+    const textures = schemePalette(scheme).map((color) =>
+      createGlowTexture(color),
+    );
     const group = new THREE.Group();
     const flares = Array.from({ length: FLARE_COUNT }, (_, index) => {
       const sprite = new THREE.Sprite(
         new THREE.SpriteMaterial({
-          map: index % 2 === 0 ? accentTexture : highlightTexture,
+          map: textures[index % textures.length],
           transparent: true,
           opacity: 0.55,
           blending: THREE.AdditiveBlending,

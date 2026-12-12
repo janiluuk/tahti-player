@@ -40,12 +40,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.596',
+    version: '0.0.597',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'When the next track’s cover comes up, the visualizer fades over to its colours instead of jumping, and dark, quiet covers make it move slower while bright ones liven it up.',
+          'On a wide screen, clicking a spot on the events map lists its events right beside the map, so you can keep looking around.',
           'Visualizers pick up every colour of the cover art, not just one, and the scene’s background takes a dark tint of the cover, so the picture and the art feel like one thing.',
           'Tap an event’s banner to see it full screen with the name, time, place and ticket state over it, and tall poster-style banners show whole beside the details instead of being cropped.',
           'Discover stays highlighted while you browse events, so you always know where you are.',

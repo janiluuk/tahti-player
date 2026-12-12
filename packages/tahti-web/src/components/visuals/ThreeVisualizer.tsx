@@ -1,19 +1,12 @@
-import { FC, useEffect, useRef } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 import { readAudioLevel } from '../../lib/audioLevel';
 import { cn } from '../../lib/cn';
 import { startVisibleRenderLoop } from '../../lib/visibleRenderLoop';
 import { visualizerPreset } from '../../plugins/visualizers';
+import type { VisualizerScheme } from '../../plugins/visualizers/types';
 import { usePlayerStore } from '../../stores/playerStore';
-
-type VisualizerScheme = {
-  accent: string;
-  highlight: string;
-  bg: string;
-  text: string;
-  muted: string;
-};
 
 type VisualizerSettings = {
   speed: number;
@@ -39,6 +32,9 @@ const BACKDROP_MAX_PIXEL_RATIO = 1;
 // Channel stages: 30 fps. Ambient backdrop: 15 fps under WebKit software fill.
 const FRAME_INTERVAL_MS = 1000 / 30;
 const BACKDROP_FRAME_INTERVAL_MS = 1000 / 15;
+/** A new cover's colours: the scene fades out, is rebuilt, and fades in. */
+export const SCHEME_FADE_OUT_MS = 350;
+export const SCHEME_FADE_IN_MS = 700;
 
 function disposeScene(scene: THREE.Scene) {
   scene.traverse((object) => {
@@ -77,8 +73,22 @@ export const ThreeVisualizer: FC<ThreeVisualizerProps> = ({
   // tear down and rebuild the whole WebGL context.
   const live = useRef({ analyser, playing, audioReactive });
   live.current = { analyser, playing, audioReactive };
+  const [shown, setShown] = useState({ scheme, artworkUrl });
+  const fading = shown.scheme !== scheme || shown.artworkUrl !== artworkUrl;
 
   useEffect(() => {
+    if (!fading) {
+      return;
+    }
+    const timer = setTimeout(
+      () => setShown({ scheme, artworkUrl }),
+      SCHEME_FADE_OUT_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [fading, scheme, artworkUrl]);
+
+  useEffect(() => {
+    const { scheme, artworkUrl } = shown;
     const canvas = canvasRef.current;
     if (!canvas) {
       return;
@@ -135,7 +145,8 @@ export const ThreeVisualizer: FC<ThreeVisualizerProps> = ({
           );
         }
         timer.update(now);
-        const elapsed = timer.getElapsed() * settings.speed;
+        const elapsed =
+          timer.getElapsed() * settings.speed * (scheme.motion ?? 1);
         const level =
           audioReactive && playing
             ? readAudioLevel(analyser, frequencyData)
@@ -150,7 +161,7 @@ export const ThreeVisualizer: FC<ThreeVisualizerProps> = ({
       disposeScene(scene);
       renderer.dispose();
     };
-  }, [artworkUrl, backdrop, preset, scheme, settings]);
+  }, [backdrop, preset, shown, settings]);
 
   return (
     <div
@@ -163,7 +174,15 @@ export const ThreeVisualizer: FC<ThreeVisualizerProps> = ({
         transition: 'background-color 1s ease',
       }}
     >
-      <canvas ref={canvasRef} className="block h-full w-full" />
+      <canvas
+        ref={canvasRef}
+        className="block h-full w-full"
+        data-fading={fading || undefined}
+        style={{
+          opacity: fading ? 0 : 1,
+          transition: `opacity ${fading ? SCHEME_FADE_OUT_MS : SCHEME_FADE_IN_MS}ms ease`,
+        }}
+      />
     </div>
   );
 };

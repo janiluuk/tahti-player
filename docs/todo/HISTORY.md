@@ -7544,3 +7544,8 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 - Visualizers: `lib/artworkPalette.ts` (median cut + k-means), `useArtworkPalette`, palette/bg in `artworkVisualizerScheme`, five presets spread across the palette, background eases 1 s (visualizer-cover-palette now partial).
 - Event page: banner opens full screen (`EventBanner`, `ImageLightbox` `overlay`) with title, time, place, ticket state; portrait banners (`useImageShape`) show whole beside the info in a two-column grid; board hide-listing is an icon on the share row with a `HelpTip`; ticket badge fixed to show on every event page (user requests).
 - `navigationActive`: `/events*` lights Discover on the sidebar and bottom bar (user request).
+
+## 2026-12-12 — Next 51d: visualizer fades between covers, mood motion, map side list
+
+- `ThreeVisualizer` fades the canvas out (350 ms), rebuilds with the new scheme and fades in (700 ms) when the cover changes; uses the shared `VisualizerScheme` type. `coverMotion` speed from the cover's lightness/saturation. Tunnel, lens flares, spotlights, clouds take the palette (visualizer-cover-palette still partial: a few presets left).
+- Events map: on ≥1280 px a clicked spot's events list beside the map with a close button (`useMediaQuery`, story `ClickedSpotList`) — user request.
