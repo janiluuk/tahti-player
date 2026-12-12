@@ -123,7 +123,9 @@ export function AnnualReportCorrection({
             {revisions.map((revision) => (
               <li key={revision.id} className="text-xs">
                 <span className="font-medium">
-                  Replaced {relativeDate(revision.replacedAt)}
+                  {t('admin:annualReportCorrection.replacedWhen', {
+                    when: relativeDate(revision.replacedAt),
+                  })}
                 </span>
                 {revision.downloadUrl ? (
                   <ExternalLink

@@ -18,7 +18,7 @@ Built from the open checkboxes of the parent todos on 2026-11-30, after 0.0.504.
 ## Image renditions
 
 14. [ ] [Keep originals for re-cropping](image-original-recrop.md) — partial, build.
-15. [ ] [Image renditions: deploy and drain watch](image-renditions-deploy-watch.md) — blocked, ops.
+15. [x] Image renditions: deploy and drain watch — last run left 101 of 200-per-night (2026-12-12, next-50u; folded, next run clears it).
 
 ## 3D visualizers
 

@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.582',
+    version: '0.0.584',
     sections: [
       {
         id: 'listen',
@@ -57,6 +57,9 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Ask an artist something straight from a track, channel or event: tick Question for the artist, and their answer shows right under your comment.',
           'Events listed on Facebook link straight to the Facebook event from their Tahti page, so you can see who else is going.',
           'Artist pages no longer show empty playlists or a technical error about mentions, and their top tracks carry chart badges again.',
+          'An artist’s music, albums, DJ sets and gallery come right after their releases, so you no longer scroll past the bio, shows and news to reach the track list.',
+          'Long comment threads show the first two replies with Show more, so one busy conversation doesn’t push everything else down the page.',
+          'More of the app speaks Finnish: report dialogs, station editing, the visualizer controls and a few other labels that stayed in English.',
         ],
       },
       {
@@ -70,6 +73,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'A new upload shows as processing until its waveform is ready, so a track never appears finished with a blank waveform.',
           'Studio → Fans → Comments & questions gathers what listeners wrote on your tracks, channel and events, unanswered questions first, and you can reply in the thread from there.',
           'Nobody can put your artist name on their own track: a release can only carry another Tahti artist’s name when it credits them by profile.',
+          'Releases can’t be sent to streaming stores under the name of an artist who was on Tahti first, so nobody can put out music as you.',
         ],
       },
       {

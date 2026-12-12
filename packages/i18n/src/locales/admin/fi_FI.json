@@ -1090,7 +1090,8 @@
     "cancel": "Peruuta",
     "download": "Lataa",
     "whatDoesTheCorrectionChange": "Mitä korjaus muuttaa?",
-    "theReportIsRegeneratedFrom": "Raportti luodaan uudelleen tämän päivän tiedoista. Korvattu versio säilytetään tämän merkinnän kanssa."
+    "theReportIsRegeneratedFrom": "Raportti luodaan uudelleen tämän päivän tiedoista. Korvattu versio säilytetään tämän merkinnän kanssa.",
+    "replacedWhen": "Korvattu {{when}}"
   },
   "electionsAdminPanel": {
     "callElection": "Järjestä vaali",

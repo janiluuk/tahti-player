@@ -96,7 +96,9 @@ export function ReportButton({
         </Tooltip>
       ) : null}
       <Dialog.Root isOpen={open} onClose={close} className="max-w-md">
-        <Dialog.Title>Report {label}</Dialog.Title>
+        <Dialog.Title>
+          {t('reportButtonLabels.reportLabel', { label })}
+        </Dialog.Title>
         <Dialog.Description>
           {t('reportButton.reportsGoToTheTahti')}
         </Dialog.Description>
