@@ -3,15 +3,15 @@ import { CalendarDaysIcon, MapPinIcon, TicketIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Badge, ExternalLink, MediaArtwork } from '@tahti-player/ui';
+import { Badge, ExternalLink } from '@tahti-player/ui';
 
 import type { ArtistEvent } from '../../api/events';
 import {
   formatScheduleClock,
   formatScheduleWindow,
 } from '../../lib/scheduleTime';
+import { EventArtwork } from './EventArtwork';
 import { useRememberEventRow } from './EventBrowseRow';
-import { EventImageLoading } from './EventImageLoading';
 import { EventParticipantChips } from './EventParticipantChips';
 import { EventStatusBadge } from './EventStatusBadge';
 import { EventTicketBadge } from './EventTicketBadge';
@@ -68,13 +68,10 @@ export function EventCard({
       data-testid="event-card"
       className="border-border bg-background flex gap-3 rounded-lg border p-3 text-sm"
     >
-      <MediaArtwork
+      <EventArtwork
         src={event.imageUrl}
-        alt=""
         seed={event.id}
-        size="thumb"
         className="size-20 shrink-0 rounded-md"
-        loadingPlaceholder={<EventImageLoading />}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <div className="flex flex-wrap items-center gap-2">

@@ -351,6 +351,7 @@ export function EventView({ eventId }: { eventId: string }) {
           event={event}
           shape={bannerShape}
           className={portrait ? 'lg:col-start-2 lg:row-start-1' : undefined}
+          footer={portrait ? undefined : <EventFacts event={event} />}
         >
           {neighbours ? (
             <EventBrowseNav neighbours={neighbours} onGo={go} overlay />
@@ -377,7 +378,7 @@ export function EventView({ eventId }: { eventId: string }) {
                 onRetry={retry}
               />
             ) : null}
-            <EventFacts event={event} />
+            {portrait ? <EventFacts event={event} /> : null}
             {viewer && viewer.username === event.artistUsername ? (
               <div className="flex justify-end">
                 <ButtonLink
