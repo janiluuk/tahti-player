@@ -11,7 +11,7 @@ Code shipped in one tahti-org PR and one tahti-player PR (branch `feat/next-50r`
 
 ## Left
 
-1. [x] (next-50u: all 92 yaniho CDN covers have `.w384.webp`) Ops: confirm `image-renditions-backfill` drains (`remaining` → 0) after tahti-org#1230 deploys.
+1. [x] (next-50u: all 92 yaniho CDN covers have `.w384.webp`; worker log: last run `remaining` 101, cleared by the next 200-per-night run) Ops: confirm `image-renditions-backfill` drains (`remaining` → 0) after tahti-org#1230 deploys.
 2. [ ] Ops: `EVENT_RETENTION_APPLY=1` after a dry run shows sane counts.
 3. [ ] Ops (carried): grafana.tahti.live 502; DKIM CNAMEs `mailo`/`k1` point at the apex; MinIO CORS assert needs `mc`; `MINIO_PUBLIC_COLLECTION_COVERS=1` + `migrate:public-collection-covers --apply`.
 4. [ ] Carried: `storybook-play-census-ci` (GuidelinesBanner "Arrives After First Paint" flaked on #2324), `i18n-fi-parity`, `bundle-budget-remeasure`, auth cookie-session drop (`auth-refresh-tokens.md`).

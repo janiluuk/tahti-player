@@ -7,7 +7,7 @@ Partial leftovers after 50r/50s/50t, both repos. Player `feat/next-50u`, org `fe
 ## Done
 
 1. API allowlist: 13 AI DJ / reports entries removed; the 2026-12-08-2 tahti-org release serves them (875 paths served, 2 exceptions left).
-2. Image renditions drained (92/92 `.w384.webp` on yaniho); two leaves folded.
+2. Image renditions: 92/92 `.w384.webp` on yaniho; worker log shows the last run left `remaining` 101 (200 per night), so it clears on the next run; two leaves folded.
 3. Release-track waveforms live on Hollow Bell; leaf folded.
 4. Smart-link full-width layout live; leaf folded.
 5. Embed tracks: hearthis player loads on the track page (`/t/<id>`), API carries `embedProvider`/`embedUri`.
@@ -22,7 +22,7 @@ Partial leftovers after 50r/50s/50t, both repos. Player `feat/next-50u`, org `fe
 
 ## Left
 
-1. [ ] Ops: CDN `Cache-Control` on the production openresty edge (`ops/cdn-cache-control.md`); ssh to pi4 was not allowed from the agent.
+1. [ ] Ops: CDN `Cache-Control` on the production edge: `cdn.tahti.live` is Nginx Proxy Manager host 51 on pi4 (`/data/nginx/proxy_host/51.conf`, one `location /`, no Cache-Control). Add the `ops/cdn-cache-control.md` image rule as the host's advanced config; needs the user's go-ahead.
 2. [ ] Ops: worker log for the daily events import (newest publish 2026-12-06).
 3. [ ] Signed-in live checks (Devices place, listener world map, Fans chat, event post with banner): the agent doesn't sign in with passwords on production.
 4. [ ] Carried: Facebook Pages list + token, yaniho write token, board impersonation turnaround target, `ops` list in next-50r.
