@@ -40,4 +40,60 @@ describe('AudioEngine fade level', () => {
     expect(audio.volume).toBeCloseTo(0.8);
     expect(usePlayerStore.getState().volume).toBe(0.8);
   });
+
+  it('fades out before pausing and fades back in on resume', async () => {
+    vi.useFakeTimers();
+    const pause = vi.mocked(HTMLMediaElement.prototype.pause);
+    const { container } = render(<AudioEngine />);
+    const audio = container.querySelector('audio') as HTMLAudioElement;
+    Object.defineProperty(audio, 'paused', {
+      configurable: true,
+      value: false,
+    });
+
+    act(() => usePlayerStore.setState({ status: 'paused' }));
+    expect(pause).not.toHaveBeenCalled();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(150);
+    });
+    expect(audio.volume).toBeGreaterThan(0);
+    expect(audio.volume).toBeLessThan(0.8);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(400);
+    });
+    expect(pause).toHaveBeenCalledTimes(1);
+    expect(audio.volume).toBe(0);
+
+    Object.defineProperty(audio, 'paused', { configurable: true, value: true });
+    act(() => usePlayerStore.setState({ status: 'playing' }));
+    expect(audio.volume).toBe(0);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(700);
+    });
+    expect(audio.volume).toBeCloseTo(0.8);
+    vi.useRealTimers();
+  });
+
+  it('turns a pause fade around when play is pressed again', async () => {
+    vi.useFakeTimers();
+    const pause = vi.mocked(HTMLMediaElement.prototype.pause);
+    const { container } = render(<AudioEngine />);
+    const audio = container.querySelector('audio') as HTMLAudioElement;
+    Object.defineProperty(audio, 'paused', {
+      configurable: true,
+      value: false,
+    });
+
+    act(() => usePlayerStore.setState({ status: 'paused' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100);
+    });
+    act(() => usePlayerStore.setState({ status: 'playing' }));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(800);
+    });
+    expect(pause).not.toHaveBeenCalled();
+    expect(audio.volume).toBeCloseTo(0.8);
+    vi.useRealTimers();
+  });
 });

@@ -6,6 +6,7 @@ import type { QueueItem } from '@tahti-player/model';
 import { postListenEvent } from '../api/client';
 import { probeRadioStream } from '../api/radio-sources';
 import type { TahtiPlayable } from '../api/types';
+import { usePauseFade } from '../hooks/usePauseFade';
 import { usePlayerStationNowPlaying } from '../hooks/useStationNowPlaying';
 import { ensureAudioCoreBridge } from '../lib/audioCoreBridge';
 import {
@@ -67,6 +68,7 @@ export function AudioEngine() {
   const volume = usePlayerStore((s) => s.volume);
   const muted = usePlayerStore((s) => s.muted);
   const fadeLevel = usePlayerStore((s) => s.fadeLevel);
+  const [pauseFade, setPauseFade] = useState(1);
   const seekTarget = usePlayerStore((s) => s.seekTarget);
   const pendingSeekRef = useRef<{ id: string | null; at: number } | null>(null);
   const reloadNonce = usePlayerStore((s) => s.reloadNonce);
@@ -123,10 +125,10 @@ export function AudioEngine() {
     }
     const audio = audioRef.current;
     if (audio) {
-      const level = volume * fadeLevel;
+      const level = volume * fadeLevel * pauseFade;
       audio.volume = gainRef.current ? level : level * Math.min(factor, 1);
     }
-  }, [volume, fadeLevel]);
+  }, [volume, fadeLevel, pauseFade]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -600,18 +602,7 @@ export function AudioEngine() {
     elementGeneration,
   ]);
 
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) {
-      return;
-    }
-    if (status === 'playing' && audio.paused) {
-      void audio.play().catch(() => undefined);
-    }
-    if (status === 'paused' && !audio.paused) {
-      audio.pause();
-    }
-  }, [status]);
+  usePauseFade(audioRef, status, setPauseFade);
 
   useEffect(() => {
     const audio = audioRef.current;
