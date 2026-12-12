@@ -128,7 +128,7 @@ export function EventMap<T extends CalendarEvent>({
     }
     if (groups.length > 0 && !selectedKey) {
       const bounds = L.latLngBounds(groups.map((group) => group.at));
-      current.fitBounds(bounds.pad(0.3), { maxZoom: 11 });
+      current.fitBounds(bounds.pad(0.3), { maxZoom: 11, animate: false });
     }
   }, [groups, selected?.key, selectedKey, keepPreview, closePreviewSoon]);
 
