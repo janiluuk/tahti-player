@@ -7494,3 +7494,10 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 
 - tahti-org#1239: `ArtistEvent.latitude/longitude`; Linked Events `location.position`, Klubitus page map point, Konekellari geocoded via Nominatim (reuses earlier listings at the same place, 20 lookups a run). DTO `position` = event point, else venue point. Live run placed 193 of 194 imports.
 - tahti-player#2338: `groupEventsByPlace` groups by venue (4-decimal point) when `position` is set, town otherwise; map buttons limited to the 12 busiest places (+ the picked one), venue buttons zoom to 15. Story `VenuesWithPositions`.
+
+## 2026-12-12 — Next 50v: clear filters, guided look at sign-up, event import env
+
+- Events list: clear-filters icon button (`discover-events-clear-filters`) shows while any filter is set; `clear()` also resets Past.
+- Sign-up confirmation: `SignupThemeGuide` (light/dark, then Gruvbox, Tahti Blue, Nuclear Green, Dracula, Nord, Cotton Candy applied live); colour tiles shared via `lib/appearanceOptions.tsx`.
+- tahti-org: event-import settings were never passed to containers (`x-app-env`); now are, plus `FACEBOOK_PAGE_TOKENS` per Page.
+- Production: positions migration live, manual import filled 191/195 upcoming event positions; no test content on the front page (beta-content-cleanup folded).
