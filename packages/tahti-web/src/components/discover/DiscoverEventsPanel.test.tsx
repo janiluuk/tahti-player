@@ -266,11 +266,27 @@ describe('DiscoverEventsPanel', () => {
     expect(
       await screen.findByText('No events match these filters'),
     ).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
+    fireEvent.click(
+      screen.getAllByRole('button', { name: 'Clear filters' }).at(-1)!,
+    );
     expect(cardTitles()).toEqual(['Rooftop closing set']);
     expect(
       screen.getByRole('searchbox', { name: 'Search events' }),
     ).toHaveValue('');
+  });
+
+  it('shows a clear-filters button only while the listener has set filters', async () => {
+    serve([rooftop, garage, club]);
+    await renderPanel();
+    await screen.findByText('Rooftop closing set');
+    const all = cardTitles();
+    expect(screen.queryByTestId('discover-events-clear-filters')).toBeNull();
+    await openMoreFilters();
+    await choose('City', 'Helsinki');
+    expect(cardTitles()).toEqual(['Club night', 'Rooftop closing set']);
+    fireEvent.click(screen.getByTestId('discover-events-clear-filters'));
+    expect(cardTitles()).toEqual(all);
+    expect(screen.queryByTestId('discover-events-clear-filters')).toBeNull();
   });
 
   it('switches to the calendar with the same filtered events', async () => {

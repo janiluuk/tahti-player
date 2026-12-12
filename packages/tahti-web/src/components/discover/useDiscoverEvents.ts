@@ -182,6 +182,7 @@ export function useDiscoverEvents(
         hosted: 'all',
         source: '',
         musicOnly: true,
+        past: false,
       });
     },
   };
