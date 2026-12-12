@@ -11,7 +11,7 @@ separately: Discover → Events filters (#2340).
 2. Studio home: the setup checklist goes away once profile and first track are done; going live stays on the header's Go live button.
 3. Discover → Events: Include non-music events, Region and Calendar filters were written to the URL but never read back (#2340, 0.0.588).
 4. Production: tahti-org#1241 (event position in the response schema) merged; map pins show real venues once deployed.
-5. New todo: [full-view-esc-back.md](full-view-esc-back.md).
+5. New todo: Esc on full views returns to the listing (built in 50x).
 
 ## Left
 
