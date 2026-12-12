@@ -46,7 +46,7 @@ import {
   PageLoading,
 } from '../components/PageStates';
 import { cn } from '../lib/cn';
-import { eventSourceLabel } from '../lib/eventSource';
+import { eventSourceLabel, eventSourceSite } from '../lib/eventSource';
 import { facebookEventUrl } from '../lib/facebookEvent';
 import { formatScheduleWindow } from '../lib/scheduleTime';
 import { apiResult, useSnapshotFetch } from '../lib/useSnapshotFetch';
@@ -262,6 +262,7 @@ export function EventView({ eventId }: { eventId: string }) {
   }
 
   const sourceLabel = eventSourceLabel(event.importedFrom);
+  const sourceSite = eventSourceSite(event.importedFrom);
   const facebookLink = facebookEventUrl(event.eventUrl);
   const backdrop = (
     <EventBannerBackdrop
@@ -380,7 +381,9 @@ export function EventView({ eventId }: { eventId: string }) {
                     href={event.eventUrl}
                     className="text-primary-strong"
                   >
-                    {t('eventSource.organiserPage')}
+                    {sourceSite
+                      ? t('eventSource.openOn', { site: sourceSite })
+                      : t('eventSource.organiserPage')}
                   </ExternalLink>
                 </>
               ) : null}

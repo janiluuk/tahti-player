@@ -28,6 +28,20 @@ Prod run 2026-12-04 (folded `events-import-prod-run.md`): 109 imported
 (Helsinki 85, Espoo 17, Vantaa 4, Espoo events API 3), 70 folded, 423 skipped;
 published artist events 12 → 521.
 
+## 15+ filter and club sources (2026-12-12, tahti-org#1238)
+
+- Linked Events `audience` / `audience_max_age` now count: child/family/school
+  audiences and age caps under 15 are dropped; children's words match inside
+  Finnish compounds.
+- Konekellari (public `wp-json/konekellari/v1/events`) and Klubitus.org (week +
+  event pages) import daily as `konekellari` / `klubitus`; web labels them and
+  links "See it on Konekellari / Klubitus".
+- Facebook Pages importer is still off until `FACEBOOK_EVENT_PAGES` +
+  `FACEBOOK_GRAPH_TOKEN` are set; Facebook groups can't be read (Graph API
+  dropped group access in 2024).
+- No open API found for Turku (Linked Events host gone), Tampere (eventz.today)
+  or Oulu / Jyväskylä.
+
 ## Clutter filter (2026-12-08, tahti-org#1236)
 
 Helsinki listings were full of baby, children and community programme. The

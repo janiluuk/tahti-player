@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.585',
+    version: '0.0.586',
     sections: [
       {
         id: 'listen',
@@ -62,6 +62,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'An artist’s music, albums, DJ sets and gallery come right after their releases, so you no longer scroll past the bio, shows and news to reach the track list.',
           'Long comment threads show the first two replies with Show more, so one busy conversation doesn’t push everything else down the page.',
           'More of the app speaks Finnish: report dialogs, station editing, the visualizer controls and a few other labels that stayed in English.',
+          'Discover → Events now lists club nights from Konekellari and Klubitus.org all over Finland, each with a link to its page there, and the city calendars only bring in shows for listeners 15 and over, so children’s concerts and family sing-alongs stay out.',
           'Tahti Radio sits in the Stations row with the other stations, the radio card names the station you are listening to instead of saying “On another station”, and one Add station button finds a station in the directory or adds one by its address.',
         ],
       },
