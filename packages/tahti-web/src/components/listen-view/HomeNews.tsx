@@ -2,7 +2,13 @@ import { ArrowRightIcon } from 'lucide-react';
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { ButtonLink, StoryCard, StoryRow } from '@tahti-player/ui';
+import {
+  Button,
+  ButtonLink,
+  ImageReveal,
+  StoryCard,
+  StoryRow,
+} from '@tahti-player/ui';
 
 import { fetchAnnouncements } from '../../api/client';
 import { isForceMock } from '../../api/mode';
@@ -18,6 +24,41 @@ const PlatformNewsDialog = lazy(() =>
     default: m.PlatformNewsDialog,
   })),
 );
+
+const NEWS_THUMBNAIL_FALLBACK = '/news-opening.svg';
+
+/** The post's picture, or the news artwork when it has none or it fails to
+ * load, the same picture the news page shows. */
+function NewsThumbnail({
+  imageUrl,
+  openLabel,
+  onOpen,
+}: {
+  imageUrl: string | null | undefined;
+  openLabel: string;
+  onOpen: () => void;
+}) {
+  const [failed, setFailed] = useState(false);
+  const src = !failed && imageUrl ? imageUrl : NEWS_THUMBNAIL_FALLBACK;
+  return (
+    <Button
+      variant="plain"
+      size="flexible"
+      className="block h-full w-full rounded-none active:scale-100"
+      aria-label={openLabel}
+      onClick={onOpen}
+    >
+      <ImageReveal
+        key={src}
+        src={src}
+        alt=""
+        className="h-full w-full"
+        imgClassName="h-full w-full object-cover"
+        onError={failed ? undefined : () => setFailed(true)}
+      />
+    </Button>
+  );
+}
 
 /** The latest Tahti news posts on Discover, linking to /news. */
 export function HomeNews({ limit = 3 }: { limit?: number }) {
@@ -101,7 +142,13 @@ export function HomeNews({ limit = 3 }: { limit?: number }) {
             key={post.id}
             index={index}
             data-testid="news-story"
-            imageSrc={post.imageUrl || '/news-opening.svg'}
+            media={
+              <NewsThumbnail
+                imageUrl={post.imageUrl}
+                openLabel={t('feedStory.readTitle', { title: post.headline })}
+                onOpen={() => setSelected(post)}
+              />
+            }
             artworkSeed={post.id}
             kind={t('feedStory.news')}
             date={storyDate(post.publishedAt)}

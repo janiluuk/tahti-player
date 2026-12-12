@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -85,6 +85,31 @@ describe('HomeNews', () => {
     expect(await screen.findByText('No news yet')).toBeVisible();
     expect(screen.getByText('News')).toBeVisible();
   });
+});
+
+it('falls back to the news artwork when the post picture fails, as the news page does', async () => {
+  vi.spyOn(client, 'fetchAnnouncements').mockResolvedValue({
+    data: [
+      {
+        ...post('broken', 'Picture is a web page', '2026-10-30T08:00:00.000Z'),
+        imageUrl: 'https://tahti.live/not-an-image.jpg',
+      },
+    ],
+    meta: { source: 'api' },
+  });
+  const { container } = await renderWithRouter(<HomeNews />);
+  const picture = await waitFor(() => {
+    const img = container.querySelector('img[src$="not-an-image.jpg"]');
+    expect(img).not.toBeNull();
+    return img as HTMLImageElement;
+  });
+  fireEvent.error(picture);
+  await waitFor(() =>
+    expect(container.querySelector('img')).toHaveAttribute(
+      'src',
+      '/news-opening.svg',
+    ),
+  );
 });
 
 it('opens the selected article in a modal with artwork and publication date', async () => {
