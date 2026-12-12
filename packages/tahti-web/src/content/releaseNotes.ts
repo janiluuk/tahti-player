@@ -58,6 +58,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Tracks blend into each other: the next one starts a few seconds before the current one ends and the two overlap, and skipping fades over for a moment instead of cutting. Set how long, or turn it off, in Settings → Playback → Queue.',
           'Event pages lead with a big banner above the details, so you see what the night looks like first.',
           'On a wide screen an event’s picture and its details fit on one screen, with the details over the picture, and event pictures show whole on a soft backdrop instead of being cropped.',
+          'Discover’s news shows the same picture as the news page, and a post whose picture will not load shows the Tahti news artwork instead of a random one.',
           'Comments on an event page are a discussion about the event, for anyone going or thinking about it.',
           'Latest tracks on Discover is just tracks; DJ sets stay in their own Latest DJ sets widget.',
           'Gigs and club nights sold on Biletti.fi now show up in Events, and every event says whether tickets are on sale, sold out or when sales open, so you know before you click through.',
