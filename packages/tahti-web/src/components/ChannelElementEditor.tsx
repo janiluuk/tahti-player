@@ -163,7 +163,11 @@ export function ChannelElementEditor({
           </div>
         </div>
         <div className="border-primary bg-primary/10 rounded-md border-l-4 p-3">
-          <p className="text-sm font-semibold">Editing {selectedMeta.label}</p>
+          <p className="text-sm font-semibold">
+            {t('channelElementEditor.editingLabel', {
+              label: selectedMeta.label,
+            })}
+          </p>
           <p className="text-foreground-secondary mt-1 text-xs">
             {selectedMeta.hint}
           </p>

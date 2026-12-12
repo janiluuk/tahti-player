@@ -48,7 +48,6 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | ------- | ---- | -------- |
 | blocked | [waveform-real-playback-check.md](waveform-real-playback-check.md) | Check played colour, bar width and contrast on a real playing track (needs a device) |
 | partial | [image-original-recrop.md](image-original-recrop.md) | Originals + Re-crop on every Studio image field incl. posts (#2246); nightly cleanup; left: staging CORS / browser Re-crop assert |
-| blocked | [image-renditions-deploy-watch.md](image-renditions-deploy-watch.md) | Merged (#1161, #1204); left: read `remaining` in the vimage worker log (needs server access) |
 | open    | [visualizer-new-presets-pick.md](visualizer-new-presets-pick.md) | Choose 3-4 presets that look clearly different |
 | blocked | [visualizer-first-new-preset.md](visualizer-first-new-preset.md) | One preset end to end: `index.ts` + `meta.ts` entry, reduced motion, test, story |
 | blocked | [visualizer-phone-frame-time.md](visualizer-phone-frame-time.md) | Measure before shipping any new preset |
@@ -71,8 +70,6 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [artist-identity-protection.md](artist-identity-protection.md) | Gaps vs the streaming-broken video: Spotify link ownership proof, DSP delivery consent for featured artists, artistName impersonation, account-change emails, report turnaround (tahti-org) |
 | blocked | [studio-unified-header.md](studio-unified-header.md) | Studio still shows tabs above its page titles; Listen, Discover and Library use title-then-tabs; needs a design call (see leaf) |
 | open    | [home-hetzner-failover.md](home-hetzner-failover.md) | SPA keeps cdn.tahti.live URLs across home↔Hetzner DNS flip; blocked on org HEL1 + MinIO Phase 0–4 |
-| partial | [waveform-release-peaks-backfill.md](waveform-release-peaks-backfill.md) | Release-track peaks backfilled on prod (240 rows, incl. Minh Nguyen); API fix tahti-org#1225 merged; left: deploy and check the release page |
-| partial | [smartlink-fullwidth-layouts.md](smartlink-fullwidth-layouts.md) | /r full-width + beta layout rotation in tree (0.0.554); left: deploy + Hollow Bell check |
 | partial | [selects-rotation-variety.md](selects-rotation-variety.md) | #1160/#1166 live on prod (2026-12-07); left: admin "Fill rotation → Replace" |
 | partial | [perf-ux-audit-2026-12.md](perf-ux-audit-2026-12.md) | Small default covers and radio logos, lazy track-table images, Library tabs lazy, lighter idle prefetch, one /auth/me, longer static cache (0.0.520); dropped broken radio programmingUrl (0.0.527); flagged: API and CDN cache headers, presigned covers, 99 KB profile JSON, unwired top-list ranks and admin languages, en catalog split, motion measure, hls prefetch, home DOM size |
 | partial | [ui-performance-audit.md](ui-performance-audit.md) | Screen-sized backdrops, still mode without GPU, no per-tick table re-render (0.0.475, 10-13 → 60 fps in software mode); shared matchMedia cache (0.0.485), event banner still path + live frame monitor (0.0.487); event page 60 fps without GPU; left: Firefox on a real software-WebGL machine |
@@ -87,6 +84,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [next-50r-batch-2026-12.md](next-50r-batch-2026-12.md) | Next 50r (2026-12-07): sign-in place check, org route tests, CSV safety, comments + questions inbox; ops leftovers listed |
 | partial | [next-50t-batch-2026-12.md](next-50t-batch-2026-12.md) | Next 50t (2026-12-07): AI DJ v1, reports status + impersonation, Spotify link ownership, artist replies on track pages; left: org release + allowlist cleanup, LocalAI from vimage |
 | partial | [next-50s-batch-2026-12.md](next-50s-batch-2026-12.md) | Next 50s (2026-12-07): payout emails, artist-name claim, Facebook Page events, artist protection in Help + READMEs |
+| partial | [next-50u-batch-2026-12.md](next-50u-batch-2026-12.md) | Next 50u (2026-12-12): allowlist cleanup, live checks folded 4 leaves, thread folding, artist tabs up, Finnish labels, distribution name guard; left: ops list |
 | partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Playlist imports incl. Rekordbox master.db + virtualized facets shipped; left: release scroll check on hardware |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
 | partial | [events-import-daily.md](events-import-daily.md) | Importer shipped; prod extract 12→521 published (2026-12-04); clutter filter (baby / kids / care-home / community) shipped 2026-12-08; left: nightly leftover fill + spot-check of clutter removal |
@@ -101,7 +99,6 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [admin-overview-stats-and-grafana.md](admin-overview-stats-and-grafana.md) | Stats on top, slow calls cached (tahti-org#1128), Grafana embed unblocked in tahti-web CSP (0.0.442); Grafana `root_url` set on vimage6 (2026-11-23); left: live check of the embed after the 0.0.442 deploy |
 | partial | [google-facebook-login.md](google-facebook-login.md) | Google/Facebook sign-in built (web + tahti-org#1124, #1125); left: provider apps, server secrets, deploy, live check |
 | partial | [navigation-performance.md](navigation-performance.md) | Snapshots/GET cache/shell cuts done; remount assert in `useSnapshotFetch.test`; left: real-browser check vs live API |
-| partial | [server-image-renditions.md](server-image-renditions.md) | WebP copies, backfill, sized copies in web, presigned 640 copies everywhere incl. groups and audience (2026-12-02); left: push/merge org branch, watch backfill drain |
 | partial | [backdrop-video-renditions.md](backdrop-video-renditions.md) | Background video copies for channel, collection and sound videos, nightly cleanup of unused copies, 5 WebGL effects; left: device check, decision on deleting replaced originals |
 | partial | [storybook-play-runner-disconnect.md](storybook-play-runner-disconnect.md) | Chunked plays stay; CI now 4 groups / chunk 45 (2026-12-07); census found no socket leak |
 | open | [e2e-coverage-gap.md](e2e-coverage-gap.md) | Journeys for admin themes, Vendors, Map, artist Listen order and Radio slots (2026-12-02); left: collection player placement (product decision) |

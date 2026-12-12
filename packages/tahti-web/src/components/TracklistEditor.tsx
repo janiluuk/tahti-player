@@ -409,7 +409,9 @@ export const TracklistEditor: FC<Props> = ({
                     onClick={() => updateSelectedTime(playhead)}
                   >
                     <MapPinPlusIcon size={16} aria-hidden className="mr-1.5" />{' '}
-                    Place selected at {formatTime(playhead)}
+                    {t('tracklistEditor.placeSelectedAt', {
+                      time: formatTime(playhead),
+                    })}
                   </Button>
                   <Button
                     size="sm"

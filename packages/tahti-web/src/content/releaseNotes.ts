@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.583',
+    version: '0.0.584',
     sections: [
       {
         id: 'listen',
@@ -59,6 +59,9 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Artist pages no longer show empty playlists or a technical error about mentions, and their top tracks carry chart badges again.',
           'Discover → Events lists gigs and concerts again: baby and children’s sessions, playpark programme, care-home sing-alongs and courses from the city calendars are gone, and listings imported earlier are cleared out.',
           'Music that lives on other sites, like hearthis or SoundCloud, sits under On other sites on artist and channel pages, a name that says what it is instead of calling it embeds.',
+          'An artist’s music, albums, DJ sets and gallery come right after their releases, so you no longer scroll past the bio, shows and news to reach the track list.',
+          'Long comment threads show the first two replies with Show more, so one busy conversation doesn’t push everything else down the page.',
+          'More of the app speaks Finnish: report dialogs, station editing, the visualizer controls and a few other labels that stayed in English.',
         ],
       },
       {
@@ -72,6 +75,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'A new upload shows as processing until its waveform is ready, so a track never appears finished with a blank waveform.',
           'Studio → Fans → Comments & questions gathers what listeners wrote on your tracks, channel and events, unanswered questions first, and you can reply in the thread from there.',
           'Nobody can put your artist name on their own track: a release can only carry another Tahti artist’s name when it credits them by profile.',
+          'Releases can’t be sent to streaming stores under the name of an artist who was on Tahti first, so nobody can put out music as you.',
         ],
       },
       {

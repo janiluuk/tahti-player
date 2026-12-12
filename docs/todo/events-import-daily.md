@@ -50,3 +50,9 @@ is present.
   Dry hint (no prod): `pnpm tahti-ops check events-import --dry-run`.
 - [~] Facebook (next-50s): `import-facebook-page-events` runs with the city import and reads upcoming events of the Pages in `FACEBOOK_EVENT_PAGES` via the Graph API (`FACEBOOK_GRAPH_TOKEN`, a Page token from someone who manages them); off until both are set. Event pages link the Facebook event. Facebook **groups** (e.g. "Techno tapahtumat Suomessa") have no API and refuse anonymous fetches; reading them would need a personal login, which is out. Left: the user's list of Pages, a Page token, then a dry run.
 - [ ] Optional follow-on sources (other city APIs, promoter feeds) — new slice.
+
+## Spot-check 2026-12-12 (next-50u)
+
+- Production: 310 published events 12 Dec–9 Jan (302 with an image): Helsinki 240, Espoo events 43, Espoo 24, Vantaa 7. Newest `publishedAt` is 2026-12-06 10:54.
+- A fresh run of the importer against an empty database (same code as `main`) finds 206 qualifying events, 148 in the same window, so production is not short of events.
+- Ops: read the worker log line `import-helsinki-music-events` for the last few days to confirm the 03:35 run still fires; nothing new published in six days could also just mean the cities added nothing that passes the filters.

@@ -11,14 +11,14 @@ Code shipped in one tahti-org PR and one tahti-player PR (branch `feat/next-50r`
 
 ## Left
 
-1. [ ] Ops: confirm `image-renditions-backfill` drains (`remaining` → 0) after tahti-org#1230 deploys.
+1. [x] (next-50u: all 92 yaniho CDN covers have `.w384.webp`; worker log: last run `remaining` 101, cleared by the next 200-per-night run) Ops: confirm `image-renditions-backfill` drains (`remaining` → 0) after tahti-org#1230 deploys.
 2. [ ] Ops: `EVENT_RETENTION_APPLY=1` after a dry run shows sane counts.
 3. [ ] Ops (carried): grafana.tahti.live 502; DKIM CNAMEs `mailo`/`k1` point at the apex; MinIO CORS assert needs `mc`; `MINIO_PUBLIC_COLLECTION_COVERS=1` + `migrate:public-collection-covers --apply`.
 4. [ ] Carried: `storybook-play-census-ci` (GuidelinesBanner "Arrives After First Paint" flaked on #2324), `i18n-fi-parity`, `bundle-budget-remeasure`, auth cookie-session drop (`auth-refresh-tokens.md`).
-5. [ ] Comments: a per-thread reply count on track rows (artist replies from the track page shipped in next-50t).
+5. [x] (next-50u: threads over two replies fold behind Show N more replies) Comments: a per-thread reply count on track rows (artist replies from the track page shipped in next-50t).
 7. [ ] Yaniho artist page audit (2026-12-07, signed out, 1440 and 390 wide). Fixed here: visitors no longer see the raw mentions error or 0-item playlists; card subtitles translated; org restores `GET /api/top-lists/ranks` (removed in tahti-org#1198 while web still called it, 404 on every artist page). DJ sets split from Tracks via tahti-player#2326. Left:
-   - Deploy web: prod still predates #2323 (flat waveforms on every row) and #2326 (sets mixed into Tracks, "Show 235 more tracks").
-   - Section tabs (Stage, Albums, DJ sets, Gallery) sit below every section, near the bottom of a ~10,000 px page; ties into `studio-unified-header` style title → tabs → content.
+   - [x] (deployed by 2026-12-08; /u/yaniho shows Releases and Sets apart) Deploy web: prod still predates #2323 (flat waveforms on every row) and #2326 (sets mixed into Tracks, "Show 235 more tracks").
+   - [x] (next-50u: tab row moved right after releases/playlists, before bio) Section tabs (Stage, Albums, DJ sets, Gallery) sit below every section, near the bottom of a ~10,000 px page; ties into `studio-unified-header` style title → tabs → content.
    - Past recordings lists test shows ("asd", "adsadsas"); owner or ops cleanup.
    - Empty collections `Trance Music` and `249276-9675121` (raw hearthis id as name) on the channel; owner can rename or delete.
 6. [ ] `yaniho-hearthis-albums`: the live import of the 12 album playlists needs the user's go-ahead.

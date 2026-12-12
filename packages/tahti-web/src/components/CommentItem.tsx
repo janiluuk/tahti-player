@@ -11,6 +11,8 @@ import { useAuthStore } from '../stores/authStore';
 import { ListingDate } from './ListingDate';
 import { ReportButton } from './ReportButton';
 
+const REPLIES_SHOWN = 2;
+
 /** One track or channel comment: avatar, name, date, text, a report button
  * on other people's comments, and a delete button when the viewer may
  * remove it. */
@@ -47,6 +49,11 @@ export function CommentItem({
   const [replying, setReplying] = useState(false);
   const [replyDraft, setReplyDraft] = useState('');
   const [sendingReply, setSendingReply] = useState(false);
+  const [allReplies, setAllReplies] = useState(false);
+  const hiddenReplies =
+    replies && !allReplies ? Math.max(0, replies.length - REPLIES_SHOWN) : 0;
+  const shownReplies =
+    replies && hiddenReplies > 0 ? replies.slice(0, REPLIES_SHOWN) : replies;
   const viewerUsername = useAuthStore((s) => s.user?.username);
   const isOwn = viewerUsername === comment.authorUsername;
   return (
@@ -157,17 +164,35 @@ export function CommentItem({
             aria-label={t('commentThreads.replies')}
             data-testid="comment-replies"
           >
-            {replies.map((reply) => (
+            {shownReplies?.map((reply) => (
               <CommentItem key={reply.id} comment={reply} />
             ))}
           </ul>
+        ) : null}
+        {hiddenReplies > 0 ||
+        (allReplies && replies && replies.length > REPLIES_SHOWN) ? (
+          <Button
+            type="button"
+            variant="text"
+            size="sm"
+            className="mt-2"
+            aria-expanded={allReplies}
+            data-testid="comment-replies-toggle"
+            onClick={() => setAllReplies((open) => !open)}
+          >
+            {allReplies
+              ? t('commentThreads.showFewerReplies')
+              : t('commentThreads.showMoreReplies', { count: hiddenReplies })}
+          </Button>
         ) : null}
       </div>
       {isOwn ? null : (
         <ReportButton
           targetType="COMMENT"
           targetId={comment.id}
-          label={`comment by ${comment.authorDisplayName}`}
+          label={t('commentItemLabels.reportTarget', {
+            authorDisplayName: comment.authorDisplayName,
+          })}
           defaultReason="HARASSMENT"
           variant="text"
         />

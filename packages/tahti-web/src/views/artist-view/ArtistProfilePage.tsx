@@ -460,81 +460,6 @@ export function ArtistProfilePage({ username }: { username: string }) {
         />
       ) : null}
 
-      {lookVisibility.bio !== false && (
-        <ArtistBioSection
-          artist={artist}
-          isOwner={isOwner}
-          discoWidgets={discoWidgets}
-          surfaceStyle={sectionSurfaceStyle}
-          onFullBioSaved={(fullBio) =>
-            updateProfile((prev) =>
-              prev ? { ...prev, artist: { ...prev.artist, fullBio } } : prev,
-            )
-          }
-        />
-      )}
-
-      {lookVisibility.shows !== false &&
-      liveShows &&
-      (liveShows.upcomingEpisodes.length > 0 ||
-        liveShows.pastEpisodes.length > 0) ? (
-        <ArtistLiveShows
-          shows={liveShows}
-          channelSlug={channel?.slug}
-          username={artist.username}
-          surfaceStyle={sectionSurfaceStyle}
-        />
-      ) : null}
-
-      {channel?.slug ? (
-        <ArtistSoundCloudTracks
-          channelSlug={channel.slug}
-          surfaceStyle={sectionSurfaceStyle}
-        />
-      ) : null}
-
-      <ArtistSupportNote tiers={fanTiers} tipJarUrl={artist.tipJarUrl} />
-
-      {storefront ? (
-        <ArtistStoreSection
-          username={artist.username}
-          tiers={storefront.tiers}
-          items={storefront.items}
-          paymentsReady={storefront.paymentsReady}
-          isOwner={isOwner}
-        />
-      ) : null}
-
-      {isOwner && mentionsError && taggedIn.length === 0 ? (
-        <p className="text-foreground-secondary text-xs" role="status">
-          {t('artistProfilePageBatch30.couldNotLoadMentions', {
-            error: mentionsError,
-          })}
-        </p>
-      ) : null}
-
-      {lookVisibility.feed && taggedIn.length > 0 ? (
-        <ArtistTaggedIn
-          mentions={taggedIn}
-          surfaceStyle={sectionSurfaceStyle}
-        />
-      ) : null}
-
-      {lookVisibility.feed && channelPosts.length > 0 ? (
-        <ArtistStoryFeed
-          posts={channelPosts}
-          author={{
-            username: artist.username,
-            displayName: artist.displayName,
-            avatarUrl: artist.avatarUrl ?? null,
-          }}
-        />
-      ) : null}
-
-      {lookVisibility.news ? (
-        <ArtistNews news={channelNews} username={artist.username} />
-      ) : null}
-
       <ArtistProfileTabRow
         tabs={tabs}
         tab={tab}
@@ -621,6 +546,81 @@ export function ArtistProfilePage({ username }: { username: string }) {
           onSaved={reloadLook}
         />
       )}
+
+      {lookVisibility.bio !== false && (
+        <ArtistBioSection
+          artist={artist}
+          isOwner={isOwner}
+          discoWidgets={discoWidgets}
+          surfaceStyle={sectionSurfaceStyle}
+          onFullBioSaved={(fullBio) =>
+            updateProfile((prev) =>
+              prev ? { ...prev, artist: { ...prev.artist, fullBio } } : prev,
+            )
+          }
+        />
+      )}
+
+      {lookVisibility.shows !== false &&
+      liveShows &&
+      (liveShows.upcomingEpisodes.length > 0 ||
+        liveShows.pastEpisodes.length > 0) ? (
+        <ArtistLiveShows
+          shows={liveShows}
+          channelSlug={channel?.slug}
+          username={artist.username}
+          surfaceStyle={sectionSurfaceStyle}
+        />
+      ) : null}
+
+      {channel?.slug ? (
+        <ArtistSoundCloudTracks
+          channelSlug={channel.slug}
+          surfaceStyle={sectionSurfaceStyle}
+        />
+      ) : null}
+
+      <ArtistSupportNote tiers={fanTiers} tipJarUrl={artist.tipJarUrl} />
+
+      {storefront ? (
+        <ArtistStoreSection
+          username={artist.username}
+          tiers={storefront.tiers}
+          items={storefront.items}
+          paymentsReady={storefront.paymentsReady}
+          isOwner={isOwner}
+        />
+      ) : null}
+
+      {isOwner && mentionsError && taggedIn.length === 0 ? (
+        <p className="text-foreground-secondary text-xs" role="status">
+          {t('artistProfilePageBatch30.couldNotLoadMentions', {
+            error: mentionsError,
+          })}
+        </p>
+      ) : null}
+
+      {lookVisibility.feed && taggedIn.length > 0 ? (
+        <ArtistTaggedIn
+          mentions={taggedIn}
+          surfaceStyle={sectionSurfaceStyle}
+        />
+      ) : null}
+
+      {lookVisibility.feed && channelPosts.length > 0 ? (
+        <ArtistStoryFeed
+          posts={channelPosts}
+          author={{
+            username: artist.username,
+            displayName: artist.displayName,
+            avatarUrl: artist.avatarUrl ?? null,
+          }}
+        />
+      ) : null}
+
+      {lookVisibility.news ? (
+        <ArtistNews news={channelNews} username={artist.username} />
+      ) : null}
 
       {artist.socialLinks?.showConnections !== 'false' &&
       profileEmbeds.length > 0 ? (

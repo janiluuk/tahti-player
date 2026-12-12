@@ -100,4 +100,38 @@ describe('CommentItem', () => {
       ).toBeNull(),
     );
   });
+
+  it('folds a long thread to two replies until asked for the rest', () => {
+    const replies = ['r1', 'r2', 'r3', 'r4'].map((id) => ({
+      ...COMMENT,
+      id,
+      body: `Answer ${id}`,
+    }));
+    render(
+      <ul>
+        <CommentItem comment={COMMENT} replies={replies} />
+      </ul>,
+    );
+    expect(screen.getByText('Answer r2')).toBeTruthy();
+    expect(screen.queryByText('Answer r3')).toBeNull();
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Show 2 more replies' }),
+    );
+    expect(screen.getByText('Answer r4')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Show fewer replies' }));
+    expect(screen.queryByText('Answer r3')).toBeNull();
+  });
+
+  it('shows short threads whole, without a toggle', () => {
+    render(
+      <ul>
+        <CommentItem
+          comment={COMMENT}
+          replies={[{ ...COMMENT, id: 'r1', body: 'Only answer' }]}
+        />
+      </ul>,
+    );
+    expect(screen.getByText('Only answer')).toBeTruthy();
+    expect(screen.queryByTestId('comment-replies-toggle')).toBeNull();
+  });
 });
