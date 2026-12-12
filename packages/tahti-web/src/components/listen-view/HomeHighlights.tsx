@@ -1,9 +1,17 @@
 import { Link, useNavigate } from '@tanstack/react-router';
+import { ListPlusIcon, PlayIcon } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Badge, Button, Card, CardsRow } from '@tahti-player/ui';
+import {
+  Badge,
+  Button,
+  Card,
+  CardsRow,
+  Tooltip,
+  useShiftHeld,
+} from '@tahti-player/ui';
 
 import { fetchSmartLink, type FetchMeta } from '../../api/client';
 import { fetchTahtiSelects, fetchTopTracks } from '../../api/discover';
@@ -230,6 +238,19 @@ function releaseTypeLabel(type: string): string {
 
 type ReleaseRowItem = { id: string; title: string; release: LatestRelease };
 
+const releaseTracks = new Map<string, Promise<TahtiPlayable[]>>();
+
+/** A release's playable tracks, fetched once per page visit. */
+function loadReleaseTracks(slug: string): Promise<TahtiPlayable[]> {
+  let tracks = releaseTracks.get(slug);
+  if (!tracks) {
+    tracks = fetchSmartLink(slug).then((res) => smartLinkPlayables(res.data));
+    tracks.catch(() => releaseTracks.delete(slug));
+    releaseTracks.set(slug, tracks);
+  }
+  return tracks;
+}
+
 function ReleaseCard({ release }: { release: LatestRelease }) {
   const { t } = useTranslation(['web', 'listen']);
   const navigate = useNavigate();
@@ -240,6 +261,7 @@ function ReleaseCard({ release }: { release: LatestRelease }) {
   const status = usePlayerStore((state) => state.status);
   const setStatus = usePlayerStore((state) => state.setStatus);
   const playFromList = usePlayerStore((state) => state.playFromList);
+  const enqueueMany = usePlayerStore((state) => state.enqueueMany);
   const current = playables.some((track) => track.id === currentId);
   const isPlaying = current && (status === 'playing' || status === 'loading');
   const togglePlay = async () => {
@@ -255,9 +277,7 @@ function ReleaseCard({ release }: { release: LatestRelease }) {
       const tracks =
         playables.length > 0
           ? playables
-          : smartLinkPlayables(
-              (await fetchSmartLink(release.smartLinkSlug)).data,
-            );
+          : await loadReleaseTracks(release.smartLinkSlug);
       setPlayables(tracks);
       if (tracks.length === 0) {
         toast.info(t('toasts.releaseNoPlayableTracks'));
@@ -268,6 +288,19 @@ function ReleaseCard({ release }: { release: LatestRelease }) {
       toast.error(t('toasts.releaseLoadFailed'));
     } finally {
       setLoading(false);
+    }
+  };
+  const queue = async () => {
+    try {
+      const tracks = await loadReleaseTracks(release.smartLinkSlug);
+      setPlayables(tracks);
+      if (tracks.length === 0) {
+        toast.info(t('toasts.releaseNoPlayableTracks'));
+        return;
+      }
+      enqueueMany(tracks);
+    } catch {
+      toast.error(t('toasts.releaseLoadFailed'));
     }
   };
   return (
@@ -281,6 +314,8 @@ function ReleaseCard({ release }: { release: LatestRelease }) {
         </Badge>
       }
       onPlay={() => void togglePlay()}
+      onQueue={() => void queue()}
+      queueLabel={webT()('a11yNamed.addToQueue', { name: release.title })}
       playLabel={webT()('a11yNamed.play', { name: release.title })}
       pauseLabel={webT()('a11yNamed.pause', { name: release.title })}
       playDisabled={loading}
@@ -317,6 +352,62 @@ function ReleaseCard({ release }: { release: LatestRelease }) {
   );
 }
 
+/** Plays every track of the listed releases, newest release first; with
+ * Shift held it adds them all to the queue instead. */
+function PlayAllReleasesButton({ releases }: { releases: LatestRelease[] }) {
+  const { t } = useTranslation(['web', 'listen']);
+  const shiftHeld = useShiftHeld();
+  const playFromList = usePlayerStore((state) => state.playFromList);
+  const enqueueMany = usePlayerStore((state) => state.enqueueMany);
+  const [busy, setBusy] = useState(false);
+  const run = async (queueOnly: boolean) => {
+    setBusy(true);
+    try {
+      const lists = await Promise.all(
+        releases.map((release) =>
+          loadReleaseTracks(release.smartLinkSlug).catch(
+            () => [] as TahtiPlayable[],
+          ),
+        ),
+      );
+      const tracks = lists.flat();
+      if (tracks.length === 0) {
+        toast.info(t('toasts.releaseNoPlayableTracks'));
+        return;
+      }
+      if (queueOnly) {
+        enqueueMany(tracks);
+      } else {
+        playFromList(tracks, 0);
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
+  const label = shiftHeld
+    ? t('listen.queueAllNewReleases')
+    : t('listen.playAllNewReleases');
+  return (
+    <Tooltip content={shiftHeld ? label : t('listen.playAllNewReleasesHint')}>
+      <Button
+        type="button"
+        size="icon-sm"
+        variant="secondary"
+        aria-label={label}
+        data-testid="listen-new-releases-play-all"
+        disabled={busy || releases.length === 0}
+        onClick={(event) => void run(event.shiftKey)}
+      >
+        {shiftHeld ? (
+          <ListPlusIcon size={16} aria-hidden />
+        ) : (
+          <PlayIcon size={16} aria-hidden className="fill-current" />
+        )}
+      </Button>
+    </Tooltip>
+  );
+}
+
 /** Newest published releases from Tahti artists. */
 export function NewReleasesRow() {
   const { t } = useTranslation(['web', 'listen']);
@@ -339,6 +430,9 @@ export function NewReleasesRow() {
         data-testid="listen-new-releases"
         title={t('listen.newReleases')}
         filterable={false}
+        actions={
+          <PlayAllReleasesButton releases={items.map((item) => item.release)} />
+        }
         items={items}
         labels={rowLabels}
         renderItem={({ release }: ReleaseRowItem) => (

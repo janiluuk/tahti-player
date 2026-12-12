@@ -17,7 +17,96 @@ const track = (id: string, title: string) => ({
   coverUrl: null,
 });
 
+function mockRelease(slug: string, title: string, soundIds: string[]) {
+  return {
+    data: {
+      release: {
+        id: slug,
+        title,
+        tracks: soundIds.map((soundId, index) => ({
+          id: `t-${soundId}`,
+          title: `Track ${soundId}`,
+          position: index + 1,
+          soundId,
+          audioUrl: `https://example.com/${soundId}.mp3`,
+        })),
+      },
+      artist: { username: 'liis', displayName: 'Liis Kask', avatarUrl: null },
+      targets: {},
+      featuredCollections: [],
+      profileUrl: '/u/liis',
+      releaseUrl: `/r/${slug}`,
+      embedUrl: '',
+    },
+    meta: { source: 'api' as const },
+  };
+}
+
+function mockReleases(releases: Array<[string, string, string[]]>) {
+  vi.spyOn(client, 'fetchSmartLink').mockImplementation(async (slug) => {
+    const found = releases.find(([s]) => s === slug)!;
+    return mockRelease(...found) as never;
+  });
+  vi.spyOn(latestReleases, 'fetchLatestReleases').mockResolvedValue({
+    data: releases.map(([slug, title]) => ({
+      id: slug,
+      title,
+      type: 'ALBUM',
+      releaseDate: '2026-09-25T00:00:00.000Z',
+      artworkUrl: null,
+      smartLinkSlug: slug,
+      artistDisplayName: 'Liis Kask',
+      artistUsername: 'liis',
+    })),
+    meta: { source: 'api' },
+  });
+}
+
 describe('HomeHighlights', () => {
+  it('queues a whole release on Shift+click on its card', async () => {
+    usePlayerStore.setState(usePlayerStore.getInitialState());
+    mockReleases([['queue-me', 'Queue Me', ['q1', 'q2']]]);
+    await renderWithRouter(<NewReleasesRow />);
+    fireEvent.click(
+      await screen.findByRole('button', { name: /^Play Queue Me/ }),
+      { shiftKey: true },
+    );
+    await waitFor(() =>
+      expect(usePlayerStore.getState().queue.map((q) => q.id)).toEqual([
+        'sound:q1',
+        'sound:q2',
+      ]),
+    );
+    expect(usePlayerStore.getState().currentId).toBeNull();
+  });
+
+  it('plays every new release from Play all, or queues them with Shift', async () => {
+    usePlayerStore.setState(usePlayerStore.getInitialState());
+    mockReleases([
+      ['all-one', 'All One', ['a1', 'a2']],
+      ['all-two', 'All Two', ['b1']],
+    ]);
+    await renderWithRouter(<NewReleasesRow />);
+    const playAll = await screen.findByTestId('listen-new-releases-play-all');
+    expect(playAll).toHaveAccessibleName('Play all new releases');
+    fireEvent.click(playAll);
+    await waitFor(() =>
+      expect(usePlayerStore.getState().currentId).toBe('sound:a1'),
+    );
+    expect(usePlayerStore.getState().queue.map((q) => q.id)).toEqual([
+      'sound:a1',
+      'sound:a2',
+      'sound:b1',
+    ]);
+
+    usePlayerStore.setState(usePlayerStore.getInitialState());
+    fireEvent.click(playAll, { shiftKey: true });
+    await waitFor(() =>
+      expect(usePlayerStore.getState().queue).toHaveLength(3),
+    );
+    expect(usePlayerStore.getState().currentId).toBeNull();
+  });
+
   it('shows curated Selects linking to the track and artist', async () => {
     vi.spyOn(discover, 'fetchTahtiSelects').mockResolvedValue({
       data: [track('s1', 'Acoustic Set')],
@@ -107,7 +196,7 @@ describe('HomeHighlights', () => {
     expect(screen.getByRole('link', { name: 'Liis Kask' })).toBeVisible();
     expect(screen.getByText('EP')).toBeVisible();
     await userEvent.click(
-      screen.getByRole('button', { name: 'Play Night Drive' }),
+      screen.getByRole('button', { name: /^Play Night Drive/ }),
     );
     await waitFor(() =>
       expect(usePlayerStore.getState().currentId).toBe('sound:s1'),

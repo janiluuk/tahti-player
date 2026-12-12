@@ -40,12 +40,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.592',
+    version: '0.0.593',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Hold Shift over a release on Listen to add the whole thing to your queue, or press Play all next to New releases to hear every new release in a row.',
+          'Going back to a list, such as the events on Discover, puts you where you were instead of at the top.',
           'Pausing fades the music out gently and resuming fades it back in, instead of cutting off mid-note.',
           'On the events map, point at a pin to see what is on there, day by day, and jump straight to an event. The list of venue buttons stays out of the way until you press Show venues.',
           'Radio stations show song and artist names with their apostrophes and accents, instead of codes like &#039; or a title cut off at the first apostrophe.',
