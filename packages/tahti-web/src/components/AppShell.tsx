@@ -289,7 +289,7 @@ export function AppShell() {
     syncDocumentMetadata(pathname);
   }, [pathname]);
 
-  useStudioShellScrollRestore(pathname);
+  useStudioShellScrollRestore(navigationLocation);
   useFirstRunLanding();
 
   useEffect(() => {

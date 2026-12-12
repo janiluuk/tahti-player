@@ -31,25 +31,63 @@ function writeScroll(pathname: string, top: number): void {
   }
 }
 
-export function useStudioShellScrollRestore(pathname: string): void {
-  const previousPathname = useRef(pathname);
+const RESTORE_FRAMES = 120;
+
+function pathOf(location: string): string {
+  const query = location.indexOf('?');
+  return query < 0 ? location : location.slice(0, query);
+}
+
+/**
+ * Keeps each page's scroll position in the shell's scroll area, keyed by
+ * path and query (so Discover → Events with its filters comes back where it
+ * was). A changed query on the same page (picking a filter) leaves the
+ * scroll alone. Restoring keeps trying for a couple of seconds while the
+ * page is still loading and too short, and stops when the visitor scrolls.
+ */
+export function useStudioShellScrollRestore(location: string): void {
+  const previousLocation = useRef(location);
 
   useEffect(() => {
     const el = scrollport();
-    const leaving = previousPathname.current;
-    if (el && leaving !== pathname) {
+    const leaving = previousLocation.current;
+    if (el && leaving !== location) {
       writeScroll(leaving, el.scrollTop);
     }
-    previousPathname.current = pathname;
+    previousLocation.current = location;
+    if (leaving !== location && pathOf(leaving) === pathOf(location)) {
+      return;
+    }
 
-    const top = readScroll(pathname);
-    const frame = window.requestAnimationFrame(() => {
-      const port = scrollport();
-      if (!port) {
+    const top = readScroll(location);
+    let frame = 0;
+    let attempts = 0;
+    let stopped = false;
+    const port = scrollport();
+    const stop = () => {
+      stopped = true;
+    };
+    port?.addEventListener('wheel', stop, { passive: true });
+    port?.addEventListener('touchstart', stop, { passive: true });
+    port?.addEventListener('keydown', stop);
+    const restore = () => {
+      const target = scrollport();
+      if (!target || stopped) {
         return;
       }
-      port.scrollTop = top;
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [pathname]);
+      target.scrollTop = top;
+      attempts += 1;
+      if (Math.abs(target.scrollTop - top) > 1 && attempts < RESTORE_FRAMES) {
+        frame = window.requestAnimationFrame(restore);
+      }
+    };
+    frame = window.requestAnimationFrame(restore);
+    return () => {
+      stopped = true;
+      window.cancelAnimationFrame(frame);
+      port?.removeEventListener('wheel', stop);
+      port?.removeEventListener('touchstart', stop);
+      port?.removeEventListener('keydown', stop);
+    };
+  }, [location]);
 }
