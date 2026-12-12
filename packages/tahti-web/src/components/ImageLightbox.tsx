@@ -4,7 +4,14 @@ import {
   Trash2Icon,
   XIcon,
 } from 'lucide-react';
-import { FC, useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import {
+  FC,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, Dialog, ImageReveal, Tooltip } from '@tahti-player/ui';
@@ -26,6 +33,8 @@ type ImageLightboxProps = {
   onClose: () => void;
   /** When set, shows a Remove control for the current frame (owner gallery). */
   onDeleteCurrent?: () => void;
+  /** Laid over the bottom of the image, e.g. an event's title and date. */
+  overlay?: ReactNode;
 };
 
 export const WHEEL_STEP_MS = 300;
@@ -97,6 +106,7 @@ export const ImageLightbox: FC<ImageLightboxProps> = ({
   onIndexChange,
   onClose,
   onDeleteCurrent,
+  overlay,
 }) => {
   const { t } = useTranslation('web');
   // State, not a ref: the dialog portal mounts the panel after the first
@@ -271,7 +281,7 @@ export const ImageLightbox: FC<ImageLightboxProps> = ({
         <figure className="flex h-full min-h-0 w-full flex-col items-center gap-3 px-4 pt-14 pb-4 sm:px-16">
           <div
             key={index}
-            className="motion-safe:animate-in motion-safe:fade-in flex min-h-0 w-full flex-1 items-center justify-center motion-safe:duration-200"
+            className="motion-safe:animate-in motion-safe:fade-in relative flex min-h-0 w-full flex-1 items-center justify-center motion-safe:duration-200"
           >
             <ImageReveal
               src={image.imageUrl}
@@ -280,6 +290,14 @@ export const ImageLightbox: FC<ImageLightboxProps> = ({
               className="h-full w-full"
               imgClassName="h-full w-full object-contain"
             />
+            {overlay ? (
+              <div
+                data-testid="image-lightbox-overlay"
+                className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-4 pt-16 pb-4 text-white sm:px-8"
+              >
+                {overlay}
+              </div>
+            ) : null}
           </div>
           <figcaption
             aria-live="polite"

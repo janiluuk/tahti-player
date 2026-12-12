@@ -1,6 +1,11 @@
 export type Rgb = [number, number, number];
 
-type AccentScheme = { accent: string; highlight: string };
+type AccentScheme = {
+  accent: string;
+  highlight: string;
+  bg?: string;
+  palette?: string[];
+};
 
 /** Below this HSL saturation the artwork reads as grey, and a grey accent
  * looks worse than the channel's own colours. */
@@ -12,6 +17,9 @@ const HIGHLIGHT_HUE_SHIFT_DEGREES = 40;
 const HIGHLIGHT_LIGHTNESS = 0.72;
 const FULL_TURN_DEGREES = 360;
 const CHANNEL_MAX = 255;
+const DISTINCT_HUE_DEGREES = 25;
+const BACKGROUND_LIGHTNESS = 0.07;
+const BACKGROUND_SATURATION_MAX = 0.5;
 
 type Hsl = { hue: number; saturation: number; lightness: number };
 
@@ -66,32 +74,87 @@ function hslToHex({ hue, saturation, lightness }: Hsl): string {
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
-/** Accent and highlight from the artwork's average colour, brightened and
- * saturated enough to glow on a dark scene; the rest of the scheme (and
- * everything for missing or grey artwork) stays the channel's. */
+function glow({ hue, saturation, lightness }: Hsl): Hsl {
+  return {
+    hue,
+    saturation: Math.max(saturation, MIN_ACCENT_SATURATION),
+    lightness: clamp(lightness, ACCENT_LIGHTNESS_MIN, ACCENT_LIGHTNESS_MAX),
+  };
+}
+
+function hueGap(a: number, b: number): number {
+  const gap = Math.abs(a - b) % FULL_TURN_DEGREES;
+  return Math.min(gap, FULL_TURN_DEGREES - gap);
+}
+
+/** The cover's colours made bright and saturated enough to glow on a dark
+ * scene, the largest area first; grey ones are left out. */
+export function glowingPalette(colors: Rgb[]): string[] {
+  return colors
+    .map(rgbToHsl)
+    .filter((hsl) => hsl.saturation >= GREYSCALE_SATURATION)
+    .map((hsl) => hslToHex(glow(hsl)));
+}
+
+/** Accent, highlight, palette and background from the artwork: accent is
+ * the cover's largest colourful area, highlight the most different hue in
+ * it (else a shifted accent), `palette` every glowing cover colour for
+ * presets that use more than two, and `bg` a near-black tint of the
+ * cover's main colour. Missing or grey artwork keeps the channel's scheme. */
 export function artworkVisualizerScheme<Scheme extends AccentScheme>(
   scheme: Scheme,
   artworkRgb: Rgb | null,
+  paletteRgb: Rgb[] = [],
 ): Scheme {
   if (!artworkRgb) {
     return scheme;
   }
-  const { hue, saturation, lightness } = rgbToHsl(artworkRgb);
-  if (saturation < GREYSCALE_SATURATION) {
+  const average = rgbToHsl(artworkRgb);
+  const vivid = paletteRgb
+    .map(rgbToHsl)
+    .filter((hsl) => hsl.saturation >= GREYSCALE_SATURATION);
+  if (average.saturation < GREYSCALE_SATURATION && vivid.length === 0) {
     return scheme;
   }
-  const accentSaturation = Math.max(saturation, MIN_ACCENT_SATURATION);
+  const main = vivid[0] ?? average;
+  const accent = glow(main);
+  const contrast = vivid
+    .slice(1)
+    .filter((hsl) => hueGap(hsl.hue, main.hue) >= DISTINCT_HUE_DEGREES)
+    .sort((a, b) => hueGap(b.hue, main.hue) - hueGap(a.hue, main.hue))[0];
+  const highlight = contrast
+    ? glow(contrast)
+    : {
+        hue: (main.hue + HIGHLIGHT_HUE_SHIFT_DEGREES) % FULL_TURN_DEGREES,
+        saturation: accent.saturation,
+        lightness: HIGHLIGHT_LIGHTNESS,
+      };
+  const accentHex = hslToHex(accent);
+  const highlightHex = hslToHex(highlight);
+  const palette = [
+    accentHex,
+    highlightHex,
+    ...vivid
+      .map((hsl) => hslToHex(glow(hsl)))
+      .filter((hex) => hex !== accentHex && hex !== highlightHex),
+  ];
+  const dominant = paletteRgb[0] ? rgbToHsl(paletteRgb[0]) : average;
   return {
     ...scheme,
-    accent: hslToHex({
-      hue,
-      saturation: accentSaturation,
-      lightness: clamp(lightness, ACCENT_LIGHTNESS_MIN, ACCENT_LIGHTNESS_MAX),
-    }),
-    highlight: hslToHex({
-      hue: (hue + HIGHLIGHT_HUE_SHIFT_DEGREES) % FULL_TURN_DEGREES,
-      saturation: accentSaturation,
-      lightness: HIGHLIGHT_LIGHTNESS,
-    }),
+    accent: accentHex,
+    highlight: highlightHex,
+    palette,
+    ...(scheme.bg === undefined
+      ? {}
+      : {
+          bg: hslToHex({
+            hue: dominant.hue,
+            saturation: Math.min(
+              dominant.saturation,
+              BACKGROUND_SATURATION_MAX,
+            ),
+            lightness: BACKGROUND_LIGHTNESS,
+          }),
+        }),
   };
 }

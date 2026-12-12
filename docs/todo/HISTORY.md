@@ -7538,3 +7538,9 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 - Crossfade (`hooks/useCrossfade.ts`, `lib/crossfadeTail.ts`): near the end of a track the next starts early; on any switch while playing the outgoing track continues on a spare element (preloaded ~5 s ahead) fading out while the main element fades in. Setting `crossfadeSeconds` (0–12, default 4) in Settings → Playback → Queue; skips blend ≤ 1.5 s. Skipped for stations, live, HLS, embeds, ≥ 20 min, iOS. Tests in `AudioEngine.crossfade.test.tsx` (player-crossfade folded).
 - Event page: banner full width above the info (16:9 → 21:9); comments titled Discussion without the question option (event-page-large-banner, event-comments-no-question folded).
 - Discover Latest tracks excludes DJ_SET via `latestWidgetFilters` (discover-latest-tracks-no-sets folded).
+
+## 2026-12-12 — Next 51c: cover palette in visualizers, event banner full screen, Discover lit on events
+
+- Visualizers: `lib/artworkPalette.ts` (median cut + k-means), `useArtworkPalette`, palette/bg in `artworkVisualizerScheme`, five presets spread across the palette, background eases 1 s (visualizer-cover-palette now partial).
+- Event page: banner opens full screen (`EventBanner`, `ImageLightbox` `overlay`) with title, time, place, ticket state; portrait banners (`useImageShape`) show whole beside the info in a two-column grid; board hide-listing is an icon on the share row with a `HelpTip`; ticket badge fixed to show on every event page (user requests).
+- `navigationActive`: `/events*` lights Discover on the sidebar and bottom bar (user request).

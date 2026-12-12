@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 
+import { paletteColor } from '../shared';
 import type { PresetScene, VisualizerPreset } from '../types';
 
 export const ORBIT_RING_COUNT = 3;
@@ -30,7 +31,7 @@ export const orbitingRingsPreset: VisualizerPreset = {
       const ring = new THREE.Mesh(
         new THREE.RingGeometry(inner, inner + 0.22 - index * 0.04, 96),
         new THREE.MeshBasicMaterial({
-          color: index % 2 === 0 ? scheme.highlight : scheme.accent,
+          color: paletteColor(scheme, index + 1),
           side: THREE.DoubleSide,
           transparent: true,
           opacity: 0.55 - index * 0.1,

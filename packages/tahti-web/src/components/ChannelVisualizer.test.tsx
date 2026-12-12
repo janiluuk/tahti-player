@@ -10,9 +10,9 @@ vi.mock('../lib/webgl', () => ({
   supportsWebGL: () => true,
   hasSoftwareWebGL: () => webgl.software,
 }));
-vi.mock('../lib/useDominantColor', () => ({
-  useDominantColor: (url: string | null | undefined) =>
-    url ? [0, 0, 255] : null,
+vi.mock('../lib/useArtworkPalette', () => ({
+  useArtworkPalette: (url: string | null | undefined) =>
+    url ? { average: [0, 0, 255], colors: [[0, 0, 255]] } : null,
 }));
 vi.mock('./visuals/ThreeVisualizer', () => ({
   ThreeVisualizer: ({ scheme }: { scheme: VisualizerScheme }) => (
@@ -115,7 +115,7 @@ describe('ChannelVisualizer', () => {
     const visualizer = await screen.findByTestId('three-visualizer');
     expect(visualizer).toHaveAttribute('data-accent', '#0000FF');
     expect(visualizer).toHaveAttribute('data-highlight', '#CF70FF');
-    expect(visualizer).toHaveAttribute('data-bg', CHANNEL_SCHEME.bg);
+    expect(visualizer).toHaveAttribute('data-bg', '#09091B');
   });
 
   it('keeps the channel scheme for other artwork', async () => {

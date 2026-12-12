@@ -88,7 +88,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [next-50z-batch-2026-12.md](next-50z-batch-2026-12.md) | Next 50z: New releases Shift-queue + Play all, back keeps scroll; biletti todo |
 | partial | [next-50x-batch-2026-12.md](next-50x-batch-2026-12.md) | Next 50x: Esc back from full views, Latest DJ sets widget, Klubitus lineups; left scroll restore + carried items |
 | partial | [next-50y-batch-2026-12.md](next-50y-batch-2026-12.md) | Next 50y: pause/resume fade, map hover preview + Show venues, radio title entities |
-| open | [visualizer-cover-palette.md](visualizer-cover-palette.md) | Visualizers use the cover art's full palette, mood and background, easing between tracks |
+| partial | [visualizer-cover-palette.md](visualizer-cover-palette.md) | Cover palette in visualizers shipped (0.0.596); left: in-scene colour easing, mood motion, remaining presets |
 | partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Playlist imports incl. Rekordbox master.db + virtualized facets shipped; left: release scroll check on hardware |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
 | partial | [events-import-daily.md](events-import-daily.md) | 15+ filter + Konekellari/Klubitus (tahti-org#1238), venue positions (#1239, prod filled 191/195); importer shipped; prod extract 12→521 published (2026-12-04); clutter filter (baby / kids / care-home / community) shipped 2026-12-08; left: nightly leftover fill + spot-check of clutter removal |

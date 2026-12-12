@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 
+import { schemePalette } from '../shared';
 import type { PresetScene, VisualizerPreset } from '../types';
 
 /** Also the fallback for an unrecognized preset string — see the registry
@@ -10,7 +11,9 @@ export const auroraPreset: VisualizerPreset = {
   description: 'Slow-moving colour bands, aurora-style.',
   build(scene, scheme): PresetScene {
     const group = new THREE.Group();
-    const colors = [scheme.accent, scheme.highlight, scheme.muted];
+    const colors = scheme.palette?.length
+      ? schemePalette(scheme).slice(0, 4)
+      : [scheme.accent, scheme.highlight, scheme.muted];
     colors.forEach((color, index) => {
       const ribbon = new THREE.Mesh(
         new THREE.TorusKnotGeometry(1.4 + index * 0.38, 0.18, 180, 18, 2, 5),

@@ -170,3 +170,11 @@ describe('navigation active states', () => {
     }
   });
 });
+
+describe('event pages', () => {
+  it('keep Discover highlighted, where events are browsed', () => {
+    expect(activeSidebarItem('/events/evt-1')).toBe('discover');
+    expect(activeSidebarItem('/events?range=week')).toBe('discover');
+    expect(activeMobileItem('/events/evt-1/edit')).toBe('discover');
+  });
+});

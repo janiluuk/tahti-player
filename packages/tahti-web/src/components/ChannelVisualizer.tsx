@@ -19,7 +19,7 @@ import {
   type ChannelVizPack,
 } from '../lib/channelVizPacks';
 import { radioVisualizerPreset } from '../lib/radioVisualizer';
-import { useDominantColor } from '../lib/useDominantColor';
+import { useArtworkPalette } from '../lib/useArtworkPalette';
 import { hasSoftwareWebGL, supportsWebGL } from '../lib/webgl';
 import type { ThreeVisualizerProps } from './visuals/ThreeVisualizer';
 
@@ -228,15 +228,20 @@ export const ChannelVisualizer = ({
   // on every render (the track page re-renders each playback tick) would
   // otherwise hand the WebGL scene a "new" scheme many times a second.
   const colorSchemeKey = colorScheme ? JSON.stringify(colorScheme) : '';
-  const artworkRgb = useDominantColor(followArtworkColor ? artworkUrl : null);
-  const artworkRgbKey = artworkRgb?.join(',') ?? '';
+  const artworkPalette = useArtworkPalette(
+    followArtworkColor ? artworkUrl : null,
+  );
+  const artworkPaletteKey = artworkPalette
+    ? JSON.stringify(artworkPalette)
+    : '';
   const scheme = useMemo(
     () =>
       artworkVisualizerScheme(
         parseScheme(colorScheme, colorSchemeJson),
-        artworkRgb,
+        artworkPalette?.average ?? null,
+        artworkPalette?.colors,
       ),
-    [colorSchemeKey, colorSchemeJson, artworkRgbKey],
+    [colorSchemeKey, colorSchemeJson, artworkPaletteKey],
   );
   const settings = useMemo(
     () => parseSettings(visualSettingsJson, mode),

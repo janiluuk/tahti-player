@@ -3,7 +3,7 @@ import { Line2 } from 'three/examples/jsm/lines/Line2.js';
 import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 
-import { TAU } from '../shared';
+import { schemePalette, TAU } from '../shared';
 import type { PresetScene, VisualizerPreset } from '../types';
 
 const LINE_COUNT = 3;
@@ -32,7 +32,9 @@ export const fatLinesPreset: VisualizerPreset = {
   id: 'FAT_LINES',
   description: 'Thick ribbon lines that bounce with the beat.',
   build(scene, scheme): PresetScene {
-    const colors = [scheme.accent, scheme.highlight, scheme.text];
+    const colors = scheme.palette?.length
+      ? schemePalette(scheme)
+      : [scheme.accent, scheme.highlight, scheme.text];
     const lines = Array.from({ length: LINE_COUNT }, (_, index) => {
       const geometry = new LineGeometry();
       geometry.setPositions(buildLinePoints(index * 2.1));

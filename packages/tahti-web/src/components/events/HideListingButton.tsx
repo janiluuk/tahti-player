@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { Button } from '@tahti-player/ui';
+import { Button, HelpTip, Tooltip } from '@tahti-player/ui';
 
 import { setEventListingHidden } from '../../api/admin/admin-event-listings';
 
@@ -30,13 +30,21 @@ export function HideListingButton({ eventId }: { eventId: string }) {
     });
   };
 
+  const label = hidden
+    ? t('eventSource.showListing')
+    : t('eventSource.hideListing');
   return (
-    <div className="flex flex-col gap-1.5" data-testid="hide-listing">
-      <div>
+    <span
+      className="inline-flex items-center gap-1"
+      data-testid="hide-listing"
+      data-hidden={hidden || undefined}
+    >
+      <Tooltip content={label}>
         <Button
-          size="sm"
-          variant="secondary"
-          className="gap-1.5"
+          size="icon-sm"
+          variant="text"
+          aria-label={label}
+          aria-pressed={hidden}
           disabled={pending}
           onClick={toggle}
         >
@@ -45,12 +53,14 @@ export function HideListingButton({ eventId }: { eventId: string }) {
           ) : (
             <EyeOffIcon size={15} aria-hidden />
           )}
-          {hidden ? t('eventSource.showListing') : t('eventSource.hideListing')}
         </Button>
-      </div>
-      <p className="text-foreground-secondary text-xs" role="status">
-        {hidden ? t('eventSource.hiddenNote') : t('eventSource.boardHint')}
-      </p>
-    </div>
+      </Tooltip>
+      <HelpTip
+        label={t('eventSource.hideListingHelp')}
+        content={
+          hidden ? t('eventSource.hiddenNote') : t('eventSource.boardHint')
+        }
+      />
+    </span>
   );
 }

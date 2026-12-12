@@ -32,7 +32,7 @@ export function activeSidebarItem(
   if (matchesSectionRoute(path, ['/radio'])) {
     return 'listen';
   }
-  if (matchesSectionRoute(path, ['/discover'])) {
+  if (matchesSectionRoute(path, ['/discover', '/events'])) {
     return 'discover';
   }
   if (isFavoritesRoute(path) || isLibrarySidebarRoute(path)) {
@@ -70,7 +70,7 @@ export function activeMobileItem(
   if (matchesSectionRoute(path, ['/radio'])) {
     return 'listen';
   }
-  if (matchesSectionRoute(path, ['/discover'])) {
+  if (matchesSectionRoute(path, ['/discover', '/events'])) {
     return 'discover';
   }
   if (isFavoritesRoute(path) || isLibrarySidebarRoute(path)) {

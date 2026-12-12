@@ -40,12 +40,16 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.595',
+    version: '0.0.596',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Visualizers pick up every colour of the cover art, not just one, and the scene’s background takes a dark tint of the cover, so the picture and the art feel like one thing.',
+          'Tap an event’s banner to see it full screen with the name, time, place and ticket state over it, and tall poster-style banners show whole beside the details instead of being cropped.',
+          'Discover stays highlighted while you browse events, so you always know where you are.',
+          'Event pages show whether tickets are on sale or sold out for every event, not just some.',
           'Tracks blend into each other: the next one starts a few seconds before the current one ends and the two overlap, and skipping fades over for a moment instead of cutting. Set how long, or turn it off, in Settings → Playback → Queue.',
           'Event pages lead with a big banner above the details, so you see what the night looks like first.',
           'Comments on an event page are a discussion about the event, for anyone going or thinking about it.',
@@ -119,6 +123,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'On an imported event, the board’s Hide listing control is a small icon next to Share, with its explanation behind a help icon.',
           'Admin → Radio → AI DJ turns the DJ on per station, sets how often it talks and in which languages, edits what it is asked to say, and holds every new line for approval. Talk that names a link or a claim not in its facts can only be rejected.',
         ],
       },

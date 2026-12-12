@@ -8842,6 +8842,8 @@
     "eventPage": {
       "backToEvents": "Takaisin tapahtumiin",
       "bannerAlt": "Tapahtuman {{title}} banneri",
+      "viewBanner": "Näytä banneri koko näytöllä",
+      "bannerViewer": "Tapahtuman {{title}} banneri",
       "edit": "Muokkaa tapahtumaa",
       "browse": "Selaa tapahtumia",
       "previousEvent": "Edellinen tapahtuma: {{title}}",
@@ -10157,6 +10159,7 @@
       "note": "Tapahtuma on haettu: {{source}}. Tarkista ajat ja liput järjestäjän sivulta.",
       "organiserPage": "Järjestäjän sivu",
       "hideListing": "Piilota tapahtuma",
+      "hideListingHelp": "Tietoa tapahtuman piilottamisesta",
       "showListing": "Näytä uudelleen",
       "boardHint": "Hallitus: piilota tuotu tapahtuma, joka ei kuulu Tahtiin. Päivittäinen haku ei tuo sitä takaisin.",
       "hiddenNote": "Piilotettu kaikilta julkisilta listoilta. Vain hallitus voi vielä avata tämän sivun.",

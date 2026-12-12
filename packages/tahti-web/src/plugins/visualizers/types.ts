@@ -6,6 +6,10 @@ export type VisualizerScheme = {
   bg: string;
   text: string;
   muted: string;
+  /** Every colour of the cover art, made to glow, the largest area first
+   * (accent and highlight lead it). Set only when a visualizer follows the
+   * artwork; read it through `schemePalette`. */
+  palette?: string[];
 };
 
 /** One running Three.js scene's per-frame hook. `elapsed` is seconds
