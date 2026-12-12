@@ -58,11 +58,18 @@ export type EventPlaceGroup = {
   key: string;
   name: string;
   at: Coords;
+  /** Pinned at the venue itself rather than the town centre. */
+  exact: boolean;
   events: CalendarEvent[];
 };
 
-/** Events grouped by town, biggest first; events in no known town are
- * counted apart. */
+function venueName(event: CalendarEvent): string {
+  const name = event.venue?.name?.trim() || event.place?.trim() || '';
+  return name || eventPlace(event)?.name || '';
+}
+
+/** Events grouped by venue when the event knows where it happens, else by
+ * town, biggest first; events with neither are counted apart. */
 export function groupEventsByPlace(events: CalendarEvent[]): {
   groups: EventPlaceGroup[];
   unplaced: number;
@@ -70,17 +77,33 @@ export function groupEventsByPlace(events: CalendarEvent[]): {
   const groups = new Map<string, EventPlaceGroup>();
   let unplaced = 0;
   for (const event of events) {
-    const place = eventPlace(event);
+    const point = event.position;
+    const exact =
+      point && Number.isFinite(point.lat) && Number.isFinite(point.lng)
+        ? {
+            name: venueName(event),
+            at: [point.lat, point.lng] as Coords,
+          }
+        : null;
+    const place = exact ?? eventPlace(event);
     if (!place) {
       unplaced += 1;
       continue;
     }
-    const key = place.at.join(',');
+    const key = exact
+      ? `venue:${place.at.map((value) => value.toFixed(4)).join(',')}`
+      : `town:${place.at.join(',')}`;
     const group = groups.get(key);
     if (group) {
       group.events.push(event);
     } else {
-      groups.set(key, { key, name: place.name, at: place.at, events: [event] });
+      groups.set(key, {
+        key,
+        name: place.name,
+        at: place.at,
+        exact: Boolean(exact),
+        events: [event],
+      });
     }
   }
   return {

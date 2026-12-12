@@ -65,6 +65,9 @@ export type ArtistEvent = {
   /** Outside calendar an imported listing came from; null for an artist's
    * own event. */
   importedFrom?: string | null;
+  /** Where the event happens: its own point from the source, else its
+   * venue's. Null when only the town is known. */
+  position?: { lat: number; lng: number } | null;
 };
 
 export function normalizeEvent(
