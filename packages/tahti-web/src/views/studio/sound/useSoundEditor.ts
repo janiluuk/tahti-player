@@ -1,5 +1,5 @@
 import { useNavigate, useSearch } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
 import { i18n, useTranslation } from '@tahti-player/i18n';
@@ -30,6 +30,11 @@ import {
   releaseDateFromReleasedAt,
   releasedAtFromReleaseDate,
 } from '../../../lib/releasedAt';
+import {
+  applyAuditFixes,
+  type TrackAuditFix,
+  type TrackAuditMetrics,
+} from '../../../lib/trackAudit';
 import { useMasteringFeatureStore } from '../../../plugins/mastering/store';
 import { useAuthStore } from '../../../stores/authStore';
 import { usePlayerStore } from '../../../stores/playerStore';
@@ -82,7 +87,10 @@ export function useSoundEditor(id: string) {
 
   const [editList, setEditList] = useState<EditList | null>(null);
   const [peaks, setPeaks] = useState<number[]>([]);
-  const [quickBusy, setQuickBusy] = useState<'normalize' | 'trim' | null>(null);
+  const [quickBusy, setQuickBusy] = useState<
+    'normalize' | 'trim' | 'audit' | null
+  >(null);
+  const [auditOpen, setAuditOpen] = useState(false);
   const [quickMsg, setQuickMsg] = useState<string | null>(null);
   const [revisionTick, setRevisionTick] = useState(0);
 
@@ -267,21 +275,42 @@ export function useSoundEditor(id: string) {
   };
 
   const runQuickRender = async (
-    kind: 'normalize' | 'trim',
+    kind: 'normalize' | 'trim' | 'audit',
     next: EditList,
     label: string,
-  ) => {
+  ): Promise<boolean> => {
     setQuickBusy(kind);
     setQuickMsg(null);
     const result = await renderEditorDraft(id, next, label);
     setQuickBusy(null);
     if (!result.ok) {
       setQuickMsg(result.error);
-      return;
+      return false;
     }
     setEditList(next);
     setQuickMsg(i18n.t('studio:toasts.quickRenderQueued'));
     setRevisionTick((tick) => tick + 1);
+    return true;
+  };
+
+  const loadAuditSource = useCallback(
+    async () => (await fetchEditorSource(id)).data.url,
+    [id],
+  );
+
+  const onApplyAudit = async (
+    fixes: ReadonlySet<TrackAuditFix>,
+    metrics: TrackAuditMetrics,
+  ) => {
+    const base = editList ?? createDefaultEditList(metrics.durationSec);
+    const done = await runQuickRender(
+      'audit',
+      applyAuditFixes(base, fixes, metrics),
+      i18n.t('studio:studioFallbacks.quickAudit'),
+    );
+    if (done) {
+      setAuditOpen(false);
+    }
   };
 
   const onNormalize = () => {
@@ -374,6 +403,10 @@ export function useSoundEditor(id: string) {
     startPlayback,
     onNormalize,
     onAutoTrim,
+    auditOpen,
+    setAuditOpen,
+    loadAuditSource,
+    onApplyAudit,
     isAudioClip,
     pinned,
     hasError,

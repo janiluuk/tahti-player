@@ -31,3 +31,4 @@ packages/tahti-web/src/views/admin/dashboard/MonitoringEmbedPanel.tsx:65
 packages/tahti-web/src/views/studio/pro-editor/TakeMetamorphDialog.tsx:43
 packages/tahti-web/src/views/studio/pro-editor/waveform/useWaveformData.ts:114
 packages/tahti-web/src/views/studio/pro-editor/waveform/useWaveformData.ts:74
+packages/tahti-web/src/views/studio/sound/audit/useTrackAudit.ts:79

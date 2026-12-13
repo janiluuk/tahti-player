@@ -46,6 +46,9 @@ export type WaveformProps = {
   progressColor?: string;
   /** Wider bars with a taller floor. On by default. */
   bold?: boolean;
+  /** Fixed full-scale peak value, so two waveforms share one height scale.
+   * Omit to stretch the loudest bar to full height. */
+  peakScale?: number;
   /** Bars stand on a baseline with a faded mirror image below. On by
    * default. */
   reflection?: boolean;
@@ -125,6 +128,7 @@ export const Waveform: FC<WaveformProps> = ({
   waveColor,
   progressColor,
   bold = true,
+  peakScale,
   reflection = true,
   className,
   style,
@@ -220,12 +224,12 @@ export const Waveform: FC<WaveformProps> = ({
                   }),
               }
             : {}),
-          normalize: hasPeaks(current),
+          normalize: hasPeaks(current) && peakScale == null,
           interact: interactive,
           dragToSeek: interactive,
           duration: durationSec,
           peaks: hasPeaks(current)
-            ? peaksToWaveSurfer(current!)
+            ? peaksToWaveSurfer(current!, peakScale)
             : PLACEHOLDER_PEAKS,
           // CSS variables inherit into wavesurfer's shadow root, so the hover
           // line and label follow theme switches without re-creating.
