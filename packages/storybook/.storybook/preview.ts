@@ -57,15 +57,13 @@ if (import.meta.env.VITEST_STORYBOOK !== undefined) {
 }
 
 const withReducedMotion: Decorator = (Story) =>
-  createElement(
-    MotionProvider,
-    { features: domMax },
-    createElement(
-      MotionConfig,
-      { reducedMotion: 'always' },
-      createElement(Story),
-    ),
-  );
+  createElement(MotionProvider, {
+    features: domMax,
+    children: createElement(MotionConfig, {
+      reducedMotion: 'always',
+      children: createElement(Story),
+    }),
+  });
 // Every real basic theme (Default/Aurora/Ember/Lagoon/Moss/Tahti), read
 // from the same source the live app's theme picker uses — see
 // packages/themes/src/index.ts's listBasicThemes(). Keeps this toolbar in

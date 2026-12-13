@@ -169,6 +169,30 @@ describe('EventView', () => {
     ).toHaveAttribute('href', 'https://klubitus.org/event/39866-alkucore');
   });
 
+  it('links a Discord listing back to Discord', async () => {
+    const event = {
+      ...(await mockEvent()),
+      importedFrom: 'discord',
+      eventUrl:
+        'https://discord.com/events/123456789012345678/333456789012345678',
+      artistDisplayName: 'Tahti',
+    };
+    vi.spyOn(calendar, 'fetchPublicEvent').mockResolvedValue({
+      data: event,
+      meta: { source: 'api' },
+    });
+    await renderWithRouter(<EventView eventId={event.id} />);
+    expect(await screen.findByTestId('event-source')).toHaveTextContent(
+      'Discord',
+    );
+    expect(
+      screen.getByRole('link', { name: /See it on Discord/ }),
+    ).toHaveAttribute(
+      'href',
+      'https://discord.com/events/123456789012345678/333456789012345678',
+    );
+  });
+
   it('names the city calendar of an imported listing and lets the board hide it', async () => {
     const event = {
       ...(await mockEvent()),

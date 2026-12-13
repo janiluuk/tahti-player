@@ -24,12 +24,14 @@ describe('eventSource', () => {
     expect(eventSourceLabel('konekellari')).toBe('Konekellari club calendar');
     expect(eventSourceLabel('klubitus')).toBe('Klubitus.org club calendar');
     expect(eventSourceLabel('facebook')).toBe("organiser's Facebook page");
+    expect(eventSourceLabel('discord')).toBe('Discord');
     expect(eventSourceLabel('somewhere-else')).toBe('Imported listing');
     expect(eventSourceLabel(null)).toBeNull();
   });
 
   it('names the site a club listing links back to', () => {
     expect(eventSourceSite('klubitus')).toBe('Klubitus');
+    expect(eventSourceSite('discord')).toBe('Discord');
     expect(eventSourceSite('linkedevents-helsinki')).toBeNull();
     expect(eventSourceSite(null)).toBeNull();
   });

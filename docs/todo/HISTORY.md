@@ -7628,3 +7628,8 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 
 - tahti-org#1247: `RadioShowTheme`/`RadioShowSlot` (weekly, Helsinki time); during a slot the fallback playlist airs the show's picked tracks then genre tracks; `nowPlayingShow` on the channel and `show` on the Tahti Radio now-playing route (only once a show track plays); `GET /api/v1/radio/shows`; board CRUD at `/api/admin/tahti-radio/shows` with overlap 409; `InternetRadioPlay` history + `GET /api/v1/internet-radio/history`.
 - Web: Admin → Radio → Shows (`RadioShowsPanel`), show pill in `RadioNowPlayingOverlay`, show line + Coming up on `TahtiRadioStationView`, Coming up on the radio Shows tab, station pages list the API's week of plays (`useStationHistory`, local session fallback). New routes allowlisted until #1247 deploys. `tahti-radio-themed-shows.md` stays partial (deploy/beta check, player bar label, internet programme guides).
+
+## 2026-12-13 — Next 100f: Discord events import (cross-repo) + Storybook type-check fix
+
+- Discord events importer (`discord-events-import.md`, partial): paired with `tahti-org#1249` (`apps/worker/src/jobs/import-discord-events.ts`, Guild Scheduled Events + announcement channel messages/embeds via `DISCORD_BOT_TOKEN` / `DISCORD_SOURCE_TOKENS`, 15+/clutter filter, and cross-source dedup), `tahti-web` now labels `importedFrom: 'discord'` in EN + FI (`eventSource.discord`) and renders the "See it on Discord" outbound link on `EventView`.
+- Storybook type-check fix: passed `children` inside props for `createElement(MotionProvider, ...)` in `packages/storybook/.storybook/preview.ts` so `pnpm --filter @tahti-player/storybook type-check` passes cleanly.

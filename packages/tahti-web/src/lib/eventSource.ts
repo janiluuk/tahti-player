@@ -40,6 +40,8 @@ export function eventSourceLabel(
       return i18n.t('web:eventSource.vantaa');
     case 'facebook':
       return i18n.t('web:eventSource.facebook');
+    case 'discord':
+      return i18n.t('web:eventSource.discord');
     case 'konekellari':
       return i18n.t('web:eventSource.konekellari');
     case 'klubitus':
@@ -59,6 +61,7 @@ export function eventSourceLabel(
 
 const SOURCE_SITES: Record<string, string> = {
   facebook: 'Facebook',
+  discord: 'Discord',
   konekellari: 'Konekellari',
   klubitus: 'Klubitus',
 };
