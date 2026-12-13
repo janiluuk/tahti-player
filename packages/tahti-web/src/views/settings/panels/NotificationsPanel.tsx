@@ -14,7 +14,7 @@ import { StudioPanel } from '../../../components/StudioPanel';
 import { SettingsToggle } from '../SettingsFields';
 
 export function NotificationsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [prefs, setPrefs] = useState<NotificationPrefs | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -41,13 +41,13 @@ export function NotificationsPanel() {
       return;
     }
     setPrefs(result.data);
-    toast.success(t('settingsBody.account.notifyPrefsSaved'));
+    toast.success(t('settings:settingsBody.account.notifyPrefsSaved'));
   };
 
   if (!prefs && loadError) {
     return (
       <PageError
-        title={t('settingsBody.account.notifyPrefsLoadError')}
+        title={t('settings:settingsBody.account.notifyPrefsLoadError')}
         description={loadError}
         onRetry={() => {
           setLoadError(null);
@@ -68,64 +68,70 @@ export function NotificationsPanel() {
   return (
     <div className="flex flex-col gap-4">
       <StudioPanel
-        title={t('settingsBody.account.notifyRevenueTitle')}
-        description={t('settingsBody.account.notifyRevenueDescription')}
+        title={t('settings:settingsBody.account.notifyRevenueTitle')}
+        description={t(
+          'settings:settingsBody.account.notifyRevenueDescription',
+        )}
       >
         <div className="flex flex-col gap-3">
           <SettingsToggle
-            label={t('settingsBody.account.notifyEmailMe')}
+            label={t('settings:settingsBody.account.notifyEmailMe')}
             value={prefs.notifyMoneyMovesEmail}
             onChange={(value) => toggle('notifyMoneyMovesEmail', value)}
           />
           <SettingsToggle
-            label={t('settingsBody.account.notifyInApp')}
+            label={t('settings:settingsBody.account.notifyInApp')}
             value={prefs.notifyMoneyMovesInApp}
             onChange={(value) => toggle('notifyMoneyMovesInApp', value)}
           />
         </div>
         <p className="border-border bg-background mt-4 rounded-lg border px-3 py-2 text-xs">
-          {t('settingsBody.account.notifySampleRevenue')}
+          {t('settings:settingsBody.account.notifySampleRevenue')}
         </p>
       </StudioPanel>
       {prefs.notifyStudioJobsInApp === undefined ? null : (
         <StudioPanel
-          title={t('settingsBody.account.notifyStudioTitle')}
-          description={t('settingsBody.account.notifyStudioDescription')}
+          title={t('settings:settingsBody.account.notifyStudioTitle')}
+          description={t(
+            'settings:settingsBody.account.notifyStudioDescription',
+          )}
         >
           <SettingsToggle
-            label={t('settingsBody.account.notifyInApp')}
+            label={t('settings:settingsBody.account.notifyInApp')}
             value={prefs.notifyStudioJobsInApp}
             onChange={(value) => toggle('notifyStudioJobsInApp', value)}
           />
           <p className="border-border bg-background mt-4 rounded-lg border px-3 py-2 text-xs">
-            {t('settingsBody.account.notifySampleStudio')}
+            {t('settings:settingsBody.account.notifySampleStudio')}
           </p>
         </StudioPanel>
       )}
       <StudioPanel
-        title={t('settingsBody.account.notifyListenerTitle')}
-        description={t('settingsBody.account.notifyListenerDescription')}
+        title={t('settings:settingsBody.account.notifyListenerTitle')}
+        description={t(
+          'settings:settingsBody.account.notifyListenerDescription',
+        )}
       >
         <SettingsToggle
-          label={t('settingsBody.account.notifyListenerEmail')}
+          label={t('settings:settingsBody.account.notifyListenerEmail')}
           value={prefs.notifyListenerActivityEmail}
           onChange={(value) => toggle('notifyListenerActivityEmail', value)}
         />
         <p className="border-border bg-background mt-4 rounded-lg border px-3 py-2 text-xs">
-          {t('settingsBody.account.notifySampleListener')}
+          {t('settings:settingsBody.account.notifySampleListener')}
         </p>
       </StudioPanel>
       <StudioPanel
-        title={t('settingsBody.account.notifyWeeklyTitle')}
-        description={t('settingsBody.account.notifyWeeklyDescription')}
+        title={t('settings:settingsBody.account.notifyWeeklyTitle')}
+        description={t('settings:settingsBody.account.notifyWeeklyDescription')}
       >
         <SettingsToggle
-          label={t('settingsBody.account.notifyEmailMe')}
+          label={t('settings:settingsBody.account.notifyEmailMe')}
           value={prefs.notifyWeeklyRecapEmail}
           onChange={(value) => toggle('notifyWeeklyRecapEmail', value)}
         />
         <p className="border-border bg-background mt-4 rounded-lg border px-3 py-2 text-xs">
-          {t('settingsBody.account.notifySampleWeekly')}
+          {t('settings:settingsBody.account.notifySampleWeekly')}
         </p>
       </StudioPanel>
     </div>
@@ -133,17 +139,17 @@ export function NotificationsPanel() {
 }
 
 export function NotificationsVisibilityPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   return (
     <div className="flex flex-col gap-6">
       <div>
         <SectionTitle
-          title={t('settingsBody.account.notificationsSectionTitle')}
+          title={t('settings:settingsBody.account.notificationsSectionTitle')}
           wrap
           className="font-display tracking-tight"
         />
         <p className="text-foreground-secondary mt-1 text-sm">
-          {t('settingsBody.account.notificationsSectionDescription')}
+          {t('settings:settingsBody.account.notificationsSectionDescription')}
         </p>
       </div>
       <NotificationsPanel />

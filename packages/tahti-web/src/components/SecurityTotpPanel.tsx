@@ -32,7 +32,7 @@ function formatSecret(secret: string): string {
 }
 
 export function SecurityTotpPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const labels = useUiLabels();
   const headingId = useId();
   const [enabled, setEnabled] = useState<boolean | null>(null);
@@ -64,7 +64,7 @@ export function SecurityTotpPanel() {
           setStatusError(
             cause instanceof Error
               ? cause.message
-              : t('settingsBody.account.totpUnavailable'),
+              : t('settings:settingsBody.account.totpUnavailable'),
           );
         }
       });
@@ -76,11 +76,11 @@ export function SecurityTotpPanel() {
   const header = (
     <div className="flex flex-wrap items-center gap-2">
       <h3 id={headingId} className="font-semibold">
-        {t('settingsBody.account.totpTitle')}
+        {t('settings:settingsBody.account.totpTitle')}
       </h3>
       <HelpTip
-        label={labels.aboutNamed(t('settingsBody.account.totpTitle'))}
-        content={t('settingsBody.account.totpEmailNote')}
+        label={labels.aboutNamed(t('settings:settingsBody.account.totpTitle'))}
+        content={t('settings:settingsBody.account.totpEmailNote')}
       />
       {enabled !== null ? (
         <Badge
@@ -89,8 +89,8 @@ export function SecurityTotpPanel() {
           data-testid="security-2fa-status"
         >
           {enabled
-            ? t('settingsBody.account.totpEnabled')
-            : t('settingsBody.account.totpDisabled')}
+            ? t('settings:settingsBody.account.totpEnabled')
+            : t('settings:settingsBody.account.totpDisabled')}
         </Badge>
       ) : null}
     </div>
@@ -115,12 +115,12 @@ export function SecurityTotpPanel() {
         {header}
         {statusError ? (
           <PageError
-            title={t('settingsBody.account.totpLoadError')}
+            title={t('settings:settingsBody.account.totpLoadError')}
             description={statusError}
             onRetry={() => setStatusAttempt((attempt) => attempt + 1)}
           />
         ) : (
-          <PageLoading label={t('settingsBody.account.totpLoading')} />
+          <PageLoading label={t('settings:settingsBody.account.totpLoading')} />
         )}
       </section>
     );
@@ -139,11 +139,11 @@ export function SecurityTotpPanel() {
             tone="info"
             data-testid="security-2fa-banner"
             icon={<ShieldHalfIcon size={18} aria-hidden />}
-            title={t('settingsBody.account.twoFactorBannerTitle')}
+            title={t('settings:settingsBody.account.twoFactorBannerTitle')}
           >
             <div className="flex flex-col items-start gap-2">
               <p className="text-sm">
-                {t('settingsBody.account.twoFactorBannerBody')}
+                {t('settings:settingsBody.account.twoFactorBannerBody')}
               </p>
               {!setup ? (
                 <Button
@@ -154,8 +154,8 @@ export function SecurityTotpPanel() {
                 >
                   <ShieldCheckIcon size={14} aria-hidden />
                   {pending
-                    ? t('settingsBody.account.totpStarting')
-                    : t('settingsBody.account.twoFactorBannerAction')}
+                    ? t('settings:settingsBody.account.totpStarting')
+                    : t('settings:settingsBody.account.twoFactorBannerAction')}
                 </Button>
               ) : null}
             </div>
@@ -165,10 +165,10 @@ export function SecurityTotpPanel() {
         {backupCodes && (
           <div className="border-border rounded-lg border px-3 py-2">
             <p className="text-sm font-medium">
-              {t('settingsBody.account.totpBackupTitle')}
+              {t('settings:settingsBody.account.totpBackupTitle')}
             </p>
             <p className="text-foreground-secondary mt-1 text-xs">
-              {t('settingsBody.account.totpBackupDescription')}
+              {t('settings:settingsBody.account.totpBackupDescription')}
             </p>
             <ul className="mt-2 grid grid-cols-2 gap-1 font-mono text-xs">
               {backupCodes.map((c) => (
@@ -182,7 +182,7 @@ export function SecurityTotpPanel() {
               onClick={() => setBackupCodes(null)}
             >
               <CheckIcon size={15} aria-hidden className="mr-1.5" />
-              {t('settingsBody.account.totpDone')}
+              {t('settings:settingsBody.account.totpDone')}
             </Button>
           </div>
         )}
@@ -208,7 +208,7 @@ export function SecurityTotpPanel() {
             }}
           >
             <p className="text-foreground-secondary text-xs">
-              {t('settingsBody.account.totpScanHint')}
+              {t('settings:settingsBody.account.totpScanHint')}
             </p>
             <div className="flex w-fit rounded-lg bg-white p-3">
               <QRCodeSVG
@@ -216,11 +216,11 @@ export function SecurityTotpPanel() {
                 size={192}
                 level="M"
                 includeMargin
-                aria-label={t('settingsBody.account.totpQrAria')}
+                aria-label={t('settings:settingsBody.account.totpQrAria')}
               />
             </div>
             <p className="text-foreground-secondary text-xs">
-              {t('settingsBody.account.totpManualHint')}
+              {t('settings:settingsBody.account.totpManualHint')}
             </p>
             <code className="border-border bg-background rounded border px-2 py-1 text-xs break-all">
               {formatSecret(setup.secret)}
@@ -229,10 +229,10 @@ export function SecurityTotpPanel() {
               href={setup.otpauthUri}
               className="text-xs underline-offset-2 hover:underline"
             >
-              {t('settingsBody.account.totpOpenLink')}
+              {t('settings:settingsBody.account.totpOpenLink')}
             </a>
             <Input
-              label={t('settingsBody.account.totpConfirmCode')}
+              label={t('settings:settingsBody.account.totpConfirmCode')}
               value={confirmCode}
               onChange={(e) => setConfirmCode(e.target.value)}
               inputMode="numeric"
@@ -245,7 +245,7 @@ export function SecurityTotpPanel() {
                 type="submit"
               >
                 <ShieldCheckIcon size={15} aria-hidden className="mr-1.5" />
-                {t('settingsBody.account.totpConfirm')}
+                {t('settings:settingsBody.account.totpConfirm')}
               </Button>
               <Button
                 size="sm"
@@ -270,7 +270,7 @@ export function SecurityTotpPanel() {
             onClick={() => setDisabling(true)}
           >
             <ShieldOffIcon size={15} aria-hidden className="mr-1.5" />
-            {t('settingsBody.account.totpDisable')}
+            {t('settings:settingsBody.account.totpDisable')}
           </Button>
         )}
 
@@ -294,7 +294,7 @@ export function SecurityTotpPanel() {
             }}
           >
             <Input
-              label={t('settingsBody.account.currentPassword')}
+              label={t('settings:settingsBody.account.currentPassword')}
               variant="password"
               value={disablePassword}
               onChange={(e) => setDisablePassword(e.target.value)}
@@ -307,7 +307,7 @@ export function SecurityTotpPanel() {
                 type="submit"
               >
                 <ShieldOffIcon size={15} aria-hidden className="mr-1.5" />
-                {t('settingsBody.account.totpConfirmDisable')}
+                {t('settings:settingsBody.account.totpConfirmDisable')}
               </Button>
               <Button
                 size="sm"

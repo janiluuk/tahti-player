@@ -36,7 +36,7 @@ export function ChangeEmailForm({
   currentEmail: string | null;
   embedded?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const headingId = useId();
   const [newEmail, setNewEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -106,18 +106,20 @@ export function ChangeEmailForm({
   return (
     <section
       aria-labelledby={embedded ? undefined : headingId}
-      aria-label={embedded ? t('settingsBody.account.changeEmail') : undefined}
+      aria-label={
+        embedded ? t('settings:settingsBody.account.changeEmail') : undefined
+      }
       className="flex flex-col gap-3"
     >
       {embedded ? null : (
         <h3 id={headingId} className="font-semibold">
-          {t('settingsBody.account.changeEmail')}
+          {t('settings:settingsBody.account.changeEmail')}
         </h3>
       )}
       {pending ? (
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span>
-            {t('settingsBody.account.waitingConfirmation', {
+            {t('settings:settingsBody.account.waitingConfirmation', {
               email: pending.newEmail,
               until: pendingUntil,
             })}
@@ -129,14 +131,16 @@ export function ChangeEmailForm({
             onClick={cancel}
           >
             {cancelling
-              ? t('settingsBody.account.cancelling')
-              : t('settingsBody.account.cancelChange')}
+              ? t('settings:settingsBody.account.cancelling')
+              : t('settings:settingsBody.account.cancelChange')}
           </Button>
         </div>
       ) : null}
       {currentEmail ? (
         <p className="text-foreground-secondary text-sm">
-          {t('settingsBody.account.currentEmailNote', { email: currentEmail })}
+          {t('settings:settingsBody.account.currentEmailNote', {
+            email: currentEmail,
+          })}
         </p>
       ) : null}
       <form
@@ -147,7 +151,7 @@ export function ChangeEmailForm({
         }}
       >
         <Input
-          label={t('settingsBody.account.newEmail')}
+          label={t('settings:settingsBody.account.newEmail')}
           inputMode="email"
           autoCapitalize="none"
           autoCorrect="off"
@@ -159,10 +163,12 @@ export function ChangeEmailForm({
           aria-invalid={showEmailProblem || undefined}
         />
         {showEmailProblem && emailProblem ? (
-          <InlineError>{t(`settingsBody.account.${emailProblem}`)}</InlineError>
+          <InlineError>
+            {t(`settings:settingsBody.account.${emailProblem}`)}
+          </InlineError>
         ) : null}
         <Input
-          label={t('settingsBody.account.password')}
+          label={t('settings:settingsBody.account.password')}
           variant="password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
@@ -177,8 +183,8 @@ export function ChangeEmailForm({
         <div>
           <Button type="submit" disabled={!canSubmit}>
             {saving
-              ? t('settingsBody.account.sending')
-              : t('settingsBody.account.sendConfirmationLink')}
+              ? t('settings:settingsBody.account.sending')
+              : t('settings:settingsBody.account.sendConfirmationLink')}
           </Button>
         </div>
       </form>

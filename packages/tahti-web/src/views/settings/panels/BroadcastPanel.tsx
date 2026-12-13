@@ -25,23 +25,23 @@ export type BroadcastSection = 'green-room' | 'multistream';
 /** Green room and multistream defaults; the green room section sits on
  * Studio → Channel → Settings. */
 export function BroadcastPanel({ section }: { section: BroadcastSection }) {
-  const { t } = useTranslation(['web', 'studio']);
+  const { t } = useTranslation(['web', 'studio', 'settings']);
   const greenRoomPoolOptions: SelectableTile[] = [
     {
       id: 'MODERATORS_AND_SUBS',
-      label: t('settingsBody.broadcast.invitePoolModeratorsSubs'),
+      label: t('settings:settingsBody.broadcast.invitePoolModeratorsSubs'),
     },
     {
       id: 'SUBS_ONLY',
-      label: t('settingsBody.broadcast.invitePoolSubsOnly'),
+      label: t('settings:settingsBody.broadcast.invitePoolSubsOnly'),
     },
     {
       id: 'EVERYONE',
-      label: t('settingsBody.broadcast.invitePoolEveryone'),
+      label: t('settings:settingsBody.broadcast.invitePoolEveryone'),
     },
     {
       id: 'MANUAL_ONLY',
-      label: t('settingsBody.broadcast.invitePoolManualOnly'),
+      label: t('settings:settingsBody.broadcast.invitePoolManualOnly'),
     },
   ];
   const [green, setGreen] = useState<GreenRoomPrefs | null>(null);
@@ -81,12 +81,12 @@ export function BroadcastPanel({ section }: { section: BroadcastSection }) {
   const items = [
     {
       id: 'green-room',
-      label: t('settingsBody.broadcast.greenRoomTab'),
+      label: t('settings:settingsBody.broadcast.greenRoomTab'),
       icon: <Mic size={14} />,
       content: !green ? (
         greenError ? (
           <PageError
-            title={t('settingsBody.broadcast.greenRoomLoadError')}
+            title={t('settings:settingsBody.broadcast.greenRoomLoadError')}
             description={greenError}
             onRetry={retry}
           />
@@ -96,19 +96,19 @@ export function BroadcastPanel({ section }: { section: BroadcastSection }) {
       ) : (
         <div className="flex flex-col gap-6">
           <SettingsToggle
-            label={t('settingsBody.broadcast.greenRoomDefaultLabel')}
+            label={t('settings:settingsBody.broadcast.greenRoomDefaultLabel')}
             description={t(
-              'settingsBody.broadcast.greenRoomDefaultDescription',
+              'settings:settingsBody.broadcast.greenRoomDefaultDescription',
             )}
             value={green.defaultEnabled}
             onChange={(defaultEnabled) => saveGreenRoom({ defaultEnabled })}
           />
           <div className="flex flex-col gap-1.5 text-sm">
             <span className="text-foreground text-sm font-semibold" aria-hidden>
-              {t('settingsBody.broadcast.whoInvited')}
+              {t('settings:settingsBody.broadcast.whoInvited')}
             </span>
             <SelectableTiles
-              aria-label={t('settingsBody.broadcast.whoInvited')}
+              aria-label={t('settings:settingsBody.broadcast.whoInvited')}
               items={greenRoomPoolOptions}
               selected={green.invitePool}
               onChange={(value) => {
@@ -117,7 +117,7 @@ export function BroadcastPanel({ section }: { section: BroadcastSection }) {
               className="grid-cols-2"
             />
             <span className="text-foreground-secondary text-xs">
-              {t('settingsBody.broadcast.invitedHint')}
+              {t('settings:settingsBody.broadcast.invitedHint')}
             </span>
           </div>
           <ButtonLink
@@ -127,14 +127,14 @@ export function BroadcastPanel({ section }: { section: BroadcastSection }) {
             size="sm"
             variant="secondary"
           >
-            {t('settingsBody.broadcast.openGreenRoomSession')}
+            {t('settings:settingsBody.broadcast.openGreenRoomSession')}
           </ButtonLink>
         </div>
       ),
     },
     {
       id: 'multistream',
-      label: t('settingsBody.broadcast.multistreamTab'),
+      label: t('settings:settingsBody.broadcast.multistreamTab'),
       icon: <Cast size={14} />,
       content: (
         <div className="flex flex-col gap-6">
@@ -146,7 +146,7 @@ export function BroadcastPanel({ section }: { section: BroadcastSection }) {
             size="sm"
             variant="secondary"
           >
-            {t('settingsBody.broadcast.manageLiveDestinations')}
+            {t('settings:settingsBody.broadcast.manageLiveDestinations')}
           </ButtonLink>
         </div>
       ),

@@ -126,28 +126,28 @@ export function AccountBillingPanel() {
         data-testid="account-billing-summary"
       >
         <StatTile
-          label={t('settingsBody.account.statActiveSubs')}
+          label={t('settings:settingsBody.account.statActiveSubs')}
           value={active.length}
           tone="purple"
           icon={<Wallet size={14} />}
         />
         <StatTile
-          label={t('settingsBody.account.statMonthly')}
+          label={t('settings:settingsBody.account.statMonthly')}
           value={euros(monthlyCents)}
-          sublabel={t('settingsBody.account.statMonthlySub')}
+          sublabel={t('settings:settingsBody.account.statMonthlySub')}
           tone="green"
           icon={<CalendarClock size={14} />}
         />
         <StatTile
-          label={t('settingsBody.account.statPurchases')}
+          label={t('settings:settingsBody.account.statPurchases')}
           value={purchases.length}
           tone="blue"
           icon={<ReceiptText size={14} />}
         />
         <StatTile
-          label={t('settingsBody.account.statSpent')}
+          label={t('settings:settingsBody.account.statSpent')}
           value={euros(spentCents)}
-          sublabel={t('settingsBody.account.statSpentSub')}
+          sublabel={t('settings:settingsBody.account.statSpentSub')}
           tone="orange"
           icon={<CreditCardIcon size={14} />}
         />
@@ -155,16 +155,18 @@ export function AccountBillingPanel() {
 
       <section aria-labelledby={subsHeadingId} className="flex flex-col gap-3">
         <h3 id={subsHeadingId} className="font-semibold">
-          {t('settingsBody.account.tabSubscriptions')}
+          {t('settings:settingsBody.account.tabSubscriptions')}
         </h3>
         {subscriptionsError && subscriptions.length === 0 ? (
           <PageError
-            title={t('settingsBody.account.subscriptionsLoadError')}
+            title={t('settings:settingsBody.account.subscriptionsLoadError')}
             description={subscriptionsError}
             onRetry={() => void reloadSubscriptions()}
           />
         ) : subscriptions.length === 0 ? (
-          <PageEmpty title={t('settingsBody.account.subscriptionsEmpty')} />
+          <PageEmpty
+            title={t('settings:settingsBody.account.subscriptionsEmpty')}
+          />
         ) : (
           <ul className="border-border divide-border divide-y rounded-lg border">
             {subscriptions.map((subscription) => (
@@ -184,7 +186,7 @@ export function AccountBillingPanel() {
                   </Link>
                   <span className="text-foreground-secondary text-xs">
                     {subscription.tierName} ·{' '}
-                    {t('settingsBody.account.perMonth', {
+                    {t('settings:settingsBody.account.perMonth', {
                       amount: euros(subscription.amountCents),
                     })}
                   </span>
@@ -198,7 +200,7 @@ export function AccountBillingPanel() {
                     size="sm"
                     onClick={() => setPendingCancel(subscription)}
                   >
-                    {t('settingsBody.account.manage')}
+                    {t('settings:settingsBody.account.manage')}
                   </Button>
                 )}
               </li>
@@ -216,16 +218,18 @@ export function AccountBillingPanel() {
         className="flex scroll-mt-4 flex-col gap-3"
       >
         <h3 id={purchasesHeadingId} className="font-semibold">
-          {t('settingsBody.account.tabPurchases')}
+          {t('settings:settingsBody.account.tabPurchases')}
         </h3>
         {purchasesError && purchases.length === 0 ? (
           <PageError
-            title={t('settingsBody.account.purchasesLoadError')}
+            title={t('settings:settingsBody.account.purchasesLoadError')}
             description={purchasesError}
             onRetry={() => void reloadPurchases()}
           />
         ) : purchases.length === 0 ? (
-          <PageEmpty title={t('settingsBody.account.purchasesEmpty')} />
+          <PageEmpty
+            title={t('settings:settingsBody.account.purchasesEmpty')}
+          />
         ) : (
           <ul className="border-border divide-border divide-y rounded-lg border">
             {purchases.map((purchase) => (
@@ -283,19 +287,21 @@ export function AccountBillingPanel() {
         isOpen={pendingCancel !== null}
         title={
           pendingCancel
-            ? t('settingsBody.account.cancelSubscriptionNamed', {
+            ? t('settings:settingsBody.account.cancelSubscriptionNamed', {
                 tier: pendingCancel.tierName,
                 artist: pendingCancel.artist.displayName,
               })
-            : t('settingsBody.account.cancelSubscriptionTitle')
+            : t('settings:settingsBody.account.cancelSubscriptionTitle')
         }
-        description={t('settingsBody.account.cancelSubscriptionDescription')}
+        description={t(
+          'settings:settingsBody.account.cancelSubscriptionDescription',
+        )}
         confirmLabel={
           cancelBusy
-            ? t('settingsBody.account.cancelSubscriptionBusy')
-            : t('settingsBody.account.cancelSubscriptionConfirm')
+            ? t('settings:settingsBody.account.cancelSubscriptionBusy')
+            : t('settings:settingsBody.account.cancelSubscriptionConfirm')
         }
-        cancelLabel={t('settingsBody.account.keepSubscription')}
+        cancelLabel={t('settings:settingsBody.account.keepSubscription')}
         onCancel={() => setPendingCancel(null)}
         onConfirm={() => {
           const target = pendingCancel;

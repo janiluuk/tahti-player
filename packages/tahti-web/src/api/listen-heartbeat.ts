@@ -1,5 +1,4 @@
-import { getAuthSession } from './auth-session-client';
-import { apiBase } from './http';
+import { fetchApi } from './fetch-api';
 import { isForceMock } from './mode';
 
 export type ListenSource =
@@ -76,21 +75,18 @@ export function sendListenHeartbeat(
   if (isForceMock()) {
     return;
   }
-  void getAuthSession()
-    .fetchWithAuth(`${apiBase()}/api/v1/listen/heartbeat`, {
-      method: 'POST',
-      credentials: 'include',
-      keepalive: true,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        ...target,
-        source,
-        ...(referrerHost ? { referrerHost } : {}),
-        ...(referrerUrl ? { referrerUrl } : {}),
-        ...(position ?? {}),
-      }),
-    })
-    .catch(() => undefined);
+  void fetchApi('/api/v1/listen/heartbeat', {
+    method: 'POST',
+    keepalive: true,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      ...target,
+      source,
+      ...(referrerHost ? { referrerHost } : {}),
+      ...(referrerUrl ? { referrerUrl } : {}),
+      ...(position ?? {}),
+    }),
+  }).catch(() => undefined);
 }
 
 /** Which surface the listener is on, from the page they're viewing. */

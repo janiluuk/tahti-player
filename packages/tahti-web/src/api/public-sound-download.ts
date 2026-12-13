@@ -1,8 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { listenerFingerprint } from '../lib/listenerFingerprint';
-import { getAuthSession } from './auth-session-client';
-import { apiBase } from './http';
+import { fetchApi } from './fetch-api';
 import { ensureMockUploadedSound } from './mock-uploads';
 import { isForceMock } from './mode';
 import { DEMO_MP3 } from './playables';
@@ -55,10 +54,9 @@ export async function fetchPublicSoundDownload(
   for (const format of [SOUND_DOWNLOAD_SOURCE_FORMAT, undefined]) {
     const query = format ? `?fp=${fp}&format=${format}` : `?fp=${fp}`;
     try {
-      const res = await getAuthSession().fetchWithAuth(
-        `${apiBase()}${withShareKey(`${path}${query}`, shareKey)}`,
-        { credentials: 'include', headers: { Accept: 'application/json' } },
-      );
+      const res = await fetchApi(withShareKey(`${path}${query}`, shareKey), {
+        headers: { Accept: 'application/json' },
+      });
       const body = (await res.json().catch(() => ({}))) as DownloadBody;
       if (res.ok && body.url) {
         return { ok: true, url: body.url, filename: body.filename };

@@ -30,13 +30,13 @@ import { useSettingsModalStore } from '../../../stores/settingsModalStore';
 import { SettingsToggle } from '../SettingsFields';
 
 const SURFACE_KEYS: Record<MentionSurface, string> = {
-  BIO: 'settingsBody.account.mentionSurfaceBio',
-  RELEASE: 'settingsBody.account.mentionSurfaceRelease',
-  ANNOUNCEMENT: 'settingsBody.account.mentionSurfaceAnnouncement',
-  NEWSLETTER: 'settingsBody.account.mentionSurfaceNewsletter',
-  TRACKLIST: 'settingsBody.account.mentionSurfaceTracklist',
-  CHAT: 'settingsBody.account.mentionSurfaceChat',
-  DISCUSSION: 'settingsBody.account.mentionSurfaceDiscussion',
+  BIO: 'settings:settingsBody.account.mentionSurfaceBio',
+  RELEASE: 'settings:settingsBody.account.mentionSurfaceRelease',
+  ANNOUNCEMENT: 'settings:settingsBody.account.mentionSurfaceAnnouncement',
+  NEWSLETTER: 'settings:settingsBody.account.mentionSurfaceNewsletter',
+  TRACKLIST: 'settings:settingsBody.account.mentionSurfaceTracklist',
+  CHAT: 'settings:settingsBody.account.mentionSurfaceChat',
+  DISCUSSION: 'settings:settingsBody.account.mentionSurfaceDiscussion',
 };
 
 function MentionSource({
@@ -46,23 +46,25 @@ function MentionSource({
   mention: Mention;
   onOpen: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const surfaceKey =
     SURFACE_KEYS[mention.surface as MentionSurface] ??
-    'settingsBody.account.mentionSurfacePost';
-  const label = t(surfaceKey as 'settingsBody.account.mentionSurfacePost');
+    'settings:settingsBody.account.mentionSurfacePost';
+  const label = t(
+    surfaceKey as 'settings:settingsBody.account.mentionSurfacePost',
+  );
   const path = mentionSourcePath(mention);
   const title = mentionSourceTitle(mention);
   if (!path) {
     return (
       <span className="text-foreground-secondary">
-        {t('settingsBody.account.mentionsYouIn')} {label}
+        {t('settings:settingsBody.account.mentionsYouIn')} {label}
       </span>
     );
   }
   return (
     <span className="text-foreground-secondary">
-      {t('settingsBody.account.mentionsYouIn')}{' '}
+      {t('settings:settingsBody.account.mentionsYouIn')}{' '}
       <Link
         to={path as never}
         onClick={onOpen}
@@ -75,7 +77,7 @@ function MentionSource({
 }
 
 export function MentionsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const closeSettings = useSettingsModalStore((state) => state.close);
   const [settings, setSettings] = useState<MentionSettings | null>(null);
   const [mentions, setMentions] = useState<Mention[] | null>(null);
@@ -105,7 +107,7 @@ export function MentionsPanel() {
   if (error) {
     return (
       <PageError
-        title={t('settingsBody.account.mentionsSettingsLoadError')}
+        title={t('settings:settingsBody.account.mentionsSettingsLoadError')}
         description={error}
         onRetry={() => {
           setError(null);
@@ -130,7 +132,7 @@ export function MentionsPanel() {
         toast.error(result.error);
         return;
       }
-      toast.success(t('settingsBody.account.mentionsSaved'));
+      toast.success(t('settings:settingsBody.account.mentionsSaved'));
     });
   };
 
@@ -153,32 +155,32 @@ export function MentionsPanel() {
   return (
     <div className="flex flex-col gap-4">
       <StudioPanel
-        title={t('settingsBody.account.mentionsTitle')}
-        description={t('settingsBody.account.mentionsDescription')}
+        title={t('settings:settingsBody.account.mentionsTitle')}
+        description={t('settings:settingsBody.account.mentionsDescription')}
       >
         <div className="flex flex-col gap-3">
           <SettingsToggle
-            label={t('settingsBody.account.mentionsEnabled')}
+            label={t('settings:settingsBody.account.mentionsEnabled')}
             value={settings.mentionsEnabled}
             onChange={(value) => toggle('mentionsEnabled', value)}
           />
           <SettingsToggle
-            label={t('settingsBody.account.mentionsPublic')}
+            label={t('settings:settingsBody.account.mentionsPublic')}
             value={settings.publicMentionsEnabled}
             onChange={(value) => toggle('publicMentionsEnabled', value)}
           />
         </div>
       </StudioPanel>
 
-      <StudioPanel title={t('settingsBody.account.mentionsRecent')}>
+      <StudioPanel title={t('settings:settingsBody.account.mentionsRecent')}>
         {mentionsError ? (
           <PageError
-            title={t('settingsBody.account.mentionsLoadError')}
+            title={t('settings:settingsBody.account.mentionsLoadError')}
             description={mentionsError}
             onRetry={load}
           />
         ) : mentions.length === 0 ? (
-          <PageEmpty title={t('settingsBody.account.mentionsEmpty')} />
+          <PageEmpty title={t('settings:settingsBody.account.mentionsEmpty')} />
         ) : (
           <ul className="divide-border divide-y">
             {mentions.map((mention) => (
@@ -217,7 +219,7 @@ export function MentionsPanel() {
                   }
                   onClick={() => mute(mention.mentioner.username, true)}
                 >
-                  {t('settingsBody.account.mentionsMute')}
+                  {t('settings:settingsBody.account.mentionsMute')}
                 </Button>
               </li>
             ))}
@@ -226,8 +228,10 @@ export function MentionsPanel() {
       </StudioPanel>
 
       <StudioPanel
-        title={t('settingsBody.account.mentionsMutedTitle')}
-        description={t('settingsBody.account.mentionsMutedDescription')}
+        title={t('settings:settingsBody.account.mentionsMutedTitle')}
+        description={t(
+          'settings:settingsBody.account.mentionsMutedDescription',
+        )}
       >
         {settings.muted.length > 0 ? (
           <ul className="divide-border divide-y">
@@ -250,7 +254,7 @@ export function MentionsPanel() {
                   disabled={busy}
                   onClick={() => mute(item.username, false)}
                 >
-                  {t('settingsBody.account.mentionsUnmute')}
+                  {t('settings:settingsBody.account.mentionsUnmute')}
                 </Button>
               </li>
             ))}
@@ -267,8 +271,10 @@ export function MentionsPanel() {
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
-            label={t('settingsBody.account.mentionsMuteUsername')}
-            placeholder={t('settingsBody.account.mentionsMutePlaceholder')}
+            label={t('settings:settingsBody.account.mentionsMuteUsername')}
+            placeholder={t(
+              'settings:settingsBody.account.mentionsMutePlaceholder',
+            )}
             value={handle}
             onChange={(event) => setHandle(event.target.value)}
             className="max-w-xs"
@@ -279,7 +285,7 @@ export function MentionsPanel() {
             variant="secondary"
             disabled={busy || !handle.trim()}
           >
-            {t('settingsBody.account.mentionsMute')}
+            {t('settings:settingsBody.account.mentionsMute')}
           </Button>
         </form>
         {muteError ? (

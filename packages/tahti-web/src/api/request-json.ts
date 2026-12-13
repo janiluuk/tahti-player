@@ -1,6 +1,5 @@
 import { apiErrorDetail, type ApiErrorBody } from './api-error-detail';
-import { getAuthSession } from './auth-session-client';
-import { apiBase } from './http';
+import { fetchApi } from './fetch-api';
 
 /** Thrown by `requestJson` for a non-2xx response; carries the API's
  * machine-readable `code` when the body has one. */
@@ -25,8 +24,7 @@ export async function requestJson<T>(
   init?: RequestInit,
 ): Promise<{ data: T; status: number }> {
   const { headers: initHeaders, ...rest } = init ?? {};
-  const res = await getAuthSession().fetchWithAuth(`${apiBase()}${path}`, {
-    credentials: 'include',
+  const res = await fetchApi(path, {
     ...rest,
     headers: {
       Accept: 'application/json',

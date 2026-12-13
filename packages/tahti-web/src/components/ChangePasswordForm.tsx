@@ -12,7 +12,7 @@ export function ChangePasswordForm({
 }: {
   embedded?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const headingId = useId();
   const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
@@ -24,7 +24,7 @@ export function ChangePasswordForm({
   const sameAsCurrent = next.length > 0 && next === current;
   const problem = next
     ? sameAsCurrent
-      ? t('settingsBody.account.passwordSameAsCurrent')
+      ? t('settings:settingsBody.account.passwordSameAsCurrent')
       : passwordProblem(next)
     : null;
   const mismatch = confirm.length > 0 && confirm !== next;
@@ -59,13 +59,13 @@ export function ChangePasswordForm({
     <section
       aria-labelledby={embedded ? undefined : headingId}
       aria-label={
-        embedded ? t('settingsBody.account.changePassword') : undefined
+        embedded ? t('settings:settingsBody.account.changePassword') : undefined
       }
       className="flex flex-col gap-3"
     >
       {embedded ? null : (
         <h3 id={headingId} className="font-semibold">
-          {t('settingsBody.account.changePassword')}
+          {t('settings:settingsBody.account.changePassword')}
         </h3>
       )}
       <form
@@ -76,14 +76,14 @@ export function ChangePasswordForm({
         }}
       >
         <Input
-          label={t('settingsBody.account.currentPassword')}
+          label={t('settings:settingsBody.account.currentPassword')}
           variant="password"
           value={current}
           onChange={(event) => setCurrent(event.target.value)}
           autoComplete="current-password"
         />
         <Input
-          label={t('settingsBody.account.newPassword')}
+          label={t('settings:settingsBody.account.newPassword')}
           variant="password"
           value={next}
           onChange={(event) => setNext(event.target.value)}
@@ -92,7 +92,7 @@ export function ChangePasswordForm({
         />
         {problem ? <InlineError>{problem}</InlineError> : null}
         <Input
-          label={t('settingsBody.account.confirmNewPassword')}
+          label={t('settings:settingsBody.account.confirmNewPassword')}
           variant="password"
           value={confirm}
           onChange={(event) => setConfirm(event.target.value)}
@@ -100,20 +100,20 @@ export function ChangePasswordForm({
         />
         {mismatch ? (
           <InlineError>
-            {t('settingsBody.account.passwordsMismatch')}
+            {t('settings:settingsBody.account.passwordsMismatch')}
           </InlineError>
         ) : null}
         {error ? <InlineError>{error}</InlineError> : null}
         {done ? (
           <p role="status" className="text-sm">
-            {done} {t('settingsBody.account.emailConfirmNote')}
+            {done} {t('settings:settingsBody.account.emailConfirmNote')}
           </p>
         ) : null}
         <div>
           <Button type="submit" disabled={!canSubmit}>
             {saving
-              ? t('settingsBody.account.changing')
-              : t('settingsBody.account.changePasswordAction')}
+              ? t('settings:settingsBody.account.changing')
+              : t('settings:settingsBody.account.changePasswordAction')}
           </Button>
         </div>
       </form>

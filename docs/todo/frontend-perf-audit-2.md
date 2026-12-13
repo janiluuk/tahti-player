@@ -26,6 +26,9 @@ Done in Next 100e, initial `/` JS down to 490.3 KB gzip (budget tightened 536 â†
 - `domMaxFeatures` (82.6 KB raw / 27.1 KB gzip, async off the initial load): confirmed `CardsRowItemMotion` uses `layout={!reduceMotion}`, which requires `domMax` rather than `domAnimation`; keeping `domMax` lazy off the critical path is the right trade-off.
 - Overlay stack audit: `@headlessui/react` provides core UI primitives, `@floating-ui/react-dom` provides tooltip positioning, `@radix-ui/react-dropdown-menu` is already lazy-loaded out of the shell via `PlayableTrackContextMenuContent`, and `react-aria` is only referenced as a data-attribute hook inside `sonner`.
 
+Done in Next 100i, initial `/` JS down to 483.9 KB gzip (`languageStore` 124.5 KB gzip, budget tightened 510 â†’ 500 KB):
+- Moved ~20.4 KB raw of remaining Settings-exclusive strings (`settingsBody.account` except the 6 `passwordRules` keys, `settingsBody.channel`, `settingsBody.broadcast`, `settingsAddOns`, `remainingCategories*`, `importTutorial`, `themesCategory`, `nameplate`) out of `en_US.json` / `fi_FI.json` into the lazy `settings` namespace; `StudioChannelView` also preloads `loadSettingsNamespace` for `ProfileVisibilitySection`.
+
 Left:
-- [ ] Remaining English catalogue (`web` / `common`) still ships in the shell for every language (`languageStore` chunk, 131.5 KB gzip); split further per route where shared groups can be cleanly isolated.
+- [ ] Remaining English catalogue (`web` / `common`) still ships in the shell for every language (`languageStore` chunk, 124.5 KB gzip); split further per route where shared groups can be cleanly isolated.
 - [ ] Converging `@headlessui/react` + `@floating-ui/react-dom` + lazy `@radix-ui/react-dropdown-menu` onto one overlay stack (low urgency now that Radix is out of the initial bundle).

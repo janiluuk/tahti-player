@@ -44,7 +44,7 @@ import { AudioPluginToggleRow } from './shared';
 // ── Multicast / Audio tools ─────────────────────────────────────────────────
 
 export function MulticastCategory() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [targets, setTargets] = useState<RtmpTarget[] | null>(null);
   const [configuring, setConfiguring] = useState<MulticastConfiguring | null>(
     null,
@@ -65,7 +65,7 @@ export function MulticastCategory() {
   return (
     <div className="flex flex-col gap-3">
       <h3 className="text-foreground-secondary text-xs font-semibold tracking-wide uppercase">
-        {t('remainingCategories.streamDestinations')}
+        {t('settings:remainingCategories.streamDestinations')}
       </h3>
       {targets == null ? (
         <PageLoading label={t('loading.loadingMultistreamDestinations')} />
@@ -98,23 +98,23 @@ export function MulticastCategory() {
                 description={
                   target
                     ? target.keyLast4
-                      ? t('remainingCategoriesBatch31.targetWithKey', {
+                      ? t('settings:remainingCategoriesBatch31.targetWithKey', {
                           url: target.rtmpUrl,
                           last4: target.keyLast4,
                         })
                       : target.rtmpUrl
                     : destination.rtmpUrlHint
-                      ? t('remainingCategoriesBatch31.mirrorVia', {
+                      ? t('settings:remainingCategoriesBatch31.mirrorVia', {
                           hint: destination.rtmpUrlHint,
                         })
-                      : t('remainingCategoriesBatch31.mirrorCustom')
+                      : t('settings:remainingCategoriesBatch31.mirrorCustom')
                 }
                 categories={[
                   target
                     ? target.enabled
-                      ? t('remainingCategoriesStates.enabled')
-                      : t('remainingCategoriesStates.disabled')
-                    : t('remainingCategoriesBatch31.notConfigured'),
+                      ? t('settings:remainingCategoriesStates.enabled')
+                      : t('settings:remainingCategoriesStates.disabled')
+                    : t('settings:remainingCategoriesBatch31.notConfigured'),
                 ]}
                 isInstalled={configured}
                 onInstall={() =>
@@ -124,20 +124,22 @@ export function MulticastCategory() {
                   })
                 }
                 labels={{
-                  install: t('remainingCategories.configure'),
-                  installed: t('remainingCategoriesBatch31.configured'),
+                  install: t('settings:remainingCategories.configure'),
+                  installed: t(
+                    'settings:remainingCategoriesBatch31.configured',
+                  ),
                 }}
                 accessory={
                   <div className="flex items-center gap-1">
                     <Tooltip
-                      content={t('remainingCategories.configure')}
+                      content={t('settings:remainingCategories.configure')}
                       side="top"
                     >
                       <Button
                         size="icon-sm"
                         variant="secondary"
                         aria-label={t(
-                          'remainingCategoriesLabels.configureLabel',
+                          'settings:remainingCategoriesLabels.configureLabel',
                           { label: destination.label },
                         )}
                         onClick={() =>
@@ -152,7 +154,7 @@ export function MulticastCategory() {
                     </Tooltip>
                     {target ? (
                       <Tooltip
-                        content={t('remainingCategories.remove')}
+                        content={t('settings:remainingCategories.remove')}
                         side="top"
                       >
                         <Button
@@ -160,7 +162,7 @@ export function MulticastCategory() {
                           variant="text"
                           intent="danger"
                           aria-label={t(
-                            'remainingCategoriesLabels.removeLabel',
+                            'settings:remainingCategoriesLabels.removeLabel',
                             { label: destination.label },
                           )}
                           onClick={() => setPendingRemove(target)}
@@ -193,14 +195,14 @@ export function MulticastCategory() {
             ? webT()('a11yNamed.removeQuestion', {
                 name:
                   pendingRemove.label ??
-                  t('remainingCategoriesBatch31.thisDestination'),
+                  t('settings:remainingCategoriesBatch31.thisDestination'),
               })
             : t('multistream.removeTitle')
         }
         description={t(
-          'remainingCategories.thisStreamDestinationStopsReceiving',
+          'settings:remainingCategories.thisStreamDestinationStopsReceiving',
         )}
-        confirmLabel={t('remainingCategories.remove')}
+        confirmLabel={t('settings:remainingCategories.remove')}
         destructive
         onCancel={() => setPendingRemove(null)}
         onConfirm={() => {
@@ -223,7 +225,7 @@ export function MulticastCategory() {
 }
 
 export function AudioPluginsCategory() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const enabledPluginIds = useAudioFxStore((state) => state.enabledPluginIds);
   const togglePlugin = useAudioFxStore((state) => state.togglePlugin);
   const masteringEnabled = useMasteringFeatureStore((state) => state.enabled);
@@ -240,12 +242,12 @@ export function AudioPluginsCategory() {
       <AudioPluginToggleRow
         name="Reference Match"
         author="Pro Editor"
-        description={t('remainingCategories.matchATrackSLoudness')}
+        description={t('settings:remainingCategories.matchATrackSLoudness')}
         enabled={masteringEnabled}
         onToggle={() => setMasteringEnabled(!masteringEnabled)}
       />
       <p className="text-foreground-secondary text-xs">
-        {t('remainingCategories.enabledByDefaultTurningThis')}
+        {t('settings:remainingCategories.enabledByDefaultTurningThis')}
       </p>
       <div className="border-border my-1 border-t" />
       {ALL_PLUGIN_IDS.map((id) => {
@@ -263,7 +265,7 @@ export function AudioPluginsCategory() {
         );
       })}
       <p className="text-foreground-secondary text-xs">
-        {t('remainingCategories.onlyActivatedAudioPluginsAre')}
+        {t('settings:remainingCategories.onlyActivatedAudioPluginsAre')}
       </p>
     </div>
   );
@@ -283,7 +285,7 @@ export function ToolsCategory() {
 // section — see the file-level doc comment on PluginCategoryId. ───────────
 
 export function DiscoveryCategory() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const user = useAuthStore((s) => s.user);
 
   if (!user) {
@@ -320,10 +322,10 @@ const DISCOVER_WIDGET_DETAIL_KEYS = {
   'latest-releases': 'remainingCategoriesBatch31.widgetLatestReleases',
   'random-track': 'remainingCategoriesBatch31.widgetRandomTrack',
   'upcoming-events': 'remainingCategoriesBatch31.widgetUpcomingEvents',
-} as const satisfies Record<DiscoverWidgetId, ParseKeys<'web'>>;
+} as const satisfies Record<DiscoverWidgetId, ParseKeys<'settings'>>;
 
 function DiscoverWidgetPlugins() {
-  const { t } = useTranslation(['web', 'discover']);
+  const { t } = useTranslation(['web', 'discover', 'settings']);
   const enabledWidgets = useDiscoverStore((state) => state.enabledWidgets);
   const addWidget = useDiscoverStore((state) => state.addWidget);
   const [showInfo, setShowInfo] = useState(false);
@@ -332,13 +334,16 @@ function DiscoverWidgetPlugins() {
     <section className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-sm font-semibold tracking-wide uppercase">
-          {t('settingsAddOns.discoverWidgetsHeading')}
+          {t('settings:settingsAddOns.discoverWidgetsHeading')}
         </h3>
-        <Tooltip content={t('settingsAddOns.discoverWidgetsAbout')} side="top">
+        <Tooltip
+          content={t('settings:settingsAddOns.discoverWidgetsAbout')}
+          side="top"
+        >
           <Button
             size="icon-sm"
             variant="secondary"
-            aria-label={t('settingsAddOns.discoverWidgetsAbout')}
+            aria-label={t('settings:settingsAddOns.discoverWidgetsAbout')}
             aria-expanded={showInfo}
             onClick={() => setShowInfo((value) => !value)}
           >
@@ -358,7 +363,7 @@ function DiscoverWidgetPlugins() {
             aria-hidden
           />
           <p className="text-foreground text-sm">
-            {t('settingsAddOns.discoverWidgetsInfo')}
+            {t('settings:settingsAddOns.discoverWidgetsInfo')}
           </p>
         </Box>
       ) : null}
@@ -379,11 +384,11 @@ function DiscoverWidgetPlugins() {
             }
             name={t(WIDGET_LABEL_KEYS[id])}
             author="Tahti"
-            description={t(DISCOVER_WIDGET_DETAIL_KEYS[id])}
+            description={t(DISCOVER_WIDGET_DETAIL_KEYS[id], { ns: 'settings' })}
             category={t('nav.discover')}
             isInstalled={enabledWidgets.includes(id)}
             onInstall={() => addWidget(id)}
-            labels={{ installed: t('settingsAddOns.added') }}
+            labels={{ installed: t('settings:settingsAddOns.added') }}
           />
         ))}
       </div>
@@ -392,7 +397,7 @@ function DiscoverWidgetPlugins() {
 }
 
 export function ChannelCategory() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const user = useAuthStore((s) => s.user);
 
   if (!user?.channel) {

@@ -16,7 +16,7 @@ const SECTIONS: readonly NotificationsSettingsSection[] = [
 ];
 
 export function SettingsNotificationsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const notificationsSection = useSettingsModalStore(
     (s) => s.notificationsSection,
   );
@@ -37,13 +37,13 @@ export function SettingsNotificationsPanel() {
       items={[
         {
           id: 'notifications',
-          label: t('settingsBody.account.tabNotifications'),
+          label: t('settings:settingsBody.account.tabNotifications'),
           icon: <Bell size={14} />,
           content: <NotificationsVisibilityPanel />,
         },
         {
           id: 'mentions',
-          label: t('settingsBody.account.tabMentions'),
+          label: t('settings:settingsBody.account.tabMentions'),
           icon: <AtSign size={14} />,
           content: <MentionsPanel />,
         },

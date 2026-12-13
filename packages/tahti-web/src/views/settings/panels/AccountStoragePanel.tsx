@@ -36,7 +36,7 @@ export function usedColor(percent: number): string {
 
 /** Settings → Account → Storage: used vs free as a donut with totals. */
 export function AccountStoragePanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [storage, setStorage] = useState<StorageUsage | null>(null);
 
   useEffect(() => {
@@ -44,7 +44,9 @@ export function AccountStoragePanel() {
   }, []);
 
   if (!storage) {
-    return <InlineLoader label={t('settingsBody.account.loadingStorage')} />;
+    return (
+      <InlineLoader label={t('settings:settingsBody.account.loadingStorage')} />
+    );
   }
 
   const limited = !storage.unlimited && Boolean(storage.quotaBytes);
@@ -62,10 +64,10 @@ export function AccountStoragePanel() {
         </div>
         <div>
           <h2 className="font-semibold">
-            {t('settingsBody.account.yourStorage')}
+            {t('settings:settingsBody.account.yourStorage')}
           </h2>
           <p className="text-foreground-secondary mt-1 text-sm">
-            {t('settingsBody.account.storageDescription')}
+            {t('settings:settingsBody.account.storageDescription')}
           </p>
         </div>
       </div>
@@ -88,35 +90,35 @@ export function AccountStoragePanel() {
                 color: 'var(--background-secondary)',
               },
             ]}
-            centerLabel={t('settingsBody.account.used')}
+            centerLabel={t('settings:settingsBody.account.used')}
             centerValue={`${Math.round(usedPercent)}%`}
-            aria-label={t('settingsBody.account.storagePercentUsed', {
+            aria-label={t('settings:settingsBody.account.storagePercentUsed', {
               percent: Math.round(usedPercent),
             })}
           />
         ) : null}
         <div className="grid w-full flex-1 grid-cols-1 gap-3 sm:grid-cols-3">
           <StatTile
-            label={t('settingsBody.account.used')}
+            label={t('settings:settingsBody.account.used')}
             value={formatStorageBytes(storage.usedBytes)}
             tone="orange"
             icon={<HardDrive size={14} />}
           />
           <StatTile
-            label={t('settingsBody.account.storageFree')}
+            label={t('settings:settingsBody.account.storageFree')}
             value={
               limited
                 ? formatStorageBytes(freeBytes)
-                : t('settingsBody.account.unlimited')
+                : t('settings:settingsBody.account.unlimited')
             }
             tone="green"
             icon={<PieChart size={14} />}
           />
           <StatTile
-            label={t('settingsBody.account.quota')}
+            label={t('settings:settingsBody.account.quota')}
             value={
               storage.unlimited
-                ? t('settingsBody.account.unlimited')
+                ? t('settings:settingsBody.account.unlimited')
                 : formatStorageBytes(storage.quotaBytes)
             }
             tone="blue"
@@ -126,7 +128,7 @@ export function AccountStoragePanel() {
       </div>
 
       <SettingsHint>
-        {t('settingsBody.account.storageMembershipHint')}
+        {t('settings:settingsBody.account.storageMembershipHint')}
       </SettingsHint>
     </div>
   );

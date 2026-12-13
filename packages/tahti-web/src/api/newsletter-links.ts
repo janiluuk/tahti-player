@@ -1,11 +1,8 @@
 import { i18n } from '@tahti-player/i18n';
 
-import { apiBase } from './http';
+import { fetchApi } from './fetch-api';
 import { isForceMock } from './mode';
 
-/** Follows an emailed unsubscribe link. The API answers with a redirect to
- * `/newsletter/unsubscribed` when the token is valid and a 404 when it
- * isn't, so the redirect itself is the success signal. */
 export async function unsubscribeFromNewsletter(
   token: string,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
@@ -13,9 +10,9 @@ export async function unsubscribeFromNewsletter(
     return { ok: true };
   }
   try {
-    const res = await fetch(
-      `${apiBase()}/api/newsletter/unsubscribe/${encodeURIComponent(token)}`,
-      { credentials: 'include', redirect: 'manual' },
+    const res = await fetchApi(
+      `/api/newsletter/unsubscribe/${encodeURIComponent(token)}`,
+      { redirect: 'manual' },
     );
     if (res.type === 'opaqueredirect' || res.ok || res.status === 302) {
       return { ok: true };

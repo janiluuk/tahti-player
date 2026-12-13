@@ -26,14 +26,14 @@ export function NameplateFields({
   profile: ProfileFields;
   setProfile: (profile: ProfileFields) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const color = profile.nameplateColor ?? '';
   return (
     <div className="flex flex-col gap-3">
       <Input
-        label={t('nameplate.nameplate')}
-        help={t('nameplate.aShortLabelShownAs')}
-        placeholder={t('nameplate.rolePlaceholder')}
+        label={t('settings:nameplate.nameplate')}
+        help={t('settings:nameplate.aShortLabelShownAs')}
+        placeholder={t('settings:nameplate.rolePlaceholder')}
         maxLength={NAMEPLATE_MAX_LENGTH}
         value={profile.nameplateText ?? ''}
         onChange={(e) =>
@@ -41,7 +41,7 @@ export function NameplateFields({
         }
       />
       <ColorField
-        label={t('nameplate.nameplateColor')}
+        label={t('settings:nameplate.nameplateColor')}
         value={color || '#22d3ee'}
         detail={color || 'Default (your page accent)'}
         onChange={(next) => setProfile({ ...profile, nameplateColor: next })}
@@ -49,12 +49,15 @@ export function NameplateFields({
           <>
             <Nameplate text={profile.nameplateText} color={color || null} />
             {color ? (
-              <Tooltip content={t('nameplate.useThePageAccent')} side="top">
+              <Tooltip
+                content={t('settings:nameplate.useThePageAccent')}
+                side="top"
+              >
                 <Button
                   type="button"
                   size="icon-sm"
                   variant="secondary"
-                  aria-label={t('nameplate.useThePageAccent')}
+                  aria-label={t('settings:nameplate.useThePageAccent')}
                   onClick={() =>
                     setProfile({ ...profile, nameplateColor: null })
                   }
@@ -67,8 +70,8 @@ export function NameplateFields({
         }
       />
       <SettingsToggle
-        label={t('nameplate.showPageHero')}
-        help={t('nameplate.theHeaderCardWithYour')}
+        label={t('settings:nameplate.showPageHero')}
+        help={t('settings:nameplate.theHeaderCardWithYour')}
         value={profile.showPageHero ?? true}
         onChange={(showPageHero) => setProfile({ ...profile, showPageHero })}
       />

@@ -31,7 +31,7 @@ function tabForSection(section: SecuritySettingsSection | null): TabId {
 }
 
 function SecurityOverview() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const user = useAuthStore((s) => s.user);
   const hasPassword = accountHasPassword(user);
   const email = user?.email ?? null;
@@ -56,8 +56,8 @@ function SecurityOverview() {
   }, [focusTwoFactor]);
 
   const passwordLabel = hasPassword
-    ? t('settingsBody.account.changePassword')
-    : t('settingsBody.account.setPasswordAction');
+    ? t('settings:settingsBody.account.changePassword')
+    : t('settings:settingsBody.account.setPasswordAction');
 
   return (
     <div className="flex flex-col gap-8">
@@ -70,17 +70,17 @@ function SecurityOverview() {
         className="flex flex-col gap-3"
       >
         <h3 id={signInHeadingId} className="font-semibold">
-          {t('settingsBody.account.signInSection')}
+          {t('settings:settingsBody.account.signInSection')}
         </h3>
         <ul className="border-border divide-border divide-y rounded-lg border">
           <SettingsRow
             icon={<KeyRound size={16} />}
-            label={t('settingsBody.account.password')}
+            label={t('settings:settingsBody.account.password')}
             value={hasPassword ? '••••••••••' : undefined}
             note={
               hasPassword
-                ? t('settingsBody.account.passwordRowNote')
-                : t('settingsBody.account.noPasswordRowNote')
+                ? t('settings:settingsBody.account.passwordRowNote')
+                : t('settings:settingsBody.account.noPasswordRowNote')
             }
             action={
               <EditIconButton
@@ -92,12 +92,12 @@ function SecurityOverview() {
           />
           <SettingsRow
             icon={<Mail size={16} />}
-            label={t('settingsBody.account.email')}
-            value={email ?? t('settingsBody.account.emailRowMissing')}
-            note={t('settingsBody.account.emailRowNote')}
+            label={t('settings:settingsBody.account.email')}
+            value={email ?? t('settings:settingsBody.account.emailRowMissing')}
+            note={t('settings:settingsBody.account.emailRowNote')}
             action={
               <EditIconButton
-                label={t('settingsBody.account.changeEmail')}
+                label={t('settings:settingsBody.account.changeEmail')}
                 data-testid="security-edit-email"
                 onClick={() => setDialog('email')}
               />
@@ -122,7 +122,7 @@ function SecurityOverview() {
       <Dialog
         isOpen={dialog === 'email'}
         onClose={() => setDialog(null)}
-        title={t('settingsBody.account.changeEmail')}
+        title={t('settings:settingsBody.account.changeEmail')}
       >
         <ChangeEmailForm embedded currentEmail={email} />
       </Dialog>
@@ -131,7 +131,7 @@ function SecurityOverview() {
 }
 
 export function SecurityPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const securitySection = useSettingsModalStore((s) => s.securitySection);
   const selectedIndex = TABS.indexOf(tabForSection(securitySection));
 
@@ -150,19 +150,19 @@ export function SecurityPanel() {
       items={[
         {
           id: 'overview',
-          label: t('settingsBody.account.tabSecurityOverview'),
+          label: t('settings:settingsBody.account.tabSecurityOverview'),
           icon: <ShieldCheck size={14} />,
           content: <SecurityOverview />,
         },
         {
           id: 'devices',
-          label: t('settingsBody.account.tabDevices'),
+          label: t('settings:settingsBody.account.tabDevices'),
           icon: <MonitorSmartphone size={14} />,
           content: <DevicesSessionsPanel />,
         },
         {
           id: 'api-tokens',
-          label: t('settingsBody.account.tabApiTokens'),
+          label: t('settings:settingsBody.account.tabApiTokens'),
           icon: <KeyRound size={14} />,
           content: <ApiTokensPanel />,
         },

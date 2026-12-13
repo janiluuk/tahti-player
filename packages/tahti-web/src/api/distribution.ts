@@ -1,8 +1,7 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { webT } from '../lib/webT';
-import { getAuthSession } from './auth-session-client';
-import { apiBase } from './http';
+import { fetchApi } from './fetch-api';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -27,8 +26,7 @@ import type {
 async function requestText(
   path: string,
 ): Promise<{ data: string; status: number }> {
-  const res = await getAuthSession().fetchWithAuth(`${apiBase()}${path}`, {
-    credentials: 'include',
+  const res = await fetchApi(path, {
     headers: { Accept: 'application/json' },
   });
   if (!res.ok) {
