@@ -170,110 +170,114 @@ export function DiscussionsView() {
   const filters = FILTER_IDS.map((id) => ({ id, label: filterLabels[id] }));
 
   return (
-    <ViewShell
-      title={t('discussionsPage.discussions')}
-      classes={{ root: 'px-0 pt-0 mx-auto max-w-2xl', content: 'gap-4' }}
-    >
+    <div className="flex w-full flex-col gap-4">
       <PageBackLink to="/governance" label={t('discussionsPage.governance')} />
-      <p className="text-foreground-secondary text-sm">
-        {t('discussionsPage.topicsTheBoardOpenedFor')}
-      </p>
-      {!user ? (
-        <PageEmpty
-          icon="inbox"
-          title={t('empties.signInToReadTheDiscussions')}
-          description={t('empties.discussionsAreOpenToTahtiRy')}
-          action={
-            <Button onClick={() => useAuthModalStore.getState().open('login')}>
-              {t('discussionsPage.signIn')}
-            </Button>
-          }
-        />
-      ) : loading ? (
-        <PageLoading label={t('loading.loadingDiscussions')} />
-      ) : loadError && topics.length === 0 ? (
-        <PageError
-          title={t('loadErrors.couldNotLoadTheDiscussions')}
-          description={loadError}
-          onRetry={retry}
-        />
-      ) : (
-        <>
-          {loadError ? (
-            <PageErrorBanner
-              title={t('loadErrors.couldNotRefreshTheDiscussions')}
-              description={loadError}
-              onRetry={retry}
-            />
-          ) : null}
-          {topics.length === 0 ? (
-            <PageEmpty
-              icon="inbox"
-              title={t('empties.noDiscussionsYet')}
-              description={t('empties.whenTheBoardOpensATopic')}
-            />
-          ) : (
-            <GovernancePanel
-              title={t('discussionsPage.discussionTopics')}
-              icon={MessagesSquareIcon}
-              accent="cyan"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <FilterChips
-                  items={filters}
-                  selected={filter}
-                  onChange={(id) => setFilter(id as TopicFilter)}
-                  aria-label={t('discussionsPage.filterDiscussions')}
-                />
-                {topics.some((topic) => topic.unreadCount) ? (
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    onClick={() =>
-                      void markAllDiscussionsRead().then((result) => {
-                        if (!result.ok) {
-                          toast.error(result.error);
-                          return;
-                        }
-                        setTopics((all) =>
-                          all.map((topic) => ({ ...topic, unreadCount: 0 })),
-                        );
-                      })
-                    }
-                  >
-                    {t('discussionsPage.markAllRead')}
-                  </Button>
-                ) : null}
-              </div>
-              {shown.length === 0 ? (
-                <PageEmpty
-                  icon="inbox"
-                  title={t('empties.noTopicsHere')}
-                  description={t('empties.tryAnotherFilter')}
-                  action={
+      <ViewShell
+        title={t('discussionsPage.discussions')}
+        classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
+      >
+        <p className="text-foreground-secondary text-sm">
+          {t('discussionsPage.topicsTheBoardOpenedFor')}
+        </p>
+        {!user ? (
+          <PageEmpty
+            icon="inbox"
+            title={t('empties.signInToReadTheDiscussions')}
+            description={t('empties.discussionsAreOpenToTahtiRy')}
+            action={
+              <Button
+                onClick={() => useAuthModalStore.getState().open('login')}
+              >
+                {t('discussionsPage.signIn')}
+              </Button>
+            }
+          />
+        ) : loading ? (
+          <PageLoading label={t('loading.loadingDiscussions')} />
+        ) : loadError && topics.length === 0 ? (
+          <PageError
+            title={t('loadErrors.couldNotLoadTheDiscussions')}
+            description={loadError}
+            onRetry={retry}
+          />
+        ) : (
+          <>
+            {loadError ? (
+              <PageErrorBanner
+                title={t('loadErrors.couldNotRefreshTheDiscussions')}
+                description={loadError}
+                onRetry={retry}
+              />
+            ) : null}
+            {topics.length === 0 ? (
+              <PageEmpty
+                icon="inbox"
+                title={t('empties.noDiscussionsYet')}
+                description={t('empties.whenTheBoardOpensATopic')}
+              />
+            ) : (
+              <GovernancePanel
+                title={t('discussionsPage.discussionTopics')}
+                icon={MessagesSquareIcon}
+                accent="cyan"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <FilterChips
+                    items={filters}
+                    selected={filter}
+                    onChange={(id) => setFilter(id as TopicFilter)}
+                    aria-label={t('discussionsPage.filterDiscussions')}
+                  />
+                  {topics.some((topic) => topic.unreadCount) ? (
                     <Button
                       size="sm"
                       variant="secondary"
-                      onClick={() => setFilter('all')}
+                      onClick={() =>
+                        void markAllDiscussionsRead().then((result) => {
+                          if (!result.ok) {
+                            toast.error(result.error);
+                            return;
+                          }
+                          setTopics((all) =>
+                            all.map((topic) => ({ ...topic, unreadCount: 0 })),
+                          );
+                        })
+                      }
                     >
-                      {t('discussionsPage.showAll')}
+                      {t('discussionsPage.markAllRead')}
                     </Button>
-                  }
-                />
-              ) : (
-                <ul
-                  className="divide-border flex flex-col divide-y"
-                  aria-label={t('discussionsPage.discussionTopics')}
-                >
-                  {shown.map((topic) => (
-                    <TopicRow key={topic.id} topic={topic} />
-                  ))}
-                </ul>
-              )}
-            </GovernancePanel>
-          )}
-        </>
-      )}
-    </ViewShell>
+                  ) : null}
+                </div>
+                {shown.length === 0 ? (
+                  <PageEmpty
+                    icon="inbox"
+                    title={t('empties.noTopicsHere')}
+                    description={t('empties.tryAnotherFilter')}
+                    action={
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => setFilter('all')}
+                      >
+                        {t('discussionsPage.showAll')}
+                      </Button>
+                    }
+                  />
+                ) : (
+                  <ul
+                    className="divide-border flex flex-col divide-y"
+                    aria-label={t('discussionsPage.discussionTopics')}
+                  >
+                    {shown.map((topic) => (
+                      <TopicRow key={topic.id} topic={topic} />
+                    ))}
+                  </ul>
+                )}
+              </GovernancePanel>
+            )}
+          </>
+        )}
+      </ViewShell>
+    </div>
   );
 }

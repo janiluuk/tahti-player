@@ -321,241 +321,244 @@ export function DiscussionTopicView({ id }: { id: string }) {
   };
 
   return (
-    <ViewShell
-      title={topic?.title ?? i18n.t('web:motionDiscussionStates.discussion')}
-      classes={{ root: 'px-0 pt-0 mx-auto max-w-2xl', content: 'gap-4' }}
-    >
+    <div className="flex w-full flex-col gap-4">
       <PageBackLink
         to="/governance/discussions"
         label={t('discussionTopic.discussions')}
       />
-
-      {!user ? (
-        <PageEmpty
-          icon="inbox"
-          title={t('empties.signInToReadThisDiscussion')}
-          description={t('empties.discussionsAreOpenToTahtiRy')}
-          action={
-            <Button onClick={() => useAuthModalStore.getState().open('login')}>
-              {t('discussionTopic.signIn')}
-            </Button>
-          }
-        />
-      ) : loading ? (
-        <PageLoading label={t('loading.loadingTheDiscussion')} />
-      ) : !topic ? (
-        <PageError
-          title={t('loadErrors.couldNotLoadThisDiscussion')}
-          description={loadError ?? i18n.t('web:batch57.topicNotFound')}
-          onRetry={reload}
-        />
-      ) : (
-        <>
-          <Box
-            variant="tertiary"
-            className="border-t-accent-cyan flex flex-col gap-3 border-t-4"
-          >
-            <p className="text-foreground-secondary flex flex-wrap items-center gap-2 text-xs">
-              <span
-                className={cn(
-                  'inline-flex size-8 shrink-0 items-center justify-center rounded-md',
-                  governanceAccentChip('cyan'),
-                )}
+      <ViewShell
+        title={topic?.title ?? i18n.t('web:motionDiscussionStates.discussion')}
+        classes={{ root: 'px-0 pt-0', content: 'gap-4' }}
+      >
+        {!user ? (
+          <PageEmpty
+            icon="inbox"
+            title={t('empties.signInToReadThisDiscussion')}
+            description={t('empties.discussionsAreOpenToTahtiRy')}
+            action={
+              <Button
+                onClick={() => useAuthModalStore.getState().open('login')}
               >
-                <MessagesSquareIcon size={16} aria-hidden />
-              </span>
-              <span>
-                {t('discussionTopicViewBatch30.openedBy')}{' '}
-                <span className="text-foreground font-semibold">
-                  {topic.createdBy}
-                </span>
-              </span>
-              <ListingDate value={topic.createdAt} />
-              {topic.status === 'CLOSED' ? (
-                <Badge variant="pill" color="secondary">
-                  {t('discussionTopic.closed')}
-                </Badge>
-              ) : null}
-            </p>
-            <p className="text-sm leading-relaxed whitespace-pre-wrap">
-              {topic.body}
-            </p>
-            <div className="border-border border-t pt-3">
-              <FollowControls
-                topic={topic}
-                onChange={(following, muted) =>
-                  setTopic({ ...topic, following, muted })
-                }
-              />
-            </div>
-          </Box>
-
-          <section
-            className="flex flex-col gap-3"
-            aria-label={t('discussionTopic.replies')}
-          >
-            <h2 className="font-display text-lg font-bold">
-              {t('discussionTopicViewBatch30.replyCount', {
-                count: Math.max(topic.postCount, topic.posts.length),
-              })}
-            </h2>
-            {topic.posts.length === 0 ? (
-              <PageEmpty
-                title={t('empties.noReplies')}
-                action={
-                  topic.status === 'OPEN' ? (
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      className="gap-2"
-                      onClick={() => replyRef.current?.focus()}
-                    >
-                      <MessageSquarePlus size={16} aria-hidden />
-                      {t('emptyActions.beFirstToReply')}
-                    </Button>
-                  ) : undefined
-                }
-              />
-            ) : (
-              <>
-                {topic.hasEarlierPosts ? (
-                  <div>
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      disabled={loadingEarlier}
-                      onClick={() => void showEarlier()}
-                    >
-                      {loadingEarlier
-                        ? t('discussionTopicViewStates.loading')
-                        : t('discussionTopicViewStates.showEarlierReplies')}
-                    </Button>
-                  </div>
-                ) : null}
-                <ul className="flex flex-col gap-3 text-sm">
-                  {topic.posts.map((post) => (
-                    <li key={post.id}>
-                      <Box
-                        variant="secondary"
-                        shadow="none"
-                        className={cn(
-                          'flex flex-col gap-2 px-4 py-3',
-                          post.mine && 'border-l-accent-cyan border-l-4',
-                        )}
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <p className="text-foreground-secondary flex flex-wrap items-center gap-x-1.5 text-xs">
-                            <span className="text-foreground text-sm font-semibold">
-                              {post.author}
-                            </span>
-                            <ListingDate value={post.createdAt} />
-                            {post.editedAt ? (
-                              <span>
-                                {t('discussionTopicViewBatch30.edited')}
-                              </span>
-                            ) : null}
-                          </p>
-                          <span className="flex items-center gap-1">
-                            {post.mine ? null : (
-                              <ReportButton
-                                targetType="DISCUSSION_POST"
-                                targetId={post.id}
-                                label={t(
-                                  'discussionTopicViewBatch30.theReplyBy',
-                                  {
-                                    author: post.author,
-                                  },
-                                )}
-                                defaultReason="HARASSMENT"
-                                variant="text"
-                              />
-                            )}
-                            {post.mine &&
-                            topic.status === 'OPEN' &&
-                            editingId !== post.id ? (
-                              <EditIconButton
-                                label={t('discussionTopic.editYourReply')}
-                                variant="text"
-                                onClick={() => setEditingId(post.id)}
-                              />
-                            ) : null}
-                            {canRemove(post) ? (
-                              <Button
-                                size="sm"
-                                variant="text"
-                                aria-label={t(
-                                  'discussionTopicViewLabels.removeTheReplyByAuthor',
-                                  { author: post.author },
-                                )}
-                                onClick={() => setRemoving(post)}
-                              >
-                                {t('discussionTopic.remove')}
-                              </Button>
-                            ) : null}
-                          </span>
-                        </div>
-                        {editingId === post.id ? (
-                          <EditReplyForm
-                            topicId={topic.id}
-                            post={post}
-                            onDone={(saved) => {
-                              setEditingId(null);
-                              if (saved) {
-                                setTopic({
-                                  ...topic,
-                                  posts: topic.posts.map((p) =>
-                                    p.id === saved.id ? saved : p,
-                                  ),
-                                });
-                              }
-                            }}
-                          />
-                        ) : (
-                          <p className="leading-relaxed whitespace-pre-wrap">
-                            {post.body}
-                          </p>
-                        )}
-                      </Box>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </section>
-
-          {topic.status === 'CLOSED' ? (
+                {t('discussionTopic.signIn')}
+              </Button>
+            }
+          />
+        ) : loading ? (
+          <PageLoading label={t('loading.loadingTheDiscussion')} />
+        ) : !topic ? (
+          <PageError
+            title={t('loadErrors.couldNotLoadThisDiscussion')}
+            description={loadError ?? i18n.t('web:batch57.topicNotFound')}
+            onRetry={reload}
+          />
+        ) : (
+          <>
             <Box
               variant="tertiary"
-              shadow="none"
-              className="text-foreground-secondary flex items-center gap-2 text-sm"
+              className="border-t-accent-cyan flex flex-col gap-3 border-t-4"
             >
-              <LockIcon size={16} aria-hidden className="shrink-0" />
-              {t('discussionTopic.theBoardClosedThisTopic')}
+              <p className="text-foreground-secondary flex flex-wrap items-center gap-2 text-xs">
+                <span
+                  className={cn(
+                    'inline-flex size-8 shrink-0 items-center justify-center rounded-md',
+                    governanceAccentChip('cyan'),
+                  )}
+                >
+                  <MessagesSquareIcon size={16} aria-hidden />
+                </span>
+                <span>
+                  {t('discussionTopicViewBatch30.openedBy')}{' '}
+                  <span className="text-foreground font-semibold">
+                    {topic.createdBy}
+                  </span>
+                </span>
+                <ListingDate value={topic.createdAt} />
+                {topic.status === 'CLOSED' ? (
+                  <Badge variant="pill" color="secondary">
+                    {t('discussionTopic.closed')}
+                  </Badge>
+                ) : null}
+              </p>
+              <p className="text-sm leading-relaxed whitespace-pre-wrap">
+                {topic.body}
+              </p>
+              <div className="border-border border-t pt-3">
+                <FollowControls
+                  topic={topic}
+                  onChange={(following, muted) =>
+                    setTopic({ ...topic, following, muted })
+                  }
+                />
+              </div>
             </Box>
-          ) : (
-            <Box variant="tertiary" className="flex-col">
-              <ReplyForm
-                topicId={topic.id}
-                onPosted={reload}
-                textareaRef={replyRef}
-              />
-            </Box>
-          )}
-        </>
-      )}
-      <ConfirmDialog
-        destructive
-        isOpen={removing !== null}
-        title={t('discussionTopic.removeThisReply')}
-        description={
-          removing && !removing.mine
-            ? t('discussionTopicViewStates.itIsDeletedForEvery')
-            : t('discussionTopicViewStates.itIsDeletedForEvery2')
-        }
-        confirmLabel={t('discussionTopic.remove')}
-        onCancel={() => setRemoving(null)}
-        onConfirm={confirmRemove}
-      />
-    </ViewShell>
+
+            <section
+              className="flex flex-col gap-3"
+              aria-label={t('discussionTopic.replies')}
+            >
+              <h2 className="font-display text-lg font-bold">
+                {t('discussionTopicViewBatch30.replyCount', {
+                  count: Math.max(topic.postCount, topic.posts.length),
+                })}
+              </h2>
+              {topic.posts.length === 0 ? (
+                <PageEmpty
+                  title={t('empties.noReplies')}
+                  action={
+                    topic.status === 'OPEN' ? (
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        className="gap-2"
+                        onClick={() => replyRef.current?.focus()}
+                      >
+                        <MessageSquarePlus size={16} aria-hidden />
+                        {t('emptyActions.beFirstToReply')}
+                      </Button>
+                    ) : undefined
+                  }
+                />
+              ) : (
+                <>
+                  {topic.hasEarlierPosts ? (
+                    <div>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        disabled={loadingEarlier}
+                        onClick={() => void showEarlier()}
+                      >
+                        {loadingEarlier
+                          ? t('discussionTopicViewStates.loading')
+                          : t('discussionTopicViewStates.showEarlierReplies')}
+                      </Button>
+                    </div>
+                  ) : null}
+                  <ul className="flex flex-col gap-3 text-sm">
+                    {topic.posts.map((post) => (
+                      <li key={post.id}>
+                        <Box
+                          variant="secondary"
+                          shadow="none"
+                          className={cn(
+                            'flex flex-col gap-2 px-4 py-3',
+                            post.mine && 'border-l-accent-cyan border-l-4',
+                          )}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <p className="text-foreground-secondary flex flex-wrap items-center gap-x-1.5 text-xs">
+                              <span className="text-foreground text-sm font-semibold">
+                                {post.author}
+                              </span>
+                              <ListingDate value={post.createdAt} />
+                              {post.editedAt ? (
+                                <span>
+                                  {t('discussionTopicViewBatch30.edited')}
+                                </span>
+                              ) : null}
+                            </p>
+                            <span className="flex items-center gap-1">
+                              {post.mine ? null : (
+                                <ReportButton
+                                  targetType="DISCUSSION_POST"
+                                  targetId={post.id}
+                                  label={t(
+                                    'discussionTopicViewBatch30.theReplyBy',
+                                    {
+                                      author: post.author,
+                                    },
+                                  )}
+                                  defaultReason="HARASSMENT"
+                                  variant="text"
+                                />
+                              )}
+                              {post.mine &&
+                              topic.status === 'OPEN' &&
+                              editingId !== post.id ? (
+                                <EditIconButton
+                                  label={t('discussionTopic.editYourReply')}
+                                  variant="text"
+                                  onClick={() => setEditingId(post.id)}
+                                />
+                              ) : null}
+                              {canRemove(post) ? (
+                                <Button
+                                  size="sm"
+                                  variant="text"
+                                  aria-label={t(
+                                    'discussionTopicViewLabels.removeTheReplyByAuthor',
+                                    { author: post.author },
+                                  )}
+                                  onClick={() => setRemoving(post)}
+                                >
+                                  {t('discussionTopic.remove')}
+                                </Button>
+                              ) : null}
+                            </span>
+                          </div>
+                          {editingId === post.id ? (
+                            <EditReplyForm
+                              topicId={topic.id}
+                              post={post}
+                              onDone={(saved) => {
+                                setEditingId(null);
+                                if (saved) {
+                                  setTopic({
+                                    ...topic,
+                                    posts: topic.posts.map((p) =>
+                                      p.id === saved.id ? saved : p,
+                                    ),
+                                  });
+                                }
+                              }}
+                            />
+                          ) : (
+                            <p className="leading-relaxed whitespace-pre-wrap">
+                              {post.body}
+                            </p>
+                          )}
+                        </Box>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </section>
+
+            {topic.status === 'CLOSED' ? (
+              <Box
+                variant="tertiary"
+                shadow="none"
+                className="text-foreground-secondary flex items-center gap-2 text-sm"
+              >
+                <LockIcon size={16} aria-hidden className="shrink-0" />
+                {t('discussionTopic.theBoardClosedThisTopic')}
+              </Box>
+            ) : (
+              <Box variant="tertiary" className="flex-col">
+                <ReplyForm
+                  topicId={topic.id}
+                  onPosted={reload}
+                  textareaRef={replyRef}
+                />
+              </Box>
+            )}
+          </>
+        )}
+        <ConfirmDialog
+          destructive
+          isOpen={removing !== null}
+          title={t('discussionTopic.removeThisReply')}
+          description={
+            removing && !removing.mine
+              ? t('discussionTopicViewStates.itIsDeletedForEvery')
+              : t('discussionTopicViewStates.itIsDeletedForEvery2')
+          }
+          confirmLabel={t('discussionTopic.remove')}
+          onCancel={() => setRemoving(null)}
+          onConfirm={confirmRemove}
+        />
+      </ViewShell>
+    </div>
   );
 }

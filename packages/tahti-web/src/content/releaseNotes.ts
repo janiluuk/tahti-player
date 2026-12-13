@@ -46,6 +46,9 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Co-op is calmer: the correction request and motion draft forms open from a button, and Needs your attention shows its counts as pills.',
+          'Co-op sub-pages such as Suggest an idea, Discussions and the guide use the full page width and the same back arrow as the rest of the app.',
+          'In Finnish, the tracks tab and sort action now say kappaleet instead of äänet.',
           'The Comment button under tracks and channels has room between its icon and the word, and so does Be the first to reply in discussions.',
           'Radio station rows only show a search box once there are more than eight stations to look through.',
           'On an event page, the Event 1 of 6 counter sits at the top of the picture, so it no longer covers the date, place or price.',

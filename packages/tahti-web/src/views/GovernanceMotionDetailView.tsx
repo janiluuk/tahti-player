@@ -63,105 +63,106 @@ export function GovernanceMotionDetailView({ id }: { id: string }) {
   }, [user, id]);
 
   return (
-    <ViewShell
-      title={motion?.title ?? 'Motion'}
-      classes={{
-        root: 'px-0 pt-0 mx-auto max-w-3xl',
-        content: 'gap-6',
-      }}
-    >
+    <div className="flex w-full flex-col gap-4">
       <PageBackLink
         to="/governance"
         label={t('governanceMotionDetailView.governance')}
       />
+      <ViewShell
+        title={motion?.title ?? 'Motion'}
+        classes={{
+          root: 'px-0 pt-0',
+          content: 'gap-6',
+        }}
+      >
+        {!user && (
+          <Box variant="secondary" className="flex flex-col gap-3">
+            <p className="text-sm">
+              {t('governanceMotionDetailView.signInWithACooperative')}
+            </p>
+            <Button
+              size="sm"
+              className="w-fit"
+              onClick={() => useAuthModalStore.getState().open('login')}
+            >
+              {t('governanceMotionDetailView.logIn')}
+            </Button>
+          </Box>
+        )}
 
-      {!user && (
-        <Box variant="secondary" className="flex flex-col gap-3">
-          <p className="text-sm">
-            {t('governanceMotionDetailView.signInWithACooperative')}
+        {user && loading && <PageLoading label={t('loading.loadingMotion')} />}
+
+        {user && !loading && forbidden && (
+          <Box variant="secondary" className="flex flex-col gap-3">
+            <p className="text-sm">
+              {t('governanceMotionDetail.membersOnly', {
+                username: user.username,
+              })}
+            </p>
+            <Button
+              size="sm"
+              variant="secondary"
+              className="w-fit"
+              onClick={() => useSettingsModalStore.getState().open('account')}
+            >
+              {t('governanceMotionDetailView.manageMembership')}
+            </Button>
+          </Box>
+        )}
+
+        {user && !loading && !forbidden && !motion && (
+          <p className="text-foreground-secondary text-sm">
+            {error ?? i18n.t('web:batch57.motionNotFound')}
           </p>
-          <Button
-            size="sm"
-            className="w-fit"
-            onClick={() => useAuthModalStore.getState().open('login')}
-          >
-            {t('governanceMotionDetailView.logIn')}
-          </Button>
-        </Box>
-      )}
+        )}
 
-      {user && loading && <PageLoading label={t('loading.loadingMotion')} />}
+        {user && !loading && !forbidden && motion && (
+          <ul className="border-border divide-border divide-y overflow-hidden rounded-lg border">
+            <MotionCard
+              motion={motion}
+              description={motion.description}
+              isBoard={isBoard}
+              memberCount={members.length}
+              defaultExpanded
+              onChanged={reload}
+            />
+          </ul>
+        )}
 
-      {user && !loading && forbidden && (
-        <Box variant="secondary" className="flex flex-col gap-3">
-          <p className="text-sm">
-            {t('governanceMotionDetail.membersOnly', {
-              username: user.username,
-            })}
-          </p>
-          <Button
-            size="sm"
-            variant="secondary"
-            className="w-fit"
-            onClick={() => useSettingsModalStore.getState().open('account')}
-          >
-            {t('governanceMotionDetailView.manageMembership')}
-          </Button>
-        </Box>
-      )}
-
-      {user && !loading && !forbidden && !motion && (
-        <p className="text-foreground-secondary text-sm">
-          {error ?? i18n.t('web:batch57.motionNotFound')}
-        </p>
-      )}
-
-      {user && !loading && !forbidden && motion && (
-        <ul className="border-border divide-border divide-y overflow-hidden rounded-lg border">
-          <MotionCard
-            motion={motion}
-            description={motion.description}
-            isBoard={isBoard}
-            memberCount={members.length}
-            defaultExpanded
-            onChanged={reload}
-          />
-        </ul>
-      )}
-
-      {user && !loading && !forbidden && motion && (
-        <MotionMeetingNote
-          meeting={motion.meeting}
-          agendaItem={motion.agendaItem}
-        />
-      )}
-
-      {user && !loading && !forbidden && motion && isBoard && (
-        <MotionMeetingLinkControl motion={motion} onChanged={reload} />
-      )}
-
-      {user && !loading && !forbidden && motion && isBoard && (
-        <MotionAgendaItemControl motion={motion} onChanged={reload} />
-      )}
-
-      {user &&
-        !loading &&
-        !forbidden &&
-        motion?.state === 'DRAFT' &&
-        isBoard && (
-          <MotionCirculateControl
-            motionId={motion.id}
-            circulatedAt={motion.circulatedAt}
+        {user && !loading && !forbidden && motion && (
+          <MotionMeetingNote
+            meeting={motion.meeting}
+            agendaItem={motion.agendaItem}
           />
         )}
 
-      {user && !loading && !forbidden && motion && (
-        <MotionSeconders motionId={motion.id} refreshKey={motion} />
-      )}
+        {user && !loading && !forbidden && motion && isBoard && (
+          <MotionMeetingLinkControl motion={motion} onChanged={reload} />
+        )}
 
-      {user && !loading && !forbidden && motion?.state === 'CLOSED' && (
-        <MotionCertificatePanel motionId={motion.id} isBoard={isBoard} />
-      )}
-    </ViewShell>
+        {user && !loading && !forbidden && motion && isBoard && (
+          <MotionAgendaItemControl motion={motion} onChanged={reload} />
+        )}
+
+        {user &&
+          !loading &&
+          !forbidden &&
+          motion?.state === 'DRAFT' &&
+          isBoard && (
+            <MotionCirculateControl
+              motionId={motion.id}
+              circulatedAt={motion.circulatedAt}
+            />
+          )}
+
+        {user && !loading && !forbidden && motion && (
+          <MotionSeconders motionId={motion.id} refreshKey={motion} />
+        )}
+
+        {user && !loading && !forbidden && motion?.state === 'CLOSED' && (
+          <MotionCertificatePanel motionId={motion.id} isBoard={isBoard} />
+        )}
+      </ViewShell>
+    </div>
   );
 }

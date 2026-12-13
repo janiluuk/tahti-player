@@ -100,11 +100,7 @@ export function FeatureRequestsView() {
 
   const body = (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <PageBackLink
-          to="/governance"
-          label={t('governanceMembersView.governance')}
-        />
+      <div className="flex flex-wrap items-center justify-end gap-2">
         {user && !forbidden ? (
           <Button
             size="sm"
@@ -398,14 +394,17 @@ export function FeatureRequestsView() {
   );
 
   return (
-    <ViewShell
-      title={t('featureRequestsView.featureRequests')}
-      classes={{
-        root: 'px-0 pt-0 mx-auto max-w-3xl',
-        content: 'gap-6',
-      }}
-    >
-      {body}
-    </ViewShell>
+    <div className="flex w-full flex-col gap-4">
+      <PageBackLink
+        to="/governance"
+        label={t('governanceMembersView.governance')}
+      />
+      <ViewShell
+        title={t('featureRequestsView.featureRequests')}
+        classes={{ root: 'px-0 pt-0', content: 'gap-6' }}
+      >
+        {body}
+      </ViewShell>
+    </div>
   );
 }
