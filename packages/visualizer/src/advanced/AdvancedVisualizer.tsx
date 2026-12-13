@@ -140,7 +140,7 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
         fillSyntheticPlaybackFreq(freqBuf, nowMs);
         return;
       }
-      readFreq(nowMs);
+      analyser.getByteFrequencyData(freqBuf);
     };
 
     const readTime = (nowMs: number) => {
