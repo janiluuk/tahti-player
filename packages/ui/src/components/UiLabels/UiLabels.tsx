@@ -52,6 +52,8 @@ export type UiLabels = {
   playOrShiftQueue: (playLabel: string) => string;
   /** Names the toast region. */
   notifications: string;
+  /** Screen reader hint after a link that opens a new tab. */
+  opensInNewTab: string;
 
   aboutNamed: (name: string) => string;
 };
@@ -108,6 +110,7 @@ export const defaultUiLabels: UiLabels = {
   openTrack: 'Open track',
   playOrShiftQueue: (playLabel) => `${playLabel} · Shift+click to queue`,
   notifications: 'Notifications',
+  opensInNewTab: '(opens in a new tab)',
 };
 
 const UiLabelsContext = createContext<UiLabels>(defaultUiLabels);

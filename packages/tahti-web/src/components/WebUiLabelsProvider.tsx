@@ -61,6 +61,7 @@ export function WebUiLabelsProvider({ children }: { children: ReactNode }) {
       playOrShiftQueue: (playLabel) =>
         t('uiLabels.playOrShiftQueue', { play: playLabel }),
       notifications: t('uiLabels.notifications'),
+      opensInNewTab: t('uiLabels.opensInNewTab'),
     };
   }, [t, language]);
   return <UiLabelsProvider value={labels}>{children}</UiLabelsProvider>;

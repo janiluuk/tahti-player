@@ -97,8 +97,7 @@ export function MentionTextarea({
         </ul>
       ) : null}
       <p className="text-foreground-secondary text-xs">
-        Type @ followed by at least two characters to tag a Tahti user. Tagged
-        users receive a notification when saved.
+        {t('mentionTextareaText.mentionHint')}
       </p>
     </div>
   );

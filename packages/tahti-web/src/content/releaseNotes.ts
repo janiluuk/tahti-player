@@ -156,6 +156,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'Screen readers announce links that open a new tab in your own language, and the tip for tagging people with @ in a bio is translated.',
           'The Finish setting up your profile prompt after signing in now appears in your own language instead of English.',
           'Settings → Security → Devices names each sign-in by browser and system, such as Firefox on Linux, instead of a long browser code.',
           'A link to Settings → About opens What’s new straight away instead of landing on Account.',

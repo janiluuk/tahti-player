@@ -4402,7 +4402,8 @@
       "yourContacts": "Yhteystietosi"
     },
     "mentionTextareaText": {
-      "mentionSuggestions": "Mainintaehdotukset"
+      "mentionSuggestions": "Mainintaehdotukset",
+      "mentionHint": "Kirjoita @ ja vähintään kaksi merkkiä merkitäksesi Tahti-käyttäjän. Merkityt käyttäjät saavat ilmoituksen, kun tallennat."
     },
     "listeningPartyJoinButtonText": {
       "leave": "Poistu"
@@ -5210,6 +5211,7 @@
       "doneSelecting": "Valmis",
       "editTrack": "Muokkaa kappaletta",
       "openTrack": "Avaa kappale",
+      "opensInNewTab": "(avautuu uuteen välilehteen)",
       "notifications": "Ilmoitukset",
       "playOrShiftQueue": "{{play}} · Vaihto+napsautus lisää jonoon",
       "aboutNamed": "Tietoa: {{name}}"

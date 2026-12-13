@@ -4402,7 +4402,8 @@
       "yourContacts": "Your contacts"
     },
     "mentionTextareaText": {
-      "mentionSuggestions": "Mention suggestions"
+      "mentionSuggestions": "Mention suggestions",
+      "mentionHint": "Type @ followed by at least two characters to tag a Tahti user. Tagged users receive a notification when saved."
     },
     "listeningPartyJoinButtonText": {
       "leave": "Leave"
@@ -5210,6 +5211,7 @@
       "doneSelecting": "Done",
       "editTrack": "Edit track",
       "openTrack": "Open track",
+      "opensInNewTab": "(opens in a new tab)",
       "notifications": "Notifications",
       "playOrShiftQueue": "{{play}} · Shift+click to queue",
       "aboutNamed": "About {{name}}"
