@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.613',
+    version: '0.0.614',
     sections: [
       {
         id: 'listen',
@@ -48,6 +48,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         highlights: [
           'Tahti Radio keeps playing through a brief hiccup in its stream: the player retries before reporting the station down, and a track whose audio file has gone is taken out of the rotation within minutes, so it stops coming back on air.',
           'Visualizers now react immediately when internet radio stations like Jouluradio start playing, and keep gently moving even on browsers or streams that cannot share live audio levels.',
+          'The Radio row on Listen holds still while it loads and then fills in once, so station cards don’t wobble or shuffle into place as the page opens.',
+          'Listen shows cover art on every card and track as soon as the page opens, instead of leaving empty squares until you scroll, and cards settle in place rather than sliding around while the page fills in.',
           'The active Tahti Radio show name now appears in the player bar, mini player, full-screen player, browser tab and Listen Stations row so you always know what programme is on.',
           'Tracks whose audio file is missing no longer stall retrying the same signed link: the player reports them right away, skips past them across Tahti Radio playlists and Just played, and falls back to radio when nothing else is queued.',
           'Tahti Radio now runs named shows: the show on air is named beside now playing, and the radio page and Tahti Radio’s station page list what’s coming up and when.',

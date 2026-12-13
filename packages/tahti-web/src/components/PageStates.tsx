@@ -34,10 +34,12 @@ export function ContentReveal({
 export function CardsRowSkeleton({
   cards = 5,
   chrome = true,
+  pulse = true,
   className,
 }: {
   cards?: number;
   chrome?: boolean;
+  pulse?: boolean;
   className?: string;
 }) {
   return (
@@ -48,8 +50,16 @@ export function CardsRowSkeleton({
     >
       {chrome ? (
         <div className="flex min-h-10 items-center justify-between gap-4">
-          <Skeleton shape="line" className="h-5 w-36 max-w-[40%]" />
-          <Skeleton shape="line" className="hidden h-8 w-48 sm:block" />
+          <Skeleton
+            shape="line"
+            pulse={pulse}
+            className="h-5 w-36 max-w-[40%]"
+          />
+          <Skeleton
+            shape="line"
+            pulse={pulse}
+            className="hidden h-8 w-48 sm:block"
+          />
         </div>
       ) : null}
       <div className="flex gap-2 overflow-hidden pb-2">
@@ -59,13 +69,16 @@ export function CardsRowSkeleton({
             data-testid="cards-row-skeleton-card"
             className="border-border/40 bg-background-secondary/60 flex w-46 shrink-0 flex-col gap-2 rounded-md border-(length:--border-width) p-2"
           >
-            <Skeleton className="aspect-square w-full rounded-md" />
+            <Skeleton
+              pulse={pulse}
+              className="aspect-square w-full rounded-md"
+            />
             <div className="flex flex-col">
               <div className="flex h-6 items-center">
-                <Skeleton shape="line" className="h-3 w-4/5" />
+                <Skeleton shape="line" pulse={pulse} className="h-3 w-4/5" />
               </div>
               <div className="flex h-6 items-center">
-                <Skeleton shape="line" className="h-2.5 w-3/5" />
+                <Skeleton shape="line" pulse={pulse} className="h-2.5 w-3/5" />
               </div>
             </div>
           </div>

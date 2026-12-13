@@ -1,6 +1,8 @@
 export {
   MediaArtwork,
   MediaArtworkDefaultProvider,
+  MediaArtworkLoadingProvider,
+  useMediaArtworkLoading,
   MediaArtworkRenditionProvider,
   MEDIA_ROW_GROUP,
   renditionSrcSet,
@@ -8,6 +10,7 @@ export {
   useMediaArtworkRendition,
   type MediaArtworkAction,
   type MediaArtworkDefaultSrc,
+  type MediaArtworkLoading,
   type MediaArtworkProps,
   type MediaArtworkRenditionSrc,
   type MediaArtworkRenditionWidth,

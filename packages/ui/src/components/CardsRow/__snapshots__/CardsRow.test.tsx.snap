@@ -255,7 +255,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
                 alt="Midnight Drive"
                 class="h-full w-full object-cover"
                 decoding="async"
-                loading="lazy"
+                loading="eager"
                 src="https://picsum.photos/300?random=1"
               />
               <div
@@ -347,7 +347,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
                 alt="Northern Lights"
                 class="h-full w-full object-cover"
                 decoding="async"
-                loading="lazy"
+                loading="eager"
                 src="https://picsum.photos/300?random=2"
               />
               <div
@@ -439,7 +439,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
                 alt="Echoes of Silence"
                 class="h-full w-full object-cover"
                 decoding="async"
-                loading="lazy"
+                loading="eager"
                 src="https://picsum.photos/300?random=3"
               />
               <div
@@ -531,7 +531,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
                 alt="Harbour Lights"
                 class="h-full w-full object-cover"
                 decoding="async"
-                loading="lazy"
+                loading="eager"
                 src="https://picsum.photos/300?random=4"
               />
               <div
@@ -623,7 +623,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
                 alt="Frost Patterns"
                 class="h-full w-full object-cover"
                 decoding="async"
-                loading="lazy"
+                loading="eager"
                 src="https://picsum.photos/300?random=5"
               />
               <div
@@ -715,7 +715,7 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
                 alt="Slow Rivers"
                 class="h-full w-full object-cover"
                 decoding="async"
-                loading="lazy"
+                loading="eager"
                 src="https://picsum.photos/300?random=6"
               />
               <div

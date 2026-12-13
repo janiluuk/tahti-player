@@ -104,6 +104,34 @@ describe('RadioStationsRow', () => {
     ).not.toBeInTheDocument();
   });
 
+  it('holds the still skeleton until the Tahti station has loaded, so cards do not shift in', async () => {
+    let resolveStation: (value: unknown) => void = () => {};
+    radioPublic.fetchRadioStation.mockReturnValue(
+      new Promise((resolve) => {
+        resolveStation = resolve;
+      }),
+    );
+    const { container } = await renderRow({
+      data: [ylexPreset],
+      status: 'ready',
+    });
+    expect(
+      screen.queryByRole('button', { name: 'Play YleX' }),
+    ).not.toBeInTheDocument();
+    expect(
+      container.querySelector('[data-testid="listen-radio"]'),
+    ).toHaveAttribute('data-status', 'loading');
+    expect(
+      container.querySelector('[data-testid="skeleton"]:not(.animate-pulse)'),
+    ).not.toBeNull();
+
+    resolveStation({ data: null, playable: null, meta: { source: 'mock' } });
+    expect(
+      await screen.findByRole('button', { name: 'Play YleX' }),
+    ).toBeInTheDocument();
+    expect(container.querySelector('[data-status="loading"]')).toBeNull();
+  });
+
   it('shows one card per station once a preset covers it', async () => {
     await renderRow({ data: [ylexPreset], status: 'ready' });
     expect(

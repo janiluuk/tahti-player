@@ -131,6 +131,7 @@ export function RadioStationsRow({
   const { t } = useTranslation('web');
   const [tahtiRadio, setTahtiRadio] = useState<TahtiPlayable | null>(null);
   const [tahtiRadioShow, setTahtiRadioShow] = useState<string | null>(null);
+  const [tahtiRadioSettled, setTahtiRadioSettled] = useState(false);
   const refreshInFlight = useRef(false);
 
   useEffect(() => {
@@ -142,7 +143,12 @@ export function RadioStationsRow({
           setTahtiRadioShow(data?.nowPlayingShow?.name ?? null);
         }
       })
-      .catch(() => undefined);
+      .catch(() => undefined)
+      .finally(() => {
+        if (!cancelled) {
+          setTahtiRadioSettled(true);
+        }
+      });
     return () => {
       cancelled = true;
     };
@@ -193,6 +199,7 @@ export function RadioStationsRow({
   // for it (matched by name) — the preset's admin-uploaded artwork wins when
   // both exist for the same station.
   const presetsSettled = presets.status !== 'loading';
+  const rowSettled = presetsSettled && tahtiRadioSettled;
   const items = useMemo<RadioRowItem[]>(() => {
     const presetNames = new Set(radioPresets.map((preset) => preset.name));
     const catalog = (presetsSettled ? enabledStationIds : [])
@@ -298,7 +305,14 @@ export function RadioStationsRow({
       <ListenSection
         data-testid={testId}
         title={heading}
-        status={items.length > (tahtiRadio ? 1 : 0) ? 'ready' : presets.status}
+        status={
+          !rowSettled
+            ? 'loading'
+            : items.length > (tahtiRadio ? 1 : 0)
+              ? 'ready'
+              : presets.status
+        }
+        staticSkeleton
         empty={items.length === 0}
         emptyTitle={t('listen.noRadioStations')}
         emptyDescription={

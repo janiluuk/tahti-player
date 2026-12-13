@@ -4,8 +4,40 @@ import {
   MEDIA_ROW_GROUP,
   MediaArtwork,
   MediaArtworkDefaultProvider,
+  MediaArtworkLoadingProvider,
   MediaArtworkRenditionProvider,
 } from './MediaArtwork';
+
+describe('MediaArtwork image loading', () => {
+  it('loads lazily by default', () => {
+    render(<MediaArtwork src="https://cdn.example/cover.webp" alt="Cover" />);
+    expect(screen.getByRole('img', { name: 'Cover' })).toHaveAttribute(
+      'loading',
+      'lazy',
+    );
+  });
+
+  it('loads eagerly under MediaArtworkLoadingProvider', () => {
+    render(
+      <MediaArtworkLoadingProvider value="eager">
+        <MediaArtwork src="https://cdn.example/cover.webp" alt="Cover" />
+        <MediaArtwork
+          src="https://cdn.example/small.webp"
+          alt="Small"
+          size="sm"
+        />
+      </MediaArtworkLoadingProvider>,
+    );
+    expect(screen.getByRole('img', { name: 'Cover' })).toHaveAttribute(
+      'loading',
+      'eager',
+    );
+    expect(screen.getByRole('img', { name: 'Small' })).toHaveAttribute(
+      'loading',
+      'eager',
+    );
+  });
+});
 
 describe('MediaArtwork play / queue', () => {
   it('uses a neutral text overlay on thumb and sm play controls', () => {

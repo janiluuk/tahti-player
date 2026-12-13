@@ -21,6 +21,28 @@ describe('ListenSection', () => {
     expect(screen.queryByText('ready')).toBeNull();
   });
 
+  it('keeps the cards skeleton still when staticSkeleton is set', () => {
+    render(
+      <ListenSection
+        title="Radio"
+        status="loading"
+        staticSkeleton
+        empty
+        emptyTitle="No stations"
+        onRetry={vi.fn()}
+      >
+        <div>ready</div>
+      </ListenSection>,
+    );
+    const cards = screen.getAllByTestId('cards-row-skeleton-card');
+    expect(cards).toHaveLength(5);
+    for (const card of cards) {
+      expect(card.querySelector('[data-testid="skeleton"]')).not.toHaveClass(
+        'animate-pulse',
+      );
+    }
+  });
+
   it('gives the loading heading the CardsRow header height', () => {
     render(
       <ListenSection
