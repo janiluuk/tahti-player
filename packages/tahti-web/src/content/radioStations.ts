@@ -18,6 +18,19 @@ export type RadioStation = {
 
 export const RADIO_STATIONS: RadioStation[] = [
   {
+    id: 'jouluradio',
+    name: 'Jouluradio',
+    logoUrl: 'https://livetaajuus.fi/media/logos/jouluradio.png',
+    language: 'Finnish',
+    bitrateKbps: 128,
+    codec: 'AAC',
+    genre: 'Christmas',
+    streamUrl:
+      'https://aud-stream-jouluradio01.nm-elemental.nelonenmedia.fi/master.m3u8',
+    detailUrl: 'https://www.jouluradio.fi/',
+    nowPlayingIcyOnly: true,
+  },
+  {
     id: 'ylex',
     name: 'YleX',
     logoUrl: '/radio-logos/ylex.webp',
