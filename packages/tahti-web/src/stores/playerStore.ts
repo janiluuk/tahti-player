@@ -753,19 +753,25 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
   },
 
   skipFailed: () => {
-    const { queue, currentId, failedSkips, repeatMode } = get();
-    if (!currentId || failedSkips + 1 >= queue.length) {
-      return false;
-    }
-    const idx = queue.findIndex((q) => q.id === currentId);
+    const s = get();
+    const idx = s.currentId
+      ? s.queue.findIndex((q) => q.id === s.currentId)
+      : -1;
     const nextItem =
-      queue[idx + 1] ?? (repeatMode !== 'off' ? queue[0] : undefined);
-    if (!nextItem || nextItem.id === currentId) {
-      return false;
+      idx >= 0 && s.failedSkips + 1 < s.queue.length
+        ? (s.queue[idx + 1] ??
+          (s.repeatMode !== 'off' ? s.queue[0] : undefined))
+        : undefined;
+    if (nextItem && nextItem.id !== s.currentId) {
+      set({ failedSkips: s.failedSkips + 1 });
+      s.playQueueIndex(nextItem.id);
+      return true;
     }
-    set({ failedSkips: failedSkips + 1 });
-    get().playQueueIndex(nextItem.id);
-    return true;
+    if (!s.isLive && s.lastRadioPlayable) {
+      s.play(s.lastRadioPlayable);
+      return true;
+    }
+    return false;
   },
 
   previous: () => {

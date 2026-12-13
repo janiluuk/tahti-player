@@ -136,6 +136,7 @@ export function RadioView() {
   const signedIn = Boolean(user);
   const canEditPlaylist = hasAccountRole(user, 'BOARD');
   const play = usePlayerStore((s) => s.play);
+  const playFromList = usePlayerStore((s) => s.playFromList);
   const enqueue = usePlayerStore((s) => s.enqueue);
   const currentId = usePlayerStore((s) => s.currentId);
   const playerStatus = usePlayerStore((s) => s.status);
@@ -480,6 +481,7 @@ export function RadioView() {
             playerStatus,
             queueIds,
             onPlay: play,
+            onPlayList: playFromList,
             onTogglePause: () =>
               setPlayerStatus(
                 playerStatus === 'playing' || playerStatus === 'loading'

@@ -65,4 +65,19 @@ describe('skipFailed', () => {
     expect(usePlayerStore.getState().skipFailed()).toBe(false);
     expect(current()).toBe('local:b');
   });
+
+  it('returns to the last radio station when the failing track has no next item', () => {
+    const radio: TahtiPlayable = {
+      id: 'radio:tahti-radio',
+      kind: 'radio',
+      title: 'Tahti Radio',
+      artist: 'Tahti',
+      streamUrl: 'https://cdn.example/tahti-radio/master.m3u8',
+      protocol: 'hls',
+    };
+    usePlayerStore.getState().play(radio);
+    usePlayerStore.getState().play(track('broken'));
+    expect(usePlayerStore.getState().skipFailed()).toBe(true);
+    expect(current()).toBe('radio:tahti-radio');
+  });
 });

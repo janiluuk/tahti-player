@@ -74,6 +74,7 @@ export function TahtiRadioStationView() {
   const stationOverrides = useListenerWidgetsStore((s) => s.stationOverrides);
 
   const play = usePlayerStore((s) => s.play);
+  const playFromList = usePlayerStore((s) => s.playFromList);
   const enqueue = usePlayerStore((s) => s.enqueue);
   const currentId = usePlayerStore((s) => s.currentId);
   const status = usePlayerStore((s) => s.status);
@@ -362,41 +363,55 @@ export function TahtiRadioStationView() {
         >
           <h2 className="text-base font-bold">{t('radio.tabJustPlayed')}</h2>
           <RadioTrackTable
-            rows={recent.map((item) => {
-              const playable = playableForRecent(item);
-              const rowCurrent = playable !== null && currentId === playable.id;
-              const rowPlaying =
-                rowCurrent && (status === 'playing' || status === 'loading');
-              return {
-                id: item.id,
-                title: item.title,
-                artistName: item.artistName,
-                artworkUrl: item.artworkUrl,
-                artworkSeed: item.soundId ?? item.id,
-                current: rowCurrent,
-                playing: rowPlaying,
-                annotation: formatRadioAgo(item.playedAt),
-                onPlay: playable
-                  ? () => {
-                      if (rowCurrent) {
-                        setStatus(rowPlaying ? 'paused' : 'playing');
-                      } else {
-                        play(playable);
+            rows={(() => {
+              const entries = recent.map((item) => ({
+                item,
+                playable: playableForRecent(item),
+              }));
+              const playableList = entries
+                .map((entry) => entry.playable)
+                .filter((entry): entry is TahtiPlayable => entry !== null);
+              return entries.map(({ item, playable }) => {
+                const rowCurrent =
+                  playable !== null && currentId === playable.id;
+                const rowPlaying =
+                  rowCurrent && (status === 'playing' || status === 'loading');
+                const playIndex = playable
+                  ? playableList.indexOf(playable)
+                  : -1;
+                return {
+                  id: item.id,
+                  title: item.title,
+                  artistName: item.artistName,
+                  artworkUrl: item.artworkUrl,
+                  artworkSeed: item.soundId ?? item.id,
+                  current: rowCurrent,
+                  playing: rowPlaying,
+                  annotation: formatRadioAgo(item.playedAt),
+                  onPlay: playable
+                    ? () => {
+                        if (rowCurrent) {
+                          setStatus(rowPlaying ? 'paused' : 'playing');
+                        } else if (playIndex >= 0) {
+                          playFromList(playableList, playIndex);
+                        } else {
+                          play(playable);
+                        }
                       }
-                    }
-                  : undefined,
-                onQueue: playable ? () => enqueue(playable) : undefined,
-                onInfo: () =>
-                  setInfoTrack({
-                    title: item.title,
-                    artistName: item.artistName,
-                    artistUsername: item.artistUsername,
-                    artworkUrl: item.artworkUrl,
-                    meta: formatRadioAgo(item.playedAt),
-                    playable,
-                  }),
-              };
-            })}
+                    : undefined,
+                  onQueue: playable ? () => enqueue(playable) : undefined,
+                  onInfo: () =>
+                    setInfoTrack({
+                      title: item.title,
+                      artistName: item.artistName,
+                      artistUsername: item.artistUsername,
+                      artworkUrl: item.artworkUrl,
+                      meta: formatRadioAgo(item.playedAt),
+                      playable,
+                    }),
+                };
+              });
+            })()}
           />
         </section>
       ) : null}

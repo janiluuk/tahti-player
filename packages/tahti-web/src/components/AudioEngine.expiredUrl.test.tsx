@@ -3,6 +3,7 @@ import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as client from '../api/client';
+import * as playbackFailure from '../api/playback-failure';
 import type { TahtiPlayable } from '../api/types';
 import { usePlayerStore } from '../stores/playerStore';
 import { AudioEngine, clearStreamsWithoutCors } from './AudioEngine';
@@ -98,5 +99,38 @@ describe('AudioEngine with an expired signed URL', () => {
 
     expect(detail).not.toHaveBeenCalled();
     expect(usePlayerStore.getState().status).toBe('error');
+  });
+
+  it('reports and skips instead of looping when the refreshed signed URL also 404s', async () => {
+    const detail = vi.spyOn(client, 'fetchTrackDetail').mockResolvedValue({
+      data: {
+        audioUrl: 'https://cdn.example/flac/bad.flac?X-Amz-Signature=new2',
+      },
+      meta: { source: 'api' },
+    } as Awaited<ReturnType<typeof client.fetchTrackDetail>>);
+    const report = vi
+      .spyOn(playbackFailure, 'reportUnplayableSound')
+      .mockImplementation(() => undefined);
+    const { fire } = mount();
+    act(() =>
+      usePlayerStore
+        .getState()
+        .playFromList([signedTrack('bad'), signedTrack('good')], 0),
+    );
+
+    fire('error');
+    fire('error');
+    await flush();
+
+    expect(detail).toHaveBeenCalledTimes(1);
+    expect(usePlayerStore.getState().currentId).toBe('sound:bad');
+
+    fire('error');
+    fire('error');
+    await flush();
+
+    expect(detail).toHaveBeenCalledTimes(1);
+    expect(report).toHaveBeenCalledWith('bad');
+    expect(usePlayerStore.getState().currentId).toBe('sound:good');
   });
 });
