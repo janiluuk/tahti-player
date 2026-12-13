@@ -5,7 +5,9 @@ export {
   loadAdminNamespace,
   loadDiscoverNamespace,
   loadGovernanceNamespace,
+  loadLibraryNamespace,
   loadListenNamespace,
+  loadSettingsNamespace,
   loadStudioNamespace,
 } from './i18n';
 export { useTranslation } from 'react-i18next';

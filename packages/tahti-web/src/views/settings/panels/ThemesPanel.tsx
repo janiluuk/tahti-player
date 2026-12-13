@@ -43,7 +43,7 @@ import { useAuthStore } from '../../../stores/authStore';
 import { useSettingsModalStore } from '../../../stores/settingsModalStore';
 
 export function ThemesPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const {
     themes,
     customThemes,
@@ -138,11 +138,11 @@ export function ThemesPanel() {
         <div className="flex flex-wrap items-center gap-4">
           <span className="flex items-center gap-1">
             <span className="text-sm font-semibold">
-              {t('settingsThemes.themeLabel')}
+              {t('settings:settingsThemes.themeLabel')}
             </span>
             <HelpTip
-              label={t('settingsThemes.helpLabel')}
-              content={t('settingsThemes.hint')}
+              label={t('settings:settingsThemes.helpLabel')}
+              content={t('settings:settingsThemes.hint')}
             />
           </span>
           <ThemeController
@@ -159,14 +159,14 @@ export function ThemesPanel() {
               onChange={(enabled) => {
                 setColorMode(enabled ? 'system' : dark ? 'dark' : 'light');
               }}
-              label={t('settingsThemes.matchSystem')}
+              label={t('settings:settingsThemes.matchSystem')}
             />
             <span className="text-sm font-medium">
-              {t('settingsThemes.matchSystem')}
+              {t('settings:settingsThemes.matchSystem')}
             </span>
             <HelpTip
-              label={t('settingsThemes.helpLabel')}
-              content={t('settingsThemes.matchSystemTooltip')}
+              label={t('settings:settingsThemes.helpLabel')}
+              content={t('settings:settingsThemes.matchSystemTooltip')}
             />
           </div>
         </div>
@@ -179,7 +179,7 @@ export function ThemesPanel() {
         items={[
           {
             id: 'browse',
-            label: t('settingsThemes.browse'),
+            label: t('settings:settingsThemes.browse'),
             icon: <LayoutGrid size={14} />,
             content: (
               <div className="flex flex-col gap-3">
@@ -197,7 +197,7 @@ export function ThemesPanel() {
                       aria-hidden
                     />
                     <span>
-                      {t('settingsThemes.currentTheme')}{' '}
+                      {t('settings:settingsThemes.currentTheme')}{' '}
                       <span className="font-semibold">{activeThemeName}</span>
                     </span>
                   </p>
@@ -211,7 +211,7 @@ export function ThemesPanel() {
                         key={theme.id}
                         name={theme.name}
                         headingLevel={2}
-                        description={t('settingsThemes.builtIn')}
+                        description={t('settings:settingsThemes.builtIn')}
                         author="Tahti"
                         palette={theme.palette}
                         isInstalled
@@ -219,13 +219,13 @@ export function ThemesPanel() {
                         onInstall={() => setTheme(theme.id)}
                         onApply={() => setTheme(theme.id)}
                         labels={{
-                          apply: t('settingsThemes.apply'),
-                          active: t('settingsThemes.active'),
+                          apply: t('settings:settingsThemes.apply'),
+                          active: t('settings:settingsThemes.active'),
                         }}
                         accessory={
                           configurable ? (
                             <Tooltip
-                              content={t('settingsThemes.configure', {
+                              content={t('settings:settingsThemes.configure', {
                                 name: theme.name,
                               })}
                               side="top"
@@ -233,9 +233,12 @@ export function ThemesPanel() {
                               <Button
                                 size="icon-sm"
                                 variant="secondary"
-                                aria-label={t('settingsThemes.configure', {
-                                  name: theme.name,
-                                })}
+                                aria-label={t(
+                                  'settings:settingsThemes.configure',
+                                  {
+                                    name: theme.name,
+                                  },
+                                )}
                                 onClick={() => setConfiguringThemeId(theme.id)}
                               >
                                 <Settings2Icon size={14} aria-hidden />
@@ -251,7 +254,7 @@ export function ThemesPanel() {
                 {customEntries.length > 0 && (
                   <div className="flex flex-col gap-1.5">
                     <h2 className="text-foreground-secondary text-xs uppercase">
-                      {t('settingsThemes.importedThemes')}
+                      {t('settings:settingsThemes.importedThemes')}
                     </h2>
                     <div className="flex flex-col gap-1.5">
                       {customEntries.map(([id, theme]) => {
@@ -269,10 +272,11 @@ export function ThemesPanel() {
                             name={theme.name}
                             description={
                               theme.description ??
-                              t('settingsThemes.importedTheme')
+                              t('settings:settingsThemes.importedTheme')
                             }
                             author={
-                              theme.author ?? t('settingsThemes.imported')
+                              theme.author ??
+                              t('settings:settingsThemes.imported')
                             }
                             palette={palette}
                             tags={theme.tags}
@@ -282,24 +286,27 @@ export function ThemesPanel() {
                             onApply={() => setTheme(id)}
                             onUninstall={() => removeCustomTheme(id)}
                             labels={{
-                              apply: t('settingsThemes.apply'),
-                              active: t('settingsThemes.active'),
-                              uninstall: t('settingsThemes.remove'),
+                              apply: t('settings:settingsThemes.apply'),
+                              active: t('settings:settingsThemes.active'),
+                              uninstall: t('settings:settingsThemes.remove'),
                             }}
                             accessory={
                               <>
                                 {configurable ? (
                                   <Tooltip
-                                    content={t('settingsThemes.configure', {
-                                      name: theme.name,
-                                    })}
+                                    content={t(
+                                      'settings:settingsThemes.configure',
+                                      {
+                                        name: theme.name,
+                                      },
+                                    )}
                                     side="top"
                                   >
                                     <Button
                                       size="icon-sm"
                                       variant="secondary"
                                       aria-label={t(
-                                        'settingsThemes.configure',
+                                        'settings:settingsThemes.configure',
                                         { name: theme.name },
                                       )}
                                       onClick={() => setConfiguringThemeId(id)}
@@ -309,7 +316,7 @@ export function ThemesPanel() {
                                   </Tooltip>
                                 ) : null}
                                 <Tooltip
-                                  content={t('settingsThemes.rename', {
+                                  content={t('settings:settingsThemes.rename', {
                                     name: theme.name,
                                   })}
                                   side="top"
@@ -317,9 +324,12 @@ export function ThemesPanel() {
                                   <Button
                                     size="icon-sm"
                                     variant="secondary"
-                                    aria-label={t('settingsThemes.rename', {
-                                      name: theme.name,
-                                    })}
+                                    aria-label={t(
+                                      'settings:settingsThemes.rename',
+                                      {
+                                        name: theme.name,
+                                      },
+                                    )}
                                     onClick={() =>
                                       setRenamingTheme({
                                         id,
@@ -333,7 +343,7 @@ export function ThemesPanel() {
                                 {signedIn && !isPresetCustomThemeId(id) ? (
                                   <Tooltip
                                     content={t(
-                                      'settingsThemes.submitToCatalog',
+                                      'settings:settingsThemes.submitToCatalog',
                                     )}
                                     side="top"
                                   >
@@ -341,7 +351,7 @@ export function ThemesPanel() {
                                       size="icon-sm"
                                       variant="secondary"
                                       aria-label={t(
-                                        'settingsThemes.submitToCommunity',
+                                        'settings:settingsThemes.submitToCommunity',
                                         {
                                           name: theme.name,
                                         },
@@ -366,7 +376,7 @@ export function ThemesPanel() {
                                             }
                                             toast.success(
                                               t(
-                                                'settingsThemes.sentForReview',
+                                                'settings:settingsThemes.sentForReview',
                                                 {
                                                   name: theme.name,
                                                 },
@@ -382,14 +392,16 @@ export function ThemesPanel() {
                                   </Tooltip>
                                 ) : null}
                                 <Tooltip
-                                  content={t('settingsThemes.exportJson')}
+                                  content={t(
+                                    'settings:settingsThemes.exportJson',
+                                  )}
                                   side="top"
                                 >
                                   <Button
                                     size="icon-sm"
                                     variant="secondary"
                                     aria-label={t(
-                                      'settingsThemes.exportAsJson',
+                                      'settings:settingsThemes.exportAsJson',
                                       {
                                         name: theme.name,
                                       },
@@ -409,7 +421,7 @@ export function ThemesPanel() {
                 )}
                 {submissionsError ? (
                   <PageError
-                    title={t('settingsThemes.submissionsError')}
+                    title={t('settings:settingsThemes.submissionsError')}
                     description={submissionsError}
                     onRetry={loadSubmissions}
                   />
@@ -424,7 +436,7 @@ export function ThemesPanel() {
           },
           {
             id: 'editor',
-            label: t('settingsThemes.editor'),
+            label: t('settings:settingsThemes.editor'),
             icon: <Pencil size={14} />,
             content: themeSection === 1 ? <ThemeEditor /> : null,
           },
@@ -436,7 +448,9 @@ export function ThemesPanel() {
         onClose={() => setConfiguringThemeId(null)}
         className="max-w-lg"
       >
-        <Dialog.Title>{t('settingsThemes.configureTheme')}</Dialog.Title>
+        <Dialog.Title>
+          {t('settings:settingsThemes.configureTheme')}
+        </Dialog.Title>
         <div className="mt-4 flex flex-col gap-4">
           <div className="border-border h-40 overflow-hidden rounded-lg border">
             <ChannelVisualizer
@@ -451,7 +465,7 @@ export function ThemesPanel() {
           />
         </div>
         <Dialog.Actions>
-          <Dialog.Close>{t('settingsThemes.done')}</Dialog.Close>
+          <Dialog.Close>{t('settings:settingsThemes.done')}</Dialog.Close>
         </Dialog.Actions>
       </Dialog.Root>
 
@@ -468,11 +482,13 @@ export function ThemesPanel() {
             setRenamingTheme(null);
           }}
         >
-          <Dialog.Title>{t('settingsThemes.renameTheme')}</Dialog.Title>
+          <Dialog.Title>
+            {t('settings:settingsThemes.renameTheme')}
+          </Dialog.Title>
           <div className="mt-4">
             <Input
               autoComplete="off"
-              label={t('settingsThemes.name')}
+              label={t('settings:settingsThemes.name')}
               value={renamingTheme?.name ?? ''}
               onChange={(e) =>
                 setRenamingTheme((cur) =>

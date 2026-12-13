@@ -23,7 +23,7 @@ import {
 import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { HelpTitle } from '../../components/HelpTitle';
 import { PageError } from '../../components/PageStates';
-import { webT } from '../../lib/webT';
+import { settingsT } from '../../lib/webT';
 import { showOAuthPlatform, SocialOAuthPlatform } from './SocialOAuthPlatform';
 import { SocialPostNow } from './SocialPostNow';
 
@@ -31,24 +31,24 @@ const PLATFORMS: Record<
   SocialAutoPostPlatform,
   {
     name: string;
-    accountLabel: ParseKeys<'web'>;
+    accountLabel: ParseKeys<['web', 'settings']>;
     accountPlaceholder: string;
-    secretLabel: ParseKeys<'web'>;
+    secretLabel: ParseKeys<['web', 'settings']>;
     templateMax: number;
   }
 > = {
   mastodon: {
     name: 'Mastodon',
-    accountLabel: 'socialAutoPostBatch30.instanceUrl',
+    accountLabel: 'settings:socialAutoPostBatch30.instanceUrl',
     accountPlaceholder: 'https://mastodon.social',
-    secretLabel: 'socialAutoPostBatch30.accessToken',
+    secretLabel: 'settings:socialAutoPostBatch30.accessToken',
     templateMax: 500,
   },
   bluesky: {
     name: 'Bluesky',
-    accountLabel: 'socialAutoPostBatch30.handle',
+    accountLabel: 'settings:socialAutoPostBatch30.handle',
     accountPlaceholder: 'you.bsky.social',
-    secretLabel: 'socialAutoPostBatch30.appPassword',
+    secretLabel: 'settings:socialAutoPostBatch30.appPassword',
     templateMax: 300,
   },
 };
@@ -62,7 +62,7 @@ function PlatformForm({
   status: SocialPlatformStatus;
   onChanged: (settings: SocialAutoPostSettings | null) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const copy = PLATFORMS[platform];
   const [account, setAccount] = useState(status.accountLabel ?? '');
   const [secret, setSecret] = useState('');
@@ -102,8 +102,10 @@ function PlatformForm({
       setSecret('');
       toast.success(
         status.connected
-          ? t('socialAutoPostBatch30.settingsSaved', { name: copy.name })
-          : t('socialAutoPostBatch30.connected', { name: copy.name }),
+          ? t('settings:socialAutoPostBatch30.settingsSaved', {
+              name: copy.name,
+            })
+          : t('settings:socialAutoPostBatch30.connected', { name: copy.name }),
       );
       onChanged(result.data);
     });
@@ -117,7 +119,7 @@ function PlatformForm({
         return;
       }
       toast.success(
-        t('socialAutoPostBatch30.disconnected', { name: copy.name }),
+        t('settings:socialAutoPostBatch30.disconnected', { name: copy.name }),
       );
       onChanged(null);
     });
@@ -135,10 +137,10 @@ function PlatformForm({
         <h3 className="text-sm font-semibold">{copy.name}</h3>
         <Badge variant="pill" color={status.connected ? 'green' : 'secondary'}>
           {status.connected
-            ? webT()('templateText.connectedAs', {
+            ? settingsT()('templateText.connectedAs', {
                 name: status.accountLabel ?? copy.name,
               })
-            : t('socialAutoPostBatch30.notConnected')}
+            : t('settings:socialAutoPostBatch30.notConnected')}
         </Badge>
       </div>
       <form
@@ -162,7 +164,7 @@ function PlatformForm({
             value={secret}
             placeholder={
               status.connected
-                ? t('socialAutoPostBatch30.leaveBlankToKeep')
+                ? t('settings:socialAutoPostBatch30.leaveBlankToKeep')
                 : ''
             }
             onChange={(event) => setSecret(event.target.value)}
@@ -170,22 +172,24 @@ function PlatformForm({
         </div>
         <div className="flex flex-wrap gap-4">
           <Toggle
-            label={t('socialAutoPost.postNewReleases')}
+            label={t('settings:socialAutoPost.postNewReleases')}
             checked={onRelease}
             onChange={setOnRelease}
           />
           <Toggle
-            label={t('socialAutoPost.postWhenIGoLive')}
+            label={t('settings:socialAutoPost.postWhenIGoLive')}
             checked={onLive}
             onChange={setOnLive}
           />
         </div>
         <Input
-          label={t('socialAutoPost.postText')}
-          help={`${t('socialAutoPostBatch30.fillsInPlaceholders')} ${
+          label={t('settings:socialAutoPost.postText')}
+          help={`${t('settings:socialAutoPostBatch30.fillsInPlaceholders')} ${
             status.connected
-              ? t('socialAutoPostBatch30.notifyOnFailure', { name: copy.name })
-              : t('socialAutoPostBatch30.connectingPostsTest', {
+              ? t('settings:socialAutoPostBatch30.notifyOnFailure', {
+                  name: copy.name,
+                })
+              : t('settings:socialAutoPostBatch30.connectingPostsTest', {
                   name: copy.name,
                 })
           }`}
@@ -202,14 +206,16 @@ function PlatformForm({
               intent="danger"
               onClick={() => setConfirmDisconnect(true)}
             >
-              {t('socialAutoPost.disconnect')}
+              {t('settings:socialAutoPost.disconnect')}
             </Button>
           ) : null}
           <SaveButton
             label={
               status.connected
-                ? t('socialAutoPostBatch30.save')
-                : t('socialAutoPostBatch30.connectName', { name: copy.name })
+                ? t('settings:socialAutoPostBatch30.save')
+                : t('settings:socialAutoPostBatch30.connectName', {
+                    name: copy.name,
+                  })
             }
             saving={saving}
             disabled={saving || !canSave}
@@ -220,9 +226,13 @@ function PlatformForm({
       <ConfirmDialog
         destructive
         isOpen={confirmDisconnect}
-        title={t('socialAutoPostLabels.disconnectName', { name: copy.name })}
-        description={t('socialAutoPost.tahtiForgetsTheSavedCredentials')}
-        confirmLabel={t('socialAutoPost.disconnect')}
+        title={t('settings:socialAutoPostLabels.disconnectName', {
+          name: copy.name,
+        })}
+        description={t(
+          'settings:socialAutoPost.tahtiForgetsTheSavedCredentials',
+        )}
+        confirmLabel={t('settings:socialAutoPost.disconnect')}
         onCancel={() => setConfirmDisconnect(false)}
         onConfirm={disconnect}
       />
@@ -231,7 +241,7 @@ function PlatformForm({
 }
 
 export function SocialAutoPost() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [settings, setSettings] = useState<SocialAutoPostSettings | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [version, setVersion] = useState(0);
@@ -274,8 +284,8 @@ export function SocialAutoPost() {
     <div className="flex flex-col gap-3" data-testid="social-autopost">
       <HelpTitle
         as="h2"
-        title={t('socialAutoPost.autoPost')}
-        help={t('socialAutoPost.postToYourOwnAccounts')}
+        title={t('settings:socialAutoPost.autoPost')}
+        help={t('settings:socialAutoPost.postToYourOwnAccounts')}
       />
       {(['mastodon', 'bluesky'] as const).map((platform) => (
         <PlatformForm

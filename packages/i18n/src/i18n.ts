@@ -6,7 +6,9 @@ import {
   DISCOVER_NAMESPACE,
   GOVERNANCE_NAMESPACE,
   lazyLocaleBackend,
+  LIBRARY_NAMESPACE,
   LISTEN_NAMESPACE,
+  SETTINGS_NAMESPACE,
   STUDIO_NAMESPACE,
 } from './lazyLocales';
 import { DEFAULT_LOCALE } from './locales';
@@ -72,6 +74,14 @@ export function loadDiscoverNamespace(): Promise<void> {
 /** Resolves once the governance strings for the current language (and English) are loaded. */
 export function loadGovernanceNamespace(): Promise<void> {
   return i18n.loadNamespaces(GOVERNANCE_NAMESPACE);
+}
+
+export function loadSettingsNamespace(): Promise<void> {
+  return i18n.loadNamespaces(SETTINGS_NAMESPACE);
+}
+
+export function loadLibraryNamespace(): Promise<void> {
+  return i18n.loadNamespaces(LIBRARY_NAMESPACE);
 }
 
 export default i18n;

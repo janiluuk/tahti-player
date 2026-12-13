@@ -8,7 +8,7 @@ import type {
   NativeProviderImportResult,
   NativeProviderImportSpace,
 } from '../../lib/nativeLibrary';
-import { webT } from '../../lib/webT';
+import { libraryT } from '../../lib/webT';
 import type {
   SetImportSource,
   SetImportSummary,
@@ -221,7 +221,7 @@ export function useProviderSetImport({
           return;
         }
         if (tracks.length === 0) {
-          setError(webT()('formErrors30i.setNoTracks'));
+          setError(libraryT()('formErrors30i.setNoTracks'));
           setPhase('pick');
           return;
         }
@@ -238,7 +238,7 @@ export function useProviderSetImport({
         setPhase('review');
       } catch (failure) {
         setError(
-          webT()('desktopLib30k.couldNotLoadSet', {
+          libraryT()('library:desktopLib30k.couldNotLoadSet', {
             reason: errorText(failure),
           }),
         );
@@ -256,7 +256,9 @@ export function useProviderSetImport({
       set = await source.resolveLink(link);
     } catch (failure) {
       setError(
-        webT()('desktopLib30k.couldNotLoadSet', { reason: errorText(failure) }),
+        libraryT()('library:desktopLib30k.couldNotLoadSet', {
+          reason: errorText(failure),
+        }),
       );
       setPhase('pick');
       return;

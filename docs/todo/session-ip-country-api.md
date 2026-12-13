@@ -14,5 +14,5 @@ Web side shipped in 0.0.550: Settings → Security → Devices shows `countryCod
 
 ## Left
 
-- Merge + deploy tahti-org
-- Live sign-in on tahti.live shows country and IP under Devices
+- [x] Merge + deploy tahti-org (`tahti-org#1228`, confirmed live in `next-50u`: prod sessions return `ipAddress`/`countryCode`)
+- [ ] Live sign-in on tahti.live shows country and IP under Devices

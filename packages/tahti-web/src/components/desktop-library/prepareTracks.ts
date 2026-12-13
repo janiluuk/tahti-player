@@ -18,16 +18,16 @@ export async function prepareTracks(ids: string[]) {
       PREPARE_PLAYLIST_NAME,
     );
     toast.success(
-      i18n.t('web:prepareTracksLeftovers.addedTo', {
+      i18n.t('library:prepareTracksLeftovers.addedTo', {
         what:
           ids.length === 1
-            ? i18n.t('web:prepareTracksLeftovers.track')
-            : i18n.t('web:prepareTracksLeftovers.tracksAdded', {
+            ? i18n.t('library:prepareTracksLeftovers.track')
+            : i18n.t('library:prepareTracksLeftovers.tracksAdded', {
                 count: ids.length,
               }),
         playlist: playlistName,
         created: created
-          ? i18n.t('web:prepareTracksLeftovers.newPlaylist')
+          ? i18n.t('library:prepareTracksLeftovers.newPlaylist')
           : '',
       }),
     );
@@ -35,7 +35,7 @@ export async function prepareTracks(ids: string[]) {
     toast.error(
       failure instanceof Error
         ? failure.message
-        : i18n.t('web:prepareTracksLeftovers.couldNotAddToPrepare'),
+        : i18n.t('library:prepareTracksLeftovers.couldNotAddToPrepare'),
     );
   }
 }

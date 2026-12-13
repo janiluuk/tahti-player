@@ -114,16 +114,18 @@ function showCallbackToast(
   if (status === 'connected') {
     toast.success(
       providerLabel
-        ? i18n.t('web:authToasts.connected', { provider: providerLabel })
-        : i18n.t('web:authToasts.connectedGeneric'),
+        ? i18n.t('settings:authToasts.connected', { provider: providerLabel })
+        : i18n.t('settings:authToasts.connectedGeneric'),
     );
   } else if (status === 'login') {
-    toast.info(i18n.t('web:authToasts.signInFirst'));
+    toast.info(i18n.t('settings:authToasts.signInFirst'));
   } else if (status) {
     toast.error(
       providerLabel
-        ? i18n.t('web:authToasts.connectFailed', { provider: providerLabel })
-        : i18n.t('web:authToasts.connectFailedGeneric'),
+        ? i18n.t('settings:authToasts.connectFailed', {
+            provider: providerLabel,
+          })
+        : i18n.t('settings:authToasts.connectFailedGeneric'),
     );
   }
   const socialToast = socialCallbackToast(social);

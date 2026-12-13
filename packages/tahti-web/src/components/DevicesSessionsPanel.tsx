@@ -39,7 +39,7 @@ function countryName(code: string | null | undefined): string | null {
 }
 
 export function DevicesSessionsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [sessions, setSessions] = useState<DeviceSession[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -101,7 +101,7 @@ export function DevicesSessionsPanel() {
           disabled={busy}
           onClick={() => setSignOutAll(true)}
         >
-          {t('authToasts.signOutEverywhere')}
+          {t('settings:authToasts.signOutEverywhere')}
         </Button>
       </div>
 
@@ -158,7 +158,7 @@ export function DevicesSessionsPanel() {
                   </p>
                 </div>
                 {!session.current ? (
-                  <Tooltip content={t('authToasts.signOut')}>
+                  <Tooltip content={t('settings:authToasts.signOut')}>
                     <Button
                       size="icon-sm"
                       variant="ghost"
@@ -182,9 +182,9 @@ export function DevicesSessionsPanel() {
         destructive
         isOpen={Boolean(pending)}
         onCancel={() => setPending(null)}
-        title={t('authToasts.signOutDeviceTitle')}
-        description={t('authToasts.signOutDeviceDescription')}
-        confirmLabel={t('authToasts.signOut')}
+        title={t('settings:authToasts.signOutDeviceTitle')}
+        description={t('settings:authToasts.signOutDeviceDescription')}
+        confirmLabel={t('settings:authToasts.signOut')}
         onConfirm={() => {
           if (!pending || busy) {
             return;
@@ -194,13 +194,13 @@ export function DevicesSessionsPanel() {
             .then(() => {
               setSessions((rows) => rows.filter((s) => s.id !== pending.id));
               setPending(null);
-              toast.success(t('authToasts.deviceSignedOut'));
+              toast.success(t('settings:authToasts.deviceSignedOut'));
             })
             .catch((err) => {
               toast.error(
                 err instanceof Error
                   ? err.message
-                  : t('authToasts.signOutFailed'),
+                  : t('settings:authToasts.signOutFailed'),
               );
             })
             .finally(() => setBusy(false));
@@ -211,9 +211,9 @@ export function DevicesSessionsPanel() {
         destructive
         isOpen={signOutAll}
         onCancel={() => setSignOutAll(false)}
-        title={t('authToasts.signOutEverywhereTitle')}
-        description={t('authToasts.signOutEverywhereDescription')}
-        confirmLabel={t('authToasts.signOutEverywhere')}
+        title={t('settings:authToasts.signOutEverywhereTitle')}
+        description={t('settings:authToasts.signOutEverywhereDescription')}
+        confirmLabel={t('settings:authToasts.signOutEverywhere')}
         onConfirm={() => {
           if (busy) {
             return;
@@ -222,14 +222,14 @@ export function DevicesSessionsPanel() {
           void revokeAllDeviceSessions()
             .then(() => {
               setSignOutAll(false);
-              toast.success(t('authToasts.signedOutEverywhere'));
+              toast.success(t('settings:authToasts.signedOutEverywhere'));
               window.location.assign('/');
             })
             .catch((err) => {
               toast.error(
                 err instanceof Error
                   ? err.message
-                  : t('authToasts.signOutFailed'),
+                  : t('settings:authToasts.signOutFailed'),
               );
             })
             .finally(() => setBusy(false));

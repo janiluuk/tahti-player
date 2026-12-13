@@ -12,7 +12,7 @@ import { SettingsToggle } from '../SettingsFields';
 /** The artist's switch for their channel page starting playback on its own
  * when a listener opens it. Hidden until the setting has been read. */
 export function ChannelAutoplayToggle() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [enabled, setEnabled] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -33,8 +33,8 @@ export function ChannelAutoplayToggle() {
 
   return (
     <SettingsToggle
-      label={t('toggles.channelAutoplay.label')}
-      help={t('toggles.channelAutoplay.description')}
+      label={t('settings:toggles.channelAutoplay.label')}
+      help={t('settings:toggles.channelAutoplay.description')}
       value={enabled}
       onChange={(value) => {
         const previous = enabled;
@@ -45,7 +45,7 @@ export function ChannelAutoplayToggle() {
             toast.error(result.error);
             return;
           }
-          toast.success(t('toggles.channelAutoplay.saved'));
+          toast.success(t('settings:toggles.channelAutoplay.saved'));
         });
       }}
     />

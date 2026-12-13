@@ -39,7 +39,7 @@ export function LibraryRootsBlock({
   onStopWatching,
   onChangeWatching,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   return (
     <div
       className="border-border flex flex-col gap-1.5 rounded-md border p-2"
@@ -47,7 +47,7 @@ export function LibraryRootsBlock({
     >
       <div className="flex items-center gap-1">
         <p className="flex-1 text-xs font-semibold">
-          {t('libraryRoots.watchedFolders')}
+          {t('library:libraryRoots.watchedFolders')}
         </p>
         <Button
           className="gap-1.5"
@@ -61,11 +61,11 @@ export function LibraryRootsBlock({
           ) : (
             <FolderPlusIcon size={14} aria-hidden />
           )}
-          {t('libraryRootsBlockText.addFolder')}
+          {t('library:libraryRootsBlockText.addFolder')}
         </Button>
         {roots.length > 0 && canToggleWatching ? (
           <Toggle
-            label={t('libraryRoots.watchFoldersForChanges')}
+            label={t('library:libraryRoots.watchFoldersForChanges')}
             checked={watching}
             onChange={(enabled) => onChangeWatching(enabled)}
           />
@@ -83,13 +83,13 @@ export function LibraryRootsBlock({
             ) : (
               <RefreshCwIcon size={14} aria-hidden />
             )}
-            {t('libraryRootsBlockBatch34.rescan')}
+            {t('library:libraryRootsBlockBatch34.rescan')}
           </Button>
         ) : null}
       </div>
       {roots.length === 0 ? (
         <p className="text-foreground-secondary text-xs">
-          {t('libraryRoots.addAFolderToKeep')}
+          {t('library:libraryRoots.addAFolderToKeep')}
         </p>
       ) : (
         <ul className="flex flex-col gap-1">
@@ -112,27 +112,30 @@ export function LibraryRootsBlock({
                     }
                   >
                     {root.available
-                      ? `${t('libraryRootsBlockBatch34.trackCount', {
+                      ? `${t('library:libraryRootsBlockBatch34.trackCount', {
                           count: root.trackCount,
                         })}${
                           root.missingCount
-                            ? t('libraryRootsBlockBatch34.missingCount', {
-                                n: root.missingCount,
-                              })
+                            ? t(
+                                'library:libraryRootsBlockBatch34.missingCount',
+                                {
+                                  n: root.missingCount,
+                                },
+                              )
                             : ''
                         }`
-                      : t('libraryRootsBlockBatch34.folderNotFound')}
+                      : t('library:libraryRootsBlockBatch34.folderNotFound')}
                   </p>
                 </div>
               </Tooltip>
               <Tooltip
-                content={t('libraryRoots.relinkToAnotherFolder')}
+                content={t('library:libraryRoots.relinkToAnotherFolder')}
                 side="top"
               >
                 <Button
                   size="icon-sm"
                   variant="text"
-                  aria-label={t('libraryRootsBlockBatch34.relinkName', {
+                  aria-label={t('library:libraryRootsBlockBatch34.relinkName', {
                     name: basename(root.path),
                   })}
                   onClick={() => onRelink(root)}
@@ -145,7 +148,10 @@ export function LibraryRootsBlock({
                   )}
                 </Button>
               </Tooltip>
-              <Tooltip content={t('libraryRoots.stopWatching')} side="top">
+              <Tooltip
+                content={t('library:libraryRoots.stopWatching')}
+                side="top"
+              >
                 <Button
                   size="icon-sm"
                   variant="text"

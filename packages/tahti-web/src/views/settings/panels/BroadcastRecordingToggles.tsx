@@ -14,7 +14,7 @@ import {
 import { SettingsToggle } from '../SettingsFields';
 
 export function BroadcastRecordingToggles() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [autoRecord, setAutoRecord] = useState<boolean | null>(null);
   const [autoPublish, setAutoPublish] = useState<boolean | null>(null);
 
@@ -43,8 +43,8 @@ export function BroadcastRecordingToggles() {
     <>
       {autoRecord !== null ? (
         <SettingsToggle
-          label={t('toggles.recording.recordLabel')}
-          description={t('toggles.recording.recordDescription')}
+          label={t('settings:toggles.recording.recordLabel')}
+          description={t('settings:toggles.recording.recordDescription')}
           value={autoRecord}
           onChange={(value) => {
             const previous = autoRecord;
@@ -55,15 +55,15 @@ export function BroadcastRecordingToggles() {
                 toast.error(result.error);
                 return;
               }
-              toast.success(t('toggles.recording.recordSaved'));
+              toast.success(t('settings:toggles.recording.recordSaved'));
             });
           }}
         />
       ) : null}
       {autoPublish !== null && autoRecord !== false ? (
         <SettingsToggle
-          label={t('toggles.recording.publishLabel')}
-          description={t('toggles.recording.publishDescription')}
+          label={t('settings:toggles.recording.publishLabel')}
+          description={t('settings:toggles.recording.publishDescription')}
           value={autoPublish}
           onChange={(value) => {
             const previous = autoPublish;
@@ -75,7 +75,7 @@ export function BroadcastRecordingToggles() {
                 return;
               }
               setAutoPublish(result.autoPublish);
-              toast.success(t('toggles.recording.publishSaved'));
+              toast.success(t('settings:toggles.recording.publishSaved'));
             });
           }}
         />

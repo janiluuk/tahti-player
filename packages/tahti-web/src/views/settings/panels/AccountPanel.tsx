@@ -45,7 +45,7 @@ import { ACCOUNT_TAB_IDS, accountTabIndex } from './accountTabGroups';
 import { ReportsPanel } from './ReportsPanel';
 
 export function AccountPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const user = useAuthStore((s) => s.user);
   const closeSettings = useSettingsModalStore((s) => s.close);
   const accountSection = useSettingsModalStore((s) => s.accountSection);
@@ -158,7 +158,7 @@ export function AccountPanel() {
     },
     {
       id: 'reports',
-      label: t('myReports.tab'),
+      label: t('settings:myReports.tab'),
       icon: <FlagIcon size={14} />,
       content: <ReportsPanel />,
     },
@@ -187,7 +187,7 @@ export function AccountPanel() {
 }
 
 function PrivacyDataPanel({ username }: { username: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [reason, setReason] = useState('');
   const [message, setMessage] = useState<string | null>(null);
   const [pending, setPending] = useState(false);

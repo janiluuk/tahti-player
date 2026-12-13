@@ -10,7 +10,7 @@ import {
 import { SettingsToggle } from '../SettingsFields';
 
 export function TopListsToggle() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [optOut, setOptOut] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -31,8 +31,8 @@ export function TopListsToggle() {
 
   return (
     <SettingsToggle
-      label={t('toggles.topLists.label')}
-      help={t('toggles.topLists.description')}
+      label={t('settings:toggles.topLists.label')}
+      help={t('settings:toggles.topLists.description')}
       value={!optOut}
       onChange={(include) => {
         const previous = optOut;
@@ -44,7 +44,7 @@ export function TopListsToggle() {
             return;
           }
           setOptOut(result.optOut);
-          toast.success(t('toggles.topLists.saved'));
+          toast.success(t('settings:toggles.topLists.saved'));
         });
       }}
     />

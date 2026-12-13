@@ -27,7 +27,7 @@ type Props = {
 
 /** Library upkeep: duplicate review, missing artwork and catalog backup/restore. */
 export function LocalLibraryTools({ library, onChanged }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [duplicatesOpen, setDuplicatesOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [backingUp, setBackingUp] = useState(false);
@@ -40,7 +40,7 @@ export function LocalLibraryTools({ library, onChanged }: Props) {
       const summary = await library.catalog.exportBackup();
       if (summary) {
         toast.success(i18n.t('web:toasts.catalogBackedUp'), {
-          description: i18n.t('web:localLibraryToolsText.backupSummary', {
+          description: i18n.t('library:localLibraryToolsText.backupSummary', {
             tracks: formatNumber(summary.tracks),
             playlists: formatNumber(summary.playlists),
             edits: formatNumber(summary.edits),
@@ -51,7 +51,7 @@ export function LocalLibraryTools({ library, onChanged }: Props) {
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('localLibraryToolsLeftovers.couldNotBackUp'),
+          : t('library:localLibraryToolsLeftovers.couldNotBackUp'),
       );
     } finally {
       setBackingUp(false);
@@ -68,7 +68,7 @@ export function LocalLibraryTools({ library, onChanged }: Props) {
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('localLibraryToolsLeftovers.couldNotOpenFile'),
+          : t('library:localLibraryToolsLeftovers.couldNotOpenFile'),
       );
     }
   };
@@ -81,7 +81,7 @@ export function LocalLibraryTools({ library, onChanged }: Props) {
         data-testid="library-tools"
       >
         <p className="flex-1 text-xs font-semibold">
-          {t('localLibraryTools.libraryTools')}
+          {t('library:localLibraryTools.libraryTools')}
         </p>
         <Button
           className="gap-1.5"
@@ -90,7 +90,7 @@ export function LocalLibraryTools({ library, onChanged }: Props) {
           onClick={() => setDuplicatesOpen(true)}
         >
           <CopyIcon size={14} aria-hidden />
-          {t('localLibraryTools.findDuplicates')}
+          {t('library:localLibraryTools.findDuplicates')}
         </Button>
         <Button
           className="gap-1.5"
@@ -99,7 +99,7 @@ export function LocalLibraryTools({ library, onChanged }: Props) {
           onClick={() => setHistoryOpen(true)}
         >
           <HistoryIcon size={14} aria-hidden />
-          {t('localLibraryTools.history')}
+          {t('library:localLibraryTools.history')}
         </Button>
         {artwork.available ? (
           <Button
@@ -114,7 +114,7 @@ export function LocalLibraryTools({ library, onChanged }: Props) {
             ) : (
               <ImageIcon size={14} aria-hidden />
             )}
-            {t('localLibraryToolsText.findMissingArtwork')}
+            {t('library:localLibraryToolsText.findMissingArtwork')}
           </Button>
         ) : null}
         <Button
@@ -129,7 +129,7 @@ export function LocalLibraryTools({ library, onChanged }: Props) {
           ) : (
             <DownloadIcon size={14} aria-hidden />
           )}
-          {t('localLibraryToolsText.backUpCatalog')}
+          {t('library:localLibraryToolsText.backUpCatalog')}
         </Button>
         <Button
           className="gap-1.5"
@@ -138,7 +138,7 @@ export function LocalLibraryTools({ library, onChanged }: Props) {
           onClick={() => void chooseBackup()}
         >
           <ArchiveRestoreIcon size={14} aria-hidden />
-          {t('localLibraryTools.restore')}
+          {t('library:localLibraryTools.restore')}
         </Button>
         <DuplicatesDialog
           isOpen={duplicatesOpen}

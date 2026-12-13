@@ -140,7 +140,7 @@ function PronounsField({
   profile: ProfileFields;
   setProfile: (p: ProfileFields) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const current = profile.pronouns ?? '';
   const isCustom = current !== '' && !PRONOUN_PRESET_IDS.has(current);
   const [showCustomInput, setShowCustomInput] = useState(isCustom);
@@ -183,7 +183,7 @@ function PronounsField({
 export function ArtistPanel({
   section,
 }: { section?: ArtistSettingsSection } = {}) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const user = useAuthStore((s) => s.user);
   const refreshAuth = useAuthStore((s) => s.refresh);
   const modalSection = useSettingsModalStore((s) => s.artistSection);
@@ -704,7 +704,7 @@ export function ArtistPanel({
 }
 
 export function ReleaseVisualDefaultsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [preference, setPreference] = useState(() =>
     readReleaseVisualizerPreference(),
   );
@@ -737,7 +737,7 @@ export function ReleaseVisualDefaultsPanel() {
       {preference.mode === 'specific' && (
         <Select
           label={t('settingsBody.artist.visualizer')}
-          help={t('artistPanelText.particleFieldIsSelectedBy')}
+          help={t('settings:artistPanelText.particleFieldIsSelectedBy')}
           value={preference.preset}
           onValueChange={(value) =>
             update({

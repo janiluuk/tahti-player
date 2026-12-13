@@ -1,7 +1,7 @@
 import { cn } from '@tahti-player/ui';
 
 import { bpmLikeness } from '../../lib/mixMatch';
-import { webT } from '../../lib/webT';
+import { libraryT } from '../../lib/webT';
 import { useDjPrefsStore } from '../../stores/djPrefsStore';
 import { useActiveMixReference } from './useActiveMixReference';
 
@@ -24,9 +24,9 @@ export function BpmCell({
     : null;
   const likenessText =
     likeness === 'match'
-      ? webT()('mixColor.bpmMatch')
+      ? libraryT()('library:mixColor.bpmMatch')
       : likeness === 'near'
-        ? webT()('mixColor.bpmNear')
+        ? libraryT()('library:mixColor.bpmNear')
         : null;
   return (
     <span

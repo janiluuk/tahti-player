@@ -1,0 +1,298 @@
+{
+  "fullPlayerTitleTransition": {
+    "label": "Full-screen title change",
+    "helpLabel": "About the full-screen title change",
+    "description": "How the track name changes in the full-screen player. With reduced motion on, it changes without movement.",
+    "fade": "Fade",
+    "slideUp": "Slide up",
+    "softScale": "Soft scale",
+    "slideSide": "Slide sideways"
+  },
+  "settingsIntegrations": {
+    "scrobbling": "Scrobbling",
+    "desktopApp": "Desktop app"
+  },
+  "authToasts": {
+    "connected": "{{provider}} connected.",
+    "connectedGeneric": "Connected.",
+    "signInFirst": "Sign in to Tahti first, then connect.",
+    "connectFailed": "Could not connect {{provider}}. Try again.",
+    "connectFailedGeneric": "Could not connect. Try again.",
+    "deviceSignedOut": "Device signed out",
+    "signedOutEverywhere": "Signed out everywhere",
+    "signOutFailed": "Could not sign out",
+    "signOutDeviceTitle": "Sign out this device?",
+    "signOutDeviceDescription": "That session will need to sign in again.",
+    "signOut": "Sign out",
+    "signOutEverywhereTitle": "Sign out everywhere?",
+    "signOutEverywhereDescription": "Every device, including this one, will need to sign in again.",
+    "signOutEverywhere": "Sign out everywhere"
+  },
+  "settingsPlayback": {
+    "tabOutput": "Output",
+    "tabQueue": "Queue",
+    "tabPlayer": "Player",
+    "tabRadio": "Radio",
+    "fullScreenPlayer": "Full-screen player",
+    "channels": "Channels",
+    "off": "Off",
+    "repeatQueue": "Repeat queue",
+    "repeatTrack": "Repeat track",
+    "track": "Track",
+    "album": "Album",
+    "normalization": "Volume normalization",
+    "normalizationDescription": "Evens out loudness between local library files using their ReplayGain tags, or the loudness measured by Audio analysis. Album keeps the level differences within an album. Never raises a track past its peak. Streams and radio are not changed.",
+    "skipDuration": "Skip duration",
+    "skipDurationDescription": "Number of seconds to skip forward/backward with Shift+←/→ and media keys ({{min}}–{{max}}).",
+    "crossfade": "Crossfade",
+    "crossfadeDescription": "Seconds the end of a track overlaps the start of the next. Skipping blends for a moment too. Not used for radio, live shows or long mixes.",
+    "crossfadeOff": "Off",
+    "output": "Output",
+    "volume": "Volume",
+    "volumeDescription": "Output level for tracks, radio and live streams.",
+    "quiet": "Quiet",
+    "loud": "Loud",
+    "mute": "Mute",
+    "muteDescription": "Silence playback without changing the volume level.",
+    "channelAutoplay": "Let channels start playing on their own",
+    "channelAutoplayDescription": "A channel whose artist allows it starts muted when you open its page. Off means nothing plays until you press play.",
+    "keepScreenOn": "Keep the screen on in full screen",
+    "keepScreenOnDescription": "While the full-screen player is playing, your phone or tablet does not dim or lock.",
+    "queue": "Queue",
+    "shuffle": "Shuffle",
+    "shuffleDescription": "Pick the next queued track at random.",
+    "repeat": "Repeat",
+    "repeatDescription": "What happens when the queue reaches its last track. For radio, any repeat loops the station list.",
+    "skipping": "Skipping",
+    "myRadioStations": "My radio stations"
+  },
+  "settingsThemes": {
+    "themeLabel": "Theme",
+    "helpLabel": "About themes",
+    "hint": "Choose a palette and use it in light or dark mode.",
+    "matchSystem": "Match system",
+    "matchSystemTooltip": "Light or dark, following your device setting.",
+    "browse": "Browse",
+    "editor": "Editor",
+    "currentTheme": "Current theme:",
+    "builtIn": "Built-in theme",
+    "apply": "Apply",
+    "active": "Active",
+    "remove": "Remove",
+    "importedThemes": "Your imported themes",
+    "importedTheme": "Imported theme",
+    "imported": "Imported",
+    "configure": "Configure {{name}}",
+    "rename": "Rename {{name}}",
+    "submitToCatalog": "Submit to the community catalog",
+    "submitToCommunity": "Submit {{name}} to the community",
+    "sentForReview": "{{name}} was sent for review. The board approves themes before they appear in the catalog.",
+    "exportJson": "Export theme JSON",
+    "exportAsJson": "Export {{name}} as JSON",
+    "submissionsError": "Could not load your community submissions",
+    "configureTheme": "Configure theme",
+    "done": "Done",
+    "renameTheme": "Rename theme",
+    "name": "Name"
+  },
+  "toggles": {
+    "channelAutoplay": {
+      "label": "Start playing when someone opens my channel",
+      "description": "Your channel starts on its own, muted until the listener unmutes it. If they are already listening to something, it fades over to your channel. Listeners can switch this off for themselves.",
+      "saved": "Autoplay setting saved."
+    },
+    "topLists": {
+      "label": "Put my new uploads in the top lists",
+      "description": "Tracks you upload from now on can be ranked in Tahti's public top lists. Tracks you've already uploaded keep their own setting.",
+      "saved": "Visibility setting saved."
+    },
+    "musicbrainz": {
+      "label": "Offer MusicBrainz registration",
+      "description": "After you publish a release, ask whether to register it on MusicBrainz.",
+      "loading": "Loading MusicBrainz preference…",
+      "offeredAgain": "MusicBrainz registration will be offered again.",
+      "notOffered": "MusicBrainz registration won’t be offered after publish."
+    },
+    "recording": {
+      "recordLabel": "Record my broadcasts",
+      "recordDescription": "Save each finished broadcast to your library as a recording. We notify you when it is saved, or if it could not be.",
+      "recordSaved": "Recording setting saved.",
+      "publishLabel": "Publish recordings automatically",
+      "publishDescription": "New broadcast recordings are public as soon as they're saved. You can still change this for a single show before going live.",
+      "publishSaved": "Publishing setting saved."
+    },
+    "comments": {
+      "loadError": "Could not load your comment settings",
+      "saved": "Comment setting saved.",
+      "channelLabel": "Allow comments on my channel",
+      "channelDescription": "Listeners can leave comments on your channel page.",
+      "newChannelLabel": "Allow comments on my channel when it is created",
+      "newChannelDescription": "Your channel starts with comments on or off when you set it up. You can change it afterwards.",
+      "uploadsLabel": "Allow comments on my new uploads",
+      "uploadsDescription": "Tracks you upload from now on start with comments on. Each track keeps its own setting afterwards."
+    }
+  },
+  "channelMembers": {
+    "cancel": "Cancel",
+    "noMembersListed": "No members listed.",
+    "name": "Name",
+    "role": "Role",
+    "vocalsProduction": "Vocals, production…",
+    "addPerson": "Add person"
+  },
+  "socialOAuth": {
+    "disconnect": "Disconnect",
+    "postNewReleases": "Post new releases",
+    "postWhenIGoLive": "Post when I go live",
+    "postText": "Post text",
+    "save": "Save",
+    "tahtiForgetsTheSavedSign": "Tahti forgets the saved sign-in and stops posting there."
+  },
+  "newsFeedUrlField": {
+    "newsFeed": "News feed",
+    "anRssOrAtomFeed": "An RSS or Atom feed, e.g. your blog or Bandcamp news. Its latest posts show on your artist page. Leave it empty to hide them.",
+    "feedUrl": "Feed URL",
+    "saveNewsFeed": "Save news feed"
+  },
+  "socialAutoPost": {
+    "disconnect": "Disconnect",
+    "autoPost": "Auto-post",
+    "postToYourOwnAccounts": "Post to your own accounts when you publish a release or go live.",
+    "postNewReleases": "Post new releases",
+    "postWhenIGoLive": "Post when I go live",
+    "postText": "Post text",
+    "tahtiForgetsTheSavedCredentials": "Tahti forgets the saved credentials and stops posting there."
+  },
+  "socialPostNow": {
+    "postNow": "Post now",
+    "recentPosts": "Recent posts",
+    "postTo": "Post to",
+    "message": "Message"
+  },
+  "myRadioStations": {
+    "stationName": "Station name",
+    "streamUrl": "Stream URL",
+    "genre": "Genre"
+  },
+  "blockedAccounts": {
+    "blockedAccounts": "Blocked accounts",
+    "unblock": "Unblock"
+  },
+  "settingsNav": {
+    "account": "Account",
+    "addOns": "Add-ons",
+    "listenerArtistAndAdminTools": "Listener, artist and admin tools in role-based lists",
+    "profile": "Profile"
+  },
+  "artistTabGroups": {
+    "profile": "Profile",
+    "linksPress": "Social links, press kit",
+    "artistBranding": "Artist branding"
+  },
+  "channelMembersEditorLabels": {
+    "pictureOfName": "Picture of {{name}}",
+    "moveNameUp": "Move {{name}} up",
+    "moveNameDown": "Move {{name}} down",
+    "editName": "Edit {{name}}",
+    "removeName": "Remove {{name}}"
+  },
+  "socialOAuthPlatformLabels": {
+    "disconnectName": "Disconnect {{name}}?"
+  },
+  "socialAutoPostLabels": {
+    "disconnectName": "Disconnect {{name}}?"
+  },
+  "myRadioStationsLabels": {
+    "removeName": "Remove {{name}}"
+  },
+  "artistPanelText": {
+    "particleFieldIsSelectedBy": "Water pond is selected by default: calm ripples that react gently to the music and keep cover art readable."
+  },
+  "blockedAccountsLabels": {
+    "unblockDisplayname": "Unblock {{displayName}}"
+  },
+  "accountPanelText": {
+    "listen": "Listen"
+  },
+  "myRadioStationsStates": {
+    "adding": "Adding…",
+    "addStation": "Add station"
+  },
+  "newsFeedUrlFieldStates": {
+    "newsFeedSaved": "News feed saved.",
+    "newsFeedRemovedFromYour": "News feed removed from your page."
+  },
+  "socialAutoPostBatch30": {
+    "instanceUrl": "Instance URL",
+    "accessToken": "Access token",
+    "handle": "Handle",
+    "appPassword": "App password",
+    "settingsSaved": "{{name}} settings saved.",
+    "connected": "{{name}} connected.",
+    "disconnected": "{{name}} disconnected.",
+    "notConnected": "Not connected",
+    "leaveBlankToKeep": "Leave blank to keep the saved one",
+    "fillsInPlaceholders": "Fills in {artist}, {release}, {smart_link} and {channel_url}.",
+    "notifyOnFailure": "If a post to {{name}} fails, we notify you.",
+    "connectingPostsTest": "Connecting posts a short test message to your {{name}} account.",
+    "save": "Save",
+    "connectName": "Connect {{name}}"
+  },
+  "socialOAuthPlatformBatch31": {
+    "connectHintTwitter": "You sign in on X, and connecting posts a short test message to your account.",
+    "connectHintInstagram": "You sign in with Facebook. Needs an Instagram professional account linked to a Facebook Page.",
+    "settingsSaved": "{{name}} settings saved.",
+    "disconnected": "{{name}} disconnected.",
+    "notConnected": "Not connected",
+    "templateFields": "Fills in {{artist}}, {{release}}, {{smartLink}} and {{channelUrl}}.",
+    "instagramImageHint": "Instagram posts need an image: the release cover, a channel image or your profile picture.",
+    "connectName": "Connect {{name}}"
+  },
+  "socialPostNowBatch32": {
+    "stateSent": "Sent",
+    "stateQueued": "Queued",
+    "stateFailed": "Failed",
+    "triggerManual": "Posted by hand",
+    "triggerReleasePublished": "New release",
+    "triggerChannelLive": "Went live",
+    "queuing": "Queuing…",
+    "postTo": "Post to {{platform}}",
+    "fetchFailed": "fetch failed"
+  },
+  "socialCallbackToast": {
+    "connected": "{{name}} connected.",
+    "failed": "Could not connect {{name}}. Try again."
+  },
+  "uxFollowupsAdmin": {
+    "accountChangeEmailOrPassword": "Change email or password",
+    "accountChangeLanguage": "Change language",
+    "accountDownloadOrDeleteData": "Download or delete your data",
+    "accountReviewSignIn": "Review sign-in",
+    "accountSeeDevices": "See your devices"
+  },
+  "myReports": {
+    "tab": "Reports",
+    "loading": "Loading reports",
+    "filedTitle": "Reports you sent",
+    "filedDescription": "What you reported while signed in, and where the board has got to.",
+    "filedEmpty": "You have not reported anything",
+    "aboutTitle": "Reports about your work",
+    "aboutDescription": "Reports on your channel, tracks, releases and collections. You see where each stands, never who sent it.",
+    "aboutEmpty": "Nothing has been reported about your work",
+    "removed": "Removed",
+    "reason": {
+      "COPYRIGHT": "Copyright",
+      "IMPERSONATION": "Impersonation",
+      "HARASSMENT": "Harassment",
+      "SPAM": "Spam",
+      "ILLEGAL_CONTENT": "Illegal content",
+      "OTHER": "Other"
+    },
+    "status": {
+      "OPEN": "Received",
+      "REVIEWING": "Being looked at",
+      "ACTIONED": "Acted on",
+      "DISMISSED": "Left as is"
+    }
+  }
+}

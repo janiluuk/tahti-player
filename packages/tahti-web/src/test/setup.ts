@@ -12,6 +12,8 @@ import {
   loadAdminNamespace,
   loadDiscoverNamespace,
   loadGovernanceNamespace,
+  loadLibraryNamespace,
+  loadSettingsNamespace,
   loadStudioNamespace,
 } from '@tahti-player/i18n';
 import { setupDomMocks } from '@tahti-player/ui/test';
@@ -75,6 +77,8 @@ await loadAdminNamespace();
 await loadStudioNamespace();
 await loadDiscoverNamespace();
 await loadGovernanceNamespace();
+await loadSettingsNamespace();
+await loadLibraryNamespace();
 
 // Captured once per worker: with `isolate: false` a later file would
 // otherwise read whatever URL an earlier file left behind.

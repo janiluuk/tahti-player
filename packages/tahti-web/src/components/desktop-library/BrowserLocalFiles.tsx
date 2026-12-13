@@ -17,7 +17,7 @@ import { PlayableAmbientTrackList } from '../PlayableAmbientTrackList';
 
 /** Browser-only library: files are kept in memory, no desktop catalog. */
 export function BrowserLocalFiles() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [query, setQuery] = useState('');
   const tracks = useLocalLibraryStore((s) => s.tracks);
   const addFiles = useLocalLibraryStore((s) => s.addFiles);
@@ -55,10 +55,10 @@ export function BrowserLocalFiles() {
     }
     toast.success(
       added.length === 1
-        ? i18n.t('web:browserLocalFilesBatch31.readyNamed', {
+        ? i18n.t('library:browserLocalFilesBatch31.readyNamed', {
             name: added[0]?.title ?? '',
           })
-        : i18n.t('web:browserLocalFilesBatch31.readyFiles', {
+        : i18n.t('library:browserLocalFilesBatch31.readyFiles', {
             count: added.length,
           }),
     );
@@ -70,14 +70,14 @@ export function BrowserLocalFiles() {
         accept="audio/*"
         multiple
         labels={{
-          title: t('browserLocalFilesBatch31.addAudioFiles'),
-          description: t('browserLocalFilesBatch31.addAudioFilesHint'),
-          browse: t('browserLocalFilesBatch31.chooseFiles'),
+          title: t('library:browserLocalFilesBatch31.addAudioFiles'),
+          description: t('library:browserLocalFilesBatch31.addAudioFilesHint'),
+          browse: t('library:browserLocalFilesBatch31.chooseFiles'),
         }}
         onFiles={onFiles}
       />
       <p className="border-border bg-background-secondary text-foreground-secondary rounded-md border px-2 py-1.5 text-xs">
-        {t('browserLocalFiles.tahtiPlayerDesktopRuntimeDetected')}
+        {t('library:browserLocalFiles.tahtiPlayerDesktopRuntimeDetected')}
       </p>
       {tracks.length === 0 ? (
         <PageEmpty
@@ -92,18 +92,18 @@ export function BrowserLocalFiles() {
               items={playableItems}
               emptyMessage={
                 query.trim()
-                  ? t('browserLocalFilesBatch31.noMatch', {
+                  ? t('library:browserLocalFilesBatch31.noMatch', {
                       query: query.trim(),
                     })
-                  : t('browserLocalFilesBatch31.noPlayable')
+                  : t('library:browserLocalFilesBatch31.noPlayable')
               }
               toolbarStart={
                 <FilterBar
                   searchValue={query}
                   onSearchChange={setQuery}
-                  searchLabel={t('browserLocalFiles.searchLocalFiles')}
+                  searchLabel={t('library:browserLocalFiles.searchLocalFiles')}
                   searchPlaceholder={t(
-                    'browserLocalFiles.titleArtistOrFileName',
+                    'library:browserLocalFiles.titleArtistOrFileName',
                   )}
                 />
               }
@@ -126,7 +126,7 @@ export function BrowserLocalFiles() {
                   }
                 }
                 toast.success(
-                  i18n.t('web:browserLocalFilesBatch31.removedTracks', {
+                  i18n.t('library:browserLocalFilesBatch31.removedTracks', {
                     count: items.length,
                   }),
                 );
@@ -146,19 +146,25 @@ export function BrowserLocalFiles() {
                       {track.title}
                     </p>
                     <p className="text-foreground-secondary truncate text-xs">
-                      {t('browserLocalFilesBatch31.reimportToPlay', {
+                      {t('library:browserLocalFilesBatch31.reimportToPlay', {
                         fileName: track.fileName,
                       })}
                     </p>
                   </div>
-                  <Tooltip content={t('browserLocalFiles.remove')} side="top">
+                  <Tooltip
+                    content={t('library:browserLocalFiles.remove')}
+                    side="top"
+                  >
                     <Button
                       size="icon-sm"
                       variant="text"
                       intent="danger"
-                      aria-label={t('browserLocalFilesLabels.removeTitle', {
-                        title: track.title,
-                      })}
+                      aria-label={t(
+                        'library:browserLocalFilesLabels.removeTitle',
+                        {
+                          title: track.title,
+                        },
+                      )}
                       onClick={() => {
                         remove(track.id);
                         toast.success(

@@ -15,7 +15,7 @@ import { PageEmpty, PageError, PageLoading } from './PageStates';
 /** The accounts you blocked from messaging you, each with an Unblock
  * button. Blocking itself happens from a direct-message thread. */
 export function BlockedAccounts() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [blocked, setBlocked] = useState<BlockedUser[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -58,7 +58,7 @@ export function BlockedAccounts() {
       className="flex flex-col gap-2"
     >
       <h2 id="blocked-accounts-title" className="font-semibold">
-        {t('blockedAccounts.blockedAccounts')}
+        {t('settings:blockedAccounts.blockedAccounts')}
       </h2>
       <p className="text-foreground-secondary text-sm">
         {t('jsxText30j.blockedExplainer')}
@@ -98,12 +98,15 @@ export function BlockedAccounts() {
                 size="sm"
                 variant="secondary"
                 disabled={busy === user.username}
-                aria-label={t('blockedAccountsLabels.unblockDisplayname', {
-                  displayName: user.displayName,
-                })}
+                aria-label={t(
+                  'settings:blockedAccountsLabels.unblockDisplayname',
+                  {
+                    displayName: user.displayName,
+                  },
+                )}
                 onClick={() => unblock(user)}
               >
-                {t('blockedAccounts.unblock')}
+                {t('settings:blockedAccounts.unblock')}
               </Button>
             </li>
           ))}

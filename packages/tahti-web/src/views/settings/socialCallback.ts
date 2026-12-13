@@ -1,4 +1,4 @@
-import { webT } from '../../lib/webT';
+import { settingsT } from '../../lib/webT';
 
 const PLATFORM_NAMES: Record<string, string> = {
   twitter: 'X / Twitter',
@@ -21,10 +21,12 @@ export function socialCallbackToast(
   return match[2] === 'connected'
     ? {
         kind: 'success',
-        message: webT()('socialCallbackToast.connected', { name }),
+        message: settingsT()('settings:socialCallbackToast.connected', {
+          name,
+        }),
       }
     : {
         kind: 'error',
-        message: webT()('socialCallbackToast.failed', { name }),
+        message: settingsT()('settings:socialCallbackToast.failed', { name }),
       };
 }
