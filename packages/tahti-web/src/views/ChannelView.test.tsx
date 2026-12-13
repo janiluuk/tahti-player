@@ -400,14 +400,14 @@ describe('ChannelView', () => {
     const router = await renderChannel('/channel/tahti-radio');
     const dial = await screen.findByTestId('radio-station-dial');
     expect(
-      within(dial).getByRole('button', { name: 'Next station: YleX' }),
+      within(dial).getByRole('button', { name: 'Next station: Jouluradio' }),
     ).toBeTruthy();
 
     await act(async () => {
       fireEvent.keyDown(dial, { key: 'ArrowRight' });
     });
     await waitFor(() =>
-      expect(router.state.location.pathname).toBe('/radio/station/ylex'),
+      expect(router.state.location.pathname).toBe('/radio/station/jouluradio'),
     );
   });
 
