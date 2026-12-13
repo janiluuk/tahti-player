@@ -21,7 +21,10 @@ type ShareListProps = ComponentProps<'div'> & {
 };
 
 const defaultFormatShare = (share: number) =>
-  `${(share * 100).toLocaleString(undefined, { maximumFractionDigits: share < 0.1 ? 1 : 0 })} %`;
+  new Intl.NumberFormat(undefined, {
+    style: 'percent',
+    maximumFractionDigits: share < 0.1 ? 1 : 0,
+  }).format(share);
 
 export const ShareList: FC<ShareListProps> = ({
   title,

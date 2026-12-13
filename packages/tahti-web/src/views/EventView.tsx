@@ -34,9 +34,11 @@ import { EventComments } from '../components/EventComments';
 import { EventBanner } from '../components/events/EventBanner';
 import { EventBannerBackdrop } from '../components/events/EventBannerBackdrop';
 import { eventLocalTime } from '../components/events/EventCard';
+import { EventDescription } from '../components/events/EventDescription';
 import { EventGallery } from '../components/events/EventGallery';
 import { EventLineup } from '../components/events/EventLineup';
 import { EventParticipantChips } from '../components/events/EventParticipantChips';
+import { EventPriceLabel } from '../components/events/EventPriceLabel';
 import { EventStatusBadge } from '../components/events/EventStatusBadge';
 import { EventTicketBadge } from '../components/events/EventTicketBadge';
 import { HideListingButton } from '../components/events/HideListingButton';
@@ -204,6 +206,7 @@ function EventFacts({ event }: { event: CalendarEvent }) {
           </span>
         </p>
       ) : null}
+      {cancelled ? null : <EventPriceLabel event={event} />}
       <EventParticipantChips participants={participants} showStatus={false} />
       <EventLineup lineup={event.lineup} />
       {ticketUrl && !cancelled ? (
@@ -394,7 +397,7 @@ export function EventView({ eventId }: { eventId: string }) {
               </div>
             ) : null}
             {event.description ? (
-              <p className="text-sm whitespace-pre-wrap">{event.description}</p>
+              <EventDescription text={event.description} />
             ) : null}
             <EventGallery
               images={event.gallery}

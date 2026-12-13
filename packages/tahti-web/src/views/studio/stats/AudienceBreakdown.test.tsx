@@ -70,7 +70,7 @@ describe('AudienceBreakdown', () => {
     ]) {
       expect(within(panel).getByRole('heading', { name: title })).toBeTruthy();
     }
-    expect(within(panel).getByText('75 %')).toBeTruthy();
+    expect(within(panel).getByText('75%')).toBeTruthy();
     expect(fetchAudience).toHaveBeenCalledWith('deviceType', {
       range: '7',
       from: undefined,

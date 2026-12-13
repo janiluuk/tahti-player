@@ -40,12 +40,15 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.600',
+    version: '0.0.601',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Event pages are easier to read: long descriptions break into short paragraphs, links work, and the city calendar’s source note sits apart in small print.',
+          'Event pages show what it costs when the description names a price, and say Free when there is no price and nothing to buy.',
+          'Top-list badges on an artist page with a dark colour scheme are readable again, instead of white text on pale yellow.',
           'Opening a track that was removed or made private now shows Track unavailable cleanly instead of a stale refresh error, and unlinked release tracks keep their own playback identity.',
           'Every 3D visualizer — including water ripples, interactive points, line tangle, reactive grid and both backdrop presets — now draws from the full cover art palette.',
           'Events from other calendars link to their original page right under the ticket link, and the note at the bottom of the event is gone, so the page reads cleaner.',
@@ -101,6 +104,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Audience shares, listener locations, referrers and the volume setting write percentages the way your language does: 60% in English, 60 % in Finnish.',
           'Track insights fit a phone screen: the busiest-hour figures move under the clock instead of running off the edge, the hour reads in 24-hour time like the clock face, and one listener no longer shows in English when you use Finnish.',
           'In Comments & questions, the Question and New labels sit beside the listener’s name instead of printing over it, so every name is readable on a phone.',
           'Add a lineup to your event, with a link for anyone not on Tahti, and Tahti artists named in it get linked to their page.',

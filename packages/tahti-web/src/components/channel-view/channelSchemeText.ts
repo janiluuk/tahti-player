@@ -7,6 +7,7 @@
  * zero-specificity `:where` rule only replaces the colour such a surface
  * would otherwise inherit from the page, never a text class of its own. */
 export const CHANNEL_SCHEME_TEXT_CLASS = [
+  'tahti-channel-scheme',
   '[--color-foreground:var(--channel-text)]',
   '[--color-foreground-secondary:var(--channel-text-muted)]',
   '[&_:is(.bg-background,.bg-background-secondary,.bg-background-tertiary,.bg-background-input)]:[--color-foreground:var(--foreground)]',

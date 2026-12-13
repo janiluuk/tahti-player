@@ -54,6 +54,15 @@ export function formatNumber(value: number): string {
   return value.toLocaleString(dateLocaleTag());
 }
 
+/** A 0–1 share as a percent in the app language: `60%` in English,
+ * `60 %` in Finnish; one decimal below 10%. */
+export function formatPercent(share: number): string {
+  return new Intl.NumberFormat(dateLocaleTag(), {
+    style: 'percent',
+    maximumFractionDigits: share < 0.1 ? 1 : 0,
+  }).format(share);
+}
+
 export function formatEuros(
   cents: number,
   options: Intl.NumberFormatOptions = {},

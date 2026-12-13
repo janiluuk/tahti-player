@@ -75,6 +75,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [ci-performance-audit.md](ci-performance-audit.md) | Journeys sharded; Storybook 4 groups/chunk 45 + GuidelinesBanner remount fix (2026-12-07); left: watch four-group wall, isolate:false, turbo token, e2e timings refresh when skewed |
 | partial | [yaniho-hearthis-albums.md](yaniho-hearthis-albums.md) | Album track numbers, dense order, owner + board reorder shipped (tahti-org#1128, web); left: clean existing "artist - album - NN - title" names on production, 1:1 check against hearthis.at |
 | partial | [more-3d-visualizers.md](more-3d-visualizers.md) | Visualizers follow the artwork colour; left: 3-4 new 3D presets (user picks the list) |
+| partial | [event-page-description-price.md](event-page-description-price.md) | Readable paragraphs + price/Free on the event page shipped (0.0.601); left: org stores Linked Events/Biletti price, price on cards (call) |
 | partial | [discover-events-tab.md](discover-events-tab.md) | Events tab with range / past / city / venue / search filters and calendar view, posting, banner crop, event page backdrop built; left: live post check, event gallery API deploy (tahti-org#1122 merged) |
 | partial | [mobile-bottom-nav-readability.md](mobile-bottom-nav-readability.md) | Taller bar that grows by the gesture-bar inset, bigger labels/icons; left: check on a real Android phone |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |

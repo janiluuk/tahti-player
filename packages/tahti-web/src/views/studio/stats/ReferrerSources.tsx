@@ -11,7 +11,7 @@ import {
 } from '../../../api/studio-extras';
 import { PageError, PageLoading } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
-import { dateLocaleTag } from '../../../lib/locale';
+import { dateLocaleTag, formatPercent } from '../../../lib/locale';
 import {
   DIRECT,
   isHttpReferrerUrl,
@@ -90,6 +90,7 @@ export function ReferrerSources({
         />
       ) : (
         <ShareList
+          formatShare={formatPercent}
           data-testid="stats-referrers"
           aria-label={
             mode === 'url'

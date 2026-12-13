@@ -66,7 +66,7 @@ describe('ReferrerSources', () => {
       within(list).getByText('Direct or unknown · 6 listens'),
     ).toBeTruthy();
     expect(within(list).getByText('Other sites · 1 listen')).toBeTruthy();
-    expect(within(list).getByText('60 %')).toBeTruthy();
+    expect(within(list).getByText('60%')).toBeTruthy();
     expect(fetchAudience).toHaveBeenCalledWith('source', {
       range: '7',
       from: undefined,

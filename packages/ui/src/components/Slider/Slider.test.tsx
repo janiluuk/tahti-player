@@ -19,7 +19,7 @@ describe('Slider (composed)', () => {
       </Slider>,
     );
     expect(screen.getByText('Volume')).toBeInTheDocument();
-    expect(screen.getByText('25 %')).toBeInTheDocument();
+    expect(screen.getByText('25%')).toBeInTheDocument();
   });
 
   it('shows formatValue output in the header, footer and aria-valuetext', () => {

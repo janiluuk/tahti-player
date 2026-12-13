@@ -30,11 +30,20 @@ const DEFAULT_MIN = 0;
 const DEFAULT_MAX = 100;
 const DEFAULT_STEP = 1;
 
+const ATTACHED_UNITS = new Set(['%', '°']);
+
+const withUnit = (value: number, unit?: string) => {
+  if (!unit) {
+    return `${value}`;
+  }
+  return ATTACHED_UNITS.has(unit) ? `${value}${unit}` : `${value} ${unit}`;
+};
+
 const display = (
   value: number,
   unit?: string,
   formatValue?: (value: number) => string,
-) => (formatValue ? formatValue(value) : `${value}${unit ? ` ${unit}` : ''}`);
+) => (formatValue ? formatValue(value) : withUnit(value, unit));
 
 const SliderRoot: FC<
   PropsWithChildren<Omit<SliderProps, 'label' | 'showValue' | 'showFooter'>>

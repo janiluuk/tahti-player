@@ -6486,7 +6486,9 @@
       "shareSENT": "Julkaistu",
       "shareFAILED": "Epäonnistui",
       "retryShare": "Yritä uudelleen",
-      "facebookEvent": "Facebook-tapahtuma"
+      "facebookEvent": "Facebook-tapahtuma",
+      "free": "Ilmainen",
+      "price": "Hinta"
     },
     "routes-helpText": {
       "backToListen": "Takaisin Kuuntele-sivulle"
