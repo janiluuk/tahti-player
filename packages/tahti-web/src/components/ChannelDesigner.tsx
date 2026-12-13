@@ -138,7 +138,7 @@ export const ChannelDesigner = forwardRef<ChannelDesignerHandle, Props>(
     }: Props,
     ref,
   ) {
-    const { t } = useTranslation('web');
+    const { t } = useTranslation(['web', 'channel']);
     const { dockControlsInRail, controlsForRailRef } = useDockedControlsRail(
       lookOnly || !livePreview,
     );
@@ -595,13 +595,13 @@ export const ChannelDesigner = forwardRef<ChannelDesignerHandle, Props>(
         saving={busy}
         label={
           lookOnly
-            ? t('channelDesignerStates.saveLook')
-            : t('channelDesignerStates.saveLayout')
+            ? t('channel:channelDesignerStates.saveLook')
+            : t('channel:channelDesignerStates.saveLayout')
         }
         savingLabel={
           lookOnly
-            ? t('channelDesignerStates.savingLook')
-            : t('channelDesignerStates.savingLayout')
+            ? t('channel:channelDesignerStates.savingLook')
+            : t('channel:channelDesignerStates.savingLayout')
         }
         onClick={() => void save()}
       />
@@ -735,7 +735,9 @@ export const ChannelDesigner = forwardRef<ChannelDesignerHandle, Props>(
 
             {!dockControlsInRail ? (
               <section
-                aria-label={t('channelDesignerText.channelAppearanceControls')}
+                aria-label={t(
+                  'channel:channelDesignerText.channelAppearanceControls',
+                )}
                 className="min-w-0 lg:sticky lg:top-4"
               >
                 {controls}

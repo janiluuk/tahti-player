@@ -27,7 +27,7 @@ function targetFor(step: TourStep): HTMLElement | null {
  * see `lib/pageTour.ts`.
  */
 export function PageTourSpotlight() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const open = useTourStore((s) => s.open);
   const stepIndex = useTourStore((s) => s.stepIndex);
@@ -141,7 +141,7 @@ export function PageTourSpotlight() {
     <div
       aria-hidden={false}
       role="dialog"
-      aria-label={t('pageTourSpotlight.pageTour')}
+      aria-label={t('settings:pageTourSpotlight.pageTour')}
     >
       {rect && (
         <>
@@ -184,7 +184,7 @@ export function PageTourSpotlight() {
         <div className="flex items-start justify-between gap-2">
           <h2 className="font-display text-sm font-bold">{step.label}</h2>
           <Tooltip
-            content={t('pageTourSpotlight.closeTour')}
+            content={t('settings:pageTourSpotlight.closeTour')}
             side="top"
             wrapperClassName="shrink-0"
           >
@@ -193,7 +193,7 @@ export function PageTourSpotlight() {
               size="icon-sm"
               type="button"
               onClick={close}
-              aria-label={t('pageTourSpotlight.closeTour')}
+              aria-label={t('settings:pageTourSpotlight.closeTour')}
               className="text-foreground-secondary hover:text-foreground -mt-1 -mr-1 size-6"
             >
               <XIcon size={16} />
@@ -215,7 +215,7 @@ export function PageTourSpotlight() {
               className="text-foreground-secondary hover:text-foreground gap-1 text-xs font-medium hover:bg-transparent disabled:opacity-30"
             >
               <ChevronLeftIcon size={14} aria-hidden />
-              {t('pageTourSpotlight.back')}
+              {t('settings:pageTourSpotlight.back')}
             </Button>
             <div className="flex items-center gap-1">
               {steps.map((s, index) => (
@@ -236,7 +236,7 @@ export function PageTourSpotlight() {
               onClick={() => setStepIndex(stepIndex + 1)}
               className="text-foreground-secondary hover:text-foreground gap-1 text-xs font-medium hover:bg-transparent disabled:opacity-30"
             >
-              {t('pageTourSpotlight.next')}
+              {t('settings:pageTourSpotlight.next')}
               <ChevronRightIcon size={14} aria-hidden />
             </Button>
           </div>

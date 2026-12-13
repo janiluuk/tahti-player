@@ -9,6 +9,8 @@ import {
 } from './locales';
 import admin_en_US from './locales/admin/en_US.json';
 import admin_fi_FI from './locales/admin/fi_FI.json';
+import channel_en_US from './locales/channel/en_US.json';
+import channel_fi_FI from './locales/channel/fi_FI.json';
 import de_DE from './locales/de_DE.json';
 import discover_en_US from './locales/discover/en_US.json';
 import discover_fi_FI from './locales/discover/fi_FI.json';
@@ -287,11 +289,55 @@ describe('library namespace', () => {
       'providerSetImport',
       'djSettings',
       'mixColor',
+      'duplicatesDialog',
+      'backupRestore',
+      'trackOrganize',
+      'playlistImport',
     ] as const) {
       expect(Object.keys(en_US.web)).not.toContain(group);
       expect(Object.keys(fi_FI.web)).not.toContain(group);
       expect(collectKeys(library_fi_FI[group])).toEqual(
         collectKeys(library_en_US[group]),
+      );
+    }
+  });
+});
+
+describe('channel namespace', () => {
+  it('shares no key with the web, admin, studio, listen, discover, governance, settings or library namespaces', () => {
+    const taken = new Set([
+      ...collectKeys(en_US.web),
+      ...collectKeys(admin_en_US),
+      ...collectKeys(studio_en_US),
+      ...collectKeys(listen_en_US),
+      ...collectKeys(discover_en_US),
+      ...collectKeys(governance_en_US),
+      ...collectKeys(settings_en_US),
+      ...collectKeys(library_en_US),
+    ]);
+    expect(collectKeys(channel_en_US).filter((key) => taken.has(key))).toEqual(
+      [],
+    );
+  });
+
+  it('is not part of any bundled locale catalog file', () => {
+    expect(Object.keys(en_US)).not.toContain('channel');
+    expect(Object.keys(fi_FI)).not.toContain('channel');
+  });
+
+  it('owns the channel, artist and track detail groups moved out of web', () => {
+    for (const group of [
+      'channelBlocks',
+      'channelPagePreview',
+      'channelSetup',
+      'artistProfileSections',
+      'downloadGate',
+      'trackHero',
+    ] as const) {
+      expect(Object.keys(en_US.web)).not.toContain(group);
+      expect(Object.keys(fi_FI.web)).not.toContain(group);
+      expect(collectKeys(channel_fi_FI[group])).toEqual(
+        collectKeys(channel_en_US[group]),
       );
     }
   });
@@ -392,6 +438,17 @@ describe('Finnish catalog', () => {
     ).toEqual([]);
     expect(
       finnishLibrary.filter((key) => !englishLibrary.includes(key)),
+    ).toEqual([]);
+  });
+
+  it('has the same channel keys as English', () => {
+    const englishChannel = collectKeys(channel_en_US);
+    const finnishChannel = collectKeys(channel_fi_FI);
+    expect(
+      englishChannel.filter((key) => !finnishChannel.includes(key)),
+    ).toEqual([]);
+    expect(
+      finnishChannel.filter((key) => !englishChannel.includes(key)),
     ).toEqual([]);
   });
 

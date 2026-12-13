@@ -21,7 +21,7 @@ type PackInput = Pick<
 /** "This show uses X" for listeners, only while the header actually runs
  * the visualizer the pack drives. */
 export function ChannelVizPackLabel({ channel }: { channel: PackInput }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const pack = channelVizPackFromJson(channel.visualSettingsJson);
   if (!pack || !channelHeaderShowsVisualizer(channel)) {
     return null;
@@ -35,7 +35,9 @@ export function ChannelVizPackLabel({ channel }: { channel: PackInput }) {
         data-testid="channel-viz-pack-label"
       >
         <SparklesIcon size={12} aria-hidden />
-        {t('channelVizPackLabelBatch35.thisShowUses', { pack: pack.label })}
+        {t('channel:channelVizPackLabelBatch35.thisShowUses', {
+          pack: pack.label,
+        })}
       </Badge>
     </Tooltip>
   );

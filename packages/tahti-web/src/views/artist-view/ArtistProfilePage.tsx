@@ -87,7 +87,7 @@ import { useArtistProfileTabs } from './useArtistProfileTabs';
 const RELATED_ARTIST_LIMIT = 5;
 
 export function ArtistProfilePage({ username }: { username: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const me = useAuthStore((s) => s.user);
   const profileLoaded = useAuthStore((s) => s.profileLoaded);
   const [tab, setTab] = useState<ArtistProfileTab>('stage');
@@ -594,7 +594,7 @@ export function ArtistProfilePage({ username }: { username: string }) {
 
       {isOwner && mentionsError && taggedIn.length === 0 ? (
         <p className="text-foreground-secondary text-xs" role="status">
-          {t('artistProfilePageBatch30.couldNotLoadMentions', {
+          {t('channel:artistProfilePageBatch30.couldNotLoadMentions', {
             error: mentionsError,
           })}
         </p>
@@ -645,7 +645,7 @@ export function ArtistProfilePage({ username }: { username: string }) {
         <ImageLightbox
           images={[{ imageUrl: artist.avatarUrl }]}
           index={0}
-          label={t('artistProfilePageBatch30.profilePicture', {
+          label={t('channel:artistProfilePageBatch30.profilePicture', {
             name: artist.displayName,
           })}
           onClose={() => setAvatarOpen(false)}
@@ -677,7 +677,7 @@ export function ArtistProfilePage({ username }: { username: string }) {
         {channel ? (
           <>
             <Dialog.Title>
-              {t('artistProfilePageBatch30.manageStream')}
+              {t('channel:artistProfilePageBatch30.manageStream')}
             </Dialog.Title>
             <StreamManagerPanel
               slug={channel.slug}

@@ -11,7 +11,7 @@ export function HearthisConnectForm({
   handle: string | null;
   onSave: (value: string) => Promise<boolean>;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [draft, setDraft] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -40,12 +40,12 @@ export function HearthisConnectForm({
     >
       {handle ? (
         <span className="text-sm">
-          {t('hearthisCardStates.connectedAs')}{' '}
+          {t('settings:hearthisCardStates.connectedAs')}{' '}
           <span className="font-medium">@{handle}</span>
         </span>
       ) : (
         <span className="text-foreground-secondary text-sm">
-          {t('hearthisCardStates.addUsernameHint')}
+          {t('settings:hearthisCardStates.addUsernameHint')}
         </span>
       )}
       <Input
@@ -58,17 +58,17 @@ export function HearthisConnectForm({
         onChange={(e) => setDraft(e.target.value)}
         placeholder={
           handle
-            ? t('hearthisCardStates.changeUsername')
-            : t('hearthisCardStates.hearthisUsername')
+            ? t('settings:hearthisCardStates.changeUsername')
+            : t('settings:hearthisCardStates.hearthisUsername')
         }
-        aria-label={t('hearthisCardStates.hearthisUsername')}
+        aria-label={t('settings:hearthisCardStates.hearthisUsername')}
       />
       <Button size="sm" disabled={saving || !draft.trim()} type="submit">
         {saving
-          ? t('hearthisCardStates.saving')
+          ? t('settings:hearthisCardStates.saving')
           : handle
-            ? t('hearthisCardStates.update')
-            : t('hearthisCardStates.connect')}
+            ? t('settings:hearthisCardStates.update')
+            : t('settings:hearthisCardStates.connect')}
       </Button>
     </form>
   );

@@ -25,7 +25,7 @@ export function SavedLooksRow({
   onApply,
   onRequestDelete,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   if (loadError && presets.length === 0) {
     return (
       <PageError
@@ -41,7 +41,7 @@ export function SavedLooksRow({
   return (
     <div className="border-border bg-background-secondary/30 flex flex-wrap items-center gap-2 rounded-lg border p-3">
       <span className="text-foreground-secondary text-xs font-semibold tracking-wide uppercase">
-        {t('savedLooksRow.savedLooks')}
+        {t('channel:savedLooksRow.savedLooks')}
       </span>
       {presets.map((preset) => (
         <div
@@ -58,12 +58,12 @@ export function SavedLooksRow({
           >
             {preset.name}
           </Button>
-          <Tooltip content={t('savedLooksRow.deletePreset')}>
+          <Tooltip content={t('channel:savedLooksRow.deletePreset')}>
             <Button
               variant="plain"
               size="flexible"
               type="button"
-              aria-label={t('savedLooksRowLabels.deleteName', {
+              aria-label={t('channel:savedLooksRowLabels.deleteName', {
                 name: preset.name,
               })}
               className="text-foreground-secondary hover:text-accent-red-strong inline-block rounded-full p-1.5 whitespace-normal active:scale-100"

@@ -12,7 +12,7 @@ import { ChannelControlsWidget } from './ChannelControlsWidget';
 import { ChannelDesigner } from './ChannelDesigner';
 
 export function ChannelSetupDialog() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const isOpen = useChannelSetupModalStore((state) => state.isOpen);
   const close = useChannelSetupModalStore((state) => state.close);
   const user = useAuthStore((state) => state.user);
@@ -51,16 +51,18 @@ export function ChannelSetupDialog() {
         }}
         className="max-w-4xl"
       >
-        <Dialog.Title>{t('channelSetup.designYourChannel')}</Dialog.Title>
+        <Dialog.Title>
+          {t('channel:channelSetup.designYourChannel')}
+        </Dialog.Title>
         <Dialog.Description>
-          {t('channelSetup.chooseTheLookForYour')}
+          {t('channel:channelSetup.chooseTheLookForYour')}
         </Dialog.Description>
         <div className="mt-4 max-h-[65vh] overflow-auto">
           <ChannelControlsWidget
             sections={[
               {
                 id: 'channel-design',
-                title: t('channelSetupDialogFields.channelAppearance'),
+                title: t('channel:channelSetupDialogFields.channelAppearance'),
                 children: (
                   <ChannelDesigner
                     displayName={user.displayName}
@@ -81,31 +83,31 @@ export function ChannelSetupDialog() {
               close();
             }}
           >
-            {t('channelSetup.finishSetup')}
+            {t('channel:channelSetup.finishSetup')}
           </Button>
         </Dialog.Actions>
       </Dialog.Root>
     );
   }
 
-  const domain = `${user?.username ?? t('channelSetup.yourName')}.tahti.live`;
+  const domain = `${user?.username ?? t('channel:channelSetup.yourName')}.tahti.live`;
 
   return (
     <Dialog.Root isOpen={isOpen} onClose={close} className="max-w-lg">
-      <Dialog.Title>{t('channelSetup.createYourChannel')}</Dialog.Title>
+      <Dialog.Title>{t('channel:channelSetup.createYourChannel')}</Dialog.Title>
       <Dialog.Description>
-        {t('channelSetup.createDomainDescription', { domain })}
+        {t('channel:channelSetup.createDomainDescription', { domain })}
       </Dialog.Description>
       {error ? <InlineError className="mt-4">{error}</InlineError> : null}
       <Dialog.Actions>
         <Button variant="text" size="sm" onClick={close} disabled={busy}>
-          {t('channelSetup.cancel')}
+          {t('channel:channelSetup.cancel')}
         </Button>
         <Button onClick={() => void createChannel()} disabled={busy || !user}>
           {!busy ? <PlusIcon size={14} aria-hidden className="mr-1.5" /> : null}
           {busy
-            ? t('channelSetup.creating')
-            : t('channelSetup.createDomain', { domain })}
+            ? t('channel:channelSetup.creating')
+            : t('channel:channelSetup.createDomain', { domain })}
         </Button>
       </Dialog.Actions>
     </Dialog.Root>

@@ -64,7 +64,7 @@ export function ArtistPopularTracks({
   isOwner: boolean;
   onEditTrack: (soundId: string | null) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const getTrackMeta = useMemo(() => profileTrackMeta(tracks), [tracks]);
   const { djSets, split } = useMemo(() => {
     const byKind = splitDjSets(items, (item) => item.contentType);
@@ -80,7 +80,7 @@ export function ArtistPopularTracks({
     <>
       {split.tracks.length > 0 ? (
         <ProfileSection
-          title={t('artistReferenceSections.tracks')}
+          title={t('channel:artistReferenceSections.tracks')}
           data-testid="artist-popular"
         >
           <TopListRankBadges items={split.tracks} />
@@ -94,14 +94,16 @@ export function ArtistPopularTracks({
             flushOnPhone
             hideArtist
             getTrackMeta={getTrackMeta}
-            emptyMessage={t('artistReferenceSections.noPlayableTracksOnThis')}
+            emptyMessage={t(
+              'channel:artistReferenceSections.noPlayableTracksOnThis',
+            )}
             onEdit={onEdit}
           />
         </ProfileSection>
       ) : null}
       {djSets.length > 0 ? (
         <ProfileSection
-          title={t('artistReferenceSections.djSets')}
+          title={t('channel:artistReferenceSections.djSets')}
           data-testid="artist-dj-sets"
         >
           <PlayableAmbientTrackList
@@ -120,7 +122,7 @@ export function ArtistPopularTracks({
       ) : null}
       {split.embeds.length > 0 ? (
         <ProfileSection
-          title={t('artistReferenceSections.embeds')}
+          title={t('channel:artistReferenceSections.embeds')}
           data-testid="artist-embeds"
         >
           <PlayableAmbientTrackList
@@ -131,7 +133,9 @@ export function ArtistPopularTracks({
             allowGrid={false}
             surfaceClassName="bg-background-secondary"
             flushOnPhone
-            emptyMessage={t('artistReferenceSections.noEmbedsOnThisProfile')}
+            emptyMessage={t(
+              'channel:artistReferenceSections.noEmbedsOnThisProfile',
+            )}
             onEdit={onEdit}
           />
         </ProfileSection>
@@ -145,10 +149,10 @@ export function ArtistRelatedArtists({
 }: {
   artists: RelatedArtist[];
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   return (
     <ProfileSection
-      title={t('artistReferenceSections.relatedArtists')}
+      title={t('channel:artistReferenceSections.relatedArtists')}
       data-testid="artist-related"
     >
       <ul className="border-border bg-background-secondary divide-border flex flex-col divide-y overflow-hidden rounded-lg border">
@@ -198,11 +202,11 @@ export function ArtistReleasesGrid({
   onTitleClick: (release: PublicProfileRelease) => void;
 }) {
   const { canLike, isLiked, toggleLike } = useTrackLikes();
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const navigate = useNavigate();
   return (
     <ProfileSection
-      title={t('artistReferenceSections.releases')}
+      title={t('channel:artistReferenceSections.releases')}
       data-testid="artist-releases"
     >
       {releases.length === 0 ? (
@@ -276,11 +280,11 @@ export function ArtistPlaylistsGrid({
   collections: PublicProfileCollection[];
   username: string;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const navigate = useNavigate();
   return (
     <ProfileSection
-      title={t('artistReferenceSections.playlists')}
+      title={t('channel:artistReferenceSections.playlists')}
       data-testid="artist-playlists"
     >
       {collections.length === 0 ? (

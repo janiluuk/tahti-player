@@ -7,21 +7,21 @@ type Props = {
 };
 
 const PLACEHOLDER_TRACK_TITLE_KEYS = [
-  'previewTracksPlaceholderBatch34.latestRelease',
-  'previewTracksPlaceholderBatch34.liveSession',
-  'previewTracksPlaceholderBatch34.featuredTrack',
+  'channel:previewTracksPlaceholderBatch34.latestRelease',
+  'channel:previewTracksPlaceholderBatch34.liveSession',
+  'channel:previewTracksPlaceholderBatch34.featuredTrack',
 ] as const;
 
 /** Static tracks + bio preview shown below the live-editable header/player
  * in the designer's page-preview column. Never real data — placeholder
  * copy only, matching the public channel page's structure. */
 export function PreviewTracksPlaceholder({ displayName, bio }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   return (
     <div className="flex flex-col gap-5 p-4 sm:p-6">
       <section>
         <SectionTitle
-          title={t('previewTracksPlaceholder.tracks')}
+          title={t('channel:previewTracksPlaceholder.tracks')}
           className="mb-3"
         />
         <div className="border-border divide-border divide-y overflow-hidden rounded-lg border">
@@ -39,7 +39,7 @@ export function PreviewTracksPlaceholder({ displayName, bio }: Props) {
                 </div>
               </div>
               <span className="text-foreground-secondary text-xs">
-                {t('previewTracksPlaceholder.preview')}
+                {t('channel:previewTracksPlaceholder.preview')}
               </span>
             </div>
           ))}
@@ -47,12 +47,12 @@ export function PreviewTracksPlaceholder({ displayName, bio }: Props) {
       </section>
       <section className="border-border rounded-lg border p-4">
         <h2 className="text-sm font-bold">
-          {t('previewTracksPlaceholderBatch34.aboutName', {
+          {t('channel:previewTracksPlaceholderBatch34.aboutName', {
             name: displayName,
           })}
         </h2>
         <p className="text-foreground-secondary mt-1 line-clamp-2 text-sm">
-          {bio || t('previewTracksPlaceholderBatch34.bioPlaceholder')}
+          {bio || t('channel:previewTracksPlaceholderBatch34.bioPlaceholder')}
         </p>
       </section>
     </div>

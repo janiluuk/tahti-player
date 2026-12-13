@@ -4,7 +4,8 @@
  * duplicating fetch helpers. */
 
 import { webT } from '../lib/webT';
-import { apiBase, fetchApi } from './fetch-api';
+import { apiBase } from './api-base';
+import { fetchApi } from './fetch-api';
 import { cachedGet, clearGetCache } from './getCache';
 
 export { apiBase };

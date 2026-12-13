@@ -33,7 +33,7 @@ export function TrackBody({
   page: TrackPage;
   engagement: TrackEngagement;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const {
     detail,
     comments,
@@ -129,7 +129,7 @@ export function TrackBody({
   );
   const infoTab = {
     id: 'info',
-    label: t('trackBodyFields.info'),
+    label: t('channel:trackBodyFields.info'),
     icon: <InfoIcon />,
     content: infoContent,
   };
@@ -146,7 +146,7 @@ export function TrackBody({
 
           <div>
             <h2 className="mb-4 text-sm font-semibold tracking-wide uppercase">
-              {t('trackBody.comments')}
+              {t('channel:trackBody.comments')}
             </h2>
             {(() => {
               const sideComments = threadComments(
@@ -161,7 +161,7 @@ export function TrackBody({
                     data-testid="track-comments-empty"
                   >
                     {comments.length > 0
-                      ? t('trackBody.timedCommentsOnWaveform')
+                      ? t('channel:trackBody.timedCommentsOnWaveform')
                       : t('commentComposer.noComments')}
                   </p>
                 );
@@ -208,7 +208,7 @@ export function TrackBody({
                       ? undefined
                       : { checked: asking, onChange: setAsking }
                   }
-                  ariaLabel={t('trackHeroStates.writeAComment')}
+                  ariaLabel={t('channel:trackHeroStates.writeAComment')}
                   placeholder={t('uxFollowupsPages.trackCommentPlaceholder')}
                   data-testid="track-comments-composer"
                 />
@@ -242,7 +242,7 @@ export function TrackBody({
           {relatedCollections.length > 0 ? (
             <div>
               <h2 className="mb-3 text-sm font-semibold tracking-wide uppercase">
-                {t('trackBody.collections')}
+                {t('channel:trackBody.collections')}
               </h2>
               <ul className="flex flex-col gap-3">
                 {relatedCollections.map((collection) => (

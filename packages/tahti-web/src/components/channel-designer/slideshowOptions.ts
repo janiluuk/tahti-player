@@ -12,38 +12,49 @@ export const HEADER_MEDIA_TYPES = [
 ];
 
 export function galleryModes(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'channel']>,
 ): Array<{ id: ChannelGalleryMode; label: string }> {
   return [
-    { id: 'NONE', label: t('slideshowOptions.none') },
-    { id: 'STATIC_SLIDESHOW', label: t('slideshowOptions.staticSlideshow') },
-    { id: 'TWISTED_WAVE_GLSL', label: t('slideshowOptions.twistedWaveWebgl') },
+    { id: 'NONE', label: t('channel:slideshowOptions.none') },
+    {
+      id: 'STATIC_SLIDESHOW',
+      label: t('channel:slideshowOptions.staticSlideshow'),
+    },
+    {
+      id: 'TWISTED_WAVE_GLSL',
+      label: t('channel:slideshowOptions.twistedWaveWebgl'),
+    },
     {
       id: 'ZOOM_BLUR_GLSL',
-      label: t('slideshowOptions.cinematicZoomBlurWebgl'),
+      label: t('channel:slideshowOptions.cinematicZoomBlurWebgl'),
     },
-    { id: 'RGB_SHIFT_GLSL', label: t('slideshowOptions.rgbShiftStripWebgl') },
+    {
+      id: 'RGB_SHIFT_GLSL',
+      label: t('channel:slideshowOptions.rgbShiftStripWebgl'),
+    },
     {
       id: 'POSTER_WALL_GLSL',
-      label: t('slideshowOptions.posterScrollWallWebgl'),
+      label: t('channel:slideshowOptions.posterScrollWallWebgl'),
     },
     {
       id: 'SHATTER_CAROUSEL_GLSL',
-      label: t('slideshowOptions.shatterCarouselWebgl'),
+      label: t('channel:slideshowOptions.shatterCarouselWebgl'),
     },
   ];
 }
 
 export const SLIDESHOW_PRESETS = [
-  ['FADE', 'slideshowOptionsBatch34.fade'],
-  ['ZOOM', 'slideshowOptionsBatch34.zoom'],
-  ['PAN', 'slideshowOptionsBatch34.pan'],
-  ['BLUR_CROSS', 'slideshowOptionsBatch34.blurCrossfade'],
-  ['PARTICLE_DISSOLVE', 'slideshowOptionsBatch34.particleDissolve'],
-  ['GLITCH_WIPE', 'slideshowOptionsBatch34.glitchWipe'],
-  ['CUBE_FLIP', 'slideshowOptionsBatch34.cubeFlip'],
-  ['LIQUID_DISTORTION', 'slideshowOptionsBatch34.liquidDistortion'],
-] as const satisfies ReadonlyArray<readonly [string, ParseKeys<'web'>]>;
+  ['FADE', 'channel:slideshowOptionsBatch34.fade'],
+  ['ZOOM', 'channel:slideshowOptionsBatch34.zoom'],
+  ['PAN', 'channel:slideshowOptionsBatch34.pan'],
+  ['BLUR_CROSS', 'channel:slideshowOptionsBatch34.blurCrossfade'],
+  ['PARTICLE_DISSOLVE', 'channel:slideshowOptionsBatch34.particleDissolve'],
+  ['GLITCH_WIPE', 'channel:slideshowOptionsBatch34.glitchWipe'],
+  ['CUBE_FLIP', 'channel:slideshowOptionsBatch34.cubeFlip'],
+  ['LIQUID_DISTORTION', 'channel:slideshowOptionsBatch34.liquidDistortion'],
+] as const satisfies ReadonlyArray<
+  readonly [string, `channel:${ParseKeys<'channel'>}`]
+>;
 
 /** Gallery images are kept as newline-separated text; this is the list. */
 export const splitGalleryImages = (text: string) =>

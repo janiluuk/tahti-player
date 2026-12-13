@@ -27,7 +27,7 @@ export function HearthisCollectionList({
   onSelectAll,
   onImportSelected,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {collections.map((collection) => (
@@ -36,7 +36,7 @@ export function HearthisCollectionList({
           className="border-border flex items-center gap-3 rounded-lg border p-3"
         >
           <Toggle
-            label={t('hearthisCardBatch34.selectItem', {
+            label={t('settings:hearthisCardBatch34.selectItem', {
               title: collection.title,
             })}
             checked={selected.has(collection.id)}
@@ -52,13 +52,13 @@ export function HearthisCollectionList({
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium">{collection.title}</p>
             <p className="text-foreground-secondary text-xs">
-              {t('hearthisCardBatch34.itemCount', {
+              {t('settings:hearthisCardBatch34.itemCount', {
                 count: collection.trackCount,
               })}
             </p>
           </div>
           <Tooltip
-            content={t('hearthisCardStates.importAsCollection')}
+            content={t('settings:hearthisCardStates.importAsCollection')}
             side="top"
           >
             <Button
@@ -66,9 +66,12 @@ export function HearthisCollectionList({
               variant="secondary"
               disabled={busy}
               onClick={() => onImportCollection(collection)}
-              aria-label={t('hearthisCardBatch34.importAsCollectionNamed', {
-                title: collection.title,
-              })}
+              aria-label={t(
+                'settings:hearthisCardBatch34.importAsCollectionNamed',
+                {
+                  title: collection.title,
+                },
+              )}
             >
               <FolderDownIcon size={15} />
             </Button>
@@ -79,7 +82,7 @@ export function HearthisCollectionList({
         <li className="flex flex-wrap justify-end gap-2 sm:col-span-2">
           <Button size="sm" variant="secondary" onClick={onSelectAll}>
             <CheckSquareIcon size={15} className="mr-1.5" aria-hidden />
-            {t('hearthisCardStates.selectAll')}
+            {t('settings:hearthisCardStates.selectAll')}
           </Button>
           <Button
             size="sm"
@@ -87,7 +90,7 @@ export function HearthisCollectionList({
             onClick={onImportSelected}
           >
             <FolderDownIcon size={15} className="mr-1.5" aria-hidden />
-            {t('hearthisCardBatch34.importSelected', {
+            {t('settings:hearthisCardBatch34.importSelected', {
               count: selected.size,
             })}
           </Button>

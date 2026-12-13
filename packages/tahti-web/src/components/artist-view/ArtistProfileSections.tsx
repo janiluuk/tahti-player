@@ -59,7 +59,7 @@ function ArtistMoreMenu({
   subscriptionsOn: boolean;
 }) {
   const navigate = useNavigate();
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const { artist, channel } = profile;
   const [embedOpen, setEmbedOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
@@ -101,12 +101,12 @@ function ArtistMoreMenu({
     <>
       <Popover
         anchor="bottom end"
-        tooltip={{ content: t('artistMore.more'), side: 'top' }}
+        tooltip={{ content: t('channel:artistMore.more'), side: 'top' }}
         trigger={
           <Button
             variant="secondary"
             size="icon-sm"
-            aria-label={t('artistMore.moreActions', {
+            aria-label={t('channel:artistMore.moreActions', {
               name: artist.displayName,
             })}
           >
@@ -153,7 +153,7 @@ function ArtistMoreMenu({
                 window.location.assign(publicPressKitUrl(artist.username));
               }}
             >
-              {t('artistProfileSections.downloadPressKit')}
+              {t('channel:artistProfileSections.downloadPressKit')}
             </Popover.Item>
           ) : null}
           {rssHref ? (
@@ -161,7 +161,7 @@ function ArtistMoreMenu({
               icon={<RssIcon size={16} />}
               onClick={() => void copyRss()}
             >
-              {t('artistProfileSections.copyRssFeed')}
+              {t('channel:artistProfileSections.copyRssFeed')}
             </Popover.Item>
           ) : null}
           {canEmbed ? (
@@ -169,7 +169,7 @@ function ArtistMoreMenu({
               icon={<CodeIcon size={16} />}
               onClick={() => setEmbedOpen(true)}
             >
-              {t('artistProfileSections.embed')}
+              {t('channel:artistProfileSections.embed')}
             </Popover.Item>
           ) : null}
           {canReport ? (
@@ -177,14 +177,14 @@ function ArtistMoreMenu({
               icon={<FlagIcon size={16} />}
               onClick={() => setReportOpen(true)}
             >
-              {t('artistProfileSections.report')}
+              {t('channel:artistProfileSections.report')}
             </Popover.Item>
           ) : null}
           {canBlock ? (
             <Popover.Item icon={<BanIcon size={16} />} onClick={block.toggle}>
               {block.blocked
-                ? t('artistProfileSectionsStates.unblock')
-                : t('artistProfileSectionsStates.block')}
+                ? t('channel:artistProfileSectionsStates.unblock')
+                : t('channel:artistProfileSectionsStates.block')}
             </Popover.Item>
           ) : null}
         </Popover.Menu>
@@ -223,7 +223,7 @@ export function ArtistHeaderActions({
   isSelf: boolean;
   onEditLook: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const { artist, channel, fanTiers } = profile;
   const subscriptionsOn = artist.freeSubscriptionsEnabled !== false;
   return (
@@ -253,11 +253,11 @@ export function ArtistHeaderActions({
           size="sm"
           variant="secondary"
         >
-          {t('artistProfileSections.editDesign')}
+          {t('channel:artistProfileSections.editDesign')}
         </ButtonLink>
       ) : isOwner ? (
         <Button size="sm" variant="secondary" onClick={onEditLook}>
-          {t('artistProfileSections.editLook')}
+          {t('channel:artistProfileSections.editLook')}
         </Button>
       ) : null}
     </>
@@ -277,7 +277,7 @@ export function ArtistBioSection({
   surfaceStyle: CSSProperties;
   onFullBioSaved: (fullBio: string | null) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
   const [saving, setSaving] = useState(false);
@@ -323,10 +323,12 @@ export function ArtistBioSection({
           }}
         >
           <Textarea
-            aria-label={t('artistProfileSections.fullBio')}
+            aria-label={t('channel:artistProfileSections.fullBio')}
             autoFocus
             rows={6}
-            placeholder={t('artistProfileSections.shareYourFullHistoryHow')}
+            placeholder={t(
+              'channel:artistProfileSections.shareYourFullHistoryHow',
+            )}
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             submitOnModEnter
@@ -339,7 +341,7 @@ export function ArtistBioSection({
               disabled={saving}
               onClick={() => setEditing(false)}
             >
-              {t('artistProfileSections.cancel')}
+              {t('channel:artistProfileSections.cancel')}
             </Button>
             <SaveButton saving={saving} type="submit" />
           </div>
@@ -375,7 +377,7 @@ export function ArtistBioSection({
             params={{ section: 'design' }}
             className="text-foreground-secondary underline-offset-2 hover:underline"
           >
-            {t('artistProfileSections.fullStudioSettings')}
+            {t('channel:artistProfileSections.fullStudioSettings')}
           </Link>
         </div>
       )}
@@ -394,7 +396,7 @@ export function ArtistLiveShows({
   username: string;
   surfaceStyle: CSSProperties;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   return (
     <section
       className="flex flex-col gap-4 rounded-2xl border p-4 sm:p-6"
@@ -403,16 +405,18 @@ export function ArtistLiveShows({
       <div>
         <div className="flex items-center gap-2">
           <CalendarDays size={18} aria-hidden />
-          <SectionTitle title={t('artistProfileSections.liveShows')} />
+          <SectionTitle title={t('channel:artistProfileSections.liveShows')} />
         </div>
         <p className="text-foreground-secondary mt-1 text-sm">
-          {t('artistProfileSections.upcomingBroadcastsAndRecordingsFrom')}
+          {t(
+            'channel:artistProfileSections.upcomingBroadcastsAndRecordingsFrom',
+          )}
         </p>
       </div>
       <div className="grid gap-5 lg:grid-cols-2">
         {shows.upcomingEpisodes.length > 0 ? (
           <ShowEpisodeList
-            title={t('artistProfileSections.upcoming')}
+            title={t('channel:artistProfileSections.upcoming')}
             episodes={shows.upcomingEpisodes}
             channelSlug={channelSlug}
             username={username}
@@ -420,7 +424,7 @@ export function ArtistLiveShows({
         ) : null}
         {shows.pastEpisodes.length > 0 ? (
           <ShowEpisodeList
-            title={t('artistProfileSections.pastRecordings')}
+            title={t('channel:artistProfileSections.pastRecordings')}
             episodes={shows.pastEpisodes}
             channelSlug={channelSlug}
           />
@@ -465,13 +469,13 @@ export function ArtistTaggedIn({
   mentions: PublicMention[];
   surfaceStyle: CSSProperties;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   return (
     <section className="rounded-2xl border p-4 sm:p-6" style={surfaceStyle}>
       <div className="mb-3">
-        <SectionTitle title={t('artistProfileSections.taggedIn')} />
+        <SectionTitle title={t('channel:artistProfileSections.taggedIn')} />
         <p className="text-foreground-secondary mt-1 text-sm">
-          {t('artistProfileSections.projectsAndArtistPagesWhere')}
+          {t('channel:artistProfileSections.projectsAndArtistPagesWhere')}
         </p>
       </div>
       <ul className="border-border divide-border divide-y overflow-hidden rounded-xl border">
@@ -506,14 +510,14 @@ export function ArtistTaggedIn({
 }
 
 export function ArtistEmbeds({ embeds }: { embeds: ArtistProfileEmbed[] }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   return (
     <section className="flex flex-col gap-3">
-      <Eyebrow>{t('artistProfileSections.elsewhere')}</Eyebrow>
+      <Eyebrow>{t('channel:artistProfileSections.elsewhere')}</Eyebrow>
       <div
         className="grid gap-3 lg:grid-cols-2"
         role="group"
-        aria-label={t('artistProfileSections.artistEmbeds')}
+        aria-label={t('channel:artistProfileSections.artistEmbeds')}
       >
         {embeds.map((embed) => (
           <div

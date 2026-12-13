@@ -101,7 +101,7 @@ export function ArtistMusicTab({
   onPlayRelease,
   onOpenManager,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const { canLike, isLiked, toggleLike } = useTrackLikes();
   return (
     <section className="flex flex-col gap-8">
@@ -153,7 +153,7 @@ export function ArtistMusicTab({
 
           {channel && (isOwner || isAdministrator) ? (
             <Tooltip
-              content={t('artistMusicTab.managePlaylist')}
+              content={t('channel:artistMusicTab.managePlaylist')}
               side="bottom"
               wrapperClassName="inline-flex"
             >
@@ -163,10 +163,10 @@ export function ArtistMusicTab({
                 variant="secondary"
                 className="absolute top-3 right-3 z-[2] gap-1.5"
                 onClick={onOpenManager}
-                aria-label={t('artistMusicTab.managePlaylist')}
+                aria-label={t('channel:artistMusicTab.managePlaylist')}
               >
                 <ListMusicIcon size={16} aria-hidden />
-                <span>{t('artistMusicTab.managePlaylist')}</span>
+                <span>{t('channel:artistMusicTab.managePlaylist')}</span>
               </Button>
             </Tooltip>
           ) : null}
@@ -176,8 +176,8 @@ export function ArtistMusicTab({
               <Tooltip
                 content={
                   featured.isPlaying
-                    ? t('artistMusicTabStates.pauseFeaturedTrack')
-                    : t('artistMusicTabStates.playFeaturedTrack')
+                    ? t('channel:artistMusicTabStates.pauseFeaturedTrack')
+                    : t('channel:artistMusicTabStates.playFeaturedTrack')
                 }
                 side="top"
               >
@@ -188,8 +188,8 @@ export function ArtistMusicTab({
                   onClick={featured.onPlay}
                   aria-label={
                     featured.isPlaying
-                      ? t('artistMusicTabStates.pauseFeaturedTrack')
-                      : t('artistMusicTabStates.playFeaturedTrack')
+                      ? t('channel:artistMusicTabStates.pauseFeaturedTrack')
+                      : t('channel:artistMusicTabStates.playFeaturedTrack')
                   }
                   aria-pressed={featured.isPlaying}
                 >
@@ -233,14 +233,14 @@ export function ArtistMusicTab({
         <div
           className="flex items-center justify-center gap-5"
           role="group"
-          aria-label={t('artistMusicTab.trackEngagement')}
+          aria-label={t('channel:artistMusicTab.trackEngagement')}
         >
           <Button
             type="button"
             variant="text"
             size="xs"
             className="text-foreground-secondary hover:text-foreground gap-1.5 px-1.5 text-sm"
-            aria-label={t('artistMusicTabLabels.likeTitle', {
+            aria-label={t('channel:artistMusicTabLabels.likeTitle', {
               title: featured.playable.title,
             })}
           >
@@ -253,7 +253,7 @@ export function ArtistMusicTab({
             to="/t/$id"
             params={{ id: featured.playable.id.replace(/^sound:/, '') }}
             className="text-foreground-secondary hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
-            aria-label={t('artistMusicTabLabels.commentsOnTitle', {
+            aria-label={t('channel:artistMusicTabLabels.commentsOnTitle', {
               title: featured.playable.title,
             })}
           >
@@ -267,7 +267,7 @@ export function ArtistMusicTab({
             variant="text"
             size="xs"
             className="text-foreground-secondary hover:text-foreground gap-1.5 px-1.5 text-sm"
-            aria-label={t('artistMusicTabLabels.repostTitle', {
+            aria-label={t('channel:artistMusicTabLabels.repostTitle', {
               title: featured.playable.title,
             })}
           >
@@ -282,13 +282,13 @@ export function ArtistMusicTab({
       {pinnedTiles.length > 0 && (
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <Eyebrow>{t('artistMusicTab.pinned')}</Eyebrow>
+            <Eyebrow>{t('channel:artistMusicTab.pinned')}</Eyebrow>
             {isOwner && (
               <Link
                 to="/studio/sounds"
                 className="text-foreground-secondary text-xs underline-offset-2 hover:underline"
               >
-                {t('artistMusicTab.managePinsInStudio')}
+                {t('channel:artistMusicTab.managePinsInStudio')}
               </Link>
             )}
           </div>

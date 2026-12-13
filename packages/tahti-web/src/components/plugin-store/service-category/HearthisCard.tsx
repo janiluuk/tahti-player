@@ -54,7 +54,7 @@ import { HearthisTrackList } from './HearthisTrackList';
 const LIBRARY_TABS = ['tracks', 'sets', 'collections', 'search'] as const;
 
 export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const user = useAuthStore((s) => s.user);
   const navigate = useNavigate();
 
@@ -126,7 +126,9 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
       })
       .catch(() => {
         if (request === libraryRequest.current) {
-          setLibraryLoadError(t('hearthisCardStates.libraryLoadFailed'));
+          setLibraryLoadError(
+            t('settings:hearthisCardStates.libraryLoadFailed'),
+          );
           toast.error(i18n.t('web:toasts.hearthisLibraryLoadFailed'));
         }
       })
@@ -163,7 +165,7 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
         return false;
       }
       setHandle(value);
-      setMsg(t('hearthisCardStates.saved'));
+      setMsg(t('settings:hearthisCardStates.saved'));
       toast.success(i18n.t('web:toasts.hearthisUsernameSaved'));
       loadLibrary();
       return true;
@@ -211,7 +213,7 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
     }
     const name = newDestinationName.trim();
     if (!name) {
-      setMsg(t('hearthisCardStates.namePlaylistFirst'));
+      setMsg(t('settings:hearthisCardStates.namePlaylistFirst'));
       return null;
     }
     const created = await createStudioCollection({
@@ -221,7 +223,9 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
     });
     if (!created.ok || !created.data.id) {
       setMsg(
-        created.ok ? t('hearthisCardStates.playlistNoImportId') : created.error,
+        created.ok
+          ? t('settings:hearthisCardStates.playlistNoImportId')
+          : created.error,
       );
       return null;
     }
@@ -230,10 +234,12 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
     setNewDestinationName('');
     const createdId = created.data.id;
     toastWithUndo(
-      t('hearthisCardBatch34.createdPlaylist', { name: created.data.name }),
+      t('settings:hearthisCardBatch34.createdPlaylist', {
+        name: created.data.name,
+      }),
       {
         undo: () => deleteStudioCollection(created.data.slug),
-        undoneMessage: t('hearthisCardBatch34.removedPlaylist', {
+        undoneMessage: t('settings:hearthisCardBatch34.removedPlaylist', {
           name: created.data.name,
         }),
         onUndone: () => {
@@ -263,7 +269,8 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
     const resolvedDestinationId = await resolveDestinationId();
     if (!resolvedDestinationId) {
       setMsg(
-        (current) => current ?? t('hearthisCardStates.choosePlaylistFirst'),
+        (current) =>
+          current ?? t('settings:hearthisCardStates.choosePlaylistFirst'),
       );
       return;
     }
@@ -271,13 +278,15 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
       (track) => !importedRef.current.has(track.id),
     );
     if (pendingTracks.length === 0) {
-      setMsg(t('hearthisCardStates.alreadyImportedOnce'));
+      setMsg(t('settings:hearthisCardStates.alreadyImportedOnce'));
       toast.info(i18n.t('web:toasts.hearthisTracksAlreadyInLibrary'));
       return;
     }
     setBusy(true);
     const notificationId = toast.loading(
-      t('hearthisCardBatch34.importStarted', { count: pendingTracks.length }),
+      t('settings:hearthisCardBatch34.importStarted', {
+        count: pendingTracks.length,
+      }),
     );
     try {
       const result = await hearthisSourceAdapter.importTracks(
@@ -296,8 +305,8 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
           action: {
             label:
               result.items.length === 1
-                ? t('hearthisCardStates.openTrack')
-                : t('hearthisCardStates.openFirstTrack'),
+                ? t('settings:hearthisCardStates.openTrack')
+                : t('settings:hearthisCardStates.openFirstTrack'),
             onClick: () =>
               void navigate({
                 to: '/studio/sounds/$id',
@@ -312,7 +321,7 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
       const text =
         error instanceof Error
           ? error.message
-          : t('hearthisCardBatch34.importFailed');
+          : t('settings:hearthisCardBatch34.importFailed');
       setMsg(text);
       toast.error(text, { id: notificationId });
     } finally {
@@ -330,12 +339,12 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
       (track) => !importedRef.current.has(track.id),
     );
     if (pendingTracks.length === 0) {
-      setMsg(t('hearthisCardStates.alreadyImportedCollection'));
+      setMsg(t('settings:hearthisCardStates.alreadyImportedCollection'));
       toast.info(i18n.t('web:toasts.hearthisItemsAlreadyInLibrary'));
       return;
     }
     const notificationId = toast.loading(
-      t('hearthisCardBatch34.importStartedNamed', { name }),
+      t('settings:hearthisCardBatch34.importStartedNamed', { name }),
     );
     try {
       const created = await createStudioCollection({
@@ -347,7 +356,7 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
       if (!created.ok || !created.data.id) {
         setMsg(
           created.ok
-            ? t('hearthisCardStates.collectionNoImportId')
+            ? t('settings:hearthisCardStates.collectionNoImportId')
             : created.error,
         );
         toast.error(i18n.t('web:toasts.couldNotCreateDestinationCollection'), {
@@ -371,7 +380,7 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
       toast.success(completionMessage, {
         id: notificationId,
         action: {
-          label: t('hearthisCard.openCollection'),
+          label: t('settings:hearthisCard.openCollection'),
           onClick: () =>
             void navigate({
               to: '/studio/collections/$slug',
@@ -385,7 +394,7 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
       const text =
         error instanceof Error
           ? error.message
-          : t('hearthisCardStates.collectionImportFailed');
+          : t('settings:hearthisCardStates.collectionImportFailed');
       setMsg(text);
       toast.error(text, { id: notificationId });
     }
@@ -407,7 +416,7 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
       setMsg(
         error instanceof Error
           ? error.message
-          : t('hearthisCardStates.collectionImportFailed'),
+          : t('settings:hearthisCardStates.collectionImportFailed'),
       );
     } finally {
       setBusy(false);
@@ -442,8 +451,8 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
           isInstalled={Boolean(handle)}
           onInstall={open}
           labels={{
-            install: t('hearthisCardStates.configure'),
-            installed: t('hearthisCardStates.configured'),
+            install: t('settings:hearthisCardStates.configure'),
+            installed: t('settings:hearthisCardStates.configured'),
           }}
         />
       )}
@@ -469,7 +478,7 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
             }}
           >
             <Tabs.List
-              aria-label={t('hearthisCardStates.library')}
+              aria-label={t('settings:hearthisCardStates.library')}
               className="flex-wrap"
             >
               <Tabs.Tab>
@@ -477,7 +486,7 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
                   icon={<CheckSquareIcon size={14} />}
                   count={library?.tracks.length ?? 0}
                 >
-                  {t('hearthisCardStates.tracks')}
+                  {t('settings:hearthisCardStates.tracks')}
                 </TabLabel>
               </Tabs.Tab>
               <Tabs.Tab>
@@ -485,7 +494,7 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
                   icon={<CheckSquareIcon size={14} />}
                   count={library?.sets.length ?? 0}
                 >
-                  {t('hearthisCardStates.djSets')}
+                  {t('settings:hearthisCardStates.djSets')}
                 </TabLabel>
               </Tabs.Tab>
               <Tabs.Tab>
@@ -493,12 +502,12 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
                   icon={<FolderDownIcon size={14} />}
                   count={library?.collections.length ?? 0}
                 >
-                  {t('hearthisCardStates.collections')}
+                  {t('settings:hearthisCardStates.collections')}
                 </TabLabel>
               </Tabs.Tab>
               <Tabs.Tab>
                 <TabLabel icon={<SearchIcon size={14} />} count={hits.length}>
-                  {t('hearthisCardStates.search')}
+                  {t('settings:hearthisCardStates.search')}
                 </TabLabel>
               </Tabs.Tab>
             </Tabs.List>
@@ -524,7 +533,7 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
             >
               <Input
                 enterKeyHint="search"
-                aria-label={t('hearthisCardStates.searchHearthis')}
+                aria-label={t('settings:hearthisCardStates.searchHearthis')}
                 type="search"
                 autoCorrect="off"
                 spellCheck={false}
@@ -532,7 +541,7 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
                 size="sm"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder={t('hearthisCardStates.searchPlaceholder')}
+                placeholder={t('settings:hearthisCardStates.searchPlaceholder')}
               />
               <Button
                 size="sm"
@@ -542,8 +551,8 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
               >
                 <SearchIcon size={16} aria-hidden className="mr-1.5" />
                 {searching
-                  ? t('hearthisCardStates.searching')
-                  : t('hearthisCardStates.search')}
+                  ? t('settings:hearthisCardStates.searching')
+                  : t('settings:hearthisCardStates.search')}
               </Button>
             </form>
           )}
@@ -616,15 +625,15 @@ export function HearthisCard({ plugin }: { plugin: ServicePlugin }) {
               <PageEmpty
                 title={
                   tab === 'sets'
-                    ? t('hearthisCardBatch34.noSetsFound')
-                    : t('hearthisCardBatch34.noTracksFound')
+                    ? t('settings:hearthisCardBatch34.noSetsFound')
+                    : t('settings:hearthisCardBatch34.noTracksFound')
                 }
               />
             )}
         </>
       )}
       <p className="text-foreground-secondary text-xs">
-        {t('hearthisCardBatch34.premiumNote')}
+        {t('settings:hearthisCardBatch34.premiumNote')}
       </p>
     </ConfigurableCard>
   );

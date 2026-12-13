@@ -31,7 +31,7 @@ export function TrackAccessGate({
   onBuy?: () => void;
   onSignIn: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const purchase = gate.reason === 'PURCHASE';
   const price = purchase ? priceLabel(priceCents, priceOptional) : null;
   const canBuy = purchase && Boolean(gate.tierId) && Boolean(onBuy);
@@ -43,8 +43,8 @@ export function TrackAccessGate({
       variant={signedIn && !canBuy ? 'default' : 'secondary'}
     >
       {purchase
-        ? t('trackAccessGateStates.subscribeInstead')
-        : t('trackAccessGateStates.subscribeToListen')}
+        ? t('channel:trackAccessGateStates.subscribeInstead')
+        : t('channel:trackAccessGateStates.subscribeToListen')}
     </ButtonLink>
   );
 
@@ -53,8 +53,8 @@ export function TrackAccessGate({
       role="region"
       aria-label={
         purchase
-          ? t('trackAccessGateStates.buyToListen')
-          : t('trackAccessGateStates.fanSubscribersOnly')
+          ? t('channel:trackAccessGateStates.buyToListen')
+          : t('channel:trackAccessGateStates.fanSubscribersOnly')
       }
       data-testid="track-access-gate"
       className="flex flex-col gap-3 rounded-lg bg-black/45 p-5 backdrop-blur-md"
@@ -62,8 +62,8 @@ export function TrackAccessGate({
       <div className="flex items-center gap-2 text-base font-semibold">
         <LockIcon size={16} aria-hidden />
         {purchase
-          ? t('trackAccessGateStates.buyToListen')
-          : t('trackAccessGateStates.fanSubscribersOnly')}
+          ? t('channel:trackAccessGateStates.buyToListen')
+          : t('channel:trackAccessGateStates.fanSubscribersOnly')}
       </div>
       <p className="text-sm text-white/75">
         {purchase
@@ -79,7 +79,7 @@ export function TrackAccessGate({
       <div className="flex flex-wrap gap-2">
         {signedIn ? null : (
           <Button size="sm" variant="default" onClick={onSignIn}>
-            {t('trackAccessGate.signInToListen')}
+            {t('channel:trackAccessGate.signInToListen')}
           </Button>
         )}
         {signedIn && canBuy ? (
@@ -90,8 +90,8 @@ export function TrackAccessGate({
             onClick={onBuy}
           >
             {buyBusy
-              ? t('trackAccessGateStates.buying')
-              : t('trackAccessGateStates.buyThisTrack')}
+              ? t('channel:trackAccessGateStates.buying')
+              : t('channel:trackAccessGateStates.buyThisTrack')}
           </Button>
         ) : null}
         {subscribeLink}

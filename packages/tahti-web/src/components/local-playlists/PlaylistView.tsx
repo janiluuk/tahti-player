@@ -60,7 +60,7 @@ export function PlaylistView({
   onBack,
   onBrowseTracks,
 }: ViewProps) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const columns = useMemo(() => playlistColumns(t), [t]);
   const table = usePersistedCatalogTable('tahti-local-playlist-table', columns);
   const [summary, setSummary] = useState<NativePlaylistSummary | null>(null);
@@ -90,7 +90,7 @@ export function PlaylistView({
       }
       const current = list.find((playlist) => playlist.id === id) ?? null;
       if (!current) {
-        setError(t('playlistViewBatch31.noLongerExists'));
+        setError(t('library:playlistViewBatch31.noLongerExists'));
         return;
       }
       setSummary(current);
@@ -102,7 +102,7 @@ export function PlaylistView({
         setError(
           failure instanceof Error
             ? failure.message
-            : t('playlistViewBatch31.couldNotLoad'),
+            : t('library:playlistViewBatch31.couldNotLoad'),
         );
       }
     } finally {
@@ -136,7 +136,7 @@ export function PlaylistView({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('localPlaylistViewLeftovers.couldNotLoadMore'),
+          : t('library:localPlaylistViewLeftovers.couldNotLoadMore'),
       );
     } finally {
       if (request === requestRef.current) {
@@ -166,7 +166,7 @@ export function PlaylistView({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('localPlaylistViewLeftovers.couldNotUndo'),
+          : t('library:localPlaylistViewLeftovers.couldNotUndo'),
       );
     } finally {
       setBusy(false);
@@ -176,7 +176,7 @@ export function PlaylistView({
   const withUndoToast = (label: string) =>
     toast.success(label, {
       action: {
-        label: t('playlistViewFields.undo'),
+        label: t('library:playlistViewFields.undo'),
         onClick: () => void undo(),
       },
     });
@@ -187,7 +187,9 @@ export function PlaylistView({
       const before = await library.playlists.entryIds(id);
       await library.playlists.moveEntries(id, rowIds, toIndex);
       pushUndo({
-        label: t('playlistViewBatch31.undoMove', { count: rowIds.length }),
+        label: t('library:playlistViewBatch31.undoMove', {
+          count: rowIds.length,
+        }),
         run: () => library.playlists.setOrder(id, before),
       });
       await load();
@@ -195,7 +197,7 @@ export function PlaylistView({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('localPlaylistViewLeftovers.couldNotMove'),
+          : t('library:localPlaylistViewLeftovers.couldNotMove'),
       );
     } finally {
       setBusy(false);
@@ -209,19 +211,23 @@ export function PlaylistView({
       const removed: NativeRawPlaylistEntry[] =
         await library.playlists.removeEntries(id, rowIds);
       pushUndo({
-        label: t('playlistViewBatch31.undoRemoval', { count: removed.length }),
+        label: t('library:playlistViewBatch31.undoRemoval', {
+          count: removed.length,
+        }),
         run: () => library.playlists.restoreEntries(id, removed, before),
       });
       setSelectedIds(new Set());
       withUndoToast(
-        t('playlistViewBatch31.removedEntries', { count: removed.length }),
+        t('library:playlistViewBatch31.removedEntries', {
+          count: removed.length,
+        }),
       );
       await load();
     } catch (failure) {
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('localPlaylistViewLeftovers.couldNotRemove'),
+          : t('library:localPlaylistViewLeftovers.couldNotRemove'),
       );
     } finally {
       setBusy(false);
@@ -248,7 +254,7 @@ export function PlaylistView({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('localPlaylistViewLeftovers.couldNotPlay'),
+          : t('library:localPlaylistViewLeftovers.couldNotPlay'),
       );
     } finally {
       setBusy(false);
@@ -268,7 +274,7 @@ export function PlaylistView({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('localPlaylistViewLeftovers.couldNotLinkFile'),
+          : t('library:localPlaylistViewLeftovers.couldNotLinkFile'),
       );
     } finally {
       setBusy(false);
@@ -309,7 +315,7 @@ export function PlaylistView({
         description={error}
         action={
           <Button variant="secondary" onClick={onBack}>
-            {t('playlistView.backToPlaylists')}
+            {t('library:playlistView.backToPlaylists')}
           </Button>
         }
         className="flex-1"
@@ -327,7 +333,7 @@ export function PlaylistView({
       <div className="flex flex-wrap items-center gap-1">
         <Button className="gap-1.5" size="sm" variant="text" onClick={onBack}>
           <ArrowLeftIcon size={14} aria-hidden />
-          {t('playlistView.playlists')}
+          {t('library:playlistView.playlists')}
         </Button>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{summary?.name}</p>
@@ -343,7 +349,7 @@ export function PlaylistView({
           onClick={() => void play({})}
         >
           <PlayIcon size={14} aria-hidden />
-          {t('playlistView.play')}
+          {t('library:playlistView.play')}
         </Button>
         <Button
           className="gap-1.5"
@@ -353,13 +359,13 @@ export function PlaylistView({
           onClick={() => void play({ shuffle: true })}
         >
           <ShuffleIcon size={14} aria-hidden />
-          {t('playlistView.shuffle')}
+          {t('library:playlistView.shuffle')}
         </Button>
         <Tooltip content={t('tooltips.undoCtrlZ')} side="top">
           <Button
             size="icon-sm"
             variant="text"
-            aria-label={t('playlistView.undo')}
+            aria-label={t('library:playlistView.undo')}
             disabled={busy || undoDepth === 0}
             onClick={() => void undo()}
           >
@@ -370,7 +376,7 @@ export function PlaylistView({
           <Button
             size="icon-sm"
             variant="text"
-            aria-label={t('playlistView.exportPlaylist')}
+            aria-label={t('library:playlistView.exportPlaylist')}
             onClick={() => setExporting(true)}
           >
             <DownloadIcon size={14} aria-hidden />
@@ -378,7 +384,7 @@ export function PlaylistView({
         </Tooltip>
         <EditIconButton
           variant="text"
-          label={t('playlistView.renamePlaylist')}
+          label={t('library:playlistView.renamePlaylist')}
           onClick={() => setRenaming(true)}
         />
         <Tooltip content={t('tooltips.deletePlaylist')} side="top">
@@ -386,7 +392,7 @@ export function PlaylistView({
             size="icon-sm"
             variant="text"
             intent="danger"
-            aria-label={t('playlistView.deletePlaylist')}
+            aria-label={t('library:playlistView.deletePlaylist')}
             onClick={() => setDeleting(true)}
           >
             <TrashIcon size={14} aria-hidden />
@@ -415,7 +421,7 @@ export function PlaylistView({
           layouts={table.layouts}
           rows={entries}
           total={total}
-          itemNoun={t('playlistViewBatch31.entriesNoun')}
+          itemNoun={t('library:playlistViewBatch31.entriesNoun')}
           getRowId={(entry) => entry.entryId}
           getRowLabel={(entry) => entry.title}
           sort={null}
@@ -439,7 +445,7 @@ export function PlaylistView({
                   variant="text"
                   onClick={() => void queueSelected()}
                 >
-                  {t('playlistView.addToQueue')}
+                  {t('library:playlistView.addToQueue')}
                 </Button>
                 <Button
                   className="gap-1.5"
@@ -450,7 +456,7 @@ export function PlaylistView({
                   onClick={() => void removeRows([...selectedIds])}
                 >
                   <TrashIcon size={14} aria-hidden />
-                  {t('playlistView.remove')}
+                  {t('library:playlistView.remove')}
                 </Button>
               </>
             ) : null
@@ -462,7 +468,7 @@ export function PlaylistView({
                   <Button
                     size="icon-sm"
                     variant="text"
-                    aria-label={t('playlistViewLabels.locateTitle', {
+                    aria-label={t('library:playlistViewLabels.locateTitle', {
                       title: entry.title,
                     })}
                     onClick={() => void locateEntry(entry)}
@@ -475,9 +481,12 @@ export function PlaylistView({
                 <Button
                   size="icon-sm"
                   variant="text"
-                  aria-label={t('playlistViewLabels.playTitleFromHere', {
-                    title: entry.title,
-                  })}
+                  aria-label={t(
+                    'library:playlistViewLabels.playTitleFromHere',
+                    {
+                      title: entry.title,
+                    },
+                  )}
                   disabled={entry.unavailable}
                   onClick={() =>
                     void play({ fromEntryIndex: entries.indexOf(entry) })
@@ -491,9 +500,12 @@ export function PlaylistView({
                   size="icon-sm"
                   variant="text"
                   intent="danger"
-                  aria-label={t('playlistViewLabels.removeTitleFromPlaylist', {
-                    title: entry.title,
-                  })}
+                  aria-label={t(
+                    'library:playlistViewLabels.removeTitleFromPlaylist',
+                    {
+                      title: entry.title,
+                    },
+                  )}
                   onClick={() => void removeRows([entry.entryId])}
                 >
                   <TrashIcon size={14} aria-hidden />
@@ -510,8 +522,8 @@ export function PlaylistView({
       />
       <PlaylistNameDialog
         isOpen={renaming}
-        title={t('playlistView.renamePlaylist')}
-        confirmLabel={t('playlistView.rename')}
+        title={t('library:playlistView.renamePlaylist')}
+        confirmLabel={t('library:playlistView.rename')}
         initialName={summary?.name}
         onClose={() => setRenaming(false)}
         onSubmit={async (name) => {
@@ -523,12 +535,12 @@ export function PlaylistView({
       <ConfirmDialog
         destructive
         isOpen={deleting}
-        title={t('playlistView.deleteThisPlaylist')}
-        description={t('playlistViewBatch31.deleteDescription', {
+        title={t('library:playlistView.deleteThisPlaylist')}
+        description={t('library:playlistViewBatch31.deleteDescription', {
           name: summary?.name ?? '',
           count: summary?.trackCount ?? 0,
         })}
-        confirmLabel={t('playlistView.delete')}
+        confirmLabel={t('library:playlistView.delete')}
         onCancel={() => setDeleting(false)}
         onConfirm={() => {
           setDeleting(false);
@@ -537,7 +549,9 @@ export function PlaylistView({
             .then(() => {
               toast.success(
                 i18n.t('web:toasts.deletedNamedQuotes', {
-                  name: summary?.name ?? t('playlistViewBatch31.fallbackName'),
+                  name:
+                    summary?.name ??
+                    t('library:playlistViewBatch31.fallbackName'),
                 }),
               );
               onBack();
@@ -546,7 +560,7 @@ export function PlaylistView({
               toast.error(
                 failure instanceof Error
                   ? failure.message
-                  : t('playlistViewBatch31.couldNotDelete'),
+                  : t('library:playlistViewBatch31.couldNotDelete'),
               ),
             );
         }}

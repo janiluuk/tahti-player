@@ -35,7 +35,7 @@ export function ArtistProfileTabRow({
   showGalleryAdd: boolean;
   onGalleryCreated: (images: PublicPressKitImage[]) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   return (
     <div className="border-border flex flex-wrap items-center gap-2 border-b pb-3">
       {tabs.length > 0 ? (
@@ -62,7 +62,7 @@ export function ArtistProfileTabRow({
       ) : null}
       {galleryError && !hasGalleryImages ? (
         <p className="text-foreground-secondary text-xs" role="status">
-          {t('artistProfilePageBatch30.couldNotLoadGallery', {
+          {t('channel:artistProfilePageBatch30.couldNotLoadGallery', {
             error: galleryError,
           })}
         </p>
@@ -92,21 +92,21 @@ export function ArtistDesignTab({
   onLookVisibilityChange: DesignerProps['onLookVisibilityChange'];
   onSaved: DesignerProps['onSaved'];
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   return (
     <div className="flex flex-col gap-3">
       {channelSlug ? (
         <p className="text-foreground-secondary text-sm">
-          {t('artistProfilePageBatch30.fullLayoutEditingLivesOn')}{' '}
+          {t('channel:artistProfilePageBatch30.fullLayoutEditingLivesOn')}{' '}
           <Link
             to="/channel/$slug"
             params={{ slug: channelSlug }}
             search={{ edit: true }}
             className="underline-offset-2 hover:underline"
           >
-            {t('artistProfilePageBatch30.channelPage')}
+            {t('channel:artistProfilePageBatch30.channelPage')}
           </Link>
-          {t('artistProfilePageBatch30.fullLayoutEditingEnd')}
+          {t('channel:artistProfilePageBatch30.fullLayoutEditingEnd')}
         </p>
       ) : null}
       <ChannelDesigner

@@ -48,7 +48,7 @@ type Props = {
 };
 
 export function SoulseekSearchDialog({ soulseek, onClose }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [query, setQuery] = useState('');
   const [searching, setSearching] = useState(false);
   const [results, setResults] = useState<NativeSoulseekSearchResult[] | null>(
@@ -75,7 +75,7 @@ export function SoulseekSearchDialog({ soulseek, onClose }: Props) {
 
   const errorCopy = (code: string) => {
     const mapped = soulseekTransferError(code);
-    return t(`soulseekCard.${mapped.key}`, { detail: mapped.detail });
+    return t(`settings:soulseekCard.${mapped.key}`, { detail: mapped.detail });
   };
 
   const onSearch = () => {
@@ -108,19 +108,19 @@ export function SoulseekSearchDialog({ soulseek, onClose }: Props) {
           const failed = done.import.errors[0];
           if (failed) {
             toast.error(
-              t('soulseekCard.search.notImported', {
+              t('settings:soulseekCard.search.notImported', {
                 name,
                 detail: failed.error,
               }),
             );
           } else {
-            toast.success(t('soulseekCard.search.added', { name }));
+            toast.success(t('settings:soulseekCard.search.added', { name }));
           }
         },
         (failure: unknown) => {
           const code = codeOf(failure);
           if (code === 'cancelled') {
-            toast.info(t('soulseekCard.search.cancelled'));
+            toast.info(t('settings:soulseekCard.search.cancelled'));
           } else {
             toast.error(errorCopy(code));
           }
@@ -142,9 +142,9 @@ export function SoulseekSearchDialog({ soulseek, onClose }: Props) {
 
   return (
     <Dialog.Root isOpen onClose={onClose} className="max-w-2xl">
-      <Dialog.Title>{t('soulseekCard.search.title')}</Dialog.Title>
+      <Dialog.Title>{t('settings:soulseekCard.search.title')}</Dialog.Title>
       <Dialog.Description>
-        {t('soulseekCard.search.description')}
+        {t('settings:soulseekCard.search.description')}
       </Dialog.Description>
       <form
         className="mt-4 flex items-end gap-2"
@@ -156,8 +156,8 @@ export function SoulseekSearchDialog({ soulseek, onClose }: Props) {
         <div className="min-w-0 flex-1">
           <Input
             type="search"
-            label={t('soulseekCard.search.query')}
-            placeholder={t('soulseekCard.search.queryPlaceholder')}
+            label={t('settings:soulseekCard.search.query')}
+            placeholder={t('settings:soulseekCard.search.queryPlaceholder')}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             data-testid="soulseek-query"
@@ -169,8 +169,8 @@ export function SoulseekSearchDialog({ soulseek, onClose }: Props) {
           disabled={searching || Boolean(download) || query.trim().length < 3}
         >
           {searching
-            ? t('soulseekCard.search.searching')
-            : t('soulseekCard.search.submit')}
+            ? t('settings:soulseekCard.search.searching')
+            : t('settings:soulseekCard.search.submit')}
         </Button>
       </form>
       <div role="status" className="mt-3 text-sm">
@@ -179,8 +179,10 @@ export function SoulseekSearchDialog({ soulseek, onClose }: Props) {
         ) : results && !searching ? (
           <p className="text-foreground-secondary">
             {rows.length === 0
-              ? t('soulseekCard.search.noResults')
-              : t('soulseekCard.search.resultCount', { count: rows.length })}
+              ? t('settings:soulseekCard.search.noResults')
+              : t('settings:soulseekCard.search.resultCount', {
+                  count: rows.length,
+                })}
           </p>
         ) : null}
       </div>
@@ -200,10 +202,10 @@ export function SoulseekSearchDialog({ soulseek, onClose }: Props) {
                     {name}
                   </p>
                   <p className="text-foreground-secondary truncate text-xs">
-                    {t('soulseekCard.search.details', {
+                    {t('settings:soulseekCard.search.details', {
                       user:
                         soulseekDisplayUser(result.username) ??
-                        t('soulseekCard.search.unknownUser'),
+                        t('settings:soulseekCard.search.unknownUser'),
                       size: formatBytes(result.size),
                     })}
                   </p>
@@ -216,12 +218,12 @@ export function SoulseekSearchDialog({ soulseek, onClose }: Props) {
                       />
                       <span className="text-foreground-secondary text-xs">
                         {download.total > 0
-                          ? t('soulseekCard.search.progress', {
+                          ? t('settings:soulseekCard.search.progress', {
                               percent: Math.floor(
                                 (download.received / download.total) * 100,
                               ),
                             })
-                          : t('soulseekCard.search.waiting')}
+                          : t('settings:soulseekCard.search.waiting')}
                       </span>
                     </div>
                   ) : null}
@@ -231,11 +233,14 @@ export function SoulseekSearchDialog({ soulseek, onClose }: Props) {
                     size="sm"
                     variant="secondary"
                     onClick={onCancel}
-                    aria-label={t('soulseekCard.search.cancelDownload', {
-                      name,
-                    })}
+                    aria-label={t(
+                      'settings:soulseekCard.search.cancelDownload',
+                      {
+                        name,
+                      },
+                    )}
                   >
-                    {t('soulseekCard.search.cancel')}
+                    {t('settings:soulseekCard.search.cancel')}
                   </Button>
                 ) : (
                   <Button
@@ -243,9 +248,11 @@ export function SoulseekSearchDialog({ soulseek, onClose }: Props) {
                     variant="secondary"
                     disabled={Boolean(download) || !soulseek.download}
                     onClick={() => onDownload(result)}
-                    aria-label={t('soulseekCard.search.downloadFile', { name })}
+                    aria-label={t('settings:soulseekCard.search.downloadFile', {
+                      name,
+                    })}
                   >
-                    {t('soulseekCard.search.download')}
+                    {t('settings:soulseekCard.search.download')}
                   </Button>
                 )}
               </li>
@@ -254,7 +261,7 @@ export function SoulseekSearchDialog({ soulseek, onClose }: Props) {
         </ul>
       ) : null}
       <Dialog.Actions>
-        <Dialog.Close>{t('soulseekCard.close')}</Dialog.Close>
+        <Dialog.Close>{t('settings:soulseekCard.close')}</Dialog.Close>
       </Dialog.Actions>
     </Dialog.Root>
   );

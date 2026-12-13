@@ -24,7 +24,7 @@ export function ThemeVisualizationSettings({
 }: {
   themeId?: string;
 } = {}) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const activeThemeId = useThemeStore((state) => state.themeId);
   const themeId = themeIdProp ?? activeThemeId;
   const enabled = useAmbientStore((state) => state.enabled);
@@ -44,40 +44,42 @@ export function ThemeVisualizationSettings({
     <section className="border-border bg-background-secondary/30 flex flex-col gap-3 rounded-lg border p-4">
       <div>
         <SectionTitle
-          title={t('themeVisualization.backgroundVisualizations')}
+          title={t('settings:themeVisualization.backgroundVisualizations')}
           wrap
           className="font-display tracking-tight"
         />
         <p className="text-foreground-secondary mt-1 text-sm">
-          {t('themeVisualization.someThemesCanShowA')}
+          {t('settings:themeVisualization.someThemesCanShowA')}
         </p>
       </div>
       {!isThemeVisualizationEnabled(themeId) ? (
         <p className="text-foreground-secondary text-sm">
-          {t('themeVisualization.backgroundVisualizationSettingsAreNot')}
+          {t(
+            'settings:themeVisualization.backgroundVisualizationSettingsAreNot',
+          )}
         </p>
       ) : (
         <>
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="text-sm font-medium">
-                {t('themeVisualization.showAnimatedBackground')}
+                {t('settings:themeVisualization.showAnimatedBackground')}
               </p>
               <p className="text-foreground-secondary text-xs">
-                {t('themeVisualization.turnItOffToUse')}
+                {t('settings:themeVisualization.turnItOffToUse')}
               </p>
             </div>
             <Toggle
               checked={enabled}
               onChange={setEnabled}
-              label={t('themeVisualization.showAnimatedBackground')}
+              label={t('settings:themeVisualization.showAnimatedBackground')}
             />
           </div>
           {enabled ? (
             <>
               <div>
                 <p className="mb-2 text-sm font-medium">
-                  {t('themeVisualization.presets')}
+                  {t('settings:themeVisualization.presets')}
                 </p>
                 <Button
                   size="sm"
@@ -87,12 +89,12 @@ export function ThemeVisualizationSettings({
                   Tahti Aurora
                 </Button>
                 <p className="text-foreground-secondary mt-1 text-xs">
-                  {t('themeVisualization.softColourFieldsThatDrift')}
+                  {t('settings:themeVisualization.softColourFieldsThatDrift')}
                 </p>
               </div>
               <div className="flex flex-col gap-3">
                 <Slider
-                  label={t('themeVisualization.opacity')}
+                  label={t('settings:themeVisualization.opacity')}
                   min={0.05}
                   max={0.45}
                   step={0.01}
@@ -101,10 +103,10 @@ export function ThemeVisualizationSettings({
                   onValueChange={setOpacity}
                 />
                 <p className="text-foreground-secondary -mt-2 text-xs">
-                  {t('themeVisualization.howVisibleTheAmbienceIs')}
+                  {t('settings:themeVisualization.howVisibleTheAmbienceIs')}
                 </p>
                 <Slider
-                  label={t('themeVisualization.motionSpeed')}
+                  label={t('settings:themeVisualization.motionSpeed')}
                   min={0.05}
                   max={0.5}
                   step={0.01}
@@ -113,10 +115,10 @@ export function ThemeVisualizationSettings({
                   onValueChange={setSpeed}
                 />
                 <p className="text-foreground-secondary -mt-2 text-xs">
-                  {t('themeVisualization.howQuicklyTheColorFields')}
+                  {t('settings:themeVisualization.howQuicklyTheColorFields')}
                 </p>
                 <Slider
-                  label={t('themeVisualization.intensity')}
+                  label={t('settings:themeVisualization.intensity')}
                   min={0.1}
                   max={1.5}
                   step={0.05}
@@ -125,22 +127,24 @@ export function ThemeVisualizationSettings({
                   onValueChange={setIntensity}
                 />
                 <p className="text-foreground-secondary -mt-2 text-xs">
-                  {t('themeVisualization.howStronglyPlaybackLevelsInfluence')}
+                  {t(
+                    'settings:themeVisualization.howStronglyPlaybackLevelsInfluence',
+                  )}
                 </p>
               </div>
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-medium">
-                    {t('themeVisualization.audioReactivity')}
+                    {t('settings:themeVisualization.audioReactivity')}
                   </p>
                   <p className="text-foreground-secondary text-xs">
-                    {t('themeVisualization.letTheBackgroundRespondTo')}
+                    {t('settings:themeVisualization.letTheBackgroundRespondTo')}
                   </p>
                 </div>
                 <Toggle
                   checked={audioReactive}
                   onChange={setAudioReactive}
-                  label={t('themeVisualization.audioReactivity')}
+                  label={t('settings:themeVisualization.audioReactivity')}
                 />
               </div>
             </>

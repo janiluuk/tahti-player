@@ -23,7 +23,7 @@ export function ArtistUpcomingEvents({
   /** When true, also load past events (newest first, collapsed after a few). */
   includePast?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [upcoming, setUpcoming] = useState<ArtistEvent[]>([]);
   const [past, setPast] = useState<ArtistEvent[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -80,12 +80,12 @@ export function ArtistUpcomingEvents({
       {upcoming.length > 0 ? (
         <section
           className="flex flex-col gap-3"
-          aria-label={t('artistUpcomingEventsText.upcomingEvents')}
+          aria-label={t('channel:artistUpcomingEventsText.upcomingEvents')}
         >
           <Eyebrow>
             <span className="inline-flex items-center gap-1.5">
               <CalendarIcon size={13} aria-hidden />
-              {t('artistUpcomingEventsText.upcomingEvents')}
+              {t('channel:artistUpcomingEventsText.upcomingEvents')}
             </span>
           </Eyebrow>
           <EventBrowseRow events={upcoming}>
@@ -111,12 +111,12 @@ export function ArtistUpcomingEvents({
       {past.length > 0 ? (
         <section
           className="flex flex-col gap-3"
-          aria-label={t('artistUpcomingEventsText.pastEvents')}
+          aria-label={t('channel:artistUpcomingEventsText.pastEvents')}
         >
           <Eyebrow>
             <span className="inline-flex items-center gap-1.5">
               <CalendarIcon size={13} aria-hidden />
-              {t('artistUpcomingEventsText.pastEvents')}
+              {t('channel:artistUpcomingEventsText.pastEvents')}
             </span>
           </Eyebrow>
           <EventBrowseRow events={visiblePast}>
@@ -136,8 +136,8 @@ export function ArtistUpcomingEvents({
               onClick={() => setPastExpanded((open) => !open)}
             >
               {pastExpanded
-                ? t('artistUpcomingEventsText.showFewerPast')
-                : t('artistUpcomingEventsText.showMorePast', {
+                ? t('channel:artistUpcomingEventsText.showFewerPast')
+                : t('channel:artistUpcomingEventsText.showMorePast', {
                     count: hiddenPastCount,
                   })}
             </Button>

@@ -21,7 +21,7 @@ export function GoogleDriveImport({
   adapter: GoogleDriveSourceAdapter;
   onConnectionLost: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [step, setStep] = useState<Step>('idle');
   const [message, setMessage] = useState<string | null>(null);
   const [unavailable, setUnavailable] = useState(false);
@@ -48,7 +48,9 @@ export function GoogleDriveImport({
       setStep('importing');
       const result = await adapter.importFiles(files);
       const text = result.ok
-        ? t('oAuthServiceCardBatch34.queuedImport', { count: result.count })
+        ? t('settings:oAuthServiceCardBatch34.queuedImport', {
+            count: result.count,
+          })
         : result.error;
       setMessage(text);
       (result.ok ? toast.success : toast.error)(text);
@@ -56,7 +58,7 @@ export function GoogleDriveImport({
       setMessage(
         err instanceof Error
           ? err.message
-          : t('googleDriveImportBatch34.openFailed'),
+          : t('settings:googleDriveImportBatch34.openFailed'),
       );
     } finally {
       setStep('idle');
@@ -69,7 +71,7 @@ export function GoogleDriveImport({
       data-testid="google-drive-import"
     >
       <p className="text-foreground-secondary text-sm">
-        {t('googleDriveImport.pickAudioFilesFromYour')}
+        {t('settings:googleDriveImport.pickAudioFilesFromYour')}
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <Button
@@ -79,10 +81,10 @@ export function GoogleDriveImport({
           onClick={() => void choose()}
         >
           {step === 'opening'
-            ? t('googleDriveImportBatch34.opening')
+            ? t('settings:googleDriveImportBatch34.opening')
             : step === 'importing'
-              ? t('googleDriveImportStates.queueingImport')
-              : t('googleDriveImportStates.chooseFilesFromDrive')}
+              ? t('settings:googleDriveImportStates.queueingImport')
+              : t('settings:googleDriveImportStates.chooseFilesFromDrive')}
         </Button>
         {unavailable ? (
           <ButtonLink
@@ -91,7 +93,7 @@ export function GoogleDriveImport({
             variant="secondary"
             onClick={() => useSettingsModalStore.getState().close()}
           >
-            {t('googleDriveImport.uploadFiles')}
+            {t('settings:googleDriveImport.uploadFiles')}
           </ButtonLink>
         ) : null}
       </div>

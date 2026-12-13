@@ -34,7 +34,7 @@ export function ChannelCatalogSections({
   displayName: string;
   channelSlug: string;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [profile, setProfile] = useState<PublicProfile | null>(null);
   const [status, setStatus] = useState<'loading' | 'error' | 'ready'>(
     'loading',
@@ -96,9 +96,9 @@ export function ChannelCatalogSections({
   if (status === 'loading') {
     return (
       <ProfileSection
-        title={t('channelCatalogSectionsText.releases')}
+        title={t('channel:channelCatalogSectionsText.releases')}
         status="loading"
-        loadingLabel={t('channelCatalogSectionsText.loadingReleases')}
+        loadingLabel={t('channel:channelCatalogSectionsText.loadingReleases')}
       />
     );
   }
@@ -106,10 +106,12 @@ export function ChannelCatalogSections({
   if (status === 'error') {
     return (
       <ProfileSection
-        title={t('channelCatalogSectionsText.releases')}
+        title={t('channel:channelCatalogSectionsText.releases')}
         status="error"
-        errorTitle={t('channelCatalogSectionsText.releasesLoadError')}
-        errorDescription={t('channelCatalogSectionsText.tracksUnaffected')}
+        errorTitle={t('channel:channelCatalogSectionsText.releasesLoadError')}
+        errorDescription={t(
+          'channel:channelCatalogSectionsText.tracksUnaffected',
+        )}
         onRetry={() => setAttempt((n) => n + 1)}
       />
     );
@@ -173,7 +175,8 @@ export function ChannelCatalogSections({
         isOpen={queuePrompt != null}
         count={queuePrompt?.playables.length ?? 0}
         sourceLabel={
-          queuePrompt?.title ?? t('channelCatalogSectionsText.thisRelease')
+          queuePrompt?.title ??
+          t('channel:channelCatalogSectionsText.thisRelease')
         }
         onCancel={() => setQueuePrompt(null)}
         onConfirm={() => {

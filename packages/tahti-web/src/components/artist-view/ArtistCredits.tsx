@@ -10,7 +10,7 @@ import { placeholderArtworkUrl } from '../../lib/placeholderArt';
 import { Eyebrow } from '../tahti/Eyebrow';
 
 export function ArtistCredits({ channelSlug }: { channelSlug: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [members, setMembers] = useState<ChannelMember[]>([]);
 
   useEffect(() => {
@@ -32,12 +32,12 @@ export function ArtistCredits({ channelSlug }: { channelSlug: string }) {
   return (
     <section
       className="flex flex-col gap-3"
-      aria-label={t('artistCreditsText.credits')}
+      aria-label={t('channel:artistCreditsText.credits')}
     >
       <Eyebrow>
         <span className="inline-flex items-center gap-1.5">
           <UsersIcon size={13} aria-hidden />
-          {t('artistCreditsText.credits')}
+          {t('channel:artistCreditsText.credits')}
         </span>
       </Eyebrow>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(12rem,1fr))] gap-3">

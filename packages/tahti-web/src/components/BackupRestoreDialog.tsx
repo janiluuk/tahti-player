@@ -37,7 +37,7 @@ export function BackupRestoreDialog({
   sourcePath,
   onRestored,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [mappings, setMappings] = useState<NativeRootMapping[]>([]);
   const [preview, setPreview] = useState<NativeRestorePreview | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -90,7 +90,7 @@ export function BackupRestoreDialog({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('backupRestoreDialogBatch32.couldNotChooseFolder'),
+          : t('library:backupRestoreDialogBatch32.couldNotChooseFolder'),
       );
     }
   };
@@ -105,12 +105,12 @@ export function BackupRestoreDialog({
       onRestored();
       onClose();
       toast.success(
-        t('backupRestoreDialogBatch32.restored', {
-          tracks: t('backupRestoreDialogBatch32.trackCount', {
+        t('library:backupRestoreDialogBatch32.restored', {
+          tracks: t('library:backupRestoreDialogBatch32.trackCount', {
             count: result.tracksRestored,
             formatted: n(result.tracksRestored),
           }),
-          playlists: t('backupRestoreDialogBatch32.playlistCount', {
+          playlists: t('library:backupRestoreDialogBatch32.playlistCount', {
             count: result.playlistsCreated,
             formatted: n(result.playlistsCreated),
           }),
@@ -119,19 +119,19 @@ export function BackupRestoreDialog({
           description:
             [
               result.tracksMissing
-                ? t('backupRestoreDialogBatch32.filesNotFound', {
+                ? t('library:backupRestoreDialogBatch32.filesNotFound', {
                     count: result.tracksMissing,
                     formatted: n(result.tracksMissing),
                   })
                 : '',
               result.tracksFailed
-                ? t('backupRestoreDialogBatch32.couldNotBeRead', {
+                ? t('library:backupRestoreDialogBatch32.couldNotBeRead', {
                     count: result.tracksFailed,
                     formatted: n(result.tracksFailed),
                   })
                 : '',
               result.playlistsRenamed
-                ? t('backupRestoreDialogBatch32.playlistsRenamed', {
+                ? t('library:backupRestoreDialogBatch32.playlistsRenamed', {
                     count: result.playlistsRenamed,
                     formatted: n(result.playlistsRenamed),
                   })
@@ -145,7 +145,7 @@ export function BackupRestoreDialog({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('backupRestoreDialogLeftovers.couldNotRestore'),
+          : t('library:backupRestoreDialogLeftovers.couldNotRestore'),
       );
     } finally {
       setBusy(false);
@@ -158,31 +158,33 @@ export function BackupRestoreDialog({
       onClose={() => (busy ? undefined : onClose())}
       className="max-w-xl"
     >
-      <Dialog.Title>{t('backupRestore.restoreFromBackup')}</Dialog.Title>
+      <Dialog.Title>
+        {t('library:backupRestore.restoreFromBackup')}
+      </Dialog.Title>
       <Dialog.Description>
-        {t('backupRestore.restoresYourCatalogWatchedFolders')}
+        {t('library:backupRestore.restoresYourCatalogWatchedFolders')}
       </Dialog.Description>
       {error ? (
         <InlineError>{error}</InlineError>
       ) : !preview ? (
         <p className="text-foreground-secondary flex items-center gap-2 text-sm">
           <Loader size="inline" shape="circle" />
-          {t('backupRestore.readingTheBackup')}
+          {t('library:backupRestore.readingTheBackup')}
         </p>
       ) : (
         <div className="flex max-h-[50vh] flex-col gap-3 overflow-y-auto py-2">
           <p className="text-sm">
-            {t('backupRestoreDialogBatch32.backupSummary', {
+            {t('library:backupRestoreDialogBatch32.backupSummary', {
               date: preview.createdAt,
-              tracks: t('backupRestoreDialogBatch32.trackCount', {
+              tracks: t('library:backupRestoreDialogBatch32.trackCount', {
                 count: preview.tracks,
                 formatted: n(preview.tracks),
               }),
-              playlists: t('backupRestoreDialogBatch32.playlistCount', {
+              playlists: t('library:backupRestoreDialogBatch32.playlistCount', {
                 count: preview.playlists,
                 formatted: n(preview.playlists),
               }),
-              edits: t('backupRestoreDialogBatch32.editCount', {
+              edits: t('library:backupRestoreDialogBatch32.editCount', {
                 count: preview.edits,
                 formatted: n(preview.edits),
               }),
@@ -190,12 +192,12 @@ export function BackupRestoreDialog({
           </p>
           <p className="text-sm" role="status">
             {preview.filesMissing > 0
-              ? t('backupRestoreDialogBatch32.filesFoundSomeMissing', {
+              ? t('library:backupRestoreDialogBatch32.filesFoundSomeMissing', {
                   found: n(preview.filesFound),
                   total: n(preview.tracks),
                   missing: n(preview.filesMissing),
                 })
-              : t('backupRestoreDialogBatch32.filesFound', {
+              : t('library:backupRestoreDialogBatch32.filesFound', {
                   found: n(preview.filesFound),
                   total: n(preview.tracks),
                 })}
@@ -203,7 +205,7 @@ export function BackupRestoreDialog({
           {preview.roots.length > 0 ? (
             <div className="flex flex-col gap-2">
               <p className="text-sm font-medium">
-                {t('backupRestore.watchedFolders')}
+                {t('library:backupRestore.watchedFolders')}
               </p>
               {preview.roots.map((root) => (
                 <div key={root.from} className="flex items-center gap-2">
@@ -221,9 +223,11 @@ export function BackupRestoreDialog({
                     >
                       {root.exists
                         ? '→'
-                        : t('backupRestoreDialogBatch32.notFoundPrefix')}{' '}
+                        : t(
+                            'library:backupRestoreDialogBatch32.notFoundPrefix',
+                          )}{' '}
                       {root.to} ·{' '}
-                      {t('backupRestoreDialogBatch32.trackCount', {
+                      {t('library:backupRestoreDialogBatch32.trackCount', {
                         count: root.tracks,
                         formatted: n(root.tracks),
                       })}
@@ -236,7 +240,7 @@ export function BackupRestoreDialog({
                     className="gap-1.5"
                   >
                     <FolderOpenIcon size={14} aria-hidden />
-                    {t('backupRestore.chooseNewFolder')}
+                    {t('library:backupRestore.chooseNewFolder')}
                   </Button>
                 </div>
               ))}
@@ -244,7 +248,7 @@ export function BackupRestoreDialog({
           ) : null}
           {preview.missingExamples.length > 0 ? (
             <div className="text-foreground-secondary flex flex-col gap-0.5 text-xs">
-              <p>{t('backupRestoreDialogBatch32.notFoundExamples')}</p>
+              <p>{t('library:backupRestoreDialogBatch32.notFoundExamples')}</p>
               {preview.missingExamples.map((path) => (
                 <Tooltip key={path} content={path} side="top">
                   <p className="truncate">{path}</p>
@@ -255,14 +259,14 @@ export function BackupRestoreDialog({
         </div>
       )}
       <Dialog.Actions>
-        <Dialog.Close>{t('backupRestore.cancel')}</Dialog.Close>
+        <Dialog.Close>{t('library:backupRestore.cancel')}</Dialog.Close>
         <Button
           disabled={busy || !preview || preview.filesFound === 0}
           onClick={() => void restore()}
           className="gap-1.5"
         >
           {busy ? <Loader size="inline" shape="circle" /> : null}
-          {t('backupRestoreDialogBatch32.restore')}
+          {t('library:backupRestoreDialogBatch32.restore')}
         </Button>
       </Dialog.Actions>
     </Dialog.Root>

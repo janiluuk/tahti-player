@@ -13,14 +13,17 @@ import {
 } from '../lib/nativeLibrary';
 import { TRACK_COLOR_CSS } from '../lib/trackColors';
 
-const COLOR_NAME: Record<(typeof TRACK_COLORS)[number], ParseKeys<'web'>> = {
-  red: 'trackOrganizeDialogBatch30.colorRed',
-  orange: 'trackOrganizeDialogBatch30.colorOrange',
-  yellow: 'trackOrganizeDialogBatch30.colorYellow',
-  green: 'trackOrganizeDialogBatch30.colorGreen',
-  blue: 'trackOrganizeDialogBatch30.colorBlue',
-  purple: 'trackOrganizeDialogBatch30.colorPurple',
-  gray: 'trackOrganizeDialogBatch30.colorGray',
+const COLOR_NAME: Record<
+  (typeof TRACK_COLORS)[number],
+  `library:${ParseKeys<'library'>}`
+> = {
+  red: 'library:trackOrganizeDialogBatch30.colorRed',
+  orange: 'library:trackOrganizeDialogBatch30.colorOrange',
+  yellow: 'library:trackOrganizeDialogBatch30.colorYellow',
+  green: 'library:trackOrganizeDialogBatch30.colorGreen',
+  blue: 'library:trackOrganizeDialogBatch30.colorBlue',
+  purple: 'library:trackOrganizeDialogBatch30.colorPurple',
+  gray: 'library:trackOrganizeDialogBatch30.colorGray',
 };
 
 type Props = {
@@ -43,7 +46,7 @@ export function TrackOrganizeDialog({
   ids,
   onChanged,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [data, setData] = useState<NativeUserDataSnapshot[] | null>(null);
   const [known, setKnown] = useState<Array<{ name: string; tracks: number }>>(
     [],
@@ -70,7 +73,7 @@ export function TrackOrganizeDialog({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('trackOrganizeDialogLeftovers.couldNotLoadLabels'),
+          : t('library:trackOrganizeDialogLeftovers.couldNotLoadLabels'),
       ),
     );
   }, [isOpen, load]);
@@ -101,7 +104,7 @@ export function TrackOrganizeDialog({
       await load();
       toast.success(label, {
         action: {
-          label: t('trackOrganizeDialogFields.undo'),
+          label: t('library:trackOrganizeDialogFields.undo'),
           onClick: () => {
             void library.catalog
               .restoreUserData(before)
@@ -114,7 +117,7 @@ export function TrackOrganizeDialog({
                 toast.error(
                   failure instanceof Error
                     ? failure.message
-                    : t('trackOrganizeDialogBatch30.couldNotUndo'),
+                    : t('library:trackOrganizeDialogBatch30.couldNotUndo'),
                 ),
               );
           },
@@ -124,7 +127,7 @@ export function TrackOrganizeDialog({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('trackOrganizeDialogLeftovers.couldNotSave'),
+          : t('library:trackOrganizeDialogLeftovers.couldNotSave'),
       );
     } finally {
       setBusy(false);
@@ -138,7 +141,7 @@ export function TrackOrganizeDialog({
     }
     setTagInput('');
     void run(
-      t('trackOrganizeDialogBatch30.taggedTracks', {
+      t('library:trackOrganizeDialogBatch30.taggedTracks', {
         count: ids.length,
         n: formatNumber(ids.length),
         tag: trimmed,
@@ -156,9 +159,9 @@ export function TrackOrganizeDialog({
       onClose={() => (busy ? undefined : onClose())}
       className="max-w-md"
     >
-      <Dialog.Title>{t('trackOrganize.rateAndLabel')}</Dialog.Title>
+      <Dialog.Title>{t('library:trackOrganize.rateAndLabel')}</Dialog.Title>
       <Dialog.Description>
-        {t('trackOrganizeDialogBatch30.description', {
+        {t('library:trackOrganizeDialogBatch30.description', {
           count: ids.length,
           n: formatNumber(ids.length),
         })}
@@ -166,21 +169,21 @@ export function TrackOrganizeDialog({
       {!data ? (
         <p className="text-foreground-secondary flex items-center gap-2 text-sm">
           <Loader size="inline" shape="circle" />
-          {t('trackOrganize.loading')}
+          {t('library:trackOrganize.loading')}
         </p>
       ) : (
         <div className="flex flex-col gap-4 py-2">
           <div className="flex flex-col gap-1">
             <span className="text-sm font-medium">
               {currentRating === null
-                ? t('trackOrganizeDialogBatch30.ratingMixed')
-                : t('trackOrganizeDialogBatch30.rating')}
+                ? t('library:trackOrganizeDialogBatch30.ratingMixed')
+                : t('library:trackOrganizeDialogBatch30.rating')}
             </span>
             <div className="flex items-center gap-1">
               {[1, 2, 3, 4, 5].map((stars) => (
                 <Tooltip
                   key={stars}
-                  content={t('trackOrganizeDialogBatch30.stars', {
+                  content={t('library:trackOrganizeDialogBatch30.stars', {
                     count: stars,
                   })}
                   side="top"
@@ -193,12 +196,12 @@ export function TrackOrganizeDialog({
                         : 'text'
                     }
                     disabled={busy}
-                    aria-label={t('trackOrganizeDialogBatch30.stars', {
+                    aria-label={t('library:trackOrganizeDialogBatch30.stars', {
                       count: stars,
                     })}
                     onClick={() =>
                       void run(
-                        t('trackOrganizeDialogBatch30.ratedTracks', {
+                        t('library:trackOrganizeDialogBatch30.ratedTracks', {
                           count: ids.length,
                           n: formatNumber(ids.length),
                           stars,
@@ -225,7 +228,7 @@ export function TrackOrganizeDialog({
                 disabled={busy || currentRating === 0}
                 onClick={() =>
                   void run(
-                    t('trackOrganizeDialogBatch30.clearedRating', {
+                    t('library:trackOrganizeDialogBatch30.clearedRating', {
                       count: ids.length,
                       n: formatNumber(ids.length),
                     }),
@@ -233,15 +236,15 @@ export function TrackOrganizeDialog({
                   )
                 }
               >
-                {t('trackOrganize.clear')}
+                {t('library:trackOrganize.clear')}
               </Button>
             </div>
           </div>
           <div className="flex flex-col gap-1">
             <span className="text-sm font-medium">
               {currentColor === null
-                ? t('trackOrganizeDialogBatch30.colorLabelMixed')
-                : t('trackOrganizeDialogBatch30.colorLabel')}
+                ? t('library:trackOrganizeDialogBatch30.colorLabelMixed')
+                : t('library:trackOrganizeDialogBatch30.colorLabel')}
             </span>
             <div className="flex flex-wrap items-center gap-1">
               {TRACK_COLORS.map((color) => (
@@ -250,13 +253,16 @@ export function TrackOrganizeDialog({
                   size="sm"
                   variant={currentColor === color ? 'secondary' : 'text'}
                   disabled={busy}
-                  aria-label={t('trackOrganizeDialogLabels.labelColor', {
-                    color: t(COLOR_NAME[color]),
-                  })}
+                  aria-label={t(
+                    'library:trackOrganizeDialogLabels.labelColor',
+                    {
+                      color: t(COLOR_NAME[color]),
+                    },
+                  )}
                   aria-pressed={currentColor === color}
                   onClick={() =>
                     void run(
-                      t('trackOrganizeDialogBatch30.labeledTracks', {
+                      t('library:trackOrganizeDialogBatch30.labeledTracks', {
                         count: ids.length,
                         n: formatNumber(ids.length),
                         color: t(COLOR_NAME[color]),
@@ -279,7 +285,7 @@ export function TrackOrganizeDialog({
                 disabled={busy || currentColor === ''}
                 onClick={() =>
                   void run(
-                    t('trackOrganizeDialogBatch30.removedLabel', {
+                    t('library:trackOrganizeDialogBatch30.removedLabel', {
                       count: ids.length,
                       n: formatNumber(ids.length),
                     }),
@@ -287,18 +293,18 @@ export function TrackOrganizeDialog({
                   )
                 }
               >
-                {t('trackOrganize.none')}
+                {t('library:trackOrganize.none')}
               </Button>
             </div>
           </div>
           <div className="flex flex-col gap-2">
             <span className="text-sm font-medium">
-              {t('trackOrganize.tags')}
+              {t('library:trackOrganize.tags')}
             </span>
             <div className="flex flex-wrap gap-1">
               {tagCounts.length === 0 ? (
                 <span className="text-foreground-secondary text-xs">
-                  {t('trackOrganizeDialogBatch30.noTags', {
+                  {t('library:trackOrganizeDialogBatch30.noTags', {
                     count: ids.length,
                   })}
                 </span>
@@ -310,12 +316,15 @@ export function TrackOrganizeDialog({
                   size="sm"
                   variant="secondary"
                   disabled={busy}
-                  aria-label={t('trackOrganizeDialogLabels.removeTagName', {
-                    name,
-                  })}
+                  aria-label={t(
+                    'library:trackOrganizeDialogLabels.removeTagName',
+                    {
+                      name,
+                    },
+                  )}
                   onClick={() =>
                     void run(
-                      t('trackOrganizeDialogBatch30.removedTag', {
+                      t('library:trackOrganizeDialogBatch30.removedTag', {
                         count: ids.length,
                         n: formatNumber(ids.length),
                         tag: name,
@@ -340,14 +349,14 @@ export function TrackOrganizeDialog({
               <div className="min-w-0 flex-1">
                 <Input
                   enterKeyHint="done"
-                  label={t('trackOrganize.addATag')}
+                  label={t('library:trackOrganize.addATag')}
                   value={tagInput}
                   disabled={busy}
                   onChange={(event) => setTagInput(event.target.value)}
                 />
               </div>
               <Button disabled={busy || !tagInput.trim()} type="submit">
-                {t('trackOrganizeDialogBatch30.add')}
+                {t('library:trackOrganizeDialogBatch30.add')}
               </Button>
             </form>
             {known.filter(
@@ -376,7 +385,7 @@ export function TrackOrganizeDialog({
         </div>
       )}
       <Dialog.Actions>
-        <Dialog.Close>{t('trackOrganize.done')}</Dialog.Close>
+        <Dialog.Close>{t('library:trackOrganize.done')}</Dialog.Close>
       </Dialog.Actions>
     </Dialog.Root>
   );

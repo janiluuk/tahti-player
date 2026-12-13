@@ -16,7 +16,7 @@ export function DeletePresetDialog({
   onClose,
   onConfirm,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   return (
     <Dialog.Root
       isOpen={target !== null}
@@ -28,12 +28,12 @@ export function DeletePresetDialog({
     >
       <Dialog.Title>Delete &ldquo;{target?.name}&rdquo;?</Dialog.Title>
       <Dialog.Description>
-        {t('deletePresetDialog.thisPresetWillBeGone')}
+        {t('channel:deletePresetDialog.thisPresetWillBeGone')}
       </Dialog.Description>
       <Dialog.Actions>
         <Dialog.Close>{t('actions.cancel')}</Dialog.Close>
         <Button disabled={presetBusy} variant="secondary" onClick={onConfirm}>
-          {t('deletePresetDialog.deletePreset')}
+          {t('channel:deletePresetDialog.deletePreset')}
         </Button>
       </Dialog.Actions>
     </Dialog.Root>

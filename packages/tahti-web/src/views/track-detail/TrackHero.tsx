@@ -58,7 +58,7 @@ export function TrackHero({
   page: TrackPage;
   engagement: TrackEngagement;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const {
     id,
     isOwner,
@@ -194,7 +194,7 @@ export function TrackHero({
             role="status"
             className="w-fit bg-white/15 px-2.5 py-1 tracking-wide text-white/80"
           >
-            {t('trackHero.privateViewingViaShareLink')}
+            {t('channel:trackHero.privateViewingViaShareLink')}
           </Badge>
         ) : null}
         <div className="flex flex-col items-start gap-5 pl-14 sm:flex-row sm:gap-7">
@@ -275,11 +275,11 @@ export function TrackHero({
               </h1>
               {embedSrc ? (
                 <span className="shrink-0 text-xs tracking-wide text-white/55">
-                  {t('trackHeroBatch30.via', { provider: embedLabel })}
+                  {t('channel:trackHeroBatch30.via', { provider: embedLabel })}
                 </span>
               ) : canPlay ? (
                 <span className="shrink-0 text-xs tracking-wide text-white/55">
-                  {t('trackHeroBatch30.lossless')}
+                  {t('channel:trackHeroBatch30.lossless')}
                 </span>
               ) : null}
               <AiGeneratedBadge show={detail?.isAiGenerated} />
@@ -410,8 +410,8 @@ export function TrackHero({
                   disabled={buyBusy || !detail}
                   aria-label={
                     buyBusy
-                      ? t('trackHeroStates.buying')
-                      : t('trackHeroStates.buyThisTrack')
+                      ? t('channel:trackHeroStates.buying')
+                      : t('channel:trackHeroStates.buyThisTrack')
                   }
                   onClick={startBuy}
                 >
@@ -461,7 +461,7 @@ export function TrackHero({
               ) : embedSrc ? (
                 <div className="overflow-hidden rounded-lg">
                   <iframe
-                    title={t('trackHeroBatch30.embedPlayerTitle', {
+                    title={t('channel:trackHeroBatch30.embedPlayerTitle', {
                       title: playable.title,
                       provider: embedLabel,
                     })}
@@ -539,15 +539,15 @@ export function TrackHero({
                     onChange={(event) => setCommentBody(event.target.value)}
                     placeholder={
                       embedSrc
-                        ? t('trackHeroStates.writeAComment')
+                        ? t('channel:trackHeroStates.writeAComment')
                         : webT()('templateText.writeCommentAt', { name: clock })
                     }
                     maxLength={2000}
                     disabled={commentBusy}
                     aria-label={
                       embedSrc
-                        ? t('trackHeroStates.writeAComment')
-                        : t('trackHeroStates.writeATimedComment')
+                        ? t('channel:trackHeroStates.writeAComment')
+                        : t('channel:trackHeroStates.writeATimedComment')
                     }
                     className="h-auto min-w-0 rounded-none border-0 bg-transparent px-0 text-sm text-white outline-none placeholder:text-white/45 focus-visible:ring-0 focus-visible:ring-offset-0"
                   />
@@ -557,12 +557,14 @@ export function TrackHero({
                     className="min-w-0 flex-1 text-sm text-white/55"
                   >
                     {embedSrc
-                      ? t('trackHeroBatch30.logInToComment')
-                      : t('trackHeroBatch30.logInToCommentAt', { time: clock })}
+                      ? t('channel:trackHeroBatch30.logInToComment')
+                      : t('channel:trackHeroBatch30.logInToCommentAt', {
+                          time: clock,
+                        })}
                   </Link>
                 ) : (
                   <span className="min-w-0 flex-1 text-sm text-white/55">
-                    {t('trackHero.commentsAreOffForThis')}
+                    {t('channel:trackHero.commentsAreOffForThis')}
                   </span>
                 )}
               </form>
@@ -588,7 +590,9 @@ export function TrackHero({
                   {detail.playCount.toLocaleString(dateLocaleTag())}
                 </span>
                 <span className="sr-only">
-                  {t('trackHeroBatch30.playCount', { count: detail.playCount })}
+                  {t('channel:trackHeroBatch30.playCount', {
+                    count: detail.playCount,
+                  })}
                 </span>
               </span>
             ) : null}

@@ -18,13 +18,13 @@ const NONE = 'NONE';
 /** Picks a WebGL effect drawn over the channel's background video, with its
  * strength, speed and whether it follows the music. */
 export function VideoEffectControls({ effect, disabled, onChange }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const labels: Record<VideoEffectId, string> = {
-    CHROMA_DRIFT: t('videoEffects.chromaDrift'),
-    KALEIDOSCOPE: t('videoEffects.kaleidoscope'),
-    MOSAIC: t('videoEffects.mosaic'),
-    EDGE_GLOW: t('videoEffects.edgeGlow'),
-    LIQUID: t('videoEffects.liquid'),
+    CHROMA_DRIFT: t('channel:videoEffects.chromaDrift'),
+    KALEIDOSCOPE: t('channel:videoEffects.kaleidoscope'),
+    MOSAIC: t('channel:videoEffects.mosaic'),
+    EDGE_GLOW: t('channel:videoEffects.edgeGlow'),
+    LIQUID: t('channel:videoEffects.liquid'),
   };
   const update = (patch: Partial<VideoEffectSettings>) => {
     if (effect) {
@@ -35,11 +35,11 @@ export function VideoEffectControls({ effect, disabled, onChange }: Props) {
   return (
     <div className="flex flex-col gap-3" data-testid="video-effect-controls">
       <Select
-        label={t('videoEffects.label')}
-        description={t('videoEffects.description')}
+        label={t('channel:videoEffects.label')}
+        description={t('channel:videoEffects.description')}
         disabled={disabled}
         options={[
-          { id: NONE, label: t('videoEffects.none') },
+          { id: NONE, label: t('channel:videoEffects.none') },
           ...VIDEO_EFFECT_IDS.map((id) => ({ id, label: labels[id] })),
         ]}
         value={effect?.id ?? NONE}
@@ -59,7 +59,7 @@ export function VideoEffectControls({ effect, disabled, onChange }: Props) {
       {effect ? (
         <>
           <Slider
-            label={t('tuningSliders.intensity')}
+            label={t('channel:tuningSliders.intensity')}
             min={0.25}
             max={2}
             step={0.05}
@@ -68,7 +68,7 @@ export function VideoEffectControls({ effect, disabled, onChange }: Props) {
             onValueChange={(intensity) => update({ intensity })}
           />
           <Slider
-            label={t('tuningSliders.speed')}
+            label={t('channel:tuningSliders.speed')}
             min={0.25}
             max={2}
             step={0.05}
@@ -77,9 +77,9 @@ export function VideoEffectControls({ effect, disabled, onChange }: Props) {
             onValueChange={(speed) => update({ speed })}
           />
           <div className="flex items-center justify-between gap-3 text-sm">
-            <span>{t('tuningSlidersText.audioReactive')}</span>
+            <span>{t('channel:tuningSlidersText.audioReactive')}</span>
             <Toggle
-              label={t('tuningSlidersText.audioReactive')}
+              label={t('channel:tuningSlidersText.audioReactive')}
               checked={effect.audioReactive}
               onChange={(audioReactive) => update({ audioReactive })}
             />

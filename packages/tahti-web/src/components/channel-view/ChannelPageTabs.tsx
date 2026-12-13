@@ -29,27 +29,27 @@ export function ChannelPageTabs({
   chatOn: boolean;
   embedsOn?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const tabs = (
     [
       {
         id: 'music' as const,
-        label: t('channelPage.tabMusic'),
+        label: t('channel:channelPage.tabMusic'),
         Icon: MusicIcon,
       },
       {
         id: 'embeds' as const,
-        label: t('channelPage.tabEmbeds'),
+        label: t('channel:channelPage.tabEmbeds'),
         Icon: Link2Icon,
       },
       {
         id: 'comments' as const,
-        label: t('channelPage.tabComments'),
+        label: t('channel:channelPage.tabComments'),
         Icon: MessagesSquare,
       },
       {
         id: 'chat' as const,
-        label: t('channelPage.tabChat'),
+        label: t('channel:channelPage.tabChat'),
         Icon: MessageCircle,
       },
     ] as const
@@ -71,7 +71,7 @@ export function ChannelPageTabs({
         }}
       >
         <Tabs.List
-          aria-label={t('channelPageTabsText.channelSections')}
+          aria-label={t('channel:channelPageTabsText.channelSections')}
           className="w-fit overflow-x-auto"
         >
           {tabs.map((tab) => (

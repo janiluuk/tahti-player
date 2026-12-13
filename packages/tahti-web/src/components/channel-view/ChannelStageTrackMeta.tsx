@@ -75,7 +75,7 @@ type Props = {
 /** Time left in the current rotation track and, on curated rotations, the
  * track that plays after it. Renders nothing when neither is known. */
 export function ChannelStageTrackMeta({ nowPlaying, next }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const timed = Boolean(nowPlaying.startedAt && nowPlaying.durationSec);
   const nowMs = useNowMs(timed);
   const progress = computeTrackProgress(
@@ -101,19 +101,21 @@ export function ChannelStageTrackMeta({ nowPlaying, next }: Props) {
             trackClassName="bg-white/20"
             barClassName="bg-white/80"
             aria-label={t(
-              'channelStageTrackMetaLabels.trackProgressRemainingLeft',
+              'channel:channelStageTrackMetaLabels.trackProgressRemainingLeft',
               { remaining },
             )}
           />
           <span className="shrink-0 tabular-nums">
-            {t('channelStageTrackMetaBatch36.remainingLeft', { remaining })}
+            {t('channel:channelStageTrackMetaBatch36.remainingLeft', {
+              remaining,
+            })}
           </span>
         </div>
       )}
       {next && (
         <p className="truncate">
           <span className="text-white/55">
-            {t('channelStageTrackMetaBatch36.upNext')}
+            {t('channel:channelStageTrackMetaBatch36.upNext')}
           </span>{' '}
           {next.title} - {next.artistName}
         </p>

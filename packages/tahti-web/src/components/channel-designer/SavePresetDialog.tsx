@@ -18,7 +18,7 @@ export function SavePresetDialog({
   onClose,
   onConfirm,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   return (
     <Dialog.Root
       isOpen={isOpen}
@@ -28,9 +28,9 @@ export function SavePresetDialog({
         }
       }}
     >
-      <Dialog.Title>{t('savePresetDialog.savePreset')}</Dialog.Title>
+      <Dialog.Title>{t('channel:savePresetDialog.savePreset')}</Dialog.Title>
       <Dialog.Description>
-        {t('savePresetDialog.saveTheCurrentLookUnder')}
+        {t('channel:savePresetDialog.saveTheCurrentLookUnder')}
       </Dialog.Description>
       <form
         onSubmit={(event) => {
@@ -39,16 +39,16 @@ export function SavePresetDialog({
         }}
       >
         <Input
-          label={t('savePresetDialog.presetName')}
+          label={t('channel:savePresetDialog.presetName')}
           value={presetNameInput}
           onChange={(event) => onNameChange(event.target.value)}
-          placeholder={t('savePresetDialog.namePlaceholder')}
+          placeholder={t('channel:savePresetDialog.namePlaceholder')}
           autoFocus
         />
         <Dialog.Actions>
           <Dialog.Close>{t('actions.cancel')}</Dialog.Close>
           <Button disabled={presetBusy} type="submit">
-            {t('savePresetDialog.savePreset')}
+            {t('channel:savePresetDialog.savePreset')}
           </Button>
         </Dialog.Actions>
       </form>

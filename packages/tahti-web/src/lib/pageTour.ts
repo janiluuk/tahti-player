@@ -20,8 +20,8 @@ function tourStep(id: string): TourStep {
   const key = camel(id);
   return {
     id,
-    label: i18n.t(`web:pageTour.steps.${key}.label` as never),
-    description: i18n.t(`web:pageTour.steps.${key}.description` as never),
+    label: i18n.t(`settings:pageTour.steps.${key}.label` as never),
+    description: i18n.t(`settings:pageTour.steps.${key}.description` as never),
   };
 }
 
@@ -102,9 +102,9 @@ function pagePurposeStep(pathname: string): TourStep {
 
   return {
     id: 'page-purpose',
-    label: i18n.t(`web:pageTour.purpose.${match.key}.label` as never),
+    label: i18n.t(`settings:pageTour.purpose.${match.key}.label` as never),
     description: i18n.t(
-      `web:pageTour.purpose.${match.key}.description` as never,
+      `settings:pageTour.purpose.${match.key}.description` as never,
     ),
     annotationOnly: true,
   };

@@ -71,29 +71,29 @@ export function ChannelPagePreview({
   onEditBackdrop,
   onEditPlayer,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   return (
     <section
-      aria-label={t('channelPagePreview.channelPagePreview')}
+      aria-label={t('channel:channelPagePreview.channelPagePreview')}
       className="border-border bg-background min-w-0 overflow-x-hidden overflow-y-auto rounded-xl border shadow-lg lg:max-h-[calc(100vh-7rem)]"
     >
       <div className="border-border bg-background-secondary/40 flex items-center gap-1.5 border-b px-4 py-2.5">
         <div className="flex items-center gap-1.5">
           <span className="text-foreground-secondary text-xs font-semibold tracking-wide uppercase">
-            {t('channelPagePreview.livePagePreview')}
+            {t('channel:channelPagePreview.livePagePreview')}
           </span>
           <Tooltip
             side="bottom"
             content={
               <p className="max-w-64 text-xs leading-relaxed">
-                {t('channelPagePreview.thisMirrorsThePublicChannel')}
+                {t('channel:channelPagePreview.thisMirrorsThePublicChannel')}
               </p>
             }
           >
             <span
               tabIndex={0}
               role="img"
-              aria-label={t('channelPagePreview.aboutThisPreview')}
+              aria-label={t('channel:channelPagePreview.aboutThisPreview')}
               className="text-foreground-secondary hover:text-foreground inline-flex size-4 cursor-help items-center justify-center rounded-full border border-current"
             >
               <span className="text-[10px] leading-none font-bold">?</span>
@@ -156,16 +156,19 @@ export function ChannelPagePreview({
               color: '#0B1220',
             }}
           >
-            {t('channelPagePreview.artistChannel')}
+            {t('channel:channelPagePreview.artistChannel')}
           </span>
         }
       />
-      <Tooltip content={t('channelPagePreview.editPlayerDesign')} side="top">
+      <Tooltip
+        content={t('channel:channelPagePreview.editPlayerDesign')}
+        side="top"
+      >
         <div
           role="button"
           tabIndex={0}
           data-testid="channel-designer-stage-player"
-          aria-label={t('channelPagePreview.editPlayerDesign')}
+          aria-label={t('channel:channelPagePreview.editPlayerDesign')}
           onClick={onEditPlayer}
           onKeyDown={(event) => {
             if (event.key === 'Enter' || event.key === ' ') {
@@ -181,29 +184,29 @@ export function ChannelPagePreview({
         >
           <div className="bg-gradient-to-t from-black/85 via-black/45 to-black/10 p-4 pt-10">
             <div className="text-[10px] font-semibold tracking-wide text-white/70 uppercase">
-              {t('channelPagePreview.nowPlaying')}
+              {t('channel:channelPagePreview.nowPlaying')}
             </div>
             <div className="mt-1 text-2xl font-extrabold text-white">
-              {t('channelPagePreview.yourLiveChannel')}
+              {t('channel:channelPagePreview.yourLiveChannel')}
             </div>
             <div className="text-sm text-white/80">
-              {t('channelPagePreview.aLivePreviewOfThe')}
+              {t('channel:channelPagePreview.aLivePreviewOfThe')}
             </div>
           </div>
         </div>
       </Tooltip>
       <nav
-        aria-label={t('channelPagePreview.channelNavigation')}
+        aria-label={t('channel:channelPagePreview.channelNavigation')}
         className="border-border relative flex flex-wrap items-center gap-x-5 gap-y-2 border border-t-0 px-4 py-3 text-xs font-semibold uppercase"
       >
         <span className="border-primary border-b-2 pb-2">
-          {t('channelPagePreview.stage')}
+          {t('channel:channelPagePreview.stage')}
         </span>
         <span className="text-foreground-secondary pb-2">
-          {t('channelPagePreview.tracks')}
+          {t('channel:channelPagePreview.tracks')}
         </span>
         <span className="text-foreground-secondary pb-2">
-          {t('channelPagePreview.about')}
+          {t('channel:channelPagePreview.about')}
         </span>
       </nav>
 

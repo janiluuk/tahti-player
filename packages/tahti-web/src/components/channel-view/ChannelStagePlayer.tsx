@@ -90,7 +90,7 @@ export function ChannelStagePlayer({
   const fullScreenOpen = useLayoutStore((s) => s.fullScreenPlayerOpen);
   const stageShowsEmbed = Boolean(stageEmbed) && !fullScreenOpen;
   useHearthisEmbedClaim(stageShowsEmbed);
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const favorited = follow?.following ?? false;
   const favoriteLabel = signedIn
     ? `${t('actions.follow')} ${channel.user.displayName}`
@@ -142,12 +142,12 @@ export function ChannelStagePlayer({
 
   const hasControls = live || Boolean(channel.hlsUrl);
   const playLabel = channelIsLoading
-    ? t('channelStage.loadingStream')
+    ? t('channel:channelStage.loadingStream')
     : channelIsPlaying
-      ? t('channelStage.pauseStream')
+      ? t('channel:channelStage.pauseStream')
       : onAir
-        ? t('channelStage.playLive')
-        : t('channelStage.playStream');
+        ? t('channel:channelStage.playLive')
+        : t('channel:channelStage.playStream');
 
   // A track without decoded peaks would draw a row of flat placeholder
   // bars; an embed shows its provider's widget instead, anything else
@@ -198,7 +198,7 @@ export function ChannelStagePlayer({
       >
         {airBadge}
         <div className="min-w-0">
-          <Eyebrow tone="muted">{t('channelStage.nowPlaying')}</Eyebrow>
+          <Eyebrow tone="muted">{t('channel:channelStage.nowPlaying')}</Eyebrow>
           <p className="truncate text-lg font-bold">{stageEmbed.title}</p>
           <p className="text-foreground-secondary truncate text-sm">
             {stageEmbed.artist}
@@ -227,8 +227,8 @@ export function ChannelStagePlayer({
             aria-hidden
           />
         }
-        title={t('channelStage.offAirTitle')}
-        description={t('channelStage.offAirDescription')}
+        title={t('channel:channelStage.offAirTitle')}
+        description={t('channel:channelStage.offAirDescription')}
         action={
           <Button
             size="sm"
@@ -239,7 +239,7 @@ export function ChannelStagePlayer({
                 ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
           >
-            {t('channelStage.browseTracks')}
+            {t('channel:channelStage.browseTracks')}
           </Button>
         }
       />
@@ -301,8 +301,8 @@ export function ChannelStagePlayer({
           ) : (
             <p className="text-sm text-white/80">
               {onAir
-                ? t('channelStage.liveHint')
-                : t('channelStage.rotationHint')}
+                ? t('channel:channelStage.liveHint')
+                : t('channel:channelStage.rotationHint')}
             </p>
           )}
         </div>
@@ -310,13 +310,16 @@ export function ChannelStagePlayer({
       {hasControls && (chatOn || follow) ? (
         <div className="absolute right-4 bottom-4 z-[2] flex items-center gap-3">
           {chatOn && (
-            <Tooltip content={t('channelStagePlayerText.openChat')} side="top">
+            <Tooltip
+              content={t('channel:channelStagePlayerText.openChat')}
+              side="top"
+            >
               <Button
                 size="icon"
                 variant="text"
                 className="size-11 bg-black/45 text-white backdrop-blur-sm hover:bg-black/65"
                 onClick={handleToggleChat}
-                aria-label={t('channelStagePlayerText.openChat')}
+                aria-label={t('channel:channelStagePlayerText.openChat')}
               >
                 <MessageCircle size={20} aria-hidden />
               </Button>

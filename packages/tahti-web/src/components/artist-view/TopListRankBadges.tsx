@@ -11,7 +11,7 @@ import { soundIdFromPlayableId } from '../../lib/soundId';
 
 /** "#3 Night Drive" badges for the tracks currently in Tahti's top lists. */
 export function TopListRankBadges({ items }: { items: TahtiPlayable[] }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const tracks = useMemo(
     () =>
       items.flatMap((item) => {
@@ -46,7 +46,7 @@ export function TopListRankBadges({ items }: { items: TahtiPlayable[] }) {
   return (
     <ul
       className="mb-3 flex flex-wrap gap-2"
-      aria-label={t('artistReferenceSections.inTopLists')}
+      aria-label={t('channel:artistReferenceSections.inTopLists')}
       data-testid="top-list-ranks"
     >
       {ranked.map((track) => (

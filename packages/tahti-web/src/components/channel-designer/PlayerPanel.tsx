@@ -51,7 +51,7 @@ export function PlayerPanel({
   overlaySlot,
   footerSlot,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const selectedIndex = Math.max(0, TAB_ORDER.indexOf(tab));
 
   return (
@@ -70,7 +70,7 @@ export function PlayerPanel({
         items={[
           {
             id: 'gradient',
-            label: t('playerPanel.gradient'),
+            label: t('channel:playerPanel.gradient'),
             content: (
               <PlayerGradientControls
                 usePlayerGradient={usePlayerGradient}
@@ -83,11 +83,11 @@ export function PlayerPanel({
           },
           {
             id: 'video-image',
-            label: t('playerPanel.videoImage'),
+            label: t('channel:playerPanel.videoImage'),
             content: (
               <div className="flex flex-col gap-3">
                 <p className="text-foreground-secondary text-xs">
-                  {t('playerPanelText.useALoopingVideoOr')}
+                  {t('channel:playerPanelText.useALoopingVideoOr')}
                 </p>
                 {videoSlot}
               </div>
@@ -95,12 +95,12 @@ export function PlayerPanel({
           },
           {
             id: 'visualizer',
-            label: t('playerPanel.visualizer'),
+            label: t('channel:playerPanel.visualizer'),
             content: visualizerSlot,
           },
           {
             id: 'overlay',
-            label: t('playerPanel.overlay'),
+            label: t('channel:playerPanel.overlay'),
             content: overlaySlot,
           },
         ]}

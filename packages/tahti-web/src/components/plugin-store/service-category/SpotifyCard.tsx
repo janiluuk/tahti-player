@@ -17,7 +17,7 @@ import type { ServicePlugin } from '../serviceCatalog';
 import { ConfigurableCard } from '../shared';
 
 export function SpotifyCard({ plugin }: { plugin: ServicePlugin }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [profile, setProfile] = useState<SpotifyArtistProfile | null>(null);
   const [configured, setConfigured] = useState(true);
   const [artistUrl, setArtistUrl] = useState('');
@@ -36,7 +36,7 @@ export function SpotifyCard({ plugin }: { plugin: ServicePlugin }) {
       })
       .catch(() => {
         if (!cancelled) {
-          setMessage(t('spotifyCardBatch34.loadFailed'));
+          setMessage(t('settings:spotifyCardBatch34.loadFailed'));
         }
       });
     return () => {
@@ -94,31 +94,33 @@ export function SpotifyCard({ plugin }: { plugin: ServicePlugin }) {
           icon={<SourceServiceIcon id="spotify" />}
           name={plugin.name}
           author={plugin.author}
-          description={t('spotifyCard.linkYourSpotifyArtistProfile')}
+          description={t('settings:spotifyCard.linkYourSpotifyArtistProfile')}
           isInstalled={Boolean(profile)}
           onInstall={open}
           labels={{
-            install: t('hearthisCardStates.configure'),
-            installed: t('hearthisCardStates.configured'),
+            install: t('settings:hearthisCardStates.configure'),
+            installed: t('settings:hearthisCardStates.configured'),
           }}
         />
       )}
     >
       {!configured ? (
         <p className="text-foreground-secondary text-sm">
-          {t('spotifyCard.spotifyImportIsNotAvailable')}
+          {t('settings:spotifyCard.spotifyImportIsNotAvailable')}
         </p>
       ) : profile ? (
         <>
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <span>
               {profile.name
-                ? t('spotifyCardBatch34.linkedName', { name: profile.name })
-                : t('spotifyCardBatch34.linked')}
+                ? t('settings:spotifyCardBatch34.linkedName', {
+                    name: profile.name,
+                  })
+                : t('settings:spotifyCardBatch34.linked')}
             </span>
             <ButtonLink to="/studio/collections" size="sm" variant="secondary">
               <ListPlusIcon size={14} aria-hidden className="mr-1.5" />{' '}
-              {t('spotifyCard.addToACollection')}
+              {t('settings:spotifyCard.addToACollection')}
             </ButtonLink>
             <Button
               size="sm"
@@ -127,11 +129,11 @@ export function SpotifyCard({ plugin }: { plugin: ServicePlugin }) {
               onClick={() => void unlink()}
             >
               <XIcon size={14} aria-hidden className="mr-1.5" />{' '}
-              {t('spotifyCard.unlink')}
+              {t('settings:spotifyCard.unlink')}
             </Button>
           </div>
           <p className="text-foreground-secondary text-xs">
-            {t('spotifyCard.openACollectionAndUse')}
+            {t('settings:spotifyCard.openACollectionAndUse')}
           </p>
         </>
       ) : (
@@ -147,15 +149,15 @@ export function SpotifyCard({ plugin }: { plugin: ServicePlugin }) {
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
-            label={t('spotifyCard.spotifyArtistUrl')}
+            label={t('settings:spotifyCard.spotifyArtistUrl')}
             value={artistUrl}
             onChange={(event) => setArtistUrl(event.target.value)}
             placeholder="https://open.spotify.com/artist/…"
           />
           <Button size="sm" type="submit" disabled={busy || !artistUrl.trim()}>
             {busy
-              ? t('spotifyCardStates.linking')
-              : t('spotifyCardStates.linkProfile')}
+              ? t('settings:spotifyCardStates.linking')
+              : t('settings:spotifyCardStates.linkProfile')}
           </Button>
         </form>
       )}

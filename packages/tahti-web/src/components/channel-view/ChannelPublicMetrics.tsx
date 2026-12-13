@@ -17,10 +17,10 @@ export function ChannelPublicMetrics({
   >;
   className?: string;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const rows = buildChannelPublicMetricRows(channel, {
-    playsToday: t('channelPublicMetrics.playsToday'),
-    playsYesterday: t('channelPublicMetrics.playsYesterday'),
+    playsToday: t('channel:channelPublicMetrics.playsToday'),
+    playsYesterday: t('channel:channelPublicMetrics.playsYesterday'),
   });
   if (rows.length === 0) {
     return null;
@@ -29,7 +29,7 @@ export function ChannelPublicMetrics({
     <ChannelPublicMetricsList
       rows={rows}
       className={className}
-      ariaLabel={t('channelPublicMetrics.title')}
+      ariaLabel={t('channel:channelPublicMetrics.title')}
     />
   );
 }

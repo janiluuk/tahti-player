@@ -6,7 +6,7 @@ import {
 
 import { preferTokenAuth } from '../lib/authTokenPreference';
 import { getNativeAuthStorage } from '../lib/nativeAuthStorage';
-import { apiBase } from './http';
+import { apiBase } from './api-base';
 
 let session: AuthSession | null = null;
 let restored: Promise<boolean> | null = null;

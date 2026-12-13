@@ -29,6 +29,13 @@ Done in Next 100e, initial `/` JS down to 490.3 KB gzip (budget tightened 536 �
 Done in Next 100i, initial `/` JS down to 483.9 KB gzip (`languageStore` 124.5 KB gzip, budget tightened 510 → 500 KB):
 - Moved ~20.4 KB raw of remaining Settings-exclusive strings (`settingsBody.account` except the 6 `passwordRules` keys, `settingsBody.channel`, `settingsBody.broadcast`, `settingsAddOns`, `remainingCategories*`, `importTutorial`, `themesCategory`, `nameplate`) out of `en_US.json` / `fi_FI.json` into the lazy `settings` namespace; `StudioChannelView` also preloads `loadSettingsNamespace` for `ProfileVisibilitySection`.
 
+Done in Next 100j, initial `/` JS down to 470.4 KB gzip (`languageStore` 110.3 KB gzip, budget tightened 500 → 490 KB):
+- Moved 43.7 KB raw across 156 groups out of `en_US.json` / `fi_FI.json` into lazy route/modal namespaces:
+  - `settings` (+22 groups, 16.6 KB raw: `pageTour*`, `soulseekCard*`, `themeVisualization`, `hearthisCard*`, `oAuthServiceCard*`, `spotifyCard*`, `googleDriveImport*`, `dspUrlPasteCard`, `serverSetupHelp*`; loaded by `PageTourSpotlight`, `StudioUploadView`, Settings).
+  - `library` (+28 groups, 10.2 KB raw: `duplicatesDialog*`, `trackOrganize*`, `playlistImport*`, `backupRestore*`, `playlistView*`, `localPlaylists*`; loaded by `LibraryView`).
+  - New `channel` namespace (106 groups, 17.0 KB raw: `channelBlocks`, `channelPagePreview`, `channelSetup`, `channelStage`, `channelLayersPanel`, `artistProfileSections`, `downloadGate`, `trackHero*`, etc.; `loadChannelNamespace` on `ChannelView`, `ArtistView`, `TrackDetailView`, `ModerateChannelView`, `EmbedChannelView`, `StudioChannelView`, `StudioProfileSectionView`, `ChannelSetupDialog`, and Settings).
+- Extracted `packages/tahti-web/src/api/api-base.ts` to break the Rollup circular re-export cycle between `fetch-api.ts`, `auth-session-client.ts`, and `http.ts`.
+
 Left:
-- [ ] Remaining English catalogue (`web` / `common`) still ships in the shell for every language (`languageStore` chunk, 124.5 KB gzip); split further per route where shared groups can be cleanly isolated.
+- [ ] Remaining English catalogue (`web` / `common`) still ships in the shell for every language (`languageStore` chunk, 110.3 KB gzip); split further per route where shared groups can be cleanly isolated.
 - [ ] Converging `@headlessui/react` + `@floating-ui/react-dom` + lazy `@radix-ui/react-dropdown-menu` onto one overlay stack (low urgency now that Radix is out of the initial bundle).

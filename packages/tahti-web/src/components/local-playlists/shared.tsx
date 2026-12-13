@@ -15,12 +15,12 @@ import { usePlayerStore } from '../../stores/playerStore';
 
 function unavailableReason(entry: NativePlaylistEntry): string {
   return entry.track
-    ? i18n.t('web:localPlaylistsSharedStates.fileMissing')
-    : i18n.t('web:localPlaylistsSharedStates.notInLibrary');
+    ? i18n.t('library:localPlaylistsSharedStates.fileMissing')
+    : i18n.t('library:localPlaylistsSharedStates.notInLibrary');
 }
 
 export const playlistColumns = (
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'library']>,
 ): CatalogColumn<NativePlaylistEntry>[] => [
   {
     id: 'position',
@@ -31,7 +31,7 @@ export const playlistColumns = (
   },
   {
     id: 'title',
-    header: t('localPlaylistsSharedStates.title'),
+    header: t('library:localPlaylistsSharedStates.title'),
     width: 280,
     required: true,
     render: (entry) => (
@@ -47,7 +47,7 @@ export const playlistColumns = (
               className="text-accent-red-strong text-xs"
               aria-description={unavailableReason(entry)}
             >
-              {i18n.t('web:localPlaylistsSharedText.unavailable')}
+              {i18n.t('library:localPlaylistsSharedText.unavailable')}
             </span>
           </Tooltip>
         ) : null}
@@ -56,21 +56,21 @@ export const playlistColumns = (
   },
   {
     id: 'artist',
-    header: t('localPlaylistsSharedStates.artist'),
+    header: t('library:localPlaylistsSharedStates.artist'),
     width: 200,
     render: (entry) =>
-      entry.artist || t('localPlaylistsSharedStates.unknownArtist'),
+      entry.artist || t('library:localPlaylistsSharedStates.unknownArtist'),
   },
   {
     id: 'album',
-    header: t('localPlaylistsSharedStates.album'),
+    header: t('library:localPlaylistsSharedStates.album'),
     width: 180,
     hiddenByDefault: true,
     render: (entry) => entry.track?.album || '—',
   },
   {
     id: 'duration',
-    header: t('localPlaylistsSharedStates.time'),
+    header: t('library:localPlaylistsSharedStates.time'),
     width: 80,
     align: 'right',
     render: (entry) => (entry.duration ? formatDuration(entry.duration) : '—'),
@@ -84,7 +84,7 @@ export function summaryLine(playlist: NativePlaylistSummary) {
   ];
   if (playlist.unavailableCount) {
     parts.push(
-      i18n.t('web:localPlaylistsSharedStates.unavailableCount', {
+      i18n.t('library:localPlaylistsSharedStates.unavailableCount', {
         count: playlist.unavailableCount,
       }),
     );

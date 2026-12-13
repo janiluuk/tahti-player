@@ -40,7 +40,7 @@ type BrowserProps = {
 };
 
 export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [playlists, setPlaylists] = useState<NativePlaylistSummary[] | null>(
     null,
   );
@@ -108,7 +108,7 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
     <div className="flex min-h-0 flex-1 flex-col gap-2">
       <div className="flex items-center gap-2">
         <p className="text-foreground-secondary flex-1 text-xs">
-          {t('localPlaylists.localPlaylistsLiveOnThis')}
+          {t('library:localPlaylists.localPlaylistsLiveOnThis')}
         </p>
         <Button
           className="gap-1.5"
@@ -131,7 +131,7 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
           onClick={() => setCreating(true)}
         >
           <PlusIcon size={14} aria-hidden />
-          {t('localPlaylists.newPlaylist')}
+          {t('library:localPlaylists.newPlaylist')}
         </Button>
       </div>
       {error ? (
@@ -141,14 +141,14 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
           description={error}
           action={
             <Button variant="secondary" onClick={() => void load()}>
-              {t('localPlaylists.retry')}
+              {t('library:localPlaylists.retry')}
             </Button>
           }
           className="flex-1"
         />
       ) : playlists === null ? (
         <InlineLoader
-          label={t('localPlaylists.loading')}
+          label={t('library:localPlaylists.loading')}
           className="flex-1 justify-center"
         />
       ) : playlists.length === 0 ? (
@@ -157,7 +157,7 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
           description={t('empties.createOneHereOrSelectTracks')}
           action={
             <Button variant="secondary" onClick={() => setCreating(true)}>
-              {t('localPlaylists.newPlaylist')}
+              {t('library:localPlaylists.newPlaylist')}
             </Button>
           }
           className="flex-1"
@@ -165,7 +165,7 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
       ) : (
         <ul
           className="tahti-hide-scrollbar flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto"
-          aria-label={t('localPlaylists.playlists')}
+          aria-label={t('library:localPlaylists.playlists')}
         >
           {playlists.map((playlist) => (
             <li
@@ -191,7 +191,7 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
                   size="inline"
                   shape="circle"
                   className="mx-2"
-                  label={t('localPlaylists.working')}
+                  label={t('library:localPlaylists.working')}
                 />
               ) : (
                 <>
@@ -199,7 +199,7 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
                     <Button
                       size="icon-sm"
                       variant="text"
-                      aria-label={t('playlistsBrowserLabels.playName', {
+                      aria-label={t('library:playlistsBrowserLabels.playName', {
                         name: playlist.name,
                       })}
                       disabled={playlist.trackCount === 0}
@@ -218,9 +218,12 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
                     <Button
                       size="icon-sm"
                       variant="text"
-                      aria-label={t('playlistsBrowserLabels.shuffleName', {
-                        name: playlist.name,
-                      })}
+                      aria-label={t(
+                        'library:playlistsBrowserLabels.shuffleName',
+                        {
+                          name: playlist.name,
+                        },
+                      )}
                       disabled={playlist.trackCount === 0}
                       onClick={() =>
                         void run(
@@ -240,9 +243,12 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
                     <Button
                       size="icon-sm"
                       variant="text"
-                      aria-label={t('playlistsBrowserLabels.duplicateName', {
-                        name: playlist.name,
-                      })}
+                      aria-label={t(
+                        'library:playlistsBrowserLabels.duplicateName',
+                        {
+                          name: playlist.name,
+                        },
+                      )}
                       onClick={() =>
                         void run(
                           playlist.id,
@@ -279,9 +285,12 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
                     <Button
                       size="icon-sm"
                       variant="text"
-                      aria-label={t('playlistsBrowserLabels.exportName', {
-                        name: playlist.name,
-                      })}
+                      aria-label={t(
+                        'library:playlistsBrowserLabels.exportName',
+                        {
+                          name: playlist.name,
+                        },
+                      )}
                       onClick={() => setExporting(playlist)}
                     >
                       <DownloadIcon size={14} aria-hidden />
@@ -289,7 +298,7 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
                   </Tooltip>
                   <EditIconButton
                     variant="text"
-                    label={t('playlistsBrowserLabels.renameName', {
+                    label={t('library:playlistsBrowserLabels.renameName', {
                       name: playlist.name,
                     })}
                     onClick={() => setRenaming(playlist)}
@@ -299,9 +308,12 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
                       size="icon-sm"
                       variant="text"
                       intent="danger"
-                      aria-label={t('playlistsBrowserLabels.deleteName', {
-                        name: playlist.name,
-                      })}
+                      aria-label={t(
+                        'library:playlistsBrowserLabels.deleteName',
+                        {
+                          name: playlist.name,
+                        },
+                      )}
                       onClick={() => setDeleting(playlist)}
                     >
                       <TrashIcon size={14} aria-hidden />
@@ -330,8 +342,8 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
       <SmartPlaylists library={library} onPlaylistCreated={() => void load()} />
       <PlaylistNameDialog
         isOpen={creating}
-        title={t('localPlaylists.newPlaylist')}
-        confirmLabel={t('localPlaylists.create')}
+        title={t('library:localPlaylists.newPlaylist')}
+        confirmLabel={t('library:localPlaylists.create')}
         onClose={() => setCreating(false)}
         onSubmit={async (name) => {
           const created = await library.playlists.create(name);
@@ -355,8 +367,8 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
       />
       <PlaylistNameDialog
         isOpen={renaming !== null}
-        title={t('localPlaylists.renamePlaylist')}
-        confirmLabel={t('localPlaylists.rename')}
+        title={t('library:localPlaylists.renamePlaylist')}
+        confirmLabel={t('library:localPlaylists.rename')}
         initialName={renaming?.name}
         onClose={() => setRenaming(null)}
         onSubmit={async (name) => {
@@ -371,12 +383,12 @@ export function PlaylistsBrowser({ library, onOpen }: BrowserProps) {
       <ConfirmDialog
         destructive
         isOpen={deleting !== null}
-        title={t('localPlaylists.deleteThisPlaylist')}
+        title={t('library:localPlaylists.deleteThisPlaylist')}
         description={t('playlistsBrowserBatch30.deleteDescription', {
           name: deleting?.name ?? '',
           count: deleting?.trackCount ?? 0,
         })}
-        confirmLabel={t('localPlaylists.delete')}
+        confirmLabel={t('library:localPlaylists.delete')}
         onCancel={() => setDeleting(null)}
         onConfirm={() => {
           const target = deleting;

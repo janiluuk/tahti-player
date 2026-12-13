@@ -364,5 +364,268 @@
     "keyRelative": "Relative key of the playing track",
     "bpmMatch": "Tempo mixes with the playing track",
     "bpmNear": "Tempo is close to the playing track"
+  },
+  "localPlaylists": {
+    "localPlaylistsLiveOnThis": "Local playlists live on this device and work offline. They are separate from your Tahti cloud collections.",
+    "newPlaylist": "New playlist",
+    "retry": "Retry",
+    "loading": "Loading…",
+    "playlists": "Playlists",
+    "working": "Working",
+    "create": "Create",
+    "renamePlaylist": "Rename playlist",
+    "rename": "Rename",
+    "deleteThisPlaylist": "Delete this playlist?",
+    "delete": "Delete"
+  },
+  "trackOrganize": {
+    "rateAndLabel": "Rate and label",
+    "loading": "Loading…",
+    "clear": "Clear",
+    "none": "None",
+    "tags": "Tags",
+    "done": "Done",
+    "addATag": "Add a tag"
+  },
+  "playlistImport": {
+    "importPlaylist": "Import playlist",
+    "notYetInYourLibrary": "Not yet in your library",
+    "theseAreKeptInThe": "These are kept in the playlist as unavailable entries, never dropped, and link up when the file is in your library.",
+    "cancel": "Cancel",
+    "playlistName": "Playlist name",
+    "addFilesToTheLibrary": "Add files to the library",
+    "unresolvedEntries": "Unresolved entries"
+  },
+  "backupRestore": {
+    "restoreFromBackup": "Restore from backup",
+    "restoresYourCatalogWatchedFolders": "Restores your catalog: watched folders, edits, ratings, labels, tags, play counts and playlists. The music files themselves are not part of the backup — they must already be on this computer.",
+    "readingTheBackup": "Reading the backup…",
+    "watchedFolders": "Watched folders",
+    "chooseNewFolder": "Choose new folder…",
+    "cancel": "Cancel"
+  },
+  "playlistView": {
+    "backToPlaylists": "Back to playlists",
+    "playlists": "Playlists",
+    "play": "Play",
+    "shuffle": "Shuffle",
+    "addToQueue": "Add to queue",
+    "remove": "Remove",
+    "undo": "Undo",
+    "exportPlaylist": "Export playlist",
+    "renamePlaylist": "Rename playlist",
+    "deletePlaylist": "Delete playlist",
+    "rename": "Rename",
+    "deleteThisPlaylist": "Delete this playlist?",
+    "delete": "Delete"
+  },
+  "duplicatesDialog": {
+    "findDuplicates": "Find duplicates",
+    "reviewOnlyNothingIsRemoved": "Review only: nothing is removed unless you choose it, and removing a track never deletes its file.",
+    "stop": "Stop",
+    "readsEveryFileOnceTo": "Reads every file once to find exact copies; unchanged files are skipped next time.",
+    "looking": "Looking…",
+    "keepThis": "Keep this",
+    "done": "Done",
+    "keepThisOneAndMerge": "Keep this one and merge the others into it?",
+    "merge": "Merge",
+    "removeThisTrackFromThe": "Remove this track from the library?",
+    "remove": "Remove"
+  },
+  "playlistsBrowserLabels": {
+    "playName": "Play {{name}}",
+    "shuffleName": "Shuffle {{name}}",
+    "duplicateName": "Duplicate {{name}}",
+    "exportName": "Export {{name}}",
+    "renameName": "Rename {{name}}",
+    "deleteName": "Delete {{name}}"
+  },
+  "duplicatesDialogLabels": {
+    "keepTitleAtPathAnd": "Keep {{title}} at {{path}} and merge the others into it",
+    "revealTitleInFolder": "Reveal {{title}} in folder",
+    "removeTitleFromLibrary": "Remove {{title}} from library"
+  },
+  "playlistViewLabels": {
+    "locateTitle": "Locate {{title}}",
+    "playTitleFromHere": "Play {{title}} from here",
+    "removeTitleFromPlaylist": "Remove {{title}} from playlist"
+  },
+  "trackOrganizeDialogLabels": {
+    "labelColor": "Label {{color}}",
+    "removeTagName": "Remove tag {{name}}"
+  },
+  "trackOrganizeDialogFields": {
+    "undo": "Undo"
+  },
+  "playlistViewFields": {
+    "undo": "Undo"
+  },
+  "duplicatesDialogFields": {
+    "theAudioFileOnDisk": "The audio file on disk was not touched."
+  },
+  "localPlaylistsSharedText": {
+    "unavailable": "Unavailable"
+  },
+  "duplicatesDialogStates": {
+    "comparedAndDifferentTheseAre": "Compared and different: these are separate recordings or versions, not duplicates.",
+    "sameTitleArtistAndLength": "Same title, artist and length. Compare file contents to find out whether they are really the same."
+  },
+  "localPlaylistsSharedStates": {
+    "fileMissing": "The original file is missing",
+    "notInLibrary": "This track is no longer in your library",
+    "title": "Title",
+    "artist": "Artist",
+    "unknownArtist": "Unknown artist",
+    "album": "Album",
+    "time": "Time",
+    "unavailableCount": "{{count}} unavailable"
+  },
+  "playlistImportText": {
+    "findMissingInFolder": "Find missing files in a folder…",
+    "importPlaylist": "Import playlist"
+  },
+  "duplicatesDialogText": {
+    "compareFileContents": "Compare file contents"
+  },
+  "localPlaylistViewLeftovers": {
+    "couldNotLoadMore": "Could not load more.",
+    "couldNotUndo": "Could not undo.",
+    "couldNotMove": "Could not move.",
+    "couldNotRemove": "Could not remove.",
+    "couldNotPlay": "Could not play.",
+    "couldNotLinkFile": "Could not link the file."
+  },
+  "trackOrganizeDialogLeftovers": {
+    "couldNotLoadLabels": "Could not load labels.",
+    "couldNotSave": "Could not save."
+  },
+  "backupRestoreDialogLeftovers": {
+    "couldNotRestore": "Could not restore."
+  },
+  "duplicatesDialogLeftovers": {
+    "couldNotCompare": "Could not compare files."
+  },
+  "playlistImportDialogLeftovers": {
+    "importFailed": "Import failed."
+  },
+  "duplicatesDialogBatch30": {
+    "identicalFiles": "Identical files ({{count}})",
+    "sameNameDifferentFiles": "Same name, different files ({{count}})",
+    "possiblySameTrack": "Possibly the same track ({{count}})",
+    "byteForByteHint": "Byte-for-byte copies. Keep one and remove the rest from the library if you like.",
+    "couldNotLookForDuplicates": "Could not look for duplicates.",
+    "comparisonStopped": "Comparison stopped.",
+    "comparedFiles_one": "Compared {{n}} file.",
+    "comparedFiles_other": "Compared {{n}} files.",
+    "comparedFilesUpToDate_one": "Compared {{n}} file ({{current}} already up to date).",
+    "comparedFilesUpToDate_other": "Compared {{n}} files ({{current}} already up to date).",
+    "filesCouldNotBeRead_one": "{{count}} file could not be read.",
+    "filesCouldNotBeRead_other": "{{count}} files could not be read.",
+    "keptAndMerged_one": "Kept “{{title}}” and merged {{n}} copy into it.",
+    "keptAndMerged_other": "Kept “{{title}}” and merged {{n}} copies into it.",
+    "mergeCarriedOver": "Ratings, tags, plays and playlist entries were carried over. No audio file was touched.",
+    "couldNotMerge": "Could not merge the tracks.",
+    "couldNotRemove": "Could not remove the track.",
+    "comparingProgress": "Comparing {{done}} of {{total}}…",
+    "starting": "Starting…",
+    "couldNotOpenFolder": "Could not open the folder.",
+    "mergeDescription_one": "“{{title}}” keeps the best rating, the label, all tags, the combined play count and the playlist spots of {{count}} other copy, which is then removed from the library. No audio file on disk is touched.",
+    "mergeDescription_other": "“{{title}}” keeps the best rating, the label, all tags, the combined play count and the playlist spots of {{count}} other copies, which are then removed from the library. No audio file on disk is touched.",
+    "removeDescription": "“{{title}}” is only removed from your Tahti library. The audio file on disk is not touched."
+  },
+  "trackOrganizeDialogBatch30": {
+    "colorRed": "red",
+    "colorOrange": "orange",
+    "colorYellow": "yellow",
+    "colorGreen": "green",
+    "colorBlue": "blue",
+    "colorPurple": "purple",
+    "colorGray": "gray",
+    "couldNotUndo": "Could not undo.",
+    "taggedTracks_one": "Tagged {{n}} track “{{tag}}”.",
+    "taggedTracks_other": "Tagged {{n}} tracks “{{tag}}”.",
+    "description_one": "{{n}} track. Ratings, labels and tags stay in your library; they never change the audio files.",
+    "description_other": "{{n}} tracks. Ratings, labels and tags stay in your library; they never change the audio files.",
+    "rating": "Rating",
+    "ratingMixed": "Rating (mixed)",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars",
+    "ratedTracks_one": "Rated {{n}} track {{stars}} of 5.",
+    "ratedTracks_other": "Rated {{n}} tracks {{stars}} of 5.",
+    "clearedRating_one": "Cleared the rating of {{n}} track.",
+    "clearedRating_other": "Cleared the rating of {{n}} tracks.",
+    "colorLabel": "Color label",
+    "colorLabelMixed": "Color label (mixed)",
+    "labeledTracks_one": "Labeled {{n}} track {{color}}.",
+    "labeledTracks_other": "Labeled {{n}} tracks {{color}}.",
+    "removedLabel_one": "Removed the label from {{n}} track.",
+    "removedLabel_other": "Removed the label from {{n}} tracks.",
+    "noTags_one": "No tags on this track.",
+    "noTags_other": "No tags on these tracks.",
+    "removedTag_one": "Removed “{{tag}}” from {{n}} track.",
+    "removedTag_other": "Removed “{{tag}}” from {{n}} tracks.",
+    "add": "Add"
+  },
+  "playlistViewBatch31": {
+    "noLongerExists": "This playlist no longer exists.",
+    "couldNotLoad": "Could not load playlist.",
+    "undoMove_one": "move",
+    "undoMove_other": "move of {{count}} entries",
+    "undoRemoval_one": "removal",
+    "undoRemoval_other": "removal of {{count}} entries",
+    "removedEntries_one": "Removed {{count}} entry from the playlist.",
+    "removedEntries_other": "Removed {{count}} entries from the playlist.",
+    "entriesNoun": "entries",
+    "deleteDescription_one": "“{{name}}” and its {{count}} entry will be deleted. The tracks stay in your library.",
+    "deleteDescription_other": "“{{name}}” and its {{count}} entries will be deleted. The tracks stay in your library.",
+    "fallbackName": "playlist",
+    "couldNotDelete": "Could not delete playlist."
+  },
+  "playlistImportDialogBatch31": {
+    "statusLinked": "In library",
+    "statusNeedsImport": "Not in library yet",
+    "statusMissing": "File not found",
+    "statusUnsupported": "Unsupported format",
+    "statusRemote": "Stream URL",
+    "summaryLinked": "{{linked}} of {{total}} already in your library",
+    "summaryNeedsImport": "{{n}} not imported yet",
+    "summaryMissing": "{{n}} not found",
+    "summaryUnsupported": "{{n}} unsupported",
+    "summaryRemote_one": "{{count}} stream URL",
+    "summaryRemote_other": "{{count}} stream URLs",
+    "couldNotSearchFolder": "Could not search that folder.",
+    "filesAdded_one": "{{count}} file added to your library",
+    "filesAdded_other": "{{count}} files added to your library",
+    "entriesUnavailable_one": "{{count}} entry is unavailable and will link up when the file is in your library",
+    "entriesUnavailable_other": "{{count}} entries are unavailable and will link up when the file is in your library",
+    "importedToast_one": "Imported “{{name}}” with {{count}} entry.",
+    "importedToast_other": "Imported “{{name}}” with {{count}} entries.",
+    "alsoAddFiles_one": "Also add the {{count}} file that isn’t in your library yet",
+    "alsoAddFiles_other": "Also add the {{count}} files that aren’t in your library yet",
+    "searchingFolder": "Searching {{path}}",
+    "matchesHint": "Matches by folder path, then by a unique file name.",
+    "andMore": "…and {{n}} more."
+  },
+  "backupRestoreDialogBatch32": {
+    "couldNotChooseFolder": "Could not choose a folder.",
+    "restored": "Restored {{tracks}} and {{playlists}}.",
+    "trackCount_one": "{{formatted}} track",
+    "trackCount_other": "{{formatted}} tracks",
+    "playlistCount_one": "{{formatted}} playlist",
+    "playlistCount_other": "{{formatted}} playlists",
+    "editCount_one": "{{formatted}} hand-edited tag",
+    "editCount_other": "{{formatted}} hand-edited tags",
+    "filesNotFound_one": "{{formatted}} file was not found",
+    "filesNotFound_other": "{{formatted}} files were not found",
+    "couldNotBeRead_one": "{{formatted}} could not be read",
+    "couldNotBeRead_other": "{{formatted}} could not be read",
+    "playlistsRenamed_one": "{{formatted}} playlist was renamed because the name was taken",
+    "playlistsRenamed_other": "{{formatted}} playlists were renamed because the name was taken",
+    "backupSummary": "Backup from {{date}} UTC: {{tracks}}, {{playlists}}, {{edits}}.",
+    "filesFound": "{{found}} of {{total}} files found.",
+    "filesFoundSomeMissing": "{{found}} of {{total}} files found; {{missing}} not found (they will be skipped).",
+    "notFoundPrefix": "Not found:",
+    "notFoundExamples": "Not found, for example:",
+    "restore": "Restore"
   }
 }

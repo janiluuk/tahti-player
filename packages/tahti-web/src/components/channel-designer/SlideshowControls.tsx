@@ -69,7 +69,7 @@ export function SlideshowControls({
   autoplay,
   onAutoplayChange,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
 
   return (
@@ -80,8 +80,8 @@ export function SlideshowControls({
             <div className="flex items-center justify-between gap-2">
               <Eyebrow>
                 {images.length === 1
-                  ? t('slideshowControlsBatch31.singleImagePreview')
-                  : t('slideshowControlsBatch31.slideshowImages', {
+                  ? t('channel:slideshowControlsBatch31.singleImagePreview')
+                  : t('channel:slideshowControlsBatch31.slideshowImages', {
                       count: images.length,
                     })}
               </Eyebrow>
@@ -113,9 +113,12 @@ export function SlideshowControls({
               <Button
                 variant="text"
                 className={`border-border relative block h-16 w-full overflow-hidden rounded-md border p-0 ${index === previewIndex ? 'border-primary ring-primary ring-2' : ''}`}
-                aria-label={t('slideshowControlsBatch31.previewImageN', {
-                  n: index + 1,
-                })}
+                aria-label={t(
+                  'channel:slideshowControlsBatch31.previewImageN',
+                  {
+                    n: index + 1,
+                  },
+                )}
                 aria-pressed={index === previewIndex}
                 onClick={() => onPreviewIndexChange(index)}
               >
@@ -149,11 +152,14 @@ export function SlideshowControls({
               </Tooltip>
             </div>
           ))}
-          <Tooltip content={t('slideshowControls.addGalleryImages')} side="top">
+          <Tooltip
+            content={t('channel:slideshowControls.addGalleryImages')}
+            side="top"
+          >
             <Button
               variant="text"
               className="border-border text-foreground-secondary hover:border-primary hover:text-primary-strong h-16 w-full rounded-md border border-dashed"
-              aria-label={t('slideshowControls.addGalleryImages')}
+              aria-label={t('channel:slideshowControls.addGalleryImages')}
               disabled={busy}
               onClick={() => onPickerOpenChange(true)}
             >
@@ -163,12 +169,12 @@ export function SlideshowControls({
         </div>
         {images.length === 0 && (
           <p className="text-foreground-secondary text-xs">
-            {t('slideshowControls.uploadImagesToBuildThe')}
+            {t('channel:slideshowControls.uploadImagesToBuildThe')}
           </p>
         )}
         {busy ? (
           <p className="text-foreground-secondary text-xs" role="status">
-            {t('slideshowControls.uploadingImages')}
+            {t('channel:slideshowControls.uploadingImages')}
           </p>
         ) : null}
       </div>
@@ -177,7 +183,9 @@ export function SlideshowControls({
         onClose={() => onPickerOpenChange(false)}
         className="max-w-md"
       >
-        <Dialog.Title>{t('slideshowControls.addGalleryImages')}</Dialog.Title>
+        <Dialog.Title>
+          {t('channel:slideshowControls.addGalleryImages')}
+        </Dialog.Title>
         <div className="mt-4">
           <FilePicker
             accept="image/jpeg,image/png,image/webp"
@@ -186,9 +194,11 @@ export function SlideshowControls({
             selectedFiles={pickedFiles}
             icon={<ImageIcon size={20} aria-hidden />}
             labels={{
-              title: t('slideshowControlsFields.dropSlideshowImagesHere'),
-              description: t('slideshowControlsFields.jpegPngOrWebpUp'),
-              browse: t('slideshowControlsBatch31.browseImages'),
+              title: t(
+                'channel:slideshowControlsFields.dropSlideshowImagesHere',
+              ),
+              description: t('channel:slideshowControlsFields.jpegPngOrWebpUp'),
+              browse: t('channel:slideshowControlsBatch31.browseImages'),
             }}
             onFiles={(files) => {
               void onFilesPicked(files).then(() => onPickerOpenChange(false));
@@ -197,7 +207,7 @@ export function SlideshowControls({
         </div>
       </Dialog.Root>
       <Select
-        label={t('slideshowControls.galleryStyle')}
+        label={t('channel:slideshowControls.galleryStyle')}
         value={galleryMode}
         onValueChange={(value) =>
           onGalleryModeChange(value as ChannelGalleryMode)
@@ -210,7 +220,7 @@ export function SlideshowControls({
       {images.length > 1 ? (
         <>
           <Select
-            label={t('slideshowControls.transition')}
+            label={t('channel:slideshowControls.transition')}
             value={preset}
             onValueChange={onPresetChange}
             options={SLIDESHOW_PRESETS.map(([id, labelKey]) => ({
@@ -219,7 +229,9 @@ export function SlideshowControls({
             }))}
           />
           <Slider
-            label={t('slideshowControlsLabels.intervalIntervals', { interval })}
+            label={t('channel:slideshowControlsLabels.intervalIntervals', {
+              interval,
+            })}
             min={5}
             max={30}
             step={1}
@@ -227,9 +239,12 @@ export function SlideshowControls({
             onValueChange={onIntervalChange}
           />
           <Slider
-            label={t('slideshowControlsLabels.transitionSpeedTransitionms', {
-              transition,
-            })}
+            label={t(
+              'channel:slideshowControlsLabels.transitionSpeedTransitionms',
+              {
+                transition,
+              },
+            )}
             min={300}
             max={1500}
             step={100}
@@ -237,9 +252,11 @@ export function SlideshowControls({
             onValueChange={onTransitionChange}
           />
           <div className="flex items-center justify-between gap-3 text-sm">
-            <span>{t('slideshowControls.automaticallyAdvanceSlides')}</span>
+            <span>
+              {t('channel:slideshowControls.automaticallyAdvanceSlides')}
+            </span>
             <Toggle
-              label={t('slideshowControls.automaticallyAdvanceSlides')}
+              label={t('channel:slideshowControls.automaticallyAdvanceSlides')}
               checked={autoplay}
               onChange={onAutoplayChange}
             />

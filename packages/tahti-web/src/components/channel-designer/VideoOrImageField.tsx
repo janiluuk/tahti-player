@@ -45,13 +45,13 @@ export function VideoOrImageField({
   isImage = false,
   onRemove,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const urlToggle = (
-    <Tooltip content={t('videoOrImage.showUrlField')} side="top">
+    <Tooltip content={t('channel:videoOrImage.showUrlField')} side="top">
       <Button
         size="icon-sm"
         variant="text"
-        aria-label={t('videoOrImage.showUrlField')}
+        aria-label={t('channel:videoOrImage.showUrlField')}
         aria-pressed={urlOpen}
         onClick={() => onUrlOpenChange(!urlOpen)}
       >
@@ -66,7 +66,7 @@ export function VideoOrImageField({
       autoCapitalize="none"
       autoCorrect="off"
       spellCheck={false}
-      label={t('videoOrImage.youtubeVideoOrImageUrl')}
+      label={t('channel:videoOrImage.youtubeVideoOrImageUrl')}
       value={url}
       placeholder="https://youtube.com/watch?v=… or https://…/backdrop.jpg"
       onChange={(event) => onUrlChange(event.target.value)}
@@ -80,9 +80,9 @@ export function VideoOrImageField({
         disabled={disabled}
         selectedFiles={pendingFile ? [pendingFile] : []}
         labels={{
-          title: t('videoOrImageFieldFields.chooseAVideoOrImage'),
-          description: t('videoOrImageFieldFields.mp4WebmJpegPngWebp'),
-          browse: t('videoOrImageFieldFields.browseFiles'),
+          title: t('channel:videoOrImageFieldFields.chooseAVideoOrImage'),
+          description: t('channel:videoOrImageFieldFields.mp4WebmJpegPngWebp'),
+          browse: t('channel:videoOrImageFieldFields.browseFiles'),
         }}
         onFiles={onFiles}
       />
@@ -111,9 +111,9 @@ export function VideoOrImageField({
       data-testid="channel-video-image-field"
     >
       <div>
-        <Eyebrow>{t('videoOrImage.videoOrImageBackdrop')}</Eyebrow>
+        <Eyebrow>{t('channel:videoOrImage.videoOrImageBackdrop')}</Eyebrow>
         <p className="text-foreground-secondary mt-1 text-xs">
-          {t('videoOrImage.uploadAnMp4WebmVideo')}
+          {t('channel:videoOrImage.uploadAnMp4WebmVideo')}
         </p>
       </div>
       {picker}
@@ -122,7 +122,7 @@ export function VideoOrImageField({
         <div className="border-border bg-background relative overflow-hidden rounded-lg border">
           {youtubeEmbedUrl(url) && !previewUrl ? (
             <iframe
-              title={t('videoOrImage.youtubeBackdropPreview')}
+              title={t('channel:videoOrImage.youtubeBackdropPreview')}
               src={youtubeEmbedUrl(url) ?? undefined}
               className="pointer-events-none aspect-video w-full"
               allow="autoplay; encrypted-media"
@@ -154,7 +154,7 @@ export function VideoOrImageField({
           className="self-start"
           onClick={onRemove}
         >
-          {t('videoOrImage.removeBackdrop')}
+          {t('channel:videoOrImage.removeBackdrop')}
         </Button>
       ) : null}
     </div>

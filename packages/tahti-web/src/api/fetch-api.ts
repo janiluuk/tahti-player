@@ -1,12 +1,8 @@
 import { dropCookieSession, preferTokenAuth } from '../lib/authTokenPreference';
+import { apiBase } from './api-base';
 import { getAuthSession } from './auth-session-client';
 
-export const apiBase = () => {
-  if (import.meta.env.VITE_TAHTI_API_URL?.startsWith('http')) {
-    return import.meta.env.VITE_TAHTI_API_URL.replace(/\/$/, '');
-  }
-  return '/tahti-api';
-};
+export { apiBase };
 
 const AUTH_BOOTSTRAP_PREFIXES = [
   '/api/auth/login',

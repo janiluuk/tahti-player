@@ -3,6 +3,7 @@ import './types';
 export {
   default as i18n,
   loadAdminNamespace,
+  loadChannelNamespace,
   loadDiscoverNamespace,
   loadGovernanceNamespace,
   loadLibraryNamespace,
