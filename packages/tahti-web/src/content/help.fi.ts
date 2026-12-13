@@ -76,7 +76,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
       {
         heading: 'Chat',
         body: [
-          'Livechat on jokaisen kanavan sivulla (ja osoitteessa /chat/$slug). Avaa kanava, joka on lähetyksessä tai jossa chat on päällä.',
+          'Chatilla on oma välilehti sivupalkissa (/chat). Julkisia huoneita voi lukea kuka tahansa, ensimmäisenä Tahti - Yleinen; kirjautuneena Omat chatit listaa avaamasi huoneet ja niiden uudet viestit. Kanavan oma chat on myös kanavan sivulla (ja osoitteessa /chat/$slug).',
           'Viestit (/messages) ovat yksityisviestejä tilien välillä, eivät kanavan chat.',
           'Kirjautumaton liittyminen livekanavalle voi vaatia hCaptcha-tarkistuksen. Moderaattorit voivat hiljentää tai poistaa häiritseviä viestejä.',
         ],
@@ -127,6 +127,16 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
           'Kappaleen sivulla on lisäksi välilehdet julkisille kokoelmille, joissa kappale on, sekä sille, ketkä tykkäsivät, jakoivat ja soittivat sen (vain kirjautuneet kuuntelijat; nimettömiä soittoja ei koskaan näytetä). Näytä lisää lataa välilehden loput.',
         ],
       },
+      {
+        heading: 'Pehmeä toisto ja pikaliikkeet',
+        body: [
+          'Kappaleet liukuvat toisiinsa: seuraava alkaa muutamaa sekuntia ennen kuin edellinen loppuu, ja ohitus häivyttää hetken sen sijaan, että katkaisisi. Asetukset → Toisto → Ristihäivytys asettaa sekunnit, tai Pois. Radio, livelähetykset ja pitkät miksaukset eivät koskaan liu’u.',
+          'Keskeytys häivyttää musiikin pehmeästi pois ja jatkaminen takaisin, eikä ääni katkea kesken nuotin.',
+          'Pidä Shift pohjassa julkaisun päällä Kuuntelussa, niin koko julkaisu menee jonoon. Uusien julkaisujen vieressä Toista kaikki soittaa kaikki uudet julkaisut peräkkäin.',
+          'Paina Esc kappaleen tai tapahtuman sivulla, niin palaat listaan, josta sen avasit, suodattimet ennallaan. Listaan palatessa olet samassa kohdassa kuin ennen etkä alussa.',
+          'Koko kappaleen sivulla on edellinen ja seuraava, joilla siirryt jonossa tai artistin muissa kappaleissa.',
+        ],
+      },
     ],
   },
   'favorites-playlists': {
@@ -162,6 +172,13 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
           'Valitse hymiö reagoidaksesi siihen kohtaan. Kommentti-ikoni avaa kommenttikentän; kommentin alkuun lisätään nykyinen aika, jotta muut tietävät, mistä kohtaa kuunnella.',
           'Kommentointi vaatii kirjautumisen. Artisti voi kytkeä kommentit pois yksittäiseltä kappaleelta Studion asetuksista.',
           'Omalla kappaleellasi kommentin alla oleva Vastaa vastaa siihen suoraan, ketjuna kuulijan kommentin alle.',
+        ],
+      },
+      {
+        heading: 'Kysymys artistille',
+        body: [
+          'Kun kommentoit kappaletta, kanavaa tai tapahtumaa, rastita Kysymys artistille. Artisti näkee sen kohdassa Studio → Fanit → Kommentit ja kysymykset, ja vastaus näkyy suoraan kommenttisi alla.',
+          'Kommentit pysyvät poissa tieltä, kunnes haluat ne: tyhjän laatikon tilalla on Ei vielä kommentteja ja Kommentoi-painike. Pitkissä ketjuissa näkyy kaksi ensimmäistä vastausta ja Näytä lisää.',
         ],
       },
     ],
@@ -232,6 +249,14 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
           'Sivulta aukeava ansio-opas kertoo, missä fanitilaukset ja apurahat näkyvät Studiossa.',
         ],
       },
+      {
+        heading: 'Kommentit, kysymykset ja esiintyjät',
+        body: [
+          'Studio → Fanit → Kommentit ja kysymykset kokoaa, mitä kuuntelijat kirjoittivat kappaleistasi, kanavastasi ja tapahtumistasi, vastaamattomat kysymykset ensin. Vastaa ketjuun sieltä tai suoraan kommentin alle oman kappaleesi sivulla.',
+          'Studiosta lisäämälläsi tapahtumalla voi olla esiintyjälista: siinä olevat Tahdin artistit linkittyvät sivuilleen, ja muille voi lisätä linkin heidän omalle sivulleen.',
+          'Studion etusivun aloituslista väistyy, kun profiilisi ja ensimmäinen kappaleesi ovat valmiit; Striimaa on yhä yhden napautuksen päässä ylhäällä.',
+        ],
+      },
     ],
   },
   'channel-design': {
@@ -295,6 +320,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         body: [
           'Kun lataus tai palvelusta tuonti on käsittelyssä, vasemman yläkulman valikossa näkyy sininen merkkivalo. Avaa se nähdäksesi jonossa ja työn alla olevat kohteet.',
           'Kun käsittely valmistuu, merkkivalo sammuu ja ilmoitus vie suoraan kappaleeseen. Pitkät äänitteet ja tuonnit voivat viedä aikaa.',
+          'Uusi lataus näkyy käsittelyssä, kunnes sen aaltomuoto on valmis, joten kappale ei koskaan näytä valmiilta tyhjällä aaltomuodolla.',
         ],
       },
       {
@@ -302,6 +328,16 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         body: [
           'Avaa kokoelma Studiossa ja valitse "Lisää musiikkisi Mikseri.netistä": liitä Mikserin kappalesivu, sen virallinen upotusosoite tai numeerinen kappaletunnus, ja kirjoita nimi ja artistin nimi.',
           'Vahvista, että omistat kappaleen tai sinulla on lupa upottaa se. Tahti tallentaa vain upotusviitteen ja tietosi; ääni pysyy Mikseri.netissä ja soi sen soittimessa.',
+        ],
+      },
+      {
+        heading: 'Julkaisutarkistus',
+        body: [
+          'Ennen julkaisua avaa kappale Studiossa ja valitse ⋯ (pikamuokkaukset) → Tarkista julkaisua varten, tai Studio → Musiikki → Kappaleet -listassa rivin valikko → Äänityökalut → Tarkista julkaisua varten.',
+          'Tarkistus kuuntelee alkuperäisen tiedoston selaimessasi ja mittaa äänenvoimakkuuden, huiput, leikkautumisen, DC-siirtymän (keskeltä siirtynyt aaltomuoto), hiljaisuuden alussa ja lopussa, voimakkuuden vaihtelun sekä sen, kumoutuuko osa miksauksesta monona.',
+          'Jokainen ongelma kerrotaan selkokielellä, esimerkiksi Hiljaisempi kuin useimmat suoratoistokappaleet: nosta 7 dB, ja sille on valmiiksi rastitettu korjaus: normalisointi −14 LUFS:iin, limitteri −1 dBTP:hen, DC-siirtymän poisto, hiljaisuuden leikkaus tai lyhyt häivytys.',
+          'Vertaa ennen kuin päätät: alkuperäinen ja viimeistelty aaltomuoto ovat päällekkäin samassa mittakaavassa, Toista soittaa ne, ja Alkuperäinen / Viimeistelty -valinta pysyy samassa kohdassa kappaletta. Luvut näyttävät ennen → jälkeen.',
+          'Käytä tallentaa viimeistellyn äänen uutena versiona ja asettaa sen heti kuuluvaksi kuulijoille. Alkuperäinen jää Versioihin, joten voit vaihtaa takaisin.',
         ],
       },
     ],
@@ -570,6 +606,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         body: [
           'Avaa Osuuskunta sivupalkista (/governance). Aloite alkaa luonnoksena, jota jäsenet kannattavat; kun kannattajia on tarpeeksi, hallitus avaa sen äänestykseen.',
           'Lue aloite, keskustele siitä kommenteissa ja äänestä sen ollessa auki. Aloitteen sivulla näkyvät kannattajat, tulostodistus sen sulkeuduttua ja kokous, jossa se käsiteltiin.',
+          'Osuuskunnan sivulla Lähetä aloiteluonnos ja Pyydä korjausta avaavat lomakkeensa painikkeesta, ja Vaatii huomiotasi näyttää määrät merkkeinä. Alasivut, kuten Ehdota ideaa ja Keskustelut, käyttävät koko sivun ja tavallista paluunuolta.',
         ],
       },
       {
@@ -635,6 +672,13 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         body: [
           'Ylläpitosivut vaativat valtuutetun hallitus- tai ylläpitotilin. Tee muutokset olemassa olevien lomakkeiden, vahvistusten ja auditointien kautta, jotta ne voidaan tarkistaa.',
           'Jos työkalu ei näy, tililläsi ei ehkä ole tarvittavaa roolia tai ominaisuutta ei ole vielä otettu käyttöön tuotannossa.',
+        ],
+      },
+      {
+        heading: 'AI-DJ ja tuki',
+        body: [
+          'Ylläpito → Radio → AI-DJ kytkee DJ:n päälle asemakohtaisesti, asettaa kuinka usein ja millä kielillä se puhuu, muokkaa sille annettavaa ohjetta ja pitää jokaisen uuden juonnon hyväksyttävänä ennen lähetystä.',
+          'Tukipyynnöissä näkyy koko aihe, ja sen alla Odottaa vastausta ja Avoin. Tuodussa tapahtumassa Piilota ilmoitus on pieni kuvake Jaa-painikkeen vieressä.',
         ],
       },
     ],
@@ -732,6 +776,7 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
           'Jos joku esiintyy sinuna tai äänesi tekoälyklooni ilmestyy, ilmoita siitä kappaleen ⋮-valikosta tai kirjoita osoitteeseen support@tahti.live. Valittu hallitus lukee jokaisen ilmoituksen; algoritmi ei päätä mitään.',
           'Valitse syyksi Esiintyy minuna tai toisena artistina. Asetukset → Tili → Ilmoitukset näyttää, missä vaiheessa kukin lähettämäsi ilmoitus on, ja saat ilmoituksen, kun hallitus sulkee sen. Sisällöstäsi tehdyt ilmoitukset näkyvät siellä myös, ilman lähettäjän nimeä.',
           'Spotify-artistiprofiilin voi liittää vain yhteen Tahti-tiliin. Jos omasi on jo varattu, kirjoita osoitteeseen support@tahti.live, niin hallitus selvittää, kenelle se kuuluu.',
+          'Julkaisuja ei voi lähettää suoratoistokauppoihin sellaisen artistin nimellä, joka oli Tahdissa ensin, joten kukaan ei voi julkaista nimissäsi sielläkään.',
         ],
       },
     ],
@@ -763,6 +808,8 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
           'Löydä-välilehti on valitsemiesi widgetien sivu, esimerkiksi uusimmat julkaisut, viikon artisti tai tulevat tapahtumat. Lisää widget lisää uuden; jokaista widgetiä voi siirtää, säätää tai poistaa. Suodata tyylilajin ja sisältötyypin mukaan.',
           'Syöte näyttää seuraamiesi artistien julkaisut Tarinoina tai Kalenterina.',
           'Artistit on hakemisto hakuineen ja suodattimineen. Ryhmät ovat artistikollektiiveja, joilla on yhteinen soittolista. Tapahtumapaikoissa ovat vahvistetut paikat sekä Rekisteröi tapahtumapaikka ja Omat tapahtumapaikat.',
+          'Uusimmat kappaleet on pelkkiä kappaleita; Uusimmat DJ-setit -widget näyttää tuoreimmat miksaukset ja DJ-setit. Kuuntelussa Uudet DJ-setit on erillään uusista kappaleista, ja artistin ja kanavan sivuilla sekä Kirjasto → Tykätyt -listassa DJ-setit ovat omassa osiossaan.',
+          'Ryhmiä voi selata ja ryhmän sivun avata kirjautumatta; kirjaudu, kun painat Liity tai Kuuntele yhdessä.',
         ],
       },
     ],
@@ -777,13 +824,17 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
         body: [
           'Avaa Löydä → Tapahtumat. Valitse aikaväli, hae tai suodata kaupungin tai paikan mukaan, ja vaihda Listan ja Kalenterin välillä. Menneet tapahtumat näyttää aiemmat.',
           'Lisää tapahtuma lisää oman tapahtumasi. Artistit hallitsevat tapahtumiaan myös kohdassa Studio → Striimaus → Tapahtumat.',
+          'Kartta näyttää, missä tapahtuu: jokainen keikka on omalla paikallaan. Osoita nastaa, niin näet sen tapahtumat päivä päivältä; leveällä näytöllä paikan klikkaus listaa tapahtumat kartan viereen. Näytä tapahtumapaikat tuo esiin paikkapainikkeet.',
+          'Päivämääräsuodattimen Tänään näyttää vain tämän päivän tapahtumat. Listalla ovat Konekellarin, Klubitus.orgin ja Biletti.fin klubi-illat sekä kaupunkien kalentereiden keikat (15 vuotta täyttäneille), kukin linkitettynä lähteeseensä. Myös muut kuin musiikkitapahtumat, alue ja kalenteri rajaavat listaa; Suodattimet-painikkeen vieressä oleva tyhjennys palauttaa kaiken.',
         ],
       },
       {
         heading: 'Tapahtumasivu',
         body: [
           'Yläreunan nuolet siirtävät edelliseen tai seuraavaan tapahtumaan, ja laskuri näyttää esimerkiksi 3/12. Takaisin tapahtumiin palaa listaan.',
-          'Sivupaneelissa ovat Lisää Google-kalenteriin, Tilaa (.ics) ja Jaa, ja niiden alla tapahtuman Kommentit. Kommentointi vaatii kirjautumisen. Peruttuja tapahtumia ei voi kommentoida.',
+          'Banneri tulee ensin; napauta sitä, niin näet sen koko näytöllä nimen, ajan, paikan ja lipputilanteen kanssa, ja nuolet siirtävät yhä tapahtumasta toiseen. Kahden päivän sisällä alkavissa lukee Tänään 18:00 tai Huomenna 15:00.',
+          'Jokaisessa tapahtumassa lukee, ovatko liput myynnissä, loppuunmyyty tai milloin myynti alkaa, ja hinta, kun ilmoitus sen kertoo (Ilmainen, kun ostettavaa ei ole). Esiintyjälista linkittää Tahdin artistit profiileihinsa. Facebookin ja muiden kalentereiden tapahtumat linkittävät alkuperäiselle sivulleen.',
+          'Kalenteripainike lisää tapahtuman Google-kalenteriin, Tilaa (.ics) ja Jaa vieressään. Alla olevat kommentit ovat keskustelu tapahtumasta kaikille menijöille ja harkitsijoille; kommentointi vaatii kirjautumisen. Peruttuja tapahtumia ei voi kommentoida. Esc palauttaa listaan.',
         ],
       },
       {
@@ -804,7 +855,8 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
       {
         heading: 'Kuuntele',
         body: [
-          'Radio (/radio) on ympärivuorokautinen yhteisöradio. Sen välilehdet ovat Seuraavaksi, Ohjelmat, Juuri soitettu ja Esillä.',
+          'Radio on Kuuntelun yläosassa (/radio avaa sen): Tahti Radio -soitin on ympärivuorokautinen yhteisöradio, jonka välilehdet ovat Seuraavaksi, Ohjelmat, Juuri soitettu ja Esillä. Muut asemat ovat Asemat-rivissä, ja Lisää asema lisää uuden.',
+          'Asemat, jotka kertovat sen, näyttävät soivan kappaleen ja artistin, ääkköset ja heittomerkit kunnossa. Tahti Radion kierrossa on artistien kappaleita ja rojaltivapaita instrumentaaleja, joten se toistaa harvoin.',
           'Ohjelmasivulla näkyy, mikä on nyt ilmassa, tulevat jaksot ja menneet jaksot. Muut asemat aukeavat Radion asemalistasta.',
         ],
       },

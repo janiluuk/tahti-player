@@ -94,7 +94,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
       {
         heading: 'Chat',
         body: [
-          'Live chat lives on each channel page (and at /chat/$slug for that channel). Open a channel that is on air or has chat enabled.',
+          'Chat has its own tab in the sidebar (/chat). Anyone can read the public rooms, starting with Tahti - Yleinen; signed in, My chats lists the rooms you have opened and how many new messages each has. Each channel’s own chat is also on its channel page (and at /chat/$slug).',
           'Messages (/messages) are private direct messages between accounts, not channel chat.',
           'Anonymous joining on a live channel may require hCaptcha. Moderators can mute or remove disruptive messages.',
         ],
@@ -146,6 +146,16 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'A track page also lists, in tabs, the public collections the track is in and who liked, reposted and played it (signed-in listeners only; anonymous plays are never shown). Show more loads the rest of a tab.',
         ],
       },
+      {
+        heading: 'Smooth playback and quick moves',
+        body: [
+          'Tracks blend into each other: the next one starts a few seconds before the current one ends, and skipping fades over for a moment instead of cutting. Settings → Playback → Crossfade sets how many seconds, or Off. Radio, live shows and long mixes never blend.',
+          'Pausing fades the music out gently and resuming fades it back in, instead of stopping mid-note.',
+          'Hold Shift over a release on Listen to add the whole release to your queue. Play all next to New releases plays every new release in a row.',
+          'Press Esc on a track or event page to go back to the list you opened it from, with your filters still set. Going back to a list puts you where you were instead of at the top.',
+          'The full track page has previous and next controls, so you can step through the queue or the artist’s other tracks.',
+        ],
+      },
     ],
   },
   {
@@ -183,6 +193,13 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'Choose an emoticon to react at that timestamp. Choose the comment icon to open the comment field; your comment is prefixed with the current time so others know exactly where to listen.',
           'You must be signed in to post. Artists can disable comments on an individual track from its Studio settings.',
           'On your own track, Reply under a comment answers it right there, threaded under theirs.',
+        ],
+      },
+      {
+        heading: 'Questions for the artist',
+        body: [
+          'Commenting on a track, channel or event, tick Question for the artist. The artist sees it in Studio → Fans → Comments & questions, and their answer shows right under your comment.',
+          'Comments stay out of the way until you want them: No comments yet and a Comment button replace an empty box. Long threads show the first two replies with Show more.',
         ],
       },
     ],
@@ -257,6 +274,14 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'Open the earnings guide from that page for where fan-sub orders and grants appear in Studio.',
         ],
       },
+      {
+        heading: 'Comments, questions and lineups',
+        body: [
+          'Studio → Fans → Comments & questions gathers what listeners wrote on your tracks, channel and events, unanswered questions first. Reply in the thread from there, or right under a comment on your own track page.',
+          'An event you post from Studio can have a lineup: Tahti artists in it link to their page, and anyone not on Tahti can have a link to their own site.',
+          'The setup checklist on Studio home steps aside once your profile and first track are done; Go live stays one tap away at the top.',
+        ],
+      },
     ],
   },
   {
@@ -323,6 +348,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         body: [
           'While an upload or provider download is processing, the top-left navigation shows a blue processing indicator. Open it to see queued and active items.',
           'When processing finishes, the indicator clears and a notification links you directly to the track. Processing can take time for long recordings or provider imports.',
+          'A new upload shows as processing until its waveform is ready, so a track never looks finished with a blank waveform.',
         ],
       },
       {
@@ -330,6 +356,16 @@ export const HELP_ARTICLES: HelpArticle[] = [
         body: [
           'Open a collection in Studio and use "Add your music from Mikseri.net": paste the Mikseri song page, its official embed URL, or the numeric track ID, then enter the title and artist name.',
           'Confirm that you own the track or have permission to embed it. Tahti keeps only the embed reference and your details; the audio stays on Mikseri.net and plays in its player.',
+        ],
+      },
+      {
+        heading: 'Audit for release',
+        body: [
+          'Before you release a track, open it in Studio and choose ⋯ (quick edits) → Audit for release, or in Studio → Music → Tracks open a row’s menu → Audio tools → Audit for release.',
+          'The audit listens to the original file in your browser and checks loudness, peaks, clipping, DC offset (a waveform pushed off centre), silence at the start and end, how much the loudness varies, and whether parts of the mix cancel out in mono.',
+          'Each problem is explained in plain words, such as Quieter than most streaming music: raise by 7 dB, with a fix ticked for you: normalize to −14 LUFS, a limiter at −1 dBTP, remove DC offset, trim the silence, or a short fade.',
+          'Compare before you commit: the original and polished waveforms sit one above the other on the same scale, Play plays them, and the Original / Polished switch keeps the same moment of the song. The numbers show before → after.',
+          'Apply saves the polished audio as a new version and makes it the one listeners hear straight away. The original stays in Versions, so you can switch back.',
         ],
       },
     ],
@@ -625,6 +661,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
         body: [
           'Open Co-op in the sidebar (/governance). A motion starts as a draft that members second; once it has enough seconds the board opens it for voting.',
           'Read a motion, discuss it in its comments, and vote while it is open. Its page shows who seconded it, the result certificate once it closes, and the meeting it was taken up at.',
+          'On the Co-op page, Submit a motion draft and Request a correction open their forms from a button, and Needs your attention shows its counts as pills. Sub-pages such as Suggest an idea and Discussions use the full page and the usual back arrow.',
         ],
       },
       {
@@ -692,6 +729,13 @@ export const HELP_ARTICLES: HelpArticle[] = [
         body: [
           'Admin pages require an authorized board or admin account. Changes should be made through the existing form, confirmation, and audit surfaces so they remain reviewable.',
           'If a tool is not visible, your account may not have the required role or the feature may not yet be enabled in production.',
+        ],
+      },
+      {
+        heading: 'AI DJ and support',
+        body: [
+          'Admin → Radio → AI DJ turns the DJ on per station, sets how often it talks and in which languages, edits what it is asked to say, and holds every new line for approval before it airs.',
+          'Support tickets show their full subject, with Needs reply and Open below it. On an imported event, Hide listing is the small icon next to Share.',
         ],
       },
     ],
@@ -795,6 +839,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'If someone appears as you, or an AI clone of your voice turns up, report it from the track’s ⋮ menu or write to support@tahti.live. The elected board reads every report; nothing is decided by an algorithm.',
           'Choose Pretending to be me or another artist as the reason. Settings → Account → Reports shows where each report you sent stands, and you get a notification when the board closes it. Reports about your own work are listed there too, without the sender’s name.',
           'A Spotify artist profile can only be linked to one Tahti account. If yours is already taken, write to support@tahti.live and the board checks who it belongs to.',
+          'Releases cannot be sent to streaming stores under the name of an artist who was on Tahti first, so nobody can put out music as you there either.',
         ],
       },
     ],
@@ -829,6 +874,8 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'The Discover tab is a page of widgets you choose, such as Latest releases, Artist of the week, or Upcoming events. Add widget to Discover adds one; each widget can be moved, configured, or removed. Filter by Genres and Types (Track includes remixes; Podcast covers radio shows and episodes).',
           'Feed shows posts from artists you follow, as Stories or as a Calendar.',
           'Artists is the directory with search and filters. Groups are artist collectives with a shared playlist. Venues lists verified venues; Register a venue and My venues are there too.',
+          'Latest tracks is just tracks; the Latest DJ sets widget shows the newest mixes and DJ sets. On Listen, New DJ sets sits apart from New tracks, and artist pages, channel pages and Library → Liked list DJ sets in their own section.',
+          'Anyone can browse Groups and open a group page; sign in when you press Join or Listen together.',
         ],
       },
     ],
@@ -844,13 +891,17 @@ export const HELP_ARTICLES: HelpArticle[] = [
         body: [
           'Open Discover → Events. Pick a date range, search, or filter by city or venue, and switch between List and Calendar. Past events shows earlier ones.',
           'Post event adds your own event. Artists also manage their events from Studio → Broadcast → Events.',
+          'Map shows where things are on: each show sits at its own venue. Point at a pin to see what is on there, day by day; on a wide screen, clicking a spot lists its events beside the map. Show venues brings up the list of venue buttons.',
+          'Today in the date filter shows just what is on today. Listings include club nights from Konekellari, Klubitus.org and Biletti.fi and gigs from the city calendars (shows for listeners 15 and up), each linked to its source. Include non-music events, region and calendar narrow the list; the clear button next to Filters puts everything back.',
         ],
       },
       {
         heading: 'An event page',
         body: [
           'The arrows at the top move to the previous or next event, with a counter such as 3 of 12. Back to events returns to the list.',
-          'The side panel has Add to Google Calendar, Subscribe (.ics), and Share, and the event’s Comments below them. Sign in to post a comment. Cancelled events have no comments.',
+          'The banner comes first; tap it to see it full screen with the name, time, place and ticket state, and the arrows still step between events. Events within two days say Today 18:00 or Tomorrow 15:00.',
+          'Every event says whether tickets are on sale, sold out or when sales open, and what it costs when the listing names a price (Free when there is nothing to buy). A lineup links Tahti artists to their profiles. Events from Facebook and other calendars link to their original page.',
+          'The calendar button adds the event to Google Calendar, next to Subscribe (.ics) and Share. Comments below are a discussion about the event for anyone going or thinking about it; sign in to post. Cancelled events have no comments. Esc takes you back to the list.',
         ],
       },
       {
@@ -872,7 +923,8 @@ export const HELP_ARTICLES: HelpArticle[] = [
       {
         heading: 'Listen',
         body: [
-          'Radio (/radio) is 24/7 community radio. Its tabs show Up next, Shows, Just played, and Featured.',
+          'Radio sits at the top of Listen (/radio opens it): the Tahti Radio player is 24/7 community radio with tabs for Up next, Shows, Just played and Featured. Other stations sit in the Stations row, and Add station adds one.',
+          'Stations that share it show the song and artist that is on, with accents and apostrophes intact. Tahti Radio’s rotation is a mix of artists’ tracks and royalty-free instrumentals, so it rarely repeats.',
           'A show page lists what is on air, upcoming episodes, and past episodes. Other stations open from the station list on Radio.',
         ],
       },

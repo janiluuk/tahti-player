@@ -23,14 +23,14 @@ Play to your speakers with Chromecast and AirPlay.
 Free to use, no account needed to listen.
 
 - **Live channels and archives.** Watch artists broadcast live, or replay past shows and tracks.
-- **Tahti Radio.** A 24/7 stream with a weekly schedule of live shows, plus Finnish internet radio stations. Add your own stations by URL.
-- **Discover.** New releases, trending tracks, events, venues, artist profiles, listening parties and **Groups** (artist collectives that share one playlist).
+- **Tahti Radio.** A 24/7 stream at the top of Listen with a weekly schedule of live shows, plus Finnish internet radio stations showing the song that is on. Add your own stations by URL. Tahti's own stations can have a clearly labelled **AI DJ** that talks only about what Tahti knows, and takes **song requests** with a shoutout.
+- **Discover.** New releases, trending tracks, events, venues, artist profiles, listening parties and **Groups** (artist collectives that share one playlist). DJ sets and long mixes have their own sections on Listen, Discover, artist and channel pages and in your Library.
 - **A Listen page you arrange.** Reorder sections, add widgets such as Latest news or a Spotify artist, and hide what you don't use.
-- **Player.** Queue, waveform seek bar, a full-screen player with 3D visualizers and a backdrop that follows the artwork. Your track resumes where you left off after a refresh.
+- **Player.** Queue, waveform seek bar, a full-screen player with 3D visualizers that take every colour of the cover art. Tracks **crossfade** into each other, pausing fades out gently, and your track resumes where you left off after a refresh. Shift-click a release to queue all of it, **Play all** new releases, and press Esc to go back to the list you came from.
 - **Listen together.** Start a **Jam** to share one queue with friends, or join an artist's **listening party** (see [Groups, listening parties and events](#groups-listening-parties-and-events)).
-- **Chat and comments.** Talk with the artist and other listeners during a broadcast, react with emoji, and comment at a moment in a track.
+- **Chat and comments.** A Chat tab with public rooms anyone can read and **My chats** for signed-in listeners; talk during a broadcast, react with emoji, comment at a moment in a track, and tick **Question for the artist** to get their answer under your comment.
 - **Your library.** Favorites, playlists (including collaborative ones), listening history and stats, and the channels you follow.
-- **Events.** Find gigs and broadcasts near you, or post your own.
+- **Events.** Find gigs, club nights and broadcasts near you on a list, calendar or map, or post your own.
 - **Support artists directly.** Subscribe to an artist, buy tracks, and unlock fan-only downloads and chat rooms.
 - **Your look.** Light and dark modes, community themes and add-ons, in English or Finnish.
 
@@ -61,11 +61,13 @@ Free to use, no account needed to listen.
 - Tap **Remind me** before it starts and **Join now** when it goes live to listen along with everyone else.
 
 **Event listings** cover gigs, club nights and broadcasts.
-- **Discover → Events** lists what's coming up this week, this month or in the next three months. You can also show past events.
-- Filter by city, venue or a search, and switch between a list and a calendar.
+- **Discover → Events** lists what's coming up today, this week, this month or in the next three months. You can also show past events.
+- Club nights from Konekellari, Klubitus.org and Biletti.fi and gigs from the city calendars come in daily, each linked to its source.
+- Filter by city, venue, region or a search, and switch between a list, a calendar and a **map** that puts every show at its venue.
+- Every event says whether tickets are on sale or sold out, what it costs, and who plays: Tahti artists in the lineup link to their profiles.
 - Anyone signed in can **post an event** with a banner, place, time and host.
 - Artists tag the other performers, who accept the invite from **Studio → Events**.
-- Each event page has the details, a photo gallery and comments, plus **Add to Google Calendar** and a calendar subscription.
+- Each event page leads with its banner (tap for full screen and keep flipping through events), says Today 18:00 or Tomorrow 15:00 when it is close, and has the details, a photo gallery and a discussion, plus an add-to-calendar button and a calendar subscription.
 - Venues get their own pages with upcoming shows and calendar feeds.
 
 <table>
@@ -87,6 +89,7 @@ Your channel, your music, your income. Everything lives in **Studio**.
 - **Crop images as you upload.** Covers, profile pictures and banners open a simple crop step and are resized to fit, so they always look right.
 - **Track editor.** Trim, cut and fade on a zoomable waveform, split stems, and render a new version.
 - **Mastering** in the browser before you publish.
+- **Audit for release.** Checks loudness, peaks, clipping, silence and mono safety, suggests fixes, lets you A/B the original against the polished version, and saves the polished one as your new live version.
 - **Releases and albums** with track order and full credits, distribution to streaming services, smart links and embeds for your website.
 
 **Broadcast**
@@ -108,6 +111,7 @@ Your channel, your music, your income. Everything lives in **Studio**.
 **Fans and income**
 - **Fan subscriptions** with tiers, paid tracks and a store, paid out through Stripe.
 - **Posts, newsletter and fans chat** for your subscribers. New releases can post themselves to Mastodon and Bluesky.
+- **Comments & questions.** One inbox for what listeners wrote on your tracks, channel and events, unanswered questions first; reply in the thread.
 - **Stats and insights.** Plays, listeners, which links get clicked and how downloads convert.
 - **Groups.** Start or join an artist collective and add your sounds to its shared playlist.
 
@@ -128,8 +132,9 @@ Your name and your money stay yours:
 
 - Only you, signed in, publish to your channel. Crediting another artist links to their profile and never puts anything on their page or in their followers' feeds.
 - A track can't carry another Tahti artist's name as its artist. To feature someone, credit them by profile.
+- Releases can't go to streaming stores under the name of an artist who was on Tahti first, and a Spotify artist profile links to one Tahti account only.
 - You get an email when your account signs in from a new device in a new city or country, and when your email, password, two-step sign-in, payout account or payout bank account changes.
-- Plays never pay out, so bought streams and sabotage takedowns have nothing to aim at. Reports of impersonation or AI clones go to the elected board, not an algorithm.
+- Plays never pay out, so bought streams and sabotage takedowns have nothing to aim at. Reports of impersonation or AI clones go to the elected board, not an algorithm, and Settings → Account → Reports shows where each one stands.
 
 More in Help → [Keeping your account safe](https://tahti.live/help/account-security) and in [Why Tahti exists](https://tahti.live/what-is-it/why).
 

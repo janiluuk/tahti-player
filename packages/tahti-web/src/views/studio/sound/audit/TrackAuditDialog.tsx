@@ -58,6 +58,18 @@ function useIssueText() {
         return t('studio:trackAudit.issue.abruptStart');
       case 'abrupt-end':
         return t('studio:trackAudit.issue.abruptEnd');
+      case 'over-compressed':
+        return t('studio:trackAudit.issue.overCompressed', {
+          range: formatNumber(issue.rangeLu),
+        });
+      case 'wide-dynamics':
+        return t('studio:trackAudit.issue.wideDynamics', {
+          range: formatNumber(issue.rangeLu),
+        });
+      case 'mono-cancels':
+        return t('studio:trackAudit.issue.monoCancels', {
+          drop: formatNumber(issue.dropDb),
+        });
       case 'low-sample-rate':
         return t('studio:trackAudit.issue.lowSampleRate', {
           rate: issue.sampleRate,

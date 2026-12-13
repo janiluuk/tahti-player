@@ -1,6 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
 import {
   AudioLinesIcon,
+  ClipboardCheckIcon,
   MoreHorizontalIcon,
   PinIcon,
   PinOffIcon,
@@ -90,6 +91,18 @@ export function StudioSoundRowMenu({
                 }
               >
                 {t('studio:studioSoundRowMenu.openInProEditor')}
+              </TrackContextMenu.Action>
+              <TrackContextMenu.Action
+                icon={<ClipboardCheckIcon size={16} />}
+                onClick={() =>
+                  void navigate({
+                    to: '/studio/sounds/$id',
+                    params: { id: item.id },
+                    search: { audit: true },
+                  })
+                }
+              >
+                {t('studio:trackAudit.action')}
               </TrackContextMenu.Action>
               {masteringEnabled ? (
                 <TrackContextMenu.Action

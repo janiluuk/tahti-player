@@ -3902,7 +3902,10 @@
       "trailingSilence": "{{seconds}} s of silence after the music ends",
       "abruptStart": "Starts abruptly and may click",
       "abruptEnd": "Ends abruptly and may click",
-      "lowSampleRate": "Sample rate is {{rate}} Hz; 44100 Hz or more sounds clearer"
+      "lowSampleRate": "Sample rate is {{rate}} Hz; 44100 Hz or more sounds clearer",
+      "overCompressed": "Loudness barely moves ({{range}} LU range): it may sound flat and tiring",
+      "wideDynamics": "Very wide dynamics ({{range}} LU range): quiet parts may get lost on phones and in cars",
+      "monoCancels": "Gets {{drop}} dB quieter in mono: parts of the mix cancel out on phone speakers and club systems"
     },
     "fix": {
       "normalize": "Normalize to −14 LUFS",
@@ -3917,7 +3920,9 @@
       "truePeak": "True peak",
       "clipped": "Clipped samples",
       "leading": "Silence at start",
-      "trailing": "Silence at end"
+      "trailing": "Silence at end",
+      "range": "Loudness range",
+      "mono": "Mono loss"
     }
   }
 }
