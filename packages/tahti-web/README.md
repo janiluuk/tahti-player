@@ -6,8 +6,8 @@ The [View guide](#view-guide) below shows large highlights for each main product
 
 ## What Tahti is for
 
-- **Listen:** discover channels, releases, collections and community posts; play live radio and on-demand audio.
-- **Publish:** upload sounds and clips, build releases and collections, edit metadata, create smartlinks and prepare distribution.
+- **Listen:** discover channels, releases, DJ sets, collections, events (list, calendar and map) and community posts; play live radio and on-demand audio with crossfades.
+- **Publish:** upload sounds and clips, audit them for release (loudness, peaks, silence, mono, A/B before saving a new version), build releases and collections, edit metadata, create smartlinks and prepare distribution.
 - **Broadcast:** schedule shows, run pre-flight and live controls, manage 24/7 rotations, recordings and stream destinations.
 - **Connect:** maintain an artist profile, audience tiers, subscriptions, announcements, chat and governance participation.
 - **Operate:** give administrators moderation queues, stream controls, audit logs, platform status, localization and widget management.

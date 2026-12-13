@@ -11,7 +11,7 @@ Shipped in Next 51k (0.0.604):
 - A/B: the chosen fixes are previewed on the decoded audio, re-measured, and drawn under the original on one height scale (ui `Waveform` `peakScale`); one shared playhead, Original / Polished switch keeps the same moment; before → after numbers.
 - Apply builds one edit list (`applyAuditFixes`) and renders it with `renderEditorDraft(…, activate = true)`: a new revision that goes live at once; the original stays in Versions.
 
+Next 51l (0.0.605): Studio → Music → Tracks row menu → Audio tools → Audit for release (opens the track page with `?audit=1`); loudness range (EBU Tech 3342) and mono compatibility (L/R correlation, mono-sum loudness drop) with plain-language warnings.
+
 Left:
-- [ ] Audit from the Studio sounds list row menu too.
-- [ ] Loudness range and mono compatibility (phase) checks.
 - [ ] One check with a real uploaded track on beta (long file memory; HLS-only sources show the "not available" message).

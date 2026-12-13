@@ -3902,7 +3902,10 @@
       "trailingSilence": "{{seconds}} s hiljaisuutta musiikin jälkeen",
       "abruptStart": "Alkaa äkisti ja voi naksahtaa",
       "abruptEnd": "Loppuu äkisti ja voi naksahtaa",
-      "lowSampleRate": "Näytteenottotaajuus on {{rate}} Hz; 44100 Hz tai enemmän kuulostaa selkeämmältä"
+      "lowSampleRate": "Näytteenottotaajuus on {{rate}} Hz; 44100 Hz tai enemmän kuulostaa selkeämmältä",
+      "overCompressed": "Äänenvoimakkuus tuskin vaihtelee ({{range}} LU): voi kuulostaa latteelta ja väsyttävältä",
+      "wideDynamics": "Hyvin laaja dynamiikka ({{range}} LU): hiljaiset kohdat voivat hukkua puhelimessa ja autossa",
+      "monoCancels": "Hiljenee {{drop}} dB monona: osa miksauksesta kumoutuu puhelimen kaiuttimessa ja klubin äänentoistossa"
     },
     "fix": {
       "normalize": "Normalisoi −14 LUFS:iin",
@@ -3917,7 +3920,9 @@
       "truePeak": "Todellinen huippu",
       "clipped": "Leikkautuneet näytteet",
       "leading": "Hiljaisuus alussa",
-      "trailing": "Hiljaisuus lopussa"
+      "trailing": "Hiljaisuus lopussa",
+      "range": "Voimakkuusvaihtelu",
+      "mono": "Häviö monona"
     }
   }
 }

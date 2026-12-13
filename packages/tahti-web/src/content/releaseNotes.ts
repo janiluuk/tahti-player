@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.604',
+    version: '0.0.605',
     sections: [
       {
         id: 'listen',
@@ -115,6 +115,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Audit for release also tells you when parts of a mix cancel out on phone speakers and club systems, and when a track is squashed flat or so dynamic that quiet parts get lost, and you can start it from any row in Studio → Music → Tracks.',
           'Check a track before you release it: Audit for release measures loudness, peaks and silence, suggests fixes, and lets you hear the original and the polished version side by side before saving the polished one as your new live version.',
           'Opening a release that no longer exists tells you it may have been deleted and offers a way back to your releases.',
           'Distribution explains in plain words which stores are not connected yet, instead of showing technical setup notes.',
@@ -165,6 +166,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'platform',
         label: 'Platform',
         highlights: [
+          'Help explains what is new from the last weeks, in English and Finnish: crossfades and gentle pause, the events map and club listings, questions for artists, the Chat tab, DJ sets sections and Audit for release.',
           'Tahti opens faster: the first visit downloads about 50 KB less (gzipped), because the Add widget and Add station dialogs and the drag-to-reorder tools now load only when you use them.',
           'Help center guides show a recent screenshot of each page they cover, with a link that opens that page, and page addresses in the guide text are links too.',
         ],

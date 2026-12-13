@@ -136,7 +136,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [desktop-ui-slowness.md](desktop-ui-slowness.md) | Ambient backdrop cheap path + softer PlayerBar blur (2026-11-19); waiting on the user's scroll check |
 | partial | [frontend-perf-audit-2.md](frontend-perf-audit-2.md) | Cold Listen JS 660 → 609 KB gzip (0.0.603); left: English catalogue split, lazy track menu, one overlay stack, motion features, light read-only tables |
 | open | [tahti-radio-themed-shows.md](tahti-radio-themed-shows.md) | Tahti Radio named shows that wrap a style of tracks, shown with now playing; track history and upcoming programmes for every station |
-| partial | [track-release-audit.md](track-release-audit.md) | Audit for release shipped (0.0.604): browser loudness/peak/silence analysis, fixes, A/B waveforms, apply = new live version; left: sounds-list entry, loudness range + mono checks, real-track check |
+| partial | [track-release-audit.md](track-release-audit.md) | Audit for release shipped (0.0.604–0.0.605): analysis incl. loudness range + mono, fixes, A/B, apply = new live version, entry from the tracks list; left: real-track check on beta |
 
 ## Fold rule (copy into CLAUDE / chat)
 

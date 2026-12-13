@@ -170,6 +170,18 @@ export function TrackAuditComparison({
           before={before.trailingSilenceSec}
           after={after?.trailingSilenceSec}
         />
+        <Change
+          label={t('studio:trackAudit.metric.range')}
+          unit="LU"
+          before={before.loudnessRangeLu}
+          after={after?.loudnessRangeLu}
+        />
+        <Change
+          label={t('studio:trackAudit.metric.mono')}
+          unit="dB"
+          before={before.monoDropDb}
+          after={after?.monoDropDb}
+        />
         <dt>{t('studio:trackAudit.metric.clipped')}</dt>
         <dd>
           {before.clippedSamples}

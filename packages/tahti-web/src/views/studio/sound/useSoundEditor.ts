@@ -45,6 +45,7 @@ export function useSoundEditor(id: string) {
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as {
     tab?: 'details' | 'playlists' | 'insights';
+    audit?: true;
   };
   const user = useAuthStore((state) => state.user);
   const masteringEnabled = useMasteringFeatureStore((state) => state.enabled);
@@ -90,7 +91,7 @@ export function useSoundEditor(id: string) {
   const [quickBusy, setQuickBusy] = useState<
     'normalize' | 'trim' | 'audit' | null
   >(null);
-  const [auditOpen, setAuditOpen] = useState(false);
+  const [auditOpen, setAuditOpenState] = useState(search.audit === true);
   const [quickMsg, setQuickMsg] = useState<string | null>(null);
   const [revisionTick, setRevisionTick] = useState(0);
 
@@ -291,6 +292,20 @@ export function useSoundEditor(id: string) {
     setQuickMsg(i18n.t('studio:toasts.quickRenderQueued'));
     setRevisionTick((tick) => tick + 1);
     return true;
+  };
+
+  const setAuditOpen = (open: boolean) => {
+    setAuditOpenState(open);
+    if (!open && search.audit) {
+      void navigate({
+        to: '.',
+        search: (prev: Record<string, unknown>) => ({
+          ...prev,
+          audit: undefined,
+        }),
+        replace: true,
+      });
+    }
   };
 
   const loadAuditSource = useCallback(

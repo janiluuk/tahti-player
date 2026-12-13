@@ -138,6 +138,7 @@ export const studioSoundItemRoute = createRoute({
     tab?: 'details' | 'playlists' | 'insights';
     edit?: true;
     uploaded?: true;
+    audit?: true;
   } => ({
     tab:
       search.tab === 'details' ||
@@ -148,6 +149,9 @@ export const studioSoundItemRoute = createRoute({
     ...editSearch(search),
     ...(search.uploaded === true || search.uploaded === 'true'
       ? { uploaded: true as const }
+      : {}),
+    ...(search.audit === true || search.audit === 'true'
+      ? { audit: true as const }
       : {}),
   }),
   component: function StudioSoundItemRoute() {

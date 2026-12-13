@@ -6,6 +6,7 @@ import {
   auditIssues,
   fixFor,
   integratedLoudness,
+  loudnessStats,
   measureTrack,
   peaksOf,
   previewAuditFixes,
@@ -177,5 +178,36 @@ describe('previewAuditFixes and peaksOf', () => {
     expect(peaks.length).toBe(10);
     expect(Math.max(...peaks)).toBeGreaterThan(125);
     expect(Math.max(...peaks)).toBeLessThan(130);
+  });
+});
+
+describe('loudness range and mono', () => {
+  it('flags a mix that cancels in mono', () => {
+    const left = sine(4, 0.3, 300);
+    const right = left.map((v) => -v);
+    const metrics = measureTrack([left, right], RATE);
+    expect(metrics.monoCorrelation!).toBeLessThan(-0.99);
+    expect(auditIssues(metrics).map((i) => i.kind)).toContain('mono-cancels');
+  });
+
+  it('keeps a mono-safe mix quiet', () => {
+    const tone = sine(4, 0.3, 300);
+    const metrics = measureTrack([tone, tone], RATE);
+    expect(metrics.monoDropDb!).toBeCloseTo(0, 1);
+  });
+
+  it('measures the spread between quiet and loud passages', () => {
+    const quiet = sine(15, 0.04);
+    const loud = sine(15, 0.5);
+    const track = new Float32Array(quiet.length + loud.length);
+    track.set(quiet);
+    track.set(loud, quiet.length);
+    const flat = loudnessStats([sine(30, 0.3)], RATE).range!;
+    const wide = loudnessStats([track], RATE).range!;
+    expect(flat).toBeLessThan(1);
+    expect(wide).toBeGreaterThan(20);
+    expect(
+      auditIssues(measureTrack([track], RATE)).map((i) => i.kind),
+    ).toContain('wide-dynamics');
   });
 });

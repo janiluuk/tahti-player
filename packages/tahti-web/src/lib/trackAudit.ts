@@ -14,6 +14,9 @@ export type TrackAuditMetrics = {
   sampleRate: number;
   channels: number;
   integratedLufs: number | null;
+  loudnessRangeLu: number | null;
+  monoCorrelation: number | null;
+  monoDropDb: number | null;
   truePeakDbtp: number;
   samplePeakDbfs: number;
   clippedSamples: number;
@@ -34,7 +37,10 @@ export type TrackAuditIssue =
   | { kind: 'trailing-silence'; seconds: number }
   | { kind: 'abrupt-start'; levelDbfs: number }
   | { kind: 'abrupt-end'; levelDbfs: number }
-  | { kind: 'low-sample-rate'; sampleRate: number };
+  | { kind: 'low-sample-rate'; sampleRate: number }
+  | { kind: 'over-compressed'; rangeLu: number }
+  | { kind: 'wide-dynamics'; rangeLu: number }
+  | { kind: 'mono-cancels'; dropDb: number };
 
 export type TrackAuditFix =
   'normalize' | 'trim' | 'fade-in' | 'fade-out' | 'dc-filter' | 'limiter';
@@ -92,21 +98,13 @@ function filterInto(input: Float32Array, f: Biquad, out: Float32Array): void {
   }
 }
 
-/** Integrated loudness (LUFS) per BS.1770-4: K-weighted mean square over
- * 400 ms blocks with 75 % overlap, absolute gate at −70 LUFS and relative
- * gate 10 LU below. Null when every block is below the absolute gate. */
-export function integratedLoudness(
+function kWeightedCumulative(
   channels: Float32Array[],
   sampleRate: number,
-): number | null {
+): Float64Array[] {
   const length = channels[0]?.length ?? 0;
-  const block = Math.round(sampleRate * 0.4);
-  const step = Math.round(sampleRate * 0.1);
-  if (length < block) {
-    return null;
-  }
   const [shelf, highPass] = kWeighting(sampleRate);
-  const squares = channels.map((channel) => {
+  return channels.map((channel) => {
     const a = new Float32Array(length);
     const b = new Float32Array(length);
     filterInto(channel, shelf, a);
@@ -117,27 +115,127 @@ export function integratedLoudness(
     }
     return cumulative;
   });
-  const blockLoudness: number[] = [];
-  const blockPower: number[] = [];
+}
+
+function blockPowers(
+  squares: Float64Array[],
+  length: number,
+  block: number,
+  step: number,
+): number[] {
+  const powers: number[] = [];
   for (let start = 0; start + block <= length; start += step) {
     let power = 0;
     for (const cumulative of squares) {
       power += (cumulative[start + block]! - cumulative[start]!) / block;
     }
-    blockPower.push(power);
-    blockLoudness.push(-0.691 + 10 * Math.log10(power || 1e-20));
+    powers.push(power);
   }
-  const gated = (threshold: number) =>
-    blockPower.filter((_, i) => blockLoudness[i]! > threshold);
-  const absolute = gated(-70);
+  return powers;
+}
+
+const toLufs = (power: number) => -0.691 + 10 * Math.log10(power || 1e-20);
+const mean = (values: number[]) =>
+  values.reduce((sum, v) => sum + v, 0) / values.length;
+
+function gatedIntegrated(powers: number[]): number | null {
+  const absolute = powers.filter((p) => toLufs(p) > -70);
   if (absolute.length === 0) {
     return null;
   }
-  const mean = (values: number[]) =>
-    values.reduce((sum, v) => sum + v, 0) / values.length;
-  const relativeGate = -0.691 + 10 * Math.log10(mean(absolute)) - 10;
-  const relative = gated(Math.max(-70, relativeGate));
-  return -0.691 + 10 * Math.log10(mean(relative.length ? relative : absolute));
+  const relativeGate = toLufs(mean(absolute)) - 10;
+  const relative = absolute.filter((p) => toLufs(p) > relativeGate);
+  return toLufs(mean(relative.length ? relative : absolute));
+}
+
+/** Loudness range (LU) per EBU Tech 3342: 3 s short-term blocks, absolute
+ * gate −70 LUFS, relative gate 20 LU below their mean, then the spread
+ * between the 10th and 95th percentile. */
+function gatedRange(powers: number[]): number | null {
+  const absolute = powers.filter((p) => toLufs(p) > -70);
+  if (absolute.length < 2) {
+    return null;
+  }
+  const relativeGate = toLufs(mean(absolute)) - 20;
+  const levels = absolute
+    .filter((p) => toLufs(p) > relativeGate)
+    .map(toLufs)
+    .sort((a, b) => a - b);
+  if (levels.length < 2) {
+    return 0;
+  }
+  const at = (q: number) =>
+    levels[Math.min(levels.length - 1, Math.round(q * (levels.length - 1)))]!;
+  return at(0.95) - at(0.1);
+}
+
+export function loudnessStats(
+  channels: Float32Array[],
+  sampleRate: number,
+): { integrated: number | null; range: number | null } {
+  const length = channels[0]?.length ?? 0;
+  const block = Math.round(sampleRate * 0.4);
+  if (length < block) {
+    return { integrated: null, range: null };
+  }
+  const squares = kWeightedCumulative(channels, sampleRate);
+  const step = Math.round(sampleRate * 0.1);
+  const shortTerm = Math.round(sampleRate * 3);
+  return {
+    integrated: gatedIntegrated(blockPowers(squares, length, block, step)),
+    range:
+      length >= shortTerm
+        ? gatedRange(
+            blockPowers(
+              squares,
+              length,
+              shortTerm,
+              Math.round(sampleRate * 0.1),
+            ),
+          )
+        : null,
+  };
+}
+
+/** Integrated loudness (LUFS) per BS.1770-4: K-weighted mean square over
+ * 400 ms blocks with 75 % overlap, absolute gate at −70 LUFS and relative
+ * gate 10 LU below. Null when every block is below the absolute gate. */
+export function integratedLoudness(
+  channels: Float32Array[],
+  sampleRate: number,
+): number | null {
+  return loudnessStats(channels, sampleRate).integrated;
+}
+
+/** How a stereo mix holds up summed to mono (phone speakers, club PA):
+ * the L/R correlation and how much quieter the mono sum is. */
+export function monoCompatibility(
+  channels: Float32Array[],
+  sampleRate: number,
+  stereoLufs: number | null,
+): { correlation: number; monoDropDb: number } | null {
+  if (channels.length < 2 || stereoLufs === null) {
+    return null;
+  }
+  const [left, right] = channels as [Float32Array, Float32Array];
+  let lr = 0;
+  let ll = 0;
+  let rr = 0;
+  const mono = new Float32Array(left.length);
+  for (let i = 0; i < left.length; i++) {
+    const l = left[i]!;
+    const r = right[i]!;
+    lr += l * r;
+    ll += l * l;
+    rr += r * r;
+    mono[i] = (l + r) / 2;
+  }
+  const correlation = ll > 0 && rr > 0 ? lr / Math.sqrt(ll * rr) : 1;
+  const monoLufs = integratedLoudness([mono, mono], sampleRate);
+  return {
+    correlation,
+    monoDropDb: monoLufs === null ? 99 : stereoLufs - monoLufs,
+  };
 }
 
 /** True peak estimate: 4× oversampling with a short windowed-sinc
@@ -247,13 +345,18 @@ export function measureTrack(
       }
     }
   }
+  const loudness = loudnessStats(channels, sampleRate);
+  const mono = monoCompatibility(channels, sampleRate, loudness.integrated);
   const leading = edgeSilence(channels, sampleRate, false);
   const trailing = edgeSilence(channels, sampleRate, true);
   return {
     durationSec: length / sampleRate,
     sampleRate,
     channels: channels.length,
-    integratedLufs: integratedLoudness(channels, sampleRate),
+    integratedLufs: loudness.integrated,
+    loudnessRangeLu: loudness.range,
+    monoCorrelation: mono?.correlation ?? null,
+    monoDropDb: mono?.monoDropDb ?? null,
     truePeakDbtp: dbFromAmplitude(truePeak(channels)),
     samplePeakDbfs: dbFromAmplitude(samplePeak),
     clippedSamples: clipped,
@@ -313,6 +416,25 @@ export function auditIssues(metrics: TrackAuditMetrics): TrackAuditIssue[] {
       kind: 'abrupt-end',
       levelDbfs: round1(metrics.endLevelDbfs),
     });
+  }
+  if (metrics.monoDropDb !== null && metrics.monoDropDb >= 3) {
+    issues.push({
+      kind: 'mono-cancels',
+      dropDb: round1(Math.min(metrics.monoDropDb, 60)),
+    });
+  }
+  if (metrics.loudnessRangeLu !== null && metrics.durationSec >= 30) {
+    if (metrics.loudnessRangeLu < 3) {
+      issues.push({
+        kind: 'over-compressed',
+        rangeLu: round1(metrics.loudnessRangeLu),
+      });
+    } else if (metrics.loudnessRangeLu > 20) {
+      issues.push({
+        kind: 'wide-dynamics',
+        rangeLu: round1(metrics.loudnessRangeLu),
+      });
+    }
   }
   if (metrics.sampleRate < 44100) {
     issues.push({ kind: 'low-sample-rate', sampleRate: metrics.sampleRate });

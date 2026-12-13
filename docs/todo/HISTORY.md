@@ -7590,3 +7590,8 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 ## 2026-12-13 — Next 51k: Audit for release (0.0.604)
 
 - Studio track quick edits → Audit for release (`track-release-audit.md`, partial): browser analysis in a worker (BS.1770 loudness, true peak, clipping, DC, edge silence), plain-language issues with pre-ticked fixes, A/B preview with both waveforms on one scale (ui `Waveform` `peakScale`) and a shared playhead, Apply renders one edit list as a new live version (`renderEditorDraft` activate). Left: sounds-list entry, loudness range and mono checks, real-track check on beta.
+
+## 2026-12-13 — Next 51l: audit range + mono, docs catch-up (0.0.605)
+
+- Audit for release: loudness range and mono compatibility checks; Studio tracks list row → Audio tools → Audit for release (`?audit=1` on the track page). `track-release-audit.md` stays partial for a real-track check.
+- Help center (EN + FI, sections kept paired) and both READMEs now cover the last two weeks: crossfade and pause fade, Shift-queue / Play all / Esc back, Chat tab and My chats, Question for the artist and the Comments & questions inbox, DJ sets sections, events map, club listings, ticket state, price, lineups and humanized dates, radio on Listen with the AI DJ and requests, co-op form buttons, admin AI DJ, distribution name guard, Audit for release.
