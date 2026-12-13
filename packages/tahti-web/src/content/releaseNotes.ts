@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'About Tahti and How Tahti works read in Finnish when the app is in Finnish, as do the about and legal links at the bottom of those pages.',
           'Radio Helsinki’s station page lists the shows coming up next with their times, straight from the station’s own schedule.',
           'Tahti Radio keeps playing through a brief hiccup in its stream: the player retries before reporting the station down, and a track whose audio file has gone is taken out of the rotation within minutes, so it stops coming back on air.',
           'Visualizers now react immediately when internet radio stations like Jouluradio start playing, and keep gently moving even on browsers or streams that cannot share live audio levels.',

@@ -1,3 +1,6 @@
+import type { ContentLocale } from '../lib/contentLocale';
+import { LEGAL_HUB_TITLES_FI, LEGAL_PAGES_FI } from './legal.fi';
+
 export type LegalPage = {
   slug: 'about' | 'what-is-it' | 'how-it-works';
   title: string;
@@ -137,6 +140,22 @@ export const LEGAL_PAGES: LegalPage[] = [
   },
 ];
 
-export function getLegalPage(slug: string): LegalPage | undefined {
-  return LEGAL_PAGES.find((p) => p.slug === slug);
+export function getLegalPage(
+  slug: string,
+  locale: ContentLocale = 'en',
+): LegalPage | undefined {
+  const page = LEGAL_PAGES.find((p) => p.slug === slug);
+  if (!page || locale !== 'fi') {
+    return page;
+  }
+  return { ...page, ...LEGAL_PAGES_FI[page.slug] };
+}
+
+export function legalHubTitle(
+  link: (typeof LEGAL_HUB_LINKS)[number],
+  locale: ContentLocale,
+): string {
+  return locale === 'fi'
+    ? (LEGAL_HUB_TITLES_FI[link.slug] ?? link.title)
+    : link.title;
 }
