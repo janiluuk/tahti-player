@@ -8466,7 +8466,8 @@
       "namedStationUnavailable": "{{title}} is unavailable.",
       "stationUnavailable": "This station is unavailable.",
       "namedTrackFailed": "Can’t play “{{title}}” right now. Try again, or pick another track.",
-      "trackFailed": "Can’t play this right now. Try again, or pick another track."
+      "trackFailed": "Can’t play this right now. Try again, or pick another track.",
+      "skipped": "Couldn't play {{title}}, so it was skipped."
     },
     "soundEngagement": {
       "noChannel": "This track has no channel"

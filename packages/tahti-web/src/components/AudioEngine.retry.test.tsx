@@ -25,6 +25,7 @@ const SECOND: TahtiPlayable = {
 
 function mount() {
   usePlayerStore.getState().play(FIRST, { enqueueRest: [SECOND] });
+  usePlayerStore.getState().playQueueIndex(SECOND.id);
   const { container } = render(<AudioEngine />);
   const audio = container.querySelector('audio') as HTMLAudioElement;
   const fail = () => {
@@ -78,7 +79,7 @@ describe('AudioEngine after a stream error', () => {
 
     const { queue, currentId } = usePlayerStore.getState();
     expect(queue.map((item) => item.id)).toEqual([FIRST.id, SECOND.id]);
-    expect(currentId).toBe(FIRST.id);
+    expect(currentId).toBe(SECOND.id);
   });
 
   it('reloads when play is pressed after the error', () => {
@@ -90,5 +91,17 @@ describe('AudioEngine after a stream error', () => {
 
     expect(usePlayerStore.getState().status).toBe('loading');
     expect(play.mock.calls.length).toBeGreaterThan(callsBefore);
+  });
+
+  it('skips a track that will not load straight to the next one', () => {
+    usePlayerStore.getState().play(FIRST, { enqueueRest: [SECOND] });
+    const { container } = render(<AudioEngine />);
+    const audio = container.querySelector('audio') as HTMLAudioElement;
+    audio.crossOrigin = null;
+    act(() => void audio.dispatchEvent(new Event('error')));
+
+    const { currentId, status } = usePlayerStore.getState();
+    expect(currentId).toBe(SECOND.id);
+    expect(status).not.toBe('error');
   });
 });

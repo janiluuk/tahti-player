@@ -8466,7 +8466,8 @@
       "namedStationUnavailable": "{{title}} ei ole saatavilla.",
       "stationUnavailable": "Tämä asema ei ole saatavilla.",
       "namedTrackFailed": "Kappaletta ”{{title}}” ei voi toistaa juuri nyt. Yritä uudelleen tai valitse toinen kappale.",
-      "trackFailed": "Tätä ei voi toistaa juuri nyt. Yritä uudelleen tai valitse toinen kappale."
+      "trackFailed": "Tätä ei voi toistaa juuri nyt. Yritä uudelleen tai valitse toinen kappale.",
+      "skipped": "Kappaletta {{title}} ei voitu soittaa, joten se ohitettiin."
     },
     "soundEngagement": {
       "noChannel": "Tällä kappaleella ei ole kanavaa"
