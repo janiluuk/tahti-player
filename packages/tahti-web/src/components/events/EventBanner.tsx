@@ -1,5 +1,5 @@
 import { MapPinIcon } from 'lucide-react';
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, MediaArtwork } from '@tahti-player/ui';
@@ -7,7 +7,8 @@ import { Button, MediaArtwork } from '@tahti-player/ui';
 import type { CalendarEvent } from '../../api/event-calendar';
 import type { ImageShape } from '../../hooks/useImageShape';
 import { cn } from '../../lib/cn';
-import { formatScheduleWindow } from '../../lib/scheduleTime';
+import { formatEventWhen } from '../../lib/scheduleTime';
+import { useEventBrowseStore } from '../../stores/eventBrowseStore';
 import { ImageLightbox } from '../ImageLightbox';
 import { EventImageLoading } from './EventImageLoading';
 import { EventTicketBadge } from './EventTicketBadge';
@@ -21,7 +22,7 @@ export function EventBannerOverlay({ event }: { event: CalendarEvent }) {
       <h2 className="text-xl font-bold sm:text-2xl">{event.title}</h2>
       <p className="text-sm text-white/85">
         <time dateTime={event.startAt}>
-          {formatScheduleWindow(event.startAt, event.endAt)}
+          {formatEventWhen(event.startAt, event.endAt)}
         </time>
       </p>
       {place || city ? (
@@ -49,15 +50,21 @@ export function EventBanner({
   className,
   children,
   footer,
+  step,
 }: {
   event: CalendarEvent;
   shape: ImageShape | null;
   className?: string;
   children?: ReactNode;
   footer?: ReactNode;
+  step?: ComponentProps<typeof ImageLightbox>['step'];
 }) {
   const { t } = useTranslation('web');
-  const [open, setOpen] = useState(false);
+  const open = useEventBrowseStore((state) => state.viewerEventId === event.id);
+  const setViewerEventId = useEventBrowseStore(
+    (state) => state.setViewerEventId,
+  );
+  const setOpen = (value: boolean) => setViewerEventId(value ? event.id : null);
   const portrait = Boolean(shape?.portrait);
   const artwork = (
     <MediaArtwork
@@ -125,6 +132,7 @@ export function EventBanner({
           label={t('eventPage.bannerViewer', { title: event.title })}
           onClose={() => setOpen(false)}
           overlay={<EventBannerOverlay event={event} />}
+          step={step}
         />
       ) : null}
     </section>

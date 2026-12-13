@@ -165,4 +165,42 @@ describe('ImageLightbox', () => {
     );
     expect(screen.getByText('No photos to show')).toBeTruthy();
   });
+
+  it('steps past a single image with the step controls and arrow keys', () => {
+    const previous = vi.fn();
+    const next = vi.fn();
+    render(
+      <ImageLightbox
+        images={[images[0]!]}
+        index={0}
+        label="Banner"
+        onClose={() => {}}
+        step={{
+          previous: { label: 'Previous event: A', go: previous },
+          next: { label: 'Next event: B', go: next },
+        }}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Next event: B' }));
+    expect(next).toHaveBeenCalledTimes(1);
+    fireEvent.keyDown(panel(), { key: 'ArrowLeft' });
+    expect(previous).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows only the step that exists', () => {
+    render(
+      <ImageLightbox
+        images={[images[0]!]}
+        index={0}
+        label="Banner"
+        onClose={() => {}}
+        step={{
+          previous: null,
+          next: { label: 'Next event: B', go: () => {} },
+        }}
+      />,
+    );
+    expect(screen.queryByTestId('lightbox-step-previous')).toBeNull();
+    expect(screen.getByTestId('lightbox-step-next')).toBeInTheDocument();
+  });
 });

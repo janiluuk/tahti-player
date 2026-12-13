@@ -16,15 +16,25 @@ type State = {
   items: EventBrowseItem[] | null;
   /** Which way the last previous/next move went, for the slide-in. */
   arrival: { eventId: string; direction: EventBrowseDirection } | null;
+  /** The event whose banner is open full screen; it follows previous /
+   * next so the viewer stays open while browsing. */
+  viewerEventId: string | null;
   remember: (items: EventBrowseItem[] | null) => void;
   arrive: (eventId: string, direction: EventBrowseDirection) => void;
+  setViewerEventId: (eventId: string | null) => void;
 };
 
 export const useEventBrowseStore = create<State>((set) => ({
   items: null,
   arrival: null,
+  viewerEventId: null,
   remember: (items) => set({ items }),
-  arrive: (eventId, direction) => set({ arrival: { eventId, direction } }),
+  arrive: (eventId, direction) =>
+    set((state) => ({
+      arrival: { eventId, direction },
+      viewerEventId: state.viewerEventId ? eventId : null,
+    })),
+  setViewerEventId: (viewerEventId) => set({ viewerEventId }),
 }));
 
 /** Previous and next event around `eventId` in `items`; null when the event

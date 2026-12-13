@@ -5,11 +5,13 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   ExternalLinkIcon,
+  GlobeIcon,
   MapPinIcon,
   PencilIcon,
   RssIcon,
   TicketIcon,
 } from 'lucide-react';
+import { useEffect } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
@@ -53,7 +55,7 @@ import { useImageShape } from '../hooks/useImageShape';
 import { cn } from '../lib/cn';
 import { eventSourceLabel, eventSourceSite } from '../lib/eventSource';
 import { facebookEventUrl } from '../lib/facebookEvent';
-import { formatScheduleWindow } from '../lib/scheduleTime';
+import { formatEventWhen } from '../lib/scheduleTime';
 import { apiResult, useSnapshotFetch } from '../lib/useSnapshotFetch';
 import { useAuthStore } from '../stores/authStore';
 import {
@@ -174,7 +176,7 @@ function EventFacts({ event }: { event: CalendarEvent }) {
           dateTime={event.startAt}
           className={cn('text-foreground', cancelled && 'line-through')}
         >
-          {formatScheduleWindow(event.startAt, event.endAt)}
+          {formatEventWhen(event.startAt, event.endAt)}
         </time>
         {localTime && event.timezone ? (
           <span data-testid="event-local-time">
@@ -221,9 +223,10 @@ function EventFacts({ event }: { event: CalendarEvent }) {
       {sourceLink ? (
         <ExternalLink
           href={sourceLink}
-          className="text-primary-strong w-fit"
+          className="text-primary-strong inline-flex w-fit items-center gap-1.5"
           data-testid="event-source-link"
         >
+          <GlobeIcon size={15} aria-hidden className="shrink-0" />
           {sourceSite
             ? t('eventSource.openOn', { site: sourceSite })
             : t('eventSource.organiserPage')}
@@ -247,6 +250,16 @@ export function EventView({ eventId }: { eventId: string }) {
     apiResult(await fetchPublicEvent(eventId)),
   );
   const { neighbours, go, swipeHandlers } = useEventBrowse(eventId);
+  useEffect(
+    () => () => {
+      const { viewerEventId, setViewerEventId } =
+        useEventBrowseStore.getState();
+      if (viewerEventId === eventId) {
+        setViewerEventId(null);
+      }
+    },
+    [eventId],
+  );
   const bannerShape = useImageShape(event?.imageUrl);
   const arrival = useEventBrowseStore((state) =>
     state.arrival?.eventId === eventId ? state.arrival.direction : null,
@@ -355,6 +368,28 @@ export function EventView({ eventId }: { eventId: string }) {
           shape={bannerShape}
           className={portrait ? 'lg:col-start-2 lg:row-start-1' : undefined}
           footer={portrait ? undefined : <EventFacts event={event} />}
+          step={
+            neighbours
+              ? {
+                  previous: neighbours.previous
+                    ? {
+                        label: t('eventPage.previousEvent', {
+                          title: neighbours.previous.title,
+                        }),
+                        go: () => go('previous'),
+                      }
+                    : null,
+                  next: neighbours.next
+                    ? {
+                        label: t('eventPage.nextEvent', {
+                          title: neighbours.next.title,
+                        }),
+                        go: () => go('next'),
+                      }
+                    : null,
+                }
+              : undefined
+          }
         >
           {neighbours ? (
             <EventBrowseNav neighbours={neighbours} onGo={go} overlay />
@@ -417,13 +452,16 @@ export function EventView({ eventId }: { eventId: string }) {
           >
             <div className="flex flex-wrap items-center gap-3 text-sm">
               {event.status !== 'CANCELLED' ? (
-                <ExternalLink
-                  href={googleCalendarUrl(event)}
-                  className="text-primary-strong inline-flex items-center gap-1.5"
-                >
-                  <CalendarPlusIcon size={15} aria-hidden />
-                  {t('events.addToCalendar')}
-                </ExternalLink>
+                <Tooltip content={t('events.addToCalendar')}>
+                  <ExternalLink
+                    href={googleCalendarUrl(event)}
+                    aria-label={t('events.addToCalendar')}
+                    data-testid="event-add-to-calendar"
+                    className="border-border text-primary-strong hover:bg-background-secondary size-9 justify-center rounded-md border-2 no-underline"
+                  >
+                    <CalendarPlusIcon size={17} aria-hidden />
+                  </ExternalLink>
+                </Tooltip>
               ) : null}
               {sourceLabel ? null : (
                 <ExternalLink

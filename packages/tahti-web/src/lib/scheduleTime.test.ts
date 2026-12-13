@@ -1,6 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { formatScheduleWindow } from './scheduleTime';
+import {
+  formatEventWhen,
+  formatScheduleWindow,
+  humanScheduleDay,
+} from './scheduleTime';
 
 describe('formatScheduleWindow', () => {
   afterEach(() => {
@@ -62,5 +66,42 @@ describe('formatScheduleWindow', () => {
         'Mars/Base',
       ),
     ).not.toThrow();
+  });
+});
+
+describe('humanScheduleDay', () => {
+  const now = new Date('2026-11-03T08:00:00.000Z');
+  const zone = 'Europe/Helsinki';
+
+  it('says Today for a start later the same day', () => {
+    expect(humanScheduleDay('2026-11-03T16:00:00.000Z', now, zone)).toBe(
+      'Today',
+    );
+  });
+
+  it('says Tomorrow for a start the next day', () => {
+    expect(humanScheduleDay('2026-11-04T13:00:00.000Z', now, zone)).toBe(
+      'Tomorrow',
+    );
+  });
+
+  it('names the weekday for a start two days out but within 48 hours', () => {
+    expect(humanScheduleDay('2026-11-05T06:00:00.000Z', now, zone)).toBe(
+      'Thursday',
+    );
+  });
+
+  it('keeps the date for a start 48 hours or more away', () => {
+    expect(humanScheduleDay('2026-11-05T09:00:00.000Z', now, zone)).toBeNull();
+  });
+
+  it('keeps the date for a start on an earlier day', () => {
+    expect(humanScheduleDay('2026-11-02T16:00:00.000Z', now, zone)).toBeNull();
+  });
+
+  it('puts the clock after the humanized day', () => {
+    expect(
+      formatEventWhen('2026-11-03T16:00:00.000Z', null, now, zone),
+    ).toMatch(/^Today 18[:.]00$/);
   });
 });

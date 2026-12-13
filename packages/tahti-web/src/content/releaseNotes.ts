@@ -46,6 +46,10 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Events starting within two days say Today 18:00 or Tomorrow 15:00, so you see at a glance how soon they are.',
+          'The full-screen event banner keeps its previous and next arrows, so you can flip through events without closing it.',
+          'The event page is tidier: Add to calendar is a single calendar button, and the link to the event’s own page has an icon like the other details.',
+          'Tahti Radio plays 17 more mellow, guitar-led instrumental and chill-out tracks, so the rotation repeats far less often.',
           'Co-op is calmer: the correction request and motion draft forms open from a button, and Needs your attention shows its counts as pills.',
           'Co-op sub-pages such as Suggest an idea, Discussions and the guide use the full page width and the same back arrow as the rest of the app.',
           'In Finnish, the tracks tab and sort action now say kappaleet instead of äänet.',
