@@ -245,9 +245,7 @@ export function formatListeningDuration(ms: number): string {
 }
 
 export function formatHour(hour: number): string {
-  return new Date(2000, 0, 1, hour).toLocaleTimeString(dateLocaleTag(), {
-    hour: 'numeric',
-  });
+  return `${String(hour).padStart(2, '0')}:00`;
 }
 
 export function weekdayLabelsShort(): string[] {

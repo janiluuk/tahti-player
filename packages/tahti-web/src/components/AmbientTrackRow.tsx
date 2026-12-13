@@ -20,7 +20,7 @@ import {
 import { cn } from '../lib/cn';
 import { dateLocaleTag } from '../lib/locale';
 import { formatDuration } from '../lib/playableToTrack';
-import { relativeDate } from '../lib/relativeDate';
+import { numericDateTime, relativeDate } from '../lib/relativeDate';
 import { useDominantColor } from '../lib/useDominantColor';
 import { webT } from '../lib/webT';
 
@@ -149,7 +149,7 @@ function TrackStats({
         <ClockIcon size={iconSize} aria-hidden />
         <time
           dateTime={stats.releaseDate}
-          title={new Date(stats.releaseDate).toLocaleString(dateLocaleTag())}
+          title={numericDateTime(stats.releaseDate)}
         >
           {relativeDate(stats.releaseDate)}
         </time>

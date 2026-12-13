@@ -28,7 +28,7 @@ import {
   PageLoading,
 } from '../../../../components/PageStates';
 import { StudioPanel } from '../../../../components/StudioPanel';
-import { dateLocaleTag } from '../../../../lib/locale';
+import { numericDateTime } from '../../../../lib/relativeDate';
 import { ModerationTabs } from '../ModerationTabs';
 
 function statusBadge(
@@ -270,14 +270,14 @@ export function SupportTab() {
                           : ''
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-2">
+                      <div className="flex flex-col gap-1">
                         <span
                           className="line-clamp-2 min-w-0 font-medium break-words"
                           title={ticket.subject}
                         >
                           {ticket.subject}
                         </span>
-                        <span className="flex shrink-0 items-center gap-1.5">
+                        <span className="flex flex-wrap items-center gap-1.5">
                           {ticket.awaitingReply ? (
                             <Badge variant="pill" color="red">
                               {t('admin:supportTab.needsReply')}
@@ -376,8 +376,7 @@ export function SupportTab() {
                       key={n.id}
                       className="text-foreground-secondary py-1 text-center text-xs"
                     >
-                      {n.body} ·{' '}
-                      {new Date(n.createdAt).toLocaleString(dateLocaleTag())}
+                      {n.body} · {numericDateTime(n.createdAt)}
                     </p>
                   ) : (
                     <div
@@ -386,7 +385,7 @@ export function SupportTab() {
                     >
                       <div className="text-foreground-secondary text-[10px]">
                         {n.authorDisplayName ?? 'Board'} ·{' '}
-                        {new Date(n.createdAt).toLocaleString(dateLocaleTag())}
+                        {numericDateTime(n.createdAt)}
                       </div>
                       {n.body}
                     </div>

@@ -38,7 +38,7 @@ export const ListeningClock: FC<ListeningClockProps> = ({
   return (
     <div
       data-testid="listening-clock"
-      className={cn('flex items-center gap-8', className)}
+      className={cn('flex flex-wrap items-center gap-x-8 gap-y-4', className)}
       {...props}
     >
       <div className="shrink-0" onMouseLeave={() => setHovered(null)}>

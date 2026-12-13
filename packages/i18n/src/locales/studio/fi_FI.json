@@ -3823,7 +3823,8 @@
     "add": "Lisää"
   },
   "trackInsights30j": {
-    "listeners": "{{n}} kuulijaa"
+    "listeners_one": "{{n}} kuulija",
+    "listeners_other": "{{n}} kuulijaa"
   },
   "collectionMenu30j": {
     "deleted": "{{kind}} poistettu."

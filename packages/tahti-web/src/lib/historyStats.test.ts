@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { HistoryEntry } from '../stores/libraryStore';
 import {
   dailyListeningMs,
+  formatHour,
   monthLabelsShort,
   weekdayLabelsShort,
 } from './historyStats';
@@ -65,5 +66,13 @@ describe('calendar labels', () => {
     } finally {
       await applyLocale('en_US');
     }
+  });
+});
+
+describe('formatHour', () => {
+  it('writes the hour in 24-hour time like the clock face', () => {
+    expect(formatHour(0)).toBe('00:00');
+    expect(formatHour(9)).toBe('09:00');
+    expect(formatHour(23)).toBe('23:00');
   });
 });

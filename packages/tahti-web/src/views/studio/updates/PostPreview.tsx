@@ -1,7 +1,7 @@
 import { Button, ImageReveal } from '@tahti-player/ui';
 
 import { PostLink } from '../../../components/PostLink';
-import { dateLocaleTag } from '../../../lib/locale';
+import { numericDateTime } from '../../../lib/relativeDate';
 import { studioT } from '../../../lib/webT';
 
 export function PostPreview({
@@ -27,7 +27,7 @@ export function PostPreview({
         <h3 className="text-lg font-semibold">{title || 'Untitled'}</h3>
         {publishAt && (
           <p className="text-foreground-secondary mt-1 text-xs">
-            {new Date(publishAt).toLocaleString(dateLocaleTag())}
+            {numericDateTime(publishAt)}
           </p>
         )}
       </div>

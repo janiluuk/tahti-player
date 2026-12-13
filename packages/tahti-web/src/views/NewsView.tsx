@@ -17,7 +17,7 @@ import { HistoryBackButton } from '../components/HistoryBackButton';
 import { PageEmpty, PageError, PageLoading } from '../components/PageStates';
 import { PlatformNewsDialog } from '../components/PlatformNewsDialog';
 import { humanizePastDate } from '../lib/humanizeDate';
-import { dateLocaleTag } from '../lib/locale';
+import { numericDateTime } from '../lib/relativeDate';
 import { apiResult, useSnapshotFetch } from '../lib/useSnapshotFetch';
 import { webT } from '../lib/webT';
 
@@ -73,7 +73,7 @@ function NewsEntry({
           <CalendarDaysIcon size={14} aria-hidden />
           <time
             dateTime={entry.publishedAt}
-            title={new Date(entry.publishedAt).toLocaleString(dateLocaleTag())}
+            title={numericDateTime(entry.publishedAt)}
           >
             {humanizePastDate(entry.publishedAt)}
           </time>

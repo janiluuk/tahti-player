@@ -92,7 +92,7 @@ function MinioCard({ backend }: { backend: MinioBackendUsage }) {
   return (
     <StudioPanel>
       <div
-        className="flex flex-col gap-3"
+        className="@container flex flex-col gap-3"
         data-testid={`storage-backend-${backend.id}`}
       >
         <div className="flex items-center gap-2">
@@ -110,7 +110,7 @@ function MinioCard({ backend }: { backend: MinioBackendUsage }) {
           </p>
         ) : (
           <>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 @xl:grid-cols-4">
               <StatTile
                 label={t('admin:storageBackends.used')}
                 value={formatBytes(backend.usedBytes)}
@@ -205,7 +205,10 @@ function R2Card({ r2 }: { r2: R2Usage }) {
   const served = r2.days.reduce((total, day) => total + day.servedBytes, 0);
   return (
     <StudioPanel>
-      <div className="flex flex-col gap-3" data-testid="storage-backend-r2">
+      <div
+        className="@container flex flex-col gap-3"
+        data-testid="storage-backend-r2"
+      >
         <div className="flex items-center gap-2">
           <CloudIcon size={18} aria-hidden className="text-primary-strong" />
           <h3 className="font-display text-base font-bold">Cloudflare R2</h3>
@@ -220,7 +223,7 @@ function R2Card({ r2 }: { r2: R2Usage }) {
           </p>
         ) : (
           <>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 @xl:grid-cols-4">
               <StatTile
                 label={t('admin:storageBackends.used')}
                 value={formatBytes(r2.usedBytes)}

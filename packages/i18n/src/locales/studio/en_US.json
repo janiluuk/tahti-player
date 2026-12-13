@@ -3823,7 +3823,8 @@
     "add": "Add"
   },
   "trackInsights30j": {
-    "listeners": "{{n}} listeners"
+    "listeners_one": "{{n}} listener",
+    "listeners_other": "{{n}} listeners"
   },
   "collectionMenu30j": {
     "deleted": "{{kind}} deleted."
