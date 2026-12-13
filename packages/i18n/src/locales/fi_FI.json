@@ -1876,14 +1876,6 @@
       "ledgerLoadError": "Kirjanpitoa ei voitu ladata",
       "latestLedger": "Viimeisimmät kirjaukset"
     },
-    "governancePublic": {
-      "noClosedMotions": "Suljettuja neuvoa-antavia esityksiä ei ole vielä julkaistu.",
-      "historyLoadError": "Hallinnon historiaa ei voitu ladata",
-      "historyRefreshError": "Hallinnon historiaa ei voitu päivittää",
-      "historyLoading": "Ladataan hallinnon historiaa…",
-      "closed": "Suljettu",
-      "closedMotions": "Suljetut esitykset"
-    },
     "settingsBody": {
       "loading": "Ladataan…",
       "account": {
@@ -2829,78 +2821,6 @@
       "channelDesignHint": "Otsikon tyyli, värimaailma ja visualisoinnin näkyvyys asetetaan kohdassa",
       "channelDesignLink": "Studio → Kanava → Ulkoasu"
     },
-    "transparencyPage": {
-      "category": "Luokka",
-      "amount": "Summa",
-      "publishedAs": "Julkaistu nimellä",
-      "state": "Tila",
-      "when": "Milloin",
-      "description": "Kuvaus",
-      "transparency": "Avoimuus",
-      "governance": "Hallinto",
-      "yearToDate": "Vuoden alusta",
-      "runningSurplus": "Kertynyt ylijäämä",
-      "monthsFinalized": "Päätetyt kuukaudet",
-      "categories": "Luokat",
-      "grants": "Apurahat",
-      "total": "Yhteensä",
-      "count": "Määrä",
-      "disbursed": "Maksettu",
-      "methodologyLink": "Miten nämä tiedot kirjataan ja julkaistaan →",
-      "historyLink": "Tehdyt hallintopäätökset →",
-      "resolutionsLink": "Hallituksen päätökset →"
-    },
-    "governanceLabels": {
-      "typeGeneral": "Yhdistyksen kokous",
-      "typeExtraordinary": "Ylimääräinen yhdistyksen kokous",
-      "typeBoard": "Hallituksen kokous",
-      "stateDraft": "Luonnos",
-      "stateScheduled": "Aikataulutettu",
-      "stateHeld": "Pidetty",
-      "stateMinutesDraft": "Pöytäkirja luonnoksena",
-      "stateApproved": "Pöytäkirja hyväksytty",
-      "stateCancelled": "Peruttu",
-      "voteYes": "Kyllä",
-      "voteNo": "Ei",
-      "voteAbstain": "Tyhjä",
-      "dateNotListed": "Päivää ei ilmoitettu",
-      "quorumMet": "päätösvaltainen",
-      "quorumNotMet": "ei päätösvaltainen",
-      "presentOf": "{{present}}/{{eligible}} paikalla",
-      "yourVote": "Äänesi:",
-      "voteRecorded": "kirjattu",
-      "votesCantChange": "· ääntä ei voi muuttaa",
-      "votedChoice": "Äänestit: {{choice}}.",
-      "tallyChoice": "{{choice}} {{count}}",
-      "membersVoted": "{{votes}}/{{eligible}} jäsentä äänesti",
-      "tallyAtClose": " · tulos julkaistaan suljettaessa",
-      "percentFor": " · {{percent}} % puolesta",
-      "motionStateDraft": "Luonnos",
-      "motionStateOpen": "Avoinna",
-      "motionStateClosed": "Suljettu",
-      "motionStateCancelled": "Peruttu",
-      "attendancePresent": "Paikalla",
-      "attendanceAbsent": "Poissa",
-      "attendanceExcused": "Estynyt"
-    },
-    "meetingDetail": {
-      "signInWithACooperative": "Kirjaudu osuuskunnan jäsentilillä nähdäksesi kokousten pöytäkirjat.",
-      "meetingNotFound": "Kokousta ei löytynyt.",
-      "scheduled": "Ajankohta",
-      "location": "Paikka",
-      "joinRemotely": "Osallistu etänä",
-      "noticePublished": "Kokouskutsu julkaistu",
-      "minutes": "Pöytäkirja",
-      "approved": "Hyväksytty",
-      "download": "Lataa",
-      "quorum": "Päätösvaltaisuus",
-      "present": "Läsnä",
-      "attendanceRecorded": "Läsnäolo kirjattu",
-      "governance": "Hallinto",
-      "overview": "Yleiskatsaus",
-      "quorumAttendance": "Päätösvaltaisuus ja läsnäolo",
-      "agenda": "Esityslista"
-    },
     "providerSetImport": {
       "checkingFileSizes": "Tarkistetaan tiedostokokoja…",
       "theSetFitsButLeaves": "Setti mahtuu, mutta levylle jää vähän tilaa.",
@@ -3535,19 +3455,6 @@
       "dragToReorder": "Raahaa järjestääksesi",
       "removeFromPage": "Poista sivulta"
     },
-    "motionProposer": {
-      "changingTheTextClearsThe": "Tekstin muuttaminen poistaa sen saamat kannatukset, koska ne koskivat vanhaa muotoilua.",
-      "saveDraft": "Tallenna luonnos",
-      "cancel": "Peruuta",
-      "youProposedThisDraft": "Teit tämän luonnoksen.",
-      "withdrawDraft": "Peru luonnos",
-      "draftTitle": "Luonnoksen otsikko",
-      "draftText": "Luonnoksen teksti",
-      "editDraft": "Muokkaa luonnosta",
-      "withdrawThisMotion": "Perutaanko tämä aloite?",
-      "theDraftItsDiscussionAnd": "Luonnos, sen keskustelu ja kannatukset poistetaan. Tätä ei voi perua.",
-      "withdraw": "Peru"
-    },
     "themeEditor": {
       "discard": "Hylkää",
       "save": "Tallenna",
@@ -3792,14 +3699,6 @@
       "remove": "Poista",
       "close": "Sulje"
     },
-    "candidacy": {
-      "withdrawMyCandidacy": "Peru ehdokkuuteni",
-      "cancel": "Peruuta",
-      "standForElection": "Asetu ehdolle",
-      "whyYouAreStandingOptional": "Miksi asetut ehdolle (valinnainen)",
-      "withdrawYourCandidacy": "Perutaanko ehdokkuutesi?",
-      "withdraw": "Peru"
-    },
     "randomGenres": {
       "randomTrackGenres": "Satunnaisen kappaleen tyylilajit",
       "pickTheGenresToDraw": "Valitse tyylilajit, joista arvotaan. Kaikki tyylilajit tyhjentää muut.",
@@ -3891,26 +3790,6 @@
       "postText": "Julkaisun teksti",
       "save": "Tallenna",
       "tahtiForgetsTheSavedSign": "Tahti unohtaa tallennetun kirjautumisen ja lopettaa julkaisemisen sinne."
-    },
-    "transparencyMethodology": {
-      "tahtiRyIsAFinnish": "Tahti ry on suomalainen rekisteröity voittoa tavoittelematon yhdistys (Y-tunnus 3368171-8). Kaikki tulot ja menot kirjataan ja julkaistaan täällä kuukausittain hallituksen hyväksynnän jälkeen. Tiedot ovat lopullisia, kun kuukausi on merkitty ”vahvistetuksi”.",
-      "theGoalIsRadicalTransparency": "Tavoitteena on radikaali läpinäkyvyys: kuka tahansa jäsen tai kiinnostunut voi tarkistaa, että yhdistys toimii omakustannushintaan, ylijäämä palautetaan artisteille eikä piilomaksuja ole.",
-      "download": "Lataus",
-      "fanSubscription": "Fanitilaus",
-      "passiveStreamingHlsPlaybackDoes": "Passiivinen suoratoisto (HLS-toisto) ei tuota sitoutumisyksiköitä. Näin botit tai silmukkasoitot eivät voi pelata järjestelmää.",
-      "theTreasurerManuallyEntersInfrastructure": "Rahastonhoitaja kirjaa infrastruktuurilaskut, palkat ja muut kulut käsin ylläpitopaneelissa. Kaikki kirjaukset tallentuvat auditointilokiin.",
-      "allEndpointsReturnJsonAnd": "Kaikki rajapinnat palauttavat JSONia ja ovat CORS-avoimia kolmansien osapuolten käyttöön.",
-      "platformStatus": "Alustan tila",
-      "transparencyMethodology": "Läpinäkyvyyden menetelmät",
-      "transparency": "Läpinäkyvyys",
-      "principles": "Periaatteet",
-      "revenueCategories": "Tuloluokat",
-      "costCategories": "Kululuokat",
-      "disbursements": "Maksatukset",
-      "howSurplusIsCalculated": "Miten ylijäämä lasketaan",
-      "engagementUnitsGrantFormula": "Sitoutumisyksiköt (apurahakaava)",
-      "dataPipeline": "Tietoputki",
-      "publicApi": "Julkinen rajapinta"
     },
     "listeningPartyHero": {
       "startsIn": "Alkaa",
@@ -4103,13 +3982,6 @@
       "reason": "Syy",
       "detailsOptional": "Lisätiedot (valinnainen)"
     },
-    "motionCorrection": {
-      "correctTheResult": "Korjaa tulos",
-      "addCorrection": "Lisää korjaus",
-      "cancel": "Peruuta",
-      "whatIsBeingCorrected": "Mitä korjataan",
-      "correctTheCountToo": "Korjaa myös ääniluku"
-    },
     "channelSetup": {
       "designYourChannel": "Suunnittele kanavasi",
       "chooseTheLookForYour": "Valitse uuden kanavasi ulkoasu. Voit hioa sitä myöhemmin julkiselta kanavasivulta.",
@@ -4211,12 +4083,6 @@
       "change": "Vaihda",
       "removeImage": "Poista kuva",
       "thisCanTBeUndone": "Tätä ei voi perua täältä. Sinun on ladattava uusi kuva tilalle."
-    },
-    "motionCirculateControl": {
-      "circulateForSeconds": "Lähetä kannatettavaksi",
-      "circulateThisDraft": "Lähetetäänkö luonnos kannatettavaksi?",
-      "everyMemberGetsANotice": "Jokainen jäsen saa ilmoituksen, jossa pyydetään lukemaan luonnos ja kannattamaan sitä. Luonnos lähetetään vain kerran.",
-      "circulate": "Lähetä"
     },
     "desktopUpdatesRow": {
       "restartToFinish": "Käynnistä uudelleen viimeistelläksesi",
@@ -4348,22 +4214,6 @@
     "imageUrlForm": {
       "imageUrl": "Kuvan osoite",
       "aDirectLinkToA": "Suora linkki JPEG-, PNG- tai WebP-kuvaan. Tahti tallentaa siitä oman kopion."
-    },
-    "motionMeetingLinkControl": {
-      "saveMeeting": "Tallenna kokous",
-      "cancel": "Peruuta",
-      "meeting": "Kokous"
-    },
-    "motionCertificatePanel": {
-      "corrected": "Korjattu",
-      "resultCertificate": "Tulostodistus",
-      "corrections": "Korjaukset"
-    },
-    "motionAgendaItemControl": {
-      "saveAgendaItem": "Tallenna asiakohta",
-      "cancel": "Peruuta",
-      "agendaItem": "Asiakohta",
-      "noAgendaItems": "Kokouksella ei ole vielä esityslistan kohtia. Lisää ne kohdassa Hallinta → Hallinto → Vuosikokous."
     },
     "genrePicker": {
       "genres": "Tyylilajit",
@@ -4542,19 +4392,6 @@
       "removeThisTrackFromThe": "Poistetaanko tämä kappale kirjastosta?",
       "remove": "Poista"
     },
-    "correctionsPanel": {
-      "sent": "Lähetetty",
-      "withdrawRequest": "Peru pyyntö",
-      "somethingWrongInYourMember": "Onko jäsentiedoissasi tai julkaistussa tietueessa jotain väärin? Kerro hallitukselle, mikä on väärin ja mikä sen pitäisi olla. Näet vastauksen täällä.",
-      "sentTheBoardWillAnswer": "Lähetetty. Hallitus vastaa täällä.",
-      "yourRequests": "Pyyntösi",
-      "withdrawThisRequest": "Perutaanko tämä pyyntö?",
-      "theBoardWillNotAnswer": "Hallitus ei vastaa siihen. Se jää listaasi perutuksi merkittynä.",
-      "withdraw": "Peru",
-      "requestACorrection": "Pyydä korjausta",
-      "whatNeedsCorrecting": "Mitä pitää korjata",
-      "whatIsWrongAndWhat": "Mikä on väärin ja mikä sen pitäisi olla?"
-    },
     "radioBrowserDirectoryCard": {
       "activateTheAddOnTo": "Ota lisäosa käyttöön ladataksesi Radio Browserin ja käytä sitten näitä välilehtiä asemien hakuun, tallentamiseen ja käyttöönottoon.",
       "yourStations": "Omat asemasi",
@@ -4613,18 +4450,6 @@
       "alwaysIncluded": "Aina mukana — samat jutut kuin Discoverissa ja /news-sivulla",
       "name": "Nimi",
       "rssOrAtomUrl": "RSS- tai Atom-osoite"
-    },
-    "associationPanel": {
-      "auditors": "Tilintarkastajat",
-      "theAssociation": "Yhdistys",
-      "loading": "Ladataan…",
-      "name": "Nimi",
-      "businessId": "Y-tunnus",
-      "registerNumber": "Rekisterinumero",
-      "domicile": "Kotipaikka",
-      "postalAddress": "Postiosoite",
-      "contact": "Yhteystiedot",
-      "website": "Verkkosivusto"
     },
     "multicastSection": {
       "label": "Nimi",
@@ -4715,14 +4540,6 @@
       "replaceRotation": "Korvaa rotaatio",
       "loadingPlaylist": "Ladataan soittolistaa…"
     },
-    "studioGovernanceView": {
-      "replyingFollowsATopicSo": "Vastaaminen seuraa aihetta, joten uusista vastauksista tulee ilmoitus; mykistä se, jos haluat seurata ilman ilmoituksia. Voit poistaa oman vastauksesi, kun aihe on auki. Keskustelu ei ole äänestys: päätökset tehdään aloitteilla.",
-      "advisoryDiscussionsAndVotesCollect": "Neuvoa-antavat keskustelut ja äänestykset keräävät jäsenten näkemyksiä. Ne ovat selvästi erillään yhdistystä sitovista päätöksistä.",
-      "doNotTreatAnAdvisory": "Älä pidä neuvoa-antavaa tulosta virallisena vuosikokouksen äänestyksenä. Viralliset tiedot julkaistaan, kun yhdistyksen äänioikeus-, päätösvaltaisuus-, äänestys-, pöytäkirja- ja tulossäännöt ovat voimassa.",
-      "whereGovernanceLives": "Missä hallinto tapahtuu",
-      "discussions": "Keskustelut",
-      "advisoryConsultationAndOfficialVotes": "Neuvoa-antava kuuleminen ja viralliset äänestykset"
-    },
     "studioGate": {
       "logIn": "Kirjaudu sisään",
       "createYourChannel": "Luo kanavasi",
@@ -4807,15 +4624,6 @@
       "postText": "Julkaisun teksti",
       "tahtiForgetsTheSavedCredentials": "Tahti unohtaa tallennetut tunnukset ja lopettaa julkaisemisen sinne."
     },
-    "transparencyGrantYearView": {
-      "publishedAs": "Julkaistu nimellä",
-      "amount": "Summa",
-      "state": "Tila",
-      "transparency": "Läpinäkyvyys",
-      "total": "Yhteensä",
-      "grants": "Apurahat",
-      "disbursed": "Maksettu"
-    },
     "governanceMembersView": {
       "signIn": "Kirjaudu sisään",
       "clearSearch": "Tyhjennä haku",
@@ -4830,15 +4638,6 @@
       "favorites": "Suosikit",
       "likedTracks": "Tykätyt kappaleet",
       "likedDjSets": "Tykätyt DJ-setit"
-    },
-    "motionDiscussion": {
-      "remove": "Poista",
-      "commentRemoved": "Kommentti poistettu.",
-      "post": "Julkaise",
-      "loading": "Ladataan…",
-      "addAComment": "Lisää kommentti",
-      "addAComment2": "Lisää kommentti…",
-      "removeThisComment": "Poistetaanko tämä kommentti?"
     },
     "directoryArtistsBrowser": {
       "artistType": "Artistityyppi",
@@ -4933,19 +4732,6 @@
       "openInProEditor": "Avaa Pro Editorissa",
       "nowPlayingOptions": "Nyt soi -valinnat"
     },
-    "motionCard": {
-      "saveChanges": "Tallenna muutokset",
-      "cancel": "Peruuta",
-      "motionTitle": "Aloitteen otsikko",
-      "motionDescription": "Aloitteen kuvaus",
-      "votingCloses": "Äänestys päättyy"
-    },
-    "electionsPanel": {
-      "youAreStanding": "Olet ehdolla",
-      "elected": "Valittu",
-      "boardElections": "Hallitusvaalit",
-      "loadingElections": "Ladataan vaaleja…"
-    },
     "globalSearch": {
       "discover": "Löydä",
       "radio": "Radio",
@@ -4974,12 +4760,6 @@
       "newPlaylist": "Uusi soittolista",
       "playlistName": "Soittolistan nimi"
     },
-    "transparencyResolutionsView": {
-      "voted": "Äänestetty",
-      "boardResolutions": "Hallituksen päätökset",
-      "transparency": "Läpinäkyvyys",
-      "year": "Vuosi"
-    },
     "smartLinkView": {
       "playAll": "Soita kaikki",
       "listenOn": "Kuuntele palvelussa",
@@ -4997,12 +4777,6 @@
       "backToTheChannel": "Takaisin kanavalle",
       "chatSettings": "Keskustelun asetukset",
       "stopModerating": "Lopeta moderointi"
-    },
-    "governanceMotionDetailView": {
-      "signInWithACooperative": "Kirjaudu osuuskunnan jäsentilillä nähdäksesi tämän aloitteen.",
-      "logIn": "Kirjaudu sisään",
-      "manageMembership": "Hallitse jäsenyyttä",
-      "governance": "Hallinto"
     },
     "feedView": {
       "logIn": "Kirjaudu sisään",
@@ -5062,11 +4836,6 @@
       "peopleWhoCanNoLonger": "Henkilöt, jotka eivät voi enää kirjoittaa tähän keskusteluun. Anna porttikielto Viimeisimmät viestit -kohdan viestin Porttikielto-toiminnolla.",
       "liftBan": "Poista porttikielto"
     },
-    "annualReportsPanel": {
-      "approved": "Hyväksytty",
-      "annualReports": "Vuosikertomukset",
-      "loadingAnnualReports": "Ladataan vuosikertomuksia…"
-    },
     "savePresetDialog": {
       "savePreset": "Tallenna esiasetus",
       "saveTheCurrentLookUnder": "Tallenna nykyinen ulkoasu nimellä, jotta voit palata siihen myöhemmin.",
@@ -5097,10 +4866,6 @@
     "membershipInvoices": {
       "invoices": "Laskut",
       "loading": "Ladataan…"
-    },
-    "currentBoardPanel": {
-      "board": "Hallitus",
-      "loadingTheBoard": "Ladataan hallitusta…"
     },
     "fanSubOrderBreakdown": {
       "everyFanSubOrderSplits": "Jokainen fanitilaus jakautuu samalla tavalla: Stripen käsittely, 2 %:n toimintamaksu ja loput sinulle.",
@@ -5199,20 +4964,6 @@
     },
     "trackAccessGate": {
       "signInToListen": "Kirjaudu sisään kuunnellaksesi"
-    },
-    "transparencyMethodologyView": {
-      "monthlyMembershipFeesFromArtist": "Artistijäsenten kuukausittaiset jäsenmaksut (Artist- ja Studio-tasot). Kirjataan onnistuneen Stripe-veloituksen yhteydessä.",
-      "distributionHandlingFeesChargedTo": "Artisteilta perittävät jakelun käsittelymaksut Revelator/DSP-toimituksista (8 € julkaisulta; Studio-tason tileihin sisältyy tietty määrä julkaisuja vuodessa). Läpikulkukustannus kirjataan erikseen.",
-      "grantsReceivedFromPublicOr": "Julkisilta tai yksityisiltä tahoilta saadut avustukset (esim. Taiteen edistämiskeskus).",
-      "voluntaryDonationsFromSupporters": "Tukijoiden vapaaehtoiset lahjoitukset.",
-      "serversBandwidthColocationDomainRegistrations": "Palvelimet, kaistanleveys, konesalitila, verkkotunnukset, TLS-varmenteet ja pilvipalvelut. Pääosin omaa laitteistoa Helsingissä.",
-      "revelatorApiCostPassedDirectly": "Revelatorin API-kustannus siirretään suoraan artisteille. Tahti ry:lle nollasummainen.",
-      "paymentProcessingFeesStripeSubscriptions": "Maksujen käsittelymaksut (Stripe), tilaukset, ohjelmistolisenssit ja toimistotarvikkeet.",
-      "boardCompensationAndAnyPaid": "Hallituksen palkkiot ja mahdolliset palkatut asiantuntijaroolit. Julkaistaan yhteissummana, ei koskaan henkilökohtaisesti.",
-      "annualStatutoryAuditAndAccounting": "Lakisääteinen vuotuinen tilintarkastus ja kirjanpitopalkkiot. Yhdistyslaki edellyttää vuosittaista tilintarkastusta tiettyjen rajojen ylittyessä.",
-      "legalAdviceTranslationAdHoc": "Oikeudellinen neuvonta, käännökset ja tilapäinen konsultointi.",
-      "annualArtistGrantsPaidTo": "Jäsenkanaville maksettavat vuotuiset artistiavustukset. Lasketaan 1. maaliskuuta edelliseltä kalenterivuodelta. Kaava: (kanavan sitoutumisyksiköt / kaikki kelpoiset yksiköt) × avustuspotti. 10 %:n toimintavaraus pidätetään ennen potin laskemista.",
-      "movementsToOrFromThe": "Siirrot toimintavararahastoon tai sieltä pois. Varauksen yläraja on kuuden kuukauden keskimääräiset toimintakulut; ylärajan ylittävä osa palautetaan vuotuiseen avustuspottiin sen sijaan, että se pidätettäisiin."
     },
     "onboardingView": {
       "profile": "Profiili",
@@ -5540,15 +5291,6 @@
       "posterScrollWallWebgl": "Vierivä julisteseinä (WebGL)",
       "shatterCarouselWebgl": "Särkyvä karuselli (WebGL)"
     },
-    "governanceNav": {
-      "overview": "Yleiskatsaus",
-      "annualReports": "Vuosikertomukset",
-      "grants": "Avustukset",
-      "agm": "Vuosikokous",
-      "board": "Hallitus",
-      "discussions": "Keskustelut",
-      "records": "Asiakirjat"
-    },
     "trackSort": {
       "defaultOrder": "Oletusjärjestys",
       "titleAZ": "Nimi A–Ö",
@@ -5556,13 +5298,6 @@
       "newestRelease": "Uusin julkaisu",
       "shortestFirst": "Lyhyin ensin",
       "longestFirst": "Pisin ensin"
-    },
-    "governanceView": {
-      "discussions": "Keskustelut",
-      "featureRequests": "Ominaisuustoiveet",
-      "closedDecisions": "Tehdyt päätökset",
-      "transparencyLedger": "Läpinäkyvyyskirjanpito",
-      "governanceHelp": "Hallinnon ohjeet"
     },
     "featureRequestsTabMore": {
       "open": "Avoin",
@@ -5599,11 +5334,6 @@
       "illegalContent": "Laiton sisältö",
       "other": "Muu",
       "impersonation": "Esiintyy minuna tai toisena artistina"
-    },
-    "correctionsQueuePanelMore": {
-      "accepted": "Hyväksytty",
-      "rejected": "Hylätty",
-      "withdrawn": "Peruttu"
     },
     "nowPlayingOverlayPresets": {
       "coverThumbnailWithStackedTitle": "Kansikuva ja päällekkäin nimi ja artisti, vasemmalla alhaalla.",
@@ -5667,11 +5397,6 @@
       "revealTitleInFolder": "Näytä kansiossa: {{title}}",
       "removeTitleFromLibrary": "Poista kirjastosta: {{title}}"
     },
-    "transparencyViewLabels": {
-      "ytdYear": "Vuoden alusta {{year}}",
-      "spendingYearByCategory": "Menot {{year}} luokittain",
-      "grantsYear": "Avustukset {{year}}"
-    },
     "timelineReactionBarLabels": {
       "reactAtClock": "Reagoi kohdassa {{clock}}",
       "addEmoticonAtClock": "Lisää {{emoticon}} kohtaan {{clock}}",
@@ -5692,11 +5417,6 @@
     },
     "listenerWidgetEmbedLabels": {
       "removeLabel": "Poista: {{label}}"
-    },
-    "transparencyGrantYearViewLabels": {
-      "grantReportYear": "Avustusraportti {{year}}",
-      "couldNotLoadTheYear": "Vuoden {{year}} avustusraporttia ei voitu ladata",
-      "noGrantReportIsAvailable": "Vuodelle {{year}} ei ole avustusraporttia."
     },
     "tracklistEditorLabels": {
       "removeTitle": "Poista: {{title}}",
@@ -5741,10 +5461,6 @@
       "likeTitle": "Tykkää: {{title}}",
       "commentsOnTitle": "Kommentit: {{title}}",
       "repostTitle": "Jaa uudelleen: {{title}}"
-    },
-    "transparencyResolutionsViewLabels": {
-      "noPublishedResolutionsForYear": "Vuodelta {{year}} ei ole julkaistuja päätöksiä.",
-      "resolutionsYear": "Päätökset {{year}}"
     },
     "subscribeViewLabels": {
       "subscribeToNameTahti": "Tilaa: {{name}} · Tahti",
@@ -5881,15 +5597,6 @@
     "listeningPartyLinerNotesLabels": {
       "creditsForTitle": "Tekijätiedot: {{title}}"
     },
-    "meetingAgendaItemsLabels": {
-      "recordsUnderTitle": "Asiakirjat: {{title}}"
-    },
-    "electionsPanelLabels": {
-      "candidatesInTitle": "Ehdokkaat: {{title}}"
-    },
-    "candidacyControlLabels": {
-      "youWillNoLongerStand": "Et ole enää ehdolla vaalissa ”{{title}}”. Voit asettua uudelleen ehdolle, kun ehdokasasettelu on auki."
-    },
     "widgetCardLabels": {
       "configureTitle": "Määritä: {{title}}"
     },
@@ -5981,32 +5688,6 @@
       "comments_one": "{{count}} kommentti",
       "comments_other": "{{count}} kommenttia"
     },
-    "governanceViewText": {
-      "retry": "Yritä uudelleen",
-      "signInWithACooperative": "Kirjaudu osuuskunnan jäsentilillä äänestääksesi.",
-      "logIn": "Kirjaudu sisään",
-      "manageMembership": "Hallinnoi jäsenyyttä",
-      "viewAllMotions": "Näytä kaikki aloitteet",
-      "advisoryProposalsForBoardReview": "Neuvoa-antavat ehdotukset hallituksen käsiteltäviksi",
-      "membersCanSubmitAdvisoryProposals": "Jäsenet voivat jättää neuvoa-antavia ehdotuksia hallituksen käsiteltäviksi. Luonnokset eivät ole äänestyksiä ennen kuin hallitus avaa ne.",
-      "needsYourAttention": "Vaatii huomiotasi",
-      "topTopics": "Suosituimmat aiheet",
-      "publishedMeetings": "Julkaistut kokoukset",
-      "publishedDocuments": "Julkaistut asiakirjat",
-      "quarterlyReviews": "Neljännesvuosikatsaukset",
-      "memberDirectory": "Jäsenluettelo",
-      "submitAMotionDraft": "Lähetä aloiteluonnos",
-      "aboutMotionDrafts": "Tietoa aloiteluonnoksista",
-      "motionTitle": "Aloitteen otsikko",
-      "explainTheProposal": "Perustele ehdotus",
-      "governance": "Hallinto"
-    },
-    "governanceStatChipsText": {
-      "openMotions": "Avoimet aloitteet",
-      "topics": "Aiheet",
-      "meetings": "Kokoukset",
-      "documents": "Asiakirjat"
-    },
     "backdropUploadButtonText": {
       "wideJpegPngOrWebp": "Leveä JPEG, PNG tai WebP. Latautuu heti valinnan jälkeen."
     },
@@ -6036,10 +5717,6 @@
     "nativeTrackColumnsText": {
       "missing": "Puuttuu",
       "originalFileIsMissing": "Alkuperäinen tiedosto puuttuu"
-    },
-    "latestDiscussionsPanelText": {
-      "allDiscussions": "Kaikki keskustelut",
-      "latestDiscussions": "Uusimmat keskustelut"
     },
     "channelStagePlayerText": {
       "openChat": "Avaa chat"
@@ -6117,9 +5794,6 @@
     },
     "everyNthInputText": {
       "everyNth": "Joka N:s"
-    },
-    "publicGovernanceHistoryViewText": {
-      "governanceHistory": "Hallintohistoria"
     },
     "tahtiLogoText": {
       "tahtiHome": "Tahdin etusivu"
@@ -6206,15 +5880,6 @@
       "hideHelp": "Piilota ohje",
       "sectionHelp": "Osion ohje"
     },
-    "meetingConflictsText": {
-      "conflictsOfInterest": "Eturistiriidat"
-    },
-    "meetingAgendaItemsText": {
-      "loadingTheAgenda": "Ladataan esityslistaa…"
-    },
-    "electionsPanelText": {
-      "decided": "Ratkaistu"
-    },
     "followListDialogText": {
       "showMore": "Näytä lisää"
     },
@@ -6286,17 +5951,11 @@
     "rightRailHeaderActionsFields": {
       "pageComments": "Sivun kommentit"
     },
-    "motionCardFields": {
-      "expired": "Vanhentunut"
-    },
     "venueDetailViewFields": {
       "capacity": "Kapasiteetti"
     },
     "artistRepostsText": {
       "reposts": "Uudelleenjaot"
-    },
-    "motionMeetingLinkControlFields": {
-      "noMeeting": "Ei kokousta"
     },
     "recordedAtVenuePickerFields": {
       "noVenue": "Ei tapahtumapaikkaa"
@@ -6309,9 +5968,6 @@
     },
     "duplicatesDialogFields": {
       "theAudioFileOnDisk": "Levyllä olevaan äänitiedostoon ei koskettu."
-    },
-    "motionAgendaItemControlFields": {
-      "noAgendaItem": "Ei esityslistan kohtaa"
     },
     "artistCreditsText": {
       "credits": "Tekijät"
@@ -6514,9 +6170,6 @@
     "skipToContentText": {
       "skipToContent": "Siirry sisältöön"
     },
-    "motionSecondersText": {
-      "secondedBy": "Kannattajat"
-    },
     "currentFanSubscriptionCardText": {
       "manageSubscription": "Hallitse tilausta",
       "subscribedTo": "Olet tilaaja: {{tier}}",
@@ -6713,45 +6366,11 @@
       "sending": "Lähetetään…",
       "resendVerificationEmail": "Lähetä vahvistusviesti uudelleen"
     },
-    "associationPanelStates": {
-      "auditor": "Tilintarkastaja",
-      "operationsInspector": "Toiminnantarkastaja"
-    },
-    "candidacyControlStates": {
-      "sending": "Lähetetään…",
-      "standInThisElection": "Asetu ehdolle tässä vaalissa"
-    },
-    "correctionsPanelStates": {
-      "sending": "Lähetetään…",
-      "sendToTheBoard": "Lähetä hallitukselle"
-    },
-    "meetingConflictsStates": {
-      "steppedOutOfTheDecision": "Jääväsi itsensä päätöksestä",
-      "tookPart": "Osallistui"
-    },
-    "motionAgendaItemControlStates": {
-      "changeAgendaItem": "Vaihda asialistan kohta",
-      "chooseAgendaItem": "Valitse asialistan kohta"
-    },
-    "motionCardStates": {
-      "votingOpened": "Äänestys avattu.",
-      "motionClosedAndResultPublished": "Esitys suljettu ja tulos julkaistu.",
-      "openVoting": "Avaa äänestys",
-      "closePublishResult": "Sulje ja julkaise tulos"
-    },
-    "motionCertificatePanelStates": {
-      "matchesTheRecord": "Vastaa pöytäkirjaa",
-      "doesNotMatchTheRecord": "Ei vastaa pöytäkirjaa"
-    },
     "motionDiscussionStates": {
       "hideDiscussion": "Piilota keskustelu",
       "discussion": "Keskustelu",
       "itIsReplacedByComment": "Sen tilalla näkyy kaikille jäsenille \"Kommentti poistettu.\", ja poisto kirjataan lokiin.",
       "itIsReplacedByComment2": "Sen tilalla näkyy kaikille jäsenille \"Kommentti poistettu.\"."
-    },
-    "motionMeetingLinkControlStates": {
-      "changeMeeting": "Vaihda kokous",
-      "putOnAMeeting": "Lisää kokoukseen"
     },
     "discussionTopicViewStates": {
       "posting": "Lähetetään…",
@@ -6778,20 +6397,6 @@
       "postIdea": "Lähetä idea",
       "hideDiscussion": "Piilota keskustelu",
       "discussion": "Keskustelu"
-    },
-    "governanceMeetingDetailViewStates": {
-      "met": "Täyttyi",
-      "notMet": "Ei täyttynyt"
-    },
-    "governanceMembersViewStates": {
-      "noMemberDirectoryIsPublished": "Jäsenluetteloa ei ole vielä julkaistu.",
-      "noMembersMatchThisSearch": "Haulla ei löydy jäseniä."
-    },
-    "governanceViewStates": {
-      "submitting": "Lähetetään…",
-      "submitDraft": "Lähetä luonnos",
-      "loading": "Ladataan…",
-      "loadMoreMotions": "Lataa lisää esityksiä"
     },
     "localLibraryAnalysisStates": {
       "analyzeLibrary": "Analysoi kirjasto",
@@ -7386,13 +6991,6 @@
       "opening": "Avataan…",
       "paymentMethodAndReceipts": "Maksutapa ja kuitit"
     },
-    "motionSecondControl": {
-      "secondedBy_one": "Kannattajia {{count}} jäsen",
-      "secondedBy_other": "Kannattajia {{count}} jäsentä",
-      "noSecondsYet": "Ei vielä kannattajia. Kannatus pyytää hallitusta viemään esityksen äänestykseen.",
-      "withdraw": "Peru kannatukseni",
-      "second": "Kannata esitystä"
-    },
     "localPlaylistsSharedStates": {
       "fileMissing": "Alkuperäinen tiedosto puuttuu",
       "notInLibrary": "Kappale ei ole enää kirjastossasi",
@@ -7954,9 +7552,6 @@
     "playlistNameDialogLeftovers": {
       "couldNotSave": "Tallennus epäonnistui."
     },
-    "governanceMeetingDetailViewLeftovers": {
-      "couldNotLoadMeetings": "Kokouksia ei voitu ladata."
-    },
     "batch54": {
       "unsubscribeInvalid": "Tämä perumislinkki on virheellinen tai se on jo käytetty.",
       "couldNotReachTahti": "Tahtea ei tavoitettu. Yritä uudelleen.",
@@ -8127,12 +7722,6 @@
     "listenerWidgetsSectionText": {
       "internetRadio": "Nettiradio"
     },
-    "governanceGuide": {
-      "documentsTitle": "Asiakirjat",
-      "guideTitle": "Hallinnon opas",
-      "whereItLives": "Jäsenet avaavat Osuuskunnan sivupalkista: siellä ovat aloitteet, keskustelut, aiheet ja osuuskunnan asiakirjat. Hallitus työskentelee lisäksi kohdassa Admin → Osuuskunta, jossa ovat hallinnon osa-alueet ja vuosikokous.",
-      "discussionsBody": "Hallitus avaa keskusteluaiheita, joissa jäsenet voivat pohtia asiaa ennen kuin mitään päätetään. Avaa ne kohdasta Osuuskunta → Keskustelut; jokainen jäsen saa ilmoituksen, kun aihe avataan."
-    },
     "studioMoneyText": {
       "movedAudience": "Yleisö",
       "movedMoney": "Raha",
@@ -8158,49 +7747,6 @@
       "replyCount_other": "{{count}} vastausta",
       "edited": "(muokattu)",
       "theReplyBy": "käyttäjän {{author}} vastaus"
-    },
-    "latestDiscussionsPanelBatch30": {
-      "replyCount_one": "{{count}} vastaus",
-      "replyCount_other": "{{count}} vastausta",
-      "newCount_one": "{{count}} uusi",
-      "newCount_other": "{{count}} uutta"
-    },
-    "motionDiscussionBatch30": {
-      "commentRemoved": "Kommentti poistettu.",
-      "commentPosted": "Kommentti lähetetty.",
-      "member": "Jäsen"
-    },
-    "governanceViewBatch30": {
-      "couldNotLoadMoreMotions": "Lisää aloitteita ei voitu ladata: {{reason}}",
-      "motionsGated": "Aloitteet ovat vain Tahti ry:n aktiivisille jäsenille. Olet kirjautunut käyttäjänä @{{username}}.",
-      "openMotionsNeedVote_one": "{{count}} avoin aloite odottaa vielä ääntäsi.",
-      "openMotionsNeedVote_other": "{{count}} avointa aloitetta odottaa vielä ääntäsi.",
-      "openMotionCount_one": "{{count}} avoin aloite",
-      "openMotionCount_other": "{{count}} avointa aloitetta",
-      "topicsNotVotedCount_one": "{{count}} aihe, jota et ole äänestänyt",
-      "topicsNotVotedCount_other": "{{count}} aihetta, joita et ole äänestänyt",
-      "voteCount_one": "{{count}} ääni",
-      "voteCount_other": "{{count}} ääntä",
-      "viewAllTopics": "Näytä kaikki aiheet →",
-      "version": "versio {{version}}",
-      "quarterlyReview": "Q{{quarter}} {{year}} ominaisuuspyyntöjen katsaus",
-      "preparedBy": "Laatija: {{name}}",
-      "board": "Hallitus",
-      "viewFullDirectory": "Näytä koko jäsenluettelo →",
-      "draftSubmitted": "Aloiteluonnos lähetetty hallituksen käsiteltäväksi.",
-      "needYourVote_one": "{{count}} odottaa ääntäsi",
-      "needYourVote_other": "{{count}} odottaa ääntäsi"
-    },
-    "governanceMeetingDetailViewBatch30": {
-      "meeting": "Kokous",
-      "notYetPublished": "Ei vielä julkaistu",
-      "uploadedPendingApproval": "Ladattu, odottaa hyväksyntää",
-      "notYetUploaded": "Ei vielä ladattu",
-      "notYetDetermined": "Ei vielä selvillä",
-      "required_one": "vaaditaan {{count}}",
-      "required_other": "vaaditaan {{count}}",
-      "ofEligible_one": "/ {{count}} äänioikeutettua",
-      "ofEligible_other": "/ {{count}} äänioikeutettua"
     },
     "tagSearchViewBatch30": {
       "search": "Haku",
@@ -8818,11 +8364,6 @@
       "toBookSlot": "varataksesi ajan Tahti Radiosta.",
       "cancelDescription": "Tämä poistaa varauksesi {{date}} klo {{time}}. Tätä ei voi perua."
     },
-    "publicGovernanceHistoryViewBatch33": {
-      "backToGovernance": "← Hallinto",
-      "proposedByClosed": "Ehdottaja: {{name}} · Suljettu",
-      "voteTally": "KYLLÄ {{yes}} · EI {{no}} · TYHJÄ {{abstain}}"
-    },
     "myVenuesViewBatch33": {
       "noMatch": "Mikään tapahtumapaikka ei vastaa hakua ”{{query}}”"
     },
@@ -8913,41 +8454,6 @@
       "liftBanOn": "Poista porttikielto: {{name}}",
       "canPostAgain": "{{name}} voi taas kirjoittaa."
     },
-    "motionCirculateControlBatch34": {
-      "circulatedOn": "Lähetetty jäsenille kannatettavaksi",
-      "sentToMembers_one": "Lähetetty {{count}} jäsenelle.",
-      "sentToMembers_other": "Lähetetty {{count}} jäsenelle."
-    },
-    "motionCardBatch34": {
-      "stateDraft": "LUONNOS",
-      "advisoryFavored": "Neuvoa-antava tulos: jäsenet kannattivat vaihtoehtoa {{choice}}",
-      "advisoryNoMajority": "Neuvoa-antava tulos: ei enemmistöä",
-      "votedWithMajority": "{{result}}. Äänestit enemmistön kanssa.",
-      "votedWithMinority": "{{result}}. Äänestit vähemmistön kanssa.",
-      "proposedBy": "Esittäjä: {{name}}",
-      "motion": "Esitys",
-      "votes_one": ", {{count}} ääni",
-      "votes_other": ", {{count}} ääntä",
-      "comments_one": ", {{count}} kommentti",
-      "comments_other": ", {{count}} kommenttia",
-      "motionUpdated": "Esitys päivitetty.",
-      "votingOpensOn": "Äänestys avautuu {{date}} kiertoajan jälkeen (sääntöjen 9 §).",
-      "votingOpensAfterCirculation": "Äänestys avautuu kiertoajan jälkeen (sääntöjen 9 §)."
-    },
-    "electionsPanelBatch34": {
-      "cancelledWithReason": "Peruttu: {{reason}}",
-      "cancelled": "Peruttu",
-      "nominationsOpenUntil": "Ehdokasasettelu päättyy",
-      "nominationsOpen": "Ehdokasasettelu auki",
-      "nominationsClosed": "Ehdokasasettelu päättynyt, odottaa kokousta",
-      "seats_one": "{{count}} paikka",
-      "seats_other": "{{count}} paikkaa"
-    },
-    "annualReportsPanelBatch34": {
-      "filedWithRegister": "· toimitettu rekisteriin",
-      "corrected": "· korjattu",
-      "annualReportYear": "Vuosikertomus {{year}}"
-    },
     "libraryRootsBlockBatch34": {
       "rescan": "Skannaa uudelleen",
       "trackCount_one": "{{count}} kappale",
@@ -8986,10 +8492,6 @@
       "filters": "Suodattimet",
       "filtersActiveLabel": "Suodattimet ({{n}} käytössä)",
       "filtersCount": "Suodattimet ({{n}})"
-    },
-    "governanceCorrectionsBatch34": {
-      "subjectMemberRegister": "Omat jäsenrekisteritietoni",
-      "subjectGovernanceRecord": "Hallinnon asiakirja"
     },
     "messagesApiBatch34": {
       "recipientUnavailable": "Tämä tili ei ole enää käytettävissä"
@@ -9129,24 +8631,12 @@
       "linkOut": "Avautuu tahti.liveen",
       "mockOnly": "Vain esikatselu"
     },
-    "motionMeetingNoteBatch35": {
-      "takenUpAt": "Käsitelty kokouksessa",
-      "agendaItem": "esityslistan kohta {{position}}: {{title}}"
-    },
     "channelVizPackLabelBatch35": {
       "thisShowUses": "Tämä lähetys käyttää visualisointia {{pack}}"
     },
     "collectionContributionBatch35": {
       "addedByUser": "Lisännyt @{{username}}",
       "addedBy": "Lisännyt"
-    },
-    "governanceBoardBatch35": {
-      "roleChair": "Puheenjohtaja",
-      "roleViceChair": "Varapuheenjohtaja",
-      "roleSecretary": "Sihteeri",
-      "roleTreasurer": "Rahastonhoitaja",
-      "roleMember": "Hallituksen jäsen",
-      "roleDeputy": "Varajäsen"
     },
     "localLibraryBrowseBatch35": {
       "artistGroups": "Artistilista",
@@ -9261,11 +8751,6 @@
       "searchTahti": "Hae Tahdista",
       "queueEmpty": "Jono on tyhjä",
       "queueEmptyHint": "Hae Tahti-kappale ja lisää se jonoon."
-    },
-    "correctionsPanelBatch35": {
-      "waitingForTheBoard": "Odottaa hallitusta",
-      "boardsAnswer": "Hallituksen vastaus: {{note}}",
-      "sayWhatIsWrong": "Kerro, mikä on väärin ja mikä sen pitäisi olla."
     },
     "themeEditorBatch35": {
       "red": "Punainen",
@@ -9397,29 +8882,12 @@
       "setToast": "Salasana asetettu. Voit nyt kirjautua myös sähköpostiosoitteellasi.",
       "disconnectHint": "Aseta ensin salasana, jotta voit irrottaa ainoan kirjautumistapasi."
     },
-    "governanceMotionDetail": {
-      "membersOnly": "Aloitteet ovat vain Tahti ry:n aktiivijäsenille. Kirjautuneena: @{{username}}."
-    },
     "usernameAvailabilityHint": {
       "invalid": "Käyttäjänimessä on oltava 2–32 kirjainta, numeroa, - tai _.",
       "yourHandle": "Käyttäjänimesi: {{username}}",
       "free": "{{username}} on vapaana.",
       "taken": "{{username}} on varattu.",
       "try": "Kokeile"
-    },
-    "transparencyMethodologyText": {
-      "surplus": "Ylijäämä = kokonaistulot − kokonaiskulut (palkat ja asiantuntijapalvelut mukaan lukien). Avustusten maksut ja rahastosiirrot eivät ole kuluja, vaan ylijäämän kohdentamista. Kojelaudan juokseva ylijäämä on vain tulot miinus kulut; siitä ei vielä vähennetä suunniteltuja avustusmaksuja.",
-      "engagementIntro": "Avustukset jaetaan suhteessa {{units}}, ei passiivisiin kuuntelutunteihin. Sitoutumisyksikkö on painotettu mittari, joka palkitsee kuuntelijan sitoutumisen:",
-      "engagementUnits": "sitoutumisyksiköihin",
-      "downloadUnit": "ilmaisesta kappaleesta = 1 yksikkö (kuuntelija sitoutui tarpeeksi ladatakseen)",
-      "fanSubscriptionUnit": "= engagement_euros × kerroin (fani maksoi oikeaa rahaa)",
-      "pipelineStripe": "Stripen webhookit luovat automaattisesti `REVENUE_SUBSCRIPTION`-merkinnät.",
-      "pipelineRollup": "Kunkin kuun ensimmäisenä päivänä taustatyö koostaa edellisen kuukauden valmiiksi `MonthlyRollup`-riviksi. Rahastonhoitaja merkitsee sen lopulliseksi hallituksen tarkastuksen jälkeen.",
-      "pipelineApi": "Kaikki tiedot ovat heti saatavilla julkisen, vain luku -rajapinnan kautta osoitteessa `/api/v1/transparency/`.",
-      "apiMonthly": "— kaikki valmiit kuukausikoosteet annetulta vuodelta",
-      "apiYtd": "— kuluvan vuoden juoksevat summat",
-      "apiCategories": "— luokkien kuvaukset",
-      "footer": "Tahti ry — Y-tunnus 3368171-8 — Helsinki, Suomi."
     },
     "linkPage": {
       "openProfile": "Avaa profiili",
@@ -9961,11 +9429,6 @@
       "coverOf": "Kansikuva: {{name}}",
       "editedFileSays": "Muokattu · tiedostossa {{value}}",
       "empty": "(tyhjä)"
-    },
-    "motionDraftSaved": {
-      "saved": "Luonnos tallennettu.",
-      "clearedOne": "Luonnos tallennettu. Sen yksi kannatus poistettiin, koska se tuki vanhaa tekstiä.",
-      "clearedMany": "Luonnos tallennettu. Sen {{count}} kannatusta poistettiin, koska ne tukivat vanhaa tekstiä."
     },
     "trackAnalysisErrors": {
       "bpmWhole": "BPM:n on oltava kokonaisluku.",

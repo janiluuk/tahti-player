@@ -1,37 +1,37 @@
 import type { TFunction } from '@tahti-player/i18n';
 
 const MEETING_TYPE_KEYS = {
-  GENERAL: 'governanceLabels.typeGeneral',
-  EXTRAORDINARY_GENERAL: 'governanceLabels.typeExtraordinary',
-  BOARD: 'governanceLabels.typeBoard',
+  GENERAL: 'governance:governanceLabels.typeGeneral',
+  EXTRAORDINARY_GENERAL: 'governance:governanceLabels.typeExtraordinary',
+  BOARD: 'governance:governanceLabels.typeBoard',
 } as const;
 
 const MEETING_STATE_KEYS = {
-  DRAFT: 'governanceLabels.stateDraft',
-  SCHEDULED: 'governanceLabels.stateScheduled',
-  HELD: 'governanceLabels.stateHeld',
-  MINUTES_DRAFT: 'governanceLabels.stateMinutesDraft',
-  APPROVED: 'governanceLabels.stateApproved',
-  CANCELLED: 'governanceLabels.stateCancelled',
+  DRAFT: 'governance:governanceLabels.stateDraft',
+  SCHEDULED: 'governance:governanceLabels.stateScheduled',
+  HELD: 'governance:governanceLabels.stateHeld',
+  MINUTES_DRAFT: 'governance:governanceLabels.stateMinutesDraft',
+  APPROVED: 'governance:governanceLabels.stateApproved',
+  CANCELLED: 'governance:governanceLabels.stateCancelled',
 } as const;
 
 const VOTE_CHOICE_KEYS = {
-  YES: 'governanceLabels.voteYes',
-  NO: 'governanceLabels.voteNo',
-  ABSTAIN: 'governanceLabels.voteAbstain',
+  YES: 'governance:governanceLabels.voteYes',
+  NO: 'governance:governanceLabels.voteNo',
+  ABSTAIN: 'governance:governanceLabels.voteAbstain',
 } as const;
 
 const MOTION_STATE_KEYS = {
-  DRAFT: 'governanceLabels.motionStateDraft',
-  OPEN: 'governanceLabels.motionStateOpen',
-  CLOSED: 'governanceLabels.motionStateClosed',
-  CANCELLED: 'governanceLabels.motionStateCancelled',
+  DRAFT: 'governance:governanceLabels.motionStateDraft',
+  OPEN: 'governance:governanceLabels.motionStateOpen',
+  CLOSED: 'governance:governanceLabels.motionStateClosed',
+  CANCELLED: 'governance:governanceLabels.motionStateCancelled',
 } as const;
 
 const ATTENDANCE_STATUS_KEYS = {
-  PRESENT: 'governanceLabels.attendancePresent',
-  ABSENT: 'governanceLabels.attendanceAbsent',
-  EXCUSED: 'governanceLabels.attendanceExcused',
+  PRESENT: 'governance:governanceLabels.attendancePresent',
+  ABSENT: 'governance:governanceLabels.attendanceAbsent',
+  EXCUSED: 'governance:governanceLabels.attendanceExcused',
 } as const;
 
 function sentenceCase(value: string): string {
@@ -39,30 +39,29 @@ function sentenceCase(value: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
-export function meetingTypeLabel(type: string, t: TFunction<'web'>): string {
+type GovernanceT = TFunction<readonly ['web', 'governance']>;
+
+export function meetingTypeLabel(type: string, t: GovernanceT): string {
   const key = MEETING_TYPE_KEYS[type as keyof typeof MEETING_TYPE_KEYS];
   return key ? t(key) : sentenceCase(type);
 }
 
-export function meetingStateLabel(state: string, t: TFunction<'web'>): string {
+export function meetingStateLabel(state: string, t: GovernanceT): string {
   const key = MEETING_STATE_KEYS[state as keyof typeof MEETING_STATE_KEYS];
   return key ? t(key) : sentenceCase(state);
 }
 
-export function voteChoiceLabel(choice: string, t: TFunction<'web'>): string {
+export function voteChoiceLabel(choice: string, t: GovernanceT): string {
   const key = VOTE_CHOICE_KEYS[choice as keyof typeof VOTE_CHOICE_KEYS];
   return key ? t(key) : sentenceCase(choice);
 }
 
-export function motionStateLabel(state: string, t: TFunction<'web'>): string {
+export function motionStateLabel(state: string, t: GovernanceT): string {
   const key = MOTION_STATE_KEYS[state as keyof typeof MOTION_STATE_KEYS];
   return key ? t(key) : sentenceCase(state);
 }
 
-export function attendanceStatusLabel(
-  status: string,
-  t: TFunction<'web'>,
-): string {
+export function attendanceStatusLabel(status: string, t: GovernanceT): string {
   const key =
     ATTENDANCE_STATUS_KEYS[status as keyof typeof ATTENDANCE_STATUS_KEYS];
   return key ? t(key) : sentenceCase(status);

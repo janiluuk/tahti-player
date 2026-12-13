@@ -3,7 +3,7 @@ import type { ContributionLine } from '@tahti-web/api/collection-contribution';
 import type { TahtiPlayable } from '@tahti-web/api/types';
 import { CollectionContribution } from '@tahti-web/components/CollectionContribution';
 import { PlayableTrackTable } from '@tahti-web/components/PlayableTrackTable';
-import { expect, fn, within } from 'storybook/test';
+import { expect, fireEvent, fn, within } from 'storybook/test';
 
 import { withMockAuth, withTahtiRouter } from './_lib/decorators';
 
@@ -119,5 +119,19 @@ export const WithContributions: Story = {
     ).toHaveAttribute('href', '/u/kaamos-mod');
     await expect(lines[1]).toHaveTextContent('“Owner note only”');
     await expect(lines[1]).not.toHaveTextContent('Added by');
+  },
+};
+
+export const RightClickContextMenu: Story = {
+  args: {
+    items,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+    const rows = await canvas.findAllByTestId('track-row');
+    fireEvent.contextMenu(rows[0]!, { clientX: 160, clientY: 120 });
+    await expect(await body.findByText('Play now')).toBeVisible();
+    await expect(body.getByText('Add to queue')).toBeVisible();
   },
 };

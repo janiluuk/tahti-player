@@ -29,20 +29,31 @@ const PlayableTrackContextMenuContent = lazy(() =>
 export function PlayableTrackContextMenu({
   track,
   children,
+  open,
+  onOpenChange,
+  align,
 }: {
   track: Track;
   children: ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  align?: 'start' | 'center' | 'end';
 }) {
   useTrackLikes();
-  const [activated, setActivated] = useState(() => Boolean(loadedContent));
+  const [activated, setActivated] = useState(
+    () => Boolean(loadedContent) || Boolean(open),
+  );
   const [openOnMount, setOpenOnMount] = useState(false);
 
-  if (activated) {
+  if (activated || open) {
     return (
       <Suspense fallback={<span className="inline-flex">{children}</span>}>
         <PlayableTrackContextMenuContent
           track={track}
-          defaultOpen={openOnMount}
+          defaultOpen={open === undefined ? openOnMount : undefined}
+          open={open}
+          onOpenChange={onOpenChange}
+          align={align}
         >
           {children}
         </PlayableTrackContextMenuContent>

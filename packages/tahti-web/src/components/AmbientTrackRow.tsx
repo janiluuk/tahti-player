@@ -5,7 +5,14 @@ import {
   HeartIcon,
   MessageCircleIcon,
 } from 'lucide-react';
-import { memo, useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  memo,
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
@@ -287,6 +294,7 @@ export type AmbientTrackRowProps = {
   /** Shift+click on the artwork's play control queues instead of playing. */
   onQueue?: () => void;
   onSeek?: (fraction: number) => void;
+  onContextMenu?: (event: MouseEvent<HTMLElement>) => void;
   /** Listener-facing extras (like / add / download) — not Studio tooling. */
   actions?: ReactNode;
   /** A status pill (e.g. Processing / Private) shown beside the title. */
@@ -327,6 +335,7 @@ function AmbientTrackRowView({
   onPlay,
   onQueue,
   onSeek,
+  onContextMenu,
   actions,
   media,
   className,
@@ -363,6 +372,7 @@ function AmbientTrackRowView({
       ref={rowRef}
       data-testid="ambient-track-row"
       data-density={density}
+      onContextMenu={onContextMenu}
       className={cn(
         MEDIA_ROW_GROUP,
         'border-border/40 bg-background-secondary text-foreground flex w-full min-w-0 flex-nowrap items-center rounded-lg border',

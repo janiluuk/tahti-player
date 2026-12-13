@@ -4,12 +4,16 @@ import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 
 import { i18n, useTranslation } from '@tahti-player/i18n';
-import { Button, FilterBar } from '@tahti-player/ui';
+import {
+  Button,
+  FilterBar,
+  shouldHandleTrackContextMenu,
+} from '@tahti-player/ui';
 
 import type { TahtiPlayable } from '../api/types';
 import { useRowPeaks } from '../hooks/useRowPeaks';
 import { useTrackLikes } from '../hooks/useTrackLikes';
-import { formatDuration } from '../lib/playableToTrack';
+import { formatDuration, playableToTrack } from '../lib/playableToTrack';
 import { soundIdFromPlayableId } from '../lib/soundId';
 import { titleWithoutArtist } from '../lib/titleWithoutArtist';
 import { downloadTrackFromRow } from '../lib/trackDownload';
@@ -34,6 +38,10 @@ import {
   playQueueFavoriteActions,
 } from './MediaIconActions';
 import { PageLoading } from './PageStates';
+import {
+  PlayableTrackContextMenu,
+  PlayableTrackResolverContext,
+} from './PlayableTrackContextMenu';
 import { TrackSortButton } from './TrackSortButton';
 
 // The table pulls @tanstack/table-core into whichever chunk imports it; lazy
@@ -150,6 +158,11 @@ export function PlayableAmbientTrackList({
     soundId: string;
     title: string;
   } | null>(null);
+  const [contextMenu, setContextMenu] = useState<{
+    item: TahtiPlayable;
+    x: number;
+    y: number;
+  } | null>(null);
   const userId = useAuthStore((s) => s.user?.id ?? null);
   const likedIds = useSoundLikesStore((s) => s.liked);
   const likeCounts = useSoundLikesStore((s) => s.counts);
@@ -262,6 +275,17 @@ export function PlayableAmbientTrackList({
             play(item, { enqueueRest: rest });
           },
           onQueue: () => enqueue(item),
+          onContextMenu: (event) => {
+            if (!shouldHandleTrackContextMenu(event)) {
+              return;
+            }
+            event.preventDefault();
+            setContextMenu({
+              item,
+              x: event.clientX,
+              y: event.clientY,
+            });
+          },
           actions: (
             <MediaIconActions
               actions={playQueueFavoriteActions({
@@ -498,6 +522,33 @@ export function PlayableAmbientTrackList({
           trackTitle={playlistTarget.title}
           onClose={() => setPlaylistTarget(null)}
         />
+      ) : null}
+      {contextMenu ? (
+        <PlayableTrackResolverContext.Provider value={() => contextMenu.item}>
+          <PlayableTrackContextMenu
+            key={`${contextMenu.item.id}-${contextMenu.x}-${contextMenu.y}`}
+            track={playableToTrack(contextMenu.item)}
+            open
+            onOpenChange={(open) => {
+              if (!open) {
+                setContextMenu(null);
+              }
+            }}
+            align="start"
+          >
+            <span
+              aria-hidden
+              style={{
+                position: 'fixed',
+                left: contextMenu.x,
+                top: contextMenu.y,
+                width: 0,
+                height: 0,
+                pointerEvents: 'none',
+              }}
+            />
+          </PlayableTrackContextMenu>
+        </PlayableTrackResolverContext.Provider>
       ) : null}
     </>
   );

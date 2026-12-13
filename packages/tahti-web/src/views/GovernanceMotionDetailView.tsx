@@ -20,7 +20,7 @@ import { useAuthStore } from '../stores/authStore';
 import { useSettingsModalStore } from '../stores/settingsModalStore';
 
 export function GovernanceMotionDetailView({ id }: { id: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const user = useAuthStore((s) => s.user);
   const isBoard = hasAccountRole(user, 'BOARD');
   const [motion, setMotion] = useState<GovernanceMotionDetail | null>(null);
@@ -66,7 +66,7 @@ export function GovernanceMotionDetailView({ id }: { id: string }) {
     <div className="flex w-full flex-col gap-4">
       <PageBackLink
         to="/governance"
-        label={t('governanceMotionDetailView.governance')}
+        label={t('governance:governanceMotionDetailView.governance')}
       />
       <ViewShell
         title={motion?.title ?? 'Motion'}
@@ -78,14 +78,16 @@ export function GovernanceMotionDetailView({ id }: { id: string }) {
         {!user && (
           <Box variant="secondary" className="flex flex-col gap-3">
             <p className="text-sm">
-              {t('governanceMotionDetailView.signInWithACooperative')}
+              {t(
+                'governance:governanceMotionDetailView.signInWithACooperative',
+              )}
             </p>
             <Button
               size="sm"
               className="w-fit"
               onClick={() => useAuthModalStore.getState().open('login')}
             >
-              {t('governanceMotionDetailView.logIn')}
+              {t('governance:governanceMotionDetailView.logIn')}
             </Button>
           </Box>
         )}
@@ -95,7 +97,7 @@ export function GovernanceMotionDetailView({ id }: { id: string }) {
         {user && !loading && forbidden && (
           <Box variant="secondary" className="flex flex-col gap-3">
             <p className="text-sm">
-              {t('governanceMotionDetail.membersOnly', {
+              {t('governance:governanceMotionDetail.membersOnly', {
                 username: user.username,
               })}
             </p>
@@ -105,7 +107,7 @@ export function GovernanceMotionDetailView({ id }: { id: string }) {
               className="w-fit"
               onClick={() => useSettingsModalStore.getState().open('account')}
             >
-              {t('governanceMotionDetailView.manageMembership')}
+              {t('governance:governanceMotionDetailView.manageMembership')}
             </Button>
           </Box>
         )}

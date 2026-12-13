@@ -20,10 +20,12 @@ export type GovernanceCorrection = {
 
 export const CORRECTION_SUBJECT_LABEL_KEYS: Record<
   CorrectionSubject,
-  ParseKeys<'web'>
+  ParseKeys<['web', 'governance']>
 > = {
-  MEMBER_REGISTER: 'governanceCorrectionsBatch34.subjectMemberRegister',
-  GOVERNANCE_RECORD: 'governanceCorrectionsBatch34.subjectGovernanceRecord',
+  MEMBER_REGISTER:
+    'governance:governanceCorrectionsBatch34.subjectMemberRegister',
+  GOVERNANCE_RECORD:
+    'governance:governanceCorrectionsBatch34.subjectGovernanceRecord',
 };
 
 export const CORRECTION_DETAILS_MIN = 10;

@@ -7,7 +7,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from '@tanstack/react-table';
-import { useMemo, useRef, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 
 import { Track } from '@tahti-player/model';
 
@@ -157,6 +157,12 @@ export function TrackTable<T extends Track = Track>({
   const awaitingDnd = isReorderable && !dnd;
 
   const testViewportHeight = rowHeight * 12;
+  const [contextMenu, setContextMenu] = useState<{
+    track: T;
+    x: number;
+    y: number;
+  } | null>(null);
+  const ContextMenuWrapper = meta?.ContextMenuWrapper;
 
   return (
     <TrackTableProvider
@@ -166,6 +172,9 @@ export function TrackTable<T extends Track = Track>({
         actions,
         labels,
         getItemId,
+        onRowContextMenu: ContextMenuWrapper
+          ? (track, point) => setContextMenu({ track, ...point })
+          : undefined,
       }}
     >
       <div className="@container flex h-full flex-col">
@@ -241,6 +250,31 @@ export function TrackTable<T extends Track = Track>({
             </table>
           </ReorderWrap>
         </ScrollableArea>
+        {ContextMenuWrapper && contextMenu ? (
+          <ContextMenuWrapper
+            key={`${contextMenu.track.source.id}-${contextMenu.x}-${contextMenu.y}`}
+            track={contextMenu.track}
+            open
+            onOpenChange={(open) => {
+              if (!open) {
+                setContextMenu(null);
+              }
+            }}
+            align="start"
+          >
+            <span
+              aria-hidden
+              style={{
+                position: 'fixed',
+                left: contextMenu.x,
+                top: contextMenu.y,
+                width: 0,
+                height: 0,
+                pointerEvents: 'none',
+              }}
+            />
+          </ContextMenuWrapper>
+        ) : null}
       </div>
     </TrackTableProvider>
   );

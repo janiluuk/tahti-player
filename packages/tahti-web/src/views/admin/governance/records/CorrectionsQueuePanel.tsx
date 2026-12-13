@@ -22,19 +22,22 @@ const SUBJECT_FOR_BOARD = {
     'admin:correctionsQueuePanelBatch33.subjectGovernanceRecord',
 } as const;
 
-function stateLabels(t: TFunction<['web', 'admin']>) {
+function stateLabels(t: TFunction<readonly ['web', 'admin', 'governance']>) {
   return {
     OPEN: {
       label: t('admin:correctionsQueuePanelMore.waiting'),
       color: 'yellow',
     },
     ACCEPTED: {
-      label: t('correctionsQueuePanelMore.accepted'),
+      label: t('governance:correctionsQueuePanelMore.accepted'),
       color: 'green',
     },
-    REJECTED: { label: t('correctionsQueuePanelMore.rejected'), color: 'red' },
+    REJECTED: {
+      label: t('governance:correctionsQueuePanelMore.rejected'),
+      color: 'red',
+    },
     WITHDRAWN: {
-      label: t('correctionsQueuePanelMore.withdrawn'),
+      label: t('governance:correctionsQueuePanelMore.withdrawn'),
       color: 'secondary',
     },
   } as const;
@@ -44,7 +47,7 @@ type Filter = 'waiting' | 'all';
 
 /** Members' correction requests, the longest-waiting first. */
 export function CorrectionsQueuePanel() {
-  const { t } = useTranslation(['web', 'admin']);
+  const { t } = useTranslation(['web', 'admin', 'governance']);
   const [filter, setFilter] = useState<Filter>('waiting');
   const [rows, setRows] = useState<AdminGovernanceCorrection[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);

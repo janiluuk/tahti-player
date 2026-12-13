@@ -1,0 +1,539 @@
+{
+  "governancePublic": {
+    "noClosedMotions": "No closed advisory motions have been published yet.",
+    "historyLoadError": "Could not load governance history",
+    "historyRefreshError": "Could not refresh governance history",
+    "historyLoading": "Loading governance history…",
+    "closed": "Closed",
+    "closedMotions": "Closed motions"
+  },
+  "transparencyPage": {
+    "category": "Category",
+    "amount": "Amount",
+    "publishedAs": "Published as",
+    "state": "State",
+    "when": "When",
+    "description": "Description",
+    "transparency": "Transparency",
+    "governance": "Governance",
+    "yearToDate": "Year to date",
+    "runningSurplus": "Running surplus",
+    "monthsFinalized": "Months finalized",
+    "categories": "Categories",
+    "grants": "Grants",
+    "total": "Total",
+    "count": "Count",
+    "disbursed": "Disbursed",
+    "methodologyLink": "How this data is recorded and published →",
+    "historyLink": "Closed governance decisions →",
+    "resolutionsLink": "Board resolutions →"
+  },
+  "governanceLabels": {
+    "typeGeneral": "General meeting",
+    "typeExtraordinary": "Extraordinary general meeting",
+    "typeBoard": "Board meeting",
+    "stateDraft": "Draft",
+    "stateScheduled": "Scheduled",
+    "stateHeld": "Held",
+    "stateMinutesDraft": "Minutes in draft",
+    "stateApproved": "Minutes approved",
+    "stateCancelled": "Cancelled",
+    "voteYes": "Yes",
+    "voteNo": "No",
+    "voteAbstain": "Abstain",
+    "dateNotListed": "Date not listed",
+    "quorumMet": "quorum met",
+    "quorumNotMet": "quorum not met",
+    "presentOf": "{{present}} of {{eligible}} present",
+    "yourVote": "Your vote:",
+    "voteRecorded": "recorded",
+    "votesCantChange": "· votes can't be changed",
+    "votedChoice": "Voted {{choice}}.",
+    "tallyChoice": "{{choice}} {{count}}",
+    "membersVoted": "{{votes}} of {{eligible}} members voted",
+    "tallyAtClose": " · tally revealed at close",
+    "percentFor": " · {{percent}}% for",
+    "motionStateDraft": "Draft",
+    "motionStateOpen": "Open",
+    "motionStateClosed": "Closed",
+    "motionStateCancelled": "Cancelled",
+    "attendancePresent": "Present",
+    "attendanceAbsent": "Absent",
+    "attendanceExcused": "Excused"
+  },
+  "meetingDetail": {
+    "signInWithACooperative": "Sign in with a cooperative membership account to view meeting records.",
+    "meetingNotFound": "Meeting not found.",
+    "scheduled": "Scheduled",
+    "location": "Location",
+    "joinRemotely": "Join remotely",
+    "noticePublished": "Notice published",
+    "minutes": "Minutes",
+    "approved": "Approved",
+    "download": "Download",
+    "quorum": "Quorum",
+    "present": "Present",
+    "attendanceRecorded": "Attendance recorded",
+    "governance": "Governance",
+    "overview": "Overview",
+    "quorumAttendance": "Quorum & attendance",
+    "agenda": "Agenda"
+  },
+  "motionProposer": {
+    "changingTheTextClearsThe": "Changing the text clears the seconds it has, since they backed the old wording.",
+    "saveDraft": "Save draft",
+    "cancel": "Cancel",
+    "youProposedThisDraft": "You proposed this draft.",
+    "withdrawDraft": "Withdraw draft",
+    "draftTitle": "Draft title",
+    "draftText": "Draft text",
+    "editDraft": "Edit draft",
+    "withdrawThisMotion": "Withdraw this motion?",
+    "theDraftItsDiscussionAnd": "The draft, its discussion and its seconds are deleted. This cannot be undone.",
+    "withdraw": "Withdraw"
+  },
+  "candidacy": {
+    "withdrawMyCandidacy": "Withdraw my candidacy",
+    "cancel": "Cancel",
+    "standForElection": "Stand for election",
+    "whyYouAreStandingOptional": "Why you are standing (optional)",
+    "withdrawYourCandidacy": "Withdraw your candidacy?",
+    "withdraw": "Withdraw"
+  },
+  "transparencyMethodology": {
+    "tahtiRyIsAFinnish": "Tahti ry is a Finnish registered nonprofit association (yhdistys, Y-tunnus 3368171-8). All income and expenditure is accounted for and published here monthly after board approval. Data is final once a month is marked “finalized”.",
+    "theGoalIsRadicalTransparency": "The goal is radical transparency: any member or interested party can verify that the organisation runs at cost, surpluses are returned to artists, and no hidden fees exist.",
+    "download": "Download",
+    "fanSubscription": "Fan subscription",
+    "passiveStreamingHlsPlaybackDoes": "Passive streaming (HLS playback) does not generate engagement units. This prevents gaming via bots or loop plays.",
+    "theTreasurerManuallyEntersInfrastructure": "The treasurer manually enters infrastructure invoices, salary, and other costs via the admin panel. All entries are audit-logged.",
+    "allEndpointsReturnJsonAnd": "All endpoints return JSON and are CORS-open for third-party use.",
+    "platformStatus": "Platform status",
+    "transparencyMethodology": "Transparency methodology",
+    "transparency": "Transparency",
+    "principles": "Principles",
+    "revenueCategories": "Revenue categories",
+    "costCategories": "Cost categories",
+    "disbursements": "Disbursements",
+    "howSurplusIsCalculated": "How surplus is calculated",
+    "engagementUnitsGrantFormula": "Engagement units (grant formula)",
+    "dataPipeline": "Data pipeline",
+    "publicApi": "Public API"
+  },
+  "motionCorrection": {
+    "correctTheResult": "Correct the result",
+    "addCorrection": "Add correction",
+    "cancel": "Cancel",
+    "whatIsBeingCorrected": "What is being corrected",
+    "correctTheCountToo": "Correct the count too"
+  },
+  "motionCirculateControl": {
+    "circulateForSeconds": "Circulate for seconds",
+    "circulateThisDraft": "Circulate this draft?",
+    "everyMemberGetsANotice": "Every member gets a notice asking them to read the draft and second it. A draft is circulated once.",
+    "circulate": "Circulate"
+  },
+  "motionMeetingLinkControl": {
+    "saveMeeting": "Save meeting",
+    "cancel": "Cancel",
+    "meeting": "Meeting"
+  },
+  "motionCertificatePanel": {
+    "corrected": "Corrected",
+    "resultCertificate": "Result certificate",
+    "corrections": "Corrections"
+  },
+  "motionAgendaItemControl": {
+    "saveAgendaItem": "Save agenda item",
+    "cancel": "Cancel",
+    "agendaItem": "Agenda item",
+    "noAgendaItems": "That meeting has no agenda items yet. Add them under Admin → Governance → AGM."
+  },
+  "correctionsPanel": {
+    "sent": "Sent",
+    "withdrawRequest": "Withdraw request",
+    "somethingWrongInYourMember": "Something wrong in your member details or in a published record? Tell the board what is wrong and what it should be. You will see their answer here.",
+    "sentTheBoardWillAnswer": "Sent. The board will answer here.",
+    "yourRequests": "Your requests",
+    "withdrawThisRequest": "Withdraw this request?",
+    "theBoardWillNotAnswer": "The board will not answer it. It stays in your list as withdrawn.",
+    "withdraw": "Withdraw",
+    "requestACorrection": "Request a correction",
+    "whatNeedsCorrecting": "What needs correcting",
+    "whatIsWrongAndWhat": "What is wrong, and what should it be?"
+  },
+  "associationPanel": {
+    "auditors": "Auditors",
+    "theAssociation": "The association",
+    "loading": "Loading…",
+    "name": "Name",
+    "businessId": "Business ID",
+    "registerNumber": "Register number",
+    "domicile": "Domicile",
+    "postalAddress": "Postal address",
+    "contact": "Contact",
+    "website": "Website"
+  },
+  "studioGovernanceView": {
+    "replyingFollowsATopicSo": "Replying follows a topic, so new replies notify you; mute it to keep following without notifications. You can remove your own reply while the topic is open. A discussion is not a vote: decisions go through motions.",
+    "advisoryDiscussionsAndVotesCollect": "Advisory discussions and votes collect member input. They are clearly separate from binding association decisions.",
+    "doNotTreatAnAdvisory": "Do not treat an advisory result as an official AGM ballot. Official records are published when the association’s eligibility, quorum, ballot, minutes, and result contracts are in place.",
+    "whereGovernanceLives": "Where governance lives",
+    "discussions": "Discussions",
+    "advisoryConsultationAndOfficialVotes": "Advisory consultation and official votes"
+  },
+  "transparencyGrantYearView": {
+    "publishedAs": "Published as",
+    "amount": "Amount",
+    "state": "State",
+    "transparency": "Transparency",
+    "total": "Total",
+    "grants": "Grants",
+    "disbursed": "Disbursed"
+  },
+  "motionDiscussion": {
+    "remove": "Remove",
+    "commentRemoved": "Comment removed.",
+    "post": "Post",
+    "loading": "Loading…",
+    "addAComment": "Add a comment",
+    "addAComment2": "Add a comment…",
+    "removeThisComment": "Remove this comment?"
+  },
+  "motionCard": {
+    "saveChanges": "Save changes",
+    "cancel": "Cancel",
+    "motionTitle": "Motion title",
+    "motionDescription": "Motion description",
+    "votingCloses": "Voting closes"
+  },
+  "electionsPanel": {
+    "youAreStanding": "You are standing",
+    "elected": "Elected",
+    "boardElections": "Board elections",
+    "loadingElections": "Loading elections…"
+  },
+  "transparencyResolutionsView": {
+    "voted": "Voted",
+    "boardResolutions": "Board resolutions",
+    "transparency": "Transparency",
+    "year": "Year"
+  },
+  "governanceMotionDetailView": {
+    "signInWithACooperative": "Sign in with a cooperative membership account to view this motion.",
+    "logIn": "Log in",
+    "manageMembership": "Manage membership",
+    "governance": "Governance"
+  },
+  "annualReportsPanel": {
+    "approved": "Approved",
+    "annualReports": "Annual reports",
+    "loadingAnnualReports": "Loading annual reports…"
+  },
+  "currentBoardPanel": {
+    "board": "Board",
+    "loadingTheBoard": "Loading the board…"
+  },
+  "transparencyMethodologyView": {
+    "monthlyMembershipFeesFromArtist": "Monthly membership fees from artist members (Artist and Studio tiers). Recorded at successful Stripe charge.",
+    "distributionHandlingFeesChargedTo": "Distribution handling fees charged to artists for Revelator/DSP delivery (€8 per release; Studio-tier accounts get a number of releases included per year). Pass-through cost is recorded separately.",
+    "grantsReceivedFromPublicOr": "Grants received from public or private bodies (e.g. Taiteen edistämiskeskus).",
+    "voluntaryDonationsFromSupporters": "Voluntary donations from supporters.",
+    "serversBandwidthColocationDomainRegistrations": "Servers, bandwidth, colocation, domain registrations, TLS certificates, cloud services. Primarily owned hardware in Helsinki.",
+    "revelatorApiCostPassedDirectly": "Revelator API cost passed directly through to artists. Net zero for Tahti ry.",
+    "paymentProcessingFeesStripeSubscriptions": "Payment processing fees (Stripe), subscriptions, software licenses, office materials.",
+    "boardCompensationAndAnyPaid": "Board compensation and any paid professional roles. Published in aggregate, never per-person.",
+    "annualStatutoryAuditAndAccounting": "Annual statutory audit and accounting fees. Finnish associations law requires annual audit above certain thresholds.",
+    "legalAdviceTranslationAdHoc": "Legal advice, translation, ad-hoc consulting.",
+    "annualArtistGrantsPaidTo": "Annual artist grants paid to member channels. Calculated March 1 for the prior calendar year. Formula: (channel engagement units / total eligible units) × grant pool. A 10% operating reserve is retained before the pool is calculated.",
+    "movementsToOrFromThe": "Movements to or from the operating reserve fund. The reserve is capped at 6 months of average operating costs; surplus above the cap goes back to the annual grant pool instead of being retained."
+  },
+  "governanceNav": {
+    "overview": "Overview",
+    "annualReports": "Annual reports",
+    "grants": "Grants",
+    "agm": "AGM",
+    "board": "Board",
+    "discussions": "Discussions",
+    "records": "Records"
+  },
+  "governanceView": {
+    "discussions": "Discussions",
+    "featureRequests": "Feature requests",
+    "closedDecisions": "Closed decisions",
+    "transparencyLedger": "Transparency ledger",
+    "governanceHelp": "Governance help"
+  },
+  "correctionsQueuePanelMore": {
+    "accepted": "Accepted",
+    "rejected": "Rejected",
+    "withdrawn": "Withdrawn"
+  },
+  "transparencyViewLabels": {
+    "ytdYear": "YTD {{year}}",
+    "spendingYearByCategory": "Spending {{year}} by category",
+    "grantsYear": "Grants {{year}}"
+  },
+  "transparencyGrantYearViewLabels": {
+    "grantReportYear": "Grant report {{year}}",
+    "couldNotLoadTheYear": "Could not load the {{year}} grant report",
+    "noGrantReportIsAvailable": "No grant report is available for {{year}}."
+  },
+  "transparencyResolutionsViewLabels": {
+    "noPublishedResolutionsForYear": "No published resolutions for {{year}}.",
+    "resolutionsYear": "Resolutions {{year}}"
+  },
+  "meetingAgendaItemsLabels": {
+    "recordsUnderTitle": "Records under {{title}}"
+  },
+  "electionsPanelLabels": {
+    "candidatesInTitle": "Candidates in {{title}}"
+  },
+  "candidacyControlLabels": {
+    "youWillNoLongerStand": "You will no longer stand in \"{{title}}\". You can stand again while nominations are open."
+  },
+  "governanceViewText": {
+    "retry": "Retry",
+    "signInWithACooperative": "Sign in with a cooperative membership account to vote.",
+    "logIn": "Log in",
+    "manageMembership": "Manage membership",
+    "viewAllMotions": "View all motions",
+    "advisoryProposalsForBoardReview": "Advisory proposals for board review",
+    "membersCanSubmitAdvisoryProposals": "Members can submit advisory proposals for board review. Drafts are not voting ballots until the board opens them.",
+    "needsYourAttention": "Needs your attention",
+    "topTopics": "Top topics",
+    "publishedMeetings": "Published meetings",
+    "publishedDocuments": "Published documents",
+    "quarterlyReviews": "Quarterly reviews",
+    "memberDirectory": "Member directory",
+    "submitAMotionDraft": "Submit a motion draft",
+    "aboutMotionDrafts": "About motion drafts",
+    "motionTitle": "Motion title",
+    "explainTheProposal": "Explain the proposal",
+    "governance": "Governance"
+  },
+  "governanceStatChipsText": {
+    "openMotions": "Open motions",
+    "topics": "Topics",
+    "meetings": "Meetings",
+    "documents": "Documents"
+  },
+  "latestDiscussionsPanelText": {
+    "allDiscussions": "All discussions",
+    "latestDiscussions": "Latest discussions"
+  },
+  "publicGovernanceHistoryViewText": {
+    "governanceHistory": "Governance history"
+  },
+  "meetingConflictsText": {
+    "conflictsOfInterest": "Conflicts of interest"
+  },
+  "meetingAgendaItemsText": {
+    "loadingTheAgenda": "Loading the agenda…"
+  },
+  "electionsPanelText": {
+    "decided": "Decided"
+  },
+  "motionCardFields": {
+    "expired": "Expired"
+  },
+  "motionMeetingLinkControlFields": {
+    "noMeeting": "No meeting"
+  },
+  "motionAgendaItemControlFields": {
+    "noAgendaItem": "No agenda item"
+  },
+  "motionSecondersText": {
+    "secondedBy": "Seconded by"
+  },
+  "associationPanelStates": {
+    "auditor": "Auditor",
+    "operationsInspector": "Operations inspector"
+  },
+  "candidacyControlStates": {
+    "sending": "Sending…",
+    "standInThisElection": "Stand in this election"
+  },
+  "correctionsPanelStates": {
+    "sending": "Sending…",
+    "sendToTheBoard": "Send to the board"
+  },
+  "meetingConflictsStates": {
+    "steppedOutOfTheDecision": "Stepped out of the decision",
+    "tookPart": "Took part"
+  },
+  "motionAgendaItemControlStates": {
+    "changeAgendaItem": "Change agenda item",
+    "chooseAgendaItem": "Choose agenda item"
+  },
+  "motionCardStates": {
+    "votingOpened": "Voting opened.",
+    "motionClosedAndResultPublished": "Motion closed and result published.",
+    "openVoting": "Open voting",
+    "closePublishResult": "Close & publish result"
+  },
+  "motionCertificatePanelStates": {
+    "matchesTheRecord": "Matches the record",
+    "doesNotMatchTheRecord": "Does not match the record"
+  },
+  "motionMeetingLinkControlStates": {
+    "changeMeeting": "Change meeting",
+    "putOnAMeeting": "Put on a meeting"
+  },
+  "governanceMeetingDetailViewStates": {
+    "met": "Met",
+    "notMet": "Not met"
+  },
+  "governanceMembersViewStates": {
+    "noMemberDirectoryIsPublished": "No member directory is published yet.",
+    "noMembersMatchThisSearch": "No members match this search."
+  },
+  "governanceViewStates": {
+    "submitting": "Submitting…",
+    "submitDraft": "Submit draft",
+    "loading": "Loading…",
+    "loadMoreMotions": "Load more motions"
+  },
+  "motionSecondControl": {
+    "secondedBy_one": "Seconded by {{count}} member",
+    "secondedBy_other": "Seconded by {{count}} members",
+    "noSecondsYet": "No seconds yet. A second asks the board to put this to a vote.",
+    "withdraw": "Withdraw my second",
+    "second": "Second this motion"
+  },
+  "governanceMeetingDetailViewLeftovers": {
+    "couldNotLoadMeetings": "Could not load meetings."
+  },
+  "governanceGuide": {
+    "documentsTitle": "Documents",
+    "guideTitle": "Governance guide",
+    "whereItLives": "Members open Co-op from the sidebar for motions, discussions, topics and the cooperative's records. The board also works in Admin → Co-op, which holds the governance areas and the AGM.",
+    "discussionsBody": "The board opens discussion topics for members to talk something through before anything is decided. Open them from Co-op → Discussions; every member is notified when a topic opens."
+  },
+  "latestDiscussionsPanelBatch30": {
+    "replyCount_one": "{{count}} reply",
+    "replyCount_other": "{{count}} replies",
+    "newCount_one": "{{count}} new",
+    "newCount_other": "{{count}} new"
+  },
+  "motionDiscussionBatch30": {
+    "commentRemoved": "Comment removed.",
+    "commentPosted": "Comment posted.",
+    "member": "Member"
+  },
+  "governanceViewBatch30": {
+    "couldNotLoadMoreMotions": "Could not load more motions: {{reason}}",
+    "motionsGated": "Motions are gated to active Tahti ry members. Signed in as @{{username}}.",
+    "openMotionsNeedVote_one": "{{count}} open motion still needs your vote.",
+    "openMotionsNeedVote_other": "{{count}} open motions still need your vote.",
+    "openMotionCount_one": "{{count}} open motion",
+    "openMotionCount_other": "{{count}} open motions",
+    "topicsNotVotedCount_one": "{{count}} topic you have not voted on",
+    "topicsNotVotedCount_other": "{{count}} topics you have not voted on",
+    "voteCount_one": "{{count}} vote",
+    "voteCount_other": "{{count}} votes",
+    "viewAllTopics": "View all topics →",
+    "version": "version {{version}}",
+    "quarterlyReview": "Q{{quarter}} {{year}} feature-request review",
+    "preparedBy": "Prepared by {{name}}",
+    "board": "Board",
+    "viewFullDirectory": "View full directory →",
+    "draftSubmitted": "Motion draft submitted for board review.",
+    "needYourVote_one": "{{count}} needs your vote",
+    "needYourVote_other": "{{count}} need your vote"
+  },
+  "governanceMeetingDetailViewBatch30": {
+    "meeting": "Meeting",
+    "notYetPublished": "Not yet published",
+    "uploadedPendingApproval": "Uploaded, pending approval",
+    "notYetUploaded": "Not yet uploaded",
+    "notYetDetermined": "Not yet determined",
+    "required_one": "{{count}} required",
+    "required_other": "{{count}} required",
+    "ofEligible_one": "of {{count}} eligible",
+    "ofEligible_other": "of {{count}} eligible"
+  },
+  "publicGovernanceHistoryViewBatch33": {
+    "backToGovernance": "← Governance",
+    "proposedByClosed": "Proposed by {{name}} · Closed",
+    "voteTally": "YES {{yes}} · NO {{no}} · ABSTAIN {{abstain}}"
+  },
+  "motionCirculateControlBatch34": {
+    "circulatedOn": "Circulated to members for seconds on",
+    "sentToMembers_one": "Sent to {{count}} member.",
+    "sentToMembers_other": "Sent to {{count}} members."
+  },
+  "motionCardBatch34": {
+    "stateDraft": "DRAFT",
+    "advisoryFavored": "Advisory result: members favored {{choice}}",
+    "advisoryNoMajority": "Advisory result: no majority",
+    "votedWithMajority": "{{result}}. You voted with the majority.",
+    "votedWithMinority": "{{result}}. You voted with the minority.",
+    "proposedBy": "Proposed by {{name}}",
+    "motion": "Motion",
+    "votes_one": ", {{count}} vote",
+    "votes_other": ", {{count}} votes",
+    "comments_one": ", {{count}} comment",
+    "comments_other": ", {{count}} comments",
+    "motionUpdated": "Motion updated.",
+    "votingOpensOn": "Voting opens {{date}} after circulation period (bylaws §9).",
+    "votingOpensAfterCirculation": "Voting opens after circulation period (bylaws §9)."
+  },
+  "electionsPanelBatch34": {
+    "cancelledWithReason": "Cancelled: {{reason}}",
+    "cancelled": "Cancelled",
+    "nominationsOpenUntil": "Nominations open until",
+    "nominationsOpen": "Nominations open",
+    "nominationsClosed": "Nominations closed, waiting for the meeting",
+    "seats_one": "{{count}} seat",
+    "seats_other": "{{count}} seats"
+  },
+  "annualReportsPanelBatch34": {
+    "filedWithRegister": "· filed with the register",
+    "corrected": "· corrected",
+    "annualReportYear": "Annual report {{year}}"
+  },
+  "governanceCorrectionsBatch34": {
+    "subjectMemberRegister": "My member register details",
+    "subjectGovernanceRecord": "A governance record"
+  },
+  "motionMeetingNoteBatch35": {
+    "takenUpAt": "Taken up at",
+    "agendaItem": "agenda item {{position}}: {{title}}"
+  },
+  "governanceBoardBatch35": {
+    "roleChair": "Chair",
+    "roleViceChair": "Vice chair",
+    "roleSecretary": "Secretary",
+    "roleTreasurer": "Treasurer",
+    "roleMember": "Board member",
+    "roleDeputy": "Deputy member"
+  },
+  "correctionsPanelBatch35": {
+    "waitingForTheBoard": "Waiting for the board",
+    "boardsAnswer": "Board's answer: {{note}}",
+    "sayWhatIsWrong": "Say what is wrong and what it should be."
+  },
+  "governanceMotionDetail": {
+    "membersOnly": "Motions are gated to active Tahti ry members. Signed in as @{{username}}."
+  },
+  "transparencyMethodologyText": {
+    "surplus": "Surplus = total revenue − total costs (including salaries and professional services). Disbursements and reserve transfers are not costs — they are allocations of the surplus. The running surplus shown on the dashboard is revenue minus costs only; it does not yet subtract planned grant disbursements.",
+    "engagementIntro": "Grants are allocated proportionally by {{units}}, not passive listener-hours. An engagement unit is a weighted measure that rewards listener commitment:",
+    "engagementUnits": "engagement units",
+    "downloadUnit": "of a free track = 1 unit (listener committed enough to download)",
+    "fanSubscriptionUnit": "= engagement_euros × multiplier (fan paid real money)",
+    "pipelineStripe": "Stripe webhooks automatically create `REVENUE_SUBSCRIPTION` entries.",
+    "pipelineRollup": "On the first of each month a background job aggregates the prior month into a finalized `MonthlyRollup` row. The treasurer marks it finalized after board review.",
+    "pipelineApi": "All data is immediately available via the public read-only API at `/api/v1/transparency/`.",
+    "apiMonthly": "— all finalized month rollups for a given year",
+    "apiYtd": "— current year running totals",
+    "apiCategories": "— category descriptions",
+    "footer": "Tahti ry — Y-tunnus 3368171-8 — Helsinki, Finland."
+  },
+  "motionDraftSaved": {
+    "saved": "Draft saved.",
+    "clearedOne": "Draft saved. Its one second was cleared, because it backed the old text.",
+    "clearedMany": "Draft saved. Its {{count}} seconds were cleared, because they backed the old text."
+  }
+}

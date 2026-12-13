@@ -15,7 +15,7 @@ import { GovernancePanel } from './GovernancePanel';
 
 /** Who sits on the board today, chair first (GET /api/v1/governance/board). */
 export function CurrentBoardPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const [seats, setSeats] = useState<BoardSeat[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -38,11 +38,13 @@ export function CurrentBoardPanel() {
 
   return (
     <GovernancePanel
-      title={t('currentBoardPanel.board')}
+      title={t('governance:currentBoardPanel.board')}
       icon={ShieldCheckIcon}
     >
       {seats === null ? (
-        <InlineLoader label={t('currentBoardPanel.loadingTheBoard')} />
+        <InlineLoader
+          label={t('governance:currentBoardPanel.loadingTheBoard')}
+        />
       ) : loadError ? (
         <PageError
           title={t('loadErrors.couldNotLoadTheBoard')}

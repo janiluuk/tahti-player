@@ -72,7 +72,7 @@ const ATTENDANCE_BADGE_COLOR: Record<
  * and are add-only (re-submitting a name adds another row rather than
  * editing the existing one). */
 function AttendancePanel({ meeting }: { meeting: GovernanceMeeting }) {
-  const { t } = useTranslation(['web', 'admin']);
+  const { t } = useTranslation(['web', 'admin', 'governance']);
   const [open, setOpen] = useState(false);
   const [records, setRecords] = useState<GovernanceAttendanceItem[]>([]);
   const [loading, setLoading] = useState(false);
@@ -204,7 +204,7 @@ function MinutesUploadButton({
 }
 
 export function AgmTab() {
-  const { t } = useTranslation(['web', 'admin']);
+  const { t } = useTranslation(['web', 'admin', 'governance']);
   const [motions, setMotions] = useState<AdminMotion[]>([]);
   const [meetings, setMeetings] = useState<GovernanceMeeting[]>([]);
   const [documents, setDocuments] = useState<GovernanceDocument[]>([]);
@@ -336,7 +336,7 @@ export function AgmTab() {
                     ? formatScheduleWindow(meeting.scheduledAt)
                     : t('admin:agmTabMore.dateNotScheduled')}{' '}
                   ·{' '}
-                  {t('governanceLabels.presentOf', {
+                  {t('governance:governanceLabels.presentOf', {
                     present: meeting.presentCount,
                     eligible: meeting.eligibleMemberCount ?? '—',
                   })}

@@ -5,6 +5,8 @@ import { Track } from '@tahti-player/model';
 
 import { cn } from '../../utils';
 import { MEDIA_ROW_GROUP } from '../MediaArtwork';
+import { shouldHandleTrackContextMenu } from '../TrackContextMenu/shouldHandleTrackContextMenu';
+import { useTrackTableContext } from './TrackTableContext';
 import { trackRowClass } from './utils/rowClass';
 
 type TrackRowViewProps<T extends Track = Track> = {
@@ -26,6 +28,8 @@ export function TrackRowView<T extends Track = Track>({
   nodeRef,
   dragProps,
 }: TrackRowViewProps<T>) {
+  const { onRowContextMenu } = useTrackTableContext<T>();
+
   return (
     <tr
       data-testid="track-row"
@@ -41,6 +45,20 @@ export function TrackRowView<T extends Track = Track>({
           'cursor-grab': isReorderable,
         },
       )}
+      onContextMenu={
+        onRowContextMenu
+          ? (event) => {
+              if (!shouldHandleTrackContextMenu(event)) {
+                return;
+              }
+              event.preventDefault();
+              onRowContextMenu(row.original, {
+                x: event.clientX,
+                y: event.clientY,
+              });
+            }
+          : undefined
+      }
       {...(isReorderable ? dragProps : {})}
     >
       {row.getVisibleCells().map((cell) => (

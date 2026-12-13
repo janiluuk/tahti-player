@@ -16,19 +16,19 @@ import { GovernancePanel } from './GovernancePanel';
 
 function electionStatus(
   election: GovernanceElection,
-  t: TFunction<'web'>,
+  t: TFunction<readonly ['web', 'governance']>,
 ): ReactNode {
   if (election.cancelledAt) {
     return election.cancelReason
-      ? t('electionsPanelBatch34.cancelledWithReason', {
+      ? t('governance:electionsPanelBatch34.cancelledWithReason', {
           reason: election.cancelReason,
         })
-      : t('electionsPanelBatch34.cancelled');
+      : t('governance:electionsPanelBatch34.cancelled');
   }
   if (election.decidedAt) {
     return (
       <>
-        {t('electionsPanelText.decided')}{' '}
+        {t('governance:electionsPanelText.decided')}{' '}
         <ListingDate value={election.decidedAt} />
       </>
     );
@@ -36,14 +36,14 @@ function electionStatus(
   if (election.nominationsOpen) {
     return election.nominationsCloseAt ? (
       <>
-        {t('electionsPanelBatch34.nominationsOpenUntil')}{' '}
+        {t('governance:electionsPanelBatch34.nominationsOpenUntil')}{' '}
         <ListingDate value={election.nominationsCloseAt} />
       </>
     ) : (
-      t('electionsPanelBatch34.nominationsOpen')
+      t('governance:electionsPanelBatch34.nominationsOpen')
     );
   }
-  return t('electionsPanelBatch34.nominationsClosed');
+  return t('governance:electionsPanelBatch34.nominationsClosed');
 }
 
 function ElectionItem({
@@ -53,15 +53,17 @@ function ElectionItem({
   election: GovernanceElection;
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
-  const seats = t('electionsPanelBatch34.seats', { count: election.seats });
+  const { t } = useTranslation(['web', 'governance']);
+  const seats = t('governance:electionsPanelBatch34.seats', {
+    count: election.seats,
+  });
   return (
     <li className="flex flex-col gap-1.5 py-3 text-sm first:pt-0 last:pb-0">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium">{election.title}</span>
         {election.youAreCandidate ? (
           <Badge variant="pill" color="green">
-            {t('electionsPanel.youAreStanding')}
+            {t('governance:electionsPanel.youAreStanding')}
           </Badge>
         ) : null}
       </div>
@@ -73,7 +75,7 @@ function ElectionItem({
         <PageEmpty title={t('empties.noCandidates')} />
       ) : (
         <ul
-          aria-label={t('electionsPanelLabels.candidatesInTitle', {
+          aria-label={t('governance:electionsPanelLabels.candidatesInTitle', {
             title: election.title,
           })}
           className="flex flex-col gap-1"
@@ -91,7 +93,7 @@ function ElectionItem({
               ) : null}
               {candidate.elected ? (
                 <Badge variant="pill" color="green" className="ml-1.5">
-                  {t('electionsPanel.elected')}
+                  {t('governance:electionsPanel.elected')}
                 </Badge>
               ) : null}
               {candidate.statement ? (
@@ -111,7 +113,7 @@ function ElectionItem({
 /** Board elections with the members standing in them
  * (GET /api/v1/governance/elections). */
 export function ElectionsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const [elections, setElections] = useState<GovernanceElection[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -128,9 +130,12 @@ export function ElectionsPanel() {
   }, [load]);
 
   return (
-    <GovernancePanel title={t('electionsPanel.boardElections')} icon={VoteIcon}>
+    <GovernancePanel
+      title={t('governance:electionsPanel.boardElections')}
+      icon={VoteIcon}
+    >
       {elections === null ? (
-        <InlineLoader label={t('electionsPanel.loadingElections')} />
+        <InlineLoader label={t('governance:electionsPanel.loadingElections')} />
       ) : loadError ? (
         <PageError
           title={t('loadErrors.couldNotLoadTheElections')}

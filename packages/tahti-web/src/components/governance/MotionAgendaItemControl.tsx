@@ -21,7 +21,7 @@ export function MotionAgendaItemControl({
   motion: GovernanceMotionDetail;
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const meetingId = motion.meeting?.id;
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState<MemberAgendaItem[] | null>(null);
@@ -50,8 +50,8 @@ export function MotionAgendaItemControl({
         onClick={() => setOpen(true)}
       >
         {motion.agendaItem
-          ? t('motionAgendaItemControlStates.changeAgendaItem')
-          : t('motionAgendaItemControlStates.chooseAgendaItem')}
+          ? t('governance:motionAgendaItemControlStates.changeAgendaItem')
+          : t('governance:motionAgendaItemControlStates.chooseAgendaItem')}
       </Button>
     );
   }
@@ -59,7 +59,7 @@ export function MotionAgendaItemControl({
   if (items !== null && items.length === 0) {
     return (
       <p className="text-foreground-secondary text-xs">
-        {t('motionAgendaItemControl.noAgendaItems')}
+        {t('governance:motionAgendaItemControl.noAgendaItems')}
       </p>
     );
   }
@@ -67,13 +67,13 @@ export function MotionAgendaItemControl({
   return (
     <div className="flex flex-wrap items-end gap-2">
       <Select
-        label={t('motionAgendaItemControl.agendaItem')}
+        label={t('governance:motionAgendaItemControl.agendaItem')}
         value={itemId}
         onValueChange={setItemId}
         options={[
           {
             id: NO_ITEM,
-            label: t('motionAgendaItemControlFields.noAgendaItem'),
+            label: t('governance:motionAgendaItemControlFields.noAgendaItem'),
           },
           ...(items ?? []).map((item) => ({
             id: item.id,
@@ -100,7 +100,7 @@ export function MotionAgendaItemControl({
           );
         }}
       >
-        {t('motionAgendaItemControl.saveAgendaItem')}
+        {t('governance:motionAgendaItemControl.saveAgendaItem')}
       </Button>
       <Button
         size="sm"
@@ -108,7 +108,7 @@ export function MotionAgendaItemControl({
         disabled={busy}
         onClick={() => setOpen(false)}
       >
-        {t('motionAgendaItemControl.cancel')}
+        {t('governance:motionAgendaItemControl.cancel')}
       </Button>
       {error ? (
         <InlineError textSize="xs" className="w-full">

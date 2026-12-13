@@ -11,13 +11,14 @@ import {
 import { adminT } from '../../../../lib/webT';
 import { MemberPicker, type PickedMember } from './MemberPicker';
 
-export function boardRoleOptions(t: TFunction<['web', 'admin']>) {
+export function boardRoleOptions(
+  t: TFunction<readonly ['web', 'admin', 'governance']>,
+) {
   return (Object.keys(BOARD_ROLE_LABEL_KEYS) as GovernanceBoardRole[]).map(
     (id) => ({ id, label: t(BOARD_ROLE_LABEL_KEYS[id]) }),
   );
 }
 
-/** Record a member's board term. */
 export function AddBoardTermForm({
   onClose,
   onAdded,
@@ -25,7 +26,7 @@ export function AddBoardTermForm({
   onClose: () => void;
   onAdded: () => void;
 }) {
-  const { t } = useTranslation(['web', 'admin']);
+  const { t } = useTranslation(['web', 'admin', 'governance']);
   const [member, setMember] = useState<PickedMember | null>(null);
   const [role, setRole] = useState<GovernanceBoardRole>('MEMBER');
   const [termStart, setTermStart] = useState('');

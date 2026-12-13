@@ -16,7 +16,7 @@ export function MotionSeconders({
   motionId: string;
   refreshKey?: unknown;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const [seconders, setSeconders] = useState<MotionSeconder[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -56,7 +56,7 @@ export function MotionSeconders({
         id="motion-seconders"
         className="font-display text-sm font-bold tracking-wide uppercase"
       >
-        {t('motionSecondersText.secondedBy')}
+        {t('governance:motionSecondersText.secondedBy')}
       </h2>
       <ul className="border-border divide-border divide-y overflow-hidden rounded-lg border text-sm">
         {seconders.map((s) => (

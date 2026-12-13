@@ -41,10 +41,16 @@ export function PlayableTrackContextMenuContent({
   track,
   children,
   defaultOpen,
+  open,
+  onOpenChange,
+  align,
 }: {
   track: Track;
   children: ReactNode;
   defaultOpen?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  align?: 'start' | 'center' | 'end';
 }) {
   const resolvePlayable = useContext(PlayableTrackResolverContext);
   const navigate = useNavigate();
@@ -148,9 +154,13 @@ export function PlayableTrackContextMenuContent({
 
   return (
     <>
-      <TrackContextMenu defaultOpen={defaultOpen}>
+      <TrackContextMenu
+        defaultOpen={defaultOpen}
+        open={open}
+        onOpenChange={onOpenChange}
+      >
         <TrackContextMenu.Trigger>{children}</TrackContextMenu.Trigger>
-        <TrackContextMenu.Content>
+        <TrackContextMenu.Content align={align}>
           <TrackContextMenu.Header
             title={track.title}
             subtitle={artistNames || undefined}

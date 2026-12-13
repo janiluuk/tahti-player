@@ -14,6 +14,8 @@ import discover_en_US from './locales/discover/en_US.json';
 import discover_fi_FI from './locales/discover/fi_FI.json';
 import en_US from './locales/en_US.json';
 import fi_FI from './locales/fi_FI.json';
+import governance_en_US from './locales/governance/en_US.json';
+import governance_fi_FI from './locales/governance/fi_FI.json';
 import listen_en_US from './locales/listen/en_US.json';
 import listen_fi_FI from './locales/listen/fi_FI.json';
 import studio_en_US from './locales/studio/en_US.json';
@@ -174,6 +176,44 @@ describe('discover namespace', () => {
   });
 });
 
+describe('governance namespace', () => {
+  it('shares no key with the web, admin, studio, listen or discover namespaces', () => {
+    const taken = new Set([
+      ...collectKeys(en_US.web),
+      ...collectKeys(admin_en_US),
+      ...collectKeys(studio_en_US),
+      ...collectKeys(listen_en_US),
+      ...collectKeys(discover_en_US),
+    ]);
+    expect(
+      collectKeys(governance_en_US).filter((key) => taken.has(key)),
+    ).toEqual([]);
+  });
+
+  it('is not part of any bundled locale catalog file', () => {
+    expect(Object.keys(en_US)).not.toContain('governance');
+    expect(Object.keys(fi_FI)).not.toContain('governance');
+  });
+
+  it('owns the governance and transparency groups moved out of web', () => {
+    for (const group of [
+      'governancePublic',
+      'governanceLabels',
+      'governanceNav',
+      'transparencyPage',
+      'transparencyMethodology',
+      'motionCard',
+      'electionsPanel',
+    ] as const) {
+      expect(Object.keys(en_US.web)).not.toContain(group);
+      expect(Object.keys(fi_FI.web)).not.toContain(group);
+      expect(collectKeys(governance_fi_FI[group])).toEqual(
+        collectKeys(governance_en_US[group]),
+      );
+    }
+  });
+});
+
 describe('Finnish catalog', () => {
   it('covers every English key', () => {
     const englishKeys = collectKeys(en_US);
@@ -237,6 +277,17 @@ describe('Finnish catalog', () => {
     expect(finnishListen.filter((key) => !englishListen.includes(key))).toEqual(
       [],
     );
+  });
+
+  it('has the same governance keys as English', () => {
+    const englishGovernance = collectKeys(governance_en_US);
+    const finnishGovernance = collectKeys(governance_fi_FI);
+    expect(
+      englishGovernance.filter((key) => !finnishGovernance.includes(key)),
+    ).toEqual([]);
+    expect(
+      finnishGovernance.filter((key) => !englishGovernance.includes(key)),
+    ).toEqual([]);
   });
 
   it('does not leave Finnish strings identical to German Crowdin leftovers', () => {

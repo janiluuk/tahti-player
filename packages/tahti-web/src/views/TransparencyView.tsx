@@ -46,7 +46,7 @@ function centsLabel(raw: string) {
 }
 
 export function TransparencyView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const [ytd, setYtd] = useState<TransparencyYtd | null>(null);
   const [grants, setGrants] = useState<TransparencyGrantReport | null>(null);
   const [ledger, setLedger] = useState<TransparencyLedgerEntry[]>([]);
@@ -95,30 +95,33 @@ export function TransparencyView() {
 
   return (
     <ViewShell
-      title={t('transparencyPage.transparency')}
+      title={t('governance:transparencyPage.transparency')}
       classes={{
         root: 'px-0 pt-0 mx-auto max-w-4xl',
       }}
     >
-      <PageBackLink to="/governance" label={t('transparencyPage.governance')} />
+      <PageBackLink
+        to="/governance"
+        label={t('governance:transparencyPage.governance')}
+      />
       <div className="mb-6 flex flex-col">
         <Link
           to="/transparency/methodology"
           className="text-foreground-secondary inline-flex min-h-6 w-fit items-center text-xs underline-offset-2 hover:underline"
         >
-          {t('transparencyPage.methodologyLink')}
+          {t('governance:transparencyPage.methodologyLink')}
         </Link>
         <Link
           to="/governance/history"
           className="text-foreground-secondary inline-flex min-h-6 w-fit items-center text-xs underline-offset-2 hover:underline"
         >
-          {t('transparencyPage.historyLink')}
+          {t('governance:transparencyPage.historyLink')}
         </Link>
         <Link
           to="/transparency/resolutions"
           className="text-foreground-secondary inline-flex min-h-6 w-fit items-center text-xs underline-offset-2 hover:underline"
         >
-          {t('transparencyPage.resolutionsLink')}
+          {t('governance:transparencyPage.resolutionsLink')}
         </Link>
       </div>
 
@@ -132,7 +135,7 @@ export function TransparencyView() {
       ) : (
         <>
           {!ytd && ytdError && (
-            <SectionShell title={t('transparencyPage.yearToDate')}>
+            <SectionShell title={t('governance:transparencyPage.yearToDate')}>
               <PageError
                 title={t('loadErrors.couldNotLoadYearToDate')}
                 description={ytdError}
@@ -143,36 +146,41 @@ export function TransparencyView() {
 
           {ytd && (
             <SectionShell
-              title={t('transparencyViewLabels.ytdYear', { year: ytd.year })}
+              title={t('governance:transparencyViewLabels.ytdYear', {
+                year: ytd.year,
+              })}
             >
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <Stat
-                  label={t('transparencyPage.runningSurplus')}
+                  label={t('governance:transparencyPage.runningSurplus')}
                   value={centsLabel(ytd.runningSurplus)}
                 />
                 <Stat
-                  label={t('transparencyPage.monthsFinalized')}
+                  label={t('governance:transparencyPage.monthsFinalized')}
                   value={String(ytd.monthsFinalized)}
                 />
                 <Stat
-                  label={t('transparencyPage.categories')}
+                  label={t('governance:transparencyPage.categories')}
                   value={String(Object.keys(ytd.byCategory).length)}
                 />
               </div>
               <HorizontalScroll
-                label={t('transparencyViewLabels.spendingYearByCategory', {
-                  year: ytd.year,
-                })}
+                label={t(
+                  'governance:transparencyViewLabels.spendingYearByCategory',
+                  {
+                    year: ytd.year,
+                  },
+                )}
                 className="mt-3"
               >
                 <DataTable>
                   <DataTableHead>
                     <DataTableRow>
                       <DataTableHeaderCell>
-                        {t('transparencyPage.category')}
+                        {t('governance:transparencyPage.category')}
                       </DataTableHeaderCell>
                       <DataTableHeaderCell>
-                        {t('transparencyPage.amount')}
+                        {t('governance:transparencyPage.amount')}
                       </DataTableHeaderCell>
                     </DataTableRow>
                   </DataTableHead>
@@ -192,7 +200,7 @@ export function TransparencyView() {
           )}
 
           {!grants && grantsError && (
-            <SectionShell title={t('transparencyPage.grants')}>
+            <SectionShell title={t('governance:transparencyPage.grants')}>
               <PageError
                 title={t('loadErrors.couldNotLoadTheGrantsReport')}
                 description={grantsError}
@@ -203,28 +211,28 @@ export function TransparencyView() {
 
           {grants && (
             <SectionShell
-              title={t('transparencyViewLabels.grantsYear', {
+              title={t('governance:transparencyViewLabels.grantsYear', {
                 year: grants.year,
               })}
             >
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <Stat
-                  label={t('transparencyPage.total')}
+                  label={t('governance:transparencyPage.total')}
                   value={centsLabel(grants.totalCents)}
                 />
                 <Stat
-                  label={t('transparencyPage.count')}
+                  label={t('governance:transparencyPage.count')}
                   value={String(grants.grantCount)}
                 />
                 <Stat
-                  label={t('transparencyPage.disbursed')}
+                  label={t('governance:transparencyPage.disbursed')}
                   value={
                     grants.disbursedAt ? grants.disbursedAt.slice(0, 10) : '—'
                   }
                 />
               </div>
               <HorizontalScroll
-                label={t('transparencyViewLabels.grantsYear', {
+                label={t('governance:transparencyViewLabels.grantsYear', {
                   year: grants.year,
                 })}
                 className="mt-3"
@@ -233,13 +241,13 @@ export function TransparencyView() {
                   <DataTableHead>
                     <DataTableRow>
                       <DataTableHeaderCell>
-                        {t('transparencyPage.publishedAs')}
+                        {t('governance:transparencyPage.publishedAs')}
                       </DataTableHeaderCell>
                       <DataTableHeaderCell>
-                        {t('transparencyPage.amount')}
+                        {t('governance:transparencyPage.amount')}
                       </DataTableHeaderCell>
                       <DataTableHeaderCell>
-                        {t('transparencyPage.state')}
+                        {t('governance:transparencyPage.state')}
                       </DataTableHeaderCell>
                     </DataTableRow>
                   </DataTableHead>
@@ -291,16 +299,16 @@ export function TransparencyView() {
                   <DataTableHead>
                     <DataTableRow>
                       <DataTableHeaderCell>
-                        {t('transparencyPage.when')}
+                        {t('governance:transparencyPage.when')}
                       </DataTableHeaderCell>
                       <DataTableHeaderCell>
-                        {t('transparencyPage.category')}
+                        {t('governance:transparencyPage.category')}
                       </DataTableHeaderCell>
                       <DataTableHeaderCell>
-                        {t('transparencyPage.description')}
+                        {t('governance:transparencyPage.description')}
                       </DataTableHeaderCell>
                       <DataTableHeaderCell>
-                        {t('transparencyPage.amount')}
+                        {t('governance:transparencyPage.amount')}
                       </DataTableHeaderCell>
                     </DataTableRow>
                   </DataTableHead>

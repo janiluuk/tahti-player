@@ -4,6 +4,7 @@ export {
   default as i18n,
   loadAdminNamespace,
   loadDiscoverNamespace,
+  loadGovernanceNamespace,
   loadListenNamespace,
   loadStudioNamespace,
 } from './i18n';

@@ -15,7 +15,7 @@ const SHOWN = 3;
  * and replies without opening the list. Hidden when there are none or the
  * list can't load (Discussions has its own error state). */
 export function LatestDiscussionsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const [topics, setTopics] = useState<DiscussionTopic[]>([]);
 
   useEffect(() => {
@@ -39,10 +39,14 @@ export function LatestDiscussionsPanel() {
   }
 
   return (
-    <SectionShell title={t('latestDiscussionsPanelText.latestDiscussions')}>
+    <SectionShell
+      title={t('governance:latestDiscussionsPanelText.latestDiscussions')}
+    >
       <ul
         className="flex flex-col gap-2"
-        aria-label={t('latestDiscussionsPanelText.latestDiscussions')}
+        aria-label={t(
+          'governance:latestDiscussionsPanelText.latestDiscussions',
+        )}
       >
         {topics.map((topic) => (
           <li key={topic.id} className="flex flex-wrap items-center gap-2">
@@ -54,13 +58,13 @@ export function LatestDiscussionsPanel() {
               {topic.title}
             </Link>
             <span className="text-foreground-secondary text-xs">
-              {t('latestDiscussionsPanelBatch30.replyCount', {
+              {t('governance:latestDiscussionsPanelBatch30.replyCount', {
                 count: topic.postCount,
               })}
             </span>
             {topic.unreadCount ? (
               <Badge variant="pill" color="orange">
-                {t('latestDiscussionsPanelBatch30.newCount', {
+                {t('governance:latestDiscussionsPanelBatch30.newCount', {
                   count: topic.unreadCount,
                 })}
               </Badge>
@@ -70,7 +74,7 @@ export function LatestDiscussionsPanel() {
       </ul>
       <div className="mt-3">
         <ButtonLink to="/governance/discussions" size="sm" variant="secondary">
-          {t('latestDiscussionsPanelText.allDiscussions')}
+          {t('governance:latestDiscussionsPanelText.allDiscussions')}
         </ButtonLink>
       </div>
     </SectionShell>

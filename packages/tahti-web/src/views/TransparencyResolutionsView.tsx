@@ -28,7 +28,7 @@ function outcomeBadge(outcome: string): {
 }
 
 export function TransparencyResolutionsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const [year, setYear] = useState(CURRENT_YEAR);
   const snapshot = useSnapshotFetch<BoardResolution[]>(
     `transparency-resolutions:${year}`,
@@ -39,7 +39,7 @@ export function TransparencyResolutionsView() {
 
   return (
     <ViewShell
-      title={t('transparencyResolutionsView.boardResolutions')}
+      title={t('governance:transparencyResolutionsView.boardResolutions')}
       classes={{
         root: 'px-0 pt-0 mx-auto max-w-3xl',
         content: 'gap-6',
@@ -47,11 +47,11 @@ export function TransparencyResolutionsView() {
     >
       <PageBackLink
         to="/transparency"
-        label={t('transparencyResolutionsView.transparency')}
+        label={t('governance:transparencyResolutionsView.transparency')}
       />
 
       <FilterChips
-        aria-label={t('transparencyResolutionsView.year')}
+        aria-label={t('governance:transparencyResolutionsView.year')}
         items={YEAR_OPTIONS.map((y) => ({ id: String(y), label: String(y) }))}
         selected={String(year)}
         onChange={(id) => setYear(Number(id))}
@@ -68,15 +68,18 @@ export function TransparencyResolutionsView() {
       ) : resolutions.length === 0 ? (
         <PageEmpty
           title={t(
-            'transparencyResolutionsViewLabels.noPublishedResolutionsForYear',
+            'governance:transparencyResolutionsViewLabels.noPublishedResolutionsForYear',
             { year },
           )}
         />
       ) : (
         <SectionShell
-          title={t('transparencyResolutionsViewLabels.resolutionsYear', {
-            year,
-          })}
+          title={t(
+            'governance:transparencyResolutionsViewLabels.resolutionsYear',
+            {
+              year,
+            },
+          )}
         >
           <ul className="border-border divide-border divide-y overflow-hidden rounded-lg border">
             {resolutions.map((resolution) => {
@@ -92,7 +95,7 @@ export function TransparencyResolutionsView() {
                     </Badge>
                   </div>
                   <p className="text-foreground-secondary mt-1 flex items-center gap-1 text-xs">
-                    {t('transparencyResolutionsView.voted')}{' '}
+                    {t('governance:transparencyResolutionsView.voted')}{' '}
                     <ListingDate value={resolution.votedAt} />
                   </p>
                   <p className="mt-2 text-sm leading-relaxed">
