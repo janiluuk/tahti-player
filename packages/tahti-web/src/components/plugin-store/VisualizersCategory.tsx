@@ -45,7 +45,7 @@ function presetLabel(id: string): string {
 }
 
 export function VisualizersCategory() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [preset, setPreset] = useState<string | null>(null);
   const [previewPreset, setPreviewPreset] = useState<string>('AURORA');
   const [settingsMap, setSettingsMap] = useState<VisualSettingsMap>({});
@@ -92,7 +92,7 @@ export function VisualizersCategory() {
         <div className="relative h-64 min-h-52">
           {previewPreset === 'MINIMAL' ? (
             <div className="bg-background text-foreground-secondary flex h-full items-center justify-center text-sm">
-              {t('themesCategory.noAnimatedBackground')}
+              {t('settings:themesCategory.noAnimatedBackground')}
             </div>
           ) : (
             <ChannelVisualizer
@@ -107,7 +107,7 @@ export function VisualizersCategory() {
                 {presetLabel(previewPreset)}
                 {visualizerSupportsAudioReactive(previewPreset) ? (
                   <Badge variant="pill" color="blue">
-                    {t('themesCategory.audioReactive')}
+                    {t('settings:themesCategory.audioReactive')}
                   </Badge>
                 ) : null}
               </p>
@@ -121,13 +121,13 @@ export function VisualizersCategory() {
         {visualizerSupportsAudioReactive(previewPreset) ? (
           <div className="border-border flex items-center justify-between gap-3 border-t px-4 py-3">
             <span className="text-foreground-secondary text-xs">
-              {t('themesCategory.audioReactivity')}
+              {t('settings:themesCategory.audioReactivity')}
               <span className="text-foreground-tertiary ml-1">
                 (let the visualizer respond to the playing track)
               </span>
             </span>
             <Toggle
-              label={t('themesCategory.audioReactivity')}
+              label={t('settings:themesCategory.audioReactivity')}
               checked={previewSettings.audioReactive}
               onChange={(checked) =>
                 saveTuning(previewPreset, {
@@ -227,12 +227,12 @@ export function VisualizersCategory() {
             })}
           </Dialog.Title>
           <Dialog.Description>
-            {t('themesCategory.tuneThisVisualizerWhileIts')}
+            {t('settings:themesCategory.tuneThisVisualizerWhileIts')}
           </Dialog.Description>
           <div className="flex flex-col gap-4">
             <div>
               <Slider
-                label={t('themesCategory.speed')}
+                label={t('settings:themesCategory.speed')}
                 min={0.25}
                 max={2}
                 step={0.05}
@@ -251,12 +251,12 @@ export function VisualizersCategory() {
                 </Slider.Surface>
               </Slider>
               <p className="text-foreground-secondary mt-1 text-xs">
-                {t('themesCategory.controlsHowQuicklyTheShapes')}
+                {t('settings:themesCategory.controlsHowQuicklyTheShapes')}
               </p>
             </div>
             <div>
               <Slider
-                label={t('themesCategory.intensity')}
+                label={t('settings:themesCategory.intensity')}
                 min={0.25}
                 max={2}
                 step={0.05}
@@ -275,12 +275,12 @@ export function VisualizersCategory() {
                 </Slider.Surface>
               </Slider>
               <p className="text-foreground-secondary mt-1 text-xs">
-                {t('themesCategory.controlsHowStronglyTheScene')}
+                {t('settings:themesCategory.controlsHowStronglyTheScene')}
               </p>
             </div>
             <div>
               <Slider
-                label={t('themesCategory.scale')}
+                label={t('settings:themesCategory.scale')}
                 min={0.5}
                 max={2}
                 step={0.05}
@@ -299,20 +299,20 @@ export function VisualizersCategory() {
                 </Slider.Surface>
               </Slider>
               <p className="text-foreground-secondary mt-1 text-xs">
-                {t('themesCategory.growsOrShrinksTheWhole')}
+                {t('settings:themesCategory.growsOrShrinksTheWhole')}
               </p>
             </div>
             {visualizerSupportsAudioReactive(configurationPreset) ? (
               <div className="flex items-center justify-between gap-3 text-sm">
                 <span>
-                  {t('themesCategory.audioReactivity')}
+                  {t('settings:themesCategory.audioReactivity')}
                   <span className="text-foreground-secondary ml-1 text-xs">
                     (respond to the playing track, instead of a gentle idle
                     animation)
                   </span>
                 </span>
                 <Toggle
-                  label={t('themesCategory.audioReactivity')}
+                  label={t('settings:themesCategory.audioReactivity')}
                   checked={configurationSettings.audioReactive}
                   onChange={(checked) =>
                     saveTuning(configurationPreset, {
@@ -331,23 +331,23 @@ export function VisualizersCategory() {
                 saveTuning(configurationPreset, DEFAULT_VISUAL_PRESET_SETTINGS)
               }
             >
-              {t('themesCategory.resetToDefault')}
+              {t('settings:themesCategory.resetToDefault')}
             </Button>
           </div>
           <Dialog.Actions>
-            <Dialog.Close>{t('themesCategory.done')}</Dialog.Close>
+            <Dialog.Close>{t('settings:themesCategory.done')}</Dialog.Close>
           </Dialog.Actions>
         </Dialog.Root>
       ) : null}
       <p className="text-foreground-secondary text-xs">
-        {t('themesCategory.channelDesignHint')}{' '}
+        {t('settings:themesCategory.channelDesignHint')}{' '}
         <Link
           to="/studio/channel/$section"
           params={{ section: 'design' }}
           className="underline underline-offset-2"
           onClick={() => useSettingsModalStore.getState().close()}
         >
-          {t('themesCategory.channelDesignLink')}
+          {t('settings:themesCategory.channelDesignLink')}
         </Link>
       </p>
     </div>

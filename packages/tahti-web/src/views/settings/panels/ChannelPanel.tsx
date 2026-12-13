@@ -39,7 +39,7 @@ export function ChannelPanel({
 }: {
   section: 'design' | 'visibility' | 'address';
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const user = useAuthStore((s) => s.user);
   const channel = user?.channel;
   const [channelProfile, setChannelProfile] = useState<ProfileFields | null>(
@@ -73,7 +73,7 @@ export function ChannelPanel({
 
   const profileFailed = (
     <PageError
-      title={t('settingsBody.channel.loadError')}
+      title={t('settings:settingsBody.channel.loadError')}
       description={profileError ?? undefined}
       onRetry={() => {
         setProfileError(null);
@@ -104,7 +104,11 @@ export function ChannelPanel({
   };
 
   if (!user) {
-    return <SettingsHint>{t('settingsBody.channel.signInHint')}</SettingsHint>;
+    return (
+      <SettingsHint>
+        {t('settings:settingsBody.channel.signInHint')}
+      </SettingsHint>
+    );
   }
 
   const items = [
@@ -123,13 +127,13 @@ export function ChannelPanel({
       ) : (
         <div className="flex flex-col gap-4">
           <StudioPanel
-            title={t('settingsBody.channel.pageTitle')}
-            help={t('settingsBody.channel.pageDescription')}
+            title={t('settings:settingsBody.channel.pageTitle')}
+            help={t('settings:settingsBody.channel.pageDescription')}
           >
             <div className="flex flex-col gap-5">
               <SettingsToggle
-                label={t('settingsBody.channel.showShareLabel')}
-                help={t('settingsBody.channel.showShareDescription')}
+                label={t('settings:settingsBody.channel.showShareLabel')}
+                help={t('settings:settingsBody.channel.showShareDescription')}
                 value={channelProfile.showShareButton ?? true}
                 onChange={(value) =>
                   saveProfileSwitch(
@@ -144,10 +148,10 @@ export function ChannelPanel({
             </div>
           </StudioPanel>
           <StudioPanel
-            title={t('settingsBody.channel.genres')}
-            help={`${t('settingsBody.channel.genresDescription', {
+            title={t('settings:settingsBody.channel.genres')}
+            help={`${t('settings:settingsBody.channel.genresDescription', {
               max: MAX_GENRES,
-            })} ${t('settingsBody.channel.directoryHint')}`}
+            })} ${t('settings:settingsBody.channel.directoryHint')}`}
           >
             <div className="flex flex-col gap-2">
               <GenrePicker
@@ -181,10 +185,10 @@ export function ChannelPanel({
       content: (
         <div className="flex flex-col gap-4">
           <StudioPanel
-            title={t('settingsBody.channel.addressTitle')}
+            title={t('settings:settingsBody.channel.addressTitle')}
             description={
               channel?.slug
-                ? t('settingsBody.channel.addressCurrent', {
+                ? t('settings:settingsBody.channel.addressCurrent', {
                     host: `${channel.slug}.tahti.live`,
                   })
                 : undefined
@@ -197,17 +201,20 @@ export function ChannelPanel({
                 void checkSlugAvailable(slug.trim()).then((r) => {
                   if (r.available) {
                     say(
-                      t('settingsBody.channel.slugAvailable', {
+                      t('settings:settingsBody.channel.slugAvailable', {
                         slug: slug.trim(),
                       }),
                     );
                   } else {
                     sayFailed(
                       r.reason
-                        ? t('settingsBody.channel.slugNotAvailableReason', {
-                            reason: r.reason,
-                          })
-                        : t('settingsBody.channel.slugNotAvailable'),
+                        ? t(
+                            'settings:settingsBody.channel.slugNotAvailableReason',
+                            {
+                              reason: r.reason,
+                            },
+                          )
+                        : t('settings:settingsBody.channel.slugNotAvailable'),
                     );
                   }
                 });
@@ -217,7 +224,7 @@ export function ChannelPanel({
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
-                label={t('settingsBody.channel.slugLabel')}
+                label={t('settings:settingsBody.channel.slugLabel')}
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
               />
@@ -228,7 +235,7 @@ export function ChannelPanel({
                   disabled={!slug.trim()}
                   type="submit"
                 >
-                  {t('settingsBody.channel.checkAvailability')}
+                  {t('settings:settingsBody.channel.checkAvailability')}
                 </Button>
                 <Button
                   size="sm"
@@ -236,18 +243,18 @@ export function ChannelPanel({
                   disabled={!slug.trim() || slug.trim() === channel?.slug}
                   onClick={() => setConfirmingRename(true)}
                 >
-                  {t('settingsBody.channel.rename')}
+                  {t('settings:settingsBody.channel.rename')}
                 </Button>
               </div>
             </form>
             <ConfirmDialog
               destructive
               isOpen={confirmingRename}
-              title={t('settingsBody.channel.renameTitle', {
+              title={t('settings:settingsBody.channel.renameTitle', {
                 slug: slug.trim(),
               })}
-              description={t('settingsBody.channel.renameDescription')}
-              confirmLabel={t('settingsBody.channel.rename')}
+              description={t('settings:settingsBody.channel.renameDescription')}
+              confirmLabel={t('settings:settingsBody.channel.rename')}
               onCancel={() => setConfirmingRename(false)}
               onConfirm={() => {
                 setConfirmingRename(false);
@@ -262,8 +269,10 @@ export function ChannelPanel({
             />
           </StudioPanel>
           <StudioPanel
-            title={t('settingsBody.channel.customDomain')}
-            description={t('settingsBody.channel.domainRequiresMembership')}
+            title={t('settings:settingsBody.channel.customDomain')}
+            description={t(
+              'settings:settingsBody.channel.domainRequiresMembership',
+            )}
           >
             <form
               className="flex flex-col gap-4"
@@ -275,7 +284,7 @@ export function ChannelPanel({
                   } else {
                     setDomainSet(true);
                     say(
-                      t('settingsBody.channel.domainTxtHint', {
+                      t('settings:settingsBody.channel.domainTxtHint', {
                         host: r.txtHost,
                         record: r.txtRecord,
                       }),
@@ -290,7 +299,7 @@ export function ChannelPanel({
                   data-testid="custom-domain-status"
                 >
                   <span className="text-foreground-secondary">
-                    {t('settingsBody.channel.domainCurrent', {
+                    {t('settings:settingsBody.channel.domainCurrent', {
                       domain: channel.customDomain,
                     })}
                   </span>
@@ -299,8 +308,8 @@ export function ChannelPanel({
                     color={channel.customDomainVerified ? 'green' : 'yellow'}
                   >
                     {channel.customDomainVerified
-                      ? t('settingsBody.channel.domainVerifiedBadge')
-                      : t('settingsBody.channel.domainPendingBadge')}
+                      ? t('settings:settingsBody.channel.domainVerifiedBadge')
+                      : t('settings:settingsBody.channel.domainPendingBadge')}
                   </Badge>
                 </div>
               ) : null}
@@ -309,7 +318,7 @@ export function ChannelPanel({
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
-                aria-label={t('settingsBody.channel.customDomain')}
+                aria-label={t('settings:settingsBody.channel.customDomain')}
                 value={domain}
                 onChange={(e) => setDomain(e.target.value)}
                 placeholder="music.example.com"
@@ -321,7 +330,7 @@ export function ChannelPanel({
                   disabled={!domain.trim()}
                   type="submit"
                 >
-                  {t('settingsBody.channel.setDomain')}
+                  {t('settings:settingsBody.channel.setDomain')}
                 </Button>
                 {channel?.customDomain || domainSet ? (
                   <Button
@@ -332,16 +341,20 @@ export function ChannelPanel({
                         if (!r.ok) {
                           sayFailed(r.error);
                         } else if (r.verified) {
-                          say(t('settingsBody.channel.domainVerified'));
+                          say(
+                            t('settings:settingsBody.channel.domainVerified'),
+                          );
                         } else {
                           sayFailed(
-                            t('settingsBody.channel.domainNotVerified'),
+                            t(
+                              'settings:settingsBody.channel.domainNotVerified',
+                            ),
                           );
                         }
                       });
                     }}
                   >
-                    {t('settingsBody.channel.verifyDomain')}
+                    {t('settings:settingsBody.channel.verifyDomain')}
                   </Button>
                 ) : null}
               </div>

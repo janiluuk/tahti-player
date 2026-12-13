@@ -1,6 +1,5 @@
-import { dropCookieSession, preferTokenAuth } from '../lib/authTokenPreference';
 import { apiErrorDetail, type ApiErrorBody } from './api-error-detail';
-import { getAuthSession } from './auth-session-client';
+import { fetchApi } from './fetch-api';
 import { cachedGet, clearGetCache } from './getCache';
 import { apiBase } from './http';
 import { RequestJsonError } from './request-json';
@@ -43,26 +42,7 @@ async function requestJsonUncached<T>(
       : {}),
     ...initHeaders,
   };
-  const url = `${apiBase()}${path}`;
-  const skipAuthRefresh =
-    path.startsWith('/api/auth/login') ||
-    path.startsWith('/api/auth/token/refresh') ||
-    path.startsWith('/api/auth/logout') ||
-    path.startsWith('/api/auth/register');
-  const session = getAuthSession();
-  const send = (credentials: RequestCredentials) =>
-    skipAuthRefresh
-      ? fetch(url, { credentials, ...rest, headers })
-      : session.fetchWithAuth(url, { credentials, ...rest, headers });
-  const bearerOnly =
-    !skipAuthRefresh &&
-    !rest.credentials &&
-    preferTokenAuth() &&
-    (session.getAccessToken() !== null || dropCookieSession());
-  let res = await send(bearerOnly ? 'omit' : 'include');
-  if (bearerOnly && res.status === 401 && !dropCookieSession()) {
-    res = await send('include');
-  }
+  const res = await fetchApi(path, { ...rest, headers });
   if (!res.ok) {
     let detail = `${path} → ${res.status}`;
     let code: string | undefined;

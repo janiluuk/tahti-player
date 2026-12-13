@@ -20,7 +20,7 @@ import { StudioPanel } from './StudioPanel';
  * top lists, comments and grant-report attribution. Each toggle saves on its
  * own. Lives in Studio → Channel → Visibility. */
 export function ProfileVisibilitySection() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [profile, setProfile] = useState<ProfileFields | null>(null);
   const [savingKey, setSavingKey] = useState<keyof ProfileFields | null>(null);
   const [profileError, setProfileError] = useState<string | null>(null);
@@ -62,7 +62,7 @@ export function ProfileVisibilitySection() {
         return;
       }
       setProfile(result.data);
-      toast.success(t('settingsBody.account.visibilitySaved'));
+      toast.success(t('settings:settingsBody.account.visibilitySaved'));
     });
   };
 
@@ -86,7 +86,7 @@ export function ProfileVisibilitySection() {
         return;
       }
       setProfile(result.data);
-      toast.success(t('settingsBody.account.visibilitySaved'));
+      toast.success(t('settings:settingsBody.account.visibilitySaved'));
     });
   };
 
@@ -94,7 +94,7 @@ export function ProfileVisibilitySection() {
     <div className="flex flex-col gap-4">
       {!profile && profileError ? (
         <PageError
-          title={t('settingsBody.account.visibilityLoadError')}
+          title={t('settings:settingsBody.account.visibilityLoadError')}
           description={profileError}
           onRetry={() => {
             setProfileError(null);
@@ -106,69 +106,91 @@ export function ProfileVisibilitySection() {
       ) : (
         <div className="flex flex-col gap-4">
           <StudioPanel
-            title={t('settingsBody.account.visibilityProfileTitle')}
-            help={t('settingsBody.account.visibilityProfileDescription')}
+            title={t('settings:settingsBody.account.visibilityProfileTitle')}
+            help={t(
+              'settings:settingsBody.account.visibilityProfileDescription',
+            )}
           >
             <div className="flex flex-col gap-5">
               <SettingsToggle
-                label={t('settingsBody.account.visibilityShowJoinDate')}
+                label={t(
+                  'settings:settingsBody.account.visibilityShowJoinDate',
+                )}
                 value={profile.showJoinDate ?? true}
                 onChange={(value) => updateVisibility('showJoinDate', value)}
               />
               <SettingsToggle
-                label={t('settingsBody.account.visibilityShowFollowers')}
+                label={t(
+                  'settings:settingsBody.account.visibilityShowFollowers',
+                )}
                 value={profile.showFollowers ?? true}
                 onChange={(value) => updateVisibility('showFollowers', value)}
               />
               <SettingsToggle
-                label={t('settingsBody.account.visibilityShowFollowing')}
+                label={t(
+                  'settings:settingsBody.account.visibilityShowFollowing',
+                )}
                 value={profile.showFollowing ?? false}
                 onChange={(value) => updateVisibility('showFollowing', value)}
               />
               <SettingsToggle
-                label={t('settingsBody.account.visibilityShowPlaysTotal')}
+                label={t(
+                  'settings:settingsBody.account.visibilityShowPlaysTotal',
+                )}
                 value={profile.showPlaysTotal ?? true}
                 onChange={(value) => updateVisibility('showPlaysTotal', value)}
               />
               <SettingsToggle
-                label={t('settingsBody.account.visibilityShowPlaysToday')}
+                label={t(
+                  'settings:settingsBody.account.visibilityShowPlaysToday',
+                )}
                 value={profile.showPlaysToday ?? false}
                 onChange={(value) => updateVisibility('showPlaysToday', value)}
               />
               <SettingsToggle
-                label={t('settingsBody.account.visibilityShowPlaysYesterday')}
+                label={t(
+                  'settings:settingsBody.account.visibilityShowPlaysYesterday',
+                )}
                 value={profile.showPlaysYesterday ?? false}
                 onChange={(value) =>
                   updateVisibility('showPlaysYesterday', value)
                 }
               />
               <SettingsToggle
-                label={t('settingsBody.account.visibilityShowDownloads')}
+                label={t(
+                  'settings:settingsBody.account.visibilityShowDownloads',
+                )}
                 value={profile.showDownloads ?? false}
                 onChange={(value) => updateVisibility('showDownloads', value)}
               />
               <SettingsToggle
-                label={t('settingsBody.account.visibilityShowLikes')}
+                label={t('settings:settingsBody.account.visibilityShowLikes')}
                 value={profile.showLikes ?? true}
                 onChange={(value) => updateVisibility('showLikes', value)}
               />
               <SettingsToggle
-                label={t('settingsBody.account.visibilityShowConnections')}
+                label={t(
+                  'settings:settingsBody.account.visibilityShowConnections',
+                )}
                 value={profile.socialLinks?.showConnections !== 'false'}
                 onChange={updateConnectionsVisibility}
               />
             </div>
           </StudioPanel>
           <StudioPanel
-            title={t('settingsBody.account.visibilityUploadsTitle')}
-            help={t('settingsBody.account.visibilityUploadsDescription')}
+            title={t('settings:settingsBody.account.visibilityUploadsTitle')}
+            help={t(
+              'settings:settingsBody.account.visibilityUploadsDescription',
+            )}
           >
             <div className="flex flex-col gap-5">
               <TopListsToggle />
               <CommentSettingsToggles />
             </div>
           </StudioPanel>
-          <StudioPanel title={t('settingsBody.account.visibilityGrantTitle')}>
+          <StudioPanel
+            title={t('settings:settingsBody.account.visibilityGrantTitle')}
+          >
             <GrantReportAttributionToggle
               profile={profile}
               onSaved={setProfile}
@@ -178,7 +200,7 @@ export function ProfileVisibilitySection() {
       )}
       {savingKey ? (
         <p className="text-foreground-secondary text-xs" role="status">
-          {t('settingsBody.account.visibilitySaving')}
+          {t('settings:settingsBody.account.visibilitySaving')}
         </p>
       ) : null}
     </div>

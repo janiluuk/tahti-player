@@ -61,7 +61,8 @@ export function AccountPanel() {
       setMembershipError(
         r.data
           ? null
-          : (r.meta.reason ?? t('settingsBody.account.membershipUnavailable')),
+          : (r.meta.reason ??
+              t('settings:settingsBody.account.membershipUnavailable')),
       );
     });
   }, [user, membershipAttempt]);
@@ -69,7 +70,9 @@ export function AccountPanel() {
   if (!user) {
     return (
       <div className="flex flex-col gap-4">
-        <SettingsHint>{t('settingsBody.account.signInPrompt')}</SettingsHint>
+        <SettingsHint>
+          {t('settings:settingsBody.account.signInPrompt')}
+        </SettingsHint>
         <Button
           size="sm"
           onClick={() => useAuthModalStore.getState().open('login')}
@@ -84,19 +87,19 @@ export function AccountPanel() {
   const tabItems: TabsItem[] = [
     {
       id: 'session',
-      label: t('settingsBody.account.tabSession'),
+      label: t('settings:settingsBody.account.tabSession'),
       icon: <User size={14} />,
       content: <AccountOverview />,
     },
     {
       id: 'membership',
-      label: t('settingsBody.account.tabMembership'),
+      label: t('settings:settingsBody.account.tabMembership'),
       icon: <Wallet size={14} />,
       content: (
         <div className="flex flex-col gap-6">
           {!membership && membershipError ? (
             <PageError
-              title={t('settingsBody.account.membershipLoadError')}
+              title={t('settings:settingsBody.account.membershipLoadError')}
               description={membershipError}
               onRetry={() => {
                 setMembershipError(null);
@@ -104,7 +107,9 @@ export function AccountPanel() {
               }}
             />
           ) : !membership ? (
-            <PageLoading label={t('settingsBody.account.membershipLoading')} />
+            <PageLoading
+              label={t('settings:settingsBody.account.membershipLoading')}
+            />
           ) : (
             <>
               <MembershipStatusPanel
@@ -116,13 +121,13 @@ export function AccountPanel() {
               />
               <MembershipInvoices />
               <SettingsHint>
-                {t('settingsBody.account.membershipRenewalHint')}
+                {t('settings:settingsBody.account.membershipRenewalHint')}
               </SettingsHint>
             </>
           )}
           <div className="flex flex-col items-start gap-3">
             <SettingsHint>
-              {t('settingsBody.account.governanceMoved')}
+              {t('settings:settingsBody.account.governanceMoved')}
             </SettingsHint>
             <ButtonLink
               to="/governance"
@@ -132,7 +137,7 @@ export function AccountPanel() {
               data-testid="account-open-coop"
             >
               <Landmark size={15} aria-hidden className="mr-1.5" />
-              {t('settingsBody.account.openCoop')}
+              {t('settings:settingsBody.account.openCoop')}
             </ButtonLink>
           </div>
         </div>
@@ -140,19 +145,19 @@ export function AccountPanel() {
     },
     {
       id: 'storage',
-      label: t('settingsBody.account.tabStorage'),
+      label: t('settings:settingsBody.account.tabStorage'),
       icon: <Database size={14} />,
       content: <AccountStoragePanel />,
     },
     {
       id: 'subscriptions',
-      label: t('settingsBody.account.tabSubsPurchases'),
+      label: t('settings:settingsBody.account.tabSubsPurchases'),
       icon: <CreditCardIcon size={14} />,
       content: <AccountBillingPanel />,
     },
     {
       id: 'privacy',
-      label: t('settingsBody.account.tabPrivacy'),
+      label: t('settings:settingsBody.account.tabPrivacy'),
       icon: <Shield size={14} />,
       content: <PrivacyDataPanel username={user.username} />,
     },
@@ -206,7 +211,7 @@ function PrivacyDataPanel({ username }: { username: string }) {
       }
       setReason('');
       setMessage(
-        t('settingsBody.account.deletionSubmitted', {
+        t('settings:settingsBody.account.deletionSubmitted', {
           ticketId: result.ticketId,
         }),
       );
@@ -216,9 +221,11 @@ function PrivacyDataPanel({ username }: { username: string }) {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h2 className="font-semibold">{t('settingsBody.account.yourData')}</h2>
+        <h2 className="font-semibold">
+          {t('settings:settingsBody.account.yourData')}
+        </h2>
         <p className="text-foreground-secondary mt-1 text-sm">
-          {t('settingsBody.account.yourDataDescription')}
+          {t('settings:settingsBody.account.yourDataDescription')}
         </p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -232,10 +239,10 @@ function PrivacyDataPanel({ username }: { username: string }) {
           <Download size={17} aria-hidden />
           <span>
             <span className="block text-sm font-semibold">
-              {t('settingsBody.account.dataExport')}
+              {t('settings:settingsBody.account.dataExport')}
             </span>
             <span className="text-foreground-secondary block text-xs">
-              {t('settingsBody.account.dataExportDescription')}
+              {t('settings:settingsBody.account.dataExportDescription')}
             </span>
           </span>
         </ButtonAnchor>
@@ -248,10 +255,10 @@ function PrivacyDataPanel({ username }: { username: string }) {
           <Download size={17} aria-hidden />
           <span>
             <span className="block text-sm font-semibold">
-              {t('settingsBody.account.pressKit')}
+              {t('settings:settingsBody.account.pressKit')}
             </span>
             <span className="text-foreground-secondary block text-xs">
-              {t('settingsBody.account.pressKitDescription')}
+              {t('settings:settingsBody.account.pressKitDescription')}
             </span>
           </span>
         </ButtonAnchor>
@@ -261,11 +268,11 @@ function PrivacyDataPanel({ username }: { username: string }) {
         <div className="flex items-center gap-2">
           <Trash2 size={17} className="text-accent-red-strong" aria-hidden />
           <h2 className="font-semibold">
-            {t('settingsBody.account.requestDeletion')}
+            {t('settings:settingsBody.account.requestDeletion')}
           </h2>
         </div>
         <p className="text-foreground-secondary text-sm">
-          {t('settingsBody.account.requestDeletionDescription')}
+          {t('settings:settingsBody.account.requestDeletionDescription')}
         </p>
         <form
           className="flex flex-col gap-3"
@@ -278,8 +285,10 @@ function PrivacyDataPanel({ username }: { username: string }) {
             value={reason}
             rows={3}
             maxLength={2000}
-            placeholder={t('settingsBody.account.deletionReasonPlaceholder')}
-            aria-label={t('settingsBody.account.deletionReasonAria')}
+            placeholder={t(
+              'settings:settingsBody.account.deletionReasonPlaceholder',
+            )}
+            aria-label={t('settings:settingsBody.account.deletionReasonAria')}
             onChange={(event) => setReason(event.target.value)}
             submitOnModEnter
           />
@@ -293,8 +302,8 @@ function PrivacyDataPanel({ username }: { username: string }) {
             >
               <Trash2 size={15} aria-hidden className="mr-1.5" />
               {pending
-                ? t('settingsBody.account.submitting')
-                : t('settingsBody.account.submitRequest')}
+                ? t('settings:settingsBody.account.submitting')
+                : t('settings:settingsBody.account.submitRequest')}
             </Button>
             {message ? (
               <p className="text-foreground-secondary text-xs" role="status">
@@ -308,7 +317,7 @@ function PrivacyDataPanel({ username }: { username: string }) {
         to="/privacy"
         className="text-foreground-secondary text-xs hover:underline"
       >
-        {t('settingsBody.account.readPrivacyPolicy', { username })}
+        {t('settings:settingsBody.account.readPrivacyPolicy', { username })}
       </Link>
     </div>
   );

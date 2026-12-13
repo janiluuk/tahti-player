@@ -109,7 +109,7 @@ const categoryKey = (id: PluginCategoryId) =>
   id === 'listener' ? 'Listener' : id === 'artist' ? 'Artist' : 'Admin';
 
 export function PluginStorePanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const isOpen = useSettingsModalStore((state) => state.isOpen);
   const pluginCategory = useSettingsModalStore((state) => state.pluginCategory);
   const user = useAuthStore((state) => state.user);
@@ -159,7 +159,9 @@ export function PluginStorePanel() {
                 }`}
               />
               <span className="truncate">
-                {t(`settingsAddOns.category${categoryKey(candidate.id)}`)}
+                {t(
+                  `settings:settingsAddOns.category${categoryKey(candidate.id)}`,
+                )}
               </span>
             </span>
           ),
@@ -177,7 +179,7 @@ export function PluginStorePanel() {
 }
 
 function ScrobblingMovedNotice() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   return (
     <Box
       variant="tertiary"
@@ -185,7 +187,7 @@ function ScrobblingMovedNotice() {
       data-testid="scrobbling-moved-notice"
     >
       <p className="text-foreground text-sm">
-        {t('settingsAddOns.scrobblingMoved')}
+        {t('settings:settingsAddOns.scrobblingMoved')}
       </p>
       <Button
         size="sm"
@@ -196,7 +198,7 @@ function ScrobblingMovedNotice() {
             .open('playback', undefined, undefined, undefined, 'integrations')
         }
       >
-        {t('settingsAddOns.openIntegrations')}
+        {t('settings:settingsAddOns.openIntegrations')}
       </Button>
     </Box>
   );
@@ -209,7 +211,7 @@ function AudienceBody({
   categoryId: PluginCategoryId;
   target: PluginCategoryTarget | null;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const category = pluginCategories(t).find(
     (candidate) => candidate.id === categoryId,
   )!;
@@ -217,7 +219,9 @@ function AudienceBody({
   return (
     <div className="flex flex-col gap-5">
       <p className="text-foreground-secondary text-sm">
-        {t(`settingsAddOns.category${categoryKey(category.id)}Description`)}
+        {t(
+          `settings:settingsAddOns.category${categoryKey(category.id)}Description`,
+        )}
       </p>
       {categoryId === 'listener' ? <ListenerAddons target={target} /> : null}
       {categoryId === 'artist' ? <ArtistAddons target={target} /> : null}
@@ -241,7 +245,7 @@ function AddonGroup({
   defaultOpen?: boolean;
   children: ReactNode;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [open, setOpen] = useState(defaultOpen);
 
   useEffect(() => {
@@ -282,7 +286,7 @@ function AddonGroup({
         <Suspense
           fallback={
             <div className="border-border flex min-h-24 items-center justify-center border-t p-3">
-              <Loader label={t('settingsAddOns.loading')} />
+              <Loader label={t('settings:settingsAddOns.loading')} />
             </div>
           }
         >
@@ -296,7 +300,7 @@ function AddonGroup({
 }
 
 function ListenerAddons({ target }: { target: PluginCategoryTarget | null }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const initial =
     target === 'listen'
       ? 'listen'
@@ -309,8 +313,8 @@ function ListenerAddons({ target }: { target: PluginCategoryTarget | null }) {
   return (
     <>
       <AddonGroup
-        title={t('settingsAddOns.radio')}
-        description={t('settingsAddOns.radioDescription')}
+        title={t('settings:settingsAddOns.radio')}
+        description={t('settings:settingsAddOns.radioDescription')}
         Icon={RadioIcon}
         tone="purple"
         defaultOpen={initial === 'radio'}
@@ -318,8 +322,8 @@ function ListenerAddons({ target }: { target: PluginCategoryTarget | null }) {
         <RadioCategory />
       </AddonGroup>
       <AddonGroup
-        title={t('settingsAddOns.listenWidgets')}
-        description={t('settingsAddOns.listenWidgetsDescription')}
+        title={t('settings:settingsAddOns.listenWidgets')}
+        description={t('settings:settingsAddOns.listenWidgetsDescription')}
         Icon={LayoutGridIcon}
         tone="blue"
         defaultOpen={initial === 'listen'}
@@ -327,8 +331,8 @@ function ListenerAddons({ target }: { target: PluginCategoryTarget | null }) {
         <ListenAddonsPanel />
       </AddonGroup>
       <AddonGroup
-        title={t('settingsAddOns.discoverWidgets')}
-        description={t('settingsAddOns.discoverWidgetsDescription')}
+        title={t('settings:settingsAddOns.discoverWidgets')}
+        description={t('settings:settingsAddOns.discoverWidgetsDescription')}
         Icon={RocketIcon}
         tone="orange"
         defaultOpen={initial === 'discovery'}
@@ -336,8 +340,8 @@ function ListenerAddons({ target }: { target: PluginCategoryTarget | null }) {
         <DiscoveryCategory />
       </AddonGroup>
       <AddonGroup
-        title={t('settingsAddOns.history')}
-        description={t('settingsAddOns.historyDescription')}
+        title={t('settings:settingsAddOns.history')}
+        description={t('settings:settingsAddOns.historyDescription')}
         Icon={HistoryIcon}
         tone="green"
         defaultOpen={initial === 'history'}
@@ -349,7 +353,7 @@ function ListenerAddons({ target }: { target: PluginCategoryTarget | null }) {
 }
 
 function ArtistAddons({ target }: { target: PluginCategoryTarget | null }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const initial =
     target === 'export' || target === 'fingerprinting'
       ? 'releasing'
@@ -364,8 +368,8 @@ function ArtistAddons({ target }: { target: PluginCategoryTarget | null }) {
   return (
     <>
       <AddonGroup
-        title={t('settingsAddOns.import')}
-        description={t('settingsAddOns.importDescription')}
+        title={t('settings:settingsAddOns.import')}
+        description={t('settings:settingsAddOns.importDescription')}
         Icon={DownloadIcon}
         tone="cyan"
         defaultOpen={initial === 'import'}
@@ -375,8 +379,8 @@ function ArtistAddons({ target }: { target: PluginCategoryTarget | null }) {
         {hasNativePlayer() ? <SoulseekAddonCard /> : null}
       </AddonGroup>
       <AddonGroup
-        title={t('settingsAddOns.releasing')}
-        description={t('settingsAddOns.releasingDescription')}
+        title={t('settings:settingsAddOns.releasing')}
+        description={t('settings:settingsAddOns.releasingDescription')}
         Icon={RocketIcon}
         tone="orange"
         defaultOpen={initial === 'releasing'}
@@ -386,8 +390,8 @@ function ArtistAddons({ target }: { target: PluginCategoryTarget | null }) {
         <ServiceCategory categoryId="fingerprinting" />
       </AddonGroup>
       <AddonGroup
-        title={t('settingsAddOns.broadcast')}
-        description={t('settingsAddOns.broadcastDescription')}
+        title={t('settings:settingsAddOns.broadcast')}
+        description={t('settings:settingsAddOns.broadcastDescription')}
         Icon={RadioTowerIcon}
         tone="red"
         defaultOpen={initial === 'broadcast'}
@@ -395,8 +399,8 @@ function ArtistAddons({ target }: { target: PluginCategoryTarget | null }) {
         <MulticastCategory />
       </AddonGroup>
       <AddonGroup
-        title={t('settingsAddOns.channel')}
-        description={t('settingsAddOns.channelDescription')}
+        title={t('settings:settingsAddOns.channel')}
+        description={t('settings:settingsAddOns.channelDescription')}
         Icon={PaletteIcon}
         tone="purple"
         defaultOpen={initial === 'channel'}
@@ -405,8 +409,8 @@ function ArtistAddons({ target }: { target: PluginCategoryTarget | null }) {
         <ChannelCategory />
       </AddonGroup>
       <AddonGroup
-        title={t('settingsAddOns.production')}
-        description={t('settingsAddOns.productionDescription')}
+        title={t('settings:settingsAddOns.production')}
+        description={t('settings:settingsAddOns.productionDescription')}
         Icon={AudioWaveformIcon}
         tone="yellow"
         defaultOpen={initial === 'production'}
@@ -418,11 +422,11 @@ function ArtistAddons({ target }: { target: PluginCategoryTarget | null }) {
 }
 
 function AdminAddons() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   return (
     <AddonGroup
-      title={t('settingsAddOns.operations')}
-      description={t('settingsAddOns.operationsDescription')}
+      title={t('settings:settingsAddOns.operations')}
+      description={t('settings:settingsAddOns.operationsDescription')}
       Icon={WrenchIcon}
       tone="blue"
       defaultOpen

@@ -28,7 +28,7 @@ async function refreshWithPassword(): Promise<void> {
  * no password yet. */
 /** `embedded` drops the heading when a dialog already titles the form. */
 export function SetPasswordForm({ embedded = false }: { embedded?: boolean }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const headingId = useId();
   const [next, setNext] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -82,7 +82,7 @@ export function SetPasswordForm({ embedded = false }: { embedded?: boolean }) {
         }}
       >
         <Input
-          label={t('settingsBody.account.newPassword')}
+          label={t('settings:settingsBody.account.newPassword')}
           variant="password"
           value={next}
           onChange={(event) => setNext(event.target.value)}
@@ -91,7 +91,7 @@ export function SetPasswordForm({ embedded = false }: { embedded?: boolean }) {
         />
         {problem ? <InlineError>{problem}</InlineError> : null}
         <Input
-          label={t('settingsBody.account.confirmNewPassword')}
+          label={t('settings:settingsBody.account.confirmNewPassword')}
           variant="password"
           value={confirm}
           onChange={(event) => setConfirm(event.target.value)}
@@ -99,7 +99,7 @@ export function SetPasswordForm({ embedded = false }: { embedded?: boolean }) {
         />
         {mismatch ? (
           <InlineError>
-            {t('settingsBody.account.passwordsMismatch')}
+            {t('settings:settingsBody.account.passwordsMismatch')}
           </InlineError>
         ) : null}
         {error ? <InlineError aria-live="polite">{error}</InlineError> : null}

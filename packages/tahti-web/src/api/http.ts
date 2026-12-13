@@ -4,21 +4,15 @@
  * duplicating fetch helpers. */
 
 import { webT } from '../lib/webT';
-import { getAuthSession } from './auth-session-client';
+import { apiBase, fetchApi } from './fetch-api';
 import { cachedGet, clearGetCache } from './getCache';
 
-export const apiBase = () => {
-  if (import.meta.env.VITE_TAHTI_API_URL?.startsWith('http')) {
-    return import.meta.env.VITE_TAHTI_API_URL.replace(/\/$/, '');
-  }
-  return '/tahti-api';
-};
+export { apiBase };
 
 export function getJson<T>(path: string): Promise<T> {
   const url = `${apiBase()}${path}`;
   return cachedGet(url, async () => {
-    const res = await getAuthSession().fetchWithAuth(url, {
-      credentials: 'include',
+    const res = await fetchApi(path, {
       headers: { Accept: 'application/json' },
     });
     if (!res.ok) {
@@ -33,9 +27,8 @@ async function sendJsonUncached<T>(
   method: 'POST' | 'PATCH' | 'PUT' | 'DELETE',
   body?: unknown,
 ): Promise<T> {
-  const res = await getAuthSession().fetchWithAuth(`${apiBase()}${path}`, {
+  const res = await fetchApi(path, {
     method,
-    credentials: 'include',
     headers: {
       Accept: 'application/json',
       ...(body ? { 'Content-Type': 'application/json' } : {}),

@@ -96,7 +96,7 @@ export function AccountOverview() {
             {user.displayName || user.username}
           </span>
           <span className="text-foreground-secondary truncate text-sm">
-            {t('settingsBody.account.signedInAs')} @{user.username}
+            {t('settings:settingsBody.account.signedInAs')} @{user.username}
           </span>
         </div>
         {hasChannel ? (
@@ -108,7 +108,7 @@ export function AccountOverview() {
             data-testid="account-edit-artist-profile"
           >
             <PencilIcon size={15} aria-hidden className="mr-1.5" />
-            {t('settingsBody.account.editArtistProfile')}
+            {t('settings:settingsBody.account.editArtistProfile')}
           </ButtonLink>
         ) : (
           <div className="flex flex-wrap gap-2">
@@ -119,7 +119,7 @@ export function AccountOverview() {
               onClick={() => open('artist')}
             >
               <UserCircle2 size={15} aria-hidden className="mr-1.5" />
-              {t('settingsBody.account.editProfile')}
+              {t('settings:settingsBody.account.editProfile')}
             </Button>
             <Button
               size="sm"
@@ -129,7 +129,7 @@ export function AccountOverview() {
                 openChannelSetup();
               }}
             >
-              {t('settingsBody.account.becomeArtist')}
+              {t('settings:settingsBody.account.becomeArtist')}
             </Button>
           </div>
         )}
@@ -137,18 +137,20 @@ export function AccountOverview() {
 
       {!hasChannel ? (
         <p className="text-foreground-secondary -mt-3 text-sm">
-          {t('settingsBody.account.becomeArtistNote')}
+          {t('settings:settingsBody.account.becomeArtistNote')}
         </p>
       ) : null}
 
       <ul
         className="border-border divide-border divide-y rounded-lg border"
-        aria-label={t('settingsBody.account.accountSettings')}
+        aria-label={t('settings:settingsBody.account.accountSettings')}
       >
         <SettingsRow
           icon={<Mail size={16} />}
-          label={t('settingsBody.account.email')}
-          value={user.email ?? t('settingsBody.account.emailRowMissing')}
+          label={t('settings:settingsBody.account.email')}
+          value={
+            user.email ?? t('settings:settingsBody.account.emailRowMissing')
+          }
           action={go(
             t('settings:uxFollowupsAdmin.accountChangeEmailOrPassword'),
             () =>
@@ -165,7 +167,7 @@ export function AccountOverview() {
         />
         <SettingsRow
           icon={<ShieldCheck size={16} />}
-          label={t('settingsBody.account.signInAndSecurity')}
+          label={t('settings:settingsBody.account.signInAndSecurity')}
           value={
             twoFactorOn === null ? undefined : (
               <Badge
@@ -174,12 +176,12 @@ export function AccountOverview() {
                 data-testid="account-2fa-status"
               >
                 {twoFactorOn
-                  ? t('settingsBody.account.twoFactorOnBadge')
-                  : t('settingsBody.account.twoFactorOffBadge')}
+                  ? t('settings:settingsBody.account.twoFactorOnBadge')
+                  : t('settings:settingsBody.account.twoFactorOffBadge')}
               </Badge>
             )
           }
-          note={t('settingsBody.account.signInAndSecurityNote')}
+          note={t('settings:settingsBody.account.signInAndSecurityNote')}
           action={go(
             twoFactorOn === false
               ? t('admin:uxFollowupsAdmin.accountTurnOnTwoFactor')
@@ -198,8 +200,8 @@ export function AccountOverview() {
         />
         <SettingsRow
           icon={<MonitorSmartphone size={16} />}
-          label={t('settingsBody.account.tabDevices')}
-          note={t('settingsBody.account.devicesRowNote')}
+          label={t('settings:settingsBody.account.tabDevices')}
+          note={t('settings:settingsBody.account.devicesRowNote')}
           action={go(
             t('settings:uxFollowupsAdmin.accountSeeDevices'),
             () =>
@@ -226,8 +228,8 @@ export function AccountOverview() {
         />
         <SettingsRow
           icon={<Database size={16} />}
-          label={t('settingsBody.account.yourData')}
-          note={t('settingsBody.account.dataRowNote')}
+          label={t('settings:settingsBody.account.yourData')}
+          note={t('settings:settingsBody.account.dataRowNote')}
           action={go(
             t('settings:uxFollowupsAdmin.accountDownloadOrDeleteData'),
             () => open('account', undefined, undefined, 'privacy'),
@@ -245,7 +247,7 @@ export function AccountOverview() {
           variant="secondary"
         >
           <Keyboard size={15} aria-hidden className="mr-1.5" />
-          {t('settingsBody.account.keyboardShortcuts')}
+          {t('settings:settingsBody.account.keyboardShortcuts')}
         </ButtonLink>
         <Button size="sm" variant="text" onClick={() => void logout()}>
           <LogOutIcon size={15} aria-hidden className="mr-1.5" />

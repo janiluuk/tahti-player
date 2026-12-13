@@ -60,13 +60,15 @@ export function DevicesSessionsPanel() {
   }, [attempt]);
 
   if (loading) {
-    return <PageLoading label={t('settingsBody.account.devicesLoading')} />;
+    return (
+      <PageLoading label={t('settings:settingsBody.account.devicesLoading')} />
+    );
   }
 
   if (loadError && sessions.length === 0) {
     return (
       <PageError
-        title={t('settingsBody.account.devicesLoadError')}
+        title={t('settings:settingsBody.account.devicesLoadError')}
         description={loadError}
         onRetry={() => setAttempt((n) => n + 1)}
       />
@@ -76,8 +78,8 @@ export function DevicesSessionsPanel() {
   if (sessions.length === 0) {
     return (
       <PageEmpty
-        title={t('settingsBody.account.devicesEmptyTitle')}
-        description={t('settingsBody.account.devicesEmptyDescription')}
+        title={t('settings:settingsBody.account.devicesEmptyTitle')}
+        description={t('settings:settingsBody.account.devicesEmptyDescription')}
       />
     );
   }
@@ -86,14 +88,14 @@ export function DevicesSessionsPanel() {
     <div className="flex flex-col gap-4">
       {loadError ? (
         <PageErrorBanner
-          title={t('settingsBody.account.devicesRefreshError')}
+          title={t('settings:settingsBody.account.devicesRefreshError')}
           description={loadError}
           onRetry={() => setAttempt((n) => n + 1)}
         />
       ) : null}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <p className="text-foreground/80 text-sm">
-          {t('settingsBody.account.devicesIntro')}
+          {t('settings:settingsBody.account.devicesIntro')}
         </p>
         <Button
           size="sm"
@@ -109,7 +111,7 @@ export function DevicesSessionsPanel() {
         {sessions.map((session) => {
           const label =
             session.deviceLabel?.trim() ||
-            t('settingsBody.account.unknownDevice');
+            t('settings:settingsBody.account.unknownDevice');
           const country = countryName(session.countryCode);
           const DeviceIcon = PHONE_LABEL.test(label)
             ? SmartphoneIcon
@@ -134,7 +136,7 @@ export function DevicesSessionsPanel() {
                     </p>
                     {session.current ? (
                       <Badge variant="pill" color="green">
-                        {t('settingsBody.account.thisDevice')}
+                        {t('settings:settingsBody.account.thisDevice')}
                       </Badge>
                     ) : null}
                   </div>
@@ -147,11 +149,13 @@ export function DevicesSessionsPanel() {
                         ·
                       </span>
                     ) : null}
-                    <span>{t('settingsBody.account.signedIn')}</span>
+                    <span>{t('settings:settingsBody.account.signedIn')}</span>
                     <ListingDate value={session.createdAt} />
                     {session.lastUsedAt ? (
                       <>
-                        <span>· {t('settingsBody.account.lastActive')}</span>
+                        <span>
+                          · {t('settings:settingsBody.account.lastActive')}
+                        </span>
                         <ListingDate value={session.lastUsedAt} />
                       </>
                     ) : null}
@@ -163,9 +167,12 @@ export function DevicesSessionsPanel() {
                       size="icon-sm"
                       variant="ghost"
                       disabled={busy}
-                      aria-label={t('settingsBody.account.signOutDevice', {
-                        device: label,
-                      })}
+                      aria-label={t(
+                        'settings:settingsBody.account.signOutDevice',
+                        {
+                          device: label,
+                        },
+                      )}
                       onClick={() => setPending(session)}
                     >
                       <LogOutIcon size={16} aria-hidden />

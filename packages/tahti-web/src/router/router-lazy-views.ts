@@ -511,7 +511,12 @@ export const StudioPlaylistEditorView = lazyRouteComponent(
   'StudioPlaylistEditorView',
 );
 export const StudioChannelView = lazyRouteComponent(
-  () => withStudioStrings(import('../views/studio/StudioChannelView')),
+  () =>
+    Promise.all([
+      import('../views/studio/StudioChannelView'),
+      loadStudioNamespace(),
+      loadSettingsNamespace(),
+    ]).then(([module]) => module),
   'StudioChannelView',
 );
 export const StudioChannelClipsView = lazyRouteComponent(

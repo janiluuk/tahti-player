@@ -1,9 +1,8 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { webT } from '../../lib/webT';
-import { getAuthSession } from '../auth-session-client';
 import type { FetchMeta } from '../client';
-import { apiBase } from '../http';
+import { fetchApi } from '../fetch-api';
 import { mockFixture } from '../mock-overrides';
 import { getMockUploadedSound, patchMockUploadedSound } from '../mock-uploads';
 import {
@@ -614,9 +613,9 @@ export async function fetchEditorStreamBlob(soundId: string): Promise<Blob> {
     }
     return res.blob();
   }
-  const res = await getAuthSession().fetchWithAuth(
-    `${apiBase()}/api/me/sound/${encodeURIComponent(soundId)}/editor/stream`,
-    { credentials: 'include', headers: { Accept: 'audio/*,*/*' } },
+  const res = await fetchApi(
+    `/api/me/sound/${encodeURIComponent(soundId)}/editor/stream`,
+    { headers: { Accept: 'audio/*,*/*' } },
   );
   if (!res.ok) {
     throw new Error(`Editor stream failed (${res.status})`);

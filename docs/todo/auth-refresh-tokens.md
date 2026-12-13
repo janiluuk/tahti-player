@@ -147,6 +147,16 @@ repo. Needs the user's go-ahead before tahti-org work starts.
   `VITE_AUTH_DROP_COOKIE_SESSION` when set in the shell (still off unless
   the deployer exports them). Flip remains owner go-ahead + 401 watch.
 
+- 2026-12-13 (Next 100i): extracted shared `api/fetch-api.ts` (`fetchApi`) so
+  every Tahti API caller (`client-request.ts`, `request-json.ts` across 30+
+  domain modules, `http.ts` across Admin, `distribution.ts`,
+  `public-sound-download.ts`, `smart-link-clicks.ts`, `listen-heartbeat.ts`,
+  `studio-sounds.ts`, and `newsletter-links.ts`) honors
+  `VITE_AUTH_PREFER_TOKENS` and `VITE_AUTH_DROP_COOKIE_SESSION` through one
+  transport (raw-fetch allowlist 33 → 32 sites; zero authenticated Tahti API
+  callers bypass `fetchApi`). Left: flip flags on beta → prod after owner
+  go-ahead.
+
 ### Phase 4 (this slice)
 
 - `createNodeConfigFileStorage` + `createInjectedStorage` in

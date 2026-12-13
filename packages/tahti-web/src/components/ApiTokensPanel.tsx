@@ -37,12 +37,15 @@ function isExpired(token: ApiToken): boolean {
 }
 
 export function ApiTokensPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const expiryOpts = [
-    { id: 'never', label: t('settingsBody.account.apiTokensExpiryNever') },
-    { id: '30', label: t('settingsBody.account.apiTokensExpiry30') },
-    { id: '90', label: t('settingsBody.account.apiTokensExpiry90') },
-    { id: '365', label: t('settingsBody.account.apiTokensExpiry365') },
+    {
+      id: 'never',
+      label: t('settings:settingsBody.account.apiTokensExpiryNever'),
+    },
+    { id: '30', label: t('settings:settingsBody.account.apiTokensExpiry30') },
+    { id: '90', label: t('settings:settingsBody.account.apiTokensExpiry90') },
+    { id: '365', label: t('settings:settingsBody.account.apiTokensExpiry365') },
   ];
   const [tokens, setTokens] = useState<ApiToken[]>([]);
   const [loading, setLoading] = useState(true);
@@ -91,9 +94,9 @@ export function ApiTokensPanel() {
       setName('');
       setCanWrite(false);
       setExpiry('never');
-      toastWithUndo(t('settingsBody.account.apiTokensCreatedToast'), {
+      toastWithUndo(t('settings:settingsBody.account.apiTokensCreatedToast'), {
         undo: () => revokeApiToken(view.id),
-        undoneMessage: t('settingsBody.account.apiTokensRevokedToast'),
+        undoneMessage: t('settings:settingsBody.account.apiTokensRevokedToast'),
         onUndone: () => {
           setTokens((current) => current.filter((item) => item.id !== view.id));
           setRevealedToken(null);
@@ -109,23 +112,23 @@ export function ApiTokensPanel() {
         return;
       }
       setTokens((current) => current.filter((item) => item.id !== token.id));
-      toast.success(t('settingsBody.account.apiTokensRevokedToast'));
+      toast.success(t('settings:settingsBody.account.apiTokensRevokedToast'));
     });
   };
 
   const showEmpty = !loadError && tokens.length === 0;
 
   return (
-    <SectionShell title={t('settingsBody.account.apiTokensTitle')}>
+    <SectionShell title={t('settings:settingsBody.account.apiTokensTitle')}>
       <p className="text-foreground-secondary mb-4 text-sm">
-        {t('settingsBody.account.apiTokensIntro')}
+        {t('settings:settingsBody.account.apiTokensIntro')}
       </p>
       <div className="mb-4 flex flex-col gap-2" data-testid="api-tokens-mcp">
         <p className="text-foreground-secondary text-sm">
-          {t('settingsBody.account.apiTokensMcpIntro')}
+          {t('settings:settingsBody.account.apiTokensMcpIntro')}
         </p>
         <Input
-          aria-label={t('settingsBody.account.apiTokensMcpUrlAria')}
+          aria-label={t('settings:settingsBody.account.apiTokensMcpUrlAria')}
           value={mcpEndpointUrl()}
           readOnly
           className="font-mono text-sm"
@@ -136,26 +139,34 @@ export function ApiTokensPanel() {
               text={mcpEndpointUrl()}
               variant="ghost"
               className="-mx-2"
-              aria-label={t('settingsBody.account.apiTokensCopyMcpAria')}
-              toastMessage={t('settingsBody.account.apiTokensUrlCopied')}
+              aria-label={t(
+                'settings:settingsBody.account.apiTokensCopyMcpAria',
+              )}
+              toastMessage={t(
+                'settings:settingsBody.account.apiTokensUrlCopied',
+              )}
             />
           }
         />
       </div>
       {loading ? (
-        <PageLoading label={t('settingsBody.account.apiTokensLoading')} />
+        <PageLoading
+          label={t('settings:settingsBody.account.apiTokensLoading')}
+        />
       ) : (
         <div className="flex flex-col gap-4">
           {revealedToken ? (
             <Alert
               tone="warning"
               className="text-foreground"
-              title={t('settingsBody.account.apiTokensNewAlert')}
+              title={t('settings:settingsBody.account.apiTokensNewAlert')}
             >
               <div className="mt-2 flex items-center gap-2">
                 <div className="min-w-0 flex-1">
                   <Input
-                    aria-label={t('settingsBody.account.apiTokensNewAria')}
+                    aria-label={t(
+                      'settings:settingsBody.account.apiTokensNewAria',
+                    )}
                     value={revealedToken}
                     readOnly
                     className="font-mono text-sm"
@@ -167,10 +178,10 @@ export function ApiTokensPanel() {
                         variant="ghost"
                         className="-mx-2"
                         toastMessage={t(
-                          'settingsBody.account.apiTokensTokenCopied',
+                          'settings:settingsBody.account.apiTokensTokenCopied',
                         )}
                         aria-label={t(
-                          'settingsBody.account.apiTokensCopyTokenAria',
+                          'settings:settingsBody.account.apiTokensCopyTokenAria',
                         )}
                       />
                     }
@@ -181,7 +192,7 @@ export function ApiTokensPanel() {
                   variant="text"
                   onClick={() => setRevealedToken(null)}
                 >
-                  {t('settingsBody.account.apiTokensDismiss')}
+                  {t('settings:settingsBody.account.apiTokensDismiss')}
                 </Button>
               </div>
             </Alert>
@@ -189,7 +200,7 @@ export function ApiTokensPanel() {
 
           {loadError && tokens.length === 0 ? (
             <PageError
-              title={t('settingsBody.account.apiTokensLoadError')}
+              title={t('settings:settingsBody.account.apiTokensLoadError')}
               description={loadError}
               onRetry={() => {
                 setLoading(true);
@@ -198,13 +209,15 @@ export function ApiTokensPanel() {
             />
           ) : tokens.length === 0 ? (
             <PageEmpty
-              title={t('settingsBody.account.apiTokensEmptyTitle')}
-              description={t('settingsBody.account.apiTokensEmptyDescription')}
+              title={t('settings:settingsBody.account.apiTokensEmptyTitle')}
+              description={t(
+                'settings:settingsBody.account.apiTokensEmptyDescription',
+              )}
               action={
                 adding ? undefined : (
                   <Button size="sm" onClick={() => setAdding(true)}>
                     <KeyRoundIcon size={16} aria-hidden />
-                    {t('settingsBody.account.apiTokensNew')}
+                    {t('settings:settingsBody.account.apiTokensNew')}
                   </Button>
                 )
               }
@@ -213,7 +226,9 @@ export function ApiTokensPanel() {
             <>
               {loadError ? (
                 <PageErrorBanner
-                  title={t('settingsBody.account.apiTokensRefreshError')}
+                  title={t(
+                    'settings:settingsBody.account.apiTokensRefreshError',
+                  )}
                   description={loadError}
                   onRetry={() => {
                     setLoading(true);
@@ -235,26 +250,34 @@ export function ApiTokensPanel() {
                         </span>
                         {isExpired(token) ? (
                           <Badge variant="pill" color="red">
-                            {t('settingsBody.account.apiTokensExpired')}
+                            {t(
+                              'settings:settingsBody.account.apiTokensExpired',
+                            )}
                           </Badge>
                         ) : null}
                       </p>
                       <p className="text-foreground-secondary flex flex-wrap items-center gap-x-1 text-xs">
                         <span>
                           {token.scopes.includes('write')
-                            ? t('settingsBody.account.apiTokensReadWrite')
-                            : t('settingsBody.account.apiTokensReadOnly')}{' '}
-                          · {t('settingsBody.account.apiTokensLastUsed')}
+                            ? t(
+                                'settings:settingsBody.account.apiTokensReadWrite',
+                              )
+                            : t(
+                                'settings:settingsBody.account.apiTokensReadOnly',
+                              )}{' '}
+                          ·{' '}
+                          {t('settings:settingsBody.account.apiTokensLastUsed')}
                         </span>
                         {token.lastUsedAt ? (
                           <ListingDate value={token.lastUsedAt} />
                         ) : (
                           <span>
-                            {t('settingsBody.account.apiTokensNever')}
+                            {t('settings:settingsBody.account.apiTokensNever')}
                           </span>
                         )}
                         <span>
-                          · {t('settingsBody.account.apiTokensCreated')}
+                          ·{' '}
+                          {t('settings:settingsBody.account.apiTokensCreated')}
                         </span>
                         <ListingDate value={token.createdAt} />
                         {token.expiresAt ? (
@@ -262,8 +285,12 @@ export function ApiTokensPanel() {
                             <span>
                               ·{' '}
                               {isExpired(token)
-                                ? t('settingsBody.account.apiTokensExpiredAt')
-                                : t('settingsBody.account.apiTokensExpires')}
+                                ? t(
+                                    'settings:settingsBody.account.apiTokensExpiredAt',
+                                  )
+                                : t(
+                                    'settings:settingsBody.account.apiTokensExpires',
+                                  )}
                             </span>
                             <ListingDate value={token.expiresAt} />
                           </>
@@ -275,7 +302,7 @@ export function ApiTokensPanel() {
                       variant="secondary"
                       onClick={() => setPendingRevoke(token)}
                     >
-                      {t('settingsBody.account.apiTokensRevoke')}
+                      {t('settings:settingsBody.account.apiTokensRevoke')}
                     </Button>
                   </li>
                 ))}
@@ -291,7 +318,7 @@ export function ApiTokensPanel() {
                 onClick={() => setAdding(true)}
               >
                 <KeyRoundIcon size={16} aria-hidden />
-                {t('settingsBody.account.apiTokensNew')}
+                {t('settings:settingsBody.account.apiTokensNew')}
               </Button>
             )
           ) : (
@@ -305,22 +332,26 @@ export function ApiTokensPanel() {
               {error ? <InlineError>{error}</InlineError> : null}
               <Input
                 autoComplete="off"
-                label={t('settingsBody.account.apiTokensName')}
+                label={t('settings:settingsBody.account.apiTokensName')}
                 value={name}
                 maxLength={64}
-                placeholder={t('settingsBody.account.apiTokensNamePlaceholder')}
+                placeholder={t(
+                  'settings:settingsBody.account.apiTokensNamePlaceholder',
+                )}
                 onChange={(event) => setName(event.target.value)}
               />
               <div className="text-foreground-secondary flex items-center justify-between gap-3 text-sm">
-                <span>{t('settingsBody.account.apiTokensWriteHint')}</span>
+                <span>
+                  {t('settings:settingsBody.account.apiTokensWriteHint')}
+                </span>
                 <Toggle
-                  label={t('settingsBody.account.apiTokensWriteLabel')}
+                  label={t('settings:settingsBody.account.apiTokensWriteLabel')}
                   checked={canWrite}
                   onChange={setCanWrite}
                 />
               </div>
               <Select
-                label={t('settingsBody.account.apiTokensExpiresLabel')}
+                label={t('settings:settingsBody.account.apiTokensExpiresLabel')}
                 value={expiry}
                 onValueChange={setExpiry}
                 options={expiryOpts}
@@ -332,8 +363,8 @@ export function ApiTokensPanel() {
                   type="submit"
                 >
                   {saving
-                    ? t('settingsBody.account.apiTokensCreating')
-                    : t('settingsBody.account.apiTokensCreate')}
+                    ? t('settings:settingsBody.account.apiTokensCreating')
+                    : t('settings:settingsBody.account.apiTokensCreate')}
                 </Button>
                 <Button
                   size="sm"
@@ -355,13 +386,15 @@ export function ApiTokensPanel() {
         isOpen={pendingRevoke !== null}
         title={
           pendingRevoke
-            ? t('settingsBody.account.apiTokensRevokeNamed', {
+            ? t('settings:settingsBody.account.apiTokensRevokeNamed', {
                 name: pendingRevoke.name,
               })
-            : t('settingsBody.account.apiTokensRevokeTitle')
+            : t('settings:settingsBody.account.apiTokensRevokeTitle')
         }
-        description={t('settingsBody.account.apiTokensRevokeDescription')}
-        confirmLabel={t('settingsBody.account.apiTokensRevoke')}
+        description={t(
+          'settings:settingsBody.account.apiTokensRevokeDescription',
+        )}
+        confirmLabel={t('settings:settingsBody.account.apiTokensRevoke')}
         onCancel={() => setPendingRevoke(null)}
         onConfirm={() => {
           const token = pendingRevoke;
