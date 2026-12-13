@@ -66,6 +66,8 @@ type PlayerState = {
   seekTarget: number | null;
   /** Bumped by `retry`; AudioEngine reloads the current source when it changes. */
   reloadNonce: number;
+  /** Tracks skipped in a row because they would not load; resets on play. */
+  failedSkips: number;
   /** Real waveform peaks for the current track (not stored on QueueItem /
    * Nuclear Track). Cleared when switching to a track without known peaks. */
   currentPeaks: number[] | null;
@@ -136,6 +138,9 @@ type PlayerState = {
   seekBy: (deltaSeconds: number) => void;
   clearSeekTarget: () => void;
   next: () => void;
+  /** Moves past a track that would not load, so playback never stops on a
+   * broken file. False when every queued track failed or nothing follows. */
+  skipFailed: () => boolean;
   previous: () => void;
 };
 
@@ -246,6 +251,7 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
   playerBarVisible: true,
   seekTarget: null,
   reloadNonce: 0,
+  failedSkips: 0,
   currentPeaks: null,
   peaksById: {},
   analyser: null,
@@ -634,6 +640,7 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
       status,
       error,
       failure: status === 'error' ? failure : null,
+      failedSkips: status === 'playing' ? 0 : s.failedSkips,
       restoredPending:
         status === 'playing' || status === 'loading' ? null : s.restoredPending,
       playerBarVisible:
@@ -743,6 +750,22 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
     if (!isLive && lastRadioPlayable) {
       get().play(lastRadioPlayable);
     }
+  },
+
+  skipFailed: () => {
+    const { queue, currentId, failedSkips, repeatMode } = get();
+    if (!currentId || failedSkips + 1 >= queue.length) {
+      return false;
+    }
+    const idx = queue.findIndex((q) => q.id === currentId);
+    const nextItem =
+      queue[idx + 1] ?? (repeatMode !== 'off' ? queue[0] : undefined);
+    if (!nextItem || nextItem.id === currentId) {
+      return false;
+    }
+    set({ failedSkips: failedSkips + 1 });
+    get().playQueueIndex(nextItem.id);
+    return true;
   },
 
   previous: () => {

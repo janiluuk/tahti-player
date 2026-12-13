@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.608',
+    version: '0.0.610',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'A track that won’t load no longer stops the music: the player skips straight to the next one, and the broken track is taken out of play until it is fixed.',
           'Stations you added without a logo look theirs up in the Radio Browser directory and keep it, so your Stations row fills in with real station art.',
           'Right-click any track row or card across Listen, Discover, Library, channels, releases and playlists to open the track menu right at your pointer.',
           'Tahti Radio has its own station page with the station dial, schedule and live status, and every station page shows the current programme and tracks just played.',

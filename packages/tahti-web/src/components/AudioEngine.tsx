@@ -1,9 +1,12 @@
 import type Hls from 'hls.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { toast } from 'sonner';
 
+import { i18n } from '@tahti-player/i18n';
 import type { QueueItem } from '@tahti-player/model';
 
 import { postListenEvent } from '../api/client';
+import { reportUnplayableSound } from '../api/playback-failure';
 import { probeRadioStream } from '../api/radio-sources';
 import type { TahtiPlayable } from '../api/types';
 import { useCrossfade } from '../hooks/useCrossfade';
@@ -390,6 +393,21 @@ export function AudioEngine() {
         return;
       }
       clearTimeout(startTimer);
+      if (!isStation) {
+        const soundId = listenSoundId(playable);
+        if (soundId) {
+          reportUnplayableSound(soundId);
+        }
+        if (usePlayerStore.getState().skipFailed()) {
+          toast.info(
+            i18n.t('web:playbackErrorToast.skipped', {
+              title: playable.title,
+            }),
+            { id: 'playback-skip' },
+          );
+          return;
+        }
+      }
       setStatus('error', streamFailureDescription(failure), failure);
       if (isStation) {
         useStationHealthStore.getState().markUnavailable(url, failure);
