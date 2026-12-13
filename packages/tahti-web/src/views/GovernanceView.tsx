@@ -65,7 +65,7 @@ import { useAuthStore } from '../stores/authStore';
 import { useSettingsModalStore } from '../stores/settingsModalStore';
 
 export function GovernanceView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const user = useAuthStore((s) => s.user);
   const isBoard = hasAccountRole(user, 'BOARD');
   const closeSettings = useSettingsModalStore((s) => s.close);
@@ -172,7 +172,9 @@ export function GovernanceView() {
         result.meta.source === 'api' ? (result.meta.reason ?? null) : null;
       if (reason) {
         setActionMsg(
-          t('governanceViewBatch30.couldNotLoadMoreMotions', { reason }),
+          t('governance:governanceViewBatch30.couldNotLoadMoreMotions', {
+            reason,
+          }),
         );
         setLoadingMoreMotions(false);
         return;
@@ -241,14 +243,14 @@ export function GovernanceView() {
       {!user && (
         <Box variant="secondary" className="flex flex-col gap-3">
           <p className="text-sm">
-            {t('governanceViewText.signInWithACooperative')}
+            {t('governance:governanceViewText.signInWithACooperative')}
           </p>
           <Button
             size="sm"
             className="w-fit"
             onClick={() => useAuthModalStore.getState().open('login')}
           >
-            {t('governanceViewText.logIn')}
+            {t('governance:governanceViewText.logIn')}
           </Button>
         </Box>
       )}
@@ -258,7 +260,7 @@ export function GovernanceView() {
       {user && !loading && forbidden && (
         <Box variant="secondary" className="flex flex-col gap-3">
           <p className="text-sm">
-            {t('governanceViewBatch30.motionsGated', {
+            {t('governance:governanceViewBatch30.motionsGated', {
               username: user.username,
             })}
           </p>
@@ -268,7 +270,7 @@ export function GovernanceView() {
             className="w-fit"
             onClick={() => useSettingsModalStore.getState().open('account')}
           >
-            {t('governanceViewText.manageMembership')}
+            {t('governance:governanceViewText.manageMembership')}
           </Button>
         </Box>
       )}
@@ -276,7 +278,7 @@ export function GovernanceView() {
       {user && !loading && !forbidden && (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <GovernancePanel
-            title={t('governanceViewText.needsYourAttention')}
+            title={t('governance:governanceViewText.needsYourAttention')}
             accent="red"
             icon={VoteIcon}
             variant="secondary"
@@ -293,12 +295,12 @@ export function GovernanceView() {
               variant="noShadow"
               className="mt-1 w-fit"
             >
-              {t('governanceViewText.viewAllMotions')}
+              {t('governance:governanceViewText.viewAllMotions')}
               <ArrowRightIcon size={14} aria-hidden className="ml-1.5" />
             </ButtonLink>
           </GovernancePanel>
           <GovernancePanel
-            title={t('governanceViewText.topTopics')}
+            title={t('governance:governanceViewText.topTopics')}
             accent="purple"
             icon={LandmarkIcon}
           >
@@ -347,7 +349,7 @@ export function GovernanceView() {
                     >
                       <span className="min-w-0 truncate">{request.title}</span>
                       <span className="text-foreground-secondary shrink-0 text-xs">
-                        {t('governanceViewBatch30.voteCount', {
+                        {t('governance:governanceViewBatch30.voteCount', {
                           count: request.voteCount,
                         })}
                       </span>
@@ -360,7 +362,7 @@ export function GovernanceView() {
               onClick={closeSettings}
               className="text-foreground-secondary mt-1 text-xs hover:underline"
             >
-              {t('governanceViewBatch30.viewAllTopics')}
+              {t('governance:governanceViewBatch30.viewAllTopics')}
             </Link>
           </GovernancePanel>
         </div>
@@ -369,7 +371,7 @@ export function GovernanceView() {
       {user && !loading && !forbidden && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <GovernancePanel
-            title={t('governanceViewText.publishedMeetings')}
+            title={t('governance:governanceViewText.publishedMeetings')}
             accent="blue"
             icon={UsersIcon}
           >
@@ -407,13 +409,13 @@ export function GovernanceView() {
                         {meeting.scheduledAt ? (
                           <ListingDate value={meeting.scheduledAt} />
                         ) : (
-                          t('governanceLabels.dateNotListed')
+                          t('governance:governanceLabels.dateNotListed')
                         )}{' '}
                         · {meetingStateLabel(meeting.state, t)}
                         {meeting.quorumMet !== null &&
-                          ` · ${t(meeting.quorumMet ? 'governanceLabels.quorumMet' : 'governanceLabels.quorumNotMet')}`}
+                          ` · ${t(meeting.quorumMet ? 'governance:governanceLabels.quorumMet' : 'governance:governanceLabels.quorumNotMet')}`}
                         {meeting.eligibleMemberCount !== null &&
-                          ` · ${t('governanceLabels.presentOf', { present: meeting.presentCount, eligible: meeting.eligibleMemberCount })}`}
+                          ` · ${t('governance:governanceLabels.presentOf', { present: meeting.presentCount, eligible: meeting.eligibleMemberCount })}`}
                       </div>
                       {agenda.length > 0 ? (
                         <ul className="mt-2 flex flex-col gap-1">
@@ -438,7 +440,7 @@ export function GovernanceView() {
             )}
           </GovernancePanel>
           <GovernancePanel
-            title={t('governanceViewText.publishedDocuments')}
+            title={t('governance:governanceViewText.publishedDocuments')}
             accent="cyan"
             icon={FileTextIcon}
           >
@@ -479,7 +481,7 @@ export function GovernanceView() {
                     )}
                     <div className="text-foreground-secondary mt-0.5 text-xs">
                       {document.type} ·{' '}
-                      {t('governanceViewBatch30.version', {
+                      {t('governance:governanceViewBatch30.version', {
                         version: document.version,
                       })}
                     </div>
@@ -489,7 +491,7 @@ export function GovernanceView() {
             )}
           </GovernancePanel>
           <GovernancePanel
-            title={t('governanceViewText.quarterlyReviews')}
+            title={t('governance:governanceViewText.quarterlyReviews')}
             accent="yellow"
             icon={ScrollTextIcon}
           >
@@ -516,21 +518,21 @@ export function GovernanceView() {
                         href={report.downloadUrl}
                         className="font-medium underline-offset-2 hover:underline"
                       >
-                        {t('governanceViewBatch30.quarterlyReview', {
+                        {t('governance:governanceViewBatch30.quarterlyReview', {
                           quarter: report.quarter,
                           year: report.year,
                         })}
                       </a>
                     ) : (
                       <span className="font-medium">
-                        {t('governanceViewBatch30.quarterlyReview', {
+                        {t('governance:governanceViewBatch30.quarterlyReview', {
                           quarter: report.quarter,
                           year: report.year,
                         })}
                       </span>
                     )}
                     <div className="text-foreground-secondary mt-0.5 text-xs">
-                      {t('governanceViewBatch30.preparedBy', {
+                      {t('governance:governanceViewBatch30.preparedBy', {
                         name: report.generatedByDisplayName,
                       })}
                     </div>
@@ -540,7 +542,7 @@ export function GovernanceView() {
             )}
           </GovernancePanel>
           <GovernancePanel
-            title={t('governanceViewText.memberDirectory')}
+            title={t('governance:governanceViewText.memberDirectory')}
             accent="green"
             icon={UsersIcon}
           >
@@ -566,7 +568,7 @@ export function GovernanceView() {
                     <span className="text-foreground-secondary ml-2 text-xs">
                       @{member.username}
                       {member.isBoard
-                        ? ` · ${t('governanceViewBatch30.board')}`
+                        ? ` · ${t('governance:governanceViewBatch30.board')}`
                         : ''}
                     </span>
                   </li>
@@ -578,7 +580,7 @@ export function GovernanceView() {
               onClick={closeSettings}
               className="text-foreground-secondary mt-1 text-xs hover:underline"
             >
-              {t('governanceViewBatch30.viewFullDirectory')}
+              {t('governance:governanceViewBatch30.viewFullDirectory')}
             </Link>
           </GovernancePanel>
           <CurrentBoardPanel />
@@ -591,26 +593,32 @@ export function GovernanceView() {
 
       {user && !loading && !forbidden && (
         <GovernancePanel
-          title={t('governanceViewText.submitAMotionDraft')}
+          title={t('governance:governanceViewText.submitAMotionDraft')}
           accent="orange"
           icon={VoteIcon}
         >
           <div className="flex items-center gap-1.5">
             <span className="text-foreground-secondary text-xs">
-              {t('governanceViewText.advisoryProposalsForBoardReview')}
+              {t(
+                'governance:governanceViewText.advisoryProposalsForBoardReview',
+              )}
             </span>
             <Tooltip
               side="bottom"
               content={
                 <p className="max-w-64 text-xs leading-relaxed">
-                  {t('governanceViewText.membersCanSubmitAdvisoryProposals')}
+                  {t(
+                    'governance:governanceViewText.membersCanSubmitAdvisoryProposals',
+                  )}
                 </p>
               }
             >
               <span
                 tabIndex={0}
                 role="img"
-                aria-label={t('governanceViewText.aboutMotionDrafts')}
+                aria-label={t(
+                  'governance:governanceViewText.aboutMotionDrafts',
+                )}
                 className="text-foreground-secondary hover:text-foreground inline-flex size-4 cursor-help items-center justify-center rounded-full border border-current"
               >
                 <span className="text-[10px] leading-none font-bold">?</span>
@@ -625,7 +633,7 @@ export function GovernanceView() {
               onClick={() => setDraftOpen(true)}
               data-testid="governance-draft-open"
             >
-              {t('governanceViewText.submitAMotionDraft')}
+              {t('governance:governanceViewText.submitAMotionDraft')}
             </Button>
           ) : (
             <form
@@ -652,7 +660,9 @@ export function GovernanceView() {
                   setDraftTitle('');
                   setDraftDescription('');
                   setDraftOpen(false);
-                  setActionMsg(t('governanceViewBatch30.draftSubmitted'));
+                  setActionMsg(
+                    t('governance:governanceViewBatch30.draftSubmitted'),
+                  );
                   reload();
                 });
               }}
@@ -660,8 +670,8 @@ export function GovernanceView() {
               <Input
                 value={draftTitle}
                 onChange={(event) => setDraftTitle(event.target.value)}
-                aria-label={t('governanceViewText.motionTitle')}
-                placeholder={t('governanceViewText.motionTitle')}
+                aria-label={t('governance:governanceViewText.motionTitle')}
+                placeholder={t('governance:governanceViewText.motionTitle')}
                 maxLength={200}
               />
               <Textarea
@@ -669,8 +679,12 @@ export function GovernanceView() {
                 tone="secondary"
                 value={draftDescription}
                 onChange={(event) => setDraftDescription(event.target.value)}
-                aria-label={t('governanceViewText.explainTheProposal')}
-                placeholder={t('governanceViewText.explainTheProposal')}
+                aria-label={t(
+                  'governance:governanceViewText.explainTheProposal',
+                )}
+                placeholder={t(
+                  'governance:governanceViewText.explainTheProposal',
+                )}
                 maxLength={10000}
                 rows={4}
                 className="text-sm"
@@ -687,8 +701,8 @@ export function GovernanceView() {
                   type="submit"
                 >
                   {submittingDraft
-                    ? t('governanceViewStates.submitting')
-                    : t('governanceViewStates.submitDraft')}
+                    ? t('governance:governanceViewStates.submitting')
+                    : t('governance:governanceViewStates.submitDraft')}
                 </Button>
                 <Button
                   size="sm"
@@ -750,8 +764,8 @@ export function GovernanceView() {
               onClick={loadMoreMotions}
             >
               {loadingMoreMotions
-                ? t('governanceViewStates.loading')
-                : t('governanceViewStates.loadMoreMotions')}
+                ? t('governance:governanceViewStates.loading')
+                : t('governance:governanceViewStates.loadMoreMotions')}
             </Button>
           ) : null}
         </div>
@@ -761,7 +775,7 @@ export function GovernanceView() {
 
   return (
     <ViewShell
-      title={t('governanceViewText.governance')}
+      title={t('governance:governanceViewText.governance')}
       classes={{
         root: 'px-0 pt-0',
         content: 'gap-6',

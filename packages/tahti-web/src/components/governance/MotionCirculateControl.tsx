@@ -15,7 +15,7 @@ export function MotionCirculateControl({
   motionId: string;
   circulatedAt?: string | null;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -24,7 +24,7 @@ export function MotionCirculateControl({
   if (circulatedAt && message === null) {
     return (
       <p className="text-foreground-secondary text-xs">
-        {t('motionCirculateControlBatch34.circulatedOn')}{' '}
+        {t('governance:motionCirculateControlBatch34.circulatedOn')}{' '}
         <ListingDate value={circulatedAt} />.
       </p>
     );
@@ -39,7 +39,7 @@ export function MotionCirculateControl({
         disabled={busy || message !== null}
         onClick={() => setConfirming(true)}
       >
-        {t('motionCirculateControl.circulateForSeconds')}
+        {t('governance:motionCirculateControl.circulateForSeconds')}
       </Button>
       {message ? (
         <p role="status" className="text-xs">
@@ -49,9 +49,11 @@ export function MotionCirculateControl({
       {error ? <InlineError textSize="xs">{error}</InlineError> : null}
       <ConfirmDialog
         isOpen={confirming}
-        title={t('motionCirculateControl.circulateThisDraft')}
-        description={t('motionCirculateControl.everyMemberGetsANotice')}
-        confirmLabel={t('motionCirculateControl.circulate')}
+        title={t('governance:motionCirculateControl.circulateThisDraft')}
+        description={t(
+          'governance:motionCirculateControl.everyMemberGetsANotice',
+        )}
+        confirmLabel={t('governance:motionCirculateControl.circulate')}
         onCancel={() => setConfirming(false)}
         onConfirm={() => {
           setConfirming(false);
@@ -64,7 +66,7 @@ export function MotionCirculateControl({
               return;
             }
             setMessage(
-              t('motionCirculateControlBatch34.sentToMembers', {
+              t('governance:motionCirculateControlBatch34.sentToMembers', {
                 count: result.notified,
               }),
             );

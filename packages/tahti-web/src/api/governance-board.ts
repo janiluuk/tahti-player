@@ -16,13 +16,16 @@ export type BoardSeat = {
 };
 
 export const BOARD_ROLE_LABEL_KEYS = {
-  CHAIR: 'governanceBoardBatch35.roleChair',
-  VICE_CHAIR: 'governanceBoardBatch35.roleViceChair',
-  SECRETARY: 'governanceBoardBatch35.roleSecretary',
-  TREASURER: 'governanceBoardBatch35.roleTreasurer',
-  MEMBER: 'governanceBoardBatch35.roleMember',
-  DEPUTY: 'governanceBoardBatch35.roleDeputy',
-} as const satisfies Record<GovernanceBoardRole, ParseKeys<'web'>>;
+  CHAIR: 'governance:governanceBoardBatch35.roleChair',
+  VICE_CHAIR: 'governance:governanceBoardBatch35.roleViceChair',
+  SECRETARY: 'governance:governanceBoardBatch35.roleSecretary',
+  TREASURER: 'governance:governanceBoardBatch35.roleTreasurer',
+  MEMBER: 'governance:governanceBoardBatch35.roleMember',
+  DEPUTY: 'governance:governanceBoardBatch35.roleDeputy',
+} as const satisfies Record<
+  GovernanceBoardRole,
+  ParseKeys<['web', 'governance']>
+>;
 
 export function mockCurrentBoard(): BoardSeat[] {
   return [

@@ -43,7 +43,7 @@ function termStatus(term: AdminBoardTerm): {
 
 /** Every board term the association has recorded, current ones first. */
 export function BoardTermsPanel() {
-  const { t } = useTranslation(['web', 'admin']);
+  const { t } = useTranslation(['web', 'admin', 'governance']);
   const [terms, setTerms] = useState<AdminBoardTerm[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [composing, setComposing] = useState(false);

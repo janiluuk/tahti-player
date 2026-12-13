@@ -15,7 +15,7 @@ import { GovernancePanel } from './GovernancePanel';
  * record them. Hidden until there is something to show; a failed load is
  * shown, since hiding it would read as "no conflicts declared". */
 export function MeetingConflicts({ meetingId }: { meetingId: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const [records, setRecords] = useState<MemberConflictDeclaration[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -38,7 +38,7 @@ export function MeetingConflicts({ meetingId }: { meetingId: string }) {
   if (error) {
     return (
       <GovernancePanel
-        title={t('meetingConflictsText.conflictsOfInterest')}
+        title={t('governance:meetingConflictsText.conflictsOfInterest')}
         icon={ScaleIcon}
       >
         <PageErrorBanner
@@ -56,7 +56,7 @@ export function MeetingConflicts({ meetingId }: { meetingId: string }) {
 
   return (
     <GovernancePanel
-      title={t('meetingConflictsText.conflictsOfInterest')}
+      title={t('governance:meetingConflictsText.conflictsOfInterest')}
       icon={ScaleIcon}
     >
       <ul className="divide-border divide-y">
@@ -69,8 +69,10 @@ export function MeetingConflicts({ meetingId }: { meetingId: string }) {
                 color={record.recused ? 'yellow' : 'secondary'}
               >
                 {record.recused
-                  ? t('meetingConflictsStates.steppedOutOfTheDecision')
-                  : t('meetingConflictsStates.tookPart')}
+                  ? t(
+                      'governance:meetingConflictsStates.steppedOutOfTheDecision',
+                    )
+                  : t('governance:meetingConflictsStates.tookPart')}
               </Badge>
             </div>
             <p className="text-foreground-secondary mt-0.5 text-xs">

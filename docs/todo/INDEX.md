@@ -79,7 +79,6 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [discover-events-tab.md](discover-events-tab.md) | Events tab with range / past / city / venue / search filters and calendar view, posting, banner crop, event page backdrop built; left: live post check, event gallery API deploy (tahti-org#1122 merged) |
 | partial | [mobile-bottom-nav-readability.md](mobile-bottom-nav-readability.md) | Taller bar that grows by the gesture-bar inset, bigger labels/icons; left: check on a real Android phone |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
-| partial | [next-50h-batch-2026-12.md](next-50h-batch-2026-12.md) | Next 50h (2026-12-06): finish partial leftovers — decisions folds, listen/discover i18n, ranks UI, e2e, android gates |
 | open    | [next-30d-batch-2026-12.md](next-30d-batch-2026-12.md) | Next 30d: private HLS prototype, image re-crop leftovers, MinIO asserts, live checks |
 | partial | [next-50r-batch-2026-12.md](next-50r-batch-2026-12.md) | Next 50r (2026-12-07): sign-in place check, org route tests, CSV safety, comments + questions inbox; ops leftovers listed |
 | partial | [next-50t-batch-2026-12.md](next-50t-batch-2026-12.md) | Next 50t (2026-12-07): AI DJ v1, reports status + impersonation, Spotify link ownership, artist replies on track pages; left: org release + allowlist cleanup, LocalAI from vimage |
@@ -130,7 +129,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | blocked | [desktop-smart-playlists.md](desktop-smart-playlists.md) | Manual check on real 10k+ desktop library |
 | blocked | [import-provider-set-to-native-library.md](import-provider-set-to-native-library.md) | Manual desktop run vs real hearthis.at / SoundCloud |
 | partial | [desktop-ui-slowness.md](desktop-ui-slowness.md) | Ambient backdrop cheap path + softer PlayerBar blur (2026-11-19); waiting on the user's scroll check |
-| partial | [frontend-perf-audit-2.md](frontend-perf-audit-2.md) | Initial `/` JS 504 KB gzip (0.0.607): discover locale split, lazy track menu, light `RadioTrackTable`; left: further English catalogue split, one overlay stack, `domAnimation` check |
+| partial | [frontend-perf-audit-2.md](frontend-perf-audit-2.md) | Initial `/` JS 497.8 KB gzip (0.0.608): discover + governance locale splits, lazy track menu, light `RadioTrackTable`; left: further English catalogue split, one overlay stack, `domAnimation` check |
 | partial | [tahti-radio-themed-shows.md](tahti-radio-themed-shows.md) | Tahti Radio station page + catalog station history/programme shipped (0.0.607); left: themed shows model/playout/admin + upcoming programmes for every station |
 | partial | [track-release-audit.md](track-release-audit.md) | Audit for release shipped (0.0.604–0.0.605): analysis incl. loudness range + mono, fixes, A/B, apply = new live version, entry from the tracks list; left: real-track check on beta |
 

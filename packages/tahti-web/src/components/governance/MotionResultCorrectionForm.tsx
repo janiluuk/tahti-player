@@ -41,7 +41,7 @@ export function MotionResultCorrectionForm({
   current: MotionTally;
   onCorrected: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const noteId = useId();
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState('');
@@ -62,7 +62,7 @@ export function MotionResultCorrectionForm({
         className="w-fit"
         onClick={() => setOpen(true)}
       >
-        {t('motionCorrection.correctTheResult')}
+        {t('governance:motionCorrection.correctTheResult')}
       </Button>
     );
   }
@@ -101,14 +101,14 @@ export function MotionResultCorrectionForm({
       <Textarea
         submitOnModEnter
         id={noteId}
-        label={t('motionCorrection.whatIsBeingCorrected')}
+        label={t('governance:motionCorrection.whatIsBeingCorrected')}
         rows={2}
         value={note}
         maxLength={2000}
         onChange={(e) => setNote(e.target.value)}
       />
       <Toggle
-        label={t('motionCorrection.correctTheCountToo')}
+        label={t('governance:motionCorrection.correctTheCountToo')}
         showLabel
         checked={withCount}
         onChange={setWithCount}
@@ -129,7 +129,7 @@ export function MotionResultCorrectionForm({
       {error ? <InlineError textSize="xs">{error}</InlineError> : null}
       <div className="flex gap-2">
         <Button type="submit" size="sm" disabled={busy || !note.trim()}>
-          {t('motionCorrection.addCorrection')}
+          {t('governance:motionCorrection.addCorrection')}
         </Button>
         <Button
           type="button"
@@ -138,7 +138,7 @@ export function MotionResultCorrectionForm({
           disabled={busy}
           onClick={() => setOpen(false)}
         >
-          {t('motionCorrection.cancel')}
+          {t('governance:motionCorrection.cancel')}
         </Button>
       </div>
     </form>

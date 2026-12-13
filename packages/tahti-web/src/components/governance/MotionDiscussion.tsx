@@ -33,7 +33,7 @@ export function MotionDiscussion({
   onMessage: (message: string) => void;
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const [expanded, setExpanded] = useState(defaultExpanded);
   const [comments, setComments] = useState<MotionComment[]>(
     preloadedComments ?? [],
@@ -69,7 +69,7 @@ export function MotionDiscussion({
           c.id === target.id ? { ...c, body: '', removed: true } : c,
         ),
       );
-      onMessage(t('motionDiscussionBatch30.commentRemoved'));
+      onMessage(t('governance:motionDiscussionBatch30.commentRemoved'));
     });
   };
 
@@ -127,7 +127,10 @@ export function MotionDiscussion({
               }}
             />
           ) : !commentsLoaded ? (
-            <InlineLoader label={t('motionDiscussion.loading')} textSize="xs" />
+            <InlineLoader
+              label={t('governance:motionDiscussion.loading')}
+              textSize="xs"
+            />
           ) : comments.length === 0 ? (
             <p className="text-foreground-secondary text-sm">
               {webT()('commentComposer.noComments')}
@@ -139,7 +142,7 @@ export function MotionDiscussion({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="text-foreground-secondary text-xs">
                       {c.authorDisplayName ??
-                        t('motionDiscussionBatch30.member')}
+                        t('governance:motionDiscussionBatch30.member')}
                       {c.createdAt ? (
                         <>
                           {', '}
@@ -157,13 +160,13 @@ export function MotionDiscussion({
                         })}
                         onClick={() => setRemoving(c)}
                       >
-                        {t('motionDiscussion.remove')}
+                        {t('governance:motionDiscussion.remove')}
                       </Button>
                     )}
                   </div>
                   {c.removed ? (
                     <p className="text-foreground-secondary mt-1 italic">
-                      {t('motionDiscussion.commentRemoved')}
+                      {t('governance:motionDiscussion.commentRemoved')}
                     </p>
                   ) : (
                     <p className="mt-1">{c.body}</p>
@@ -177,8 +180,8 @@ export function MotionDiscussion({
               value={commentBody}
               onChange={setCommentBody}
               posting={false}
-              ariaLabel={t('motionDiscussion.addAComment')}
-              placeholder={t('motionDiscussion.addAComment2')}
+              ariaLabel={t('governance:motionDiscussion.addAComment')}
+              placeholder={t('governance:motionDiscussion.addAComment2')}
               onSubmit={() => {
                 void postMotionComment(motion.id, commentBody.trim()).then(
                   (r) => {
@@ -188,7 +191,9 @@ export function MotionDiscussion({
                     }
                     setComments((prev) => [...prev, r.data]);
                     setCommentBody('');
-                    onMessage(t('motionDiscussionBatch30.commentPosted'));
+                    onMessage(
+                      t('governance:motionDiscussionBatch30.commentPosted'),
+                    );
                     onChanged();
                   },
                 );
@@ -200,13 +205,13 @@ export function MotionDiscussion({
       <ConfirmDialog
         destructive
         isOpen={removing !== null}
-        title={t('motionDiscussion.removeThisComment')}
+        title={t('governance:motionDiscussion.removeThisComment')}
         description={
           removing && removing.authorId !== user?.id
             ? t('motionDiscussionStates.itIsReplacedByComment')
             : t('motionDiscussionStates.itIsReplacedByComment2')
         }
-        confirmLabel={t('motionDiscussion.remove')}
+        confirmLabel={t('governance:motionDiscussion.remove')}
         onCancel={() => setRemoving(null)}
         onConfirm={confirmRemove}
       />

@@ -12,7 +12,7 @@ export function GovernanceAttentionPills({
   openMotions,
   topicsNotVoted,
 }: GovernanceAttentionPillsProps) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   return (
     <ul
       className="flex flex-wrap gap-1.5"
@@ -20,12 +20,16 @@ export function GovernanceAttentionPills({
     >
       <li>
         <Badge variant="pill" color={needVote > 0 ? 'red' : 'secondary'}>
-          {t('governanceViewBatch30.needYourVote', { count: needVote })}
+          {t('governance:governanceViewBatch30.needYourVote', {
+            count: needVote,
+          })}
         </Badge>
       </li>
       <li>
         <Badge variant="pill" color="secondary">
-          {t('governanceViewBatch30.openMotionCount', { count: openMotions })}
+          {t('governance:governanceViewBatch30.openMotionCount', {
+            count: openMotions,
+          })}
         </Badge>
       </li>
       <li>
@@ -33,7 +37,7 @@ export function GovernanceAttentionPills({
           variant="pill"
           color={topicsNotVoted > 0 ? 'purple' : 'secondary'}
         >
-          {t('governanceViewBatch30.topicsNotVotedCount', {
+          {t('governance:governanceViewBatch30.topicsNotVotedCount', {
             count: topicsNotVoted,
           })}
         </Badge>

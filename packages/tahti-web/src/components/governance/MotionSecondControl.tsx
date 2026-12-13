@@ -18,7 +18,7 @@ export function MotionSecondControl({
   motion: GovernanceMotion;
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const user = useAuthStore((s) => s.user);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -49,8 +49,8 @@ export function MotionSecondControl({
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-foreground-secondary text-xs">
           {count > 0
-            ? t('motionSecondControl.secondedBy', { count })
-            : t('motionSecondControl.noSecondsYet')}
+            ? t('governance:motionSecondControl.secondedBy', { count })
+            : t('governance:motionSecondControl.noSecondsYet')}
         </span>
         {canSecond && (
           <Button
@@ -60,8 +60,8 @@ export function MotionSecondControl({
             onClick={toggle}
           >
             {motion.youSeconded
-              ? t('motionSecondControl.withdraw')
-              : t('motionSecondControl.second')}
+              ? t('governance:motionSecondControl.withdraw')
+              : t('governance:motionSecondControl.second')}
           </Button>
         )}
       </div>

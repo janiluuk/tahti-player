@@ -13,7 +13,7 @@ export function MotionMeetingNote({
   meeting: GovernanceMotionDetail['meeting'];
   agendaItem?: GovernanceMotionDetail['agendaItem'];
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   if (!meeting) {
     return null;
   }
@@ -21,7 +21,7 @@ export function MotionMeetingNote({
     <p className="text-foreground-secondary flex items-start gap-1.5 text-sm">
       <CalendarCheckIcon size={16} aria-hidden className="mt-0.5 shrink-0" />
       <span>
-        {t('motionMeetingNoteBatch35.takenUpAt')}{' '}
+        {t('governance:motionMeetingNoteBatch35.takenUpAt')}{' '}
         <Link
           to="/governance/meetings/$id"
           params={{ id: meeting.id }}
@@ -36,7 +36,7 @@ export function MotionMeetingNote({
           </>
         ) : null}
         {agendaItem
-          ? `, ${t('motionMeetingNoteBatch35.agendaItem', {
+          ? `, ${t('governance:motionMeetingNoteBatch35.agendaItem', {
               position: agendaItem.position,
               title: agendaItem.title,
             })}`

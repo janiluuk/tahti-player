@@ -27,7 +27,7 @@ export function MotionCertificatePanel({
   motionId: string;
   isBoard?: boolean;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const [certificate, setCertificate] = useState<MotionCertificate | null>(
     null,
   );
@@ -47,7 +47,7 @@ export function MotionCertificatePanel({
 
   return (
     <GovernancePanel
-      title={t('motionCertificatePanel.resultCertificate')}
+      title={t('governance:motionCertificatePanel.resultCertificate')}
       icon={ShieldCheckIcon}
     >
       <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -67,8 +67,10 @@ export function MotionCertificatePanel({
           color={certificate.matchesRecord ? 'green' : 'red'}
         >
           {certificate.matchesRecord
-            ? t('motionCertificatePanelStates.matchesTheRecord')
-            : t('motionCertificatePanelStates.doesNotMatchTheRecord')}
+            ? t('governance:motionCertificatePanelStates.matchesTheRecord')
+            : t(
+                'governance:motionCertificatePanelStates.doesNotMatchTheRecord',
+              )}
         </Badge>
         <code className="text-foreground-secondary break-all">
           {certificate.algorithm} {certificate.digest}
@@ -81,13 +83,13 @@ export function MotionCertificatePanel({
       ) : null}
       {certificate.corrections.length > 0 ? (
         <ul
-          aria-label={t('motionCertificatePanel.corrections')}
+          aria-label={t('governance:motionCertificatePanel.corrections')}
           className="flex flex-col gap-1 text-xs"
         >
           {certificate.corrections.map((correction) => (
             <li key={correction.id}>
               <span className="font-medium">
-                {t('motionCertificatePanel.corrected')}{' '}
+                {t('governance:motionCertificatePanel.corrected')}{' '}
                 <ListingDate value={correction.createdAt} />
               </span>
               {correction.tally ? ` · ${tallyText(correction.tally)}` : ''}

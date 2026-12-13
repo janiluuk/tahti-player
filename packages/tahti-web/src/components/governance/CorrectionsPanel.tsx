@@ -23,18 +23,24 @@ import { GovernancePanel } from './GovernancePanel';
 const STATE_LABELS: Record<
   CorrectionState,
   {
-    labelKey: ParseKeys<'web'>;
+    labelKey: ParseKeys<['web', 'governance']>;
     color: 'yellow' | 'green' | 'red' | 'secondary';
   }
 > = {
   OPEN: {
-    labelKey: 'correctionsPanelBatch35.waitingForTheBoard',
+    labelKey: 'governance:correctionsPanelBatch35.waitingForTheBoard',
     color: 'yellow',
   },
-  ACCEPTED: { labelKey: 'correctionsQueuePanelMore.accepted', color: 'green' },
-  REJECTED: { labelKey: 'correctionsQueuePanelMore.rejected', color: 'red' },
+  ACCEPTED: {
+    labelKey: 'governance:correctionsQueuePanelMore.accepted',
+    color: 'green',
+  },
+  REJECTED: {
+    labelKey: 'governance:correctionsQueuePanelMore.rejected',
+    color: 'red',
+  },
   WITHDRAWN: {
-    labelKey: 'correctionsQueuePanelMore.withdrawn',
+    labelKey: 'governance:correctionsQueuePanelMore.withdrawn',
     color: 'secondary',
   },
 };
@@ -46,7 +52,7 @@ function CorrectionItem({
   correction: GovernanceCorrection;
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const state = STATE_LABELS[correction.state];
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -77,13 +83,13 @@ function CorrectionItem({
         </Badge>
       </div>
       <p className="text-foreground-secondary text-xs">
-        {t('correctionsPanel.sent')}{' '}
+        {t('governance:correctionsPanel.sent')}{' '}
         <ListingDate value={correction.createdAt} />
       </p>
       <p className="whitespace-pre-line">{correction.details}</p>
       {correction.resolutionNote ? (
         <p className="text-foreground-secondary text-xs">
-          {t('correctionsPanelBatch35.boardsAnswer', {
+          {t('governance:correctionsPanelBatch35.boardsAnswer', {
             note: correction.resolutionNote,
           })}
         </p>
@@ -96,16 +102,16 @@ function CorrectionItem({
           disabled={busy}
           onClick={() => setConfirming(true)}
         >
-          {t('correctionsPanel.withdrawRequest')}
+          {t('governance:correctionsPanel.withdrawRequest')}
         </Button>
       ) : null}
       {error ? <InlineError textSize="xs">{error}</InlineError> : null}
       <ConfirmDialog
         destructive
         isOpen={confirming}
-        title={t('correctionsPanel.withdrawThisRequest')}
-        description={t('correctionsPanel.theBoardWillNotAnswer')}
-        confirmLabel={t('correctionsPanel.withdraw')}
+        title={t('governance:correctionsPanel.withdrawThisRequest')}
+        description={t('governance:correctionsPanel.theBoardWillNotAnswer')}
+        confirmLabel={t('governance:correctionsPanel.withdraw')}
         onCancel={() => setConfirming(false)}
         onConfirm={withdraw}
       />
@@ -116,7 +122,7 @@ function CorrectionItem({
 /** Ask the board to correct your member-register data or a governance
  * record, and follow its answer (/api/v1/governance/corrections). */
 export function CorrectionsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const [corrections, setCorrections] = useState<GovernanceCorrection[] | null>(
     null,
   );
@@ -145,15 +151,15 @@ export function CorrectionsPanel() {
 
   return (
     <GovernancePanel
-      title={t('correctionsPanel.requestACorrection')}
+      title={t('governance:correctionsPanel.requestACorrection')}
       icon={PencilLineIcon}
     >
       <p className="text-foreground-secondary text-sm">
-        {t('correctionsPanel.somethingWrongInYourMember')}
+        {t('governance:correctionsPanel.somethingWrongInYourMember')}
       </p>
       {sent ? (
         <p role="status" className="text-xs">
-          {t('correctionsPanel.sentTheBoardWillAnswer')}
+          {t('governance:correctionsPanel.sentTheBoardWillAnswer')}
         </p>
       ) : null}
       {!formOpen ? (
@@ -167,7 +173,7 @@ export function CorrectionsPanel() {
           }}
           data-testid="corrections-open"
         >
-          {t('correctionsPanel.requestACorrection')}
+          {t('governance:correctionsPanel.requestACorrection')}
         </Button>
       ) : (
         <form
@@ -175,7 +181,7 @@ export function CorrectionsPanel() {
           onSubmit={(e) => {
             e.preventDefault();
             if (tooShort) {
-              setError(t('correctionsPanelBatch35.sayWhatIsWrong'));
+              setError(t('governance:correctionsPanelBatch35.sayWhatIsWrong'));
               return;
             }
             setBusy(true);
@@ -195,7 +201,7 @@ export function CorrectionsPanel() {
           }}
         >
           <Select
-            label={t('correctionsPanel.whatNeedsCorrecting')}
+            label={t('governance:correctionsPanel.whatNeedsCorrecting')}
             value={subject}
             onValueChange={(value) => setSubject(value as CorrectionSubject)}
             options={(
@@ -207,7 +213,7 @@ export function CorrectionsPanel() {
           />
           <Textarea
             submitOnModEnter
-            label={t('correctionsPanel.whatIsWrongAndWhat')}
+            label={t('governance:correctionsPanel.whatIsWrongAndWhat')}
             rows={3}
             value={details}
             maxLength={CORRECTION_DETAILS_MAX}
@@ -216,8 +222,8 @@ export function CorrectionsPanel() {
           <div className="flex flex-wrap items-center gap-2">
             <Button type="submit" size="sm" className="w-fit" disabled={busy}>
               {busy
-                ? t('correctionsPanelStates.sending')
-                : t('correctionsPanelStates.sendToTheBoard')}
+                ? t('governance:correctionsPanelStates.sending')
+                : t('governance:correctionsPanelStates.sendToTheBoard')}
             </Button>
             <Button
               size="sm"
@@ -234,7 +240,7 @@ export function CorrectionsPanel() {
       {corrections && corrections.length > 0 ? (
         <div className="flex flex-col gap-1">
           <h3 className="text-sm font-semibold">
-            {t('correctionsPanel.yourRequests')}
+            {t('governance:correctionsPanel.yourRequests')}
           </h3>
           <ul className="divide-border divide-y">
             {corrections.map((correction) => (

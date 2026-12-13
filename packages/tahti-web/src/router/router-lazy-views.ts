@@ -3,6 +3,7 @@ import { lazyRouteComponent } from '@tanstack/react-router';
 import {
   loadAdminNamespace,
   loadDiscoverNamespace,
+  loadGovernanceNamespace,
   loadStudioNamespace,
 } from '@tahti-player/i18n';
 
@@ -30,6 +31,20 @@ function withDiscoverStrings<T>(view: Promise<T>): Promise<T> {
   return Promise.all([view, loadDiscoverNamespace()]).then(
     ([module]) => module,
   );
+}
+
+function withGovernanceStrings<T>(view: Promise<T>): Promise<T> {
+  return Promise.all([view, loadGovernanceNamespace()]).then(
+    ([module]) => module,
+  );
+}
+
+function withAdminGovernanceStrings<T>(view: Promise<T>): Promise<T> {
+  return Promise.all([
+    view,
+    loadAdminNamespace(),
+    loadGovernanceNamespace(),
+  ]).then(([module]) => module);
 }
 
 export const StudioSoundView = lazyRouteComponent(
@@ -80,31 +95,31 @@ export const FeatureRequestsView = lazyRouteComponent(
   'FeatureRequestsView',
 );
 export const GovernanceView = lazyRouteComponent(
-  () => import('../views/GovernanceView'),
+  () => withGovernanceStrings(import('../views/GovernanceView')),
   'GovernanceView',
 );
 export const GovernanceMotionDetailView = lazyRouteComponent(
-  () => import('../views/GovernanceMotionDetailView'),
+  () => withGovernanceStrings(import('../views/GovernanceMotionDetailView')),
   'GovernanceMotionDetailView',
 );
 export const GovernanceMembersView = lazyRouteComponent(
-  () => import('../views/GovernanceMembersView'),
+  () => withGovernanceStrings(import('../views/GovernanceMembersView')),
   'GovernanceMembersView',
 );
 export const GovernanceMeetingDetailView = lazyRouteComponent(
-  () => import('../views/GovernanceMeetingDetailView'),
+  () => withGovernanceStrings(import('../views/GovernanceMeetingDetailView')),
   'GovernanceMeetingDetailView',
 );
 export const GovernanceGuideView = lazyRouteComponent(
-  () => import('../views/GovernanceGuideView'),
+  () => withGovernanceStrings(import('../views/GovernanceGuideView')),
   'GovernanceGuideView',
 );
 export const GovernanceDocumentsView = lazyRouteComponent(
-  () => import('../views/GovernanceGuideView'),
+  () => withGovernanceStrings(import('../views/GovernanceGuideView')),
   'GovernanceDocumentsView',
 );
 export const PublicGovernanceHistoryView = lazyRouteComponent(
-  () => import('../views/PublicGovernanceHistoryView'),
+  () => withGovernanceStrings(import('../views/PublicGovernanceHistoryView')),
   'PublicGovernanceHistoryView',
 );
 export const HelpArticleView = lazyRouteComponent(
@@ -138,19 +153,19 @@ export const StatusView = lazyRouteComponent(
   'StatusView',
 );
 export const TransparencyMethodologyView = lazyRouteComponent(
-  () => import('../views/TransparencyMethodologyView'),
+  () => withGovernanceStrings(import('../views/TransparencyMethodologyView')),
   'TransparencyMethodologyView',
 );
 export const TransparencyView = lazyRouteComponent(
-  () => import('../views/TransparencyView'),
+  () => withGovernanceStrings(import('../views/TransparencyView')),
   'TransparencyView',
 );
 export const TransparencyResolutionsView = lazyRouteComponent(
-  () => import('../views/TransparencyResolutionsView'),
+  () => withGovernanceStrings(import('../views/TransparencyResolutionsView')),
   'TransparencyResolutionsView',
 );
 export const TransparencyGrantYearView = lazyRouteComponent(
-  () => import('../views/TransparencyGrantYearView'),
+  () => withGovernanceStrings(import('../views/TransparencyGrantYearView')),
   'TransparencyGrantYearView',
 );
 export const SettingsView = lazyRouteComponent(
@@ -178,7 +193,8 @@ export const AdminFinancialView = lazyRouteComponent(
   'AdminFinancialView',
 );
 export const AdminGovernanceView = lazyRouteComponent(
-  () => withAdminStrings(import('../views/admin/AdminGovernanceView')),
+  () =>
+    withAdminGovernanceStrings(import('../views/admin/AdminGovernanceView')),
   'AdminGovernanceView',
 );
 export const AdminGrantCycleView = lazyRouteComponent(

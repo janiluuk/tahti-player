@@ -20,29 +20,35 @@ import { MotionSecondControl } from './MotionSecondControl';
 
 function stateBadge(
   state: string,
-  t: TFunction<'web'>,
+  t: TFunction<readonly ['web', 'governance']>,
 ): {
   color: 'green' | 'orange' | 'secondary';
   label: string;
 } {
   if (state === 'OPEN') {
-    return { color: 'green', label: t('governanceLabels.motionStateOpen') };
+    return {
+      color: 'green',
+      label: t('governance:governanceLabels.motionStateOpen'),
+    };
   }
   if (state === 'CLOSED') {
     return {
       color: 'secondary',
-      label: t('governanceLabels.motionStateClosed'),
+      label: t('governance:governanceLabels.motionStateClosed'),
     };
   }
   if (state === 'DRAFT') {
-    return { color: 'orange', label: t('motionCardBatch34.stateDraft') };
+    return {
+      color: 'orange',
+      label: t('governance:motionCardBatch34.stateDraft'),
+    };
   }
   return { color: 'orange', label: state };
 }
 
 function advisoryResultLabel(
   motion: GovernanceMotion,
-  t: TFunction<'web'>,
+  t: TFunction<readonly ['web', 'governance']>,
 ): string | null {
   if (motion.state !== 'CLOSED' || !motion.tally) {
     return null;
@@ -51,17 +57,17 @@ function advisoryResultLabel(
   const favoredNo = motion.tally.NO > motion.tally.YES;
   const majority = favoredYes ? 'YES' : favoredNo ? 'NO' : null;
   const result = majority
-    ? t('motionCardBatch34.advisoryFavored', {
+    ? t('governance:motionCardBatch34.advisoryFavored', {
         choice: voteChoiceLabel(majority, t),
       })
-    : t('motionCardBatch34.advisoryNoMajority');
+    : t('governance:motionCardBatch34.advisoryNoMajority');
   if (!motion.youVoted || !motion.yourChoice || !majority) {
     return result;
   }
   const won = motion.yourChoice === majority;
   return won
-    ? t('motionCardBatch34.votedWithMajority', { result })
-    : t('motionCardBatch34.votedWithMinority', { result });
+    ? t('governance:motionCardBatch34.votedWithMajority', { result })
+    : t('governance:motionCardBatch34.votedWithMinority', { result });
 }
 
 function isExpiredMotion(motion: GovernanceMotion): boolean {
@@ -98,7 +104,7 @@ export function MotionCard({
   preloadedComments?: MotionComment[];
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const [actionMsg, setActionMsg] = useState<string | null>(null);
   const [voting, setVoting] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
@@ -112,7 +118,10 @@ export function MotionCard({
 
   const expired = isExpiredMotion(motion);
   const badge = expired
-    ? { color: 'secondary' as const, label: t('motionCardFields.expired') }
+    ? {
+        color: 'secondary' as const,
+        label: t('governance:motionCardFields.expired'),
+      }
     : stateBadge(motion.state, t);
   const resultLabel = advisoryResultLabel(motion, t);
   const eligibleVoters = motion.eligibleMemberCount ?? memberCount;
@@ -140,13 +149,15 @@ export function MotionCard({
       </div>
       <p className="text-foreground-secondary mt-1 text-xs">
         {m.proposer
-          ? t('motionCardBatch34.proposedBy', { name: m.proposer })
-          : t('motionCardBatch34.motion')}
+          ? t('governance:motionCardBatch34.proposedBy', { name: m.proposer })
+          : t('governance:motionCardBatch34.motion')}
         {typeof m.totalVotes === 'number'
-          ? t('motionCardBatch34.votes', { count: m.totalVotes })
+          ? t('governance:motionCardBatch34.votes', { count: m.totalVotes })
           : ''}
         {typeof m.commentCount === 'number'
-          ? t('motionCardBatch34.comments', { count: m.commentCount })
+          ? t('governance:motionCardBatch34.comments', {
+              count: m.commentCount,
+            })
           : ''}
       </p>
       {description !== undefined && editing ? (
@@ -162,7 +173,9 @@ export function MotionCard({
             }).then((r) => {
               setSavingEdit(false);
               setActionMsg(
-                r.ok ? t('motionCardBatch34.motionUpdated') : r.error,
+                r.ok
+                  ? t('governance:motionCardBatch34.motionUpdated')
+                  : r.error,
               );
               if (r.ok) {
                 setEditing(false);
@@ -174,8 +187,8 @@ export function MotionCard({
           <Input
             value={editTitle}
             onChange={(e) => setEditTitle(e.target.value)}
-            aria-label={t('motionCard.motionTitle')}
-            placeholder={t('motionCard.motionTitle')}
+            aria-label={t('governance:motionCard.motionTitle')}
+            placeholder={t('governance:motionCard.motionTitle')}
             maxLength={200}
           />
           <Textarea
@@ -185,11 +198,11 @@ export function MotionCard({
             onChange={(e) => setEditDescription(e.target.value)}
             rows={4}
             maxLength={10000}
-            aria-label={t('motionCard.motionDescription')}
+            aria-label={t('governance:motionCard.motionDescription')}
             className="text-sm"
           />
           <Input
-            label={t('motionCard.votingCloses')}
+            label={t('governance:motionCard.votingCloses')}
             type="datetime-local"
             value={editCloseAt}
             onChange={(e) => setEditCloseAt(e.target.value)}
@@ -205,7 +218,7 @@ export function MotionCard({
               }
               type="submit"
             >
-              {t('motionCard.saveChanges')}
+              {t('governance:motionCard.saveChanges')}
             </Button>
             <Button
               size="sm"
@@ -213,7 +226,7 @@ export function MotionCard({
               disabled={savingEdit}
               onClick={() => setEditing(false)}
             >
-              {t('motionCard.cancel')}
+              {t('governance:motionCard.cancel')}
             </Button>
           </div>
         </form>
@@ -242,10 +255,10 @@ export function MotionCard({
       {m.state === 'DRAFT' && (
         <p className="text-foreground-secondary mt-1 text-xs">
           {m.openAt
-            ? t('motionCardBatch34.votingOpensOn', {
+            ? t('governance:motionCardBatch34.votingOpensOn', {
                 date: numericDate(new Date(m.openAt)),
               })
-            : t('motionCardBatch34.votingOpensAfterCirculation')}
+            : t('governance:motionCardBatch34.votingOpensAfterCirculation')}
         </p>
       )}
       <MotionSecondControl motion={m} onChanged={onChanged} />
@@ -256,14 +269,14 @@ export function MotionCard({
       />
       {m.youVoted && (
         <p className="mt-2 text-sm">
-          {t('governanceLabels.yourVote')}{' '}
+          {t('governance:governanceLabels.yourVote')}{' '}
           <Badge variant="pill" color="cyan">
             {m.yourChoice
               ? voteChoiceLabel(m.yourChoice, t)
-              : t('governanceLabels.voteRecorded')}
+              : t('governance:governanceLabels.voteRecorded')}
           </Badge>{' '}
           <span className="text-foreground-secondary text-xs">
-            {t('governanceLabels.votesCantChange')}
+            {t('governance:governanceLabels.votesCantChange')}
           </span>
         </p>
       )}
@@ -274,7 +287,7 @@ export function MotionCard({
               key={choice}
               className="border-border rounded border px-2 py-1"
             >
-              {t('governanceLabels.tallyChoice', {
+              {t('governance:governanceLabels.tallyChoice', {
                 choice: voteChoiceLabel(choice, t),
                 count: m.tally?.[choice] ?? 0,
               })}
@@ -287,14 +300,14 @@ export function MotionCard({
         typeof m.totalVotes === 'number' &&
         (m.state === 'OPEN' || m.state === 'CLOSED') && (
           <p className="text-foreground-secondary mt-2 text-xs">
-            {t('governanceLabels.membersVoted', {
+            {t('governance:governanceLabels.membersVoted', {
               votes: m.totalVotes,
               eligible: eligibleVoters,
             })}
             {m.state === 'OPEN'
-              ? t('governanceLabels.tallyAtClose')
+              ? t('governance:governanceLabels.tallyAtClose')
               : m.tally
-                ? t('governanceLabels.percentFor', {
+                ? t('governance:governanceLabels.percentFor', {
                     percent: Math.round(
                       ((m.tally.YES ?? 0) /
                         Math.max(
@@ -325,7 +338,7 @@ export function MotionCard({
                   setVoting(false);
                   setActionMsg(
                     r.ok
-                      ? t('governanceLabels.votedChoice', {
+                      ? t('governance:governanceLabels.votedChoice', {
                           choice: voteChoiceLabel(choice, t),
                         })
                       : r.error,
@@ -357,8 +370,10 @@ export function MotionCard({
                   setActionMsg(
                     r.ok
                       ? nextState === 'OPEN'
-                        ? t('motionCardStates.votingOpened')
-                        : t('motionCardStates.motionClosedAndResultPublished')
+                        ? t('governance:motionCardStates.votingOpened')
+                        : t(
+                            'governance:motionCardStates.motionClosedAndResultPublished',
+                          )
                       : r.error,
                   );
                   if (r.ok) {
@@ -369,8 +384,8 @@ export function MotionCard({
             }}
           >
             {m.state === 'DRAFT'
-              ? t('motionCardStates.openVoting')
-              : t('motionCardStates.closePublishResult')}
+              ? t('governance:motionCardStates.openVoting')
+              : t('governance:motionCardStates.closePublishResult')}
           </Button>
         </div>
       )}

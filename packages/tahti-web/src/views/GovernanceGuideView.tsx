@@ -9,7 +9,7 @@ import { governanceDocuments } from '../content/documentLinks';
 
 /** Co-op → Documents: the cooperative's public records. */
 export function GovernanceDocumentsView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   return (
     <div className="flex w-full flex-col gap-4">
       <PageBackLink
@@ -17,7 +17,7 @@ export function GovernanceDocumentsView() {
         label={t('governanceMembersView.governance')}
       />
       <ViewShell
-        title={t('governanceGuide.documentsTitle')}
+        title={t('governance:governanceGuide.documentsTitle')}
         classes={{ root: 'px-0 pt-0', content: 'gap-6' }}
       >
         <div
@@ -42,7 +42,7 @@ export function GovernanceDocumentsView() {
 /** Co-op → Guide: where each part of governance happens and what a vote
  * means. */
 export function GovernanceGuideView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   return (
     <div className="flex w-full flex-col gap-4">
       <PageBackLink
@@ -50,33 +50,39 @@ export function GovernanceGuideView() {
         label={t('governanceMembersView.governance')}
       />
       <ViewShell
-        title={t('governanceGuide.guideTitle')}
+        title={t('governance:governanceGuide.guideTitle')}
         classes={{ root: 'px-0 pt-0', content: 'gap-6' }}
       >
         <div className="flex flex-col gap-6" data-testid="governance-guide">
-          <SectionShell title={t('studioGovernanceView.whereGovernanceLives')}>
+          <SectionShell
+            title={t('governance:studioGovernanceView.whereGovernanceLives')}
+          >
             <p className="text-sm leading-relaxed">
-              {t('governanceGuide.whereItLives')}
+              {t('governance:governanceGuide.whereItLives')}
             </p>
           </SectionShell>
-          <SectionShell title={t('studioGovernanceView.discussions')}>
+          <SectionShell
+            title={t('governance:studioGovernanceView.discussions')}
+          >
             <p className="text-sm leading-relaxed">
-              {t('governanceGuide.discussionsBody')}
+              {t('governance:governanceGuide.discussionsBody')}
             </p>
             <p className="text-foreground-secondary mt-2 text-sm leading-relaxed">
-              {t('studioGovernanceView.replyingFollowsATopicSo')}
+              {t('governance:studioGovernanceView.replyingFollowsATopicSo')}
             </p>
           </SectionShell>
           <SectionShell
             title={t(
-              'studioGovernanceView.advisoryConsultationAndOfficialVotes',
+              'governance:studioGovernanceView.advisoryConsultationAndOfficialVotes',
             )}
           >
             <p className="text-sm leading-relaxed">
-              {t('studioGovernanceView.advisoryDiscussionsAndVotesCollect')}
+              {t(
+                'governance:studioGovernanceView.advisoryDiscussionsAndVotesCollect',
+              )}
             </p>
             <p className="text-foreground-secondary mt-2 text-sm leading-relaxed">
-              {t('studioGovernanceView.doNotTreatAnAdvisory')}
+              {t('governance:studioGovernanceView.doNotTreatAnAdvisory')}
             </p>
           </SectionShell>
         </div>

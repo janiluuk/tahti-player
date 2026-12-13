@@ -1,7 +1,7 @@
 import { PlusIcon } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 
-import { useTranslation } from '@tahti-player/i18n';
+import { i18n, useTranslation } from '@tahti-player/i18n';
 import { Badge, Button, InlineError, Input, Select } from '@tahti-player/ui';
 
 import {
@@ -29,23 +29,31 @@ export function electionStage(election: AdminElection): {
   label: string;
   color: 'green' | 'secondary' | 'yellow' | 'red';
 } {
-  const t = adminT();
   if (election.cancelledAt) {
-    return { label: t('governanceLabels.stateCancelled'), color: 'red' };
+    return {
+      label: i18n.t('governance:governanceLabels.stateCancelled'),
+      color: 'red',
+    };
   }
   if (election.decidedAt) {
-    return { label: t('electionsPanelText.decided'), color: 'secondary' };
+    return {
+      label: i18n.t('governance:electionsPanelText.decided'),
+      color: 'secondary',
+    };
   }
   if (
     election.nominationsCloseAt &&
     new Date(election.nominationsCloseAt) <= new Date()
   ) {
     return {
-      label: t('admin:adminCoopText.nominationsClosed'),
+      label: i18n.t('admin:adminCoopText.nominationsClosed'),
       color: 'yellow',
     };
   }
-  return { label: t('admin:adminCoopText.nominationsOpen'), color: 'green' };
+  return {
+    label: i18n.t('admin:adminCoopText.nominationsOpen'),
+    color: 'green',
+  };
 }
 
 function NewElectionForm({
@@ -55,7 +63,7 @@ function NewElectionForm({
   onClose: () => void;
   onCreated: () => void;
 }) {
-  const { t } = useTranslation(['web', 'admin']);
+  const { t } = useTranslation(['web', 'admin', 'governance']);
   const [title, setTitle] = useState('');
   const [role, setRole] = useState<GovernanceBoardRole>('MEMBER');
   const [seats, setSeats] = useState('1');
@@ -150,7 +158,7 @@ function NewElectionForm({
 
 /** Board elections: call one, follow it to the result. */
 export function ElectionsAdminPanel() {
-  const { t } = useTranslation(['web', 'admin']);
+  const { t } = useTranslation(['web', 'admin', 'governance']);
   const [elections, setElections] = useState<AdminElection[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [composing, setComposing] = useState(false);

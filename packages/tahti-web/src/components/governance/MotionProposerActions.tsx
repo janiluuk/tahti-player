@@ -1,7 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 
-import { useTranslation } from '@tahti-player/i18n';
+import { i18n, useTranslation } from '@tahti-player/i18n';
 import {
   Button,
   EditIconButton,
@@ -16,18 +16,18 @@ import {
 } from '../../api/governance-drafts';
 import type { GovernanceMotion } from '../../api/types';
 import { isMotionProposer } from '../../lib/motionProposer';
-import { webT } from '../../lib/webT';
 import { useAuthStore } from '../../stores/authStore';
 import { ConfirmDialog } from '../ConfirmDialog';
 
 function savedMessage(secondsCleared: number): string {
-  const t = webT();
   if (secondsCleared === 0) {
-    return t('motionDraftSaved.saved');
+    return i18n.t('governance:motionDraftSaved.saved');
   }
   return secondsCleared === 1
-    ? t('motionDraftSaved.clearedOne')
-    : t('motionDraftSaved.clearedMany', { count: secondsCleared });
+    ? i18n.t('governance:motionDraftSaved.clearedOne')
+    : i18n.t('governance:motionDraftSaved.clearedMany', {
+        count: secondsCleared,
+      });
 }
 
 export function MotionProposerActions({
@@ -39,7 +39,7 @@ export function MotionProposerActions({
   description?: string;
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const user = useAuthStore((s) => s.user);
   const navigate = useNavigate();
   const [confirming, setConfirming] = useState(false);
@@ -100,7 +100,7 @@ export function MotionProposerActions({
         <Input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          aria-label={t('motionProposer.draftTitle')}
+          aria-label={t('governance:motionProposer.draftTitle')}
           maxLength={200}
         />
         <Textarea
@@ -110,12 +110,12 @@ export function MotionProposerActions({
           onChange={(e) => setText(e.target.value)}
           rows={5}
           maxLength={10000}
-          aria-label={t('motionProposer.draftText')}
+          aria-label={t('governance:motionProposer.draftText')}
           className="text-sm"
         />
         {(motion.secondCount ?? 0) > 0 && (
           <p className="text-foreground-secondary text-xs">
-            {t('motionProposer.changingTheTextClearsThe')}
+            {t('governance:motionProposer.changingTheTextClearsThe')}
           </p>
         )}
         <div className="flex flex-wrap gap-2">
@@ -124,7 +124,7 @@ export function MotionProposerActions({
             disabled={busy || !title.trim() || !text.trim()}
             type="submit"
           >
-            {t('motionProposer.saveDraft')}
+            {t('governance:motionProposer.saveDraft')}
           </Button>
           <Button
             size="sm"
@@ -132,7 +132,7 @@ export function MotionProposerActions({
             disabled={busy}
             onClick={() => setEditing(false)}
           >
-            {t('motionProposer.cancel')}
+            {t('governance:motionProposer.cancel')}
           </Button>
         </div>
         {error && <InlineError textSize="xs">{error}</InlineError>}
@@ -144,11 +144,11 @@ export function MotionProposerActions({
     <div className="mt-3 flex flex-col gap-1">
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-foreground-secondary text-xs">
-          {t('motionProposer.youProposedThisDraft')}
+          {t('governance:motionProposer.youProposedThisDraft')}
         </span>
         {description !== undefined && (
           <EditIconButton
-            label={t('motionProposer.editDraft')}
+            label={t('governance:motionProposer.editDraft')}
             disabled={busy}
             onClick={() => {
               setTitle(motion.title);
@@ -164,7 +164,7 @@ export function MotionProposerActions({
           disabled={busy}
           onClick={() => setConfirming(true)}
         >
-          {t('motionProposer.withdrawDraft')}
+          {t('governance:motionProposer.withdrawDraft')}
         </Button>
       </div>
       {notice && (
@@ -176,9 +176,9 @@ export function MotionProposerActions({
       <ConfirmDialog
         destructive
         isOpen={confirming}
-        title={t('motionProposer.withdrawThisMotion')}
-        description={t('motionProposer.theDraftItsDiscussionAnd')}
-        confirmLabel={t('motionProposer.withdraw')}
+        title={t('governance:motionProposer.withdrawThisMotion')}
+        description={t('governance:motionProposer.theDraftItsDiscussionAnd')}
+        confirmLabel={t('governance:motionProposer.withdraw')}
         onCancel={() => setConfirming(false)}
         onConfirm={withdraw}
       />
