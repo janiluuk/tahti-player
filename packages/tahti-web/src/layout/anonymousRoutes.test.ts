@@ -26,6 +26,8 @@ describe('isAnonymousRouteAllowed', () => {
     '/schedule',
     '/more',
     '/admin/map',
+    '/groups',
+    '/groups/trance-mixes',
     '/library',
     '/library/favorites',
     '/favorites',

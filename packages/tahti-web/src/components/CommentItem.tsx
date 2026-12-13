@@ -90,7 +90,9 @@ export function CommentItem({
           </span>
           {meta}
           {comment.isQuestion ? (
-            <Badge color="yellow">{t('commentThreads.question')}</Badge>
+            <Badge variant="pill" color="yellow">
+              {t('commentThreads.question')}
+            </Badge>
           ) : null}
           <ListingDate
             value={comment.createdAt}

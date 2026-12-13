@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   fallbackSettingsSection,
   isSettingsSectionAvailable,
+  resolveSettingsSectionAlias,
   settingsNavFor,
   type SettingsNavAudience,
 } from './settingsNav';
@@ -114,5 +115,15 @@ describe('settingsNavFor', () => {
     const visitor = { signedIn: false, hasChannel: false };
     expect(isSettingsSectionAvailable('account', visitor)).toBe(false);
     expect(fallbackSettingsSection(visitor)).toBe('themes');
+  });
+});
+
+describe('resolveSettingsSectionAlias', () => {
+  it('opens What’s new for /settings/about and keeps the older aliases', () => {
+    expect(resolveSettingsSectionAlias('about')).toBe('whats-new');
+    expect(resolveSettingsSectionAlias('language')).toBe('general');
+    expect(resolveSettingsSectionAlias('integrations')).toBe('playback');
+    expect(resolveSettingsSectionAlias('themes')).toBe('themes');
+    expect(resolveSettingsSectionAlias(undefined)).toBeUndefined();
   });
 });

@@ -50,6 +50,16 @@ describe('Badge', () => {
     expect(container).toMatchSnapshot();
   });
 
+  it('renders text as a pill when no variant is given', () => {
+    const { getByText } = render(<Badge color="yellow">Question</Badge>);
+    expect(getByText('Question').className).toContain('rounded-full px-2');
+  });
+
+  it('renders a dot when no variant and no text are given', () => {
+    const { container } = render(<Badge color="green" />);
+    expect(container.firstElementChild?.className).toContain('size-2.5');
+  });
+
   it('throws error when dot variant has children', () => {
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     // React's dev-mode invokeGuardedCallback re-dispatches this render error

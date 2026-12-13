@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import * as groups from '../api/groups';
 import { mockFetchPublicGroup } from '../api/groups-mock';
+import { useAuthStore } from '../stores/authStore';
 import { renderWithRouter } from '../test/renderWithRouter';
 import { GroupDetailView } from './GroupDetailView';
 
@@ -20,6 +21,20 @@ describe('GroupDetailView', () => {
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
+    useAuthStore.setState({ user: null });
+  });
+
+  it('offers a visitor Join, not the owner controls the API sent', async () => {
+    useAuthStore.setState({ user: null, hydrated: true, loading: false });
+    vi.spyOn(groups, 'fetchPublicGroup').mockResolvedValue(
+      group('Trance mixes'),
+    );
+    await renderWithRouter(<GroupDetailView slug="trance-mixes" />);
+    expect(
+      await screen.findByRole('button', { name: /Join group|Request to join/ }),
+    ).toBeTruthy();
+    expect(screen.queryByText(/You are owner/i)).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Leave group' })).toBeNull();
   });
 
   it('shows the last loaded group at once and swaps in the refresh', async () => {

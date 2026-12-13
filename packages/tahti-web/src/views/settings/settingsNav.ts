@@ -212,3 +212,15 @@ export function isSettingsSectionId(
 ): value is SettingsSectionId {
   return Boolean(value && settingsNav(webT()).some((n) => n.id === value));
 }
+
+const SETTINGS_SECTION_ALIASES: Record<string, SettingsSectionId> = {
+  language: 'general',
+  integrations: 'playback',
+  about: 'whats-new',
+};
+
+export function resolveSettingsSectionAlias(
+  raw: string | undefined,
+): string | undefined {
+  return raw ? (SETTINGS_SECTION_ALIASES[raw] ?? raw) : raw;
+}

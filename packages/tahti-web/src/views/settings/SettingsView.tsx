@@ -21,7 +21,11 @@ import {
   isNotificationsTabId,
   isSecurityTabId,
 } from './panels/accountTabGroups';
-import { isSettingsSectionId, type SettingsSectionId } from './settingsNav';
+import {
+  isSettingsSectionId,
+  resolveSettingsSectionAlias,
+  type SettingsSectionId,
+} from './settingsNav';
 import { socialCallbackToast } from './socialCallback';
 
 const ARTIST_SECTIONS: readonly ArtistSettingsSection[] = [
@@ -143,12 +147,7 @@ export function SettingsView() {
   });
   const toastedCallbackRef = useRef<string | null>(null);
   const rawSectionId = pathname.match(/^\/settings\/([^/]+)/)?.[1];
-  const sectionId =
-    rawSectionId === 'language'
-      ? 'general'
-      : rawSectionId === 'integrations'
-        ? 'playback'
-        : rawSectionId;
+  const sectionId = resolveSettingsSectionAlias(rawSectionId);
   const section: SettingsSectionId = isSettingsSectionId(sectionId)
     ? sectionId
     : 'account';
