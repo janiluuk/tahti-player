@@ -1,12 +1,7 @@
 import { fetchChannel } from './client';
 import { requestJson } from './client-request';
 import { listEnabledMockInternetRadioPresets } from './internetRadioPresetsMockStore';
-import {
-  mockRadio,
-  mockRadioRecentlyPlayed,
-  radioToPlayable,
-  TAHTI_RADIO_SLUG,
-} from './mock';
+import { mockRadio, mockRadioRecentlyPlayed } from './mock';
 import {
   allowMockFallback,
   apiErrorMeta,
@@ -15,6 +10,7 @@ import {
   withMockFallback,
   type FetchMeta,
 } from './mode';
+import { radioToPlayable, TAHTI_RADIO_SLUG } from './playables';
 import type { PublicChannel, RadioNowPlaying, TahtiPlayable } from './types';
 
 async function getJson<T>(path: string): Promise<T> {

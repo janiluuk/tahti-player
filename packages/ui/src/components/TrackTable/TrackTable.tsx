@@ -7,7 +7,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from '@tanstack/react-table';
-import { useMemo, useRef } from 'react';
+import { useMemo, useRef, type ReactNode } from 'react';
 
 import { Track } from '@tahti-player/model';
 
@@ -21,11 +21,11 @@ import { useReorder } from './hooks/useReorder';
 import { useRowSelection } from './hooks/useRowSelection';
 import { useSorting } from './hooks/useSorting';
 import { useVirtualRows } from './hooks/useVirtualRows';
-import { ReorderLayer } from './ReorderLayer';
-import { SortableRow } from './SortableRow';
 import { Toolbar } from './Toolbar';
+import { PlainTrackRow } from './TrackRowView';
 import { TrackTableProvider } from './TrackTableContext';
 import { TrackTableProps } from './types';
+import { useReorderDnd } from './useReorderDnd';
 import { getActionsColumn } from './utils/columns';
 import { DEFAULT_OVERSCAN, DEFAULT_ROW_HEIGHT } from './utils/constants';
 import { VirtualizedBody } from './VirtualizedBody';
@@ -151,6 +151,10 @@ export function TrackTable<T extends Track = Track>({
   );
 
   const dndItems = rows.map((row) => getItemId(row.original, row.index));
+  const dnd = useReorderDnd(isReorderable);
+  const ReorderLayer = isReorderable && dnd ? dnd.ReorderLayer : null;
+  const Row = isReorderable && dnd ? dnd.SortableRow : PlainTrackRow;
+  const awaitingDnd = isReorderable && !dnd;
 
   const testViewportHeight = rowHeight * 12;
 
@@ -178,8 +182,8 @@ export function TrackTable<T extends Track = Track>({
           className="min-h-0 flex-1"
           testViewportHeight={testViewportHeight}
         >
-          <ReorderLayer
-            enabled={isReorderable}
+          <ReorderWrap
+            layer={ReorderLayer}
             items={dndItems}
             onDragStart={onDragStart}
             onDragEnd={onDragEnd as (evt: DragEndEvent) => void}
@@ -187,8 +191,10 @@ export function TrackTable<T extends Track = Track>({
             <table
               role="table"
               aria-label={ariaLabel}
+              aria-busy={awaitingDnd || undefined}
               className={cn(
                 'border-border text-foreground relative w-full table-fixed border-(length:--border-width)',
+                awaitingDnd && 'pointer-events-none',
                 classes?.root,
               )}
             >
@@ -221,7 +227,7 @@ export function TrackTable<T extends Track = Track>({
                 colSpan={colCount}
                 rowHeight={rowHeight}
                 renderRow={({ row, virtual }) => (
-                  <SortableRow
+                  <Row
                     key={getItemId(row.original, row.index)}
                     row={row}
                     itemId={getItemId(row.original, row.index)}
@@ -233,9 +239,37 @@ export function TrackTable<T extends Track = Track>({
                 )}
               />
             </table>
-          </ReorderLayer>
+          </ReorderWrap>
         </ScrollableArea>
       </div>
     </TrackTableProvider>
+  );
+}
+
+function ReorderWrap({
+  layer: Layer,
+  items,
+  onDragStart,
+  onDragEnd,
+  children,
+}: {
+  layer: (typeof import('./reorderDnd'))['ReorderLayer'] | null;
+  items: string[];
+  onDragStart?: () => void;
+  onDragEnd?: (evt: DragEndEvent) => void;
+  children: ReactNode;
+}) {
+  if (!Layer) {
+    return <>{children}</>;
+  }
+  return (
+    <Layer
+      enabled
+      items={items}
+      onDragStart={onDragStart}
+      onDragEnd={onDragEnd}
+    >
+      {children}
+    </Layer>
   );
 }

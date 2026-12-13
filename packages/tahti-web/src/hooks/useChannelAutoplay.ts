@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-import { channelToPlayable } from '../api/mock';
+import { channelToPlayable } from '../api/playables';
 import type { PublicChannel } from '../api/types';
 import { channelAutoplayAction } from '../lib/channelAutoplay';
 import { usePlaybackPrefsStore } from '../stores/playbackPrefsStore';

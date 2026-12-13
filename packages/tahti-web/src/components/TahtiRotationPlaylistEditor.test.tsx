@@ -1,5 +1,11 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, within } from '@testing-library/react';
+import {
+  cleanup,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -39,6 +45,13 @@ const renderEditor = (
   return { onReorder };
 };
 
+const reorderReady = () =>
+  waitFor(() =>
+    expect(
+      document.querySelector('[aria-roledescription="sortable"]'),
+    ).not.toBeNull(),
+  );
+
 const rowFor = (title: string) =>
   screen
     .getAllByTestId('track-row')
@@ -69,6 +82,7 @@ describe('TahtiRotationPlaylistEditor', () => {
 
   it('moves a row down from its menu', async () => {
     const { onReorder } = renderEditor();
+    await reorderReady();
     await userEvent.click(
       within(rowFor('Night Transit')).getByTestId('track-context-menu-button'),
     );
@@ -83,6 +97,7 @@ describe('TahtiRotationPlaylistEditor', () => {
 
   it('moves a row to the top from its menu', async () => {
     const { onReorder } = renderEditor();
+    await reorderReady();
     await userEvent.click(
       within(rowFor('Signal Bloom')).getByTestId('track-context-menu-button'),
     );

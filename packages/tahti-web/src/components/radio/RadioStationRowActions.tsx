@@ -1,12 +1,14 @@
 import { PlusIcon } from 'lucide-react';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import { Button } from '@tahti-player/ui';
 
 import { useRadioBrowserStore } from '../../stores/radioBrowserStore';
-import { RadioBrowserDirectoryCard } from '../plugin-store/radio-category/RadioBrowserDirectoryCard';
-import { ConfigureDialogHost } from '../plugin-store/shared';
+
+const RadioBrowseDialog = lazy(() =>
+  import('./RadioBrowseDialog').then((m) => ({ default: m.RadioBrowseDialog })),
+);
 
 /** Radio station row toolbar: Add station opens the Radio Browser add-on's
  * dialog, which browses the directory and adds a station by its URL. */
@@ -29,11 +31,9 @@ export function RadioStationRowActions() {
         <span className="ml-1.5">{t('addStations.addStation')}</span>
       </Button>
       {browseOpen ? (
-        <ConfigureDialogHost.Provider
-          value={{ onClose: () => setBrowseOpen(false) }}
-        >
-          <RadioBrowserDirectoryCard />
-        </ConfigureDialogHost.Provider>
+        <Suspense fallback={null}>
+          <RadioBrowseDialog onClose={() => setBrowseOpen(false)} />
+        </Suspense>
       ) : null}
     </div>
   );

@@ -1,13 +1,11 @@
 import { webT } from '../lib/webT';
 import { requestJson } from './client-request';
 import {
-  DEMO_HLS,
   mockDirectory,
   mockFeed,
   mockLatestTracks,
   mockReplayingChannels,
   mockSearch,
-  TAHTI_RADIO_SLUG,
 } from './mock';
 import { mockFixture } from './mock-overrides';
 import {
@@ -17,6 +15,7 @@ import {
   withMockFallback,
   type FetchMeta,
 } from './mode';
+import { DEMO_HLS, TAHTI_RADIO_SLUG } from './playables';
 import type {
   ChannelDirectoryResponse,
   FeedResponse,

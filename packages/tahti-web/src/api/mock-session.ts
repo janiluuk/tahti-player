@@ -31,18 +31,23 @@ export type MockOauthId =
 
 let sessionUser: AuthUser | null = null;
 
-const following = new Map<string, FollowListUser>(
-  mockDirectory()
-    .items.slice(0, 2)
-    .map((c) => [
-      c.slug,
-      {
-        username: c.slug,
-        displayName: c.displayName,
-        avatarUrl: c.avatarUrl,
-      },
-    ]),
-);
+let followingState: Map<string, FollowListUser> | null = null;
+
+function following(): Map<string, FollowListUser> {
+  followingState ??= new Map<string, FollowListUser>(
+    mockDirectory()
+      .items.slice(0, 2)
+      .map((c) => [
+        c.slug,
+        {
+          username: c.slug,
+          displayName: c.displayName,
+          avatarUrl: c.avatarUrl,
+        },
+      ]),
+  );
+  return followingState;
+}
 
 let subscriptions: FanSubscriptionRow[] = [
   {
@@ -113,12 +118,12 @@ export function clearMockSessionUser(): void {
 }
 
 export function listMockFollowing(): FollowListUser[] {
-  return Array.from(following.values());
+  return Array.from(following().values());
 }
 
 export function mockFollow(username: string): void {
   const channel = mockChannel(username);
-  following.set(username, {
+  following().set(username, {
     username: channel.user.username,
     displayName: channel.user.displayName,
     avatarUrl: channel.user.avatarUrl,
@@ -126,17 +131,17 @@ export function mockFollow(username: string): void {
 }
 
 export function mockUnfollow(username: string): void {
-  following.delete(username);
+  following().delete(username);
 }
 
 export function clearMockFollowing(): void {
-  following.clear();
+  following().clear();
 }
 
 export function replaceMockFollowing(users: FollowListUser[]): void {
-  following.clear();
+  following().clear();
   for (const user of users) {
-    following.set(user.username, { ...user });
+    following().set(user.username, { ...user });
   }
 }
 

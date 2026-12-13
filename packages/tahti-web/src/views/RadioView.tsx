@@ -6,7 +6,7 @@ import {
   ListOrderedIcon,
   MicIcon,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
@@ -59,7 +59,6 @@ import {
 import { RadioPlayerWidget } from '../components/radio/RadioPlayerWidget';
 import { RadioTrackTable } from '../components/radio/RadioTrackTable';
 import { SongRequestButton } from '../components/radio/SongRequestButton';
-import { RadioBookingCalendar } from '../components/RadioBookingCalendar';
 import { RadioUpNextPanel } from '../components/RadioUpNextPanel';
 import { StationUnavailableNotice } from '../components/StationUnavailableNotice';
 import { OnAirBadge } from '../components/tahti/OnAirBadge';
@@ -74,6 +73,12 @@ import { RADIO_TABS, radioTabFromSearch } from '../lib/radioTabs';
 import { useAuthStore } from '../stores/authStore';
 import { useLibraryStore } from '../stores/libraryStore';
 import { playableFromQueueItem, usePlayerStore } from '../stores/playerStore';
+
+const RadioBookingCalendar = lazy(() =>
+  import('../components/RadioBookingCalendar').then((m) => ({
+    default: m.RadioBookingCalendar,
+  })),
+);
 
 const UPCOMING_WINDOW_DAYS = 14;
 const UPCOMING_LIMIT = 8;
@@ -104,6 +109,12 @@ export function RadioView() {
   >({});
   const [infoTrack, setInfoTrack] = useState<TrackInfo | null>(null);
   const [calendarOpen, setCalendarOpen] = useState(false);
+  const [calendarLoaded, setCalendarLoaded] = useState(false);
+  useEffect(() => {
+    if (calendarOpen) {
+      setCalendarLoaded(true);
+    }
+  }, [calendarOpen]);
   const search = useSearch({ strict: false }) as { tab?: string };
   const activeTab = radioTabFromSearch(search.tab);
   const navigate = useNavigate();
@@ -689,11 +700,15 @@ export function RadioView() {
         track={infoTrack}
       />
 
-      <RadioBookingCalendar
-        isOpen={calendarOpen}
-        onClose={() => setCalendarOpen(false)}
-        onBooked={reloadUpcoming}
-      />
+      {calendarLoaded ? (
+        <Suspense fallback={null}>
+          <RadioBookingCalendar
+            isOpen={calendarOpen}
+            onClose={() => setCalendarOpen(false)}
+            onBooked={reloadUpcoming}
+          />
+        </Suspense>
+      ) : null}
     </section>
   );
 }

@@ -1,18 +1,14 @@
 import { i18n } from '@tahti-player/i18n';
 
 import { requestJson } from './client-request';
-import {
-  channelToPlayable,
-  DEMO_MP3,
-  mockChannel,
-  mockCollection,
-} from './mock';
+import { mockChannel, mockCollection } from './mock';
 import {
   allowMockFallback,
   failMeta,
   isForceMock,
   type FetchMeta,
 } from './mode';
+import { channelToPlayable, DEMO_MP3 } from './playables';
 import type {
   ChannelEmbedView,
   CollectionEmbedView,

@@ -4,7 +4,6 @@ import { webT } from '../../lib/webT';
 import { getAuthSession } from '../auth-session-client';
 import type { FetchMeta } from '../client';
 import { apiBase } from '../http';
-import { DEMO_MP3 } from '../mock';
 import { mockFixture } from '../mock-overrides';
 import { getMockUploadedSound, patchMockUploadedSound } from '../mock-uploads';
 import {
@@ -14,6 +13,7 @@ import {
   isForceMock,
   mockFallbackMeta,
 } from '../mode';
+import { DEMO_MP3 } from '../playables';
 import { putToStorage } from '../storage-upload';
 import type {
   EditorSource,

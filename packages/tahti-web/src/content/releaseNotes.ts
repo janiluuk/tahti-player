@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.602',
+    version: '0.0.603',
     sections: [
       {
         id: 'listen',
@@ -164,6 +164,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'platform',
         label: 'Platform',
         highlights: [
+          'Tahti opens faster: the first visit downloads about 50 KB less (gzipped), because the Add widget and Add station dialogs and the drag-to-reorder tools now load only when you use them.',
           'Help center guides show a recent screenshot of each page they cover, with a link that opens that page, and page addresses in the guide text are links too.',
         ],
       },

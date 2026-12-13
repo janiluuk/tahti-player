@@ -6,7 +6,6 @@ import { withSelectsGalleryTracks } from './channel-selects';
 import { errorOr, getJson, requestJson } from './client-request';
 import { apiBase } from './http';
 import {
-  channelToPlayable,
   mockAnnouncements,
   mockChannel,
   mockCollection,
@@ -15,8 +14,6 @@ import {
   mockSoundItems,
   mockTrackComments,
   mockTrackDetail,
-  soundItemToPlayable,
-  TAHTI_RADIO_SLUG,
 } from './mock';
 import { ensureMockUploadedSound, getMockUploadedSound } from './mock-uploads';
 import {
@@ -27,6 +24,11 @@ import {
   withMockFallback,
   type FetchMeta,
 } from './mode';
+import {
+  channelToPlayable,
+  soundItemToPlayable,
+  TAHTI_RADIO_SLUG,
+} from './playables';
 import { findMockPurchaseTier } from './purchase-tiers';
 import { RequestJsonError } from './request-json';
 import { withShareKey } from './share-key';

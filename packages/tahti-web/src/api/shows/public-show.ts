@@ -1,7 +1,7 @@
 import type { FetchMeta } from '.././client';
-import { TAHTI_RADIO_SLUG } from '.././mock';
 import { mockFixture } from '.././mock-overrides';
 import { apiErrorMeta, isForceMock } from '.././mode';
+import { TAHTI_RADIO_SLUG } from '.././playables';
 import { requestJson } from '.././request-json';
 import { mockBookings, seedEpisodes } from './mock';
 import {
