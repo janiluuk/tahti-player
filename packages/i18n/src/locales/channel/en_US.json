@@ -1,0 +1,607 @@
+{
+  "channelPage": {
+    "editDesign": "Edit design",
+    "openStreamManager": "Open Stream Manager",
+    "openRadio": "Open radio page",
+    "moreActions": "More channel actions",
+    "report": "Report",
+    "rssFeedOf": "RSS feed of {{name}}'s channel",
+    "tabMusic": "Music",
+    "tabEmbeds": "On other sites",
+    "tabComments": "Comments",
+    "tabChat": "Chat",
+    "scheduleLoadError": "Could not load the schedule"
+  },
+  "downloadGate": {
+    "title": "Unlock this download",
+    "description": "{{name}} gives this track away in return for a little support.",
+    "done": "(done)",
+    "signInToFollow": "Sign in to follow",
+    "shareStep": "Share this track",
+    "copyLink": "Copy link",
+    "copyFailed": "Could not copy the link — share the page address instead"
+  },
+  "channelBlocks": {
+    "djSets": "DJ sets",
+    "embeds": "On other sites",
+    "embedsEmpty": "Nothing from other sites on this channel.",
+    "tracks": "Tracks",
+    "loadingTracks": "Loading tracks…",
+    "tracksErrorTitle": "Tracks couldn't load",
+    "tracksErrorDescription": "The rest of the channel still works.",
+    "noTracksHosted": "No tracks hosted on Tahti",
+    "noTracksHostedDescription": "This channel's music is on other sites. Open the On other sites tab to listen.",
+    "noPublicTracks": "No public tracks yet",
+    "noPublicTracksDescription": "When this channel publishes tracks, they show up here. Offline listening still works from Discover and Radio.",
+    "noPublicTracksEmpty": "No public tracks for this channel yet.",
+    "programming": "Programming",
+    "nextUp": "Next up · {{when}}",
+    "noBroadcastScheduled": "No broadcast currently scheduled.",
+    "viewFullSchedule": "View full schedule →",
+    "liveShows": "Live shows",
+    "loadingShows": "Loading shows…",
+    "showsError": "Shows couldn't load",
+    "noShowsTitle": "No scheduled or past broadcasts yet",
+    "noShowsEditingDescription": "This block shows once there are some.",
+    "noShowsDescription": "Upcoming shows and past recordings will appear here.",
+    "upcoming": "Upcoming",
+    "pastRecordings": "Past recordings",
+    "pinned": "Pinned",
+    "navigation": "Navigation",
+    "navigationTabs": "{{count}} tabs shown under the player.",
+    "navigationOff": "Off — add a second tab to show the bar under the player.",
+    "links": "Links",
+    "linksEmptyEditing": "Add links in the side panel to show them here.",
+    "linksEmpty": "No links yet."
+  },
+  "moderateChannel": {
+    "stopTitle": "Stop moderating {{name}}?",
+    "stopDescription": "You lose the moderator role on this channel. Only its owner can give it back.",
+    "stopConfirm": "Stop moderating"
+  },
+  "channelStage": {
+    "loadingStream": "Loading stream",
+    "pauseStream": "Pause stream",
+    "playLive": "Play live",
+    "playStream": "Play stream",
+    "offAirTitle": "Off air",
+    "offAirDescription": "This channel is not broadcasting right now. Browse the tracks below, or check back later.",
+    "browseTracks": "Browse tracks",
+    "nowPlaying": "Now playing",
+    "liveHint": "Stream is live — hit Play live to drive the visualizer.",
+    "rotationHint": "24/7 rotation is playing — press Play to listen."
+  },
+  "artistMore": {
+    "more": "More",
+    "moreActions": "More actions for {{name}}"
+  },
+  "channelPagePreview": {
+    "livePagePreview": "Live page preview",
+    "thisMirrorsThePublicChannel": "This mirrors the public channel structure. Visitors see your profile header, channel navigation, live stage, tracks, and artist information in this order. Layout blocks are edited from the channel page editor.",
+    "artistChannel": "Artist channel",
+    "nowPlaying": "Now playing",
+    "yourLiveChannel": "Your live channel",
+    "aLivePreviewOfThe": "A live preview of the artist stage",
+    "stage": "Stage",
+    "tracks": "Tracks",
+    "about": "About",
+    "channelPagePreview": "Channel page preview",
+    "aboutThisPreview": "About this preview",
+    "editPlayerDesign": "Edit player design",
+    "channelNavigation": "Channel navigation"
+  },
+  "artistProfileSections": {
+    "downloadPressKit": "Download press kit",
+    "copyRssFeed": "Copy RSS feed",
+    "embed": "Embed",
+    "report": "Report",
+    "editDesign": "Edit design",
+    "editLook": "Edit look",
+    "cancel": "Cancel",
+    "fullStudioSettings": "Full studio settings",
+    "upcomingBroadcastsAndRecordingsFrom": "Upcoming broadcasts and recordings from this artist on Tahti Radio.",
+    "projectsAndArtistPagesWhere": "Projects and artist pages where this artist has been credited.",
+    "elsewhere": "Elsewhere",
+    "fullBio": "Full bio",
+    "shareYourFullHistoryHow": "Share your full history — how you got started, your influences, milestones…",
+    "liveShows": "Live shows",
+    "upcoming": "Upcoming",
+    "pastRecordings": "Past recordings",
+    "taggedIn": "Tagged in",
+    "artistEmbeds": "Artist embeds"
+  },
+  "backdropPanel": {
+    "headerStyle": "Header style",
+    "gradientColors": "Gradient colors",
+    "presetsAndColorsForThe": "Presets and colors for the gradient header.",
+    "solidColors": "Solid colors",
+    "solidHeaderUsesThePage": "Solid header uses the page background above. Tune accents here.",
+    "accents": "Accents",
+    "slideshow": "Slideshow",
+    "removeBackdrop": "Remove backdrop"
+  },
+  "channelLayersPanel": {
+    "chooseWhichPlaylistThisBlock": "Choose which playlist this block shows.",
+    "howTracksAppearOnThe": "How tracks appear on the page.",
+    "feedHasNoLiveUpdate": "Feed has no live update source wired in yet — these controls shape it for when one exists.",
+    "whichUpdateTypesToInclude": "Which update types to include.",
+    "howUpdatesAppearOnThe": "How updates appear on the page.",
+    "playlistDisplay": "Playlist display",
+    "feedDisplay": "Feed display"
+  },
+  "slideshowControls": {
+    "uploadImagesToBuildThe": "Upload images to build the slideshow behind your channel.",
+    "uploadingImages": "Uploading images…",
+    "addGalleryImages": "Add gallery images",
+    "automaticallyAdvanceSlides": "Automatically advance slides",
+    "galleryStyle": "Gallery style",
+    "transition": "Transition"
+  },
+  "playerOverlayControls": {
+    "stageOverlay": "Stage overlay",
+    "previewEnterTextAboveTo": "Preview — enter text above to see it on the player stage.",
+    "nowPlaying": "Now playing",
+    "configureText": "Configure text",
+    "howTheTitleAndArtist": "How the title and artist sit over live audio or an archive track.",
+    "sampleTrack": "Sample Track"
+  },
+  "videoOrImage": {
+    "videoOrImageBackdrop": "Video or image backdrop",
+    "uploadAnMp4WebmVideo": "Upload an MP4/WebM video or image, up to 30 MB.",
+    "removeBackdrop": "Remove backdrop",
+    "showUrlField": "Show URL field",
+    "youtubeVideoOrImageUrl": "YouTube, video, or image URL",
+    "youtubeBackdropPreview": "YouTube backdrop preview"
+  },
+  "visualizerPicker": {
+    "chooseVisualizer": "Choose visualizer",
+    "previewEachAnimatedStageAnd": "Preview each animated stage and choose the one that fits your channel.",
+    "audioReactive": "Audio reactive",
+    "livePreview": "Live preview",
+    "cancel": "Cancel",
+    "useVisualizer": "Use visualizer"
+  },
+  "backdropExtras": {
+    "thePageCurrentlyMatchesThe": "The page currently matches the header colors. Turn on a separate palette to style the background on its own.",
+    "backgroundVisualizer": "Background visualizer",
+    "ambientWebglBehindTheArtist": "Ambient WebGL behind the artist and channel pages — separate from the header/player visualizer.",
+    "fullSeparateBackgroundPalette": "Full separate background palette",
+    "optionalEditEveryBackgroundColor": "Optional — edit every background color independently of header accents. The Background swatch above always works."
+  },
+  "designerToolbar": {
+    "savePreset": "Save preset",
+    "reset": "Reset",
+    "revertChanges": "Revert changes",
+    "restorePreviousSave": "Restore previous save"
+  },
+  "channelSetup": {
+    "designYourChannel": "Design your channel",
+    "chooseTheLookForYour": "Choose the look for your new channel. You can fine-tune it later from the public channel page.",
+    "finishSetup": "Finish setup",
+    "createYourChannel": "Create your channel",
+    "cancel": "Cancel",
+    "createDomainDescription": "Create {{domain}} to unlock broadcasting, uploads and your public channel designer.",
+    "createDomain": "Create {{domain}}",
+    "creating": "Creating…",
+    "yourName": "your-name"
+  },
+  "channelEditToolbar": {
+    "channelDesign": "Channel design",
+    "revertChanges": "Revert changes",
+    "done": "Done",
+    "saveChanges": "Save changes"
+  },
+  "playerVisualizerControls": {
+    "audioReactive": "Audio reactive",
+    "chooseVisualizer": "Choose visualizer",
+    "previousVisualizer": "Previous visualizer",
+    "nextVisualizer": "Next visualizer",
+    "tuneLabel": "Tune {{label}}"
+  },
+  "playerGradientControls": {
+    "useASeparateGradientFor": "Use a separate gradient for the player",
+    "offByDefaultThePlayer": "Off by default — the player reuses the gradient set above for the channel header.",
+    "gradientPresets": "Gradient presets",
+    "thePlayerCurrentlyMatchesThe": "The player currently matches the channel header's gradient, set in Header."
+  },
+  "artistMusicTab": {
+    "managePlaylist": "Manage playlist",
+    "pinned": "Pinned",
+    "managePinsInStudio": "Manage pins in Studio",
+    "trackEngagement": "Track engagement"
+  },
+  "albumPlayPromptDialog": {
+    "somethingAposSAlreadyQueued": "Something's already queued — add this album to the end, or play it now instead?",
+    "cancel": "Cancel",
+    "queueAlbum": "Queue album",
+    "playNow": "Play now"
+  },
+  "channelVizPackPicker": {
+    "showPack": "Show pack",
+    "listenersSeeThePackName": "Listeners see the pack name on your channel while the header shows the visualizer.",
+    "visualizerPack": "Visualizer pack"
+  },
+  "appliedPresetBanner": {
+    "applied": "Applied",
+    "revert": "Revert",
+    "keep": "Keep"
+  },
+  "aiGeneratedBadge": {
+    "aiGenerated": "AI-generated",
+    "theArtistMarkedThisTrack": "The artist marked this track as made with generative AI"
+  },
+  "artistReferenceSections": {
+    "tracks": "Tracks",
+    "noPlayableTracksOnThis": "No playable tracks on this profile.",
+    "djSets": "DJ sets",
+    "embeds": "On other sites",
+    "noEmbedsOnThisProfile": "Nothing from other sites on this profile.",
+    "relatedArtists": "Related artists",
+    "releases": "Releases",
+    "playlists": "Playlists",
+    "inTopLists": "In the top lists"
+  },
+  "savePresetDialog": {
+    "savePreset": "Save preset",
+    "saveTheCurrentLookUnder": "Save the current look under a name so you can switch back to it later.",
+    "presetName": "Preset name",
+    "namePlaceholder": "e.g. Neon night"
+  },
+  "trackHero": {
+    "privateViewingViaShareLink": "Private — viewing via share link",
+    "commentsAreOffForThis": "Comments are off for this track"
+  },
+  "trackDetailsBlock": {
+    "details": "Details",
+    "artistCommentary": "Artist commentary"
+  },
+  "trackBody": {
+    "comments": "Comments",
+    "collections": "Collections",
+    "timedCommentsOnWaveform": "Timed comments sit as bubbles on the waveform above. Leave a note here without a timestamp."
+  },
+  "radioProgrammingGrid": {
+    "loadingThisWeekAposS": "Loading this week's shows…",
+    "onAir": "On air"
+  },
+  "topBarTextField": {
+    "topBar": "Top bar",
+    "topBarText": "Top bar text",
+    "artistWebsite": "Artist website",
+    "artistWebsiteHint": "On your artist.tahti.live page, choose which site bars visitors see. The top bar uses your backdrop colors. A tahti.live link stays available.",
+    "showSiteSidebar": "Show left navigation",
+    "showSiteBottomBar": "Show bottom bars",
+    "showSiteHeader": "Show top bar",
+    "placeholder": "e.g. New album out Friday"
+  },
+  "savedLooksRow": {
+    "savedLooks": "Saved looks",
+    "deletePreset": "Delete preset"
+  },
+  "resetConfirmDialog": {
+    "resetUnsavedChanges": "Reset unsaved changes?",
+    "thisDiscardsEverythingYouApos": "This discards everything you've changed since the last save and restores your live look. This can't be undone."
+  },
+  "previewTracksPlaceholder": {
+    "preview": "Preview",
+    "tracks": "Tracks"
+  },
+  "overlayConfigDialog": {
+    "configureTextOverlay": "Configure text overlay",
+    "fineTuneTheNowPlaying": "Fine-tune the now-playing title and artist overlay used on your channel.",
+    "textSize": "Text size: {{percent}}%"
+  },
+  "deletePresetDialog": {
+    "thisPresetWillBeGone": "This preset will be gone for good. Your current, live look is not affected.",
+    "deletePreset": "Delete preset"
+  },
+  "artistSupportNote": {
+    "tipJar": "Tip jar",
+    "fanTiers": "Fan tiers"
+  },
+  "artistLikes": {
+    "likedTracks": "Liked tracks",
+    "noLikedTracks": "No liked tracks."
+  },
+  "artistBlockButton": {
+    "youWonTBeAble": "You won't be able to message each other, they can't comment on your tracks or follow you, and you stop following each other. They aren't told you blocked them.",
+    "block": "Block"
+  },
+  "trackDetailView": {
+    "backToListen": "Back to Listen"
+  },
+  "trackAccessGate": {
+    "signInToListen": "Sign in to listen"
+  },
+  "channelLayersPanelMore": {
+    "tracklist": "Tracklist",
+    "cards": "Cards",
+    "both": "Both"
+  },
+  "playerPanel": {
+    "gradient": "Gradient",
+    "videoImage": "Video / image",
+    "visualizer": "Visualizer",
+    "overlay": "Overlay"
+  },
+  "artistProfilePage": {
+    "albums": "Albums",
+    "djSets": "DJ sets",
+    "stage": "Stage",
+    "gallery": "Gallery",
+    "design": "Design"
+  },
+  "slideshowOptions": {
+    "none": "None",
+    "staticSlideshow": "Static slideshow",
+    "twistedWaveWebgl": "Twisted wave (WebGL)",
+    "cinematicZoomBlurWebgl": "Cinematic zoom blur (WebGL)",
+    "rgbShiftStripWebgl": "RGB shift strip (WebGL)",
+    "posterScrollWallWebgl": "Poster scroll wall (WebGL)",
+    "shatterCarouselWebgl": "Shatter carousel (WebGL)"
+  },
+  "artistMusicTabLabels": {
+    "likeTitle": "Like {{title}}",
+    "commentsOnTitle": "Comments on {{title}}",
+    "repostTitle": "Repost {{title}}"
+  },
+  "channelBlockFrameLabels": {
+    "removeLabel": "Remove {{label}}"
+  },
+  "slideshowControlsLabels": {
+    "intervalIntervals": "Interval: {{interval}}s",
+    "transitionSpeedTransitionms": "Transition speed: {{transition}}ms"
+  },
+  "playerVisualizerControlsLabels": {
+    "configureLabel": "Configure {{label}}"
+  },
+  "overlayConfigDialogLabels": {
+    "horizontalPositionOffsetxpx": "Horizontal position: {{offsetX}}px",
+    "verticalPositionOffsetypx": "Vertical position: {{offsetY}}px"
+  },
+  "slideshowControlsFields": {
+    "dropSlideshowImagesHere": "Drop slideshow images here",
+    "jpegPngOrWebpUp": "JPEG, PNG, or WebP · up to 10 images"
+  },
+  "channelStagePlayerText": {
+    "openChat": "Open chat"
+  },
+  "channelDesignerText": {
+    "channelAppearanceControls": "Channel appearance controls",
+    "openMyChannel": "Open my channel →"
+  },
+  "videoOrImageFieldFields": {
+    "browseFiles": "Browse files",
+    "chooseAVideoOrImage": "Choose a video or image",
+    "mp4WebmJpegPngWebp": "MP4, WebM, JPEG, PNG, WebP, or GIF · maximum 10 MB"
+  },
+  "channelViewText": {
+    "backToListen": "Back to Listen"
+  },
+  "streamManagerDialogText": {
+    "streamManager": "Stream Manager"
+  },
+  "channelUpcomingShowsText": {
+    "upcomingShows": "Upcoming shows"
+  },
+  "channelPageTabsText": {
+    "channelSections": "Channel sections"
+  },
+  "channelLiveTracklistText": {
+    "playedInThisBroadcast": "Played in this broadcast"
+  },
+  "channelListeningPartyBannerText": {
+    "listeningParty": "Listening party"
+  },
+  "artistUpcomingEventsText": {
+    "upcomingEvents": "Upcoming events",
+    "pastEvents": "Past events",
+    "showMorePast": "Show {{count}} more",
+    "showFewerPast": "Show fewer"
+  },
+  "channelPublicMetrics": {
+    "title": "Channel stats",
+    "playsToday": "Plays today",
+    "playsYesterday": "Plays yesterday"
+  },
+  "trackBodyFields": {
+    "info": "Info"
+  },
+  "artistRepostsText": {
+    "reposts": "Reposts"
+  },
+  "artistNewsText": {
+    "news": "News"
+  },
+  "artistCreditsText": {
+    "credits": "Credits"
+  },
+  "channelPageBackdropText": {
+    "channelVideoBackdrop": "Channel video backdrop"
+  },
+  "channelHeroBlockText": {
+    "channelNavigation": "Channel navigation"
+  },
+  "channelCatalogSectionsText": {
+    "releases": "Releases",
+    "loadingReleases": "Loading releases…",
+    "releasesLoadError": "Releases couldn't load",
+    "tracksUnaffected": "Tracks above are unaffected.",
+    "thisRelease": "this release"
+  },
+  "tuningSlidersText": {
+    "audioReactive": "Audio reactive"
+  },
+  "pageBackgroundFieldText": {
+    "pageBackground": "Page background"
+  },
+  "headerStyleTabsText": {
+    "headerStyle": "Header style"
+  },
+  "artistStoreSectionText": {
+    "store": "Store"
+  },
+  "artistSoundCloudTracksText": {
+    "onSoundcloud": "On SoundCloud"
+  },
+  "channelSetupDialogFields": {
+    "channelAppearance": "Channel appearance"
+  },
+  "channelStageTrackMetaLabels": {
+    "trackProgressRemainingLeft": "Track progress, {{remaining}} left"
+  },
+  "savedLooksRowLabels": {
+    "deleteName": "Delete \"{{name}}\""
+  },
+  "artistBlockButtonLabels": {
+    "blockDisplayname": "Block {{displayName}}?"
+  },
+  "radioProgrammingGridLabels": {
+    "noLiveShowsBookedIn": "No live shows booked in the next {{PROGRAMMING_DAYS}} days."
+  },
+  "channelBlockFrameText": {
+    "editing": "Editing"
+  },
+  "playerPanelText": {
+    "useALoopingVideoOr": "Use a looping video or still image behind the channel header."
+  },
+  "channelDesignerStates": {
+    "saveLook": "Save look",
+    "saveLayout": "Save layout",
+    "savingLook": "Saving look…",
+    "savingLayout": "Saving layout…"
+  },
+  "artistBlockButtonStates": {
+    "unblock": "Unblock",
+    "block": "Block"
+  },
+  "artistMusicTabStates": {
+    "pauseFeaturedTrack": "Pause featured track",
+    "playFeaturedTrack": "Play featured track"
+  },
+  "artistProfileSectionsStates": {
+    "unblock": "Unblock",
+    "block": "Block"
+  },
+  "playerVisualizerControlsStates": {
+    "disableVisualizer": "Disable visualizer",
+    "enableVisualizer": "Enable visualizer"
+  },
+  "channelEditToolbarStates": {
+    "hideMenu": "Hide menu",
+    "layersMenu": "Layers menu"
+  },
+  "radioProgrammingGridStates": {
+    "talkShow": "Talk show",
+    "liveSet": "Live set"
+  },
+  "trackAccessGateStates": {
+    "subscribeInstead": "Subscribe instead",
+    "subscribeToListen": "Subscribe to listen",
+    "buyToListen": "Buy to listen",
+    "fanSubscribersOnly": "Fan subscribers only",
+    "buying": "Buying…",
+    "buyThisTrack": "Buy this track"
+  },
+  "trackHeroStates": {
+    "writeAComment": "Write a comment",
+    "writeATimedComment": "Write a timed comment",
+    "buying": "Buying…",
+    "buyThisTrack": "Buy this track"
+  },
+  "tuningSliders": {
+    "speed": "Speed",
+    "intensity": "Intensity"
+  },
+  "artistStoreSectionStates": {
+    "payWhatYouWant": "pay what you want (suggested {{price}})",
+    "amountFor": "Amount in euros for {{name}}",
+    "buyNamed": "Buy {{name}}",
+    "buy": "Buy",
+    "ownerPayoutsSetup": "Finish payouts setup under Studio → Revenue before fans can buy.",
+    "purchasesOpenSoon": "Purchases open once this artist finishes payouts setup."
+  },
+  "channelEditToolbarText": {
+    "hintUnsaved": "Select a block on the page or in Layers, then edit its settings. Layout saves in this browser. · unsaved changes",
+    "hintSaved": "Select a block on the page or in Layers, then edit its settings. Layout saves in this browser. · saved locally"
+  },
+  "channelViewLeftovers": {
+    "externalPlayer": "External player"
+  },
+  "artistProfilePageBatch30": {
+    "couldNotLoadMentions": "Could not load mentions: {{error}}",
+    "couldNotLoadGallery": "Could not load the gallery: {{error}}",
+    "fullLayoutEditingLivesOn": "Full layout editing (layers, hide/add, drag) lives on the",
+    "channelPage": "channel page",
+    "fullLayoutEditingEnd": ".",
+    "profilePicture": "{{name}} profile picture",
+    "manageStream": "Manage stream",
+    "following": "Following",
+    "followers": "Followers",
+    "followsNoOne": "{{name}} doesn't follow anyone yet",
+    "noFollowers": "No one follows {{name}} yet"
+  },
+  "trackHeroBatch30": {
+    "via": "via {{provider}}",
+    "lossless": "lossless",
+    "embedPlayerTitle": "{{title}} — {{provider}} player",
+    "logInToComment": "Log in to write a comment",
+    "logInToCommentAt": "Log in to write a comment at {{time}}",
+    "playCount_one": "{{count}} play",
+    "playCount_other": "{{count}} plays"
+  },
+  "slideshowControlsBatch31": {
+    "singleImagePreview": "Single image preview",
+    "slideshowImages_one": "Slideshow · {{count}} image",
+    "slideshowImages_other": "Slideshow · {{count}} images",
+    "previewImageN": "Preview slideshow image {{n}}",
+    "browseImages": "Browse images"
+  },
+  "moderateChannelViewBatch33": {
+    "documentTitle": "{{name}}: chat moderation · Tahti",
+    "notAModerator": "@{{username}} is not a moderator of this channel's chat. Its owner adds moderators under Studio → Fans.",
+    "chatTitle": "{{name}}: chat",
+    "youModerate": "You moderate this chat for {{name}}. You can remove messages and ban people from posting."
+  },
+  "slideshowOptionsBatch34": {
+    "fade": "Fade",
+    "zoom": "Zoom",
+    "pan": "Pan",
+    "blurCrossfade": "Blur crossfade",
+    "particleDissolve": "Particle dissolve",
+    "glitchWipe": "Glitch wipe",
+    "cubeFlip": "Cube flip",
+    "liquidDistortion": "Liquid distortion"
+  },
+  "previewTracksPlaceholderBatch34": {
+    "latestRelease": "Latest release",
+    "liveSession": "Live session",
+    "featuredTrack": "Featured track",
+    "aboutName": "About {{name}}",
+    "bioPlaceholder": "Your artist bio will appear here for visitors."
+  },
+  "channelVizPackPickerBatch34": {
+    "noPack": "No pack",
+    "noPackDescription": "Use the visualizer preset above."
+  },
+  "channelVizPackLabelBatch35": {
+    "thisShowUses": "This show uses {{pack}}"
+  },
+  "channelStageTrackMetaBatch36": {
+    "upNext": "Up next:",
+    "remainingLeft": "{{remaining}} left"
+  },
+  "uxFollowupsStudio": {
+    "designMoreOptions": "Save as preset or reset"
+  },
+  "videoEffects": {
+    "label": "Video effect",
+    "description": "Drawn over your background video on your channel page. Follows the music when audio reaction is on.",
+    "none": "None",
+    "chromaDrift": "Chroma drift",
+    "kaleidoscope": "Kaleidoscope",
+    "mosaic": "Mosaic",
+    "edgeGlow": "Edge glow",
+    "liquid": "Liquid"
+  }
+}

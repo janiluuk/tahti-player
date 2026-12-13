@@ -73,7 +73,7 @@ import { useListenerWidgetsStore } from '../stores/listenerWidgetsStore';
 import { usePlayerStore } from '../stores/playerStore';
 
 export function ChannelView({ slug }: { slug: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const navigate = useNavigate();
   const search = useSearch({ strict: false }) as { edit?: boolean };
   const me = useAuthStore((s) => s.user);
@@ -175,7 +175,7 @@ export function ChannelView({ slug }: { slug: string }) {
       unplacedEmbedItems(
         listenerWidgetInstances,
         layout,
-        t('channelViewLeftovers.externalPlayer'),
+        t('channel:channelViewLeftovers.externalPlayer'),
       ),
     [listenerWidgetInstances, layout],
   );
@@ -512,8 +512,11 @@ export function ChannelView({ slug }: { slug: string }) {
 
   const headerShown = !heroVisible && channel.user.showPageHero !== false;
   const backButton = (
-    <Tooltip content={t('channelViewText.backToListen')} side="right">
-      <BackButtonLink to="/" aria-label={t('channelViewText.backToListen')} />
+    <Tooltip content={t('channel:channelViewText.backToListen')} side="right">
+      <BackButtonLink
+        to="/"
+        aria-label={t('channel:channelViewText.backToListen')}
+      />
     </Tooltip>
   );
   const pageBody = (

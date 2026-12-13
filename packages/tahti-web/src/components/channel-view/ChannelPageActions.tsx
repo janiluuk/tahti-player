@@ -42,7 +42,7 @@ export function ChannelPageActions({
   onOpenStreamManager,
   follow,
 }: ChannelPageActionsProps) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const displayName = channel.user.displayName;
   const showShare = channel.user.showShareButton !== false;
   const [shareOpen, setShareOpen] = useState(false);
@@ -59,12 +59,12 @@ export function ChannelPageActions({
 
   const openRadio =
     channel.channelKind === 'RADIO' ? (
-      <Tooltip content={t('channelPage.openRadio')} side="top">
+      <Tooltip content={t('channel:channelPage.openRadio')} side="top">
         <ButtonLink
           to="/radio"
           size="icon-sm"
           variant="secondary"
-          aria-label={t('channelPage.openRadio')}
+          aria-label={t('channel:channelPage.openRadio')}
           data-testid="channel-open-radio"
         >
           <RadioTowerIcon size={16} aria-hidden />
@@ -74,12 +74,12 @@ export function ChannelPageActions({
 
   const streamManager =
     (isOwner || isAdministrator) && onOpenStreamManager ? (
-      <Tooltip content={t('channelPage.openStreamManager')} side="top">
+      <Tooltip content={t('channel:channelPage.openStreamManager')} side="top">
         <Button
           size="icon-sm"
           variant="secondary"
           onClick={onOpenStreamManager}
-          aria-label={t('channelPage.openStreamManager')}
+          aria-label={t('channel:channelPage.openStreamManager')}
         >
           <ListMusicIcon size={16} aria-hidden />
         </Button>
@@ -91,7 +91,7 @@ export function ChannelPageActions({
       <Button size="sm" variant="secondary" onClick={onEditDesign}>
         <span className="inline-flex items-center gap-1.5">
           <PencilIcon size={14} aria-hidden />
-          {t('channelPage.editDesign')}
+          {t('channel:channelPage.editDesign')}
         </span>
       </Button>
     ) : null;
@@ -127,7 +127,7 @@ export function ChannelPageActions({
   const desktopRss = showShare ? null : (
     <RssFeedButton
       href={channelRssFeedUrl(slug)}
-      label={t('channelPage.rssFeedOf', { name: displayName })}
+      label={t('channel:channelPage.rssFeedOf', { name: displayName })}
     />
   );
 
@@ -163,7 +163,7 @@ export function ChannelPageActions({
             <Button
               variant="text"
               size="icon-sm"
-              aria-label={t('channelPage.moreActions')}
+              aria-label={t('channel:channelPage.moreActions')}
             >
               <MoreHorizontalIcon size={16} aria-hidden />
             </Button>
@@ -176,7 +176,7 @@ export function ChannelPageActions({
                 icon={<PencilIcon size={16} />}
                 onClick={onEditDesign}
               >
-                {t('channelPage.editDesign')}
+                {t('channel:channelPage.editDesign')}
               </Popover.Item>
             ) : null}
             {showShare ? (
@@ -200,7 +200,7 @@ export function ChannelPageActions({
                 icon={<FlagIcon size={16} />}
                 onClick={() => setReportOpen(true)}
               >
-                {t('channelPage.report')}
+                {t('channel:channelPage.report')}
               </Popover.Item>
             ) : null}
           </Popover.Menu>

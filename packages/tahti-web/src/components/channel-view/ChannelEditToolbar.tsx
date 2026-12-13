@@ -22,17 +22,17 @@ export function ChannelEditToolbar({
   onRevert: () => void;
   onDone: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   return (
     <div className="border-border flex flex-wrap items-center justify-between gap-2 border-b pb-3">
       <div>
         <div className="text-xs font-bold tracking-wide uppercase">
-          {t('channelEditToolbar.channelDesign')}
+          {t('channel:channelEditToolbar.channelDesign')}
         </div>
         <p className="text-foreground-secondary text-xs">
           {dirty
-            ? t('channelEditToolbarText.hintUnsaved')
-            : t('channelEditToolbarText.hintSaved')}
+            ? t('channel:channelEditToolbarText.hintUnsaved')
+            : t('channel:channelEditToolbarText.hintSaved')}
         </p>
         {note && (
           <p className="text-foreground-secondary mt-1 text-xs">{note}</p>
@@ -46,8 +46,8 @@ export function ChannelEditToolbar({
           onClick={onToggleMobileMenu}
         >
           {mobileMenuOpen
-            ? t('channelEditToolbarStates.hideMenu')
-            : t('channelEditToolbarStates.layersMenu')}
+            ? t('channel:channelEditToolbarStates.hideMenu')
+            : t('channel:channelEditToolbarStates.layersMenu')}
         </Button>
         <Button
           size="sm"
@@ -56,12 +56,12 @@ export function ChannelEditToolbar({
           onClick={onRevert}
         >
           <RotateCcwIcon size={14} aria-hidden />
-          {t('channelEditToolbar.revertChanges')}
+          {t('channel:channelEditToolbar.revertChanges')}
         </Button>
         <SaveButton
           disabled={!dirty}
           saving={saving}
-          label={t('channelEditToolbar.saveChanges')}
+          label={t('channel:channelEditToolbar.saveChanges')}
           savingLabel={t('actions.saving')}
           onClick={onSave}
         />
@@ -71,7 +71,7 @@ export function ChannelEditToolbar({
           disabled={saving}
           onClick={onDone}
         >
-          {t('channelEditToolbar.done')}
+          {t('channel:channelEditToolbar.done')}
         </Button>
       </div>
     </div>

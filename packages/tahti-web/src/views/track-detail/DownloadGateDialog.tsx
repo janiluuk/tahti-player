@@ -31,7 +31,7 @@ function Step({
   label: string;
   children: React.ReactNode;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   return (
     <li className="border-border flex items-center justify-between gap-3 rounded-lg border px-3 py-2 text-sm">
       <span className="inline-flex items-center gap-2">
@@ -44,7 +44,7 @@ function Step({
         ) : null}
         {label}
         {done ? (
-          <span className="sr-only">{t('downloadGate.done')}</span>
+          <span className="sr-only">{t('channel:downloadGate.done')}</span>
         ) : null}
       </span>
       {done ? null : children}
@@ -61,7 +61,7 @@ export function DownloadGateDialog({
   onClose,
   onDownload,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [status, setStatus] = useState(gates);
   const [busy, setBusy] = useState(false);
 
@@ -90,7 +90,7 @@ export function DownloadGateDialog({
         `${window.location.origin}/t/${soundId}`,
       );
     } catch {
-      toast.error(t('downloadGate.copyFailed'));
+      toast.error(t('channel:downloadGate.copyFailed'));
     }
     const result = await acknowledgeRepost(channelSlug, soundId);
     if (result.ok) {
@@ -103,9 +103,9 @@ export function DownloadGateDialog({
 
   return (
     <Dialog.Root isOpen onClose={onClose}>
-      <Dialog.Title>{t('downloadGate.title')}</Dialog.Title>
+      <Dialog.Title>{t('channel:downloadGate.title')}</Dialog.Title>
       <Dialog.Description>
-        {t('downloadGate.description', { name: artist.displayName })}
+        {t('channel:downloadGate.description', { name: artist.displayName })}
       </Dialog.Description>
       <ul className="mt-4 flex flex-col gap-2">
         {status.followRequired ? (
@@ -124,7 +124,7 @@ export function DownloadGateDialog({
               </Button>
             ) : (
               <span className="text-foreground-secondary text-xs">
-                {t('downloadGate.signInToFollow')}
+                {t('channel:downloadGate.signInToFollow')}
               </span>
             )}
           </Step>
@@ -132,7 +132,7 @@ export function DownloadGateDialog({
         {status.repostRequired ? (
           <Step
             done={status.repostSatisfied}
-            label={t('downloadGate.shareStep')}
+            label={t('channel:downloadGate.shareStep')}
           >
             <Button
               size="xs"
@@ -140,7 +140,7 @@ export function DownloadGateDialog({
               disabled={busy}
               onClick={() => void share()}
             >
-              {t('downloadGate.copyLink')}
+              {t('channel:downloadGate.copyLink')}
             </Button>
           </Step>
         ) : null}

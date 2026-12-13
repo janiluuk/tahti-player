@@ -27,7 +27,7 @@ export function TrackDetailView({
   id: string;
   shareKey?: string;
 }) {
-  const { t: translate } = useTranslation('web');
+  const { t: translate } = useTranslation(['web', 'channel']);
   useEscapeBack();
   const track = useTrackDetail(id, shareKey);
   const { playable, loading, loadError, retryLoad } = track;
@@ -64,7 +64,7 @@ export function TrackDetailView({
           description={translate('trackDetail.unavailableDescription')}
           action={
             <ButtonLink className="w-fit" to="/" size="sm" variant="secondary">
-              {translate('trackDetailView.backToListen')}
+              {translate('channel:trackDetailView.backToListen')}
             </ButtonLink>
           }
         />

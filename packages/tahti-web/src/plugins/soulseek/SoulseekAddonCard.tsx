@@ -47,7 +47,7 @@ type Props = {
 export function SoulseekAddonCard({
   soulseek = getNativeLibrary()?.soulseek ?? null,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [settings, setSettings] = useState<NativeSoulseekSettings | null>(null);
@@ -90,17 +90,17 @@ export function SoulseekAddonCard({
           </ColorfulAddonIcon>
         }
         name="Soulseek"
-        author={t('soulseekAddonCardBatch33.author')}
-        description={t('soulseekAddonCardBatch33.description')}
+        author={t('settings:soulseekAddonCardBatch33.author')}
+        description={t('settings:soulseekAddonCardBatch33.description')}
         categories={[
-          t('soulseekAddonCardBatch33.categoryDesktop'),
-          t('soulseekAddonCardBatch33.categoryLibrary'),
+          t('settings:soulseekAddonCardBatch33.categoryDesktop'),
+          t('settings:soulseekAddonCardBatch33.categoryLibrary'),
         ]}
         isInstalled={configured}
         onInstall={() => setOpen(true)}
         labels={{
-          install: t('soulseekAddonCardBatch33.configure'),
-          installed: t('soulseekCard.configured'),
+          install: t('settings:soulseekAddonCardBatch33.configure'),
+          installed: t('settings:soulseekCard.configured'),
         }}
         accessory={
           configured ? (
@@ -111,20 +111,23 @@ export function SoulseekAddonCard({
                   variant="secondary"
                   onClick={() => setSearchOpen(true)}
                 >
-                  {t('soulseekCard.search.open')}
+                  {t('settings:soulseekCard.search.open')}
                 </Button>
               ) : null}
               <Badge variant="pill" color={enabled ? 'green' : 'secondary'}>
                 {enabled
-                  ? t('soulseekCard.statusOn')
-                  : t('soulseekCard.statusOff')}
+                  ? t('settings:soulseekCard.statusOn')
+                  : t('settings:soulseekCard.statusOff')}
               </Badge>
-              <Tooltip content={t('soulseekCard.configureSoulseek')} side="top">
+              <Tooltip
+                content={t('settings:soulseekCard.configureSoulseek')}
+                side="top"
+              >
                 <Button
                   size="icon-sm"
                   variant="secondary"
                   onClick={() => setOpen(true)}
-                  aria-label={t('soulseekCard.configureSoulseek')}
+                  aria-label={t('settings:soulseekCard.configureSoulseek')}
                 >
                   <SettingsIcon size={15} aria-hidden />
                 </Button>
@@ -164,7 +167,7 @@ function SoulseekConfigureDialog({
   onSettings,
   onClose,
 }: DialogProps) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const passwordSaved = Boolean(settings?.passwordSaved);
   const [username, setUsername] = useState(settings?.username ?? '');
   const [password, setPassword] = useState('');
@@ -217,7 +220,7 @@ function SoulseekConfigureDialog({
           dispatch({ type: 'saveDone', ok: true });
           setPassword('');
           onSettings(saved);
-          toast.success(t('soulseekCard.saved'));
+          toast.success(t('settings:soulseekCard.saved'));
         },
         (error: unknown) => {
           dispatch({ type: 'saveDone', ok: false });
@@ -247,9 +250,11 @@ function SoulseekConfigureDialog({
 
   return (
     <Dialog.Root isOpen onClose={onClose} className="max-w-lg">
-      <Dialog.Title>{t('soulseekCard.configureSoulseek')}</Dialog.Title>
+      <Dialog.Title>
+        {t('settings:soulseekCard.configureSoulseek')}
+      </Dialog.Title>
       <Dialog.Description>
-        {t('soulseekCard.soulseekIsPeerToPeer')}
+        {t('settings:soulseekCard.soulseekIsPeerToPeer')}
       </Dialog.Description>
       {soulseek ? (
         <form
@@ -264,8 +269,8 @@ function SoulseekConfigureDialog({
               autoCorrect="off"
               spellCheck={false}
               autoComplete="off"
-              label={t('soulseekCard.soulseekUsername')}
-              description={t('soulseekCard.usernameHelp')}
+              label={t('settings:soulseekCard.soulseekUsername')}
+              description={t('settings:soulseekCard.usernameHelp')}
               value={username}
               onChange={(event) => {
                 setUsername(event.target.value);
@@ -273,7 +278,7 @@ function SoulseekConfigureDialog({
               }}
               error={
                 username && usernameError === 'usernameTooLong'
-                  ? t('soulseekCard.usernameTooLong')
+                  ? t('settings:soulseekCard.usernameTooLong')
                   : undefined
               }
               data-testid="soulseek-username"
@@ -282,11 +287,11 @@ function SoulseekConfigureDialog({
               type="password"
               variant="password"
               autoComplete="off"
-              label={t('soulseekCard.password')}
+              label={t('settings:soulseekCard.password')}
               description={
                 passwordSaved
-                  ? t('soulseekCard.passwordSavedHelp')
-                  : t('soulseekCard.passwordHelp')
+                  ? t('settings:soulseekCard.passwordSavedHelp')
+                  : t('settings:soulseekCard.passwordHelp')
               }
               value={password}
               onChange={(event) => {
@@ -297,8 +302,8 @@ function SoulseekConfigureDialog({
             />
             <Input
               inputMode="numeric"
-              label={t('soulseekCard.listenPort')}
-              description={t('soulseekCard.listenPortHelp')}
+              label={t('settings:soulseekCard.listenPort')}
+              description={t('settings:soulseekCard.listenPortHelp')}
               value={port}
               onChange={(event) => {
                 setPort(event.target.value);
@@ -306,7 +311,7 @@ function SoulseekConfigureDialog({
               }}
               error={
                 listenPort === null
-                  ? t('soulseekCard.listenPortInvalid')
+                  ? t('settings:soulseekCard.listenPortInvalid')
                   : undefined
               }
               data-testid="soulseek-listen-port"
@@ -321,8 +326,8 @@ function SoulseekConfigureDialog({
                   onClick={onTest}
                 >
                   {lifecycle.test.status === 'testing'
-                    ? t('soulseekCard.testing')
-                    : t('soulseekCard.testConnection')}
+                    ? t('settings:soulseekCard.testing')
+                    : t('settings:soulseekCard.testConnection')}
                 </Button>
                 <p
                   role="status"
@@ -331,24 +336,24 @@ function SoulseekConfigureDialog({
                   }
                 >
                   {lifecycle.test.status === 'passed'
-                    ? t('soulseekCard.testPassed')
+                    ? t('settings:soulseekCard.testPassed')
                     : testError
-                      ? t(`soulseekCard.testErrors.${testError.key}`, {
+                      ? t(`settings:soulseekCard.testErrors.${testError.key}`, {
                           detail: testError.detail ?? '',
                         })
                       : null}
                 </p>
               </div>
               <p className="text-foreground-secondary text-xs">
-                {t('soulseekCard.testNote')}
+                {t('settings:soulseekCard.testNote')}
               </p>
             </div>
             <Toggle
-              label={t('soulseekCard.enable')}
+              label={t('settings:soulseekCard.enable')}
               description={
                 enableAllowed
-                  ? t('soulseekCard.enableHelp')
-                  : t('soulseekCard.enableNeedsTest')
+                  ? t('settings:soulseekCard.enableHelp')
+                  : t('settings:soulseekCard.enableNeedsTest')
               }
               checked={enabled}
               disabled={toggling || !enableAllowed}
@@ -356,21 +361,21 @@ function SoulseekConfigureDialog({
             />
           </div>
           <Dialog.Actions>
-            <Dialog.Close>{t('soulseekCard.close')}</Dialog.Close>
+            <Dialog.Close>{t('settings:soulseekCard.close')}</Dialog.Close>
             <Button size="sm" type="submit" disabled={!canSave(gate)}>
               {lifecycle.saving
-                ? t('soulseekCard.saving')
-                : t('soulseekCard.save')}
+                ? t('settings:soulseekCard.saving')
+                : t('settings:soulseekCard.save')}
             </Button>
           </Dialog.Actions>
         </form>
       ) : (
         <>
           <p className="text-foreground-secondary mt-4 text-sm">
-            {t('soulseekCard.updateDesktopApp')}
+            {t('settings:soulseekCard.updateDesktopApp')}
           </p>
           <Dialog.Actions>
-            <Dialog.Close>{t('soulseekCard.close')}</Dialog.Close>
+            <Dialog.Close>{t('settings:soulseekCard.close')}</Dialog.Close>
           </Dialog.Actions>
         </>
       )}

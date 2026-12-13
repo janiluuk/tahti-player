@@ -24,7 +24,7 @@ export function ArtistSoundCloudTracks({
   channelSlug: string;
   surfaceStyle: CSSProperties;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [embeds, setEmbeds] = useState<ChannelSoundCloudEmbed[]>([]);
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -54,7 +54,7 @@ export function ArtistSoundCloudTracks({
           <SourceServiceIcon id="soundcloud" />
         </div>
         <SectionTitle
-          title={t('artistSoundCloudTracksText.onSoundcloud')}
+          title={t('channel:artistSoundCloudTracksText.onSoundcloud')}
           wrap
           className="font-display tracking-tight"
         />

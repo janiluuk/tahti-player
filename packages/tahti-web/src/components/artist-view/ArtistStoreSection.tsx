@@ -74,7 +74,7 @@ function StoreTierRow({
           <span className="text-foreground-secondary">
             {listing ? `${tier.name} · ` : ''}
             {tier.priceOptional
-              ? i18n.t('web:artistStoreSectionStates.payWhatYouWant', {
+              ? i18n.t('channel:artistStoreSectionStates.payWhatYouWant', {
                   price: euros(tier.priceCents),
                 })
               : euros(tier.priceCents)}
@@ -93,7 +93,7 @@ function StoreTierRow({
               className="w-20"
               inputMode="decimal"
               value={amount}
-              aria-label={i18n.t('web:artistStoreSectionStates.amountFor', {
+              aria-label={i18n.t('channel:artistStoreSectionStates.amountFor', {
                 name: listing?.title ?? tier.name,
               })}
               onChange={(event) => setAmount(event.target.value)}
@@ -102,13 +102,13 @@ function StoreTierRow({
           <Button
             size="sm"
             disabled={busy}
-            aria-label={i18n.t('web:artistStoreSectionStates.buyNamed', {
+            aria-label={i18n.t('channel:artistStoreSectionStates.buyNamed', {
               name: listing?.title ?? tier.name,
             })}
             onClick={() => void buy()}
           >
             <ShoppingBagIcon size={14} aria-hidden className="mr-1.5" />
-            {i18n.t('web:artistStoreSectionStates.buy')}
+            {i18n.t('channel:artistStoreSectionStates.buy')}
           </Button>
         </div>
       ) : null}
@@ -129,7 +129,7 @@ export function ArtistStoreSection({
   isOwner: boolean;
   items?: StoreListing[];
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const rows =
     items.length > 0
       ? items.flatMap((listing) => {
@@ -143,14 +143,14 @@ export function ArtistStoreSection({
   return (
     <section
       className="flex flex-col gap-3"
-      aria-label={t('artistStoreSectionText.store')}
+      aria-label={t('channel:artistStoreSectionText.store')}
     >
-      <Eyebrow>{t('artistStoreSectionText.store')}</Eyebrow>
+      <Eyebrow>{t('channel:artistStoreSectionText.store')}</Eyebrow>
       {!paymentsReady ? (
         <p className="text-foreground-secondary text-xs">
           {isOwner
-            ? t('artistStoreSectionStates.ownerPayoutsSetup')
-            : t('artistStoreSectionStates.purchasesOpenSoon')}
+            ? t('channel:artistStoreSectionStates.ownerPayoutsSetup')
+            : t('channel:artistStoreSectionStates.purchasesOpenSoon')}
         </p>
       ) : null}
       <ul className="border-border divide-border divide-y overflow-hidden rounded-xl border">

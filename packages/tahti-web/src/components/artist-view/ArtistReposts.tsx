@@ -11,7 +11,7 @@ import { PageError } from '../PageStates';
 import { Eyebrow } from '../tahti/Eyebrow';
 
 export function ArtistReposts({ username }: { username: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [items, setItems] = useState<RepostedTrack[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -49,12 +49,12 @@ export function ArtistReposts({ username }: { username: string }) {
   return (
     <section
       className="flex flex-col gap-3"
-      aria-label={t('artistRepostsText.reposts')}
+      aria-label={t('channel:artistRepostsText.reposts')}
     >
       <Eyebrow>
         <span className="inline-flex items-center gap-1.5">
           <Repeat2Icon size={13} aria-hidden />
-          {t('artistRepostsText.reposts')}
+          {t('channel:artistRepostsText.reposts')}
         </span>
       </Eyebrow>
       <ul className="flex flex-col gap-2">

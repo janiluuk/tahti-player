@@ -14,7 +14,7 @@ import { PlayableAmbientTrackList } from '../PlayableAmbientTrackList';
 import { Eyebrow } from '../tahti/Eyebrow';
 
 export function ArtistLikes({ username }: { username: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [items, setItems] = useState<TahtiPlayable[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -65,12 +65,12 @@ export function ArtistLikes({ username }: { username: string }) {
   return (
     <section
       className="flex flex-col gap-3"
-      aria-label={t('artistLikes.likedTracks')}
+      aria-label={t('channel:artistLikes.likedTracks')}
     >
       <Eyebrow>
         <span className="inline-flex items-center gap-1.5">
           <HeartIcon size={13} aria-hidden />
-          {t('artistLikes.likedTracks')}
+          {t('channel:artistLikes.likedTracks')}
         </span>
       </Eyebrow>
       <PlayableAmbientTrackList
@@ -79,7 +79,7 @@ export function ArtistLikes({ username }: { username: string }) {
         compactActions
         initialLimit={24}
         getTrackMeta={likedTrackMeta}
-        emptyMessage={t('artistLikes.noLikedTracks')}
+        emptyMessage={t('channel:artistLikes.noLikedTracks')}
       />
     </section>
   );

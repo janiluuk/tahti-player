@@ -88,7 +88,7 @@ export function ChannelLayersPanel({
   onLookBusyChange,
   onLookSaved,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const selectedType =
     selectedId === 'header'
       ? 'header'
@@ -228,7 +228,7 @@ export function ChannelLayersPanel({
             <div className="flex flex-col gap-3">
               <div className="flex flex-col gap-2">
                 <p className="text-foreground-secondary text-xs">
-                  {t('channelLayersPanel.chooseWhichPlaylistThisBlock')}
+                  {t('channel:channelLayersPanel.chooseWhichPlaylistThisBlock')}
                 </p>
                 <ChannelPlaylistPicker
                   usedSlugs={layout
@@ -251,15 +251,18 @@ export function ChannelLayersPanel({
               </div>
               <div className="flex flex-col gap-2">
                 <p className="text-foreground-secondary text-xs">
-                  {t('channelLayersPanel.howTracksAppearOnThe')}
+                  {t('channel:channelLayersPanel.howTracksAppearOnThe')}
                 </p>
                 <FilterChips
                   items={[
                     {
                       id: 'tracklist',
-                      label: t('channelLayersPanelMore.tracklist'),
+                      label: t('channel:channelLayersPanelMore.tracklist'),
                     },
-                    { id: 'cards', label: t('channelLayersPanelMore.cards') },
+                    {
+                      id: 'cards',
+                      label: t('channel:channelLayersPanelMore.cards'),
+                    },
                   ]}
                   selected={selectedPlaylistItem.playlistDisplay ?? 'tracklist'}
                   onChange={(id) => {
@@ -270,18 +273,18 @@ export function ChannelLayersPanel({
                       setPlaylistDisplay(prev, selectedPlaylistItem.id, id),
                     );
                   }}
-                  aria-label={t('channelLayersPanel.playlistDisplay')}
+                  aria-label={t('channel:channelLayersPanel.playlistDisplay')}
                 />
               </div>
             </div>
           ) : lookOpenSection === 'feed' && selectedFeedItem ? (
             <div className="flex flex-col gap-3">
               <p className="text-foreground-secondary text-xs">
-                {t('channelLayersPanel.feedHasNoLiveUpdate')}
+                {t('channel:channelLayersPanel.feedHasNoLiveUpdate')}
               </p>
               <div className="flex flex-col gap-2">
                 <p className="text-foreground-secondary text-xs">
-                  {t('channelLayersPanel.whichUpdateTypesToInclude')}
+                  {t('channel:channelLayersPanel.whichUpdateTypesToInclude')}
                 </p>
                 <div className="flex flex-col gap-2">
                   {feedFilterOptions(t).map((option) => {
@@ -321,16 +324,22 @@ export function ChannelLayersPanel({
               </div>
               <div className="flex flex-col gap-2">
                 <p className="text-foreground-secondary text-xs">
-                  {t('channelLayersPanel.howUpdatesAppearOnThe')}
+                  {t('channel:channelLayersPanel.howUpdatesAppearOnThe')}
                 </p>
                 <FilterChips
                   items={[
                     {
                       id: 'tracklist',
-                      label: t('channelLayersPanelMore.tracklist'),
+                      label: t('channel:channelLayersPanelMore.tracklist'),
                     },
-                    { id: 'cards', label: t('channelLayersPanelMore.cards') },
-                    { id: 'both', label: t('channelLayersPanelMore.both') },
+                    {
+                      id: 'cards',
+                      label: t('channel:channelLayersPanelMore.cards'),
+                    },
+                    {
+                      id: 'both',
+                      label: t('channel:channelLayersPanelMore.both'),
+                    },
                   ]}
                   selected={selectedFeedItem.feedDisplay ?? 'tracklist'}
                   onChange={(id) => {
@@ -341,7 +350,7 @@ export function ChannelLayersPanel({
                       setFeedDisplay(prev, selectedFeedItem.id, id),
                     );
                   }}
-                  aria-label={t('channelLayersPanel.feedDisplay')}
+                  aria-label={t('channel:channelLayersPanel.feedDisplay')}
                 />
               </div>
             </div>

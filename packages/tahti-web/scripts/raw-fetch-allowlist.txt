@@ -1,7 +1,7 @@
 packages/tahti-web/src/api/admin/admin-registry-plugins.ts:154
 packages/tahti-web/src/api/announcements.ts:234
 packages/tahti-web/src/api/client-auth.ts:75
-packages/tahti-web/src/api/fetch-api.ts:31
+packages/tahti-web/src/api/fetch-api.ts:27
 packages/tahti-web/src/api/mock-uploads.ts:134
 packages/tahti-web/src/api/radio-sources.ts:126
 packages/tahti-web/src/api/radio-sources.ts:182

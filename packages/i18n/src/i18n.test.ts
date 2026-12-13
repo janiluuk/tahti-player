@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import i18n, {
   loadAdminNamespace,
+  loadChannelNamespace,
   loadLibraryNamespace,
   loadListenNamespace,
   loadSettingsNamespace,
@@ -11,6 +12,8 @@ import { localeLoaders } from './lazyLocales';
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from './locales';
 import admin_en_US from './locales/admin/en_US.json';
 import admin_fi_FI from './locales/admin/fi_FI.json';
+import channel_en_US from './locales/channel/en_US.json';
+import channel_fi_FI from './locales/channel/fi_FI.json';
 import fi_FI from './locales/fi_FI.json';
 import library_en_US from './locales/library/en_US.json';
 import library_fi_FI from './locales/library/fi_FI.json';
@@ -130,6 +133,22 @@ describe('lazy locale loading', () => {
     await i18n.changeLanguage('de_DE');
     expect(i18n.t('library:mixColor.keySame')).toBe(
       library_en_US.mixColor.keySame,
+    );
+  });
+
+  it('loads the channel namespace only on request, then for every switch', async () => {
+    expect(i18n.hasResourceBundle(DEFAULT_LOCALE, 'channel')).toBe(false);
+    await loadChannelNamespace();
+    expect(i18n.t('channel:channelPage.editDesign')).toBe(
+      channel_en_US.channelPage.editDesign,
+    );
+    await i18n.changeLanguage('fi_FI');
+    expect(i18n.t('channel:channelPage.editDesign')).toBe(
+      channel_fi_FI.channelPage.editDesign,
+    );
+    await i18n.changeLanguage('de_DE');
+    expect(i18n.t('channel:channelPage.editDesign')).toBe(
+      channel_en_US.channelPage.editDesign,
     );
   });
 });

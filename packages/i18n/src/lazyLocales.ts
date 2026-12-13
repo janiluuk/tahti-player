@@ -98,6 +98,14 @@ const libraryLoaders: Record<string, () => Promise<{ default: ResourceKey }>> =
     fi_FI: () => import('./locales/library/fi_FI.json'),
   };
 
+export const CHANNEL_NAMESPACE = 'channel';
+
+const channelLoaders: Record<string, () => Promise<{ default: ResourceKey }>> =
+  {
+    en_US: () => import('./locales/channel/en_US.json'),
+    fi_FI: () => import('./locales/channel/fi_FI.json'),
+  };
+
 const pending = new Map<string, Promise<Catalog>>();
 const pendingAdmin = new Map<string, Promise<ResourceKey>>();
 const pendingStudio = new Map<string, Promise<ResourceKey>>();
@@ -106,6 +114,7 @@ const pendingDiscover = new Map<string, Promise<ResourceKey>>();
 const pendingGovernance = new Map<string, Promise<ResourceKey>>();
 const pendingSettings = new Map<string, Promise<ResourceKey>>();
 const pendingLibrary = new Map<string, Promise<ResourceKey>>();
+const pendingChannel = new Map<string, Promise<ResourceKey>>();
 
 function loadSeparateCatalog(
   loaders: Record<string, () => Promise<{ default: ResourceKey }>>,
@@ -153,6 +162,10 @@ function loadLibraryCatalog(language: string): Promise<ResourceKey> {
   return loadSeparateCatalog(libraryLoaders, pendingLibrary, language);
 }
 
+function loadChannelCatalog(language: string): Promise<ResourceKey> {
+  return loadSeparateCatalog(channelLoaders, pendingChannel, language);
+}
+
 function loadNamespaceCatalog(
   language: string,
   namespace: string,
@@ -177,6 +190,9 @@ function loadNamespaceCatalog(
   }
   if (namespace === LIBRARY_NAMESPACE) {
     return loadLibraryCatalog(language);
+  }
+  if (namespace === CHANNEL_NAMESPACE) {
+    return loadChannelCatalog(language);
   }
   return loadLocaleCatalog(language).then((all) => all[namespace] ?? {});
 }

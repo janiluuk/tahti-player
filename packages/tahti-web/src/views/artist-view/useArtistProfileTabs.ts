@@ -35,7 +35,7 @@ export function useArtistProfileTabs({
   tab: ArtistProfileTab;
   setTab: (tab: ArtistProfileTab) => void;
 }): ArtistProfileTabItem[] {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const tabs = useMemo(() => {
     const list: ArtistProfileTabItem[] = [];
     if (!profile) {
@@ -47,35 +47,35 @@ export function useArtistProfileTabs({
     ) {
       list.push({
         id: 'stage',
-        label: t('artistProfilePage.stage'),
+        label: t('channel:artistProfilePage.stage'),
         icon: MonitorPlayIcon,
       });
     }
     if (collectionsOfKind(profile.collections, 'album').length > 0) {
       list.push({
         id: 'albums',
-        label: t('artistProfilePage.albums'),
+        label: t('channel:artistProfilePage.albums'),
         icon: DiscAlbumIcon,
       });
     }
     if (collectionsOfKind(profile.collections, 'dj-set').length > 0) {
       list.push({
         id: 'dj-sets',
-        label: t('artistProfilePage.djSets'),
+        label: t('channel:artistProfilePage.djSets'),
         icon: HeadphonesIcon,
       });
     }
     if (hasGallery) {
       list.push({
         id: 'gallery',
-        label: t('artistProfilePage.gallery'),
+        label: t('channel:artistProfilePage.gallery'),
         icon: ImagesIcon,
       });
     }
     if (isOwner) {
       list.push({
         id: 'design',
-        label: t('artistProfilePage.design'),
+        label: t('channel:artistProfilePage.design'),
         icon: PaintbrushIcon,
       });
     }

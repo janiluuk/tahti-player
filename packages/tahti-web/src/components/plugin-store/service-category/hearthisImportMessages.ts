@@ -8,50 +8,54 @@ type ImportCounts = Pick<
 >;
 
 export function playlistImportMessage(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'settings']>,
   result: ImportCounts,
 ): string {
-  const items = t('hearthisCardBatch34.itemCount', { count: result.imported });
+  const items = t('settings:hearthisCardBatch34.itemCount', {
+    count: result.imported,
+  });
   if (result.failed > 0) {
-    return t('hearthisCardBatch34.importedWithFailures', {
+    return t('settings:hearthisCardBatch34.importedWithFailures', {
       imported: result.imported,
       failed: result.failed,
     });
   }
   if (result.artworkFailed > 0) {
-    return t('hearthisCardBatch34.importedCoversFailed', {
+    return t('settings:hearthisCardBatch34.importedCoversFailed', {
       items,
-      covers: t('hearthisCardBatch34.coverCount', {
+      covers: t('settings:hearthisCardBatch34.coverCount', {
         count: result.artworkFailed,
       }),
     });
   }
-  return t('hearthisCardBatch34.importCompleted', { items });
+  return t('settings:hearthisCardBatch34.importCompleted', { items });
 }
 
 export function collectionImportMessage(
-  t: TFunction<'web'>,
+  t: TFunction<['web', 'settings']>,
   name: string,
   result: ImportCounts,
 ): string {
   if (result.failed > 0) {
-    return t('hearthisCardBatch34.createdWithFailures', {
+    return t('settings:hearthisCardBatch34.createdWithFailures', {
       name,
       imported: result.imported,
       failed: result.failed,
     });
   }
   if (result.artworkFailed > 0) {
-    return t('hearthisCardBatch34.createdCoversFailed', {
+    return t('settings:hearthisCardBatch34.createdCoversFailed', {
       name,
       imported: result.imported,
-      covers: t('hearthisCardBatch34.coverCount', {
+      covers: t('settings:hearthisCardBatch34.coverCount', {
         count: result.artworkFailed,
       }),
     });
   }
-  return t('hearthisCardBatch34.createdCompleted', {
+  return t('settings:hearthisCardBatch34.createdCompleted', {
     name,
-    items: t('hearthisCardBatch34.itemCount', { count: result.imported }),
+    items: t('settings:hearthisCardBatch34.itemCount', {
+      count: result.imported,
+    }),
   });
 }

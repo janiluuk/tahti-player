@@ -14,9 +14,9 @@ export function OpenMyChannelLink({
   channelSlug?: string;
   username: string;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const close = () => useSettingsModalStore.getState().close();
-  const label = t('channelDesignerText.openMyChannel');
+  const label = t('channel:channelDesignerText.openMyChannel');
   return channelSlug ? (
     <Link
       to="/channel/$slug"

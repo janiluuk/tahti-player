@@ -19,7 +19,7 @@ export function ArtistNews({
   news: PinnedAnnouncement[];
   username: string;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [feed, setFeed] = useState<ArtistNewsItem[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -56,7 +56,7 @@ export function ArtistNews({
 
   return (
     <section className="flex flex-col gap-3">
-      <Eyebrow>{t('artistNewsText.news')}</Eyebrow>
+      <Eyebrow>{t('channel:artistNewsText.news')}</Eyebrow>
       <ul className="border-border divide-border divide-y overflow-hidden rounded-xl border">
         {news.map((item) => (
           <li key={item.id} className="p-3 text-sm">

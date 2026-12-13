@@ -18,7 +18,7 @@ export function ArtistSupportNote({
   tiers: FanTiers;
   tipJarUrl?: string | null;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const tipJarHref =
     tipJarUrl && isHttpUrl(tipJarUrl) ? tipJarUrl.trim() : null;
   if (tiers.length === 0 && !tipJarHref) {
@@ -37,7 +37,7 @@ export function ArtistSupportNote({
           data-testid="artist-tip-jar-link"
         >
           <HandCoins size={14} aria-hidden />
-          {t('artistSupportNote.tipJar')}
+          {t('channel:artistSupportNote.tipJar')}
         </ButtonAnchor>
       ) : null}
     </div>
@@ -45,7 +45,7 @@ export function ArtistSupportNote({
 }
 
 function ArtistFanTiers({ tiers }: { tiers: FanTiers }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const hasDetails = tiers.some(
     (t) => Boolean(t.description) || (t.perks?.length ?? 0) > 0,
   );
@@ -63,9 +63,9 @@ function ArtistFanTiers({ tiers }: { tiers: FanTiers }) {
   return (
     <section
       className="flex w-full flex-col gap-3"
-      aria-label={t('artistSupportNote.fanTiers')}
+      aria-label={t('channel:artistSupportNote.fanTiers')}
     >
-      <Eyebrow>{t('artistSupportNote.fanTiers')}</Eyebrow>
+      <Eyebrow>{t('channel:artistSupportNote.fanTiers')}</Eyebrow>
       <ul className="border-border divide-border divide-y overflow-hidden rounded-xl border">
         {tiers.map((tier) => (
           <li key={tier.id} className="flex flex-col gap-1 p-3 text-sm">

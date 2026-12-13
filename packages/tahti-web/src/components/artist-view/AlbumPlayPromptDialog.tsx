@@ -12,22 +12,24 @@ export function AlbumPlayPromptDialog({
   onQueue: () => void;
   onPlayNow: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   return (
     <Dialog.Root isOpen={title != null} onClose={onClose}>
       {title != null && (
         <>
           <Dialog.Title>Play {title}?</Dialog.Title>
           <Dialog.Description>
-            {t('albumPlayPromptDialog.somethingAposSAlreadyQueued')}
+            {t('channel:albumPlayPromptDialog.somethingAposSAlreadyQueued')}
           </Dialog.Description>
           <Dialog.Actions>
-            <Dialog.Close>{t('albumPlayPromptDialog.cancel')}</Dialog.Close>
+            <Dialog.Close>
+              {t('channel:albumPlayPromptDialog.cancel')}
+            </Dialog.Close>
             <Button variant="secondary" onClick={onQueue}>
-              {t('albumPlayPromptDialog.queueAlbum')}
+              {t('channel:albumPlayPromptDialog.queueAlbum')}
             </Button>
             <Button onClick={onPlayNow}>
-              {t('albumPlayPromptDialog.playNow')}
+              {t('channel:albumPlayPromptDialog.playNow')}
             </Button>
           </Dialog.Actions>
         </>

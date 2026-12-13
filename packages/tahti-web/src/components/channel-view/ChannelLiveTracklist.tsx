@@ -14,7 +14,7 @@ import { Eyebrow } from '../tahti/Eyebrow';
 const REFRESH_MS = 60_000;
 
 export function ChannelLiveTracklist({ slug }: { slug: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [entries, setEntries] = useState<LiveTracklistEntry[]>([]);
 
   useEffect(() => {
@@ -40,12 +40,12 @@ export function ChannelLiveTracklist({ slug }: { slug: string }) {
   return (
     <section
       className="border-border flex flex-col gap-2 rounded-lg border px-4 py-3"
-      aria-label={t('channelLiveTracklistText.playedInThisBroadcast')}
+      aria-label={t('channel:channelLiveTracklistText.playedInThisBroadcast')}
     >
       <Eyebrow tone="muted">
         <span className="inline-flex items-center gap-1.5">
           <ListMusicIcon size={13} aria-hidden />
-          {t('channelLiveTracklistText.playedInThisBroadcast')}
+          {t('channel:channelLiveTracklistText.playedInThisBroadcast')}
         </span>
       </Eyebrow>
       <ol className="flex flex-col gap-1 text-sm">

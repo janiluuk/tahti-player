@@ -31,7 +31,7 @@ export function OAuthServiceCard({
   plugin: ServicePlugin;
   action: Extract<ServiceAction, { kind: 'oauth' }>;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const adapter = useMemo(
     () => oauthAdapterFor(action.integrationId, action.oauthPath),
     [action.integrationId, action.oauthPath],
@@ -103,7 +103,9 @@ export function OAuthServiceCard({
       })
       .catch(() => {
         if (!cancelled) {
-          setBandcampMessage(t('oAuthServiceCardBatch34.bandcampLoadFailed'));
+          setBandcampMessage(
+            t('settings:oAuthServiceCardBatch34.bandcampLoadFailed'),
+          );
           setBandcampImportAvailable(false);
         }
       })
@@ -138,7 +140,9 @@ export function OAuthServiceCard({
       })
       .catch(() => {
         if (!cancelled) {
-          setScMessage(t('oAuthServiceCardBatch34.soundcloudLoadFailed'));
+          setScMessage(
+            t('settings:oAuthServiceCardBatch34.soundcloudLoadFailed'),
+          );
         }
       });
     return () => {
@@ -187,7 +191,7 @@ export function OAuthServiceCard({
       }
       setProfileUrl(value);
       setProfileDraft(value);
-      setProfileMsg(t('hearthisCardStates.saved'));
+      setProfileMsg(t('settings:hearthisCardStates.saved'));
       toast.success(i18n.t('web:toasts.soundcloudProfileSaved'));
     } catch {
       toast.error(i18n.t('web:toasts.soundcloudProfileSaveFailed'));
@@ -220,7 +224,9 @@ export function OAuthServiceCard({
     try {
       const result = await adapter.importAlbum(album);
       const text = result.ok
-        ? t('oAuthServiceCardBatch34.importedItems', { count: result.count })
+        ? t('settings:oAuthServiceCardBatch34.importedItems', {
+            count: result.count,
+          })
         : result.error;
       setBandcampMessage(text);
       (result.ok ? toast.success : toast.error)(text);
@@ -242,8 +248,10 @@ export function OAuthServiceCard({
       );
       const text = r.ok
         ? all
-          ? t('oAuthServiceCardBatch34.queuedAll', { count: r.count })
-          : t('oAuthServiceCardBatch34.queuedImport', { count: r.count })
+          ? t('settings:oAuthServiceCardBatch34.queuedAll', { count: r.count })
+          : t('settings:oAuthServiceCardBatch34.queuedImport', {
+              count: r.count,
+            })
         : r.error;
       setScMessage(text);
       (r.ok ? toast.success : toast.error)(text);
@@ -277,7 +285,7 @@ export function OAuthServiceCard({
             window.location.href = adapter.oauthUrl;
           }}
           labels={{
-            install: t('hearthisCardStates.connect'),
+            install: t('settings:hearthisCardStates.connect'),
             installed: t('library.uploadSourceConnected'),
           }}
         />
@@ -287,10 +295,10 @@ export function OAuthServiceCard({
         <>
           <p className="text-sm">
             {status.username
-              ? t('oAuthServiceCardBatch34.connectedAs', {
+              ? t('settings:oAuthServiceCardBatch34.connectedAs', {
                   username: status.username,
                 })
-              : t('oAuthServiceCardBatch34.connected')}
+              : t('settings:oAuthServiceCardBatch34.connected')}
           </p>
           <Button
             size="sm"
@@ -300,12 +308,12 @@ export function OAuthServiceCard({
             onClick={() => setConfirmDisconnect(true)}
           >
             {busy
-              ? t('oAuthServiceCardStates.disconnecting')
-              : t('oAuthServiceCardStates.disconnect')}
+              ? t('settings:oAuthServiceCardStates.disconnecting')
+              : t('settings:oAuthServiceCardStates.disconnect')}
           </Button>
           {adapter.id === 'mixcloud' && (
             <p className="text-foreground-secondary border-border border-t pt-3 text-sm">
-              {t('oAuthServiceCardBatch34.mixcloudHint')}
+              {t('settings:oAuthServiceCardBatch34.mixcloudHint')}
             </p>
           )}
           {adapter.id === 'google-drive' && (
@@ -317,11 +325,11 @@ export function OAuthServiceCard({
           {adapter.id === 'bandcamp' && (
             <div className="border-border flex flex-col gap-3 border-t pt-3">
               <p className="text-sm font-medium">
-                {t('oAuthServiceCard.yourBandcampDiscography')}
+                {t('settings:oAuthServiceCard.yourBandcampDiscography')}
               </p>
               {bandcampBusy ? (
                 <InlineLoader
-                  label={t('oAuthServiceCard.loadingYourReleases')}
+                  label={t('settings:oAuthServiceCard.loadingYourReleases')}
                 />
               ) : bandcampAlbums.length === 0 ? (
                 <PageEmpty
@@ -332,7 +340,9 @@ export function OAuthServiceCard({
               ) : !bandcampImportAvailable ? (
                 <p className="text-foreground-secondary text-sm">
                   {bandcampMessage ??
-                    t('oAuthServiceCardBatch34.bandcampImportUnavailable')}
+                    t(
+                      'settings:oAuthServiceCardBatch34.bandcampImportUnavailable',
+                    )}
                 </p>
               ) : (
                 <ul className="flex flex-col gap-2">
@@ -355,7 +365,7 @@ export function OAuthServiceCard({
                         <div className="text-foreground-secondary text-xs">
                           {album.type ?? t('publishToRelease.release')}
                           {album.trackCount != null
-                            ? ` · ${t('oAuthServiceCardBatch34.trackCount', { count: album.trackCount })}`
+                            ? ` · ${t('settings:oAuthServiceCardBatch34.trackCount', { count: album.trackCount })}`
                             : ''}
                         </div>
                       </div>
@@ -365,7 +375,7 @@ export function OAuthServiceCard({
                         disabled={bandcampImporting !== null}
                         onClick={() => void importBandcampAlbum(album)}
                       >
-                        {t('oAuthServiceCard.import')}
+                        {t('settings:oAuthServiceCard.import')}
                       </Button>
                     </li>
                   ))}
@@ -382,7 +392,7 @@ export function OAuthServiceCard({
             <div className="border-border flex flex-col gap-3 border-t pt-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-sm font-medium">
-                  {t('oAuthServiceCard.yourSoundcloudTracks')}
+                  {t('settings:oAuthServiceCard.yourSoundcloudTracks')}
                 </p>
                 {scTracks.length > 0 && (
                   <Button
@@ -391,8 +401,8 @@ export function OAuthServiceCard({
                     onClick={() => void importSoundcloud(scTracks, true)}
                   >
                     {scBusy
-                      ? t('oAuthServiceCardLeftovers.importing')
-                      : t('oAuthServiceCardLeftovers.importAll', {
+                      ? t('settings:oAuthServiceCardLeftovers.importing')
+                      : t('settings:oAuthServiceCardLeftovers.importAll', {
                           count: scTracks.length,
                         })}
                   </Button>
@@ -416,7 +426,7 @@ export function OAuthServiceCard({
                         disabled={scBusy}
                         onClick={() => void importSoundcloud([track], false)}
                       >
-                        {t('oAuthServiceCard.import')}
+                        {t('settings:oAuthServiceCard.import')}
                       </Button>
                     </li>
                   ))}
@@ -439,7 +449,7 @@ export function OAuthServiceCard({
                   autoCapitalize="none"
                   autoCorrect="off"
                   spellCheck={false}
-                  label={t('oAuthServiceCard.soundcloudProfileUrl')}
+                  label={t('settings:oAuthServiceCard.soundcloudProfileUrl')}
                   value={profileDraft}
                   onChange={(e) => setProfileDraft(e.target.value)}
                   placeholder="https://soundcloud.com/your-name"
@@ -450,7 +460,7 @@ export function OAuthServiceCard({
                     disabled={
                       !profileDraft.trim() || profileDraft === profileUrl
                     }
-                    label={t('oAuthServiceCard.saveProfileUrl')}
+                    label={t('settings:oAuthServiceCard.saveProfileUrl')}
                     type="submit"
                   />
                   {profileMsg && (
@@ -473,20 +483,20 @@ export function OAuthServiceCard({
           ) : status?.unavailable ? (
             <div className="flex flex-wrap items-center gap-2">
               <p className="text-foreground-secondary text-sm">
-                {t('oAuthServiceCard.couldNotCheckThisConnection')}
+                {t('settings:oAuthServiceCard.couldNotCheckThisConnection')}
               </p>
               <Button
                 size="sm"
                 variant="secondary"
                 onClick={() => setStatusTick((n) => n + 1)}
               >
-                {t('oAuthServiceCard.tryAgain')}
+                {t('settings:oAuthServiceCard.tryAgain')}
               </Button>
             </div>
           ) : (
             <>
               <p className="text-foreground-secondary text-sm">
-                {t('oAuthServiceCard.notConnectedYet')}
+                {t('settings:oAuthServiceCard.notConnectedYet')}
               </p>
               <Button
                 size="sm"
@@ -495,7 +505,7 @@ export function OAuthServiceCard({
                   window.location.href = adapter.oauthUrl;
                 }}
               >
-                {t('oAuthServiceCardBatch34.connectName', {
+                {t('settings:oAuthServiceCardBatch34.connectName', {
                   name: plugin.name,
                 })}
               </Button>
@@ -511,11 +521,11 @@ export function OAuthServiceCard({
       <ConfirmDialog
         destructive
         isOpen={confirmDisconnect}
-        title={t('oAuthServiceCardLabels.disconnectName', {
+        title={t('settings:oAuthServiceCardLabels.disconnectName', {
           name: plugin.name,
         })}
-        description={t('oAuthServiceCard.tahtiForgetsTheSavedSign')}
-        confirmLabel={t('oAuthServiceCard.disconnect')}
+        description={t('settings:oAuthServiceCard.tahtiForgetsTheSavedSign')}
+        confirmLabel={t('settings:oAuthServiceCard.disconnect')}
         onCancel={() => setConfirmDisconnect(false)}
         onConfirm={() => {
           setConfirmDisconnect(false);

@@ -20,14 +20,14 @@ export function PageBackgroundField({
   useBackgroundGradient,
   onChange,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const value = useBackgroundGradient
     ? (backgroundScheme.bg ?? scheme.bg ?? DEFAULT_COLOR_SCHEME.bg)
     : (scheme.bg ?? DEFAULT_COLOR_SCHEME.bg);
 
   return (
     <ColorField
-      label={t('pageBackgroundFieldText.pageBackground')}
+      label={t('channel:pageBackgroundFieldText.pageBackground')}
       value={value}
       onChange={onChange}
     />

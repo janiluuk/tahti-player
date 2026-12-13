@@ -1,0 +1,607 @@
+{
+  "channelPage": {
+    "editDesign": "Muokkaa ulkoasua",
+    "openStreamManager": "Avaa Stream Manager",
+    "openRadio": "Avaa radiosivu",
+    "moreActions": "Lisää kanavan toimintoja",
+    "report": "Ilmoita",
+    "rssFeedOf": "Kanavan {{name}} RSS-syöte",
+    "tabMusic": "Musiikki",
+    "tabEmbeds": "Muilla sivustoilla",
+    "tabComments": "Kommentit",
+    "tabChat": "Chat",
+    "scheduleLoadError": "Aikataulua ei voitu ladata"
+  },
+  "downloadGate": {
+    "title": "Avaa tämä lataus",
+    "description": "{{name}} jakaa tämän kappaleen vastineeksi pienestä tuesta.",
+    "done": "(tehty)",
+    "signInToFollow": "Kirjaudu sisään seurataksesi",
+    "shareStep": "Jaa tämä kappale",
+    "copyLink": "Kopioi linkki",
+    "copyFailed": "Linkin kopiointi epäonnistui – jaa sivun osoite sen sijaan"
+  },
+  "channelBlocks": {
+    "djSets": "DJ-setit",
+    "embeds": "Muilla sivustoilla",
+    "embedsEmpty": "Tällä kanavalla ei ole mitään muilta sivustoilta.",
+    "tracks": "Kappaleet",
+    "loadingTracks": "Ladataan kappaleita…",
+    "tracksErrorTitle": "Kappaleita ei voitu ladata",
+    "tracksErrorDescription": "Kanavan muu sisältö toimii silti.",
+    "noTracksHosted": "Ei Tahteen tallennettuja kappaleita",
+    "noTracksHostedDescription": "Tämän kanavan musiikki on muilla sivustoilla. Kuuntele Muilla sivustoilla -välilehdeltä.",
+    "noPublicTracks": "Ei vielä julkisia kappaleita",
+    "noPublicTracksDescription": "Kun tämä kanava julkaisee kappaleita, ne näkyvät täällä. Offline-kuuntelu toimii edelleen Discoverista ja Radiosta.",
+    "noPublicTracksEmpty": "Ei vielä julkisia kappaleita tälle kanavalle.",
+    "programming": "Ohjelmisto",
+    "nextUp": "Seuraavaksi · {{when}}",
+    "noBroadcastScheduled": "Ei lähetystä aikataulussa juuri nyt.",
+    "viewFullSchedule": "Näytä koko aikataulu →",
+    "liveShows": "Live-lähetykset",
+    "loadingShows": "Ladataan lähetyksiä…",
+    "showsError": "Lähetyksiä ei voitu ladata",
+    "noShowsTitle": "Ei vielä aikataulutettuja tai menneitä lähetyksiä",
+    "noShowsEditingDescription": "Tämä lohko näkyy, kun niitä on.",
+    "noShowsDescription": "Tulevat lähetykset ja menneet tallenteet näkyvät täällä.",
+    "upcoming": "Tulossa",
+    "pastRecordings": "Menneet tallenteet",
+    "pinned": "Kiinnitetty",
+    "navigation": "Navigointi",
+    "navigationTabs": "{{count}} välilehteä soittimen alla.",
+    "navigationOff": "Pois — lisää toinen välilehti näyttääksesi palkin soittimen alla.",
+    "links": "Linkit",
+    "linksEmptyEditing": "Lisää linkkejä sivupaneelissa näyttääksesi ne täällä.",
+    "linksEmpty": "Ei linkkejä vielä."
+  },
+  "moderateChannel": {
+    "stopTitle": "Lopetetaanko kanavan {{name}} moderointi?",
+    "stopDescription": "Menetät moderaattorin roolin tällä kanavalla. Vain omistaja voi antaa sen takaisin.",
+    "stopConfirm": "Lopeta moderointi"
+  },
+  "channelStage": {
+    "loadingStream": "Ladataan virtaa",
+    "pauseStream": "Keskeytä virta",
+    "playLive": "Toista live",
+    "playStream": "Toista virta",
+    "offAirTitle": "Ei lähetyksessä",
+    "offAirDescription": "Tämä kanava ei lähetä juuri nyt. Selaa kappaleita alta tai palaa myöhemmin.",
+    "browseTracks": "Selaa kappaleita",
+    "nowPlaying": "Nyt soi",
+    "liveHint": "Live on käynnissä — paina Toista live visualisoijaa varten.",
+    "rotationHint": "24/7-kierto soi — paina Toista kuunnellaksesi."
+  },
+  "artistMore": {
+    "more": "Lisää",
+    "moreActions": "Lisää toimintoja: {{name}}"
+  },
+  "channelPagePreview": {
+    "livePagePreview": "Sivun esikatselu",
+    "thisMirrorsThePublicChannel": "Tämä vastaa julkisen kanavan rakennetta. Kävijät näkevät profiilisi otsakkeen, kanavan navigaation, livelavan, kappaleet ja artistitiedot tässä järjestyksessä. Asettelulohkoja muokataan kanavasivun editorissa.",
+    "artistChannel": "Artistin kanava",
+    "nowPlaying": "Nyt soi",
+    "yourLiveChannel": "Livekanavasi",
+    "aLivePreviewOfThe": "Artistin lavan esikatselu",
+    "stage": "Lava",
+    "tracks": "Kappaleet",
+    "about": "Tietoja",
+    "channelPagePreview": "Kanavasivun esikatselu",
+    "aboutThisPreview": "Tietoja tästä esikatselusta",
+    "editPlayerDesign": "Muokkaa soittimen ulkoasua",
+    "channelNavigation": "Kanavan navigaatio"
+  },
+  "artistProfileSections": {
+    "downloadPressKit": "Lataa lehdistöpaketti",
+    "copyRssFeed": "Kopioi RSS-syöte",
+    "embed": "Upota",
+    "report": "Ilmoita",
+    "editDesign": "Muokkaa ulkoasua",
+    "editLook": "Muokkaa ilmettä",
+    "cancel": "Peruuta",
+    "fullStudioSettings": "Kaikki Studion asetukset",
+    "upcomingBroadcastsAndRecordingsFrom": "Artistin tulevat lähetykset ja tallenteet Tahti Radiossa.",
+    "projectsAndArtistPagesWhere": "Projektit ja artistisivut, joissa tämä artisti on mainittu tekijänä.",
+    "elsewhere": "Muualla",
+    "fullBio": "Koko esittely",
+    "shareYourFullHistoryHow": "Kerro koko tarinasi — miten aloitit, vaikutteesi, virstanpylväät…",
+    "liveShows": "Liveohjelmat",
+    "upcoming": "Tulossa",
+    "pastRecordings": "Aiemmat tallenteet",
+    "taggedIn": "Mainittu",
+    "artistEmbeds": "Artistin upotukset"
+  },
+  "backdropPanel": {
+    "headerStyle": "Otsakkeen tyyli",
+    "gradientColors": "Liukuvärit",
+    "presetsAndColorsForThe": "Valmiit tyylit ja värit liukuväriotsakkeelle.",
+    "solidColors": "Tasavärit",
+    "solidHeaderUsesThePage": "Tasavärinen otsake käyttää yllä olevaa sivun taustaa. Säädä korostevärejä tässä.",
+    "accents": "Korostevärit",
+    "slideshow": "Diaesitys",
+    "removeBackdrop": "Poista taustakuva"
+  },
+  "channelLayersPanel": {
+    "chooseWhichPlaylistThisBlock": "Valitse, minkä soittolistan tämä lohko näyttää.",
+    "howTracksAppearOnThe": "Miten kappaleet näkyvät sivulla.",
+    "feedHasNoLiveUpdate": "Syötteellä ei vielä ole päivitysten lähdettä. Nämä asetukset muokkaavat sitä, kun lähde on olemassa.",
+    "whichUpdateTypesToInclude": "Mitkä päivitystyypit otetaan mukaan.",
+    "howUpdatesAppearOnThe": "Miten päivitykset näkyvät sivulla.",
+    "playlistDisplay": "Soittolistan näyttö",
+    "feedDisplay": "Syötteen näyttö"
+  },
+  "slideshowControls": {
+    "uploadImagesToBuildThe": "Lataa kuvia rakentaaksesi kanavasi taustalla pyörivän diaesityksen.",
+    "uploadingImages": "Ladataan kuvia…",
+    "addGalleryImages": "Lisää gallerian kuvia",
+    "automaticallyAdvanceSlides": "Vaihda dioja automaattisesti",
+    "galleryStyle": "Gallerian tyyli",
+    "transition": "Siirtymä"
+  },
+  "playerOverlayControls": {
+    "stageOverlay": "Lavan peitekuva",
+    "previewEnterTextAboveTo": "Esikatselu: kirjoita teksti yllä nähdäksesi sen soittimen lavalla.",
+    "nowPlaying": "Nyt soi",
+    "configureText": "Määritä teksti",
+    "howTheTitleAndArtist": "Miten nimi ja artisti asettuvat livelähetyksen tai arkistokappaleen päälle.",
+    "sampleTrack": "Esimerkkikappale"
+  },
+  "videoOrImage": {
+    "videoOrImageBackdrop": "Video- tai kuvatausta",
+    "uploadAnMp4WebmVideo": "Lataa MP4/WebM-video tai kuva, enintään 30 Mt.",
+    "removeBackdrop": "Poista tausta",
+    "showUrlField": "Näytä osoitekenttä",
+    "youtubeVideoOrImageUrl": "YouTube-, video- tai kuvaosoite",
+    "youtubeBackdropPreview": "YouTube-taustan esikatselu"
+  },
+  "visualizerPicker": {
+    "chooseVisualizer": "Valitse visualisointi",
+    "previewEachAnimatedStageAnd": "Esikatsele jokaista animoitua lavaa ja valitse kanavallesi sopiva.",
+    "audioReactive": "Reagoi ääneen",
+    "livePreview": "Suora esikatselu",
+    "cancel": "Peruuta",
+    "useVisualizer": "Käytä visualisointia"
+  },
+  "backdropExtras": {
+    "thePageCurrentlyMatchesThe": "Sivu käyttää nyt otsakkeen värejä. Ota erillinen paletti käyttöön muotoillaksesi taustan erikseen.",
+    "backgroundVisualizer": "Taustan visualisointi",
+    "ambientWebglBehindTheArtist": "Tunnelmallinen WebGL artisti- ja kanavasivujen takana, erillään otsakkeen/soittimen visualisoinnista.",
+    "fullSeparateBackgroundPalette": "Täysin erillinen taustapaletti",
+    "optionalEditEveryBackgroundColor": "Valinnainen: muokkaa jokaista taustaväriä otsakkeen korosteista riippumatta. Yllä oleva Tausta-väri toimii aina."
+  },
+  "designerToolbar": {
+    "savePreset": "Tallenna esiasetus",
+    "reset": "Palauta",
+    "revertChanges": "Peru muutokset",
+    "restorePreviousSave": "Palauta edellinen tallennus"
+  },
+  "channelSetup": {
+    "designYourChannel": "Suunnittele kanavasi",
+    "chooseTheLookForYour": "Valitse uuden kanavasi ulkoasu. Voit hioa sitä myöhemmin julkiselta kanavasivulta.",
+    "finishSetup": "Viimeistele käyttöönotto",
+    "createYourChannel": "Luo kanavasi",
+    "cancel": "Peruuta",
+    "createDomainDescription": "Luo {{domain}}, niin saat käyttöön lähetykset, lataukset ja julkisen kanavasi editorin.",
+    "createDomain": "Luo {{domain}}",
+    "creating": "Luodaan…",
+    "yourName": "sinun-nimesi"
+  },
+  "channelEditToolbar": {
+    "channelDesign": "Kanavan ulkoasu",
+    "revertChanges": "Peru muutokset",
+    "done": "Valmis",
+    "saveChanges": "Tallenna muutokset"
+  },
+  "playerVisualizerControls": {
+    "audioReactive": "Reagoi ääneen",
+    "chooseVisualizer": "Valitse visualisointi",
+    "previousVisualizer": "Edellinen visualisointi",
+    "nextVisualizer": "Seuraava visualisointi",
+    "tuneLabel": "Säädä: {{label}}"
+  },
+  "playerGradientControls": {
+    "useASeparateGradientFor": "Käytä soittimelle omaa liukuväriä",
+    "offByDefaultThePlayer": "Oletuksena pois: soitin käyttää yllä kanavan otsakkeelle asetettua liukuväriä.",
+    "gradientPresets": "Valmiit liukuvärit",
+    "thePlayerCurrentlyMatchesThe": "Soitin käyttää nyt kanavan otsakkeen liukuväriä, joka asetetaan kohdassa Otsake."
+  },
+  "artistMusicTab": {
+    "managePlaylist": "Hallitse soittolistaa",
+    "pinned": "Kiinnitetyt",
+    "managePinsInStudio": "Hallitse kiinnityksiä Studiossa",
+    "trackEngagement": "Kappaleiden suosio"
+  },
+  "albumPlayPromptDialog": {
+    "somethingAposSAlreadyQueued": "Jonossa on jo jotain. Lisätäänkö tämä albumi jonon loppuun vai soitetaanko se heti?",
+    "cancel": "Peruuta",
+    "queueAlbum": "Lisää albumi jonoon",
+    "playNow": "Soita nyt"
+  },
+  "channelVizPackPicker": {
+    "showPack": "Näytä paketti",
+    "listenersSeeThePackName": "Kuuntelijat näkevät paketin nimen kanavallasi, kun otsake näyttää visualisoinnin.",
+    "visualizerPack": "Visualisointipaketti"
+  },
+  "appliedPresetBanner": {
+    "applied": "Käytössä",
+    "revert": "Palauta",
+    "keep": "Pidä"
+  },
+  "aiGeneratedBadge": {
+    "aiGenerated": "Tekoälyllä tehty",
+    "theArtistMarkedThisTrack": "Artisti on merkinnyt tämän kappaleen generatiivisella tekoälyllä tehdyksi"
+  },
+  "artistReferenceSections": {
+    "tracks": "Kappaleet",
+    "noPlayableTracksOnThis": "Tässä profiilissa ei ole soitettavia kappaleita.",
+    "djSets": "DJ-setit",
+    "embeds": "Muilla sivustoilla",
+    "noEmbedsOnThisProfile": "Tässä profiilissa ei ole mitään muilta sivustoilta.",
+    "relatedArtists": "Samankaltaiset artistit",
+    "releases": "Julkaisut",
+    "playlists": "Soittolistat",
+    "inTopLists": "Top-listoilla"
+  },
+  "savePresetDialog": {
+    "savePreset": "Tallenna esiasetus",
+    "saveTheCurrentLookUnder": "Tallenna nykyinen ulkoasu nimellä, jotta voit palata siihen myöhemmin.",
+    "presetName": "Esiasetuksen nimi",
+    "namePlaceholder": "esim. Neonyö"
+  },
+  "trackHero": {
+    "privateViewingViaShareLink": "Yksityinen, katselu jakolinkin kautta",
+    "commentsAreOffForThis": "Tämän kappaleen kommentit ovat pois päältä"
+  },
+  "trackDetailsBlock": {
+    "details": "Tiedot",
+    "artistCommentary": "Artistin kommentit"
+  },
+  "trackBody": {
+    "comments": "Kommentit",
+    "collections": "Kokoelmat",
+    "timedCommentsOnWaveform": "Aikaleimalliset kommentit näkyvät kuplina aaltomuodossa. Kirjoita tähän huomio ilman aikaleimaa."
+  },
+  "radioProgrammingGrid": {
+    "loadingThisWeekAposS": "Ladataan tämän viikon ohjelmia…",
+    "onAir": "Lähetyksessä"
+  },
+  "topBarTextField": {
+    "topBar": "Yläpalkki",
+    "topBarText": "Yläpalkin teksti",
+    "artistWebsite": "Artistisivusto",
+    "artistWebsiteHint": "Valitse, mitkä sivuston palkit kävijät näkevät artist.tahti.live-sivullasi. Yläpalkki käyttää taustasi värejä. Linkki tahti.liveen pysyy aina saatavilla.",
+    "showSiteSidebar": "Näytä vasen navigaatio",
+    "showSiteBottomBar": "Näytä alapalkit",
+    "showSiteHeader": "Näytä yläpalkki",
+    "placeholder": "esim. Uusi albumi ulos perjantaina"
+  },
+  "savedLooksRow": {
+    "savedLooks": "Tallennetut ulkoasut",
+    "deletePreset": "Poista esiasetus"
+  },
+  "resetConfirmDialog": {
+    "resetUnsavedChanges": "Palautetaanko tallentamattomat muutokset?",
+    "thisDiscardsEverythingYouApos": "Tämä hylkää kaikki muutokset viimeisen tallennuksen jälkeen ja palauttaa julkaistun ulkoasusi. Tätä ei voi perua."
+  },
+  "previewTracksPlaceholder": {
+    "preview": "Esikatselu",
+    "tracks": "Kappaleet"
+  },
+  "overlayConfigDialog": {
+    "configureTextOverlay": "Määritä tekstin peitekuva",
+    "fineTuneTheNowPlaying": "Hienosäädä kanavallasi käytettävää Nyt soi -nimen ja artistin peitekuvaa.",
+    "textSize": "Tekstin koko: {{percent}} %"
+  },
+  "deletePresetDialog": {
+    "thisPresetWillBeGone": "Tämä esiasetus poistuu pysyvästi. Nykyinen, julkaistu ulkoasusi ei muutu.",
+    "deletePreset": "Poista esiasetus"
+  },
+  "artistSupportNote": {
+    "tipJar": "Tippipurkki",
+    "fanTiers": "Fanitasot"
+  },
+  "artistLikes": {
+    "likedTracks": "Tykätyt kappaleet",
+    "noLikedTracks": "Ei tykättyjä kappaleita."
+  },
+  "artistBlockButton": {
+    "youWonTBeAble": "Ette voi lähettää toisillenne viestejä, hän ei voi kommentoida kappaleitasi tai seurata sinua, ja lopetatte toistenne seuraamisen. Hänelle ei kerrota, että estit hänet.",
+    "block": "Estä"
+  },
+  "trackDetailView": {
+    "backToListen": "Takaisin Kuuntele-sivulle"
+  },
+  "trackAccessGate": {
+    "signInToListen": "Kirjaudu sisään kuunnellaksesi"
+  },
+  "channelLayersPanelMore": {
+    "tracklist": "Kappalelista",
+    "cards": "Kortit",
+    "both": "Molemmat"
+  },
+  "playerPanel": {
+    "gradient": "Liukuväri",
+    "videoImage": "Video / kuva",
+    "visualizer": "Visualisointi",
+    "overlay": "Peittokuva"
+  },
+  "artistProfilePage": {
+    "albums": "Albumit",
+    "djSets": "DJ-setit",
+    "stage": "Lava",
+    "gallery": "Galleria",
+    "design": "Ulkoasu"
+  },
+  "slideshowOptions": {
+    "none": "Ei mitään",
+    "staticSlideshow": "Staattinen diaesitys",
+    "twistedWaveWebgl": "Kiertyvä aalto (WebGL)",
+    "cinematicZoomBlurWebgl": "Elokuvamainen zoomaussumennus (WebGL)",
+    "rgbShiftStripWebgl": "RGB-siirtonauha (WebGL)",
+    "posterScrollWallWebgl": "Vierivä julisteseinä (WebGL)",
+    "shatterCarouselWebgl": "Särkyvä karuselli (WebGL)"
+  },
+  "artistMusicTabLabels": {
+    "likeTitle": "Tykkää: {{title}}",
+    "commentsOnTitle": "Kommentit: {{title}}",
+    "repostTitle": "Jaa uudelleen: {{title}}"
+  },
+  "channelBlockFrameLabels": {
+    "removeLabel": "Poista: {{label}}"
+  },
+  "slideshowControlsLabels": {
+    "intervalIntervals": "Väli: {{interval}} s",
+    "transitionSpeedTransitionms": "Siirtymän nopeus: {{transition}} ms"
+  },
+  "playerVisualizerControlsLabels": {
+    "configureLabel": "Määritä: {{label}}"
+  },
+  "overlayConfigDialogLabels": {
+    "horizontalPositionOffsetxpx": "Vaakasijainti: {{offsetX}} px",
+    "verticalPositionOffsetypx": "Pystysijainti: {{offsetY}} px"
+  },
+  "slideshowControlsFields": {
+    "dropSlideshowImagesHere": "Pudota diaesityksen kuvat tähän",
+    "jpegPngOrWebpUp": "JPEG, PNG tai WebP · enintään 10 kuvaa"
+  },
+  "channelStagePlayerText": {
+    "openChat": "Avaa chat"
+  },
+  "channelDesignerText": {
+    "channelAppearanceControls": "Kanavan ulkoasun säätimet",
+    "openMyChannel": "Avaa kanavani →"
+  },
+  "videoOrImageFieldFields": {
+    "browseFiles": "Selaa tiedostoja",
+    "chooseAVideoOrImage": "Valitse video tai kuva",
+    "mp4WebmJpegPngWebp": "MP4, WebM, JPEG, PNG, WebP tai GIF · enintään 10 Mt"
+  },
+  "channelViewText": {
+    "backToListen": "Takaisin Kuuntele-sivulle"
+  },
+  "streamManagerDialogText": {
+    "streamManager": "Striimin hallinta"
+  },
+  "channelUpcomingShowsText": {
+    "upcomingShows": "Tulevat ohjelmat"
+  },
+  "channelPageTabsText": {
+    "channelSections": "Kanavan osiot"
+  },
+  "channelLiveTracklistText": {
+    "playedInThisBroadcast": "Soitettu tässä lähetyksessä"
+  },
+  "channelListeningPartyBannerText": {
+    "listeningParty": "Kuuntelujuhlat"
+  },
+  "artistUpcomingEventsText": {
+    "upcomingEvents": "Tulevat tapahtumat",
+    "pastEvents": "Menneet tapahtumat",
+    "showMorePast": "Näytä {{count}} lisää",
+    "showFewerPast": "Näytä vähemmän"
+  },
+  "channelPublicMetrics": {
+    "title": "Kanavan tilastot",
+    "playsToday": "Kuuntelut tänään",
+    "playsYesterday": "Kuuntelut eilen"
+  },
+  "trackBodyFields": {
+    "info": "Tiedot"
+  },
+  "artistRepostsText": {
+    "reposts": "Uudelleenjaot"
+  },
+  "artistNewsText": {
+    "news": "Uutiset"
+  },
+  "artistCreditsText": {
+    "credits": "Tekijät"
+  },
+  "channelPageBackdropText": {
+    "channelVideoBackdrop": "Kanavan videotausta"
+  },
+  "channelHeroBlockText": {
+    "channelNavigation": "Kanavan navigointi"
+  },
+  "channelCatalogSectionsText": {
+    "releases": "Julkaisut",
+    "loadingReleases": "Ladataan julkaisuja…",
+    "releasesLoadError": "Julkaisuja ei voitu ladata",
+    "tracksUnaffected": "Yllä olevat kappaleet toimivat normaalisti.",
+    "thisRelease": "tämä julkaisu"
+  },
+  "tuningSlidersText": {
+    "audioReactive": "Ääneen reagoiva"
+  },
+  "pageBackgroundFieldText": {
+    "pageBackground": "Sivun tausta"
+  },
+  "headerStyleTabsText": {
+    "headerStyle": "Ylätunnisteen tyyli"
+  },
+  "artistStoreSectionText": {
+    "store": "Kauppa"
+  },
+  "artistSoundCloudTracksText": {
+    "onSoundcloud": "SoundCloudissa"
+  },
+  "channelSetupDialogFields": {
+    "channelAppearance": "Kanavan ulkoasu"
+  },
+  "channelStageTrackMetaLabels": {
+    "trackProgressRemainingLeft": "Kappaleen edistyminen, {{remaining}} jäljellä"
+  },
+  "savedLooksRowLabels": {
+    "deleteName": "Poista ”{{name}}”"
+  },
+  "artistBlockButtonLabels": {
+    "blockDisplayname": "Estetäänkö {{displayName}}?"
+  },
+  "radioProgrammingGridLabels": {
+    "noLiveShowsBookedIn": "Ei varattuja livelähetyksiä seuraavan {{PROGRAMMING_DAYS}} päivän aikana."
+  },
+  "channelBlockFrameText": {
+    "editing": "Muokataan"
+  },
+  "playerPanelText": {
+    "useALoopingVideoOr": "Käytä kanavan ylätunnisteen taustalla silmukkavideota tai still-kuvaa."
+  },
+  "channelDesignerStates": {
+    "saveLook": "Tallenna ulkoasu",
+    "saveLayout": "Tallenna asettelu",
+    "savingLook": "Tallennetaan ulkoasua…",
+    "savingLayout": "Tallennetaan asettelua…"
+  },
+  "artistBlockButtonStates": {
+    "unblock": "Poista esto",
+    "block": "Estä"
+  },
+  "artistMusicTabStates": {
+    "pauseFeaturedTrack": "Keskeytä nostettu kappale",
+    "playFeaturedTrack": "Toista nostettu kappale"
+  },
+  "artistProfileSectionsStates": {
+    "unblock": "Poista esto",
+    "block": "Estä"
+  },
+  "playerVisualizerControlsStates": {
+    "disableVisualizer": "Poista visualisoija käytöstä",
+    "enableVisualizer": "Ota visualisoija käyttöön"
+  },
+  "channelEditToolbarStates": {
+    "hideMenu": "Piilota valikko",
+    "layersMenu": "Tasovalikko"
+  },
+  "radioProgrammingGridStates": {
+    "talkShow": "Puheohjelma",
+    "liveSet": "Live-setti"
+  },
+  "trackAccessGateStates": {
+    "subscribeInstead": "Tilaa sen sijaan",
+    "subscribeToListen": "Tilaa kuunnellaksesi",
+    "buyToListen": "Osta kuunnellaksesi",
+    "fanSubscribersOnly": "Vain fanitilaajat",
+    "buying": "Ostetaan…",
+    "buyThisTrack": "Osta tämä kappale"
+  },
+  "trackHeroStates": {
+    "writeAComment": "Kirjoita kommentti",
+    "writeATimedComment": "Kirjoita ajastettu kommentti",
+    "buying": "Ostetaan…",
+    "buyThisTrack": "Osta tämä kappale"
+  },
+  "tuningSliders": {
+    "speed": "Nopeus",
+    "intensity": "Voimakkuus"
+  },
+  "artistStoreSectionStates": {
+    "payWhatYouWant": "maksa mitä haluat (ehdotus {{price}})",
+    "amountFor": "Summa euroina: {{name}}",
+    "buyNamed": "Osta: {{name}}",
+    "buy": "Osta",
+    "ownerPayoutsSetup": "Viimeistele maksuasetukset kohdassa Studio → Tulot, ennen kuin fanit voivat ostaa.",
+    "purchasesOpenSoon": "Ostot avautuvat, kun artisti on viimeistellyt maksuasetukset."
+  },
+  "channelEditToolbarText": {
+    "hintUnsaved": "Valitse lohko sivulta tai Tasoista ja muokkaa sen asetuksia. Asettelu tallentuu tähän selaimeen. · tallentamattomia muutoksia",
+    "hintSaved": "Valitse lohko sivulta tai Tasoista ja muokkaa sen asetuksia. Asettelu tallentuu tähän selaimeen. · tallennettu paikallisesti"
+  },
+  "channelViewLeftovers": {
+    "externalPlayer": "Ulkoinen soitin"
+  },
+  "artistProfilePageBatch30": {
+    "couldNotLoadMentions": "Mainintoja ei voitu ladata: {{error}}",
+    "couldNotLoadGallery": "Galleriaa ei voitu ladata: {{error}}",
+    "fullLayoutEditingLivesOn": "Koko asettelun muokkaus (tasot, piilota/lisää, raahaus) tehdään",
+    "channelPage": "kanavasivulla",
+    "fullLayoutEditingEnd": ".",
+    "profilePicture": "Käyttäjän {{name}} profiilikuva",
+    "manageStream": "Hallinnoi lähetystä",
+    "following": "Seurattavat",
+    "followers": "Seuraajat",
+    "followsNoOne": "{{name}} ei seuraa vielä ketään",
+    "noFollowers": "Kukaan ei seuraa vielä käyttäjää {{name}}"
+  },
+  "trackHeroBatch30": {
+    "via": "lähde: {{provider}}",
+    "lossless": "häviötön",
+    "embedPlayerTitle": "{{title}} – {{provider}}-soitin",
+    "logInToComment": "Kirjaudu sisään kommentoidaksesi",
+    "logInToCommentAt": "Kirjaudu sisään kommentoidaksesi kohtaan {{time}}",
+    "playCount_one": "{{count}} toisto",
+    "playCount_other": "{{count}} toistoa"
+  },
+  "slideshowControlsBatch31": {
+    "singleImagePreview": "Yhden kuvan esikatselu",
+    "slideshowImages_one": "Diaesitys · {{count}} kuva",
+    "slideshowImages_other": "Diaesitys · {{count}} kuvaa",
+    "previewImageN": "Esikatsele diaesityksen kuvaa {{n}}",
+    "browseImages": "Selaa kuvia"
+  },
+  "moderateChannelViewBatch33": {
+    "documentTitle": "{{name}}: chatin moderointi · Tahti",
+    "notAModerator": "@{{username}} ei ole tämän kanavan chatin moderaattori. Kanavan omistaja lisää moderaattorit kohdassa Studio → Fanit.",
+    "chatTitle": "{{name}}: chatti",
+    "youModerate": "Moderoit tätä chattia kanavalle {{name}}. Voit poistaa viestejä ja estää ihmisiä kirjoittamasta."
+  },
+  "slideshowOptionsBatch34": {
+    "fade": "Häivytys",
+    "zoom": "Zoomaus",
+    "pan": "Panorointi",
+    "blurCrossfade": "Sumea ristihäivytys",
+    "particleDissolve": "Partikkelihajotus",
+    "glitchWipe": "Häiriöpyyhkäisy",
+    "cubeFlip": "Kuutiokäännös",
+    "liquidDistortion": "Nestemäinen vääristymä"
+  },
+  "previewTracksPlaceholderBatch34": {
+    "latestRelease": "Uusin julkaisu",
+    "liveSession": "Livesessio",
+    "featuredTrack": "Nostettu kappale",
+    "aboutName": "Tietoa: {{name}}",
+    "bioPlaceholder": "Artistiesittelysi näkyy tässä vierailijoille."
+  },
+  "channelVizPackPickerBatch34": {
+    "noPack": "Ei pakettia",
+    "noPackDescription": "Käytä yllä valittua visualisoinnin esiasetusta."
+  },
+  "channelVizPackLabelBatch35": {
+    "thisShowUses": "Tämä lähetys käyttää visualisointia {{pack}}"
+  },
+  "channelStageTrackMetaBatch36": {
+    "upNext": "Seuraavaksi:",
+    "remainingLeft": "{{remaining}} jäljellä"
+  },
+  "uxFollowupsStudio": {
+    "designMoreOptions": "Tallenna esiasetukseksi tai palauta"
+  },
+  "videoEffects": {
+    "label": "Videotehoste",
+    "description": "Piirretään kanavasivusi taustavideon päälle. Seuraa musiikkia, kun äänireaktio on päällä.",
+    "none": "Ei mitään",
+    "chromaDrift": "Värisiirtymä",
+    "kaleidoscope": "Kaleidoskooppi",
+    "mosaic": "Mosaiikki",
+    "edgeGlow": "Hehkuvat reunat",
+    "liquid": "Neste"
+  }
+}

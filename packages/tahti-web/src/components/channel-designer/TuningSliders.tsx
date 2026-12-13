@@ -22,7 +22,7 @@ export function TuningSliders({
   visualSettings,
   onSettingChange,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   return (
     <>
       {(['speed', 'intensity'] as const).map((key) => {
@@ -32,8 +32,8 @@ export function TuningSliders({
             key={key}
             label={
               key === 'speed'
-                ? t('tuningSliders.speed')
-                : t('tuningSliders.intensity')
+                ? t('channel:tuningSliders.speed')
+                : t('channel:tuningSliders.intensity')
             }
             min={0.25}
             max={2}
@@ -46,9 +46,9 @@ export function TuningSliders({
       })}
       {visualizerSupportsAudioReactive(preset) ? (
         <div className="flex items-center justify-between gap-3 text-sm">
-          <span>{t('tuningSlidersText.audioReactive')}</span>
+          <span>{t('channel:tuningSlidersText.audioReactive')}</span>
           <Toggle
-            label={t('tuningSlidersText.audioReactive')}
+            label={t('channel:tuningSlidersText.audioReactive')}
             checked={
               resolveVisualPresetSettings(visualSettings, preset).audioReactive
             }

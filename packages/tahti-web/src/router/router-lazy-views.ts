@@ -2,6 +2,7 @@ import { lazyRouteComponent } from '@tanstack/react-router';
 
 import {
   loadAdminNamespace,
+  loadChannelNamespace,
   loadDiscoverNamespace,
   loadGovernanceNamespace,
   loadSettingsNamespace,
@@ -49,9 +50,15 @@ function withAdminGovernanceStrings<T>(view: Promise<T>): Promise<T> {
 }
 
 function withSettingsStrings<T>(view: Promise<T>): Promise<T> {
-  return Promise.all([view, loadSettingsNamespace()]).then(
-    ([module]) => module,
-  );
+  return Promise.all([
+    view,
+    loadSettingsNamespace(),
+    loadChannelNamespace(),
+  ]).then(([module]) => module);
+}
+
+function withChannelStrings<T>(view: Promise<T>): Promise<T> {
+  return Promise.all([view, loadChannelNamespace()]).then(([module]) => module);
 }
 
 export const StudioSoundView = lazyRouteComponent(
@@ -323,7 +330,12 @@ export const StudioChatView = lazyRouteComponent(
   'StudioChatView',
 );
 export const StudioProfileSectionView = lazyRouteComponent(
-  () => withStudioStrings(import('../views/studio/StudioProfileSectionView')),
+  () =>
+    Promise.all([
+      import('../views/studio/StudioProfileSectionView'),
+      loadStudioNamespace(),
+      loadChannelNamespace(),
+    ]).then(([module]) => module),
   'StudioProfileSectionView',
 );
 export const StudioRevenueView = lazyRouteComponent(
@@ -407,11 +419,11 @@ export const RadioStationView = lazyRouteComponent(
   'RadioStationView',
 );
 export const ArtistView = lazyRouteComponent(
-  () => import('../views/ArtistView'),
+  () => withChannelStrings(import('../views/ArtistView')),
   'ArtistView',
 );
 export const ChannelView = lazyRouteComponent(
-  () => import('../views/ChannelView'),
+  () => withChannelStrings(import('../views/ChannelView')),
   'ChannelView',
 );
 export const ChatView = lazyRouteComponent(
@@ -451,7 +463,7 @@ export const ListeningPartyView = lazyRouteComponent(
   'ListeningPartyView',
 );
 export const ModerateChannelView = lazyRouteComponent(
-  () => import('../views/ModerateChannelView'),
+  () => withChannelStrings(import('../views/ModerateChannelView')),
   'ModerateChannelView',
 );
 export const MessagesView = lazyRouteComponent(
@@ -480,7 +492,7 @@ export const SearchResultsView = lazyRouteComponent(
   'SearchResultsView',
 );
 export const TrackDetailView = lazyRouteComponent(
-  () => import('../views/TrackDetailView'),
+  () => withChannelStrings(import('../views/TrackDetailView')),
   'TrackDetailView',
 );
 export const MyVenuesView = lazyRouteComponent(
@@ -516,6 +528,7 @@ export const StudioChannelView = lazyRouteComponent(
       import('../views/studio/StudioChannelView'),
       loadStudioNamespace(),
       loadSettingsNamespace(),
+      loadChannelNamespace(),
     ]).then(([module]) => module),
   'StudioChannelView',
 );
@@ -593,11 +606,16 @@ export const StudioStatsView = lazyRouteComponent(
   'StudioStatsView',
 );
 export const StudioUploadView = lazyRouteComponent(
-  () => withStudioStrings(import('../views/studio/StudioUploadView')),
+  () =>
+    Promise.all([
+      import('../views/studio/StudioUploadView'),
+      loadStudioNamespace(),
+      loadSettingsNamespace(),
+    ]).then(([module]) => module),
   'StudioUploadView',
 );
 export const EmbedChannelView = lazyRouteComponent(
-  () => import('../views/EmbedViews'),
+  () => withChannelStrings(import('../views/EmbedViews')),
   'EmbedChannelView',
 );
 export const EmbedCollectionView = lazyRouteComponent(

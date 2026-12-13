@@ -20,20 +20,24 @@ export function ArtistFollowListDialog({
   onDirectionChange: (direction: FollowListDirection) => void;
   onClose: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const list = useFollowList(username, direction);
   return (
     <FollowListDialog
       isOpen={direction !== null}
       title={
         direction === 'following'
-          ? t('artistProfilePageBatch30.following')
-          : t('artistProfilePageBatch30.followers')
+          ? t('channel:artistProfilePageBatch30.following')
+          : t('channel:artistProfilePageBatch30.followers')
       }
       emptyMessage={
         direction === 'following'
-          ? t('artistProfilePageBatch30.followsNoOne', { name: artistName })
-          : t('artistProfilePageBatch30.noFollowers', { name: artistName })
+          ? t('channel:artistProfilePageBatch30.followsNoOne', {
+              name: artistName,
+            })
+          : t('channel:artistProfilePageBatch30.noFollowers', {
+              name: artistName,
+            })
       }
       header={
         <Tabs.Root
@@ -50,8 +54,12 @@ export function ArtistFollowListDialog({
           }}
         >
           <Tabs.List aria-label={artistName} className="mb-2">
-            <Tabs.Tab>{t('artistProfilePageBatch30.followers')}</Tabs.Tab>
-            <Tabs.Tab>{t('artistProfilePageBatch30.following')}</Tabs.Tab>
+            <Tabs.Tab>
+              {t('channel:artistProfilePageBatch30.followers')}
+            </Tabs.Tab>
+            <Tabs.Tab>
+              {t('channel:artistProfilePageBatch30.following')}
+            </Tabs.Tab>
           </Tabs.List>
         </Tabs.Root>
       }

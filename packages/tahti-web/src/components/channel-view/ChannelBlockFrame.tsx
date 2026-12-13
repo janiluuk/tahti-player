@@ -58,7 +58,7 @@ export function ChannelBlockFrame({
   onRemove,
   children,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const metaItem = CHANNEL_PAGE_ITEM_META[item.type];
   return (
     <div
@@ -166,7 +166,7 @@ export function ChannelBlockFrame({
             {metaItem.label}
             {selected && (
               <span className="bg-primary text-primary-foreground rounded px-1.5 py-0.5 font-bold">
-                {t('channelBlockFrameText.editing')}
+                {t('channel:channelBlockFrameText.editing')}
               </span>
             )}
             {!item.visible && <span>(hidden)</span>}
@@ -175,7 +175,7 @@ export function ChannelBlockFrame({
             </span>
           </div>
           <Tooltip
-            content={t('channelBlockFrameLabels.removeLabel', {
+            content={t('channel:channelBlockFrameLabels.removeLabel', {
               label: metaItem.label,
             })}
             side="top"
@@ -185,7 +185,7 @@ export function ChannelBlockFrame({
               size="icon-sm"
               variant="text"
               className="text-foreground-secondary hover:text-foreground absolute top-2 right-2 z-10 opacity-0 transition-opacity group-hover/block:opacity-100 focus-visible:opacity-100"
-              aria-label={t('channelBlockFrameLabels.removeLabel', {
+              aria-label={t('channel:channelBlockFrameLabels.removeLabel', {
                 label: metaItem.label,
               })}
               onClick={(event) => {

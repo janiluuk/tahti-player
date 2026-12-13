@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
-import { useTranslation, type ParseKeys } from '@tahti-player/i18n';
+import { i18n, useTranslation, type ParseKeys } from '@tahti-player/i18n';
 import {
   Button,
   Dialog,
@@ -17,15 +17,17 @@ import type {
   NativePlaylistSummary,
   TahtiNativeLibrary,
 } from '../lib/nativeLibrary';
-import { webT } from '../lib/webT';
 
 const STATUS_LABEL_KEYS = {
-  linked: 'playlistImportDialogBatch31.statusLinked',
-  needsImport: 'playlistImportDialogBatch31.statusNeedsImport',
-  missing: 'playlistImportDialogBatch31.statusMissing',
-  unsupported: 'playlistImportDialogBatch31.statusUnsupported',
-  remote: 'playlistImportDialogBatch31.statusRemote',
-} as const satisfies Record<NativeEntryStatus, ParseKeys<'web'>>;
+  linked: 'library:playlistImportDialogBatch31.statusLinked',
+  needsImport: 'library:playlistImportDialogBatch31.statusNeedsImport',
+  missing: 'library:playlistImportDialogBatch31.statusMissing',
+  unsupported: 'library:playlistImportDialogBatch31.statusUnsupported',
+  remote: 'library:playlistImportDialogBatch31.statusRemote',
+} as const satisfies Record<
+  NativeEntryStatus,
+  `library:${ParseKeys<'library'>}`
+>;
 
 function basename(path: string) {
   return path.split(/[\\/]/).pop() || path;
@@ -33,35 +35,38 @@ function basename(path: string) {
 
 /** Summary line for a preview, e.g. "12 of 14 already in your library". */
 export function describePreview(preview: NativeImportPreview): string {
-  const t = webT();
   const parts = [
-    t('playlistImportDialogBatch31.summaryLinked', {
+    i18n.t('library:playlistImportDialogBatch31.summaryLinked', {
       linked: preview.linked,
       total: preview.total,
     }),
   ];
   if (preview.needsImport) {
     parts.push(
-      t('playlistImportDialogBatch31.summaryNeedsImport', {
+      i18n.t('library:playlistImportDialogBatch31.summaryNeedsImport', {
         n: preview.needsImport,
       }),
     );
   }
   if (preview.missing) {
     parts.push(
-      t('playlistImportDialogBatch31.summaryMissing', { n: preview.missing }),
+      i18n.t('library:playlistImportDialogBatch31.summaryMissing', {
+        n: preview.missing,
+      }),
     );
   }
   if (preview.unsupported) {
     parts.push(
-      t('playlistImportDialogBatch31.summaryUnsupported', {
+      i18n.t('library:playlistImportDialogBatch31.summaryUnsupported', {
         n: preview.unsupported,
       }),
     );
   }
   if (preview.remote) {
     parts.push(
-      t('playlistImportDialogBatch31.summaryRemote', { count: preview.remote }),
+      i18n.t('library:playlistImportDialogBatch31.summaryRemote', {
+        count: preview.remote,
+      }),
     );
   }
   return parts.join(' · ');
@@ -82,7 +87,7 @@ export function PlaylistImportDialog({
   onClose,
   onImported,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [preview, setPreview] = useState<NativeImportPreview | null>(initial);
   const [name, setName] = useState('');
   const [importFiles, setImportFiles] = useState(true);
@@ -120,7 +125,7 @@ export function PlaylistImportDialog({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('playlistImportDialogBatch31.couldNotSearchFolder'),
+          : t('library:playlistImportDialogBatch31.couldNotSearchFolder'),
       );
     } finally {
       setBusy(null);
@@ -142,18 +147,18 @@ export function PlaylistImportDialog({
       );
       const details = [
         outcome.imported
-          ? t('playlistImportDialogBatch31.filesAdded', {
+          ? t('library:playlistImportDialogBatch31.filesAdded', {
               count: outcome.imported,
             })
           : null,
         outcome.unresolved
-          ? t('playlistImportDialogBatch31.entriesUnavailable', {
+          ? t('library:playlistImportDialogBatch31.entriesUnavailable', {
               count: outcome.unresolved,
             })
           : null,
       ].filter(Boolean);
       toast.success(
-        t('playlistImportDialogBatch31.importedToast', {
+        t('library:playlistImportDialogBatch31.importedToast', {
           name: outcome.playlist.name,
           count: outcome.playlist.trackCount,
         }),
@@ -165,7 +170,7 @@ export function PlaylistImportDialog({
       setError(
         failure instanceof Error
           ? failure.message
-          : t('playlistImportDialogLeftovers.importFailed'),
+          : t('library:playlistImportDialogLeftovers.importFailed'),
       );
     } finally {
       setBusy(null);
@@ -179,7 +184,7 @@ export function PlaylistImportDialog({
       isOpen={initial !== null}
       onClose={() => (busy ? undefined : onClose())}
     >
-      <Dialog.Title>{t('playlistImport.importPlaylist')}</Dialog.Title>
+      <Dialog.Title>{t('library:playlistImport.importPlaylist')}</Dialog.Title>
       <Dialog.Description>
         {preview
           ? `${basename(preview.sourcePath)} — ${describePreview(preview)}.`
@@ -195,7 +200,7 @@ export function PlaylistImportDialog({
         {preview ? (
           <div className="flex max-h-[55vh] flex-col gap-3 overflow-y-auto py-2">
             <Input
-              label={t('playlistImport.playlistName')}
+              label={t('library:playlistImport.playlistName')}
               value={name}
               error={error ?? undefined}
               onChange={(event) => setName(event.target.value)}
@@ -205,10 +210,10 @@ export function PlaylistImportDialog({
                 <Toggle
                   checked={importFiles}
                   onChange={setImportFiles}
-                  aria-label={t('playlistImport.addFilesToTheLibrary')}
+                  aria-label={t('library:playlistImport.addFilesToTheLibrary')}
                 />
                 <span className="text-sm">
-                  {t('playlistImportDialogBatch31.alsoAddFiles', {
+                  {t('library:playlistImportDialogBatch31.alsoAddFiles', {
                     count: preview.needsImport,
                   })}
                 </span>
@@ -226,28 +231,28 @@ export function PlaylistImportDialog({
                   {busy === 'scan' ? (
                     <Loader size="inline" shape="circle" />
                   ) : null}
-                  {t('playlistImportText.findMissingInFolder')}
+                  {t('library:playlistImportText.findMissingInFolder')}
                 </Button>
                 <span className="text-foreground-secondary min-w-0 flex-1 truncate text-xs">
                   {relinkRoot
-                    ? t('playlistImportDialogBatch31.searchingFolder', {
+                    ? t('library:playlistImportDialogBatch31.searchingFolder', {
                         path: relinkRoot,
                       })
-                    : t('playlistImportDialogBatch31.matchesHint')}
+                    : t('library:playlistImportDialogBatch31.matchesHint')}
                 </span>
               </div>
             ) : null}
             {unresolvedCount > 0 ? (
               <section>
                 <h3 className="mb-1 text-sm font-semibold">
-                  {t('playlistImport.notYetInYourLibrary')}
+                  {t('library:playlistImport.notYetInYourLibrary')}
                 </h3>
                 <p className="text-foreground-secondary mb-1 text-xs">
-                  {t('playlistImport.theseAreKeptInThe')}
+                  {t('library:playlistImport.theseAreKeptInThe')}
                 </p>
                 <ul
                   className="flex flex-col gap-1"
-                  aria-label={t('playlistImport.unresolvedEntries')}
+                  aria-label={t('library:playlistImport.unresolvedEntries')}
                 >
                   {preview.unresolved.map((entry) => (
                     <li
@@ -274,7 +279,7 @@ export function PlaylistImportDialog({
                 </ul>
                 {unresolvedCount > preview.unresolved.length ? (
                   <p className="text-foreground-secondary mt-1 text-xs">
-                    {t('playlistImportDialogBatch31.andMore', {
+                    {t('library:playlistImportDialogBatch31.andMore', {
                       n: unresolvedCount - preview.unresolved.length,
                     })}
                   </p>
@@ -284,14 +289,14 @@ export function PlaylistImportDialog({
           </div>
         ) : null}
         <Dialog.Actions>
-          <Dialog.Close>{t('playlistImport.cancel')}</Dialog.Close>
+          <Dialog.Close>{t('library:playlistImport.cancel')}</Dialog.Close>
           <Button
             className="gap-1.5"
             disabled={!preview || !name.trim() || busy !== null}
             type="submit"
           >
             {busy === 'import' ? <Loader size="inline" shape="circle" /> : null}
-            {t('playlistImportText.importPlaylist')}
+            {t('library:playlistImportText.importPlaylist')}
           </Button>
         </Dialog.Actions>
       </form>

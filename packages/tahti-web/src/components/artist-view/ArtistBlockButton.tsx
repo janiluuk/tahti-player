@@ -13,7 +13,7 @@ import { ConfirmDialog } from '../ConfirmDialog';
 /** Block or unblock an artist from their page. Signed-in visitors only;
  * blocking asks first and the artist is not told. */
 export function useArtistBlock(username: string, displayName: string) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const signedIn = useAuthStore((s) => Boolean(s.user));
   const [blocked, setBlocked] = useState<boolean | null>(null);
   const [confirming, setConfirming] = useState(false);
@@ -64,9 +64,11 @@ export function useArtistBlock(username: string, displayName: string) {
       <ConfirmDialog
         destructive
         isOpen={confirming}
-        title={t('artistBlockButtonLabels.blockDisplayname', { displayName })}
-        description={t('artistBlockButton.youWonTBeAble')}
-        confirmLabel={t('artistBlockButton.block')}
+        title={t('channel:artistBlockButtonLabels.blockDisplayname', {
+          displayName,
+        })}
+        description={t('channel:artistBlockButton.youWonTBeAble')}
+        confirmLabel={t('channel:artistBlockButton.block')}
         onCancel={() => setConfirming(false)}
         onConfirm={() => change(true)}
       />
@@ -81,7 +83,7 @@ export function ArtistBlockButton({
   username: string;
   displayName: string;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const block = useArtistBlock(username, displayName);
   if (!block.available) {
     return null;
@@ -91,8 +93,8 @@ export function ArtistBlockButton({
       <Tooltip
         content={
           block.blocked
-            ? t('artistBlockButtonStates.unblock')
-            : t('artistBlockButtonStates.block')
+            ? t('channel:artistBlockButtonStates.unblock')
+            : t('channel:artistBlockButtonStates.block')
         }
         side="top"
       >

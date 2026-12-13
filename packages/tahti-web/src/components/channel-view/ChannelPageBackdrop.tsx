@@ -48,7 +48,7 @@ export function ChannelPageBackdrop({
   live,
   channelVideoMuted,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const showHeaderVideo =
     channel.headerStyle === 'VIDEO_LOOP' &&
     isValidHeaderBackdropUrl(channel.videoBackgroundUrl);
@@ -83,7 +83,9 @@ export function ChannelPageBackdrop({
           (showHeaderVideo ? (
             youtubeEmbedUrl(channel.videoBackgroundUrl, channelVideoMuted) ? (
               <iframe
-                title={t('channelPageBackdropText.channelVideoBackdrop')}
+                title={t(
+                  'channel:channelPageBackdropText.channelVideoBackdrop',
+                )}
                 src={
                   youtubeEmbedUrl(
                     channel.videoBackgroundUrl,

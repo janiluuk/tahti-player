@@ -33,7 +33,7 @@ export function formatShowDuration(minutes: number): string {
 }
 
 export function ChannelUpcomingShows({ slug }: { slug: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [schedule, setSchedule] = useState<PublicChannelSchedule | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -57,7 +57,7 @@ export function ChannelUpcomingShows({ slug }: { slug: string }) {
   if (error && schedule.shows.length === 0) {
     return (
       <PageError
-        title={t('channelPage.scheduleLoadError')}
+        title={t('channel:channelPage.scheduleLoadError')}
         description={error}
         onRetry={() => setReloadKey((key) => key + 1)}
       />
@@ -72,12 +72,12 @@ export function ChannelUpcomingShows({ slug }: { slug: string }) {
   return (
     <section
       className="border-border flex flex-col gap-3 rounded-lg border px-4 py-3"
-      aria-label={t('channelUpcomingShowsText.upcomingShows')}
+      aria-label={t('channel:channelUpcomingShowsText.upcomingShows')}
     >
       <Eyebrow tone="muted">
         <span className="inline-flex items-center gap-1.5">
           <CalendarClockIcon size={13} aria-hidden />
-          {t('channelUpcomingShowsText.upcomingShows')}
+          {t('channel:channelUpcomingShowsText.upcomingShows')}
         </span>
       </Eyebrow>
       <ul className="flex flex-col gap-2 text-sm">

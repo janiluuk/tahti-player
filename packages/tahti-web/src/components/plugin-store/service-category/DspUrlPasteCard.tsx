@@ -16,7 +16,7 @@ import { ConfigurableCard } from '../shared';
  * "Open releases editor" action closes Add-ons first since it's a real
  * navigation to a different page. */
 export function DspUrlPasteCard() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const navigate = useNavigate();
   const [urlPaste, setUrlPaste] = useState('');
   const urlTool = toolSourceAdapter('url');
@@ -40,14 +40,14 @@ export function DspUrlPasteCard() {
       )}
     >
       <p className="text-foreground-secondary text-sm">
-        {t('dspUrlPasteCard.pasteADspUrlTo')}
+        {t('settings:dspUrlPasteCard.pasteADspUrlTo')}
       </p>
       <Input
         inputMode="url"
         autoCapitalize="none"
         autoCorrect="off"
         spellCheck={false}
-        aria-label={t('dspUrlPasteCard.streamingServiceUrl')}
+        aria-label={t('settings:dspUrlPasteCard.streamingServiceUrl')}
         className="w-full"
         size="sm"
         value={urlPaste}
@@ -65,7 +65,7 @@ export function DspUrlPasteCard() {
         }}
       >
         <Link2Icon size={16} aria-hidden className="mr-1.5" />
-        {t('dspUrlPasteCard.openReleasesEditor')}
+        {t('settings:dspUrlPasteCard.openReleasesEditor')}
       </Button>
     </ConfigurableCard>
   );

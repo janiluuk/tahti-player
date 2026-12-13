@@ -13,7 +13,6 @@ import type {
   TahtiNativeLibrary,
 } from '../lib/nativeLibrary';
 import { formatDuration } from '../lib/playableToTrack';
-import { webT } from '../lib/webT';
 import { ConfirmDialog } from './ConfirmDialog';
 import { PageEmpty } from './PageStates';
 
@@ -26,23 +25,24 @@ type Props = {
 };
 
 function groupHeading(group: NativeDuplicateGroup) {
-  const t = webT();
   const count = group.tracks.length;
   if (group.kind === 'exact') {
-    return t('duplicatesDialogBatch30.identicalFiles', { count });
+    return i18n.t('library:duplicatesDialogBatch30.identicalFiles', { count });
   }
   return group.confirmedDifferent
-    ? t('duplicatesDialogBatch30.sameNameDifferentFiles', { count })
-    : t('duplicatesDialogBatch30.possiblySameTrack', { count });
+    ? i18n.t('library:duplicatesDialogBatch30.sameNameDifferentFiles', {
+        count,
+      })
+    : i18n.t('library:duplicatesDialogBatch30.possiblySameTrack', { count });
 }
 
 function groupHint(group: NativeDuplicateGroup) {
   if (group.kind === 'exact') {
-    return webT()('duplicatesDialogBatch30.byteForByteHint');
+    return i18n.t('library:duplicatesDialogBatch30.byteForByteHint');
   }
   return group.confirmedDifferent
-    ? webT()('duplicatesDialogStates.comparedAndDifferentTheseAre')
-    : webT()('duplicatesDialogStates.sameTitleArtistAndLength');
+    ? i18n.t('library:duplicatesDialogStates.comparedAndDifferentTheseAre')
+    : i18n.t('library:duplicatesDialogStates.sameTitleArtistAndLength');
 }
 
 /**
@@ -57,7 +57,7 @@ export function DuplicatesDialog({
   library,
   onChanged,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const [groups, setGroups] = useState<NativeDuplicateGroup[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [hashing, setHashing] = useState<{
@@ -78,7 +78,7 @@ export function DuplicatesDialog({
       setError(
         failure instanceof Error
           ? failure.message
-          : webT()('duplicatesDialogBatch30.couldNotLookForDuplicates'),
+          : i18n.t('library:duplicatesDialogBatch30.couldNotLookForDuplicates'),
       );
     }
   }, [library]);
@@ -97,22 +97,25 @@ export function DuplicatesDialog({
       const result = await library.catalog.hashTracks([]);
       toast.success(
         result.cancelled
-          ? t('duplicatesDialogBatch30.comparisonStopped')
+          ? t('library:duplicatesDialogBatch30.comparisonStopped')
           : result.alreadyCurrent
-            ? t('duplicatesDialogBatch30.comparedFilesUpToDate', {
+            ? t('library:duplicatesDialogBatch30.comparedFilesUpToDate', {
                 count: result.hashed,
                 n: formatNumber(result.hashed),
                 current: formatNumber(result.alreadyCurrent),
               })
-            : t('duplicatesDialogBatch30.comparedFiles', {
+            : t('library:duplicatesDialogBatch30.comparedFiles', {
                 count: result.hashed,
                 n: formatNumber(result.hashed),
               }),
         result.failed
           ? {
-              description: t('duplicatesDialogBatch30.filesCouldNotBeRead', {
-                count: result.failed,
-              }),
+              description: t(
+                'library:duplicatesDialogBatch30.filesCouldNotBeRead',
+                {
+                  count: result.failed,
+                },
+              ),
             }
           : undefined,
       );
@@ -121,7 +124,7 @@ export function DuplicatesDialog({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('duplicatesDialogLeftovers.couldNotCompare'),
+          : t('library:duplicatesDialogLeftovers.couldNotCompare'),
       );
     } finally {
       stop();
@@ -139,13 +142,13 @@ export function DuplicatesDialog({
         others.map((track) => track.id),
       );
       toast.success(
-        t('duplicatesDialogBatch30.keptAndMerged', {
+        t('library:duplicatesDialogBatch30.keptAndMerged', {
           title: keep.title,
           count: result.removed,
           n: formatNumber(result.removed),
         }),
         {
-          description: t('duplicatesDialogBatch30.mergeCarriedOver'),
+          description: t('library:duplicatesDialogBatch30.mergeCarriedOver'),
         },
       );
       onChanged();
@@ -154,7 +157,7 @@ export function DuplicatesDialog({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('duplicatesDialogBatch30.couldNotMerge'),
+          : t('library:duplicatesDialogBatch30.couldNotMerge'),
       );
     }
   };
@@ -167,7 +170,7 @@ export function DuplicatesDialog({
           title: track.title,
         }),
         {
-          description: t('duplicatesDialogFields.theAudioFileOnDisk'),
+          description: t('library:duplicatesDialogFields.theAudioFileOnDisk'),
         },
       );
       onChanged();
@@ -176,7 +179,7 @@ export function DuplicatesDialog({
       toast.error(
         failure instanceof Error
           ? failure.message
-          : t('duplicatesDialogBatch30.couldNotRemove'),
+          : t('library:duplicatesDialogBatch30.couldNotRemove'),
       );
     }
   };
@@ -188,9 +191,11 @@ export function DuplicatesDialog({
         onClose={() => (hashing ? undefined : onClose())}
         className="max-w-2xl"
       >
-        <Dialog.Title>{t('duplicatesDialog.findDuplicates')}</Dialog.Title>
+        <Dialog.Title>
+          {t('library:duplicatesDialog.findDuplicates')}
+        </Dialog.Title>
         <Dialog.Description>
-          {t('duplicatesDialog.reviewOnlyNothingIsRemoved')}
+          {t('library:duplicatesDialog.reviewOnlyNothingIsRemoved')}
         </Dialog.Description>
         <div className="flex items-center gap-2">
           <Button
@@ -200,29 +205,29 @@ export function DuplicatesDialog({
             onClick={() => void compare()}
           >
             {hashing ? <Loader size="inline" shape="circle" /> : null}
-            {t('duplicatesDialogText.compareFileContents')}
+            {t('library:duplicatesDialogText.compareFileContents')}
           </Button>
           {hashing ? (
             <>
               <span className="text-foreground-secondary text-xs" role="status">
                 {hashing.total > 0
-                  ? t('duplicatesDialogBatch30.comparingProgress', {
+                  ? t('library:duplicatesDialogBatch30.comparingProgress', {
                       done: formatNumber(hashing.done),
                       total: formatNumber(hashing.total),
                     })
-                  : t('duplicatesDialogBatch30.starting')}
+                  : t('library:duplicatesDialogBatch30.starting')}
               </span>
               <Button
                 size="sm"
                 variant="text"
                 onClick={() => void library.catalog.cancelHash()}
               >
-                {t('duplicatesDialog.stop')}
+                {t('library:duplicatesDialog.stop')}
               </Button>
             </>
           ) : (
             <span className="text-foreground-secondary text-xs">
-              {t('duplicatesDialog.readsEveryFileOnceTo')}
+              {t('library:duplicatesDialog.readsEveryFileOnceTo')}
             </span>
           )}
         </div>
@@ -232,7 +237,7 @@ export function DuplicatesDialog({
           ) : groups === null ? (
             <p className="text-foreground-secondary flex items-center gap-2 text-sm">
               <Loader size="inline" shape="circle" />
-              {t('duplicatesDialog.looking')}
+              {t('library:duplicatesDialog.looking')}
             </p>
           ) : groups.length === 0 ? (
             <PageEmpty
@@ -274,7 +279,7 @@ export function DuplicatesDialog({
                         size="sm"
                         variant="text"
                         aria-label={t(
-                          'duplicatesDialogLabels.keepTitleAtPathAnd',
+                          'library:duplicatesDialogLabels.keepTitleAtPathAnd',
                           { title: track.title, path: track.path },
                         )}
                         onClick={() =>
@@ -286,11 +291,11 @@ export function DuplicatesDialog({
                           })
                         }
                       >
-                        {t('duplicatesDialog.keepThis')}
+                        {t('library:duplicatesDialog.keepThis')}
                       </Button>
                       <Tooltip
                         content={t(
-                          'duplicatesDialogLabels.revealTitleInFolder',
+                          'library:duplicatesDialogLabels.revealTitleInFolder',
                           { title: track.title },
                         )}
                         side="top"
@@ -299,7 +304,7 @@ export function DuplicatesDialog({
                           size="icon-sm"
                           variant="text"
                           aria-label={t(
-                            'duplicatesDialogLabels.revealTitleInFolder',
+                            'library:duplicatesDialogLabels.revealTitleInFolder',
                             { title: track.title },
                           )}
                           onClick={() =>
@@ -310,7 +315,7 @@ export function DuplicatesDialog({
                                   failure instanceof Error
                                     ? failure.message
                                     : t(
-                                        'duplicatesDialogBatch30.couldNotOpenFolder',
+                                        'library:duplicatesDialogBatch30.couldNotOpenFolder',
                                       ),
                                 ),
                               )
@@ -321,7 +326,7 @@ export function DuplicatesDialog({
                       </Tooltip>
                       <Tooltip
                         content={t(
-                          'duplicatesDialogLabels.removeTitleFromLibrary',
+                          'library:duplicatesDialogLabels.removeTitleFromLibrary',
                           { title: track.title },
                         )}
                         side="top"
@@ -331,7 +336,7 @@ export function DuplicatesDialog({
                           variant="text"
                           intent="danger"
                           aria-label={t(
-                            'duplicatesDialogLabels.removeTitleFromLibrary',
+                            'library:duplicatesDialogLabels.removeTitleFromLibrary',
                             { title: track.title },
                           )}
                           onClick={() => setPending(track)}
@@ -347,18 +352,18 @@ export function DuplicatesDialog({
           )}
         </div>
         <Dialog.Actions>
-          <Dialog.Close>{t('duplicatesDialog.done')}</Dialog.Close>
+          <Dialog.Close>{t('library:duplicatesDialog.done')}</Dialog.Close>
         </Dialog.Actions>
       </Dialog.Root>
       <ConfirmDialog
         isOpen={merging !== null}
         destructive
-        title={t('duplicatesDialog.keepThisOneAndMerge')}
-        description={t('duplicatesDialogBatch30.mergeDescription', {
+        title={t('library:duplicatesDialog.keepThisOneAndMerge')}
+        description={t('library:duplicatesDialogBatch30.mergeDescription', {
           title: merging?.keep.title ?? '',
           count: merging?.others.length ?? 0,
         })}
-        confirmLabel={t('duplicatesDialog.merge')}
+        confirmLabel={t('library:duplicatesDialog.merge')}
         onCancel={() => setMerging(null)}
         onConfirm={() => {
           const pendingMerge = merging;
@@ -371,11 +376,11 @@ export function DuplicatesDialog({
       <ConfirmDialog
         isOpen={pending !== null}
         destructive
-        title={t('duplicatesDialog.removeThisTrackFromThe')}
-        description={t('duplicatesDialogBatch30.removeDescription', {
+        title={t('library:duplicatesDialog.removeThisTrackFromThe')}
+        description={t('library:duplicatesDialogBatch30.removeDescription', {
           title: pending?.title ?? '',
         })}
-        confirmLabel={t('duplicatesDialog.remove')}
+        confirmLabel={t('library:duplicatesDialog.remove')}
         onCancel={() => setPending(null)}
         onConfirm={() => {
           const track = pending;

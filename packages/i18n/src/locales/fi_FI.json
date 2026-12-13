@@ -1062,28 +1062,6 @@
       "copyIframe": "Kopioi iframe-koodi",
       "embedCopied": "Upotuskoodi kopioitu."
     },
-    "channelPage": {
-      "editDesign": "Muokkaa ulkoasua",
-      "openStreamManager": "Avaa Stream Manager",
-      "openRadio": "Avaa radiosivu",
-      "moreActions": "Lisää kanavan toimintoja",
-      "report": "Ilmoita",
-      "rssFeedOf": "Kanavan {{name}} RSS-syöte",
-      "tabMusic": "Musiikki",
-      "tabEmbeds": "Muilla sivustoilla",
-      "tabComments": "Kommentit",
-      "tabChat": "Chat",
-      "scheduleLoadError": "Aikataulua ei voitu ladata"
-    },
-    "downloadGate": {
-      "title": "Avaa tämä lataus",
-      "description": "{{name}} jakaa tämän kappaleen vastineeksi pienestä tuesta.",
-      "done": "(tehty)",
-      "signInToFollow": "Kirjaudu sisään seurataksesi",
-      "shareStep": "Jaa tämä kappale",
-      "copyLink": "Kopioi linkki",
-      "copyFailed": "Linkin kopiointi epäonnistui – jaa sivun osoite sen sijaan"
-    },
     "notificationsPopover": {
       "title": "Ilmoitukset",
       "seeAll": "Näytä kaikki",
@@ -1880,39 +1858,6 @@
       "removeCommentDescription": "Kommentti poistuu kappaleelta.",
       "removeCommentConfirm": "Poista"
     },
-    "channelBlocks": {
-      "djSets": "DJ-setit",
-      "embeds": "Muilla sivustoilla",
-      "embedsEmpty": "Tällä kanavalla ei ole mitään muilta sivustoilta.",
-      "tracks": "Kappaleet",
-      "loadingTracks": "Ladataan kappaleita…",
-      "tracksErrorTitle": "Kappaleita ei voitu ladata",
-      "tracksErrorDescription": "Kanavan muu sisältö toimii silti.",
-      "noTracksHosted": "Ei Tahteen tallennettuja kappaleita",
-      "noTracksHostedDescription": "Tämän kanavan musiikki on muilla sivustoilla. Kuuntele Muilla sivustoilla -välilehdeltä.",
-      "noPublicTracks": "Ei vielä julkisia kappaleita",
-      "noPublicTracksDescription": "Kun tämä kanava julkaisee kappaleita, ne näkyvät täällä. Offline-kuuntelu toimii edelleen Discoverista ja Radiosta.",
-      "noPublicTracksEmpty": "Ei vielä julkisia kappaleita tälle kanavalle.",
-      "programming": "Ohjelmisto",
-      "nextUp": "Seuraavaksi · {{when}}",
-      "noBroadcastScheduled": "Ei lähetystä aikataulussa juuri nyt.",
-      "viewFullSchedule": "Näytä koko aikataulu →",
-      "liveShows": "Live-lähetykset",
-      "loadingShows": "Ladataan lähetyksiä…",
-      "showsError": "Lähetyksiä ei voitu ladata",
-      "noShowsTitle": "Ei vielä aikataulutettuja tai menneitä lähetyksiä",
-      "noShowsEditingDescription": "Tämä lohko näkyy, kun niitä on.",
-      "noShowsDescription": "Tulevat lähetykset ja menneet tallenteet näkyvät täällä.",
-      "upcoming": "Tulossa",
-      "pastRecordings": "Menneet tallenteet",
-      "pinned": "Kiinnitetty",
-      "navigation": "Navigointi",
-      "navigationTabs": "{{count}} välilehteä soittimen alla.",
-      "navigationOff": "Pois — lisää toinen välilehti näyttääksesi palkin soittimen alla.",
-      "links": "Linkit",
-      "linksEmptyEditing": "Lisää linkkejä sivupaneelissa näyttääksesi ne täällä.",
-      "linksEmpty": "Ei linkkejä vielä."
-    },
     "releaseTrackStems": {
       "heading": "Stemmit",
       "listAria": "Stemmit kappaleelle {{title}}"
@@ -2000,30 +1945,9 @@
       "notePlaceholder": "Miksi tämä kappale?",
       "signInPrompt": "lisätäksesi kappaleita tälle yhteisölliselle soittolistalle."
     },
-    "moderateChannel": {
-      "stopTitle": "Lopetetaanko kanavan {{name}} moderointi?",
-      "stopDescription": "Menetät moderaattorin roolin tällä kanavalla. Vain omistaja voi antaa sen takaisin.",
-      "stopConfirm": "Lopeta moderointi"
-    },
-    "channelStage": {
-      "loadingStream": "Ladataan virtaa",
-      "pauseStream": "Keskeytä virta",
-      "playLive": "Toista live",
-      "playStream": "Toista virta",
-      "offAirTitle": "Ei lähetyksessä",
-      "offAirDescription": "Tämä kanava ei lähetä juuri nyt. Selaa kappaleita alta tai palaa myöhemmin.",
-      "browseTracks": "Selaa kappaleita",
-      "nowPlaying": "Nyt soi",
-      "liveHint": "Live on käynnissä — paina Toista live visualisoijaa varten.",
-      "rotationHint": "24/7-kierto soi — paina Toista kuunnellaksesi."
-    },
     "trackInfo": {
       "title": "Kappaleen tiedot",
       "artistPage": "Artistisivu"
-    },
-    "artistMore": {
-      "more": "Lisää",
-      "moreActions": "Lisää toimintoja: {{name}}"
     },
     "embedDialog": {
       "copyIframe": "Kopioi iframe-koodi",
@@ -2419,21 +2343,6 @@
       "musicFolderMissing": "Kirjaston musiikkikansiota ({{folder}}) ei löydy tältä tietokoneelta. Valitse, missä musiikki on nyt, jotta kappaleet löytyvät.",
       "chooseWhereMusicIsNow": "Valitse musiikin nykyinen sijainti…"
     },
-    "channelPagePreview": {
-      "livePagePreview": "Sivun esikatselu",
-      "thisMirrorsThePublicChannel": "Tämä vastaa julkisen kanavan rakennetta. Kävijät näkevät profiilisi otsakkeen, kanavan navigaation, livelavan, kappaleet ja artistitiedot tässä järjestyksessä. Asettelulohkoja muokataan kanavasivun editorissa.",
-      "artistChannel": "Artistin kanava",
-      "nowPlaying": "Nyt soi",
-      "yourLiveChannel": "Livekanavasi",
-      "aLivePreviewOfThe": "Artistin lavan esikatselu",
-      "stage": "Lava",
-      "tracks": "Kappaleet",
-      "about": "Tietoja",
-      "channelPagePreview": "Kanavasivun esikatselu",
-      "aboutThisPreview": "Tietoja tästä esikatselusta",
-      "editPlayerDesign": "Muokkaa soittimen ulkoasua",
-      "channelNavigation": "Kanavan navigaatio"
-    },
     "navStructure": {
       "navigationStructure": "Navigaation rakenne",
       "arrangeASavedDraftOf": "Järjestä navigaation tallennettu luonnos alavalikoineen. Tämä ei vielä muuta sovellusta.",
@@ -2524,19 +2433,6 @@
       "saveStation": "Tallenna asema",
       "editStation": "Muokkaa: {{name}}"
     },
-    "localPlaylists": {
-      "localPlaylistsLiveOnThis": "Paikalliset soittolistat ovat tällä laitteella ja toimivat ilman verkkoa. Ne ovat erillään Tahdin pilvikokoelmistasi.",
-      "newPlaylist": "Uusi soittolista",
-      "retry": "Yritä uudelleen",
-      "loading": "Ladataan…",
-      "playlists": "Soittolistat",
-      "working": "Työstetään",
-      "create": "Luo",
-      "renamePlaylist": "Nimeä soittolista uudelleen",
-      "rename": "Nimeä uudelleen",
-      "deleteThisPlaylist": "Poistetaanko tämä soittolista?",
-      "delete": "Poista"
-    },
     "organizeFiles": {
       "organizeFiles": "Järjestä tiedostot",
       "putsTheSelectedTracksInto": "Sijoittaa valitut kappaleet niiden tageista koottuun kansiorakenteeseen. Mikään ei muutu ennen vahvistusta, olemassa olevia tiedostoja ei koskaan korvata, ja kirjasto säilyttää kunkin kappaleen soittolistat ja muokkaukset.",
@@ -2621,23 +2517,6 @@
       "louderThanLufs": "Äänekkäämpi kuin (LUFS)",
       "watchedFolder": "Seurattu kansio"
     },
-    "themeVisualization": {
-      "someThemesCanShowA": "Jotkin teemat voivat näyttää hillityn taustan, joka liikkuu musiikin mukana.",
-      "backgroundVisualizationSettingsAreNot": "Taustavisualisoinnin asetuksia ei vielä ole tälle teemalle.",
-      "showAnimatedBackground": "Näytä animoitu tausta",
-      "turnItOffToUse": "Poista käytöstä, jos haluat pysäytetyn taustan tai vähemmän näytönohjaimen kuormaa.",
-      "presets": "Esiasetukset",
-      "softColourFieldsThatDrift": "Pehmeitä värikenttiä, jotka liikkuvat toiston mukana.",
-      "howVisibleTheAmbienceIs": "Kuinka näkyvä tunnelma on teeman päällä.",
-      "howQuicklyTheColorFields": "Kuinka nopeasti värikentät muuttuvat.",
-      "howStronglyPlaybackLevelsInfluence": "Kuinka voimakkaasti toiston taso vaikuttaa animaatioon.",
-      "audioReactivity": "Reagointi ääneen",
-      "letTheBackgroundRespondTo": "Anna taustan reagoida soittimen nykyiseen tasoon.",
-      "backgroundVisualizations": "Taustavisualisoinnit",
-      "opacity": "Peittävyys",
-      "motionSpeed": "Liikkeen nopeus",
-      "intensity": "Voimakkuus"
-    },
     "streamOverlay": {
       "rtmpHasNoBuiltIn": "RTMP:ssä ei ole sisäänrakennettua otsikkotietoa, joten YouTube-, Twitch- ym. peilit näyttävät staattisen videokuvan, johon tämä kansi on upotettu. Jätä kansi tyhjäksi käyttääksesi parhaillaan soivaa, tai avataria kun mitään ei ole livenä.",
       "overlayCover": "Peittokuvan kansi",
@@ -2710,208 +2589,6 @@
       "yourTahtiDomain": "Tahti-verkkotunnuksesi",
       "appearance": "Ulkoasu",
       "signInToSetUp": "Kirjaudu sisään, niin voit viimeistellä profiilisi ja kanavasi."
-    },
-    "artistProfileSections": {
-      "downloadPressKit": "Lataa lehdistöpaketti",
-      "copyRssFeed": "Kopioi RSS-syöte",
-      "embed": "Upota",
-      "report": "Ilmoita",
-      "editDesign": "Muokkaa ulkoasua",
-      "editLook": "Muokkaa ilmettä",
-      "cancel": "Peruuta",
-      "fullStudioSettings": "Kaikki Studion asetukset",
-      "upcomingBroadcastsAndRecordingsFrom": "Artistin tulevat lähetykset ja tallenteet Tahti Radiossa.",
-      "projectsAndArtistPagesWhere": "Projektit ja artistisivut, joissa tämä artisti on mainittu tekijänä.",
-      "elsewhere": "Muualla",
-      "fullBio": "Koko esittely",
-      "shareYourFullHistoryHow": "Kerro koko tarinasi — miten aloitit, vaikutteesi, virstanpylväät…",
-      "liveShows": "Liveohjelmat",
-      "upcoming": "Tulossa",
-      "pastRecordings": "Aiemmat tallenteet",
-      "taggedIn": "Mainittu",
-      "artistEmbeds": "Artistin upotukset"
-    },
-    "pageTour": {
-      "steps": {
-        "navListen": {
-          "label": "Kuuntele",
-          "description": "Selaa kanavahakemistoa ja katso, kuka on juuri nyt livenä — Tahdin etusivu."
-        },
-        "navRadio": {
-          "label": "Radio",
-          "description": "Tahti Radio — jäsenten yhteinen 24/7-lähetys ja sen ohjelma-aikataulu."
-        },
-        "navFeed": {
-          "label": "Syöte",
-          "description": "Seuraamiesi artistien ja kanavien päivitykset ja julkaisut."
-        },
-        "navDiscover": {
-          "label": "Löydä",
-          "description": "Löydä uusia artisteja ja kanavia seuraamiesi lisäksi."
-        },
-        "navLibrary": {
-          "label": "Oma kirjasto",
-          "description": "Kappaleesi, kokoelmasi, soittolistasi ja kuunteluhistoriasi."
-        },
-        "navMessages": {
-          "label": "Viestit",
-          "description": "Yksityisviestit artistien ja muiden kuuntelijoiden kanssa."
-        },
-        "navStudio": {
-          "label": "Studio",
-          "description": "Artistin työtila — lähetykset, lataukset, julkaisut ja kanavan työkalut."
-        },
-        "navCoop": {
-          "label": "Osuuskunta",
-          "description": "Jäsenille: aloitteet, keskustelut, asiakirjat ja osuuskunnan toiminta."
-        },
-        "navAdmin": {
-          "label": "Ylläpito",
-          "description": "Hallituksen työkalut alustan moderointiin ja ylläpitoon."
-        },
-        "navMore": {
-          "label": "Lisää",
-          "description": "Ominaisuuskartta ja näkymäatlas — mitä on olemassa ja missä."
-        },
-        "navSettings": {
-          "label": "Asetukset",
-          "description": "Tili-, artisti-, ilmoitus- ja ulkoasuasetukset."
-        },
-        "topbarSchedule": {
-          "label": "Radion ohjelma",
-          "description": "Katso, mitä Tahti Radiossa on tulossa seuraavaksi."
-        },
-        "topbarGolive": {
-          "label": "Striimaus",
-          "description": "Siirry suoraan aloittamaan striimi kanavallasi."
-        },
-        "topbarUpload": {
-          "label": "Lataa",
-          "description": "Lisää uusi kappale tai julkaisu kirjastoosi."
-        },
-        "topbarAccount": {
-          "label": "Tilivalikko",
-          "description": "Ilmoitukset, viestit, artistipaneeli ja kanava, asetukset ja uloskirjautuminen. Piste avatarissa tarkoittaa lukematonta."
-        },
-        "topbarLogin": {
-          "label": "Kirjaudu",
-          "description": "Kirjaudu seurataksesi artisteja, keskustellaksesi ja käyttääksesi Studion työkaluja."
-        },
-        "revenueStats": {
-          "label": "Tilaustilastot",
-          "description": "Aktiiviset tilaajat, kuluvan kuun netto, vuoden tilitykset ja odottavat tilaukset — samat luvut kuin tuotannon Studio → Tulot."
-        },
-        "revenueOrders": {
-          "label": "Tilityshistoria",
-          "description": "Viimeisimmät fanitilausveloitukset ja jakelurojaltit yhdessä päivätyssä listassa (uusin ensin, enintään kaksitoista)."
-        },
-        "revenueFlow": {
-          "label": "Tilauksen kulku",
-          "description": "Tyypillinen 5 €:n tilaus: maksunvälittäjän kulut, Tahdin 2 %:n toimintamaksu ja loput sinulle."
-        },
-        "revenueHelp": {
-          "label": "Tulo-opas",
-          "description": "Avaa ohjekeskuksen artikkeli rahan kulusta, apurahoista ja siitä, mitä tapahtuu kun fani peruu tilauksen."
-        },
-        "revenueConnect": {
-          "label": "Stripe-hallintapaneeli",
-          "description": "Kun Stripe on käytössä, avaa Studion Stripe-näkymä nähdäksesi Connect-tilan ja Express-tilitystilin."
-        },
-        "discoWidgets": {
-          "label": "Disco-widgetit",
-          "description": "Sivulla näkyvät pienet lisäosat: Kuuntele-sivulla asentamasi (Asetukset → Lisäosat → Löytäminen), artistin tai kanavan sivulla artistin valitsemat. Kukin toimii omassa hiekkalaatikossaan eikä näe tiliäsi."
-        },
-        "stripeStatus": {
-          "label": "Tilitystili",
-          "description": "Onko Stripe käytössä, onko Connect-tilisi luotu ja ovatko maksut valmiina."
-        },
-        "stripeActions": {
-          "label": "Express-hallintapaneeli",
-          "description": "Viimeistele käyttöönotto tai avaa tämän tilitystilin Stripe Express -hallintapaneeli."
-        },
-        "stripeCharges": {
-          "label": "Stripe-veloitukset",
-          "description": "Tämän Stripe-tilin kautta käsitellyt fanitilaukset — samat rahat kuin Yleisö-näkymässä, ilman apurahoja."
-        }
-      },
-      "purpose": {
-        "studioFans": {
-          "label": "Fanit",
-          "description": "Yksi kortti kutakin fanityökalua kohden: julkaisut, uutiskirje, jäsenyydet, kauppa ja tulosi."
-        },
-        "studioAudience": {
-          "label": "Tulot",
-          "description": "Kanavasi fanitilaustilastot, viimeisimmät tilaukset ja tulojen kulku. Jäsenyydet ja kauppa avautuvat kohdasta Studio → Fanit."
-        },
-        "studioProfile": {
-          "label": "Profiili",
-          "description": "Miltä näytät kuuntelijoille: identiteetti, linkit, linkkisivu, brändi, galleria ja pressikitti, kukin omalla välilehdellään."
-        },
-        "studioStripe": {
-          "label": "Stripe-tilitykset",
-          "description": "Connect-tila ja Express-hallintapaneeli fanitilaustulojen vastaanottamiseen."
-        },
-        "studioShows": {
-          "label": "Ohjelmat ja aikataulu",
-          "description": "Suunnittele tulevat lähetykset, muokkaa seuraavaa ohjelmaa ja hallitse kanavasi aikataulua."
-        },
-        "studioBroadcast": {
-          "label": "Striimaus",
-          "description": "Striimissä tai ei, Mene liveen, kaikki tulossa oleva (ohjelmat, tapahtumat, kuuntelujuhlat) ja kortit kullekin striimaustyökalulle."
-        },
-        "studioGoLive": {
-          "label": "Mene liveen",
-          "description": "Aloita tai valmistele livelähetys kanavallasi."
-        },
-        "studioUpload": {
-          "label": "Lataa",
-          "description": "Lisää uusia kappaleita ja julkaisuja kirjastoosi."
-        },
-        "studio": {
-          "label": "Studio",
-          "description": "Artistin työtila — lähetykset, kirjasto, kanavan työkalut ja yleisö."
-        },
-        "librarySounds": {
-          "label": "Kappaleet",
-          "description": "Lataamasi kappaleet ja niiden koodauksen tila."
-        },
-        "library": {
-          "label": "Kirjasto",
-          "description": "Kappaleesi, julkaisusi, kokoelmasi, tallenteesi ja kuunteluhistoriasi."
-        },
-        "admin": {
-          "label": "Ylläpito",
-          "description": "Hallituksen työkalut käyttäjien ja sisällön moderointiin sekä alustan ylläpitoon."
-        },
-        "messages": {
-          "label": "Viestit",
-          "description": "Yksityisviestit artistien ja muiden kuuntelijoiden kanssa."
-        },
-        "radio": {
-          "label": "Tahti Radio",
-          "description": "Jäsenten yhteinen 24/7-lähetys ja sen ohjelma-aikataulu."
-        },
-        "discover": {
-          "label": "Löydä",
-          "description": "Löydä uusia artisteja ja kanavia seuraamiesi lisäksi."
-        },
-        "settings": {
-          "label": "Asetukset",
-          "description": "Tili-, artisti-, ilmoitus- ja ulkoasuasetukset."
-        },
-        "feed": {
-          "label": "Syöte",
-          "description": "Seuraamiesi artistien ja kanavien päivitykset ja julkaisut."
-        },
-        "home": {
-          "label": "Etusivu",
-          "description": "Tahdin etusivu — kuka on livenä, kanavahakemisto ja oikotiet Kuuntele-, Radio- ja Studio-osioihin."
-        },
-        "studioChannel": {
-          "label": "Kanava",
-          "description": "Kanavasivusi: sen ulkoasu, ympärivuorokautinen radio, kuka sen löytää ja mitä hän näkee, sekä osoite."
-        }
-      }
     },
     "sortSounds": {
       "title": "Järjestä kappaleet",
@@ -3000,78 +2677,6 @@
       "whatMakesThisStationWorth": "Miksi tämä asema kannattaa pitää",
       "programmeScheduleLinkOptional": "Ohjelmakartan linkki (valinnainen)"
     },
-    "soulseekCard": {
-      "configureSoulseek": "Määritä Soulseek",
-      "soulseekIsPeerToPeer": "Soulseek on vertaisverkko. Työpöytäsovellus yhdistää Soulseek-palvelimeen omalla tililläsi; Tahti ei välitä hakuja tai tiedostoja palvelimiensa kautta. Vastaat itse tekijänoikeudella suojatun aineiston jakamisesta ja lataamisesta, jos sinulla ei ole siihen oikeutta.",
-      "soulseekUsername": "Soulseek-käyttäjänimi",
-      "usernameHelp": "Soulseek-tilisi. Nimi, jota ei vielä ole, rekisteröidään tällä salasanalla, kun sillä kirjaudutaan ensimmäisen kerran.",
-      "usernameTooLong": "Soulseek-käyttäjänimessä voi olla enintään 30 merkkiä.",
-      "password": "Salasana",
-      "passwordHelp": "Säilytetään tämän tietokoneen järjestelmän avainnipussa. Ei koskaan lähetetä Tahdille.",
-      "passwordSavedHelp": "Salasana on tallennettu järjestelmän avainnippuun. Jätä kenttä tyhjäksi, niin se säilyy.",
-      "listenPort": "Kuunteluportti",
-      "listenPortHelp": "Muut Soulseek-käyttäjät yhdistävät tähän porttiin siirtoja varten. Tavallinen portti on 2234.",
-      "listenPortInvalid": "Anna porttinumero väliltä 1024–65535.",
-      "testConnection": "Testaa yhteys",
-      "testing": "Testataan…",
-      "testPassed": "Kirjautuminen Soulseek-palvelimelle onnistui.",
-      "testNote": "Testi kirjautuu kerran sisään ja katkaisee yhteyden. Jos toinen Soulseek-sovellus on kirjautunut samalla nimellä, se kirjataan ulos.",
-      "testErrors": {
-        "missingCredentials": "Anna ensin käyttäjänimi ja salasana.",
-        "invalidUsername": "Soulseek-palvelin ei hyväksy tätä käyttäjänimeä.",
-        "invalidPassword": "Väärä salasana tälle Soulseek-käyttäjänimelle.",
-        "rejected": "Soulseek-palvelin hylkäsi kirjautumisen ({{detail}}).",
-        "unreachable": "Soulseek-palvelimeen ei saatu yhteyttä. Tarkista internetyhteys.",
-        "timeout": "Soulseek-palvelin ei vastannut ajoissa. Yritä uudelleen.",
-        "protocol": "Soulseek-palvelin lähetti odottamattoman vastauksen. Yritä myöhemmin uudelleen.",
-        "keychain": "Tallennettua salasanaa ei voitu lukea: {{detail}}",
-        "unknown": "Yhteystesti epäonnistui: {{detail}}"
-      },
-      "enable": "Ota Soulseek käyttöön",
-      "enableHelp": "Hae muilta Soulseek-käyttäjiltä ja lataa tiedostoja kirjastoosi.",
-      "enableNeedsTest": "Tallenna asetukset, jotka läpäisivät yhteystestin, niin voit ottaa Soulseekin käyttöön.",
-      "save": "Tallenna",
-      "saving": "Tallennetaan…",
-      "saved": "Soulseek-asetukset tallennettu",
-      "close": "Sulje",
-      "configured": "Määritetty",
-      "statusOn": "Päällä",
-      "statusOff": "Pois",
-      "updateDesktopApp": "Tämä työpöytäsovelluksen versio ei vielä osaa yhdistää Soulseekiin. Päivitä Tahti Player ottaaksesi sen käyttöön.",
-      "search": {
-        "open": "Hae Soulseekistä",
-        "title": "Hae Soulseekistä",
-        "description": "Tulokset tulevat suoraan muilta Soulseek-käyttäjiltä. Lataukset tallennetaan Musiikki-kansiosi Soulseek-kansioon ja lisätään kirjastoosi.",
-        "query": "Haku",
-        "queryPlaceholder": "Artisti, albumi tai kappale",
-        "submit": "Hae",
-        "searching": "Haetaan…",
-        "noResults": "Äänitiedostoja ei löytynyt. Kokeile muita hakusanoja.",
-        "resultCount": "Tuloksia: {{count}}",
-        "unknownUser": "Soulseek-käyttäjä",
-        "details": "{{user}} · {{size}}",
-        "download": "Lataa",
-        "downloadFile": "Lataa {{name}}",
-        "waiting": "Odotetaan toista käyttäjää…",
-        "progress": "{{percent}} %",
-        "cancel": "Peruuta",
-        "cancelDownload": "Peruuta tiedoston {{name}} lataus",
-        "cancelled": "Lataus peruutettu",
-        "added": "{{name}} lisättiin kirjastoosi",
-        "notImported": "{{name}} ladattiin, mutta sitä ei voitu lisätä kirjastoosi: {{detail}}",
-        "errors": {
-          "disabled": "Ota Soulseek ensin käyttöön sen asetuksista.",
-          "busy": "Soulseek on kesken toisen haun tai latauksen. Yritä uudelleen, kun se on valmis.",
-          "queryTooShort": "Kirjoita vähintään 3 merkkiä.",
-          "serverClosed": "Soulseek-palvelin katkaisi yhteyden. Yritä uudelleen.",
-          "peerUnreachable": "Tähän käyttäjään ei saatu yhteyttä. Kokeile toista tulosta.",
-          "denied": "Toinen käyttäjä kieltäytyi latauksesta ({{detail}}).",
-          "incomplete": "Siirto katkesi ennen kuin tiedosto oli valmis. Yritä uudelleen.",
-          "listenPort": "Kuunteluporttia ei voi käyttää ({{detail}}). Valitse asetuksista toinen portti.",
-          "io": "Tiedostoa ei voitu tallentaa: {{detail}}"
-        }
-      }
-    },
     "trackAnalysis": {
       "analysis": "Analyysi",
       "status": "Tila",
@@ -3081,25 +2686,6 @@
       "yourKey": "Oma sävellaji",
       "tapAlongWithTheBeat": "Napauta tahdissa",
       "tapTempo": "Napauta tempo"
-    },
-    "trackOrganize": {
-      "rateAndLabel": "Arvioi ja merkitse",
-      "loading": "Ladataan…",
-      "clear": "Tyhjennä",
-      "none": "Ei mitään",
-      "tags": "Tunnisteet",
-      "done": "Valmis",
-      "addATag": "Lisää tunniste"
-    },
-    "backdropPanel": {
-      "headerStyle": "Otsakkeen tyyli",
-      "gradientColors": "Liukuvärit",
-      "presetsAndColorsForThe": "Valmiit tyylit ja värit liukuväriotsakkeelle.",
-      "solidColors": "Tasavärit",
-      "solidHeaderUsesThePage": "Tasavärinen otsake käyttää yllä olevaa sivun taustaa. Säädä korostevärejä tässä.",
-      "accents": "Korostevärit",
-      "slideshow": "Diaesitys",
-      "removeBackdrop": "Poista taustakuva"
     },
     "mixableTracks": {
       "mixesWellWith": "Miksautuu hyvin näihin",
@@ -3153,32 +2739,6 @@
       "youAposLlNoLonger": "Et saa enää tämän artistin uutiskirjettä.",
       "goToTahti": "Siirry Tahtiin"
     },
-    "channelLayersPanel": {
-      "chooseWhichPlaylistThisBlock": "Valitse, minkä soittolistan tämä lohko näyttää.",
-      "howTracksAppearOnThe": "Miten kappaleet näkyvät sivulla.",
-      "feedHasNoLiveUpdate": "Syötteellä ei vielä ole päivitysten lähdettä. Nämä asetukset muokkaavat sitä, kun lähde on olemassa.",
-      "whichUpdateTypesToInclude": "Mitkä päivitystyypit otetaan mukaan.",
-      "howUpdatesAppearOnThe": "Miten päivitykset näkyvät sivulla.",
-      "playlistDisplay": "Soittolistan näyttö",
-      "feedDisplay": "Syötteen näyttö"
-    },
-    "playlistImport": {
-      "importPlaylist": "Tuo soittolista",
-      "notYetInYourLibrary": "Ei vielä kirjastossasi",
-      "theseAreKeptInThe": "Nämä pidetään soittolistassa ei-saatavilla-merkintöinä, niitä ei pudoteta, ja ne yhdistyvät, kun tiedosto on kirjastossasi.",
-      "cancel": "Peruuta",
-      "playlistName": "Soittolistan nimi",
-      "addFilesToTheLibrary": "Lisää tiedostoja kirjastoon",
-      "unresolvedEntries": "Tunnistamattomat merkinnät"
-    },
-    "slideshowControls": {
-      "uploadImagesToBuildThe": "Lataa kuvia rakentaaksesi kanavasi taustalla pyörivän diaesityksen.",
-      "uploadingImages": "Ladataan kuvia…",
-      "addGalleryImages": "Lisää gallerian kuvia",
-      "automaticallyAdvanceSlides": "Vaihda dioja automaattisesti",
-      "galleryStyle": "Gallerian tyyli",
-      "transition": "Siirtymä"
-    },
     "trackInspector": {
       "play": "Soita",
       "addToQueue": "Lisää jonoon",
@@ -3210,14 +2770,6 @@
       "previousTrack": "Edellinen kappale",
       "skipTrack": "Ohita kappale",
       "editPlaylist": "Muokkaa soittolistaa"
-    },
-    "backupRestore": {
-      "restoreFromBackup": "Palauta varmuuskopiosta",
-      "restoresYourCatalogWatchedFolders": "Palauttaa luettelosi: seuratut kansiot, muokkaukset, arviot, merkinnät, tunnisteet, soittomäärät ja soittolistat. Musiikkitiedostot eivät kuulu varmuuskopioon, vaan niiden on oltava jo tällä tietokoneella.",
-      "readingTheBackup": "Luetaan varmuuskopiota…",
-      "watchedFolders": "Seuratut kansiot",
-      "chooseNewFolder": "Valitse uusi kansio…",
-      "cancel": "Peruuta"
     },
     "multicastConfigure": {
       "enabledMirrorTheLiveStream": "Käytössä: peilaa lähetys tänne",
@@ -3287,42 +2839,10 @@
       "openPrefilledTrackEditor": "Avaa esitäytetty kappale-editori",
       "copyMetadata": "Kopioi tiedot"
     },
-    "playerOverlayControls": {
-      "stageOverlay": "Lavan peitekuva",
-      "previewEnterTextAboveTo": "Esikatselu: kirjoita teksti yllä nähdäksesi sen soittimen lavalla.",
-      "nowPlaying": "Nyt soi",
-      "configureText": "Määritä teksti",
-      "howTheTitleAndArtist": "Miten nimi ja artisti asettuvat livelähetyksen tai arkistokappaleen päälle.",
-      "sampleTrack": "Esimerkkikappale"
-    },
-    "spotifyCard": {
-      "spotifyImportIsNotAvailable": "Spotify-tuonti ei ole käytettävissä, ennen kuin alustan Spotify-tunnukset on määritetty.",
-      "addToACollection": "Lisää kokoelmaan",
-      "unlink": "Poista linkitys",
-      "openACollectionAndUse": "Avaa kokoelma ja käytä Lisää Spotifysta -toimintoa; Omat kappaleesi listaa tämän artistin tuotannon.",
-      "linkYourSpotifyArtistProfile": "Linkitä Spotify-artistiprofiilisi ja lisää sen kappaleita kokoelmiisi upotuksina.",
-      "spotifyArtistUrl": "Spotify-artistin osoite"
-    },
-    "videoOrImage": {
-      "videoOrImageBackdrop": "Video- tai kuvatausta",
-      "uploadAnMp4WebmVideo": "Lataa MP4/WebM-video tai kuva, enintään 30 Mt.",
-      "removeBackdrop": "Poista tausta",
-      "showUrlField": "Näytä osoitekenttä",
-      "youtubeVideoOrImageUrl": "YouTube-, video- tai kuvaosoite",
-      "youtubeBackdropPreview": "YouTube-taustan esikatselu"
-    },
     "studioProfile": {
       "livePreview": "Esikatselu",
       "livePreviewHint": "Päivittyy kun muokkaat. Tallenna lomake julkaistaksesi muutoksen.",
       "livePreviewEmptyBio": "Lisää lyhyt bio, niin se näkyy tässä."
-    },
-    "visualizerPicker": {
-      "chooseVisualizer": "Valitse visualisointi",
-      "previewEachAnimatedStageAnd": "Esikatsele jokaista animoitua lavaa ja valitse kanavallesi sopiva.",
-      "audioReactive": "Reagoi ääneen",
-      "livePreview": "Suora esikatselu",
-      "cancel": "Peruuta",
-      "useVisualizer": "Käytä visualisointia"
     },
     "supportContact": {
       "weReceivedYourMessage": "Saimme viestisi.",
@@ -3357,19 +2877,6 @@
       "managePurchaseTiers": "Hallitse ostotasoja",
       "access": "Pääsy"
     },
-    "backdropExtras": {
-      "thePageCurrentlyMatchesThe": "Sivu käyttää nyt otsakkeen värejä. Ota erillinen paletti käyttöön muotoillaksesi taustan erikseen.",
-      "backgroundVisualizer": "Taustan visualisointi",
-      "ambientWebglBehindTheArtist": "Tunnelmallinen WebGL artisti- ja kanavasivujen takana, erillään otsakkeen/soittimen visualisoinnista.",
-      "fullSeparateBackgroundPalette": "Täysin erillinen taustapaletti",
-      "optionalEditEveryBackgroundColor": "Valinnainen: muokkaa jokaista taustaväriä otsakkeen korosteista riippumatta. Yllä oleva Tausta-väri toimii aina."
-    },
-    "designerToolbar": {
-      "savePreset": "Tallenna esiasetus",
-      "reset": "Palauta",
-      "revertChanges": "Peru muutokset",
-      "restorePreviousSave": "Palauta edellinen tallennus"
-    },
     "textOverlayEditor": {
       "textEffect": "Tekstiefekti",
       "yourText": "Tekstisi",
@@ -3397,12 +2904,6 @@
       "tahtiJam": "Tahti Jam",
       "controlThePlayerFromA": "Ohjaa soitinta puhelimesta tai toisesta tietokoneesta verkossasi. Skannaa koodi parittaaksesi laitteen; vain paritetut laitteet voivat ohjata sitä.",
       "tahtiJamPairingQrCode": "Tahti Jamin paritus-QR-koodi"
-    },
-    "pageTourSpotlight": {
-      "back": "Takaisin",
-      "next": "Seuraava",
-      "pageTour": "Sivun esittely",
-      "closeTour": "Sulje esittely"
     },
     "stationIdClip": {
       "makeAStationIdClip": "Tee asematunnusleike",
@@ -3438,17 +2939,6 @@
       "report": "Ilmoita",
       "reason": "Syy",
       "detailsOptional": "Lisätiedot (valinnainen)"
-    },
-    "channelSetup": {
-      "designYourChannel": "Suunnittele kanavasi",
-      "chooseTheLookForYour": "Valitse uuden kanavasi ulkoasu. Voit hioa sitä myöhemmin julkiselta kanavasivulta.",
-      "finishSetup": "Viimeistele käyttöönotto",
-      "createYourChannel": "Luo kanavasi",
-      "cancel": "Peruuta",
-      "createDomainDescription": "Luo {{domain}}, niin saat käyttöön lähetykset, lataukset ja julkisen kanavasi editorin.",
-      "createDomain": "Luo {{domain}}",
-      "creating": "Luodaan…",
-      "yourName": "sinun-nimesi"
     },
     "verifyView": {
       "join": "Liity"
@@ -3507,11 +2997,6 @@
       "openPageComments": "Avaa sivun kommentit",
       "openQueue": "Avaa jono"
     },
-    "serverSetupHelp": {
-      "untilThenYouCanUpload": "Siihen asti voit ladata tiedostot itse.",
-      "uploadFiles": "Lataa tiedostoja",
-      "copyRedirectUrl": "Kopioi uudelleenohjausosoite"
-    },
     "mikseriSidebarWidget": {
       "loadPlayer": "Lataa soitin",
       "mikseriNetPlaylist": "Mikseri.net-soittolista",
@@ -3535,12 +3020,6 @@
       "checkForUpdates": "Tarkista päivitykset",
       "updateDownload": "Päivityksen lataus"
     },
-    "channelEditToolbar": {
-      "channelDesign": "Kanavan ulkoasu",
-      "revertChanges": "Peru muutokset",
-      "done": "Valmis",
-      "saveChanges": "Tallenna muutokset"
-    },
     "channelLinksEditor": {
       "useAnHttpSOr": "Käytä http(s)- tai mailto:-linkkiä",
       "addLink": "Lisää linkki",
@@ -3553,31 +3032,6 @@
       "previousSection": "Edellinen osio",
       "nextSection": "Seuraava osio",
       "editingLabel": "Muokataan: {{label}}"
-    },
-    "playerVisualizerControls": {
-      "audioReactive": "Reagoi ääneen",
-      "chooseVisualizer": "Valitse visualisointi",
-      "previousVisualizer": "Edellinen visualisointi",
-      "nextVisualizer": "Seuraava visualisointi",
-      "tuneLabel": "Säädä: {{label}}"
-    },
-    "playerGradientControls": {
-      "useASeparateGradientFor": "Käytä soittimelle omaa liukuväriä",
-      "offByDefaultThePlayer": "Oletuksena pois: soitin käyttää yllä kanavan otsakkeelle asetettua liukuväriä.",
-      "gradientPresets": "Valmiit liukuvärit",
-      "thePlayerCurrentlyMatchesThe": "Soitin käyttää nyt kanavan otsakkeen liukuväriä, joka asetetaan kohdassa Otsake."
-    },
-    "artistMusicTab": {
-      "managePlaylist": "Hallitse soittolistaa",
-      "pinned": "Kiinnitetyt",
-      "managePinsInStudio": "Hallitse kiinnityksiä Studiossa",
-      "trackEngagement": "Kappaleiden suosio"
-    },
-    "albumPlayPromptDialog": {
-      "somethingAposSAlreadyQueued": "Jonossa on jo jotain. Lisätäänkö tämä albumi jonon loppuun vai soitetaanko se heti?",
-      "cancel": "Peruuta",
-      "queueAlbum": "Lisää albumi jonoon",
-      "playNow": "Soita nyt"
     },
     "appErrorFallback": {
       "tryAgain": "Yritä uudelleen",
@@ -3614,11 +3068,6 @@
       "done": "Valmis",
       "installed": "Asennettu",
       "available": "Saatavilla"
-    },
-    "dspUrlPasteCard": {
-      "pasteADspUrlTo": "Liitä suoratoistopalvelun osoite avataksesi Studion julkaisut (älylinkkien kohteet).",
-      "openReleasesEditor": "Avaa julkaisueditori",
-      "streamingServiceUrl": "Suoratoistopalvelun osoite"
     },
     "playlistNameDialog": {
       "cancel": "Peruuta",
@@ -3669,16 +3118,6 @@
       "addTab": "Lisää välilehti",
       "removeTab": "Poista välilehti"
     },
-    "channelVizPackPicker": {
-      "showPack": "Näytä paketti",
-      "listenersSeeThePackName": "Kuuntelijat näkevät paketin nimen kanavallasi, kun otsake näyttää visualisoinnin.",
-      "visualizerPack": "Visualisointipaketti"
-    },
-    "appliedPresetBanner": {
-      "applied": "Käytössä",
-      "revert": "Palauta",
-      "keep": "Pidä"
-    },
     "catalogTrackSearch": {
       "trackTitle": "Kappaleen nimi",
       "catalogResults": "Luettelon tulokset"
@@ -3697,10 +3136,6 @@
       "rotation247": "24/7-rotaatio",
       "keepMirroringRotation": "Jatka 24/7-rotaation peilausta, kun olen offline-tilassa"
     },
-    "aiGeneratedBadge": {
-      "aiGenerated": "Tekoälyllä tehty",
-      "theArtistMarkedThisTrack": "Artisti on merkinnyt tämän kappaleen generatiivisella tekoälyllä tehdyksi"
-    },
     "groupsDirectoryView": {
       "groups": "Ryhmät",
       "artistCollectivesWithAShared": "Artistikollektiiveja, joilla on yhteinen soittolista."
@@ -3712,10 +3147,6 @@
     "streamManagerPanel": {
       "activeRotation": "Aktiivinen rotaatio",
       "streamStats": "Lähetyksen tilastot"
-    },
-    "googleDriveImport": {
-      "pickAudioFilesFromYour": "Valitse äänitiedostoja Google Drivesta. Tahti hakee ne palvelimella ja lisää ne kappaleisiisi.",
-      "uploadFiles": "Lataa tiedostoja"
     },
     "pageStates": {
       "retry": "Yritä uudelleen",
@@ -3777,21 +3208,6 @@
       "screenshotOf": "Kuvakaappaus sivusta {{path}}",
       "openPage": "Avaa sivu"
     },
-    "playlistView": {
-      "backToPlaylists": "Takaisin soittolistoihin",
-      "playlists": "Soittolistat",
-      "play": "Soita",
-      "shuffle": "Sekoita",
-      "addToQueue": "Lisää jonoon",
-      "remove": "Poista",
-      "undo": "Kumoa",
-      "exportPlaylist": "Vie soittolista",
-      "renamePlaylist": "Nimeä soittolista uudelleen",
-      "deletePlaylist": "Poista soittolista",
-      "rename": "Nimeä uudelleen",
-      "deleteThisPlaylist": "Poistetaanko tämä soittolista?",
-      "delete": "Poista"
-    },
     "tracklistEditor": {
       "addPin": "Lisää kiinnitys",
       "file": "Tiedosto",
@@ -3804,32 +3220,6 @@
       "pasteOneTrackPerLine": "Liitä yksi kappale riville",
       "tracklistOverlay": "Kappalelistan peitekuva",
       "placeSelectedAt": "Siirrä valitut kohtaan {{time}}"
-    },
-    "oAuthServiceCard": {
-      "yourBandcampDiscography": "Bandcamp-diskografiasi",
-      "import": "Tuo",
-      "yourSoundcloudTracks": "SoundCloud-kappaleesi",
-      "couldNotCheckThisConnection": "Tätä yhteyttä ei voitu tarkistaa.",
-      "tryAgain": "Yritä uudelleen",
-      "notConnectedYet": "Ei vielä yhdistetty.",
-      "loadingYourReleases": "Ladataan julkaisujasi…",
-      "soundcloudProfileUrl": "SoundCloud-profiilin osoite",
-      "saveProfileUrl": "Tallenna profiilin osoite",
-      "tahtiForgetsTheSavedSign": "Tahti unohtaa tallennetun kirjautumisen. Tuodut kappaleet jäävät kirjastoosi.",
-      "disconnect": "Katkaise yhteys"
-    },
-    "duplicatesDialog": {
-      "findDuplicates": "Etsi kaksoiskappaleet",
-      "reviewOnlyNothingIsRemoved": "Vain tarkastelu: mitään ei poisteta, ellet itse valitse, eikä kappaleen poistaminen koskaan poista sen tiedostoa.",
-      "stop": "Pysäytä",
-      "readsEveryFileOnceTo": "Lukee jokaisen tiedoston kerran löytääkseen täsmälliset kopiot; muuttumattomat tiedostot ohitetaan seuraavalla kerralla.",
-      "looking": "Etsitään…",
-      "keepThis": "Pidä tämä",
-      "done": "Valmis",
-      "keepThisOneAndMerge": "Pidetäänkö tämä ja yhdistetään muut siihen?",
-      "merge": "Yhdistä",
-      "removeThisTrackFromThe": "Poistetaanko tämä kappale kirjastosta?",
-      "remove": "Poista"
     },
     "radioBrowserDirectoryCard": {
       "activateTheAddOnTo": "Ota lisäosa käyttöön ladataksesi Radio Browserin ja käytä sitten näitä välilehtiä asemien hakuun, tallentamiseen ja käyttöönottoon.",
@@ -4058,17 +3448,6 @@
       "directoryControls": "Hakemiston säätimet",
       "genre": "Tyylilaji"
     },
-    "artistReferenceSections": {
-      "tracks": "Kappaleet",
-      "noPlayableTracksOnThis": "Tässä profiilissa ei ole soitettavia kappaleita.",
-      "djSets": "DJ-setit",
-      "embeds": "Muilla sivustoilla",
-      "noEmbedsOnThisProfile": "Tässä profiilissa ei ole mitään muilta sivustoilta.",
-      "relatedArtists": "Samankaltaiset artistit",
-      "releases": "Julkaisut",
-      "playlists": "Soittolistat",
-      "inTopLists": "Top-listoilla"
-    },
     "studioChannelView": {
       "settings": "Asetukset",
       "settingsDescription": "Valitse, mitä kanavallasi soi automaattisesti silloin, kun et ole livessä."
@@ -4229,28 +3608,9 @@
       "peopleWhoCanNoLonger": "Henkilöt, jotka eivät voi enää kirjoittaa tähän keskusteluun. Anna porttikielto Viimeisimmät viestit -kohdan viestin Porttikielto-toiminnolla.",
       "liftBan": "Poista porttikielto"
     },
-    "savePresetDialog": {
-      "savePreset": "Tallenna esiasetus",
-      "saveTheCurrentLookUnder": "Tallenna nykyinen ulkoasu nimellä, jotta voit palata siihen myöhemmin.",
-      "presetName": "Esiasetuksen nimi",
-      "namePlaceholder": "esim. Neonyö"
-    },
     "tagSearchView": {
       "discover": "Löydä",
       "radio": "Radio"
-    },
-    "trackHero": {
-      "privateViewingViaShareLink": "Yksityinen, katselu jakolinkin kautta",
-      "commentsAreOffForThis": "Tämän kappaleen kommentit ovat pois päältä"
-    },
-    "trackDetailsBlock": {
-      "details": "Tiedot",
-      "artistCommentary": "Artistin kommentit"
-    },
-    "trackBody": {
-      "comments": "Kommentit",
-      "collections": "Kokoelmat",
-      "timedCommentsOnWaveform": "Aikaleimalliset kommentit näkyvät kuplina aaltomuodossa. Kirjoita tähän huomio ilman aikaleimaa."
     },
     "newsletterSubscribeToggle": {
       "subscribeByEmailYouRe": "Tilaa sähköpostiin, et ole kirjautunut",
@@ -4285,66 +3645,13 @@
       "emojiClappingHands": "aplodit",
       "emojiSparkles": "kipinät"
     },
-    "radioProgrammingGrid": {
-      "loadingThisWeekAposS": "Ladataan tämän viikon ohjelmia…",
-      "onAir": "Lähetyksessä"
-    },
     "channelPlaylistPicker": {
       "loadingPlaylists": "Ladataan soittolistoja…",
       "playlist": "Soittolista"
     },
-    "topBarTextField": {
-      "topBar": "Yläpalkki",
-      "topBarText": "Yläpalkin teksti",
-      "artistWebsite": "Artistisivusto",
-      "artistWebsiteHint": "Valitse, mitkä sivuston palkit kävijät näkevät artist.tahti.live-sivullasi. Yläpalkki käyttää taustasi värejä. Linkki tahti.liveen pysyy aina saatavilla.",
-      "showSiteSidebar": "Näytä vasen navigaatio",
-      "showSiteBottomBar": "Näytä alapalkit",
-      "showSiteHeader": "Näytä yläpalkki",
-      "placeholder": "esim. Uusi albumi ulos perjantaina"
-    },
-    "savedLooksRow": {
-      "savedLooks": "Tallennetut ulkoasut",
-      "deletePreset": "Poista esiasetus"
-    },
-    "resetConfirmDialog": {
-      "resetUnsavedChanges": "Palautetaanko tallentamattomat muutokset?",
-      "thisDiscardsEverythingYouApos": "Tämä hylkää kaikki muutokset viimeisen tallennuksen jälkeen ja palauttaa julkaistun ulkoasusi. Tätä ei voi perua."
-    },
-    "previewTracksPlaceholder": {
-      "preview": "Esikatselu",
-      "tracks": "Kappaleet"
-    },
-    "overlayConfigDialog": {
-      "configureTextOverlay": "Määritä tekstin peitekuva",
-      "fineTuneTheNowPlaying": "Hienosäädä kanavallasi käytettävää Nyt soi -nimen ja artistin peitekuvaa.",
-      "textSize": "Tekstin koko: {{percent}} %"
-    },
-    "deletePresetDialog": {
-      "thisPresetWillBeGone": "Tämä esiasetus poistuu pysyvästi. Nykyinen, julkaistu ulkoasusi ei muutu.",
-      "deletePreset": "Poista esiasetus"
-    },
     "autoplayUnmuteNotice": {
       "thisChannelIsPlayingMuted": "Tämä kanava soi mykistettynä.",
       "unmute": "Poista mykistys"
-    },
-    "artistSupportNote": {
-      "tipJar": "Tippipurkki",
-      "fanTiers": "Fanitasot"
-    },
-    "artistLikes": {
-      "likedTracks": "Tykätyt kappaleet",
-      "noLikedTracks": "Ei tykättyjä kappaleita."
-    },
-    "artistBlockButton": {
-      "youWonTBeAble": "Ette voi lähettää toisillenne viestejä, hän ei voi kommentoida kappaleitasi tai seurata sinua, ja lopetatte toistenne seuraamisen. Hänelle ei kerrota, että estit hänet.",
-      "block": "Estä"
-    },
-    "trackDetailView": {
-      "backToListen": "Takaisin Kuuntele-sivulle"
-    },
-    "trackAccessGate": {
-      "signInToListen": "Kirjaudu sisään kuunnellaksesi"
     },
     "onboardingView": {
       "profile": "Profiili",
@@ -4361,11 +3668,6 @@
       "missing": "Puuttuu",
       "anyTag": "Mikä tahansa tunniste",
       "anyFolder": "Mikä tahansa kansio"
-    },
-    "channelLayersPanelMore": {
-      "tracklist": "Kappalelista",
-      "cards": "Kortit",
-      "both": "Molemmat"
     },
     "radioShowViewMore": {
       "upcoming": "Tulossa",
@@ -4393,34 +3695,16 @@
       "membersAddRightAway": "Jäsenet lisäävät heti",
       "adminsApproveFirst": "Ylläpitäjät hyväksyvät ensin"
     },
-    "playerPanel": {
-      "gradient": "Liukuväri",
-      "videoImage": "Video / kuva",
-      "visualizer": "Visualisointi",
-      "overlay": "Peittokuva"
-    },
     "broadcastDetailsFields": {
       "liveSet": "Livesetti",
       "talk": "Puhe",
       "continuousShow": "Jatkuva ohjelma",
       "singleShow": "Yksittäinen ohjelma"
     },
-    "artistProfilePage": {
-      "albums": "Albumit",
-      "djSets": "DJ-setit",
-      "stage": "Lava",
-      "gallery": "Galleria",
-      "design": "Ulkoasu"
-    },
     "tracklistEditorMore": {
       "pins": "Kiinnitykset",
       "import": "Tuo",
       "overlay": "Peittokuva"
-    },
-    "hearthisCard": {
-      "openCollection": "Avaa kokoelma",
-      "destination": "Valitse kohdesoittolista",
-      "new": "Uusi soittolista…"
     },
     "radioBrowserDirectoryCardMore": {
       "stations": "Asemat",
@@ -4657,15 +3941,6 @@
       "folders": "Kansiot",
       "playlists": "Soittolistat"
     },
-    "slideshowOptions": {
-      "none": "Ei mitään",
-      "staticSlideshow": "Staattinen diaesitys",
-      "twistedWaveWebgl": "Kiertyvä aalto (WebGL)",
-      "cinematicZoomBlurWebgl": "Elokuvamainen zoomaussumennus (WebGL)",
-      "rgbShiftStripWebgl": "RGB-siirtonauha (WebGL)",
-      "posterScrollWallWebgl": "Vierivä julisteseinä (WebGL)",
-      "shatterCarouselWebgl": "Särkyvä karuselli (WebGL)"
-    },
     "trackSort": {
       "defaultOrder": "Oletusjärjestys",
       "titleAZ": "Nimi A–Ö",
@@ -4732,25 +4007,12 @@
       "ended": "Päättynyt",
       "canceled": "Peruttu"
     },
-    "playlistsBrowserLabels": {
-      "playName": "Soita: {{name}}",
-      "shuffleName": "Sekoita: {{name}}",
-      "duplicateName": "Monista: {{name}}",
-      "exportName": "Vie: {{name}}",
-      "renameName": "Nimeä uudelleen: {{name}}",
-      "deleteName": "Poista: {{name}}"
-    },
     "smartPlaylistsLabels": {
       "playName": "Soita: {{name}}",
       "shuffleName": "Sekoita: {{name}}",
       "saveAFixedCopyOf": "Tallenna kiinteä kopio: {{name}}",
       "editName": "Muokkaa: {{name}}",
       "deleteName": "Poista: {{name}}"
-    },
-    "duplicatesDialogLabels": {
-      "keepTitleAtPathAnd": "Säilytä {{title}} sijainnissa {{path}} ja yhdistä muut siihen",
-      "revealTitleInFolder": "Näytä kansiossa: {{title}}",
-      "removeTitleFromLibrary": "Poista kirjastosta: {{title}}"
     },
     "timelineReactionBarLabels": {
       "reactAtClock": "Reagoi kohdassa {{clock}}",
@@ -4794,11 +4056,6 @@
       "queueTitle": "Lisää jonoon: {{title}}",
       "addTitleToPrepare": "Lisää valmisteluun: {{title}}"
     },
-    "playlistViewLabels": {
-      "locateTitle": "Paikanna: {{title}}",
-      "playTitleFromHere": "Soita tästä alkaen: {{title}}",
-      "removeTitleFromPlaylist": "Poista soittolistalta: {{title}}"
-    },
     "jamParticipantListLabels": {
       "letNameControlPlayback": "Anna toiston hallinta: {{name}}",
       "removeNameFromTheJam": "Poista Jamista: {{name}}"
@@ -4812,11 +4069,6 @@
       "addLabel": "Lisää: {{label}}",
       "removeTitleFromRotation": "Poista kierrosta: {{title}}"
     },
-    "artistMusicTabLabels": {
-      "likeTitle": "Tykkää: {{title}}",
-      "commentsOnTitle": "Kommentit: {{title}}",
-      "repostTitle": "Jaa uudelleen: {{title}}"
-    },
     "subscribeViewLabels": {
       "subscribeToNameTahti": "Tilaa: {{name}} · Tahti",
       "subscribeToDisplayname": "Tilaa: {{displayName}}"
@@ -4824,10 +4076,6 @@
     "greenRoomViewLabels": {
       "youAreNotOnThe": "Et ole artistin {{artistDisplayName}} green roomin vieraslistalla.",
       "theGreenRoomOpensWhen": "Green room aukeaa, kun {{artistDisplayName}} aloittaa esikatselustriiminsä."
-    },
-    "trackOrganizeDialogLabels": {
-      "labelColor": "Merkintä: {{color}}",
-      "removeTagName": "Poista tunniste: {{name}}"
     },
     "themeSubmissionsLabels": {
       "deleteSubmission": "Poistetaanko ehdotus?",
@@ -4867,23 +4115,9 @@
     "connectedStatusBarLabels": {
       "cloudStorageUsedStorageusedlabel": "Pilvitallennustilaa käytetty: {{storageUsedLabel}}"
     },
-    "channelBlockFrameLabels": {
-      "removeLabel": "Poista: {{label}}"
-    },
     "channelLayersMenuLabels": {
       "dragLabel": "Vedä: {{label}}",
       "removeLabelFromPage": "Poista sivulta: {{label}}"
-    },
-    "slideshowControlsLabels": {
-      "intervalIntervals": "Väli: {{interval}} s",
-      "transitionSpeedTransitionms": "Siirtymän nopeus: {{transition}} ms"
-    },
-    "playerVisualizerControlsLabels": {
-      "configureLabel": "Määritä: {{label}}"
-    },
-    "overlayConfigDialogLabels": {
-      "horizontalPositionOffsetxpx": "Vaakasijainti: {{offsetX}} px",
-      "verticalPositionOffsetypx": "Pystysijainti: {{offsetY}} px"
     },
     "venueDetailViewLabels": {
       "noVerifiedVenueMatchesSlug": "Mikään vahvistettu tapahtumapaikka ei vastaa hakua ”{{slug}}”."
@@ -4923,9 +4157,6 @@
     },
     "reportButtonLabels": {
       "reportLabel": "Ilmoita: {{label}}"
-    },
-    "oAuthServiceCardLabels": {
-      "disconnectName": "Katkaistaanko yhteys: {{name}}?"
     },
     "playerWaveformLabels": {
       "jumpToCommentLabel": "Siirry kommenttiin: {{label}}"
@@ -5045,10 +4276,6 @@
     "smartLinkReleaseDetailsText": {
       "credits": "Tekijät"
     },
-    "slideshowControlsFields": {
-      "dropSlideshowImagesHere": "Pudota diaesityksen kuvat tähän",
-      "jpegPngOrWebpUp": "JPEG, PNG tai WebP · enintään 10 kuvaa"
-    },
     "audienceVisibilitySectionText": {
       "audience": "Yleisö"
     },
@@ -5060,24 +4287,11 @@
       "missing": "Puuttuu",
       "originalFileIsMissing": "Alkuperäinen tiedosto puuttuu"
     },
-    "channelStagePlayerText": {
-      "openChat": "Avaa chat"
-    },
-    "channelDesignerText": {
-      "channelAppearanceControls": "Kanavan ulkoasun säätimet",
-      "openMyChannel": "Avaa kanavani →"
-    },
-    "trackOrganizeDialogFields": {
-      "undo": "Kumoa"
-    },
     "releaseTrackDownloadsText": {
       "downloads": "Lataukset"
     },
     "releaseTrackDownloadsFields": {
       "unlockOnTheTrackPage": "Avaa kappaleen sivulla"
-    },
-    "playlistViewFields": {
-      "undo": "Kumoa"
     },
     "catalogTrackSearchLabels": {
       "addTitleByArtistname": "Lisää: {{title}} ({{artistName}})"
@@ -5099,11 +4313,6 @@
     "materialSetsFieldFields": {
       "playlist": "Soittolista",
       "djSet": "DJ-setti"
-    },
-    "videoOrImageFieldFields": {
-      "browseFiles": "Selaa tiedostoja",
-      "chooseAVideoOrImage": "Valitse video tai kuva",
-      "mp4WebmJpegPngWebp": "MP4, WebM, JPEG, PNG, WebP tai GIF · enintään 10 Mt"
     },
     "audioRevisionListFields": {
       "saveANewAudioRevision": "Tallenna uusi ääniversio",
@@ -5142,9 +4351,6 @@
     },
     "listeningPartyViewText": {
       "listeningParty": "Kuuntelujuhlat"
-    },
-    "channelViewText": {
-      "backToListen": "Takaisin Kuuntele-sivulle"
     },
     "notificationsViewText": {
       "notifications": "Ilmoitukset"
@@ -5229,32 +4435,6 @@
       "channelBlocks": "Kanavan lohkot",
       "channelLogo": "Kanavan logo"
     },
-    "streamManagerDialogText": {
-      "streamManager": "Striimin hallinta"
-    },
-    "channelUpcomingShowsText": {
-      "upcomingShows": "Tulevat ohjelmat"
-    },
-    "channelPageTabsText": {
-      "channelSections": "Kanavan osiot"
-    },
-    "channelLiveTracklistText": {
-      "playedInThisBroadcast": "Soitettu tässä lähetyksessä"
-    },
-    "channelListeningPartyBannerText": {
-      "listeningParty": "Kuuntelujuhlat"
-    },
-    "artistUpcomingEventsText": {
-      "upcomingEvents": "Tulevat tapahtumat",
-      "pastEvents": "Menneet tapahtumat",
-      "showMorePast": "Näytä {{count}} lisää",
-      "showFewerPast": "Näytä vähemmän"
-    },
-    "channelPublicMetrics": {
-      "title": "Kanavan tilastot",
-      "playsToday": "Kuuntelut tänään",
-      "playsYesterday": "Kuuntelut eilen"
-    },
     "entityStats": {
       "followers_one": "Seuraaja",
       "followers_other": "Seuraajaa",
@@ -5275,9 +4455,6 @@
       "trackCount_one": "{{count}} kappale",
       "trackCount_other": "{{count}} kappaletta"
     },
-    "trackBodyFields": {
-      "info": "Tiedot"
-    },
     "appTopNavText": {
       "streamManager": "Striimin hallinta"
     },
@@ -5290,23 +4467,11 @@
     "venueDetailViewFields": {
       "capacity": "Kapasiteetti"
     },
-    "artistRepostsText": {
-      "reposts": "Uudelleenjaot"
-    },
     "recordedAtVenuePickerFields": {
       "noVenue": "Ei tapahtumapaikkaa"
     },
     "playHistoryDialogFields": {
       "playCountsOnTracksAre": "Kappaleiden soittomäärät eivät muutu."
-    },
-    "artistNewsText": {
-      "news": "Uutiset"
-    },
-    "duplicatesDialogFields": {
-      "theAudioFileOnDisk": "Levyllä olevaan äänitiedostoon ei koskettu."
-    },
-    "artistCreditsText": {
-      "credits": "Tekijät"
     },
     "publishToReleaseSectionFields": {
       "currentAudio": "Nykyinen ääni"
@@ -5320,9 +4485,6 @@
     "mapCommentFormText": {
       "saveComment": "Tallenna kommentti"
     },
-    "localPlaylistsSharedText": {
-      "unavailable": "Ei saatavilla"
-    },
     "legalDocShellText": {
       "helpCenter": "Ohjekeskus",
       "aboutAndLegal": "Tietoa ja ehdot"
@@ -5333,39 +4495,11 @@
     "directoryArtistCardGridText": {
       "live": "Suora"
     },
-    "channelPageBackdropText": {
-      "channelVideoBackdrop": "Kanavan videotausta"
-    },
-    "channelHeroBlockText": {
-      "channelNavigation": "Kanavan navigointi"
-    },
-    "channelCatalogSectionsText": {
-      "releases": "Julkaisut",
-      "loadingReleases": "Ladataan julkaisuja…",
-      "releasesLoadError": "Julkaisuja ei voitu ladata",
-      "tracksUnaffected": "Yllä olevat kappaleet toimivat normaalisti.",
-      "thisRelease": "tämä julkaisu"
-    },
     "channelTextOverlayViewText": {
       "channelTextOverlay": "Kanavan tekstipeite"
     },
-    "tuningSlidersText": {
-      "audioReactive": "Ääneen reagoiva"
-    },
-    "pageBackgroundFieldText": {
-      "pageBackground": "Sivun tausta"
-    },
-    "headerStyleTabsText": {
-      "headerStyle": "Ylätunnisteen tyyli"
-    },
     "channelBackdropCardText": {
       "channelNavigation": "Kanavan navigointi"
-    },
-    "artistStoreSectionText": {
-      "store": "Kauppa"
-    },
-    "artistSoundCloudTracksText": {
-      "onSoundcloud": "SoundCloudissa"
     },
     "discoWidgetManagerPanelFields": {
       "addALogoBlock": "Lisää logolohko"
@@ -5373,21 +4507,9 @@
     "directoryArtistsBrowserFields": {
       "allTypes": "Kaikki tyypit"
     },
-    "channelSetupDialogFields": {
-      "channelAppearance": "Kanavan ulkoasu"
-    },
     "commentItemLabels": {
       "deleteCommentByAuthordisplayname": "Poista kommentti: {{authorDisplayName}}",
       "reportTarget": "kommentti käyttäjältä {{authorDisplayName}}"
-    },
-    "channelStageTrackMetaLabels": {
-      "trackProgressRemainingLeft": "Kappaleen edistyminen, {{remaining}} jäljellä"
-    },
-    "savedLooksRowLabels": {
-      "deleteName": "Poista ”{{name}}”"
-    },
-    "artistBlockButtonLabels": {
-      "blockDisplayname": "Estetäänkö {{displayName}}?"
     },
     "broadcastControlsLabels": {
       "openLivePanelLabel": "Avaa livepaneeli — {{label}}"
@@ -5494,9 +4616,6 @@
     "chatNoticeText": {
       "subscribe": "Tilaa"
     },
-    "radioProgrammingGridLabels": {
-      "noLiveShowsBookedIn": "Ei varattuja livelähetyksiä seuraavan {{PROGRAMMING_DAYS}} päivän aikana."
-    },
     "skipToContentText": {
       "skipToContent": "Siirry sisältöön"
     },
@@ -5525,12 +4644,6 @@
       "legacy": "Vanha",
       "legacyOnly": "Vain vanhassa",
       "parityComment": "Vastaavuuden kommentti"
-    },
-    "channelBlockFrameText": {
-      "editing": "Muokataan"
-    },
-    "playerPanelText": {
-      "useALoopingVideoOr": "Käytä kanavan ylätunnisteen taustalla silmukkavideota tai still-kuvaa."
     },
     "searchResults": {
       "resultsFor": "Tulokset haulle ”{{query}}”",
@@ -5764,18 +4877,6 @@
       "sending": "Lähetetään…",
       "sendForReview": "Lähetä tarkistettavaksi"
     },
-    "googleDriveImportStates": {
-      "queueingImport": "Lisätään tuontia jonoon…",
-      "chooseFilesFromDrive": "Valitse tiedostot Drivesta"
-    },
-    "oAuthServiceCardStates": {
-      "disconnecting": "Katkaistaan yhteyttä…",
-      "disconnect": "Katkaise yhteys"
-    },
-    "spotifyCardStates": {
-      "linking": "Linkitetään…",
-      "linkProfile": "Linkitä profiili"
-    },
     "pluginStoreSharedStates": {
       "nothingInstalled": "Mitään ei ole asennettu",
       "allInstalled": "Kaikki asennettu"
@@ -5809,12 +4910,6 @@
     "channelChatPanelStates": {
       "joining": "Liitytään…",
       "joinChat": "Liity chattiin"
-    },
-    "channelDesignerStates": {
-      "saveLook": "Tallenna ulkoasu",
-      "saveLayout": "Tallenna asettelu",
-      "savingLook": "Tallennetaan ulkoasua…",
-      "savingLayout": "Tallennetaan asettelua…"
     },
     "channelElementEditorStates": {
       "hiddenFromYourPage": "Piilotettu sivultasi",
@@ -5860,35 +4955,11 @@
       "dropTraktorOrRekordboxPlaylist": "Pudota Traktor- tai Rekordbox-soittolista tähän",
       "dropNmlOrTxtTracklist": "Pudota .nml- tai .txt-kappalelista tähän"
     },
-    "artistBlockButtonStates": {
-      "unblock": "Poista esto",
-      "block": "Estä"
-    },
-    "artistMusicTabStates": {
-      "pauseFeaturedTrack": "Keskeytä nostettu kappale",
-      "playFeaturedTrack": "Toista nostettu kappale"
-    },
-    "artistProfileSectionsStates": {
-      "unblock": "Poista esto",
-      "block": "Estä"
-    },
-    "playerVisualizerControlsStates": {
-      "disableVisualizer": "Poista visualisoija käytöstä",
-      "enableVisualizer": "Ota visualisoija käyttöön"
-    },
-    "channelEditToolbarStates": {
-      "hideMenu": "Piilota valikko",
-      "layersMenu": "Tasovalikko"
-    },
     "channelListeningPartyBannerStates": {
       "listeningPartyLiveNow": "Kuuntelujuhla · nyt livenä",
       "listeningParty": "Kuuntelujuhla",
       "joinNow": "Liity nyt",
       "openParty": "Avaa juhla"
-    },
-    "radioProgrammingGridStates": {
-      "talkShow": "Puheohjelma",
-      "liveSet": "Live-setti"
     },
     "imageSlotPreviewDialogStates": {
       "removing": "Poistetaan…",
@@ -5985,20 +5056,6 @@
       "checkoutNotStripe": "Maksusivun osoite ei ollut Stripeltä",
       "takingYouToCheckout": "Siirrytään maksamaan…"
     },
-    "trackAccessGateStates": {
-      "subscribeInstead": "Tilaa sen sijaan",
-      "subscribeToListen": "Tilaa kuunnellaksesi",
-      "buyToListen": "Osta kuunnellaksesi",
-      "fanSubscribersOnly": "Vain fanitilaajat",
-      "buying": "Ostetaan…",
-      "buyThisTrack": "Osta tämä kappale"
-    },
-    "trackHeroStates": {
-      "writeAComment": "Kirjoita kommentti",
-      "writeATimedComment": "Kirjoita ajastettu kommentti",
-      "buying": "Ostetaan…",
-      "buyThisTrack": "Osta tämä kappale"
-    },
     "venueRegisterViewStates": {
       "submitting": "Lähetetään…",
       "submitForReview": "Lähetä tarkistettavaksi"
@@ -6031,10 +5088,6 @@
     "dmThreadMessagesStates": {
       "tryAgain": "Yritä uudelleen",
       "loadOlderMessages": "Lataa vanhempia viestejä"
-    },
-    "duplicatesDialogStates": {
-      "comparedAndDifferentTheseAre": "Verrattu ja erilaiset: nämä ovat eri äänitteitä tai versioita, eivät kaksoiskappaleita.",
-      "sameTitleArtistAndLength": "Sama nimi, artisti ja kesto. Vertaa tiedostojen sisältöä selvittääksesi, ovatko ne todella samat."
     },
     "materialGroupsFieldStates": {
       "noGroupsMatchThatSearch": "Haulla ei löydy ryhmiä.",
@@ -6243,31 +5296,9 @@
       "rotationUpdated": "Kierto päivitetty.",
       "you": "Sinä"
     },
-    "tuningSliders": {
-      "speed": "Nopeus",
-      "intensity": "Voimakkuus"
-    },
-    "artistStoreSectionStates": {
-      "payWhatYouWant": "maksa mitä haluat (ehdotus {{price}})",
-      "amountFor": "Summa euroina: {{name}}",
-      "buyNamed": "Osta: {{name}}",
-      "buy": "Osta",
-      "ownerPayoutsSetup": "Viimeistele maksuasetukset kohdassa Studio → Tulot, ennen kuin fanit voivat ostaa.",
-      "purchasesOpenSoon": "Ostot avautuvat, kun artisti on viimeistellyt maksuasetukset."
-    },
     "fanSubscriptionsBilling": {
       "opening": "Avataan…",
       "paymentMethodAndReceipts": "Maksutapa ja kuitit"
-    },
-    "localPlaylistsSharedStates": {
-      "fileMissing": "Alkuperäinen tiedosto puuttuu",
-      "notInLibrary": "Kappale ei ole enää kirjastossasi",
-      "title": "Nimi",
-      "artist": "Artisti",
-      "unknownArtist": "Tuntematon artisti",
-      "album": "Albumi",
-      "time": "Kesto",
-      "unavailableCount": "{{count}} ei saatavilla"
     },
     "meMentionsApi": {
       "couldNotLoad": "Mainintojen lataus epäonnistui",
@@ -6276,43 +5307,6 @@
       "enterUsername": "Anna Tahti-käyttäjänimi.",
       "couldNotMute": "Mykistys epäonnistui",
       "couldNotUnmute": "Mykistyksen poisto epäonnistui"
-    },
-    "hearthisCardStates": {
-      "libraryLoadFailed": "hearthis.at-kirjastosi lataus epäonnistui.",
-      "saved": "Tallennettu.",
-      "namePlaylistFirst": "Anna uudelle soittolistalle ensin nimi.",
-      "playlistNoImportId": "Luodulla soittolistalla ei ole tuontitunnusta.",
-      "choosePlaylistFirst": "Valitse tai luo ensin soittolista.",
-      "alreadyImportedOnce": "Jo tuotu - kunkin hearthis.at-kohteen voi tuoda vain kerran.",
-      "openTrack": "Avaa kappale",
-      "openFirstTrack": "Avaa ensimmäinen kappale",
-      "alreadyImportedCollection": "Jo tuotu - kaksoiskokoelmaa ei luotu.",
-      "collectionNoImportId": "Luodulla kokoelmalla ei ole tuontitunnusta.",
-      "collectionImportFailed": "Kokoelman tuonti epäonnistui.",
-      "configure": "Määritä",
-      "configured": "Määritetty",
-      "connectedAs": "Yhdistetty tilinä",
-      "addUsernameHint": "Lisää hearthis.at-käyttäjänimesi ladataksesi kirjastosi.",
-      "changeUsername": "Vaihda käyttäjänimi…",
-      "hearthisUsername": "hearthis.at-käyttäjänimi",
-      "saving": "Tallennetaan…",
-      "update": "Päivitä",
-      "connect": "Yhdistä",
-      "library": "hearthis.at-kirjasto",
-      "tracks": "Kappaleet",
-      "djSets": "DJ-setit",
-      "collections": "Kokoelmat",
-      "search": "Haku",
-      "searchHearthis": "Hae hearthis.atista",
-      "searchPlaceholder": "Hae tai liitä profiilin linkki tai @tunnus",
-      "searching": "Haetaan…",
-      "destinationPlaylist": "Kohdesoittolista",
-      "newPlaylistName": "Uuden soittolistan nimi",
-      "playlistName": "Soittolistan nimi",
-      "selectAll": "Valitse kaikki",
-      "importAsCollection": "Tuo kokoelmana",
-      "imported": "Tuotu",
-      "import": "Tuo"
     },
     "tracklistEditorText": {
       "divideEqually": "Jaa tasan",
@@ -6325,14 +5319,6 @@
     "trackAnalysisFields": {
       "key": "Sävellaji",
       "keyPlaceholder": "Am, F#m tai 8A"
-    },
-    "playlistImportText": {
-      "findMissingInFolder": "Etsi puuttuvat tiedostot kansiosta…",
-      "importPlaylist": "Tuo soittolista"
-    },
-    "channelEditToolbarText": {
-      "hintUnsaved": "Valitse lohko sivulta tai Tasoista ja muokkaa sen asetuksia. Asettelu tallentuu tähän selaimeen. · tallentamattomia muutoksia",
-      "hintSaved": "Valitse lohko sivulta tai Tasoista ja muokkaa sen asetuksia. Asettelu tallentuu tähän selaimeen. · tallennettu paikallisesti"
     },
     "jamViewText": {
       "controlGivenUnlocked": "Isäntä on antanut sinulle toiston hallinnan - kun pysäytät tai jatkat soitintasi, se tapahtuu kaikille.",
@@ -6353,9 +5339,6 @@
     "addToPlaylistDialogText": {
       "createAndAdd": "Luo ja lisää"
     },
-    "duplicatesDialogText": {
-      "compareFileContents": "Vertaa tiedostojen sisältöä"
-    },
     "writeTagsDialogText": {
       "writeToFiles": "Kirjoita tiedostoihin"
     },
@@ -6374,12 +5357,6 @@
     },
     "listeningPartyHeroText": {
       "ended": "Tämä kuuntelujuhla on päättynyt. Kiitos kuuntelusta."
-    },
-    "serverSetupHelpText": {
-      "registerAppAt": "Rekisteröi sovellus osoitteessa",
-      "setRedirectUrl": "Aseta sen uudelleenohjausosoitteeksi",
-      "notSwitchedOn": "{{name}} ei ole vielä käytössä Tahdissa, joten yhdistettävää ei ole. Tahti-tiimin on ensin rekisteröitävä Tahti {{name}}-sovellukseksi.",
-      "setEnv": "Aseta `{{prefix}}_CLIENT_ID` ja `{{prefix}}_CLIENT_SECRET` API:lle (`pnpm tahti-ops env set`) ja julkaise uudelleen."
     },
     "hearthisExportStates": {
       "installBefore": "Asenna hearthis.at-vientilaajennus (vaatii hearthis.at Premiumin) kohdassa",
@@ -6622,10 +5599,6 @@
       "couldNotLoadTags": "Tageja ei voitu ladata.",
       "couldNotSaveEdit": "Muokkausta ei voitu tallentaa."
     },
-    "oAuthServiceCardLeftovers": {
-      "importing": "Tuodaan…",
-      "importAll": "Tuo kaikki ({{count}})"
-    },
     "radioRowCardLeftovers": {
       "tryAgain": "Yritä uudelleen",
       "stationUnavailable": "Asema ei ole käytettävissä · {{reason}}"
@@ -6661,9 +5634,6 @@
       "star_other": "{{count}} tähteä",
       "andDuration": "ja (m:ss)",
       "length": "Pituus (m:ss)"
-    },
-    "channelViewLeftovers": {
-      "externalPlayer": "Ulkoinen soitin"
     },
     "playerStoreLeftovers": {
       "addedToQueue_one": "{{count}} kappale lisätty jonoon",
@@ -6704,14 +5674,6 @@
       "off": "Pois",
       "showingLastKnown": "Näytetään viimeisin tunnettu tila."
     },
-    "localPlaylistViewLeftovers": {
-      "couldNotLoadMore": "Lisää ei voitu ladata.",
-      "couldNotUndo": "Kumoaminen epäonnistui.",
-      "couldNotMove": "Siirto epäonnistui.",
-      "couldNotRemove": "Poisto epäonnistui.",
-      "couldNotPlay": "Toisto epäonnistui.",
-      "couldNotLinkFile": "Tiedostoa ei voitu linkittää."
-    },
     "sidebarQueuePanelLeftovers": {
       "queueEmpty": "Jono on tyhjä",
       "playToStart": "Toista kanavaa tai radiota aloittaaksesi kuuntelun",
@@ -6723,13 +5685,6 @@
     "soundShareLinksSectionLeftovers": {
       "couldNotLoadShareLinks": "Jakolinkkejä ei voitu ladata.",
       "never": "Ei koskaan"
-    },
-    "trackOrganizeDialogLeftovers": {
-      "couldNotLoadLabels": "Nimikkeitä ei voitu ladata.",
-      "couldNotSave": "Tallennus epäonnistui."
-    },
-    "backupRestoreDialogLeftovers": {
-      "couldNotRestore": "Palautus epäonnistui."
     },
     "localLibraryAnalysisLeftovers": {
       "couldNotAnalyze": "Analyysi epäonnistui.",
@@ -6748,9 +5703,6 @@
     "channelPlaylistBlockLeftovers": {
       "couldNotLoadPlaylist": "Tätä soittolistaa ei voitu ladata."
     },
-    "duplicatesDialogLeftovers": {
-      "couldNotCompare": "Tiedostoja ei voitu vertailla."
-    },
     "organizeFilesDialogLeftovers": {
       "couldNotPickFolder": "Kansiota ei voitu valita."
     },
@@ -6759,9 +5711,6 @@
     },
     "playlistExportDialogLeftovers": {
       "exportFailed": "Vienti epäonnistui."
-    },
-    "playlistImportDialogLeftovers": {
-      "importFailed": "Tuonti epäonnistui."
     },
     "playlistNameDialogLeftovers": {
       "couldNotSave": "Tallennus epäonnistui."
@@ -6971,28 +5920,6 @@
       "supportGoesStraightTo": "Tukesi menee suoraan artistille {{name}}. Tilauksen näkyminen täällä voi kestää hetken.",
       "pricePerMonth": "{{price}}/kk"
     },
-    "artistProfilePageBatch30": {
-      "couldNotLoadMentions": "Mainintoja ei voitu ladata: {{error}}",
-      "couldNotLoadGallery": "Galleriaa ei voitu ladata: {{error}}",
-      "fullLayoutEditingLivesOn": "Koko asettelun muokkaus (tasot, piilota/lisää, raahaus) tehdään",
-      "channelPage": "kanavasivulla",
-      "fullLayoutEditingEnd": ".",
-      "profilePicture": "Käyttäjän {{name}} profiilikuva",
-      "manageStream": "Hallinnoi lähetystä",
-      "following": "Seurattavat",
-      "followers": "Seuraajat",
-      "followsNoOne": "{{name}} ei seuraa vielä ketään",
-      "noFollowers": "Kukaan ei seuraa vielä käyttäjää {{name}}"
-    },
-    "trackHeroBatch30": {
-      "via": "lähde: {{provider}}",
-      "lossless": "häviötön",
-      "embedPlayerTitle": "{{title}} – {{provider}}-soitin",
-      "logInToComment": "Kirjaudu sisään kommentoidaksesi",
-      "logInToCommentAt": "Kirjaudu sisään kommentoidaksesi kohtaan {{time}}",
-      "playCount_one": "{{count}} toisto",
-      "playCount_other": "{{count}} toistoa"
-    },
     "trackEditorDialogBatch30": {
       "nothingNeededChanging": "Mitään ei tarvinnut muuttaa.",
       "updatedTracks_one": "Päivitettiin {{formattedCount}} kappale.",
@@ -7036,64 +5963,6 @@
       "deleteDescription_one": "“{{name}}” ja sen {{count}} rivi poistetaan. Kappaleet säilyvät kirjastossasi.",
       "deleteDescription_other": "“{{name}}” ja sen {{count}} riviä poistetaan. Kappaleet säilyvät kirjastossasi.",
       "couldNotDelete": "Soittolistaa ei voitu poistaa."
-    },
-    "duplicatesDialogBatch30": {
-      "identicalFiles": "Identtiset tiedostot ({{count}})",
-      "sameNameDifferentFiles": "Sama nimi, eri tiedostot ({{count}})",
-      "possiblySameTrack": "Mahdollisesti sama kappale ({{count}})",
-      "byteForByteHint": "Tavu tavulta samat kopiot. Pidä yksi ja poista halutessasi muut kirjastosta.",
-      "couldNotLookForDuplicates": "Kaksoiskappaleita ei voitu etsiä.",
-      "comparisonStopped": "Vertailu pysäytetty.",
-      "comparedFiles_one": "Verrattu {{n}} tiedosto.",
-      "comparedFiles_other": "Verrattu {{n}} tiedostoa.",
-      "comparedFilesUpToDate_one": "Verrattu {{n}} tiedosto ({{current}} jo ajan tasalla).",
-      "comparedFilesUpToDate_other": "Verrattu {{n}} tiedostoa ({{current}} jo ajan tasalla).",
-      "filesCouldNotBeRead_one": "{{count}} tiedosto jäi lukematta.",
-      "filesCouldNotBeRead_other": "{{count}} tiedostoa jäi lukematta.",
-      "keptAndMerged_one": "“{{title}}” säilytetty ja siihen yhdistetty {{n}} kopio.",
-      "keptAndMerged_other": "“{{title}}” säilytetty ja siihen yhdistetty {{n}} kopiota.",
-      "mergeCarriedOver": "Arviot, tagit, soittokerrat ja soittolistarivit siirrettiin. Yhteenkään äänitiedostoon ei koskettu.",
-      "couldNotMerge": "Kappaleita ei voitu yhdistää.",
-      "couldNotRemove": "Kappaletta ei voitu poistaa.",
-      "comparingProgress": "Verrataan {{done}}/{{total}}…",
-      "starting": "Aloitetaan…",
-      "couldNotOpenFolder": "Kansiota ei voitu avata.",
-      "mergeDescription_one": "“{{title}}” saa parhaan arvion, värimerkinnän, kaikki tagit, yhteenlasketut soittokerrat ja {{count}} muun kopion paikat soittolistoilla. Kopio poistetaan sitten kirjastosta. Levyllä oleviin äänitiedostoihin ei kosketa.",
-      "mergeDescription_other": "“{{title}}” saa parhaan arvion, värimerkinnän, kaikki tagit, yhteenlasketut soittokerrat ja {{count}} muun kopion paikat soittolistoilla. Kopiot poistetaan sitten kirjastosta. Levyllä oleviin äänitiedostoihin ei kosketa.",
-      "removeDescription": "“{{title}}” poistetaan vain Tahti-kirjastostasi. Levyllä olevaan äänitiedostoon ei kosketa."
-    },
-    "trackOrganizeDialogBatch30": {
-      "colorRed": "punainen",
-      "colorOrange": "oranssi",
-      "colorYellow": "keltainen",
-      "colorGreen": "vihreä",
-      "colorBlue": "sininen",
-      "colorPurple": "violetti",
-      "colorGray": "harmaa",
-      "couldNotUndo": "Kumoaminen epäonnistui.",
-      "taggedTracks_one": "Tunniste “{{tag}}” lisätty {{n}} kappaleeseen.",
-      "taggedTracks_other": "Tunniste “{{tag}}” lisätty {{n}} kappaleeseen.",
-      "description_one": "{{n}} kappale. Arviot, merkinnät ja tunnisteet pysyvät kirjastossasi eivätkä koskaan muuta äänitiedostoja.",
-      "description_other": "{{n}} kappaletta. Arviot, merkinnät ja tunnisteet pysyvät kirjastossasi eivätkä koskaan muuta äänitiedostoja.",
-      "rating": "Arvio",
-      "ratingMixed": "Arvio (vaihtelee)",
-      "stars_one": "{{count}} tähti",
-      "stars_other": "{{count}} tähteä",
-      "ratedTracks_one": "{{n}} kappale arvioitu {{stars}}/5.",
-      "ratedTracks_other": "{{n}} kappaletta arvioitu {{stars}}/5.",
-      "clearedRating_one": "Arvio poistettu {{n}} kappaleelta.",
-      "clearedRating_other": "Arvio poistettu {{n}} kappaleelta.",
-      "colorLabel": "Värimerkintä",
-      "colorLabelMixed": "Värimerkintä (vaihtelee)",
-      "labeledTracks_one": "{{n}} kappale merkitty: {{color}}.",
-      "labeledTracks_other": "{{n}} kappaletta merkitty: {{color}}.",
-      "removedLabel_one": "Merkintä poistettu {{n}} kappaleelta.",
-      "removedLabel_other": "Merkintä poistettu {{n}} kappaleelta.",
-      "noTags_one": "Tällä kappaleella ei ole tunnisteita.",
-      "noTags_other": "Näillä kappaleilla ei ole tunnisteita.",
-      "removedTag_one": "“{{tag}}” poistettu {{n}} kappaleelta.",
-      "removedTag_other": "“{{tag}}” poistettu {{n}} kappaleelta.",
-      "add": "Lisää"
     },
     "stashFilesPanelBatch30": {
       "permanent": "Pysyvä",
@@ -7168,58 +6037,11 @@
       "emptyInstalled": "Mitään ei ole vielä asennettu – katso Saatavilla alta.",
       "emptyAvailable": "Kaikki täällä on jo asennettu."
     },
-    "slideshowControlsBatch31": {
-      "singleImagePreview": "Yhden kuvan esikatselu",
-      "slideshowImages_one": "Diaesitys · {{count}} kuva",
-      "slideshowImages_other": "Diaesitys · {{count}} kuvaa",
-      "previewImageN": "Esikatsele diaesityksen kuvaa {{n}}",
-      "browseImages": "Selaa kuvia"
-    },
     "jamViewBatch31": {
       "invalidLink": "Tämä Jam-linkki on virheellinen tai Jam on päättynyt.",
       "notOpenJam": "Koodilla ei löydy avointa Jamia. Tarkista linkki tai palaa Kuuntele-sivulle.",
       "documentTitle": "Jam: {{name}} · Tahti",
       "live": "Suora"
-    },
-    "playlistViewBatch31": {
-      "noLongerExists": "Tätä soittolistaa ei ole enää olemassa.",
-      "couldNotLoad": "Soittolistaa ei voitu ladata.",
-      "undoMove_one": "siirto",
-      "undoMove_other": "{{count}} kohteen siirto",
-      "undoRemoval_one": "poisto",
-      "undoRemoval_other": "{{count}} kohteen poisto",
-      "removedEntries_one": "Soittolistasta poistettiin {{count}} kohde.",
-      "removedEntries_other": "Soittolistasta poistettiin {{count}} kohdetta.",
-      "entriesNoun": "kohdetta",
-      "deleteDescription_one": "“{{name}}” ja sen {{count}} kohde poistetaan. Kappaleet jäävät kirjastoosi.",
-      "deleteDescription_other": "“{{name}}” ja sen {{count}} kohdetta poistetaan. Kappaleet jäävät kirjastoosi.",
-      "fallbackName": "soittolista",
-      "couldNotDelete": "Soittolistaa ei voitu poistaa."
-    },
-    "playlistImportDialogBatch31": {
-      "statusLinked": "Kirjastossa",
-      "statusNeedsImport": "Ei vielä kirjastossa",
-      "statusMissing": "Tiedostoa ei löydy",
-      "statusUnsupported": "Muoto ei ole tuettu",
-      "statusRemote": "Stream-osoite",
-      "summaryLinked": "{{linked}}/{{total}} jo kirjastossasi",
-      "summaryNeedsImport": "{{n}} tuomatta",
-      "summaryMissing": "{{n}} ei löydy",
-      "summaryUnsupported": "{{n}} ei tuettu",
-      "summaryRemote_one": "{{count}} stream-osoite",
-      "summaryRemote_other": "{{count}} stream-osoitetta",
-      "couldNotSearchFolder": "Kansiosta ei voitu hakea.",
-      "filesAdded_one": "{{count}} tiedosto lisättiin kirjastoosi",
-      "filesAdded_other": "{{count}} tiedostoa lisättiin kirjastoosi",
-      "entriesUnavailable_one": "{{count}} kohde ei ole saatavilla, ja se yhdistyy, kun tiedosto on kirjastossasi",
-      "entriesUnavailable_other": "{{count}} kohdetta ei ole saatavilla, ja ne yhdistyvät, kun tiedostot ovat kirjastossasi",
-      "importedToast_one": "Tuotiin ”{{name}}”, jossa on {{count}} kohde.",
-      "importedToast_other": "Tuotiin ”{{name}}”, jossa on {{count}} kohdetta.",
-      "alsoAddFiles_one": "Lisää myös {{count}} tiedosto, joka ei ole vielä kirjastossasi",
-      "alsoAddFiles_other": "Lisää myös {{count}} tiedostoa, jotka eivät ole vielä kirjastossasi",
-      "searchingFolder": "Haetaan kansiosta {{path}}",
-      "matchesHint": "Etsii ensin kansiopolun ja sitten yksilöllisen tiedostonimen perusteella.",
-      "andMore": "…ja {{n}} muuta."
     },
     "playHistoryDialogBatch31": {
       "couldNotLoadHistory": "Historiaa ei voitu ladata.",
@@ -7297,34 +6119,6 @@
       "removeName": "Poista {{name}}",
       "sectionsUnder": "Osiot kohdassa {{name}}"
     },
-    "backupRestoreDialogBatch32": {
-      "couldNotChooseFolder": "Kansiota ei voitu valita.",
-      "restored": "Palautettiin {{tracks}} ja {{playlists}}.",
-      "trackCount_one": "{{formatted}} kappale",
-      "trackCount_other": "{{formatted}} kappaletta",
-      "playlistCount_one": "{{formatted}} soittolista",
-      "playlistCount_other": "{{formatted}} soittolistaa",
-      "editCount_one": "{{formatted}} käsin muokattu tagi",
-      "editCount_other": "{{formatted}} käsin muokattua tagia",
-      "filesNotFound_one": "{{formatted}} tiedostoa ei löytynyt",
-      "filesNotFound_other": "{{formatted}} tiedostoa ei löytynyt",
-      "couldNotBeRead_one": "{{formatted}} tiedostoa ei voitu lukea",
-      "couldNotBeRead_other": "{{formatted}} tiedostoa ei voitu lukea",
-      "playlistsRenamed_one": "{{formatted}} soittolista nimettiin uudelleen, koska nimi oli varattu",
-      "playlistsRenamed_other": "{{formatted}} soittolistaa nimettiin uudelleen, koska nimi oli varattu",
-      "backupSummary": "Varmuuskopio {{date}} UTC: {{tracks}}, {{playlists}}, {{edits}}.",
-      "filesFound": "{{found}}/{{total}} tiedostoa löytyi.",
-      "filesFoundSomeMissing": "{{found}}/{{total}} tiedostoa löytyi; {{missing}} puuttuu (ne ohitetaan).",
-      "notFoundPrefix": "Ei löytynyt:",
-      "notFoundExamples": "Ei löytynyt, esimerkiksi:",
-      "restore": "Palauta"
-    },
-    "moderateChannelViewBatch33": {
-      "documentTitle": "{{name}}: chatin moderointi · Tahti",
-      "notAModerator": "@{{username}} ei ole tämän kanavan chatin moderaattori. Kanavan omistaja lisää moderaattorit kohdassa Studio → Fanit.",
-      "chatTitle": "{{name}}: chatti",
-      "youModerate": "Moderoit tätä chattia kanavalle {{name}}. Voit poistaa viestejä ja estää ihmisiä kirjoittamasta."
-    },
     "emailChangeViewBatch33": {
       "noToken": "Linkistä puuttuu tunniste. Avaa linkki sähköpostista uudelleen.",
       "linksExpire": "Linkit toimivat kerran ja vanhenevat 24 tunnissa. Pyydä uusi kohdassa Asetukset → Tietoturva."
@@ -7355,13 +6149,6 @@
       "documentDescription": "Kuuntele kokoelmaa {{name}} ({{artist}}) Tahdissa.",
       "by": "tekijä",
       "collaborative": "(yhteinen)"
-    },
-    "soulseekAddonCardBatch33": {
-      "author": "Työpöytälisäosa",
-      "description": "Hae ja lataa Soulseekista paikalliseen kirjastoosi. Vaatii Tahti Playerin työpöytäversion, sillä selain ei osaa Soulseek-protokollaa.",
-      "categoryDesktop": "Työpöytä",
-      "categoryLibrary": "Kirjasto",
-      "configure": "Määritä"
     },
     "manageDialogBatch33": {
       "invalidJson": "Virheellinen JSON."
@@ -7499,27 +6286,6 @@
     "messagesApiBatch34": {
       "recipientUnavailable": "Tämä tili ei ole enää käytettävissä"
     },
-    "slideshowOptionsBatch34": {
-      "fade": "Häivytys",
-      "zoom": "Zoomaus",
-      "pan": "Panorointi",
-      "blurCrossfade": "Sumea ristihäivytys",
-      "particleDissolve": "Partikkelihajotus",
-      "glitchWipe": "Häiriöpyyhkäisy",
-      "cubeFlip": "Kuutiokäännös",
-      "liquidDistortion": "Nestemäinen vääristymä"
-    },
-    "previewTracksPlaceholderBatch34": {
-      "latestRelease": "Uusin julkaisu",
-      "liveSession": "Livesessio",
-      "featuredTrack": "Nostettu kappale",
-      "aboutName": "Tietoa: {{name}}",
-      "bioPlaceholder": "Artistiesittelysi näkyy tässä vierailijoille."
-    },
-    "channelVizPackPickerBatch34": {
-      "noPack": "Ei pakettia",
-      "noPackDescription": "Käytä yllä valittua visualisoinnin esiasetusta."
-    },
     "writeTagsDialogBatch34": {
       "failedNote": "{{n}} epäonnistui ({{reason}})",
       "skippedNote": "{{n}} ohitettu",
@@ -7558,58 +6324,6 @@
       "addDescription": "Tämä lisää soittolistan \"{{name}}\" kappaleet nykyiseen rotaatioon.",
       "addDescriptionUnnamed": "Tämä lisää tämän soittolistan kappaleet nykyiseen rotaatioon."
     },
-    "spotifyCardBatch34": {
-      "loadFailed": "Spotify-profiiliasi ei voitu ladata.",
-      "linked": "Linkitetty",
-      "linkedName": "Linkitetty: {{name}}"
-    },
-    "oAuthServiceCardBatch34": {
-      "bandcampLoadFailed": "Bandcamp-julkaisujasi ei voitu ladata.",
-      "soundcloudLoadFailed": "SoundCloud-kappaleitasi ei voitu ladata.",
-      "importedItems_one": "Tuotiin {{count}} kohde.",
-      "importedItems_other": "Tuotiin {{count}} kohdetta.",
-      "queuedAll_one": "{{count}} SoundCloud-kappale lisätty tuontijonoon. Seuraa etenemistä kohdassa Studio → Lataa.",
-      "queuedAll_other": "Kaikki {{count}} SoundCloud-kappaletta lisätty tuontijonoon. Seuraa etenemistä kohdassa Studio → Lataa.",
-      "queuedImport": "Tuonti lisätty jonoon ({{count}}). Seuraa etenemistä kohdassa Studio → Lataa.",
-      "connected": "Yhdistetty.",
-      "connectedAs": "Yhdistetty käyttäjänä {{username}}.",
-      "mixcloudHint": "Lähettääksesi miksauksen Mixcloudiin avaa kappaleen muokkausikkuna (✎ kappaleessa) ja käytä sen Vienti-välilehteä.",
-      "bandcampImportUnavailable": "Katalogin tuonti ei ole vielä käytettävissä Bandcampille.",
-      "trackCount_one": "{{count}} kappale",
-      "trackCount_other": "{{count}} kappaletta",
-      "connectName": "Yhdistä {{name}}"
-    },
-    "hearthisCardBatch34": {
-      "createdPlaylist": "Soittolista ”{{name}}” luotu.",
-      "removedPlaylist": "”{{name}}” poistettu.",
-      "importStarted_one": "Tuonti aloitettu, {{count}} kohde…",
-      "importStarted_other": "Tuonti aloitettu, {{count}} kohdetta…",
-      "importedWithFailures": "Tuotiin {{imported}}; {{failed}} ei voitu tuoda.",
-      "importedCoversFailed": "Tuotiin {{items}}; {{covers}} ei voitu tallentaa.",
-      "importCompleted": "Tuonti valmis — {{items}} lisätty soittolistaan.",
-      "itemCount_one": "{{count}} kohde",
-      "itemCount_other": "{{count}} kohdetta",
-      "coverCount_one": "{{count}} kansikuvaa",
-      "coverCount_other": "{{count}} kansikuvaa",
-      "importFailed": "hearthis.at-tuonti epäonnistui.",
-      "importStartedNamed": "Tuonti aloitettu: ”{{name}}”…",
-      "createdWithFailures": "Luotiin ”{{name}}”, {{imported}} kohdetta; {{failed}} epäonnistui.",
-      "createdCoversFailed": "Luotiin ”{{name}}”, {{imported}} kohdetta; {{covers}} ei voitu tallentaa.",
-      "createdCompleted": "Tuonti valmis — luotiin ”{{name}}”, {{items}}.",
-      "importSelected": "Tuo valitut ({{count}})",
-      "importCoverArt": "Tuo kansikuvat",
-      "selectItem": "Valitse {{title}}",
-      "importAsCollectionNamed": "Tuo {{title}} kokoelmana",
-      "preview": "Esikuuntele",
-      "queueTrack": "Lisää jonoon: {{title}}",
-      "noTracksFound": "Tältä profiililta ei löytynyt kappaleita.",
-      "noSetsFound": "Tältä profiililta ei löytynyt settejä.",
-      "premiumNote": "Omien kappaleiden vienti hearthis.at-palveluun vaatii hearthis.at Premium -tilin — tuonti hearthis.atista toimii millä tahansa tilillä."
-    },
-    "googleDriveImportBatch34": {
-      "openFailed": "Google Drivea ei voitu avata.",
-      "opening": "Avataan Google Drivea…"
-    },
     "suggestStationFormBatch34": {
       "thanks": "Kiitos — lähetetty Tahti-tiimin arvioitavaksi."
     },
@@ -7633,9 +6347,6 @@
       "partial": "Osittainen",
       "linkOut": "Avautuu tahti.liveen",
       "mockOnly": "Vain esikatselu"
-    },
-    "channelVizPackLabelBatch35": {
-      "thisShowUses": "Tämä lähetys käyttää visualisointia {{pack}}"
     },
     "collectionContributionBatch35": {
       "addedByUser": "Lisännyt @{{username}}",
@@ -7849,10 +6560,6 @@
       "loadFailed": "Linkitettyjä kirjautumisia ei voitu ladata.",
       "errorEmailRequired": "Facebook ei jakanut sähköpostiosoitetta. Salli sähköpostin käyttö, kun kirjaudut Facebookilla, tai rekisteröidy sähköpostilla."
     },
-    "channelStageTrackMetaBatch36": {
-      "upNext": "Seuraavaksi:",
-      "remainingLeft": "{{remaining}} jäljellä"
-    },
     "radioBookedShowsPanelBatch36": {
       "tomorrow": "Huomenna"
     },
@@ -7932,9 +6639,6 @@
       "chooseTrack": "Valitse",
       "chooseTrackAria": "Valitse {{title}} ({{artistName}})"
     },
-    "uxFollowupsStudio": {
-      "designMoreOptions": "Tallenna esiasetukseksi tai palauta"
-    },
     "imageCropStringsBatch42": {
       "title": "Rajaa kuva",
       "description": "Piirrä kuvaan alue, joka näkyy. Vedä kahvoista muuttaaksesi kokoa ja alueen sisältä siirtääksesi sitä. Nuolinäppäimet siirtävät, Shift ja nuolet muuttavat kokoa, + ja - zoomaavat.",
@@ -7944,16 +6648,6 @@
       "reset": "Palauta",
       "cancel": "Peruuta",
       "confirm": "Käytä kuvaa"
-    },
-    "videoEffects": {
-      "label": "Videotehoste",
-      "description": "Piirretään kanavasivusi taustavideon päälle. Seuraa musiikkia, kun äänireaktio on päällä.",
-      "none": "Ei mitään",
-      "chromaDrift": "Värisiirtymä",
-      "kaleidoscope": "Kaleidoskooppi",
-      "mosaic": "Mosaiikki",
-      "edgeGlow": "Hehkuvat reunat",
-      "liquid": "Neste"
     },
     "resendVerification": {
       "resend": "Lähetä vahvistusviesti uudelleen",

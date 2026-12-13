@@ -151,7 +151,7 @@ function ProgrammingWeek({
   reloadKey: number;
   onBook?: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const [state, setState] = useState<
     | { status: 'loading' }
     | { status: 'error' }
@@ -186,7 +186,7 @@ function ProgrammingWeek({
   if (state.status === 'loading') {
     return (
       <p className="text-foreground-secondary text-sm" role="status">
-        {t('radioProgrammingGrid.loadingThisWeekAposS')}
+        {t('channel:radioProgrammingGrid.loadingThisWeekAposS')}
       </p>
     );
   }
@@ -196,7 +196,7 @@ function ProgrammingWeek({
   if (state.days.length === 0) {
     return (
       <PageEmpty
-        title={t('radioProgrammingGridLabels.noLiveShowsBookedIn', {
+        title={t('channel:radioProgrammingGridLabels.noLiveShowsBookedIn', {
           PROGRAMMING_DAYS,
         })}
         action={
@@ -246,12 +246,12 @@ function ProgrammingWeek({
                   <span className="text-foreground-secondary text-xs">
                     {slot.note ||
                       (slot.showType === 'TALK'
-                        ? t('radioProgrammingGridStates.talkShow')
-                        : t('radioProgrammingGridStates.liveSet'))}
+                        ? t('channel:radioProgrammingGridStates.talkShow')
+                        : t('channel:radioProgrammingGridStates.liveSet'))}
                   </span>
                   {onAir ? (
                     <Badge variant="pill" color="red">
-                      {t('radioProgrammingGrid.onAir')}
+                      {t('channel:radioProgrammingGrid.onAir')}
                     </Badge>
                   ) : null}
                 </li>

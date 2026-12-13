@@ -20,6 +20,7 @@ import {
 
 import {
   loadAdminNamespace,
+  loadChannelNamespace,
   loadDiscoverNamespace,
   loadGovernanceNamespace,
   loadLibraryNamespace,
@@ -111,6 +112,7 @@ const preview: Preview = {
       await loadGovernanceNamespace();
       await loadSettingsNamespace();
       await loadLibraryNamespace();
+      await loadChannelNamespace();
       return {};
     },
   ],

@@ -28,7 +28,7 @@ type Load =
  * after, as its owner or as one of its moderators. A moderator needs no
  * channel of their own to get here, and can step down from the role. */
 export function ModerateChannelView({ slug }: { slug: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const user = useAuthStore((s) => s.user);
   const hydrated = useAuthStore((s) => s.hydrated);
   const openAuth = useAuthModalStore((s) => s.open);
@@ -57,7 +57,7 @@ export function ModerateChannelView({ slug }: { slug: string }) {
       setLoad({ state: 'ready', channel });
       if (channel) {
         syncDocumentMetadata(window.location.pathname, {
-          title: i18n.t('web:moderateChannelViewBatch33.documentTitle', {
+          title: i18n.t('channel:moderateChannelViewBatch33.documentTitle', {
             name: channel.displayName,
           }),
         });
@@ -103,7 +103,7 @@ export function ModerateChannelView({ slug }: { slug: string }) {
       <EmptyState
         icon={<ShieldOff size={40} className="opacity-40" />}
         title={t('empties.youDonTModerateThisChannel')}
-        description={t('moderateChannelViewBatch33.notAModerator', {
+        description={t('channel:moderateChannelViewBatch33.notAModerator', {
           username: user.username,
         })}
         action={
@@ -123,7 +123,7 @@ export function ModerateChannelView({ slug }: { slug: string }) {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <ViewShell
-        title={t('moderateChannelViewBatch33.chatTitle', {
+        title={t('channel:moderateChannelViewBatch33.chatTitle', {
           name: channel.displayName,
         })}
         classes={{ root: 'px-0 pt-0' }}
@@ -133,7 +133,7 @@ export function ModerateChannelView({ slug }: { slug: string }) {
             <p className="text-foreground-secondary text-sm">
               {channel.isOwner
                 ? i18n.t('web:batch52.yourChannelModerators')
-                : t('moderateChannelViewBatch33.youModerate', {
+                : t('channel:moderateChannelViewBatch33.youModerate', {
                     name: channel.displayName,
                   })}
             </p>
@@ -171,9 +171,11 @@ export function ModerateChannelView({ slug }: { slug: string }) {
       </ViewShell>
       <ConfirmDialog
         isOpen={confirmLeave}
-        title={t('moderateChannel.stopTitle', { name: channel.displayName })}
-        description={t('moderateChannel.stopDescription')}
-        confirmLabel={t('moderateChannel.stopConfirm')}
+        title={t('channel:moderateChannel.stopTitle', {
+          name: channel.displayName,
+        })}
+        description={t('channel:moderateChannel.stopDescription')}
+        confirmLabel={t('channel:moderateChannel.stopConfirm')}
         destructive
         onCancel={() => setConfirmLeave(false)}
         onConfirm={() => {

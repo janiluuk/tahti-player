@@ -3,6 +3,7 @@ import { initReactI18next } from 'react-i18next';
 
 import {
   ADMIN_NAMESPACE,
+  CHANNEL_NAMESPACE,
   DISCOVER_NAMESPACE,
   GOVERNANCE_NAMESPACE,
   lazyLocaleBackend,
@@ -82,6 +83,10 @@ export function loadSettingsNamespace(): Promise<void> {
 
 export function loadLibraryNamespace(): Promise<void> {
   return i18n.loadNamespaces(LIBRARY_NAMESPACE);
+}
+
+export function loadChannelNamespace(): Promise<void> {
+  return i18n.loadNamespaces(CHANNEL_NAMESPACE);
 }
 
 export default i18n;

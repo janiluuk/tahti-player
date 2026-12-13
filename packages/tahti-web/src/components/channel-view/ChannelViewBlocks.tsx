@@ -72,7 +72,7 @@ function ChannelTrackRows({
   const pinnedNote = useCallback(
     (item: TahtiPlayable) =>
       pinnedIds.has(item.id) ? (
-        <Eyebrow tone="muted">{i18n.t('web:channelBlocks.pinned')}</Eyebrow>
+        <Eyebrow tone="muted">{i18n.t('channel:channelBlocks.pinned')}</Eyebrow>
       ) : null,
     [pinnedIds],
   );
@@ -106,14 +106,14 @@ export function ChannelEmbedsSection({
     <ProfileSection
       id="channel-block-embeds"
       className="gap-3"
-      title={i18n.t('web:channelBlocks.embeds')}
+      title={i18n.t('channel:channelBlocks.embeds')}
       data-testid="channel-embeds"
     >
       <ChannelTrackRows
         items={embeds}
         pinnedPlayables={pinnedPlayables}
         getTrackMeta={getTrackMeta}
-        emptyMessage={i18n.t('web:channelBlocks.embedsEmpty')}
+        emptyMessage={i18n.t('channel:channelBlocks.embedsEmpty')}
       />
     </ProfileSection>
   );
@@ -135,11 +135,13 @@ function ChannelSoundSections({ ctx }: { ctx: ChannelBlockRenderContext }) {
       <ProfileSection
         id="channel-block-sound"
         className="gap-3"
-        title={ctx.editing ? undefined : i18n.t('web:channelBlocks.tracks')}
+        title={ctx.editing ? undefined : i18n.t('channel:channelBlocks.tracks')}
         status={ctx.sectionStatus.sounds}
-        loadingLabel={i18n.t('web:channelBlocks.loadingTracks')}
-        errorTitle={i18n.t('web:channelBlocks.tracksErrorTitle')}
-        errorDescription={i18n.t('web:channelBlocks.tracksErrorDescription')}
+        loadingLabel={i18n.t('channel:channelBlocks.loadingTracks')}
+        errorTitle={i18n.t('channel:channelBlocks.tracksErrorTitle')}
+        errorDescription={i18n.t(
+          'channel:channelBlocks.tracksErrorDescription',
+        )}
         onRetry={() => ctx.onRetrySection('sounds')}
         empty={
           tracks.length > 0
@@ -148,15 +150,15 @@ function ChannelSoundSections({ ctx }: { ctx: ChannelBlockRenderContext }) {
               ? null
               : embeds.length > 0
                 ? {
-                    title: i18n.t('web:channelBlocks.noTracksHosted'),
+                    title: i18n.t('channel:channelBlocks.noTracksHosted'),
                     description: i18n.t(
-                      'web:channelBlocks.noTracksHostedDescription',
+                      'channel:channelBlocks.noTracksHostedDescription',
                     ),
                   }
                 : {
-                    title: i18n.t('web:channelBlocks.noPublicTracks'),
+                    title: i18n.t('channel:channelBlocks.noPublicTracks'),
                     description: i18n.t(
-                      'web:channelBlocks.noPublicTracksDescription',
+                      'channel:channelBlocks.noPublicTracksDescription',
                     ),
                   }
         }
@@ -165,21 +167,21 @@ function ChannelSoundSections({ ctx }: { ctx: ChannelBlockRenderContext }) {
           items={tracks}
           pinnedPlayables={ctx.pinnedPlayables}
           getTrackMeta={ctx.getTrackMeta}
-          emptyMessage={i18n.t('web:channelBlocks.noPublicTracksEmpty')}
+          emptyMessage={i18n.t('channel:channelBlocks.noPublicTracksEmpty')}
         />
       </ProfileSection>
       {djSets.length > 0 ? (
         <ProfileSection
           id="channel-block-dj-sets"
           className="gap-3"
-          title={i18n.t('web:channelBlocks.djSets')}
+          title={i18n.t('channel:channelBlocks.djSets')}
           data-testid="channel-dj-sets"
         >
           <ChannelTrackRows
             items={djSets}
             pinnedPlayables={ctx.pinnedPlayables}
             getTrackMeta={ctx.getTrackMeta}
-            emptyMessage={i18n.t('web:channelBlocks.noPublicTracksEmpty')}
+            emptyMessage={i18n.t('channel:channelBlocks.noPublicTracksEmpty')}
           />
         </ProfileSection>
       ) : null}
@@ -227,14 +229,14 @@ export function renderChannelBlock(
           />
           <div className="min-w-0 flex-1">
             <div className="text-sm font-bold tracking-tight">
-              {i18n.t('web:channelBlocks.navigation')}
+              {i18n.t('channel:channelBlocks.navigation')}
             </div>
             <p className="text-foreground-secondary text-xs">
               {navTabCount >= 2
-                ? i18n.t('web:channelBlocks.navigationTabs', {
+                ? i18n.t('channel:channelBlocks.navigationTabs', {
                     count: navTabCount,
                   })
-                : i18n.t('web:channelBlocks.navigationOff')}
+                : i18n.t('channel:channelBlocks.navigationOff')}
             </p>
           </div>
         </section>
@@ -257,14 +259,14 @@ export function renderChannelBlock(
           className={`px-4 py-3 ${editing ? '' : 'border-border rounded-lg border'}`}
         >
           <h2 className="text-sm font-bold tracking-tight">
-            {i18n.t('web:channelBlocks.links')}
+            {i18n.t('channel:channelBlocks.links')}
           </h2>
           {links.length === 0 ? (
             <PageEmpty
               title={
                 editing
-                  ? i18n.t('web:channelBlocks.linksEmptyEditing')
-                  : i18n.t('web:channelBlocks.linksEmpty')
+                  ? i18n.t('channel:channelBlocks.linksEmptyEditing')
+                  : i18n.t('channel:channelBlocks.linksEmpty')
               }
             />
           ) : (
@@ -311,12 +313,12 @@ export function renderChannelBlock(
         >
           <h2 className="flex items-center gap-2 text-sm font-bold tracking-tight">
             <CalendarClockIcon size={16} aria-hidden />
-            {i18n.t('web:channelBlocks.programming')}
+            {i18n.t('channel:channelBlocks.programming')}
           </h2>
           {nextAt || channel.nextBroadcastNote ? (
             <p className="text-foreground-secondary text-sm">
               {nextAt
-                ? i18n.t('web:channelBlocks.nextUp', {
+                ? i18n.t('channel:channelBlocks.nextUp', {
                     when: `${nextAt.toLocaleDateString(dateLocaleTag(), {
                       weekday: 'short',
                       month: 'short',
@@ -333,7 +335,7 @@ export function renderChannelBlock(
             </p>
           ) : (
             <PageEmpty
-              title={i18n.t('web:channelBlocks.noBroadcastScheduled')}
+              title={i18n.t('channel:channelBlocks.noBroadcastScheduled')}
             />
           )}
           {slug === TAHTI_RADIO_SLUG ? <RadioProgrammingGrid /> : null}
@@ -341,7 +343,7 @@ export function renderChannelBlock(
             to="/schedule"
             className="text-sm underline-offset-2 hover:underline"
           >
-            {i18n.t('web:channelBlocks.viewFullSchedule')}
+            {i18n.t('channel:channelBlocks.viewFullSchedule')}
           </Link>
         </section>
       );
@@ -353,13 +355,15 @@ export function renderChannelBlock(
             className={`flex flex-col gap-2 px-4 py-3 ${editing ? '' : 'border-border rounded-lg border'}`}
           >
             <h2 className="text-sm font-bold tracking-tight">
-              {i18n.t('web:channelBlocks.liveShows')}
+              {i18n.t('channel:channelBlocks.liveShows')}
             </h2>
             {ctx.sectionStatus.shows === 'loading' ? (
-              <PageLoading label={i18n.t('web:channelBlocks.loadingShows')} />
+              <PageLoading
+                label={i18n.t('channel:channelBlocks.loadingShows')}
+              />
             ) : (
               <PageError
-                title={i18n.t('web:channelBlocks.showsError')}
+                title={i18n.t('channel:channelBlocks.showsError')}
                 onRetry={() => ctx.onRetrySection('shows')}
               />
             )}
@@ -376,14 +380,14 @@ export function renderChannelBlock(
             className={`flex flex-col gap-2 px-4 py-3 ${editing ? '' : 'border-border rounded-lg border'}`}
           >
             <h2 className="text-sm font-bold tracking-tight">
-              {i18n.t('web:channelBlocks.liveShows')}
+              {i18n.t('channel:channelBlocks.liveShows')}
             </h2>
             <PageEmpty
-              title={i18n.t('web:channelBlocks.noShowsTitle')}
+              title={i18n.t('channel:channelBlocks.noShowsTitle')}
               description={
                 editing
-                  ? i18n.t('web:channelBlocks.noShowsEditingDescription')
-                  : i18n.t('web:channelBlocks.noShowsDescription')
+                  ? i18n.t('channel:channelBlocks.noShowsEditingDescription')
+                  : i18n.t('channel:channelBlocks.noShowsDescription')
               }
             />
           </section>
@@ -394,12 +398,12 @@ export function renderChannelBlock(
           className={`flex flex-col gap-4 px-4 py-3 ${editing ? '' : 'border-border rounded-lg border'}`}
         >
           <h2 className="text-sm font-bold tracking-tight">
-            {i18n.t('web:channelBlocks.liveShows')}
+            {i18n.t('channel:channelBlocks.liveShows')}
           </h2>
           <div className="grid gap-5 lg:grid-cols-2">
             {ctx.liveShows.upcomingEpisodes.length > 0 ? (
               <ShowEpisodeList
-                title={i18n.t('web:channelBlocks.upcoming')}
+                title={i18n.t('channel:channelBlocks.upcoming')}
                 episodes={ctx.liveShows.upcomingEpisodes}
                 channelSlug={slug}
                 username={channel.user.username}
@@ -407,7 +411,7 @@ export function renderChannelBlock(
             ) : null}
             {ctx.liveShows.pastEpisodes.length > 0 ? (
               <ShowEpisodeList
-                title={i18n.t('web:channelBlocks.pastRecordings')}
+                title={i18n.t('channel:channelBlocks.pastRecordings')}
                 episodes={ctx.liveShows.pastEpisodes}
                 channelSlug={slug}
               />

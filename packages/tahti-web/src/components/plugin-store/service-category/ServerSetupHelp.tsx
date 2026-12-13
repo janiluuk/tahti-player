@@ -44,7 +44,7 @@ export function ServerSetupHelp({
   integrationId: IntegrationId;
   name: string;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const user = useAuthStore((state) => state.user);
   const setup = SERVER_SETUP[integrationId];
   const callbackUrl = `${apiBase() || window.location.origin}/api/me/${integrationId}/oauth/callback`;
@@ -56,33 +56,35 @@ export function ServerSetupHelp({
       className="border-border flex flex-col gap-3 rounded-lg border p-3 text-sm"
       data-testid="server-setup-help"
     >
-      <p>{t('serverSetupHelpText.notSwitchedOn', { name })}</p>
+      <p>{t('settings:serverSetupHelpText.notSwitchedOn', { name })}</p>
       {isBoard && setup ? (
         <ol className="text-foreground-secondary flex list-decimal flex-col gap-2 pl-5">
           <li>
-            {t('serverSetupHelpText.registerAppAt')}{' '}
+            {t('settings:serverSetupHelpText.registerAppAt')}{' '}
             <ExternalLink href={setup.portal}>{setup.portal}</ExternalLink>.
           </li>
           <li>
-            <span>{t('serverSetupHelpText.setRedirectUrl')} </span>
+            <span>{t('settings:serverSetupHelpText.setRedirectUrl')} </span>
             <code className="text-foreground break-all">{callbackUrl}</code>
             <CopyButton
               text={callbackUrl}
               size="icon-sm"
               variant="text"
-              aria-label={t('serverSetupHelp.copyRedirectUrl')}
+              aria-label={t('settings:serverSetupHelp.copyRedirectUrl')}
               className="ml-1 align-middle"
             />
           </li>
           <li>
             {withInlineCode(
-              t('serverSetupHelpText.setEnv', { prefix: setup.envPrefix }),
+              t('settings:serverSetupHelpText.setEnv', {
+                prefix: setup.envPrefix,
+              }),
             )}
           </li>
         </ol>
       ) : (
         <p className="text-foreground-secondary">
-          {t('serverSetupHelp.untilThenYouCanUpload')}
+          {t('settings:serverSetupHelp.untilThenYouCanUpload')}
         </p>
       )}
       <ButtonLink
@@ -96,7 +98,7 @@ export function ServerSetupHelp({
         }}
       >
         <UploadIcon size={14} aria-hidden />
-        {t('serverSetupHelp.uploadFiles')}
+        {t('settings:serverSetupHelp.uploadFiles')}
       </ButtonLink>
     </div>
   );

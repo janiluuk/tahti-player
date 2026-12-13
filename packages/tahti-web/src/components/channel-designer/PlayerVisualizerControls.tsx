@@ -45,7 +45,7 @@ export function PlayerVisualizerControls({
   vizPackId = null,
   onVizPackChange,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const meta = visualizerMetadata(activeVisualizer);
   const label = activeVisualizer.replace(/_/g, ' ');
 
@@ -61,7 +61,7 @@ export function PlayerVisualizerControls({
             size="flexible"
             type="button"
             className="hover:bg-background-secondary flex size-full items-center justify-center rounded-lg whitespace-normal transition-colors active:scale-100"
-            aria-label={t('playerVisualizerControls.chooseVisualizer')}
+            aria-label={t('channel:playerVisualizerControls.chooseVisualizer')}
             onClick={onOpenPicker}
           >
             <meta.Icon size={22} aria-hidden />
@@ -72,7 +72,7 @@ export function PlayerVisualizerControls({
             {label}
             {meta.audioReactive ? (
               <Badge variant="pill" color="blue">
-                {t('playerVisualizerControls.audioReactive')}
+                {t('channel:playerVisualizerControls.audioReactive')}
               </Badge>
             ) : null}
           </span>
@@ -85,7 +85,7 @@ export function PlayerVisualizerControls({
         rightAccessory={
           <div className="flex items-center gap-1">
             <Tooltip
-              content={t('playerVisualizerControls.previousVisualizer')}
+              content={t('channel:playerVisualizerControls.previousVisualizer')}
               side="top"
             >
               <Button
@@ -93,13 +93,15 @@ export function PlayerVisualizerControls({
                 variant="text"
                 disabled={!visualizerEnabled}
                 onClick={onPrevious}
-                aria-label={t('playerVisualizerControls.previousVisualizer')}
+                aria-label={t(
+                  'channel:playerVisualizerControls.previousVisualizer',
+                )}
               >
                 <ChevronLeftIcon size={16} aria-hidden />
               </Button>
             </Tooltip>
             <Tooltip
-              content={t('playerVisualizerControls.nextVisualizer')}
+              content={t('channel:playerVisualizerControls.nextVisualizer')}
               side="top"
             >
               <Button
@@ -107,15 +109,20 @@ export function PlayerVisualizerControls({
                 variant="text"
                 disabled={!visualizerEnabled}
                 onClick={onNext}
-                aria-label={t('playerVisualizerControls.nextVisualizer')}
+                aria-label={t(
+                  'channel:playerVisualizerControls.nextVisualizer',
+                )}
               >
                 <ChevronRightIcon size={16} aria-hidden />
               </Button>
             </Tooltip>
             <Tooltip
-              content={t('playerVisualizerControlsLabels.configureLabel', {
-                label,
-              })}
+              content={t(
+                'channel:playerVisualizerControlsLabels.configureLabel',
+                {
+                  label,
+                },
+              )}
               side="top"
             >
               <Button
@@ -123,9 +130,12 @@ export function PlayerVisualizerControls({
                 variant={showSettings ? 'default' : 'text'}
                 disabled={!visualizerEnabled}
                 aria-pressed={showSettings}
-                aria-label={t('playerVisualizerControlsLabels.configureLabel', {
-                  label,
-                })}
+                aria-label={t(
+                  'channel:playerVisualizerControlsLabels.configureLabel',
+                  {
+                    label,
+                  },
+                )}
                 onClick={onToggleSettings}
               >
                 <SettingsIcon size={15} aria-hidden />
@@ -134,8 +144,10 @@ export function PlayerVisualizerControls({
             <Tooltip
               content={
                 visualizerEnabled
-                  ? t('playerVisualizerControlsStates.disableVisualizer')
-                  : t('playerVisualizerControlsStates.enableVisualizer')
+                  ? t(
+                      'channel:playerVisualizerControlsStates.disableVisualizer',
+                    )
+                  : t('channel:playerVisualizerControlsStates.enableVisualizer')
               }
               side="top"
             >
@@ -145,8 +157,12 @@ export function PlayerVisualizerControls({
                 aria-pressed={visualizerEnabled}
                 aria-label={
                   visualizerEnabled
-                    ? t('playerVisualizerControlsStates.disableVisualizer')
-                    : t('playerVisualizerControlsStates.enableVisualizer')
+                    ? t(
+                        'channel:playerVisualizerControlsStates.disableVisualizer',
+                      )
+                    : t(
+                        'channel:playerVisualizerControlsStates.enableVisualizer',
+                      )
                 }
                 onClick={onToggleEnabled}
               >
@@ -163,7 +179,7 @@ export function PlayerVisualizerControls({
       {tuningSlot ? (
         <div className="border-border flex flex-col gap-4 rounded-lg border p-3">
           <Eyebrow>
-            {t('playerVisualizerControls.tuneLabel', { label })}
+            {t('channel:playerVisualizerControls.tuneLabel', { label })}
           </Eyebrow>
           {tuningSlot}
         </div>

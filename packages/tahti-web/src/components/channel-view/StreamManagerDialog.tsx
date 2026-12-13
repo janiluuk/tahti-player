@@ -18,10 +18,12 @@ export function StreamManagerDialog({
   channelState,
   readOnly,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   return (
     <Dialog.Root isOpen={isOpen} onClose={onClose} className="max-w-xl">
-      <Dialog.Title>{t('streamManagerDialogText.streamManager')}</Dialog.Title>
+      <Dialog.Title>
+        {t('channel:streamManagerDialogText.streamManager')}
+      </Dialog.Title>
       <div className="mt-4">
         <StreamManagerPanel
           slug={slug}

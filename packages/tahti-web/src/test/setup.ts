@@ -10,6 +10,7 @@ import {
   DEFAULT_LOCALE,
   i18n,
   loadAdminNamespace,
+  loadChannelNamespace,
   loadDiscoverNamespace,
   loadGovernanceNamespace,
   loadLibraryNamespace,
@@ -79,6 +80,7 @@ await loadDiscoverNamespace();
 await loadGovernanceNamespace();
 await loadSettingsNamespace();
 await loadLibraryNamespace();
+await loadChannelNamespace();
 
 // Captured once per worker: with `isolate: false` a later file would
 // otherwise read whatever URL an earlier file left behind.

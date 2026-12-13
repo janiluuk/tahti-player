@@ -54,13 +54,13 @@ export function PlayerOverlayControls({
   avatarUrl,
   onConfigureText,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const activePresetId = resolveNowPlayingOverlayPreset(nowPlayingStyle);
 
   return (
     <div className="flex flex-col gap-5" data-testid="channel-player-overlay">
       <div className="flex flex-col gap-3">
-        <Eyebrow>{t('playerOverlayControls.stageOverlay')}</Eyebrow>
+        <Eyebrow>{t('channel:playerOverlayControls.stageOverlay')}</Eyebrow>
         <ChannelTextOverlayEditor
           value={playerOverlay}
           onChange={onPlayerOverlayChange}
@@ -80,14 +80,14 @@ export function PlayerOverlayControls({
           />
           {!playerOverlay.text?.trim() && (
             <p className="text-foreground-secondary text-xs">
-              {t('playerOverlayControls.previewEnterTextAboveTo')}
+              {t('channel:playerOverlayControls.previewEnterTextAboveTo')}
             </p>
           )}
         </div>
       </div>
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
-          <Eyebrow>{t('playerOverlayControls.nowPlaying')}</Eyebrow>
+          <Eyebrow>{t('channel:playerOverlayControls.nowPlaying')}</Eyebrow>
           <Button
             className="gap-1.5"
             size="sm"
@@ -95,11 +95,11 @@ export function PlayerOverlayControls({
             onClick={onConfigureText}
           >
             <SettingsIcon size={14} aria-hidden />
-            {t('playerOverlayControls.configureText')}
+            {t('channel:playerOverlayControls.configureText')}
           </Button>
         </div>
         <p className="text-foreground-secondary text-xs">
-          {t('playerOverlayControls.howTheTitleAndArtist')}
+          {t('channel:playerOverlayControls.howTheTitleAndArtist')}
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
           {nowPlayingOverlayPresets(t).map((preset) => {
@@ -131,7 +131,7 @@ export function PlayerOverlayControls({
                   <div className="relative w-full">
                     <NowPlayingOverlay
                       presetId={preset.id}
-                      title={t('playerOverlayControls.sampleTrack')}
+                      title={t('channel:playerOverlayControls.sampleTrack')}
                       artist={displayName}
                       artworkUrl={avatarUrl}
                       compact

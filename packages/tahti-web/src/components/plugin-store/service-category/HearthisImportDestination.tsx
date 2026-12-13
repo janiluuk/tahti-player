@@ -36,17 +36,17 @@ export function HearthisImportDestination({
   onSelectAll,
   onImport,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   return (
     <div className="border-border bg-background-secondary/40 flex flex-wrap items-center gap-2 rounded-lg border p-3">
       <Select
-        aria-label={t('hearthisCardStates.destinationPlaylist')}
+        aria-label={t('settings:hearthisCardStates.destinationPlaylist')}
         className="min-w-0 flex-1 basis-40"
         options={[
-          { id: '', label: t('hearthisCard.destination') },
+          { id: '', label: t('settings:hearthisCard.destination') },
           {
             id: NEW_PLAYLIST_DESTINATION,
-            label: t('hearthisCard.new'),
+            label: t('settings:hearthisCard.new'),
           },
           ...playlistDestinations.map((c) => ({
             id: c.id ?? c.slug,
@@ -61,13 +61,13 @@ export function HearthisImportDestination({
           size="sm"
           value={newDestinationName}
           onChange={(e) => onNewDestinationNameChange(e.target.value)}
-          aria-label={t('hearthisCardStates.newPlaylistName')}
-          placeholder={t('hearthisCardStates.playlistName')}
+          aria-label={t('settings:hearthisCardStates.newPlaylistName')}
+          placeholder={t('settings:hearthisCardStates.playlistName')}
           className="min-w-0 flex-1 basis-40"
         />
       ) : null}
       <Toggle
-        label={t('hearthisCardBatch34.importCoverArt')}
+        label={t('settings:hearthisCardBatch34.importCoverArt')}
         checked={importCoverArt}
         onChange={onImportCoverArtChange}
       />
@@ -78,7 +78,7 @@ export function HearthisImportDestination({
         onClick={onSelectAll}
       >
         <CheckSquareIcon size={15} className="mr-1.5" aria-hidden />
-        {t('hearthisCardStates.selectAll')}
+        {t('settings:hearthisCardStates.selectAll')}
       </Button>
       <Button
         size="sm"
@@ -92,7 +92,7 @@ export function HearthisImportDestination({
         onClick={onImport}
       >
         <DownloadIcon size={15} className="mr-1.5" aria-hidden />
-        {t('hearthisCardBatch34.importSelected', {
+        {t('settings:hearthisCardBatch34.importSelected', {
           count: selectedCount,
         })}
       </Button>

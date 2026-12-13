@@ -696,5 +696,443 @@
     "showPageHero": "Show page hero",
     "theHeaderCardWithYour": "The header card with your avatar, name and stats on your channel page.",
     "rolePlaceholder": "e.g. Resident DJ"
+  },
+  "themeVisualization": {
+    "someThemesCanShowA": "Some themes can show a quiet background that moves with the music.",
+    "backgroundVisualizationSettingsAreNot": "Background visualization settings are not available for this theme yet.",
+    "showAnimatedBackground": "Show animated background",
+    "turnItOffToUse": "Turn it off to use a still background or reduce GPU use.",
+    "presets": "Presets",
+    "softColourFieldsThatDrift": "Soft color fields that drift with playback.",
+    "howVisibleTheAmbienceIs": "How visible the ambience is over the theme.",
+    "howQuicklyTheColorFields": "How quickly the color fields evolve.",
+    "howStronglyPlaybackLevelsInfluence": "How strongly playback levels influence the animation.",
+    "audioReactivity": "Audio reactivity",
+    "letTheBackgroundRespondTo": "Let the background respond to the current player level.",
+    "backgroundVisualizations": "Background visualizations",
+    "opacity": "Opacity",
+    "motionSpeed": "Motion speed",
+    "intensity": "Intensity"
+  },
+  "pageTour": {
+    "steps": {
+      "navListen": {
+        "label": "Listen",
+        "description": "Browse the channel directory and see who’s live right now — the front page of Tahti."
+      },
+      "navRadio": {
+        "label": "Radio",
+        "description": "Tahti Radio — the shared 24/7 member relay, plus its schedule."
+      },
+      "navFeed": {
+        "label": "Feed",
+        "description": "Updates and posts from the artists and channels you follow."
+      },
+      "navDiscover": {
+        "label": "Discover",
+        "description": "Find new artists and channels beyond who you already follow."
+      },
+      "navLibrary": {
+        "label": "My Library",
+        "description": "Your tracks, collections, playlists, and listening history."
+      },
+      "navMessages": {
+        "label": "Messages",
+        "description": "Direct messages with artists and other listeners."
+      },
+      "navStudio": {
+        "label": "Studio",
+        "description": "Your artist workspace — broadcasting, uploads, releases, and channel tools."
+      },
+      "navCoop": {
+        "label": "Co-op",
+        "description": "For members: motions, discussions, documents and how the co-op is run."
+      },
+      "navAdmin": {
+        "label": "Admin",
+        "description": "Board tools for moderating and running the platform."
+      },
+      "navMore": {
+        "label": "More",
+        "description": "Feature map and screen atlas — what exists and where."
+      },
+      "navSettings": {
+        "label": "Settings",
+        "description": "Account, artist, notification, and appearance preferences."
+      },
+      "topbarSchedule": {
+        "label": "Radio schedule",
+        "description": "See what’s coming up next on Tahti Radio."
+      },
+      "topbarGolive": {
+        "label": "Broadcast",
+        "description": "Jump straight to starting a broadcast on your channel."
+      },
+      "topbarUpload": {
+        "label": "Upload",
+        "description": "Add a new track or release to your library."
+      },
+      "topbarAccount": {
+        "label": "Account menu",
+        "description": "Notifications, messages, your artist panel and channel, settings and log out. A dot on your avatar means something unread."
+      },
+      "topbarLogin": {
+        "label": "Log in",
+        "description": "Sign in to follow artists, chat, and use Studio tools."
+      },
+      "revenueStats": {
+        "label": "Order statistics",
+        "description": "Active subscribers, this month’s net, year-to-date payouts, and pending orders — the same numbers as production Studio → Revenue."
+      },
+      "revenueOrders": {
+        "label": "Payout history",
+        "description": "Recent fan-sub charges and distribution royalty rows in one dated list (newest first, up to twelve)."
+      },
+      "revenueFlow": {
+        "label": "Order flow",
+        "description": "A typical €5 order: provider processing, Tahti’s 2% operational fee, then the rest to you."
+      },
+      "revenueHelp": {
+        "label": "Earnings guide",
+        "description": "Open the Help center article for the full money flow, grants, and what happens when a fan cancels."
+      },
+      "revenueConnect": {
+        "label": "Stripe dashboard",
+        "description": "When Stripe is enabled, open the Studio Stripe dashboard for Connect status and the Express payout account."
+      },
+      "discoWidgets": {
+        "label": "Disco-widgets",
+        "description": "Small add-ons shown on the page: on Listen the ones you installed (Settings → Add-ons → Discovery), on an artist or channel page the ones the artist chose. Each runs in its own sandbox and cannot see your account."
+      },
+      "stripeStatus": {
+        "label": "Payout account",
+        "description": "Whether Stripe is on, your Connect account exists, and payments are ready."
+      },
+      "stripeActions": {
+        "label": "Express dashboard",
+        "description": "Finish onboarding or open Stripe’s Express dashboard for this payout account."
+      },
+      "stripeCharges": {
+        "label": "Stripe charges",
+        "description": "Fan-sub orders processed through this Stripe account — the same money as Audience, without grants."
+      }
+    },
+    "purpose": {
+      "studioFans": {
+        "label": "Fans",
+        "description": "One card per fan tool: posts, the newsletter, memberships, the store and your earnings."
+      },
+      "studioAudience": {
+        "label": "Earnings",
+        "description": "Fan-sub stats, recent orders, and earnings flow for your channel. Memberships and the store open from Studio → Fans."
+      },
+      "studioProfile": {
+        "label": "Profile",
+        "description": "How you look to listeners: identity, links, link page, branding, gallery and press kit, each on its own tab."
+      },
+      "studioStripe": {
+        "label": "Stripe payouts",
+        "description": "Connect status and Express dashboard for receiving fan-sub payouts."
+      },
+      "studioShows": {
+        "label": "Shows & schedule",
+        "description": "Plan upcoming broadcasts, edit the next show, and manage your channel schedule."
+      },
+      "studioBroadcast": {
+        "label": "Broadcast",
+        "description": "On or off air, Go live, everything coming up (shows, events, listening parties) and cards for each broadcast tool."
+      },
+      "studioGoLive": {
+        "label": "Go live",
+        "description": "Start or prepare a live broadcast on your channel."
+      },
+      "studioUpload": {
+        "label": "Upload",
+        "description": "Add new tracks and releases to your library."
+      },
+      "studio": {
+        "label": "Studio",
+        "description": "Your artist workspace — broadcasting, library, channel tools, and audience."
+      },
+      "librarySounds": {
+        "label": "Tracks",
+        "description": "Your uploaded tracks and encoding status."
+      },
+      "library": {
+        "label": "Library",
+        "description": "Your tracks, releases, collections, recordings, and listening history."
+      },
+      "admin": {
+        "label": "Admin",
+        "description": "Board tools for moderating users, content, and platform ops."
+      },
+      "messages": {
+        "label": "Messages",
+        "description": "Direct messages with artists and other listeners."
+      },
+      "radio": {
+        "label": "Tahti Radio",
+        "description": "The shared 24/7 member relay and its schedule."
+      },
+      "discover": {
+        "label": "Discover",
+        "description": "Find new artists and channels beyond who you already follow."
+      },
+      "settings": {
+        "label": "Settings",
+        "description": "Account, artist, notification, and appearance preferences."
+      },
+      "feed": {
+        "label": "Feed",
+        "description": "Updates and posts from artists and channels you follow."
+      },
+      "home": {
+        "label": "Home",
+        "description": "The front page of Tahti — who’s live, the channel directory, and shortcuts into Listen, Radio, and Studio."
+      },
+      "studioChannel": {
+        "label": "Channel",
+        "description": "Your channel page: its design, the 24/7 radio, who finds it and what they see, and its address."
+      }
+    }
+  },
+  "soulseekCard": {
+    "configureSoulseek": "Configure Soulseek",
+    "soulseekIsPeerToPeer": "Soulseek is peer-to-peer. The desktop app connects to the Soulseek server with your own account; Tahti does not relay searches or files through its servers. Sharing and downloading copyrighted material you do not have rights to is your responsibility.",
+    "soulseekUsername": "Soulseek username",
+    "usernameHelp": "Your Soulseek account. A name that does not exist yet is registered with this password the first time it signs in.",
+    "usernameTooLong": "Soulseek usernames are at most 30 characters.",
+    "password": "Password",
+    "passwordHelp": "Kept in your system keychain on this computer. Never sent to Tahti.",
+    "passwordSavedHelp": "A password is saved in your system keychain. Leave this empty to keep it.",
+    "listenPort": "Listen port",
+    "listenPortHelp": "Other Soulseek users connect to this port for transfers. The usual port is 2234.",
+    "listenPortInvalid": "Use a port number from 1024 to 65535.",
+    "testConnection": "Test connection",
+    "testing": "Testing…",
+    "testPassed": "Signed in to the Soulseek server.",
+    "testNote": "Testing signs in once and disconnects. Another Soulseek app signed in with the same name is signed out.",
+    "testErrors": {
+      "missingCredentials": "Enter a username and password first.",
+      "invalidUsername": "The Soulseek server does not accept this username.",
+      "invalidPassword": "Wrong password for this Soulseek username.",
+      "rejected": "The Soulseek server refused the sign-in ({{detail}}).",
+      "unreachable": "Could not reach the Soulseek server. Check your internet connection.",
+      "timeout": "The Soulseek server did not answer in time. Try again.",
+      "protocol": "The Soulseek server sent an unexpected reply. Try again later.",
+      "keychain": "Could not read the saved password: {{detail}}",
+      "unknown": "The connection test failed: {{detail}}"
+    },
+    "enable": "Enable Soulseek",
+    "enableHelp": "Search other Soulseek users and download files into your library.",
+    "enableNeedsTest": "Save settings that passed the connection test to enable Soulseek.",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Soulseek settings saved",
+    "close": "Close",
+    "configured": "Configured",
+    "statusOn": "On",
+    "statusOff": "Off",
+    "updateDesktopApp": "This version of the desktop app cannot connect to Soulseek yet. Update Tahti Player to set it up.",
+    "search": {
+      "open": "Search Soulseek",
+      "title": "Search Soulseek",
+      "description": "Results come straight from other Soulseek users. Downloads are saved to the Soulseek folder in your Music folder and added to your library.",
+      "query": "Search",
+      "queryPlaceholder": "Artist, album or track",
+      "submit": "Search",
+      "searching": "Searching…",
+      "noResults": "No audio files found. Try other words.",
+      "resultCount": "Results: {{count}}",
+      "unknownUser": "Soulseek user",
+      "details": "{{user}} · {{size}}",
+      "download": "Download",
+      "downloadFile": "Download {{name}}",
+      "waiting": "Waiting for the other user…",
+      "progress": "{{percent}}%",
+      "cancel": "Cancel",
+      "cancelDownload": "Cancel the download of {{name}}",
+      "cancelled": "Download cancelled",
+      "added": "{{name}} added to your library",
+      "notImported": "{{name}} was downloaded but could not be added to your library: {{detail}}",
+      "errors": {
+        "disabled": "Turn Soulseek on in its settings first.",
+        "busy": "Soulseek is busy with another search or download. Try again when it finishes.",
+        "queryTooShort": "Type at least 3 characters.",
+        "serverClosed": "The Soulseek server closed the connection. Try again.",
+        "peerUnreachable": "Could not connect to this user. Try another result.",
+        "denied": "The other user declined the download ({{detail}}).",
+        "incomplete": "The transfer stopped before the file was complete. Try again.",
+        "listenPort": "The listen port cannot be used ({{detail}}). Choose another one in the settings.",
+        "io": "Could not save the file: {{detail}}"
+      }
+    }
+  },
+  "spotifyCard": {
+    "spotifyImportIsNotAvailable": "Spotify import is not available until the platform Spotify credentials are configured.",
+    "addToACollection": "Add to a collection",
+    "unlink": "Unlink",
+    "openACollectionAndUse": "Open a collection and use Add from Spotify; Your tracks lists this artist's catalogue.",
+    "linkYourSpotifyArtistProfile": "Link your Spotify artist profile, then add its tracks to your collections as embeds.",
+    "spotifyArtistUrl": "Spotify artist URL"
+  },
+  "pageTourSpotlight": {
+    "back": "Back",
+    "next": "Next",
+    "pageTour": "Page tour",
+    "closeTour": "Close tour"
+  },
+  "serverSetupHelp": {
+    "untilThenYouCanUpload": "Until then you can upload the files yourself.",
+    "uploadFiles": "Upload files",
+    "copyRedirectUrl": "Copy redirect URL"
+  },
+  "dspUrlPasteCard": {
+    "pasteADspUrlTo": "Paste a DSP URL to open Studio releases (smart-link targets).",
+    "openReleasesEditor": "Open releases editor",
+    "streamingServiceUrl": "Streaming service URL"
+  },
+  "googleDriveImport": {
+    "pickAudioFilesFromYour": "Pick audio files from your Google Drive. Tahti fetches them on the server and adds them to your tracks.",
+    "uploadFiles": "Upload files"
+  },
+  "oAuthServiceCard": {
+    "yourBandcampDiscography": "Your Bandcamp discography",
+    "import": "Import",
+    "yourSoundcloudTracks": "Your SoundCloud tracks",
+    "couldNotCheckThisConnection": "Could not check this connection.",
+    "tryAgain": "Try again",
+    "notConnectedYet": "Not connected yet.",
+    "loadingYourReleases": "Loading your releases…",
+    "soundcloudProfileUrl": "SoundCloud profile URL",
+    "saveProfileUrl": "Save profile URL",
+    "tahtiForgetsTheSavedSign": "Tahti forgets the saved sign-in. Imported tracks stay in your library.",
+    "disconnect": "Disconnect"
+  },
+  "hearthisCard": {
+    "openCollection": "Open collection",
+    "destination": "Choose destination playlist",
+    "new": "New playlist…"
+  },
+  "oAuthServiceCardLabels": {
+    "disconnectName": "Disconnect {{name}}?"
+  },
+  "googleDriveImportStates": {
+    "queueingImport": "Queueing import…",
+    "chooseFilesFromDrive": "Choose files from Drive"
+  },
+  "oAuthServiceCardStates": {
+    "disconnecting": "Disconnecting…",
+    "disconnect": "Disconnect"
+  },
+  "spotifyCardStates": {
+    "linking": "Linking…",
+    "linkProfile": "Link profile"
+  },
+  "hearthisCardStates": {
+    "libraryLoadFailed": "Could not load your hearthis.at library.",
+    "saved": "Saved.",
+    "namePlaylistFirst": "Give the new playlist a name first.",
+    "playlistNoImportId": "Created playlist has no import ID.",
+    "choosePlaylistFirst": "Choose or create a playlist first.",
+    "alreadyImportedOnce": "Already imported — each hearthis.at item can only be imported once.",
+    "openTrack": "Open track",
+    "openFirstTrack": "Open first track",
+    "alreadyImportedCollection": "Already imported — no duplicate collection was created.",
+    "collectionNoImportId": "Created collection has no import ID.",
+    "collectionImportFailed": "Collection import failed.",
+    "configure": "Configure",
+    "configured": "Configured",
+    "connectedAs": "Connected as",
+    "addUsernameHint": "Add your hearthis.at username to load your library.",
+    "changeUsername": "Change username…",
+    "hearthisUsername": "hearthis.at username",
+    "saving": "Saving…",
+    "update": "Update",
+    "connect": "Connect",
+    "library": "hearthis.at library",
+    "tracks": "Tracks",
+    "djSets": "DJ sets",
+    "collections": "Collections",
+    "search": "Search",
+    "searchHearthis": "Search hearthis.at",
+    "searchPlaceholder": "Search, or paste a profile link or @handle",
+    "searching": "Searching…",
+    "destinationPlaylist": "Destination playlist",
+    "newPlaylistName": "New playlist name",
+    "playlistName": "Playlist name",
+    "selectAll": "Select all",
+    "importAsCollection": "Import as collection",
+    "imported": "Imported",
+    "import": "Import"
+  },
+  "serverSetupHelpText": {
+    "registerAppAt": "Register an app at",
+    "setRedirectUrl": "Set its redirect URL to",
+    "notSwitchedOn": "{{name}} is not switched on for Tahti yet, so there is nothing to connect to. The Tahti team has to register Tahti as a {{name}} app first.",
+    "setEnv": "Set `{{prefix}}_CLIENT_ID` and `{{prefix}}_CLIENT_SECRET` on the API (`pnpm tahti-ops env set`) and redeploy."
+  },
+  "oAuthServiceCardLeftovers": {
+    "importing": "Importing…",
+    "importAll": "Import all ({{count}})"
+  },
+  "soulseekAddonCardBatch33": {
+    "author": "Desktop add-on",
+    "description": "Search and download from Soulseek into your local library. Requires the desktop Tahti Player — the browser cannot speak the Soulseek protocol.",
+    "categoryDesktop": "Desktop",
+    "categoryLibrary": "Library",
+    "configure": "Configure"
+  },
+  "spotifyCardBatch34": {
+    "loadFailed": "Could not load your Spotify profile.",
+    "linked": "Linked",
+    "linkedName": "Linked: {{name}}"
+  },
+  "oAuthServiceCardBatch34": {
+    "bandcampLoadFailed": "Could not load your Bandcamp releases.",
+    "soundcloudLoadFailed": "Could not load your SoundCloud tracks.",
+    "importedItems_one": "Imported {{count}} item.",
+    "importedItems_other": "Imported {{count}} items.",
+    "queuedAll_one": "Queued all {{count}} SoundCloud track. Follow progress on Studio → Upload.",
+    "queuedAll_other": "Queued all {{count}} SoundCloud tracks. Follow progress on Studio → Upload.",
+    "queuedImport": "Queued import ({{count}}). Follow progress on Studio → Upload.",
+    "connected": "Connected.",
+    "connectedAs": "Connected as {{username}}.",
+    "mixcloudHint": "To send a mix to Mixcloud, open the track's edit dialog (✎ on the track) and use its Export tab.",
+    "bandcampImportUnavailable": "Catalog import is not available yet for Bandcamp.",
+    "trackCount_one": "{{count}} track",
+    "trackCount_other": "{{count}} tracks",
+    "connectName": "Connect {{name}}"
+  },
+  "hearthisCardBatch34": {
+    "createdPlaylist": "Created playlist “{{name}}”.",
+    "removedPlaylist": "Removed “{{name}}”.",
+    "importStarted_one": "Import started for {{count}} item…",
+    "importStarted_other": "Import started for {{count}} items…",
+    "importedWithFailures": "Imported {{imported}}; {{failed}} could not be imported.",
+    "importedCoversFailed": "Imported {{items}}; {{covers}} could not be stored.",
+    "importCompleted": "Import completed — {{items}} added to the playlist.",
+    "itemCount_one": "{{count}} item",
+    "itemCount_other": "{{count}} items",
+    "coverCount_one": "{{count}} cover",
+    "coverCount_other": "{{count}} covers",
+    "importFailed": "hearthis.at import failed.",
+    "importStartedNamed": "Import started for “{{name}}”…",
+    "createdWithFailures": "Created “{{name}}” with {{imported}} items; {{failed}} failed.",
+    "createdCoversFailed": "Created “{{name}}” with {{imported}} items; {{covers}} could not be stored.",
+    "createdCompleted": "Import completed — created “{{name}}” with {{items}}.",
+    "importSelected": "Import selected ({{count}})",
+    "importCoverArt": "Import cover art",
+    "selectItem": "Select {{title}}",
+    "importAsCollectionNamed": "Import {{title}} as collection",
+    "preview": "Preview",
+    "queueTrack": "Queue {{title}}",
+    "noTracksFound": "No tracks found for this profile.",
+    "noSetsFound": "No sets found for this profile.",
+    "premiumNote": "A hearthis.at Premium account is required to export your own tracks there — importing from hearthis.at works on any account."
+  },
+  "googleDriveImportBatch34": {
+    "openFailed": "Could not open Google Drive.",
+    "opening": "Opening Google Drive…"
   }
 }

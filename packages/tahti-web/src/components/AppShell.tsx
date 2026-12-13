@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 
 import {
   i18n,
+  loadChannelNamespace,
   loadSettingsNamespace,
   useTranslation,
 } from '@tahti-player/i18n';
@@ -80,14 +81,17 @@ import { useArtistSiteChrome } from './useArtistSiteChrome';
 const LOADING_BAR_DELAY_MS = 180;
 
 const ChannelSetupDialog = lazy(() =>
-  import('./ChannelSetupDialog').then((m) => ({
-    default: m.ChannelSetupDialog,
-  })),
+  Promise.all([import('./ChannelSetupDialog'), loadChannelNamespace()]).then(
+    ([m]) => ({
+      default: m.ChannelSetupDialog,
+    }),
+  ),
 );
 const ConnectedSettingsModal = lazy(() =>
   Promise.all([
     import('./ConnectedSettingsModal'),
     loadSettingsNamespace(),
+    loadChannelNamespace(),
   ]).then(([m]) => ({
     default: m.ConnectedSettingsModal,
   })),
@@ -96,9 +100,11 @@ const AuthDialog = lazy(() =>
   import('./AuthDialog').then((m) => ({ default: m.AuthDialog })),
 );
 const PageTourSpotlight = lazy(() =>
-  import('./PageTourSpotlight').then((m) => ({
-    default: m.PageTourSpotlight,
-  })),
+  Promise.all([import('./PageTourSpotlight'), loadSettingsNamespace()]).then(
+    ([m]) => ({
+      default: m.PageTourSpotlight,
+    }),
+  ),
 );
 const FullScreenPlayer = lazy(() =>
   import('./FullScreenPlayer').then((m) => ({

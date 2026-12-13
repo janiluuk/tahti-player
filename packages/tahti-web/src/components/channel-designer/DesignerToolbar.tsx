@@ -33,8 +33,8 @@ export function DesignerToolbar({
   saveButton,
   openChannelLink,
 }: Props) {
-  const { t } = useTranslation('web');
-  const moreLabel = t('uxFollowupsStudio.designMoreOptions');
+  const { t } = useTranslation(['web', 'channel']);
+  const moreLabel = t('channel:uxFollowupsStudio.designMoreOptions');
   return (
     <div className="flex flex-wrap items-center justify-end gap-3">
       <Popover
@@ -58,7 +58,7 @@ export function DesignerToolbar({
             closeOnClick
             onClick={onOpenSavePresetModal}
           >
-            {t('designerToolbar.savePreset')}
+            {t('channel:designerToolbar.savePreset')}
           </Popover.Item>
           <Popover.Item
             icon={<RotateCcwIcon size={16} />}
@@ -66,16 +66,19 @@ export function DesignerToolbar({
             closeOnClick
             onClick={onRequestReset}
           >
-            {t('designerToolbar.reset')}
+            {t('channel:designerToolbar.reset')}
           </Popover.Item>
         </Popover.Menu>
       </Popover>
       {hasPreviousSave ? (
-        <Tooltip content={t('designerToolbar.restorePreviousSave')} side="top">
+        <Tooltip
+          content={t('channel:designerToolbar.restorePreviousSave')}
+          side="top"
+        >
           <Button
             size="icon-sm"
             variant="secondary"
-            aria-label={t('designerToolbar.restorePreviousSave')}
+            aria-label={t('channel:designerToolbar.restorePreviousSave')}
             onClick={onRestorePreviousSave}
           >
             <Undo2Icon size={15} aria-hidden />
@@ -88,7 +91,7 @@ export function DesignerToolbar({
         onClick={onRequestReset}
       >
         <RotateCcwIcon size={15} aria-hidden />
-        {t('designerToolbar.revertChanges')}
+        {t('channel:designerToolbar.revertChanges')}
       </Button>
       {saveButton}
       {openChannelLink}

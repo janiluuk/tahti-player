@@ -20,21 +20,21 @@ export function OverlayConfigDialog({
   onClose,
   onSettingChange,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   if (!isOpen) {
     return null;
   }
   return (
     <Dialog.Root isOpen onClose={onClose} className="max-w-lg">
       <Dialog.Title>
-        {t('overlayConfigDialog.configureTextOverlay')}
+        {t('channel:overlayConfigDialog.configureTextOverlay')}
       </Dialog.Title>
       <Dialog.Description>
-        {t('overlayConfigDialog.fineTuneTheNowPlaying')}
+        {t('channel:overlayConfigDialog.fineTuneTheNowPlaying')}
       </Dialog.Description>
       <div className="flex flex-col gap-4">
         <Slider
-          label={t('overlayConfigDialog.textSize', {
+          label={t('channel:overlayConfigDialog.textSize', {
             percent: Math.round(overlaySettings.textScale * 100),
           })}
           min={0.6}
@@ -44,9 +44,12 @@ export function OverlayConfigDialog({
           onValueChange={(value) => onSettingChange('textScale', value)}
         />
         <Slider
-          label={t('overlayConfigDialogLabels.horizontalPositionOffsetxpx', {
-            offsetX: overlaySettings.offsetX,
-          })}
+          label={t(
+            'channel:overlayConfigDialogLabels.horizontalPositionOffsetxpx',
+            {
+              offsetX: overlaySettings.offsetX,
+            },
+          )}
           min={-120}
           max={120}
           step={4}
@@ -54,9 +57,12 @@ export function OverlayConfigDialog({
           onValueChange={(value) => onSettingChange('offsetX', value)}
         />
         <Slider
-          label={t('overlayConfigDialogLabels.verticalPositionOffsetypx', {
-            offsetY: overlaySettings.offsetY,
-          })}
+          label={t(
+            'channel:overlayConfigDialogLabels.verticalPositionOffsetypx',
+            {
+              offsetY: overlaySettings.offsetY,
+            },
+          )}
           min={-120}
           max={120}
           step={4}

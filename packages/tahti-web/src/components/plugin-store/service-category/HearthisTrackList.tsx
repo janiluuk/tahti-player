@@ -29,7 +29,7 @@ export function HearthisTrackList({
   onToggle,
   onImport,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const play = usePlayerStore((s) => s.play);
   const enqueue = usePlayerStore((s) => s.enqueue);
   return (
@@ -40,7 +40,7 @@ export function HearthisTrackList({
           className="border-border flex flex-wrap items-center gap-3 rounded-lg border px-3 py-2"
         >
           <Toggle
-            label={t('hearthisCardBatch34.selectItem', {
+            label={t('settings:hearthisCardBatch34.selectItem', {
               title: track.title,
             })}
             checked={selected.has(track.id)}
@@ -53,7 +53,7 @@ export function HearthisTrackList({
             alt={track.title}
             imageReveal={false}
             onPlay={() => play(playableFromHearthis(track))}
-            playLabel={t('hearthisCardBatch34.preview')}
+            playLabel={t('settings:hearthisCardBatch34.preview')}
             className="border-border shrink-0 rounded border"
           />
           <div className="min-w-0 flex-1">
@@ -66,7 +66,7 @@ export function HearthisTrackList({
             <Button
               size="icon-sm"
               variant="secondary"
-              aria-label={t('hearthisCardBatch34.queueTrack', {
+              aria-label={t('settings:hearthisCardBatch34.queueTrack', {
                 title: track.title,
               })}
               onClick={() => enqueue(playableFromHearthis(track))}
@@ -82,8 +82,8 @@ export function HearthisTrackList({
           >
             <DownloadIcon size={15} className="mr-1.5" aria-hidden />
             {importedIds.has(track.id)
-              ? t('hearthisCardStates.imported')
-              : t('hearthisCardStates.import')}
+              ? t('settings:hearthisCardStates.imported')
+              : t('settings:hearthisCardStates.import')}
           </Button>
           <ExternalLink
             href={track.url}

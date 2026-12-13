@@ -8,12 +8,14 @@ type Props = {
 };
 
 export function ResetConfirmDialog({ isOpen, onClose, onConfirm }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   return (
     <Dialog.Root isOpen={isOpen} onClose={onClose}>
-      <Dialog.Title>{t('resetConfirmDialog.resetUnsavedChanges')}</Dialog.Title>
+      <Dialog.Title>
+        {t('channel:resetConfirmDialog.resetUnsavedChanges')}
+      </Dialog.Title>
       <Dialog.Description>
-        {t('resetConfirmDialog.thisDiscardsEverythingYouApos')}
+        {t('channel:resetConfirmDialog.thisDiscardsEverythingYouApos')}
       </Dialog.Description>
       <Dialog.Actions>
         <Dialog.Close>{t('actions.cancel')}</Dialog.Close>

@@ -61,7 +61,7 @@ export function BackdropPanel({
   videoSlot,
   slideshowSlot,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'channel']);
   const brandRow = (
     <BrandAccentSwatches
       selectedId={brandAccentPreset}
@@ -89,13 +89,16 @@ export function BackdropPanel({
           />
         ) : null}
         <div className="flex items-center justify-between gap-3">
-          <Eyebrow>{t('backdropPanel.headerStyle')}</Eyebrow>
+          <Eyebrow>{t('channel:backdropPanel.headerStyle')}</Eyebrow>
           {hasBackdrop && onRemoveBackdrop ? (
-            <Tooltip content={t('backdropPanel.removeBackdrop')} side="top">
+            <Tooltip
+              content={t('channel:backdropPanel.removeBackdrop')}
+              side="top"
+            >
               <Button
                 size="icon-sm"
                 variant="text"
-                aria-label={t('backdropPanel.removeBackdrop')}
+                aria-label={t('channel:backdropPanel.removeBackdrop')}
                 onClick={onRemoveBackdrop}
               >
                 <Trash2Icon
@@ -122,9 +125,9 @@ export function BackdropPanel({
 
         {headerMode === 'GRADIENT' ? (
           <div className="flex flex-col gap-2">
-            <Eyebrow>{t('backdropPanel.gradientColors')}</Eyebrow>
+            <Eyebrow>{t('channel:backdropPanel.gradientColors')}</Eyebrow>
             <p className="text-foreground-secondary text-xs">
-              {t('backdropPanel.presetsAndColorsForThe')}
+              {t('channel:backdropPanel.presetsAndColorsForThe')}
             </p>
             <section className="flex flex-col gap-3">
               {brandRow}
@@ -139,9 +142,9 @@ export function BackdropPanel({
 
         {headerMode === 'SOLID' ? (
           <div className="flex flex-col gap-2">
-            <Eyebrow>{t('backdropPanel.solidColors')}</Eyebrow>
+            <Eyebrow>{t('channel:backdropPanel.solidColors')}</Eyebrow>
             <p className="text-foreground-secondary text-xs">
-              {t('backdropPanel.solidHeaderUsesThePage')}
+              {t('channel:backdropPanel.solidHeaderUsesThePage')}
             </p>
             {brandRow}
             {accents}
@@ -152,7 +155,7 @@ export function BackdropPanel({
           <div className="flex flex-col gap-3">
             {videoSlot}
             <div className="flex flex-col gap-2">
-              <Eyebrow>{t('backdropPanel.accents')}</Eyebrow>
+              <Eyebrow>{t('channel:backdropPanel.accents')}</Eyebrow>
               {brandRow}
               {accents}
             </div>
@@ -161,10 +164,10 @@ export function BackdropPanel({
 
         {headerMode === 'SLIDESHOW' ? (
           <div className="flex flex-col gap-3">
-            <Eyebrow>{t('backdropPanel.slideshow')}</Eyebrow>
+            <Eyebrow>{t('channel:backdropPanel.slideshow')}</Eyebrow>
             {slideshowSlot}
             <div className="flex flex-col gap-2">
-              <Eyebrow>{t('backdropPanel.accents')}</Eyebrow>
+              <Eyebrow>{t('channel:backdropPanel.accents')}</Eyebrow>
               {brandRow}
               {accents}
             </div>
