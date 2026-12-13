@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Stations you added without a logo look theirs up in the Radio Browser directory and keep it, so your Stations row fills in with real station art.',
           'Tahti Radio has its own station page with the station dial, schedule and live status, and every station page shows the current programme and tracks just played.',
           'Covers on the Listen page recover cleanly after your device wakes from sleep or reconnects, instead of staying blank.',
           'Event pages show the ticket price or Free straight from the listing when available, even when the description does not repeat it.',
