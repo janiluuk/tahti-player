@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Radio Helsinki’s station page lists the shows coming up next with their times, straight from the station’s own schedule.',
           'Tahti Radio keeps playing through a brief hiccup in its stream: the player retries before reporting the station down, and a track whose audio file has gone is taken out of the rotation within minutes, so it stops coming back on air.',
           'Visualizers now react immediately when internet radio stations like Jouluradio start playing, and keep gently moving even on browsers or streams that cannot share live audio levels.',
           'The Radio row on Listen holds still while it loads and then fills in once, so station cards don’t wobble or shuffle into place as the page opens.',

@@ -24,6 +24,7 @@ import { TAHTI_RADIO_SLUG } from '../api/playables';
 import type { StationPlay } from '../api/radio-shows';
 import { RadioRowCard } from '../components/listen-view/RadioRowCard';
 import { PageEmpty } from '../components/PageStates';
+import { RadioComingUpShows } from '../components/radio/RadioComingUpShows';
 import { formatRadioAgo } from '../components/radio/RadioJustPlayedPanel';
 import { RadioStationDial } from '../components/radio/RadioStationDial';
 import { RadioTrackTable } from '../components/radio/RadioTrackTable';
@@ -38,6 +39,7 @@ import {
   stationNowPlayingSource,
 } from '../content/radioStations';
 import { useInternetRadioSession } from '../hooks/useInternetRadioSession';
+import { useStationComingUp } from '../hooks/useStationComingUp';
 import { useStationHistory } from '../hooks/useStationHistory';
 import { useStationNowPlaying } from '../hooks/useStationNowPlaying';
 import { RADIO_STATIONS_FILTER_MIN_ITEMS } from '../lib/radioStationsFilter';
@@ -92,6 +94,7 @@ function CatalogRadioStationView({ stationId }: { stationId: string }) {
     nowPlayingSource?.streamUrl,
   );
   const serverHistory = useStationHistory(nowPlayingSource?.programmingUrl);
+  const comingUp = useStationComingUp(nowPlayingSource?.programmingUrl);
 
   if (!station) {
     return (
@@ -301,6 +304,16 @@ function CatalogRadioStationView({ stationId }: { stationId: string }) {
           </div>
         </div>
       </RadioStationDial>
+      <RadioComingUpShows
+        airings={comingUp.map((programme) => ({
+          showId: `${programme.title}:${programme.startsAt}`,
+          name: programme.title,
+          description: null,
+          coverUrl: null,
+          startsAt: programme.startsAt,
+          endsAt: programme.endsAt,
+        }))}
+      />
       {historyRows.length > 0 ? (
         <section
           className="flex flex-col gap-3"

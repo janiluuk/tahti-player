@@ -18,7 +18,7 @@ export type RadioShowAiring = {
   description: string | null;
   coverUrl: string | null;
   startsAt: string;
-  endsAt: string;
+  endsAt: string | null;
 };
 
 export type RadioShowSummary = {
@@ -130,6 +130,31 @@ export async function fetchStationHistory(
       `/api/v1/internet-radio/history?url=${encodeURIComponent(programmingUrl)}`,
     );
     return data?.plays ?? [];
+  } catch {
+    return [];
+  }
+}
+
+export type StationProgramme = {
+  title: string;
+  startsAt: string;
+  endsAt: string | null;
+  url: string | null;
+};
+
+/** The station's next programmes from its own schedule feed; empty when
+ * Tahti cannot read one for this station. */
+export async function fetchStationComingUp(
+  programmingUrl: string,
+): Promise<StationProgramme[]> {
+  if (isForceMock()) {
+    return [];
+  }
+  try {
+    const data = await getJson<{ programmes: StationProgramme[] }>(
+      `/api/v1/internet-radio/coming-up?url=${encodeURIComponent(programmingUrl)}`,
+    );
+    return data?.programmes ?? [];
   } catch {
     return [];
   }

@@ -34,11 +34,18 @@ const history = vi.hoisted(() => ({
     artist: string | null;
     playedAt: string;
   }>,
+  programmes: [] as Array<{
+    title: string;
+    startsAt: string;
+    endsAt: string | null;
+    url: string | null;
+  }>,
 }));
 
 vi.mock('../api/radio-shows', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../api/radio-shows')>()),
   fetchStationHistory: async () => history.plays,
+  fetchStationComingUp: async () => history.programmes,
 }));
 
 async function renderStation(stationId: string) {
@@ -283,6 +290,22 @@ describe('RadioStationView', () => {
     expect(section).toHaveTextContent('Helicopter');
     expect(section).toHaveTextContent('Bloc Party');
     history.plays = [];
+  });
+
+  it("lists the station's next programmes from its schedule", async () => {
+    const start = new Date(Date.now() + 3_600_000).toISOString();
+    history.programmes = [
+      {
+        title: 'Radio Helsingin aamut',
+        startsAt: start,
+        endsAt: null,
+        url: null,
+      },
+    ];
+    await renderStation('radio-helsinki');
+    const section = await screen.findByTestId('radio-coming-up');
+    expect(section).toHaveTextContent('Radio Helsingin aamut');
+    history.programmes = [];
   });
 
   it('splits a programme page play into song and artist', () => {
