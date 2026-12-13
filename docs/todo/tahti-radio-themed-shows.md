@@ -18,5 +18,4 @@ Done in Next 100h (0.0.613):
 
 Left:
 - [ ] Deploy tahti-org#1247 (migration `20261214090000_radio_show_themes`), then create a first show on beta and check the switch over at slot start (Liquidsoap reload ≤5 min + 10-minute cache tick).
-- [ ] Coming up for internet stations from their own programme guides where parseable.
-- [ ] Optional filters beyond genre (sub-genre, tags, BPM range).
+- [ ] Coming up for internet stations from their own programme guides: Radio Helsinki (WordPress `djonline.js`) done in Next 100k (`GET /api/v1/internet-radio/coming-up`, station page Coming up list); add other stations' guides as parsers in `packages/shared/src/internet-radio-programme-guide.ts` when a feed is found.

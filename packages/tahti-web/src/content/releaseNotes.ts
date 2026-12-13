@@ -157,6 +157,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'Notifications arrive in the language you use Tahti in: co-op votes, finished uploads, shares, invites and board notices all speak Finnish when your app does.',
           'Screen readers announce links that open a new tab in your own language, and the tip for tagging people with @ in a bio is translated.',
           'The Finish setting up your profile prompt after signing in now appears in your own language instead of English.',
           'Settings → Security → Devices names each sign-in by browser and system, such as Firefox on Linux, instead of a long browser code.',
@@ -190,6 +191,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'platform',
         label: 'Platform',
         highlights: [
+          'Each visitor now gets their own request allowance, and Devices can show which country a sign-in came from, instead of everyone counting as one visitor behind our proxy.',
           'Help explains what is new from the last weeks, in English and Finnish: crossfades and gentle pause, the events map and club listings, questions for artists, the Chat tab, DJ sets sections and Audit for release.',
           'Tahti opens faster: the first visit downloads about 50 KB less (gzipped), because the Add widget and Add station dialogs and the drag-to-reorder tools now load only when you use them.',
           'Help center guides show a recent screenshot of each page they cover, with a link that opens that page, and page addresses in the guide text are links too.',
