@@ -3868,6 +3868,56 @@
     "multitrackSession": "Multitrack session",
     "untitledRecordings": "Untitled recordings",
     "midiUnreadable": "This file could not be read as MIDI.",
-    "midiNoNotes": "No pitched notes found in this MIDI file."
+    "midiNoNotes": "No pitched notes found in this MIDI file.",
+    "quickAudit": "Release audit fixes"
+  },
+  "trackAudit": {
+    "action": "Audit for release",
+    "title": "Release audit",
+    "description": "Checks loudness, peaks and silence in your browser. Apply saves a new version and makes it the one listeners hear; the original stays in Versions.",
+    "analysing": "Listening to your track…",
+    "failed": "Could not analyse this track",
+    "noAudio": "This track's original audio isn't available for analysis",
+    "clean": "Ready for release: loudness, peaks and edges all look good.",
+    "apply_one": "Apply 1 fix as a new version",
+    "apply_other": "Apply {{count}} fixes as a new version",
+    "applying": "Saving new version…",
+    "compare": "Compare original and polished",
+    "listenTo": "Listen to",
+    "sideOriginal": "Original",
+    "sidePolished": "Polished",
+    "play": "Play comparison",
+    "pause": "Pause comparison",
+    "previewing": "Updating preview…",
+    "waveOriginal": "Original waveform",
+    "wavePolished": "Polished waveform",
+    "issue": {
+      "tooQuiet": "Quieter than most streaming music: raise by {{gain}} dB",
+      "tooLoud": "Louder than streaming services play it: they will turn it down {{gain}} dB",
+      "peaksHot": "Peaks reach {{peak}} dBTP and may distort after encoding",
+      "clipping_one": "1 clipped sample: distortion a limiter can soften but not undo",
+      "clipping_other": "{{count}} clipped samples: distortion a limiter can soften but not undo",
+      "dcOffset": "The waveform sits off centre (DC offset), which wastes headroom",
+      "leadingSilence": "{{seconds}} s of silence before the music starts",
+      "trailingSilence": "{{seconds}} s of silence after the music ends",
+      "abruptStart": "Starts abruptly and may click",
+      "abruptEnd": "Ends abruptly and may click",
+      "lowSampleRate": "Sample rate is {{rate}} Hz; 44100 Hz or more sounds clearer"
+    },
+    "fix": {
+      "normalize": "Normalize to −14 LUFS",
+      "limiter": "Add a limiter at −1 dBTP",
+      "dc-filter": "Remove DC offset",
+      "trim": "Trim the silence",
+      "fade-in": "Add a short fade-in",
+      "fade-out": "Add a short fade-out"
+    },
+    "metric": {
+      "loudness": "Loudness",
+      "truePeak": "True peak",
+      "clipped": "Clipped samples",
+      "leading": "Silence at start",
+      "trailing": "Silence at end"
+    }
   }
 }

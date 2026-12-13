@@ -3868,6 +3868,56 @@
     "multitrackSession": "Multitrack-istunto",
     "untitledRecordings": "Nimettömät tallenteet",
     "midiUnreadable": "Tiedostoa ei voitu lukea MIDI-tiedostona.",
-    "midiNoNotes": "Tästä MIDI-tiedostosta ei löytynyt sävelkorkeuksia sisältäviä nuotteja."
+    "midiNoNotes": "Tästä MIDI-tiedostosta ei löytynyt sävelkorkeuksia sisältäviä nuotteja.",
+    "quickAudit": "Julkaisutarkistuksen korjaukset"
+  },
+  "trackAudit": {
+    "action": "Tarkista julkaisua varten",
+    "title": "Julkaisutarkistus",
+    "description": "Tarkistaa äänenvoimakkuuden, huiput ja hiljaiset kohdat selaimessasi. Käytä tallentaa uuden version ja asettaa sen kuuluvaksi kuulijoille; alkuperäinen jää Versioihin.",
+    "analysing": "Kuunnellaan kappaletta…",
+    "failed": "Kappaletta ei voitu analysoida",
+    "noAudio": "Kappaleen alkuperäistä ääntä ei ole saatavilla analyysiin",
+    "clean": "Valmis julkaisuun: äänenvoimakkuus, huiput ja reunat ovat kunnossa.",
+    "apply_one": "Käytä 1 korjaus uutena versiona",
+    "apply_other": "Käytä {{count}} korjausta uutena versiona",
+    "applying": "Tallennetaan uutta versiota…",
+    "compare": "Vertaa alkuperäistä ja viimeisteltyä",
+    "listenTo": "Kuuntele",
+    "sideOriginal": "Alkuperäinen",
+    "sidePolished": "Viimeistelty",
+    "play": "Toista vertailu",
+    "pause": "Keskeytä vertailu",
+    "previewing": "Päivitetään esikuuntelua…",
+    "waveOriginal": "Alkuperäinen aaltomuoto",
+    "wavePolished": "Viimeistelty aaltomuoto",
+    "issue": {
+      "tooQuiet": "Hiljaisempi kuin useimmat suoratoistokappaleet: nosta {{gain}} dB",
+      "tooLoud": "Kovempi kuin suoratoistopalvelut sen soittavat: ne hiljentävät sitä {{gain}} dB",
+      "peaksHot": "Huiput yltävät {{peak}} dBTP:hen ja voivat säröytyä pakkauksessa",
+      "clipping_one": "1 leikkautunut näyte: limitteri pehmentää säröä mutta ei poista sitä",
+      "clipping_other": "{{count}} leikkautunutta näytettä: limitteri pehmentää säröä mutta ei poista sitä",
+      "dcOffset": "Aaltomuoto on siirtynyt keskeltä (DC-siirtymä), mikä vie tilaa huipuilta",
+      "leadingSilence": "{{seconds}} s hiljaisuutta ennen musiikin alkua",
+      "trailingSilence": "{{seconds}} s hiljaisuutta musiikin jälkeen",
+      "abruptStart": "Alkaa äkisti ja voi naksahtaa",
+      "abruptEnd": "Loppuu äkisti ja voi naksahtaa",
+      "lowSampleRate": "Näytteenottotaajuus on {{rate}} Hz; 44100 Hz tai enemmän kuulostaa selkeämmältä"
+    },
+    "fix": {
+      "normalize": "Normalisoi −14 LUFS:iin",
+      "limiter": "Lisää limitteri −1 dBTP:hen",
+      "dc-filter": "Poista DC-siirtymä",
+      "trim": "Leikkaa hiljaisuus",
+      "fade-in": "Lisää lyhyt sisäänhäivytys",
+      "fade-out": "Lisää lyhyt uloshäivytys"
+    },
+    "metric": {
+      "loudness": "Äänenvoimakkuus",
+      "truePeak": "Todellinen huippu",
+      "clipped": "Leikkautuneet näytteet",
+      "leading": "Hiljaisuus alussa",
+      "trailing": "Hiljaisuus lopussa"
+    }
   }
 }

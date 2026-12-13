@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.603',
+    version: '0.0.604',
     sections: [
       {
         id: 'listen',
@@ -115,6 +115,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Check a track before you release it: Audit for release measures loudness, peaks and silence, suggests fixes, and lets you hear the original and the polished version side by side before saving the polished one as your new live version.',
           'Opening a release that no longer exists tells you it may have been deleted and offers a way back to your releases.',
           'Distribution explains in plain words which stores are not connected yet, instead of showing technical setup notes.',
           'Audience shares, listener locations, referrers and the volume setting write percentages the way your language does: 60% in English, 60 % in Finnish.',

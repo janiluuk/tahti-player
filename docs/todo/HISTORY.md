@@ -7586,3 +7586,7 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 
 - Performance audit round 2 (`frontend-perf-audit-2.md`, partial): cold Listen critical-path JS 2,059 → 1,902 KB raw, 660 → 609 KB gzip, measured on a static production build with idle prefetch stubbed. Mock fixtures no longer ship (`api/playables.ts`, lazy `mock-session` follow list, mock modules side-effect free in `vite.config.ts`); Add widget dialog, Radio Add station dialog and the booking calendar load on first open; ui `TrackTable` loads dnd-kit only for reorderable tables.
 - New todos from the user: `tahti-radio-themed-shows.md` (named shows wrapping a style of tracks, theme with now playing, history and upcoming for every station) and `track-release-audit.md` (Audit button: loudness, peaks, silence; normalize / crop / fade suggestions).
+
+## 2026-12-13 — Next 51k: Audit for release (0.0.604)
+
+- Studio track quick edits → Audit for release (`track-release-audit.md`, partial): browser analysis in a worker (BS.1770 loudness, true peak, clipping, DC, edge silence), plain-language issues with pre-ticked fixes, A/B preview with both waveforms on one scale (ui `Waveform` `peakScale`) and a shared playhead, Apply renders one edit list as a new live version (`renderEditorDraft` activate). Left: sounds-list entry, loudness range and mono checks, real-track check on beta.

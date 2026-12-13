@@ -18,6 +18,7 @@ packages/tahti-web/src/api/studio/studio-sounds.ts:611
 packages/tahti-web/src/components/CoverArtGenerator.tsx:67
 packages/tahti-web/src/components/ScreenAtlas.tsx:252
 packages/tahti-web/src/components/channel-clips/ClipEditorDialog.tsx:191
+packages/tahti-web/src/components/track-audit/useTrackAudit.ts:79
 packages/tahti-web/src/content/listenerWidgets.ts:344
 packages/tahti-web/src/content/listenerWidgets.ts:350
 packages/tahti-web/src/content/listenerWidgets.ts:383

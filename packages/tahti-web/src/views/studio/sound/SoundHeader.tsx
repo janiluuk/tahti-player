@@ -1,6 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
 import {
   AudioLinesIcon,
+  ClipboardCheckIcon,
   GaugeIcon,
   MoreHorizontalIcon,
   PauseIcon,
@@ -10,6 +11,7 @@ import {
   ScissorsIcon,
   SparklesIcon,
 } from 'lucide-react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
@@ -26,6 +28,12 @@ import {
 import { EntitySocialHeader } from '../../../components/EntitySocialHeader';
 import { PlayerWaveform } from '../../../components/PlayerWaveform';
 import type { SoundEditorState } from './useSoundEditor';
+
+const TrackAuditDialog = lazy(() =>
+  import('../../../components/track-audit/TrackAuditDialog').then((m) => ({
+    default: m.TrackAuditDialog,
+  })),
+);
 
 export function SoundHeader({
   id,
@@ -52,6 +60,10 @@ export function SoundHeader({
     quickBusy,
     onNormalize,
     onAutoTrim,
+    auditOpen,
+    setAuditOpen,
+    loadAuditSource,
+    onApplyAudit,
     masteringEnabled,
     saving,
     title,
@@ -66,6 +78,12 @@ export function SoundHeader({
     editList,
   } = state;
 
+  const [auditLoaded, setAuditLoaded] = useState(false);
+  useEffect(() => {
+    if (auditOpen) {
+      setAuditLoaded(true);
+    }
+  }, [auditOpen]);
   if (!item) {
     return null;
   }
@@ -142,6 +160,13 @@ export function SoundHeader({
               />
               <TrackContextMenu.Action
                 disabled={quickBusy !== null}
+                onClick={() => setAuditOpen(true)}
+                icon={<ClipboardCheckIcon size={16} aria-hidden />}
+              >
+                {t('studio:trackAudit.action')}
+              </TrackContextMenu.Action>
+              <TrackContextMenu.Action
+                disabled={quickBusy !== null}
                 onClick={onNormalize}
                 icon={<GaugeIcon size={16} aria-hidden />}
               >
@@ -173,6 +198,19 @@ export function SoundHeader({
               )}
             </TrackContextMenu.Content>
           </TrackContextMenu>
+          {auditLoaded ? (
+            <Suspense fallback={null}>
+              <TrackAuditDialog
+                isOpen={auditOpen}
+                onClose={() => setAuditOpen(false)}
+                loadSource={loadAuditSource}
+                applying={quickBusy === 'audit'}
+                onApply={(fixes, metrics) => {
+                  void onApplyAudit(fixes, metrics);
+                }}
+              />
+            </Suspense>
+          ) : null}
           <Tooltip content={t('studio:soundHeader.openAudioEditor')} side="top">
             <ButtonLink
               to="/studio/sounds/$id/editor"

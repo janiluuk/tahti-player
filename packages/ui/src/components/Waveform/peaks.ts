@@ -2,14 +2,16 @@
  * `0..1` magnitudes. wavesurfer draws bars from `|value|` and mirrors them
  * around the centre, so the values must stay non-negative: a signed `-1..1`
  * mapping would draw silence as full-height bars. */
-export function peaksToWaveSurfer(peaks: number[]): number[][] {
+export function peaksToWaveSurfer(peaks: number[], scale?: number): number[][] {
   if (peaks.length === 0) {
     return [[]];
   }
-  let max = 1;
-  for (const value of peaks) {
-    if (value > max) {
-      max = value;
+  let max = scale && scale > 0 ? scale : 1;
+  if (!scale) {
+    for (const value of peaks) {
+      if (value > max) {
+        max = value;
+      }
     }
   }
   return [peaks.map((value) => Math.min(1, Math.max(0, value / max)))];
