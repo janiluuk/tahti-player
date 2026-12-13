@@ -98,4 +98,39 @@ describe('eventPrice', () => {
       eventPrice({ description: LINKED_EVENTS, ticketUrl: 'https://lippu.fi' }),
     ).toBeNull();
   });
+
+  it('prefers structured isFree and priceText from the API over text heuristics', () => {
+    expect(
+      eventPrice({
+        description: 'Liput 20 €',
+        ticketUrl: 'https://biletti.fi/e/x',
+        isFree: true,
+        priceText: null,
+      }),
+    ).toEqual({ kind: 'free' });
+    expect(
+      eventPrice({
+        description: LINKED_EVENTS,
+        ticketUrl: 'https://biletti.fi/e/x',
+        isFree: false,
+        priceText: '22 €',
+      }),
+    ).toEqual({ kind: 'price', min: 22, max: null });
+    expect(
+      eventPrice({
+        description: LINKED_EVENTS,
+        ticketUrl: 'https://lippu.fi/e/x',
+        isFree: false,
+        priceText: '10/5€',
+      }),
+    ).toEqual({ kind: 'label', text: '10/5€' });
+    expect(
+      eventPrice({
+        description: LINKED_EVENTS,
+        ticketUrl: null,
+        isFree: false,
+        priceText: null,
+      }),
+    ).toBeNull();
+  });
 });

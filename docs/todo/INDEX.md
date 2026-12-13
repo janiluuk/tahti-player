@@ -75,7 +75,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [ci-performance-audit.md](ci-performance-audit.md) | Journeys sharded; Storybook 4 groups/chunk 45 + GuidelinesBanner remount fix (2026-12-07); left: watch four-group wall, isolate:false, turbo token, e2e timings refresh when skewed |
 | partial | [yaniho-hearthis-albums.md](yaniho-hearthis-albums.md) | Album track numbers, dense order, owner + board reorder shipped (tahti-org#1128, web); left: clean existing "artist - album - NN - title" names on production, 1:1 check against hearthis.at |
 | partial | [more-3d-visualizers.md](more-3d-visualizers.md) | Visualizers follow the artwork colour; left: 3-4 new 3D presets (user picks the list) |
-| partial | [event-page-description-price.md](event-page-description-price.md) | Readable paragraphs + price/Free on the event page shipped (0.0.601); left: org stores Linked Events/Biletti price, price on cards (call) |
+| partial | [event-page-description-price.md](event-page-description-price.md) | Readable paragraphs + price/Free on the event page (0.0.601) + structured Linked Events/Biletti `priceText`/`isFree` (tahti-org#1246, 0.0.607); left: price on cards (call) |
 | partial | [discover-events-tab.md](discover-events-tab.md) | Events tab with range / past / city / venue / search filters and calendar view, posting, banner crop, event page backdrop built; left: live post check, event gallery API deploy (tahti-org#1122 merged) |
 | partial | [mobile-bottom-nav-readability.md](mobile-bottom-nav-readability.md) | Taller bar that grows by the gesture-bar inset, bigger labels/icons; left: check on a real Android phone |
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
@@ -86,13 +86,10 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [next-50s-batch-2026-12.md](next-50s-batch-2026-12.md) | Next 50s (2026-12-07): payout emails, artist-name claim, Facebook Page events, artist protection in Help + READMEs |
 | partial | [next-50u-batch-2026-12.md](next-50u-batch-2026-12.md) | Next 50u (2026-12-12): allowlist cleanup, live checks folded 4 leaves, thread folding, artist tabs up, Finnish labels, distribution name guard; left: ops list |
 | partial | [next-50v-batch-2026-12.md](next-50v-batch-2026-12.md) | Next 50v (2026-12-12): events clear-filters, guided look at sign-up, Facebook per-Page tokens + import env pass-through, prod events positions filled; left: Facebook Pages + tokens |
-| partial | [next-50z-batch-2026-12.md](next-50z-batch-2026-12.md) | Next 50z: New releases Shift-queue + Play all, back keeps scroll; biletti todo |
-| partial | [next-50x-batch-2026-12.md](next-50x-batch-2026-12.md) | Next 50x: Esc back from full views, Latest DJ sets widget, Klubitus lineups; left scroll restore + carried items |
-| partial | [next-50y-batch-2026-12.md](next-50y-batch-2026-12.md) | Next 50y: pause/resume fade, map hover preview + Show venues, radio title entities |
 | partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Playlist imports incl. Rekordbox master.db + virtualized facets shipped; left: release scroll check on hardware |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
 | partial | [events-import-daily.md](events-import-daily.md) | 15+ filter + Konekellari/Klubitus (tahti-org#1238), venue positions (#1239, prod filled 191/195); importer shipped; prod extract 12→521 published (2026-12-04); clutter filter (baby / kids / care-home / community) shipped 2026-12-08; left: nightly leftover fill + spot-check of clutter removal |
-| partial | [next-50w-batch-2026-12.md](next-50w-batch-2026-12.md) | Next 50w: event lineups, Studio checklist; left carried items |
+| open    | [track-listing-right-click-context-menu.md](track-listing-right-click-context-menu.md) | Right-click context menu on track listings across Listen, Discover, Library, channels, releases, and playlists |
 | partial | [waveform-bold-reflection-cover-color.md](waveform-bold-reflection-cover-color.md) | Waveforms: bold, reflection and cover colours done on all playback surfaces (0.0.505); left: one real-device check ([next-40 slice 6](waveform-real-playback-check.md)) |
 | partial | [hearthis-to-tahti-release-cli.md](hearthis-to-tahti-release-cli.md) | `tahti hearthis release` shipped (slices 1-8); confirm product defaults + one live run |
 | partial | [hearthis-collections-cli.md](hearthis-collections-cli.md) | `tahti hearthis collection`, `collections create` and the shared upload ledger shipped; left: one live run |
@@ -134,8 +131,8 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | blocked | [desktop-smart-playlists.md](desktop-smart-playlists.md) | Manual check on real 10k+ desktop library |
 | blocked | [import-provider-set-to-native-library.md](import-provider-set-to-native-library.md) | Manual desktop run vs real hearthis.at / SoundCloud |
 | partial | [desktop-ui-slowness.md](desktop-ui-slowness.md) | Ambient backdrop cheap path + softer PlayerBar blur (2026-11-19); waiting on the user's scroll check |
-| partial | [frontend-perf-audit-2.md](frontend-perf-audit-2.md) | Cold Listen JS 660 → 609 KB gzip (0.0.603); left: English catalogue split, lazy track menu, one overlay stack, motion features, light read-only tables |
-| open | [tahti-radio-themed-shows.md](tahti-radio-themed-shows.md) | Tahti Radio named shows that wrap a style of tracks, shown with now playing; track history and upcoming programmes for every station |
+| partial | [frontend-perf-audit-2.md](frontend-perf-audit-2.md) | Initial `/` JS 504 KB gzip (0.0.607): discover locale split, lazy track menu, light `RadioTrackTable`; left: further English catalogue split, one overlay stack, `domAnimation` check |
+| partial | [tahti-radio-themed-shows.md](tahti-radio-themed-shows.md) | Tahti Radio station page + catalog station history/programme shipped (0.0.607); left: themed shows model/playout/admin + upcoming programmes for every station |
 | partial | [track-release-audit.md](track-release-audit.md) | Audit for release shipped (0.0.604–0.0.605): analysis incl. loudness range + mono, fixes, A/B, apply = new live version, entry from the tracks list; left: real-track check on beta |
 
 ## Fold rule (copy into CLAUDE / chat)

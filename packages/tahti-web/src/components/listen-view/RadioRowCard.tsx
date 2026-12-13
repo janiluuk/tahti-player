@@ -6,6 +6,7 @@ import { Button, Card, InlineError, Tooltip } from '@tahti-player/ui';
 
 import type { EnabledInternetRadioPreset } from '../../api/client';
 import type { MyRadioStation } from '../../api/my-radio-stations';
+import { TAHTI_RADIO_SLUG } from '../../api/playables';
 import type { TahtiPlayable } from '../../api/types';
 import {
   RADIO_STATIONS,
@@ -110,23 +111,33 @@ export function RadioRowCard({
     : undefined;
   if (item.kind === 'tahti') {
     return (
-      <Card
-        surface="neutral"
-        title={
-          <Link to="/radio" className="hover:underline">
-            {item.title}
-          </Link>
-        }
-        subtitle={unavailable ?? nowPlaying ?? t('radio.stationCardSubtitle')}
-        playLabel={failedPlayLabel}
-        itemName={item.title}
-        src={item.playable.coverUrl || undefined}
-        seed={item.id}
-        isPlaying={isPlaying}
-        onPlay={onPlay}
-        favorited={favorited}
-        onFavorite={onFavorite}
-      />
+      <div
+        className="group relative w-fit"
+        onPointerEnter={warmRadioRoute}
+        onFocus={warmRadioRoute}
+      >
+        <Card
+          surface="neutral"
+          title={
+            <Link
+              to="/radio/station/$stationId"
+              params={{ stationId: TAHTI_RADIO_SLUG }}
+              className="hover:underline"
+            >
+              {item.title}
+            </Link>
+          }
+          subtitle={unavailable ?? nowPlaying ?? t('radio.stationCardSubtitle')}
+          playLabel={failedPlayLabel}
+          itemName={item.title}
+          src={item.playable.coverUrl || undefined}
+          seed={item.id}
+          isPlaying={isPlaying}
+          onPlay={onPlay}
+          favorited={favorited}
+          onFavorite={onFavorite}
+        />
+      </div>
     );
   }
   if (item.kind === 'mine') {

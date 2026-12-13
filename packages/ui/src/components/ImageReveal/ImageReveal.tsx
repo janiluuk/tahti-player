@@ -1,5 +1,12 @@
 import { AnimatePresence, m } from 'motion/react';
-import { FC, ReactNode, SyntheticEvent, useState } from 'react';
+import {
+  FC,
+  ReactNode,
+  SyntheticEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import { useSkipEnterMotion } from '../../hooks/useSkipEnterMotion';
 import { cn } from '../../utils';
@@ -48,18 +55,16 @@ const ImageRevealContent: FC<ImageRevealProps> = ({
   const [cached] = useState(() => Boolean(src && loadedImages.has(src)));
   const animationsDisabled = !enabled || !!prefersReduced || cached;
 
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [loaded, setLoaded] = useState(cached);
   const [errored, setErrored] = useState(false);
 
   const showImage = Boolean(src) && !errored;
 
-  const handleLoad = (event: SyntheticEvent<HTMLImageElement>) => {
+  const markLoaded = (img: HTMLImageElement) => {
     if (src) {
       loadedImages.delete(src);
-      loadedImages.set(
-        src,
-        event.currentTarget.cloneNode(false) as HTMLImageElement,
-      );
+      loadedImages.set(src, img.cloneNode(false) as HTMLImageElement);
       if (loadedImages.size > MAX_CACHED_IMAGES) {
         const oldest = loadedImages.keys().next().value;
         if (oldest !== undefined) {
@@ -68,6 +73,18 @@ const ImageRevealContent: FC<ImageRevealProps> = ({
       }
     }
     setLoaded(true);
+  };
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!loaded && !errored && img && img.complete && img.naturalWidth > 0) {
+      markLoaded(img);
+      onLoad?.();
+    }
+  }, [src, loaded, errored]);
+
+  const handleLoad = (event: SyntheticEvent<HTMLImageElement>) => {
+    markLoaded(event.currentTarget);
     onLoad?.();
   };
 
@@ -84,6 +101,7 @@ const ImageRevealContent: FC<ImageRevealProps> = ({
       {showImage &&
         (animationsDisabled ? (
           <img
+            ref={imgRef}
             src={src}
             srcSet={srcSet}
             sizes={srcSet ? sizes : undefined}
@@ -96,6 +114,7 @@ const ImageRevealContent: FC<ImageRevealProps> = ({
           />
         ) : (
           <m.img
+            ref={imgRef}
             key={src}
             src={src}
             srcSet={srcSet}

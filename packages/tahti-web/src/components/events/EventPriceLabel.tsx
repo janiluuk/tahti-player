@@ -16,19 +16,24 @@ export function eventPriceText(price: EventPrice, freeLabel: string): string {
   if (price.kind === 'free') {
     return freeLabel;
   }
+  if (price.kind === 'label') {
+    return price.text;
+  }
   return price.max == null
     ? euros(price.min)
     : `${euros(price.min)} – ${euros(price.max)}`;
 }
 
-/** What the event costs, read from its description; Free when there is no
- * price and no ticket link. Renders nothing when tickets are sold but the
- * price is unknown. */
 export function EventPriceLabel({
   event,
   className,
 }: {
-  event: { description?: string | null; ticketUrl?: string | null };
+  event: {
+    description?: string | null;
+    ticketUrl?: string | null;
+    priceText?: string | null;
+    isFree?: boolean | null;
+  };
   className?: string;
 }) {
   const { t } = useTranslation('web');

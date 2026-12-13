@@ -9,7 +9,6 @@ import {
   STUDIO_NAMESPACE,
 } from './lazyLocales';
 import { DEFAULT_LOCALE } from './locales';
-import discover_en_US from './locales/discover/en_US.json';
 import en_US from './locales/en_US.json';
 import listen_en_US from './locales/listen/en_US.json';
 
@@ -17,7 +16,6 @@ export const resources = {
   en_US: {
     ...en_US,
     [LISTEN_NAMESPACE]: listen_en_US,
-    [DISCOVER_NAMESPACE]: discover_en_US,
   },
 } as const;
 

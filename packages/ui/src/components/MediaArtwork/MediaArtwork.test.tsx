@@ -482,4 +482,30 @@ describe('MediaArtwork renditions', () => {
       'https://s3.example/b.png?sig',
     );
   });
+
+  it('retries failed artwork when the browser comes back online', () => {
+    render(
+      <MediaArtworkDefaultProvider value={() => '/default/cover.webp'}>
+        <MediaArtwork
+          src="https://media.example/transient.jpg"
+          alt="Transient"
+          imageReveal={false}
+        />
+      </MediaArtworkDefaultProvider>,
+    );
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      'https://media.example/transient.jpg',
+    );
+    fireEvent.error(screen.getByRole('img'));
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      '/default/cover.webp',
+    );
+    fireEvent(window, new Event('online'));
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      'https://media.example/transient.jpg',
+    );
+  });
 });

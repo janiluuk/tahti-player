@@ -59,7 +59,9 @@ export function eventDescriptionBlocks(text: string): EventDescriptionBlocks {
 }
 
 export type EventPrice =
-  { kind: 'free' } | { kind: 'price'; min: number; max: number | null };
+  | { kind: 'free' }
+  | { kind: 'price'; min: number; max: number | null }
+  | { kind: 'label'; text: string };
 
 const AMOUNT = String.raw`(\d{1,4}(?:[.,]\d{1,2})?)`;
 const EURO_AFTER = String.raw`(?:€|e(?=[\s,.;:)!]|$)|eur(?:oa|o|os)?(?![\p{L}]))`;
@@ -104,15 +106,31 @@ export function eventPriceFromText(text: string): EventPrice | null {
   return null;
 }
 
-/** What an event costs: the price in its description, else free when it has
- * no tickets to buy. Null when tickets exist but the price is unknown. */
 export function eventPrice(event: {
   description?: string | null;
   ticketUrl?: string | null;
+  priceText?: string | null;
+  isFree?: boolean | null;
 }): EventPrice | null {
+  if (event.isFree === true) {
+    return { kind: 'free' };
+  }
+  const structured = event.priceText?.trim();
+  if (structured) {
+    const slashPrice = /^\d+(?:[.,]\d{1,2})?\s*\/\s*\d+/.test(structured);
+    if (slashPrice) {
+      return { kind: 'label', text: structured };
+    }
+    return (
+      eventPriceFromText(structured) ?? { kind: 'label', text: structured }
+    );
+  }
   const fromText = eventPriceFromText(event.description ?? '');
   if (fromText) {
     return fromText;
   }
-  return event.ticketUrl ? null : { kind: 'free' };
+  if (event.isFree === false || event.ticketUrl) {
+    return null;
+  }
+  return { kind: 'free' };
 }

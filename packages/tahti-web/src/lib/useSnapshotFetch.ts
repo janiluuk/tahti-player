@@ -97,6 +97,10 @@ export function useSnapshotFetch<T>(
   loadRef.current = load;
 
   const shownKey = useRef(key);
+  const updatedAtRef = useRef<number | null>(initial?.at ?? null);
+  updatedAtRef.current = updatedAt;
+  const errorRef = useRef<string | null>(null);
+  errorRef.current = error;
 
   useEffect(() => {
     let cancelled = false;
@@ -130,6 +134,40 @@ export function useSnapshotFetch<T>(
       cancelled = true;
     };
   }, [key, attempt]);
+
+  useEffect(() => {
+    if (typeof document === 'undefined' || typeof window === 'undefined') {
+      return;
+    }
+    const refreshIfStale = () => {
+      if (document.visibilityState === 'hidden') {
+        return;
+      }
+      const at = updatedAtRef.current;
+      if (
+        errorRef.current !== null ||
+        at === null ||
+        Date.now() - at >= SNAPSHOT_MAX_AGE_MS
+      ) {
+        setAttempt((n) => n + 1);
+      }
+    };
+    const remaining =
+      updatedAt !== null
+        ? Math.max(1_000, SNAPSHOT_MAX_AGE_MS - (Date.now() - updatedAt))
+        : null;
+    const timer =
+      remaining !== null ? window.setTimeout(refreshIfStale, remaining) : null;
+    document.addEventListener('visibilitychange', refreshIfStale);
+    window.addEventListener('online', refreshIfStale);
+    return () => {
+      if (timer !== null) {
+        window.clearTimeout(timer);
+      }
+      document.removeEventListener('visibilitychange', refreshIfStale);
+      window.removeEventListener('online', refreshIfStale);
+    };
+  }, [key, updatedAt]);
 
   return {
     data,

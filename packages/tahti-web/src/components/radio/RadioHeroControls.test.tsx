@@ -48,7 +48,7 @@ vi.mock('@tahti-player/ui', async (importOriginal) => {
     }: {
       children: React.ReactNode;
       to: string;
-      params?: { slug: string };
+      params?: { slug?: string; stationId?: string };
       search?: Record<string, unknown>;
       'aria-label'?: string;
       'data-testid'?: string;
@@ -61,7 +61,9 @@ vi.mock('@tahti-player/ui', async (importOriginal) => {
             Object.entries(search).map(([key, value]) => [key, String(value)]),
           ).toString()}`
         : '';
-      const path = to.replace('$slug', params?.slug ?? '');
+      const path = to
+        .replace('$slug', params?.slug ?? '')
+        .replace('$stationId', params?.stationId ?? '');
       return (
         <a href={`${path}${query}`} {...rest}>
           {children}
@@ -77,7 +79,7 @@ describe('RadioStationActions', () => {
     cleanup();
   });
 
-  it('opens the radio channel page without a calendar deep-link', () => {
+  it('opens the Tahti Radio station page instead of an artist channel page', () => {
     render(
       <RadioStationActions
         favorited={false}
@@ -90,8 +92,8 @@ describe('RadioStationActions', () => {
     );
 
     const link = screen.getByTestId('radio-open-channel');
-    expect(link.getAttribute('href')).toBe('/channel/tahti-radio?view=channel');
-    expect(link.getAttribute('href')).not.toContain('calendar');
+    expect(link.getAttribute('href')).toBe('/radio/station/tahti-radio');
+    expect(link.getAttribute('href')).not.toContain('/channel/');
   });
 
   it('uses the active station slug for open channel', () => {

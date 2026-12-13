@@ -10,17 +10,20 @@ export type RadioRingCurrent =
   | { kind: 'station'; id: string };
 
 function sameStop(stop: RadioRingStop, current: RadioRingCurrent): boolean {
+  if (stop.kind === 'station' && stop.id === TAHTI_RADIO_SLUG) {
+    return (
+      (current.kind === 'station' && current.id === TAHTI_RADIO_SLUG) ||
+      (current.kind === 'channel' && current.slug === TAHTI_RADIO_SLUG)
+    );
+  }
   return stop.kind === 'channel'
     ? current.kind === 'channel' && current.slug === stop.slug
     : current.kind === 'station' && current.id === stop.id;
 }
 
-/** The stations a radio page can step through, in the order the Radio
- * pages list them: Tahti Radio first, then the curated stations. A radio
- * channel that isn't Tahti Radio joins the front of its own ring. */
 export function radioStationRing(current?: RadioRingCurrent): RadioRingStop[] {
   const ring: RadioRingStop[] = [
-    { kind: 'channel', slug: TAHTI_RADIO_SLUG, name: 'Tahti Radio' },
+    { kind: 'station', id: TAHTI_RADIO_SLUG, name: 'Tahti Radio' },
     ...RADIO_STATIONS.map((station) => ({
       kind: 'station' as const,
       id: station.id,
@@ -36,8 +39,6 @@ export function radioStationRing(current?: RadioRingCurrent): RadioRingStop[] {
   return ring;
 }
 
-/** The stops either side of `current`, wrapping round at both ends; null
- * when `current` isn't in the ring or is the only stop. */
 export function radioRingNeighbors(
   current: RadioRingCurrent,
 ): { prev: RadioRingStop; next: RadioRingStop } | null {

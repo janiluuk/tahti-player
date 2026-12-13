@@ -27,7 +27,7 @@ import {
 } from '@tahti-player/ui';
 
 import { TAHTI_RADIO_SLUG } from '../api/client';
-import { radioStationIdForPlayable } from '../content/radioStations';
+import { radioStationRouteIdForPlayable } from '../content/radioStations';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { usePhonePlayerMinimized } from '../hooks/usePhonePlayerMinimized';
 import { usePlaybackErrorToast } from '../hooks/usePlaybackErrorToast';
@@ -160,7 +160,7 @@ export function ConnectedPlayerBar() {
   const soundId = soundIdFromPlayableId(playable?.id ?? currentId);
   const artistSlug = playable?.channelSlug;
   const radioStationId = playable
-    ? radioStationIdForPlayable(playable)
+    ? radioStationRouteIdForPlayable(playable)
     : undefined;
   const openRadioStation = radioStationId
     ? () => {
@@ -588,7 +588,10 @@ export function ConnectedPlayerBar() {
                 (playable?.kind === 'radio'
                   ? artistSlug === TAHTI_RADIO_SLUG
                     ? () => {
-                        void navigate({ to: '/radio' });
+                        void navigate({
+                          to: '/radio/station/$stationId',
+                          params: { stationId: TAHTI_RADIO_SLUG },
+                        });
                       }
                     : undefined
                   : artistSlug

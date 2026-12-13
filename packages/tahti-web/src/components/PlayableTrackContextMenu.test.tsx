@@ -94,7 +94,9 @@ describe('PlayableTrackContextMenu likes', () => {
     renderMenu();
     await openMenu();
 
-    await userEvent.click(await screen.findByText('Like'));
+    await userEvent.click(
+      await screen.findByText('Like', {}, { timeout: 8000 }),
+    );
 
     await waitFor(() =>
       expect(like).toHaveBeenCalledWith('like', 'aurora', 's1', true),

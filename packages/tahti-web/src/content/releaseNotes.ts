@@ -40,12 +40,16 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.606',
+    version: '0.0.607',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Tahti Radio has its own station page with the station dial, schedule and live status, and every station page shows the current programme and tracks just played.',
+          'Covers on the Listen page recover cleanly after your device wakes from sleep or reconnects, instead of staying blank.',
+          'Event pages show the ticket price or Free straight from the listing when available, even when the description does not repeat it.',
+          'Pages open lighter on first visit now that extra menus and catalog text load only when you use them.',
           'Jouluradio is in everyone’s Stations row for the season, and stations without a logo show Tahti’s artwork instead of a blank tile.',
           'Events starting within two days say Today 18:00 or Tomorrow 15:00, so you see at a glance how soon they are.',
           'The full-screen event banner keeps its previous and next arrows, so you can flip through events without closing it.',

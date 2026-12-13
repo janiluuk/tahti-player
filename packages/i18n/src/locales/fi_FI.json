@@ -4325,6 +4325,8 @@
       "cancel": "Peruuta"
     },
     "playableTrackTable": {
+      "addTracksToQueue_one": "Lisätäänkö {{count}} kappale jonoon?",
+      "addTracksToQueue_other": "Lisätäänkö {{count}} kappaletta jonoon?",
       "thisAddsEveryTrackIn": "Tämä lisää jokaisen tämän listan kappaleen soittojonoosi.",
       "cancel": "Peruuta",
       "addToQueue": "Lisää jonoon"

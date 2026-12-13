@@ -1,3 +1,5 @@
+import { TAHTI_RADIO_SLUG } from '../api/playables';
+
 export type RadioStation = {
   id: string;
   name: string;
@@ -152,6 +154,21 @@ export function radioStationIdForPlayable(playable: {
     )?.id;
   }
   return undefined;
+}
+
+export function radioStationRouteIdForPlayable(playable: {
+  id: string;
+  title?: string | null;
+  artist?: string | null;
+  channelSlug?: string | null;
+}): string | undefined {
+  if (
+    playable.id === `radio:${TAHTI_RADIO_SLUG}` ||
+    playable.channelSlug === TAHTI_RADIO_SLUG
+  ) {
+    return TAHTI_RADIO_SLUG;
+  }
+  return radioStationIdForPlayable(playable);
 }
 
 export function radioStationPlayable(

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   clearSnapshots,
@@ -129,5 +129,28 @@ describe('useSnapshotFetch', () => {
       JSON.stringify({ at: Date.now() - 60_000, value: { n: 1 } }),
     );
     expect(peekSnapshot('recent')).toEqual({ n: 1 });
+  });
+
+  it('refreshes when the tab becomes visible after presigned links expire', async () => {
+    let calls = 0;
+    let now = 1_000_000;
+    const nowSpy = vi.spyOn(Date, 'now').mockImplementation(() => now);
+    try {
+      const hook = renderHook(() =>
+        useSnapshotFetch('stale-on-wake', async () => {
+          calls += 1;
+          return { n: calls };
+        }),
+      );
+      await waitFor(() => expect(hook.result.current.data).toEqual({ n: 1 }));
+      now += SNAPSHOT_MAX_AGE_MS + 1000;
+      act(() => {
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+      await waitFor(() => expect(hook.result.current.data).toEqual({ n: 2 }));
+      expect(calls).toBe(2);
+    } finally {
+      nowSpy.mockRestore();
+    }
   });
 });
