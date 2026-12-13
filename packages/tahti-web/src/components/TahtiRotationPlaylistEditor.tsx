@@ -48,10 +48,13 @@ const RowMenuContext = createContext<RowMenuContextValue>({
 
 /** Row menu that moves a track without dragging, for touch screens and
  * keyboards where the table's pointer drag does not work. */
-const RotationRowMenu: FC<{ track: Track; children: ReactNode }> = ({
-  track,
-  children,
-}) => {
+const RotationRowMenu: FC<{
+  track: Track;
+  children: ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  align?: 'start' | 'center' | 'end';
+}> = ({ track, children, open, onOpenChange, align }) => {
   const { t } = useTranslation(['web', 'admin']);
   const { ids, move } = useContext(RowMenuContext);
   const index = ids.indexOf(track.source.id);
@@ -84,9 +87,9 @@ const RotationRowMenu: FC<{ track: Track; children: ReactNode }> = ({
   ];
 
   return (
-    <TrackContextMenu>
+    <TrackContextMenu open={open} onOpenChange={onOpenChange}>
       <TrackContextMenu.Trigger>{children}</TrackContextMenu.Trigger>
-      <TrackContextMenu.Content>
+      <TrackContextMenu.Content align={align}>
         <TrackContextMenu.Header
           title={track.title}
           subtitle={track.artists[0]?.name}

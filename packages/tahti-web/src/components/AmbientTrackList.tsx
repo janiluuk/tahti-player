@@ -239,20 +239,21 @@ export function AmbientTrackList({
       ) : showGrid ? (
         <CardGrid data-testid="ambient-track-grid">
           {items.map((item) => (
-            <Card
-              key={item.id}
-              src={item.coverUrl ?? undefined}
-              title={item.titleNode ?? item.title}
-              subtitle={item.artist || undefined}
-              surface="neutral"
-              onPlay={item.onPlay}
-              onQueue={item.onQueue}
-              isPlaying={item.isPlaying}
-              isCurrent={item.isCurrent}
-              playLabel={webT()('a11yNamed.play', { name: item.title })}
-              pauseLabel={webT()('a11yNamed.pause', { name: item.title })}
-              queueLabel={webT()('a11yNamed.queue', { name: item.title })}
-            />
+            <div key={item.id} onContextMenu={item.onContextMenu}>
+              <Card
+                src={item.coverUrl ?? undefined}
+                title={item.titleNode ?? item.title}
+                subtitle={item.artist || undefined}
+                surface="neutral"
+                onPlay={item.onPlay}
+                onQueue={item.onQueue}
+                isPlaying={item.isPlaying}
+                isCurrent={item.isCurrent}
+                playLabel={webT()('a11yNamed.play', { name: item.title })}
+                pauseLabel={webT()('a11yNamed.pause', { name: item.title })}
+                queueLabel={webT()('a11yNamed.queue', { name: item.title })}
+              />
+            </div>
           ))}
         </CardGrid>
       ) : (

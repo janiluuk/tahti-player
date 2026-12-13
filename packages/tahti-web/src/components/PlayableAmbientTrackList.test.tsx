@@ -258,6 +258,25 @@ describe('PlayableAmbientTrackList row actions', () => {
     expect(screen.getByText('Minh Nguyen')).toBeTruthy();
     expect(screen.queryByText('Minh Nguyen — Acoustic Set')).toBeNull();
   });
+
+  it('opens the track context menu on right-click and skips Shift+right-click', async () => {
+    await renderWithRouter(
+      <PlayableAmbientTrackList items={items.slice(0, 2)} />,
+    );
+    const rows = screen.getAllByTestId('ambient-track-row');
+    fireEvent.contextMenu(rows[0]!, {
+      shiftKey: true,
+      clientX: 20,
+      clientY: 30,
+    });
+    expect(screen.queryByText('Play now')).toBeNull();
+
+    fireEvent.contextMenu(rows[0]!, { clientX: 120, clientY: 90 });
+    expect(
+      await screen.findByText('Play now', {}, { timeout: 8000 }),
+    ).toBeTruthy();
+    expect(screen.getByText('Add to queue')).toBeTruthy();
+  });
 });
 
 describe('PlayableAmbientTrackList empty', () => {
