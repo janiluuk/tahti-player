@@ -28,10 +28,10 @@ function ReportList({
   reports: MyContentReport[] | null;
   emptyTitle: string;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const closeSettings = useSettingsModalStore((s) => s.close);
   if (!reports) {
-    return <PageLoading label={t('myReports.loading')} />;
+    return <PageLoading label={t('settings:myReports.loading')} />;
   }
   if (reports.length === 0) {
     return <PageEmpty title={emptyTitle} />;
@@ -52,20 +52,20 @@ function ReportList({
                 className="h-auto p-0 font-bold"
                 onClick={closeSettings}
               >
-                {report.targetLabel ?? t('myReports.removed')}
+                {report.targetLabel ?? t('settings:myReports.removed')}
               </ButtonLink>
             ) : (
               <span className="font-bold">
-                {report.targetLabel ?? t('myReports.removed')}
+                {report.targetLabel ?? t('settings:myReports.removed')}
               </span>
             )}
             <span className="text-foreground-secondary block text-xs">
-              {t(`myReports.reason.${report.reason}`)} ·{' '}
+              {t(`settings:myReports.reason.${report.reason}`)} ·{' '}
               <ListingDate value={report.createdAt} />
             </span>
           </span>
           <Badge variant="pill" color={STATUS_COLOR[report.status]}>
-            {t(`myReports.status.${report.status}`)}
+            {t(`settings:myReports.status.${report.status}`)}
           </Badge>
         </li>
       ))}
@@ -76,7 +76,7 @@ function ReportList({
 /** Settings → Account → Reports: what you reported and what was reported
  * about your work, with where each stands. Never who reported you. */
 export function ReportsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const hasChannel = useAuthStore((s) => Boolean(s.user?.channel));
   const [mine, setMine] = useState<MyContentReport[] | null>(null);
   const [aboutMe, setAboutMe] = useState<MyContentReport[] | null>(null);
@@ -103,19 +103,22 @@ export function ReportsPanel() {
   return (
     <div className="flex flex-col gap-4">
       <StudioPanel
-        title={t('myReports.filedTitle')}
-        description={t('myReports.filedDescription')}
+        title={t('settings:myReports.filedTitle')}
+        description={t('settings:myReports.filedDescription')}
       >
-        <ReportList reports={mine} emptyTitle={t('myReports.filedEmpty')} />
+        <ReportList
+          reports={mine}
+          emptyTitle={t('settings:myReports.filedEmpty')}
+        />
       </StudioPanel>
       {hasChannel && (
         <StudioPanel
-          title={t('myReports.aboutTitle')}
-          description={t('myReports.aboutDescription')}
+          title={t('settings:myReports.aboutTitle')}
+          description={t('settings:myReports.aboutDescription')}
         >
           <ReportList
             reports={aboutMe}
-            emptyTitle={t('myReports.aboutEmpty')}
+            emptyTitle={t('settings:myReports.aboutEmpty')}
           />
         </StudioPanel>
       )}

@@ -8,7 +8,7 @@ import { fetchMeProfile, patchMeProfile } from '../../api/studio-extras';
 import { HelpTitle } from '../../components/HelpTitle';
 
 export function NewsFeedUrlField() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [url, setUrl] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -39,8 +39,8 @@ export function NewsFeedUrlField() {
     setUrl(result.data.newsFeedUrl ?? '');
     toast.success(
       url.trim()
-        ? t('newsFeedUrlFieldStates.newsFeedSaved')
-        : t('newsFeedUrlFieldStates.newsFeedRemovedFromYour'),
+        ? t('settings:newsFeedUrlFieldStates.newsFeedSaved')
+        : t('settings:newsFeedUrlFieldStates.newsFeedRemovedFromYour'),
     );
   };
 
@@ -48,8 +48,8 @@ export function NewsFeedUrlField() {
     <section className="flex flex-col gap-3">
       <HelpTitle
         as="span"
-        title={t('newsFeedUrlField.newsFeed')}
-        help={t('newsFeedUrlField.anRssOrAtomFeed')}
+        title={t('settings:newsFeedUrlField.newsFeed')}
+        help={t('settings:newsFeedUrlField.anRssOrAtomFeed')}
       />
       <form
         className="flex flex-col gap-3"
@@ -63,14 +63,14 @@ export function NewsFeedUrlField() {
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
-          label={t('newsFeedUrlField.feedUrl')}
+          label={t('settings:newsFeedUrlField.feedUrl')}
           value={url}
           placeholder="https://example.com/feed.xml"
           onChange={(e) => setUrl(e.target.value)}
         />
         <div className="flex justify-end">
           <SaveButton
-            label={t('newsFeedUrlField.saveNewsFeed')}
+            label={t('settings:newsFeedUrlField.saveNewsFeed')}
             saving={saving}
             type="submit"
           />

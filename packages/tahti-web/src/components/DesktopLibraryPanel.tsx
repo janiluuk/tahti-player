@@ -26,7 +26,7 @@ import {
   type NativeLibraryTrack,
   type NativeTrackFilters,
 } from '../lib/nativeLibrary';
-import { webT } from '../lib/webT';
+import { libraryT } from '../lib/webT';
 import { DesktopLibraryContent } from './desktop-library/DesktopLibraryContent';
 import { DesktopLibraryDialogs } from './desktop-library/DesktopLibraryDialogs';
 import { ItunesImportDialog } from './desktop-library/ItunesImportDialog';
@@ -43,7 +43,7 @@ import type { BrowseKind } from './LocalLibraryBrowse';
 import { NATIVE_TRACK_COLUMNS, toNativeSort } from './nativeTrackColumns';
 
 export function DesktopLibraryPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const nativePlayer = hasNativePlayer();
   const nativeLibrary = getNativeLibrary();
   const initialView = useRef(loadViewState()).current;
@@ -173,9 +173,12 @@ export function DesktopLibraryPanel() {
       (movedTo) => {
         if (movedTo) {
           toast.warning(i18n.t('web:toasts.libraryFileDamagedReset'), {
-            description: t('desktopLibraryPanelLabels.theDamagedFileWasKept', {
-              movedTo,
-            }),
+            description: t(
+              'library:desktopLibraryPanelLabels.theDamagedFileWasKept',
+              {
+                movedTo,
+              },
+            ),
             duration: Infinity,
           });
         }
@@ -273,7 +276,7 @@ export function DesktopLibraryPanel() {
       setNativeError(
         error instanceof Error
           ? error.message
-          : t('desktopLibraryPanelLeftovers.libraryUnavailable'),
+          : t('library:desktopLibraryPanelLeftovers.libraryUnavailable'),
       );
     }
   }, [nativeLibrary]);
@@ -316,7 +319,7 @@ export function DesktopLibraryPanel() {
           toast.error(
             error instanceof Error
               ? error.message
-              : t('desktopLibraryPanelLeftovers.couldNotLoadGroups'),
+              : t('library:desktopLibraryPanelLeftovers.couldNotLoadGroups'),
           );
         }
       })
@@ -355,8 +358,8 @@ export function DesktopLibraryPanel() {
       const removed = await nativeLibrary.removeMany(ids);
       toast.success(
         removed === 1 && title
-          ? webT()('desktopLib30k.removedTitle', { title })
-          : webT()('desktopLib30k.removedTracks', {
+          ? libraryT()('library:desktopLib30k.removedTitle', { title })
+          : libraryT()('library:desktopLib30k.removedTracks', {
               count: removed,
               n: formatNumber(removed),
             }),
@@ -366,7 +369,7 @@ export function DesktopLibraryPanel() {
       toast.error(
         error instanceof Error
           ? error.message
-          : t('desktopLibraryPanelLeftovers.couldNotRemoveTracks'),
+          : t('library:desktopLibraryPanelLeftovers.couldNotRemoveTracks'),
       );
     }
     await refreshNative();

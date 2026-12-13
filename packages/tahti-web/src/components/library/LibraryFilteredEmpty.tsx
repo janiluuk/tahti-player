@@ -14,19 +14,22 @@ export function LibraryFilteredEmpty({
   filtered: boolean;
   onClear: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const needle = query.trim();
   const clearLabel = filtered
     ? needle
-      ? t('libraryFilteredEmpty.clearFilters')
-      : t('libraryFilteredEmpty.clearFilter')
-    : t('libraryFilteredEmpty.clearSearch');
+      ? t('library:libraryFilteredEmpty.clearFilters')
+      : t('library:libraryFilteredEmpty.clearFilter')
+    : t('library:libraryFilteredEmpty.clearSearch');
   return (
     <PageEmpty
       title={
         needle
-          ? t('libraryFilteredEmpty.noMatchQuery', { noun, query: needle })
-          : t('libraryFilteredEmpty.noMatchFilter', { noun })
+          ? t('library:libraryFilteredEmpty.noMatchQuery', {
+              noun,
+              query: needle,
+            })
+          : t('library:libraryFilteredEmpty.noMatchFilter', { noun })
       }
       action={
         <Button size="sm" variant="secondary" onClick={onClear}>

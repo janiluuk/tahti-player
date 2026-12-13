@@ -29,7 +29,7 @@ export function TrackRowActions({
   onInspect,
   onRemove,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   return (
     <>
       <>
@@ -40,7 +40,7 @@ export function TrackRowActions({
             onClick={() => onRelink(track)}
             disabled={loading}
           >
-            {t('trackRowActions.locate')}
+            {t('library:trackRowActions.locate')}
           </Button>
         ) : (
           <>
@@ -48,7 +48,7 @@ export function TrackRowActions({
               <Button
                 size="icon-sm"
                 variant="text"
-                aria-label={t('trackRowActionsLabels.playTitle', {
+                aria-label={t('library:trackRowActionsLabels.playTitle', {
                   title: track.title,
                 })}
                 onClick={() => onPlay(track)}
@@ -60,21 +60,24 @@ export function TrackRowActions({
               <Button
                 size="sm"
                 variant="text"
-                aria-label={t('trackRowActionsLabels.queueTitle', {
+                aria-label={t('library:trackRowActionsLabels.queueTitle', {
                   title: track.title,
                 })}
                 onClick={() => onQueue(track)}
               >
-                {t('trackRowActions.queue')}
+                {t('library:trackRowActions.queue')}
               </Button>
             </Tooltip>
             <Tooltip content={t('tooltips.revealInFolder')} side="top">
               <Button
                 size="icon-sm"
                 variant="text"
-                aria-label={t('trackRowActionsLabels.revealTitleInFolder', {
-                  title: track.title,
-                })}
+                aria-label={t(
+                  'library:trackRowActionsLabels.revealTitleInFolder',
+                  {
+                    title: track.title,
+                  },
+                )}
                 onClick={() => onReveal(track)}
               >
                 <FolderOpenIcon size={14} aria-hidden />
@@ -84,7 +87,7 @@ export function TrackRowActions({
         )}
         <EditIconButton
           variant="text"
-          label={t('trackRowActionsLabels.editTagsForTitle', {
+          label={t('library:trackRowActionsLabels.editTagsForTitle', {
             title: track.title,
           })}
           onClick={() => onEdit(track)}
@@ -93,7 +96,7 @@ export function TrackRowActions({
           <Button
             size="icon-sm"
             variant="text"
-            aria-label={t('trackRowActionsLabels.detailsForTitle', {
+            aria-label={t('library:trackRowActionsLabels.detailsForTitle', {
               title: track.title,
             })}
             onClick={() => onInspect(track)}
@@ -106,7 +109,7 @@ export function TrackRowActions({
             size="icon-sm"
             variant="text"
             intent="danger"
-            aria-label={t('trackRowActionsLabels.removeTitle', {
+            aria-label={t('library:trackRowActionsLabels.removeTitle', {
               title: track.title,
             })}
             onClick={() => onRemove(track)}

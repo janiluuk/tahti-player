@@ -41,7 +41,7 @@ function useTwoFactorEnabled(): boolean | null {
 }
 
 function useLanguageName(): string {
-  const { t } = useTranslation(['web', 'admin']);
+  const { t } = useTranslation(['web', 'admin', 'settings']);
   const choice = useLanguageStore((s) => s.choice);
   if (choice === 'auto') {
     const browser = WEB_LOCALES.find((item) => item.code === browserLocale());
@@ -53,7 +53,7 @@ function useLanguageName(): string {
 }
 
 export function AccountOverview() {
-  const { t } = useTranslation(['web', 'admin']);
+  const { t } = useTranslation(['web', 'admin', 'settings']);
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
   const open = useSettingsModalStore((s) => s.open);
@@ -150,7 +150,7 @@ export function AccountOverview() {
           label={t('settingsBody.account.email')}
           value={user.email ?? t('settingsBody.account.emailRowMissing')}
           action={go(
-            t('uxFollowupsAdmin.accountChangeEmailOrPassword'),
+            t('settings:uxFollowupsAdmin.accountChangeEmailOrPassword'),
             () =>
               open(
                 'security',
@@ -183,7 +183,7 @@ export function AccountOverview() {
           action={go(
             twoFactorOn === false
               ? t('admin:uxFollowupsAdmin.accountTurnOnTwoFactor')
-              : t('uxFollowupsAdmin.accountReviewSignIn'),
+              : t('settings:uxFollowupsAdmin.accountReviewSignIn'),
             () =>
               open(
                 'security',
@@ -201,7 +201,7 @@ export function AccountOverview() {
           label={t('settingsBody.account.tabDevices')}
           note={t('settingsBody.account.devicesRowNote')}
           action={go(
-            t('uxFollowupsAdmin.accountSeeDevices'),
+            t('settings:uxFollowupsAdmin.accountSeeDevices'),
             () =>
               open(
                 'security',
@@ -219,7 +219,7 @@ export function AccountOverview() {
           label={t('language.label')}
           value={languageName}
           action={go(
-            t('uxFollowupsAdmin.accountChangeLanguage'),
+            t('settings:uxFollowupsAdmin.accountChangeLanguage'),
             () => open('general'),
             'account-manage-language',
           )}
@@ -229,7 +229,7 @@ export function AccountOverview() {
           label={t('settingsBody.account.yourData')}
           note={t('settingsBody.account.dataRowNote')}
           action={go(
-            t('uxFollowupsAdmin.accountDownloadOrDeleteData'),
+            t('settings:uxFollowupsAdmin.accountDownloadOrDeleteData'),
             () => open('account', undefined, undefined, 'privacy'),
             'account-manage-data',
           )}

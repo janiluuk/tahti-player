@@ -2,7 +2,11 @@ import { useNavigate, useRouterState } from '@tanstack/react-router';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
-import { i18n, useTranslation } from '@tahti-player/i18n';
+import {
+  i18n,
+  loadSettingsNamespace,
+  useTranslation,
+} from '@tahti-player/i18n';
 import {
   PlayerShell,
   PlayerWorkspace,
@@ -81,7 +85,10 @@ const ChannelSetupDialog = lazy(() =>
   })),
 );
 const ConnectedSettingsModal = lazy(() =>
-  import('./ConnectedSettingsModal').then((m) => ({
+  Promise.all([
+    import('./ConnectedSettingsModal'),
+    loadSettingsNamespace(),
+  ]).then(([m]) => ({
     default: m.ConnectedSettingsModal,
   })),
 );

@@ -20,7 +20,7 @@ Shipped work belongs in HISTORY. Rows are grouped by what they wait on.
 | partial | [first-100-users-infra.md](first-100-users-infra.md) | Verified on vimage 2026-11-02: rate limits fail closed, disk fine; backup restore test + vimage6 push fixed in tahti-org#1042; left: leaked restore containers, MinIO mirror + DR alias |
 | partial | [yaniho-sets-covers.md](yaniho-sets-covers.md) | 183 DJ_SET on yaniho; Studio DJ set series create hint; org public-cover flag + dry migrate (#1214); left: live apply + ops artwork re-fetch |
 | partial | [hearthis-import-embeds-originals.md](hearthis-import-embeds-originals.md) | Encoder unstuck via temp transcode on vimage (vimage7 down); yaniho import-sets resumed in logs-run2; left: vimage7 back, CLI silent-exit, finish Sets/embeds |
-| partial | [session-ip-country-api.md](session-ip-country-api.md) | Devices IP/country UI + privacy copy (0.0.573); API stores fields on `feat/session-ip-country`; left: merge/deploy + live Devices check |
+| partial | [session-ip-country-api.md](session-ip-country-api.md) | Devices IP/country UI + privacy copy (0.0.573) + API live (`tahti-org#1228`); left: live signed-in Devices visual check |
 | blocked | [fan-live-chat-discoverable.md](fan-live-chat-discoverable.md) | Live verify Centrifugo Send on brand-new channel — playbook ready |
 
 ## Next 50 slices
@@ -72,7 +72,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [selects-rotation-variety.md](selects-rotation-variety.md) | #1160/#1166 live on prod (2026-12-07); left: admin "Fill rotation → Replace" |
 | partial | [perf-ux-audit-2026-12.md](perf-ux-audit-2026-12.md) | Small default covers and radio logos, lazy track-table images, Library tabs lazy, lighter idle prefetch, one /auth/me, longer static cache (0.0.520); dropped broken radio programmingUrl (0.0.527); flagged: API and CDN cache headers, presigned covers, 99 KB profile JSON, unwired top-list ranks and admin languages, en catalog split, motion measure, hls prefetch, home DOM size |
 | partial | [ui-performance-audit.md](ui-performance-audit.md) | Screen-sized backdrops, still mode without GPU, no per-tick table re-render (0.0.475, 10-13 → 60 fps in software mode); shared matchMedia cache (0.0.485), event banner still path + live frame monitor (0.0.487); event page 60 fps without GPU; left: Firefox on a real software-WebGL machine |
-| partial | [ci-performance-audit.md](ci-performance-audit.md) | Journeys sharded; Storybook 4 groups/chunk 45 + GuidelinesBanner remount fix (2026-12-07); left: watch four-group wall, isolate:false, turbo token, e2e timings refresh when skewed |
+| partial | [ci-performance-audit.md](ci-performance-audit.md) | Journeys sharded (`timings.json` refreshed 2026-12-13, 477 tests); bundle budget 510 KB gzip; Storybook 4 groups/chunk 45 + GuidelinesBanner isolation; left: watch shard wall, isolate:false, turbo token |
 | partial | [yaniho-hearthis-albums.md](yaniho-hearthis-albums.md) | Album track numbers, dense order, owner + board reorder shipped (tahti-org#1128, web); left: clean existing "artist - album - NN - title" names on production, 1:1 check against hearthis.at |
 | partial | [more-3d-visualizers.md](more-3d-visualizers.md) | Visualizers follow the artwork colour; left: 3-4 new 3D presets (user picks the list) |
 | partial | [event-page-description-price.md](event-page-description-price.md) | Readable paragraphs + price/Free on the event page (0.0.601) + structured Linked Events/Biletti `priceText`/`isFree` (tahti-org#1246, 0.0.607); left: price on cards (call) |
@@ -81,13 +81,10 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | open    | [next-50.md](next-50.md) | Map of the 50 slice files in the Next 50 slices section |
 | open    | [next-30d-batch-2026-12.md](next-30d-batch-2026-12.md) | Next 30d: private HLS prototype, image re-crop leftovers, MinIO asserts, live checks |
 | partial | [next-50r-batch-2026-12.md](next-50r-batch-2026-12.md) | Next 50r (2026-12-07): sign-in place check, org route tests, CSV safety, comments + questions inbox; ops leftovers listed |
-| partial | [next-50t-batch-2026-12.md](next-50t-batch-2026-12.md) | Next 50t (2026-12-07): AI DJ v1, reports status + impersonation, Spotify link ownership, artist replies on track pages; left: org release + allowlist cleanup, LocalAI from vimage |
-| partial | [next-50s-batch-2026-12.md](next-50s-batch-2026-12.md) | Next 50s (2026-12-07): payout emails, artist-name claim, Facebook Page events, artist protection in Help + READMEs |
-| partial | [next-50u-batch-2026-12.md](next-50u-batch-2026-12.md) | Next 50u (2026-12-12): allowlist cleanup, live checks folded 4 leaves, thread folding, artist tabs up, Finnish labels, distribution name guard; left: ops list |
-| partial | [next-50v-batch-2026-12.md](next-50v-batch-2026-12.md) | Next 50v (2026-12-12): events clear-filters, guided look at sign-up, Facebook per-Page tokens + import env pass-through, prod events positions filled; left: Facebook Pages + tokens |
 | partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Playlist imports incl. Rekordbox master.db + virtualized facets shipped; left: release scroll check on hardware |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
 | partial | [events-import-daily.md](events-import-daily.md) | 15+ filter + Konekellari/Klubitus (tahti-org#1238), venue positions (#1239, prod filled 191/195); importer shipped; prod extract 12→521 published (2026-12-04); clutter filter (baby / kids / care-home / community) shipped 2026-12-08; left: nightly leftover fill + spot-check of clutter removal |
+| open    | [discord-events-import.md](discord-events-import.md) | Periodically import events from Discord channels/servers via an invited bot or credentials |
 | partial | [waveform-bold-reflection-cover-color.md](waveform-bold-reflection-cover-color.md) | Waveforms: bold, reflection and cover colours done on all playback surfaces (0.0.505); left: one real-device check ([next-40 slice 6](waveform-real-playback-check.md)) |
 | partial | [hearthis-to-tahti-release-cli.md](hearthis-to-tahti-release-cli.md) | `tahti hearthis release` shipped (slices 1-8); confirm product defaults + one live run |
 | partial | [hearthis-collections-cli.md](hearthis-collections-cli.md) | `tahti hearthis collection`, `collections create` and the shared upload ledger shipped; left: one live run |
@@ -129,7 +126,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | blocked | [desktop-smart-playlists.md](desktop-smart-playlists.md) | Manual check on real 10k+ desktop library |
 | blocked | [import-provider-set-to-native-library.md](import-provider-set-to-native-library.md) | Manual desktop run vs real hearthis.at / SoundCloud |
 | partial | [desktop-ui-slowness.md](desktop-ui-slowness.md) | Ambient backdrop cheap path + softer PlayerBar blur (2026-11-19); waiting on the user's scroll check |
-| partial | [frontend-perf-audit-2.md](frontend-perf-audit-2.md) | Initial `/` JS 497.8 KB gzip (0.0.608): discover + governance locale splits, lazy track menu, light `RadioTrackTable`; left: further English catalogue split, one overlay stack, `domAnimation` check |
+| partial | [frontend-perf-audit-2.md](frontend-perf-audit-2.md) | Initial `/` JS 490.3 KB gzip (budget 510 KB): discover + governance + settings + library locale splits, lazy track menu, light `RadioTrackTable`; left: remaining `web` catalogue split, overlay stack convergence |
 | partial | [tahti-radio-themed-shows.md](tahti-radio-themed-shows.md) | Tahti Radio station page + catalog station history/programme shipped (0.0.607); left: themed shows model/playout/admin + upcoming programmes for every station |
 | partial | [track-release-audit.md](track-release-audit.md) | Audit for release shipped (0.0.604–0.0.605): analysis incl. loudness range + mono, fixes, A/B, apply = new live version, entry from the tracks list; left: real-track check on beta |
 

@@ -14,7 +14,7 @@ import { HelpTitle } from '../../../components/HelpTitle';
 /** Re-enable the post-publish MusicBrainz registration prompt after
  * "Don't ask again" (legacy Settings → Connections had the same toggle). */
 export function MusicBrainzOfferToggle() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [pref, setPref] = useState<MusicbrainzDefault | undefined>(undefined);
   const [saving, setSaving] = useState(false);
 
@@ -31,7 +31,7 @@ export function MusicBrainzOfferToggle() {
   }, []);
 
   if (pref === undefined) {
-    return <InlineLoader label={t('toggles.musicbrainz.loading')} />;
+    return <InlineLoader label={t('settings:toggles.musicbrainz.loading')} />;
   }
 
   const offered = pref !== false;
@@ -42,11 +42,11 @@ export function MusicBrainzOfferToggle() {
         <HelpTitle
           as="span"
           className="min-w-0"
-          title={t('toggles.musicbrainz.label')}
-          help={t('toggles.musicbrainz.description')}
+          title={t('settings:toggles.musicbrainz.label')}
+          help={t('settings:toggles.musicbrainz.description')}
         />
         <Toggle
-          label={t('toggles.musicbrainz.label')}
+          label={t('settings:toggles.musicbrainz.label')}
           checked={offered}
           disabled={saving}
           onChange={(checked) => {
@@ -61,8 +61,8 @@ export function MusicBrainzOfferToggle() {
                 setPref(checked ? null : false);
                 toast.success(
                   checked
-                    ? t('toggles.musicbrainz.offeredAgain')
-                    : t('toggles.musicbrainz.notOffered'),
+                    ? t('settings:toggles.musicbrainz.offeredAgain')
+                    : t('settings:toggles.musicbrainz.notOffered'),
                 );
               },
             );

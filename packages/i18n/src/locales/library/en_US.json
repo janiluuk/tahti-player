@@ -1,0 +1,368 @@
+{
+  "providerSetImport": {
+    "checkingFileSizes": "Checking file sizes…",
+    "theSetFitsButLeaves": "The set fits, but leaves little room on the disk.",
+    "checkAgain": "Check again",
+    "failed": "Failed",
+    "downloadsTheTracksTheUploader": "Downloads the tracks the uploader offers for download and adds them to your library as local files. Tracks that are only streamable are left out.",
+    "loadSet": "Load set",
+    "yourSets": "Your sets",
+    "addTheSetToA": "Add the set to a playlist in its original order",
+    "cancelDownload": "Cancel download",
+    "back": "Back",
+    "downloading": "Downloading…",
+    "tracksInTheSet": "Tracks in the set",
+    "setLink": "Set link",
+    "loadingTheSet": "Loading the set…",
+    "playlistAndFolderName": "Playlist and folder name"
+  },
+  "desktopSelection": {
+    "addAllToPlaylist": "Add all to playlist",
+    "playNext": "Play next",
+    "addToQueue": "Add to queue",
+    "editTags": "Edit tags",
+    "writeTagsToFiles": "Write tags to files",
+    "organizeFiles": "Organize files",
+    "rateAndLabel": "Rate and label",
+    "addToPlaylist": "Add to playlist",
+    "remove": "Remove"
+  },
+  "djSettings": {
+    "djSettings": "DJ settings",
+    "keyNotation": "Key notation",
+    "howKeysShowInThe": "How keys show in the list and track details.",
+    "tempoRangeForMixableTracks": "Tempo range for mixable tracks",
+    "howFarATrackS": "How far a track's BPM may be from the one you're playing.",
+    "countHalfAndDoubleTempo": "Count half and double tempo",
+    "a70BpmTrackThen": "A 70 BPM track then matches a 140 BPM one.",
+    "colorCoding": "Colour code by key and tempo",
+    "colorCodingHint": "Tints each key by its place on the Camelot wheel, and marks keys and tempos that mix with the track playing now."
+  },
+  "libraryRoots": {
+    "watchedFolders": "Watched folders",
+    "addAFolderToKeep": "Add a folder to keep it in sync — new files are picked up on rescan and moved drives can be relinked in one step.",
+    "watchFoldersForChanges": "Watch folders for changes",
+    "relinkToAnotherFolder": "Relink to another folder",
+    "stopWatching": "Stop watching"
+  },
+  "localLibraryTools": {
+    "libraryTools": "Library tools",
+    "findDuplicates": "Find duplicates",
+    "history": "History",
+    "restore": "Restore…"
+  },
+  "desktopLibraryDialogs": {
+    "theyAreOnlyRemovedFrom": "They are only removed from your Tahti library. The audio files on disk are not touched.",
+    "remove": "Remove",
+    "stopWatchingThisFolder": "Stop watching this folder?",
+    "stopWatching": "Stop watching"
+  },
+  "desktopLibraryContent": {
+    "importFolder": "Import folder",
+    "importHearthisAtSet": "Import hearthis.at set",
+    "importSoundcloudSet": "Import SoundCloud set",
+    "importItunesLibrary": "Import iTunes library",
+    "cancel": "Cancel",
+    "retry": "Retry",
+    "clearSearchAndFilters": "Clear search and filters",
+    "searchDesktopLibrary": "Search desktop library",
+    "titleArtistAlbumGenreOr": "Title, artist, album, genre or path"
+  },
+  "browserLocalFiles": {
+    "tahtiPlayerDesktopRuntimeDetected": "Tahti Player desktop runtime detected. Native library is unavailable; browser imports remain available.",
+    "searchLocalFiles": "Search local files",
+    "titleArtistOrFileName": "Title, artist, or file name",
+    "remove": "Remove"
+  },
+  "trackRowActions": {
+    "locate": "Locate",
+    "queue": "Queue"
+  },
+  "libraryShortcutsHelp": {
+    "keyboardShortcuts": "Keyboard shortcuts",
+    "clickTheTrackListOr": "Click the track list or Tab to it first. Q, E, P and Delete act on the whole selection when the focused track is part of it."
+  },
+  "trackRowActionsLabels": {
+    "playTitle": "Play {{title}}",
+    "queueTitle": "Queue {{title}}",
+    "revealTitleInFolder": "Reveal {{title}} in folder",
+    "editTagsForTitle": "Edit tags for {{title}}",
+    "detailsForTitle": "Details for {{title}}",
+    "removeTitle": "Remove {{title}}"
+  },
+  "desktopLibraryPanelLabels": {
+    "theDamagedFileWasKept": "The damaged file was kept at {{movedTo}}. Restore a catalog backup to get your ratings, tags and playlists back, then rescan your folders."
+  },
+  "browserLocalFilesLabels": {
+    "removeTitle": "Remove {{title}}"
+  },
+  "desktopLibraryContentStates": {
+    "working": "Working…",
+    "importFiles": "Import files",
+    "loadingLibrary": "Loading library…",
+    "importFilesToBuildYour": "Import files to build your offline library."
+  },
+  "itunesImportDialogStates": {
+    "done": "Done",
+    "cancel": "Cancel"
+  },
+  "providerSetImportDialogStates": {
+    "done": "Done",
+    "cancel": "Cancel"
+  },
+  "libraryFilteredEmpty": {
+    "clearFilters": "Clear filters",
+    "clearFilter": "Clear filter",
+    "clearSearch": "Clear search",
+    "noMatchQuery": "No {{noun}} match “{{query}}”",
+    "noMatchFilter": "No {{noun}} match this filter"
+  },
+  "libraryRootsStates": {
+    "watching": "Watching folders for changes.",
+    "watchingPaused": "Folder watching paused — use Rescan to pick up changes.",
+    "couldNotChangeWatching": "Could not change watching.",
+    "couldNotAddFolder": "Could not add folder.",
+    "folderPickerDesktopOnly": "Folder import needs the desktop Tahti Player app.",
+    "scanFailed": "Scan failed.",
+    "relinkedPartial_one": "Relinked {{count}} track; {{unmatched}} not found in the new folder.",
+    "relinkedPartial_other": "Relinked {{count}} tracks; {{unmatched}} not found in the new folder.",
+    "relinked_one": "Relinked {{count}} track.",
+    "relinked_other": "Relinked {{count}} tracks.",
+    "relinkFailed": "Relink failed.",
+    "stoppedTracking": "Stopped tracking “{{folder}}”. Its tracks stay in your library.",
+    "couldNotRemoveFolder": "Could not remove folder."
+  },
+  "itunesImportText": {
+    "description": "Brings in tracks, ratings, play counts and playlists from an iTunes or Music.app library export (File → Library → Export Library…). Your audio files are not changed, and tags already in a file are kept.",
+    "replacePaths": "Replace the start of the paths in the export with where the files are now.",
+    "previewAgain": "Preview again",
+    "replacePathsWithFolder": "Replace the start of the paths in the export with where the files are now (the export's music folder is {{folder}})."
+  },
+  "localLibraryToolsText": {
+    "findMissingArtwork": "Find missing artwork",
+    "backUpCatalog": "Back up catalog",
+    "backupSummary": "{{tracks}} tracks, {{playlists}} playlists and {{edits}} edited tags saved. Your music files are not included."
+  },
+  "libraryRootsBlockText": {
+    "addFolder": "Add folder"
+  },
+  "nativeImportLeftovers": {
+    "filesFailed_one": "{{count}} file could not be imported.",
+    "filesFailed_other": "{{count}} files could not be imported.",
+    "retry": "Retry",
+    "importCancelled": "Import cancelled.",
+    "filesKept": "Files already imported are kept.",
+    "resume": "Resume",
+    "importFailed": "Import failed.",
+    "unsupported_one": "{{count}} file was not a supported audio format.",
+    "unsupported_other": "{{count}} files were not a supported audio format.",
+    "interrupted_one": "An import was interrupted with {{count}} file left.",
+    "interrupted_other": "An import was interrupted with {{count}} files left.",
+    "discard": "Discard",
+    "imported_one": "Imported {{count}} track.",
+    "imported_other": "Imported {{count}} tracks."
+  },
+  "desktopLibraryPanelLeftovers": {
+    "libraryUnavailable": "Library unavailable.",
+    "couldNotLoadGroups": "Could not load groups.",
+    "couldNotRemoveTracks": "Could not remove tracks."
+  },
+  "localLibraryToolsLeftovers": {
+    "couldNotBackUp": "Could not back up.",
+    "couldNotOpenFile": "Could not open the file."
+  },
+  "prepareTracksLeftovers": {
+    "track": "Track",
+    "couldNotAddToPrepare": "Could not add to Prepare.",
+    "tracksAdded": "{{count}} tracks",
+    "addedTo": "{{what}} added to {{playlist}}{{created}}.",
+    "newPlaylist": " (new playlist)"
+  },
+  "useMissingTracksLeftovers": {
+    "rescanFailed": "Re-scan failed.",
+    "relinkFailed": "Relink failed."
+  },
+  "useSelectionActionsLeftovers": {
+    "couldNotSelectAll": "Could not select all tracks.",
+    "couldNotUseSelection": "Could not use the selection."
+  },
+  "itunesImportDialogBatch30": {
+    "fileNotFound": "File not found",
+    "formatNotSupported": "Format not supported",
+    "notALocalFile": "Not a local file",
+    "untitled": "Untitled",
+    "notResolvedCount": "Not resolved ({{total}})",
+    "notResolvedFirstListed": "Not resolved ({{total}}), first {{shown}} listed",
+    "listCopied": "List copied",
+    "stageImporting": "Importing files",
+    "stageMetadata": "Applying ratings, play counts and tags",
+    "stagePlaylists": "Creating playlists",
+    "importingLargeLibraries": "Importing… Large libraries can take a few minutes.",
+    "stageProgress": "{{stage}}… {{done}} of {{total}}",
+    "tracksFound_one": "{{resolved}} of {{n}} track found",
+    "tracksFound_other": "{{resolved}} of {{n}} tracks found",
+    "previewNotResolvedSuffix": ", {{n}} not resolved",
+    "playlistCount_one": "{{n}} playlist",
+    "playlistCount_other": "{{n}} playlists",
+    "alreadyInLibraryLinked": "Already in your library (will be linked)",
+    "onDiskWillImport": "On disk, will be imported",
+    "notALocalFileStreamOrCloud": "Not a local file (stream or cloud)",
+    "duplicateEntries": "Duplicate entries for the same file",
+    "linkedByEarlierImport": "Linked by an earlier import",
+    "playlistEntries": "Playlist entries",
+    "playlistFolders": "Playlist folders",
+    "playlistsImportedBefore": "Playlists imported before",
+    "tracksLinkedOrImported_one": "{{n}} track linked or imported",
+    "tracksLinkedOrImported_other": "{{n}} tracks linked or imported",
+    "playlistsCreated_one": "{{n}} playlist created",
+    "playlistsCreated_other": "{{n}} playlists created",
+    "resultNotResolvedSuffix": "; {{n}} not resolved",
+    "linkedToTracks": "Linked to tracks in your library",
+    "imported": "Imported",
+    "couldNotBeImported": "Could not be imported",
+    "playsAdded": "Plays added",
+    "skipsAdded": "Skips added",
+    "ratingsApplied": "Ratings applied",
+    "lovedTracksTagged": "Loved tracks tagged",
+    "emptyTagsFilled": "Empty tags filled",
+    "tagsKeptFromFile": "Tags kept from the file",
+    "bpmValuesApplied": "BPM values applied",
+    "playlistsRenamed": "Playlists renamed (name taken)",
+    "playlistEntriesWaiting": "Playlist entries waiting for their file",
+    "playlistEntriesLeftOut": "Playlist entries left out",
+    "couldNotBeImportedColon": "Could not be imported:",
+    "chooseNewFolderN": "Choose new folder {{n}}",
+    "import": "Import"
+  },
+  "providerSetImportDialogBatch30": {
+    "notOfferedForDownload": "Not offered for download",
+    "waiting": "Waiting",
+    "downloading": "Downloading",
+    "downloadingPercent": "Downloading {{percent}}%",
+    "imported": "Imported",
+    "alreadyInLibrary": "Already in your library",
+    "failedError": "Failed: {{error}}",
+    "cancelled": "Cancelled",
+    "everyTrackInLibrary": "Every track is already in your library.",
+    "fileSizesNotListed": "File sizes are not listed",
+    "aboutNeeded": "About {{size}} needed",
+    "unknownSizeSuffix_one": " ({{n}} track of unknown size)",
+    "unknownSizeSuffix_other": " ({{n}} tracks of unknown size)",
+    "freeSpaceUnknown": "free space unknown",
+    "freeOnDisk": "{{size}} free on that disk",
+    "neededAndFree": "{{needed}}, {{free}}.",
+    "couldNotCheckSizes": "Could not check the file sizes: {{error}}",
+    "notEnoughSpace": "Not enough space. Free up at least {{size}} and check again.",
+    "title": "Import a {{provider}} set",
+    "trackCount_one": "{{n}} track",
+    "trackCount_other": "{{n}} tracks",
+    "couldNotListSets": "Could not list your {{provider}} sets: {{error}}. Connect {{provider}} in Settings → Add-ons → Import, or paste a set link.",
+    "savesTo": "Saves to {{destination}}. A file that already exists there under the same name is kept and the new one gets a number.",
+    "tracksImported_one": "{{n}} track imported",
+    "tracksImported_other": "{{n}} tracks imported",
+    "skippedInLibrary": "{{n}} already in your library",
+    "failedCount": "{{n}} failed",
+    "stoppedEarly": "stopped early",
+    "canBeDownloaded_one": "{{downloadable}} of {{n}} track can be downloaded ({{duration}}).",
+    "canBeDownloaded_other": "{{downloadable}} of {{n}} tracks can be downloaded ({{duration}}).",
+    "notOfferedSuffix_one": " {{count}} is not offered for download.",
+    "notOfferedSuffix_other": " {{count}} are not offered for download.",
+    "downloadTracks_one": "Download {{n}} track",
+    "downloadTracks_other": "Download {{n}} tracks",
+    "retryTracks_one": "Retry {{n}} track",
+    "retryTracks_other": "Retry {{n}} tracks"
+  },
+  "libraryShortcutsHelpBatch30": {
+    "nextTrack": "Next track (↑ previous, Page Up/Down, Home/End)",
+    "playOrLocate": "Play, or locate a missing file",
+    "selectOrDeselect": "Select or deselect",
+    "extendSelection": "Extend the selection",
+    "selectAll": "Select all",
+    "clearSelection": "Clear the selection",
+    "addToQueue": "Add to queue",
+    "showDetails": "Show details",
+    "editTags": "Edit tags",
+    "revealInFolder": "Reveal in folder",
+    "addToPrepare": "Add to the Prepare playlist",
+    "removeFromLibrary": "Remove from library"
+  },
+  "browserLocalFilesBatch31": {
+    "addAudioFiles": "Add audio files",
+    "addAudioFilesHint": "File names are remembered on this device. Audio blobs clear on reload — choose the same files again to play. Uploading to your Tahti archive is Studio → Upload.",
+    "chooseFiles": "Choose files",
+    "readyNamed": "Ready “{{name}}”.",
+    "readyFiles_one": "Ready {{count}} file.",
+    "readyFiles_other": "Ready {{count}} files.",
+    "noMatch": "No playable files match “{{query}}”.",
+    "noPlayable": "No playable files. Re-import the files below to play them.",
+    "removedTracks_one": "Removed {{count}} track.",
+    "removedTracks_other": "Removed {{count}} tracks.",
+    "reimportToPlay": "Re-import {{fileName}} to play"
+  },
+  "libraryRootsBlockBatch34": {
+    "rescan": "Rescan",
+    "trackCount_one": "{{count}} track",
+    "trackCount_other": "{{count}} tracks",
+    "missingCount": " · {{n}} missing",
+    "folderNotFound": "Folder not found — reconnect the drive or relink",
+    "relinkName": "Relink {{name}}"
+  },
+  "desktopLibraryDialogsBatch34": {
+    "removeTracksTitle_one": "Remove {{n}} track from the library?",
+    "removeTracksTitle_other": "Remove {{n}} tracks from the library?",
+    "removeTrackTitle": "Remove this track from the library?",
+    "stopWatchingDescription": "“{{name}}” will no longer be scanned for new files. Its tracks stay in your library and no files on disk are touched."
+  },
+  "desktopLibraryContentBatch34": {
+    "checkMissingFiles": "Check missing files ({{n}})",
+    "importProgress": "Importing {{done}} of {{total}} — {{imported}} imported",
+    "importFailed": ", {{n}} failed",
+    "importSkipped": ", {{n}} skipped",
+    "kindArtists": "Artist",
+    "kindAlbums": "Album",
+    "kindGenres": "Genre",
+    "kindComposers": "Composer",
+    "kindFolders": "Folder",
+    "noArtistGroups": "No artist groups yet",
+    "noAlbumGroups": "No album groups yet",
+    "noGenreGroups": "No genre groups yet",
+    "noComposerGroups": "No composer groups yet",
+    "noFolderGroups": "No folder groups yet",
+    "clearArtistFilter": "Clear Artist filter",
+    "clearAlbumFilter": "Clear Album filter",
+    "clearGenreFilter": "Clear Genre filter",
+    "clearComposerFilter": "Clear Composer filter",
+    "clearFolderFilter": "Clear Folder filter",
+    "importFilesToFill": "Import files to fill this view.",
+    "filters": "Filters",
+    "filtersActiveLabel": "Filters ({{n}} active)",
+    "filtersCount": "Filters ({{n}})"
+  },
+  "desktopLib30k": {
+    "tracks_one": "{{n}} track",
+    "tracks_other": "{{n}} tracks",
+    "noEmbeddedPicture": "{{tracks}} have no embedded picture.",
+    "cacheFull": "{{tracks}} skipped because the artwork cache is full.",
+    "cancel": "Cancel",
+    "couldNotFindArtwork": "Could not look for missing artwork.",
+    "couldNotLoadSet": "Could not load the set: {{reason}}",
+    "removedTitle": "Removed “{{title}}” from the library.",
+    "removedTracks_one": "Removed {{n}} track from the library.",
+    "removedTracks_other": "Removed {{n}} tracks from the library.",
+    "playingNext_one": "Playing {{n}} track next.",
+    "playingNext_other": "Playing {{n}} tracks next.",
+    "selectedTracks_one": "{{n}} selected track",
+    "selectedTracks_other": "{{n}} selected tracks",
+    "allMatching": "All {{n}} tracks matching the current view",
+    "groupTracks_one": "{{n}} track from “{{name}}”",
+    "groupTracks_other": "{{n}} tracks from “{{name}}”"
+  },
+  "mixColor": {
+    "keySame": "Same key as the playing track",
+    "keyUp": "One step up the Camelot wheel from the playing track",
+    "keyDown": "One step down the Camelot wheel from the playing track",
+    "keyRelative": "Relative key of the playing track",
+    "bpmMatch": "Tempo mixes with the playing track",
+    "bpmNear": "Tempo is close to the playing track"
+  }
+}

@@ -20,22 +20,26 @@ import {
   type SocialPlatformStatus,
 } from '../../api/social-autopost';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
-import { webT } from '../../lib/webT';
+import { settingsT } from '../../lib/webT';
 import { SettingsHint } from './SettingsFields';
 
 export const OAUTH_PLATFORMS: Record<
   SocialOAuthPlatform,
-  { name: string; templateMax: number; connectHintKey: ParseKeys<'web'> }
+  {
+    name: string;
+    templateMax: number;
+    connectHintKey: ParseKeys<['web', 'settings']>;
+  }
 > = {
   twitter: {
     name: 'X / Twitter',
     templateMax: 280,
-    connectHintKey: 'socialOAuthPlatformBatch31.connectHintTwitter',
+    connectHintKey: 'settings:socialOAuthPlatformBatch31.connectHintTwitter',
   },
   instagram: {
     name: 'Instagram',
     templateMax: 2200,
-    connectHintKey: 'socialOAuthPlatformBatch31.connectHintInstagram',
+    connectHintKey: 'settings:socialOAuthPlatformBatch31.connectHintInstagram',
   },
 };
 
@@ -56,7 +60,7 @@ export function SocialOAuthPlatform({
   status: OAuthStatus;
   onChanged: (settings: SocialAutoPostSettings | null) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const copy = OAUTH_PLATFORMS[platform];
   const [onRelease, setOnRelease] = useState(status.onReleasePublished);
   const [onLive, setOnLive] = useState(status.onChannelLive);
@@ -79,7 +83,9 @@ export function SocialOAuthPlatform({
         return;
       }
       toast.success(
-        t('socialOAuthPlatformBatch31.settingsSaved', { name: copy.name }),
+        t('settings:socialOAuthPlatformBatch31.settingsSaved', {
+          name: copy.name,
+        }),
       );
       onChanged(result.data);
     });
@@ -93,7 +99,9 @@ export function SocialOAuthPlatform({
         return;
       }
       toast.success(
-        t('socialOAuthPlatformBatch31.disconnected', { name: copy.name }),
+        t('settings:socialOAuthPlatformBatch31.disconnected', {
+          name: copy.name,
+        }),
       );
       onChanged(null);
     });
@@ -108,10 +116,10 @@ export function SocialOAuthPlatform({
         <h3 className="text-sm font-semibold">{copy.name}</h3>
         <Badge variant="pill" color={status.connected ? 'green' : 'secondary'}>
           {status.connected
-            ? webT()('templateText.connectedAs', {
+            ? settingsT()('templateText.connectedAs', {
                 name: status.accountLabel ?? copy.name,
               })
-            : t('socialOAuthPlatformBatch31.notConnected')}
+            : t('settings:socialOAuthPlatformBatch31.notConnected')}
         </Badge>
       </div>
       <form
@@ -125,26 +133,26 @@ export function SocialOAuthPlatform({
           <>
             <div className="flex flex-wrap gap-4">
               <Toggle
-                label={t('socialOAuth.postNewReleases')}
+                label={t('settings:socialOAuth.postNewReleases')}
                 checked={onRelease}
                 onChange={setOnRelease}
               />
               <Toggle
-                label={t('socialOAuth.postWhenIGoLive')}
+                label={t('settings:socialOAuth.postWhenIGoLive')}
                 checked={onLive}
                 onChange={setOnLive}
               />
             </div>
             <Input
-              label={t('socialOAuth.postText')}
-              help={`${t('socialOAuthPlatformBatch31.templateFields', {
+              label={t('settings:socialOAuth.postText')}
+              help={`${t('settings:socialOAuthPlatformBatch31.templateFields', {
                 artist: '{artist}',
                 release: '{release}',
                 smartLink: '{smart_link}',
                 channelUrl: '{channel_url}',
               })}${
                 platform === 'instagram'
-                  ? ` ${t('socialOAuthPlatformBatch31.instagramImageHint')}`
+                  ? ` ${t('settings:socialOAuthPlatformBatch31.instagramImageHint')}`
                   : ''
               }`}
               value={template}
@@ -165,10 +173,10 @@ export function SocialOAuthPlatform({
                 intent="danger"
                 onClick={() => setConfirmDisconnect(true)}
               >
-                {t('socialOAuth.disconnect')}
+                {t('settings:socialOAuth.disconnect')}
               </Button>
               <SaveButton
-                label={t('socialOAuth.save')}
+                label={t('settings:socialOAuth.save')}
                 saving={saving}
                 disabled={saving}
                 type="submit"
@@ -181,7 +189,9 @@ export function SocialOAuthPlatform({
                 window.location.assign(socialOAuthStartUrl(platform))
               }
             >
-              {t('socialOAuthPlatformBatch31.connectName', { name: copy.name })}
+              {t('settings:socialOAuthPlatformBatch31.connectName', {
+                name: copy.name,
+              })}
             </Button>
           ) : null}
         </div>
@@ -189,11 +199,11 @@ export function SocialOAuthPlatform({
       <ConfirmDialog
         destructive
         isOpen={confirmDisconnect}
-        title={t('socialOAuthPlatformLabels.disconnectName', {
+        title={t('settings:socialOAuthPlatformLabels.disconnectName', {
           name: copy.name,
         })}
-        description={t('socialOAuth.tahtiForgetsTheSavedSign')}
-        confirmLabel={t('socialOAuth.disconnect')}
+        description={t('settings:socialOAuth.tahtiForgetsTheSavedSign')}
+        confirmLabel={t('settings:socialOAuth.disconnect')}
         onCancel={() => setConfirmDisconnect(false)}
         onConfirm={disconnect}
       />

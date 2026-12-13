@@ -46,15 +46,15 @@ export function useLibraryRoots(
       await library.setWatching(enabled);
       toast.success(
         enabled
-          ? i18n.t('web:libraryRootsStates.watching')
-          : i18n.t('web:libraryRootsStates.watchingPaused'),
+          ? i18n.t('library:libraryRootsStates.watching')
+          : i18n.t('library:libraryRootsStates.watchingPaused'),
       );
     } catch (error) {
       setWatching(!enabled);
       toast.error(
         error instanceof Error
           ? error.message
-          : i18n.t('web:libraryRootsStates.couldNotChangeWatching'),
+          : i18n.t('library:libraryRootsStates.couldNotChangeWatching'),
       );
     }
   };
@@ -115,7 +115,7 @@ export function useLibraryRoots(
       const message = error instanceof Error ? error.message : failure;
       toast.error(
         message.includes('FOLDER_PICKER_DESKTOP_ONLY')
-          ? i18n.t('web:libraryRootsStates.folderPickerDesktopOnly')
+          ? i18n.t('library:libraryRootsStates.folderPickerDesktopOnly')
           : message,
       );
     } finally {
@@ -133,14 +133,14 @@ export function useLibraryRoots(
           describeRootScan(result);
         }
       },
-      i18n.t('web:libraryRootsStates.couldNotAddFolder'),
+      i18n.t('library:libraryRootsStates.couldNotAddFolder'),
     );
 
   const rescanRoots = () =>
     runRootAction(
       'rescan',
       async (library) => describeRootScan(await library.rescanRoots()),
-      i18n.t('web:libraryRootsStates.scanFailed'),
+      i18n.t('library:libraryRootsStates.scanFailed'),
     );
 
   const relinkRoot = (root: NativeLibraryRoot) =>
@@ -151,17 +151,17 @@ export function useLibraryRoots(
         if (result) {
           toast.success(
             result.unmatched
-              ? i18n.t('web:libraryRootsStates.relinkedPartial', {
+              ? i18n.t('library:libraryRootsStates.relinkedPartial', {
                   count: result.relinked,
                   unmatched: result.unmatched,
                 })
-              : i18n.t('web:libraryRootsStates.relinked', {
+              : i18n.t('library:libraryRootsStates.relinked', {
                   count: result.relinked,
                 }),
           );
         }
       },
-      i18n.t('web:libraryRootsStates.relinkFailed'),
+      i18n.t('library:libraryRootsStates.relinkFailed'),
     );
 
   const removeRoot = (root: NativeLibraryRoot) =>
@@ -170,12 +170,12 @@ export function useLibraryRoots(
       async (library) => {
         await library.removeRoot(root.id);
         toast.success(
-          i18n.t('web:libraryRootsStates.stoppedTracking', {
+          i18n.t('library:libraryRootsStates.stoppedTracking', {
             folder: basename(root.path),
           }),
         );
       },
-      i18n.t('web:libraryRootsStates.couldNotRemoveFolder'),
+      i18n.t('library:libraryRootsStates.couldNotRemoveFolder'),
     );
 
   return {

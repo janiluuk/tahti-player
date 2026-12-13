@@ -4,6 +4,8 @@ import {
   redirect,
 } from '@tanstack/react-router';
 
+import { loadLibraryNamespace } from '@tahti-player/i18n';
+
 import { TAHTI_RADIO_SLUG } from '../api/client';
 import { diagnosticsEnabled } from '../lib/buildPolicy';
 import {
@@ -44,7 +46,10 @@ import {
 // HistoryCharts components — keep that off the anonymous listen path's
 // main bundle rather than loading it on every page.
 const LibraryView = lazyRouteComponent(
-  () => import('../views/LibraryView'),
+  () =>
+    Promise.all([import('../views/LibraryView'), loadLibraryNamespace()]).then(
+      ([module]) => module,
+    ),
   'LibraryView',
 );
 

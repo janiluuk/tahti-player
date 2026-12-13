@@ -1,0 +1,298 @@
+{
+  "fullPlayerTitleTransition": {
+    "label": "Koko näytön nimen vaihtuminen",
+    "helpLabel": "Tietoa koko näytön nimen vaihtumisesta",
+    "description": "Miten kappaleen nimi vaihtuu koko näytön soittimessa. Kun liikettä on vähennetty, nimi vaihtuu ilman liikettä.",
+    "fade": "Häivytys",
+    "slideUp": "Liuku ylös",
+    "softScale": "Pehmeä skaalaus",
+    "slideSide": "Liuku sivulle"
+  },
+  "settingsIntegrations": {
+    "scrobbling": "Scrobblaus",
+    "desktopApp": "Työpöytäsovellus"
+  },
+  "authToasts": {
+    "connected": "{{provider}} yhdistetty.",
+    "connectedGeneric": "Yhdistetty.",
+    "signInFirst": "Kirjaudu ensin Tahtiin ja yhdistä sitten.",
+    "connectFailed": "Palvelun {{provider}} yhdistäminen epäonnistui. Yritä uudelleen.",
+    "connectFailedGeneric": "Yhdistäminen epäonnistui. Yritä uudelleen.",
+    "deviceSignedOut": "Laite kirjattu ulos",
+    "signedOutEverywhere": "Kirjattu ulos kaikkialta",
+    "signOutFailed": "Uloskirjautuminen epäonnistui",
+    "signOutDeviceTitle": "Kirjataanko tämä laite ulos?",
+    "signOutDeviceDescription": "Kyseisen istunnon täytyy kirjautua uudelleen sisään.",
+    "signOut": "Kirjaudu ulos",
+    "signOutEverywhereTitle": "Kirjataanko ulos kaikkialta?",
+    "signOutEverywhereDescription": "Kaikkien laitteiden, myös tämän, täytyy kirjautua uudelleen sisään.",
+    "signOutEverywhere": "Kirjaudu ulos kaikkialta"
+  },
+  "settingsPlayback": {
+    "tabOutput": "Ulostulo",
+    "tabQueue": "Jono",
+    "tabPlayer": "Soitin",
+    "tabRadio": "Radio",
+    "fullScreenPlayer": "Kokoruudun soitin",
+    "channels": "Kanavat",
+    "off": "Pois",
+    "repeatQueue": "Toista jono",
+    "repeatTrack": "Toista kappale",
+    "track": "Kappale",
+    "album": "Albumi",
+    "normalization": "Äänenvoimakkuuden tasaus",
+    "normalizationDescription": "Tasaa paikallisen kirjaston tiedostojen äänenvoimakkuutta niiden ReplayGain-tunnisteiden tai äänianalyysin mittaaman voimakkuuden perusteella. Albumi säilyttää albumin sisäiset tasoerot. Ei koskaan nosta kappaletta huippunsa yli. Striimejä ja radiota ei muuteta.",
+    "skipDuration": "Ohituksen pituus",
+    "skipDurationDescription": "Sekuntimäärä, jonka verran siirrytään eteen- tai taaksepäin Shift+←/→ -näppäimillä ja mediapainikkeilla ({{min}}–{{max}}).",
+    "crossfade": "Ristihäivytys",
+    "crossfadeDescription": "Montako sekuntia kappaleen loppu soi päällekkäin seuraavan alun kanssa. Myös ohitus häivyttää hetken. Ei käytössä radiossa, livelähetyksissä eikä pitkissä miksauksissa.",
+    "crossfadeOff": "Pois",
+    "output": "Ulostulo",
+    "volume": "Äänenvoimakkuus",
+    "volumeDescription": "Kappaleiden, radion ja livelähetysten äänenvoimakkuus.",
+    "quiet": "Hiljainen",
+    "loud": "Kova",
+    "mute": "Mykistä",
+    "muteDescription": "Hiljennä toisto muuttamatta äänenvoimakkuutta.",
+    "channelAutoplay": "Anna kanavien alkaa soida itsestään",
+    "channelAutoplayDescription": "Kanava, jonka artisti sen sallii, alkaa soida mykistettynä, kun avaat sen sivun. Kun asetus on pois päältä, mikään ei soi ennen kuin painat toistoa.",
+    "keepScreenOn": "Pidä näyttö päällä koko näytön tilassa",
+    "keepScreenOnDescription": "Kun koko näytön soitin toistaa, puhelimesi tai tablettisi ei himmene eikä lukitu.",
+    "queue": "Jono",
+    "shuffle": "Satunnaistoisto",
+    "shuffleDescription": "Valitse jonon seuraava kappale satunnaisesti.",
+    "repeat": "Toisto",
+    "repeatDescription": "Mitä tapahtuu, kun jono saavuttaa viimeisen kappaleensa. Radiossa mikä tahansa toisto kierrättää asemalistaa.",
+    "skipping": "Ohitus",
+    "myRadioStations": "Omat radioasemani"
+  },
+  "settingsThemes": {
+    "themeLabel": "Teema",
+    "helpLabel": "Tietoa teemoista",
+    "hint": "Valitse väripaletti ja käytä sitä vaaleassa tai tummassa tilassa.",
+    "matchSystem": "Seuraa järjestelmää",
+    "matchSystemTooltip": "Vaalea tai tumma laitteesi asetuksen mukaan.",
+    "browse": "Selaa",
+    "editor": "Editori",
+    "currentTheme": "Nykyinen teema:",
+    "builtIn": "Sisäänrakennettu teema",
+    "apply": "Ota käyttöön",
+    "active": "Käytössä",
+    "remove": "Poista",
+    "importedThemes": "Tuomasi teemat",
+    "importedTheme": "Tuotu teema",
+    "imported": "Tuotu",
+    "configure": "Muokkaa asetuksia: {{name}}",
+    "rename": "Nimeä uudelleen: {{name}}",
+    "submitToCatalog": "Lähetä yhteisön luetteloon",
+    "submitToCommunity": "Lähetä {{name}} yhteisölle",
+    "sentForReview": "{{name}} lähetettiin tarkistettavaksi. Hallitus hyväksyy teemat ennen kuin ne ilmestyvät luetteloon.",
+    "exportJson": "Vie teema JSON-tiedostona",
+    "exportAsJson": "Vie {{name}} JSON-tiedostona",
+    "submissionsError": "Yhteisölle lähettämiäsi teemoja ei voitu ladata",
+    "configureTheme": "Teeman asetukset",
+    "done": "Valmis",
+    "renameTheme": "Nimeä teema uudelleen",
+    "name": "Nimi"
+  },
+  "toggles": {
+    "channelAutoplay": {
+      "label": "Aloita toisto, kun joku avaa kanavani",
+      "description": "Kanavasi alkaa soida itsestään äänettömänä, kunnes kuuntelija ottaa äänen päälle. Jos hän kuuntelee jo jotain, toisto siirtyy pehmeästi kanavallesi. Kuuntelijat voivat kytkeä tämän pois itseltään.",
+      "saved": "Automaattisen toiston asetus tallennettu."
+    },
+    "topLists": {
+      "label": "Lisää uudet lataukseni huippulistoille",
+      "description": "Tästä lähtien lataamasi kappaleet voivat sijoittua Tahden julkisille huippulistoille. Aiemmin lataamasi kappaleet säilyttävät oman asetuksensa.",
+      "saved": "Näkyvyysasetus tallennettu."
+    },
+    "musicbrainz": {
+      "label": "Tarjoa MusicBrainz-rekisteröintiä",
+      "description": "Julkaisun jälkeen kysytään, rekisteröidäänkö se MusicBrainziin.",
+      "loading": "Ladataan MusicBrainz-asetusta…",
+      "offeredAgain": "MusicBrainz-rekisteröintiä tarjotaan jatkossa taas.",
+      "notOffered": "MusicBrainz-rekisteröintiä ei tarjota julkaisun jälkeen."
+    },
+    "recording": {
+      "recordLabel": "Tallenna lähetykseni",
+      "recordDescription": "Tallenna jokainen päättynyt lähetys kirjastoosi äänitteenä. Ilmoitamme, kun se on tallennettu tai jos tallennus epäonnistui.",
+      "recordSaved": "Tallennusasetus tallennettu.",
+      "publishLabel": "Julkaise äänitteet automaattisesti",
+      "publishDescription": "Uudet lähetysäänitteet ovat julkisia heti, kun ne on tallennettu. Voit silti muuttaa tätä yksittäiselle ohjelmalle ennen lähetyksen alkua.",
+      "publishSaved": "Julkaisuasetus tallennettu."
+    },
+    "comments": {
+      "loadError": "Kommenttiasetuksia ei voitu ladata",
+      "saved": "Kommenttiasetus tallennettu.",
+      "channelLabel": "Salli kommentit kanavallani",
+      "channelDescription": "Kuuntelijat voivat jättää kommentteja kanavasivullesi.",
+      "newChannelLabel": "Salli kommentit kanavallani, kun se luodaan",
+      "newChannelDescription": "Kanavasi alkaa kommentit päällä tai pois päältä, kun otat sen käyttöön. Voit muuttaa tätä jälkeenpäin.",
+      "uploadsLabel": "Salli kommentit uusille latauksilleni",
+      "uploadsDescription": "Tästä lähtien lataamasi kappaleet alkavat kommentit päällä. Kukin kappale säilyttää oman asetuksensa jälkeenpäin."
+    }
+  },
+  "channelMembers": {
+    "cancel": "Peruuta",
+    "noMembersListed": "Jäseniä ei ole lueteltu.",
+    "name": "Nimi",
+    "role": "Rooli",
+    "vocalsProduction": "Laulu, tuotanto…",
+    "addPerson": "Lisää henkilö"
+  },
+  "socialOAuth": {
+    "disconnect": "Katkaise yhteys",
+    "postNewReleases": "Julkaise uudet julkaisut",
+    "postWhenIGoLive": "Julkaise, kun menen liveksi",
+    "postText": "Julkaisun teksti",
+    "save": "Tallenna",
+    "tahtiForgetsTheSavedSign": "Tahti unohtaa tallennetun kirjautumisen ja lopettaa julkaisemisen sinne."
+  },
+  "newsFeedUrlField": {
+    "newsFeed": "Uutissyöte",
+    "anRssOrAtomFeed": "RSS- tai Atom-syöte, esim. blogisi tai Bandcamp-uutisesi. Sen uusimmat julkaisut näkyvät artistisivullasi. Jätä tyhjäksi piilottaaksesi ne.",
+    "feedUrl": "Syötteen osoite",
+    "saveNewsFeed": "Tallenna uutissyöte"
+  },
+  "socialAutoPost": {
+    "disconnect": "Katkaise yhteys",
+    "autoPost": "Automaattinen julkaisu",
+    "postToYourOwnAccounts": "Julkaise omille tileillesi, kun julkaiset levyn tai menet livenä.",
+    "postNewReleases": "Julkaise uudet julkaisut",
+    "postWhenIGoLive": "Julkaise, kun menen liveksi",
+    "postText": "Julkaisun teksti",
+    "tahtiForgetsTheSavedCredentials": "Tahti unohtaa tallennetut tunnukset ja lopettaa julkaisemisen sinne."
+  },
+  "socialPostNow": {
+    "postNow": "Julkaise nyt",
+    "recentPosts": "Viimeisimmät julkaisut",
+    "postTo": "Julkaise kohteeseen",
+    "message": "Viesti"
+  },
+  "myRadioStations": {
+    "stationName": "Aseman nimi",
+    "streamUrl": "Striimin osoite",
+    "genre": "Tyylilaji"
+  },
+  "blockedAccounts": {
+    "blockedAccounts": "Estetyt tilit",
+    "unblock": "Poista esto"
+  },
+  "settingsNav": {
+    "account": "Tili",
+    "addOns": "Lisäosat",
+    "listenerArtistAndAdminTools": "Kuuntelijan, artistin ja ylläpitäjän työkalut roolin mukaan",
+    "profile": "Profiili"
+  },
+  "artistTabGroups": {
+    "profile": "Profiili",
+    "linksPress": "Some linkit, promokit",
+    "artistBranding": "Artistin brändi"
+  },
+  "channelMembersEditorLabels": {
+    "pictureOfName": "Kuva: {{name}}",
+    "moveNameUp": "Siirrä ylös: {{name}}",
+    "moveNameDown": "Siirrä alas: {{name}}",
+    "editName": "Muokkaa: {{name}}",
+    "removeName": "Poista: {{name}}"
+  },
+  "socialOAuthPlatformLabels": {
+    "disconnectName": "Katkaistaanko yhteys: {{name}}?"
+  },
+  "socialAutoPostLabels": {
+    "disconnectName": "Katkaistaanko yhteys: {{name}}?"
+  },
+  "myRadioStationsLabels": {
+    "removeName": "Poista: {{name}}"
+  },
+  "artistPanelText": {
+    "particleFieldIsSelectedBy": "Vesilampi on oletuksena valittu: rauhalliset väreet, jotka reagoivat pehmeästi musiikkiin ja pitävät kansikuvan luettavana."
+  },
+  "blockedAccountsLabels": {
+    "unblockDisplayname": "Poista esto: {{displayName}}"
+  },
+  "accountPanelText": {
+    "listen": "Kuuntele"
+  },
+  "myRadioStationsStates": {
+    "adding": "Lisätään…",
+    "addStation": "Lisää asema"
+  },
+  "newsFeedUrlFieldStates": {
+    "newsFeedSaved": "Uutissyöte tallennettu.",
+    "newsFeedRemovedFromYour": "Uutissyöte poistettu sivultasi."
+  },
+  "socialAutoPostBatch30": {
+    "instanceUrl": "Instanssin URL",
+    "accessToken": "Käyttötunnus (access token)",
+    "handle": "Käyttäjätunnus",
+    "appPassword": "Sovellussalasana",
+    "settingsSaved": "{{name}}-asetukset tallennettu.",
+    "connected": "{{name}} yhdistetty.",
+    "disconnected": "{{name}}-yhteys katkaistu.",
+    "notConnected": "Ei yhdistetty",
+    "leaveBlankToKeep": "Jätä tyhjäksi säilyttääksesi tallennetun",
+    "fillsInPlaceholders": "Täyttää kohdat {artist}, {release}, {smart_link} ja {channel_url}.",
+    "notifyOnFailure": "Jos julkaisu palveluun {{name}} epäonnistuu, ilmoitamme sinulle.",
+    "connectingPostsTest": "Yhdistäminen julkaisee lyhyen testiviestin {{name}}-tilillesi.",
+    "save": "Tallenna",
+    "connectName": "Yhdistä {{name}}"
+  },
+  "socialOAuthPlatformBatch31": {
+    "connectHintTwitter": "Kirjaudut X:ään, ja yhdistäminen julkaisee tilillesi lyhyen testiviestin.",
+    "connectHintInstagram": "Kirjaudut Facebookilla. Vaatii Instagramin ammattilaistilin, joka on liitetty Facebook-sivuun.",
+    "settingsSaved": "Palvelun {{name}} asetukset tallennettu.",
+    "disconnected": "Yhteys palveluun {{name}} katkaistu.",
+    "notConnected": "Ei yhdistetty",
+    "templateFields": "Täyttää kohdat {{artist}}, {{release}}, {{smartLink}} ja {{channelUrl}}.",
+    "instagramImageHint": "Instagram-julkaisuun tarvitaan kuva: julkaisun kansikuva, kanavan kuva tai profiilikuvasi.",
+    "connectName": "Yhdistä {{name}}"
+  },
+  "socialPostNowBatch32": {
+    "stateSent": "Lähetetty",
+    "stateQueued": "Jonossa",
+    "stateFailed": "Epäonnistui",
+    "triggerManual": "Julkaistu käsin",
+    "triggerReleasePublished": "Uusi julkaisu",
+    "triggerChannelLive": "Lähetys alkoi",
+    "queuing": "Lisätään jonoon…",
+    "postTo": "Julkaise: {{platform}}",
+    "fetchFailed": "haku epäonnistui"
+  },
+  "socialCallbackToast": {
+    "connected": "{{name}} yhdistetty.",
+    "failed": "Palvelua {{name}} ei voitu yhdistää. Yritä uudelleen."
+  },
+  "uxFollowupsAdmin": {
+    "accountChangeEmailOrPassword": "Vaihda sähköposti tai salasana",
+    "accountChangeLanguage": "Vaihda kieli",
+    "accountDownloadOrDeleteData": "Lataa tai poista tietosi",
+    "accountReviewSignIn": "Tarkista kirjautuminen",
+    "accountSeeDevices": "Näytä laitteesi"
+  },
+  "myReports": {
+    "tab": "Ilmoitukset",
+    "loading": "Ladataan ilmoituksia",
+    "filedTitle": "Lähettämäsi ilmoitukset",
+    "filedDescription": "Mitä ilmoitit kirjautuneena, ja missä vaiheessa hallitus on.",
+    "filedEmpty": "Et ole ilmoittanut mitään",
+    "aboutTitle": "Ilmoitukset sinun sisällöstäsi",
+    "aboutDescription": "Ilmoitukset kanavastasi, kappaleistasi, julkaisuistasi ja kokoelmistasi. Näet, missä vaiheessa kukin on, mutta et koskaan, kuka sen lähetti.",
+    "aboutEmpty": "Sisällöstäsi ei ole ilmoitettu mitään",
+    "removed": "Poistettu",
+    "reason": {
+      "COPYRIGHT": "Tekijänoikeus",
+      "IMPERSONATION": "Toisena esiintyminen",
+      "HARASSMENT": "Häirintä",
+      "SPAM": "Roskaposti",
+      "ILLEGAL_CONTENT": "Laiton sisältö",
+      "OTHER": "Muu"
+    },
+    "status": {
+      "OPEN": "Vastaanotettu",
+      "REVIEWING": "Käsittelyssä",
+      "ACTIONED": "Toimenpiteet tehty",
+      "DISMISSED": "Ei toimenpiteitä"
+    }
+  }
+}

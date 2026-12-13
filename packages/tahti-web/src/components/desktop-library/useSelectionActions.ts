@@ -13,7 +13,7 @@ import type {
   TahtiNativeLibrary,
 } from '../../lib/nativeLibrary';
 import { preparePlayables } from '../../lib/nativePlayback';
-import { webT } from '../../lib/webT';
+import { libraryT } from '../../lib/webT';
 import { usePlayerStore } from '../../stores/playerStore';
 import { runAnalysis } from '../LocalLibraryAnalysis';
 import { facetTitle, type BrowseKind } from '../LocalLibraryBrowse';
@@ -79,7 +79,7 @@ export function useSelectionActions({
       toast.error(
         error instanceof Error
           ? error.message
-          : i18n.t('web:useSelectionActionsLeftovers.couldNotSelectAll'),
+          : i18n.t('library:useSelectionActionsLeftovers.couldNotSelectAll'),
       );
     } finally {
       setSelectingAll(false);
@@ -131,7 +131,7 @@ export function useSelectionActions({
       toast.error(
         error instanceof Error
           ? error.message
-          : i18n.t('web:useSelectionActionsLeftovers.couldNotUseSelection'),
+          : i18n.t('library:useSelectionActionsLeftovers.couldNotUseSelection'),
       );
     } finally {
       setSelectionBusy(false);
@@ -150,7 +150,7 @@ export function useSelectionActions({
     runSelectionAction((playables) => {
       playNextMany(playables);
       toast.success(
-        webT()('desktopLib30k.playingNext', {
+        libraryT()('library:desktopLib30k.playingNext', {
           count: playables.length,
           n: formatNumber(playables.length),
         }),
@@ -165,7 +165,7 @@ export function useSelectionActions({
     (await orderedIds(scope)) ?? [];
   const addSelectionToPlaylist = () =>
     setAddToPlaylist({
-      summary: webT()('desktopLib30k.selectedTracks', {
+      summary: libraryT()('library:desktopLib30k.selectedTracks', {
         count: selectedIds.size,
         n: formatNumber(selectedIds.size),
       }),
@@ -173,7 +173,9 @@ export function useSelectionActions({
     });
   const addAllToPlaylist = () =>
     setAddToPlaylist({
-      summary: webT()('desktopLib30k.allMatching', { n: formatNumber(total) }),
+      summary: libraryT()('library:desktopLib30k.allMatching', {
+        n: formatNumber(total),
+      }),
       resolve: idsFor('all'),
     });
   const addGroupToPlaylist = (group: NativeFacetGroup) => {
@@ -182,7 +184,7 @@ export function useSelectionActions({
     }
     const kind = browseKind;
     setAddToPlaylist({
-      summary: webT()('desktopLib30k.groupTracks', {
+      summary: libraryT()('library:desktopLib30k.groupTracks', {
         count: group.trackCount,
         n: formatNumber(group.trackCount),
         name: facetTitle(kind, group),

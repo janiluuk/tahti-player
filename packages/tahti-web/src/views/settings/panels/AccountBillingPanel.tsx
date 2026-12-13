@@ -66,7 +66,7 @@ function statusColor(
 /** Settings → Account → Subs & purchases: what you pay artists monthly and
  * what you have bought, with totals on top. */
 export function AccountBillingPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const closeSettings = useSettingsModalStore((s) => s.close);
   const focusPurchases = useSettingsModalStore(
     (s) => s.accountSection === 'purchases',
@@ -269,7 +269,7 @@ export function AccountBillingPanel() {
                     variant="ghost"
                     size="sm"
                   >
-                    {t('accountPanelText.listen')}
+                    {t('settings:accountPanelText.listen')}
                   </ButtonLink>
                 ) : null}
               </li>

@@ -11,7 +11,7 @@ import {
 } from '../../stores/djPrefsStore';
 
 export function DjSettingsPopover() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const keyNotation = useDjPrefsStore((state) => state.keyNotation);
   const setKeyNotation = useDjPrefsStore((state) => state.setKeyNotation);
   const bpmTolerance = useDjPrefsStore((state) => state.bpmTolerance);
@@ -24,29 +24,31 @@ export function DjSettingsPopover() {
     <Popover
       anchor="bottom end"
       panelClassName="w-80"
-      tooltip={{ content: t('djSettings.djSettings'), side: 'top' }}
+      tooltip={{ content: t('library:djSettings.djSettings'), side: 'top' }}
       trigger={
         <Button
           size="icon-sm"
           variant="text"
-          aria-label={t('djSettings.djSettings')}
+          aria-label={t('library:djSettings.djSettings')}
         >
           <DiscIcon size={14} aria-hidden />
         </Button>
       }
     >
       <div className="flex flex-col gap-3" data-testid="dj-settings">
-        <p className="text-sm font-semibold">{t('djSettings.djSettings')}</p>
+        <p className="text-sm font-semibold">
+          {t('library:djSettings.djSettings')}
+        </p>
         <Select
-          label={t('djSettings.keyNotation')}
-          description={t('djSettings.howKeysShowInThe')}
+          label={t('library:djSettings.keyNotation')}
+          description={t('library:djSettings.howKeysShowInThe')}
           options={[...KEY_NOTATIONS]}
           value={keyNotation}
           onValueChange={(value) => setKeyNotation(value as KeyNotation)}
         />
         <Select
-          label={t('djSettings.tempoRangeForMixableTracks')}
-          description={t('djSettings.howFarATrackS')}
+          label={t('library:djSettings.tempoRangeForMixableTracks')}
+          description={t('library:djSettings.howFarATrackS')}
           options={BPM_TOLERANCES.map((value) => ({
             id: String(value),
             label: `±${value}%`,
@@ -57,18 +59,18 @@ export function DjSettingsPopover() {
           }
         />
         <Toggle
-          label={t('djSettings.countHalfAndDoubleTempo')}
+          label={t('library:djSettings.countHalfAndDoubleTempo')}
           showLabel
           labelPosition="start"
-          description={t('djSettings.a70BpmTrackThen')}
+          description={t('library:djSettings.a70BpmTrackThen')}
           checked={halfDouble}
           onChange={setHalfDouble}
         />
         <Toggle
-          label={t('djSettings.colorCoding')}
+          label={t('library:djSettings.colorCoding')}
           showLabel
           labelPosition="start"
-          description={t('djSettings.colorCodingHint')}
+          description={t('library:djSettings.colorCodingHint')}
           checked={colorCoding}
           onChange={setColorCoding}
         />

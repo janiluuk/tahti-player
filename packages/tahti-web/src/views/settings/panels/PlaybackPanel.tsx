@@ -27,28 +27,28 @@ import { SettingsToggle } from '../SettingsFields';
 import { FullPlayerTitleTransitionSetting } from './FullPlayerTitleTransitionSetting';
 
 function NormalizationField() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const options = [
-    { id: 'off', label: t('settingsPlayback.off') },
-    { id: 'track', label: t('settingsPlayback.track') },
-    { id: 'album', label: t('settingsPlayback.album') },
+    { id: 'off', label: t('settings:settingsPlayback.off') },
+    { id: 'track', label: t('settings:settingsPlayback.track') },
+    { id: 'album', label: t('settings:settingsPlayback.album') },
   ] as const satisfies readonly { id: NormalizationMode; label: string }[];
   const normalization = usePlaybackPrefsStore((s) => s.normalization);
   const setNormalization = usePlaybackPrefsStore((s) => s.setNormalization);
   return (
     <div className="flex flex-col gap-2">
       <span className="text-foreground text-sm font-semibold">
-        {t('settingsPlayback.normalization')}
+        {t('settings:settingsPlayback.normalization')}
       </span>
       <SegmentedControl
-        aria-label={t('settingsPlayback.normalization')}
+        aria-label={t('settings:settingsPlayback.normalization')}
         options={options}
         value={normalization}
         onChange={setNormalization}
         className="self-start"
       />
       <p className="text-foreground-secondary text-sm select-none">
-        {t('settingsPlayback.normalizationDescription')}
+        {t('settings:settingsPlayback.normalizationDescription')}
       </p>
     </div>
   );
@@ -58,7 +58,7 @@ const SECTION_DIVIDER = 'border-border border-t pt-6';
 const TAB_BODY = 'flex w-full max-w-xl flex-col gap-6';
 
 function SkipDurationField() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const skipSeconds = usePlaybackPrefsStore((s) => s.skipSeconds);
   const setSkipSeconds = usePlaybackPrefsStore((s) => s.setSkipSeconds);
   const [draft, setDraft] = useState(String(skipSeconds));
@@ -86,8 +86,8 @@ function SkipDurationField() {
         variant="number"
         min={SKIP_SECONDS_MIN}
         max={SKIP_SECONDS_MAX}
-        label={t('settingsPlayback.skipDuration')}
-        description={t('settingsPlayback.skipDurationDescription', {
+        label={t('settings:settingsPlayback.skipDuration')}
+        description={t('settings:settingsPlayback.skipDurationDescription', {
           min: SKIP_SECONDS_MIN,
           max: SKIP_SECONDS_MAX,
         })}
@@ -100,7 +100,7 @@ function SkipDurationField() {
 }
 
 function OutputTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const volume = usePlayerStore((s) => s.volume);
   const muted = usePlayerStore((s) => s.muted);
   const setVolume = usePlayerStore((s) => s.setVolume);
@@ -108,26 +108,26 @@ function OutputTab() {
   const hasLocalAnalysis = Boolean(getNativeLibrary()?.analysis);
   return (
     <div className={TAB_BODY}>
-      <SectionShell title={t('settingsPlayback.output')}>
+      <SectionShell title={t('settings:settingsPlayback.output')}>
         <div className="flex flex-col gap-6">
           <div className="px-2">
             <Slider
-              label={t('settingsPlayback.volume')}
-              description={t('settingsPlayback.volumeDescription')}
+              label={t('settings:settingsPlayback.volume')}
+              description={t('settings:settingsPlayback.volumeDescription')}
               showFooter
               formatValue={(value) => formatPercent(value / 100)}
               min={0}
               max={100}
               step={1}
-              startLabel={t('settingsPlayback.quiet')}
-              endLabel={t('settingsPlayback.loud')}
+              startLabel={t('settings:settingsPlayback.quiet')}
+              endLabel={t('settings:settingsPlayback.loud')}
               value={Math.round(volume * 100)}
               onValueChange={(value) => setVolume(value / 100)}
             />
           </div>
           <SettingsToggle
-            label={t('settingsPlayback.mute')}
-            description={t('settingsPlayback.muteDescription')}
+            label={t('settings:settingsPlayback.mute')}
+            description={t('settings:settingsPlayback.muteDescription')}
             value={muted}
             onChange={() => toggleMute()}
           />
@@ -139,20 +139,20 @@ function OutputTab() {
 }
 
 function CrossfadeField() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const seconds = usePlaybackPrefsStore((s) => s.crossfadeSeconds);
   const setSeconds = usePlaybackPrefsStore((s) => s.setCrossfadeSeconds);
   return (
     <div className="px-2" data-testid="settings-crossfade">
       <Slider
-        label={t('settingsPlayback.crossfade')}
-        description={t('settingsPlayback.crossfadeDescription')}
+        label={t('settings:settingsPlayback.crossfade')}
+        description={t('settings:settingsPlayback.crossfadeDescription')}
         showFooter
         unit=" s"
         min={0}
         max={CROSSFADE_SECONDS_MAX}
         step={1}
-        startLabel={t('settingsPlayback.crossfadeOff')}
+        startLabel={t('settings:settingsPlayback.crossfadeOff')}
         endLabel={`${CROSSFADE_SECONDS_MAX} s`}
         value={seconds}
         onValueChange={setSeconds}
@@ -162,11 +162,11 @@ function CrossfadeField() {
 }
 
 function QueueTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const repeatOptions = [
-    { id: 'off', label: t('settingsPlayback.off') },
-    { id: 'all', label: t('settingsPlayback.repeatQueue') },
-    { id: 'one', label: t('settingsPlayback.repeatTrack') },
+    { id: 'off', label: t('settings:settingsPlayback.off') },
+    { id: 'all', label: t('settings:settingsPlayback.repeatQueue') },
+    { id: 'one', label: t('settings:settingsPlayback.repeatTrack') },
   ] as const satisfies readonly { id: RepeatMode; label: string }[];
   const shuffle = usePlayerStore((s) => s.shuffle);
   const repeatMode = usePlayerStore((s) => s.repeatMode);
@@ -174,33 +174,33 @@ function QueueTab() {
   const setRepeatMode = usePlayerStore((s) => s.setRepeatMode);
   return (
     <div className={TAB_BODY}>
-      <SectionShell title={t('settingsPlayback.queue')}>
+      <SectionShell title={t('settings:settingsPlayback.queue')}>
         <div className="flex flex-col gap-6">
           <SettingsToggle
-            label={t('settingsPlayback.shuffle')}
-            description={t('settingsPlayback.shuffleDescription')}
+            label={t('settings:settingsPlayback.shuffle')}
+            description={t('settings:settingsPlayback.shuffleDescription')}
             value={shuffle}
             onChange={() => toggleShuffle()}
           />
           <div className="flex flex-col gap-2">
             <span className="text-foreground text-sm font-semibold">
-              {t('settingsPlayback.repeat')}
+              {t('settings:settingsPlayback.repeat')}
             </span>
             <SegmentedControl
-              aria-label={t('settingsPlayback.repeat')}
+              aria-label={t('settings:settingsPlayback.repeat')}
               options={repeatOptions}
               value={repeatMode}
               onChange={setRepeatMode}
               className="self-start"
             />
             <p className="text-foreground-secondary text-sm select-none">
-              {t('settingsPlayback.repeatDescription')}
+              {t('settings:settingsPlayback.repeatDescription')}
             </p>
           </div>
         </div>
       </SectionShell>
       <SectionShell
-        title={t('settingsPlayback.skipping')}
+        title={t('settings:settingsPlayback.skipping')}
         className={SECTION_DIVIDER}
       >
         <div className="flex flex-col gap-6">
@@ -213,18 +213,20 @@ function QueueTab() {
 }
 
 function PlayerTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const keepScreenOn = usePlaybackPrefsStore((s) => s.keepScreenOn);
   const setKeepScreenOn = usePlaybackPrefsStore((s) => s.setKeepScreenOn);
   return (
     <div className={TAB_BODY}>
-      <SectionShell title={t('settingsPlayback.fullScreenPlayer')}>
+      <SectionShell title={t('settings:settingsPlayback.fullScreenPlayer')}>
         <div className="flex flex-col gap-6">
           <FullPlayerTitleTransitionSetting />
           {'wakeLock' in navigator ? (
             <SettingsToggle
-              label={t('settingsPlayback.keepScreenOn')}
-              description={t('settingsPlayback.keepScreenOnDescription')}
+              label={t('settings:settingsPlayback.keepScreenOn')}
+              description={t(
+                'settings:settingsPlayback.keepScreenOnDescription',
+              )}
               value={keepScreenOn}
               onChange={(value) => setKeepScreenOn(value)}
             />
@@ -236,23 +238,25 @@ function PlayerTab() {
 }
 
 function RadioTab() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const channelAutoplay = usePlaybackPrefsStore((s) => s.channelAutoplay);
   const setChannelAutoplay = usePlaybackPrefsStore((s) => s.setChannelAutoplay);
   const signedIn = useAuthStore((s) => Boolean(s.user));
   return (
     <div className={TAB_BODY}>
-      <SectionShell title={t('settingsPlayback.channels')}>
+      <SectionShell title={t('settings:settingsPlayback.channels')}>
         <SettingsToggle
-          label={t('settingsPlayback.channelAutoplay')}
-          description={t('settingsPlayback.channelAutoplayDescription')}
+          label={t('settings:settingsPlayback.channelAutoplay')}
+          description={t(
+            'settings:settingsPlayback.channelAutoplayDescription',
+          )}
           value={channelAutoplay}
           onChange={(value) => setChannelAutoplay(value)}
         />
       </SectionShell>
       {signedIn ? (
         <SectionShell
-          title={t('settingsPlayback.myRadioStations')}
+          title={t('settings:settingsPlayback.myRadioStations')}
           className={SECTION_DIVIDER}
         >
           <MyRadioStations />
@@ -263,7 +267,7 @@ function RadioTab() {
 }
 
 export function PlaybackPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [selectedIndex, setSelectedIndex] = useState(0);
   return (
     <div className="flex w-full max-w-xl flex-col" data-testid="playback-panel">
@@ -276,22 +280,22 @@ export function PlaybackPanel() {
         items={[
           {
             id: 'output',
-            label: t('settingsPlayback.tabOutput'),
+            label: t('settings:settingsPlayback.tabOutput'),
             content: <OutputTab />,
           },
           {
             id: 'queue',
-            label: t('settingsPlayback.tabQueue'),
+            label: t('settings:settingsPlayback.tabQueue'),
             content: <QueueTab />,
           },
           {
             id: 'player',
-            label: t('settingsPlayback.tabPlayer'),
+            label: t('settings:settingsPlayback.tabPlayer'),
             content: <PlayerTab />,
           },
           {
             id: 'radio',
-            label: t('settingsPlayback.tabRadio'),
+            label: t('settings:settingsPlayback.tabRadio'),
             content: <RadioTab />,
           },
         ]}

@@ -18,7 +18,7 @@ import { setChannelMemberPictureFromUrl } from '../../api/image-from-url';
 import { ImageUrlForm } from '../../components/ImageUrlForm';
 import { RoundImageUploadButton } from '../../components/RoundImageUploadButton';
 import { toastWithUndo } from '../../lib/undoToast';
-import { webT } from '../../lib/webT';
+import { settingsT } from '../../lib/webT';
 import { SettingsHint } from './SettingsFields';
 
 function MemberForm({
@@ -32,7 +32,7 @@ function MemberForm({
   onSubmit: (value: { name: string; role: string }) => Promise<boolean>;
   onCancel?: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [name, setName] = useState(initial.name);
   const [role, setRole] = useState(initial.role);
   const [busy, setBusy] = useState(false);
@@ -59,7 +59,7 @@ function MemberForm({
       <div className="min-w-0 flex-1">
         <Input
           autoComplete="off"
-          label={t('channelMembers.name')}
+          label={t('settings:channelMembers.name')}
           value={name}
           maxLength={100}
           onChange={(event) => setName(event.target.value)}
@@ -67,8 +67,8 @@ function MemberForm({
       </div>
       <div className="min-w-0 flex-1">
         <Input
-          label={t('channelMembers.role')}
-          placeholder={t('channelMembers.vocalsProduction')}
+          label={t('settings:channelMembers.role')}
+          placeholder={t('settings:channelMembers.vocalsProduction')}
           value={role}
           maxLength={100}
           onChange={(event) => setRole(event.target.value)}
@@ -84,7 +84,7 @@ function MemberForm({
         </Button>
         {onCancel ? (
           <Button variant="text" size="sm" onClick={onCancel}>
-            {t('channelMembers.cancel')}
+            {t('settings:channelMembers.cancel')}
           </Button>
         ) : null}
       </div>
@@ -101,7 +101,7 @@ export function ChannelMembersEditor({
   members: ChannelMember[];
   onChange: (members: ChannelMember[]) => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [removingId, setRemovingId] = useState<string | null>(null);
   const [fetchingPictureId, setFetchingPictureId] = useState<string | null>(
@@ -116,11 +116,16 @@ export function ChannelMembersEditor({
     }
     const created = result.data;
     onChange([...members, created]);
-    toastWithUndo(webT()('strings50n.addedToLineup', { name: created.name }), {
-      undo: () => removeChannelMember(created.id),
-      undoneMessage: webT()('strings50n.removedNamed', { name: created.name }),
-      onUndone: () => onChange(members),
-    });
+    toastWithUndo(
+      settingsT()('strings50n.addedToLineup', { name: created.name }),
+      {
+        undo: () => removeChannelMember(created.id),
+        undoneMessage: settingsT()('strings50n.removedNamed', {
+          name: created.name,
+        }),
+        onUndone: () => onChange(members),
+      },
+    );
     return true;
   };
 
@@ -202,7 +207,9 @@ export function ChannelMembersEditor({
   return (
     <div className="flex flex-col gap-3">
       {members.length === 0 ? (
-        <SettingsHint>{t('channelMembers.noMembersListed')}</SettingsHint>
+        <SettingsHint>
+          {t('settings:channelMembers.noMembersListed')}
+        </SettingsHint>
       ) : (
         <ul className="flex flex-col gap-2" data-testid="channel-members">
           {members.map((member, index) => (
@@ -226,9 +233,12 @@ export function ChannelMembersEditor({
               ) : (
                 <div className="flex items-center gap-3">
                   <RoundImageUploadButton
-                    label={t('channelMembersEditorLabels.pictureOfName', {
-                      name: member.name,
-                    })}
+                    label={t(
+                      'settings:channelMembersEditorLabels.pictureOfName',
+                      {
+                        name: member.name,
+                      },
+                    )}
                     value={member.pictureUrl}
                     sizeClassName="size-10"
                     upload={(file) =>
@@ -245,9 +255,12 @@ export function ChannelMembersEditor({
                   <Button
                     variant="text"
                     size="sm"
-                    aria-label={t('channelMembersEditorLabels.moveNameUp', {
-                      name: member.name,
-                    })}
+                    aria-label={t(
+                      'settings:channelMembersEditorLabels.moveNameUp',
+                      {
+                        name: member.name,
+                      },
+                    )}
                     disabled={index === 0}
                     onClick={() => void move(index, -1)}
                   >
@@ -256,9 +269,12 @@ export function ChannelMembersEditor({
                   <Button
                     variant="text"
                     size="sm"
-                    aria-label={t('channelMembersEditorLabels.moveNameDown', {
-                      name: member.name,
-                    })}
+                    aria-label={t(
+                      'settings:channelMembersEditorLabels.moveNameDown',
+                      {
+                        name: member.name,
+                      },
+                    )}
                     disabled={index === members.length - 1}
                     onClick={() => void move(index, 1)}
                   >
@@ -266,7 +282,7 @@ export function ChannelMembersEditor({
                   </Button>
                   <EditIconButton
                     variant="text"
-                    label={t('channelMembersEditorLabels.editName', {
+                    label={t('settings:channelMembersEditorLabels.editName', {
                       name: member.name,
                     })}
                     onClick={() => setEditingId(member.id)}
@@ -274,9 +290,12 @@ export function ChannelMembersEditor({
                   <Button
                     variant="text"
                     size="sm"
-                    aria-label={t('channelMembersEditorLabels.removeName', {
-                      name: member.name,
-                    })}
+                    aria-label={t(
+                      'settings:channelMembersEditorLabels.removeName',
+                      {
+                        name: member.name,
+                      },
+                    )}
                     disabled={removingId === member.id}
                     onClick={() => void remove(member.id)}
                   >
@@ -294,7 +313,7 @@ export function ChannelMembersEditor({
       )}
       <MemberForm
         initial={{ name: '', role: '' }}
-        submitLabel={t('channelMembers.addPerson')}
+        submitLabel={t('settings:channelMembers.addPerson')}
         onSubmit={add}
       />
     </div>

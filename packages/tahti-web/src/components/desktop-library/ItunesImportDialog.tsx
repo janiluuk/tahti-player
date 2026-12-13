@@ -22,7 +22,7 @@ import type {
   NativeItunesUnresolved,
   NativeItunesUnresolvedReason,
 } from '../../lib/nativeLibrary';
-import { webT } from '../../lib/webT';
+import { libraryT } from '../../lib/webT';
 import { useItunesImport } from './useItunesImport';
 
 type Props = {
@@ -66,11 +66,11 @@ function Counts({ rows }: { rows: Array<[string, number]> }) {
 }
 
 const REASONS = [
-  ['missing', 'itunesImportDialogBatch30.fileNotFound'],
-  ['unsupported', 'itunesImportDialogBatch30.formatNotSupported'],
-  ['notLocal', 'itunesImportDialogBatch30.notALocalFile'],
+  ['missing', 'library:itunesImportDialogBatch30.fileNotFound'],
+  ['unsupported', 'library:itunesImportDialogBatch30.formatNotSupported'],
+  ['notLocal', 'library:itunesImportDialogBatch30.notALocalFile'],
 ] as const satisfies ReadonlyArray<
-  readonly [NativeItunesUnresolvedReason, ParseKeys<'web'>]
+  readonly [NativeItunesUnresolvedReason, ParseKeys<['web', 'library']>]
 >;
 
 const trackLabel = (track: NativeItunesUnresolved, untitled: string) =>
@@ -78,7 +78,7 @@ const trackLabel = (track: NativeItunesUnresolved, untitled: string) =>
 
 /** Tab-separated, one track per line, for pasting into a spreadsheet. */
 export function unresolvedAsText(tracks: NativeItunesUnresolved[]): string {
-  const t = webT();
+  const t = libraryT();
   const label: Record<NativeItunesUnresolvedReason, string> = {
     missing: t(REASONS[0][1]),
     unsupported: t(REASONS[1][1]),
@@ -101,7 +101,7 @@ function UnresolvedList({
   tracks: NativeItunesUnresolved[];
   total: number;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   if (!tracks.length) {
     return null;
   }
@@ -113,11 +113,11 @@ function UnresolvedList({
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm font-medium">
           {total > tracks.length
-            ? t('itunesImportDialogBatch30.notResolvedFirstListed', {
+            ? t('library:itunesImportDialogBatch30.notResolvedFirstListed', {
                 total: n(total),
                 shown: n(tracks.length),
               })
-            : t('itunesImportDialogBatch30.notResolvedCount', {
+            : t('library:itunesImportDialogBatch30.notResolvedCount', {
                 total: n(total),
               })}
         </p>
@@ -126,7 +126,7 @@ function UnresolvedList({
           variant="text"
           label={t('itunesImport.copyList')}
           text={unresolvedAsText(tracks)}
-          toastMessage={t('itunesImportDialogBatch30.listCopied')}
+          toastMessage={t('library:itunesImportDialogBatch30.listCopied')}
         />
       </div>
       <div className="border-border flex max-h-60 flex-col gap-3 overflow-y-auto rounded-md border p-2">
@@ -146,7 +146,7 @@ function UnresolvedList({
                     <p className="truncate">
                       {trackLabel(
                         track,
-                        t('itunesImportDialogBatch30.untitled'),
+                        t('library:itunesImportDialogBatch30.untitled'),
                       )}
                     </p>
                     {track.path ? (
@@ -167,10 +167,13 @@ function UnresolvedList({
   );
 }
 
-const STAGES: Record<NativeItunesImportProgress['stage'], ParseKeys<'web'>> = {
-  importing: 'itunesImportDialogBatch30.stageImporting',
-  metadata: 'itunesImportDialogBatch30.stageMetadata',
-  playlists: 'itunesImportDialogBatch30.stagePlaylists',
+const STAGES: Record<
+  NativeItunesImportProgress['stage'],
+  ParseKeys<['web', 'library']>
+> = {
+  importing: 'library:itunesImportDialogBatch30.stageImporting',
+  metadata: 'library:itunesImportDialogBatch30.stageMetadata',
+  playlists: 'library:itunesImportDialogBatch30.stagePlaylists',
 };
 
 function CommitProgress({
@@ -178,7 +181,7 @@ function CommitProgress({
 }: {
   progress: NativeItunesImportProgress | null;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   if (!progress) {
     return (
       <p
@@ -186,7 +189,7 @@ function CommitProgress({
         role="status"
       >
         <Loader size="inline" shape="circle" />
-        {t('itunesImportDialogBatch30.importingLargeLibraries')}
+        {t('library:itunesImportDialogBatch30.importingLargeLibraries')}
       </p>
     );
   }
@@ -197,7 +200,7 @@ function CommitProgress({
         role="status"
       >
         <Loader size="inline" shape="circle" />
-        {t('itunesImportDialogBatch30.stageProgress', {
+        {t('library:itunesImportDialogBatch30.stageProgress', {
           stage: t(STAGES[progress.stage]),
           done: n(progress.done),
           total: n(progress.total),
@@ -214,25 +217,25 @@ function CommitProgress({
 }
 
 function PreviewSummary({ preview }: { preview: NativeItunesPreview }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const resolved = preview.tracksInCatalog + preview.tracksToImport;
   const unresolved =
     preview.tracksMissing + preview.tracksUnsupported + preview.tracksNotLocal;
   return (
     <div className="flex flex-col gap-2">
       <p className="text-sm" role="status">
-        {t('itunesImportDialogBatch30.tracksFound', {
+        {t('library:itunesImportDialogBatch30.tracksFound', {
           count: preview.tracks,
           resolved: n(resolved),
           n: n(preview.tracks),
         })}
         {unresolved
-          ? t('itunesImportDialogBatch30.previewNotResolvedSuffix', {
+          ? t('library:itunesImportDialogBatch30.previewNotResolvedSuffix', {
               n: n(unresolved),
             })
           : ''}
         ;{' '}
-        {t('itunesImportDialogBatch30.playlistCount', {
+        {t('library:itunesImportDialogBatch30.playlistCount', {
           count: preview.playlists,
           n: n(preview.playlists),
         })}
@@ -241,40 +244,43 @@ function PreviewSummary({ preview }: { preview: NativeItunesPreview }) {
       <Counts
         rows={[
           [
-            t('itunesImportDialogBatch30.alreadyInLibraryLinked'),
+            t('library:itunesImportDialogBatch30.alreadyInLibraryLinked'),
             preview.tracksInCatalog,
           ],
           [
-            t('itunesImportDialogBatch30.onDiskWillImport'),
+            t('library:itunesImportDialogBatch30.onDiskWillImport'),
             preview.tracksToImport,
           ],
-          [t('itunesImportDialogBatch30.fileNotFound'), preview.tracksMissing],
           [
-            t('itunesImportDialogBatch30.formatNotSupported'),
+            t('library:itunesImportDialogBatch30.fileNotFound'),
+            preview.tracksMissing,
+          ],
+          [
+            t('library:itunesImportDialogBatch30.formatNotSupported'),
             preview.tracksUnsupported,
           ],
           [
-            t('itunesImportDialogBatch30.notALocalFileStreamOrCloud'),
+            t('library:itunesImportDialogBatch30.notALocalFileStreamOrCloud'),
             preview.tracksNotLocal,
           ],
           [
-            t('itunesImportDialogBatch30.duplicateEntries'),
+            t('library:itunesImportDialogBatch30.duplicateEntries'),
             preview.duplicateTracks,
           ],
           [
-            t('itunesImportDialogBatch30.linkedByEarlierImport'),
+            t('library:itunesImportDialogBatch30.linkedByEarlierImport'),
             preview.previouslyImported,
           ],
           [
-            t('itunesImportDialogBatch30.playlistEntries'),
+            t('library:itunesImportDialogBatch30.playlistEntries'),
             preview.playlistEntries,
           ],
           [
-            t('itunesImportDialogBatch30.playlistFolders'),
+            t('library:itunesImportDialogBatch30.playlistFolders'),
             preview.playlistFolders,
           ],
           [
-            t('itunesImportDialogBatch30.playlistsImportedBefore'),
+            t('library:itunesImportDialogBatch30.playlistsImportedBefore'),
             preview.playlistsAlreadyImported,
           ],
           [t('djImport.cuePointsFound'), preview.cues ?? 0],
@@ -292,7 +298,7 @@ function ResultSummary({
   result: NativeItunesImportResult;
   preview: NativeItunesPreview | null;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const unresolved =
     result.tracksMissing +
     result.tracksUnsupported +
@@ -301,17 +307,17 @@ function ResultSummary({
   return (
     <div className="flex flex-col gap-2">
       <p className="text-sm" role="status">
-        {t('itunesImportDialogBatch30.tracksLinkedOrImported', {
+        {t('library:itunesImportDialogBatch30.tracksLinkedOrImported', {
           count: result.tracksLinked + result.tracksImported,
           n: n(result.tracksLinked + result.tracksImported),
         })}
         ,{' '}
-        {t('itunesImportDialogBatch30.playlistsCreated', {
+        {t('library:itunesImportDialogBatch30.playlistsCreated', {
           count: result.playlistsCreated,
           n: n(result.playlistsCreated),
         })}
         {unresolved
-          ? t('itunesImportDialogBatch30.resultNotResolvedSuffix', {
+          ? t('library:itunesImportDialogBatch30.resultNotResolvedSuffix', {
               n: n(unresolved),
             })
           : ''}
@@ -319,55 +325,79 @@ function ResultSummary({
       </p>
       <Counts
         rows={[
-          [t('itunesImportDialogBatch30.linkedToTracks'), result.tracksLinked],
-          [t('itunesImportDialogBatch30.imported'), result.tracksImported],
           [
-            t('itunesImportDialogBatch30.couldNotBeImported'),
+            t('library:itunesImportDialogBatch30.linkedToTracks'),
+            result.tracksLinked,
+          ],
+          [
+            t('library:itunesImportDialogBatch30.imported'),
+            result.tracksImported,
+          ],
+          [
+            t('library:itunesImportDialogBatch30.couldNotBeImported'),
             result.tracksFailed,
           ],
-          [t('itunesImportDialogBatch30.fileNotFound'), result.tracksMissing],
           [
-            t('itunesImportDialogBatch30.formatNotSupported'),
+            t('library:itunesImportDialogBatch30.fileNotFound'),
+            result.tracksMissing,
+          ],
+          [
+            t('library:itunesImportDialogBatch30.formatNotSupported'),
             result.tracksUnsupported,
           ],
-          [t('itunesImportDialogBatch30.notALocalFile'), result.tracksNotLocal],
-          [t('itunesImportDialogBatch30.playsAdded'), result.playsAdded],
-          [t('itunesImportDialogBatch30.skipsAdded'), result.skipsAdded],
           [
-            t('itunesImportDialogBatch30.ratingsApplied'),
+            t('library:itunesImportDialogBatch30.notALocalFile'),
+            result.tracksNotLocal,
+          ],
+          [
+            t('library:itunesImportDialogBatch30.playsAdded'),
+            result.playsAdded,
+          ],
+          [
+            t('library:itunesImportDialogBatch30.skipsAdded'),
+            result.skipsAdded,
+          ],
+          [
+            t('library:itunesImportDialogBatch30.ratingsApplied'),
             result.ratingsApplied,
           ],
           [
-            t('itunesImportDialogBatch30.lovedTracksTagged'),
+            t('library:itunesImportDialogBatch30.lovedTracksTagged'),
             result.lovedTagged,
           ],
-          [t('itunesImportDialogBatch30.emptyTagsFilled'), result.fieldsFilled],
           [
-            t('itunesImportDialogBatch30.tagsKeptFromFile'),
+            t('library:itunesImportDialogBatch30.emptyTagsFilled'),
+            result.fieldsFilled,
+          ],
+          [
+            t('library:itunesImportDialogBatch30.tagsKeptFromFile'),
             result.fieldsKeptFromFile,
           ],
-          [t('itunesImportDialogBatch30.bpmValuesApplied'), result.bpmApplied],
+          [
+            t('library:itunesImportDialogBatch30.bpmValuesApplied'),
+            result.bpmApplied,
+          ],
           [t('djImport.hotCuesStored'), result.cuesStored ?? 0],
           [t('djImport.memoryCuesStored'), result.memoryCuesStored ?? 0],
           [t('djImport.cuesSkipped'), result.cuesSkipped ?? 0],
           [
-            t('itunesImportDialogBatch30.playlistsRenamed'),
+            t('library:itunesImportDialogBatch30.playlistsRenamed'),
             result.playlistsRenamed,
           ],
           [
-            t('itunesImportDialogBatch30.playlistsImportedBefore'),
+            t('library:itunesImportDialogBatch30.playlistsImportedBefore'),
             result.playlistsAlreadyImported,
           ],
           [
-            t('itunesImportDialogBatch30.playlistEntries'),
+            t('library:itunesImportDialogBatch30.playlistEntries'),
             result.playlistEntries,
           ],
           [
-            t('itunesImportDialogBatch30.playlistEntriesWaiting'),
+            t('library:itunesImportDialogBatch30.playlistEntriesWaiting'),
             result.playlistEntriesUnavailable,
           ],
           [
-            t('itunesImportDialogBatch30.playlistEntriesLeftOut'),
+            t('library:itunesImportDialogBatch30.playlistEntriesLeftOut'),
             result.playlistEntriesSkipped,
           ],
         ]}
@@ -375,7 +405,7 @@ function ResultSummary({
       {result.errors.length ? (
         <div className="flex flex-col gap-0.5 text-xs">
           <p className="text-foreground-secondary">
-            {t('itunesImportDialogBatch30.couldNotBeImportedColon')}
+            {t('library:itunesImportDialogBatch30.couldNotBeImportedColon')}
           </p>
           <ul className="flex flex-col gap-0.5">
             {result.errors.map((failure) => (
@@ -434,10 +464,10 @@ export function ItunesImportDialog({
   onImported,
   copy,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   const text = copy ?? {
     title: t('itunesImport.importItunesLibrary'),
-    description: t('itunesImportText.description'),
+    description: t('library:itunesImportText.description'),
     choose: t('itunesImport.chooseLibraryFile'),
     chooseAnother: t('itunesImport.chooseAnotherFile'),
   };
@@ -533,10 +563,10 @@ export function ItunesImportDialog({
             </p>
             <p className="text-foreground-secondary text-xs">
               {state.preview.musicFolder
-                ? t('itunesImportText.replacePathsWithFolder', {
+                ? t('library:itunesImportText.replacePathsWithFolder', {
                     folder: state.preview.musicFolder,
                   })
-                : t('itunesImportText.replacePaths')}
+                : t('library:itunesImportText.replacePaths')}
             </p>
             {state.drafts.map((draft, index) => (
               <div key={index} className="flex items-end gap-2">
@@ -563,9 +593,12 @@ export function ItunesImportDialog({
                 <Button
                   size="sm"
                   variant="secondary"
-                  aria-label={t('itunesImportDialogBatch30.chooseNewFolderN', {
-                    n: index + 1,
-                  })}
+                  aria-label={t(
+                    'library:itunesImportDialogBatch30.chooseNewFolderN',
+                    {
+                      n: index + 1,
+                    },
+                  )}
                   onClick={() => void state.chooseTarget(index)}
                 >
                   <FolderOpenIcon size={14} aria-hidden />
@@ -573,7 +606,7 @@ export function ItunesImportDialog({
                 <Button
                   size="sm"
                   variant="text"
-                  aria-label={webT()('a11yNamed.removeRemapN', {
+                  aria-label={libraryT()('a11yNamed.removeRemapN', {
                     n: index + 1,
                   })}
                   onClick={() => state.removeMapping(index)}
@@ -602,7 +635,7 @@ export function ItunesImportDialog({
                 {state.phase === 'previewing' ? (
                   <Loader size="inline" shape="circle" />
                 ) : null}
-                {t('itunesImportText.previewAgain')}
+                {t('library:itunesImportText.previewAgain')}
               </Button>
             </div>
             {state.dirty ? (
@@ -628,8 +661,8 @@ export function ItunesImportDialog({
         {state.phase === 'committing' ? null : (
           <Dialog.Close>
             {state.phase === 'done'
-              ? t('itunesImportDialogStates.done')
-              : t('itunesImportDialogStates.cancel')}
+              ? t('library:itunesImportDialogStates.done')
+              : t('library:itunesImportDialogStates.cancel')}
           </Dialog.Close>
         )}
         {reviewing ? (
@@ -650,7 +683,7 @@ export function ItunesImportDialog({
             {state.phase === 'committing' ? (
               <Loader size="inline" shape="circle" />
             ) : null}
-            {t('itunesImportDialogBatch30.import')}
+            {t('library:itunesImportDialogBatch30.import')}
           </Button>
         ) : null}
       </Dialog.Actions>

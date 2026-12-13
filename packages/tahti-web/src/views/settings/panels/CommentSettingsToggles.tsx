@@ -14,7 +14,7 @@ import { PageError } from '../../../components/PageStates';
 import { SettingsToggle } from '../SettingsFields';
 
 export function CommentSettingsToggles() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const [settings, setSettings] = useState<CommentSettings | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -40,7 +40,7 @@ export function CommentSettingsToggles() {
   if (!settings && loadError) {
     return (
       <PageError
-        title={t('toggles.comments.loadError')}
+        title={t('settings:toggles.comments.loadError')}
         description={loadError}
         onRetry={() => {
           setLoadError(null);
@@ -72,7 +72,7 @@ export function CommentSettingsToggles() {
       setSettings((current) =>
         current ? { ...current, [key]: result.enabled } : current,
       );
-      toast.success(t('toggles.comments.saved'));
+      toast.success(t('settings:toggles.comments.saved'));
     });
   };
 
@@ -80,8 +80,8 @@ export function CommentSettingsToggles() {
     <>
       {settings.channelCommentsEnabled !== null ? (
         <SettingsToggle
-          label={t('toggles.comments.channelLabel')}
-          help={t('toggles.comments.channelDescription')}
+          label={t('settings:toggles.comments.channelLabel')}
+          help={t('settings:toggles.comments.channelDescription')}
           value={settings.channelCommentsEnabled}
           onChange={(value) =>
             save('channelCommentsEnabled', value, setChannelCommentsEnabled)
@@ -91,8 +91,8 @@ export function CommentSettingsToggles() {
         // The channel default only applies when the channel is created, so
         // once a channel exists the live switch above replaces it.
         <SettingsToggle
-          label={t('toggles.comments.newChannelLabel')}
-          help={t('toggles.comments.newChannelDescription')}
+          label={t('settings:toggles.comments.newChannelLabel')}
+          help={t('settings:toggles.comments.newChannelDescription')}
           value={settings.newChannelCommentsEnabled}
           onChange={(value) =>
             save(
@@ -104,8 +104,8 @@ export function CommentSettingsToggles() {
         />
       )}
       <SettingsToggle
-        label={t('toggles.comments.uploadsLabel')}
-        help={t('toggles.comments.uploadsDescription')}
+        label={t('settings:toggles.comments.uploadsLabel')}
+        help={t('settings:toggles.comments.uploadsDescription')}
         value={settings.newUploadCommentsEnabled}
         onChange={(value) =>
           save('newUploadCommentsEnabled', value, setNewUploadCommentsEnabled)

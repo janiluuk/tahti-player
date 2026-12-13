@@ -758,15 +758,6 @@
       "description": "Menus, buttons and dates use this language. Titles and names stay as their creators wrote them.",
       "auto": "Browser language ({{language}})"
     },
-    "fullPlayerTitleTransition": {
-      "label": "Full-screen title change",
-      "helpLabel": "About the full-screen title change",
-      "description": "How the track name changes in the full-screen player. With reduced motion on, it changes without movement.",
-      "fade": "Fade",
-      "slideUp": "Slide up",
-      "softScale": "Soft scale",
-      "slideSide": "Slide sideways"
-    },
     "actions": {
       "play": "Play",
       "pause": "Pause",
@@ -1037,10 +1028,6 @@
       "resultCount_one": "{{count}} result",
       "resultCount_other": "{{count}} results"
     },
-    "settingsIntegrations": {
-      "scrobbling": "Scrobbling",
-      "desktopApp": "Desktop app"
-    },
     "settingsAddOns": {
       "loading": "Loading add-ons",
       "categoryListener": "Listener",
@@ -1131,22 +1118,6 @@
       "shareStep": "Share this track",
       "copyLink": "Copy link",
       "copyFailed": "Could not copy the link — share the page address instead"
-    },
-    "authToasts": {
-      "connected": "{{provider}} connected.",
-      "connectedGeneric": "Connected.",
-      "signInFirst": "Sign in to Tahti first, then connect.",
-      "connectFailed": "Could not connect {{provider}}. Try again.",
-      "connectFailedGeneric": "Could not connect. Try again.",
-      "deviceSignedOut": "Device signed out",
-      "signedOutEverywhere": "Signed out everywhere",
-      "signOutFailed": "Could not sign out",
-      "signOutDeviceTitle": "Sign out this device?",
-      "signOutDeviceDescription": "That session will need to sign in again.",
-      "signOut": "Sign out",
-      "signOutEverywhereTitle": "Sign out everywhere?",
-      "signOutEverywhereDescription": "Every device, including this one, will need to sign in again.",
-      "signOutEverywhere": "Sign out everywhere"
     },
     "notificationsPopover": {
       "title": "Notifications",
@@ -1497,73 +1468,6 @@
       "emailNotVerified": "Your email is not verified yet. Open the link we sent to {{email}}, or send a new one.",
       "registrationSuccessNoEmail": "No email after a few minutes? Check your spam folder, or send the link again.",
       "close": "Close"
-    },
-    "settingsPlayback": {
-      "tabOutput": "Output",
-      "tabQueue": "Queue",
-      "tabPlayer": "Player",
-      "tabRadio": "Radio",
-      "fullScreenPlayer": "Full-screen player",
-      "channels": "Channels",
-      "off": "Off",
-      "repeatQueue": "Repeat queue",
-      "repeatTrack": "Repeat track",
-      "track": "Track",
-      "album": "Album",
-      "normalization": "Volume normalization",
-      "normalizationDescription": "Evens out loudness between local library files using their ReplayGain tags, or the loudness measured by Audio analysis. Album keeps the level differences within an album. Never raises a track past its peak. Streams and radio are not changed.",
-      "skipDuration": "Skip duration",
-      "skipDurationDescription": "Number of seconds to skip forward/backward with Shift+←/→ and media keys ({{min}}–{{max}}).",
-      "crossfade": "Crossfade",
-      "crossfadeDescription": "Seconds the end of a track overlaps the start of the next. Skipping blends for a moment too. Not used for radio, live shows or long mixes.",
-      "crossfadeOff": "Off",
-      "output": "Output",
-      "volume": "Volume",
-      "volumeDescription": "Output level for tracks, radio and live streams.",
-      "quiet": "Quiet",
-      "loud": "Loud",
-      "mute": "Mute",
-      "muteDescription": "Silence playback without changing the volume level.",
-      "channelAutoplay": "Let channels start playing on their own",
-      "channelAutoplayDescription": "A channel whose artist allows it starts muted when you open its page. Off means nothing plays until you press play.",
-      "keepScreenOn": "Keep the screen on in full screen",
-      "keepScreenOnDescription": "While the full-screen player is playing, your phone or tablet does not dim or lock.",
-      "queue": "Queue",
-      "shuffle": "Shuffle",
-      "shuffleDescription": "Pick the next queued track at random.",
-      "repeat": "Repeat",
-      "repeatDescription": "What happens when the queue reaches its last track. For radio, any repeat loops the station list.",
-      "skipping": "Skipping",
-      "myRadioStations": "My radio stations"
-    },
-    "settingsThemes": {
-      "themeLabel": "Theme",
-      "helpLabel": "About themes",
-      "hint": "Choose a palette and use it in light or dark mode.",
-      "matchSystem": "Match system",
-      "matchSystemTooltip": "Light or dark, following your device setting.",
-      "browse": "Browse",
-      "editor": "Editor",
-      "currentTheme": "Current theme:",
-      "builtIn": "Built-in theme",
-      "apply": "Apply",
-      "active": "Active",
-      "remove": "Remove",
-      "importedThemes": "Your imported themes",
-      "importedTheme": "Imported theme",
-      "imported": "Imported",
-      "configure": "Configure {{name}}",
-      "rename": "Rename {{name}}",
-      "submitToCatalog": "Submit to the community catalog",
-      "submitToCommunity": "Submit {{name}} to the community",
-      "sentForReview": "{{name}} was sent for review. The board approves themes before they appear in the catalog.",
-      "exportJson": "Export theme JSON",
-      "exportAsJson": "Export {{name}} as JSON",
-      "submissionsError": "Could not load your community submissions",
-      "configureTheme": "Configure theme",
-      "done": "Done",
-      "renameTheme": "Rename theme",
-      "name": "Name"
     },
     "seo": {
       "discover": "Discover",
@@ -2239,43 +2143,6 @@
         "socialLinksTitle": "Social links"
       }
     },
-    "toggles": {
-      "channelAutoplay": {
-        "label": "Start playing when someone opens my channel",
-        "description": "Your channel starts on its own, muted until the listener unmutes it. If they are already listening to something, it fades over to your channel. Listeners can switch this off for themselves.",
-        "saved": "Autoplay setting saved."
-      },
-      "topLists": {
-        "label": "Put my new uploads in the top lists",
-        "description": "Tracks you upload from now on can be ranked in Tahti's public top lists. Tracks you've already uploaded keep their own setting.",
-        "saved": "Visibility setting saved."
-      },
-      "musicbrainz": {
-        "label": "Offer MusicBrainz registration",
-        "description": "After you publish a release, ask whether to register it on MusicBrainz.",
-        "loading": "Loading MusicBrainz preference…",
-        "offeredAgain": "MusicBrainz registration will be offered again.",
-        "notOffered": "MusicBrainz registration won’t be offered after publish."
-      },
-      "recording": {
-        "recordLabel": "Record my broadcasts",
-        "recordDescription": "Save each finished broadcast to your library as a recording. We notify you when it is saved, or if it could not be.",
-        "recordSaved": "Recording setting saved.",
-        "publishLabel": "Publish recordings automatically",
-        "publishDescription": "New broadcast recordings are public as soon as they're saved. You can still change this for a single show before going live.",
-        "publishSaved": "Publishing setting saved."
-      },
-      "comments": {
-        "loadError": "Could not load your comment settings",
-        "saved": "Comment setting saved.",
-        "channelLabel": "Allow comments on my channel",
-        "channelDescription": "Listeners can leave comments on your channel page.",
-        "newChannelLabel": "Allow comments on my channel when it is created",
-        "newChannelDescription": "Your channel starts with comments on or off when you set it up. You can change it afterwards.",
-        "uploadsLabel": "Allow comments on my new uploads",
-        "uploadsDescription": "Tracks you upload from now on start with comments on. Each track keeps its own setting afterwards."
-      }
-    },
     "notificationsPage": {
       "title": "Notifications",
       "signInTitle": "Sign in to see your notifications",
@@ -2820,23 +2687,6 @@
       "scale": "Scale",
       "channelDesignHint": "Header style, color scheme and whether the visualizer shows are set in",
       "channelDesignLink": "Studio → Channel → Design"
-    },
-    "providerSetImport": {
-      "checkingFileSizes": "Checking file sizes…",
-      "theSetFitsButLeaves": "The set fits, but leaves little room on the disk.",
-      "checkAgain": "Check again",
-      "failed": "Failed",
-      "downloadsTheTracksTheUploader": "Downloads the tracks the uploader offers for download and adds them to your library as local files. Tracks that are only streamable are left out.",
-      "loadSet": "Load set",
-      "yourSets": "Your sets",
-      "addTheSetToA": "Add the set to a playlist in its original order",
-      "cancelDownload": "Cancel download",
-      "back": "Back",
-      "downloading": "Downloading…",
-      "tracksInTheSet": "Tracks in the set",
-      "setLink": "Set link",
-      "loadingTheSet": "Loading the set…",
-      "playlistAndFolderName": "Playlist and folder name"
     },
     "bookingCalendar": {
       "signIn": "Sign in",
@@ -3489,17 +3339,6 @@
       "whatMakesThisStationWorth": "What makes this station worth keeping",
       "programmeScheduleLinkOptional": "Program schedule link (optional)"
     },
-    "desktopSelection": {
-      "addAllToPlaylist": "Add all to playlist",
-      "playNext": "Play next",
-      "addToQueue": "Add to queue",
-      "editTags": "Edit tags",
-      "writeTagsToFiles": "Write tags to files",
-      "organizeFiles": "Organize files",
-      "rateAndLabel": "Rate and label",
-      "addToPlaylist": "Add to playlist",
-      "remove": "Remove"
-    },
     "soulseekCard": {
       "configureSoulseek": "Configure Soulseek",
       "soulseekIsPeerToPeer": "Soulseek is peer-to-peer. The desktop app connects to the Soulseek server with your own account; Tahti does not relay searches or files through its servers. Sharing and downloading copyrighted material you do not have rights to is your responsibility.",
@@ -3653,17 +3492,6 @@
       "youAposLlNoLonger": "You'll no longer get this artist's newsletter.",
       "goToTahti": "Go to Tahti"
     },
-    "djSettings": {
-      "djSettings": "DJ settings",
-      "keyNotation": "Key notation",
-      "howKeysShowInThe": "How keys show in the list and track details.",
-      "tempoRangeForMixableTracks": "Tempo range for mixable tracks",
-      "howFarATrackS": "How far a track's BPM may be from the one you're playing.",
-      "countHalfAndDoubleTempo": "Count half and double tempo",
-      "a70BpmTrackThen": "A 70 BPM track then matches a 140 BPM one.",
-      "colorCoding": "Colour code by key and tempo",
-      "colorCodingHint": "Tints each key by its place on the Camelot wheel, and marks keys and tempos that mix with the track playing now."
-    },
     "channelLayersPanel": {
       "chooseWhichPlaylistThisBlock": "Choose which playlist this block shows.",
       "howTracksAppearOnThe": "How tracks appear on the page.",
@@ -3723,14 +3551,6 @@
       "addNew": "Add new",
       "addStation": "Add station"
     },
-    "channelMembers": {
-      "cancel": "Cancel",
-      "noMembersListed": "No members listed.",
-      "name": "Name",
-      "role": "Role",
-      "vocalsProduction": "Vocals, production…",
-      "addPerson": "Add person"
-    },
     "streamPanelHeader": {
       "currentTrack": "Current track",
       "noTrackPlaying": "No track playing",
@@ -3782,14 +3602,6 @@
       "stepCopy": "Copy the API key and the shared secret it shows you.",
       "stepCopyLink": "Your Last.fm API accounts",
       "stepConnect": "Paste both below and connect. Last.fm asks you to allow Tahti, then sends you back here."
-    },
-    "socialOAuth": {
-      "disconnect": "Disconnect",
-      "postNewReleases": "Post new releases",
-      "postWhenIGoLive": "Post when I go live",
-      "postText": "Post text",
-      "save": "Save",
-      "tahtiForgetsTheSavedSign": "Tahti forgets the saved sign-in and stops posting there."
     },
     "listeningPartyHero": {
       "startsIn": "Starts in",
@@ -3940,13 +3752,6 @@
       "pageTour": "Page tour",
       "closeTour": "Close tour"
     },
-    "libraryRoots": {
-      "watchedFolders": "Watched folders",
-      "addAFolderToKeep": "Add a folder to keep it in sync — new files are picked up on rescan and moved drives can be relinked in one step.",
-      "watchFoldersForChanges": "Watch folders for changes",
-      "relinkToAnotherFolder": "Relink to another folder",
-      "stopWatching": "Stop watching"
-    },
     "stationIdClip": {
       "makeAStationIdClip": "Make a station ID clip",
       "usePlayhead": "Use playhead",
@@ -4008,12 +3813,6 @@
       "completeTheSecureCheckoutTo": "Complete the secure checkout to activate your membership.",
       "account": "Account"
     },
-    "newsFeedUrlField": {
-      "newsFeed": "News feed",
-      "anRssOrAtomFeed": "An RSS or Atom feed, e.g. your blog or Bandcamp news. Its latest posts show on your artist page. Leave it empty to hide them.",
-      "feedUrl": "Feed URL",
-      "saveNewsFeed": "Save news feed"
-    },
     "forgotPasswordView": {
       "resetYourPassword": "Reset your password",
       "enterTheEmailOnYour": "Enter the email on your account and we'll send a link to choose a new password.",
@@ -4072,12 +3871,6 @@
       "selectAGenre": "Select a genre",
       "subGenres": "Sub-Genres"
     },
-    "localLibraryTools": {
-      "libraryTools": "Library tools",
-      "findDuplicates": "Find duplicates",
-      "history": "History",
-      "restore": "Restore…"
-    },
     "imageSlotPreviewDialog": {
       "delete": "Delete",
       "change": "Change",
@@ -4089,12 +3882,6 @@
       "checkNow": "Check now",
       "checkForUpdates": "Check for updates",
       "updateDownload": "Update download"
-    },
-    "desktopLibraryDialogs": {
-      "theyAreOnlyRemovedFrom": "They are only removed from your Tahti library. The audio files on disk are not touched.",
-      "remove": "Remove",
-      "stopWatchingThisFolder": "Stop watching this folder?",
-      "stopWatching": "Stop watching"
     },
     "channelEditToolbar": {
       "channelDesign": "Channel design",
@@ -4473,17 +4260,6 @@
       "expires": "Expires",
       "revokeAccess": "Revoke access"
     },
-    "desktopLibraryContent": {
-      "importFolder": "Import folder",
-      "importHearthisAtSet": "Import hearthis.at set",
-      "importSoundcloudSet": "Import SoundCloud set",
-      "importItunesLibrary": "Import iTunes library",
-      "cancel": "Cancel",
-      "retry": "Retry",
-      "clearSearchAndFilters": "Clear search and filters",
-      "searchDesktopLibrary": "Search desktop library",
-      "titleArtistAlbumGenreOr": "Title, artist, album, genre or path"
-    },
     "radioShowView": {
       "onAir": "On air",
       "upNext": "Up next",
@@ -4614,15 +4390,6 @@
       "remove": "Remove",
       "thisStreamDestinationStopsReceiving": "This stream destination stops receiving the broadcast.",
       "matchATrackSLoudness": "Match a track's loudness and tonal balance toward a reference track — the 'Master' / 'Match to a reference track' entry points on Tracks and the track editor."
-    },
-    "socialAutoPost": {
-      "disconnect": "Disconnect",
-      "autoPost": "Auto-post",
-      "postToYourOwnAccounts": "Post to your own accounts when you publish a release or go live.",
-      "postNewReleases": "Post new releases",
-      "postWhenIGoLive": "Post when I go live",
-      "postText": "Post text",
-      "tahtiForgetsTheSavedCredentials": "Tahti forgets the saved credentials and stops posting there."
     },
     "governanceMembersView": {
       "signIn": "Sign in",
@@ -4766,12 +4533,6 @@
       "listen": "Listen",
       "poweredByTahti": "Powered by Tahti"
     },
-    "socialPostNow": {
-      "postNow": "Post now",
-      "recentPosts": "Recent posts",
-      "postTo": "Post to",
-      "message": "Message"
-    },
     "moderateChannelView": {
       "logIn": "Log in",
       "backToTheChannel": "Back to the channel",
@@ -4789,17 +4550,6 @@
       "removePhoto": "Remove photo",
       "previousImage": "Previous image",
       "nextImage": "Next image"
-    },
-    "browserLocalFiles": {
-      "tahtiPlayerDesktopRuntimeDetected": "Tahti Player desktop runtime detected. Native library is unavailable; browser imports remain available.",
-      "searchLocalFiles": "Search local files",
-      "titleArtistOrFileName": "Title, artist, or file name",
-      "remove": "Remove"
-    },
-    "myRadioStations": {
-      "stationName": "Station name",
-      "streamUrl": "Stream URL",
-      "genre": "Genre"
     },
     "searchResultsView": {
       "artists": "Artists",
@@ -4879,14 +4629,6 @@
       "discordRichPresence": "Discord Rich Presence",
       "showsWhatYouReListening": "Shows what you're listening to on your Discord profile. Discord has to be running on this computer."
     },
-    "trackRowActions": {
-      "locate": "Locate",
-      "queue": "Queue"
-    },
-    "libraryShortcutsHelp": {
-      "keyboardShortcuts": "Keyboard shortcuts",
-      "clickTheTrackListOr": "Click the track list or Tab to it first. Q, E, P and Delete act on the whole selection when the focused track is part of it."
-    },
     "chatReactionBar": {
       "react": "React",
       "toggleReactions": "Emoji reactions",
@@ -4938,10 +4680,6 @@
     "deletePresetDialog": {
       "thisPresetWillBeGone": "This preset will be gone for good. Your current, live look is not affected.",
       "deletePreset": "Delete preset"
-    },
-    "blockedAccounts": {
-      "blockedAccounts": "Blocked accounts",
-      "unblock": "Unblock"
     },
     "autoplayUnmuteNotice": {
       "thisChannelIsPlayingMuted": "This channel is playing muted.",
@@ -5143,12 +4881,6 @@
       "pressKitImageGalleryTab": "Press-kit image gallery tab on the artist page.",
       "background": "Background",
       "pageBannerHeaderStyleAnd": "Page banner, header style, and colors behind the channel."
-    },
-    "settingsNav": {
-      "account": "Account",
-      "addOns": "Add-ons",
-      "listenerArtistAndAdminTools": "Listener, artist and admin tools in role-based lists",
-      "profile": "Profile"
     },
     "themeEditorMore": {
       "surfaces": "Surfaces",
@@ -5357,11 +5089,6 @@
       "ended": "Ended",
       "canceled": "Canceled"
     },
-    "artistTabGroups": {
-      "profile": "Profile",
-      "linksPress": "Social links, press kit",
-      "artistBranding": "Artist branding"
-    },
     "playlistsBrowserLabels": {
       "playName": "Play {{name}}",
       "shuffleName": "Shuffle {{name}}",
@@ -5369,21 +5096,6 @@
       "exportName": "Export {{name}}",
       "renameName": "Rename {{name}}",
       "deleteName": "Delete {{name}}"
-    },
-    "trackRowActionsLabels": {
-      "playTitle": "Play {{title}}",
-      "queueTitle": "Queue {{title}}",
-      "revealTitleInFolder": "Reveal {{title}} in folder",
-      "editTagsForTitle": "Edit tags for {{title}}",
-      "detailsForTitle": "Details for {{title}}",
-      "removeTitle": "Remove {{title}}"
-    },
-    "channelMembersEditorLabels": {
-      "pictureOfName": "Picture of {{name}}",
-      "moveNameUp": "Move {{name}} up",
-      "moveNameDown": "Move {{name}} down",
-      "editName": "Edit {{name}}",
-      "removeName": "Remove {{name}}"
     },
     "smartPlaylistsLabels": {
       "playName": "Play {{name}}",
@@ -5536,15 +5248,6 @@
     },
     "venueDetailViewLabels": {
       "noVerifiedVenueMatchesSlug": "No verified venue matches \"{{slug}}\"."
-    },
-    "socialOAuthPlatformLabels": {
-      "disconnectName": "Disconnect {{name}}?"
-    },
-    "socialAutoPostLabels": {
-      "disconnectName": "Disconnect {{name}}?"
-    },
-    "myRadioStationsLabels": {
-      "removeName": "Remove {{name}}"
     },
     "searchResultsViewLabels": {
       "noResultsForQuery": "No results for “{{query}}”"
@@ -5737,9 +5440,6 @@
     "playlistViewFields": {
       "undo": "Undo"
     },
-    "desktopLibraryPanelLabels": {
-      "theDamagedFileWasKept": "The damaged file was kept at {{movedTo}}. Restore a catalog backup to get your ratings, tags and playlists back, then rescan your folders."
-    },
     "catalogTrackSearchLabels": {
       "addTitleByArtistname": "Add {{title}} by {{artistName}}"
     },
@@ -5803,9 +5503,6 @@
     },
     "listeningPartyViewText": {
       "listeningParty": "Listening party"
-    },
-    "artistPanelText": {
-      "particleFieldIsSelectedBy": "Water pond is selected by default: calm ripples that react gently to the music and keep cover art readable."
     },
     "channelViewText": {
       "backToListen": "Back to Listen"
@@ -6040,9 +5737,6 @@
     "channelSetupDialogFields": {
       "channelAppearance": "Channel appearance"
     },
-    "browserLocalFilesLabels": {
-      "removeTitle": "Remove {{title}}"
-    },
     "commentItemLabels": {
       "deleteCommentByAuthordisplayname": "Delete comment by {{authorDisplayName}}",
       "reportTarget": "comment by {{authorDisplayName}}"
@@ -6052,9 +5746,6 @@
     },
     "savedLooksRowLabels": {
       "deleteName": "Delete \"{{name}}\""
-    },
-    "blockedAccountsLabels": {
-      "unblockDisplayname": "Unblock {{displayName}}"
     },
     "artistBlockButtonLabels": {
       "blockDisplayname": "Block {{displayName}}?"
@@ -6187,9 +5878,6 @@
       "zoomOutDiagram": "Zoom out diagram",
       "resetDiagramZoom": "Reset diagram zoom",
       "zoomInDiagram": "Zoom in diagram"
-    },
-    "accountPanelText": {
-      "listen": "Listen"
     },
     "legalViewText": {
       "whatIsTahti": "What is Tahti"
@@ -6422,20 +6110,6 @@
       "working": "Working…",
       "chooseFile": "Choose file"
     },
-    "desktopLibraryContentStates": {
-      "working": "Working…",
-      "importFiles": "Import files",
-      "loadingLibrary": "Loading library…",
-      "importFilesToBuildYour": "Import files to build your offline library."
-    },
-    "itunesImportDialogStates": {
-      "done": "Done",
-      "cancel": "Cancel"
-    },
-    "providerSetImportDialogStates": {
-      "done": "Done",
-      "cancel": "Cancel"
-    },
     "remainingCategoriesStates": {
       "enabled": "Enabled",
       "disabled": "Disabled"
@@ -6491,14 +6165,6 @@
       "couldNotConnectLastFm": "Could not connect Last.fm. Try again.",
       "openingLastFm": "Opening Last.fm…",
       "connectWithMyKey": "Connect with my key"
-    },
-    "myRadioStationsStates": {
-      "adding": "Adding…",
-      "addStation": "Add station"
-    },
-    "newsFeedUrlFieldStates": {
-      "newsFeedSaved": "News feed saved.",
-      "newsFeedRemovedFromYour": "News feed removed from your page."
     },
     "artistGalleryPanelStates": {
       "photoRemoved": "Photo removed.",
@@ -6953,28 +6619,6 @@
       "rotationUpdated": "Rotation updated.",
       "you": "You"
     },
-    "libraryFilteredEmpty": {
-      "clearFilters": "Clear filters",
-      "clearFilter": "Clear filter",
-      "clearSearch": "Clear search",
-      "noMatchQuery": "No {{noun}} match “{{query}}”",
-      "noMatchFilter": "No {{noun}} match this filter"
-    },
-    "libraryRootsStates": {
-      "watching": "Watching folders for changes.",
-      "watchingPaused": "Folder watching paused — use Rescan to pick up changes.",
-      "couldNotChangeWatching": "Could not change watching.",
-      "couldNotAddFolder": "Could not add folder.",
-      "folderPickerDesktopOnly": "Folder import needs the desktop Tahti Player app.",
-      "scanFailed": "Scan failed.",
-      "relinkedPartial_one": "Relinked {{count}} track; {{unmatched}} not found in the new folder.",
-      "relinkedPartial_other": "Relinked {{count}} tracks; {{unmatched}} not found in the new folder.",
-      "relinked_one": "Relinked {{count}} track.",
-      "relinked_other": "Relinked {{count}} tracks.",
-      "relinkFailed": "Relink failed.",
-      "stoppedTracking": "Stopped tracking “{{folder}}”. Its tracks stay in your library.",
-      "couldNotRemoveFolder": "Could not remove folder."
-    },
     "tuningSliders": {
       "speed": "Speed",
       "intensity": "Intensity"
@@ -7054,20 +6698,9 @@
       "pasteHint": "Paste one track per line. A timestamp anywhere on the line — leading (`12:14 Artist – Track`), trailing (`Artist – Track – 12:14`), minutes:seconds or hours:minutes:seconds — is picked up automatically.",
       "addLines": "Add lines"
     },
-    "itunesImportText": {
-      "description": "Brings in tracks, ratings, play counts and playlists from an iTunes or Music.app library export (File → Library → Export Library…). Your audio files are not changed, and tags already in a file are kept.",
-      "replacePaths": "Replace the start of the paths in the export with where the files are now.",
-      "previewAgain": "Preview again",
-      "replacePathsWithFolder": "Replace the start of the paths in the export with where the files are now (the export's music folder is {{folder}})."
-    },
     "trackAnalysisFields": {
       "key": "Key",
       "keyPlaceholder": "Am, F#m or 8A"
-    },
-    "localLibraryToolsText": {
-      "findMissingArtwork": "Find missing artwork",
-      "backUpCatalog": "Back up catalog",
-      "backupSummary": "{{tracks}} tracks, {{playlists}} playlists and {{edits}} edited tags saved. Your music files are not included."
     },
     "playlistImportText": {
       "findMissingInFolder": "Find missing files in a folder…",
@@ -7117,9 +6750,6 @@
     },
     "listeningPartyHeroText": {
       "ended": "This listening party has ended. Thanks for listening."
-    },
-    "libraryRootsBlockText": {
-      "addFolder": "Add folder"
     },
     "serverSetupHelpText": {
       "registerAppAt": "Register an app at",
@@ -7411,22 +7041,6 @@
     "channelViewLeftovers": {
       "externalPlayer": "External player"
     },
-    "nativeImportLeftovers": {
-      "filesFailed_one": "{{count}} file could not be imported.",
-      "filesFailed_other": "{{count}} files could not be imported.",
-      "retry": "Retry",
-      "importCancelled": "Import cancelled.",
-      "filesKept": "Files already imported are kept.",
-      "resume": "Resume",
-      "importFailed": "Import failed.",
-      "unsupported_one": "{{count}} file was not a supported audio format.",
-      "unsupported_other": "{{count}} files were not a supported audio format.",
-      "interrupted_one": "An import was interrupted with {{count}} file left.",
-      "interrupted_other": "An import was interrupted with {{count}} files left.",
-      "discard": "Discard",
-      "imported_one": "Imported {{count}} track.",
-      "imported_other": "Imported {{count}} tracks."
-    },
     "playerStoreLeftovers": {
       "addedToQueue_one": "Added {{count}} track to queue",
       "addedToQueue_other": "Added {{count}} tracks to queue",
@@ -7474,11 +7088,6 @@
       "couldNotPlay": "Could not play.",
       "couldNotLinkFile": "Could not link the file."
     },
-    "desktopLibraryPanelLeftovers": {
-      "libraryUnavailable": "Library unavailable.",
-      "couldNotLoadGroups": "Could not load groups.",
-      "couldNotRemoveTracks": "Could not remove tracks."
-    },
     "sidebarQueuePanelLeftovers": {
       "queueEmpty": "Queue empty",
       "playToStart": "Play a channel or radio to start listening",
@@ -7501,25 +7110,6 @@
     "localLibraryAnalysisLeftovers": {
       "couldNotAnalyze": "Could not analyze.",
       "couldNotPause": "Could not pause."
-    },
-    "localLibraryToolsLeftovers": {
-      "couldNotBackUp": "Could not back up.",
-      "couldNotOpenFile": "Could not open the file."
-    },
-    "prepareTracksLeftovers": {
-      "track": "Track",
-      "couldNotAddToPrepare": "Could not add to Prepare.",
-      "tracksAdded": "{{count}} tracks",
-      "addedTo": "{{what}} added to {{playlist}}{{created}}.",
-      "newPlaylist": " (new playlist)"
-    },
-    "useMissingTracksLeftovers": {
-      "rescanFailed": "Re-scan failed.",
-      "relinkFailed": "Relink failed."
-    },
-    "useSelectionActionsLeftovers": {
-      "couldNotSelectAll": "Could not select all tracks.",
-      "couldNotUseSelection": "Could not use the selection."
     },
     "undoToastLeftovers": {
       "undo": "Undo",
@@ -7812,106 +7402,6 @@
       "description_one": "Up to {{count}} second of this track, added to your channel's announcements.",
       "description_other": "Up to {{count}} seconds of this track, added to your channel's announcements."
     },
-    "itunesImportDialogBatch30": {
-      "fileNotFound": "File not found",
-      "formatNotSupported": "Format not supported",
-      "notALocalFile": "Not a local file",
-      "untitled": "Untitled",
-      "notResolvedCount": "Not resolved ({{total}})",
-      "notResolvedFirstListed": "Not resolved ({{total}}), first {{shown}} listed",
-      "listCopied": "List copied",
-      "stageImporting": "Importing files",
-      "stageMetadata": "Applying ratings, play counts and tags",
-      "stagePlaylists": "Creating playlists",
-      "importingLargeLibraries": "Importing… Large libraries can take a few minutes.",
-      "stageProgress": "{{stage}}… {{done}} of {{total}}",
-      "tracksFound_one": "{{resolved}} of {{n}} track found",
-      "tracksFound_other": "{{resolved}} of {{n}} tracks found",
-      "previewNotResolvedSuffix": ", {{n}} not resolved",
-      "playlistCount_one": "{{n}} playlist",
-      "playlistCount_other": "{{n}} playlists",
-      "alreadyInLibraryLinked": "Already in your library (will be linked)",
-      "onDiskWillImport": "On disk, will be imported",
-      "notALocalFileStreamOrCloud": "Not a local file (stream or cloud)",
-      "duplicateEntries": "Duplicate entries for the same file",
-      "linkedByEarlierImport": "Linked by an earlier import",
-      "playlistEntries": "Playlist entries",
-      "playlistFolders": "Playlist folders",
-      "playlistsImportedBefore": "Playlists imported before",
-      "tracksLinkedOrImported_one": "{{n}} track linked or imported",
-      "tracksLinkedOrImported_other": "{{n}} tracks linked or imported",
-      "playlistsCreated_one": "{{n}} playlist created",
-      "playlistsCreated_other": "{{n}} playlists created",
-      "resultNotResolvedSuffix": "; {{n}} not resolved",
-      "linkedToTracks": "Linked to tracks in your library",
-      "imported": "Imported",
-      "couldNotBeImported": "Could not be imported",
-      "playsAdded": "Plays added",
-      "skipsAdded": "Skips added",
-      "ratingsApplied": "Ratings applied",
-      "lovedTracksTagged": "Loved tracks tagged",
-      "emptyTagsFilled": "Empty tags filled",
-      "tagsKeptFromFile": "Tags kept from the file",
-      "bpmValuesApplied": "BPM values applied",
-      "playlistsRenamed": "Playlists renamed (name taken)",
-      "playlistEntriesWaiting": "Playlist entries waiting for their file",
-      "playlistEntriesLeftOut": "Playlist entries left out",
-      "couldNotBeImportedColon": "Could not be imported:",
-      "chooseNewFolderN": "Choose new folder {{n}}",
-      "import": "Import"
-    },
-    "providerSetImportDialogBatch30": {
-      "notOfferedForDownload": "Not offered for download",
-      "waiting": "Waiting",
-      "downloading": "Downloading",
-      "downloadingPercent": "Downloading {{percent}}%",
-      "imported": "Imported",
-      "alreadyInLibrary": "Already in your library",
-      "failedError": "Failed: {{error}}",
-      "cancelled": "Cancelled",
-      "everyTrackInLibrary": "Every track is already in your library.",
-      "fileSizesNotListed": "File sizes are not listed",
-      "aboutNeeded": "About {{size}} needed",
-      "unknownSizeSuffix_one": " ({{n}} track of unknown size)",
-      "unknownSizeSuffix_other": " ({{n}} tracks of unknown size)",
-      "freeSpaceUnknown": "free space unknown",
-      "freeOnDisk": "{{size}} free on that disk",
-      "neededAndFree": "{{needed}}, {{free}}.",
-      "couldNotCheckSizes": "Could not check the file sizes: {{error}}",
-      "notEnoughSpace": "Not enough space. Free up at least {{size}} and check again.",
-      "title": "Import a {{provider}} set",
-      "trackCount_one": "{{n}} track",
-      "trackCount_other": "{{n}} tracks",
-      "couldNotListSets": "Could not list your {{provider}} sets: {{error}}. Connect {{provider}} in Settings → Add-ons → Import, or paste a set link.",
-      "savesTo": "Saves to {{destination}}. A file that already exists there under the same name is kept and the new one gets a number.",
-      "tracksImported_one": "{{n}} track imported",
-      "tracksImported_other": "{{n}} tracks imported",
-      "skippedInLibrary": "{{n}} already in your library",
-      "failedCount": "{{n}} failed",
-      "stoppedEarly": "stopped early",
-      "canBeDownloaded_one": "{{downloadable}} of {{n}} track can be downloaded ({{duration}}).",
-      "canBeDownloaded_other": "{{downloadable}} of {{n}} tracks can be downloaded ({{duration}}).",
-      "notOfferedSuffix_one": " {{count}} is not offered for download.",
-      "notOfferedSuffix_other": " {{count}} are not offered for download.",
-      "downloadTracks_one": "Download {{n}} track",
-      "downloadTracks_other": "Download {{n}} tracks",
-      "retryTracks_one": "Retry {{n}} track",
-      "retryTracks_other": "Retry {{n}} tracks"
-    },
-    "libraryShortcutsHelpBatch30": {
-      "nextTrack": "Next track (↑ previous, Page Up/Down, Home/End)",
-      "playOrLocate": "Play, or locate a missing file",
-      "selectOrDeselect": "Select or deselect",
-      "extendSelection": "Extend the selection",
-      "selectAll": "Select all",
-      "clearSelection": "Clear the selection",
-      "addToQueue": "Add to queue",
-      "showDetails": "Show details",
-      "editTags": "Edit tags",
-      "revealInFolder": "Reveal in folder",
-      "addToPrepare": "Add to the Prepare playlist",
-      "removeFromLibrary": "Remove from library"
-    },
     "playlistsBrowserBatch30": {
       "couldNotReadFile": "Could not read that file.",
       "couldNotLoad": "Could not load playlists.",
@@ -8023,22 +7513,6 @@
       "showFollowing": "Show following",
       "showFollowingHint": "Who you follow is visible on your public profile."
     },
-    "socialAutoPostBatch30": {
-      "instanceUrl": "Instance URL",
-      "accessToken": "Access token",
-      "handle": "Handle",
-      "appPassword": "App password",
-      "settingsSaved": "{{name}} settings saved.",
-      "connected": "{{name}} connected.",
-      "disconnected": "{{name}} disconnected.",
-      "notConnected": "Not connected",
-      "leaveBlankToKeep": "Leave blank to keep the saved one",
-      "fillsInPlaceholders": "Fills in {artist}, {release}, {smart_link} and {channel_url}.",
-      "notifyOnFailure": "If a post to {{name}} fails, we notify you.",
-      "connectingPostsTest": "Connecting posts a short test message to your {{name}} account.",
-      "save": "Save",
-      "connectName": "Connect {{name}}"
-    },
     "advancedTabBatch31": {
       "licenseNone": "No license (default)",
       "licenseAllRightsReserved": "All rights reserved",
@@ -8145,29 +7619,6 @@
       "matchesHint": "Matches by folder path, then by a unique file name.",
       "andMore": "…and {{n}} more."
     },
-    "socialOAuthPlatformBatch31": {
-      "connectHintTwitter": "You sign in on X, and connecting posts a short test message to your account.",
-      "connectHintInstagram": "You sign in with Facebook. Needs an Instagram professional account linked to a Facebook Page.",
-      "settingsSaved": "{{name}} settings saved.",
-      "disconnected": "{{name}} disconnected.",
-      "notConnected": "Not connected",
-      "templateFields": "Fills in {{artist}}, {{release}}, {{smartLink}} and {{channelUrl}}.",
-      "instagramImageHint": "Instagram posts need an image: the release cover, a channel image or your profile picture.",
-      "connectName": "Connect {{name}}"
-    },
-    "browserLocalFilesBatch31": {
-      "addAudioFiles": "Add audio files",
-      "addAudioFilesHint": "File names are remembered on this device. Audio blobs clear on reload — choose the same files again to play. Uploading to your Tahti archive is Studio → Upload.",
-      "chooseFiles": "Choose files",
-      "readyNamed": "Ready “{{name}}”.",
-      "readyFiles_one": "Ready {{count}} file.",
-      "readyFiles_other": "Ready {{count}} files.",
-      "noMatch": "No playable files match “{{query}}”.",
-      "noPlayable": "No playable files. Re-import the files below to play them.",
-      "removedTracks_one": "Removed {{count}} track.",
-      "removedTracks_other": "Removed {{count}} tracks.",
-      "reimportToPlay": "Re-import {{fileName}} to play"
-    },
     "playHistoryDialogBatch31": {
       "couldNotLoadHistory": "Could not load history.",
       "couldNotPlaySession": "Could not play this session.",
@@ -8181,17 +7632,6 @@
       "sharedWithFans": "{{name}} shares this track with their fan subscribers.",
       "signInIfYouHaveAccess": "Sign in to listen if you already have access.",
       "moreFrom": "More from {{artist}}"
-    },
-    "socialPostNowBatch32": {
-      "stateSent": "Sent",
-      "stateQueued": "Queued",
-      "stateFailed": "Failed",
-      "triggerManual": "Posted by hand",
-      "triggerReleasePublished": "New release",
-      "triggerChannelLive": "Went live",
-      "queuing": "Queuing…",
-      "postTo": "Post to {{platform}}",
-      "fetchFailed": "fetch failed"
     },
     "trackAnalysisSectionBatch32": {
       "notAnalyzedYet": "Not analyzed yet",
@@ -8453,45 +7893,6 @@
       "bannedAt": "Banned",
       "liftBanOn": "Lift the ban on {{name}}",
       "canPostAgain": "{{name}} can post again."
-    },
-    "libraryRootsBlockBatch34": {
-      "rescan": "Rescan",
-      "trackCount_one": "{{count}} track",
-      "trackCount_other": "{{count}} tracks",
-      "missingCount": " · {{n}} missing",
-      "folderNotFound": "Folder not found — reconnect the drive or relink",
-      "relinkName": "Relink {{name}}"
-    },
-    "desktopLibraryDialogsBatch34": {
-      "removeTracksTitle_one": "Remove {{n}} track from the library?",
-      "removeTracksTitle_other": "Remove {{n}} tracks from the library?",
-      "removeTrackTitle": "Remove this track from the library?",
-      "stopWatchingDescription": "“{{name}}” will no longer be scanned for new files. Its tracks stay in your library and no files on disk are touched."
-    },
-    "desktopLibraryContentBatch34": {
-      "checkMissingFiles": "Check missing files ({{n}})",
-      "importProgress": "Importing {{done}} of {{total}} — {{imported}} imported",
-      "importFailed": ", {{n}} failed",
-      "importSkipped": ", {{n}} skipped",
-      "kindArtists": "Artist",
-      "kindAlbums": "Album",
-      "kindGenres": "Genre",
-      "kindComposers": "Composer",
-      "kindFolders": "Folder",
-      "noArtistGroups": "No artist groups yet",
-      "noAlbumGroups": "No album groups yet",
-      "noGenreGroups": "No genre groups yet",
-      "noComposerGroups": "No composer groups yet",
-      "noFolderGroups": "No folder groups yet",
-      "clearArtistFilter": "Clear Artist filter",
-      "clearAlbumFilter": "Clear Album filter",
-      "clearGenreFilter": "Clear Genre filter",
-      "clearComposerFilter": "Clear Composer filter",
-      "clearFolderFilter": "Clear Folder filter",
-      "importFilesToFill": "Import files to fill this view.",
-      "filters": "Filters",
-      "filtersActiveLabel": "Filters ({{n}} active)",
-      "filtersCount": "Filters ({{n}})"
     },
     "messagesApiBatch34": {
       "recipientUnavailable": "This account is no longer available"
@@ -9436,10 +8837,6 @@
       "keyLength": "Key can be at most {{max}} characters.",
       "versionLength": "Version can be at most {{max}} characters."
     },
-    "socialCallbackToast": {
-      "connected": "{{name}} connected.",
-      "failed": "Could not connect {{name}}. Try again."
-    },
     "formErrors30i": {
       "noChannel": "This artist has no channel.",
       "feedUrl": "Paste an http(s) RSS or Atom feed URL.",
@@ -9564,13 +8961,6 @@
     "navStructure30j": {
       "submenu": "{{name}} submenu"
     },
-    "uxFollowupsAdmin": {
-      "accountChangeEmailOrPassword": "Change email or password",
-      "accountChangeLanguage": "Change language",
-      "accountDownloadOrDeleteData": "Download or delete your data",
-      "accountReviewSignIn": "Review sign-in",
-      "accountSeeDevices": "See your devices"
-    },
     "adminCoopText": {
       "couldNotRefreshList": "Could not refresh this list: {{message}}",
       "featureRequestsGated": "Feature requests are open to active Tahti ry members. Signed in as @{{username}}.",
@@ -9587,33 +8977,6 @@
       "analyze": "Analyze",
       "now": "Now",
       "doesNotChain": "does not chain"
-    },
-    "desktopLib30k": {
-      "tracks_one": "{{n}} track",
-      "tracks_other": "{{n}} tracks",
-      "noEmbeddedPicture": "{{tracks}} have no embedded picture.",
-      "cacheFull": "{{tracks}} skipped because the artwork cache is full.",
-      "cancel": "Cancel",
-      "couldNotFindArtwork": "Could not look for missing artwork.",
-      "couldNotLoadSet": "Could not load the set: {{reason}}",
-      "removedTitle": "Removed “{{title}}” from the library.",
-      "removedTracks_one": "Removed {{n}} track from the library.",
-      "removedTracks_other": "Removed {{n}} tracks from the library.",
-      "playingNext_one": "Playing {{n}} track next.",
-      "playingNext_other": "Playing {{n}} tracks next.",
-      "selectedTracks_one": "{{n}} selected track",
-      "selectedTracks_other": "{{n}} selected tracks",
-      "allMatching": "All {{n}} tracks matching the current view",
-      "groupTracks_one": "{{n}} track from “{{name}}”",
-      "groupTracks_other": "{{n}} tracks from “{{name}}”"
-    },
-    "mixColor": {
-      "keySame": "Same key as the playing track",
-      "keyUp": "One step up the Camelot wheel from the playing track",
-      "keyDown": "One step down the Camelot wheel from the playing track",
-      "keyRelative": "Relative key of the playing track",
-      "bpmMatch": "Tempo mixes with the playing track",
-      "bpmNear": "Tempo is close to the playing track"
     },
     "commentComposer": {
       "comment": "Comment",
@@ -9859,31 +9222,6 @@
       "send": "Send request",
       "sent": "Requested {{title}}",
       "alreadyPending": "Your last request has not played yet"
-    },
-    "myReports": {
-      "tab": "Reports",
-      "loading": "Loading reports",
-      "filedTitle": "Reports you sent",
-      "filedDescription": "What you reported while signed in, and where the board has got to.",
-      "filedEmpty": "You have not reported anything",
-      "aboutTitle": "Reports about your work",
-      "aboutDescription": "Reports on your channel, tracks, releases and collections. You see where each stands, never who sent it.",
-      "aboutEmpty": "Nothing has been reported about your work",
-      "removed": "Removed",
-      "reason": {
-        "COPYRIGHT": "Copyright",
-        "IMPERSONATION": "Impersonation",
-        "HARASSMENT": "Harassment",
-        "SPAM": "Spam",
-        "ILLEGAL_CONTENT": "Illegal content",
-        "OTHER": "Other"
-      },
-      "status": {
-        "OPEN": "Received",
-        "REVIEWING": "Being looked at",
-        "ACTIONED": "Acted on",
-        "DISMISSED": "Left as is"
-      }
     },
     "trackFallbacks": {
       "numbered": "Track {{number}}"

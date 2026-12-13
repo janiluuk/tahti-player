@@ -4,6 +4,7 @@ import {
   loadAdminNamespace,
   loadDiscoverNamespace,
   loadGovernanceNamespace,
+  loadSettingsNamespace,
   loadStudioNamespace,
 } from '@tahti-player/i18n';
 
@@ -45,6 +46,12 @@ function withAdminGovernanceStrings<T>(view: Promise<T>): Promise<T> {
     loadAdminNamespace(),
     loadGovernanceNamespace(),
   ]).then(([module]) => module);
+}
+
+function withSettingsStrings<T>(view: Promise<T>): Promise<T> {
+  return Promise.all([view, loadSettingsNamespace()]).then(
+    ([module]) => module,
+  );
 }
 
 export const StudioSoundView = lazyRouteComponent(
@@ -169,7 +176,7 @@ export const TransparencyGrantYearView = lazyRouteComponent(
   'TransparencyGrantYearView',
 );
 export const SettingsView = lazyRouteComponent(
-  () => import('../views/settings/SettingsView'),
+  () => withSettingsStrings(import('../views/settings/SettingsView')),
   'SettingsView',
 );
 export const AdminLogsView = lazyRouteComponent(

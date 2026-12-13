@@ -72,7 +72,7 @@ export function DesktopLibraryDialogs({
   onRemove,
   onRemoveRoot,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   return (
     <>
       {library ? (
@@ -128,16 +128,16 @@ export function DesktopLibraryDialogs({
         destructive
         title={
           pendingRemoval && pendingRemoval.ids.length > 1
-            ? t('desktopLibraryDialogsBatch34.removeTracksTitle', {
+            ? t('library:desktopLibraryDialogsBatch34.removeTracksTitle', {
                 count: pendingRemoval.ids.length,
                 n: pendingRemoval.ids.length.toLocaleString(
                   i18n.language.replace('_', '-'),
                 ),
               })
-            : t('desktopLibraryDialogsBatch34.removeTrackTitle')
+            : t('library:desktopLibraryDialogsBatch34.removeTrackTitle')
         }
-        description={t('desktopLibraryDialogs.theyAreOnlyRemovedFrom')}
-        confirmLabel={t('desktopLibraryDialogs.remove')}
+        description={t('library:desktopLibraryDialogs.theyAreOnlyRemovedFrom')}
+        confirmLabel={t('library:desktopLibraryDialogs.remove')}
         onCancel={() => setPendingRemoval(null)}
         onConfirm={() => {
           const pending = pendingRemoval;
@@ -150,11 +150,14 @@ export function DesktopLibraryDialogs({
       <ConfirmDialog
         isOpen={rootToRemove !== null}
         destructive
-        title={t('desktopLibraryDialogs.stopWatchingThisFolder')}
-        description={t('desktopLibraryDialogsBatch34.stopWatchingDescription', {
-          name: rootToRemove ? basename(rootToRemove.path) : '',
-        })}
-        confirmLabel={t('desktopLibraryDialogs.stopWatching')}
+        title={t('library:desktopLibraryDialogs.stopWatchingThisFolder')}
+        description={t(
+          'library:desktopLibraryDialogsBatch34.stopWatchingDescription',
+          {
+            name: rootToRemove ? basename(rootToRemove.path) : '',
+          },
+        )}
+        confirmLabel={t('library:desktopLibraryDialogs.stopWatching')}
         onCancel={() => setRootToRemove(null)}
         onConfirm={() => {
           const root = rootToRemove;

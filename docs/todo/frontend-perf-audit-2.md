@@ -21,7 +21,11 @@ Done in Next 100c (0.0.607), initial `/` JS down to 504.3 KB gzip (budget 536 KB
 Done in Next 100d (0.0.608), initial `/` JS down to 497.8 KB gzip (under 500 KB):
 - `governance` locale (74 groups, 20.2 KB raw / 7.1 KB gzip) split out of `en_US.json` / `fi_FI.json` into `locales/governance/` (`loadGovernanceNamespace` on Governance, Transparency, and Admin Governance routes).
 
+Done in Next 100e, initial `/` JS down to 490.3 KB gzip (budget tightened 536 → 510 KB):
+- `settings` locale (30 groups, 10.8 KB raw) and `library` locale (36 groups, 15.2 KB raw) split out of `en_US.json` / `fi_FI.json` into `locales/settings/` and `locales/library/` (`loadSettingsNamespace` on `SettingsView` + lazy `ConnectedSettingsModal`; `loadLibraryNamespace` on `LibraryView`).
+- `domMaxFeatures` (82.6 KB raw / 27.1 KB gzip, async off the initial load): confirmed `CardsRowItemMotion` uses `layout={!reduceMotion}`, which requires `domMax` rather than `domAnimation`; keeping `domMax` lazy off the critical path is the right trade-off.
+- Overlay stack audit: `@headlessui/react` provides core UI primitives, `@floating-ui/react-dom` provides tooltip positioning, `@radix-ui/react-dropdown-menu` is already lazy-loaded out of the shell via `PlayableTrackContextMenuContent`, and `react-aria` is only referenced as a data-attribute hook inside `sonner`.
+
 Left:
-- [ ] Remaining English catalogue (`web` / `common`) still ships in the shell for every language (`languageStore` chunk); split further per route.
-- [ ] Three overlay stacks in the shell (`@floating-ui/react`, `@headlessui/react`, `react-aria`, plus Radix in the menu); converge on one.
-- [ ] `domMaxFeatures` (82 KB): check whether `domAnimation` covers the layout animations Listen uses.
+- [ ] Remaining English catalogue (`web` / `common`) still ships in the shell for every language (`languageStore` chunk, 131.5 KB gzip); split further per route where shared groups can be cleanly isolated.
+- [ ] Converging `@headlessui/react` + `@floating-ui/react-dom` + lazy `@radix-ui/react-dropdown-menu` onto one overlay stack (low urgency now that Radix is out of the initial bundle).

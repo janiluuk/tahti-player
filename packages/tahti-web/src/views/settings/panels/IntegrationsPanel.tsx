@@ -15,7 +15,7 @@ import { LastFmIntegrationRow } from '../../../plugins/scrobble/LastFmIntegratio
 import { ListenBrainzIntegrationRow } from '../../../plugins/scrobble/ListenBrainzIntegrationRow';
 
 export function IntegrationsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const nativeMcp = getNativeMcp() !== null;
   const nativeMpd = getNativeMpd() !== null;
   const nativeDiscord = getNativeDiscord() !== null;
@@ -28,7 +28,7 @@ export function IntegrationsPanel() {
       className="flex w-full max-w-xl flex-col"
       data-testid="integrations-panel"
     >
-      <SectionShell title={t('settingsIntegrations.scrobbling')}>
+      <SectionShell title={t('settings:settingsIntegrations.scrobbling')}>
         <div className="flex flex-col gap-6">
           <ListenBrainzIntegrationRow />
           <LastFmIntegrationRow />
@@ -36,7 +36,7 @@ export function IntegrationsPanel() {
       </SectionShell>
       {hasDesktopIntegrations ? (
         <SectionShell
-          title={t('settingsIntegrations.desktopApp')}
+          title={t('settings:settingsIntegrations.desktopApp')}
           className="border-border border-t pt-6"
           data-testid="integrations-desktop-only"
         >

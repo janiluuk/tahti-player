@@ -23,3 +23,11 @@ export function listenT(): TFunction<'listen'> {
 export function discoverT(): TFunction<'discover'> {
   return i18n.getFixedT(null, 'discover');
 }
+
+export function settingsT(): TFunction<['web', 'settings']> {
+  return i18n.getFixedT(null, ['web', 'settings']);
+}
+
+export function libraryT(): TFunction<['web', 'library']> {
+  return i18n.getFixedT(null, ['web', 'library']);
+}

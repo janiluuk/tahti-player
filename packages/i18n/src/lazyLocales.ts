@@ -82,12 +82,30 @@ const governanceLoaders: Record<
   fi_FI: () => import('./locales/governance/fi_FI.json'),
 };
 
+export const SETTINGS_NAMESPACE = 'settings';
+
+const settingsLoaders: Record<string, () => Promise<{ default: ResourceKey }>> =
+  {
+    en_US: () => import('./locales/settings/en_US.json'),
+    fi_FI: () => import('./locales/settings/fi_FI.json'),
+  };
+
+export const LIBRARY_NAMESPACE = 'library';
+
+const libraryLoaders: Record<string, () => Promise<{ default: ResourceKey }>> =
+  {
+    en_US: () => import('./locales/library/en_US.json'),
+    fi_FI: () => import('./locales/library/fi_FI.json'),
+  };
+
 const pending = new Map<string, Promise<Catalog>>();
 const pendingAdmin = new Map<string, Promise<ResourceKey>>();
 const pendingStudio = new Map<string, Promise<ResourceKey>>();
 const pendingListen = new Map<string, Promise<ResourceKey>>();
 const pendingDiscover = new Map<string, Promise<ResourceKey>>();
 const pendingGovernance = new Map<string, Promise<ResourceKey>>();
+const pendingSettings = new Map<string, Promise<ResourceKey>>();
+const pendingLibrary = new Map<string, Promise<ResourceKey>>();
 
 function loadSeparateCatalog(
   loaders: Record<string, () => Promise<{ default: ResourceKey }>>,
@@ -127,6 +145,14 @@ function loadGovernanceCatalog(language: string): Promise<ResourceKey> {
   return loadSeparateCatalog(governanceLoaders, pendingGovernance, language);
 }
 
+function loadSettingsCatalog(language: string): Promise<ResourceKey> {
+  return loadSeparateCatalog(settingsLoaders, pendingSettings, language);
+}
+
+function loadLibraryCatalog(language: string): Promise<ResourceKey> {
+  return loadSeparateCatalog(libraryLoaders, pendingLibrary, language);
+}
+
 function loadNamespaceCatalog(
   language: string,
   namespace: string,
@@ -145,6 +171,12 @@ function loadNamespaceCatalog(
   }
   if (namespace === GOVERNANCE_NAMESPACE) {
     return loadGovernanceCatalog(language);
+  }
+  if (namespace === SETTINGS_NAMESPACE) {
+    return loadSettingsCatalog(language);
+  }
+  if (namespace === LIBRARY_NAMESPACE) {
+    return loadLibraryCatalog(language);
   }
   return loadLocaleCatalog(language).then((all) => all[namespace] ?? {});
 }

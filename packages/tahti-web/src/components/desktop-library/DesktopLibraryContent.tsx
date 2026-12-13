@@ -141,30 +141,30 @@ export function DesktopLibraryContent({
   onBatchDialog,
   onRemove,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   if (!library) {
     return <BrowserLocalFiles />;
   }
   const kindLabel: Record<NativeFacetKind, string> = {
-    artists: t('desktopLibraryContentBatch34.kindArtists'),
-    albums: t('desktopLibraryContentBatch34.kindAlbums'),
-    genres: t('desktopLibraryContentBatch34.kindGenres'),
-    composers: t('desktopLibraryContentBatch34.kindComposers'),
-    folders: t('desktopLibraryContentBatch34.kindFolders'),
+    artists: t('library:desktopLibraryContentBatch34.kindArtists'),
+    albums: t('library:desktopLibraryContentBatch34.kindAlbums'),
+    genres: t('library:desktopLibraryContentBatch34.kindGenres'),
+    composers: t('library:desktopLibraryContentBatch34.kindComposers'),
+    folders: t('library:desktopLibraryContentBatch34.kindFolders'),
   };
   const noGroups: Record<NativeFacetKind, string> = {
-    artists: t('desktopLibraryContentBatch34.noArtistGroups'),
-    albums: t('desktopLibraryContentBatch34.noAlbumGroups'),
-    genres: t('desktopLibraryContentBatch34.noGenreGroups'),
-    composers: t('desktopLibraryContentBatch34.noComposerGroups'),
-    folders: t('desktopLibraryContentBatch34.noFolderGroups'),
+    artists: t('library:desktopLibraryContentBatch34.noArtistGroups'),
+    albums: t('library:desktopLibraryContentBatch34.noAlbumGroups'),
+    genres: t('library:desktopLibraryContentBatch34.noGenreGroups'),
+    composers: t('library:desktopLibraryContentBatch34.noComposerGroups'),
+    folders: t('library:desktopLibraryContentBatch34.noFolderGroups'),
   };
   const clearFilter: Record<NativeFacetKind, string> = {
-    artists: t('desktopLibraryContentBatch34.clearArtistFilter'),
-    albums: t('desktopLibraryContentBatch34.clearAlbumFilter'),
-    genres: t('desktopLibraryContentBatch34.clearGenreFilter'),
-    composers: t('desktopLibraryContentBatch34.clearComposerFilter'),
-    folders: t('desktopLibraryContentBatch34.clearFolderFilter'),
+    artists: t('library:desktopLibraryContentBatch34.clearArtistFilter'),
+    albums: t('library:desktopLibraryContentBatch34.clearAlbumFilter'),
+    genres: t('library:desktopLibraryContentBatch34.clearGenreFilter'),
+    composers: t('library:desktopLibraryContentBatch34.clearComposerFilter'),
+    folders: t('library:desktopLibraryContentBatch34.clearFolderFilter'),
   };
   const importFilesButton = (
     <Button size="sm" variant="secondary" onClick={onImportFiles}>
@@ -184,11 +184,11 @@ export function DesktopLibraryContent({
         >
           <LibraryIcon size={15} aria-hidden />
           {busy
-            ? t('desktopLibraryContentStates.working')
-            : t('desktopLibraryContentStates.importFiles')}
+            ? t('library:desktopLibraryContentStates.working')
+            : t('library:desktopLibraryContentStates.importFiles')}
         </Button>
         <Button variant="text" onClick={onImportFolder} disabled={busy}>
-          {t('desktopLibraryContent.importFolder')}
+          {t('library:desktopLibraryContent.importFolder')}
         </Button>
         {onImportSet ? (
           <>
@@ -197,25 +197,25 @@ export function DesktopLibraryContent({
               onClick={() => onImportSet('hearthis')}
               disabled={busy}
             >
-              {t('desktopLibraryContent.importHearthisAtSet')}
+              {t('library:desktopLibraryContent.importHearthisAtSet')}
             </Button>
             <Button
               variant="text"
               onClick={() => onImportSet('soundcloud')}
               disabled={busy}
             >
-              {t('desktopLibraryContent.importSoundcloudSet')}
+              {t('library:desktopLibraryContent.importSoundcloudSet')}
             </Button>
           </>
         ) : null}
         {onImportItunes ? (
           <Button variant="text" onClick={onImportItunes} disabled={busy}>
-            {t('desktopLibraryContent.importItunesLibrary')}
+            {t('library:desktopLibraryContent.importItunesLibrary')}
           </Button>
         ) : null}
         {unavailableCount > 0 ? (
           <Button variant="text" onClick={onRescanMissing} disabled={busy}>
-            {t('desktopLibraryContentBatch34.checkMissingFiles', {
+            {t('library:desktopLibraryContentBatch34.checkMissingFiles', {
               n: unavailableCount,
             })}
           </Button>
@@ -228,24 +228,24 @@ export function DesktopLibraryContent({
             onClick={onCancelImport}
           >
             <XIcon size={14} aria-hidden />
-            {t('desktopLibraryContent.cancel')}
+            {t('library:desktopLibraryContent.cancel')}
           </Button>
         ) : null}
       </div>
       {progress ? (
         <p className="text-foreground-secondary text-xs">
-          {t('desktopLibraryContentBatch34.importProgress', {
+          {t('library:desktopLibraryContentBatch34.importProgress', {
             done: progress.done,
             total: progress.total,
             imported: progress.imported,
           })}
           {progress.failed
-            ? t('desktopLibraryContentBatch34.importFailed', {
+            ? t('library:desktopLibraryContentBatch34.importFailed', {
                 n: progress.failed,
               })
             : ''}
           {progress.skipped
-            ? t('desktopLibraryContentBatch34.importSkipped', {
+            ? t('library:desktopLibraryContentBatch34.importSkipped', {
                 n: progress.skipped,
               })
             : ''}
@@ -287,7 +287,7 @@ export function DesktopLibraryContent({
             description={
               facetLoading
                 ? undefined
-                : t('desktopLibraryContentBatch34.importFilesToFill')
+                : t('library:desktopLibraryContentBatch34.importFilesToFill')
             }
             action={facetLoading ? undefined : importFilesButton}
             className="flex-1"
@@ -321,9 +321,11 @@ export function DesktopLibraryContent({
             className="items-end"
             searchValue={query}
             onSearchChange={onQueryChange}
-            searchFieldLabel={t('desktopLibraryContent.searchDesktopLibrary')}
+            searchFieldLabel={t(
+              'library:desktopLibraryContent.searchDesktopLibrary',
+            )}
             searchPlaceholder={t(
-              'desktopLibraryContent.titleArtistAlbumGenreOr',
+              'library:desktopLibraryContent.titleArtistAlbumGenreOr',
             )}
           >
             <Button
@@ -331,19 +333,22 @@ export function DesktopLibraryContent({
               variant={activeFilterCount ? 'secondary' : 'text'}
               aria-label={
                 activeFilterCount
-                  ? t('desktopLibraryContentBatch34.filtersActiveLabel', {
-                      n: activeFilterCount,
-                    })
-                  : t('desktopLibraryContentBatch34.filters')
+                  ? t(
+                      'library:desktopLibraryContentBatch34.filtersActiveLabel',
+                      {
+                        n: activeFilterCount,
+                      },
+                    )
+                  : t('library:desktopLibraryContentBatch34.filters')
               }
               onClick={onFiltersOpen}
             >
               <ListFilterIcon size={15} aria-hidden />
               {activeFilterCount
-                ? t('desktopLibraryContentBatch34.filtersCount', {
+                ? t('library:desktopLibraryContentBatch34.filtersCount', {
                     n: activeFilterCount,
                   })
-                : t('desktopLibraryContentBatch34.filters')}
+                : t('library:desktopLibraryContentBatch34.filters')}
             </Button>
           </FilterBar>
           {tracks.length ? (
@@ -372,7 +377,7 @@ export function DesktopLibraryContent({
               description={error}
               action={
                 <Button variant="secondary" onClick={onRefresh}>
-                  {t('desktopLibraryContent.retry')}
+                  {t('library:desktopLibraryContent.retry')}
                 </Button>
               }
               className="flex-1"
@@ -383,7 +388,7 @@ export function DesktopLibraryContent({
               description={t('empties.nothingInYourLibraryFitsThe')}
               action={
                 <Button variant="secondary" onClick={onClearScope}>
-                  {t('desktopLibraryContent.clearSearchAndFilters')}
+                  {t('library:desktopLibraryContent.clearSearchAndFilters')}
                 </Button>
               }
               className="flex-1"
@@ -393,8 +398,10 @@ export function DesktopLibraryContent({
               title={t('empties.desktopLibrary')}
               description={
                 loading || busy
-                  ? t('desktopLibraryContentStates.loadingLibrary')
-                  : t('desktopLibraryContentStates.importFilesToBuildYour')
+                  ? t('library:desktopLibraryContentStates.loadingLibrary')
+                  : t(
+                      'library:desktopLibraryContentStates.importFilesToBuildYour',
+                    )
               }
               action={loading || busy ? undefined : importFilesButton}
               className="flex-1"

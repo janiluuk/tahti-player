@@ -12,7 +12,7 @@ import {
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, Loader } from '@tahti-player/ui';
 
-import { webT } from '../../lib/webT';
+import { libraryT } from '../../lib/webT';
 
 type Props = {
   /** Number of selected rows; the toolbar acts on the whole view when 0. */
@@ -53,7 +53,7 @@ export function SelectionToolbar({
   onAddToPlaylist,
   onRemove,
 }: Props) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'library']);
   return selectedCount === 0 ? (
     <>
       <Button
@@ -78,7 +78,7 @@ export function SelectionToolbar({
         onClick={onAddAllToPlaylist}
       >
         <ListPlusIcon size={14} aria-hidden />
-        {t('desktopSelection.addAllToPlaylist')}
+        {t('library:desktopSelection.addAllToPlaylist')}
       </Button>
     </>
   ) : (
@@ -95,7 +95,7 @@ export function SelectionToolbar({
         ) : (
           <PlayIcon size={14} aria-hidden />
         )}
-        {webT()('jsxText30k.play')}
+        {libraryT()('jsxText30k.play')}
       </Button>
       <Button
         size="sm"
@@ -103,7 +103,7 @@ export function SelectionToolbar({
         disabled={selectionBusy}
         onClick={() => onPlayNext()}
       >
-        {t('desktopSelection.playNext')}
+        {t('library:desktopSelection.playNext')}
       </Button>
       <Button
         size="sm"
@@ -111,7 +111,7 @@ export function SelectionToolbar({
         disabled={selectionBusy}
         onClick={() => onQueue()}
       >
-        {t('desktopSelection.addToQueue')}
+        {t('library:desktopSelection.addToQueue')}
       </Button>
       <Button
         className="gap-1.5"
@@ -121,7 +121,7 @@ export function SelectionToolbar({
         onClick={() => onEditTags()}
       >
         <PencilIcon size={14} aria-hidden />
-        {t('desktopSelection.editTags')}
+        {t('library:desktopSelection.editTags')}
       </Button>
       <Button
         className="gap-1.5"
@@ -131,7 +131,7 @@ export function SelectionToolbar({
         onClick={() => onWriteTags()}
       >
         <SaveIcon size={14} aria-hidden />
-        {t('desktopSelection.writeTagsToFiles')}
+        {t('library:desktopSelection.writeTagsToFiles')}
       </Button>
       <Button
         className="gap-1.5"
@@ -141,7 +141,7 @@ export function SelectionToolbar({
         onClick={() => onOrganizeFiles()}
       >
         <FolderTreeIcon size={14} aria-hidden />
-        {t('desktopSelection.organizeFiles')}
+        {t('library:desktopSelection.organizeFiles')}
       </Button>
       <Button
         className="gap-1.5"
@@ -155,7 +155,7 @@ export function SelectionToolbar({
         ) : (
           <ActivityIcon size={14} aria-hidden />
         )}
-        {webT()('jsxText30k.analyze')}
+        {libraryT()('jsxText30k.analyze')}
       </Button>
       <Button
         className="gap-1.5"
@@ -165,7 +165,7 @@ export function SelectionToolbar({
         onClick={() => onRateAndLabel()}
       >
         <StarIcon size={14} aria-hidden />
-        {t('desktopSelection.rateAndLabel')}
+        {t('library:desktopSelection.rateAndLabel')}
       </Button>
       <Button
         className="gap-1.5"
@@ -175,7 +175,7 @@ export function SelectionToolbar({
         onClick={onAddToPlaylist}
       >
         <ListPlusIcon size={14} aria-hidden />
-        {t('desktopSelection.addToPlaylist')}
+        {t('library:desktopSelection.addToPlaylist')}
       </Button>
       <Button
         className="gap-1.5"
@@ -186,7 +186,7 @@ export function SelectionToolbar({
         onClick={() => onRemove()}
       >
         <TrashIcon size={14} aria-hidden />
-        {t('desktopSelection.remove')}
+        {t('library:desktopSelection.remove')}
       </Button>
     </>
   );

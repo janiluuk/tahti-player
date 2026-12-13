@@ -42,7 +42,7 @@ export function useMissingTracks(
       toast.error(
         error instanceof Error
           ? error.message
-          : i18n.t('web:useMissingTracksLeftovers.rescanFailed'),
+          : i18n.t('library:useMissingTracksLeftovers.rescanFailed'),
       );
     } finally {
       setBusy(false);
@@ -67,7 +67,7 @@ export function useMissingTracks(
       toast.error(
         error instanceof Error
           ? error.message
-          : i18n.t('web:useMissingTracksLeftovers.relinkFailed'),
+          : i18n.t('library:useMissingTracksLeftovers.relinkFailed'),
       );
     } finally {
       setBusy(false);

@@ -14,7 +14,7 @@ import {
 
 import type { ParseKeys, TFunction } from '@tahti-player/i18n';
 
-import { webT } from '../../lib/webT';
+import { settingsT } from '../../lib/webT';
 
 type WebKey = ParseKeys<'web'>;
 
@@ -54,11 +54,13 @@ export type SettingsNavItem = {
   group: SettingsNavGroup;
 };
 
-export function settingsNav(t: TFunction<'web'>): SettingsNavItem[] {
+export function settingsNav(
+  t: TFunction<['web', 'settings']>,
+): SettingsNavItem[] {
   return [
     {
       id: 'account',
-      label: t('settingsNav.account'),
+      label: t('settings:settingsNav.account'),
       labelKey: 'settings.account',
       Icon: User,
       iconClassName: 'text-accent-blue-strong',
@@ -86,7 +88,7 @@ export function settingsNav(t: TFunction<'web'>): SettingsNavItem[] {
     },
     {
       id: 'artist',
-      label: t('settingsNav.profile'),
+      label: t('settings:settingsNav.profile'),
       labelKey: 'settings.profile',
       Icon: UserCircle2,
       iconClassName: 'text-accent-purple-strong',
@@ -134,9 +136,9 @@ export function settingsNav(t: TFunction<'web'>): SettingsNavItem[] {
     },
     {
       id: 'plugin-store',
-      label: t('settingsNav.addOns'),
+      label: t('settings:settingsNav.addOns'),
       labelKey: 'settings.pluginStore',
-      description: t('settingsNav.listenerArtistAndAdminTools'),
+      description: t('settings:settingsNav.listenerArtistAndAdminTools'),
       descriptionKey: 'settings.addOnsDescription',
       Icon: BlocksIcon,
       iconClassName: 'text-accent-yellow-strong',
@@ -196,7 +198,7 @@ export function isSettingsSectionAvailable(
 export function settingsNavFor(
   audience: SettingsNavAudience,
 ): SettingsNavItem[] {
-  return settingsNav(webT()).filter((item) =>
+  return settingsNav(settingsT()).filter((item) =>
     isSettingsSectionAvailable(item.id, audience),
   );
 }
@@ -210,7 +212,7 @@ export function fallbackSettingsSection(
 export function isSettingsSectionId(
   value: string | undefined,
 ): value is SettingsSectionId {
-  return Boolean(value && settingsNav(webT()).some((n) => n.id === value));
+  return Boolean(value && settingsNav(settingsT()).some((n) => n.id === value));
 }
 
 const SETTINGS_SECTION_ALIASES: Record<string, SettingsSectionId> = {

@@ -2,15 +2,15 @@ import { cn } from '@tahti-player/ui';
 
 import { keyRelation } from '../../lib/mixMatch';
 import { formatKey, keyHue } from '../../lib/musicalKey';
-import { webT } from '../../lib/webT';
+import { libraryT } from '../../lib/webT';
 import { useDjPrefsStore } from '../../stores/djPrefsStore';
 import { useActiveMixReference } from './useActiveMixReference';
 
 const RELATION_KEYS = {
-  same: 'mixColor.keySame',
-  up: 'mixColor.keyUp',
-  down: 'mixColor.keyDown',
-  relative: 'mixColor.keyRelative',
+  same: 'library:mixColor.keySame',
+  up: 'library:mixColor.keyUp',
+  down: 'library:mixColor.keyDown',
+  relative: 'library:mixColor.keyRelative',
 } as const;
 
 export function KeyCell({ value }: { value: string | null }) {
@@ -26,7 +26,9 @@ export function KeyCell({ value }: { value: string | null }) {
     colorCoding && reference?.musicalKey
       ? keyRelation(reference.musicalKey, value)
       : null;
-  const relationText = relation ? webT()(RELATION_KEYS[relation]) : undefined;
+  const relationText = relation
+    ? libraryT()(RELATION_KEYS[relation])
+    : undefined;
   return (
     <span
       className={cn(

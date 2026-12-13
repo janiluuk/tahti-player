@@ -13,7 +13,7 @@ import {
 } from '../../api/my-radio-stations';
 import { PageEmpty, PageError } from '../../components/PageStates';
 import { toastWithUndo } from '../../lib/undoToast';
-import { webT } from '../../lib/webT';
+import { settingsT } from '../../lib/webT';
 import { usePlayerStore } from '../../stores/playerStore';
 
 const playableId = (station: MyRadioStation) => `radio:my-${station.id}`;
@@ -25,7 +25,7 @@ export function MyRadioStations({
 }: {
   onChange?: (stations: MyRadioStation[]) => void;
 } = {}) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const nameInputRef = useRef<HTMLInputElement>(null);
   const play = usePlayerStore((s) => s.play);
   const currentId = usePlayerStore((s) => s.currentId);
@@ -75,14 +75,19 @@ export function MyRadioStations({
     setName('');
     setStreamUrl('');
     setGenre('');
-    toastWithUndo(webT()('strings50n.addedNamed', { name: created.name }), {
-      undo: () => removeMyRadioStation(created.id),
-      undoneMessage: webT()('strings50n.removedNamed', { name: created.name }),
-      onUndone: () =>
-        setStations((current) =>
-          (current ?? []).filter((station) => station.id !== created.id),
-        ),
-    });
+    toastWithUndo(
+      settingsT()('strings50n.addedNamed', { name: created.name }),
+      {
+        undo: () => removeMyRadioStation(created.id),
+        undoneMessage: settingsT()('strings50n.removedNamed', {
+          name: created.name,
+        }),
+        onUndone: () =>
+          setStations((current) =>
+            (current ?? []).filter((station) => station.id !== created.id),
+          ),
+      },
+    );
   };
 
   const remove = async (id: string) => {
@@ -125,7 +130,9 @@ export function MyRadioStations({
                   src={station.iconUrl}
                   alt=""
                   size="thumb"
-                  playLabel={webT()('a11yNamed.play', { name: station.name })}
+                  playLabel={settingsT()('a11yNamed.play', {
+                    name: station.name,
+                  })}
                   isPlaying={
                     currentId === playableId(station) && status === 'playing'
                   }
@@ -157,7 +164,7 @@ export function MyRadioStations({
                 <Button
                   size="sm"
                   variant="secondary"
-                  aria-label={t('myRadioStationsLabels.removeName', {
+                  aria-label={t('settings:myRadioStationsLabels.removeName', {
                     name: station.name,
                   })}
                   disabled={removingId === station.id}
@@ -194,7 +201,7 @@ export function MyRadioStations({
       >
         <Input
           ref={nameInputRef}
-          label={t('myRadioStations.stationName')}
+          label={t('settings:myRadioStations.stationName')}
           value={name}
           onChange={(event) => setName(event.target.value)}
         />
@@ -203,13 +210,13 @@ export function MyRadioStations({
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
-          label={t('myRadioStations.streamUrl')}
+          label={t('settings:myRadioStations.streamUrl')}
           value={streamUrl}
           placeholder="https://stream.example.com/live.mp3"
           onChange={(event) => setStreamUrl(event.target.value)}
         />
         <Input
-          label={t('myRadioStations.genre')}
+          label={t('settings:myRadioStations.genre')}
           value={genre}
           onChange={(event) => setGenre(event.target.value)}
         />
@@ -219,8 +226,8 @@ export function MyRadioStations({
           disabled={adding || !name.trim() || !streamUrl.trim()}
         >
           {adding
-            ? t('myRadioStationsStates.adding')
-            : t('myRadioStationsStates.addStation')}
+            ? t('settings:myRadioStationsStates.adding')
+            : t('settings:myRadioStationsStates.addStation')}
         </Button>
       </form>
     </div>

@@ -30,50 +30,65 @@ const NOTICE = {
  * when the inbox loads shows as a sticky toast instead of pushing down the
  * Listen sections that are already on screen.
  */
+const FIRST_PAINT_USER = {
+  ...MOCK_USERS.listener,
+  id: 'story-guidelines-first-paint',
+};
+const LATE_ARRIVAL_USER = {
+  ...MOCK_USERS.listener,
+  id: 'story-guidelines-late-arrival',
+};
+
 const meta: Meta<typeof GuidelinesBanner> = {
   title: 'Tahti/Listen/GuidelinesBanner',
   component: GuidelinesBanner,
   parameters: { layout: 'padded' },
-  decorators: [withMockAuth(MOCK_USERS.listener)],
 };
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function ResetInbox({ children }: { children: ReactNode }) {
+function ResetInbox({
+  userId,
+  children,
+}: {
+  userId: string;
+  children: ReactNode;
+}) {
   useEffect(
     () => () => {
       useNotificationInboxStore.setState({ items: [], loaded: false });
       localStorage.removeItem(STICKY_NOTICE_KEY);
-      resetGuidelinesFirstPaint(MOCK_USERS.listener.id);
+      resetGuidelinesFirstPaint(userId);
       toast.dismiss(NOTICE.id);
     },
-    [],
+    [userId],
   );
   return <>{children}</>;
 }
 
 export const RememberedAtFirstPaint: Story = {
-  render: () => {
-    resetGuidelinesFirstPaint(MOCK_USERS.listener.id);
+  decorators: [withMockAuth(FIRST_PAINT_USER)],
+  beforeEach: () => {
+    resetGuidelinesFirstPaint(FIRST_PAINT_USER.id);
     useNotificationInboxStore.setState({ items: [], loaded: false });
     localStorage.setItem(
       STICKY_NOTICE_KEY,
       JSON.stringify({
-        userId: MOCK_USERS.listener.id,
+        userId: FIRST_PAINT_USER.id,
         id: NOTICE.id,
         title: NOTICE.title,
         body: NOTICE.body,
         url: NOTICE.url,
       }),
     );
-    return (
-      <ResetInbox>
-        <GuidelinesBanner />
-        <p className="text-foreground-secondary text-sm">Listen sections</p>
-      </ResetInbox>
-    );
   },
+  render: () => (
+    <ResetInbox userId={FIRST_PAINT_USER.id}>
+      <GuidelinesBanner />
+      <p className="text-foreground-secondary text-sm">Listen sections</p>
+    </ResetInbox>
+  ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByTestId('guidelines-banner')).toBeVisible();
@@ -84,23 +99,24 @@ export const RememberedAtFirstPaint: Story = {
 };
 
 export const ArrivesAfterFirstPaint: Story = {
-  render: () => {
-    resetGuidelinesFirstPaint(MOCK_USERS.listener.id);
+  decorators: [withMockAuth(LATE_ARRIVAL_USER)],
+  beforeEach: () => {
+    resetGuidelinesFirstPaint(LATE_ARRIVAL_USER.id);
     useNotificationInboxStore.setState({ items: [], loaded: false });
     localStorage.removeItem(STICKY_NOTICE_KEY);
-    return (
-      <ResetInbox>
-        <Toaster expand />
-        <GuidelinesBanner />
-        <p
-          className="text-foreground-secondary text-sm"
-          data-testid="listen-sections-stand-in"
-        >
-          Listen sections
-        </p>
-      </ResetInbox>
-    );
   },
+  render: () => (
+    <ResetInbox userId={LATE_ARRIVAL_USER.id}>
+      <Toaster expand />
+      <GuidelinesBanner />
+      <p
+        className="text-foreground-secondary text-sm"
+        data-testid="listen-sections-stand-in"
+      >
+        Listen sections
+      </p>
+    </ResetInbox>
+  ),
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
     const doc = canvasElement.ownerDocument;

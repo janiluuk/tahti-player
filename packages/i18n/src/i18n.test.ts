@@ -2,7 +2,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import i18n, {
   loadAdminNamespace,
+  loadLibraryNamespace,
   loadListenNamespace,
+  loadSettingsNamespace,
   loadStudioNamespace,
 } from './i18n';
 import { localeLoaders } from './lazyLocales';
@@ -10,8 +12,12 @@ import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from './locales';
 import admin_en_US from './locales/admin/en_US.json';
 import admin_fi_FI from './locales/admin/fi_FI.json';
 import fi_FI from './locales/fi_FI.json';
+import library_en_US from './locales/library/en_US.json';
+import library_fi_FI from './locales/library/fi_FI.json';
 import listen_en_US from './locales/listen/en_US.json';
 import listen_fi_FI from './locales/listen/fi_FI.json';
+import settings_en_US from './locales/settings/en_US.json';
+import settings_fi_FI from './locales/settings/fi_FI.json';
 import studio_en_US from './locales/studio/en_US.json';
 import studio_fi_FI from './locales/studio/fi_FI.json';
 
@@ -92,6 +98,38 @@ describe('lazy locale loading', () => {
     await i18n.changeLanguage('fi_FI');
     expect(i18n.t('listen:welcomeStrip.independentMusicLive')).toBe(
       listen_fi_FI.welcomeStrip.independentMusicLive,
+    );
+  });
+
+  it('loads the settings namespace only on request, then for every switch', async () => {
+    expect(i18n.hasResourceBundle(DEFAULT_LOCALE, 'settings')).toBe(false);
+    await loadSettingsNamespace();
+    expect(i18n.t('settings:settingsNav.account')).toBe(
+      settings_en_US.settingsNav.account,
+    );
+    await i18n.changeLanguage('fi_FI');
+    expect(i18n.t('settings:settingsNav.account')).toBe(
+      settings_fi_FI.settingsNav.account,
+    );
+    await i18n.changeLanguage('de_DE');
+    expect(i18n.t('settings:settingsNav.account')).toBe(
+      settings_en_US.settingsNav.account,
+    );
+  });
+
+  it('loads the library namespace only on request, then for every switch', async () => {
+    expect(i18n.hasResourceBundle(DEFAULT_LOCALE, 'library')).toBe(false);
+    await loadLibraryNamespace();
+    expect(i18n.t('library:mixColor.keySame')).toBe(
+      library_en_US.mixColor.keySame,
+    );
+    await i18n.changeLanguage('fi_FI');
+    expect(i18n.t('library:mixColor.keySame')).toBe(
+      library_fi_FI.mixColor.keySame,
+    );
+    await i18n.changeLanguage('de_DE');
+    expect(i18n.t('library:mixColor.keySame')).toBe(
+      library_en_US.mixColor.keySame,
     );
   });
 });

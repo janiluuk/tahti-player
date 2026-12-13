@@ -22,6 +22,8 @@ import {
   loadAdminNamespace,
   loadDiscoverNamespace,
   loadGovernanceNamespace,
+  loadLibraryNamespace,
+  loadSettingsNamespace,
   loadStudioNamespace,
 } from '@tahti-player/i18n';
 import { listBasicThemes } from '@tahti-player/themes';
@@ -109,6 +111,8 @@ const preview: Preview = {
       await loadStudioNamespace();
       await loadDiscoverNamespace();
       await loadGovernanceNamespace();
+      await loadSettingsNamespace();
+      await loadLibraryNamespace();
       return {};
     },
   ],

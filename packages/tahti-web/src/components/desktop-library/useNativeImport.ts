@@ -6,7 +6,7 @@ import type {
   NativeLibraryImportResult,
   TahtiNativeLibrary,
 } from '../../lib/nativeLibrary';
-import { webT } from '../../lib/webT';
+import { libraryT } from '../../lib/webT';
 import { describeImportFailures } from './importFailures';
 
 // The panel remounts on every visit to the library; offer an interrupted
@@ -52,20 +52,22 @@ export function useNativeImport(
   >(() => Promise.resolve());
 
   const reportImportResult = (result: NativeLibraryImportResult) => {
-    const t = webT();
+    const t = libraryT();
     lastFailedPathsRef.current = result.errors.map((failure) => failure.path);
     if (result.imported > 0) {
       toast.success(
-        t('nativeImportLeftovers.imported', { count: result.imported }),
+        t('library:nativeImportLeftovers.imported', { count: result.imported }),
       );
     }
     if (result.errors.length) {
       toast.error(
-        t('nativeImportLeftovers.filesFailed', { count: result.errors.length }),
+        t('library:nativeImportLeftovers.filesFailed', {
+          count: result.errors.length,
+        }),
         {
           description: describeImportFailures(result.errors),
           action: {
-            label: t('nativeImportLeftovers.retry'),
+            label: t('library:nativeImportLeftovers.retry'),
             onClick: () => void retry(),
           },
         },
@@ -73,12 +75,12 @@ export function useNativeImport(
     }
     if (result.cancelled) {
       toast.info(
-        t('nativeImportLeftovers.importCancelled'),
+        t('library:nativeImportLeftovers.importCancelled'),
         library?.resumeImport
           ? {
-              description: t('nativeImportLeftovers.filesKept'),
+              description: t('library:nativeImportLeftovers.filesKept'),
               action: {
-                label: t('nativeImportLeftovers.resume'),
+                label: t('library:nativeImportLeftovers.resume'),
                 onClick: () => void resume(),
               },
             }
@@ -92,7 +94,9 @@ export function useNativeImport(
       result.skipped
     ) {
       toast.info(
-        t('nativeImportLeftovers.unsupported', { count: result.skipped }),
+        t('library:nativeImportLeftovers.unsupported', {
+          count: result.skipped,
+        }),
       );
     }
   };
@@ -113,7 +117,7 @@ export function useNativeImport(
         toast.error(
           error instanceof Error
             ? error.message
-            : webT()('nativeImportLeftovers.importFailed'),
+            : libraryT()('library:nativeImportLeftovers.importFailed'),
         );
       } finally {
         setLoading(false);
@@ -155,17 +159,19 @@ export function useNativeImport(
           return;
         }
         pendingImportOffered = true;
-        const t = webT();
+        const t = libraryT();
         toast.info(
-          t('nativeImportLeftovers.interrupted', { count: pending.files }),
+          t('library:nativeImportLeftovers.interrupted', {
+            count: pending.files,
+          }),
           {
             duration: Infinity,
             action: {
-              label: t('nativeImportLeftovers.resume'),
+              label: t('library:nativeImportLeftovers.resume'),
               onClick: () => void resume(),
             },
             cancel: {
-              label: t('nativeImportLeftovers.discard'),
+              label: t('library:nativeImportLeftovers.discard'),
               onClick: () => void library.discardPendingImport?.(),
             },
           },

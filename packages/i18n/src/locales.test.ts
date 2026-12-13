@@ -16,8 +16,12 @@ import en_US from './locales/en_US.json';
 import fi_FI from './locales/fi_FI.json';
 import governance_en_US from './locales/governance/en_US.json';
 import governance_fi_FI from './locales/governance/fi_FI.json';
+import library_en_US from './locales/library/en_US.json';
+import library_fi_FI from './locales/library/fi_FI.json';
 import listen_en_US from './locales/listen/en_US.json';
 import listen_fi_FI from './locales/listen/fi_FI.json';
+import settings_en_US from './locales/settings/en_US.json';
+import settings_fi_FI from './locales/settings/fi_FI.json';
 import studio_en_US from './locales/studio/en_US.json';
 import studio_fi_FI from './locales/studio/fi_FI.json';
 
@@ -214,6 +218,85 @@ describe('governance namespace', () => {
   });
 });
 
+describe('settings namespace', () => {
+  it('shares no key with the web, admin, studio, listen, discover or governance namespaces', () => {
+    const taken = new Set([
+      ...collectKeys(en_US.web),
+      ...collectKeys(admin_en_US),
+      ...collectKeys(studio_en_US),
+      ...collectKeys(listen_en_US),
+      ...collectKeys(discover_en_US),
+      ...collectKeys(governance_en_US),
+    ]);
+    expect(collectKeys(settings_en_US).filter((key) => taken.has(key))).toEqual(
+      [],
+    );
+  });
+
+  it('is not part of any bundled locale catalog file', () => {
+    expect(Object.keys(en_US)).not.toContain('settings');
+    expect(Object.keys(fi_FI)).not.toContain('settings');
+  });
+
+  it('owns the settings groups moved out of web', () => {
+    for (const group of [
+      'settingsNav',
+      'settingsPlayback',
+      'settingsThemes',
+      'settingsIntegrations',
+      'authToasts',
+      'toggles',
+      'myReports',
+    ] as const) {
+      expect(Object.keys(en_US.web)).not.toContain(group);
+      expect(Object.keys(fi_FI.web)).not.toContain(group);
+      expect(collectKeys(settings_fi_FI[group])).toEqual(
+        collectKeys(settings_en_US[group]),
+      );
+    }
+  });
+});
+
+describe('library namespace', () => {
+  it('shares no key with the web, admin, studio, listen, discover, governance or settings namespaces', () => {
+    const taken = new Set([
+      ...collectKeys(en_US.web),
+      ...collectKeys(admin_en_US),
+      ...collectKeys(studio_en_US),
+      ...collectKeys(listen_en_US),
+      ...collectKeys(discover_en_US),
+      ...collectKeys(governance_en_US),
+      ...collectKeys(settings_en_US),
+    ]);
+    expect(collectKeys(library_en_US).filter((key) => taken.has(key))).toEqual(
+      [],
+    );
+  });
+
+  it('is not part of any bundled locale catalog file', () => {
+    expect(Object.keys(en_US)).not.toContain('library');
+    expect(Object.keys(fi_FI)).not.toContain('library');
+  });
+
+  it('owns the library groups moved out of web', () => {
+    for (const group of [
+      'desktopLibraryContent',
+      'desktopLibraryDialogs',
+      'libraryRoots',
+      'localLibraryTools',
+      'providerSetImport',
+      'djSettings',
+      'mixColor',
+    ] as const) {
+      expect(Object.keys(en_US.web)).not.toContain(group);
+      expect(Object.keys(fi_FI.web)).not.toContain(group);
+      expect(collectKeys(library_fi_FI[group])).toEqual(
+        collectKeys(library_en_US[group]),
+      );
+    }
+  });
+});
+
 describe('Finnish catalog', () => {
   it('covers every English key', () => {
     const englishKeys = collectKeys(en_US);
@@ -287,6 +370,28 @@ describe('Finnish catalog', () => {
     ).toEqual([]);
     expect(
       finnishGovernance.filter((key) => !englishGovernance.includes(key)),
+    ).toEqual([]);
+  });
+
+  it('has the same settings keys as English', () => {
+    const englishSettings = collectKeys(settings_en_US);
+    const finnishSettings = collectKeys(settings_fi_FI);
+    expect(
+      englishSettings.filter((key) => !finnishSettings.includes(key)),
+    ).toEqual([]);
+    expect(
+      finnishSettings.filter((key) => !englishSettings.includes(key)),
+    ).toEqual([]);
+  });
+
+  it('has the same library keys as English', () => {
+    const englishLibrary = collectKeys(library_en_US);
+    const finnishLibrary = collectKeys(library_fi_FI);
+    expect(
+      englishLibrary.filter((key) => !finnishLibrary.includes(key)),
+    ).toEqual([]);
+    expect(
+      finnishLibrary.filter((key) => !englishLibrary.includes(key)),
     ).toEqual([]);
   });
 

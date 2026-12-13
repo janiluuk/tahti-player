@@ -31,18 +31,21 @@ const PLATFORM_KEYS: Record<SocialPostPlatform, keyof SocialAutoPostSettings> =
   };
 
 const STATE_BADGE = {
-  SENT: { label: 'socialPostNowBatch32.stateSent', color: 'green' },
-  PENDING: { label: 'socialPostNowBatch32.stateQueued', color: 'orange' },
-  FAILED: { label: 'socialPostNowBatch32.stateFailed', color: 'red' },
+  SENT: { label: 'settings:socialPostNowBatch32.stateSent', color: 'green' },
+  PENDING: {
+    label: 'settings:socialPostNowBatch32.stateQueued',
+    color: 'orange',
+  },
+  FAILED: { label: 'settings:socialPostNowBatch32.stateFailed', color: 'red' },
 } as const satisfies Record<
   SocialPostLog['state'],
   { label: string; color: 'green' | 'orange' | 'red' }
 >;
 
 const TRIGGER_LABEL_KEYS = {
-  manual: 'socialPostNowBatch32.triggerManual',
-  release_published: 'socialPostNowBatch32.triggerReleasePublished',
-  channel_live: 'socialPostNowBatch32.triggerChannelLive',
+  manual: 'settings:socialPostNowBatch32.triggerManual',
+  release_published: 'settings:socialPostNowBatch32.triggerReleasePublished',
+  channel_live: 'settings:socialPostNowBatch32.triggerChannelLive',
 } as const;
 
 function isKnownTrigger(
@@ -64,7 +67,7 @@ export function SocialPostNow({
 }: {
   settings: SocialAutoPostSettings;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'settings']);
   const platforms = connectedPlatforms(settings);
   const [platform, setPlatform] = useState<SocialPostPlatform | null>(
     platforms[0] ?? null,
@@ -79,7 +82,8 @@ export function SocialPostNow({
       setPosts(result.data);
       setPostsError(
         result.data === null
-          ? (result.meta.reason ?? t('socialPostNowBatch32.fetchFailed'))
+          ? (result.meta.reason ??
+              t('settings:socialPostNowBatch32.fetchFailed'))
           : null,
       );
     });
@@ -122,11 +126,11 @@ export function SocialPostNow({
           }}
         >
           <h3 className="text-sm font-semibold">
-            {t('socialPostNow.postNow')}
+            {t('settings:socialPostNow.postNow')}
           </h3>
           {platforms.length > 1 ? (
             <Select
-              label={t('socialPostNow.postTo')}
+              label={t('settings:socialPostNow.postTo')}
               value={selected}
               onValueChange={(value) =>
                 setPlatform(value as SocialPostPlatform)
@@ -140,7 +144,7 @@ export function SocialPostNow({
           ) : null}
           <Textarea
             submitOnModEnter
-            label={t('socialPostNow.message')}
+            label={t('settings:socialPostNow.message')}
             value={message}
             maxLength={500}
             rows={3}
@@ -154,8 +158,8 @@ export function SocialPostNow({
             >
               <SendIcon size={14} aria-hidden className="mr-1.5" />
               {posting
-                ? t('socialPostNowBatch32.queuing')
-                : t('socialPostNowBatch32.postTo', {
+                ? t('settings:socialPostNowBatch32.queuing')
+                : t('settings:socialPostNowBatch32.postTo', {
                     platform: PLATFORM_NAMES[selected],
                   })}
             </Button>
@@ -166,7 +170,7 @@ export function SocialPostNow({
       {posts && posts.length > 0 ? (
         <div className="flex flex-col gap-2">
           <h3 className="text-sm font-semibold">
-            {t('socialPostNow.recentPosts')}
+            {t('settings:socialPostNow.recentPosts')}
           </h3>
           <ul
             className="divide-border divide-y text-sm"

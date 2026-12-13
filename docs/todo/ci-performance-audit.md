@@ -139,4 +139,8 @@ Refresh the timings when the split drifts (a shard's Playwright step more than a
 
 `timings.json` was last refreshed from run 47114123937 (386 tests, 1755 s summed). Run 47464068929 (master `6400b481a`, green) measured 395 tests, 1536 s summed (10 new, 1 removed; the Radio journeys dropped most: station play 17.6 s faster, Radio → Shows booking 11.3 s faster). On the old timings the six shards' Playwright wall time was 162 / 129 / 126 / 131 / 121 / 127 s (shard 1 about 35 s over the median, inside the one-minute trigger). Re-planning the same 395 tests with the refreshed file projects 256 s of summed test time on every shard (old file: 244-271 s, 27 s spread; in-sample projection, ignores `file:line` grouping). Refreshed with `refresh-timings.mjs`, no local e2e run needed.
 
+### Timings refresh (2026-12-13, run 49118361118)
+
+`timings.json` refreshed from master run 49118361118 (6 shard reports, 477 tests) after shard 6/6 drifted >5 min ahead of shard 3/6 on PR #2362. Bundle budget tightened from `536` to `510` KB gzip after the `discover` + `governance` + `settings` + `library` lazy locale splits brought initial `/` JS to 490.3 KB gzip.
+
 - [ ] Check the per-shard Playwright wall time on the first master run after this lands; refresh again when a shard is more than a minute off the median.

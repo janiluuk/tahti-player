@@ -8,23 +8,25 @@ import type {
   NativeArtworkBackfill,
   NativeArtworkBackfillResult,
 } from '../../lib/nativeLibrary';
-import { webT } from '../../lib/webT';
+import { libraryT } from '../../lib/webT';
 
 const TOAST_ID = 'library-artwork-backfill';
 
 const tracks = (count: number) =>
-  webT()('desktopLib30k.tracks', { count, n: formatNumber(count) });
+  libraryT()('library:desktopLib30k.tracks', { count, n: formatNumber(count) });
 
 function report(result: NativeArtworkBackfillResult) {
   const withoutArt = result.checked - result.found - result.cacheFull;
   const details = [
     withoutArt > 0
-      ? webT()('desktopLib30k.noEmbeddedPicture', {
+      ? libraryT()('library:desktopLib30k.noEmbeddedPicture', {
           tracks: tracks(withoutArt),
         })
       : '',
     result.cacheFull > 0
-      ? webT()('desktopLib30k.cacheFull', { tracks: tracks(result.cacheFull) })
+      ? libraryT()('library:desktopLib30k.cacheFull', {
+          tracks: tracks(result.cacheFull),
+        })
       : '',
   ]
     .filter(Boolean)
@@ -71,7 +73,7 @@ export function useArtworkBackfill(
     }
     setRunning(true);
     const cancel = {
-      label: webT()('desktopLib30k.cancel'),
+      label: libraryT()('library:desktopLib30k.cancel'),
       onClick: (event: { preventDefault: () => void }) => {
         event.preventDefault();
         void backfill.cancel();
@@ -97,7 +99,7 @@ export function useArtworkBackfill(
       toast.error(
         failure instanceof Error
           ? failure.message
-          : webT()('desktopLib30k.couldNotFindArtwork'),
+          : libraryT()('library:desktopLib30k.couldNotFindArtwork'),
         { id: TOAST_ID },
       );
     } finally {
