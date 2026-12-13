@@ -6,6 +6,7 @@ import { Card, CardsRow } from '@tahti-player/ui';
 
 import { radioStationIdForPlayable } from '../../content/radioStations';
 import { placeholderArtworkUrl } from '../../lib/placeholderArt';
+import { RADIO_STATIONS_FILTER_MIN_ITEMS } from '../../lib/radioStationsFilter';
 import { useLibraryStore } from '../../stores/libraryStore';
 import { usePlayerStore } from '../../stores/playerStore';
 
@@ -45,6 +46,7 @@ export function FavoriteStationsRow() {
         filterPlaceholder: t('listen.filterStations'),
         nothingFound: t('listen.nothingFound'),
       }}
+      filterMinItems={RADIO_STATIONS_FILTER_MIN_ITEMS}
       renderItem={({ playable }) => {
         const stationId = radioStationIdForPlayable(playable);
         return (

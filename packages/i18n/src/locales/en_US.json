@@ -8185,7 +8185,9 @@
       "preparedBy": "Prepared by {{name}}",
       "board": "Board",
       "viewFullDirectory": "View full directory →",
-      "draftSubmitted": "Motion draft submitted for board review."
+      "draftSubmitted": "Motion draft submitted for board review.",
+      "needYourVote_one": "{{count}} needs your vote",
+      "needYourVote_other": "{{count}} need your vote"
     },
     "governanceMeetingDetailViewBatch30": {
       "meeting": "Meeting",

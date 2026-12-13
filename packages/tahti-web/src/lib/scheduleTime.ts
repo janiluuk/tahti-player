@@ -65,3 +65,61 @@ export function formatScheduleWindow(
 ): string {
   return `${formatScheduleDay(startAt, timeZone)}${separator}${formatScheduleTimeRange(startAt, endAt, timeZone)}`;
 }
+
+const HUMANIZE_WINDOW_MS = 48 * 60 * 60 * 1000;
+
+function dayNumber(at: Date, timeZone?: string | null): number {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+    ...zoneOption(timeZone),
+  }).formatToParts(at);
+  const part = (type: string) =>
+    Number(parts.find((p) => p.type === type)?.value);
+  return Date.UTC(part('year'), part('month') - 1, part('day')) / 86_400_000;
+}
+
+/** `Today` / `Tomorrow` (in the app language) for a start within the next
+ * 48 hours, the weekday the day after; null otherwise. */
+export function humanScheduleDay(
+  at: string | Date,
+  now: Date = new Date(),
+  timeZone?: string | null,
+): string | null {
+  const start = new Date(at);
+  const ahead = start.getTime() - now.getTime();
+  if (ahead >= HUMANIZE_WINDOW_MS) {
+    return null;
+  }
+  const days = dayNumber(start, timeZone) - dayNumber(now, timeZone);
+  if (days < 0 || days > 2) {
+    return null;
+  }
+  const locale = toBcp47(currentLocale());
+  const label =
+    days === 2
+      ? start.toLocaleDateString(locale, {
+          weekday: 'long',
+          ...zoneOption(timeZone),
+        })
+      : new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(
+          days,
+          'day',
+        );
+  return label.charAt(0).toLocaleUpperCase(locale) + label.slice(1);
+}
+
+/** `formatScheduleWindow`, with `Today` / `Tomorrow` in place of the date
+ * when the start is less than 48 hours away. */
+export function formatEventWhen(
+  startAt: string | Date,
+  endAt?: string | Date | null,
+  now: Date = new Date(),
+  timeZone?: string | null,
+): string {
+  const day = humanScheduleDay(startAt, now, timeZone);
+  return day
+    ? `${day} ${formatScheduleTimeRange(startAt, endAt, timeZone)}`
+    : formatScheduleWindow(startAt, endAt, ' · ', timeZone);
+}

@@ -117,6 +117,9 @@ export type CardsRowProps<T extends CardsRowItem = CardsRowItem> = {
   /** Shows the filter box beside the scroll buttons once the row has
    * `CARDS_ROW_FILTER_MIN_ITEMS` items. */
   filterable?: boolean;
+  /** Item count from which the filter box shows; defaults to
+   * `CARDS_ROW_FILTER_MIN_ITEMS`. */
+  filterMinItems?: number;
   /** Called with the items the filter leaves (all items while it is empty)
    * whenever that list changes. */
   onFilteredItemsChange?: (items: T[]) => void;
@@ -145,6 +148,7 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
   'data-testid': testId = 'cards-row',
   renderItem,
   filterable = true,
+  filterMinItems = CARDS_ROW_FILTER_MIN_ITEMS,
   onFilteredItemsChange,
   cardSurface = 'brand',
   layout: layoutProp,
@@ -209,7 +213,7 @@ export const CardsRow = <T extends CardsRowItem = CardsRowItem>({
   const showScroll = overflowing && layout === 'cards' && !wrap;
   const showFilter =
     filterable &&
-    (items.length >= CARDS_ROW_FILTER_MIN_ITEMS || !isEmpty(filterText.trim()));
+    (items.length >= filterMinItems || !isEmpty(filterText.trim()));
 
   const itemsEmpty = isEmpty(filteredItems);
   const reduceMotion = useReducedMotion();

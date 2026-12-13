@@ -40,12 +40,23 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.601',
+    version: '0.0.602',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Events starting within two days say Today 18:00 or Tomorrow 15:00, so you see at a glance how soon they are.',
+          'The full-screen event banner keeps its previous and next arrows, so you can flip through events without closing it.',
+          'The event page is tidier: Add to calendar is a single calendar button, and the link to the event’s own page has an icon like the other details.',
+          'Tahti Radio plays 17 more mellow, guitar-led instrumental and chill-out tracks, so the rotation repeats far less often.',
+          'Co-op is calmer: the correction request and motion draft forms open from a button, and Needs your attention shows its counts as pills.',
+          'Co-op sub-pages such as Suggest an idea, Discussions and the guide use the full page width and the same back arrow as the rest of the app.',
+          'In Finnish, the tracks tab and sort action now say kappaleet instead of äänet.',
+          'The Comment button under tracks and channels has room between its icon and the word, and so does Be the first to reply in discussions.',
+          'Radio station rows only show a search box once there are more than eight stations to look through.',
+          'On an event page, the Event 1 of 6 counter sits at the top of the picture, so it no longer covers the date, place or price.',
+          'The privacy policy, terms and licence pages have their back button above the title, like every other page.',
           'Event pages are easier to read: long descriptions break into short paragraphs, links work, and the city calendar’s source note sits apart in small print.',
           'Event pages show what it costs when the description names a price, and say Free when there is no price and nothing to buy.',
           'Top-list badges on an artist page with a dark colour scheme are readable again, instead of white text on pale yellow.',
@@ -104,6 +115,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Opening a release that no longer exists tells you it may have been deleted and offers a way back to your releases.',
+          'Distribution explains in plain words which stores are not connected yet, instead of showing technical setup notes.',
           'Audience shares, listener locations, referrers and the volume setting write percentages the way your language does: 60% in English, 60 % in Finnish.',
           'Track insights fit a phone screen: the busiest-hour figures move under the clock instead of running off the edge, the hour reads in 24-hour time like the clock face, and one listener no longer shows in English when you use Finnish.',
           'In Comments & questions, the Question and New labels sit beside the listener’s name instead of printing over it, so every name is readable on a phone.',

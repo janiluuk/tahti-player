@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { GovernanceView } from '@tahti-web/views/GovernanceView';
-import { expect, within } from 'storybook/test';
+import { expect, userEvent, within } from 'storybook/test';
 
 import { MOCK_USERS, withMockAuth, withTahtiRouter } from './_lib/decorators';
 
@@ -49,6 +49,12 @@ export const Member: Story = {
     await expect(
       canvas.getByRole('link', { name: 'Approve 2026 grant formula' }),
     ).toHaveAttribute('href', '/governance/motions/motion-1');
+    await expect(
+      canvas.queryByRole('textbox', { name: 'Motion title' }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Submit a motion draft' }),
+    );
     await expect(
       canvas.getByRole('textbox', { name: 'Motion title' }),
     ).toBeVisible();

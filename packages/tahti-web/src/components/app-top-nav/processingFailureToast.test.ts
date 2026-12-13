@@ -56,7 +56,7 @@ describe('toastProcessingFailures', () => {
       );
       const [message, options] = toast.error.mock.calls[0]!;
       expect(message).toBe('Käsittely epäonnistui: Tiedosto on rikki.');
-      expect(options.action.label).toBe('Näytä ääni');
+      expect(options.action.label).toBe('Näytä kappale');
     } finally {
       await applyLocale('en_US');
     }

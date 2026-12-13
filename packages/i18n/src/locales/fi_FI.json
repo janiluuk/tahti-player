@@ -703,7 +703,7 @@
       "documents": "Asiakirjat",
       "guide": "Opas",
       "newsletter": "Uutiskirje",
-      "sounds": "Äänet",
+      "sounds": "Kappaleet",
       "collections": "Kokoelmat",
       "releases": "Julkaisut",
       "music": "Musiikki",
@@ -1279,7 +1279,7 @@
       "tabFavorites": "Suosikit",
       "tabHistory": "Historia",
       "tabFollowing": "Seuratut",
-      "tabSounds": "Äänet",
+      "tabSounds": "Kappaleet",
       "tabCollections": "Kokoelmat",
       "tabUpload": "Lähetä",
       "tabRecordings": "Tallenteet",
@@ -1684,7 +1684,7 @@
     "toasts": {
       "processingFailed": "Käsittely epäonnistui",
       "processingFailedReason": "Käsittely epäonnistui: {{reason}}",
-      "viewSound": "Näytä ääni",
+      "viewSound": "Näytä kappale",
       "artworkRemoved": "Kansikuva poistettu.",
       "historyCleared": "Kuunteluhistoria tyhjennetty.",
       "nonePlayable": "Yhtäkään näistä kappaleista ei voi toistaa.",
@@ -2417,7 +2417,7 @@
       "listenTogether": "Kuunnelkaa yhdessä",
       "joinPolicyRequest": "Ylläpitäjät hyväksyvät uudet jäsenet.",
       "joinPolicyOpen": "Kuka tahansa voi liittyä.",
-      "submitApprove": "Uudet äänet hyväksytään ensin ylläpitäjillä.",
+      "submitApprove": "Uudet kappaleet hyväksytään ensin ylläpitäjillä.",
       "submitOpen": "Jäsenet lisäävät ääniä heti.",
       "members": "Jäsenet",
       "roleOwner": "Omistaja",
@@ -3483,7 +3483,7 @@
       }
     },
     "sortSounds": {
-      "title": "Järjestä äänet",
+      "title": "Järjestä kappaleet",
       "sortBy": "Järjestys",
       "hint": "Vedä kohdetta tai napsauta sen kahvaa ja siirrä nuolinäppäimillä (Home ja End vievät ääripäihin).",
       "handle": "Siirrä {{title}}",
@@ -3493,7 +3493,7 @@
       "toTopNamed": "Siirrä {{title}} ylimmäksi",
       "toBottomNamed": "Siirrä {{title}} alimmaksi",
       "save": "Tallenna järjestys",
-      "open": "Järjestä äänet",
+      "open": "Järjestä kappaleet",
       "mode": {
         "OWN": "Oma järjestys",
         "NEWEST": "Uusin ensin",
@@ -4596,7 +4596,7 @@
       "name": "Nimi",
       "newGroupName": "Uuden ryhmän nimi",
       "whoCanJoin": "Kuka voi liittyä",
-      "newSounds": "Uudet äänet",
+      "newSounds": "Uudet kappaleet",
       "public": "Julkinen",
       "newGroup": "Uusi ryhmä"
     },
@@ -8185,7 +8185,9 @@
       "preparedBy": "Laatija: {{name}}",
       "board": "Hallitus",
       "viewFullDirectory": "Näytä koko jäsenluettelo →",
-      "draftSubmitted": "Aloiteluonnos lähetetty hallituksen käsiteltäväksi."
+      "draftSubmitted": "Aloiteluonnos lähetetty hallituksen käsiteltäväksi.",
+      "needYourVote_one": "{{count}} odottaa ääntäsi",
+      "needYourVote_other": "{{count}} odottaa ääntäsi"
     },
     "governanceMeetingDetailViewBatch30": {
       "meeting": "Kokous",
@@ -9920,8 +9922,8 @@
       "submitOpen": "Jäsenet lisäävät heti",
       "members_one": "{{count}} jäsen",
       "members_other": "{{count}} jäsentä",
-      "sounds_one": "{{count}} ääni",
-      "sounds_other": "{{count}} ääntä"
+      "sounds_one": "{{count}} kappale",
+      "sounds_other": "{{count}} kappaletta"
     },
     "embedSurface": {
       "playerTitle": "{{title}} — {{provider}}-soitin"
@@ -10072,8 +10074,8 @@
       "updated": "{{name}} päivitetty."
     },
     "materialCounts30j": {
-      "sounds_one": "{{count}} ääni",
-      "sounds_other": "{{count}} ääntä"
+      "sounds_one": "{{count}} kappale",
+      "sounds_other": "{{count}} kappaletta"
     },
     "analysisResult30j": {
       "analyzed": "{{count}} analysoitu",

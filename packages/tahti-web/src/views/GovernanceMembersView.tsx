@@ -48,142 +48,147 @@ export function GovernanceMembersView() {
   }, [members, query]);
 
   return (
-    <ViewShell
-      title={t('governanceMembersView.memberDirectory')}
-      classes={{
-        root: 'px-0 pt-0 mx-auto max-w-2xl',
-        content: 'gap-6',
-      }}
-    >
+    <div className="flex w-full flex-col gap-4">
       <PageBackLink
         to="/governance"
         label={t('governanceMembersView.governance')}
       />
-
-      {!user && (
-        <PageEmpty
-          icon="inbox"
-          title={t('empties.signInToViewTheMember')}
-          description={t('empties.useACooperativeMembershipAccountTo')}
-          action={
-            <Button onClick={() => useAuthModalStore.getState().open('login')}>
-              {t('governanceMembersView.signIn')}
-            </Button>
-          }
-        />
-      )}
-
-      {user && loading && <PageLoading label={t('loading.loadingMembers')} />}
-
-      {user && !loading && members.length > 0 && (
-        <div className="grid grid-cols-2 gap-3">
-          <StatChip
-            value={members.length}
-            label={t('governanceMembersView.members')}
-            icon={<UsersIcon size={16} aria-hidden />}
+      <ViewShell
+        title={t('governanceMembersView.memberDirectory')}
+        classes={{
+          root: 'px-0 pt-0',
+          content: 'gap-6',
+        }}
+      >
+        {!user && (
+          <PageEmpty
+            icon="inbox"
+            title={t('empties.signInToViewTheMember')}
+            description={t('empties.useACooperativeMembershipAccountTo')}
+            action={
+              <Button
+                onClick={() => useAuthModalStore.getState().open('login')}
+              >
+                {t('governanceMembersView.signIn')}
+              </Button>
+            }
           />
-          <StatChip
-            value={members.filter((m) => m.isBoard).length}
-            label={t('governanceMembersView.board')}
-            icon={<LandmarkIcon size={16} aria-hidden />}
-          />
-        </div>
-      )}
+        )}
 
-      {user && !loading && (
-        <>
-          <FilterBar
-            searchValue={query}
-            onSearchChange={setQuery}
-            searchLabel={t('governanceMembersView.searchByNameOrUsername')}
-            searchPlaceholder={t(
-              'governanceMembersView.searchByNameOrUsername',
+        {user && loading && <PageLoading label={t('loading.loadingMembers')} />}
+
+        {user && !loading && members.length > 0 && (
+          <div className="grid grid-cols-2 gap-3">
+            <StatChip
+              value={members.length}
+              label={t('governanceMembersView.members')}
+              icon={<UsersIcon size={16} aria-hidden />}
+            />
+            <StatChip
+              value={members.filter((m) => m.isBoard).length}
+              label={t('governanceMembersView.board')}
+              icon={<LandmarkIcon size={16} aria-hidden />}
+            />
+          </div>
+        )}
+
+        {user && !loading && (
+          <>
+            <FilterBar
+              searchValue={query}
+              onSearchChange={setQuery}
+              searchLabel={t('governanceMembersView.searchByNameOrUsername')}
+              searchPlaceholder={t(
+                'governanceMembersView.searchByNameOrUsername',
+              )}
+            />
+            {loadError && members.length > 0 ? (
+              <PageErrorBanner
+                title={t('loadErrors.couldNotRefreshTheMemberDirectory')}
+                description={loadError}
+                onRetry={retry}
+              />
+            ) : null}
+            {loadError && members.length === 0 ? (
+              <PageError
+                title={t('loadErrors.couldNotLoadTheMemberDirectory')}
+                description={loadError}
+                onRetry={retry}
+              />
+            ) : filtered.length === 0 ? (
+              <PageEmpty
+                title={
+                  members.length === 0
+                    ? t(
+                        'governanceMembersViewStates.noMemberDirectoryIsPublished',
+                      )
+                    : t('governanceMembersViewStates.noMembersMatchThisSearch')
+                }
+                action={
+                  members.length > 0 ? (
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={() => setQuery('')}
+                    >
+                      {t('governanceMembersView.clearSearch')}
+                    </Button>
+                  ) : undefined
+                }
+              />
+            ) : (
+              <ul className="border-border divide-border divide-y overflow-hidden rounded-lg border">
+                {filtered.map((member) => {
+                  const row = (
+                    <div className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+                      <div className="min-w-0">
+                        <span className="font-medium">
+                          {member.displayName}
+                        </span>
+                        <span className="text-foreground-secondary ml-2 text-xs">
+                          @{member.username}
+                        </span>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2">
+                        {member.isBoard && (
+                          <Badge variant="pill" color="cyan">
+                            {t('governanceMembersView.board')}
+                          </Badge>
+                        )}
+                        {member.memberNumber != null && (
+                          <span className="text-foreground-secondary text-xs">
+                            #{member.memberNumber}
+                          </span>
+                        )}
+                        {member.memberSince && (
+                          <span className="text-foreground-secondary text-xs">
+                            since {new Date(member.memberSince).getFullYear()}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                  return (
+                    <li key={member.username}>
+                      {member.channelSlug ? (
+                        <Link
+                          to="/channel/$slug"
+                          params={{ slug: member.channelSlug }}
+                          className="hover:bg-background-secondary block"
+                        >
+                          {row}
+                        </Link>
+                      ) : (
+                        row
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
             )}
-          />
-          {loadError && members.length > 0 ? (
-            <PageErrorBanner
-              title={t('loadErrors.couldNotRefreshTheMemberDirectory')}
-              description={loadError}
-              onRetry={retry}
-            />
-          ) : null}
-          {loadError && members.length === 0 ? (
-            <PageError
-              title={t('loadErrors.couldNotLoadTheMemberDirectory')}
-              description={loadError}
-              onRetry={retry}
-            />
-          ) : filtered.length === 0 ? (
-            <PageEmpty
-              title={
-                members.length === 0
-                  ? t(
-                      'governanceMembersViewStates.noMemberDirectoryIsPublished',
-                    )
-                  : t('governanceMembersViewStates.noMembersMatchThisSearch')
-              }
-              action={
-                members.length > 0 ? (
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    onClick={() => setQuery('')}
-                  >
-                    {t('governanceMembersView.clearSearch')}
-                  </Button>
-                ) : undefined
-              }
-            />
-          ) : (
-            <ul className="border-border divide-border divide-y overflow-hidden rounded-lg border">
-              {filtered.map((member) => {
-                const row = (
-                  <div className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
-                    <div className="min-w-0">
-                      <span className="font-medium">{member.displayName}</span>
-                      <span className="text-foreground-secondary ml-2 text-xs">
-                        @{member.username}
-                      </span>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-2">
-                      {member.isBoard && (
-                        <Badge variant="pill" color="cyan">
-                          {t('governanceMembersView.board')}
-                        </Badge>
-                      )}
-                      {member.memberNumber != null && (
-                        <span className="text-foreground-secondary text-xs">
-                          #{member.memberNumber}
-                        </span>
-                      )}
-                      {member.memberSince && (
-                        <span className="text-foreground-secondary text-xs">
-                          since {new Date(member.memberSince).getFullYear()}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                );
-                return (
-                  <li key={member.username}>
-                    {member.channelSlug ? (
-                      <Link
-                        to="/channel/$slug"
-                        params={{ slug: member.channelSlug }}
-                        className="hover:bg-background-secondary block"
-                      >
-                        {row}
-                      </Link>
-                    ) : (
-                      row
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </>
-      )}
-    </ViewShell>
+          </>
+        )}
+      </ViewShell>
+    </div>
   );
 }

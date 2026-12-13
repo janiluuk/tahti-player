@@ -35,6 +35,12 @@ type ImageLightboxProps = {
   onDeleteCurrent?: () => void;
   /** Laid over the bottom of the image, e.g. an event's title and date. */
   overlay?: ReactNode;
+  /** Steps past the ends of `images`, e.g. to the previous / next event;
+   * labels name where each step goes. */
+  step?: {
+    previous?: { label: string; go: () => void } | null;
+    next?: { label: string; go: () => void } | null;
+  };
 };
 
 export const WHEEL_STEP_MS = 300;
@@ -107,6 +113,7 @@ export const ImageLightbox: FC<ImageLightboxProps> = ({
   onClose,
   onDeleteCurrent,
   overlay,
+  step,
 }) => {
   const { t } = useTranslation('web');
   // State, not a ref: the dialog portal mounts the panel after the first
@@ -114,16 +121,22 @@ export const ImageLightbox: FC<ImageLightboxProps> = ({
   const [panel, setPanel] = useState<HTMLDivElement | null>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const image = images[index];
-  const canNavigate = images.length > 1 && Boolean(onIndexChange);
+  const internal = images.length > 1 && Boolean(onIndexChange);
+  const external = !internal && Boolean(step?.previous || step?.next);
+  const canNavigate = internal || external;
 
   const move = (direction: -1 | 1) => {
+    if (external) {
+      (direction < 0 ? step?.previous : step?.next)?.go();
+      return;
+    }
     if (!canNavigate || !onIndexChange) {
       return;
     }
     onIndexChange((index + direction + images.length) % images.length);
   };
 
-  useWheelStep(panel, canNavigate, move);
+  useWheelStep(panel, internal, move);
 
   useEffect(() => {
     panel?.focus();
@@ -138,7 +151,7 @@ export const ImageLightbox: FC<ImageLightboxProps> = ({
       Home: 'first',
       End: 'last',
     }[event.key];
-    if (!target || !onIndexChange) {
+    if (!target || (!onIndexChange && !external)) {
       return;
     }
     event.preventDefault();
@@ -146,7 +159,7 @@ export const ImageLightbox: FC<ImageLightboxProps> = ({
       move(-1);
     } else if (target === 'next') {
       move(1);
-    } else {
+    } else if (onIndexChange) {
       onIndexChange(target === 'first' ? 0 : images.length - 1);
     }
   };
@@ -252,7 +265,38 @@ export const ImageLightbox: FC<ImageLightboxProps> = ({
             </Button>
           </Tooltip>
         </div>
-        {canNavigate ? (
+        {external ? (
+          <>
+            {step?.previous ? (
+              <Tooltip content={step.previous.label} side="right">
+                <Button
+                  size="icon-sm"
+                  variant="secondary"
+                  className="absolute top-1/2 left-3 z-10 -translate-y-1/2"
+                  aria-label={step.previous.label}
+                  data-testid="lightbox-step-previous"
+                  onClick={() => move(-1)}
+                >
+                  <ChevronLeftIcon size={20} aria-hidden />
+                </Button>
+              </Tooltip>
+            ) : null}
+            {step?.next ? (
+              <Tooltip content={step.next.label} side="left">
+                <Button
+                  size="icon-sm"
+                  variant="secondary"
+                  className="absolute top-1/2 right-3 z-10 -translate-y-1/2"
+                  aria-label={step.next.label}
+                  data-testid="lightbox-step-next"
+                  onClick={() => move(1)}
+                >
+                  <ChevronRightIcon size={20} aria-hidden />
+                </Button>
+              </Tooltip>
+            ) : null}
+          </>
+        ) : canNavigate ? (
           <>
             <Tooltip content={t('tooltips.previousImage')} side="right">
               <Button

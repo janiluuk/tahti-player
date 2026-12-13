@@ -33,6 +33,7 @@ import {
   stationNowPlayingSource,
 } from '../content/radioStations';
 import { useStationNowPlaying } from '../hooks/useStationNowPlaying';
+import { RADIO_STATIONS_FILTER_MIN_ITEMS } from '../lib/radioStationsFilter';
 import { useListenerWidgetsStore } from '../stores/listenerWidgetsStore';
 import { usePlayerStore } from '../stores/playerStore';
 
@@ -260,6 +261,7 @@ export function RadioStationView({ stationId }: { stationId: string }) {
           filterPlaceholder: t('listen.filterStations'),
           nothingFound: t('radioStationViewBatch33.noStationsMatch'),
         }}
+        filterMinItems={RADIO_STATIONS_FILTER_MIN_ITEMS}
         renderItem={(item) => {
           const isPlaying =
             currentId === item.id &&

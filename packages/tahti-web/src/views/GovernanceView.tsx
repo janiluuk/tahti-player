@@ -47,6 +47,7 @@ import { AssociationPanel } from '../components/governance/AssociationPanel';
 import { CorrectionsPanel } from '../components/governance/CorrectionsPanel';
 import { CurrentBoardPanel } from '../components/governance/CurrentBoardPanel';
 import { ElectionsPanel } from '../components/governance/ElectionsPanel';
+import { GovernanceAttentionPills } from '../components/governance/GovernanceAttentionPills';
 import { GovernancePanel } from '../components/governance/GovernancePanel';
 import {
   LoadErrorCaption,
@@ -68,6 +69,7 @@ export function GovernanceView() {
   const user = useAuthStore((s) => s.user);
   const isBoard = hasAccountRole(user, 'BOARD');
   const closeSettings = useSettingsModalStore((s) => s.close);
+  const [draftOpen, setDraftOpen] = useState(false);
   const [motions, setMotions] = useState<GovernanceMotion[]>([]);
   const [motionComments, setMotionComments] = useState<
     Record<string, MotionComment[]>
@@ -279,20 +281,11 @@ export function GovernanceView() {
             icon={VoteIcon}
             variant="secondary"
           >
-            <p className="text-sm opacity-90">
-              {t('governanceViewBatch30.openMotionsNeedVote', {
-                count: openMotionsCount,
-              })}
-            </p>
-            <p className="text-xs">
-              {t('governanceViewBatch30.openMotionCount', {
-                count: openMotionsTotal,
-              })}{' '}
-              ·{' '}
-              {t('governanceViewBatch30.topicsNotVotedCount', {
-                count: openTopicsCount,
-              })}
-            </p>
+            <GovernanceAttentionPills
+              needVote={openMotionsCount}
+              openMotions={openMotionsTotal}
+              topicsNotVoted={openTopicsCount}
+            />
             <ButtonLink
               to="/governance"
               onClick={closeSettings}
@@ -624,67 +617,90 @@ export function GovernanceView() {
               </span>
             </Tooltip>
           </div>
-          <form
-            className="flex flex-col gap-2"
-            onSubmit={(event) => {
-              event.preventDefault();
-              setSubmittingDraft(true);
-              const openAt = new Date().toISOString();
-              const closeAt = new Date(
-                Date.now() + 14 * 24 * 60 * 60 * 1000,
-              ).toISOString();
-              void createGovernanceMotion({
-                title: draftTitle.trim(),
-                description: draftDescription.trim(),
-                openAt,
-                closeAt,
-                advisory: true,
-              }).then((result) => {
-                setSubmittingDraft(false);
-                if (!result.ok) {
-                  setActionMsg(result.error);
-                  return;
-                }
-                setDraftTitle('');
-                setDraftDescription('');
-                setActionMsg(t('governanceViewBatch30.draftSubmitted'));
-                reload();
-              });
-            }}
-          >
-            <Input
-              value={draftTitle}
-              onChange={(event) => setDraftTitle(event.target.value)}
-              aria-label={t('governanceViewText.motionTitle')}
-              placeholder={t('governanceViewText.motionTitle')}
-              maxLength={200}
-            />
-            <Textarea
-              submitOnModEnter
-              tone="secondary"
-              value={draftDescription}
-              onChange={(event) => setDraftDescription(event.target.value)}
-              aria-label={t('governanceViewText.explainTheProposal')}
-              placeholder={t('governanceViewText.explainTheProposal')}
-              maxLength={10000}
-              rows={4}
-              className="text-sm"
-            />
+          {!draftOpen ? (
             <Button
               size="sm"
+              variant="secondary"
               className="w-fit"
-              disabled={
-                submittingDraft ||
-                !draftTitle.trim() ||
-                !draftDescription.trim()
-              }
-              type="submit"
+              onClick={() => setDraftOpen(true)}
+              data-testid="governance-draft-open"
             >
-              {submittingDraft
-                ? t('governanceViewStates.submitting')
-                : t('governanceViewStates.submitDraft')}
+              {t('governanceViewText.submitAMotionDraft')}
             </Button>
-          </form>
+          ) : (
+            <form
+              className="flex flex-col gap-2"
+              onSubmit={(event) => {
+                event.preventDefault();
+                setSubmittingDraft(true);
+                const openAt = new Date().toISOString();
+                const closeAt = new Date(
+                  Date.now() + 14 * 24 * 60 * 60 * 1000,
+                ).toISOString();
+                void createGovernanceMotion({
+                  title: draftTitle.trim(),
+                  description: draftDescription.trim(),
+                  openAt,
+                  closeAt,
+                  advisory: true,
+                }).then((result) => {
+                  setSubmittingDraft(false);
+                  if (!result.ok) {
+                    setActionMsg(result.error);
+                    return;
+                  }
+                  setDraftTitle('');
+                  setDraftDescription('');
+                  setDraftOpen(false);
+                  setActionMsg(t('governanceViewBatch30.draftSubmitted'));
+                  reload();
+                });
+              }}
+            >
+              <Input
+                value={draftTitle}
+                onChange={(event) => setDraftTitle(event.target.value)}
+                aria-label={t('governanceViewText.motionTitle')}
+                placeholder={t('governanceViewText.motionTitle')}
+                maxLength={200}
+              />
+              <Textarea
+                submitOnModEnter
+                tone="secondary"
+                value={draftDescription}
+                onChange={(event) => setDraftDescription(event.target.value)}
+                aria-label={t('governanceViewText.explainTheProposal')}
+                placeholder={t('governanceViewText.explainTheProposal')}
+                maxLength={10000}
+                rows={4}
+                className="text-sm"
+              />
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  size="sm"
+                  className="w-fit"
+                  disabled={
+                    submittingDraft ||
+                    !draftTitle.trim() ||
+                    !draftDescription.trim()
+                  }
+                  type="submit"
+                >
+                  {submittingDraft
+                    ? t('governanceViewStates.submitting')
+                    : t('governanceViewStates.submitDraft')}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="text"
+                  className="w-fit"
+                  onClick={() => setDraftOpen(false)}
+                >
+                  {t('actions.cancel')}
+                </Button>
+              </div>
+            </form>
+          )}
         </GovernancePanel>
       )}
 

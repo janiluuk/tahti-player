@@ -71,178 +71,184 @@ export function GovernanceMeetingDetailView({ id }: { id: string }) {
   const agenda = meeting ? parseMeetingAgenda(meeting.agenda) : [];
 
   return (
-    <ViewShell
-      title={meeting?.title ?? t('governanceMeetingDetailViewBatch30.meeting')}
-      classes={{
-        root: 'px-0 pt-0 mx-auto max-w-2xl',
-        content: 'gap-6',
-      }}
-    >
+    <div className="flex w-full flex-col gap-4">
       <PageBackLink to="/governance" label={t('meetingDetail.governance')} />
+      <ViewShell
+        title={
+          meeting?.title ?? t('governanceMeetingDetailViewBatch30.meeting')
+        }
+        classes={{
+          root: 'px-0 pt-0',
+          content: 'gap-6',
+        }}
+      >
+        {!user && (
+          <p className="text-foreground-secondary text-sm">
+            {t('meetingDetail.signInWithACooperative')}
+          </p>
+        )}
 
-      {!user && (
-        <p className="text-foreground-secondary text-sm">
-          {t('meetingDetail.signInWithACooperative')}
-        </p>
-      )}
+        {user && loading && <PageLoading label={t('loading.loadingMeeting')} />}
 
-      {user && loading && <PageLoading label={t('loading.loadingMeeting')} />}
+        {user && !loading && loadError && (
+          <PageError
+            title={t('loadErrors.couldNotLoadThisMeeting')}
+            description={loadError}
+            onRetry={() => setAttempt((n) => n + 1)}
+          />
+        )}
 
-      {user && !loading && loadError && (
-        <PageError
-          title={t('loadErrors.couldNotLoadThisMeeting')}
-          description={loadError}
-          onRetry={() => setAttempt((n) => n + 1)}
-        />
-      )}
+        {user && !loading && notFound && (
+          <p className="text-foreground-secondary text-sm">
+            {t('meetingDetail.meetingNotFound')}
+          </p>
+        )}
 
-      {user && !loading && notFound && (
-        <p className="text-foreground-secondary text-sm">
-          {t('meetingDetail.meetingNotFound')}
-        </p>
-      )}
-
-      {user && !loading && !loadError && meeting && (
-        <>
-          <GovernancePanel title={t('meetingDetail.overview')} icon={UsersIcon}>
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="pill" color="secondary">
-                {meetingTypeLabel(meeting.type, t)}
-              </Badge>
-              <Badge variant="pill" color="blue">
-                {meetingStateLabel(meeting.state, t)}
-              </Badge>
-            </div>
-            <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-              <dt className="text-foreground-secondary">
-                {t('meetingDetail.scheduled')}
-              </dt>
-              <dd>
-                {meeting.scheduledAt
-                  ? new Date(meeting.scheduledAt).toLocaleString(
-                      dateLocaleTag(),
+        {user && !loading && !loadError && meeting && (
+          <>
+            <GovernancePanel
+              title={t('meetingDetail.overview')}
+              icon={UsersIcon}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="pill" color="secondary">
+                  {meetingTypeLabel(meeting.type, t)}
+                </Badge>
+                <Badge variant="pill" color="blue">
+                  {meetingStateLabel(meeting.state, t)}
+                </Badge>
+              </div>
+              <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                <dt className="text-foreground-secondary">
+                  {t('meetingDetail.scheduled')}
+                </dt>
+                <dd>
+                  {meeting.scheduledAt
+                    ? new Date(meeting.scheduledAt).toLocaleString(
+                        dateLocaleTag(),
+                      )
+                    : i18n.t('web:batch57.notListed')}
+                </dd>
+                <dt className="text-foreground-secondary">
+                  {t('meetingDetail.location')}
+                </dt>
+                <dd>
+                  {meeting.location ?? i18n.t('web:batch57.notListed')}
+                  {meeting.remoteUrl && isSafeHref(meeting.remoteUrl) && (
+                    <>
+                      {' · '}
+                      <ExternalLink
+                        href={meeting.remoteUrl}
+                        className="no-underline underline-offset-2 hover:underline"
+                      >
+                        {t('meetingDetail.joinRemotely')}
+                      </ExternalLink>
+                    </>
+                  )}
+                </dd>
+                <dt className="text-foreground-secondary">
+                  {t('meetingDetail.noticePublished')}
+                </dt>
+                <dd>
+                  {meeting.noticeAt ? (
+                    <ListingDate value={meeting.noticeAt} />
+                  ) : (
+                    t('governanceMeetingDetailViewBatch30.notYetPublished')
+                  )}
+                </dd>
+                <dt className="text-foreground-secondary">
+                  {t('meetingDetail.minutes')}
+                </dt>
+                <dd>
+                  {meeting.minutesApprovedAt ? (
+                    <>
+                      {t('meetingDetail.approved')}{' '}
+                      <ListingDate value={meeting.minutesApprovedAt} />
+                    </>
+                  ) : meeting.minutesKey ? (
+                    t(
+                      'governanceMeetingDetailViewBatch30.uploadedPendingApproval',
                     )
-                  : i18n.t('web:batch57.notListed')}
-              </dd>
-              <dt className="text-foreground-secondary">
-                {t('meetingDetail.location')}
-              </dt>
-              <dd>
-                {meeting.location ?? i18n.t('web:batch57.notListed')}
-                {meeting.remoteUrl && isSafeHref(meeting.remoteUrl) && (
-                  <>
-                    {' · '}
-                    <ExternalLink
-                      href={meeting.remoteUrl}
-                      className="no-underline underline-offset-2 hover:underline"
-                    >
-                      {t('meetingDetail.joinRemotely')}
-                    </ExternalLink>
-                  </>
-                )}
-              </dd>
-              <dt className="text-foreground-secondary">
-                {t('meetingDetail.noticePublished')}
-              </dt>
-              <dd>
-                {meeting.noticeAt ? (
-                  <ListingDate value={meeting.noticeAt} />
-                ) : (
-                  t('governanceMeetingDetailViewBatch30.notYetPublished')
-                )}
-              </dd>
-              <dt className="text-foreground-secondary">
-                {t('meetingDetail.minutes')}
-              </dt>
-              <dd>
-                {meeting.minutesApprovedAt ? (
-                  <>
-                    {t('meetingDetail.approved')}{' '}
-                    <ListingDate value={meeting.minutesApprovedAt} />
-                  </>
-                ) : meeting.minutesKey ? (
-                  t(
-                    'governanceMeetingDetailViewBatch30.uploadedPendingApproval',
+                  ) : (
+                    t('governanceMeetingDetailViewBatch30.notYetUploaded')
+                  )}
+                  {meeting.minutesUrl && isSafeHref(meeting.minutesUrl) && (
+                    <>
+                      {' · '}
+                      <ExternalLink
+                        href={meeting.minutesUrl}
+                        className="no-underline underline-offset-2 hover:underline"
+                      >
+                        {t('meetingDetail.download')}
+                      </ExternalLink>
+                    </>
+                  )}
+                </dd>
+              </dl>
+            </GovernancePanel>
+
+            <GovernancePanel
+              title={t('meetingDetail.quorumAttendance')}
+              icon={CalendarCheckIcon}
+            >
+              <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                <dt className="text-foreground-secondary">
+                  {t('meetingDetail.quorum')}
+                </dt>
+                <dd>
+                  {meeting.quorumMet === null
+                    ? t('governanceMeetingDetailViewBatch30.notYetDetermined')
+                    : meeting.quorumMet
+                      ? t('governanceMeetingDetailViewStates.met')
+                      : t('governanceMeetingDetailViewStates.notMet')}
+                  {meeting.quorumRequired !== null &&
+                    ` (${t('governanceMeetingDetailViewBatch30.required', { count: meeting.quorumRequired })})`}
+                </dd>
+                <dt className="text-foreground-secondary">
+                  {t('meetingDetail.present')}
+                </dt>
+                <dd>
+                  {meeting.presentCount}
+                  {meeting.eligibleMemberCount !== null &&
+                    ` ${t('governanceMeetingDetailViewBatch30.ofEligible', { count: meeting.eligibleMemberCount })}`}
+                </dd>
+                <dt className="text-foreground-secondary">
+                  {t('meetingDetail.attendanceRecorded')}
+                </dt>
+                <dd>{meeting.attendanceCount}</dd>
+              </dl>
+            </GovernancePanel>
+
+            <GovernancePanel
+              title={t('meetingDetail.agenda')}
+              icon={ScrollTextIcon}
+            >
+              <MeetingAgendaItems
+                meetingId={meeting.id}
+                fallback={
+                  agenda.length === 0 ? (
+                    <PageEmpty title={t('empties.noAgenda')} />
+                  ) : (
+                    <ul className="flex flex-col gap-3">
+                      {agenda.map((item) => (
+                        <li key={item.title}>
+                          <p className="text-sm font-semibold">{item.title}</p>
+                          {item.description ? (
+                            <p className="text-foreground-secondary mt-1 text-sm">
+                              {item.description}
+                            </p>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
                   )
-                ) : (
-                  t('governanceMeetingDetailViewBatch30.notYetUploaded')
-                )}
-                {meeting.minutesUrl && isSafeHref(meeting.minutesUrl) && (
-                  <>
-                    {' · '}
-                    <ExternalLink
-                      href={meeting.minutesUrl}
-                      className="no-underline underline-offset-2 hover:underline"
-                    >
-                      {t('meetingDetail.download')}
-                    </ExternalLink>
-                  </>
-                )}
-              </dd>
-            </dl>
-          </GovernancePanel>
-
-          <GovernancePanel
-            title={t('meetingDetail.quorumAttendance')}
-            icon={CalendarCheckIcon}
-          >
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-              <dt className="text-foreground-secondary">
-                {t('meetingDetail.quorum')}
-              </dt>
-              <dd>
-                {meeting.quorumMet === null
-                  ? t('governanceMeetingDetailViewBatch30.notYetDetermined')
-                  : meeting.quorumMet
-                    ? t('governanceMeetingDetailViewStates.met')
-                    : t('governanceMeetingDetailViewStates.notMet')}
-                {meeting.quorumRequired !== null &&
-                  ` (${t('governanceMeetingDetailViewBatch30.required', { count: meeting.quorumRequired })})`}
-              </dd>
-              <dt className="text-foreground-secondary">
-                {t('meetingDetail.present')}
-              </dt>
-              <dd>
-                {meeting.presentCount}
-                {meeting.eligibleMemberCount !== null &&
-                  ` ${t('governanceMeetingDetailViewBatch30.ofEligible', { count: meeting.eligibleMemberCount })}`}
-              </dd>
-              <dt className="text-foreground-secondary">
-                {t('meetingDetail.attendanceRecorded')}
-              </dt>
-              <dd>{meeting.attendanceCount}</dd>
-            </dl>
-          </GovernancePanel>
-
-          <GovernancePanel
-            title={t('meetingDetail.agenda')}
-            icon={ScrollTextIcon}
-          >
-            <MeetingAgendaItems
-              meetingId={meeting.id}
-              fallback={
-                agenda.length === 0 ? (
-                  <PageEmpty title={t('empties.noAgenda')} />
-                ) : (
-                  <ul className="flex flex-col gap-3">
-                    {agenda.map((item) => (
-                      <li key={item.title}>
-                        <p className="text-sm font-semibold">{item.title}</p>
-                        {item.description ? (
-                          <p className="text-foreground-secondary mt-1 text-sm">
-                            {item.description}
-                          </p>
-                        ) : null}
-                      </li>
-                    ))}
-                  </ul>
-                )
-              }
-            />
-          </GovernancePanel>
-          <MeetingConflicts meetingId={meeting.id} />
-        </>
-      )}
-    </ViewShell>
+                }
+              />
+            </GovernancePanel>
+            <MeetingConflicts meetingId={meeting.id} />
+          </>
+        )}
+      </ViewShell>
+    </div>
   );
 }

@@ -63,6 +63,7 @@ type MountOptions = {
   labels?: CardsRowLabels;
   defaultLayout?: 'cards' | 'list';
   actions?: ReactNode;
+  filterMinItems?: number;
 };
 
 export const CardsRowWrapper = {
@@ -75,6 +76,7 @@ export const CardsRowWrapper = {
       labels = defaultLabels,
       defaultLayout = 'cards',
       actions,
+      filterMinItems,
     } = options;
 
     return render(
@@ -86,6 +88,7 @@ export const CardsRowWrapper = {
         labels={labels}
         defaultLayout={defaultLayout}
         actions={actions}
+        filterMinItems={filterMinItems}
       />,
     );
   },

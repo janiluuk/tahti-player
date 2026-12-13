@@ -23,6 +23,11 @@ describe('CardsRow', () => {
     expect(screen.getByTestId('cards-row-filter')).toHaveAccessibleName();
   });
 
+  it('hides the filter box until the row reaches filterMinItems', () => {
+    Wrapper.mount({ filterMinItems: 99 });
+    expect(screen.queryByTestId('cards-row-filter')).toBeNull();
+  });
+
   it('renders all card titles when no filter is applied', () => {
     Wrapper.mount();
 

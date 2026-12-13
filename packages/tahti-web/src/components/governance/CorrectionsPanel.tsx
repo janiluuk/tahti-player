@@ -125,6 +125,7 @@ export function CorrectionsPanel() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
 
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -150,57 +151,86 @@ export function CorrectionsPanel() {
       <p className="text-foreground-secondary text-sm">
         {t('correctionsPanel.somethingWrongInYourMember')}
       </p>
-      <form
-        className="flex flex-col gap-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (tooShort) {
-            setError(t('correctionsPanelBatch35.sayWhatIsWrong'));
-            return;
-          }
-          setBusy(true);
-          setError(null);
-          setSent(false);
-          void requestCorrection({ subject, details }).then((result) => {
-            setBusy(false);
-            if (!result.ok) {
-              setError(result.error);
+      {sent ? (
+        <p role="status" className="text-xs">
+          {t('correctionsPanel.sentTheBoardWillAnswer')}
+        </p>
+      ) : null}
+      {!formOpen ? (
+        <Button
+          size="sm"
+          variant="secondary"
+          className="w-fit"
+          onClick={() => {
+            setSent(false);
+            setFormOpen(true);
+          }}
+          data-testid="corrections-open"
+        >
+          {t('correctionsPanel.requestACorrection')}
+        </Button>
+      ) : (
+        <form
+          className="flex flex-col gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (tooShort) {
+              setError(t('correctionsPanelBatch35.sayWhatIsWrong'));
               return;
             }
-            setDetails('');
-            setSent(true);
-            void load();
-          });
-        }}
-      >
-        <Select
-          label={t('correctionsPanel.whatNeedsCorrecting')}
-          value={subject}
-          onValueChange={(value) => setSubject(value as CorrectionSubject)}
-          options={(
-            Object.keys(CORRECTION_SUBJECT_LABEL_KEYS) as CorrectionSubject[]
-          ).map((id) => ({ id, label: t(CORRECTION_SUBJECT_LABEL_KEYS[id]) }))}
-        />
-        <Textarea
-          submitOnModEnter
-          label={t('correctionsPanel.whatIsWrongAndWhat')}
-          rows={3}
-          value={details}
-          maxLength={CORRECTION_DETAILS_MAX}
-          onChange={(e) => setDetails(e.target.value)}
-        />
-        <Button type="submit" size="sm" className="w-fit" disabled={busy}>
-          {busy
-            ? t('correctionsPanelStates.sending')
-            : t('correctionsPanelStates.sendToTheBoard')}
-        </Button>
-        {error ? <InlineError textSize="xs">{error}</InlineError> : null}
-        {sent ? (
-          <p role="status" className="text-xs">
-            {t('correctionsPanel.sentTheBoardWillAnswer')}
-          </p>
-        ) : null}
-      </form>
+            setBusy(true);
+            setError(null);
+            setSent(false);
+            void requestCorrection({ subject, details }).then((result) => {
+              setBusy(false);
+              if (!result.ok) {
+                setError(result.error);
+                return;
+              }
+              setDetails('');
+              setSent(true);
+              setFormOpen(false);
+              void load();
+            });
+          }}
+        >
+          <Select
+            label={t('correctionsPanel.whatNeedsCorrecting')}
+            value={subject}
+            onValueChange={(value) => setSubject(value as CorrectionSubject)}
+            options={(
+              Object.keys(CORRECTION_SUBJECT_LABEL_KEYS) as CorrectionSubject[]
+            ).map((id) => ({
+              id,
+              label: t(CORRECTION_SUBJECT_LABEL_KEYS[id]),
+            }))}
+          />
+          <Textarea
+            submitOnModEnter
+            label={t('correctionsPanel.whatIsWrongAndWhat')}
+            rows={3}
+            value={details}
+            maxLength={CORRECTION_DETAILS_MAX}
+            onChange={(e) => setDetails(e.target.value)}
+          />
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="submit" size="sm" className="w-fit" disabled={busy}>
+              {busy
+                ? t('correctionsPanelStates.sending')
+                : t('correctionsPanelStates.sendToTheBoard')}
+            </Button>
+            <Button
+              size="sm"
+              variant="text"
+              className="w-fit"
+              onClick={() => setFormOpen(false)}
+            >
+              {t('actions.cancel')}
+            </Button>
+          </div>
+          {error ? <InlineError textSize="xs">{error}</InlineError> : null}
+        </form>
+      )}
       {corrections && corrections.length > 0 ? (
         <div className="flex flex-col gap-1">
           <h3 className="text-sm font-semibold">

@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveEventNeighbours, toEventBrowseItems } from './eventBrowseStore';
+import {
+  resolveEventNeighbours,
+  toEventBrowseItems,
+  useEventBrowseStore,
+} from './eventBrowseStore';
 
 const row = [
   { id: 'a', title: 'A' },
@@ -55,5 +59,19 @@ describe('toEventBrowseItems', () => {
       { id: 'x', title: 'X' },
       { id: 'y', title: 'Y' },
     ]);
+  });
+});
+
+describe('viewerEventId', () => {
+  it('follows previous / next while the banner viewer is open', () => {
+    useEventBrowseStore.setState({ viewerEventId: 'a', arrival: null });
+    useEventBrowseStore.getState().arrive('b', 'next');
+    expect(useEventBrowseStore.getState().viewerEventId).toBe('b');
+  });
+
+  it('stays closed when the viewer was closed', () => {
+    useEventBrowseStore.setState({ viewerEventId: null, arrival: null });
+    useEventBrowseStore.getState().arrive('b', 'next');
+    expect(useEventBrowseStore.getState().viewerEventId).toBeNull();
   });
 });

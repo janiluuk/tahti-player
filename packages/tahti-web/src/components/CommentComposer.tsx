@@ -67,7 +67,7 @@ export const CommentComposer = forwardRef<
       <Button
         variant="secondary"
         size="sm"
-        className="self-start"
+        className="gap-2 self-start"
         onClick={() => {
           setOpen(true);
           window.requestAnimationFrame(() => textareaRef.current?.focus());

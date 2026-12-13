@@ -1,12 +1,9 @@
-import { ScrollTextIcon } from 'lucide-react';
-
 import 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
   Badge,
   Box,
-  ButtonLink,
   SectionTitle,
   StatChip,
   ViewShell,
@@ -15,6 +12,7 @@ import {
 import { fetchPublicGovernanceMotions } from '../api/client';
 import type { PublicGovernanceMotion } from '../api/types';
 import { ListingDate } from '../components/ListingDate';
+import { PageBackLink } from '../components/PageBackLink';
 import {
   PageEmpty,
   PageError,
@@ -38,86 +36,85 @@ export function PublicGovernanceHistoryView() {
   const { loading, error: loadError, retry } = snapshot;
 
   return (
-    <ViewShell
-      title={t('publicGovernanceHistoryViewText.governanceHistory')}
-      classes={{ root: 'px-0 pt-0 mx-auto max-w-3xl', content: 'gap-6' }}
-    >
-      <ButtonLink
-        className="w-fit"
+    <div className="flex w-full flex-col gap-4">
+      <PageBackLink
         to="/governance"
-        size="sm"
-        variant="secondary"
+        label={t('governanceMembersView.governance')}
+      />
+      <ViewShell
+        title={t('publicGovernanceHistoryViewText.governanceHistory')}
+        classes={{ root: 'px-0 pt-0', content: 'gap-6' }}
       >
-        <ScrollTextIcon size={14} aria-hidden className="mr-1.5" />
-        {t('publicGovernanceHistoryViewBatch33.backToGovernance')}
-      </ButtonLink>
+        {!loading && motions.length > 0 && (
+          <StatChip
+            value={motions.length}
+            label={t('governancePublic.closedMotions')}
+          />
+        )}
 
-      {!loading && motions.length > 0 && (
-        <StatChip
-          value={motions.length}
-          label={t('governancePublic.closedMotions')}
-        />
-      )}
-
-      {loading ? (
-        <PageLoading label={t('governancePublic.historyLoading')} />
-      ) : loadError && motions.length === 0 ? (
-        <PageError
-          title={t('governancePublic.historyLoadError')}
-          description={loadError}
-          onRetry={() => {
-            retry();
-          }}
-        />
-      ) : motions.length === 0 ? (
-        <PageEmpty title={t('governancePublic.noClosedMotions')} />
-      ) : (
-        <div className="flex flex-col gap-4">
-          {loadError ? (
-            <PageErrorBanner
-              title={t('governancePublic.historyRefreshError')}
-              description={loadError}
-              onRetry={() => {
-                retry();
-              }}
-            />
-          ) : null}
-          {motions.map((motion) => (
-            <Box
-              key={motion.id}
-              variant="tertiary"
-              className="flex flex-col gap-3"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                  <SectionTitle
-                    title={motion.title}
-                    wrap
-                    className="font-display"
-                  />
-                  <p className="text-foreground-secondary mt-1 text-xs">
-                    {t('publicGovernanceHistoryViewBatch33.proposedByClosed', {
-                      name: motion.proposer,
-                    })}{' '}
-                    <ListingDate value={motion.closedAt} />
-                  </p>
+        {loading ? (
+          <PageLoading label={t('governancePublic.historyLoading')} />
+        ) : loadError && motions.length === 0 ? (
+          <PageError
+            title={t('governancePublic.historyLoadError')}
+            description={loadError}
+            onRetry={() => {
+              retry();
+            }}
+          />
+        ) : motions.length === 0 ? (
+          <PageEmpty title={t('governancePublic.noClosedMotions')} />
+        ) : (
+          <div className="flex flex-col gap-4">
+            {loadError ? (
+              <PageErrorBanner
+                title={t('governancePublic.historyRefreshError')}
+                description={loadError}
+                onRetry={() => {
+                  retry();
+                }}
+              />
+            ) : null}
+            {motions.map((motion) => (
+              <Box
+                key={motion.id}
+                variant="tertiary"
+                className="flex flex-col gap-3"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <SectionTitle
+                      title={motion.title}
+                      wrap
+                      className="font-display"
+                    />
+                    <p className="text-foreground-secondary mt-1 text-xs">
+                      {t(
+                        'publicGovernanceHistoryViewBatch33.proposedByClosed',
+                        {
+                          name: motion.proposer,
+                        },
+                      )}{' '}
+                      <ListingDate value={motion.closedAt} />
+                    </p>
+                  </div>
+                  <Badge variant="pill" color="secondary">
+                    {t('governancePublic.closed')}
+                  </Badge>
                 </div>
-                <Badge variant="pill" color="secondary">
-                  {t('governancePublic.closed')}
-                </Badge>
-              </div>
-              <p className="text-sm">{motion.description}</p>
-              <p className="text-foreground-secondary text-xs">
-                {t('publicGovernanceHistoryViewBatch33.voteTally', {
-                  yes: motion.voteFor,
-                  no: motion.voteAgainst,
-                  abstain: motion.voteAbstain,
-                })}
-              </p>
-            </Box>
-          ))}
-        </div>
-      )}
-    </ViewShell>
+                <p className="text-sm">{motion.description}</p>
+                <p className="text-foreground-secondary text-xs">
+                  {t('publicGovernanceHistoryViewBatch33.voteTally', {
+                    yes: motion.voteFor,
+                    no: motion.voteAgainst,
+                    abstain: motion.voteAbstain,
+                  })}
+                </p>
+              </Box>
+            ))}
+          </div>
+        )}
+      </ViewShell>
+    </div>
   );
 }

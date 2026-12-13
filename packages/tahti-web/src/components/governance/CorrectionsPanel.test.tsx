@@ -48,6 +48,7 @@ describe('CorrectionsPanel', () => {
       .spyOn(corrections, 'requestCorrection')
       .mockResolvedValue({ ok: true, data: answered });
     render(<CorrectionsPanel />);
+    fireEvent.click(screen.getByTestId('corrections-open'));
     fireEvent.change(
       screen.getByLabelText('What is wrong, and what should it be?'),
       { target: { value: 'My member number is 12, not 21.' } },
@@ -68,6 +69,7 @@ describe('CorrectionsPanel', () => {
     });
     const send = vi.spyOn(corrections, 'requestCorrection');
     render(<CorrectionsPanel />);
+    fireEvent.click(screen.getByTestId('corrections-open'));
     fireEvent.change(
       screen.getByLabelText('What is wrong, and what should it be?'),
       { target: { value: 'wrong' } },
@@ -89,6 +91,7 @@ describe('CorrectionsPanel', () => {
       error: 'You already have 5 correction requests waiting for an answer',
     });
     render(<CorrectionsPanel />);
+    fireEvent.click(screen.getByTestId('corrections-open'));
     fireEvent.change(
       screen.getByLabelText('What is wrong, and what should it be?'),
       { target: { value: 'Another thing that is wrong.' } },

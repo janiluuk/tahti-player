@@ -20,6 +20,7 @@ import {
   backButtonCornerClassName,
   BackButtonLink,
   Button,
+  ButtonLink,
   EditIconButton,
   OverflowMenu,
   SaveButton,
@@ -214,6 +215,18 @@ export function StudioReleaseDetailView({ id }: { id: string }) {
               <PageEmpty
                 headingLevel={1}
                 title={t('studio:studioReleaseDetail.notFound')}
+                description={t(
+                  'studio:studioReleaseDetail.notFoundDescription',
+                )}
+                action={
+                  <ButtonLink
+                    to="/studio/releases"
+                    size="sm"
+                    variant="secondary"
+                  >
+                    {t('studio:studioReleaseDetail.backToReleases')}
+                  </ButtonLink>
+                }
               />
             ) : (
               <PageLoading label={t('settingsBody.loading')} />

@@ -48,15 +48,15 @@ test('anonymous: queues a track from an artist page without signing in', async (
   await expect(row.getByRole('button', { name: /^In queue/ })).toBeDisabled();
 });
 
-test('listener: filters radio stations on Radio', async ({ page }) => {
+test('listener: a short station list on Radio has no filter box', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await signInAsListener(page);
   await page.goto('/radio');
   await acknowledgeGuidelines(page);
-  const filter = page.getByPlaceholder(/Filter stations/).first();
-  await filter.fill('helsinki');
   await expect(page.getByText('Radio Helsinki').first()).toBeVisible();
-  await expect(page.getByText('YleX')).toHaveCount(0);
+  await expect(page.getByPlaceholder(/Filter stations/)).toHaveCount(0);
 });
 
 test('listener: the public schedule pages between weeks', async ({ page }) => {

@@ -42,7 +42,7 @@ export const ClosedMotions: Story = {
     await expect(canvas.getByText('Closed motions')).toBeVisible();
     await expect(canvas.getByText('YES 10 · NO 1 · ABSTAIN 1')).toBeVisible();
     await expect(
-      canvas.getByRole('link', { name: '← Governance' }),
+      canvas.getByRole('link', { name: 'Governance' }),
     ).toHaveAttribute('href', '/governance');
   },
 };
