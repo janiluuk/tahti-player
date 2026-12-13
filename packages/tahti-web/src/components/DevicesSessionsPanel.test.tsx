@@ -19,7 +19,8 @@ async function renderPanel() {
     data: [
       {
         id: 'here',
-        deviceLabel: 'Firefox on Linux',
+        deviceLabel:
+          'Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0',
         createdAt: '2026-10-01T00:00:00.000Z',
         lastUsedAt: null,
         current: true,
@@ -61,6 +62,13 @@ describe('DevicesSessionsPanel', () => {
     expect(screen.getByText('3 hours ago').getAttribute('datetime')).toBe(
       '2026-10-02T09:00:00.000Z',
     );
+  });
+
+  it('names browsers instead of showing their user agent', async () => {
+    await renderPanel();
+    const name = screen.getByText('Firefox on Linux');
+    expect(name.getAttribute('title')).toContain('Gecko/20100101');
+    expect(screen.getByText('Safari on iPhone')).toBeTruthy();
   });
 
   it('says where each device signed in from when the server knows', async () => {

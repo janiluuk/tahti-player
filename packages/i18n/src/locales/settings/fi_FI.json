@@ -445,6 +445,8 @@
       "devicesRefreshError": "Laitteita ei voitu päivittää",
       "devicesIntro": "Jokainen kirjautuminen säilyttää oman istuntonsa. Kirjautuminen muualla ei enää kirjaa sinua ulos täältä. Lähetämme sähköpostia, kun laite jota et ole käyttänyt aiemmin kirjautuu sisään.",
       "unknownDevice": "Tuntematon laite",
+      "browserOnSystem": "{{browser}}, {{os}}",
+      "commandLineDevice": "Komentorivi tai skripti",
       "thisDevice": "Tämä laite",
       "signedIn": "Kirjautunut",
       "lastActive": "Viimeksi aktiivinen",
