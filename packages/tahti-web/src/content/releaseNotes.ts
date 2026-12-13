@@ -155,6 +155,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'The Finish setting up your profile prompt after signing in now appears in your own language instead of English.',
           'Settings → Security → Devices names each sign-in by browser and system, such as Firefox on Linux, instead of a long browser code.',
           'A link to Settings → About opens What’s new straight away instead of landing on Account.',
           'While you wait for your sign-up email, a short guided step lets you pick light or dark and a starter theme, and you see it straight away behind the window.',

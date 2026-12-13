@@ -3,7 +3,6 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
 import {
-  i18n,
   loadChannelNamespace,
   loadSettingsNamespace,
   useTranslation,
@@ -65,6 +64,7 @@ import { ConnectedPlayerBar } from './ConnectedPlayerBar';
 import { ConnectedStatusBar } from './ConnectedStatusBar';
 import { HearthisEmbedHostProvider } from './HearthisEmbedHost';
 import { ListenHeartbeat } from './ListenHeartbeat';
+import { LiveTranslation } from './LiveTranslation';
 import { MobileBottomNav, MobileDrawer } from './MobileChrome';
 import { NotificationToasts } from './NotificationToasts';
 import { OAuthReturnHandler } from './OAuthReturnHandler';
@@ -365,15 +365,15 @@ export function AppShell() {
       return;
     }
     deferOnboardingPrompt(userId);
-    toast(i18n.t('web:batch52.finishProfile'), {
-      description: t('appShell.aFewQuickStepsTo'),
+    toast(<LiveTranslation i18nKey="batch52.finishProfile" />, {
+      description: <LiveTranslation i18nKey="appShell.aFewQuickStepsTo" />,
       duration: 8_000,
       action: {
-        label: t('appShell.setUpProfile'),
+        label: <LiveTranslation i18nKey="appShell.setUpProfile" />,
         onClick: () => void navigate({ to: '/onboarding' }),
       },
       cancel: {
-        label: t('appShell.notNow'),
+        label: <LiveTranslation i18nKey="appShell.notNow" />,
         onClick: () => markOnboardingSeen(userId),
       },
     });
