@@ -9253,6 +9253,10 @@
       "signedInAs": "Kirjauduttu käyttäjänä @{{username}}",
       "signedOut": "Kirjauduttu ulos",
       "unhandledRejection": "Käsittelemätön lupausvirhe: {{reason}}"
+    },
+    "radioShows": {
+      "comingUp": "Tulossa Tahti Radiossa",
+      "show": "Ohjelma:"
     }
   },
   "studioEditor": {

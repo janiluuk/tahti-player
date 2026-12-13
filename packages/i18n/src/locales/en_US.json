@@ -9253,6 +9253,10 @@
       "signedInAs": "Signed in as @{{username}}",
       "signedOut": "Signed out",
       "unhandledRejection": "Unhandled rejection: {{reason}}"
+    },
+    "radioShows": {
+      "comingUp": "Coming up on Tahti Radio",
+      "show": "Show:"
     }
   },
   "studioEditor": {

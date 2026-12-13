@@ -3,6 +3,7 @@ import {
   ArrowLeftToLineIcon,
   BanIcon,
   BotIcon,
+  CalendarClockIcon,
   CheckCircle2Icon,
   HistoryIcon,
   ListMusicIcon,
@@ -42,6 +43,7 @@ import {
 } from './adminRadioTabs';
 import { AiDjPanel } from './AiDjPanel';
 import { InternetRadioPresetsPanel } from './InternetRadioPresetsPanel';
+import { RadioShowsPanel } from './RadioShowsPanel';
 import { TahtiRadioPlaylistPanel } from './TahtiRadioPlaylistPanel';
 
 export function AdminRadioView() {
@@ -417,6 +419,12 @@ export function AdminRadioView() {
                       label: t('admin:adminRadioViewMore.playlist'),
                       icon: <ListMusicIcon size={14} aria-hidden />,
                       content: <TahtiRadioPlaylistPanel />,
+                    },
+                    {
+                      id: 'shows',
+                      label: t('admin:radioShows.tab'),
+                      icon: <CalendarClockIcon size={14} aria-hidden />,
+                      content: <RadioShowsPanel />,
                     },
                     {
                       id: 'presets',

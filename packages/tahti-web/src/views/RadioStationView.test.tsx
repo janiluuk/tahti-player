@@ -19,13 +19,26 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAuthStore } from '../stores/authStore';
 import { useListenerWidgetsStore } from '../stores/listenerWidgetsStore';
 import { usePlayerStore } from '../stores/playerStore';
-import { RadioStationView } from './RadioStationView';
+import { RadioStationView, splitStationPlay } from './RadioStationView';
 
 const icy = vi.hoisted(() => ({ title: null as string | null }));
 
 vi.mock('../api/radio-sources', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../api/radio-sources')>()),
   readIcyStreamTitle: async () => icy.title,
+}));
+
+const history = vi.hoisted(() => ({
+  plays: [] as Array<{
+    title: string | null;
+    artist: string | null;
+    playedAt: string;
+  }>,
+}));
+
+vi.mock('../api/radio-shows', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../api/radio-shows')>()),
+  fetchStationHistory: async () => history.plays,
 }));
 
 async function renderStation(stationId: string) {
@@ -255,5 +268,36 @@ describe('RadioStationView', () => {
       screen.getByRole('button', { name: 'Next station: Jouluradio' }),
     );
     expect(router.state.location.pathname).toBe('/radio/station/jouluradio');
+  });
+
+  it('lists what the station played lately, from the API', async () => {
+    history.plays = [
+      {
+        title: 'CADIA',
+        artist: 'Bloc Party — Helicopter',
+        playedAt: new Date().toISOString(),
+      },
+    ];
+    await renderStation('radio-helsinki');
+    const section = await screen.findByTestId('station-just-played');
+    expect(section).toHaveTextContent('Helicopter');
+    expect(section).toHaveTextContent('Bloc Party');
+    history.plays = [];
+  });
+
+  it('splits a programme page play into song and artist', () => {
+    expect(
+      splitStationPlay({
+        title: 'CADIA',
+        artist: 'Mew — Comforting Sounds',
+        playedAt: '',
+      }),
+    ).toEqual({ title: 'Comforting Sounds', artistName: 'Mew' });
+    expect(
+      splitStationPlay({ title: 'CADIA', artist: null, playedAt: '' }),
+    ).toEqual({
+      title: 'CADIA',
+      artistName: '',
+    });
   });
 });

@@ -681,6 +681,13 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
           'Tukipyynnöissä näkyy koko aihe, ja sen alla Odottaa vastausta ja Avoin. Tuodussa tapahtumassa Piilota ilmoitus on pieni kuvake Jaa-painikkeen vieressä.',
         ],
       },
+      {
+        heading: 'Radio-ohjelmat',
+        body: [
+          'Ylläpito → Radio → Ohjelmat luo Tahti Radion nimettyjä ohjelmia. Anna ohjelmalle nimi, valitse kappaleet Tahti Radion soittolistalta, lisää tyylilajit täyttämään aika ja aseta viikoittaiset lähetysajat (Helsingin aikaa). Toisen ohjelman kanssa päällekkäiset ajat hylätään.',
+          'Ohjelman aikana lähetys soittaa ensin sen kappaleet ja sitten sen tyylilajien julkisia kappaleita. Vaihto tapahtuu muutaman minuutin kuluessa alkamisajasta. Muulloin soi tavallinen soittolista.',
+        ],
+      },
     ],
   },
   'disco-widgets': {
@@ -858,6 +865,8 @@ export const HELP_ARTICLES_FI: Record<string, HelpArticleTranslation> = {
           'Radio on Kuuntelun yläosassa (/radio avaa sen): Tahti Radio -soitin on ympärivuorokautinen yhteisöradio, jonka välilehdet ovat Seuraavaksi, Ohjelmat, Juuri soitettu ja Esillä. Muut asemat ovat Asemat-rivissä, ja Lisää asema lisää uuden.',
           'Asemat, jotka kertovat sen, näyttävät soivan kappaleen ja artistin, ääkköset ja heittomerkit kunnossa. Tahti Radion kierrossa on artistien kappaleita ja rojaltivapaita instrumentaaleja, joten se toistaa harvoin.',
           'Ohjelmasivulla näkyy, mikä on nyt ilmassa, tulevat jaksot ja menneet jaksot. Muut asemat aukeavat Radion asemalistasta.',
+          'Tahti Radiossa on nimettyjä ohjelmia: ohjelman aikana sen nimi näkyy nyt soivan vieressä, ja Ohjelmat-välilehti sekä Tahti Radion asemasivu kertovat, mitä on tulossa ja milloin.',
+          'Aseman sivulla näkyy, mitä asema on soittanut viimeisen viikon aikana, niillä asemilla joiden soittolistaa Tahti osaa lukea, vaikka et olisi ollut kuuntelemassa.',
         ],
       },
       {
