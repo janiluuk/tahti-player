@@ -7,8 +7,44 @@ export type AudioCoreGraph = {
 let engine: AudioCoreGraph | null = null;
 let externalAnalyser: AnalyserNode | null = null;
 let externalCtx: AudioContext | null = null;
-/** Gain on `externalCtx` so liveMixer/getMasterGain never cross contexts. */
 let externalMasterGain: GainNode | null = null;
+let externalPlaybackActive = false;
+let analyserVersion = 0;
+const analyserListeners = new Set<() => void>();
+
+function notifyAnalyserChange(): void {
+  analyserVersion += 1;
+  for (const listener of analyserListeners) {
+    listener();
+  }
+}
+
+export function getAnalyserVersion(): number {
+  return analyserVersion;
+}
+
+export function subscribeAnalyserChange(listener: () => void): () => void {
+  analyserListeners.add(listener);
+  return () => {
+    analyserListeners.delete(listener);
+  };
+}
+
+export function hasExternalAnalyser(): boolean {
+  return externalAnalyser !== null;
+}
+
+export function setExternalPlaybackActive(active: boolean): void {
+  if (externalPlaybackActive === active) {
+    return;
+  }
+  externalPlaybackActive = active;
+  notifyAnalyserChange();
+}
+
+export function isExternalPlaybackActive(): boolean {
+  return externalPlaybackActive;
+}
 
 function createGraph(): AudioCoreGraph {
   const Ctx =
@@ -78,15 +114,24 @@ export function setExternalAnalyser(
   analyser: AnalyserNode | null,
   ctx?: AudioContext | null,
 ): void {
+  const nextCtx = ctx ?? (analyser?.context as AudioContext | null) ?? null;
+  if (externalAnalyser === analyser && externalCtx === nextCtx) {
+    return;
+  }
   externalAnalyser = analyser;
-  externalCtx = ctx ?? (analyser?.context as AudioContext | null) ?? null;
+  externalCtx = nextCtx;
   externalMasterGain = null;
+  notifyAnalyserChange();
 }
 
 export function clearExternalAnalyser(): void {
+  if (externalAnalyser === null && externalCtx === null) {
+    return;
+  }
   externalAnalyser = null;
   externalCtx = null;
   externalMasterGain = null;
+  notifyAnalyserChange();
 }
 
 /** Prefer the isolated editor/engine graph (e.g. Studio Pro multitrack). */

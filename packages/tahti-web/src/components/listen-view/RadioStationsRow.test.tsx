@@ -14,11 +14,23 @@ const radio = vi.hoisted(() => ({
   lookupStationByUrl: vi.fn(),
   testRadioStream: vi.fn(),
 }));
+const radioPublic = vi.hoisted(() => ({
+  fetchRadioStation: vi.fn(),
+}));
 
 vi.mock('../../api/radio-sources', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../api/radio-sources')>()),
   ...radio,
 }));
+vi.mock('../../api/radio-public', async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import('../../api/radio-public')>();
+  return {
+    ...actual,
+    fetchRadioStation: (...args: Parameters<typeof actual.fetchRadioStation>) =>
+      radioPublic.fetchRadioStation(...args),
+  };
+});
 
 const ylexPreset: EnabledInternetRadioPreset = {
   id: 'preset-ylex',
@@ -53,6 +65,12 @@ function renderRow(presets: Parameters<typeof RadioStationsRow>[0]['presets']) {
 
 describe('RadioStationsRow', () => {
   beforeEach(() => {
+    radioPublic.fetchRadioStation.mockReset();
+    radioPublic.fetchRadioStation.mockResolvedValue({
+      data: null,
+      playable: null,
+      meta: { source: 'mock' },
+    });
     useListenerWidgetsStore.setState({
       savedBrowserStations: [],
       enabledStationIds: [...DEFAULT_ENABLED_STATION_IDS],
@@ -157,5 +175,32 @@ describe('RadioStationsRow', () => {
         useListenerWidgetsStore.getState().savedBrowserStations,
       ).toHaveLength(0),
     );
+  });
+
+  it('shows the active Tahti Radio show name on the station card', async () => {
+    radioPublic.fetchRadioStation.mockResolvedValue({
+      data: {
+        nowPlayingShow: {
+          id: 'show-1',
+          name: 'Night Ambient',
+          description: null,
+          coverUrl: null,
+          endsAt: '2026-12-13T22:00:00Z',
+        },
+      },
+      playable: {
+        id: 'radio:tahti-radio',
+        kind: 'radio',
+        title: 'Tahti Radio LIVE',
+        artist: 'Tahti Radio',
+        streamUrl: 'https://radio.example/tahti.m3u8',
+        protocol: 'hls',
+        channelSlug: 'tahti-radio',
+      },
+      meta: { source: 'api' },
+    });
+
+    await renderRow({ data: [ylexPreset], status: 'ready' });
+    expect(await screen.findByText('Night Ambient')).toBeInTheDocument();
   });
 });

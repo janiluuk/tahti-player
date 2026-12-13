@@ -13,8 +13,10 @@ Done in Next 51o (0.0.609, tahti-org#1247 + this PR):
 - Web: Admin → Radio → Shows tab (`RadioShowsPanel`), show name in the radio now-playing overlay and on Tahti Radio's station page, Coming up (`RadioComingUpShows`) on the radio Shows tab and the Tahti Radio station page.
 - Internet stations: `InternetRadioPlay` history recorded by the now-playing route and worker; station pages list the last week (`useStationHistory`), local session history as fallback.
 
+Done in Next 100h (0.0.613):
+- Active Tahti Radio show name now appears in the player bar (desktop & mobile/mini bar), FullScreenPlayer, MediaSession, browser tab title (`usePlayerStationNowPlaying`), and the Listen radio row (`RadioStationsRow`).
+
 Left:
 - [ ] Deploy tahti-org#1247 (migration `20261214090000_radio_show_themes`), then create a first show on beta and check the switch over at slot start (Liquidsoap reload ≤5 min + 10-minute cache tick).
-- [ ] Show name in the player bar, Listen radio row and mini player (today: radio overlay + station page).
 - [ ] Coming up for internet stations from their own programme guides where parseable.
 - [ ] Optional filters beyond genre (sub-genre, tags, BPM range).

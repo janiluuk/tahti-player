@@ -3,6 +3,7 @@ import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { fetchStationNowPlaying } from '../api/radio-now-playing';
+import { fetchRadioShowNowPlaying } from '../api/shows/public-show';
 import { usePlayerStore } from '../stores/playerStore';
 import {
   usePlayerStationNowPlaying,
@@ -12,8 +13,12 @@ import {
 vi.mock('../api/radio-now-playing', () => ({
   fetchStationNowPlaying: vi.fn(),
 }));
+vi.mock('../api/shows/public-show', () => ({
+  fetchRadioShowNowPlaying: vi.fn(),
+}));
 
 const fetchMock = vi.mocked(fetchStationNowPlaying);
+const fetchTahtiMock = vi.mocked(fetchRadioShowNowPlaying);
 
 const finnradio = {
   id: 'radio-widget:finnradio',
@@ -38,6 +43,12 @@ describe('usePlayerStationNowPlaying', () => {
     vi.useFakeTimers();
     fetchMock.mockReset();
     fetchMock.mockResolvedValue('Usa · Viivi');
+    fetchTahtiMock.mockReset();
+    fetchTahtiMock.mockResolvedValue({
+      data: null,
+      show: null,
+      meta: { source: 'api' },
+    });
     setVisibility('visible');
     usePlayerStore.setState({ status: 'playing' });
   });
@@ -104,6 +115,43 @@ describe('usePlayerStationNowPlaying', () => {
     act(() => setVisibility('hidden'));
     await flush(90_000);
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('includes the active Tahti Radio show name alongside the playing track', async () => {
+    fetchTahtiMock.mockResolvedValue({
+      data: {
+        soundId: 's1',
+        title: 'Midnight Echoes',
+        artistName: 'Northern Lights',
+        artistUsername: 'northern-lights',
+        artworkUrl: null,
+        durationSec: 210,
+        startedAt: '2026-12-13T20:00:00Z',
+      },
+      show: {
+        id: 'show-1',
+        name: 'Night Ambient',
+        description: null,
+        coverUrl: null,
+        endsAt: '2026-12-13T22:00:00Z',
+      },
+      meta: { source: 'api' },
+    });
+    const { result } = renderHook(() =>
+      usePlayerStationNowPlaying({
+        id: 'radio:tahti-radio',
+        kind: 'radio',
+        title: 'Tahti Radio LIVE',
+        artist: 'Tahti Radio',
+        channelSlug: 'tahti-radio',
+      }),
+    );
+    await flush();
+    expect(fetchTahtiMock).toHaveBeenCalledWith('tahti-radio');
+    expect(result.current).toEqual({
+      title: 'Midnight Echoes',
+      artist: 'Northern Lights · Night Ambient',
+    });
   });
 });
 

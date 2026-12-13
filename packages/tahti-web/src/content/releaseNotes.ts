@@ -40,12 +40,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.612',
+    version: '0.0.613',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Visualizers now react immediately when internet radio stations like Jouluradio start playing, and keep gently moving even on browsers or streams that cannot share live audio levels.',
+          'The active Tahti Radio show name now appears in the player bar, mini player, full-screen player, browser tab and Listen Stations row so you always know what programme is on.',
           'Tracks whose audio file is missing no longer stall retrying the same signed link: the player reports them right away, skips past them across Tahti Radio playlists and Just played, and falls back to radio when nothing else is queued.',
           'Tahti Radio now runs named shows: the show on air is named beside now playing, and the radio page and Tahti Radio’s station page list what’s coming up and when.',
           'Station pages list what the station played over the last week, even if you weren’t listening, for every station whose playlist Tahti can read.',

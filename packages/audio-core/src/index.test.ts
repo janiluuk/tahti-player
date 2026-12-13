@@ -1,10 +1,17 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
+  clearExternalAnalyser,
+  getAnalyser,
+  getAnalyserVersion,
   getEngineCtx,
   getMasterGain,
+  hasExternalAnalyser,
+  isExternalPlaybackActive,
   preferInternalEngine,
   setExternalAnalyser,
+  setExternalPlaybackActive,
+  subscribeAnalyserChange,
 } from './index';
 
 function AudioContextCtor(): typeof AudioContext | null {
@@ -17,6 +24,7 @@ function AudioContextCtor(): typeof AudioContext | null {
 
 describe('audio-core', () => {
   afterEach(() => {
+    setExternalPlaybackActive(false);
     preferInternalEngine();
   });
 
@@ -52,5 +60,36 @@ describe('audio-core', () => {
     expect(internal).not.toBe(external);
     expect(getMasterGain().context).toBe(internal);
     void external.close();
+  });
+
+  it('notifies subscribers when the external analyser or playback status changes', () => {
+    const listener = vi.fn();
+    const unsubscribe = subscribeAnalyserChange(listener);
+    const startVersion = getAnalyserVersion();
+    const fakeAnalyser = {
+      context: { sampleRate: 48000 },
+      fftSize: 256,
+    } as unknown as AnalyserNode;
+
+    expect(hasExternalAnalyser()).toBe(false);
+    expect(isExternalPlaybackActive()).toBe(false);
+
+    setExternalAnalyser(fakeAnalyser, fakeAnalyser.context as AudioContext);
+    expect(hasExternalAnalyser()).toBe(true);
+    expect(getAnalyser()).toBe(fakeAnalyser);
+    expect(getAnalyserVersion()).toBe(startVersion + 1);
+    expect(listener).toHaveBeenCalledTimes(1);
+
+    setExternalPlaybackActive(true);
+    expect(isExternalPlaybackActive()).toBe(true);
+    expect(listener).toHaveBeenCalledTimes(2);
+
+    clearExternalAnalyser();
+    expect(hasExternalAnalyser()).toBe(false);
+    expect(listener).toHaveBeenCalledTimes(3);
+
+    unsubscribe();
+    setExternalPlaybackActive(false);
+    expect(listener).toHaveBeenCalledTimes(3);
   });
 });

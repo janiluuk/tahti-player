@@ -1,6 +1,17 @@
-import { lazy, Suspense, useId, useState, type ReactNode } from 'react';
+import {
+  lazy,
+  Suspense,
+  useId,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 
-import { getMasterGain } from '@tahti-player/audio-core';
+import {
+  getAnalyser,
+  getAnalyserVersion,
+  subscribeAnalyserChange,
+} from '@tahti-player/audio-core';
 import { CenteredLoader, cn, Select } from '@tahti-player/ui';
 
 import type { AdvancedMode } from './advanced/AdvancedVisualizer';
@@ -54,7 +65,12 @@ export function VisualizerHost({
     onModeChange?.(m);
   };
   const selectId = useId();
-  const node = audioNode ?? getMasterGain();
+  useSyncExternalStore(
+    subscribeAnalyserChange,
+    getAnalyserVersion,
+    getAnalyserVersion,
+  );
+  const node = audioNode ?? getAnalyser();
 
   return (
     <div

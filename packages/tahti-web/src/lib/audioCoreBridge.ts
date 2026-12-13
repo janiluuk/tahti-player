@@ -1,6 +1,7 @@
 import {
   clearExternalAnalyser,
   setExternalAnalyser,
+  setExternalPlaybackActive,
 } from '@tahti-player/audio-core';
 
 import { usePlayerStore } from '../stores/playerStore';
@@ -12,17 +13,25 @@ export function ensureAudioCoreBridge(): void {
     return;
   }
   subscribed = true;
-  const sync = (analyser: AnalyserNode | null) => {
+  const syncAnalyser = (analyser: AnalyserNode | null) => {
     if (analyser) {
       setExternalAnalyser(analyser, analyser.context as AudioContext);
     } else {
       clearExternalAnalyser();
     }
   };
-  sync(usePlayerStore.getState().analyser);
+  const syncStatus = (status: string) => {
+    setExternalPlaybackActive(status === 'playing' || status === 'loading');
+  };
+  const initial = usePlayerStore.getState();
+  syncAnalyser(initial.analyser);
+  syncStatus(initial.status);
   usePlayerStore.subscribe((state, prev) => {
     if (state.analyser !== prev.analyser) {
-      sync(state.analyser);
+      syncAnalyser(state.analyser);
+    }
+    if (state.status !== prev.status) {
+      syncStatus(state.status);
     }
   });
 }

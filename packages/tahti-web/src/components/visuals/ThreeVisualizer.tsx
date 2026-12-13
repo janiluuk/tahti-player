@@ -148,7 +148,7 @@ export const ThreeVisualizer: FC<ThreeVisualizerProps> = ({
         const elapsed =
           timer.getElapsed() * settings.speed * (scheme.motion ?? 1);
         const level =
-          audioReactive && playing
+          audioReactive && playing && analyser
             ? readAudioLevel(analyser, frequencyData)
             : 0.2 + Math.sin(elapsed * 2.2) * 0.14;
         presetScene.update(elapsed, level * settings.intensity);
