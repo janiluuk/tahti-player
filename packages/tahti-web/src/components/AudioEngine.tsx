@@ -340,11 +340,13 @@ export function AudioEngine() {
     };
     const onPlay = () => ensureGraph();
     audio.addEventListener('play', onPlay);
+    audio.addEventListener('playing', onPlay);
     if (!audio.paused) {
       ensureGraph();
     }
     return () => {
       audio.removeEventListener('play', onPlay);
+      audio.removeEventListener('playing', onPlay);
     };
   }, [setAnalyser, elementGeneration]);
 

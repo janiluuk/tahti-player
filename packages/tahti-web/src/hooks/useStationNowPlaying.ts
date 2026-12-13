@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { TAHTI_RADIO_SLUG } from '../api/playables';
 import { fetchStationNowPlaying } from '../api/radio-now-playing';
+import {
+  fetchRadioShowNowPlaying,
+  type RadioShowNowPlayingTrack,
+} from '../api/shows/public-show';
+import type { RadioShowOnAir } from '../api/types';
 import {
   radioStation,
   radioStationIdForPlayable,
@@ -49,22 +55,40 @@ export function useStationNowPlaying(
 
 type PlayerPlayable = {
   id: string;
+  kind?: string;
   title: string;
   artist: string;
   streamUrl?: string | null;
+  channelSlug?: string;
 };
 
-/** The title and artist lines for a catalog radio station in the player:
- * what the station says is on, with the station's name second. Null when
- * the playable is not a catalog station or nothing is known, so callers
- * keep the playable's own lines. Polls only while the station plays. */
+type TahtiRadioNowPlaying = {
+  track: RadioShowNowPlayingTrack | null;
+  show: RadioShowOnAir | null;
+};
+
+function isTahtiRadioPlayable(
+  playable: PlayerPlayable | null | undefined,
+): boolean {
+  if (!playable || playable.kind === 'sound') {
+    return false;
+  }
+  return (
+    playable.id === `radio:${TAHTI_RADIO_SLUG}` ||
+    playable.channelSlug === TAHTI_RADIO_SLUG
+  );
+}
+
 export function usePlayerStationNowPlaying(
   playable: PlayerPlayable | null | undefined,
 ): { title: string; artist: string } | null {
   const status = usePlayerStore((s) => s.status);
-  const station = playable
-    ? radioStation(radioStationIdForPlayable(playable) ?? '')
-    : undefined;
+  const playingOrLoading = status === 'playing' || status === 'loading';
+  const isTahtiRadio = isTahtiRadioPlayable(playable);
+  const station =
+    playable && !isTahtiRadio
+      ? radioStation(radioStationIdForPlayable(playable) ?? '')
+      : undefined;
   const source = station
     ? stationNowPlayingSource({
         ...station,
@@ -74,8 +98,47 @@ export function usePlayerStationNowPlaying(
   const nowPlaying = useStationNowPlaying(
     source?.programmingUrl,
     source?.streamUrl,
-    status === 'playing' || status === 'loading',
+    playingOrLoading,
   );
+
+  const [tahtiNow, setTahtiNow] = useState<TahtiRadioNowPlaying | null>(null);
+  const refreshTahti = useCallback(async () => {
+    const result = await fetchRadioShowNowPlaying(TAHTI_RADIO_SLUG);
+    setTahtiNow({ track: result.data, show: result.show ?? null });
+  }, []);
+
+  const pollTahti = isTahtiRadio && playingOrLoading;
+  useEffect(() => {
+    if (!isTahtiRadio) {
+      setTahtiNow(null);
+      return;
+    }
+    if (pollTahti) {
+      void refreshTahti();
+    }
+  }, [isTahtiRadio, pollTahti, refreshTahti]);
+
+  usePolling(() => void refreshTahti(), POLL_MS, pollTahti);
+
+  if (isTahtiRadio && playable && tahtiNow) {
+    const { track, show } = tahtiNow;
+    if (track) {
+      return {
+        title: track.title,
+        artist: show?.name
+          ? `${track.artistName} · ${show.name}`
+          : track.artistName,
+      };
+    }
+    if (show?.name) {
+      return {
+        title: playable.title,
+        artist: `${playable.artist} · ${show.name}`,
+      };
+    }
+    return null;
+  }
+
   return station && nowPlaying
     ? { title: nowPlaying, artist: station.name }
     : null;

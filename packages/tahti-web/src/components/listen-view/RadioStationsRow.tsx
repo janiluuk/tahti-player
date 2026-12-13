@@ -130,14 +130,16 @@ export function RadioStationsRow({
   >({});
   const { t } = useTranslation('web');
   const [tahtiRadio, setTahtiRadio] = useState<TahtiPlayable | null>(null);
+  const [tahtiRadioShow, setTahtiRadioShow] = useState<string | null>(null);
   const refreshInFlight = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
     void fetchRadioStation()
-      .then(({ playable }) => {
+      .then(({ data, playable }) => {
         if (!cancelled && playable?.streamUrl) {
           setTahtiRadio(playable);
+          setTahtiRadioShow(data?.nowPlayingShow?.name ?? null);
         }
       })
       .catch(() => undefined);
@@ -248,7 +250,11 @@ export function RadioStationsRow({
   ]);
 
   const nowPlayingFor = (item: RadioRowItem) =>
-    item.kind === 'preset' ? presetNowPlaying[item.preset.id] : undefined;
+    item.kind === 'tahti'
+      ? (tahtiRadioShow ?? undefined)
+      : item.kind === 'preset'
+        ? presetNowPlaying[item.preset.id]
+        : undefined;
 
   const playables = useMemo(
     () =>

@@ -3,6 +3,7 @@ import { mockFixture } from '.././mock-overrides';
 import { apiErrorMeta, isForceMock } from '.././mode';
 import { TAHTI_RADIO_SLUG } from '.././playables';
 import { requestJson } from '.././request-json';
+import type { RadioShowOnAir } from '.././types';
 import { mockBookings, seedEpisodes } from './mock';
 import {
   type PublicRadioShow,
@@ -92,22 +93,30 @@ export type RadioShowNowPlayingTrack = {
  * apps/api/src/routes/radio/index.ts in tahti-org), separate from
  * fetchPublicRadioShow so polling this doesn't re-fetch the whole
  * past/upcoming episode list every tick. */
-export async function fetchRadioShowNowPlaying(
-  channelSlug: string,
-): Promise<{ data: RadioShowNowPlayingTrack | null; meta: FetchMeta }> {
+export async function fetchRadioShowNowPlaying(channelSlug: string): Promise<{
+  data: RadioShowNowPlayingTrack | null;
+  show?: RadioShowOnAir | null;
+  meta: FetchMeta;
+}> {
   if (isForceMock()) {
     return {
       data: mockFixture('radioShowNowPlaying', null, channelSlug),
+      show: null,
       meta: { source: 'mock', reason: 'VITE_FORCE_MOCK' },
     };
   }
   try {
     const { data } = await requestJson<{
       track: RadioShowNowPlayingTrack | null;
+      show?: RadioShowOnAir | null;
     }>(`/api/v1/radio/show/${encodeURIComponent(channelSlug)}/now-playing`);
-    return { data: data.track, meta: { source: 'api' } };
+    return {
+      data: data.track,
+      show: data.show ?? null,
+      meta: { source: 'api' },
+    };
   } catch (err) {
-    return { data: null, meta: apiErrorMeta(err) };
+    return { data: null, show: null, meta: apiErrorMeta(err) };
   }
 }
 

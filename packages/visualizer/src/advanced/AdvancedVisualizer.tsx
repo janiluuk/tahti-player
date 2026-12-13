@@ -4,6 +4,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   getAnalyser,
   getEngineCtx,
+  hasExternalAnalyser,
+  isExternalPlaybackActive,
   samplePeakAndRMS,
 } from '@tahti-player/audio-core';
 
@@ -14,6 +16,32 @@ import { QuantumLatticeView } from './QuantumLatticeView';
 export type { AdvancedMode };
 
 const OVERLAY_RESERVE_HEIGHT = 18;
+
+function fillSyntheticPlaybackFreq(buf: Uint8Array, nowMs: number): void {
+  const t = nowMs / 1000;
+  const len = buf.length;
+  for (let i = 0; i < len; i += 1) {
+    const ratio = i / Math.max(1, len);
+    const falloff = Math.pow(1 - ratio, 1.35);
+    const slow = 0.5 + 0.5 * Math.sin(t * 1.15 + ratio * 9.5);
+    const mid = 0.5 + 0.5 * Math.sin(t * 2.7 + ratio * 19.0);
+    const pulse = 0.5 + 0.5 * Math.sin(t * 0.65);
+    const v = (0.36 * slow + 0.28 * mid + 0.16 * pulse) * falloff;
+    buf[i] = Math.max(0, Math.min(255, Math.round(v * 175)));
+  }
+}
+
+function fillSyntheticPlaybackTime(buf: Uint8Array, nowMs: number): void {
+  const t = nowMs / 1000;
+  const len = buf.length;
+  const env = 0.22 + 0.14 * Math.sin(t * 1.4);
+  for (let i = 0; i < len; i += 1) {
+    const x = (i / Math.max(1, len)) * Math.PI * 6;
+    const wave =
+      Math.sin(x + t * 5.2) * 0.6 + Math.sin(x * 2.3 - t * 3.1) * 0.4;
+    buf[i] = Math.max(0, Math.min(255, Math.round(128 + wave * env * 127)));
+  }
+}
 
 const formatDb = (db: number): string => {
   if (!Number.isFinite(db)) {
@@ -90,7 +118,6 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
     return () => ro.disconnect();
   }, []);
 
-  // Render loop — reads from the shared engine analyser.
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) {
@@ -100,26 +127,51 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
     if (!ctx2d) {
       return;
     }
-    const analyser = getAnalyser();
-    const engineCtx = getEngineCtx();
+    let analyser = getAnalyser();
+    let engineCtx = getEngineCtx();
     setCtxInfo({ sr: engineCtx.sampleRate, fft: analyser.fftSize });
 
-    const timeBuf = new Uint8Array(analyser.fftSize);
-    const freqBuf = new Uint8Array(analyser.frequencyBinCount);
+    let timeBuf = new Uint8Array(analyser.fftSize);
+    let freqBuf = new Uint8Array(analyser.frequencyBinCount);
     let hudCounter = 0;
+
+    const readFreq = (nowMs: number) => {
+      if (isExternalPlaybackActive() && !hasExternalAnalyser()) {
+        fillSyntheticPlaybackFreq(freqBuf, nowMs);
+        return;
+      }
+      analyser.getByteFrequencyData(freqBuf);
+    };
+
+    const readTime = (nowMs: number) => {
+      if (isExternalPlaybackActive() && !hasExternalAnalyser()) {
+        fillSyntheticPlaybackTime(timeBuf, nowMs);
+        return;
+      }
+      analyser.getByteTimeDomainData(timeBuf);
+    };
 
     const render = () => {
       rafRef.current = requestAnimationFrame(render);
       if (suspended) {
         return;
       }
+      const nextAnalyser = getAnalyser();
+      if (nextAnalyser !== analyser) {
+        analyser = nextAnalyser;
+        engineCtx = getEngineCtx();
+        timeBuf = new Uint8Array(analyser.fftSize);
+        freqBuf = new Uint8Array(analyser.frequencyBinCount);
+        setCtxInfo({ sr: engineCtx.sampleRate, fft: analyser.fftSize });
+      }
+      const nowMs = performance.now();
       const w = canvas.width;
       const h = canvas.height;
 
       ctx2d.clearRect(0, 0, w, h);
 
       if (mode === 'oscilloscope') {
-        analyser.getByteTimeDomainData(timeBuf);
+        readTime(nowMs);
         ctx2d.lineWidth = 1.5;
         ctx2d.strokeStyle = '#8b5cf6';
         ctx2d.shadowBlur = 8;
@@ -139,7 +191,7 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
         ctx2d.stroke();
         ctx2d.shadowBlur = 0;
       } else if (mode === 'spectrum') {
-        analyser.getByteFrequencyData(freqBuf);
+        readFreq(nowMs);
         const usableBins = Math.min(
           freqBuf.length,
           Math.floor(freqBuf.length * 0.6),
@@ -165,7 +217,7 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
           );
         }
       } else if (mode === 'radial') {
-        analyser.getByteFrequencyData(freqBuf);
+        readFreq(nowMs);
         const cx = w / 2;
         const cy = h / 2;
         const baseR = Math.min(w, h) * 0.18;
@@ -193,7 +245,7 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
         ctx2d.stroke();
         ctx2d.shadowBlur = 0;
       } else if (mode === 'mirror') {
-        analyser.getByteFrequencyData(freqBuf);
+        readFreq(nowMs);
         const usableBins = Math.floor(freqBuf.length * 0.6);
         const barCount = Math.min(64, usableBins);
         const barWidth = w / (barCount * 2);
@@ -215,7 +267,7 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
           ctx2d.fillRect(left + 0.5, cy - half, bw, half * 2);
         }
       } else if (mode === 'rings') {
-        analyser.getByteFrequencyData(freqBuf);
+        readFreq(nowMs);
         const cx = w / 2;
         const cy = h / 2;
         const maxR = Math.min(w, h) * 0.46;
@@ -246,7 +298,7 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
         ctx2d.globalAlpha = 1;
         ctx2d.shadowBlur = 0;
       } else if (mode === 'dots') {
-        analyser.getByteFrequencyData(freqBuf);
+        readFreq(nowMs);
         const usableBins = Math.floor(freqBuf.length * 0.6);
         const cols = 40;
         const rows = 18;
@@ -278,7 +330,7 @@ export const AdvancedVisualizer: React.FC<AdvancedVisualizerProps> = ({
           }
         }
       } else if (mode === 'sunburst') {
-        analyser.getByteFrequencyData(freqBuf);
+        readFreq(nowMs);
         const cx = w / 2;
         const cy = h / 2;
         const usableBins = Math.floor(freqBuf.length * 0.6);

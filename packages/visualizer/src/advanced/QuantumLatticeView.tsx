@@ -17,7 +17,11 @@ import {
 } from 'lucide-react';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
-import { getAnalyser } from '@tahti-player/audio-core';
+import {
+  getAnalyser,
+  hasExternalAnalyser,
+  isExternalPlaybackActive,
+} from '@tahti-player/audio-core';
 
 import {
   QUANTUM_GEOMETRY_NAMES,
@@ -35,11 +39,22 @@ const SHAPES: { idx: number; label: string; Icon: typeof Box }[] = [
   { idx: 3, label: 'Cage', Icon: Grid3x3 },
 ];
 
-/** Read the shared analyser into 4 bands the engine consumes. */
 const makeGetLevels = (): (() => QuantumLevels) => {
-  const analyser = getAnalyser();
-  const buf = new Uint8Array(analyser.frequencyBinCount);
+  let analyser = getAnalyser();
+  let buf = new Uint8Array(analyser.frequencyBinCount);
   return () => {
+    if (isExternalPlaybackActive() && !hasExternalAnalyser()) {
+      const t = performance.now() / 1000;
+      const bass = 0.22 + 0.14 * (0.5 + 0.5 * Math.sin(t * 1.4));
+      const mid = 0.18 + 0.12 * (0.5 + 0.5 * Math.sin(t * 2.3 + 1.1));
+      const high = 0.12 + 0.08 * (0.5 + 0.5 * Math.sin(t * 3.1 + 2.4));
+      return { bass, mid, high, volume: (bass + mid + high) / 3 };
+    }
+    const nextAnalyser = getAnalyser();
+    if (nextAnalyser !== analyser) {
+      analyser = nextAnalyser;
+      buf = new Uint8Array(analyser.frequencyBinCount);
+    }
     analyser.getByteFrequencyData(buf);
     let bass = 0,
       mid = 0,
