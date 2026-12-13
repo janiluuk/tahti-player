@@ -127,7 +127,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | blocked | [import-provider-set-to-native-library.md](import-provider-set-to-native-library.md) | Manual desktop run vs real hearthis.at / SoundCloud |
 | partial | [desktop-ui-slowness.md](desktop-ui-slowness.md) | Ambient backdrop cheap path + softer PlayerBar blur (2026-11-19); waiting on the user's scroll check |
 | partial | [frontend-perf-audit-2.md](frontend-perf-audit-2.md) | Initial `/` JS 490.3 KB gzip (budget 510 KB): discover + governance + settings + library locale splits, lazy track menu, light `RadioTrackTable`; left: remaining `web` catalogue split, overlay stack convergence |
-| partial | [tahti-radio-themed-shows.md](tahti-radio-themed-shows.md) | Tahti Radio station page + catalog station history/programme shipped (0.0.607); left: themed shows model/playout/admin + upcoming programmes for every station |
+| partial | [tahti-radio-themed-shows.md](tahti-radio-themed-shows.md) | Station page (0.0.607) and named shows + station history (0.0.611, tahti-org#1247) shipped; left: deploy + beta check, show name in player bar/mini player, internet-station programme guides |
 | partial | [track-release-audit.md](track-release-audit.md) | Audit for release shipped (0.0.604–0.0.605): analysis incl. loudness range + mono, fixes, A/B, apply = new live version, entry from the tracks list; left: real-track check on beta |
 
 ## Fold rule (copy into CLAUDE / chat)

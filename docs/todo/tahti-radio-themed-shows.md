@@ -8,10 +8,13 @@ Done in Next 100c (0.0.607):
 - Dedicated Tahti Radio station page at `/radio/station/tahti-radio` (`TahtiRadioStationView`) with Up next and Just played tables; player bar, Listen radio row, favorites, and recent history route there instead of the channel view.
 - Catalog station pages (`RadioStationView`) now display the current programme line and a Just played table whenever `useInternetRadioSession` returns history (hidden cleanly when empty).
 
+Done in Next 51o (0.0.609, tahti-org#1247 + this PR):
+- Shows model (`RadioShowTheme` + weekly `RadioShowSlot`, Europe/Helsinki), playout of the show's picked tracks then genre tracks during a slot (fallback.m3u + worker cache), `nowPlayingShow` / now-playing `show` (only once a show track plays), `GET /api/v1/radio/shows`, board CRUD.
+- Web: Admin → Radio → Shows tab (`RadioShowsPanel`), show name in the radio now-playing overlay and on Tahti Radio's station page, Coming up (`RadioComingUpShows`) on the radio Shows tab and the Tahti Radio station page.
+- Internet stations: `InternetRadioPlay` history recorded by the now-playing route and worker; station pages list the last week (`useStationHistory`), local session history as fallback.
+
 Left:
-- [ ] Data model (tahti-org): a show theme with a name, a short description, a cover, and a rule for its tracks. The rule is a hand-picked list from the rotation or a filter (genre / sub-genre / tags / BPM range), plus time slots on the weekly clock. Today the rotation is one flat `channel."CuratedRotationItem"` list on the `tahti-radio` channel (22 tracks since 2026-12-13).
-- [ ] Playout: during a slot the stream plays only that theme's tracks; outside slots the general rotation plays.
-- [ ] Now playing: show the theme name (and cover) with the current track wherever Tahti Radio now-playing appears (player bar, Listen radio row, station page, mini player).
-- [ ] Admin: Admin → Radio gets a Shows tab to create themes, assign tracks or filters, and place slots on the week.
-- [ ] Upcoming programmes for every station: Tahti themes from their slots; for internet stations, the source programme guide where one is parseable (some `programmingUrl`s were dropped as broken in 0.0.527). Show "Coming up" on the station page.
-- [ ] What's new line once themed shows ship.
+- [ ] Deploy tahti-org#1247 (migration `20261214090000_radio_show_themes`), then create a first show on beta and check the switch over at slot start (Liquidsoap reload ≤5 min + 10-minute cache tick).
+- [ ] Show name in the player bar, Listen radio row and mini player (today: radio overlay + station page).
+- [ ] Coming up for internet stations from their own programme guides where parseable.
+- [ ] Optional filters beyond genre (sub-genre, tags, BPM range).

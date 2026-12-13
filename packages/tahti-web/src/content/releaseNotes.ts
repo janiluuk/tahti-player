@@ -40,12 +40,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.610',
+    version: '0.0.611',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Tahti Radio now runs named shows: the show on air is named beside now playing, and the radio page and Tahti Radio’s station page list what’s coming up and when.',
+          'Station pages list what the station played over the last week, even if you weren’t listening, for every station whose playlist Tahti can read.',
           'A track that won’t load no longer stops the music: the player skips straight to the next one, and the broken track is taken out of play until it is fixed.',
           'Stations you added without a logo look theirs up in the Radio Browser directory and keep it, so your Stations row fills in with real station art.',
           'Right-click any track row or card across Listen, Discover, Library, channels, releases and playlists to open the track menu right at your pointer.',
@@ -163,6 +165,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'Admin → Radio → Shows lets the board create named Tahti Radio shows from playlist tracks and genres and give each one weekly air times; overlapping times are refused.',
           'Support tickets show their full subject in the list, with Needs reply and Open on the line below, so you can tell tickets apart at a glance.',
           'Storage server tiles stay two across when the page is split in half, so sizes like 182.0 GB no longer break over two lines.',
           'Status, cron runs, support notes and worker events write times as 13.12.2026 11:17, the same date style as the rest of Tahti, instead of the browser’s own format.',

@@ -37,6 +37,7 @@ import {
   radioStationPlayable,
 } from '../../content/radioStations';
 import { usePolling } from '../../hooks/usePolling';
+import { useRadioShows } from '../../hooks/useRadioShows';
 import { hasAccountRole } from '../../lib/accountRoles';
 import { RADIO_STATIONS_FILTER_MIN_ITEMS } from '../../lib/radioStationsFilter';
 import { useAuthStore } from '../../stores/authStore';
@@ -48,6 +49,7 @@ import { RadioRowCard } from '../listen-view/RadioRowCard';
 import { StationUnavailableNotice } from '../StationUnavailableNotice';
 import { OnAirBadge } from '../tahti/OnAirBadge';
 import { TrackInfoDialog, type TrackInfo } from '../TrackInfoDialog';
+import { RadioComingUpShows } from './RadioComingUpShows';
 import { formatRadioAgo } from './RadioJustPlayedPanel';
 import { RadioStationDial } from './RadioStationDial';
 import { RadioTrackTable } from './RadioTrackTable';
@@ -153,6 +155,8 @@ export function TahtiRadioStationView() {
         ? `${nowPlaying.title} — ${t('aiDj.nowPlayingLabel')}`
         : `${nowPlaying.artistName} — ${nowPlaying.title}`
       : null;
+  const radioShows = useRadioShows();
+  const onAirShow = !memberLive ? (station?.nowPlayingShow ?? null) : null;
   const nextItem = !memberLive ? (nextTrack ?? rotation[0] ?? null) : null;
 
   const rotationHead = rotation[0];
@@ -263,6 +267,14 @@ export function TahtiRadioStationView() {
                   {t('radioStation.noNowPlaying')}
                 </p>
               )}
+              {onAirShow ? (
+                <p data-testid="station-on-air-show">
+                  <span className="text-foreground-secondary">
+                    {t('radioShows.show')}{' '}
+                  </span>
+                  <span className="font-semibold">{onAirShow.name}</span>
+                </p>
+              ) : null}
               {nextItem ? (
                 <p className="text-foreground-secondary text-xs">
                   <span className="font-semibold">{t('radio.nextLine')} </span>
@@ -333,6 +345,8 @@ export function TahtiRadioStationView() {
           </div>
         </div>
       </RadioStationDial>
+
+      <RadioComingUpShows airings={radioShows?.upcoming ?? []} />
 
       {!memberLive && upNextRotation.length > 0 ? (
         <section className="flex flex-col gap-3" data-testid="station-up-next">

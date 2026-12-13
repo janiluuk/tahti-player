@@ -19,8 +19,11 @@ export function RadioNowPlayingOverlay({
   current,
   next,
   onCurrentInfo,
+  show = null,
 }: {
   label: string;
+  /** The named show on air (Tahti Radio), shown beside the label. */
+  show?: { name: string; description?: string | null } | null;
   current: RadioOverlayItem | null;
   next: RadioOverlayItem | null;
   onCurrentInfo?: () => void;
@@ -43,6 +46,15 @@ export function RadioNowPlayingOverlay({
               className="bg-accent-green size-2 shrink-0 rounded-full shadow-[0_0_6px_currentColor]"
             />
             {label}
+            {show ? (
+              <span
+                className="truncate rounded-full bg-white/90 px-2 py-0.5 tracking-[0.12em] text-black [text-shadow:none]"
+                title={show.description ?? undefined}
+                data-testid="radio-now-playing-show"
+              >
+                {show.name}
+              </span>
+            ) : null}
           </span>
           <div className="relative">
             {ghostCurrent ? (

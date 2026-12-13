@@ -46,6 +46,7 @@ import {
   PageErrorBanner,
 } from '../components/PageStates';
 import { RadioBookedShowsPanel } from '../components/radio/RadioBookedShowsPanel';
+import { RadioComingUpShows } from '../components/radio/RadioComingUpShows';
 import { RadioFeaturedPanel } from '../components/radio/RadioFeaturedPanel';
 import { RadioStationActions } from '../components/radio/RadioHeroControls';
 import {
@@ -65,6 +66,7 @@ import { OnAirBadge } from '../components/tahti/OnAirBadge';
 import { TrackInfoDialog, type TrackInfo } from '../components/TrackInfoDialog';
 import { useInternetRadioSession } from '../hooks/useInternetRadioSession';
 import { usePolling } from '../hooks/usePolling';
+import { useRadioShows } from '../hooks/useRadioShows';
 import { usePlayerStationNowPlaying } from '../hooks/useStationNowPlaying';
 import { hasAccountRole } from '../lib/accountRoles';
 import { dateLocaleTag } from '../lib/locale';
@@ -256,6 +258,8 @@ export function RadioView() {
       : null;
   const nextRotationTrack = nextTrack ?? rotation[0] ?? null;
   const nextBooking = upcoming[0] ?? null;
+  const radioShows = useRadioShows();
+  const showAirings = radioShows?.upcoming ?? [];
   const overlayCurrent: RadioOverlayItem | null = memberLive
     ? {
         title: memberLive.name,
@@ -440,14 +444,20 @@ export function RadioView() {
       id: 'shows',
       label: t('radio.tabShows'),
       icon: <CalendarDaysIcon size={14} />,
-      count: upcoming.length > 0 ? upcoming.length : undefined,
+      count:
+        upcoming.length + showAirings.length > 0
+          ? upcoming.length + showAirings.length
+          : undefined,
       content: (
-        <RadioBookedShowsPanel
-          bookings={upcoming}
-          error={sectionErrors.upcoming}
-          onRetry={reloadUpcoming}
-          onBook={user ? () => setCalendarOpen(true) : undefined}
-        />
+        <div className="flex flex-col gap-6">
+          <RadioComingUpShows airings={showAirings} />
+          <RadioBookedShowsPanel
+            bookings={upcoming}
+            error={sectionErrors.upcoming}
+            onRetry={reloadUpcoming}
+            onBook={user ? () => setCalendarOpen(true) : undefined}
+          />
+        </div>
       ),
     },
     {
@@ -620,6 +630,11 @@ export function RadioView() {
             }
             info={
               <RadioNowPlayingOverlay
+                show={
+                  !otherCurrent && !memberLive
+                    ? (station?.nowPlayingShow ?? null)
+                    : null
+                }
                 label={
                   otherCurrent
                     ? otherIsStation

@@ -72,4 +72,19 @@ describe('RadioNowPlayingOverlay', () => {
     expect(title).toHaveAttribute('data-marquee', 'fits');
     expect(title.querySelector('.tahti-marquee-track')).toBeNull();
   });
+
+  it('names the show on air beside the label', () => {
+    mockWidths(100, 200);
+    render(
+      <RadioNowPlayingOverlay
+        label="Now playing"
+        current={{ title: 'Slow guitars', subtitle: 'Aino' }}
+        next={null}
+        show={{ name: 'Mitä täällä tapahtuu', description: 'Mellow evening' }}
+      />,
+    );
+    expect(screen.getByTestId('radio-now-playing-show')).toHaveTextContent(
+      'Mitä täällä tapahtuu',
+    );
+  });
 });

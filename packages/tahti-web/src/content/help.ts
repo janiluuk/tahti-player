@@ -738,6 +738,13 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'Support tickets show their full subject, with Needs reply and Open below it. On an imported event, Hide listing is the small icon next to Share.',
         ],
       },
+      {
+        heading: 'Radio shows',
+        body: [
+          'Admin → Radio → Shows creates named Tahti Radio shows. Give a show a name, pick tracks from the Tahti Radio playlist, add genres to fill the time, and set weekly air times (Helsinki time). Times that overlap another show are refused.',
+          'During a show the stream plays its tracks first, then public tracks in its genres. It switches within a few minutes of the start time. Outside show times the normal playlist plays.',
+        ],
+      },
     ],
   },
   {
@@ -926,6 +933,8 @@ export const HELP_ARTICLES: HelpArticle[] = [
           'Radio sits at the top of Listen (/radio opens it): the Tahti Radio player is 24/7 community radio with tabs for Up next, Shows, Just played and Featured. Other stations sit in the Stations row, and Add station adds one.',
           'Stations that share it show the song and artist that is on, with accents and apostrophes intact. Tahti Radio’s rotation is a mix of artists’ tracks and royalty-free instrumentals, so it rarely repeats.',
           'A show page lists what is on air, upcoming episodes, and past episodes. Other stations open from the station list on Radio.',
+          'Tahti Radio runs named shows: during a show the name sits beside now playing, and the Shows tab and Tahti Radio’s station page list what is coming up and when.',
+          'A station page lists what the station played over the last week, for stations whose playlist Tahti can read, even when you were not listening.',
         ],
       },
       {

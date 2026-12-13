@@ -21,6 +21,7 @@ import {
 } from '@tahti-player/ui';
 
 import { TAHTI_RADIO_SLUG } from '../api/playables';
+import type { StationPlay } from '../api/radio-shows';
 import { RadioRowCard } from '../components/listen-view/RadioRowCard';
 import { PageEmpty } from '../components/PageStates';
 import { formatRadioAgo } from '../components/radio/RadioJustPlayedPanel';
@@ -37,10 +38,27 @@ import {
   stationNowPlayingSource,
 } from '../content/radioStations';
 import { useInternetRadioSession } from '../hooks/useInternetRadioSession';
+import { useStationHistory } from '../hooks/useStationHistory';
 import { useStationNowPlaying } from '../hooks/useStationNowPlaying';
 import { RADIO_STATIONS_FILTER_MIN_ITEMS } from '../lib/radioStationsFilter';
 import { useListenerWidgetsStore } from '../stores/listenerWidgetsStore';
 import { usePlayerStore } from '../stores/playerStore';
+
+/** The programme page reports "Artist — Song" in `artist` and the
+ * programme in `title`; a page without track info only has the programme. */
+export function splitStationPlay(play: StationPlay): {
+  title: string;
+  artistName: string;
+} {
+  const track = play.artist?.trim();
+  if (!track) {
+    return { title: play.title ?? '', artistName: '' };
+  }
+  const [artist, ...song] = track.split(' — ');
+  return song.length > 0
+    ? { title: song.join(' — '), artistName: artist ?? '' }
+    : { title: track, artistName: '' };
+}
 
 /** In-app page for one of the curated external stations in
  * `content/radioStations.ts`, instead of sending listeners off to the
@@ -73,6 +91,7 @@ function CatalogRadioStationView({ stationId }: { stationId: string }) {
     nowPlayingSource?.programmingUrl,
     nowPlayingSource?.streamUrl,
   );
+  const serverHistory = useStationHistory(nowPlayingSource?.programmingUrl);
 
   if (!station) {
     return (
@@ -106,6 +125,22 @@ function CatalogRadioStationView({ stationId }: { stationId: string }) {
     }
     play(playable);
   };
+  const historyRows =
+    serverHistory.length > 0
+      ? serverHistory.map((item, index) => ({
+          id: `${station.id}:${item.playedAt}:${index}`,
+          ...splitStationPlay(item),
+          artworkUrl: null,
+          artworkSeed: station.id,
+          annotation: formatRadioAgo(item.playedAt),
+        }))
+      : (session?.history ?? []).map((item) => ({
+          id: item.id,
+          title: item.title,
+          artistName: item.artistName,
+          artworkUrl: item.artworkUrl,
+          annotation: formatRadioAgo(item.playedAt),
+        }));
   const others = RADIO_STATIONS.filter((item) => item.id !== station.id).map(
     (item) => ({ ...item, ...stationOverrides[item.id] }),
   );
@@ -266,21 +301,13 @@ function CatalogRadioStationView({ stationId }: { stationId: string }) {
           </div>
         </div>
       </RadioStationDial>
-      {session && session.history.length > 0 ? (
+      {historyRows.length > 0 ? (
         <section
           className="flex flex-col gap-3"
           data-testid="station-just-played"
         >
           <h2 className="text-base font-bold">{t('radio.tabJustPlayed')}</h2>
-          <RadioTrackTable
-            rows={session.history.map((item) => ({
-              id: item.id,
-              title: item.title,
-              artistName: item.artistName,
-              artworkUrl: item.artworkUrl,
-              annotation: formatRadioAgo(item.playedAt),
-            }))}
-          />
+          <RadioTrackTable rows={historyRows} />
         </section>
       ) : null}
       <CardsRow

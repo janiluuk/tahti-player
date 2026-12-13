@@ -129,12 +129,22 @@ export type PublicChannel = {
   };
   nowPlaying: ChannelNowPlaying | null;
   nowPlayingNext?: ChannelNowPlayingNext | null;
+  /** Tahti Radio: the named show on air, once its tracks are playing. */
+  nowPlayingShow?: RadioShowOnAir | null;
   /** From GET /api/v1/u/:username/profile (with the channel fetch). */
   followerCount?: number | null;
   followingCount?: number | null;
   /** Deduplicated plays across public tracks (tahti-org #1026). */
   publicPlays?: number;
   metrics?: PublicChannelMetrics;
+};
+
+export type RadioShowOnAir = {
+  id: string;
+  name: string;
+  description: string | null;
+  coverUrl: string | null;
+  endsAt: string;
 };
 
 export type RadioNowPlaying = {
