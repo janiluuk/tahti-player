@@ -51,6 +51,7 @@ function fmtDuration(sec: number | null): string {
 export function SelectsTab() {
   const { t } = useTranslation(['web', 'admin']);
   const play = usePlayerStore((s) => s.play);
+  const playFromList = usePlayerStore((s) => s.playFromList);
   const currentId = usePlayerStore((state) => state.currentId);
   const playbackStatus = usePlayerStore((state) => state.status);
   const setPlaybackStatus = usePlayerStore((state) => state.setStatus);
@@ -336,15 +337,35 @@ export function SelectsTab() {
               if (!item.audioUrl) {
                 return;
               }
-              play({
-                id: `sound:${item.soundId}`,
-                kind: 'sound',
-                title: item.title,
-                artist: item.artistName,
-                streamUrl: item.audioUrl,
-                protocol: item.audioUrl.includes('.m3u8') ? 'hls' : 'https',
-                channelSlug: item.channelSlug,
-              });
+              const playableItems = items
+                .filter((entry) => Boolean(entry.audioUrl))
+                .map((entry) => ({
+                  id: `sound:${entry.soundId}`,
+                  kind: 'sound' as const,
+                  title: entry.title,
+                  artist: entry.artistName,
+                  streamUrl: entry.audioUrl!,
+                  protocol: entry.audioUrl!.includes('.m3u8')
+                    ? ('hls' as const)
+                    : ('https' as const),
+                  channelSlug: entry.channelSlug,
+                }));
+              const startIndex = playableItems.findIndex(
+                (entry) => entry.id === `sound:${item.soundId}`,
+              );
+              if (startIndex >= 0) {
+                playFromList(playableItems, startIndex);
+              } else {
+                play({
+                  id: `sound:${item.soundId}`,
+                  kind: 'sound',
+                  title: item.title,
+                  artist: item.artistName,
+                  streamUrl: item.audioUrl,
+                  protocol: item.audioUrl.includes('.m3u8') ? 'hls' : 'https',
+                  channelSlug: item.channelSlug,
+                });
+              }
             }}
             onReorder={(next) => {
               const previous = items;

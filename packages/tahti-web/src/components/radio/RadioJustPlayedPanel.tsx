@@ -24,6 +24,7 @@ export type RadioJustPlayedRowHandlers = {
   playerStatus: string;
   queueIds: ReadonlySet<string>;
   onPlay: (playable: TahtiPlayable) => void;
+  onPlayList?: (playables: TahtiPlayable[], startIndex: number) => void;
   onTogglePause: () => void;
   onQueue: (playable: TahtiPlayable) => void;
   onTrackInfo: (
@@ -59,6 +60,27 @@ export function RadioJustPlayedPanel({
     return <PageEmpty title={t('radio.recentEmpty')} />;
   }
 
+  const rowsWithPlayable = items.map((item) => {
+    const playable: TahtiPlayable | null =
+      item.audioUrl && item.soundId
+        ? {
+            id: `sound:${item.soundId}`,
+            kind: 'sound',
+            title: item.title,
+            artist: item.artistName,
+            coverUrl: item.artworkUrl ?? undefined,
+            peaks: item.peaks ?? null,
+            streamUrl: item.audioUrl,
+            protocol: 'https',
+            channelSlug: item.artistUsername ?? undefined,
+          }
+        : null;
+    return { item, playable };
+  });
+  const playableList = rowsWithPlayable
+    .map((entry) => entry.playable)
+    .filter((entry): entry is TahtiPlayable => entry !== null);
+
   return (
     <div className="flex flex-col gap-3" data-testid="radio-just-played">
       {error ? (
@@ -69,26 +91,13 @@ export function RadioJustPlayedPanel({
         />
       ) : null}
       <RadioTrackTable
-        rows={items.map((item) => {
-          const playable: TahtiPlayable | null =
-            item.audioUrl && item.soundId
-              ? {
-                  id: `sound:${item.soundId}`,
-                  kind: 'sound',
-                  title: item.title,
-                  artist: item.artistName,
-                  coverUrl: item.artworkUrl ?? undefined,
-                  peaks: item.peaks ?? null,
-                  streamUrl: item.audioUrl,
-                  protocol: 'https',
-                  channelSlug: item.artistUsername ?? undefined,
-                }
-              : null;
+        rows={rowsWithPlayable.map(({ item, playable }) => {
           const current = Boolean(
             playable && playable.id === handlers.currentId,
           );
           const playing =
             current && ['playing', 'loading'].includes(handlers.playerStatus);
+          const playIndex = playable ? playableList.indexOf(playable) : -1;
           return {
             ...item,
             artworkSeed: item.soundId ?? item.id,
@@ -96,8 +105,15 @@ export function RadioJustPlayedPanel({
             playing,
             annotation: formatRadioAgo(item.playedAt),
             onPlay: playable
-              ? () =>
-                  current ? handlers.onTogglePause() : handlers.onPlay(playable)
+              ? () => {
+                  if (current) {
+                    handlers.onTogglePause();
+                  } else if (handlers.onPlayList && playIndex >= 0) {
+                    handlers.onPlayList(playableList, playIndex);
+                  } else {
+                    handlers.onPlay(playable);
+                  }
+                }
               : undefined,
             onInfo: () => handlers.onTrackInfo(item, playable),
             onQueue: playable ? () => handlers.onQueue(playable) : undefined,

@@ -99,7 +99,7 @@ export function RadioSubmissionsTab() {
       return;
     }
     play({
-      id: `radio-sub:${result.data.soundId}`,
+      id: `sound:${result.data.soundId}`,
       kind: 'sound',
       title: result.data.title,
       artist: result.data.artistName,

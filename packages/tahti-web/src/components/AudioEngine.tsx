@@ -38,16 +38,17 @@ import { playableFromQueueItem, usePlayerStore } from '../stores/playerStore';
 import { useStationHealthStore } from '../stores/stationHealthStore';
 
 const LISTEN_EVENT_AFTER_SEC = 15;
+const REFRESH_COOLDOWN_MS = 60_000;
 
 const streamsWithoutCors = new Set<string>();
-// A signed URL that failed gets one fresh URL from the API; keyed by the
-// failing URL so a fresh one that fails too is not refreshed in a loop, while
-// the same track can refresh again after its next expiry.
 const refreshedStreamUrls = new Set<string>();
+const refreshedSoundAt = new Map<string, number>();
 
 /** Forgets which stream URLs failed to load with CORS this session. */
 export function clearStreamsWithoutCors() {
   streamsWithoutCors.clear();
+  refreshedStreamUrls.clear();
+  refreshedSoundAt.clear();
 }
 
 /**
@@ -519,8 +520,16 @@ export function AudioEngine() {
       }
       const code = audio.error?.code;
       const soundId = listenSoundId(playable);
-      if (soundId && isSignedStorageUrl(url) && !refreshedStreamUrls.has(url)) {
+      const now = Date.now();
+      const lastRefresh = soundId ? (refreshedSoundAt.get(soundId) ?? 0) : 0;
+      if (
+        soundId &&
+        isSignedStorageUrl(url) &&
+        !refreshedStreamUrls.has(url) &&
+        now - lastRefresh >= REFRESH_COOLDOWN_MS
+      ) {
         refreshedStreamUrls.add(url);
+        refreshedSoundAt.set(soundId, now);
         const resumeAt = audio.currentTime;
         void freshSoundStreamUrl(soundId).then((fresh) => {
           if (disposed) {
@@ -530,6 +539,7 @@ export function AudioEngine() {
             failStream(failureFromMediaError(code));
             return;
           }
+          refreshedStreamUrls.add(fresh);
           const store = usePlayerStore.getState();
           store.setQueueSources({ [playable.id]: fresh });
           if (resumeAt > 1) {
