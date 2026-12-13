@@ -10,6 +10,18 @@ export function numericDate(date: Date): string {
   return `${date.getDate()}.${date.getMonth() + 1}.${date.getFullYear()}`;
 }
 
+/** `d.m.yyyy HH:mm` in 24-hour time, e.g. `3.11.2026 09:05`; empty for an
+ * unparsable value. */
+export function numericDateTime(value: string | number | Date): string {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return '';
+  }
+  const hours = String(date.getHours()).padStart(2, '0');
+  const minutes = String(date.getMinutes()).padStart(2, '0');
+  return `${numericDate(date)} ${hours}:${minutes}`;
+}
+
 /** `numericDate` for an ISO string; empty for an unparsable value. */
 export function numericDay(value: string): string {
   const date = new Date(value);

@@ -19,6 +19,7 @@ import {
 import { StudioPanel } from '../../../components/StudioPanel';
 import { humanizePastDate } from '../../../lib/humanizeDate';
 import { dateLocaleTag } from '../../../lib/locale';
+import { numericDateTime } from '../../../lib/relativeDate';
 
 const EVENT_COLORS: Record<
   AdminWorkerJobEvent['status'],
@@ -114,7 +115,7 @@ function WorkerHistoryDialog({
                 dateTime={event.at}
                 className="text-foreground-secondary text-xs"
               >
-                {new Date(event.at).toLocaleString(dateLocaleTag())}
+                {numericDateTime(event.at)}
               </time>
               {event.errorMessage ? (
                 <code className="text-accent-red-strong text-xs break-words">

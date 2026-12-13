@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest';
 
 import { i18n } from '@tahti-player/i18n';
 
-import { numericDate, numericDay, relativeDate } from './relativeDate';
+import {
+  numericDate,
+  numericDateTime,
+  numericDay,
+  relativeDate,
+} from './relativeDate';
 
 const now = new Date('2026-10-30T12:00:00.000Z');
 
@@ -68,5 +73,20 @@ describe('numericDay', () => {
 
   it('is empty for an unparsable value', () => {
     expect(numericDay('nope')).toBe('');
+  });
+});
+
+describe('numericDateTime', () => {
+  it('writes d.m.yyyy and a padded 24-hour time', () => {
+    expect(numericDateTime(new Date(2026, 10, 3, 9, 5))).toBe(
+      '3.11.2026 09:05',
+    );
+    expect(numericDateTime(new Date(2026, 11, 13, 23, 41).getTime())).toBe(
+      '13.12.2026 23:41',
+    );
+  });
+
+  it('is empty for an unparsable value', () => {
+    expect(numericDateTime('not a date')).toBe('');
   });
 });

@@ -46,10 +46,8 @@ const EMPTY_HOURS = Array.from({ length: 24 }, () => 0);
 const EMPTY_WEEK: TrackInsights['dayOfWeekUsers'] = [0, 0, 0, 0, 0, 0, 0];
 
 function formatListeners(count: number): string {
-  if (count === 1) {
-    return '1 listener';
-  }
   return studioT()('studio:trackInsights30j.listeners', {
+    count,
     n: count.toLocaleString(dateLocaleTag()),
   });
 }

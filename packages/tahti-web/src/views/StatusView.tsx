@@ -15,7 +15,7 @@ import { fetchPlatformStatus } from '../api/client';
 import type { PlatformStatus } from '../api/types';
 import { PageBackLink } from '../components/PageBackLink';
 import { PageError, PageLoading } from '../components/PageStates';
-import { dateLocaleTag } from '../lib/locale';
+import { numericDateTime } from '../lib/relativeDate';
 import { useSnapshotFetch } from '../lib/useSnapshotFetch';
 
 function stateClass(state: string): string {
@@ -100,9 +100,7 @@ export function StatusView() {
             {data.ts && (
               <div>
                 <dt className="text-xs uppercase">{t('statusPage.checked')}</dt>
-                <dd className="text-foreground">
-                  {new Date(data.ts).toLocaleString(dateLocaleTag())}
-                </dd>
+                <dd className="text-foreground">{numericDateTime(data.ts)}</dd>
               </div>
             )}
           </dl>
@@ -171,14 +169,12 @@ export function StatusView() {
         <div>
           <dt className="text-xs uppercase">{t('statusPage.tagged')}</dt>
           <dd className="text-foreground">
-            {new Date(__RELEASE_TAG_DATE__).toLocaleString(dateLocaleTag())}
+            {numericDateTime(__RELEASE_TAG_DATE__)}
           </dd>
         </div>
         <div>
           <dt className="text-xs uppercase">{t('statusPage.deployed')}</dt>
-          <dd className="text-foreground">
-            {new Date(__BUILD_TIME__).toLocaleString(dateLocaleTag())}
-          </dd>
+          <dd className="text-foreground">{numericDateTime(__BUILD_TIME__)}</dd>
         </div>
       </dl>
     </ViewShell>

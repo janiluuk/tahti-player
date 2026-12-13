@@ -3,7 +3,7 @@
 exports[`ListeningClock > (Snapshot) renders a full day of listening data 1`] = `
 <div>
   <div
-    class="flex items-center gap-8"
+    class="flex flex-wrap items-center gap-x-8 gap-y-4"
     data-testid="listening-clock"
   >
     <div

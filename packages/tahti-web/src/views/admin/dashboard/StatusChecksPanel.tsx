@@ -10,6 +10,7 @@ import { PageError, PageLoading } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
 import { humanizePastDate } from '../../../lib/humanizeDate';
 import { dateLocaleTag } from '../../../lib/locale';
+import { numericDateTime } from '../../../lib/relativeDate';
 import { useSnapshotFetch } from '../../../lib/useSnapshotFetch';
 
 export function StatusChecksPanel() {
@@ -102,9 +103,7 @@ export function StatusChecksPanel() {
               >
                 <time
                   dateTime={platform?.ts ?? data.ts}
-                  aria-description={new Date(
-                    platform?.ts ?? data.ts,
-                  ).toLocaleString(dateLocaleTag())}
+                  aria-description={numericDateTime(platform?.ts ?? data.ts)}
                 >
                   {humanizePastDate(platform?.ts ?? data.ts)}
                 </time>

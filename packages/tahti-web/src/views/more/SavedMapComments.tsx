@@ -13,8 +13,8 @@ import {
 import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { ListingDate } from '../../components/ListingDate';
 import { MAP_CASE_GROUPS } from '../../content/mapScreens';
-import { dateLocaleTag } from '../../lib/locale';
 import { downloadMapCommentsCsv } from '../../lib/mapCommentsCsv';
+import { numericDateTime } from '../../lib/relativeDate';
 import { useMapNotesStore, type MapComment } from '../../stores/mapNotesStore';
 
 /** case id -> route/screenshot, so a copied comment can point back at the
@@ -66,18 +66,12 @@ function commentsToPlainText(comments: MapComment[]): string {
         lines.push(`Pack: ${c.pack}`);
       }
       lines.push(`Comment: ${c.text}`);
-      lines.push(
-        `Submitted: ${new Date(c.submittedAt).toLocaleString(dateLocaleTag())}`,
-      );
+      lines.push(`Submitted: ${numericDateTime(c.submittedAt)}`);
       if (c.updatedAt) {
-        lines.push(
-          `Updated: ${new Date(c.updatedAt).toLocaleString(dateLocaleTag())}`,
-        );
+        lines.push(`Updated: ${numericDateTime(c.updatedAt)}`);
       }
       if (c.resolvedAt) {
-        lines.push(
-          `Resolved: ${new Date(c.resolvedAt).toLocaleString(dateLocaleTag())}`,
-        );
+        lines.push(`Resolved: ${numericDateTime(c.resolvedAt)}`);
       }
       return lines.join('\n');
     })

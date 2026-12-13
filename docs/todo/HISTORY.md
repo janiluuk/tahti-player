@@ -7558,3 +7558,9 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 - `/settings/about` opens What's new (`resolveSettingsSectionAlias` in `settingsNav.ts` with the old `language` / `integrations` aliases).
 - `ContentLanguageToggle` no longer shrinks; Help's hero action row wraps, so English / Suomi stays on one line at 390 px.
 - `i18n-fi-parity` verified (0 missing keys); dropped from the next-50r carried list.
+
+## 2026-12-13 — Next 51g: Tahti date style for timestamps, insights clock on phones, admin list fixes
+
+- `numericDateTime` (`lib/relativeDate.ts`, `d.m.yyyy HH:mm`) replaces 17 `new Date(x).toLocaleString(dateLocaleTag())` timestamps (Status, News title, admin dashboard / cron / support / workers, show slots, post preview, saved map comments, track row). Calls with explicit `Intl` options were left alone.
+- ui `ListeningClock` wraps its stats under the dial (phone overflow on Track insights); `formatHour` is 24-hour `HH:00`; `trackInsights30j.listeners` gets `_one` / `_other` (the hard-coded English "1 listener" is gone).
+- Admin Support list: badges on their own line under the subject. Storage server tiles use a container query (`@xl:grid-cols-4`) so the half-width cards stay two across.

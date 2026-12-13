@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.599',
+    version: '0.0.600',
     sections: [
       {
         id: 'listen',
@@ -101,6 +101,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Track insights fit a phone screen: the busiest-hour figures move under the clock instead of running off the edge, the hour reads in 24-hour time like the clock face, and one listener no longer shows in English when you use Finnish.',
           'In Comments & questions, the Question and New labels sit beside the listener’s name instead of printing over it, so every name is readable on a phone.',
           'Add a lineup to your event, with a link for anyone not on Tahti, and Tahti artists named in it get linked to their page.',
           'The setup checklist on Studio home steps aside once your profile and first track are done; Go live is still one tap away at the top.',
@@ -135,6 +136,9 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'Support tickets show their full subject in the list, with Needs reply and Open on the line below, so you can tell tickets apart at a glance.',
+          'Storage server tiles stay two across when the page is split in half, so sizes like 182.0 GB no longer break over two lines.',
+          'Status, cron runs, support notes and worker events write times as 13.12.2026 11:17, the same date style as the rest of Tahti, instead of the browser’s own format.',
           'On an imported event, the board’s Hide listing control is a small icon next to Share, with its explanation behind a help icon.',
           'Admin → Radio → AI DJ turns the DJ on per station, sets how often it talks and in which languages, edits what it is asked to say, and holds every new line for approval. Talk that names a link or a claim not in its facts can only be rejected.',
         ],

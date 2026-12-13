@@ -16,7 +16,7 @@ import type { StudioShowSeries } from '../../../api/shows';
 import { PageEmpty } from '../../../components/PageStates';
 import { ShowImagePicker } from '../../../components/ShowImagePicker';
 import { StudioPanel } from '../../../components/StudioPanel';
-import { dateLocaleTag } from '../../../lib/locale';
+import { numericDateTime } from '../../../lib/relativeDate';
 import { EpisodeSourceIcon, episodeStatusLabel } from '../StudioShowsView';
 import type { ShowDetailState } from './useShowDetail';
 
@@ -229,9 +229,7 @@ export function OverviewTab({
         {nextSlotHint ? (
           <p className="text-sm">
             {t('studio:showOverview.nextSlot')}{' '}
-            <strong>
-              {new Date(nextSlotHint.startAt).toLocaleString(dateLocaleTag())}
-            </strong>
+            <strong>{numericDateTime(nextSlotHint.startAt)}</strong>
           </p>
         ) : (
           <PageEmpty

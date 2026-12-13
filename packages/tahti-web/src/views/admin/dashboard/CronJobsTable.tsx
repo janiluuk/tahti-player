@@ -16,7 +16,7 @@ import {
 import { formatRunDuration, type AdminCronRow } from '../../../api/admin';
 import { StudioPanel } from '../../../components/StudioPanel';
 import { humanizePastDate } from '../../../lib/humanizeDate';
-import { dateLocaleTag } from '../../../lib/locale';
+import { numericDateTime } from '../../../lib/relativeDate';
 import { cronOutcomeColor, cronOutcomeLabel } from '../status/cronOutcome';
 
 const CELL = 'px-2 py-1.5 align-middle whitespace-nowrap first:pl-0 last:pr-0';
@@ -99,7 +99,7 @@ export function CronJobsTable({
               {jobs.map((job) => {
                 const run = job.lastRun;
                 const startedLabel = run
-                  ? new Date(run.startedAt).toLocaleString(dateLocaleTag())
+                  ? numericDateTime(run.startedAt)
                   : null;
                 return (
                   <DataTableRow

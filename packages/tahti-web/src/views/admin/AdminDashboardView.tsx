@@ -32,6 +32,7 @@ import {
 } from '../../components/SectionTabs';
 import { StudioPanel } from '../../components/StudioPanel';
 import { dateLocaleTag } from '../../lib/locale';
+import { numericDateTime } from '../../lib/relativeDate';
 import { useSnapshotFetch } from '../../lib/useSnapshotFetch';
 import {
   ADMIN_DASHBOARD_TABS,
@@ -296,7 +297,7 @@ function ActivityTab({
             >
               <span>{row.action}</span>
               <span className="text-foreground-secondary text-xs">
-                {new Date(row.createdAt).toLocaleString(dateLocaleTag())}
+                {numericDateTime(row.createdAt)}
               </span>
             </li>
           ))}
