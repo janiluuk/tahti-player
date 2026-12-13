@@ -2,7 +2,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { TrackAuditMetrics } from '../../lib/trackAudit';
+import type { TrackAuditMetrics } from '../../../../lib/trackAudit';
 import { TrackAuditDialog } from './TrackAuditDialog';
 import type { TrackAuditState } from './useTrackAudit';
 

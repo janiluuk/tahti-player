@@ -30,7 +30,7 @@ import { PlayerWaveform } from '../../../components/PlayerWaveform';
 import type { SoundEditorState } from './useSoundEditor';
 
 const TrackAuditDialog = lazy(() =>
-  import('../../../components/track-audit/TrackAuditDialog').then((m) => ({
+  import('./audit/TrackAuditDialog').then((m) => ({
     default: m.TrackAuditDialog,
   })),
 );

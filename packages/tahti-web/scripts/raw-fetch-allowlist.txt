@@ -18,7 +18,6 @@ packages/tahti-web/src/api/studio/studio-sounds.ts:611
 packages/tahti-web/src/components/CoverArtGenerator.tsx:67
 packages/tahti-web/src/components/ScreenAtlas.tsx:252
 packages/tahti-web/src/components/channel-clips/ClipEditorDialog.tsx:191
-packages/tahti-web/src/components/track-audit/useTrackAudit.ts:79
 packages/tahti-web/src/content/listenerWidgets.ts:344
 packages/tahti-web/src/content/listenerWidgets.ts:350
 packages/tahti-web/src/content/listenerWidgets.ts:383
@@ -32,3 +31,4 @@ packages/tahti-web/src/views/admin/dashboard/MonitoringEmbedPanel.tsx:65
 packages/tahti-web/src/views/studio/pro-editor/TakeMetamorphDialog.tsx:43
 packages/tahti-web/src/views/studio/pro-editor/waveform/useWaveformData.ts:114
 packages/tahti-web/src/views/studio/pro-editor/waveform/useWaveformData.ts:74
+packages/tahti-web/src/views/studio/sound/audit/useTrackAudit.ts:79

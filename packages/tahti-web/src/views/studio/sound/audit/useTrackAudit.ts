@@ -8,7 +8,7 @@ import {
   type AuditEngineResponse,
   type TrackAuditFix,
   type TrackAuditMetrics,
-} from '../../lib/trackAudit';
+} from '../../../../lib/trackAudit';
 
 const DECODE_RATE = 48000;
 

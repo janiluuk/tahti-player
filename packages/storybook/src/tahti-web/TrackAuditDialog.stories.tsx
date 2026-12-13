@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { TrackAuditDialog } from '@tahti-web/components/track-audit/TrackAuditDialog';
 import { encodeWavPcm16 } from '@tahti-web/plugins/mastering/dsp/wav';
+import { TrackAuditDialog } from '@tahti-web/views/studio/sound/audit/TrackAuditDialog';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 const RATE = 44100;

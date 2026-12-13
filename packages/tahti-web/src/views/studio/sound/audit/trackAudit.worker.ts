@@ -2,7 +2,7 @@
 import {
   createAuditSession,
   type AuditEngineRequest,
-} from '../../lib/trackAudit';
+} from '../../../../lib/trackAudit';
 
 const handle = createAuditSession();
 

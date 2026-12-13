@@ -3,8 +3,8 @@ import { PauseIcon, PlayIcon } from 'lucide-react';
 import { useTranslation } from '@tahti-player/i18n';
 import { Button, SegmentedControl, Waveform } from '@tahti-player/ui';
 
-import { formatNumber } from '../../lib/locale';
-import type { TrackAuditMetrics } from '../../lib/trackAudit';
+import { formatNumber } from '../../../../lib/locale';
+import type { TrackAuditMetrics } from '../../../../lib/trackAudit';
 import { useAbPlayer } from './useAbPlayer';
 import type { TrackAuditAnalysis, TrackAuditPreview } from './useTrackAudit';
 

@@ -4,15 +4,15 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '@tahti-player/i18n';
 import { Alert, Button, Checkbox, Dialog } from '@tahti-player/ui';
 
-import { formatNumber } from '../../lib/locale';
+import { PageLoading } from '../../../../components/PageStates';
+import { formatNumber } from '../../../../lib/locale';
 import {
   auditIssues,
   fixFor,
   type TrackAuditFix,
   type TrackAuditIssue,
   type TrackAuditMetrics,
-} from '../../lib/trackAudit';
-import { PageLoading } from '../PageStates';
+} from '../../../../lib/trackAudit';
 import { TrackAuditComparison } from './TrackAuditComparison';
 import { useTrackAudit } from './useTrackAudit';
 
