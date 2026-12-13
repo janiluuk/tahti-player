@@ -16,7 +16,7 @@
   "studioReleaseDetail": {
     "backToReleases": "Takaisin julkaisuihin",
     "loadError": "Julkaisua ei voitu ladata",
-    "notFound": "Julkaisua ei löydy listasta",
+    "notFound": "Julkaisua ei löytynyt",
     "openEmbedAria": "Avaa julkaisun upotus",
     "schedulePartyAria": "Aikatauluta kuuntelobileet",
     "deleteAria": "Poista julkaisu",
@@ -66,7 +66,8 @@
     "stemsPickerTitle": "Ääni: {{role}}",
     "stemsBrowse": "Valitse äänitiedosto",
     "stemsNoTracksTitle": "Julkaisulla ei ole vielä kappaleita",
-    "stemsNoTracksDescription": "Lisää ensin kappaleet, sitten stemmit."
+    "stemsNoTracksDescription": "Lisää ensin kappaleet, sitten stemmit.",
+    "notFoundDescription": "Se on ehkä poistettu, tai linkki on väärä."
   },
   "studioEvents": {
     "addEvent": "Lisää tapahtuma",
@@ -2354,7 +2355,7 @@
     "includedSlot_one": "Studion sisältämä paikka ({{count}} jäljellä tänä vuonna)",
     "includedSlot_other": "Studion sisältämä paikka ({{count}} jäljellä tänä vuonna)",
     "masteringSource": "Tämä kappale sovitetaan referenssiisi.",
-    "platformStubMode": "Alustojen testitila: {{platforms}}. Palveluihin lähetys estetään tuotannossa, kunnes avaimet on määritetty.",
+    "platformStubMode": "Ei vielä yhdistetty: {{platforms}}. Julkaisuja ei voi lähettää näihin palveluihin ennen kuin Tahti on yhdistänyt ne.",
     "revelatorId": "· tunnus {{id}}",
     "status": "Tila:",
     "stripePayoutSchedule": "Express-hallintapaneelin maksut pankkitilillesi noudattavat Stripen aikataulua. Maksettu tilaus tässä tarkoittaa, että Tahti on kirjannut jakson."
@@ -3116,7 +3117,7 @@
     "episodeFailedBooked": "Jakson luonti epäonnistui: {{error}} Aikaväli on varattu, mutta siinä ei ole vielä jaksoa — yritä luoda se uudelleen.",
     "submitting": "Lähetetään…",
     "providerUnavailable": "{{provider}} ei ole käytettävissä",
-    "providerStub": "{{provider}} on testitilassa — määritä avaimet",
+    "providerStub": "{{provider}} ei ole vielä yhdistetty",
     "payAndSubmit": "Maksa {{fee}} ja lähetä",
     "submitTo": "Lähetä palveluun {{provider}}",
     "selectAtMost": "Valitse enintään {{max}} ääntä tai käytä suodattimen kanssa ”Valitse kaikki osumat”.",

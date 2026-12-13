@@ -95,9 +95,7 @@ export function DeliveryTab({
           className="border-accent-amber bg-accent-amber/10 text-foreground rounded-md border px-3 py-2 text-xs"
         >
           {t('studio:studioMoneyText.platformStubMode', {
-            platforms: stubPlatforms
-              .map((row) => `${row.label} (${row.detail})`)
-              .join('; '),
+            platforms: stubPlatforms.map((row) => row.label).join(', '),
           })}
         </div>
       ) : null}

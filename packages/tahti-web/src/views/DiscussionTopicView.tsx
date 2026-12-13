@@ -407,6 +407,7 @@ export function DiscussionTopicView({ id }: { id: string }) {
                     <Button
                       size="sm"
                       variant="secondary"
+                      className="gap-2"
                       onClick={() => replyRef.current?.focus()}
                     >
                       <MessageSquarePlus size={16} aria-hidden />

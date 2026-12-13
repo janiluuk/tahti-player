@@ -7570,3 +7570,12 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 - Event page (user request): `lib/eventDescription.ts` splits descriptions into paragraphs (walls of text cut every few sentences), moves a trailing "Lähde: …" / bare-site credit apart, and reads a price (`12 €`, `10–15 €`, `€20`, `8 e`, `vapaa pääsy`, `maksuton`, `free entry`) from the text; `EventDescription` + `EventPriceLabel` (Free when no price and no ticket link) on the event page; story `Tahti/Events/EventDescription`. Server-side price and card placement left in `event-page-description-price.md`.
 - `formatPercent` (`lib/locale.ts`, Intl percent in the app language) for `ShareList` call sites and the volume slider; ui `ShareList` default and `Slider` `%`/`°` units no longer add a space in English.
 - Channel/artist scheme pages: `tahti-channel-scheme` hook + `styles.css` rule give tinted pills (`color-mix(… var(--background))`) the theme text colour, fixing white-on-yellow top-list rank badges.
+
+## 2026-12-13 — Next 51i: event counter placement, legal back link, release not found, distribution copy
+
+- Finnish + signed-out + desktop Studio sweep. Event banner's browse counter moved from bottom to top (it covered the facts footer once the price line landed).
+- `LegalDocShell` puts `PageBackLink` above the `ViewShell` title (privacy, terms, AGPL).
+- Studio release not found: plain title, description and Back to releases (`studioReleaseDetail.notFound*`).
+- Distribution stub banner and submit label rewritten for artists; the banner lists store names without the API `detail`.
+- Notifications stay English on the mock only; the API already writes them in `User.uiLocale`.
+- Mid-batch user requests: `CommentComposer` Comment button and the discussion reply button get `gap-2` between icon and label; ui `CardsRow` takes `filterMinItems` and the three station rows (Listen radio, favourite stations, other stations) pass `RADIO_STATIONS_FILTER_MIN_ITEMS` = 9 (search box only past eight stations). Tag chip → `/search?tag=` could not be reproduced (works on prod by direct load and click); asked the user where it happens. Tahti Radio rotation top-up needs a board session on production; handed back to the user.

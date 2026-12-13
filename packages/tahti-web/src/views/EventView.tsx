@@ -109,7 +109,7 @@ function EventBrowseNav({
         className={cn(
           'text-xs whitespace-nowrap tabular-nums',
           overlay
-            ? 'bg-background/70 text-foreground absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full px-2.5 py-1 backdrop-blur-sm'
+            ? 'bg-background/70 text-foreground absolute top-2 left-1/2 -translate-x-1/2 rounded-full px-2.5 py-1 backdrop-blur-sm'
             : 'text-foreground-secondary min-w-12 text-center',
         )}
       >

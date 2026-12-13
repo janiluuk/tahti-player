@@ -67,14 +67,19 @@ describe('RadioStationsRow', () => {
   });
 
   it('reserves the filter line while loading when enough stations are enabled', async () => {
+    useListenerWidgetsStore.setState({
+      enabledStationIds: Array.from({ length: 9 }, (_, i) => `station-${i}`),
+    });
     await renderRow({ data: [], status: 'loading' });
     expect(
       screen.getByTestId('listen-section-filter-skeleton'),
     ).toBeInTheDocument();
   });
 
-  it('does not reserve the filter line for a short station list', async () => {
-    useListenerWidgetsStore.setState({ enabledStationIds: ['ylex'] });
+  it('does not reserve the filter line for eight stations or fewer', async () => {
+    useListenerWidgetsStore.setState({
+      enabledStationIds: Array.from({ length: 6 }, (_, i) => `station-${i}`),
+    });
     await renderRow({ data: [], status: 'loading' });
     expect(
       screen.queryByTestId('listen-section-filter-skeleton'),

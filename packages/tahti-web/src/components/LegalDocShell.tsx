@@ -32,16 +32,14 @@ export function LegalDocShell({
 }) {
   const { t } = useTranslation('web');
   return (
-    <ViewShell
-      title={title}
-      subtitle={meta}
-      classes={{ root: 'px-0 pt-0 mx-auto max-w-3xl' }}
-    >
-      <div className="flex flex-col gap-6">
-        <PageBackLink to="/help" label={t('legalDocShellText.helpCenter')} />
-        {children}
-        <LegalHubLinks />
-      </div>
-    </ViewShell>
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
+      <PageBackLink to="/help" label={t('legalDocShellText.helpCenter')} />
+      <ViewShell title={title} subtitle={meta} classes={{ root: 'px-0 pt-0' }}>
+        <div className="flex flex-col gap-6">
+          {children}
+          <LegalHubLinks />
+        </div>
+      </ViewShell>
+    </div>
   );
 }

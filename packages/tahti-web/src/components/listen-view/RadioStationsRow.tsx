@@ -10,7 +10,7 @@ import {
 } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
-import { CARDS_ROW_FILTER_MIN_ITEMS, CardsRow } from '@tahti-player/ui';
+import { CardsRow } from '@tahti-player/ui';
 
 import type { EnabledInternetRadioPreset } from '../../api/client';
 import type { MyRadioStation } from '../../api/my-radio-stations';
@@ -22,6 +22,7 @@ import {
   radioStationPlayable,
 } from '../../content/radioStations';
 import { usePolling } from '../../hooks/usePolling';
+import { RADIO_STATIONS_FILTER_MIN_ITEMS } from '../../lib/radioStationsFilter';
 import { useLibraryStore } from '../../stores/libraryStore';
 import { useListenerWidgetsStore } from '../../stores/listenerWidgetsStore';
 import { usePlayerStore } from '../../stores/playerStore';
@@ -305,7 +306,7 @@ export function RadioStationsRow({
             ownStations.length +
             savedStations.length +
             Math.max(radioPresets.length, 1) >=
-          CARDS_ROW_FILTER_MIN_ITEMS
+          RADIO_STATIONS_FILTER_MIN_ITEMS
         }
       >
         <CardsRow
@@ -316,6 +317,7 @@ export function RadioStationsRow({
           wrap={wrap}
           items={items}
           labels={rowLabels}
+          filterMinItems={RADIO_STATIONS_FILTER_MIN_ITEMS}
           renderItem={(item) => {
             const favorite = radioItemPlayable(item);
             return (

@@ -14,9 +14,9 @@
     "discussionComments_other": "{{count}} discussion comments"
   },
   "studioReleaseDetail": {
-    "backToReleases": "Back to Releases",
+    "backToReleases": "Back to releases",
     "loadError": "Could not load this release",
-    "notFound": "Release not found in list",
+    "notFound": "Release not found",
     "openEmbedAria": "Open release embed",
     "schedulePartyAria": "Schedule listening party",
     "deleteAria": "Delete release",
@@ -66,7 +66,8 @@
     "stemsPickerTitle": "Audio for {{role}}",
     "stemsBrowse": "Choose audio file",
     "stemsNoTracksTitle": "No tracks on this release yet",
-    "stemsNoTracksDescription": "Add tracks first, then attach stems."
+    "stemsNoTracksDescription": "Add tracks first, then attach stems.",
+    "notFoundDescription": "It may have been deleted, or the link is wrong."
   },
   "studioEvents": {
     "addEvent": "Add event",
@@ -2354,7 +2355,7 @@
     "includedSlot_one": "Studio included slot ({{count}} left this year)",
     "includedSlot_other": "Studio included slot ({{count}} left this year)",
     "masteringSource": "This is the track that will be matched to your reference.",
-    "platformStubMode": "Platform stub mode: {{platforms}}. DSP submit is refused in production until keys are configured.",
+    "platformStubMode": "Not connected yet: {{platforms}}. Releases can't be sent to these stores until Tahti finishes connecting them.",
     "revelatorId": "· id {{id}}",
     "status": "Status:",
     "stripePayoutSchedule": "Express dashboard payouts to your bank follow Stripe’s schedule. A paid order here means Tahti booked the period."
@@ -3116,7 +3117,7 @@
     "episodeFailedBooked": "Episode setup failed: {{error}} The slot is booked but has no episode yet — try creating it again.",
     "submitting": "Submitting…",
     "providerUnavailable": "{{provider}} unavailable",
-    "providerStub": "{{provider}} stub — configure keys",
+    "providerStub": "{{provider}} isn't connected yet",
     "payAndSubmit": "Pay {{fee}} & submit",
     "submitTo": "Submit to {{provider}}",
     "selectAtMost": "Select at most {{max}} sounds, or use “Select all matching” with a filter.",
