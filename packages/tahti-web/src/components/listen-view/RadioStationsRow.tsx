@@ -22,6 +22,7 @@ import {
   radioStationPlayable,
 } from '../../content/radioStations';
 import { usePolling } from '../../hooks/usePolling';
+import { useSavedStationArtwork } from '../../hooks/useSavedStationArtwork';
 import { RADIO_STATIONS_FILTER_MIN_ITEMS } from '../../lib/radioStationsFilter';
 import { useLibraryStore } from '../../stores/libraryStore';
 import { useListenerWidgetsStore } from '../../stores/listenerWidgetsStore';
@@ -115,6 +116,7 @@ export function RadioStationsRow({
   const stationOverrides = useListenerWidgetsStore((s) => s.stationOverrides);
   const toggleStation = useListenerWidgetsStore((s) => s.toggleStation);
   const savedStations = useListenerWidgetsStore((s) => s.savedBrowserStations);
+  useSavedStationArtwork(savedStations);
   const removeSavedStation = useListenerWidgetsStore(
     (s) => s.removeSavedBrowserStation,
   );
