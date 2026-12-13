@@ -111,6 +111,9 @@ export const RequestCorrection: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText('Accepted')).toBeVisible());
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Request a correction' }),
+    );
     await userEvent.type(
       canvas.getByLabelText('What is wrong, and what should it be?'),
       'The minutes list the wrong meeting date.',

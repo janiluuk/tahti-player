@@ -98,6 +98,7 @@ test('listener: sends the board a correction request and sees it listed', async 
   await page.goto('/governance');
   await acknowledgeGuidelines(page);
   const main = page.getByRole('main');
+  await main.getByRole('button', { name: 'Request a correction' }).click();
   await main
     .getByRole('textbox', { name: 'What is wrong, and what should it be?' })
     .fill(text);
@@ -107,7 +108,7 @@ test('listener: sends the board a correction request and sees it listed', async 
     main.getByRole('textbox', {
       name: 'What is wrong, and what should it be?',
     }),
-  ).toHaveValue('');
+  ).toBeHidden();
 });
 
 test('listener: activates the Radio Browser add-on and turns it off again', async ({
