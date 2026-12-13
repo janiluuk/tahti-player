@@ -13,7 +13,7 @@ import {
 import { PageEmpty, PageError, PageLoading } from '../../components/PageStates';
 import { StudioPanel } from '../../components/StudioPanel';
 import { StatNumber } from '../../components/tahti/StatNumber';
-import { dateLocaleTag } from '../../lib/locale';
+import { dateLocaleTag, formatPercent } from '../../lib/locale';
 
 const RANGES = [
   { id: '7', labelKey: 'library.days7' },
@@ -101,6 +101,7 @@ export function AdminListeningPanel() {
             </dl>
             <div className="grid gap-6 lg:grid-cols-2">
               <ShareList
+                formatShare={formatPercent}
                 title={t('admin:adminListeningPanel.listenedOn')}
                 headingLevel={3}
                 items={data.surfaces.map((item) => ({

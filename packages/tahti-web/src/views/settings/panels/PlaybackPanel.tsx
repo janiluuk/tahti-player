@@ -10,6 +10,7 @@ import {
   Tabs,
 } from '@tahti-player/ui';
 
+import { formatPercent } from '../../../lib/locale';
 import { getNativeLibrary } from '../../../lib/nativeLibrary';
 import type { NormalizationMode } from '../../../lib/replayGain';
 import { useAuthStore } from '../../../stores/authStore';
@@ -114,7 +115,7 @@ function OutputTab() {
               label={t('settingsPlayback.volume')}
               description={t('settingsPlayback.volumeDescription')}
               showFooter
-              unit="%"
+              formatValue={(value) => formatPercent(value / 100)}
               min={0}
               max={100}
               step={1}

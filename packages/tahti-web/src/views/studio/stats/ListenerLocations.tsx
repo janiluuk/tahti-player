@@ -11,6 +11,7 @@ import {
 } from '../../../api/studio-extras';
 import { PageError } from '../../../components/PageStates';
 import { countryName, flagEmoji } from '../../../lib/countries';
+import { formatPercent } from '../../../lib/locale';
 
 function countryLabel(location: StatsLocation): string {
   return location.countryCode
@@ -66,6 +67,7 @@ export function ListenerLocations({
       data-testid="stats-locations"
     >
       <ShareList
+        formatShare={formatPercent}
         title={t('studio:listenerLocations.countries')}
         items={locations.countries.map((location) => ({
           id: location.name,
@@ -78,6 +80,7 @@ export function ListenerLocations({
         emptyLabel={t('studio:listenerLocationsBatch32.countriesEmpty')}
       />
       <ShareList
+        formatShare={formatPercent}
         title={t('studio:listenerLocations.cities')}
         items={locations.cities.map((location) => ({
           id: `${location.countryCode ?? ''}-${location.name}`,

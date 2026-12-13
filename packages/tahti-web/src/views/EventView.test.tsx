@@ -114,6 +114,41 @@ describe('EventView', () => {
     expect(within(lineup).getByText('Mystery Act').closest('a')).toBeNull();
   });
 
+  it('reads the price from the description and sets the source credit apart', async () => {
+    const event = {
+      ...(await mockEvent()),
+      ticketUrl: 'https://tickets.example/x',
+      description:
+        'Liput 12–18 € ovelta.\n\nLähde: Helsingin kaupungin tapahtumarajapinta (Linked Events), CC BY 4.0.',
+    };
+    vi.spyOn(calendar, 'fetchPublicEvent').mockResolvedValue({
+      data: event,
+      meta: { source: 'api' },
+    });
+    await renderWithRouter(<EventView eventId={event.id} />);
+    expect(await screen.findByTestId('event-price')).toHaveTextContent(
+      /12.*18/,
+    );
+    expect(screen.getByTestId('event-description-credit')).toHaveTextContent(
+      /^Lähde: Helsingin kaupungin/,
+    );
+  });
+
+  it('calls an event without a price or tickets free', async () => {
+    const event = {
+      ...(await mockEvent()),
+      ticketUrl: null,
+      eventUrl: null,
+      description: 'Joululauluja kirjastossa.',
+    };
+    vi.spyOn(calendar, 'fetchPublicEvent').mockResolvedValue({
+      data: event,
+      meta: { source: 'api' },
+    });
+    await renderWithRouter(<EventView eventId={event.id} />);
+    expect(await screen.findByTestId('event-price')).toHaveTextContent('Free');
+  });
+
   it('links a club listing back to its page on the club site', async () => {
     const event = {
       ...(await mockEvent()),

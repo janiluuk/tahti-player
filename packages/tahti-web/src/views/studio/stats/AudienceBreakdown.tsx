@@ -18,6 +18,7 @@ import {
 } from '../../../api/studio-extras';
 import { PageError, PageLoading } from '../../../components/PageStates';
 import { StudioPanel } from '../../../components/StudioPanel';
+import { formatPercent } from '../../../lib/locale';
 
 function dimensions(
   t: TFunction<['web', 'studio']>,
@@ -138,6 +139,7 @@ export function AudienceBreakdown({
         >
           {dimensions(t).map(({ id, title }) => (
             <ShareList
+              formatShare={formatPercent}
               key={id}
               title={title}
               headingLevel={3}

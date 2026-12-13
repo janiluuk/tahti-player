@@ -25,10 +25,10 @@ exports[`ShareList > (Snapshot) renders a titled list 1`] = `
         <span
           class="text-foreground-secondary tabular-nums"
         >
-          60 %
+          60%
         </span>
         <div
-          aria-label="Chrome 60 %"
+          aria-label="Chrome 60%"
           aria-valuemax="0.6"
           aria-valuemin="0"
           aria-valuenow="0.6"
@@ -53,10 +53,10 @@ exports[`ShareList > (Snapshot) renders a titled list 1`] = `
         <span
           class="text-foreground-secondary tabular-nums"
         >
-          30 %
+          30%
         </span>
         <div
-          aria-label="Firefox 30 %"
+          aria-label="Firefox 30%"
           aria-valuemax="0.6"
           aria-valuemin="0"
           aria-valuenow="0.3"
@@ -81,10 +81,10 @@ exports[`ShareList > (Snapshot) renders a titled list 1`] = `
         <span
           class="text-foreground-secondary tabular-nums"
         >
-          10 %
+          10%
         </span>
         <div
-          aria-label="Other 10 %"
+          aria-label="Other 10%"
           aria-valuemax="0.6"
           aria-valuemin="0"
           aria-valuenow="0.1"

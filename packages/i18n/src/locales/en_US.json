@@ -6486,7 +6486,9 @@
       "shareSENT": "Posted",
       "shareFAILED": "Failed",
       "retryShare": "Retry",
-      "facebookEvent": "Facebook event"
+      "facebookEvent": "Facebook event",
+      "free": "Free",
+      "price": "Price"
     },
     "routes-helpText": {
       "backToListen": "Back to Listen"

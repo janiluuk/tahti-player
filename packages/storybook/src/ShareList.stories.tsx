@@ -50,7 +50,7 @@ export const Browsers: Story = {
       canvas.getByRole('heading', { name: 'Browser' }),
     ).toBeVisible();
     await expect(canvas.getAllByRole('meter')).toHaveLength(4);
-    await expect(canvas.getByText('9 %')).toBeVisible();
+    await expect(canvas.getByText('9%')).toBeVisible();
   },
 };
 

@@ -7564,3 +7564,9 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 - `numericDateTime` (`lib/relativeDate.ts`, `d.m.yyyy HH:mm`) replaces 17 `new Date(x).toLocaleString(dateLocaleTag())` timestamps (Status, News title, admin dashboard / cron / support / workers, show slots, post preview, saved map comments, track row). Calls with explicit `Intl` options were left alone.
 - ui `ListeningClock` wraps its stats under the dial (phone overflow on Track insights); `formatHour` is 24-hour `HH:00`; `trackInsights30j.listeners` gets `_one` / `_other` (the hard-coded English "1 listener" is gone).
 - Admin Support list: badges on their own line under the subject. Storage server tiles use a container query (`@xl:grid-cols-4`) so the half-width cards stay two across.
+
+## 2026-12-13 — Next 51h: readable event descriptions + price, locale percents, scheme badges
+
+- Event page (user request): `lib/eventDescription.ts` splits descriptions into paragraphs (walls of text cut every few sentences), moves a trailing "Lähde: …" / bare-site credit apart, and reads a price (`12 €`, `10–15 €`, `€20`, `8 e`, `vapaa pääsy`, `maksuton`, `free entry`) from the text; `EventDescription` + `EventPriceLabel` (Free when no price and no ticket link) on the event page; story `Tahti/Events/EventDescription`. Server-side price and card placement left in `event-page-description-price.md`.
+- `formatPercent` (`lib/locale.ts`, Intl percent in the app language) for `ShareList` call sites and the volume slider; ui `ShareList` default and `Slider` `%`/`°` units no longer add a space in English.
+- Channel/artist scheme pages: `tahti-channel-scheme` hook + `styles.css` rule give tinted pills (`color-mix(… var(--background))`) the theme text colour, fixing white-on-yellow top-list rank badges.

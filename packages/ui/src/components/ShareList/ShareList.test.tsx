@@ -17,10 +17,10 @@ describe('ShareList', () => {
   it('shows each name with its share and a meter scaled to the largest', () => {
     render(<ShareList items={items} />);
     expect(screen.getAllByTestId('share-list-row')).toHaveLength(3);
-    expect(screen.getByText('60 %')).toBeInTheDocument();
+    expect(screen.getByText('60%')).toBeInTheDocument();
     const meters = screen.getAllByRole('meter');
     expect(meters[0]).toHaveAttribute('aria-valuemax', '0.6');
-    expect(meters[1]).toHaveAccessibleName('Firefox 30 %');
+    expect(meters[1]).toHaveAccessibleName('Firefox 30%');
   });
 
   it('only keeps an icon column when some row has an icon', () => {
@@ -36,10 +36,11 @@ describe('ShareList', () => {
 
   it('shows one decimal for shares under 10 %', () => {
     render(<ShareList items={[{ id: 'edge', label: 'Edge', share: 0.042 }]} />);
-    const share = (4.2).toLocaleString(undefined, {
+    const share = new Intl.NumberFormat(undefined, {
+      style: 'percent',
       maximumFractionDigits: 1,
-    });
-    expect(screen.getByText(`${share} %`)).toBeInTheDocument();
+    }).format(0.042);
+    expect(screen.getByText(share)).toBeInTheDocument();
   });
 
   it('says so when there is nothing to list', () => {

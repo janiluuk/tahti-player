@@ -35,7 +35,7 @@ describe('ListenerLocations', () => {
     expect(within(lists).getByText('Finland')).toBeTruthy();
     expect(within(lists).getByText('Other')).toBeTruthy();
     expect(within(lists).getByText('Helsinki')).toBeTruthy();
-    expect(within(lists).getByText('60 %')).toBeTruthy();
+    expect(within(lists).getByText('60%')).toBeTruthy();
     expect(fetchLocations).toHaveBeenCalledWith({
       range: '30',
       from: undefined,
