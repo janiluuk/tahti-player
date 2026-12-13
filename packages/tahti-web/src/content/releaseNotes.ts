@@ -46,6 +46,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Tahti Radio keeps playing through a brief hiccup in its stream: the player retries before reporting the station down, and a track whose audio file has gone is taken out of the rotation within minutes, so it stops coming back on air.',
           'Visualizers now react immediately when internet radio stations like Jouluradio start playing, and keep gently moving even on browsers or streams that cannot share live audio levels.',
           'The active Tahti Radio show name now appears in the player bar, mini player, full-screen player, browser tab and Listen Stations row so you always know what programme is on.',
           'Tracks whose audio file is missing no longer stall retrying the same signed link: the player reports them right away, skips past them across Tahti Radio playlists and Just played, and falls back to radio when nothing else is queued.',

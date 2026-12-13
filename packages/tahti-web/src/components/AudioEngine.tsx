@@ -39,6 +39,8 @@ import { useStationHealthStore } from '../stores/stationHealthStore';
 
 const LISTEN_EVENT_AFTER_SEC = 15;
 const REFRESH_COOLDOWN_MS = 60_000;
+const STATION_HLS_RECOVERY_ATTEMPTS = 3;
+const STATION_HLS_RECOVERY_BASE_MS = 1000;
 
 const streamsWithoutCors = new Set<string>();
 const refreshedStreamUrls = new Set<string>();
@@ -594,10 +596,31 @@ export function AudioEngine() {
             enableWorker: true,
           });
           hlsRef.current = hls;
+          let stationRecoveries = 0;
+          hls.on(HlsPlayer.Events.FRAG_LOADED, () => {
+            stationRecoveries = 0;
+          });
           hls.on(HlsPlayer.Events.ERROR, (_e, data) => {
-            if (data.fatal) {
-              failStream(failureFromHlsError(data));
+            if (!data.fatal) {
+              return;
             }
+            if (
+              isStation &&
+              data.type === 'networkError' &&
+              stationRecoveries < STATION_HLS_RECOVERY_ATTEMPTS
+            ) {
+              stationRecoveries++;
+              setTimeout(
+                () => {
+                  if (!disposed && hlsRef.current === hls) {
+                    hls.startLoad();
+                  }
+                },
+                STATION_HLS_RECOVERY_BASE_MS * 2 ** (stationRecoveries - 1),
+              );
+              return;
+            }
+            failStream(failureFromHlsError(data));
           });
           hls.loadSource(url);
           hls.attachMedia(audio);
