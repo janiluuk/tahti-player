@@ -38,6 +38,9 @@ export type RadioShows = {
 export type AdminRadioShow = RadioShowSummary & {
   soundIds: string[];
   genres: string[];
+  tags: string[];
+  bpmMin: number | null;
+  bpmMax: number | null;
   tracks: Array<{ id: string; title: string; artistName: string }>;
 };
 
@@ -47,6 +50,9 @@ export type AdminRadioShowInput = {
   coverUrl: string | null;
   soundIds: string[];
   genres: string[];
+  tags: string[];
+  bpmMin: number | null;
+  bpmMax: number | null;
   slots: RadioShowSlot[];
 };
 
@@ -143,7 +149,15 @@ export async function fetchAdminRadioShows(): Promise<{
     const data = await getJson<{ shows: AdminRadioShow[] }>(
       '/api/admin/tahti-radio/shows',
     );
-    return { data: data.shows ?? [], meta: { source: 'api' } };
+    return {
+      data: (data.shows ?? []).map((show) => ({
+        ...show,
+        tags: show.tags ?? [],
+        bpmMin: show.bpmMin ?? null,
+        bpmMax: show.bpmMax ?? null,
+      })),
+      meta: { source: 'api' },
+    };
   } catch (err) {
     return { data: [], meta: failMeta(err) };
   }

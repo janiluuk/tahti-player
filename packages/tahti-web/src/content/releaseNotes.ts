@@ -171,6 +171,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'Radio shows can also pick tracks by tag and by a tempo range, so a late-night show can air every chill track between 90 and 110 BPM without hand-picking each one.',
           'Admin → Radio → Shows lets the board create named Tahti Radio shows from playlist tracks and genres and give each one weekly air times; overlapping times are refused.',
           'Support tickets show their full subject in the list, with Needs reply and Open on the line below, so you can tell tickets apart at a glance.',
           'Storage server tiles stay two across when the page is split in half, so sizes like 182.0 GB no longer break over two lines.',

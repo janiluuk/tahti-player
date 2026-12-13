@@ -43,6 +43,9 @@ const EMPTY_DRAFT: AdminRadioShowInput = {
   coverUrl: null,
   soundIds: [],
   genres: [],
+  tags: [],
+  bpmMin: null,
+  bpmMax: null,
   slots: [{ dayOfWeek: 4, startMinute: 20 * 60, durationMinutes: 120 }],
 };
 
@@ -73,6 +76,15 @@ export function parseGenres(value: string): string[] {
   ];
 }
 
+export function parseBpm(value: string): number | null | undefined {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return null;
+  }
+  const bpm = Number(trimmed);
+  return Number.isInteger(bpm) && bpm >= 20 && bpm <= 300 ? bpm : undefined;
+}
+
 /** Admin → Radio → Shows: named Tahti Radio shows that air hand-picked
  * tracks and genres in weekly time slots (Helsinki time). */
 export function RadioShowsPanel() {
@@ -84,6 +96,9 @@ export function RadioShowsPanel() {
     id?: string;
     draft: AdminRadioShowInput;
     genresText: string;
+    tagsText: string;
+    bpmMinText: string;
+    bpmMaxText: string;
   } | null>(null);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -122,11 +137,23 @@ export function RadioShowsPanel() {
               coverUrl: show.coverUrl,
               soundIds: show.soundIds,
               genres: show.genres,
+              tags: show.tags,
+              bpmMin: show.bpmMin,
+              bpmMax: show.bpmMax,
               slots: show.slots,
             },
             genresText: show.genres.join(', '),
+            tagsText: show.tags.join(', '),
+            bpmMinText: show.bpmMin == null ? '' : String(show.bpmMin),
+            bpmMaxText: show.bpmMax == null ? '' : String(show.bpmMax),
           }
-        : { draft: EMPTY_DRAFT, genresText: '' },
+        : {
+            draft: EMPTY_DRAFT,
+            genresText: '',
+            tagsText: '',
+            bpmMinText: '',
+            bpmMaxText: '',
+          },
     );
   };
 
@@ -154,27 +181,40 @@ export function RadioShowsPanel() {
     if (!editing) {
       return;
     }
+    const bpmMin = parseBpm(editing.bpmMinText);
+    const bpmMax = parseBpm(editing.bpmMaxText);
     const draft = {
       ...editing.draft,
       name: editing.draft.name.trim(),
       description: editing.draft.description?.trim() || null,
       coverUrl: editing.draft.coverUrl?.trim() || null,
       genres: parseGenres(editing.genresText),
+      tags: parseGenres(editing.tagsText),
     };
     if (!draft.name) {
       setSaveError(t('admin:radioShows.nameRequired'));
       return;
     }
+    if (
+      bpmMin === undefined ||
+      bpmMax === undefined ||
+      (bpmMin != null && bpmMax != null && bpmMin > bpmMax)
+    ) {
+      setSaveError(t('admin:radioShows.bpmInvalid'));
+      return;
+    }
     setSaving(true);
-    void saveAdminRadioShow(draft, editing.id).then((result) => {
-      setSaving(false);
-      if (!result.ok) {
-        setSaveError(result.error);
-        return;
-      }
-      setEditing(null);
-      load();
-    });
+    void saveAdminRadioShow({ ...draft, bpmMin, bpmMax }, editing.id).then(
+      (result) => {
+        setSaving(false);
+        if (!result.ok) {
+          setSaveError(result.error);
+          return;
+        }
+        setEditing(null);
+        load();
+      },
+    );
   };
 
   const slotLabel = (slot: RadioShowSlot) =>
@@ -238,6 +278,16 @@ export function RadioShowsPanel() {
                     genres: show.genres.join(', ') || '—',
                   })}
                 </p>
+                {show.tags.length > 0 ||
+                show.bpmMin != null ||
+                show.bpmMax != null ? (
+                  <p className="text-foreground-secondary text-xs">
+                    {t('admin:radioShows.rulesSummary', {
+                      tags: show.tags.join(', ') || '—',
+                      bpm: `${show.bpmMin ?? '…'}–${show.bpmMax ?? '…'}`,
+                    })}
+                  </p>
+                ) : null}
               </div>
               <Tooltip content={t('admin:radioShows.edit')} side="top">
                 <Button
@@ -332,6 +382,38 @@ export function RadioShowsPanel() {
                 setEditing({ ...editing, genresText: event.target.value })
               }
             />
+            <Input
+              label={t('admin:radioShows.tags')}
+              description={t('admin:radioShows.tagsHelp')}
+              value={editing.tagsText}
+              placeholder="night, chill"
+              onChange={(event) =>
+                setEditing({ ...editing, tagsText: event.target.value })
+              }
+            />
+            <div className="grid grid-cols-2 gap-2">
+              <Input
+                inputMode="numeric"
+                label={t('admin:radioShows.bpmMin')}
+                value={editing.bpmMinText}
+                placeholder="90"
+                onChange={(event) =>
+                  setEditing({ ...editing, bpmMinText: event.target.value })
+                }
+              />
+              <Input
+                inputMode="numeric"
+                label={t('admin:radioShows.bpmMax')}
+                value={editing.bpmMaxText}
+                placeholder="130"
+                onChange={(event) =>
+                  setEditing({ ...editing, bpmMaxText: event.target.value })
+                }
+              />
+            </div>
+            <p className="text-foreground-secondary -mt-2 text-xs">
+              {t('admin:radioShows.bpmHelp')}
+            </p>
             <fieldset className="flex flex-col gap-2">
               <legend className="mb-1 text-sm font-semibold">
                 {t('admin:radioShows.slots')}
