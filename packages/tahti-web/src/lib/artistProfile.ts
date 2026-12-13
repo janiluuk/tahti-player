@@ -20,7 +20,7 @@ export function releaseToPlayable(
   }
   const isHls = track.playUrl.includes('.m3u8');
   return {
-    id: `sound:${track.soundId ?? release.id}`,
+    id: track.soundId ? `sound:${track.soundId}` : `release:${release.id}`,
     kind: 'sound',
     title: track.title,
     artist,

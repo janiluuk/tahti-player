@@ -41,6 +41,12 @@ describe('smart link rows', () => {
     expect(smartLinkPlayables(DATA)[0]).toMatchObject({ peaks: [20, 140, 60] });
   });
 
+  it('uses sound: ids only for linked tracks and release-track: ids for unlinked tracks', () => {
+    const [linked, unlinked] = smartLinkPlayables(DATA);
+    expect(linked?.id).toBe('sound:s1');
+    expect(unlinked?.id).toBe('release-track:t2');
+  });
+
   it('gives linked tracks their genre, totals and download icon, and unlinked playable ones a download icon', () => {
     const [linked, unlinked] = smartLinkPlayables(DATA);
     const meta = smartLinkTrackMeta(DATA);

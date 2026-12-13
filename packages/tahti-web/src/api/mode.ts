@@ -14,7 +14,23 @@
  * production build drop the `api/mock*` fixtures behind `if (isForceMock())`.
  */
 
-export type FetchMeta = { source: 'api' | 'mock'; reason?: string };
+export type FetchMeta = {
+  source: 'api' | 'mock';
+  reason?: string;
+  status?: number;
+};
+
+function errorStatus(err: unknown): number | undefined {
+  if (
+    typeof err === 'object' &&
+    err !== null &&
+    'status' in err &&
+    typeof (err as { status?: unknown }).status === 'number'
+  ) {
+    return (err as { status: number }).status;
+  }
+  return undefined;
+}
 
 export function isForceMock(): boolean {
   return import.meta.env.VITE_FORCE_MOCK === '1';
@@ -33,9 +49,11 @@ export function allowMockFallback(): boolean {
  * successful mock fixture. Views that check `meta.source === 'api'` can show
  * PageError / Retry instead of treating the empty stand-in as a real empty. */
 export function apiErrorMeta(err: unknown): FetchMeta {
+  const status = errorStatus(err);
   return {
     source: 'api',
     reason: err instanceof Error ? err.message : 'fetch failed',
+    ...(status !== undefined ? { status } : {}),
   };
 }
 
@@ -48,9 +66,11 @@ export function failMeta(err: unknown): FetchMeta {
 /** API failed but the caller is returning mock fixture data (dev fallback or
  * an explicit mock stand-in). `source: 'mock'` so listeners can tell. */
 export function mockFallbackMeta(err: unknown): FetchMeta {
+  const status = errorStatus(err);
   return {
     source: 'mock',
     reason: err instanceof Error ? err.message : 'fetch failed',
+    ...(status !== undefined ? { status } : {}),
   };
 }
 

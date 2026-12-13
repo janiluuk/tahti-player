@@ -80,9 +80,9 @@ export function useTrackDetail(id: string, shareKey?: string) {
     `track:${id}:${shareKey ?? ''}`,
     async () => {
       const result = await fetchTrackDetail(id, shareKey);
-      // The API answers 404 for a missing, private or still-processing
-      // track: that is "not found", not a failed load to retry.
-      return result.meta.reason?.endsWith('→ 404') ? null : apiResult(result);
+      return result.meta.status === 404 || result.meta.reason?.endsWith('→ 404')
+        ? null
+        : apiResult(result);
     },
   );
   const setDetail = (next: PublicTrackDetail | null) => mutate(() => next);
@@ -259,13 +259,14 @@ export function useTrackDetail(id: string, shareKey?: string) {
 
   const playable = detail
     ? playableFromDetail(id, detail)
-    : (fastPath ??
-      (processing
-        ? processingPlayable(
-            processing,
-            user?.displayName || user?.username || '',
-          )
-        : null));
+    : processing
+      ? processingPlayable(
+          processing,
+          user?.displayName || user?.username || '',
+        )
+      : loading || loadError
+        ? fastPath
+        : null;
   const rgb = useDominantColor(playable?.coverUrl);
   const tracklist = useMemo(
     () => parsePublicTracklist(detail?.tracklist),

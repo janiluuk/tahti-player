@@ -32,6 +32,12 @@ function trackKey(releaseId: string, track: SmartLinkTrack): string {
   return track.id ?? `${releaseId}-${track.position}`;
 }
 
+function playableIdForTrack(releaseId: string, track: SmartLinkTrack): string {
+  return track.soundId
+    ? `sound:${track.soundId}`
+    : `release-track:${trackKey(releaseId, track)}`;
+}
+
 function parseCredit(row: unknown): SmartLinkCredit | null {
   if (!row || typeof row !== 'object') {
     return null;
@@ -74,7 +80,7 @@ export function smartLinkPlayables(data: SmartLinkView): TahtiPlayable[] {
     }
     return [
       {
-        id: `sound:${track.soundId ?? trackKey(release.id, track)}`,
+        id: playableIdForTrack(release.id, track),
         kind: 'sound',
         title: track.title,
         artist: artist.displayName,
@@ -97,7 +103,7 @@ export function smartLinkTrackMeta(data: SmartLinkView) {
       if (!text(track.audioUrl)) {
         return [];
       }
-      const id = `sound:${track.soundId ?? trackKey(data.release.id, track)}`;
+      const id = playableIdForTrack(data.release.id, track);
       return [[id, track] as const];
     }),
   );
@@ -141,9 +147,7 @@ export function smartLinkTrackIdForPlayable(
     if (!text(row.audioUrl)) {
       return false;
     }
-    return (
-      playable.id === `sound:${row.soundId ?? trackKey(data.release.id, row)}`
-    );
+    return playable.id === playableIdForTrack(data.release.id, row);
   });
   return track?.id ?? null;
 }
