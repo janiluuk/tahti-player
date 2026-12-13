@@ -2,6 +2,8 @@ import { HeartIcon, RadioTowerIcon } from 'lucide-react';
 
 import { Button, ButtonLink, EditIconLink, Tooltip } from '@tahti-player/ui';
 
+import { TAHTI_RADIO_SLUG } from '../../api/playables';
+
 const overlayIconButtonClass =
   'size-10 rounded-full border-white/30 bg-transparent text-white hover:bg-white/15 sm:size-11';
 
@@ -46,18 +48,32 @@ export function RadioStationActions({
         </Button>
       </Tooltip>
       <Tooltip content={openChannelLabel} side="top">
-        <ButtonLink
-          to="/channel/$slug"
-          params={{ slug: channelSlug }}
-          search={{ view: 'channel' }}
-          size="icon"
-          variant="ghost"
-          className={overlayIconButtonClass}
-          aria-label={openChannelLabel}
-          data-testid="radio-open-channel"
-        >
-          <RadioTowerIcon size={18} aria-hidden />
-        </ButtonLink>
+        {channelSlug === TAHTI_RADIO_SLUG ? (
+          <ButtonLink
+            to="/radio/station/$stationId"
+            params={{ stationId: TAHTI_RADIO_SLUG }}
+            size="icon"
+            variant="ghost"
+            className={overlayIconButtonClass}
+            aria-label={openChannelLabel}
+            data-testid="radio-open-channel"
+          >
+            <RadioTowerIcon size={18} aria-hidden />
+          </ButtonLink>
+        ) : (
+          <ButtonLink
+            to="/channel/$slug"
+            params={{ slug: channelSlug }}
+            search={{ view: 'channel' }}
+            size="icon"
+            variant="ghost"
+            className={overlayIconButtonClass}
+            aria-label={openChannelLabel}
+            data-testid="radio-open-channel"
+          >
+            <RadioTowerIcon size={18} aria-hidden />
+          </ButtonLink>
+        )}
       </Tooltip>
       {editPlaylistLabel ? (
         <EditIconLink

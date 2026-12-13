@@ -372,7 +372,11 @@ export const channelRoute = createRoute({
       !search.edit &&
       search.view !== 'channel'
     ) {
-      throw redirect({ to: '/radio', replace: true });
+      throw redirect({
+        to: '/radio/station/$stationId',
+        params: { stationId: TAHTI_RADIO_SLUG },
+        replace: true,
+      });
     }
   },
   component: function ChannelRoute() {
@@ -386,7 +390,11 @@ export const artistRoute = createRoute({
   path: '/u/$username',
   beforeLoad: ({ params }) => {
     if (params.username === TAHTI_RADIO_SLUG) {
-      throw redirect({ to: '/radio', replace: true });
+      throw redirect({
+        to: '/radio/station/$stationId',
+        params: { stationId: TAHTI_RADIO_SLUG },
+        replace: true,
+      });
     }
   },
   component: function ArtistRoute() {

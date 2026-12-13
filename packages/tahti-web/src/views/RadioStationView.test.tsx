@@ -241,4 +241,19 @@ describe('RadioStationView', () => {
     });
     expect(router.state.location.pathname).toBe('/');
   });
+
+  it('renders Tahti Radio as a station page with dial and other stations', async () => {
+    const router = await renderStation('tahti-radio');
+    expect(
+      screen.getByRole('heading', { name: 'Tahti Radio', level: 1 }),
+    ).toBeTruthy();
+    expect(screen.getByTestId('station-cover')).toBeTruthy();
+    expect(screen.getByTestId('station-schedule')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Radio Helsinki' })).toBeTruthy();
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Next station: Jouluradio' }),
+    );
+    expect(router.state.location.pathname).toBe('/radio/station/jouluradio');
+  });
 });

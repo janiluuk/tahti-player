@@ -20,9 +20,13 @@ import {
   ViewShell,
 } from '@tahti-player/ui';
 
+import { TAHTI_RADIO_SLUG } from '../api/playables';
 import { RadioRowCard } from '../components/listen-view/RadioRowCard';
 import { PageEmpty } from '../components/PageStates';
+import { formatRadioAgo } from '../components/radio/RadioJustPlayedPanel';
 import { RadioStationDial } from '../components/radio/RadioStationDial';
+import { RadioTrackTable } from '../components/radio/RadioTrackTable';
+import { TahtiRadioStationView } from '../components/radio/TahtiRadioStationView';
 import { RadioStationCoverEditButton } from '../components/RadioStationCover';
 import { RemoveWidgetDialog } from '../components/RemoveWidgetDialog';
 import { StationUnavailableNotice } from '../components/StationUnavailableNotice';
@@ -32,6 +36,7 @@ import {
   radioStationPlayable,
   stationNowPlayingSource,
 } from '../content/radioStations';
+import { useInternetRadioSession } from '../hooks/useInternetRadioSession';
 import { useStationNowPlaying } from '../hooks/useStationNowPlaying';
 import { RADIO_STATIONS_FILTER_MIN_ITEMS } from '../lib/radioStationsFilter';
 import { useListenerWidgetsStore } from '../stores/listenerWidgetsStore';
@@ -41,6 +46,13 @@ import { usePlayerStore } from '../stores/playerStore';
  * `content/radioStations.ts`, instead of sending listeners off to the
  * broadcaster's site. */
 export function RadioStationView({ stationId }: { stationId: string }) {
+  if (stationId === TAHTI_RADIO_SLUG) {
+    return <TahtiRadioStationView />;
+  }
+  return <CatalogRadioStationView stationId={stationId} />;
+}
+
+function CatalogRadioStationView({ stationId }: { stationId: string }) {
   const { t } = useTranslation('web');
   const base = radioStation(stationId);
   const stationOverrides = useListenerWidgetsStore((s) => s.stationOverrides);
@@ -83,6 +95,7 @@ export function RadioStationView({ stationId }: { stationId: string }) {
     : null;
   const current = playable !== null && currentId === playable.id;
   const playing = current && (status === 'playing' || status === 'loading');
+  const session = useInternetRadioSession(playable, playing);
   const togglePlay = () => {
     if (!playable) {
       return;
@@ -155,7 +168,7 @@ export function RadioStationView({ stationId }: { stationId: string }) {
                 </Badge>
               ) : null}
             </div>
-            <div role="status" aria-live="polite" className="text-sm">
+            <div role="status" aria-live="polite" className="space-y-1 text-sm">
               {nowPlaying ? (
                 <p>
                   <span className="text-foreground-secondary">
@@ -170,6 +183,11 @@ export function RadioStationView({ stationId }: { stationId: string }) {
                     : t('radioStation.noStream')}
                 </p>
               )}
+              {session?.program && session.program !== nowPlaying ? (
+                <p className="text-foreground-secondary text-xs">
+                  {session.program}
+                </p>
+              ) : null}
             </div>
             {playable ? (
               <StationUnavailableNotice
@@ -248,6 +266,23 @@ export function RadioStationView({ stationId }: { stationId: string }) {
           </div>
         </div>
       </RadioStationDial>
+      {session && session.history.length > 0 ? (
+        <section
+          className="flex flex-col gap-3"
+          data-testid="station-just-played"
+        >
+          <h2 className="text-base font-bold">{t('radio.tabJustPlayed')}</h2>
+          <RadioTrackTable
+            rows={session.history.map((item) => ({
+              id: item.id,
+              title: item.title,
+              artistName: item.artistName,
+              artworkUrl: item.artworkUrl,
+              annotation: formatRadioAgo(item.playedAt),
+            }))}
+          />
+        </section>
+      ) : null}
       <CardsRow
         title={t('radioStation.otherStations')}
         data-testid="other-stations"

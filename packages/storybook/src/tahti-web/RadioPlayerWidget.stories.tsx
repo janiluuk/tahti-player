@@ -304,11 +304,7 @@ export const FavoriteToggle: Story = {
     const openChannel = canvas.getByRole('link', { name: 'Open channel' });
     await expect(openChannel).toHaveAttribute(
       'href',
-      expect.stringContaining('/channel/tahti-radio'),
-    );
-    await expect(openChannel).toHaveAttribute(
-      'href',
-      expect.stringContaining('view=channel'),
+      expect.stringContaining('/radio/station/tahti-radio'),
     );
     await expect(openChannel.getAttribute('href')).not.toContain('calendar');
   },

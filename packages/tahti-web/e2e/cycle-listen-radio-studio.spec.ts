@@ -41,7 +41,7 @@ test('Discover and Library open with their section title above the tabs', async 
   );
 });
 
-test('the radio widget opens the Tahti Radio channel page, not the calendar deep-link', async ({
+test('the radio widget opens the Tahti Radio station page, not the calendar deep-link', async ({
   page,
 }) => {
   await signIn(page);
@@ -51,11 +51,11 @@ test('the radio widget opens the Tahti Radio channel page, not the calendar deep
     .getByTestId('radio-open-channel')
     .first()
     .click();
-  await expect(page).toHaveURL(/\/channel\/tahti-radio\?view=channel$/);
+  await expect(page).toHaveURL(/\/radio\/station\/tahti-radio$/);
   await expect(page).not.toHaveURL(/calendar=/);
   await expect(
-    page.getByRole('heading', { name: 'Tahti Radio schedule' }),
-  ).toHaveCount(0);
+    page.getByRole('heading', { level: 1, name: 'Tahti Radio' }),
+  ).toBeVisible();
 });
 
 test('Studio Tracks rows: no pill on a public track, Private next to the upload date, length under the genre', async ({

@@ -7,8 +7,8 @@ describe('radioStationRing', () => {
   it('starts with Tahti Radio, then the curated stations in list order', () => {
     const ring = radioStationRing();
     expect(ring[0]).toEqual({
-      kind: 'channel',
-      slug: 'tahti-radio',
+      kind: 'station',
+      id: 'tahti-radio',
       name: 'Tahti Radio',
     });
     expect(
@@ -19,13 +19,19 @@ describe('radioStationRing', () => {
   it('wraps round at both ends', () => {
     const last = RADIO_STATIONS[RADIO_STATIONS.length - 1]!;
     expect(
+      radioRingNeighbors({ kind: 'station', id: 'tahti-radio' }),
+    ).toMatchObject({
+      prev: { kind: 'station', id: last.id },
+      next: { kind: 'station', id: RADIO_STATIONS[0]!.id },
+    });
+    expect(
       radioRingNeighbors({ kind: 'channel', slug: 'tahti-radio', name: 'x' }),
     ).toMatchObject({
       prev: { kind: 'station', id: last.id },
       next: { kind: 'station', id: RADIO_STATIONS[0]!.id },
     });
     expect(radioRingNeighbors({ kind: 'station', id: last.id })).toMatchObject({
-      next: { kind: 'channel', slug: 'tahti-radio' },
+      next: { kind: 'station', id: 'tahti-radio' },
     });
   });
 
@@ -41,7 +47,7 @@ describe('radioStationRing', () => {
         kind: 'station',
         id: RADIO_STATIONS[RADIO_STATIONS.length - 1]!.id,
       },
-      next: { kind: 'channel', slug: 'tahti-radio' },
+      next: { kind: 'station', id: 'tahti-radio' },
     });
   });
 

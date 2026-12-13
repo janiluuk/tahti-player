@@ -13,6 +13,9 @@ import { TrackContextMenuTrigger } from './TrackContextMenuTrigger';
 
 type TrackContextMenuProps = {
   children: ReactNode;
+  defaultOpen?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 };
 
 type SubmenuComponent = typeof TrackContextMenuSubmenu & {
@@ -28,8 +31,21 @@ type TrackContextMenuComponent = FC<TrackContextMenuProps> & {
   Submenu: SubmenuComponent;
 };
 
-const TrackContextMenuImpl: FC<TrackContextMenuProps> = ({ children }) => {
-  return <TrackContextMenuRoot>{children}</TrackContextMenuRoot>;
+const TrackContextMenuImpl: FC<TrackContextMenuProps> = ({
+  children,
+  defaultOpen,
+  open,
+  onOpenChange,
+}) => {
+  return (
+    <TrackContextMenuRoot
+      defaultOpen={defaultOpen}
+      open={open}
+      onOpenChange={onOpenChange}
+    >
+      {children}
+    </TrackContextMenuRoot>
+  );
 };
 
 export const TrackContextMenu =

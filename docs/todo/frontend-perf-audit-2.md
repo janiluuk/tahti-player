@@ -13,9 +13,12 @@ Done in Next 51j (0.0.603), cold Listen critical-path JS 2,059 → 1,902 KB raw 
 - `RadioView` loads `RadioBookingCalendar` on first open.
 - ui `TrackTable` loads dnd-kit only when a table is reorderable (`useReorderDnd`, `PlainTrackRow`), with pointer input held until it arrives.
 
+Done in Next 100c (0.0.607), initial `/` JS down to 504.3 KB gzip (budget 536 KB):
+- `RadioTrackTable` replaced `@tanstack/table-core` `TrackTable` with a lightweight semantic table (drops `trackTableLabels` 74 KB out of Listen/Radio).
+- `discover` English locale split out of the initial `i18n` bundle (`loadDiscoverNamespace` on Discover/Events/Groups/PluginStore).
+- `PlayableTrackContextMenu` lazy-loads `PlayableTrackContextMenuContent` (Radix dropdown + playlist picker) on first hover/focus/click.
+
 Left:
-- [ ] English catalogue (~350 KB raw) ships in the shell for every language (`languageStore` chunk); split per namespace / route.
-- [ ] `TrackContextMenu` (66 KB, Radix dropdown) loads with every track list; load the menu on first open.
+- [ ] Remaining English catalogue (`web` / `common`) still ships in the shell for every language (`languageStore` chunk); split further per route.
 - [ ] Three overlay stacks in the shell (`@floating-ui/react`, `@headlessui/react`, `react-aria`, plus Radix in the menu); converge on one.
 - [ ] `domMaxFeatures` (82 KB): check whether `domAnimation` covers the layout animations Listen uses.
-- [ ] `trackTableLabels` chunk (72 KB, `@tanstack/table-core`) is needed by Listen's radio history table; consider a light list for read-only tables.

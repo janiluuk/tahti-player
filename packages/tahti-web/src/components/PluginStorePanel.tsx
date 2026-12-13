@@ -20,7 +20,7 @@ import {
   type ReactNode,
 } from 'react';
 
-import { useTranslation } from '@tahti-player/i18n';
+import { loadDiscoverNamespace, useTranslation } from '@tahti-player/i18n';
 import { Box, Button, Loader, Tabs } from '@tahti-player/ui';
 
 import {
@@ -49,8 +49,13 @@ const ListenAddonsPanel = lazy(() =>
     default: module.ListenAddonsPanel,
   })),
 );
+const loadRemainingCategories = () =>
+  Promise.all([
+    import('./plugin-store/RemainingCategories'),
+    loadDiscoverNamespace(),
+  ]).then(([module]) => module);
 const DiscoveryCategory = lazy(() =>
-  import('./plugin-store/RemainingCategories').then((module) => ({
+  loadRemainingCategories().then((module) => ({
     default: module.DiscoveryCategory,
   })),
 );
@@ -75,7 +80,7 @@ const SoulseekAddonCard = lazy(() =>
   })),
 );
 const MulticastCategory = lazy(() =>
-  import('./plugin-store/RemainingCategories').then((module) => ({
+  loadRemainingCategories().then((module) => ({
     default: module.MulticastCategory,
   })),
 );
@@ -85,17 +90,17 @@ const VisualizersCategory = lazy(() =>
   })),
 );
 const ChannelCategory = lazy(() =>
-  import('./plugin-store/RemainingCategories').then((module) => ({
+  loadRemainingCategories().then((module) => ({
     default: module.ChannelCategory,
   })),
 );
 const AudioPluginsCategory = lazy(() =>
-  import('./plugin-store/RemainingCategories').then((module) => ({
+  loadRemainingCategories().then((module) => ({
     default: module.AudioPluginsCategory,
   })),
 );
 const ToolsCategory = lazy(() =>
-  import('./plugin-store/RemainingCategories').then((module) => ({
+  loadRemainingCategories().then((module) => ({
     default: module.ToolsCategory,
   })),
 );

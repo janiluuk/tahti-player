@@ -72,8 +72,9 @@ export type ArtistEvent = {
   lineup?: ArtistEventLineupEntry[];
   /** Ticket sale state from the ticket seller, for imported listings. */
   ticketStatus?: ArtistEventTicketStatus | null;
-  /** When ticket sales open, for NOT_YET. */
   ticketSaleStartsAt?: string | null;
+  priceText?: string | null;
+  isFree?: boolean | null;
 };
 
 export type ArtistEventTicketStatus = 'ON_SALE' | 'SOLD_OUT' | 'NOT_YET';
@@ -138,6 +139,11 @@ export function normalizeEvent(
     lineup: normalizeLineup(raw.lineup),
     ticketStatus: normalizeTicketStatus(raw.ticketStatus),
     ticketSaleStartsAt: raw.ticketSaleStartsAt ?? null,
+    priceText:
+      typeof raw.priceText === 'string' && raw.priceText.trim()
+        ? raw.priceText.trim()
+        : null,
+    isFree: typeof raw.isFree === 'boolean' ? raw.isFree : null,
   };
 }
 

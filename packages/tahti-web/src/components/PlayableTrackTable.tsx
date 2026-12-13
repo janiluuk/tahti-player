@@ -351,7 +351,7 @@ export function PlayableTrackTable({
         onClose={() => setConfirmAddAllOpen(false)}
       >
         <Dialog.Title>
-          Add {items.length} track{items.length === 1 ? '' : 's'} to queue?
+          {t('playableTrackTable.addTracksToQueue', { count: items.length })}
         </Dialog.Title>
         <Dialog.Description>
           {t('playableTrackTable.thisAddsEveryTrackIn')}

@@ -4,6 +4,7 @@ import {
   FC,
   ReactNode,
   useContext,
+  useEffect,
   useState,
   type MouseEvent,
 } from 'react';
@@ -246,6 +247,17 @@ export const MediaArtwork: FC<MediaArtworkProps> = ({
   const defaultSrcFor = useContext(MediaArtworkDefaultContext);
   const renditionFor = useContext(MediaArtworkRenditionContext);
   const [failedSrcs, setFailedSrcs] = useState<readonly string[]>([]);
+  useEffect(() => {
+    setFailedSrcs((prev) => (prev.length === 0 ? prev : []));
+  }, [src, thumbSrc, posterSrc]);
+  useEffect(() => {
+    if (failedSrcs.length === 0 || typeof window === 'undefined') {
+      return;
+    }
+    const reset = () => setFailedSrcs([]);
+    window.addEventListener('online', reset);
+    return () => window.removeEventListener('online', reset);
+  }, [failedSrcs.length]);
   const still = posterSrc && src && (reducedMotion || !(animate || animating));
   const ownSrc = (still ? posterSrc : src) || undefined;
   const width = renditionWidth ?? defaultRenditionWidth[size];

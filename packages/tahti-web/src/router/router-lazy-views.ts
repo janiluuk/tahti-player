@@ -412,7 +412,7 @@ export const GreenRoomView = lazyRouteComponent(
   'GreenRoomView',
 );
 export const GroupsDirectoryView = lazyRouteComponent(
-  () => import('../views/GroupsDirectoryView'),
+  () => withDiscoverStrings(import('../views/GroupsDirectoryView')),
   'GroupsDirectoryView',
 );
 export const GroupDetailView = lazyRouteComponent(
@@ -582,7 +582,7 @@ export const EmbedReleaseView = lazyRouteComponent(
 );
 
 export const EventView = lazyRouteComponent(
-  () => import('../views/EventView'),
+  () => withDiscoverStrings(import('../views/EventView')),
   'EventView',
 );
 export const EventPostView = lazyRouteComponent(

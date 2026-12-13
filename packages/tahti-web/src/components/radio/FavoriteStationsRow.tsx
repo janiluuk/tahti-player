@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { useTranslation } from '@tahti-player/i18n';
 import { Card, CardsRow } from '@tahti-player/ui';
 
-import { radioStationIdForPlayable } from '../../content/radioStations';
+import { radioStationRouteIdForPlayable } from '../../content/radioStations';
 import { RADIO_STATIONS_FILTER_MIN_ITEMS } from '../../lib/radioStationsFilter';
 import { useLibraryStore } from '../../stores/libraryStore';
 import { usePlayerStore } from '../../stores/playerStore';
@@ -47,7 +47,7 @@ export function FavoriteStationsRow() {
       }}
       filterMinItems={RADIO_STATIONS_FILTER_MIN_ITEMS}
       renderItem={({ playable }) => {
-        const stationId = radioStationIdForPlayable(playable);
+        const stationId = radioStationRouteIdForPlayable(playable);
         return (
           <Card
             surface="neutral"

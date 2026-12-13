@@ -26,7 +26,11 @@ import {
   TRACK_CONTENT_TYPES,
 } from '../../lib/contentKind';
 import { discoverTrackPlayable } from '../../lib/discoverTrackPlayable';
-import { peekSnapshot, saveSnapshot } from '../../lib/useSnapshotFetch';
+import {
+  peekSnapshot,
+  saveSnapshot,
+  SNAPSHOT_MAX_AGE_MS,
+} from '../../lib/useSnapshotFetch';
 import { onAirListing } from './onAirChannels';
 
 export type ListenSectionStatus = 'loading' | 'ready' | 'error';
@@ -163,12 +167,22 @@ function useListenSection<T>(
       : { data: empty, status: 'loading' };
   });
   const shownKey = useRef(cacheKey);
+  const [refreshTick, setRefreshTick] = useState(0);
+  const loadedAtRef = useRef<number | null>(readSection(cacheKey)?.at ?? null);
+  const statusRef = useRef<ListenSectionStatus>(state.status);
+  statusRef.current = state.status;
 
   useEffect(() => {
     const hit = readSection(cacheKey) as { data: T; at: number } | null;
     const keyChanged = shownKey.current !== cacheKey;
     shownKey.current = cacheKey;
-    if (hit && reloadKey === 0 && Date.now() - hit.at < LISTEN_CACHE_TTL_MS) {
+    if (
+      hit &&
+      reloadKey === 0 &&
+      refreshTick === 0 &&
+      Date.now() - hit.at < LISTEN_CACHE_TTL_MS
+    ) {
+      loadedAtRef.current = hit.at;
       setState({ data: hit.data, status: 'ready' });
       return;
     }
@@ -184,7 +198,9 @@ function useListenSection<T>(
     });
     load()
       .then((data) => {
-        writeSection(cacheKey, { data, at: Date.now() });
+        const now = Date.now();
+        loadedAtRef.current = now;
+        writeSection(cacheKey, { data, at: now });
         if (!cancelled) {
           setState({ data, status: 'ready' });
         }
@@ -201,8 +217,34 @@ function useListenSection<T>(
     return () => {
       cancelled = true;
     };
-    // `empty` is a module-level constant at every call site.
-  }, [load, reloadKey, cacheKey]);
+  }, [load, reloadKey, refreshTick, cacheKey]);
+
+  useEffect(() => {
+    if (typeof document === 'undefined' || typeof window === 'undefined') {
+      return;
+    }
+    const refreshIfStale = () => {
+      if (document.visibilityState === 'hidden') {
+        return;
+      }
+      const at = loadedAtRef.current;
+      if (
+        statusRef.current === 'error' ||
+        at === null ||
+        Date.now() - at >= SNAPSHOT_MAX_AGE_MS
+      ) {
+        setRefreshTick((n) => n + 1);
+      }
+    };
+    const timer = window.setInterval(refreshIfStale, SNAPSHOT_MAX_AGE_MS);
+    document.addEventListener('visibilitychange', refreshIfStale);
+    window.addEventListener('online', refreshIfStale);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', refreshIfStale);
+      window.removeEventListener('online', refreshIfStale);
+    };
+  }, [cacheKey]);
 
   const setData = useCallback<Dispatch<SetStateAction<T>>>(
     (next) => {

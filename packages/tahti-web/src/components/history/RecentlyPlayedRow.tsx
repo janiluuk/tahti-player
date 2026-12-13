@@ -6,7 +6,7 @@ import { i18n, useTranslation } from '@tahti-player/i18n';
 import { Card, CardsRow } from '@tahti-player/ui';
 
 import type { TahtiPlayable } from '../../api/types';
-import { radioStationIdForPlayable } from '../../content/radioStations';
+import { radioStationRouteIdForPlayable } from '../../content/radioStations';
 import { resolveLocalPlayableForReplay } from '../../lib/nativeLibrary';
 import { placeholderArtworkUrl } from '../../lib/placeholderArt';
 import { useLibraryStore } from '../../stores/libraryStore';
@@ -75,7 +75,7 @@ export function RecentlyPlayedRow() {
         nothingFound: t('listen.nothingFound'),
       }}
       renderItem={({ playable }) => {
-        const stationId = radioStationIdForPlayable(playable);
+        const stationId = radioStationRouteIdForPlayable(playable);
         return (
           <Card
             surface="neutral"

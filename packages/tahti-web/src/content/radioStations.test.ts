@@ -7,6 +7,7 @@ import {
   radioStation,
   radioStationIdForPlayable,
   radioStationPlayable,
+  radioStationRouteIdForPlayable,
   stationNowPlayingSource,
 } from './radioStations';
 
@@ -103,6 +104,30 @@ describe('radioStationIdForPlayable', () => {
     ]) {
       expect(radioStationIdForPlayable(playable)).toBeUndefined();
     }
+  });
+
+  it('resolves Tahti Radio and catalog stations via radioStationRouteIdForPlayable', () => {
+    expect(
+      radioStationRouteIdForPlayable({
+        id: 'radio:tahti-radio',
+        title: 'Tahti Radio',
+        artist: 'Tahti Radio',
+      }),
+    ).toBe('tahti-radio');
+    expect(
+      radioStationRouteIdForPlayable({
+        id: 'radio-widget:radio-helsinki',
+        title: 'Radio Helsinki',
+        artist: 'Finnish · Talk / Variety',
+      }),
+    ).toBe('radio-helsinki');
+    expect(
+      radioStationRouteIdForPlayable({
+        id: 'sound:s1',
+        title: 'Track',
+        artist: 'Artist',
+      }),
+    ).toBeUndefined();
   });
 });
 

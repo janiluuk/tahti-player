@@ -4325,6 +4325,8 @@
       "cancel": "Cancel"
     },
     "playableTrackTable": {
+      "addTracksToQueue_one": "Add {{count}} track to queue?",
+      "addTracksToQueue_other": "Add {{count}} tracks to queue?",
       "thisAddsEveryTrackIn": "This adds every track in this list to your play queue.",
       "cancel": "Cancel",
       "addToQueue": "Add to queue"
