@@ -86,6 +86,26 @@ describe('TrackDetailView', () => {
     expect(screen.queryByTestId('track-listen-page')).toBeNull();
   });
 
+  it('shows unavailable instead of a refresh error when a cached track returns 404 JSON', async () => {
+    const first = await renderWithRouter(<TrackDetailView id={TRACK_ID} />);
+    await settle();
+    expect(screen.getByTestId('track-listen-page')).toBeTruthy();
+    first.unmount();
+
+    vi.stubEnv('VITE_FORCE_MOCK', '');
+    vi.stubEnv('VITE_ALLOW_MOCK_FALLBACK', '0');
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response('{"error":"Track not found"}', { status: 404 }),
+    );
+    await renderWithRouter(<TrackDetailView id={TRACK_ID} />);
+    await settle();
+    expect(
+      screen.queryByText('Could not refresh; showing the last loaded version.'),
+    ).toBeNull();
+    expect(screen.queryByText('Track not found')).toBeNull();
+    expect(screen.getByText('Track unavailable')).toBeTruthy();
+  });
+
   describe('an upload that is still processing', () => {
     beforeEach(() => {
       useAuthStore.setState({

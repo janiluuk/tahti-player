@@ -297,7 +297,7 @@ describe('SmartLinkView', () => {
       {
         enqueueRest: [
           expect.objectContaining({
-            id: 'sound:t2',
+            id: 'release-track:t2',
             streamUrl: 'https://cdn/t2.m3u8',
             protocol: 'hls',
           }),

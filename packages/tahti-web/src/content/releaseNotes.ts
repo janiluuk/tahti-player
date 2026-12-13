@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.598',
+    version: '0.0.599',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Opening a track that was removed or made private now shows Track unavailable cleanly instead of a stale refresh error, and unlinked release tracks keep their own playback identity.',
           'Every 3D visualizer — including water ripples, interactive points, line tangle, reactive grid and both backdrop presets — now draws from the full cover art palette.',
           'Events from other calendars link to their original page right under the ticket link, and the note at the bottom of the event is gone, so the page reads cleaner.',
           'The radio screen no longer shows a Back to radio button over the player, since everything you play there is radio.',
