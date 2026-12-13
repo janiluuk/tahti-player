@@ -1,12 +1,12 @@
 import { webT } from '../../lib/webT';
 import type { FetchMeta } from '../client';
-import { DEMO_MP3 } from '../mock';
 import {
   allowMockFallback,
   apiErrorMeta,
   isForceMock,
   mockFallbackMeta,
 } from '../mode';
+import { DEMO_MP3 } from '../playables';
 import { addMockSoundVersion } from '../sound-versions';
 import type {
   EditList,

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { FC, useState } from 'react';
 import { vi } from 'vitest';
@@ -123,6 +123,11 @@ describe('TrackTable', () => {
       />,
     );
     await findByText('Track 1');
+    await waitFor(() =>
+      expect(
+        document.querySelector('[aria-roledescription="sortable"]'),
+      ).not.toBeNull(),
+    );
     expect(asFragment()).toMatchSnapshot();
   });
 

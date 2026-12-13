@@ -9,7 +9,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
 import { useTranslation, type TFunction } from '@tahti-player/i18n';
-import { Button, ButtonAnchor, Dialog, Input, Tooltip } from '@tahti-player/ui';
+import { Button, ButtonAnchor, Dialog, Input } from '@tahti-player/ui';
 
 import { fetchSpotifyArtistProfile } from '../api/distribution';
 import { fetchConnectionStatus, oauthStartUrl } from '../api/sources/catalog';
@@ -39,6 +39,8 @@ import {
   listenBlockLabel,
   useListenerWidgetsStore,
 } from '../stores/listenerWidgetsStore';
+import { readOauthReturn } from './addListenWidgetOauth';
+import { AddListenWidgetTrigger } from './AddListenWidgetTrigger';
 import { SourceServiceIcon } from './SourceServiceIcon';
 
 type OwnPlaylist = {
@@ -184,23 +186,6 @@ async function resolvePastedTitle(
   return null;
 }
 
-type OauthReturn = { service: ListenerWidgetType; status: string };
-
-function readOauthReturn(): OauthReturn | null {
-  if (typeof window === 'undefined') {
-    return null;
-  }
-  const params = new URLSearchParams(window.location.search);
-  const spotify = params.get('spotify');
-  const sc = params.get('sc');
-  const id = spotify ? 'spotify' : sc ? 'soundcloud' : null;
-  const service = LISTENER_WIDGET_TYPES.find((entry) => entry.id === id);
-  if (!service) {
-    return null;
-  }
-  return { service, status: (spotify ?? sc) as string };
-}
-
 function oauthReturnError(
   status: string,
   service: string,
@@ -236,7 +221,13 @@ function clearOauthReturnParams() {
  * once then tap a playlist/set to add it; paste stays as a fallback for
  * every source, with auto-filled row names where the service can resolve
  * them. */
-export function AddListenWidgetDialog() {
+export function AddListenWidgetDialog({
+  openRequest = 0,
+  hideTrigger = false,
+}: {
+  openRequest?: number;
+  hideTrigger?: boolean;
+} = {}) {
   const { t } = useTranslation(['web', 'listen']);
   const signedIn = useAuthStore((s) => Boolean(s.user));
   const addInstance = useListenerWidgetsStore((s) => s.addInstance);
@@ -245,7 +236,13 @@ export function AddListenWidgetDialog() {
   );
   const showListenBlock = useListenerWidgetsStore((s) => s.showListenBlock);
   const instances = useListenerWidgetsStore((s) => s.instances);
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(openRequest > 0);
+
+  useEffect(() => {
+    if (openRequest > 0) {
+      setIsOpen(true);
+    }
+  }, [openRequest]);
   const [view, setView] = useState<'services' | 'playlist' | 'addons'>(
     'services',
   );
@@ -396,21 +393,9 @@ export function AddListenWidgetDialog() {
 
   return (
     <>
-      <Tooltip content={t('listen:addListenWidget.open')} side="top">
-        <Button
-          size="icon"
-          variant="secondary"
-          onClick={() => setIsOpen(true)}
-          aria-label={t('listen:addListenWidget.open')}
-          data-testid="add-listen-widget"
-          className="md:w-auto md:gap-2 md:px-4"
-        >
-          <PlusIcon size={17} aria-hidden />
-          <span aria-hidden className="hidden md:inline">
-            {t('listen.addWidget')}
-          </span>
-        </Button>
-      </Tooltip>
+      {hideTrigger ? null : (
+        <AddListenWidgetTrigger onOpen={() => setIsOpen(true)} />
+      )}
       <Dialog.Root isOpen={isOpen} onClose={close} className="max-w-xl">
         {view === 'services' ? (
           <>

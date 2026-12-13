@@ -17,10 +17,10 @@ import {
 
 import { fetchChannel } from '../api/client';
 import type { OnAirChannel } from '../api/listen';
-import { AddListenWidgetDialog } from '../components/AddListenWidgetDialog';
 import { DiscoWidgetsSection } from '../components/disco-widgets/DiscoWidgetsSection';
 import { DiscoverGatewayBackground } from '../components/DiscoverGatewayBackground';
 import { GuidelinesBanner } from '../components/GuidelinesBanner';
+import { LazyAddListenWidgetDialog } from '../components/LazyAddListenWidgetDialog';
 import {
   NewReleasesRow,
   TahtiSelectsRow,
@@ -370,7 +370,7 @@ export function ListenView() {
           </span>
         </Button>
       </Tooltip>
-      <AddListenWidgetDialog />
+      <LazyAddListenWidgetDialog />
       {reordering || hiddenListenBlockIds.length > 0 ? (
         <Button
           size="sm"

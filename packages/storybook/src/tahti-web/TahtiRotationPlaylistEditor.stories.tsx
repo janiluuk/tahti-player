@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { AdminSelectsItem } from '@tahti-web/api/admin';
 import { TahtiRotationPlaylistEditor } from '@tahti-web/components/TahtiRotationPlaylistEditor';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 const meta: Meta<typeof TahtiRotationPlaylistEditor> = {
   title: 'Tahti/Studio/TahtiRotationPlaylistEditor',
@@ -100,6 +100,11 @@ export const MoveFromRowMenu: Story = {
   args: { items },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
+    await waitFor(() =>
+      expect(
+        canvasElement.querySelector('[aria-roledescription="sortable"]'),
+      ).not.toBeNull(),
+    );
     const [firstRow] = canvas.getAllByTestId('track-row');
     await userEvent.click(
       within(firstRow!).getByTestId('track-context-menu-button'),

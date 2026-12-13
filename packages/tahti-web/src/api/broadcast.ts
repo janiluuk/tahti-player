@@ -1,7 +1,6 @@
 import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from './client';
-import { DEMO_MP3 } from './mock';
 import {
   applyMockPreflightPatch,
   endMockLiveEpisode,
@@ -24,6 +23,7 @@ import {
   isForceMock,
   mockFallbackMeta,
 } from './mode';
+import { DEMO_MP3 } from './playables';
 import { requestJson, RequestJsonError } from './request-json';
 import type { TahtiPlayable } from './types';
 

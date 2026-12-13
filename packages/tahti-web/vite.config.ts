@@ -176,6 +176,8 @@ function reviewStateApiPlugin(): Plugin {
   };
 }
 
+const MOCK_MODULE = /[\\/]src[\\/]api[\\/](?:.*[\\/])?mock[^\\/]*\.ts$/;
+
 export default defineConfig(({ command, mode }) => {
   if (process.env.VITEST) {
     // ICU reads the locale once at process start, so it has to be in the
@@ -221,6 +223,13 @@ export default defineConfig(({ command, mode }) => {
     build: {
       // A mock bundle never lands in dist/, the directory deploys ship.
       outDir: e2eMock ? 'dist-e2e-mock' : 'dist',
+      rollupOptions: {
+        treeshake: {
+          // Mock fixtures only build data; marking them side-effect free lets
+          // a production build drop whatever only `isForceMock()` paths use.
+          moduleSideEffects: (id) => !MOCK_MODULE.test(id),
+        },
+      },
     },
     server: {
       host: process.env.VITE_HOST ?? 'localhost',

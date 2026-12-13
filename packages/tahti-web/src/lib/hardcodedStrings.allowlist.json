@@ -497,6 +497,7 @@
     "A radio show played the track and asked people to download it.",
     "Demo Artist"
   ],
+  "api/playables.ts": ["Tahti Radio"],
   "api/radio-public.ts": ["DJ Moonlight", "Northern Lights"],
   "api/revenue.ts": ["Track purchase — ${order.title}"],
   "api/rss-feed.ts": [

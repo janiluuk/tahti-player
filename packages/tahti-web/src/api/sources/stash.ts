@@ -1,8 +1,8 @@
 import { i18n } from '@tahti-player/i18n';
 
 import type { FetchMeta } from '.././client';
-import { DEMO_MP3 } from '.././mock';
 import { isForceMock } from '.././mode';
+import { DEMO_MP3 } from '.././playables';
 import { requestJson } from '.././request-json';
 import { putToStorage } from '../storage-upload';
 import { failMeta } from './shared';

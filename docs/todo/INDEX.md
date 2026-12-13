@@ -134,7 +134,9 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | blocked | [desktop-smart-playlists.md](desktop-smart-playlists.md) | Manual check on real 10k+ desktop library |
 | blocked | [import-provider-set-to-native-library.md](import-provider-set-to-native-library.md) | Manual desktop run vs real hearthis.at / SoundCloud |
 | partial | [desktop-ui-slowness.md](desktop-ui-slowness.md) | Ambient backdrop cheap path + softer PlayerBar blur (2026-11-19); waiting on the user's scroll check |
-| [frontend-perf-audit-2](frontend-perf-audit-2.md) | open | Second bundle / first-load performance pass for tahti-web |
+| partial | [frontend-perf-audit-2.md](frontend-perf-audit-2.md) | Cold Listen JS 660 → 609 KB gzip (0.0.603); left: English catalogue split, lazy track menu, one overlay stack, motion features, light read-only tables |
+| open | [tahti-radio-themed-shows.md](tahti-radio-themed-shows.md) | Tahti Radio named shows that wrap a style of tracks, shown with now playing; track history and upcoming programmes for every station |
+| open | [track-release-audit.md](track-release-audit.md) | Audit button for uploaded tracks: loudness, peaks, silence; suggests normalize, crop, fades before release |
 
 ## Fold rule (copy into CLAUDE / chat)
 

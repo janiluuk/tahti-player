@@ -1,5 +1,5 @@
 import type { OnAirChannel, OnAirChannelResponse } from '../../api/listen';
-import { TAHTI_RADIO_SLUG } from '../../api/mock';
+import { TAHTI_RADIO_SLUG } from '../../api/playables';
 import { isPlausiblePublicName } from '../../lib/publicDisplayName';
 import type { StationHealth } from '../../stores/stationHealthStore';
 

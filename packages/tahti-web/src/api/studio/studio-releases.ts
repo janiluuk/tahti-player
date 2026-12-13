@@ -2,10 +2,11 @@ import { i18n } from '@tahti-player/i18n';
 
 import { webT } from '../../lib/webT';
 import type { FetchMeta } from '../client';
-import { DEMO_MP3, mockProfile } from '../mock';
+import { mockProfile } from '../mock';
 import { mockFixture } from '../mock-overrides';
 import { getMockSessionUser } from '../mock-session';
 import { apiErrorMeta, isForceMock } from '../mode';
+import { DEMO_MP3 } from '../playables';
 import { mockReleaseTrackStems } from '../release-track-stems';
 import { putToStorage } from '../storage-upload';
 import type {
