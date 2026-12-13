@@ -13,6 +13,17 @@ const STORAGE_KEY = 'tahti-web-internet-radio-presets';
 
 const INITIAL_PRESETS: MockInternetRadioPreset[] = [
   {
+    id: 'preset-jouluradio',
+    name: 'Jouluradio',
+    genre: 'Christmas',
+    description: 'Finnish seasonal Christmas radio station.',
+    iconUrl: 'https://livetaajuus.fi/media/logos/jouluradio.png',
+    programmingUrl: null,
+    streamUrl:
+      'https://aud-stream-jouluradio01.nm-elemental.nelonenmedia.fi/master.m3u8',
+    enabled: true,
+  },
+  {
     id: 'preset-ylex',
     name: 'YleX',
     genre: 'Pop / Hits',

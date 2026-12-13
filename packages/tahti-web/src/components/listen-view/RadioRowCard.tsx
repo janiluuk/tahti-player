@@ -14,7 +14,6 @@ import {
 } from '../../content/radioStations';
 import { useImageWithFallback } from '../../hooks/useImageWithFallback';
 import { prefetchListenCardIntent } from '../../lib/intentRoutePrefetch';
-import { placeholderArtworkUrl } from '../../lib/placeholderArt';
 import { streamFailureLabel } from '../../lib/streamFailure';
 import type { SavedBrowserStation } from '../../stores/listenerWidgetsStore';
 import { useStationFailure } from '../StationUnavailableNotice';
@@ -121,7 +120,8 @@ export function RadioRowCard({
         subtitle={unavailable ?? nowPlaying ?? t('radio.stationCardSubtitle')}
         playLabel={failedPlayLabel}
         itemName={item.title}
-        src={item.playable.coverUrl ?? placeholderArtworkUrl(item.id)}
+        src={item.playable.coverUrl || undefined}
+        seed={item.id}
         isPlaying={isPlaying}
         onPlay={onPlay}
         favorited={favorited}
@@ -153,7 +153,8 @@ export function RadioRowCard({
         }
         playLabel={failedPlayLabel}
         itemName={station.name}
-        src={station.iconUrl ?? placeholderArtworkUrl(item.id)}
+        src={station.iconUrl || undefined}
+        seed={item.id}
         isPlaying={isPlaying}
         playDisabled={!station.streamUrl}
         onPlay={station.streamUrl ? onPlay : undefined}
@@ -188,7 +189,8 @@ export function RadioRowCard({
           }
           playLabel={failedPlayLabel}
           itemName={station.name}
-          src={station.favicon ?? placeholderArtworkUrl(item.id)}
+          src={station.favicon || undefined}
+          seed={item.id}
           isPlaying={isPlaying}
           onPlay={onPlay}
           favorited={favorited}
@@ -231,7 +233,8 @@ export function RadioRowCard({
           }
           playLabel={failedPlayLabel}
           itemName={preset.name}
-          src={presetLogo ?? placeholderArtworkUrl(item.id)}
+          src={presetLogo || undefined}
+          seed={item.id}
           isPlaying={isPlaying}
           playDisabled={!preset.streamUrl}
           onPlay={() => {

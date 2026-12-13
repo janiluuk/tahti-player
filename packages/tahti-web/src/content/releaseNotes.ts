@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.605',
+    version: '0.0.606',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Jouluradio is in everyone’s Stations row for the season, and stations without a logo show Tahti’s artwork instead of a blank tile.',
           'Events starting within two days say Today 18:00 or Tomorrow 15:00, so you see at a glance how soon they are.',
           'The full-screen event banner keeps its previous and next arrows, so you can flip through events without closing it.',
           'The event page is tidier: Add to calendar is a single calendar button, and the link to the event’s own page has an icon like the other details.',

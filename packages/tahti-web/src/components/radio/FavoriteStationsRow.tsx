@@ -5,7 +5,6 @@ import { useTranslation } from '@tahti-player/i18n';
 import { Card, CardsRow } from '@tahti-player/ui';
 
 import { radioStationIdForPlayable } from '../../content/radioStations';
-import { placeholderArtworkUrl } from '../../lib/placeholderArt';
 import { RADIO_STATIONS_FILTER_MIN_ITEMS } from '../../lib/radioStationsFilter';
 import { useLibraryStore } from '../../stores/libraryStore';
 import { usePlayerStore } from '../../stores/playerStore';
@@ -70,7 +69,8 @@ export function FavoriteStationsRow() {
                 ? t('listen.internetRadioBadge')
                 : playable.artist
             }
-            src={playable.coverUrl ?? placeholderArtworkUrl(playable.id)}
+            src={playable.coverUrl || undefined}
+            seed={playable.id}
             isPlaying={isActive(playable.id)}
             onPlay={() => {
               if (currentId === playable.id) {
