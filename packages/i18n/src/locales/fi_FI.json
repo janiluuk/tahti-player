@@ -9004,7 +9004,8 @@
       "shownToast": "Tapahtuma näytetään taas",
       "importNow": "Hae kaupunkien tapahtumat nyt",
       "importQueued": "Haku aloitettu. Uudet tapahtumat näkyvät minuutin parin päästä.",
-      "facebook": "järjestäjän Facebook-sivu"
+      "facebook": "järjestäjän Facebook-sivu",
+      "discord": "Discord"
     },
     "strings50n": {
       "placeAt": "Sijoita {{title}} kohtaan {{time}}",

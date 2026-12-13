@@ -9004,7 +9004,8 @@
       "shownToast": "Listing shown again",
       "importNow": "Import city events now",
       "importQueued": "Import started. New listings show up in a minute or two.",
-      "facebook": "organiser's Facebook page"
+      "facebook": "organiser's Facebook page",
+      "discord": "Discord"
     },
     "strings50n": {
       "placeAt": "Place {{title}} at {{time}}",

@@ -1,22 +1,20 @@
 # Import events from Discord channels
 
-**Status:** open
+**Status:** partial
 
 Requested 2026-12-13: periodically import music/club events from Discord channels that the owner can invite a bot to (or supply credentials for).
 
-## Scope
+## Done
 
-- **Credentials & access (`../tahti-org`):**
-  - Support a Discord bot token (`DISCORD_BOT_TOKEN`) plus configured guild/channel IDs (`DISCORD_EVENT_CHANNELS` / `DISCORD_EVENT_GUILDS`), and optional alternate credentials/webhook-or-API config when inviting a bot isn't available.
-  - Read both **Guild Scheduled Events** (`GET /guilds/{guild.id}/scheduled-events`) and recent messages/embeds/attachments in configured event channels (`GET /channels/{channel.id}/messages`, incremental since last cursor/message ID).
-- **Parsing & deduplication (`../tahti-org` worker):**
-  - Extract title, start/end time, venue/city, ticket/price (`priceText` / `isFree`), cover image attachment/embed, and jump URL (`https://discord.com/channels/{guildId}/{channelId}/{messageId}` or scheduled event link).
-  - Run through the existing clutter/15+ filter, venue geocoding/matching, and cross-source dedup alongside Linked Events, Biletti, Konekellari, Klubitus, and Facebook Pages.
-  - Schedule periodically in the worker alongside the daily events import (and wire into `POST /api/admin/events/import` + dry-run CLI check).
+- **Worker importer (`tahti-org#1249`, `apps/worker/src/jobs/import-discord-events.ts`):**
+  - Wired into the daily `import-helsinki-music-events` cron (03:35) and manual `POST /api/admin/events/import` trigger; off until configured.
+  - Supports a shared bot token (`DISCORD_BOT_TOKEN`) plus per-source credentials (`DISCORD_SOURCE_TOKENS=id=token,...`), Guild Scheduled Events (`DISCORD_EVENT_GUILDS=guildId:Label,...`), and announcement channels (`DISCORD_EVENT_CHANNELS=guildId/channelId:Label,...`).
+  - Parses Discord `<t:...>` timestamps, ISO dates, Finnish `DD.MM.YYYY` dates, embeds, attachments, ticket links, and price/free hints; runs every candidate through `importClutterReason` (15+/clutter filter) and `upsertExternalEvents` (`externalSource: 'discord'`) for refresh, cancellation, and cross-source dedup.
+  - Passed env vars through `infra/docker-compose.stack.yml` and documented them in `infra/stack.env.vimage.example`.
 - **Web (`tahti-web`):**
-  - Recognize `importedFrom: 'discord'` in event source labels and "See it on Discord" outbound link.
-  - Admin events / import status visibility (configured channels, last import count).
+  - Added `importedFrom: 'discord'` in `eventSource.ts` (`eventSource.discord` in EN + FI) and `SOURCE_SITES.discord = 'Discord'` so `EventView` labels Discord imports and shows "See it on Discord".
 
-## Open / needs before live run
+## Left
 
-- Create a Discord application + bot (`Read Message History`, `View Channels`, `Manage Events` / scheduled events read) and invite it to the target servers, or supply the target channel list & credentials in `stack.env`.
+- Create a Discord application + bot (`Read Message History`, `View Channels`, scheduled events read) and invite it to target servers, or set `DISCORD_BOT_TOKEN` / `DISCORD_EVENT_GUILDS` / `DISCORD_EVENT_CHANNELS` / `DISCORD_SOURCE_TOKENS` in `stack.env` and run a live import check.
+- Optional: admin events / import status visibility showing configured Discord channels and last import count.
