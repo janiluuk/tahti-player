@@ -13,6 +13,7 @@ export type TrackTableContextValue<T extends Track> = {
    * key selection/reorder state by item identity, not row position, since
    * sorting/filtering changes a row's index without changing its data. */
   getItemId: (track: T, index: number) => string;
+  onRowContextMenu?: (track: T, point: { x: number; y: number }) => void;
 };
 
 // any is unavoidable here due to the generics

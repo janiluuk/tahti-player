@@ -39,188 +39,218 @@ function CategoryList({
 }
 
 export function TransparencyMethodologyView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   return (
     <ViewShell
-      title={t('transparencyMethodology.transparencyMethodology')}
+      title={t('governance:transparencyMethodology.transparencyMethodology')}
       classes={{ root: 'px-0 pt-0 mx-auto max-w-3xl', content: 'gap-8' }}
     >
       <PageBackLink
         to="/transparency"
-        label={t('transparencyMethodology.transparency')}
+        label={t('governance:transparencyMethodology.transparency')}
       />
 
-      <Section title={t('transparencyMethodology.principles')}>
+      <Section title={t('governance:transparencyMethodology.principles')}>
         <p className="text-foreground-secondary text-sm">
-          {t('transparencyMethodology.tahtiRyIsAFinnish')}
+          {t('governance:transparencyMethodology.tahtiRyIsAFinnish')}
         </p>
         <p className="text-foreground-secondary text-sm">
-          {t('transparencyMethodology.theGoalIsRadicalTransparency')}
+          {t('governance:transparencyMethodology.theGoalIsRadicalTransparency')}
         </p>
       </Section>
 
-      <Section title={t('transparencyMethodology.revenueCategories')}>
+      <Section
+        title={t('governance:transparencyMethodology.revenueCategories')}
+      >
         <CategoryList
           entries={[
             {
               term: 'REVENUE_SUBSCRIPTION',
               body: t(
-                'transparencyMethodologyView.monthlyMembershipFeesFromArtist',
+                'governance:transparencyMethodologyView.monthlyMembershipFeesFromArtist',
               ),
             },
             {
               term: 'REVENUE_DISTRIBUTION',
               body: t(
-                'transparencyMethodologyView.distributionHandlingFeesChargedTo',
+                'governance:transparencyMethodologyView.distributionHandlingFeesChargedTo',
               ),
             },
             {
               term: 'REVENUE_GRANT_INBOUND',
-              body: t('transparencyMethodologyView.grantsReceivedFromPublicOr'),
+              body: t(
+                'governance:transparencyMethodologyView.grantsReceivedFromPublicOr',
+              ),
             },
             {
               term: 'REVENUE_DONATION',
               body: t(
-                'transparencyMethodologyView.voluntaryDonationsFromSupporters',
+                'governance:transparencyMethodologyView.voluntaryDonationsFromSupporters',
               ),
             },
           ]}
         />
       </Section>
 
-      <Section title={t('transparencyMethodology.costCategories')}>
+      <Section title={t('governance:transparencyMethodology.costCategories')}>
         <CategoryList
           entries={[
             {
               term: 'COST_INFRASTRUCTURE',
               body: t(
-                'transparencyMethodologyView.serversBandwidthColocationDomainRegistrations',
+                'governance:transparencyMethodologyView.serversBandwidthColocationDomainRegistrations',
               ),
             },
             {
               term: 'COST_DISTRIBUTION_PASSTHROUGH',
               body: t(
-                'transparencyMethodologyView.revelatorApiCostPassedDirectly',
+                'governance:transparencyMethodologyView.revelatorApiCostPassedDirectly',
               ),
             },
             {
               term: 'COST_OPERATIONS',
               body: t(
-                'transparencyMethodologyView.paymentProcessingFeesStripeSubscriptions',
+                'governance:transparencyMethodologyView.paymentProcessingFeesStripeSubscriptions',
               ),
             },
             {
               term: 'COST_SALARY',
               body: t(
-                'transparencyMethodologyView.boardCompensationAndAnyPaid',
+                'governance:transparencyMethodologyView.boardCompensationAndAnyPaid',
               ),
             },
             {
               term: 'COST_AUDIT',
               body: t(
-                'transparencyMethodologyView.annualStatutoryAuditAndAccounting',
+                'governance:transparencyMethodologyView.annualStatutoryAuditAndAccounting',
               ),
             },
             {
               term: 'COST_PROFESSIONAL_SERVICES',
               body: t(
-                'transparencyMethodologyView.legalAdviceTranslationAdHoc',
+                'governance:transparencyMethodologyView.legalAdviceTranslationAdHoc',
               ),
             },
           ]}
         />
       </Section>
 
-      <Section title={t('transparencyMethodology.disbursements')}>
+      <Section title={t('governance:transparencyMethodology.disbursements')}>
         <CategoryList
           entries={[
             {
               term: 'GRANT_DISBURSEMENT',
-              body: t('transparencyMethodologyView.annualArtistGrantsPaidTo'),
+              body: t(
+                'governance:transparencyMethodologyView.annualArtistGrantsPaidTo',
+              ),
             },
             {
               term: 'RESERVE_TRANSFER',
-              body: t('transparencyMethodologyView.movementsToOrFromThe'),
+              body: t(
+                'governance:transparencyMethodologyView.movementsToOrFromThe',
+              ),
             },
           ]}
         />
       </Section>
 
-      <Section title={t('transparencyMethodology.howSurplusIsCalculated')}>
+      <Section
+        title={t('governance:transparencyMethodology.howSurplusIsCalculated')}
+      >
         <p className="text-foreground-secondary text-sm">
-          {t('transparencyMethodologyText.surplus')}
+          {t('governance:transparencyMethodologyText.surplus')}
         </p>
       </Section>
 
-      <Section title={t('transparencyMethodology.engagementUnitsGrantFormula')}>
+      <Section
+        title={t(
+          'governance:transparencyMethodology.engagementUnitsGrantFormula',
+        )}
+      >
         <p className="text-foreground-secondary text-sm">
           {withSlot(
-            t('transparencyMethodologyText.engagementIntro', { units: SLOT }),
-            <em>{t('transparencyMethodologyText.engagementUnits')}</em>,
+            t('governance:transparencyMethodologyText.engagementIntro', {
+              units: SLOT,
+            }),
+            <em>
+              {t('governance:transparencyMethodologyText.engagementUnits')}
+            </em>,
           )}
         </p>
         <ul className="text-foreground-secondary list-disc space-y-1 pl-5 text-sm">
           <li>
             <strong className="text-foreground">
-              {t('transparencyMethodology.download')}
+              {t('governance:transparencyMethodology.download')}
             </strong>{' '}
-            {t('transparencyMethodologyText.downloadUnit')}
+            {t('governance:transparencyMethodologyText.downloadUnit')}
           </li>
           <li>
             <strong className="text-foreground">
-              {t('transparencyMethodology.fanSubscription')}
+              {t('governance:transparencyMethodology.fanSubscription')}
             </strong>{' '}
-            {t('transparencyMethodologyText.fanSubscriptionUnit')}
+            {t('governance:transparencyMethodologyText.fanSubscriptionUnit')}
           </li>
         </ul>
         <p className="text-foreground-secondary text-sm">
-          {t('transparencyMethodology.passiveStreamingHlsPlaybackDoes')}
+          {t(
+            'governance:transparencyMethodology.passiveStreamingHlsPlaybackDoes',
+          )}
         </p>
       </Section>
 
-      <Section title={t('transparencyMethodology.dataPipeline')}>
+      <Section title={t('governance:transparencyMethodology.dataPipeline')}>
         <ol className="text-foreground-secondary list-decimal space-y-1 pl-5 text-sm">
-          <li>{codeText(t('transparencyMethodologyText.pipelineStripe'))}</li>
           <li>
-            {t(
-              'transparencyMethodology.theTreasurerManuallyEntersInfrastructure',
+            {codeText(
+              t('governance:transparencyMethodologyText.pipelineStripe'),
             )}
           </li>
-          <li>{codeText(t('transparencyMethodologyText.pipelineRollup'))}</li>
-          <li>{codeText(t('transparencyMethodologyText.pipelineApi'))}</li>
+          <li>
+            {t(
+              'governance:transparencyMethodology.theTreasurerManuallyEntersInfrastructure',
+            )}
+          </li>
+          <li>
+            {codeText(
+              t('governance:transparencyMethodologyText.pipelineRollup'),
+            )}
+          </li>
+          <li>
+            {codeText(t('governance:transparencyMethodologyText.pipelineApi'))}
+          </li>
         </ol>
       </Section>
 
-      <Section title={t('transparencyMethodology.publicApi')}>
+      <Section title={t('governance:transparencyMethodology.publicApi')}>
         <p className="text-foreground-secondary text-sm">
-          {t('transparencyMethodology.allEndpointsReturnJsonAnd')}
+          {t('governance:transparencyMethodology.allEndpointsReturnJsonAnd')}
         </p>
         <ul className="text-foreground-secondary list-disc space-y-1 pl-5 text-sm">
           <li>
             <code className="font-mono text-xs">
               GET /api/v1/transparency/monthly_rollup?year=YYYY
             </code>{' '}
-            {t('transparencyMethodologyText.apiMonthly')}
+            {t('governance:transparencyMethodologyText.apiMonthly')}
           </li>
           <li>
             <code className="font-mono text-xs">
               GET /api/v1/transparency/ytd
             </code>{' '}
-            {t('transparencyMethodologyText.apiYtd')}
+            {t('governance:transparencyMethodologyText.apiYtd')}
           </li>
           <li>
             <code className="font-mono text-xs">
               GET /api/v1/transparency/categories
             </code>{' '}
-            {t('transparencyMethodologyText.apiCategories')}
+            {t('governance:transparencyMethodologyText.apiCategories')}
           </li>
         </ul>
       </Section>
 
       <footer className="text-foreground-secondary border-border border-t pt-4 text-xs">
-        {t('transparencyMethodologyText.footer')}{' '}
+        {t('governance:transparencyMethodologyText.footer')}{' '}
         <Link to="/status" className="underline-offset-2 hover:underline">
-          {t('transparencyMethodology.platformStatus')}
+          {t('governance:transparencyMethodology.platformStatus')}
         </Link>
       </footer>
     </ViewShell>

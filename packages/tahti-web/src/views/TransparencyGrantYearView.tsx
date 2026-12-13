@@ -24,7 +24,7 @@ function centsLabel(raw: string | number) {
 }
 
 export function TransparencyGrantYearView({ year }: { year: number }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const snapshot = useSnapshotFetch<TransparencyGrantReport>(
     `transparency-grants:${year}`,
     async () => (await fetchTransparencyGrants(year)).data,
@@ -34,41 +34,49 @@ export function TransparencyGrantYearView({ year }: { year: number }) {
 
   return (
     <ViewShell
-      title={t('transparencyGrantYearViewLabels.grantReportYear', { year })}
+      title={t('governance:transparencyGrantYearViewLabels.grantReportYear', {
+        year,
+      })}
       classes={{ root: 'px-0 pt-0 mx-auto max-w-3xl' }}
     >
       <PageBackLink
         to="/transparency"
-        label={t('transparencyGrantYearView.transparency')}
+        label={t('governance:transparencyGrantYearView.transparency')}
       />
       {loading ? (
         <PageLoading label={t('loading.loadingGrantReport')} />
       ) : failed ? (
         <PageError
-          title={t('transparencyGrantYearViewLabels.couldNotLoadTheYear', {
-            year,
-          })}
+          title={t(
+            'governance:transparencyGrantYearViewLabels.couldNotLoadTheYear',
+            {
+              year,
+            },
+          )}
           onRetry={retry}
         />
       ) : !report ? (
         <PageEmpty
-          title={t('transparencyGrantYearViewLabels.noGrantReportIsAvailable', {
-            year,
-          })}
+          title={t(
+            'governance:transparencyGrantYearViewLabels.noGrantReportIsAvailable',
+            {
+              year,
+            },
+          )}
         />
       ) : (
         <section className="flex flex-col gap-4">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <Stat
-              label={t('transparencyGrantYearView.total')}
+              label={t('governance:transparencyGrantYearView.total')}
               value={centsLabel(report.totalCents)}
             />
             <Stat
-              label={t('transparencyGrantYearView.grants')}
+              label={t('governance:transparencyGrantYearView.grants')}
               value={String(report.grantCount)}
             />
             <Stat
-              label={t('transparencyGrantYearView.disbursed')}
+              label={t('governance:transparencyGrantYearView.disbursed')}
               value={report.disbursedAt ? report.disbursedAt.slice(0, 10) : '—'}
             />
           </div>
@@ -79,13 +87,13 @@ export function TransparencyGrantYearView({ year }: { year: number }) {
               <DataTableHead>
                 <DataTableRow>
                   <DataTableHeaderCell>
-                    {t('transparencyGrantYearView.publishedAs')}
+                    {t('governance:transparencyGrantYearView.publishedAs')}
                   </DataTableHeaderCell>
                   <DataTableHeaderCell>
-                    {t('transparencyGrantYearView.amount')}
+                    {t('governance:transparencyGrantYearView.amount')}
                   </DataTableHeaderCell>
                   <DataTableHeaderCell>
-                    {t('transparencyGrantYearView.state')}
+                    {t('governance:transparencyGrantYearView.state')}
                   </DataTableHeaderCell>
                 </DataTableRow>
               </DataTableHead>

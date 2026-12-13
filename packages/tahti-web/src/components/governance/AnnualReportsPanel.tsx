@@ -13,20 +13,22 @@ import { PageEmpty, PageError } from '../PageStates';
 import { GovernancePanel } from './GovernancePanel';
 
 function ReportDetails({ report }: { report: PublishedAnnualReport }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   return (
     <span className="inline-flex flex-wrap items-center gap-x-1">
-      <span>{t('annualReportsPanel.approved')}</span>
+      <span>{t('governance:annualReportsPanel.approved')}</span>
       <ListingDate value={report.approvedAt} />
       {report.filedAt ? (
         <>
-          <span>{t('annualReportsPanelBatch34.filedWithRegister')}</span>
+          <span>
+            {t('governance:annualReportsPanelBatch34.filedWithRegister')}
+          </span>
           <ListingDate value={report.filedAt} />
         </>
       ) : null}
       {report.correctedAt ? (
         <>
-          <span>{t('annualReportsPanelBatch34.corrected')}</span>
+          <span>{t('governance:annualReportsPanelBatch34.corrected')}</span>
           <ListingDate value={report.correctedAt} />
         </>
       ) : null}
@@ -37,7 +39,7 @@ function ReportDetails({ report }: { report: PublishedAnnualReport }) {
 /** Yearly reports the board approved and published
  * (GET /api/v1/governance/annual-reports). */
 export function AnnualReportsPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const [reports, setReports] = useState<PublishedAnnualReport[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -60,11 +62,13 @@ export function AnnualReportsPanel() {
 
   return (
     <GovernancePanel
-      title={t('annualReportsPanel.annualReports')}
+      title={t('governance:annualReportsPanel.annualReports')}
       icon={BookOpenIcon}
     >
       {reports === null ? (
-        <InlineLoader label={t('annualReportsPanel.loadingAnnualReports')} />
+        <InlineLoader
+          label={t('governance:annualReportsPanel.loadingAnnualReports')}
+        />
       ) : loadError ? (
         <PageError
           title={t('loadErrors.couldNotLoadTheAnnualReports')}
@@ -82,13 +86,13 @@ export function AnnualReportsPanel() {
                   href={report.downloadUrl}
                   className="font-medium no-underline underline-offset-2 hover:underline"
                 >
-                  {t('annualReportsPanelBatch34.annualReportYear', {
+                  {t('governance:annualReportsPanelBatch34.annualReportYear', {
                     year: report.year,
                   })}
                 </ExternalLink>
               ) : (
                 <span className="font-medium">
-                  {t('annualReportsPanelBatch34.annualReportYear', {
+                  {t('governance:annualReportsPanelBatch34.annualReportYear', {
                     year: report.year,
                   })}
                 </span>

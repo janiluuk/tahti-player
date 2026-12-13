@@ -71,6 +71,9 @@ export type TrackTableActions<T extends Track = Track> = {
 export type ContextMenuWrapperProps<T extends Track = Track> = {
   track: T;
   children: ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  align?: 'start' | 'center' | 'end';
 };
 
 export type TrackTableProps<T extends Track = Track> = {

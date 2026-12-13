@@ -18,7 +18,12 @@ import {
   type MockOverrides,
 } from '@tahti-web/api/mock-overrides';
 
-import { loadAdminNamespace, loadStudioNamespace } from '@tahti-player/i18n';
+import {
+  loadAdminNamespace,
+  loadDiscoverNamespace,
+  loadGovernanceNamespace,
+  loadStudioNamespace,
+} from '@tahti-player/i18n';
 import { listBasicThemes } from '@tahti-player/themes';
 import { MotionProvider } from '@tahti-player/ui';
 
@@ -102,6 +107,8 @@ const preview: Preview = {
     async () => {
       await loadAdminNamespace();
       await loadStudioNamespace();
+      await loadDiscoverNamespace();
+      await loadGovernanceNamespace();
       return {};
     },
   ],

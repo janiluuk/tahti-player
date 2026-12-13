@@ -19,7 +19,7 @@ import { isSafeHref } from '../lib/safeHref';
 import { useAuthStore } from '../stores/authStore';
 
 export function GovernanceMeetingDetailView({ id }: { id: string }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const user = useAuthStore((s) => s.user);
   const [meeting, setMeeting] = useState<GovernanceMeeting | null>(null);
   const [loading, setLoading] = useState(true);
@@ -54,7 +54,9 @@ export function GovernanceMeetingDetailView({ id }: { id: string }) {
           setLoadError(
             err instanceof Error
               ? err.message
-              : t('governanceMeetingDetailViewLeftovers.couldNotLoadMeetings'),
+              : t(
+                  'governance:governanceMeetingDetailViewLeftovers.couldNotLoadMeetings',
+                ),
           );
         }
       })
@@ -72,10 +74,14 @@ export function GovernanceMeetingDetailView({ id }: { id: string }) {
 
   return (
     <div className="flex w-full flex-col gap-4">
-      <PageBackLink to="/governance" label={t('meetingDetail.governance')} />
+      <PageBackLink
+        to="/governance"
+        label={t('governance:meetingDetail.governance')}
+      />
       <ViewShell
         title={
-          meeting?.title ?? t('governanceMeetingDetailViewBatch30.meeting')
+          meeting?.title ??
+          t('governance:governanceMeetingDetailViewBatch30.meeting')
         }
         classes={{
           root: 'px-0 pt-0',
@@ -84,7 +90,7 @@ export function GovernanceMeetingDetailView({ id }: { id: string }) {
       >
         {!user && (
           <p className="text-foreground-secondary text-sm">
-            {t('meetingDetail.signInWithACooperative')}
+            {t('governance:meetingDetail.signInWithACooperative')}
           </p>
         )}
 
@@ -100,14 +106,14 @@ export function GovernanceMeetingDetailView({ id }: { id: string }) {
 
         {user && !loading && notFound && (
           <p className="text-foreground-secondary text-sm">
-            {t('meetingDetail.meetingNotFound')}
+            {t('governance:meetingDetail.meetingNotFound')}
           </p>
         )}
 
         {user && !loading && !loadError && meeting && (
           <>
             <GovernancePanel
-              title={t('meetingDetail.overview')}
+              title={t('governance:meetingDetail.overview')}
               icon={UsersIcon}
             >
               <div className="flex flex-wrap items-center gap-2">
@@ -120,7 +126,7 @@ export function GovernanceMeetingDetailView({ id }: { id: string }) {
               </div>
               <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                 <dt className="text-foreground-secondary">
-                  {t('meetingDetail.scheduled')}
+                  {t('governance:meetingDetail.scheduled')}
                 </dt>
                 <dd>
                   {meeting.scheduledAt
@@ -130,7 +136,7 @@ export function GovernanceMeetingDetailView({ id }: { id: string }) {
                     : i18n.t('web:batch57.notListed')}
                 </dd>
                 <dt className="text-foreground-secondary">
-                  {t('meetingDetail.location')}
+                  {t('governance:meetingDetail.location')}
                 </dt>
                 <dd>
                   {meeting.location ?? i18n.t('web:batch57.notListed')}
@@ -141,36 +147,40 @@ export function GovernanceMeetingDetailView({ id }: { id: string }) {
                         href={meeting.remoteUrl}
                         className="no-underline underline-offset-2 hover:underline"
                       >
-                        {t('meetingDetail.joinRemotely')}
+                        {t('governance:meetingDetail.joinRemotely')}
                       </ExternalLink>
                     </>
                   )}
                 </dd>
                 <dt className="text-foreground-secondary">
-                  {t('meetingDetail.noticePublished')}
+                  {t('governance:meetingDetail.noticePublished')}
                 </dt>
                 <dd>
                   {meeting.noticeAt ? (
                     <ListingDate value={meeting.noticeAt} />
                   ) : (
-                    t('governanceMeetingDetailViewBatch30.notYetPublished')
+                    t(
+                      'governance:governanceMeetingDetailViewBatch30.notYetPublished',
+                    )
                   )}
                 </dd>
                 <dt className="text-foreground-secondary">
-                  {t('meetingDetail.minutes')}
+                  {t('governance:meetingDetail.minutes')}
                 </dt>
                 <dd>
                   {meeting.minutesApprovedAt ? (
                     <>
-                      {t('meetingDetail.approved')}{' '}
+                      {t('governance:meetingDetail.approved')}{' '}
                       <ListingDate value={meeting.minutesApprovedAt} />
                     </>
                   ) : meeting.minutesKey ? (
                     t(
-                      'governanceMeetingDetailViewBatch30.uploadedPendingApproval',
+                      'governance:governanceMeetingDetailViewBatch30.uploadedPendingApproval',
                     )
                   ) : (
-                    t('governanceMeetingDetailViewBatch30.notYetUploaded')
+                    t(
+                      'governance:governanceMeetingDetailViewBatch30.notYetUploaded',
+                    )
                   )}
                   {meeting.minutesUrl && isSafeHref(meeting.minutesUrl) && (
                     <>
@@ -179,7 +189,7 @@ export function GovernanceMeetingDetailView({ id }: { id: string }) {
                         href={meeting.minutesUrl}
                         className="no-underline underline-offset-2 hover:underline"
                       >
-                        {t('meetingDetail.download')}
+                        {t('governance:meetingDetail.download')}
                       </ExternalLink>
                     </>
                   )}
@@ -188,39 +198,43 @@ export function GovernanceMeetingDetailView({ id }: { id: string }) {
             </GovernancePanel>
 
             <GovernancePanel
-              title={t('meetingDetail.quorumAttendance')}
+              title={t('governance:meetingDetail.quorumAttendance')}
               icon={CalendarCheckIcon}
             >
               <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                 <dt className="text-foreground-secondary">
-                  {t('meetingDetail.quorum')}
+                  {t('governance:meetingDetail.quorum')}
                 </dt>
                 <dd>
                   {meeting.quorumMet === null
-                    ? t('governanceMeetingDetailViewBatch30.notYetDetermined')
+                    ? t(
+                        'governance:governanceMeetingDetailViewBatch30.notYetDetermined',
+                      )
                     : meeting.quorumMet
-                      ? t('governanceMeetingDetailViewStates.met')
-                      : t('governanceMeetingDetailViewStates.notMet')}
+                      ? t('governance:governanceMeetingDetailViewStates.met')
+                      : t(
+                          'governance:governanceMeetingDetailViewStates.notMet',
+                        )}
                   {meeting.quorumRequired !== null &&
-                    ` (${t('governanceMeetingDetailViewBatch30.required', { count: meeting.quorumRequired })})`}
+                    ` (${t('governance:governanceMeetingDetailViewBatch30.required', { count: meeting.quorumRequired })})`}
                 </dd>
                 <dt className="text-foreground-secondary">
-                  {t('meetingDetail.present')}
+                  {t('governance:meetingDetail.present')}
                 </dt>
                 <dd>
                   {meeting.presentCount}
                   {meeting.eligibleMemberCount !== null &&
-                    ` ${t('governanceMeetingDetailViewBatch30.ofEligible', { count: meeting.eligibleMemberCount })}`}
+                    ` ${t('governance:governanceMeetingDetailViewBatch30.ofEligible', { count: meeting.eligibleMemberCount })}`}
                 </dd>
                 <dt className="text-foreground-secondary">
-                  {t('meetingDetail.attendanceRecorded')}
+                  {t('governance:meetingDetail.attendanceRecorded')}
                 </dt>
                 <dd>{meeting.attendanceCount}</dd>
               </dl>
             </GovernancePanel>
 
             <GovernancePanel
-              title={t('meetingDetail.agenda')}
+              title={t('governance:meetingDetail.agenda')}
               icon={ScrollTextIcon}
             >
               <MeetingAgendaItems

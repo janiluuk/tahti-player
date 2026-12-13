@@ -1,6 +1,6 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { FC, useState } from 'react';
+import { FC, ReactNode, useState } from 'react';
 import { vi } from 'vitest';
 
 import type { Track } from '@tahti-player/model';
@@ -518,5 +518,51 @@ describe('TrackTable', () => {
     const headerRow = screen.getByRole('row', { name: /Title/i });
     expect(headerRow.className).toContain('bg-foreground/10');
     expect(headerRow.className).not.toContain('bg-primary');
+  });
+
+  it('opens the context menu when a row is right-clicked and ignores Shift+right-click', async () => {
+    const ContextMenuWrapper = ({
+      track,
+      children,
+      open,
+      align,
+    }: {
+      track: Track;
+      children: ReactNode;
+      open?: boolean;
+      align?: 'start' | 'center' | 'end';
+    }) => (
+      <>
+        {children}
+        {open ? (
+          <div data-testid="row-context-menu" data-align={align}>
+            Menu for {track.title}
+          </div>
+        ) : null}
+      </>
+    );
+
+    render(
+      <TrackTable
+        tracks={makeTracks(2)}
+        labels={labels}
+        display={{ displayThumbnail: false }}
+        meta={{ ContextMenuWrapper }}
+      />,
+    );
+
+    await screen.findByText('Track 1');
+    const rows = screen.getAllByTestId('track-row');
+    fireEvent.contextMenu(rows[0]!, {
+      shiftKey: true,
+      clientX: 40,
+      clientY: 50,
+    });
+    expect(screen.queryByTestId('row-context-menu')).not.toBeInTheDocument();
+
+    fireEvent.contextMenu(rows[1]!, { clientX: 120, clientY: 80 });
+    const menu = screen.getByTestId('row-context-menu');
+    expect(menu).toHaveTextContent('Menu for Track 2');
+    expect(menu).toHaveAttribute('data-align', 'start');
   });
 });

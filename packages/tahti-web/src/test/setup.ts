@@ -11,6 +11,7 @@ import {
   i18n,
   loadAdminNamespace,
   loadDiscoverNamespace,
+  loadGovernanceNamespace,
   loadStudioNamespace,
 } from '@tahti-player/i18n';
 import { setupDomMocks } from '@tahti-player/ui/test';
@@ -73,6 +74,7 @@ vi.mock('motion/react', async (importOriginal) => {
 await loadAdminNamespace();
 await loadStudioNamespace();
 await loadDiscoverNamespace();
+await loadGovernanceNamespace();
 
 // Captured once per worker: with `isolate: false` a later file would
 // otherwise read whatever URL an earlier file left behind.

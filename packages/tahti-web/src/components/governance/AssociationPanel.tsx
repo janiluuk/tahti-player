@@ -1,7 +1,7 @@
 import { Building2Icon } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 
-import { useTranslation } from '@tahti-player/i18n';
+import { i18n, useTranslation } from '@tahti-player/i18n';
 import { ExternalLink, InlineLoader } from '@tahti-player/ui';
 
 import {
@@ -9,15 +9,14 @@ import {
   type AssociationProfile,
   type GovernanceAuditor,
 } from '../../api/governance-association';
-import { webT } from '../../lib/webT';
 import { PageEmpty, PageError } from '../PageStates';
 import { GovernancePanel } from './GovernancePanel';
 
 function auditorRole(auditor: GovernanceAuditor): string {
   const role =
     auditor.kind === 'AUDITOR'
-      ? webT()('associationPanelStates.auditor')
-      : webT()('associationPanelStates.operationsInspector');
+      ? i18n.t('governance:associationPanelStates.auditor')
+      : i18n.t('governance:associationPanelStates.operationsInspector');
   return auditor.deputy ? `Deputy ${role.toLowerCase()}` : role;
 }
 
@@ -45,7 +44,7 @@ function hasDetails(profile: AssociationProfile): boolean {
 /** The association's registered identity, contacts and serving auditors
  * (GET /api/v1/governance/association). */
 export function AssociationPanel() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const [profile, setProfile] = useState<AssociationProfile | null>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -71,11 +70,11 @@ export function AssociationPanel() {
 
   return (
     <GovernancePanel
-      title={t('associationPanel.theAssociation')}
+      title={t('governance:associationPanel.theAssociation')}
       icon={Building2Icon}
     >
       {state === 'loading' ? (
-        <InlineLoader label={t('associationPanel.loading')} />
+        <InlineLoader label={t('governance:associationPanel.loading')} />
       ) : state === 'failed' || !profile ? (
         <PageError
           title={t('loadErrors.couldNotLoadTheAssociationS')}
@@ -87,35 +86,38 @@ export function AssociationPanel() {
           {hasDetails(profile) ? (
             <dl className="grid gap-2 sm:grid-cols-2">
               {profile.name ? (
-                <Fact label={t('associationPanel.name')} value={profile.name} />
+                <Fact
+                  label={t('governance:associationPanel.name')}
+                  value={profile.name}
+                />
               ) : null}
               {profile.businessId ? (
                 <Fact
-                  label={t('associationPanel.businessId')}
+                  label={t('governance:associationPanel.businessId')}
                   value={profile.businessId}
                 />
               ) : null}
               {profile.registerNumber ? (
                 <Fact
-                  label={t('associationPanel.registerNumber')}
+                  label={t('governance:associationPanel.registerNumber')}
                   value={profile.registerNumber}
                 />
               ) : null}
               {profile.domicile ? (
                 <Fact
-                  label={t('associationPanel.domicile')}
+                  label={t('governance:associationPanel.domicile')}
                   value={profile.domicile}
                 />
               ) : null}
               {profile.postalAddress ? (
                 <Fact
-                  label={t('associationPanel.postalAddress')}
+                  label={t('governance:associationPanel.postalAddress')}
                   value={profile.postalAddress}
                 />
               ) : null}
               {profile.contactEmail ? (
                 <Fact
-                  label={t('associationPanel.contact')}
+                  label={t('governance:associationPanel.contact')}
                   value={
                     <a
                       href={`mailto:${profile.contactEmail}`}
@@ -128,7 +130,7 @@ export function AssociationPanel() {
               ) : null}
               {profile.website ? (
                 <Fact
-                  label={t('associationPanel.website')}
+                  label={t('governance:associationPanel.website')}
                   value={
                     <ExternalLink
                       href={profile.website}
@@ -145,7 +147,7 @@ export function AssociationPanel() {
           )}
           <div className="flex flex-col gap-1">
             <h3 className="text-sm font-semibold">
-              {t('associationPanel.auditors')}
+              {t('governance:associationPanel.auditors')}
             </h3>
             {profile.auditors.length === 0 ? (
               <PageEmpty title={t('empties.noAuditor')} />

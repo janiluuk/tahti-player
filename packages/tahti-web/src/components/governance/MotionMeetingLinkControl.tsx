@@ -21,7 +21,7 @@ export function MotionMeetingLinkControl({
   motion: GovernanceMotionDetail;
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const [open, setOpen] = useState(false);
   const [meetings, setMeetings] = useState<GovernanceMeeting[]>([]);
   const [meetingId, setMeetingId] = useState(motion.meeting?.id ?? NO_MEETING);
@@ -43,8 +43,8 @@ export function MotionMeetingLinkControl({
         onClick={() => setOpen(true)}
       >
         {motion.meeting
-          ? t('motionMeetingLinkControlStates.changeMeeting')
-          : t('motionMeetingLinkControlStates.putOnAMeeting')}
+          ? t('governance:motionMeetingLinkControlStates.changeMeeting')
+          : t('governance:motionMeetingLinkControlStates.putOnAMeeting')}
       </Button>
     );
   }
@@ -52,13 +52,13 @@ export function MotionMeetingLinkControl({
   return (
     <div className="flex flex-wrap items-end gap-2">
       <Select
-        label={t('motionMeetingLinkControl.meeting')}
+        label={t('governance:motionMeetingLinkControl.meeting')}
         value={meetingId}
         onValueChange={setMeetingId}
         options={[
           {
             id: NO_MEETING,
-            label: t('motionMeetingLinkControlFields.noMeeting'),
+            label: t('governance:motionMeetingLinkControlFields.noMeeting'),
           },
           ...meetings.map((meeting) => ({
             id: meeting.id,
@@ -87,7 +87,7 @@ export function MotionMeetingLinkControl({
           );
         }}
       >
-        {t('motionMeetingLinkControl.saveMeeting')}
+        {t('governance:motionMeetingLinkControl.saveMeeting')}
       </Button>
       <Button
         size="sm"
@@ -95,7 +95,7 @@ export function MotionMeetingLinkControl({
         disabled={busy}
         onClick={() => setOpen(false)}
       >
-        {t('motionMeetingLinkControl.cancel')}
+        {t('governance:motionMeetingLinkControl.cancel')}
       </Button>
       {error ? (
         <InlineError textSize="xs" className="w-full">

@@ -1,4 +1,4 @@
-import { apiBase } from '../../api/http';
+import { requestJson } from '../../api/client-request';
 import { isForceMock } from '../../api/mode';
 import { webT } from '../../lib/webT';
 import type {
@@ -6,37 +6,6 @@ import type {
   ExportStatusResult,
   ExportSubmitResult,
 } from './provider';
-
-async function requestJson<T>(
-  path: string,
-  init?: RequestInit,
-): Promise<{ data: T; status: number }> {
-  const res = await fetch(`${apiBase()}${path}`, {
-    credentials: 'include',
-    ...init,
-    headers: {
-      Accept: 'application/json',
-      ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
-      ...init?.headers,
-    },
-  });
-  if (!res.ok) {
-    let detail = `${path} → ${res.status}`;
-    try {
-      const body = (await res.json()) as { error?: string; message?: string };
-      if (body.error || body.message) {
-        detail = body.error ?? body.message ?? detail;
-      }
-    } catch {
-      // ignore
-    }
-    throw new Error(detail);
-  }
-  if (res.status === 204) {
-    return { data: undefined as T, status: res.status };
-  }
-  return { data: (await res.json()) as T, status: res.status };
-}
 
 export const revelatorExportProvider: ExportProvider = {
   id: 'revelator',

@@ -1876,14 +1876,6 @@
       "ledgerLoadError": "Could not load the ledger",
       "latestLedger": "Latest ledger"
     },
-    "governancePublic": {
-      "noClosedMotions": "No closed advisory motions have been published yet.",
-      "historyLoadError": "Could not load governance history",
-      "historyRefreshError": "Could not refresh governance history",
-      "historyLoading": "Loading governance history…",
-      "closed": "Closed",
-      "closedMotions": "Closed motions"
-    },
     "settingsBody": {
       "loading": "Loading…",
       "account": {
@@ -2829,78 +2821,6 @@
       "channelDesignHint": "Header style, color scheme and whether the visualizer shows are set in",
       "channelDesignLink": "Studio → Channel → Design"
     },
-    "transparencyPage": {
-      "category": "Category",
-      "amount": "Amount",
-      "publishedAs": "Published as",
-      "state": "State",
-      "when": "When",
-      "description": "Description",
-      "transparency": "Transparency",
-      "governance": "Governance",
-      "yearToDate": "Year to date",
-      "runningSurplus": "Running surplus",
-      "monthsFinalized": "Months finalized",
-      "categories": "Categories",
-      "grants": "Grants",
-      "total": "Total",
-      "count": "Count",
-      "disbursed": "Disbursed",
-      "methodologyLink": "How this data is recorded and published →",
-      "historyLink": "Closed governance decisions →",
-      "resolutionsLink": "Board resolutions →"
-    },
-    "governanceLabels": {
-      "typeGeneral": "General meeting",
-      "typeExtraordinary": "Extraordinary general meeting",
-      "typeBoard": "Board meeting",
-      "stateDraft": "Draft",
-      "stateScheduled": "Scheduled",
-      "stateHeld": "Held",
-      "stateMinutesDraft": "Minutes in draft",
-      "stateApproved": "Minutes approved",
-      "stateCancelled": "Cancelled",
-      "voteYes": "Yes",
-      "voteNo": "No",
-      "voteAbstain": "Abstain",
-      "dateNotListed": "Date not listed",
-      "quorumMet": "quorum met",
-      "quorumNotMet": "quorum not met",
-      "presentOf": "{{present}} of {{eligible}} present",
-      "yourVote": "Your vote:",
-      "voteRecorded": "recorded",
-      "votesCantChange": "· votes can't be changed",
-      "votedChoice": "Voted {{choice}}.",
-      "tallyChoice": "{{choice}} {{count}}",
-      "membersVoted": "{{votes}} of {{eligible}} members voted",
-      "tallyAtClose": " · tally revealed at close",
-      "percentFor": " · {{percent}}% for",
-      "motionStateDraft": "Draft",
-      "motionStateOpen": "Open",
-      "motionStateClosed": "Closed",
-      "motionStateCancelled": "Cancelled",
-      "attendancePresent": "Present",
-      "attendanceAbsent": "Absent",
-      "attendanceExcused": "Excused"
-    },
-    "meetingDetail": {
-      "signInWithACooperative": "Sign in with a cooperative membership account to view meeting records.",
-      "meetingNotFound": "Meeting not found.",
-      "scheduled": "Scheduled",
-      "location": "Location",
-      "joinRemotely": "Join remotely",
-      "noticePublished": "Notice published",
-      "minutes": "Minutes",
-      "approved": "Approved",
-      "download": "Download",
-      "quorum": "Quorum",
-      "present": "Present",
-      "attendanceRecorded": "Attendance recorded",
-      "governance": "Governance",
-      "overview": "Overview",
-      "quorumAttendance": "Quorum & attendance",
-      "agenda": "Agenda"
-    },
     "providerSetImport": {
       "checkingFileSizes": "Checking file sizes…",
       "theSetFitsButLeaves": "The set fits, but leaves little room on the disk.",
@@ -3535,19 +3455,6 @@
       "dragToReorder": "Drag to reorder",
       "removeFromPage": "Remove from page"
     },
-    "motionProposer": {
-      "changingTheTextClearsThe": "Changing the text clears the seconds it has, since they backed the old wording.",
-      "saveDraft": "Save draft",
-      "cancel": "Cancel",
-      "youProposedThisDraft": "You proposed this draft.",
-      "withdrawDraft": "Withdraw draft",
-      "draftTitle": "Draft title",
-      "draftText": "Draft text",
-      "editDraft": "Edit draft",
-      "withdrawThisMotion": "Withdraw this motion?",
-      "theDraftItsDiscussionAnd": "The draft, its discussion and its seconds are deleted. This cannot be undone.",
-      "withdraw": "Withdraw"
-    },
     "themeEditor": {
       "discard": "Discard",
       "save": "Save",
@@ -3792,14 +3699,6 @@
       "remove": "Remove",
       "close": "Close"
     },
-    "candidacy": {
-      "withdrawMyCandidacy": "Withdraw my candidacy",
-      "cancel": "Cancel",
-      "standForElection": "Stand for election",
-      "whyYouAreStandingOptional": "Why you are standing (optional)",
-      "withdrawYourCandidacy": "Withdraw your candidacy?",
-      "withdraw": "Withdraw"
-    },
     "randomGenres": {
       "randomTrackGenres": "Random track genres",
       "pickTheGenresToDraw": "Pick the genres to draw from. All genres clears the others.",
@@ -3891,26 +3790,6 @@
       "postText": "Post text",
       "save": "Save",
       "tahtiForgetsTheSavedSign": "Tahti forgets the saved sign-in and stops posting there."
-    },
-    "transparencyMethodology": {
-      "tahtiRyIsAFinnish": "Tahti ry is a Finnish registered nonprofit association (yhdistys, Y-tunnus 3368171-8). All income and expenditure is accounted for and published here monthly after board approval. Data is final once a month is marked “finalized”.",
-      "theGoalIsRadicalTransparency": "The goal is radical transparency: any member or interested party can verify that the organisation runs at cost, surpluses are returned to artists, and no hidden fees exist.",
-      "download": "Download",
-      "fanSubscription": "Fan subscription",
-      "passiveStreamingHlsPlaybackDoes": "Passive streaming (HLS playback) does not generate engagement units. This prevents gaming via bots or loop plays.",
-      "theTreasurerManuallyEntersInfrastructure": "The treasurer manually enters infrastructure invoices, salary, and other costs via the admin panel. All entries are audit-logged.",
-      "allEndpointsReturnJsonAnd": "All endpoints return JSON and are CORS-open for third-party use.",
-      "platformStatus": "Platform status",
-      "transparencyMethodology": "Transparency methodology",
-      "transparency": "Transparency",
-      "principles": "Principles",
-      "revenueCategories": "Revenue categories",
-      "costCategories": "Cost categories",
-      "disbursements": "Disbursements",
-      "howSurplusIsCalculated": "How surplus is calculated",
-      "engagementUnitsGrantFormula": "Engagement units (grant formula)",
-      "dataPipeline": "Data pipeline",
-      "publicApi": "Public API"
     },
     "listeningPartyHero": {
       "startsIn": "Starts in",
@@ -4103,13 +3982,6 @@
       "reason": "Reason",
       "detailsOptional": "Details (optional)"
     },
-    "motionCorrection": {
-      "correctTheResult": "Correct the result",
-      "addCorrection": "Add correction",
-      "cancel": "Cancel",
-      "whatIsBeingCorrected": "What is being corrected",
-      "correctTheCountToo": "Correct the count too"
-    },
     "channelSetup": {
       "designYourChannel": "Design your channel",
       "chooseTheLookForYour": "Choose the look for your new channel. You can fine-tune it later from the public channel page.",
@@ -4211,12 +4083,6 @@
       "change": "Change",
       "removeImage": "Remove image",
       "thisCanTBeUndone": "This can't be undone from here — you'll need to upload a new image to replace it."
-    },
-    "motionCirculateControl": {
-      "circulateForSeconds": "Circulate for seconds",
-      "circulateThisDraft": "Circulate this draft?",
-      "everyMemberGetsANotice": "Every member gets a notice asking them to read the draft and second it. A draft is circulated once.",
-      "circulate": "Circulate"
     },
     "desktopUpdatesRow": {
       "restartToFinish": "Restart to finish",
@@ -4348,22 +4214,6 @@
     "imageUrlForm": {
       "imageUrl": "Image URL",
       "aDirectLinkToA": "A direct link to a JPEG, PNG or WebP image. Tahti keeps its own copy."
-    },
-    "motionMeetingLinkControl": {
-      "saveMeeting": "Save meeting",
-      "cancel": "Cancel",
-      "meeting": "Meeting"
-    },
-    "motionCertificatePanel": {
-      "corrected": "Corrected",
-      "resultCertificate": "Result certificate",
-      "corrections": "Corrections"
-    },
-    "motionAgendaItemControl": {
-      "saveAgendaItem": "Save agenda item",
-      "cancel": "Cancel",
-      "agendaItem": "Agenda item",
-      "noAgendaItems": "That meeting has no agenda items yet. Add them under Admin → Governance → AGM."
     },
     "genrePicker": {
       "genres": "Genres",
@@ -4542,19 +4392,6 @@
       "removeThisTrackFromThe": "Remove this track from the library?",
       "remove": "Remove"
     },
-    "correctionsPanel": {
-      "sent": "Sent",
-      "withdrawRequest": "Withdraw request",
-      "somethingWrongInYourMember": "Something wrong in your member details or in a published record? Tell the board what is wrong and what it should be. You will see their answer here.",
-      "sentTheBoardWillAnswer": "Sent. The board will answer here.",
-      "yourRequests": "Your requests",
-      "withdrawThisRequest": "Withdraw this request?",
-      "theBoardWillNotAnswer": "The board will not answer it. It stays in your list as withdrawn.",
-      "withdraw": "Withdraw",
-      "requestACorrection": "Request a correction",
-      "whatNeedsCorrecting": "What needs correcting",
-      "whatIsWrongAndWhat": "What is wrong, and what should it be?"
-    },
     "radioBrowserDirectoryCard": {
       "activateTheAddOnTo": "Activate the add-on to load Radio Browser, then use these tabs to search, save, and enable stations.",
       "yourStations": "Your stations",
@@ -4613,18 +4450,6 @@
       "alwaysIncluded": "Always included — same posts as Discover and /news",
       "name": "Name",
       "rssOrAtomUrl": "RSS or Atom URL"
-    },
-    "associationPanel": {
-      "auditors": "Auditors",
-      "theAssociation": "The association",
-      "loading": "Loading…",
-      "name": "Name",
-      "businessId": "Business ID",
-      "registerNumber": "Register number",
-      "domicile": "Domicile",
-      "postalAddress": "Postal address",
-      "contact": "Contact",
-      "website": "Website"
     },
     "multicastSection": {
       "label": "Label",
@@ -4715,14 +4540,6 @@
       "replaceRotation": "Replace rotation",
       "loadingPlaylist": "Loading playlist…"
     },
-    "studioGovernanceView": {
-      "replyingFollowsATopicSo": "Replying follows a topic, so new replies notify you; mute it to keep following without notifications. You can remove your own reply while the topic is open. A discussion is not a vote: decisions go through motions.",
-      "advisoryDiscussionsAndVotesCollect": "Advisory discussions and votes collect member input. They are clearly separate from binding association decisions.",
-      "doNotTreatAnAdvisory": "Do not treat an advisory result as an official AGM ballot. Official records are published when the association’s eligibility, quorum, ballot, minutes, and result contracts are in place.",
-      "whereGovernanceLives": "Where governance lives",
-      "discussions": "Discussions",
-      "advisoryConsultationAndOfficialVotes": "Advisory consultation and official votes"
-    },
     "studioGate": {
       "logIn": "Log in",
       "createYourChannel": "Create your channel",
@@ -4807,15 +4624,6 @@
       "postText": "Post text",
       "tahtiForgetsTheSavedCredentials": "Tahti forgets the saved credentials and stops posting there."
     },
-    "transparencyGrantYearView": {
-      "publishedAs": "Published as",
-      "amount": "Amount",
-      "state": "State",
-      "transparency": "Transparency",
-      "total": "Total",
-      "grants": "Grants",
-      "disbursed": "Disbursed"
-    },
     "governanceMembersView": {
       "signIn": "Sign in",
       "clearSearch": "Clear search",
@@ -4830,15 +4638,6 @@
       "favorites": "Favorites",
       "likedTracks": "Liked tracks",
       "likedDjSets": "Liked DJ sets"
-    },
-    "motionDiscussion": {
-      "remove": "Remove",
-      "commentRemoved": "Comment removed.",
-      "post": "Post",
-      "loading": "Loading…",
-      "addAComment": "Add a comment",
-      "addAComment2": "Add a comment…",
-      "removeThisComment": "Remove this comment?"
     },
     "directoryArtistsBrowser": {
       "artistType": "Artist type",
@@ -4933,19 +4732,6 @@
       "openInProEditor": "Open in Pro Editor",
       "nowPlayingOptions": "Now playing options"
     },
-    "motionCard": {
-      "saveChanges": "Save changes",
-      "cancel": "Cancel",
-      "motionTitle": "Motion title",
-      "motionDescription": "Motion description",
-      "votingCloses": "Voting closes"
-    },
-    "electionsPanel": {
-      "youAreStanding": "You are standing",
-      "elected": "Elected",
-      "boardElections": "Board elections",
-      "loadingElections": "Loading elections…"
-    },
     "globalSearch": {
       "discover": "Discover",
       "radio": "Radio",
@@ -4974,12 +4760,6 @@
       "newPlaylist": "New playlist",
       "playlistName": "Playlist name"
     },
-    "transparencyResolutionsView": {
-      "voted": "Voted",
-      "boardResolutions": "Board resolutions",
-      "transparency": "Transparency",
-      "year": "Year"
-    },
     "smartLinkView": {
       "playAll": "Play all",
       "listenOn": "Listen on",
@@ -4997,12 +4777,6 @@
       "backToTheChannel": "Back to the channel",
       "chatSettings": "Chat settings",
       "stopModerating": "Stop moderating"
-    },
-    "governanceMotionDetailView": {
-      "signInWithACooperative": "Sign in with a cooperative membership account to view this motion.",
-      "logIn": "Log in",
-      "manageMembership": "Manage membership",
-      "governance": "Governance"
     },
     "feedView": {
       "logIn": "Log in",
@@ -5062,11 +4836,6 @@
       "peopleWhoCanNoLonger": "People who can no longer post in this chat. To ban someone, use Ban on one of their messages under Recent messages.",
       "liftBan": "Lift ban"
     },
-    "annualReportsPanel": {
-      "approved": "Approved",
-      "annualReports": "Annual reports",
-      "loadingAnnualReports": "Loading annual reports…"
-    },
     "savePresetDialog": {
       "savePreset": "Save preset",
       "saveTheCurrentLookUnder": "Save the current look under a name so you can switch back to it later.",
@@ -5097,10 +4866,6 @@
     "membershipInvoices": {
       "invoices": "Invoices",
       "loading": "Loading…"
-    },
-    "currentBoardPanel": {
-      "board": "Board",
-      "loadingTheBoard": "Loading the board…"
     },
     "fanSubOrderBreakdown": {
       "everyFanSubOrderSplits": "Every fan-sub order splits the same way — Stripe processing, a 2% operational fee, then the rest to you.",
@@ -5199,20 +4964,6 @@
     },
     "trackAccessGate": {
       "signInToListen": "Sign in to listen"
-    },
-    "transparencyMethodologyView": {
-      "monthlyMembershipFeesFromArtist": "Monthly membership fees from artist members (Artist and Studio tiers). Recorded at successful Stripe charge.",
-      "distributionHandlingFeesChargedTo": "Distribution handling fees charged to artists for Revelator/DSP delivery (€8 per release; Studio-tier accounts get a number of releases included per year). Pass-through cost is recorded separately.",
-      "grantsReceivedFromPublicOr": "Grants received from public or private bodies (e.g. Taiteen edistämiskeskus).",
-      "voluntaryDonationsFromSupporters": "Voluntary donations from supporters.",
-      "serversBandwidthColocationDomainRegistrations": "Servers, bandwidth, colocation, domain registrations, TLS certificates, cloud services. Primarily owned hardware in Helsinki.",
-      "revelatorApiCostPassedDirectly": "Revelator API cost passed directly through to artists. Net zero for Tahti ry.",
-      "paymentProcessingFeesStripeSubscriptions": "Payment processing fees (Stripe), subscriptions, software licenses, office materials.",
-      "boardCompensationAndAnyPaid": "Board compensation and any paid professional roles. Published in aggregate, never per-person.",
-      "annualStatutoryAuditAndAccounting": "Annual statutory audit and accounting fees. Finnish associations law requires annual audit above certain thresholds.",
-      "legalAdviceTranslationAdHoc": "Legal advice, translation, ad-hoc consulting.",
-      "annualArtistGrantsPaidTo": "Annual artist grants paid to member channels. Calculated March 1 for the prior calendar year. Formula: (channel engagement units / total eligible units) × grant pool. A 10% operating reserve is retained before the pool is calculated.",
-      "movementsToOrFromThe": "Movements to or from the operating reserve fund. The reserve is capped at 6 months of average operating costs; surplus above the cap goes back to the annual grant pool instead of being retained."
     },
     "onboardingView": {
       "profile": "Profile",
@@ -5540,15 +5291,6 @@
       "posterScrollWallWebgl": "Poster scroll wall (WebGL)",
       "shatterCarouselWebgl": "Shatter carousel (WebGL)"
     },
-    "governanceNav": {
-      "overview": "Overview",
-      "annualReports": "Annual reports",
-      "grants": "Grants",
-      "agm": "AGM",
-      "board": "Board",
-      "discussions": "Discussions",
-      "records": "Records"
-    },
     "trackSort": {
       "defaultOrder": "Default order",
       "titleAZ": "Title A–Z",
@@ -5556,13 +5298,6 @@
       "newestRelease": "Newest release",
       "shortestFirst": "Shortest first",
       "longestFirst": "Longest first"
-    },
-    "governanceView": {
-      "discussions": "Discussions",
-      "featureRequests": "Feature requests",
-      "closedDecisions": "Closed decisions",
-      "transparencyLedger": "Transparency ledger",
-      "governanceHelp": "Governance help"
     },
     "featureRequestsTabMore": {
       "open": "Open",
@@ -5599,11 +5334,6 @@
       "illegalContent": "Illegal content",
       "other": "Other",
       "impersonation": "Pretending to be me or another artist"
-    },
-    "correctionsQueuePanelMore": {
-      "accepted": "Accepted",
-      "rejected": "Rejected",
-      "withdrawn": "Withdrawn"
     },
     "nowPlayingOverlayPresets": {
       "coverThumbnailWithStackedTitle": "Cover thumbnail with stacked title and artist, bottom-left.",
@@ -5667,11 +5397,6 @@
       "revealTitleInFolder": "Reveal {{title}} in folder",
       "removeTitleFromLibrary": "Remove {{title}} from library"
     },
-    "transparencyViewLabels": {
-      "ytdYear": "YTD {{year}}",
-      "spendingYearByCategory": "Spending {{year}} by category",
-      "grantsYear": "Grants {{year}}"
-    },
     "timelineReactionBarLabels": {
       "reactAtClock": "React at {{clock}}",
       "addEmoticonAtClock": "Add {{emoticon}} at {{clock}}",
@@ -5692,11 +5417,6 @@
     },
     "listenerWidgetEmbedLabels": {
       "removeLabel": "Remove {{label}}"
-    },
-    "transparencyGrantYearViewLabels": {
-      "grantReportYear": "Grant report {{year}}",
-      "couldNotLoadTheYear": "Could not load the {{year}} grant report",
-      "noGrantReportIsAvailable": "No grant report is available for {{year}}."
     },
     "tracklistEditorLabels": {
       "removeTitle": "Remove {{title}}",
@@ -5741,10 +5461,6 @@
       "likeTitle": "Like {{title}}",
       "commentsOnTitle": "Comments on {{title}}",
       "repostTitle": "Repost {{title}}"
-    },
-    "transparencyResolutionsViewLabels": {
-      "noPublishedResolutionsForYear": "No published resolutions for {{year}}.",
-      "resolutionsYear": "Resolutions {{year}}"
     },
     "subscribeViewLabels": {
       "subscribeToNameTahti": "Subscribe to {{name}} · Tahti",
@@ -5881,15 +5597,6 @@
     "listeningPartyLinerNotesLabels": {
       "creditsForTitle": "Credits for {{title}}"
     },
-    "meetingAgendaItemsLabels": {
-      "recordsUnderTitle": "Records under {{title}}"
-    },
-    "electionsPanelLabels": {
-      "candidatesInTitle": "Candidates in {{title}}"
-    },
-    "candidacyControlLabels": {
-      "youWillNoLongerStand": "You will no longer stand in \"{{title}}\". You can stand again while nominations are open."
-    },
     "widgetCardLabels": {
       "configureTitle": "Configure {{title}}"
     },
@@ -5981,32 +5688,6 @@
       "comments_one": "{{count}} comment",
       "comments_other": "{{count}} comments"
     },
-    "governanceViewText": {
-      "retry": "Retry",
-      "signInWithACooperative": "Sign in with a cooperative membership account to vote.",
-      "logIn": "Log in",
-      "manageMembership": "Manage membership",
-      "viewAllMotions": "View all motions",
-      "advisoryProposalsForBoardReview": "Advisory proposals for board review",
-      "membersCanSubmitAdvisoryProposals": "Members can submit advisory proposals for board review. Drafts are not voting ballots until the board opens them.",
-      "needsYourAttention": "Needs your attention",
-      "topTopics": "Top topics",
-      "publishedMeetings": "Published meetings",
-      "publishedDocuments": "Published documents",
-      "quarterlyReviews": "Quarterly reviews",
-      "memberDirectory": "Member directory",
-      "submitAMotionDraft": "Submit a motion draft",
-      "aboutMotionDrafts": "About motion drafts",
-      "motionTitle": "Motion title",
-      "explainTheProposal": "Explain the proposal",
-      "governance": "Governance"
-    },
-    "governanceStatChipsText": {
-      "openMotions": "Open motions",
-      "topics": "Topics",
-      "meetings": "Meetings",
-      "documents": "Documents"
-    },
     "backdropUploadButtonText": {
       "wideJpegPngOrWebp": "Wide JPEG, PNG, or WebP. Uploads immediately once selected."
     },
@@ -6036,10 +5717,6 @@
     "nativeTrackColumnsText": {
       "missing": "Missing",
       "originalFileIsMissing": "Original file is missing"
-    },
-    "latestDiscussionsPanelText": {
-      "allDiscussions": "All discussions",
-      "latestDiscussions": "Latest discussions"
     },
     "channelStagePlayerText": {
       "openChat": "Open chat"
@@ -6117,9 +5794,6 @@
     },
     "everyNthInputText": {
       "everyNth": "Every Nth"
-    },
-    "publicGovernanceHistoryViewText": {
-      "governanceHistory": "Governance history"
     },
     "tahtiLogoText": {
       "tahtiHome": "Tahti home"
@@ -6206,15 +5880,6 @@
       "hideHelp": "Hide help",
       "sectionHelp": "Section help"
     },
-    "meetingConflictsText": {
-      "conflictsOfInterest": "Conflicts of interest"
-    },
-    "meetingAgendaItemsText": {
-      "loadingTheAgenda": "Loading the agenda…"
-    },
-    "electionsPanelText": {
-      "decided": "Decided"
-    },
     "followListDialogText": {
       "showMore": "Show more"
     },
@@ -6286,17 +5951,11 @@
     "rightRailHeaderActionsFields": {
       "pageComments": "Page comments"
     },
-    "motionCardFields": {
-      "expired": "Expired"
-    },
     "venueDetailViewFields": {
       "capacity": "Capacity"
     },
     "artistRepostsText": {
       "reposts": "Reposts"
-    },
-    "motionMeetingLinkControlFields": {
-      "noMeeting": "No meeting"
     },
     "recordedAtVenuePickerFields": {
       "noVenue": "No venue"
@@ -6309,9 +5968,6 @@
     },
     "duplicatesDialogFields": {
       "theAudioFileOnDisk": "The audio file on disk was not touched."
-    },
-    "motionAgendaItemControlFields": {
-      "noAgendaItem": "No agenda item"
     },
     "artistCreditsText": {
       "credits": "Credits"
@@ -6514,9 +6170,6 @@
     "skipToContentText": {
       "skipToContent": "Skip to content"
     },
-    "motionSecondersText": {
-      "secondedBy": "Seconded by"
-    },
     "currentFanSubscriptionCardText": {
       "manageSubscription": "Manage subscription",
       "subscribedTo": "You're subscribed: {{tier}}",
@@ -6713,45 +6366,11 @@
       "sending": "Sending…",
       "resendVerificationEmail": "Resend verification email"
     },
-    "associationPanelStates": {
-      "auditor": "Auditor",
-      "operationsInspector": "Operations inspector"
-    },
-    "candidacyControlStates": {
-      "sending": "Sending…",
-      "standInThisElection": "Stand in this election"
-    },
-    "correctionsPanelStates": {
-      "sending": "Sending…",
-      "sendToTheBoard": "Send to the board"
-    },
-    "meetingConflictsStates": {
-      "steppedOutOfTheDecision": "Stepped out of the decision",
-      "tookPart": "Took part"
-    },
-    "motionAgendaItemControlStates": {
-      "changeAgendaItem": "Change agenda item",
-      "chooseAgendaItem": "Choose agenda item"
-    },
-    "motionCardStates": {
-      "votingOpened": "Voting opened.",
-      "motionClosedAndResultPublished": "Motion closed and result published.",
-      "openVoting": "Open voting",
-      "closePublishResult": "Close & publish result"
-    },
-    "motionCertificatePanelStates": {
-      "matchesTheRecord": "Matches the record",
-      "doesNotMatchTheRecord": "Does not match the record"
-    },
     "motionDiscussionStates": {
       "hideDiscussion": "Hide discussion",
       "discussion": "Discussion",
       "itIsReplacedByComment": "It is replaced by \"Comment removed.\" for every member, and the removal is logged.",
       "itIsReplacedByComment2": "It is replaced by \"Comment removed.\" for every member."
-    },
-    "motionMeetingLinkControlStates": {
-      "changeMeeting": "Change meeting",
-      "putOnAMeeting": "Put on a meeting"
     },
     "discussionTopicViewStates": {
       "posting": "Posting…",
@@ -6778,20 +6397,6 @@
       "postIdea": "Post idea",
       "hideDiscussion": "Hide discussion",
       "discussion": "Discussion"
-    },
-    "governanceMeetingDetailViewStates": {
-      "met": "Met",
-      "notMet": "Not met"
-    },
-    "governanceMembersViewStates": {
-      "noMemberDirectoryIsPublished": "No member directory is published yet.",
-      "noMembersMatchThisSearch": "No members match this search."
-    },
-    "governanceViewStates": {
-      "submitting": "Submitting…",
-      "submitDraft": "Submit draft",
-      "loading": "Loading…",
-      "loadMoreMotions": "Load more motions"
     },
     "localLibraryAnalysisStates": {
       "analyzeLibrary": "Analyze library",
@@ -7386,13 +6991,6 @@
       "opening": "Opening…",
       "paymentMethodAndReceipts": "Payment method and receipts"
     },
-    "motionSecondControl": {
-      "secondedBy_one": "Seconded by {{count}} member",
-      "secondedBy_other": "Seconded by {{count}} members",
-      "noSecondsYet": "No seconds yet. A second asks the board to put this to a vote.",
-      "withdraw": "Withdraw my second",
-      "second": "Second this motion"
-    },
     "localPlaylistsSharedStates": {
       "fileMissing": "The original file is missing",
       "notInLibrary": "This track is no longer in your library",
@@ -7954,9 +7552,6 @@
     "playlistNameDialogLeftovers": {
       "couldNotSave": "Could not save."
     },
-    "governanceMeetingDetailViewLeftovers": {
-      "couldNotLoadMeetings": "Could not load meetings."
-    },
     "batch54": {
       "unsubscribeInvalid": "This unsubscribe link is invalid or was already used.",
       "couldNotReachTahti": "Could not reach Tahti. Try again.",
@@ -8127,12 +7722,6 @@
     "listenerWidgetsSectionText": {
       "internetRadio": "Internet radio"
     },
-    "governanceGuide": {
-      "documentsTitle": "Documents",
-      "guideTitle": "Governance guide",
-      "whereItLives": "Members open Co-op from the sidebar for motions, discussions, topics and the cooperative's records. The board also works in Admin → Co-op, which holds the governance areas and the AGM.",
-      "discussionsBody": "The board opens discussion topics for members to talk something through before anything is decided. Open them from Co-op → Discussions; every member is notified when a topic opens."
-    },
     "studioMoneyText": {
       "movedAudience": "Audience",
       "movedMoney": "Money",
@@ -8158,49 +7747,6 @@
       "replyCount_other": "{{count}} replies",
       "edited": "(edited)",
       "theReplyBy": "the reply by {{author}}"
-    },
-    "latestDiscussionsPanelBatch30": {
-      "replyCount_one": "{{count}} reply",
-      "replyCount_other": "{{count}} replies",
-      "newCount_one": "{{count}} new",
-      "newCount_other": "{{count}} new"
-    },
-    "motionDiscussionBatch30": {
-      "commentRemoved": "Comment removed.",
-      "commentPosted": "Comment posted.",
-      "member": "Member"
-    },
-    "governanceViewBatch30": {
-      "couldNotLoadMoreMotions": "Could not load more motions: {{reason}}",
-      "motionsGated": "Motions are gated to active Tahti ry members. Signed in as @{{username}}.",
-      "openMotionsNeedVote_one": "{{count}} open motion still needs your vote.",
-      "openMotionsNeedVote_other": "{{count}} open motions still need your vote.",
-      "openMotionCount_one": "{{count}} open motion",
-      "openMotionCount_other": "{{count}} open motions",
-      "topicsNotVotedCount_one": "{{count}} topic you have not voted on",
-      "topicsNotVotedCount_other": "{{count}} topics you have not voted on",
-      "voteCount_one": "{{count}} vote",
-      "voteCount_other": "{{count}} votes",
-      "viewAllTopics": "View all topics →",
-      "version": "version {{version}}",
-      "quarterlyReview": "Q{{quarter}} {{year}} feature-request review",
-      "preparedBy": "Prepared by {{name}}",
-      "board": "Board",
-      "viewFullDirectory": "View full directory →",
-      "draftSubmitted": "Motion draft submitted for board review.",
-      "needYourVote_one": "{{count}} needs your vote",
-      "needYourVote_other": "{{count}} need your vote"
-    },
-    "governanceMeetingDetailViewBatch30": {
-      "meeting": "Meeting",
-      "notYetPublished": "Not yet published",
-      "uploadedPendingApproval": "Uploaded, pending approval",
-      "notYetUploaded": "Not yet uploaded",
-      "notYetDetermined": "Not yet determined",
-      "required_one": "{{count}} required",
-      "required_other": "{{count}} required",
-      "ofEligible_one": "of {{count}} eligible",
-      "ofEligible_other": "of {{count}} eligible"
     },
     "tagSearchViewBatch30": {
       "search": "Search",
@@ -8818,11 +8364,6 @@
       "toBookSlot": "to book a slot on Tahti Radio.",
       "cancelDescription": "This removes your {{time}} slot on {{date}}. This can't be undone."
     },
-    "publicGovernanceHistoryViewBatch33": {
-      "backToGovernance": "← Governance",
-      "proposedByClosed": "Proposed by {{name}} · Closed",
-      "voteTally": "YES {{yes}} · NO {{no}} · ABSTAIN {{abstain}}"
-    },
     "myVenuesViewBatch33": {
       "noMatch": "No venues match “{{query}}”"
     },
@@ -8913,41 +8454,6 @@
       "liftBanOn": "Lift the ban on {{name}}",
       "canPostAgain": "{{name}} can post again."
     },
-    "motionCirculateControlBatch34": {
-      "circulatedOn": "Circulated to members for seconds on",
-      "sentToMembers_one": "Sent to {{count}} member.",
-      "sentToMembers_other": "Sent to {{count}} members."
-    },
-    "motionCardBatch34": {
-      "stateDraft": "DRAFT",
-      "advisoryFavored": "Advisory result: members favored {{choice}}",
-      "advisoryNoMajority": "Advisory result: no majority",
-      "votedWithMajority": "{{result}}. You voted with the majority.",
-      "votedWithMinority": "{{result}}. You voted with the minority.",
-      "proposedBy": "Proposed by {{name}}",
-      "motion": "Motion",
-      "votes_one": ", {{count}} vote",
-      "votes_other": ", {{count}} votes",
-      "comments_one": ", {{count}} comment",
-      "comments_other": ", {{count}} comments",
-      "motionUpdated": "Motion updated.",
-      "votingOpensOn": "Voting opens {{date}} after circulation period (bylaws §9).",
-      "votingOpensAfterCirculation": "Voting opens after circulation period (bylaws §9)."
-    },
-    "electionsPanelBatch34": {
-      "cancelledWithReason": "Cancelled: {{reason}}",
-      "cancelled": "Cancelled",
-      "nominationsOpenUntil": "Nominations open until",
-      "nominationsOpen": "Nominations open",
-      "nominationsClosed": "Nominations closed, waiting for the meeting",
-      "seats_one": "{{count}} seat",
-      "seats_other": "{{count}} seats"
-    },
-    "annualReportsPanelBatch34": {
-      "filedWithRegister": "· filed with the register",
-      "corrected": "· corrected",
-      "annualReportYear": "Annual report {{year}}"
-    },
     "libraryRootsBlockBatch34": {
       "rescan": "Rescan",
       "trackCount_one": "{{count}} track",
@@ -8986,10 +8492,6 @@
       "filters": "Filters",
       "filtersActiveLabel": "Filters ({{n}} active)",
       "filtersCount": "Filters ({{n}})"
-    },
-    "governanceCorrectionsBatch34": {
-      "subjectMemberRegister": "My member register details",
-      "subjectGovernanceRecord": "A governance record"
     },
     "messagesApiBatch34": {
       "recipientUnavailable": "This account is no longer available"
@@ -9129,24 +8631,12 @@
       "linkOut": "Opens tahti.live",
       "mockOnly": "Preview only"
     },
-    "motionMeetingNoteBatch35": {
-      "takenUpAt": "Taken up at",
-      "agendaItem": "agenda item {{position}}: {{title}}"
-    },
     "channelVizPackLabelBatch35": {
       "thisShowUses": "This show uses {{pack}}"
     },
     "collectionContributionBatch35": {
       "addedByUser": "Added by @{{username}}",
       "addedBy": "Added by"
-    },
-    "governanceBoardBatch35": {
-      "roleChair": "Chair",
-      "roleViceChair": "Vice chair",
-      "roleSecretary": "Secretary",
-      "roleTreasurer": "Treasurer",
-      "roleMember": "Board member",
-      "roleDeputy": "Deputy member"
     },
     "localLibraryBrowseBatch35": {
       "artistGroups": "Artist groups",
@@ -9261,11 +8751,6 @@
       "searchTahti": "Search Tahti",
       "queueEmpty": "The queue is empty",
       "queueEmptyHint": "Search for a Tahti track to add one."
-    },
-    "correctionsPanelBatch35": {
-      "waitingForTheBoard": "Waiting for the board",
-      "boardsAnswer": "Board's answer: {{note}}",
-      "sayWhatIsWrong": "Say what is wrong and what it should be."
     },
     "themeEditorBatch35": {
       "red": "Red",
@@ -9397,29 +8882,12 @@
       "setToast": "Password set. You can now also sign in with your email.",
       "disconnectHint": "Set a password first to disconnect your only way to sign in."
     },
-    "governanceMotionDetail": {
-      "membersOnly": "Motions are gated to active Tahti ry members. Signed in as @{{username}}."
-    },
     "usernameAvailabilityHint": {
       "invalid": "Your handle needs 2–32 letters, numbers, - or _.",
       "yourHandle": "Your handle: {{username}}",
       "free": "{{username}} is free.",
       "taken": "{{username}} is taken.",
       "try": "Try"
-    },
-    "transparencyMethodologyText": {
-      "surplus": "Surplus = total revenue − total costs (including salaries and professional services). Disbursements and reserve transfers are not costs — they are allocations of the surplus. The running surplus shown on the dashboard is revenue minus costs only; it does not yet subtract planned grant disbursements.",
-      "engagementIntro": "Grants are allocated proportionally by {{units}}, not passive listener-hours. An engagement unit is a weighted measure that rewards listener commitment:",
-      "engagementUnits": "engagement units",
-      "downloadUnit": "of a free track = 1 unit (listener committed enough to download)",
-      "fanSubscriptionUnit": "= engagement_euros × multiplier (fan paid real money)",
-      "pipelineStripe": "Stripe webhooks automatically create `REVENUE_SUBSCRIPTION` entries.",
-      "pipelineRollup": "On the first of each month a background job aggregates the prior month into a finalized `MonthlyRollup` row. The treasurer marks it finalized after board review.",
-      "pipelineApi": "All data is immediately available via the public read-only API at `/api/v1/transparency/`.",
-      "apiMonthly": "— all finalized month rollups for a given year",
-      "apiYtd": "— current year running totals",
-      "apiCategories": "— category descriptions",
-      "footer": "Tahti ry — Y-tunnus 3368171-8 — Helsinki, Finland."
     },
     "linkPage": {
       "openProfile": "Open profile",
@@ -9961,11 +9429,6 @@
       "coverOf": "Cover of {{name}}",
       "editedFileSays": "Edited · file says {{value}}",
       "empty": "(empty)"
-    },
-    "motionDraftSaved": {
-      "saved": "Draft saved.",
-      "clearedOne": "Draft saved. Its one second was cleared, because it backed the old text.",
-      "clearedMany": "Draft saved. Its {{count}} seconds were cleared, because they backed the old text."
     },
     "trackAnalysisErrors": {
       "bpmWhole": "BPM must be a whole number.",

@@ -23,7 +23,7 @@ import { isPlausiblePublicName } from '../lib/publicDisplayName';
 import { apiResult, useSnapshotFetch } from '../lib/useSnapshotFetch';
 
 export function PublicGovernanceHistoryView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const snapshot = useSnapshotFetch<PublicGovernanceMotion[]>(
     'public-governance-history',
     async () =>
@@ -42,33 +42,37 @@ export function PublicGovernanceHistoryView() {
         label={t('governanceMembersView.governance')}
       />
       <ViewShell
-        title={t('publicGovernanceHistoryViewText.governanceHistory')}
+        title={t(
+          'governance:publicGovernanceHistoryViewText.governanceHistory',
+        )}
         classes={{ root: 'px-0 pt-0', content: 'gap-6' }}
       >
         {!loading && motions.length > 0 && (
           <StatChip
             value={motions.length}
-            label={t('governancePublic.closedMotions')}
+            label={t('governance:governancePublic.closedMotions')}
           />
         )}
 
         {loading ? (
-          <PageLoading label={t('governancePublic.historyLoading')} />
+          <PageLoading
+            label={t('governance:governancePublic.historyLoading')}
+          />
         ) : loadError && motions.length === 0 ? (
           <PageError
-            title={t('governancePublic.historyLoadError')}
+            title={t('governance:governancePublic.historyLoadError')}
             description={loadError}
             onRetry={() => {
               retry();
             }}
           />
         ) : motions.length === 0 ? (
-          <PageEmpty title={t('governancePublic.noClosedMotions')} />
+          <PageEmpty title={t('governance:governancePublic.noClosedMotions')} />
         ) : (
           <div className="flex flex-col gap-4">
             {loadError ? (
               <PageErrorBanner
-                title={t('governancePublic.historyRefreshError')}
+                title={t('governance:governancePublic.historyRefreshError')}
                 description={loadError}
                 onRetry={() => {
                   retry();
@@ -90,7 +94,7 @@ export function PublicGovernanceHistoryView() {
                     />
                     <p className="text-foreground-secondary mt-1 text-xs">
                       {t(
-                        'publicGovernanceHistoryViewBatch33.proposedByClosed',
+                        'governance:publicGovernanceHistoryViewBatch33.proposedByClosed',
                         {
                           name: motion.proposer,
                         },
@@ -99,16 +103,19 @@ export function PublicGovernanceHistoryView() {
                     </p>
                   </div>
                   <Badge variant="pill" color="secondary">
-                    {t('governancePublic.closed')}
+                    {t('governance:governancePublic.closed')}
                   </Badge>
                 </div>
                 <p className="text-sm">{motion.description}</p>
                 <p className="text-foreground-secondary text-xs">
-                  {t('publicGovernanceHistoryViewBatch33.voteTally', {
-                    yes: motion.voteFor,
-                    no: motion.voteAgainst,
-                    abstain: motion.voteAbstain,
-                  })}
+                  {t(
+                    'governance:publicGovernanceHistoryViewBatch33.voteTally',
+                    {
+                      yes: motion.voteFor,
+                      no: motion.voteAgainst,
+                      abstain: motion.voteAbstain,
+                    },
+                  )}
                 </p>
               </Box>
             ))}

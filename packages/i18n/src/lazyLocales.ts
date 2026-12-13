@@ -68,11 +68,26 @@ const discoverLoaders: Record<string, () => Promise<{ default: ResourceKey }>> =
     fi_FI: () => import('./locales/discover/fi_FI.json'),
   };
 
+/**
+ * Governance and transparency strings follow the same pattern so Listen,
+ * Discover and Studio routes do not download them until opened.
+ */
+export const GOVERNANCE_NAMESPACE = 'governance';
+
+const governanceLoaders: Record<
+  string,
+  () => Promise<{ default: ResourceKey }>
+> = {
+  en_US: () => import('./locales/governance/en_US.json'),
+  fi_FI: () => import('./locales/governance/fi_FI.json'),
+};
+
 const pending = new Map<string, Promise<Catalog>>();
 const pendingAdmin = new Map<string, Promise<ResourceKey>>();
 const pendingStudio = new Map<string, Promise<ResourceKey>>();
 const pendingListen = new Map<string, Promise<ResourceKey>>();
 const pendingDiscover = new Map<string, Promise<ResourceKey>>();
+const pendingGovernance = new Map<string, Promise<ResourceKey>>();
 
 function loadSeparateCatalog(
   loaders: Record<string, () => Promise<{ default: ResourceKey }>>,
@@ -108,6 +123,10 @@ function loadDiscoverCatalog(language: string): Promise<ResourceKey> {
   return loadSeparateCatalog(discoverLoaders, pendingDiscover, language);
 }
 
+function loadGovernanceCatalog(language: string): Promise<ResourceKey> {
+  return loadSeparateCatalog(governanceLoaders, pendingGovernance, language);
+}
+
 function loadNamespaceCatalog(
   language: string,
   namespace: string,
@@ -123,6 +142,9 @@ function loadNamespaceCatalog(
   }
   if (namespace === DISCOVER_NAMESPACE) {
     return loadDiscoverCatalog(language);
+  }
+  if (namespace === GOVERNANCE_NAMESPACE) {
+    return loadGovernanceCatalog(language);
   }
   return loadLocaleCatalog(language).then((all) => all[namespace] ?? {});
 }

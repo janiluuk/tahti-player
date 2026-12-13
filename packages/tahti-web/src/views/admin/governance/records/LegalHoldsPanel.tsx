@@ -16,8 +16,11 @@ import {
 } from '../../../../components/PageStates';
 import { StudioPanel } from '../../../../components/StudioPanel';
 
-const KIND_LABEL_KEYS: Record<LegalHoldKind, ParseKeys<['web', 'admin']>> = {
-  MEETING: 'motionMeetingLinkControl.meeting',
+const KIND_LABEL_KEYS: Record<
+  LegalHoldKind,
+  ParseKeys<['web', 'admin', 'governance']>
+> = {
+  MEETING: 'governance:motionMeetingLinkControl.meeting',
   DOCUMENT: 'admin:uiStringsBatch41.legalHoldDocument',
   RESOLUTION: 'admin:uiStringsBatch41.legalHoldResolution',
   ANNUAL_REPORT: 'admin:agmTabMore.annualReport',
@@ -26,7 +29,7 @@ const KIND_LABEL_KEYS: Record<LegalHoldKind, ParseKeys<['web', 'admin']>> = {
 /** Everything under a legal hold, in one place. Held records are not
  * regenerated, corrected, archived or deleted until released where they live. */
 export function LegalHoldsPanel() {
-  const { t } = useTranslation(['web', 'admin']);
+  const { t } = useTranslation(['web', 'admin', 'governance']);
   const [holds, setHolds] = useState<GovernanceLegalHold[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 

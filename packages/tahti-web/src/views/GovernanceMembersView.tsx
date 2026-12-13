@@ -25,7 +25,7 @@ import { useAuthModalStore } from '../stores/authModalStore';
 import { useAuthStore } from '../stores/authStore';
 
 export function GovernanceMembersView() {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const user = useAuthStore((s) => s.user);
   const [query, setQuery] = useState('');
   const snapshot = useSnapshotFetch<GovernanceMember[]>(
@@ -120,9 +120,11 @@ export function GovernanceMembersView() {
                 title={
                   members.length === 0
                     ? t(
-                        'governanceMembersViewStates.noMemberDirectoryIsPublished',
+                        'governance:governanceMembersViewStates.noMemberDirectoryIsPublished',
                       )
-                    : t('governanceMembersViewStates.noMembersMatchThisSearch')
+                    : t(
+                        'governance:governanceMembersViewStates.noMembersMatchThisSearch',
+                      )
                 }
                 action={
                   members.length > 0 ? (

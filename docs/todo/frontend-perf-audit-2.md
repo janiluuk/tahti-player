@@ -18,6 +18,9 @@ Done in Next 100c (0.0.607), initial `/` JS down to 504.3 KB gzip (budget 536 KB
 - `discover` English locale split out of the initial `i18n` bundle (`loadDiscoverNamespace` on Discover/Events/Groups/PluginStore).
 - `PlayableTrackContextMenu` lazy-loads `PlayableTrackContextMenuContent` (Radix dropdown + playlist picker) on first hover/focus/click.
 
+Done in Next 100d (0.0.608), initial `/` JS down to 497.8 KB gzip (under 500 KB):
+- `governance` locale (74 groups, 20.2 KB raw / 7.1 KB gzip) split out of `en_US.json` / `fi_FI.json` into `locales/governance/` (`loadGovernanceNamespace` on Governance, Transparency, and Admin Governance routes).
+
 Left:
 - [ ] Remaining English catalogue (`web` / `common`) still ships in the shell for every language (`languageStore` chunk); split further per route.
 - [ ] Three overlay stacks in the shell (`@floating-ui/react`, `@headlessui/react`, `react-aria`, plus Radix in the menu); converge on one.

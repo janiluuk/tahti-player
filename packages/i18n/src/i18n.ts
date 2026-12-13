@@ -4,6 +4,7 @@ import { initReactI18next } from 'react-i18next';
 import {
   ADMIN_NAMESPACE,
   DISCOVER_NAMESPACE,
+  GOVERNANCE_NAMESPACE,
   lazyLocaleBackend,
   LISTEN_NAMESPACE,
   STUDIO_NAMESPACE,
@@ -66,6 +67,11 @@ export function loadListenNamespace(): Promise<void> {
 /** Resolves once the discover strings for the current language (and English) are loaded. */
 export function loadDiscoverNamespace(): Promise<void> {
   return i18n.loadNamespaces(DISCOVER_NAMESPACE);
+}
+
+/** Resolves once the governance strings for the current language (and English) are loaded. */
+export function loadGovernanceNamespace(): Promise<void> {
+  return i18n.loadNamespaces(GOVERNANCE_NAMESPACE);
 }
 
 export default i18n;

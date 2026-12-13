@@ -48,30 +48,30 @@ export function GovernanceStatChips({
   meetings: number;
   documents: number;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   return (
     <div className="grid grid-cols-1 gap-3 min-[22.5rem]:grid-cols-2 sm:grid-cols-4">
       <AccentStat
         value={openMotions}
-        label={t('governanceStatChipsText.openMotions')}
+        label={t('governance:governanceStatChipsText.openMotions')}
         icon={VoteIcon}
         accent="red"
       />
       <AccentStat
         value={topics}
-        label={t('governanceStatChipsText.topics')}
+        label={t('governance:governanceStatChipsText.topics')}
         icon={LandmarkIcon}
         accent="purple"
       />
       <AccentStat
         value={meetings}
-        label={t('governanceStatChipsText.meetings')}
+        label={t('governance:governanceStatChipsText.meetings')}
         icon={UsersIcon}
         accent="blue"
       />
       <AccentStat
         value={documents}
-        label={t('governanceStatChipsText.documents')}
+        label={t('governance:governanceStatChipsText.documents')}
         icon={FileTextIcon}
         accent="cyan"
       />

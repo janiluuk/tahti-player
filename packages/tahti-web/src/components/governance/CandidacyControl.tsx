@@ -21,7 +21,7 @@ export function CandidacyControl({
   election: GovernanceElection;
   onChanged: () => void;
 }) {
-  const { t } = useTranslation('web');
+  const { t } = useTranslation(['web', 'governance']);
   const statementId = useId();
   const [writing, setWriting] = useState(false);
   const [statement, setStatement] = useState('');
@@ -61,7 +61,7 @@ export function CandidacyControl({
           disabled={busy}
           onClick={() => setConfirmWithdraw(true)}
         >
-          {t('candidacy.withdrawMyCandidacy')}
+          {t('governance:candidacy.withdrawMyCandidacy')}
         </Button>
       ) : writing ? (
         <form
@@ -74,7 +74,7 @@ export function CandidacyControl({
           <Textarea
             submitOnModEnter
             id={statementId}
-            label={t('candidacy.whyYouAreStandingOptional')}
+            label={t('governance:candidacy.whyYouAreStandingOptional')}
             value={statement}
             maxLength={STATEMENT_MAX}
             rows={3}
@@ -83,8 +83,8 @@ export function CandidacyControl({
           <div className="flex gap-2">
             <Button type="submit" size="sm" disabled={busy}>
               {busy
-                ? t('candidacyControlStates.sending')
-                : t('candidacyControlStates.standInThisElection')}
+                ? t('governance:candidacyControlStates.sending')
+                : t('governance:candidacyControlStates.standInThisElection')}
             </Button>
             <Button
               type="button"
@@ -93,24 +93,27 @@ export function CandidacyControl({
               disabled={busy}
               onClick={() => setWriting(false)}
             >
-              {t('candidacy.cancel')}
+              {t('governance:candidacy.cancel')}
             </Button>
           </div>
         </form>
       ) : (
         <Button size="sm" className="w-fit" onClick={() => setWriting(true)}>
-          {t('candidacy.standForElection')}
+          {t('governance:candidacy.standForElection')}
         </Button>
       )}
       {error && <InlineError textSize="xs">{error}</InlineError>}
       <ConfirmDialog
         destructive
         isOpen={confirmWithdraw}
-        title={t('candidacy.withdrawYourCandidacy')}
-        description={t('candidacyControlLabels.youWillNoLongerStand', {
-          title: election.title,
-        })}
-        confirmLabel={t('candidacy.withdraw')}
+        title={t('governance:candidacy.withdrawYourCandidacy')}
+        description={t(
+          'governance:candidacyControlLabels.youWillNoLongerStand',
+          {
+            title: election.title,
+          },
+        )}
+        confirmLabel={t('governance:candidacy.withdraw')}
         onCancel={() => setConfirmWithdraw(false)}
         onConfirm={() => {
           setConfirmWithdraw(false);
