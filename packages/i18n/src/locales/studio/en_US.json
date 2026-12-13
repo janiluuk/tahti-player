@@ -3322,6 +3322,9 @@
   "fanSubStats": {
     "exportSubscribers": "Export subscribers",
     "payoutHistory": "Payout history",
+    "paidLast30Days": "Paid in the last 30 days: {{count}}",
+    "failedPayouts": "Failed payouts: {{count}}",
+    "noFailedPayouts": "No failed payouts",
     "date": "Date",
     "description": "Description",
     "gross": "Gross",

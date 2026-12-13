@@ -6052,6 +6052,7 @@
     },
     "trackPageBatch31": {
       "buyOrSubscribeWithPrice": "Osta kappale ({{price}}) tai tilaa artistin {{name}} fanitaso kuunnellaksesi.",
+      "nameYourOwnPrice": "maksa haluamasi summa",
       "buyOrSubscribe": "Osta kappale tai tilaa artistin {{name}} fanitaso kuunnellaksesi.",
       "sharedWithFans": "{{name}} jakaa tämän kappaleen fanitilaajilleen.",
       "signInIfYouHaveAccess": "Kirjaudu sisään, jos sinulla on jo pääsy.",

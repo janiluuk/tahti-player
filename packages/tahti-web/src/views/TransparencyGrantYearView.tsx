@@ -16,11 +16,12 @@ import type { TransparencyGrantReport } from '../api/types';
 import { PageBackLink } from '../components/PageBackLink';
 import { PageEmpty, PageError, PageLoading } from '../components/PageStates';
 import { grantStateLabel } from '../lib/grantState';
+import { formatEuros } from '../lib/locale';
 import { useSnapshotFetch } from '../lib/useSnapshotFetch';
 
 function centsLabel(raw: string | number) {
   const n = Number(raw);
-  return Number.isFinite(n) ? `€${(n / 100).toFixed(2)}` : String(raw);
+  return Number.isFinite(n) ? formatEuros(n) : String(raw);
 }
 
 export function TransparencyGrantYearView({ year }: { year: number }) {

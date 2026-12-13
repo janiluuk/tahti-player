@@ -132,6 +132,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Money in Studio, on track pages and in the grant reports is written the way your language writes it, such as 4,99 € in Finnish, and the payouts summary is translated.',
           'Audit for release also tells you when parts of a mix cancel out on phone speakers and club systems, and when a track is squashed flat or so dynamic that quiet parts get lost, and you can start it from any row in Studio → Music → Tracks.',
           'Check a track before you release it: Audit for release measures loudness, peaks and silence, suggests fixes, and lets you hear the original and the polished version side by side before saving the polished one as your new live version.',
           'Opening a release that no longer exists tells you it may have been deleted and offers a way back to your releases.',
