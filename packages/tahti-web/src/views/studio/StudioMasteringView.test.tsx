@@ -1,19 +1,27 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import * as mastering from '../../api/mastering';
+import type { MasteringJob } from '../../api/mastering';
+import * as versions from '../../api/sound-versions';
 import * as studio from '../../api/studio';
-import type { EditorSource } from '../../api/studio-types';
+import * as peaks from '../../api/trackRowPeaks';
 import { useAuthStore } from '../../stores/authStore';
 import { renderWithRouter } from '../../test/renderWithRouter';
 import { StudioMasteringView } from './StudioMasteringView';
 
-type SourceResult = Awaited<ReturnType<typeof studio.fetchEditorSource>>;
-
-function source(title: string): SourceResult {
+function job(patch: Partial<MasteringJob> = {}): MasteringJob {
   return {
-    data: { url: `https://cdn.example/${title}.mp3`, durationSec: 60, title },
-    meta: { source: 'api' },
+    id: 'job-1',
+    status: 'READY',
+    referenceName: 'Ref Song',
+    errorMessage: null,
+    previewUrl: 'https://cdn.example/mastered.wav',
+    versionId: null,
+    expiresAt: '2026-12-21T10:00:00.000Z',
+    createdAt: '2026-12-14T10:00:00.000Z',
+    ...patch,
   };
 }
 
@@ -23,7 +31,9 @@ function pickReference(container: HTMLElement) {
     throw new Error('no file input');
   }
   fireEvent.change(input, {
-    target: { files: [new File(['x'], 'ref.wav', { type: 'audio/wav' })] },
+    target: {
+      files: [new File(['x'], 'Ref Song.wav', { type: 'audio/wav' })],
+    },
   });
 }
 
@@ -44,6 +54,15 @@ describe('StudioMasteringView', () => {
       loading: false,
       profileLoaded: true,
     });
+    vi.spyOn(studio, 'fetchEditorSource').mockResolvedValue({
+      data: {
+        url: 'https://cdn.example/original.mp3',
+        durationSec: 60,
+        title: 'First mix',
+      },
+      meta: { source: 'api' },
+    });
+    vi.spyOn(peaks, 'fetchTrackRowPeaks').mockResolvedValue({});
   });
   afterEach(() => {
     cleanup();
@@ -51,44 +70,72 @@ describe('StudioMasteringView', () => {
     useAuthStore.setState({ user: null, hydrated: true, loading: false });
   });
 
-  it('shows the saved track at once and waits for the fresh source before matching', async () => {
-    const fetch = vi
-      .spyOn(studio, 'fetchEditorSource')
-      .mockResolvedValue(source('First mix'));
-    const first = await renderWithRouter(<StudioMasteringView soundId="s1" />);
-    expect(await screen.findByText('First mix')).toBeTruthy();
-    first.unmount();
-
-    let resolve: (value: SourceResult) => void = () => undefined;
-    fetch.mockReturnValue(new Promise((r) => (resolve = r)));
+  it('uploads a reference and starts mastering on the server', async () => {
+    vi.spyOn(mastering, 'fetchMastering')
+      .mockResolvedValueOnce({ ok: true, data: null })
+      .mockResolvedValue({
+        ok: true,
+        data: job({ status: 'PROCESSING', previewUrl: null }),
+      });
+    const start = vi
+      .spyOn(mastering, 'startMastering')
+      .mockResolvedValue({ ok: true, data: { jobId: 'job-1' } });
     const { container } = await renderWithRouter(
       <StudioMasteringView soundId="s1" />,
     );
-    expect(screen.getByText('First mix')).toBeTruthy();
-    expect(screen.queryByText('Loading track…')).toBeNull();
+    expect(await screen.findByText('First mix')).toBeTruthy();
+    const button = screen.getByTestId('mastering-start');
+    expect(button).toBeDisabled();
     pickReference(container);
-    const match = screen.getByRole('button', { name: 'Match to reference' });
-    expect(match).toBeDisabled();
-
-    await act(async () => resolve(source('Second mix')));
-    expect(screen.getByText('Second mix')).toBeTruthy();
-    expect(match).toBeEnabled();
+    expect(button).not.toBeDisabled();
+    fireEvent.click(button);
+    await waitFor(() =>
+      expect(start).toHaveBeenCalledWith('s1', expect.any(File)),
+    );
+    expect(await screen.findByRole('status')).toBeTruthy();
+    expect(screen.queryByTestId('ab-compare')).toBeNull();
   });
 
-  it('shows the error when the refresh fails instead of the saved source', async () => {
-    const fetch = vi
-      .spyOn(studio, 'fetchEditorSource')
-      .mockResolvedValue(source('First mix'));
-    const first = await renderWithRouter(<StudioMasteringView soundId="s1" />);
-    expect(await screen.findByText('First mix')).toBeTruthy();
-    first.unmount();
+  it('compares original and master side by side before saving a version', async () => {
+    vi.spyOn(mastering, 'fetchMastering').mockResolvedValue({
+      ok: true,
+      data: job(),
+    });
+    const save = vi.spyOn(mastering, 'saveMastering').mockResolvedValue({
+      ok: true,
+      data: { versionId: 'v2', versionNumber: 2 },
+    });
+    const activate = vi
+      .spyOn(versions, 'activateSoundVersion')
+      .mockResolvedValue({ ok: true, data: [] });
+    await renderWithRouter(<StudioMasteringView soundId="s1" />);
 
-    fetch.mockResolvedValue({
-      data: {} as EditorSource,
-      meta: { source: 'api', reason: 'HTTP 404' },
+    expect(await screen.findByTestId('ab-compare')).toBeTruthy();
+    expect(
+      (screen.getByTestId('ab-compare-audio-a') as HTMLAudioElement).src,
+    ).toBe('https://cdn.example/original.mp3');
+    expect(
+      (screen.getByTestId('ab-compare-audio-b') as HTMLAudioElement).src,
+    ).toBe('https://cdn.example/mastered.wav');
+
+    fireEvent.click(screen.getByTestId('mastering-save'));
+    await waitFor(() => expect(save).toHaveBeenCalledWith('s1', 'job-1'));
+    expect(await screen.findByTestId('mastering-saved')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /live version/i }));
+    await waitFor(() => expect(activate).toHaveBeenCalledWith('s1', 'v2'));
+  });
+
+  it('says why mastering failed', async () => {
+    vi.spyOn(mastering, 'fetchMastering').mockResolvedValue({
+      ok: true,
+      data: job({
+        status: 'ERROR',
+        previewUrl: null,
+        errorMessage: 'The track is too short',
+      }),
     });
     await renderWithRouter(<StudioMasteringView soundId="s1" />);
-    expect(await screen.findByText('Could not load this track')).toBeTruthy();
-    expect(screen.getByText('HTTP 404')).toBeTruthy();
+    expect(await screen.findByText(/The track is too short/)).toBeTruthy();
   });
 });

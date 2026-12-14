@@ -23,7 +23,6 @@ packages/tahti-web/src/content/listenerWidgets.ts:383
 packages/tahti-web/src/lib/embedThumbnail.ts:147
 packages/tahti-web/src/lib/imageSlots.ts:62
 packages/tahti-web/src/lib/stemsToMultitrack.ts:7
-packages/tahti-web/src/plugins/mastering/decodeAudio.ts:40
 packages/tahti-web/src/remote/jamClient.ts:32
 packages/tahti-web/src/views/admin/dashboard/MonitoringEmbedPanel.tsx:65
 packages/tahti-web/src/views/studio/pro-editor/TakeMetamorphDialog.tsx:43

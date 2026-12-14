@@ -235,10 +235,6 @@ export function AudioPluginsCategory() {
 
   return (
     <div className="flex flex-col gap-2">
-      {/* Not the same "Mastering" as the Pro Editor's own EQ/Comp/Limiter/
-       * Filter chain panel below (also confusingly labeled "Mastering"
-       * there) — this is the client-side reference-track matching tool,
-       * see plugins/mastering/README.md. */}
       <AudioPluginToggleRow
         name="Reference Match"
         author="Pro Editor"

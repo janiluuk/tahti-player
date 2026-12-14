@@ -1,41 +1,41 @@
 import { Link } from '@tanstack/react-router';
-import { DownloadIcon, SlidersHorizontalIcon } from 'lucide-react';
-import { useState } from 'react';
+import { DownloadIcon, SaveIcon, SlidersHorizontalIcon } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
 import {
+  AbCompare,
   Button,
   ButtonAnchor,
   FilePicker,
   InlineError,
+  Loader,
   ViewShell,
 } from '@tahti-player/ui';
 
+import {
+  fetchMastering,
+  saveMastering,
+  startMastering,
+  type MasteringJob,
+} from '../../api/mastering';
+import { activateSoundVersion } from '../../api/sound-versions';
 import { fetchEditorSource } from '../../api/studio';
 import type { EditorSource } from '../../api/studio-types';
+import { fetchTrackRowPeaks } from '../../api/trackRowPeaks';
 import { PageBackLink } from '../../components/PageBackLink';
 import { PageError, PageLoading } from '../../components/PageStates';
 import { StudioGate } from '../../components/StudioGate';
 import { StudioPanel } from '../../components/StudioPanel';
 import { apiResult, useSnapshotFetch } from '../../lib/useSnapshotFetch';
-import { decodeSourceAndReference } from '../../plugins/mastering/decodeAudio';
-import type { MasteringStage } from '../../plugins/mastering/match';
-import { useMasteringWorker } from '../../plugins/mastering/useMasteringWorker';
 
-const STAGE_LABELS = {
-  'matching-levels': 'studio:studioMasteringViewBatch31.stageMatchingLevels',
-  'matching-frequencies':
-    'studio:studioMasteringViewBatch31.stageMatchingFrequencies',
-  'correcting-levels':
-    'studio:studioMasteringViewBatch31.stageCorrectingLevels',
-  limiting: 'studio:studioMasteringViewBatch31.stageLimiting',
-} as const satisfies Record<MasteringStage, string>;
+const POLL_MS = 3000;
+
+const running = (job: MasteringJob | null) =>
+  job?.status === 'PENDING' || job?.status === 'PROCESSING';
 
 export function StudioMasteringView({ soundId }: { soundId: string }) {
   const { t } = useTranslation(['web', 'studio']);
-  // The saved source only fills the page while it refreshes: its audio URL
-  // may have expired, so matching waits for the fresh one and a failed
-  // refresh shows the error.
   const {
     data: source,
     loading,
@@ -45,52 +45,107 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
   } = useSnapshotFetch<EditorSource>(`mastering-source:${soundId}`, async () =>
     apiResult(await fetchEditorSource(soundId)),
   );
+  const [job, setJob] = useState<MasteringJob | null>(null);
+  const [jobLoaded, setJobLoaded] = useState(false);
+  const [peaks, setPeaks] = useState<number[] | null>(null);
   const [referenceFile, setReferenceFile] = useState<File | null>(null);
-  const [decodeError, setDecodeError] = useState<string | null>(null);
-  const [decoding, setDecoding] = useState(false);
+  const [starting, setStarting] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [activating, setActivating] = useState(false);
+  const [live, setLive] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
 
-  const { status, error, result, run, reset } = useMasteringWorker();
+  useEffect(() => {
+    let cancelled = false;
+    void fetchMastering(soundId).then((result) => {
+      if (cancelled) {
+        return;
+      }
+      if (result.ok) {
+        setJob(result.data);
+      }
+      setJobLoaded(true);
+    });
+    void fetchTrackRowPeaks([soundId]).then((byId) => {
+      if (!cancelled) {
+        setPeaks(byId[soundId] ?? null);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [soundId]);
 
-  const handleReferenceFiles = (files: readonly File[]) => {
-    setDecodeError(null);
-    reset();
-    setReferenceFile(files[0] ?? null);
-  };
-
-  const startMatching = async () => {
-    if (!source || !referenceFile || refreshing) {
+  const jobRunning = running(job);
+  useEffect(() => {
+    if (!jobRunning) {
       return;
     }
-    setDecodeError(null);
-    setDecoding(true);
-    try {
-      const { source: decodedSource, reference: decodedReference } =
-        await decodeSourceAndReference(source.url, referenceFile);
-      run(
-        {
-          left: decodedSource.left,
-          right: decodedSource.right,
-          sampleRate: decodedSource.sampleRate,
-        },
-        {
-          left: decodedReference.left,
-          right: decodedReference.right,
-          sampleRate: decodedReference.sampleRate,
-        },
-      );
-    } catch (err) {
-      setDecodeError(
-        err instanceof Error
-          ? err.message
-          : t('studio:studioMasteringViewBatch31.couldNotReadAudio'),
-      );
-    } finally {
-      setDecoding(false);
+    const timer = window.setInterval(() => {
+      void fetchMastering(soundId).then((result) => {
+        if (result.ok) {
+          setJob(result.data);
+        }
+      });
+    }, POLL_MS);
+    return () => window.clearInterval(timer);
+  }, [jobRunning, soundId]);
+
+  const start = async () => {
+    if (!referenceFile) {
+      return;
+    }
+    setStarting(true);
+    setActionError(null);
+    setLive(false);
+    const result = await startMastering(soundId, referenceFile);
+    setStarting(false);
+    if (!result.ok) {
+      fail(result.error);
+      return;
+    }
+    const latest = await fetchMastering(soundId);
+    if (latest.ok) {
+      setJob(latest.data);
     }
   };
 
-  const busy =
-    decoding || (status !== 'idle' && status !== 'done' && status !== 'error');
+  const save = async () => {
+    if (!job) {
+      return;
+    }
+    setSaving(true);
+    setActionError(null);
+    const result = await saveMastering(soundId, job.id);
+    setSaving(false);
+    if (!result.ok) {
+      fail(result.error);
+      return;
+    }
+    setJob({ ...job, versionId: result.data.versionId, expiresAt: null });
+  };
+
+  const makeLive = async () => {
+    if (!job?.versionId) {
+      return;
+    }
+    setActivating(true);
+    setActionError(null);
+    const result = await activateSoundVersion(soundId, job.versionId);
+    setActivating(false);
+    if (!result.ok) {
+      fail(result.error);
+      return;
+    }
+    setLive(true);
+  };
+
+  const fail = (error: string) =>
+    setActionError(
+      error || t('studio:studioMasteringServer.somethingWentWrong'),
+    );
+
+  const busy = starting || jobRunning;
 
   return (
     <StudioGate requireChannel={false}>
@@ -136,12 +191,7 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
                 description={source.title}
               >
                 <p className="text-foreground-secondary text-sm">
-                  {source.durationSec != null
-                    ? t('studio:studioMasteringViewBatch31.durationPrefix', {
-                        seconds: Math.round(source.durationSec),
-                      })
-                    : ''}
-                  {t('studio:studioMoneyText.masteringSource')}
+                  {t('studio:studioMasteringServer.howItWorks')}
                 </p>
               </StudioPanel>
 
@@ -164,18 +214,13 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
                   accept="audio/*"
                   selectedFiles={referenceFile ? [referenceFile] : []}
                   disabled={busy}
-                  onFiles={handleReferenceFiles}
+                  onFiles={(files) => setReferenceFile(files[0] ?? null)}
                 />
-                {decodeError ? (
-                  <InlineError className="mt-2">{decodeError}</InlineError>
-                ) : null}
-              </StudioPanel>
-
-              <StudioPanel title={t('studio:studioMastering.match')}>
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="mt-3 flex flex-wrap items-center gap-3">
                   <Button
-                    onClick={() => void startMatching()}
+                    onClick={() => void start()}
                     disabled={!referenceFile || busy || refreshing}
+                    data-testid="mastering-start"
                   >
                     <SlidersHorizontalIcon
                       size={16}
@@ -185,34 +230,110 @@ export function StudioMasteringView({ soundId }: { soundId: string }) {
                     {t('studio:studioMastering.matchToReference')}
                   </Button>
                   {busy ? (
-                    <span className="text-foreground-secondary text-sm">
-                      {status in STAGE_LABELS
-                        ? t(STAGE_LABELS[status as MasteringStage])
-                        : t('studio:studioMasteringViewBatch31.readingAudio')}
+                    <span
+                      role="status"
+                      className="text-foreground-secondary flex items-center gap-2 text-sm"
+                    >
+                      <Loader size="inline" />
+                      {starting
+                        ? t('studio:studioMasteringServer.uploading')
+                        : t('studio:studioMasteringServer.mastering')}
                     </span>
                   ) : null}
                 </div>
-
-                {status === 'error' && error ? (
-                  <InlineError className="mt-3">{error}</InlineError>
+                {job?.status === 'ERROR' ? (
+                  <InlineError className="mt-3">
+                    {t('studio:studioMasteringServer.failed', {
+                      reason: job.errorMessage ?? '',
+                    })}
+                  </InlineError>
                 ) : null}
+              </StudioPanel>
 
-                {status === 'done' && result ? (
-                  <div className="mt-4 flex flex-col gap-3">
-                    <audio controls src={result.url} className="w-full" />
+              {jobLoaded && job?.status === 'READY' && job.previewUrl ? (
+                <StudioPanel
+                  title={t('studio:studioMasteringServer.compareTitle')}
+                  description={t('studio:studioMasteringServer.compareHint')}
+                >
+                  <AbCompare
+                    a={{
+                      label: t('studio:studioMasteringServer.original'),
+                      description: t(
+                        'studio:studioMasteringServer.originalHint',
+                      ),
+                      src: source.url,
+                    }}
+                    b={{
+                      label: t('studio:studioMasteringServer.mastered'),
+                      description: job.referenceName
+                        ? t('studio:studioMasteringServer.masteredTo', {
+                            reference: job.referenceName,
+                          })
+                        : undefined,
+                      src: job.previewUrl,
+                    }}
+                    durationSec={source.durationSec ?? 0}
+                    peaks={peaks}
+                    labels={{
+                      play: t('studio:studioMasteringServer.play'),
+                      pause: t('studio:studioMasteringServer.pause'),
+                      compare: t('studio:studioMasteringServer.compareTitle'),
+                      listening: t('studio:studioMasteringServer.listening'),
+                    }}
+                  />
+                  <div className="mt-4 flex flex-wrap items-center gap-3">
+                    {job.versionId ? (
+                      <>
+                        <span
+                          className="text-sm font-semibold"
+                          data-testid="mastering-saved"
+                        >
+                          {t('studio:studioMasteringServer.saved')}
+                        </span>
+                        {live ? (
+                          <span className="text-foreground-secondary text-sm">
+                            {t('studio:studioMasteringServer.nowLive')}
+                          </span>
+                        ) : (
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            disabled={activating}
+                            onClick={() => void makeLive()}
+                          >
+                            {t('studio:studioMasteringServer.makeLive')}
+                          </Button>
+                        )}
+                      </>
+                    ) : (
+                      <Button
+                        onClick={() => void save()}
+                        disabled={saving}
+                        data-testid="mastering-save"
+                      >
+                        <SaveIcon size={16} aria-hidden className="mr-1.5" />
+                        {t('studio:studioMasteringServer.saveVersion')}
+                      </Button>
+                    )}
                     <ButtonAnchor
-                      href={result.url}
+                      href={job.previewUrl}
                       download={`${source.title || 'mastered'}.wav`}
                       size="sm"
                       variant="secondary"
-                      className="w-fit"
                     >
                       <DownloadIcon size={14} aria-hidden className="mr-1.5" />
                       {t('studio:studioMastering.downloadWav')}
                     </ButtonAnchor>
                   </div>
-                ) : null}
-              </StudioPanel>
+                  {!job.versionId ? (
+                    <p className="text-foreground-secondary mt-2 text-xs">
+                      {t('studio:studioMasteringServer.notSavedYet')}
+                    </p>
+                  ) : null}
+                </StudioPanel>
+              ) : null}
+
+              {actionError ? <InlineError>{actionError}</InlineError> : null}
             </>
           )}
         </ViewShell>

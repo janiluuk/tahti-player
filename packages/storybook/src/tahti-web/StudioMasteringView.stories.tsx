@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { StudioMasteringView } from '@tahti-web/views/studio/StudioMasteringView';
-import { expect, within } from 'storybook/test';
+import { expect, userEvent, within } from 'storybook/test';
 
 import {
   MOCK_USERS,
@@ -18,7 +18,7 @@ const meta: Meta<typeof StudioMasteringView> = {
     docs: {
       description: {
         component:
-          'Reference mastering for one sound (`/studio/mastering/$id`): pick a commercially mastered reference file and match the track to it in a web worker (loudness, tone, levels, limiting), then play or download the WAV. Links back to Tracks, the metadata form and the audio editor.',
+          'Reference mastering for one sound (`/studio/mastering/$id`): upload a commercially mastered reference and Matchering masters the track to it on the server. The result is compared with the original side by side (A/B, same position) and becomes a new version only when saved. Links back to Tracks, the metadata form and the audio editor.',
       },
     },
   },
@@ -41,9 +41,7 @@ export const NoReferenceYet: Story = {
     ).toBeVisible();
     await expectVisible(await canvas.findByText('Northern Lights — Live Set'));
     await expect(
-      canvas.getByText(
-        /This is the track that will be matched to your reference\./,
-      ),
+      canvas.getByText(/Matchering matches this track's loudness and tone/),
     ).toBeVisible();
     await expect(
       canvas.getByText(
@@ -64,5 +62,41 @@ export const NoReferenceYet: Story = {
       canvas.getByRole('link', { name: 'Audio editor' }),
     ).toHaveAttribute('href', '/studio/sounds/arch-mock-1/editor');
     await expect(canvas.getByRole('link', { name: 'Metadata' })).toBeVisible();
+  },
+};
+
+export const CompareBeforeSaving: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await canvas.findByText('Northern Lights — Live Set');
+    const input = canvasElement.querySelector('input[type="file"]');
+    if (!(input instanceof HTMLInputElement)) {
+      throw new Error('no file input');
+    }
+    await userEvent.upload(
+      input,
+      new File(['x'], 'Reference.wav', { type: 'audio/wav' }),
+    );
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Match to reference' }),
+    );
+    await expect(
+      await canvas.findByTestId('ab-compare', undefined, { timeout: 10_000 }),
+    ).toBeVisible();
+    await expect(canvas.getByTestId('ab-compare-a')).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    await userEvent.click(canvas.getByTestId('ab-compare-b'));
+    await expect(canvas.getByTestId('ab-compare-b')).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Save as a new version' }),
+    );
+    await expect(
+      await canvas.findByText('Saved as a new version.'),
+    ).toBeVisible();
   },
 };

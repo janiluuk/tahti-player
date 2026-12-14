@@ -1,3 +1,4 @@
+export * from './AbCompare';
 export * from './ActionSheet';
 export * from './Alert';
 export * from './BackButton';

@@ -269,8 +269,7 @@
     "referenceMastering": "Reference mastering",
     "track": "Track",
     "referenceTrack": "Reference track",
-    "aCommerciallyMasteredTrackOr": "A commercially mastered track (or any reference) you want this track to sound like.",
-    "match": "Match"
+    "aCommerciallyMasteredTrackOr": "A commercially mastered track (or any reference) you want this track to sound like."
   },
   "collectionDetails": {
     "style": "Style",
@@ -1650,14 +1649,7 @@
     "tooSoon": "Start at least 5 minutes from now."
   },
   "studioMasteringViewBatch31": {
-    "stageMatchingLevels": "Matching loudness…",
-    "stageMatchingFrequencies": "Matching tone…",
-    "stageCorrectingLevels": "Correcting levels…",
-    "stageLimiting": "Finalizing…",
-    "readingAudio": "Reading audio…",
-    "couldNotReadAudio": "Could not read that audio.",
-    "sourceUnavailable": "Source audio is unavailable.",
-    "durationPrefix": "{{seconds}}s — "
+    "sourceUnavailable": "Source audio is unavailable."
   },
   "studioPlaylistEditorViewBatch31": {
     "removedAgain": "Removed again.",
@@ -2354,7 +2346,6 @@
     "feeWaived": "Fee waived (Studio included)",
     "includedSlot_one": "Studio included slot ({{count}} left this year)",
     "includedSlot_other": "Studio included slot ({{count}} left this year)",
-    "masteringSource": "This is the track that will be matched to your reference.",
     "platformStubMode": "Not connected yet: {{platforms}}. Releases can't be sent to these stores until Tahti finishes connecting them.",
     "revelatorId": "· id {{id}}",
     "status": "Status:",
@@ -3979,5 +3970,26 @@
   },
   "releaseTrackVersions": {
     "newVersion": "New version"
+  },
+  "studioMasteringServer": {
+    "howItWorks": "Matchering matches this track's loudness and tone to a reference you choose. You compare the result with the original before anything about the track changes.",
+    "uploading": "Uploading the reference…",
+    "mastering": "Mastering… this usually takes under a minute.",
+    "failed": "Mastering did not work: {{reason}}",
+    "somethingWentWrong": "Something went wrong. Try again.",
+    "compareTitle": "Compare original and master",
+    "compareHint": "Switch between A and B while it plays (or press A and B) to hear the difference at the same spot.",
+    "original": "Original",
+    "originalHint": "As it is now",
+    "mastered": "Mastered",
+    "masteredTo": "Matched to “{{reference}}”",
+    "play": "Play",
+    "pause": "Pause",
+    "listening": "Listening",
+    "saveVersion": "Save as a new version",
+    "saved": "Saved as a new version.",
+    "makeLive": "Make it the live version",
+    "nowLive": "Listeners now hear the mastered version.",
+    "notSavedYet": "Nothing changes until you save. An unsaved master is deleted after 7 days."
   }
 }

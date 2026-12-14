@@ -269,8 +269,7 @@
     "referenceMastering": "Referenssimasterointi",
     "track": "Kappale",
     "referenceTrack": "Referenssikappale",
-    "aCommerciallyMasteredTrackOr": "Kaupallisesti masteroitu kappale (tai mikä tahansa referenssi), jolta haluat tämän kappaleen kuulostavan.",
-    "match": "Sovita"
+    "aCommerciallyMasteredTrackOr": "Kaupallisesti masteroitu kappale (tai mikä tahansa referenssi), jolta haluat tämän kappaleen kuulostavan."
   },
   "collectionDetails": {
     "style": "Tyyli",
@@ -1650,14 +1649,7 @@
     "tooSoon": "Aloita aikaisintaan 5 minuutin päästä."
   },
   "studioMasteringViewBatch31": {
-    "stageMatchingLevels": "Sovitetaan äänekkyyttä…",
-    "stageMatchingFrequencies": "Sovitetaan sävyä…",
-    "stageCorrectingLevels": "Korjataan tasoja…",
-    "stageLimiting": "Viimeistellään…",
-    "readingAudio": "Luetaan ääntä…",
-    "couldNotReadAudio": "Ääntä ei voitu lukea.",
-    "sourceUnavailable": "Lähdeääni ei ole saatavilla.",
-    "durationPrefix": "{{seconds}} s – "
+    "sourceUnavailable": "Lähdeääni ei ole saatavilla."
   },
   "studioPlaylistEditorViewBatch31": {
     "removedAgain": "Poistettu uudelleen.",
@@ -2354,7 +2346,6 @@
     "feeWaived": "Maksu poistettu (sisältyy Studioon)",
     "includedSlot_one": "Studion sisältämä paikka ({{count}} jäljellä tänä vuonna)",
     "includedSlot_other": "Studion sisältämä paikka ({{count}} jäljellä tänä vuonna)",
-    "masteringSource": "Tämä kappale sovitetaan referenssiisi.",
     "platformStubMode": "Ei vielä yhdistetty: {{platforms}}. Julkaisuja ei voi lähettää näihin palveluihin ennen kuin Tahti on yhdistänyt ne.",
     "revelatorId": "· tunnus {{id}}",
     "status": "Tila:",
@@ -3979,5 +3970,26 @@
   },
   "releaseTrackVersions": {
     "newVersion": "Uusi versio"
+  },
+  "studioMasteringServer": {
+    "howItWorks": "Matchering sovittaa tämän kappaleen äänenvoimakkuuden ja sävyn valitsemaasi referenssiin. Vertaat tulosta alkuperäiseen ennen kuin kappaleessa muuttuu mitään.",
+    "uploading": "Ladataan referenssiä…",
+    "mastering": "Masteroidaan… tämä kestää yleensä alle minuutin.",
+    "failed": "Masterointi ei onnistunut: {{reason}}",
+    "somethingWentWrong": "Jokin meni pieleen. Yritä uudelleen.",
+    "compareTitle": "Vertaa alkuperäistä ja masteria",
+    "compareHint": "Vaihda A:n ja B:n välillä soiton aikana (tai paina A ja B), niin kuulet eron samasta kohdasta.",
+    "original": "Alkuperäinen",
+    "originalHint": "Nykyinen versio",
+    "mastered": "Masteroitu",
+    "masteredTo": "Sovitettu referenssiin “{{reference}}”",
+    "play": "Toista",
+    "pause": "Tauko",
+    "listening": "Kuuntelet",
+    "saveVersion": "Tallenna uudeksi versioksi",
+    "saved": "Tallennettu uudeksi versioksi.",
+    "makeLive": "Ota käyttöön kuunneltavaksi",
+    "nowLive": "Kuulijat kuulevat nyt masteroidun version.",
+    "notSavedYet": "Mikään ei muutu ennen kuin tallennat. Tallentamaton master poistetaan 7 päivän kuluttua."
   }
 }
