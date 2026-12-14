@@ -1189,7 +1189,8 @@
     "reject": "Reject",
     "theArtistIsNotifiedWhen": "The artist is notified when you approve (a private track is made public), and when you reject with a note.",
     "auditing": "Auditing",
-    "noteToTheArtistOptional": "Note to the artist (optional)"
+    "noteToTheArtistOptional": "Note to the artist (optional)",
+    "submissionNote": "Note: {{note}}"
   },
   "agendaItemRow": {
     "saveItem": "Save item",

@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.619',
+    version: '0.0.620',
     sections: [
       {
         id: 'listen',
@@ -187,6 +187,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'admin',
         label: 'Admin',
         highlights: [
+          'The board hears right away when a member asks for their account to be deleted, so the request is handled before it sits unseen in the support queue.',
+          'A track that comes back to Radio submissions shows why, such as its audio file having gone missing, so the board knows what to check before approving it again.',
           'Radio shows can also pick tracks by tag and by a tempo range, so a late-night show can air every chill track between 90 and 110 BPM without hand-picking each one.',
           'Moderation has a Rights tab: tracks held by the copyright check, with what they matched and any store or label clues in the file, ready to release after review.',
           'Admin → Radio → Shows lets the board create named Tahti Radio shows from playlist tracks and genres and give each one weekly air times; overlapping times are refused.',
