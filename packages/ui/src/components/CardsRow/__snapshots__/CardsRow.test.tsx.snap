@@ -228,12 +228,9 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
     style="scrollbar-width: none;"
   >
     <div
-      animate="[object Object]"
-      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto] origin-center"
+      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto]"
       data-cards-row-item="1"
       data-testid="cards-row-item-motion"
-      exit="[object Object]"
-      transition="[object Object]"
     >
       <div
         class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"
@@ -320,12 +317,9 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       </div>
     </div>
     <div
-      animate="[object Object]"
-      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto] origin-center"
+      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto]"
       data-cards-row-item="2"
       data-testid="cards-row-item-motion"
-      exit="[object Object]"
-      transition="[object Object]"
     >
       <div
         class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"
@@ -412,12 +406,9 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       </div>
     </div>
     <div
-      animate="[object Object]"
-      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto] origin-center"
+      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto]"
       data-cards-row-item="3"
       data-testid="cards-row-item-motion"
-      exit="[object Object]"
-      transition="[object Object]"
     >
       <div
         class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"
@@ -504,12 +495,9 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       </div>
     </div>
     <div
-      animate="[object Object]"
-      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto] origin-center"
+      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto]"
       data-cards-row-item="4"
       data-testid="cards-row-item-motion"
-      exit="[object Object]"
-      transition="[object Object]"
     >
       <div
         class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"
@@ -596,12 +584,9 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       </div>
     </div>
     <div
-      animate="[object Object]"
-      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto] origin-center"
+      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto]"
       data-cards-row-item="5"
       data-testid="cards-row-item-motion"
-      exit="[object Object]"
-      transition="[object Object]"
     >
       <div
         class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"
@@ -688,12 +673,9 @@ exports[`CardsRow > (Snapshot) renders correctly with items 1`] = `
       </div>
     </div>
     <div
-      animate="[object Object]"
-      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto] origin-center"
+      class="shrink-0 [contain-intrinsic-size:auto_11.5rem_auto_14.25rem] [content-visibility:auto]"
       data-cards-row-item="6"
       data-testid="cards-row-item-motion"
-      exit="[object Object]"
-      transition="[object Object]"
     >
       <div
         class="group/media-row border-border shadow-shadow flex flex-col items-stretch gap-2 rounded-md border-(length:--border-width) p-2 text-left transition-shadow w-46 text-primary-foreground bg-primary"

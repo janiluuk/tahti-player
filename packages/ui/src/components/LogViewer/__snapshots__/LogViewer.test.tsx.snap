@@ -20,7 +20,7 @@ exports[`LogViewer > (Snapshot) renders empty state 1`] = `
             aria-label="Search logs"
             class="border-border text-foreground placeholder:text-foreground-secondary focus-visible:ring-primary focus-visible:ring-offset-background w-full px-3 transition-colors focus-visible:outline-none bg-background-input h-10 min-w-0 flex-1 rounded-l border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
             data-headlessui-state=""
-            id="input-:r6:"
+            id="input-:r8:"
             placeholder="Search logs..."
             state="normal"
             type="text"
@@ -67,7 +67,7 @@ exports[`LogViewer > (Snapshot) renders empty state 1`] = `
           class="focus-visible:ring-primary inline-flex cursor-pointer touch-manipulation items-center rounded-md whitespace-nowrap transition-all duration-100 ease-out outline-none focus-visible:ring-2 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 motion-reduce:transition-none text-foreground not-disabled:hover:bg-foreground/5 not-disabled:active:bg-foreground/10 bg-transparent size-8 justify-center"
           data-headlessui-state=""
           data-testid="log-date-range-toggle"
-          id="headlessui-popover-button-:ra:"
+          id="headlessui-popover-button-:rc:"
           type="button"
         >
           <svg

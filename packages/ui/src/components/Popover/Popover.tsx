@@ -4,7 +4,6 @@ import {
   PopoverPanel,
   PopoverPanelProps,
 } from '@headlessui/react';
-import { AnimatePresence, m } from 'motion/react';
 import { FC, ReactElement, ReactNode } from 'react';
 
 import { cn } from '../../utils';
@@ -45,51 +44,38 @@ const PopoverImpl: FC<PopoverProps> = ({
 }) => {
   return (
     <HeadlessPopover className={cn('relative', className)}>
-      {({ open }) => (
-        <>
-          {triggerOn === 'contextmenu' ? (
-            <ContextMenuTrigger>{trigger}</ContextMenuTrigger>
-          ) : (
-            <ClickTrigger tooltip={tooltip}>{trigger}</ClickTrigger>
-          )}
-          <AnimatePresence>
-            {open && (
-              <>
-                {backdrop && (
-                  <PopoverBackdrop
-                    transition
-                    className="fixed inset-0 bg-black/20 transition duration-150 ease-out data-closed:opacity-0"
-                  />
-                )}
-                <PopoverPanel
-                  static
-                  as={m.div}
-                  initial={{ opacity: 0, y: 4, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 8, scale: 1 }}
-                  exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                  className={cn(
-                    // Portaled panels stack above sticky toolbars and the
-                    // full-screen player (z-60) so every option is clickable.
-                    // Menus use the page surface — primary fill made every item
-                    // look selected.
-                    'text-foreground bg-background border-border shadow-shadow z-[80] rounded-md border-(length:--border-width) px-4 py-2 leading-5 select-none',
-                    panelClassName,
-                    {
-                      ['translate-y-0']: anchor === 'bottom',
-                      ['-translate-y-4']: anchor === 'top',
-                      ['translate-x-2 -translate-y-2']: anchor === 'right',
-                      ['-translate-x-2 -translate-y-2']: anchor === 'left',
-                    },
-                  )}
-                  anchor={anchor}
-                >
-                  {children}
-                </PopoverPanel>
-              </>
-            )}
-          </AnimatePresence>
-        </>
+      {triggerOn === 'contextmenu' ? (
+        <ContextMenuTrigger>{trigger}</ContextMenuTrigger>
+      ) : (
+        <ClickTrigger tooltip={tooltip}>{trigger}</ClickTrigger>
       )}
+      {backdrop && (
+        <PopoverBackdrop
+          transition
+          className="fixed inset-0 bg-black/20 transition duration-150 ease-out data-closed:opacity-0"
+        />
+      )}
+      <PopoverPanel
+        transition
+        className={cn(
+          // Portaled panels stack above sticky toolbars and the
+          // full-screen player (z-60) so every option is clickable.
+          // Menus use the page surface — primary fill made every item
+          // look selected.
+          'text-foreground bg-background border-border shadow-shadow z-[80] rounded-md border-(length:--border-width) px-4 py-2 leading-5 select-none',
+          '[transform:translateY(8px)] transition duration-150 ease-out data-closed:[transform:translateY(4px)_scale(0.98)] data-closed:opacity-0 motion-reduce:transition-none',
+          panelClassName,
+          {
+            ['translate-y-0']: anchor === 'bottom',
+            ['-translate-y-4']: anchor === 'top',
+            ['translate-x-2 -translate-y-2']: anchor === 'right',
+            ['-translate-x-2 -translate-y-2']: anchor === 'left',
+          },
+        )}
+        anchor={anchor}
+      >
+        {children}
+      </PopoverPanel>
     </HeadlessPopover>
   );
 };

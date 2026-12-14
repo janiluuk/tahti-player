@@ -1,5 +1,5 @@
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
-import { AnimatePresence, m, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useState, type CSSProperties, type ReactNode } from 'react';
 
 import { useTranslation } from '@tahti-player/i18n';
@@ -100,7 +100,7 @@ export function RadioPlayerWidget({
         {notice}
         <AnimatePresence initial={false}>
           {expanded ? (
-            <m.div
+            <motion.div
               key="radio-player-tabs"
               className="border-border overflow-hidden border-t"
               initial={{ height: 0, opacity: 0 }}
@@ -118,7 +118,7 @@ export function RadioPlayerWidget({
                 onChange={onTabChange}
                 items={tabs}
               />
-            </m.div>
+            </motion.div>
           ) : null}
         </AnimatePresence>
       </Box>

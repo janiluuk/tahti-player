@@ -6,6 +6,7 @@ export {
   useSkipEnterMotion,
 } from './useSkipEnterMotion';
 export { usePrefersReducedMotion } from './usePrefersReducedMotion';
+export { usePresence, type Presence } from './usePresence';
 export {
   PHONE_SELECTION_QUERY,
   useOnDemandSelection,

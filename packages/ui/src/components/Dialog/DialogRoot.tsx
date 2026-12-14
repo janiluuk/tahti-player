@@ -1,11 +1,14 @@
 import { DialogPanel, Dialog as HeadlessDialog } from '@headlessui/react';
-import { AnimatePresence, m } from 'motion/react';
 import React, { FC, PropsWithChildren } from 'react';
 
+import { usePresence } from '../../hooks/usePresence';
+import { useSkipEnterMotion } from '../../hooks/useSkipEnterMotion';
 import { cn } from '../../utils';
 import { DialogContext } from './context';
 import { DialogOverlayBackdrop } from './DialogOverlayBackdrop';
 import { DialogXClose } from './DialogXClose';
+
+const DIALOG_EXIT_MS = 150;
 
 type DialogRootProps = PropsWithChildren<{
   isOpen: boolean;
@@ -33,58 +36,54 @@ export const DialogRoot: FC<DialogRootProps> = ({
   'aria-label': ariaLabel,
   children,
 }) => {
+  const skipMotion = useSkipEnterMotion();
+  const { mounted, closing } = usePresence(
+    isOpen,
+    skipMotion ? 0 : DIALOG_EXIT_MS,
+  );
   return (
     <DialogContext.Provider value={{ onClose }}>
-      <AnimatePresence>
-        {isOpen && (
-          <HeadlessDialog
-            static
-            open={isOpen}
-            onClose={onClose}
-            initialFocus={initialFocus}
-            aria-label={ariaLabel}
-            className={cn('relative', layerClassName)}
+      {mounted && (
+        <HeadlessDialog
+          static
+          open
+          onClose={onClose}
+          initialFocus={initialFocus}
+          aria-label={ariaLabel}
+          className={cn('relative', layerClassName)}
+        >
+          <DialogOverlayBackdrop closing={closing} />
+          <div
+            className={
+              fullScreen
+                ? 'pointer-events-none fixed inset-0 flex items-center justify-center'
+                : 'pointer-events-none fixed inset-0 flex items-center justify-center p-4'
+            }
           >
-            <DialogOverlayBackdrop />
             <div
               className={
                 fullScreen
-                  ? 'pointer-events-none fixed inset-0 flex items-center justify-center'
-                  : 'pointer-events-none fixed inset-0 flex items-center justify-center p-4'
+                  ? 'pointer-events-auto flex h-full w-full flex-col'
+                  : 'pointer-events-auto flex max-h-full w-full max-w-[calc(100vw-2rem)] flex-col'
               }
             >
-              <m.div
-                className={
-                  fullScreen
-                    ? 'pointer-events-auto flex h-full w-full flex-col'
-                    : 'pointer-events-auto flex max-h-full w-full max-w-[calc(100vw-2rem)] flex-col'
-                }
-                initial={{ opacity: 1, scale: 1, y: 0 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 8 }}
-                transition={{
-                  type: 'spring',
-                  stiffness: 400,
-                  damping: 17,
-                  mass: 0.8,
-                }}
+              <DialogPanel
+                className={cn(
+                  closing &&
+                    'animate-out fade-out-0 zoom-out-95 slide-out-to-bottom-2 fill-mode-forwards duration-150 ease-in',
+                  'border-border bg-background shadow-shadow relative mx-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-md border-(length:--border-width) p-6',
+                  fullScreen &&
+                    'h-dvh max-h-dvh max-w-none rounded-none border-0 p-0',
+                  className,
+                )}
               >
-                <DialogPanel
-                  className={cn(
-                    'border-border bg-background shadow-shadow relative mx-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-md border-(length:--border-width) p-6',
-                    fullScreen &&
-                      'h-dvh max-h-dvh max-w-none rounded-none border-0 p-0',
-                    className,
-                  )}
-                >
-                  {children}
-                  {showCloseButton ? <DialogXClose /> : null}
-                </DialogPanel>
-              </m.div>
+                {children}
+                {showCloseButton ? <DialogXClose /> : null}
+              </DialogPanel>
             </div>
-          </HeadlessDialog>
-        )}
-      </AnimatePresence>
+          </div>
+        </HeadlessDialog>
+      )}
     </DialogContext.Provider>
   );
 };

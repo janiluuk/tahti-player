@@ -1,8 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 
+import { SKIP_ENTER_MOTION_ATTRIBUTE } from '../../hooks/useSkipEnterMotion';
 import { ImageReveal } from './ImageReveal';
-
-vi.unmock('motion/react');
 
 const dispatchImageEvent = (type: 'load' | 'error') => {
   act(() => {
@@ -11,6 +10,14 @@ const dispatchImageEvent = (type: 'load' | 'error') => {
 };
 
 describe('ImageReveal', () => {
+  beforeEach(() => {
+    document.documentElement.removeAttribute(SKIP_ENTER_MOTION_ATTRIBUTE);
+  });
+
+  afterEach(() => {
+    document.documentElement.setAttribute(SKIP_ENTER_MOTION_ATTRIBUTE, '');
+  });
+
   it('shows the artwork once it loads without waiting on an animation frame', () => {
     render(
       <ImageReveal src="/fresh-cover.jpg" alt="Cover" placeholder="Loading" />,
