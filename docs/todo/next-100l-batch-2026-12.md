@@ -14,6 +14,4 @@ Shipped:
 
 ## Left
 
-1. [ ] OpenAPI: 155 routes still lack a success schema after Next 100m; each needs a real response DTO (Prisma rows are sent as-is, and a Fastify response schema drops fields it does not list, so add them one route at a time with the route's tests).
-2. [ ] English-only mails left: beta application/approval (legacy beta), account deletion request (to the board).
-3. [ ] Reload jump on Listen reported 2026-12-14 ("scrolls to the middle on refresh"): not reproduced on the mock app or signed-out beta; re-check signed in on beta after #2378 deploys. Code check in Next 100m: no router scroll restoration, no autofocus or scrollIntoView on Listen.
+1. [ ] Reload jump on Listen reported 2026-12-14 ("scrolls to the middle on refresh"): not reproduced on the mock app or signed-out beta; re-check signed in on beta after #2378 deploys. Code check in Next 100m: no router scroll restoration, no autofocus or scrollIntoView on Listen.

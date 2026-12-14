@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.620',
+    version: '0.0.621',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Event pages for imported listings no longer carry a line about which calendar they came from, and “Organiser’s page” takes you to the organiser’s own site rather than back to the listing.',
           'Covers and station logos always appear once they load, even after the app has sat idle or you refresh the page, instead of staying as empty squares.',
           'About Tahti and How Tahti works read in Finnish when the app is in Finnish, as do the about and legal links at the bottom of those pages.',
           'Radio Helsinki’s station page lists the shows coming up next with their times, straight from the station’s own schedule.',

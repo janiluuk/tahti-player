@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import {
   eventHostLabel,
+  eventOrganiserHomepage,
   eventSourceLabel,
-  eventSourceSite,
   matchesHosted,
 } from './eventSource';
 
@@ -29,11 +29,31 @@ describe('eventSource', () => {
     expect(eventSourceLabel(null)).toBeNull();
   });
 
-  it('names the site a club listing links back to', () => {
-    expect(eventSourceSite('klubitus')).toBe('Klubitus');
-    expect(eventSourceSite('discord')).toBe('Discord');
-    expect(eventSourceSite('linkedevents-helsinki')).toBeNull();
-    expect(eventSourceSite(null)).toBeNull();
+  it("finds the organiser's own front page, never an aggregator's", () => {
+    const listing = (eventUrl: string | null) => ({
+      importedFrom: 'linkedevents-helsinki',
+      eventUrl,
+    });
+    expect(
+      eventOrganiserHomepage(listing('https://www.savoyteatteri.fi/fi/x?y=1')),
+    ).toBe('https://www.savoyteatteri.fi/');
+    expect(
+      eventOrganiserHomepage(listing('https://tapahtumat.hel.fi/fi/events/x')),
+    ).toBeNull();
+    expect(
+      eventOrganiserHomepage(listing('https://www.facebook.com/events/1')),
+    ).toBeNull();
+    expect(
+      eventOrganiserHomepage(listing('https://www.tiketti.fi/x')),
+    ).toBeNull();
+    expect(eventOrganiserHomepage(listing('not a url'))).toBeNull();
+    expect(eventOrganiserHomepage(listing(null))).toBeNull();
+    expect(
+      eventOrganiserHomepage({
+        importedFrom: null,
+        eventUrl: 'https://example.com/x',
+      }),
+    ).toBeNull();
   });
 
   it("names the artist on an artist's own event", () => {

@@ -149,7 +149,26 @@ describe('EventView', () => {
     expect(await screen.findByTestId('event-price')).toHaveTextContent('Free');
   });
 
-  it('links a club listing back to its page on the club site', async () => {
+  it('links a club listing to the club front page without a source note', async () => {
+    const event = {
+      ...(await mockEvent()),
+      importedFrom: 'konekellari',
+      eventUrl: 'https://www.konekellari.fi/tapahtumat/alkucore',
+      artistDisplayName: 'Tahti',
+    };
+    vi.spyOn(calendar, 'fetchPublicEvent').mockResolvedValue({
+      data: event,
+      meta: { source: 'api' },
+    });
+    await renderWithRouter(<EventView eventId={event.id} />);
+    expect(
+      await screen.findByRole('link', { name: /Organiser's page/ }),
+    ).toHaveAttribute('href', 'https://www.konekellari.fi/');
+    expect(screen.queryByTestId('event-source')).toBeNull();
+    expect(screen.queryByTestId('event-host-link')).toBeNull();
+  });
+
+  it('gives no organiser link for a listing on an aggregator site', async () => {
     const event = {
       ...(await mockEvent()),
       importedFrom: 'klubitus',
@@ -161,39 +180,12 @@ describe('EventView', () => {
       meta: { source: 'api' },
     });
     await renderWithRouter(<EventView eventId={event.id} />);
-    expect(await screen.findByTestId('event-source')).toHaveTextContent(
-      'Klubitus.org club calendar',
-    );
-    expect(
-      screen.getByRole('link', { name: /See it on Klubitus/ }),
-    ).toHaveAttribute('href', 'https://klubitus.org/event/39866-alkucore');
+    expect(await screen.findByTestId('event-facts')).toBeTruthy();
+    expect(screen.queryByTestId('event-source-link')).toBeNull();
+    expect(screen.queryByTestId('event-source')).toBeNull();
   });
 
-  it('links a Discord listing back to Discord', async () => {
-    const event = {
-      ...(await mockEvent()),
-      importedFrom: 'discord',
-      eventUrl:
-        'https://discord.com/events/123456789012345678/333456789012345678',
-      artistDisplayName: 'Tahti',
-    };
-    vi.spyOn(calendar, 'fetchPublicEvent').mockResolvedValue({
-      data: event,
-      meta: { source: 'api' },
-    });
-    await renderWithRouter(<EventView eventId={event.id} />);
-    expect(await screen.findByTestId('event-source')).toHaveTextContent(
-      'Discord',
-    );
-    expect(
-      screen.getByRole('link', { name: /See it on Discord/ }),
-    ).toHaveAttribute(
-      'href',
-      'https://discord.com/events/123456789012345678/333456789012345678',
-    );
-  });
-
-  it('names the city calendar of an imported listing and lets the board hide it', async () => {
+  it('drops the source note on a city listing and lets the board hide it', async () => {
     const event = {
       ...(await mockEvent()),
       importedFrom: 'linkedevents-helsinki',
@@ -208,13 +200,10 @@ describe('EventView', () => {
       .spyOn(listings, 'setEventListingHidden')
       .mockResolvedValue({ ok: true });
     const first = await renderWithRouter(<EventView eventId={event.id} />);
-    expect(await screen.findByTestId('event-source')).toHaveTextContent(
-      'City of Helsinki event calendar',
-    );
+    expect(await screen.findByTestId('event-facts')).toBeTruthy();
+    expect(screen.queryByTestId('event-source')).toBeNull();
     expect(screen.queryByTestId('event-host-link')).toBeNull();
-    expect(
-      screen.getByRole('link', { name: /Organiser's page/ }),
-    ).toHaveAttribute('href', 'https://tapahtumat.hel.fi/fi/events/x');
+    expect(screen.queryByTestId('event-source-link')).toBeNull();
     expect(screen.queryByTestId('hide-listing')).toBeNull();
     first.unmount();
 
