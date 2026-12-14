@@ -7,7 +7,7 @@ Collected 2026-12-14 (Next 100t) when every `partial` todo was closed: the code 
 ## On beta or production (needs a deploy, or a signed-in account)
 
 - [ ] Settings → Security → Devices shows a real IP and country for a new sign-in after the Next 100k proxy-trust fix (was `192.168.2.6` for every session).
-- [ ] Radio Helsinki station page lists Coming up; a beta radio show with tags/BPM picks matching tracks; a themed show switches over at slot start (Liquidsoap reload ≤5 min + 10-minute cache tick, tahti-org#1247).
+- [ ] A beta radio show with tags/BPM picks matching tracks; a themed show switches over at slot start (Liquidsoap reload ≤5 min + 10-minute cache tick, tahti-org#1247). Coming up itself is checked (2026-12-15): `/api/v1/internet-radio/coming-up` on production returns Radio Helsinki (3 shows), Yle Radio 1, Radio Suomi and Klassinen (8 each).
 - [ ] Listen does not jump to the middle on reload, signed in on beta (reported 2026-12-14, not reproduced signed out or on the mock app).
 - [ ] Selects: #1160/#1166 live on production; Admin → Selects → Fill rotation → Replace for a curated set.
 - [ ] Studio → Stats → Audience listener world map on a real session.
@@ -22,7 +22,7 @@ Collected 2026-12-14 (Next 100t) when every `partial` todo was closed: the code 
 - [ ] Channel page add-on/logo block layout (Full / Half / Third packing) on beta.
 - [ ] Google Drive Picker with real `GOOGLE_DRIVE_*` keys on beta.
 - [ ] Admin overview Grafana embed once grafana.tahti.live answers (see ops-leftovers).
-- [ ] Beta content: test releases ("asdada", "test") off the front page; yaniho's test past recordings ("asd", "adsadsas") and the empty `Trance Music` / `249276-9675121` collections (owner or ops).
+- [ ] Beta content: no release or sound titled "asdada"/"test"/"asd" is left on production (checked 2026-12-15). Left: the owner's empty public collections `Trance Music` and `249276-9675121` (`media."Collection"`, 0 items each); delete them only with the owner's go-ahead.
 - [ ] Listings news: update the opening post `cmsxjutlj000lb07o8troo4ll` (headline "Tahti is open. Come find your next favourite.", keep date and author) once an admin is signed in.
 
 ## On a real device
