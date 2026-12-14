@@ -94,6 +94,7 @@ Every `partial` todo was closed on 2026-12-14; what each still needed lives here
 | open    | [ops-leftovers.md](ops-leftovers.md) | DKIM, mail cert renewal check, support inbox, log retention, backups and MinIO flags, OAuth/hCaptcha/Discord/Facebook secrets, AI DJ deploy, yaniho imports |
 | blocked | [decisions-needed.md](decisions-needed.md) | Association registration and bylaws, accountant and lawyer reviews (incl. the new legal text), copyright provider and licences, Spotify ownership proof, product calls |
 | open    | [engineering-leftovers.md](engineering-leftovers.md) | Shell code split, overlay stack, party Liquidsoap playout, AI DJ queue, Yle radio guide, more event sources, artist groups entry (product call) |
+| open    | [engineering-leftovers.md](engineering-leftovers.md) | Shell code split, overlay stack, AI DJ event classification, ICS feeds to configure, admin Discord view, desktop waveform embed |
 
 ## Fold rule (copy into CLAUDE / chat)
 

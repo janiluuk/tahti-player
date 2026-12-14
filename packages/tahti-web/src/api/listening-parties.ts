@@ -62,6 +62,9 @@ export type ListeningPartyDto = {
   /** The server's clock when the response was built; the page ticks the
    * timeline from it so every listener agrees on "now". */
   serverNow: string;
+  /** The host channel's stream while the party airs on it; listeners then
+   * hear that one stream instead of playing the tracks themselves. */
+  streamUrl?: string | null;
   hostNote: string | null;
   /** Seconds between a chatter's messages while LIVE; 0 is off. The host
    * and channel moderators are not held to it. */
