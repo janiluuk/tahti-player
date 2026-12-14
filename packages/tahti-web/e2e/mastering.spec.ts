@@ -20,32 +20,9 @@ async function signIn(page: import('@playwright/test').Page): Promise<void> {
   });
 }
 
-/** The mock editor source URL (`DEMO_MP3` in `api/mock.ts`) points at a
- * real third-party host that sends no `Access-Control-Allow-Origin`
- * header, so the browser's `fetch()` this page needs (to actually decode
- * the track's audio) fails with a CORS error — harmless where the app
- * only uses that URL for a plain `<audio>` tag or a best-effort fetch, but
- * fatal here since mastering needs the real decoded samples. Route it to
- * a local fixture with CORS allowed instead of depending on a live
- * third-party host's CORS policy (out of this repo's control) in a test. */
-async function stubEditorSourceAudio(
-  page: import('@playwright/test').Page,
-): Promise<void> {
-  await page.route('https://www.soundhelix.com/**', async (route) => {
-    await route.fulfill({
-      path: path.join(__dirname, 'fixtures', 'mastering-target-quiet.wav'),
-      contentType: 'audio/wav',
-      headers: { 'Access-Control-Allow-Origin': '*' },
-    });
-  });
-}
-
-test('Reference mastering: reached from the audio editor, matches a reference track, and offers a download', async ({
+test('Reference mastering: reached from the audio editor, masters to a reference on the server, and compares before saving', async ({
   page,
 }) => {
-  test.setTimeout(60000);
-
-  await stubEditorSourceAudio(page);
   await signIn(page);
   await page.goto('/studio/archive/arch-mock-1/editor');
 
@@ -56,18 +33,23 @@ test('Reference mastering: reached from the audio editor, matches a reference tr
     page.getByRole('heading', { name: 'Reference mastering' }),
   ).toBeVisible();
 
-  const referenceInput = page.locator('input[type="file"]').first();
-  await referenceInput.setInputFiles(
-    path.join(__dirname, 'fixtures', 'mastering-reference-loud.wav'),
-  );
-
+  await page
+    .locator('input[type="file"]')
+    .first()
+    .setInputFiles(
+      path.join(__dirname, 'fixtures', 'mastering-reference-loud.wav'),
+    );
   await page.getByRole('button', { name: 'Match to reference' }).click();
 
-  // The full in-browser DSP pipeline runs for real here (no network mock
-  // can stand in for it) — the fixtures are short (2s) specifically so
-  // this settles quickly and deterministically.
-  await expect(page.locator('audio[controls]')).toBeVisible({ timeout: 45000 });
+  await expect(page.getByTestId('ab-compare')).toBeVisible({ timeout: 15000 });
+  await page.getByTestId('ab-compare-b').click();
+  await expect(page.getByTestId('ab-compare-b')).toHaveAttribute(
+    'aria-checked',
+    'true',
+  );
   await expect(page.getByRole('link', { name: 'Download WAV' })).toBeVisible();
+  await page.getByRole('button', { name: 'Save as a new version' }).click();
+  await expect(page.getByText('Saved as a new version.')).toBeVisible();
 });
 
 test('Reference mastering is also reachable from the track editor dialog', async ({

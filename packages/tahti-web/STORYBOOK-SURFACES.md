@@ -469,6 +469,7 @@ Generated from story `title` fields by `pnpm storybook:surfaces` (scripts/genera
 | `Tahti/Reference/Why Tahti exists` | `tahti-web/WhyTahtiExistsView.stories.tsx` |
 | `Tahti/Discover/WidgetCard` | `tahti-web/WidgetCard.stories.tsx` |
 | `Tahti/Discover/WidgetTrackRow` | `tahti-web/WidgetTrackRow.stories.tsx` |
+| `Components/AbCompare` | `AbCompare.stories.tsx` |
 | `Components/ActionSheet` | `ActionSheet.stories.tsx` |
 | `Components/Alert` | `Alert.stories.tsx` |
 | `Components/AmbientCard` | `AmbientCard.stories.tsx` |
