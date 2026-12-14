@@ -1189,7 +1189,8 @@
     "reject": "Hylkää",
     "theArtistIsNotifiedWhen": "Artistille ilmoitetaan, kun hyväksyt (yksityinen kappale muuttuu julkiseksi) ja kun hylkäät viestin kanssa.",
     "auditing": "Tarkastetaan",
-    "noteToTheArtistOptional": "Viesti artistille (valinnainen)"
+    "noteToTheArtistOptional": "Viesti artistille (valinnainen)",
+    "submissionNote": "Huomio: {{note}}"
   },
   "agendaItemRow": {
     "saveItem": "Tallenna kohta",

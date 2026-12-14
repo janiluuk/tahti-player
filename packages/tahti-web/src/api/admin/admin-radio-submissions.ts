@@ -10,6 +10,7 @@ export type AdminRadioSubmission = {
   id: string;
   status: AdminRadioSubmissionStatus;
   rejectionNote: string | null;
+  batchNote?: string | null;
   createdAt: string;
   submitter: { username: string; displayName: string } | null;
   sound: {

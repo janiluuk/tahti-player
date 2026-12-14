@@ -157,6 +157,13 @@ export function RadioSubmissionsTab() {
                       t('admin:listenAdminStringsBatch37.unknownArtist')}{' '}
                     · {fmtDuration(active.sound.durationSec)}
                   </p>
+                  {active.batchNote ? (
+                    <p className="text-foreground-secondary mt-1 text-sm">
+                      {t('admin:radioSubmissionsTab.submissionNote', {
+                        note: active.batchNote,
+                      })}
+                    </p>
+                  ) : null}
                   <Button
                     size="sm"
                     variant="secondary"

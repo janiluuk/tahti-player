@@ -83,6 +83,7 @@ Split out of [next-40.md](next-40.md) (2026-11-30). One file per slice; the pare
 | partial | [next-50r-batch-2026-12.md](next-50r-batch-2026-12.md) | Next 50r (2026-12-07): sign-in place check, org route tests, CSV safety, comments + questions inbox; ops leftovers listed |
 | partial | [next-100k-batch-2026-12.md](next-100k-batch-2026-12.md) | Next 100k (2026-12-14): proxy-trust fix (per-visitor IP), radio show tag/BPM filters + Radio Helsinki coming up, Finnish notifications and pages; left: post-deploy Devices + station checks |
 | partial | [next-100l-batch-2026-12.md](next-100l-batch-2026-12.md) | Next 100l (2026-12-14): OpenAPI ok/204 bodies on 40 routes, Finnish account emails and notices, sign-up language; left: success schemas (see 100m), reload jump check |
+| partial | [next-100n-batch-2026-12.md](next-100n-batch-2026-12.md) | Next 100n (2026-12-14): board told about deletion requests, OpenAPI responses on 43 more routes (112 left), submission note in Radio submissions; left: DTO-backed success schemas |
 | partial | [next-100m-batch-2026-12.md](next-100m-batch-2026-12.md) | Next 100m (2026-12-14): Finnish meeting notices with Helsinki time, social sign-up language, OpenAPI media types (155 gaps left) |
 | partial | [desktop-snappy-playlists.md](desktop-snappy-playlists.md) | Playlist imports incl. Rekordbox master.db + virtualized facets shipped; left: release scroll check on hardware |
 | partial | [help-pages-finnish-redesign.md](help-pages-finnish-redesign.md) | Help + For artists redesign with Finnish; left: native review |
