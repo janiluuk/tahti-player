@@ -9,7 +9,7 @@ Collected 2026-12-14 (Next 100t) from the closed `partial` todos. Each is a slic
 - [ ] `motion`: `AnimatePresence` / `useReducedMotion` / `useIsPresent` / `MotionConfig` still load in the shell (small).
 - [ ] Listening parties: Liquidsoap playout into the channel HLS output (same path as Tahti Selects) instead of client-side playback.
 - [ ] AI DJ: requests only play when the track comes round in the rotation (jumping the queue needs an orchestrator queue); LLM event classification if the keyword filter lets non-music listings through.
-- [ ] tahti-cli: a collection run can exit 0 with no output mid-download (`import-sets`, `collection`; find the unsettled promise); read the set-track `tags` and `description` tahti-org now returns (Next 100t).
+- [ ] tahti-cli: merge janiluuk/tahti-cli#11 (stalled downloads fail after 60 s instead of exiting 0 silently; Set tracks keep `tags` and `description`).
 - [ ] Internet radio Coming up: parsers for more stations' programme guides in `packages/shared/src/internet-radio*` (Radio Helsinki done).
 - [ ] Events: more sources (other city APIs, promoter feeds).
 - [ ] Optional: admin view of configured Discord event channels and the last import count; a Library sidebar entry for artist groups.
