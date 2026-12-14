@@ -224,3 +224,14 @@ Talk to the maintainers before large changes. AI agents should start with [AGENT
 ## License
 
 [AGPL-3.0-only](./LICENSE)
+
+## Legal and governance
+
+Tahti is run by Tahti ry, a Finnish nonprofit association. The public documents live in the app:
+
+- [Privacy policy](https://tahti.live/privacy) and [terms of service](https://tahti.live/terms)
+- [AGPL notice and source code](https://tahti.live/agpl)
+- [Transparency](https://tahti.live/transparency): published ledgers and grant methodology
+- [About Tahti](https://tahti.live/about) and [how Tahti works](https://tahti.live/how-it-works)
+
+Open compliance work, including items that need the association's own registration, bylaws and professional review, is tracked in [`docs/todo/nonprofit-compliance.md`](./docs/todo/nonprofit-compliance.md). This section is not legal advice.
