@@ -10,5 +10,5 @@ Collected 2026-12-14 (Next 100t) from the closed `partial` todos. Each is a slic
 - [ ] AI DJ: requests only play when the track comes round in the rotation (jumping the queue needs an orchestrator queue); LLM event classification if the keyword filter lets non-music listings through.
 - [ ] Internet radio Coming up: Radio Helsinki, NRJ, Radio Nova, Radio Rock and Radio Suomipop are done (tahti-org#1264). Left: Yle (Areena API, needs `YLE_AREENA_APP_ID`/`KEY` like now playing; untestable without them) in `packages/shared/src/internet-radio-programme-guide.ts`.
 - [ ] Events: more sources (other city APIs, promoter feeds).
-- [ ] Optional: admin view of configured Discord event channels and the last import count; a Library sidebar entry for artist groups.
-- [ ] Desktop: the peaks-only waveform embed (deferred by wavesurfer decision 6).
+- [ ] Optional: admin view of configured Discord event channels and the last import count.
+- [ ] Optional, needs a product call: a Library sidebar entry for artist groups. Groups are artist collectives a listener cannot follow or join, so Library has nothing of theirs to list; Groups live in Discover and Studio.
