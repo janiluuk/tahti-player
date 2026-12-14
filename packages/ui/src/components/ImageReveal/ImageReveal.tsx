@@ -1,4 +1,3 @@
-import { AnimatePresence, m } from 'motion/react';
 import {
   FC,
   ReactNode,
@@ -98,69 +97,40 @@ const ImageRevealContent: FC<ImageRevealProps> = ({
 
   return (
     <div className={cn('relative overflow-hidden', className)}>
-      {showImage &&
-        (animationsDisabled ? (
-          <img
-            ref={imgRef}
-            src={src}
-            srcSet={srcSet}
-            sizes={srcSet ? sizes : undefined}
-            alt={alt ?? ''}
-            className={cn('h-full w-full object-cover', imgClassName)}
-            onLoad={handleLoad}
-            onError={handleError}
-            loading={loading}
-            decoding={decoding}
-          />
-        ) : (
-          <m.img
-            ref={imgRef}
-            key={src}
-            src={src}
-            srcSet={srcSet}
-            sizes={srcSet ? sizes : undefined}
-            alt={alt ?? ''}
-            className={cn('h-full w-full object-cover', imgClassName)}
-            initial={{ opacity: 0 }}
-            animate={{
-              opacity: loaded ? 1 : 0,
-            }}
-            transition={{ duration: transitionDuration, ease }}
-            onLoad={handleLoad}
-            onError={handleError}
-            loading={loading}
-            decoding={decoding}
-          />
-        ))}
+      {showImage && (
+        <img
+          ref={imgRef}
+          src={src}
+          srcSet={srcSet}
+          sizes={srcSet ? sizes : undefined}
+          alt={alt ?? ''}
+          className={cn(
+            'h-full w-full object-cover',
+            !animationsDisabled && 'transition-opacity',
+            !animationsDisabled && !loaded && 'opacity-0',
+            imgClassName,
+          )}
+          style={
+            animationsDisabled
+              ? undefined
+              : {
+                  transitionDuration: `${transitionDuration}s`,
+                  transitionTimingFunction: `cubic-bezier(${ease.join(',')})`,
+                }
+          }
+          onLoad={handleLoad}
+          onError={handleError}
+          loading={loading}
+          decoding={decoding}
+        />
+      )}
 
-      {!showImage && placeholder && (
+      {((!showImage && placeholder) ||
+        (src && !loaded && !errored && placeholder)) && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
           {placeholder}
         </div>
       )}
-
-      {src &&
-        !loaded &&
-        !errored &&
-        placeholder &&
-        (animationsDisabled ? (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            {placeholder}
-          </div>
-        ) : (
-          <AnimatePresence initial>
-            <m.div
-              key="image-reveal-placeholder"
-              className="pointer-events-none absolute inset-0 flex items-center justify-center"
-              initial={{ opacity: 0.5 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-            >
-              {placeholder}
-            </m.div>
-          </AnimatePresence>
-        ))}
     </div>
   );
 };

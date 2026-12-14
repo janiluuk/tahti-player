@@ -11,6 +11,16 @@ const dispatchImageEvent = (type: 'load' | 'error') => {
 };
 
 describe('ImageReveal', () => {
+  it('shows the artwork once it loads without waiting on an animation frame', () => {
+    render(
+      <ImageReveal src="/fresh-cover.jpg" alt="Cover" placeholder="Loading" />,
+    );
+    expect(screen.getByRole('img')).toHaveClass('opacity-0');
+    dispatchImageEvent('load');
+    expect(screen.getByRole('img')).not.toHaveClass('opacity-0');
+    expect(screen.getByRole('img').style.opacity).toBe('');
+  });
+
   it('shows previously loaded artwork immediately after navigating back', () => {
     const { unmount } = render(
       <ImageReveal src="/cached-cover.jpg" alt="Cover" placeholder="Loading" />,
