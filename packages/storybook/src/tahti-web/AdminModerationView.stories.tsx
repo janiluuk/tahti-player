@@ -38,7 +38,7 @@ async function expectQueue(
   const queues = within(
     canvas.getByRole('radiogroup', { name: 'Inbox queues' }),
   );
-  await expect(queues.getAllByRole('radio')).toHaveLength(9);
+  await expect(queues.getAllByRole('radio')).toHaveLength(10);
   await waitFor(() =>
     expect(
       queues.getByRole('radio', { name: new RegExp(`^${label}`) }),
