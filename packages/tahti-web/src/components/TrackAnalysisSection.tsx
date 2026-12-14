@@ -3,7 +3,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
 import { i18n, useTranslation, type TFunction } from '@tahti-player/i18n';
-import { Button, Input, Loader, Tooltip } from '@tahti-player/ui';
+import {
+  Button,
+  Input,
+  Loader,
+  Waveform as PeaksWaveform,
+  Tooltip,
+} from '@tahti-player/ui';
 
 import {
   addTap,
@@ -12,7 +18,7 @@ import {
   halveBpm,
   tempoFromTaps,
 } from '../lib/bpm';
-import { barLines, hotCueColor } from '../lib/hotCues';
+import { barLines, hotCueColor, jumpToPosition } from '../lib/hotCues';
 import {
   formatKey,
   keyInputError,
@@ -40,75 +46,79 @@ type WaveformProps = {
   cues?: NativeHotCue[];
   /** Bar line positions in seconds; the first one is the grid's first beat. */
   bars?: number[];
+  /** Plays the track from that point, in seconds. */
+  onSeek?: (seconds: number) => void;
 };
 
-/** Waveform of the stored peaks, with bar lines and hot cue markers; decorative, the controls carry the meaning. */
+const WAVEFORM_HEIGHT = 40;
+
+/** Waveform of the stored peaks, with bar lines and hot cue markers drawn
+ * over it; a click plays the track from that point. */
 export function Waveform({
   peaks,
   duration = 0,
   cues = [],
   bars = [],
+  onSeek,
 }: WaveformProps) {
   const { t } = useTranslation(['web', 'library']);
   if (peaks.length === 0) {
     return null;
   }
-  const height = 40;
-  const x = (seconds: number) => (seconds / duration) * peaks.length;
   const placed = duration > 0;
+  const x = (seconds: number) => (seconds / duration) * peaks.length;
   return (
-    <svg
-      viewBox={`0 0 ${peaks.length} ${height}`}
-      preserveAspectRatio="none"
-      className="text-foreground-secondary h-10 w-full"
-      role="img"
-      aria-label={t('library:trackAnalysis.waveform')}
-      data-testid="waveform"
-    >
-      {peaks.map((peak, index) => {
-        const bar = Math.max(1, (peak / 255) * height);
-        return (
-          <rect
-            key={index}
-            x={index}
-            y={(height - bar) / 2}
-            width={0.8}
-            height={bar}
-            fill="currentColor"
-          />
-        );
-      })}
-      {placed
-        ? bars.map((at, index) => (
+    <div className="relative" data-testid="waveform">
+      <PeaksWaveform
+        peaks={peaks}
+        durationSec={placed ? duration : peaks.length}
+        height={WAVEFORM_HEIGHT}
+        bold={false}
+        reflection={false}
+        className="min-h-10"
+        onSeek={
+          onSeek && placed
+            ? (fraction) => onSeek(fraction * duration)
+            : undefined
+        }
+        aria-label={t('library:trackAnalysis.waveform')}
+      />
+      {placed && (bars.length > 0 || cues.length > 0) ? (
+        <svg
+          viewBox={`0 0 ${peaks.length} ${WAVEFORM_HEIGHT}`}
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          aria-hidden
+        >
+          {bars.map((at, index) => (
             <rect
               key={`bar-${index}`}
               data-testid={index === 0 ? 'first-beat-marker' : 'bar-line'}
               x={x(at)}
               y={0}
               width={index === 0 ? 0.8 : 0.4}
-              height={height}
+              height={WAVEFORM_HEIGHT}
               className={
                 index === 0 ? 'text-primary' : 'text-foreground-secondary'
               }
               fill="currentColor"
               opacity={index === 0 ? 0.9 : 0.35}
             />
-          ))
-        : null}
-      {placed
-        ? cues.map((cue) => (
+          ))}
+          {cues.map((cue) => (
             <rect
               key={`cue-${cue.slot}`}
               data-testid="hot-cue-marker"
               x={x(cue.position)}
               y={0}
               width={1.5}
-              height={height}
+              height={WAVEFORM_HEIGHT}
               fill={hotCueColor(cue)}
             />
-          ))
-        : null}
-    </svg>
+          ))}
+        </svg>
+      ) : null}
+    </div>
   );
 }
 
@@ -407,6 +417,9 @@ export function TrackAnalysisSection({
             detail.firstBeat != null && detail.bpm
               ? barLines(detail.firstBeat, detail.bpm, track.duration ?? 0)
               : []
+          }
+          onSeek={(seconds) =>
+            jumpToPosition(track.id, seconds, () => onPlay?.(track))
           }
         />
       ) : null}

@@ -40,12 +40,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.624',
+    version: '0.0.629',
     sections: [
       {
         id: 'listen',
         label: 'Listen',
         highlights: [
+          'Artist cards on Discover always fall back cleanly to default artwork if an avatar fails to load, and channel pages keep an accessible page heading even when the hero banner is hidden.',
           'Buttons on phones are easier to tap: radio expand, favorite, queue, help tips and Studio track filter pills have larger touch targets on small screens.',
           'NRJ, Radio Nova, Radio Rock and Radio Suomipop station pages now list the shows coming up next with their times too, from the stations’ own schedules.',
           'Event pages for imported listings no longer carry a line about which calendar they came from, and “Organiser’s page” takes you to the organiser’s own site rather than back to the listing.',
@@ -133,6 +134,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'The events map puts each show at its own venue instead of one pin in the middle of Helsinki, Espoo or Vantaa, so you can see what is on near you and zoom straight to a club.',
           'Discover → Events now lists club nights from Konekellari and Klubitus.org all over Finland, each with a link to its page there, and the city calendars only bring in shows for listeners 15 and over, so children’s concerts and family sing-alongs stay out.',
           'Tahti Radio sits in the Stations row with the other stations, the radio card names the station you are listening to instead of saying “On another station”, and one Add station button finds a station in the directory or adds one by its address.',
+          'In the desktop app, back and forward buttons stay reachable even in narrow windows, and an offline bar lets you jump straight to your local files when the connection drops.',
         ],
       },
       {
@@ -200,6 +202,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
           'Status, cron runs, support notes and worker events write times as 13.12.2026 11:17, the same date style as the rest of Tahti, instead of the browser’s own format.',
           'On an imported event, the board’s Hide listing control is a small icon next to Share, with its explanation behind a help icon.',
           'Admin → Radio → AI DJ turns the DJ on per station, sets how often it talks and in which languages, edits what it is asked to say, and holds every new line for approval. Talk that names a link or a claim not in its facts can only be rejected.',
+        ],
+      },
+      {
+        id: 'desktop',
+        label: 'Desktop',
+        highlights: [
+          'In the desktop app, a track’s analysis waveform is now the same one used across Tahti, and clicking it plays the track from that point, with the beatgrid and hot cues still drawn on top.',
         ],
       },
       {
