@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { type LucideIcon } from 'lucide-react';
-import { m } from 'motion/react';
+import { motion } from 'motion/react';
 import {
   createContext,
   useContext,
@@ -63,14 +63,14 @@ export function HomeTileStagger({ children }: PropsWithChildren) {
 
   return (
     <tileStaggerContext.Provider value>
-      <m.div
+      <motion.div
         className="flex flex-col gap-8"
         variants={tileStaggerContainer}
         initial="hidden"
         animate="show"
       >
         {children}
-      </m.div>
+      </motion.div>
     </tileStaggerContext.Provider>
   );
 }
@@ -80,7 +80,7 @@ function HomeTileStaggerWrap({ children }: PropsWithChildren) {
   if (!stagger) {
     return children;
   }
-  return <m.div variants={tileStaggerItem}>{children}</m.div>;
+  return <motion.div variants={tileStaggerItem}>{children}</motion.div>;
 }
 
 export function Group({

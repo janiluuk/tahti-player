@@ -1,5 +1,4 @@
 import { DialogPanel, Dialog as HeadlessDialog } from '@headlessui/react';
-import { AnimatePresence, m } from 'motion/react';
 import {
   createContext,
   FC,
@@ -50,42 +49,32 @@ const ActionSheetImpl: FC<ActionSheetProps> = ({
   children,
 }) => (
   <ActionSheetContext.Provider value={{ onClose }}>
-    <AnimatePresence>
-      {isOpen && (
-        <HeadlessDialog
-          static
-          open={isOpen}
-          onClose={onClose}
-          aria-label={label}
-          className="relative z-[70]"
+    <HeadlessDialog
+      open={isOpen}
+      onClose={onClose}
+      aria-label={label}
+      transition
+      className="relative z-[70]"
+    >
+      <DialogOverlayBackdrop />
+      <div className="fixed inset-0 flex items-end justify-center sm:items-center sm:p-4">
+        <DialogPanel
+          transition
+          data-testid="action-sheet"
+          className={cn(
+            'border-border bg-background shadow-shadow max-h-[85dvh] w-full overflow-y-auto rounded-t-2xl border-(length:--border-width) pb-[max(env(safe-area-inset-bottom),0.75rem)] sm:max-w-sm sm:rounded-md sm:pb-2',
+            'transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-closed:translate-y-full data-closed:opacity-0 data-leave:duration-200 data-leave:ease-in motion-reduce:transition-none',
+            className,
+          )}
         >
-          <DialogOverlayBackdrop />
-          <div className="fixed inset-0 flex items-end justify-center sm:items-center sm:p-4">
-            <m.div
-              className="w-full sm:max-w-sm"
-              initial={{ y: '100%', opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: '100%', opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 420, damping: 40 }}
-            >
-              <DialogPanel
-                data-testid="action-sheet"
-                className={cn(
-                  'border-border bg-background shadow-shadow max-h-[85dvh] w-full overflow-y-auto rounded-t-2xl border-(length:--border-width) pb-[max(env(safe-area-inset-bottom),0.75rem)] sm:rounded-md sm:pb-2',
-                  className,
-                )}
-              >
-                <div
-                  aria-hidden
-                  className="bg-foreground-secondary/40 mx-auto mt-3 h-1 w-10 rounded-full sm:hidden"
-                />
-                {children}
-              </DialogPanel>
-            </m.div>
-          </div>
-        </HeadlessDialog>
-      )}
-    </AnimatePresence>
+          <div
+            aria-hidden
+            className="bg-foreground-secondary/40 mx-auto mt-3 h-1 w-10 rounded-full sm:hidden"
+          />
+          {children}
+        </DialogPanel>
+      </div>
+    </HeadlessDialog>
   </ActionSheetContext.Provider>
 );
 

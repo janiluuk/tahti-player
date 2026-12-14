@@ -13,9 +13,8 @@ exports[`PlayerShell > matches snapshot with complete layout 1`] = `
       class="bg-background-secondary relative grid h-full min-h-0 grid-cols-[auto_1fr_auto]"
     >
       <div
-        animate="[object Object]"
-        class="bg-background-secondary border-border relative flex flex-col overflow-hidden border-r-(length:--border-width) p-2"
-        transition="[object Object]"
+        class="bg-background-secondary border-border relative flex flex-col overflow-hidden transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none border-r-(length:--border-width) p-2"
+        style="width: 200px;"
       >
         <span
           class="flex shrink-0 flex-row items-center mb-3 justify-end"
@@ -68,9 +67,8 @@ exports[`PlayerShell > matches snapshot with complete layout 1`] = `
         data-testid="player-workspace-main"
       />
       <div
-        animate="[object Object]"
-        class="bg-background-secondary border-border relative flex flex-col overflow-hidden border-l-(length:--border-width) p-2"
-        transition="[object Object]"
+        class="bg-background-secondary border-border relative flex flex-col overflow-hidden transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none border-l-(length:--border-width) p-2"
+        style="width: 200px;"
       >
         <span
           class="flex shrink-0 flex-row items-center mb-3 justify-start"

@@ -3,10 +3,8 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import {
-  loadMotionFeatures,
   MediaArtworkDefaultProvider,
   MediaArtworkRenditionProvider,
-  MotionProvider,
 } from '@tahti-player/ui';
 
 import { AppErrorBoundary } from './components/AppErrorBoundary';
@@ -28,20 +26,16 @@ import { useThemeStore } from './plugins/themes';
 import { router } from './router';
 import { usePlayerStore } from './stores/playerStore';
 
-void loadMotionFeatures();
-
 export function TahtiApp() {
   return (
     <AppErrorBoundary>
-      <MotionProvider>
-        <MediaArtworkDefaultProvider value={defaultArtworkUrl}>
-          <MediaArtworkRenditionProvider value={mediaArtworkRendition}>
-            <WebUiLabelsProvider>
-              <RouterProvider router={router} />
-            </WebUiLabelsProvider>
-          </MediaArtworkRenditionProvider>
-        </MediaArtworkDefaultProvider>
-      </MotionProvider>
+      <MediaArtworkDefaultProvider value={defaultArtworkUrl}>
+        <MediaArtworkRenditionProvider value={mediaArtworkRendition}>
+          <WebUiLabelsProvider>
+            <RouterProvider router={router} />
+          </WebUiLabelsProvider>
+        </MediaArtworkRenditionProvider>
+      </MediaArtworkDefaultProvider>
     </AppErrorBoundary>
   );
 }

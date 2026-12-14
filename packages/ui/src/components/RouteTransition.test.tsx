@@ -37,7 +37,7 @@ describe('RouteTransition', () => {
     document.body.replaceChildren();
   });
 
-  it('keeps the leaving page rendering from its own state while it animates out, then swaps', async () => {
+  it('swaps to the new page without the leaving page rendering the new location', async () => {
     vi.stubGlobal('scrollTo', () => {});
     const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
     const root = createRootRoute({ component: () => <RouteTransition /> });

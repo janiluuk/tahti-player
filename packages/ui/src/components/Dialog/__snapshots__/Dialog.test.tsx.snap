@@ -13,30 +13,19 @@ exports[`Dialog > (Snapshot) renders open dialog 1`] = `
   tabindex="-1"
 >
   <div
-    animate="[object Object]"
-    exit="[object Object]"
-    initial="[object Object]"
-    transition="[object Object]"
-  >
-    <div
-      aria-hidden="true"
-      class="fixed inset-0 bg-black/40"
-      data-headlessui-state="open"
-      data-open=""
-    />
-  </div>
+    aria-hidden="true"
+    class="fixed inset-0 bg-black/40 transition-opacity duration-150 data-leave:data-closed:opacity-0 motion-reduce:transition-none"
+    data-headlessui-state="open"
+    data-open=""
+  />
   <div
     class="pointer-events-none fixed inset-0 flex items-center justify-center p-4"
   >
     <div
-      animate="[object Object]"
       class="pointer-events-auto flex max-h-full w-full max-w-[calc(100vw-2rem)] flex-col"
-      exit="[object Object]"
-      initial="[object Object]"
-      transition="[object Object]"
     >
       <div
-        class="border-border bg-background shadow-shadow relative mx-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-md border-(length:--border-width) p-6"
+        class="origin-center transition duration-150 ease-in data-leave:data-closed:translate-y-2 data-leave:data-closed:scale-95 data-leave:data-closed:opacity-0 motion-reduce:transition-none border-border bg-background shadow-shadow relative mx-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-md border-(length:--border-width) p-6"
         data-headlessui-state="open"
         data-open=""
         id="headlessui-dialog-panel-:r6:"

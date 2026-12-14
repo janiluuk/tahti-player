@@ -1,4 +1,3 @@
-import { m } from 'motion/react';
 import { FC, ReactNode } from 'react';
 
 import { useSkipEnterMotion } from '../../hooks/useSkipEnterMotion';
@@ -102,11 +101,12 @@ export const ViewShell: FC<ViewShellProps> = ({
           )}
         </>
       )}
-      <m.div
-        className="flex min-h-0 w-full flex-1 flex-col"
-        initial={skipEnter ? false : { opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.16, ease: 'easeOut' }}
+      <div
+        className={cn(
+          'flex min-h-0 w-full flex-1 flex-col',
+          !skipEnter &&
+            'animate-in fade-in-0 slide-in-from-bottom-[6px] duration-160 ease-out',
+        )}
       >
         <ScrollableArea
           className={cn(
@@ -117,7 +117,7 @@ export const ViewShell: FC<ViewShellProps> = ({
         >
           {children}
         </ScrollableArea>
-      </m.div>
+      </div>
     </div>
   );
 };

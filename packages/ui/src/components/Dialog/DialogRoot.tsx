@@ -1,5 +1,4 @@
 import { DialogPanel, Dialog as HeadlessDialog } from '@headlessui/react';
-import { AnimatePresence, m } from 'motion/react';
 import React, { FC, PropsWithChildren } from 'react';
 
 import { cn } from '../../utils';
@@ -35,56 +34,45 @@ export const DialogRoot: FC<DialogRootProps> = ({
 }) => {
   return (
     <DialogContext.Provider value={{ onClose }}>
-      <AnimatePresence>
-        {isOpen && (
-          <HeadlessDialog
-            static
-            open={isOpen}
-            onClose={onClose}
-            initialFocus={initialFocus}
-            aria-label={ariaLabel}
-            className={cn('relative', layerClassName)}
+      <HeadlessDialog
+        open={isOpen}
+        onClose={onClose}
+        initialFocus={initialFocus}
+        aria-label={ariaLabel}
+        transition
+        className={cn('relative', layerClassName)}
+      >
+        <DialogOverlayBackdrop />
+        <div
+          className={
+            fullScreen
+              ? 'pointer-events-none fixed inset-0 flex items-center justify-center'
+              : 'pointer-events-none fixed inset-0 flex items-center justify-center p-4'
+          }
+        >
+          <div
+            className={
+              fullScreen
+                ? 'pointer-events-auto flex h-full w-full flex-col'
+                : 'pointer-events-auto flex max-h-full w-full max-w-[calc(100vw-2rem)] flex-col'
+            }
           >
-            <DialogOverlayBackdrop />
-            <div
-              className={
-                fullScreen
-                  ? 'pointer-events-none fixed inset-0 flex items-center justify-center'
-                  : 'pointer-events-none fixed inset-0 flex items-center justify-center p-4'
-              }
+            <DialogPanel
+              transition
+              className={cn(
+                'origin-center transition duration-150 ease-in data-leave:data-closed:translate-y-2 data-leave:data-closed:scale-95 data-leave:data-closed:opacity-0 motion-reduce:transition-none',
+                'border-border bg-background shadow-shadow relative mx-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-md border-(length:--border-width) p-6',
+                fullScreen &&
+                  'h-dvh max-h-dvh max-w-none rounded-none border-0 p-0',
+                className,
+              )}
             >
-              <m.div
-                className={
-                  fullScreen
-                    ? 'pointer-events-auto flex h-full w-full flex-col'
-                    : 'pointer-events-auto flex max-h-full w-full max-w-[calc(100vw-2rem)] flex-col'
-                }
-                initial={{ opacity: 1, scale: 1, y: 0 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 8 }}
-                transition={{
-                  type: 'spring',
-                  stiffness: 400,
-                  damping: 17,
-                  mass: 0.8,
-                }}
-              >
-                <DialogPanel
-                  className={cn(
-                    'border-border bg-background shadow-shadow relative mx-auto max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-md border-(length:--border-width) p-6',
-                    fullScreen &&
-                      'h-dvh max-h-dvh max-w-none rounded-none border-0 p-0',
-                    className,
-                  )}
-                >
-                  {children}
-                  {showCloseButton ? <DialogXClose /> : null}
-                </DialogPanel>
-              </m.div>
-            </div>
-          </HeadlessDialog>
-        )}
-      </AnimatePresence>
+              {children}
+              {showCloseButton ? <DialogXClose /> : null}
+            </DialogPanel>
+          </div>
+        </div>
+      </HeadlessDialog>
     </DialogContext.Provider>
   );
 };

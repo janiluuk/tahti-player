@@ -2,11 +2,13 @@ import '@testing-library/jest-dom';
 
 import { MotionGlobalConfig } from 'motion/react';
 
+import { SKIP_ENTER_MOTION_ATTRIBUTE } from '../hooks/useSkipEnterMotion';
 import { setupDomMocks } from './domMocks';
 
 process.env.TZ = 'UTC';
 
 setupDomMocks();
+document.documentElement.setAttribute(SKIP_ENTER_MOTION_ATTRIBUTE, '');
 
 MotionGlobalConfig.skipAnimations = true;
 MotionGlobalConfig.instantAnimations = true;
