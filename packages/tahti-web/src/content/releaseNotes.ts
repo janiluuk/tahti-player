@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.621',
+    version: '0.0.622',
     sections: [
       {
         id: 'listen',
@@ -204,6 +204,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'platform',
         label: 'Platform',
         highlights: [
+          'The privacy page now names every cookie and what the app keeps in your browser, lists hCaptcha among the services that see your sign-in, and the IP address and country of a sign-in really are cleared the moment that session ends.',
           'Each visitor now gets their own request allowance, and Devices can show which country a sign-in came from, instead of everyone counting as one visitor behind our proxy.',
           'Help explains what is new from the last weeks, in English and Finnish: crossfades and gentle pause, the events map and club listings, questions for artists, the Chat tab, DJ sets sections and Audit for release.',
           'Tahti opens faster: the first visit downloads about 50 KB less (gzipped), because the Add widget and Add station dialogs and the drag-to-reorder tools now load only when you use them.',

@@ -68,13 +68,28 @@ export function PrivacyView() {
         </dl>
       </LegalDocSection>
 
-      <LegalDocSection title="Cookies">
+      <LegalDocSection title="Cookies and browser storage">
         <p className={p}>
-          We use one session cookie (
-          <code className="font-mono text-xs">tahti_session</code>) to keep you
-          logged in. It is strictly necessary for authentication and cannot be
-          opted out while using the platform. We do not use advertising cookies,
-          tracking pixels, or third-party analytics scripts.
+          We set three cookies, all strictly necessary and none of them shared
+          with anyone: <code className="font-mono text-xs">tahti_session</code>{' '}
+          and <code className="font-mono text-xs">tahti_refresh</code> keep you
+          signed in, and <code className="font-mono text-xs">tahti_csrf</code>{' '}
+          stops other sites from acting in your name. We do not use advertising
+          cookies, tracking pixels, or third-party analytics scripts.
+        </p>
+        <p className={p}>
+          The app also keeps your settings in your browser&apos;s local storage:
+          theme, play queue, library, player and visualizer choices, where you
+          had scrolled, and copies of pages you opened so they load faster. They
+          stay on your device and you can clear them in your browser at any
+          time.
+        </p>
+        <p className={p}>
+          One of them is a random download ID (
+          <code className="font-mono text-xs">tahti_listener_fp</code>), sent
+          when you download a track so one browser&apos;s downloads count once
+          and download gates and limits work. We only store it hashed with a key
+          that changes every day, and it is never used on other sites.
         </p>
       </LegalDocSection>
 
@@ -93,6 +108,13 @@ export function PrivacyView() {
             distribution to DSPs, if you opt in to distribution. Only release
             metadata (title, ISRC, credits) is shared, not personal account
             data.
+          </li>
+          <li>
+            <strong className="text-foreground">hCaptcha</strong> — a bot check
+            on sign-in, sign-up, the resend-verification form and joining a
+            channel chat, when it is switched on. It receives your IP address
+            and browser details to tell people from automated sign-ups. Their
+            privacy policy applies to that check.
           </li>
         </ul>
         <p className={p}>

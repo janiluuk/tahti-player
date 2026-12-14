@@ -7680,3 +7680,10 @@ The user named Venus Theory's *It's Not Just You: Music Streaming Is Broken Now*
 - Event pages for imported listings drop the source note under the title. "Organiser's page" (`eventOrganiserHomepage` in `lib/eventSource.ts`) opens the front page of the site the listing points to, and is left out when that site is a calendar, social or ticket aggregator (hel.fi, espoo.fi, vantaa.fi, Facebook, Discord, Klubitus, ticket sellers); the listing itself stays under the event link. `eventSourceSite` and the `openOn` string are gone (0.0.621).
 - Beta approval mail in the applicant's language: `BetaApplication.uiLocale` (from the form or `Accept-Language`), copied to the new account; `betaApprovedEmail` in `@tahti/shared` (tahti-org Next 100r).
 - OpenAPI request bodies for action routes that validate a named body schema in the handler (tahti-org Next 100r). Next 100m (OpenAPI media types) folded here: its only leftover, success schemas, closed in Next 100q.
+
+## 2026-12-14 — Next 100s: route bodies parsed, session IP cleared at session end, privacy page names every cookie (0.0.622)
+
+- tahti-org: 19 routes that cast `request.body` publish their body in OpenAPI; curated rotation (Radio/Selects add, reorder, position, generate) and stash prepare/register parse it with Zod, so a request without a body answers 400 instead of 500 and a non-numeric stash size no longer crashes `BigInt`. No-request-body gaps 120 → 101 (the rest take no body or are external webhooks / MCP).
+- tahti-org: `auth-row-retention` clears `Session.ipAddress`/`countryCode` as soon as a session has expired and no refresh token can revive it; Caddy access logs roll off after 30 days. `SECURITY.md` in both repos.
+- tahti-web: Privacy lists hCaptcha, and "Cookies and browser storage" names `tahti_session`, `tahti_refresh`, `tahti_csrf`, local-storage settings and the `tahti_listener_fp` download ID.
+- Next 100k leftover 4 (English notification copy) checked: every notification site already sends Finnish.

@@ -145,7 +145,7 @@ Never leave **Status:** done files in docs/todo/.
 
 | Status  | File | One-line |
 | ------- | ---- | -------- |
-| open | [nonprofit-compliance.md](nonprofit-compliance.md) | Finnish nonprofit/GDPR/consumer gaps: register and publish the association identity and bylaws, withdrawal right on fan subscriptions, hCaptcha and transfer disclosure, cookie and legal-basis audit, Finnish legal text; lawyer and accountant review needed |
+| partial | [nonprofit-compliance.md](nonprofit-compliance.md) | Finnish nonprofit/GDPR/consumer gaps; hCaptcha + cookie/storage disclosure, session-IP and log retention, SECURITY.md done (Next 100s); left: association identity and bylaws, withdrawal right on fan subscriptions, transfer statement, legal basis per purpose, Finnish legal text; lawyer and accountant review needed |
 
 ## Event pages
 
