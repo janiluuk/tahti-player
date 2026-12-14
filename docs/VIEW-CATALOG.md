@@ -336,7 +336,7 @@ These shared components are used across many views but lack dedicated Storybook 
 | **EmbedButton**                | Channel, Collection, Release                  | Has story                                                    |
 | **AudioEngine**                | Player playback                               | Has story (non-visual)                                       |
 | **StemMixer**                  | Pro Editor                                    | Has story                                                    |
-| **Waveform** | Player, previews and track listings | `Components/Waveform`: peaks, dynamics, empty, seeking, 4096 peaks, audio decoding, phone width |
+| **Waveform** | Player, previews and track listings | `Components/Waveform`: peaks, dynamics, empty, seeking, 4096 peaks, audio decoding, phone width, audio reactive |
 | **AmbientTrackRow / AmbientTrackList** | Library, Sounds, collections | `Tahti/Media/AmbientTrackRow` and `Tahti/Media/AmbientTrackList`: all densities, phone width, decoded audio and processing upload |
 | **CoverArtPickerDialog** | Track editor, Studio collections, profile picture | `Tahti/Media/CoverArtPickerDialog`: upload plus presets and own artwork gallery |
 | **WaveformCanvas**             | Editor views                                  | Has story                                                    |
