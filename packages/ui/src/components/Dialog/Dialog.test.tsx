@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 
@@ -28,7 +28,7 @@ const StatefulDialog = ({ defaultOpen = false }: { defaultOpen?: boolean }) => {
 };
 
 describe('Dialog', () => {
-  it('(Snapshot) renders open dialog', async () => {
+  it('(Snapshot) renders open dialog', () => {
     render(
       <Dialog
         isOpen
@@ -37,9 +37,6 @@ describe('Dialog', () => {
         description="Are you sure?"
         actions={<button>OK</button>}
       />,
-    );
-    await waitFor(() =>
-      expect(DialogWrapper.panel).not.toHaveAttribute('data-transition'),
     );
     expect(DialogWrapper.panel).toMatchSnapshot();
   });
@@ -63,7 +60,7 @@ describe('Dialog', () => {
   it('closes when the cancel button is clicked', async () => {
     render(<StatefulDialog defaultOpen />);
     await DialogWrapper.cancelButton.click();
-    await waitFor(() => expect(DialogWrapper.isOpen()).toBe(false));
+    expect(DialogWrapper.isOpen()).toBe(false);
   });
 
   it('calls onClose when the cancel button is clicked', async () => {
@@ -93,14 +90,14 @@ describe('Dialog', () => {
     render(<StatefulDialog defaultOpen />);
     expect(DialogWrapper.isOpen()).toBe(true);
     await user.keyboard('{Escape}');
-    await waitFor(() => expect(DialogWrapper.isOpen()).toBe(false));
+    expect(DialogWrapper.isOpen()).toBe(false);
   });
 
   it('opens and closes via external state', async () => {
     const user = userEvent.setup();
     render(<StatefulDialog />);
 
-    await waitFor(() => expect(DialogWrapper.isOpen()).toBe(false));
+    expect(DialogWrapper.isOpen()).toBe(false);
     await user.click(screen.getByText('Open'));
     expect(DialogWrapper.isOpen()).toBe(true);
   });

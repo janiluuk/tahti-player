@@ -7,6 +7,8 @@ import {
   useContext,
 } from 'react';
 
+import { usePresence } from '../../hooks/usePresence';
+import { useSkipEnterMotion } from '../../hooks/useSkipEnterMotion';
 import { cn } from '../../utils';
 import { DialogOverlayBackdrop } from '../Dialog/DialogOverlayBackdrop';
 import { MediaArtwork } from '../MediaArtwork';
@@ -39,6 +41,8 @@ type ActionSheetActionProps = {
   'data-testid'?: string;
 };
 
+const ACTION_SHEET_EXIT_MS = 200;
+
 /** Menu of actions for a single item. Bottom sheet on phones, centered
  * panel from `sm` up. Stacks above the full-screen player (`z-[60]`). */
 const ActionSheetImpl: FC<ActionSheetProps> = ({
@@ -47,36 +51,47 @@ const ActionSheetImpl: FC<ActionSheetProps> = ({
   label,
   className,
   children,
-}) => (
-  <ActionSheetContext.Provider value={{ onClose }}>
-    <HeadlessDialog
-      open={isOpen}
-      onClose={onClose}
-      aria-label={label}
-      transition
-      className="relative z-[70]"
-    >
-      <DialogOverlayBackdrop />
-      <div className="fixed inset-0 flex items-end justify-center sm:items-center sm:p-4">
-        <DialogPanel
-          transition
-          data-testid="action-sheet"
-          className={cn(
-            'border-border bg-background shadow-shadow max-h-[85dvh] w-full overflow-y-auto rounded-t-2xl border-(length:--border-width) pb-[max(env(safe-area-inset-bottom),0.75rem)] sm:max-w-sm sm:rounded-md sm:pb-2',
-            'transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-closed:translate-y-full data-closed:opacity-0 data-leave:duration-200 data-leave:ease-in motion-reduce:transition-none',
-            className,
-          )}
+}) => {
+  const skipMotion = useSkipEnterMotion();
+  const { mounted, closing } = usePresence(
+    isOpen,
+    skipMotion ? 0 : ACTION_SHEET_EXIT_MS,
+  );
+  return (
+    <ActionSheetContext.Provider value={{ onClose }}>
+      {mounted && (
+        <HeadlessDialog
+          static
+          open
+          onClose={onClose}
+          aria-label={label}
+          className="relative z-[70]"
         >
-          <div
-            aria-hidden
-            className="bg-foreground-secondary/40 mx-auto mt-3 h-1 w-10 rounded-full sm:hidden"
-          />
-          {children}
-        </DialogPanel>
-      </div>
-    </HeadlessDialog>
-  </ActionSheetContext.Provider>
-);
+          <DialogOverlayBackdrop closing={closing} />
+          <div className="fixed inset-0 flex items-end justify-center sm:items-center sm:p-4">
+            <DialogPanel
+              data-testid="action-sheet"
+              className={cn(
+                'border-border bg-background shadow-shadow max-h-[85dvh] w-full overflow-y-auto rounded-t-2xl border-(length:--border-width) pb-[max(env(safe-area-inset-bottom),0.75rem)] sm:max-w-sm sm:rounded-md sm:pb-2',
+                !skipMotion &&
+                  (closing
+                    ? 'animate-out fade-out-0 slide-out-to-bottom fill-mode-forwards duration-200 ease-in'
+                    : 'animate-in fade-in-0 slide-in-from-bottom duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'),
+                className,
+              )}
+            >
+              <div
+                aria-hidden
+                className="bg-foreground-secondary/40 mx-auto mt-3 h-1 w-10 rounded-full sm:hidden"
+              />
+              {children}
+            </DialogPanel>
+          </div>
+        </HeadlessDialog>
+      )}
+    </ActionSheetContext.Provider>
+  );
+};
 
 const ActionSheetHeader: FC<ActionSheetHeaderProps> = ({
   title,
