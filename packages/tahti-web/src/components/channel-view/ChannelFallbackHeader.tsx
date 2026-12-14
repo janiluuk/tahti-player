@@ -48,7 +48,7 @@ export function ChannelFallbackHeader({
         </div>
       ) : null}
 
-      {(editing || channel.user.showPageHero !== false) && (
+      {editing || channel.user.showPageHero !== false ? (
         <div
           onClick={() => {
             if (editing) {
@@ -96,6 +96,8 @@ export function ChannelFallbackHeader({
             data-testid="channel-social-header"
           />
         </div>
+      ) : (
+        <h1 className="sr-only">{channel.user.displayName}</h1>
       )}
 
       <div
