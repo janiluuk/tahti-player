@@ -40,7 +40,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     id: '2026-12-20',
     period: '7 – 20 Dec 2026',
     date: '2026-12-20',
-    version: '0.0.614',
+    version: '0.0.618',
     sections: [
       {
         id: 'listen',
@@ -133,6 +133,8 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'studio',
         label: 'Studio',
         highlights: [
+          'Payout notices, the Sunday weekly recap and membership reminders come in your language, with euro amounts written the Finnish way when you use Tahti in Finnish, and the renewal reminder takes you straight to Settings → Account.',
+          'Add-on authors hear the board’s decision on their add-on in their own language.',
           'Money in Studio, on track pages and in the grant reports is written the way your language writes it, such as 4,99 € in Finnish, and the payouts summary is translated.',
           'Audit for release also tells you when parts of a mix cancel out on phone speakers and club systems, and when a track is squashed flat or so dynamic that quiet parts get lost, and you can start it from any row in Studio → Music → Tracks.',
           'Check a track before you release it: Audit for release measures loudness, peaks and silence, suggests fixes, and lets you hear the original and the polished version side by side before saving the polished one as your new live version.',
@@ -157,6 +159,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
         id: 'settings',
         label: 'Settings',
         highlights: [
+          'Signing up in Finnish keeps Tahti in Finnish: the email that confirms your address arrives in Finnish, and so do later account emails such as a suspension notice or its lifting.',
           'Notifications arrive in the language you use Tahti in: co-op votes, finished uploads, shares, invites and board notices all speak Finnish when your app does.',
           'Screen readers announce links that open a new tab in your own language, and the tip for tagging people with @ in a bio is translated.',
           'The Finish setting up your profile prompt after signing in now appears in your own language instead of English.',
