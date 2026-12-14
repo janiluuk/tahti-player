@@ -35,7 +35,7 @@ export const RouteTransition = memo(function RouteTransition({
         key={pathname}
         data-testid="route-transition-page"
         className={cn(
-          'min-h-full w-full',
+          'min-h-full w-full [view-transition-name:route-page]',
           !skipEnter &&
             'animate-in fade-in-0 slide-in-from-right-2 zoom-in-[0.995] duration-160 ease-out',
         )}

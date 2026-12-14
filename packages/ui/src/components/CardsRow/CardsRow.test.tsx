@@ -265,3 +265,43 @@ describe('CardsRow with custom cards', () => {
     expect(rows[0].className).toMatch(/border-b-/);
   });
 });
+
+describe('CardsRow removing a card', () => {
+  it('fades the removed card out before it leaves the row', async () => {
+    const { render, waitFor } = await import('@testing-library/react');
+    const { CardsRow } = await import('./CardsRow');
+    const { SKIP_ENTER_MOTION_ATTRIBUTE } =
+      await import('../../hooks/useSkipEnterMotion');
+    document.documentElement.removeAttribute(SKIP_ENTER_MOTION_ATTRIBUTE);
+    try {
+      const labels = { filterPlaceholder: 'Filter…', nothingFound: 'None' };
+      const { rerender, container } = render(
+        <CardsRow
+          title="Recently played"
+          labels={labels}
+          defaultLayout="cards"
+          items={[
+            { id: 'a', title: 'Aurora' },
+            { id: 'b', title: 'Borealis' },
+          ]}
+        />,
+      );
+      rerender(
+        <CardsRow
+          title="Recently played"
+          labels={labels}
+          defaultLayout="cards"
+          items={[{ id: 'b', title: 'Borealis' }]}
+        />,
+      );
+      const leaving = container.querySelector('[data-cards-row-item="a"]');
+      expect(leaving).toHaveAttribute('aria-hidden', 'true');
+      expect(leaving?.className).toContain('fade-out-0');
+      await waitFor(() =>
+        expect(container.querySelector('[data-cards-row-item="a"]')).toBeNull(),
+      );
+    } finally {
+      document.documentElement.setAttribute(SKIP_ENTER_MOTION_ATTRIBUTE, '');
+    }
+  });
+});

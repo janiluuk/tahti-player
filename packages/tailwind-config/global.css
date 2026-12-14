@@ -307,3 +307,39 @@
   --accent-cyan-strong: var(--accent-cyan);
   --accent-red-strong: var(--accent-red);
 }
+
+/* Route changes run inside a view transition (router defaultViewTransition):
+   the chrome stays put, the outgoing page fades out over the incoming one,
+   whose own enter animation (RouteTransition) plays live underneath. */
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-new(route-page) {
+  animation: none;
+}
+
+@keyframes tahti-route-out {
+  to {
+    opacity: 0;
+    transform: translateX(-0.375rem) scale(0.995);
+  }
+}
+
+::view-transition-old(route-page) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:active-view-transition-type(route)::view-transition-old(route-page) {
+    animation: tahti-route-out 140ms ease-in both;
+  }
+}
+
+html[data-skip-enter-motion]:active-view-transition-type(
+    route
+  )::view-transition-old(route-page) {
+  animation: none;
+}
+
+::view-transition-group(route-page) {
+  animation-duration: 0s;
+}

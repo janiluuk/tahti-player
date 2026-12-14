@@ -469,12 +469,23 @@ const routeTree = rootRoute.addChildren([
   embedUserColRoute,
 ]);
 
+function viewTransitionTypesSupported(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.CSS?.supports === 'function' &&
+    window.CSS.supports('selector(:active-view-transition-type(route))')
+  );
+}
+
 export const router = createRouter({
   routeTree,
   /** Warm lazy route chunks when the user hovers or focuses a link — feels
    * like an installed app instead of waiting on every first click. */
   defaultPreload: 'intent',
   defaultPreloadDelay: 50,
+  defaultViewTransition: viewTransitionTypesSupported()
+    ? { types: ({ pathChanged }) => (pathChanged ? ['route'] : false) }
+    : false,
   defaultErrorComponent: ({ error, reset }) => (
     <AppErrorFallback error={error} reset={reset} />
   ),
